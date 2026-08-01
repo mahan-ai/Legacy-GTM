@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Systems Canvas — Prototype</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; overflow: hidden; background: #f7f6f3; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+
+  #viewport {
+    position: fixed; inset: 0;
+    cursor: grab; overflow: hidden;
+    touch-action: none;
+  }
+  #viewport.panning { cursor: grabbing; }
+
+  #world {
+    position: absolute; top: 0; left: 0;
+    transform-origin: 0 0;
+    /* zoom is applied via font-size (crisp re-layout), transform only translates */
+  }
+
+  /* ---- cards ---- */
+  .card {
+    border: 0.09em solid #b8b4ac;
+    border-radius: 0.45em;
+    background: #ffffff;
+    padding: 0.55em 0.75em 0.75em;
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0.5em;
+    vertical-align: top;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+  }
+  .card > .title {
+    font-weight: 600;
+    color: #2b2926;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+  .card > .children {
+    display: flex;
+    flex-direction: column;   /* children flow as rows, not one long strip */
+    gap: 0.7em;
+    transition: opacity 0.25s ease;
+  }
+  .children > .row {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+  }
+  .arrow, .rowarrow {
+    color: #a09a8f;
+    align-self: center;
+    user-select: none;
+    font-weight: 400;
+  }
+
+  /* depth sizing — em ratios compound through nesting, so zooming the root
+     font-size re-lays-out real text at real pixel size (always crisp) */
+  .d1 { font-size: 1em;    background: #fcfbf9; }
+  .d2 { font-size: 0.525em; background: #ffffff; }
+  .d3 { font-size: 0.524em; background: #fcfbf9; }
+  .d4 { font-size: 0.545em; background: #ffffff; }
+  .d5 { font-size: 0.533em; background: #fcfbf9; }
+  .d6 { font-size: 0.562em; background: #ffffff; }
+  .d7 { font-size: 0.55em;  background: #fcfbf9; border-color: #ccc8c0; }
+  .d8 { font-size: 0.55em;  background: #ffffff; border-color: #d5d1c9; }
+
+  /* leaf chips (no children) read as solid tags */
+  .card.leaf { background: #f1efe9; border-color: #c9c4ba; }
+  .card.leaf > .title { color: #4a463f; font-weight: 500; }
+
+  /* ---- chrome ---- */
+  .hud {
+    position: fixed; z-index: 10;
+    font-size: 12px; color: #8a857c;
+    background: rgba(255,255,255,.85);
+    border: 1px solid #dedad2; border-radius: 6px;
+    padding: 5px 10px;
+    user-select: none;
+  }
+  #hint  { left: 12px;  bottom: 12px; }
+  #zoom  { right: 12px; bottom: 12px; font-variant-numeric: tabular-nums; }
+  #reset { right: 12px; top: 12px; cursor: pointer; }
+  #reset:hover { color: #2b2926; }
+</style>
+</head>
+<body>
+
+<div id="viewport">
+  <div id="world"></div>
+</div>
+<div class="hud" id="hint">drag / scroll to pan &nbsp;·&nbsp; pinch / ⌘-scroll to zoom &nbsp;·&nbsp; double-click to dive &nbsp;·&nbsp; covered boxes open as you zoom</div>
+<div class="hud" id="zoom">100%</div>
+<div class="hud" id="reset">reset view</div>
+
+<script>
+/* ---------------- data: 6 layers. flow=true → arrows between children ---------------- */
+const tree = {
+  label: "GTM", flow: true, children: [
+
+    { label: "Marketing", children: [
+      { label: "Content Engine", flow: true, children: [
+        { label: "Ideate", children: [
+          { label: "Trend Scout", children: [ { label: "Signals" }, { label: "Dossiers" } ]},
+          { label: "Niche Research", children: [ { label: "Pain Points" }, { label: "Benchmarks" } ]},
+        ]},
+        { label: "Produce", flow: true, children: [
+          { label: "Script", children: [ { label: "Hook" }, { label: "Outline" } ]},
+          { label: "Shoot", children: [ { label: "Studio" }, { label: "Screen" } ]},
+          { label: "Edit", children: [ { label: "Cut" }, { label: "Captions" } ]},
+        ]},
+        { label: "Distribute", children: [
+          { label: "YouTube", children: [ { label: "Long-form" }, { label: "Shorts" } ]},
+          { label: "LinkedIn", children: [ { label: "Posts" }, { label: "Clips" } ]},
+        ]},
+      ]},
+      { label: "VSL Production", flow: true, children: [
+        { label: "Research", children: [
+          { label: "Use Cases", children: [ { label: "Ops" }, { label: "Sales-side" } ]},
+        ]},
+        { label: "Script", children: [
+          { label: "Angle", children: [ { label: "COI" }, { label: "Proof" } ]},
+        ]},
+        { label: "Shoot", children: [
+          { label: "Batch", children: [ { label: "Sunday AM" }, { label: "3 per Avatar" } ]},
+        ]},
+        { label: "Deliver", children: [
+          { label: "Embed", children: [ { label: "Landing Page" }, { label: "Email" } ]},
+        ]},
+      ]},
+      { label: "Lead Magnets", children: [
+        { label: "Mini-Audit", children: [
+          { label: "Checklist", children: [ { label: "Questions" }, { label: "Scoring" } ]},
+        ]},
+        { label: "Guides", children: [
+          { label: "AI for Solar", children: [ { label: "Course" }, { label: "One-pagers" } ]},
+        ]},
+      ]},
+    ]},
+
+    { label: "Sales", flow: true, children: [
+      { label: "Lead Sourcing", flow: true, children: [
+        { label: "Scrape", children: [
+          { label: "Apollo", children: [ { label: "Wrapper" }, { label: "Native" } ]},
+          { label: "Maps", children: [ { label: "Places" }, { label: "Reviews" } ]},
+          { label: "Triggers", children: [ { label: "Hiring" }, { label: "Permits" } ]},
+        ]},
+        { label: "Enrich", children: [
+          { label: "Signals", children: [ { label: "Size" }, { label: "Volume" } ]},
+          { label: "Contacts", children: [ { label: "C-suite" }, { label: "Ops Lead" } ]},
+        ]},
+        { label: "Dedupe", flow: true, children: [
+          { label: "Exclusion List", children: [ { label: "CSV" }, { label: "History" } ]},
+          { label: "CRM Match", children: [
+            { label: "Domain", flow: true, children: [
+              { label: "Normalize", children: [ { label: "Strip www" }, { label: "Lowercase" } ]},
+              { label: "Compare", children: [ { label: "Exact" }, { label: "Fuzzy" } ]},
+            ]},
+            { label: "Contact", flow: true, children: [
+              { label: "Email", children: [ { label: "Verify" }, { label: "Match" } ]},
+              { label: "Name", children: [ { label: "Split" }, { label: "Score" } ]},
+            ]},
+          ]},
+        ]},
+        { label: "Load", children: [
+          { label: "Instantly", children: [ { label: "Lists" }, { label: "Variables" } ]},
+        ]},
+      ]},
+      { label: "Copy", children: [
+        { label: "Angles", children: [
+          { label: "COI", children: [ { label: "$ Lost" }, { label: "Hours" } ]},
+          { label: "Benchmarks", children: [ { label: "CPL" }, { label: "Margins" } ]},
+        ]},
+        { label: "Variants", children: [
+          { label: "A/B", children: [ { label: "Data-led" }, { label: "Story-led" } ]},
+          { label: "Personalization", children: [ { label: "First Line" }, { label: "Company" } ]},
+        ]},
+      ]},
+      { label: "Deliverability", children: [
+        { label: "Warmup", children: [
+          { label: "Accounts", children: [ { label: "60 Inboxes" }, { label: "Rotation" } ]},
+        ]},
+        { label: "Inbox Health", children: [
+          { label: "Monitoring", children: [ { label: "Bounces" }, { label: "Spam Rate" } ]},
+        ]},
+      ]},
+      { label: "Follow-up", flow: true, children: [
+        { label: "Reply Triage", children: [
+          { label: "Sentiment", children: [ { label: "Interested" }, { label: "Not Now" } ]},
+        ]},
+        { label: "VSL Send", children: [
+          { label: "Delivery", children: [ { label: "Send" }, { label: "Track" } ]},
+        ]},
+        { label: "Booking", children: [
+          { label: "Calendar", children: [ { label: "Audit Call" }, { label: "Prep Doc" } ]},
+        ]},
+      ]},
+    ]},
+
+    { label: "CS", flow: true, children: [
+      { label: "Onboarding", flow: true, children: [
+        { label: "Kickoff", children: [
+          { label: "Stakeholders", children: [ { label: "Decision Maker" }, { label: "Ops Team" } ]},
+        ]},
+        { label: "Scope", children: [
+          { label: "Workflows", children: [ { label: "Interviews" }, { label: "Mapping" } ]},
+        ]},
+        { label: "Setup", children: [
+          { label: "Workspace", children: [ { label: "Agents" }, { label: "Channels" } ]},
+        ]},
+      ]},
+      { label: "Delivery", flow: true, children: [
+        { label: "Build", children: [
+          { label: "Agents", children: [ { label: "Skills" }, { label: "Tools" } ]},
+        ]},
+        { label: "Test", children: [
+          { label: "Validation", children: [ { label: "3x Prod" }, { label: "Sign-off" } ]},
+        ]},
+        { label: "Handoff", children: [
+          { label: "Training", children: [ { label: "Team Demo" }, { label: "Docs" } ]},
+        ]},
+      ]},
+      { label: "Retention", children: [
+        { label: "Check-ins", children: [
+          { label: "Cadence", children: [ { label: "Weekly" }, { label: "QBR" } ]},
+        ]},
+        { label: "Expansion", children: [
+          { label: "Signals", children: [ { label: "Usage" }, { label: "New Workflows" } ]},
+        ]},
+        { label: "Referrals", children: [
+          { label: "Asks", children: [ { label: "Case Study" }, { label: "Intro" } ]},
+        ]},
+      ]},
+    ]},
+  ],
+};
+
+/* ---------------- render ---------------- */
+/* auto-extend every 6-deep leaf with two more layers so the whole canvas is 8 deep */
+const PAIRS = [["Process", "Data"], ["Steps", "Checks"], ["Tool", "Owner"]];
+const SUBS  = [["Spec", "Status"], ["Manual", "Auto"], ["Now", "Target"]];
+let seed = 0;
+function deepen(node, depth) {
+  if (!node.children) {
+    if (depth === 6) {
+      node.children = PAIRS[seed++ % PAIRS.length].map((l) => ({ label: l }));
+      node.children.forEach((c) => {
+        c.children = SUBS[seed++ % SUBS.length].map((l) => ({ label: l }));
+      });
+    }
+    return;
+  }
+  node.children.forEach((c) => deepen(c, depth + 1));
+}
+deepen(tree, 1);
+
+function renderCard(node, depth) {
+  const el = document.createElement("div");
+  el.className = `card d${Math.min(depth, 8)}` + (node.children ? "" : " leaf");
+  const title = document.createElement("div");
+  title.className = "title";
+  title.textContent = node.label;
+  el.appendChild(title);
+  if (node.children) {
+    const kids = document.createElement("div");
+    kids.className = "children";
+    // chunk children into rows (~sqrt) so containers grow tall, not into one strip;
+    // flows snake: → within a row, ↳ opening each continuation row
+    const n = node.children.length;
+    const perRow = n <= 2 ? n : Math.ceil(Math.sqrt(n));
+    for (let r = 0; r < n; r += perRow) {
+      const row = document.createElement("div");
+      row.className = "row";
+      if (node.flow && r > 0) {
+        const w = document.createElement("div");
+        w.className = "rowarrow";
+        w.textContent = "↳";
+        row.appendChild(w);
+      }
+      node.children.slice(r, r + perRow).forEach((child, i) => {
+        if (node.flow && i > 0) {
+          const a = document.createElement("div");
+          a.className = "arrow";
+          a.textContent = "→";
+          row.appendChild(a);
+        }
+        row.appendChild(renderCard(child, depth + 1));
+      });
+      kids.appendChild(row);
+    }
+    el.appendChild(kids);
+  }
+  return el;
+}
+
+const world = document.getElementById("world");
+const viewport = document.getElementById("viewport");
+world.appendChild(renderCard(tree, 1));
+
+/* ---------------- semantic zoom (LOD): cover interiors your eyes can't read ----------------
+   A card's interior is visible only while its title renders >= LOD_T px on screen.
+   Below that, the card is a solid "covered box" — zooming in lifts the cover. */
+const RATIOS = [1, 0.525, 0.524, 0.545, 0.533, 0.562, 0.55, 0.55];
+const PROD = [];
+RATIOS.forEach((r, i) => PROD.push((i === 0 ? 1 : PROD[i - 1]) * r));
+const LOD_T = 17; /* px of parent title at which its children become visible (~3 layers visible) */
+
+const lod = document.createElement("style");
+let lodCss = "";
+for (let k = 1; k <= 8; k++) {
+  const hide = [];
+  for (let j = k + 1; j <= 8; j++) hide.push(`#world.open-${k} .d${j} > .children`);
+  if (hide.length) lodCss += hide.join(",") + "{visibility:hidden;opacity:0}\n";
+  if (k < 8)
+    lodCss += `#world.open-${k} .card.d${k + 1}{background:#e9e6df;border-color:#c9c4ba}\n` +
+              `#world.open-${k} .card.d${k + 1} .card{background:#e9e6df;border-color:#c9c4ba}\n`;
+}
+lod.textContent = lodCss;
+document.head.appendChild(lod);
+
+let lastOpen = 0;
+function applyLOD() {
+  let openMax = 1;
+  for (let d = 1; d <= 8; d++) if (BASE * rz * PROD[d - 1] >= LOD_T) openMax = d;
+  if (openMax !== lastOpen) {
+    if (lastOpen) world.classList.remove("open-" + lastOpen);
+    world.classList.add("open-" + openMax);
+    lastOpen = openMax;
+  }
+}
+
+/* ---------------- inertial camera: inputs set a target, rAF glides toward it ---------------- */
+const BASE = 40; /* px font-size of the root card at 100% */
+const Z_MIN = 0.05, Z_MAX = 120;
+let tx = 0, ty = 0, z = 1;      /* target camera */
+let rtx = 0, rty = 0, rz = 1;   /* rendered camera */
+let rafId = null, lastT = 0;
+
+function render() {
+  world.style.fontSize = (BASE * rz) + "px";
+  world.style.transform = `translate(${rtx}px, ${rty}px)`;
+  applyLOD();
+  document.getElementById("zoom").textContent = Math.round(rz * 100) + "%";
+}
+
+function tick(t) {
+  const dt = lastT ? Math.min(t - lastT, 50) : 16;
+  lastT = t;
+  const k = 1 - Math.exp(-dt / 110); /* time-based easing, ~110ms half-life */
+  rtx += (tx - rtx) * k;
+  rty += (ty - rty) * k;
+  rz  += (z - rz) * k;
+  if (Math.abs(z - rz) / z < 0.001 && Math.abs(tx - rtx) < 0.2 && Math.abs(ty - rty) < 0.2) {
+    rtx = tx; rty = ty; rz = z;
+    render();
+    rafId = null; lastT = 0;
+    return;
+  }
+  render();
+  rafId = requestAnimationFrame(tick);
+}
+function kick() { if (!rafId) rafId = requestAnimationFrame(tick); }
+
+function zoomAt(mx, my, factor) {
+  const nz = Math.min(Z_MAX, Math.max(Z_MIN, z * factor));
+  const f = nz / z;
+  tx = mx - (mx - tx) * f;
+  ty = my - (my - ty) * f;
+  z = nz;
+  kick();
+}
+
+/* pans are 1:1 direct (lag on drag feels wrong); only zoom glides */
+function panBy(dx, dy) {
+  tx += dx; ty += dy; rtx += dx; rty += dy;
+  if (!rafId) render();
+}
+
+function fitView(instant) {
+  const root = world.firstElementChild;
+  const w = root.offsetWidth / rz, h = root.offsetHeight / rz; /* measure at current zoom, normalize */
+  const vw = viewport.clientWidth, vh = viewport.clientHeight;
+  z = Math.min(vw / (w + 120), vh / (h + 120), 4);
+  tx = (vw - w * z) / 2;
+  ty = (vh - h * z) / 2;
+  if (instant) { rtx = tx; rty = ty; rz = z; render(); }
+  else kick();
+}
+
+/* wheel: pinch / ctrl|cmd+scroll = zoom toward cursor; plain scroll = pan (Figma convention) */
+viewport.addEventListener("wheel", (e) => {
+  e.preventDefault();
+  if (e.ctrlKey || e.metaKey) {
+    zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY * 0.012));
+  } else {
+    panBy(-e.deltaX, -e.deltaY);
+  }
+}, { passive: false });
+
+/* drag to pan */
+let dragging = false, lx = 0, ly = 0;
+viewport.addEventListener("pointerdown", (e) => {
+  dragging = true; lx = e.clientX; ly = e.clientY;
+  viewport.classList.add("panning");
+  viewport.setPointerCapture(e.pointerId);
+});
+viewport.addEventListener("pointermove", (e) => {
+  if (!dragging) return;
+  panBy(e.clientX - lx, e.clientY - ly);
+  lx = e.clientX; ly = e.clientY;
+});
+viewport.addEventListener("pointerup", () => { dragging = false; viewport.classList.remove("panning"); });
+
+/* double-click: glide 2.5x deeper toward cursor */
+viewport.addEventListener("dblclick", (e) => zoomAt(e.clientX, e.clientY, 2.5));
+
+document.getElementById("reset").addEventListener("click", () => fitView(false));
+window.addEventListener("resize", () => fitView(true));
+render();          /* establish base font before measuring */
+fitView(true);
+</script>
+</body>
+</html>
