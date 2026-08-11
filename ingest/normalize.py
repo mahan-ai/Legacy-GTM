@@ -1,0 +1,312 @@
+"""
+Station 1 — Map + Clean.
+
+Turns a source CSV row into canonical fields, then runs the 13 checks from
+`docs/ingest-flow.md`. Checks are one of two kinds:
+
+  DENY    the row never reaches Attio. Nothing is written, so nothing has to be
+          cleaned up later.
+  MODIFY  the value is repaired in place and the row continues.
+
+Every drop records a reason, because "2,000 in, 1,400 out" is only useful if you
+can say where the other 600 went.
+"""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from urllib.parse import urlsplit
+
+# Mail we should never write to. A shared inbox is not a person, and outreach to
+# one burns the domain for the person we actually wanted.
+ROLE_LOCALPARTS = {
+    "info", "sales", "admin", "support", "contact", "hello", "help", "office",
+    "team", "marketing", "billing", "accounts", "accounting", "hr", "jobs",
+    "careers", "noreply", "no-reply", "donotreply", "webmaster", "postmaster",
+    "enquiries", "inquiries", "service", "customerservice", "mail", "general",
+}
+
+# A personal mailbox tells us nothing about a company, so we must not invent one
+# from the domain — otherwise "gmail.com" becomes an account with 400 employees.
+FREE_EMAIL_DOMAINS = {
+    "gmail.com", "yahoo.com", "hotmail.com", "outlook.com", "aol.com",
+    "icloud.com", "me.com", "mac.com", "live.com", "msn.com", "protonmail.com",
+    "proton.me", "gmx.com", "yandex.com", "zoho.com", "mail.com", "comcast.net",
+    "verizon.net", "sbcglobal.net", "att.net", "bellsouth.net", "cox.net",
+}
+
+NAME_PREFIXES = {"mr", "mrs", "ms", "miss", "dr", "prof", "sir", "rev"}
+NAME_SUFFIXES = {
+    "jr", "sr", "ii", "iii", "iv", "mba", "phd", "md", "cpa", "esq", "pmp",
+    "cfa", "rn", "dds", "jd", "ma", "ms", "bs", "ba", "cfp", "crs", "gri", "abr",
+}
+# Stripped for *matching* only — the legal name stays on the record.
+COMPANY_SUFFIXES = {
+    "inc", "llc", "ltd", "limited", "corp", "corporation", "co", "company",
+    "lp", "llp", "plc", "gmbh", "pty", "pc", "pa", "group", "holdings",
+}
+
+EMAIL_RE = re.compile(r"^[^@\s,;]+@[^@\s,;]+\.[a-z]{2,}$", re.I)
+# At least one dot and a plausible TLD. A domain is a matching key, so a
+# malformed one silently fails to match rather than failing loudly.
+DOMAIN_RE = re.compile(r"^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$", re.I)
+
+
+@dataclass
+class Row:
+    """One canonical row on its way through the pipeline."""
+
+    source_index: int
+    raw: dict
+    name: str | None = None
+    first_name: str | None = None
+    last_name: str | None = None
+    email: str | None = None
+    linkedin: str | None = None
+    job_title: str | None = None
+    seniority: str | None = None
+    role_type: str | None = None
+    company_name: str | None = None
+    company_domain: str | None = None
+    company_match_key: str | None = None
+    niche_hint: str | None = None
+    sub_niche_hint: str | None = None
+    company_attrs: dict = field(default_factory=dict)
+    # populated downstream
+    person_record: dict | None = None
+    company_record: dict | None = None
+    review_reason: str | None = None
+    domain_mismatch: tuple | None = None
+
+    @property
+    def is_company_only(self) -> bool:
+        """No identifiable person — the row describes a company and nothing else."""
+        return not (self.email or self.linkedin)
+
+
+@dataclass
+class Dropped:
+    source_index: int
+    reason: str
+    detail: str = ""
+
+
+# ------------------------------------------------------------------ modifiers
+
+
+def clean_email(raw: str | None) -> str | None:
+    if not raw:
+        return None
+    e = raw.strip().lower()
+    # Some sources ship several addresses in one cell; the first is the primary.
+    for sep in (",", ";", " "):
+        if sep in e:
+            e = e.split(sep)[0].strip()
+    return e or None
+
+
+def clean_linkedin(raw: str | None) -> str | None:
+    """Canonical form: `https://www.linkedin.com/in/slug` — lowercase, no query
+    string, no trailing slash.
+
+    The `www.` is kept deliberately. Every one of the 277 LinkedIn URLs sampled
+    from Attio is stored `https://www.`, and the resolver matches on exact
+    string. Canonicalising to a bare host would mean no scraped row ever matches
+    an existing person by LinkedIn — the cascade silently degrades to email-only,
+    which is precisely the single-key fragility that duplicated Victor
+    Valenzuela. Match the data that exists; don't impose a tidier format on it.
+    """
+    if not raw:
+        return None
+    u = raw.strip().lower()
+    if not u:
+        return None
+    if u.startswith("//"):
+        u = "https:" + u
+    elif not u.startswith(("http://", "https://")):
+        u = "https://" + u
+    parts = urlsplit(u)
+    host = parts.netloc
+    if not host.replace("www.", "").endswith("linkedin.com"):
+        return None
+    path = parts.path.rstrip("/")
+    if not path:
+        return None
+    # Country subdomains (uk.linkedin.com, de.linkedin.com) address the same
+    # profile; fold them so one person isn't two records.
+    return f"https://www.linkedin.com{path}"
+
+
+def linkedin_variants(url: str | None) -> list[str]:
+    """Forms to try when resolving, most likely first.
+
+    Records predating any canonicalisation may carry the http:// or bare-host
+    spelling, so a lookup tries the alternates before concluding the person is
+    new. Costs at most a few extra reads and prevents a duplicate.
+    """
+    if not url:
+        return []
+    path = urlsplit(url).path
+    return [
+        url,
+        f"http://www.linkedin.com{path}",
+        f"https://linkedin.com{path}",
+        f"https://www.linkedin.com{path}/",
+    ]
+
+
+def clean_domain(raw: str | None) -> str | None:
+    """Bare registrable host: no protocol, no www, no path, no port.
+
+    Returns None for anything that can't be a real domain. This matters more
+    than it looks: the domain is a *matching key*, so a malformed one doesn't
+    just store badly, it silently fails to match and the company is created
+    again. The real Ample Leads file contains `cgpincrecom` — a dot lost
+    somewhere upstream — which would otherwise have become its own account.
+    """
+    if not raw:
+        return None
+    d = raw.strip().lower()
+    if not d:
+        return None
+    if "@" in d:  # somebody put an email in the website column
+        d = d.split("@", 1)[1]
+    if "//" not in d:
+        d = "//" + d
+    host = urlsplit(d).netloc or urlsplit(d).path
+    host = host.split("/")[0].split("?")[0].split(":")[0]
+    if host.startswith("www."):
+        host = host[4:]
+    if not host or not DOMAIN_RE.match(host):
+        return None
+    return host
+
+
+def clean_person_name(raw: str | None) -> tuple[str | None, str | None, str | None]:
+    """Returns (full, first, last). Fixes ALL CAPS, strips titles and suffixes."""
+    if not raw:
+        return None, None, None
+    text = re.sub(r"\s+", " ", raw.strip())
+    if not text:
+        return None, None, None
+    # ALL CAPS and all-lowercase both come out of scrapers; title-case them.
+    # Mixed case is left alone so "McDonald" and "van der Berg" survive.
+    if text.isupper() or text.islower():
+        text = text.title()
+    tokens = [t for t in text.split(" ") if t]
+    keep = []
+    for i, tok in enumerate(tokens):
+        bare = tok.strip(".,").lower()
+        if i == 0 and bare in NAME_PREFIXES:
+            continue
+        if bare in NAME_SUFFIXES:
+            continue
+        keep.append(tok.strip(","))
+    if not keep:
+        return None, None, None
+    full = " ".join(keep)
+    return full, keep[0], (keep[-1] if len(keep) > 1 else None)
+
+
+def clean_job_title(raw: str | None) -> str | None:
+    if not raw:
+        return None
+    t = re.sub(r"\s+", " ", raw.strip())
+    # "VP Operations at Acme Corp" -> "VP Operations"
+    t = re.split(r"\s+(?:at|@|\|)\s+", t, maxsplit=1)[0]
+    return t.strip(" -|,") or None
+
+
+def company_match_key(name: str | None) -> str | None:
+    """Normalized company name for matching only. Never written to a record."""
+    if not name:
+        return None
+    t = re.sub(r"[^a-z0-9 ]+", " ", name.lower())
+    tokens = [w for w in t.split() if w and w not in COMPANY_SUFFIXES]
+    return " ".join(tokens) or None
+
+
+# --------------------------------------------------------------------- checks
+
+
+def _is_profile_url(url: str) -> bool:
+    """Only /in/ profiles. Company pages and legacy /pub/ links are not people."""
+    path = urlsplit(url).path
+    return path.startswith("/in/") and len(path) > len("/in/")
+
+
+def normalize(raw_rows: list[dict], mapping) -> tuple[list[Row], list[Dropped]]:
+    """Map + clean a whole file. Returns (kept, dropped)."""
+    kept: list[Row] = []
+    dropped: list[Dropped] = []
+    seen_email: dict[str, int] = {}
+    seen_linkedin: dict[str, int] = {}
+
+    for i, raw in enumerate(raw_rows):
+        row = mapping.to_row(i, raw)
+
+        # -- MODIFY ---------------------------------------------------------
+        row.email = clean_email(row.email)
+        row.linkedin = clean_linkedin(row.linkedin)
+        row.name, row.first_name, row.last_name = clean_person_name(row.name)
+        row.job_title = clean_job_title(row.job_title)
+        row.company_domain = clean_domain(row.company_domain)
+
+        # -- DENY: email must be well-formed if present ----------------------
+        if row.email and not EMAIL_RE.match(row.email):
+            dropped.append(Dropped(i, "email_malformed", row.email))
+            continue
+
+        local, _, email_domain = (row.email or "").partition("@")
+
+        # -- DENY: role accounts --------------------------------------------
+        if row.email and local.split("+")[0] in ROLE_LOCALPARTS:
+            dropped.append(Dropped(i, "role_account", row.email))
+            continue
+
+        # -- DENY: LinkedIn present but not a person profile -----------------
+        if row.linkedin and not _is_profile_url(row.linkedin):
+            dropped.append(Dropped(i, "linkedin_not_profile", row.linkedin))
+            row.linkedin = None
+            if not row.email:
+                continue
+
+        # -- MODIFY: derive domain from email when the source gave none ------
+        free_provider = email_domain in FREE_EMAIL_DOMAINS
+        if not row.company_domain and email_domain and not free_provider:
+            row.company_domain = email_domain
+        # A personal mailbox is not evidence of a company. Better a person with
+        # no company than 400 people hanging off "gmail.com".
+        if free_provider and row.company_domain in FREE_EMAIL_DOMAINS:
+            row.company_domain = None
+
+        row.company_match_key = company_match_key(row.company_name)
+
+        # -- DENY: not enough to identify anyone -----------------------------
+        # A company-only row is legitimate; a row with neither a person key nor
+        # a company is not.
+        if not (row.email or row.linkedin):
+            if not (row.company_domain or row.company_name):
+                dropped.append(Dropped(i, "no_identifiers"))
+                continue
+        elif not row.name:
+            dropped.append(Dropped(i, "missing_name"))
+            continue
+
+        # -- DENY: same person twice in one file ------------------------------
+        dupe_of = None
+        if row.email and row.email in seen_email:
+            dupe_of = seen_email[row.email]
+        elif row.linkedin and row.linkedin in seen_linkedin:
+            dupe_of = seen_linkedin[row.linkedin]
+        if dupe_of is not None:
+            dropped.append(Dropped(i, "in_batch_duplicate", f"row {dupe_of}"))
+            continue
+        if row.email:
+            seen_email[row.email] = i
+        if row.linkedin:
+            seen_linkedin[row.linkedin] = i
+
+        kept.append(row)
+
+    return kept, dropped

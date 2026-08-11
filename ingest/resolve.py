@@ -1,0 +1,367 @@
+"""
+Station 2 — Match.
+
+One resolver, two callers: the bulk CSV path and the event path (Instantly and
+HeyReach webhooks). If these ever diverge into two implementations they will
+drift, and the drift shows up as duplicate people nobody notices for months.
+
+**People resolve in cascade order, first hit wins:**
+
+  1. LinkedIn URL   most reliable key on scraped leads
+  2. Email          catches people already known from email campaigns
+  3. Name + domain  fuzzy — never auto-merges, always goes to review
+
+The order was paid for. Victor Valenzuela already existed under his email with
+no LinkedIn URL on the record; a LinkedIn-only match created a duplicate, and
+cleaning it up meant repointing five activity rows, merging status by hand, and
+deleting the copy. A single-key resolver corrupts quietly.
+
+**Companies resolve in two tiers:**
+
+  1. Domain            exact
+  2. The matched person's existing employer
+
+Tier 2 was not in the original design, which assumed "the domain is the unique
+key". It isn't. Re-running an already-ingested list, 336 companies looked new
+purely because the scraper reported a different domain than the record holds —
+Ashford Hospitality Trust as `ahtreit.com` against a stored `ashfordinc.com`.
+Creating on a domain miss alone would have produced 336 duplicate accounts.
+
+A confidently matched person's employer is better evidence than a scraped domain
+string. The mismatched domain is recorded for review rather than merged in: a
+franchise office and its national brand are genuinely different accounts, and
+the CSV cannot tell us which case this is.
+
+**Conflict is not a match.** If LinkedIn points at person A and email at person
+B, we have two different people and no way to know which the row describes.
+That goes to review. Guessing here merges two real humans into one record, which
+is materially worse than doing nothing.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+from .attio import Attio
+from .normalize import company_match_key, linkedin_variants
+
+PEOPLE = "people"
+COMPANIES = "companies"
+
+
+@dataclass
+class Resolution:
+    record: dict | None = None
+    matched_by: str | None = None       # linkedin | email | name_domain | domain
+    needs_review: bool = False
+    reason: str | None = None
+
+    @property
+    def matched(self) -> bool:
+        return self.record is not None and not self.needs_review
+
+
+class Resolver:
+    """Caches lookups for the life of one batch.
+
+    A 2,000-row file typically carries only a few hundred distinct companies, so
+    without a cache we'd issue thousands of identical domain queries and spend
+    the run waiting on the rate limiter.
+    """
+
+    def __init__(self, attio: Attio) -> None:
+        self.attio = attio
+        self._by_linkedin: dict[str, dict | None] = {}
+        self._by_email: dict[str, dict | None] = {}
+        self._by_domain: dict[str, dict | None] = {}
+        self._people_by_key: dict[str, list[dict]] | None = None
+        self._variants_tried: set[str] = set()
+        self.preloaded = False
+        self._by_id: dict[str, dict] | None = None
+        self.stats: dict[str, int] = {}
+
+    def _tick(self, key: str) -> None:
+        self.stats[key] = self.stats.get(key, 0) + 1
+
+    # --------------------------------------------------------------- preload
+
+    def preload(self, progress=None) -> None:
+        """Index every person and company up front, for bulk runs.
+
+        Per-row lookups cost three sequential round trips — company domain,
+        LinkedIn, email — at roughly a second each. That's 3.2s a row, so a
+        2,000-row file takes about 106 minutes, essentially all of it waiting.
+
+        Reading both objects once costs ~85 paged calls (~90s) and makes every
+        subsequent lookup a dict hit. Same trade the screener makes with
+        enrollments.
+
+        Deliberately NOT called by the event path: a webhook resolving one
+        person should query for that person, not read the whole CRM.
+        """
+        if progress:
+            progress("indexing companies")
+        for record in self.attio.query(COMPANIES):
+            for entry in (record.get("values") or {}).get("domains") or []:
+                domain = entry.get("domain")
+                if domain:
+                    self._by_domain.setdefault(domain.lower(), record)
+
+        if progress:
+            progress("indexing people")
+        for record in self.attio.query(PEOPLE):
+            url = Attio.value(record, "linkedin")
+            if url:
+                self._by_linkedin.setdefault(url.strip().lower(), record)
+            for entry in (record.get("values") or {}).get("email_addresses") or []:
+                email = entry.get("email_address")
+                if email:
+                    self._by_email.setdefault(email.strip().lower(), record)
+            key = self._name_key(Attio.value(record, "name"))
+            if key:
+                if self._people_by_key is None:
+                    self._people_by_key = {}
+                self._people_by_key.setdefault(key, []).append(record)
+
+        self.preloaded = True
+        if progress:
+            progress(
+                f"indexed {len(self._by_domain)} domains, "
+                f"{len(self._by_email)} emails, {len(self._by_linkedin)} linkedin urls"
+            )
+
+    # ------------------------------------------------------------- companies
+
+    def company(self, domain: str | None, name: str | None = None) -> Resolution:
+        if not domain:
+            # Without a domain we have no unique key. Matching a company on name
+            # alone merges "Summit Properties" in Denver with the unrelated one
+            # in Tampa, so we decline and let the caller create or review.
+            return Resolution(needs_review=bool(name), reason="company_no_domain")
+        if domain not in self._by_domain and not self.preloaded:
+            self._by_domain[domain] = self.attio.resolve_by(COMPANIES, "domains", domain)
+        record = self._by_domain.get(domain)
+        self._tick("company_matched" if record else "company_new")
+        return Resolution(record=record, matched_by="domain" if record else None)
+
+    def company_of(self, person: dict | None) -> dict | None:
+        """The company a person is already linked to, if any.
+
+        Needs the company index, so it only works after preload() — the event
+        path fetches the single record instead.
+        """
+        if not person:
+            return None
+        links = (person.get("values") or {}).get("company") or []
+        if not links:
+            return None
+        target = links[0].get("target_record_id")
+        if not target:
+            return None
+        if self._by_id is None:
+            self._by_id = {
+                Attio.record_id(r): r for r in self._by_domain.values() if r
+            }
+        if target in self._by_id:
+            return self._by_id[target]
+        if self.preloaded:
+            # Indexed by domain, so a company with no domain at all is absent.
+            return None
+        found = self.attio._request("GET", f"/objects/companies/records/{target}")
+        return found.get("data") if found else None
+
+    def remember_company(self, domain: str | None, record: dict | None) -> None:
+        """Seed the cache after a create, so later rows in the same file reuse it
+        instead of creating the company a second time."""
+        if domain and record:
+            self._by_domain[domain] = record
+
+    # ---------------------------------------------------------------- people
+
+    def person(
+        self,
+        linkedin: str | None = None,
+        email: str | None = None,
+        name: str | None = None,
+        company_domain: str | None = None,
+    ) -> Resolution:
+        # Canonical spelling first. Every LinkedIn URL sampled from Attio uses
+        # it, so this is one call on the overwhelming majority of rows.
+        by_linkedin = self._person_by_linkedin(linkedin) if linkedin else None
+        by_email = self._person_by_email(email) if email else None
+
+        # Only when BOTH keys miss is it worth probing historical URL spellings.
+        # Doing it eagerly cost four sequential round trips per row — ~0.5s each,
+        # which turned a 2,000-row file into hours. Here it runs on the handful
+        # of rows that would otherwise be created as duplicates.
+        if linkedin and not by_linkedin and not by_email:
+            by_linkedin = self._person_by_linkedin(linkedin, try_variants=True)
+
+        # Both keys hit, different records: two real people, no way to tell which
+        # this row is. Never merge.
+        if by_linkedin and by_email:
+            if Attio.record_id(by_linkedin) != Attio.record_id(by_email):
+                self._tick("conflict")
+                return Resolution(
+                    record=by_linkedin,
+                    needs_review=True,
+                    reason=(
+                        f"linkedin matches {Attio.record_id(by_linkedin)} but "
+                        f"email matches {Attio.record_id(by_email)}"
+                    ),
+                )
+            self._tick("matched_linkedin")
+            return Resolution(record=by_linkedin, matched_by="linkedin")
+
+        if by_linkedin:
+            self._tick("matched_linkedin")
+            return Resolution(record=by_linkedin, matched_by="linkedin")
+        if by_email:
+            self._tick("matched_email")
+            return Resolution(record=by_email, matched_by="email")
+
+        # Fuzzy tier. A name plus a company domain is suggestive, not conclusive
+        # — two people at one company can share a name. Surfaced for review,
+        # never merged automatically.
+        if name and company_domain:
+            candidate = self._person_by_name_domain(name, company_domain)
+            if candidate:
+                self._tick("review_name_domain")
+                return Resolution(
+                    record=candidate,
+                    needs_review=True,
+                    matched_by="name_domain",
+                    reason=f"name+domain only; no linkedin/email match on {Attio.record_id(candidate)}",
+                )
+
+        self._tick("person_new")
+        return Resolution()
+
+    def remember_person(
+        self, linkedin: str | None, email: str | None, record: dict | None
+    ) -> None:
+        if not record:
+            return
+        if linkedin:
+            self._by_linkedin[linkedin] = record
+        if email:
+            self._by_email[email] = record
+
+    # ------------------------------------------------------------- internals
+
+    def _person_by_linkedin(self, url: str, try_variants: bool = False) -> dict | None:
+        """Look up by LinkedIn URL.
+
+        An unmatched LinkedIn URL never fails loudly — it falls through to email,
+        and if email is also absent we create a duplicate. So the variant probe
+        exists, but it is opt-in (see `person()`) because it costs extra round
+        trips on every row that uses it.
+        """
+        _MISS = object()
+        cached = self._by_linkedin.get(url, _MISS)
+        # A cached *miss* still counts as cached — `.get(url) is None` would
+        # re-query every unmatched URL forever. Only re-look when we're being
+        # asked to widen the search and haven't already done so.
+        if cached is not _MISS and not (try_variants and url not in self._variants_tried):
+            return cached
+        # A preloaded index is complete: a key that isn't in it doesn't exist.
+        if self.preloaded and not try_variants:
+            return None
+
+        candidates = [url]
+        if try_variants:
+            self._variants_tried.add(url)
+            candidates = linkedin_variants(url)
+
+        found = None
+        for variant in candidates:
+            found = self.attio.resolve_by(PEOPLE, "linkedin", variant)
+            if found:
+                if variant != url:
+                    self._tick("matched_linkedin_variant")
+                break
+        self._by_linkedin[url] = found
+        return found
+
+    def _person_by_email(self, email: str) -> dict | None:
+        if email not in self._by_email:
+            if self.preloaded:
+                return None
+            self._by_email[email] = self.attio.resolve_by(PEOPLE, "email_addresses", email)
+        return self._by_email[email]
+
+    def _person_by_name_domain(self, name: str, domain: str) -> dict | None:
+        """Fuzzy tier, backed by one full read of people rather than a query per
+        row — Attio can't filter on 'name equals' cheaply, and a per-row search
+        on a 2,000-row file is thousands of calls for a handful of hits."""
+        if self._people_by_key is None:
+            self._people_by_key = {}
+            for record in ([] if self.preloaded else self.attio.query(PEOPLE)):
+                key = self._name_key(Attio.value(record, "name"))
+                if key:
+                    self._people_by_key.setdefault(key, []).append(record)
+
+        candidates = self._people_by_key.get(self._name_key(name) or "", [])
+        for record in candidates:
+            company = (record.get("values") or {}).get("company") or []
+            for link in company:
+                target = link.get("target_record_id")
+                cached = self._by_domain.get(domain)
+                if cached and target == Attio.record_id(cached):
+                    return record
+        # Exactly one person with this name anywhere is a weak but usable signal;
+        # more than one and we genuinely cannot tell them apart.
+        return candidates[0] if len(candidates) == 1 else None
+
+    @staticmethod
+    def _name_key(name: str | None) -> str | None:
+        if not name:
+            return None
+        return " ".join(name.lower().split()) or None
+
+
+def resolve_row(resolver: Resolver, row) -> tuple[Resolution, Resolution]:
+    """Resolve a normalized Row. Company first — a person's company reference
+    has to point at something that exists."""
+    company = resolver.company(row.company_domain, row.company_name)
+    row.company_record = company.record
+
+    if row.is_company_only:
+        return company, Resolution()
+
+    person = resolver.person(
+        linkedin=row.linkedin,
+        email=row.email,
+        name=row.name,
+        company_domain=row.company_domain,
+    )
+    row.person_record = person.record
+    if person.needs_review:
+        row.review_reason = person.reason
+
+    # Company tier 2: the matched person's existing employer.
+    #
+    # "Domain is the unique key" does not survive real data. On a list already
+    # ingested, 336 companies looked new purely because the scraper reported a
+    # different domain for a company Attio already has — Ashford Hospitality
+    # Trust as `ahtreit.com` when the record says `ashfordinc.com`, Realty ONE
+    # Group's national domain against a franchise office's. Creating on a domain
+    # miss alone would have produced 336 duplicate accounts.
+    #
+    # When we have confidently matched the person (LinkedIn or email), their
+    # existing employer outranks a domain string a scraper found. The mismatched
+    # domain is recorded for review, not merged in: a franchise office and its
+    # national brand are different accounts, and we cannot tell which case this
+    # is from the CSV alone.
+    if company.record is None and person.matched and row.company_domain:
+        linked = resolver.company_of(person.record)
+        if linked is not None:
+            row.company_record = linked
+            existing = [
+                d.get("domain")
+                for d in (linked.get("values") or {}).get("domains") or []
+            ]
+            row.domain_mismatch = (row.company_domain, existing)
+            resolver._tick("company_via_person_link")
+            company = Resolution(record=linked, matched_by="person_link")
+
+    return company, person

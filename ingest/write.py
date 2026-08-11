@@ -1,0 +1,231 @@
+"""
+Station 5 — Write.
+
+**Company first, then person.** A person's `company` reference has to point at a
+record that already exists, so the company is resolved-or-created first and its
+id threaded into the person write.
+
+**Merge-safe by default.** Existing values are never clobbered by scraped data:
+a field is only filled when it is currently blank. Scraped lists are stale and
+frequently wrong, and a human-corrected `job_title` losing to a scraper is a
+silent regression nobody reviews. `--overwrite` exists for when you mean it.
+
+All writes go through `Attio.merge()`, which is PUT-by-record-id: it touches
+only the fields sent, and never the `matching_attribute` upsert that clears
+omitted fields.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from datetime import date
+
+from .attio import Attio
+from .normalize import Row
+
+COMPANIES = "companies"
+PEOPLE = "people"
+
+# Attributes we may set from a scraped row. Anything not listed is never touched
+# by ingest — enrichment and human edits own the rest.
+COMPANY_FIELDS = ("name", "domains", "description", "source_list")
+PERSON_FIELDS = ("name", "email_addresses", "linkedin", "job_title", "seniority", "role_type")
+
+
+@dataclass
+class WriteStats:
+    companies_created: int = 0
+    companies_updated: int = 0
+    companies_unchanged: int = 0
+    people_created: int = 0
+    people_updated: int = 0
+    people_unchanged: int = 0
+    skipped_review: int = 0
+    failures: list[str] = field(default_factory=list)
+    filled: dict[str, int] = field(default_factory=dict)
+
+    def _fill(self, slug: str) -> None:
+        self.filled[slug] = self.filled.get(slug, 0) + 1
+
+
+def _has(record: dict, slug: str) -> bool:
+    return bool((record.get("values") or {}).get(slug))
+
+
+class Writer:
+    def __init__(
+        self,
+        attio: Attio,
+        resolver,
+        source_batch: str,
+        overwrite: bool = False,
+    ) -> None:
+        self.attio = attio
+        self.resolver = resolver
+        self.source_batch = source_batch
+        self.overwrite = overwrite
+        self.stats = WriteStats()
+        self.shared_domains: set[str] = set()
+
+    # ------------------------------------------------------------------ helper
+
+    def _merge_fields(self, record: dict, proposed: dict) -> dict:
+        """Drop anything that would overwrite an existing value."""
+        if self.overwrite:
+            return {k: v for k, v in proposed.items() if v not in (None, "", [])}
+        out = {}
+        for slug, value in proposed.items():
+            if value in (None, "", []):
+                continue
+            if _has(record, slug):
+                continue
+            out[slug] = value
+            self.stats._fill(slug)
+        return out
+
+    # -------------------------------------------------- learning new domains
+
+    def learn_domains(self, rows: list[Row]) -> tuple[int, int]:
+        """Teach Attio the alternate domains this batch revealed.
+
+        Companies genuinely have several domains — rebrands, regional sites,
+        franchise offices — and a scraper reports whichever one it hit. Matching
+        on a single stored domain therefore misses, and the miss looks like a new
+        company. Attio's `domains` is already a multiselect; it just isn't being
+        used (zero companies hold more than one today).
+
+        So the fix isn't cleverer matching, it's writing back what we learn: once
+        `ahtreit.com` sits on the Ashford record alongside `ashfordinc.com`, the
+        next run resolves it by domain and never reaches the fallback. Each
+        ingest makes the next one more accurate.
+
+        **The safety rule is a count, not a judgement.** A domain that resolves
+        to exactly one company in this batch is that company's alternate domain.
+        A domain that resolves to several is a *brand* domain — realtyonegroup.com
+        maps to 6 distinct franchise offices, coldwellbankerhomes.com to 3.
+        Writing a brand domain onto one office would make every future person at
+        any office resolve to that one record, so one bad merge would poison the
+        index permanently. Those are flagged and never written.
+
+        Returns (learned, skipped_as_shared).
+        """
+        owners: dict[str, set[str]] = {}
+        for row in rows:
+            if row.domain_mismatch and row.company_record:
+                owners.setdefault(row.domain_mismatch[0], set()).add(
+                    Attio.record_id(row.company_record)
+                )
+
+        learned, shared, done = 0, 0, set()
+        for row in rows:
+            if not (row.domain_mismatch and row.company_record):
+                continue
+            domain, existing = row.domain_mismatch
+            if len(owners.get(domain, ())) > 1:
+                shared += 1
+                self.shared_domains.add(domain)
+                continue
+            company_id = Attio.record_id(row.company_record)
+            if (company_id, domain) in done or domain in existing:
+                continue
+            done.add((company_id, domain))
+            # `domains` is a multiselect and merge() replaces it wholesale, so
+            # the full list has to be sent — not just the new value.
+            self.attio.merge(COMPANIES, company_id, {"domains": existing + [domain]})
+            learned += 1
+        return learned, shared
+
+    # ---------------------------------------------------------------- company
+
+    def write_company(self, row: Row) -> dict | None:
+        proposed = {}
+        if row.company_name:
+            proposed["name"] = row.company_name
+        if row.company_domain:
+            proposed["domains"] = [row.company_domain]
+        if self.source_batch:
+            proposed["source_list"] = self.source_batch
+
+        if row.company_record is None:
+            if not row.company_domain:
+                # No unique key means we cannot tell this company from another of
+                # the same name. Creating it guarantees a duplicate later.
+                return None
+            created = self.attio.create(COMPANIES, proposed)
+            self.stats.companies_created += 1
+            record = created["data"] if created else None
+            self.resolver.remember_company(row.company_domain, record)
+            row.company_record = record
+            return record
+
+        record = row.company_record
+        values = self._merge_fields(record, proposed)
+        if values:
+            self.attio.merge(COMPANIES, Attio.record_id(record), values)
+            self.stats.companies_updated += 1
+        else:
+            self.stats.companies_unchanged += 1
+        return record
+
+    # ----------------------------------------------------------------- person
+
+    def write_person(self, row: Row, company: dict | None) -> dict | None:
+        if row.is_company_only:
+            return None
+        # A conflicting-identity row is exactly the case where writing does the
+        # damage — it merges two real people. Leave it for review.
+        if row.review_reason:
+            self.stats.skipped_review += 1
+            return None
+
+        proposed: dict = {}
+        if row.name:
+            proposed["name"] = row.name
+        if row.email:
+            proposed["email_addresses"] = [row.email]
+        if row.linkedin:
+            proposed["linkedin"] = row.linkedin
+        if row.job_title:
+            proposed["job_title"] = row.job_title
+        # Source-provided seniority/role are hints. They seed a blank field but
+        # never beat a classified value — see Station 3.
+        if row.seniority:
+            proposed["seniority"] = row.seniority
+        if row.role_type:
+            proposed["role_type"] = row.role_type
+        if company:
+            proposed["company"] = [{"target_object": "companies",
+                                    "target_record_id": Attio.record_id(company)}]
+
+        if row.person_record is None:
+            created = self.attio.create(PEOPLE, proposed)
+            self.stats.people_created += 1
+            record = created["data"] if created else None
+            self.resolver.remember_person(row.linkedin, row.email, record)
+            row.person_record = record
+            return record
+
+        record = row.person_record
+        values = self._merge_fields(record, proposed)
+        # `email_addresses` is a multiselect and merge() replaces it wholesale.
+        # Writing the one address we matched on would drop every other address
+        # the person has — so never rewrite it when the record already has any,
+        # even under --overwrite.
+        if _has(record, "email_addresses"):
+            values.pop("email_addresses", None)
+        if values:
+            self.attio.merge(PEOPLE, Attio.record_id(record), values)
+            self.stats.people_updated += 1
+        else:
+            self.stats.people_unchanged += 1
+        return record
+
+    # -------------------------------------------------------------------- row
+
+    def write_row(self, row: Row) -> tuple[dict | None, dict | None]:
+        try:
+            company = self.write_company(row)
+            person = self.write_person(row, company)
+            return company, person
+        except Exception as e:  # one bad row must not abort a 2,000-row batch
+            self.stats.failures.append(f"row {row.source_index}: {e}")
+            return row.company_record, row.person_record

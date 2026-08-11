@@ -1,0 +1,193 @@
+"""
+Attio client. The only place in the ingest that talks to the CRM.
+
+Attio has three write calls that look interchangeable and are not. We have lost
+data to this twice, so the difference is encoded here as three named functions
+rather than left to the caller to remember:
+
+    PUT  /records?matching_attribute=   upserts, and CLEARS every field you omit
+    PUT  /records/{id}                  touches only fields sent; OVERWRITES multiselect
+    PATCH /records/{id}                 touches only fields sent; APPENDS to multiselect
+
+The append behaviour is the nastier one: a wrong value added to a multiselect by
+PATCH cannot be removed by another PATCH, only by a PUT that rewrites the whole
+list. So `merge()` — the default for ingest writes — deliberately uses PUT by
+record id, and `resolve_by()` exists purely to *find* records, never to write.
+"""
+from __future__ import annotations
+
+import json
+import os
+import threading
+import time
+import urllib.error
+import urllib.request
+from typing import Any
+
+BASE = "https://api.attio.com/v2"
+
+# Attio allows 100 reads/sec and 25 writes/sec. Round-trip latency caps real
+# throughput well below that, but the limiter keeps a burst from tripping 429s.
+_READ_QPS = 50.0
+_WRITE_QPS = 15.0
+
+
+class AttioError(RuntimeError):
+    pass
+
+
+class _Limiter:
+    """Minimum-interval throttle. Cheap, and enough for a batch job."""
+
+    def __init__(self, qps: float) -> None:
+        self._interval = 1.0 / qps
+        self._next = 0.0
+        self._lock = threading.Lock()
+
+    def wait(self) -> None:
+        with self._lock:
+            now = time.monotonic()
+            if now < self._next:
+                time.sleep(self._next - now)
+                now = time.monotonic()
+            self._next = now + self._interval
+
+
+class Attio:
+    def __init__(self, api_key: str | None = None, dry_run: bool = True) -> None:
+        key = api_key or os.environ.get("ATTIO_API_KEY")
+        if not key:
+            raise AttioError("ATTIO_API_KEY is not set")
+        self._key = key
+        # Dry run defaults to True on purpose. A caller that forgets to pass it
+        # gets a no-op, not a surprise mutation of 20,000 records.
+        self.dry_run = dry_run
+        self.writes_skipped = 0
+        self._read = _Limiter(_READ_QPS)
+        self._write = _Limiter(_WRITE_QPS)
+
+    # ---------------------------------------------------------------- transport
+
+    def _request(self, method: str, path: str, body: Any = None, retries: int = 5):
+        (self._write if method in ("POST", "PUT", "PATCH", "DELETE") else self._read).wait()
+        data = json.dumps(body).encode() if body is not None else None
+        last = ""
+        for attempt in range(retries):
+            req = urllib.request.Request(
+                f"{BASE}{path}",
+                method=method,
+                headers={
+                    "Authorization": f"Bearer {self._key}",
+                    "Content-Type": "application/json",
+                },
+                data=data,
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=60) as resp:
+                    return json.load(resp)
+            except urllib.error.HTTPError as e:
+                detail = e.read().decode()[:300]
+                # 429 and 5xx are worth retrying; 4xx means we sent something wrong
+                # and retrying just sends it wrong again.
+                if e.code == 429 or e.code >= 500:
+                    last = f"{e.code}: {detail}"
+                    time.sleep(min(2**attempt, 15))
+                    continue
+                raise AttioError(f"{method} {path} -> {e.code}: {detail}") from None
+            except Exception as e:  # network blip
+                last = str(e)
+                time.sleep(min(2**attempt, 15))
+        raise AttioError(f"{method} {path} failed after {retries} attempts: {last}")
+
+    # -------------------------------------------------------------------- reads
+
+    def query(self, obj: str, filter: dict | None = None, limit: int = 500) -> list[dict]:
+        """All records matching a filter, paged out."""
+        out, offset = [], 0
+        while True:
+            body: dict[str, Any] = {"limit": limit, "offset": offset}
+            if filter:
+                body["filter"] = filter
+            page = self._request("POST", f"/objects/{obj}/records/query", body)["data"]
+            out.extend(page)
+            if len(page) < limit:
+                return out
+            offset += limit
+
+    def resolve_by(self, obj: str, attribute: str, value: str) -> dict | None:
+        """Find one record by an exact attribute match. Read-only.
+
+        Deliberately not implemented with the `matching_attribute` upsert: that
+        call would CREATE the record when it doesn't exist, which is the exact
+        opposite of what a resolver wants.
+        """
+        if not value:
+            return None
+        found = self.query(obj, {attribute: value}, limit=2)
+        return found[0] if found else None
+
+    # ------------------------------------------------------------------- writes
+
+    def merge(self, obj: str, record_id: str, values: dict) -> dict | None:
+        """Update the fields given, leave every other field untouched.
+
+        This is the ingest default. Uses PUT by record id: it overwrites the
+        fields sent (including replacing a multiselect wholesale) and does not
+        disturb anything omitted.
+        """
+        if not values:
+            return None
+        if self.dry_run:
+            self.writes_skipped += 1
+            return None
+        return self._request(
+            "PUT", f"/objects/{obj}/records/{record_id}", {"data": {"values": values}}
+        )
+
+    def append_multiselect(self, obj: str, record_id: str, values: dict) -> dict | None:
+        """Add to a multiselect without rewriting it.
+
+        Rarely what you want. PATCH cannot remove a value it added, so a wrong
+        write here is only fixable by rewriting the whole list with merge().
+        """
+        if not values:
+            return None
+        if self.dry_run:
+            self.writes_skipped += 1
+            return None
+        return self._request(
+            "PATCH", f"/objects/{obj}/records/{record_id}", {"data": {"values": values}}
+        )
+
+    def create(self, obj: str, values: dict) -> dict | None:
+        if self.dry_run:
+            self.writes_skipped += 1
+            return None
+        return self._request("POST", f"/objects/{obj}/records", {"data": {"values": values}})
+
+    # ----------------------------------------------------------------- helpers
+
+    @staticmethod
+    def value(record: dict, slug: str):
+        """First value of an attribute, whatever shape Attio stored it in."""
+        entries = (record.get("values") or {}).get(slug) or []
+        if not entries:
+            return None
+        first = entries[0]
+        return (
+            first.get("value")
+            or (first.get("option") or {}).get("title")
+            or first.get("full_name")
+            or first.get("domain")
+            or first.get("email_address")
+        )
+
+    @staticmethod
+    def options(record: dict, slug: str) -> list[str]:
+        """Every selected option title of a multiselect."""
+        entries = (record.get("values") or {}).get(slug) or []
+        return [t for t in ((e.get("option") or {}).get("title") for e in entries) if t]
+
+    @staticmethod
+    def record_id(record: dict) -> str:
+        return record["id"]["record_id"]

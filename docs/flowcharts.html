@@ -1,0 +1,873 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GTM Hub — System Flowcharts</title>
+
+<!--
+  ─────────────────────────────────────────────────────────────────────────────
+  REUSABLE FLOWCHART VIEWER
+
+  Open this file directly in a browser. No build step, no server.
+
+  TO ADD OR EDIT A DIAGRAM: edit the CONFIG block at the top of the <script>
+  at the bottom of this file. Nothing else needs touching.
+
+  Each diagram entry:
+    id       unique slug
+    tab      tab label
+    mermaid  the diagram source
+    ai       optional — nodes that are AI classifications. Keyed by mermaid
+             node id; `label` must match the node's visible text (lowercased,
+             punctuation stripped) so we can find it whatever mermaid version
+             is loaded.
+
+  Blue-highlighted nodes are AI steps. Everything else is deterministic code.
+  ─────────────────────────────────────────────────────────────────────────────
+-->
+
+<!-- mermaid 10.x is the last proper UMD build; v11's mermaid.min.js is esbuild-ESM
+     and never assigns window.mermaid, so a classic script tag can't reach it. -->
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.3/dist/mermaid.min.js"></script>
+<style>
+  /* Nairon design system — warm neutral ground, white cards on hairlines,
+     one strong blue, navy for terminal states. Purple stays reserved for AI. */
+  :root{
+    --bg:#F0F0EF; --panel:#FFFFFF; --edge:#E2E2DF; --edge2:#CFCFCA;
+    --fg:#111418; --fg2:#5A6470; --fg3:#8A9199;
+    --acc:#1B7FE8; --accbg:#E8F1FD; --navy:#131F35;
+    --ai:#1B7FE8; --aibg:#E8F1FD;
+    --tabon:#F8F8F7; --tabhov:#F4F4F3;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{ --bg:#0E1319; --panel:#161C24; --edge:#242C36; --edge2:#323B47;
+           --fg:#EDF1F5; --fg2:#9BA7B4; --fg3:#6C7783;
+           --acc:#4D9BF0; --accbg:#12243A; --navy:#0A121D;
+           --ai:#4D9BF0; --aibg:#12243A;
+           --tabon:#151C24; --tabhov:#121820; }
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--fg);
+    font:14px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  header{padding:22px 28px 0;display:flex;align-items:baseline;gap:22px;flex-wrap:wrap}
+  /* official Nairon wordmark, inlined. The source asset is white (their nav is dark),
+     so light mode inverts it to black and dark mode uses it as-is. */
+  .mark{width:88px;height:21px;flex:0 0 auto;align-self:center;background-repeat:no-repeat;
+    background-position:left center;background-size:contain;filter:invert(1);
+    background-image:url("data:image/webp;base64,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")}
+  @media (prefers-color-scheme:dark){ .mark{filter:none} }
+  h1{margin:0;font-size:18px;font-weight:700;letter-spacing:-.02em;line-height:1.2;align-self:center}
+  /* hairline divider between the wordmark and the page title */
+  .mark+h1{padding-left:22px;border-left:1px solid var(--edge2);margin-left:0}
+  h1 .dot{color:var(--acc)}
+  .sub{margin:0;color:var(--fg2);font-size:13px}
+  .sub b{color:var(--ai);font-weight:600}
+
+  .topbar{display:flex;align-items:flex-end;gap:20px;padding:26px 28px 0;
+    border-bottom:1px solid var(--edge);flex-wrap:wrap}
+  .tabs{display:flex;gap:2px;flex-wrap:wrap;flex:1 1 auto;min-width:0}
+  .ctrls{display:flex;align-items:center;gap:6px;flex:0 0 auto;padding-bottom:7px}
+  .tab{appearance:none;border:0;background:transparent;color:var(--fg2);
+    font:inherit;font-size:13px;font-weight:600;padding:8px 13px;border-radius:7px 7px 0 0;
+    cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+  .tab:hover{color:var(--fg);background:var(--tabhov)}
+  .tab[aria-selected="true"]{color:var(--acc);border-bottom-color:var(--acc);background:var(--tabon)}
+  .tab:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+
+  .stage{flex:1 1 auto;min-height:0;padding:20px 20px 20px}
+  .panel{display:none;height:100%}
+  .panel.on{display:block}
+  /* mermaid cannot measure text inside display:none, so every panel must be laid out
+     while rendering. Keep them all displayed but invisible until run() resolves. */
+  .stage.booting{opacity:0;pointer-events:none;height:0;overflow:hidden}
+  .stage.booting .panel{display:block}
+
+  .btn{appearance:none;border:1px solid var(--edge2);background:var(--panel);color:var(--fg2);
+    font:inherit;font-size:12px;font-weight:600;padding:5px 10px;border-radius:6px;cursor:pointer}
+  .btn:hover{color:var(--fg);border-color:var(--acc)}
+  .btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+  .lvl{font-variant-numeric:tabular-nums;color:var(--fg3);font-size:12px;
+    min-width:52px;text-align:center;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+
+  .vp{position:relative;height:100%;border:1px solid var(--edge);border-radius:10px;
+    background:var(--bg);overflow:hidden;cursor:grab;touch-action:none;
+    user-select:none;-webkit-user-select:none;-moz-user-select:none}
+  .vp *{user-select:none;-webkit-user-select:none}
+  .vp.drag{cursor:grabbing}
+  .vp:fullscreen{height:100vh;border-radius:0}
+  .stagewrap{position:absolute;top:0;left:0;transform-origin:0 0;will-change:transform}
+  .mermaid{margin:0;padding:14px}
+  .mermaid svg{max-width:none!important;height:auto;display:block}
+
+  .mermaid g[data-ai],.mermaid g[data-ai] *{cursor:pointer!important;pointer-events:all!important}
+  .mermaid g[data-ai] rect,.mermaid g[data-ai] polygon{
+    fill:#E4EFFC!important;stroke:#1B7FE8!important;stroke-width:2.5px!important}
+  .mermaid g[data-ai]:hover rect,.mermaid g[data-ai]:hover polygon{stroke-width:4.5px!important}
+  /* colour only — never change font-weight here, mermaid has already sized the box
+     to the original weight and bolder text overflows it */
+  .mermaid g[data-ai] .nodeLabel,.mermaid g[data-ai] span,.mermaid g[data-ai] p,
+  .mermaid g[data-ai] foreignObject div{color:#0E4A8A!important;fill:#0E4A8A!important}
+  .mermaid g[data-ai] .aibadge{fill:#1B7FE8}
+  .mermaid g[data-ai] .aibadge-t{fill:#fff;font:700 10px ui-sans-serif,system-ui;pointer-events:none}
+
+
+  .scrim{position:fixed;inset:0;background:rgba(6,10,14,.45);opacity:0;pointer-events:none;
+    transition:opacity .16s ease;z-index:40}
+  .scrim.on{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,92vw);z-index:50;
+    background:var(--panel);border-left:1px solid var(--edge);
+    transform:translateX(100%);transition:transform .2s cubic-bezier(.4,0,.2,1);
+    display:flex;flex-direction:column;box-shadow:-20px 0 60px -30px rgba(0,0,0,.6)}
+  .drawer.on{transform:translateX(0)}
+  .dhead{padding:18px 20px 14px;border-bottom:1px solid var(--edge);display:flex;align-items:flex-start;gap:12px}
+  .dhead h2{margin:0 0 3px;font-size:16px;font-weight:700;letter-spacing:-.01em}
+  .dhead .tag{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--ai);background:var(--aibg);
+    padding:3px 8px;border-radius:999px}
+  .dhead .tag::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+  .x{appearance:none;border:0;background:transparent;color:var(--fg3);font-size:20px;line-height:1;
+    cursor:pointer;padding:2px 6px;border-radius:6px;margin-left:auto}
+  .x:hover{color:var(--fg);background:var(--bg)}
+  .dbody{padding:16px 20px 28px;overflow-y:auto;display:grid;gap:18px}
+  .fld .k{font-size:10.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
+    color:var(--fg3);margin:0 0 6px}
+  .fld p{margin:0;font-size:14px;color:var(--fg2)}
+  .fld p b,.fld ul b{color:var(--fg)}
+  .chips{display:flex;flex-wrap:wrap;gap:5px}
+  .chip{font-size:12px;padding:3px 9px;border-radius:6px;background:var(--aibg);color:var(--ai);
+    font-weight:600;border:1px solid transparent}
+  .chip.free{background:var(--bg);color:var(--fg2);border-color:var(--edge2);font-weight:500}
+  .fld ul{margin:0;padding-left:17px;display:grid;gap:4px;font-size:14px;color:var(--fg2)}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;
+    background:var(--bg);padding:1px 5px;border-radius:4px;border:1px solid var(--edge)}
+
+  .note{margin:16px 0 0;padding:12px 14px;border-left:3px solid var(--acc);
+    background:var(--accbg);border-radius:0 7px 7px 0;font-size:13px;color:var(--fg2)}
+  .note b{color:var(--fg)}
+  .err{margin:20px;padding:14px 16px;border:1px solid var(--edge2);border-radius:8px;color:var(--fg2)}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="mark" role="img" aria-label="Nairon"></div>
+  <h1 id="ttl"></h1>
+  <p class="sub" id="sub"></p>
+</header>
+<div class="topbar">
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="ctrls">
+    <button class="btn" data-gz="out" aria-label="Zoom out">&minus;</button>
+    <span class="lvl" id="lvl">100%</span>
+    <button class="btn" data-gz="in" aria-label="Zoom in">+</button>
+    <button class="btn" data-gz="fit">Fit</button>
+    <button class="btn" data-gz="full">Fullscreen</button>
+  </div>
+</div>
+<div class="stage" id="stage"></div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle">
+  <div class="dhead">
+    <div><span class="tag">AI step</span><h2 id="dtitle"></h2></div>
+    <button class="x" id="dclose" aria-label="Close">&times;</button>
+  </div>
+  <div class="dbody" id="dbody"></div>
+</aside>
+
+<script>
+/* ══════════════════════════════════════════════════════════════════════════
+   CONFIG — everything you edit lives here
+   ══════════════════════════════════════════════════════════════════════════ */
+
+const PAGE = {
+  title: "GTM system",
+  sub: "",
+  footnote: ""
+};
+
+const AI_DETAILS = {
+  B1: {
+    title: "Column mapping for a new source",
+    label: "map columns",
+    when: "Once, the first time a lead source appears. Never again for that source, and never per row.",
+    input: "The CSV header row only — no lead data is sent.",
+    outLabel: "Output — our canonical fields",
+    opts: ["first_name","last_name","full_name","email","linkedin","job_title","company_name",
+           "company_domain","company_website","city","state","country","employee_count","industry","keywords"],
+    rules: [
+      "<b>This step also sets the file mode</b> — people, or companies-only. If the mapped columns include a person identity (email, LinkedIn, or a personal name) it's a people file; if only company fields map, it's an account list.",
+      "Mode is decided <b>once per file, never per row</b>. A people file with a row missing both email and LinkedIn gets <b>dropped</b>, not quietly demoted to a company record — a half-real account with no contact is worse than a reported drop.",
+      "<b>You confirm the mapping</b> before it's saved. Nothing imports on an unreviewed map.",
+      "Once saved, that source is <b>fully deterministic</b> — the model is never called for it again.",
+      "Ample Leads is already mapped: 47 columns, confirmed against the July file."
+    ],
+    cost: "One call per new source. At a few sources a year this is effectively free."
+  },
+  B5: {
+    title: "Enrichment — three classifications",
+    label: "enrich",
+    when: "Per lead, but only for values that aren't already supplied by the source or sitting in the cache.",
+    input: "Job title, and for niche: company name, website keywords, description.",
+    outLabel: "Three separate classifications",
+    opts: ["title → seniority","title → role_type","company → niche"],
+    rules: [
+      "Every one writes into a <b>closed option list</b> — the model picks an existing value, it can't invent one.",
+      "Results are <b>cached by normalized title</b>, so the second run is nearly free.",
+      "Anything it can't place goes to <b>Other</b> and gets flagged — never guessed.",
+      "Open the <b>Enrich</b> tab to see each one individually."
+    ],
+    cost: "Batched 100 at a time. First run on 5,000 leads is roughly 100 calls; steady state is a handful per month."
+  },
+  AI2: {
+    title: "Job title → seniority",
+    label: "ai title to seniority",
+    when: "Only for titles the deterministic tier couldn't answer. A regex table over job titles plus a map of the source's own vocabulary resolved <b>1,992 of 1,995</b> real titles, so this fires on the handful left. Runs on OpenRouter — <code>OPENROUTER_MODEL</code>, currently <code>qwen/qwen3.7-flash</code>.",
+    input: "Normalized job title string, batched. Would only carry titles the table couldn't answer.",
+    outLabel: "Output — closed list, 5 options",
+    opts: ["Owner/Founder","C-suite","VP/Director","Manager","IC"],
+    rules: [
+      "<b>Lookup table first, model only for the tail.</b> Job titles repeat heavily; paying per row for an answer a regex already knows is pure waste.",
+      "The model must pick one of the five. It cannot create a sixth.",
+      "Seniority and role_type resolve in the same pass — they were two AI steps in the original design, now one deterministic one.",
+      "No confident match → left empty and flagged, never guessed.",
+      "The 3 that fell through were genuinely odd — <i>Global Chief Innovation Officer</i>, <i>Owners Design &amp; Construction Representative</i> — and the cheap model handled all three correctly.",
+      "Cheap models are fine <i>here</i> because it's one value from a five-item list. They are not fine for niche — see that node."
+    ],
+    cost: "At a 0.15% fallthrough rate a 10,000-lead file needs ~15 titles classified — one batched call, a fraction of a cent. <b>Optional by construction:</b> no key, no network, or a bad response and the rows stay blank and flagged rather than failing the ingest."
+  },
+  AI3: {
+    title: "Job title → role type",
+    label: "ai title to role type",
+    when: "When the source's Department field is too coarse to express the real role.",
+    input: "Normalized job title, batched.",
+    outLabel: "Output — closed list, 9 options",
+    opts: ["Executive / Owner","Property Management","Leasing","Maintenance / Facilities",
+           "Operations","Sales & BD","Admin / Office","Finance","Other"],
+    rules: [
+      "<b>Why this needs a model at all:</b> Ample Leads' Department field has 11 generic values — <code>c_suite</code>, <code>master_operations</code>, <code>master_finance</code>. None can tell a Property Manager from a Leasing Agent from a Maintenance Coordinator.",
+      "Those three distinctions are exactly what campaign messaging turns on.",
+      "Same closed list, same cache, same Other-and-flag fallback.",
+      "Six of the nine options are generic and survive every niche pivot. Only the property-specific three swap out."
+    ],
+    cost: "Same batching and cache as seniority — they run in the same call."
+  },
+  AI5: {
+    title: "Company → sub-niche",
+    label: "ai suggest sub niche",
+    when: "Company-level, only when the source doesn't already carry a sub-niche and the niche is known.",
+    input: "Company name, website keywords, short description — the same payload as the niche call, so they run together.",
+    outLabel: "Output — multi-select, 8 options",
+    opts: ["Residential — Single Family","Residential — Multifamily","HOA / Community Association",
+           "Commercial / Retail","Short-Term Rental","Student Housing","Affordable / Section 8"],
+    rules: [
+      "<b>Multi-select</b>, migrated from free text on 2026-08-05 — routing needs a filterable field, and the old free-text values had drifted (<code>Installer-Both</code>, <code>Single-Family Rental</code>, <code>Full-Service</code>).",
+      "Same bar as niche — core line of business, evidence required, abstain when unclear. A PM firm doing both residential and commercial gets both values.",
+      "Legacy free-text values were <b>not</b> migrated across — mapping them by guesswork would launder bad data into a field you are about to route on. They remain in <code>sub_niche_legacy</code>.",
+      "Options are per-niche and archive on pivot, same lifecycle as role_type."
+    ],
+    cost: "Runs in the same call as the niche classification — no extra volume."
+  },
+  D2: {
+    title: "Person → campaign, against Notion's criteria",
+    label: "agent matches person to campaign against the criteria notion declares",
+    when: "Once per <i>segment</i> present in the queue — not once per person. It reads the live campaign registry from Notion at run time, so a campaign added an hour ago is available immediately.",
+    input: "Per person: the facts code attached — <code>role_type</code>, <code>seniority</code>, <code>job_title</code>, <code>employee_range</code>, <code>niche</code>, <code>sub_niche</code>, open channels. Plus, from Notion: every campaign with its <b>Status</b>, <b>Channel</b>, its ICP's <b>Role / Size tiers / Segment / Level</b>, and its use case's <b>Pain</b> and <b>ROI Logic</b>.",
+    outLabel: "Output — an existing campaign, or nothing",
+    opts: ["one live campaign id", "no match → leave queued"],
+    rules: [
+      "<b>Notion is the decision layer, not the code.</b> Which sizes, roles and segments count as ICP is declared in Notion and read at run time. Nothing about targeting is compiled in.",
+      "<b>Code never gates on ICP.</b> Its only filters are safety ones — opted out, cooling off, an open enrollment, no channel to send on. Those are law and physics, not opinions about fit.",
+      "<b>'Nothing matches' is a state, not an exclusion.</b> A person at a 900-employee firm stays queued. Add a 500+ ICP and campaign in Notion and they route on the next run, with no deploy.",
+      "<b>Segment level, never row level.</b> Choosing per person makes routing unauditable — you can't tell why one lead went one way and an identical one went another.",
+      "It picks from campaigns that <b>already exist</b> and are marked live. It never invents a campaign or writes copy."
+    ],
+    cost: "One call per segment per dispatch — a handful per send batch, not per lead. The classification it reads was all done once, upstream, during ingest."
+  },
+
+  SEL: {
+    title: "Weekly allocation",
+    label: "agent decides the allocation who goes out this week and into which campaign",
+    when: "Once a week, after the cron script has done the fetching and the hard filtering. The agent is handed a clean pool, a capacity number, and the campaigns that currently exist.",
+    input: "Per person: <code>niche</code>, <code>sub_niche</code>, <code>role_type</code>, <code>seniority</code>, how long they have been waiting, which channels are open. Plus this week\u2019s send capacity and the live campaign list.",
+    outLabel: "Output — an allocation",
+    opts: ["queue, with a campaign", "roll to next week"],
+    rules: [
+      "<b>The script filters, the agent judges.</b> Everything hard-edged — cooldown passed, no open enrollment, not opted out, a channel actually open — is settled deterministically before the agent sees anything. It never re-does that work.",
+      "<b>Allocation, not ranking.</b> It sees the whole picture at once: roughly 6,000 eligible against 2,800 sends, and which campaigns exist. Choosing who goes and where they go is one decision, not two.",
+      "<b>Nobody is dropped.</b> Whatever doesn\u2019t fit rolls to next week; the pool is a queue, not a filter.",
+      "It routes into campaigns that <b>already exist</b> — it never invents one or writes copy.",
+      "Sensible bias: Property Management first, a stated sub-niche over <code>PM - General</code>, decision-makers over ICs, and longest-waiting as a tiebreak so nobody starves."
+    ],
+    cost: "One call a week over a bounded list — not per person, and not per segment. Everything it reads was classified once during ingest."
+  },
+
+  AI4: {
+    title: "Company → niche",
+    label: "ai classify niche",
+    when: "Company-level, once per unique domain, and only for companies whose niche isn't set yet. <b>The 8,386-company backfill is done</b> — 20,981 of 20,985 companies already carry a niche, so on a normal file this fires for a handful of genuinely new accounts (4 on the 1,995-row file).",
+    input: "<b>Attio's enriched company description</b> — not the source file's keywords. Measured on 2,825 companies: source keywords mention both PM and brokerage for 66% of real-estate firms; Attio descriptions do for 2%. Attio populates a description for ~94% of companies.",
+    outLabel: "Output — multi-select, 12 options",
+    opts: ["Property Management","Real Estate Brokerage","Solar","HVAC","Logistics","Franchise",
+           "Veterinary","Funeral Homes","Self-storage","Dental","Medical Staffing","Other"],
+    rules: [
+      "<b>Multi-select.</b> A firm running both a brokerage and a PM arm gets both values — single-select was silently mislabelling those.",
+      "<b>The bar:</b> a value goes on only if it is a <i>core line of business</i>, not one item in a services list. <i>\"leading provider of brokerage and property management\"</i> → two values. <i>\"home sales, lettings, property management, and student accommodations\"</i> → one.",
+      "Every value carries an <b>evidence sentence</b> from the description, so you can audit twenty accounts in a minute instead of trusting the label.",
+      "Sub-niche is a separate step — see <b>Company → sub-niche</b>.",
+      "When you scrape a property-management list, niche is a batch constant and this step is skipped entirely.",
+      "A mismatch between the batch niche and what the model reads is itself useful — it means the scrape pulled something you didn't ask for.",
+      "<b>Deliberately not on the cheap tier.</b> Benchmarked against 8,386 already-classified companies: qwen3.7-flash 79%, qwen3-30b 64%, gemma-3-12b 33% — and all fail the <i>same</i> way, picking one value where two apply (<i>kw.com</i>: Franchise + Brokerage &rarr; Franchise). That's the multi-select capability silently reverting to single-select."
+    ],
+    cost: "<b>Measured, not estimated.</b> The one-time backfill of all 8,386 candidates cost <b>~$12</b> — 84 Sonnet 5 subagents, 20 minutes. Steady state is per <i>new company</i>, not per lead: 4 on the last 1,995-row file. Attio\u2019s own AI attributes would have burned 8,386 of your 10,000 monthly Pro credits for the same pass, with no evidence trail."
+  }
+};
+
+const DIAGRAMS = [
+{
+  id:"system", tab:"1 · Whole system",
+  ai:[],
+  src:`flowchart LR
+  CSV(["lead CSV<br/><i>people, or companies only</i>"]) --> T2
+  CSV --> T3
+
+  subgraph ING["INGEST — built"]
+    direction LR
+    T2["<b>TAB 2</b><br/>clean + resolve person"]
+    T3["<b>TAB 3</b><br/>resolve company"]
+    T4["<b>TAB 4</b><br/>enrich"]
+    T5["<b>TAB 5</b><br/>screen"]
+    T6["<b>TAB 6</b><br/>write + queue"]
+  end
+
+  T2 --> T4
+  T3 --> T4
+  T4 --> T5 --> T6
+
+  T2 -.->|"malformed · role account · dupe"| X1(["dropped — never written"])
+  T2 -.->|"conflicting keys"| X2(["review siding"])
+  T5 -.->|"not eligible"| HELD["held back<br/><i>still written + enriched,<br/>just not queued</i>"]
+
+  T6 --> Q["CAMPAIGN QUEUE<br/><i>in Attio</i>"]
+  Q --> REV{"you review<br/>before anything sends"}
+  REV --> T7["<b>TAB 7</b><br/>dispatch — not built"]
+  T7 --> SEND(["send · Instantly · HeyReach"])
+  SEND --> T8["<b>TAB 8</b><br/>event ingress — not built"]
+
+  T8 --> RC["Attio recomputes<br/>Last Touched -> Next Eligible +90d"]
+  RC --> SWEEP{{"<b>TAB 9</b><br/>weekly sweep — not built"}}
+  SWEEP -->|"capped to sending capacity"| Q
+  HELD -.-> SWEEP
+
+  click T2 call goTab(1) "open tab 2"
+  click T3 call goTab(2) "open tab 3"
+  click T4 call goTab(3) "open tab 4"
+  click T5 call goTab(4) "open tab 5"
+  click T6 call goTab(5) "open tab 6"
+  click T7 call goTab(6) "open tab 7"
+  click T8 call goTab(7) "open tab 8"
+  click SWEEP call goTab(8) "open tab 9"
+
+  style T2 fill:#F8F8F7,stroke:#8A9199,stroke-width:2px
+  style T3 fill:#F8F8F7,stroke:#8A9199,stroke-width:2px
+  style T4 fill:#F8F8F7,stroke:#8A9199,stroke-width:2px
+  style T5 fill:#F8F8F7,stroke:#8A9199,stroke-width:2px
+  style T6 fill:#F8F8F7,stroke:#8A9199,stroke-width:2px
+  style T7 fill:#F8F8F7,stroke:#8A9199,stroke-width:2px
+  style T8 fill:#F8F8F7,stroke:#8A9199,stroke-width:2px
+  style SWEEP fill:#F8F8F7,stroke:#8A9199,stroke-width:2px`
+},
+{
+  id:"resolve", tab:"2 · Ingest · clean + resolve person",
+  ai:[],
+  src:`flowchart LR
+  START([person row]) --> PN["normalize<br/>email lowercase + trim<br/>linkedin to https, strip params<br/>domain from website or email<br/>name split, title trim"]
+  PN --> V1{"has name AND<br/>email or linkedin?"}
+  DROP(["DROP"])
+  V1 -->|no| DROP
+  V1 -->|yes| V2{"email syntax valid?"}
+  V2 -->|no| DROP
+  V2 -->|yes| V3{"role account?<br/>info@ sales@ admin@"}
+  V3 -->|yes| DROP
+  V3 -->|no| V4{"linkedin is /in/ profile?"}
+  V4 -->|no| DROP
+  V4 -->|yes| V5{"duplicate in batch?"}
+  V5 -->|yes| DROP
+  V5 -->|no| R1["query people<br/>filter: linkedin"]
+  R1 --> R2{hit?}
+  R2 -->|yes| HL["match by linkedin"]
+  R2 -->|no| R3["query people<br/>filter: email_addresses"]
+  R3 --> R4{hit?}
+  R4 -->|yes| HE["match by email"]
+  R4 -->|no| R5["query name + company domain"]
+  R5 --> R6{hit?}
+  R6 -->|yes| FLAG(["REVIEW SIDING<br/>never auto-merge"])
+  R6 -->|no| NEW["NEW person"]
+  HL --> XC{"linkedin match<br/>same as email match?"}
+  HE --> XC
+  XC -->|conflict| FLAG
+  XC -->|consistent| PDONE(["to enrich · both lanes"])
+  NEW --> PDONE`
+},
+{
+  id:"domains", tab:"3 · Ingest · resolve company",
+  ai:[],
+  src:`flowchart LR
+  CS([company from row]) --> CN["normalize<br/>domain from website or email<br/>strip protocol, www, path"]
+  CN --> CV1{"domain well-formed?<br/><i>needs a dot + TLD</i>"}
+  CV1 -->|no| CDROP(["DROP — a malformed key<br/>fails to match, not loudly"])
+  CV1 -->|yes| CR["tier 1 · match ANY domain<br/>the company holds<br/><i>domains is multiselect</i>"]
+  CR --> CR2{hit?}
+  CR2 -->|yes| CHIT(["match — enrich only"])
+  CR2 -->|no| CP{"tier 2 · did the person match<br/>by linkedin or email?"}
+  CP -->|no| CNEW(["NEW company"])
+  CP -->|yes| A["match via their employer<br/><i>their employer beats a scraped domain</i>"]
+
+  A --> B["we now hold two domains<br/>csv says one, the record says another"]
+  B --> C{"how many companies in this batch<br/>does that csv domain resolve to?"}
+
+  C -->|exactly one| D["genuine alternate domain<br/><i>rebrand, regional site</i>"]
+  D --> E["ADD it to that company<br/>send existing + new<br/><i>multiselect: PUT replaces</i>"]
+  E --> F(["next run matches by domain<br/>and never reaches the fallback"])
+
+  C -->|several| G["BRAND domain<br/><i>e.g. a franchisor's national domain<br/>shared across many offices</i>"]
+  G --> H(["NEVER write it<br/>flag for review"])
+
+  H -.->|"why: one bad merge is permanent"| I["writing a brand domain onto one office<br/>makes every future person at ANY office<br/>resolve to that one record"]
+
+  C -.- M["a count, not a similarity score<br/>one bad merge is unrecoverable"]`
+},
+{
+  id:"enrich", tab:"4 · Ingest · enrich",
+  ai:["AI2","AI4"],
+  src:`flowchart LR
+  E0([resolved records]) --> SP{"company or person?"}
+  %% AI2 runs on the cheap tier; AI4 does not — see their drawers
+
+  SP -->|"person · every row"| P2["title regex + source map<br/><i>deterministic, no network</i>"]
+  P2 --> S1{"seniority AND role_type<br/>both resolved?"}
+  S1 -->|"yes · the overwhelming majority"| PST["stamp last_enriched_at"]
+  S1 -->|"no · rare tail"| AI2["AI · title to seniority + role<br/><i>tail only — not yet built</i>"]
+  AI2 --> PST
+
+  SP -->|"company · new ones only"| C1{"niche already set?"}
+  C1 -->|yes| CSKIP["skip — nothing to do"]
+  C1 -->|no| DESC{"has an Attio description?"}
+  DESC -->|no| CBLANK["leave blank + flag<br/><i>blank beats guessed</i>"]
+  DESC -->|yes| AI4["AI · niche + sub-niche<br/>from description"]
+
+  AI4 --> CST["stamp niche, sub_niche,<br/>evidence quote, confidence"]
+  CBLANK --> CST
+  CST --> SCR(["to screen"])
+  CSKIP --> SCR
+  PST --> SCR
+
+  NOTE["a lookup table fronts every model call<br/>click a blue node for measured hit rates"] -.- SP`
+},
+{
+  id:"screen", tab:"5 · Ingest · screen",
+  ai:[],
+  src:`flowchart LR
+  P0([enriched person]) --> P1{"do_not_contact?"}
+  P1 -->|yes| HOLD(["HELD BACK<br/>written, not queued"])
+  P1 -->|no| P2{"Unsubscribed?"}
+  P2 -->|yes| HOLD
+  P2 -->|no| P3{"in a <i>running</i><br/>campaign?"}
+  P3 -->|yes| HOLD
+  P3 -->|no| P4{"Next Eligible<br/>after today?"}
+  P4 -->|yes| HOLD
+  P4 -->|no| P5{"company has<br/>meeting booked?"}
+  P5 -->|yes| HOLD
+  P5 -->|no| P6{"Bounced?"}
+  P6 -->|yes| CH["suppressed<br/>email_verification = Invalid<br/><i>clears on a verified email</i>"]
+  P6 -->|no| BOTH["eligible: both channels"]
+  CH --> WNQ
+  BOTH --> W(["write + queue"])
+  HOLD --> WNQ(["write, no queue"])
+  HOLD -.->|"Next Eligible passes<br/>or sequence ends"| P1`
+},
+{
+  id:"write", tab:"6 · Ingest · write + queue",
+  ai:[],
+  src:`flowchart LR
+  W0([records to write]) --> W1{"company domain<br/>exists in Attio?"}
+  W1 -->|no| W2["POST company<br/>+ niche, sub_niche"]
+  W1 -->|yes| W3["PATCH company<br/>merge only"]
+  W2 --> RT{"row type?"}
+  W3 --> RT
+  RT -->|company only| CDONE(["done · account record<br/>no person, no queue"])
+  RT -->|person| W4{"person exists?"}
+  W4 -->|no| W5["POST person<br/>+ company ref"]
+  W4 -->|yes| W6["PATCH person<br/>merge only, NEVER PUT"]
+  W5 --> W7["stamp source,<br/>source_batch, imported_at"]
+  W6 --> W7
+  W7 --> W8{"eligible?"}
+  W8 -->|yes| W9(["add to Campaign queue"])
+  W8 -->|no| W10(["done, held back"])`
+},
+{
+  id:"dispatch", tab:"7 · Dispatch",
+  ai:["D2"],
+  src:`flowchart LR
+  subgraph CODE["code — safety only, never targeting"]
+    direction LR
+    Q(["Campaign queue"]) --> SAFE{"is a send<br/>even permitted?"}
+    SAFE -->|"opted out · cooling off ·<br/>open enrollment · no channel"| HOLD(["held"])
+    SAFE -->|"permitted"| FACTS["attach the facts, filter nothing<br/>role · seniority · title<br/>employee_range · niche · sub_niche<br/>which channels are open"]
+    SAFE -.- NOGATE["<b>no ICP gate lives here</b><br/>code never decides who is in the ICP.<br/>add a 500+ ICP and campaign in Notion and<br/>the same person routes next run —<br/>no deploy, no migration, no code change"]
+  end
+
+  subgraph NOTION["Notion — the decision layer"]
+    direction LR
+    N1["<b>Campaigns</b><br/>Status · Channel · Instantly link"] --> N2["<b>ICP</b><br/>Role · Size tiers<br/>Segment · Level"]
+    N2 --> N3["<b>Use Case</b><br/>Pain · ROI Logic"]
+  end
+
+  FACTS --> D2["agent matches person to campaign<br/><b>against the criteria Notion declares</b>"]
+  N3 --> D2
+
+  D2 -->|"nothing matches yet"| STAY(["stays queued<br/><i>a state, not an exclusion</i>"])
+  D2 -->|"matched"| CH{"which channel<br/>is open?"}
+  CH -->|"email valid"| EM["Instantly"]
+  CH -->|"email invalid,<br/>has LinkedIn"| LI["HeyReach"]
+
+  EM --> ENR["<b>write the enrollment row FIRST</b><br/>status Active · channel · campaign id"]
+  LI --> ENR
+  ENR --> CALL["only then call the sender"]
+  CALL --> SENT(["sent"])
+  SENT --> EV(["to event ingress"])
+
+  ENR -.- ORDER["<b>this order is load-bearing</b><br/>call the sender first and a send exists<br/>with no enrollment row — invisible to<br/>screening, so the next batch contacts<br/>the same person again"]
+
+  style NOGATE fill:#FFF6E5,stroke:#B7791F
+  style ORDER fill:#FFF6E5,stroke:#B7791F`
+},
+{
+  id:"events", tab:"8 · Event ingress",
+  ai:[],
+  src:`flowchart LR
+  S(["a send goes out<br/>Instantly or HeyReach"]) --> Q{"what does this<br/>event need to be?"}
+
+  Q -->|"READABLE<br/>a human opens the record"| M1["BCC every send to<br/>crm@naironai.com"]
+  M1 --> M2["Attio syncs that one mailbox"]
+  M2 --> M3(["email body on the<br/>person's Attio timeline"])
+
+  M1 -.- WHY["<b>why a mailbox at all</b><br/>Attio has no write API for email<br/>200+ sending mailboxes<br/>only ~2 can be connected<br/>so: aggregate into one, sync that"]
+
+  Q -->|"ACTIONABLE<br/>the system must react"| W1["webhook to n8n"]
+  W1 --> R["the SAME resolver<br/>ingest uses<br/><i>one implementation, three callers</i>"]
+
+  R --> E1["email_sent<br/>-> last_contacted"]
+  R --> E2["email_bounced<br/>-> email_verification = Invalid<br/><i>blocks email, not the person</i>"]
+  R --> E3["reply_received<br/>-> last_replied + contact_status"]
+  R --> E4["lead_interested<br/>-> create Deal"]
+  R --> E5["campaign_completed<br/>-> CLOSE the enrollment"]
+  R --> E6["HeyReach reply<br/>-> linkedin_activities row"]
+
+  E5 -.- FIX["nothing was subscribed to this,<br/>which is exactly why<br/>10,118 enrollments never closed"]
+
+  E1 --> RC(["Last Touched -> Next Eligible"])
+  E3 --> RC
+  E6 --> RC
+  M3 --> RC
+
+  style FIX fill:#FDECEC,stroke:#C0392B`
+},
+{
+  id:"sweep", tab:"9 · Weekly sweep",
+  ai:["SEL"],
+  src:`flowchart LR
+  subgraph CRON["cron script — deterministic, no judgement"]
+    direction LR
+    C0(["runs weekly"]) --> C1["pull everyone whose<br/>Next Eligible has passed"]
+    C1 --> C2["drop: open enrollment<br/>in a running campaign"]
+    C2 --> C3["drop: do_not_contact<br/>or terminal status"]
+    C3 --> C4["drop: no channel open<br/><i>no valid email, no LinkedIn</i>"]
+    C4 --> C5["attach what the agent needs<br/>niche · sub_niche · role · seniority<br/>waiting since · channel"]
+    C5 --> C6["compute this week's capacity<br/><i>mailboxes x daily limit</i>"]
+  end
+
+  C6 --> HAND(["hand over: a clean pool,<br/>the capacity number,<br/>and the live campaigns"])
+
+  HAND --> SEL["<b>agent decides the allocation</b><br/>who goes out this week,<br/>and into which campaign"]
+
+  subgraph OUT["what comes back"]
+    direction LR
+    Q(["queued, with a campaign<br/>against each person"])
+    ROLL(["not this week —<br/>rolls over, nothing lost"])
+  end
+
+  SEL --> Q
+  SEL --> ROLL
+
+  Q --> REV(["you review, then dispatch"])
+
+  SEL -.- WHY["<b>why the split</b><br/>the script never guesses and the agent never<br/>filters — it sees the whole picture at once:<br/>~6,000 eligible against ~2,800 sends,<br/>and which campaigns actually exist"]
+
+  click REV call goTab(6) "open tab 7"
+  style WHY fill:#FFF6E5,stroke:#B7791F`
+}
+];
+
+/* ── dev hot-reload: only active when served from localhost ───────────────── */
+(function(){
+  if(!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
+  var last=null, badge=null;
+  function flash(){
+    if(!badge){
+      badge=document.createElement('div');
+      badge.style.cssText='position:fixed;bottom:12px;left:12px;z-index:99;font:600 11px ui-sans-serif,'+
+        'system-ui;padding:4px 10px;border-radius:999px;background:#1B7FE8;color:#fff;opacity:.9';
+      badge.textContent='reloading…';
+      document.body.appendChild(badge);
+    }
+  }
+  setInterval(function(){
+    fetch(location.pathname+'?t='+Date.now(),{method:'HEAD',cache:'no-store'})
+      .then(function(r){
+        var m=r.headers.get('Last-Modified')||r.headers.get('ETag');
+        if(last && m && m!==last){ flash(); location.reload(); }
+        if(m) last=m;
+      }).catch(function(){});
+  },1000);
+})();
+
+/* ══════════════════════════════════════════════════════════════════════════
+   VIEWER — no need to edit below this line
+   ══════════════════════════════════════════════════════════════════════════ */
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  var dark = matchMedia('(prefers-color-scheme: dark)').matches;
+
+  document.getElementById('ttl').innerHTML = PAGE.title + '<span class="dot">.</span>';
+  var subEl = document.getElementById('sub');
+  if(PAGE.sub){ subEl.innerHTML = PAGE.sub; } else { subEl.remove(); }
+  document.title = PAGE.title;
+
+  if(typeof mermaid === 'undefined'){
+    document.getElementById('stage').innerHTML =
+      '<div class="err"><b>Mermaid failed to load.</b><br>This page pulls mermaid from a CDN, ' +
+      'so it needs an internet connection the first time. Check your connection and reload.</div>';
+    return;
+  }
+  var FONT='ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+  var TV = dark ? {
+    background:'#0E1319',
+    primaryColor:'#1A222B', primaryBorderColor:'#3B4653', primaryTextColor:'#EDF1F5',
+    secondaryColor:'#161D25', tertiaryColor:'#131920',
+    lineColor:'#5E6B77', textColor:'#EDF1F5',
+    clusterBkg:'#121820', clusterBorder:'#28323C',
+    edgeLabelBackground:'#0E1319',
+    fontFamily:FONT, fontSize:'14px'
+  } : {
+    background:'#F0F0EF',
+    primaryColor:'#FFFFFF', primaryBorderColor:'#D2D2CD', primaryTextColor:'#111418',
+    secondaryColor:'#FAFAF9', tertiaryColor:'#F7F7F6',
+    lineColor:'#9AA1A9', textColor:'#111418',
+    clusterBkg:'#F8F8F7', clusterBorder:'#E0E0DC',
+    edgeLabelBackground:'#F0F0EF',
+    fontFamily:FONT, fontSize:'14px'
+  };
+  mermaid.initialize({ startOnLoad:false, securityLevel:'loose', theme:'base',
+    themeVariables: TV, flowchart:{ htmlLabels:true, curve:'basis',
+      padding:16, nodeSpacing:52, rankSpacing:56 } });
+
+  // build tabs + panels
+  var tabsEl=document.getElementById('tabs'), stageEl=document.getElementById('stage');
+  stageEl.classList.add('booting');
+  DIAGRAMS.forEach(function(d,i){
+    var t=document.createElement('button');
+    t.className='tab'; t.setAttribute('role','tab');
+    t.setAttribute('aria-selected', i===0?'true':'false');
+    t.dataset.t=i; t.textContent=d.tab;
+    tabsEl.appendChild(t);
+
+    var p=document.createElement('section');
+    p.className='panel'+(i===0?' on':''); p.dataset.p=i;
+    p.innerHTML = '<div class="vp"><div class="stagewrap"><pre class="mermaid" id="m-'+d.id+'"></pre></div></div>';
+    p.querySelector('.mermaid').textContent = d.src;
+    stageEl.appendChild(p);
+  });
+  if(PAGE.footnote){
+    var n=document.createElement('div'); n.className='note'; n.innerHTML=PAGE.footnote;
+    stageEl.appendChild(n);
+  }
+
+  // drawer
+  var drawer=document.getElementById('drawer'), scrim=document.getElementById('scrim'),
+      dtitle=document.getElementById('dtitle'), dbody=document.getElementById('dbody');
+  function chips(list,cls){
+    return '<div class="chips">'+list.map(function(o){
+      return '<span class="chip'+(cls?' '+cls:'')+'">'+o+'</span>';}).join('')+'</div>';
+  }
+  function open(key){
+    var d=AI_DETAILS[key]; if(!d) return;
+    dtitle.textContent=d.title;
+    var h='';
+    h+='<div class="fld"><p class="k">When it runs</p><p>'+d.when+'</p></div>';
+    h+='<div class="fld"><p class="k">Input</p><p>'+d.input+'</p></div>';
+    h+='<div class="fld"><p class="k">'+d.outLabel+'</p>'+chips(d.opts)+'</div>';
+    if(d.extra) h+='<div class="fld"><p class="k">'+d.extraLabel+'</p>'+chips(d.extra,'free')+'</div>';
+    h+='<div class="fld"><p class="k">How it is constrained</p><ul>'+
+       d.rules.map(function(r){return '<li>'+r+'</li>';}).join('')+'</ul></div>';
+    h+='<div class="fld"><p class="k">Volume &amp; cost</p><p>'+d.cost+'</p></div>';
+    dbody.innerHTML=h; dbody.scrollTop=0;
+    drawer.classList.add('on'); scrim.classList.add('on');
+  }
+  function close(){ drawer.classList.remove('on'); scrim.classList.remove('on'); }
+  document.getElementById('dclose').addEventListener('click',close);
+  scrim.addEventListener('click',close);
+  window.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+
+  // pan / zoom
+  var views=[], cur=0;
+  function setup(vp){
+    var wrap=vp.querySelector('.stagewrap');
+    var st={vp:vp,wrap:wrap,k:1,x:0,y:0,svg:null};
+    function apply(){
+      wrap.style.transform='translate('+st.x+'px,'+st.y+'px) scale('+st.k+')';
+      if(views[cur]===st){ document.getElementById('lvl').textContent=Math.round(st.k*100)+'%'; }
+    }
+    st.fit=function(){
+      if(!st.svg) return;
+      var vb=(st.svg.getAttribute('viewBox')||'').split(/[\s,]+/).map(Number);
+      var w=vb.length===4?vb[2]:st.svg.getBoundingClientRect().width;
+      var h=vb.length===4?vb[3]:st.svg.getBoundingClientRect().height;
+      if(!w||!h) return;
+      var r=vp.getBoundingClientRect();
+      st.k=Math.max(.05,Math.min(Math.min((r.width-28)/w,(r.height-28)/h),2));
+      st.x=(r.width-w*st.k)/2; st.y=(r.height-h*st.k)/2; apply();
+    };
+    st.zoomAt=function(f,cx,cy){
+      var k2=Math.max(.05,Math.min(st.k*f,8));
+      var r=vp.getBoundingClientRect();
+      var px=(cx===undefined?r.width/2:cx-r.left), py=(cy===undefined?r.height/2:cy-r.top);
+      st.x=px-(px-st.x)*(k2/st.k); st.y=py-(py-st.y)*(k2/st.k); st.k=k2; apply();
+    };
+    vp.addEventListener('wheel',function(e){e.preventDefault();
+      st.zoomAt(e.deltaY<0?1.12:1/1.12,e.clientX,e.clientY);},{passive:false});
+
+    var dg=false,cap=false,sx=0,sy=0,ox=0,oy=0,moved=0,pid=null;
+    vp.addEventListener('pointerdown',function(e){
+      dg=true;cap=false;moved=0;pid=e.pointerId;sx=e.clientX;sy=e.clientY;ox=st.x;oy=st.y;});
+    vp.addEventListener('pointermove',function(e){
+      if(!dg)return;
+      var dx=e.clientX-sx, dy=e.clientY-sy;
+      moved=Math.abs(dx)+Math.abs(dy);
+      if(!cap && moved>5){ cap=true; vp.classList.add('drag');
+        try{vp.setPointerCapture(pid);}catch(_){} }
+      if(cap){ st.x=ox+dx; st.y=oy+dy; apply(); }});
+    function stop(e){
+      if(dg && !cap && moved<=5){
+        var el=document.elementFromPoint(e.clientX,e.clientY);
+        var g=el&&el.closest?el.closest('g[data-ai]'):null;
+        if(g) open(g.getAttribute('data-ai'));
+      }
+      dg=false;cap=false;vp.classList.remove('drag');
+      try{vp.releasePointerCapture(pid);}catch(_){}}
+    vp.addEventListener('pointerup',stop); vp.addEventListener('pointercancel',stop);
+    vp.addEventListener('dblclick',function(){st.fit();});
+
+    views.push(st); return st;
+  }
+
+  function norm(s){ return (s||"").toLowerCase().replace(/[^a-z0-9]+/g," ").replace(/\s+/g," ").trim(); }
+
+  function tagAi(svg, keys){
+    var out=[];
+    var nodes=svg.querySelectorAll('g.node');
+    if(!nodes.length) nodes=svg.querySelectorAll('g[id]');
+    keys.forEach(function(key){
+      var det=AI_DETAILS[key]; if(!det) return;
+      for(var i=0;i<nodes.length;i++){
+        var g=nodes[i]; if(g.hasAttribute('data-ai')) continue;
+        var id=g.id||'';
+        var byId = id===key || id==='flowchart-'+key || id.indexOf('flowchart-'+key+'-')===0;
+        if(byId || norm(g.textContent)===det.label){
+          g.setAttribute('data-ai',key);
+          var t=document.createElementNS(NS,'title');
+          t.textContent='AI classification — click for details'; g.appendChild(t);
+          try{
+            var bb=g.getBBox();
+            var c=document.createElementNS(NS,'circle');
+            c.setAttribute('class','aibadge');
+            c.setAttribute('cx',bb.x+bb.width-3); c.setAttribute('cy',bb.y+3); c.setAttribute('r',8);
+            var tx=document.createElementNS(NS,'text');
+            tx.setAttribute('class','aibadge-t'); tx.setAttribute('text-anchor','middle');
+            tx.setAttribute('x',bb.x+bb.width-3); tx.setAttribute('y',bb.y+6.5); tx.textContent='i';
+            g.appendChild(c); g.appendChild(tx);
+          }catch(_){}
+          out.push(key); break;
+        }
+      }
+    });
+    return out;
+  }
+
+  // render then wire up
+  mermaid.run({ nodes: document.querySelectorAll('.mermaid') }).then(function(){
+    stageEl.classList.remove('booting');
+    document.querySelectorAll('.vp').forEach(setup);
+    DIAGRAMS.forEach(function(d,i){
+      var panel=document.querySelector('.panel[data-p="'+i+'"]');
+      var svg=panel.querySelector('svg'); if(!svg) return;
+      views[i].svg=svg; svg.style.maxWidth='none';
+      var vb=(svg.getAttribute('viewBox')||'').split(/[\s,]+/).map(Number);
+      if(vb.length===4&&vb[2]&&vb[3]){svg.setAttribute('width',vb[2]);svg.setAttribute('height',vb[3]);}
+      tagAi(svg, d.ai||[]);
+      if(i===0) views[0].fit();
+    });
+  }).catch(function(err){
+    var msg = (err && (err.message || err.str || err.name)) ? (err.message||err.str||err.name)
+            : (function(){ try{ return JSON.stringify(err); }catch(_){ return String(err); } })();
+    console.error('mermaid render failed:', err);
+    document.getElementById('stage').innerHTML =
+      '<div class="err"><b>Diagram failed to render.</b><br><code>'+msg+'</code>'+
+      '<br><br>Full error is in the browser console.</div>';
+  });
+
+  // tabs
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  var panels=[].slice.call(document.querySelectorAll('.panel'));
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){
+      var i=+t.dataset.t; cur=i;
+      tabs.forEach(function(x){x.setAttribute('aria-selected',x===t?'true':'false');});
+      panels.forEach(function(p){p.classList.toggle('on',+p.dataset.p===i);});
+      if(views[i]&&views[i].svg) setTimeout(function(){views[i].fit();},30);
+    });
+  });
+
+  // The overview doubles as an index: every stage on it carries the tab number
+  // that details it, and clicking the stage jumps there. Mermaid calls this by
+  // name (securityLevel:'loose'), so it has to live on window.
+  window.goTab=function(i){ if(tabs[i]) tabs[i].click(); };
+
+  document.querySelectorAll('[data-gz]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var st=views[cur]; if(!st) return;
+      var a=b.dataset.gz;
+      if(a==='in') st.zoomAt(1.25);
+      else if(a==='out') st.zoomAt(1/1.25);
+      else if(a==='fit') st.fit();
+      else if(a==='full'){
+        if(document.fullscreenElement) document.exitFullscreen();
+        else if(st.vp.requestFullscreen) st.vp.requestFullscreen().then(function(){setTimeout(st.fit,120);});
+      }
+    });
+  });
+  window.addEventListener('keydown',function(e){
+    if(drawer.classList.contains('on')) return;
+    var st=views[cur]; if(!st) return;
+    if(e.key==='+'||e.key==='=')st.zoomAt(1.25);
+    else if(e.key==='-')st.zoomAt(1/1.25);
+    else if(e.key==='0')st.fit();
+  });
+})();
+</script>
+</body>
+</html>
