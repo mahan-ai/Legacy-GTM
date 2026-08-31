@@ -1,0 +1,356 @@
+# Build log — the GTM outreach system
+
+What was built, what it measured, and what it cost to learn. Written
+2026-08-12, covering the work from the Close→Attio migration onward.
+
+Companion docs: `docs/system.md` (how it works), `docs/flowcharts.html` (11
+diagrams).
+
+**Score: 22 of the original 26 tasks done.**
+
+---
+
+## Foundation — 1–8
+
+Everything here was finished before the dispatch work started. It's the layer
+that made the rest possible: without a clean schema and classified companies,
+there is nothing to segment on.
+
+| # | Task | Outcome |
+|---|---|---|
+| 1 | Attio schema — companies, people, deals, signals | Done |
+| 2 | Instantly historical backfill | **61,606 messages, 37,440 people** |
+| 3 | `linkedin_activities` object + Person/Company tabs | Done |
+| 4 | `campaign_enrollments` + channel, heyreach id | Done |
+| 5 | `Last Touched` / `Next Eligible` formulas | Verified reading `last_contacted` |
+| 6 | niche + sub_niche → multi-select | **20,608 records migrated** |
+| 7 | Niche classification | **8,386 companies · ~$12 · 20 min · 84 parallel agents** |
+| 8 | `do_not_contact` correction | **140 fixed**, 164 blocked → 24 |
+
+### Why niche became a multi-select (7)
+
+Single-select was silently mislabelling firms that run two lines of business.
+`kw.com` is Franchise *and* Real Estate Brokerage; picking one loses the other.
+372 companies ended up multi-niche, 366 with a genuine dual arm.
+
+The classification uses **Attio's enriched company description, not the source
+file's keywords.** Measured on 2,825 companies: source keywords mention both PM
+and brokerage for 66% of real-estate firms; Attio descriptions do for 2%. Every
+value carries an evidence sentence, so twenty accounts can be audited in a
+minute instead of trusted blindly.
+
+### Why the do_not_contact fix mattered (8)
+
+140 people carried `do_not_contact` because their **email** bounced — a fact
+about an address, not a wish expressed by a human. 150 of the blocked had
+LinkedIn profiles and were reachable that day.
+
+The fix set `email_verification = Invalid` instead, which blocks the email
+channel and leaves LinkedIn open. Deliberately **not** touched: 22
+"Replied - negative" and 2 "Unsubscribed" — signals a human actually gave us.
+Previous values were written to `fix_blocked_log.json` before any change, so a
+bad run was reversible from disk rather than from memory.
+
+---
+
+## Ingest — 9–16
+
+Six stations, built and tested against a real 1,995-row scraper file, then
+applied to production.
+
+| # | Station | Measured on the real file |
+|---|---|---|
+| 9 | Map + clean | 2,000 rows → 1,995 kept |
+| 10 | Resolve person | **1,980 matched, 0 created** |
+| 11 | Resolve company | **prevented 336 duplicates** |
+| 12 | Enrich | **1,992 of 1,995 by lookup table, 3 to a model** |
+| 13 | Screen | Routes around 10,118 dirty enrollment rows |
+| 14 | Write | Merge-safe; 245 alternate domains learned, 18 refused |
+| 15 | Queue | Campaign queue list **now live** |
+| 16 | UI + Lambda + S3 | Deployed |
+
+### The bugs this stage found — every one silent
+
+None of these threw an error. Each would have quietly produced wrong records.
+
+**`csv.Sniffer` returned `doublequote=False`** on a real Ample Leads export,
+shredding every quoted description field: 2,000 rows parsed as 2,374, columns
+slid sideways, and 108 rows arrived with an English word where the email should
+be. Fix: sniff the delimiter only.
+
+**Stripping `www.` from LinkedIn URLs killed the whole cascade.** All 277 URLs
+sampled from Attio store `https://www.linkedin.com/...`. Canonicalising to a
+bare host made every lookup miss, silently degrading matching to email-only —
+which is how a duplicate person had been created earlier.
+
+**`c[eftoi]o` matched the "coo" inside "coordinator"**, so every Leasing
+Coordinator was classified as an executive. Widening it to `c[a-z]{1,3}o` then
+swallowed "cargo" and "condo". Fixed with a literal list of the acronyms. Both
+directions are now regression tests.
+
+**The resolver cache never remembered misses.** `dict.get(k) is None` re-queried
+every unmatched key forever. Fixed with a `_MISS` sentinel.
+
+**Resolution took 3.2s/row** — 106 minutes on a 2,000-row file. Fixed with
+`preload()`: index the whole CRM once (~85 calls, ~90s), then resolve in memory.
+
+**336 phantom company creates.** "Domain is the unique key" doesn't survive real
+data — on a list already ingested, 336 companies looked new purely because the
+scraper reported a different domain than Attio stored (`ahtreit.com` vs
+`ashfordinc.com`). Fixed with a second resolution tier: the matched person's
+existing employer.
+
+### AI classification — the economics
+
+Every classifier runs a deterministic table first. On the real file that meant
+**1,992 of 1,995 titles resolved with zero network calls.** Paying per row for
+an answer a regex already knows is the thing to avoid.
+
+Niche deliberately does **not** use the cheap tier. Benchmarked against 8,386
+companies already classified by Sonnet:
+
+| Model | Agreement |
+|---|---|
+| qwen3.7-flash | 79% |
+| qwen3-30b-a3b | 64% |
+| gemma-3-12b | 33% |
+
+All three fail the same way — one value where two apply. Multi-value detection
+is the entire reason `niche` became a multi-select, and a cheap model silently
+reverts it. Seniority is different (one value from a five-item list), so that
+runs on the cheap tier.
+
+---
+
+## The three that unblocked sending — 17, 18, 19
+
+All three closed on 2026-08-10.
+
+### 17 · Apply the pending changes
+
+Every run until then had been a dry run, which is why the Campaign queue list
+didn't exist. Applied to production:
+
+```
+companies  3 created · 161 updated · 1,830 unchanged
+people     4 created · 182 updated · 1,798 unchanged · 10 held for review
+filled     182 role_type · 177 seniority · 167 job_title · 161 source_list
+failures   1 — a domain uniqueness conflict (the guardrail working)
+```
+
+### 18 · crm@ BCC in Instantly — and proving it
+
+Set `bcc_list = ["crm@naironai.com"]` on **all 21 campaigns**. Every one was
+empty. The 12 paused legacy campaigns were included deliberately, so nobody can
+resume one and send un-logged.
+
+Then actually tested it, because the path had never run — all 61,606 messages
+in crm@ arrived via the Gmail API backfill, not one over SMTP. A one-lead
+campaign to an owned mailbox produced:
+
+```
+To           lukaeric.v@naironaihub.com
+Bcc header   ABSENT — Instantly stripped it correctly
+Delivered-To crm@naironai.com
+Received[1]  outbound.protection.outlook.com → mx.google.com   ← real SMTP
+Auth-Results dkim=pass · spf=pass · arc=pass
+Spam         0
+```
+
+**Deliverability answer, with the mechanism:** BCC lives in the SMTP envelope
+(`RCPT TO`), not the delivered message. The prospect's server never sees the
+address, so their spam filter cannot score it. Authentication is unaffected —
+SPF checks the envelope sender, DKIM signs the body, DMARC checks `From:`
+alignment; adding an envelope *recipient* is orthogonal to all three. The
+prospect still sees themselves in `To:` with fully personalised content, so
+none of the usual "BCC is bad" signals (no visible recipient, identical content
+fingerprint, shared Message-ID) apply.
+
+The one real risk is crm@ bouncing, which would charge a bounce to the sending
+mailbox. Measured: Google Workspace, 0 in Spam, ~2.2 GB/year projected against
+a 2 TB pool. Not a realistic failure mode.
+
+Also discovered: Attio's forwarding address (`nairon-ai@attio.email`) **cannot**
+be used — it only accepts mail from addresses associated with a workspace user,
+and the 200+ sending mailboxes aren't. The crm@ mailbox-sync route is the only
+one that works at that mailbox count.
+
+### 19 · Disable the Close-era n8n workflow
+
+`kgY7wKAprZ93UuFK` — "Instantly Positive → Close" — was still active and still
+routing positive replies into a CRM migrated away from on 2026-08-03. All three
+Close-era workflows are now inactive. The full JSON was archived to
+`docs/n8n-archive/` first, so the change is reversible and the Attio rebuild has
+a spec.
+
+---
+
+## Dispatch — 20
+
+Built, deployed and verified end to end on 2026-08-11.
+
+```
+POST /api/dispatch-prepare  → segment cards
+POST /api/dispatch-execute  → enrollment rows + Instantly push + report
+```
+
+Verified live against production, dry run:
+
+```
+routed 4          split 2/2 across two campaigns          ← even A/B
+unrouted          the 10K-50K segment, still queued       ← state, not exclusion
+unknown ids       none — both validated against Instantly
+pushed 0          dry run suppressed every write
+```
+
+### The design arguments that shaped it
+
+The design changed four times, each time because a stored judgement was
+replaced by a stored fact.
+
+**Stored `size_band` → raw `employee_range`.** The first design bucketed
+companies into the ICP's bands. Rejected: *"that ICP can change, very
+frequently — we like to test different ICPs with different campaigns."* Storing
+a band bakes today's strategy into the CRM.
+
+**Custom bands → Attio's own buckets.** Rather than add a numeric
+`employee_count` and backfill 1,805 companies, the ICP definition moved to
+Attio's existing `employee_range` (`11-50`, `51-250`). This deleted an entire
+workstream. 8 ICPs, 16 Notion campaigns and 8 Instantly campaigns were renamed
+to `11-250` to match.
+
+**ICP gate in code → no gate at all.** The next version filtered the queue to
+in-ICP people. Rejected: *"I don't want this dispatch system to gate us. Notion
+is the decision layer."* Now "no campaign matched" is a **state** — the person
+stays queued, and the day a 500+ campaign is written in Notion they route with
+no deploy.
+
+**A Notion client in this repo → none.** A `notion.py` module was written to
+read the campaign registry, then deleted: it hard-wired a schema that changes
+weekly and contained `LIVE_STATUSES = ("Planning", "Active")` — code deciding
+what "live" means, again. The agent reads Notion itself; the only contract is an
+Instantly campaign id.
+
+### Measured facts that settled arguments
+
+- **Capacity is not the constraint at the email layer.** 225 sending accounts,
+  ~1,840 emails/day. At 2–4 emails per contact that's ~613 new contacts/day.
+- **Segment collapse is real.** 286 queued people → 6 segments (~50:1).
+- **8 of 16 campaigns are dispatchable** — the L1 mirrors exist in Notion but
+  have no copy and no Instantly campaign.
+- **All 8 live campaigns have `email_list = []`.** Zero sending accounts
+  assigned. Dispatch could route perfectly and nothing would send. Still open.
+
+---
+
+## Variables — 30
+
+Every non-empty Attio fact now rides to Instantly as a `custom_variable`.
+Measured on a live queued lead: **25 variables**, none of them named in code.
+
+```
+{{seniority}}                  C-suite
+{{job_title}}                  Evp/COO
+{{company_employee_range}}     11-50
+{{company_primary_location}}   Bethesda
+{{company_estimated_arr_usd}}  $1M-$10M
+… 20 more
+```
+
+Plus the **missing-variable guard**: a campaign declares Required variables in
+Notion, the agent carries them into the routing table, and `execute()` holds any
+lead short of one — counted, still queued, routed the day the fact arrives.
+
+### Two defects the e2e test file caught immediately
+
+A 20-row test file was built where **every row has a job**, including the ones
+designed to fail (role account, in-batch duplicate, LinkedIn-only, out-of-ICP,
+missing city, a title only a model can classify). Real PM domains from Attio, so
+company resolution matches instead of creating.
+
+First dry run found two real bugs:
+
+**Dry-run segment preview was blank.** Every segment read
+`no-seniority / no-role` despite Station 3 classifying 18/18 — in a dry run
+`write_person()` returns `None` for a new person, so the segment was read off
+nothing. You couldn't preview segments for a genuinely new list, which is
+exactly when you'd want to.
+
+**Two segment definitions had drifted.** `queue.py` and `dispatch.py` each had
+their own, and they already disagreed — one carried `employee_range`, the other
+didn't. Both now delegate to `ingest/segment.py`.
+
+Confirmed fixed on the same file:
+
+```
+before   5  Property Management / PM - General / no-seniority / no-role
+after    2  Property Management / PM - General / 51-250 / C-suite / Operations
+```
+
+---
+
+## Event ingress — 21, 22
+
+Built and live on 2026-08-12, both providers.
+
+```
+Instantly   8 webhooks registered, all active
+HeyReach    9 webhooks registered
+endpoint    POST /api/webhook?source=…&k=…
+```
+
+`campaign_completed` now closes enrollment rows. **That event having nothing
+subscribed to it is exactly how 10,118 rows got stuck at `Active`** — dispatch
+opens them, this closes them.
+
+### Three things the build caught
+
+**The handler was paging 37k enrollment rows per webhook.** Fatal for something
+that has to answer in seconds. An Attio record-reference filter must name its
+field: `{"person": id}` is rejected outright, `{"person": {"target_record_id":
+id}}` works. Minutes → 1.4s.
+
+**Both HeyReach reply variants got registered**, which duplicates every first
+reply. Their delete requires a deactivate step whose shape isn't in the public
+docs; after four attempts I stopped guessing and **put the guard in the handler
+instead** — their dashboard can re-add a webhook in two clicks, but code can't
+drift.
+
+**Case mismatch.** Webhooks were registered `UPPERCASE`, the docs list them
+lowercase. Every LinkedIn event would have silently fallen through as
+unrecognised. Both providers are now normalised at the door.
+
+14 tests, all green, each one locking a real failure mode.
+
+---
+
+## Still open
+
+| # | Part | Owner |
+|---|---|---|
+| 32 | **Assign mailboxes** to the 8 campaigns — all have `email_list = []` | **Luka, 5 min** |
+| 31 | **Wire Hive** — toolkit, account, agent, routine (`hive-gtm-hub-spec.md`) | **Luka, ~1 hr** |
+| 28 | **Enrich backfill** — 1,053 people at in-ICP companies have no role/seniority | Me, ~1 hr |
+| 23 | Queue refill | Designed (tab 11) |
+| — | LinkedIn VIP lane | Designed (tab 8) |
+| 24 | 10,118 stuck enrollments | **Now a one-off backfill** — the closer exists |
+| 25 | Deal auto-create on positive reply | Not started |
+| 26 | HeyReach historical backfill | Not started |
+| 29 | Source the l1/l2 personas | Not started |
+
+### The number that matters most
+
+Of 1,337 people at in-ICP Property Management companies, **79% have no role or
+seniority at all**, and every single one that *is* classified is an owner or
+executive — the one persona explicitly stripped of campaigns.
+
+The sendable population today is roughly **11 people**.
+
+Two different problems wear that one coat. The **enrichment gap** is cheap to
+close — the lookup table resolved 1,992 of 1,995 titles with no model calls, so
+running it over the 1,053 is an afternoon. The **sourcing gap** is not:
+coordinators, managers and supervisors were never scraped, and no amount of
+enrichment conjures them.
+
+Until the backfill runs, nobody can say which one it is — and they need
+completely different responses. That's the single highest-value hour left.

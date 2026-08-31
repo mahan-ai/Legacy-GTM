@@ -274,36 +274,36 @@ const AI_DETAILS = {
   },
   D2: {
     title: "Person → campaign, against Notion's criteria",
-    label: "agent matches person to campaign against the criteria notion declares",
-    when: "Once per <i>segment</i> present in the queue — not once per person. It reads the live campaign registry from Notion at run time, so a campaign added an hour ago is available immediately.",
-    input: "Per person: the facts code attached — <code>role_type</code>, <code>seniority</code>, <code>job_title</code>, <code>employee_range</code>, <code>niche</code>, <code>sub_niche</code>, open channels. Plus, from Notion: every campaign with its <b>Status</b>, <b>Channel</b>, its ICP's <b>Role / Size tiers / Segment / Level</b>, and its use case's <b>Pain</b> and <b>ROI Logic</b>.",
-    outLabel: "Output — an existing campaign, or nothing",
+    label: "hive agent matches segment to campaign reads notion for the criteria",
+    when: "Once per <i>segment</i> on the daily sweep — not once per person. A queue of thousands typically collapses to a few dozen segments.",
+    input: "From this system, facts only: <code>niche</code>, <code>sub_niche</code>, <code>employee_range</code>, <code>seniority</code>, <code>role_type</code>, the channel mix, and a few real job titles from the segment. <b>The agent fetches campaign context from Notion itself</b> — it has access.",
+    outLabel: "Output — an Instantly campaign id, or nothing",
     opts: ["one live campaign id", "no match → leave queued"],
     rules: [
-      "<b>Notion is the decision layer, not the code.</b> Which sizes, roles and segments count as ICP is declared in Notion and read at run time. Nothing about targeting is compiled in.",
-      "<b>Code never gates on ICP.</b> Its only filters are safety ones — opted out, cooling off, an open enrollment, no channel to send on. Those are law and physics, not opinions about fit.",
-      "<b>'Nothing matches' is a state, not an exclusion.</b> A person at a 900-employee firm stays queued. Add a 500+ ICP and campaign in Notion and they route on the next run, with no deploy.",
-      "<b>Segment level, never row level.</b> Choosing per person makes routing unauditable — you can't tell why one lead went one way and an identical one went another.",
-      "It picks from campaigns that <b>already exist</b> and are marked live. It never invents a campaign or writes copy."
+      "<b>Notion never enters the code.</b> Campaigns, ICPs and use cases change weekly. The agent looks them up at run time; dispatch only validates that the id it gets back is live in Instantly.",
+      "<b>The contract is a campaign id.</b> Stable, and it belongs to the system we actually push to. Notion can be restructured — properties renamed, databases split, a 500+ ICP added — without dispatch noticing.",
+      "<b>Code holds no opinion about fit.</b> Its only filter is whether a send is possible at all: opted out since queueing, or no channel open. That is law and physics, not targeting.",
+      "<b>'No campaign yet' is a state, not an exclusion.</b> The segment stays queued. Write its campaign in Notion and tomorrow's sweep routes it.",
+      "<b>Segment level, never row level.</b> Choosing per person makes routing unauditable — you can't explain why one lead went one way and an identical one went another."
     ],
-    cost: "One call per segment per dispatch — a handful per send batch, not per lead. The classification it reads was all done once, upstream, during ingest."
+    cost: "One call per segment per daily sweep — a few dozen, not per lead. Everything it reads was classified once, upstream, during ingest."
   },
 
-  SEL: {
-    title: "Weekly allocation",
-    label: "agent decides the allocation who goes out this week and into which campaign",
-    when: "Once a week, after the cron script has done the fetching and the hard filtering. The agent is handed a clean pool, a capacity number, and the campaigns that currently exist.",
-    input: "Per person: <code>niche</code>, <code>sub_niche</code>, <code>role_type</code>, <code>seniority</code>, how long they have been waiting, which channels are open. Plus this week\u2019s send capacity and the live campaign list.",
-    outLabel: "Output — an allocation",
-    opts: ["queue, with a campaign", "roll to next week"],
+  NOM: {
+    title: "Who gets a VIP LinkedIn slot",
+    label: "3 agent nominates person by person with a reason",
+    when: "Once per daily run, over the candidates left after Notion's campaign criteria have narrowed the field. Hundreds in, a handful out.",
+    input: "Per person, the facts Attio holds: <code>seniority</code>, <code>job_title</code>, <code>employee_range</code>, <code>niche</code> / <code>sub_niche</code>, <code>account_tier</code>, any <code>signals</code> on the account, and what we have already said to them. Plus the LinkedIn campaigns from Notion with their ICP and pain.",
+    outLabel: "Output — a nomination, or nothing",
+    opts: ["nominate: person + campaign + one-line why", "skip — stays queued for a future run"],
     rules: [
-      "<b>The script filters, the agent judges.</b> Everything hard-edged — cooldown passed, no open enrollment, not opted out, a channel actually open — is settled deterministically before the agent sees anything. It never re-does that work.",
-      "<b>Allocation, not ranking.</b> It sees the whole picture at once: roughly 6,000 eligible against 2,800 sends, and which campaigns exist. Choosing who goes and where they go is one decision, not two.",
-      "<b>Nobody is dropped.</b> Whatever doesn\u2019t fit rolls to next week; the pool is a queue, not a filter.",
-      "It routes into campaigns that <b>already exist</b> — it never invents one or writes copy.",
-      "Sensible bias: Property Management first, a stated sub-niche over <code>PM - General</code>, decision-makers over ICs, and longest-waiting as a tiebreak so nobody starves."
+      "<b>Person level, deliberately.</b> The email lane routes ~30 segment cards because no single row is worth a thought at 2,000/day. A VIP slot is the inverse: few rows, each worth real judgement. Same agent, same queue — the volume decides the grain.",
+      "<b>Set membership first, judgement second.</b> It never sees the 27,000 LinkedIn profiles in the CRM. Notion's campaign criteria cut the field mechanically, and only the survivors reach this step.",
+      "<b>Every nomination carries a reason</b> — that sentence is what Luka is actually approving, and it is what makes a bad pattern visible after a week rather than a quarter.",
+      "<b>The gate never lifts.</b> Email goes autonomous once trusted; this does not. Named executives at accounts worth protecting is a stakes problem, not a trust problem.",
+      "A person declined once is not burned — they stay queued and can be nominated again when the account changes."
     ],
-    cost: "One call a week over a bounded list — not per person, and not per segment. Everything it reads was classified once during ingest."
+    cost: "One call a day over a few hundred candidates, not per lead. The classification it reads was all done once, upstream, during ingest."
   },
 
   AI4: {
@@ -329,19 +329,20 @@ const AI_DETAILS = {
 
 const DIAGRAMS = [
 {
-  id:"system", tab:"1 · Whole system",
+id:"system", tab:"1 · Whole system",
   ai:[],
   src:`flowchart LR
-  CSV(["lead CSV<br/><i>people, or companies only</i>"]) --> T2
-  CSV --> T3
+  SRC(["5–10 lead sources<br/><i>scraper CSVs · licence rosters ·<br/>inbound · bought lists</i>"]) --> T2
+  SRC --> T3
 
-  subgraph ING["INGEST — built"]
+  subgraph ING["INGEST — built + applied"]
     direction LR
     T2["<b>TAB 2</b><br/>clean + resolve person"]
     T3["<b>TAB 3</b><br/>resolve company"]
     T4["<b>TAB 4</b><br/>enrich"]
     T5["<b>TAB 5</b><br/>screen"]
     T6["<b>TAB 6</b><br/>write + queue"]
+    HELD["held back<br/><i>still written + enriched,<br/>just not queued</i>"]
   end
 
   T2 --> T4
@@ -350,18 +351,43 @@ const DIAGRAMS = [
 
   T2 -.->|"malformed · role account · dupe"| X1(["dropped — never written"])
   T2 -.->|"conflicting keys"| X2(["review siding"])
-  T5 -.->|"not eligible"| HELD["held back<br/><i>still written + enriched,<br/>just not queued</i>"]
+  T5 -.->|"not eligible"| HELD
 
-  T6 --> Q["CAMPAIGN QUEUE<br/><i>in Attio</i>"]
-  Q --> REV{"you review<br/>before anything sends"}
-  REV --> T7["<b>TAB 7</b><br/>dispatch — not built"]
-  T7 --> SEND(["send · Instantly · HeyReach"])
-  SEND --> T8["<b>TAB 8</b><br/>event ingress — not built"]
+  Q["CAMPAIGN QUEUE<br/><i>Attio list — live</i>"]
 
-  T8 --> RC["Attio recomputes<br/>Last Touched -> Next Eligible +90d"]
-  RC --> SWEEP{{"<b>TAB 9</b><br/>weekly sweep — not built"}}
-  SWEEP -->|"capped to sending capacity"| Q
+  subgraph DIS["DISPATCH — built + deployed"]
+    direction LR
+    HIVE[("<b>Hive</b> — daily routine<br/>reads Notion for criteria<br/><i>zero agent code in gtm-hub</i>")]
+    T7["<b>TAB 7</b><br/>route — Notion's <b>Channel</b><br/>picks the lane"]
+    T8V["<b>TAB 8</b><br/>LinkedIn VIP — <i>person level</i><br/>agent nominates, you approve"]
+    T9V["<b>TAB 9</b><br/>variables — every Attio fact<br/>rides as {{var}}"]
+    SENDE(["→ Instantly · <i>segment level</i><br/>autonomous after trial"])
+    SENDL(["→ HeyReach · <i>approved only</i>"])
+  end
+
+  T6 --> Q
+  HIVE -.-> T7
+  Q --> T7
+  T7 -->|"email campaign"| T9V
+  T7 -->|"LinkedIn campaign"| T8V
+  T8V --> T9V
+  T9V --> SENDE
+  T9V --> SENDL
+
+  subgraph EXE["EXECUTION — built + live"]
+    direction LR
+    T10["<b>TAB 10</b><br/>event ingress<br/>Instantly + HeyReach webhooks"]
+    RC["Attio recomputes<br/>Last Touched -> Next Eligible +90d"]
+  end
+
+  SENDE --> T10
+  SENDL --> T10
+  T10 --> RC
+  RC --> SWEEP{{"<b>TAB 11</b><br/>queue refill — not built"}}
+  SWEEP -->|"cooling off expired"| RETQ(["↺ re-enters the<br/>CAMPAIGN QUEUE"])
   HELD -.-> SWEEP
+
+  T7 -.- LANES["<b>two lanes, not a cascade</b><br/>LinkedIn is a parallel motion, not what you<br/>use when email is dead — the same person can<br/>be in both. Only <code>do_not_contact</code> crosses."]
 
   click T2 call goTab(1) "open tab 2"
   click T3 call goTab(2) "open tab 3"
@@ -369,20 +395,24 @@ const DIAGRAMS = [
   click T5 call goTab(4) "open tab 5"
   click T6 call goTab(5) "open tab 6"
   click T7 call goTab(6) "open tab 7"
-  click T8 call goTab(7) "open tab 8"
-  click SWEEP call goTab(8) "open tab 9"
+  click SEND call goTab(8) "open tab 9 — variables"
+  click T8 call goTab(9) "open tab 11"
+  click SWEEP call goTab(10) "open tab 11"
 
-  style T2 fill:#F8F8F7,stroke:#8A9199,stroke-width:2px
-  style T3 fill:#F8F8F7,stroke:#8A9199,stroke-width:2px
-  style T4 fill:#F8F8F7,stroke:#8A9199,stroke-width:2px
-  style T5 fill:#F8F8F7,stroke:#8A9199,stroke-width:2px
-  style T6 fill:#F8F8F7,stroke:#8A9199,stroke-width:2px
-  style T7 fill:#F8F8F7,stroke:#8A9199,stroke-width:2px
-  style T8 fill:#F8F8F7,stroke:#8A9199,stroke-width:2px
-  style SWEEP fill:#F8F8F7,stroke:#8A9199,stroke-width:2px`
+  style T2 fill:#8A919922,stroke:#8A9199,stroke-width:2px
+  style T3 fill:#8A919922,stroke:#8A9199,stroke-width:2px
+  style T4 fill:#8A919922,stroke:#8A9199,stroke-width:2px
+  style T5 fill:#8A919922,stroke:#8A9199,stroke-width:2px
+  style T6 fill:#8A919922,stroke:#8A9199,stroke-width:2px
+  style T7 fill:#8A919922,stroke:#8A9199,stroke-width:2px
+  style T8V fill:#8A919922,stroke:#8A9199,stroke-width:2px
+  style T9V fill:#8A919922,stroke:#8A9199,stroke-width:2px
+  style T10 fill:#8A919922,stroke:#8A9199,stroke-width:2px
+  style SWEEP fill:#8A919922,stroke:#8A9199,stroke-width:2px
+  style LANES fill:#B7791F22,stroke:#B7791F`
 },
 {
-  id:"resolve", tab:"2 · Ingest · clean + resolve person",
+id:"resolve", tab:"2 · Ingest · clean + resolve person",
   ai:[],
   src:`flowchart LR
   START([person row]) --> PN["normalize<br/>email lowercase + trim<br/>linkedin to https, strip params<br/>domain from website or email<br/>name split, title trim"]
@@ -414,7 +444,7 @@ const DIAGRAMS = [
   NEW --> PDONE`
 },
 {
-  id:"domains", tab:"3 · Ingest · resolve company",
+id:"domains", tab:"3 · Ingest · resolve company",
   ai:[],
   src:`flowchart LR
   CS([company from row]) --> CN["normalize<br/>domain from website or email<br/>strip protocol, www, path"]
@@ -442,7 +472,7 @@ const DIAGRAMS = [
   C -.- M["a count, not a similarity score<br/>one bad merge is unrecoverable"]`
 },
 {
-  id:"enrich", tab:"4 · Ingest · enrich",
+id:"enrich", tab:"4 · Ingest · enrich",
   ai:["AI2","AI4"],
   src:`flowchart LR
   E0([resolved records]) --> SP{"company or person?"}
@@ -469,7 +499,7 @@ const DIAGRAMS = [
   NOTE["a lookup table fronts every model call<br/>click a blue node for measured hit rates"] -.- SP`
 },
 {
-  id:"screen", tab:"5 · Ingest · screen",
+id:"screen", tab:"5 · Ingest · screen",
   ai:[],
   src:`flowchart LR
   P0([enriched person]) --> P1{"do_not_contact?"}
@@ -491,7 +521,7 @@ const DIAGRAMS = [
   HOLD -.->|"Next Eligible passes<br/>or sequence ends"| P1`
 },
 {
-  id:"write", tab:"6 · Ingest · write + queue",
+id:"write", tab:"6 · Ingest · write + queue",
   ai:[],
   src:`flowchart LR
   W0([records to write]) --> W1{"company domain<br/>exists in Attio?"}
@@ -510,44 +540,107 @@ const DIAGRAMS = [
   W8 -->|no| W10(["done, held back"])`
 },
 {
-  id:"dispatch", tab:"7 · Dispatch",
+id:"dispatch", tab:"7 · Dispatch",
   ai:["D2"],
   src:`flowchart LR
-  subgraph CODE["code — safety only, never targeting"]
+  subgraph IN["ingest — many sources, one queue"]
     direction LR
-    Q(["Campaign queue"]) --> SAFE{"is a send<br/>even permitted?"}
-    SAFE -->|"opted out · cooling off ·<br/>open enrollment · no channel"| HOLD(["held"])
-    SAFE -->|"permitted"| FACTS["attach the facts, filter nothing<br/>role · seniority · title<br/>employee_range · niche · sub_niche<br/>which channels are open"]
-    SAFE -.- NOGATE["<b>no ICP gate lives here</b><br/>code never decides who is in the ICP.<br/>add a 500+ ICP and campaign in Notion and<br/>the same person routes next run —<br/>no deploy, no migration, no code change"]
+    S1(["scraper CSV"]) --> QQ(["<b>Campaign queue</b><br/>Attio list"])
+    S2(["licence rosters"]) --> QQ
+    S3(["inbound / bought lists"]) --> QQ
   end
 
-  subgraph NOTION["Notion — the decision layer"]
-    direction LR
-    N1["<b>Campaigns</b><br/>Status · Channel · Instantly link"] --> N2["<b>ICP</b><br/>Role · Size tiers<br/>Segment · Level"]
-    N2 --> N3["<b>Use Case</b><br/>Pain · ROI Logic"]
-  end
+  QQ --> SWEEP["<b>Hive routine — daily</b><br/>the agent calls prepare over HTTPS<br/><i>zero agent code in gtm-hub</i>"]
+  SWEEP --> RECHK{"still sendable?"}
+  RECHK -->|"opted out since queueing ·<br/>no verified email<br/><i>LinkedIn-only wait for HeyReach</i>"| HOLD(["held"])
+  RECHK -->|"yes"| SEG["group into segments<br/><b>facts only, no judgement</b><br/>niche · sub_niche · employee_range<br/>seniority · role_type · signals · tier<br/>+ variable coverage counts"]
 
-  FACTS --> D2["agent matches person to campaign<br/><b>against the criteria Notion declares</b>"]
-  N3 --> D2
+  SEG --> D2["Hive agent matches segment to campaign<br/><b>reads Notion for the criteria</b>"]
+  D2 -.->|"looks up, every run"| NOTION[("<b>Notion</b><br/>campaigns · ICPs · use cases<br/><i>changes weekly — never in the code</i>")]
 
-  D2 -->|"nothing matches yet"| STAY(["stays queued<br/><i>a state, not an exclusion</i>"])
-  D2 -->|"matched"| CH{"which channel<br/>is open?"}
-  CH -->|"email valid"| EM["Instantly"]
-  CH -->|"email invalid,<br/>has LinkedIn"| LI["HeyReach"]
+  D2 -->|"no campaign for it yet"| STAY(["stays queued<br/><i>a state, not an exclusion</i>"])
+  D2 -->|"an Instantly campaign id"| VAL{"id live in<br/>Instantly?"}
+  VAL -->|"no"| STAY
+  VAL -->|"yes"| ENR["<b>write the enrollment row FIRST</b><br/>status Active · channel · campaign id"]
 
-  EM --> ENR["<b>write the enrollment row FIRST</b><br/>status Active · channel · campaign id"]
-  LI --> ENR
-  ENR --> CALL["only then call the sender"]
-  CALL --> SENT(["sent"])
-  SENT --> EV(["to event ingress"])
+  VAL -.- TRIAL["<b>trial gate</b><br/>routing table posted in #gtm<br/>for approval before apply;<br/>flip to autonomous after trial"]
 
-  ENR -.- ORDER["<b>this order is load-bearing</b><br/>call the sender first and a send exists<br/>with no enrollment row — invisible to<br/>screening, so the next batch contacts<br/>the same person again"]
+  ENR --> PUSH["bulk push to Instantly<br/><i>v1 email-only</i><br/><b>every lead carries its Attio facts<br/>as {{variables}} — tab 9</b>"]
+  PUSH --> PACE(["<b>Instantly paces the sending</b><br/>schedules weeks ahead — by design"])
+  PACE --> EV(["to event ingress"])
 
-  style NOGATE fill:#FFF6E5,stroke:#B7791F
-  style ORDER fill:#FFF6E5,stroke:#B7791F`
+  D2 -.- CONTRACT["<b>the only contract is a campaign id</b><br/>Notion structure never enters the code.<br/>restructure it freely — add a 500+ ICP,<br/>rename a property, split a database —<br/>dispatch cannot break"]
+
+  ENR -.- ORDER["<b>this order is load-bearing</b><br/>push first and a send exists with no<br/>enrollment row — invisible to screening,<br/>so tomorrow's sweep queues them again"]
+
+  PUSH -.- OVERFLOW["<b>overflow on purpose</b><br/>everything queued is pushed. no capacity<br/>maths here — a second pacer would only<br/>disagree with Instantly's own limits"]
+
+  style CONTRACT fill:#B7791F22,stroke:#B7791F
+  style ORDER fill:#B7791F22,stroke:#B7791F
+  style OVERFLOW fill:#B7791F22,stroke:#B7791F
+  style TRIAL fill:#B7791F22,stroke:#B7791F`
 },
 {
-  id:"events", tab:"8 · Event ingress",
+id:"vip", tab:"8 · Dispatch · LinkedIn VIP nomination",
+  ai:["NOM"],
+  src:`flowchart LR
+  SEGS(["segments from prepare<br/><i>the same cards the email lane uses</i>"]) --> M1["<b>1 · mechanical</b><br/>which segments match a campaign<br/>whose Notion <b>Channel</b> is LinkedIn?<br/><i>CEO/COO · large PM firms</i>"]
+
+  M1 -->|"none match"| NONE(["no LinkedIn campaign<br/>for this persona yet"])
+  M1 -->|"matched segments"| CAND["<b>2 · fetch the people</b><br/>candidates in those segments only<br/><i>bounded — never all 27,000<br/>LinkedIn profiles in the CRM</i>"]
+
+  CAND --> NOM["<b>3 · agent nominates</b><br/>person by person, with a reason"]
+
+  NOM --> PROP(["proposal: name · company ·<br/>campaign · one-line why"])
+  PROP --> APPR{"<b>you approve</b><br/>in #gtm"}
+  APPR -->|"go"| PUSH(["push → HeyReach"])
+  APPR -->|"not this one"| BACK(["stays queued —<br/>can be nominated again later"])
+  PUSH --> EV(["to event ingress — tab 10"])
+
+  NOM -.- WHYROW["<b>row-by-row is right HERE and wrong for email</b><br/>2,000 email leads a day collapse to ~30 segment cards<br/>because no single row is worth a thought. A VIP slot is<br/>the opposite: few rows, each worth real judgement.<br/>Same agent, same queue — the volume decides the grain."]
+
+  APPR -.- WHYGATE["<b>the gate is permanent</b><br/>email goes autonomous after trial; this does not.<br/>Named executives at accounts worth protecting —<br/>a stakes problem, not a trust problem."]
+
+  M1 -.- NARROW["<b>why the mechanical step comes first</b><br/>the agent cannot read 27,000 people. Notion's campaign<br/>criteria cut that to a few hundred, and only then does<br/>judgement start. Set membership first, judgement second."]
+
+  click SEGS call goTab(6) "open tab 7"
+  click EV call goTab(9) "open tab 11"
+  style WHYROW fill:#B7791F22,stroke:#B7791F
+  style WHYGATE fill:#B7791F22,stroke:#B7791F
+  style NARROW fill:#B7791F22,stroke:#B7791F`
+},
+{
+id:"variables", tab:"9 · Dispatch · variables",
+  ai:[],
+  src:`flowchart LR
+  subgraph FACTS["what Attio knows about the lead"]
+    direction LR
+    PA["person attributes<br/>seniority · job_title · role_type …"]
+    CA["company attributes<br/>city · employee_range · tech_stack ·<br/>leasing_response_days · leasing_contact_name …"]
+  end
+
+  PA --> FL["flatten to {{variables}}<br/>person bare — {{seniority}}<br/>company prefixed — {{company_city}}<br/>multi-select → comma list<br/>blank → variable simply absent"]
+  CA --> FL
+  FL --> LEAD["the lead as pushed to Instantly<br/>email · name · <b>every variable it has</b>"]
+
+  NREQ[("Notion campaign row<br/><b>Required variables</b><br/><i>you declare them when<br/>you write the copy</i>")] -.-> CARRY
+  CARRY["agent copies the requirement<br/>into the routing table<br/>{ campaigns: […], require: [company_city] }"] --> CHK
+
+  LEAD --> CHK{"does this lead have<br/>every required variable?"}
+
+  CHK -->|"yes"| INCAMP["enters the campaign"]
+  INCAMP --> RENDER(["copy renders complete<br/><i>'…took {{company_leasing_response_days}}<br/>days to hear back…'</i>"])
+
+  CHK -->|"no — city missing"| HOLDV(["held in queue<br/>report: missing_variables<br/>{ company_city: 43 }"])
+  HOLDV --> FILL["enrichment or a stage-0 agent<br/>writes the missing fact into Attio"]
+  FILL --> BACK(["↺ next sweep routes them"])
+
+  FL -.- IDEA["<b>new personalization idea = no deploy</b><br/>write the fact into Attio,<br/>reference it in copy, done —<br/>code never knows which variables exist"]
+
+  style IDEA fill:#B7791F22,stroke:#B7791F`
+},
+{
+id:"events", tab:"10 · Event ingress",
   ai:[],
   src:`flowchart LR
   S(["a send goes out<br/>Instantly or HeyReach"]) --> Q{"what does this<br/>event need to be?"}
@@ -575,41 +668,44 @@ const DIAGRAMS = [
   E6 --> RC
   M3 --> RC
 
-  style FIX fill:#FDECEC,stroke:#C0392B`
+  style FIX fill:#C0392B22,stroke:#C0392B`
 },
 {
-  id:"sweep", tab:"9 · Weekly sweep",
-  ai:["SEL"],
+id:"sweep", tab:"11 · Queue refill",
+  ai:[],
   src:`flowchart LR
-  subgraph CRON["cron script — deterministic, no judgement"]
-    direction LR
-    C0(["runs weekly"]) --> C1["pull everyone whose<br/>Next Eligible has passed"]
-    C1 --> C2["drop: open enrollment<br/>in a running campaign"]
-    C2 --> C3["drop: do_not_contact<br/>or terminal status"]
-    C3 --> C4["drop: no channel open<br/><i>no valid email, no LinkedIn</i>"]
-    C4 --> C5["attach what the agent needs<br/>niche · sub_niche · role · seniority<br/>waiting since · channel"]
-    C5 --> C6["compute this week's capacity<br/><i>mailboxes x daily limit</i>"]
-  end
+  CRON(["<b>daily — Hive routine</b><br/>refill runs before dispatch"]) --> Q1["query Attio<br/><code>next_eligible &lt;= today</code><br/><i>server-side filter, ~1.6s</i>"]
 
-  C6 --> HAND(["hand over: a clean pool,<br/>the capacity number,<br/>and the live campaigns"])
+  Q1 --> D1{"opted out or<br/>terminal status?"}
+  D1 -->|"yes"| X1(["stays out — the only<br/>rule that crosses channels"])
+  D1 -->|"no"| D2{"any channel<br/>open at all?"}
+  D2 -->|"no email, no LinkedIn"| X2(["unreachable"])
+  D2 -->|"yes"| D3{"already queued, or<br/>enrollment still Active?"}
+  D3 -->|"yes"| X4(["skip — refill is idempotent<br/>tab 10 closes enrollments"])
+  D3 -->|"no"| ADD["add to the <b>CAMPAIGN QUEUE</b><br/><i>one queue, no channel opinion</i>"]
 
-  HAND --> SEL["<b>agent decides the allocation</b><br/>who goes out this week,<br/>and into which campaign"]
+  ADD --> SEG["dispatch groups into segments<br/>each tagged: <b>which channels are open</b>"]
 
-  subgraph OUT["what comes back"]
-    direction LR
-    Q(["queued, with a campaign<br/>against each person"])
-    ROLL(["not this week —<br/>rolls over, nothing lost"])
-  end
+  SEG --> AGENT["Hive agent routes — reads Notion,<br/>where each campaign declares its <b>Channel</b>"]
 
-  SEL --> Q
-  SEL --> ROLL
+  AGENT --> LANEE["<b>EMAIL lane</b> — segment level<br/>every eligible person<br/>autonomous after trial"]
+  AGENT --> LANEL["<b>LINKEDIN lane</b> — person level<br/>agent nominates VIPs, you approve<br/><b>see tab 8</b>"]
 
-  Q --> REV(["you review, then dispatch"])
+  LANEE --> PUSHE(["push → Instantly<br/><i>Instantly paces</i>"])
+  LANEL --> PUSHL(["push → HeyReach<br/><i>HeyReach paces</i>"])
 
-  SEL -.- WHY["<b>why the split</b><br/>the script never guesses and the agent never<br/>filters — it sees the whole picture at once:<br/>~6,000 eligible against ~2,800 sends,<br/>and which campaigns actually exist"]
+  PUSHE --> EV(["to event ingress — tab 10"])
+  PUSHL --> EV
 
-  click REV call goTab(6) "open tab 7"
-  style WHY fill:#FFF6E5,stroke:#B7791F`
+  AGENT -.- BOTH["<b>parallel, not a fallback</b><br/>a person can be in an email campaign and a<br/>LinkedIn campaign at the same time. LinkedIn is<br/>not 'what you use when email is dead' — it is a<br/>separate motion for a different persona.<br/>Only <code>do_not_contact</code> crosses channels."]
+
+  LANEL -.- NOQUOTA["<b>no quota maths here</b><br/>HeyReach paces like Instantly does. The 800/month<br/>plan limit is theirs to enforce, not ours to model.<br/>Criteria this strict make supply and demand meet<br/>on their own; if a backlog ever builds inside<br/>HeyReach, pause a campaign in Notion."]
+
+  click AGENT call goTab(6) "open tab 7"
+  click EV call goTab(9) "open tab 11"
+  click LANEL call goTab(7) "open tab 8"
+  style BOTH fill:#B7791F22,stroke:#B7791F
+  style NOQUOTA fill:#B7791F22,stroke:#B7791F`
 }
 ];
 

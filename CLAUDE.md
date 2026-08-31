@@ -50,11 +50,30 @@ No dependencies outside the standard library — `urllib`, `csv`, `dataclasses`.
 | `write.py` | 5 | Company first, merge-safe, fills blanks only unless `--overwrite` |
 | `queue.py` | 6 | Campaign queue list; agent picks a campaign per *segment* |
 | `llm.py` | 3 | The model tail, via OpenRouter. Optional by construction |
+| `dispatch.py` | — | Drains the queue: `prepare` (segments out) / `execute` (routing in) |
 | `attio.py` | — | The only module that talks to Attio |
 | `bench_models.py` | — | Scores a candidate model against ground truth before you trust it |
 
 **Everything is dry-run by default.** `Attio(dry_run=True)` is the constructor default,
 so a caller who forgets gets a no-op rather than a surprise mutation.
+
+### dispatch — the queue goes out, a Hive agent decides
+
+**Zero agent code in this repo** — gtm-hub is deployed plumbing a Hive agent
+calls as tools. The agent routes *segments* (never individual leads), reads
+campaign context from Notion itself at run time (Notion is the decision layer;
+nothing about ICPs is compiled in), and returns Instantly campaign ids — the
+one stable contract. Even split across several ids = A/B; enrollment history
+blocks re-entering a use case (last token of the campaign name). Overflow is
+deliberate: everything routed is pushed, Instantly's own limits pace the
+sending. v1 is email-only. Full wiring spec: `docs/hive-dispatch-agent.md`.
+
+```bash
+python3 -m ingest.dispatch prepare                     # segment payload, read-only
+python3 -m ingest.dispatch execute routing.json        # dry run
+python3 -m ingest.dispatch execute routing.json --apply
+# deployed: POST /api/dispatch-prepare · POST /api/dispatch-execute · GET /api/status?job=
+```
 
 ### AI classification — deterministic first, model for the tail
 
@@ -112,9 +131,18 @@ runs on the cheap tier.
 
 | File | What it is |
 |---|---|
+| `timeline.md` | **The complete record.** All three efforts consolidated — machine, accounts, contacts — with the measured numbers, the corrections, and the lane decision |
+| `status.md` | Verified current state after a gap: what's live, what's deployed vs not, resume order |
+| `account-effort-timeline.md` | The account lane in full — Rounds 1–13, vendor research, estimate-revision log |
+| `session-log-2026-08-13.md` | The account sprint day — narrative and resume path |
+| `session-log-contact-sourcing.md` | The contact lane — census, 29 roles, the Exa/Apify bake-off |
+| `system.md` | **Start here for architecture.** How the whole system works end to end — the four-system split (Attio facts / Notion decisions / Hive judgement / this repo plumbing), every stage, and the seven invariants |
+| `build-log.md` | What was built, what it measured, and what each bug cost to learn. The decisions log for the whole project |
 | `ingest-flow.md` | **Source of truth for the lead ingest pipeline.** Six stations, every decision rule, field-conflict policy, suppression logic, open items, and a decisions log with reasoning |
 | `flowcharts.html` | Zoomable diagram viewer for the same system. Self-contained; open it directly, or serve with `python3 -m http.server 8787 --directory docs` for hot reload while editing |
 | `heyreach-notes.md` | Verified HeyReach ↔ Attio findings — webhook events, payload shape, API limits, and why LinkedIn activity can't be a native Attio activity |
+| `hive-dispatch-agent.md` | Living contract between this repo and the Hive dispatch agent: the two JSON contracts, safety rules, and the agent runbook (§5) |
+| `hive-gtm-hub-spec.md` | **Handoff spec for the hive repo** — the `gtm_hub` direct-toolkit registry entries, decision record, acceptance criteria. Hive-side work is out of scope in gtm-hub sessions (Luka, 2026-08-12) |
 
 Diagrams are how design gets verified here before anything is built. The `flowchart`
 skill covers the viewer's conventions and its Mermaid gotchas.
