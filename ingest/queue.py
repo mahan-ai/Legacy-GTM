@@ -19,6 +19,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from .attio import Attio
+from .segment import key_and_facts
 
 LIST_SLUG = "campaign_queue"
 LIST_NAME = "Campaign queue"
@@ -34,15 +35,14 @@ class QueueStats:
     by_segment: dict[str, int] = field(default_factory=dict)
 
 
-def segment_of(person: dict | None, company: dict | None) -> str:
-    """The routing key an agent will choose a campaign from. Kept coarse on
-    purpose — campaigns are picked per segment, never per person."""
-    niche = "|".join(sorted(Attio.options(company, "niche"))) if company else ""
-    sub = "|".join(sorted(Attio.options(company, "sub_niche"))) if company else ""
-    seniority = Attio.value(person, "seniority") if person else None
-    role = Attio.value(person, "role_type") if person else None
-    return " / ".join(x for x in (niche or "no-niche", sub or "no-sub",
-                                  seniority or "no-seniority", role or "no-role") if x)
+def segment_of(person: dict | None, company: dict | None, row=None) -> str:
+    """The routing key an agent will choose a campaign from.
+
+    Delegates to `segment.key_and_facts` so Station 6's preview and dispatch's
+    sweep can never disagree again — they did, and the queue preview was the
+    one missing `employee_range`.
+    """
+    return key_and_facts(person, company, row)[0]
 
 
 class Queue:
@@ -86,8 +86,13 @@ class Queue:
                 }
         return self._existing
 
-    def add(self, person: dict | None, company: dict | None, verdict) -> bool:
-        """Queue an eligible person. Returns True if newly queued."""
+    def add(self, person: dict | None, company: dict | None, verdict, row=None) -> bool:
+        """Queue an eligible person. Returns True if newly queued.
+
+        `row` carries the classified seniority/role so a DRY RUN can still show
+        real segments: a brand-new person has no Attio record yet, and reading
+        the segment off `None` reported every row as no-seniority/no-role.
+        """
         if not verdict.eligible:
             self.stats.suppressed += 1
             return False
@@ -95,9 +100,8 @@ class Queue:
             # A brand-new person has no record id until Station 5 writes it; in a
             # dry run there is nothing to queue, which is expected.
             self.stats.queued += 1
-            self.stats.by_segment[segment_of(person, company)] = (
-                self.stats.by_segment.get(segment_of(person, company), 0) + 1
-            )
+            seg = segment_of(person, company, row)
+            self.stats.by_segment[seg] = self.stats.by_segment.get(seg, 0) + 1
             return True
 
         pid = Attio.record_id(person)
@@ -105,7 +109,7 @@ class Queue:
             self.stats.already_present += 1
             return False
 
-        segment = segment_of(person, company)
+        segment = segment_of(person, company, row)
         self.stats.by_segment[segment] = self.stats.by_segment.get(segment, 0) + 1
 
         if self.attio.dry_run:

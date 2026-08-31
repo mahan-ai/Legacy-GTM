@@ -102,7 +102,7 @@ def run_pipeline(
         verdict = screener.screen(row.person_record, row.company_record)
         company, person = writer.write_row(row)
         queue.add(person or row.person_record,
-                  company or row.company_record, verdict)
+                  company or row.company_record, verdict, row)
         verdicts.append((row, verdict))
 
     people = [r for r in batch if not r.is_company_only]

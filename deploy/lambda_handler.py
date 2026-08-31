@@ -29,10 +29,17 @@ import uuid
 
 import boto3
 
+from ingest.attio import Attio
+from ingest.dispatch import Dispatcher, Instantly
+from ingest.events import handle as handle_event
 from ingest.pipeline import run_pipeline
 
 BUCKET = os.environ["INGEST_BUCKET"]
 PASSWORD = os.environ["APP_PASSWORD"]
+# Separate from APP_PASSWORD on purpose: a webhook URL is pasted into
+# third-party dashboards and appears in their logs. Leaking it must not
+# expose the dispatch API.
+WEBHOOK_SECRET = os.environ.get("WEBHOOK_SECRET", "")
 FUNCTION = os.environ.get("AWS_LAMBDA_FUNCTION_NAME", "")
 
 s3 = boto3.client("s3")
@@ -98,6 +105,34 @@ def run_job(job: str, apply: bool, filename: str) -> None:
             os.remove(local)
 
 
+def run_dispatch_job(job: str, kind: str, routing: dict, apply: bool) -> None:
+    """The two dispatch jobs a Hive agent calls. Same S3 status pattern as the
+    ingest job, so /status serves all three."""
+    started = time.time()
+    steps: list[str] = []
+
+    def progress(msg: str) -> None:
+        steps.append(msg)
+        put_status(job, {"state": "running", "kind": kind, "step": msg,
+                         "steps": steps[-12:], "applied": apply,
+                         "seconds": round(time.time() - started)})
+
+    try:
+        d = Dispatcher(Attio(dry_run=not apply), Instantly(dry_run=not apply))
+        if kind == "dispatch_prepare":
+            result = d.prepare(progress)
+        else:
+            result = d.execute(routing, progress)
+        put_status(job, {"state": "done", "kind": kind, "applied": apply,
+                         "seconds": round(time.time() - started),
+                         "result": result})
+    except Exception as e:
+        put_status(job, {"state": "error", "kind": kind,
+                         "seconds": round(time.time() - started),
+                         "error": str(e)[:500],
+                         "trace": traceback.format_exc()[-2000:]})
+
+
 # ───────────────────────────────────────────────────────────────── http mode
 
 def http(event: dict) -> dict:
@@ -107,6 +142,29 @@ def http(event: dict) -> dict:
 
     if method == "OPTIONS":
         return {"statusCode": 204, "headers": CORS, "body": ""}
+
+    query = event.get("queryStringParameters") or {}
+
+    # Event ingress. Sits ahead of the x-auth gate because neither provider can
+    # send a custom header — they carry the secret in the URL instead. Handled
+    # INLINE, not as a job: a webhook wants a fast 200 or it retries.
+    if path.startswith("/webhook/") and method == "POST":
+        source = path.rsplit("/", 1)[-1]
+        if not WEBHOOK_SECRET or query.get("k") != WEBHOOK_SECRET:
+            return reply(401, {"error": "unauthorized"})
+        try:
+            payload = json.loads(event.get("body") or "{}")
+        except ValueError:
+            return reply(400, {"error": "body must be JSON"})
+        try:
+            result = handle_event(source, payload, Attio(dry_run=False))
+        except Exception as e:
+            # Always 200. A 500 makes the provider retry forever on a payload
+            # we will never parse; the error belongs in our logs, not in a
+            # retry storm.
+            print(f"webhook {source} failed: {e}\n{traceback.format_exc()[-1500:]}")
+            return reply(200, {"ok": False, "error": str(e)[:300]})
+        return reply(200, result)
 
     headers = {k.lower(): v for k, v in (event.get("headers") or {}).items()}
     if headers.get("x-auth") != PASSWORD:
@@ -142,6 +200,31 @@ def http(event: dict) -> dict:
                                        "filename": filename}).encode())
         return reply(202, {"job": job, "state": "queued", "applied": apply})
 
+    # Dispatch — the two operations a Hive agent runs. Both are jobs for the
+    # same reason ingest is: a queue sweep over 37k people outlives any HTTP
+    # request. The agent starts one, then polls /status.
+    if path == "/dispatch/prepare" and method == "POST":
+        job = uuid.uuid4().hex[:12]
+        put_status(job, {"state": "queued", "kind": "dispatch_prepare"})
+        lam.invoke(FunctionName=FUNCTION, InvocationType="Event",
+                   Payload=json.dumps({"job": job, "kind": "dispatch_prepare"}).encode())
+        return reply(202, {"job": job, "state": "queued"})
+
+    if path == "/dispatch/execute" and method == "POST":
+        routing = body.get("routing")
+        if not isinstance(routing, dict) or not routing:
+            return reply(400, {"error": "routing required: {segment key: [instantly campaign ids]}"})
+        if not all(isinstance(v, list) and all(isinstance(c, str) for c in v)
+                   for v in routing.values()):
+            return reply(400, {"error": "every routing value must be a list of campaign id strings"})
+        apply = bool(body.get("apply"))
+        job = uuid.uuid4().hex[:12]
+        put_status(job, {"state": "queued", "kind": "dispatch_execute", "applied": apply})
+        lam.invoke(FunctionName=FUNCTION, InvocationType="Event",
+                   Payload=json.dumps({"job": job, "kind": "dispatch_execute",
+                                       "routing": routing, "apply": apply}).encode())
+        return reply(202, {"job": job, "state": "queued", "applied": apply})
+
     # 3 — poll.
     if path.startswith("/status") and method == "GET":
         job = (event.get("queryStringParameters") or {}).get("job") \
@@ -160,7 +243,12 @@ def handler(event: dict, context) -> dict | None:
     # Async self-invocation carries a bare {"job": ...}; the Function URL always
     # carries requestContext. That's the discriminator.
     if "job" in event and "requestContext" not in event:
-        run_job(event["job"], bool(event.get("apply")),
-                event.get("filename", "upload.csv"))
+        kind = event.get("kind", "ingest")
+        if kind in ("dispatch_prepare", "dispatch_execute"):
+            run_dispatch_job(event["job"], kind,
+                             event.get("routing") or {}, bool(event.get("apply")))
+        else:
+            run_job(event["job"], bool(event.get("apply")),
+                    event.get("filename", "upload.csv"))
         return None
     return http(event)

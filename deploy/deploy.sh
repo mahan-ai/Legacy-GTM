@@ -78,7 +78,7 @@ find "$BUILD" -name 'bench_models.py' -delete 2>/dev/null || true
 (cd "$BUILD" && zip -qr /tmp/gtm-ingest.zip .)
 echo "package $(du -h /tmp/gtm-ingest.zip | cut -f1)"
 
-ENVVARS="Variables={INGEST_BUCKET=$BUCKET,APP_PASSWORD=$APP_PASSWORD,ATTIO_API_KEY=$ATTIO_API_KEY,OPENROUTER_API_KEY=${OPENROUTER_API_KEY:-},OPENROUTER_MODEL=${OPENROUTER_MODEL:-qwen/qwen3.7-flash}}"
+ENVVARS="Variables={INGEST_BUCKET=$BUCKET,APP_PASSWORD=$APP_PASSWORD,ATTIO_API_KEY=$ATTIO_API_KEY,OPENROUTER_API_KEY=${OPENROUTER_API_KEY:-},OPENROUTER_MODEL=${OPENROUTER_MODEL:-qwen/qwen3.7-flash},INSTANTLY_API_KEY=${INSTANTLY_API_KEY:-},WEBHOOK_SECRET=${WEBHOOK_SECRET:-}}"
 
 if aws lambda get-function --function-name "$FUNCTION" --region "$REGION" >/dev/null 2>&1; then
   echo "updating function"

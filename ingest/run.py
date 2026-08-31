@@ -239,7 +239,7 @@ def cmd_run(args) -> int:
         company, person = writer.write_row(row)                       # Station 5
         if not args.no_queue:
             queue.add(person or row.person_record,                    # Station 6
-                      company or row.company_record, verdict)
+                      company or row.company_record, verdict, row)
         verdicts.append((row, verdict))
 
     people = [r for r in batch if not r.is_company_only]

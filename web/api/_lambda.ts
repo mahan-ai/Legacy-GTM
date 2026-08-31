@@ -50,6 +50,8 @@ export async function callLambda(
 ): Promise<{ status: number; body: unknown }> {
   const event = {
     requestContext: { http: { method, path } },
+    // Webhook routes are checked before this header is read, so a call that
+    // authenticates by query secret still passes it harmlessly.
     headers: { 'x-auth': process.env.APP_PASSWORD },
     queryStringParameters: query ?? null,
     body: body === undefined ? null : JSON.stringify(body),

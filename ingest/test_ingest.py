@@ -161,8 +161,223 @@ def test_normalize() -> None:
     check("domain derived from work email", derived.company_domain, "acme.com")
 
 
+# ---------------------------------------------------------------- dispatch
+
+def test_dispatch_assign() -> None:
+    from .dispatch import assign, use_case_token
+
+    # THE RULE: the campaign name's last token is the use case, and a person
+    # never re-enters a use case their enrollment history already shows.
+    check("token from convention name",
+          use_case_token("Ops/l3/ops-leader/11-250/triage-escalation"),
+          "triage-escalation")
+    # Close-era names have no slash — history from before the convention must
+    # not block anything, or nobody contacted pre-migration is routable.
+    check("legacy name yields no token", use_case_token("PM list all in one"), None)
+    check("empty name yields no token", use_case_token(None), None)
+
+    a = ("cid-a", "speed-to-lead")
+    b = ("cid-b", "dom-owner-report")
+
+    # Even split: four clean people over two campaigns land 2/2.
+    picks = assign([set(), set(), set(), set()], [a, b])
+    check("even split", sorted([picks.count("cid-a"), picks.count("cid-b")]), [2, 2])
+
+    # Re-touch: someone who has been through speed-to-lead only gets b...
+    check("tried use case avoided", assign([{"speed-to-lead"}], [a, b]), ["cid-b"])
+    # ...and someone who has been through both is exhausted, not re-sent.
+    check("exhausted is None", assign([{"speed-to-lead", "dom-owner-report"}], [a, b]), [None])
+
+    # Balance survives the rule: two people barred from A must not pile onto B
+    # while clean people also default there. Least-loaded pick keeps it even.
+    picks = assign([{"speed-to-lead"}, {"speed-to-lead"}, set(), set()], [a, b])
+    check("barred people don't skew the split",
+          sorted([picks.count("cid-a"), picks.count("cid-b")]), [2, 2])
+
+
+def test_variables_and_segments() -> None:
+    from .dispatch import normalize_routing
+    from .segment import flatten, key_and_facts
+
+    person = {"values": {
+        "name": [{"full_name": "Dana Whitfield", "first_name": "Dana"}],
+        "seniority": [{"option": {"title": "C-suite"}}],
+        "role_type": [{"option": {"title": "Operations"}}],
+        "job_title": [{"value": "Director of Operations"}],
+        "record_id": [{"value": "should-never-be-a-variable"}],
+        "last_email_interaction": [{"value": "2026-08-01"}],
+    }}
+    company = {"values": {
+        "name": [{"value": "Radius Properties"}],
+        "employee_range": [{"option": {"title": "11-50"}}],
+        "niche": [{"option": {"title": "Property Management"}},
+                  {"option": {"title": "Real Estate Brokerage"}}],
+        "primary_location": [{"locality": "New York"}],
+        "leasing_response_days": [],          # the fact nobody has gathered yet
+    }}
+
+    v = flatten(person, company)
+    # Person bare, company prefixed — `name` exists on both, and a silent
+    # collision would put the company's name in a greeting.
+    check("person attr bare", v.get("job_title"), "Director of Operations")
+    check("company attr prefixed", v.get("company_name"), "Radius Properties")
+    check("person name still separate", v.get("name"), "Dana Whitfield")
+    # Instantly rejects arrays; a multi-select has to arrive as a scalar.
+    check("multi-select joined", v.get("company_niche"),
+          "Property Management, Real Estate Brokerage")
+    # An EMPTY variable renders a hole in a sentence. Absent is a routing
+    # decision; blank is a broken email. Never send blank.
+    check("empty attr absent", "company_leasing_response_days" in v, False)
+    check("bookkeeping skipped", "record_id" in v, False)
+    check("interaction skipped", "last_email_interaction" in v, False)
+
+    # THE BUG: in a dry run a brand-new person has no Attio record, so reading
+    # seniority off `None` reported the whole file as no-seniority/no-role —
+    # the segment preview went blank exactly when the list was new.
+    class Row:
+        seniority, role_type = "C-suite", "Operations"
+    blank_key, _ = key_and_facts(None, company)
+    check("dry run without the row is blank",
+          blank_key.endswith("no-seniority / no-role"), True)
+    row_key, facts = key_and_facts(None, company, Row())
+    check("row rescues the dry-run segment",
+          row_key, "Property Management+Real Estate Brokerage / no-sub / 11-50 / C-suite / Operations")
+    check("employee_range is in the key", "11-50" in row_key, True)
+    check("facts carry the tier key", "account_tier" in facts, True)
+
+    # Both routing shapes the agent may send.
+    check("plain list still works",
+          normalize_routing({"s": ["a", "b"]}), {"s": {"campaigns": ["a", "b"], "require": []}})
+    check("require carried through",
+          normalize_routing({"s": {"campaigns": ["a"], "require": ["company_city"]}}),
+          {"s": {"campaigns": ["a"], "require": ["company_city"]}})
+
+
+def test_events() -> None:
+    """Event ingress, with a fake Attio so no network is needed."""
+    from .events import EventSink, handle_instantly, handle_heyreach, _dig
+
+    class FakeAttio:
+        """Records writes instead of making them."""
+        def __init__(self, person, enrollment):
+            self._person, self._enrollment = person, enrollment
+            self.writes, self.created = [], []
+        def resolve_by(self, obj, attr, value): return self._person
+        def query(self, obj, filter=None, limit=500):
+            return [self._enrollment] if self._enrollment else []
+        def merge(self, obj, rid, values): self.writes.append((obj, values))
+        def create(self, obj, values):
+            self.created.append((obj, values))
+            return {"data": {"id": {"record_id": "act-1"}, "values": {}}}
+        @staticmethod
+        def value(rec, slug): return Attio_value(rec, slug)
+
+    def Attio_value(record, slug):
+        entries = (record.get("values") or {}).get(slug) or []
+        if not entries: return None
+        e = entries[0]
+        return e.get("value") or (e.get("option") or {}).get("title") or e.get("full_name")
+
+    def person(**vals):
+        return {"id": {"record_id": "p-1"},
+                "values": {k: [{"value": v}] for k, v in vals.items()}}
+    def enrollment(outcome="Active", **vals):
+        v = {"outcome": [{"option": {"title": outcome}}]}
+        v.update({k: [{"value": x}] for k, x in vals.items()})
+        return {"id": {"record_id": "e-1"}, "values": v}
+
+    # Payload shapes differ between provider versions; every read lists them.
+    check("_dig finds nested", _dig({"lead": {"email": "a@b.c"}}, "lead_email", "lead.email"), "a@b.c")
+    check("_dig skips empties", _dig({"a": "", "b": "x"}, "a", "b"), "x")
+
+    # THE BUG THIS PREVENTS: treating a bounce as a human decision. A dead
+    # address must block the EMAIL CHANNEL only — 150 people in this CRM have
+    # a bounced address and a live LinkedIn, and blocking the person loses them.
+    fake = FakeAttio(person(), enrollment())
+    r = handle_instantly(EventSink(fake), {"event_type": "email_bounced", "lead_email": "a@b.c"})
+    check("bounce marks the address invalid", r["person_values"]["email_verification"], "Invalid")
+    check("bounce never blocks the person", "do_not_contact" in r["person_values"], False)
+
+    # An unsubscribe IS a human decision — the one event that blocks a person.
+    fake = FakeAttio(person(), enrollment())
+    r = handle_instantly(EventSink(fake), {"event_type": "lead_unsubscribed", "lead_email": "a@b.c"})
+    check("unsubscribe blocks the person", r["person_values"]["do_not_contact"], True)
+
+    # THE 10,118 BUG: nothing was subscribed to campaign_completed, so every
+    # enrollment stayed Active forever and screening lost its only real signal.
+    fake = FakeAttio(person(), enrollment("Active"))
+    r = handle_instantly(EventSink(fake), {"event_type": "campaign_completed", "lead_email": "a@b.c"})
+    check("completed closes an Active enrollment",
+          r["enrollment_values"]["outcome"], "Completed - no reply")
+    # ...but never reopens or overwrites one that already ended.
+    fake = FakeAttio(person(), enrollment("Replied - positive"))
+    r = handle_instantly(EventSink(fake), {"event_type": "campaign_completed", "lead_email": "a@b.c"})
+    check("completed leaves a finished enrollment alone", r["enrollment_values"], {})
+
+    # Counters are read-then-write so a retried webhook can't double-count.
+    fake = FakeAttio(person(), enrollment(emails_sent=3))
+    r = handle_instantly(EventSink(fake), {"event_type": "email_sent", "lead_email": "a@b.c"})
+    check("emails_sent increments from stored", r["enrollment_values"]["emails_sent"], 4)
+
+    # An event for someone we never staged is a signal, not a record to invent.
+    fake = FakeAttio(None, None)
+    r = handle_instantly(EventSink(fake), {"event_type": "reply_received", "lead_email": "x@y.z"})
+    check("unknown person is reported", r["unknown_person"], "x@y.z")
+    check("unknown person writes nothing", fake.writes, [])
+
+    # Unrecognised events are ignored, never guessed at.
+    fake = FakeAttio(person(), enrollment())
+    check("unknown event ignored",
+          handle_instantly(EventSink(fake), {"event_type": "email_opened"})["ignored"],
+          "email_opened")
+
+    # HeyReach: Attio has no write API for its native activity timeline, so a
+    # LinkedIn touch becomes a linkedin_activities row.
+    fake = FakeAttio(person(linkedin="https://www.linkedin.com/in/x"), enrollment())
+    r = handle_heyreach(EventSink(fake), {
+        "event_type": "message_sent",
+        "lead": {"profile_url": "https://www.linkedin.com/in/x"},
+        "recent_messages": [{"message": "hello"}], "campaign": {"id": 7}})
+    check("outbound writes an activity", fake.created[0][0], "linkedin_activities")
+    check("outbound direction", fake.created[0][1]["direction"], "Outbound")
+    check("outbound touches last_contacted", "last_contacted" in r["person_values"], True)
+
+    # HeyReach classifies reply sentiment itself — no model needed on our side.
+    fake = FakeAttio(person(linkedin="https://www.linkedin.com/in/x"), enrollment())
+    r = handle_heyreach(EventSink(fake), {
+        "event_type": "lead_auto_tagged_negative",
+        "lead": {"profile_url": "https://www.linkedin.com/in/x"}})
+    check("auto-tag sets interest", r["enrollment_values"]["interest_status"], "Not interested")
+
+    # THE BUG THIS PREVENTS: subscribing to both reply events writes every
+    # first reply TWICE. Their dashboard can re-add the webhook in two clicks,
+    # so the guard has to live here, not in remote config.
+    fake = FakeAttio(person(linkedin="https://www.linkedin.com/in/x"), enrollment())
+    r = handle_heyreach(EventSink(fake), {
+        "event_type": "message_reply_received",
+        "lead": {"profile_url": "https://www.linkedin.com/in/x"},
+        "recent_messages": [{"message": "dupe"}]})
+    check("first-reply variant ignored", r["ignored"], "message_reply_received")
+    check("ignored event writes nothing", fake.created, [])
+
+    # Registered UPPERCASE with HeyReach, documented lowercase. Both must work
+    # or every LinkedIn event silently falls through as unrecognised.
+    fake = FakeAttio(person(linkedin="https://www.linkedin.com/in/x"), enrollment())
+    r = handle_heyreach(EventSink(fake), {
+        "event_type": "MESSAGE_SENT",
+        "lead": {"profile_url": "https://www.linkedin.com/in/x"},
+        "recent_messages": [{"message": "hi"}]})
+    check("uppercase event still handled", "last_contacted" in r["person_values"], True)
+    fake = FakeAttio(person(), enrollment("Active"))
+    r = handle_instantly(EventSink(fake), {"event_type": "EMAIL_BOUNCED", "lead_email": "a@b.c"})
+    check("uppercase instantly event handled",
+          r["person_values"]["email_verification"], "Invalid")
+
+
 def main() -> int:
-    for fn in (test_linkedin, test_email, test_domain, test_name, test_enrich, test_normalize):
+    for fn in (test_linkedin, test_email, test_domain, test_name, test_enrich,
+               test_normalize, test_dispatch_assign, test_variables_and_segments,
+               test_events):
         fn()
     if FAILURES:
         print(f"{len(FAILURES)} FAILED\n")
