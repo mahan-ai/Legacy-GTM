@@ -1,6 +1,9 @@
 # Prospecting systems ledger
 
-The machine that fills the top of the funnel. Two inputs:
+The machine that fills the top of the funnel. F1, F2, and the control layer
+are **future tools** (`tools/README.md`), not new stations inside ingest.
+
+Two inputs:
 
 ```
 find companies   →  Attio companies

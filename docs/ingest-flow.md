@@ -2,6 +2,10 @@
 
 **Updated:** 2026-08-05 · Kept current as we build. Every decision we settle lands here.
 
+**This is the spec for the ingest tool**, not for gtm-hub as a whole. The repo
+is shared GTM operations; ingest is one tool (`ingest/`). Operating context:
+`docs/gtm-context.md`. Knowledge map: `docs/README.md`.
+
 **This is the source of truth for ingest.** Visual view: `docs/flowcharts.html`
 (serve with `python3 -m http.server 8787 --directory docs`). HeyReach research:
 `docs/heyreach-notes.md`.

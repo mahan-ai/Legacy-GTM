@@ -1,9 +1,15 @@
-# How the GTM system works
+# How the outreach machine works
 
-Nairon's account-based outreach machine: a lead list goes in one end, a
-personalised email goes out the other, and what happens next comes back and
-updates the CRM. This document explains the whole thing — the shape, why each
-piece is where it is, and the rules that must not be broken.
+This is the spec for **one GTM system** — the account-based outreach machine —
+not the definition of this repository. gtm-hub is the shared GTM operations
+repo; ingest and dispatch are tools inside it. Market, ICP, TAM, and the
+current bottleneck live in `docs/gtm-context.md`. The knowledge map is
+`docs/README.md`.
+
+A lead list goes in one end, a personalised email goes out the other, and what
+happens next comes back and updates the CRM. This document explains that
+machine — the shape, why each piece is where it is, and the rules that must
+not be broken.
 
 The visual companion is `docs/flowcharts.html` (11 tabs, one per stage). Serve
 it with `python3 -m http.server 8787 --directory docs`.
@@ -461,10 +467,13 @@ A caller who forgets gets a no-op, not a surprise mutation of 20,000 records.
 
 | File | What |
 |---|---|
+| `docs/README.md` | Knowledge map — start here if you do not know which doc |
+| `docs/gtm-context.md` | GTM operating picture (ICP, TAM, bottleneck, who owns what) |
 | `docs/flowcharts.html` | 11 diagrams, one per stage — the visual source of truth |
-| `docs/ingest-flow.md` | Ingest spec: every decision rule, field-conflict policy, decisions log |
+| `docs/ingest-flow.md` | Ingest *tool* spec: every decision rule, field-conflict policy, decisions log |
 | `docs/hive-dispatch-agent.md` | The contract with the Hive agent + the agent's runbook |
 | `docs/hive-gtm-hub-spec.md` | Handoff spec for the hive repo |
 | `docs/heyreach-notes.md` | Verified HeyReach findings — events, payloads, API limits |
 | `docs/build-log.md` | What was built, when, and what it cost to learn |
+| `AGENTS.md` | Agent entry point for the whole repo |
 | `CLAUDE.md` | Commands, module map, and the traps that will bite again |

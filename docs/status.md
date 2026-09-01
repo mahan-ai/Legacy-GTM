@@ -1,15 +1,19 @@
 # Where we are — verified 2026-08-31
 
-The doc to open after a gap. What happened across the whole effort, what is
-live right now, and what to do next. Every state claim below was checked
-against the live system today, not recalled.
+The doc to open after a gap. What is live, what is not, and what to do next.
+Every state claim below was checked against the live system that day, not
+recalled.
+
+This is status for **GTM operations as a whole**. The outreach machine is one
+system; ingest is one tool. Operating picture: `gtm-context.md`. Knowledge
+map: `README.md`.
 
 **One-line answer: the outreach machine is built and deployed end to end; the
-account layer that feeds it is not, and none of the last three weeks of code is
-committed to git.**
+account and contact layers that feed it are measured and unbuilt.**
 
-Companions: `system.md` (how it works) · `build-log.md` (what each piece cost
-to learn) · `session-log-2026-08-13.md` (the account sprint) ·
+Companions: `gtm-context.md` (ICP, TAM, bottleneck) · `system.md` (how the
+machine works) · `build-log.md` (what each piece cost to learn) ·
+`session-log-2026-08-13.md` (the account sprint) ·
 `session-log-contact-sourcing.md` (the contacts sprint) ·
 `flowcharts.html` (11 diagrams).
 

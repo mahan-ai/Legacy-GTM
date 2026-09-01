@@ -1,4 +1,5 @@
-Welcome to your new TanStack Start app!
+This is the **ingest tool** uploader — a password-gated CSV drop for lead
+ingest. It is not the GTM homepage. Repo orientation: [`../AGENTS.md`](../AGENTS.md).
 
 # Getting Started
 

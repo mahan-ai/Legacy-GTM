@@ -13,9 +13,9 @@ daily outreach dispatch as three granted tools.
 
 ## 1 · Background — what is being wrapped and why
 
-gtm-hub is Nairon's GTM plumbing repo: a lead-ingest pipeline and a dispatch
-service that drains an Attio list ("Campaign queue") into Instantly cold-email
-campaigns. It is **deployed and live**: AWS Lambda (`gtm-ingest`, us-east-1)
+gtm-hub is Nairon's shared GTM operations repo. One of its tools is a
+lead-ingest pipeline and a dispatch service that drains an Attio list
+("Campaign queue") into Instantly cold-email campaigns. It is **deployed and live**: AWS Lambda (`gtm-ingest`, us-east-1)
 behind a Vercel API (`https://gtm-ingest.vercel.app/api`), shared-password
 auth in the `x-auth` header.
 
