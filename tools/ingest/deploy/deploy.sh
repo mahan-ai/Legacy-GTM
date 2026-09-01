@@ -1,0 +1,122 @@
+#!/usr/bin/env bash
+#
+# Deploy the ingest Lambda. Idempotent — safe to re-run; it creates what's
+# missing and updates what exists.
+#
+#   ./tools/ingest/deploy/deploy.sh
+#
+# Reads ATTIO_API_KEY / OPENROUTER_API_KEY / APP_PASSWORD from the repo-root
+# .env and sets them as Lambda environment variables. Nothing secret is
+# written to the repo.
+#
+# The pipeline has no third-party Python dependencies (stdlib only), so this is a
+# plain zip rather than a container image — no ECR, no Docker, ~40KB upload.
+set -euo pipefail
+
+REGION="${AWS_REGION:-us-east-1}"
+FUNCTION="gtm-ingest"
+BUCKET="${INGEST_BUCKET:-gtm-hub-ingest-$(aws sts get-caller-identity --query Account --output text)}"
+ROLE="gtm-ingest-role"
+TOOL="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+ROOT="$(cd "$TOOL/../.." && pwd)"
+
+cd "$ROOT"
+set -a; . ./.env; set +a
+: "${ATTIO_API_KEY:?missing in .env}"
+: "${APP_PASSWORD:?missing in .env}"
+
+ACCOUNT=$(aws sts get-caller-identity --query Account --output text)
+echo "account $ACCOUNT · region $REGION · bucket $BUCKET"
+
+# ── S3 ───────────────────────────────────────────────────────────────────────
+if ! aws s3api head-bucket --bucket "$BUCKET" 2>/dev/null; then
+  echo "creating bucket"
+  if [ "$REGION" = "us-east-1" ]; then
+    aws s3api create-bucket --bucket "$BUCKET" --region "$REGION" >/dev/null
+  else
+    aws s3api create-bucket --bucket "$BUCKET" --region "$REGION" \
+      --create-bucket-configuration LocationConstraint="$REGION" >/dev/null
+  fi
+  # Uploads are lead data; nothing here should ever be public.
+  aws s3api put-public-access-block --bucket "$BUCKET" \
+    --public-access-block-configuration \
+    "BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true" >/dev/null
+  # Uploaded CSVs are disposable once the report exists.
+  aws s3api put-bucket-lifecycle-configuration --bucket "$BUCKET" \
+    --lifecycle-configuration '{"Rules":[{"ID":"expire-uploads","Status":"Enabled",
+      "Filter":{"Prefix":"uploads/"},"Expiration":{"Days":7}}]}' >/dev/null
+fi
+
+# The browser PUTs straight to S3, so the bucket needs to accept that origin.
+aws s3api put-bucket-cors --bucket "$BUCKET" --cors-configuration \
+  '{"CORSRules":[{"AllowedHeaders":["*"],"AllowedMethods":["PUT","GET"],
+    "AllowedOrigins":["*"],"ExposeHeaders":["ETag"],"MaxAgeSeconds":3000}]}' >/dev/null
+
+# ── IAM ──────────────────────────────────────────────────────────────────────
+if ! aws iam get-role --role-name "$ROLE" >/dev/null 2>&1; then
+  echo "creating role"
+  aws iam create-role --role-name "$ROLE" --assume-role-policy-document \
+    '{"Version":"2012-10-17","Statement":[{"Effect":"Allow",
+      "Principal":{"Service":"lambda.amazonaws.com"},"Action":"sts:AssumeRole"}]}' >/dev/null
+  aws iam attach-role-policy --role-name "$ROLE" \
+    --policy-arn arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+  sleep 10  # IAM is eventually consistent; Lambda create fails without this
+fi
+
+# S3 for job state, and self-invoke so the API can hand off to the worker.
+aws iam put-role-policy --role-name "$ROLE" --policy-name gtm-ingest-inline \
+  --policy-document "{\"Version\":\"2012-10-17\",\"Statement\":[
+    {\"Effect\":\"Allow\",\"Action\":[\"s3:GetObject\",\"s3:PutObject\"],
+     \"Resource\":\"arn:aws:s3:::$BUCKET/*\"},
+    {\"Effect\":\"Allow\",\"Action\":\"lambda:InvokeFunction\",
+     \"Resource\":\"arn:aws:lambda:$REGION:$ACCOUNT:function:$FUNCTION\"}]}" >/dev/null
+
+# ── package ──────────────────────────────────────────────────────────────────
+BUILD=$(mktemp -d)
+mkdir -p "$BUILD/ingest"
+# Lambda still imports `ingest.*`; flatten the tool's python modules to that name.
+cp "$TOOL"/*.py "$BUILD/ingest/"
+cp "$TOOL/deploy/lambda_handler.py" "$BUILD/"
+find "$BUILD" -name '__pycache__' -type d -exec rm -rf {} + 2>/dev/null || true
+rm -f "$BUILD/ingest/bench_models.py" "$BUILD/ingest/test_ingest.py"
+(cd "$BUILD" && zip -qr /tmp/gtm-ingest.zip .)
+echo "package $(du -h /tmp/gtm-ingest.zip | cut -f1)"
+
+ENVVARS="Variables={INGEST_BUCKET=$BUCKET,APP_PASSWORD=$APP_PASSWORD,ATTIO_API_KEY=$ATTIO_API_KEY,OPENROUTER_API_KEY=${OPENROUTER_API_KEY:-},OPENROUTER_MODEL=${OPENROUTER_MODEL:-},INSTANTLY_API_KEY=${INSTANTLY_API_KEY:-},WEBHOOK_SECRET=${WEBHOOK_SECRET:-}}"
+
+if aws lambda get-function --function-name "$FUNCTION" --region "$REGION" >/dev/null 2>&1; then
+  echo "updating function"
+  aws lambda update-function-code --function-name "$FUNCTION" --region "$REGION" \
+    --zip-file fileb:///tmp/gtm-ingest.zip >/dev/null
+  aws lambda wait function-updated --function-name "$FUNCTION" --region "$REGION"
+  aws lambda update-function-configuration --function-name "$FUNCTION" --region "$REGION" \
+    --timeout 900 --memory-size 2048 --environment "$ENVVARS" >/dev/null
+else
+  echo "creating function"
+  # 2 GB because preload holds ~21k companies + 37k people in memory; 15 min
+  # because a full run is ~3 and we want headroom, not a cliff.
+  aws lambda create-function --function-name "$FUNCTION" --region "$REGION" \
+    --runtime python3.12 --handler lambda_handler.handler \
+    --role "arn:aws:iam::$ACCOUNT:role/$ROLE" \
+    --timeout 900 --memory-size 2048 \
+    --zip-file fileb:///tmp/gtm-ingest.zip --environment "$ENVVARS" >/dev/null
+fi
+aws lambda wait function-updated --function-name "$FUNCTION" --region "$REGION"
+
+# ── function URL ─────────────────────────────────────────────────────────────
+if ! aws lambda get-function-url-config --function-name "$FUNCTION" --region "$REGION" >/dev/null 2>&1; then
+  # Auth is the shared password in the x-auth header, checked in the handler —
+  # AWS_IAM here would mean signing requests from the browser.
+  aws lambda create-function-url-config --function-name "$FUNCTION" --region "$REGION" \
+    --auth-type NONE >/dev/null
+  aws lambda add-permission --function-name "$FUNCTION" --region "$REGION" \
+    --statement-id public-url --action lambda:InvokeFunctionUrl \
+    --principal '*' --function-url-auth-type NONE >/dev/null
+fi
+
+URL=$(aws lambda get-function-url-config --function-name "$FUNCTION" --region "$REGION" \
+      --query FunctionUrl --output text)
+rm -rf "$BUILD" /tmp/gtm-ingest.zip
+echo
+echo "deployed: $URL"
+echo "set NEXT_PUBLIC_API_URL / VITE_API_URL to that in the frontend."

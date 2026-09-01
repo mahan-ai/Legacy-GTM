@@ -1,107 +1,89 @@
 # AGENTS.md — how to work in gtm-hub
 
-Read this first. Then `docs/README.md`. Then `docs/gtm-context.md` if you need
-the market, ICP, and CRM picture. Do **not** start from `ingest/` — that is one
-tool, not the repo.
+Read this first. Then `knowledge/README.md`, then `knowledge/context.md`.
+Code lives under `tools/`. Do not start from ingest.
 
 ## What this repo is
 
-**gtm-hub is Nairon's shared go-to-market operations repo.** Everyone on GTM
-works here. Agents work here. It holds:
+**gtm-hub is Nairon's shared go-to-market operations repo.** The whole GTM
+team works here. Agents work here.
 
-1. **Context** — how GTM actually operates: who we sell to, which systems own
-   what, what is live, what we already measured and must not re-derive.
-2. **Tools** — small, named pieces of plumbing that move data or enforce
-   safety. Ingest is the first. More will be added as siblings, not as
-   extensions of ingest.
+```
+knowledge/     GTM brain — who we sell to, how work flows, what we measured
+tools/         plumbing — each subdirectory is one tool
+prototypes/    experiments, not product
+```
 
-This is **not** an ingest-centric product. A lead CSV pipeline happening to be
-the first code in the tree does not make it the centre of GTM.
+Ingest is `tools/ingest/`. It is one tool. It is not the organising idea of
+this tree.
 
 ## What this repo is not
 
-- **Not the agent runtime.** Hive holds judgement and agent code. Zero agent
-  implementations live here. This repo exposes tools a Hive agent *calls*.
-- **Not the decision layer.** Notion holds ICPs, campaigns, and copy. Do not
-  compile targeting rules into code.
-- **Not the CRM.** Attio holds facts — who exists, what we know, what we have
-  done. Read and write facts; never store a conclusion that will change when
-  strategy changes.
+- **Not the agent runtime.** Hive holds judgement. Zero agent implementations
+  live here; this repo exposes tools a Hive agent *calls*.
+- **Not the decision layer.** Notion holds ICPs, campaigns, and copy.
+- **Not the CRM.** Attio holds facts.
 
-## The four systems (memorize this)
+## The four systems
 
-| System | Owns | Changes |
-|---|---|---|
-| **Attio** | facts | constantly |
-| **Notion** | decisions (ICP, campaigns, required variables) | weekly, by hand |
-| **Hive** | judgement (which segment → which campaign) | per run |
-| **this repo** | plumbing and GTM operating knowledge | when we add a tool or learn something durable |
+| System | Owns |
+|---|---|
+| **Attio** | facts |
+| **Notion** | decisions (ICP, campaigns, required variables) |
+| **Hive** | judgement (which segment → which campaign) |
+| **this repo** | operating knowledge + plumbing |
 
-Code in this repo enforces only **law and physics**: opt-out, cooling-off, an
-open channel, an open enrollment. It never decides that a 900-person company is
-out of scope.
+Code enforces only law and physics: opt-out, cooling-off, open channel, open
+enrollment. It never compiles “in ICP” into a field.
 
 ## How to orient
 
 | If you need… | Open |
 |---|---|
-| What this company sells into, TAM, roles, current bottleneck | `docs/gtm-context.md` |
-| Map of every doc, by job | `docs/README.md` |
-| How the outreach machine works end to end | `docs/system.md` |
-| Current live vs designed vs unbuilt | `docs/status.md` |
-| The ingest *tool* (CLI, stations, traps) | `ingest/` + `docs/ingest-flow.md` |
-| How to add the next tool | `tools/README.md` |
-| Stack, deploy, coding conventions | `CLAUDE.md` |
-| Notion KB conventions (hubs, page types) | `Notion.md` |
+| Market, ICP, TAM, bottleneck | `knowledge/context.md` |
+| Map of all knowledge | `knowledge/README.md` |
+| Outreach machine, end to end | `knowledge/systems.md` |
+| Live vs designed vs unbuilt | `knowledge/status.md` |
+| The 29 roles we source | `knowledge/sourcing/target-roles.md` |
+| Ingest tool | `tools/ingest/` + `knowledge/outreach/ingest.md` |
+| How to add a tool | `tools/README.md` |
+| Notion KB conventions | `knowledge/conventions/notion.md` |
 
-Historical session logs and bake-offs are evidence, not the operating manual.
-Prefer `docs/gtm-context.md` and `docs/status.md` over reconstructing state from
-`docs/session-log-*.md`.
+History (`knowledge/history/`) is evidence. Do not reconstruct current state
+from session logs.
 
-## Tools that live here today
+## Tools
 
 | Tool | Path | What it does |
 |---|---|---|
-| **ingest** | `ingest/` | CSV → clean → match Attio → enrich → screen → write → campaign queue. Dispatch and webhook ingress live beside it today. |
-| **ingest UI** | `web/` | Password-gated uploader for the ingest tool. Not the GTM homepage. |
+| **ingest** | `tools/ingest/` | CSV → Attio → campaign queue; dispatch; webhook ingress. UI in `tools/ingest/web/`. |
 
-Deployables for ingest: Lambda `gtm-ingest`, Vercel `gtm-ingest.vercel.app`.
-See `docs/system.md` §10.
+```bash
+python3 -m tools.ingest.run inspect leads.csv
+python3 -m tools.ingest.run run leads.csv          # dry run
+python3 -m tools.ingest.test_ingest
+```
 
-When you add a tool, follow `tools/README.md`. Do not fold new GTM work into
-`ingest/` just because that package already exists.
+When you add a tool, it is a new directory under `tools/`. Do not fold new GTM
+work into `tools/ingest/` because that package already exists.
 
 ## Hard rules (all tools)
 
-1. **Facts in Attio, decisions in Notion, judgement in Hive.** If you are about
-   to store a conclusion (`size_band`, “in ICP”), store the input instead
-   (`employee_range`).
-2. **Dry-run by default.** A caller who forgets `--apply` (or equivalent) must
-   get a no-op, never a production mutation.
-3. **Never `PUT /records?matching_attribute=` in Attio.** It clears omitted
-   fields. Use `ingest/attio.py`’s named methods: `merge()`,
-   `append_multiselect()`, `create()`.
-4. **Match before create.** Domain is not a unique key. People have two emails.
-5. **A bounce blocks the channel, not the person.** Dead inbox ≠ `do_not_contact`.
-6. **LinkedIn URLs keep `www.`** — Attio stores `https://www.linkedin.com/...`.
-7. **Do not deploy, `--apply`, or push to Instantly/HeyReach** unless a human
-   explicitly asked. Prefer dry-run.
+1. Facts in Attio, decisions in Notion, judgement in Hive.
+2. Dry-run by default. Forgetting `--apply` must be a no-op.
+3. Never `PUT /records?matching_attribute=` in Attio. Use `tools/ingest/attio.py`:
+   `merge()`, `append_multiselect()`, `create()`.
+4. Match before create.
+5. A bounce blocks the channel, not the person.
+6. LinkedIn URLs keep `www.`.
+7. Do not `--apply`, deploy, or push to Instantly/HeyReach unless a human asked.
 
 ## Secrets
 
-Loaded into agent environments; never commit `.env`. Typical names:
+Typical names (never commit `.env`):
 
 `ATTIO_API_KEY` · `INSTANTLY_API_KEY` · `HEYREACH_API_KEY` · `NOTION_API_KEY` ·
 `OPENROUTER_API_KEY` · `APP_PASSWORD` · `WEBHOOK_SECRET`
 
-AWS credentials for the ingest Lambda/S3 path are **not** always present in
-Cloud Agent environments. The CLI dry-run against Attio does not need them.
-
-## Tests
-
-```bash
-python3 -m ingest.test_ingest    # offline ingest regressions; no network
-```
-
-There is no Playwright suite. A live ingest e2e hits production Attio — dry-run
-only unless asked to apply.
+AWS credentials for the ingest Lambda/S3 path are not always in Cloud Agent
+environments. CLI dry-run against Attio does not need them.
