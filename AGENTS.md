@@ -11,7 +11,6 @@ team works here. Agents work here.
 ```
 knowledge/     GTM brain — who we sell to, how work flows, what we measured
 tools/         plumbing — each subdirectory is one tool
-prototypes/    experiments, not product
 ```
 
 Ingest is `tools/ingest/`. It is one tool. It is not the organising idea of
@@ -49,8 +48,7 @@ enrollment. It never compiles “in ICP” into a field.
 | How to add a tool | `tools/README.md` |
 | Notion KB conventions | `knowledge/conventions/notion.md` |
 
-History (`knowledge/history/`) is evidence. Do not reconstruct current state
-from session logs.
+Do not reconstruct current state from old session logs. They were removed.
 
 ## Tools
 

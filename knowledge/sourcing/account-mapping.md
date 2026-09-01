@@ -302,7 +302,7 @@ What it means:
   companies carry their domain as the display name** (35 real names) — an
   import artifact that will bite name-keyed matching and personalization.
 
-Per-firm evidence: `instantly_coverage_test.csv` (repo root).
+Per-firm evidence: `knowledge/evidence/instantly_coverage_test.csv`.
 
 **Strategy verdict:** the backbone gate (≥60/40–60/<40) clears on the best
 read. Mass-pull SuperSearch → verify on the firm's own site → ingest is the
@@ -488,12 +488,12 @@ The backbone lane is fully measured. What remains is build + scale:
 
 | File | What |
 |---|---|
-| `prospecting-systems.md` | The 11-system ledger — finders, pipe, control |
+| `prospecting.md` | The 11-system ledger — finders, pipe, control |
 | `account-finders.md` | Six families of account source, with legal posture |
-| `account-finder-vendors.md` | 68 vendors, 10 classes, priced |
-| `tam-agency-fulfilment.md` | How TAM agencies deliver, and what they charge |
-| `account-gap-strategy.md` | Cost per usable account, and the roadblocks per approach |
-| `../registry_pm_firms.csv` | The asset: 640 registry firms (TX/NY/CT), broker names, 82 verified domains |
-| `../registry_domain_test.csv` | Round 9 evidence: all 120 sampled firms, verdict + domain + source URL each |
-| `../instantly_coverage_test.csv` | Round 11 evidence: 77 firms across three tiers, SuperSearch lead counts |
-| `../supersearch_sample_classified.csv` | Round 13 evidence: 90 pool companies, verdict + size + reason each — the 16 ICP rows are the first import batch |
+| `account-vendors.md` | 68 vendors, 10 classes, priced |
+| `tam-agencies.md` | How TAM agencies deliver, and what they charge |
+| `account-gap.md` | Cost per usable account, and the roadblocks per approach |
+| `../evidence/registry_pm_firms.csv` | 640 registry firms (TX/NY/CT), broker names, 82 verified domains |
+| `../evidence/registry_domain_test.csv` | Round 9: 120 sampled firms |
+| `../evidence/instantly_coverage_test.csv` | Round 11: 77 firms, SuperSearch lead counts |
+| `../evidence/supersearch_sample_classified.csv` | Round 13: 90 pool companies — 16 ICP rows are the first import batch |

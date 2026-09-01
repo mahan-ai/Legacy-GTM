@@ -16,7 +16,7 @@ no targeting opinions.
 
 | | |
 |---|---|
-| Code | [`tools/ingest/`](ingest/) |
+| Code | [`ingest/`](ingest/) |
 | UI | [`ingest/web/`](ingest/web/) |
 | Deploy | [`ingest/deploy/`](ingest/deploy/) |
 | Spec | [`../knowledge/outreach/ingest.md`](../knowledge/outreach/ingest.md) |

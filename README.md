@@ -6,7 +6,6 @@ Agents work here.
 ```
 knowledge/     who we sell to, how GTM runs, what we already measured
 tools/         one directory per tool — ingest is the first, more will land here
-prototypes/    experiments
 ```
 
 Lead ingest is **one tool** (`tools/ingest/`). It is not the product.

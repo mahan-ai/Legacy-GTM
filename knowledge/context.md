@@ -1,8 +1,7 @@
 # GTM context — what an agent needs in order to operate
 
 The operating picture for Nairon go-to-market. Numbers below were verified
-**2026-08-31** unless noted. When they drift, update this file — do not leave
-agents fishing through session logs.
+**2026-08-31** unless noted. When they drift, update this file.
 
 Companions: [`status.md`](status.md) (live vs not) · [`systems.md`](systems.md)
 (outreach machine) · [`sourcing/target-roles.md`](sourcing/target-roles.md) (the 29 roles).

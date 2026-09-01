@@ -473,6 +473,5 @@ A caller who forgets gets a no-op, not a surprise mutation of 20,000 records.
 | `knowledge/outreach/dispatch.md` | Hive dispatch contract + runbook |
 | `knowledge/outreach/hive-toolkit.md` | Handoff spec for the hive repo |
 | `knowledge/outreach/heyreach.md` | HeyReach findings |
-| `knowledge/history/build-log.md` | What each piece cost to learn |
 | `AGENTS.md` | Agent entry point |
 | `CLAUDE.md` | Commands, module map, traps |

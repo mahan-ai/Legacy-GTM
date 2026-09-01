@@ -1,6 +1,6 @@
 # Ingest — Living Flowchart
 
-**Updated:** 2026-08-05 · Kept current as we build. Every decision we settle lands here.
+**Updated:** 2026-08-12. Ingest is built; this is the spec, not a WIP board.
 
 **This is the spec for the ingest tool**, not for gtm-hub as a whole. The repo
 is shared GTM operations; ingest is `tools/ingest/`. Operating context:
@@ -10,7 +10,7 @@ is shared GTM operations; ingest is `tools/ingest/`. Operating context:
 (serve with `python3 -m http.server 8787 --directory knowledge/outreach`). HeyReach:
 `knowledge/outreach/heyreach.md`.
 
-**Legend:** ✅ built · 🔨 building · 📋 designed, not built · ⏸ blocked
+**Legend:** ✅ built · 📋 designed, not built
 
 ---
 

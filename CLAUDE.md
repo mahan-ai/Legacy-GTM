@@ -8,7 +8,6 @@ Coding conventions. **Start at `AGENTS.md`.** The GTM picture is
 ```
 knowledge/     operating brain — not code
 tools/         one directory per tool
-prototypes/    experiments
 ```
 
 gtm-hub is Nairon's shared GTM operations repo. New GTM work is a new
