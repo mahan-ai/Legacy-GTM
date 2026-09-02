@@ -267,6 +267,21 @@ class Resolver:
         if self.preloaded and not try_variants:
             return None
 
+        if self.preloaded:
+            # The index holds every stored LinkedIn URL, so variant probing is a
+            # dict walk, not an API call. Querying Attio here cost 4-6 live
+            # round trips per unmatched row — on an all-new file that was every
+            # row, and rate-limit backoff made it ~6s each (2026-09-02).
+            self._variants_tried.add(url)
+            found = None
+            for variant in linkedin_variants(url):
+                found = self._by_linkedin.get(variant.strip().lower())
+                if found:
+                    self._tick("matched_linkedin_variant")
+                    break
+            self._by_linkedin[url] = found
+            return found
+
         candidates = [url]
         if try_variants:
             self._variants_tried.add(url)
