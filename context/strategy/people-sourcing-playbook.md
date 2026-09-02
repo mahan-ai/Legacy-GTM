@@ -7,7 +7,7 @@ Deep research pass, 2026-08-12. Two questions:
    LinkedIn URL. **Emails are out of scope** (Luka runs a separate waterfall).
 
 Claims tagged **VERIFIED** (official docs / published pricing) or **CLAIMED**
-(vendor marketing). Companion: `docs/contact-finders.md`, `docs/account-finders.md`.
+(vendor marketing). Companion: `context/research/contact-finders.md`, `context/research/account-finders.md`.
 
 ---
 

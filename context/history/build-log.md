@@ -3,7 +3,7 @@
 What was built, what it measured, and what it cost to learn. Written
 2026-08-12, covering the work from the Close→Attio migration onward.
 
-Companion docs: `docs/system.md` (how it works), `docs/flowcharts.html` (11
+Companion docs: `context/system.md` (how it works), `context/flowcharts.html` (11
 diagrams).
 
 **Score: 22 of the original 26 tasks done.**
@@ -278,7 +278,7 @@ exactly when you'd want to.
 
 **Two segment definitions had drifted.** `queue.py` and `dispatch.py` each had
 their own, and they already disagreed — one carried `employee_range`, the other
-didn't. Both now delegate to `ingest/segment.py`.
+didn't. Both now delegate to `tools/ingest/segment.py`.
 
 Confirmed fixed on the same file:
 

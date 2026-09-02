@@ -516,9 +516,9 @@ def _sample_titles(seg: Segment, n: int = 5) -> list[str]:
 def main(argv: list[str] | None = None) -> int:
     """Local mirror of the two Lambda routes, for testing without a deploy.
 
-        python3 -m ingest.dispatch prepare
-        python3 -m ingest.dispatch execute routing.json          # dry run
-        python3 -m ingest.dispatch execute routing.json --apply
+        python3 -m tools.ingest.dispatch prepare
+        python3 -m tools.ingest.dispatch execute routing.json          # dry run
+        python3 -m tools.ingest.dispatch execute routing.json --apply
     """
     import argparse
     p = argparse.ArgumentParser(prog="dispatch", description=main.__doc__)

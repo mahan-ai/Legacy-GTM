@@ -100,7 +100,7 @@ by C4 on real accounts before it's trusted.
 ### Company finders
 
 Researched 2026-08-12 — full write-up with sources, costs and legal posture in
-**`docs/account-finders.md`**. Six families:
+**`context/research/account-finders.md`**. Six families:
 
 | Family | Size signal | Cost | Legal |
 |---|---|---|---|
@@ -113,7 +113,7 @@ Researched 2026-08-12 — full write-up with sources, costs and legal posture in
 
 ### People finders
 
-Researched 2026-08-12 — full write-up in **`docs/contact-finders.md`**.
+Researched 2026-08-12 — full write-up in **`context/research/contact-finders.md`**.
 
 The split that organises it: **who works there** (name + title) is the hard
 part; **how to reach them** is derived, and costs cents.

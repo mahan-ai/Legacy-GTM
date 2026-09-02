@@ -100,13 +100,13 @@ denominator genuinely ambiguous at the edges.
 ### Round 3 · Vendor landscape · research only
 
 68 vendors across 10 classes. Full catalogue in
-`docs/account-finder-vendors.md`. The sorting question that mattered: **does the
+`context/research/account-finder-vendors.md`. The sorting question that mattered: **does the
 source return company size, and does it return a domain?**
 
 ### Round 4 · How agencies do it · research only
 
 Seven-step process, essentially universal. Full write-up in
-`docs/tam-agency-fulfilment.md`. Two things adopted from it:
+`context/research/tam-agency-fulfilment.md`. Two things adopted from it:
 
 - **Sample 100–500 records and validate before any full run.** Treated as a
   beginner mistake to sweep a full TAM first pass.

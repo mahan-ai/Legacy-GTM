@@ -1,7 +1,7 @@
 """
 Lead ingest pipeline for the Nairon GTM CRM (Attio).
 
-Six stations, specified in `docs/ingest-flow.md`:
+Six stations, specified in `tools/ingest/docs/ingest-flow.md`:
 
     1 MAP + CLEAN   source CSV -> canonical fields, 13 checks   normalize.py, sources.py
     2 MATCH         resolve person/company, never blind-create  resolve.py

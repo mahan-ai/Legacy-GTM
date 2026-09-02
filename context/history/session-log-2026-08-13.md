@@ -164,13 +164,13 @@ include filter — both testable with $0 count calls.
 | Round 9 per-firm evidence | `registry_domain_test.csv` | in repo, uncommitted |
 | Round 11 per-firm evidence | `instantly_coverage_test.csv` | in repo, uncommitted |
 | Round 13 verdicts + **16 ready ICP accounts** | `supersearch_sample_classified.csv` | in repo, uncommitted |
-| Rounds 9–13 + revised strategy + next steps | `docs/account-mapping.md` | in repo, uncommitted |
+| Rounds 9–13 + revised strategy + next steps | `context/research/account-mapping.md` | in repo, uncommitted |
 | 100-lead sample list | Instantly, id `7ab8e799…722d` | confirmed alive |
 | Standing rules (account-first; delegate to Sonnet/Opus) | memory | active |
 
 **Nothing from this effort is committed to git** — it all sits as
 untracked/modified files on `main`. One repo change appeared during the gap
-that is *not* from this effort: `docs/bakeoff-results.md`.
+that is *not* from this effort: `context/research/bakeoff-results.md`.
 
 ## 5 · What was deliberately NOT built (the deploy gap)
 

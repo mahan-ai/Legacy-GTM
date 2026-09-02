@@ -1,7 +1,7 @@
 """
 Tests for the ingest pipeline. No network, no dependencies:
 
-    python3 -m ingest.test_ingest
+    python3 -m tools.ingest.test_ingest
 
 Every case here is a bug that actually shipped and was found by running against
 real data rather than by reading the code. They are regression locks, not

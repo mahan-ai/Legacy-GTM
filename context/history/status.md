@@ -198,7 +198,7 @@ So the machine is genuinely deployed and answering. Two things it is **not**:
 last commit   2026-08-11  "Add lead ingest pipeline, web uploader, Lambda deploy…"
 
 untracked     ingest/dispatch.py · ingest/events.py · ingest/segment.py
-              web/api/{dispatch-prepare,dispatch-execute,webhook,health}.ts
+              tools/web-uploader/api/{dispatch-prepare,dispatch-execute,webhook,health}.ts
               14 docs · 4 evidence CSVs
 modified      lambda_handler.py · deploy.sh · queue.py · run.py · pipeline.py
               test_ingest.py · flowcharts.html · _lambda.ts · CLAUDE.md

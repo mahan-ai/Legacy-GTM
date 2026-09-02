@@ -2,7 +2,7 @@
 Station 1 — Map + Clean.
 
 Turns a source CSV row into canonical fields, then runs the 13 checks from
-`docs/ingest-flow.md`. Checks are one of two kinds:
+`tools/ingest/docs/ingest-flow.md`. Checks are one of two kinds:
 
   DENY    the row never reaches Attio. Nothing is written, so nothing has to be
           cleaned up later.

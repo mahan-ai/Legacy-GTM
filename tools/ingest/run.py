@@ -1,10 +1,10 @@
 """
 Ingest CLI.
 
-    python3 -m ingest.run inspect  leads.csv            # headers + chosen mapping, no API calls
-    python3 -m ingest.run clean    leads.csv            # Station 1 only, shows every drop
-    python3 -m ingest.run match    leads.csv            # Stations 1-2, read-only against Attio
-    python3 -m ingest.run match    leads.csv --csv out.csv
+    python3 -m tools.ingest.run inspect  leads.csv            # headers + chosen mapping, no API calls
+    python3 -m tools.ingest.run clean    leads.csv            # Station 1 only, shows every drop
+    python3 -m tools.ingest.run match    leads.csv            # Stations 1-2, read-only against Attio
+    python3 -m tools.ingest.run match    leads.csv --csv out.csv
 
 Nothing here writes to Attio. Writing arrives with Station 5 behind an explicit
 `--apply`; until then every command is safe to run against production.
@@ -48,7 +48,7 @@ def _coverage_guard(mapping, coverage: float, headers: list[str], forced: bool) 
         f"  known sources: {', '.join(SOURCES)}\n"
         f"  headers seen : {', '.join(headers[:15])}"
         f"{' ...' if len(headers) > 15 else ''}\n\n"
-        f"Add a Mapping to ingest/sources.py, or re-run with --source to force one.\n"
+        f"Add a Mapping to tools/ingest/sources.py, or re-run with --source to force one.\n"
         f"Mapping a source is a one-time decision — never per file, never per row."
     )
     return False

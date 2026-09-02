@@ -3,7 +3,7 @@
 # Deploy the ingest Lambda. Idempotent — safe to re-run; it creates what's
 # missing and updates what exists.
 #
-#   ./deploy/deploy.sh
+#   ./tools/ingest/deploy/deploy.sh
 #
 # Reads ATTIO_API_KEY / OPENROUTER_API_KEY / APP_PASSWORD from .env and sets them
 # as Lambda environment variables. Nothing secret is written to the repo.
@@ -16,7 +16,7 @@ REGION="${AWS_REGION:-us-east-1}"
 FUNCTION="gtm-ingest"
 BUCKET="${INGEST_BUCKET:-gtm-hub-ingest-$(aws sts get-caller-identity --query Account --output text)}"
 ROLE="gtm-ingest-role"
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 
 cd "$ROOT"
 set -a; . ./.env; set +a
@@ -71,8 +71,11 @@ aws iam put-role-policy --role-name "$ROLE" --policy-name gtm-ingest-inline \
 
 # ── package ──────────────────────────────────────────────────────────────────
 BUILD=$(mktemp -d)
-cp -R ingest "$BUILD/"
-cp deploy/lambda_handler.py "$BUILD/"
+# The zip keeps the package named `ingest` at its root, so lambda_handler's
+# imports don't depend on where the tool lives in the repo.
+cp -R tools/ingest "$BUILD/ingest"
+cp tools/ingest/deploy/lambda_handler.py "$BUILD/"
+rm -rf "$BUILD/ingest/docs" "$BUILD/ingest/deploy"
 find "$BUILD" -name '__pycache__' -type d -exec rm -rf {} + 2>/dev/null || true
 find "$BUILD" -name 'bench_models.py' -delete 2>/dev/null || true
 (cd "$BUILD" && zip -qr /tmp/gtm-ingest.zip .)

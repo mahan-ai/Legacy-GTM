@@ -21,7 +21,7 @@ is contacting someone who asked us not to. They also stay suppressed by
 `contact_status` regardless, so clearing the flag would change nothing except
 lose information.
 
-Run:  python3 -m ingest.fix_blocked report | apply
+Run:  python3 -m tools.ingest.fix_blocked report | apply
 """
 from __future__ import annotations
 
@@ -34,7 +34,7 @@ from .attio import Attio
 PEOPLE = "people"
 # Only this status is a bad address rather than a human decision.
 FIXABLE_STATUS = "Bounced"
-LOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "fix_blocked_log.json")
+LOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "fix_blocked_log.json")
 
 
 def blocked(attio: Attio) -> list[dict]:

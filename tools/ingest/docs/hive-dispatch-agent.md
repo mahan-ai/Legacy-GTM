@@ -166,9 +166,9 @@ Luka authors the agent; the plumbing assumes only this of it:
 ## Local mirror (no deploy needed)
 
 ```bash
-python3 -m ingest.dispatch prepare
-python3 -m ingest.dispatch execute routing.json          # dry run
-python3 -m ingest.dispatch execute routing.json --apply
+python3 -m tools.ingest.dispatch prepare
+python3 -m tools.ingest.dispatch execute routing.json          # dry run
+python3 -m tools.ingest.dispatch execute routing.json --apply
 ```
 
 ## 5 · The runbook, as the agent reads it

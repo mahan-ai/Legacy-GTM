@@ -2,9 +2,9 @@
 
 **Updated:** 2026-08-05 · Kept current as we build. Every decision we settle lands here.
 
-**This is the source of truth for ingest.** Visual view: `docs/flowcharts.html`
+**This is the source of truth for ingest.** Visual view: `context/flowcharts.html`
 (serve with `python3 -m http.server 8787 --directory docs`). HeyReach research:
-`docs/heyreach-notes.md`.
+`tools/ingest/docs/heyreach-notes.md`.
 
 **Legend:** ✅ built · 🔨 building · 📋 designed, not built · ⏸ blocked
 
@@ -367,9 +367,9 @@ Permanent trace is the enrollment row + `source`/`source_batch` fields, never th
 
 ## Build status — 2026-08-06
 
-The pipeline is code now: `ingest/` in this repo. `python3 -m ingest.run run leads.csv`
+The pipeline is code now: `ingest/` in this repo. `python3 -m tools.ingest.run run leads.csv`
 walks all six stations; **dry run is the default** and `--apply` is the only thing that
-writes. `python3 -m ingest.test_ingest` runs the regression locks.
+writes. `python3 -m tools.ingest.test_ingest` runs the regression locks.
 
 | Station | Module | Verified against the real Ample Leads file |
 |---|---|---|
@@ -407,7 +407,7 @@ the failure mode to avoid, and it's the one most pipelines walk into.
 | New-source column map | model, once per source | Never per file, never per row |
 
 Model access goes through **OpenRouter**, so which model is a config value
-(`OPENROUTER_MODEL`) rather than a code change. `ingest/bench_models.py` scores a
+(`OPENROUTER_MODEL`) rather than a code change. `tools/ingest/bench_models.py` scores a
 candidate against ground truth before you trust it — we already have 8,386
 companies classified with quoted evidence, so "is the cheap one good enough" is a
 measurement, not an opinion.

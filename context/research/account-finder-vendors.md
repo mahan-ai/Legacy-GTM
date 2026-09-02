@@ -1,7 +1,7 @@
 # Account-finder vendor catalog
 
 Deep research pass, 2026-08-12. 68 vendors across 10 classes, priced where the
-vendor publishes a number. Companion to `docs/account-finders.md` (which covers
+vendor publishes a number. Companion to `context/research/account-finders.md` (which covers
 the *sources*); this covers the *tools that sell access to them*.
 
 Prices are as published on vendor pages at the time of research. Treat every

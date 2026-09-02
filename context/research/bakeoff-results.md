@@ -3,7 +3,7 @@
 Run 2026-08-13 against **40 real in-ICP PM accounts from Attio**, deliberately
 the ones holding the fewest people (20 at `11-50`, 20 at `51-250`). Same sample
 through both arms. Scored against the **29 L1–L4 target roles** in
-`docs/target-roles.md`; L0 roles do not count.
+`context/strategy/target-roles.md`; L0 roles do not count.
 
 **A person counts as USABLE only if:** named human · has a LinkedIn URL · holds a
 **current** role · at the **target company** · mapping to one of the 29 targets.

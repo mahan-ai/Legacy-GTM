@@ -46,7 +46,7 @@ The agent needs exactly three tools. That is this spec.
 - The dispatch agent (persona, prompt), its grants, the daily routine, the
   `#gtm` trial-approval flow — workspace configuration Luka does in the Hive
   UI, not code. The agent runbook lives in
-  `gtm-hub/docs/hive-dispatch-agent.md` §5.
+  `gtm-hub/tools/ingest/docs/hive-dispatch-agent.md` §5.
 - Any Composio-side registration (see §5 — decision record).
 - HeyReach/LinkedIn dispatch (gtm-hub v1 is email-only).
 
@@ -238,9 +238,9 @@ context, no per-action grants, no runtime tool-event audit.
 | hive `convex/connectedAccounts.ts:570` | `connectDirectToolkit` — connect flow + health check semantics |
 | hive `docs/architecture/runtime/09-tools-proxy-and-mcp.md` | how tools reach agents; audit invariants |
 | hive `docs/architecture/backend/06-integrations-and-accounts.md` | executor modes, credential storage |
-| gtm-hub `docs/hive-dispatch-agent.md` | the living contract doc: payloads, agent runbook (§5), trial gate |
-| gtm-hub `ingest/dispatch.py` | the service implementation behind the three routes |
-| gtm-hub `web/api/*.ts` | the Vercel routes, incl. `/health` |
+| gtm-hub `tools/ingest/docs/hive-dispatch-agent.md` | the living contract doc: payloads, agent runbook (§5), trial gate |
+| gtm-hub `tools/ingest/dispatch.py` | the service implementation behind the three routes |
+| gtm-hub `tools/web-uploader/api/*.ts` | the Vercel routes, incl. `/health` |
 
 ## 9 · After this ships (not this spec, listed for continuity)
 

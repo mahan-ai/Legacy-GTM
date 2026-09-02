@@ -5,7 +5,7 @@ personalised email goes out the other, and what happens next comes back and
 updates the CRM. This document explains the whole thing — the shape, why each
 piece is where it is, and the rules that must not be broken.
 
-The visual companion is `docs/flowcharts.html` (11 tabs, one per stage). Serve
+The visual companion is `context/flowcharts.html` (11 tabs, one per stage). Serve
 it with `python3 -m http.server 8787 --directory docs`.
 
 ---
@@ -76,7 +76,7 @@ compute the judgement at run time.
 
 ## 3 · Ingest — from CSV to reviewed record
 
-Six stations, `python3 -m ingest.run`. Full spec in `docs/ingest-flow.md`;
+Six stations, `python3 -m tools.ingest.run`. Full spec in `tools/ingest/docs/ingest-flow.md`;
 flowchart tabs 2–6.
 
 ### Station 1 · Map + clean
@@ -169,7 +169,7 @@ to re-derive it from a filter that would drift out of sync.
 
 ## 5 · Dispatch
 
-Two HTTP jobs a Hive agent calls. `ingest/dispatch.py`; flowchart tabs 7–9.
+Two HTTP jobs a Hive agent calls. `tools/ingest/dispatch.py`; flowchart tabs 7–9.
 
 ```
 POST /api/dispatch-prepare  → job id → poll → segment payload
@@ -247,7 +247,7 @@ Measured capacity: 225 sending accounts, ~1,840 emails/day.
 
 ## 6 · Variables — how copy gets personalised
 
-Flowchart tab 9. `ingest/segment.py`.
+Flowchart tab 9. `tools/ingest/segment.py`.
 
 Every non-empty Attio fact rides along as an Instantly `custom_variable`:
 
@@ -316,7 +316,7 @@ quarter.
 
 ## 8 · Execution — what comes back
 
-`ingest/events.py`; flowchart tab 10. **Built and live for both providers.**
+`tools/ingest/events.py`; flowchart tab 10. **Built and live for both providers.**
 
 ```
 POST /api/webhook?source=instantly&k=<secret>
@@ -451,7 +451,7 @@ A caller who forgets gets a no-op, not a surprise mutation of 20,000 records.
 1. **Assign mailboxes** to the 8 Instantly campaigns — all currently have
    `email_list = []`, so nothing can send
 2. **Wire Hive** — toolkit, account, agent, routine
-   (`docs/hive-gtm-hub-spec.md`)
+   (`tools/ingest/docs/hive-gtm-hub-spec.md`)
 3. **Run the enrich backfill** — 1,053 people at in-ICP companies have no role
    or seniority, which is what makes the sendable population ~11 today
 
@@ -461,10 +461,10 @@ A caller who forgets gets a no-op, not a surprise mutation of 20,000 records.
 
 | File | What |
 |---|---|
-| `docs/flowcharts.html` | 11 diagrams, one per stage — the visual source of truth |
-| `docs/ingest-flow.md` | Ingest spec: every decision rule, field-conflict policy, decisions log |
-| `docs/hive-dispatch-agent.md` | The contract with the Hive agent + the agent's runbook |
-| `docs/hive-gtm-hub-spec.md` | Handoff spec for the hive repo |
-| `docs/heyreach-notes.md` | Verified HeyReach findings — events, payloads, API limits |
-| `docs/build-log.md` | What was built, when, and what it cost to learn |
+| `context/flowcharts.html` | 11 diagrams, one per stage — the visual source of truth |
+| `tools/ingest/docs/ingest-flow.md` | Ingest spec: every decision rule, field-conflict policy, decisions log |
+| `tools/ingest/docs/hive-dispatch-agent.md` | The contract with the Hive agent + the agent's runbook |
+| `tools/ingest/docs/hive-gtm-hub-spec.md` | Handoff spec for the hive repo |
+| `tools/ingest/docs/heyreach-notes.md` | Verified HeyReach findings — events, payloads, API limits |
+| `context/history/build-log.md` | What was built, when, and what it cost to learn |
 | `CLAUDE.md` | Commands, module map, and the traps that will bite again |
