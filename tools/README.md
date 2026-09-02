@@ -1,0 +1,24 @@
+# tools/ — the GTM toolbox
+
+One self-contained directory per tool: code, docs, deploy scripts, and a
+tool-local CLAUDE.md together. Nothing about a tool lives outside its
+directory except this inventory row and any context it contributes to
+`context/`.
+
+## Inventory
+
+| Tool | What it does | Runs as | Docs |
+|---|---|---|---|
+| `ingest/` | Scraper CSV → reviewed, deduplicated, enriched Attio records; campaign-queue dispatch for the Hive agent; webhook event ingress | CLI on demand + the `gtm-ingest` AWS Lambda | `ingest/docs/ingest-flow.md` |
+| `web-uploader/` | Browser UI: upload a lead CSV, watch the run, read the report | Vercel (TanStack Start) | `web-uploader/README.md` |
+
+## Adding a tool
+
+1. Create `tools/<name>/` with the code and a CLAUDE.md (purpose, commands,
+   gotchas).
+2. Add one row to the inventory above.
+3. Stack and hosting conventions are in the root `CLAUDE.md` — TanStack
+   Start/shadcn/Convex/Better Auth; microservices on AWS, frontends on Vercel.
+
+For Python tools, `tools/` is a package: run modules as
+`python3 -m tools.<name>.<module>`.
