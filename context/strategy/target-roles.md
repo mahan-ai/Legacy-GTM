@@ -19,7 +19,7 @@ them if they arrive, we never go looking for them.
 | PM | **HR Manager** | L2 | People Ops Manager · Director of HR · HR Generalist | 50+ employees |
 | PM | **IT / Systems Manager** | L2 | Systems Administrator · Systems & AI Admin · Technology Manager · Business Systems Analyst | First tech hire at 2,000+ units |
 | PM | **Operations Manager** | L3 | General Manager · Branch Manager | GM only at PM/HOA co (hotel noise) |
-| PM | **Regional Manager** | L3 | Regional PM · Area Manager · District Manager · Regional Director · Portfolio Supervisor | Area/District only at PM co |
+| PM | **Regional Manager** | L2 | Regional PM · Area Manager · District Manager · Regional Director · Portfolio Supervisor | Area/District only at PM co. **Re-leveled L3→L2 by Luka 2026-09-03** — middle operators, not leaders; the PM TAM sheet's Roles tab still says L3 and needs the same edit |
 | PM | **Director of Property Management** | L3 | Head of PM · Director of Community Management | |
 | PM | **Director of Operations** | L3 | Ops Director · Director of Ops · Exec Director of Operations | **OPS CLUSTER** |
 | PM | **VP of Property Management** | L3 | VP of Operations · Regional Vice President · VP Real Estate | OPS CLUSTER; VP Real Estate = bank noise |

@@ -28,7 +28,7 @@ PEOPLE = "people"
 # Attributes we may set from a scraped row. Anything not listed is never touched
 # by ingest — enrichment and human edits own the rest.
 COMPANY_FIELDS = ("name", "domains", "description", "source_list")
-PERSON_FIELDS = ("name", "email_addresses", "linkedin", "job_title", "seniority", "role_type")
+PERSON_FIELDS = ("name", "email_addresses", "linkedin", "job_title", "seniority", "role_type", "target_level")
 
 
 @dataclass
@@ -192,6 +192,8 @@ class Writer:
             proposed["seniority"] = row.seniority
         if row.role_type:
             proposed["role_type"] = row.role_type
+        if row.target_level:
+            proposed["target_level"] = row.target_level
         if company:
             proposed["company"] = [{"target_object": "companies",
                                     "target_record_id": Attio.record_id(company)}]

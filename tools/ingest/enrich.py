@@ -150,4 +150,69 @@ def enrich_row(row) -> Classification:
     result = classify(row.job_title, row.seniority, row.role_type)
     row.seniority = result.seniority
     row.role_type = result.role_type
+    row.target_level = target_level(row.job_title)
     return result
+
+
+def target_level(title: str | None) -> str | None:
+    """L1-L4 per the PM TAM Roles & Synonyms taxonomy — pure lookup, no model.
+
+    Order matters twice: exclusions fire before the band keywords they would
+    otherwise false-match ("owner relations" before "owner", "vice president"
+    guarded inside the president pattern), and bands run L4→L1 so a compound
+    title resolves to its highest band. Regional Manager is L2 by Luka's
+    re-level (2026-09-03), Senior PM is L1 — both deliberate taxonomy calls.
+    On the full 19k-person CRM this resolved 99.4% of titles with zero model
+    calls; the tail goes unclassified (blank), never guessed.
+    """
+    if not title:
+        return None
+    t = " " + re.sub(r"[^a-z0-9 /&-]", " ", title.lower()) + " "
+
+    def has(*pats: str) -> bool:
+        return any(re.search(p, t) for p in pats)
+
+    if has(r"executive assistant", r"assistant to the", r"\breceptionist\b"):
+        return "L1"
+    if has(r"owner relations", r"client (success|relations)"):
+        return "L2"
+    if has(r"owners? rep", r"owners? (design|construction)"):
+        return "L3"
+    if has(r"(business|hr|people|talent|client|channel|finance) partner",
+           r"partner (success|manager|marketing)"):
+        return "L2"
+    if has(r"principal (engineer|architect|consultant|scientist|designer|analyst)"):
+        return "L2"
+    if has(r"\bowner\b", r"\bfounder\b", r"co[- ]?founder", r"\bco[- ]?owner\b",
+           r"\bprincipal\b", r"managing (member|partner|broker|director)",
+           r"\bpartner\b", r"designated broker", r"broker of record",
+           r"broker[- ]in[- ]charge", r"qualifying broker", r"employing broker",
+           r"\bceo\b", r"chief executive", r"(?<!vice )(?<!vice-)\bpresident\b",
+           r"\bcoo\b", r"chief operating", r"head of operations", r"\bcfo\b",
+           r"chief financial", r"\bc[tiomravdh]o\b", r"chairman", r"chair\b",
+           r"\bchief \w+( \w+)? officer\b", r"chief of staff",
+           r"property manager[- ]in[- ]charge"):
+        return "L4"
+    if has(r"vice president", r"\bsvp\b", r"\bevp\b", r"\bavp\b", r"\bvp\b",
+           r"director", r"head of", r"general manager", r"branch manager",
+           r"operations manager", r"\bcontroller\b", r"business development",
+           r"growth manager", r"sales manager", r"marketing (director|manager)\b",
+           r"general counsel"):
+        return "L3"
+    if has(r"regional", r"area manager", r"district manager", r"portfolio supervisor",
+           r"leasing (manager|supervisor)", r"customer (service|care|experience)",
+           r"call center", r"contact center", r"tenant relations", r"\bhr\b",
+           r"human resources", r"people ops", r"systems? (administrator|manager|analyst)",
+           r"technology manager", r"\bit manager\b", r"maintenance (supervisor|manager)",
+           r"service manager", r"facilities manager", r"chief engineer",
+           r"accounting (manager|supervisor)", r"senior manager", r"\bsupervisor\b"):
+        return "L2"
+    if has(r"leasing", r"property manager", r"community manager", r"association manager",
+           r"residential pm", r"\bsenior pm\b", r"\blcam\b", r"portfolio cam",
+           r"business manager", r"\bapm\b", r"pm assistant", r"property administrator",
+           r"office manager", r"portfolio manager", r"coordinator", r"dispatcher",
+           r"property accountant", r"staff accountant", r"trust accountant",
+           r"portfolio accountant", r"\bagent\b", r"\bspecialist\b", r"\bassociate\b",
+           r"\banalyst\b", r"\btechnician\b", r"\bassistant\b"):
+        return "L1"
+    return None

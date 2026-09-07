@@ -238,10 +238,10 @@ def test_variables_and_segments() -> None:
         seniority, role_type = "C-suite", "Operations"
     blank_key, _ = key_and_facts(None, company)
     check("dry run without the row is blank",
-          blank_key.endswith("no-seniority / no-role"), True)
+          blank_key.endswith("no-seniority / no-role / no-track"), True)
     row_key, facts = key_and_facts(None, company, Row())
     check("row rescues the dry-run segment",
-          row_key, "Property Management+Real Estate Brokerage / no-sub / 11-50 / C-suite / Operations")
+          row_key, "Property Management+Real Estate Brokerage / no-sub / 11-50 / C-suite / Operations / no-track")
     check("employee_range is in the key", "11-50" in row_key, True)
     check("facts carry the tier key", "account_tier" in facts, True)
 
@@ -374,10 +374,55 @@ def test_events() -> None:
           r["person_values"]["email_verification"], "Invalid")
 
 
+
+
+def test_icp_gate():
+    from .qualify import qualify
+
+    def rec(**vals):
+        values = {}
+        for slug, v in vals.items():
+            if isinstance(v, list):
+                values[slug] = [{"option": {"title": t}} for t in v]
+            else:
+                values[slug] = [{"option": {"title": v}}]
+        return {"id": {"record_id": "x"}, "values": values}
+
+    icp = {"niche": "Property Management", "size_bands": ["11-50", "51-250"],
+           "size_blank": "pass_flagged", "require_target_level": True}
+
+    good_co = rec(niche=["Property Management"], employee_range="11-50")
+    good_p = rec(target_level="L4")
+    fails, flags = qualify(good_co, good_p, icp)
+    check("icp: good pair passes", (fails, flags), ([], []))
+
+    solar = rec(niche=["Solar"], employee_range="11-50")
+    fails, _ = qualify(solar, good_p, icp)
+    check("icp: wrong niche fails", bool(fails), True)
+
+    big = rec(niche=["Property Management"], employee_range="1-10")
+    fails, _ = qualify(big, good_p, icp)
+    check("icp: out-of-band size fails", fails, ["icp: size 1-10 out of band"])
+
+    blank = rec(niche=["Property Management"])
+    fails, flags = qualify(blank, good_p, icp)
+    check("icp: blank size passes flagged", (fails, flags),
+          ([], ["icp: size unknown"]))
+
+    fails, flags = qualify(None, good_p, icp)
+    check("icp: new company passes flagged", (fails, ["icp: new company, facts pending"]),
+          ([], flags))
+
+    no_level = rec(niche=["Property Management"], employee_range="51-250")
+    fails, flags = qualify(no_level, rec(), icp)
+    check("icp: missing level flags, never blocks", (fails, flags),
+          ([], ["icp: target level unknown"]))
+
+
 def main() -> int:
     for fn in (test_linkedin, test_email, test_domain, test_name, test_enrich,
                test_normalize, test_dispatch_assign, test_variables_and_segments,
-               test_events):
+               test_events, test_icp_gate):
         fn()
     if FAILURES:
         print(f"{len(FAILURES)} FAILED\n")

@@ -107,6 +107,11 @@ def key_and_facts(
         "seniority": person_value("seniority", "seniority"),
         "role_type": person_value("role_type", "role_type"),
         "account_tier": Attio.value(company, "account_tier") if company else None,
+        # Which outreach lane this person was hand-routed into (Podcast /
+        # Mentorship / Content advice). Person-level judgment written by the
+        # research pass; segments split on it so each lane maps to its own
+        # campaigns. Absent = "no-track", the pre-existing default.
+        "outreach_track": Attio.value(person, "outreach_track") if person else None,
     }
     key = " / ".join([
         "+".join(facts["niche"]) or "no-niche",
@@ -114,5 +119,6 @@ def key_and_facts(
         facts["employee_range"] or "no-size",
         facts["seniority"] or "no-seniority",
         facts["role_type"] or "no-role",
+        facts["outreach_track"] or "no-track",
     ])
     return key, facts

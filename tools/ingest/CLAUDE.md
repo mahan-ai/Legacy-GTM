@@ -16,6 +16,18 @@ python3 -m tools.ingest.run run     leads.csv    # all six stations, DRY RUN
 python3 -m tools.ingest.run run     leads.csv --apply   # the only thing that writes
 ```
 
+```bash
+python3 -m tools.ingest.qualify sweep           # re-check Campaign queue vs icp.json, dry
+python3 -m tools.ingest.qualify sweep --apply   # remove failing entries (records untouched)
+```
+
+**The ICP gate** (`qualify.py` + `icp.json`): everything is always written to
+Attio; the gate only decides who enters the Campaign queue. Deterministic rule
+over record facts (niche, size band, target level) — AI writes the facts, the
+gate reads them, a missing fact flags instead of failing. ICP changed = edit
+`icp.json`, run the sweep. Attio auto-enrichment keeps changing company facts
+in the background, so re-run the sweep periodically.
+
 Needs `ATTIO_API_KEY` in the environment (`set -a && source .env && set +a`).
 No dependencies outside the standard library — `urllib`, `csv`, `dataclasses`.
 Tests: `python3 -m tools.ingest.test_ingest` (no network).

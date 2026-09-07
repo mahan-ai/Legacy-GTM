@@ -99,7 +99,7 @@ def run_pipeline(
     say("screening and writing" if apply else "screening (dry run)")
     verdicts = []
     for row in batch:
-        verdict = screener.screen(row.person_record, row.company_record)
+        verdict = screener.screen(row.person_record, row.company_record, row)
         company, person = writer.write_row(row)
         queue.add(person or row.person_record,
                   company or row.company_record, verdict, row)
@@ -113,6 +113,9 @@ def run_pipeline(
 
     suppression: dict[str, int] = {}
     for _, v in verdicts:
+        for flag in v.flags:
+            key = f"{flag} (flagged, still queued)"
+            suppression[key] = suppression.get(key, 0) + 1
         for reason in v.reasons:
             # Collapse the dated ones so the report reads as causes, not dates.
             key = "cooling off (Next Eligible)" if reason.startswith("next_eligible") else reason

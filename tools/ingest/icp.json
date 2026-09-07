@@ -1,0 +1,8 @@
+{
+  "_comment": "The ICP gate. Change these lines, run `python3 -m tools.ingest.qualify sweep --apply`, and the Campaign queue rebuilds. Data is never deleted by the gate — failing records stay in Attio, they just don't queue.",
+  "niche": "Property Management",
+  "size_bands": ["11-50", "51-250"],
+  "size_blank": "pass_flagged",
+  "require_verified_email": "at_dispatch",
+  "require_target_level": true
+}

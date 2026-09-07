@@ -25,6 +25,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
 
 from .attio import Attio
+from .qualify import load_icp, qualify
 
 # The person asked us to stop, or is unreachable for good. Distinct from a bad
 # email address — see `email_verification`, which blocks a channel, not a person.
@@ -47,6 +48,7 @@ class Verdict:
     eligible: bool
     reasons: list[str] = field(default_factory=list)
     channels: set[str] = field(default_factory=lambda: {"email", "linkedin"})
+    flags: list[str] = field(default_factory=list)  # informational, never block
 
     @property
     def reason(self) -> str:
@@ -77,6 +79,7 @@ class Screener:
         self.running_campaign_ids = running_campaign_ids
         self.stale_days = stale_days
         self.today = today or date.today()
+        self.icp = load_icp()
         self._enrollments: dict[str, list[dict]] | None = None
         self.uses_fallback = running_campaign_ids is None
 
@@ -146,13 +149,22 @@ class Screener:
 
     # ------------------------------------------------------------------ screen
 
-    def screen(self, person: dict | None, company: dict | None = None) -> Verdict:
-        """A person not yet in Attio is eligible by definition — there is no
-        history to disqualify them."""
-        if person is None:
-            return Verdict(eligible=True)
+    def screen(self, person: dict | None, company: dict | None = None,
+               row=None) -> Verdict:
+        """History screening plus the ICP gate.
 
-        reasons: list[str] = []
+        The gate (`qualify`) reads company + person FACTS against icp.json —
+        deterministic, and the only thing standing between the CRM and the
+        Campaign queue. Everything is still written to Attio either way; a
+        failing pair just never queues. A person not yet in Attio has no
+        history to disqualify them, but the company facts still apply.
+        """
+        icp_fails, icp_flags = qualify(company, person, self.icp, row)
+        if person is None:
+            return Verdict(eligible=not icp_fails, reasons=icp_fails,
+                           flags=icp_flags)
+
+        reasons: list[str] = list(icp_fails)
         channels = {"email", "linkedin"}
         pid = Attio.record_id(person)
 
@@ -194,4 +206,4 @@ class Screener:
         elif company and (company.get("values") or {}).get("associated_deals"):
             reasons.append("company on an open deal")
 
-        return Verdict(eligible=not reasons, reasons=reasons, channels=channels)
+        return Verdict(eligible=not reasons, reasons=reasons, channels=channels, flags=icp_flags)

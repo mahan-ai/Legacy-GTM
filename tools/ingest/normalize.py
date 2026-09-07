@@ -66,6 +66,7 @@ class Row:
     job_title: str | None = None
     seniority: str | None = None
     role_type: str | None = None
+    target_level: str | None = None  # L1-L4 per the TAM roles taxonomy
     company_name: str | None = None
     company_domain: str | None = None
     company_match_key: str | None = None
