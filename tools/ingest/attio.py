@@ -31,6 +31,11 @@ BASE = "https://api.attio.com/v2"
 _READ_QPS = 50.0
 _WRITE_QPS = 15.0
 
+# Ids per `$or` filter when reading a known set of records. Verified
+# 2026-09-08: 200 `$or` clauses return fine, while `record_id $in` is rejected
+# at 200 ("too many constraint values"), so the batch reads use `$or`.
+_OR_BATCH = 100
+
 
 class AttioError(RuntimeError):
     pass
@@ -125,6 +130,39 @@ class Attio:
             return None
         found = self.query(obj, {attribute: value}, limit=2)
         return found[0] if found else None
+
+    def by_ids(self, obj: str, ids) -> dict[str, dict]:
+        """The records with these ids, keyed by id. Read-only.
+
+        Reads scale with the ids asked for, not with the object: a queue of
+        3,000 people is 30 requests, not a walk over all 38,000. Ids that no
+        longer exist are simply absent from the result.
+        """
+        wanted = list(dict.fromkeys(i for i in ids if i))
+        out: dict[str, dict] = {}
+        for start in range(0, len(wanted), _OR_BATCH):
+            chunk = wanted[start:start + _OR_BATCH]
+            for record in self.query(
+                obj, {"$or": [{"record_id": {"$eq": i}} for i in chunk]}
+            ):
+                out[self.record_id(record)] = record
+        return out
+
+    def referencing(self, obj: str, attribute: str, ids,
+                    target_object: str = "people") -> list[dict]:
+        """Every record of `obj` whose record-reference `attribute` points at
+        one of `ids`. Read-only. The single-target form is what the event path
+        uses to find one person's enrollments; this is the same filter, batched.
+        """
+        wanted = list(dict.fromkeys(i for i in ids if i))
+        out: list[dict] = []
+        for start in range(0, len(wanted), _OR_BATCH):
+            chunk = wanted[start:start + _OR_BATCH]
+            out.extend(self.query(obj, {"$or": [
+                {attribute: {"target_object": target_object, "target_record_id": i}}
+                for i in chunk
+            ]}))
+        return out
 
     # ------------------------------------------------------------------- writes
 

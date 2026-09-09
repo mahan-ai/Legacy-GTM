@@ -123,6 +123,17 @@ Rules the plumbing enforces (the agent does not need to):
 - **Order:** Attio enrollment row first, then the Instantly push, then queue
   removal. Half-finished runs self-heal on the next execute.
 - Omitted segments simply stay queued — "no campaign yet" is a state.
+- **Pre-flight, per target.** Every execute first judges each campaign
+  (exists, Active or Paused, step delays sane, `crm@naironai.com` in
+  `bcc_list`, every sender has a first and last name, no empty step-1
+  subject, no em dash in copy) and each routed lead (verified email, a single
+  first name, one person per company in the batch, in the ICP, an
+  `outreach_hook` when the copy uses it, and not already in any Instantly
+  campaign). A campaign that fails receives nobody: its segments stay queued.
+  A lead that fails is held and listed in `preflight.leads.failures`. A lead
+  Instantly already holds in any campaign is dequeued
+  (`already_in_instantly`). Run `apply: false` first: the report is identical
+  minus the writes.
 
 ### execute → report
 
@@ -131,12 +142,35 @@ Rules the plumbing enforces (the agent does not need to):
   "applied": true,
   "routed": 1580, "pushed": 1580,
   "exhausted_use_cases": 12, "already_enrolled": 3, "unrouted_people": 55,
+  "held_preflight": 4,               // failed a lead check; still queued, reasons under preflight
+  "already_in_instantly": 2,         // Instantly already had them; dequeued
+  "held_missing_variables": 0, "missing_variables": {},   // a Required variable the lead lacks
   "by_campaign": { "e291b272…": { "name": "Ops/l3/ops-leader/11-250/triage-escalation", "routed": 790 } },
   "unrouted_segments": [ { "key": "…", "count": 55 } ],
   "unknown_campaign_ids": [],
+  "campaigns_missing_bcc": [],
+  "preflight": {
+    "ok": false,                     // any campaign or lead failure
+    "campaigns": {
+      "e291b272…": { "name": "Ops/l3/ops-leader/11-250/triage-escalation", "exists": true,
+                     "status": 1, "status_name": "Active", "token": "triage-escalation",
+                     "has_bcc": true, "delays": [3, 5, 0], "senders": 47, "uses_hook": true,
+                     "checks": { "exists": true, "status": true, "delays": true, "bcc": true, "senders": true, "copy": true },
+                     "failures": [], "flags": [], "ok": true }
+    },
+    "leads": {
+      "checked": 1590, "membership_checked": true,
+      "failures": [ { "record_id": "…", "email": "…", "code": "first_name",
+                      "reason": "first_name 'Mitch Walters' is not a single name" } ],
+      "flags":    [ { "record_id": "…", "email": "…", "code": "icp", "reason": "icp: size unknown" } ]
+    }
+  },
   "failures": []
 }
 ```
+
+When no campaign passes pre-flight the queue is not read at all; the report
+carries `"note": "no campaign passed pre-flight; queue not read"`.
 
 ## 3 · What the agent's prompt should say
 

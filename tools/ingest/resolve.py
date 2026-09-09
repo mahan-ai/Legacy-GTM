@@ -47,6 +47,16 @@ from .normalize import company_match_key, linkedin_variants
 PEOPLE = "people"
 COMPANIES = "companies"
 
+# Below this many rows, resolving row by row with live queries beats reading
+# the whole CRM up front (~21k companies + ~38k people, three to four minutes).
+# Above it, the index pays for itself. One constant, so the break-even can be
+# moved as the CRM grows or the measured latency changes.
+PRELOAD_THRESHOLD = 200
+
+
+def should_preload(n_rows: int) -> bool:
+    return n_rows >= PRELOAD_THRESHOLD
+
 
 @dataclass
 class Resolution:
@@ -74,6 +84,7 @@ class Resolver:
         self._by_email: dict[str, dict | None] = {}
         self._by_domain: dict[str, dict | None] = {}
         self._people_by_key: dict[str, list[dict]] | None = None
+        self._name_hits: dict[str, list[dict]] = {}     # live fuzzy tier, misses included
         self._variants_tried: set[str] = set()
         self.preloaded = False
         self._by_id: dict[str, dict] | None = None
@@ -100,7 +111,13 @@ class Resolver:
         """
         if progress:
             progress("indexing companies")
+        # Every company goes in the id index, not just the ones with a domain:
+        # `company_of` has to find a person's employer either way, and a
+        # domain-only index made the preloaded path miss what the live path
+        # fetches (same row, duplicate company at 200+ rows).
+        self._by_id = {}
         for record in self.attio.query(COMPANIES):
+            self._by_id[Attio.record_id(record)] = record
             for entry in (record.get("values") or {}).get("domains") or []:
                 domain = entry.get("domain")
                 if domain:
@@ -146,8 +163,9 @@ class Resolver:
     def company_of(self, person: dict | None) -> dict | None:
         """The company a person is already linked to, if any.
 
-        Needs the company index, so it only works after preload() — the event
-        path fetches the single record instead.
+        Preloaded, it is a hit on the full company index (every company, with
+        or without a domain); live, the single record is fetched. Same answer
+        either way, which `resolve_row`'s tier 2 depends on.
         """
         if not person:
             return None
@@ -164,10 +182,13 @@ class Resolver:
         if target in self._by_id:
             return self._by_id[target]
         if self.preloaded:
-            # Indexed by domain, so a company with no domain at all is absent.
+            # The index holds every company, so an absent id no longer exists.
             return None
         found = self.attio._request("GET", f"/objects/companies/records/{target}")
-        return found.get("data") if found else None
+        record = found.get("data") if found else None
+        if record:
+            self._by_id[target] = record
+        return record
 
     def remember_company(self, domain: str | None, record: dict | None) -> None:
         """Seed the cache after a create, so later rows in the same file reuse it
@@ -285,7 +306,10 @@ class Resolver:
         candidates = [url]
         if try_variants:
             self._variants_tried.add(url)
-            candidates = linkedin_variants(url)
+            # The canonical spelling was already asked for on the first pass
+            # (that miss is what brought us here), so don't ask it again.
+            candidates = [v for v in linkedin_variants(url)
+                          if not (v == url and url in self._by_linkedin)]
 
         found = None
         for variant in candidates:
@@ -305,17 +329,21 @@ class Resolver:
         return self._by_email[email]
 
     def _person_by_name_domain(self, name: str, domain: str) -> dict | None:
-        """Fuzzy tier, backed by one full read of people rather than a query per
-        row — Attio can't filter on 'name equals' cheaply, and a per-row search
-        on a 2,000-row file is thousands of calls for a handful of hits."""
-        if self._people_by_key is None:
-            self._people_by_key = {}
-            for record in ([] if self.preloaded else self.attio.query(PEOPLE)):
-                key = self._name_key(Attio.value(record, "name"))
-                if key:
-                    self._people_by_key.setdefault(key, []).append(record)
-
-        candidates = self._people_by_key.get(self._name_key(name) or "", [])
+        """Fuzzy tier. Preloaded, it is a dict hit on the name index. Live, it
+        is one `$contains` query per distinct name (misses cached too), then the
+        same exact-key filter in memory, so both paths see the same candidates.
+        A full read of people here would make a 10-row file pay for 38k."""
+        key = self._name_key(name) or ""
+        if self.preloaded:
+            candidates = (self._people_by_key or {}).get(key, [])
+        else:
+            if key not in self._name_hits:
+                found = (self.attio.query(PEOPLE, {"name": {"full_name": {"$contains": key}}},
+                                          limit=100)
+                         if key else [])
+                self._name_hits[key] = [r for r in found
+                                        if self._name_key(Attio.value(r, "name")) == key]
+            candidates = self._name_hits[key]
         for record in candidates:
             company = (record.get("values") or {}).get("company") or []
             for link in company:

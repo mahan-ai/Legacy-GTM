@@ -35,17 +35,26 @@ from __future__ import annotations
 import collections
 import json
 import os
+import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from dataclasses import dataclass, field
 from datetime import date
 
 from .attio import Attio
+from .qualify import load_icp
 from .queue import LIST_NAME, LIST_SLUG
 from .segment import flatten, key_and_facts
 
 PEOPLE = "people"
 ENROLLMENTS = "campaign_enrollments"
+
+# Every campaign must BCC the CRM funnel or its sends never reach Attio's
+# email sync (the counters still move via webhooks, so the gap is invisible).
+# Field is `bcc_list` — the legacy `bcc` key is always null. Dispatch refuses
+# to push into a campaign missing this; the segment stays queued instead.
+REQUIRED_BCC = "crm@naironai.com"
 
 
 # ─────────────────────────────────────────────────────────────────── instantly
@@ -80,15 +89,70 @@ class Instantly:
             ) from None
 
     def campaign(self, campaign_id: str) -> dict | None:
-        """Name and status, or None if the id doesn't exist. Existence is the
-        only validation dispatch does — which campaigns *should* receive is the
-        agent's call, made from Notion."""
+        """The full campaign object, or None if the id doesn't exist. This is
+        only the fetch: `preflight.judge_campaign` decides whether the campaign
+        is fit to receive (status, delays, BCC, senders, copy). Which campaigns
+        *should* receive is still the agent's call, made from Notion."""
         try:
             return self._request("GET", f"/campaigns/{campaign_id}")
         except RuntimeError as e:
             if "-> 404" in str(e):
                 return None
             raise
+
+    def accounts(self) -> dict[str, dict]:
+        """Every sender account, keyed by lowercased email. Pre-flight checks
+        that each sender has a first and last name set, because without them
+        the recipient sees the raw address. Reads run in dry run too."""
+        if not self.api_key:
+            return {}
+        out: dict[str, dict] = {}
+        cursor, seen = None, set()
+        while True:
+            path = "/accounts?limit=100"
+            if cursor:
+                # The cursor carries '&' and '@'; quote it or the query splits.
+                path += "&starting_after=" + urllib.parse.quote(cursor, safe="")
+            page = self._request("GET", path)
+            items = page.get("items") or []
+            for acct in items:
+                email = (acct.get("email") or "").strip().lower()
+                if email:
+                    out[email] = acct
+            cursor = page.get("next_starting_after")
+            if not cursor or not items or cursor in seen:
+                return out
+            seen.add(cursor)
+
+    def leads_by_email(self, emails: list[str]) -> dict[str, set[str]]:
+        """{email: {campaign ids}} for every given email Instantly already
+        holds in a campaign. This is the cross-lane exclusion: one question
+        to the system that actually sends, no date logic on our side."""
+        if not self.api_key:
+            return {}
+        out: dict[str, set[str]] = collections.defaultdict(set)
+        unique = list(dict.fromkeys(e.strip().lower() for e in emails if e and e.strip()))
+        for i in range(0, len(unique), 100):
+            body = {"contacts": unique[i:i + 100], "in_campaign": True, "limit": 100}
+            seen = set()
+            while True:
+                page = self._request("POST", "/leads/list", body)
+                items = page.get("items") or []
+                for row in items:
+                    # One row per membership; list-only rows have no campaign.
+                    if row.get("campaign") and row.get("email"):
+                        out[row["email"].strip().lower()].add(row["campaign"])
+                # Instantly returns `next_starting_after` on every non-empty
+                # page, full or not, so the cursor alone would cost a second,
+                # empty request per chunk. A short page is the last page.
+                if len(items) < body["limit"] or not page.get("next_starting_after"):
+                    break
+                cursor = items[-1].get("id")
+                if not cursor or cursor in seen:
+                    break
+                seen.add(cursor)
+                body = {**body, "starting_after": cursor}
+        return dict(out)
 
     def add_lead(self, campaign_id: str, lead: dict) -> bool:
         if self.dry_run or not self.api_key:
@@ -185,6 +249,22 @@ def use_case_token(campaign_name: str | None) -> str | None:
     return campaign_name.rstrip("/").rsplit("/", 1)[-1].strip().lower() or None
 
 
+def cannot_go(person: dict, company: dict | None, tried: set[str],
+              options: list[tuple[str, str]], required: list[str]) -> str | None:
+    """Why execute will drop this person before the push, known before the
+    lead gate runs: every option's use case already tried (`assign` would
+    return None), or a Required variable missing. Pre-flight's one-per-company
+    rule must not let such a person claim the company slot, or the colleague
+    behind them is held for someone who never goes, run after run.
+    """
+    if all(token and token in tried for _, token in options):
+        return "exhausted"
+    variables = flatten(person, company)
+    if any(not variables.get(v) for v in required):
+        return "missing_variables"
+    return None
+
+
 def assign(people_tried: list[set[str]], options: list[tuple[str, str]]) -> list[str | None]:
     """Even split with the re-touch rule, as a pure function so it's testable.
 
@@ -210,9 +290,13 @@ def assign(people_tried: list[set[str]], options: list[tuple[str, str]]) -> list
 # ──────────────────────────────────────────────────────────────────── the work
 
 class Dispatcher:
-    def __init__(self, attio: Attio, instantly: Instantly | None = None) -> None:
+    def __init__(self, attio: Attio, instantly: Instantly | None = None,
+                 icp: dict | None = None) -> None:
         self.attio = attio
         self.instantly = instantly or Instantly(dry_run=attio.dry_run)
+        # The ICP the lead gate judges against. None means `icp.json` is read
+        # at execute time (the "ICP changed" lever); tests inject their own.
+        self.icp = icp
         self._list_id: str | None = None
 
     # ---------------------------------------------------------------- reading
@@ -250,21 +334,20 @@ class Dispatcher:
             offset += len(page)
         say(f"queue has {len(entries)} entries")
 
-        # One pass over people and companies beats a lookup per entry — the
-        # queue is thousands of rows and Attio reads are rate limited.
+        # Read the queued people and their companies by id, in batches. The
+        # reads scale with the queue, never with the CRM (a full walk over
+        # 38k people to pick out 3k was ~10 minutes of rate-limited paging).
         entry_by_person = {e["parent_record_id"]: e["id"]["entry_id"]
                            for e in entries if e.get("parent_record_id")}
-        say("indexing people")
-        people = {Attio.record_id(p): p for p in self.attio.query(PEOPLE)
-                  if Attio.record_id(p) in entry_by_person}
+        say(f"loading {len(entry_by_person)} queued people")
+        people = self.attio.by_ids(PEOPLE, entry_by_person)
         company_ids = set()
         for p in people.values():
             ref = (p.get("values") or {}).get("company") or []
             if ref:
                 company_ids.add(ref[0].get("target_record_id"))
-        say("indexing companies")
-        companies = {Attio.record_id(c): c for c in self.attio.query("companies")
-                     if Attio.record_id(c) in company_ids}
+        say(f"loading {len(company_ids)} companies")
+        companies = self.attio.by_ids("companies", company_ids)
 
         out = []
         for pid, entry_id in entry_by_person.items():
@@ -284,11 +367,13 @@ class Dispatcher:
         out: dict[str, dict] = {pid: {"tokens": set(), "campaign_ids": set()}
                                 for pid in wanted}
         if not wanted:
-            # Paging 37k enrollment rows to annotate nobody is four minutes of
-            # nothing — the empty-queue case must return in seconds.
+            # Nobody to annotate, nothing to read: the empty case returns
+            # in milliseconds, not after a needless request.
             return out
-        say("indexing enrollment history")
-        for row in self.attio.query(ENROLLMENTS):
+        # Filtered server-side on the person reference, batched by id, so the
+        # read is sized by the routed people (not the 37k rows in the object).
+        say(f"reading enrollment history for {len(wanted)} people")
+        for row in self.attio.referencing(ENROLLMENTS, "person", wanted):
             ref = (row.get("values") or {}).get("person") or []
             pid = ref[0].get("target_record_id") if ref else None
             if pid not in out:
@@ -353,29 +438,53 @@ class Dispatcher:
         next batch. A row with no push errs the safe way and shows in the
         report. A surviving queue entry self-heals: tomorrow's execute sees the
         enrollment and just completes the removal.
+
+        Pre-flight runs first, dry run and apply alike (`preflight.py`): a
+        campaign that fails a check receives nobody, a lead that fails is held.
+        Dry run differs from apply only in the writes.
         """
+        from . import preflight          # preflight imports this module; no cycle at load
         say = progress or (lambda m: None)
         plan = normalize_routing(routing)
 
-        # Validate every campaign id against Instantly once, up front. The
-        # name also carries the use-case token the re-touch rule needs.
-        campaigns: dict[str, dict] = {}
-        for entry in plan.values():
-            for cid in entry["campaigns"]:
-                if cid in campaigns:
-                    continue
-                found = self.instantly.campaign(cid) if self.instantly.api_key else None
-                campaigns[cid] = {
-                    "name": (found or {}).get("name"),
-                    "exists": found is not None,
-                    "token": use_case_token((found or {}).get("name")),
-                }
+        # Campaign gate: every id judged against Instantly once, up front, and
+        # before any Attio read. The judge carries name/exists/token/has_bcc
+        # for the rest of execute; `ok` is the strict superset of the old
+        # exists-and-has-bcc test (status, delays, senders, copy on top).
+        cids_all = list(dict.fromkeys(c for e in plan.values() for c in e["campaigns"] if c))
+        campaigns = preflight.check_campaigns(self.instantly, cids_all,
+                                              strict=not self.attio.dry_run)
         unknown = sorted(cid for cid, c in campaigns.items() if not c["exists"])
         if unknown and self.instantly.api_key:
             say(f"{len(unknown)} campaign ids not found in Instantly — their segments stay queued")
+        missing_bcc = sorted(cid for cid, c in campaigns.items()
+                             if c["exists"] and not c["has_bcc"])
+        if missing_bcc and self.instantly.api_key:
+            say(f"{len(missing_bcc)} campaigns missing the {REQUIRED_BCC} BCC — refusing to push into them")
+        live_plan = {key: [c for c in e["campaigns"] if c in campaigns and campaigns[c]["ok"]]
+                     for key, e in plan.items()}
+        bad = [c for c in cids_all if not campaigns[c]["ok"]]
+        if bad and self.instantly.api_key:
+            say(f"{len(bad)} campaigns failed pre-flight: their segments stay queued")
+
+        report = {
+            "applied": not self.attio.dry_run,
+            "routed": 0, "pushed": 0, "exhausted_use_cases": 0,
+            "already_enrolled": 0, "unrouted_people": 0,
+            "by_campaign": {}, "unrouted_segments": [], "unknown_campaign_ids": unknown,
+            "campaigns_missing_bcc": missing_bcc,
+            "missing_variables": {}, "held_missing_variables": 0,
+            "held_preflight": 0, "already_in_instantly": 0,
+            "preflight": preflight.report(campaigns, None),
+            "failures": [],
+        }
+        if not any(live_plan.values()):
+            # Nothing can receive, so the queue is not worth reading.
+            report["note"] = "no campaign passed pre-flight; queue not read"
+            report["preflight"]["leads"]["skipped"] = report["note"]
+            return report
 
         queued = self.sweep(say)
-        history = self._history({q.record_id for q in queued}, say)
 
         segments: dict[str, Segment] = {}
         for q in queued:
@@ -384,30 +493,60 @@ class Dispatcher:
             key, facts = segment_key(q.person, q.company)
             segments.setdefault(key, Segment(key=key, facts=facts)).people.append(q)
 
-        report = {
-            "applied": not self.attio.dry_run,
-            "routed": 0, "pushed": 0, "exhausted_use_cases": 0,
-            "already_enrolled": 0, "unrouted_people": 0,
-            "by_campaign": {}, "unrouted_segments": [], "unknown_campaign_ids": unknown,
-            "missing_variables": {}, "held_missing_variables": 0,
-            "failures": [],
-        }
+        # Only the people a live campaign can actually receive are looked at
+        # from here on: history and pre-flight both scale with the routing,
+        # not with the queue.
+        batch = [(key, q) for key, seg in segments.items() if live_plan.get(key)
+                 for q in seg.people]
+        history = self._history({q.record_id for _, q in batch}, say)
+
+        # Lead gate: one batch, one membership question to Instantly. A lead
+        # that fails stays queued and is reported; a lead Instantly already
+        # holds in any campaign is dequeued, since nothing here could ever
+        # push it (the same self-heal the enrollment check below does).
+        # `blocked` tells the one-per-company rule which people the loop
+        # below will drop anyway, so they never claim a company slot.
+        leads = []
+        for key, q in batch:
+            cids = live_plan[key]
+            options = [(cid, campaigns[cid]["token"]) for cid in cids]
+            leads.append(preflight.Lead(
+                person=q.person, company=q.company,
+                needs_hook=any(campaigns[c]["uses_hook"] for c in cids),
+                blocked=cannot_go(q.person, q.company, history[q.record_id]["tokens"],
+                                  options, plan[key]["require"])))
+        icp = self.icp if self.icp is not None else load_icp()
+        verdict = preflight.check_leads(self.instantly, leads, icp=icp)
+        report["preflight"] = preflight.report(campaigns, verdict)
+        dequeue = {f["record_id"] for f in verdict["failures"] if f["code"] == "in_instantly"}
+        held = {f["record_id"] for f in verdict["failures"]} - dequeue
+        say(f"pre-flight: {verdict['checked']} leads checked, {len(held)} held, "
+            f"{len(dequeue)} already in Instantly")
 
         for key, seg in sorted(segments.items(), key=lambda kv: -kv[1].size):
             entry = plan.get(key) or {"campaigns": [], "require": []}
             required = entry["require"]
-            cids = [c for c in entry["campaigns"]
-                    if campaigns[c]["exists"] or not self.instantly.api_key]
+            cids = live_plan.get(key) or []
             if not cids:
                 report["unrouted_people"] += seg.size
                 report["unrouted_segments"].append({"key": key, "count": seg.size})
                 continue
 
+            people = []
+            for q in seg.people:
+                if q.record_id in dequeue:
+                    report["already_in_instantly"] += 1
+                    self._remove_entry(q)
+                    continue
+                if q.record_id in held:
+                    report["held_preflight"] += 1
+                    continue
+                people.append(q)
             options = [(cid, campaigns[cid]["token"]) for cid in cids]
-            tried = [history[q.record_id]["tokens"] for q in seg.people]
-            picks = assign(tried, options)
+            tried = [history[q.record_id]["tokens"] for q in people]
+            picks = assign(tried, options)     # even split over who actually goes
 
-            for q, pick in zip(seg.people, picks):
+            for q, pick in zip(people, picks):
                 if pick is None:
                     report["exhausted_use_cases"] += 1
                     continue
@@ -545,6 +684,13 @@ def main(argv: list[str] | None = None) -> int:
             print(f"\nDRY RUN — {d.attio.writes_skipped} Attio writes and "
                   f"{d.instantly.pushes_skipped} Instantly pushes suppressed. "
                   f"Re-run with --apply to commit.")
+        pf = report["preflight"]
+        if not pf["ok"]:
+            n_campaign = sum(len(c["failures"]) for c in pf["campaigns"].values())
+            print(f"PRE-FLIGHT FAILED: {n_campaign} campaign problem(s), "
+                  f"{len(pf['leads']['failures'])} lead failure(s); see report.preflight",
+                  file=sys.stderr)
+            return 1
     return 0
 
 

@@ -22,7 +22,7 @@ from .enrich import enrich_row
 from . import llm
 from .normalize import normalize
 from .queue import LIST_NAME, Queue
-from .resolve import Resolver, resolve_row
+from .resolve import PRELOAD_THRESHOLD, Resolver, resolve_row, should_preload
 from .screen import DEFAULT_STALE_DAYS, Screener
 from .sources import SOURCES, choose, read_csv
 from .write import Writer
@@ -206,9 +206,13 @@ def cmd_run(args) -> int:
     batch = kept[: args.limit] if args.limit else kept
     resolver = Resolver(attio)
     # Bulk runs index the whole CRM once instead of paying three round trips per
-    # row (3.2s/row = ~106min on this file). The event path never does this.
-    if not args.no_preload:
+    # row (3.2s/row = ~106min on this file). Small files skip the index and
+    # resolve row by row on the live paths. The event path never preloads.
+    if not args.no_preload and should_preload(len(batch)):
         resolver.preload(progress=lambda m: print(f"  [preload] {m}"))
+    else:
+        print(f"  {len(batch)} rows: resolving row by row "
+              f"(CRM index starts at {PRELOAD_THRESHOLD} rows)")
     screener = Screener(attio, stale_days=args.stale_days)
     writer = Writer(attio, resolver, source_batch=args.batch or os.path.basename(args.csv),
                     overwrite=args.overwrite)

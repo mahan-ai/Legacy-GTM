@@ -10,6 +10,7 @@ records in the CRM.
 """
 from __future__ import annotations
 
+import contextlib
 import sys
 from dataclasses import dataclass
 
@@ -419,10 +420,1008 @@ def test_icp_gate():
           ([], ["icp: target level unknown"]))
 
 
+# --------------------------------------------------------------- preflight
+
+_EM = "\u2014"
+_ACCOUNTS = {"a@send.com": {"email": "a@send.com", "first_name": "Luka", "last_name": "Eric"},
+             "b@send.com": {"email": "b@send.com", "first_name": "Filip", "last_name": "Kovac"}}
+_ICP = {"niche": "Property Management", "size_bands": ["11-50", "51-250"],
+        "size_blank": "pass_flagged", "require_target_level": True}
+
+
+def _campaign(**overrides) -> dict:
+    """A clean Instantly campaign object, fresh each call so a case can mutate it."""
+    c = {"id": "cid-a", "name": "Podcast/l4/owner/11-250/podcast-invite", "status": 1,
+         "bcc_list": ["crm@naironai.com"], "email_list": ["a@send.com", "b@send.com"],
+         "sequences": [{"steps": [
+             {"type": "email", "delay": 3, "delay_unit": "days",
+              "variants": [{"subject": "hi {{firstName}}", "body": "{{outreach_hook}} ..."}]},
+             {"delay": 5, "delay_unit": "days", "variants": [{"subject": "re", "body": "..."}]},
+             {"delay": 0, "delay_unit": "days", "variants": [{"subject": "re", "body": "..."}]},
+         ]}]}
+    c.update(overrides)
+    return c
+
+
+def _person(rid, first, last, email, *, verified="Verified", company=None,
+            hook="saw your talk", level="L4", seniority="Owner/Founder") -> dict:
+    values = {
+        "name": [{"first_name": first, "last_name": last,
+                  "full_name": f"{first} {last}".strip()}],
+        "seniority": [{"option": {"title": seniority}}],
+        "role_type": [{"option": {"title": "Property Management"}}],
+    }
+    if email:
+        values["email_addresses"] = [{"email_address": email}]
+    if verified:
+        values["email_verification"] = [{"option": {"title": verified}}]
+    if company:
+        values["company"] = [{"target_object": "companies", "target_record_id": company}]
+    if hook:
+        values["outreach_hook"] = [{"value": hook}]
+    if level:
+        values["target_level"] = [{"option": {"title": level}}]
+    return {"id": {"record_id": rid}, "values": values}
+
+
+def _company(rid, name="Radius Properties", *, size="11-50", niche="Property Management") -> dict:
+    values = {"name": [{"value": name}]}
+    if niche:
+        values["niche"] = [{"option": {"title": niche}}]
+    if size:
+        values["employee_range"] = [{"option": {"title": size}}]
+    return {"id": {"record_id": rid}, "values": values}
+
+
+def test_preflight_campaign() -> None:
+    from .preflight import (copy_texts, copy_variables, delays_ok, judge_campaign,
+                            real_first_name, report)
+    reasons: list[str] = []      # every string emitted, checked for em dashes at the end
+
+    # THE BUG: [0, 3, 5] read as "wait before" sent steps 1 and 2 twenty
+    # minutes apart on 2026-09-07. Delay is the wait AFTER the step.
+    for delays, want in (([3, 5, 0], True), ([0, 3, 5], False), ([3, 5, 5], False),
+                         ([0], True), ([3], False), ([], False), ([3, 0, 0], False),
+                         ([1, 1, 0], True)):
+        check(f"delays_ok {delays}", delays_ok(delays), want)
+
+    # "Mitch Walters," opened a real email because the full name sat in first_name.
+    for first, want in (("Mitch", True), ("Mitch Walters", False), ("Mitch Walters,", False),
+                        ("Mitch,", False), ("", False), (None, False), ("  Mitch ", True),
+                        ("Mary-Jane", True), ("O'Neil", True), ("J.R.", True)):
+        check(f"real_first_name {first!r}", real_first_name(first), want)
+
+    c = _campaign()
+    c["sequences"][0]["steps"][0]["variants"] = [
+        {"subject": "{{ firstName }}", "body": "{{outreach_hook}} and {{company_name|there}}"},
+        {"subject": "{{secret}}", "body": "", "v_disabled": True}]
+    check("copy_variables", copy_variables(c), {"firstName", "outreach_hook", "company_name"})
+    numbered = [(s, v, k) for s, v, k, _ in copy_texts(c)]
+    check("copy_texts numbers from 1", numbered[:2], [(1, 1, "subject"), (1, 1, "body")])
+    check("copy_texts skips disabled", (1, 2, "subject") in numbered, False)
+    check("copy_texts step 2", (2, 1, "subject") in numbered, True)
+
+    def judge(campaign, accounts=_ACCOUNTS):
+        j = judge_campaign("cid-a", campaign, accounts)
+        reasons.extend(j["failures"] + j["flags"])
+        return j
+
+    j = judge(_campaign())
+    check("clean ok", (j["ok"], j["failures"]), (True, []))
+    check("clean checks", all(j["checks"].values()), True)
+    check("clean facts", (j["token"], j["uses_hook"], j["delays"], j["senders"]),
+          ("podcast-invite", True, [3, 5, 0], 2))
+
+    j = judge(_campaign(status=0))
+    check("draft fails", (any("Draft" in f for f in j["failures"]), j["checks"]["status"]),
+          (True, False))
+    check("completed fails", judge(_campaign(status=3))["ok"], False)
+    check("no status fails", judge(_campaign(status=None))["ok"], False)
+
+    c = _campaign()
+    for step, d in zip(c["sequences"][0]["steps"], [0, 3, 5]):
+        step["delay"] = d
+    j = judge(c)
+    check("[0,3,5] fails", (any("[0, 3, 5]" in f for f in j["failures"]), j["checks"]["delays"]),
+          (True, False))
+    c = _campaign()
+    c["sequences"][0]["steps"][0]["delay_unit"] = "hours"
+    j = judge(c)
+    check("hours flags only", (j["ok"], any("hours" in f for f in j["flags"])), (True, True))
+
+    j = judge(_campaign(bcc_list=[]))
+    check("no bcc fails", (j["ok"], j["has_bcc"], j["checks"]["bcc"]), (False, False, False))
+    check("legacy bcc key ignored", judge(_campaign(bcc=None))["ok"], True)
+
+    check("no senders fails", judge(_campaign(email_list=[]))["ok"], False)
+    j = judge(_campaign(email_list=["a@send.com", "ghost@send.com"]))
+    check("unknown sender named", any("ghost@send.com" in f for f in j["failures"]), True)
+    nameless = {**_ACCOUNTS, "b@send.com": {"email": "b@send.com", "first_name": "", "last_name": "K"}}
+    check("nameless sender fails", judge(_campaign(), nameless)["ok"], False)
+    j = judge(_campaign(), None)
+    check("accounts unavailable flags only", (j["ok"], len(j["flags"])), (True, 1))
+
+    c = _campaign()
+    c["sequences"][0]["steps"][0]["variants"][0]["subject"] = ""
+    check("empty step-1 subject", judge(c)["failures"], ["step 1 variant 1 has an empty subject"])
+    c = _campaign()
+    c["sequences"][0]["steps"][1]["variants"][0]["subject"] = ""
+    check("empty step-2 subject allowed", judge(c)["ok"], True)
+    c = _campaign()
+    c["sequences"][0]["steps"][1]["variants"][0]["body"] = "hi " + _EM + " there"
+    check("em dash in step 2 body", any("step 2" in f for f in judge(c)["failures"]), True)
+    c = _campaign()
+    c["sequences"][0]["steps"][1]["variants"].append({"subject": "x", "body": _EM, "v_disabled": True})
+    check("em dash in disabled variant ignored", judge(c)["ok"], True)
+
+    j = judge(None)
+    check("missing campaign", (j["exists"], j["failures"]),
+          (False, ["campaign not found in Instantly"]))
+
+    check("reasons collected", len(reasons) > 10, True)
+    check("no em dash in campaign reasons", [r for r in reasons if _EM in r], [])
+
+    clean = judge_campaign("cid-a", _campaign(), _ACCOUNTS)
+    broken = judge_campaign("cid-b", _campaign(status=0), _ACCOUNTS)
+    no_leads = {"checked": 1, "failures": [], "flags": [], "membership_checked": True}
+    bad_leads = {**no_leads, "failures": [{"code": "x"}]}
+    check("report ok", report({"cid-a": clean}, no_leads)["ok"], True)
+    check("report campaign failure", report({"cid-a": clean, "cid-b": broken}, no_leads)["ok"], False)
+    check("report lead failure", report({"cid-a": clean}, bad_leads)["ok"], False)
+    r = report({"cid-a": clean}, None)
+    check("report without leads", ("skipped" in r["leads"], r["leads"]["failures"], r["ok"]),
+          (True, [], True))
+    check("report without leads still fails on campaign",
+          report({"cid-b": broken}, None)["ok"], False)
+
+
+def test_preflight_leads() -> None:
+    from .preflight import Lead, judge_batch, judge_lead
+    reasons: list[str] = []
+    radius = _company("c-1")
+
+    def lead(rid="p-1", first="Dana", last="Whitfield", email="dana@radius.com",
+             company=radius, needs_hook=False, **kw):
+        cid = company["id"]["record_id"] if company else None
+        return Lead(person=_person(rid, first, last, email, company=cid, **kw),
+                    company=company, needs_hook=needs_hook)
+
+    def judge(l, in_campaigns=()):
+        f, fl = judge_lead(l, icp=_ICP, in_campaigns=set(in_campaigns))
+        reasons.extend(r for _, r in f + fl)
+        return f, fl
+
+    check("clean lead", judge(lead()), ([], []))
+    f, _ = judge(lead(verified="Risky"))
+    check("risky email", [(c, "Risky" in r) for c, r in f], [("email", True)])
+    f, _ = judge(lead(email=None))
+    check("no email", f, [("email", "no email address")])
+    f, _ = judge(lead(first="Mitch Walters"))
+    check("full name in first_name", [c for c, _ in f], ["first_name"])
+    f, _ = judge(lead(), {"cid-x"})
+    check("in instantly", [(c, "cid-x" in r) for c, r in f], [("in_instantly", True)])
+    # The ICP rule is qualify's, reused: its strings arrive verbatim.
+    f, _ = judge(lead(company=_company("c-2", size="1-10")))
+    check("icp size", f, [("icp", "icp: size 1-10 out of band")])
+    f, fl = judge(lead(company=_company("c-2", size=None)))
+    check("icp blank size flags", (f, fl), ([], [("icp", "icp: size unknown")]))
+    f, _ = judge(lead(company=_company("c-2", niche="Solar")))
+    check("icp niche", [c for c, _ in f], ["icp"])
+    f, fl = judge(lead(company=None))
+    check("no company flags only", (f, [c for c, _ in fl]), ([], ["icp"]))
+    f, _ = judge(lead(hook=None, needs_hook=True))
+    check("hook needed and missing", [c for c, _ in f], ["hook"])
+    check("hook needed and present", judge(lead(needs_hook=True)), ([], []))
+    check("hook not needed", judge(lead(hook=None)), ([], []))
+
+    # One person per company in the batch.
+    a = lead("p-a", email="a@radius.com")
+    b = lead("p-b", first="Eli", email="b@radius.com")
+    v = judge_batch([a, b], icp=_ICP, membership={})
+    check("second at company fails",
+          [(f["record_id"], f["code"]) for f in v["failures"]], [("p-b", "one_per_company")])
+    reason = v["failures"][0]["reason"]
+    check("reason names company and kept",
+          ("Radius Properties" in reason, "a@radius.com" in reason), (True, True))
+    three = [lead(f"p-{i}", email=f"{i}@x.com", company=_company(f"c-{i}")) for i in range(3)]
+    check("three companies pass", judge_batch(three, icp=_ICP, membership={})["failures"], [])
+    loose = [lead("p-1", email="1@x.com", company=None), lead("p-2", email="2@x.com", company=None)]
+    check("no company never grouped",
+          [f for f in judge_batch(loose, icp=_ICP, membership={})["failures"]], [])
+    # A held first person must not block the second: the kept one is the
+    # first who actually goes.
+    v = judge_batch([lead("p-h", first="Mitch Walters", email="h@radius.com"), a],
+                    icp=_ICP, membership={})
+    check("held first does not block second",
+          [(f["record_id"], f["code"]) for f in v["failures"]], [("p-h", "first_name")])
+    # Same for a lead the caller already knows will not go (`blocked`): it
+    # passes every check here, but never claims the company slot.
+    blocked = lead("p-x", first="Xena", email="x@radius.com")
+    blocked.blocked = "missing_variables"
+    v = judge_batch([blocked, a, b], icp=_ICP, membership={})
+    check("blocked first does not claim the slot",
+          [(f["record_id"], f["code"]) for f in v["failures"]], [("p-b", "one_per_company")])
+    check("blocked: the kept one is the colleague", "a@radius.com" in v["failures"][0]["reason"], True)
+
+    # One rule for "verified email": dispatch._email_ok decides who is
+    # routable at all, and the judge must never disagree with it.
+    from .attio import Attio
+    from .dispatch import _email_ok
+    for l in (lead(), lead(verified="Risky"), lead(verified=None), lead(email=None)):
+        f, _ = judge_lead(l, icp=_ICP, in_campaigns=set())
+        check(f"email rule agrees with _email_ok "
+              f"({l.email}, {Attio.value(l.person, 'email_verification')})",
+              "email" in [c for c, _ in f], not _email_ok(l.person))
+
+    v = judge_batch([lead()], icp=_ICP, membership=None)
+    check("membership not fetched",
+          (v["membership_checked"], [f for f in v["failures"] if f["code"] == "in_instantly"]),
+          (False, []))
+    v = judge_batch([lead()], icp=_ICP, membership={"dana@radius.com": {"cid-1"}})
+    check("membership hit", (v["membership_checked"], [f["code"] for f in v["failures"]]),
+          (True, ["in_instantly"]))
+    v = judge_batch([lead(first="Mitch Walters", company=_company("c-9", size=None))],
+                    icp=_ICP, membership={})
+    for entry in v["failures"] + v["flags"]:
+        check("entry keys", sorted(entry), ["code", "email", "reason", "record_id"])
+    check("checked counts leads", v["checked"], 1)
+    reasons.extend(e["reason"] for e in v["failures"] + v["flags"])
+    check("no em dash in lead reasons", [r for r in reasons if _EM in r], [])
+
+
+def test_instantly_client() -> None:
+    from .dispatch import Instantly
+
+    inst = Instantly(api_key="k", dry_run=True)
+    calls: list = []
+    cursor = "2026-07-22T13:25:51.309Z&x@y.com"
+    pages = [{"items": [{"email": "A@Send.com"}], "next_starting_after": cursor},
+             {"items": [{"email": "b@send.com"}], "next_starting_after": cursor}]
+
+    def fake(method, path, body=None):
+        calls.append((method, path, body))
+        return pages[min(len(calls) - 1, len(pages) - 1)]
+    inst._request = fake
+    out = inst.accounts()
+    # The cursor carries '&' and '@': unquoted, the query string splits on it.
+    check("accounts quotes the cursor",
+          "starting_after=2026-07-22T13%3A25%3A51.309Z%26x%40y.com" in calls[1][1], True)
+    check("accounts stops on a repeated cursor", len(calls), 2)
+    check("accounts keys lowercased", sorted(out), ["a@send.com", "b@send.com"])
+    calls.clear()
+    pages[:] = [{"items": [{"email": "a@send.com"}]}]
+    inst.accounts()
+    check("accounts stops without a cursor", len(calls), 1)
+    inst.api_key = None
+    calls.clear()
+    check("accounts without a key", (inst.accounts(), calls), ({}, []))
+
+    inst = Instantly(api_key="k", dry_run=True)
+    calls = []
+
+    def empty(method, path, body=None):
+        calls.append((method, path, body))
+        return {"items": []}
+    inst._request = empty
+    inst.leads_by_email([f"User{i}@X.com" for i in range(250)])
+    check("leads_by_email chunks of 100", [len(b["contacts"]) for _, _, b in calls], [100, 100, 50])
+    check("leads_by_email path", {(m, p) for m, p, _ in calls}, {("POST", "/leads/list")})
+    check("leads_by_email lowercases",
+          all(c == c.lower() for _, _, b in calls for c in b["contacts"]), True)
+    check("leads_by_email body",
+          all(b["in_campaign"] is True and b["limit"] == 100 for _, _, b in calls), True)
+
+    calls = []
+
+    def one_page(method, path, body=None):
+        calls.append(body)
+        return {"items": [{"id": "l-1", "email": "X@y.com", "campaign": "c-1"},
+                          {"id": "l-2", "email": "x@y.com"}]}       # list-only row
+    inst._request = one_page
+    check("list-only row adds no campaign", inst.leads_by_email(["x@y.com"]), {"x@y.com": {"c-1"}})
+    check("no cursor, one call", len(calls), 1)
+
+    calls = []
+
+    def paged(method, path, body=None):
+        calls.append(body)
+        if "starting_after" in body:
+            return {"items": [{"id": "l-101", "email": "x@y.com", "campaign": "c-2"}],
+                    "next_starting_after": "l-101"}
+        full = [{"id": f"l-{i}", "email": "x@y.com", "campaign": "c-1"} for i in range(1, 100)]
+        return {"items": full + [{"id": "l-100", "email": "x@y.com"}],
+                "next_starting_after": "l-100"}
+    inst._request = paged
+    check("two campaign rows, two ids", inst.leads_by_email(["x@y.com"]), {"x@y.com": {"c-1", "c-2"}})
+    check("full page is followed from the last item id",
+          (len(calls), calls[1]["starting_after"]), (2, "l-100"))
+
+    # THE 2x BUG: Instantly sets next_starting_after on every non-empty page,
+    # so following the cursor alone issued an empty second POST per chunk
+    # (56 requests on a 2,800-person batch). A short page is the last page.
+    calls = []
+
+    def short(method, path, body=None):
+        calls.append(body)
+        return {"items": [{"id": "l-1", "email": "x@y.com", "campaign": "c-1"}],
+                "next_starting_after": "l-1"}
+    inst._request = short
+    check("short page with a cursor is one call",
+          (inst.leads_by_email(["x@y.com"]), len(calls)), ({"x@y.com": {"c-1"}}, 1))
+    inst.api_key = None
+    calls = []
+    check("leads_by_email without a key", (inst.leads_by_email(["a@b.c"]), calls), ({}, []))
+
+
+class _FakeAttio:
+    """Duck-typed Attio for dispatch: serves the queue list and the three
+    objects dispatch reads BY ID, records every write. No ATTIO_API_KEY
+    needed. `query()` raises: a whole-object read is the slow path this
+    locks out. `ghost_entries` are queue entries whose person was deleted."""
+
+    def __init__(self, people, companies, enrollments=(), *, dry_run=True, log=None,
+                 ghost_entries=()):
+        self.dry_run, self.writes_skipped = dry_run, 0
+        self.log = log if log is not None else []
+        self.requests: list = []
+        self.batches: list = []          # ("by_ids" | "referencing", obj, [ids])
+        self._records = {"people": list(people), "companies": list(companies),
+                         "campaign_enrollments": list(enrollments)}
+        self.entries = [{"parent_record_id": rid, "id": {"entry_id": "e-" + rid}}
+                        for rid in [p["id"]["record_id"] for p in people] + list(ghost_entries)]
+
+    def _request(self, method, path, body=None):
+        self.requests.append((method, path))
+        if method == "GET" and path == "/lists":
+            return {"data": [{"api_slug": "campaign_queue", "id": {"list_id": "L"}}]}
+        if method == "POST" and path == "/lists/L/entries/query":
+            return {"data": self.entries}
+        if method == "DELETE" and path.startswith("/lists/L/entries/"):
+            self.log.append(("delete", path.rsplit("/", 1)[-1]))
+            return {}
+        raise AssertionError(f"unexpected {method} {path}")
+
+    def query(self, obj, filter=None, limit=500):
+        raise AssertionError(f"whole-object read of {obj}: dispatch must read by id")
+
+    def by_ids(self, obj, ids):
+        ids = list(dict.fromkeys(i for i in ids if i))
+        self.batches.append(("by_ids", obj, ids))
+        have = {r["id"]["record_id"]: r for r in self._records[obj]}
+        return {i: have[i] for i in ids if i in have}
+
+    def referencing(self, obj, attribute, ids, target_object="people"):
+        ids = list(dict.fromkeys(i for i in ids if i))
+        self.batches.append(("referencing", obj, ids))
+        out = []
+        for r in self._records[obj]:
+            ref = (r.get("values") or {}).get(attribute) or []
+            if ref and ref[0].get("target_record_id") in ids:
+                out.append(r)
+        return out
+
+    def create(self, obj, values):
+        if self.dry_run:
+            self.writes_skipped += 1
+            return None
+        self.log.append(("create", values["person"][0]["target_record_id"]))
+        return {"data": {"id": {"record_id": "enr-new"}}}
+
+
+class _FakeInstantly:
+    def __init__(self, campaigns, *, membership=None, api_key="k", dry_run=True, log=None):
+        self.api_key, self.dry_run, self.pushes_skipped = api_key, dry_run, 0
+        self.log = log if log is not None else []
+        self._campaigns, self._membership = campaigns, membership or {}
+        self.asked: list[int] = []
+
+    def campaign(self, cid):
+        return self._campaigns.get(cid)
+
+    def accounts(self):
+        return dict(_ACCOUNTS)
+
+    def leads_by_email(self, emails):
+        self.asked.append(len(emails))
+        wanted = {e.lower() for e in emails}
+        return {e: set(v) for e, v in self._membership.items() if e in wanted}
+
+    def add_lead(self, cid, lead):
+        if self.dry_run or not self.api_key:
+            self.pushes_skipped += 1
+            return True
+        self.log.append(("add_lead", lead["email"]))
+        return True
+
+
+@contextlib.contextmanager
+def _swap(module, **attrs):
+    """Temporarily replace module attributes (the clients, the ICP loader)."""
+    saved = {k: getattr(module, k) for k in attrs}
+    for k, v in attrs.items():
+        setattr(module, k, v)
+    try:
+        yield
+    finally:
+        for k, v in saved.items():
+            setattr(module, k, v)
+
+
+def _attio_class(attio):
+    """A stand-in for the Attio class whose constructor returns `attio`, with
+    the static helpers the modules call on the class itself."""
+    from .attio import Attio
+
+    class PatchedAttio:
+        record_id = staticmethod(Attio.record_id)
+        value = staticmethod(Attio.value)
+        options = staticmethod(Attio.options)
+
+        def __new__(cls, *a, **k):
+            return attio
+    return PatchedAttio
+
+
+@contextlib.contextmanager
+def _json_file(payload):
+    import json
+    import os
+    import tempfile
+    fd, path = tempfile.mkstemp(suffix=".json")
+    os.close(fd)
+    try:
+        with open(path, "w") as f:
+            json.dump(payload, f)
+        yield path
+    finally:
+        os.unlink(path)
+
+
+def _run_main(routing, attio, instantly, apply=False) -> int:
+    """dispatch.main() with the two clients swapped for fakes and the ICP
+    pinned to the test fixture, output captured."""
+    import io
+    from . import dispatch
+    with _json_file(routing) as path, \
+            _swap(dispatch, Attio=_attio_class(attio), Instantly=lambda *a, **k: instantly,
+                  load_icp=lambda: _ICP), \
+            contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+        return dispatch.main(["execute", path] + (["--apply"] if apply else []))
+
+
+def test_dispatch_gate() -> None:
+    from .dispatch import Dispatcher, segment_key
+
+    def dispatcher(attio, inst):
+        # The ICP is injected so these fixtures never depend on icp.json:
+        # editing the file (the documented "ICP changed" lever) must not
+        # turn clean test leads into held ones.
+        return Dispatcher(attio, inst, icp=_ICP)
+
+    def campaign(cid, token):
+        return _campaign(id=cid, name=f"Podcast/l4/owner/11-250/{token}")
+
+    cos = {f"c-{i}": _company(f"c-{i}", name=f"Company {i}") for i in range(1, 7)}
+
+    def batch5():
+        return [_person("p-a", "Dana", "Whitfield", "dana@a.com", company="c-1"),
+                _person("p-b", "Eli", "Stone", "eli@b.com", company="c-2"),
+                _person("p-c", "Mitch Walters", "", "mitch@c.com", company="c-3"),
+                _person("p-d", "Rae", "Kim", "rae@d.com", company="c-4"),
+                _person("p-e", "Sam", "Park", "sam@a.com", company="c-1")]
+    key = segment_key(batch5()[0], cos["c-1"])[0]
+
+    def fakes(*, dry_run=True, api_key="k", campaigns=None, membership=None,
+              people=None, enrollments=(), ghost=()):
+        log: list = []
+        attio = _FakeAttio(batch5() if people is None else people, cos.values(),
+                           enrollments, dry_run=dry_run, log=log, ghost_entries=ghost)
+        inst = _FakeInstantly(
+            {"cid-a": campaign("cid-a", "podcast-invite")} if campaigns is None else campaigns,
+            membership={"rae@d.com": {"cid-1"}} if membership is None else membership,
+            api_key=api_key, dry_run=dry_run, log=log)
+        return attio, inst, log
+
+    # THE SLOW PATH: sweep used to walk all 38k people and 21k companies to
+    # pick out the queue. Now it reads the entry people by id, then their
+    # companies by id; a whole-object query() raises in the fake.
+    attio, inst, log = fakes(people=batch5()[:2], ghost=["p-gone"])
+    queued = dispatcher(attio, inst).sweep()
+    check("sweep: deleted entry dropped", [q.record_id for q in queued], ["p-a", "p-b"])
+    check("sweep: companies attached", [q.company["id"]["record_id"] for q in queued], ["c-1", "c-2"])
+    check("sweep: entry ids kept", [q.entry_id for q in queued], ["e-p-a", "e-p-b"])
+    check("sweep: reads by id only", [(k, o, sorted(i)) for k, o, i in attio.batches],
+          [("by_ids", "people", ["p-a", "p-b", "p-gone"]), ("by_ids", "companies", ["c-1", "c-2"])])
+
+    # History is read for the wanted people only, filtered on the reference.
+    history_row = {"id": {"record_id": "enr-0"}, "values": {
+        "person": [{"target_record_id": "p-a"}],
+        "campaign_name": [{"value": "Podcast/l4/owner/11-250/podcast-invite"}],
+        "instantly_campaign_id": [{"value": "cid-old"}]}}
+    attio, inst, log = fakes(enrollments=[history_row])
+    h = dispatcher(attio, inst)._history({"p-a", "p-b"})
+    check("history: referencing the wanted ids", [(k, o, sorted(i)) for k, o, i in attio.batches],
+          [("referencing", "campaign_enrollments", ["p-a", "p-b"])])
+    check("history: tokens and ids parse",
+          (h["p-a"]["tokens"], h["p-a"]["campaign_ids"], h["p-b"]["tokens"]),
+          ({"podcast-invite"}, {"cid-old"}, set()))
+    attio, inst, log = fakes()
+    check("history: nobody wanted, no read", (dispatcher(attio, inst)._history(set()), attio.batches),
+          ({}, []))
+
+    # Short-circuit: nothing can receive, so the queue is never read.
+    broken = campaign("cid-a", "podcast-invite")
+    for step, d in zip(broken["sequences"][0]["steps"], [0, 3, 5]):
+        step["delay"] = d
+    attio, inst, log = fakes(campaigns={"cid-a": broken})
+    r = dispatcher(attio, inst).execute({key: ["cid-a"]})
+    check("short-circuit note", r.get("note"), "no campaign passed pre-flight; queue not read")
+    check("short-circuit reads nothing", attio.requests, [])
+    check("short-circuit report", (r["preflight"]["ok"], r["unrouted_segments"]), (False, []))
+    attio, inst, log = fakes(campaigns={"cid-a": broken})
+    check("short-circuit exit 1", _run_main({key: ["cid-a"]}, attio, inst), 1)
+
+    # The BCC guard survives inside the gate: that campaign receives nobody.
+    nobcc = campaign("cid-nobcc", "advisor-invite")
+    nobcc["bcc_list"] = []
+    ava = _person("p-f", "Ava", "Long", "ava@f.com", company="c-5", seniority="C-suite")
+    key2 = segment_key(ava, cos["c-5"])[0]
+    attio, inst, log = fakes(dry_run=False,
+                             campaigns={"cid-a": campaign("cid-a", "podcast-invite"), "cid-nobcc": nobcc},
+                             people=batch5() + [ava])
+    r = dispatcher(attio, inst).execute({key: ["cid-a"], key2: ["cid-nobcc"]})
+    pc = r["preflight"]["campaigns"]["cid-nobcc"]
+    check("bcc: still listed", r["campaigns_missing_bcc"], ["cid-nobcc"])
+    check("bcc: judged", (pc["has_bcc"], pc["checks"]["bcc"], pc["ok"]), (False, False, False))
+    check("bcc: segment stays queued", r["unrouted_segments"], [{"key": key2, "count": 1}])
+    check("bcc: nobody pushed into it",
+          [e for e in log if e in (("create", "p-f"), ("add_lead", "ava@f.com"))], [])
+    # Ava's segment has no live campaign, so her history is never read.
+    check("history: routed people only",
+          [sorted(i) for k, _, i in attio.batches if k == "referencing"],
+          [["p-a", "p-b", "p-c", "p-d", "p-e"]])
+
+    # Dry run, mixed batch: A and B clean, C has a full name in first_name,
+    # D is already in an Instantly campaign, E is a second person at A's company.
+    attio, inst, log = fakes()
+    r = dispatcher(attio, inst).execute({key: ["cid-a"]})
+    check("dry: counts", (r["routed"], r["held_preflight"], r["already_in_instantly"]),
+          (2, 2, 1))
+    check("dry: preflight not ok", r["preflight"]["ok"], False)
+    check("dry: verdicts",
+          sorted((f["record_id"], f["code"]) for f in r["preflight"]["leads"]["failures"]),
+          [("p-c", "first_name"), ("p-d", "in_instantly"), ("p-e", "one_per_company")])
+    check("dry: one membership question", inst.asked, [5])
+    check("dry: nothing written", log, [])
+    check("dry: writes suppressed", (attio.writes_skipped, inst.pushes_skipped), (5, 2))
+    attio, inst, log = fakes()
+    check("dry: exit 1", _run_main({key: ["cid-a"]}, attio, inst), 1)
+
+    # Apply, same batch: enrollment row, then push, then dequeue, per person.
+    attio, inst, log = fakes(dry_run=False)
+    r = dispatcher(attio, inst).execute({key: ["cid-a"]})
+
+    def in_order(rid, email, entry):
+        steps = [("create", rid), ("add_lead", email), ("delete", entry)]
+        return all(s in log for s in steps) and [log.index(s) for s in steps] == sorted(
+            log.index(s) for s in steps)
+    check("apply: A enroll, push, dequeue", in_order("p-a", "dana@a.com", "e-p-a"), True)
+    check("apply: B enroll, push, dequeue", in_order("p-b", "eli@b.com", "e-p-b"), True)
+    check("apply: D dequeued only",
+          [e for e in log if e[1] in ("p-d", "rae@d.com", "e-p-d")], [("delete", "e-p-d")])
+    check("apply: C and E untouched",
+          [e for e in log if e[1] in ("p-c", "mitch@c.com", "e-p-c", "p-e", "sam@a.com", "e-p-e")], [])
+    check("apply: counts",
+          (r["routed"], r["pushed"], r["already_in_instantly"], r["held_preflight"]), (2, 2, 1, 2))
+
+    # Clean batch over two campaigns: even split, exit 0.
+    four = [_person("p-1", "Dana", "Whitfield", "1@x1.com", company="c-1"),
+            _person("p-2", "Eli", "Stone", "2@x2.com", company="c-2"),
+            _person("p-3", "Rae", "Kim", "3@x3.com", company="c-3"),
+            _person("p-4", "Sam", "Park", "4@x4.com", company="c-4")]
+    two = {"cid-a": campaign("cid-a", "podcast-invite"), "cid-b": campaign("cid-b", "advisor-invite")}
+    attio, inst, log = fakes(dry_run=False, campaigns=two, membership={}, people=four)
+    r = dispatcher(attio, inst).execute({key: ["cid-a", "cid-b"]})
+    check("clean: ok", (r["preflight"]["ok"], r["exhausted_use_cases"]), (True, 0))
+    check("clean: even split", sorted(v["routed"] for v in r["by_campaign"].values()), [2, 2])
+    attio, inst, log = fakes(dry_run=False, campaigns=two, membership={}, people=four)
+    check("clean: exit 0", _run_main({key: ["cid-a", "cid-b"]}, attio, inst, apply=True), 0)
+
+    # Self-heal kept: an enrollment row for this exact campaign, no push.
+    enrolled = {"id": {"record_id": "enr-1"}, "values": {
+        "person": [{"target_record_id": "p-1"}],
+        "campaign_name": [{"value": "PM list all in one"}],
+        "instantly_campaign_id": [{"value": "cid-a"}]}}
+    attio, inst, log = fakes(dry_run=False, membership={}, people=four[:1], enrollments=[enrolled])
+    r = dispatcher(attio, inst).execute({key: ["cid-a"]})
+    check("self-heal: counted, removed, not pushed", (r["already_enrolled"], log),
+          (1, [("delete", "e-p-1")]))
+
+    # No Instantly key: a dry run passes campaigns through unverified (as
+    # before); an apply refuses them all, since nothing could be pushed.
+    attio, inst, log = fakes(api_key=None, membership={}, people=four)
+    r = dispatcher(attio, inst).execute({key: ["cid-a"]})
+    pc = r["preflight"]["campaigns"]["cid-a"]
+    check("no key dry: unverified pass", (pc["ok"], pc.get("skipped")),
+          (True, "INSTANTLY_API_KEY not set"))
+    check("no key dry: routed, membership unchecked",
+          (r["routed"], r["preflight"]["leads"]["membership_checked"]), (4, False))
+    attio, inst, log = fakes(api_key=None, dry_run=False, membership={}, people=four)
+    r = dispatcher(attio, inst).execute({key: ["cid-a"]})
+    pc = r["preflight"]["campaigns"]["cid-a"]
+    check("no key apply: refused",
+          (pc["ok"], any("INSTANTLY_API_KEY" in f for f in pc["failures"])), (False, True))
+    check("no key apply: nothing routed", (r["routed"], log), (0, []))
+
+    # Holds never skew the A/B split: the even split is over who actually goes.
+    six = four + [_person("p-5", "Mitch Walters", "", "5@x5.com", company="c-5"),
+                  _person("p-6", "Jo Bloggs", "", "6@x6.com", company="c-6")]
+    attio, inst, log = fakes(campaigns=two, membership={}, people=six)
+    r = dispatcher(attio, inst).execute({key: ["cid-a", "cid-b"]})
+    check("holds do not skew the split",
+          (sorted(v["routed"] for v in r["by_campaign"].values()), r["held_preflight"]), ([2, 2], 2))
+
+    # The lead gate judges against the ICP given to the Dispatcher, never the
+    # on-disk icp.json: a Solar ICP holds every one of the clean four.
+    attio, inst, log = fakes(campaigns=two, membership={}, people=four)
+    r = Dispatcher(attio, inst, icp={**_ICP, "niche": "Solar"}).execute({key: ["cid-a", "cid-b"]})
+    check("icp injected", (r["routed"], r["held_preflight"],
+                           sorted({f["code"] for f in r["preflight"]["leads"]["failures"]})),
+          (0, 4, ["icp"]))
+
+    # THE BUG: X passed pre-flight and claimed the company slot, then execute
+    # held X for a missing Required variable; Y was held as "kept X" and both
+    # stayed queued, so every run repeated it. A person execute will drop
+    # anyway must not claim the slot.
+    plain = campaign("cid-a", "podcast-invite")
+    for step in plain["sequences"][0]["steps"]:
+        for v in step["variants"]:
+            v["body"] = "plain {{firstName}}"        # no hook in the copy, so X passes
+    x = _person("p-x", "Xena", "Ward", "x@one.com", company="c-1", hook=None)
+    y = _person("p-y", "Yuri", "Bell", "y@one.com", company="c-1")
+    z = _person("p-z", "Zed", "Cole", "z@one.com", company="c-1")
+    require = {key: {"campaigns": ["cid-a"], "require": ["outreach_hook"]}}
+    attio, inst, log = fakes(dry_run=False, campaigns={"cid-a": plain}, membership={}, people=[x, y, z])
+    r = dispatcher(attio, inst).execute(require)
+    check("blocked: missing variable does not claim the slot",
+          (r["routed"], r["held_missing_variables"], r["held_preflight"],
+           [e for e in log if e[0] == "add_lead"]),
+          (1, 1, 1, [("add_lead", "y@one.com")]))
+    check("blocked: third person held behind the one who went",
+          [(f["record_id"], f["code"], "y@one.com" in f["reason"])
+           for f in r["preflight"]["leads"]["failures"]],
+          [("p-z", "one_per_company", True)])
+    # Same with an exhausted use case: X has been through podcast-invite.
+    enr_x = {"id": {"record_id": "enr-x"}, "values": {
+        "person": [{"target_record_id": "p-x"}],
+        "campaign_name": [{"value": "Podcast/l4/owner/11-250/podcast-invite"}],
+        "instantly_campaign_id": [{"value": "cid-old"}]}}
+    x2 = _person("p-x", "Xena", "Ward", "x@one.com", company="c-1")
+    attio, inst, log = fakes(dry_run=False, membership={}, people=[x2, y], enrollments=[enr_x])
+    r = dispatcher(attio, inst).execute({key: ["cid-a"]})
+    check("blocked: exhausted does not claim the slot",
+          (r["routed"], r["exhausted_use_cases"], r["held_preflight"],
+           [e for e in log if e[0] == "add_lead"]),
+          (1, 1, 0, [("add_lead", "y@one.com")]))
+    # Control: with nothing blocking X, Y is still the second person at C.
+    attio, inst, log = fakes(dry_run=False, campaigns={"cid-a": plain}, membership={}, people=[x, y])
+    r = dispatcher(attio, inst).execute({key: ["cid-a"]})
+    check("blocked: control, first person goes",
+          (r["routed"], r["held_preflight"], [e for e in log if e[0] == "add_lead"]),
+          (1, 1, [("add_lead", "x@one.com")]))
+
+
+def test_attio_batches() -> None:
+    from .attio import Attio
+
+    a = Attio(api_key="t", dry_run=True)
+    calls: list = []
+
+    def fake(method, path, body=None, retries=5):
+        calls.append((method, path, body))
+        data = []
+        for clause in (body.get("filter") or {}).get("$or") or []:
+            if "record_id" in clause:
+                data.append({"id": {"record_id": clause["record_id"]["$eq"]}})
+            else:
+                data.append({"id": {"record_id": "enr-" + clause["person"]["target_record_id"]}})
+        return {"data": data}
+    a._request = fake
+
+    out = a.by_ids("people", [f"r-{i}" for i in range(250)])
+    # `record_id $in` is rejected at 200 values; `$or` of `$eq` clauses is not.
+    check("by_ids chunks", [len(b["filter"]["$or"]) for _, _, b in calls], [100, 100, 50])
+    check("by_ids clause shape", calls[0][2]["filter"]["$or"][0], {"record_id": {"$eq": "r-0"}})
+    check("by_ids path", {(m, p) for m, p, _ in calls}, {("POST", "/objects/people/records/query")})
+    check("by_ids keyed by id", (len(out), out["r-249"]["id"]["record_id"]), (250, "r-249"))
+    calls.clear()
+    check("by_ids empty, no request", (a.by_ids("people", []), calls), ({}, []))
+    a.by_ids("companies", ["c-1", None, "c-1", ""])
+    check("by_ids dedupes and drops blanks", [b["filter"]["$or"] for _, _, b in calls],
+          [[{"record_id": {"$eq": "c-1"}}]])
+
+    calls.clear()
+    rows = a.referencing("campaign_enrollments", "person", [f"p-{i}" for i in range(150)])
+    check("referencing chunks", [len(b["filter"]["$or"]) for _, _, b in calls], [100, 50])
+    check("referencing clause shape", calls[0][2]["filter"]["$or"][0],
+          {"person": {"target_object": "people", "target_record_id": "p-0"}})
+    check("referencing path", {p for _, p, _ in calls}, {"/objects/campaign_enrollments/records/query"})
+    check("referencing concatenates", len(rows), 150)
+    calls.clear()
+    check("referencing empty, no request", (a.referencing("campaign_enrollments", "person", []), calls),
+          ([], []))
+
+
+def test_preload_threshold() -> None:
+    from .resolve import PRELOAD_THRESHOLD, should_preload
+
+    check("threshold", PRELOAD_THRESHOLD, 200)
+    for n, want in ((0, False), (10, False), (199, False), (200, True), (2000, True)):
+        check(f"should_preload({n})", should_preload(n), want)
+
+
+def test_resolver_live_paths() -> None:
+    """Under the threshold nothing preloads, so the two live paths that used
+    to hide a full read (fuzzy name tier) or a redundant call (variant walk)
+    have to be as small as they look."""
+    from .resolve import PEOPLE, Resolver
+
+    def rec(rid, full):
+        first, _, last = full.partition(" ")
+        return {"id": {"record_id": rid},
+                "values": {"name": [{"first_name": first, "last_name": last, "full_name": full}]}}
+    people = [rec("js", "John Smith"), rec("jss", "John Smithson"),
+              rec("ab", "Ann Bell"), rec("ab2", "Ann Bell")]
+
+    class FakeAttio:
+        def __init__(self):
+            self.queries: list = []
+            self.lookups: list = []
+
+        def query(self, obj, filter=None, limit=500):
+            self.queries.append((obj, filter, limit))
+            needle = filter["name"]["full_name"]["$contains"]
+            return [r for r in people if needle in r["values"]["name"][0]["full_name"].lower()]
+
+        def resolve_by(self, obj, attribute, value):
+            self.lookups.append((obj, attribute, value))
+            return None
+
+        def _request(self, *a, **k):
+            raise AssertionError("no raw requests on the live resolver paths")
+
+    # THE HIDDEN READ: the fuzzy tier used to page all of people on first use,
+    # even for a 10-row file. Now one $contains query per distinct name.
+    a = FakeAttio()
+    r = Resolver(a)
+    got = r._person_by_name_domain("John Smith", "x.com")
+    check("fuzzy: exact key wins over the substring hit", got["id"]["record_id"], "js")
+    check("fuzzy: one narrowed query",
+          a.queries, [(PEOPLE, {"name": {"full_name": {"$contains": "john smith"}}}, 100)])
+    r._person_by_name_domain("John Smith", "x.com")
+    check("fuzzy: hit cached", len(a.queries), 1)
+    check("fuzzy: unknown name is None", r._person_by_name_domain("Nobody Here", "x.com"), None)
+    r._person_by_name_domain("Nobody Here", "x.com")
+    check("fuzzy: miss cached too", len(a.queries), 2)
+    check("fuzzy: longer name resolves on its own",
+          r._person_by_name_domain("John Smithson", "x.com")["id"]["record_id"], "jss")
+    check("fuzzy: two people with one name is None", r._person_by_name_domain("Ann Bell", "x.com"), None)
+    pre = Resolver(FakeAttio())
+    pre.preloaded, pre._people_by_key = True, {"john smith": [people[0]]}
+    check("fuzzy: preloaded is a dict hit",
+          (pre._person_by_name_domain("John Smith", "x.com")["id"]["record_id"], pre.attio.queries),
+          ("js", []))
+
+    # THE REDUNDANT CALL: the variant walk re-asked for the canonical URL that
+    # had just missed. 3 calls now, not 4, same answer.
+    from .normalize import linkedin_variants
+    a = FakeAttio()
+    r = Resolver(a)
+    url = "https://www.linkedin.com/in/foo"
+    check("variants: canonical miss", (r._person_by_linkedin(url), a.lookups),
+          (None, [(PEOPLE, "linkedin", url)]))
+    a.lookups.clear()
+    r._person_by_linkedin(url, try_variants=True)
+    check("variants: three alternates, canonical skipped",
+          [v for _, _, v in a.lookups], linkedin_variants(url)[1:])
+    a.lookups.clear()
+    r._person_by_linkedin(url, try_variants=True)
+    check("variants: widened miss cached", a.lookups, [])
+    pre = Resolver(FakeAttio())
+    pre.preloaded = True
+    pre._person_by_linkedin(url)
+    pre._person_by_linkedin(url, try_variants=True)
+    check("variants: preloaded issues no calls", pre.attio.lookups, [])
+
+
+def test_resolver_company_of() -> None:
+    """Tier 2 (a matched person's employer) must answer the same preloaded and
+    live. THE BUG: the preloaded index was built from domains only, so an
+    employer with no domain was found live (GET) and missed preloaded: the
+    same row linked under 200 rows and created a duplicate company at 200+."""
+    from .resolve import Resolver
+
+    nodomain = {"id": {"record_id": "c-nd"}, "values": {"name": [{"value": "No Domain LLC"}]}}
+    withdomain = {"id": {"record_id": "c-wd"}, "values": {"domains": [{"domain": "wd.com"}]}}
+    person = {"id": {"record_id": "p-1"},
+              "values": {"company": [{"target_record_id": "c-nd"}]}}
+
+    class FakeAttio:
+        def __init__(self):
+            self.gets: list = []
+
+        def query(self, obj, filter=None, limit=500):
+            return [withdomain, nodomain] if obj == "companies" else []
+
+        def _request(self, method, path, body=None):
+            self.gets.append((method, path))
+            return {"data": nodomain if path.endswith("/c-nd") else None}
+
+    pre = Resolver(FakeAttio())
+    pre.preload()
+    live = Resolver(FakeAttio())
+    check("company_of agrees preloaded vs live",
+          (pre.company_of(person), live.company_of(person)), (nodomain, nodomain))
+    check("preloaded: no fetch", pre.attio.gets, [])
+    check("live: one fetch, then cached",
+          (live.company_of(person), live.attio.gets),
+          (nodomain, [("GET", "/objects/companies/records/c-nd")]))
+    check("domain index unchanged", pre.company("wd.com").record, withdomain)
+    check("preloaded: unknown id is None",
+          pre.company_of({"values": {"company": [{"target_record_id": "c-gone"}]}}), None)
+
+
+def test_writer_names() -> None:
+    """Station 5 with a fake Attio. THE BUG: the name components were sent
+    through merge() (PUT) on the update path, which Attio accepts and
+    silently ignores, so --overwrite counted a no-op as people_updated and
+    never corrected a "Mitch Walters" first_name. Components go by PATCH."""
+    from .normalize import Row
+    from .write import Writer
+
+    class FakeAttio:
+        dry_run = False
+
+        def __init__(self):
+            self.calls: list = []
+
+        def create(self, obj, values):
+            self.calls.append(("create", values))
+            return {"data": {"id": {"record_id": "p-new"}, "values": {}}}
+
+        def merge(self, obj, rid, values):
+            self.calls.append(("PUT", values))
+
+        def append_multiselect(self, obj, rid, values):
+            self.calls.append(("PATCH", values))
+
+    class FakeResolver:
+        def remember_person(self, *a): pass
+        def remember_company(self, *a): pass
+
+    components = [{"first_name": "Mitch", "last_name": "Walters", "full_name": "Mitch Walters"}]
+
+    def row(record=None, name="Mitch Walters", first="Mitch", last="Walters", **kw):
+        return Row(source_index=1, raw={}, name=name, first_name=first, last_name=last,
+                   email="mitch@x.com", person_record=record, **kw)
+
+    def writer(overwrite=False):
+        a = FakeAttio()
+        return a, Writer(a, FakeResolver(), source_batch="", overwrite=overwrite)
+
+    existing = {"id": {"record_id": "p-1"}, "values": {
+        "name": [{"first_name": "Mitch Walters", "last_name": "", "full_name": "Mitch Walters"}],
+        "email_addresses": [{"email_address": "mitch@x.com"}]}}
+
+    a, w = writer()
+    w.write_person(row(), None)
+    check("create sends the components",
+          a.calls, [("create", {"name": components, "email_addresses": ["mitch@x.com"]})])
+    check("create counted", w.stats.people_created, 1)
+
+    a, w = writer(overwrite=True)
+    w.write_person(row(existing), None)
+    check("overwrite patches the name, never PUTs it", a.calls, [("PATCH", {"name": components})])
+    check("overwrite counted as an update",
+          (w.stats.people_updated, w.stats.people_unchanged), (1, 0))
+
+    a, w = writer()
+    w.write_person(row(existing), None)
+    check("merge-safe: existing name untouched", (a.calls, w.stats.people_unchanged), ([], 1))
+
+    blank = {"id": {"record_id": "p-2"},
+             "values": {"email_addresses": [{"email_address": "mitch@x.com"}]}}
+    a, w = writer()
+    w.write_person(row(blank), None)
+    check("blank name filled by PATCH", a.calls, [("PATCH", {"name": components})])
+
+    a, w = writer(overwrite=True)
+    w.write_person(row(existing, job_title="Owner"), None)
+    check("other fields still PUT, name PATCHed",
+          a.calls, [("PUT", {"job_title": "Owner"}), ("PATCH", {"name": components})])
+    check("one update per person, not per write", w.stats.people_updated, 1)
+
+    a, w = writer(overwrite=True)
+    w.write_person(row(existing, name="Cher", first="Cher", last=""), None)
+    check("single-token name has no components, goes by PUT", a.calls, [("PUT", {"name": "Cher"})])
+
+
+def test_preflight_cli() -> None:
+    """preflight.main() in both branches. The two missing-key exits must be
+    JSON plus exit 2, never a traceback (the Attio one was)."""
+    import io
+    import json
+    import os
+    from . import dispatch, preflight
+
+    def campaign(cid, token):
+        return _campaign(id=cid, name=f"Podcast/l4/owner/11-250/{token}")
+
+    def run(argv):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+            rc = preflight.main(argv)
+        return rc, json.loads(out.getvalue())
+
+    keys = ("INSTANTLY_API_KEY", "ATTIO_API_KEY")
+    saved = {k: os.environ.get(k) for k in keys}
+
+    def env(**vals):
+        for k in keys:
+            os.environ.pop(k, None)
+        os.environ.update(vals)
+    try:
+        env()
+        rc, rep = run(["cid-a"])
+        check("cli: no instantly key", (rc, rep["ok"], rep["error"]),
+              (2, False, "INSTANTLY_API_KEY not set"))
+        env(INSTANTLY_API_KEY="k")
+        with _json_file({"s": ["cid-a"]}) as path:
+            rc, rep = run(["--routing", path])
+        check("cli: no attio key is the same shape",
+              (rc, rep["ok"], "ATTIO_API_KEY" in rep["error"]), (2, False, True))
+    finally:
+        for k, v in saved.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
+    inst = _FakeInstantly({"cid-a": campaign("cid-a", "podcast-invite"),
+                           "cid-b": campaign("cid-b", "advisor-invite")})
+    inst._campaigns["cid-b"]["status"] = 0
+    with _swap(preflight, Instantly=lambda *a, **k: inst):
+        rc, rep = run(["cid-a"])
+        check("cli: campaign branch passes", (rc, rep["ok"], "skipped" in rep["leads"]),
+              (0, True, True))
+        rc, rep = run(["cid-a", "cid-b", "cid-a"])
+        check("cli: campaign branch fails on the draft",
+              (rc, rep["ok"], sorted(rep["campaigns"])), (1, False, ["cid-a", "cid-b"]))
+
+    four = [_person("p-1", "Dana", "Whitfield", "1@x1.com", company="c-1"),
+            _person("p-2", "Eli", "Stone", "2@x2.com", company="c-2")]
+    cos = [_company("c-1"), _company("c-2")]
+    key = dispatch.segment_key(four[0], cos[0])[0]
+    attio = _FakeAttio(four, cos)
+    with _swap(preflight, Instantly=lambda *a, **k: inst, Attio=_attio_class(attio)), \
+            _swap(dispatch, load_icp=lambda: _ICP), _json_file({key: ["cid-a"]}) as path:
+        rc, rep = run(["--routing", path])
+        check("cli: routing branch checks the leads",
+              (rc, rep["ok"], rep["leads"]["checked"], rep["leads"]["failures"]), (0, True, 2, []))
+        check("cli: routing branch is read-only", attio.log, [])
+        rc, rep = run(["--routing", path, "cid-b"])
+        check("cli: extra campaign id judged too",
+              (rc, sorted(rep["campaigns"]), rep["campaigns"]["cid-b"]["ok"]),
+              (1, ["cid-a", "cid-b"], False))
+
+
 def main() -> int:
     for fn in (test_linkedin, test_email, test_domain, test_name, test_enrich,
                test_normalize, test_dispatch_assign, test_variables_and_segments,
-               test_events, test_icp_gate):
+               test_events, test_icp_gate, test_preflight_campaign, test_preflight_leads,
+               test_instantly_client, test_attio_batches, test_dispatch_gate,
+               test_preload_threshold, test_resolver_live_paths, test_resolver_company_of,
+               test_writer_names, test_preflight_cli):
         fn()
     if FAILURES:
         print(f"{len(FAILURES)} FAILED\n")

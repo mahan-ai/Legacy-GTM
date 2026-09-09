@@ -179,7 +179,16 @@ class Writer:
 
         proposed: dict = {}
         if row.name:
-            proposed["name"] = row.name
+            # Write the components, not just the string: Attio stores a bare
+            # full name as `first_name` too, and dispatch pushes first_name to
+            # Instantly — which put "Mitch Walters," at the top of real emails
+            # (2026-09-07). Station 1 already split the name.
+            if row.first_name and row.last_name:
+                proposed["name"] = [{"first_name": row.first_name,
+                                     "last_name": row.last_name,
+                                     "full_name": row.name}]
+            else:
+                proposed["name"] = row.name
         if row.email:
             proposed["email_addresses"] = [row.email]
         if row.linkedin:
@@ -214,8 +223,16 @@ class Writer:
         # even under --overwrite.
         if _has(record, "email_addresses"):
             values.pop("email_addresses", None)
+        # Name components only apply via PATCH: PUT (merge) accepts the same
+        # body and silently ignores it, which would count a no-op as an update.
+        # See CLAUDE.md, "Personal-name components need PATCH".
+        name = values.pop("name", None) if isinstance(values.get("name"), list) else None
+        record_id = Attio.record_id(record)
         if values:
-            self.attio.merge(PEOPLE, Attio.record_id(record), values)
+            self.attio.merge(PEOPLE, record_id, values)
+        if name:
+            self.attio.append_multiselect(PEOPLE, record_id, {"name": name})
+        if values or name:
             self.stats.people_updated += 1
         else:
             self.stats.people_unchanged += 1

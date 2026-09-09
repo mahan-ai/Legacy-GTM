@@ -17,7 +17,7 @@ from .enrich import enrich_row
 from . import llm
 from .normalize import normalize
 from .queue import Queue
-from .resolve import Resolver, resolve_row
+from .resolve import PRELOAD_THRESHOLD, Resolver, resolve_row, should_preload
 from .screen import DEFAULT_STALE_DAYS, Screener
 from .sources import SOURCES, choose, read_csv
 from .write import Writer
@@ -71,8 +71,14 @@ def run_pipeline(
     batch = kept[:limit] if limit else kept
 
     resolver = Resolver(attio)
-    say("indexing the CRM")
-    resolver.preload(progress=lambda m: say(m))
+    # Size-aware: a small file resolves row by row on the live query paths;
+    # a big one indexes the CRM once. Same matches either way.
+    if should_preload(len(batch)):
+        say("indexing the CRM")
+        resolver.preload(progress=lambda m: say(m))
+    else:
+        say(f"{len(batch)} rows: resolving row by row "
+            f"(CRM index starts at {PRELOAD_THRESHOLD} rows)")
 
     screener = Screener(attio, stale_days=stale_days)
     writer = Writer(attio, resolver,
