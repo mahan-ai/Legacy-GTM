@@ -19,7 +19,7 @@ GTM operates isn't derivable from the tools' code, it belongs here.
 | `system.md` + `flowcharts.html` | Architecture. The HTML is the zoomable 11-tab diagram viewer — design is verified there before code gets written |
 | `strategy/` | How we choose what to go after: the account-gap plan, the people-sourcing playbook, the 29 target roles |
 | `research/` | Evidence-tagged research: account & contact vendor landscapes, bake-off results, TAM work, PM-industry benchmarks. `research/data/` holds the measured CSVs the docs cite |
-| `history/` | The record: timeline, status, build log (what each bug cost to learn), the two sprint session logs |
+| `history/` | The record: timeline, status, build log (what each bug cost to learn), and the session logs — `session-log-2026-09.md` is the most recent |
 | `intel/` | Raw market intel for the current niche — call and podcast transcripts (`intel/pm/` = property management) |
 | `notion-conventions.md` | How every hub page in the Nairon Notion KB is structured |
 

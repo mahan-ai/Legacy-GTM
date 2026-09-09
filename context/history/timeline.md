@@ -1,20 +1,24 @@
-# The complete record — 2026-08-03 → 08-31
+# The complete record — 2026-08-03 → 09-09
 
-Everything that happened, consolidated from four session logs into one
-chronological account. Written 2026-08-31; every state claim verified against
-the live system that day.
+Everything that happened, consolidated from the session logs into one
+chronological account. Sections 1–8 were written 2026-08-31 and describe the
+state on that day. **Section 9 carries the story forward through September**;
+where the two disagree, September wins.
 
-**The whole thing in five lines:**
+**The whole thing in six lines:**
 
 1. An outreach machine was **built and deployed** end to end — CSV in,
    personalised email out, events back. It works.
-2. It has **nothing to work on**. The CRM holds ~11 sendable people.
-3. Two sprints then measured the two ways to fill it — more **accounts**, or
-   more **people at accounts we already hold**. Both produced hard numbers.
-4. **Neither wrote a line of code.** Both stopped at the same
-   measurement→build boundary.
-5. **None of the last three weeks is committed to git**, and the first piece of
-   evidence has already been lost.
+2. It had **nothing to work on**. On 08-31 the CRM held ~11 sendable people.
+3. Two sprints measured the two ways to fill it — more **accounts**, or more
+   **people at accounts we already hold**. Both produced hard numbers and
+   neither wrote code.
+4. **September filled it**: a TAM mass pull plus a classification swarm added
+   1,033 verified ICP accounts, and owner-operators joined the ICP.
+5. **September sent through it**, broke it twice in instructive ways, and
+   rebuilt dispatch around a pre-flight gate that makes both breaks impossible.
+6. The constraint has moved off sending entirely. It is now **research cost per
+   hook** and **the thinness of the L3/L4 pool**.
 
 Source documents: `status.md` (state after a gap) · `build-log.md` (what each
 piece cost to learn) · `account-effort-timeline.md` (accounts, full arc) ·
@@ -241,6 +245,10 @@ Ample Leads mapping, Apify).
 
 ## 6 · What is live right now
 
+> **Historical.** Sections 6–8 record the 08-31 state and are kept as the
+> snapshot the September work started from. For current state read
+> `status.md`, and for what changed read section 9 below.
+
 Verified 2026-08-31 against running systems:
 
 | Thing | State |
@@ -321,3 +329,106 @@ for — where we currently hold **zero**. 904 × ~14 ≈ 12,000 leads.
 Accounts is the strategically larger lane, but every new account arrives empty:
 it needs the contacts station to be worth anything. Build contacts first, then
 accounts feeds it.
+
+---
+
+# 9 · September — supply, first sends, and the rebuild
+
+Written 2026-09-09, verified against Attio and Instantly that day. Full detail
+in `session-log-2026-09.md`; this is the chronology.
+
+## 09-01 → 09-02 · The TAM mass pull
+
+The August fork (accounts lane vs contacts lane) was resolved by doing the
+accounts lane in one purchase instead of a crawl. An Instantly SuperSearch mass
+pull over the 10–250-employee band, one lead per company, then a Sonnet swarm
+classifying company websites into `third_party_pm` / `owner_operator` /
+`review`. **1,033 verified ICP accounts imported** to Attio.
+
+**The ICP itself changed here.** Owner-operators had been excluded as "not a PM
+company". They manage their own doors and carry the same leasing, maintenance
+and reporting work, so they are in — as a `sub_niche`, not as a separate niche.
+Only the owner-facing use cases don't apply. A 50-firm site study on 09-06
+confirmed the operator model is discoverable from a website in 44 of 50 cases,
+which retired the old `PM-General` bucket as classifier laziness.
+
+Two parallel account lanes left evidence in `context/research/data/`: an APM
+directory sweep (1,082 rows) and two Google Maps waves (612 + 4,397 rows). The
+Maps lesson is its **55% not-PM rate** — cheap source, mandatory classification.
+
+## 09-03 → 09-07 · Lanes, levels, and the copy system
+
+Three lanes were defined over the same accounts, split by seniority:
+podcast and mentorship for L3/L4 (personalised, one researched artifact each),
+content advice for L1/L2 (volume, theme-level). `target_level` L1–L4 was added
+to people and enriched regex-first from job titles; Regional Property Manager
+was re-levelled L3 → L2 on Luka's correction.
+
+The copy system settled into three skills outside the repo: `human-copy`
+(voice, AI-tell ban list), `outreach-hooks` (the hook method, 19 calibration
+hooks, angle diversity, the no-company-names frame rule, generalized-topic
+anatomy) and `google-docs-crm` (writing Docs and Sheets as crm@).
+
+**The rule that cost three rewrite rounds to find:** the specific artifact is
+for *choosing* the person, not for *saying* to them. Naming their company reads
+as surveillance and lowers the frame. Batch 4 later passed review with zero
+rewrites because the skill had absorbed those rounds.
+
+Batches: podcast batch 2 (10, Sep 3), batch 3 (10, Sep 7), advisor batch 1
+(4, Sep 7).
+
+## 09-07 → 09-08 · Two silent defects
+
+**Step delays.** Instantly's step `delay` means *days to wait after this step*,
+not before it — the MCP schema says "before" and is wrong. Campaigns built
+`[0, 3, 5]` sent steps 1 and 2 twenty minutes apart and the breakup on day 3.
+Corrected to `[3, 5, 0]`. Alongside it: the BCC field is `bcc_list`, not the
+legacy `bcc` key, and without it sends never reach Attio's email sync while
+enrollment counters keep moving — invisible until someone opens the Emails tab.
+
+**Cross-lane double enrollment.** Three people were dispatched into both the
+podcast and advisor campaigns inside 26 minutes and received four emails in
+under an hour. Attio's enrollment history blocks re-entry into the same *use
+case*; it had no knowledge of the other lane. The fix had to check Instantly
+membership itself.
+
+Both were caught by parallel sessions, not by the session that sent.
+
+## 09-08 · The rebuild
+
+A 28-agent workflow (design panel → judge → two implementers → three-lens
+review → adversarial refutation → fix → gate) produced:
+
+- **`preflight.py`**, running inside every `dispatch execute`. Campaign checks
+  (exists, status, delays, `bcc_list`, senders, copy) and lead checks (verified
+  email, single first name, one per company, **not already in any Instantly
+  campaign**, ICP, hook present). Refusal is per target; the CLI exits 1.
+- **Size-aware reads.** `attio.by_ids()` and `attio.referencing()` read only
+  what the queue names, in `$or` batches of 100. Ingest preloads the CRM only
+  above 200 rows.
+- **Name components on create**, via PATCH with `full_name` required — the same
+  body over PUT is accepted and silently ignored, which is how "Mitch Walters,"
+  opened real emails. Backfilled over 1,038 people.
+
+Plus the ICP gate (`qualify.py` + `icp.json`) from a parallel session, whose
+sweeps removed 597 out-of-band queue entries.
+
+## 09-08 · Batch 4, the end-to-end proof
+
+Ten L4 owners through the whole chain with **zero post-push fixes**. Ingest
+113 s, prepare 94 s, pre-flight plus execute 116 s — against ~25 minutes of
+detached runs and three next-day defects on batch 3. Pre-flight passed all six
+campaign checks and held nobody.
+
+## 09-09 · Measuring the next constraint
+
+Token accounting from the transcripts showed a researched hook costs ~100k
+tokens, and that **two thirds of a batch's tokens are the orchestrating session
+re-reading its own ~900k context** — not the Sonnet researchers. The 182 Exa
+searches those agents ran collapse to six query shapes.
+
+A supply snapshot the same day found 1,893 ICP-size PM companies, 2,174 people,
+782 free and verified — but only **14 of them L3 or L4**, against a daily plan
+that asks for 200. Both a cheap research pipeline (`tools/research/`) and a
+daily planner with an account-restock step (`tools/planner/`) are designed and
+unbuilt, blocked on three product questions in `status.md` §6.

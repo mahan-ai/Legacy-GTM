@@ -354,3 +354,143 @@ enrichment conjures them.
 
 Until the backfill runs, nobody can say which one it is — and they need
 completely different responses. That's the single highest-value hour left.
+
+---
+
+## September — sending, and the defects sending revealed
+
+Written 2026-09-09. The August log ends with a machine that had never sent.
+These are the pieces built once it did, and what each cost to learn.
+
+### 33 · The step-delay semantics — two campaigns burned
+
+Instantly's step `delay` means **"days to wait AFTER this step"**. The MCP
+schema documents it as "before", and that is wrong. A 3-step sequence built
+`[0, 3, 5]` sends steps 1 and 2 about twenty minutes apart and the breakup on
+day 3. The correct shape for invite → 3d → context → 5d → breakup is
+`[3, 5, 0]`.
+
+Cost: every lead in podcast batch 2 and all four advisor leads received a
+follow-up before they could have read the first email. Nothing errored, no
+counter looked wrong, and it took a second session reading raw send timestamps
+to see it.
+
+**The general lesson, which is the third instance of it in this repo:** a
+vendor field whose meaning is documented but not enforced needs a *seed test*,
+not a careful read. Every new sequence now gets one send to a seed address
+before any real lead enters.
+
+### 34 · `bcc_list`, and the counter that lies
+
+The BCC field is `bcc_list` (an array). The campaign object also carries a
+legacy `bcc` key that is always null; PATCHing it either 500s or silently
+no-ops. Without `bcc_list`, sends never reach Attio's email sync — while
+enrollment counters keep advancing, because those come from webhooks. The gap
+is invisible until a human opens the Emails tab.
+
+**Lesson:** when two systems report the same thing by different paths, a
+disagreement between them is the only cheap detector. Pre-flight now asserts
+the BCC directly rather than trusting the counters.
+
+### 35 · Cross-lane double enrollment — the architectural one
+
+Three people were dispatched into the podcast and advisor campaigns within 26
+minutes and received four emails in under an hour. Attio's enrollment history
+blocks re-entry into the same **use case** (last token of the campaign name).
+It worked exactly as designed. It simply had no way to know another lane
+existed.
+
+This was not fixable inside the enrollment model, because every lane writes its
+own history and reads only its own. The fix had to test the shared substrate:
+**does Instantly already hold this email in any campaign?**
+
+**Lesson:** memory that lives in one lane cannot enforce a constraint that
+spans lanes. Check the place the constraint actually binds.
+
+### 36 · `preflight.py` — refuse before, not repair after
+
+371 lines, built by a 28-agent workflow, running inside **every**
+`dispatch execute` (dry run and apply alike). Six campaign checks and six lead
+checks, written as pure judges over already-fetched facts so all of it is
+unit-testable with no network.
+
+The design decision worth keeping: **refusal is per target, never global.** A
+failing campaign receives nobody and its segments stay queued for the next run;
+a failing lead is held and named in the report; a lead Instantly already holds
+is dequeued rather than pushed. A batch is never abandoned because one row is
+bad, and nothing is silently dropped.
+
+Every defect in 33, 34 and 35 is now one of those checks.
+
+### 37 · Size-aware reads — 10 minutes to 2
+
+Dispatch was walking the whole people and companies objects — ~38,000 records —
+to serve a queue of a few hundred. Reads now scale with the work:
+
+- `attio.by_ids()` — `$or` batches of 100. (`record_id $in` is rejected above
+  200 values; `$or` is not.)
+- `attio.referencing()` — enrollment history filtered server-side on the person
+  reference, for routed people only.
+- Ingest preloads the CRM only above **200 rows**; below that every row
+  resolves on the live path with identical results.
+
+Measured: ingest 10 rows **113 s**, `prepare` **94 s**, pre-flight plus
+`execute` **116 s**. The whole Attio→Instantly leg now runs in the foreground.
+
+### 38 · Personal-name components need PATCH
+
+Attio stores a bare full-name string into `first_name` as well, so dispatch
+pushed "Mitch Walters" as the first name and real emails opened
+"Mitch Walters,". The rule: `name: [{first_name, last_name, full_name}]`
+applies via **PATCH**, `full_name` is required, and the identical body sent via
+PUT is accepted and silently ignored.
+
+`write.py` now writes components on create and routes updates through the
+PATCH. Backfilled across 1,038 people.
+
+**Lesson:** "accepted" is not "applied". An API that returns 200 for a no-op
+needs a read-back on the first write, not on the hundredth.
+
+### 39 · What a researched hook actually costs
+
+Token accounting across two batches, taken from the session transcripts:
+
+| | Per batch of 10–15 |
+|---|---|
+| Tokens processed | ~43M |
+| Output tokens | ~195k |
+| Per finished hook | ~100k processed |
+| Share spent by the **orchestrating session** | **~two thirds** |
+
+The Sonnet research agents are a third of the cost. The expensive part is the
+main session re-reading a ~900k context on every turn while it babysits
+per-lead work. And the 182 Exa searches those agents ran collapse to **six
+query shapes**, so the "adaptive" research is mostly a fixed recipe.
+
+**Lesson, and the design of `tools/research/`:** put the recipe in a script,
+give the model only the judgement, and never let the orchestrator hold the
+per-item loop. Projected ~5k tokens per hook.
+
+---
+
+## Still open — 2026-09-09
+
+| Part | State |
+|---|---|
+| **`tools/planner/`** — daily order → filled batch → restock | Designed, blocked on 3 product questions (`status.md` §6) |
+| **`tools/research/`** — five-station cheap hook pipeline | Designed |
+| Account restock from ICP accounts with no free person | Designed |
+| Mailboxes on the 8 sales campaigns | Still `email_list = []` |
+| Wire Hive | Specced, never registered |
+| Deal auto-create on positive reply | Not started |
+| HeyReach historical backfill | Not started |
+
+### The number that matters most, now
+
+Of 2,174 people at ICP-size PM companies, **782 are free and verified — and 14
+of them are L3 or L4**, against a daily plan asking for 200. The August version
+of this section said the sendable population was ~11 people and the question
+was enrichment versus sourcing. Enrichment is now done and the answer was
+sourcing. The same question has simply moved up a level: we hold plenty of
+property managers and almost no owners, and only the owners qualify for the
+lanes that need a researched hook.

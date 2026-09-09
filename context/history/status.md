@@ -1,215 +1,98 @@
-# Where we are — verified 2026-08-31
+# Where we are — verified 2026-09-09
 
-The doc to open after a gap. What happened across the whole effort, what is
-live right now, and what to do next. Every state claim below was checked
-against the live system today, not recalled.
+The doc to open after a gap. What is live right now, what changed, and what to
+do next. Every state claim below was checked against Attio, Instantly, or the
+running services today — not recalled.
 
-**One-line answer: the outreach machine is built and deployed end to end; the
-account layer that feeds it is not, and none of the last three weeks of code is
-committed to git.**
+**One-line answer: the machine is built, filled, and sending; the constraint is
+now research throughput and L3/L4 supply, and the daily planner that would turn
+a demand number into a batch is designed but unbuilt.**
 
-Companions: `system.md` (how it works) · `build-log.md` (what each piece cost
-to learn) · `session-log-2026-08-13.md` (the account sprint) ·
-`session-log-contact-sourcing.md` (the contacts sprint) ·
-`flowcharts.html` (11 diagrams).
-
----
-
-## 1 · The three efforts, and how they meet
-
-There have been three distinct pushes, and confusing them is the main way to get
-lost:
-
-| | **Outreach machine** | **Account layer** | **Contact layer** |
-|---|---|---|---|
-| When | 2026-08-04 → 08-12 | 2026-08-13 | 2026-08-12 → 08-13 |
-| Question | *How does a lead become a sent email?* | *Where do in-ICP companies come from?* | *How do we get 10 people per account instead of 1.5?* |
-| Outcome | **Built, deployed, verified** | **Measured, nothing built** | **Measured, nothing built** |
-| Log | this doc + `build-log.md` | `session-log-2026-08-13.md` | `session-log-contact-sourcing.md` |
-
-They meet at one number. The machine works, but the CRM holds **~11 sendable
-people** — because account coverage is 9% of the 6,724-company TAM and the held
-base is 97% already-contacted. **A perfect pipeline with nothing in the top of
-it.**
-
-Two independent sprints then measured the two ways to fill it — more *accounts*,
-or more *people at the accounts we hold* — and both stopped at the build
-boundary. Neither wrote code.
+Companions: `system.md` (how it works) · `timeline.md` (the complete record) ·
+`session-log-2026-09.md` (this month in detail) · `build-log.md` (what each
+piece cost to learn) · `flowcharts.html` (the diagrams).
 
 ---
 
-## 2 · Timeline of the outreach-machine session
+## 1 · The arc in four sentences
 
-### Phase 1 · Foundation (before dispatch was thinkable)
+**August built the machine** — six ingest stations, dispatch, event ingress,
+all deployed — and then discovered it had ~11 sendable people to work on.
 
-Migrated off Close on 08-03, pivoted the niche Solar → Property Management on
-08-04, then made the CRM trustworthy enough to route on:
+**Early September filled it** — a TAM mass pull plus a classification swarm put
+1,033 verified ICP accounts into Attio, and owner-operators were brought into
+the ICP as a sub-niche rather than excluded.
 
-- Instantly historical backfill — **61,606 messages, 37,440 people**
-- `niche` + `sub_niche` migrated to multi-select — **20,608 records**
-- Niche classification — **8,386 companies, ~$12, 20 minutes, 84 parallel
-  agents**. Multi-select because `kw.com` is Franchise *and* Brokerage;
-  single-select was silently mislabelling dual-arm firms
-- `do_not_contact` correction — **140 people fixed**. They were blocked because
-  their *email* bounced, which is a fact about an address, not a decision by a
-  human. 150 of them had live LinkedIn profiles
+**Mid September sent through it** — three podcast batches and one advisor
+batch, which surfaced two silent defects (Instantly's step-delay semantics, and
+cross-lane double enrollment) that a pre-flight gate now makes impossible.
 
-### Phase 2 · Ingest — six stations
-
-Built and tested against a real 1,995-row scraper file, then applied to
-production.
-
-```
-1,980 people matched, 0 created        336 duplicate companies prevented
-1,992 of 1,995 titles by lookup table  3 to a model
-245 alternate domains learned          18 refused as shared brand domains
-```
-
-Five silent bugs found along the way — none threw an error, each would have
-quietly written wrong records. `csv.Sniffer` shredding 2,000 rows into 2,374.
-Stripping `www.` from LinkedIn URLs killing every lookup. `c[eftoi]o` matching
-the "coo" inside "coordinator". The resolver cache never remembering misses.
-3.2s/row resolution (106 minutes per file) fixed with `preload()`.
-
-### Phase 3 · The three unblockers — 08-10
-
-- **Applied the pending writes.** Until then every run had been a dry run,
-  which is why the Campaign queue list didn't exist. 7 records created, 343
-  updated, 1 failure (a uniqueness guardrail doing its job)
-- **crm@ BCC on all 21 campaigns** — every one was empty. Then *proved* it with
-  a live send: `Bcc` header correctly stripped, real SMTP hops,
-  `dkim=pass spf=pass arc=pass`. Also discovered Attio's forwarding address
-  can't work for us — it only accepts mail from workspace users, and the 200+
-  sending mailboxes aren't
-- **Disabled the Close-era n8n workflow** that was still routing positive
-  replies into a CRM we'd left. JSON archived first
-
-### Phase 4 · Dispatch — 08-11
-
-Two HTTP jobs a Hive agent calls: `prepare` (queue → segment cards) and
-`execute` (routing table → enrollment rows → Instantly push). Verified live
-against production: 4 routed, split 2/2 across two campaigns, the out-of-ICP
-segment left queued, zero writes in dry run.
-
-**The design changed four times, each time because you rejected a stored
-judgement in favour of a stored fact:**
-
-1. Stored `size_band` → raw `employee_range` — *"that ICP can change, very
-   frequently"*
-2. Custom bands → Attio's own buckets — deleted an entire workstream (no new
-   attribute, no backfill of 1,805 companies)
-3. ICP gate in code → **no gate at all** — *"I don't want this dispatch system
-   to gate us. Notion is the decision layer"*
-4. A `notion.py` client in this repo → **deleted**. It hard-wired a
-   weekly-changing schema and contained `LIVE_STATUSES = (...)` — code deciding
-   what "live" means, again
-
-That's the architecture in one sentence: **Attio holds facts, Notion holds
-decisions, Hive holds judgement, this repo holds plumbing.**
-
-### Phase 5 · Variables + event ingress — 08-12
-
-**Variables**: every non-empty Attio fact rides to Instantly as a custom
-variable. Measured on a live lead: **25 variables, none of them named anywhere
-in the code**. Write a new fact into Attio, reference it in copy, it works that
-afternoon — a new personalisation idea is never a deploy. Plus the
-missing-variable guard: campaigns declare Required variables in Notion, and
-leads short of one are held and counted rather than sent broken copy.
-
-**Event ingress**: 8 Instantly + 9 HeyReach webhooks, handled inline.
-`campaign_completed` now closes enrollment rows — *that event having nothing
-subscribed to it is exactly how 10,118 rows got stuck at `Active`*.
-
-Also built the **20-row e2e test file** where every row has a job, including the
-ones designed to fail. It found two real defects on its first run: blank segment
-previews in dry runs, and two segment definitions that had already drifted apart.
-
-### Phase 6 · The account sprint — 08-13
-
-Different question, different day. In one day and ~$3, every link of the
-"fill Attio with ICP accounts" chain went from estimate to measured:
-
-```
-registry firm → own domain          68%
-ICP band present in SuperSearch     100% of known in-band firms
-credit → lead                       1.0 exact, domain + verified email
-company → clean ICP                 17.8%
-────────────────────────────────────────────
-credits → verified ICP account      ~6.3
-majority TAM coverage               1–2 credit months, under $150
-```
-
-**Nothing was built.** 16 verified ICP accounts sit staged in
-`supersearch_sample_classified.csv`, never imported. Full narrative and resume
-path in `session-log-2026-08-13.md`.
-
-### Phase 7 · The contact sprint — 08-12 → 08-13
-
-The other half of the same emptiness. The 904 in-ICP accounts we already hold
-average **1.5 people each**; 73% hold exactly one; 97% of those people have
-already been contacted; and 1,019 of 1,337 have **no job title at all** — so the
-gap is sourcing, not enrichment.
-
-Measured against 40 real accounts, scored against 29 target roles (L0s excluded):
-
-```
-Exa    9.5 usable/company at 11-50 · 18.2 at 51-250 · $2.92 for 160 calls
-Apify  12.8 at 11-50 · $0.09 for 10 runs
-union  15.4/company — the two sources overlap only 60%
-        526 of 545 net-new · ~$66 to run Exa across all 904
-```
-
-**Nothing was built**, and the raw output has already been lost to session
-scratch — only `bakeoff-results.md` survives. Full narrative in
-`session-log-contact-sourcing.md`.
+**Now the bottleneck has moved twice over**: not sending, not dispatch, but the
+cost of researching a personalised hook and the thinness of the L3/L4 pool.
 
 ---
 
-## 3 · What is live right now
-
-Checked against the running systems today:
+## 2 · What is live right now
 
 | Thing | State |
 |---|---|
-| Lambda `gtm-ingest` | **Active**, last modified 2026-08-12 |
-| Vercel `gtm-ingest.vercel.app` | **200** · `/api/health` 200 with key |
-| Webhook endpoint | **Live** — 401 without the secret, processes events with it |
-| Instantly webhooks | **8 registered, all active**, pointing at gtm-hub |
-| HeyReach webhooks | **9 registered** |
-| Attio `campaign_queue` list | **Exists, 10 entries** |
-| Test suite | **14 tests, all passing** |
+| `PM/2026-09/podcast-invite` | **Active** · 29 leads · 30 contacted · **2 replies** · 0 bounces |
+| `PM/2026-09/advisor-invite` | **Paused** after the 09-07 incidents · 2 leads |
+| 8 sales campaigns (Leasing / Maintenance / Ops) | **Draft**, still no mailboxes assigned |
+| Lambda `gtm-ingest` | Active |
+| Vercel `gtm-ingest.vercel.app` | 200 · `/api/health` OK |
+| Instantly + HeyReach webhooks | Registered and active |
+| Attio `campaign_queue` | 2,817 entries |
+| Ingest test suite | **20 tests, all passing** |
+| Instantly fleet | 225 inboxes · 29 domains · ~1,839 sends/day |
 
-So the machine is genuinely deployed and answering. Two things it is **not**:
-
-**Nothing has ever been sent through it.** All 8 PM campaigns still have
-`email_list = []` — zero sending accounts assigned — and sit in draft
-(`status=0`). Dispatch could route perfectly and no email would leave.
-
-**No Hive agent is calling it.** The tools are deployed and specced
-(`hive-gtm-hub-spec.md`) but not registered, so the daily loop has never run.
+**The one live conversation:** Bridget Goncalves replied twice, both times
+asking for the Nairon PM company link rather than the podcast site. Worth
+reading as frame feedback, not just a lead — the invite reads as a media pitch
+and the recipient wants to know what the business actually is.
 
 ---
 
-## 4 · The risk worth fixing first
+## 3 · The supply picture — the real constraint
 
-**Everything built since 2026-08-11 is uncommitted.**
+Measured against Attio on 09-09:
 
-```
-last commit   2026-08-11  "Add lead ingest pipeline, web uploader, Lambda deploy…"
+| | Count |
+|---|---|
+| ICP-size PM companies (11–250 employees) | 1,893 |
+| People at them | 2,174 |
+| Already enrolled somewhere | 1,345 |
+| **Free and verified** | **782** |
+| of which L4 / L3 / L2 / L1 | **3 / 11 / 95 / 671** |
+| ICP companies holding no free verified person | 1,111 |
 
-untracked     ingest/dispatch.py · ingest/events.py · ingest/segment.py
-              tools/web-uploader/api/{dispatch-prepare,dispatch-execute,webhook,health}.ts
-              14 docs · 4 evidence CSVs
-modified      lambda_handler.py · deploy.sh · queue.py · run.py · pipeline.py
-              test_ingest.py · flowcharts.html · _lambda.ts · CLAUDE.md
-```
+The Outreach Planner sheet asks for 600 sends a day (Podcast 100 · Mentorship
+100 · Sales 200 · Partnerships 100 · Content advice 100). **Every lane is
+supply-bound.** Podcast and mentorship need 200 L3/L4 against 14 in stock.
+Sales needs 200 L2/L3 personas against ~106, almost none in leasing or
+maintenance titles. Only content advice has depth.
 
-The deployed Lambda is running code that exists **only on this laptop**. So do
-the 16 verified ICP accounts and every measurement from the account sprint. A
-disk failure loses three weeks of work and a live production service at the same
-time.
+The second constraint sits next to it: **a researched hook currently costs
+~100k tokens and several minutes**, because the orchestrating session does the
+per-lead work. Two thirds of the tokens in a batch are the main session
+re-reading its own context, not the researchers.
 
-**That is a two-minute fix and it should happen before anything else.**
+---
+
+## 4 · What changed since 08-31
+
+| Change | Effect |
+|---|---|
+| TAM mass pull + classification swarm | 1,033 verified ICP accounts imported |
+| Owner-operators moved **into** the ICP as a sub-niche | Doubled the addressable account base |
+| `target_level` L1–L4 on people, regex-first | Lane routing became possible |
+| ICP gate (`qualify.py` + `icp.json`) | Queue holds only in-ICP people; 597 out-of-band entries swept |
+| **`preflight.py`**, runs inside every `execute` | Campaign and lead checks; cross-lane collisions now impossible |
+| Size-aware reads (`by_ids`, `referencing`, preload threshold) | Dispatch 10 min → ~2 min; ingest 10 rows in 113 s |
+| Name components written on create (PATCH semantics) | No more "Mitch Walters," in the greeting |
+| Three copy skills (`human-copy`, `outreach-hooks`, `google-docs-crm`) | Batch 4 passed review with zero rewrite rounds |
+
+Full narrative and evidence: `session-log-2026-09.md`.
 
 ---
 
@@ -217,58 +100,43 @@ time.
 
 | Stage | State |
 |---|---|
-| Ingest — 6 stations | **Built · deployed · applied to production** |
-| Campaign queue | **Live**, 10 entries |
-| Dispatch — prepare/execute | **Built · deployed · verified end to end** |
-| Variables + missing-variable guard | **Built · deployed** |
-| Event ingress — both providers | **Built · deployed · webhooks registered** |
-| Queue refill | Designed only (tab 11) |
-| LinkedIn VIP lane | Designed only (tab 8) |
-| Account classify station | Measured, **not built** |
-| First account import (16 ready) | **Not done** |
-| Contact finder station (F2) | Measured, **not built** |
+| Ingest — 6 stations | **Built · deployed · in daily use** |
+| ICP gate | **Built · swept** |
+| Dispatch — prepare/execute | **Built · rebuilt for size · in daily use** |
+| Pre-flight gate | **Built · runs inside every execute** |
+| Event ingress — both providers | **Built · deployed** |
+| Copy system (3 skills) | **Built · calibrated over 4 batches** |
+| Account supply (TAM pull, classification) | **Done once, manually** |
+| **`tools/planner/`** — daily order → batch | **Designed, not built** |
+| **`tools/research/`** — cheap hook pipeline | **Designed, not built** |
+| Account restock mechanism | **Designed, not built** |
+| Hive agent calling the tools | Specced, never registered |
 | Deal auto-create on positive reply | Not started |
-| HeyReach historical backfill | Not started |
-
-Original 26-task list: **22 done.** The four open are queue refill, the 10,118
-stuck enrollments (now a one-off backfill, since the closer exists), deal
-auto-create, and the HeyReach backfill.
 
 ---
 
 ## 6 · Resume — in order
 
-**Me, 2 minutes**
-1. **Commit everything.** Three weeks of code and evidence exist in one place.
+**You, ~10 minutes — these block the planner build**
 
-**You, ~10 minutes**
-2. **Assign mailboxes** to the 8 PM campaigns in Instantly. Nothing can send
-   until this happens. ~225 warmed accounts available; ~6 per campaign covers
-   the volume
-3. **Check Instantly billing** — the API showed 15,086 credits but null plan
-   metadata on 08-31. The account-layer economics assume the 20k-credit plan
-   renews
-4. **Subscribe to the free Data Axle PM dataset** in AWS Data Exchange —
-   a 5-minute console click, outstanding since 08-13
+1. **Define the Partnerships lane.** 100/day is in the plan with no audience
+   and therefore no supply source.
+2. **Define mentorship.** Its own pool with its own criteria, or the "no strong
+   public artifact" remainder of L3/L4?
+3. **Confirm the daily number.** 600 new leads/day on 3-step sequences reaches
+   ~1,800 sends/day by week two against a 1,839/day fleet cap. Hold 600 and
+   accept the ceiling, or size to ~400?
 
-**Then pick one lane** — they're independent, and this is the real fork:
+**Then, in this order**
 
-| Lane | What it does | Cost | State |
-|---|---|---|---|
-| **Accounts** | Build the classify station, import the 16 verified accounts, start moving 9% coverage | ~2 h + credits | Measured 08-13 |
-| **Contacts** | Build the F2 station: 904 held accounts from 1.5 → ~14 people each | ~1 day + **~$66–165** | Measured 08-13 |
-| **Sending** | Wire Hive, run the daily loop on what's already queued | ~1 h | Deployed, idle |
+4. **`tools/planner/`** — read the day's order from the Outreach Planner sheet,
+   fill from inventory, rank the personalisation 200, restock each short lane
+   from ICP accounts, write executed counts back. Half a day.
+5. **`tools/research/`** — five stations, ~5k tokens per hook instead of ~100k.
+   Acceptance test: reproduce batch 4's ten approved hooks. Half a day.
+6. **Fix the Campaigns tab** — the two live campaigns are missing from it, and
+   seven rows carry `Employee_range` typos (11-251 … 11-257 for 11-250).
+7. **Reply to Bridget Goncalves** — the only live conversation.
 
-**Sending is not the constraint** — ~1,840 emails/day of capacity against ~11
-sendable people. It's a choice between the two supply lanes.
-
-**Contacts is the cheaper and better-evidenced lane.** It has measured unit
-economics ($0.005 per usable person), works on accounts already in the CRM, and
-needs no new TAM coverage to pay off: 904 accounts × ~14 people ≈ 12,000 leads
-in the three departments the campaigns are actually written for. Accounts is the
-strategically larger lane but every new account starts empty — it needs the
-contacts station to be worth anything.
-
-The old open question — *"are the people there and unlabelled, or never
-sourced?"* — **is now answered.** 1,019 of 1,337 have no job title at all, so an
-enrich backfill is worth ~34 people. It was never a labelling problem.
+**Sending is still not the constraint.** ~1,839/day of capacity against 782
+free verified people, 14 of whom are L3/L4. The whole game is upstream.
