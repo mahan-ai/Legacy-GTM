@@ -20,13 +20,17 @@ of `tools/ingest/CLAUDE.md` (write gotchas), `history/status.md` (state).
 | **sub_niche** | select, multi | Third-party PM, Owner-operator, PM - General, Residential - Single Family, Residential - Multifamily, HOA / Community Association, Commercial / Retail, Short-Term Rental, Student Housing, Affordable / Section 8, Other | classification swarm | segment key; lane copy applicability. Two taxonomies (operator model + property type) share one field, see `research/sub-niche-strategy-2026-09-06.md` |
 | icp_status | select | In ICP, Borderline, Out - Commercial, Out - HOA, Out - STR, Out - Not PM, Out - Size, Unreachable, Unclassified | TAM website classifier | the verdict per account |
 | icp_fit | select | Strong, Medium, Weak, Not ICP | nothing | unused |
-| account_status | select | Not contacted, In outreach, Engaged, Meeting booked, Customer, Do Not Contact | nothing | where the sweep state belongs; not maintained today |
+| account_status | select | Not contacted, In outreach, Engaged, Meeting booked, Customer, Do Not Contact | nothing | sales-stage field, still unmaintained; not the sweep state — see `sweep_state` below |
 | account_tier | select | A, B, C | nothing | in the segment key, always blank |
 | source_list | text | | ingest | which file or pull the account came from |
 | last_contacted, last_enriched_at | date | | events (partly) | freshness |
 | primary_location | location, SYSTEM | | Attio enrichment | city/state for copy variables |
 | campaign_enrollments, signals | reference, multi | | Attio back-links | |
 | tech_stack, est_installs_mo | select / number | AppFolio, Buildium, ServiceTitan, Aurora, OpenSolar | Solar era | legacy, ignore |
+| **sweep_state** | select | Available, In sequence, Engaged, Cooling, Exhausted, Blocked | nothing (sweep, planner — not built) | the account-sweep state; the sweep and the account picker (`04-decision-layer.md` node 2) read this field and nothing else |
+| **next_sweep** | date | | nothing (sweep, planner — not built) | when a Cooling account becomes Available again |
+| **catch_all** | select | Yes, No, Unknown | nothing (sweep, planner — not built) | domain probe result; companion to `email_convention` |
+| **email_convention** | text | e.g. `first.last`, `flast`, `first` | nothing (sweep, planner — not built) | the learned pattern, so the finder never re-learns it |
 
 ## People — Attio `people`
 
@@ -34,7 +38,7 @@ of `tools/ingest/CLAUDE.md` (write gotchas), `history/status.md` (state).
 |---|---|---|---|---|
 | **name** | personal-name, SYSTEM | first, last, full | ingest, as components via PATCH | `{{firstName}}` in every email. A bare string lands in `first_name` too ("Mitch Walters," incident) |
 | **email_addresses** | email, multi | | ingest, waterfall | the send address. `merge()` replaces the list wholesale; never rewrite when one exists |
-| **email_verification** | select | Verified, Risky, Invalid, Unknown | verifier, bounce events | dispatch requires Verified. **No catch-all value yet** |
+| **email_verification** | select | Verified, Risky, Invalid, Unknown, Catch-all | verifier, bounce events | dispatch requires Verified |
 | **job_title** | text, SYSTEM | | ingest | source of level and role |
 | **target_level** | select | L1, L2, L3, L4 | `enrich.target_level` regex | lane routing; ICP gate requires it |
 | **role_type** | select | Executive / Owner, Operations, Sales & BD, Finance, Property Management, Leasing, Maintenance / Facilities, Admin / Office, Other | enrich | the function half of a slice |
@@ -49,6 +53,10 @@ of `tools/ingest/CLAUDE.md` (write gotchas), `history/status.md` (state).
 | next_eligible, last_touched | date | | nothing | built for cooldown, never wired |
 | department, role_level, email_provider, linkedin_connections | select / number | | nothing | unused |
 | campaign_enrollments, signals, linkedin_activities | reference, multi | | Attio back-links | |
+| **slice** | text | `function/level/approach`, e.g. `Leasing/L2/sales` | `tools/ingest/schema.py backfill-slice`, finder later | makes "4 active per account, distinct slices" a query, not a computation |
+| **bench** | checkbox | | nothing (sweep, planner — not built) | found, not yet sent |
+| **sweep_no** | number | | nothing (sweep, planner — not built) | which sweep the person is reserved for |
+| **hook_status** | select | none, draft, approved, rejected | nothing (sweep, planner — not built) | node 6 of `04-decision-layer.md`, the research trigger |
 
 ## Campaign Enrollments — custom object, one row per person per campaign
 
@@ -76,13 +84,61 @@ Event → field map (`tools/ingest/events.py`): `email_sent` → person.last_con
 | Users, Workspaces | Attio system objects | | not ours |
 | **Campaign queue** (list `campaign_queue` on people) | who is eligible to dispatch | entry per person, no entry fields | written by ingest, drained by dispatch, swept by the ICP gate (`qualify sweep`) |
 
-## What the schema is missing for the account-sweep process (2026-09-13 design)
+## The five sweep fields — created 2026-09-14
 
-1. **Account state for the sweep.** `account_status` exists with sales-stage values. The process needs Available, In sequence, Cooling, Engaged, Exhausted, plus a `next_sweep` date. Reuse the field with new options or add `sweep_state`.
-2. **Slice on the person.** Function × seniority × approach as one value, so "4 active per account, distinct slices" is a query, not a computation.
-3. **Catch-all as an email state.** `email_verification` needs a value for "address built, domain accepts anything" (19% of TAM domains).
-4. **Bench flag on the person.** Found, not yet sent, which sweep it is reserved for.
-5. **Email convention on the account.** The learned pattern (`flast`, `first.last`, …) so the finder never re-learns it, plus the catch-all probe result.
+1. **Account state for the sweep** — `sweep_state` (select) on companies: Available · In sequence · Engaged · Cooling · Exhausted · Blocked. Plus `next_sweep` (date). A new field, not a reuse of `account_status`: `account_status` keeps its sales-stage values and is still unmaintained; the sweep and the account picker read `sweep_state` and nothing else.
+2. **Slice on the person** — `slice` (text), written as `function/level/approach`, e.g. `Leasing/L2/sales`, `Ops/L4/podcast`, `Maintenance/L2/sales`. The function half uses the router's tokens (Ops, Leasing, Maintenance) from `04-decision-layer.md`, not the raw `role_type` value, because `role_type` values contain slashes and because a slice the router cannot route is useless. The approach half is read from the person's `outreach_track` (`OUTREACH_TRACK_TO_APPROACH` in `schema.py`: Direct Sale → sales, Podcast → podcast, Mentorship → mentorship, Content advice → content) — **not** a hardcoded value. It was hardcoded to `"sales"` until the WP2 review (2026-09-14) caught two failures that come from it: the value would have been wrong and permanent for every non-sales person (`slice:already_set` never lets this tool correct one later), and two L3/L4 people at one account in different lanes would collapse onto the same `.../sales` slice, breaking the "distinct slice per active person" rule. Fixed by reading the real lane instead of guessing it.
+3. **Catch-all as an email state** — `Catch-all` added as a fifth option on `email_verification`; the existing Verified / Risky / Invalid / Unknown are untouched. Companion field `catch_all` (select: Yes · No · Unknown) on companies holds the domain probe result.
+4. **Bench flag on the person** — `bench` (checkbox) and `sweep_no` (number).
+5. **Email convention on the account** — `email_convention` (text), e.g. `first.last`, `flast`, `first`.
+6. **Hook status on the person** — `hook_status` (select: none · draft · approved · rejected) on people. This is node 6 of `04-decision-layer.md`, the field the gap list never named but the design implied.
+
+Created by `python3 -m tools.ingest.schema apply --apply` on 2026-09-14 under
+the `decisions.md` authority ("Attio schema: swarm applies it — create-only,
+idempotent script"). The tool is create-only and idempotent — a second run
+changes nothing and says so; `check` re-verifies without writing and now
+genuinely fails (exit 1, `ok: false`) if a field goes missing, gets archived,
+or gets recreated with the wrong type — it used to hardcode `ok: true` and
+always exit 0. Run reports are in `tools/ingest/runs/`, one file per run
+(`<date>-<label>-<HHMMSS>.json`) so two same-day runs can no longer overwrite
+each other's evidence, which is what happened to the creating run above —
+the surviving `2026-09-14-schema-apply.json` under the old naming is actually
+the second, idempotent, `no_changes: true` run.
+
+**Not done, and the L4 story corrected:** the `slice` backfill over existing
+people was measured dry on 2026-09-14 at 3,960 people passing (21,568 with
+`target_level` set, 17,608 stopped) and NOT applied — it is over the
+3,000-person gate on `backfill-slice --apply`. Open for Luka: raise the gate,
+or run it as-is once he says go.
+
+That 3,960/17,608 split was measured **before** the WP2 review fix above, when
+`approach` was still hardcoded to `"sales"` and every L4 person (17,315 of the
+17,608 stopped) was blanket-deferred with `slice:level_deferred` because there
+was no way to represent a podcast or mentorship slice at all. L4 is not a
+fringe band to defer — `enrich.py` assigns it to owner/founder/principal/CEO
+titles, and that population is exactly who podcast and mentorship route to
+(`04-decision-layer.md`: "~10 L4 to podcast/mentorship", "the L3/L4 pool is
+split 50/50 between the two lanes"). Post-fix, `slice_for` computes a real
+slice for an L4 person once their `outreach_track` is set (e.g.
+`Ops/L4/podcast`); an L4 with no `outreach_track` yet stops at
+`slice:no_outreach_track` instead — the research pass hasn't reached them,
+not "held back on purpose." Re-running the dry backfill after the research
+pass has written `outreach_track` will show a different, likely much larger,
+passing count than 3,960.
+
+**Open issue for Luka — "Advisor" vs "Mentorship":** `outreach_track`'s live
+options (pulled above) include both "Mentorship" and "Advisor" as separate
+values, but only the two live personalised-lane campaigns are named
+`podcast-invite` and `advisor-invite` (see `tools/ingest/instantly_setup.py`
+and the 2026-09-08 cross-lane-exclusion incident), while every design doc
+(`04-decision-layer.md`, `decisions.md`) calls that second lane "mentorship"
+and never mentions "Advisor." `schema.py`'s `OUTREACH_TRACK_TO_APPROACH` map
+deliberately leaves "Advisor" unmapped rather than guess it means
+"mentorship" — a wrong guess would burn a permanent, uncorrectable slice into
+every Advisor-tracked person once `backfill-slice` runs. Luka's call: is
+"Advisor" the old name for the same lane as "Mentorship" (fold it into the
+`mentorship` approach token), or a distinct fifth lane the Campaigns tab
+doesn't route yet?
 
 ## Re-pull
 

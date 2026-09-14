@@ -17,7 +17,7 @@ Rules:
 |---|---|---|---|
 | WP0 Decisions | done | `decisions.md`, commit `bc16cd5` | |
 | WP1 The law | in progress, wave-1 workflow | | gate green → commit |
-| WP2 Schema | in progress, wave-1 workflow | | check output → commit → update 01-crm-schema |
+| WP2 Schema | **done** | gate green; `schema check` 8/8 attributes, 14/14 options in production Attio; 31 schema tests + 20 ingest tests green; reports `tools/ingest/runs/2026-09-14-schema-*.json` | slice backfill deferred to WP4/WP5 (dry run: 3,960 of 21,568 would be set; L4 approach not decidable yet) |
 | WP3 Finder | not started | | after WP1, WP2 |
 | WP4 Ingest mods | not started | | after WP1, WP2 |
 | WP5 Planner | not started | | after WP2, WP4 |

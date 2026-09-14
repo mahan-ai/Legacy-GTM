@@ -10,13 +10,13 @@ is complete.
 | Node | Status | Note |
 |---|---|---|
 | Accounts: domains, linkedin, employee_range, niche, sub_niche, icp_status | Built | size still weak on TAM imports |
-| Account sweep state + next_sweep date | Designed | reuse `account_status` with new options or add `sweep_state` |
-| Account email convention + catch-all result | Designed | written by the finder, read by the convention step |
+| Account sweep state + next_sweep date | Built | `sweep_state` (Available, In sequence, Engaged, Cooling, Exhausted, Blocked) + `next_sweep`, WP2 2026-09-14 |
+| Account email convention + catch-all result | Built | `email_convention` text + `catch_all` select (Yes, No, Unknown), WP2 |
 | People: name components, email, email_verification, job_title, target_level, role_type, seniority, outreach_track, hook, evidence, do_not_contact | Built | |
-| People: slice | Designed | function × seniority × approach, one value |
-| People: bench flag + sweep number | Designed | |
-| People: hook_status (draft / approved / rejected) | Designed | the contract between Personalize and the Gate |
-| email_verification: catch-all value | Designed | third state next to Verified / Invalid |
+| People: slice | Built, backfill pending | `slice` text; dry backfill would set 3,960 of 21,568, held until the planner assigns approach for L4 |
+| People: bench flag + sweep number | Built | `bench` checkbox + `sweep_no` number, WP2 |
+| People: hook_status | Built | select none / draft / approved / rejected, WP2 |
+| email_verification: catch-all value | Built | option `Catch-all` added, WP2 |
 | Campaign Enrollments object + event writes | Built | |
 | Campaign queue list | Built | |
 | Deals auto-created on positive reply | Designed | WP9; positive reply → Engaged + Attio task + Slack DM |
@@ -77,9 +77,9 @@ is complete.
 
 | Status | Count |
 |---|---|
-| Built | 8 |
+| Built | 14 |
 | Needs modification | 8 |
-| Designed | 19 |
+| Designed | 13 |
 | TBD | 0, all decided 2026-09-14 (`decisions.md`) |
 
 Not on this board yet: post-reply system, 3-week sweep as its own section,

@@ -13,6 +13,10 @@ The append behaviour is the nastier one: a wrong value added to a multiselect by
 PATCH cannot be removed by another PATCH, only by a PUT that rewrites the whole
 list. So `merge()` — the default for ingest writes — deliberately uses PUT by
 record id, and `resolve_by()` exists purely to *find* records, never to write.
+
+Schema writes (attributes and their options) are a fourth, separate write
+family, further down in a block of their own: create-only, no update path at
+all, because an Attio option title can only be archived by a human in the UI.
 """
 from __future__ import annotations
 
@@ -202,6 +206,63 @@ class Attio:
             self.writes_skipped += 1
             return None
         return self._request("POST", f"/objects/{obj}/records", {"data": {"values": values}})
+
+    # ---------------------------------------------------------------- schema
+
+    # Create-only, deliberately: an option title, once created, can only be
+    # archived by a human in the Attio UI — there is no un-create — so nothing
+    # in this block archives, deletes, renames or PATCHes an attribute or an
+    # option. If a value needs to go away, that is a person in the UI, not a
+    # script.
+    #
+    # `create_attribute`'s `spec` is the full body Attio expects for a
+    # create, and a 400 here gives no help figuring out which key was missing
+    # — send every one of them, including the ones that look optional:
+    #   {"title": str, "description": str, "api_slug": str, "type": str,
+    #    "is_multiselect": bool, "is_required": False, "is_unique": False,
+    #    "default_value": None, "config": {}}
+    # `type` is one of: text, select, date, checkbox, number.
+
+    def attributes(self, obj: str) -> dict[str, dict]:
+        """Every attribute on an object, keyed by api_slug — archived ones
+        included, because the caller (the schema `check`) needs `is_archived`
+        to tell a gap that was never filled from one that was filled and then
+        archived by a human; filtering here would hide that difference.
+
+        Attio returns the whole set in one page today and this endpoint's
+        response carries no cursor to say otherwise, so one request is all
+        this does; there is nothing to page against yet.
+        """
+        data = self._request("GET", f"/objects/{obj}/attributes")["data"]
+        return {a["api_slug"]: a for a in data}
+
+    def attribute_options(self, obj: str, slug: str) -> dict[str, dict]:
+        """Every option on a select attribute, keyed by title — archived
+        options included, same reasoning as `attributes()`.
+
+        Raises AttioError untouched (including on a 404) so the caller can
+        tell "attribute doesn't exist" from "attribute exists, no options".
+        """
+        data = self._request("GET", f"/objects/{obj}/attributes/{slug}/options")["data"]
+        return {o["title"]: o for o in data}
+
+    def create_attribute(self, obj: str, spec: dict) -> dict | None:
+        """Create one attribute. `spec` is the full body — see the comment
+        above this block for every key Attio requires.
+        """
+        if self.dry_run:
+            self.writes_skipped += 1
+            return None
+        return self._request("POST", f"/objects/{obj}/attributes", {"data": spec})
+
+    def create_option(self, obj: str, slug: str, title: str) -> dict | None:
+        """Create one option on an existing select attribute."""
+        if self.dry_run:
+            self.writes_skipped += 1
+            return None
+        return self._request(
+            "POST", f"/objects/{obj}/attributes/{slug}/options", {"data": {"title": title}}
+        )
 
     # ----------------------------------------------------------------- helpers
 
