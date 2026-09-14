@@ -12,9 +12,14 @@ write happens inside a `tempfile.TemporaryDirectory()`.
 
 Groups, matching the plan's fixture list:
   INT-1..INT-10  intake's precedence chain and its two flags
-  DIS-1..DIS-7   discover's four stops, its one flag, and two "don't miscode
-                 this" cases (a query that returns nothing isn't an error;
-                 a mid-person budget death isn't a first-query one)
+  EXA-1..EXA-3   exa.py's own pure credits-refusal classification (402,
+                 NO_MORE_CREDITS/"credits limit" bodies, and the negative
+                 case) — tested directly, never via urllib or the network
+  DIS-1..DIS-10  discover's stops, its one flag, two "don't miscode this"
+                 cases (a query that returns nothing isn't an error; a
+                 mid-person budget death isn't a first-query one), the
+                 vendor-message detail on api_error/credits_exhausted, and
+                 the cross-person short-circuit once credits are exhausted
   VOC-1..VOC-3   the closed vocabulary itself: ledger(), the stage-key
                  shape, and the exact codes
   REP-1..REP-2   the run directory / state.json contract and a real,
@@ -33,7 +38,8 @@ import tempfile
 from ..ingest.ledger import LedgerError, Stage
 from ..ingest.report import now_iso, write_report
 from . import discover as discover_mod
-from .exa import Exa, ExaError
+from . import exa as exa_mod
+from .exa import Exa, ExaCreditsExhausted, ExaError
 from .intake import detect_shape, enrich_from_attio, intake, parse_source
 from .reasons import FLAGS, REASONS, RESEARCH_STAGES
 from .reasons import ledger as build_ledger
@@ -287,6 +293,27 @@ def test_intake_fixtures() -> None:
     check('plan INT-9: detail carries "Advisor"', stage._stopped[0].detail, 'Advisor')
 
 
+# --------------------------------------------------------------- EXA-1..EXA-3
+
+def test_exa_credits_classification() -> None:
+    """`_is_credits_refusal` is exa.py's own pure classification of a
+    vendor credits refusal — called directly here, never through urllib or
+    the network (exa.py's rule), so the exact defect that slipped through
+    on 2026-09-14 (a 402 body carrying NO_MORE_CREDITS) is pinned down at
+    the source, not just at whatever discover.py happens to do with it."""
+    check('EXA-1 HTTP 402 is always a credits refusal, any body',
+          exa_mod._is_credits_refusal(402, 'anything, even unrelated text'), True)
+    check('EXA-2 a NO_MORE_CREDITS tag in the body is a credits refusal '
+          'even on a non-402 status',
+          exa_mod._is_credits_refusal(400, '{"tag":"NO_MORE_CREDITS"}'), True)
+    check('EXA-2 "credits limit" phrasing is a credits refusal too',
+          exa_mod._is_credits_refusal(429, 'You have exceeded your credits limit.'), True)
+    check('EXA-3 a genuine 500 with an unrelated body is not a credits refusal',
+          exa_mod._is_credits_refusal(500, 'Internal Server Error'), False)
+    check('EXA-3 a genuine 404 with an unrelated body is not a credits refusal',
+          exa_mod._is_credits_refusal(404, 'Not Found'), False)
+
+
 # ------------------------------------------------------- discover: pure helpers
 
 def test_discover_helpers() -> None:
@@ -477,6 +504,75 @@ def test_discover_stage_fixtures() -> None:
         check('DIS-7 not miscoded as budget_exhausted', p.key in stage._stopped_ids, False)
         check('DIS-7 passes on the hits it did collect', p.key in stage._passed, True)
 
+        # DIS-8: Exa refuses this person's very first query for lack of
+        # credits (the 2026-09-14 defect: a 402 body carrying NO_MORE_CREDITS)
+        # -> a distinct stop, never discover:api_error, and the vendor's own
+        # message travels through as the stop's detail rather than an empty
+        # string. Also proves the within-person short-circuit: a credits
+        # refusal on query 1 must not spend the remaining four shapes.
+        stage = Stage('discover', REASONS['discover'], FLAGS['discover'])
+        state = _fresh_state()
+        p = _mk_person('dis-8', name='Jordan Vasquez')
+        _seed(state, p)
+        vendor_msg = ('{"error":"You have exceeded your credits limit...",'
+                       '"tag":"NO_MORE_CREDITS"}')
+        exa = _FakeExa([ExaCreditsExhausted(vendor_msg)])
+        discover_mod.discover([p], exa, run, stage, state)
+        check('DIS-8 credits_exhausted stops, not api_error',
+              stage._stopped[0].reason, 'discover:credits_exhausted')
+        check('DIS-8 detail carries the vendor message verbatim',
+              stage._stopped[0].detail, vendor_msg)
+        check('DIS-8 stops after the first query - no hammering this '
+              "person's own remaining shapes", len(exa.calls), 1)
+
+        # DIS-9: every query raises a generic (non-credits) ExaError, as a
+        # 500 would -> discover:api_error same as DIS-2, but now also
+        # proving the vendor's error text travels through as the stop's
+        # detail instead of being dropped on the floor.
+        stage = Stage('discover', REASONS['discover'], FLAGS['discover'])
+        state = _fresh_state()
+        p = _mk_person('dis-9', name='Jordan Vasquez')
+        _seed(state, p)
+        server_msg = 'POST /search -> 500: Internal Server Error'
+        exa = _FakeExa([ExaError(server_msg)] * 5)
+        discover_mod.discover([p], exa, run, stage, state)
+        check('DIS-9 api_error stops', stage._stopped[0].reason, 'discover:api_error')
+        check('DIS-9 detail carries str(e)', stage._stopped[0].detail, server_msg)
+
+        # DIS-10: once one person's call comes back credits-exhausted, every
+        # later person in the SAME discover() call is stopped the same way
+        # without one further call to Exa - tools/CLAUDE.md's "instead of
+        # hammering the API" for the credits case. Only one step is queued
+        # in the fake, so if the short-circuit ever regressed, _FakeExa
+        # would fall back to returning [] for people 2 and 3 (its documented
+        # past-the-end behaviour) rather than raising again — which would
+        # silently miscode them as discover:empty_pack instead. Checking
+        # both the reasons AND the call count catches that regression
+        # either way.
+        stage = Stage('discover', REASONS['discover'], FLAGS['discover'])
+        state = _fresh_state()
+        p1 = _mk_person('dis-10-a', name='Jordan Vasquez')
+        p2 = _mk_person('dis-10-b', name='Alex Rivera')
+        p3 = _mk_person('dis-10-c', name='Sam Okafor')
+        for person in (p1, p2, p3):
+            _seed(state, person)
+        vendor_msg2 = 'You have exceeded your credits limit...'
+        exa = _FakeExa([ExaCreditsExhausted(vendor_msg2)])
+        discover_mod.discover([p1, p2, p3], exa, run, stage, state)
+        reasons = {s.id: s.reason for s in stage._stopped}
+        details = {s.id: s.detail for s in stage._stopped}
+        check('DIS-10 all three stopped credits_exhausted', reasons, {
+            p1.key: 'discover:credits_exhausted',
+            p2.key: 'discover:credits_exhausted',
+            p3.key: 'discover:credits_exhausted',
+        })
+        check('DIS-10 all three carry the same vendor detail', details, {
+            p1.key: vendor_msg2, p2.key: vendor_msg2, p3.key: vendor_msg2,
+        })
+        check('DIS-10 Exa was called exactly once total across all three '
+              'people - no hammering', len(exa.calls), 1)
+        check('DIS-10 ledger still balances', stage.balance(), None)
+
 
 # ------------------------------------------------------------- VOC-1..VOC-3
 
@@ -501,7 +597,8 @@ def test_vocabulary_shape() -> None:
         'intake': {'intake:hook_approved', 'intake:other_lane', 'intake:not_target_level',
                    'intake:duplicate', 'intake:no_name', 'intake:no_company'},
         'discover': {'discover:empty_pack', 'discover:api_error',
-                     'discover:budget_exhausted', 'discover:no_query'},
+                     'discover:budget_exhausted', 'discover:no_query',
+                     'discover:credits_exhausted'},
         'identify': {'identify:no_match', 'identify:collision',
                      'identify:unparseable_response', 'identify:not_in_response'},
         'tier': set(),
@@ -655,6 +752,7 @@ def test_answer_key_hygiene() -> None:
 TESTS = (
     test_parse_source_shapes,
     test_intake_fixtures,
+    test_exa_credits_classification,
     test_discover_helpers,
     test_discover_stage_fixtures,
     test_vocabulary_shape,
@@ -672,7 +770,7 @@ def main() -> int:
             print(f"  - {f}\n")
         return 1
     print("all research spine tests passed "
-          "(INT-1..10, DIS-1..7, VOC-1..3, REP-1..2, answer-key)")
+          "(INT-1..10, EXA-1..3, DIS-1..10, VOC-1..3, REP-1..2, answer-key)")
     return 0
 
 

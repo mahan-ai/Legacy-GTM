@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 import os
 
-from .exa import Exa, ExaError
+from .exa import Exa, ExaCreditsExhausted, ExaError
 from .state import Person, RunDir, stop_row
 from ..ingest.ledger import Stage
 
@@ -138,7 +138,13 @@ def discover(people: list[Person], exa: Exa, run: RunDir, stage: Stage, state: d
     context/process/05-personalize.md:
 
     - `queries_for` produced no non-empty query          -> discover:no_query
-    - every one of this person's queries raised           -> discover:api_error
+    - Exa refused a query for lack of credits             -> discover:credits_exhausted
+      (detail = the vendor's own message, verbatim; the first time this
+      happens, every remaining person in this call is stopped the same way
+      without another call to Exa — a credits refusal never improves by
+      hammering it again)
+    - every one of this person's queries raised, none of  -> discover:api_error
+      them a credits refusal                                (detail = str(e) of the last one)
     - the budget was already exhausted at the first query -> discover:budget_exhausted
     - every query ran but the pack has zero hits          -> discover:empty_pack
       (the key is also appended to `state['dig_list']`)
@@ -150,6 +156,10 @@ def discover(people: list[Person], exa: Exa, run: RunDir, stage: Stage, state: d
     """
     stage.arrive(people)
     packs: dict[str, dict] = {}
+    # Set on the first ExaCreditsExhausted this call sees; once set, every
+    # later person is stopped without touching Exa again (never re-checked
+    # against the live API — a workspace does not refill mid-run).
+    credits_detail: str | None = None
 
     for p in people:
         key = p.key
@@ -159,18 +169,37 @@ def discover(people: list[Person], exa: Exa, run: RunDir, stage: Stage, state: d
             stop_row(state, key, 'discover', 'discover:no_query')
             continue
 
+        if credits_detail is not None:
+            stage.stop(p, 'discover:credits_exhausted', credits_detail)
+            stop_row(state, key, 'discover', 'discover:credits_exhausted', credits_detail)
+            continue
+
         hits_by_shape: dict[str, list[dict]] = {}
         errors = 0
         budget_exhausted_first = False
+        last_error_detail = ''
+        hit_credits = False
 
         for i, (shape, q) in enumerate(queries):
             try:
                 hits_by_shape[shape] = exa.search(q)
                 state['cost']['exa_searches'] = state['cost'].get('exa_searches', 0) + 1
+            except ExaCreditsExhausted as e:
+                errors += 1
+                last_error_detail = str(e)
+                hit_credits = True
+                break  # every remaining shape would fail the same vendor refusal
             except ExaError as e:
                 errors += 1
+                last_error_detail = str(e)
                 if i == 0 and 'budget exhausted' in str(e):
                     budget_exhausted_first = True
+
+        if hit_credits:
+            credits_detail = last_error_detail  # short-circuits every later person too
+            stage.stop(p, 'discover:credits_exhausted', last_error_detail)
+            stop_row(state, key, 'discover', 'discover:credits_exhausted', last_error_detail)
+            continue
 
         if budget_exhausted_first:
             stage.stop(p, 'discover:budget_exhausted')
@@ -178,8 +207,8 @@ def discover(people: list[Person], exa: Exa, run: RunDir, stage: Stage, state: d
             continue
 
         if errors == len(queries):
-            stage.stop(p, 'discover:api_error')
-            stop_row(state, key, 'discover', 'discover:api_error')
+            stage.stop(p, 'discover:api_error', last_error_detail)
+            stop_row(state, key, 'discover', 'discover:api_error', last_error_detail)
             continue
 
         pack = build_pack(p, hits_by_shape)

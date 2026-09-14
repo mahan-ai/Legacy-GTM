@@ -31,6 +31,7 @@ REASONS: dict[str, frozenset[str]] = {
         'discover:api_error',
         'discover:budget_exhausted',
         'discover:no_query',
+        'discover:credits_exhausted',
     }),
     'identify': frozenset({
         'identify:no_match',

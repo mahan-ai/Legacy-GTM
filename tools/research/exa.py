@@ -44,6 +44,22 @@ class ExaError(RuntimeError):
     refusal. Never carries the API key."""
 
 
+class ExaCreditsExhausted(ExaError):
+    """Raised when Exa refuses a call because the workspace is out of
+    credits: HTTP 402, or a body mentioning NO_MORE_CREDITS or "credits
+    limit" on any status. A distinct type from ExaError on purpose — this
+    is the vendor refusing to bill the call, not the API malfunctioning,
+    so a caller must never fold it into a generic api_error stop. Carries
+    the vendor's response body text verbatim as its message."""
+
+
+def _is_credits_refusal(code: int, body: str) -> bool:
+    """Pure, so the classification is testable without urllib or the
+    network (this module's rule: never monkeypatch urllib to fake a
+    response)."""
+    return code == 402 or 'NO_MORE_CREDITS' in body or 'credits limit' in body
+
+
 class _Limiter:
     """Minimum-interval throttle. Cheap, and enough for a batch job."""
 
@@ -107,6 +123,9 @@ class Exa:
                 break
             except urllib.error.HTTPError as e:
                 detail = e.read().decode(errors='replace')[:300]
+                if _is_credits_refusal(e.code, detail):
+                    self.errors += 1
+                    raise ExaCreditsExhausted(detail) from None
                 if e.code == 429 or e.code >= 500:
                     last = f'{e.code}: {detail}'
                     time.sleep(min(2 ** attempt, 15))
