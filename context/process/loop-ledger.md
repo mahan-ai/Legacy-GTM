@@ -26,7 +26,7 @@ Rules:
 | WP8 Whole loop | not started | | after WP3–WP7; live only on Luka's go |
 | WP9 Sweep + post-reply | not started | | after WP8 |
 
-Wave: 1 running since 2026-09-14 18:50 Dubai · Last commit: `bc16cd5` · Last push: 2026-09-14 · Live sends approved: none
+Wave: 1 running since 2026-09-14 18:50 Dubai · Last commit: `eac75fb` · Last push: 2026-09-14 · Live sends approved: none
 
 ## Log
 
@@ -34,3 +34,4 @@ Wave: 1 running since 2026-09-14 18:50 Dubai · Last commit: `bc16cd5` · Last p
 |---|---|---|---|---|
 | 2026-09-14 18:40 | WP0 | decisions taken in the grill, folded into the plan, everything committed and pushed | commit `bc16cd5` | start Wave 1: WP1, WP2, WP6 setup in parallel |
 | 2026-09-14 18:50 | WP1, WP2, WP6a | wave-1 workflow launched: three packages in parallel, design → implement → test → review → gate, max 3 rounds each; WP6b (preflight/events code) deferred until WP1 lands to avoid editing the same files concurrently | workflow wave-1, ledger commit `d5cbf73` | on completion: run acceptance myself, commit per WP, rewrite State |
+| 2026-09-14 20:05 | WP2 | gate green, verified by me (check 8/8 + 14/14, tests green), committed | commit `eac75fb` | WP1 and WP6a gates pending in wave-1 |
