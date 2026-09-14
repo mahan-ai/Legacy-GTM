@@ -1,0 +1,60 @@
+{
+  "tool": "campaigns-tab-hygiene",
+  "run_id": "2026-09-14-campaigns-tab",
+  "method": "direct ~/bin/gsheets calls (crm@naironai.com); no new Python module, per scope guardrail",
+  "sheet_id": "1kQGmoW1n1RA4n_nzf9867MzVTI272-hhx_TMU48no90",
+  "tab": "Campaigns",
+  "started": "2026-09-14T00:00:00Z",
+  "ended": "2026-09-14T00:00:00Z",
+  "anchor_check": "column A on every planned row read via Campaigns!A1:J60 before any write; every row matched the expected name from the unit instructions, so no cell was skipped with tab:row_not_found",
+  "changes": [
+    {"cell": "A27", "before": "podcast/L4/Owner/11-250", "after": "podcast/L4/Owner/11-250/podcast", "reason": "append approach token"},
+    {"cell": "A28", "before": "podcast/Ops/L3/Head/11-250", "after": "podcast/Ops/L3/Head/11-250/podcast", "reason": "append approach token"},
+    {"cell": "A29", "before": "podcast/Leasing/L3/Head/11-250", "after": "podcast/Leasing/L3/Head/11-250/podcast", "reason": "append approach token"},
+    {"cell": "A30", "before": "podcast/Maintence/L3/Head/11-250", "after": "podcast/Maintenance/L3/Head/11-250/podcast", "reason": "spelling fix Maintence->Maintenance, then append approach token"},
+    {"cell": "A32", "before": "mentorship/L4/Owner/11-250", "after": "mentorship/L4/Owner/11-250/mentorship", "reason": "append approach token"},
+    {"cell": "A33", "before": "mentorship/Ops/L3/Head/11-250", "after": "mentorship/Ops/L3/Head/11-250/mentorship", "reason": "append approach token"},
+    {"cell": "A34", "before": "mentorship/Leasing/L3/Head/11-250", "after": "mentorship/Leasing/L3/Head/11-250/mentorship", "reason": "append approach token"},
+    {"cell": "A35", "before": "mentorship/Maintence/L3/Head/11-250", "after": "mentorship/Maintenance/L3/Head/11-250/mentorship", "reason": "spelling fix Maintence->Maintenance, then append approach token"},
+    {"cell": "A37", "before": "content/Ops/L2/Manager/11-250", "after": "content/Ops/L2/Manager/11-250/content", "reason": "append approach token"},
+    {"cell": "A38", "before": "content/Leasing/L2/Manager/11-250", "after": "content/Leasing/L2/Manager/11-250/content", "reason": "append approach token"},
+    {"cell": "A39", "before": "content/Maintence/L2/Coordinator/11-250", "after": "content/Maintenance/L2/Coordinator/11-250/content", "reason": "spelling fix Maintence->Maintenance, then append approach token"},
+    {"cell": "F23", "before": "Coordinator", "after": "Supervisor", "reason": "L2 maintenance persona fix"},
+    {"cell": "F24", "before": "Coordinator", "after": "Supervisor", "reason": "L2 maintenance persona fix"},
+    {"cell": "F25", "before": "Coordinator", "after": "Supervisor", "reason": "L2 maintenance persona fix"},
+    {"cell": "B27", "before": "", "after": "67ddb0cb-0c08-4829-a05d-6a653f47fe83", "reason": "podcast campaign id"},
+    {"cell": "B28", "before": "", "after": "67ddb0cb-0c08-4829-a05d-6a653f47fe83", "reason": "podcast campaign id"},
+    {"cell": "B29", "before": "", "after": "67ddb0cb-0c08-4829-a05d-6a653f47fe83", "reason": "podcast campaign id"},
+    {"cell": "B30", "before": "", "after": "67ddb0cb-0c08-4829-a05d-6a653f47fe83", "reason": "podcast campaign id"},
+    {"cell": "B32", "before": "", "after": "98fdb0d1-7236-499d-9efd-561041d30ee0", "reason": "mentorship campaign id"},
+    {"cell": "B33", "before": "", "after": "98fdb0d1-7236-499d-9efd-561041d30ee0", "reason": "mentorship campaign id"},
+    {"cell": "B34", "before": "", "after": "98fdb0d1-7236-499d-9efd-561041d30ee0", "reason": "mentorship campaign id"},
+    {"cell": "B35", "before": "", "after": "98fdb0d1-7236-499d-9efd-561041d30ee0", "reason": "mentorship campaign id"},
+    {"cell": "I27", "before": "", "after": "firstName, outreach_hook", "reason": "required vars rule: empty -> firstName, outreach_hook"},
+    {"cell": "I28", "before": "", "after": "firstName, outreach_hook", "reason": "required vars rule: empty -> firstName, outreach_hook"},
+    {"cell": "I29", "before": "", "after": "firstName, outreach_hook", "reason": "required vars rule: empty -> firstName, outreach_hook"},
+    {"cell": "I30", "before": "", "after": "firstName, outreach_hook", "reason": "required vars rule: empty -> firstName, outreach_hook"},
+    {"cell": "I32", "before": "", "after": "firstName, outreach_hook", "reason": "required vars rule: empty -> firstName, outreach_hook"},
+    {"cell": "I33", "before": "", "after": "firstName, outreach_hook", "reason": "required vars rule: empty -> firstName, outreach_hook"},
+    {"cell": "I34", "before": "", "after": "firstName, outreach_hook", "reason": "required vars rule: empty -> firstName, outreach_hook"},
+    {"cell": "I35", "before": "", "after": "firstName, outreach_hook", "reason": "required vars rule: empty -> firstName, outreach_hook"}
+  ],
+  "column_j_check": "asserted before applying: none of the 30 planned cells are in column J; readback confirms J untouched (rows 27-39 still carry no live value)",
+  "stages": [
+    {
+      "name": "cells",
+      "arrived": 30,
+      "passed": 30,
+      "stopped": []
+    }
+  ],
+  "balanced": true,
+  "readback_confirmed": true,
+  "gsheets_calls": 9,
+  "open_issues": [
+    "rows 23-25 keep 'Coordinator' inside the NAME (column A) while their persona (column F) is now Supervisor, and row 39's name says Coordinator while its persona already said Supervisor; the live Instantly campaigns are named 'Maintenance/l2/supervisor/...' — Luka should decide whether the tab names follow suit",
+    "use-case column H holds two tokens on sales rows ('11-250/owner-reporting') and '-' on non-sales rows, a different format from the last-token convention just applied to column A on non-sales rows",
+    "the tab will now say '.../11-250/podcast' while the live campaign is named 'PM/2026-09/podcast-invite'; dispatch.use_case_token reads the INSTANTLY campaign name, not the tab, so the real re-entry key is 'podcast-invite' — the tab's last token is documentation, not the routing key",
+    "tab row 20 (sales/Leasing/L2/Manager/11-250/owner-report) says use case 'owner-report' but the live campaign id 63578018 is named '.../dom-owner-report'"
+  ]
+}

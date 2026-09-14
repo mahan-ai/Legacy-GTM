@@ -43,8 +43,11 @@ from dataclasses import dataclass, field
 from datetime import date
 
 from .attio import Attio
+from .ledger import Ledger, LedgerError
 from .qualify import load_icp
 from .queue import LIST_NAME, LIST_SLUG
+from .reasons import FLAGS, PREFLIGHT_PRECEDENCE, REASONS
+from .report import build_report, now_iso, write_report
 from .segment import flatten, key_and_facts
 
 PEOPLE = "people"
@@ -160,6 +163,48 @@ class Instantly:
             return True
         self._request("POST", "/leads", {"campaign": campaign_id, **lead})
         return True
+
+    def campaigns(self) -> list[dict]:
+        """Every campaign in the workspace, full objects. Paginated exactly
+        like `accounts()` — same cursor, same quoting, same stop condition —
+        because `instantly_setup` cross-checks its hardcoded PM_CAMPAIGNS
+        dict against this list and the two pagers must never drift apart."""
+        if not self.api_key:
+            return []
+        out: list[dict] = []
+        cursor, seen = None, set()
+        while True:
+            path = "/campaigns?limit=100"
+            if cursor:
+                # Same cursor hazard as accounts(): it carries '&' and '@'.
+                path += "&starting_after=" + urllib.parse.quote(cursor, safe="")
+            page = self._request("GET", path)
+            items = page.get("items") or []
+            out.extend(items)
+            cursor = page.get("next_starting_after")
+            if not cursor or not items or cursor in seen:
+                return out
+            seen.add(cursor)
+
+    def campaign_analytics(self) -> list[dict]:
+        """Per-campaign lead and contact counts. VERIFIED: a bare JSON list
+        ({campaign_id, campaign_name, leads_count, contacted_count, ...}) —
+        unlike every other list endpoint here, this one is not paginated."""
+        if not self.api_key:
+            return []
+        return self._request("GET", "/campaigns/analytics")
+
+    def update_campaign(self, campaign_id: str, patch: dict) -> dict:
+        """PATCH the campaign (VERIFIED route: POST and PUT both 404 on
+        this endpoint). The never-activate invariant lives here, in the
+        client, first line, non-negotiable — so no caller, present or
+        future, can PATCH a status through this method."""
+        if "status" in patch:
+            raise ValueError("update_campaign refuses a 'status' key: "
+                             "campaigns are never activated or paused from here")
+        if self.dry_run or not self.api_key:
+            return {"dry_run": True, "id": campaign_id, "patch": patch}
+        return self._request("PATCH", f"/campaigns/{campaign_id}", patch)
 
 
 # ──────────────────────────────────────────────────────────────────── sweeping
@@ -310,12 +355,19 @@ class Dispatcher:
                 return self._list_id
         return None
 
-    def sweep(self, progress=None) -> list[Queued]:
+    def sweep(self, progress=None, ledger=None) -> list[Queued]:
         """Everyone currently on the Campaign queue list.
 
         Returns empty rather than raising when the list doesn't exist — that is
         the state of a workspace where ingest has never staged anyone, and it
         is a report, not a crash.
+
+        `ledger` is the `dispatch` ledger stage, optional so `prepare()` and
+        every other caller stays untouched. When given, every queue entry
+        *arrives* here — a queue entry is the unit that can vanish, not the
+        person — and an entry pointing at a deleted record is decided right
+        here (`dispatch:ghost_entry`), since nothing downstream ever sees it.
+        `execute()` decides everyone who does come back.
         """
         say = progress or (lambda m: None)
         list_id = self._queue_list_id()
@@ -339,6 +391,8 @@ class Dispatcher:
         # 38k people to pick out 3k was ~10 minutes of rate-limited paging).
         entry_by_person = {e["parent_record_id"]: e["id"]["entry_id"]
                            for e in entries if e.get("parent_record_id")}
+        if ledger is not None:
+            ledger.arrive(list(entry_by_person.keys()))
         say(f"loading {len(entry_by_person)} queued people")
         people = self.attio.by_ids(PEOPLE, entry_by_person)
         company_ids = set()
@@ -353,6 +407,8 @@ class Dispatcher:
         for pid, entry_id in entry_by_person.items():
             person = people.get(pid)
             if person is None:
+                if ledger is not None:
+                    ledger.stop(pid, "dispatch:ghost_entry")
                 continue          # entry points at a deleted record
             ref = (person.get("values") or {}).get("company") or []
             company = companies.get(ref[0].get("target_record_id")) if ref else None
@@ -429,7 +485,9 @@ class Dispatcher:
 
     # ---------------------------------------------------------------- execute
 
-    def execute(self, routing: dict[str, list[str]], progress=None) -> dict:
+    def execute(self, routing: dict[str, list[str]], progress=None, *,
+                label: str = "dispatch", write_run_report: bool = True,
+                report_dir: str | None = None) -> dict:
         """Take the agent's routing table and make it real.
 
         Order per person is load-bearing: enrollment row FIRST, then the
@@ -442,9 +500,57 @@ class Dispatcher:
         Pre-flight runs first, dry run and apply alike (`preflight.py`): a
         campaign that fails a check receives nobody, a lead that fails is held.
         Dry run differs from apply only in the writes.
+
+        Four ledger stages, in the order a person moves through them:
+        `dispatch` (every queue entry) -> `route` (segment has a live
+        campaign or not) -> `preflight` (the per-lead judge) -> `push` (the
+        actual enroll-and-send). This is a second, itemised view of the exact
+        same decisions the counters above already make — nothing here changes
+        who goes, only what gets written down about it. `execute` never
+        raises `LedgerError`: a Lambda calls this, and a bug in the
+        bookkeeping must never take down a real push. Every ledger call is
+        routed through `_ledger_safe`, which swallows `LedgerError` and lets
+        the resulting imbalance show up in the report instead of a traceback.
         """
         from . import preflight          # preflight imports this module; no cycle at load
         say = progress or (lambda m: None)
+        started = now_iso()
+        led = Ledger("ingest", vocabulary=REASONS, flag_vocabulary=FLAGS)
+        dispatch_stage = led.stage("dispatch")
+        route_stage = led.stage("route", input="dispatch")
+
+        def _ledger_safe(fn, *a, **kw) -> None:
+            try:
+                fn(*a, **kw)
+            except LedgerError as e:
+                say(f"ledger bookkeeping bug (never fatal): {e}")
+
+        def _finish(rep: dict) -> dict:
+            ended = now_iso()
+            cost = {"instantly_pushes": rep.get("pushed", 0)}
+            extra = {
+                "routed": rep.get("routed", 0), "pushed": rep.get("pushed", 0),
+                "exhausted_use_cases": rep.get("exhausted_use_cases", 0),
+                "already_enrolled": rep.get("already_enrolled", 0),
+                "unrouted_people": rep.get("unrouted_people", 0),
+                "held_missing_variables": rep.get("held_missing_variables", 0),
+                "held_preflight": rep.get("held_preflight", 0),
+                "already_in_instantly": rep.get("already_in_instantly", 0),
+            }
+            kwargs = dict(tool="ingest", label=label, ledger=led, started=started,
+                         ended=ended, cost=cost, applied=not self.attio.dry_run,
+                         extra=extra)
+            if write_run_report:
+                path, built = write_report(directory=report_dir, **kwargs)
+            else:
+                path, built = None, build_report(**kwargs)
+            rep["ledger"] = led.to_dict()
+            rep["balanced"] = built["balanced"]
+            rep["unbalanced"] = built["unbalanced"]
+            rep["run_report"] = path
+            rep["ledger_rendered"] = led.render()
+            return rep
+
         plan = normalize_routing(routing)
 
         # Campaign gate: every id judged against Instantly once, up front, and
@@ -479,12 +585,30 @@ class Dispatcher:
             "failures": [],
         }
         if not any(live_plan.values()):
-            # Nothing can receive, so the queue is not worth reading.
+            # Nothing can receive, so the queue is not worth reading — the
+            # size-aware read this module is built around. Nobody is swept,
+            # so nobody arrives at `dispatch` or `route` either: 0 = 0 + 0,
+            # both stages balance with nothing in them. There is no id to
+            # stop a `route:campaign_failed_preflight` against without paying
+            # for the read this branch exists to avoid.
             report["note"] = "no campaign passed pre-flight; queue not read"
             report["preflight"]["leads"]["skipped"] = report["note"]
-            return report
+            return _finish(report)
 
-        queued = self.sweep(say)
+        queued = self.sweep(say, ledger=dispatch_stage)
+
+        # Stage 1, `dispatch`: everyone `sweep` returned already arrived and
+        # had its ghosts stopped; decide the rest of the swept people here —
+        # the same filter `segments` below applies, now recorded per person.
+        for q in queued:
+            if not _email_ok(q.person):
+                if Attio.value(q.person, "linkedin"):
+                    _ledger_safe(dispatch_stage.stop, q.record_id,
+                                "dispatch:waiting_for_heyreach")
+                else:
+                    _ledger_safe(dispatch_stage.stop, q.record_id, "dispatch:no_channel")
+            else:
+                _ledger_safe(dispatch_stage.pass_on, q.record_id)
 
         segments: dict[str, Segment] = {}
         for q in queued:
@@ -492,6 +616,12 @@ class Dispatcher:
                 continue
             key, facts = segment_key(q.person, q.company)
             segments.setdefault(key, Segment(key=key, facts=facts)).people.append(q)
+
+        # Stage 2, `route`: everyone who passed `dispatch` arrives here —
+        # segments, not people, are what fail this stage, so every member of
+        # a dead segment stops under the same code together.
+        _ledger_safe(route_stage.arrive,
+                    [q.record_id for seg in segments.values() for q in seg.people])
 
         # Only the people a live campaign can actually receive are looked at
         # from here on: history and pre-flight both scale with the routing,
@@ -523,6 +653,39 @@ class Dispatcher:
         say(f"pre-flight: {verdict['checked']} leads checked, {len(held)} held, "
             f"{len(dequeue)} already in Instantly")
 
+        # Stage 3, `preflight`: arrives every id in `batch`. A lead failing
+        # several checks stops under the FIRST by `PREFLIGHT_PRECEDENCE`, so
+        # it lands in exactly one bucket; the rest of the story rides in
+        # `detail`. `preflight:email` never fires on this path — stage 1's
+        # `_email_ok` filter already removed anyone it would catch; the code
+        # exists because `preflight.judge_lead` emits it and the standalone
+        # `preflight` CLI (no upstream dispatch filter) reaches it, which
+        # `test_ledger_preflight_email_code` proves with its own fixture.
+        preflight_stage = led.stage("preflight", input="route")
+        _ledger_safe(preflight_stage.arrive, [q.record_id for _, q in batch])
+        fails_by_person: dict[str, list[dict]] = {}
+        for f in verdict["failures"]:
+            fails_by_person.setdefault(f["record_id"], []).append(f)
+        precedence = {code: i for i, code in enumerate(PREFLIGHT_PRECEDENCE)}
+        for rid, fails in fails_by_person.items():
+            fails = sorted(fails, key=lambda f: precedence.get(f["code"], len(PREFLIGHT_PRECEDENCE)))
+            first, rest = fails[0], [f["code"] for f in fails[1:]]
+            detail = first["reason"]
+            if rest:
+                detail += "; also failed: " + ", ".join(rest)
+            _ledger_safe(preflight_stage.stop, rid, f"preflight:{first['code']}", detail)
+        for fl in verdict["flags"]:
+            _ledger_safe(preflight_stage.flag, fl["record_id"], "preflight:icp_flag", fl["reason"])
+        for _, q in batch:
+            if q.record_id not in fails_by_person:
+                _ledger_safe(preflight_stage.pass_on, q.record_id)
+
+        # Stage 4, `push`: arrives everyone who passed `preflight`. People in
+        # `dequeue`/`held` were already decided at stage 3 — this loop's own
+        # `continue` for them means they are never arrived here, so nothing
+        # below may touch them again.
+        push_stage = led.stage("push", input="preflight")
+
         for key, seg in sorted(segments.items(), key=lambda kv: -kv[1].size):
             entry = plan.get(key) or {"campaigns": [], "require": []}
             required = entry["require"]
@@ -530,7 +693,17 @@ class Dispatcher:
             if not cids:
                 report["unrouted_people"] += seg.size
                 report["unrouted_segments"].append({"key": key, "count": seg.size})
+                if key not in plan:
+                    for q in seg.people:
+                        _ledger_safe(route_stage.stop, q.record_id, "route:unrouted_segment")
+                else:
+                    detail = ", ".join(sorted(entry["campaigns"]))
+                    for q in seg.people:
+                        _ledger_safe(route_stage.stop, q.record_id,
+                                    "route:campaign_failed_preflight", detail)
                 continue
+            for q in seg.people:
+                _ledger_safe(route_stage.pass_on, q.record_id)
 
             people = []
             for q in seg.people:
@@ -542,6 +715,7 @@ class Dispatcher:
                     report["held_preflight"] += 1
                     continue
                 people.append(q)
+            _ledger_safe(push_stage.arrive, [q.record_id for q in people])
             options = [(cid, campaigns[cid]["token"]) for cid in cids]
             tried = [history[q.record_id]["tokens"] for q in people]
             picks = assign(tried, options)     # even split over who actually goes
@@ -549,6 +723,7 @@ class Dispatcher:
             for q, pick in zip(people, picks):
                 if pick is None:
                     report["exhausted_use_cases"] += 1
+                    _ledger_safe(push_stage.stop, q.record_id, "push:exhausted_use_cases")
                     continue
                 # The missing-variable guard. A campaign declares its Required
                 # variables in Notion; the agent carries them here. A lead
@@ -561,27 +736,33 @@ class Dispatcher:
                     for v in missing:
                         report["missing_variables"][v] = \
                             report["missing_variables"].get(v, 0) + 1
+                    _ledger_safe(push_stage.stop, q.record_id, "push:missing_variable",
+                                ", ".join(missing))
                     continue
                 if pick in history[q.record_id]["campaign_ids"]:
                     # Enrolled in this exact campaign already — a survivor of a
                     # half-finished run. Finish the removal, never re-push.
                     report["already_enrolled"] += 1
                     self._remove_entry(q)
+                    _ledger_safe(push_stage.stop, q.record_id, "push:already_enrolled")
                     continue
                 try:
                     self._enroll_and_push(q, pick, campaigns[pick]["name"], variables)
                 except Exception as e:
-                    report["failures"].append(f"{q.record_id}: {str(e)[:160]}")
+                    detail = str(e)[:160]
+                    report["failures"].append(f"{q.record_id}: {detail}")
+                    _ledger_safe(push_stage.stop, q.record_id, "push:failed", detail)
                     continue
                 report["routed"] += 1
                 stats = report["by_campaign"].setdefault(
                     pick, {"name": campaigns[pick]["name"], "routed": 0})
                 stats["routed"] += 1
+                _ledger_safe(push_stage.pass_on, q.record_id)
             say(f"routed segment: {key} ({seg.size})")
 
         report["pushed"] = report["routed"] - self.instantly.pushes_skipped \
             if not self.instantly.dry_run else 0
-        return report
+        return _finish(report)
 
     def _enroll_and_push(self, q: Queued, campaign_id: str,
                          campaign_name: str | None,
@@ -667,6 +848,8 @@ def main(argv: list[str] | None = None) -> int:
     ex.add_argument("routing", help="JSON file: {segment key: [instantly campaign ids]}")
     ex.add_argument("--apply", action="store_true",
                     help="actually enroll, push, and dequeue (default: dry run)")
+    ex.add_argument("--label", default="dispatch",
+                    help="run report label (default: dispatch)")
     args = p.parse_args(argv)
 
     apply = getattr(args, "apply", False)
@@ -678,18 +861,26 @@ def main(argv: list[str] | None = None) -> int:
     else:
         with open(args.routing) as f:
             routing = json.load(f)
-        report = d.execute(routing, progress=lambda m: print(f"  [{m}]", flush=True))
+        report = d.execute(routing, progress=lambda m: print(f"  [{m}]", flush=True),
+                           label=getattr(args, "label", "dispatch"))
         print(json.dumps(report, indent=1))
         if not apply:
             print(f"\nDRY RUN — {d.attio.writes_skipped} Attio writes and "
                   f"{d.instantly.pushes_skipped} Instantly pushes suppressed. "
                   f"Re-run with --apply to commit.")
+        failed = False
+        if not report.get("balanced", True):
+            print(report.get("ledger_rendered", ""), file=sys.stderr)
+            print("UNBALANCED: " + "; ".join(report.get("unbalanced", [])), file=sys.stderr)
+            failed = True
         pf = report["preflight"]
         if not pf["ok"]:
             n_campaign = sum(len(c["failures"]) for c in pf["campaigns"].values())
             print(f"PRE-FLIGHT FAILED: {n_campaign} campaign problem(s), "
                   f"{len(pf['leads']['failures'])} lead failure(s); see report.preflight",
                   file=sys.stderr)
+            failed = True
+        if failed:
             return 1
     return 0
 

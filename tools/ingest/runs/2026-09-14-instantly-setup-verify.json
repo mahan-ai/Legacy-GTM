@@ -1,0 +1,179 @@
+{
+ "tool": "preflight",
+ "run_id": "2026-09-14-instantly-setup-verify",
+ "started": "2026-09-14T14:47:19.441992+00:00",
+ "ended": "2026-09-14T14:48:50.656143+00:00",
+ "campaigns": {
+  "f82b0b6c-949b-41e0-ae1f-52d7dcf40da8": {
+   "name": "Ops/l3/ops-leader/11-250/owner-reporting",
+   "status_name": "Draft",
+   "checks": {
+    "exists": true,
+    "status": false,
+    "delays": true,
+    "bcc": true,
+    "senders": true,
+    "copy": true
+   },
+   "failures": [
+    "status is Draft (0); must be Active (1) or Paused (2)"
+   ],
+   "ok": false,
+   "expected": true
+  },
+  "e291b272-b702-4d7d-aea0-65c7402bd079": {
+   "name": "Ops/l3/ops-leader/11-250/triage-escalation",
+   "status_name": "Draft",
+   "checks": {
+    "exists": true,
+    "status": false,
+    "delays": true,
+    "bcc": true,
+    "senders": true,
+    "copy": true
+   },
+   "failures": [
+    "status is Draft (0); must be Active (1) or Paused (2)"
+   ],
+   "ok": false,
+   "expected": true
+  },
+  "63578018-9440-4990-8a2b-2dc9c0257c34": {
+   "name": "Leasing/l2/manager/11-250/dom-owner-report",
+   "status_name": "Draft",
+   "checks": {
+    "exists": true,
+    "status": false,
+    "delays": true,
+    "bcc": true,
+    "senders": true,
+    "copy": true
+   },
+   "failures": [
+    "status is Draft (0); must be Active (1) or Paused (2)"
+   ],
+   "ok": false,
+   "expected": true
+  },
+  "605e5bfd-260c-4c71-89c2-f1be08fb03a7": {
+   "name": "Leasing/l2/manager/11-250/speed-to-lead",
+   "status_name": "Draft",
+   "checks": {
+    "exists": true,
+    "status": false,
+    "delays": true,
+    "bcc": true,
+    "senders": true,
+    "copy": true
+   },
+   "failures": [
+    "status is Draft (0); must be Active (1) or Paused (2)"
+   ],
+   "ok": false,
+   "expected": true
+  },
+  "214f94eb-f26a-4e87-a3a1-e99ab68e5af2": {
+   "name": "Leasing/l2/manager/11-250/applicant-screening",
+   "status_name": "Draft",
+   "checks": {
+    "exists": true,
+    "status": false,
+    "delays": true,
+    "bcc": true,
+    "senders": true,
+    "copy": true
+   },
+   "failures": [
+    "status is Draft (0); must be Active (1) or Paused (2)"
+   ],
+   "ok": false,
+   "expected": true
+  },
+  "c40f9808-dc8e-4353-9221-34dc782d2908": {
+   "name": "Maintenance/l2/supervisor/11-250/omnichannel-triage",
+   "status_name": "Draft",
+   "checks": {
+    "exists": true,
+    "status": false,
+    "delays": true,
+    "bcc": true,
+    "senders": true,
+    "copy": true
+   },
+   "failures": [
+    "status is Draft (0); must be Active (1) or Paused (2)"
+   ],
+   "ok": false,
+   "expected": true
+  },
+  "430b8fd6-a128-448b-b911-d4b03cb2dfb4": {
+   "name": "Maintenance/l2/supervisor/11-250/vendor-follow-up",
+   "status_name": "Draft",
+   "checks": {
+    "exists": true,
+    "status": false,
+    "delays": true,
+    "bcc": true,
+    "senders": true,
+    "copy": true
+   },
+   "failures": [
+    "status is Draft (0); must be Active (1) or Paused (2)"
+   ],
+   "ok": false,
+   "expected": true
+  },
+  "1eb321b2-6b74-4762-93ff-4e6ee4331b74": {
+   "name": "Maintenance/l2/supervisor/11-250/invoice-intake",
+   "status_name": "Draft",
+   "checks": {
+    "exists": true,
+    "status": false,
+    "delays": true,
+    "bcc": true,
+    "senders": true,
+    "copy": true
+   },
+   "failures": [
+    "status is Draft (0); must be Active (1) or Paused (2)"
+   ],
+   "ok": false,
+   "expected": true
+  },
+  "67ddb0cb-0c08-4829-a05d-6a653f47fe83": {
+   "name": "PM/2026-09/podcast-invite",
+   "status_name": "Paused",
+   "checks": {
+    "exists": true,
+    "status": true,
+    "delays": true,
+    "bcc": true,
+    "senders": true,
+    "copy": true
+   },
+   "failures": [],
+   "ok": true,
+   "expected": false
+  },
+  "98fdb0d1-7236-499d-9efd-561041d30ee0": {
+   "name": "PM/2026-09/advisor-invite",
+   "status_name": "Paused",
+   "checks": {
+    "exists": true,
+    "status": true,
+    "delays": true,
+    "bcc": true,
+    "senders": true,
+    "copy": true
+   },
+   "failures": [],
+   "ok": true,
+   "expected": false
+  }
+ },
+ "summary": {
+  "sales_campaigns_draft_status_only_failure": true,
+  "podcast_and_advisor_fully_pass": true,
+  "note": "8 sales campaigns are Draft (status 0) and fail preflight's status check by design (never-activate invariant) \u2014 expected and correct, not fixed. Podcast and advisor are Paused (2) and pass every check."
+ }
+}

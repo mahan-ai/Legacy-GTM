@@ -21,6 +21,14 @@ python3 -m tools.ingest.qualify sweep           # re-check Campaign queue vs icp
 python3 -m tools.ingest.qualify sweep --apply   # remove failing entries (records untouched)
 ```
 
+```bash
+python3 -m tools.ingest.schema check                    # which attributes and options exist, read-only
+python3 -m tools.ingest.schema apply                    # what would be created, dry
+python3 -m tools.ingest.schema apply --apply            # create them (idempotent; a second run says no_changes)
+python3 -m tools.ingest.schema backfill-slice           # count what would get a slice, dry
+python3 -m tools.ingest.schema backfill-slice --apply   # refuses above 3,000 people
+```
+
 **The ICP gate** (`qualify.py` + `icp.json`): everything is always written to
 Attio; the gate only decides who enters the Campaign queue. Deterministic rule
 over record facts (niche, size band, target level) — AI writes the facts, the
@@ -30,7 +38,7 @@ in the background, so re-run the sweep periodically.
 
 Needs `ATTIO_API_KEY` in the environment (`set -a && source .env && set +a`).
 No dependencies outside the standard library — `urllib`, `csv`, `dataclasses`.
-Tests: `python3 -m tools.ingest.test_ingest` (no network).
+Tests: `python3 -m tools.ingest.test_ingest` and `python3 -m tools.ingest.test_schema` (both no network).
 Deploy: `./tools/ingest/deploy/deploy.sh` (idempotent; plain zip, no Docker).
 
 | Module | Station | Notes |
@@ -44,11 +52,33 @@ Deploy: `./tools/ingest/deploy/deploy.sh` (idempotent; plain zip, no Docker).
 | `llm.py` | 3 | The model tail, via OpenRouter. Optional by construction |
 | `dispatch.py` | — | Drains the queue: `prepare` (segments out) / `execute` (routing in) |
 | `preflight.py` | — | Campaign + lead pre-flight, run inside `execute`; pure judges over fetched facts |
+| `instantly_setup.py` | — | Configures the ten PM-lane campaigns and assigns the one shared mailbox pool. Never touches status |
+| `instantly_leads_cleanup.py` | — | Exports non-PM Completed/Paused campaigns to `context/research/data/instantly-exports/`, then optionally deletes those leads to free workspace slots |
 | `attio.py` | — | The only module that talks to Attio |
 | `bench_models.py` | — | Scores a candidate model against ground truth before you trust it |
+| `schema.py` | — | Attio attribute + option management. Create-only: never deletes, renames or archives. `check` reads, `apply --apply` creates, `backfill-slice` stamps the slice |
 
 **Everything is dry-run by default.** `Attio(dry_run=True)` is the constructor
 default, so a caller who forgets gets a no-op rather than a surprise mutation.
+
+## The ledger and the run report
+
+The six stations plus dispatch account for every row through `ledger.py`:
+`clean` (input `csv`) `-> match -> enrich -> screen -> write -> queue`, one
+`Stage` each, `arrived = passed + stopped` enforced per stage. A stop code
+always comes from `reasons.py` — `clean:*` from `normalize.Dropped`,
+`gate:*`/`screen:*` from `qualify.qualify_coded` and `screen.Verdict.codes`,
+`write:*` and `queue:*` decided in `pipeline.ledger_row` from the writer's
+and queue's own outcomes. **`write` does not chain off `screen`** — a
+suppressed person is still written and enriched, only the eligible ones
+reach `queue`, which chains off `screen` instead and doesn't exist at all on
+a `--no-queue` run. `queue.stats.queued` keeps its old dry-run meaning (intent,
+including a brand-new person with no record id yet); the ledger is what's
+authoritative for a row with `no_person_record`. Every `run` writes
+`tools/ingest/runs/<date>-<label>.json` (`--label`, default the csv
+basename; `--no-report` skips it) and the CLI prints the ledger and exits 1
+the moment any stage doesn't balance. A new way to drop a row needs a code
+in `reasons.py` before it needs a line of station code.
 
 ## dispatch — the queue goes out, a Hive agent decides
 
@@ -66,6 +96,11 @@ python3 -m tools.ingest.dispatch prepare                     # segment payload, 
 python3 -m tools.ingest.dispatch execute routing.json        # dry run
 python3 -m tools.ingest.dispatch execute routing.json --apply
 python3 -m tools.ingest.preflight CAMPAIGN_ID [--routing routing.json]   # the same checks, on demand, read-only
+python3 -m tools.ingest.instantly_setup                 # dry run: campaign config + shared pool
+python3 -m tools.ingest.instantly_setup --apply
+python3 -m tools.ingest.instantly_leads_cleanup         # dry run: select + count
+python3 -m tools.ingest.instantly_leads_cleanup --apply # writes the CSV exports
+python3 -m tools.ingest.instantly_leads_cleanup --delete  # NEVER run without checking the export counts first
 # deployed: POST /api/dispatch-prepare · POST /api/dispatch-execute · GET /api/status?job=
 ```
 
@@ -76,6 +111,14 @@ in any Instantly campaign, ICP, `{{outreach_hook}}` present when the copy uses
 it). Refusal is per target: a failing campaign receives nobody, a failing lead
 is held and listed under `report.preflight`, a lead Instantly already holds is
 dequeued. The CLI exits 1 on any failure.
+
+Both new scripts obey the ledger law from `context/process/e2e-tests.md`:
+arrived = moved on + stopped, a closed reason vocabulary per stage, and a
+persisted report under `tools/ingest/runs/`.
+
+The fixture tests for both scripts currently live behind `--selftest` in
+each script rather than in `test_ingest.py`, and must be folded into the
+main suite in a later work package.
 
 ## AI classification — deterministic first, model for the tail
 
@@ -146,6 +189,58 @@ partial state, and enrollment history blocks re-entry.
 - **Both of the above are enforced by `preflight.py`**: a campaign failing
   either receives nobody, and its segments stay queued until it is fixed.
 
+- **The campaign update route is `PATCH /api/v2/campaigns/{id}`.** POST and
+  PUT both 404. Changing a step delay means sending the WHOLE `sequences`
+  object back, so deep-copy it and mutate only the delay int — anything you
+  drop from a variant is copy you have silently deleted.
+- **There is NO bulk lead-delete route.** `/leads/bulk-delete`,
+  `/leads/bulk/delete`, `/leads/delete` and `/leads/list/delete` all 404.
+  Deletion is `DELETE /api/v2/leads/{id}`, one request per lead, and it must
+  be sent with NO Content-Type header — with `application/json` and an empty
+  body the API returns `FST_ERR_CTP_EMPTY_JSON_BODY`.
+- **`instantly_leads_cleanup.py --delete` reads its filenames from
+  `context/research/data/instantly-exports/_manifest.json`, written by
+  `--apply`, never from a freshly recomputed `slugify(name)`.** Export
+  disambiguates a colliding slug (`solar-list.csv` /
+  `solar-list-bbbbbbbb.csv`); recomputing it later at delete time has no way
+  to reproduce that disambiguation and will read the wrong campaign's file
+  the moment two names collide. **Consequence:** CSVs exported before this
+  manifest existed have no manifest entry — `--delete` refuses them with
+  `delete:not_exported` until a fresh `--apply` (over the same targets)
+  backfills it. A campaign refused for any reason (PM keep-list, not
+  exported, or a live/analytics count mismatch) still gets a row in the
+  `delete_campaigns` ledger stage and a `"delete": {"status": "refused",
+  "reason": ...}` entry in the run report — never a silent skip that leaves
+  a "balanced: true" report while leads are still sitting on the cap.
+- **`instantly_setup.py`'s run report filename is `<today>-<label>.json`**
+  (`--label`, default `instantly-setup`), not a fixed date string — a
+  hardcoded date meant every future run overwrote the same file regardless
+  of when it actually ran, which is how one real `--apply`'s report got
+  silently replaced by a no-op run ten minutes later on 2026-09-14. Give a
+  same-day re-run its own `--label` rather than relying on the overwrite
+  warning alone.
+- **`instantly_setup.py`'s post-PATCH readback verifies the WHOLE patch**,
+  not just `sequences` — Instantly can 2xx a PATCH and silently never apply
+  a field (the campaign object's legacy `bcc` key is the standing example).
+  A field that didn't move stops the campaign with `setup:patch_not_applied`
+  and lists the offending field(s) in the report's `unverified_fields`.
+- **Instantly account `status`: no account in this workspace has status 1.**
+  Healthy SMTP boxes read status 3; 2 is paused; every negative value is an
+  error. On 2026-09-14, 166 of 225 mailboxes sat at -1 with a permanent OAuth
+  failure ("the user account has been deleted from the directory",
+  `autofix_failed` true), leaving 57 usable SMTP boxes at `daily_limit` 20.
+  Never compute a sending pool by assuming `status == 1`.
+- **The live Instantly campaign names do not match the Campaigns tab names**:
+  the tab says `sales/Ops/L3/Head/...` where Instantly says
+  `Ops/l3/ops-leader/11-250/owner-reporting`. Match campaigns by id, and use
+  the prefixes `Ops/`, `Leasing/`, `Maintenance/`, `PM/` (with the slash —
+  "PM list all in one" is a Close-era list, not a PM lane campaign) only as a
+  cross-check.
+- **The eight sales campaigns are ONE step, not three.**
+  `preflight.delays_ok` requires the last delay to be 0, so a single-step
+  campaign's correct delay is `[0]`; `[3, 5, 0]` applies only to a three-step
+  sequence.
+
 - **Personal-name components need PATCH, and `full_name` is required.**
   `name: [{"first_name", "last_name", "full_name"}]` applies via PATCH; the
   same body via PUT (our `merge()`) is accepted and silently ignored; omitting
@@ -170,6 +265,12 @@ partial state, and enrollment history blocks re-entry.
 - **Screening must not block on enrollment row status.** 10,118 rows sit at
   `Active` because campaigns were paused, not completed. Block on a *running
   campaign*; with no campaign-state feed, fall back to recency (`--stale-days`).
+- **Attio schema writes are create-only by design — there is no un-create.**
+  An option title created with the wrong case or spelling can only be
+  archived by a human in the Attio UI, and archiving is not deleting: the
+  slug stays taken. Get the titles right the first time; `apply` reads before
+  it writes and `schema:archived_conflict` stops rather than creating a
+  near-duplicate.
 
 ## docs/
 

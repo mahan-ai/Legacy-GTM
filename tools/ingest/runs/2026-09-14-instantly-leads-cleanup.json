@@ -1,0 +1,223 @@
+{
+  "tool": "instantly_leads_cleanup",
+  "run_id": "2026-09-14-instantly-leads-cleanup",
+  "started": "2026-09-14T14:59:30.981673+00:00",
+  "ended": "2026-09-14T15:03:47.969696+00:00",
+  "mode": "apply",
+  "workspace_before": {
+    "campaign_leads_total": 18117,
+    "note": "campaign-held leads only; no workspace lead-count endpoint (GET /workspaces/current has none, /leads/count 400s); ~53 lead lists hold an unknown extra on top of this (the 18,712 figure in 06-instantly-dispatch.md implies roughly 595)"
+  },
+  "campaigns": [
+    {
+      "id": "cb556a49-979d-4f1c-8ba9-f39a2daf1435",
+      "name": "3PL List",
+      "status": 2,
+      "leads_count": 1749,
+      "export_path": "context/research/data/instantly-exports/3pl-list.csv",
+      "rows_written": 1749,
+      "verified": true,
+      "delete_eligible": true
+    },
+    {
+      "id": "bc7aba43-7432-4ab5-a8c5-d68ae4dd469a",
+      "name": "RE Brokerage list",
+      "status": 2,
+      "leads_count": 1237,
+      "export_path": "context/research/data/instantly-exports/re-brokerage-list.csv",
+      "rows_written": 1237,
+      "verified": true,
+      "delete_eligible": true
+    },
+    {
+      "id": "af4a97ae-fe6e-48d2-872b-9efe7beb42a1",
+      "name": "Dental list",
+      "status": 2,
+      "leads_count": 1927,
+      "export_path": "context/research/data/instantly-exports/dental-list.csv",
+      "rows_written": 1927,
+      "verified": true,
+      "delete_eligible": true
+    },
+    {
+      "id": "a1615c8e-52d2-45ef-a959-63a1f0c3d511",
+      "name": "PM list all in one",
+      "status": 2,
+      "leads_count": 1780,
+      "export_path": "context/research/data/instantly-exports/pm-list-all-in-one.csv",
+      "rows_written": 1780,
+      "verified": true,
+      "delete_eligible": true
+    },
+    {
+      "id": "7d4bddf4-a325-4de5-9f69-c6e6ff6c33ab",
+      "name": "DONE/ PM company list",
+      "status": 2,
+      "leads_count": 1111,
+      "export_path": "context/research/data/instantly-exports/done-pm-company-list.csv",
+      "rows_written": 1111,
+      "verified": true,
+      "delete_eligible": true
+    },
+    {
+      "id": "6c0d2bd2-d649-4e34-9ec8-ad96050e4345",
+      "name": "Solar Company list",
+      "status": 2,
+      "leads_count": 2447,
+      "export_path": "context/research/data/instantly-exports/solar-company-list.csv",
+      "rows_written": 2447,
+      "verified": true,
+      "delete_eligible": true
+    },
+    {
+      "id": "67642d75-7379-4847-a860-24c2b0a2b8f0",
+      "name": "ZZ TEST - crm@ BCC verification",
+      "status": 2,
+      "leads_count": 2,
+      "export_path": "context/research/data/instantly-exports/zz-test-crm-bcc-verification.csv",
+      "rows_written": 2,
+      "verified": true,
+      "delete_eligible": true
+    },
+    {
+      "id": "39bef6cf-9141-4ded-ad0b-850d02cd5563",
+      "name": "DONE/ Medical Staffing agency",
+      "status": 2,
+      "leads_count": 100,
+      "export_path": "context/research/data/instantly-exports/done-medical-staffing-agency.csv",
+      "rows_written": 100,
+      "verified": true,
+      "delete_eligible": true
+    },
+    {
+      "id": "32eb684a-bb47-4831-8acb-fd47ede3a81e",
+      "name": "DONE/ Commercial PM list",
+      "status": 3,
+      "leads_count": 2,
+      "export_path": "context/research/data/instantly-exports/done-commercial-pm-list.csv",
+      "rows_written": 2,
+      "verified": true,
+      "delete_eligible": true
+    },
+    {
+      "id": "25e2bb5c-aa30-43d8-9da7-103d266bbbe3",
+      "name": "Vet clinic list",
+      "status": 2,
+      "leads_count": 1344,
+      "export_path": "context/research/data/instantly-exports/vet-clinic-list.csv",
+      "rows_written": 1344,
+      "verified": true,
+      "delete_eligible": true
+    },
+    {
+      "id": "205ed1e8-71f0-4fad-af16-e4fe7098a8e9",
+      "name": "Franchise owner list",
+      "status": 2,
+      "leads_count": 1714,
+      "export_path": "context/research/data/instantly-exports/franchise-owner-list.csv",
+      "rows_written": 1714,
+      "verified": true,
+      "delete_eligible": true
+    },
+    {
+      "id": "0f34bab3-6191-4eed-ac14-411cea82d501",
+      "name": "Funeral Homes",
+      "status": 2,
+      "leads_count": 1538,
+      "export_path": "context/research/data/instantly-exports/funeral-homes.csv",
+      "rows_written": 1538,
+      "verified": true,
+      "delete_eligible": true
+    },
+    {
+      "id": "092346eb-7d65-468d-bfa4-1a44f4c91692",
+      "name": "HVAC services",
+      "status": 2,
+      "leads_count": 2311,
+      "export_path": "context/research/data/instantly-exports/hvac-services.csv",
+      "rows_written": 2311,
+      "verified": true,
+      "delete_eligible": true
+    },
+    {
+      "id": "035c5592-e800-4d6e-b67a-d51d054f5cb3",
+      "name": "Self-storage",
+      "status": 2,
+      "leads_count": 821,
+      "export_path": "context/research/data/instantly-exports/self-storage.csv",
+      "rows_written": 821,
+      "verified": true,
+      "delete_eligible": true
+    }
+  ],
+  "stages": [
+    {
+      "name": "select",
+      "arrived": 24,
+      "passed": 14,
+      "stopped": [
+        {
+          "id": "f82b0b6c-949b-41e0-ae1f-52d7dcf40da8",
+          "reason": "select:pm_lane",
+          "detail": "Ops/l3/ops-leader/11-250/owner-reporting"
+        },
+        {
+          "id": "e291b272-b702-4d7d-aea0-65c7402bd079",
+          "reason": "select:pm_lane",
+          "detail": "Ops/l3/ops-leader/11-250/triage-escalation"
+        },
+        {
+          "id": "c40f9808-dc8e-4353-9221-34dc782d2908",
+          "reason": "select:pm_lane",
+          "detail": "Maintenance/l2/supervisor/11-250/omnichannel-triage"
+        },
+        {
+          "id": "98fdb0d1-7236-499d-9efd-561041d30ee0",
+          "reason": "select:pm_lane",
+          "detail": "PM/2026-09/advisor-invite"
+        },
+        {
+          "id": "67ddb0cb-0c08-4829-a05d-6a653f47fe83",
+          "reason": "select:pm_lane",
+          "detail": "PM/2026-09/podcast-invite"
+        },
+        {
+          "id": "63578018-9440-4990-8a2b-2dc9c0257c34",
+          "reason": "select:pm_lane",
+          "detail": "Leasing/l2/manager/11-250/dom-owner-report"
+        },
+        {
+          "id": "605e5bfd-260c-4c71-89c2-f1be08fb03a7",
+          "reason": "select:pm_lane",
+          "detail": "Leasing/l2/manager/11-250/speed-to-lead"
+        },
+        {
+          "id": "430b8fd6-a128-448b-b911-d4b03cb2dfb4",
+          "reason": "select:pm_lane",
+          "detail": "Maintenance/l2/supervisor/11-250/vendor-follow-up"
+        },
+        {
+          "id": "214f94eb-f26a-4e87-a3a1-e99ab68e5af2",
+          "reason": "select:pm_lane",
+          "detail": "Leasing/l2/manager/11-250/applicant-screening"
+        },
+        {
+          "id": "1eb321b2-6b74-4762-93ff-4e6ee4331b74",
+          "reason": "select:pm_lane",
+          "detail": "Maintenance/l2/supervisor/11-250/invoice-intake"
+        }
+      ],
+      "flags": [],
+      "seconds": 0.0
+    },
+    {
+      "name": "export",
+      "arrived": 14,
+      "passed": 14,
+      "stopped": [],
+      "flags": [],
+      "seconds": 254.557
+    }
+  ],
+  "balanced": true
+}
