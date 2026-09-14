@@ -8,6 +8,15 @@ that). Retry/rate-limit shape is copied from tools/ingest/attio.py's
 `_Limiter` and `_request` — same minimum-interval throttle, same "429 and
 5xx are worth retrying, everything else isn't" rule.
 
+A 402, or any body naming the vendor's own NO_MORE_CREDITS tag or "credits
+limit" phrasing, is not one of those retryable statuses — it is Exa
+declining to bill the call at all, on every future call until the workspace
+is topped up. That raises `ExaCreditsExhausted`, a distinct `ExaError`
+subclass carrying the vendor's body text verbatim, immediately and without
+retrying. A caller stopping a row on it cites that message, never a generic
+api_error (context/process/e2e-tests.md: "credits exhausted is not 'not
+found'").
+
 `offline=True` is the only thing tools/research's tests use to avoid the
 network: it returns `[]` and counts a skipped search, nothing more. Never
 monkeypatch `urllib` to fake a response — a caller that wants a canned

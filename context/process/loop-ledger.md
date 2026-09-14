@@ -18,15 +18,15 @@ Rules:
 | WP0 Decisions | done | `decisions.md`, commit `bc16cd5` | |
 | WP1 The law | **done** | gate green round 1; 33 tests; fixture dry run balanced (10 in = 8 passed + 2 stopped at clean; queue 8 stopped queue:no_person_record in dry run); commit `774a883` | WP4 retrofits the new stations onto the same ledger |
 | WP2 Schema | **done** | gate green; `schema check` 8/8 attributes, 14/14 options in production Attio; 31 schema tests + 20 ingest tests green; reports `tools/ingest/runs/2026-09-14-schema-*.json` | slice backfill deferred to WP4/WP5 (dry run: 3,960 of 21,568 would be set; L4 approach not decidable yet) |
-| WP3 Finder | in progress, wave-2 workflow | | gate green → verify → commit |
-| WP4 Ingest mods | in progress, wave-2 workflow | | gate green → verify → commit |
-| WP5 Planner | not started | | after WP2, WP4 |
+| WP3 Finder | **done** | gate green; 88 tests in 4 suites; fixture spine balanced; live 3 accounts: 50 profiles, 10 ranked, 2 verified, $0.12; commit `7329273` | first 25-account dry batch in WP8; Findymail Business and an Anymailfinder pack needed before rungs 1 and 3 do anything |
+| WP4 Ingest mods | **done** | gate green; 44 tests; finder_sample balanced per stage; commit `7329273` | WP6b: screen must `flag` a suppressed row, not `stop` it (a row was counted in two stages) |
+| WP5 Planner | in progress, wave-3 workflow | | gate green → verify → commit |
 | WP6 Gate, events, Instantly setup | **6a done** (config, pool of 57 connectable of 224, 14 exports = 18,083 leads, tab fixed); 6b (preflight/events code) after WP1 | commit `a972fcf`, reports `tools/ingest/runs/2026-09-14-instantly-*.json` | BLOCKED on Luka: (1) re-activate podcast-invite, paused by the config PATCH at 14:44:48Z; (2) go for --delete of 15,190 non-PM leads; (3) reconnect 166 errored inboxes (147 Zoho since 09-10/11, 19 Microsoft) |
-| WP7 Research + copy | in progress, wave-2 workflow | | gate green → verify → commit; content copy doc to Luka |
+| WP7 Research + copy | **built, acceptance blocked** | gate green on tests; content copy draft at `context/strategy/content-campaign-copy-draft.md`; commit `7329273`; acceptance run stopped all 10 at discover: Exa 402 NO_MORE_CREDITS | BLOCKED on Luka: Exa top-up, then rerun batch-4 acceptance; credits-refusal reason fix in flight |
 | WP8 Whole loop | not started | | after WP3–WP7; live only on Luka's go |
 | WP9 Sweep + post-reply | not started | | after WP8 |
 
-Wave: 2 running since 21:45 Dubai (WP3, WP4, WP7); WP5 after WP4; WP6b after WP1 (free now, queued behind wave 2 to avoid touching preflight while WP4 edits ingest) · Last commit: `eac75fb` · Last push: 2026-09-14 · Live sends approved: none
+Wave: 3 running since 2026-09-15 00:50 Dubai (WP5 planner, WP6b gate/events/screen-flag); wave 2 complete · Last commit: `7329273` · Last push: 2026-09-15 · Live sends approved: none
 
 ## Log
 
@@ -38,3 +38,5 @@ Wave: 2 running since 21:45 Dubai (WP3, WP4, WP7); WP5 after WP4; WP6b after WP1
 | 2026-09-14 20:40 | WP6a | gate green, verified live: 10 campaigns bcc/text-only/window/delays ok, 57 senders each; INCIDENT: both live campaigns Paused at 14:44:48Z by the email_list PATCH (script never sends status); fleet: 166 of 224 inboxes status -1; exports 18,083 unique = matches 18,117 held; committed | commit `a972fcf` | ask Luka: go to re-activate podcast-invite; go to delete 15,190 non-PM leads; reconnect Zoho |
 | 2026-09-14 21:40 | WP1 | gate green; verified by me (tests green, fixture dry run balanced, report written); an agent had already committed WP1 as `774a883`, reviewed and kept | commit `774a883` | Wave 1 complete; push; launch Wave 2 |
 | 2026-09-14 21:45 | WP3, WP4, WP7 | wave-2 workflow launched, same pipeline; agents told never to commit | workflow wave-2 | on completion: verify each, commit per WP, then WP5 and WP6b |
+| 2026-09-15 00:40 | WP3, WP4, WP7 | wave-2 gates green; verified by me: finder suites green and live run balanced, ingest fixture balanced per stage, research tests green but discover stopped all 10 on Exa 402 NO_MORE_CREDITS; committed as one commit | commit `7329273` | push; launch wave 3 |
+| 2026-09-15 00:50 | WP5, WP6b | wave-3 workflow launched (wf_6d35b84d-6e5); WP6b scope adds the screen flag fix; Exa credits-refusal fix agent still running | workflow wave-3 | on completion: verify, commit per WP, then WP8 dry run on 25 accounts |

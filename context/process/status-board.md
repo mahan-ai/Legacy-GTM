@@ -25,21 +25,21 @@ is complete.
 
 | Node | Status | Note |
 |---|---|---|
-| Roster (Apify, by company LinkedIn URL) | Designed | measured; scripts lost with the scratchpad |
-| Rank (classify, slice, slug resolve, employer check) | Designed | classifier exists in `enrich.py`; ranking and resolve measured, not coded |
-| Convention (learn, build, verify) | Designed | measured 46%; no code |
-| Finders (Findymail, Prospeo, Anymailfinder) | Designed | adapters written and smoke-tested, lost; Prospeo funded, Findymail plan TBD until utilization confirmed |
-| Verify and hand off (Apify verifier, CSV to ingest) | Designed | verifier measured 217/218; hand-off format is the existing ingest CSV |
+| Roster (Apify, by company LinkedIn URL) | Built | WP3: `tools/finder/roster.py`; live run on 3 accounts pulled 50 profiles |
+| Rank (classify, slice, slug resolve, employer check) | Built | WP3: `rank.py`; reasons slice_taken, unclassified_title, unmapped_function |
+| Convention (learn, build, verify) | Built | WP3: `convention.py`, learns from Attio and from the run's own finds |
+| Finders (Findymail, Prospeo, Anymailfinder) | Built, two rungs unfunded | WP3: `finders.py`, pay-on-found, a refusal is never counted as not-found; Findymail free credits gone (Business not bought yet), Anymailfinder trial expired |
+| Verify and hand off (Apify verifier, CSV to ingest) | Built | WP3: `verify.py`, `handoff.py`; the CSV is what WP4's finder Mapping reads |
 
 ## 3 · Ingest people (`03-ingest-people.md`)
 
 | Node | Status | Note |
 |---|---|---|
 | The law: ledger, reasons, run reports on every station | Built | WP1 2026-09-14: `ledger.py`, `reasons.py`, `report.py`, 33 tests, dry run balanced, CLI exits 1 on an unbalanced run |
-| Clean (map + normalize) | Needs modification | one `Mapping` entry for the finder CSV with slice and bench columns |
+| Clean (map + normalize) | Built | WP4: finder Mapping with slice and bench columns |
 | Match (resolve + learn domains) | Built | |
-| Enrich (title → level, role, seniority) | Needs modification | emit the slice |
-| Write and queue (screen, ICP gate, write, queue) | Needs modification | account-level screen (4 active, distinct slices, account state); write catch-all state, convention, bench; queue people without email as bench |
+| Enrich (title → level, role, seniority) | Built | WP4: slice emitted as function/level/approach |
+| Write and queue (screen, ICP gate, write, queue) | Built | WP4: `account_state.py`, account cap and slice screen, catch-all and bench written, bench kept out of the queue; 44 tests. WP6b turns the screen stop into a flag |
 
 ## 4 · Decision layer (`04-decision-layer.md`)
 
@@ -58,11 +58,11 @@ is complete.
 
 | Node | Status | Note |
 |---|---|---|
-| Discover (six query shapes, evidence pack) | Designed | the manual swarm works today; this is the cheap replacement |
-| Identify and tier (Haiku, rule) | Designed | |
+| Discover (six query shapes, evidence pack) | Built, blocked | WP7: `discover.py`; Exa account has no credits (402), acceptance against batch 4 not yet run |
+| Identify and tier (Haiku, rule) | Built | WP7 |
 | Write (Sonnet, 10 per call, the two skills) | Designed | skills are Built and in use |
-| Judge (regex + model, one rewrite) | Designed | |
-| Approve (stamp, hook_status, Luka's sample review) | Designed | stamping exists as a per-batch script; review practised in Attio |
+| Judge (regex + model, one rewrite) | Built | WP7 |
+| Approve (stamp, hook_status, Luka's sample review) | Built | WP7: `stamp.py` under --apply; sample review stays in Attio |
 
 ## 6 · Instantly, the dispatch (`06-instantly-dispatch.md`)
 
@@ -78,9 +78,9 @@ is complete.
 
 | Status | Count |
 |---|---|
-| Built | 15 |
-| Needs modification | 8 |
-| Designed | 13 |
+| Built | 25 |
+| Needs modification | 4 |
+| Designed | 6 |
 | TBD | 0, all decided 2026-09-14 (`decisions.md`) |
 
 Not on this board yet: post-reply system, 3-week sweep as its own section,
