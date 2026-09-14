@@ -22,7 +22,7 @@ should become), because the two are easy to confuse and the gap is the work.
 | 8 | 3-week account sweep | later | state machine and refill |
 | 9 | Find accounts system | later | TAM pulls, classification, import |
 
-Status of every node in one place: `status-board.md`. How the build proves itself: `e2e-tests.md`. How it gets built: `implementation-plan.md`.
+Status of every node in one place: `status-board.md`. How the build proves itself: `e2e-tests.md`. How it gets built: `implementation-plan.md`. The build loop's own memory, outside any session: `loop-ledger.md`.
 
 ## The rules the whole system obeys (Luka, 2026-09-13)
 
