@@ -67,6 +67,17 @@ class Mapping:
             company_domain=self._pick(raw, "company_domain") or self._pick(raw, "website"),
             niche_hint=self._pick(raw, "niche_hint"),
             sub_niche_hint=self._pick(raw, "sub_niche_hint"),
+            # The finder's own columns. `_pick` returns None for every
+            # existing mapping (AMPLE_LEADS/GENERIC declare none of these
+            # keys), so this is provably a no-op for sources built before it.
+            email_verification=self._pick(raw, "email_verification"),
+            slice=self._pick(raw, "slice"),
+            outreach_track=self._pick(raw, "outreach_track"),
+            bench=self._pick(raw, "bench"),
+            target_level=self._pick(raw, "target_level"),
+            source_list=self._pick(raw, "source_list"),
+            email_convention=self._pick(raw, "email_convention"),
+            catch_all=self._pick(raw, "catch_all"),
         )
         for attr, candidates in self.company_attrs.items():
             value = next(
@@ -148,7 +159,37 @@ GENERIC = Mapping(
     },
 )
 
-SOURCES = {m.name: m for m in (AMPLE_LEADS, GENERIC)}
+# tools/finder's own CSV. Literal snake_case column names ONLY — no friendly
+# aliases ('Title', 'Email Address', ...). `coverage()` divides hits by the
+# number of declared keys, so a generic alias would let this out-score
+# GENERIC on a foreign file; GENERIC must keep scoring exactly 0.62 on
+# fixtures/law-fixture.csv (test_ledger_ingest_stations). 'name' is omitted
+# entirely — `to_row` already composes first+last when it's absent, so
+# declaring it here would only inflate the denominator for nothing.
+# email_convention/catch_all are optional columns the finder may add later;
+# while absent they simply never pick.
+FINDER = Mapping(
+    name="finder",
+    columns={
+        "first_name": ["first_name"], "last_name": ["last_name"],
+        "job_title": ["job_title"], "email": ["email"],
+        "email_verification": ["email_verification"], "linkedin": ["linkedin"],
+        "company_domain": ["company_domain"], "company_name": ["company_name"],
+        "slice": ["slice"], "bench": ["bench"], "target_level": ["target_level"],
+        "role_type": ["role_type"], "source_list": ["source_list"],
+        "email_convention": ["email_convention"], "catch_all": ["catch_all"],
+        # Written by the research pass (05-personalize.md), not by the
+        # finder proper — optional, same as email_convention/catch_all
+        # above: while absent it simply never picks (enrich.slice_for_row
+        # then leaves the slice unset and flagged rather than guessing an
+        # approach — see the WP2 review's findings 1 and 4 in schema.py,
+        # which this mirrors at ingest time).
+        "outreach_track": ["outreach_track"],
+    },
+    company_attrs={},
+)
+
+SOURCES = {m.name: m for m in (AMPLE_LEADS, GENERIC, FINDER)}
 
 
 def _sniff_delimiter(sample: str) -> str:

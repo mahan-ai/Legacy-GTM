@@ -20,6 +20,7 @@ from dataclasses import dataclass, field
 
 from .attio import Attio
 from .segment import key_and_facts
+from .write import bench_decision
 
 LIST_SLUG = "campaign_queue"
 LIST_NAME = "Campaign queue"
@@ -30,6 +31,7 @@ class QueueStats:
     queued: int = 0
     already_present: int = 0
     suppressed: int = 0
+    benched: int = 0
     list_created: bool = False
     failures: list[str] = field(default_factory=list)
     by_segment: dict[str, int] = field(default_factory=dict)
@@ -89,17 +91,32 @@ class Queue:
     def add_outcome(self, person: dict | None, company: dict | None, verdict,
                      row=None) -> str:
         """Queue an eligible person. Returns the outcome —
-        `'suppressed' | 'no_person_record' | 'already_present' | 'queued' | 'failed'`
+        `'suppressed' | 'bench_no_verified_email' | 'no_person_record' |
+        'already_present' | 'queued' | 'failed'`
         — so the ledger can account for exactly what happened instead of
         re-deriving it from `add`'s bool.
 
         `row` carries the classified seniority/role so a DRY RUN can still show
         real segments: a brand-new person has no Attio record yet, and reading
         the segment off `None` reported every row as no-seniority/no-role.
+
+        Design change from `03-ingest-people.md` station 7: people without a
+        verified email are now WRITTEN and BENCHED rather than dropped, so
+        the sweep has a pool to draw from — they are simply never queued for
+        dispatch today.
         """
         if not verdict.eligible:
             self.stats.suppressed += 1
             return "suppressed"
+        # Only the no-verified-email case can reach here: a row blocked by
+        # the account/slice/cap rules already failed `verdict.eligible` and
+        # returned 'suppressed' one line above — `bench_decision`'s other
+        # reason (`row.bench_reason`) is screen.py's own account/slice/cap
+        # code, which always makes `verdict.eligible` False first.
+        bench, why = bench_decision(row) if row is not None else (False, "")
+        if bench and why == "no_verified_email":
+            self.stats.benched += 1
+            return "bench_no_verified_email"
         if person is None:
             # A brand-new person has no record id until Station 5 writes it; in a
             # dry run there is nothing to queue, which is expected. The counter

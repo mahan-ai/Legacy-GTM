@@ -24,8 +24,10 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
 
+from . import account_state
 from .attio import Attio
 from .qualify import load_icp, qualify_coded
+from .reasons import ACCOUNT_STATE_TO_CODE, SCREEN_ACCOUNT_PRECEDENCE
 
 # The person asked us to stop, or is unreachable for good. Distinct from a bad
 # email address — see `email_verification`, which blocks a channel, not a person.
@@ -79,6 +81,7 @@ class Screener:
         running_campaign_ids: set[str] | None = None,
         stale_days: int = DEFAULT_STALE_DAYS,
         today: date | None = None,
+        account_views: dict[str, account_state.AccountView] | None = None,
     ) -> None:
         self.attio = attio
         self.running_campaign_ids = running_campaign_ids
@@ -87,6 +90,11 @@ class Screener:
         self.icp = load_icp()
         self._enrollments: dict[str, list[dict]] | None = None
         self.uses_fallback = running_campaign_ids is None
+        # Injection point for tests and for WP5's planner: a caller who
+        # already has an AccountView for a company hands it in here rather
+        # than paying for `_account_view`'s own `referencing` calls.
+        self._injected_views = account_views or {}
+        self._account_cache: dict[str, account_state.AccountView] = {}
 
     # ------------------------------------------------------------- enrollments
 
@@ -171,8 +179,21 @@ class Screener:
         icp_flag_texts = [t for _, t in icp_flags]
 
         if person is None:
-            return Verdict(eligible=not icp_fails, reasons=icp_fail_texts,
-                           flags=icp_flag_texts, codes=icp_fail_codes,
+            # A brand-new person still lands at a real company, and that
+            # company can already be Cooling/Blocked/Engaged/at cap — today
+            # this branch returned before any account check ran, which is
+            # exactly the gap `_account_codes` closes. Computed through the
+            # same helper the person-present path uses below, so the two can
+            # never disagree about what an account state means.
+            account_reasons, account_codes = self._account_codes(person, company, row)
+            fail_reasons = icp_fail_texts + account_reasons
+            fail_codes = icp_fail_codes + account_codes
+            if row is not None:
+                blocking = next((c for c in fail_codes if c in SCREEN_ACCOUNT_PRECEDENCE), None)
+                if blocking:
+                    row.bench_reason = blocking
+            return Verdict(eligible=not fail_reasons, reasons=fail_reasons,
+                           flags=icp_flag_texts, codes=fail_codes,
                            flag_codes=icp_flag_codes)
 
         reasons: list[str] = list(icp_fail_texts)
@@ -213,9 +234,11 @@ class Screener:
             codes.append("screen:running_campaign")
 
         # A live conversation is owned by a human; outbound must not cut across it.
-        for row in self._load_enrollments().get(pid, []):
-            if Attio.value(row, "interest_status") in IN_PLAY_INTEREST:
-                reasons.append(f"in play: {Attio.value(row, 'interest_status')}")
+        # (Named `enr`, not `row` — `row` is this method's own parameter, the
+        # normalize.Row the account-block check below still needs.)
+        for enr in self._load_enrollments().get(pid, []):
+            if Attio.value(enr, "interest_status") in IN_PLAY_INTEREST:
+                reasons.append(f"in play: {Attio.value(enr, 'interest_status')}")
                 codes.append("screen:in_play")
                 break
 
@@ -226,5 +249,111 @@ class Screener:
             reasons.append("company on an open deal")
             codes.append("screen:open_deal")
 
+        # Account-level state machine, appended LAST: every existing check
+        # above already decided codes[0] on the rows it fires on today, so
+        # landing this after them leaves every one of those codes exactly
+        # where it is. A row lands in exactly one of the new buckets, per
+        # SCREEN_ACCOUNT_PRECEDENCE — see `_account_codes`.
+        account_reasons, account_codes = self._account_codes(person, company, row)
+        reasons.extend(account_reasons)
+        codes.extend(account_codes)
+
+        if row is not None:
+            blocking = next((c for c in codes if c in SCREEN_ACCOUNT_PRECEDENCE), None)
+            if blocking:
+                row.bench_reason = blocking
+
         return Verdict(eligible=not reasons, reasons=reasons, channels=channels,
                        flags=icp_flag_texts, codes=codes, flag_codes=icp_flag_codes)
+
+    # --------------------------------------------------------------- account
+
+    def _account_view(self, company: dict | None, row=None) -> account_state.AccountView | None:
+        """The account's sweep state, cached per company for this Screener's
+        lifetime. `company is None` means a brand-new company with no
+        history at all — never suppress on that, so this returns None and
+        `_account_codes` treats None as "nothing to block on".
+
+        An entry in `account_views` (constructor injection, for tests and
+        for WP5's planner) is served before this computes anything itself.
+        """
+        if company is None:
+            return None
+        cid = Attio.record_id(company)
+        if cid in self._injected_views:
+            return self._injected_views[cid]
+        if cid in self._account_cache:
+            return self._account_cache[cid]
+
+        # Two separate reads, not an extension of `_load_enrollments` — that
+        # index deliberately fetches only Active/Paused/in-play rows, and
+        # this state machine needs the CLOSED rows too (Cooling reads
+        # `ended_date`). Keeping them separate is what guarantees no
+        # existing screen decision moves.
+        people = self.attio.referencing("people", "company", [cid], target_object="companies")
+        enrollments = self.attio.referencing(
+            "campaign_enrollments", "company", [cid], target_object="companies"
+        )
+
+        if row is None:
+            # run.py's CLI loop calls screen(person, company) with no row.
+            # Without it we cannot know whether this person is the refill
+            # that would un-Exhaust the account, so assume yes — over-
+            # counting here only ever avoids a wrong Exhausted suppression.
+            incoming_emailable = 1
+        else:
+            incoming_emailable = 1 if getattr(row, "email_verification", None) in (
+                "Verified", "Catch-all",
+            ) else 0
+
+        view = account_state.account_view(
+            company, people, enrollments, today=self.today,
+            incoming_emailable=incoming_emailable,
+        )
+        self._account_cache[cid] = view
+        return view
+
+    def _account_codes(self, person: dict | None, company: dict | None,
+                        row=None) -> tuple[list[str], list[str]]:
+        """(reasons, codes) for the account/slice/cap block, computed once so
+        the person-present and person-is-None screen() paths can never
+        disagree. Empty when the account is fillable (Available or In
+        sequence with room), under cap, and the row's slice isn't already
+        active there.
+
+        The elif chain is deliberate: a row lands in exactly ONE new bucket,
+        per SCREEN_ACCOUNT_PRECEDENCE — a non-fillable account state
+        (Blocked/Engaged/Cooling/Exhausted) is checked first, and the
+        slice/cap rules apply to anything fillable, In-sequence included —
+        see `account_state.AccountView.fillable`. Before 2026-09-15 this
+        checked `view.available` here, which made `screen:slice_active` and
+        `screen:account_cap` structurally unreachable: the moment either
+        rule's condition could be true, `account_state.account_view` had
+        already returned 'In sequence' one precedence step earlier, so the
+        row stopped there instead. `screen:account_in_sequence` stays in the
+        reason vocabulary (`ACCOUNT_STATE_TO_CODE`, `reasons.py`) for
+        whatever else reads a raw `AccountView.state`, but `Screener.screen`
+        itself can no longer produce it — every account that has an active
+        person now either has room (eligible) or doesn't (`slice_active` /
+        `account_cap`).
+        """
+        reasons: list[str] = []
+        codes: list[str] = []
+        view = self._account_view(company, row)
+        if view is not None and not view.fillable:
+            reasons.append(f"account {view.state}: {view.reason}")
+            codes.append(ACCOUNT_STATE_TO_CODE[view.state])
+        elif view is not None:
+            candidate = getattr(row, "slice", None) or (
+                Attio.value(person, "slice") if person else None
+            )
+            if candidate and view.slice_is_active(candidate):
+                reasons.append(f"slice {candidate} already active at this account")
+                codes.append("screen:slice_active")
+            elif view.at_cap:
+                reasons.append(
+                    f"{len(view.active_person_ids)} already active at this account "
+                    f"(cap {account_state.ACCOUNT_CAP})"
+                )
+                codes.append("screen:account_cap")
+        return reasons, codes

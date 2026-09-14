@@ -87,6 +87,38 @@ SOURCE_ROLE = {
 }
 
 
+# Mirrors schema.FUNCTION exactly — same five keys, same tokens. A slice
+# the router cannot route (04-decision-layer.md) is useless, so this table
+# has to stay byte-identical to the one schema.py's backfill uses.
+FUNCTION = {
+    "Operations": "Ops",
+    "Property Management": "Ops",
+    "Executive / Owner": "Ops",
+    "Leasing": "Leasing",
+    "Maintenance / Facilities": "Maintenance",
+}
+# Approach token per slice, read from the person's `outreach_track` — the
+# lane — never a hardcoded value. Byte-identical to
+# `schema.OUTREACH_TRACK_TO_APPROACH`: a slice the router cannot route is
+# useless, so both places that ever compute one must agree.
+#
+# This used to be `DEFAULT_APPROACH = "sales"`, applied to every L1-L3 row
+# and left the approach token off L4 rows entirely — the exact hardcoding
+# the WP2 review already caught and fixed in `schema.py` (01-crm-schema.md
+# §2): the value was wrong and permanent for any non-sales person
+# (`slice:already_set` never lets a later backfill correct it), and two
+# L3/L4 people at one account in different lanes collapsed onto the same
+# `.../sales` slice, breaking "one active person per slice"
+# (account_state.slices_collide). Reading the real lane fixes both, at
+# ingest time same as at backfill time.
+OUTREACH_TRACK_TO_APPROACH = {
+    "Direct Sale": "sales",
+    "Podcast": "podcast",
+    "Mentorship": "mentorship",
+    "Content advice": "content",
+}
+
+
 @dataclass
 class Classification:
     seniority: str | None = None
@@ -144,13 +176,45 @@ def classify(
     return out
 
 
+def slice_for_row(row) -> tuple[str | None, str | None]:
+    """(slice, flag_code). Pure, no network. First rule that matches wins.
+
+    Mirrors `schema.slice_for` exactly: no level is deferred by
+    construction — function, level AND approach are all required, and
+    approach always comes from `row.outreach_track`, never guessed. Most
+    rows are ingested before the research pass has reached them, so most
+    rows simply have no `outreach_track` yet and stay slice-less
+    (`enrich:slice_no_outreach_track`) until it's written and
+    `schema.backfill_slice` picks the person up — same story for L1 as for
+    L4, not an L4-only carve-out any more.
+    """
+    if row.slice:
+        return row.slice, None
+    if not row.role_type or row.role_type not in FUNCTION:
+        return None, "enrich:slice_no_function"
+    if not row.target_level:
+        return None, "enrich:slice_no_level"
+    track = getattr(row, "outreach_track", None)
+    if not track:
+        return None, "enrich:slice_no_outreach_track"
+    if track not in OUTREACH_TRACK_TO_APPROACH:
+        return None, "enrich:slice_unmapped_outreach_track"
+    return f"{FUNCTION[row.role_type]}/{row.target_level}/{OUTREACH_TRACK_TO_APPROACH[track]}", None
+
+
 def enrich_row(row) -> Classification:
     """Classify a normalized Row in place, so Station 5 writes the resolved
-    values rather than the scraper's raw vocabulary."""
+    values rather than the scraper's raw vocabulary.
+
+    A source-supplied canonical value wins over the lookup table — the
+    finder is authoritative, a scraper is not — so `classify` is called with
+    the ORIGINAL seniority/role_type before either is reassigned below.
+    """
     result = classify(row.job_title, row.seniority, row.role_type)
-    row.seniority = result.seniority
-    row.role_type = result.role_type
-    row.target_level = target_level(row.job_title)
+    row.seniority = row.seniority if row.seniority in SENIORITY else result.seniority
+    row.role_type = row.role_type if row.role_type in ROLE_TYPE else result.role_type
+    row.target_level = row.target_level or target_level(row.job_title)
+    row.slice, row.slice_flag = slice_for_row(row)
     return result
 
 

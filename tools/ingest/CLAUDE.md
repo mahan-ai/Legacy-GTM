@@ -43,10 +43,11 @@ Deploy: `./tools/ingest/deploy/deploy.sh` (idempotent; plain zip, no Docker).
 
 | Module | Station | Notes |
 |---|---|---|
-| `sources.py` | 1 | Per-source column maps. Adding a source = one `Mapping` entry |
+| `sources.py` | 1 | Per-source column maps — `ample_leads`, `generic`, `finder`. Adding a source = one `Mapping` entry |
 | `normalize.py` | 1 | The 13 clean checks; DENY drops the row, MODIFY repairs it |
 | `resolve.py` | 2 | Match cascade — **one resolver, two callers** (CSV + n8n webhooks) |
 | `screen.py` | 4 | Eligibility. Suppressed people are still written and enriched |
+| `account_state.py` | 4 | Shared account state machine — Available/In sequence/Engaged/Cooling/Exhausted/Blocked, imported by `screen.py` and by `tools/planner`; pure, no network |
 | `write.py` | 5 | Company first, merge-safe, fills blanks only unless `--overwrite` |
 | `queue.py` | 6 | Campaign queue list; agent picks a campaign per *segment* |
 | `llm.py` | 3 | The model tail, via OpenRouter. Optional by construction |
@@ -74,7 +75,25 @@ suppressed person is still written and enriched, only the eligible ones
 reach `queue`, which chains off `screen` instead and doesn't exist at all on
 a `--no-queue` run. `queue.stats.queued` keeps its old dry-run meaning (intent,
 including a brand-new person with no record id yet); the ledger is what's
-authoritative for a row with `no_person_record`. Every `run` writes
+authoritative for a row with `no_person_record`.
+
+**The account-state screen adds seven `screen:*` codes**, appended after the
+per-person ones so no existing code moved: `screen:account_blocked`,
+`screen:account_engaged`, `screen:account_cooling`, `screen:account_exhausted`
+(one per non-fillable `account_state.AccountView` state, via
+`reasons.ACCOUNT_STATE_TO_CODE`), plus `screen:slice_active` (the person's
+slice is already active at this account) and `screen:account_cap` (4 active
+people at the account already) — both checked on a fillable account
+(`AccountView.fillable`: Available, or In sequence with room), not just an
+Available one. `reasons.SCREEN_ACCOUNT_PRECEDENCE` fixes the order a row can
+hit them — first match wins, so a row lands in exactly one bucket.
+`screen:account_in_sequence` is the seventh code and stays in the
+vocabulary, but `Screener.screen()` itself can no longer produce it as of
+2026-09-15 — see "Things that will bite you again" below. **`queue` adds `queue:bench_no_verified_email`**: written
+and enriched, but held out of the Campaign queue for the sweep pool because
+there is no verified (or catch-all) email, or the slice/cap rule blocked
+them — `write.py` sets `bench = true` on these rows, `queue.py` never sends
+them. Every `run` writes
 `tools/ingest/runs/<date>-<label>.json` (`--label`, default the csv
 basename; `--no-report` skips it) and the CLI prints the ledger and exits 1
 the moment any stage doesn't balance. A new way to drop a row needs a code
@@ -176,6 +195,61 @@ partial state, and enrollment history blocks re-entry.
 
 ## Things that will bite you again
 
+- **Account state is computed from recency, never from `outcome`.** 10,118
+  enrollment rows sit at `Active` because campaigns were paused; an account
+  is In sequence only while its last send is inside the 7-day reply window.
+- **`bench = False` is never written.** Ingest only ever sets the flag;
+  taking a person off the bench belongs to the planner. A merge-mode write
+  that cleared it would silently un-bench people the run never looked at.
+- **`screen()` needs `row` for the slice rule.** `run.py`'s CLI loop calls it
+  without one, so on that path the account-state suppressions fire but
+  `screen:slice_active` and the bench marker do not. `pipeline.run_pipeline`
+  (the Lambda and the tests) passes the row and gets the full screen.
+- **Fixed 2026-09-15 — `screen:slice_active`/`screen:account_cap` used to be
+  unreachable.** `_account_codes` used to only check the slice/cap rule when
+  the account read Available, but `account_state.account_view` can only
+  reach Available once `active_person_ids` is empty — "In sequence"
+  (precedence step 3) fires on any non-empty `active_person_ids` first, and
+  `at_cap`/`active_slices` are themselves derived from that same set. So the
+  moment either code's condition would be true, the row had already stopped
+  one branch earlier as `screen:account_in_sequence` — the effective account
+  cap was ONE person, not the four `04-decision-layer.md` node 4 calls for.
+  Fix: `AccountView.fillable` (Available, or In sequence with room) is what
+  `_account_codes` checks now, not `available` — Blocked/Engaged/Cooling/
+  Exhausted still block outright, "In sequence" alone falls through to the
+  slice/cap check. `screen:account_in_sequence` stays a valid reason code but
+  `Screener.screen()` can no longer emit it. See `test_ledger_finder_stations`
+  (rows 6, 10, 11) and `docs/ingest-flow.md`.
+- **Fixed 2026-09-15 — `bench_decision` used to bench every row from a
+  source without an `email_verification` column.** Only the finder's own
+  CSV populates that column (sources.py); AMPLE_LEADS/GENERIC never do, so
+  it read `None` on every row, and the rule required the literal string
+  `"Verified"` — `None != "Verified"`, so every Ample Leads / TAM row
+  benched, and Catch-all (a sendable state per `decisions.md`) benched too.
+  `write.SENDABLE_VERIFICATION = {"Verified", "Catch-all"}`; `None` (never
+  told) no longer benches a row that has an email, only an explicit bad
+  value does.
+- **Fixed 2026-09-15 — `enrich.slice_for_row` hardcoded approach to
+  `"sales"`.** The exact bug the WP2 review already caught and fixed in
+  `schema.py` (01-crm-schema.md §2), just not carried into ingest: L1-L3
+  defaulted to `"sales"` regardless of lane, and L4 got a two-token,
+  unroutable slice (`Ops/L4`) that `slice:already_set` would then make
+  permanent. `enrich.slice_for_row` now mirrors `schema.slice_for` exactly
+  — approach comes from `row.outreach_track` via
+  `enrich.OUTREACH_TRACK_TO_APPROACH` (byte-identical to `schema.py`'s), at
+  every level, or the slice stays unset (`enrich:slice_no_outreach_track` /
+  `enrich:slice_unmapped_outreach_track`) rather than guessed. Row.
+  outreach_track is new (normalize.py) and only the finder's CSV maps it
+  today (sources.py) — the research pass writes it directly to Attio for
+  everything else, so most ingested rows simply don't have it yet, same as
+  before the research pass ran for `schema.backfill_slice`.
+- **Attio's `domains` attribute rejects the IANA reserved TLDs** — `.example`,
+  `.test`, `.invalid` all 400 with `"Invalid domain value"` on any query or
+  write, even though they're the standard placeholder domains (RFC 2606).
+  `example.com`/`.net`/`.org` (real TLD, reserved second-level name) pass
+  fine. A fixture meaning to guarantee "never matches a live record" wants
+  `something.example.com`, never a bare `.example` domain — the bare form
+  doesn't fail closed with an empty result, it aborts the whole run.
 - **Instantly's step `delay` means "days to wait AFTER this step", not
   "before it"** (the MCP schema says "before" — it's wrong). Setting
   [0, 3, 5] on a 3-step sequence sends steps 1+2 twenty minutes apart and the

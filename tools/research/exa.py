@@ -1,0 +1,152 @@
+"""
+Exa search client. The only place in tools/research that talks to Exa.
+
+One endpoint, one shape: POST https://api.exa.ai/search with `numResults`
+and `contents.text.maxCharacters` to cap what comes back per hit before it
+ever reaches a pack (tools/research/discover.py trims further on top of
+that). Retry/rate-limit shape is copied from tools/ingest/attio.py's
+`_Limiter` and `_request` — same minimum-interval throttle, same "429 and
+5xx are worth retrying, everything else isn't" rule.
+
+`offline=True` is the only thing tools/research's tests use to avoid the
+network: it returns `[]` and counts a skipped search, nothing more. Never
+monkeypatch `urllib` to fake a response — a caller that wants a canned
+answer should pass its own object exposing `.search()` instead of this
+class.
+
+The key is read once, from `EXA_API_KEY` in the environment, and never
+printed or logged — not even in an error message.
+"""
+from __future__ import annotations
+
+import json
+import os
+import threading
+import time
+import urllib.error
+import urllib.request
+
+URL = 'https://api.exa.ai/search'
+_RETRIES = 5
+
+
+class ExaError(RuntimeError):
+    """Raised on a non-2xx response, an unparseable body, or a budget
+    refusal. Never carries the API key."""
+
+
+class _Limiter:
+    """Minimum-interval throttle. Cheap, and enough for a batch job."""
+
+    def __init__(self, qps: float) -> None:
+        self._interval = 1.0 / qps
+        self._next = 0.0
+        self._lock = threading.Lock()
+
+    def wait(self) -> None:
+        with self._lock:
+            now = time.monotonic()
+            if now < self._next:
+                time.sleep(self._next - now)
+                now = time.monotonic()
+            self._next = now + self._interval
+
+
+class Exa:
+    def __init__(self, api_key: str | None = None, *, offline: bool = False,
+                 num_results: int = 5, max_searches: int = 200,
+                 qps: float = 4.0, timeout: int = 30) -> None:
+        self._key = api_key or os.environ.get('EXA_API_KEY')
+        self.offline = offline
+        self.num_results = num_results
+        self.max_searches = max_searches
+        self.timeout = timeout
+        self._limiter = _Limiter(qps)
+        self.searches = 0
+        self.searches_skipped = 0
+        self.errors = 0
+
+    def search(self, query: str, *, num_results: int | None = None) -> list[dict]:
+        if self.offline:
+            self.searches_skipped += 1
+            return []
+        if self.searches >= self.max_searches:
+            raise ExaError(f'budget exhausted: max_searches={self.max_searches}')
+        if not self._key:
+            self.errors += 1
+            raise ExaError('EXA_API_KEY is not set')
+
+        n = self.num_results if num_results is None else num_results
+        body = json.dumps({
+            'query': query,
+            'numResults': n,
+            'contents': {'text': {'maxCharacters': 1200}},
+        }).encode()
+
+        self._limiter.wait()
+        last = ''
+        raw_bytes = None
+        for attempt in range(_RETRIES):
+            req = urllib.request.Request(
+                URL, method='POST',
+                headers={'x-api-key': self._key, 'Content-Type': 'application/json'},
+                data=body,
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+                    raw_bytes = resp.read()
+                break
+            except urllib.error.HTTPError as e:
+                detail = e.read().decode(errors='replace')[:300]
+                if e.code == 429 or e.code >= 500:
+                    last = f'{e.code}: {detail}'
+                    time.sleep(min(2 ** attempt, 15))
+                    continue
+                self.errors += 1
+                raise ExaError(f'POST /search -> {e.code}: {detail}') from None
+            except Exception as e:  # network blip
+                last = str(e)
+                time.sleep(min(2 ** attempt, 15))
+        else:
+            self.errors += 1
+            raise ExaError(f'POST /search failed after {_RETRIES} attempts: {last}')
+
+        try:
+            parsed = json.loads(raw_bytes)
+        except (ValueError, TypeError) as e:
+            self.errors += 1
+            raise ExaError(f'unparseable response: {e}') from None
+
+        self.searches += 1
+        return _normalize(parsed)
+
+
+def _normalize(raw) -> list[dict]:
+    """Accepts `{"results": [...]}` or a bare list; anything else is an
+    unparseable body. Each hit becomes `{title,url,publishedDate,author,
+    text,score}` with '' defaults, so a caller never has to guard a missing
+    key."""
+    if isinstance(raw, dict):
+        hits = raw.get('results')
+        if hits is None:
+            raise ExaError("unparseable response: no 'results' key")
+    elif isinstance(raw, list):
+        hits = raw
+    else:
+        raise ExaError(f'unparseable response shape: {type(raw).__name__}')
+
+    out = []
+    for h in hits:
+        if not isinstance(h, dict):
+            continue
+        out.append({
+            'title': h.get('title') or '',
+            'url': h.get('url') or '',
+            'publishedDate': h.get('publishedDate') or '',
+            'author': h.get('author') or '',
+            'text': h.get('text') or '',
+            # Numeric, not '': build_pack ranks hits by -score, so a missing
+            # score has to sort as "worst", not crash the comparison.
+            'score': h.get('score') if isinstance(h.get('score'), (int, float)) else 0,
+        })
+    return out

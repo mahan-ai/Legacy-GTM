@@ -1,0 +1,60 @@
+{
+ "tool": "research",
+ "run_id": "2026-09-14-refute-test-prepare-2",
+ "label": "refute-test-prepare",
+ "started": "2026-09-14T20:00:20Z",
+ "ended": "2026-09-14T20:00:20Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "intake",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "jane@acme.com",
+     "reason": "intake:no_record",
+     "detail": ""
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "discover",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "jane@acme.com",
+     "reason": "discover:empty_pack",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.003
+  }
+ ],
+ "cost": {
+  "exa_searches": 0,
+  "exa_usd": 0.0
+ },
+ "timings": {
+  "total_seconds": 0.003,
+  "by_stage": {
+   "intake": 0.0,
+   "discover": 0.003
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "by_status": {
+   "stopped": 1
+  },
+  "dig_list": [
+   "jane@acme.com",
+   "jane@acme.com"
+  ]
+ }
+}

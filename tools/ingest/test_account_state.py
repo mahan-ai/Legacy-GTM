@@ -1,0 +1,312 @@
+"""
+Tests for account_state.py — the shared account sweep state machine.
+
+Mirrors test_ledger.py's shape: module-level FAILURES, a check() that
+appends instead of raising, a TESTS tuple, and a __main__ runner. Unit 4
+(test_ingest.py) imports TESTS and FAILURES from here the same way it
+already does from test_ledger.py, so there is one entry point.
+
+NO NETWORK: hand-built Attio-shaped dicts only, no `Attio()` instance is
+ever constructed (only its static `value`/`options`/`record_id` helpers are
+used, which need no API key). A fixed `today=date(2026, 9, 14)` is used
+everywhere so these tests never drift with the calendar.
+
+    python3 -m tools.ingest.test_account_state
+"""
+from __future__ import annotations
+
+import sys
+from datetime import date, timedelta
+
+from .account_state import (
+    ACCOUNT_CAP,
+    COOLDOWN_DAYS,
+    REPLY_WINDOW_DAYS,
+    STATES,
+    AccountView,
+    account_view,
+    as_date,
+    slices_collide,
+)
+
+FAILURES: list[str] = []
+
+TODAY = date(2026, 9, 14)
+
+
+def check(label: str, got, want) -> None:
+    if got != want:
+        FAILURES.append(f"{label}\n     got  {got!r}\n     want {want!r}")
+
+
+# --------------------------------------------------------------- fixtures
+
+def _person(rid, *, email=None, verified=None, dnc=None, contact_status=None,
+            slice_=None, deal=False) -> dict:
+    values: dict = {}
+    if email:
+        values["email_addresses"] = [{"email_address": email}]
+    if verified:
+        values["email_verification"] = [{"option": {"title": verified}}]
+    if dnc is not None:
+        values["do_not_contact"] = [{"value": dnc}]
+    if contact_status:
+        values["contact_status"] = [{"option": {"title": contact_status}}]
+    if slice_:
+        values["slice"] = [{"value": slice_}]
+    if deal:
+        values["associated_deals"] = [{"target_record_id": "deal-person"}]
+    return {"id": {"record_id": rid}, "values": values}
+
+
+def _company(rid, *, account_status=None, sweep_state=None, dnc=None, deal=False) -> dict:
+    values: dict = {}
+    if account_status:
+        values["account_status"] = [{"option": {"title": account_status}}]
+    if sweep_state:
+        values["sweep_state"] = [{"option": {"title": sweep_state}}]
+    if dnc is not None:
+        values["do_not_contact"] = [{"value": dnc}]
+    if deal:
+        values["associated_deals"] = [{"target_record_id": "deal-company"}]
+    return {"id": {"record_id": rid}, "values": values}
+
+
+def _enrollment(rid, person_id, *, last_contacted=None, first_sent=None,
+                replied_date=None, enrolled_date=None, ended_date=None,
+                outcome=None, interest_status=None) -> dict:
+    values: dict = {"person": [{"target_record_id": person_id}]}
+    if last_contacted is not None:
+        values["last_contacted"] = [{"value": last_contacted}]
+    if first_sent is not None:
+        values["first_sent"] = [{"value": first_sent}]
+    if replied_date is not None:
+        values["replied_date"] = [{"value": replied_date}]
+    if enrolled_date is not None:
+        values["enrolled_date"] = [{"value": enrolled_date}]
+    if ended_date is not None:
+        values["ended_date"] = [{"value": ended_date}]
+    if outcome:
+        values["outcome"] = [{"option": {"title": outcome}}]
+    if interest_status:
+        values["interest_status"] = [{"option": {"title": interest_status}}]
+    return {"id": {"record_id": rid}, "values": values}
+
+
+# ----------------------------------------------------------------- tests
+
+def test_as_date() -> None:
+    check("as_date on a date passes through", as_date(TODAY), TODAY)
+    check("as_date parses ISO-prefix string", as_date("2026-09-14T10:00:00Z"), TODAY)
+    check("as_date on None", as_date(None), None)
+    check("as_date on empty string", as_date(""), None)
+    check("as_date on garbage", as_date("not-a-date"), None)
+
+
+def test_slices_collide() -> None:
+    check("Ops/L4 collides with Ops/L4/podcast (conservative)",
+          slices_collide("Ops/L4", "Ops/L4/podcast"), True)
+    check("Ops/L3/sales does not collide with Ops/L4/sales",
+          slices_collide("Ops/L3/sales", "Ops/L4/sales"), False)
+    check("Leasing/L2/sales does not collide with Ops/L2/sales",
+          slices_collide("Leasing/L2/sales", "Ops/L2/sales"), False)
+    check("identical slices collide",
+          slices_collide("Ops/L3/sales", "Ops/L3/sales"), True)
+    check("blank left is False", slices_collide("", "Ops/L3/sales"), False)
+    check("blank right is False", slices_collide("Ops/L3/sales", ""), False)
+    check("None left is False", slices_collide(None, "Ops/L3/sales"), False)
+    check("None right is False", slices_collide("Ops/L3/sales", None), False)
+    check("both None is False", slices_collide(None, None), False)
+
+
+def test_account_state_blocked() -> None:
+    p = _person("p-blocked", email="a@x.com", verified="Verified")
+
+    co_status = _company("co-blocked-status", account_status="Do Not Contact")
+    got = account_view(co_status, [p], [], today=TODAY)
+    check("account_status Do Not Contact wins over otherwise-Available",
+          got.state, "Blocked")
+    check("blocked next_sweep None", got.next_sweep, None)
+    check("blocked reason names the status", "Do Not Contact" in got.reason, True)
+
+    co_sweep = _company("co-blocked-sweep", sweep_state="Blocked")
+    got2 = account_view(co_sweep, [p], [], today=TODAY)
+    check("sweep_state Blocked also blocks", got2.state, "Blocked")
+
+    co_dnc = _company("co-blocked-dnc", dnc=True)
+    got3 = account_view(co_dnc, [p], [], today=TODAY)
+    check("company do_not_contact also blocks", got3.state, "Blocked")
+
+
+def test_account_state_engaged() -> None:
+    p = _person("p-eng-a", email="a@x.com", verified="Verified")
+
+    co_a = _company("co-eng-a")
+    enr_interested = _enrollment("enr-eng-a", "p-eng-a", interest_status="Interested")
+    got_a = account_view(co_a, [p], [enr_interested], today=TODAY)
+    check("(a) interest_status Interested -> Engaged", got_a.state, "Engaged")
+    check("Engaged next_sweep None", got_a.next_sweep, None)
+
+    enr_booked = _enrollment("enr-eng-b", "p-eng-a", interest_status="Meeting booked")
+    got_b = account_view(_company("co-eng-b"), [p], [enr_booked], today=TODAY)
+    check("(b) interest_status Meeting booked -> Engaged", got_b.state, "Engaged")
+
+    co_deal = _company("co-eng-c", deal=True)
+    got_c = account_view(co_deal, [], [], today=TODAY)
+    check("(c) open deal on company, no enrollment at all -> Engaged", got_c.state, "Engaged")
+
+    p_deal = _person("p-eng-d", email="d@x.com", verified="Verified", deal=True)
+    got_d = account_view(_company("co-eng-d"), [p_deal], [], today=TODAY)
+    check("(d) open deal on a person -> Engaged", got_d.state, "Engaged")
+
+    # Engaged beats In sequence: an active enrollment that is ALSO Interested.
+    p_e = _person("p-eng-e", email="e@x.com", verified="Verified")
+    enr_e = _enrollment("enr-eng-e", "p-eng-e", interest_status="Interested",
+                         last_contacted=TODAY - timedelta(days=1))
+    got_e = account_view(_company("co-eng-e"), [p_e], [enr_e], today=TODAY)
+    check("Engaged beats In sequence", got_e.state, "Engaged")
+
+
+def test_account_state_in_sequence() -> None:
+    co = _company("co-seq")
+    p = _person("p-seq", email="a@x.com", verified="Verified")
+    enr = _enrollment("enr-seq", "p-seq", last_contacted=TODAY - timedelta(days=2),
+                       outcome="Active")
+    got = account_view(co, [p], [enr], today=TODAY)
+    check("state In sequence", got.state, "In sequence")
+    check("active_person_ids holds that person", got.active_person_ids, ("p-seq",))
+
+    last_send = TODAY - timedelta(days=2)
+    reply_window_end = last_send + timedelta(days=REPLY_WINDOW_DAYS)
+    cooldown_end = reply_window_end + timedelta(days=COOLDOWN_DAYS)
+    check("next_sweep == cooldown_end", got.next_sweep, cooldown_end)
+    check("last_send is the enrollment's activity", got.last_send, last_send)
+
+
+def test_account_state_cooling() -> None:
+    co = _company("co-cool")
+    p = _person("p-cool", email="a@x.com", verified="Verified")
+    enr = _enrollment("enr-cool", "p-cool",
+                       ended_date=TODAY - timedelta(days=5),
+                       last_contacted=TODAY - timedelta(days=12))
+    got = account_view(co, [p], [enr], today=TODAY)
+    check("state Cooling", got.state, "Cooling")
+    check("next_sweep == today+9", got.next_sweep, TODAY + timedelta(days=9))
+    check("no one active while cooling", got.active_person_ids, ())
+
+    # Boundary: today == cooldown_end is NOT Cooling (strict `<`).
+    seq_end = TODAY - timedelta(days=COOLDOWN_DAYS)  # cooldown_end lands exactly on TODAY
+    p2 = _person("p-cool-boundary", email="b@x.com", verified="Verified")
+    enr2 = _enrollment("enr-cool-boundary", "p-cool-boundary",
+                        ended_date=seq_end,
+                        last_contacted=seq_end - timedelta(days=10))
+    got2 = account_view(_company("co-cool-boundary"), [p2], [enr2], today=TODAY)
+    check("boundary today == cooldown_end is not Cooling", got2.state != "Cooling", True)
+    check("boundary lands Available (emailable person present)", got2.state, "Available")
+
+
+def test_account_state_stale_active_is_not_in_sequence() -> None:
+    """THE REGRESSION: outcome 'Active' with no recent activity must never
+    freeze an account In sequence. 10,118 real enrollment rows sit at
+    outcome Active because their campaigns were paused, not completed."""
+    co = _company("co-stale")
+    p_stale = _person("p-stale-actor", email="a@x.com", verified="Verified")
+    enr = _enrollment("enr-stale", "p-stale-actor",
+                       last_contacted=TODAY - timedelta(days=90), outcome="Active")
+    got = account_view(co, [p_stale], [enr], today=TODAY)
+    check("stale Active enrollment is NOT In sequence", got.state, "Available")
+    check("active_person_ids is empty despite outcome Active", got.active_person_ids, ())
+
+
+def test_account_state_exhausted() -> None:
+    co = _company("co-exh")
+
+    got = account_view(co, [], [], today=TODAY)
+    check("no emailable people, incoming 0 -> Exhausted", got.state, "Exhausted")
+    check("Exhausted next_sweep None", got.next_sweep, None)
+
+    got_incoming = account_view(co, [], [], today=TODAY, incoming_emailable=1)
+    check("same account, incoming_emailable=1 -> Available", got_incoming.state, "Available")
+
+    p_risky = _person("p-exh-risky", email="r@x.com", verified="Risky")
+    got_risky = account_view(co, [p_risky], [], today=TODAY)
+    check("unverified/Risky-only email does not count -> still Exhausted",
+          got_risky.state, "Exhausted")
+
+    p_dnc = _person("p-exh-dnc", email="d@x.com", verified="Verified", dnc=True)
+    got_dnc = account_view(co, [p_dnc], [], today=TODAY)
+    check("do_not_contact person with a Verified email does not count -> Exhausted",
+          got_dnc.state, "Exhausted")
+
+
+def test_account_state_available() -> None:
+    co = _company("co-avail")
+    p = _person("p-avail", email="a@x.com", verified="Verified")
+    got = account_view(co, [p], [], today=TODAY)
+    check("clean account, one Verified person, no enrollments -> Available",
+          got.state, "Available")
+    check("Available next_sweep None", got.next_sweep, None)
+
+
+def test_account_cap_and_slices() -> None:
+    co = _company("co-cap")
+    slices = ("Ops/L3/sales", "Leasing/L2/sales", "Maintenance/L2/sales", "Ops/L4/podcast")
+    people, enrollments = [], []
+    for i, sl in enumerate(slices):
+        pid = f"p-cap-{i}"
+        people.append(_person(pid, email=f"{pid}@x.com", verified="Verified", slice_=sl))
+        enrollments.append(_enrollment(f"enr-cap-{i}", pid,
+                                        last_contacted=TODAY - timedelta(days=1)))
+
+    got_4 = account_view(co, people, enrollments, today=TODAY)
+    check("4 active people -> at_cap True", got_4.at_cap, True)
+    check("4 distinct active slices captured", len(got_4.active_slices), 4)
+    check("ACCOUNT_CAP is 4", ACCOUNT_CAP, 4)
+
+    got_3 = account_view(co, people[:3], enrollments[:3], today=TODAY)
+    check("3 active people -> at_cap False", got_3.at_cap, False)
+
+    check("slice_is_active True on a colliding slice",
+          got_4.slice_is_active("Ops/L3/sales"), True)
+    check("slice_is_active False on a different function",
+          got_4.slice_is_active("Leasing/L3/sales"), False)
+
+
+def test_account_state_no_company() -> None:
+    got = account_view(None, [], [], today=TODAY)
+    check("account_view(None, [], []) -> Available", got.state, "Available")
+    check("no-company Available carries next_sweep None", got.next_sweep, None)
+    check("no-company view still shape-checks as an AccountView",
+          isinstance(got, AccountView), True)
+    check("state is one of the closed STATES", got.state in STATES, True)
+
+
+TESTS = (
+    test_as_date,
+    test_slices_collide,
+    test_account_state_blocked,
+    test_account_state_engaged,
+    test_account_state_in_sequence,
+    test_account_state_cooling,
+    test_account_state_stale_active_is_not_in_sequence,
+    test_account_state_exhausted,
+    test_account_state_available,
+    test_account_cap_and_slices,
+    test_account_state_no_company,
+)
+
+
+def main() -> int:
+    for fn in TESTS:
+        fn()
+    if FAILURES:
+        print(f"{len(FAILURES)} FAILED\n")
+        for f in FAILURES:
+            print(f"  - {f}\n")
+        return 1
+    print(f"all {len(TESTS)} account_state tests passed")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

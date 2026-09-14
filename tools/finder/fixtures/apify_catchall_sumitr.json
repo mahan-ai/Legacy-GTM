@@ -1,0 +1,7 @@
+[
+  {"email": "zqv7catchallprobe@acme.com", "domain": "acme.com", "status": "undeliverable", "sub_status": "mailbox_not_found", "score": 5, "checks": {"mx_found": true, "catch_all": false}},
+  {"email": "zqv7catchallprobe@catchall-realty.com", "domain": "catchall-realty.com", "status": "risky", "sub_status": "catch_all", "score": 50, "checks": {"mx_found": true, "catch_all": true}},
+  {"email": "zqv7catchallprobe@brightpm.com", "domain": "brightpm.com", "status": "unknown", "sub_status": "smtp_timeout", "score": 30, "checks": {"mx_found": true, "catch_all": false}},
+  {"email": "zqv7catchallprobe@altflag.com", "domain": "altflag.com", "status": "valid", "sub_status": null, "score": 90, "checks": {"mx_found": true, "catch_all": true}},
+  {"email": "zqv7catchallprobe@nomx.com", "domain": "nomx.com", "status": "unknown", "sub_status": null, "score": 0, "checks": {"mx_found": false, "catch_all": false}}
+]

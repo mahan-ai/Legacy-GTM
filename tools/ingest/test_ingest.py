@@ -24,6 +24,11 @@ from .normalize import (
 # cycle. Its TESTS are run from this file's main() too, so the single
 # `python3 -m tools.ingest.test_ingest` entry point covers both files.
 from .test_ledger import FAILURES as LEDGER_FAILURES, TESTS as LEDGER_TESTS
+# Same one-way pattern for account_state.py's own suite (tools/CLAUDE.md:
+# one entry point).
+from .test_account_state import (
+    FAILURES as ACCOUNT_STATE_FAILURES, TESTS as ACCOUNT_STATE_TESTS,
+)
 
 FAILURES: list[str] = []
 
@@ -31,6 +36,10 @@ FAILURES: list[str] = []
 # that reads it).
 LAW_FIXTURE_CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                "fixtures", "law-fixture.csv")
+
+# WP4's fixture file — 12 rows, one per finder-mapping/slice/screen/queue path.
+FINDER_SAMPLE_CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                 "fixtures", "finder_sample.csv")
 
 
 def check(label: str, got, want) -> None:
@@ -126,6 +135,179 @@ def test_enrich() -> None:
         check(f"{word!r} is not C-suite", classify(word).seniority, want)
     for acronym in ("CEO", "CFO", "COO", "CMO", "CRO", "CHRO", "CTO"):
         check(f"{acronym} is C-suite", classify(acronym).seniority, "C-suite")
+
+
+# ------------------------------------------------------------ finder mapping
+
+def test_finder_mapping() -> None:
+    """Station 1's `finder` mapping (sources.py), end to end against the real
+    12-row fixture — one row per path the finder's CSV can take
+    (docs/ingest-flow.md, "finder map")."""
+    from .enrich import target_level
+    from .sources import GENERIC, choose, read_csv
+
+    rows, headers = read_csv(FINDER_SAMPLE_CSV)
+    check("finder sample: 12 data rows", len(rows), 12)
+
+    mapping, coverage = choose(headers)
+    check("finder sample: chosen mapping is finder", mapping.name, "finder")
+    check("finder sample: coverage >= 0.85", coverage >= 0.85, True)
+
+    # The guard that FINDER's column names stayed literal (snake_case only,
+    # no friendly aliases like "Email"): if FINDER ever grew one, GENERIC
+    # would start scoring higher on files that happen to use it too. This
+    # number is the one the law fixture's own test pins independently
+    # (test_ledger_ingest_stations) — checked again here so a regression in
+    # either fixture's column names shows up under whichever test runs first.
+    _, law_headers = read_csv(LAW_FIXTURE_CSV)
+    check("GENERIC still scores 0.62 on law-fixture.csv",
+          round(GENERIC.coverage(law_headers), 2), 0.62)
+
+    kept, dropped = normalize(rows, mapping)
+    check("finder sample: 12 kept, 0 dropped", (len(kept), len(dropped)), (12, 0))
+
+    by_name = {(r.first_name, r.last_name): r for r in kept}
+
+    row1 = by_name[("Ada", "Morrow")]
+    check("row 1: CSV target_level L3 wins over the title regex",
+          (row1.target_level, target_level(row1.job_title)), ("L3", "L4"))
+    check("row 1: derived email_convention is first.last",
+          row1.email_convention, "first.last")
+
+    row4 = by_name[("Dev", "Patel")]
+    check("row 4: email_verification Catch-all", row4.email_verification, "Catch-all")
+    check("row 4: derived catch_all Yes", row4.catch_all, "Yes")
+
+    row5 = by_name[("Elle", "Fontaine")]
+    check("row 5: no email, survives on LinkedIn",
+          (row5.email, bool(row5.linkedin)), (None, True))
+    check("row 5: bench parses to True", row5.bench, True)
+
+    row12 = by_name[("Liam", "Ashby")]
+    check("row 12: no email, survives on LinkedIn",
+          (row12.email, bool(row12.linkedin)), (None, True))
+
+
+def test_enrich_slice() -> None:
+    """`enrich.slice_for_row` (called from `enrich_row`) emits the slice a
+    row doesn't already carry, reading the approach off `outreach_track`
+    same as `schema.slice_for` does (01-crm-schema.md §2) — never a
+    hardcoded default — and flags the four ways it can't
+    (docs/ingest-flow.md, "Slice — emitted...")."""
+    from . import pipeline
+    from .enrich import enrich_row
+    from .sources import choose, read_csv
+
+    rows, headers = read_csv(FINDER_SAMPLE_CSV)
+    mapping, _coverage = choose(headers)
+    kept, _dropped = normalize(rows, mapping)
+    for row in kept:
+        enrich_row(row)
+    by_name = {(r.first_name, r.last_name): r for r in kept}
+
+    row1 = by_name[("Ada", "Morrow")]
+    check("row 1: CSV slice never recomputed", row1.slice, "Ops/L3/sales")
+    check("row 1: no slice flag — the CSV already had one", row1.slice_flag, None)
+
+    row2 = by_name[("Ben", "Ruiz")]
+    check("row 2: slice from outreach_track ('Direct Sale' -> sales), "
+          "not a hardcoded default", row2.slice, "Leasing/L2/sales")
+
+    row3 = by_name[("Cara", "Noble")]
+    check("row 3: L4 slice routes to podcast once outreach_track is known "
+          "— the WP2 review's schema.py fix now also applies at ingest time",
+          row3.slice, "Ops/L4/podcast")
+    check("row 3: no flag — the slice resolved cleanly", row3.slice_flag, None)
+
+    row9 = by_name[("Iris", "Vega")]
+    check("row 9: L4, no outreach_track yet -> slice stays unset, never the "
+          "broken two-token 'Ops/L4' this pipeline used to write", row9.slice, None)
+    check("row 9: flagged slice_no_outreach_track, not slice_approach_pending",
+          row9.slice_flag, "enrich:slice_no_outreach_track")
+
+    no_function = Row(source_index=1000, raw={}, name="No Function", first_name="No",
+                      last_name="Function", role_type="Admin / Office", target_level="L2")
+    enrich_row(no_function)
+    check("role_type outside FUNCTION flags slice_no_function",
+          (no_function.slice, no_function.slice_flag),
+          (None, "enrich:slice_no_function"))
+
+    no_level = Row(source_index=1001, raw={}, name="No Level", first_name="No",
+                  last_name="Level", role_type="Operations", job_title="")
+    enrich_row(no_level)
+    check("no target_level and a blank title flags slice_no_level",
+          (no_level.slice, no_level.slice_flag),
+          (None, "enrich:slice_no_level"))
+
+    # "Advisor" is a live outreach_track option with no lane on the
+    # Campaigns tab (schema.py's own open issue) — unmapped, not guessed
+    # into "mentorship".
+    unmapped_track = Row(source_index=1002, raw={}, name="Unmapped Track", first_name="Unmapped",
+                         last_name="Track", role_type="Operations", target_level="L3",
+                         outreach_track="Advisor")
+    enrich_row(unmapped_track)
+    check("outreach_track='Advisor' (live but unmapped) flags "
+          "slice_unmapped_outreach_track, not guessed",
+          (unmapped_track.slice, unmapped_track.slice_flag),
+          (None, "enrich:slice_unmapped_outreach_track"))
+
+    # A flag never touches balance() and a row may carry several — proven
+    # through the same `ledger_resolved` the real pipeline calls, not a
+    # re-implementation of its logic.
+    led = pipeline.new_ledger()
+    pipeline.ledger_clean(led, len(rows), kept, [], kept)
+    pipeline.ledger_resolved(led, kept)
+    enrich_stage = led.stage("enrich")
+    check("enrich: balances", enrich_stage.balance(), None)
+    enrich_flags = {f.reason for f in enrich_stage._flags}
+    check("enrich: slice_no_outreach_track flag recorded on the stage",
+          "enrich:slice_no_outreach_track" in enrich_flags, True)
+
+
+def test_bench_decision_no_column() -> None:
+    """`write.bench_decision` must not bench a row just because its SOURCE
+    never reports `email_verification` at all — only the finder's own CSV
+    populates that column (sources.py); AMPLE_LEADS and GENERIC never do.
+    Reproduces the exact failure a real reviewer found: running the real
+    GENERIC mapping over `fixtures/law-fixture.csv` and feeding every kept
+    row through `bench_decision` used to return `(True,
+    'no_verified_email')` for all 5 — an Ample Leads / TAM file would queue
+    zero people, silently, forever."""
+    from .sources import choose, read_csv
+    from .write import bench_decision
+
+    rows, headers = read_csv(LAW_FIXTURE_CSV)
+    mapping, _coverage = choose(headers)
+    check("law fixture still maps as GENERIC (no email_verification column)",
+          mapping.name, "generic")
+    kept, _dropped = normalize(rows, mapping)
+    check("law fixture: 5 real rows, none carrying email_verification",
+          (len(kept), any(r.email_verification for r in kept)), (5, False))
+
+    decisions = [bench_decision(r) for r in kept]
+    with_email = [d for r, d in zip(kept, decisions) if r.email]
+    without_email = [d for r, d in zip(kept, decisions) if not r.email]
+    check("every kept row with an email is NOT benched "
+          "(missing email_verification means 'not told', not 'known bad')",
+          all(bench is False for bench, _why in with_email), True)
+    check("a kept row with no email at all is still benched",
+          all(bench is True and why == "no_verified_email"
+              for bench, why in without_email) if without_email else True,
+          True)
+
+    # The finder's own three non-sendable verification states still bench,
+    # explicit-bad beats "not told."
+    for bad in ("Risky", "Invalid", "Unknown"):
+        row = _law_row(9000, email="bad@x.example", email_verification=bad)
+        check(f"finder-reported '{bad}' still benches",
+              bench_decision(row), (True, "no_verified_email"))
+
+    # Catch-all is sendable, same as Verified — decisions.md, "Catch-all
+    # domains: Send, capped at one per account per cycle, tracked as their
+    # own state." Benching it was the second half of the same bug.
+    catch_all_row = _law_row(9001, email="ca@x.example", email_verification="Catch-all")
+    check("finder-reported 'Catch-all' is NOT benched",
+          bench_decision(catch_all_row), (False, ""))
 
 
 # --------------------------------------------------------------- normalize
@@ -495,12 +677,19 @@ def _person(rid, first, last, email, *, verified="Verified", company=None,
     return {"id": {"record_id": rid}, "values": values}
 
 
-def _company(rid, name="Radius Properties", *, size="11-50", niche="Property Management") -> dict:
+def _company(rid, name="Radius Properties", *, size="11-50", niche="Property Management",
+            account_status=None, sweep_state=None, associated_deals=False) -> dict:
     values = {"name": [{"value": name}]}
     if niche:
         values["niche"] = [{"option": {"title": niche}}]
     if size:
         values["employee_range"] = [{"option": {"title": size}}]
+    if account_status:
+        values["account_status"] = [{"option": {"title": account_status}}]
+    if sweep_state:
+        values["sweep_state"] = [{"option": {"title": sweep_state}}]
+    if associated_deals:
+        values["associated_deals"] = [{"target_record_id": "deal-account"}]
     return {"id": {"record_id": rid}, "values": values}
 
 
@@ -1333,6 +1522,11 @@ def test_writer_names() -> None:
     components = [{"first_name": "Mitch", "last_name": "Walters", "full_name": "Mitch Walters"}]
 
     def row(record=None, name="Mitch Walters", first="Mitch", last="Walters", **kw):
+        # A Verified email keeps `bench_decision` at (False, "") — never
+        # written (write.py never sends `bench: False`) — so these payload
+        # assertions stay exactly what they were testing: the name-PATCH
+        # mechanics, not the bench flag this fixture has nothing to do with.
+        kw.setdefault("email_verification", "Verified")
         return Row(source_index=1, raw={}, name=name, first_name=first, last_name=last,
                    email="mitch@x.com", person_record=record, **kw)
 
@@ -1344,37 +1538,57 @@ def test_writer_names() -> None:
         "name": [{"first_name": "Mitch Walters", "last_name": "", "full_name": "Mitch Walters"}],
         "email_addresses": [{"email_address": "mitch@x.com"}]}}
 
+    # Every row() below carries `email_verification="Verified"` (the
+    # kw.setdefault above), so `write_person` legitimately proposes it too
+    # (write.py: "if getattr(row, 'email_verification', None): proposed[...]
+    # = ..."). On a create it rides in the create payload; on a blank-field
+    # update it's a genuine merge-safe FILL (the fixture people below never
+    # already carry the field) and shows up as its own PUT alongside
+    # whatever the name-PATCH mechanics under test actually produce — that
+    # PUT is the correct new behaviour, not noise this test should hide.
+
     a, w = writer()
     w.write_person(row(), None)
     check("create sends the components",
-          a.calls, [("create", {"name": components, "email_addresses": ["mitch@x.com"]})])
+          a.calls, [("create", {"name": components, "email_addresses": ["mitch@x.com"],
+                                "email_verification": "Verified"})])
     check("create counted", w.stats.people_created, 1)
 
     a, w = writer(overwrite=True)
     w.write_person(row(existing), None)
-    check("overwrite patches the name, never PUTs it", a.calls, [("PATCH", {"name": components})])
+    check("overwrite patches the name, never PUTs it (email_verification "
+          "fills separately)",
+          a.calls, [("PUT", {"email_verification": "Verified"}),
+                    ("PATCH", {"name": components})])
     check("overwrite counted as an update",
           (w.stats.people_updated, w.stats.people_unchanged), (1, 0))
 
     a, w = writer()
     w.write_person(row(existing), None)
-    check("merge-safe: existing name untouched", (a.calls, w.stats.people_unchanged), ([], 1))
+    check("merge-safe: existing name untouched (email_verification "
+          "legitimately fills, blank on `existing`)",
+          (a.calls, w.stats.people_unchanged),
+          ([("PUT", {"email_verification": "Verified"})], 0))
 
     blank = {"id": {"record_id": "p-2"},
              "values": {"email_addresses": [{"email_address": "mitch@x.com"}]}}
     a, w = writer()
     w.write_person(row(blank), None)
-    check("blank name filled by PATCH", a.calls, [("PATCH", {"name": components})])
+    check("blank name filled by PATCH",
+          a.calls, [("PUT", {"email_verification": "Verified"}),
+                    ("PATCH", {"name": components})])
 
     a, w = writer(overwrite=True)
     w.write_person(row(existing, job_title="Owner"), None)
     check("other fields still PUT, name PATCHed",
-          a.calls, [("PUT", {"job_title": "Owner"}), ("PATCH", {"name": components})])
+          a.calls, [("PUT", {"job_title": "Owner", "email_verification": "Verified"}),
+                    ("PATCH", {"name": components})])
     check("one update per person, not per write", w.stats.people_updated, 1)
 
     a, w = writer(overwrite=True)
     w.write_person(row(existing, name="Cher", first="Cher", last=""), None)
-    check("single-token name has no components, goes by PUT", a.calls, [("PUT", {"name": "Cher"})])
+    check("single-token name has no components, goes by PUT",
+          a.calls, [("PUT", {"name": "Cher", "email_verification": "Verified"})])
 
 
 def test_preflight_cli() -> None:
@@ -1460,16 +1674,30 @@ class _FakeLawAttio:
     Writer makes, and serves a Campaign queue list for a Queue. No network,
     no ATTIO_API_KEY. `fail_domain` makes a company create raise
     (`write:failed`'s fixture); `fail_all_queue_entries` makes a queue-entry
-    POST raise (`queue:failed`'s fixture)."""
+    POST raise (`queue:failed`'s fixture).
+
+    `account_people`/`account_enrollments` back `referencing()` — the two
+    reads `screen._account_view` makes to compute an account's sweep state
+    (account_state.py). Keyed by company record id; a company with no entry
+    in either dict reads as a clean, history-free account (both lists
+    empty), so every pre-WP4 fixture that never mentions an account keeps
+    its old shape. Injected as whole dicts, not per-call, because a single
+    `_FakeLawAttio` instance can back several distinct company fixtures at
+    once (`test_ledger_finder_stations` keys one instance by
+    `company_domain`).
+    """
 
     def __init__(self, *, dry_run=True, enrollments=(), already_queued=(),
-                fail_domain=None, fail_all_queue_entries=False):
+                fail_domain=None, fail_all_queue_entries=False,
+                account_people=None, account_enrollments=None):
         self.dry_run = dry_run
         self.writes_skipped = 0
         self._enrollments = list(enrollments)
         self._queued = set(already_queued)
         self.fail_domain = fail_domain
         self.fail_all_queue_entries = fail_all_queue_entries
+        self.account_people = account_people or {}
+        self.account_enrollments = account_enrollments or {}
         self._next_id = 1
         self._list_id = "QL"
         self.created: list = []
@@ -1477,6 +1705,21 @@ class _FakeLawAttio:
 
     def query(self, obj, filter=None, limit=500):
         return list(self._enrollments) if obj == "campaign_enrollments" else []
+
+    def referencing(self, obj, attribute, ids, target_object="people"):
+        """Mirrors `Attio.referencing`'s shape closely enough for the two
+        calls `screen._account_view` makes: every record across `ids`
+        pointing at `attribute` on `target_object`, for `obj`. Only
+        `obj in ("people", "campaign_enrollments")` are ever asked for here
+        (the two lanes `account_state.account_view` needs); anything else
+        is an empty read rather than a raise, so a caller that broadens its
+        query later doesn't crash a fixture that never anticipated it."""
+        source = self.account_people if obj == "people" else (
+            self.account_enrollments if obj == "campaign_enrollments" else {})
+        out: list[dict] = []
+        for cid in ids:
+            out.extend(source.get(cid, []))
+        return out
 
     def create(self, obj, values):
         if obj == "companies" and self.fail_domain and \
@@ -1515,8 +1758,14 @@ class _NoopResolver:
 
 
 def _law_row(idx, **kw):
+    # Verified by default: these fixtures predate the bench/no-verified-email
+    # rule and mean to land wherever they always landed (queued, already
+    # present, failed, ...) unless a case is explicitly ABOUT the bench rule,
+    # which passes its own `email_verification` (or none, or a bad email) to
+    # override this.
     defaults = dict(source_index=idx, raw={}, name="Test Person",
-                    first_name="Test", last_name="Person")
+                    first_name="Test", last_name="Person",
+                    email_verification="Verified")
     defaults.update(kw)
     return Row(**defaults)
 
@@ -1573,9 +1822,42 @@ def _run_station(led, screener, writer, queue, row, *, person=None, company=None
     return verdict, written_company, written_person, outcome
 
 
+def _account_view_fixture(state: str, **overrides):
+    """A canned `account_state.AccountView`, for injecting into
+    `Screener(account_views=...)` rather than reconstructing it from raw
+    enrollment/people rows. account_state.py has its own full precedence
+    suite (`test_account_state.py`) — this is for exercising screen.py's OWN
+    branching (`SCREEN_ACCOUNT_PRECEDENCE`, the elif chain, the
+    `bench_reason` write) in isolation, which is exactly what the injection
+    point on `Screener.__init__` exists for.
+
+    `slice_active`/`account_cap` need an 'Available' view that ALSO carries
+    active people — a combination `account_state.account_view` itself can
+    never produce (any non-empty `active_person_ids` makes the real function
+    return 'In sequence', never 'Available'), so those two codes are only
+    reachable through this direct construction, not through a from-scratch
+    Attio fixture. That's a property of `account_state.py`'s design, not a
+    gap in this fixture. See `test_ledger_finder_stations`.
+    """
+    from . import account_state
+
+    defaults = dict(next_sweep=None, reason=f"fixture: {state}",
+                    active_person_ids=(), active_slices=(),
+                    verified_people=1, catch_all_people=0,
+                    last_send=None, sequence_end=None)
+    defaults.update(overrides)
+    return account_state.AccountView(state=state, **defaults)
+
+
 def _screen_fixture_people():
     """One Attio-shaped person (plus company where relevant) per `screen`
-    stop reason. Each is otherwise clean, so its ledger code is unambiguous."""
+    stop reason. Each is otherwise clean, so its ledger code is unambiguous.
+
+    The seven account-level `screen:*` codes are deliberately NOT here —
+    `test_ledger_ingest_stations` (which drives this fixture) proves the
+    nine person-level codes this law-fixture CSV always has; the account
+    codes get their own real-account fixtures in `test_ledger_finder_stations`
+    instead, over the finder CSV path."""
     co_ok = _company("co-screen-ok", niche="Property Management", size="11-50")
     co_niche = _company("co-screen-niche", niche="Solar", size="11-50")
     co_size = _company("co-screen-size", niche="Property Management", size="1-10")
@@ -1659,52 +1941,56 @@ def _run_write_and_queue_fixtures(led, start_idx: int, *,
 
     idx = start_idx
 
-    # write:company_only doubles as queue:no_person_record: a company-only
-    # row that gets written (so `company` exists) always hands the queue a
-    # `None` person, and that is exactly what "no_person_record" means.
-    # `queue.stats.queued` is a dry-run intent counter (docs/CLAUDE.md) — it
-    # increments even though the ledger, not the tally, is what stops the row.
+    # write:company_only doubles as queue:bench_no_verified_email (WP4
+    # changed this row's queue fate): a company-only row has no email at
+    # all, so `write.bench_decision` benches it same as any other
+    # no-verified-email row — it used to double as `queue:no_person_record`
+    # (person is None), but the bench check now runs BEFORE the
+    # person-is-None check in `queue.add_outcome`, so a company-only row
+    # never reaches that branch any more. `queue:no_person_record`'s own
+    # fixture is row3 below instead.
     attio1 = _FakeLawAttio()
     queue1 = Queue(attio1)
-    before_queued = queue1.stats.queued
+    before_benched = queue1.stats.benched
     _run_station(led, Screener(attio1, running_campaign_ids=set()),
                 Writer(attio1, _NoopResolver(), source_batch="law-fixture"),
                 queue1, company_only_row)
-    check("queue:no_person_record still counts as queued intent",
-          queue1.stats.queued, before_queued + 1)
+    check("company-only row benches for lack of any email, not no_person_record",
+          queue1.stats.benched, before_benched + 1)
 
     # write:no_company_key — company-only, but no domain to key a company by.
-    # queue_enabled=False so this row doesn't also claim no_person_record —
-    # row 10 above already carries that fixture.
+    # queue_enabled=False — this row is about the write stage only.
     attio2 = _FakeLawAttio()
     _run_station(led, Screener(attio2, running_campaign_ids=set()),
                 Writer(attio2, _NoopResolver(), source_batch="law-fixture"),
                 Queue(attio2), no_company_key_row, queue_enabled=False)
 
-    # write:conflicting_identity — a person row with a review reason in the
-    # exact shape `resolve.Resolver.person` writes it (LinkedIn matches one
-    # record, email matches a different one — never auto-merged). Kept off
-    # the shared `led` (queue_enabled=False) only so this fixture doesn't
-    # produce a second `queue:no_person_record` stop — row 9 above already
-    # claims that code, and the coverage check below requires each reason
-    # land on exactly one row. The real regression this guards against is
-    # exercised on an isolated ledger just below.
+    # write:conflicting_identity, doubling as queue:no_person_record — a
+    # person row with a review reason in the exact shape
+    # `resolve.Resolver.person` writes it (LinkedIn matches one record,
+    # email matches a different one — never auto-merged) always hands the
+    # queue a `None` person (write.py refuses to write it), and a Verified
+    # email (the `_law_row` default) keeps `bench_decision` out of the way,
+    # so this is exactly what "no_person_record" means. On the shared `led`
+    # now that company-only row above no longer claims that code.
     attio3 = _FakeLawAttio()
     row3 = _law_row(idx, email="conflict@x.example",
                     review_reason="linkedin matches p-1 but email matches p-2")
     _run_station(led, Screener(attio3, running_campaign_ids=set()),
                 Writer(attio3, _NoopResolver(), source_batch="law-fixture"),
-                Queue(attio3), row3, queue_enabled=False)
+                Queue(attio3), row3)
     idx += 1
 
     # Regression: `row.person_record` on a conflicting-identity row is the
     # unconfirmed CANDIDATE the resolver refused to merge (resolve.py), not
     # a person `Writer.write_person` actually wrote (write.py refuses that
-    # write outright). Give row3 a real candidate record id and re-run it
-    # with `queue_enabled=True` — the real `pipeline.run_pipeline`/`run.py`
-    # default — to prove the row we refused to write is never the row that
-    # gets staged for outreach: no queue entry is created, and the outcome
-    # is `no_person_record`, not `queued`.
+    # write outright). Give row3b (a second, isolated instance of the same
+    # case) a real candidate record id and re-run it — the real
+    # `pipeline.run_pipeline`/`run.py` default — to prove the row we refused
+    # to write is never the row that gets staged for outreach: no queue
+    # entry is created, and the outcome is `no_person_record`, not `queued`.
+    # Isolated ledger only because it duplicates row3's code and the
+    # one-row-per-reason check requires each code land on exactly one row.
     candidate = {"id": {"record_id": "candidate-not-written"}, "values": {}}
     row3b = _law_row(idx, email="conflict2@x.example",
                      review_reason="linkedin matches p-1 but email matches p-2",
@@ -1775,6 +2061,14 @@ def _run_control_and_repaired_rows(led, rows: list) -> None:
     from .write import Writer
 
     for row in rows:
+        # These rows come off the real law-fixture CSV, mapped by GENERIC,
+        # which has no `email_verification` column at all — `row.
+        # email_verification` is genuinely `None`, not "Verified", proving
+        # `write.bench_decision` treats "we were never told" as sendable
+        # (an email is present) rather than benching every row a
+        # non-finder source produces. No stamping: that's the whole point
+        # of running these through the real GENERIC mapping instead of the
+        # `_law_row` fixture helper — see `test_bench_decision_no_column`.
         attio = _FakeLawAttio()
         screener = Screener(attio, running_campaign_ids=set())
         writer = Writer(attio, _NoopResolver(), source_batch="law-fixture")
@@ -1860,11 +2154,24 @@ def test_ledger_ingest_stations() -> None:
                                   company_only_row=by_idx[9],
                                   no_company_key_row=by_idx[10])
 
+    from .reasons import SCREEN_ACCOUNT_PRECEDENCE
     for name in ("screen", "write", "queue"):
         stage = led.stage(name)
         check(f"{name}: balances", stage.balance(), None)
         by_reason = _by_reason(stage)
-        check(f"{name}: every reason has a fixture", set(by_reason), set(REASONS[name]))
+        expected = set(REASONS[name])
+        if name == "screen":
+            # The seven account/slice/cap codes are this law fixture's
+            # companies computing Available (every row here carries a
+            # Verified email — see `_law_row`'s default — so `incoming_
+            # emailable=1` keeps every one of them off Exhausted, and none
+            # is given an injected account_people/account_enrollments
+            # history to be In sequence/Cooling/Engaged/Blocked/at cap
+            # from). That's by design: `test_ledger_finder_stations` proves
+            # all seven with real account fixtures; this one proves the
+            # nine person-level codes it always has.
+            expected -= set(SCREEN_ACCOUNT_PRECEDENCE)
+        check(f"{name}: every reason has a fixture", set(by_reason), expected)
         for reason, ids in by_reason.items():
             check(f"{name}: {reason} lands in exactly one row", len(ids), 1)
 
@@ -1876,6 +2183,312 @@ def test_ledger_ingest_stations() -> None:
           "Unsubscribed" in (status_detail or ""), True)
 
     check("law fixture: every station balances", led.balanced(), True)
+
+
+def _finder_account_person(pid, *, verified=True, slice_=None) -> dict:
+    """A minimal existing-person fixture for account_state purposes only —
+    just enough for `verified_people`/`active_slices` to see them."""
+    values: dict = {}
+    if verified:
+        values["email_addresses"] = [{"email_address": f"{pid}@existing.example"}]
+        values["email_verification"] = [{"option": {"title": "Verified"}}]
+    if slice_:
+        values["slice"] = [{"value": slice_}]
+    return {"id": {"record_id": pid}, "values": values}
+
+
+def _finder_account_enrollment(rid, pid, *, last_contacted=None, ended_date=None,
+                               interest_status=None) -> dict:
+    values: dict = {"person": [{"target_record_id": pid}]}
+    if last_contacted:
+        values["last_contacted"] = [{"value": last_contacted}]
+    if ended_date:
+        values["ended_date"] = [{"value": ended_date}]
+    if interest_status:
+        values["interest_status"] = [{"option": {"title": interest_status}}]
+    return {"id": {"record_id": rid}, "values": values}
+
+
+def test_ledger_finder_stations() -> None:
+    """The package's outcome test: the 12-row finder fixture through the same
+    screen -> write -> queue helper the law fixture uses, this time with real
+    account histories injected so every new screen code and the new queue
+    code each get a fixture row (context/process/e2e-tests.md). One shared
+    `_FakeLawAttio` carries every account, keyed by `company_domain` — real
+    Attio record ids would work identically, the domain is just a
+    convenient, readable id for a fixture that has one account per domain.
+
+    **Fixed 2026-09-15** (was an open issue in this docstring): `screen:
+    slice_active` and `screen:account_cap` used to be structurally
+    unreachable through `Screener.screen()`. `screen._account_codes` only
+    ran the slice/cap rule in the branch taken when `AccountView.available`
+    was True; but `account_state.account_view` can only reach `'Available'`
+    once `active_person_ids` is empty — precedence step 3, "In sequence",
+    fires on ANY non-empty `active_person_ids` *before* Available is ever
+    considered — and `at_cap`/`active_slices` (what the slice/cap rule
+    reads) are themselves derived from that same `active_person_ids`. So the
+    moment there was even one recently-active person to make `slice_active`
+    or `account_cap` true, the account had already been routed to
+    `screen:account_in_sequence` instead, one branch earlier — the effective
+    account limit was ONE active person, not the four `04-decision-layer.md`
+    node 4 calls for.
+    Fix: `AccountView.fillable` (account_state.py) — Available, or In
+    sequence with room — and `_account_codes` now branches on `not view.
+    fillable` instead of `not view.available`, so the slice/cap rule runs
+    on an In-sequence account too. Blocked/Engaged/Cooling/Exhausted still
+    block outright; only "In sequence" changed meaning here, from "stop"
+    to "keep checking room." One side effect: `screen:account_in_sequence`
+    stays in the reason vocabulary (`ACCOUNT_STATE_TO_CODE`) but
+    `Screener.screen()` itself can no longer produce it — row 6 below,
+    which used to be this bug's example, now demonstrates the fix instead
+    (an In-sequence account still accepting a distinct-slice fill), and
+    rows 10/11 demonstrate `slice_active`/`account_cap` firing for real.
+    """
+    from datetime import date
+
+    from . import pipeline
+    from .enrich import enrich_row
+    from .queue import Queue
+    from .reasons import REASONS, SCREEN_ACCOUNT_PRECEDENCE
+    from .screen import Screener
+    from .sources import choose, read_csv
+    from .write import Writer
+
+    TODAY = date(2026, 9, 14)
+
+    rows, headers = read_csv(FINDER_SAMPLE_CSV)
+    mapping, _coverage = choose(headers)
+    check("finder stations: mapping is finder", mapping.name, "finder")
+    kept, dropped = normalize(rows, mapping)
+    check("finder stations: 12 kept, 0 dropped", (len(kept), len(dropped)), (12, 0))
+    for row in kept:
+        enrich_row(row)
+    by_name = {(r.first_name, r.last_name): r for r in kept}
+
+    domains = ("northgate-pm.example.com", "harborlight-pm.example.com", "stonebridge-pm.example.com",
+              "cedarline-pm.example.com", "ridgeway-pm.example.com", "ambergate-pm.example.com",
+              "fernhollow-pm.example.com", "blackrock-pm.example.com", "willowbend-pm.example.com",
+              "lakecrest-pm.example.com", "dunmore-pm.example.com")
+    companies = {d: _company(d, account_status=("Do Not Contact" if d == "blackrock-pm.example.com"
+                                                else None))
+                for d in domains}
+
+    account_people = {
+        "cedarline-pm.example.com": [_finder_account_person("existing-cedarline-1")],
+        "willowbend-pm.example.com": [_finder_account_person("existing-willowbend-1",
+                                                          slice_="Leasing/L2/sales")],
+        "lakecrest-pm.example.com": [
+            _finder_account_person("existing-lakecrest-1", slice_="Ops/L3/sales"),
+            _finder_account_person("existing-lakecrest-2", slice_="Leasing/L2/sales"),
+            _finder_account_person("existing-lakecrest-3", slice_="Maintenance/L2/sales"),
+            _finder_account_person("existing-lakecrest-4", slice_="Ops/L4/podcast"),
+        ],
+    }
+    account_enrollments = {
+        "ridgeway-pm.example.com": [_finder_account_enrollment(
+            "enr-ridgeway-1", "existing-ridgeway-1", last_contacted="2026-09-12")],
+        "ambergate-pm.example.com": [_finder_account_enrollment(
+            "enr-ambergate-1", "existing-ambergate-1", interest_status="Interested")],
+        "fernhollow-pm.example.com": [_finder_account_enrollment(
+            "enr-fernhollow-1", "existing-fernhollow-1",
+            last_contacted="2026-09-02", ended_date="2026-09-09")],
+        "willowbend-pm.example.com": [_finder_account_enrollment(
+            "enr-willowbend-1", "existing-willowbend-1", last_contacted="2026-09-10")],
+        "lakecrest-pm.example.com": [
+            _finder_account_enrollment(f"enr-lakecrest-{i}", f"existing-lakecrest-{i}",
+                                       last_contacted="2026-09-13")
+            for i in range(1, 5)
+        ],
+    }
+
+    attio = _FakeLawAttio(account_people=account_people, account_enrollments=account_enrollments)
+    screener = Screener(attio, running_campaign_ids=set(), today=TODAY)
+    writer = Writer(attio, _NoopResolver(), source_batch="finder-fixture")
+    queue = Queue(attio)
+    led = pipeline.new_ledger()
+    pipeline.ledger_clean(led, len(rows), kept, dropped, kept)
+    pipeline.ledger_resolved(led, kept)
+
+    def run(row, *, queue_enabled=True):
+        row.company_record = companies[row.company_domain]
+        return _run_station(led, screener, writer, queue, row,
+                            company=companies[row.company_domain], queue_enabled=queue_enabled)
+
+    ada, ben = by_name[("Ada", "Morrow")], by_name[("Ben", "Ruiz")]
+    cara = by_name[("Cara", "Noble")]
+    dev = by_name[("Dev", "Patel")]
+    finn = by_name[("Finn", "Okoro")]
+    gia = by_name[("Gia", "Marsh")]
+    hugo = by_name[("Hugo", "Lind")]
+    iris = by_name[("Iris", "Vega")]
+    jonas = by_name[("Jonas", "Pike")]
+    kira = by_name[("Kira", "Sol")]
+    liam = by_name[("Liam", "Ashby")]
+
+    v1, _, _, o1 = run(ada)
+    v2, _, _, o2 = run(ben)
+    check("row 1 (northgate/Ada): available account, queued", (v1.eligible, o1), (True, "queued"))
+    check("row 2 (northgate/Ben): available account, queued", (v2.eligible, o2), (True, "queued"))
+    check("rows 1 and 2 carry two distinct slices, one account",
+          ada.slice != ben.slice, True)
+
+    v3, _, _, o3 = run(cara)
+    check("row 3 (harborlight/Cara): queues, slice Ops/L4/podcast now that "
+          "outreach_track is known", (v3.eligible, o3, cara.slice),
+          (True, "queued", "Ops/L4/podcast"))
+
+    v4, wc4, wp4, o4 = run(dev)
+    check("row 4 (stonebridge/Dev): screen passes", v4.eligible, True)
+    dev_create = next(v for obj, v in attio.created if obj == "people"
+                      and v.get("email_addresses") == [dev.email])
+    check("row 4: person write carries email_verification Catch-all, "
+          "NOT benched (decisions.md: catch-all sends)",
+          (dev_create.get("email_verification"), dev_create.get("bench")), ("Catch-all", None))
+    company_merge = next((v for obj, rid, v in attio.merged
+                         if obj == "companies" and rid == "stonebridge-pm.example.com"), {})
+    check("row 4: company write carries catch_all Yes", company_merge.get("catch_all"), "Yes")
+    check("row 4: queue sends the catch-all address — it is its own "
+          "sendable state, not benched", o4, "queued")
+
+    # row 5 (cedarline) — isolated ledger, following the conflicting-
+    # identity fixture's precedent in `_run_write_and_queue_fixtures`: kept
+    # off the shared `led` so its LinkedIn-only bench stop doesn't have to
+    # coexist with whatever else the shared ledger asserts about `queue`.
+    elle = by_name[("Elle", "Fontaine")]
+    elle.company_record = companies["cedarline-pm.example.com"]
+    led5 = pipeline.new_ledger()
+    v5, _, wp5, o5 = _run_station(led5, screener, writer, queue, elle,
+                                  company=companies["cedarline-pm.example.com"])
+    check("row 5: screen passes on the LinkedIn channel "
+          "(account not Exhausted — one existing Verified person)", v5.eligible, True)
+    check("row 5: write creates the person (no email, LinkedIn-only)", wp5 is not None, True)
+    elle_create = next(v for obj, v in attio.created if obj == "people"
+                       and v.get("linkedin") == elle.linkedin)
+    check("row 5: write sets bench True", elle_create.get("bench"), True)
+    check("row 5: queue benches for lack of a verified email", o5, "bench_no_verified_email")
+
+    # row 6 (ridgeway) demonstrates the fix directly: the account is In
+    # sequence (existing-ridgeway-1, contacted 2 days ago, well inside the
+    # 7-day reply window) but has only 1 of 4 slots active and no known
+    # active slice, and Finn's own slice ("Ops/L2/sales", from
+    # outreach_track) doesn't collide with anything — so he still queues.
+    # Before the fix this account read `screen:account_in_sequence` and
+    # stopped every candidate regardless of room.
+    v6, _, _, o6 = run(finn)
+    check("row 6 (ridgeway): account In sequence but under cap, distinct "
+          "slice -> still fillable", (v6.eligible, o6), (True, "queued"))
+
+    v7, _, _, _ = run(gia)
+    check("row 7 (ambergate): stops screen:account_engaged",
+          v7.codes[0] if not v7.eligible else None, "screen:account_engaged")
+
+    v8, _, _, _ = run(hugo)
+    check("row 8 (fernhollow): stops screen:account_cooling",
+          v8.codes[0] if not v8.eligible else None, "screen:account_cooling")
+    screen_stage = led.stage("screen")
+    cooling_detail = _stop_detail(screen_stage, hugo.ledger_id)
+    check("row 8: view's next_sweep is 2026-09-23, and it's in the detail",
+          "2026-09-23" in (cooling_detail or ""), True)
+
+    v9, _, _, _ = run(iris)
+    check("row 9 (blackrock): stops screen:account_blocked",
+          v9.codes[0] if not v9.eligible else None, "screen:account_blocked")
+
+    v12, _, _, o12 = run(liam)
+    check("row 12 (dunmore): stops screen:account_exhausted",
+          v12.codes[0] if not v12.eligible else None, "screen:account_exhausted")
+
+    # ---- rows 10 and 11 — the fix, proven live against Screener.screen ----
+    #
+    # willowbend: one active person already IN Jonas's own slice
+    # ("Leasing/L2/sales" both sides) -> screen:slice_active.
+    # lakecrest: four active people in four distinct slices (at
+    # ACCOUNT_CAP) and Kira's own slice ("Maintenance/L3/sales") doesn't
+    # match any of them -> screen:account_cap, not slice_active — proving
+    # the elif chain still checks collision before cap, it's just that this
+    # candidate doesn't collide.
+    # Isolated ledgers: both would otherwise re-claim a code row 6 or each
+    # other already owns on the shared ledger's one-row-per-reason check.
+    led10 = pipeline.new_ledger()
+    v10, _, _, _ = _run_station(led10, screener, writer, queue, jonas,
+                                company=companies["willowbend-pm.example.com"])
+    check("row 10 (willowbend, colliding slice) is NOT eligible", v10.eligible, False)
+    check("row 10 lands on screen:slice_active — the account is In "
+          "sequence, but this exact slice is already taken there",
+          v10.codes[0], "screen:slice_active")
+
+    led11 = pipeline.new_ledger()
+    v11, _, _, _ = _run_station(led11, screener, writer, queue, kira,
+                                company=companies["lakecrest-pm.example.com"])
+    check("row 11 (lakecrest, four active distinct slices) is NOT eligible",
+          v11.eligible, False)
+    check("row 11 lands on screen:account_cap — In sequence, no collision, "
+          "but all 4 slots are already active",
+          v11.codes[0], "screen:account_cap")
+
+    # ---- the refill regression: incoming_emailable must un-Exhaust ----
+    # Same empty dunmore account, but this candidate carries a Verified
+    # email (not just LinkedIn, unlike Liam) — it must NOT stop
+    # screen:account_exhausted, and it must reach the queue as `queued`.
+    # This is the defect `incoming_emailable` exists to prevent: a refill
+    # candidate suppressed by the very emptiness they're there to fix.
+    refill = _law_row(2000, name="Nadia Ashby", first_name="Nadia", last_name="Ashby",
+                      email="nadia.ashby@dunmore-pm.example.com", email_verification="Verified",
+                      company_domain="dunmore-pm.example.com", role_type="Leasing",
+                      target_level="L2", company_record=companies["dunmore-pm.example.com"])
+    enrich_row(refill)
+    led12b = pipeline.new_ledger()
+    # A fresh Screener, not the shared one above — `screener._account_cache`
+    # caches an `AccountView` per company id with no `incoming_emailable` in
+    # the key, so replaying dunmore through the SAME Screener that already
+    # cached it Exhausted for Liam (row 12) would return that stale view
+    # regardless of this row's own email. A real refill sweep is a new CLI
+    # run / new Screener anyway, so this isn't a workaround, it's the
+    # realistic shape — same precedent as `attio3b` in
+    # `_run_write_and_queue_fixtures` (a fresh instance, not a shared one).
+    screener_refill = Screener(attio, running_campaign_ids=set(), today=TODAY)
+    v12b, _, wp12b, o12b = _run_station(led12b, screener_refill, writer, queue, refill,
+                                        company=companies["dunmore-pm.example.com"])
+    check("refill candidate: NOT stopped by screen:account_exhausted", v12b.eligible, True)
+    check("refill candidate: queues", o12b, "queued")
+
+    # ---- coverage ----
+    check("finder stations: screen balances", screen_stage.balance(), None)
+    queue_stage = led.stage("queue")
+    check("finder stations: queue balances", queue_stage.balance(), None)
+
+    screen_by_reason = _by_reason(screen_stage)
+    queue_by_reason = _by_reason(queue_stage)
+    # The four account-state codes the SHARED ledger reaches, each proven
+    # on exactly one row. `screen:account_in_sequence` is excluded on
+    # purpose — the fix above means Screener.screen() can no longer emit
+    # it (see this function's docstring); `slice_active`/`account_cap` are
+    # excluded too, not because they're unreachable any more but because
+    # rows 10/11 prove them on their OWN isolated ledgers instead (checked
+    # right below), same reason those two live off the shared `led`.
+    reachable_account_codes = set(SCREEN_ACCOUNT_PRECEDENCE) - {
+        "screen:account_in_sequence", "screen:slice_active", "screen:account_cap"}
+    check("finder stations: four reachable-on-this-ledger account codes "
+          "each land on one row",
+          {c for c in screen_by_reason if c in SCREEN_ACCOUNT_PRECEDENCE},
+          reachable_account_codes)
+    for reason in reachable_account_codes:
+        check(f"finder stations: {reason} lands in exactly one row",
+              len(screen_by_reason.get(reason, [])), 1)
+    check("finder stations: screen:slice_active proven on row 10's own ledger",
+          _by_reason(led10.stage("screen")).get("screen:slice_active"),
+          [jonas.ledger_id])
+    check("finder stations: screen:account_cap proven on row 11's own ledger",
+          _by_reason(led11.stage("screen")).get("screen:account_cap"),
+          [kira.ledger_id])
+    check("finder stations: no row on the shared ledger benches for lack "
+          "of a verified email any more (Catch-all sends)",
+          queue_by_reason.get("queue:bench_no_verified_email"), None)
+    check("finder stations: row 5 (elle, LinkedIn-only) benches on its own "
+          "ledger instead",
+          _by_reason(led5.stage("queue")).get("queue:bench_no_verified_email"),
+          [elle.ledger_id])
+    check("finder stations: led balanced", led.balanced(), True)
 
 
 def test_ledger_dispatch_stations() -> None:
@@ -2116,8 +2729,15 @@ def test_screen_open_deal_company_variant() -> None:
 
     screener = Screener(_FakeLawAttio(), running_campaign_ids=set())
     verdict = screener.screen(person, company)
+    # The account-level state machine sees the same `associated_deals` fact
+    # and calls it Engaged (account_state.account_view) — appended LAST, so
+    # it never displaces `screen:open_deal` as codes[0] (what the ledger
+    # actually stops the row with), but it does legitimately widen the full
+    # `codes` list now that both checks read the same company.
     check("company-side open deal blocks the person",
-          verdict.codes, ["screen:open_deal"])
+          verdict.codes, ["screen:open_deal", "screen:account_engaged"])
+    check("the ledger stop reason is still screen:open_deal (codes[0])",
+          verdict.codes[0], "screen:open_deal")
     check("company-side open deal detail says which side",
           "company on an open deal" in verdict.reason, True)
 
@@ -2241,14 +2861,19 @@ def main() -> int:
                    test_screen_running_campaign_second_variant,
                    test_screen_open_deal_company_variant,
                    test_preflight_multi_code_precedence,
-                   test_ledger_unbalanced_exits_one):
+                   test_ledger_unbalanced_exits_one,
+                   test_finder_mapping, test_enrich_slice, test_ledger_finder_stations):
             fn()
-        # test_ledger.py is a separate file (no cycle: it never imports this
-        # module) but this stays the one entry point per the law in
-        # tools/CLAUDE.md, so its tests run here too and its failures merge in.
+        # test_ledger.py and test_account_state.py are separate files (no
+        # cycle: neither imports this module) but this stays the one entry
+        # point per the law in tools/CLAUDE.md, so their tests run here too
+        # and their failures merge in.
         for fn in LEDGER_TESTS:
             fn()
+        for fn in ACCOUNT_STATE_TESTS:
+            fn()
     FAILURES.extend(LEDGER_FAILURES)
+    FAILURES.extend(ACCOUNT_STATE_FAILURES)
     if FAILURES:
         print(f"{len(FAILURES)} FAILED\n")
         for f in FAILURES:

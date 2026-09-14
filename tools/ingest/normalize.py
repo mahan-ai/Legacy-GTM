@@ -46,6 +46,12 @@ COMPANY_SUFFIXES = {
     "lp", "llp", "plc", "gmbh", "pty", "pc", "pa", "group", "holdings",
 }
 
+# The finder's own vocabularies (01-crm-schema.md). Anything unrecognised
+# becomes None, never written raw — Attio silently drops a non-option, and a
+# dropped write is a worse failure mode than a blank field.
+EMAIL_VERIFICATION = ("Verified", "Risky", "Invalid", "Unknown", "Catch-all")
+CATCH_ALL = ("Yes", "No", "Unknown")
+
 EMAIL_RE = re.compile(r"^[^@\s,;]+@[^@\s,;]+\.[a-z]{2,}$", re.I)
 # At least one dot and a plausible TLD. A domain is a matching key, so a
 # malformed one silently fails to match rather than failing loudly.
@@ -82,6 +88,20 @@ class Row:
     # on its email — see the DENY check below. Ledger accounting reads this;
     # it never changes what gets written.
     linkedin_dropped: bool = False
+    # The finder's own columns (tools/finder), carried onto the Row so
+    # Stations 1 and 3 can learn them without a second source of truth.
+    email_verification: str | None = None   # Verified | Risky | Invalid | Unknown | Catch-all
+    # The lane, written by the research pass (05-personalize.md station 7),
+    # not by any scraper. `enrich.slice_for_row` reads it to pick the
+    # approach token — see enrich.OUTREACH_TRACK_TO_APPROACH.
+    outreach_track: str | None = None
+    slice: str | None = None                # 'function/level/approach', e.g. 'Leasing/L2/sales'
+    slice_flag: str | None = None           # a FLAGS['enrich'] code, set by enrich_row
+    bench: bool | None = None               # None = undecided; write.bench_decision decides
+    bench_reason: str | None = None         # set by screen.py: a REASONS['screen'] code or 'no_verified_email'
+    email_convention: str | None = None     # 'first.last', 'flast', ...
+    catch_all: str | None = None            # 'Yes' | 'No' | 'Unknown'
+    source_list: str | None = None
 
     @property
     def is_company_only(self) -> bool:
@@ -194,6 +214,79 @@ def clean_domain(raw: str | None) -> str | None:
     return host
 
 
+def _match_option(raw: str | None, options: tuple[str, ...]) -> str | None:
+    """Case/space/dash-insensitive match against a closed option list.
+    'catch all', 'catch-all', 'catchall' all resolve to the option
+    'Catch-all' because they collapse to the same key once separators are
+    stripped. Anything that doesn't collapse onto a known option is None."""
+    if not raw:
+        return None
+    key = re.sub(r"[\s_-]+", "", raw.strip().lower())
+    if not key:
+        return None
+    for option in options:
+        if re.sub(r"[\s_-]+", "", option.lower()) == key:
+            return option
+    return None
+
+
+def clean_email_verification(raw: str | None) -> str | None:
+    return _match_option(raw, EMAIL_VERIFICATION)
+
+
+def clean_catch_all(raw: str | None) -> str | None:
+    return _match_option(raw, CATCH_ALL)
+
+
+def clean_flag(raw) -> bool | None:
+    """'true'/'t'/'yes'/'y'/'1' -> True, the false-shaped equivalents -> False,
+    blank/None/anything else unrecognised -> None. Never raises — a stray
+    value in a checkbox-shaped column should leave the field undecided, not
+    break the row."""
+    if raw is None:
+        return None
+    s = str(raw).strip().lower()
+    if not s:
+        return None
+    if s in ("true", "t", "yes", "y", "1"):
+        return True
+    if s in ("false", "f", "no", "n", "0"):
+        return False
+    return None
+
+
+def email_convention(first: str | None, last: str | None, email: str | None) -> str | None:
+    """Pure. The learned pattern behind an address, so the finder never has to
+    re-learn it (01-crm-schema.md). Requires both names and a local-part;
+    returns the first pattern that matches the local-part exactly, in this
+    fixed order, or None."""
+    if not first or not last or not email:
+        return None
+    f = first.strip().lower()
+    l = last.strip().lower()
+    if not f or not l:
+        return None
+    local = email.split("@", 1)[0].strip().lower()
+    if not local:
+        return None
+    fi, li = f[0], l[0]
+    patterns = (
+        ("first.last", f"{f}.{l}"),
+        ("first_last", f"{f}_{l}"),
+        ("firstlast", f"{f}{l}"),
+        ("f.last", f"{fi}.{l}"),
+        ("flast", f"{fi}{l}"),
+        ("first.l", f"{f}.{li}"),
+        ("firstl", f"{f}{li}"),
+        ("first", f),
+        ("last", l),
+    )
+    for name, pattern in patterns:
+        if local == pattern:
+            return name
+    return None
+
+
 def clean_person_name(raw: str | None) -> tuple[str | None, str | None, str | None]:
     """Returns (full, first, last). Fixes ALL CAPS, strips titles and suffixes."""
     if not raw:
@@ -263,6 +356,13 @@ def normalize(raw_rows: list[dict], mapping) -> tuple[list[Row], list[Dropped]]:
         row.name, row.first_name, row.last_name = clean_person_name(row.name)
         row.job_title = clean_job_title(row.job_title)
         row.company_domain = clean_domain(row.company_domain)
+        row.email_verification = clean_email_verification(row.email_verification)
+        row.catch_all = clean_catch_all(row.catch_all)
+        row.bench = clean_flag(row.bench) if isinstance(row.bench, str) else row.bench
+        if row.slice:
+            row.slice = row.slice.strip() or None
+        if row.outreach_track:
+            row.outreach_track = row.outreach_track.strip() or None
 
         # -- DENY: email must be well-formed if present ----------------------
         if row.email and not EMAIL_RE.match(row.email):
@@ -297,6 +397,19 @@ def normalize(raw_rows: list[dict], mapping) -> tuple[list[Row], list[Dropped]]:
         # no company than 400 people hanging off "gmail.com".
         if free_provider and row.company_domain in FREE_EMAIL_DOMAINS:
             row.company_domain = None
+
+        # -- MODIFY: derive what the finder's CSV doesn't carry yet -----------
+        # Derived only when the row didn't already carry a value — the account
+        # must learn the pattern once so the finder never re-learns it
+        # (01-crm-schema.md). A row whose email_verification was unrecognised
+        # still flows through unchanged here; this is a MODIFY, never a DENY.
+        if not row.catch_all:
+            if row.email_verification == "Catch-all":
+                row.catch_all = "Yes"
+            elif row.email_verification == "Verified":
+                row.catch_all = "No"
+        if not row.email_convention:
+            row.email_convention = email_convention(row.first_name, row.last_name, row.email)
 
         row.company_match_key = company_match_key(row.company_name)
 

@@ -1,0 +1,178 @@
+# tools/research — evidence packs, hook drafting, and Attio stamping
+
+Turns L3/L4 podcast and mentorship picks into one human-sounding opening
+hook per person, grounded in a real public artifact, and lands it where
+dispatch can pick it up as `{{outreach_hook}}`. Seven stations, specified in
+`context/process/05-personalize.md`: intake, discover, identify, tier,
+write, judge, stamp.
+
+Every `python3 -m tools.research` subcommand is its own process. The only
+thing that carries state from one invocation to the next is
+`tools/research/runs/<run_id>/state.json` (`state.py`'s job) — a run is
+resumable across however many `prepare`/`ingest` calls it takes to walk it
+through each stage.
+
+## Commands
+
+```bash
+python3 -m tools.research prepare --from context/strategy/data-hook-drafts-batch-4.json --label batch-4
+# starts a fresh run: intake -> discover over the source file, then the requested
+# stage's own prepare() ('identify' by default — the first stage a fresh run needs)
+
+python3 -m tools.research prepare identify --run 2026-09-14-batch-4
+# resumes an existing run and (re-)prepares just that one stage
+
+python3 -m tools.research prepare write  --run RUN_ID --batch-size 10
+python3 -m tools.research prepare judge  --run RUN_ID
+# --batch-size N        people per model call, default 10
+# --max-searches N      Exa search budget for a fresh run, default 200 (prepare only)
+# --offline             discover with no live Exa calls (fixtures/tests)
+# --no-attio            intake skips the Attio read-only enrichment pass (prepare only)
+
+python3 -m tools.research ingest identify tools/research/runs/RUN_ID/responses/identify-01.json --run RUN_ID
+python3 -m tools.research ingest write    tools/research/runs/RUN_ID/responses/write-*.json     --run RUN_ID
+python3 -m tools.research ingest judge    tools/research/runs/RUN_ID/responses/judge-01.json     --run RUN_ID
+# parses one stage's model response file(s) back into state.json — one file per
+# batch prepare() wrote a prompt for (a shell glob works when a stage ran more
+# than one batch); each file is the single {"stage":...,"batch":n,"people":[...]}
+# object the prompt asked the model to write, never a hand-wrapped list
+
+python3 -m tools.research stamp --run RUN_ID                 # dry run
+python3 -m tools.research stamp --run RUN_ID --apply          # the only thing that writes to Attio
+python3 -m tools.research stamp --run RUN_ID --snapshot context/strategy/data-hook-drafts-<label>.json
+# --snapshot PATH        also write the review-artifact JSON to PATH (never auto-written
+#                        without this flag — see "things that will bite you again" below)
+
+python3 -m tools.research report --run RUN_ID                 # re-render the run report, no new work
+
+python3 -m tools.research acceptance --run RUN_ID --against context/strategy/data-hook-drafts-batch-4.json
+# compares this run's hooks against an approved batch; never writes to Attio
+```
+
+Model calls for identify/write/judge are never made by this tool — it only
+prepares prompt files and parses response files. See "the model tail" below.
+
+## Module map
+
+| Module | Stage(s) | Owner | Notes |
+|---|---|---|---|
+| `state.py` | — | Unit A | `RunDir` (the run directory + `state.json`), `Person`, `stop_row`, `open_run`/`find_run` |
+| `intake.py` | 1 intake | Unit A | source parsing (`hook_snapshot` / `person_list` / `id_list`), Attio read-only enrichment, the intake ledger stage |
+| `exa.py` | — | Unit A | the Exa client, offline mode, per-run search budget |
+| `discover.py` | 2 discover | Unit A | the six query shapes, evidence pack build + write |
+| `identify.py` | 3 identify | Unit B | prompt/response for identity + artifact pick |
+| `tier.py` | 4 tier | Unit B | podcast vs mentorship, the 50/50 lane balance |
+| `angles.py` | — | Unit B | the angle catalog, `assign_angles` (whole-batch assignment before writing) |
+| `write.py` | 5 write | Unit B | prompt/response for the hook itself |
+| `judge.py` | 6 judge | Unit B | `regex_judge`, `opener_key`, prompt/response for the model pass |
+| `stamp.py` | 7 stamp | **this unit** | Attio write + the `data-hook-drafts` snapshot |
+| `acceptance.py` | — | **this unit** | batch-4 acceptance comparison + `acceptance.md` |
+| `reasons.py` | all | shared | the closed reason vocabulary, `reasons.ledger()` |
+| `__main__.py` | — | Unit A | the CLI wiring above |
+| `test_research.py` | — | **this unit** | the one aggregator the wave gate runs |
+
+## The ledger and the run report
+
+Same law as `tools/ingest` (`context/process/e2e-tests.md`): `arrived =
+passed + stopped`, every stop a code from `reasons.REASONS`, every run
+writes `tools/research/runs/<date>-<label>-<cmd>.json` via
+`tools.ingest.report.write_report` (imported, never copied — same as
+`ledger.py`). The seven stages — `intake, discover, identify, tier, write,
+judge, stamp` — are `reasons.RESEARCH_STAGES`; `reasons.ledger()` is the one
+constructor every module in this package uses, so the vocabulary can never
+drift between a stage's own module and the CLI that runs it.
+
+## The model tail — no API key in this repo, by design
+
+Identify, write and judge never call a model from Python. Each exposes
+`prepare(run, state, *, batch_size=10) -> list[str]` (writes prompt files,
+returns their paths, no network) and `ingest(run, state, responses, stage)
+-> dict` (reads response JSON files already written to disk, applies the
+stage's stops/flags, never touches a model). The model work itself runs
+inside a Claude Code subagent reading the prompt file and the two skills it
+names (`outreach-hooks`, `human-copy`), which then writes its answer to the
+exact response path the prompt specifies. This is Luka's constraint: this
+tool never holds a model API key. It is also the difference between this
+package and `tools/ingest/llm.py`, which does call OpenRouter directly —
+that tail is optional and cheap; this one is where the actual copy gets
+written, and it stays inside the same subsidized Claude Code session doing
+the orchestrating.
+
+## Things that will bite you again
+
+- **This tool never holds a model API key.** Identify/write/judge only
+  prepare prompts and ingest responses; the model work happens inside
+  Claude Code subagents (see above). Wiring in an OpenRouter or Anthropic
+  key here to "simplify" the loop is exactly the constraint Luka set this
+  package up to avoid.
+
+- **`intake.parse_source` deliberately drops `hook`, `angle`, `topic` and
+  `evidence` from a `hook_snapshot` source.** Those four fields are the
+  acceptance answer key (`data-hook-drafts-batch-4.json`'s whole reason for
+  existing). Reading them back in at intake would let the pipeline see the
+  approved hooks before it writes its own, which invalidates every
+  acceptance run against that file forever, not just the one that leaked.
+
+- **Hooks are stored lowercase-first** (`stamp.lowercase_first`) because the
+  Instantly template is `{{firstName}}, {{outreach_hook}}` — a capitalised
+  hook reads as a second sentence, not a continuation.
+
+- **`hook_status`'s options are lowercase** (`none` / `draft` / `approved` /
+  `rejected`) **while `outreach_track`'s options are title case** (`Podcast`,
+  `Mentorship`, ...). `stamp_values` hardcodes both cases exactly as the
+  Attio schema defines them (`01-crm-schema.md`); do not "normalize" one to
+  match the other.
+
+- **Attio schema writes are create-only — there is no un-create**
+  (`tools/ingest/schema.py`, `tools/ingest/CLAUDE.md`). This package never
+  touches schema itself, but it writes to the same `people` object those
+  rules govern: a wrong `outreach_track` value written here needs a human to
+  fix in the Attio UI, not a script to undo.
+
+- **This tool's run reports live at
+  `tools/research/runs/<date>-<label>-<cmd>.json` while a run's own working
+  directory is `tools/research/runs/<run_id>/`.** These coexist by design —
+  one is the ledger's accounting for a single command invocation
+  (`report.write_report`'s naming), the other is `state.py`'s `RunDir` (packs,
+  prompts, responses, `state.json`, and this unit's `acceptance.md`). A
+  `--label batch-4` run's *report* file and its *run directory* are two
+  different paths that happen to share a label; don't assume one contains
+  the other.
+
+- **Open issue for Luka — "Advisor" vs "Mentorship"** (`01-crm-schema.md`):
+  `outreach_track`'s live Attio options include both "Mentorship" and
+  "Advisor" for what may be the same lane; `tools/ingest/schema.py`'s
+  `OUTREACH_TRACK_TO_APPROACH` map deliberately leaves "Advisor" unmapped
+  rather than guess. `stamp.TRACK_BY_TIER` in this package writes
+  `'Mentorship'` and **never** `'Advisor'` until Luka rules which one is
+  correct. If that decision lands as "Advisor is the real name," this map
+  is the one line that needs to change — and every person already stamped
+  `'Mentorship'` needs a backfill, not a silent go-forward fix.
+
+- **`snapshot()` never auto-computes a default path and never overwrites an
+  existing file, on purpose.** The CLI only calls it when `--snapshot PATH`
+  is passed explicitly (see `cmd_stamp` in `__main__.py`) — there is no
+  "defaults to `data-hook-drafts-<label>.json`" behavior baked into this
+  tool, because the one file that name always resolves to for batch 4 is
+  the approved answer key, and the one thing worse than forgetting to write
+  the review artifact is silently overwriting it. Pick a new path (or a
+  fresh label) for a new batch's snapshot.
+
+- **A `state['people']` entry's identity fields (`record_id`, `name`,
+  `title`, `email`, `company`, `domain`, `target_level`, ...) are not
+  reliably in one place.** `intake._fresh_person_entry` nests them under
+  `entry['person']`; at least one later stage's prompt-building code reads
+  them flat off the entry instead. `stamp._field` / `acceptance._field`
+  check both locations as a stopgap so this package's own stages work
+  either way — this is a live cross-unit shape mismatch between `intake.py`
+  and the stages that read its output, not a resolved design, and belongs
+  on whoever owns those files to reconcile into one shape.
+
+- **`acceptance.compare` matches by email, never by `state['people']`'s own
+  key.** That key is `intake._key_for`'s pick (record id, then email, then a
+  name/anchor slug) — it is not guaranteed to be the email address, so
+  matching batch 4's approved (email-keyed) file against `state['people']`
+  directly would silently under-match the moment Attio enrichment resolves
+  a record id. `acceptance._by_email` builds the email index explicitly;
+  reuse it rather than iterating `state['people']` directly for anything
+  that needs to line up against an approved batch file.

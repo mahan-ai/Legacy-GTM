@@ -29,6 +29,59 @@ PEOPLE = "people"
 # by ingest — enrichment and human edits own the rest.
 COMPANY_FIELDS = ("name", "domains", "description", "source_list")
 PERSON_FIELDS = ("name", "email_addresses", "linkedin", "job_title", "seniority", "role_type", "target_level")
+# The finder's own fields (tools/finder), added onto the same documentation
+# tuples rather than a second list — one place names everything ingest may
+# touch on each object.
+COMPANY_FIELDS += ("email_convention", "catch_all")
+PERSON_FIELDS += ("email_verification", "slice", "bench")
+
+# Email states that are safe to send TODAY. Two, not one: decisions.md
+# (2026-09-14) — "Catch-all domains: Send, capped at one per account per
+# cycle, tracked as their own state" — so Catch-all queues exactly like
+# Verified here. The per-account cap on catch-all sends is a dispatch-time
+# concern (which candidate a run actually pushes), not decided by this
+# function; this function only answers "is this person eligible to be
+# considered for dispatch at all."
+SENDABLE_VERIFICATION = frozenset({"Verified", "Catch-all"})
+
+
+def bench_decision(row) -> tuple[bool, str]:
+    """(bench, why). True when this person cannot be dispatched today.
+
+    `why` is a REASONS['screen'] code (the account/slice/cap block screen.py
+    already computed and left on `row.bench_reason`) or the literal
+    'no_verified_email'. `queue.py` imports this so the flag written on the
+    person and the queue's refusal to send them can never disagree — one
+    function decides both.
+
+    `row.bench_reason` is checked FIRST: a row screen.py already suppressed
+    for an account/slice/cap reason is never eligible in the first place
+    (`queue.add_outcome`'s `if not verdict.eligible` returns 'suppressed'
+    before this is even consulted), but `write_row` still runs write.py on
+    every row regardless of eligibility (suppressed people are written and
+    enriched too) — so an ineligible row still gets a correct `bench` flag
+    stamped on it, not just the eligible ones.
+
+    No email at all always benches — 03-ingest-people.md station 7's rule
+    is "queue people without an email too, marked bench." A row that DOES
+    carry an email but no `email_verification` value is a different case:
+    only the finder's own CSV populates that column at all (sources.py) —
+    AMPLE_LEADS and GENERIC never do, so their rows leave it `None`. `None`
+    means "we were never told," not "known bad," so it does not bench a row
+    that otherwise has an email; benching here means every non-finder file
+    would queue nobody. Only an EXPLICIT verification outside
+    `SENDABLE_VERIFICATION` — Risky, Invalid, Unknown, reported by a source
+    that does verify — benches on this rule.
+    """
+    why = getattr(row, "bench_reason", None)
+    if why:
+        return True, why
+    if not getattr(row, "email", None):
+        return True, "no_verified_email"
+    verification = getattr(row, "email_verification", None)
+    if verification is not None and verification not in SENDABLE_VERIFICATION:
+        return True, "no_verified_email"
+    return False, ""
 
 
 @dataclass
@@ -147,6 +200,10 @@ class Writer:
             proposed["domains"] = [row.company_domain]
         if self.source_batch:
             proposed["source_list"] = self.source_batch
+        if row.email_convention:
+            proposed["email_convention"] = row.email_convention
+        if row.catch_all:
+            proposed["catch_all"] = row.catch_all
 
         if row.company_record is None:
             if not row.company_domain:
@@ -206,6 +263,17 @@ class Writer:
             proposed["role_type"] = row.role_type
         if row.target_level:
             proposed["target_level"] = row.target_level
+        if getattr(row, "email_verification", None):
+            proposed["email_verification"] = row.email_verification
+        if getattr(row, "slice", None):
+            proposed["slice"] = row.slice
+        # NEVER write bench = False. Merge-safe means we fill blanks, not
+        # clear flags — taking a person OFF the bench is the planner's job
+        # (WP5), and a merge-mode write that unset the flag would silently
+        # un-bench people this run never looked at.
+        bench, _why = bench_decision(row)
+        if bench:
+            proposed["bench"] = True
         if company:
             proposed["company"] = [{"target_object": "companies",
                                     "target_record_id": Attio.record_id(company)}]
@@ -226,6 +294,14 @@ class Writer:
         # even under --overwrite.
         if _has(record, "email_addresses"):
             values.pop("email_addresses", None)
+        # `_merge_fields` already drops anything that would overwrite an
+        # existing value unless `--overwrite` — both writes stay merge-safe
+        # by construction. Called out explicitly for `email_verification`
+        # because getting this wrong is silent and one-directional: a bounce
+        # event sets 'Invalid', and a stale scraped row saying 'Catch-all'
+        # (or 'Verified') must never win over it on a later re-run.
+        # `--overwrite` still applies here same as any other field — this is
+        # about the DEFAULT merge, not a hardcoded exception.
         # Name components only apply via PATCH: PUT (merge) accepts the same
         # body and silently ignores it, which would count a no-op as an update.
         # See CLAUDE.md, "Personal-name components need PATCH".

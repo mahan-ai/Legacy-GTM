@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "body": {
+    "error": false,
+    "total_cost": 2,
+    "not_matched": ["person:example.com:u3"],
+    "invalid_datapoints": [],
+    "matched": [
+      {
+        "identifier": "person:example.com:u1",
+        "person": {
+          "email": {
+            "status": "VERIFIED",
+            "revealed": true,
+            "email": "john.smith@example.com",
+            "verification_method": "SMTP"
+          },
+          "linkedin_url": "https://www.linkedin.com/in/johnsmith"
+        }
+      },
+      {
+        "identifier": "person:example.com:u2",
+        "person": {
+          "email": {
+            "status": "VERIFIED",
+            "revealed": true,
+            "email": "priya.k@partnersite.com",
+            "verification_method": "BOUNCEBAN"
+          },
+          "linkedin_url": "https://www.linkedin.com/in/priyak"
+        }
+      },
+      {
+        "identifier": "person:example.com:u4",
+        "person": {
+          "email": {
+            "status": "UNAVAILABLE",
+            "revealed": false
+          },
+          "linkedin_url": "https://www.linkedin.com/in/notfound"
+        }
+      }
+    ]
+  }
+}

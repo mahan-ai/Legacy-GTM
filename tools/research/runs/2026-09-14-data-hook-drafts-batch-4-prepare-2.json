@@ -1,0 +1,147 @@
+{
+ "tool": "research",
+ "run_id": "2026-09-14-data-hook-drafts-batch-4-prepare-2",
+ "label": "data-hook-drafts-batch-4-prepare",
+ "started": "2026-09-14T20:19:51Z",
+ "ended": "2026-09-14T20:20:12Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "intake",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "swolf@brigsllc.com",
+     "reason": "intake:no_city",
+     "detail": ""
+    },
+    {
+     "id": "twells@jstreetcompanies.com",
+     "reason": "intake:no_city",
+     "detail": ""
+    },
+    {
+     "id": "john@jdpropmgmt.com",
+     "reason": "intake:no_city",
+     "detail": ""
+    },
+    {
+     "id": "kit@mapleleafmgt.com",
+     "reason": "intake:no_city",
+     "detail": ""
+    },
+    {
+     "id": "dgellerman@thehawkeyegroup.com",
+     "reason": "intake:no_city",
+     "detail": ""
+    },
+    {
+     "id": "tom@incityinc.com",
+     "reason": "intake:no_city",
+     "detail": ""
+    },
+    {
+     "id": "eyal@dvoralife.com",
+     "reason": "intake:no_city",
+     "detail": ""
+    },
+    {
+     "id": "jon@anterra.com",
+     "reason": "intake:no_city",
+     "detail": ""
+    },
+    {
+     "id": "kyle.gamble@hubbellrealty.com",
+     "reason": "intake:no_city",
+     "detail": ""
+    },
+    {
+     "id": "laurie.lyons@ellironres.com",
+     "reason": "intake:no_city",
+     "detail": ""
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "discover",
+   "arrived": 10,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "swolf@brigsllc.com",
+     "reason": "discover:api_error",
+     "detail": ""
+    },
+    {
+     "id": "twells@jstreetcompanies.com",
+     "reason": "discover:api_error",
+     "detail": ""
+    },
+    {
+     "id": "john@jdpropmgmt.com",
+     "reason": "discover:api_error",
+     "detail": ""
+    },
+    {
+     "id": "kit@mapleleafmgt.com",
+     "reason": "discover:api_error",
+     "detail": ""
+    },
+    {
+     "id": "dgellerman@thehawkeyegroup.com",
+     "reason": "discover:api_error",
+     "detail": ""
+    },
+    {
+     "id": "tom@incityinc.com",
+     "reason": "discover:api_error",
+     "detail": ""
+    },
+    {
+     "id": "eyal@dvoralife.com",
+     "reason": "discover:api_error",
+     "detail": ""
+    },
+    {
+     "id": "jon@anterra.com",
+     "reason": "discover:api_error",
+     "detail": ""
+    },
+    {
+     "id": "kyle.gamble@hubbellrealty.com",
+     "reason": "discover:api_error",
+     "detail": ""
+    },
+    {
+     "id": "laurie.lyons@ellironres.com",
+     "reason": "discover:api_error",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 16.659
+  }
+ ],
+ "cost": {
+  "exa_searches": 0,
+  "exa_usd": 0.0
+ },
+ "timings": {
+  "total_seconds": 16.659,
+  "by_stage": {
+   "intake": 0.0,
+   "discover": 16.659
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "by_status": {
+   "stopped": 10
+  },
+  "dig_list": []
+ }
+}

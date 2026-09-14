@@ -125,6 +125,17 @@ One LLM call per *new source*. Never per file, never per row.
 | Employees Count, City, State | company attrs | |
 | Keywords | → sub_niche hint | free text about the business |
 
+**`finder` map — built 2026-09-14, `tools/finder`'s own CSV.** Literal
+snake_case columns only, no friendly aliases:
+`first_name, last_name, job_title, email, email_verification, linkedin,
+company_domain, company_name, slice, bench, target_level, role_type,
+source_list, email_convention, catch_all`. Unlike Ample Leads/generic, the
+finder is already authoritative on five fields ingest used to have to derive
+itself — `slice`, `bench`, `email_verification`, `target_level`, `role_type`
+all carry straight through to the person write (Station 6) rather than
+being recomputed, and `email_convention`/`catch_all` carry onto the company.
+Fixture: `fixtures/finder_sample.csv`, 12 rows covering every path.
+
 **The 13 clean checks:**
 
 | Check | Type |
@@ -285,6 +296,40 @@ seniority + signal instead.
 
 **Not enriched at ingest:** `role_level` (Decision Maker / Champion / Influencer / Gatekeeper) — those are relationship facts learned through conversation, not derivable from a title.
 
+**Slice — emitted when the row doesn't already carry one (built 2026-09-14).**
+`slice` is `function/level/approach` (01-crm-schema.md), the value the
+account screen and the 4-per-account cap key on. A finder row already
+carries its own slice (the CSV wins, never recomputed); everything else
+gets one from `enrich.slice_for_row`:
+
+**Approach is read from `outreach_track`, never a hardcoded value (fixed
+2026-09-15).** This mirrors `schema.slice_for` exactly (01-crm-schema.md
+§2) — it used to default L1-L3 to a hardcoded `"sales"` and leave L4 with
+a two-token, unroutable slice, which was wrong and *permanent* for any
+non-sales person: once a slice is on the record, nothing here or in
+`schema.backfill_slice` ever overwrites it (`slice:already_set`). The same
+two-token value also broke the "one active person per slice" cap, since
+`account_state.slices_collide` treats a two-token slice as colliding with
+everything at that function/level regardless of lane.
+
+| Row has | Slice |
+|---|---|
+| `role_type` in FUNCTION, `target_level` set, `outreach_track` maps to a lane | `Ops\|Leasing\|Maintenance / L1-L4 / sales\|podcast\|mentorship\|content` |
+| same, but `outreach_track` is blank | no slice, flagged `enrich:slice_no_outreach_track` (the research pass hasn't reached this person yet) |
+| same, but `outreach_track` is a live option with no lane (e.g. "Advisor") | no slice, flagged `enrich:slice_unmapped_outreach_track` — never guessed |
+| `role_type` not in FUNCTION | no slice, flagged `enrich:slice_no_function` |
+| no `target_level` | no slice, flagged `enrich:slice_no_level` |
+
+Almost every row hits `slice_no_outreach_track` today: `outreach_track` is
+written by the research pass (05-personalize.md station 7), not by any
+scraper, so a freshly-ingested CSV row simply hasn't been there yet. That's
+expected — the slice stays unset until it has, then `schema.backfill_slice`
+picks it up. A finder row that already carries its own `slice` column
+skips all of this (the CSV wins, never recomputed).
+
+Flags never block — a slice-less row is still written and enriched, same as
+every other suppression-vs-denial split in this pipeline.
+
 ---
 
 ## Station 4 — Screen 🔨
@@ -335,6 +380,49 @@ Next Eligible = dateAdd({Last Touched}, 90, "days")
 - LinkedIn → activity rollup, updates the moment a row is created
 - Verified: formula fields **are** filterable and sortable via API, so screening is a single filter, no code
 
+### The account screen — built 2026-09-14
+
+A person-level pass through the rules above never asked "is the ACCOUNT ready
+for another person" — the sweep needs that, at the account level, shared with
+the planner (`account_state.py`, `04-decision-layer.md`). Appended to the
+**end** of `Screener.screen()`, after every person-level rule above, so no
+existing suppression code moves — a row lands in exactly one of these buckets,
+checked in this order:
+
+| Order | Code | Fires when |
+|---|---|---|
+| 1 | `screen:account_blocked` | account state is Blocked |
+| 2 | `screen:account_engaged` | account state is Engaged |
+| 3 | `screen:account_cooling` | account state is Cooling |
+| 4 | `screen:account_exhausted` | account state is Exhausted |
+| 5 | `screen:slice_active` | account fillable (Available or In sequence with room), but this row's slice already active there |
+| 6 | `screen:account_cap` | account fillable, under no slice collision, but already at the 4-person cap |
+
+A brand-new company (`company is None`) never hits any of these — no history
+to suppress on. A brand-new PERSON at an *existing* company now goes through
+the same check too (previously that branch returned before any account rule
+ran): a fresh lead landing at a Cooling or Blocked account is suppressed same
+as an existing one.
+
+**"In sequence" never suppresses by itself (fixed 2026-09-15).**
+`04-decision-layer.md` node 4 wants up to `ACCOUNT_CAP` (4) people per
+account, one per slice — that rule has to keep considering an account once
+it already has an active person, not only while it's untouched. Before the
+fix, `_account_codes` only ran the slice/cap rule when the account read
+Available; but `account_state.account_view`'s precedence puts "In sequence"
+ahead of "Available" the moment there is even one recently-active person, so
+an account with an active person in a colliding slice, or four already
+active, always read `screen:account_in_sequence` instead — the effective
+cap was ONE, never four. `AccountView.fillable` (Available, or In sequence
+with room) is what `_account_codes` checks now: Blocked/Engaged/Cooling/
+Exhausted still block outright, but "In sequence" alone falls through to the
+same slice/cap check an Available account gets. One consequence:
+`screen:account_in_sequence` stays a valid code in `reasons.py` (some other
+reader of a raw `AccountView.state` may still want it) but `Screener.screen`
+itself can no longer produce it — every account with an active person now
+either has room (eligible) or doesn't (`slice_active` / `account_cap`).
+Proven against the real code in `test_ledger_finder_stations` (rows 6, 10, 11).
+
 ---
 
 ## Station 5 — Write 🔨
@@ -353,6 +441,47 @@ Next Eligible = dateAdd({Last Touched}, 90, "days")
 3. Stamp `source`, `source_batch` (e.g. `ampleleads-2026-08-05-propmgmt`), `imported_at`
 4. Idempotent — re-running the same file updates, never duplicates
 
+### Catch-all, convention, and the bench flag — built 2026-09-14
+
+Company gets `email_convention` (e.g. `first.last`) and `catch_all`
+(Yes/No/Unknown) when the row carries them — the finder's own probe result,
+never recomputed here. Person gets `email_verification` (now including
+`Catch-all`, a fifth option alongside Verified/Risky/Invalid/Unknown) and
+`slice` when the row carries them.
+
+`bench` (checkbox) is the one write with a hard rule: **never write
+`bench = False`.** Both writes stay merge-safe (`_merge_fields` fills blanks
+only, unless `--overwrite`) — but merge-safe means "we fill what's blank,"
+and un-benching someone is a decision, not a blank fill. `write.bench_decision(row)`
+decides once, shared with the queue station below so a bench-flagged person
+and a queue refusal always agree:
+
+```
+row.bench_reason set (screen.py's account/slice/cap block)     -> bench, that reason
+no email at all                                                 -> bench, 'no_verified_email'
+email_verification is Risky / Invalid / Unknown (source DOES
+  report it, and it's explicitly bad)                           -> bench, 'no_verified_email'
+email_verification is Verified or Catch-all, OR the column is
+  simply absent (AMPLE_LEADS/GENERIC never populate it)          -> not benched
+```
+
+**A missing `email_verification` is not the same as a bad one (fixed
+2026-09-15).** Only the finder's own CSV populates that column at all
+(sources.py) — AMPLE_LEADS and GENERIC never do, so a real scraper file
+leaves it `None` on every row. The rule used to require the literal string
+`"Verified"`, which reads `None` as "not Verified" and benches it — every
+row from a non-finder source, with no queue entries at all on the next
+Ample Leads / TAM file. `None` means "we were never told," so it no longer
+benches a row that otherwise has an email; only an *explicit* bad value
+does. Catch-all is sendable, same as Verified — decisions.md, "Catch-all
+domains: Send, capped at one per account per cycle, tracked as their own
+state" — the per-account cap on catch-all sends is a dispatch-time
+decision, not something `bench_decision` enforces.
+
+`email_verification` is **not overwritten** on an existing person even under
+normal merge — a bounce event that set `Invalid` must survive a fresh
+`Catch-all` from a re-run of the same source file.
+
 ---
 
 ## Station 6 — Queue 📋
@@ -362,6 +491,18 @@ One list, **"Campaign queue"**, that empties. Rule: *a list is a queue that empt
 Workspace currently has **zero lists** — clean start.
 
 Permanent trace is the enrollment row + `source`/`source_batch` fields, never the list membership.
+
+**Written and benched, not dropped — built 2026-09-14.** Station 6 used to be
+useful only to people with an email; now `queue.add_outcome` checks
+`write.bench_decision(row)` right after the eligibility check and BEFORE the
+usual queued/already-present/no-person-record branches. A person with no
+email, or an explicitly bad `email_verification` (Risky/Invalid/Unknown), is
+`queue:bench_no_verified_email`: written, enriched, flagged `bench = True`,
+and simply never queued for dispatch today — the sweep has a pool to draw
+from once a verified (or catch-all) address turns up. A person the account/slice/cap
+rule already suppressed never reaches this check at all — they failed
+eligibility one line earlier as `suppressed`, which is screen.py's call, not
+queue.py's.
 
 ---
 
@@ -538,3 +679,5 @@ record named CBRE whose description is for Babson College.
 | Enrichment runs for held-back people too | Enrich and screen are independent decisions. Someone you can't contact is still worth keeping current |
 | `last_enriched_at` under 30 days → skip enrichment | Repeat scrapes of the same list shouldn't re-pay for the same answers |
 | Sub-niche not routable | Free text by choice, and existing values already drift ("Installer-Both", "Single-Family Rental"). Segments key on niche + seniority + signal instead |
+| **2026-09-14 — seven `screen:*` account codes** (`account_blocked`, `account_engaged`, `account_in_sequence`, `account_cooling`, `account_exhausted`, `slice_active`, `account_cap`) and one `queue:bench_no_verified_email` code, added to `reasons.py` | `decisions.md` ("Slice", "Reply window / cooldown", "Bench freshness"), `04-decision-layer.md` ("Account state, the table the sweep and the selector share") — the account-sweep rules already decided, now enforced in code rather than by hand |
+| **2026-09-15 — review fix-up: `bench_decision` no longer requires the literal string `"Verified"`, `enrich.slice_for_row` reads `outreach_track` instead of a hardcoded `"sales"`, `AccountView.fillable` replaces `available` in `screen._account_codes`** | Same-day review of the 2026-09-14 work found all three wrong: a missing `email_verification` column (every non-finder source) benched every row; the hardcoded approach was the exact bug the WP2 review already fixed once in `schema.py`, just not carried into ingest; and "In sequence" blocking outright made `screen:slice_active`/`screen:account_cap` unreachable and the real account cap ONE, not four |

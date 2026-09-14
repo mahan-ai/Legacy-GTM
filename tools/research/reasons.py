@@ -1,0 +1,87 @@
+"""
+The closed reason vocabulary for tools/research (context/process/e2e-tests.md,
+"the law"). Mirrors tools/ingest/reasons.py's shape exactly.
+
+Data only. A new way to drop a row means adding the code here first; an
+unknown code raises LedgerError, not a silent bucket. `ledger.py` (imported
+from tools/ingest, never copied) is the enforcement; this module is the list
+it enforces.
+"""
+from __future__ import annotations
+
+from ..ingest.ledger import Ledger
+
+RESEARCH_STAGES = ('intake', 'discover', 'identify', 'tier', 'write', 'judge', 'stamp')
+
+# Per-stage closed set of reasons a `stop()` may cite. `tier` never stops a
+# row (it only moves lanes, decisions.md "mentorship: equal split with
+# podcast") but keeps its key so every research stage is addressable the
+# same way.
+REASONS: dict[str, frozenset[str]] = {
+    'intake': frozenset({
+        'intake:hook_approved',
+        'intake:other_lane',
+        'intake:not_target_level',
+        'intake:duplicate',
+        'intake:no_name',
+        'intake:no_company',
+    }),
+    'discover': frozenset({
+        'discover:empty_pack',
+        'discover:api_error',
+        'discover:budget_exhausted',
+        'discover:no_query',
+    }),
+    'identify': frozenset({
+        'identify:no_match',
+        'identify:collision',
+        'identify:unparseable_response',
+        'identify:not_in_response',
+    }),
+    'tier': frozenset(),
+    'write': frozenset({
+        'write:no_angle',
+        'write:refused',
+        'write:unparseable_response',
+        'write:not_in_response',
+    }),
+    'judge': frozenset({
+        'judge:rewrite_failed',
+        'judge:unparseable_response',
+        'judge:not_in_response',
+    }),
+    'stamp': frozenset({
+        'stamp:no_person_record',
+        'stamp:hook_missing',
+        'stamp:write_failed',
+    }),
+}
+
+# Informational markers. A flag never affects balance() and a row may carry
+# several. Every stage key from REASONS is present here too, even when empty.
+FLAGS: dict[str, frozenset[str]] = {
+    'intake': frozenset({'intake:no_city', 'intake:no_record'}),
+    'discover': frozenset({'discover:partial_shapes'}),
+    'identify': frozenset({'identify:stale_title', 'identify:no_artifact'}),
+    'tier': frozenset({'tier:moved_to_mentorship'}),
+    'write': frozenset(),
+    'judge': frozenset({
+        'judge:em_dash',
+        'judge:company_named',
+        'judge:capitalised_opener',
+        'judge:too_long',
+        'judge:banned_tell',
+        'judge:discovery_verb',
+        'judge:duplicate_opener',
+        'judge:no_invite',
+        'judge:model_reject',
+        'judge:rewritten',
+        'judge:dropped_to_mentorship',
+    }),
+    'stamp': frozenset({'stamp:dry_run'}),
+}
+
+
+def ledger() -> Ledger:
+    """The only constructor any module in tools/research uses."""
+    return Ledger('research', REASONS, FLAGS)

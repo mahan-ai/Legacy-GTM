@@ -1,0 +1,680 @@
+"""
+Fixture tests for tools/research's non-model spine: reasons.py, state.py,
+intake.py, exa.py, discover.py, and the pieces of __main__.py that don't
+need identify/write/judge/stamp to exist yet.
+
+    python3 -m tools.research.test_spine
+
+Same `check(label, got, want)` / `FAILURES` idiom as tools/ingest/test_ledger.py.
+Zero network: every discover-stage test uses either `Exa(offline=True)` or
+the tiny in-file `_FakeExa` below, never a monkeypatched `urllib`. Every
+write happens inside a `tempfile.TemporaryDirectory()`.
+
+Groups, matching the plan's fixture list:
+  INT-1..INT-10  intake's precedence chain and its two flags
+  DIS-1..DIS-7   discover's four stops, its one flag, and two "don't miscode
+                 this" cases (a query that returns nothing isn't an error;
+                 a mid-person budget death isn't a first-query one)
+  VOC-1..VOC-3   the closed vocabulary itself: ledger(), the stage-key
+                 shape, and the exact codes
+  REP-1..REP-2   the run directory / state.json contract and a real,
+                 persisted run report
+plus a parse_source/detect_shape sweep across all three source shapes, the
+pure discover helpers (nickname, queries_for, build_pack), and the mandatory
+answer-key hygiene test against the real batch 4 file.
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+import tempfile
+
+from ..ingest.ledger import LedgerError, Stage
+from ..ingest.report import now_iso, write_report
+from . import discover as discover_mod
+from .exa import Exa, ExaError
+from .intake import detect_shape, enrich_from_attio, intake, parse_source
+from .reasons import FLAGS, REASONS, RESEARCH_STAGES
+from .reasons import ledger as build_ledger
+from .state import Person, RunDir, find_run, open_run, slug, stop_row
+
+FAILURES: list[str] = []
+
+
+def check(label: str, got, want) -> None:
+    if got != want:
+        FAILURES.append(f"{label}\n     got  {got!r}\n     want {want!r}")
+
+
+def raises(fn) -> str | None:
+    """Runs fn(); returns the LedgerError message, or None if it didn't raise."""
+    try:
+        fn()
+    except LedgerError as e:
+        return str(e)
+    return None
+
+
+def raises_value_error(fn) -> bool:
+    try:
+        fn()
+    except ValueError:
+        return True
+    return False
+
+
+def raises_file_not_found(fn) -> bool:
+    try:
+        fn()
+    except FileNotFoundError:
+        return True
+    return False
+
+
+def _repo_root() -> str:
+    # tools/research/test_spine.py -> tools/research -> tools -> repo root,
+    # the same three-dirnames-up rule state.py and report.py both use.
+    return os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+
+def _mk_person(key: str, **over) -> Person:
+    base = dict(key=key, name='Jane Doe', company='Acme LLC', domain='acme.com',
+                title='CEO', city='Austin', email='jane@acme.com', record_id='rec_1',
+                lane='Podcast', hook_status='', target_level='L4')
+    base.update(over)
+    return Person(**base)
+
+
+def _fresh_state() -> dict:
+    return {'people': {}, 'dig_list': [], 'cost': {'exa_searches': 0, 'exa_usd': 0.0}}
+
+
+def _hit(text: str = 'some evidence text', url: str = 'https://example.com/a',
+         score: float = 1.0) -> dict:
+    return {'title': 'T', 'url': url, 'publishedDate': '', 'author': '',
+            'text': text, 'score': score}
+
+
+class _FakeExa:
+    """A tiny in-file fake exposing search(), per the unit spec — never a
+    monkeypatched urllib. Each call consumes the next item of `steps`: a
+    list of hit dicts is a normal answer, an Exception instance is raised
+    (an ExaError, typically) exactly as the real client would raise it."""
+
+    def __init__(self, steps: list) -> None:
+        self._steps = list(steps)
+        self._i = 0
+        self.calls: list[str] = []
+
+    def search(self, query: str, *, num_results: int | None = None) -> list[dict]:
+        self.calls.append(query)
+        step = self._steps[self._i] if self._i < len(self._steps) else []
+        self._i += 1
+        if isinstance(step, Exception):
+            raise step
+        return step
+
+
+# ------------------------------------------------------------- intake shapes
+
+def test_parse_source_shapes() -> None:
+    hook_snapshot = {
+        'a@b.com': {
+            'name': 'A B', 'title': 'CEO', 'target_level': 'L4',
+            # the answer-key fields: parse_source must never read these.
+            'hook': 'leaked', 'angle': 'leaked', 'topic': 'leaked', 'evidence': 'leaked',
+        }
+    }
+    check('detect_shape: email-keyed dict is hook_snapshot',
+          detect_shape(hook_snapshot), 'hook_snapshot')
+    people = parse_source(hook_snapshot)
+    check('parse_source hook_snapshot: one person out', len(people), 1)
+    p = people[0]
+    check('parse_source hook_snapshot: name/title/target_level/email kept',
+          (p.name, p.title, p.target_level, p.email), ('A B', 'CEO', 'L4', 'a@b.com'))
+    check('parse_source hook_snapshot: domain comes from the email key', p.domain, 'b.com')
+    for leaked_field in ('hook', 'angle', 'topic', 'evidence'):
+        check(f'parse_source hook_snapshot: Person has no {leaked_field} field at all',
+              hasattr(p, leaked_field), False)
+
+    person_list = [{'name': 'C D', 'email': 'c@d.com', 'company': 'D Inc', 'title': 'COO',
+                    'city': 'Boise', 'lane': 'Podcast', 'target_level': 'L3'}]
+    check('detect_shape: list of dicts is person_list', detect_shape(person_list), 'person_list')
+    p2 = parse_source(person_list)[0]
+    check('parse_source person_list: fields carried through',
+          (p2.name, p2.company, p2.city, p2.lane), ('C D', 'D Inc', 'Boise', 'Podcast'))
+
+    id_list = ['e@f.com']
+    check('detect_shape: list of strings is id_list', detect_shape(id_list), 'id_list')
+    p3 = parse_source(id_list)[0]
+    check('parse_source id_list: keyed and domained by the email',
+          (p3.key, p3.email, p3.domain), ('e@f.com', 'e@f.com', 'f.com'))
+
+    check('detect_shape: a dict without "name" in its values raises',
+          raises_value_error(lambda: detect_shape({'x@y.com': {'title': 'CEO'}})), True)
+    check('detect_shape: a mixed list raises',
+          raises_value_error(lambda: detect_shape([{'a': 1}, 'b'])), True)
+
+    same = enrich_from_attio(list(people), None)
+    check('enrich_from_attio(None) is a pass-through, not a crash', same, people)
+
+
+# ------------------------------------------------------------- INT-1..INT-10
+
+def test_intake_fixtures() -> None:
+    # INT-1 duplicate: two rows sharing a key in the same call.
+    stage = Stage('intake', REASONS['intake'], FLAGS['intake'])
+    state = _fresh_state()
+    a = _mk_person('dup-key')
+    b = _mk_person('dup-key', email='other@acme.com')
+    passed = intake([a, b], stage, state)
+    check('INT-1 duplicate: first of a repeated key passes', a in passed, True)
+    dup_stops = [s for s in stage._stopped if s.reason == 'intake:duplicate']
+    check('INT-1 duplicate: exactly one duplicate stop', len(dup_stops), 1)
+    check('INT-1 duplicate: detail names the repeated key', dup_stops[0].detail, 'dup-key')
+    check('INT-1 duplicate: only one row (the first) actually passed', len(passed), 1)
+    check('INT-1 duplicate: ledger balances', stage.balance(), None)
+
+    # INT-2 no usable name.
+    stage = Stage('intake', REASONS['intake'], FLAGS['intake'])
+    state = _fresh_state()
+    passed = intake([_mk_person('int-2', name='')], stage, state)
+    check('INT-2 no_name: nobody passes', passed, [])
+    check('INT-2 no_name: reason', stage._stopped[0].reason, 'intake:no_name')
+
+    # INT-3 hook already approved.
+    stage = Stage('intake', REASONS['intake'], FLAGS['intake'])
+    state = _fresh_state()
+    passed = intake([_mk_person('int-3', hook_status='approved')], stage, state)
+    check('INT-3 hook_approved: nobody passes', passed, [])
+    check('INT-3 hook_approved: reason', stage._stopped[0].reason, 'intake:hook_approved')
+
+    # INT-4 another lane.
+    stage = Stage('intake', REASONS['intake'], FLAGS['intake'])
+    state = _fresh_state()
+    passed = intake([_mk_person('int-4', lane='Direct Sale')], stage, state)
+    check('INT-4 other_lane: nobody passes', passed, [])
+    check('INT-4 other_lane: reason', stage._stopped[0].reason, 'intake:other_lane')
+    check('INT-4 other_lane: detail carries the lane', stage._stopped[0].detail, 'Direct Sale')
+
+    # INT-5 target_level set, but not L3/L4.
+    stage = Stage('intake', REASONS['intake'], FLAGS['intake'])
+    state = _fresh_state()
+    passed = intake([_mk_person('int-5', target_level='L2')], stage, state)
+    check('INT-5 not_target_level: nobody passes', passed, [])
+    check('INT-5 not_target_level: reason', stage._stopped[0].reason, 'intake:not_target_level')
+    check('INT-5 not_target_level: detail carries the level', stage._stopped[0].detail, 'L2')
+
+    # INT-6 no company and no domain.
+    stage = Stage('intake', REASONS['intake'], FLAGS['intake'])
+    state = _fresh_state()
+    passed = intake([_mk_person('int-6', company='', domain='')], stage, state)
+    check('INT-6 no_company: nobody passes', passed, [])
+    check('INT-6 no_company: reason', stage._stopped[0].reason, 'intake:no_company')
+
+    # INT-7 passes with no city -> flagged, never stopped.
+    stage = Stage('intake', REASONS['intake'], FLAGS['intake'])
+    state = _fresh_state()
+    p7 = _mk_person('int-7', city='')
+    passed = intake([p7], stage, state)
+    check('INT-7 no_city still passes', passed, [p7])
+    check('INT-7 flagged intake:no_city',
+          [f.reason for f in stage._flags if f.id == 'int-7'], ['intake:no_city'])
+    check('INT-7 written into state', 'int-7' in state['people'], True)
+
+    # INT-8 passes with no record_id -> flagged.
+    stage = Stage('intake', REASONS['intake'], FLAGS['intake'])
+    state = _fresh_state()
+    p8 = _mk_person('int-8', record_id='')
+    passed = intake([p8], stage, state)
+    check('INT-8 no_record still passes', passed, [p8])
+    check('INT-8 flagged intake:no_record',
+          [f.reason for f in stage._flags if f.id == 'int-8'], ['intake:no_record'])
+
+    # INT-9 a fully clean row: '' lane is allowed, no flags at all.
+    stage = Stage('intake', REASONS['intake'], FLAGS['intake'])
+    state = _fresh_state()
+    p9 = _mk_person('int-9', lane='')
+    passed = intake([p9], stage, state)
+    check('INT-9 passes cleanly', passed, [p9])
+    check('INT-9 carries no flags', stage._flags, [])
+    check('INT-9 lands in state at status intake', state['people']['int-9']['status'], 'intake')
+    check('INT-9 ledger balances', stage.balance(), None)
+
+    # INT-10 precedence: every later check would also fail, but
+    # intake:hook_approved is checked first, so it's the only reason given.
+    stage = Stage('intake', REASONS['intake'], FLAGS['intake'])
+    state = _fresh_state()
+    p10 = _mk_person('int-10', hook_status='approved', lane='Direct Sale',
+                      target_level='L1', company='', domain='')
+    intake([p10], stage, state)
+    check('INT-10 precedence: hook_approved wins over lane/level/company',
+          stage._stopped[0].reason, 'intake:hook_approved')
+
+    # plan-spec INT-7: clean L4, outreach_track blank, hook_status literally
+    # 'none' (not just '') -> passes. 'none' is a real Attio option value,
+    # not a Python falsy sentinel, so this has to be checked against the
+    # literal string, not just an empty hook_status.
+    stage = Stage('intake', REASONS['intake'], FLAGS['intake'])
+    state = _fresh_state()
+    p_spec7 = _mk_person('int-spec-7', lane='', hook_status='none', target_level='L4')
+    passed = intake([p_spec7], stage, state)
+    check('plan INT-7: hook_status "none" (literal) passes', passed, [p_spec7])
+    check('plan INT-7: no stops', stage._stopped, [])
+
+    # plan-spec INT-8: clean L4, outreach_track 'Podcast', hook_status
+    # 'draft' -> passes (same lane, a redraft is allowed — only an already
+    # 'approved' hook stops the row).
+    stage = Stage('intake', REASONS['intake'], FLAGS['intake'])
+    state = _fresh_state()
+    p_spec8 = _mk_person('int-spec-8', lane='Podcast', hook_status='draft', target_level='L4')
+    passed = intake([p_spec8], stage, state)
+    check('plan INT-8: same-lane redraft (hook_status draft) passes', passed, [p_spec8])
+    check('plan INT-8: no stops', stage._stopped, [])
+
+    # plan-spec INT-9: outreach_track 'Advisor' -> stop intake:other_lane.
+    # Documents the "Advisor is not Mentorship" decision
+    # (tools/research/CLAUDE.md, "things that will bite you again" — this
+    # tool never writes 'Advisor' until Luka rules on it, and intake must
+    # not silently treat an Advisor-lane person as ours either).
+    stage = Stage('intake', REASONS['intake'], FLAGS['intake'])
+    state = _fresh_state()
+    p_spec9 = _mk_person('int-spec-9', lane='Advisor')
+    passed = intake([p_spec9], stage, state)
+    check('plan INT-9: Advisor lane stops', passed, [])
+    check('plan INT-9: reason is intake:other_lane', stage._stopped[0].reason, 'intake:other_lane')
+    check('plan INT-9: detail carries "Advisor"', stage._stopped[0].detail, 'Advisor')
+
+
+# ------------------------------------------------------- discover: pure helpers
+
+def test_discover_helpers() -> None:
+    check('nickname: thomas -> Tom', discover_mod.nickname('Thomas'), 'Tom')
+    check('nickname: no mapping returns the name unchanged',
+          discover_mod.nickname('Xavier'), 'Xavier')
+    check('nickname: strips whitespace before mapping',
+          discover_mod.nickname('  Michael  '), 'Mike')
+
+    p = _mk_person('q-1', name='Xavier Diaz', company='Acme LLC', domain='acme.com',
+                    city='Austin')
+    qs = discover_mod.queries_for(p)
+    check('queries_for: exactly six pairs', len(qs), 6)
+    check('queries_for: shapes in QUERY_SHAPES order',
+          [shape for shape, _ in qs], list(discover_mod.QUERY_SHAPES))
+    check('queries_for: name_company', qs[0][1], '"Xavier Diaz" Acme LLC')
+    check('queries_for: interview', qs[1][1], '"Xavier Diaz" Acme LLC interview')
+    check('queries_for: podcast', qs[2][1], '"Xavier Diaz" Acme LLC podcast episode')
+    check('queries_for: linkedin', qs[3][1], '"Xavier Diaz" Acme LLC site:linkedin.com')
+    check('queries_for: news_award prefers city over anchor',
+          qs[4][1], '"Xavier Diaz" Austin award OR news')
+    check('queries_for: no known nickname -> empty query, never sent',
+          qs[5], ('nickname', ''))
+
+    p2 = _mk_person('q-2', name='Thomas Reilly', company='Acme LLC', domain='acme.com')
+    qs2 = discover_mod.queries_for(p2)
+    check('queries_for: a real nickname produces a real sixth query',
+          qs2[5], ('nickname', '"Tom Reilly" Acme LLC'))
+
+    p3 = _mk_person('q-3')
+    hits = {
+        'name_company': [
+            {'title': 'A', 'url': 'https://Example.com/a/', 'text': 'x' * 20, 'score': 1},
+            {'title': 'B', 'url': '', 'text': '', 'score': 5},  # empty text: dropped
+        ],
+        'interview': [
+            {'title': 'C', 'url': 'http://www.example.com/a', 'text': 'dup of a', 'score': 9},
+            {'title': 'D', 'url': 'https://example.com/d', 'text': 'y' * 20, 'score': 2},
+        ],
+    }
+    pack = discover_mod.build_pack(p3, hits, budget_chars=100000, per_hit_chars=10)
+    urls = [h['url'] for h in pack['hits']]
+    check('build_pack: dedupes scheme/www/trailing-slash variants of the same url',
+          'http://www.example.com/a' in urls, False)
+    check('build_pack: keeps the first shape to find a url',
+          urls[0], 'https://Example.com/a/')
+    check('build_pack: drops empty-text hits', len(pack['hits']), 2)
+    check('build_pack: truncates text to per_hit_chars', pack['hits'][0]['text'], 'x' * 10)
+    check('build_pack: shapes_with_hits records both shapes that answered',
+          pack['shapes_with_hits'], ['name_company', 'interview'])
+
+    tight = discover_mod.build_pack(p3, hits, budget_chars=1, per_hit_chars=10)
+    check('build_pack: an impossible budget empties the pack rather than crash',
+          tight['hits'], [])
+
+
+# ------------------------------------------------------------- DIS-1..DIS-7
+
+def test_discover_stage_fixtures() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        run = RunDir(run_id='dis-test', label='dis-test', root=tmp)
+        run.ensure()
+
+        def _seed(state: dict, p: Person) -> None:
+            state['people'][p.key] = {'person': p.to_json(), 'status': 'intake'}
+
+        # DIS-1: no non-empty query was even produced for this person.
+        stage = Stage('discover', REASONS['discover'], FLAGS['discover'])
+        state = _fresh_state()
+        p = _mk_person('dis-1', name='Jordan Vasquez')
+        _seed(state, p)
+        original = discover_mod.queries_for
+        discover_mod.queries_for = lambda person: [(s, '') for s in discover_mod.QUERY_SHAPES]
+        try:
+            discover_mod.discover([p], _FakeExa([]), run, stage, state)
+        finally:
+            discover_mod.queries_for = original
+        check('DIS-1 no_query stops', stage._stopped[0].reason, 'discover:no_query')
+        check('DIS-1 ledger balances', stage.balance(), None)
+
+        # DIS-2: every query for this person raises.
+        stage = Stage('discover', REASONS['discover'], FLAGS['discover'])
+        state = _fresh_state()
+        p = _mk_person('dis-2', name='Jordan Vasquez')
+        _seed(state, p)
+        discover_mod.discover([p], _FakeExa([ExaError('boom')] * 5), run, stage, state)
+        check('DIS-2 api_error stops', stage._stopped[0].reason, 'discover:api_error')
+
+        # DIS-3: the budget is already gone at this person's very first query.
+        stage = Stage('discover', REASONS['discover'], FLAGS['discover'])
+        state = _fresh_state()
+        p = _mk_person('dis-3', name='Jordan Vasquez')
+        _seed(state, p)
+        exa = _FakeExa([ExaError('budget exhausted: max_searches=5')] * 5)
+        discover_mod.discover([p], exa, run, stage, state)
+        check('DIS-3 budget_exhausted stops',
+              stage._stopped[0].reason, 'discover:budget_exhausted')
+
+        # DIS-4: every query answers, but nothing usable comes back.
+        stage = Stage('discover', REASONS['discover'], FLAGS['discover'])
+        state = _fresh_state()
+        p = _mk_person('dis-4', name='Jordan Vasquez')
+        _seed(state, p)
+        discover_mod.discover([p], _FakeExa([[], [], [], [], []]), run, stage, state)
+        check('DIS-4 empty_pack stops', stage._stopped[0].reason, 'discover:empty_pack')
+        check('DIS-4 the key joins the dig list', p.key in state['dig_list'], True)
+
+        # DIS-5: fewer than three shapes answer -> passes, flagged.
+        stage = Stage('discover', REASONS['discover'], FLAGS['discover'])
+        state = _fresh_state()
+        p = _mk_person('dis-5', name='Jordan Vasquez')
+        _seed(state, p)
+        exa = _FakeExa([[_hit(url='https://a.com/1')], [_hit(url='https://a.com/2')],
+                        [], [], []])
+        discover_mod.discover([p], exa, run, stage, state)
+        check('DIS-5 passes despite thin coverage', p.key in stage._passed, True)
+        check('DIS-5 flagged discover:partial_shapes',
+              [f.reason for f in stage._flags if f.id == p.key], ['discover:partial_shapes'])
+
+        # DIS-6: a normal pass, three-plus shapes answer, no flag, pack on disk.
+        stage = Stage('discover', REASONS['discover'], FLAGS['discover'])
+        state = _fresh_state()
+        p = _mk_person('dis-6', name='Jordan Vasquez')
+        _seed(state, p)
+        exa = _FakeExa([[_hit(url='https://a.com/1')], [_hit(url='https://a.com/2')],
+                        [_hit(url='https://a.com/3')], [], []])
+        packs = discover_mod.discover([p], exa, run, stage, state)
+        check('DIS-6 passes cleanly', p.key in stage._passed, True)
+        check('DIS-6 no partial_shapes flag when 3+ shapes answer', stage._flags, [])
+        check('DIS-6 status advances to researched',
+              state['people'][p.key]['status'], 'researched')
+        check('DIS-6 pack written to disk', os.path.exists(run.pack_path(p.key)), True)
+        check('DIS-6 state records the pack path relative to the run root',
+              state['people'][p.key]['pack'], os.path.join('packs', f'{slug(p.key)}.json'))
+        check('DIS-6 discover() returns this person\'s pack', p.key in packs, True)
+
+        # plan-spec DIS-1: all six shapes return hits -> pack written to
+        # run.pack_path(key), the row passes, and pack['chars'] <= 12000
+        # (build_pack's default budget_chars).
+        stage = Stage('discover', REASONS['discover'], FLAGS['discover'])
+        state = _fresh_state()
+        # 'Thomas' has a known nickname ('Tom'), so all six queries_for()
+        # pairs are non-empty and all six shapes actually get searched.
+        p = _mk_person('dis-spec-1', name='Thomas Reilly')
+        _seed(state, p)
+        exa = _FakeExa([[_hit(url=f'https://a.com/{i}')] for i in range(6)])
+        discover_mod.discover([p], exa, run, stage, state)
+        check('plan DIS-1: passes with all six shapes answering',
+              p.key in stage._passed, True)
+        check('plan DIS-1: pack file exists on disk',
+              os.path.exists(run.pack_path(p.key)), True)
+        with open(run.pack_path(p.key)) as f:
+            on_disk = json.load(f)
+        check('plan DIS-1: pack chars <= 12000', on_disk['chars'] <= 12000, True)
+        check('plan DIS-1: all six shapes recorded as answering',
+              len(on_disk['shapes_with_hits']), 6)
+
+        # plan-spec DIS-7: a single 60,000-character hit is truncated to
+        # per_hit_chars and the serialised pack still fits budget_chars —
+        # exercised through discover() end to end, not just build_pack().
+        stage = Stage('discover', REASONS['discover'], FLAGS['discover'])
+        state = _fresh_state()
+        p = _mk_person('dis-spec-7', name='Jordan Vasquez')
+        _seed(state, p)
+        huge_hit = _hit(text='z' * 60000, url='https://big.com/piece')
+        exa = _FakeExa([[huge_hit], [], [], [], []])
+        discover_mod.discover([p], exa, run, stage, state)
+        with open(run.pack_path(p.key)) as f:
+            huge_pack = json.load(f)
+        check('plan DIS-7: pack chars stay within the 12000 budget',
+              huge_pack['chars'] <= 12000, True)
+        check('plan DIS-7: the one hit is truncated to at most per_hit_chars (1200)',
+              len(huge_pack['hits'][0]['text']) <= 1200, True)
+
+        # DIS-7 (this file's own numbering): the budget dies partway through,
+        # never at query zero - must not be miscoded as discover:budget_exhausted.
+        stage = Stage('discover', REASONS['discover'], FLAGS['discover'])
+        state = _fresh_state()
+        p = _mk_person('dis-7', name='Jordan Vasquez')
+        _seed(state, p)
+        exa = _FakeExa([
+            [_hit(url='https://a.com/1')], [_hit(url='https://a.com/2')],
+            [_hit(url='https://a.com/3')],
+            ExaError('budget exhausted: max_searches=3'),
+            ExaError('budget exhausted: max_searches=3'),
+        ])
+        discover_mod.discover([p], exa, run, stage, state)
+        check('DIS-7 not miscoded as budget_exhausted', p.key in stage._stopped_ids, False)
+        check('DIS-7 passes on the hits it did collect', p.key in stage._passed, True)
+
+
+# ------------------------------------------------------------- VOC-1..VOC-3
+
+def test_vocabulary_shape() -> None:
+    lg = build_ledger()
+    check('VOC-1 ledger() names the tool "research"', lg.tool, 'research')
+    for name in RESEARCH_STAGES:
+        lg.stage(name)  # must not raise
+    check('VOC-1 an unknown stage name raises',
+          raises(lambda: lg.stage('bogus')) is not None, True)
+    st = lg.stage('intake')
+    check('VOC-1 an unknown reason code raises',
+          raises(lambda: st.stop('x', 'intake:not_a_real_code')) is not None, True)
+
+    check('VOC-2 REASONS has exactly the research stage keys',
+          set(REASONS.keys()), set(RESEARCH_STAGES))
+    check('VOC-2 FLAGS has exactly the research stage keys',
+          set(FLAGS.keys()), set(RESEARCH_STAGES))
+    check('VOC-2 tier never stops a row', REASONS['tier'], frozenset())
+
+    expected_reasons = {
+        'intake': {'intake:hook_approved', 'intake:other_lane', 'intake:not_target_level',
+                   'intake:duplicate', 'intake:no_name', 'intake:no_company'},
+        'discover': {'discover:empty_pack', 'discover:api_error',
+                     'discover:budget_exhausted', 'discover:no_query'},
+        'identify': {'identify:no_match', 'identify:collision',
+                     'identify:unparseable_response', 'identify:not_in_response'},
+        'tier': set(),
+        'write': {'write:no_angle', 'write:refused', 'write:unparseable_response',
+                  'write:not_in_response'},
+        'judge': {'judge:rewrite_failed', 'judge:unparseable_response',
+                  'judge:not_in_response'},
+        'stamp': {'stamp:no_person_record', 'stamp:hook_missing', 'stamp:write_failed'},
+    }
+    for stage_name, codes in expected_reasons.items():
+        check(f'VOC-3 REASONS[{stage_name}] matches the plan exactly',
+              set(REASONS[stage_name]), codes)
+
+    expected_flags = {
+        'intake': {'intake:no_city', 'intake:no_record'},
+        'discover': {'discover:partial_shapes'},
+        'identify': {'identify:stale_title', 'identify:no_artifact'},
+        'tier': {'tier:moved_to_mentorship'},
+        'write': set(),
+        'judge': {'judge:em_dash', 'judge:company_named', 'judge:capitalised_opener',
+                  'judge:too_long', 'judge:banned_tell', 'judge:discovery_verb',
+                  'judge:duplicate_opener', 'judge:no_invite', 'judge:model_reject',
+                  'judge:rewritten', 'judge:dropped_to_mentorship'},
+        'stamp': {'stamp:dry_run'},
+    }
+    for stage_name, codes in expected_flags.items():
+        check(f'VOC-3 FLAGS[{stage_name}] matches the plan exactly',
+              set(FLAGS[stage_name]), codes)
+
+
+# ------------------------------------------------------------- REP-1..REP-2
+
+def test_state_and_report_fixtures() -> None:
+    # REP-1: the run directory, state.json round-trip, and stop_row.
+    with tempfile.TemporaryDirectory() as tmp:
+        run = open_run('Batch Four!!', root=tmp)
+        check('REP-1 run_id is <date>-<slug(label)>', run.run_id.endswith('-batch-four'), True)
+        check('REP-1 ensure() makes root + packs + prompts + responses',
+              all(os.path.isdir(os.path.join(run.root, d))
+                  for d in ('', 'packs', 'prompts', 'responses')), True)
+        check('REP-1 pack_path lands under packs/', run.pack_path('a b'),
+              os.path.join(run.root, 'packs', f'{slug("a b")}.json'))
+        check('REP-1 prompt_path zero-pads the sequence number',
+              os.path.basename(run.prompt_path('write', 3)), 'write-03.md')
+        check('REP-1 response_path zero-pads the sequence number',
+              os.path.basename(run.response_path('judge', 11)), 'judge-11.json')
+
+        fresh = run.load()
+        check('REP-1 a fresh load is exactly the state skeleton', set(fresh.keys()),
+              {'run_id', 'label', 'started', 'source', 'people', 'batches', 'dig_list', 'cost'})
+        fresh['source'] = 'context/strategy/data-hook-drafts-batch-4.json'
+        fresh['people']['k1'] = {'status': 'intake'}
+        run.save(fresh)
+        reloaded = run.load()
+        check('REP-1 save() then load() round-trips exactly', reloaded, fresh)
+
+        again = open_run('Batch Four!!', root=tmp)
+        check('REP-1 resume=True (default) reopens the same run_id',
+              again.run_id, run.run_id)
+
+        second = open_run('Batch Four!!', root=tmp, resume=False)
+        check('REP-1 resume=False collides to -2', second.run_id, f'{run.run_id}-2')
+
+        found = find_run(run.run_id, root=tmp)
+        # find_run has only the run_id to work from, so its `label` is the
+        # slug embedded in the id, not the original raw label open_run got.
+        check('REP-1 find_run recovers the slugged label', found.label, slug(run.label))
+        check('REP-1 find_run on a missing id raises, never fabricates a run',
+              raises_file_not_found(lambda: find_run('2099-01-01-nope', root=tmp)), True)
+
+        state = _fresh_state()
+        state['people']['k2'] = {'person': {'name': 'X'}, 'status': 'intake'}
+        stop_row(state, 'k2', 'write', 'write:no_angle', detail='no angle left')
+        check('REP-1 stop_row sets status to stopped',
+              state['people']['k2']['status'], 'stopped')
+        check('REP-1 stop_row records stage/reason/detail', state['people']['k2']['stop'],
+              {'stage': 'write', 'reason': 'write:no_angle', 'detail': 'no angle left'})
+        check('REP-1 stop_row leaves the rest of the entry alone',
+              state['people']['k2']['person'], {'name': 'X'})
+
+    # REP-2: a real run — intake then discover, offline — persists a
+    # balanced report even though every row stops before identify.
+    with tempfile.TemporaryDirectory() as tmp:
+        reports_dir = os.path.join(tmp, 'reports')
+        run = open_run('rep-2', root=tmp)
+        state = run.load()
+
+        people = [
+            _mk_person('rep-2-a', name='Jordan Vasquez'),
+            _mk_person('rep-2-b', name=''),  # stops at intake
+        ]
+        lg = build_ledger()
+        passed = intake(people, lg.stage('intake'), state)
+        check('REP-2 intake balances (1 passed, 1 stopped)',
+              lg.stage('intake').balance(), None)
+
+        exa = Exa(offline=True)
+        discover_mod.discover(passed, exa, run, lg.stage('discover'), state)
+        check('REP-2 discover balances', lg.stage('discover').balance(), None)
+        check('REP-2 offline Exa never actually searches', exa.searches, 0)
+        check('REP-2 offline Exa counts every skipped search',
+              exa.searches_skipped > 0, True)
+
+        run.save(state)
+        path, report = write_report(
+            tool='research', label=f'{run.label}-prepare', ledger=lg,
+            started=now_iso(), ended=now_iso(), cost=state['cost'],
+            directory=reports_dir,
+        )
+        check('REP-2 write_report returns a path', path is not None, True)
+        check('REP-2 the run report says balanced', report['balanced'], True)
+        with open(path) as f:
+            on_disk = json.load(f)
+        check('REP-2 the persisted file matches the returned report', on_disk, report)
+
+
+# ------------------------------------------------------- answer-key hygiene
+
+def test_answer_key_hygiene() -> None:
+    path = os.path.join(_repo_root(), 'context', 'strategy', 'data-hook-drafts-batch-4.json')
+    with open(path) as f:
+        raw = json.load(f)
+
+    check('answer-key: batch 4 is the hook_snapshot shape',
+          detect_shape(raw), 'hook_snapshot')
+
+    people = parse_source(raw)
+    check('answer-key: batch 4 parses to exactly 10 people', len(people), 10)
+
+    banned = ('chatgpt', 'condo owners who bought a business', 'boston globe')
+    for p in people:
+        blob = json.dumps(p.to_json()).lower()
+        for phrase in banned:
+            check(f'answer-key: Person {p.key} carries no "{phrase}"',
+                  phrase in blob, False)
+
+    stage = Stage('intake', REASONS['intake'], FLAGS['intake'])
+    state = _fresh_state()
+    passed = intake(people, stage, state)
+    check('answer-key: all 10 clear intake (no dupes, lane, or wrong level)',
+          len(passed), 10)
+    check('answer-key: intake stage balances', stage.balance(), None)
+
+    for key, entry in state['people'].items():
+        blob = json.dumps(entry).lower()
+        for phrase in banned:
+            check(f'answer-key: state entry {key} carries no "{phrase}"',
+                  phrase in blob, False)
+
+
+TESTS = (
+    test_parse_source_shapes,
+    test_intake_fixtures,
+    test_discover_helpers,
+    test_discover_stage_fixtures,
+    test_vocabulary_shape,
+    test_state_and_report_fixtures,
+    test_answer_key_hygiene,
+)
+
+
+def main() -> int:
+    for fn in TESTS:
+        fn()
+    if FAILURES:
+        print(f"{len(FAILURES)} FAILED\n")
+        for f in FAILURES:
+            print(f"  - {f}\n")
+        return 1
+    print("all research spine tests passed "
+          "(INT-1..10, DIS-1..7, VOC-1..3, REP-1..2, answer-key)")
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

@@ -23,7 +23,7 @@ from . import llm
 from .ledger import Ledger, LedgerError
 from .normalize import normalize
 from .queue import Queue
-from .reasons import FLAGS, REASONS
+from .reasons import ACCOUNT_STATE_TO_CODE, FLAGS, REASONS
 from .report import build_report, now_iso, write_report
 from .resolve import PRELOAD_THRESHOLD, Resolver, resolve_row, should_preload
 from .screen import DEFAULT_STALE_DAYS, Screener
@@ -95,6 +95,12 @@ def ledger_resolved(led: Ledger, batch: list) -> None:
         enrich.pass_on(row)
         if not row.is_company_only and not (row.seniority and row.role_type):
             enrich.flag(row, 'enrich:unclassified_title')
+        # A row's slice may already be set on the CSV (never recomputed) or
+        # derived here by `enrich_row` (enrich.slice_for_row) — either way, a
+        # flag never touches balance() and a row may carry several, so this
+        # is independent of the unclassified-title flag above.
+        if getattr(row, 'slice_flag', None):
+            enrich.flag(row, row.slice_flag)
 
 
 def ledger_row(led: Ledger, row, verdict, company, person, queue_outcome, *,
@@ -150,6 +156,9 @@ def ledger_row(led: Ledger, row, verdict, company, person, queue_outcome, *,
             queue.stop(row, 'queue:already_present')
         elif queue_outcome == 'no_person_record':
             queue.stop(row, 'queue:no_person_record')
+        elif queue_outcome == 'bench_no_verified_email':
+            queue.stop(row, 'queue:bench_no_verified_email',
+                       detail='written and benched; no verified email')
         elif queue_outcome == 'failed':
             queue.stop(row, 'queue:failed', detail=queue_error or '')
 
@@ -242,6 +251,12 @@ def run_pipeline(
     say("screening and writing" if apply else "screening (dry run)")
     verdicts = []
     for row in batch:
+        # KNOWN GAP: `run.py`'s CLI loop (`cmd_run`) calls `screener.screen(...)`
+        # without a `row` argument. The account-state suppressions still fire
+        # there (the company is passed and account_state.py needs no row),
+        # but `screen:slice_active` and the `row.bench_reason` marker do not —
+        # both need `row` to compare/record the slice. This function (the
+        # Lambda path and the tests) passes `row` and gets the full screen.
         verdict = screener.screen(row.person_record, row.company_record, row)
         company, person = writer.write_row(row)
         write_error = writer.last_error
@@ -278,6 +293,28 @@ def run_pipeline(
             # Collapse the dated ones so the report reads as causes, not dates.
             key = "cooling off (Next Eligible)" if reason.startswith("next_eligible") else reason
             suppression[key] = suppression.get(key, 0) + 1
+
+    # The account-screen story, derived from the same verdicts above — no new
+    # read, no new station. `code_to_state` inverts `ACCOUNT_STATE_TO_CODE`
+    # (state name -> screen code) back to code -> state name, because that's
+    # the direction a stopped verdict's `codes[0]` runs. `slice_active` and
+    # `account_cap` aren't account STATES (an Available account can still
+    # stop a person on either), so they're tallied alongside, not folded in.
+    code_to_state = {code: state for state, code in ACCOUNT_STATE_TO_CODE.items()}
+    by_account_state: dict[str, int] = {}
+    slice_active = 0
+    account_cap = 0
+    for _, v in verdicts:
+        if v.eligible or not v.codes:
+            continue
+        code = v.codes[0]
+        state = code_to_state.get(code)
+        if state:
+            by_account_state[state] = by_account_state.get(state, 0) + 1
+        elif code == 'screen:slice_active':
+            slice_active += 1
+        elif code == 'screen:account_cap':
+            account_cap += 1
 
     w = writer.stats
     q = queue.stats
@@ -324,6 +361,9 @@ def run_pipeline(
             "by_reason": dict(sorted(suppression.items(), key=lambda kv: -kv[1])[:8]),
             "campaign_state_feed": not screener.uses_fallback,
             "stale_days": stale_days,
+            "by_account_state": by_account_state,
+            "slice_active": slice_active,
+            "account_cap": account_cap,
         },
         "write": {
             "companies_created": w.companies_created,
@@ -341,6 +381,7 @@ def run_pipeline(
             "queued": q.queued,
             "already_present": q.already_present,
             "suppressed": q.suppressed,
+            "benched": q.benched,
             "list_created": q.list_created,
             "top_segments": dict(
                 sorted(q.by_segment.items(), key=lambda kv: -kv[1])[:10]),

@@ -1,0 +1,519 @@
+"""
+Tests for station 3 (convention) and station 5 (verify). No network, stdlib
+only:
+
+    python3 -m tools.finder.test_convention_verify
+
+`FakeApify` replays the two recorded fixtures
+(`fixtures/apify_verify_vulnv.json`, `fixtures/apify_catchall_sumitr.json`),
+filtering each call down to the rows the request actually asked about — the
+same way the real Apify dataset only ever answers the batch it was given.
+`Stage` and `REASONS`/`FLAGS` are the real ones from `tools/ingest/ledger.py`
+and `tools/finder/reasons.py` (both tool-agnostic / data-only, so importing
+them isn't a network or ingest dependency), and `Budget` is the real one
+from `tools/finder/budget.py` — a cap of `0.0` is what stands in for "the
+run's soft cap is already spent" in the budget-exceeded cases.
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+
+from ..ingest.ledger import Ledger, LedgerError
+from .budget import Budget
+from .config import load as load_config
+from .convention import PATTERNS, apply_convention, build, learn, probe_catch_all
+from .models import Account, ApifyRun, Person
+from .reasons import FLAGS, REASONS
+from .verify import verify
+
+FAILURES: list[str] = []
+_FIXTURES_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fixtures')
+
+
+def check(label: str, got, want) -> None:
+    if got != want:
+        FAILURES.append(f"{label}\n     got  {got!r}\n     want {want!r}")
+
+
+def balanced(stage) -> bool:
+    try:
+        stage.balance()
+        return True
+    except LedgerError:
+        return False
+
+
+# --------------------------------------------------------------- fixtures
+
+def _load(name: str) -> list[dict]:
+    with open(os.path.join(_FIXTURES_DIR, name)) as f:
+        return json.load(f)
+
+
+class FakeApify:
+    """Injected in place of the real Apify client (`.apify`, never imported
+    here). Each call is recorded in `self.calls` so a test can assert a
+    rung was, or wasn't, actually spent."""
+
+    def __init__(self, usd_per_email: float = 0.002, *, fail_actor_substring: str | None = None,
+                 fail_status: str = 'FAILED') -> None:
+        self.calls: list[tuple[str, dict]] = []
+        self._verify_rows = _load('apify_verify_vulnv.json')
+        self._catchall_rows = _load('apify_catchall_sumitr.json')
+        self.usd_per_email = usd_per_email
+        # a real run's `usageTotalUsd`/`items` are exactly this shape on a
+        # FAILED/TIMED-OUT/ABORTED/ERROR run too — spent money, no rows —
+        # so a test can force either actor to fail without a new fixture.
+        self._fail_actor_substring = fail_actor_substring
+        self._fail_status = fail_status
+
+    def run_actor(self, actor: str, input: dict) -> ApifyRun:
+        self.calls.append((actor, dict(input)))
+        emails = {(e or '').strip().lower() for e in input.get('emails', [])}
+        if self._fail_actor_substring and self._fail_actor_substring in actor:
+            return ApifyRun(actor=actor, status=self._fail_status, items=[],
+                             usd=round(self.usd_per_email * len(emails), 4),
+                             error='synthetic failure for a test')
+        if 'vulnv' in actor:
+            items = [r for r in self._verify_rows
+                     if (r.get('input_email') or '').strip().lower() in emails]
+        elif 'sumitr' in actor:
+            items = [r for r in self._catchall_rows
+                     if (r.get('email') or '').strip().lower() in emails]
+        else:
+            items = []
+        return ApifyRun(actor=actor, status='SUCCEEDED', items=items,
+                         usd=round(self.usd_per_email * len(emails), 4))
+
+
+def _config() -> dict:
+    return load_config()
+
+
+def _budget(cap_usd: float = 30.0) -> Budget:
+    cfg = _config()
+    return Budget(cap_usd, cfg['unit_cost_usd'])
+
+
+def _ledger() -> Ledger:
+    return Ledger('finder', vocabulary=REASONS, flag_vocabulary=FLAGS)
+
+
+def _account(domain: str, *, email_convention: str | None = None,
+             known_emails: list[tuple[str, str, str]] | None = None,
+             catch_all: str | None = None) -> Account:
+    return Account(
+        record_id=f'acct-{domain}', name=domain, domain=domain,
+        linkedin=f'https://www.linkedin.com/company/{domain}',
+        employee_range='11-50', sub_niche=['Third-party PM'], sweep_state=None,
+        catch_all=catch_all, email_convention=email_convention,
+        known_emails=list(known_emails or []),
+    )
+
+
+def _person(account: Account, first: str, last: str, *, email: str | None = None) -> Person:
+    return Person(account=account, first_name=first, last_name=last, email=email)
+
+
+# ------------------------------------------------------------------ build
+
+def test_build_all_patterns() -> None:
+    want = {
+        'first.last': 'jane.doe@acme.com', 'flast': 'jdoe@acme.com',
+        'first': 'jane@acme.com', 'firstlast': 'janedoe@acme.com',
+        'first_last': 'jane_doe@acme.com', 'first-last': 'jane-doe@acme.com',
+        'firstl': 'janed@acme.com', 'first.l': 'jane.d@acme.com',
+        'f.last': 'j.doe@acme.com', 'f_last': 'j_doe@acme.com',
+        'f-last': 'j-doe@acme.com', 'last': 'doe@acme.com',
+        'lastfirst': 'doejane@acme.com', 'last.first': 'doe.jane@acme.com',
+        'lastf': 'doej@acme.com', 'last.f': 'doe.j@acme.com',
+    }
+    check('all 16 patterns covered', set(PATTERNS), set(want))
+    for pattern in PATTERNS:
+        check(f'build {pattern}', build(pattern, 'Jane', 'Doe', 'acme.com'), want[pattern])
+
+    # missing last name: every pattern needing `last`/`l` renders nothing;
+    # only 'first' (which reads no last-derived token) still builds.
+    for pattern in PATTERNS:
+        got = build(pattern, 'Jane', '', 'acme.com')
+        if pattern == 'first':
+            check(f'{pattern} builds with no last name', got, 'jane@acme.com')
+        else:
+            check(f'{pattern} unbuildable with no last name', got, None)
+
+    check('non-ascii folded + apostrophe stripped',
+          build('flast', "Tim", "O'Reilly", 'acme.com'), 'toreilly@acme.com')
+    check('unknown pattern name is None', build('bogus', 'Jane', 'Doe', 'acme.com'), None)
+
+
+# ------------------------------------------------------------------- learn
+
+def test_learn() -> None:
+    known = [
+        ('John', 'Smith', 'jsmith@acme.com'),
+        ('Alice', 'Brown', 'abrown@acme.com'),
+        ('Tim', "O'Reilly", 'toreilly@acme.com'),
+    ]
+    check('learns flast from three matches', learn('acme.com', known), 'flast')
+    check('zero known is None', learn('acme.com', []), None)
+    check('zero matches is None', learn('acme.com', [('X', 'Y', 'nomatch@acme.com')]), None)
+
+
+# ------------------------------------------------------- apply_convention
+
+_ACME_KNOWN = [
+    ('John', 'Smith', 'jsmith@acme.com'),
+    ('Alice', 'Brown', 'abrown@acme.com'),
+    ('Tim', "O'Reilly", 'toreilly@acme.com'),
+]
+
+
+def test_convention_no_pattern() -> None:
+    stage = _ledger().stage('convention')
+    account = _account('noknown.com')  # no email_convention, no known_emails
+    person = _person(account, 'Grace', 'Hopper')
+    passed, stopped = apply_convention([person], stage, apify=FakeApify(),
+                                        config=_config(), budget=_budget(), catch_all={})
+    check('no_pattern: nobody passes', passed, [])
+    check('no_pattern: person stopped', stopped, [person])
+    check('no_pattern: stop reason', stage._stopped[0].reason, 'convention:no_pattern')
+    check('no_pattern: balances', balanced(stage), True)
+
+
+def test_convention_unbuildable() -> None:
+    stage = _ledger().stage('convention')
+    account = _account('soloname.com', email_convention='flast')
+    person = _person(account, 'Prince', '')  # no last name; flast needs one
+    passed, stopped = apply_convention([person], stage, apify=FakeApify(),
+                                        config=_config(), budget=_budget(), catch_all={})
+    check('unbuildable: nobody passes', passed, [])
+    check('unbuildable: person stopped', stopped, [person])
+    check('unbuildable: stop reason', stage._stopped[0].reason, 'convention:unbuildable')
+    check('unbuildable: balances', balanced(stage), True)
+
+
+def test_convention_not_verified() -> None:
+    stage = _ledger().stage('convention')
+    account = _account('acme.com', known_emails=list(_ACME_KNOWN))
+    person = _person(account, 'Jane', 'Doe')  # builds jdoe@acme.com, fixture says invalid
+    apify = FakeApify()
+    passed, stopped = apply_convention([person], stage, apify=apify,
+                                        config=_config(), budget=_budget(), catch_all={})
+    check('not_verified: nobody passes', passed, [])
+    check('not_verified: person stopped', stopped, [person])
+    check('not_verified: stop reason', stage._stopped[0].reason, 'convention:not_verified')
+    check('not_verified: email cleared', person.email, None)
+    check('not_verified: one verify call made', len(apify.calls), 1)
+    check('not_verified: balances', balanced(stage), True)
+
+
+def test_convention_budget_exceeded() -> None:
+    stage = _ledger().stage('convention')
+    account = _account('brightpm.com', email_convention='first.last')
+    person = _person(account, 'Carlos', 'Diaz')
+    exhausted = _budget(cap_usd=0.0)  # already over cap before a cent is spent
+    apify = FakeApify()
+    passed, stopped = apply_convention([person], stage, apify=apify,
+                                        config=_config(), budget=exhausted, catch_all={})
+    check('budget_exceeded: nobody passes', passed, [])
+    check('budget_exceeded: person stopped', stopped, [person])
+    check('budget_exceeded: stop reason', stage._stopped[0].reason, 'convention:budget_exceeded')
+    check('budget_exceeded: no verify call made', apify.calls, [])
+    check('budget_exceeded: balances', balanced(stage), True)
+
+
+def test_convention_pattern_learned_flag() -> None:
+    stage = _ledger().stage('convention')
+    account = _account('acme.com', known_emails=list(_ACME_KNOWN))
+    first = _person(account, 'John', 'Smith')   # jsmith@acme.com — fixture: valid
+    second = _person(account, 'Alice', 'Brown')  # abrown@acme.com — no fixture row -> unknown
+    passed, stopped = apply_convention([first, second], stage, apify=FakeApify(),
+                                        config=_config(), budget=_budget(), catch_all={})
+    flags_by_id = {f.id: f for f in stage._flags}
+    check('pattern_learned flag on the first person only', len(stage._flags), 1)
+    check('flag lands on first arrival', first.ledger_id in flags_by_id, True)
+    check('flag detail is the learned pattern',
+          flags_by_id[first.ledger_id].reason, 'convention:pattern_learned')
+    check('flag carries the pattern as detail',
+          flags_by_id[first.ledger_id].detail, 'flast')
+    check('john smith passes (verified valid)', passed, [first])
+    check('alice brown stops (no fixture row -> not_verified)', stopped, [second])
+    check('pattern_learned: balances', balanced(stage), True)
+
+
+def test_convention_skips_learning_when_attio_already_has_a_pattern() -> None:
+    stage = _ledger().stage('convention')
+    # email_convention already set: learn() must never run, so no flag either
+    # even though `known_emails` is empty (nothing to learn from anyway).
+    account = _account('brightpm.com', email_convention='first.last')
+    person = _person(account, 'Carlos', 'Diaz')
+    passed, _ = apply_convention([person], stage, apify=FakeApify(),
+                                  config=_config(), budget=_budget(), catch_all={})
+    check('no pattern_learned flag when convention is already known', stage._flags, [])
+    check('still builds and verifies correctly', passed, [person])
+    check('skips-learning: balances', balanced(stage), True)
+
+
+def test_convention_catch_all_flag_and_no_verify_spend() -> None:
+    stage = _ledger().stage('convention')
+    account = _account('catchall-realty.com', email_convention='first.last')
+    person = _person(account, 'Amy', 'Chen')
+    budget = _budget()
+    apify = FakeApify()
+    passed, stopped = apply_convention([person], stage, apify=apify, config=_config(),
+                                        budget=budget, catch_all={'catchall-realty.com': 'Yes'})
+    check('catch-all: candidate built', person.email, 'amy.chen@catchall-realty.com')
+    check('catch-all: email_source set', person.email_source, 'convention')
+    check('catch-all: passes without verifying', passed, [person])
+    check('catch-all: nobody stopped', stopped, [])
+    check('catch-all: flag recorded', [f.reason for f in stage._flags], ['convention:catch_all_domain'])
+    check('catch-all: NO verify call made', apify.calls, [])
+    check('catch-all: NO verify credit charged', budget.by_kind.get('verify', 0.0), 0.0)
+    check('catch-all flag: balances', balanced(stage), True)
+
+
+# ------------------------------------------------------------------- verify
+
+def test_verify_verified() -> None:
+    stage = _ledger().stage('verify')
+    account = _account('brightpm.com')
+    person = _person(account, 'Carlos', 'Diaz', email='carlos.diaz@brightpm.com')
+    passed = verify([person], stage, apify=FakeApify(), config=_config(),
+                     budget=_budget(), catch_all={'brightpm.com': 'Unknown'})
+    check('verified: passes', passed, [person])
+    check('verified: email_verification', person.email_verification, 'Verified')
+    check('verified: bench', person.bench, True)
+    check('verified: balances', balanced(stage), True)
+
+
+def test_verify_invalid() -> None:
+    stage = _ledger().stage('verify')
+    account = _account('acme.com')
+    person = _person(account, 'Jane', 'Doe', email='jdoe@acme.com')
+    passed = verify([person], stage, apify=FakeApify(), config=_config(),
+                     budget=_budget(), catch_all={})
+    check('invalid: nobody passes', passed, [])
+    check('invalid: email_verification', person.email_verification, 'Invalid')
+    check('invalid: bench', person.bench, False)
+    check('invalid: stop reason', stage._stopped[0].reason, 'verify:invalid')
+    check('invalid: balances', balanced(stage), True)
+
+
+def test_verify_unknown() -> None:
+    stage = _ledger().stage('verify')
+    account = _account('acme.com')
+    person = _person(account, 'Tim', "O'Reilly", email='tim.oreilly@acme.com')
+    passed = verify([person], stage, apify=FakeApify(), config=_config(),
+                     budget=_budget(), catch_all={})
+    check('unknown: nobody passes', passed, [])
+    check('unknown: email_verification', person.email_verification, 'Unknown')
+    check('unknown: bench', person.bench, False)
+    check('unknown: stop reason', stage._stopped[0].reason, 'verify:unknown')
+    check('unknown: balances', balanced(stage), True)
+
+    # a missing result row (no fixture entry at all) reads the same way.
+    stage2 = _ledger().stage('verify')
+    ghost = _person(account, 'Nobody', 'Home', email='nobody.home@acme.com')
+    verify([ghost], stage2, apify=FakeApify(), config=_config(),
+           budget=_budget(), catch_all={})
+    check('unknown (missing row): stop reason', stage2._stopped[0].reason, 'verify:unknown')
+    check('unknown (missing row): balances', balanced(stage2), True)
+
+
+def test_verify_catch_all() -> None:
+    stage = _ledger().stage('verify')
+    account = _account('catchall-realty.com')
+    person = _person(account, 'Amy', 'Chen', email='amy.chen@catchall-realty.com')
+    passed = verify([person], stage, apify=FakeApify(), config=_config(),
+                     budget=_budget(), catch_all={'catchall-realty.com': 'Yes'})
+    check('catch_all: nobody passes the ledger', passed, [])
+    check('catch_all: email_verification', person.email_verification, 'Catch-all')
+    check('catch_all: still benched (sent, not discarded)', person.bench, True)
+    check('catch_all: email kept', person.email, 'amy.chen@catchall-realty.com')
+    check('catch_all: stop reason', stage._stopped[0].reason, 'verify:catch_all')
+    check('catch_all: balances', balanced(stage), True)
+
+
+def test_verify_budget_exceeded() -> None:
+    stage = _ledger().stage('verify')
+    account = _account('brightpm.com')
+    person = _person(account, 'Carlos', 'Diaz', email='carlos.diaz@brightpm.com')
+    apify = FakeApify()
+    passed = verify([person], stage, apify=apify, config=_config(),
+                     budget=_budget(cap_usd=0.0), catch_all={})
+    check('budget_exceeded: nobody passes', passed, [])
+    check('budget_exceeded: stop reason', stage._stopped[0].reason, 'verify:budget_exceeded')
+    check('budget_exceeded: no run made', apify.calls, [])
+    check('budget_exceeded: balances', balanced(stage), True)
+
+
+def test_verify_run_failure_stops_everyone_verify_error() -> None:
+    # A FAILED/TIMED-OUT/ABORTED/ERROR vulnv run returns `items=[]` — the
+    # exact same shape as a SUCCEEDED run that found nothing to say. Must
+    # never be silently graded 'Unknown' for every address; it's a real
+    # failure of the run itself.
+    stage = _ledger().stage('verify')
+    account = _account('acme.com')
+    person = _person(account, 'John', 'Smith', email='jsmith@acme.com')
+    apify = FakeApify(fail_actor_substring='vulnv')
+    passed = verify([person], stage, apify=apify, config=_config(),
+                     budget=_budget(), catch_all={})
+    check('run failure: nobody passes', passed, [])
+    check('run failure: never silently Unknown', person.email_verification, None)
+    check('run failure: bench stays False', person.bench, False)
+    check('run failure: stop reason is verify:error, not verify:unknown',
+          stage._stopped[0].reason, 'verify:error')
+    check('run failure: detail carries the status', 'FAILED' in stage._stopped[0].detail, True)
+    check('run failure balances', balanced(stage), True)
+
+
+def test_verify_catch_all_probe_failed_withholds_verified_stamp() -> None:
+    # vulnv itself says 'valid', but the domain's catch-all probe run
+    # failed outright — a binary 'valid' must never be stamped Verified
+    # when we genuinely don't know if the domain is catch-all.
+    stage = _ledger().stage('verify')
+    account = _account('acme.com')
+    person = _person(account, 'John', 'Smith', email='jsmith@acme.com')
+    passed = verify([person], stage, apify=FakeApify(), config=_config(),
+                     budget=_budget(), catch_all={'acme.com': 'Error'})
+    check('probe failed: nobody passes the ledger', passed, [])
+    check('probe failed: email_verification is Unknown, not Verified',
+          person.email_verification, 'Unknown')
+    check('probe failed: bench stays False (never sent on this basis)', person.bench, False)
+    check('probe failed: distinct stop reason from plain verify:unknown',
+          stage._stopped[0].reason, 'verify:catch_all_probe_failed')
+    check('probe failed: email is kept, not discarded', person.email, 'jsmith@acme.com')
+    check('probe failed balances', balanced(stage), True)
+
+
+# --------------------------------------------------- probe_catch_all + e2e
+
+def test_probe_catch_all() -> None:
+    budget = _budget()
+    apify = FakeApify()
+    result = probe_catch_all(
+        ['acme.com', 'catchall-realty.com', 'brightpm.com', 'altflag.com', 'nomx.com'],
+        apify=apify, config=_config(), budget=budget)
+    check('mailbox_not_found -> No', result['acme.com'], 'No')
+    check('sub_status catch_all -> Yes', result['catchall-realty.com'], 'Yes')
+    check('smtp_timeout -> Unknown (retry list, not a verdict)', result['brightpm.com'], 'Unknown')
+    check('checks.catch_all True -> Yes even when status is valid',
+          result['altflag.com'], 'Yes')
+    check('no MX -> Unknown (retry list, not a verdict)', result['nomx.com'], 'Unknown')
+    check('one batched call', len(apify.calls), 1)
+    check('charged once for the whole batch', budget.by_kind.get('catch_all_probe', 0.0) > 0, True)
+
+    over_cap = _budget(cap_usd=0.0)
+    apify2 = FakeApify()
+    check('over cap returns {} and spends nothing',
+          probe_catch_all(['acme.com'], apify=apify2, config=_config(), budget=over_cap), {})
+    check('over cap makes no call', apify2.calls, [])
+
+
+def test_probe_catch_all_failed_run_never_reads_as_not_catch_all() -> None:
+    # A FAILED/TIMED-OUT/ABORTED/ERROR probe run also comes back with
+    # `items=[]` — the exact shape a SUCCEEDED-but-found-nothing run has.
+    # Returning `{}` here would be silently indistinguishable from "none of
+    # these domains are catch-all", and every one of them would default
+    # straight to a binary Verified stamp downstream.
+    budget = _budget()
+    apify = FakeApify(fail_actor_substring='sumitr')
+    result = probe_catch_all(['acme.com', 'brightpm.com'], apify=apify,
+                              config=_config(), budget=budget)
+    check('failed probe run: every requested domain reads Error, not absent',
+          result, {'acme.com': 'Error', 'brightpm.com': 'Error'})
+    check('failed probe run: still charged (the run really did spend)',
+          budget.by_kind.get('catch_all_probe', 0.0) > 0, True)
+
+
+def test_catch_all_then_verify_end_to_end() -> None:
+    """The one path the unit instructions call out explicitly: a catch-all
+    domain's candidate is built and passed on at station 3 with NO verify
+    spend, and only gets its real, non-binary verdict — 'Catch-all', still
+    benched and sent — at station 5."""
+    account = _account('catchall-realty.com', email_convention='first.last')
+    person = _person(account, 'Amy', 'Chen')
+    catch_all = {'catchall-realty.com': 'Yes'}
+    budget = _budget()
+
+    conv_stage = _ledger().stage('convention')
+    conv_apify = FakeApify()
+    passed, stopped = apply_convention([person], conv_stage, apify=conv_apify,
+                                        config=_config(), budget=budget, catch_all=catch_all)
+    check('e2e: convention passes the catch-all row', passed, [person])
+    check('e2e: convention spends no verify credit', conv_apify.calls, [])
+    check('e2e: convention balances', balanced(conv_stage), True)
+
+    verify_stage = _ledger().stage('verify')
+    verify_apify = FakeApify()
+    verified = verify([person], verify_stage, apify=verify_apify, config=_config(),
+                       budget=budget, catch_all=catch_all)
+    check('e2e: verify does not ledger-pass a catch-all row', verified, [])
+    check('e2e: final state is Catch-all', person.email_verification, 'Catch-all')
+    check('e2e: still benched/sent', person.bench, True)
+    check('e2e: verify balances', balanced(verify_stage), True)
+
+
+def test_waterfall_contract() -> None:
+    """`len(arrive) == len(passed) + len(stopped)`, and `stopped` is
+    exactly what the finders station would receive next
+    (`context/process/e2e-tests.md` §5)."""
+    acme = _account('acme.com', known_emails=list(_ACME_KNOWN))
+    nopat = _account('noknown.com')
+    people = [
+        _person(acme, 'John', 'Smith'),      # passes (valid)
+        _person(acme, 'Jane', 'Doe'),        # not_verified
+        _person(nopat, 'Grace', 'Hopper'),   # no_pattern
+    ]
+    stage = _ledger().stage('convention')
+    passed, stopped = apply_convention(list(people), stage, apify=FakeApify(),
+                                        config=_config(), budget=_budget(), catch_all={})
+    check('waterfall: arrived == passed + stopped', len(people), len(passed) + len(stopped))
+    check('waterfall: passed are exactly the valid ones', passed, [people[0]])
+    # order isn't part of the contract (inline stops land before the
+    # batched not_verified pass), so compare by identity, not position.
+    check('waterfall: stopped are exactly the misses',
+          sorted(stopped, key=lambda p: p.ledger_id),
+          sorted([people[1], people[2]], key=lambda p: p.ledger_id))
+    check('waterfall: every stopped row carries a coded reason',
+          all(s.reason.startswith('convention:') for s in stage._stopped), True)
+    check('waterfall: balances', balanced(stage), True)
+
+
+def main() -> int:
+    for fn in (
+        test_build_all_patterns,
+        test_learn,
+        test_convention_no_pattern,
+        test_convention_unbuildable,
+        test_convention_not_verified,
+        test_convention_budget_exceeded,
+        test_convention_pattern_learned_flag,
+        test_convention_skips_learning_when_attio_already_has_a_pattern,
+        test_convention_catch_all_flag_and_no_verify_spend,
+        test_verify_verified,
+        test_verify_invalid,
+        test_verify_unknown,
+        test_verify_catch_all,
+        test_verify_budget_exceeded,
+        test_verify_run_failure_stops_everyone_verify_error,
+        test_verify_catch_all_probe_failed_withholds_verified_stamp,
+        test_probe_catch_all,
+        test_probe_catch_all_failed_run_never_reads_as_not_catch_all,
+        test_catch_all_then_verify_end_to_end,
+        test_waterfall_contract,
+    ):
+        fn()
+    if FAILURES:
+        print(f"{len(FAILURES)} FAILED\n")
+        for f in FAILURES:
+            print(f"  - {f}\n")
+        return 1
+    print("all convention/verify tests passed")
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

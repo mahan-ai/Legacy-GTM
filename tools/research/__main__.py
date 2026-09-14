@@ -1,0 +1,322 @@
+"""
+Research CLI.
+
+    python3 -m tools.research prepare identify --from context/strategy/data-hook-drafts-batch-4.json --label batch-4
+    python3 -m tools.research prepare identify --run 2026-09-14-batch-4
+    python3 -m tools.research ingest   identify tools/research/runs/2026-09-14-batch-4/responses/identify-01.json --run 2026-09-14-batch-4
+    python3 -m tools.research ingest   identify tools/research/runs/RUN_ID/responses/identify-*.json --run RUN_ID
+    # `ingest` takes one response FILE per batch (a shell glob works) — each
+    # file holds ONE {"stage":...,"batch":n,"people":[...]} object, exactly
+    # what `identify`/`write`/`judge`'s prompt asks the model to write, one
+    # file per `prepare()`-generated prompt. A batch with no file supplied
+    # is accounted for as that stage's own `..:unparseable_response` stop,
+    # never a crash (see `_load_responses` below).
+    python3 -m tools.research stamp    --run 2026-09-14-batch-4
+    python3 -m tools.research stamp    --run 2026-09-14-batch-4 --apply
+    python3 -m tools.research report   --run 2026-09-14-batch-4
+    python3 -m tools.research acceptance --run 2026-09-14-batch-4 --against context/strategy/data-hook-drafts-batch-4.json
+
+`prepare` is the only command that can start a fresh run (`--from`, no
+`--run`): it runs intake then discover over the source file, then calls the
+requested stage's `prepare()` — `identify` by default, since that's the
+first model stage a fresh run needs prompts for. `prepare <stage> --run
+RUN_ID` with no `--from` resumes an existing run and only prepares that one
+stage — used to re-prepare a stage, or to move on to the next one once its
+`ingest` has landed.
+
+`identify`, `write` and `judge` are lazy-imported inside the branch that
+actually needs them, so this CLI stays usable — `stamp`, `report`, and the
+intake/discover half of `prepare` — before those units land. Nothing here
+writes anywhere except `stamp --apply`; every other command is read-only by
+construction (no `--apply` flag exists on it to pass).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import sys
+
+from ..ingest.attio import Attio
+from ..ingest.report import now_iso, write_report
+from .discover import discover
+from .exa import Exa
+from .intake import enrich_from_attio, intake, parse_source
+from .reasons import ledger as new_ledger
+from .state import find_run, open_run, slug
+
+
+def _read_json(path: str):
+    with open(path) as f:
+        return json.load(f)
+
+
+_BATCH_SUFFIX_RE = re.compile(r'-(\d+)\.json$')
+
+
+def _batch_num_from_path(path: str) -> int | None:
+    m = _BATCH_SUFFIX_RE.search(os.path.basename(path))
+    return int(m.group(1)) if m else None
+
+
+def _load_responses(paths: list[str], batch_count: int) -> list:
+    """Assembles the `[batch 1 response, batch 2 response, ...]` list
+    `identify.ingest` / `write.ingest` / `judge.ingest` expect (list index
+    n-1 is batch n) out of one or more per-batch response FILES — the
+    shape `prepare()` actually writes, one object per
+    `run.response_path(stage, n)` (`<stage>-01.json`, `<stage>-02.json`,
+    ...), each containing a single `{"stage":...,"batch":n,"people":[...]}`
+    object, never a list of every batch. Handing that single object
+    straight to a stage's `ingest()` is exactly the `KeyError: 0` this
+    function exists to prevent.
+
+    A file's batch number comes from its own `"batch"` field (what every
+    stage's prompt schema asks the model to write) when that's a plain
+    int, falling back to the `-NN.json` suffix in its filename. A batch
+    with no file supplied at all lands as `None` in its slot — each
+    stage's `ingest()` already turns a `None` response into that stage's
+    own `..:unparseable_response` stop for every row in that batch, so a
+    genuinely missing batch is accounted for on the ledger, never a
+    crash."""
+    by_batch: dict[int, dict] = {}
+    for path in paths:
+        data = _read_json(path)
+        n = data.get('batch') if isinstance(data, dict) else None
+        if not isinstance(n, int):
+            n = _batch_num_from_path(path)
+        if n is None:
+            raise ValueError(
+                f"can't tell which batch {path} is for "
+                f"(no integer 'batch' field and no '-NN.json' name suffix)"
+            )
+        by_batch[n] = data
+    return [by_batch.get(n) for n in range(1, batch_count + 1)]
+
+
+def _summaries(state: dict) -> dict:
+    """One line per status, plus the dig list — folded into the run
+    report's `extra` on every command."""
+    by_status: dict[str, int] = {}
+    for entry in (state.get('people') or {}).values():
+        status = entry.get('status', '')
+        by_status[status] = by_status.get(status, 0) + 1
+    return {'by_status': by_status, 'dig_list': state.get('dig_list', [])}
+
+
+def _load_stage_module(name: str):
+    if name == 'identify':
+        from . import identify as mod
+    elif name == 'write':
+        from . import write as write_stage
+        mod = write_stage
+    elif name == 'judge':
+        from . import judge as mod
+    else:
+        raise SystemExit(f"unknown stage '{name}' (expected identify, write or judge)")
+    return mod
+
+
+def cmd_prepare(args) -> int:
+    lg = new_ledger()
+    started = now_iso()
+
+    if args.run:
+        run = find_run(args.run)
+        state = run.load()
+    else:
+        if not args.from_:
+            print('prepare: pass --from SOURCE for a new run, or --run RUN_ID to resume one')
+            return 1
+        label = args.label or slug(os.path.splitext(os.path.basename(args.from_))[0])
+        run = open_run(label)
+        state = run.load()
+        state['label'] = run.label
+        state['run_id'] = run.run_id
+        state['source'] = args.from_
+
+        raw = _read_json(args.from_)
+        people = parse_source(raw)
+
+        attio = None if args.no_attio else Attio(dry_run=True)
+        people = enrich_from_attio(people, attio)
+
+        passed = intake(people, lg.stage('intake'), state)
+
+        exa = Exa(offline=args.offline, max_searches=args.max_searches)
+        discover(passed, exa, run, lg.stage('discover'), state)
+        state['cost']['exa_searches'] = exa.searches
+        state['cost']['exa_usd'] = round(exa.searches * 0.005, 4)
+
+    # 'discover' is not a model stage with its own prepare()/ingest() — it
+    # already ran unconditionally above as part of every fresh --from run.
+    # `prepare discover` is the legitimate way to stop there (inspect the
+    # intake+discover ledger, e.g. an offline dry run) without also
+    # generating identify prompts for a stage the caller isn't ready for.
+    if args.stage == 'discover':
+        mod = None
+    else:
+        mod = _load_stage_module(args.stage)
+        mod.prepare(run, state, batch_size=args.batch_size)
+
+    run.save(state)
+    ended = now_iso()
+    _, report = write_report(
+        tool='research', label=f'{run.label}-prepare', ledger=lg,
+        started=started, ended=ended, applied=None,
+        cost=state.get('cost', {}), extra=_summaries(state),
+    )
+    print(lg.render())
+    return 0 if report['balanced'] else 1
+
+
+def cmd_ingest(args) -> int:
+    lg = new_ledger()
+    started = now_iso()
+
+    run = find_run(args.run)
+    state = run.load()
+    mod = _load_stage_module(args.stage)
+    stage_obj = lg.stage(mod.STAGE)
+
+    # A crash here (a bad path, a stage's ingest() raising) must still
+    # leave a report behind — the ledger law persists the evidence of a
+    # failure, it never lets the failure erase it (report.py's own
+    # docstring; the run otherwise leaves no accounting at all).
+    error: str | None = None
+    try:
+        batch_count = len(state.get('batches', {}).get(mod.STAGE, []))
+        responses = _load_responses(args.responses, batch_count)
+        mod.ingest(run, state, responses, stage_obj)
+    except Exception as e:
+        error = f'{type(e).__name__}: {e}'
+
+    run.save(state)
+    ended = now_iso()
+    extra = _summaries(state)
+    if error:
+        extra['ingest_error'] = error
+    _, report = write_report(
+        tool='research', label=f'{run.label}-ingest', ledger=lg,
+        started=started, ended=ended, applied=None,
+        cost=state.get('cost', {}), extra=extra,
+    )
+    print(lg.render())
+    if error:
+        print(f'ingest: {error}', file=sys.stderr)
+    return 0 if (report['balanced'] and not error) else 1
+
+
+def cmd_stamp(args) -> int:
+    from . import stamp as stamp_mod
+
+    lg = new_ledger()
+    started = now_iso()
+
+    run = find_run(args.run)
+    state = run.load()
+    stage_obj = lg.stage(stamp_mod.STAGE)
+
+    attio = Attio(dry_run=not args.apply)
+    stamp_mod.stamp(run, state, attio, stage_obj, apply=args.apply)
+    if not args.apply:
+        print(f'DRY RUN — {attio.writes_skipped} Attio writes suppressed')
+
+    if args.snapshot:
+        stamp_mod.snapshot(state, args.snapshot)
+
+    run.save(state)
+    ended = now_iso()
+    _, report = write_report(
+        tool='research', label=f'{run.label}-stamp', ledger=lg,
+        started=started, ended=ended, applied=args.apply,
+        cost=state.get('cost', {}), extra=_summaries(state),
+    )
+    print(lg.render())
+    return 0 if report['balanced'] else 1
+
+
+def cmd_report(args) -> int:
+    lg = new_ledger()
+    started = now_iso()
+
+    run = find_run(args.run)
+    state = run.load()
+
+    ended = now_iso()
+    _, report = write_report(
+        tool='research', label=f'{run.label}-report', ledger=lg,
+        started=started, ended=ended, applied=None,
+        cost=state.get('cost', {}), extra=_summaries(state),
+    )
+    print(lg.render())
+    return 0 if report['balanced'] else 1
+
+
+def cmd_acceptance(args) -> int:
+    from . import acceptance
+
+    lg = new_ledger()
+    started = now_iso()
+
+    run = find_run(args.run)
+    state = run.load()
+    result = acceptance.run_acceptance(run, state, args.against)
+    run.save(state)
+
+    ended = now_iso()
+    _, report = write_report(
+        tool='research', label=f'{run.label}-acceptance', ledger=lg,
+        started=started, ended=ended, applied=None,
+        cost=state.get('cost', {}), extra={**_summaries(state), 'acceptance': result},
+    )
+    print(lg.render())
+    return 0 if report['balanced'] else 1
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog='python3 -m tools.research')
+    sub = p.add_subparsers(dest='command', required=True)
+
+    pp = sub.add_parser('prepare')
+    pp.add_argument('stage', nargs='?', default='identify')
+    pp.add_argument('--from', dest='from_', default=None)
+    pp.add_argument('--label', default=None)
+    pp.add_argument('--run', default=None)
+    pp.add_argument('--batch-size', type=int, default=10)
+    pp.add_argument('--max-searches', type=int, default=200)
+    pp.add_argument('--offline', action='store_true')
+    pp.add_argument('--no-attio', action='store_true')
+    pp.set_defaults(func=cmd_prepare)
+
+    pi = sub.add_parser('ingest')
+    pi.add_argument('stage')
+    pi.add_argument('responses', nargs='+')
+    pi.add_argument('--run', required=True)
+    pi.set_defaults(func=cmd_ingest)
+
+    ps = sub.add_parser('stamp')
+    ps.add_argument('--run', required=True)
+    ps.add_argument('--apply', action='store_true')
+    ps.add_argument('--snapshot', default=None)
+    ps.set_defaults(func=cmd_stamp)
+
+    pr = sub.add_parser('report')
+    pr.add_argument('--run', required=True)
+    pr.set_defaults(func=cmd_report)
+
+    pa = sub.add_parser('acceptance')
+    pa.add_argument('--run', required=True)
+    pa.add_argument('--against', required=True)
+    pa.set_defaults(func=cmd_acceptance)
+
+    return p
+
+
+def main(argv=None) -> int:
+    args = build_parser().parse_args(argv)
+    return args.func(args)
+
+
+if __name__ == '__main__':
+    sys.exit(main())
