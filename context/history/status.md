@@ -106,7 +106,7 @@ Full narrative and evidence: `session-log-2026-09.md`.
 | Pre-flight gate | **Built · runs inside every execute** |
 | Event ingress — both providers | **Built · deployed** |
 | Copy system (3 skills) | **Built · calibrated over 4 batches** |
-| Account supply (TAM pull, classification) | **Done once, manually** |
+| Account supply (TAM pull, classification) | **Repeatable: pull → dedupe → swarm → bank ran twice** (mega-metro wave 09-08, mid-metro tranche 1 09-13) |
 | **`tools/planner/`** — daily order → batch | **Designed, not built** |
 | **`tools/research/`** — cheap hook pipeline | **Designed, not built** |
 | Account restock mechanism | **Designed, not built** |

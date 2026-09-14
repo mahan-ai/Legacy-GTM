@@ -432,3 +432,23 @@ A supply snapshot the same day found 1,893 ICP-size PM companies, 2,174 people,
 that asks for 200. Both a cheap research pipeline (`tools/research/`) and a
 daily planner with an account-restock step (`tools/planner/`) are designed and
 unbuilt, blocked on three product questions in `status.md` §6.
+
+## 09-10→13 · Mid-metro tranche 1, and the yield curve shows itself
+
+Seven mid-metros (Austin, Orlando, Las Vegas, Seattle, San Diego, Nashville,
+Raleigh) through the full chain: 4,200 places pulled for $16.71 — every metro
+maxed the 600-place cap — 3,001 fresh after dedupe (71% net-new), classified
+by five 25-agent swarm waves (~10.5M tokens), **587 new in-ICP accounts, 968
+PM-space companies imported and stamped in Attio, zero stamp errors**.
+
+The run survived three infrastructure failures without losing a dollar or a
+row: a full disk mid-pull (the in-flight Vegas run was recovered server-side
+from Apify by run id), a purged scratchpad that ate every script (rebuilt from
+the repo dataset and by reading the stamp schema off live Attio records), and
+an Attio 400 wall — `niche`/`sub_niche` are multi-selects and demand arrays.
+
+The signal worth keeping: **mid-metro yield is ~20% of fresh domains, half the
+mega-metro pilot's 47%**. Vegas and Nashville slices ran thick with realtors,
+vendors, and single-community apartment sites. 715 domains (24%) bounced as
+unreachable — mostly Cloudflare — a browser-retry pool that's still unspent.
+Dataset of record: `research/data/tam-maps-tranche1-2026-09-09.csv`.
