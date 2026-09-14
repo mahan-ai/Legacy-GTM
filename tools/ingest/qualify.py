@@ -28,45 +28,58 @@ def load_icp() -> dict:
         return json.load(f)
 
 
-def qualify(company: dict | None, person: dict | None,
-            icp: dict | None = None, row=None) -> tuple[list[str], list[str]]:
-    """(fail_reasons, flags) for one person+company pair.
+def qualify_coded(company: dict | None, person: dict | None,
+                   icp: dict | None = None, row=None
+                   ) -> tuple[list[tuple[str, str]], list[tuple[str, str]]]:
+    """(fail_codes, flag_codes) for one person+company pair, each a
+    `(ledger code, text)` pair.
 
-    Empty fail_reasons = the pair passes the gate. Flags ride along in the
+    Empty fail_codes = the pair passes the gate. Flags ride along in the
     report but do not block. Facts are read from the Attio records; `row` is
     the dry-run fallback for a person not yet written (same trick as
-    segment.key_and_facts).
+    segment.key_and_facts). The codes are the ledger's closed vocabulary
+    (`reasons.py`); `qualify()` below strips them for callers that only ever
+    wanted the text.
     """
     icp = icp or load_icp()
-    fails: list[str] = []
-    flags: list[str] = []
+    fails: list[tuple[str, str]] = []
+    flags: list[tuple[str, str]] = []
 
     # ---- company ----
     if company is None:
         # Brand-new company this run: no facts yet (niche is stamped after
         # import). Pass flagged — the sweep catches it once facts exist.
-        flags.append("icp: new company, facts pending")
+        flags.append(("gate:new_company", "icp: new company, facts pending"))
     else:
         niches = Attio.options(company, "niche")
         if niches and icp["niche"] not in niches:
-            fails.append("icp: niche not " + icp["niche"])
+            fails.append(("gate:niche", "icp: niche not " + icp["niche"]))
         elif not niches:
-            flags.append("icp: niche unknown")
+            flags.append(("gate:niche_unknown", "icp: niche unknown"))
 
         size = Attio.value(company, "employee_range")
         if size and size not in icp["size_bands"]:
-            fails.append(f"icp: size {size} out of band")
+            fails.append(("gate:size", f"icp: size {size} out of band"))
         elif not size and icp.get("size_blank") == "pass_flagged":
-            flags.append("icp: size unknown")
+            flags.append(("gate:size_unknown", "icp: size unknown"))
 
     # ---- person ----
     if icp.get("require_target_level"):
         level = (Attio.value(person, "target_level") if person else None) \
             or (getattr(row, "target_level", None) if row is not None else None)
         if not level:
-            flags.append("icp: target level unknown")
+            flags.append(("gate:target_level_unknown", "icp: target level unknown"))
 
     return fails, flags
+
+
+def qualify(company: dict | None, person: dict | None,
+            icp: dict | None = None, row=None) -> tuple[list[str], list[str]]:
+    """(fail_reasons, flags) for one person+company pair — the text-only
+    contract `screen.py`, `preflight.py` and `test_icp_gate` were built on.
+    `qualify_coded` above is where the rule actually lives."""
+    fails, flags = qualify_coded(company, person, icp, row)
+    return [text for _, text in fails], [text for _, text in flags]
 
 
 # ─────────────────────────────────────────────────────────────────── sweep

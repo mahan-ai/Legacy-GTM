@@ -86,8 +86,12 @@ class Queue:
                 }
         return self._existing
 
-    def add(self, person: dict | None, company: dict | None, verdict, row=None) -> bool:
-        """Queue an eligible person. Returns True if newly queued.
+    def add_outcome(self, person: dict | None, company: dict | None, verdict,
+                     row=None) -> str:
+        """Queue an eligible person. Returns the outcome —
+        `'suppressed' | 'no_person_record' | 'already_present' | 'queued' | 'failed'`
+        — so the ledger can account for exactly what happened instead of
+        re-deriving it from `add`'s bool.
 
         `row` carries the classified seniority/role so a DRY RUN can still show
         real segments: a brand-new person has no Attio record yet, and reading
@@ -95,26 +99,28 @@ class Queue:
         """
         if not verdict.eligible:
             self.stats.suppressed += 1
-            return False
+            return "suppressed"
         if person is None:
             # A brand-new person has no record id until Station 5 writes it; in a
-            # dry run there is nothing to queue, which is expected.
+            # dry run there is nothing to queue, which is expected. The counter
+            # keeps its dry-run meaning — the ledger is what tells the truth
+            # about a row with no person record.
             self.stats.queued += 1
             seg = segment_of(person, company, row)
             self.stats.by_segment[seg] = self.stats.by_segment.get(seg, 0) + 1
-            return True
+            return "no_person_record"
 
         pid = Attio.record_id(person)
         if pid in self._already_queued():
             self.stats.already_present += 1
-            return False
+            return "already_present"
 
         segment = segment_of(person, company, row)
         self.stats.by_segment[segment] = self.stats.by_segment.get(segment, 0) + 1
 
         if self.attio.dry_run:
             self.stats.queued += 1
-            return True
+            return "queued"
 
         list_id = self._ensure_list()
         try:
@@ -125,7 +131,11 @@ class Queue:
             }})
             self._already_queued().add(pid)
             self.stats.queued += 1
-            return True
+            return "queued"
         except Exception as e:
             self.stats.failures.append(f"{pid}: {e}")
-            return False
+            return "failed"
+
+    def add(self, person: dict | None, company: dict | None, verdict, row=None) -> bool:
+        """Queue an eligible person. Returns True if newly queued."""
+        return self.add_outcome(person, company, verdict, row) == "queued"

@@ -65,6 +65,9 @@ class Writer:
         self.overwrite = overwrite
         self.stats = WriteStats()
         self.shared_domains: set[str] = set()
+        # The ledger's `write` stage reads this right after every write_row —
+        # a swallowed exception (see below) is still an accounted stop.
+        self.last_error: str | None = None
 
     # ------------------------------------------------------------------ helper
 
@@ -241,10 +244,12 @@ class Writer:
     # -------------------------------------------------------------------- row
 
     def write_row(self, row: Row) -> tuple[dict | None, dict | None]:
+        self.last_error = None
         try:
             company = self.write_company(row)
             person = self.write_person(row, company)
             return company, person
         except Exception as e:  # one bad row must not abort a 2,000-row batch
             self.stats.failures.append(f"row {row.source_index}: {e}")
+            self.last_error = str(e)[:160]
             return row.company_record, row.person_record

@@ -25,7 +25,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
 
 from .attio import Attio
-from .qualify import load_icp, qualify
+from .qualify import load_icp, qualify_coded
 
 # The person asked us to stop, or is unreachable for good. Distinct from a bad
 # email address — see `email_verification`, which blocks a channel, not a person.
@@ -49,6 +49,11 @@ class Verdict:
     reasons: list[str] = field(default_factory=list)
     channels: set[str] = field(default_factory=lambda: {"email", "linkedin"})
     flags: list[str] = field(default_factory=list)  # informational, never block
+    # Ledger accounting, appended last so positional construction still works.
+    # `codes[0]` is the reason pipeline.py stops a suppressed row with; the
+    # rest of the story stays in `reason` as `detail`, never a second stop.
+    codes: list[str] = field(default_factory=list)
+    flag_codes: list[str] = field(default_factory=list)
 
     @property
     def reason(self) -> str:
@@ -159,21 +164,30 @@ class Screener:
         failing pair just never queues. A person not yet in Attio has no
         history to disqualify them, but the company facts still apply.
         """
-        icp_fails, icp_flags = qualify(company, person, self.icp, row)
-        if person is None:
-            return Verdict(eligible=not icp_fails, reasons=icp_fails,
-                           flags=icp_flags)
+        icp_fails, icp_flags = qualify_coded(company, person, self.icp, row)
+        icp_fail_codes = [c for c, _ in icp_fails]
+        icp_fail_texts = [t for _, t in icp_fails]
+        icp_flag_codes = [c for c, _ in icp_flags]
+        icp_flag_texts = [t for _, t in icp_flags]
 
-        reasons: list[str] = list(icp_fails)
+        if person is None:
+            return Verdict(eligible=not icp_fails, reasons=icp_fail_texts,
+                           flags=icp_flag_texts, codes=icp_fail_codes,
+                           flag_codes=icp_flag_codes)
+
+        reasons: list[str] = list(icp_fail_texts)
+        codes: list[str] = list(icp_fail_codes)
         channels = {"email", "linkedin"}
         pid = Attio.record_id(person)
 
         if Attio.value(person, "do_not_contact") is True:
             reasons.append("do_not_contact")
+            codes.append("screen:do_not_contact")
 
         status = Attio.value(person, "contact_status")
         if status in TERMINAL_CONTACT_STATUS:
             reasons.append(f"contact_status={status}")
+            codes.append("screen:contact_status")
 
         # A bad address blocks the email channel only. All 140 bounced records
         # have LinkedIn URLs and are reachable today; suppressing the person
@@ -186,24 +200,31 @@ class Screener:
             channels.discard("linkedin")
         if not channels:
             reasons.append("no reachable channel")
+            codes.append("screen:no_channel")
 
         next_eligible = _as_date(Attio.value(person, "next_eligible"))
         if next_eligible and next_eligible > self.today:
             reasons.append(f"next_eligible {next_eligible.isoformat()}")
+            codes.append("screen:cooling_off")
 
         blocking = self._blocking_enrollment(pid)
         if blocking:
             reasons.append(blocking)
+            codes.append("screen:running_campaign")
 
         # A live conversation is owned by a human; outbound must not cut across it.
         for row in self._load_enrollments().get(pid, []):
             if Attio.value(row, "interest_status") in IN_PLAY_INTEREST:
                 reasons.append(f"in play: {Attio.value(row, 'interest_status')}")
+                codes.append("screen:in_play")
                 break
 
         if (person.get("values") or {}).get("associated_deals"):
             reasons.append("person on an open deal")
+            codes.append("screen:open_deal")
         elif company and (company.get("values") or {}).get("associated_deals"):
             reasons.append("company on an open deal")
+            codes.append("screen:open_deal")
 
-        return Verdict(eligible=not reasons, reasons=reasons, channels=channels, flags=icp_flags)
+        return Verdict(eligible=not reasons, reasons=reasons, channels=channels,
+                       flags=icp_flag_texts, codes=codes, flag_codes=icp_flag_codes)

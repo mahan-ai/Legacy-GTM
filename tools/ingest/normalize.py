@@ -78,11 +78,22 @@ class Row:
     company_record: dict | None = None
     review_reason: str | None = None
     domain_mismatch: tuple | None = None
+    # Set when a non-profile LinkedIn URL was stripped off a row that survived
+    # on its email — see the DENY check below. Ledger accounting reads this;
+    # it never changes what gets written.
+    linkedin_dropped: bool = False
 
     @property
     def is_company_only(self) -> bool:
         """No identifiable person — the row describes a company and nothing else."""
         return not (self.email or self.linkedin)
+
+    @property
+    def ledger_id(self) -> str:
+        """The identity the ledger tracks this row by across every station —
+        stable for the row's whole life in this run, independent of any
+        Attio record id it may or may not get later."""
+        return f'row:{self.source_index}'
 
 
 @dataclass
@@ -266,11 +277,17 @@ def normalize(raw_rows: list[dict], mapping) -> tuple[list[Row], list[Dropped]]:
             continue
 
         # -- DENY: LinkedIn present but not a person profile -----------------
+        # THE BUG THE LAW EXPOSED: this used to append to `dropped` AND keep
+        # the row when it had an email, so the same row counted in both
+        # buckets and len(kept) + len(dropped) != len(rows). The row is only
+        # really dropped when there's nothing else to identify it by; with an
+        # email it survives, just without the bad LinkedIn URL.
         if row.linkedin and not _is_profile_url(row.linkedin):
-            dropped.append(Dropped(i, "linkedin_not_profile", row.linkedin))
-            row.linkedin = None
             if not row.email:
+                dropped.append(Dropped(i, "linkedin_not_profile", row.linkedin))
                 continue
+            row.linkedin = None
+            row.linkedin_dropped = True
 
         # -- MODIFY: derive domain from email when the source gave none ------
         free_provider = email_domain in FREE_EMAIL_DOMAINS

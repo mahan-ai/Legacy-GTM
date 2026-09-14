@@ -20,8 +20,11 @@ import sys
 from .attio import Attio, AttioError
 from .enrich import enrich_row
 from . import llm
+from .ledger import LedgerError
 from .normalize import normalize
+from .pipeline import ledger_clean, ledger_resolved, ledger_row, new_ledger
 from .queue import LIST_NAME, Queue
+from .report import build_report, now_iso, write_report
 from .resolve import PRELOAD_THRESHOLD, Resolver, resolve_row, should_preload
 from .screen import DEFAULT_STALE_DAYS, Screener
 from .sources import SOURCES, choose, read_csv
@@ -184,6 +187,7 @@ def cmd_match(args) -> int:
 
 def cmd_run(args) -> int:
     """All six stations. Dry run unless --apply."""
+    started = now_iso()
     rows, headers, mapping, coverage = _load(args.csv, args.source)
     if not _coverage_guard(mapping, coverage, headers, args.source is not None):
         return 1
@@ -204,6 +208,18 @@ def cmd_run(args) -> int:
     print(f"\n{'='*62}\n{mode}\n{'='*62}")
 
     batch = kept[: args.limit] if args.limit else kept
+
+    # The ledger law (context/process/e2e-tests.md): every station accounts
+    # for arrived = passed + stopped. This is a second, deliberate
+    # implementation of the station loop from pipeline.run_pipeline — they
+    # share only the ledger helpers, never the loop itself.
+    led = new_ledger()
+    ledger_error: LedgerError | None = None
+    try:
+        ledger_clean(led, len(rows), kept, dropped, batch)
+    except LedgerError as e:
+        ledger_error = e
+
     resolver = Resolver(attio)
     # Bulk runs index the whole CRM once instead of paying three round trips per
     # row (3.2s/row = ~106min on this file). Small files skip the index and
@@ -232,18 +248,45 @@ def cmd_run(args) -> int:
     if not args.no_llm:
         tail_sent, tail_filled = llm.fill_tail(batch)
 
+    # AFTER the tail fill, or `enrich:unclassified_title` would flag rows the
+    # tail was about to fill.
+    try:
+        ledger_resolved(led, batch)
+    except LedgerError as e:
+        ledger_error = ledger_error or e
+
     learned, shared = writer.learn_domains(batch)
 
     # Pass 2 — screen, write, queue.
     verdicts = []
     for row in batch:
         # Screened before writing, so a suppressed person is still written and
-        # enriched — they just aren't queued.
+        # enriched — they just aren't queued. `row` is deliberately not passed
+        # here — same call as always, not the dry-run fallback run_pipeline uses.
         verdict = screener.screen(row.person_record, row.company_record)
         company, person = writer.write_row(row)                       # Station 5
+        write_error = writer.last_error
+        # `row.person_record` on a conflicting-identity row is only the
+        # candidate the resolver refused to confirm (resolve.py) — exactly
+        # the record `Writer.write_person` just declined to touch (write.py).
+        # Falling back to it here would stage the person we refused to write
+        # for outreach. Screen doesn't know about `review_reason` (it can
+        # still mark the row eligible), so this has to be the gate.
+        queue_person = None if row.review_reason else (person or row.person_record)
+        outcome = None
         if not args.no_queue:
-            queue.add(person or row.person_record,                    # Station 6
-                      company or row.company_record, verdict, row)
+            outcome = queue.add_outcome(queue_person,                 # Station 6
+                                        company or row.company_record, verdict, row)
+        queue_error = None
+        if outcome == 'failed' and queue.stats.failures:
+            queue_error = queue.stats.failures[-1]
+        try:
+            ledger_row(led, row, verdict, company or row.company_record,
+                      queue_person, outcome or 'suppressed',
+                      write_error=write_error, queue_enabled=not args.no_queue,
+                      queue_error=queue_error)
+        except LedgerError as e:
+            ledger_error = ledger_error or e
         verdicts.append((row, verdict))
 
     people = [r for r in batch if not r.is_company_only]
@@ -309,19 +352,59 @@ def cmd_run(args) -> int:
     if args.no_queue:
         print(f"\n6 QUEUE    skipped (--no-queue) — {eligible} eligible people were "
               f"written and enriched\n           but not staged on '{LIST_NAME}'")
-        return 0
-    print(f"\n6 QUEUE    {q.queued} queued, {q.already_present} already there, "
-          f"{q.suppressed} suppressed")
-    if q.list_created:
-        print(f"           created the '{LIST_NAME}' list")
-    if q.by_segment:
-        print("           top segments (agent picks a campaign per segment):")
-        for seg, n in sorted(q.by_segment.items(), key=lambda kv: -kv[1])[:6]:
-            print(f"             {n:6}  {seg}")
+    else:
+        print(f"\n6 QUEUE    {q.queued} queued, {q.already_present} already there, "
+              f"{q.suppressed} suppressed")
+        if q.list_created:
+            print(f"           created the '{LIST_NAME}' list")
+        if q.by_segment:
+            print("           top segments (agent picks a campaign per segment):")
+            for seg, n in sorted(q.by_segment.items(), key=lambda kv: -kv[1])[:6]:
+                print(f"             {n:6}  {seg}")
 
-    if not args.apply:
-        print(f"\n{attio.writes_skipped} writes suppressed by dry run. "
-              f"Re-run with --apply to commit.")
+        if not args.apply:
+            print(f"\n{attio.writes_skipped} writes suppressed by dry run. "
+                  f"Re-run with --apply to commit.")
+
+    # -- ledger + run report ----------------------------------------------
+    # `ledger_error` goes in BEFORE the report is built, not checked
+    # separately afterward — the file on disk is the durable truth
+    # (e2e-tests.md §4), so it has to already carry any swallowed
+    # LedgerError the moment it's written, not just what a stage's own
+    # `balance()` can see. A `flag()`/`stop()` call with a code missing from
+    # reasons.py raises without ever touching a stage's passed/stopped
+    # counts, so the stage looks balanced even though a row's accounting is
+    # incomplete.
+    ended = now_iso()
+    ledger_errors = [str(ledger_error)] if ledger_error else []
+    if not args.no_report:
+        path, report_dict = write_report(
+            tool='ingest', label=args.label or os.path.basename(args.csv),
+            ledger=led, started=started, ended=ended, applied=args.apply,
+            cost={'model_rows_sent': tail_sent}, ledger_errors=ledger_errors,
+        )
+        print(f"\nrun report: {path}")
+    else:
+        report_dict = build_report(
+            tool='ingest', label=args.label or os.path.basename(args.csv),
+            ledger=led, started=started, ended=ended, applied=args.apply,
+            cost={'model_rows_sent': tail_sent}, ledger_errors=ledger_errors,
+        )
+
+    if not report_dict['balanced']:
+        print(led.render(), file=sys.stderr)
+        for e in report_dict['unbalanced']:
+            print(e, file=sys.stderr)
+        return 1
+
+    stages = led.to_dict()
+    clean_stage = next((s for s in stages if s['name'] == 'clean'), None)
+    queue_stage = next((s for s in stages if s['name'] == 'queue'), None)
+    arrived = clean_stage['arrived'] if clean_stage else 0
+    passed = queue_stage['passed'] if queue_stage else 0
+    stopped_total = sum(len(s['stopped']) for s in stages)
+    print(f"ledger: balanced — {arrived} rows in, {passed} queued, "
+          f"{stopped_total} stopped with a reason")
     return 0
 
 
@@ -365,6 +448,9 @@ def main(argv: list[str] | None = None) -> int:
             s.add_argument("--stale-days", dest="stale_days", type=int,
                            default=DEFAULT_STALE_DAYS,
                            help="an Active enrollment older than this stops blocking")
+            s.add_argument("--label", help="run-report label (default: the csv basename)")
+            s.add_argument("--no-report", dest="no_report", action="store_true",
+                           help="skip writing the run report to tools/ingest/runs/")
         s.set_defaults(fn=fn)
 
     args = p.parse_args(argv)

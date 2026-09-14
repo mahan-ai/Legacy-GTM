@@ -6,6 +6,11 @@ can't drift — the same reason Station 2 is one resolver rather than two.
 
 Nothing here writes unless `apply=True`. The default is a dry run in every
 caller, including the HTTP one.
+
+This module also carries the ledger plumbing (context/process/e2e-tests.md,
+"the law"): every station accounts for its rows, `run.py`'s `cmd_run` uses
+the same three helpers below so the two implementations of the station loop
+can never disagree about what a code means, only about when they call it.
 """
 from __future__ import annotations
 
@@ -15,8 +20,11 @@ from typing import Callable
 from .attio import Attio
 from .enrich import enrich_row
 from . import llm
+from .ledger import Ledger, LedgerError
 from .normalize import normalize
 from .queue import Queue
+from .reasons import FLAGS, REASONS
+from .report import build_report, now_iso, write_report
 from .resolve import PRELOAD_THRESHOLD, Resolver, resolve_row, should_preload
 from .screen import DEFAULT_STALE_DAYS, Screener
 from .sources import SOURCES, choose, read_csv
@@ -30,6 +38,122 @@ MIN_COVERAGE = 0.45
 Progress = Callable[[str], None] | None
 
 
+def new_ledger() -> Ledger:
+    return Ledger('ingest', REASONS, FLAGS)
+
+
+def _run_ledger_step(errors: list[str], fn, *args, **kwargs) -> None:
+    """Runs one ledger-accounting step, swallowing a LedgerError into
+    `errors` instead of letting it interrupt the real pipeline work. A run
+    that hits a broken invariant here is unbalanced, not crashed — `balance()`
+    (via `report.build_report`) is what turns that into the exit-1 the CLI
+    shows, and it never raises either."""
+    try:
+        fn(*args, **kwargs)
+    except LedgerError as e:
+        errors.append(str(e))
+
+
+def ledger_clean(led: Ledger, n_rows: int, kept: list, dropped: list, batch: list) -> None:
+    """Stage `clean`, input `'csv'`.
+
+    Every raw row arrives by its 0-based file position; every `Dropped`
+    stops as its own reason with the drop detail carried through; every row
+    that made it into `batch` passes; a row Station 1 kept but the `--limit`
+    slice left out of `batch` stops as `clean:over_limit` — kept, not lost.
+    """
+    stage = led.stage('clean', input='csv')
+    stage.arrive([f'row:{i}' for i in range(n_rows)])
+    for d in dropped:
+        stage.stop(f'row:{d.source_index}', f'clean:{d.reason}', detail=d.detail)
+    batch_ids = {row.ledger_id for row in batch}
+    for row in kept:
+        if row.ledger_id in batch_ids:
+            stage.pass_on(row)
+        else:
+            stage.stop(row, 'clean:over_limit')
+
+
+def ledger_resolved(led: Ledger, batch: list) -> None:
+    """Stages `match` and `enrich`. Neither ever stops a row today — a
+    resolver miss becomes a new record, not a denial — so both only arrive,
+    pass, and flag.
+
+    Call this AFTER the model tail (`llm.fill_tail`) has run, or
+    `enrich:unclassified_title` would flag rows the tail was about to fill.
+    """
+    match = led.stage('match', input='clean')
+    match.arrive(batch)
+    for row in batch:
+        match.pass_on(row)
+        if row.review_reason:
+            match.flag(row, 'match:needs_review', row.review_reason)
+
+    enrich = led.stage('enrich', input='match')
+    enrich.arrive(batch)
+    for row in batch:
+        enrich.pass_on(row)
+        if not row.is_company_only and not (row.seniority and row.role_type):
+            enrich.flag(row, 'enrich:unclassified_title')
+
+
+def ledger_row(led: Ledger, row, verdict, company, person, queue_outcome, *,
+               write_error: str | None = None, queue_enabled: bool = True,
+               queue_error: str | None = None) -> None:
+    """One row through the last three stations, in the order the code
+    already decides them.
+
+    `write` does NOT chain off `screen` — a suppressed person is still
+    written and enriched, only the eligible ones reach the queue, so `write`
+    takes its input from `enrich` same as `screen` does. `queue` takes its
+    input from `screen` and only exists at all when `queue_enabled`: a
+    `--no-queue` run never creates the stage, rather than creating an empty
+    one nobody fed.
+    """
+    screen = led.stage('screen', input='enrich')
+    screen.arrive(row)
+    if verdict.eligible:
+        screen.pass_on(row)
+    else:
+        # `codes[0]` is the first reason the screener hit; the full text —
+        # every reason, not just the first — rides along as detail, so a
+        # multi-reason suppression is never quietly reduced to one line.
+        screen.stop(row, verdict.codes[0], detail=verdict.reason)
+    for code in verdict.flag_codes:
+        screen.flag(row, code)
+
+    write = led.stage('write', input='enrich')
+    write.arrive(row)
+    if write_error:
+        write.stop(row, 'write:failed', detail=write_error)
+    elif row.review_reason:
+        write.stop(row, 'write:conflicting_identity', detail=row.review_reason)
+    elif row.is_company_only:
+        # Decided on `row.company_domain`, the same fact `Writer.write_company`
+        # itself branches on — never on whether `company` came back non-None.
+        # A dry run's `Attio.create` always returns None (attio.py), so
+        # branching on the record id mislabelled every company-only row as
+        # `no_company_key` even when a company WOULD have been created.
+        if not row.company_domain:
+            write.stop(row, 'write:no_company_key')
+        else:
+            write.stop(row, 'write:company_only')
+    else:
+        write.pass_on(row)
+
+    if queue_enabled and verdict.eligible:
+        queue = led.stage('queue', input='screen')
+        queue.arrive(row)
+        if queue_outcome == 'queued':
+            queue.pass_on(row)
+        elif queue_outcome == 'already_present':
+            queue.stop(row, 'queue:already_present')
+        elif queue_outcome == 'no_person_record':
+            queue.stop(row, 'queue:no_person_record')
+        elif queue_outcome == 'failed':
+            queue.stop(row, 'queue:failed', detail=queue_error or '')
+
+
 def run_pipeline(
     csv_path: str,
     *,
@@ -41,14 +165,21 @@ def run_pipeline(
     stale_days: int = DEFAULT_STALE_DAYS,
     use_llm: bool = True,
     progress: Progress = None,
+    label: str | None = None,
+    write_run_report: bool = True,
+    report_dir: str | None = None,
 ) -> dict:
     def say(msg: str) -> None:
         if progress:
             progress(msg)
 
+    started = now_iso()
+
     rows, headers = read_csv(csv_path)
     mapping, coverage = choose(headers, source)
     if coverage < MIN_COVERAGE and not source:
+        # No station ran, so there's nothing for a ledger to account for and
+        # nothing to report — the file was never accepted for import.
         return {
             "ok": False,
             "error": "unrecognised_source",
@@ -69,6 +200,10 @@ def run_pipeline(
 
     attio = Attio(dry_run=not apply)
     batch = kept[:limit] if limit else kept
+
+    led = new_ledger()
+    ledger_errors: list[str] = []
+    _run_ledger_step(ledger_errors, ledger_clean, led, len(rows), kept, dropped, batch)
 
     resolver = Resolver(attio)
     # Size-aware: a small file resolves row by row on the live query paths;
@@ -99,6 +234,8 @@ def run_pipeline(
     if use_llm:
         tail_sent, tail_filled = llm.fill_tail(batch)
 
+    _run_ledger_step(ledger_errors, ledger_resolved, led, batch)
+
     learned, shared_rows = writer.learn_domains(batch)
 
     # Pass 2 — screen, write, queue.
@@ -107,9 +244,24 @@ def run_pipeline(
     for row in batch:
         verdict = screener.screen(row.person_record, row.company_record, row)
         company, person = writer.write_row(row)
-        queue.add(person or row.person_record,
-                  company or row.company_record, verdict, row)
+        write_error = writer.last_error
+        # `row.person_record` on a conflicting-identity row is only the
+        # candidate the resolver refused to confirm (resolve.py) — exactly
+        # the record `Writer.write_person` just declined to touch (write.py).
+        # Falling back to it here would stage the person we refused to write
+        # for outreach. Screen doesn't know about `review_reason` (it can
+        # still mark the row eligible), so this has to be the gate.
+        queue_person = None if row.review_reason else (person or row.person_record)
+        outcome = queue.add_outcome(queue_person,
+                                    company or row.company_record, verdict, row)
+        queue_error = queue.stats.failures[-1] if outcome == 'failed' and queue.stats.failures else None
+        _run_ledger_step(ledger_errors, ledger_row, led, row, verdict,
+                         company or row.company_record, queue_person,
+                         outcome, write_error=write_error, queue_enabled=True,
+                         queue_error=queue_error)
         verdicts.append((row, verdict))
+
+    ended = now_iso()
 
     people = [r for r in batch if not r.is_company_only]
     matched = sum(1 for r in batch if r.person_record and not r.review_reason)
@@ -129,7 +281,7 @@ def run_pipeline(
 
     w = writer.stats
     q = queue.stats
-    return {
+    report_body = {
         "ok": True,
         "applied": apply,
         "file": os.path.basename(csv_path),
@@ -194,4 +346,36 @@ def run_pipeline(
                 sorted(q.by_segment.items(), key=lambda kv: -kv[1])[:10]),
         },
         "pending_writes": attio.writes_skipped if not apply else 0,
+    }
+
+    run_label = label or batch_label or os.path.basename(csv_path)
+    run_report_path = None
+    # `ledger_errors` goes in BEFORE the write, not folded into the returned
+    # dict afterward — the file on disk is the durable truth (e2e-tests.md
+    # §4), so it has to already carry any swallowed LedgerError the moment
+    # it's written, not just what `Stage.balance()` alone can see.
+    if write_run_report:
+        run_report_path, report_dict = write_report(
+            tool='ingest', label=run_label, ledger=led, started=started, ended=ended,
+            applied=apply, cost={'model_rows_sent': tail_sent}, extra=report_body,
+            directory=report_dir, ledger_errors=ledger_errors,
+        )
+    else:
+        report_dict = build_report(
+            tool='ingest', label=run_label, ledger=led, started=started, ended=ended,
+            applied=apply, cost={'model_rows_sent': tail_sent}, extra=report_body,
+            ledger_errors=ledger_errors,
+        )
+
+    return {
+        **report_body,
+        "balanced": report_dict['balanced'],
+        "ledger": led.to_dict(),
+        "unbalanced": report_dict['unbalanced'],
+        "run_report": run_report_path,
+        # Set only on a real write failure (a read-only filesystem, e.g. the
+        # Lambda's package dir) — report.py's own promise is that this is
+        # reported, never raised; a caller (deploy/lambda_handler.py) that
+        # never looks at the returned dict is how that promise went unmet.
+        "run_report_error": report_dict.get('run_report_error'),
     }

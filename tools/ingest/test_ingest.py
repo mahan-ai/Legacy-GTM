@@ -11,6 +11,7 @@ records in the CRM.
 from __future__ import annotations
 
 import contextlib
+import os
 import sys
 from dataclasses import dataclass
 
@@ -19,8 +20,17 @@ from .normalize import (
     Row, clean_domain, clean_email, clean_linkedin, clean_person_name,
     company_match_key, linkedin_variants, normalize,
 )
+# One-way import: test_ledger.py never imports this module, so this isn't a
+# cycle. Its TESTS are run from this file's main() too, so the single
+# `python3 -m tools.ingest.test_ingest` entry point covers both files.
+from .test_ledger import FAILURES as LEDGER_FAILURES, TESTS as LEDGER_TESTS
 
 FAILURES: list[str] = []
+
+# This unit's fixture file — one `clean` reason per row (docs in the test
+# that reads it).
+LAW_FIXTURE_CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                               "fixtures", "law-fixture.csv")
 
 
 def check(label: str, got, want) -> None:
@@ -410,6 +420,13 @@ def test_icp_gate():
     check("icp: blank size passes flagged", (fails, flags),
           ([], ["icp: size unknown"]))
 
+    # gate:niche_unknown — a company on the record with no niche at all yet
+    # (AI classification pending) flags rather than fails.
+    no_niche = rec(employee_range="11-50")
+    fails, flags = qualify(no_niche, good_p, icp)
+    check("icp: blank niche passes flagged", (fails, flags),
+          ([], ["icp: niche unknown"]))
+
     fails, flags = qualify(None, good_p, icp)
     check("icp: new company passes flagged", (fails, ["icp: new company, facts pending"]),
           ([], flags))
@@ -418,6 +435,20 @@ def test_icp_gate():
     fails, flags = qualify(no_level, rec(), icp)
     check("icp: missing level flags, never blocks", (fails, flags),
           ([], ["icp: target level unknown"]))
+
+    # gate:target_level_unknown also reads the in-flight Row's target_level
+    # when the person hasn't been written yet (a dry run before Station 5) —
+    # not just the Attio value.
+    @dataclass
+    class _RowStub:
+        target_level: str | None = None
+
+    fails, flags = qualify(no_level, None, icp, row=_RowStub(target_level="L3"))
+    check("icp: row-carried target_level satisfies the gate, no flag",
+          (fails, flags), ([], []))
+    fails, flags = qualify(no_level, None, icp, row=_RowStub(target_level=None))
+    check("icp: neither person nor row has a level -> flagged",
+          (fails, flags), ([], ["icp: target level unknown"]))
 
 
 # --------------------------------------------------------------- preflight
@@ -1414,15 +1445,810 @@ def test_preflight_cli() -> None:
               (rc, sorted(rep["campaigns"]), rep["campaigns"]["cid-b"]["ok"]),
               (1, ["cid-a", "cid-b"], False))
 
+# ----------------------------------------------------------- ledger fixtures
+#
+# WP1's law (context/process/e2e-tests.md): every station accounts for its
+# rows through the ledger, one fixture row per closed reason. These tests
+# drive the real station helpers `pipeline.run_pipeline` and
+# `dispatch.Dispatcher.execute` use, so a fixture here and a real run can
+# never disagree about what a code means.
+
+
+class _FakeLawAttio:
+    """One fake Attio for the screen/write/queue station fixtures: serves
+    the enrollment rows a Screener asks for, records every create/merge a
+    Writer makes, and serves a Campaign queue list for a Queue. No network,
+    no ATTIO_API_KEY. `fail_domain` makes a company create raise
+    (`write:failed`'s fixture); `fail_all_queue_entries` makes a queue-entry
+    POST raise (`queue:failed`'s fixture)."""
+
+    def __init__(self, *, dry_run=True, enrollments=(), already_queued=(),
+                fail_domain=None, fail_all_queue_entries=False):
+        self.dry_run = dry_run
+        self.writes_skipped = 0
+        self._enrollments = list(enrollments)
+        self._queued = set(already_queued)
+        self.fail_domain = fail_domain
+        self.fail_all_queue_entries = fail_all_queue_entries
+        self._next_id = 1
+        self._list_id = "QL"
+        self.created: list = []
+        self.merged: list = []
+
+    def query(self, obj, filter=None, limit=500):
+        return list(self._enrollments) if obj == "campaign_enrollments" else []
+
+    def create(self, obj, values):
+        if obj == "companies" and self.fail_domain and \
+                values.get("domains") == [self.fail_domain]:
+            raise RuntimeError("attio create failed: simulated")
+        rid = f"fx-{self._next_id}"
+        self._next_id += 1
+        self.created.append((obj, values))
+        return {"data": {"id": {"record_id": rid}, "values": {}}}
+
+    def merge(self, obj, rid, values):
+        self.merged.append((obj, rid, values))
+
+    def append_multiselect(self, obj, rid, values):
+        self.merged.append((obj, rid, values))
+
+    def _request(self, method, path, body=None):
+        if method == "GET" and path == "/lists":
+            return {"data": [{"api_slug": "campaign_queue",
+                              "id": {"list_id": self._list_id}}]}
+        if method == "POST" and path == f"/lists/{self._list_id}/entries/query":
+            return {"data": [{"parent_record_id": pid} for pid in self._queued]}
+        if method == "POST" and path == f"/lists/{self._list_id}/entries":
+            if self.fail_all_queue_entries:
+                raise RuntimeError("queue entry create failed: simulated")
+            self._queued.add(body["data"]["parent_record_id"])
+            return {"data": {}}
+        raise AssertionError(f"unexpected {method} {path}")
+
+
+class _NoopResolver:
+    """Writer only calls these to teach the resolver about a fresh record;
+    the ledger fixtures never re-resolve, so both are no-ops."""
+    def remember_company(self, domain, record): pass
+    def remember_person(self, linkedin, email, record): pass
+
+
+def _law_row(idx, **kw):
+    defaults = dict(source_index=idx, raw={}, name="Test Person",
+                    first_name="Test", last_name="Person")
+    defaults.update(kw)
+    return Row(**defaults)
+
+
+def _by_reason(stage) -> dict:
+    """{reason: [row ids]} from a live `Stage` object's private `_stopped`
+    list — the same private-attribute access `test_ledger.py` already uses."""
+    out: dict = {}
+    for s in stage._stopped:
+        out.setdefault(s.reason, []).append(s.id)
+    return out
+
+
+def _stop_detail(stage, rid: str) -> str | None:
+    """The `detail` string a specific row was stopped with, or None if it
+    wasn't stopped on this stage — used to prove a value (a contact_status,
+    a raised exception's message) survives into the report, not just the
+    reason code."""
+    for s in stage._stopped:
+        if s.id == rid:
+            return s.detail
+    return None
+
+
+def _run_station(led, screener, writer, queue, row, *, person=None, company=None,
+                 queue_enabled=True):
+    """One row through screen -> write -> queue, in the exact order and with
+    the exact bookkeeping `pipeline.run_pipeline`'s Pass 2 loop uses.
+    `person`/`company` are the PRE-write records the screener judges (None
+    for a brand-new row — screening happens before writing).
+
+    Mirrors `pipeline.run_pipeline`'s `queue_person` guard: a conflicting-
+    identity row's `row.person_record` is only the unconfirmed candidate
+    `Writer.write_person` just declined to write, so it must never be the
+    fallback handed to the queue."""
+    from . import pipeline
+
+    verdict = screener.screen(person, company, row)
+    written_company, written_person = writer.write_row(row)
+    write_error = writer.last_error
+    queue_person = None if row.review_reason else (written_person or row.person_record)
+    outcome = None
+    if queue_enabled:
+        outcome = queue.add_outcome(queue_person,
+                                    written_company or row.company_record,
+                                    verdict, row)
+    queue_error = (queue.stats.failures[-1]
+                  if queue_enabled and outcome == "failed" and queue.stats.failures
+                  else None)
+    pipeline.ledger_row(led, row, verdict, written_company or row.company_record,
+                        queue_person, outcome,
+                        write_error=write_error, queue_enabled=queue_enabled,
+                        queue_error=queue_error)
+    return verdict, written_company, written_person, outcome
+
+
+def _screen_fixture_people():
+    """One Attio-shaped person (plus company where relevant) per `screen`
+    stop reason. Each is otherwise clean, so its ledger code is unambiguous."""
+    co_ok = _company("co-screen-ok", niche="Property Management", size="11-50")
+    co_niche = _company("co-screen-niche", niche="Solar", size="11-50")
+    co_size = _company("co-screen-size", niche="Property Management", size="1-10")
+
+    p_niche = _person("p-gate-niche", "Nia", "Chen", "nia@screen.example")
+    p_size = _person("p-gate-size", "Sam", "Diaz", "sam@screen.example")
+
+    p_dnc = _person("p-screen-dnc", "Uma", "Reyes", "uma@screen.example")
+    p_dnc["values"]["do_not_contact"] = [{"value": True}]
+
+    p_status = _person("p-screen-status", "Vik", "Shah", "vik@screen.example")
+    p_status["values"]["contact_status"] = [{"option": {"title": "Unsubscribed"}}]
+
+    p_nochannel = _person("p-screen-nochannel", "Wes", "Kim", None)
+
+    p_cooling = _person("p-screen-cooling", "Xan", "Osei", "xan@screen.example")
+    p_cooling["values"]["next_eligible"] = [{"value": "2099-01-01"}]
+
+    p_running = _person("p-screen-running", "Yee", "Park", "yee@screen.example")
+    p_inplay = _person("p-screen-inplay", "Zed", "Nunez", "zed@screen.example")
+    p_deal = _person("p-screen-deal", "Ana", "Voss", "ana@screen.example")
+    p_deal["values"]["associated_deals"] = [{"target_record_id": "deal-1"}]
+
+    enrollments = [
+        {"id": {"record_id": "enr-running"}, "values": {
+            "person": [{"target_record_id": "p-screen-running"}],
+            "outcome": [{"option": {"title": "Active"}}],
+            "instantly_campaign_id": [{"value": "cid-live-campaign"}]}},
+        {"id": {"record_id": "enr-inplay"}, "values": {
+            "person": [{"target_record_id": "p-screen-inplay"}],
+            "outcome": [{"option": {"title": "Active"}}],
+            "instantly_campaign_id": [{"value": "cid-not-running"}],
+            "interest_status": [{"option": {"title": "Interested"}}]}},
+    ]
+
+    cases = [
+        ("gate:niche", p_niche, co_niche),
+        ("gate:size", p_size, co_size),
+        ("screen:do_not_contact", p_dnc, co_ok),
+        ("screen:contact_status", p_status, co_ok),
+        ("screen:no_channel", p_nochannel, co_ok),
+        ("screen:cooling_off", p_cooling, co_ok),
+        ("screen:running_campaign", p_running, co_ok),
+        ("screen:in_play", p_inplay, co_ok),
+        ("screen:open_deal", p_deal, co_ok),
+    ]
+    return cases, enrollments
+
+
+def _run_screen_fixtures(led, start_idx: int) -> tuple[int, dict]:
+    from .queue import Queue
+    from .screen import Screener
+    from .write import Writer
+
+    cases, enrollments = _screen_fixture_people()
+    attio = _FakeLawAttio(enrollments=enrollments)
+    screener = Screener(attio, running_campaign_ids={"cid-live-campaign"})
+    writer = Writer(attio, _NoopResolver(), source_batch="law-fixture")
+    queue = Queue(attio)
+
+    idx = start_idx
+    row_of: dict[str, str] = {}          # reason -> ledger row id, for detail checks
+    for reason, person, company in cases:
+        row = _law_row(idx, email=f"row{idx}@rows.example")
+        _run_station(led, screener, writer, queue, row, person=person, company=company)
+        row_of[reason] = row.ledger_id
+        idx += 1
+    return idx, row_of
+
+
+def _run_write_and_queue_fixtures(led, start_idx: int, *,
+                                  company_only_row, no_company_key_row) -> int:
+    """`company_only_row` and `no_company_key_row` are the actual CSV rows 10
+    and 11 (kept by `clean`, never synthesized here) — the law fixture drives
+    the `write` reasons that come straight off a real company-only row, not a
+    stand-in built by the test."""
+    from . import pipeline
+    from .queue import Queue
+    from .screen import Screener
+    from .write import Writer
+
+    idx = start_idx
+
+    # write:company_only doubles as queue:no_person_record: a company-only
+    # row that gets written (so `company` exists) always hands the queue a
+    # `None` person, and that is exactly what "no_person_record" means.
+    # `queue.stats.queued` is a dry-run intent counter (docs/CLAUDE.md) — it
+    # increments even though the ledger, not the tally, is what stops the row.
+    attio1 = _FakeLawAttio()
+    queue1 = Queue(attio1)
+    before_queued = queue1.stats.queued
+    _run_station(led, Screener(attio1, running_campaign_ids=set()),
+                Writer(attio1, _NoopResolver(), source_batch="law-fixture"),
+                queue1, company_only_row)
+    check("queue:no_person_record still counts as queued intent",
+          queue1.stats.queued, before_queued + 1)
+
+    # write:no_company_key — company-only, but no domain to key a company by.
+    # queue_enabled=False so this row doesn't also claim no_person_record —
+    # row 10 above already carries that fixture.
+    attio2 = _FakeLawAttio()
+    _run_station(led, Screener(attio2, running_campaign_ids=set()),
+                Writer(attio2, _NoopResolver(), source_batch="law-fixture"),
+                Queue(attio2), no_company_key_row, queue_enabled=False)
+
+    # write:conflicting_identity — a person row with a review reason in the
+    # exact shape `resolve.Resolver.person` writes it (LinkedIn matches one
+    # record, email matches a different one — never auto-merged). Kept off
+    # the shared `led` (queue_enabled=False) only so this fixture doesn't
+    # produce a second `queue:no_person_record` stop — row 9 above already
+    # claims that code, and the coverage check below requires each reason
+    # land on exactly one row. The real regression this guards against is
+    # exercised on an isolated ledger just below.
+    attio3 = _FakeLawAttio()
+    row3 = _law_row(idx, email="conflict@x.example",
+                    review_reason="linkedin matches p-1 but email matches p-2")
+    _run_station(led, Screener(attio3, running_campaign_ids=set()),
+                Writer(attio3, _NoopResolver(), source_batch="law-fixture"),
+                Queue(attio3), row3, queue_enabled=False)
+    idx += 1
+
+    # Regression: `row.person_record` on a conflicting-identity row is the
+    # unconfirmed CANDIDATE the resolver refused to merge (resolve.py), not
+    # a person `Writer.write_person` actually wrote (write.py refuses that
+    # write outright). Give row3 a real candidate record id and re-run it
+    # with `queue_enabled=True` — the real `pipeline.run_pipeline`/`run.py`
+    # default — to prove the row we refused to write is never the row that
+    # gets staged for outreach: no queue entry is created, and the outcome
+    # is `no_person_record`, not `queued`.
+    candidate = {"id": {"record_id": "candidate-not-written"}, "values": {}}
+    row3b = _law_row(idx, email="conflict2@x.example",
+                     review_reason="linkedin matches p-1 but email matches p-2",
+                     person_record=candidate)
+    attio3b = _FakeLawAttio()
+    queue3b = Queue(attio3b)
+    led3b = pipeline.new_ledger()
+    _, _, written_person3b, outcome3b = _run_station(
+        led3b, Screener(attio3b, running_campaign_ids=set()),
+        Writer(attio3b, _NoopResolver(), source_batch="law-fixture"),
+        queue3b, row3b)
+    check("write refuses the conflicting-identity person", written_person3b, None)
+    check("queue never falls back to the unconfirmed candidate",
+          outcome3b, "no_person_record")
+    check("no queue entry is created for the refused candidate",
+          "candidate-not-written" in attio3b._queued, False)
+    idx += 1
+
+    # write:failed — the company create raises; `writer.last_error` (what the
+    # exception looked like) must be exactly what lands in the ledger detail,
+    # not just a bare "write:failed" with no explanation.
+    attio4 = _FakeLawAttio(fail_domain="failcorp.example")
+    writer4 = Writer(attio4, _NoopResolver(), source_batch="law-fixture")
+    row4 = _law_row(idx, email="fails@x.example", company_domain="failcorp.example")
+    _run_station(led, Screener(attio4, running_campaign_ids=set()),
+                writer4, Queue(attio4), row4, queue_enabled=False)
+    write_stage = led.stage("write")
+    check("write:failed detail carries writer.last_error",
+          _stop_detail(write_stage, row4.ledger_id), writer4.last_error)
+    check("write:failed detail names the simulated failure",
+          "simulated" in (writer4.last_error or ""), True)
+    idx += 1
+
+    # queue:already_present — an existing person already on the queue list;
+    # write just confirms them (merge, not create).
+    existing_person = {"id": {"record_id": "existing-person-1"}, "values": {
+        "name": [{"first_name": "Ex", "last_name": "Isting", "full_name": "Ex Isting"}],
+        "email_addresses": [{"email_address": "ex@existing.example"}]}}
+    existing_company = _company("existing-co-1")
+    attio5 = _FakeLawAttio(already_queued=["existing-person-1"])
+    row5 = _law_row(idx, email="ex@existing.example",
+                    person_record=existing_person, company_record=existing_company)
+    _run_station(led, Screener(attio5, running_campaign_ids=set()),
+                Writer(attio5, _NoopResolver(), source_batch="law-fixture"),
+                Queue(attio5), row5, person=existing_person, company=existing_company)
+    idx += 1
+
+    # queue:failed — apply mode, and the queue-entries POST always raises.
+    attio6 = _FakeLawAttio(dry_run=False, fail_all_queue_entries=True)
+    row6 = _law_row(idx, email="q2@x.example")
+    _run_station(led, Screener(attio6, running_campaign_ids=set()),
+                Writer(attio6, _NoopResolver(), source_batch="law-fixture"),
+                Queue(attio6), row6)
+    idx += 1
+
+    return idx
+
+
+def _run_control_and_repaired_rows(led, rows: list) -> None:
+    """CSV row 1 (control) and row 5 (linkedin_not_profile, repaired-and-kept)
+    each get their own clean run through screen/write/queue and must PASS
+    every one of them — the whole point of the control row is that a fully
+    clean lead sails through with nothing to report, and the repaired row's
+    point is that surviving `clean` with its bad LinkedIn stripped is not
+    itself a reason to be held anywhere downstream."""
+    from .queue import Queue
+    from .screen import Screener
+    from .write import Writer
+
+    for row in rows:
+        attio = _FakeLawAttio()
+        screener = Screener(attio, running_campaign_ids=set())
+        writer = Writer(attio, _NoopResolver(), source_batch="law-fixture")
+        queue = Queue(attio)
+        verdict, _company, person, outcome = _run_station(
+            led, screener, writer, queue, row)
+        check(f"control/repaired row {row.source_index}: screen passes",
+              verdict.eligible, True)
+        check(f"control/repaired row {row.source_index}: write passes "
+              "(created, not stopped)", writer.stats.people_created, 1)
+        check(f"control/repaired row {row.source_index}: queue passes",
+              outcome, "queued")
+        check(f"control/repaired row {row.source_index}: lands in no stopped bucket",
+              any(row.ledger_id in {s.id for s in led.stage(name)._stopped}
+                  for name in ("screen", "write", "queue")),
+              False)
+
+
+def test_ledger_ingest_stations() -> None:
+    """One fixture row per ledger reason for every ingest station, driven
+    through the exact helpers `pipeline.run_pipeline` uses so this test and
+    a real run can never disagree about what a code means."""
+    from . import pipeline
+    from .normalize import normalize
+    from .reasons import REASONS
+    from .sources import choose, read_csv
+
+    # ---------------------------------------------------------------- clean
+    rows, headers = read_csv(LAW_FIXTURE_CSV)
+    check("law fixture: 11 data rows", len(rows), 11)
+    mapping, coverage = choose(headers)
+    check("law fixture: recognised source", coverage >= pipeline.MIN_COVERAGE, True)
+    check("law fixture: 8/13 GENERIC columns, 62% coverage", round(coverage, 2), 0.62)
+    kept, dropped = normalize(rows, mapping)
+    check("law fixture: 5 kept, 6 dropped", (len(kept), len(dropped)), (5, 6))
+
+    by_idx = {r.source_index: r for r in kept}
+    dropped_by_idx = {d.source_index: d.reason for d in dropped}
+    # Every CSV row's bucket, named by its 0-based position — the whole point
+    # of a literal fixture is that each row's fate is checked by name, not
+    # just counted.
+    check("row 2 (Front Desk): clean:role_account", dropped_by_idx.get(1), "role_account")
+    check("row 3 (Ada Byron): clean:email_malformed", dropped_by_idx.get(2), "email_malformed")
+    check("row 4 (Jordan Ellis): clean:linkedin_not_profile, dropped",
+          dropped_by_idx.get(3), "linkedin_not_profile")
+    check("row 6 (blank name): clean:missing_name", dropped_by_idx.get(5), "missing_name")
+    check("row 7 (all blank): clean:no_identifiers", dropped_by_idx.get(6), "no_identifiers")
+    check("row 8 (DANA@... dup): clean:in_batch_duplicate",
+          dropped_by_idx.get(7), "in_batch_duplicate")
+    check("row 1, 5, 9, 10, 11 all kept", set(by_idx), {0, 4, 8, 9, 10})
+
+    repaired = by_idx.get(4)
+    check("row 5: repaired-and-kept, linkedin cleared",
+          (repaired is not None, getattr(repaired, "linkedin", "missing")), (True, None))
+    check("row 5: linkedin_dropped flag set", getattr(repaired, "linkedin_dropped", None), True)
+    check("row 5: not ALSO in dropped — the bug this package fixes", 4 in dropped_by_idx, False)
+
+    # A short batch: row 9 is kept by Station 1 but this run's --limit would
+    # cut it — kept, not lost, so it stops `clean:over_limit` rather than
+    # vanishing. Rows 10 and 11 (company-only) ride the batch through to the
+    # write station below.
+    batch = [by_idx[0], by_idx[4], by_idx[9], by_idx[10]]
+    led = pipeline.new_ledger()
+    pipeline.ledger_clean(led, len(rows), kept, dropped, batch)
+    clean_stage = led.stage("clean")
+    check("clean: balances", clean_stage.balance(), None)
+    clean_reasons = _by_reason(clean_stage)
+    check("clean: every reason has a fixture", set(clean_reasons), set(REASONS["clean"]))
+    for reason, ids in clean_reasons.items():
+        check(f"clean: {reason} lands in exactly one row", len(ids), 1)
+    check("row 9 (Riley Chen): clean:over_limit",
+          clean_reasons.get("clean:over_limit"), [by_idx[8].ledger_id])
+
+    # -------------------------------------------------------- match, enrich
+    pipeline.ledger_resolved(led, batch)
+    check("match: balances", led.stage("match").balance(), None)
+    check("enrich: balances", led.stage("enrich").balance(), None)
+
+    # ------------------------------------------------------ screen/write/queue
+    _run_control_and_repaired_rows(led, [by_idx[0], by_idx[4]])
+    next_idx, screen_row_of = _run_screen_fixtures(led, 1000)
+    _run_write_and_queue_fixtures(led, next_idx,
+                                  company_only_row=by_idx[9],
+                                  no_company_key_row=by_idx[10])
+
+    for name in ("screen", "write", "queue"):
+        stage = led.stage(name)
+        check(f"{name}: balances", stage.balance(), None)
+        by_reason = _by_reason(stage)
+        check(f"{name}: every reason has a fixture", set(by_reason), set(REASONS[name]))
+        for reason, ids in by_reason.items():
+            check(f"{name}: {reason} lands in exactly one row", len(ids), 1)
+
+    # screen:contact_status must carry the actual status, not just the code —
+    # "Unsubscribed" rides in the detail so the report is legible on its own.
+    screen_stage = led.stage("screen")
+    status_detail = _stop_detail(screen_stage, screen_row_of["screen:contact_status"])
+    check("screen:contact_status detail names the status",
+          "Unsubscribed" in (status_detail or ""), True)
+
+    check("law fixture: every station balances", led.balanced(), True)
+
+
+def test_ledger_dispatch_stations() -> None:
+    """One `execute()` run that produces every dispatch/route/preflight/push
+    code at once (`preflight:email` excluded — it cannot fire on this path,
+    see `test_ledger_preflight_email_code`), asserting the ledger's view
+    against the same legacy counters the pre-retrofit code produced."""
+    from .dispatch import Dispatcher, segment_key
+    from .reasons import REASONS
+
+    def campaign(cid, token, **overrides):
+        return _campaign(id=cid, name=f"Podcast/l4/owner/11-250/{token}", **overrides)
+
+    companies = [
+        _company("co-live-1"), _company("co-live-2"), _company("co-live-3"),
+        _company("co-live-4"), _company("co-live-5"), _company("co-live-6"),
+        _company("co-hook"),
+        _company("co-icp", niche="Solar"),
+        _company("co-unrouted", size="51-250"),
+        _company("co-dead"),
+        _company("co-missingvar"),
+    ]
+    by_id = {c["id"]["record_id"]: c for c in companies}
+
+    # SK_LIVE: eight people sharing one segment, routed to the one live
+    # campaign `cid-a` — every preflight and push code that isn't ICP or
+    # its own segment lives here.
+    p_onepercompanyA = _person("p-onepercompanyA", "Ana", "Alpha", "a@x1.example",
+                               company="co-live-1")
+    p_onepercompanyB = _person("p-onepercompanyB", "Bea", "Beta", "b@x1.example",
+                               company="co-live-1")
+    p_exhausted = _person("p-exhausted", "Xen", "Ausd", "x@x2.example", company="co-live-2")
+    p_failed = _person("p-failed", "Fay", "Fail", "f@x3.example", company="co-live-3")
+    p_alreadyenrolled = _person("p-alreadyenrolled", "Al", "Ready", "al@x4.example",
+                                company="co-live-4")
+    p_ininstantly = _person("p-ininstantly", "In", "Stant", "in@x5.example",
+                            company="co-live-5")
+    p_firstname = _person("p-firstname", "Mitch Walters", "", "mw@x6.example",
+                          company="co-live-6")
+    p_hook = _person("p-hook", "Hu", "Ook", "hook@x7.example", company="co-hook", hook=None)
+
+    # Each of these gets its own segment (a distinct company niche/size or
+    # person seniority), so its route/preflight/push code can't collide with
+    # SK_LIVE's.
+    p_icp = _person("p-icp", "Ike", "Cee", "icp@x8.example", company="co-icp")
+    p_unrouted = _person("p-unrouted", "Uni", "Routed", "ur@x9.example",
+                         company="co-unrouted", seniority="Manager")
+    p_dead = _person("p-dead", "Dee", "Add", "dead@x10.example",
+                     company="co-dead", seniority="Coordinator")
+    p_missingvar = _person("p-missingvar", "Miss", "Ing", "mv@x11.example",
+                           company="co-missingvar", seniority="VP")
+
+    # Stage-1-only: never reach a segment at all.
+    p_nolinkedin = _person("p-nolinkedin", "No", "Link", "nl@x12.example", verified=None)
+    p_linkedin = _person("p-linkedin", "Link", "Person", "lp@x13.example", verified=None)
+    p_linkedin["values"]["linkedin"] = [{"value": "https://www.linkedin.com/in/lp"}]
+
+    people = [p_onepercompanyA, p_onepercompanyB, p_exhausted, p_failed,
+             p_alreadyenrolled, p_ininstantly, p_firstname, p_hook, p_icp,
+             p_unrouted, p_dead, p_missingvar, p_nolinkedin, p_linkedin]
+
+    enr_exhausted = {"id": {"record_id": "enr-ex"}, "values": {
+        "person": [{"target_record_id": "p-exhausted"}],
+        "campaign_name": [{"value": "Podcast/l4/owner/11-250/podcast-invite"}],
+        "instantly_campaign_id": [{"value": "cid-old"}]}}
+    enr_alreadyenrolled = {"id": {"record_id": "enr-ae"}, "values": {
+        "person": [{"target_record_id": "p-alreadyenrolled"}],
+        "campaign_name": [{"value": "PM list all in one"}],
+        "instantly_campaign_id": [{"value": "cid-a"}]}}
+
+    class _RaisingAttio(_FakeAttio):
+        """Like `_FakeAttio`, but the enrollment create for one person
+        raises — the fixture for `push:failed`."""
+        def __init__(self, *a, fail_person=None, **kw):
+            super().__init__(*a, **kw)
+            self.fail_person = fail_person
+
+        def create(self, obj, values):
+            if obj == "campaign_enrollments" and values.get("person", [{}])[0] \
+                    .get("target_record_id") == self.fail_person:
+                raise RuntimeError("attio create failed: simulated")
+            return super().create(obj, values)
+
+    attio = _RaisingAttio(people, companies, [enr_exhausted, enr_alreadyenrolled],
+                          dry_run=True, ghost_entries=["p-ghost"], fail_person="p-failed")
+    inst = _FakeInstantly({"cid-a": campaign("cid-a", "podcast-invite"),
+                           "cid-dead": campaign("cid-dead", "draft-campaign", status=0)},
+                          membership={"in@x5.example": {"cid-other"}}, dry_run=True)
+
+    sk_live = segment_key(p_onepercompanyA, by_id["co-live-1"])[0]
+    sk_icp = segment_key(p_icp, by_id["co-icp"])[0]
+    sk_unrouted = segment_key(p_unrouted, by_id["co-unrouted"])[0]
+    sk_dead = segment_key(p_dead, by_id["co-dead"])[0]
+    sk_missingvar = segment_key(p_missingvar, by_id["co-missingvar"])[0]
+
+    routing = {
+        sk_live: ["cid-a"],
+        sk_icp: ["cid-a"],
+        # A campaign that EXISTS but is Draft (status 0) — the segment's only
+        # offer fails the campaign gate, same as if no campaign existed at
+        # all, but exercised here through a real judge_campaign failure
+        # rather than a bare "not found".
+        sk_dead: ["cid-dead"],
+        sk_missingvar: {"campaigns": ["cid-a"], "require": ["custom_missing_field"]},
+        # sk_unrouted intentionally absent -> route:unrouted_segment
+    }
+
+    d = Dispatcher(attio, inst, icp=_ICP)
+    report = d.execute(routing, write_run_report=False)
+
+    check("dispatch run: never writes a report file", report["run_report"], None)
+    check("dispatch run: balanced", report["balanced"], True)
+    check("dispatch run: nothing unbalanced", report["unbalanced"], [])
+
+    def find_stage(name):
+        return next(s for s in report["ledger"] if s["name"] == name)
+
+    def stopped_reasons(stage):
+        out: dict = {}
+        for row in stage["stopped"]:
+            out.setdefault(row["reason"], []).append(row["id"])
+        return out
+
+    dispatch_stage = find_stage("dispatch")
+    dr = stopped_reasons(dispatch_stage)
+    check("dispatch: every reason has a fixture", set(dr), set(REASONS["dispatch"]))
+    for reason, ids in dr.items():
+        check(f"dispatch: {reason} lands once", len(ids), 1)
+    check("dispatch: arrived", dispatch_stage["arrived"], 15)      # 14 real + 1 ghost
+    check("dispatch: passed", dispatch_stage["passed"], 12)
+
+    route_stage = find_stage("route")
+    rr = stopped_reasons(route_stage)
+    check("route: every reason has a fixture", set(rr), set(REASONS["route"]))
+    for reason, ids in rr.items():
+        check(f"route: {reason} lands once", len(ids), 1)
+    check("route: arrived", route_stage["arrived"], 12)
+    check("route: passed", route_stage["passed"], 10)
+
+    preflight_stage = find_stage("preflight")
+    pr = stopped_reasons(preflight_stage)
+    expected_preflight = set(REASONS["preflight"]) - {"preflight:email"}
+    check("preflight: every reachable reason has a fixture", set(pr), expected_preflight)
+    for reason, ids in pr.items():
+        check(f"preflight: {reason} lands once", len(ids), 1)
+    check("preflight: arrived", preflight_stage["arrived"], 10)
+    check("preflight: passed", preflight_stage["passed"], 5)
+
+    push_stage = find_stage("push")
+    pu = stopped_reasons(push_stage)
+    check("push: every reason has a fixture", set(pu), set(REASONS["push"]))
+    for reason, ids in pu.items():
+        check(f"push: {reason} lands once", len(ids), 1)
+    check("push: arrived", push_stage["arrived"], 5)
+    check("push: passed (the one clean route)", push_stage["passed"], 1)
+
+    # The ledger is a second, itemised view of the exact same decisions —
+    # the legacy tallies must read the same as they did before the retrofit.
+    check("legacy counters unchanged by the retrofit",
+          (report["unrouted_people"], report["held_preflight"],
+           report["already_in_instantly"], report["exhausted_use_cases"],
+           report["held_missing_variables"], report["already_enrolled"],
+           report["routed"]),
+          (2, 4, 1, 1, 1, 1, 1))
+
+
+def test_ledger_preflight_email_code() -> None:
+    """`preflight:email` never fires inside `execute()` — stage 1's
+    `_email_ok` filter already removed anyone it would catch (proven by
+    `test_ledger_dispatch_stations` never producing it). But
+    `preflight.judge_lead` still emits the code, and the standalone
+    `preflight` CLI (no upstream dispatch filter) can reach it, so it needs
+    its own fixture."""
+    from .ledger import Ledger
+    from .preflight import Lead, judge_lead
+    from .reasons import FLAGS, PREFLIGHT_PRECEDENCE, REASONS
+
+    person = _person("p-bad-email", "Bad", "Email", "bad@x.example", verified="Bounced")
+    lead = Lead(person=person, company=None, needs_hook=False, blocked=None)
+    failures, _flags = judge_lead(lead, icp=_ICP, in_campaigns=set())
+    check("judge_lead emits the email code", [c for c, _ in failures], ["email"])
+
+    led = Ledger("ingest", vocabulary=REASONS, flag_vocabulary=FLAGS)
+    stage = led.stage("preflight", input="route")
+    stage.arrive(lead.record_id)
+    precedence = {code: i for i, code in enumerate(PREFLIGHT_PRECEDENCE)}
+    code, reason = sorted(failures, key=lambda f: precedence.get(f[0], 99))[0]
+    stage.stop(lead.record_id, f"preflight:{code}", reason)
+    check("preflight:email fixture balances", stage.balance(), None)
+    check("preflight:email is the reason recorded",
+          [s.reason for s in stage._stopped], ["preflight:email"])
+
+
+def test_screen_running_campaign_second_variant() -> None:
+    """`screen:running_campaign` has two independent ways to fire (module
+    docstring in screen.py) and both need their own fixture, judged directly
+    against `Screener.screen` rather than folded into the one-row-per-reason
+    ledger walk in `test_ledger_ingest_stations` (which already covers the
+    authoritative `running_campaign_ids` branch)."""
+    from datetime import date
+
+    from .screen import Screener
+
+    p_stale = _person("p-screen-stale", "Fal", "Back", "fal@screen.example")
+    enr_stale = {"id": {"record_id": "enr-stale"}, "values": {
+        "person": [{"target_record_id": "p-screen-stale"}],
+        "outcome": [{"option": {"title": "Active"}}],
+        "last_contacted": [{"value": "2026-09-14"}]}}
+
+    # No authoritative running_campaign_ids at all -> the stale-days fallback:
+    # an Active row contacted today is treated as live.
+    attio = _FakeLawAttio(enrollments=[enr_stale])
+    screener = Screener(attio, running_campaign_ids=None, today=date(2026, 9, 14))
+    check("screener uses the fallback when no authoritative set is given",
+          screener.uses_fallback, True)
+    verdict = screener.screen(p_stale, _company("co-stale-ok"))
+    check("stale-days fallback blocks a just-contacted Active row",
+          verdict.codes, ["screen:running_campaign"])
+    check("stale-days fallback names how long ago", "0d ago" in verdict.reason, True)
+
+    # The same row, ten days later with a 3-day stale window: no longer blocking.
+    later = Screener(_FakeLawAttio(enrollments=[enr_stale]), running_campaign_ids=None,
+                     today=date(2026, 9, 24))
+    check("stale enrollment ages out and stops blocking",
+          later.screen(p_stale, _company("co-stale-ok")).eligible, True)
+
+
+def test_screen_open_deal_company_variant() -> None:
+    """`screen:open_deal` fires from either side — the person's own deal
+    (covered in the ledger walk) or the company's, which needs its own
+    fixture since a person with no deal of their own must still be blocked
+    when their company is mid-negotiation."""
+    from .screen import Screener
+
+    person = _person("p-screen-deal-co", "Cam", "Rivera", "cam@screen.example")
+    company = _company("co-open-deal")
+    company["values"]["associated_deals"] = [{"target_record_id": "deal-co-1"}]
+
+    screener = Screener(_FakeLawAttio(), running_campaign_ids=set())
+    verdict = screener.screen(person, company)
+    check("company-side open deal blocks the person",
+          verdict.codes, ["screen:open_deal"])
+    check("company-side open deal detail says which side",
+          "company on an open deal" in verdict.reason, True)
+
+
+def test_preflight_multi_code_precedence() -> None:
+    """A lead failing first_name AND hook stops under `preflight:first_name`
+    (first in PREFLIGHT_PRECEDENCE) with the hook failure still named in the
+    detail — a multi-code lead lands in exactly one bucket, never two, but
+    the rest of the story is not silently dropped."""
+    from .preflight import Lead, judge_lead
+    from .reasons import PREFLIGHT_PRECEDENCE
+
+    person = _person("p-multi-code", "Mitch Walters", "", "mw@multicode.example", hook=None)
+    lead = Lead(person=person, company=None, needs_hook=True, blocked=None)
+    failures, _flags = judge_lead(lead, icp=_ICP, in_campaigns=set())
+    codes = [c for c, _ in failures]
+    check("multi-code lead fails both first_name and hook",
+          set(codes), {"first_name", "hook"})
+
+    precedence = {code: i for i, code in enumerate(PREFLIGHT_PRECEDENCE)}
+    ordered = sorted(failures, key=lambda f: precedence.get(f[0], 99))
+    first, rest = ordered[0], [c for c, _ in ordered[1:]]
+    check("multi-code lead stops under preflight:first_name (precedence order)",
+          first[0], "first_name")
+    detail = first[1] + ("; also failed: " + ", ".join(rest) if rest else "")
+    check("multi-code detail also names the hook failure", "hook" in detail, True)
+
+
+class _UnbalancedDispatcher:
+    """Stands in for `dispatch.Dispatcher` in `test_ledger_unbalanced_exits_one`:
+    a real `Ledger` with one row arrived and never decided, so the CLI's
+    unbalanced-exit path is exercised against the actual ledger machinery,
+    not a canned report. Building a whole realistic queue just to leave one
+    row hanging would be the expensive way to prove the same thing."""
+
+    def __init__(self, attio, instantly, icp=None):
+        self.attio = attio
+        self.instantly = instantly
+
+    def execute(self, routing, progress=None, *, label="dispatch",
+               write_run_report=True, report_dir=None):
+        from .ledger import Ledger, LedgerError
+        from .reasons import FLAGS, REASONS
+
+        led = Ledger("ingest", vocabulary=REASONS, flag_vocabulary=FLAGS)
+        led.stage("dispatch").arrive("row-left-hanging")      # never passed or stopped
+        try:
+            led.balance()
+            balanced, unbalanced = True, []
+        except LedgerError as e:
+            balanced, unbalanced = False, [str(e)]
+        return {
+            "applied": False, "routed": 0, "pushed": 0, "exhausted_use_cases": 0,
+            "already_enrolled": 0, "unrouted_people": 0, "unrouted_segments": [],
+            "held_missing_variables": 0, "held_preflight": 0, "already_in_instantly": 0,
+            "preflight": {"ok": True, "campaigns": {}, "leads": {"failures": []}},
+            "failures": [], "by_campaign": {},
+            "ledger": led.to_dict(), "balanced": balanced, "unbalanced": unbalanced,
+            "ledger_rendered": led.render(), "run_report": None,
+        }
+
+
+def test_ledger_unbalanced_exits_one() -> None:
+    """A row that arrives and is never decided makes the dispatch CLI exit 1
+    and print the rendered ledger — cheaper to fake end to end here than
+    forcing the same imbalance through a full `run.main` CSV pipeline."""
+    import io
+    from . import dispatch
+
+    with _json_file({}) as path, \
+            _swap(dispatch, Dispatcher=_UnbalancedDispatcher,
+                 Attio=_attio_class(_FakeAttio([], [])),
+                 Instantly=lambda *a, **k: _FakeInstantly({})), \
+            contextlib.redirect_stdout(io.StringIO()), \
+            contextlib.redirect_stderr(io.StringIO()) as err:
+        code = dispatch.main(["execute", path])
+    stderr = err.getvalue()
+    check("unbalanced run exits 1", code, 1)
+    check("unbalanced run names the stage", "dispatch" in stderr, True)
+    check("unbalanced run says UNBALANCED", "UNBALANCED" in stderr, True)
+    check("unbalanced run names the hanging row", "row-left-hanging" in stderr, True)
+
+
+@contextlib.contextmanager
+def _no_real_run_reports():
+    """Every `Dispatcher.execute()` call writes a run report by default
+    (`write_run_report=True` — correct for the real CLI). Several of the 20
+    pre-existing tests call `dispatch.main()` or `preflight.main()` — which
+    calls `execute()` too, from a file outside this package's scope — with
+    neither `--label` nor a way to opt out, so left alone they'd write real
+    files into `tools/ingest/runs/` on every test run. Patching the single
+    `write_report` name `dispatch.py` calls (module-global lookup, so this
+    reaches callers in `preflight.py` too, since it's the same module object)
+    redirects every one of those writes into a tempdir for the run, with no
+    change to any of the 20 tests' own code and no change to production
+    behaviour."""
+    import tempfile
+
+    from . import dispatch
+    from .report import write_report as real_write_report
+
+    with tempfile.TemporaryDirectory() as tmp:
+        def redirected(**kw):
+            kw["directory"] = tmp
+            return real_write_report(**kw)
+
+        with _swap(dispatch, write_report=redirected):
+            yield
+
 
 def main() -> int:
-    for fn in (test_linkedin, test_email, test_domain, test_name, test_enrich,
-               test_normalize, test_dispatch_assign, test_variables_and_segments,
-               test_events, test_icp_gate, test_preflight_campaign, test_preflight_leads,
-               test_instantly_client, test_attio_batches, test_dispatch_gate,
-               test_preload_threshold, test_resolver_live_paths, test_resolver_company_of,
-               test_writer_names, test_preflight_cli):
-        fn()
+    with _no_real_run_reports():
+        for fn in (test_linkedin, test_email, test_domain, test_name, test_enrich,
+                   test_normalize, test_dispatch_assign, test_variables_and_segments,
+                   test_events, test_icp_gate, test_preflight_campaign, test_preflight_leads,
+                   test_instantly_client, test_attio_batches, test_dispatch_gate,
+                   test_preload_threshold, test_resolver_live_paths, test_resolver_company_of,
+                   test_writer_names, test_preflight_cli,
+                   test_ledger_ingest_stations, test_ledger_dispatch_stations,
+                   test_ledger_preflight_email_code,
+                   test_screen_running_campaign_second_variant,
+                   test_screen_open_deal_company_variant,
+                   test_preflight_multi_code_precedence,
+                   test_ledger_unbalanced_exits_one):
+            fn()
+        # test_ledger.py is a separate file (no cycle: it never imports this
+        # module) but this stays the one entry point per the law in
+        # tools/CLAUDE.md, so its tests run here too and its failures merge in.
+        for fn in LEDGER_TESTS:
+            fn()
+    FAILURES.extend(LEDGER_FAILURES)
     if FAILURES:
         print(f"{len(FAILURES)} FAILED\n")
         for f in FAILURES:
