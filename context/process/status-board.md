@@ -35,6 +35,7 @@ is complete.
 
 | Node | Status | Note |
 |---|---|---|
+| The law: ledger, reasons, run reports on every station | Built | WP1 2026-09-14: `ledger.py`, `reasons.py`, `report.py`, 33 tests, dry run balanced, CLI exits 1 on an unbalanced run |
 | Clean (map + normalize) | Needs modification | one `Mapping` entry for the finder CSV with slice and bench columns |
 | Match (resolve + learn domains) | Built | |
 | Enrich (title → level, role, seniority) | Needs modification | emit the slice |
@@ -71,13 +72,13 @@ is complete.
 | Enroll and push (row → insert → dequeue) | Built | |
 | Send (Instantly pacing, BCC to Attio) | Needs modification | mailboxes on the 8 sales campaigns; podcast built |
 | Events back (8 webhooks → Attio) | Needs modification | start the 21-day cooldown on `campaign_completed`; write E to the planner |
-| Lead cap | Decided: export then delete leads of non-PM DONE/Paused campaigns | WP6 |
+| Lead cap | Exported (14 files, 18,083 leads); delete of 15,190 non-PM leads awaits Luka's go | WP6a |
 
 ## Totals
 
 | Status | Count |
 |---|---|
-| Built | 14 |
+| Built | 15 |
 | Needs modification | 8 |
 | Designed | 13 |
 | TBD | 0, all decided 2026-09-14 (`decisions.md`) |

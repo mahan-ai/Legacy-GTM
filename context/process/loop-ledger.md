@@ -16,7 +16,7 @@ Rules:
 | WP | Status | Evidence | Next step |
 |---|---|---|---|
 | WP0 Decisions | done | `decisions.md`, commit `bc16cd5` | |
-| WP1 The law | in progress, wave-1 workflow | | gate green → commit |
+| WP1 The law | **done** | gate green round 1; 33 tests; fixture dry run balanced (10 in = 8 passed + 2 stopped at clean; queue 8 stopped queue:no_person_record in dry run); commit `774a883` | WP4 retrofits the new stations onto the same ledger |
 | WP2 Schema | **done** | gate green; `schema check` 8/8 attributes, 14/14 options in production Attio; 31 schema tests + 20 ingest tests green; reports `tools/ingest/runs/2026-09-14-schema-*.json` | slice backfill deferred to WP4/WP5 (dry run: 3,960 of 21,568 would be set; L4 approach not decidable yet) |
 | WP3 Finder | not started | | after WP1, WP2 |
 | WP4 Ingest mods | not started | | after WP1, WP2 |
@@ -26,7 +26,7 @@ Rules:
 | WP8 Whole loop | not started | | after WP3–WP7; live only on Luka's go |
 | WP9 Sweep + post-reply | not started | | after WP8 |
 
-Wave: 1 running since 2026-09-14 18:50 Dubai · Last commit: `eac75fb` · Last push: 2026-09-14 · Live sends approved: none
+Wave: 1 complete 21:36 Dubai; Wave 2 (WP3, WP4, WP7) launching · Last commit: `eac75fb` · Last push: 2026-09-14 · Live sends approved: none
 
 ## Log
 
@@ -36,3 +36,4 @@ Wave: 1 running since 2026-09-14 18:50 Dubai · Last commit: `eac75fb` · Last p
 | 2026-09-14 18:50 | WP1, WP2, WP6a | wave-1 workflow launched: three packages in parallel, design → implement → test → review → gate, max 3 rounds each; WP6b (preflight/events code) deferred until WP1 lands to avoid editing the same files concurrently | workflow wave-1, ledger commit `d5cbf73` | on completion: run acceptance myself, commit per WP, rewrite State |
 | 2026-09-14 20:05 | WP2 | gate green, verified by me (check 8/8 + 14/14, tests green), committed | commit `eac75fb` | WP1 and WP6a gates pending in wave-1 |
 | 2026-09-14 20:40 | WP6a | gate green, verified live: 10 campaigns bcc/text-only/window/delays ok, 57 senders each; INCIDENT: both live campaigns Paused at 14:44:48Z by the email_list PATCH (script never sends status); fleet: 166 of 224 inboxes status -1; exports 18,083 unique = matches 18,117 held; committed | commit `a972fcf` | ask Luka: go to re-activate podcast-invite; go to delete 15,190 non-PM leads; reconnect Zoho |
+| 2026-09-14 21:40 | WP1 | gate green; verified by me (tests green, fixture dry run balanced, report written); an agent had already committed WP1 as `774a883`, reviewed and kept | commit `774a883` | Wave 1 complete; push; launch Wave 2 |
