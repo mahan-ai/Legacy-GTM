@@ -1,0 +1,132 @@
+# 4 · Decision layer
+
+**Job:** turn today's demand into a list of specific people going into specific
+campaigns, without breaking any of the account rules, and record what was
+sent.
+
+**State: half built.** Everything from the queue onwards is code and ran on
+batch 4 (`dispatch prepare` / `execute`, `preflight.py`, enrollment rows,
+events). Everything before the queue, choosing accounts and people against
+demand and the slice rules, is **designed**, done by hand for the four
+batches so far. Routing is a hand-written `routing.json` today.
+
+## Inputs and outputs
+
+| In | Out |
+|---|---|
+| Planner sheet, tab for the month: P per lane per day (Podcast, Mentorship, Sales, Partnerships, Content advice) | enrollment rows in Attio, written before the push |
+| Campaigns tab: campaign name, Instantly id, niche, sub-niche, level, persona, size, use case, required vars, live | leads in Instantly with every Attio fact as a variable |
+| Attio: accounts with state, people with slice, email state, enrollment history | E per lane per day written back to the planner |
+| The two lane skills for L3/L4 hooks (see `05-personalize.md`) | held and refused people, with the reason, in the run report |
+
+## The nodes, designed state
+
+| # | Node | What happens | Current | Designed |
+|---|---|---|---|---|
+| 1 | Read demand | today's P per lane from the planner; how many accounts to open = demand ÷ expected yield per account (~2.6 emailable, ~3 dispatched) | read by eye | one read of the sheet via the crm@ helper |
+| 2 | Pick accounts | only **Available** accounts (state table below); batches of 25; oldest last-touch first | chosen in a session | a query over Attio facts, no new object |
+| 3 | Refill trigger | an account with fewer than 4 benched emailable people in distinct slices goes to Find People first | by hand | automatic, per account |
+| 4 | Fill per account | up to 4 people, one per **slice** (function × seniority × approach), verified email only, in lane-demand order: L4 owners to podcast or mentorship, L3 ops to Ops campaigns, L2 leasing and maintenance managers to their use-case campaigns, L1 to content | by hand | deterministic selector; "two leasing managers at one firm" is impossible by construction |
+| 5 | Route | slice × lane → Instantly campaign id, from the Campaigns tab where `live = TRUE` | hand-written `routing.json` per run | generated from the sheet; routing is a lookup, not a judgment |
+| 6 | Research trigger | people routed to podcast or mentorship go to Personalize and come back with an approved hook; everyone else proceeds | by hand | a status on the person: hook draft / approved / rejected |
+| 7 | Pre-flight | campaign: exists, Active or Paused, delays `[3, 5, 0]`, `bcc_list` crm@, senders, copy present. Lead: verified email, single first name, one per company per run, **not in any Instantly campaign**, ICP, hook present when the copy needs it | **built**, per target refusal, exits 1 | add: account not Engaged or Cooling; hook status approved; slice not already active at that account |
+| 8 | Enroll, push, dequeue | enrollment row first, then the Instantly insert, then queue removal; a killed run leaves no partial state | **built**, 10 pushed in 116 s | unchanged |
+| 9 | Write back | E per lane for today; account state flips to In sequence | not done | one write to the planner, one to Attio |
+
+## Account state, the table the sweep and the selector share
+
+Computed from enrollment rows; no new object. Five fields are still missing
+from the schema for it to be a query (`01-crm-schema.md`).
+
+| State | Rule | Picked by node 2? |
+|---|---|---|
+| Available | no live sequence, cooldown over, at least 1 benched emailable person | yes |
+| In sequence | someone from the account is inside a sequence or its 7-day reply window | no |
+| Engaged | a positive reply or open deal exists; whole account frozen, a human owns it | no |
+| Cooling | last sequence ended fewer than 14 days ago | no |
+| Exhausted | no benched emailable people left | no, goes to node 3 first |
+| Blocked | account-level do-not-contact | never |
+
+The sweep is not its own dispatch path: it flips Cooling to Available and
+node 2 picks the account up in the normal flow, about three weeks after the
+first send (8-day sequence, 7-day window, 14-day cooldown).
+
+## Routing: the Campaigns tab is the routing table and the slice definition
+
+The planner's `Campaigns` tab (sheet `1kQGmoW1n1RA4n_nzf9867MzVTI272-hhx_TMU48no90`)
+lists every destination as one row. **Only rows with `live = TRUE` exist to the
+router.** A slice whose rows are all FALSE has nowhere to go, so its people
+stay benched and the lane's demand cannot be filled through it. On
+2026-09-14 every row is FALSE, so the router would dispatch nobody.
+
+The campaign name is the slice key, read left to right:
+
+```
+approach / function / level / persona / size / use-case
+sales    / Ops      / L3    / Head    / 11-250 / owner-reporting
+podcast  / Leasing  / L3    / Head    / 11-250
+content  / Maintenance / L2 / Coordinator / 11-250
+```
+
+| Column | Maps to | Notes |
+|---|---|---|
+| approach | lane; person `outreach_track` | sales, podcast, mentorship, content |
+| function | person `role_type` | Ops ↔ Operations / Property Management / Executive; Leasing ↔ Leasing; Maintenance ↔ Maintenance / Facilities |
+| level + persona | person `target_level` (+ `seniority`) | Owner = L4, Department Head = L3, Manager = L2, Coordinator or Supervisor = L2 maintenance |
+| size | company `employee_range` | 11-250 today; the gate already enforces 11-50 and 51-250 |
+| use-case | re-entry key | the last token of the campaign name blocks a person re-entering the same use case; sales rows have one, personalised lanes carry `-` |
+| niche, sub-niche | company `niche`, `sub_niche` | copy applicability: owner-facing use cases exclude Owner-operator |
+| Instantly id | destination | blank rows cannot be live |
+| required vars | pre-flight | `firstName, location`; podcast and mentorship rows need `outreach_hook` |
+
+**Node 5 in one sentence:** for a picked person, build the key from their
+slice and lane, find live rows with that prefix, and hand dispatch the list of
+campaign ids; several live use cases under one slice are an even split, and
+a use case the person has already been through is skipped.
+
+### Fixes the tab needs before it can drive routing
+
+1. Paste the two live campaign ids into the podcast and mentorship rows: `67ddb0cb-0c08-4829-a05d-6a653f47fe83`, `98fdb0d1-7236-499d-9efd-561041d30ee0`.
+2. Give the non-sales rows a last token, e.g. `podcast/L4/Owner/11-250/podcast-invite`, or the re-entry block keys on `11-250`.
+3. Add `outreach_hook` to required vars on every podcast and mentorship row.
+4. Persona at L2 maintenance: rows 23 to 25 say Coordinator, row 39 says Supervisor; in `target-roles.md` Maintenance Supervisor is L2 and Coordinator is L1. Pick one.
+5. Spelling: `Maintence` on rows 30, 35, 39.
+6. Flip `live` to TRUE only for campaigns that pass pre-flight's campaign checks; today the 8 sales campaigns are drafts with no mailboxes.
+
+## Lanes, as the tab lays them out
+
+| Approach | Rows | Who | Personalised |
+|---|---|---|---|
+| sales | 24: Ops / Leasing / Maintenance × L4 Owner / L3 Head / L2 Manager or Coordinator × use case | the 8 use cases from `strategy/pm-use-cases` | no, campaign copy |
+| podcast | 4: L4 Owner, L3 Head in Ops, Leasing, Maintenance | people with a public artifact | yes |
+| mentorship | 4: same shape | people without a strong artifact | yes |
+| content | 3: L2 Manager in Ops and Leasing, L2 Coordinator in Maintenance | | no |
+| partnerships | none on the tab | dropped for now (decided 09-14) | |
+
+## What one batch of 25 accounts produces, run one
+
+| Stage | Count |
+|---|---|
+| Accounts with a roster | 22 of 25 |
+| Ranked into the waterfall | ~250 |
+| Verified emails | ~90 |
+| Accounts with at least one emailable person | ~20 |
+| **Dispatched** | **~70**: ~10 L4 to podcast/mentorship, ~22 L3 to Ops, ~20 L2 to Leasing and Maintenance, ~18 L1 to content |
+| Benched, emailable but blocked by the slice or cap rule | ~20 |
+| Cost | ~$6 |
+
+Sweep two, three weeks later: ~45 from the bench before refill. 5,000
+accounts: 200 batches, ~23 working days at 600 sends a day, which is when the
+first accounts come due again. Steady state supports ~800 sends a day.
+
+## Decisions, all taken 2026-09-14
+
+Partnerships dropped; mentorship is an equal split with podcast; dispatch volume is independent of sending capacity (Instantly schedules); same person in a second lane only after 90 days and a non-reply; 7-day reply window, 14-day cooldown. Full list in `decisions.md`.
+
+## Build
+
+`tools/planner/`: nodes 1 to 6 and 9 as one deterministic module over Attio
+facts and two config files (planner sheet, Campaigns tab). Pre-flight and
+send stay in `tools/ingest/dispatch.py`. About one day, after the five schema
+fields exist. The August idea of an agent routing segments by reading Notion
+is retired: routing is a lookup.

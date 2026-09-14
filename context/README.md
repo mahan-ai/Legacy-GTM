@@ -17,6 +17,7 @@ GTM operates isn't derivable from the tools' code, it belongs here.
 | Shelf | What's on it |
 |---|---|
 | `system.md` + `flowcharts.html` | Architecture. The HTML is the zoomable 11-tab diagram viewer — design is verified there before code gets written |
+| `process/` + `process-map.md` | The outbound loop as a numbered folder: README overview, then 01 CRM schema, 02 find people, 03 ingest people, 04 decision layer, 05 personalize, each with current vs designed state and measured numbers. `process-map.md` is the one-page map of the same loop |
 | `strategy/` | How we choose what to go after: the account-gap plan, the people-sourcing playbook, the 29 target roles |
 | `research/` | Evidence-tagged research: account & contact vendor landscapes, bake-off results, TAM work, PM-industry benchmarks. `research/data/` holds the measured CSVs the docs cite |
 | `history/` | The record: timeline, status, build log (what each bug cost to learn), and the session logs — `session-log-2026-09.md` is the most recent |

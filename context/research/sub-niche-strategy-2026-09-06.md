@@ -172,3 +172,27 @@ The critic confirmed the 8-value shape and the retag on ~44 of 50 firms, and blo
 - Judge winner: Operator switch + 5 property types (7 values, one field) — Property-First 31; Operator switch + 5 property types 40; Quote-or-Blank 36
 - Judge winner: Property-First: 6 property types + 2 explicit operator flags — Property-First 40; Operator switch + 5 property types 39; Quote-or-Blank 34
 - Judge winner: Operator switch + 5 property types (7 values, one field) — Property-First 35; Operator switch + 5 property types 40; Quote-or-Blank 35
+
+## Deterministic vs model — measured 2026-09-10
+
+Question from Luka: does this need AI, or is there a deterministic way? Test: the study's tagging rules rewritten as regex, the same 50 sites crawled with plain code (nav-driven page selection, 47/50 reachable without a fallback fetcher, 349 pages), scored against the verified retag.
+
+| Version | Right tags | Wrong tags | Missed | Firms exactly right |
+|---|---|---|---|---|
+| v0 — words anywhere on the site | 132 / 144 (92% recall) | 64 | 12 | 8 / 47 |
+| v1 — negation + form-dropdown + bio filters, "confident" needs nav or 2 hits | 97 confident (87% precision, 67% recall) + 34 candidates (24 true) | 14 | 23 | 10 / 47 |
+
+What the wrong tags were: a bio ("experience with HUD vouchers"), a negation ("we do not manage commercial properties"), a listings filter (Square Feet, Furnished), a form dropdown listing every property type, a marketing adjective ("affordable housing options"), "family-owned and operated", "office space" as an apartment amenity. Every fix for those is a judgment about context, and each one was fitted to this sample.
+
+**Decision: hybrid, same pattern as `niche`.** Deterministic code does the crawl, the page selection, the sentence extraction (v0 vocabulary, high recall) and the confident fast-path where precision was 100% in sample (Owner-operator, HOA, Short-term when they fire on nav or two pages). A Sonnet-class model judges only the extracted snippets (10–30 short quotes per firm, ~4k tokens) for the rest — not the whole site, not an agent with a browser (the study spent ~138k tokens per firm). Cheap models are not an option for this step: the `niche` benchmark showed them collapsing multi-value answers.
+
+### Firm-level gate — how much is fully deterministic (measured 2026-09-10)
+
+A firm skips the model only when code has a confident operator tag, a confident property tag, and nothing ambiguous.
+
+| Gate | Firms fully deterministic | Accuracy on those (per tag decision) | Firms to the model |
+|---|---|---|---|
+| Strict (no ambiguous hits at all) | 17 / 50 (34%) | 93% | 33 |
+| Relaxed (ignore ambiguous property hits) | 27 / 50 (54%) | 89%, 23 wrong tags | 23 |
+
+Per tag decision (8 tags × 47 firms) code already decides ~91%; the model only ever sees the ~9% that are ambiguous. By firm, a third resolve without the model at the strict gate. Decision: start strict, grow the deterministic share with a promotion loop — every model verdict is logged with its snippet; a phrase the model confirms repeatedly becomes a rule, a regex hit the model rejects repeatedly is demoted. That grows coverage from the 2,982 real sites instead of hand-fitting to 50.

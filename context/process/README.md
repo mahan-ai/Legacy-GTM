@@ -1,0 +1,56 @@
+# Nairon Q3 outbound system — the process
+
+One loop, read left to right and then back around: **accounts in Attio →
+find people → ingest people → decision layer → personalize (L3/L4 only) →
+Instantly → events back into Attio → 3-week sweep → decision layer again.**
+The planner's daily demand per lane decides how many accounts open each day;
+Attio holds every fact; nothing is sent that is not verified and gated.
+
+Each section below is one Markdown file, in process order. Every file states
+**current state** (what runs today) against **designed state** (what it
+should become), because the two are easy to confuse and the gap is the work.
+
+| # | Section | File | State today |
+|---|---|---|---|
+| 1 | CRM schema | `01-crm-schema.md` | built; five fields still missing for the sweep |
+| 2 | Find people | `02-find-people.md` | measured on 50 accounts, not built as a tool |
+| 3 | Ingest people | `03-ingest-people.md` | built, 20 tests, ~85% of the designed state |
+| 4 | Decision layer | `04-decision-layer.md` | dispatch and pre-flight built; account picker, slices, sweep designed |
+| 5 | Personalize | `05-personalize.md` | rules built as skills, run by hand four times; tool designed |
+| 6 | Instantly, the dispatch | `06-instantly-dispatch.md` | built; capacity and lead-cap checks, seed step and write-back designed |
+| 7 | Post-reply system | later | replies to humans, bounces, unsubscribes, deals |
+| 8 | 3-week account sweep | later | state machine and refill |
+| 9 | Find accounts system | later | TAM pulls, classification, import |
+
+Status of every node in one place: `status-board.md`. How the build proves itself: `e2e-tests.md`. How it gets built: `implementation-plan.md`.
+
+## The rules the whole system obeys (Luka, 2026-09-13)
+
+1. **4 active people per account at most, each in a different slice** (function, seniority or approach). Two leasing managers at the same firm: no.
+2. **Open deals, live threads and DNC skip the account.**
+3. **7-day reply window, then a 14-day cooldown**, then the account can be swept again for another 4. The same person may enter a second lane only after 90 days and a non-reply.
+4. **Everyone found is written to Attio**, with or without an email.
+5. **No Instantly credits for leads, accounts or verification.** Pay-per-use providers preferred; subscriptions only when utilization is confident.
+6. **Verify every address with a third party before it is sent**, and never send from a binary "verified" on a catch-all domain.
+7. **Design is checked as a diagram before code is written.**
+8. **Dispatch volume is never throttled by sending capacity**; Instantly schedules. Target ~15,000 fresh contacts a month.
+9. **Catch-all domains are sent, one per account per cycle, as their own state.** Partnerships lane is dropped until it has an audience; mentorship is an equal split of the L3/L4 pool with podcast.
+
+All decisions with their date: `decisions.md`.
+
+## The numbers at a glance, measured 2026-09-10 to 09-13
+
+| Unit | Expectation |
+|---|---|
+| One account | ~30 staff on the roster, ~4 to 10 ranked into slices, ~2.6 emailable senior people on run one, ~$0.15 |
+| One batch of 25 accounts | ~70 dispatched across four lanes, ~20 benched for the next sweep, ~5 accounts produce nothing, ~$6 |
+| 1,000 ranked names | ~350 send-ready verified emails, ~65 more on catch-all domains, ~$16 |
+| 5,000 accounts | 200 batches, first pass ~23 working days at 600 sends a day, ~14,000 dispatched, ~$1,200 usage plus ~$100 a month in subscriptions |
+
+## How to read the state labels
+
+- **Built**: code in `tools/`, tests, ran on real data.
+- **Practised**: done by hand or by a Claude session more than once, repeatable, not a tool.
+- **Measured**: numbers exist from a real run on our accounts.
+- **Designed**: a decision was made and written down, no code.
+- **Proposed**: my suggestion, not yet decided by Luka.

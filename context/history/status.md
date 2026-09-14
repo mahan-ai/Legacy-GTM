@@ -8,7 +8,7 @@ running services today — not recalled.
 now research throughput and L3/L4 supply, and the daily planner that would turn
 a demand number into a batch is designed but unbuilt.**
 
-Companions: `system.md` (how it works) · `timeline.md` (the complete record) ·
+Companions: `../process/README.md` (the build design, current vs designed per node) · `system.md` (how it works) · `timeline.md` (the complete record) ·
 `session-log-2026-09.md` (this month in detail) · `build-log.md` (what each
 piece cost to learn) · `flowcharts.html` (the diagrams).
 

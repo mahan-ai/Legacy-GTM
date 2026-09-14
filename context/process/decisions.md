@@ -1,0 +1,52 @@
+# Decisions — WP0, answered by Luka on 2026-09-14
+
+Every TBD on the status board and every question the plan depended on, with
+the answer as given. These override anything older in the process files.
+
+## Lanes and volume
+
+| Question | Decision |
+|---|---|
+| Partnerships lane | **Dropped for now.** Removed from the planner and the plan until an audience exists |
+| Mentorship | **Equal split with podcast.** The L3/L4 pool is split 50/50 between the two lanes; the artifact does not decide the lane |
+| Daily volume vs capacity | **Dispatch is independent of capacity.** Instantly schedules and rolls over; overfilling beats underfilling. No capacity refusal in the gate; capacity is reported only |
+| Monthly target | **~15,000 fresh contacts a month**, ~30,000 sends. Needs ~37,000 ranked names a month at ~40% resolution |
+| Instantly lead cap | **Delete old-niche leads.** Non-PM campaigns marked DONE or Paused, each exported to CSV in the repo first; Attio keeps the history |
+
+## Rules
+
+| Question | Decision |
+|---|---|
+| Slice | **function × seniority × approach.** Four active per account, each a different slice |
+| Same person, second lane | **Allowed after 90 days and a non-reply** |
+| Reply window / cooldown | **7-day reply window, 14-day cooldown** after the sequence ends |
+| Negative reply | **Marks the person only; the account continues** |
+| Positive reply | freezes the account, **Attio task on the person plus a Slack DM** to Luka |
+| Catch-all domains (19% of TAM) | **Send, capped at one per account per cycle, tracked as their own state** |
+| Bench freshness | **Re-verify any benched email older than 30 days** before dispatch, $0.002 |
+| Hook review | **All hooks for the first two live batches, then a random 15 per 100.** A reject sends its angle back through the writer for the batch |
+| Seed test | **Not needed.** Removed from the plan |
+
+## Vendors and money
+
+| Question | Decision |
+|---|---|
+| Findymail | **Business $249, 15,000 finds and 15,000 verifier credits a month**, from day one |
+| Anymailfinder | $29 for 400 now; **buy bigger packs when volume needs them**, they are more economical per credit |
+| Prospeo | funded to ~Oct 11; Pro $249 for 15,000 at full volume |
+| Spend cap | **Roll with it for now.** Report cost per run; a per-run cap of $0.10 per dispatched person as a soft guard; revisit when volume hits 15k. If finders get expensive, look for more economical ones |
+| Verifier | **Apify `vulnv/email-validator` only**, $0.002, no new account |
+
+## Authority for the swarm
+
+| Question | Decision |
+|---|---|
+| Attio schema | **Swarm applies it**: create-only, idempotent script, documented in `01-crm-schema.md` first |
+| Git | **Commit per work package on `main`; push at the end of each wave** |
+| Live sends | **Dry run only until Luka says "go" per batch** in the thread |
+| Instantly | **Configure, create campaigns, and assign mailboxes** |
+| Mailboxes | **One shared pool for everything** |
+| Content-lane copy | **Written by the swarm with the `human-copy` skill into a campaign doc; Luka approves the doc before the campaign goes live** |
+| Run reports | **Committed in the repo under `tools/<tool>/runs/`** |
+| Loop host | **This session, self-paced /loop, the main session orchestrating the swarm** |
+| Start | **Commit everything now, then Wave 1 immediately** |
