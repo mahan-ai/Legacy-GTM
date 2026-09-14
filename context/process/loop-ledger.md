@@ -21,7 +21,7 @@ Rules:
 | WP3 Finder | not started | | after WP1, WP2 |
 | WP4 Ingest mods | not started | | after WP1, WP2 |
 | WP5 Planner | not started | | after WP2, WP4 |
-| WP6 Gate, events, Instantly setup | 6a in progress, wave-1 workflow (config, pool, export, tab); 6b code changes after WP1 | | review export counts → orchestrator runs --delete |
+| WP6 Gate, events, Instantly setup | **6a done** (config, pool of 57 connectable of 224, 14 exports = 18,083 leads, tab fixed); 6b (preflight/events code) after WP1 | commit `a972fcf`, reports `tools/ingest/runs/2026-09-14-instantly-*.json` | BLOCKED on Luka: (1) re-activate podcast-invite, paused by the config PATCH at 14:44:48Z; (2) go for --delete of 15,190 non-PM leads; (3) reconnect 166 errored inboxes (147 Zoho since 09-10/11, 19 Microsoft) |
 | WP7 Research + copy | not started | | after WP1, WP2 |
 | WP8 Whole loop | not started | | after WP3–WP7; live only on Luka's go |
 | WP9 Sweep + post-reply | not started | | after WP8 |
@@ -35,3 +35,4 @@ Wave: 1 running since 2026-09-14 18:50 Dubai · Last commit: `eac75fb` · Last p
 | 2026-09-14 18:40 | WP0 | decisions taken in the grill, folded into the plan, everything committed and pushed | commit `bc16cd5` | start Wave 1: WP1, WP2, WP6 setup in parallel |
 | 2026-09-14 18:50 | WP1, WP2, WP6a | wave-1 workflow launched: three packages in parallel, design → implement → test → review → gate, max 3 rounds each; WP6b (preflight/events code) deferred until WP1 lands to avoid editing the same files concurrently | workflow wave-1, ledger commit `d5cbf73` | on completion: run acceptance myself, commit per WP, rewrite State |
 | 2026-09-14 20:05 | WP2 | gate green, verified by me (check 8/8 + 14/14, tests green), committed | commit `eac75fb` | WP1 and WP6a gates pending in wave-1 |
+| 2026-09-14 20:40 | WP6a | gate green, verified live: 10 campaigns bcc/text-only/window/delays ok, 57 senders each; INCIDENT: both live campaigns Paused at 14:44:48Z by the email_list PATCH (script never sends status); fleet: 166 of 224 inboxes status -1; exports 18,083 unique = matches 18,117 held; committed | commit `a972fcf` | ask Luka: go to re-activate podcast-invite; go to delete 15,190 non-PM leads; reconnect Zoho |
