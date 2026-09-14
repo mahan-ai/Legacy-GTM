@@ -16,20 +16,21 @@ Rules:
 | WP | Status | Evidence | Next step |
 |---|---|---|---|
 | WP0 Decisions | done | `decisions.md`, commit `bc16cd5` | |
-| WP1 The law | not started | | design check → ledger.py, report.py, retrofit ingest |
-| WP2 Schema | not started | | schema.py apply, create-only |
+| WP1 The law | in progress, wave-1 workflow | | gate green → commit |
+| WP2 Schema | in progress, wave-1 workflow | | check output → commit → update 01-crm-schema |
 | WP3 Finder | not started | | after WP1, WP2 |
 | WP4 Ingest mods | not started | | after WP1, WP2 |
 | WP5 Planner | not started | | after WP2, WP4 |
-| WP6 Gate, events, Instantly setup | not started | | draft config, shared pool, lead export → delete |
+| WP6 Gate, events, Instantly setup | 6a in progress, wave-1 workflow (config, pool, export, tab); 6b code changes after WP1 | | review export counts → orchestrator runs --delete |
 | WP7 Research + copy | not started | | after WP1, WP2 |
 | WP8 Whole loop | not started | | after WP3–WP7; live only on Luka's go |
 | WP9 Sweep + post-reply | not started | | after WP8 |
 
-Wave: 1 not started · Last commit: `bc16cd5` · Last push: 2026-09-14 · Live sends approved: none
+Wave: 1 running since 2026-09-14 18:50 Dubai · Last commit: `bc16cd5` · Last push: 2026-09-14 · Live sends approved: none
 
 ## Log
 
 | When (Dubai) | WP | What happened | Evidence | Next |
 |---|---|---|---|---|
 | 2026-09-14 18:40 | WP0 | decisions taken in the grill, folded into the plan, everything committed and pushed | commit `bc16cd5` | start Wave 1: WP1, WP2, WP6 setup in parallel |
+| 2026-09-14 18:50 | WP1, WP2, WP6a | wave-1 workflow launched: three packages in parallel, design → implement → test → review → gate, max 3 rounds each; WP6b (preflight/events code) deferred until WP1 lands to avoid editing the same files concurrently | workflow wave-1, ledger commit `d5cbf73` | on completion: run acceptance myself, commit per WP, rewrite State |
