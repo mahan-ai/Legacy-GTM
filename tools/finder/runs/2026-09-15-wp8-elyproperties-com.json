@@ -1,0 +1,176 @@
+{
+ "tool": "finder",
+ "run_id": "2026-09-15-wp8-elyproperties-com",
+ "label": "wp8-elyproperties.com",
+ "started": "2026-09-15T08:22:22Z",
+ "ended": "2026-09-15T08:23:34Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "roster",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.452
+  },
+  {
+   "name": "rank",
+   "arrived": 11,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "person:elyproperties.com:ACwAABOyHmAB4y8LNF_6_qFXAFSMjAXOacNgjBQ",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:elyproperties.com:ACwAADyVNUsBuoSLdp8NI5BX3K0b1YP7pv3XtmM",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:elyproperties.com:ACwAAA3AYZsBDFxQ_gzMIumxcME9F3Q0p-6sFHI",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:elyproperties.com:ACwAAB6PbU8BvOXrSKE1CNUOivVFox0GuQxQIV8",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:elyproperties.com:ACwAADv7XCgByvL3riMXy8r4byAPu0LYwKmu90I",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:elyproperties.com:ACwAAAJBCk0Bj9MWvfly-9VMcYIvDB38Q5j1qak",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:elyproperties.com:ACwAAAEGiNABM-UhMUZAOSy8UgfM-T5MWB9QOLA",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:elyproperties.com:ACwAAALUwZkB6bSe4Z6GsaHB8SH4XtX72CO2MSg",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:elyproperties.com:ACwAAABJPesBS5zqSRQ_ZYvUy6FJmRyC4Zdnnlk",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 13.081
+  },
+  {
+   "name": "convention",
+   "arrived": 2,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "person:elyproperties.com:ACwAAAkfACgBjaJDOUP2sc1zLY8T19WBUvaflro",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "person:elyproperties.com:ACwAABSujRABoHUwUY1zwhi0DnWz0B-rWd-qCWQ",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "finders",
+   "arrived": 2,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "person:elyproperties.com:ACwAAAkfACgBjaJDOUP2sc1zLY8T19WBUvaflro",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "person:elyproperties.com:ACwAABSujRABoHUwUY1zwhi0DnWz0B-rWd-qCWQ",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 42.857
+  },
+  {
+   "name": "verify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "findymail_finds": 0,
+  "prospeo_finds": 0,
+  "anymailfinder_finds": 0,
+  "total_usd": 0.0
+ },
+ "timings": {
+  "total_seconds": 63.39,
+  "by_stage": {
+   "roster": 7.452,
+   "rank": 13.081,
+   "convention": 0.0,
+   "finders": 42.857,
+   "verify": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-wp8-elyproperties-com-people.csv",
+  "finds_jsonl": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-wp8-elyproperties-com-finds.jsonl",
+  "budget": {
+   "cap_usd": 2.0,
+   "spent_usd": 0.0,
+   "by_kind": {
+    "roster_profile": 0.0,
+    "profile_resolve": 0.0,
+    "catch_all_probe": 0.0,
+    "findymail_find": 0.0,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0
+   }
+  },
+  "accounts": [
+   {
+    "domain": "elyproperties.com",
+    "roster": 11,
+    "picked": 2,
+    "emailable": 0
+   }
+  ],
+  "conventions": {},
+  "catch_all": {
+   "elyproperties.com": "No"
+  },
+  "attio_writes": [
+   {
+    "domain": "elyproperties.com",
+    "email_convention": null,
+    "catch_all": "No",
+    "written": [
+     "catch_all"
+    ],
+    "skipped": []
+   }
+  ]
+ }
+}

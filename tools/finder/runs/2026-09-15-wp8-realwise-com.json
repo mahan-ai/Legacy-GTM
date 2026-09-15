@@ -1,0 +1,163 @@
+{
+ "tool": "finder",
+ "run_id": "2026-09-15-wp8-realwise-com",
+ "label": "wp8-realwise.com",
+ "started": "2026-09-15T08:18:56Z",
+ "ended": "2026-09-15T08:20:35Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "roster",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.132
+  },
+  {
+   "name": "rank",
+   "arrived": 7,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "person:realwise.com:ACwAABusnB8Bz7XwhxoM4-BmcEAufOQSEYdR-_s",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:realwise.com:ACwAAFI9zJYBOz0PKRnhp3_AMCMMWBTpA0hbNCQ",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:realwise.com:ACwAAD20KS0BXdlhCJlrBej2o5J9v4ylD9rhCrw",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:realwise.com:ACwAAAP3XsIBLZ_G6dUhiQpuY85tW679szkmj-c",
+     "reason": "rank:left_company",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 19.494
+  },
+  {
+   "name": "convention",
+   "arrived": 3,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "person:realwise.com:ACwAABioc0sBUYAB2P95-cKAaR0avMcwy9JJt7Y",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "person:realwise.com:ACwAADEE8RABcuXyUPPxVY7XruVqgxNr53FhcOg",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "person:realwise.com:ACwAAAoUfOgBUW9dk-TQD5sB18xV07NcIXTnt2I",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "finders",
+   "arrived": 3,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "person:realwise.com:ACwAABioc0sBUYAB2P95-cKAaR0avMcwy9JJt7Y",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "person:realwise.com:ACwAAAoUfOgBUW9dk-TQD5sB18xV07NcIXTnt2I",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 48.4
+  },
+  {
+   "name": "verify",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "person:realwise.com:ACwAADEE8RABcuXyUPPxVY7XruVqgxNr53FhcOg",
+     "reason": "verify:catch_all",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 8.315
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.008,
+  "findymail_finds": 1,
+  "prospeo_finds": 0,
+  "anymailfinder_finds": 0,
+  "total_usd": 0.0247
+ },
+ "timings": {
+  "total_seconds": 89.341,
+  "by_stage": {
+   "roster": 13.132,
+   "rank": 19.494,
+   "convention": 0.0,
+   "finders": 48.4,
+   "verify": 8.315
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-wp8-realwise-com-people.csv",
+  "finds_jsonl": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-wp8-realwise-com-finds.jsonl",
+  "budget": {
+   "cap_usd": 2.0,
+   "spent_usd": 0.0247,
+   "by_kind": {
+    "roster_profile": 0.0,
+    "profile_resolve": 0.008,
+    "catch_all_probe": 0.0,
+    "findymail_find": 0.0166,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0,
+    "verify": 0.0001
+   }
+  },
+  "accounts": [
+   {
+    "domain": "realwise.com",
+    "roster": 7,
+    "picked": 3,
+    "emailable": 1
+   }
+  ],
+  "conventions": {},
+  "catch_all": {
+   "realwise.com": "Yes"
+  },
+  "attio_writes": [
+   {
+    "domain": "realwise.com",
+    "email_convention": null,
+    "catch_all": "Yes",
+    "written": [
+     "catch_all"
+    ],
+    "skipped": []
+   }
+  ]
+ }
+}

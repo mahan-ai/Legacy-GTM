@@ -1,0 +1,187 @@
+{
+ "tool": "finder",
+ "run_id": "2026-09-15-wp8-mo2properties-com",
+ "label": "wp8-mo2properties.com",
+ "started": "2026-09-15T08:22:42Z",
+ "ended": "2026-09-15T08:23:35Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "roster",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.224
+  },
+  {
+   "name": "rank",
+   "arrived": 15,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "person:mo2properties.com:ACwAACDX21gB5wsqIgMhZi-piUefaYTfu5EBFO4",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:mo2properties.com:ACwAABdXB5oBPmBXTwcrzUnVrgOtZoZjLIk0BdY",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:mo2properties.com:ACwAAAq3FbMB1zwlNwjGmQofT1LonLJhn5sRZUI",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:mo2properties.com:ACwAAFKfICIBjlME4E9vZlleGyim1JCrkvHDzrk",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:mo2properties.com:ACwAADqi_bcBmlwOJA4BQ2a976NscldS8ldC1-s",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:mo2properties.com:ACwAAADru90B29SpHsQnqVIAJe9cdMtmDVAsGNs",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:mo2properties.com:ACwAABXS7e8BQcOAnMKQ3E2CPaPszk_noFvsA2Y",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:mo2properties.com:ACwAAAV9FjcBzqvDHwvkVogYAg_VZZnJTEXej08",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:mo2properties.com:ACwAAG0MdzUB1lb570Nl1MKIbeHIo8o1PW_D5bw",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:mo2properties.com:ACwAACTuPdgBDtShjH6ogHHu0x0IHc4qCbEqIrM",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:mo2properties.com:ACwAAFK7PQEBhhp0B-mP461fITQzbrrrcIZzFKM",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:mo2properties.com:ACwAAC92qyEBLcA3_XbKualXmIm8mutdO-IhQck",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 19.573
+  },
+  {
+   "name": "convention",
+   "arrived": 3,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "person:mo2properties.com:ACwAAAEE1QsBmBSpUK_hJVVLwlud1kT6HVl_2Jk",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "person:mo2properties.com:ACwAAARtpXQBwFJ_xltkn05gI-TppvRtnNT0Rp8",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "person:mo2properties.com:ACwAADpmInUBIerVKOqLkZrj3Urgi-JkSRIGwrw",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "finders",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.86
+  },
+  {
+   "name": "verify",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.39
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.004,
+  "findymail_finds": 3,
+  "prospeo_finds": 0,
+  "anymailfinder_finds": 0,
+  "total_usd": 0.0539
+ },
+ "timings": {
+  "total_seconds": 43.047,
+  "by_stage": {
+   "roster": 13.224,
+   "rank": 19.573,
+   "convention": 0.0,
+   "finders": 2.86,
+   "verify": 7.39
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-wp8-mo2properties-com-people.csv",
+  "finds_jsonl": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-wp8-mo2properties-com-finds.jsonl",
+  "budget": {
+   "cap_usd": 2.0,
+   "spent_usd": 0.0539,
+   "by_kind": {
+    "roster_profile": 0.0,
+    "profile_resolve": 0.004,
+    "catch_all_probe": 0.0,
+    "findymail_find": 0.0498,
+    "verify": 0.0001
+   }
+  },
+  "accounts": [
+   {
+    "domain": "mo2properties.com",
+    "roster": 15,
+    "picked": 3,
+    "emailable": 3
+   }
+  ],
+  "conventions": {
+   "mo2properties.com": "flast"
+  },
+  "catch_all": {
+   "mo2properties.com": "No"
+  },
+  "attio_writes": [
+   {
+    "domain": "mo2properties.com",
+    "email_convention": "flast",
+    "catch_all": "No",
+    "written": [
+     "email_convention",
+     "catch_all"
+    ],
+    "skipped": []
+   }
+  ]
+ }
+}

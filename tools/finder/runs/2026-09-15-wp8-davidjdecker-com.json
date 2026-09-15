@@ -1,0 +1,200 @@
+{
+ "tool": "finder",
+ "run_id": "2026-09-15-wp8-davidjdecker-com",
+ "label": "wp8-davidjdecker.com",
+ "started": "2026-09-15T08:06:28Z",
+ "ended": "2026-09-15T08:08:04Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "roster",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.517
+  },
+  {
+   "name": "rank",
+   "arrived": 14,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "person:davidjdecker.com:ACwAAE6tl94BXe7tmkb9fM9YR5HCoNeiQMW0lCU",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:davidjdecker.com:ACwAACmzNMoBCIuVOZ9Vx3Sf8lIjbLUhxAK4N9A",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:davidjdecker.com:ACwAAAKD94YBMttD7zy6lQsH3bHO6gLY-fwYgco",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:davidjdecker.com:ACwAABgBq0oBez9l9xNRYJr9QVryYBPjPXCvaYU",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:davidjdecker.com:ACwAAFFWJ94BkEyu0qGxzgci37KsEhpiJIrZ2dU",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:davidjdecker.com:ACwAACGyw7YB3ni9-lYFLeDEJVla_6VP_owN5Vo",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:davidjdecker.com:ACwAAEhabAcBmkh50IlBrmfaot5Cd8O1akUX2YM",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:davidjdecker.com:ACwAADp9ipsBPZ3zOzyV878_AN_jlcvHPsI5-Ag",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:davidjdecker.com:ACwAAAd-lFgBcNU3wyig3hkNZAz1bwbXBGkkUK4",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 14.865
+  },
+  {
+   "name": "convention",
+   "arrived": 5,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "person:davidjdecker.com:ACwAAAHGumUBnmpzwRkmm9Wy9oCn5r8CwNx0CZE",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "person:davidjdecker.com:ACwAAAlRTHQBUsWqEQYQrEk9DJFQm1AsZfZ2xmg",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "person:davidjdecker.com:ACwAAFvURd4BXPh94qz49pOWcLQ6fKkmxiM36sg",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "person:davidjdecker.com:ACwAAAcpfNkBpdcJN3I0IH7V1WbNNEx4lkD5hjk",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "person:davidjdecker.com:ACwAACqKj1sBg0_KV3djH-xWVrIvvPSKnL6bffQ",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "finders",
+   "arrived": 5,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "person:davidjdecker.com:ACwAAAlRTHQBUsWqEQYQrEk9DJFQm1AsZfZ2xmg",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "person:davidjdecker.com:ACwAAFvURd4BXPh94qz49pOWcLQ6fKkmxiM36sg",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "person:davidjdecker.com:ACwAACqKj1sBg0_KV3djH-xWVrIvvPSKnL6bffQ",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 52.165
+  },
+  {
+   "name": "verify",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 8.429
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0001,
+  "findymail_finds": 2,
+  "prospeo_finds": 0,
+  "anymailfinder_finds": 0,
+  "total_usd": 0.0333
+ },
+ "timings": {
+  "total_seconds": 82.976,
+  "by_stage": {
+   "roster": 7.517,
+   "rank": 14.865,
+   "convention": 0.0,
+   "finders": 52.165,
+   "verify": 8.429
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-wp8-davidjdecker-com-people.csv",
+  "finds_jsonl": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-wp8-davidjdecker-com-finds.jsonl",
+  "budget": {
+   "cap_usd": 2.0,
+   "spent_usd": 0.0333,
+   "by_kind": {
+    "roster_profile": 0.0,
+    "profile_resolve": 0.0,
+    "catch_all_probe": 0.0,
+    "findymail_find": 0.0332,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0,
+    "verify": 0.0001
+   }
+  },
+  "accounts": [
+   {
+    "domain": "davidjdecker.com",
+    "roster": 14,
+    "picked": 5,
+    "emailable": 2
+   }
+  ],
+  "conventions": {
+   "davidjdecker.com": "first"
+  },
+  "catch_all": {
+   "davidjdecker.com": "No"
+  },
+  "attio_writes": [
+   {
+    "domain": "davidjdecker.com",
+    "email_convention": "first",
+    "catch_all": "No",
+    "written": [
+     "email_convention",
+     "catch_all"
+    ],
+    "skipped": []
+   }
+  ]
+ }
+}

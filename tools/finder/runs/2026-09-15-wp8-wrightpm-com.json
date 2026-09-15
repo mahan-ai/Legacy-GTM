@@ -1,0 +1,206 @@
+{
+ "tool": "finder",
+ "run_id": "2026-09-15-wp8-wrightpm-com",
+ "label": "wp8-wrightpm.com",
+ "started": "2026-09-15T08:17:52Z",
+ "ended": "2026-09-15T08:19:04Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "roster",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.439
+  },
+  {
+   "name": "rank",
+   "arrived": 16,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "person:wrightpm.com:ACwAAAUQWBQBIbaxkBb85QS1Xfzr2-vd4OiGxY0",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:wrightpm.com:ACwAACgf0rwBk2fYGuT48zWJtn25R5jsCokrd1I",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:wrightpm.com:ACwAAAwZ_gkBcoH21zcTkI5HGo9TVxCQs4tqG8s",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:wrightpm.com:ACwAADPh9RABKtESeBGKzHPD1ey-uS1achOAxVY",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:wrightpm.com:ACwAABxEAlQBSWVT_AKT9_VymWA5bSe2cTjR62E",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:wrightpm.com:ACwAACbkSQYB6RqUB23ZMQ3BrnjqaRJ4pOEMPCE",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:wrightpm.com:ACwAACTmr6EBTdfvmiegPRdUViZBASmwuT2TrqI",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:wrightpm.com:ACwAAAqn8kYB3XGc0t1QUqLkFJncVKn68s-BX2g",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:wrightpm.com:ACwAAFHnYM8B9XF84gefFI3Wj0ibQr0NW3_2Wdk",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:wrightpm.com:ACwAAB6ZDQwBimt3z2qdiPbrayb3I7AmrilgVss",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:wrightpm.com:ACwAAF0l71sB4BhdB_Wi2Q9ZuFZAoT-FeHsbmXA",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:wrightpm.com:ACwAAAfkVOQBGCRnoTA0JaAX3Lo3rj6ON_hVgXE",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 19.805
+  },
+  {
+   "name": "convention",
+   "arrived": 4,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "person:wrightpm.com:ACwAAC3tdCUB9c1rwmrxXz2W4w7Rh92uuAD8Kuk",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "person:wrightpm.com:ACwAAAw9ZNEBtJr1rlRUn0ualELUmAKAVXoIBZQ",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "person:wrightpm.com:ACwAAGcfd_kBJMNSKTtP-2QdNJ_mz5cYIUyI14A",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "person:wrightpm.com:ACwAAEyth-EB6NaflIr3D0kBLeRvRVfohPiu39A",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "finders",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "person:wrightpm.com:ACwAAEyth-EB6NaflIr3D0kBLeRvRVfohPiu39A",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 26.039
+  },
+  {
+   "name": "verify",
+   "arrived": 3,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "person:wrightpm.com:ACwAAC3tdCUB9c1rwmrxXz2W4w7Rh92uuAD8Kuk",
+     "reason": "verify:invalid",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 7.581
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0161,
+  "findymail_finds": 2,
+  "prospeo_finds": 1,
+  "anymailfinder_finds": 0,
+  "total_usd": 0.0658
+ },
+ "timings": {
+  "total_seconds": 60.864,
+  "by_stage": {
+   "roster": 7.439,
+   "rank": 19.805,
+   "convention": 0.0,
+   "finders": 26.039,
+   "verify": 7.581
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-wp8-wrightpm-com-people.csv",
+  "finds_jsonl": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-wp8-wrightpm-com-finds.jsonl",
+  "budget": {
+   "cap_usd": 2.0,
+   "spent_usd": 0.0658,
+   "by_kind": {
+    "roster_profile": 0.0,
+    "profile_resolve": 0.016,
+    "catch_all_probe": 0.0,
+    "findymail_find": 0.0332,
+    "prospeo_find": 0.0166,
+    "anymailfinder_find": 0.0,
+    "verify": 0.0001
+   }
+  },
+  "accounts": [
+   {
+    "domain": "wrightpm.com",
+    "roster": 16,
+    "picked": 4,
+    "emailable": 3
+   }
+  ],
+  "conventions": {
+   "wrightpm.com": "first"
+  },
+  "catch_all": {
+   "wrightpm.com": "No"
+  },
+  "attio_writes": [
+   {
+    "domain": "wrightpm.com",
+    "email_convention": "first",
+    "catch_all": "No",
+    "written": [
+     "email_convention",
+     "catch_all"
+    ],
+    "skipped": []
+   }
+  ]
+ }
+}

@@ -1,0 +1,171 @@
+{
+ "tool": "finder",
+ "run_id": "2026-09-15-wp8-phoenixpropertymgmt-com",
+ "label": "wp8-phoenixpropertymgmt.com",
+ "started": "2026-09-15T08:08:52Z",
+ "ended": "2026-09-15T08:10:34Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "roster",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.674
+  },
+  {
+   "name": "rank",
+   "arrived": 9,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "person:phoenixpropertymgmt.com:ACwAAAFDivkBsty449NV3ZKevPICk5RyJ1UUZbE",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:phoenixpropertymgmt.com:ACwAABiswaEB0tS5NFrgyvMW7P4rbKG7C0DRUW0",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:phoenixpropertymgmt.com:ACwAADTkEF8BSzgE8pQMNagzh3cAgWdvsSfBJy0",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:phoenixpropertymgmt.com:ACwAAB2m5EkBglmGaPKpRGQlUDjmzImMpLbhjk0",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:phoenixpropertymgmt.com:ACwAAApRYMcBYz01F4QeVoxWlY7WKzw2N8yBOTg",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:phoenixpropertymgmt.com:ACwAAAwzt3QBLOKkyfmH3EsOXikJw4bM_CPasus",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:phoenixpropertymgmt.com:ACwAAEGnNugBKiBrWlQYDccylnzbCE0kMDsk3K4",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 19.27
+  },
+  {
+   "name": "convention",
+   "arrived": 2,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "person:phoenixpropertymgmt.com:ACwAACwPNOABwqJLkagenlDulIM4ttxvXoBobOo",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "person:phoenixpropertymgmt.com:ACwAAAd9PxMB1T8z6HHpbjay6ydWFIpHDGQsa6M",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "finders",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "person:phoenixpropertymgmt.com:ACwAAAd9PxMB1T8z6HHpbjay6ydWFIpHDGQsa6M",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "person:phoenixpropertymgmt.com:ACwAACwPNOABwqJLkagenlDulIM4ttxvXoBobOo",
+     "reason": "finder:off_domain",
+     "detail": ""
+    }
+   ],
+   "seconds": 41.422
+  },
+  {
+   "name": "verify",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.527
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.004,
+  "findymail_finds": 1,
+  "prospeo_finds": 0,
+  "anymailfinder_finds": 0,
+  "total_usd": 0.0207
+ },
+ "timings": {
+  "total_seconds": 75.893,
+  "by_stage": {
+   "roster": 7.674,
+   "rank": 19.27,
+   "convention": 0.0,
+   "finders": 41.422,
+   "verify": 7.527
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-wp8-phoenixpropertymgmt-com-people.csv",
+  "finds_jsonl": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-wp8-phoenixpropertymgmt-com-finds.jsonl",
+  "budget": {
+   "cap_usd": 2.0,
+   "spent_usd": 0.0207,
+   "by_kind": {
+    "roster_profile": 0.0,
+    "profile_resolve": 0.004,
+    "catch_all_probe": 0.0,
+    "findymail_find": 0.0166,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0,
+    "verify": 0.0001
+   }
+  },
+  "accounts": [
+   {
+    "domain": "phoenixpropertymgmt.com",
+    "roster": 9,
+    "picked": 2,
+    "emailable": 1
+   }
+  ],
+  "conventions": {
+   "phoenixpropertymgmt.com": "flast"
+  },
+  "catch_all": {
+   "phoenixpropertymgmt.com": "Unknown"
+  },
+  "attio_writes": [
+   {
+    "domain": "phoenixpropertymgmt.com",
+    "email_convention": "flast",
+    "catch_all": "Unknown",
+    "written": [
+     "email_convention",
+     "catch_all"
+    ],
+    "skipped": []
+   }
+  ]
+ }
+}

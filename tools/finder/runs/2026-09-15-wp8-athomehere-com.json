@@ -1,0 +1,190 @@
+{
+ "tool": "finder",
+ "run_id": "2026-09-15-wp8-athomehere-com",
+ "label": "wp8-athomehere.com",
+ "started": "2026-09-15T07:59:20Z",
+ "ended": "2026-09-15T08:01:00Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "roster",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.509
+  },
+  {
+   "name": "rank",
+   "arrived": 11,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "person:athomehere.com:ACwAADYAuSMBKfxO1_h9zTmVtQ_X123ogS9qAzU",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:athomehere.com:ACwAAEzdW3cBFhHby6J1_vj8j9cQFoHqd-HwSR0",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:athomehere.com:ACwAABgwE3MB8vh4HpkvGwPnRAPyL1w6wjfzTtM",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:athomehere.com:ACwAABhYCewBupXDo7ofPU10yCtuzW7iNaEdjGU",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:athomehere.com:ACwAAD57mNgBsGr2dBoxxwJep6IxNlawxeqAEic",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 25.363
+  },
+  {
+   "name": "convention",
+   "arrived": 6,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "person:athomehere.com:ACwAAGGGtqMB7H142iJb7XrL2jnRDX9ZkjuK8Hk",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "person:athomehere.com:ACwAABifJ4sBcG5xpDvah4kMGzI_5_iuZxyj49o",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "person:athomehere.com:ACwAAEsMUwIBZGTHsR-WJvrBCL1m-b3vbSby1XQ",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "person:athomehere.com:ACwAAECA4ocBbuvoZSI6Wt6aDZ4ckuIXxWoYR2k",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "person:athomehere.com:ACwAADb2D8YBqAs0lIYAUdALbyRy5m14QZbczsU",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "person:athomehere.com:ACwAADxMz_oBEwc1eDEfxLd91sPYAeOG2yzt38o",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "finders",
+   "arrived": 6,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "person:athomehere.com:ACwAAGGGtqMB7H142iJb7XrL2jnRDX9ZkjuK8Hk",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "person:athomehere.com:ACwAAEsMUwIBZGTHsR-WJvrBCL1m-b3vbSby1XQ",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "person:athomehere.com:ACwAAECA4ocBbuvoZSI6Wt6aDZ4ckuIXxWoYR2k",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "person:athomehere.com:ACwAADxMz_oBEwc1eDEfxLd91sPYAeOG2yzt38o",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 41.968
+  },
+  {
+   "name": "verify",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 8.498
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0001,
+  "findymail_finds": 2,
+  "prospeo_finds": 0,
+  "anymailfinder_finds": 0,
+  "total_usd": 0.0333
+ },
+ "timings": {
+  "total_seconds": 83.338,
+  "by_stage": {
+   "roster": 7.509,
+   "rank": 25.363,
+   "convention": 0.0,
+   "finders": 41.968,
+   "verify": 8.498
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-wp8-athomehere-com-people.csv",
+  "finds_jsonl": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-wp8-athomehere-com-finds.jsonl",
+  "budget": {
+   "cap_usd": 2.0,
+   "spent_usd": 0.0333,
+   "by_kind": {
+    "roster_profile": 0.0,
+    "profile_resolve": 0.0,
+    "catch_all_probe": 0.0,
+    "findymail_find": 0.0332,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0,
+    "verify": 0.0001
+   }
+  },
+  "accounts": [
+   {
+    "domain": "athomehere.com",
+    "roster": 11,
+    "picked": 6,
+    "emailable": 2
+   }
+  ],
+  "conventions": {
+   "athomehere.com": "first"
+  },
+  "catch_all": {
+   "athomehere.com": "No"
+  },
+  "attio_writes": [
+   {
+    "domain": "athomehere.com",
+    "email_convention": "first",
+    "catch_all": "No",
+    "written": [
+     "email_convention",
+     "catch_all"
+    ],
+    "skipped": []
+   }
+  ]
+ }
+}

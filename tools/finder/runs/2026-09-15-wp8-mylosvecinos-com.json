@@ -1,0 +1,147 @@
+{
+ "tool": "finder",
+ "run_id": "2026-09-15-wp8-mylosvecinos-com",
+ "label": "wp8-mylosvecinos.com",
+ "started": "2026-09-15T08:13:04Z",
+ "ended": "2026-09-15T08:13:19Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "roster",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.12
+  },
+  {
+   "name": "rank",
+   "arrived": 11,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "person:mylosvecinos.com:ACwAAAdG-ysBVUFHgNAHtZDOmb2MbvlWn-mvc5o",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:mylosvecinos.com:ACwAADal5gkBI8nlCsT_ggdiu05Z8y19HRU886A",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:mylosvecinos.com:ACwAAEim8ZAB0b6L7_ALn9mnwcxNRGbMxdqTjW4",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:mylosvecinos.com:ACwAAFE4BBsBgNlG_sz7C98-A8ywdlnu40nYXLc",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:mylosvecinos.com:ACwAACYnZ40BGMIrKVLbviYw_E2dxREmAzrxNEo",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:mylosvecinos.com:ACwAAAs5K08BrgTTk5hkgADUZrX5Mz70COJgpb8",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:mylosvecinos.com:ACwAABFPHQQBtOCaskBHEKLZR-BabpfqEK74Ymw",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:mylosvecinos.com:ACwAAFUI_98BbMcMEenssuIOoVcoX_ylpet4xqc",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:mylosvecinos.com:ACwAAE80yzYBYpXGPFGHxToKGCgxI_Bi8xJFZY8",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:mylosvecinos.com:ACwAAFrfyJsB8IF6rnvKtC3qxhF6RkiEyodBees",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:mylosvecinos.com:ACwAAGEmum8BMOazoZcWCxCcoR1fqou_Ctkc14Q",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.002
+  },
+  {
+   "name": "convention",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "finders",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "verify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.053,
+  "findymail_finds": 0,
+  "prospeo_finds": 0,
+  "anymailfinder_finds": 0,
+  "total_usd": 0.053
+ },
+ "timings": {
+  "total_seconds": 13.122,
+  "by_stage": {
+   "roster": 13.12,
+   "rank": 0.002,
+   "convention": 0.0,
+   "finders": 0.0,
+   "verify": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-wp8-mylosvecinos-com-people.csv",
+  "finds_jsonl": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-wp8-mylosvecinos-com-finds.jsonl",
+  "budget": {
+   "cap_usd": 2.0,
+   "spent_usd": 0.053,
+   "by_kind": {
+    "roster_profile": 0.053
+   }
+  },
+  "accounts": [
+   {
+    "domain": "mylosvecinos.com",
+    "roster": 11,
+    "picked": 0,
+    "emailable": 0
+   }
+  ],
+  "conventions": {},
+  "catch_all": {},
+  "attio_writes": []
+ }
+}

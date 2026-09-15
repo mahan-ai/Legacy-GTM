@@ -1,0 +1,181 @@
+{
+ "tool": "finder",
+ "run_id": "2026-09-15-wp8-wflrealestate-com",
+ "label": "wp8-wflrealestate.com",
+ "started": "2026-09-15T07:54:35Z",
+ "ended": "2026-09-15T07:55:34Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "roster",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.537
+  },
+  {
+   "name": "rank",
+   "arrived": 13,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "person:wflrealestate.com:ACwAABaY6hUBQK7GIWEVq_O1j3-y1SOXz54rmss",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:wflrealestate.com:ACwAABIMMAsBTqv4Hga0DgqScYkdqKH_rNOz6q0",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:wflrealestate.com:ACwAACPy14EBr-elQ163zWk9MDvx0PWEPXFLcbg",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:wflrealestate.com:ACwAACgjeYMBPrBBAmVLo7W-F7frVc1zqMS24FU",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:wflrealestate.com:ACwAAAIiJSABlxUhC0j9DiaYeJuGwCURLQGDTT4",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:wflrealestate.com:ACwAAC1Flm0BUaZQVh-1E2OsD3XpAnIOVOb9iYs",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:wflrealestate.com:ACwAAB4dNUcBl1Azt2fIhtkOciz-dffgcLUOv7Q",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:wflrealestate.com:ACwAAAM02EYBE7N9c54wxyPZHgk4r1VMgAg9cD0",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:wflrealestate.com:ACwAAFjt7t4BUkpTdSXf3hJVCij3FNafOREfwf0",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:wflrealestate.com:ACwAADVbQboB3sFz3ucWSMb6oy18renzTksTRVY",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:wflrealestate.com:ACwAABM6nmwBnjoLdDlupMfUUqBkhtNjDxMX8Qg",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:wflrealestate.com:ACwAAB9iRRwBjQLGT58QD9vOkXMJjjZ5K8R6pUo",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 19.047
+  },
+  {
+   "name": "convention",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "person:wflrealestate.com:ACwAAADgz-4BI7psp5DVlfKiOYn9r60eaA7JPfo",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "finders",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "person:wflrealestate.com:ACwAAADgz-4BI7psp5DVlfKiOYn9r60eaA7JPfo",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 22.396
+  },
+  {
+   "name": "verify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "findymail_finds": 0,
+  "prospeo_finds": 0,
+  "anymailfinder_finds": 0,
+  "total_usd": 0.0
+ },
+ "timings": {
+  "total_seconds": 48.98,
+  "by_stage": {
+   "roster": 7.537,
+   "rank": 19.047,
+   "convention": 0.0,
+   "finders": 22.396,
+   "verify": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-wp8-wflrealestate-com-people.csv",
+  "finds_jsonl": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-wp8-wflrealestate-com-finds.jsonl",
+  "budget": {
+   "cap_usd": 2.0,
+   "spent_usd": 0.0,
+   "by_kind": {
+    "roster_profile": 0.0,
+    "profile_resolve": 0.0,
+    "catch_all_probe": 0.0,
+    "findymail_find": 0.0,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0
+   }
+  },
+  "accounts": [
+   {
+    "domain": "wflrealestate.com",
+    "roster": 13,
+    "picked": 1,
+    "emailable": 0
+   }
+  ],
+  "conventions": {},
+  "catch_all": {
+   "wflrealestate.com": "No"
+  },
+  "attio_writes": [
+   {
+    "domain": "wflrealestate.com",
+    "email_convention": null,
+    "catch_all": "No",
+    "written": [
+     "catch_all"
+    ],
+    "skipped": []
+   }
+  ]
+ }
+}

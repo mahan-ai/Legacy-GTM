@@ -1,0 +1,195 @@
+{
+ "tool": "finder",
+ "run_id": "2026-09-15-wp8-sugaroak-com",
+ "label": "wp8-sugaroak.com",
+ "started": "2026-09-15T08:14:10Z",
+ "ended": "2026-09-15T08:15:20Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "roster",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.478
+  },
+  {
+   "name": "rank",
+   "arrived": 15,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "person:sugaroak.com:ACwAAAI6nVYBB5DzvRoGjbYWhYtSj2Te08LMu5g",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:sugaroak.com:ACwAAANyEBcBqY0PeKStXt87r9VKx8MAQYSyB3I",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:sugaroak.com:ACwAAAGfO-4Bh1t5tmW9RGDi_C6rS-kiHgsjdiw",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:sugaroak.com:ACwAAAnyYRsBlhJz5rfXzds5jwT7L0NeAhaV-xU",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:sugaroak.com:ACwAAAI5QDUB6QmuzwwmQUr25Z4SsbU55vt3gsk",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:sugaroak.com:ACwAAAX2YIoBoT3ON9EKVQxUNiEhespCc-TKJ7U",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:sugaroak.com:ACwAABUl7-cBH7lsN_8Trfhh92Vsu19mxIm-6DI",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:sugaroak.com:ACwAACbKNLABySiiDXqX45OmjqDkmyjAdDnbugA",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:sugaroak.com:ACwAAAWbgcUBX7D7cWpXxzwiGGmdCOf2AIIVjRw",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:sugaroak.com:ACwAAByb5MYByNeW91ZUgoKUL5bY9IEs4OmU3OE",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:sugaroak.com:ACwAAAh0Q10B1yrj9LqtH2RNfHvxZp5EygKLvQc",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:sugaroak.com:ACwAAByM9FEBEfqriq0c4W032twlVucRHng5Q8o",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 19.123
+  },
+  {
+   "name": "convention",
+   "arrived": 3,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "person:sugaroak.com:ACwAAD4oHr0BO9zpSvDrrdiaNmJPn5_VhZYJISs",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "person:sugaroak.com:ACwAAAE9Vl4BzUgkzY_R7Vt1y1RLLQooKSIER1k",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "person:sugaroak.com:ACwAAAX-XQIBEyZf4UvUMgdEemtcmSxpmzInmJ8",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "finders",
+   "arrived": 3,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "person:sugaroak.com:ACwAAAX-XQIBEyZf4UvUMgdEemtcmSxpmzInmJ8",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 17.905
+  },
+  {
+   "name": "verify",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.762
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0731,
+  "findymail_finds": 2,
+  "prospeo_finds": 0,
+  "anymailfinder_finds": 0,
+  "total_usd": 0.1063
+ },
+ "timings": {
+  "total_seconds": 58.268,
+  "by_stage": {
+   "roster": 13.478,
+   "rank": 19.123,
+   "convention": 0.0,
+   "finders": 17.905,
+   "verify": 7.762
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-wp8-sugaroak-com-people.csv",
+  "finds_jsonl": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-wp8-sugaroak-com-finds.jsonl",
+  "budget": {
+   "cap_usd": 2.0,
+   "spent_usd": 0.1063,
+   "by_kind": {
+    "roster_profile": 0.065,
+    "profile_resolve": 0.008,
+    "catch_all_probe": 0.0,
+    "findymail_find": 0.0332,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0,
+    "verify": 0.0001
+   }
+  },
+  "accounts": [
+   {
+    "domain": "sugaroak.com",
+    "roster": 15,
+    "picked": 3,
+    "emailable": 2
+   }
+  ],
+  "conventions": {
+   "sugaroak.com": "flast"
+  },
+  "catch_all": {
+   "sugaroak.com": "No"
+  },
+  "attio_writes": [
+   {
+    "domain": "sugaroak.com",
+    "email_convention": "flast",
+    "catch_all": "No",
+    "written": [
+     "email_convention",
+     "catch_all"
+    ],
+    "skipped": []
+   }
+  ]
+ }
+}

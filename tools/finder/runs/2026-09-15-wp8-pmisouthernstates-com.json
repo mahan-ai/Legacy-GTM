@@ -1,0 +1,125 @@
+{
+ "tool": "finder",
+ "run_id": "2026-09-15-wp8-pmisouthernstates-com",
+ "label": "wp8-pmisouthernstates.com",
+ "started": "2026-09-15T07:46:00Z",
+ "ended": "2026-09-15T07:46:50Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "roster",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.252
+  },
+  {
+   "name": "rank",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "person:pmisouthernstates.com:ACwAAAfHWrABDA3Bk-8ONiWsgaTVbUW5inoU31c",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 18.491
+  },
+  {
+   "name": "convention",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "person:pmisouthernstates.com:ACwAAGxr_RsBEGIxTA3kyoqKUkVKyKIxvp1n0T0",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "finders",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 6.393
+  },
+  {
+   "name": "verify",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "person:pmisouthernstates.com:ACwAAGxr_RsBEGIxTA3kyoqKUkVKyKIxvp1n0T0",
+     "reason": "verify:catch_all",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 7.125
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0021,
+  "findymail_finds": 1,
+  "prospeo_finds": 0,
+  "anymailfinder_finds": 0,
+  "total_usd": 0.0186
+ },
+ "timings": {
+  "total_seconds": 39.261,
+  "by_stage": {
+   "roster": 7.252,
+   "rank": 18.491,
+   "convention": 0.0,
+   "finders": 6.393,
+   "verify": 7.125
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-wp8-pmisouthernstates-com-people.csv",
+  "finds_jsonl": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-wp8-pmisouthernstates-com-finds.jsonl",
+  "budget": {
+   "cap_usd": 2.0,
+   "spent_usd": 0.0186,
+   "by_kind": {
+    "roster_profile": 0.0,
+    "profile_resolve": 0.0,
+    "catch_all_probe": 0.002,
+    "findymail_find": 0.0166,
+    "verify": 0.0001
+   }
+  },
+  "accounts": [
+   {
+    "domain": "pmisouthernstates.com",
+    "roster": 2,
+    "picked": 1,
+    "emailable": 1
+   }
+  ],
+  "conventions": {},
+  "catch_all": {
+   "pmisouthernstates.com": "Yes"
+  },
+  "attio_writes": [
+   {
+    "domain": "pmisouthernstates.com",
+    "email_convention": null,
+    "catch_all": "Yes",
+    "written": [
+     "catch_all"
+    ],
+    "skipped": []
+   }
+  ]
+ }
+}

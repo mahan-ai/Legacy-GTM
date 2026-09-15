@@ -1,0 +1,182 @@
+{
+ "tool": "finder",
+ "run_id": "2026-09-15-wp8-bospremierprop-com",
+ "label": "wp8-bospremierprop.com",
+ "started": "2026-09-15T07:52:37Z",
+ "ended": "2026-09-15T07:53:16Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "roster",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.454
+  },
+  {
+   "name": "rank",
+   "arrived": 14,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "person:bospremierprop.com:ACwAAALyffUBdQYGM-dkoICudBNRcAwGD4b38_Q",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:bospremierprop.com:ACwAAARybvkBNSTrYzgK2xlvSzehQZ5R5dxEaKw",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:bospremierprop.com:ACwAAAFDDU4BVmE-9869Sfn_LsRkqHO_TXc4uZ0",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:bospremierprop.com:ACwAAAKekY4BICbXt7VBZ4r8nPHZawDh110VQpI",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:bospremierprop.com:ACwAABUEqGIBkefOgS5qikjHEo6JUbjP5qM3Mv8",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:bospremierprop.com:ACwAAAFy__oBNShMjpymz47BbSizU5-R2yuUdqA",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:bospremierprop.com:ACwAAASD0cgBfgW1XTvvfGlYYDIIo_ro4hRlE3U",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:bospremierprop.com:ACwAAAECmgIB87wssrHYCBIBSEnvQlfJhP83fhU",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:bospremierprop.com:ACwAAAKv2PcBdthfonyhKOp5vCzRad6lm_YNDFk",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:bospremierprop.com:ACwAAAOSiI8BsFR67peCiTj9EULSuvX3as06b0M",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:bospremierprop.com:ACwAAAFJmvABo_PdbyjuwaDjWXMN1tHZqapjIo8",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:bospremierprop.com:ACwAAA2JO5wBb7WvPBXDkStfG0ygQUh_nb6ApHU",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:bospremierprop.com:ACwAABCy1BoBtUmtyQg7_gv4EXnwSsP6gFfkYR0",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 13.11
+  },
+  {
+   "name": "convention",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "person:bospremierprop.com:ACwAAAF8wu8BhChlsW0puzuf5gMMlGjiPc7cC3o",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "finders",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.239
+  },
+  {
+   "name": "verify",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.391
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0001,
+  "findymail_finds": 1,
+  "prospeo_finds": 0,
+  "anymailfinder_finds": 0,
+  "total_usd": 0.0167
+ },
+ "timings": {
+  "total_seconds": 29.194,
+  "by_stage": {
+   "roster": 7.454,
+   "rank": 13.11,
+   "convention": 0.0,
+   "finders": 1.239,
+   "verify": 7.391
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-wp8-bospremierprop-com-people.csv",
+  "finds_jsonl": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-wp8-bospremierprop-com-finds.jsonl",
+  "budget": {
+   "cap_usd": 2.0,
+   "spent_usd": 0.0167,
+   "by_kind": {
+    "roster_profile": 0.0,
+    "profile_resolve": 0.0,
+    "catch_all_probe": 0.0,
+    "findymail_find": 0.0166,
+    "verify": 0.0001
+   }
+  },
+  "accounts": [
+   {
+    "domain": "bospremierprop.com",
+    "roster": 14,
+    "picked": 1,
+    "emailable": 1
+   }
+  ],
+  "conventions": {
+   "bospremierprop.com": "first"
+  },
+  "catch_all": {
+   "bospremierprop.com": "No"
+  },
+  "attio_writes": [
+   {
+    "domain": "bospremierprop.com",
+    "email_convention": "first",
+    "catch_all": "No",
+    "written": [
+     "email_convention",
+     "catch_all"
+    ],
+    "skipped": []
+   }
+  ]
+ }
+}

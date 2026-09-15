@@ -1,0 +1,136 @@
+{
+ "tool": "finder",
+ "run_id": "2026-09-15-wp8-evansrealty-net",
+ "label": "wp8-evansrealty.net",
+ "started": "2026-09-15T08:19:05Z",
+ "ended": "2026-09-15T08:20:29Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "roster",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.029
+  },
+  {
+   "name": "rank",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "person:evansrealty.net:ACwAABRKBKIBErhqLyyD4wklC21itkvk5gHWF4o",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:evansrealty.net:ACwAABlj4twBh1aPSYtZjGutmjSUvRIxCKyXRCk",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:evansrealty.net:ACwAAB-VpQgBFB6yCxkZfvz12Iaqa8PsNzdWtUU",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 18.577
+  },
+  {
+   "name": "convention",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "person:evansrealty.net:ACwAAAeYmE4BQb6IgBdCflzQCw9Oe0V74o0ir_o",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "finders",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "person:evansrealty.net:ACwAAAeYmE4BQb6IgBdCflzQCw9Oe0V74o0ir_o",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 37.12
+  },
+  {
+   "name": "verify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "findymail_finds": 0,
+  "prospeo_finds": 0,
+  "anymailfinder_finds": 0,
+  "total_usd": 0.0
+ },
+ "timings": {
+  "total_seconds": 68.726,
+  "by_stage": {
+   "roster": 13.029,
+   "rank": 18.577,
+   "convention": 0.0,
+   "finders": 37.12,
+   "verify": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-wp8-evansrealty-net-people.csv",
+  "finds_jsonl": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-wp8-evansrealty-net-finds.jsonl",
+  "budget": {
+   "cap_usd": 2.0,
+   "spent_usd": 0.0,
+   "by_kind": {
+    "roster_profile": 0.0,
+    "profile_resolve": 0.0,
+    "catch_all_probe": 0.0,
+    "findymail_find": 0.0,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0
+   }
+  },
+  "accounts": [
+   {
+    "domain": "evansrealty.net",
+    "roster": 4,
+    "picked": 1,
+    "emailable": 0
+   }
+  ],
+  "conventions": {},
+  "catch_all": {
+   "evansrealty.net": "No"
+  },
+  "attio_writes": [
+   {
+    "domain": "evansrealty.net",
+    "email_convention": null,
+    "catch_all": "No",
+    "written": [
+     "catch_all"
+    ],
+    "skipped": []
+   }
+  ]
+ }
+}

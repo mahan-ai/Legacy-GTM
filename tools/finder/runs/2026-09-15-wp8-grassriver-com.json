@@ -1,0 +1,185 @@
+{
+ "tool": "finder",
+ "run_id": "2026-09-15-wp8-grassriver-com",
+ "label": "wp8-grassriver.com",
+ "started": "2026-09-15T08:12:43Z",
+ "ended": "2026-09-15T08:14:35Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "roster",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.203
+  },
+  {
+   "name": "rank",
+   "arrived": 12,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "person:grassriver.com:ACwAADLNfBgBWh-4IBAiMmEpDXEukQ7gpYe1pt8",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:grassriver.com:ACwAABLTUMEBR8cVAHvyDwqcwmZmr_CZsCKyp2c",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:grassriver.com:ACwAAA9oDKsB4aJi-Y5WCeLtiwMPx7mx-JnXy1o",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:grassriver.com:ACwAAACdkKEB8swn3Tj-p1e0DNS4QO-UOBra1RE",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:grassriver.com:ACwAACRbCGwB8nTdU4mqfAadyPFSNbLzZ0Pc8j4",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:grassriver.com:ACwAAAwC1lIBL_eRUVDn3qpHoHX72yzK3oQuTJE",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:grassriver.com:ACwAAAHons8B50GgygZy4yQqHskVflt-muc8OBY",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:grassriver.com:ACwAADNlffQB5brR2ofAS4IX7CioLw8GnhjtuGU",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 19.267
+  },
+  {
+   "name": "convention",
+   "arrived": 4,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "person:grassriver.com:ACwAABmhipIBVBWf-RIe_owJEEIxmaDdsr67_sE",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "person:grassriver.com:ACwAAB3M1KUBl-kp-2Tj-lIWhdrzenpgphQ1KLg",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "person:grassriver.com:ACwAACCBg6gBf_srxrtyVvQ2wT5fzU8dSevw5qo",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "person:grassriver.com:ACwAAB60encBqCoS5eDHpklJIiBqJKHPEQ8ucXo",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "finders",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "person:grassriver.com:ACwAABmhipIBVBWf-RIe_owJEEIxmaDdsr67_sE",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "person:grassriver.com:ACwAAB60encBqCoS5eDHpklJIiBqJKHPEQ8ucXo",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 55.255
+  },
+  {
+   "name": "verify",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.462
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.014,
+  "findymail_finds": 2,
+  "prospeo_finds": 0,
+  "anymailfinder_finds": 0,
+  "total_usd": 0.0473
+ },
+ "timings": {
+  "total_seconds": 95.187,
+  "by_stage": {
+   "roster": 13.203,
+   "rank": 19.267,
+   "convention": 0.0,
+   "finders": 55.255,
+   "verify": 7.462
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-wp8-grassriver-com-people.csv",
+  "finds_jsonl": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-wp8-grassriver-com-finds.jsonl",
+  "budget": {
+   "cap_usd": 2.0,
+   "spent_usd": 0.0473,
+   "by_kind": {
+    "roster_profile": 0.0,
+    "profile_resolve": 0.012,
+    "catch_all_probe": 0.002,
+    "findymail_find": 0.0332,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0,
+    "verify": 0.0001
+   }
+  },
+  "accounts": [
+   {
+    "domain": "grassriver.com",
+    "roster": 12,
+    "picked": 4,
+    "emailable": 2
+   }
+  ],
+  "conventions": {
+   "grassriver.com": "flast"
+  },
+  "catch_all": {
+   "grassriver.com": "No"
+  },
+  "attio_writes": [
+   {
+    "domain": "grassriver.com",
+    "email_convention": "flast",
+    "catch_all": "No",
+    "written": [
+     "email_convention",
+     "catch_all"
+    ],
+    "skipped": []
+   }
+  ]
+ }
+}

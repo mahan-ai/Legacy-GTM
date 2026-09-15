@@ -1,0 +1,205 @@
+{
+ "tool": "finder",
+ "run_id": "2026-09-15-wp8-detpro-com",
+ "label": "wp8-detpro.com",
+ "started": "2026-09-15T08:18:01Z",
+ "ended": "2026-09-15T08:19:09Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "roster",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.119
+  },
+  {
+   "name": "rank",
+   "arrived": 16,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "person:detpro.com:ACwAAALtmy4B675jqPBz0yZXIyvCFwNsT9Df7wA",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:detpro.com:ACwAACagUnMBgLfPQ6obRGjvQWLu_AOdI9PdMlA",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:detpro.com:ACwAAAFXejUBP1n1fmRgGOJgAi1YTGo-tZXQhec",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:detpro.com:ACwAAEE5nX0BVAIBLTcPLD3GGxImQEI0Suo4kaQ",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:detpro.com:ACwAAFwpKY0ByCa6TJKMXWTKMZ24H_HuHf9fpRE",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:detpro.com:ACwAACUGl2oBaYOVLvzyPU3PH8lkfBTLzeu51Cw",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:detpro.com:ACwAACdOrUoBWtdkpMohakjLnFaNNT3gpzKv_ig",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:detpro.com:ACwAADmQX5EB7pFj2XAwoLmZagNyaTfWghhJlTs",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:detpro.com:ACwAAAVUQTUBOk4uQ0DaXv_NiHTMuGiQ5jUUuNc",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:detpro.com:ACwAAAKSvNgBhvlxwPsh_J8GWNNtbGq3NmPnRyY",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:detpro.com:ACwAAAgYPL8B_yrPr2QhAYqSukHnXuhWYQm4Fps",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:detpro.com:ACwAAFq-t1YBCVAAsjvXr0T44l8P1vPnD8S6rkI",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:detpro.com:ACwAAAdf1PcBiE3ejvPo8hvpRwZ96m7A-cnkUsA",
+     "reason": "rank:left_company",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 19.261
+  },
+  {
+   "name": "convention",
+   "arrived": 3,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "person:detpro.com:ACwAAAPMeLcBdlYdE8fedf8Faz1mBZ6dZvRtD20",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "person:detpro.com:ACwAACb672gB3RdVICWDjTS1MxbDSGoXY8uahys",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "person:detpro.com:ACwAAFyTSvcBBbwvuEu6agunDSTvqHouoW3XP_I",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "finders",
+   "arrived": 3,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "person:detpro.com:ACwAACb672gB3RdVICWDjTS1MxbDSGoXY8uahys",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "person:detpro.com:ACwAAFyTSvcBBbwvuEu6agunDSTvqHouoW3XP_I",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 17.294
+  },
+  {
+   "name": "verify",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.471
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.068,
+  "findymail_finds": 1,
+  "prospeo_finds": 0,
+  "anymailfinder_finds": 0,
+  "total_usd": 0.0847
+ },
+ "timings": {
+  "total_seconds": 57.145,
+  "by_stage": {
+   "roster": 13.119,
+   "rank": 19.261,
+   "convention": 0.0,
+   "finders": 17.294,
+   "verify": 7.471
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-wp8-detpro-com-people.csv",
+  "finds_jsonl": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-wp8-detpro-com-finds.jsonl",
+  "budget": {
+   "cap_usd": 2.0,
+   "spent_usd": 0.0847,
+   "by_kind": {
+    "roster_profile": 0.068,
+    "profile_resolve": 0.0,
+    "catch_all_probe": 0.0,
+    "findymail_find": 0.0166,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0,
+    "verify": 0.0001
+   }
+  },
+  "accounts": [
+   {
+    "domain": "detpro.com",
+    "roster": 16,
+    "picked": 3,
+    "emailable": 1
+   }
+  ],
+  "conventions": {
+   "detpro.com": "flast"
+  },
+  "catch_all": {
+   "detpro.com": "No"
+  },
+  "attio_writes": [
+   {
+    "domain": "detpro.com",
+    "email_convention": "flast",
+    "catch_all": "No",
+    "written": [
+     "email_convention",
+     "catch_all"
+    ],
+    "skipped": []
+   }
+  ]
+ }
+}

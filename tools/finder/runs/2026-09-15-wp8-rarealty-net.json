@@ -1,0 +1,200 @@
+{
+ "tool": "finder",
+ "run_id": "2026-09-15-wp8-rarealty-net",
+ "label": "wp8-rarealty.net",
+ "started": "2026-09-15T07:51:18Z",
+ "ended": "2026-09-15T07:52:50Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "roster",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.531
+  },
+  {
+   "name": "rank",
+   "arrived": 15,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "person:rarealty.net:ACwAAAHeeiQBfm0sEPrlw2yIaKT5IBA4CBi068k",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:rarealty.net:ACwAAAL6q5IBF5jwg4WdLHBNUMjMX2OVWrFojeA",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:rarealty.net:ACwAAAypQv0BdgGFXbMu77ZHW-d-g7ncDUOTy9w",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:rarealty.net:ACwAADfSkCcBfYLyrmsQKW-gREANEnsrMyQh3Gs",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:rarealty.net:ACwAAB6RNhwBQu6DF8kr2jBuOYpAHTGn_0l-HHQ",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:rarealty.net:ACwAAAP83nIBo15qWu0X75pKm058RmD8jGvy94E",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:rarealty.net:ACwAAAe05R8Bun6myGb4F-9po0KVpUpdqAvY4sU",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:rarealty.net:ACwAABXeZ8UBsI6e7r4Q07QHZMNfqx8KDZWZERw",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:rarealty.net:ACwAAB7cU08BA1ajpBDgIn36SaI_VLLUnl_48Fk",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:rarealty.net:ACwAAAc4CxYBQYGaCGax_3hzN4mEnBlQBVEtHwQ",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:rarealty.net:ACwAAD_MIlMBd2TP6Xt5VriQ2EyTGreYFRKE2e0",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:rarealty.net:ACwAAA8Qx2IBKUvENdvYuvO0Hu_DfmaUvxCtnW0",
+     "reason": "rank:left_company",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 18.943
+  },
+  {
+   "name": "convention",
+   "arrived": 3,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "person:rarealty.net:ACwAAAh1bEwBfcBJUKV7QscBcnx9p9pb9fy4Rng",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "person:rarealty.net:ACwAAC2vTrEBj3f8epN0gf5tDiaVNY18U1P55II",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "person:rarealty.net:ACwAAAbwaIoBOg00icHAf4dzhIVhJvh7nRjIpvo",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "finders",
+   "arrived": 3,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "person:rarealty.net:ACwAAAh1bEwBfcBJUKV7QscBcnx9p9pb9fy4Rng",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "person:rarealty.net:ACwAAC2vTrEBj3f8epN0gf5tDiaVNY18U1P55II",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 41.296
+  },
+  {
+   "name": "verify",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.255
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0021,
+  "findymail_finds": 1,
+  "prospeo_finds": 0,
+  "anymailfinder_finds": 0,
+  "total_usd": 0.0186
+ },
+ "timings": {
+  "total_seconds": 81.025,
+  "by_stage": {
+   "roster": 13.531,
+   "rank": 18.943,
+   "convention": 0.0,
+   "finders": 41.296,
+   "verify": 7.255
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-wp8-rarealty-net-people.csv",
+  "finds_jsonl": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-wp8-rarealty-net-finds.jsonl",
+  "budget": {
+   "cap_usd": 2.0,
+   "spent_usd": 0.0186,
+   "by_kind": {
+    "roster_profile": 0.0,
+    "profile_resolve": 0.0,
+    "catch_all_probe": 0.002,
+    "findymail_find": 0.0166,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0,
+    "verify": 0.0001
+   }
+  },
+  "accounts": [
+   {
+    "domain": "rarealty.net",
+    "roster": 15,
+    "picked": 3,
+    "emailable": 1
+   }
+  ],
+  "conventions": {
+   "rarealty.net": "first"
+  },
+  "catch_all": {
+   "rarealty.net": "No"
+  },
+  "attio_writes": [
+   {
+    "domain": "rarealty.net",
+    "email_convention": "first",
+    "catch_all": "No",
+    "written": [
+     "email_convention",
+     "catch_all"
+    ],
+    "skipped": []
+   }
+  ]
+ }
+}

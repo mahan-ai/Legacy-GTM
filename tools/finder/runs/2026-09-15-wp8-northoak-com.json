@@ -1,0 +1,208 @@
+{
+ "tool": "finder",
+ "run_id": "2026-09-15-wp8-northoak-com",
+ "label": "wp8-northoak.com",
+ "started": "2026-09-15T08:19:09Z",
+ "ended": "2026-09-15T08:20:30Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "roster",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.286
+  },
+  {
+   "name": "rank",
+   "arrived": 15,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "person:northoak.com:ACwAAFf8zoIBLclWYnuiBSaT0UXMob3hApXvR_w",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:northoak.com:ACwAAAjQ_d0Br9PSnIT7icSdcC3rYq8hQLaX45s",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:northoak.com:ACwAAAlfDwMBAiCBluz4npe-14lsZBscQtd3M94",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:northoak.com:ACwAAGMGs_gBudLQDB9PY4BzVZCbYzJkFFFmcNs",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:northoak.com:ACwAABOLHrsBx5XBIGegermIk0RJyJZ1QRIyidc",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:northoak.com:ACwAAF3nzk4BMlJSB0Hn85FbCozQsxk2maeDNEA",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:northoak.com:ACwAADaT5FcB99dpe6Pg9f26xk0XUyfwIDmUT8Q",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:northoak.com:ACwAAB0cy5QB91cGh1E-ptm8SvDyr7jgrKdyalI",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:northoak.com:ACwAAEInw1UB1mnQHkLKUZhbLczhVmsvhNhjnGQ",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:northoak.com:ACwAADEBcYIBpqBI8L-MaW-CFSijK565jCI7tTc",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:northoak.com:ACwAAAItek0BOs4_pNgUmb0cFde_BLcfopRg74g",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 24.844
+  },
+  {
+   "name": "convention",
+   "arrived": 4,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "person:northoak.com:ACwAAAHS3wMBDBVMCnX4BaGhilIijlL4L-JemMc",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "person:northoak.com:ACwAACFmzzQBdUvySLGRLnBlnrnqIHZBR477kgo",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "person:northoak.com:ACwAAFPR4twBrJGJ2GKUI-az-sIqM71UZoFXxfE",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "person:northoak.com:ACwAADs_NwcB1YXerD_H2L1LeKWrEhHLxYly2gU",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "finders",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "person:northoak.com:ACwAACFmzzQBdUvySLGRLnBlnrnqIHZBR477kgo",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 25.051
+  },
+  {
+   "name": "verify",
+   "arrived": 3,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "person:northoak.com:ACwAAAHS3wMBDBVMCnX4BaGhilIijlL4L-JemMc",
+     "reason": "verify:catch_all",
+     "detail": ""
+    },
+    {
+     "id": "person:northoak.com:ACwAAFPR4twBrJGJ2GKUI-az-sIqM71UZoFXxfE",
+     "reason": "verify:catch_all",
+     "detail": ""
+    },
+    {
+     "id": "person:northoak.com:ACwAADs_NwcB1YXerD_H2L1LeKWrEhHLxYly2gU",
+     "reason": "verify:catch_all",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 8.283
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0161,
+  "findymail_finds": 3,
+  "prospeo_finds": 0,
+  "anymailfinder_finds": 0,
+  "total_usd": 0.0658
+ },
+ "timings": {
+  "total_seconds": 71.464,
+  "by_stage": {
+   "roster": 13.286,
+   "rank": 24.844,
+   "convention": 0.0,
+   "finders": 25.051,
+   "verify": 8.283
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-wp8-northoak-com-people.csv",
+  "finds_jsonl": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-wp8-northoak-com-finds.jsonl",
+  "budget": {
+   "cap_usd": 2.0,
+   "spent_usd": 0.0658,
+   "by_kind": {
+    "roster_profile": 0.0,
+    "profile_resolve": 0.016,
+    "catch_all_probe": 0.0,
+    "findymail_find": 0.0498,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0,
+    "verify": 0.0001
+   }
+  },
+  "accounts": [
+   {
+    "domain": "northoak.com",
+    "roster": 15,
+    "picked": 4,
+    "emailable": 3
+   }
+  ],
+  "conventions": {},
+  "catch_all": {
+   "northoak.com": "Yes"
+  },
+  "attio_writes": [
+   {
+    "domain": "northoak.com",
+    "email_convention": null,
+    "catch_all": "Yes",
+    "written": [
+     "catch_all"
+    ],
+    "skipped": []
+   }
+  ]
+ }
+}

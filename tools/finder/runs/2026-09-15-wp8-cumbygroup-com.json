@@ -1,0 +1,152 @@
+{
+ "tool": "finder",
+ "run_id": "2026-09-15-wp8-cumbygroup-com",
+ "label": "wp8-cumbygroup.com",
+ "started": "2026-09-15T07:58:57Z",
+ "ended": "2026-09-15T07:59:50Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "roster",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.357
+  },
+  {
+   "name": "rank",
+   "arrived": 8,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "person:cumbygroup.com:ACwAAENzgbEBPPLkDucHHnmilj27iGFBiAYt8Gc",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:cumbygroup.com:ACwAAEqdhJIBu1i4hBEUicKw9vD4Uniumi5RCt0",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:cumbygroup.com:ACwAADClZtkBV1zUaBf41od013_uUoosiNfaFmk",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:cumbygroup.com:ACwAABMDEKQBdDsKoivs6-7FFgTzuIVr7Fw9jz4",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:cumbygroup.com:ACwAABi49-IBr4alpuUXyGgnw8PtfIMfkRXBs6w",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:cumbygroup.com:ACwAADwZPbkBzPO84LwgDW23YXc4dIc5aEPgobg",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 13.5
+  },
+  {
+   "name": "convention",
+   "arrived": 2,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "person:cumbygroup.com:ACwAAB13a7sB5Uy7-LQF5yc1I29slgVy8xTJaKw",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "person:cumbygroup.com:ACwAADi5zGEBwQj-__QQemzc6MLx0vVMBY36fRI",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "finders",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 8.58
+  },
+  {
+   "name": "verify",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.254
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0001,
+  "findymail_finds": 2,
+  "prospeo_finds": 0,
+  "anymailfinder_finds": 0,
+  "total_usd": 0.0333
+ },
+ "timings": {
+  "total_seconds": 36.691,
+  "by_stage": {
+   "roster": 7.357,
+   "rank": 13.5,
+   "convention": 0.0,
+   "finders": 8.58,
+   "verify": 7.254
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-wp8-cumbygroup-com-people.csv",
+  "finds_jsonl": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-wp8-cumbygroup-com-finds.jsonl",
+  "budget": {
+   "cap_usd": 2.0,
+   "spent_usd": 0.0333,
+   "by_kind": {
+    "roster_profile": 0.0,
+    "profile_resolve": 0.0,
+    "catch_all_probe": 0.0,
+    "findymail_find": 0.0332,
+    "verify": 0.0001
+   }
+  },
+  "accounts": [
+   {
+    "domain": "cumbygroup.com",
+    "roster": 8,
+    "picked": 2,
+    "emailable": 2
+   }
+  ],
+  "conventions": {
+   "cumbygroup.com": "flast"
+  },
+  "catch_all": {
+   "cumbygroup.com": "No"
+  },
+  "attio_writes": [
+   {
+    "domain": "cumbygroup.com",
+    "email_convention": "flast",
+    "catch_all": "No",
+    "written": [
+     "email_convention",
+     "catch_all"
+    ],
+    "skipped": []
+   }
+  ]
+ }
+}

@@ -1,0 +1,208 @@
+{
+ "tool": "finder",
+ "run_id": "2026-09-15-wp8-sylopm-com",
+ "label": "wp8-sylopm.com",
+ "started": "2026-09-15T08:24:21Z",
+ "ended": "2026-09-15T08:25:49Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "roster",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.406
+  },
+  {
+   "name": "rank",
+   "arrived": 14,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "person:sylopm.com:ACwAABEILiYBaPpj3jxOr3qaV7uVIhxDlrS0b_0",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:sylopm.com:ACwAABGj11oB7WFzrBN1vxHxX7eq2zzZcXX_cUs",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:sylopm.com:ACwAAFLOqAwBmbW8nvyqWrIN3cqmv-4mALGu0o4",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:sylopm.com:ACwAACV565sBD14AcTNz3lhNk47M6Ub5KRDDYQU",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:sylopm.com:ACwAAEpF8IsBsl1Ez1KK8pjDyVjUiuIi0AKfGr4",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:sylopm.com:ACwAADYL9Q8B7j94tyT4kDuf0qypUlvoGJ_kcqg",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:sylopm.com:ACwAADixMwoBA7Y0oC-YltCOWvsVztUQctiwN0A",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 21.166
+  },
+  {
+   "name": "convention",
+   "arrived": 7,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "person:sylopm.com:ACwAADnTvJEB3aBU5K36DPIFhnkDV3zaeNEL5nQ",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "person:sylopm.com:ACwAABbG_b4BmsKhHJmGnjWeSCzwx751Jxvu5Ss",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "person:sylopm.com:ACwAAC9_tAUBP_L_ts83q144LyJOq3YLZcyN_00",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "person:sylopm.com:ACwAABVIAEQB8Ss7k6F5j-s4VVqEh1uAVIlmG7k",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "person:sylopm.com:ACwAAFDAMwwBmQEWzs1cn8Z8-7Pul3N3U0NVBqg",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "person:sylopm.com:ACwAAAO4LosBxZN24GHJ9w-o7FrE8A3B_A5pmjY",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "person:sylopm.com:ACwAADKH8NwB4IEEceZF_0zqn7fuJza2fXinoRo",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "finders",
+   "arrived": 7,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "person:sylopm.com:ACwAAC9_tAUBP_L_ts83q144LyJOq3YLZcyN_00",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "person:sylopm.com:ACwAADKH8NwB4IEEceZF_0zqn7fuJza2fXinoRo",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 56.291
+  },
+  {
+   "name": "verify",
+   "arrived": 5,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "person:sylopm.com:ACwAADnTvJEB3aBU5K36DPIFhnkDV3zaeNEL5nQ",
+     "reason": "verify:error",
+     "detail": "ERROR: POST /acts/vulnv~email-validator/runs -> 403: {\n  \"error\": {\n    \"type\": \"platform-feature-disabled\",\n    \"message\": \"Monthly usage hard limit exceeded\"\n  }\n}"
+    },
+    {
+     "id": "person:sylopm.com:ACwAABbG_b4BmsKhHJmGnjWeSCzwx751Jxvu5Ss",
+     "reason": "verify:error",
+     "detail": "ERROR: POST /acts/vulnv~email-validator/runs -> 403: {\n  \"error\": {\n    \"type\": \"platform-feature-disabled\",\n    \"message\": \"Monthly usage hard limit exceeded\"\n  }\n}"
+    },
+    {
+     "id": "person:sylopm.com:ACwAABVIAEQB8Ss7k6F5j-s4VVqEh1uAVIlmG7k",
+     "reason": "verify:error",
+     "detail": "ERROR: POST /acts/vulnv~email-validator/runs -> 403: {\n  \"error\": {\n    \"type\": \"platform-feature-disabled\",\n    \"message\": \"Monthly usage hard limit exceeded\"\n  }\n}"
+    },
+    {
+     "id": "person:sylopm.com:ACwAAFDAMwwBmQEWzs1cn8Z8-7Pul3N3U0NVBqg",
+     "reason": "verify:error",
+     "detail": "ERROR: POST /acts/vulnv~email-validator/runs -> 403: {\n  \"error\": {\n    \"type\": \"platform-feature-disabled\",\n    \"message\": \"Monthly usage hard limit exceeded\"\n  }\n}"
+    },
+    {
+     "id": "person:sylopm.com:ACwAAAO4LosBxZN24GHJ9w-o7FrE8A3B_A5pmjY",
+     "reason": "verify:error",
+     "detail": "ERROR: POST /acts/vulnv~email-validator/runs -> 403: {\n  \"error\": {\n    \"type\": \"platform-feature-disabled\",\n    \"message\": \"Monthly usage hard limit exceeded\"\n  }\n}"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.642
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.008,
+  "findymail_finds": 5,
+  "prospeo_finds": 0,
+  "anymailfinder_finds": 0,
+  "total_usd": 0.091
+ },
+ "timings": {
+  "total_seconds": 85.505,
+  "by_stage": {
+   "roster": 7.406,
+   "rank": 21.166,
+   "convention": 0.0,
+   "finders": 56.291,
+   "verify": 0.642
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-wp8-sylopm-com-people.csv",
+  "finds_jsonl": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-wp8-sylopm-com-finds.jsonl",
+  "budget": {
+   "cap_usd": 2.0,
+   "spent_usd": 0.091,
+   "by_kind": {
+    "roster_profile": 0.0,
+    "profile_resolve": 0.008,
+    "catch_all_probe": 0.0,
+    "findymail_find": 0.083,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0,
+    "verify": 0.0
+   }
+  },
+  "accounts": [
+   {
+    "domain": "sylopm.com",
+    "roster": 14,
+    "picked": 7,
+    "emailable": 5
+   }
+  ],
+  "conventions": {},
+  "catch_all": {
+   "sylopm.com": "Error"
+  },
+  "attio_writes": []
+ }
+}
