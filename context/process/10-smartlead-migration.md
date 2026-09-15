@@ -803,3 +803,26 @@ them in one run, before WP12 writes anything.
 - The module map and the gotchas: `tools/ingest/CLAUDE.md`
 - The test law every package signs: `context/process/e2e-tests.md`
 - Package 1's machine-readable spec: `context/process/wp-specs.json` → `WP10`
+
+## 6 · State of the migration (2026-09-16 00:47 Dubai)
+
+| Package | State | Proof |
+|---|---|---|
+| WP10 provider layer | done | `tools/ingest/test_provider.py` 57; parity run `2026-09-15-wp10-parity-2.json` |
+| WP11 Smartlead provider | done | 38 tests; live smoke `2026-09-15-smartlead-smoke-9.json`; variant probe `2026-09-15-smartlead-variant-probe.json` |
+| WP12 35 campaigns | **done** | `2026-09-15-campaign-reconcile-wp12-apply-adopt-apply.json`: 35 adopted, 35 configured, ids in column K; workspace holds exactly 35 |
+| WP13 fleet | built, waits for mailboxes | `2026-09-16-wp13-apply-2-apply.json`: configure 35 × `setup:no_active_senders`; `fleet report` 0 of 0 |
+| WP14 webhooks | **live** through the Vercel proxy | `2026-09-16-vercel-smartlead-smoke.json` (4/4); subscription 855794 (`-smartlead-webhook-repoint.json`) |
+| WP15 cutover | running (`workflows/wave-smartlead-15.js`) | Attio attributes created (`2026-09-15-schema-check-194826.json` 11/11) |
+
+What the live runs changed in the design above:
+
+- **A/B variants are written**, not dropped: `POST /campaigns/{id}/sequences` takes `seq_variants` (labels A, B, C) with `variant_distribution_type: MANUAL_EQUAL` per step; the GET returns `sequence_variants`. §2.1's single-variant assumption is retired; `campaign_reconcile --variant-policy` defaults to `all`.
+- **Schedule writes need `days_of_the_week`** (0 = Sunday; we send 1–5) besides the window and timezone; read-back lives under `scheduler_cron_value`.
+- **Re-runs adopt by name**: an empty column K plus exactly one same-name campaign is adopted (`match:adopted_by_name`); two same-name campaigns stop the row (`match:ambiguous_name`). This is what made the second apply safe after the first one created 35 campaigns and then failed on the schedule write.
+- **Ingress is the Vercel proxy** (`/api/webhook?source=smartlead&k=…`), not the Lambda Function URL: anonymous Function URL calls are refused account-wide before the function runs. §2.7's route is unchanged; only the public hop differs.
+- **Signature secret**: Smartlead documents `X-Smartlead-Signature` but not where the secret comes from and the create response carries none. The route runs token-only (`events:token_only_auth`) and flags any signature it cannot verify (`events:signature_unverified`) until a secret exists.
+- **Slack**: the positive-reply DM needs `SLACK_WEBHOOK_URL` in the Lambda environment; without it the Attio task and durable follow-up still happen.
+- **deploy.sh**: the `Variables={…}` shorthand breaks on values containing `=`; WP15 moves it to `--environment file://`.
+
+Still blocked outside the repo: mailboxes from Jay's platform (fleet configure, staggered starts, warmup), Luka's cutover go per batch, `SLACK_WEBHOOK_URL`, key rotation.
