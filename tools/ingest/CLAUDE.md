@@ -494,16 +494,27 @@ partial state, and enrollment history blocks re-entry.
   either receives nobody, and its segments stay queued until it is fixed.
 - **A campaign cloned by `campaign_reconcile.py` is born in Draft (status 0)
   and Draft campaigns never send** — Instantly accepts the leads and holds
-  them. Pre-flight refuses them (`status is Draft (0); must be Active (1) or
-  Paused (2)`), which is correct and must not be relaxed: a clone can carry a
-  perfect 57-inbox pool, the crm@ BCC and real copy and still be Draft, which
-  is exactly what three of the 35 campaigns were on 2026-09-15
-  (`sales/Ops/L2/Manager/11-250/triage-escalation`,
-  `sales/Ops/L2/Manager/11-250/owner-reporting`,
-  `content/Ops/L2/Manager/11-250/content`). The fix is one activate per
-  campaign in Instantly, never a code change — and **any campaign PATCH,
-  a rename included, pauses an active campaign**, so activate as the last
-  step after any edit and re-check with
+  them. **Push, then activate; a Draft is flagged, never failed; activation
+  is a go-step action never done by dispatch (2026-09-15).** Pre-flight used
+  to refuse a Draft outright (`status is Draft (0); must be Active (1) or
+  Paused (2)`) and that was called correct and not to be relaxed — but it
+  made every Draft clone permanently unsendable: Instantly itself refuses to
+  activate a campaign with no leads assigned ("The campaign must have leads
+  and email accounts assigned"), so failing the Draft before it ever
+  received a lead meant dispatch would route around it forever, waiting on
+  an activation that itself waits on the push this check was blocking. The
+  only possible order is push leads into the Draft, then activate it.
+  `judge_campaign` now treats status 0 as a flag,
+  `preflight:draft_needs_activation`, never a failure — every other
+  non-sendable status (Completed included) still fails exactly as before.
+  `Dispatcher.execute`'s report carries `needs_activation`: every Draft
+  campaign that received (or, dry run, would receive) at least one lead
+  this run, as `{campaign_id, name, pushed}` — the exact punch list for
+  which campaigns to activate next. Activation itself is still never done
+  here (`Instantly.update_campaign` refuses a `status` key outright) — one
+  activate per campaign in Instantly is a human/agent go-step action, and
+  **any campaign PATCH, a rename included, pauses an active campaign**, so
+  activate as the LAST step after any edit and re-check with
   `python3 -m tools.ingest.preflight CAMPAIGN_ID`.
 
 - **The campaign update route is `PATCH /api/v2/campaigns/{id}`.** POST and

@@ -808,8 +808,9 @@ def test_preflight_campaign() -> None:
           ("podcast", True, [3, 5, 0], 2))
 
     j = judge(_campaign(status=0))
-    check("draft fails", (any("Draft" in f for f in j["failures"]), j["checks"]["status"]),
-          (True, False))
+    check("draft is ok, flagged for activation",
+          (j["ok"], j["checks"]["status"], "preflight:draft_needs_activation" in j["flags"]),
+          (True, True, True))
     check("completed fails", judge(_campaign(status=3))["ok"], False)
     check("no status fails", judge(_campaign(status=None))["ok"], False)
 
@@ -857,7 +858,7 @@ def test_preflight_campaign() -> None:
     check("no em dash in campaign reasons", [r for r in reasons if _EM in r], [])
 
     clean = judge_campaign("cid-a", _campaign(), _ACCOUNTS)
-    broken = judge_campaign("cid-b", _campaign(status=0), _ACCOUNTS)
+    broken = judge_campaign("cid-b", _campaign(status=3), _ACCOUNTS)
     no_leads = {"checked": 1, "failures": [], "flags": [], "membership_checked": True}
     bad_leads = {**no_leads, "failures": [{"code": "x"}]}
     check("report ok", report({"cid-a": clean}, no_leads)["ok"], True)
@@ -1891,13 +1892,13 @@ def test_preflight_cli() -> None:
 
     inst = _FakeInstantly({"cid-a": campaign("cid-a", "podcast-invite"),
                            "cid-b": campaign("cid-b", "advisor-invite")})
-    inst._campaigns["cid-b"]["status"] = 0
+    inst._campaigns["cid-b"]["status"] = 3
     with _swap(preflight, Instantly=lambda *a, **k: inst):
         rc, rep = run(["cid-a"])
         check("cli: campaign branch passes", (rc, rep["ok"], "skipped" in rep["leads"]),
               (0, True, True))
         rc, rep = run(["cid-a", "cid-b", "cid-a"])
-        check("cli: campaign branch fails on the draft",
+        check("cli: campaign branch fails on the completed campaign",
               (rc, rep["ok"], sorted(rep["campaigns"])), (1, False, ["cid-a", "cid-b"]))
 
     four = [_person("p-1", "Dana", "Whitfield", "1@x1.com", company="c-1"),
@@ -2987,7 +2988,7 @@ def test_ledger_dispatch_stations() -> None:
     attio = _RaisingAttio(people, companies, [enr_exhausted, enr_alreadyenrolled, enr_cooling],
                           dry_run=True, ghost_entries=["p-ghost"], fail_person="p-failed")
     inst = _FakeInstantly({"cid-a": campaign("cid-a", "podcast-invite"),
-                           "cid-dead": campaign("cid-dead", "draft-campaign", status=0)},
+                           "cid-dead": campaign("cid-dead", "completed-campaign", status=3)},
                           membership={"in@x5.example": {"cid-other"}}, dry_run=True)
 
     sk_live = segment_key(p_onepercompanyA, by_id["co-live-1"])[0]
@@ -2999,10 +3000,13 @@ def test_ledger_dispatch_stations() -> None:
     routing = {
         sk_live: ["cid-a"],
         sk_icp: ["cid-a"],
-        # A campaign that EXISTS but is Draft (status 0) — the segment's only
-        # offer fails the campaign gate, same as if no campaign existed at
-        # all, but exercised here through a real judge_campaign failure
-        # rather than a bare "not found".
+        # A campaign that EXISTS but is Completed (status 3) — the segment's
+        # only offer fails the campaign gate, same as if no campaign existed
+        # at all, but exercised here through a real judge_campaign failure
+        # rather than a bare "not found". (Draft, status 0, no longer fails
+        # pre-flight as of 2026-09-15 — it flags
+        # `preflight:draft_needs_activation` instead — so a genuinely
+        # non-sendable status is what this fixture needs.)
         sk_dead: ["cid-dead"],
         sk_missingvar: {"campaigns": ["cid-a"], "require": ["custom_missing_field"]},
         # sk_unrouted intentionally absent -> route:unrouted_segment
@@ -3382,11 +3386,16 @@ def test_dispatch_exit_codes() -> None:
     def ok_campaign(cid="cid-ok"):
         return _campaign(id=cid, name="podcast/L4/Owner/11-250/podcast")
 
-    def draft_campaign(cid="cid-draft", token="triage-escalation"):
-        # The real 2026-09-15 failure: reconciled, BCC'd, 57 senders, never
-        # activated — status 0 (Draft), so Instantly would hold the leads
-        # and send nothing.
-        return _campaign(id=cid, status=0,
+    def dead_campaign(cid="cid-dead", token="triage-escalation"):
+        # A genuinely non-sendable campaign — Completed (status 3). This
+        # used to be status 0 (Draft), modelled on the real 2026-09-15
+        # failure (reconciled, BCC'd, 57 senders, never activated), but
+        # Draft no longer fails pre-flight as of 2026-09-15 — it flags
+        # `preflight:draft_needs_activation` instead, since the only way to
+        # ever activate a Draft clone is to push leads into it first. This
+        # fixture is testing "a campaign that fails pre-flight," so it needs
+        # a status that actually does.
+        return _campaign(id=cid, status=3,
                          name=f"sales/Ops/L2/Manager/11-250/{token}")
 
     def fakes(campaigns, people):
@@ -3394,10 +3403,10 @@ def test_dispatch_exit_codes() -> None:
                 _FakeInstantly(campaigns, membership={}, dry_run=True))
 
     # 1 · One campaign fails, its sibling takes the rest: exit 0.
-    attio, inst = fakes({"cid-ok": ok_campaign(), "cid-draft": draft_campaign()},
+    attio, inst = fakes({"cid-ok": ok_campaign(), "cid-dead": dead_campaign()},
                         good + [ava])
     code, err, persisted = _run_main_capture(
-        {key_ok: ["cid-ok"], key_bad: ["cid-draft"]}, attio, inst)
+        {key_ok: ["cid-ok"], key_bad: ["cid-dead"]}, attio, inst)
     check("routed around a failed campaign: exit 0", code, 0)
     check("routed around: stderr says so",
           "PRE-FLIGHT: 1 campaign problem(s) routed around" in err, True)
@@ -3406,10 +3415,10 @@ def test_dispatch_exit_codes() -> None:
     check("routed around: stderr does not cry FAILED", "PRE-FLIGHT FAILED" in err, False)
     pf = (persisted or {}).get("report", {}).get("preflight", {})
     check("persisted report carries preflight.campaigns",
-          sorted(pf.get("campaigns", {})), ["cid-draft", "cid-ok"])
+          sorted(pf.get("campaigns", {})), ["cid-dead", "cid-ok"])
     check("persisted report carries the failure text",
-          pf["campaigns"]["cid-draft"]["failures"],
-          ["status is Draft (0); must be Active (1) or Paused (2)"])
+          pf["campaigns"]["cid-dead"]["failures"],
+          ["status is Completed (3); must be Active (1) or Paused (2)"])
     check("persisted report: the good campaign still passed",
           pf["campaigns"]["cid-ok"]["ok"], True)
     check("persisted report: two people routed", persisted["report"]["routed"], 2)
@@ -3419,17 +3428,17 @@ def test_dispatch_exit_codes() -> None:
           [("p-9", "route:campaign_failed_preflight")])
 
     # 2 · Every routed campaign fails: nobody has anywhere to go, exit 1.
-    attio, inst = fakes({"cid-draft": draft_campaign(),
-                        "cid-draft2": draft_campaign("cid-draft2", "owner-reporting")},
+    attio, inst = fakes({"cid-dead": dead_campaign(),
+                        "cid-dead2": dead_campaign("cid-dead2", "owner-reporting")},
                         good + [ava])
     code, err, persisted = _run_main_capture(
-        {key_ok: ["cid-draft"], key_bad: ["cid-draft2"]}, attio, inst)
+        {key_ok: ["cid-dead"], key_bad: ["cid-dead2"]}, attio, inst)
     check("every campaign failed: exit 1", code, 1)
     check("every campaign failed: stderr says FAILED",
           "PRE-FLIGHT FAILED: 2 campaign problem(s), 0 lead failure(s)" in err, True)
     check("every campaign failed: both named in the persisted report",
           sorted((persisted or {})["report"]["preflight"]["campaigns"]),
-          ["cid-draft", "cid-draft2"])
+          ["cid-dead", "cid-dead2"])
     check("every campaign failed: queue never read",
           persisted["report"]["preflight"]["leads"].get("skipped"),
           "no campaign passed pre-flight; queue not read")

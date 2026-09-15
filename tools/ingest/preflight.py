@@ -143,7 +143,19 @@ def judge_campaign(cid: str, campaign: dict | None,
     status = campaign.get("status")
     out["status"] = status
     out["status_name"] = STATUS_NAME.get(status)
-    if status not in SENDABLE_STATUS:
+    if status == 0:
+        # A campaign cloned by campaign_reconcile is born Draft and Instantly
+        # refuses to activate a campaign with no leads assigned ("The
+        # campaign must have leads and email accounts assigned") — so the
+        # only possible order is push leads into the Draft, THEN activate
+        # it. Failing a never-sent Draft here made that order impossible:
+        # dispatch would route around it forever, waiting for an activation
+        # that itself waits on a push this check refused. Draft is flagged,
+        # never failed (2026-09-15); Completed (3) and every other
+        # non-sendable status still fail exactly as before — this branch
+        # only carves out status 0.
+        flags.append("preflight:draft_needs_activation")
+    elif status not in SENDABLE_STATUS:
         failures["status"].append(
             f"status is {STATUS_NAME.get(status, 'unknown')} ({status}); "
             f"must be Active (1) or Paused (2)")

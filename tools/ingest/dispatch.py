@@ -588,6 +588,11 @@ class Dispatcher:
                 # working.
                 "preflight": pf,
                 "planner_writeback": rep.get("planner_writeback"),
+                # Same reasoning as `preflight` just above: without this the
+                # go step's activation list would only ever exist in
+                # terminal scrollback, never survive to
+                # `tools/ingest/runs/<date>-<label>.json`.
+                "needs_activation": rep.get("needs_activation", []),
             }
             kwargs = dict(tool="ingest", label=label, ledger=led, started=started,
                          ended=ended, cost=cost, applied=not self.attio.dry_run,
@@ -640,6 +645,12 @@ class Dispatcher:
             "held_preflight": 0, "already_in_instantly": 0,
             "preflight": preflight.report(campaigns, None, capacity=capacity),
             "failures": [],
+            # Every Draft (status 0) campaign that received (or, in a dry
+            # run, would have received) at least one lead THIS run — the go
+            # step's punch list for which campaigns to activate now that
+            # they have leads. Empty here; the real loop below fills it in
+            # right before `report["pushed"]` is computed.
+            "needs_activation": [],
         }
         if not any(live_plan.values()):
             # Nothing can receive, so the queue is not worth reading — the
@@ -860,6 +871,23 @@ class Dispatcher:
 
         report["pushed"] = report["routed"] - self.instantly.pushes_skipped \
             if not self.instantly.dry_run else 0
+
+        # A Draft campaign is never failed by pre-flight (`preflight.
+        # judge_campaign`: `preflight:draft_needs_activation`), so `live_plan`
+        # can and does route leads into one — Instantly holds them but never
+        # sends until the campaign is activated, and Instantly itself
+        # refuses to activate a campaign with no leads. This is the list
+        # that closes the loop: exactly the Draft campaigns THIS run pushed
+        # at least one lead into (dry run counts too — `stats["routed"]` is
+        # every successful `_enroll_and_push` call, apply or dry), so the go
+        # step knows precisely which ids to activate next. Activation itself
+        # is never done here — see `Instantly.update_campaign`'s own
+        # never-activate guard and tools/ingest/CLAUDE.md.
+        report["needs_activation"] = [
+            {"campaign_id": cid, "name": stats["name"], "pushed": stats["routed"]}
+            for cid, stats in report["by_campaign"].items()
+            if campaigns.get(cid, {}).get("status") == 0 and stats["routed"] > 0
+        ]
         return _finish(report)
 
     def _enroll_and_push(self, q: Queued, campaign_id: str,

@@ -150,6 +150,15 @@ FLAGS: dict[str, frozenset[str]] = {
         'preflight:icp_flag',
         'preflight:verification_age_unknown',
         'preflight:account_unknown',
+        # A never-sent Draft (status 0) campaign — Instantly refuses to
+        # activate a campaign with no leads, so the only order is push then
+        # activate (2026-09-15). Campaign-level, not lead-level: it rides in
+        # `judge_campaign`'s own `flags` list and `dispatch.execute`'s
+        # `report['needs_activation']`, never through `Ledger.flag()` (no
+        # per-lead record id to hang it on) — registered here anyway so the
+        # code lives in the same closed vocabulary as every other pre-flight
+        # signal instead of floating outside it.
+        'preflight:draft_needs_activation',
     }),
     'push': frozenset(),
 }

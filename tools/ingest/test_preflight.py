@@ -976,8 +976,142 @@ def test_placeholder_copy_fails_the_campaign() -> None:
           any("COPY PENDING" in f for f in out["failures"]), True)
 
 
+def test_draft_campaign_flagged_not_failed() -> None:
+    """A campaign cloned by campaign_reconcile is born Draft (status 0) and
+    Instantly refuses to activate a campaign with no leads assigned — so the
+    only possible order is push, then activate. Draft must not fail
+    pre-flight; it is flagged `preflight:draft_needs_activation` so the go
+    step knows to activate it after the push (2026-09-15)."""
+    from .preflight import judge_campaign
+    draft = {
+        "id": "c-draft", "name": "Ops/l2/manager/11-250/owner-reporting", "status": 0,
+        "bcc_list": ["crm@naironai.com"], "email_list": ["a@x.example"],
+        "sequences": [{"steps": [{"delay": 0, "variants": [
+            {"subject": "quick one", "body": "hello there"}]}]}],
+    }
+    accounts = {"a@x.example": {"first_name": "A", "last_name": "B"}}
+    out = judge_campaign("c-draft", draft, accounts)
+    check("draft campaign: ok", out["ok"], True)
+    check("draft campaign: status check reads true", out["checks"]["status"], True)
+    check("draft campaign: no status failure at all", out["failures"], [])
+    check("draft campaign: carries the flag",
+          "preflight:draft_needs_activation" in out["flags"], True)
+    check("draft campaign: flag is a registered code",
+          "preflight:draft_needs_activation" in FLAGS["preflight"], True)
+
+
+def test_completed_campaign_still_fails() -> None:
+    """Completed (3) is a real terminal state, not a not-yet-activated one —
+    it must keep failing pre-flight exactly as before the Draft carve-out."""
+    from .preflight import judge_campaign
+    completed = {
+        "id": "c-done", "name": "Ops/l2/manager/11-250/owner-reporting", "status": 3,
+        "bcc_list": ["crm@naironai.com"], "email_list": ["a@x.example"],
+        "sequences": [{"steps": [{"delay": 0, "variants": [
+            {"subject": "quick one", "body": "hello there"}]}]}],
+    }
+    accounts = {"a@x.example": {"first_name": "A", "last_name": "B"}}
+    out = judge_campaign("c-done", completed, accounts)
+    check("completed campaign: not ok", out["ok"], False)
+    check("completed campaign: status failure present",
+          any("Completed" in f for f in out["failures"]), True)
+    check("completed campaign: no draft flag", out["flags"], [])
+
+
+def test_dispatch_needs_activation() -> None:
+    """`Dispatcher.execute`'s report exposes `needs_activation`: every Draft
+    campaign that received (or, dry run, would receive) at least one lead
+    this run — the go step's punch list for what to activate after the
+    push. Minimal duck-typed Attio/Instantly fakes, same shape as
+    `test_ingest.py`'s `_FakeAttio`/`_FakeInstantly` (this file stays
+    self-contained and does not import that one — see the module
+    docstring)."""
+    from .dispatch import Dispatcher, segment_key
+
+    class _FakeAttio:
+        def __init__(self, people, companies):
+            self.dry_run, self.writes_skipped = True, 0
+            self._records = {"people": list(people), "companies": list(companies),
+                             "campaign_enrollments": []}
+            self.entries = [{"parent_record_id": p["id"]["record_id"],
+                             "id": {"entry_id": "e-" + p["id"]["record_id"]}}
+                            for p in people]
+
+        def _request(self, method, path, body=None):
+            if method == "GET" and path == "/lists":
+                return {"data": [{"api_slug": "campaign_queue", "id": {"list_id": "L"}}]}
+            if method == "POST" and path == "/lists/L/entries/query":
+                return {"data": self.entries}
+            if method == "DELETE" and path.startswith("/lists/L/entries/"):
+                return {}
+            raise AssertionError(f"unexpected {method} {path}")
+
+        def by_ids(self, obj, ids):
+            ids = list(dict.fromkeys(i for i in ids if i))
+            have = {r["id"]["record_id"]: r for r in self._records[obj]}
+            return {i: have[i] for i in ids if i in have}
+
+        def referencing(self, obj, attribute, ids, target_object="people"):
+            return []
+
+        def create(self, obj, values):
+            self.writes_skipped += 1
+            return None
+
+    class _FakeInstantly:
+        def __init__(self, campaigns, accounts):
+            self.api_key, self.dry_run, self.pushes_skipped = "k", True, 0
+            self._campaigns, self._accounts = campaigns, accounts
+
+        def campaign(self, cid):
+            return self._campaigns.get(cid)
+
+        def accounts(self):
+            return dict(self._accounts)
+
+        def leads_by_email(self, emails):
+            return {}
+
+        def add_lead(self, cid, lead):
+            self.pushes_skipped += 1
+            return True
+
+    co = _company("co-na")
+    person = _person("p-na", company="co-na")
+    draft_campaign = {
+        "id": "cid-draft", "name": "Ops/l3/owner/11-250/triage-escalation", "status": 0,
+        "bcc_list": ["crm@naironai.com"], "email_list": ["a@x.example"],
+        "sequences": [{"steps": [{"delay": 0, "variants": [
+            {"subject": "quick question", "body": "hello there"}]}]}],
+    }
+    attio = _FakeAttio([person], [co])
+    inst = _FakeInstantly({"cid-draft": draft_campaign},
+                          {"a@x.example": {"first_name": "A", "last_name": "B"}})
+    d = Dispatcher(attio, inst, icp=_ICP)
+    key = segment_key(person, co)[0]
+    rep = d.execute({key: ["cid-draft"]})
+
+    check("draft campaign passes pre-flight (routed around no longer, WP: pushed instead)",
+          rep["preflight"]["campaigns"]["cid-draft"]["ok"], True)
+    check("one lead actually routed", rep["routed"], 1)
+    check("needs_activation lists the draft campaign with its push count",
+          rep["needs_activation"],
+          [{"campaign_id": "cid-draft", "name": draft_campaign["name"], "pushed": 1}])
+
+    # A Draft campaign nobody was routed into must not appear.
+    attio2 = _FakeAttio([], [])
+    inst2 = _FakeInstantly({"cid-draft": draft_campaign},
+                           {"a@x.example": {"first_name": "A", "last_name": "B"}})
+    d2 = Dispatcher(attio2, inst2, icp=_ICP)
+    rep2 = d2.execute({key: ["cid-draft"]})
+    check("no leads, no needs_activation entry", rep2["needs_activation"], [])
+
+
 TESTS = (
     test_placeholder_copy_fails_the_campaign,
+    test_draft_campaign_flagged_not_failed,
+    test_completed_campaign_still_fails,
+    test_dispatch_needs_activation,
     test_verification_age_days,
     test_judge_lead_no_gates_unchanged,
     test_judge_lead_account_state,
