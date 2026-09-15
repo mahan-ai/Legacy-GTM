@@ -55,3 +55,5 @@ All decisions with their date: `decisions.md`.
 - **Measured**: numbers exist from a real run on our accounts.
 - **Designed**: a decision was made and written down, no code.
 - **Proposed**: my suggestion, not yet decided by Luka.
+
+10. **Batches of 25 accounts, no more** (Luka, 2026-09-15). The day's KPI is the P per lane in the planner sheet; the loop works it 25 accounts at a time and repeats until E reaches P or supply runs out. Never a bigger batch, however far behind the KPI.

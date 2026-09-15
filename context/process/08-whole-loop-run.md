@@ -6,11 +6,19 @@ a send could happen; real where the design says the system writes anyway
 by stage, every stage balanced under the law (`e2e-tests.md`), posted to
 Luka; the push to Instantly waits for his "go".
 
+## Batch rule
+
+25 accounts per batch, never more (decisions.md, 2026-09-15). A day is a loop of
+batches: run the chain on 25, dispatch on the go, read E against P per lane,
+and start the next 25 while any lane is short and Available accounts remain.
+The 150-account finder run of 2026-09-15 predates this rule; its people sit on
+the bench and are consumed 25 accounts at a time from here on.
+
 ## The chain
 
 | # | Step | Command | Writes | Report |
 |---|---|---|---|---|
-| 1 | Find people at 25 Available accounts | `python3 -m tools.finder run --accounts 25 --label wp8` | Attio only with `--apply` (people + convention + catch-all); vendors are live and billed | `tools/finder/runs/<date>-wp8.json` + `<run>-people.csv` |
+| 1 | Find people at 25 Available accounts (cap 25) | `python3 -m tools.finder run --accounts 25 --label wp8` | Attio only with `--apply` (people + convention + catch-all); vendors are live and billed | `tools/finder/runs/<date>-wp8.json` + `<run>-people.csv` |
 | 2 | Ingest the finder CSV | `python3 -m tools.ingest.run run <people.csv> --source finder --no-llm --label wp8 [--apply]` | people/companies in Attio, bench and slice, queue entries | `tools/ingest/runs/<date>-wp8.json` |
 | 3 | Plan the day | `python3 -m tools.planner plan --accounts 25` | nothing (dry); `--apply` sets In sequence and writes E to the sheet only after a real dispatch | `tools/planner/runs/<date>-plan.json`, `-routing.json` |
 | 4 | Research the podcast / mentorship picks | `python3 -m tools.research prepare --from <plan> --label wp8` then the Claude Code agents write the hooks, then `ingest` and `stamp` (`--apply` stamps `hook_status`) | Attio `outreach_hook`, `hook_status` | `tools/research/runs/<date>-wp8*` |

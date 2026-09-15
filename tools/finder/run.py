@@ -423,10 +423,13 @@ def run_batch(*, accounts_n: int | None, account_domain: str | None, apply: bool
 # -------------------------------------------------------------------- CLI
 
 
+BATCH_CAP = 25  # accounts per batch, the hard rule of 2026-09-15
+
+
 def _parse_args(argv: list[str] | None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(prog='python3 -m tools.finder run')
     target = parser.add_mutually_exclusive_group(required=True)
-    target.add_argument('--accounts', type=int, help='pick N ICP accounts from Attio')
+    target.add_argument('--accounts', type=int, help='pick N ICP accounts from Attio (25 at most)')
     target.add_argument('--account', type=str, help='run a single account by domain')
     parser.add_argument('--apply', action='store_true',
                          help='write to Attio; default is dry run')
@@ -439,7 +442,13 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
                          help='replay mode: directory holding accounts_25.json, '
                               'zero network, every vendor client faked')
     parser.add_argument('--no-report', action='store_true', dest='no_report')
-    return parser.parse_args(argv)
+    args = parser.parse_args(argv)
+    if args.accounts is not None and args.accounts > BATCH_CAP:
+        # Luka, 2026-09-15: the loop works 25 accounts at a time, no more,
+        # however far behind the daily KPI it is (decisions.md).
+        parser.error(f'--accounts {args.accounts}: batches are {BATCH_CAP} accounts, no more '
+                     f'(context/process/decisions.md, 2026-09-15); run more batches instead')
+    return args
 
 
 def main(argv: list[str] | None = None) -> int:

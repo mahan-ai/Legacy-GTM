@@ -60,3 +60,4 @@ the answer as given. These override anything older in the process files.
 - 10:55: full authority to set the tab's live flags; 32 rows TRUE, content rows FALSE until the copy is approved.
 - 11:10: all 35 rows live, content included; content copy still pending, so content campaigns are refused by the routing check and by pre-flight until the copy is approved.
 - 11:15: the whole-loop e2e runs across all 35 campaigns; production launch of all 35 tonight (2026-09-15) on Luka's go.
+- 12:35: **batches of 25 accounts, no more.** The daily driver is the KPI (P per lane in the planner sheet); the loop runs find → ingest → plan → route → dispatch on 25 accounts at a time and repeats batches until E reaches P or Available accounts run out. Enforced in the finder and planner CLIs (--accounts > 25 refused).

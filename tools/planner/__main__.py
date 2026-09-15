@@ -34,6 +34,8 @@ and nothing below reads or forwards an environment variable.
 from __future__ import annotations
 
 import argparse
+
+BATCH_CAP = 25  # accounts per batch, the hard rule of 2026-09-15
 import json
 import os
 import sys
@@ -233,7 +235,13 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv=None) -> int:
-    args = build_parser().parse_args(argv)
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if getattr(args, 'accounts', None) is not None and args.accounts > BATCH_CAP:
+        # Luka, 2026-09-15: batches of 25 accounts, no more; the daily KPI is
+        # met by running more batches, never a bigger one (decisions.md).
+        parser.error(f'--accounts {args.accounts}: batches are {BATCH_CAP} accounts, no more '
+                     f'(context/process/decisions.md, 2026-09-15); run more batches instead')
     return args.func(args)
 
 
