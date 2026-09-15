@@ -1,0 +1,436 @@
+{
+  "tool": "smartlead-variant-probe",
+  "started": "2026-09-15T19:42:03Z",
+  "ended": "2026-09-15T19:42:07Z",
+  "campaign_id": "3964227",
+  "attempts": [
+    {
+      "shape": "A: seq_variants/MANUAL_EQUAL/wrapped",
+      "request_body": {
+        "sequences": [
+          {
+            "id": null,
+            "seq_number": 1,
+            "seq_delay_details": {
+              "delay_in_days": 0
+            },
+            "variant_distribution_type": "MANUAL_EQUAL",
+            "seq_variants": [
+              {
+                "subject": "probe A",
+                "email_body": "plain text body A {{first_name}}",
+                "variant_label": "A"
+              },
+              {
+                "subject": "probe B",
+                "email_body": "plain text body B {{first_name}}",
+                "variant_label": "B"
+              }
+            ]
+          },
+          {
+            "id": null,
+            "seq_number": 2,
+            "seq_delay_details": {
+              "delay_in_days": 3
+            },
+            "variant_distribution_type": "MANUAL_EQUAL",
+            "seq_variants": [
+              {
+                "subject": "",
+                "email_body": "follow-up A",
+                "variant_label": "A"
+              },
+              {
+                "subject": "",
+                "email_body": "follow-up B",
+                "variant_label": "B"
+              },
+              {
+                "subject": "",
+                "email_body": "follow-up C",
+                "variant_label": "C"
+              }
+            ]
+          },
+          {
+            "id": null,
+            "seq_number": 3,
+            "seq_delay_details": {
+              "delay_in_days": 5
+            },
+            "subject": "",
+            "email_body": "single-variant last step"
+          }
+        ]
+      },
+      "status": 200,
+      "response": {
+        "ok": true,
+        "data": {
+          "sequences": [
+            {
+              "seqNumber": 1,
+              "id": 10760988
+            },
+            {
+              "seqNumber": 2,
+              "id": 10760989
+            },
+            {
+              "seqNumber": 3,
+              "id": 10760990
+            }
+          ]
+        }
+      }
+    },
+    {
+      "shape": "A: seq_variants/MANUAL_EQUAL/wrapped + real ids (update round-trip)",
+      "request_body": {
+        "sequences": [
+          {
+            "id": 10760988,
+            "seq_number": 1,
+            "seq_delay_details": {
+              "delay_in_days": 0
+            },
+            "variant_distribution_type": "MANUAL_EQUAL",
+            "seq_variants": [
+              {
+                "subject": "probe A",
+                "email_body": "plain text body A {{first_name}}",
+                "variant_label": "A"
+              },
+              {
+                "subject": "probe B",
+                "email_body": "plain text body B {{first_name}}",
+                "variant_label": "B"
+              }
+            ]
+          },
+          {
+            "id": 10760989,
+            "seq_number": 2,
+            "seq_delay_details": {
+              "delay_in_days": 3
+            },
+            "variant_distribution_type": "MANUAL_EQUAL",
+            "seq_variants": [
+              {
+                "subject": "",
+                "email_body": "follow-up A",
+                "variant_label": "A"
+              },
+              {
+                "subject": "",
+                "email_body": "follow-up B",
+                "variant_label": "B"
+              },
+              {
+                "subject": "",
+                "email_body": "follow-up C",
+                "variant_label": "C"
+              }
+            ]
+          },
+          {
+            "id": 10760990,
+            "seq_number": 3,
+            "seq_delay_details": {
+              "delay_in_days": 5
+            },
+            "subject": "",
+            "email_body": "single-variant last step"
+          }
+        ]
+      },
+      "status": 200,
+      "response": {
+        "ok": true,
+        "data": {
+          "sequences": [
+            {
+              "seqNumber": 1,
+              "id": 10760988
+            },
+            {
+              "seqNumber": 2,
+              "id": 10760989
+            },
+            {
+              "seqNumber": 3,
+              "id": 10760990
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "readback": [
+    {
+      "id": 10760988,
+      "created_at": "2026-09-15T19:42:04.771Z",
+      "updated_at": "2026-09-15T19:42:04.771Z",
+      "email_campaign_id": 3964227,
+      "seq_number": 1,
+      "seq_delay_details": {
+        "delayInDays": 0,
+        "delay_in_days": 0
+      },
+      "subject": "",
+      "email_body": "",
+      "sequence_variants": [
+        {
+          "id": 7697787,
+          "created_at": "2026-09-15T19:42:04.771737+00:00",
+          "updated_at": "2026-09-15T19:42:04.771737+00:00",
+          "is_deleted": false,
+          "subject": "probe A",
+          "email_body": "plain text body A {{first_name}}",
+          "email_campaign_seq_id": 10760988,
+          "variant_label": "A",
+          "optional_email_body_1": null,
+          "variant_distribution_percentage": null,
+          "year": 2024,
+          "user_id": 651020
+        },
+        {
+          "id": 7697788,
+          "created_at": "2026-09-15T19:42:04.771737+00:00",
+          "updated_at": "2026-09-15T19:42:04.771737+00:00",
+          "is_deleted": false,
+          "subject": "probe B",
+          "email_body": "plain text body B {{first_name}}",
+          "email_campaign_seq_id": 10760988,
+          "variant_label": "B",
+          "optional_email_body_1": null,
+          "variant_distribution_percentage": null,
+          "year": 2024,
+          "user_id": 651020
+        }
+      ]
+    },
+    {
+      "id": 10760989,
+      "created_at": "2026-09-15T19:42:04.771Z",
+      "updated_at": "2026-09-15T19:42:04.771Z",
+      "email_campaign_id": 3964227,
+      "seq_number": 2,
+      "seq_delay_details": {
+        "delayInDays": 3,
+        "delay_in_days": 3
+      },
+      "subject": "",
+      "email_body": "",
+      "sequence_variants": [
+        {
+          "id": 7697789,
+          "created_at": "2026-09-15T19:42:04.771737+00:00",
+          "updated_at": "2026-09-15T19:42:04.771737+00:00",
+          "is_deleted": false,
+          "subject": "",
+          "email_body": "follow-up A",
+          "email_campaign_seq_id": 10760989,
+          "variant_label": "A",
+          "optional_email_body_1": null,
+          "variant_distribution_percentage": null,
+          "year": 2024,
+          "user_id": 651020
+        },
+        {
+          "id": 7697790,
+          "created_at": "2026-09-15T19:42:04.771737+00:00",
+          "updated_at": "2026-09-15T19:42:04.771737+00:00",
+          "is_deleted": false,
+          "subject": "",
+          "email_body": "follow-up B",
+          "email_campaign_seq_id": 10760989,
+          "variant_label": "B",
+          "optional_email_body_1": null,
+          "variant_distribution_percentage": null,
+          "year": 2024,
+          "user_id": 651020
+        },
+        {
+          "id": 7697791,
+          "created_at": "2026-09-15T19:42:04.771737+00:00",
+          "updated_at": "2026-09-15T19:42:04.771737+00:00",
+          "is_deleted": false,
+          "subject": "",
+          "email_body": "follow-up C",
+          "email_campaign_seq_id": 10760989,
+          "variant_label": "C",
+          "optional_email_body_1": null,
+          "variant_distribution_percentage": null,
+          "year": 2024,
+          "user_id": 651020
+        }
+      ]
+    },
+    {
+      "id": 10760990,
+      "created_at": "2026-09-15T19:42:04.771Z",
+      "updated_at": "2026-09-15T19:42:04.771Z",
+      "email_campaign_id": 3964227,
+      "seq_number": 3,
+      "seq_delay_details": {
+        "delayInDays": 5,
+        "delay_in_days": 5
+      },
+      "subject": "",
+      "email_body": "single-variant last step",
+      "sequence_variants": null
+    }
+  ],
+  "update_roundtrip": {
+    "attempted": true,
+    "ok": true,
+    "response": {
+      "ok": true,
+      "data": {
+        "sequences": [
+          {
+            "seqNumber": 1,
+            "id": 10760988
+          },
+          {
+            "seqNumber": 2,
+            "id": 10760989
+          },
+          {
+            "seqNumber": 3,
+            "id": 10760990
+          }
+        ]
+      }
+    },
+    "readback_after_update": [
+      {
+        "id": 10760988,
+        "created_at": "2026-09-15T19:42:04.771Z",
+        "updated_at": "2026-09-15T19:42:05.810Z",
+        "email_campaign_id": 3964227,
+        "seq_number": 1,
+        "seq_delay_details": {
+          "delayInDays": 0,
+          "delay_in_days": 0
+        },
+        "subject": "",
+        "email_body": "",
+        "sequence_variants": [
+          {
+            "id": 7697792,
+            "created_at": "2026-09-15T19:42:05.810155+00:00",
+            "updated_at": "2026-09-15T19:42:05.810155+00:00",
+            "is_deleted": false,
+            "subject": "probe A",
+            "email_body": "plain text body A {{first_name}}",
+            "email_campaign_seq_id": 10760988,
+            "variant_label": "A",
+            "optional_email_body_1": null,
+            "variant_distribution_percentage": null,
+            "year": 2024,
+            "user_id": 651020
+          },
+          {
+            "id": 7697793,
+            "created_at": "2026-09-15T19:42:05.810155+00:00",
+            "updated_at": "2026-09-15T19:42:05.810155+00:00",
+            "is_deleted": false,
+            "subject": "probe B",
+            "email_body": "plain text body B {{first_name}}",
+            "email_campaign_seq_id": 10760988,
+            "variant_label": "B",
+            "optional_email_body_1": null,
+            "variant_distribution_percentage": null,
+            "year": 2024,
+            "user_id": 651020
+          }
+        ]
+      },
+      {
+        "id": 10760989,
+        "created_at": "2026-09-15T19:42:04.771Z",
+        "updated_at": "2026-09-15T19:42:05.810Z",
+        "email_campaign_id": 3964227,
+        "seq_number": 2,
+        "seq_delay_details": {
+          "delayInDays": 3,
+          "delay_in_days": 3
+        },
+        "subject": "",
+        "email_body": "",
+        "sequence_variants": [
+          {
+            "id": 7697794,
+            "created_at": "2026-09-15T19:42:05.810155+00:00",
+            "updated_at": "2026-09-15T19:42:05.810155+00:00",
+            "is_deleted": false,
+            "subject": "",
+            "email_body": "follow-up A",
+            "email_campaign_seq_id": 10760989,
+            "variant_label": "A",
+            "optional_email_body_1": null,
+            "variant_distribution_percentage": null,
+            "year": 2024,
+            "user_id": 651020
+          },
+          {
+            "id": 7697795,
+            "created_at": "2026-09-15T19:42:05.810155+00:00",
+            "updated_at": "2026-09-15T19:42:05.810155+00:00",
+            "is_deleted": false,
+            "subject": "",
+            "email_body": "follow-up B",
+            "email_campaign_seq_id": 10760989,
+            "variant_label": "B",
+            "optional_email_body_1": null,
+            "variant_distribution_percentage": null,
+            "year": 2024,
+            "user_id": 651020
+          },
+          {
+            "id": 7697796,
+            "created_at": "2026-09-15T19:42:05.810155+00:00",
+            "updated_at": "2026-09-15T19:42:05.810155+00:00",
+            "is_deleted": false,
+            "subject": "",
+            "email_body": "follow-up C",
+            "email_campaign_seq_id": 10760989,
+            "variant_label": "C",
+            "optional_email_body_1": null,
+            "variant_distribution_percentage": null,
+            "year": 2024,
+            "user_id": 651020
+          }
+        ]
+      },
+      {
+        "id": 10760990,
+        "created_at": "2026-09-15T19:42:04.771Z",
+        "updated_at": "2026-09-15T19:42:05.810Z",
+        "email_campaign_id": 3964227,
+        "seq_number": 3,
+        "seq_delay_details": {
+          "delayInDays": 5,
+          "delay_in_days": 5
+        },
+        "subject": "",
+        "email_body": "single-variant last step",
+        "sequence_variants": null
+      }
+    ]
+  },
+  "plaintext_preserved": true,
+  "working_shape": "A: seq_variants/MANUAL_EQUAL/wrapped",
+  "deleted": true,
+  "delete_response": {
+    "ok": true
+  },
+  "notes": [
+    "create response: {'ok': True, 'id': 3964227, 'name': 'zz-probe-variants-2026-09-15', 'created_at': '2026-09-15T19:42:04.280Z'}",
+    "readback contains <p> tag: False",
+    "GET readback variant field name: sequence_variants"
+  ]
+}
