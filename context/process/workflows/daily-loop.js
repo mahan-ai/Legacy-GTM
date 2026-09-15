@@ -3,7 +3,7 @@ export const meta = {
   description: 'Run the outbound day as batches of 25 accounts until every lane meets its KPI: plan → refill → hooks (Sonnet swarm, Opus judge) → stamp → dispatch, ledgered at every step',
   phases: [{ title: 'Batch' }, { title: 'Hooks' }, { title: 'Dispatch' }, { title: 'KPI' }],
 }
-// args: { repo, date, apply: boolean, max_batches: number, label: string }
+// args: { repo, date, apply: boolean, max_batches: number, label: string, cohort?: path to a tab-separated cohort file (record id, domain, name) — when given the day is exactly one batch on those accounts }
 // The operator is a Claude Code session. Everything deterministic runs through
 // the tools' CLIs (each a ledger with a run report); only the hook writing and
 // judging are model work, done by subagents reading the research tool's prompt
@@ -23,7 +23,7 @@ const KPI = { type: 'object', required: ['lanes', 'met', 'supply_left'], propert
 
 const guard = `Work only inside ${R}. Secrets come from .env via "${env}" and are never printed. Batches are 25 accounts, never more (context/process/decisions.md). ${args.apply ? 'This run is APPROVED for --apply: the go is in the ledger.' : 'DRY RUN: never pass --apply to any command.'} Never activate a campaign, never delete anything in Instantly, never bypass a pre-flight failure. Every command you run is a ledger: read its run report, and if a stage does not balance, stop and report it instead of continuing. Do not commit.`
 
-const runBatch = (n) => agent(`You run batch ${n} of the day (${args.date}) in ${R}. Read tools/planner/CLAUDE.md and context/process/08-whole-loop-run.md first. Steps, in order, each through its CLI: (1) ${env} && python3 -m tools.planner plan --accounts 25 --label loop-${args.label}-b${n} → read the plan report; (2) if it filled fewer people than the lanes still need AND its refill file lists accounts, run the finder on those accounts (at most 25; 6 in parallel; ${args.apply ? '--apply' : 'dry, first 5 only'}): python3 -u -m tools.finder run --account DOMAIN ${APPLY} --label loop-${args.label}-b${n}-DOMAIN --cap-usd 2; concatenate their *-people.csv (same header) to tools/finder/runs/${args.date}-loop-${args.label}-b${n}-people.csv and run python3 -u -m tools.ingest.run run THAT.csv --source finder --no-llm ${APPLY} --label loop-${args.label}-b${n}; then re-run the plan; (3) run the plan once more with ${APPLY || 'no --apply'} so derived slices and hook stamps ${args.apply ? 'are written' : 'would be written'}. Return the numbers and paths. ${guard}`,
+const runBatch = (n) => agent(`You run batch ${n} of the day (${args.date}) in ${R}. Read tools/planner/CLAUDE.md and context/process/08-whole-loop-run.md first. Steps, in order, each through its CLI: (1) ${env} && python3 -m tools.planner plan ${args.cohort ? `--cohort ${args.cohort}` : '--accounts 25'} --label loop-${args.label}-b${n} → read the plan report (a cohort is the exact list of accounts for this batch; never pick outside it); (2) if its refill file lists any picked account with fewer than 4 benched emailable people (rule 11: four per account), run the finder on those accounts and only those (they are all inside the batch; at most 25; 6 in parallel; ${args.apply ? '--apply' : 'dry, first 5 only'}): python3 -u -m tools.finder run --account DOMAIN ${APPLY} --label loop-${args.label}-b${n}-DOMAIN --cap-usd 2; concatenate their *-people.csv (same header) to tools/finder/runs/${args.date}-loop-${args.label}-b${n}-people.csv and run python3 -u -m tools.ingest.run run THAT.csv --source finder --no-llm ${APPLY} --label loop-${args.label}-b${n}; then re-run the plan; (3) run the plan once more with ${APPLY || 'no --apply'} so derived slices and hook stamps ${args.apply ? 'are written' : 'would be written'}. Return the numbers and paths. ${guard}`,
   { label: `batch-${n}:plan`, phase: 'Batch', model: 'opus', effort: 'high', schema: BATCH })
 
 // The research tool names a run <date>-<label>; every --run below must use
@@ -45,6 +45,9 @@ const stamp = (n) => agent(`In ${R}: ${env} && python3 -m tools.research stamp -
 const dispatch = (n, routing, planRun) => agent(`In ${R}: ${env} && python3 -m tools.ingest.dispatch execute ${routing} --label loop-${args.label}-b${n} ${APPLY} --planner-run ${planRun}. Pre-flight runs inside; a lead held by gate:hook_not_approved is expected until its hook is approved. Return pushed, held (gated), failed, balanced, the report path, and by_campaign counts. ${guard}`,
   { label: `batch-${n}:dispatch`, phase: 'Dispatch', model: 'opus', effort: 'high', schema: DISPATCH })
 
+const activate = (n, dispatchReport) => agent(`In ${R}: the dispatch report ${dispatchReport} carries needs_activation: the Draft campaigns that just received leads. For each one, with ${env}: POST /api/v2/campaigns/<id>/activate through tools.ingest.dispatch.Instantly(dry_run=False)._request('POST', '/campaigns/<id>/activate') (or the Instantly MCP activate_campaign), then GET the campaign and confirm status == 1; if Instantly refuses (for example no leads landed), record the refusal text. Activate ONLY campaigns listed in needs_activation of THIS report; never touch any other campaign; never PATCH anything (a PATCH pauses an active campaign). Return pushed = campaigns activated, held = refused, failed = errors, balanced = true when every listed campaign was attempted exactly once, report = the dispatch report path, by_campaign = {id: {name, status_after}}. Append one line per activation to context/process/loop-ledger.md's log table (date, "activation", campaign name and id, status after). ${guard}`,
+  { label: `batch-${n}:activate`, phase: 'Dispatch', model: 'sonnet', effort: 'medium', schema: DISPATCH })
+
 const kpi = (n) => agent(`In ${R}: read today's P and E per lane from the Outreach Planner sheet (~/bin/gsheets get 1kQGmoW1n1RA4n_nzf9867MzVTI272-hhx_TMU48no90 "'Sep 2026'!A1:BM8", the two columns under today's date) and the newest tools/planner/runs/${args.date}-*plan*.json to see whether Available accounts remain. Return lanes {lane: {P, E}}, met = every live lane has E >= P, supply_left = accounts remain. ${args.apply ? '' : 'DRY RUN: E in the sheet will not move; add the would-be pushes from tools/ingest/runs/' + args.date + '-loop-' + args.label + '-b*.json to E in memory.'} ${guard}`,
   { label: `batch-${n}:kpi`, phase: 'KPI', model: 'sonnet', effort: 'medium', schema: KPI })
 
@@ -65,11 +68,13 @@ for (let n = 1; n <= (args.max_batches || 20); n++) {
     await stamp(n)
   }
   const d = await dispatch(n, b.routing_path, b.plan_run)
+  if (args.apply && d && d.balanced && d.pushed > 0) await activate(n, d.report)
   const k = await kpi(n)
   summary.push({ batch: n, picked: b.picked, filled: b.filled, routed: b.routed, pushed: d && d.pushed, held: d && d.held, failed: d && d.failed, lanes: k && k.lanes })
   log(`batch ${n}: picked ${b.picked} filled ${b.filled} routed ${b.routed} pushed ${d && d.pushed} held ${d && d.held}; KPI met ${k && k.met}`)
   if (!d || !d.balanced) { summary.push({ batch: n, stop: 'dispatch unbalanced' }); break }
   emptyStreak = b.routed === 0 ? emptyStreak + 1 : 0
+  if (args.cohort) { summary.push({ stop: 'cohort done (one batch by definition)' }); break }
   if (k && k.met) { summary.push({ stop: 'KPI met' }); break }
   if (emptyStreak >= 2 || (k && !k.supply_left)) { summary.push({ stop: 'supply exhausted' }); break }
 }
