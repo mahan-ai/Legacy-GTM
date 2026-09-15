@@ -151,10 +151,35 @@ PM_CAMPAIGNS: dict[str, str] = {
     "98fdb0d1-7236-499d-9efd-561041d30ee0": "PM/2026-09/advisor-invite",
 }
 
-# The live Instantly names do not start with "sales/" — the Campaigns tab
-# spells them differently. This is the cross-check rule, run over
-# `client.campaigns()`, never the authority for which ids get configured.
-PM_PREFIXES = ("Ops/", "Leasing/", "Maintenance/", "PM/")
+# Cross-check rule, run over `client.campaigns()`, never the authority for
+# which ids get configured. The first four are the pre-tab spellings the ten
+# original campaigns wore; the last four are the tab convention every
+# campaign carries since the 2026-09-15 reconcile.
+PM_PREFIXES = ("Ops/", "Leasing/", "Maintenance/", "PM/",
+               "sales/", "podcast/", "mentorship/", "content/")
+
+
+def pm_campaigns() -> dict[str, str]:
+    """`{id: name}` of every campaign this script owns. Since 2026-09-15 the
+    Campaigns tab is the authority (35 rows = 35 campaigns, ids in column
+    B); the hardcoded PM_CAMPAIGNS dict is the offline fallback, kept so
+    `--selftest` and a sheet outage never leave this script with nothing to
+    act on. Which source answered is printed, so a run report never hides a
+    fallback."""
+    try:
+        from .campaign_reconcile import read_tab, tab_rows, tab_campaign_ids  # noqa: PLC0415
+        rows, _blank = tab_rows(read_tab())
+        ids = tab_campaign_ids(rows)
+    except Exception as e:  # sheet unreachable, helper missing, parse error
+        print(f"pm_campaigns: Campaigns tab unavailable ({type(e).__name__}); "
+              f"falling back to the hardcoded {len(PM_CAMPAIGNS)}", file=sys.stderr)
+        return dict(PM_CAMPAIGNS)
+    if not ids:
+        print("pm_campaigns: Campaigns tab carried no ids; falling back to the hardcoded dict",
+              file=sys.stderr)
+        return dict(PM_CAMPAIGNS)
+    print(f"pm_campaigns: {len(ids)} campaigns from the Campaigns tab")
+    return ids
 
 DESIRED_SCALARS = {
     "text_only": True,
@@ -938,10 +963,11 @@ def main(argv: list[str] | None = None) -> int:
 
     all_campaigns = client.campaigns()
     by_id = {c.get("id"): c for c in all_campaigns if c.get("id")}
-    discover(discover_stage, all_campaigns, PM_CAMPAIGNS)
+    owned = pm_campaigns()
+    discover(discover_stage, all_campaigns, owned)
 
     campaigns_report = configure(
-        client, PM_CAMPAIGNS, by_id, pool_emails, configure_stage, apply=args.apply)
+        client, owned, by_id, pool_emails, configure_stage, apply=args.apply)
 
     ended = datetime.now(timezone.utc).isoformat()
     stages = [pool_ledger_stage, discover_stage, configure_stage]

@@ -141,7 +141,8 @@ VOCABULARY: dict[str, frozenset[str]] = {
 # The slash matters: 'PM/2026-09/podcast-invite' is kept, 'PM list all in
 # one' is not — that is a Close-era list name that happens to start with
 # "PM" but carries no lane structure.
-PM_PREFIXES = ("Ops/", "Leasing/", "Maintenance/", "PM/")
+PM_PREFIXES = ("Ops/", "Leasing/", "Maintenance/", "PM/",
+               "sales/", "podcast/", "mentorship/", "content/")
 
 # Instantly campaign status codes (verified against `06-instantly-dispatch.md`
 # and `04-decision-layer.md`): 0 Draft, 1 Active, 2 Paused, 3 Completed.
@@ -160,12 +161,13 @@ EXPECTED_TARGET_LEADS = 18083
 
 
 def _pm_campaign_ids() -> set[str]:
-    """The ten PM-lane campaign ids, defined once in `instantly_setup.py`
-    (unit A) so the keep-list has a single source of truth. Imported lazily —
+    """The PM-lane campaign ids — since 2026-09-15 the 35 rows of the
+    Campaigns tab, via `instantly_setup.pm_campaigns()` (hardcoded ten as
+    its offline fallback) — so the keep-list has a single source of truth. Imported lazily —
     never at module load — so `--selftest` and `py_compile` don't need that
     file to exist; only a live select/export/delete run does."""
-    from .instantly_setup import PM_CAMPAIGNS  # noqa: PLC0415
-    return set(PM_CAMPAIGNS)
+    from .instantly_setup import pm_campaigns  # noqa: PLC0415
+    return set(pm_campaigns())
 
 
 # ───────────────────────────────────────────────────────────────── Instantly
