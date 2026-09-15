@@ -1,0 +1,155 @@
+{
+ "tool": "finder",
+ "run_id": "2026-09-15-wp8r-winnemacproperties-com",
+ "label": "wp8r-winnemacproperties.com",
+ "started": "2026-09-15T09:18:19Z",
+ "ended": "2026-09-15T09:19:48Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "roster",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 12.94
+  },
+  {
+   "name": "rank",
+   "arrived": 7,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "person:winnemacproperties.com:ACwAACe_FTMBl-JP_YIO07F55eZ9tLbIV8k_qFI",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:winnemacproperties.com:ACwAAAIeRhgBDWz3kKLxfqnWSHMvlyhQCXqEREc",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:winnemacproperties.com:ACwAAC-SQAAB3dN1VcKILmB1LFyujmIBa6siR0w",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:winnemacproperties.com:ACwAAAx11MYB098smc8Zqh1kRw2J_KqdU0IwLu0",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 14.036
+  },
+  {
+   "name": "convention",
+   "arrived": 3,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "person:winnemacproperties.com:ACwAAAD4HqMBm6FTLMRH8Bxh3YwgDVipO580TvE",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "person:winnemacproperties.com:ACwAAAHC4goB-NPh56-u122-ZkCnv4yByHw45zE",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "person:winnemacproperties.com:ACwAAAfqhowB8Uk0pkfaQHjxzph3o07gVJHojKY",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "finders",
+   "arrived": 3,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "person:winnemacproperties.com:ACwAAAD4HqMBm6FTLMRH8Bxh3YwgDVipO580TvE",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 44.395
+  },
+  {
+   "name": "verify",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.508
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0001,
+  "findymail_finds": 2,
+  "prospeo_finds": 0,
+  "anymailfinder_finds": 0,
+  "total_usd": 0.0333
+ },
+ "timings": {
+  "total_seconds": 78.879,
+  "by_stage": {
+   "roster": 12.94,
+   "rank": 14.036,
+   "convention": 0.0,
+   "finders": 44.395,
+   "verify": 7.508
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-wp8r-winnemacproperties-com-people.csv",
+  "finds_jsonl": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-wp8r-winnemacproperties-com-finds.jsonl",
+  "budget": {
+   "cap_usd": 2.0,
+   "spent_usd": 0.0333,
+   "by_kind": {
+    "roster_profile": 0.0,
+    "profile_resolve": 0.0,
+    "catch_all_probe": 0.0,
+    "findymail_find": 0.0332,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0,
+    "verify": 0.0001
+   }
+  },
+  "accounts": [
+   {
+    "domain": "winnemacproperties.com",
+    "roster": 7,
+    "picked": 3,
+    "emailable": 2
+   }
+  ],
+  "conventions": {
+   "winnemacproperties.com": "first"
+  },
+  "catch_all": {
+   "winnemacproperties.com": "No"
+  },
+  "attio_writes": [
+   {
+    "domain": "winnemacproperties.com",
+    "email_convention": "first",
+    "catch_all": "No",
+    "written": [
+     "email_convention",
+     "catch_all"
+    ],
+    "skipped": []
+   }
+  ]
+ }
+}

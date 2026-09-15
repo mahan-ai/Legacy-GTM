@@ -1,0 +1,195 @@
+{
+ "tool": "finder",
+ "run_id": "2026-09-15-wp8r-burrwhite-com",
+ "label": "wp8r-burrwhite.com",
+ "started": "2026-09-15T09:14:44Z",
+ "ended": "2026-09-15T09:16:20Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "roster",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.873
+  },
+  {
+   "name": "rank",
+   "arrived": 15,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "person:burrwhite.com:ACwAAAFNgEQBbCayjY393QqXRfaj2FTVP_rp-Ug",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:burrwhite.com:ACwAABb2bDYBRwNdlOIbKxSBheFy7TQtcMxTHUs",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:burrwhite.com:ACwAAAtE1V8BebUa91-Qo8EtnEwuLV4f0S55s9Q",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:burrwhite.com:ACwAABBurOYBuj4AG29TpLYpni5dFPUxVEHrGiM",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:burrwhite.com:ACwAAAvduj8B8Nd144fY0w3FEgDdj0uSBFnIAqU",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:burrwhite.com:ACwAABTJUQYBVYDvZqtNmPKG8nNqi_fsHjWhhnY",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:burrwhite.com:ACwAADTYbAQBMaFZrH6Sx86eO7EYO6nVd7YtUGM",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:burrwhite.com:ACwAAANLXPQB8iGVaKtaOw6-SXCUDfjUbodo5MI",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:burrwhite.com:ACwAAADR2-QBFm0MjDsNF2I3PkYDn_CYwBDbBJE",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:burrwhite.com:ACwAABLkc0ABuad1sRH3uH2A7YpElHhY68oqKGs",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:burrwhite.com:ACwAAATbIOUBoFgU2rFIyPyX5cJmlO_0fP6Yo4U",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:burrwhite.com:ACwAAGBBgC8BX1DXzCWI0NfyF7ZFWwj2J6jPI7g",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 19.647
+  },
+  {
+   "name": "convention",
+   "arrived": 3,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "person:burrwhite.com:ACwAAAKsOF0B5aCxMbeRqVrHs-46NC_yAezty0E",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "person:burrwhite.com:ACwAAB1oi40BlcHPd1D0Kg2sBVc5VyvwjrekteA",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "person:burrwhite.com:ACwAAAgeaOwBWInOPZm4uEx8rHwwV_MqelF8am8",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "finders",
+   "arrived": 3,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "person:burrwhite.com:ACwAAAgeaOwBWInOPZm4uEx8rHwwV_MqelF8am8",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 49.814
+  },
+  {
+   "name": "verify",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 8.067
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.012,
+  "findymail_finds": 2,
+  "prospeo_finds": 0,
+  "anymailfinder_finds": 0,
+  "total_usd": 0.0453
+ },
+ "timings": {
+  "total_seconds": 85.401,
+  "by_stage": {
+   "roster": 7.873,
+   "rank": 19.647,
+   "convention": 0.0,
+   "finders": 49.814,
+   "verify": 8.067
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-wp8r-burrwhite-com-people.csv",
+  "finds_jsonl": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-wp8r-burrwhite-com-finds.jsonl",
+  "budget": {
+   "cap_usd": 2.0,
+   "spent_usd": 0.0453,
+   "by_kind": {
+    "roster_profile": 0.0,
+    "profile_resolve": 0.012,
+    "catch_all_probe": 0.0,
+    "findymail_find": 0.0332,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0,
+    "verify": 0.0001
+   }
+  },
+  "accounts": [
+   {
+    "domain": "burrwhite.com",
+    "roster": 15,
+    "picked": 3,
+    "emailable": 2
+   }
+  ],
+  "conventions": {
+   "burrwhite.com": "flast"
+  },
+  "catch_all": {
+   "burrwhite.com": "No"
+  },
+  "attio_writes": [
+   {
+    "domain": "burrwhite.com",
+    "email_convention": "flast",
+    "catch_all": "No",
+    "written": [
+     "email_convention",
+     "catch_all"
+    ],
+    "skipped": []
+   }
+  ]
+ }
+}

@@ -1,0 +1,202 @@
+{
+ "tool": "finder",
+ "run_id": "2026-09-15-wp8r-latitudeco-com",
+ "label": "wp8r-latitudeco.com",
+ "started": "2026-09-15T09:14:44Z",
+ "ended": "2026-09-15T09:15:33Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "roster",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.643
+  },
+  {
+   "name": "rank",
+   "arrived": 18,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "person:latitudeco.com:ACwAAAO83YEBAeD6nER43gUi7X7__M2THDNxQAQ",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:latitudeco.com:ACwAAAtnm3EBMG-O8Pym38LKDirChspBgRklcrc",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:latitudeco.com:ACwAABwJ95YB5XmLbcqLtFgmj5iO6G0VoMJDQDg",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:latitudeco.com:ACwAAB5Zto4BFGPkCWcMO5KsF5xVrFigJI-dgMs",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:latitudeco.com:ACwAABUTlG0B2W9OmXdAwyiVjtIGFlqH8ORghYw",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:latitudeco.com:ACwAAAE1JfwBSVlxfF3j17xt_U5LqU9gP4Q_CuQ",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:latitudeco.com:ACwAABjSYZUBUshHSf0RA4hJcIhtYPzCV5LLEOI",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:latitudeco.com:ACwAAEDoD9UBOALA44waXidf_OssMWSePmN8vvI",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:latitudeco.com:ACwAAD5WGisBblf5AN7pas6YtfwR2ZK9J3YLLyE",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:latitudeco.com:ACwAAFLKMogBzCyiBXVqKhTGKhKiu0eIL-shep0",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:latitudeco.com:ACwAAA0U7i4BbesIpdR4_xWRwVhFmt5Gegxgbn4",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:latitudeco.com:ACwAABZ52kUB2GNQhAswjwSmi_55v_5ZGqNd8yQ",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:latitudeco.com:ACwAACdqEDwBeMURIwdXwtVkVQPqr-m8Ub-veNw",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:latitudeco.com:ACwAAAUFERMB45lSZFzSOEXXtTBfUnkINwiNV7w",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:latitudeco.com:ACwAABOdaz0BBeURy8bmvjqJS0Q7POOw6_YHxkM",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:latitudeco.com:ACwAAB5FrdMBdJzAX6rE20IJET5-zLVDxwT4b58",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 19.458
+  },
+  {
+   "name": "convention",
+   "arrived": 2,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "person:latitudeco.com:ACwAAABfuaIBAvwomz7vf34BZqkn34p6naBpys8",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "person:latitudeco.com:ACwAADnaUbQBlY3LyssiwE4vQQmXuX3yYmo4fzQ",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "finders",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.464
+  },
+  {
+   "name": "verify",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.712
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.008,
+  "findymail_finds": 2,
+  "prospeo_finds": 0,
+  "anymailfinder_finds": 0,
+  "total_usd": 0.0413
+ },
+ "timings": {
+  "total_seconds": 37.277,
+  "by_stage": {
+   "roster": 7.643,
+   "rank": 19.458,
+   "convention": 0.0,
+   "finders": 2.464,
+   "verify": 7.712
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-wp8r-latitudeco-com-people.csv",
+  "finds_jsonl": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-wp8r-latitudeco-com-finds.jsonl",
+  "budget": {
+   "cap_usd": 2.0,
+   "spent_usd": 0.0413,
+   "by_kind": {
+    "roster_profile": 0.0,
+    "profile_resolve": 0.008,
+    "catch_all_probe": 0.0,
+    "findymail_find": 0.0332,
+    "verify": 0.0001
+   }
+  },
+  "accounts": [
+   {
+    "domain": "latitudeco.com",
+    "roster": 18,
+    "picked": 2,
+    "emailable": 2
+   }
+  ],
+  "conventions": {
+   "latitudeco.com": "flast"
+  },
+  "catch_all": {
+   "latitudeco.com": "No"
+  },
+  "attio_writes": [
+   {
+    "domain": "latitudeco.com",
+    "email_convention": "flast",
+    "catch_all": "No",
+    "written": [
+     "email_convention",
+     "catch_all"
+    ],
+    "skipped": []
+   }
+  ]
+ }
+}

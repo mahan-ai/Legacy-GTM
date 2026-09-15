@@ -1,0 +1,146 @@
+{
+ "tool": "finder",
+ "run_id": "2026-09-15-wp8r-preasinc-com",
+ "label": "wp8r-preasinc.com",
+ "started": "2026-09-15T09:16:20Z",
+ "ended": "2026-09-15T09:17:14Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "roster",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 8.44
+  },
+  {
+   "name": "rank",
+   "arrived": 6,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "person:preasinc.com:ACwAAAGRjcUBzOwJki1TH5EEBbf4OQ9Z1dYOdOY",
+     "reason": "rank:slice_taken",
+     "detail": ""
+    },
+    {
+     "id": "person:preasinc.com:ACwAABHTZGMBCAch4sWrFr3WitT6sZxx3vlekmY",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:preasinc.com:ACwAAEUyEMEB2IqIKGvFKvDQ5CCbbZzEg48bssY",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:preasinc.com:ACwAABga4I8BF9pqGwsLZZWeMz0GM3rCPLkBgUI",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "person:preasinc.com:ACwAAFgNrnMBaL8OKHnENTXbikwsPcRlCJX8BTM",
+     "reason": "rank:unclassified_title",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 13.661
+  },
+  {
+   "name": "convention",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "person:preasinc.com:ACwAAAcQNEEBfzOU8NV5wAnGBsW_Z6FdO7UFVJw",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "finders",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "person:preasinc.com:ACwAAAcQNEEBfzOU8NV5wAnGBsW_Z6FdO7UFVJw",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 19.935
+  },
+  {
+   "name": "verify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "findymail_finds": 0,
+  "prospeo_finds": 0,
+  "anymailfinder_finds": 0,
+  "total_usd": 0.0
+ },
+ "timings": {
+  "total_seconds": 42.036,
+  "by_stage": {
+   "roster": 8.44,
+   "rank": 13.661,
+   "convention": 0.0,
+   "finders": 19.935,
+   "verify": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-wp8r-preasinc-com-people.csv",
+  "finds_jsonl": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-wp8r-preasinc-com-finds.jsonl",
+  "budget": {
+   "cap_usd": 2.0,
+   "spent_usd": 0.0,
+   "by_kind": {
+    "roster_profile": 0.0,
+    "profile_resolve": 0.0,
+    "catch_all_probe": 0.0,
+    "findymail_find": 0.0,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0
+   }
+  },
+  "accounts": [
+   {
+    "domain": "preasinc.com",
+    "roster": 6,
+    "picked": 1,
+    "emailable": 0
+   }
+  ],
+  "conventions": {},
+  "catch_all": {
+   "preasinc.com": "No"
+  },
+  "attio_writes": [
+   {
+    "domain": "preasinc.com",
+    "email_convention": null,
+    "catch_all": "No",
+    "written": [
+     "catch_all"
+    ],
+    "skipped": []
+   }
+  ]
+ }
+}
