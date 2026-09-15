@@ -53,7 +53,13 @@ then confirm the printed status is our own normalised word 'active' — never a 
 const kpi = (n) => agent(`In ${R}: read today's P and E per lane from the Outreach Planner sheet (~/bin/gsheets get 1kQGmoW1n1RA4n_nzf9867MzVTI272-hhx_TMU48no90 "'Sep 2026'!A1:BM8", the two columns under today's date) and the newest tools/planner/runs/${args.date}-*plan*.json to see whether Available accounts remain. Return lanes {lane: {P, E}}, met = every live lane has E >= P, supply_left = accounts remain. ${args.apply ? '' : 'DRY RUN: E in the sheet will not move; add the would-be pushes from tools/ingest/runs/' + args.date + '-loop-' + args.label + '-b*.json to E in memory.'} ${guard}`,
   { label: `batch-${n}:kpi`, phase: 'KPI', model: 'sonnet', effort: 'medium', schema: KPI })
 
+const sweep = () => agent(`In ${R}: ${env} && python3 -m tools.ingest.sweep_completed ${APPLY}. This is step 0 of every day: the completion sweep closes enrollments whose last step is past due and starts the 14-day cooldown on their accounts (tools/ingest/sweep_completed.py; the sweep is deterministic because Smartlead sends no campaign_completed event). Return pushed = enrollments closed, held = enrollments still running, failed = errors, balanced, report = the run report path, by_campaign = closures per campaign. ${guard}`,
+  { label: 'day:sweep', phase: 'Batch', model: 'sonnet', effort: 'medium', schema: DISPATCH })
+
 const summary = []
+const sw = await sweep()
+summary.push({ sweep: sw && { closed: sw.pushed, running: sw.held, failed: sw.failed, report: sw.report } })
+log(`sweep: closed ${sw && sw.pushed} running ${sw && sw.held}`)
 let emptyStreak = 0
 for (let n = 1; n <= (args.max_batches || 20); n++) {
   const b = await runBatch(n)

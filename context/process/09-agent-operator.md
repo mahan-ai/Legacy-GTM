@@ -30,6 +30,7 @@ Per batch it does, through the tools' CLIs and nothing else:
 
 | Step | Command (each is a ledger with a run report) | Model work |
 |---|---|---|
+| Sweep (step 0, once per day) | `python3 -m tools.ingest.sweep_completed --apply` | none |
 | Plan 25 | `python3 -m tools.planner plan --accounts 25 --label loop-<label>-b<n>` | none |
 | Refill if short | `python3 -m tools.finder run --account <domain> --apply` on the plan's refill list (≤25, 6 in parallel), concat CSVs, `python3 -m tools.ingest.run run <csv> --source finder --no-llm --apply`, plan again | none |
 | Plan, apply | same plan with `--apply` (derived slices, hook stamps) | none |
