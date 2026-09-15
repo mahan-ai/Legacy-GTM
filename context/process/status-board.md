@@ -48,7 +48,7 @@ is complete.
 | Demand (read P per lane from the planner) | Designed | sheet exists, crm@ helper exists |
 | Pick accounts (Available state, batch of 25, refill trigger) | Designed | state machine written; depends on schema rows above |
 | Fill (4 per account, distinct slices, verified, lane order) | Designed | |
-| Route (Campaigns tab, `live = TRUE`, even split, use-case re-entry) | Needs modification | `dispatch prepare/execute` and the even-split logic are built; the routing file is hand-written today and the tab has 6 fixes pending; all 35 rows are FALSE |
+| Route (Campaigns tab, `live = TRUE`, even split, use-case re-entry) | Needs modification | tab ↔ Instantly reconciled 2026-09-15 (35 rows = 35 campaigns, ids in column B); WP5 builds the routing file from the tab; all 35 rows still FALSE |
 | Research trigger (hook_status) | Designed | |
 | Partnerships lane audience | Decided: dropped for now | see `decisions.md` |
 | Mentorship definition | Decided: equal split of the L3/L4 pool with podcast | see `decisions.md` |
@@ -73,6 +73,7 @@ is complete.
 | Send (Instantly pacing, BCC to Attio) | Needs modification | mailboxes on the 8 sales campaigns; podcast built |
 | Events back (8 webhooks → Attio) | Needs modification | start the 21-day cooldown on `campaign_completed`; write E to the planner |
 | Lead cap | Exported (14 files, 18,083 leads); delete of 15,190 non-PM leads awaits Luka's go | WP6a |
+| Campaign fleet reconcile (tab ↔ Instantly, routing e2e test) | Built | 2026-09-15: `campaign_reconcile.py`, 35 rows = 35 campaigns, 0 orphans; 3 content rows wait on copy |
 
 ## Totals
 
@@ -86,4 +87,3 @@ is complete.
 Not on this board yet: post-reply system, 3-week sweep as its own section,
 find accounts system. The sweep's logic is already inside Pick accounts and
 Events back.
-| Campaign fleet reconcile (tab ↔ Instantly, routing e2e test) | Built | 2026-09-15: `campaign_reconcile.py`, 35 rows = 35 campaigns, 0 orphans; 3 content rows wait on copy |
