@@ -23,10 +23,10 @@ Rules:
 | WP5 Planner | **done** | 43 checks; live dry plan balanced; commit `1501ba3` | fill needs the slice backfill; planner picks must reach the Campaign queue (gap found by the gate) |
 | WP6 Gate, events, Instantly setup | **done** (6a config + 35-campaign reconcile 09-15; 6b gates/events; Draft → flag pending test update) | commits `35cfa45`, `978cc29`, `fdee012` | activation is a go-step action |
 | WP7 Research + copy | **done** (acceptance PASS 09-15 17:05) | gate green on tests; content copy draft at `context/strategy/content-campaign-copy-draft.md`; commit `7329273`; acceptance run stopped all 10 at discover: Exa 402 NO_MORE_CREDITS | BLOCKED on Luka: Exa top-up, then rerun batch-4 acceptance; credits-refusal reason fix in flight |
-| WP8 Whole loop | **dry e2e green (18:20)**; live pending the go | agent-run day: plan → refill → hooks → stamp → dispatch → KPI, all balanced; 21 would push per empty-ish batch, 60–90 expected with pick-order fix and live refill | tools/*/runs/2026-09-15-loop-e2e-dry-2-* | go tonight → daily-loop.js apply=true until KPI |
+| WP8 Whole loop | **live push attempted 09-16 01:40, blocked by Instantly** (Free Trial outreach plan, 250-lead cap) | cohort fills 100, routes 82, 55 passed pre-flight; 48 of 56 hook-lane picks approved; all fixes committed; queue/routing intact | tools/ingest/runs/2026-09-15-cohort-go.json | Luka buys the outreach plan → rerun dispatch --apply → activate → write-back |
 | WP9 Sweep + post-reply | not started | | after WP8 |
 
-Wave: WP8 (2026-09-15 afternoon) · Last commit: see git log · Last push: 2026-09-15 14:50 · Live sends approved: none yet; go expected tonight
+Wave: WP8 live retry pending the Instantly outreach plan · Last commit: see git log · Last push: 2026-09-16 03:10 · Live sends approved: yes (conditional go 09-15 23:55), none delivered yet
 
 ## Log
 
