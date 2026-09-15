@@ -61,6 +61,45 @@ def load_universe(attio, *, niche: str = 'Property Management',
     return companies, _group_by_company(people, ids), _group_by_company(enrollments, ids)
 
 
+def read_cohort(path: str) -> list[str]:
+    """Parse a cohort file into company record ids, IN FILE ORDER — the
+    exact tab-separated shape `tools/planner/runs/*-cohort.txt` is written
+    in: `record_id\tdomain\tname` per line. Only the first column matters
+    here; `domain`/`name` are for a human reading the file, not for this
+    function. Blank lines are skipped; a line's id is never deduped against
+    an earlier one — a cohort file naming the same id twice is the caller's
+    mistake, and `pick_cohort`'s `stage.arrive` will raise on the repeat
+    exactly like `pick_accounts` would raise on a company arriving twice.
+    """
+    ids: list[str] = []
+    with open(path) as f:
+        for line in f:
+            line = line.rstrip('\n')
+            if not line.strip():
+                continue
+            rid = line.split('\t', 1)[0].strip()
+            if rid:
+                ids.append(rid)
+    return ids
+
+
+def load_cohort(attio, cohort_ids: list[str]
+                ) -> tuple[list[dict], dict[str, list[dict]], dict[str, list[dict]]]:
+    """(companies, people_by_company_id, enrollments_by_company_id) — the
+    cohort variant of `load_universe`. Same THREE size-aware reads, in the
+    same order: companies (by id, not by niche/size query — the cohort file
+    already names exactly which companies), then people and enrollments
+    `referencing` those companies. A cohort id Attio has no record for
+    simply does not appear in the returned `companies` list; `pick_cohort`
+    is what turns that absence into an `accounts:cohort_unavailable` stop.
+    """
+    companies = list(attio.by_ids(COMPANIES, cohort_ids).values())
+    ids = [Attio.record_id(c) for c in companies]
+    people = attio.referencing(PEOPLE, 'company', ids, target_object=COMPANIES)
+    enrollments = attio.referencing(ENROLLMENTS, 'company', ids, target_object=COMPANIES)
+    return companies, _group_by_company(people, ids), _group_by_company(enrollments, ids)
+
+
 def _group_by_company(records: list[dict], company_ids: list[str]) -> dict[str, list[dict]]:
     """`Attio.referencing` hands back one flat list, not grouped by which id
     it matched (that's the whole point of batching the `$or` — one request
@@ -239,6 +278,100 @@ def pick_accounts(attio, n: int, *, today: date, stage, universe=None
             stage.stop(rid, 'accounts:over_batch')
             continue
 
+        stage.pass_on(rid)
+        pick = AccountPick(
+            record_id=rid,
+            name=Attio.value(company, 'name'),
+            domain=_account_domain(company),
+            employee_range=Attio.value(company, 'employee_range'),
+            sub_niches=tuple(Attio.options(company, 'sub_niche')),
+            view=view,
+            last_touch=view.last_send,
+            benched_emailable=count,
+            distinct_slices=distinct,
+            company=company,
+            people=tuple(people),
+            enrollments=tuple(enrollments),
+        )
+        picked.append(pick)
+
+        if distinct < 4:
+            stage.flag(rid, 'accounts:refill_needed', f'{count} emailable in {distinct} slices')
+            refill_candidates.append({
+                'record_id': rid,
+                'name': pick.name,
+                'domain': pick.domain,
+                'employee_range': pick.employee_range,
+                'benched_emailable': count,
+                'distinct_slices': distinct,
+                'slices': slices,
+            })
+
+    return picked, refill_candidates
+
+
+def pick_cohort(attio, cohort_ids: list[str], *, today: date, stage, universe=None
+                ) -> tuple[list[AccountPick], list[dict]]:
+    """(picked, refill_candidates) — the `--cohort PATH` variant of node 2
+    (Luka, 2026-09-15: "I only care about the 25 accounts, I don't want
+    other test data in there"). The accounts stage does not PICK here: it
+    takes exactly `cohort_ids`, in the order the cohort file gave them, and
+    arrives ONLY those ids — every other Available account in the universe
+    is never even arrived, because the cohort IS the batch, not a pool to
+    rank and truncate.
+
+    Precedence, first-match-wins, same idea as `pick_accounts`:
+
+      1. the id has no company record in `universe` at all ->
+         `accounts:cohort_unavailable` (`load_cohort`'s `by_ids` read
+         simply omits an id Attio doesn't have; this is the only place that
+         absence is turned into a ledger row).
+      2. `view.state != 'Available'` -> `accounts:not_available`, same
+         detail (the state name) `pick_accounts` uses — a found-but-unusable
+         cohort account reads exactly like a found-but-unusable universe
+         account, same account-state machine.
+      3. no bare domain on `domains` -> `accounts:no_domain`.
+
+    Survivors are picked in COHORT FILE ORDER, never re-ranked by bench
+    depth or recency — there is nothing to rank when the batch is a fixed,
+    human-picked list, and the whole point of a cohort is that it names the
+    batch instead of the bench-depth sort choosing it. There is no
+    `accounts:over_batch` here: the CLI already refuses a cohort longer
+    than `BATCH_CAP` before this function ever runs (`__main__.py`), so
+    every survivor is picked.
+
+    Node 3 (refill trigger) is UNCHANGED from `pick_accounts`: the same
+    `benched_emailable` call, the same `< 4` flag, the same
+    `refill_candidates` shape — `loop.py`'s refill step reads this list
+    exactly as it would after a normal batch, so "the refill list is the
+    cohort's under-4 accounts" needs no special case downstream at all.
+    """
+    if universe is None:
+        universe = load_cohort(attio, cohort_ids)
+    companies, people_by_company, enrollments_by_company = universe
+    by_id = {Attio.record_id(c): c for c in companies}
+
+    stage.arrive(cohort_ids)
+
+    picked: list[AccountPick] = []
+    refill_candidates: list[dict] = []
+    for rid in cohort_ids:
+        company = by_id.get(rid)
+        if company is None:
+            stage.stop(rid, 'accounts:cohort_unavailable', 'no company record for this id')
+            continue
+
+        people = people_by_company.get(rid, [])
+        enrollments = enrollments_by_company.get(rid, [])
+        view = account_state.account_view(company, people, enrollments, today=today)
+        if view.state != 'Available':
+            stage.stop(rid, 'accounts:not_available', view.state)
+            continue
+        if _account_domain(company) is None:
+            stage.stop(rid, 'accounts:no_domain')
+            continue
+
+        count, distinct, slices = benched_emailable(people, view)
         stage.pass_on(rid)
         pick = AccountPick(
             record_id=rid,

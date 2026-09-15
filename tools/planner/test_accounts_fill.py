@@ -28,7 +28,7 @@ from tools.ingest.account_state import account_view
 from tools.ingest.attio import Attio
 from tools.ingest.ledger import Ledger, LedgerError
 
-from .accounts import benched_emailable, flag_unqueued, pick_accounts
+from .accounts import benched_emailable, flag_unqueued, pick_accounts, pick_cohort, read_cohort
 from .fill import LaneBudget, candidates, fill, fill_account, tried_use_cases
 from .reasons import FLAGS, REASONS
 
@@ -99,6 +99,11 @@ class FakeAttio:
 
     def query(self, obj: str, filter: dict | None = None, limit: int = 500) -> list[dict]:
         return [r for r in self._data.get(obj, []) if self._matches(r, filter)]
+
+    def by_ids(self, obj: str, ids) -> dict[str, dict]:
+        wanted = set(i for i in ids if i)
+        return {Attio.record_id(r): r for r in self._data.get(obj, [])
+                if Attio.record_id(r) in wanted}
 
     def referencing(self, obj: str, attribute: str, ids, target_object: str = 'people') -> list[dict]:
         wanted = set(i for i in ids if i)
@@ -307,6 +312,73 @@ def test_pick_accounts_new_order_ranks_bench_over_recency() -> None:
           order.index('acct-case2-old') < order.index('acct-case2-new'), True)
     check("bench count is the primary key: full order is new(3), old(2), old(1), new(1)",
           order, ['acct-case1-new', 'acct-case2-old', 'acct-case1-old', 'acct-case2-new'])
+
+
+def test_read_cohort_parses_first_column_in_file_order() -> None:
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        path = os.path.join(tmp, 'cohort.txt')
+        with open(path, 'w') as f:
+            f.write('acct-full\tfull.example.com\tFull Co\n')
+            f.write('\n')  # blank lines are skipped
+            f.write('acct-thin\tthin.example.com\tThin Co\n')
+        check('read_cohort keeps file order, id column only',
+              read_cohort(path), ['acct-full', 'acct-thin'])
+
+
+def test_pick_cohort_arrives_only_the_cohort_ids() -> None:
+    """The `--cohort PATH` variant of node 2 (Luka, 2026-09-15 evening):
+    exactly the cohort ids arrive, in file order — not the shared fixture
+    universe's other 15+ companies, even though they're sitting right there
+    in the same fake Attio. `acct-full` and `acct-thin` are both a real
+    Available account from `test_pick_accounts_reasons_and_flags_and_
+    ordering`'s own fixture; `acct-in-seq` is Available's opposite (In
+    sequence); `acct-does-not-exist` has no company record at all.
+    """
+    attio = _build_attio()
+    cohort_ids = ['acct-full', 'acct-in-seq', 'acct-does-not-exist', 'acct-thin']
+    ledger = Ledger('planner_test_cohort', vocabulary=REASONS, flag_vocabulary=FLAGS)
+    stage = ledger.stage('accounts')
+
+    picked, refill = pick_cohort(attio, cohort_ids, today=TODAY, stage=stage)
+    stage.balance()
+
+    check('arrived is exactly the 4 cohort ids, no more',
+          set(stage._arrived), set(cohort_ids))
+    check('every OTHER Available account in the universe was never arrived',
+          any(rid in stage._arrived for rid in ('acct-owner-op', 'acct-uc', 'acct-spare-1')),
+          False)
+
+    picked_ids = [p.record_id for p in picked]
+    check('picked is exactly the two workable ids, in cohort file order',
+          picked_ids, ['acct-full', 'acct-thin'])
+
+    stopped = {s.id: s.reason for s in stage._stopped}
+    detail = {s.id: s.detail for s in stage._stopped}
+    check('acct-in-seq -> accounts:not_available (existing reason, not a cohort-only one)',
+          (stopped.get('acct-in-seq'), detail.get('acct-in-seq')),
+          ('accounts:not_available', 'In sequence'))
+    check('acct-does-not-exist -> accounts:cohort_unavailable (new reason)',
+          stopped.get('acct-does-not-exist'), 'accounts:cohort_unavailable')
+
+    check('acct-thin still flags refill_needed, same as pick_accounts',
+          [r['record_id'] for r in refill], ['acct-thin'])
+
+
+def test_pick_cohort_never_reorders_by_bench_or_recency() -> None:
+    """Order is the cohort FILE's order, never bench-depth or last-touch —
+    the whole point of a cohort is that a human already chose the batch."""
+    attio = _build_attio()
+    # acct-thin (2 benched) listed BEFORE acct-full (4 benched): under
+    # pick_accounts's own ranking acct-full would sort first; pick_cohort
+    # must keep the file's order regardless.
+    cohort_ids = ['acct-thin', 'acct-full']
+    stage = Ledger('planner_test_cohort_order', vocabulary=REASONS,
+                   flag_vocabulary=FLAGS).stage('accounts')
+    picked, _refill = pick_cohort(attio, cohort_ids, today=TODAY, stage=stage)
+    stage.balance()
+    check('picked order mirrors the cohort file, not bench depth',
+          [p.record_id for p in picked], ['acct-thin', 'acct-full'])
 
 
 def test_benched_emailable() -> None:
@@ -667,6 +739,9 @@ TESTS = [
     test_fill_derives_slice_when_blank,
     test_pick_accounts_reasons_and_flags_and_ordering,
     test_pick_accounts_new_order_ranks_bench_over_recency,
+    test_read_cohort_parses_first_column_in_file_order,
+    test_pick_cohort_arrives_only_the_cohort_ids,
+    test_pick_cohort_never_reorders_by_bench_or_recency,
     test_benched_emailable,
     test_fill_comprehensive_run,
     test_fill_no_lane_demand_isolated,

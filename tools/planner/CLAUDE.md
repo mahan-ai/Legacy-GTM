@@ -34,6 +34,8 @@ python3 -m tools.planner writeback tools/ingest/runs/<date>-dispatch.json       
 python3 -m tools.planner writeback tools/ingest/runs/<date>-dispatch.json --apply
 python3 -m tools.planner loop                                # the whole day, dry
 python3 -m tools.planner loop --apply --label tuesday        # the whole day, for real
+python3 -m tools.planner plan --cohort tools/planner/runs/<date>-cohort.txt --label cohort-dry
+python3 -m tools.planner loop --cohort tools/planner/runs/<date>-cohort.txt --label cohort
 python3 -m tools.planner.test_planner                        # every suite, no network
 ```
 
@@ -80,6 +82,21 @@ ledgered report, one row per batch) plus
 `tools/planner/runs/<date>-loop[-<label>]/batch-<n>/<step>/` holding each
 in-process plan's own artifacts and run report.
 
+**`--cohort PATH`** (Luka, 2026-09-15 evening): the accounts stage does not
+pick — it takes exactly the cohort file's company record ids, in file
+order (`accounts.read_cohort`, `accounts.pick_cohort`), and every other
+Available account is never even arrived; a missing or unworkable id stops
+`accounts:cohort_unavailable` / `accounts:not_available` so the ledger
+still balances against the cohort's own size. Fill, route, research,
+refill, dispatch and write-back are unchanged — with a cohort, the refill
+list is simply the cohort's own under-4 accounts. `plan --cohort` records
+`cohort_path` and `cohort_ids` in both `<date>-plan.json` and the run
+report. `loop --cohort` runs exactly ONE batch on the cohort and stops
+(a cohort is one batch by definition, never a seed for more batches); a
+lane still short after that batch gets `loop:cohort_done`, not
+`loop:kpi_short`/`loop:max_batches`. Refused at the CLI, like
+`--accounts > 25`, when the cohort file names more than `BATCH_CAP` ids.
+
 Gotchas that are not obvious:
 
 - **Dry still costs money.** The finder bills the vendors with or without
@@ -116,14 +133,14 @@ Gotchas that are not obvious:
 | Stage | Reasons |
 |---|---|
 | `demand` | `demand:no_demand` · `demand:lane_dropped` · `demand:unknown_lane` · `demand:no_day_column` |
-| `accounts` | `accounts:not_available` · `accounts:no_domain` · `accounts:over_batch` |
+| `accounts` | `accounts:not_available` · `accounts:no_domain` · `accounts:over_batch` · `accounts:cohort_unavailable` |
 | `fill` | `fill:person_suppressed` · `fill:no_email` · `fill:not_verified` · `fill:no_slice` · `fill:lane_mismatch` · `fill:slice_taken` · `fill:account_cap` · `fill:catch_all_cap` · `fill:bench_stale` · `fill:no_lane_demand` |
 | `route` | `route:no_live_row` · `route:sub_niche_excluded` · `route:no_campaign_id` · `route:exhausted_use_cases` |
 | `research` | `research:hook_pending` · `research:hook_rejected` |
 | `writeback` | `writeback:no_day_column` · `writeback:no_lane_row` · `writeback:nothing_executed` · `writeback:already_written` · `writeback:ambiguous_lane` · `writeback:sheet_error` |
 | `sweep` | `sweep:not_dispatched` · `sweep:no_company` · `sweep:already_in_sequence` · `sweep:failed` |
 | `batches` | `loop:refill_failed` · `loop:ingest_failed` · `loop:plan_failed` · `loop:dispatch_failed` · `loop:unbalanced` |
-| `lanes` | `loop:kpi_short` · `loop:supply_exhausted` · `loop:max_batches` (detail is always `E/P`) |
+| `lanes` | `loop:kpi_short` · `loop:supply_exhausted` · `loop:max_batches` · `loop:cohort_done` (detail is always `E/P`) |
 
 Flags (never affect `balance()`): `demand:capped_by_supply` ·
 `accounts:refill_needed` · `accounts:not_in_queue` · `fill:catch_all_used` ·

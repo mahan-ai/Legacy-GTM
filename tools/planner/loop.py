@@ -412,6 +412,7 @@ def run_loop(*, attio, sheet, today: date, apply: bool = False,
              planner=None, runner=None, out_dir: str | None = None,
              report_dir: str | None = None, write_run_report: bool = True,
              finder_dir: str | None = None, ingest_dir: str | None = None,
+             cohort_path: str | None = None,
              say=print) -> tuple[int, dict]:
     """Run the day. Returns `(exit_code, report)`.
 
@@ -420,6 +421,14 @@ def run_loop(*, attio, sheet, today: date, apply: bool = False,
     network and zero subprocesses. `finder_dir`/`ingest_dir` default to the
     two tools' own committed `runs/` directories (where their children
     really do write) and exist so a test never has to write into them.
+
+    `cohort_path` (Luka, 2026-09-15): a cohort is one batch by definition.
+    When given, it is forwarded to every `plan_once` call in batch 1 (so
+    node 2 picks exactly the cohort, not the live universe), and the loop
+    stops after that one batch regardless of whether the KPI was met —
+    never continuing on to pick other accounts. The `lanes` stage still
+    passes any lane the single batch DID satisfy; a lane still short gets
+    `loop:cohort_done` instead of `loop:kpi_short`/`loop:max_batches`.
     """
     _check_batch_cap()
     planner = planner or run_mod.plan
@@ -488,14 +497,25 @@ def run_loop(*, attio, sheet, today: date, apply: bool = False,
         notes.append('no lane has demand today: nothing to run')
         stop_cause = 'no_demand'
 
+    cohort_mode = cohort_path is not None
+
     while stop_cause is None:
-        if not kpi_short():
-            stop_cause = 'kpi'
-            break
-        if batches_run >= max_batches:
-            stop_cause = 'max_batches'
-            stop_detail = f'{max_batches} batches'
-            break
+        if cohort_mode:
+            # A cohort is one batch by definition (Luka, 2026-09-15): never
+            # check the KPI or the batch ceiling to decide whether to keep
+            # going, and never run a second batch to close a gap the first
+            # one left open.
+            if batches_run >= 1:
+                stop_cause = 'cohort_done'
+                break
+        else:
+            if not kpi_short():
+                stop_cause = 'kpi'
+                break
+            if batches_run >= max_batches:
+                stop_cause = 'max_batches'
+                stop_detail = f'{max_batches} batches'
+                break
 
         batches_run += 1
         batch = _Batch(n=batches_run)
@@ -512,7 +532,7 @@ def run_loop(*, attio, sheet, today: date, apply: bool = False,
             return planner(
                 attio=attio, sheet=sheet, today=today, accounts=BATCH_CAP,
                 apply=plan_apply, label=f'{tag}-{step}', write_run_report=True,
-                report_dir=step_dir, out_dir=step_dir,
+                report_dir=step_dir, out_dir=step_dir, cohort_path=cohort_path,
                 progress=lambda m: say(f'  · plan/{step}: {m}'),
             )
 
@@ -706,6 +726,7 @@ def run_loop(*, attio, sheet, today: date, apply: bool = False,
     lane_reason = {
         'supply_exhausted': 'loop:supply_exhausted',
         'max_batches': 'loop:max_batches',
+        'cohort_done': 'loop:cohort_done',
     }.get(stop_cause or '', 'loop:kpi_short')
 
     for state in lanes.values():
@@ -722,6 +743,7 @@ def run_loop(*, attio, sheet, today: date, apply: bool = False,
         'batches': batch_rows,
         'batches_run': batches_run,
         'max_batches': max_batches,
+        'cohort_path': cohort_path,
         'stop_cause': stop_cause,
         'stop_detail': stop_detail,
         'kpi': [{'lane': s.lane, 'label': s.label, 'planned': s.planned,

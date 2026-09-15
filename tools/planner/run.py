@@ -87,6 +87,7 @@ def _held_for_research(pick: models.PersonPick) -> bool:
 def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
          label: str = 'planner', write_run_report: bool = True,
          report_dir: str | None = None, out_dir: str | None = None,
+         cohort_path: str | None = None,
          progress=None) -> dict:
     """Nodes 1-6, in order, on one `Ledger('planner', REASONS, FLAGS)`.
 
@@ -94,6 +95,16 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
     downstream is worth reading: the run finishes immediately with a
     balanced, empty run and a `note` in the report, still writing all four
     artifacts (empty) for a uniform caller.
+
+    `cohort_path` (Luka, 2026-09-15, "I only care about the 25 accounts, I
+    don't want other test data in there"): when given, node 2 does not pick
+    — `accounts_mod.read_cohort(cohort_path)` names the exact company
+    record ids, in file order, and `accounts_mod.pick_cohort` arrives ONLY
+    those ids (the cohort IS the batch). `accounts_requested` in both the
+    plan doc and the run report becomes the cohort's own size rather than
+    the `accounts` argument, and both `cohort_path` and `cohort_ids` are
+    recorded in the plan doc and the run report so a cohort run's evidence
+    is self-contained.
     """
     say = progress or (lambda m: None)
     started = now_iso()
@@ -123,6 +134,11 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
     # (the --accounts value) is what the run actually uses.
     accounts_suggested = math.ceil(total_planned / models.EXPECTED_EMAILABLE_PER_ACCOUNT)
 
+    # Read once, up front, regardless of demand — the cohort's own ids are
+    # part of this run's evidence even on a `no demand` short-circuit.
+    cohort_ids = accounts_mod.read_cohort(cohort_path) if cohort_path else None
+    accounts_requested = len(cohort_ids) if cohort_ids is not None else accounts
+
     note = None
     rows: list[models.CampaignRow] = []
     picked: list[models.AccountPick] = []
@@ -144,9 +160,14 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
         say(f'{len(demands)} lane(s) with demand; reading the Campaigns tab')
         rows = sheet_mod.read_campaigns(sheet)
 
-        say(f'node 2/3: picking up to {accounts} accounts')
-        picked, refill_candidates = accounts_mod.pick_accounts(
-            attio, accounts, today=today, stage=accounts_stage)
+        if cohort_ids is not None:
+            say(f'node 2/3: picking the {len(cohort_ids)}-account cohort ({cohort_path})')
+            picked, refill_candidates = accounts_mod.pick_cohort(
+                attio, cohort_ids, today=today, stage=accounts_stage)
+        else:
+            say(f'node 2/3: picking up to {accounts} accounts')
+            picked, refill_candidates = accounts_mod.pick_accounts(
+                attio, accounts, today=today, stage=accounts_stage)
 
         # ------------------------------------------------------------ node 4
         say(f'node 4: filling {len(picked)} account(s)')
@@ -231,8 +252,10 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
 
     plan_doc = {
         'date': date_str,
-        'accounts_requested': accounts,
+        'accounts_requested': accounts_requested,
         'accounts_suggested': accounts_suggested,
+        'cohort_path': cohort_path,
+        'cohort_ids': list(cohort_ids) if cohort_ids is not None else [],
         'demand': demand_entries,
         'accounts': [p.to_dict() for p in picked],
         'picks': pick_dicts,
@@ -259,8 +282,10 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
     ended = now_iso()
     extra = {
         'slice_writes': slice_writes,
-        'accounts_requested': accounts,
+        'accounts_requested': accounts_requested,
         'accounts_suggested': accounts_suggested,
+        'cohort_path': cohort_path,
+        'cohort_ids': list(cohort_ids) if cohort_ids is not None else [],
         'accounts_picked': len(picked),
         'refill_candidates': len(refill_candidates),
         'reverify_candidates': len(reverify_candidates),

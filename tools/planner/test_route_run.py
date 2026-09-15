@@ -32,6 +32,7 @@ from ..ingest.dispatch import normalize_routing, routing_people
 from ..ingest.ledger import Ledger
 from ..research.intake import parse_source
 
+from . import __main__ as cli
 from . import models, reasons, research, route, run, sheet
 
 FAILURES: list[str] = []
@@ -645,9 +646,14 @@ def test_plan_full_fixture_dry_batch():
         check_true('all 3 reachable demand reasons fired', want_demand <= got_demand,
                   got_demand)
 
-        want_accounts = reasons.REASONS['accounts']
+        # `accounts:cohort_unavailable` is reachable only through
+        # `pick_cohort` (`test_accounts_fill.py`'s own cohort tests), never
+        # through `pick_accounts` (this fixture's own path) — so it is
+        # deliberately excluded from the reachable set here, not a gap in
+        # `reasons.REASONS['accounts']` itself.
+        want_accounts = reasons.REASONS['accounts'] - {'accounts:cohort_unavailable'}
         got_accounts = {s['reason'] for s in stages['accounts']['stopped']}
-        check_true('all 3 accounts reasons fired', want_accounts <= got_accounts, got_accounts)
+        check_true('all 3 pick_accounts reasons fired', want_accounts <= got_accounts, got_accounts)
 
         want_fill = reasons.REASONS['fill']
         got_fill = {s['reason'] for s in stages['fill']['stopped']}
@@ -750,6 +756,36 @@ def test_writeback():
 
     got_sweep = {s['reason'] for s in stages['sweep']['stopped']}
     check_in('sweep:not_dispatched fired', 'sweep:not_dispatched', got_sweep)
+
+
+def test_cli_refuses_a_cohort_over_batch_cap() -> None:
+    """`--cohort PATH` is refused at the CLI exactly like `--accounts > 25`
+    (Luka, 2026-09-15 evening) — a 26-line cohort file never reaches
+    `run.plan` at all; `parser.error` exits 2 before any Attio read."""
+    with tempfile.TemporaryDirectory() as tmp:
+        path = os.path.join(tmp, 'big-cohort.txt')
+        with open(path, 'w') as f:
+            for i in range(26):
+                f.write(f'acct-{i}\tacct-{i}.example.com\tAcct {i}\n')
+
+        raised = None
+        try:
+            cli.main(['plan', '--cohort', path, '--no-report'])
+        except SystemExit as e:
+            raised = e
+        check_true('a 26-account cohort raises SystemExit', raised is not None)
+        check('...with the CLI usage-error exit code', getattr(raised, 'code', None), 2)
+
+        # 25 exactly is NOT over the cap — build_parser must accept it
+        # (the actual accounts stage is exercised separately in
+        # test_accounts_fill.py; this only proves the CLI gate's boundary).
+        ok_path = os.path.join(tmp, 'ok-cohort.txt')
+        with open(ok_path, 'w') as f:
+            for i in range(25):
+                f.write(f'acct-{i}\tacct-{i}.example.com\tAcct {i}\n')
+        parser = cli.build_parser()
+        args = parser.parse_args(['plan', '--cohort', ok_path])
+        check('a 25-account cohort parses with no error', args.cohort, ok_path)
 
 
 def run_all() -> int:

@@ -2,11 +2,21 @@
 CLI for tools/planner.
 
     python3 -m tools.planner plan [--accounts 25] [--apply] [--date YYYY-MM-DD]
-            [--label planner] [--fixtures DIR] [--no-report]
+            [--label planner] [--fixtures DIR] [--no-report] [--cohort PATH]
     python3 -m tools.planner writeback <dispatch-report.json> [--plan PATH] [--apply]
             [--force] [--date YYYY-MM-DD] [--label writeback] [--fixtures DIR] [--no-report]
     python3 -m tools.planner loop [--apply] [--max-batches 20] [--label L]
-            [--date YYYY-MM-DD] [--fixtures DIR] [--no-report]
+            [--date YYYY-MM-DD] [--fixtures DIR] [--no-report] [--cohort PATH]
+
+`--cohort PATH` (Luka, 2026-09-15 evening — "I only care about the 25
+accounts, I don't want other test data in there"): the accounts stage picks
+EXACTLY the cohort file's company record ids, in file order, instead of
+ranking the live Available universe; every other account is never even
+arrived. The file is tab-separated `record_id\tdomain\tname` per line
+(`accounts.read_cohort`). Refused at the CLI, like `--accounts > 25`, when
+the cohort has more than `BATCH_CAP` ids. `loop --cohort` runs exactly one
+batch on the cohort and stops (a cohort is one batch by definition), never
+continuing on to pick other accounts.
 
 `loop` is the DAILY DRIVER: it runs `plan` -> refill -> `plan` -> dispatch on
 25 accounts at a time and keeps starting batches until every live lane's E
@@ -49,6 +59,7 @@ import sys
 from datetime import date
 
 from ..ingest.attio import Attio
+from . import accounts as accounts_mod
 from . import loop as loop_mod, run, sheet
 
 
@@ -158,6 +169,7 @@ def cmd_plan(args) -> int:
     report = run.plan(
         attio=attio, sheet=gsheet, today=today, accounts=args.accounts,
         apply=args.apply, label=args.label, write_run_report=not args.no_report,
+        cohort_path=args.cohort,
     )
 
     print(report.get('ledger_rendered', ''))
@@ -226,7 +238,7 @@ def cmd_loop(args) -> int:
         exit_code, _report = loop_mod.run_loop(
             attio=attio, sheet=gsheet, today=today, apply=args.apply,
             max_batches=args.max_batches, label=args.label,
-            write_run_report=not args.no_report,
+            write_run_report=not args.no_report, cohort_path=args.cohort,
         )
     except loop_mod.LoopError as e:
         # An invariant of the loop itself (a batch over 25, a BATCH_CAP that
@@ -249,6 +261,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_plan.add_argument('--label', default='planner')
     p_plan.add_argument('--fixtures', default=None)
     p_plan.add_argument('--no-report', action='store_true')
+    # --cohort PATH (Luka, 2026-09-15): the accounts stage picks exactly
+    # this file's company record ids instead of ranking the live universe.
+    # Never combined with --accounts to widen the batch — see main()'s own
+    # BATCH_CAP check, which reads the cohort file to enforce the same
+    # 25-account rule --accounts already gets.
+    p_plan.add_argument('--cohort', default=None)
     p_plan.set_defaults(func=cmd_plan)
 
     p_wb = sub.add_parser('writeback')
@@ -271,6 +289,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_loop.add_argument('--fixtures', default=None)
     p_loop.add_argument('--no-report', action='store_true')
     # No --accounts: the batch size is `loop.BATCH_CAP`, never a flag.
+    # --cohort PATH: batch 1 runs on exactly this cohort, and the loop
+    # stops after it (a cohort is one batch by definition) — see
+    # `loop.run_loop`'s own docstring.
+    p_loop.add_argument('--cohort', default=None)
     p_loop.set_defaults(func=cmd_loop)
 
     return parser
@@ -284,6 +306,16 @@ def main(argv=None) -> int:
         # met by running more batches, never a bigger one (decisions.md).
         parser.error(f'--accounts {args.accounts}: batches are {BATCH_CAP} accounts, no more '
                      f'(context/process/decisions.md, 2026-09-15); run more batches instead')
+    if getattr(args, 'cohort', None):
+        # Same rule, the cohort's own size in place of --accounts: a cohort
+        # IS the batch (Luka, 2026-09-15 evening), so a cohort file longer
+        # than BATCH_CAP is refused here exactly like --accounts > 25,
+        # before any Attio read ever happens.
+        cohort_ids = accounts_mod.read_cohort(args.cohort)
+        if len(cohort_ids) > BATCH_CAP:
+            parser.error(f'--cohort {args.cohort}: {len(cohort_ids)} accounts; batches are '
+                         f'{BATCH_CAP} accounts, no more (context/process/decisions.md, '
+                         f'2026-09-15)')
     return args.func(args)
 
 

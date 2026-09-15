@@ -105,10 +105,10 @@ class _FakePlanner:
         self.calls: list[dict] = []
 
     def __call__(self, *, attio, sheet, today, accounts, apply, label,
-                 write_run_report, report_dir, out_dir, progress=None):
+                 write_run_report, report_dir, out_dir, cohort_path=None, progress=None):
         spec = self.specs[min(len(self.calls), len(self.specs) - 1)]
         self.calls.append({'accounts': accounts, 'apply': apply, 'label': label,
-                           'out_dir': out_dir})
+                           'out_dir': out_dir, 'cohort_path': cohort_path})
         os.makedirs(out_dir, exist_ok=True)
         picks = [{'record_id': rid, 'lane': lane, 'queued': True, 'hold': False,
                   'account_id': f'acct-{rid}'}
@@ -223,7 +223,7 @@ class _FakeRunner:
 
 
 def _run(tmp: str, *, planner, runner, lanes, apply=False, max_batches=20,
-         label='test') -> tuple[int, dict, list[str]]:
+         label='test', cohort_path=None) -> tuple[int, dict, list[str]]:
     printed: list[str] = []
     exit_code, report = loop_mod.run_loop(
         attio=object(), sheet=_fixture_sheet(lanes), today=TODAY, apply=apply,
@@ -232,6 +232,7 @@ def _run(tmp: str, *, planner, runner, lanes, apply=False, max_batches=20,
         report_dir=os.path.join(tmp, 'planner-runs'),
         finder_dir=os.path.join(tmp, 'finder-runs'),
         ingest_dir=os.path.join(tmp, 'ingest-runs'),
+        cohort_path=cohort_path,
         say=printed.append,
     )
     return exit_code, report, printed
@@ -626,6 +627,40 @@ def test_max_batches_is_the_ceiling() -> None:
         check('a ceiling is not a failure', code, 0)
 
 
+def test_cohort_runs_exactly_one_batch_then_stops() -> None:
+    """`loop --cohort PATH` (Luka, 2026-09-15 evening): a cohort is one
+    batch by definition. Even with the lane nowhere near its KPI and
+    `max_batches` room to spare, the loop must stop after batch 1 — never
+    pick up a second batch of OTHER accounts to try to close the gap."""
+    with tempfile.TemporaryDirectory() as tmp:
+        cohort_path = os.path.join(tmp, 'cohort.txt')
+        with open(cohort_path, 'w') as f:
+            f.write('acct-1\tacct-1.example.com\tAcct One\n')
+            f.write('acct-2\tacct-2.example.com\tAcct Two\n')
+
+        planner = _FakePlanner([
+            {'picks': [('p1', 'podcast'), ('p2', 'podcast')], 'accounts_picked': 2},
+        ])
+        runner = _FakeRunner(finder_dir=os.path.join(tmp, 'finder-runs'))
+        code, report, _printed = _run(tmp, planner=planner, runner=runner,
+                                       lanes=[('Podcast', 50, 0)], max_batches=20,
+                                       cohort_path=cohort_path)
+
+        check('exactly one batch ran, despite the lane being far short',
+              report['report']['batches_run'], 1)
+        check('stop cause is cohort_done, not kpi/max_batches/supply_exhausted',
+              report['report']['stop_cause'], 'cohort_done')
+        check('a cohort ending short is not a hard failure', code, 0)
+        check('the short lane blames the cohort, not the ceiling or the KPI loop',
+              [(s['reason'], s['detail']) for s in _stage(report, 'lanes')['stopped']],
+              [('loop:cohort_done', '2/50')])
+        check('every plan call in the batch got the cohort path',
+              [c['cohort_path'] for c in planner.calls],
+              [cohort_path] * len(planner.calls))
+        check('the loop report itself records the cohort path',
+              report['report']['cohort_path'], cohort_path)
+
+
 def test_the_same_person_is_never_counted_twice() -> None:
     """In a dry loop nothing writes `sweep_state`, so the same 25 accounts
     come back every batch. Counting their picks again would invent executed
@@ -705,7 +740,7 @@ def test_vocabulary_is_closed_and_new() -> None:
           ['loop:dispatch_failed', 'loop:ingest_failed', 'loop:plan_failed',
            'loop:refill_failed', 'loop:unbalanced'])
     check('lanes reasons', sorted(reasons.REASONS['lanes']),
-          ['loop:kpi_short', 'loop:max_batches', 'loop:supply_exhausted'])
+          ['loop:cohort_done', 'loop:kpi_short', 'loop:max_batches', 'loop:supply_exhausted'])
     check('batches flags', sorted(reasons.FLAGS['batches']), ['loop:refill_incomplete'])
     for stage in ('demand', 'accounts', 'fill', 'route', 'research', 'writeback', 'sweep'):
         check_in(f'{stage} still in the vocabulary', stage, reasons.REASONS)
@@ -729,6 +764,7 @@ TESTS = [
     test_batch_size_can_never_exceed_25,
     test_dry_mode_never_passes_apply_to_a_child,
     test_max_batches_is_the_ceiling,
+    test_cohort_runs_exactly_one_batch_then_stops,
     test_the_same_person_is_never_counted_twice,
     test_dispatch_stops_are_subtracted_from_e,
     test_nobody_is_credited_when_dispatch_routed_nobody,

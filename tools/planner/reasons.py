@@ -20,6 +20,11 @@ REASONS = {
     'accounts': frozenset({
         'accounts:not_available', 'accounts:no_domain',
         'accounts:over_batch',
+        # `--cohort PATH` (Luka, 2026-09-15): a cohort id `pick_cohort`
+        # cannot even find in Attio — never used for a found-but-unusable
+        # account, which still reads `accounts:not_available` exactly like
+        # `pick_accounts` (same account-state machine, same detail).
+        'accounts:cohort_unavailable',
     }),
     'fill': frozenset({
         'fill:person_suppressed', 'fill:no_email', 'fill:not_verified',
@@ -58,6 +63,12 @@ REASONS = {
     # (`loop:max_batches`). Detail is always "E/P".
     'lanes': frozenset({
         'loop:kpi_short', 'loop:supply_exhausted', 'loop:max_batches',
+        # `loop --cohort` (Luka, 2026-09-15): a cohort is one batch by
+        # definition, so a lane that ends the day short after that single
+        # batch says WHY in cohort terms, not `loop:max_batches` (there was
+        # never a batch ceiling in play) or `loop:kpi_short` (the loop
+        # never kept going to try to close the gap).
+        'loop:cohort_done',
     }),
 }
 
