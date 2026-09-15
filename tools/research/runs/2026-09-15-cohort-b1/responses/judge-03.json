@@ -1,0 +1,58 @@
+{
+  "stage": "judge",
+  "batch": 3,
+  "people": [
+    {
+      "key": "acafd43a-b543-4d65-a18e-bccfbb004278",
+      "verdict": "rewrite",
+      "reasons": [
+        "opener construction collides inside the batch: this hook and adc5e7fc both open on 'reading up on', which breaks the one-construction-per-batch rule. Assigned angle here is googling a topic, so the rewrite opens on 'i was googling'.",
+        "'grab time sometime' carries a dead qualifier. 'sometime' is not load-bearing, cut per the cut-every-qualifier rule.",
+        "'found the note about your Charles A. Dukes Award' is vague and points at the firm's own announcement. Rewrote so the award itself surfaces, no company reference.",
+        "required fix judge:no_invite (no podcast mention) is not applied on purpose: this person is mentorship tier, and the mentorship lane never invites to the podcast. Adding one would put him in the wrong lane. The invite stays 'grab time to hear about the career that got you there', which is a real invite and a generalized theme, correct for the lane.",
+        "artifact is thin (identify notes say only the headline survived), so the hook mentions the award in one phrase and invites the career, it does not dress a headline up as a story."
+      ],
+      "hook": "i was googling real estate execs who came out of Duke and your Charles A. Dukes Award came up. Would love to grab time to hear about the career that got you there."
+    },
+    {
+      "key": "adc5e7fc-d160-4623-9984-d0d1f409f87a",
+      "verdict": "pass",
+      "reasons": [
+        "provenance names a real publication and the topic frame is high (chicago apartment deals, not the firm). No company name anywhere.",
+        "the SRO conversion lands in one phrase and the invite is the story, matching the approved podcast shape. Ends on the invite, no description of the show.",
+        "no em dashes, lowercase first word, 34 words, no banned discovery verbs."
+      ],
+      "hook": "found your uptown conversion story while reading up on Chicago apartment deals in the real deal, turning an old SRO everyone had written off into new apartments. Would you tell that story on my podcast?"
+    },
+    {
+      "key": "b618c30b-a0ee-4c0f-9a8a-4c79d6856bd9",
+      "verdict": "rewrite",
+      "reasons": [
+        "'podcast' appears twice in 43 words ('podcast guests' then 'on my podcast'). Reads as a template seam out loud, so the provenance now says 'guests' and the word lands once, on the invite.",
+        "'unpack building a firm on trust, on my podcast' has a stranded comma that nobody says aloud. Rewritten as 'unpack that way of building a firm on my podcast', which keeps the generalized theme and drops the doubled preposition.",
+        "kept the first client promise as the specific and the trust theme as the invite, no company name, no numbers recital."
+      ],
+      "hook": "i was looking for guests with real stories and found your post about landing your first client by promising to treat every property like it mattered most. Would love to have you unpack that way of building a firm on my podcast."
+    },
+    {
+      "key": "c2743e90-1e63-4db3-b779-59508a3ac45a",
+      "verdict": "pass",
+      "reasons": [
+        "high frame provenance: a role and a place, not the firm. 'at the same company' correctly avoids naming it.",
+        "the eleven year climb is her own arc, not a firm metrics recital, and the invite generalizes to the story rather than the job titles.",
+        "opener 'your linkedin popped up' is unique in this batch, 36 words, no em dashes, no banned verbs."
+      ],
+      "hook": "your linkedin popped up while i was looking for finance leaders at Denver property management firms, eleven years climbing from staff accountant to VP at the same company. Would love to hear that story on my podcast."
+    },
+    {
+      "key": "c4fac85e-a801-47c0-8fb6-87e1c05dbe32",
+      "verdict": "pass",
+      "reasons": [
+        "required fix judge:no_invite (no podcast mention) is a lane false positive. Mentorship tier hooks do not invite to the podcast, and 'would love to pick your brain' is a real invite for that lane. Adding a podcast line would mis-lane him.",
+        "specific detail (100 days of python) is supported by the artifact, and the invite generalizes to going from spreadsheets to his own valuation models.",
+        "topic framed provenance, no company name, lowercase first word, 39 words, no em dashes."
+      ],
+      "hook": "ended up on your linkedin post about teaching yourself python over 100 days while searching for real estate operators who build their own tools. Would love to pick your brain on going from spreadsheets to writing your own valuation models."
+    }
+  ]
+}
