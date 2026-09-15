@@ -36,6 +36,7 @@ import importlib
 
 from . import __main__ as cli
 from . import models, reasons, research, route, run, sheet
+from .fill import tried_use_cases as fill_tried_use_cases
 
 # `from . import writeback` would bind the FUNCTION `tools.planner.writeback`
 # (the package's own `__init__.py` re-exports it under that name), not the
@@ -338,6 +339,91 @@ def test_route_exhausted_use_cases() -> None:
     check('exhausted_use_cases: nobody routed', len(routed), 0)
     check('exhausted_use_cases: stop reason',
          stage.to_dict()['stopped'][0]['reason'], 'route:exhausted_use_cases')
+
+
+def _ns_enrollment(record_id: str, person_id: str, campaign_name: str, *,
+                   outcome: str | None = None) -> dict:
+    """Same minimal shape as `test_accounts_fill._ns_enrollment` — kept
+    local so this file's route-level tests don't reach across suites for a
+    helper."""
+    values: dict = {
+        'person': [{'target_record_id': person_id}],
+        'company': [{'target_record_id': 'acct-ns'}],
+        'campaign_name': [{'value': campaign_name}],
+    }
+    if outcome is not None:
+        values['outcome'] = [{'value': outcome}]
+    return {'id': {'record_id': record_id}, 'values': values}
+
+
+def test_route_never_sent_only_history_still_routes() -> None:
+    """End to end: a person whose only enrollment for owner-reporting is
+    `outcome == 'Never sent'` (the 2026-09-15 failed push, `account_state.
+    NEVER_SENT_OUTCOME`) reads as having tried nothing, so `route_picks`
+    still routes them — owner-reporting is one of the two surviving live
+    rows for this slice."""
+    rows = _campaigns_rows()  # rows1/2: owner-reporting, triage-escalation
+    enrollments = [_ns_enrollment('enr-ns-1', 'r-neversent',
+                                  'sales/Ops/L3/Head/11-250/owner-reporting',
+                                  outcome='Never sent')]
+    tried = fill_tried_use_cases('r-neversent', enrollments)
+    check('Never-sent-only: nothing tried', tried, frozenset())
+
+    pick = _pick('r-neversent', lane='sales', function='Ops', level='L3',
+                persona='Department Head', tried_use_cases=tried)
+    stage = Ledger('planner', reasons.REASONS, reasons.FLAGS).stage('route')
+    routed, _table = route.route_picks([pick], rows, stage)
+    check('Never-sent-only: person still routes', len(routed), 1)
+    check_in('Never-sent-only: owner-reporting campaign is a candidate',
+            'cid-ops-owner', routed[0].campaign_ids)
+
+
+def test_route_completed_enrollment_still_exhausts() -> None:
+    """A real, completed send for BOTH of this slice's use cases still
+    exhausts them — the fix narrows the exception to `Never sent` only, it
+    does not weaken `route:exhausted_use_cases` for any other outcome."""
+    rows = _campaigns_rows()  # rows1/2: owner-reporting, triage-escalation
+    enrollments = [
+        _ns_enrollment('enr-c-1', 'r-completed', 'sales/Ops/L3/Head/11-250/owner-reporting',
+                      outcome='Completed'),
+        _ns_enrollment('enr-c-2', 'r-completed', 'sales/Ops/L3/Head/11-250/triage-escalation',
+                      outcome='Completed'),
+    ]
+    tried = fill_tried_use_cases('r-completed', enrollments)
+    check('Completed history: both use cases tried',
+         tried, frozenset({'owner-reporting', 'triage-escalation'}))
+
+    pick = _pick('r-completed', lane='sales', function='Ops', level='L3',
+                persona='Department Head', tried_use_cases=tried)
+    stage = Ledger('planner', reasons.REASONS, reasons.FLAGS).stage('route')
+    routed, _table = route.route_picks([pick], rows, stage)
+    check('Completed history: nobody routed', len(routed), 0)
+    check('Completed history: stop reason',
+         stage.to_dict()['stopped'][0]['reason'], 'route:exhausted_use_cases')
+
+
+def test_route_mixed_history_keeps_only_the_real_one_tried() -> None:
+    """Mixed history: a real Completed send for owner-reporting, plus a
+    failed-push Never-sent row for triage-escalation. Only owner-reporting
+    should read as tried, leaving triage-escalation as the sole surviving
+    candidate."""
+    rows = _campaigns_rows()  # rows1/2: owner-reporting, triage-escalation
+    enrollments = [
+        _ns_enrollment('enr-m-1', 'r-mixed', 'sales/Ops/L3/Head/11-250/owner-reporting',
+                      outcome='Completed'),
+        _ns_enrollment('enr-m-2', 'r-mixed', 'sales/Ops/L3/Head/11-250/triage-escalation',
+                      outcome='Never sent'),
+    ]
+    tried = fill_tried_use_cases('r-mixed', enrollments)
+    check('mixed history: only owner-reporting tried', tried, frozenset({'owner-reporting'}))
+
+    pick = _pick('r-mixed', lane='sales', function='Ops', level='L3',
+                persona='Department Head', tried_use_cases=tried)
+    stage = Ledger('planner', reasons.REASONS, reasons.FLAGS).stage('route')
+    routed, _table = route.route_picks([pick], rows, stage)
+    check('mixed history: person routes on the untried use case', len(routed), 1)
+    check('mixed history: only triage-escalation survives',
+         routed[0].campaign_ids, ('cid-ops-triage',))
 
 
 def test_route_multi_use_case_flag() -> None:

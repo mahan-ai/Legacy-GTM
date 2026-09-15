@@ -874,6 +874,58 @@ def test_tried_use_cases() -> None:
           frozenset())
 
 
+def _ns_enrollment(record_id: str, person_id: str, campaign_name: str, *,
+                   outcome: str | None = None) -> dict:
+    """A minimal enrollment row for outcome-filtering tests — same shape
+    the fixtures use, with an optional `outcome` field bolted on (most of
+    `attio_enrollments.json`'s rows carry none at all)."""
+    values: dict = {
+        'person': [{'target_record_id': person_id}],
+        'company': [{'target_record_id': 'acct-ns'}],
+        'campaign_name': [{'value': campaign_name}],
+    }
+    if outcome is not None:
+        values['outcome'] = [{'value': outcome}]
+    return {'id': {'record_id': record_id}, 'values': values}
+
+
+def test_tried_use_cases_ignores_never_sent() -> None:
+    """A 2026-09-15 provider push that failed after dispatch already wrote
+    the enrollment row leaves `outcome == 'Never sent'`
+    (`tools.ingest.account_state.NEVER_SENT_OUTCOME`) — no email for that
+    use case ever went out, so it must not count as tried. A person with
+    ONLY a Never-sent enrollment for owner-reporting reads as having tried
+    nothing."""
+    enrollments = [_ns_enrollment('enr-ns-1', 'p-ns', 'sales/Ops/L3/Head/11-250/owner-reporting',
+                                  outcome='Never sent')]
+    check("Never-sent-only history: nothing counts as tried",
+          tried_use_cases('p-ns', enrollments), frozenset())
+
+
+def test_tried_use_cases_completed_still_counts() -> None:
+    """Every other outcome (including no `outcome` field at all, the
+    common case) behaves exactly as before this fix — recency and any real
+    completion still mark a use case tried."""
+    enrollments = [_ns_enrollment('enr-c-1', 'p-c', 'sales/Ops/L3/Head/11-250/owner-reporting',
+                                  outcome='Completed')]
+    check("a Completed enrollment still counts as tried",
+          tried_use_cases('p-c', enrollments), frozenset({'owner-reporting'}))
+
+
+def test_tried_use_cases_mixed_history_keeps_only_the_real_one() -> None:
+    """Mixed history: one real (Completed) enrollment for owner-reporting,
+    one failed-push (Never sent) enrollment for triage-escalation — only
+    the real one should count as tried."""
+    enrollments = [
+        _ns_enrollment('enr-m-1', 'p-mix', 'sales/Ops/L3/Head/11-250/owner-reporting',
+                      outcome='Completed'),
+        _ns_enrollment('enr-m-2', 'p-mix', 'sales/Ops/L3/Head/11-250/triage-escalation',
+                      outcome='Never sent'),
+    ]
+    check("mixed history: only the Completed use case is tried",
+          tried_use_cases('p-mix', enrollments), frozenset({'owner-reporting'}))
+
+
 def test_lane_budget() -> None:
     budget = LaneBudget({'sales': 2, 'content': 0})
     check("first take succeeds", budget.take('sales'), True)
@@ -970,6 +1022,9 @@ TESTS = [
     test_fill_catch_all_cap_isolated,
     test_candidates_order,
     test_tried_use_cases,
+    test_tried_use_cases_ignores_never_sent,
+    test_tried_use_cases_completed_still_counts,
+    test_tried_use_cases_mixed_history_keeps_only_the_real_one,
     test_lane_budget,
     test_flag_unqueued_swallows_exceptions,
     test_flag_unqueued_flags_missing,

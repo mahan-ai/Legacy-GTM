@@ -65,9 +65,21 @@ def tried_use_cases(person_id: str, enrollments: list[dict]) -> frozenset[str]:
     """Every `use_case_token` this person has already been through, read
     off enrollment rows whose `person` reference targets them. Lowercased,
     Nones dropped — a Close-era enrollment with no slash in its campaign
-    name can't block anything (`dispatch.use_case_token`'s own docstring)."""
+    name can't block anything (`dispatch.use_case_token`'s own docstring).
+
+    An enrollment at `account_state.NEVER_SENT_OUTCOME` ('Never sent') is
+    skipped entirely — dispatch wrote the row before its provider push
+    failed, so no email for that use case ever went out
+    (`tools.ingest.account_state`'s module docstring, 2026-09-16 addition).
+    Counting it as tried would permanently exhaust a use case nobody was
+    ever actually sent; the same fact `account_state.account_view` already
+    applies when deriving a company's state, so `pick.tried_use_cases`
+    stays consistent with it end to end (`route.route_picks` is the only
+    reader)."""
     tokens: set[str] = set()
     for enrollment in enrollments:
+        if Attio.value(enrollment, 'outcome') == account_state.NEVER_SENT_OUTCOME:
+            continue
         targets = [entry.get('target_record_id')
                    for entry in (enrollment.get('values') or {}).get('person') or []]
         if person_id not in targets:
