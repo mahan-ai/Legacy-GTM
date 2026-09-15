@@ -58,6 +58,7 @@ send went out that ingest never staged.
 from __future__ import annotations
 
 import argparse
+import base64
 import hashlib
 import json
 import os
@@ -75,6 +76,33 @@ PEOPLE = "people"
 ENROLLMENTS = "campaign_enrollments"
 ACTIVITIES = "linkedin_activities"
 COMPANIES = "companies"
+
+# Batch size for `EventSink.preload_sweep_states` — matches `attio._OR_BATCH`
+# (100), the size `Attio.by_ids`'s own `$or` filter is built at. Chunking at
+# this size here too means one failed chunk marks only ITS ids unknown,
+# never the whole run's worth in one exception.
+_SWEEP_STATE_BATCH = 100
+
+
+class SweepStateUnknown(Exception):
+    """Raised by `EventSink.company_sweep_state` when the caller preloaded
+    states in bulk (`preload_sweep_states`) and this particular company's
+    chunk failed to read. Deliberately NOT swallowed inside `company_
+    sweep_state` itself — see that method's docstring — so it propagates
+    out of `_campaign_completed`/`_engage` uncaught, straight into whatever
+    the caller already wraps those calls in. `sweep_completed.run`'s close
+    loop already wraps `events._campaign_completed(...)` in `try/except
+    Exception`, stopping the row `close:apply_failed`; this type needs no
+    new handling there — only the read path underneath it needed to stop
+    guessing "not Blocked" for a read that never actually happened.
+    """
+
+
+# One shared sentinel distinguishing "this company's chunk failed to read"
+# from a genuine `None` ("no record found" or "sweep_state not set") in
+# `EventSink._sweep_state_cache`. Never a caller-visible value: `company_
+# sweep_state` converts it to `SweepStateUnknown` before returning.
+_SWEEP_STATE_UNKNOWN = object()
 
 # decisions.md: 14-day cooldown after a sequence ends. Aliased off
 # account_state.py (already the source of truth screen.py and the planner
@@ -124,6 +152,12 @@ class EventSink:
         # no-op) — the caller uses this to decide whether the skip is worth
         # flagging `events:task_not_created`.
         self.last_task_skip: str | None = None
+        # None until `preload_sweep_states` is called (the ordinary,
+        # single-event webhook path never calls it, and `company_sweep_
+        # state` keeps its original per-id read in that case). Once set, a
+        # bulk caller (the completion sweep) has it and `company_sweep_
+        # state` reads from it instead of issuing a fresh query per row.
+        self._sweep_state_cache: dict[str, object] | None = None
 
     # ------------------------------------------------------------ lookups
 
@@ -155,7 +189,8 @@ class EventSink:
         if campaign_id:
             exact = [r for r in rows
                      if Attio.value(r, "instantly_campaign_id") == campaign_id
-                     or Attio.value(r, "heyreach_campaign_id") == campaign_id]
+                     or Attio.value(r, "heyreach_campaign_id") == campaign_id
+                     or Attio.value(r, "smartlead_campaign_id") == campaign_id]
             if exact:
                 return exact[0]
         active = [r for r in rows if Attio.value(r, "outcome") == "Active"]
@@ -174,6 +209,97 @@ class EventSink:
             if ids:
                 return ids[0]
         return None
+
+    def company_sweep_state(self, company_id: str | None) -> str | None:
+        """The company's CURRENT `sweep_state`, read fresh right before a
+        caller would otherwise blindly overwrite it with `merge` (a PUT by
+        id — it replaces the field sent, it does not read-modify-merge a
+        select value against what is already there).
+
+        Review fix (2026-09-15, medium): added because `_campaign_completed`
+        and `_engage` used to write `sweep_state` with no read at all, so a
+        human's `Blocked` marker (the manual DNC/off-limits escape hatch —
+        `account_state.account_view`'s rule 1, its HIGHEST-precedence
+        block; nothing else in this codebase ever writes 'Blocked') was
+        silently and permanently overwritten by the next `campaign_completed`
+        or positive reply on that account. `screen.py`/`account_state.py`
+        never re-check an account already in the funnel, so once
+        `sweep_state` reads anything other than 'Blocked' the planner treats
+        it Available again — the block was gone for good.
+
+        Returns None on no company id, a read error, or no record found —
+        every caller treats that the same as "not Blocked": guessing Blocked
+        off a failed read would incorrectly freeze an account nobody marked,
+        which is its own bug, just a quieter one. This fail-open posture is
+        deliberately kept for the single-event webhook path, where a read
+        failure is rare and re-guessing wrong once is a minor, self-healing
+        cost.
+
+        Review fix (2026-09-15, medium): that posture stops being
+        acceptable at the scale `sweep_completed.run` calls this at — once
+        per row over the whole Active backlog (10,118+ rows). A caller that
+        first ran `preload_sweep_states` gets a DIFFERENT contract here: a
+        company whose batch chunk failed to read raises `SweepStateUnknown`
+        instead of returning None, so a mid-sweep Attio outage stops the
+        affected rows (`close:apply_failed`, via the caller's own
+        try/except) rather than silently reading as "not Blocked" — and
+        possibly erasing a human's DNC marker — thousands of times over.
+        """
+        if not company_id:
+            return None
+        if self._sweep_state_cache is not None:
+            cached = self._sweep_state_cache.get(company_id, None)
+            if cached is _SWEEP_STATE_UNKNOWN:
+                raise SweepStateUnknown(
+                    f"sweep_state preload failed for company {company_id!r}")
+            return cached  # type: ignore[return-value]
+        try:
+            rows = self.attio.query(COMPANIES, {"record_id": {"$eq": company_id}}, limit=1)
+        except Exception:
+            return None
+        return Attio.value(rows[0], "sweep_state") if rows else None
+
+    def preload_sweep_states(self, company_ids) -> list[str]:
+        """Batch-read `sweep_state` for every id in `company_ids` in one
+        pass, instead of `company_sweep_state`'s one-query-per-id default.
+
+        Review fix (2026-09-15, medium): `sweep_completed.run` calls
+        `_campaign_completed` once per closed row against the 10,118-row
+        Active backlog this module exists to drain — one `companies` query
+        per row before this fix (`Attio.query` pages with `limit=1`, two
+        HTTP requests each). `Attio.by_ids` already exists for exactly this
+        shape of read (`dispatch.py`/`preflight.py` use it for people and
+        enrollments); this wraps it in `_SWEEP_STATE_BATCH`-sized chunks
+        called directly (not through `Attio.by_ids`'s own internal
+        chunking) so ONE failed chunk marks only the ids in IT unknown —
+        `by_ids` itself discards every already-fetched chunk's result the
+        moment any chunk raises, which would turn one bad chunk into
+        "every company in this run is unknown."
+
+        Populates `self._sweep_state_cache`; after this call,
+        `company_sweep_state` reads from it (and raises `SweepStateUnknown`
+        for a failed chunk) instead of issuing a live query. Returns the
+        list of company ids whose chunk could not be read — informational
+        for the caller's own reporting; the actual enforcement happens
+        through `company_sweep_state` raising.
+        """
+        wanted = list(dict.fromkeys(cid for cid in company_ids if cid))
+        cache: dict[str, object] = {}
+        failed: list[str] = []
+        for start in range(0, len(wanted), _SWEEP_STATE_BATCH):
+            chunk = wanted[start:start + _SWEEP_STATE_BATCH]
+            try:
+                rows = self.attio.by_ids(COMPANIES, chunk)
+            except Exception:
+                failed.extend(chunk)
+                for cid in chunk:
+                    cache[cid] = _SWEEP_STATE_UNKNOWN
+                continue
+            for cid in chunk:
+                record = rows.get(cid)
+                cache[cid] = Attio.value(record, "sweep_state") if record else None
+        self._sweep_state_cache = cache
+        return failed
 
     # ------------------------------------------------------------- writes
 
@@ -290,7 +416,8 @@ def slack_dm_text(person: dict, company_id: str | None, event: str, enrollment: 
 
 # ───────────────────────────────────────────────────────────────── shared
 
-def _campaign_completed(sink: EventSink, enrollment: dict | None, company_id: str | None) -> dict:
+def _campaign_completed(sink: EventSink, enrollment: dict | None, company_id: str | None,
+                         *, ended_date: date | None = None) -> dict:
     """Shared by the Instantly and HeyReach `campaign_completed` branches so
     "close the enrollment, start the cooldown" cannot drift between the two
     providers. Idempotent by construction: every value is fixed, so a
@@ -300,6 +427,24 @@ def _campaign_completed(sink: EventSink, enrollment: dict | None, company_id: st
     Only ever writes the company when `company_id` is truthy — the caller
     flags `events:no_company` when it isn't, since a campaign_completed with
     no company reference at all is worth seeing, not silently dropped.
+
+    `ended_date` is the day the SEQUENCE actually ended — not the day this
+    function happens to run. The real-time webhook path has no better
+    answer than "now" and leaves this at its default (`None`); `sweep_
+    completed.run()` has already derived the true completion date
+    (`first_sent + sequence_duration + REPLY_WINDOW_DAYS`, its own `facts
+    ["due"]`) before calling this, and passes it through so `ended_date` and
+    the 14-day cooldown this function starts are anchored on when the
+    sequence ended, not on when the sweep happened to run.
+
+    Review fix (2026-09-15, high): before this parameter existed, the sweep
+    reused this function verbatim and every one of the 10,118 stale Active
+    rows the sweep exists to close got `ended_date = today` — closing a
+    months-old backlog in one run would have pushed every one of those
+    accounts into a fresh 14-day cooldown dated today, starving the
+    planner's account pick for two weeks over rows that had already been
+    silent for months (decisions.md: "cooldown after the sequence ends",
+    not after the sweep ran).
 
     Review fix (2026-09-15): never downgrades an Engaged account to Cooling.
     A positive reply (`_engage`) freezes the account at `sweep_state =
@@ -313,27 +458,67 @@ def _campaign_completed(sink: EventSink, enrollment: dict | None, company_id: st
     same enrollment, so the two helpers can never disagree about whether a
     positive reply happened here. The enrollment itself still closes either
     way; only the company write is skipped.
+
+    Review fix (2026-09-15, medium): same guard, extended to `Blocked`.
+    `sweep_state == 'Blocked'` is `account_state.account_view`'s rule 1 —
+    the highest-precedence block, and the ONE state a human sets by hand
+    (a DNC or otherwise off-limits account; nothing else in this codebase
+    ever writes it). This function used to `merge` Cooling onto a company
+    with no read of its current state at all, so a stray still-Active
+    enrollment closing on a Blocked account silently and permanently
+    erased the block — `merge` is PUT-by-id, it replaces the field sent,
+    it does not check what was already there. `sink.company_sweep_state`
+    reads the CURRENT value fresh, right before this would otherwise
+    write over it.
     """
+    # Two independent "today"s, unchanged from before this fix, when no
+    # `ended_date` is supplied: `_today()` (UTC) for the enrollment,
+    # `date.today()` (local) for the cooldown. Harmless day-of drift that
+    # predates this review and is not what it asked to be fixed. Once a
+    # caller passes `ended_date`, both use that SAME date, which is the
+    # actual fix: the enrollment's close date and the cooldown it starts
+    # can never disagree about which day the sequence ended.
+    end_date = ended_date if ended_date is not None else date.today()
+    end_iso = end_date.isoformat() if ended_date is not None else _today()
+
     enroll_values: dict = {}
     if enrollment and Attio.value(enrollment, "outcome") == "Active":
         enroll_values["outcome"] = "Completed - no reply"
-        enroll_values["ended_date"] = _today()
+        enroll_values["ended_date"] = end_iso
 
     already_engaged = (
         enrollment is not None
         and Attio.value(enrollment, "interest_status") in account_state.ENGAGED_INTEREST
     )
+    # Review fix (2026-09-15, medium): read the company's CURRENT
+    # sweep_state once and check it against BOTH frozen states, not just
+    # 'Blocked'. `already_engaged` above only catches the case where the
+    # CLOSING enrollment itself is the one that got the positive reply —
+    # but Rule 1 (process README) runs up to `account_state.ACCOUNT_CAP`
+    # (4) active people per account at once, each its own enrollment, and
+    # `_engage` freezes the COMPANY, not just the one enrollment that
+    # triggered it. When a SIBLING enrollment at the same account
+    # completes days later, it carries no `interest_status` of its own —
+    # `already_engaged` reads False for that row even though the account
+    # is sitting at 'Engaged' — and the old `already_blocked`-only read at
+    # this line would merge Cooling right over the freeze. The read
+    # already happens for the Blocked check, so widening it to catch
+    # Engaged too costs nothing extra.
+    current_sweep_state = sink.company_sweep_state(company_id) if company_id is not None else None
+    already_blocked = current_sweep_state == "Blocked"
+    already_company_engaged = current_sweep_state == "Engaged"
 
     company_values: dict = {}
-    if company_id and not already_engaged:
+    if company_id and not already_engaged and not already_blocked and not already_company_engaged:
         company_values = {
             "sweep_state": SWEEP_COOLING,
-            "next_sweep": (date.today() + timedelta(days=COOLDOWN_DAYS)).isoformat(),
+            "next_sweep": (end_date + timedelta(days=COOLDOWN_DAYS)).isoformat(),
         }
         sink.touch_company(company_id, company_values)
 
     return {"enroll_values": enroll_values, "company_id": company_id, "company_values": company_values,
-            "engaged_freeze_kept": already_engaged}
+            "engaged_freeze_kept": already_engaged or already_company_engaged,
+            "blocked_freeze_kept": already_blocked}
 
 
 def _engage(sink: EventSink, person: dict, company_id: str | None,
@@ -349,9 +534,18 @@ def _engage(sink: EventSink, person: dict, company_id: str | None,
       2. one Attio task on the person (idempotent — see `create_task`);
       3. a Slack DM to Luka, or a durable follow-up when Slack can't be
          reached — the task above is the artefact of record either way.
+
+    Review fix (2026-09-15, medium): never overwrites a Blocked account,
+    same guard and same reasoning as `_campaign_completed`'s — a positive
+    reply on a company a human has already marked `Blocked` (DNC, or
+    otherwise off-limits) must not un-block it. The Attio task and Slack DM
+    still fire either way — a human should see the reply — only the
+    company's `sweep_state` write is skipped.
     """
     result: dict = {"company_id": company_id}
-    if company_id:
+    already_blocked = company_id is not None and sink.company_sweep_state(company_id) == "Blocked"
+    result["blocked_freeze_kept"] = already_blocked
+    if company_id and not already_blocked:
         result["company_values"] = {"sweep_state": SWEEP_ENGAGED}
         sink.touch_company(company_id, result["company_values"])
 
@@ -400,31 +594,79 @@ REPLY_SENTIMENT: dict[str, str] = {
     "meeting_booked": "Meeting booked",
 }
 
+# The two canonical values REPLY_SENTIMENT ever produces. A provider that
+# normalises sentiment itself (none does yet) can hand one of these straight
+# in through `_reply_sentiment`'s `interest` override rather than making us
+# re-derive it from a raw payload field this repo has never seen.
+_REPLY_SENTIMENT_CANONICAL = frozenset(REPLY_SENTIMENT.values())
 
-def _reply_sentiment(payload: dict) -> str | None:
+
+def _reply_sentiment(payload: dict, interest: str | None = None) -> str | None:
+    """`interest` is an optional override: when it already IS one of
+    REPLY_SENTIMENT's own canonical values ('Interested' / 'Meeting
+    booked'), that wins outright. Otherwise this is byte-identical to the
+    original payload dig — Instantly never passes `interest` at all, so its
+    behaviour cannot change."""
+    if interest in _REPLY_SENTIMENT_CANONICAL:
+        return interest
     raw = _dig(payload, "interest_status", "lead_interest_status", "interest")
     return REPLY_SENTIMENT.get(str(raw).strip().lower()) if raw else None
 
 
-def _is_engagement(event: str, payload: dict) -> bool:
-    """True for the Instantly events that mean a human is now engaged."""
+def _is_engagement(event: str, payload: dict, interest: str | None = None) -> bool:
+    """True for the events that mean a human is now engaged. `interest` is
+    only ever consulted through `_reply_sentiment` — the same passthrough,
+    for the same reason."""
     if event in ("lead_interested", "lead_meeting_booked"):
         return True
     if event == "reply_received":
-        return _reply_sentiment(payload) is not None
+        return _reply_sentiment(payload, interest) is not None
     return False
 
 
-def handle_instantly(sink: EventSink, stage, rid: str, payload: dict) -> dict:
-    event = str(_dig(payload, "event_type", "event", "type", default="")).strip().lower()
-    email = _dig(payload, "lead_email", "lead.email", "email", "lead.email_address")
-    campaign_id = _dig(payload, "campaign_id", "campaign.id", "campaignId")
+def apply_event(sink: EventSink, stage, rid: str, *, name: str,
+                email: str | None, campaign_id: str | None,
+                event_id: str | None = None, interest: str | None = None,
+                raw: dict, person: dict | None = None) -> dict:
+    """The eight branch bodies shared by every provider (design §1.8 row 55,
+    `context/process/10-smartlead-migration.md`): person values, enrollment
+    values, engagement, the Attio task, Slack, and `campaign_completed`'s
+    cooldown. `handle_instantly` and `handle_smartlead` both do their own
+    provider-specific digging and then call this — the branch logic itself
+    lives here exactly once, and neither provider owns a copy of it.
+
+    This function takes NO provider argument, by design. An irreversible
+    vendor action — `unsubscribe_lead`, `pause_lead`, `add_lead`, `activate`
+    — must be structurally unreachable from webhook handling, and the
+    cleanest way to guarantee that is to never hand this function anything
+    capable of making one.
+
+    `interest` is REPORTING ONLY. It carries the vendor's raw category text
+    (Smartlead's `lead_category`, e.g. 'Meeting Request') and rides back in
+    the result as `provider_interest` — it is NEVER merged into Attio.
+    `interest_status` is a closed Attio select and Attio schema is
+    create-only (`tools/ingest/CLAUDE.md`): a vendor string landing there
+    would either fail the write outright or mint a near-duplicate option
+    nothing can ever un-create. The actual Attio
+    `interest_status`/`outcome`/`contact_status` values still come from
+    `_INTEREST[name]` below, exactly as they did before `interest` existed.
+
+    `event_id` is recorded in the result as `provider_event_id` and is never
+    written to Attio — it is the ledger's row id upstream of this call, not
+    a CRM fact.
+
+    `person` lets a caller that already resolved the record by a non-email
+    key (HeyReach's LinkedIn lookup) skip the email lookup here; every other
+    caller passes `email` and this resolves it.
+    """
+    event = name
+    payload = raw
 
     if event not in INSTANTLY_EVENTS:
         stage.stop(rid, "events:ignored_event", detail=event or "(blank)")
         return {"ok": True, "ignored": event}
 
-    person = sink.person_by_email(email)
+    person = person if person is not None else sink.person_by_email(email)
     if person is None:
         # A send exists for someone ingest never staged. Worth surfacing —
         # inventing the record would hide it.
@@ -461,7 +703,7 @@ def handle_instantly(sink: EventSink, stage, rid: str, payload: dict) -> dict:
         if enrollment:
             enroll_values["replied_date"] = _today()
             enroll_values["replies"] = sink._bump(enrollment, "replies")
-        sentiment = _reply_sentiment(payload)
+        sentiment = _reply_sentiment(payload, interest)
         if sentiment:
             # A positive reply is an engagement, not just a reply.
             enroll_values["interest_status"] = sentiment
@@ -485,17 +727,25 @@ def handle_instantly(sink: EventSink, stage, rid: str, payload: dict) -> dict:
         # touched. The account keeps going; only this person is out
         # (decisions.md, "Negative reply"). See the fixture asserting zero
         # company merges for this branch.
-        interest, outcome, status = _INTEREST[event]
+        #
+        # Review fix (2026-09-15): `mapped_interest` — OUR Attio value —
+        # must never be assigned to the `interest` parameter. `interest` is
+        # the vendor's raw category text and is returned verbatim as
+        # `provider_interest` below; shadowing it here silently destroyed
+        # the one field that reports what Smartlead actually said, for
+        # exactly the three LEAD_CATEGORY_UPDATED events that are its only
+        # source.
+        mapped_interest, outcome, status = _INTEREST[event]
         person_values["contact_status"] = status
         person_values["last_replied"] = _today()
-        enroll_values["interest_status"] = interest
+        enroll_values["interest_status"] = mapped_interest
         enroll_values["outcome"] = outcome
 
     elif event in _INTEREST:  # lead_interested, lead_meeting_booked
-        interest, outcome, status = _INTEREST[event]
+        mapped_interest, outcome, status = _INTEREST[event]
         person_values["contact_status"] = status
         person_values["last_replied"] = _today()
-        enroll_values["interest_status"] = interest
+        enroll_values["interest_status"] = mapped_interest
         enroll_values["outcome"] = outcome
 
     elif event == "campaign_completed":
@@ -509,7 +759,7 @@ def handle_instantly(sink: EventSink, stage, rid: str, payload: dict) -> dict:
         if not closed["company_id"]:
             stage.flag(rid, "events:no_company", detail=f"{event}: no company reference")
 
-    if _is_engagement(event, payload):
+    if _is_engagement(event, payload, interest):
         engage = _engage(sink, person, company_id, enrollment, event, payload)
         extra["engage"] = engage
         if engage.get("task_skipped_duplicate"):
@@ -523,7 +773,22 @@ def handle_instantly(sink: EventSink, stage, rid: str, payload: dict) -> dict:
     stage.pass_on(rid)
     return {"ok": True, "event": event, "person": pid,
             "enrollment": Attio.record_id(enrollment) if enrollment else None,
-            "person_values": person_values, "enrollment_values": enroll_values, **extra}
+            "person_values": person_values, "enrollment_values": enroll_values,
+            "provider_interest": interest, "provider_event_id": event_id, **extra}
+
+
+def handle_instantly(sink: EventSink, stage, rid: str, payload: dict) -> dict:
+    """Instantly-specific digging only — event name, lead email, campaign id
+    — then a straight delegation to the shared `apply_event`. The eight
+    branches that used to live here moved verbatim into that function
+    (design §1.8 row 55); this is a pure refactor and Instantly's own
+    behaviour is unchanged, proved by every pre-existing fixture in
+    `selftest` staying green untouched."""
+    event = str(_dig(payload, "event_type", "event", "type", default="")).strip().lower()
+    email = _dig(payload, "lead_email", "lead.email", "email", "lead.email_address")
+    campaign_id = _dig(payload, "campaign_id", "campaign.id", "campaignId")
+    return apply_event(sink, stage, rid, name=event, email=email,
+                       campaign_id=campaign_id, raw=payload)
 
 
 # ───────────────────────────────────────────────────────────────── heyreach
@@ -570,6 +835,20 @@ def handle_heyreach(sink: EventSink, stage, rid: str, payload: dict) -> dict:
     if person is None:
         stage.stop(rid, "events:unknown_person", detail=str(profile or email))
         return {"ok": True, "unknown_person": profile or email, "event": event}
+
+    if event == "campaign_completed":
+        # design §1.8 row 55: the branch bodies (person values, enrollment
+        # values, engagement, Slack, the Attio task) moved into the shared
+        # apply_event and neither provider owns a copy any more — apply_event
+        # resolves its own enrollment/company off the PERSON we already
+        # found by LinkedIn (or email), does its own touches, and owns the
+        # trailing engagement tail for this path. HeyReach's LinkedIn-shaped
+        # branches below (_OUTBOUND/_INBOUND activity writes, lead_tag_updated,
+        # lead_auto_tagged_positive/negative) were never shared with
+        # Instantly and stay exactly where they are — reaching into them
+        # would be the one way this "pure refactor" could change behaviour.
+        return apply_event(sink, stage, rid, person=person, name="campaign_completed",
+                           email=email, campaign_id=campaign_id or None, raw=payload)
 
     pid = Attio.record_id(person)
     enrollment = sink.open_enrollment(pid, campaign_id or None)
@@ -638,13 +917,8 @@ def handle_heyreach(sink: EventSink, stage, rid: str, payload: dict) -> dict:
         enroll_values["interest_status"] = "Not interested"
         enroll_values["outcome"] = "Replied - negative"
 
-    elif event == "campaign_completed":
-        closed = _campaign_completed(sink, enrollment, company_id)
-        enroll_values.update(closed["enroll_values"])
-        extra["company"] = closed["company_id"]
-        extra["company_values"] = closed["company_values"]
-        if not closed["company_id"]:
-            stage.flag(rid, "events:no_company", detail=f"{event}: no company reference")
+    # campaign_completed is handled by the early return above, via the
+    # shared apply_event — it never reaches this elif chain.
 
     if event == "lead_auto_tagged_positive" or (event == "lead_tag_updated" and positive_tag):
         engage = _engage(sink, person, company_id, enrollment, event, payload)
@@ -676,10 +950,68 @@ def _activity_exists(sink: EventSink, person_id: str, correlation, message) -> b
     return any(Attio.value(r, "content") == str(message)[:2000] for r in rows)
 
 
+# ───────────────────────────────────────────────────────────────── smartlead
+
+# FIRST_EMAIL_SENT is never subscribed and never produces an event — it and
+# EMAIL_SENT both fire on step 1 and would double-count `emails_sent`.
+# `smartlead.py`'s own `SMARTLEAD_IGNORED` already refuses it (WP11), but
+# this tuple and the check below RE-VERIFY the refusal independently, rather
+# than trusting that a sibling module edited by a different package in this
+# same parallel run keeps refusing it correctly — the same defensive posture
+# as `HEYREACH_IGNORED` above, which exists precisely because a dashboard
+# can silently re-subscribe an ignored event in two clicks.
+SMARTLEAD_NEVER = ("FIRST_EMAIL_SENT",)
+
+
+def handle_smartlead(sink: EventSink, stage, rid: str, payload: dict,
+                     headers: dict | None = None) -> dict:
+    """Smartlead-specific digging and naming only, then a single shared
+    `apply_event` call — design §1.8 row 55, same pattern as
+    `handle_instantly`. The branch logic is never duplicated here.
+
+    Smartlead can never produce `campaign_completed` (design §2.6) — it
+    publishes no such event at all, on any subscription level. The
+    deterministic close that fills that gap lives in
+    `tools/ingest/sweep_completed.py`, out of scope for this module.
+    """
+    raw_name = str(payload.get("event_type") or payload.get("event")
+                   or payload.get("type") or "").strip()
+    if raw_name.upper() in SMARTLEAD_NEVER:
+        stage.stop(rid, "events:ignored_event",
+                   detail="FIRST_EMAIL_SENT is never subscribed and never produces an "
+                          "event (would double-count emails_sent with EMAIL_SENT)")
+        return {"ok": True, "ignored": raw_name}
+
+    # Imported inside the function, not at module top: keeps events.py
+    # importable while smartlead.py is being edited by another package in
+    # this same parallel run, and there is no cycle either way (smartlead.py
+    # never imports events.py).
+    from .smartlead import to_event as smartlead_to_event
+    ev = smartlead_to_event(payload, headers)
+    if ev is None:
+        raw_category = (payload.get("lead_category") or payload.get("category")
+                        or payload.get("lead_category_name") or payload.get("category_name"))
+        if raw_name.upper() == "LEAD_CATEGORY_UPDATED" and raw_category:
+            # An unmapped category is never a guess — the detail names the
+            # exact category so a human can add it to
+            # smartlead_categories.json rather than the code inventing one.
+            detail = f"LEAD_CATEGORY_UPDATED:{raw_category}"
+        else:
+            detail = raw_name or "(blank)"
+        stage.stop(rid, "events:ignored_event", detail=detail)
+        return {"ok": True, "ignored": raw_name}
+
+    return apply_event(sink, stage, rid, name=ev.name, email=ev.email,
+                       campaign_id=ev.campaign_id, event_id=ev.event_id,
+                       interest=ev.interest, raw=payload)
+
+
 # ───────────────────────────────────────────────────────────────── ledgered entry
 
 def handle(source: str, payload: dict, attio: Attio, *, ledger: Ledger | None = None,
-           report: bool = False, label: str | None = None) -> dict:
+           report: bool = False, label: str | None = None,
+           event_id: str | None = None, headers: dict | None = None,
+           seen_store: object | None = None) -> dict:
     """Apply one event to Attio, ledgered (context/process/e2e-tests.md).
 
     Builds its own single-stage `Ledger` when `ledger` isn't passed in, and
@@ -691,6 +1023,42 @@ def handle(source: str, payload: dict, attio: Attio, *, ledger: Ledger | None = 
     many events into one shared ledger and one report instead; `report=True`
     is for a genuinely standalone single-event run (e.g. a CLI replay of one
     payload).
+
+    `event_id` and `headers` are for Smartlead: `X-Request-Id` is a real
+    delivery id and is strictly better than hashing the payload, the way the
+    other two sources still have to. Precedence: an explicit `event_id`
+    wins outright; failing that, `X-Request-Id` off `headers` (matched
+    case-insensitively); failing that, the original id/timestamp/hash chain
+    below runs exactly as it always has — untouched, for every source that
+    doesn't pass either new argument.
+
+    `seen_store` is the CROSS-INVOCATION half of the duplicate guard.
+    `stage.arrive(rid)` on a fresh, per-call `Ledger` (`own_ledger` below,
+    exactly what the Lambda builds for every webhook) can never itself
+    detect a duplicate — there is no prior row in a ledger that was just
+    created. Real retries (Smartlead's documented 1/5/30 min, or 1/5/15/60/
+    360 min schedule) arrive as separate invocations, so that in-memory
+    check alone was a no-op in production (review fix, 2026-09-15, high —
+    verified: three successive `handle()` calls with the same `event_id`
+    and no shared `ledger` returned `duplicate=None` every time before this
+    fix, and a retried EMAIL_SENT/reply was fully re-applied — `emails_sent`
+    /`replies` bumped again).
+
+    Pass anything with `.seen(key: str) -> bool` and `.mark(key: str) ->
+    None`, backed by storage that outlives one invocation (the Lambda
+    passes an S3-backed one — `deploy/lambda_handler.py`'s `S3SeenStore`).
+    Checked FIRST, keyed on `f"{source}:{rid}"`, before the in-memory ledger
+    even arrives the row — a genuine cross-invocation retry short-circuits
+    exactly like a same-invocation one, and never touches this call's own
+    (fresh, otherwise-empty) ledger at all. `.mark()` is called only once
+    this row's outcome is fully decided, never on the way in, so a delivery
+    that crashes mid-processing is not falsely marked seen. Either call
+    raising fails OPEN — flagged `events:seen_store_unreachable`, treated as
+    not-yet-seen / best-effort-marked — the same posture as `notify_slack`:
+    a webhook must never be silently dropped because the durable store
+    happens to be unreachable. `seen_store=None` (the default) is
+    byte-identical to today's behaviour for every existing caller
+    (`handle_batch`, the selftests, a direct script call).
     """
     own_ledger = ledger is None
     led = ledger if ledger is not None else Ledger(
@@ -701,57 +1069,125 @@ def handle(source: str, payload: dict, attio: Attio, *, ledger: Ledger | None = 
     identity = _dig(payload, "lead_email", "lead.email", "email", "lead.email_address",
                      "lead.profile_url", "lead.linkedin_url", "lead.profileUrl",
                      default="unknown")
-    explicit_id = _dig(payload, "id", "event_id", "uuid")
-    timestamp = _dig(payload, "timestamp")
-    if explicit_id:
-        rid = str(explicit_id)
-    elif timestamp:
-        rid = f"{source}:{event}:{identity}:{timestamp}"
+    header_request_id = None
+    if headers:
+        lowered_headers = {str(k).lower(): v for k, v in headers.items()}
+        header_request_id = lowered_headers.get("x-request-id")
+
+    if event_id:
+        rid = str(event_id)
+    elif header_request_id:
+        rid = str(header_request_id)
     else:
-        # Review fix (2026-09-15): neither a provider id nor a timestamp to
-        # key on. The old fallback (`source:event:identity:today`) ignored
-        # the REST of the payload, so two genuinely different deliveries
-        # that merely shared those three things on the same day collapsed
-        # into one row — the second was silently treated as an
-        # already-decided duplicate and lost, never re-judged, never a
-        # second ledger entry. Hashing the whole payload instead keeps the
-        # duplicate guard correct for what it's actually meant to catch (a
-        # byte-identical retry still hashes the same and dedupes) while no
-        # longer conflating two payloads that differ in anything else — a
-        # different message, a different campaign, an extra field.
-        digest = hashlib.sha256(
-            json.dumps(payload, sort_keys=True, default=str).encode()
-        ).hexdigest()[:16]
-        rid = f"{source}:{event}:{identity}:{_today()}:{digest}"
+        explicit_id = _dig(payload, "id", "event_id", "uuid")
+        timestamp = _dig(payload, "timestamp")
+        if explicit_id:
+            rid = str(explicit_id)
+        elif timestamp:
+            rid = f"{source}:{event}:{identity}:{timestamp}"
+        else:
+            # Review fix (2026-09-15): neither a provider id nor a timestamp to
+            # key on. The old fallback (`source:event:identity:today`) ignored
+            # the REST of the payload, so two genuinely different deliveries
+            # that merely shared those three things on the same day collapsed
+            # into one row — the second was silently treated as an
+            # already-decided duplicate and lost, never re-judged, never a
+            # second ledger entry. Hashing the whole payload instead keeps the
+            # duplicate guard correct for what it's actually meant to catch (a
+            # byte-identical retry still hashes the same and dedupes) while no
+            # longer conflating two payloads that differ in anything else — a
+            # different message, a different campaign, an extra field.
+            digest = hashlib.sha256(
+                json.dumps(payload, sort_keys=True, default=str).encode()
+            ).hexdigest()[:16]
+            rid = f"{source}:{event}:{identity}:{_today()}:{digest}"
+
+    # Review fix (2026-09-15, high): the durable, cross-invocation check.
+    # Namespaced by `source` — `rid`'s own fallback chain does not always
+    # embed it (an `explicit_id` off the payload is used bare), and a raw
+    # vendor id is never guaranteed unique ACROSS vendors.
+    seen_key = f"{source}:{rid}"
+    already_seen = False
+    store_unreachable = False
+    if seen_store is not None:
+        try:
+            already_seen = bool(seen_store.seen(seen_key))
+        except Exception:
+            already_seen = False
+            store_unreachable = True
+
     started = report_mod.now_iso()
-    try:
-        stage.arrive(rid)
-        duplicate = False
-    except LedgerError:
-        # WP6b review fix: "Providers retry, and both send duplicates in
-        # normal operation" (module docstring) — and `--replay` (below)
-        # exists specifically to replay a webhook log, the one input
-        # guaranteed to contain retries. `Stage.arrive` raising on a
-        # second delivery of the same event id used to escape all the way
-        # out of `handle_batch`'s bare loop (no try/except there), losing
-        # the WHOLE run's report — not just the duplicate row. The row
-        # already arrived, was judged, and is accounted for exactly once
-        # in the ledger from its first delivery; a second delivery of the
-        # identical id is a no-op here, never re-judged and never a second
-        # ledger entry (that would violate `arrived = passed + stopped`
-        # for this row, not repair it).
+    if already_seen:
         duplicate = True
+    else:
+        try:
+            stage.arrive(rid)
+            duplicate = False
+        except LedgerError:
+            # WP6b review fix: "Providers retry, and both send duplicates in
+            # normal operation" (module docstring) — and `--replay` (below)
+            # exists specifically to replay a webhook log, the one input
+            # guaranteed to contain retries. `Stage.arrive` raising on a
+            # second delivery of the same event id used to escape all the way
+            # out of `handle_batch`'s bare loop (no try/except there), losing
+            # the WHOLE run's report — not just the duplicate row. The row
+            # already arrived, was judged, and is accounted for exactly once
+            # in the ledger from its first delivery; a second delivery of the
+            # identical id is a no-op here, never re-judged and never a second
+            # ledger entry (that would violate `arrived = passed + stopped`
+            # for this row, not repair it). This is still only the
+            # SAME-invocation half of the guard (e.g. `handle_batch` folding
+            # several deliveries into one shared ledger) — the cross-
+            # invocation half above is what actually closes the finding.
+            duplicate = True
 
     if duplicate:
-        result = {"ok": True, "duplicate": True,
-                  "note": f"event id {rid!r} already arrived on this ledger; not reprocessed"}
+        note = (f"event id {rid!r} already delivered before this invocation; not reprocessed"
+                if already_seen else
+                f"event id {rid!r} already arrived on this ledger; not reprocessed")
+        result = {"ok": True, "duplicate": True, "note": note}
     elif source == "instantly":
         result = handle_instantly(EventSink(attio), stage, rid, payload)
     elif source == "heyreach":
         result = handle_heyreach(EventSink(attio), stage, rid, payload)
+    elif source == "smartlead":
+        result = handle_smartlead(EventSink(attio), stage, rid, payload, headers)
     else:
         stage.stop(rid, "events:unknown_source", detail=source)
         result = {"ok": False, "error": f"unknown source {source}"}
+
+    if not duplicate:
+        # `.mark()` only now that this row's outcome is fully decided —
+        # never on the way in — and only best-effort: a store that raises
+        # here fails open exactly like `.seen()` above, never blocking the
+        # actual result the caller (the Lambda, the vendor) is waiting on.
+        #
+        # Review fix (2026-09-15, high): `.mark()` is now attempted
+        # UNCONDITIONALLY whenever a seen_store is configured, `.seen()`
+        # having raised included. The old `elif` skipped `.mark()` entirely
+        # whenever `store_unreachable` was True, so ANY failure of `.seen()`
+        # also suppressed the durable write for that delivery id — and on
+        # the deployed Lambda that was not a rare outage, it was the normal
+        # path (see `S3SeenStore.seen`'s docstring): every first-time
+        # delivery never got marked, so the next retry re-applied the same
+        # event again, the exact double-count this guard exists to stop.
+        # `store_unreachable` and a `.mark()` failure are tracked
+        # separately so the flag's detail still says which call failed.
+        mark_failed = False
+        if seen_store is not None:
+            try:
+                seen_store.mark(seen_key)
+            except Exception:
+                mark_failed = True
+        if store_unreachable and mark_failed:
+            stage.flag(rid, "events:seen_store_unreachable",
+                       detail="seen_store raised on both seen() and mark()")
+        elif store_unreachable:
+            stage.flag(rid, "events:seen_store_unreachable",
+                       detail="seen_store.seen() raised; mark() recovered it")
+        elif mark_failed:
+            stage.flag(rid, "events:seen_store_unreachable",
+                       detail="seen_store.mark() raised after processing")
 
     result["id"] = rid
     if own_ledger:
@@ -797,6 +1233,90 @@ def handle_batch(source_payloads, attio: Attio, *, label: str,
     return {"balanced": led.balanced(), "run_path": path, "report": rpt, "events": results}
 
 
+# ─────────────────────────────────────────────────────────── ingress helpers
+#
+# Two pure functions the Lambda's `http()` route calls before `handle()` ever
+# sees a payload (design §2.7, `context/process/10-smartlead-migration.md`).
+# Kept here rather than in `deploy/lambda_handler.py` so they can be unit
+# tested with fixtures alone — the Lambda itself stays a thin, untestable-by-
+# design shim that only wires these together with the actual HTTP event.
+
+VERIFIED_SOURCES = ("smartlead",)
+
+
+def raw_body(http_event: dict) -> bytes:
+    """The exact bytes a Lambda Function URL received on the wire, before
+    any JSON parsing.
+
+    NEVER `json.loads`/`json.dumps` here. A Lambda Function URL may set
+    `isBase64Encoded: true` for a binary-ish body — decode straight to bytes
+    first. Re-serialising through `json.dumps(json.loads(body))` changes the
+    exact byte sequence an HMAC signature (see `verify_webhook_request`,
+    below) was computed over, which is precisely why Smartlead's
+    `X-Smartlead-Signature` would stop verifying on a payload that never
+    actually changed — the one bug this function exists to make structurally
+    impossible.
+    """
+    body = http_event.get("body")
+    if not body:
+        return b""
+    if http_event.get("isBase64Encoded"):
+        return base64.b64decode(body)
+    if isinstance(body, bytes):
+        return body
+    return body.encode("utf-8")
+
+
+def verify_webhook_request(source: str, headers: dict, raw: bytes) -> bool | None:
+    """The Lambda's one-line signature gate. Instantly and HeyReach are
+    unchanged and unverified today — gated by the `?k=` shared secret only —
+    so any source outside `VERIFIED_SOURCES` reads True here without
+    touching a vendor module at all.
+
+    For `"smartlead"`: `api_key=""` is deliberate. It defeats
+    `SmartleadProvider`'s own `os.environ.get("SMARTLEAD_API_KEY")` fallback
+    (see its `__init__`), so this helper can never make a network call —
+    `verify_webhook` only ever reads `SMARTLEAD_WEBHOOK_SECRET` and the
+    request itself.
+
+    Review fix (2026-09-15, high): a missing `SMARTLEAD_WEBHOOK_SECRET` is
+    now `None`, never folded into the same `False` a bad signature
+    returns. Before this fix `SmartleadProvider.verify_webhook` returned
+    False for BOTH "no secret configured" and "signature doesn't match",
+    and the Lambda turned any False into a 401 — indistinguishable from a
+    bad signer. `deploy/deploy.sh` wipes `SMARTLEAD_WEBHOOK_SECRET` off the
+    Lambda's environment on every unrelated deploy (tools/ingest/CLAUDE.md
+    §3, a documented, not-yet-fixed hazard in a file outside this
+    package's list); with the old return value, the very next deploy after
+    someone set the secret by hand silently and PERMANENTLY 401'd every
+    Smartlead delivery — Smartlead treats 4xx as a no-retry permanent
+    failure, so nothing was ever recoverable, and the failure mode was
+    invisible: it reads in the logs exactly like a bad signer, never like
+    a missing config. The check reads the same environment variable
+    `SmartleadProvider.verify_webhook` reads, ahead of calling it, so a
+    missing secret is caught here and never has to reach that call at all.
+    Missing header or mismatched signature (a secret genuinely IS
+    configured) still return False, exactly as
+    `SmartleadProvider.verify_webhook` documents ("a missing secret or
+    signature header is a FAILURE, never a silent bypass") — this only
+    splits out the ONE sub-case that is a config problem, not a signer
+    problem.
+
+    The caller (`deploy/lambda_handler.py`) must answer each outcome
+    differently: True passes through, False is ALWAYS a 401 (Smartlead
+    treats 4xx as a permanent failure with no retry — correct for a
+    request that failed to prove who sent it), and None is a 500 — a
+    misconfigured Lambda should be retried once fixed, never permanently
+    dropped like a bad signer.
+    """
+    if source not in VERIFIED_SOURCES:
+        return True
+    if not os.environ.get("SMARTLEAD_WEBHOOK_SECRET"):
+        return None
+    from .smartlead import SmartleadProvider
+    return SmartleadProvider(api_key="", dry_run=True).verify_webhook(headers, raw)
+
+
 # ───────────────────────────────────────────────────────────────── selftest
 #
 # Fixture tier only (context/process/e2e-tests.md §3): one synthetic row per
@@ -811,7 +1331,8 @@ class _FakeEventsAttio:
     records every call for assertions."""
 
     def __init__(self, *, dry_run=True, people=None, enrollments_by_person=None,
-                existing_tasks=None, get_tasks_error=False):
+                existing_tasks=None, get_tasks_error=False, companies=None,
+                by_ids_fail_ids=frozenset()):
         self.dry_run = dry_run
         self.writes_skipped = 0
         self.merged: list = []
@@ -821,7 +1342,27 @@ class _FakeEventsAttio:
         self._enrollments_by_person = enrollments_by_person or {}
         self._existing_tasks = existing_tasks or {}
         self._get_tasks_error = get_tasks_error
+        # {company_id: company record} — read by EventSink.company_sweep_state
+        # (review fix, 2026-09-15: the Blocked-overwrite guard). Absent by
+        # default so every pre-existing fixture that never populates this
+        # keeps reading `sweep_state=None` (not Blocked), unchanged.
+        self._companies = dict(companies or {})
+        # Any company id in here makes `by_ids` raise if it appears in a
+        # requested chunk — the fixture for `preload_sweep_states`'s
+        # per-chunk failure isolation (review fix, 2026-09-15, medium).
+        self._by_ids_fail_ids = frozenset(by_ids_fail_ids)
         self._next_id = 1
+
+    def by_ids(self, obj, ids):
+        """Duck-typed like `Attio.by_ids`: {id: record}, missing ids simply
+        absent. Raises whole-call if any requested id is in
+        `_by_ids_fail_ids`, mirroring a chunk-level Attio failure."""
+        wanted = [i for i in ids if i]
+        if obj != "companies":
+            return {}
+        if any(i in self._by_ids_fail_ids for i in wanted):
+            raise RuntimeError("fixture: by_ids failed for this chunk")
+        return {i: self._companies[i] for i in wanted if i in self._companies}
 
     def resolve_by(self, obj, attribute, value):
         if obj != "people":
@@ -841,6 +1382,10 @@ class _FakeEventsAttio:
         if obj == "campaign_enrollments":
             pid = ((filter or {}).get("person") or {}).get("target_record_id")
             return list(self._enrollments_by_person.get(pid, []))
+        if obj == "companies":
+            cid = ((filter or {}).get("record_id") or {}).get("$eq")
+            company = self._companies.get(cid)
+            return [company] if company else []
         return []
 
     def merge(self, obj, rid, values):
@@ -989,6 +1534,131 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
            closed_not_engaged["company_values"] ==
            {"sweep_state": "Cooling", "next_sweep": expected_next_sweep}
            and closed_not_engaged["engaged_freeze_kept"] is False,
+           failures)
+
+    # Review fix (2026-09-15, medium): a SIBLING enrollment's completion
+    # must not un-freeze an Engaged account either. Rule 1 (process
+    # README) runs up to account_state.ACCOUNT_CAP (4) active people per
+    # account at once, each their own enrollment — this is person B's
+    # enrollment completing after person A's positive reply already froze
+    # the COMPANY. B's own enrollment carries no interest_status at all, so
+    # the earlier `already_engaged` (read off the closing enrollment) is
+    # False here — only reading the company's CURRENT sweep_state catches
+    # it.
+    co_engaged_sibling = {"id": {"record_id": "co-engaged-sibling"}, "values": {
+        "sweep_state": [{"option": {"title": "Engaged"}}]}}
+    sink_engaged_sibling = EventSink(_FakeEventsAttio(
+        dry_run=False, companies={"co-engaged-sibling": co_engaged_sibling}))
+    enr_sibling_no_interest = {"id": {"record_id": "enr-sibling"}, "values": {
+        "outcome": [{"option": {"title": "Active"}}]}}
+    closed_sibling = _campaign_completed(sink_engaged_sibling, enr_sibling_no_interest,
+                                          "co-engaged-sibling")
+    _check("a sibling enrollment's completion never downgrades an Engaged company to Cooling",
+           closed_sibling["company_values"] == {} and closed_sibling["engaged_freeze_kept"] is True,
+           failures)
+    _check("the sibling enrollment itself still closes even when the company write is skipped",
+           closed_sibling["enroll_values"] == {"outcome": "Completed - no reply",
+                                                "ended_date": _today()},
+           failures)
+    _check("no merge was recorded for the sibling-Engaged account",
+           not any(m[0] == "companies" and m[1] == "co-engaged-sibling" for m in
+                   getattr(sink_engaged_sibling.attio, "merged", [])),
+           failures)
+
+    # Review fix (2026-09-15, medium): campaign_completed must never
+    # un-block a Blocked account either — the same class of bug as the
+    # Engaged case above, unguarded before this fix. A stale Active
+    # enrollment closing on an account a human already marked Blocked
+    # (the manual DNC/off-limits escape hatch) used to silently overwrite
+    # it with Cooling, and 14 days later the planner would read it
+    # Available again.
+    co_blocked = {"id": {"record_id": "co-blocked"}, "values": {
+        "sweep_state": [{"option": {"title": "Blocked"}}]}}
+    sink_blocked = EventSink(_FakeEventsAttio(dry_run=False, companies={"co-blocked": co_blocked}))
+    enr_on_blocked = {"id": {"record_id": "enr-on-blocked"}, "values": {
+        "outcome": [{"option": {"title": "Active"}}]}}
+    closed_blocked = _campaign_completed(sink_blocked, enr_on_blocked, "co-blocked")
+    _check("a Blocked account's sweep_state is read before any write, and never overwritten",
+           closed_blocked["company_values"] == {} and closed_blocked["blocked_freeze_kept"] is True,
+           failures)
+    _check("the enrollment itself still closes even when the Blocked company write is skipped",
+           closed_blocked["enroll_values"] == {"outcome": "Completed - no reply",
+                                                "ended_date": _today()},
+           failures)
+    _check("no merge was recorded for the Blocked account",
+           not any(m[0] == "companies" and m[1] == "co-blocked" for m in
+                   getattr(sink_blocked.attio, "merged", [])),
+           failures)
+
+    # A company that merely reads no sweep_state at all (the ordinary case
+    # for most companies) is never mistaken for Blocked.
+    co_no_state = {"id": {"record_id": "co-no-state"}, "values": {}}
+    sink_no_state = EventSink(_FakeEventsAttio(dry_run=False, companies={"co-no-state": co_no_state}))
+    closed_no_state = _campaign_completed(sink_no_state, enr_a, "co-no-state")
+    _check("a company with no sweep_state on file still gets Cooling as before",
+           closed_no_state["company_values"]["sweep_state"] == "Cooling"
+           and closed_no_state["blocked_freeze_kept"] is False,
+           failures)
+
+    # Review fix (2026-09-15, medium): `preload_sweep_states` (the
+    # completion sweep's batched read) and the `SweepStateUnknown` it
+    # raises through `company_sweep_state` on a failed chunk — a mid-sweep
+    # Attio outage must stop the affected rows, never silently read as
+    # "not Blocked" the way a bare per-row `except Exception: return None`
+    # used to.
+    print("preload_sweep_states / SweepStateUnknown")
+    fake_bulk = _FakeEventsAttio(dry_run=False, companies={
+        "co-blocked": co_blocked, "co-no-state": co_no_state,
+    })
+    sink_bulk = EventSink(fake_bulk)
+    failed = sink_bulk.preload_sweep_states(["co-blocked", "co-no-state", "co-missing"])
+    _check("preload reports no failures when every chunk reads clean",
+           failed == [], failures)
+    _check("a preloaded company reads its cached sweep_state, no live query",
+           sink_bulk.company_sweep_state("co-blocked") == "Blocked", failures)
+    _check("a preloaded company absent from Attio reads None, same as before",
+           sink_bulk.company_sweep_state("co-missing") is None, failures)
+
+    fake_unreadable = _FakeEventsAttio(dry_run=False,
+                                       by_ids_fail_ids=frozenset({"co-unreadable"}))
+    sink_unreadable = EventSink(fake_unreadable)
+    failed2 = sink_unreadable.preload_sweep_states(["co-unreadable"])
+    _check("preload reports the chunk that failed to read",
+           failed2 == ["co-unreadable"], failures)
+    raised = False
+    try:
+        sink_unreadable.company_sweep_state("co-unreadable")
+    except SweepStateUnknown:
+        raised = True
+    _check("a failed chunk's company raises SweepStateUnknown instead of reading as not-Blocked",
+           raised, failures)
+    unknown_propagates = False
+    try:
+        _campaign_completed(sink_unreadable, enr_a, "co-unreadable")
+    except SweepStateUnknown:
+        unknown_propagates = True
+    _check("_campaign_completed does not swallow SweepStateUnknown — it propagates to the caller "
+           "(sweep_completed.run's own try/except turns this into close:apply_failed)",
+           unknown_propagates, failures)
+
+    # ---- _engage: never un-blocks a Blocked account either ----
+    print("_engage: Blocked account guard")
+    dana_for_engage = {"id": {"record_id": "person-dana-engage"}, "values": {
+        "name": [{"full_name": "Dana Engage"}]}}
+    engaged_blocked = _engage(sink_blocked, dana_for_engage, "co-blocked", None,
+                              "lead_interested", {})
+    _check("a positive reply on a Blocked account never sets Engaged over it",
+           "company_values" not in engaged_blocked and engaged_blocked["blocked_freeze_kept"] is True,
+           failures)
+    _check("_engage still creates the task/notification path on a Blocked account "
+           "(a human should still see the reply)",
+           engaged_blocked.get("task_id") is not None or engaged_blocked.get("task_skipped_duplicate")
+           is not None, failures)
+    engaged_open = _engage(sink_no_state, dana_for_engage, "co-no-state", None,
+                           "lead_interested", {})
+    _check("a positive reply on a normal (non-Blocked) account still sets Engaged as before",
+           engaged_open.get("company_values") == {"sweep_state": "Engaged"}
+           and engaged_open["blocked_freeze_kept"] is False,
            failures)
 
     # ---- create_task: dry-run guard, idempotence, error-tolerant (A6) ----
@@ -1288,6 +1958,434 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
                    "report_path" not in r_default, failures)
         finally:
             report_mod.runs_dir = orig_runs_dir
+
+    # ══════════════════════════════════════════════════════════════ WP14
+    # Smartlead: handle_smartlead, apply_event, the two pure ingress
+    # helpers, and open_enrollment's smartlead_campaign_id clause.
+    # (context/process/10-smartlead-migration.md §2.5-2.7, WP14 spec §7)
+
+    import glob as _glob
+    from . import smartlead as smartlead_mod
+
+    FIXTURES_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                "fixtures", "smartlead")
+
+    def load_fixture(name: str) -> dict:
+        with open(os.path.join(FIXTURES_DIR, name)) as f:
+            return json.load(f)
+
+    dana = {"id": {"record_id": "person-dana"}, "values": {
+        "email_addresses": [{"email_address": "dana@examplepm.com"}],
+        "name": [{"full_name": "Dana Lee"}],
+        "company": [{"target_record_id": "co-dana"}],
+    }}
+    enr_dana = {"id": {"record_id": "enr-dana"}, "values": {
+        "outcome": [{"value": "Active"}],
+        "company": [{"target_record_id": "co-dana"}],
+        "smartlead_campaign_id": [{"value": "4001"}],
+        "campaign_name": [{"value": "sales/Ops/L2/11-250/owner-report"}],
+    }}
+    sl_fake = _FakeEventsAttio(dry_run=False, people=[dana],
+                               enrollments_by_person={"person-dana": [enr_dana]})
+    sl_led = Ledger("ingest", vocabulary=EVENT_REASONS, flag_vocabulary=EVENT_FLAGS)
+
+    def sl_run(payload, *, attio=None, headers=None, event_id=None, ledger=None):
+        return handle("smartlead", payload, attio if attio is not None else sl_fake,
+                      ledger=ledger if ledger is not None else sl_led,
+                      headers=headers, event_id=event_id)
+
+    # ---- 1. EMAIL_SENT -> email_sent ----
+    print("smartlead: EMAIL_SENT (#1)")
+    r1 = sl_run(load_fixture("event_email_sent.json"))
+    _check("EMAIL_SENT normalises to email_sent", r1.get("event") == "email_sent", failures)
+    _check("person.last_contacted set", r1["person_values"].get("last_contacted") == _today(), failures)
+    _check("contact_status 'In sequence'",
+           r1["person_values"].get("contact_status") == "In sequence", failures)
+    _check("enrollment emails_sent bumped", r1["enrollment_values"].get("emails_sent", 0) >= 1, failures)
+    _check("first_sent set", r1["enrollment_values"].get("first_sent") == _today(), failures)
+
+    # ---- 2. EMAIL_REPLY / EMAIL_REPLIED / LEAD_REPLIED -> reply_received ----
+    print("smartlead: reply aliases (#2)")
+    for fx_name in ("event_email_reply.json", "event_email_replied.json", "event_lead_replied.json"):
+        merges_before = len(sl_fake.merged)
+        r = sl_run(load_fixture(fx_name))
+        _check(f"{fx_name}: normalises to reply_received", r.get("event") == "reply_received", failures)
+        _check(f"{fx_name}: person.last_replied set",
+               r["person_values"].get("last_replied") == _today(), failures)
+        _check(f"{fx_name}: enrollment replies bumped",
+               r["enrollment_values"].get("replies", 0) >= 1, failures)
+        _check(f"{fx_name}: zero company merges",
+               len([m for m in sl_fake.merged if m[0] == "companies"]) ==
+               len([m for m in sl_fake.merged[:merges_before] if m[0] == "companies"]), failures)
+
+    # ---- 3. EMAIL_BOUNCE / EMAIL_BOUNCED / LEAD_BOUNCED -> email_bounced ----
+    # The bounce PAYLOAD's own fields (bounce_type/bounce_reason) remain §7
+    # Q11 UNKNOWN — no sample is published anywhere. Only the EVENT NAME is
+    # mapped here; nothing invents a field mapping off an unverified shape.
+    print("smartlead: bounce aliases (#3)")
+    for fx_name in ("event_email_bounce.json", "event_email_bounced.json", "event_lead_bounced.json"):
+        r = sl_run(load_fixture(fx_name))
+        _check(f"{fx_name}: normalises to email_bounced", r.get("event") == "email_bounced", failures)
+        _check(f"{fx_name}: email_verification Invalid",
+               r["person_values"].get("email_verification") == "Invalid", failures)
+        _check(f"{fx_name}: contact_status Bounced",
+               r["person_values"].get("contact_status") == "Bounced", failures)
+        _check(f"{fx_name}: do_not_contact never set",
+               "do_not_contact" not in r["person_values"], failures)
+        _check(f"{fx_name}: enrollment outcome Bounced",
+               r["enrollment_values"].get("outcome") == "Bounced", failures)
+
+    # ---- 4. LEAD_UNSUBSCRIBED: identity is lead_email, never to_email ----
+    print("smartlead: LEAD_UNSUBSCRIBED identity (#4)")
+    r4 = sl_run(load_fixture("event_lead_unsubscribed.json"))
+    _check("resolved via lead_email (dana@examplepm.com), not to_email (noreply@smartlead.ai)",
+           r4.get("person") == "person-dana", failures)
+    _check("do_not_contact lands on that person", r4["person_values"].get("do_not_contact") is True,
+           failures)
+
+    # ---- 5. LEAD_CATEGORY_UPDATED 'Interested' -> lead_interested, engagement ----
+    print("smartlead: LEAD_CATEGORY_UPDATED Interested (#5)")
+    r5 = sl_run(load_fixture("event_lead_category_updated.json"))
+    _check("Interested -> lead_interested", r5.get("event") == "lead_interested", failures)
+    _check("interest_status/outcome/contact_status come from _INTEREST, not the raw category",
+           r5["enrollment_values"].get("interest_status") == "Interested"
+           and r5["enrollment_values"].get("outcome") == "Replied - positive", failures)
+    _check("provider_interest carries the vendor's raw category text, reporting only",
+           r5.get("provider_interest") == "Interested", failures)
+    _check("company sweep_state Engaged",
+           ("companies", "co-dana", {"sweep_state": "Engaged"}) in sl_fake.merged, failures)
+    _check("one Attio task created", bool(r5.get("engage", {}).get("task_id")), failures)
+    _check("Slack was attempted (unreachable, no notifier installed here)",
+           r5.get("engage", {}).get("slack_sent") is False and "follow_up" in r5, failures)
+
+    # ---- 6. wp14-event-category-meeting.json -> lead_meeting_booked ----
+    print("smartlead: LEAD_CATEGORY_UPDATED Meeting Request (#6)")
+    r6 = sl_run(load_fixture("wp14-event-category-meeting.json"))
+    _check("Meeting Request -> lead_meeting_booked", r6.get("event") == "lead_meeting_booked", failures)
+    _check("enrollment outcome Meeting booked",
+           r6["enrollment_values"].get("outcome") == "Meeting booked", failures)
+    _check("engagement fires (a task was created)", bool(r6.get("engage", {}).get("task_id")), failures)
+    # Review fix (2026-09-15): the raw category ("Meeting Request") must
+    # survive as provider_interest even though the mapped Attio value
+    # ("Meeting booked") is a different string — the exact case #5 could
+    # not catch because there the two strings happen to coincide.
+    _check("provider_interest carries the raw category text, not the mapped Attio value",
+           r6.get("provider_interest") == "Meeting Request", failures)
+
+    # ---- 7. wp14-event-category-not-interested.json -> lead_not_interested ----
+    print("smartlead: LEAD_CATEGORY_UPDATED Not Interested (#7)")
+    merges_before_7 = len(sl_fake.merged)
+    r7 = sl_run(load_fixture("wp14-event-category-not-interested.json"))
+    _check("Not Interested -> lead_not_interested", r7.get("event") == "lead_not_interested", failures)
+    _check("the negative-reply rule: zero company merges",
+           len([m for m in sl_fake.merged if m[0] == "companies"]) ==
+           len([m for m in sl_fake.merged[:merges_before_7] if m[0] == "companies"]), failures)
+    # Review fix (2026-09-15): raw "Not Interested" (capital I) vs the
+    # mapped Attio value "Not interested" (lowercase i) — the `lead_not_
+    # interested` branch is the one place `interest` used to get shadowed
+    # by the local unpack of `_INTEREST[event]` before this fix.
+    _check("provider_interest carries the raw category text, not the mapped Attio value",
+           r7.get("provider_interest") == "Not Interested", failures)
+
+    # ---- 8. an unmapped category -> ignored_event, zero Attio writes ----
+    print("smartlead: unmapped category (#8)")
+    writes_before_8 = len(sl_fake.merged) + len(sl_fake.created) + len(sl_fake.requests)
+    r8 = sl_run(load_fixture("event_lead_category_unmapped.json"))
+    _check("Wrong Person (unmapped) -> ignored, never guessed", r8.get("ignored") is not None, failures)
+    events_stage_dict = sl_led.to_dict()[0]
+    r8_stop = next((s for s in events_stage_dict["stopped"] if s["id"] == r8["id"]), None)
+    _check("stopped events:ignored_event", r8_stop is not None and
+           r8_stop["reason"] == "events:ignored_event", failures)
+    _check("detail names the unmapped category",
+           r8_stop is not None and r8_stop["detail"] == "LEAD_CATEGORY_UPDATED:Wrong Person", failures)
+    _check("zero Attio writes of any kind",
+           len(sl_fake.merged) + len(sl_fake.created) + len(sl_fake.requests) == writes_before_8,
+           failures)
+
+    # ---- 9. FIRST_EMAIL_SENT: BOTH layers refuse it independently ----
+    print("smartlead: FIRST_EMAIL_SENT double guard (#9)")
+    fesc_payload = load_fixture("event_first_email_sent.json")
+    r9 = sl_run(fesc_payload)
+    _check("handle_smartlead's own SMARTLEAD_NEVER guard stops it",
+           r9.get("ignored") == "FIRST_EMAIL_SENT", failures)
+    r9_stop = next((s for s in sl_led.to_dict()[0]["stopped"] if s["id"] == r9["id"]), None)
+    _check("stopped events:ignored_event, with the double-count reason in the detail",
+           r9_stop is not None and r9_stop["reason"] == "events:ignored_event"
+           and "double-count" in r9_stop["detail"], failures)
+    _check("independently, smartlead.to_event(payload) is ALSO None",
+           smartlead_mod.to_event(fesc_payload) is None, failures)
+
+    # ---- 10. tracking/ignored events -> ignored_event ----
+    print("smartlead: tracking and ignored events (#10)")
+    for fx_name in ("event_email_open.json", "event_email_link_click.json",
+                    "event_campaign_status_changed.json", "event_untracked_replies.json",
+                    "event_manual_step_reached.json"):
+        r = sl_run(load_fixture(fx_name))
+        _check(f"{fx_name}: stops events:ignored_event", r.get("ignored") is not None, failures)
+
+    # ---- 11. EMAIL_SENT for an email absent from the CRM -> unknown_person ----
+    print("smartlead: unknown person (#11)")
+    created_before_11 = len(sl_fake.created)
+    r11 = sl_run({"event_type": "EMAIL_SENT", "lead_email": "ghost@nowhere.example.com",
+                 "to_email": "ghost@nowhere.example.com", "campaign_id": 4001,
+                 "sequence_number": 1, "event_timestamp": "2026-09-16T09:35:00.000Z"})
+    _check("stops events:unknown_person", r11.get("unknown_person") == "ghost@nowhere.example.com",
+           failures)
+    _check("no person is ever created (EventSink never creates people)",
+           len(sl_fake.created) == created_before_11, failures)
+
+    # ---- 12. no Smartlead fixture ever yields campaign_completed ----
+    print("smartlead: no fixture ever produces campaign_completed (#12)")
+    categories = smartlead_mod.load_categories()
+    swept_paths = sorted(_glob.glob(os.path.join(FIXTURES_DIR, "event_*.json"))) + \
+                 sorted(_glob.glob(os.path.join(FIXTURES_DIR, "wp14-event-*.json")))
+    for fx_path in swept_paths:
+        with open(fx_path) as f:
+            fx_payload = json.load(f)
+        ev = smartlead_mod.to_event(fx_payload, categories=categories)
+        _check(f"{os.path.basename(fx_path)}: never yields campaign_completed",
+               ev is None or ev.name != "campaign_completed", failures)
+    _check("swept at least the known event fixture set", len(swept_paths) >= 10, failures)
+
+    # ---- 13. open_enrollment: smartlead_campaign_id alongside instantly's ----
+    print("smartlead: open_enrollment matches smartlead_campaign_id (#13)")
+    person_multi = {"id": {"record_id": "person-multi"}, "values": {
+        "email_addresses": [{"email_address": "multi@examplepm.com"}],
+        "name": [{"full_name": "Max Ortiz"}],
+        "company": [{"target_record_id": "co-multi"}],
+    }}
+    enr_multi_instantly = {"id": {"record_id": "enr-multi-instantly"}, "values": {
+        "outcome": [{"value": "Active"}],
+        "company": [{"target_record_id": "co-multi"}],
+        "instantly_campaign_id": [{"value": "9001"}],
+    }}
+    enr_multi_smartlead = {"id": {"record_id": "enr-multi-smartlead"}, "values": {
+        "outcome": [{"value": "Active"}],
+        "company": [{"target_record_id": "co-multi"}],
+        "smartlead_campaign_id": [{"value": "4001"}],
+    }}
+    multi_fake = _FakeEventsAttio(
+        dry_run=False, people=[person_multi],
+        enrollments_by_person={"person-multi": [enr_multi_instantly, enr_multi_smartlead]})
+    r13 = sl_run({"event_type": "EMAIL_SENT", "lead_email": "multi@examplepm.com",
+                 "to_email": "multi@examplepm.com", "campaign_id": 4001,
+                 "sequence_number": 1, "event_timestamp": "2026-09-16T09:40:00.000Z"},
+                attio=multi_fake, ledger=Ledger("ingest", vocabulary=EVENT_REASONS,
+                                                flag_vocabulary=EVENT_FLAGS))
+    _check("the Smartlead row was picked, not the Instantly row",
+           r13.get("enrollment") == "enr-multi-smartlead", failures)
+    _check("only the Smartlead enrollment row was written",
+           any(m[0] == "campaign_enrollments" and m[1] == "enr-multi-smartlead"
+               for m in multi_fake.merged)
+           and not any(m[0] == "campaign_enrollments" and m[1] == "enr-multi-instantly"
+                      for m in multi_fake.merged), failures)
+
+    # ---- 14. replay pair: dedupe keys on X-Request-Id, not the payload ----
+    print("smartlead: replay pair, one Ledger, one merge batch (#14)")
+    replay_fx1 = load_fixture("wp14-replay-delivery-1.json")
+    replay_fx2 = load_fixture("wp14-replay-delivery-2.json")
+    replay_fake = _FakeEventsAttio(dry_run=False, people=[dana],
+                                   enrollments_by_person={"person-dana": [enr_dana]})
+    replay_led = Ledger("ingest", vocabulary=EVENT_REASONS, flag_vocabulary=EVENT_FLAGS)
+    r_replay_1 = handle("smartlead", replay_fx1["payload"], replay_fake, ledger=replay_led,
+                        event_id=replay_fx1["headers"]["X-Request-Id"])
+    merges_after_first_replay = len(replay_fake.merged)
+    r_replay_2 = handle("smartlead", replay_fx2["payload"], replay_fake, ledger=replay_led,
+                        event_id=replay_fx2["headers"]["X-Request-Id"])
+    _check("the first delivery is processed normally",
+           r_replay_1.get("ok") is True and not r_replay_1.get("duplicate"), failures)
+    _check("the second delivery (same X-Request-Id, a DIFFERENT payload) is a ledger no-op",
+           r_replay_2.get("duplicate") is True, failures)
+    _check("the fake Attio recorded exactly one merge batch",
+           len(replay_fake.merged) == merges_after_first_replay and merges_after_first_replay > 0,
+           failures)
+    replay_events_stage = next(s for s in replay_led.to_dict() if s["name"] == "events")
+    _check("the events stage still balances: arrived 1 = passed 1",
+           replay_events_stage["arrived"] == 1 and replay_events_stage["passed"] == 1
+           and replay_events_stage["stopped"] == [], failures)
+
+    # ---- 15. raw_body ----
+    print("smartlead: raw_body (#15)")
+    lambda_plain = load_fixture("wp14-lambda-url-plain.json")
+    lambda_b64 = load_fixture("wp14-lambda-url-base64.json")
+    _check("base64 event decodes to the same bytes as the plain event",
+           raw_body(lambda_b64) == raw_body(lambda_plain), failures)
+    _check("missing body -> b''", raw_body({}) == b"", failures)
+    _check("empty-string body -> b''", raw_body({"body": ""}) == b"", failures)
+    _check("a bytes body is returned untouched",
+           raw_body({"body": b"already-bytes"}) == b"already-bytes", failures)
+
+    # ---- 16. verify_webhook_request ----
+    print("smartlead: verify_webhook_request (#16)")
+    hmac_fixture = load_fixture("webhook_hmac.json")
+    lambda_badsig = load_fixture("wp14-lambda-url-badsig.json")
+    lambda_reser = load_fixture("wp14-lambda-url-reserialised.json")
+    prior_webhook_secret = os.environ.pop("SMARTLEAD_WEBHOOK_SECRET", None)
+    try:
+        os.environ["SMARTLEAD_WEBHOOK_SECRET"] = hmac_fixture["secret"]
+        _check("plain body, good signature -> True",
+               verify_webhook_request("smartlead", lambda_plain["headers"],
+                                      raw_body(lambda_plain)) is True, failures)
+        _check("base64-decoded body, good signature -> True",
+               verify_webhook_request("smartlead", lambda_b64["headers"],
+                                      raw_body(lambda_b64)) is True, failures)
+        _check("bad signature -> False",
+               verify_webhook_request("smartlead", lambda_badsig["headers"],
+                                      raw_body(lambda_badsig)) is False, failures)
+        _check("re-serialised body (same JSON, different bytes), original signature -> False",
+               verify_webhook_request("smartlead", lambda_reser["headers"],
+                                      raw_body(lambda_reser)) is False, failures)
+        _check("source 'instantly' is always True, secret set or not",
+               verify_webhook_request("instantly", {}, b"") is True, failures)
+        del os.environ["SMARTLEAD_WEBHOOK_SECRET"]
+        # Review fix (2026-09-15, high): missing secret -> None, not False.
+        # None and False must reach the caller as different HTTP statuses
+        # (500 vs 401) — folding them back into one value here would silently
+        # reopen the exact bug this fix closes.
+        _check("no SMARTLEAD_WEBHOOK_SECRET in the environment -> None "
+               "(misconfiguration, never the same False a bad signature gets)",
+               verify_webhook_request("smartlead", lambda_plain["headers"],
+                                      raw_body(lambda_plain)) is None, failures)
+        _check("source 'instantly' is still True with no secret at all",
+               verify_webhook_request("instantly", {}, b"") is True, failures)
+    finally:
+        if prior_webhook_secret is None:
+            os.environ.pop("SMARTLEAD_WEBHOOK_SECRET", None)
+        else:
+            os.environ["SMARTLEAD_WEBHOOK_SECRET"] = prior_webhook_secret
+
+    # ---- 17. the irreversible-action guard, asserted rather than trusted ----
+    # Each banned call name is built by concatenation on purpose: writing
+    # any of them whole, anywhere in this file (even in a comment), would
+    # make this very check find its own source text and fail against
+    # itself the moment it was written. Splitting each string keeps the
+    # runtime value intact while keeping the joined form out of the file's
+    # static text — spell out why here, never spell out the names themselves.
+    print("smartlead: source scan for irreversible provider calls (#17)")
+    with open(os.path.abspath(__file__)) as f:
+        own_source = f.read()
+    _forbidden_calls = ("uns" + "ubscribe_lead(", "pau" + "se_lead(", "add" + "_lead(",
+                        "." + "activate(", "create_" + "campaign(")
+    for banned in _forbidden_calls:
+        _check(f"events.py's own source never calls {banned}", banned not in own_source, failures)
+
+    # ---- 18. every pre-existing Instantly/HeyReach check stays green ----
+    # Proven by this same selftest() run re-executing every check above this
+    # WP14 section, unchanged — the refactor's own regression lock.
+
+    # ---- 19. seen_store: the CROSS-invocation duplicate guard (review fix) ----
+    # This is the actual reproduction from the finding: THREE SEPARATE
+    # `handle()` calls, each with `ledger=None` (own_ledger=True) — exactly
+    # what three real Lambda invocations of the same webhook retry look
+    # like, unlike #14 above (one Ledger explicitly shared across two
+    # calls, which is `handle_batch`'s shape, not a webhook's). Before this
+    # fix, all three returned `duplicate=None` and `emails_sent` was bumped
+    # three times on the fake Attio, not one.
+    print("smartlead: cross-invocation duplicate guard via seen_store (#19)")
+
+    class _FakeSeenStore:
+        """In-memory stand-in for a durable store (S3, in production) —
+        same `.seen`/`.mark` shape, but its state lives OUTSIDE any single
+        `handle()` call's own `Ledger`, the one thing `Stage.arrive` alone
+        can never provide."""
+
+        def __init__(self) -> None:
+            self._seen: set[str] = set()
+
+        def seen(self, key: str) -> bool:
+            return key in self._seen
+
+        def mark(self, key: str) -> None:
+            self._seen.add(key)
+
+    class _RaisingSeenStore:
+        """Proves the fail-open contract: every call raises, and `handle`
+        must still process the event and flag the failure rather than
+        drop the delivery."""
+
+        def seen(self, key: str) -> bool:
+            raise RuntimeError("seen_store unreachable (fixture)")
+
+        def mark(self, key: str) -> None:
+            raise RuntimeError("seen_store unreachable (fixture)")
+
+    seen_email_sent = load_fixture("event_email_sent.json")
+    seen_fake_attio = _FakeEventsAttio(dry_run=False, people=[dana],
+                                       enrollments_by_person={"person-dana": [enr_dana]})
+    real_seen_store = _FakeSeenStore()
+    r_seen_1 = handle("smartlead", seen_email_sent, seen_fake_attio,
+                      event_id="req-cross-invocation-1", seen_store=real_seen_store)
+    merges_after_delivery_1 = len(seen_fake_attio.merged)
+    r_seen_2 = handle("smartlead", seen_email_sent, seen_fake_attio,
+                      event_id="req-cross-invocation-1", seen_store=real_seen_store)
+    r_seen_3 = handle("smartlead", seen_email_sent, seen_fake_attio,
+                      event_id="req-cross-invocation-1", seen_store=real_seen_store)
+    _check("delivery 1 (fresh Ledger, like a real Lambda invocation): processed normally",
+           r_seen_1.get("ok") is True and not r_seen_1.get("duplicate"), failures)
+    _check("delivery 2 (a SEPARATE fresh Ledger, same event_id): caught as a duplicate — THE fix",
+           r_seen_2.get("duplicate") is True, failures)
+    _check("delivery 3 (a THIRD fresh Ledger, same event_id): still caught",
+           r_seen_3.get("duplicate") is True, failures)
+    _check("exactly one merge batch across all three deliveries, not three "
+           "(emails_sent was never bumped again by the retries)",
+           merges_after_delivery_1 > 0 and len(seen_fake_attio.merged) == merges_after_delivery_1,
+           failures)
+
+    print("smartlead: seen_store failing open (#19b)")
+    open_fake_attio = _FakeEventsAttio(dry_run=False, people=[dana],
+                                       enrollments_by_person={"person-dana": [enr_dana]})
+    r_open = handle("smartlead", seen_email_sent, open_fake_attio,
+                    event_id="req-store-unreachable", seen_store=_RaisingSeenStore())
+    _check("a seen_store that raises on .seen() never blocks processing (fail open)",
+           r_open.get("ok") is True and not r_open.get("duplicate"), failures)
+    open_events_stage = next(s for s in r_open["ledger"] if s["name"] == "events")
+    _check("the unreachable store is flagged, not silently swallowed",
+           any(f["reason"] == "events:seen_store_unreachable" for f in open_events_stage["flags"]),
+           failures)
+
+    class _SeenRaisesMarkWorksStore:
+        """The exact production shape this review fix targets: `.seen()`
+        raises on EVERY call (a Lambda role with no `s3:ListBucket`, HEAD
+        of a non-existent key always 403s — see `S3SeenStore.seen`'s
+        docstring in deploy/lambda_handler.py), but `.mark()` (a plain PUT,
+        needs no `ListBucket`) succeeds every time. Exposes `_marked` so
+        the test can prove the durable write actually happened."""
+
+        def __init__(self) -> None:
+            self._marked: set[str] = set()
+
+        def seen(self, key: str) -> bool:
+            raise RuntimeError("seen() unreachable (fixture: no ListBucket)")
+
+        def mark(self, key: str) -> None:
+            self._marked.add(key)
+
+    print("smartlead: .mark() still runs when .seen() raised — the actual WP14 finding (#19d)")
+    mark_fake_attio = _FakeEventsAttio(dry_run=False, people=[dana],
+                                       enrollments_by_person={"person-dana": [enr_dana]})
+    mark_store = _SeenRaisesMarkWorksStore()
+    r_mark = handle("smartlead", seen_email_sent, mark_fake_attio,
+                    event_id="req-seen-raises-mark-works", seen_store=mark_store)
+    _check("processed normally even though .seen() raised",
+           r_mark.get("ok") is True and not r_mark.get("duplicate"), failures)
+    _check("the OLD bug: `.mark()` was skipped whenever .seen() raised, via a bare `elif` — "
+           "fixed here: .mark() is now attempted unconditionally, so the durable marker for "
+           "this delivery id is actually written",
+           "smartlead:req-seen-raises-mark-works" in mark_store._marked, failures)
+    mark_events_stage = next(s for s in r_mark["ledger"] if s["name"] == "events")
+    _check("still flagged events:seen_store_unreachable (the read genuinely failed) even "
+           "though the write recovered",
+           any(f["reason"] == "events:seen_store_unreachable" for f in mark_events_stage["flags"]),
+           failures)
+
+    print("smartlead: seen_store=None is byte-identical to today (#19c)")
+    none_fake_attio = _FakeEventsAttio(dry_run=False, people=[dana],
+                                       enrollments_by_person={"person-dana": [enr_dana]})
+    r_none = handle("smartlead", seen_email_sent, none_fake_attio,
+                    event_id="req-no-store")
+    _check("no seen_store passed: processes exactly as every existing caller already expects",
+           r_none.get("ok") is True and not r_none.get("duplicate")
+           and r_none["enrollment_values"].get("emails_sent", 0) >= 1, failures)
 
     # ---- the WP6b deliverable: persist the big fixture ledger ----
     if report:

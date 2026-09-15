@@ -70,9 +70,25 @@ of `tools/ingest/CLAUDE.md` (write gotchas), `history/status.md` (state).
 | emails_sent, opens, clicks, replies, step_reached | number / text | | event ingress | engagement counters |
 | first_sent, last_contacted, replied_date, ended_date | date | | event ingress | timeline |
 | channel | select | Email, LinkedIn | dispatch | lane medium |
-| instantly_lead_id, sending_inbox, heyreach_campaign_id | text | | event ingress | provider keys |
+| instantly_lead_id, sending_inbox, heyreach_campaign_id, **smartlead_lead_id, smartlead_campaign_id** | text | | event ingress | provider keys. The two Smartlead columns sit beside their Instantly counterparts — same type, same writer, nothing renamed and no history moved. Documentation only here: the attribute itself is created by `tools.ingest.schema apply --apply` (WP15), not by this page |
 
 Event → field map (`tools/ingest/events.py`): `email_sent` → person.last_contacted, contact_status=In sequence, enrollment.emails_sent/first_sent · `email_bounced` → email_verification=Invalid, contact_status=Bounced, outcome=Bounced · `reply_received` → last_replied, replies · `lead_interested / not_interested / meeting_booked` → contact_status + interest_status + outcome · `lead_unsubscribed` → do_not_contact=true, outcome=Unsubscribed · `campaign_completed` → outcome=Completed - no reply, ended_date.
+
+Smartlead's own event names map into the same eight internal names above,
+never a ninth: `EMAIL_SENT` → `email_sent`; `EMAIL_REPLY` / `EMAIL_REPLIED` /
+`LEAD_REPLIED` → `reply_received`; `EMAIL_BOUNCE` / `EMAIL_BOUNCED` /
+`LEAD_BOUNCED` → `email_bounced`; `LEAD_UNSUBSCRIBED` → `lead_unsubscribed`;
+`LEAD_CATEGORY_UPDATED` → one of the three interest events, resolved through
+`tools/ingest/smartlead_categories.json`. `FIRST_EMAIL_SENT` is never
+subscribed and never produces an event — it fires on step 1 alongside
+`EMAIL_SENT` and would double-count `emails_sent`. Smartlead has no
+`campaign_completed` event at all, so `outcome = 'Completed - no reply'`,
+`ended_date`, and the 14-day cooldown come from `tools/ingest/sweep_completed.py`'s
+daily sweep rather than from a webhook event. A vendor category string is
+**never** written into `interest_status` directly — it is a closed select
+and a bad option cannot be un-created — the value written is always the
+internal event name (`lead_interested` / `lead_not_interested` /
+`lead_meeting_booked`), the same as every other provider.
 
 ## Other objects and the list
 

@@ -1,5 +1,5 @@
 {
-  "_comment": "Smartlead LEAD_CATEGORY_UPDATED category name -> our SEND_EVENTS name. WP14 owns filling in Luka's real category names once he sets them up in the Smartlead UI. Matching is case-insensitive. An unmapped category returns None and the caller logs events:ignored_event — never a guess.",
+  "_comment": "Smartlead LEAD_CATEGORY_UPDATED category name -> our SEND_EVENTS name. The three entries below are the documented Smartlead defaults, not a guess at Luka's real categories (he has not created them in the Smartlead UI yet). To add a category once he has: add one line here mapping the exact category name to one of provider.SEND_EVENTS ('lead_interested', 'lead_meeting_booked', 'lead_not_interested') and redeploy the ingest Lambda directory — no code change needed. Matching is case-insensitive on the category name. An unmapped category is never guessed: it is logged events:ignored_event and left alone.",
   "categories": {
     "Interested": "lead_interested",
     "Meeting Request": "lead_meeting_booked",

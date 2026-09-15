@@ -1,0 +1,141 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-09-15-dispatch-67",
+ "label": "dispatch",
+ "started": "2026-09-15T15:07:24Z",
+ "ended": "2026-09-15T15:07:24Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "dispatch",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "route",
+   "input": "dispatch",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "preflight",
+   "input": "route",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "push",
+   "input": "preflight",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "instantly_pushes": 0
+ },
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "dispatch": 0.0,
+   "route": 0.0,
+   "preflight": 0.0,
+   "push": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "provider": "instantly",
+  "routed": 1,
+  "pushed": 0,
+  "exhausted_use_cases": 0,
+  "already_enrolled": 0,
+  "unrouted_people": 0,
+  "held_missing_variables": 0,
+  "held_preflight": 0,
+  "already_in_instantly": 0,
+  "already_in_campaign": 0,
+  "batch_people": null,
+  "not_in_batch": 0,
+  "picks_not_in_queue": [],
+  "lead_cap": null,
+  "capacity": {
+   "checked": true,
+   "inboxes": 1,
+   "healthy": 0,
+   "paused": 0,
+   "errored": 1,
+   "daily_send_capacity": 0
+  },
+  "preflight": {
+   "ok": true,
+   "campaigns": {
+    "cid-draft": {
+     "name": "Ops/l3/owner/11-250/triage-escalation",
+     "exists": true,
+     "status": "draft",
+     "status_name": "Draft",
+     "token": "triage-escalation",
+     "has_bcc": true,
+     "delays": [
+      0
+     ],
+     "senders": 1,
+     "uses_hook": false,
+     "copy_required_vars": [],
+     "checks": {
+      "exists": true,
+      "status": true,
+      "delays": true,
+      "bcc": true,
+      "senders": true,
+      "copy": true
+     },
+     "failures": [],
+     "flags": [
+      "preflight:draft_needs_activation"
+     ],
+     "ok": true,
+     "required_from_copy": []
+    }
+   },
+   "leads": {
+    "checked": 1,
+    "failures": [],
+    "flags": [],
+    "membership_checked": true,
+    "lead_cap": null,
+    "gates_checked": true
+   },
+   "lead_cap": null,
+   "capacity": {
+    "checked": true,
+    "inboxes": 1,
+    "healthy": 0,
+    "paused": 0,
+    "errored": 1,
+    "daily_send_capacity": 0
+   }
+  },
+  "planner_writeback": null,
+  "needs_activation": [
+   {
+    "campaign_id": "cid-draft",
+    "name": "Ops/l3/owner/11-250/triage-escalation",
+    "pushed": 1
+   }
+  ]
+ }
+}
