@@ -1,0 +1,61 @@
+{
+ "tool": "research",
+ "run_id": "2026-09-15-loop-e2e-dry-2-b1-prepare",
+ "label": "loop-e2e-dry-2-b1-prepare",
+ "started": "2026-09-15T10:35:13Z",
+ "ended": "2026-09-15T10:35:43Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "intake",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "17f60baa-719d-4f1d-ac4b-601ae6a5026e",
+     "reason": "intake:no_city",
+     "detail": ""
+    },
+    {
+     "id": "202d9039-0b73-45d5-809c-4059ebf10b90",
+     "reason": "intake:no_city",
+     "detail": ""
+    },
+    {
+     "id": "f3f04a33-48ee-4251-9d37-31193097a5ad",
+     "reason": "intake:no_city",
+     "detail": ""
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "discover",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 25.73
+  }
+ ],
+ "cost": {
+  "exa_searches": 15,
+  "exa_usd": 0.075
+ },
+ "timings": {
+  "total_seconds": 25.73,
+  "by_stage": {
+   "intake": 0.0,
+   "discover": 25.73
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "by_status": {
+   "researched": 3
+  },
+  "dig_list": []
+ }
+}

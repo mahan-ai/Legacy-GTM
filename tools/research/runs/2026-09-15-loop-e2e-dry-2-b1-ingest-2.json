@@ -1,0 +1,43 @@
+{
+ "tool": "research",
+ "run_id": "2026-09-15-loop-e2e-dry-2-b1-ingest-2",
+ "label": "loop-e2e-dry-2-b1-ingest",
+ "started": "2026-09-15T10:40:47Z",
+ "ended": "2026-09-15T10:40:47Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "write",
+   "arrived": 3,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "202d9039-0b73-45d5-809c-4059ebf10b90",
+     "reason": "write:refused",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "exa_searches": 15,
+  "exa_usd": 0.075
+ },
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "write": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "by_status": {
+   "written": 2,
+   "stopped": 1
+  },
+  "dig_list": []
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "tool": "research",
+ "run_id": "2026-09-15-loop-e2e-dry-2-b1-ingest-3",
+ "label": "loop-e2e-dry-2-b1-ingest",
+ "started": "2026-09-15T10:42:52Z",
+ "ended": "2026-09-15T10:42:52Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "judge",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "f3f04a33-48ee-4251-9d37-31193097a5ad",
+     "reason": "judge:rewritten",
+     "detail": ""
+    },
+    {
+     "id": "f3f04a33-48ee-4251-9d37-31193097a5ad",
+     "reason": "judge:model_reject",
+     "detail": ""
+    }
+   ],
+   "seconds": 0.001
+  }
+ ],
+ "cost": {
+  "exa_searches": 15,
+  "exa_usd": 0.075
+ },
+ "timings": {
+  "total_seconds": 0.001,
+  "by_stage": {
+   "judge": 0.001
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "by_status": {
+   "judged": 2,
+   "stopped": 1
+  },
+  "dig_list": []
+ }
+}
