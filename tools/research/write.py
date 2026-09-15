@@ -116,7 +116,13 @@ def prepare(run: 'RunDir', state: dict, *, batch_size: int = 10) -> list[str]:
     from whoever is still eligible right now) and left out of that
     chunk's prompt batch, so `ingest` can stop it with write:no_angle
     without needing a model response for it. Writes one prompt per
-    non-empty chunk."""
+    non-empty chunk.
+
+    `batch_size` still defaults to 10 here — unlike identify's prompt,
+    this one carries no evidence-hit text (one artifact summary per
+    person), so a real 10-person batch in the run that surfaced identify's
+    81 KB defect stayed under 3 KB (tools/research/runs/2026-09-15-batch-4-acc,
+    decisions.md 2026-09-15 16:00)."""
     people = state.setdefault('people', {})
     eligible = sorted(k for k, v in people.items() if v.get('status') == 'tiered')
     chunks = [eligible[i:i + batch_size] for i in range(0, len(eligible), batch_size)]
@@ -147,6 +153,11 @@ def prepare(run: 'RunDir', state: dict, *, batch_size: int = 10) -> list[str]:
         parts = [SKILLS_INSTRUCTION, "", _TASK, ""]
         for key in keys:
             parts.append(_person_block(key, people[key]))
+        parts.append(
+            f"This batch has {len(keys)} people; your people array must have "
+            f"exactly {len(keys)} entries with these keys: {', '.join(keys)}."
+        )
+        parts.append("")
         parts.append("Respond with JSON matching this schema exactly:")
         parts.append("```json")
         parts.append(_SCHEMA.replace('__BATCH__', str(n)))
@@ -173,7 +184,14 @@ def ingest(run: 'RunDir', state: dict, responses: list[dict], stage: Stage) -> d
     Every stop also calls `state.stop_row` so `state['people'][key]['status']`
     becomes 'stopped' — without it a stopped row stays at 'tiered' and
     `prepare write`'s eligibility filter (also 'tiered') re-batches it
-    forever."""
+    forever.
+
+    A structurally valid response whose `people` list is a DIFFERENT
+    LENGTH than the batch it answers stops every key in that batch with
+    write:not_in_response — a short response is untrustworthy as a whole,
+    never partially salvaged by trusting whichever rows happened to come
+    back (see identify.ingest's docstring for the incident this guards
+    against)."""
     people = state.setdefault('people', {})
     batches = state.get('batches', {}).get(STAGE, [])
     no_angle_keys = state.get(NO_ANGLE_FIELD, [])
@@ -198,7 +216,16 @@ def ingest(run: 'RunDir', state: dict, responses: list[dict], stage: Stage) -> d
                 summary['stopped'] += 1
             continue
 
-        by_key = {row['key']: row for row in response['people']
+        people_list = response['people']
+        if len(people_list) != len(batch_keys):
+            detail = f"response had {len(people_list)} people, batch sent {len(batch_keys)}"
+            for key in batch_keys:
+                stage.stop(key, 'write:not_in_response', detail=detail)
+                stop_row(state, key, STAGE, 'write:not_in_response', detail)
+                summary['stopped'] += 1
+            continue
+
+        by_key = {row['key']: row for row in people_list
                   if isinstance(row, dict) and 'key' in row}
 
         for key in batch_keys:

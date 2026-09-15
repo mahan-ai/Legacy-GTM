@@ -45,6 +45,20 @@ or, when a stage's own eligibility filter leaves nobody to prepare, the
 stage's stop table (every person's current status, and every stopped
 person's reason) and exits 1 — a silent zero-prompt run is exactly the defect
 that hid the missing tier step above.
+
+`report` and `acceptance` follow the same rule: both print this run's stage
+table (arrived/passed/stopped, summed across every report this run has
+persisted so far) before anything else, and `acceptance` also prints its
+verdict line and all four gate results — a bare "balanced: true" from an
+empty ledger (report/acceptance run no stage themselves) is exactly as
+silent a failure mode as `prepare`'s zero-prompt case.
+
+`--batch-size` has no CLI-wide default (`None`): when the caller doesn't
+pass it, each stage module's own `prepare()` default wins — identify
+defaults to 5 (its prompt carries every evidence hit's full text and hit
+81 KB for 10 people, silently dropping the last one), write and judge stay
+at 10 (their prompts carry no evidence text and stayed under 3 KB for the
+same people). See identify.py/write.py/judge.py's `prepare()` docstrings.
 """
 from __future__ import annotations
 
@@ -210,7 +224,14 @@ def cmd_prepare(args) -> int:
         paths: list[str] = []
     else:
         mod = _load_stage_module(args.stage)
-        paths = mod.prepare(run, state, batch_size=args.batch_size)
+        # No CLI-wide default: an explicit --batch-size always wins, but
+        # when the caller doesn't pass one, each stage's own prepare()
+        # default applies (identify 5, write/judge 10 — see module
+        # docstring above and each stage's prepare() docstring).
+        if args.batch_size is not None:
+            paths = mod.prepare(run, state, batch_size=args.batch_size)
+        else:
+            paths = mod.prepare(run, state)
 
     run.save(state)
     ended = now_iso()
@@ -314,6 +335,8 @@ def cmd_stamp(args) -> int:
 
 
 def cmd_report(args) -> int:
+    from . import acceptance
+
     lg = new_ledger()
     started = now_iso()
 
@@ -326,7 +349,14 @@ def cmd_report(args) -> int:
         started=started, ended=ended, applied=None,
         cost=state.get('cost', {}), extra=_summaries(state),
     )
-    print(lg.render())
+
+    # `report` runs no stage of its own, so `lg.render()` alone is always
+    # silent (an empty ledger). The actual per-stage picture comes from
+    # every report this run has already persisted (prepare/ingest/stamp) —
+    # see acceptance.stage_totals's docstring and __main__'s module
+    # docstring ("report and acceptance never print nothing").
+    print(acceptance.render_stage_table(acceptance.stage_totals(acceptance.stage_history(run))))
+
     return 0 if report['balanced'] else 1
 
 
@@ -347,8 +377,27 @@ def cmd_acceptance(args) -> int:
         started=started, ended=ended, applied=None,
         cost=state.get('cost', {}), extra={**_summaries(state), 'acceptance': result},
     )
-    print(lg.render())
-    return 0 if report['balanced'] else 1
+
+    # Never silent (see __main__'s module docstring): the stage table, the
+    # four gate results, and the verdict line, every time — a bare
+    # "balanced: true" from this command's own empty ledger tells a caller
+    # nothing about whether the RUN passed.
+    print(acceptance.render_stage_table(result.get('stage_totals', {})))
+    gates = result.get('gates', {})
+    print(f"Stages balanced: {'PASS' if gates.get('stages_balanced') else 'FAIL'}")
+    if not gates.get('stages_balanced'):
+        print(f"  unbalanced reports: {', '.join(gates.get('unbalanced_reports', []))}")
+    print("Judge pass (every person who reached judge ended judged/stamped): "
+          f"{'PASS' if gates.get('judge_pass') else 'FAIL'}")
+    if not gates.get('judge_pass'):
+        print(f"  did not end judged/stamped: {', '.join(gates.get('judge_failures', []))}")
+    print(f"Distinct openers: {'PASS' if gates.get('distinct_openers') else 'FAIL'}")
+    print(f"No company named: {'PASS' if gates.get('no_company_named') else 'FAIL'}")
+    print(f"Verdict: {'PASS' if result.get('passed') else 'FAILED'}")
+
+    if not report['balanced']:
+        print(lg.render())
+    return 0 if result.get('passed') else 1
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -360,7 +409,7 @@ def build_parser() -> argparse.ArgumentParser:
     pp.add_argument('--from', dest='from_', default=None)
     pp.add_argument('--label', default=None)
     pp.add_argument('--run', default=None)
-    pp.add_argument('--batch-size', type=int, default=10)
+    pp.add_argument('--batch-size', type=int, default=None)
     pp.add_argument('--max-searches', type=int, default=200)
     pp.add_argument('--offline', action='store_true')
     pp.add_argument('--no-attio', action='store_true')

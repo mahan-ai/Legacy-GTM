@@ -1,0 +1,201 @@
+{
+ "tool": "research",
+ "run_id": "2026-09-15-batch-4-acc-acceptance-3",
+ "label": "batch-4-acc-acceptance",
+ "started": "2026-09-15T09:58:02Z",
+ "ended": "2026-09-15T09:58:02Z",
+ "applied": null,
+ "stages": [],
+ "cost": {
+  "exa_searches": 51,
+  "exa_usd": 0.255
+ },
+ "timings": {
+  "total_seconds": 0,
+  "by_stage": {}
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "by_status": {
+   "stamped": 10
+  },
+  "dig_list": [],
+  "acceptance": {
+   "total": 10,
+   "matched": 0,
+   "artifact_matches": 3,
+   "angle_matches": 0,
+   "rows": [
+    {
+     "email": "swolf@brigsllc.com",
+     "name": "Scott Wolf",
+     "approved_angle": "chatgpt",
+     "approved_artifact": "condo owners who bought a business, not an apartment",
+     "our_angle": "digging through company history",
+     "our_artifact": "Condo Property Managers: Know What To Do After a Catastrophic Property Loss",
+     "artifact_match": false,
+     "artifact_reason": "no url overlap (host 'boston.com') and fewer than 2 shared topic tokens",
+     "angle_match": false,
+     "matched": false
+    },
+    {
+     "email": "twells@jstreetcompanies.com",
+     "name": "Tommy Wells",
+     "approved_angle": "reading up on a topic",
+     "approved_artifact": "operating in the missing middle",
+     "our_angle": "digging into a market",
+     "our_artifact": "Not For 'The Faint Of Heart': How One Third-Party Property Manager Balances Growth And Client Service",
+     "artifact_match": true,
+     "artifact_reason": "url: host 'bisnow.com' and segment '' found in our artifact url",
+     "angle_match": false,
+     "matched": false
+    },
+    {
+     "email": "john@jdpropmgmt.com",
+     "name": "John Engelhart",
+     "approved_angle": "looking for guests",
+     "approved_artifact": "climbing from resident manager to running the operation",
+     "our_angle": "googled the company",
+     "our_artifact": "About - JD Property Management",
+     "artifact_match": false,
+     "artifact_reason": "no url overlap (host 'linkedin.com') and fewer than 2 shared topic tokens",
+     "angle_match": false,
+     "matched": false
+    },
+    {
+     "email": "kit@mapleleafmgt.com",
+     "name": "Kit Macpherson",
+     "approved_angle": "rabbit hole on a topic",
+     "approved_artifact": "turning a downturn into a business",
+     "our_angle": "reading up on a topic",
+     "our_artifact": "How Maple Leaf doubled their properties without increasing staff",
+     "artifact_match": false,
+     "artifact_reason": "no url overlap (host 'mapleleafmgt.com') and fewer than 2 shared topic tokens",
+     "angle_match": false,
+     "matched": false
+    },
+    {
+     "email": "dgellerman@thehawkeyegroup.com",
+     "name": "David Gellerman",
+     "approved_angle": "listened to a podcast",
+     "approved_artifact": "building something that outlasts you",
+     "our_angle": "chatgpt",
+     "our_artifact": "EP105 David Gellerman: 4 Generations of Hawkeye Commercial Real Estate",
+     "artifact_match": true,
+     "artifact_reason": "url: host 'theinvestinginiowashow.com' and segment 'ep105' found in our artifact url",
+     "angle_match": false,
+     "matched": false
+    },
+    {
+     "email": "tom@incityinc.com",
+     "name": "Tom Colombo",
+     "approved_angle": "linkedin feed",
+     "approved_artifact": "bringing an old landmark back to life",
+     "our_angle": "their about page",
+     "our_artifact": "Team | InCity Properties",
+     "artifact_match": false,
+     "artifact_reason": "no url overlap (host 'linkedin.com') and fewer than 2 shared topic tokens",
+     "angle_match": false,
+     "matched": false
+    },
+    {
+     "email": "eyal@dvoralife.com",
+     "name": "Eyal Shuster",
+     "approved_angle": "industry article by name",
+     "approved_artifact": "designing around a neighborhood's history",
+     "our_angle": "rabbit hole on a topic",
+     "our_artifact": "The new art appreciation Developers find arts' presence can help in many ways",
+     "artifact_match": false,
+     "artifact_reason": "no url overlap (host 'industrym.com') and fewer than 2 shared topic tokens",
+     "angle_match": false,
+     "matched": false
+    },
+    {
+     "email": "jon@anterra.com",
+     "name": "Jonathan Shopay",
+     "approved_angle": "searching linkedin for a topic",
+     "approved_artifact": "how AI actually moves NOI in multifamily",
+     "our_angle": "googling a topic",
+     "our_artifact": "I'm honored to be speaking at IMN's Texas Middle-Market Multifamily Forum",
+     "artifact_match": true,
+     "artifact_reason": "url: host 'linkedin.com' and segment 'jdshopay_multifamily-propertymanagement-imnevents' found in our artifact url",
+     "angle_match": false,
+     "matched": false
+    },
+    {
+     "email": "kyle.gamble@hubbellrealty.com",
+     "name": "Kyle Gamble",
+     "approved_angle": "digging into a market",
+     "approved_artifact": "betting on yourself before there's proof",
+     "our_angle": "looking for guests",
+     "our_artifact": "Kyle Gamble, the new CEO of Hubbell Realty discusses tech that will lower Iowa housing costs.",
+     "artifact_match": false,
+     "artifact_reason": "no url overlap (host 'businessrecord.com') and fewer than 2 shared topic tokens",
+     "angle_match": false,
+     "matched": false
+    },
+    {
+     "email": "laurie.lyons@ellironres.com",
+     "name": "Laurie Lyons",
+     "approved_angle": "googling a topic",
+     "approved_artifact": "staying high-touch while scaling",
+     "our_angle": "listened to a podcast",
+     "our_artifact": "I Thought I Knew Everything... Until I Walked Into That Property (The Property Playbook)",
+     "artifact_match": false,
+     "artifact_reason": "no url overlap (host 'linkedin.com') and fewer than 2 shared topic tokens",
+     "angle_match": false,
+     "matched": false
+    }
+   ],
+   "no_company_named": true,
+   "distinct_openers": true,
+   "passed": true,
+   "gates": {
+    "stages_balanced": true,
+    "unbalanced_reports": [],
+    "judge_pass": true,
+    "judge_failures": [],
+    "no_company_named": true,
+    "distinct_openers": true
+   },
+   "stage_totals": {
+    "write": {
+     "arrived": 10,
+     "passed": 10,
+     "stopped": 0
+    },
+    "judge": {
+     "arrived": 10,
+     "passed": 10,
+     "stopped": 0
+    },
+    "identify": {
+     "arrived": 10,
+     "passed": 10,
+     "stopped": 0
+    },
+    "tier": {
+     "arrived": 10,
+     "passed": 10,
+     "stopped": 0
+    },
+    "intake": {
+     "arrived": 10,
+     "passed": 10,
+     "stopped": 0
+    },
+    "discover": {
+     "arrived": 10,
+     "passed": 10,
+     "stopped": 0
+    },
+    "stamp": {
+     "arrived": 10,
+     "passed": 10,
+     "stopped": 0
+    }
+   }
+  }
+ }
+}

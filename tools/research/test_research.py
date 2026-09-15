@@ -7,7 +7,7 @@ Owns nothing about intake, discover, identify, tier, write or judge itself —
 those are `test_spine.py` (Unit A) and `test_judgment.py` (Unit B), each
 exposing `main() -> int`. This module runs both, adds its own fixtures for
 the write tail (`stamp.py`, cases STA-1..5) and the acceptance comparison
-(`acceptance.py`, cases ACC-1..2), and is the one command that decides
+(`acceptance.py`, cases ACC-1..4), and is the one command that decides
 whether the whole package is green.
 
 A sibling test module that doesn't exist yet — or a module it imports that
@@ -21,6 +21,7 @@ No network. No writes outside `tempfile.TemporaryDirectory()`.
 from __future__ import annotations
 
 import importlib
+import json
 import os
 import sys
 import tempfile
@@ -266,6 +267,88 @@ def _run_acceptance_fixtures() -> list[str]:
             failures.append('ACC-2: expected no_company_named False (Acme Corp named in hook)')
         if summary2['distinct_openers']:
             failures.append("ACC-2: expected distinct_openers False (both hooks open 'was')")
+
+        # ACC-3 / ACC-4: the new verdict rule (decisions.md 2026-09-15
+        # 16:00) — PASS is every persisted stage report balancing, every
+        # person who reached judge ending judged/stamped, distinct
+        # openers, no company named. Artifact/angle overlap against the
+        # approved file is reported only and never gates the verdict, so
+        # both fixtures below deliberately score 0/1 on both to prove that
+        # alone can't fail the run.
+        with tempfile.TemporaryDirectory() as td:
+            def _write_fake_report(run_id: str, cmd: str, *, balanced: bool, stages: list) -> None:
+                path = os.path.join(td, f'{run_id}-{cmd}.json')
+                with open(path, 'w') as f:
+                    json.dump(
+                        {'run_id': f'{run_id}-{cmd}', 'balanced': balanced, 'stages': stages}, f,
+                    )
+
+            # ACC-3: every persisted report balances, the one person ended
+            # 'judged' -> PASS even with 0/1 artifact and angle overlap.
+            run_id3 = '2026-09-15-acc-gate-pass'
+            run_root3 = os.path.join(td, run_id3)
+            os.makedirs(run_root3, exist_ok=True)
+            _write_fake_report(run_id3, 'prepare', balanced=True, stages=[
+                {'name': 'discover', 'arrived': 1, 'passed': 1, 'stopped': []},
+            ])
+            _write_fake_report(run_id3, 'ingest', balanced=True, stages=[
+                {'name': 'judge', 'arrived': 1, 'passed': 1, 'stopped': []},
+            ])
+            fake_run3 = _FakeRunDir(run_root3, run_id=run_id3)
+            state3 = {'people': {'rec_p1': {
+                'email': 'p1@example.com', 'company': 'Acme Co', 'domain': 'acme.com',
+                'angle': 'chatgpt',
+                'hook': 'was on chatgpt reading about your work. would love you on my podcast.',
+                'artifact': {'url': 'https://nowhere.example/x', 'title': 'nothing shared'},
+                'status': 'judged',
+            }}}
+            approved3 = {'p1@example.com': {
+                'name': 'P One', 'angle': 'reading up on a topic',
+                'topic': 'a totally unrelated approved topic string',
+                'evidence': 'Some piece · faraway.com/zzz',
+            }}
+            approved_path3 = os.path.join(td, 'approved-pass.json')
+            with open(approved_path3, 'w') as f:
+                json.dump(approved3, f)
+            result3 = acceptance_mod.run_acceptance(fake_run3, state3, approved_path3)
+            if not result3.get('passed'):
+                failures.append(f"ACC-3: expected PASS, got {result3}")
+            if result3.get('artifact_matches', -1) != 0 or result3.get('angle_matches', -1) != 0:
+                failures.append(f"ACC-3 setup: expected 0/1 on both overlaps, got {result3}")
+
+            # ACC-4: same balanced history, but the person is still
+            # 'tiered' (a judge:rewrite_failed requeue that never got
+            # resolved) -> FAILED even though the batch checks are clean.
+            run_id4 = '2026-09-15-acc-gate-fail'
+            run_root4 = os.path.join(td, run_id4)
+            os.makedirs(run_root4, exist_ok=True)
+            _write_fake_report(run_id4, 'ingest', balanced=True, stages=[
+                {'name': 'judge', 'arrived': 1, 'passed': 0, 'stopped': [
+                    {'id': 'rec_q1', 'reason': 'judge:rewrite_failed', 'detail': ''},
+                ]},
+            ])
+            fake_run4 = _FakeRunDir(run_root4, run_id=run_id4)
+            state4 = {'people': {'rec_q1': {
+                'email': 'q1@example.com', 'company': 'Acme Co', 'domain': 'acme.com',
+                'angle': '',
+                'hook': 'was on chatgpt reading about your work. would love you on my podcast.',
+                'artifact': {'url': 'https://nowhere.example/y', 'title': 'nothing shared'},
+                'status': 'tiered',
+            }}}
+            approved4 = {'q1@example.com': {
+                'name': 'Q One', 'angle': 'chatgpt',
+                'topic': 'unrelated', 'evidence': 'piece · far.com/aaa',
+            }}
+            approved_path4 = os.path.join(td, 'approved-fail.json')
+            with open(approved_path4, 'w') as f:
+                json.dump(approved4, f)
+            result4 = acceptance_mod.run_acceptance(fake_run4, state4, approved_path4)
+            if result4.get('passed'):
+                failures.append(f"ACC-4: expected FAILED, got {result4}")
+            if result4.get('gates', {}).get('judge_pass'):
+                failures.append("ACC-4: expected judge_pass gate False")
+            if 'rec_q1' not in result4.get('gates', {}).get('judge_failures', []):
+                failures.append(f"ACC-4: expected rec_q1 in judge_failures, got {result4.get('gates')}")
     finally:
         acceptance_mod.judge = original_judge
 
@@ -327,7 +410,7 @@ def main() -> int:
             print(f'  - {f}')
     else:
         print('tools.research.test_research: all green '
-              '(test_spine, test_judgment, STA-1..5, ACC-1..2)')
+              '(test_spine, test_judgment, STA-1..5, ACC-1..4)')
     return exit_code
 
 

@@ -102,10 +102,19 @@ def _write(path: str, text: str) -> None:
         f.write(text)
 
 
-def prepare(run: 'RunDir', state: dict, *, batch_size: int = 10) -> list[str]:
+def prepare(run: 'RunDir', state: dict, *, batch_size: int = 5) -> list[str]:
     """Eligible: status 'researched'. Batches of `batch_size` in sorted-key
     order, recorded into `state['batches']['identify']`. Writes one prompt
-    per batch and returns the paths. No network, no model."""
+    per batch and returns the paths. No network, no model.
+
+    Default 5, not 10: identify's prompt carries every evidence hit's text
+    (up to `_HIT_TEXT_CHARS` per hit, several hits per person), which is
+    what actually made a real 10-person batch hit 81 KB and made a Sonnet
+    worker silently drop the last person while reporting success
+    (tools/research/runs/2026-09-15-batch-4-acc, decisions.md 2026-09-15
+    16:00). write's and judge's prompts carry no evidence text (one
+    artifact summary / one hook each) and stayed under 3 KB for the same
+    people in that run, so only this stage's default changed."""
     people = state.setdefault('people', {})
     eligible = sorted(k for k, v in people.items() if v.get('status') == 'researched')
     batches = [eligible[i:i + batch_size] for i in range(0, len(eligible), batch_size)]
@@ -116,6 +125,11 @@ def prepare(run: 'RunDir', state: dict, *, batch_size: int = 10) -> list[str]:
         parts = [SKILLS_INSTRUCTION, "", _TASK, ""]
         for key in keys:
             parts.append(_person_block(key, people[key], _read_pack(run, key)))
+        parts.append(
+            f"This batch has {len(keys)} people; your people array must have "
+            f"exactly {len(keys)} entries with these keys: {', '.join(keys)}."
+        )
+        parts.append("")
         parts.append("Respond with JSON matching this schema exactly:")
         parts.append("```json")
         parts.append(_SCHEMA.replace('__BATCH__', str(n)))
@@ -144,6 +158,15 @@ def ingest(run: 'RunDir', state: dict, responses: list[dict], stage: Stage) -> d
     actually becomes 'stopped' — the ledger alone isn't enough, since
     `prepare identify`'s eligibility filter reads `status`, not the ledger,
     and a row left at 'researched' gets re-batched and re-spent forever.
+
+    A response whose `people` list is structurally valid (a dict, a list)
+    but a DIFFERENT LENGTH than the batch it answers stops every key in
+    that batch with `identify:not_in_response`, never just the specific
+    key(s) that happen to be missing by name. A short response that still
+    matches on the keys it does carry is exactly the failure mode that hid
+    a dropped person as a "success" (see `prepare`'s docstring) — a batch
+    that came back short is untrustworthy as a whole, not partially
+    salvageable by trusting whichever rows happened to line up.
     """
     people = state.setdefault('people', {})
     batches = state.get('batches', {}).get(STAGE, [])
@@ -164,7 +187,16 @@ def ingest(run: 'RunDir', state: dict, responses: list[dict], stage: Stage) -> d
                 summary['stopped'] += 1
             continue
 
-        by_key = {row['key']: row for row in response['people']
+        people_list = response['people']
+        if len(people_list) != len(batch_keys):
+            detail = f"response had {len(people_list)} people, batch sent {len(batch_keys)}"
+            for key in batch_keys:
+                stage.stop(key, 'identify:not_in_response', detail=detail)
+                stop_row(state, key, STAGE, 'identify:not_in_response', detail)
+                summary['stopped'] += 1
+            continue
+
+        by_key = {row['key']: row for row in people_list
                   if isinstance(row, dict) and 'key' in row}
 
         for key in batch_keys:

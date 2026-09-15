@@ -192,6 +192,10 @@ def test_identify() -> None:
               idx_skill < idx_person < idx_schema < idx_resp_path < idx_write_line, True)
         check("IDE-1: prompt carries the person's real name (nested 'person' dict read correctly)",
               'Ada Lovelace' in text, True)
+        check("IDE-1: prompt carries an explicit count assertion (the batch-4 81 KB defect)",
+              'This batch has 1 people' in text and 'exactly 1 entries' in text, True)
+        check("IDE-1: default batch_size is 5, not 10 (the same defect)",
+              identify.prepare.__kwdefaults__['batch_size'], 5)
 
         lg = new_ledger()
         stage = lg.stage('identify')
@@ -286,6 +290,29 @@ def test_identify() -> None:
         reasons7 = {s['reason'] for s in stage7.to_dict()['stopped']}
         check("IDE-7: missing key stops identify:not_in_response",
               'identify:not_in_response' in reasons7, True)
+
+        # IDE-8: a response that structurally parses but returns FEWER
+        # people than the batch sent stops the WHOLE batch with
+        # identify:not_in_response, even for the key(s) that DID come back
+        # with a well-formed row — partial credit on a short response is
+        # exactly the "silently dropped one person, reported success"
+        # defect (tools/research/runs/2026-09-15-batch-4-acc).
+        state8 = _state({
+            'ide8a@x.com': _entry(status='researched'),
+            'ide8b@x.com': _entry(status='researched'),
+        })
+        state8['batches'] = {'identify': [['ide8a@x.com', 'ide8b@x.com']]}
+        stage8 = new_ledger().stage('identify')
+        r8 = [{'people': [{'key': 'ide8a@x.com', 'identity': 'confirmed',
+                            'artifact': {'kind': 'news'}}]}]  # only 1 of 2
+        s8 = identify.ingest(run, state8, r8, stage8)
+        stage8.balance()
+        reasons8 = {s['id']: s['reason'] for s in stage8.to_dict()['stopped']}
+        check("IDE-8: both keys stop, not just the missing one", s8['stopped'], 2)
+        check("IDE-8: the present-but-short-batch key stops too",
+              reasons8.get('ide8a@x.com'), 'identify:not_in_response')
+        check("IDE-8: the actually-missing key stops too",
+              reasons8.get('ide8b@x.com'), 'identify:not_in_response')
 
 
 # ====================================================================== TIER
@@ -385,6 +412,8 @@ def test_write() -> None:
         check("WRI-1: prompt never names the company (write must never do so)",
               'Acme' in text, False)
         check("WRI-1: prompt carries the assigned angle", assigned_angle in text, True)
+        check("WRI-1: prompt carries an explicit count assertion",
+              'This batch has 1 people' in text and 'exactly 1 entries' in text, True)
 
         stage = new_ledger().stage('write')
         response = [{'people': [{
@@ -457,6 +486,27 @@ def test_write() -> None:
         reasons5 = {s['reason'] for s in stage5.to_dict()['stopped']}
         check("WRI-5: missing key stops write:not_in_response",
               'write:not_in_response' in reasons5, True)
+
+        # WRI-6: a response with FEWER people than the batch sent stops the
+        # WHOLE batch, not just the missing key(s) — same short-response
+        # guard as identify (IDE-8).
+        state6 = _state({
+            'wri6a@x.com': _entry(status='tiered', tier='podcast', artifact={'kind': 'news'}),
+            'wri6b@x.com': _entry(status='tiered', tier='podcast', artifact={'kind': 'news'}),
+        })
+        write.prepare(run, state6, batch_size=10)
+        angle6a = state6['people']['wri6a@x.com']['angle']
+        stage6 = new_ledger().stage('write')
+        r6 = [{'people': [{'key': 'wri6a@x.com', 'angle': angle6a,
+                            'hook': 'was reading a piece. would love you on my podcast.',
+                            'evidence': 'e · example.com', 'topic': 't'}]}]  # only 1 of 2
+        s6 = write.ingest(run, state6, r6, stage6)
+        reasons6 = {s['id']: s['reason'] for s in stage6.to_dict()['stopped']}
+        check("WRI-6: both keys stop, not just the missing one", s6['stopped'], 2)
+        check("WRI-6: the present-but-short-batch key stops too",
+              reasons6.get('wri6a@x.com'), 'write:not_in_response')
+        check("WRI-6: the actually-missing key stops too",
+              reasons6.get('wri6b@x.com'), 'write:not_in_response')
 
 
 # ===================================================================== JUDGE
@@ -605,7 +655,10 @@ def test_judge_ingest() -> None:
             'jud11@x.com': _entry(status='written', tier='podcast', hook=clean_hook,
                                    company='Acme Co', domain='acme.com'),
         })
-        judge.prepare(run, state11, batch_size=10)
+        paths11 = judge.prepare(run, state11, batch_size=10)
+        text11 = _prompt_text(paths11[0])
+        check("JUD-11 prepare: prompt carries an explicit count assertion",
+              'This batch has 1 people' in text11 and 'exactly 1 entries' in text11, True)
         stage11 = new_ledger().stage('judge')
         r11 = [{'people': [{'key': 'jud11@x.com', 'verdict': 'pass',
                              'reasons': [], 'hook': ''}]}]
@@ -689,6 +742,25 @@ def test_judge_ingest() -> None:
         check("JUD-14: key missing from an otherwise valid response",
               reasons14.get('jud14b@x.com'), 'judge:not_in_response')
 
+        # JUD-15: a response with FEWER people than its own batch stops the
+        # WHOLE batch, not just the missing key(s) — same short-response
+        # guard as identify (IDE-8) and write (WRI-6).
+        state15 = _state({
+            'jud15a@x.com': _entry(status='written', hook='h1', company='Acme', domain='acme.com'),
+            'jud15b@x.com': _entry(status='written', hook='h2', company='Acme', domain='acme.com'),
+        })
+        state15['batches'] = {'judge': [['jud15a@x.com', 'jud15b@x.com']]}
+        stage15 = new_ledger().stage('judge')
+        r15 = [{'people': [{'key': 'jud15a@x.com', 'verdict': 'pass',
+                             'reasons': [], 'hook': ''}]}]  # only 1 of 2
+        s15 = judge.ingest(run, state15, r15, stage15)
+        reasons15 = {s['id']: s['reason'] for s in stage15.to_dict()['stopped']}
+        check("JUD-15: both keys stop, not just the missing one", s15['stopped'], 2)
+        check("JUD-15: the present-but-short-batch key stops too",
+              reasons15.get('jud15a@x.com'), 'judge:not_in_response')
+        check("JUD-15: the actually-missing key stops too",
+              reasons15.get('jud15b@x.com'), 'judge:not_in_response')
+
 
 TESTS = (test_angles, test_identify, test_tier, test_write,
          test_judge_regex, test_judge_ingest)
@@ -709,7 +781,7 @@ def main() -> int:
             print(f"  - {f}\n")
         return 1
     print("all judgment tests passed "
-          "(ANG-1..2, IDE-1..7, TIE-1..3, WRI-1..5, JUD-1..14)")
+          "(ANG-1..2, IDE-1..8, TIE-1..3, WRI-1..6, JUD-1..15)")
     return 0
 
 

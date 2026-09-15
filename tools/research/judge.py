@@ -197,7 +197,14 @@ def prepare(run: 'RunDir', state: dict, *, batch_size: int = 10) -> list[str]:
     """Eligible: status 'written'. Runs `regex_judge` on every hook first
     (duplicate-opener context accumulated within the batch, in the same
     sorted-key order the batch itself is built in) and carries the findings
-    into the prompt as "required fixes". No network, no model."""
+    into the prompt as "required fixes". No network, no model.
+
+    `batch_size` stays 10: this prompt carries one hook plus its regex
+    findings per person, no evidence-hit text, and a real 10-person batch
+    in the run that surfaced identify's 81 KB defect stayed under 3 KB
+    (tools/research/runs/2026-09-15-batch-4-acc, decisions.md 2026-09-15
+    16:00) — the same problem identify's default batch size was cut for
+    does not apply here."""
     people = state.setdefault('people', {})
     eligible = sorted(k for k, v in people.items() if v.get('status') == 'written')
     batches = [eligible[i:i + batch_size] for i in range(0, len(eligible), batch_size)]
@@ -222,6 +229,11 @@ def prepare(run: 'RunDir', state: dict, *, batch_size: int = 10) -> list[str]:
 
         parts = [SKILLS_INSTRUCTION, "", _TASK, ""]
         parts.extend(blocks)
+        parts.append(
+            f"This batch has {len(keys)} people; your people array must have "
+            f"exactly {len(keys)} entries with these keys: {', '.join(keys)}."
+        )
+        parts.append("")
         parts.append("Respond with JSON matching this schema exactly:")
         parts.append("```json")
         parts.append(_SCHEMA.replace('__BATCH__', str(n)))
@@ -257,6 +269,13 @@ def ingest(run: 'RunDir', state: dict, responses: list[dict], stage: Stage) -> d
     deliberately does NOT — it sets `status = 'tiered'` itself, on purpose,
     to requeue the row a tier down through write/judge again, which
     `stop_row`'s 'stopped' would undo.
+
+    A structurally valid response whose `people` list is a DIFFERENT
+    LENGTH than the batch it answers stops every key in that batch with
+    judge:not_in_response — a short response is untrustworthy as a whole,
+    never partially salvaged by trusting whichever verdicts happened to
+    come back (see identify.ingest's docstring for the incident this
+    guards against).
     """
     people = state.setdefault('people', {})
     batches = state.get('batches', {}).get(STAGE, [])
@@ -278,7 +297,16 @@ def ingest(run: 'RunDir', state: dict, responses: list[dict], stage: Stage) -> d
                 summary['stopped'] += 1
             continue
 
-        by_key = {row['key']: row for row in response['people']
+        people_list = response['people']
+        if len(people_list) != len(batch_keys):
+            detail = f"response had {len(people_list)} people, batch sent {len(batch_keys)}"
+            for key in batch_keys:
+                stage.stop(key, 'judge:not_in_response', detail=detail)
+                stop_row(state, key, STAGE, 'judge:not_in_response', detail)
+                summary['stopped'] += 1
+            continue
+
+        by_key = {row['key']: row for row in people_list
                   if isinstance(row, dict) and 'key' in row}
 
         for key in batch_keys:

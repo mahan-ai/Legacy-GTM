@@ -24,7 +24,14 @@ python3 -m tools.research prepare identify --run 2026-09-14-batch-4
 
 python3 -m tools.research prepare write  --run RUN_ID --batch-size 10
 python3 -m tools.research prepare judge  --run RUN_ID
-# --batch-size N        people per model call, default 10
+# --batch-size N        people per model call. No CLI-wide default — an
+#                       explicit N always wins, otherwise each stage's own
+#                       prepare() default applies: identify 5 (its prompt
+#                       carries every evidence hit's full text and hit 81 KB
+#                       for 10 people, silently dropping the last one — see
+#                       "things that will bite you again" below), write and
+#                       judge 10 (no evidence text in either prompt, stayed
+#                       under 3 KB for the same 10 people)
 # --max-searches N      Exa search budget for a fresh run, default 200 (prepare only)
 # --offline             discover with no live Exa calls (fixtures/tests)
 # --no-attio            intake skips the Attio read-only enrichment pass (prepare only)
@@ -46,7 +53,16 @@ python3 -m tools.research stamp --run RUN_ID --snapshot context/strategy/data-ho
 python3 -m tools.research report --run RUN_ID                 # re-render the run report, no new work
 
 python3 -m tools.research acceptance --run RUN_ID --against context/strategy/data-hook-drafts-batch-4.json
-# compares this run's hooks against an approved batch; never writes to Attio
+# a QUALITY GATE, not a reproduction test (decisions.md 2026-09-15 16:00):
+# PASS needs every stage this run persisted a report for to balance, every
+# person who reached judge to have ended judged/stamped (after rewrites),
+# distinct openers, and no company named. Artifact/angle overlap against
+# the approved answer key is still computed and shown in acceptance.md as
+# reported numbers only ("overlap with batch 4: artifact 3/10, angle
+# 0/10") — angles are a deterministic whole-batch allocation from artifact
+# kinds, so matching the approved batch's angle is coincidence, not
+# signal. Never writes to Attio. Prints the stage table, all four gate
+# results and the verdict line; exits 1 on FAILED.
 ```
 
 Model calls for identify/write/judge are never made by this tool — it only
@@ -66,7 +82,7 @@ prepares prompt files and parses response files. See "the model tail" below.
 | `write.py` | 5 write | Unit B | prompt/response for the hook itself |
 | `judge.py` | 6 judge | Unit B | `regex_judge`, `opener_key`, prompt/response for the model pass |
 | `stamp.py` | 7 stamp | **this unit** | Attio write + the `data-hook-drafts` snapshot |
-| `acceptance.py` | — | **this unit** | batch-4 acceptance comparison + `acceptance.md` |
+| `acceptance.py` | — | **this unit** | quality gate (balance + judge pass + openers + no company) against a run, batch-4 overlap reported only, + `acceptance.md` |
 | `reasons.py` | all | shared | the closed reason vocabulary, `reasons.ledger()` |
 | `__main__.py` | — | Unit A | the CLI wiring above |
 | `test_research.py` | — | **this unit** | the one aggregator the wave gate runs |
@@ -85,8 +101,9 @@ drift between a stage's own module and the CLI that runs it.
 ## The model tail — no API key in this repo, by design
 
 Identify, write and judge never call a model from Python. Each exposes
-`prepare(run, state, *, batch_size=10) -> list[str]` (writes prompt files,
-returns their paths, no network) and `ingest(run, state, responses, stage)
+`prepare(run, state, *, batch_size=...) -> list[str]` (default 5 for
+identify, 10 for write and judge — see the `--batch-size` note above;
+writes prompt files, returns their paths, no network) and `ingest(run, state, responses, stage)
 -> dict` (reads response JSON files already written to disk, applies the
 stage's stops/flags, never touches a model). The model work itself runs
 inside a Claude Code subagent reading the prompt file and the two skills it
@@ -176,3 +193,27 @@ the orchestrating.
   a record id. `acceptance._by_email` builds the email index explicitly;
   reuse it rather than iterating `state['people']` directly for anything
   that needs to line up against an approved batch file.
+
+- **A real 10-person identify prompt hit 81 KB and a Sonnet worker silently
+  dropped the last person while reporting success** (2026-09-15, the run
+  that produced `tools/research/runs/2026-09-15-batch-4-acc`). identify's
+  default batch size is 5 for this reason; write and judge stayed at 10
+  because their prompts carry no evidence-hit text and stayed under 3 KB
+  for the same people. Every stage's prompt also now carries an explicit
+  count-assertion line ("This batch has N people; your people array must
+  have exactly N entries..."), and every stage's `ingest()` treats a
+  structurally valid response whose `people` list is a different length
+  than the batch as a whole-batch `<stage>:not_in_response` stop — a short
+  response is untrustworthy as a whole, never partially salvaged by
+  trusting whichever rows happened to come back. None of this replaces
+  actually running `ingest` and reading its ledger before trusting a
+  subagent's own "done" claim.
+
+- **`acceptance`'s verdict is a quality gate, not batch-4 reproduction**
+  (decisions.md 2026-09-15 16:00). PASS needs every persisted report for
+  the run to balance, every person who reached judge to have ended
+  judged/stamped, distinct openers, and no company named — never the
+  artifact/angle overlap against the approved answer key, which is a
+  deterministic whole-batch allocation from artifact kinds
+  (`angles.assign_angles`) and so is reported in `acceptance.md` for
+  visibility only.

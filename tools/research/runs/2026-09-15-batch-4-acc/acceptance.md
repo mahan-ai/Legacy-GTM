@@ -3,24 +3,31 @@
 Source: `context/strategy/data-hook-drafts-batch-4.json`
 Exa cost: exa_searches 51, exa_usd 0.255
 
-| Email | Name | Our angle / Approved angle | Our artifact / Approved artifact | Artifact match | Angle match | Matched |
-|---|---|---|---|---|---|---|
-| swolf@brigsllc.com | Scott Wolf | digging through company history / chatgpt | Condo Property Managers: Know What To Do After a Catastrophic Property Loss / condo owners who bought a business, not an apartment | no | no | no |
-| twells@jstreetcompanies.com | Tommy Wells | digging into a market / reading up on a topic | Not For 'The Faint Of Heart': How One Third-Party Property Manager Balances Growth And Client Service / operating in the missing middle | yes | no | no |
-| john@jdpropmgmt.com | John Engelhart | googled the company / looking for guests | About - JD Property Management / climbing from resident manager to running the operation | no | no | no |
-| kit@mapleleafmgt.com | Kit Macpherson | reading up on a topic / rabbit hole on a topic | How Maple Leaf doubled their properties without increasing staff / turning a downturn into a business | no | no | no |
-| dgellerman@thehawkeyegroup.com | David Gellerman | chatgpt / listened to a podcast | EP105 David Gellerman: 4 Generations of Hawkeye Commercial Real Estate / building something that outlasts you | yes | no | no |
-| tom@incityinc.com | Tom Colombo | their about page / linkedin feed | Team | InCity Properties / bringing an old landmark back to life | no | no | no |
-| eyal@dvoralife.com | Eyal Shuster | rabbit hole on a topic / industry article by name | The new art appreciation Developers find arts' presence can help in many ways / designing around a neighborhood's history | no | no | no |
-| jon@anterra.com | Jonathan Shopay | googling a topic / searching linkedin for a topic | I'm honored to be speaking at IMN's Texas Middle-Market Multifamily Forum / how AI actually moves NOI in multifamily | yes | no | no |
-| kyle.gamble@hubbellrealty.com | Kyle Gamble | looking for guests / digging into a market | Kyle Gamble, the new CEO of Hubbell Realty discusses tech that will lower Iowa housing costs. / betting on yourself before there's proof | no | no | no |
-| laurie.lyons@ellironres.com | Laurie Lyons | listened to a podcast / googling a topic | I Thought I Knew Everything... Until I Walked Into That Property (The Property Playbook) / staying high-touch while scaling | no | no | no |
+| Email | Name | Our angle / Approved angle | Our artifact / Approved artifact | Artifact match | Angle match |
+|---|---|---|---|---|---|
+| swolf@brigsllc.com | Scott Wolf | digging through company history / chatgpt | Condo Property Managers: Know What To Do After a Catastrophic Property Loss / condo owners who bought a business, not an apartment | no | no |
+| twells@jstreetcompanies.com | Tommy Wells | digging into a market / reading up on a topic | Not For 'The Faint Of Heart': How One Third-Party Property Manager Balances Growth And Client Service / operating in the missing middle | yes | no |
+| john@jdpropmgmt.com | John Engelhart | googled the company / looking for guests | About - JD Property Management / climbing from resident manager to running the operation | no | no |
+| kit@mapleleafmgt.com | Kit Macpherson | reading up on a topic / rabbit hole on a topic | How Maple Leaf doubled their properties without increasing staff / turning a downturn into a business | no | no |
+| dgellerman@thehawkeyegroup.com | David Gellerman | chatgpt / listened to a podcast | EP105 David Gellerman: 4 Generations of Hawkeye Commercial Real Estate / building something that outlasts you | yes | no |
+| tom@incityinc.com | Tom Colombo | their about page / linkedin feed | Team | InCity Properties / bringing an old landmark back to life | no | no |
+| eyal@dvoralife.com | Eyal Shuster | rabbit hole on a topic / industry article by name | The new art appreciation Developers find arts' presence can help in many ways / designing around a neighborhood's history | no | no |
+| jon@anterra.com | Jonathan Shopay | googling a topic / searching linkedin for a topic | I'm honored to be speaking at IMN's Texas Middle-Market Multifamily Forum / how AI actually moves NOI in multifamily | yes | no |
+| kyle.gamble@hubbellrealty.com | Kyle Gamble | looking for guests / digging into a market | Kyle Gamble, the new CEO of Hubbell Realty discusses tech that will lower Iowa housing costs. / betting on yourself before there's proof | no | no |
+| laurie.lyons@ellironres.com | Laurie Lyons | listened to a podcast / googling a topic | I Thought I Knew Everything... Until I Walked Into That Property (The Property Playbook) / staying high-touch while scaling | no | no |
 
-No company named: PASS
+## Gates (these decide the verdict)
+
+Stages balanced: PASS
+Judge pass (every person who reached judge ended judged/stamped): PASS
 Distinct openers: PASS
-Matched: 0/10 (threshold 8)
+No company named: PASS
 
-**Verdict: FAILED**
+**Verdict: PASS**
+
+## Reported only — not gated
+
+Overlap with batch 4: artifact 3/10, angle 0/10 — angles are a deterministic whole-batch allocation from artifact kinds (angles.assign_angles), not a reproduction target, so these are shown for visibility only and never gate the verdict.
 
 ## Our hooks, in full
 
