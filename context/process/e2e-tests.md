@@ -163,7 +163,7 @@ runs balanced at every stage they reached; no `--apply`, nothing pushed.
 | planner · fill | 38 | **12** | 100 | `fill:account_cap` 11, `fill:not_verified` 7, `fill:slice_taken` 5, `fill:no_email` 3 — proportional to 3 accounts, not a new defect |
 | planner · route | 12 | **4** | 82 | `route:sub_niche_excluded` × 8 |
 | planner · research | 3 | 3 | 0 (43 held) | nobody stopped; all 3 routed podcast/mentorship picks already carry an approved hook |
-| dispatch · dispatch/route | 0 | 0 | 81/81 | **never populated** — see below, not the same shape as the baseline's per-row stop |
+| dispatch · dispatch/route | 12 | 12 / 0 | 81/81 | dispatch 12 arrived, 12 passed; route 12 arrived, 0 passed, `route:campaign_failed_preflight` × 12 (the clean re-run `tools/ingest/runs/2026-09-15-wp15-dry-14.json`; an earlier pass read 0 arrived) |
 | dispatch · pre-flight | 4 campaigns | 0 | 35/35 | `check:not_configured` on all 4 routed campaigns (senders 0, bcc missing) |
 | dispatch · would push (dry) | 0 | 0 | 35 | exit 1, `PRE-FLIGHT FAILED: 8 campaign problem(s), 0 lead failure(s)` |
 
