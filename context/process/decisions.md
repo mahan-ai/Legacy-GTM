@@ -57,3 +57,4 @@ the answer as given. These override anything older in the process files.
 - "reactive podcast" (09:05 Dubai) = go to reactivate the podcast campaign.
 - Every row of the Campaigns tab is its own Instantly campaign with the exact tab name; existing campaigns are renamed to the tab convention; the routing table vs Instantly reconciliation is an e2e outcome test.
 - 09:55: run with the 57 live inboxes; the disconnected 162 come back later and are not a blocker for the e2e system.
+- 10:55: full authority to set the tab's live flags; 32 rows TRUE, content rows FALSE until the copy is approved.
