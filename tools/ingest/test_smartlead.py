@@ -36,6 +36,7 @@ from .smartlead import (
     CUSTOM_FIELD_CAP,
     SMARTLEAD_STATUS,
     SMARTLEAD_IGNORED,
+    SMARTLEAD_WEEKDAYS_MON_FRI,
     SmartleadError,
     SmartleadRenameUnsupported,
     SmartleadProvider,
@@ -463,6 +464,156 @@ def test_post_full_schedule_merges_and_refuses_when_timezone_is_still_missing():
         FAILURES.append("_post_full_schedule should refuse when timezone is still missing")
     except ValueError as e:
         check("the error names the missing field", "timezone" in str(e), True)
+
+
+def test_post_full_schedule_requires_days_of_the_week_too():
+    # LIVE-CONFIRMED 2026-09-15: Smartlead's schedule endpoint 400'd
+    # "\"days_of_the_week\" is required" on a fresh campaign even though
+    # timezone/start_hour/end_hour/min_time_btw_emails/max_new_leads_per_day
+    # were all present. A patch supplying timezone but not days_of_the_week,
+    # against a campaign with no existing schedule to inherit it from, must
+    # raise naming days_of_the_week — never reach the vendor and reproduce
+    # the live 400.
+    p = SmartleadProvider(api_key="test-key", dry_run=False)
+    p.campaign = lambda cid: Campaign(id=cid, raw={"scheduler_cron_value": None})
+    p._request = lambda *a, **k: (_ for _ in ()).throw(
+        AssertionError("must never reach the vendor without days_of_the_week"))
+    try:
+        p._post_full_schedule("cmp-3", {
+            "timezone": "America/Detroit", "start_hour": "09:00", "end_hour": "18:00",
+            "min_time_btw_emails": 12, "max_new_leads_per_day": 100,
+        })
+        FAILURES.append("_post_full_schedule should refuse when days_of_the_week "
+                        "is still missing")
+    except ValueError as e:
+        check("the error names days_of_the_week", "days_of_the_week" in str(e), True)
+        check("the error names ONLY days_of_the_week as missing (timezone was supplied)",
+              "has no existing schedule for days_of_the_week and this patch" in str(e), True)
+
+    # Both missing at once: the error names both fields together, one raise.
+    p2 = SmartleadProvider(api_key="test-key", dry_run=False)
+    p2.campaign = lambda cid: Campaign(id=cid, raw={"scheduler_cron_value": None})
+    p2._request = lambda *a, **k: (_ for _ in ()).throw(
+        AssertionError("must never reach the vendor with nothing to inherit"))
+    try:
+        p2._post_full_schedule("cmp-4", {"start_hour": "09:00"})
+        FAILURES.append("_post_full_schedule should refuse when both timezone "
+                        "and days_of_the_week are missing")
+    except ValueError as e:
+        check("both missing fields are named", "timezone" in str(e) and
+              "days_of_the_week" in str(e), True)
+
+    # THE EXACT PAYLOAD (the incident's fix, proven): a fresh campaign with
+    # no existing schedule, given this repo's standard WP12/WP13 window
+    # (America/Detroit, 09:00-18:00, Mon-Fri, 12-minute gap, 100/day),
+    # posts exactly these seven keys and no others, with days_of_the_week
+    # the documented Monday-Friday encoding.
+    check("Monday-Friday is [1,2,3,4,5] per the official reference "
+          "(0=Sunday..6=Saturday)", SMARTLEAD_WEEKDAYS_MON_FRI, (1, 2, 3, 4, 5))
+    p3 = SmartleadProvider(api_key="test-key", dry_run=False)
+    p3.campaign = lambda cid: Campaign(id=cid, raw={"scheduler_cron_value": None})
+    posted3 = {}
+    def _request3(method, path, body=None, params=None):
+        posted3["method"], posted3["path"], posted3["body"] = method, path, body
+        return {}
+    p3._request = _request3
+    p3._post_full_schedule("cmp-5", {
+        "timezone": "America/Detroit",
+        "days_of_the_week": list(SMARTLEAD_WEEKDAYS_MON_FRI),
+        "start_hour": "09:00",
+        "end_hour": "18:00",
+        "min_time_btw_emails": 12,
+        "max_new_leads_per_day": 100,
+    })
+    check("exact payload: method", posted3["method"], "POST")
+    check("exact payload: path", posted3["path"], "/campaigns/cmp-5/schedule")
+    check("exact payload: body", posted3["body"], {
+        "timezone": "America/Detroit",
+        "days_of_the_week": [1, 2, 3, 4, 5],
+        "start_hour": "09:00",
+        "end_hour": "18:00",
+        "min_time_btw_emails": 12,
+        "max_new_leads_per_day": 100,
+    })
+
+
+def test_schedule_verification_uses_the_nested_read_shape_not_the_raw_write_names():
+    # A SEPARATE bug from the missing-days_of_the_week 400 fixed above, in
+    # the same neighbourhood: `create_campaign`'s and `update_campaign`'s
+    # own post-write schedule verification used to compare the WRITE-side
+    # field name (`timezone`, `days_of_the_week`, ...) straight against the
+    # raw `GET /campaigns/{id}` body — which never carries those names at
+    # top level (they're nested under `scheduler_cron_value` as `tz`/
+    # `days`/`startHour`/`endHour`, plus the differently-spelled top-level
+    # `min_time_btwn_emails`/`max_leads_per_day`). That made EVERY schedule
+    # write report as "did not take" even when Smartlead genuinely applied
+    # it, which would have sunk `campaign_reconcile`'s WP12 adopt-and-
+    # configure apply path (2026-09-16) the moment the missing-
+    # days_of_the_week 400 stopped firing: 35 rows would have adopted
+    # cleanly, then every one immediately stopped `apply:verify_failed` on
+    # a schedule that had, in fact, just landed correctly.
+    desired_schedule = {
+        "timezone": "America/Detroit", "days_of_the_week": [1, 2, 3, 4, 5],
+        "start_hour": "09:00", "end_hour": "18:00",
+        "min_time_btw_emails": 12, "max_new_leads_per_day": 100,
+    }
+    live_camp = {
+        "id": "cmp-live", "name": "n", "status": "DRAFTED",
+        "scheduler_cron_value": {"tz": "America/Detroit", "days": [1, 2, 3, 4, 5],
+                                 "startHour": "09:00", "endHour": "18:00"},
+        "min_time_btwn_emails": 12, "max_leads_per_day": 100,
+    }
+
+    # -- create_campaign: a schedule that genuinely landed must not raise
+    # SmartleadCreateIncomplete over a false verification mismatch.
+    p = SmartleadProvider(api_key="test-key", dry_run=False)
+    def _request(method, path, body=None, params=None):
+        if method == "POST" and path == "/campaigns/create":
+            return {"id": "cmp-live"}
+        if method == "POST" and path.endswith("/schedule"):
+            return {}
+        if method == "GET" and path == "/campaigns/cmp-live":
+            return dict(live_camp)
+        if method == "GET" and path == "/campaigns/cmp-live/sequences":
+            return []
+        if method == "GET" and path == "/campaigns/cmp-live/email-accounts":
+            return []
+        raise AssertionError(f"unexpected call {method} {path}")
+    p._request = _request
+    created = p.create_campaign("n", {"schedule": dict(desired_schedule)})
+    check("create_campaign does not falsely report a landed schedule as "
+          "unverified (no SmartleadCreateIncomplete)", created.id, "cmp-live")
+
+    # -- update_campaign: same proof, same bucket-verification code path.
+    p2 = SmartleadProvider(api_key="test-key", dry_run=False)
+    p2.campaign = lambda cid: Campaign(id=cid, raw=dict(live_camp))
+    def _request2(method, path, body=None, params=None):
+        if method == "POST" and path.endswith("/schedule"):
+            return {}
+        if method == "GET" and path == "/campaigns/cmp-live":
+            return dict(live_camp)
+        raise AssertionError(f"unexpected call {method} {path}")
+    p2._request = _request2
+    result = p2.update_campaign("cmp-live", dict(desired_schedule))
+    check("update_campaign does not falsely report a landed schedule as unverified",
+          result["unverified"], [])
+
+    # -- negative control: a field that genuinely did NOT land is still caught.
+    wrong_camp = dict(live_camp)
+    wrong_camp["scheduler_cron_value"] = dict(wrong_camp["scheduler_cron_value"])
+    wrong_camp["scheduler_cron_value"]["startHour"] = "10:00"
+    p3 = SmartleadProvider(api_key="test-key", dry_run=False)
+    p3.campaign = lambda cid: Campaign(id=cid, raw=dict(wrong_camp))
+    def _request3(method, path, body=None, params=None):
+        if method == "POST" and path.endswith("/schedule"):
+            return {}
+        if method == "GET" and path == "/campaigns/cmp-live":
+            return dict(wrong_camp)
+        raise AssertionError(f"unexpected call {method} {path}")
+    p3._request = _request3
+    result3 = p3.update_campaign("cmp-live", dict(desired_schedule))
+    check("a schedule field that genuinely did not land is still caught",
+          result3["unverified"], ["start_hour"])
 
 
 # ------------------------------------------------------------------ 3. bcc intersection
@@ -1194,6 +1345,8 @@ TESTS = (
     test_schedule_parses_the_live_nested_shape,
     test_current_schedule_for_write_translates_read_names_to_write_names,
     test_post_full_schedule_merges_and_refuses_when_timezone_is_still_missing,
+    test_post_full_schedule_requires_days_of_the_week_too,
+    test_schedule_verification_uses_the_nested_read_shape_not_the_raw_write_names,
     test_campaign_bcc_is_an_intersection_not_a_union,
     test_account_remap,
     test_accounts_cache_is_keyed_by_warmup_stats,

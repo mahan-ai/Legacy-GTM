@@ -517,6 +517,84 @@ load-bearing facts for anyone editing either module:
     to leave `--variant-policy refuse` as the default. Until one of those
     two things changes, no rerun of this package's CLI, with any flags,
     creates a Smartlead campaign.
+- **The live apply, 2026-09-15/16: `--apply` actually ran under the
+  standing `--variant-policy all` default (all 35 sections, sales/
+  podcast/mentorship/content, survived `copy`), created all 35 campaigns
+  (ids `3964367`-`3964415`, sequences written and read-back verified —
+  `check:incomplete_build`'s guard above never fired), then every row
+  stopped `apply:api_error` on the schedule POST with a NEW 400 this file
+  had not yet seen: `"days_of_the_week" is required`. Because
+  `create_campaign` raises before returning, no id reached column K, and
+  the orphans stage then reported all 35 fresh campaigns `orphans:not_in_tab`
+  — a naive re-`--apply` would have created 35 duplicates. Two fixes,
+  both now landed, both proven by a dry run before anyone re-applies:
+  - **Fix 1 (`smartlead.py`, WP11's file, in scope here too).** Two
+    schedule bugs, not one, both real:
+    (a) `_post_full_schedule` now requires `days_of_the_week` on the exact
+    same terms as `timezone` — the official reference
+    (https://api.smartlead.ai/reference/update-campaign-schedule, fetched
+    2026-09-16) documents "0=Sunday, 1=Monday, ..., 6=Saturday" with
+    `[1,2,3,4,5]` as its own Monday-Friday example; that tuple is now
+    `smartlead.SMARTLEAD_WEEKDAYS_MON_FRI`, the one place this numbering
+    is written down. §7 Q5 is RESOLVED on this documented basis (not an
+    independent live probe of which weekday stops sending — that
+    distinction is worth keeping straight if it's ever re-litigated).
+    (b) The schedule read-back bug this file spent three review passes
+    calling "out of this package's file scope" (`smartlead.py:989-996`/
+    `1105-1108` in the third-pass note above) is ALSO now fixed, in the
+    same file: `create_campaign`'s and `update_campaign`'s schedule
+    verification compared the WRITE-side field name (`timezone`,
+    `days_of_the_week`, …) against the raw `GET` body, which never
+    carries those names at top level — both now run the read through
+    `_current_schedule_for_write` first, exactly like `_post_full_
+    schedule` already does to build its own merge base. Proven by a new
+    regression test (`test_schedule_verification_uses_the_nested_read_
+    shape_not_the_raw_write_names`) that shows the OLD comparison flags
+    all six schedule fields "unverified" even when every one genuinely
+    matched. This was a live landmine: fixing (a) alone, without (b),
+    would have let 35 rows adopt cleanly and then stop
+    `apply:verify_failed` on a schedule that had actually landed.
+  - **Fix 2 (`campaign_reconcile.py`), adopt-by-name.** `plan()`'s
+    empty-column-K branch now counts every workspace campaign's name off
+    `by_id` (unique by construction) rather than trusting `by_name`
+    (`setdefault`, collapses a duplicate silently): exactly one name
+    match adopts (`match:adopted_by_name`, a new flag, never a stop, in
+    `FLAGS["match"]`); more than one refuses the row `match:ambiguous_name`
+    (a new closed reason in `VOCABULARY["match"]`) rather than guessing;
+    zero still creates, unchanged. `apply_actions`'s `adopt` branch is now
+    provider-branched: on Smartlead it gives the adopted campaign ONLY
+    the remaining configuration — schedule (always; cheap and idempotent),
+    settings fields the read-back shows missing, and the sequence
+    rewritten via `set_sequence` only when `_variants_mismatch` finds a
+    real diff against the copy doc — then writes the id to column K. No
+    senders/bcc/activate here, still WP13/WP15's job. `build_smartlead_
+    config`'s schedule now always carries `days_of_the_week` (the
+    `SMARTLEAD_WEEKDAYS_MON_FRI` tuple) instead of omitting it — the old
+    "never carries `days_of_the_week`" ALL_DAYS-avoidance posture (second
+    and third pass notes above) is superseded by (a), not contradicted:
+    the omission was the guess that turned into tonight's 400.
+  - **Proof, dry run only (`--apply` was correctly never run for this
+    verification):** `--selftest` gained three new checks — a single
+    same-name campaign adopts with the flag and never creates; two
+    same-name campaigns stop `match:ambiguous_name` and never create; a
+    synthetic 35-row replay of this exact incident (every campaign already
+    exists DRAFTED with a real sequence but no schedule, every column K
+    blank) adopts all 35 with zero `create_campaign` calls, then converges
+    to zero further writes of any kind on a second pass. Live
+    (`--provider smartlead --label wp12-dry-adopt`, no `--apply`, real
+    tab): `match` stage passed 35/35, all 35 flagged
+    `match:adopted_by_name`, plan table shows `adopt` for every row against
+    its own already-created id (`3964367`-`3964415`), zero rows read
+    `create`. `check`/`orphans` still report all 35 as `check:missing_id`/
+    `orphans:not_in_tab` in this dry run — that is `Action.effective_id`'s
+    documented, pre-existing behaviour (`campaign_id` only counts once an
+    apply actually writes it: "until the id is written the row does not
+    route"), not a sign the fix is incomplete; the selftest's fake
+    `--apply` pass proves orphans goes to 0 once a real apply runs. The
+    default `--variant-policy all` (already the default since the
+    second-pass note above, unchanged by this fix) is what let all 35
+    sections — sales, podcast, mentorship, multi-variant included —
+    survive `copy` and reach `match` in this dry run with no flag needed.
 
 ## The ledger and the run report
 

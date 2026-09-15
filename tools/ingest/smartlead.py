@@ -129,6 +129,21 @@ SCHEDULE_FIELDS = frozenset({"timezone", "days_of_the_week", "start_hour", "end_
     "min_time_btw_emails", "max_new_leads_per_day", "schedule_start_time"})
 POOL_FIELDS = frozenset({"email_account_ids", "email_list", "senders"})
 
+# Smartlead's own day-of-week numbering for `days_of_the_week`, per the
+# official API reference (https://api.smartlead.ai/reference/
+# update-campaign-schedule, fetched 2026-09-16): "Days of week to send
+# (0=Sunday, 1=Monday, ..., 6=Saturday)", with the doc's own example
+# `[1, 2, 3, 4, 5]` given for Monday-Friday. This is the DOCUMENTED
+# convention, not one independently proven against a live send (§7 Q5's
+# original concern) — but it is the only numbering Smartlead states in
+# writing anywhere, it matches every schedule fixture already in this repo
+# (`scheduler_cron_value.days: [1,2,3,4,5]`), and `_post_full_schedule`
+# below now REQUIRES this key on any write with nothing to inherit it from,
+# so a caller needs a real value, not just a domain to guess at. Weekdays
+# only — this repo's standard sending window is Monday-Friday, never
+# weekends.
+SMARTLEAD_WEEKDAYS_MON_FRI: tuple[int, ...] = (1, 2, 3, 4, 5)
+
 
 def _current_schedule_for_write(raw: dict) -> dict:
     """PURE: a live campaign's schedule, in the shape the WRITE endpoint
@@ -1009,11 +1024,23 @@ class SmartleadProvider:
             schedule_cfg = config.get("schedule")
             if schedule_cfg:
                 self._post_full_schedule(cid, schedule_cfg)
+                # NOT `after_camp.get(field)` — `field` is a WRITE-side name
+                # (`timezone`, `days_of_the_week`, ...) and the raw GET body
+                # never carries those at top level (`assemble_campaign`'s
+                # note: they're nested under `scheduler_cron_value` plus
+                # differently-spelled top-level `min_time_btwn_emails`/
+                # `max_leads_per_day`). Comparing the write name against the
+                # raw read body made every schedule write report as
+                # "did not take" even when it landed — `_current_schedule_
+                # for_write` is the one place this translation happens; use
+                # its output here too, exactly like `_post_full_schedule`
+                # itself does to build the merge base.
                 after_camp = self._request("GET", f"/campaigns/{cid}") or {}
+                after_schedule = _current_schedule_for_write(after_camp)
                 for field, desired in schedule_cfg.items():
-                    if not _write_verified(desired, after_camp.get(field)):
+                    if not _write_verified(desired, after_schedule.get(field)):
                         problems.append(f"schedule.{field} did not take (wanted {desired!r}, "
-                                        f"got {after_camp.get(field)!r})")
+                                        f"got {after_schedule.get(field)!r})")
 
             senders_cfg = config.get("senders")
             if senders_cfg:
@@ -1078,17 +1105,35 @@ class SmartleadProvider:
         letting Smartlead's opaque 400 surface. The first schedule write
         for any campaign must be a complete one (WP13's job when it first
         connects a campaign to the fleet); only edits after that may be
-        partial."""
+        partial.
+
+        LIVE-CONFIRMED 2026-09-15 23:xx (the WP12 apply,
+        `tools/ingest/runs/2026-09-15-campaign-reconcile-wp12-apply-variants-apply.json`):
+        `days_of_the_week` is required on exactly the same terms as
+        `timezone` — a fresh campaign's schedule write 400'd with
+        `"\"days_of_the_week\" is required"` even though `timezone`,
+        `start_hour`, `end_hour`, `min_time_btw_emails` and
+        `max_new_leads_per_day` were all present. That is what actually
+        stopped all 35 campaigns created that run at `apply:api_error`
+        before an id was ever written back. Both required fields are
+        checked here now, together, so a caller finds out everything
+        that's missing in one raise rather than one 400 at a time.
+        `SMARTLEAD_WEEKDAYS_MON_FRI` is the numbering the official
+        reference documents (0=Sunday..6=Saturday) for a caller building
+        this repo's standard Monday-Friday window."""
         current = self.campaign(cid)
         current_raw = (current.raw if current else {}) or {}
         full = _current_schedule_for_write(current_raw)
         full.update(fields)
-        if full.get("timezone") is None:
+        missing = [k for k in ("timezone", "days_of_the_week") if full.get(k) is None]
+        if missing:
             raise ValueError(
-                f"_post_full_schedule: campaign {cid} has no existing schedule "
-                f"(no timezone on read-back) and this patch ({sorted(fields)}) "
-                f"does not supply one — the first schedule write for a campaign "
-                f"must be a complete one, including 'timezone'"
+                f"_post_full_schedule: campaign {cid} has no existing schedule for "
+                f"{' and '.join(missing)} and this patch ({sorted(fields)}) does "
+                f"not supply {'it' if len(missing) == 1 else 'them'} — Smartlead's "
+                f"schedule endpoint requires both 'timezone' and "
+                f"'days_of_the_week' whenever there is nothing to inherit them "
+                f"from; the first schedule write for a campaign must be complete"
             )
         self._request("POST", f"/campaigns/{cid}/schedule", full)
 
@@ -1120,6 +1165,16 @@ class SmartleadProvider:
                 for field, desired in fields.items():
                     wanted = {str(v) for v in desired} if isinstance(desired, list) else set()
                     if wanted and not wanted.issubset(got_ids):
+                        unverified.append(field)
+            elif bucket == "schedule":
+                # Same translation `create_campaign`'s schedule verification
+                # needs, for the identical reason — `field` here is a
+                # WRITE-side name and the raw GET body never carries it at
+                # top level.
+                after = self._request("GET", f"/campaigns/{cid}") or {}
+                after_schedule = _current_schedule_for_write(after)
+                for field, desired in fields.items():
+                    if not _write_verified(desired, after_schedule.get(field)):
                         unverified.append(field)
             else:
                 after = self._request("GET", f"/campaigns/{cid}") or {}

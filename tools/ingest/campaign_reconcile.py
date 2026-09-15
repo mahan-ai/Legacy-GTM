@@ -86,6 +86,7 @@ import os
 import re
 import subprocess
 import sys
+from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -169,7 +170,7 @@ VOCABULARY: dict[str, frozenset] = {
     "copy": frozenset({"copy:no_section", "copy:malformed_section", "copy:copy_pending",
                        "copy:unmapped_variable", "copy:multi_variant_unsupported",
                        "copy:required_var_dropped"}),
-    "match": frozenset({"match:id_not_found", "match:no_source"}),
+    "match": frozenset({"match:id_not_found", "match:no_source", "match:ambiguous_name"}),
     "apply": frozenset({"apply:api_error", "apply:verify_failed",
                         "apply:sheet_write_failed", "apply:incomplete_build"}),
     "check": frozenset({"check:missing_id", "check:shared_id",
@@ -189,6 +190,13 @@ VOCABULARY: dict[str, frozenset] = {
 FLAGS: dict[str, frozenset] = {
     "copy": frozenset({"copy:signature_stripped", "copy:unfillable_variable",
                        "copy:variants_dropped"}),
+    # Smartlead only: an empty-column-K row adopted a live campaign purely
+    # by exact name match (`plan`'s bottom branch, provider_name ==
+    # "smartlead") rather than by a tab-declared id — worth a note on the
+    # run report even though it's the correct, intended recovery from the
+    # 2026-09-15 apply that created 35 campaigns and stopped on every
+    # schedule write before an id was ever written back.
+    "match": frozenset({"match:adopted_by_name"}),
 }
 
 
@@ -682,6 +690,7 @@ class Action:
     stop: str | None = None          # match:id_not_found | match:no_source | copy:*
     detail: str = ""
     applied_id: str | None = None    # the id an apply actually produced
+    flag: str | None = None          # match:adopted_by_name — informational, never a stop
 
     @property
     def effective_id(self) -> str:
@@ -753,10 +762,27 @@ def plan(rows: list[TabRow], by_id: dict[str, CheckView],
     An id written in the tab's id column always beats a name match: the id
     is a human statement, adoption is an inference. So a campaign some other
     row declares is never adopted out from under it, whatever the tab order.
+
+    **Smartlead's empty-column-K adopt is ambiguity-checked** (WP12,
+    2026-09-16, the 35-campaign incident: `--apply` created every campaign,
+    then stopped every row on the schedule write before an id ever reached
+    column K — a naive re-run would have created 35 duplicates). `by_name`
+    itself can't tell an ambiguous name from a unique one: `reconcile()`
+    builds it with `setdefault`, so a SECOND campaign sharing a name is
+    invisible in that dict, first-in-workspace-order silently wins. Instead
+    this counts every workspace campaign's name straight off `by_id`
+    (unique by construction, one entry per real campaign) — exactly one
+    match adopts (`match:adopted_by_name`, flagged, never a stop); more than
+    one refuses the row `match:ambiguous_name` rather than guessing which
+    campaign is really this row's; zero still creates, same as before. This
+    branch runs only on the Smartlead path — Instantly's identical-looking
+    generic adopt below is untouched, so its own tested behaviour cannot
+    drift from this fix.
     """
     actions: list[Action] = []
     claimed: dict[str, TabRow] = {}
     declared = {row.campaign_id for row in rows if row.campaign_id}
+    name_counts = Counter(v.name for v in by_id.values() if v.name)
 
     for row in rows:
         cid = row.campaign_id
@@ -796,6 +822,22 @@ def plan(rows: list[TabRow], by_id: dict[str, CheckView],
                 actions.append(Action(row, "rename", campaign_id=cid, current_name=current))
             continue
         found = by_name.get(row.name)
+        if provider_name == "smartlead":
+            count = name_counts.get(row.name, 0)
+            if count > 1:
+                actions.append(Action(
+                    row, "stopped", stop="match:ambiguous_name",
+                    detail=f"{count} smartlead campaigns are named {row.name!r}; "
+                          f"refusing to guess which one this row is"))
+                continue
+            if (count == 1 and found and found.id and found.id not in claimed
+                    and found.id not in declared):
+                claimed[found.id] = row
+                actions.append(Action(row, "adopt", campaign_id=found.id,
+                                      current_name=row.name, flag="match:adopted_by_name"))
+            else:
+                actions.append(Action(row, "create"))
+            continue
         if (found and found.id and found.id not in claimed
                 and found.id not in declared):
             # The id was lost, not the campaign — adopt it back into the tab
@@ -823,13 +865,17 @@ def plan(rows: list[TabRow], by_id: dict[str, CheckView],
 
 def match_stage(stage, actions: list[Action]) -> list[Action]:
     """The ledger half of `plan`: every row arrives, every row passes with an
-    action or stops with a reason."""
+    action or stops with a reason. A row `plan()` marked with `.flag` (only
+    `match:adopted_by_name` today) gets that flag on the ledger too, once it
+    has passed — informational only, never changes the row's fate."""
     stage.arrive([a.row for a in actions])
     for a in actions:
         if a.stop:
             stage.stop(a.row, a.stop, a.detail)
         else:
             stage.pass_on(a.row)
+            if a.flag:
+                stage.flag(a.row, a.flag, a.detail)
     return [a for a in actions if not a.stop]
 
 
@@ -844,27 +890,27 @@ CLONED_FIELDS = (
     "bcc_list", "match_lead_esp",
 )
 
-# §7 Q5 (0=Sunday vs 1=Monday) is unresolved by Smartlead's own docs, which
-# disagree with themselves, and WP11's smoke (runs/2026-09-15-smartlead-
-# smoke-9.json, q5) only proved that `days_of_the_week=[1]` round-trips —
-# that tells us nothing about which end of the week 0 or 1 lands on. There
-# is no list of 7 values that is valid AND complete under both numberings
-# at once, so `build_smartlead_config`'s schedule NEVER carries
-# `days_of_the_week` — the same posture `instantly_setup.
-# desired_schedule_smartlead` already takes (WP13, `instantly_setup.py`
-# around line 431) for the identical reason; guessing a domain here would
-# just be the same bet under a different name, and would contradict the
-# sibling package for no reason. A previous pass wrote an
-# `ALL_DAYS = (0..6)` guess on the theory that "every day" needs only the
-# right SET of 7 values, never the right mapping — that reasoning does not
-# hold (0..6 is itself a guess at the domain, not a numbering-independent
-# fact), and this line was never actually removed despite this package's
-# own CLAUDE.md already claiming it had been (WP12 review, 2026-09-15,
-# third pass). This fix makes the code match the doc and the sibling
-# package. Until §7 Q5 gets a real probe (write `days_of_the_week=[0]` to
-# a smoke campaign, read back which weekday stopped sending), a created
-# campaign's day-of-week schedule is whatever Smartlead defaults an unset
-# value to — OPEN ISSUE for Luka/WP11, unchanged from the prior note.
+# RESOLVED 2026-09-16 (tonight's live incident): §7 Q5 (0=Sunday vs
+# 1=Monday) used to be treated as unresolved because Smartlead's docs
+# "disagreed with themselves" and WP11's smoke only proved
+# `days_of_the_week=[1]` round-trips, not which end of the week 0 lands on.
+# Omitting the key on that theory is what actually broke tonight's
+# `--apply`: Smartlead's schedule endpoint requires `days_of_the_week` on
+# the SAME terms as `timezone` (confirmed live, `smartlead._post_full_
+# schedule`'s docstring) — a fresh campaign has no existing schedule to
+# inherit it from, so leaving it out doesn't fall back to "whatever
+# Smartlead defaults an unset value to," it 400s the whole create before an
+# id is ever written back. The official reference
+# (https://api.smartlead.ai/reference/update-campaign-schedule, fetched
+# 2026-09-16) documents the numbering in writing: "0=Sunday, 1=Monday, ...,
+# 6=Saturday", with `[1, 2, 3, 4, 5]` given as its own Monday-Friday
+# example — `smartlead.SMARTLEAD_WEEKDAYS_MON_FRI` is that exact tuple, the
+# one place this numbering is written down. `build_smartlead_config`'s
+# schedule now always carries it. The sibling posture in
+# `instantly_setup.desired_schedule_smartlead` (WP13, out of this package's
+# file list) is UNCHANGED by this fix and is now the one place still
+# omitting the key on the old reasoning — flagged for whoever owns
+# `instantly_setup.py` next, not silently re-guessed here.
 
 
 def placeholder_sequences() -> list[dict]:
@@ -935,12 +981,12 @@ def build_smartlead_config(spec: copy_doc.CampaignSpec, *,
         },
         "schedule": {
             "timezone": spec.timezone,
-            # No `days_of_the_week` key — see the comment above this
-            # function's `# §7 Q5` block. §7 Q5 (0=Sunday vs 1=Monday) is
-            # unresolved, so this module never sends a guess at the day
-            # numbering; the campaign's existing days survive
-            # `_post_full_schedule`'s merge, same as `instantly_setup.
-            # desired_schedule_smartlead`.
+            # Always Monday-Friday — see the `# RESOLVED 2026-09-16` block
+            # above this function. Smartlead's schedule endpoint requires
+            # this key whenever there's no existing schedule to inherit it
+            # from (a fresh create, or the empty-K adopt this incident
+            # needs), and this repo's sending window is weekdays only.
+            "days_of_the_week": list(smartlead.SMARTLEAD_WEEKDAYS_MON_FRI),
             "start_hour": spec.schedule_start,
             "end_hour": spec.schedule_end,
             "min_time_btw_emails": spec.email_gap,
@@ -1111,6 +1157,65 @@ def apply_actions(provider=None, actions: list[Action] | None = None, stage=None
                 continue
 
         if a.action == "adopt":
+            if provider_name == "smartlead":
+                # An adopted campaign may be the incident's half-built
+                # survivor (sequences and settings landed, schedule never
+                # did — the exact 2026-09-15 apply) or a fully-configured
+                # one from an earlier clean run (the pre-existing adopt
+                # case). Either way this gives it the REMAINING
+                # configuration only, never a create: schedule (always —
+                # cheap and idempotent, and the incident's campaigns have
+                # none at all), settings fields the read-back shows
+                # missing, and the sequence rewritten only if it doesn't
+                # already match the copy doc. No senders/bcc/activate here
+                # — WP13/WP15's job, unchanged.
+                spec = (specs or {}).get(a.row.name)
+                if spec is None:
+                    stage.stop(a.row, "apply:api_error",
+                              "no copy spec for this row at apply time")
+                    continue
+                try:
+                    live = provider.campaign(a.campaign_id)
+                except Exception as e:
+                    stage.stop(a.row, "apply:api_error", _error_head(e))
+                    continue
+                if live is None:
+                    stage.stop(a.row, "apply:api_error",
+                              f"adopted campaign {a.campaign_id} vanished")
+                    continue
+                config = build_smartlead_config(spec, variant_policy=variant_policy)
+                patch: dict = dict(config["schedule"])
+                live_raw = live.raw or {}
+                for field_name, desired in config["settings"].items():
+                    if not smartlead._write_verified(desired, live_raw.get(field_name)):
+                        patch[field_name] = desired
+                try:
+                    if patch:
+                        result = provider.update_campaign(a.campaign_id, patch)
+                        unverified = result.get("unverified") or []
+                        if unverified:
+                            stage.stop(a.row, "apply:verify_failed", ",".join(unverified))
+                            continue
+                    expected_steps = _expected_smartlead_steps(
+                        spec, variant_policy=variant_policy)
+                    if _variants_mismatch(expected_steps, live.steps):
+                        provider.set_sequence(a.campaign_id, list(expected_steps))
+                except Exception as e:
+                    stage.stop(a.row, "apply:api_error", _error_head(e))
+                    continue
+                try:
+                    write_cell(sheet_id, a.row.row, a.campaign_id, column=column)
+                except Exception as e:
+                    stage.stop(a.row, "apply:sheet_write_failed", _error_head(e))
+                    continue
+                a.applied_id = a.campaign_id
+                stage.pass_on(a.row)
+                say(f"adopted {a.campaign_id} into row {a.row.row} "
+                    f"(smartlead, remaining config applied)")
+                continue
+
+            # Instantly: the campaign was already fully configured by this
+            # tool's own earlier create — adopting purely reconnects the id.
             try:
                 write_cell(sheet_id, a.row.row, a.campaign_id, column=column)
             except Exception as e:
@@ -1746,6 +1851,34 @@ class FakeSmartlead:
         self._campaigns[new_id] = campaign
         return campaign
 
+    def update_campaign(self, cid, patch: dict) -> dict:
+        """Applies a schedule/settings patch onto the fake campaign's `raw`
+        dict (where `apply_actions`'s adopt path reads settings back from —
+        `live.raw.get(field_name)`, exactly like a real read-back) and
+        returns the same `{"id", "applied", "unverified"}` shape the real
+        `SmartleadProvider.update_campaign` does. Always verifies clean —
+        this fake has no mechanism for a write silently not landing; that
+        failure mode is `smartlead.py`'s own test suite's job, not this
+        reconciler's."""
+        self.calls.append(("update_campaign", str(cid), copy.deepcopy(patch)))
+        campaign = self._campaigns.get(str(cid))
+        if campaign is None:
+            raise smartlead.SmartleadError(f"fake smartlead: no such campaign {cid}")
+        raw = dict(campaign.raw or {})
+        raw.update(patch)
+        updated = dataclasses.replace(campaign, raw=raw)
+        if "send_as_plain_text" in patch:
+            updated = dataclasses.replace(updated, text_only=bool(patch["send_as_plain_text"]))
+        self._campaigns[str(cid)] = updated
+        return {"id": str(cid), "applied": dict(patch), "unverified": []}
+
+    def set_sequence(self, cid, steps: list[Step]) -> None:
+        self.calls.append(("set_sequence", str(cid), copy.deepcopy(steps)))
+        campaign = self._campaigns.get(str(cid))
+        if campaign is None:
+            raise smartlead.SmartleadError(f"fake smartlead: no such campaign {cid}")
+        self._campaigns[str(cid)] = dataclasses.replace(campaign, steps=tuple(steps))
+
     def rename_campaign(self, cid, name: str) -> dict:
         self.calls.append(("rename_campaign", str(cid), name))
         if self.fail_rename and self.fail_rename in name:
@@ -2348,15 +2481,16 @@ def selftest() -> bool:
     check("settings forces plain text and the confirmed tracking spelling",
           cfg["settings"], {"send_as_plain_text": True,
                             "track_settings": ["DONT_EMAIL_OPEN", "DONT_LINK_CLICK"]})
-    check("schedule carries the doc's window, never a days_of_the_week guess "
-          "(§7 Q5 unresolved)",
+    check("schedule carries the doc's window plus the resolved Monday-Friday "
+          "days_of_the_week (§7 Q5 resolved 2026-09-16, the incident fix)",
           cfg["schedule"], {"timezone": clean_spec.timezone,
+                            "days_of_the_week": [1, 2, 3, 4, 5],
                             "start_hour": clean_spec.schedule_start,
                             "end_hour": clean_spec.schedule_end,
                             "min_time_btw_emails": clean_spec.email_gap,
                             "max_new_leads_per_day": clean_spec.daily_limit})
-    check("build_smartlead_config never carries days_of_the_week",
-          "days_of_the_week" in cfg["schedule"], False)
+    check("days_of_the_week is exactly SMARTLEAD_WEEKDAYS_MON_FRI",
+          cfg["schedule"]["days_of_the_week"], list(smartlead.SMARTLEAD_WEEKDAYS_MON_FRI))
 
     podcast_spec = specs["podcast/L4/Owner/11-250/podcast-sl"]
     all_cfg = build_smartlead_config(podcast_spec)
@@ -2402,10 +2536,39 @@ def selftest() -> bool:
     check("row 2 (K=sl-unchanged, name matches) is unchanged", sl_got[2], "unchanged")
     check("row 3 (K=sl-rename, name differs) is rename", sl_got[3], "rename")
     check("row 4 (blank K, exact name exists) is adopt", sl_got[4], "adopt")
+    row4_planned = next(a for a in sl_actions_all if a.row.row == 4)
+    check("row 4's adopt is flagged match:adopted_by_name",
+          row4_planned.flag, "match:adopted_by_name")
     check("row 5 (blank K, no such campaign) is create", sl_got[5], "create")
     check("row 9 (blank K, no such campaign) is create", sl_got[9], "create")
     check("row 11 (K=sl-ghost-missing, not in workspace) is match:id_not_found",
           [a.stop for a in sl_actions_all if a.row.row == 11], ["match:id_not_found"])
+
+    print("\nmatch:ambiguous_name — two smartlead campaigns share a row's exact "
+          "name; by_name alone (setdefault, first wins) can't see the second one, "
+          "so plan() must count off by_id instead")
+    dup_name = "sales/Ops/L2/Manager/11-250/dup-name-sl"
+    dup_row = TabRow(60, dup_name, "", ("firstName",), "FALSE")
+    dup_row.parts, _ = parse_name(dup_name)
+    dup_view_a = view_from_smartlead(Campaign(id="dup-a", name=dup_name, status="draft"))
+    dup_view_b = view_from_smartlead(Campaign(id="dup-b", name=dup_name, status="draft"))
+    dup_by_id = {"dup-a": dup_view_a, "dup-b": dup_view_b}
+    dup_by_name = {dup_name: dup_view_a}  # exactly what reconcile() builds: first wins
+    dup_actions = plan([dup_row], dup_by_id, dup_by_name, provider_name="smartlead")
+    check("two same-named campaigns: the row stops match:ambiguous_name",
+          (dup_actions[0].action, dup_actions[0].stop), ("stopped", "match:ambiguous_name"))
+    check("an ambiguous row is never a create", dup_actions[0].action != "create", True)
+
+    print("\nmatch:adopted_by_name — a genuinely unique name still adopts clean")
+    uniq_name = "sales/Ops/L2/Manager/11-250/single-name-sl"
+    uniq_row = TabRow(61, uniq_name, "", ("firstName",), "FALSE")
+    uniq_row.parts, _ = parse_name(uniq_name)
+    uniq_view = view_from_smartlead(Campaign(id="uniq-a", name=uniq_name, status="draft"))
+    uniq_actions = plan([uniq_row], {"uniq-a": uniq_view}, {uniq_name: uniq_view},
+                       provider_name="smartlead")
+    check("a single matching campaign: adopt with the flag, never a create",
+          (uniq_actions[0].action, uniq_actions[0].campaign_id, uniq_actions[0].flag),
+          ("adopt", "uniq-a", "match:adopted_by_name"))
 
     print("\napply_actions (smartlead)")
     sl_apply_ledger = Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS)
@@ -2427,6 +2590,21 @@ def selftest() -> bool:
     check("create_campaign was called with a real config (no senders/status key)",
           all("senders" not in c[2] and "status" not in c[2]
               for c in fsl.calls if c[0] == "create_campaign"), True)
+
+    print("\napply_actions (smartlead) — adopt configures the remaining state, "
+          "never creates")
+    adopt_update_calls = [c for c in fsl.calls if c[0] == "update_campaign" and c[1] == "sl-adopt"]
+    check("adopting row 4 (sl-adopt) wrote its schedule",
+          len(adopt_update_calls) >= 1, True)
+    check("the schedule write includes days_of_the_week (the incident's fix)",
+          all("days_of_the_week" in c[2] for c in adopt_update_calls), True)
+    check("no create_campaign call was ever made for the adopted row",
+          any(c[0] == "create_campaign" and c[1] == "sl-adopt" for c in fsl.calls), False)
+    check("no set_sequence call: row 4's live sequence already matches the copy doc",
+          [c for c in fsl.calls if c[0] == "set_sequence" and c[1] == "sl-adopt"], [])
+    row4_applied = next(a for a in creates_and_more if a.row.row == 4)
+    check("row 4's applied_id is the adopted campaign, not a fresh one",
+          row4_applied.applied_id, "sl-adopt")
 
     print("\napply_actions (smartlead) — incomplete build")
     inc_fake = FakeSmartlead(workspace_json, incomplete="new-clean-sl")
@@ -2528,6 +2706,99 @@ def selftest() -> bool:
           all(col != "B" for _, _, col in sl_cells), True)
     check("every id write landed in column K",
           all(col == "K" for _, _, col in sl_cells), True)
+
+    print("\nWP12 incident replay (2026-09-16): 35 rows, every column K "
+          "blank, every campaign already exists DRAFTED with a real "
+          "sequence but NO schedule at all — exactly the state tonight's "
+          "--apply left behind when the schedule write 400'd on every one "
+          "of the 35 campaigns it had just created. A naive re-run would "
+          "create 35 duplicates; this run must adopt all 35 instead, then "
+          "converge to zero creates on a second pass.")
+
+    def _incident_name(i: int) -> str:
+        return f"sales/Ops/L2/Manager/11-250/incident-{i:02d}-sl"
+
+    incident_doc = "\n".join(
+        _copy_doc_section(_incident_name(i), tab_row=100 + i, vars_="firstName",
+                          steps=[[("Hi {{firstName}}", "Body {{firstName}}")]])
+        for i in range(1, 36)
+    )
+    incident_specs = copy_doc.parse_text(incident_doc)
+    check("35 incident sections parsed", len(incident_specs), 35)
+
+    incident_header = ["name", "instantly_id", "niche", "sub-niche", "target_level",
+                       "persona", "Employee_range", "use-case", "required vars",
+                       "live", "Smartlead id"]
+    incident_grid = [incident_header] + [
+        [_incident_name(i), "", "Property Management", "Third-party PM", "L2",
+         "Manager", "11-250", f"incident-{i:02d}-sl", "firstName", "FALSE", ""]
+        for i in range(1, 36)
+    ]
+
+    incident_workspace = {"campaigns": [
+        {
+            "campaign": {
+                "id": f"incident-{i:02d}",
+                "name": _incident_name(i),
+                "status": "DRAFTED",
+                # Deliberately no send_as_plain_text / track_settings /
+                # scheduler_cron_value at all: this IS tonight's real state
+                # — sequences landed, the schedule write never did.
+            },
+            "sequences": [{
+                "seq_number": 1,
+                "seq_delay_details": {"delay_in_days": 0},
+                "sequence_variants": [{"subject": "Hi {{first_name}}",
+                                       "email_body": "Body {{first_name}}"}],
+            }],
+            "email_accounts": [],
+        }
+        for i in range(1, 36)
+    ]}
+    incident_fake = FakeSmartlead(incident_workspace)
+
+    def _incident_write(sheet_id, row_number, value, column=ID_COLUMN):
+        incident_grid[row_number - 1][COL_SMARTLEAD_ID] = value
+
+    incident_pass1 = reconcile(incident_fake, incident_grid, apply=True, sheet_id="fake",
+                              write_cell=_incident_write, provider_name="smartlead",
+                              specs=incident_specs)
+    check("pass 1: every stage balances", incident_pass1.ledger.balanced(), True)
+    check("pass 1: all 35 rows adopt", sorted(
+        a.row.row for a in incident_pass1.actions if a.action == "adopt"),
+        list(range(2, 37)))
+    check("pass 1: zero create_campaign calls against the fake",
+          [c for c in incident_fake.calls if c[0] == "create_campaign"], [])
+    check("pass 1: every row flagged match:adopted_by_name",
+          all(a.flag == "match:adopted_by_name"
+              for a in incident_pass1.actions if a.action == "adopt"), True)
+    check("pass 1: every row's schedule write included days_of_the_week "
+          "(the incident's actual fix)",
+          all(any(c[0] == "update_campaign" and c[1] == f"incident-{i:02d}"
+                  and "days_of_the_week" in c[2] for c in incident_fake.calls)
+              for i in range(1, 36)),
+          True)
+    check("pass 1: every id landed in column K on the grid itself",
+          [incident_grid[i][COL_SMARTLEAD_ID] for i in range(1, 36)],
+          [f"incident-{i:02d}" for i in range(1, 36)])
+    check("pass 1: orphans stage lists none of the 35 adopted campaigns",
+          [o["id"] for o in incident_pass1.orphans], [])
+
+    calls_before_pass2 = len(incident_fake.calls)
+    incident_pass2 = reconcile(incident_fake, incident_grid, apply=True, sheet_id="fake",
+                              write_cell=_incident_write, provider_name="smartlead",
+                              specs=incident_specs)
+    check("pass 2: every stage balances", incident_pass2.ledger.balanced(), True)
+    check("pass 2 (K now populated): every row reads unchanged, not adopt",
+          {a.action for a in incident_pass2.actions}, {"unchanged"})
+    pass2_new_calls = incident_fake.calls[calls_before_pass2:]
+    check("pass 2: zero create_campaign calls",
+          [c for c in pass2_new_calls if c[0] == "create_campaign"], [])
+    check("pass 2: zero writes of any kind (create/rename/update/set_sequence) — "
+          "converged, nothing left to configure or adopt, only reads happen",
+          [c for c in pass2_new_calls
+           if c[0] in ("create_campaign", "rename_campaign", "update_campaign", "set_sequence")],
+          [])
 
     print("\nvariant round trip: 2-variant sales / 3-2-2 podcast / 3-1-1 "
           "content all reach apply and pass check under variant_policy=all")
