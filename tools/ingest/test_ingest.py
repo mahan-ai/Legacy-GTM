@@ -1147,11 +1147,16 @@ class _FakeAttio:
     locks out. `ghost_entries` are queue entries whose person was deleted."""
 
     def __init__(self, people, companies, enrollments=(), *, dry_run=True, log=None,
-                 ghost_entries=()):
+                 ghost_entries=(), fail_merge_ids=()):
         self.dry_run, self.writes_skipped = dry_run, 0
         self.log = log if log is not None else []
         self.requests: list = []
         self.batches: list = []          # ("by_ids" | "referencing", obj, [ids])
+        self.merges: list = []           # (obj, record_id, values) — every merge() that landed
+        # Record ids (enrollment or company) whose `merge()` call raises,
+        # for the `push:rollback_failed` fixture — the compensation write
+        # itself failing, never the original push.
+        self.fail_merge_ids = set(fail_merge_ids)
         self._records = {"people": list(people), "companies": list(companies),
                          "campaign_enrollments": list(enrollments)}
         self.entries = [{"parent_record_id": rid, "id": {"entry_id": "e-" + rid}}
@@ -1191,8 +1196,27 @@ class _FakeAttio:
         if self.dry_run:
             self.writes_skipped += 1
             return None
-        self.log.append(("create", values["person"][0]["target_record_id"]))
-        return {"data": {"id": {"record_id": "enr-new"}}}
+        pid = values["person"][0]["target_record_id"]
+        self.log.append(("create", pid))
+        # One id per PERSON, not a shared "enr-new" for everyone — the
+        # rollback fixtures need to merge() a specific person's own
+        # enrollment row, and a shared id would silently let one person's
+        # compensation write land on another's.
+        return {"data": {"id": {"record_id": f"enr-new-{pid}"}}}
+
+    def merge(self, obj, record_id, values):
+        """`Attio.merge`'s dry-run/write contract, duck-typed: dry run
+        counts the skip and writes nothing (same as real `Attio.merge`); a
+        ready-made failure (`fail_merge_ids`) raises exactly where the real
+        compensation write would — never masking anything, just standing in
+        for a live Attio outage."""
+        if self.dry_run:
+            self.writes_skipped += 1
+            return None
+        if record_id in self.fail_merge_ids:
+            raise RuntimeError(f"attio merge failed: simulated ({obj}/{record_id})")
+        self.merges.append((obj, record_id, dict(values)))
+        return {"data": {}}
 
 
 class _FakeInstantly:
@@ -1228,6 +1252,26 @@ class _FakeInstantly:
             return True
         self.log.append(("add_lead", lead["email"]))
         return True
+
+
+class _RejectingInstantly(_FakeInstantly):
+    """Like `_FakeInstantly`, but `add_lead` raises for chosen leads
+    REGARDLESS of `dry_run` — the fixture for `PushFailed`: a push that
+    fails after `dispatch._enroll_and_push` has already written the
+    enrollment row. `reject` is the set of lead emails to fail; every other
+    lead pushes normally (dry-run-skipped exactly like `_FakeInstantly`).
+    Raising ahead of the dry-run short-circuit is deliberate — the
+    compensation counts must be provable in a dry run too, where nothing
+    would otherwise ever fail."""
+
+    def __init__(self, *a, reject=(), **kw):
+        super().__init__(*a, **kw)
+        self.reject = set(reject)
+
+    def add_lead(self, cid, lead):
+        if lead["email"] in self.reject:
+            raise RuntimeError("Instantly 403: simulated push rejection")
+        return super().add_lead(cid, lead)
 
 
 @contextlib.contextmanager
@@ -3975,6 +4019,163 @@ def test_dispatch_batch_allowlist() -> None:
     check("empty allowlist: balanced", empty["balanced"], True)
 
 
+def test_dispatch_push_failed_rollback() -> None:
+    """The 2026-09-15 defect, proven live in `tools/ingest/runs/
+    2026-09-15-cohort-go.json`: `_enroll_and_push` writes the enrollment row
+    BEFORE the provider push. When the push fails for everyone, both the
+    enrollment rows and the companies' apparent busy state used to stay
+    behind with nothing ever sent. `execute`'s rollback pass now compensates
+    in the same run: 3 people on 2 companies (one company holds 2 of them),
+    every push rejected -> 3 enrollments closed as never-sent, both
+    companies restored to their prior sweep_state, `push:rolled_back`
+    flagged on every one of them, ledger still balanced."""
+    from .dispatch import PUSH_FAILED_ENROLLMENT_OUTCOME, Dispatcher, segment_key
+
+    co_a = _company("co-roll-a", sweep_state="Available")
+    co_b = _company("co-roll-b", sweep_state="Available")
+    p1 = _person("p-roll-1", "One", "Fail", "one@roll.example", company="co-roll-a")
+    p2 = _person("p-roll-2", "Two", "Fail", "two@roll.example", company="co-roll-a")
+    p3 = _person("p-roll-3", "Three", "Fail", "three@roll.example", company="co-roll-b")
+    people = [p1, p2, p3]
+    sk = segment_key(p1, co_a)[0]
+    routing = {sk: ["cid-a"]}
+
+    def stage(report, name):
+        return next(s for s in report["ledger"] if s["name"] == name)
+
+    attio = _FakeAttio(people, [co_a, co_b], [], dry_run=False)
+    inst = _RejectingInstantly(
+        {"cid-a": _campaign(id="cid-a")}, dry_run=False,
+        reject={"one@roll.example", "two@roll.example", "three@roll.example"})
+    report = Dispatcher(attio, inst, icp=_ICP).execute(routing, write_run_report=False)
+
+    check("rollback: balanced", report["balanced"], True)
+    check("rollback: nothing unbalanced", report["unbalanced"], [])
+    check("rollback: nobody routed", report["routed"], 0)
+    check("rollback: three enrollments closed", report["rollbacks"]["enrollments_closed"], 3)
+    check("rollback: two accounts restored", report["rollbacks"]["accounts_restored"], 2)
+    check("rollback: no rollback failures", report["rollbacks"]["failures"], [])
+
+    push_stage = stage(report, "push")
+    check("rollback: all three stopped push:failed",
+          sorted(r["id"] for r in push_stage["stopped"] if r["reason"] == "push:failed"),
+          ["p-roll-1", "p-roll-2", "p-roll-3"])
+    rolled_back = sorted(f["id"] for f in push_stage["flags"] if f["reason"] == "push:rolled_back")
+    check("rollback: all three flagged push:rolled_back", rolled_back,
+          ["p-roll-1", "p-roll-2", "p-roll-3"])
+    check("rollback: no rollback_failed flags",
+          [f for f in push_stage["flags"] if f["reason"] == "push:rollback_failed"], [])
+
+    merges = {(obj, rid): v for obj, rid, v in attio.merges}
+    check("rollback: every enrollment closed to the schema's never-sent outcome", merges, {
+        ("campaign_enrollments", "enr-new-p-roll-1"): {"outcome": PUSH_FAILED_ENROLLMENT_OUTCOME},
+        ("campaign_enrollments", "enr-new-p-roll-2"): {"outcome": PUSH_FAILED_ENROLLMENT_OUTCOME},
+        ("campaign_enrollments", "enr-new-p-roll-3"): {"outcome": PUSH_FAILED_ENROLLMENT_OUTCOME},
+        ("companies", "co-roll-a"): {"sweep_state": "Available"},
+        ("companies", "co-roll-b"): {"sweep_state": "Available"},
+    })
+
+
+def test_dispatch_push_failed_rollback_mixed_company() -> None:
+    """One person's push succeeds where a colleague at the SAME company
+    fails: the account is legitimately busy now (decisions.md: up to
+    `ACCOUNT_CAP` people per account) — the restore must leave it alone —
+    while the failed person's own enrollment still closes as never-sent."""
+    from .dispatch import PUSH_FAILED_ENROLLMENT_OUTCOME, Dispatcher, segment_key
+
+    co = _company("co-mix", sweep_state="Available")
+    p_ok = _person("p-mix-ok", "Ok", "Sender", "ok@mix.example", company="co-mix")
+    p_bad = _person("p-mix-bad", "Bad", "Sender", "bad@mix.example", company="co-mix")
+    people = [p_ok, p_bad]
+    sk = segment_key(p_ok, co)[0]
+    routing = {sk: ["cid-a"]}
+
+    attio = _FakeAttio(people, [co], [], dry_run=False)
+    inst = _RejectingInstantly({"cid-a": _campaign(id="cid-a")}, dry_run=False,
+                               reject={"bad@mix.example"})
+    report = Dispatcher(attio, inst, icp=_ICP).execute(routing, write_run_report=False)
+
+    check("mixed: balanced", report["balanced"], True)
+    check("mixed: one routed", report["routed"], 1)
+    check("mixed: only the failed enrollment closed",
+          report["rollbacks"]["enrollments_closed"], 1)
+    check("mixed: no account restored — the company is legitimately busy",
+          report["rollbacks"]["accounts_restored"], 0)
+    check("mixed: company sweep_state never touched",
+          [m for m in attio.merges if m[0] == "companies"], [])
+    check("mixed: only the failed person's enrollment merged",
+          [m for m in attio.merges if m[0] == "campaign_enrollments"],
+          [("campaign_enrollments", "enr-new-p-mix-bad",
+            {"outcome": PUSH_FAILED_ENROLLMENT_OUTCOME})])
+
+
+def test_dispatch_push_failed_rollback_write_fails() -> None:
+    """The compensation write itself can fail (an Attio outage mid-close).
+    `push:rollback_failed` records that without masking the original
+    `push:failed` reason — a flag never touches `balance()`, so the ledger
+    stays balanced regardless of whether the compensation succeeded."""
+    from .dispatch import Dispatcher, segment_key
+
+    co = _company("co-rbf", sweep_state="Available")
+    p = _person("p-rbf", "Rob", "Fail", "rbf@x.example", company="co-rbf")
+    sk = segment_key(p, co)[0]
+    routing = {sk: ["cid-a"]}
+
+    attio = _FakeAttio([p], [co], [], dry_run=False, fail_merge_ids={"enr-new-p-rbf"})
+    inst = _RejectingInstantly({"cid-a": _campaign(id="cid-a")}, dry_run=False,
+                               reject={"rbf@x.example"})
+    report = Dispatcher(attio, inst, icp=_ICP).execute(routing, write_run_report=False)
+
+    check("rollback fail: balanced anyway", report["balanced"], True)
+    check("rollback fail: nothing unbalanced", report["unbalanced"], [])
+    check("rollback fail: enrollment not counted closed", report["rollbacks"]["enrollments_closed"], 0)
+    check("rollback fail: one failure recorded", len(report["rollbacks"]["failures"]), 1)
+    # The account restore is a SEPARATE write from the enrollment close and
+    # is not blocked by that write's own failure.
+    check("rollback fail: account restore unaffected", report["rollbacks"]["accounts_restored"], 1)
+
+    push_stage = next(s for s in report["ledger"] if s["name"] == "push")
+    stopped = {r["id"]: r["reason"] for r in push_stage["stopped"]}
+    check("rollback fail: original push:failed reason kept", stopped.get("p-rbf"), "push:failed")
+    flags = [f["reason"] for f in push_stage["flags"] if f["id"] == "p-rbf"]
+    check("rollback fail: flagged push:rollback_failed, never push:rolled_back",
+          flags, ["push:rollback_failed"])
+
+
+def test_dispatch_push_failed_rollback_dry_run() -> None:
+    """Dry run reports the same compensation counts but writes nothing —
+    `attio.merges` stays empty, exactly like every other dispatch write."""
+    from .dispatch import Dispatcher, segment_key
+
+    co_a = _company("co-dry-a", sweep_state="Available")
+    co_b = _company("co-dry-b", sweep_state="Available")
+    p1 = _person("p-dry-1", "One", "Fail", "one@dry.example", company="co-dry-a")
+    p2 = _person("p-dry-2", "Two", "Fail", "two@dry.example", company="co-dry-a")
+    p3 = _person("p-dry-3", "Three", "Fail", "three@dry.example", company="co-dry-b")
+    people = [p1, p2, p3]
+    sk = segment_key(p1, co_a)[0]
+    routing = {sk: ["cid-a"]}
+
+    attio = _FakeAttio(people, [co_a, co_b], [], dry_run=True)
+    inst = _RejectingInstantly(
+        {"cid-a": _campaign(id="cid-a")}, dry_run=True,
+        reject={"one@dry.example", "two@dry.example", "three@dry.example"})
+    report = Dispatcher(attio, inst, icp=_ICP).execute(routing, write_run_report=False)
+
+    check("dry rollback: balanced", report["balanced"], True)
+    check("dry rollback: three enrollments counted closed (not written)",
+          report["rollbacks"]["enrollments_closed"], 3)
+    check("dry rollback: two accounts counted restored (not written)",
+          report["rollbacks"]["accounts_restored"], 2)
+    check("dry rollback: no rollback failures", report["rollbacks"]["failures"], [])
+    check("dry rollback: no Attio merges actually happened", attio.merges, [])
+
+    push_stage = next(s for s in report["ledger"] if s["name"] == "push")
+    rolled_back = {f["id"] for f in push_stage["flags"] if f["reason"] == "push:rolled_back"}
+    check("dry rollback: all three flagged push:rolled_back",
+          rolled_back, {"p-dry-1", "p-dry-2", "p-dry-3"})
+
+
 def test_ledger_preflight_email_code() -> None:
     """`preflight:email` never fires inside `execute()` — stage 1's
     `_email_ok` filter already removed anyone it would catch (proven by
@@ -4460,6 +4661,10 @@ def main() -> int:
                    test_dispatch_batch_allowlist,
                    test_dispatch_required_variables,
                    test_dispatch_required_from_copy,
+                   test_dispatch_push_failed_rollback,
+                   test_dispatch_push_failed_rollback_mixed_company,
+                   test_dispatch_push_failed_rollback_write_fails,
+                   test_dispatch_push_failed_rollback_dry_run,
                    test_ledger_preflight_email_code,
                    test_screen_running_campaign_second_variant,
                    test_screen_running_campaign_smartlead_variant,

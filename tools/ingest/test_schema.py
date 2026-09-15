@@ -703,8 +703,11 @@ def test_apply_creates_everything_when_all_missing() -> None:
 
 def test_campaign_enrollments_desired_shape() -> None:
     fields = {f["api_slug"]: f for f in schema.DESIRED["campaign_enrollments"]}
-    check("campaign_enrollments has exactly the three WP11 attributes",
-          set(fields), {"smartlead_campaign_id", "smartlead_lead_id", "provider"})
+    check("campaign_enrollments has the three WP11 attributes plus outcome (Never sent, 2026-09-16)",
+          set(fields), {"smartlead_campaign_id", "smartlead_lead_id", "provider", "outcome"})
+    check("outcome is a select that carries Never sent last, after the eight existing values",
+          (fields["outcome"]["type"], fields["outcome"]["options"][-1], len(fields["outcome"]["options"])),
+          ("select", "Never sent", 9))
     check("smartlead_campaign_id is text with no options",
           (fields["smartlead_campaign_id"]["type"], fields["smartlead_campaign_id"]["options"]),
           ("text", []))
@@ -727,10 +730,11 @@ def test_campaign_enrollments_check_reports_all_three_missing() -> None:
     fake = _bare_fake()
     report = schema.check(fake)
     missing_attrs = {k for k in report["items"]["attributes"] if k.startswith("campaign_enrollments.")}
-    check("check reports all three campaign_enrollments attributes missing",
+    check("check reports all four campaign_enrollments attributes missing on a bare workspace",
           missing_attrs, {"campaign_enrollments.smartlead_campaign_id",
                           "campaign_enrollments.smartlead_lead_id",
-                          "campaign_enrollments.provider"})
+                          "campaign_enrollments.provider",
+                          "campaign_enrollments.outcome"})
     missing_opts = {k for k in report["items"]["options"] if k.startswith("campaign_enrollments.provider:")}
     check("check reports all three provider options missing",
           missing_opts, {"campaign_enrollments.provider:instantly",
@@ -743,8 +747,8 @@ def test_campaign_enrollments_apply_creates_attributes_then_options() -> None:
     fake = _bare_fake(dry_run=False)
     report = schema.apply_schema(fake, apply=True)
     created_attrs = {c[2] for c in fake.log if c[0] == "create_attribute" and c[1] == "campaign_enrollments"}
-    check("apply creates all three campaign_enrollments attributes",
-          created_attrs, {"smartlead_campaign_id", "smartlead_lead_id", "provider"})
+    check("apply creates all four campaign_enrollments attributes on a bare workspace",
+          created_attrs, {"smartlead_campaign_id", "smartlead_lead_id", "provider", "outcome"})
     created_opts = {c[3] for c in fake.log
                     if c[0] == "create_option" and c[1:3] == ("campaign_enrollments", "provider")}
     check("apply creates all three provider options",
@@ -759,10 +763,11 @@ def test_campaign_enrollments_apply_is_idempotent() -> None:
     report = schema.apply_schema(fake, apply=True)
     ce_stops = {s["id"]: s["reason"] for s in report["stages"][0]["stopped"]
                 if s["id"].startswith("campaign_enrollments.")}
-    check("a second apply stops all three attributes as already_exists",
+    check("a second apply stops all four attributes as already_exists",
           ce_stops, {"campaign_enrollments.smartlead_campaign_id": "schema:already_exists",
                     "campaign_enrollments.smartlead_lead_id": "schema:already_exists",
-                    "campaign_enrollments.provider": "schema:already_exists"})
+                    "campaign_enrollments.provider": "schema:already_exists",
+                    "campaign_enrollments.outcome": "schema:already_exists"})
     ce_opt_stops = {s["id"]: s["reason"] for s in report["stages"][1]["stopped"]
                     if s["id"].startswith("campaign_enrollments.provider:")}
     check("a second apply stops all three provider options as already_exists",

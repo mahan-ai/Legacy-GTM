@@ -124,6 +124,19 @@ DESIRED: dict[str, list[dict]] = {
             "description": "The Smartlead lead id for this enrollment, written by event ingress.",
         },
         {
+            # Existing attribute: create-only means the apply only adds the
+            # option that is missing ("Never sent", 2026-09-16: an enrollment
+            # whose provider push failed after the row was written; dispatch's
+            # rollback and enrollment_repair write it; screen.py treats only
+            # Active/Paused as in-campaign, so this value releases the person).
+            "api_slug": "outcome",
+            "title": "Outcome",
+            "type": "select",
+            "options": ["Active", "Completed - no reply", "Replied - positive", "Replied - negative",
+                        "Bounced", "Unsubscribed", "Paused", "Meeting booked", "Never sent"],
+            "description": "Sequence lifecycle outcome for this enrollment.",
+        },
+        {
             "api_slug": "provider",
             "title": "Provider",
             "type": "select",

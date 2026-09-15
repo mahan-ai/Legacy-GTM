@@ -792,6 +792,14 @@ Refusal is per target: a failing campaign receives nobody, a failing lead is
 held and listed under `report.preflight`, a lead Instantly already holds is
 dequeued.
 
+**A failed push compensates in the same run, never by reordering (2026-09-16).**
+`_enroll_and_push` still writes the enrollment before the push (load-bearing,
+`context/process/10-smartlead-migration.md` row 18); on a failed push
+`execute` closes that row's `outcome` to `Paused` (closest terminal value to
+"never sent") and, only if nobody else at the company was pushed this run,
+restores its prior `sweep_state` — flagged `push:rolled_back` /
+`push:rollback_failed` on the person's `push:failed` row, in `report.rollbacks`.
+
 **`preflight:one_per_company` was replaced by the account rule (2026-09-15).**
 The old rule allowed exactly one person per company per run — a leftover from
 before the account-state design existed. `judge_batch` now allows up to

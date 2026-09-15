@@ -398,6 +398,50 @@ def assign(people_tried: list[set[str]], options: list[tuple[str, str]]) -> list
     return out
 
 
+# ──────────────────────────────────────────────────────────────── compensation
+#
+# 2026-09-15 defect, proven live in `tools/ingest/runs/2026-09-15-cohort-go
+# .json`: `_enroll_and_push` writes the `campaign_enrollments` row FIRST,
+# then pushes to the provider — load-bearing order (`context/process/
+# 10-smartlead-migration.md` row 18), never to be reordered. When the push
+# then fails for every person at an account, the enrollment row and the
+# account's apparent state both stay behind as if a real send happened: 55
+# leads reached push that day, 0 passed, and 22 of 25 pinned cohort
+# accounts looked busy the next day though nothing was ever sent. The fix
+# is compensation in the SAME run, not reordering: close the enrollment as
+# never-sent and put the account's state back the way this run found it —
+# never for someone else's already-successful send.
+
+# The `campaign_enrollments.outcome` value that means "this row was created
+# but the sequence never actually started". `Never sent` was added to the
+# closed select on 2026-09-16 (create-only `schema apply`, see schema.py)
+# precisely for this case: unlike Completed/Bounced/Unsubscribed/Replied/
+# Meeting booked it claims no send, reply or bounce ever happened, and
+# unlike `Paused` it is not read as "still in campaign" by screen.py, so the
+# person is free to be enrolled again. enrollment_repair.py writes the same
+# value when it cleans up after a failed push.
+PUSH_FAILED_ENROLLMENT_OUTCOME = "Never sent"
+
+
+class PushFailed(RuntimeError):
+    """Raised by `_enroll_and_push` when the enrollment row was written but
+    the provider push itself then failed — the exact moment compensation is
+    needed. Carries what `execute`'s rollback pass needs without a second
+    Attio read: the new enrollment row's own id (`None` on a dry run, since
+    `attio.create` never actually created one) and the person's company id.
+    `execute` still stops the row `push:failed` on this, unchanged — this
+    exception only ADDS the compensation, it never replaces the original
+    reason.
+    """
+
+    def __init__(self, original: Exception, enrollment_id: str | None,
+                 company_id: str | None) -> None:
+        super().__init__(str(original))
+        self.original = original
+        self.enrollment_id = enrollment_id
+        self.company_id = company_id
+
+
 # ──────────────────────────────────────────────────────────────────── the work
 
 class Dispatcher:
@@ -845,6 +889,12 @@ class Dispatcher:
             # they have leads. Empty here; the real loop below fills it in
             # right before `report["pushed"]` is computed.
             "needs_activation": [],
+            # Compensation for a push that failed AFTER its enrollment row
+            # was written (see the `PUSH_FAILED_ENROLLMENT_OUTCOME` comment
+            # above `Dispatcher`). Empty here — nobody has failed yet on
+            # this short-circuit path (no campaign passed pre-flight, so
+            # nothing was ever enrolled) — the real loop fills it in below.
+            "rollbacks": {"enrollments_closed": 0, "accounts_restored": 0, "failures": []},
         }
         if not any(live_plan.values()):
             # Nothing can receive, so the QUEUE is not worth reading — the
@@ -1044,6 +1094,24 @@ class Dispatcher:
         # below may touch them again.
         push_stage = led.stage("push", input="preflight")
 
+        # Compensation bookkeeping, spanning every segment this run (a
+        # company's people can land in more than one segment, and "did
+        # anyone here already succeed" is a whole-run question, not a
+        # per-segment one). `company_prior_state` remembers each company's
+        # `sweep_state` from BEFORE this run touched it — captured off the
+        # same `q.company` dict `sweep()` loaded at the top of `execute`,
+        # untouched by anything this run has written since. `company_
+        # succeeded` is the set of companies with at least one real push
+        # this run; a failed push there is left alone; the account is
+        # already legitimately busy. `pending_rollbacks` collects every
+        # push failure that happened AFTER its enrollment row was written,
+        # to compensate once, after the whole push loop, rather than mid-
+        # segment (a later segment's success for the same company must be
+        # allowed to cancel an earlier segment's restore).
+        company_prior_state: dict[str, str | None] = {}
+        company_succeeded: set[str] = set()
+        pending_rollbacks: list[dict] = []
+
         for key, seg in sorted(segments.items(), key=lambda kv: -kv[1].size):
             entry = plan.get(key) or {"campaigns": [], "require": []}
             cids = live_plan.get(key) or []
@@ -1114,8 +1182,24 @@ class Dispatcher:
                     self._remove_entry(q)
                     _ledger_safe(push_stage.stop, q.record_id, "push:already_enrolled")
                     continue
+                # Snapshot this company's sweep_state the FIRST time this
+                # run touches it, before any write of ours can have changed
+                # it — the value a failed push here would need to restore.
+                company_id = Attio.record_id(q.company) if q.company else None
+                if company_id is not None and company_id not in company_prior_state:
+                    company_prior_state[company_id] = Attio.value(q.company, "sweep_state")
                 try:
                     self._enroll_and_push(q, pick, campaigns[pick]["name"], payload)
+                except PushFailed as e:
+                    detail = str(e.original)[:160]
+                    report["failures"].append(f"{q.record_id}: {detail}")
+                    _ledger_safe(push_stage.stop, q.record_id, "push:failed", detail)
+                    pending_rollbacks.append({
+                        "person_id": q.record_id,
+                        "enrollment_id": e.enrollment_id,
+                        "company_id": e.company_id or company_id,
+                    })
+                    continue
                 except Exception as e:
                     detail = str(e)[:160]
                     report["failures"].append(f"{q.record_id}: {detail}")
@@ -1125,11 +1209,75 @@ class Dispatcher:
                 stats = report["by_campaign"].setdefault(
                     pick, {"name": campaigns[pick]["name"], "routed": 0})
                 stats["routed"] += 1
+                if company_id is not None:
+                    # A real push landed here this run — the account is
+                    # legitimately busy now, whatever anyone else at the
+                    # same company does; never restore it once this is true.
+                    company_succeeded.add(company_id)
                 _ledger_safe(push_stage.pass_on, q.record_id)
             say(f"routed segment: {key} ({seg.size})")
 
         report["pushed"] = report["routed"] - self.provider.pushes_skipped \
             if not self.provider.dry_run else 0
+
+        # ---- compensate every push that failed after its enrollment wrote
+        # See the `PUSH_FAILED_ENROLLMENT_OUTCOME`/`PushFailed` comment
+        # above `Dispatcher` for why this exists and why it never reorders
+        # write-then-push. Two independent repairs per failure: close the
+        # dangling enrollment row (always), and — once per company, only
+        # when NOBODY at that company actually went out this run — put the
+        # company's sweep_state back exactly where this run found it. A dry
+        # run counts what it would do and writes nothing, the same contract
+        # `attio.create`/`attio.merge` already keep everywhere else.
+        rollbacks = {"enrollments_closed": 0, "accounts_restored": 0, "failures": []}
+        restored_companies: set[str] = set()
+        for item in pending_rollbacks:
+            pid, eid, cid = item["person_id"], item["enrollment_id"], item["company_id"]
+            if self.attio.dry_run:
+                rollbacks["enrollments_closed"] += 1
+                _ledger_safe(push_stage.flag, pid, "push:rolled_back",
+                            f"dry run: would close as {PUSH_FAILED_ENROLLMENT_OUTCOME}")
+            elif eid is None:
+                # Apply run, but no enrollment id came back to compensate
+                # (a duck-typed `create()` that returned no id) — nothing
+                # was confirmed written, so there is nothing to close.
+                pass
+            else:
+                try:
+                    self.attio.merge(ENROLLMENTS, eid,
+                                     {"outcome": PUSH_FAILED_ENROLLMENT_OUTCOME})
+                except Exception as ce:
+                    detail = str(ce)[:160]
+                    rollbacks["failures"].append(f"{pid}: enrollment {eid} close failed: {detail}")
+                    _ledger_safe(push_stage.flag, pid, "push:rollback_failed", detail)
+                else:
+                    rollbacks["enrollments_closed"] += 1
+                    _ledger_safe(push_stage.flag, pid, "push:rolled_back",
+                                f"enrollment {eid} closed as {PUSH_FAILED_ENROLLMENT_OUTCOME}")
+
+            if not cid or cid in company_succeeded or cid in restored_companies:
+                continue
+            restored_companies.add(cid)
+            prior = company_prior_state.get(cid)
+            if self.attio.dry_run:
+                rollbacks["accounts_restored"] += 1
+                continue
+            if not prior:
+                # Nothing to restore TO — the account carried no explicit
+                # sweep_state before this run either, so there is no prior
+                # value a write could bring back. Still counted: the
+                # account's state is, correctly, exactly what it was.
+                rollbacks["accounts_restored"] += 1
+                continue
+            try:
+                self.attio.merge("companies", cid, {"sweep_state": prior})
+            except Exception as ce:
+                detail = str(ce)[:160]
+                rollbacks["failures"].append(f"company {cid}: restore to {prior!r} failed: {detail}")
+                _ledger_safe(push_stage.flag, pid, "push:rollback_failed", detail)
+            else:
+                rollbacks["accounts_restored"] += 1
+        report["rollbacks"] = rollbacks
 
         # A Draft campaign is never failed by pre-flight (`preflight.
         # judge_campaign`: `preflight:draft_needs_activation`), so `live_plan`
@@ -1163,7 +1311,7 @@ class Dispatcher:
         # `provider` key; under Smartlead `instantly_campaign_id` is NEVER
         # written — Instantly history stays exactly where it is.
         name = getattr(self.provider, "name", "instantly")
-        self.attio.create(ENROLLMENTS, {
+        created = self.attio.create(ENROLLMENTS, {
             "name": f"{(first + ' ' + last).strip() or 'Unknown'} — {campaign_name or campaign_id}",
             "person": [{"target_object": "people", "target_record_id": q.record_id}],
             **({"company": [{"target_object": "companies",
@@ -1176,11 +1324,23 @@ class Dispatcher:
             "outcome": "Active",
             "channel": "Email",
         })
+        # `None` on a dry run (`attio.create` skips the write and returns
+        # `None`) — there is then nothing a later `PushFailed` could point
+        # at to compensate, which is exactly right: nothing was written.
+        enrollment_id = Attio.record_id(created["data"]) if created else None
         # Every fact we hold rides along as a custom variable. Code never
         # learns which ones matter — copy references what it needs, so a new
         # personalization idea is an Attio write plus a line of copy, never a
         # deploy. Instantly takes scalars only; `flatten` guarantees that.
-        self.provider.add_lead(campaign_id, payload)
+        try:
+            self.provider.add_lead(campaign_id, payload)
+        except Exception as e:
+            # The enrollment row above is now the "wrote before the push"
+            # exposure — raise `PushFailed` so `execute`'s rollback pass can
+            # compensate, carrying the row and company ids rather than
+            # making the caller re-derive them.
+            company_id = Attio.record_id(q.company) if q.company else None
+            raise PushFailed(e, enrollment_id, company_id) from e
         self._remove_entry(q)
 
     def _remove_entry(self, q: Queued) -> None:

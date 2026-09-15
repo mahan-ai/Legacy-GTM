@@ -195,7 +195,21 @@ FLAGS: dict[str, frozenset[str]] = {
         # signal instead of floating outside it.
         'preflight:draft_needs_activation',
     }),
-    'push': frozenset(),
+    # 2026-09-15/16 fix: `dispatch._enroll_and_push` writes the enrollment
+    # row BEFORE the provider push (load-bearing order, never to change —
+    # context/process/10-smartlead-migration.md row 18). Proven live in
+    # `tools/ingest/runs/2026-09-15-cohort-go.json`: every one of 55 leads
+    # that reached push that day got `push:failed`, and the enrollments and
+    # the accounts' apparent busy state stayed behind anyway. `execute`'s
+    # rollback pass now compensates in the same run — closes the dangling
+    # enrollment and, once per company with nobody else successfully
+    # pushed this run, restores its prior sweep_state — and flags either
+    # here, riding on the SAME row's `push:failed` stop, never replacing
+    # the original reason.
+    'push': frozenset({
+        'push:rolled_back',        # the enrollment close and/or account restore succeeded
+        'push:rollback_failed',    # the compensating write itself raised; vendor/Attio text in detail
+    }),
 }
 
 # The order preflight.judge_lead appends BARE codes; lead_cap first because
