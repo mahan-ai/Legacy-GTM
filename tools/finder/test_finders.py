@@ -100,7 +100,7 @@ def balanced(stage: Stage) -> bool:
 
 
 def test_credit_statuses() -> None:
-    check('CREDIT_STATUSES matches the wire contract', CREDIT_STATUSES, (402, 403, 423, 429))
+    check('CREDIT_STATUSES matches the wire contract', CREDIT_STATUSES, (402, 423, 429))
 
 
 # ------------------------------------------------------------- findymail
@@ -127,6 +127,25 @@ def test_findymail_not_found() -> None:
     results = vendor.find([make_person('u1')], lambda f: None)
     check('findymail not_found: verdict', results[0].verdict, 'not_found')
     check('findymail not_found: no email', results[0].email, None)
+
+
+def test_bare_403_is_an_error_not_a_credit_refusal() -> None:
+    # Cloudflare's "error code: 1010" 403 on a Python-urllib User-Agent
+    # (2026-09-15) had been read as credits_exhausted on every Findymail call.
+    def transport(url, headers, body):
+        return Response(status=403, body=None, text='error code: 1010')
+    finder = Findymail('key', transport=transport)
+    results = finder.find([make_person('u1', first='Dana', last='Bates')], lambda f: None)
+    check('bare 403: verdict is error, not refused', results[0].verdict, 'error')
+    check('bare 403: detail names the status and the body', results[0].detail.startswith('http_403: error code: 1010'), True)
+
+
+def test_transport_default_headers_name_a_real_client() -> None:
+    from .http import default_headers, USER_AGENT
+    headers = default_headers({'Authorization': 'Bearer x'})
+    check('User-Agent is ours, not Python-urllib', headers['User-Agent'], USER_AGENT)
+    check('Accept is JSON', headers['Accept'], 'application/json')
+    check('caller headers survive', headers['Authorization'], 'Bearer x')
 
 
 def test_findymail_success_body_containing_credit_word_is_not_a_refusal() -> None:
@@ -337,7 +356,8 @@ def test_unparseable_body_is_a_vendor_error() -> None:
     vendor = Findymail('key', transport=transport)
     results = vendor.find([make_person('u1')], lambda f: None)
     check('unparseable body: verdict error', results[0].verdict, 'error')
-    check('unparseable body: detail says so', results[0].detail, 'unparseable_body')
+    check('unparseable body: detail names the status and body head',
+          results[0].detail.startswith('http_200: <html>not json</html>'), True)
 
 
 def test_refusal_reset_counter_does_not_persist_across_error() -> None:
@@ -628,6 +648,8 @@ def test_waterfall_no_config_order_falls_back_to_vendor_list() -> None:
 
 TESTS = [
     test_credit_statuses,
+    test_bare_403_is_an_error_not_a_credit_refusal,
+    test_transport_default_headers_name_a_real_client,
     test_findymail_found,
     test_findymail_not_found,
     test_findymail_success_body_containing_credit_word_is_not_a_refusal,

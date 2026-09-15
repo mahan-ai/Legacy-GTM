@@ -47,7 +47,11 @@ from .models import Find, Person, bare_domain, split_name
 # A refusal is any of these statuses, or a body/text whose message names
 # credits, quota or a limit (some vendors 200 a refusal with a message
 # instead of using a 4xx status).
-CREDIT_STATUSES = (402, 403, 423, 429)
+CREDIT_STATUSES = (402, 423, 429)
+# 403 is ambiguous: Findymail's Cloudflare edge 403s a client it dislikes
+# ("error code: 1010", 2026-09-15) and that is a transport problem, not an
+# empty balance. A 403 counts as a refusal only when its body says so.
+_MESSAGE_CHECKED_STATUSES = (403,)
 _CREDIT_WORDS = ('credit', 'quota', 'limit')
 _CONSECUTIVE_REFUSAL_LIMIT = 3
 
@@ -68,6 +72,8 @@ def _is_refusal(response: Response) -> bool:
         return False  # a transport failure, handled separately as an error
     if response.status in CREDIT_STATUSES:
         return True
+    if response.status in _MESSAGE_CHECKED_STATUSES and not isinstance(response.body, dict):
+        return False  # a bare 403 (HTML, Cloudflare) is an error, never a refusal
     if isinstance(response.body, dict):
         # A parsed JSON object means we know its shape — read the credit
         # words only from the fields a refusal actually uses. NEVER fall
@@ -145,7 +151,9 @@ class Finder:
             if response.body is None:
                 for person in batch:
                     results.append(Find(person_id=person.ledger_id, vendor=self.name,
-                                         verdict='error', detail='unparseable_body'))
+                                         verdict='error',
+                                         detail=f'http_{response.status}: '
+                                                f'{(response.text or "unparseable_body")[:80]}'))
                 consecutive_refusals = 0
                 index += len(batch)
                 continue

@@ -55,6 +55,19 @@ def _parse_body(raw: str) -> dict | None:
     return parsed if isinstance(parsed, dict) else None
 
 
+# Cloudflare fronts app.findymail.com and answers urllib's default
+# `Python-urllib/3.x` User-Agent with `403 error code: 1010` (verified
+# 2026-09-15 with curl -A). The finder had read that 403 as a credit refusal
+# on every Findymail call since the tool was built. A named agent string and
+# an explicit Accept are what a real client sends; the caller's headers win.
+USER_AGENT = 'gtm-hub-finder/1.0 (+https://naironai.com)'
+
+
+def default_headers(headers: dict) -> dict:
+    return {'Content-Type': 'application/json', 'Accept': 'application/json',
+            'User-Agent': USER_AGENT, **headers}
+
+
 def urllib_transport(url: str, headers: dict, body: dict, *, timeout: int = 60) -> Response:
     """POSTs JSON via `urllib.request`.
 
@@ -66,7 +79,7 @@ def urllib_transport(url: str, headers: dict, body: dict, *, timeout: int = 60) 
     adapter above it.
     """
     payload = _json.dumps(body).encode('utf-8')
-    request_headers = {'Content-Type': 'application/json', **headers}
+    request_headers = default_headers(headers)
     attempt = 0
     while True:
         try:
