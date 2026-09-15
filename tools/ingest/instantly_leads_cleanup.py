@@ -26,6 +26,7 @@ import os
 import re
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 import tempfile
 import urllib.error
 import urllib.request
@@ -486,6 +487,7 @@ def run_delete(
     out_dir: Path = EXPORT_DIR,
     checkpoint_every: int = 500,
     keep_names: frozenset[str] = frozenset(),
+    workers: int = 6,
 ) -> list[dict]:
     """Delete only ids read back from each campaign's own CSV, and account for
     every TARGET CAMPAIGN, not just every lead. Every campaign "arrives" at
@@ -577,21 +579,36 @@ def run_delete(
             stage.stop(extra, "delete:skipped_not_exported", detail=cid)
 
         campaign_deletes = 0
-        for lead_id in exported_ids:
-            stage.arrive(lead_id)
+
+        def _attempt(lead_id: str):
+            # Network only; no ledger access from worker threads. The stage
+            # is touched in submission order below, so the law's arithmetic
+            # never depends on thread timing.
             try:
-                ok = client.delete_lead(lead_id)
+                return lead_id, client.delete_lead(lead_id)
             except RuntimeError as e:
-                stage.stop(lead_id, "delete:api_error", detail=str(e))
-                continue
-            if ok:
-                stage.pass_on(lead_id)
-                campaign_deletes += 1
-                deletes_done += 1
-            else:
-                stage.stop(lead_id, "delete:not_found", detail=cid)
-            if deletes_done and deletes_done % checkpoint_every == 0:
-                _checkpoint()
+                return lead_id, e
+
+        # One request per lead is Instantly's rule; doing them one at a time
+        # was ~0.5/s on 2026-09-15 (8 hours for 15k), so a small pool of
+        # workers overlaps the round trips. Six stays well under the API's
+        # rate limit; the pool is `workers` for the selftest's fakes.
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            outcomes = pool.map(_attempt, exported_ids)
+            for lead_id, ok in outcomes:
+                stage.arrive(lead_id)
+                if isinstance(ok, Exception):
+                    stage.stop(lead_id, "delete:api_error", detail=str(ok))
+                    continue
+                self_ok = ok
+                if self_ok:
+                    stage.pass_on(lead_id)
+                    campaign_deletes += 1
+                    deletes_done += 1
+                else:
+                    stage.stop(lead_id, "delete:not_found", detail=cid)
+                if deletes_done and deletes_done % checkpoint_every == 0:
+                    _checkpoint()
 
         campaigns_stage.pass_on(cid)
         entry["delete_status"] = "deleted"
