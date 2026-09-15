@@ -208,25 +208,27 @@ def test_pick_accounts_reasons_and_flags_and_ordering() -> None:
     check("the NEWER-touched spare still waits", 'acct-spare-2' in picked_ids2, False)
 
 
-def _order_company(rid: str, domain: str) -> dict:
+def _order_company(rid: str, domain: str, catch_all: str | None = None) -> dict:
     return {'id': {'record_id': rid}, 'values': {
         'name': [{'value': rid}],
         'niche': [{'option': {'title': 'Property Management'}}],
         'employee_range': [{'option': {'title': '11-50'}}],
         'sub_niche': [],
         'domains': [{'domain': domain}],
+        'catch_all': [{'option': {'title': catch_all}}] if catch_all else [],
         'account_status': [], 'do_not_contact': [], 'sweep_state': [],
     }}
 
 
-def _order_person(rid: str, company_rid: str, slice_value: str) -> dict:
+def _order_person(rid: str, company_rid: str, slice_value: str,
+                  verification: str = 'Verified') -> dict:
     return {'id': {'record_id': rid}, 'values': {
         'name': [{'first_name': 'X', 'last_name': 'Y', 'full_name': 'X Y'}],
         'company': [{'target_object': 'companies', 'target_record_id': company_rid}],
         'target_level': [{'option': {'title': 'L2'}}],
         'slice': [{'value': slice_value}],
         'email_addresses': [{'email_address': f'{rid}@example.com'}],
-        'email_verification': [{'option': {'title': 'Verified'},
+        'email_verification': [{'option': {'title': verification},
                                 'active_from': '2026-09-15T00:00:00.000000000Z'}],
         'do_not_contact': [], 'contact_status': [],
     }}
@@ -312,6 +314,85 @@ def test_pick_accounts_new_order_ranks_bench_over_recency() -> None:
           order.index('acct-case2-old') < order.index('acct-case2-new'), True)
     check("bench count is the primary key: full order is new(3), old(2), old(1), new(1)",
           order, ['acct-case1-new', 'acct-case2-old', 'acct-case1-old', 'acct-case2-new'])
+
+
+def test_pick_accounts_ranks_by_fillable_bench() -> None:
+    """The 2026-09-15 cohort-dry-3 fix: `pick_accounts` ranks on FILLABLE
+    bench (`accounts._fillable_bench`), not raw `benched_emailable` count —
+    a catch-all domain can only ever spend ONE catch-all send per cycle
+    (`CATCH_ALL_PER_ACCOUNT`, decisions.md) no matter how many catch-all
+    people sit on its bench, so a pile of catch-all-only people is worth
+    exactly the same one fillable slot as having just one.
+
+    Five synthetic accounts, none touched (so ties fall to the rid
+    tie-break, never recency):
+
+      - `acct-fb-verified4`: catch_all unset, 4 Verified people -> fillable 4.
+      - `acct-fb-overflow`: catch_all='Yes', 4 Verified + 1 Catch-all ->
+        would be 5 uncapped, must read fillable 4 (the cap).
+      - `acct-fb-verified2`: catch_all unset, 2 Verified -> fillable 2.
+      - `acct-fb-catchall1`: catch_all='Yes', 1 Catch-all-only person ->
+        fillable 1 (0 Verified + the 1-slot bonus).
+      - `acct-fb-catchall10`: catch_all='Yes', 10 Catch-all-only people ->
+        STILL fillable 1 — the whole point of the fix.
+    """
+    verified4 = _order_company('acct-fb-verified4', 'fbverified4.example.com')
+    overflow = _order_company('acct-fb-overflow', 'fboverflow.example.com', catch_all='Yes')
+    verified2 = _order_company('acct-fb-verified2', 'fbverified2.example.com')
+    catchall1 = _order_company('acct-fb-catchall1', 'fbcatchall1.example.com', catch_all='Yes')
+    catchall10 = _order_company('acct-fb-catchall10', 'fbcatchall10.example.com', catch_all='Yes')
+    companies = [verified4, overflow, verified2, catchall1, catchall10]
+
+    people = (
+        [_order_person(f'p-fbv4-{i}', 'acct-fb-verified4', f'Ops/L2/content/{i}')
+         for i in range(4)]
+        + [_order_person(f'p-fbov-v{i}', 'acct-fb-overflow', f'Ops/L2/content/{i}')
+           for i in range(4)]
+        + [_order_person('p-fbov-ca', 'acct-fb-overflow', 'Ops/L2/sales', 'Catch-all')]
+        + [_order_person(f'p-fbv2-{i}', 'acct-fb-verified2', f'Ops/L2/content/{i}')
+           for i in range(2)]
+        + [_order_person('p-fbca1-0', 'acct-fb-catchall1', 'Ops/L2/content', 'Catch-all')]
+        + [_order_person(f'p-fbca10-{i}', 'acct-fb-catchall10', 'Ops/L2/content', 'Catch-all')
+           for i in range(10)]
+    )
+
+    ids = [Attio.record_id(c) for c in companies]
+    people_by_company = {cid: [] for cid in ids}
+    for p in people:
+        for e in (p.get('values') or {}).get('company') or []:
+            people_by_company[e['target_record_id']].append(p)
+    enrollments_by_company = {cid: [] for cid in ids}
+
+    ledger = Ledger('planner_test_fillable', vocabulary=REASONS, flag_vocabulary=FLAGS)
+    stage = ledger.stage('accounts')
+    picked, _refill = pick_accounts(
+        None, 5, today=TODAY, stage=stage,
+        universe=(companies, people_by_company, enrollments_by_company))
+    stage.balance()
+
+    by_id = {p.record_id: p for p in picked}
+    check("all 5 synthetic accounts pass (none over batch)", len(picked), 5)
+
+    check("verified4 reads fillable 4", by_id['acct-fb-verified4'].fillable, 4)
+    check("verified2 reads fillable 2", by_id['acct-fb-verified2'].fillable, 2)
+    check("catchall1 reads fillable 1", by_id['acct-fb-catchall1'].fillable, 1)
+    check("catchall10 STILL reads fillable 1, not 10", by_id['acct-fb-catchall10'].fillable, 1)
+    check("fillable never exceeds 4: 4 Verified + 1 Catch-all caps at 4, not 5",
+          by_id['acct-fb-overflow'].fillable, 4)
+    check("fillable never exceeds 4, across every pick in this run",
+          all(p.fillable <= 4 for p in picked), True)
+
+    order = [p.record_id for p in picked]
+    check("a catch-all account with 10 catch-all-only people ranks BELOW "
+          "a verified account with 4",
+          order.index('acct-fb-verified4') < order.index('acct-fb-catchall10'), True)
+    check("a verified account with 2 ranks ABOVE a catch-all account with 1 fillable",
+          order.index('acct-fb-verified2') < order.index('acct-fb-catchall1'), True)
+
+    check("to_dict carries fillable",
+          by_id['acct-fb-verified4'].to_dict()['fillable'], 4)
+    check("to_dict carries fillable for the capped account too",
+          by_id['acct-fb-overflow'].to_dict()['fillable'], 4)
 
 
 def test_read_cohort_parses_first_column_in_file_order() -> None:
@@ -879,6 +960,7 @@ TESTS = [
     test_pick_accounts_no_routable_row,
     test_pick_accounts_reasons_and_flags_and_ordering,
     test_pick_accounts_new_order_ranks_bench_over_recency,
+    test_pick_accounts_ranks_by_fillable_bench,
     test_read_cohort_parses_first_column_in_file_order,
     test_pick_cohort_arrives_only_the_cohort_ids,
     test_pick_cohort_never_reorders_by_bench_or_recency,

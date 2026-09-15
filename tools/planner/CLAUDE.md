@@ -156,16 +156,35 @@ exactly one bucket.
 
 ## Gotchas
 
-- **`pick_accounts` orders survivors by bench depth first, recency second**
-  (fixed 2026-09-15, the dry-day defect): a 25-account batch picked oldest
-  last-touch first put 25 untouched, near-empty imports (38 benched total)
-  ahead of 150 accounts the finder had just filled with 4+ benched people
-  each — the batch that could hold 100 people filled 25. The key is now
+- **`pick_accounts` orders survivors by FILLABLE bench first, recency
+  second** (fixed 2026-09-15, the dry-day defect; refined the same day,
+  cohort dry 3): a 25-account batch picked oldest last-touch first put 25
+  untouched, near-empty imports (38 benched total) ahead of 150 accounts
+  the finder had just filled with 4+ benched people each — the batch that
+  could hold 100 people filled 25. The key became
   `(count == 0, -count, last_send is not None, last_send or date.min,
   rid)` — more benched emailable people wins first, oldest last-touch only
   breaks a tie at the same count. Re-run same-day: sum of benched people
   across the 25 picked accounts went from 28 to 125 and fill went from 25
   to 81 people, no code changed but the pick order.
+
+  That still ranked on raw bench count, which cohort dry 3 (2026-09-15)
+  showed was wrong for catch-all domains: `decisions.md` caps a catch-all
+  domain at ONE send per cycle (`CATCH_ALL_PER_ACCOUNT`) no matter how many
+  catch-all people sit on its bench, so a catch-all account with 10
+  catch-all-only people is worth exactly one fillable slot, not ten — yet
+  it still ranked, and occupied a slot, ahead of accounts that could
+  actually fill more. 5 of 25 picked accounts in that cohort filled only 1
+  person each this way, capping the batch at 85 instead of closer to 100.
+  The key is now `(fillable == 0, -fillable, last_send is not None,
+  last_send or date.min, rid)`, where `fillable` (`accounts._fillable_bench`)
+  is `min(4, Verified count)` plus one more slot only when the account has
+  a benched Catch-all person AND the company's own `catch_all` attribute
+  reads 'Yes', capped at 4 overall. `AccountPick.fillable` carries the
+  number into the plan doc (`to_dict()`) so an operator can see why an
+  account ranked where it did. `pick_cohort` never re-ranks (a cohort is
+  exact) but still computes and records `fillable` on each pick for the
+  same reason.
 - **The Campaigns tab's four podcast and four mentorship L4 rows carry no
   function token** (`podcast/L4/Owner/11-250/podcast` is five tokens, not
   six) — `function` is `None` on those rows, and `None` means WILDCARD to

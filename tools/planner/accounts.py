@@ -185,6 +185,44 @@ def benched_emailable(people: list[dict], view) -> tuple[int, int, list[str]]:
     return count, len(slices), slices
 
 
+def _fillable_bench(view, company: dict) -> int:
+    """The account's FILLABLE bench — the ranking key `pick_accounts` sorts
+    on (2026-09-15, cohort dry 3), replacing raw `benched_emailable` count.
+
+    `min(4, view.verified_people)` — a benched Verified person is a real,
+    standing send slot, one per person, up to `account_state.ACCOUNT_CAP`
+    (4) — plus ONE more slot when, and only when, the account has at least
+    one benched Catch-all person (`view.catch_all_people > 0`) AND the
+    company's own `catch_all` attribute reads 'Yes': `decisions.md` caps a
+    catch-all domain at ONE send per cycle (`CATCH_ALL_PER_ACCOUNT`), so ten
+    catch-all-only people on the bench are worth exactly the same one
+    fillable slot as having just one. The whole thing is capped at 4 —
+    a catch-all account already at 4 Verified gets no 5th slot from the
+    bonus.
+
+    The finding this fixes: cohort dry 3 (2026-09-15) ranked 5 of 25 picked
+    accounts by raw bench count even though each could only ever fill ONE
+    person that cycle (a catch-all domain with a pile of catch-all-only
+    people) — they still occupied 5 of the batch's 25 slots, capping the
+    batch at 85 instead of closer to 100.
+
+    Reuses `view.verified_people` / `view.catch_all_people`
+    (`tools.ingest.account_state.account_view`) rather than re-walking
+    `people` a third time: those two counts already apply the exact
+    eligibility this needs (not active at this account, has an email,
+    Verified/Catch-all verification, not do_not_contact, not an
+    UNREACHABLE_CONTACT_STATUS — see that module's `account_view`
+    docstring). A company Attio has never probed for catch-all
+    (`catch_all` is 'Unknown' or unset, not 'Yes') never earns the bonus
+    even when a person's own `email_verification` happens to read
+    'Catch-all' — the bonus prices in the COMPANY's known catch-all state,
+    never a stray per-person value.
+    """
+    bonus = 1 if (view.catch_all_people > 0
+                  and Attio.value(company, 'catch_all') == 'Yes') else 0
+    return min(4, min(4, view.verified_people) + bonus)
+
+
 def _has_routable_row(sub_niches: tuple[str, ...],
                       rows: list[models.CampaignRow] | None) -> bool:
     """True when at least one LIVE Campaigns-tab row's sub-niche cell can
@@ -231,33 +269,52 @@ def pick_accounts(attio, n: int, *, today: date, stage, universe=None,
          sheet itself.
 
     Survivors are ordered to fill people, not to visit accounts (fixed
-    2026-09-15, the dry-day defect): the daily KPI is met by pushing PEOPLE
-    into campaigns, and a 25-account batch spent on accounts with almost no
-    bench wastes the entire batch on refill instead. So the order is:
+    2026-09-15, the dry-day defect, then refined the same day — cohort dry
+    3): the daily KPI is met by pushing PEOPLE into campaigns, and a
+    25-account batch spent on accounts with almost no bench, or with bench
+    that can only ever fill ONE slot, wastes the batch. So the order is:
 
-        key = (count == 0, -count,
+        key = (fillable == 0, -fillable,
                view.last_send is not None, view.last_send or date.min, rid)
 
-    i.e. accounts with at least one benched emailable person (`count`, from
-    `benched_emailable`) sort before accounts with none, ranked by MORE
-    benched people first; oldest last-touch is only the TIE-BREAKER within
-    each of those two bands (a never-touched account, having nothing to
-    compare, still sorts before any touched one at the same count). The
-    2026-09-15 dry run picked 25 untouched, almost-empty imports (38 benched
-    total) ahead of 150 accounts the finder had just filled with 4+ benched
-    people each, purely because "untouched" beat "touched today" under the
-    old oldest-last-touch-first rule — this key fixes that by making bench
-    depth the primary sort, recency the tie-break.
+    `fillable` (`_fillable_bench`) is the account's bench capped at what it
+    could actually fill this cycle — `min(4, Verified count)` plus one more
+    slot only when the account has a benched Catch-all person AND the
+    company itself is a known catch-all domain, capped at 4 overall — NOT
+    the raw `benched_emailable` count used before. Accounts with at least
+    one fillable slot sort before accounts with none, ranked by MORE
+    fillable slots first; oldest last-touch is only the TIE-BREAKER within
+    each of those bands (a never-touched account, having nothing to
+    compare, still sorts before any touched one at the same fillable
+    count).
 
-    A `count == 0` survivor cannot actually occur through this function
+    Why raw bench count was wrong (cohort dry 3, 2026-09-15): a catch-all
+    domain can only ever spend ONE catch-all address per cycle
+    (`CATCH_ALL_PER_ACCOUNT`, decisions.md) no matter how many catch-all
+    people sit on its bench. Ranking by raw `benched_emailable` let 5 of 25
+    picked accounts be catch-all domains with a pile of catch-all-only
+    people — each worth one send, not four — that still occupied 5 of the
+    batch's 25 slots, capping the batch at 85 instead of closer to 100.
+    Ranking by `fillable` instead means an account's rank reflects how many
+    people it can actually send to this cycle, not how many happen to sit
+    on its bench.
+
+    Before that, the 2026-09-15 dry run picked 25 untouched, almost-empty
+    imports (38 benched total) ahead of 150 accounts the finder had just
+    filled with 4+ benched people each, purely because "untouched" beat
+    "touched today" under the old oldest-last-touch-first rule — bench
+    depth (now fillable depth) as the primary sort, recency as the
+    tie-break, fixes both defects with the same key shape.
+
+    A `fillable == 0` survivor cannot actually occur through this function
     today: `account_state.account_view` forces zero-emailable accounts to
     Exhausted before they ever read Available, so they stop at step 1
-    above and never reach this ordering at all. The `count == 0` band in
+    above and never reach this ordering at all. The `fillable == 0` band in
     the key is kept anyway — cheap, and it is exactly the accounts that
     would be pure refill candidates (see below) if that invariant ever
-    changed; `test_pick_accounts_new_order_ranks_bench_over_recency`
-    exercises the ranking directly rather than assuming the invariant holds
-    forever.
+    changed; `test_pick_accounts_new_order_ranks_bench_over_recency` and
+    `test_pick_accounts_ranks_by_fillable_bench` exercise the ranking
+    directly rather than assuming the invariant holds forever.
 
     There is no `last_touched` field on companies in this workspace
     (verified 2026-09-15) — `AccountView.last_send`, derived from the
@@ -282,7 +339,7 @@ def pick_accounts(attio, n: int, *, today: date, stage, universe=None,
 
     stage.arrive(companies)
 
-    survivors: list[tuple[dict, list[dict], list[dict], object, int, int, list[str]]] = []
+    survivors: list[tuple[dict, list[dict], list[dict], object, int, int, list[str], int]] = []
     for company in companies:
         rid = Attio.record_id(company)
         people = people_by_company.get(rid, [])
@@ -299,16 +356,17 @@ def pick_accounts(attio, n: int, *, today: date, stage, universe=None,
             stage.stop(rid, 'accounts:no_routable_row')
             continue
         count, distinct, slices = benched_emailable(people, view)
-        survivors.append((company, people, enrollments, view, count, distinct, slices))
+        fillable = _fillable_bench(view, company)
+        survivors.append((company, people, enrollments, view, count, distinct, slices, fillable))
 
     survivors.sort(key=lambda row: (
-        row[4] == 0, -row[4],
+        row[7] == 0, -row[7],
         row[3].last_send is not None, row[3].last_send or date.min, Attio.record_id(row[0]),
     ))
 
     picked: list[AccountPick] = []
     refill_candidates: list[dict] = []
-    for index, (company, people, enrollments, view, count, distinct, slices) in enumerate(survivors):
+    for index, (company, people, enrollments, view, count, distinct, slices, fillable) in enumerate(survivors):
         rid = Attio.record_id(company)
         if index >= n:
             stage.stop(rid, 'accounts:over_batch')
@@ -325,6 +383,7 @@ def pick_accounts(attio, n: int, *, today: date, stage, universe=None,
             last_touch=view.last_send,
             benched_emailable=count,
             distinct_slices=distinct,
+            fillable=fillable,
             company=company,
             people=tuple(people),
             enrollments=tuple(enrollments),
@@ -388,6 +447,10 @@ def pick_cohort(attio, cohort_ids: list[str], *, today: date, stage, universe=No
     `refill_candidates` shape — `loop.py`'s refill step reads this list
     exactly as it would after a normal batch, so "the refill list is the
     cohort's under-4 accounts" needs no special case downstream at all.
+    `AccountPick.fillable` is still computed and set here, the same
+    `_fillable_bench` call `pick_accounts` makes, purely so the plan doc's
+    `to_dict()` snapshot carries a real number for a cohort pick too — it
+    plays no role in ordering, since a cohort is never re-ranked.
     """
     if universe is None:
         universe = load_cohort(attio, cohort_ids)
@@ -419,6 +482,7 @@ def pick_cohort(attio, cohort_ids: list[str], *, today: date, stage, universe=No
             continue
 
         count, distinct, slices = benched_emailable(people, view)
+        fillable = _fillable_bench(view, company)
         stage.pass_on(rid)
         pick = AccountPick(
             record_id=rid,
@@ -430,6 +494,7 @@ def pick_cohort(attio, cohort_ids: list[str], *, today: date, stage, universe=No
             last_touch=view.last_send,
             benched_emailable=count,
             distinct_slices=distinct,
+            fillable=fillable,
             company=company,
             people=tuple(people),
             enrollments=tuple(enrollments),

@@ -148,6 +148,13 @@ class AccountPick:
     company: dict
     people: tuple[dict, ...]
     enrollments: tuple[dict, ...]
+    # The account's FILLABLE bench, capped at ACCOUNT_CAP (4): min(4, Verified
+    # count) + a 1-slot catch-all bonus only when the company itself is a
+    # known catch-all domain (`accounts._fillable_bench`, 2026-09-15, cohort
+    # dry 3). Defaults to 0 so the many hand-built `AccountPick`s in
+    # `test_accounts_fill.py` (which never rank accounts) don't need to pass
+    # it; `pick_accounts` and `pick_cohort` always set the real value.
+    fillable: int = 0
 
     @property
     def ledger_id(self) -> str:
@@ -172,6 +179,7 @@ class AccountPick:
             'last_touch': self.last_touch.isoformat() if self.last_touch else None,
             'benched_emailable': self.benched_emailable,
             'distinct_slices': self.distinct_slices,
+            'fillable': self.fillable,
         }
 
 
