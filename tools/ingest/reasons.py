@@ -28,6 +28,12 @@ SCREEN_SUPPRESSION = frozenset({
 # Per-stage closed set of reasons a `stop()` may cite. `match` and `enrich`
 # never stop a row today (they suppress or flag, never deny) but keep their
 # key so every ingest stage is addressable the same way.
+#
+# NOTE 2026-09-15: `preflight:one_per_company` predates the account-state
+# design and allowed exactly one person per company per run. It is replaced
+# by `preflight:account_cap` (up to `account_state.ACCOUNT_CAP` people per
+# account per run) and `preflight:slice_collision` (two leads at the same
+# company in one run whose slices collide) — see `preflight.judge_batch`.
 REASONS: dict[str, frozenset[str]] = {
     'clean': frozenset({
         'clean:email_malformed',
@@ -99,7 +105,17 @@ REASONS: dict[str, frozenset[str]] = {
         'preflight:in_instantly',
         'preflight:icp',
         'preflight:hook',
-        'preflight:one_per_company',
+        # The account-rule cap replacing `preflight:one_per_company`
+        # (2026-09-15): up to `account_state.ACCOUNT_CAP` people per account
+        # per run, not one — `preflight.judge_batch`'s own same-run
+        # bookkeeping (never `judge_lead`'s `gate:account_cap`, which judges
+        # against CURRENTLY ACTIVE people from account_state, a different
+        # question).
+        'preflight:account_cap',
+        # Two leads at the same company in this batch whose slices collide
+        # (`account_state.slices_collide`) — the second is held here rather
+        # than let both ride into the same slot.
+        'preflight:slice_collision',
         # WP6b — the gate:* lead codes preflight.judge_lead refuses
         # a lead with (account state, hook review, catch-all cap, bench
         # freshness, workspace lead cap). See PREFLIGHT_CODE below.
@@ -187,7 +203,7 @@ PREFLIGHT_PRECEDENCE = (
     'account_blocked', 'account_engaged', 'account_cooling',
     'slice_active', 'account_cap',
     'stale_verification', 'icp', 'hook', 'hook_not_approved',
-    'catch_all_cap', 'one_per_company',
+    'catch_all_cap', 'slice_collision', 'batch_account_cap',
 )
 
 # Bare code -> full reasons.py code. dispatch.py stops/flags a lead with a
@@ -197,7 +213,14 @@ PREFLIGHT_PRECEDENCE = (
 PREFLIGHT_CODE = {
     'email': 'preflight:email', 'first_name': 'preflight:first_name',
     'in_instantly': 'preflight:in_instantly', 'icp': 'preflight:icp',
-    'hook': 'preflight:hook', 'one_per_company': 'preflight:one_per_company',
+    'hook': 'preflight:hook',
+    # `judge_batch`'s own same-run bookkeeping — deliberately NOT the bare
+    # code `account_cap` below, which is `judge_lead`'s gate check against
+    # currently ACTIVE people. Two different questions, two different bare
+    # codes, so the fallback `f"preflight:{code}"` construction could never
+    # collide them even if this mapping were removed.
+    'batch_account_cap': 'preflight:account_cap',
+    'slice_collision': 'preflight:slice_collision',
     'lead_cap': 'gate:lead_cap', 'account_blocked': 'gate:account_blocked',
     'account_engaged': 'gate:account_engaged', 'account_cooling': 'gate:account_cooling',
     'stale_verification': 'gate:stale_verification',

@@ -719,7 +719,8 @@ def _campaign(**overrides) -> dict:
 
 def _person(rid, first, last, email, *, verified="Verified", company=None,
             hook="saw your talk", level="L4", seniority="Owner/Founder",
-            hook_status="approved", bench=None, verification_active_from=None) -> dict:
+            hook_status="approved", bench=None, verification_active_from=None,
+            slice=None) -> dict:
     """`hook_status` defaults to `"approved"` (WP6b, 2026-09-15): every
     fixture built before `gate:hook_not_approved` existed already meant "this
     lead's hook is fine to send" whenever it set a `hook`, and `judge_batch`/
@@ -754,6 +755,8 @@ def _person(rid, first, last, email, *, verified="Verified", company=None,
         values["target_level"] = [{"option": {"title": level}}]
     if bench is not None:
         values["bench"] = [{"value": bench}]
+    if slice is not None:
+        values["slice"] = [{"value": slice}]
     return {"id": {"record_id": rid}, "values": values}
 
 
@@ -915,34 +918,37 @@ def test_preflight_leads() -> None:
     check("hook needed and present", judge(lead(needs_hook=True)), ([], []))
     check("hook not needed", judge(lead(hook=None)), ([], []))
 
-    # One person per company in the batch.
+    # The old one-person-per-company slot is now the account-cap rule
+    # (2026-09-15): up to `account_state.ACCOUNT_CAP` (4) people per company
+    # per run, and a collision only when two people share a `slice` — a
+    # blank slice never collides with anything, including another blank
+    # one. Neither `a` nor `b` below carries a slice, so both now pass; the
+    # cap-exceeded and same-slice-collision cases have their own dedicated
+    # matrix in test_preflight.py's `test_judge_batch_account_cap_and_
+    # slice_collision`.
     a = lead("p-a", email="a@radius.com")
     b = lead("p-b", first="Eli", email="b@radius.com")
     v = judge_batch([a, b], icp=_ICP, membership={})
-    check("second at company fails",
-          [(f["record_id"], f["code"]) for f in v["failures"]], [("p-b", "one_per_company")])
-    reason = v["failures"][0]["reason"]
-    check("reason names company and kept",
-          ("Radius Properties" in reason, "a@radius.com" in reason), (True, True))
+    check("two people, no slice, one company: both fit under the account cap",
+          v["failures"], [])
     three = [lead(f"p-{i}", email=f"{i}@x.com", company=_company(f"c-{i}")) for i in range(3)]
     check("three companies pass", judge_batch(three, icp=_ICP, membership={})["failures"], [])
     loose = [lead("p-1", email="1@x.com", company=None), lead("p-2", email="2@x.com", company=None)]
     check("no company never grouped",
           [f for f in judge_batch(loose, icp=_ICP, membership={})["failures"]], [])
-    # A held first person must not block the second: the kept one is the
-    # first who actually goes.
+    # A held first person must not count against the company's cap: only the
+    # leads that actually pass claim a slot.
     v = judge_batch([lead("p-h", first="Mitch Walters", email="h@radius.com"), a],
                     icp=_ICP, membership={})
     check("held first does not block second",
           [(f["record_id"], f["code"]) for f in v["failures"]], [("p-h", "first_name")])
     # Same for a lead the caller already knows will not go (`blocked`): it
-    # passes every check here, but never claims the company slot.
+    # passes every check here, but never claims a company slot.
     blocked = lead("p-x", first="Xena", email="x@radius.com")
     blocked.blocked = "missing_variables"
     v = judge_batch([blocked, a, b], icp=_ICP, membership={})
-    check("blocked first does not claim the slot",
-          [(f["record_id"], f["code"]) for f in v["failures"]], [("p-b", "one_per_company")])
-    check("blocked: the kept one is the colleague", "a@radius.com" in v["failures"][0]["reason"], True)
+    check("blocked first claims no slot; a and b both still fit under the cap",
+          v["failures"], [])
 
     # One rule for "verified email": dispatch._email_ok decides who is
     # routable at all, and the judge must never disagree with it.
@@ -1299,26 +1305,30 @@ def test_dispatch_gate() -> None:
            ("campaign_enrollments", ["c-1", "c-2", "c-3", "c-4"])])
 
     # Dry run, mixed batch: A and B clean, C has a full name in first_name,
-    # D is already in an Instantly campaign, E is a second person at A's company.
+    # D is already in an Instantly campaign, E is a second person at A's
+    # company — and now PASSES (2026-09-15: no slice on either A or E, and
+    # room under the account cap, so the old one-person-per-company hold no
+    # longer applies).
     attio, inst, log = fakes()
     r = dispatcher(attio, inst).execute({key: ["cid-a"]})
     check("dry: counts", (r["routed"], r["held_preflight"], r["already_in_instantly"]),
-          (2, 2, 1))
+          (3, 1, 1))
     check("dry: preflight not ok", r["preflight"]["ok"], False)
     check("dry: verdicts",
           sorted((f["record_id"], f["code"]) for f in r["preflight"]["leads"]["failures"]),
-          [("p-c", "first_name"), ("p-d", "in_instantly"), ("p-e", "one_per_company")])
+          [("p-c", "first_name"), ("p-d", "in_instantly")])
     check("dry: one membership question", inst.asked, [5])
     check("dry: nothing written", log, [])
-    check("dry: writes suppressed", (attio.writes_skipped, inst.pushes_skipped), (5, 2))
-    # Exit 0 since 2026-09-15: three leads are held but two were routed, so
+    check("dry: writes suppressed", (attio.writes_skipped, inst.pushes_skipped), (7, 3))
+    # Exit 0 since 2026-09-15: leads are held but the rest were routed, so
     # the run is a normal partial day, not a hard stop. The held leads still
     # shout on stderr and still ride in `report.preflight` — see
     # `dispatch.verdict` and `test_dispatch_exit_codes`.
     attio, inst, log = fakes()
-    check("dry: leads held but two routed, exit 0", _run_main({key: ["cid-a"]}, attio, inst), 0)
+    check("dry: leads held but the rest routed, exit 0", _run_main({key: ["cid-a"]}, attio, inst), 0)
 
     # Apply, same batch: enrollment row, then push, then dequeue, per person.
+    # E now goes through too (see above) — only C (bad first_name) is held.
     attio, inst, log = fakes(dry_run=False)
     r = dispatcher(attio, inst).execute({key: ["cid-a"]})
 
@@ -1328,12 +1338,13 @@ def test_dispatch_gate() -> None:
             log.index(s) for s in steps)
     check("apply: A enroll, push, dequeue", in_order("p-a", "dana@a.com", "e-p-a"), True)
     check("apply: B enroll, push, dequeue", in_order("p-b", "eli@b.com", "e-p-b"), True)
+    check("apply: E enroll, push, dequeue", in_order("p-e", "sam@a.com", "e-p-e"), True)
     check("apply: D dequeued only",
           [e for e in log if e[1] in ("p-d", "rae@d.com", "e-p-d")], [("delete", "e-p-d")])
-    check("apply: C and E untouched",
-          [e for e in log if e[1] in ("p-c", "mitch@c.com", "e-p-c", "p-e", "sam@a.com", "e-p-e")], [])
+    check("apply: C untouched, held on first_name",
+          [e for e in log if e[1] in ("p-c", "mitch@c.com", "e-p-c")], [])
     check("apply: counts",
-          (r["routed"], r["pushed"], r["already_in_instantly"], r["held_preflight"]), (2, 2, 1, 2))
+          (r["routed"], r["pushed"], r["already_in_instantly"], r["held_preflight"]), (3, 3, 1, 1))
 
     # Clean batch over two campaigns: even split, exit 0.
     four = [_person("p-1", "Dana", "Whitfield", "1@x1.com", company="c-1"),
@@ -1393,7 +1404,11 @@ def test_dispatch_gate() -> None:
     # THE BUG: X passed pre-flight and claimed the company slot, then execute
     # held X for a missing Required variable; Y was held as "kept X" and both
     # stayed queued, so every run repeated it. A person execute will drop
-    # anyway must not claim the slot.
+    # anyway must not claim a slot — still true since 2026-09-15's account-cap
+    # rewrite (X stays out of `kept`), but now Z ALSO fits: none of X/Y/Z
+    # carry a `slice`, so nothing collides, and the account cap is 4, not 1
+    # — Z is a second (really: second-of-two-admitted) person at C under
+    # room, not a fifth over it.
     plain = campaign("cid-a", "podcast-invite")
     for step in plain["sequences"][0]["steps"]:
         for v in step["variants"]:
@@ -1404,14 +1419,13 @@ def test_dispatch_gate() -> None:
     require = {key: {"campaigns": ["cid-a"], "require": ["outreach_hook"]}}
     attio, inst, log = fakes(dry_run=False, campaigns={"cid-a": plain}, membership={}, people=[x, y, z])
     r = dispatcher(attio, inst).execute(require)
-    check("blocked: missing variable does not claim the slot",
+    check("blocked: missing variable does not claim a slot, Y and Z both fit",
           (r["routed"], r["held_missing_variables"], r["held_preflight"],
-           [e for e in log if e[0] == "add_lead"]),
-          (1, 1, 1, [("add_lead", "y@one.com")]))
-    check("blocked: third person held behind the one who went",
-          [(f["record_id"], f["code"], "y@one.com" in f["reason"])
-           for f in r["preflight"]["leads"]["failures"]],
-          [("p-z", "one_per_company", True)])
+           sorted(e[1] for e in log if e[0] == "add_lead")),
+          (2, 1, 0, ["y@one.com", "z@one.com"]))
+    check("blocked: nobody fails preflight at all here — only X's missing "
+          "variable holds anyone",
+          r["preflight"]["leads"]["failures"], [])
     # Same with an exhausted use case: X has been through podcast-invite.
     enr_x = {"id": {"record_id": "enr-x"}, "values": {
         "person": [{"target_record_id": "p-x"}],
@@ -1424,12 +1438,14 @@ def test_dispatch_gate() -> None:
           (r["routed"], r["exhausted_use_cases"], r["held_preflight"],
            [e for e in log if e[0] == "add_lead"]),
           (1, 1, 0, [("add_lead", "y@one.com")]))
-    # Control: with nothing blocking X, Y is still the second person at C.
+    # Control: with nothing blocking X, and no `require` in this routing,
+    # both X and Y fit under the account cap.
     attio, inst, log = fakes(dry_run=False, campaigns={"cid-a": plain}, membership={}, people=[x, y])
     r = dispatcher(attio, inst).execute({key: ["cid-a"]})
-    check("blocked: control, first person goes",
-          (r["routed"], r["held_preflight"], [e for e in log if e[0] == "add_lead"]),
-          (1, 1, [("add_lead", "x@one.com")]))
+    check("blocked: control, both go",
+          (r["routed"], r["held_preflight"],
+           sorted(e[1] for e in log if e[0] == "add_lead")),
+          (2, 0, ["x@one.com", "y@one.com"]))
 
 
 def test_planner_writeback() -> None:
@@ -2905,10 +2921,18 @@ def test_ledger_dispatch_stations() -> None:
     # SK_LIVE: eight people sharing one segment, routed to the one live
     # campaign `cid-a` — every preflight and push code that isn't ICP or
     # its own segment lives here.
+    # `preflight:slice_collision` — replaces the old `one_per_company` slot
+    # here (2026-09-15): same company, same `slice`, so the second collides.
+    # `preflight:account_cap` needs a company over the 4-person cap, which
+    # would add fixture weight (and shift every downstream stage count)
+    # this shared path doesn't carry for its other codes either — see the
+    # `gate:account_cap`/`gate:slice_active` note below for the same
+    # reasoning. Its dedicated fixture is `test_preflight.
+    # test_judge_batch_account_cap_and_slice_collision`.
     p_onepercompanyA = _person("p-onepercompanyA", "Ana", "Alpha", "a@x1.example",
-                               company="co-live-1")
+                               company="co-live-1", slice="Ops/L2/sales")
     p_onepercompanyB = _person("p-onepercompanyB", "Bea", "Beta", "b@x1.example",
-                               company="co-live-1")
+                               company="co-live-1", slice="Ops/L2/sales")
     p_exhausted = _person("p-exhausted", "Xen", "Ausd", "x@x2.example", company="co-live-2")
     p_failed = _person("p-failed", "Fay", "Fail", "f@x3.example", company="co-live-3")
     p_alreadyenrolled = _person("p-alreadyenrolled", "Al", "Ready", "al@x4.example",
@@ -2936,10 +2960,11 @@ def test_ledger_dispatch_stations() -> None:
     # can't fire any more (WP6b review fix: `dispatch._email_ok` now
     # accepts Catch-all, matching `write.SENDABLE_VERIFICATION`, so it IS
     # reachable — see `test_preflight.test_judge_batch_catch_all_cap`), but
-    # because a second person at the same company here would ALSO collide
-    # with `one_per_company` first (both are same-run, per-company caps),
-    # which is noise this fixture doesn't need. Its own dedicated fixture
-    # is `test_preflight.test_gate_fixture_all_codes_reachable`.
+    # because a second Catch-all person at the same company here would need
+    # its own `slice` bookkeeping to avoid ALSO colliding with
+    # `preflight:slice_collision`/`preflight:account_cap`, which is noise
+    # this fixture doesn't need. Its own dedicated fixture is
+    # `test_preflight.test_gate_fixture_all_codes_reachable`.
 
     # Each of these gets its own segment (a distinct company niche/size or
     # person seniority), so its route/preflight/push code can't collide with
@@ -3079,9 +3104,16 @@ def test_ledger_dispatch_stations() -> None:
     # hand-built-`AccountView` fixture is `test_preflight.
     # test_gate_fixture_all_codes_reachable` (also
     # `test_judge_lead_account_cap_and_slice_active`).
+    # `preflight:account_cap` (`judge_batch`'s own same-run bookkeeping,
+    # replacing `one_per_company`) needs 5 people at one company to reach —
+    # more fixture weight than this shared path carries for any other code;
+    # its dedicated fixture is `test_preflight.
+    # test_judge_batch_account_cap_and_slice_collision`.
+    # `preflight:slice_collision` DOES reach through this path: p-onepercompanyA/B
+    # share a slice at co-live-1.
     expected_preflight = (set(REASONS["preflight"])
                           - {"preflight:email", "gate:lead_cap", "gate:catch_all_cap",
-                             "gate:account_cap", "gate:slice_active"})
+                             "gate:account_cap", "gate:slice_active", "preflight:account_cap"})
     check("preflight: every reachable reason has a fixture", set(pr), expected_preflight)
     for reason, ids in pr.items():
         check(f"preflight: {reason} lands once", len(ids), 1)

@@ -164,11 +164,29 @@ against decisions.md's "batches of 25 accounts, no more". With it:
 
 **Pre-flight runs inside every execute**, dry run and apply alike. Campaign
 checks (exists, Active/Paused, step delays, BCC, named senders, copy) and lead
-checks (verified email, single first name, one person per company, not already
-in any Instantly campaign, ICP, `{{outreach_hook}}` present when the copy uses
-it). Refusal is per target: a failing campaign receives nobody, a failing lead
-is held and listed under `report.preflight`, a lead Instantly already holds is
+checks (verified email, single first name, up to `account_state.ACCOUNT_CAP`
+(4) people per company per run with distinct slices, not already in any
+Instantly campaign, ICP, `{{outreach_hook}}` present when the copy uses it).
+Refusal is per target: a failing campaign receives nobody, a failing lead is
+held and listed under `report.preflight`, a lead Instantly already holds is
 dequeued.
+
+**`preflight:one_per_company` was replaced by the account rule (2026-09-15).**
+The old rule allowed exactly one person per company per run — a leftover from
+before the account-state design existed. `judge_batch` now allows up to
+`account_state.ACCOUNT_CAP` people per company per run (minus that account's
+currently active people, from `Gates.account_views` when the caller supplied
+one; counted purely within the run otherwise), and holds a second lead at the
+same company whose `slice` collides with one already kept
+(`account_state.slices_collide` — a blank slice never collides with anything,
+including another blank one). `preflight:account_cap` is the room-exceeded
+code; `preflight:slice_collision` is the same-slice code. This is deliberately
+a DIFFERENT check from `judge_lead`'s own `gate:account_cap`/`gate:slice_active`
+(WP6b), which compare a single lead against CURRENTLY ACTIVE people from
+account state — `judge_batch`'s version compares batch-mates against each
+other (and, when supplied, against that same active headcount) within one
+run. Regression lock: `test_preflight.test_judge_batch_account_cap_and_
+slice_collision`.
 
 **The exit code is about the RUN, not about the checks** (`dispatch.verdict`,
 2026-09-15). The checks themselves are unchanged and still strict; what
@@ -352,15 +370,17 @@ partial state, and enrollment history blocks re-entry.
   `write.SENDABLE_VERIFICATION` already including it. `_email_ok` now
   accepts `Verified` or `Catch-all`, matching `write.SENDABLE_VERIFICATION`.
   One side effect worth knowing: `judge_batch`'s `kept` dict (the general
-  one-person-per-company slot) does not distinguish by verification
-  quality, so the FIRST lead at a company — Catch-all or not — claims it;
-  a second Catch-all lead at the same company then fails both
-  `one_per_company` and `catch_all_cap` together (precedence resolves it to
-  `catch_all_cap`). Whether a company should be able to keep one Verified
-  AND one Catch-all lead in the same run (two genuinely separate slots, per
-  `catch_all_kept`'s own comment) is a separate, unresolved design question
-  — untouched here since no confirmed finding asked for it.
-  `test_preflight.test_judge_batch_catch_all_cap` and
+  account-cap bookkeeping — one slot per admitted lead, up to
+  `account_state.ACCOUNT_CAP`, since the 2026-09-15 rewrite below) does not
+  distinguish by verification quality, so the FIRST lead at a company —
+  Catch-all or not — claims a slot; a second Catch-all lead at the same
+  company then fails `catch_all_cap` alone as long as there's room under the
+  cap (see the account-rule entry below for what replaced the old
+  one-slot-only `one_per_company`). Whether a company should be able to keep
+  one Verified AND one Catch-all lead in the same run (two genuinely
+  separate slots, per `catch_all_kept`'s own comment) is a separate,
+  unresolved design question — untouched here since no confirmed finding
+  asked for it. `test_preflight.test_judge_batch_catch_all_cap` and
   `test_gate_fixture_all_codes_reachable` are the regression lock.
 - **Fixed 2026-09-15 (review) — the distinct-slice rule was inert for any
   row or active person whose `slice` was unset**, which is most of today's

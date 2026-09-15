@@ -471,26 +471,57 @@ def judge_batch(leads: list[Lead], *, icp: dict,
                                     "code": "lead_cap", "reason": reason})
         return out
 
-    kept: dict[str, Lead] = {}
-    # Same shape as `kept`, tracked separately: a company's one routed slot
-    # and its one Catch-all slot are different limits (decisions.md: sent,
-    # capped at one per account per cycle, tracked as its own state) — a
-    # company keeping a Verified lead and a Catch-all lead in the same run
-    # is two different people claiming two different slots, not one.
+    # company id -> Leads already admitted for that company THIS batch. Not a
+    # single "first" slot any more (decisions.md 2026-09-14/2026-09-15: up to
+    # `account_state.ACCOUNT_CAP` people per account, each a distinct slice)
+    # — a company can now admit several leads in one run, so this has to
+    # remember all of them, both to count room left and to check the next
+    # arrival's slice against every one already kept.
+    kept: dict[str, list[Lead]] = {}
+    # Same shape as `kept` before it grew a list: a company's Catch-all slot
+    # is a different limit (decisions.md: sent, capped at one per account per
+    # cycle, tracked as its own state) — a company keeping several Verified
+    # leads and a Catch-all lead in the same run is the Catch-all one
+    # claiming its own slot, not the general account-cap slot.
     catch_all_kept: dict[str, Lead] = {}
     for lead in leads:
         in_campaigns = membership.get(lead.email, set()) if membership else set()
         failures, flags = judge_lead(lead, icp=icp, in_campaigns=in_campaigns, gates=gates)
         if lead.company is not None:
             company_id = Attio.record_id(lead.company)
-            first = kept.get(company_id)
-            if first is not None:
-                company_name = Attio.value(lead.company, "name") or company_id
-                failures.append(("one_per_company",
-                                 f"second person at {company_name} in this batch "
-                                 f"(kept {first.email})"))
+            admitted = kept.setdefault(company_id, [])
+            company_name = Attio.value(lead.company, "name") or company_id
+            candidate_slice = Attio.value(lead.person, "slice")
+            # A blank slice never collides with anything, including another
+            # blank slice (`account_state.slices_collide`'s own rule) — an
+            # unclassified person is never assumed to duplicate another
+            # unclassified person just because neither has a slice yet.
+            colliding = next(
+                (a for a in admitted
+                 if account_state.slices_collide(candidate_slice, Attio.value(a.person, "slice"))),
+                None)
+            active_here = 0
+            if gates and gates.account_views is not None:
+                view = gates.account_views.get(company_id)
+                if view is not None:
+                    active_here = len(view.active_person_ids)
+            room = account_state.ACCOUNT_CAP - active_here - len(admitted)
+            if colliding is not None:
+                failures.append(("slice_collision",
+                                 f"slice {candidate_slice!r} already kept at {company_name} "
+                                 f"in this batch (kept {colliding.email})"))
+            elif room <= 0:
+                # Bare code `batch_account_cap`, never `account_cap` — that
+                # bare code is already `judge_lead`'s own gate check against
+                # CURRENTLY ACTIVE people (`gate:account_cap`), a different
+                # question from this batch's own bookkeeping. `PREFLIGHT_CODE`
+                # maps this one to `preflight:account_cap`.
+                failures.append(("batch_account_cap",
+                                 f"{active_here} already active + {len(admitted)} kept this "
+                                 f"batch at {company_name} would exceed the account cap "
+                                 f"({account_state.ACCOUNT_CAP})"))
             elif not failures and not lead.blocked:
-                kept[company_id] = lead
+                admitted.append(lead)
 
             if Attio.value(lead.person, "email_verification") == "Catch-all":
                 ca_first = catch_all_kept.get(company_id)

@@ -474,6 +474,71 @@ def test_judge_lead_hook_approval() -> None:
           judge_lead(not_needed, icp=_ICP, in_campaigns=set(), gates=gates), ([], []))
 
 
+# -------------------------------------------------------- batch account cap
+
+def test_judge_batch_account_cap_and_slice_collision() -> None:
+    """`judge_batch`'s own same-run bookkeeping (2026-09-15, replacing the
+    old `one_per_company` — one slot per company per run — with the account
+    rule: up to `account_state.ACCOUNT_CAP` people per account per run,
+    each a distinct slice). This is deliberately a DIFFERENT check from
+    `judge_lead`'s `gate:account_cap`/`gate:slice_active`, which compare a
+    single lead against CURRENTLY ACTIVE people from `Gates.account_views`
+    — this one compares batch-mates against EACH OTHER and, when an account
+    view is supplied, against that account's already-active headcount too.
+    """
+    co = _company("co-batchcap")
+
+    def lead(rid, slice_, **kw):
+        return Lead(person=_person(rid, email=f"{rid}@x.example", company="co-batchcap",
+                                   slice=slice_, **kw), company=co)
+
+    # 4 people, 4 distinct slices, no Gates at all: all four pass.
+    four = [lead("p-1", "Ops/L2/sales"), lead("p-2", "Ops/L3/sales"),
+           lead("p-3", "Ops/L4/sales"), lead("p-4", "Leasing/L2/sales")]
+    v = judge_batch(four, icp=_ICP, membership={}, gates=None)
+    check("4 distinct slices at one company all pass", v["failures"], [])
+
+    # A 5th, still a distinct slice: held account_cap (4 already kept, no
+    # room left), never slice_collision (nothing it collides with).
+    five = four + [lead("p-5", "Leasing/L3/sales")]
+    v = judge_batch(five, icp=_ICP, membership={}, gates=None)
+    check("5th distinct-slice lead held account_cap",
+          [(f["record_id"], f["code"]) for f in v["failures"]],
+          [("p-5", "batch_account_cap")])
+    check("account_cap names the cap", "4" in v["failures"][0]["reason"], True)
+
+    # Two leads, the SAME slice: the second is held slice_collision, not
+    # account_cap — there is room (only 1 kept), the slices just agree.
+    pair = [lead("p-a", "Ops/L2/sales"), lead("p-b", "Ops/L2/sales")]
+    v = judge_batch(pair, icp=_ICP, membership={}, gates=None)
+    check("same slice: the second is held slice_collision",
+          [(f["record_id"], f["code"]) for f in v["failures"]],
+          [("p-b", "slice_collision")])
+    check("slice_collision names the slice and the kept address",
+          ("Ops/L2/sales" in v["failures"][0]["reason"],
+           "p-a@x.example" in v["failures"][0]["reason"]), (True, True))
+
+    # No slice on either side never collides — two unclassified people at
+    # the same company both pass (there's room under the cap).
+    unclassified = [lead("p-u1", None), lead("p-u2", None)]
+    v = judge_batch(unclassified, icp=_ICP, membership={}, gates=None)
+    check("two unset-slice leads never collide", v["failures"], [])
+
+    # An account with 2 already active (Gates.account_views supplied):
+    # admits 2 more distinct-slice leads, then holds the 3rd on account_cap.
+    view2 = _account_view("In sequence", reason="2 active",
+                          active_person_ids=("a1", "a2"))
+    gates2 = Gates(today=TODAY, account_views={"co-batchcap": view2})
+    three_more = [lead("p-6", "Ops/L2/sales"), lead("p-7", "Ops/L3/sales"),
+                 lead("p-8", "Ops/L4/sales")]
+    v = judge_batch(three_more, icp=_ICP, membership={}, gates=gates2)
+    check("2 active + 2 new distinct slices: both admit, the 3rd is capped",
+          [(f["record_id"], f["code"]) for f in v["failures"]],
+          [("p-8", "batch_account_cap")])
+    check("reason counts the already-active headcount",
+          "2 already active" in v["failures"][0]["reason"], True)
+
+
 # --------------------------------------------------------------- lead cap
 
 def test_judge_batch_lead_cap() -> None:
@@ -513,16 +578,17 @@ def test_judge_batch_catch_all_cap() -> None:
     the batch-level rules ever see it.
 
     The first Catch-all lead at a company passes every other check, so it
-    claims BOTH `kept` (the general one-person-per-company slot) and
-    `catch_all_kept` (the Catch-all-specific one) — `kept` does not
-    distinguish by verification quality. The second Catch-all lead at the
-    same company therefore fails `one_per_company` AND `catch_all_cap`
-    together; `PREFLIGHT_PRECEDENCE` puts `catch_all_cap` first, so that is
-    the code a real run stops it under (see `test_gate_fixture_all_codes_
-    reachable`). Whether a company should be able to keep one Verified lead
-    AND one Catch-all lead in the same run (two distinct slots, per this
-    module's own `catch_all_kept` comment) is a separate, unresolved design
-    question — untouched here since no confirmed finding asked for it.
+    claims BOTH `kept` (the account-cap slot — one of up to
+    `account_state.ACCOUNT_CAP`, since 2026-09-15) and `catch_all_kept` (the
+    Catch-all-specific one) — `kept` does not distinguish by verification
+    quality. The second Catch-all lead at the same company has room under
+    the account cap (only 1 of 4 kept, no slice set on either so no
+    collision) and so fails ONLY `catch_all_cap` — the account-cap rule
+    itself has nothing to say about it. Whether a company should be able to
+    keep one Verified lead AND one Catch-all lead in the same run (two
+    distinct slots, per this module's own `catch_all_kept` comment) is a
+    separate, unresolved design question — untouched here since no confirmed
+    finding asked for it.
     """
     co = _company("co-catchall")
     first = Lead(person=_person("p-ca-a", email="ca-a@x.example", verified="Catch-all",
@@ -535,8 +601,8 @@ def test_judge_batch_catch_all_cap() -> None:
         return {f["code"] for f in v["failures"] if f["record_id"] == rid}
 
     check("the first Catch-all lead passes clean", codes_for("p-ca-a"), set())
-    check("the second fails both one_per_company and catch_all_cap",
-          codes_for("p-ca-b"), {"one_per_company", "catch_all_cap"})
+    check("the second has room under the account cap, fails only catch_all_cap",
+          codes_for("p-ca-b"), {"catch_all_cap"})
     check("catch_all_cap names the kept address",
           next(f["reason"] for f in v["failures"]
                if f["record_id"] == "p-ca-b" and f["code"] == "catch_all_cap"),
@@ -684,12 +750,17 @@ def test_report_capacity_and_lead_cap() -> None:
 
 def test_reasons_code_maps_cover_every_bare_code() -> None:
     """A guard against `preflight.py` and `reasons.py` drifting apart: every
-    bare code either module can produce must be a key in `PREFLIGHT_CODE` (or
-    be one of the two that predate the map and still fall back correctly),
+    bare code either module can produce must be a key in `PREFLIGHT_CODE`,
     and every state `ACCOUNT_STATE_TO_GATE_CODE` can return must itself be a
-    `PREFLIGHT_CODE` key."""
-    check("PREFLIGHT_PRECEDENCE has exactly 15 bare codes",
-          len(PREFLIGHT_PRECEDENCE), 15)
+    `PREFLIGHT_CODE` key. 16, not 15, since 2026-09-15: `one_per_company`
+    (one bare code) was replaced by `slice_collision` and
+    `batch_account_cap` (two), `judge_batch`'s own same-run bookkeeping for
+    the account-cap rule (`account_state.ACCOUNT_CAP` people per account,
+    distinct slices) — `batch_account_cap` is deliberately its own bare code,
+    not the pre-existing `account_cap` (which is `judge_lead`'s gate check
+    against currently ACTIVE people, a different question)."""
+    check("PREFLIGHT_PRECEDENCE has exactly 16 bare codes",
+          len(PREFLIGHT_PRECEDENCE), 16)
     check("every precedence code is a PREFLIGHT_CODE key",
           set(PREFLIGHT_PRECEDENCE) <= set(PREFLIGHT_CODE), True)
     check("every PREFLIGHT_CODE value is a real preflight reasons.py code",
@@ -783,7 +854,7 @@ def _resolve(stage, rid: str, verdict: dict) -> None:
 
 
 def _build_gate_fixture() -> tuple[Ledger, dict]:
-    """One `preflight` ledger stage producing every one of the thirteen
+    """One `preflight` ledger stage producing every one of the sixteen
     closed `preflight`/`gate:*` codes at least once — the WP6b half of
     `test_ledger_dispatch_stations`'s "every reachable reason has a
     fixture" walk, done here with hand-built `Lead`s and `Gates` so it
@@ -794,7 +865,7 @@ def _build_gate_fixture() -> tuple[Ledger, dict]:
     call with rows meant to pass or fail some other way — and the account
     state / stale verification / hook approval / catch-all rows need their
     own `Gates` (account_views, bench dates) that would be noise on the
-    six pre-WP6b codes' rows.
+    same-run-only codes' rows.
 
     Returns (ledger, notes) — `notes` documents the one code
     (`catch_all_cap`) that fires correctly but never wins ledger precedence
@@ -803,7 +874,11 @@ def _build_gate_fixture() -> tuple[Ledger, dict]:
     led = Ledger("ingest", vocabulary=REASONS, flag_vocabulary=FLAGS)
     stage = led.stage("preflight", input="route")
 
-    # ---- batch 1: the six pre-WP6b codes, gates=None (they don't need any) ----
+    # ---- batch 1: the same-run-only codes, gates=None (they don't need any) ----
+    # (`preflight:email/first_name/in_instantly/icp/hook`, plus the two
+    # 2026-09-15 account-rule codes below, `preflight:account_cap` and
+    # `preflight:slice_collision` — `judge_batch`'s own bookkeeping, counted
+    # purely within this run since no `Gates.account_views` is given.)
     email_lead = Lead(person=_person("p-fx-email", email=None), company=None)
     firstname_lead = Lead(person=_person("p-fx-firstname", first="Mitch Walters"), company=None)
     in_instantly_lead = Lead(person=_person("p-fx-ininstantly", email="fx-inst@x.example"),
@@ -815,14 +890,31 @@ def _build_gate_fixture() -> tuple[Ledger, dict]:
     hook_lead = Lead(person=_person("p-fx-hook", email="fx-hook@x.example",
                                     company="co-fx-hook", hook=None),
                      company=hook_co, needs_hook=True)
-    opc_co = _company("co-fx-opc")
-    opc_first = Lead(person=_person("p-fx-opc-a", email="fx-opc-a@x.example",
-                                    company="co-fx-opc"), company=opc_co)
-    opc_second = Lead(person=_person("p-fx-opc-b", email="fx-opc-b@x.example",
-                                     company="co-fx-opc"), company=opc_co)
+    # `preflight:account_cap` — `judge_batch`'s own same-run bookkeeping,
+    # replacing the old `one_per_company` (one slot) with the account rule
+    # (up to `account_state.ACCOUNT_CAP`, 4, per company per run). Five
+    # leads, distinct slices, gates=None (so the cap counts purely within
+    # this run) — the first four admit, the fifth is the one that hits it.
+    cap_co = _company("co-fx-batchcap")
+    batchcap_leads = [
+        Lead(person=_person(f"p-fx-batchcap-{i}", email=f"fx-batchcap-{i}@x.example",
+                            company="co-fx-batchcap", slice=s), company=cap_co)
+        for i, s in enumerate(("Ops/L2/sales", "Ops/L3/sales", "Ops/L4/sales",
+                               "Leasing/L2/sales", "Leasing/L3/sales"))
+    ]
+    # `preflight:slice_collision` — two leads at one company in the same run
+    # whose slices collide (`account_state.slices_collide`); the second is
+    # the one held.
+    coll_co = _company("co-fx-slicecoll")
+    coll_first = Lead(person=_person("p-fx-coll-a", email="fx-coll-a@x.example",
+                                     company="co-fx-slicecoll", slice="Ops/L2/sales"),
+                      company=coll_co)
+    coll_second = Lead(person=_person("p-fx-coll-b", email="fx-coll-b@x.example",
+                                      company="co-fx-slicecoll", slice="Ops/L2/sales"),
+                       company=coll_co)
 
     batch1 = [email_lead, firstname_lead, in_instantly_lead, icp_lead, hook_lead,
-             opc_first, opc_second]
+             *batchcap_leads, coll_first, coll_second]
     stage.arrive([l.record_id for l in batch1])
     membership = {"fx-inst@x.example": {"cid-other"}}
     verdict1 = judge_batch(batch1, icp=_ICP, membership=membership, gates=None)
@@ -909,10 +1001,21 @@ def _build_gate_fixture() -> tuple[Ledger, dict]:
     notes = {
         "catch_all_cap": (
             "gate:catch_all_cap now has a row (WP6b review fix): "
-            "p-fx-ca-a keeps the company's slot, p-fx-ca-b fails both "
-            "one_per_company and catch_all_cap, and PREFLIGHT_PRECEDENCE "
-            "resolves it to catch_all_cap. See "
+            "p-fx-ca-a keeps the company's Catch-all slot, p-fx-ca-b fails "
+            "catch_all_cap alone (2026-09-15: room under the account cap no "
+            "longer blocks it the way one_per_company used to). See "
             "test_judge_batch_catch_all_cap for the full account."
+        ),
+        "preflight:account_cap": (
+            "preflight:account_cap (2026-09-15, replacing one_per_company): "
+            "judge_batch's own same-run bookkeeping, up to "
+            "account_state.ACCOUNT_CAP distinct-slice people per company. "
+            "p-fx-batchcap-4 is the 5th at co-fx-batchcap."
+        ),
+        "preflight:slice_collision": (
+            "preflight:slice_collision (2026-09-15): two leads at "
+            "co-fx-slicecoll in the same run share a slice; p-fx-coll-b is "
+            "the second."
         ),
         "account_cap": (
             "gate:account_cap (review fix, 2026-09-15): an 'In sequence' "
@@ -1160,6 +1263,7 @@ TESTS = (
     test_judge_lead_account_cap_and_slice_active,
     test_judge_lead_stale_verification,
     test_judge_lead_hook_approval,
+    test_judge_batch_account_cap_and_slice_collision,
     test_judge_batch_lead_cap,
     test_judge_batch_catch_all_cap,
     test_check_leads_builds_gates_and_fetches_cap,
