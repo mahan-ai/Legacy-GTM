@@ -253,7 +253,7 @@ class CleanupClient(Instantly):
             # this into a `delete:api_error` stop and keeps going to the next
             # lead.
             raise RuntimeError(
-                f"instantly DELETE /leads/{lead_id} -> network error: {e.reason}"
+                f"instantly DELETE /leads/{lead_id} -> network error: {getattr(e, 'reason', e)}"
             ) from None
 
 
