@@ -1,0 +1,115 @@
+{
+  "date": "2026-09-16",
+  "label": "lambda-smartlead-smoke",
+  "headline_finding": "BLOCKED at the AWS account level, not a code/config bug. The gtm-ingest Lambda Function URL (AuthType=NONE, the design's required mode since Smartlead/Vercel call it anonymously) rejects EVERY anonymous request with a 403 AccessDeniedException from AWS's own Function URL front end, before the request ever reaches lambda_handler.py. Confirmed by CloudWatch: zero invocations logged for any of the four NONE-auth smoke requests below. A control diagnostic using AWS_IAM auth type + a valid SigV4-signed request from the same-account IAM user DID reach the function successfully (got the function's own JSON body back), proving the function, its code, its networking, and its resource policy statements are all otherwise correct. The failure is isolated specifically to the public/anonymous (Principal '*', FunctionUrlAuthType=NONE) invocation path -- consistent with an account- or org-level control on public Lambda Function URLs that is not visible via aws lambda get-policy, aws lambda get-account-settings, or aws organizations list-policies (checked: no custom SCP or RCP exists; Root has no policy types enabled). This needs an AWS account admin / support case, not a redeploy. AuthType was left at NONE (matching the required design) so Smartlead subscription in step 3 still targets the intended, permanent URL.",
+  "diagnostic_steps": [
+    "Deployed gtm-ingest via deploy.sh (see deploy section below) -- succeeded.",
+    "First smoke POST (valid k, no signature) returned HTTP 403 AccessDeniedException at the AWS edge, not the app-level 401 the design expects for a bad ?k=.",
+    "A bare GET to the Function URL root (no path, no query) also returned the same 403 AccessDeniedException -- rules out anything specific to the webhook path or query string.",
+    "Verified AuthType=NONE and the resource-based policy (Principal '*', Action lambda:InvokeFunctionUrl, Condition FunctionUrlAuthType=NONE) were both present and correctly shaped.",
+    "Deleted and recreated the Function URL config and permission from scratch (new URL: same 403).",
+    "Checked AWS Organizations for SCPs/RCPs that could impose this: none found; Root has zero policy types enabled.",
+    "Checked IAM Access Analyzer for external-access findings on the function: no analyzer configured.",
+    "Control test: switched AuthType to AWS_IAM temporarily, sent a SigV4-signed GET using the same-account IAM user's credentials via curl --aws-sigv4 -- got a real response FROM THE FUNCTION (its own {\"error\": \"unauthorized\"} JSON, its own CORS headers), status 401 from the app's own x-auth check. CloudWatch confirmed exactly one invocation in the window, RequestId 43e1c374-6fca-4c3b-85c8-11d8f3908b68, matching this call precisely.",
+    "Reverted AuthType back to NONE (the design's required mode) before running the four specified smoke requests below.",
+    "Ran the four specified smoke requests; all four got the same 403 AccessDeniedException. CloudWatch for the smoke window shows zero additional invocations -- only the earlier IAM-authenticated diagnostic call is logged."
+  ],
+  "deploy": {
+    "function": "gtm-ingest",
+    "region": "us-east-1",
+    "url_final": "https://wjuq2blptbd7leovnhzijxvwsm0yshlx.lambda-url.us-east-1.on.aws/",
+    "url_note": "Function URL config was deleted and recreated during diagnosis (new random subdomain); original URL from before this session was https://j4os5tz6l4daokuwizyrf2n27m0ouucd.lambda-url.us-east-1.on.aws/, which showed the identical 403 behavior before recreation.",
+    "LastModified": "2026-09-15T20:13:23.000+0000",
+    "CodeSha256": "M92dv4WtJdEz4FggmhzYNFB3Rb4wy2KSgH502yoCQB4=",
+    "env_var_names_present": ["APP_PASSWORD", "ATTIO_API_KEY", "INGEST_BUCKET", "INSTANTLY_API_KEY", "OPENROUTER_API_KEY", "OPENROUTER_MODEL", "SLACK_WEBHOOK_URL", "SMARTLEAD_API_KEY", "SMARTLEAD_WEBHOOK_SECRET", "WEBHOOK_SECRET"],
+    "deploy_script_bug_found": "deploy.sh's `aws lambda update-function-configuration --environment \"$ENVVARS\"` (shorthand syntax, a comma-separated Variables={...} string) fails to parse when a value contains an embedded '=' character -- INSTANTLY_API_KEY ends in base64 padding ('=='), which broke the AWS CLI's shorthand parser ('Expected: , received: EOF'). This is a pre-existing bug in deploy.sh, not something introduced this session. Worked around it operationally (per this session's 'do not edit code files' constraint) by calling `aws lambda update-function-configuration --environment file://env.json` directly with the identical variable set deploy.sh would have set, rather than editing the script. Flagging here for whoever owns deploy.sh next: shorthand --environment syntax is unsafe for any secret that can contain '=', ',', '{', or '}' -- the JSON-file form is the fix."
+  },
+  "requests": [
+    {
+      "seq": 1,
+      "description": "valid k, no signature header -- expected 200 with events:token_only_auth",
+      "method": "POST",
+      "path": "/webhook/smartlead?k=<redacted>",
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Request-Id": "smoke-<timestamp>-1"
+      },
+      "body_fixture": "tools/ingest/fixtures/smartlead/wp14-lambda-url-nosig.json (body field)",
+      "expected_status": 200,
+      "expected_flag": "events:token_only_auth",
+      "actual_status": 403,
+      "actual_body": {"Message": "Forbidden. For troubleshooting Function URL authorization issues, see: https://docs.aws.amazon.com/lambda/latest/dg/urls-auth.html"},
+      "actual_response_headers": {"x-amzn-ErrorType": "AccessDeniedException"},
+      "result": "FAILED -- blocked before reaching the app; see headline_finding"
+    },
+    {
+      "seq": 2,
+      "description": "identical body + identical X-Request-Id as req 1 -- expected duplicate no-op result (dedupe proof)",
+      "method": "POST",
+      "path": "/webhook/smartlead?k=<redacted>",
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Request-Id": "smoke-<timestamp>-1"
+      },
+      "expected_status": 200,
+      "expected_behavior": "no-op / already-seen result from the S3 seen-store dedupe",
+      "actual_status": 403,
+      "actual_body": {"Message": "Forbidden. For troubleshooting Function URL authorization issues, see: https://docs.aws.amazon.com/lambda/latest/dg/urls-auth.html"},
+      "result": "FAILED (same block) -- dedupe behavior could not be exercised; the S3SeenStore path was never reached"
+    },
+    {
+      "seq": 3,
+      "description": "wrong k -- expected 401",
+      "method": "POST",
+      "path": "/webhook/smartlead?k=<redacted-wrong-value>",
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Request-Id": "smoke-<timestamp>-3"
+      },
+      "expected_status": 401,
+      "actual_status": 403,
+      "actual_body": {"Message": "Forbidden. For troubleshooting Function URL authorization issues, see: https://docs.aws.amazon.com/lambda/latest/dg/urls-auth.html"},
+      "result": "INCONCLUSIVE for the app's own ?k= check -- request never reached lambda_handler.py, so the app-level 401 the design expects (`query.get('k') != WEBHOOK_SECRET`) was never exercised. The 403 seen here is AWS's own edge rejection, coincidentally also a 4xx but for an unrelated reason."
+    },
+    {
+      "seq": 4,
+      "description": "valid k, fake X-Smartlead-Signature: sha256=deadbeef, new X-Request-Id -- expected 200 with events:signature_unverified",
+      "method": "POST",
+      "path": "/webhook/smartlead?k=<redacted>",
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Request-Id": "smoke-<timestamp>-4",
+        "X-Smartlead-Signature": "sha256=deadbeef"
+      },
+      "expected_status": 200,
+      "expected_flag": "events:signature_unverified",
+      "actual_status": 403,
+      "actual_body": {"Message": "Forbidden. For troubleshooting Function URL authorization issues, see: https://docs.aws.amazon.com/lambda/latest/dg/urls-auth.html"},
+      "result": "FAILED -- blocked before reaching the app"
+    }
+  ],
+  "control_diagnostic": {
+    "description": "Isolates the failure to anonymous (NONE auth) invocation specifically, not the function/network/policy as a whole.",
+    "method": "GET",
+    "path": "/",
+    "auth": "AWS_IAM (temporarily switched), SigV4-signed via curl --aws-sigv4 using the deploy operator's own IAM user credentials",
+    "status": 401,
+    "body": {"error": "unauthorized"},
+    "note": "This 401 is the app's OWN x-auth check (lambda_handler.py's `if headers.get('x-auth') != PASSWORD`) firing normally -- proof the request reached and executed inside the function. CloudWatch RequestId 43e1c374-6fca-4c3b-85c8-11d8f3908b68 matches this call exactly and is the ONLY invocation logged in the entire diagnostic window.",
+    "auth_type_reverted_to": "NONE (matches design; the function is now back in its intended, documented public-URL configuration -- still blocked by the account-level issue described above)"
+  },
+  "cloudwatch": {
+    "log_group": "/aws/lambda/gtm-ingest",
+    "window": "last ~10 minutes from time of test",
+    "filter_pattern": "webhook",
+    "matching_lines": 0,
+    "all_lines_in_window": [
+      "INIT_START Runtime Version: python:3.12.mainlinev2.v34",
+      "START RequestId: 43e1c374-6fca-4c3b-85c8-11d8f3908b68 Version: $LATEST",
+      "END RequestId: 43e1c374-6fca-4c3b-85c8-11d8f3908b68",
+      "REPORT RequestId: 43e1c374-6fca-4c3b-85c8-11d8f3908b68 Duration: 2.02 ms Billed Duration: 610 ms Memory Size: 2048 MB Max Memory Used: 102 MB Init Duration: 607.46 ms"
+    ],
+    "interpretation": "The only invocation in the whole window is the AWS_IAM control diagnostic. None of the four NONE-auth smoke POSTs produced any log line at all -- conclusive proof they never reached the function."
+  },
+  "open_issue_for_luka": "The gtm-ingest Function URL cannot currently receive anonymous traffic at all (AuthType=NONE is required for Smartlead/Vercel to call it, since neither can sign AWS requests). This is an account-level block, not something this session's AWS permissions could locate or fix (no SCP, no RCP, no Access Analyzer finding visible). Needs either: AWS Support case asking why Function URLs with a public (Principal '*') resource policy are being denied at the edge despite a correctly-configured AuthType=NONE and matching condition key, or a look at the AWS root/management account for a newer Lambda-specific public-access-block setting not yet exposed in this CLI version (aws-cli/2.34.57). Until resolved, the webhook route is non-functional for its intended callers even though the Lambda itself, its code, and its environment are all correctly deployed."
+}

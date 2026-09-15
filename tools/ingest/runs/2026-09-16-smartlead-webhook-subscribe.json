@@ -1,0 +1,91 @@
+{
+  "date": "2026-09-16",
+  "label": "smartlead-webhook-subscribe",
+  "endpoint": "POST https://server.smartlead.ai/api/v1/webhook/create?api_key=<redacted>",
+  "attempts": 1,
+  "note_on_attempts": "First documented shape (event_type_map, association_type: user) succeeded on the first try -- no fallback shapes needed.",
+  "request_body_sent": {
+    "webhook_url": "https://wjuq2blptbd7leovnhzijxvwsm0yshlx.lambda-url.us-east-1.on.aws/webhook/smartlead?k=<redacted>",
+    "name": "gtm-hub attio ingress",
+    "association_type": "user",
+    "event_type_map": {
+      "EMAIL_SENT": true,
+      "EMAIL_REPLY": true,
+      "EMAIL_BOUNCE": true,
+      "LEAD_UNSUBSCRIBED": true,
+      "LEAD_CATEGORY_UPDATED": true,
+      "CAMPAIGN_STATUS_CHANGED": true
+    }
+  },
+  "response_status": 201,
+  "response_body": {
+    "ok": true,
+    "data": {
+      "id": {
+        "category_id_map": {},
+        "webhook_type": "NORMAL",
+        "id": 855794,
+        "name": "gtm-hub attio ingress",
+        "event_type": null,
+        "webhook_url": "https://wjuq2blptbd7leovnhzijxvwsm0yshlx.lambda-url.us-east-1.on.aws/webhook/smartlead?k=<redacted>",
+        "email_campaign_id": null,
+        "category_id": null,
+        "event_type_map": {
+          "EMAIL_SENT": true,
+          "EMAIL_REPLY": true,
+          "EMAIL_BOUNCE": true,
+          "LEAD_UNSUBSCRIBED": true,
+          "LEAD_CATEGORY_UPDATED": true,
+          "CAMPAIGN_STATUS_CHANGED": true
+        },
+        "client_id": null,
+        "user_id": 651020,
+        "selected_target": 1,
+        "created_at": "2026-09-15T20:21:07.642Z",
+        "updated_at": "2026-09-15T20:21:07.642Z"
+      }
+    }
+  },
+  "secret_like_fields_check": {
+    "keys_scanned_for": [
+      "secret",
+      "sign",
+      "token",
+      "hmac",
+      "key"
+    ],
+    "result": "none found",
+    "field_names_present_in_response": [
+      "category_id_map",
+      "webhook_type",
+      "id",
+      "name",
+      "event_type",
+      "webhook_url",
+      "email_campaign_id",
+      "category_id",
+      "event_type_map",
+      "client_id",
+      "user_id",
+      "selected_target",
+      "created_at",
+      "updated_at"
+    ],
+    "conclusion": "No signing secret or token was returned by the create-webhook response. Smartlead's signing-secret source remains undocumented and unresolved (matches context/research/smartlead-webhooks-2026-09-15.md Q1b). Nothing written to scratchpad secret file -- none was found."
+  },
+  "subscription_summary": {
+    "id": 855794,
+    "name": "gtm-hub attio ingress",
+    "association_type_confirmed_by": "user_id present (651020), client_id null, email_campaign_id null -- consistent with association_type: user (workspace-wide)",
+    "events_accepted": [
+      "EMAIL_SENT",
+      "EMAIL_REPLY",
+      "EMAIL_BOUNCE",
+      "LEAD_UNSUBSCRIBED",
+      "LEAD_CATEGORY_UPDATED",
+      "CAMPAIGN_STATUS_CHANGED"
+    ],
+    "webhook_type": "NORMAL"
+  },
+  "caveat": "This webhook now points at a Function URL that is currently blocked for anonymous callers by an AWS account-level issue -- see tools/ingest/runs/2026-09-16-lambda-smartlead-smoke.json. Every real Smartlead delivery to this subscription will 403 until that is resolved. The subscription itself is registered correctly and needs no re-creation once the AWS block is lifted."
+}
