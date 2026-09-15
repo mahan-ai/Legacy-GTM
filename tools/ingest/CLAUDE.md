@@ -146,7 +146,31 @@ checks (verified email, single first name, one person per company, not already
 in any Instantly campaign, ICP, `{{outreach_hook}}` present when the copy uses
 it). Refusal is per target: a failing campaign receives nobody, a failing lead
 is held and listed under `report.preflight`, a lead Instantly already holds is
-dequeued. The CLI exits 1 on any failure.
+dequeued.
+
+**The exit code is about the RUN, not about the checks** (`dispatch.verdict`,
+2026-09-15). The checks themselves are unchanged and still strict; what
+changed is what a non-zero exit means, because `loop.py` turns any non-zero
+child into `loop:dispatch_failed` and stops the day:
+
+| Situation | Exit | stderr |
+|---|---|---|
+| unbalanced ledger | 1 | the rendered ledger + `UNBALANCED: …` |
+| every routed campaign failed pre-flight | 1 | `PRE-FLIGHT FAILED: N campaign problem(s), M lead failure(s)` + one line per campaign |
+| lead failures and nobody routed (dry pushes count) | 1 | the same `PRE-FLIGHT FAILED` line |
+| some campaigns failed, the rest took the leads | **0** | `PRE-FLIGHT: N campaign problem(s) routed around: <names>` + one line per campaign |
+| leads held but others routed | **0** | `PRE-FLIGHT: M lead(s) held, R routed` |
+
+A campaign that fails is already routed around inside `execute` (its leads
+stop with `route:campaign_failed_preflight`), so hard-stopping the batch loop
+over it threw away a whole day of sends nobody was waiting on.
+
+The persisted run report carries the **whole** pre-flight verdict at
+`report.preflight` (campaigns with their `failures`, leads, `lead_cap`,
+`capacity`), so "which campaign broke and why" is answerable from
+`tools/ingest/runs/<date>-<label>.json` without re-running a three-minute
+sweep. Before 2026-09-15 only `lead_cap`/`capacity` survived to disk and the
+campaign failures died with the terminal scrollback.
 
 Both new scripts obey the ledger law from `context/process/e2e-tests.md`:
 arrived = moved on + stopped, a closed reason vocabulary per stage, and a
@@ -431,6 +455,24 @@ partial state, and enrollment history blocks re-entry.
   today (sources.py) — the research pass writes it directly to Attio for
   everything else, so most ingested rows simply don't have it yet, same as
   before the research pass ran for `schema.backfill_slice`.
+- **Fixed 2026-09-15 — a finder row's own `slice` column was trusted
+  whole, so a two-token `function/level` slice (no approach) slipped
+  through as if it were complete.** The bug directly above fixed the
+  hardcoded `"sales"` fallback in `enrich.slice_for_row` itself, but left
+  the `if row.slice: return row.slice, None` fast path unguarded — and a
+  finder run with no `--demand` file now legitimately emits exactly that
+  two-token slice (`tools/finder/rank.py`, `_select_approach`: no demand
+  means the approach is genuinely unknown, not a default). Passed through
+  unchanged, it would have written a malformed, unroutable slice to Attio
+  instead of the hardcoded-but-complete one this file already fixed once.
+  `slice_for_row` now only trusts a source `slice` with three non-empty
+  tokens (function AND level AND approach); anything shorter — including
+  blank — falls through to the same `row.outreach_track` derivation every
+  other slice-less row gets, landing on the existing
+  `enrich:slice_no_outreach_track` flag rather than a new code. `row.
+  target_level`/`row.role_type` are separate CSV columns and land either
+  way. Rows 13-14 of `fixtures/finder_sample.csv` and
+  `test_enrich_slice`'s row13/row14 checks are the regression lock.
 - **Attio's `domains` attribute rejects the IANA reserved TLDs** — `.example`,
   `.test`, `.invalid` all 400 with `"Invalid domain value"` on any query or
   write, even though they're the standard placeholder domains (RFC 2606).
@@ -450,6 +492,19 @@ partial state, and enrollment history blocks re-entry.
   move (webhooks), so the gap is invisible until someone opens the Emails tab.
 - **Both of the above are enforced by `preflight.py`**: a campaign failing
   either receives nobody, and its segments stay queued until it is fixed.
+- **A campaign cloned by `campaign_reconcile.py` is born in Draft (status 0)
+  and Draft campaigns never send** — Instantly accepts the leads and holds
+  them. Pre-flight refuses them (`status is Draft (0); must be Active (1) or
+  Paused (2)`), which is correct and must not be relaxed: a clone can carry a
+  perfect 57-inbox pool, the crm@ BCC and real copy and still be Draft, which
+  is exactly what three of the 35 campaigns were on 2026-09-15
+  (`sales/Ops/L2/Manager/11-250/triage-escalation`,
+  `sales/Ops/L2/Manager/11-250/owner-reporting`,
+  `content/Ops/L2/Manager/11-250/content`). The fix is one activate per
+  campaign in Instantly, never a code change — and **any campaign PATCH,
+  a rename included, pauses an active campaign**, so activate as the last
+  step after any edit and re-check with
+  `python3 -m tools.ingest.preflight CAMPAIGN_ID`.
 
 - **The campaign update route is `PATCH /api/v2/campaigns/{id}`.** POST and
   PUT both 404. Changing a step delay means sending the WHOLE `sequences`

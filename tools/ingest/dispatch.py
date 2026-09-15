@@ -578,6 +578,15 @@ class Dispatcher:
                 "already_in_instantly": rep.get("already_in_instantly", 0),
                 "lead_cap": pf.get("lead_cap"),
                 "capacity": pf.get("capacity"),
+                # The whole pre-flight verdict, campaigns included, rides into
+                # the persisted file (2026-09-15): the printed report carried
+                # `preflight.campaigns` but the file on disk only ever kept
+                # `lead_cap`/`capacity`, so "which campaign failed and why"
+                # died with the terminal scrollback and the only way to answer
+                # it later was a three-minute re-run. `lead_cap`/`capacity`
+                # stay where they are — anything already reading them keeps
+                # working.
+                "preflight": pf,
                 "planner_writeback": rep.get("planner_writeback"),
             }
             kwargs = dict(tool="ingest", label=label, ledger=led, started=started,
@@ -971,6 +980,65 @@ def _sample_titles(seg: Segment, n: int = 5) -> list[str]:
 
 # ───────────────────────────────────────────────────────────────────────── cli
 
+def verdict(report: dict) -> tuple[int, list[str]]:
+    """The CLI's exit code for one finished `execute` report, plus the lines
+    it should write to stderr. Pure: no printing, no I/O, so the rule itself
+    has fixture tests (`test_ingest.test_dispatch_exit_codes`).
+
+    THE RULE (2026-09-15). `execute` already routes AROUND a failed campaign:
+    the leads bound only for it stop with `route:campaign_failed_preflight`
+    and everything else is pushed. Exiting 1 on that made the day's batch loop
+    hard-stop over a campaign nobody was waiting on. So exit 1 only when:
+
+      * the run is UNBALANCED — the ledger law, never negotiable; or
+      * pre-flight failed AND nothing could be routed at all, which is
+        either every routed campaign failing (nobody has anywhere to go) or
+        lead failures with zero pushes (dry pushes count — a dry run routes
+        into `routed`, `pushed` stays 0 by construction).
+
+    Anything else balanced is a partial day, which is a normal day: exit 0,
+    and say on stderr which campaigns were routed around so the problem is
+    still loud. The CHECKS THEMSELVES ARE UNCHANGED — this only decides what
+    the exit code means; who gets pushed was already decided upstream.
+    """
+    lines: list[str] = []
+    unbalanced = not report.get("balanced", True)
+    if unbalanced:
+        rendered = report.get("ledger_rendered", "")
+        if rendered:
+            lines.append(rendered)
+        lines.append("UNBALANCED: " + "; ".join(report.get("unbalanced", [])))
+
+    pf = report.get("preflight") or {}
+    campaigns = pf.get("campaigns") or {}
+    lead_failures = (pf.get("leads") or {}).get("failures") or []
+    failed = [(cid, c) for cid, c in campaigns.items() if c.get("failures")]
+    n_campaign = sum(len(c.get("failures") or []) for c in campaigns.values())
+    # A dry run never pushes (`pushed` is 0 by construction), so `routed` —
+    # the count of people enroll-and-pushed, dry or not — is what "something
+    # got through" means on both paths.
+    moved = (report.get("routed") or 0) or (report.get("pushed") or 0)
+    every_campaign_failed = bool(campaigns) and not any(c.get("ok") for c in campaigns.values())
+    hard_stop = every_campaign_failed or (bool(lead_failures) and not moved)
+
+    def _detail(cid: str, c: dict) -> str:
+        return f"  - {c.get('name') or cid} ({cid}): " + "; ".join(c.get("failures") or [])
+
+    if hard_stop:
+        lines.append(f"PRE-FLIGHT FAILED: {n_campaign} campaign problem(s), "
+                     f"{len(lead_failures)} lead failure(s); see report.preflight")
+        lines.extend(_detail(cid, c) for cid, c in failed)
+    else:
+        if failed:
+            names = ", ".join(f"{c.get('name') or cid}" for cid, c in failed)
+            lines.append(f"PRE-FLIGHT: {n_campaign} campaign problem(s) routed around: {names}")
+            lines.extend(_detail(cid, c) for cid, c in failed)
+        if lead_failures:
+            lines.append(f"PRE-FLIGHT: {len(lead_failures)} lead(s) held, "
+                         f"{moved} routed; see report.preflight")
+    return (1 if unbalanced or hard_stop else 0), lines
+
+
 def main(argv: list[str] | None = None) -> int:
     """Local mirror of the two Lambda routes, for testing without a deploy.
 
@@ -1015,20 +1083,10 @@ def main(argv: list[str] | None = None) -> int:
             print(f"\nDRY RUN — {d.attio.writes_skipped} Attio writes and "
                   f"{d.instantly.pushes_skipped} Instantly pushes suppressed. "
                   f"Re-run with --apply to commit.")
-        failed = False
-        if not report.get("balanced", True):
-            print(report.get("ledger_rendered", ""), file=sys.stderr)
-            print("UNBALANCED: " + "; ".join(report.get("unbalanced", [])), file=sys.stderr)
-            failed = True
-        pf = report["preflight"]
-        if not pf["ok"]:
-            n_campaign = sum(len(c["failures"]) for c in pf["campaigns"].values())
-            print(f"PRE-FLIGHT FAILED: {n_campaign} campaign problem(s), "
-                  f"{len(pf['leads']['failures'])} lead failure(s); see report.preflight",
-                  file=sys.stderr)
-            failed = True
-        if failed:
-            return 1
+        code, lines = verdict(report)
+        for line in lines:
+            print(line, file=sys.stderr)
+        return code
     return 0
 
 
