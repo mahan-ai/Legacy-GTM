@@ -1683,6 +1683,42 @@ a review of this package, and where each one landed:
   is a schema change (`schema.py apply`, create-only) outside a review
   fix's scope — flagged here, not guessed at.
 
+**`enrollment_repair.py` — closing the 2026-09-15 cohort's 55 dead
+Instantly enrollments (audit + dry plan only; `--apply` never run).**
+`Dispatcher._enroll_and_push` writes the `campaign_enrollments` row BEFORE
+`provider.add_lead(...)` — so the 09-15 whole-loop push, which Instantly
+403'd on every one of 55 leads (`tools/ingest/runs/2026-09-15-cohort-go.json`,
+lead-limit reached), left 55 rows at `outcome=Active` with a real
+`instantly_campaign_id` and no send behind them, and 22 of the 25 pinned
+cohort accounts (`tools/planner/runs/2026-09-15-cohort.txt`) reading `In
+sequence` in the planner as a result.
+`python3 -m tools.ingest.enrollment_repair --cohort <path> --failed-run
+<dispatch report> --label <x>` (dry by default; `--selftest` for fixtures)
+plans closing every one of the 55 to `outcome = "Never sent"` — a real
+select option the orchestrator added via `schema.py apply` alongside this
+module, not an invented one; never `"Paused"`, which `screen.py` treats the
+same as `Active` (still in-campaign) — and releasing the 22 real accounts
+(`sweep_state = Available`, `next_sweep` cleared). **Load-bearing caveat,
+proven by simulating the exact planned writes against real fetched data,
+not asserted:** this write does NOT and cannot flip `tools/planner/
+accounts.py`'s live gate before 2026-09-22. `account_state.account_view`
+computes `In sequence` from the RECENCY of `enrolled_date`/`first_sent`/
+`replied_date`/`last_contacted` — never from `outcome`, and it reads the
+company's stored `sweep_state` only to detect `Blocked`. The write is
+correct bookkeeping (matches the precedent `events._campaign_completed`/
+`_engage` already set) and makes a second run of this tool a true no-op,
+but the accounts stay computed `In sequence` until `enrolled_date`
+(2026-09-15) ages past the 7-day `REPLY_WINDOW_DAYS` regardless — touching
+`enrolled_date` itself would fix the live gate but is a different, riskier
+write (the field `01-crm-schema.md` calls "the memory screening trusts")
+and is outside this module's authorized write set. Also worth knowing:
+6 of the 22 real accounts already carried a STALE `sweep_state=Available`
+on the company record (pre-existing, unrelated to this incident) even
+though their computed state was `In sequence` — the module's idempotency
+check keys off whether an account has a FRESH close this run, never off
+the stored field alone, precisely so a stale value never wrongly skips a
+real release.
+
 ## docs/
 
 | File | What it is |
@@ -1887,3 +1923,62 @@ findings, and where each landed:
   and `test_connect_detects_unsafe_bcc_write_and_stops_writing_it`, both
   built on a new `_Recorder(bcc_overwrite_emails=...)` mode that simulates
   exactly this bug.
+
+## The cutover checklist (WP15)
+
+`tools/ingest/cutover.py` rebuilds the WP15 go checklist as a real,
+repeatable tool — its earlier generator lived in a scratchpad and is gone,
+leaving only its output (`tools/ingest/runs/2026-09-15-cutover-checklist.json`).
+This is the same ten items, evaluated LIVE every time, so the operator swarm
+(`context/process/09-agent-operator.md`) can print the checklist any day
+without re-deriving it by hand.
+
+```bash
+python3 -m tools.ingest.cutover                    # dry, default label
+python3 -m tools.ingest.cutover --label first       # tools/ingest/runs/<date>-cutover-first.json
+python3 -m tools.ingest.cutover --strict            # exit 1 when go is False, not just unbalanced
+python3 -m tools.ingest.cutover --selftest          # fixtures only, no network
+```
+
+**Read-only, unconditionally** — there is no `--apply` flag in this file at
+all; it never activates a campaign, pushes a lead, edits `.env`, or writes
+the sheet. One ledger stage, `checklist`, one row per go item; a row that
+isn't `ok` stops with a closed reason naming who owns the fix
+(`reasons.CUTOVER_REASONS`): `cutover:blocked_jay` (mailboxes/credentials —
+the fleet and warmup-age items), `cutover:blocked_luka` (only Luka edits
+`.env`, creates `SLACK_WEBHOOK_URL`, or records the go), `cutover:blocked_
+orchestrator` (a redeploy, a `schema apply`, an export — the operator can do
+it itself), `cutover:failing` (the check ran and came back red).
+`cutover:unverified` is a FLAG (`reasons.CUTOVER_FLAGS`), never a stop — a
+row that couldn't be evaluated live still passes the ledger, but the
+report's top-level `go` boolean (true only when every row is literally
+`ok`) still counts it as not ready.
+
+- **Routing (item 3) keys its ok/not-ok on ROUTING, not CONFIGURED** —
+  `campaign_reconcile --routing-only`'s own distinction
+  (`routing_verdict`'s docstring): a routing-correct, not-yet-sendable tab
+  (every row failing only `check:not_configured`, i.e. no senders yet) is
+  `cutover:blocked_jay`, not `cutover:failing` — that is WP12's documented,
+  expected state while WP13's fleet is empty, and conflating it with a real
+  routing defect (a bad name, a missing id, mismatched copy) would hide the
+  actual bug class this item exists to catch.
+- **The webhook read (item 5) is wrapped and undocumented, live-confirmed
+  2026-09-16 against subscription 855794.** `GET /webhook/{id}` returns
+  `{"ok": true, "data": {...}}`, not the fields at top level; `event_type_map`
+  is `{EVENT_NAME: bool}`, not a list; there is no literal `association_type`
+  string on read, only a numeric `selected_target` — this subscription was
+  created with `association_type: "user"` (decisions.md 2026-09-15 23:51)
+  and reads back `selected_target: 1`, so `1` is treated as `"user"` on that
+  one confirmed data point, not a documented mapping. Zero deliveries in the
+  last 24h is `cutover:unverified` (no traffic yet, the fleet is empty), not
+  `cutover:failing` — a real config problem (wrong host, wrong association,
+  a missing required event) still is.
+- **Item 4 and item 10 share one fleet read** (`_Ctx.fleet`, memoized) —
+  `SmartleadProvider.accounts(warmup_stats=True)` is not called twice per
+  run. Item 4 is `fleet.smartlead_pool`'s own bar (reputation included);
+  item 10 is the age gate alone (`days_in_warmup >= 14`), independent of
+  reputation, per this unit's own instruction.
+- **`--selftest` lives inside this file, not a sibling `test_cutover.py`** —
+  this package's allowed file list was `cutover.py` alone. It exercises
+  `run()`'s own plumbing (the ledger, the flag/stop split, `go`, balance)
+  against fake check functions, never the ten real live checks.

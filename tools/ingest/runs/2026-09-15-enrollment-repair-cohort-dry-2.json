@@ -1,0 +1,1677 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-09-15-enrollment-repair-cohort-dry-2",
+ "label": "enrollment-repair-cohort-dry-2",
+ "started": "2026-09-15T23:28:34Z",
+ "ended": "2026-09-15T23:28:39Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "enrollments",
+   "arrived": 55,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "0e282494-8924-4e2b-a29a-fdf7796ad475",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "0e576f4f-7561-4896-ac09-0fe46a4e75aa",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "146eabb8-de09-4392-b440-e3a0a42c8936",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "15f1b3c7-27b8-4428-a60e-c3c8b9699ec0",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "15f2f739-62e6-4756-b57c-3ff529dc0eca",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "168d35da-7391-4cbb-9c06-d4aa099e50e4",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "199bbb0c-dd39-4a27-baa5-a7dbe32fd50c",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "19cb4902-c657-4fba-82e8-13e491cd1ab3",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "19dccf59-92ce-411b-9da4-744d5203c641",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "1c6aea18-4e65-4dbf-962d-b693c4e97d6d",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "1cb69a78-e4ca-40d0-8067-e1054e57f7d0",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "1ebeaee0-fda6-40b4-ac1b-5df5561d147c",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "2079e533-b749-47ef-a22a-6382596a60d0",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "2b19df2d-5552-4113-87b8-d33710e3b4e3",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "3aa6aec8-d710-4c9a-bd88-681b46793a2e",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "3bf974f6-12b0-4045-abd3-fcc929557aea",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "4638bf6a-15e0-4d8a-a848-f52e453a8c4d",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "58758b8d-d95a-4a9e-909d-bafdb7173367",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "5aa9c495-889b-4f15-af62-1c24ce30faa4",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "6368257d-68b7-4be9-8776-17cd0b56ae3f",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "66eb5b26-2745-4db4-abc0-63ec28c85bad",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "754f6a82-8f42-4b69-9dca-90d139b435d3",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "826dbf85-6787-4e07-a7f2-6888115a5eaa",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "84af09f9-c68b-4c36-bb2b-4319d0e4de5a",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "8e0d21a0-493c-435d-8cfe-dfd18ef50826",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "8e892ece-12e5-40cd-ad9a-442bba4f704a",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "8fd29727-fe7d-466f-85ee-0921f01fe4b6",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "966a0890-3c1c-437b-8b61-1c261d57e0e4",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "9f44eb11-a46c-400a-a07b-abee61d367f6",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "a6ff2673-c1ee-4877-919f-7daa6b62b3bf",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "a91b0e73-6858-4065-9712-3802f5fb736b",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "a9ef34bc-9824-445d-aa53-3a77e9d22408",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "ab36ed6a-ee0b-40bf-b9a5-e6f4b8a8c83e",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "b3994b86-457d-4051-a322-93263fbf6d7d",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "b8d205ba-1d12-41f3-a77c-c83310df3e8a",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "bb260d5b-6173-4d1e-bad2-020bed86ba62",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "bc72e5ae-d7ab-4d45-bcb8-545fbe2e7227",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "bf254bc4-bc34-4210-8ec9-e31021fc48f1",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "c182d2fe-5431-4e6e-a0ea-6a161edd7424",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "c18564bd-f65a-40dc-9fb5-f9a5d724a451",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "c787c472-2e96-41f9-9e8c-10f3fbaf3ffe",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "ca18961b-7de5-446b-bf10-e34f38a5b098",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "d62236c7-0f3f-4ddc-9350-3f129f2851b3",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "d81c6bf2-6167-4b36-97c3-c833c858b6f8",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "db2fa950-fc9a-43d3-a466-4058a6aee9fc",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "e05e6a67-b79b-4166-9717-c2949257cf53",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "e3fb3872-0d20-4cba-860e-621557a2f957",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "e51e80c4-e8e7-4918-b9ba-673424de0f60",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "e6195d16-0bae-4743-8934-4876dad191ba",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "e836fb6d-da28-4807-bf2d-846baedbfcb6",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "ebc2de67-94dc-4ea4-ba5f-84f04d83f481",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "ed9c86ce-4c6f-4a74-a061-0f001439501c",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "efe5fb9a-4717-445a-93e1-f3d8e02b820d",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "f8952471-8532-48d5-a170-73f4c6b8fc76",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    },
+    {
+     "id": "feb6f944-204f-4725-a09f-8d119fef2d36",
+     "reason": "repair:already_closed",
+     "detail": "outcome='Never sent'"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "accounts",
+   "arrived": 25,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "0da96d5a-46cb-4ab1-9146-36a533d5da74",
+     "reason": "repair:still_available",
+     "detail": "{\"computed_state\": \"Available\", \"computed_reason\": \"11 verified emailable\", \"stored_sweep_state\": null, \"active_person_ids\": []}"
+    },
+    {
+     "id": "178fc20c-e70d-4aa0-b83e-7d34e29e202a",
+     "reason": "repair:still_available",
+     "detail": "{\"computed_state\": \"Available\", \"computed_reason\": \"12 verified emailable\", \"stored_sweep_state\": null, \"active_person_ids\": []}"
+    },
+    {
+     "id": "0746b4e7-914e-4cf4-8480-b530a44e93db",
+     "reason": "repair:still_available",
+     "detail": "{\"computed_state\": \"Available\", \"computed_reason\": \"13 verified emailable\", \"stored_sweep_state\": null, \"active_person_ids\": []}"
+    },
+    {
+     "id": "208fe961-3c07-4035-a0be-32d04286b1f4",
+     "reason": "repair:still_available",
+     "detail": "{\"computed_state\": \"Available\", \"computed_reason\": \"11 verified emailable\", \"stored_sweep_state\": \"Available\", \"active_person_ids\": []}"
+    },
+    {
+     "id": "8f83c7be-cd13-4de8-afe4-6b561c0023f8",
+     "reason": "repair:still_available",
+     "detail": "{\"computed_state\": \"Available\", \"computed_reason\": \"13 verified emailable\", \"stored_sweep_state\": \"Available\", \"active_person_ids\": []}"
+    },
+    {
+     "id": "17838d43-32ee-45a7-ab05-cc1e6ed89c2f",
+     "reason": "repair:still_available",
+     "detail": "{\"computed_state\": \"Available\", \"computed_reason\": \"12 verified emailable\", \"stored_sweep_state\": null, \"active_person_ids\": []}"
+    },
+    {
+     "id": "241294fd-cef8-4610-9765-c8a88af0687a",
+     "reason": "repair:still_available",
+     "detail": "{\"computed_state\": \"Available\", \"computed_reason\": \"9 verified emailable\", \"stored_sweep_state\": null, \"active_person_ids\": []}"
+    },
+    {
+     "id": "16c6aa38-d096-4fe6-83b8-1da4ed5fa7d7",
+     "reason": "repair:still_available",
+     "detail": "{\"computed_state\": \"Available\", \"computed_reason\": \"11 verified emailable\", \"stored_sweep_state\": null, \"active_person_ids\": []}"
+    },
+    {
+     "id": "149f4b7f-3a64-49fd-bd66-1858f098e03c",
+     "reason": "repair:still_available",
+     "detail": "{\"computed_state\": \"Available\", \"computed_reason\": \"9 verified emailable\", \"stored_sweep_state\": null, \"active_person_ids\": []}"
+    },
+    {
+     "id": "0a7eb53f-fe30-4533-a86f-8821a6a06eea",
+     "reason": "repair:still_available",
+     "detail": "{\"computed_state\": \"Available\", \"computed_reason\": \"9 verified emailable\", \"stored_sweep_state\": null, \"active_person_ids\": []}"
+    },
+    {
+     "id": "00d2c4d1-2845-43bf-a360-22fc92ef0d24",
+     "reason": "repair:still_available",
+     "detail": "{\"computed_state\": \"Available\", \"computed_reason\": \"9 verified emailable\", \"stored_sweep_state\": null, \"active_person_ids\": []}"
+    },
+    {
+     "id": "0da54f38-dca5-4aa2-b909-0967eb8f32e5",
+     "reason": "repair:still_available",
+     "detail": "{\"computed_state\": \"Available\", \"computed_reason\": \"9 verified emailable\", \"stored_sweep_state\": null, \"active_person_ids\": []}"
+    },
+    {
+     "id": "2077f5fd-b4a0-4778-a990-68f30feb1cfd",
+     "reason": "repair:still_available",
+     "detail": "{\"computed_state\": \"Available\", \"computed_reason\": \"10 verified emailable\", \"stored_sweep_state\": null, \"active_person_ids\": []}"
+    },
+    {
+     "id": "17224b3e-51b3-449b-8b09-828ccfa6dfe0",
+     "reason": "repair:still_available",
+     "detail": "{\"computed_state\": \"Available\", \"computed_reason\": \"11 verified emailable\", \"stored_sweep_state\": null, \"active_person_ids\": []}"
+    },
+    {
+     "id": "00a848fc-6fde-4cde-8e3e-2988302e328b",
+     "reason": "repair:still_available",
+     "detail": "{\"computed_state\": \"Available\", \"computed_reason\": \"6 verified emailable\", \"stored_sweep_state\": \"Available\", \"active_person_ids\": []}"
+    },
+    {
+     "id": "1ccab1eb-6473-487a-b328-37275e254616",
+     "reason": "repair:still_available",
+     "detail": "{\"computed_state\": \"Available\", \"computed_reason\": \"5 verified emailable\", \"stored_sweep_state\": null, \"active_person_ids\": []}"
+    },
+    {
+     "id": "1f2559af-83c2-4df2-94f7-fb8c69e7760c",
+     "reason": "repair:still_available",
+     "detail": "{\"computed_state\": \"Available\", \"computed_reason\": \"9 verified emailable\", \"stored_sweep_state\": \"Available\", \"active_person_ids\": []}"
+    },
+    {
+     "id": "25a6cc8b-a33d-43cd-b253-d6f7ca116644",
+     "reason": "repair:still_available",
+     "detail": "{\"computed_state\": \"Available\", \"computed_reason\": \"6 verified emailable\", \"stored_sweep_state\": \"Available\", \"active_person_ids\": []}"
+    },
+    {
+     "id": "0168202b-6c7c-40c8-bac7-c30beabc3cd7",
+     "reason": "repair:still_available",
+     "detail": "{\"computed_state\": \"Available\", \"computed_reason\": \"8 verified emailable\", \"stored_sweep_state\": null, \"active_person_ids\": []}"
+    },
+    {
+     "id": "0945a071-371b-41d5-8a09-cf708493dc3b",
+     "reason": "repair:still_available",
+     "detail": "{\"computed_state\": \"Available\", \"computed_reason\": \"7 verified emailable\", \"stored_sweep_state\": null, \"active_person_ids\": []}"
+    },
+    {
+     "id": "08ed539b-a691-4033-b01f-525acf2d020e",
+     "reason": "repair:still_available",
+     "detail": "{\"computed_state\": \"Available\", \"computed_reason\": \"7 verified emailable\", \"stored_sweep_state\": \"Available\", \"active_person_ids\": []}"
+    },
+    {
+     "id": "0d51b941-9c24-48cb-912b-b189805adbf8",
+     "reason": "repair:still_available",
+     "detail": "{\"computed_state\": \"Available\", \"computed_reason\": \"11 verified emailable\", \"stored_sweep_state\": null, \"active_person_ids\": []}"
+    },
+    {
+     "id": "14e9b088-e1c3-4b95-b5a3-d99f2333d6ac",
+     "reason": "repair:still_available",
+     "detail": "{\"computed_state\": \"Available\", \"computed_reason\": \"8 verified emailable\", \"stored_sweep_state\": null, \"active_person_ids\": []}"
+    },
+    {
+     "id": "1fc2994f-7872-49ec-a439-e09f03d42877",
+     "reason": "repair:still_available",
+     "detail": "{\"computed_state\": \"Available\", \"computed_reason\": \"9 verified emailable\", \"stored_sweep_state\": \"Available\", \"active_person_ids\": []}"
+    },
+    {
+     "id": "102fb5fe-beed-4eb3-920f-02f8f3610e4c",
+     "reason": "repair:still_available",
+     "detail": "{\"computed_state\": \"Available\", \"computed_reason\": \"7 verified emailable\", \"stored_sweep_state\": null, \"active_person_ids\": []}"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.005
+  },
+  {
+   "name": "people",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.005,
+  "by_stage": {
+   "enrollments": 0.0,
+   "accounts": 0.005,
+   "people": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "since": "2026-09-15",
+  "cohort_path": "tools/planner/runs/2026-09-15-cohort.txt",
+  "failed_run_path": "tools/ingest/runs/2026-09-15-cohort-go.json",
+  "failed_run_push_counts": {
+   "arrived": 55,
+   "passed": 0,
+   "stopped": 55
+  },
+  "never_sent_outcome": "Never sent",
+  "close_plan": [],
+  "release_plan": [],
+  "enrollments": [
+   {
+    "enrollment_id": "0e282494-8924-4e2b-a29a-fdf7796ad475",
+    "person_id": "0aaa1f46-4dd4-4708-9db9-00447f34966f",
+    "person_email": "gregw@pmcpropertygroup.com",
+    "company_id": "17838d43-32ee-45a7-ab05-cc1e6ed89c2f",
+    "campaign_name": "podcast/L4/Owner/11-250/podcast",
+    "instantly_campaign_id": "67ddb0cb-0c08-4829-a05d-6a653f47fe83",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:23:56.345276850Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "0e576f4f-7561-4896-ac09-0fe46a4e75aa",
+    "person_id": "7cf97c89-f4df-479e-ac3d-c4ee476a8638",
+    "person_email": "jeisenberg@lbpm.com",
+    "company_id": "0d51b941-9c24-48cb-912b-b189805adbf8",
+    "campaign_name": "sales/Ops/L3/Head/11-250/triage-escalation",
+    "instantly_campaign_id": "e291b272-b702-4d7d-aea0-65c7402bd079",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:23:59.391544825Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "146eabb8-de09-4392-b440-e3a0a42c8936",
+    "person_id": "8f11804a-93eb-4015-a973-06f6b8c806f5",
+    "person_email": "r.diaz@303rent.com",
+    "company_id": "208fe961-3c07-4035-a0be-32d04286b1f4",
+    "campaign_name": "sales/Ops/L3/Head/11-250/owner-reporting",
+    "instantly_campaign_id": "f82b0b6c-949b-41e0-ae1f-52d7dcf40da8",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:23:00.905651769Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "15f1b3c7-27b8-4428-a60e-c3c8b9699ec0",
+    "person_id": "b618c30b-a0ee-4c0f-9a8a-4c79d6856bd9",
+    "person_email": "bpanczner@paradisemanagement.net",
+    "company_id": "102fb5fe-beed-4eb3-920f-02f8f3610e4c",
+    "campaign_name": "podcast/L4/Owner/11-250/podcast",
+    "instantly_campaign_id": "67ddb0cb-0c08-4829-a05d-6a653f47fe83",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:23:41.799910927Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "15f2f739-62e6-4756-b57c-3ff529dc0eca",
+    "person_id": "7a50db5f-4d8c-4ee0-abe1-74c826eba73b",
+    "person_email": "mollyl@surforsound.com",
+    "company_id": "08ed539b-a691-4033-b01f-525acf2d020e",
+    "campaign_name": "sales/Ops/L2/Manager/11-250/owner-reporting",
+    "instantly_campaign_id": "de1410eb-72f9-4cc8-a6e8-5cb3f9e6a7fd",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:22:57.991038471Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "168d35da-7391-4cbb-9c06-d4aa099e50e4",
+    "person_id": "acafd43a-b543-4d65-a18e-bccfbb004278",
+    "person_email": "jwigser@dlcmgmt.com",
+    "company_id": "17224b3e-51b3-449b-8b09-828ccfa6dfe0",
+    "campaign_name": "mentorship/L4/Owner/11-250/mentorship",
+    "instantly_campaign_id": "98fdb0d1-7236-499d-9efd-561041d30ee0",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:23:24.560808388Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "199bbb0c-dd39-4a27-baa5-a7dbe32fd50c",
+    "person_id": "98ae140a-9c11-4ff2-8589-e16430968360",
+    "person_email": "william.ballew@tamresidential.com",
+    "company_id": "241294fd-cef8-4610-9765-c8a88af0687a",
+    "campaign_name": "sales/Maintenance/L3/Head/11-250/vendor-follow-up",
+    "instantly_campaign_id": "8d2e2e4f-c17a-45e4-a362-41f89207ddb1",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:23:14.152529026Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "19cb4902-c657-4fba-82e8-13e491cd1ab3",
+    "person_id": "adc5e7fc-d160-4623-9984-d0d1f409f87a",
+    "person_email": "jim@buildinggroup.com",
+    "company_id": "1fc2994f-7872-49ec-a439-e09f03d42877",
+    "campaign_name": "podcast/L4/Owner/11-250/podcast",
+    "instantly_campaign_id": "67ddb0cb-0c08-4829-a05d-6a653f47fe83",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:23:28.444830671Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "19dccf59-92ce-411b-9da4-744d5203c641",
+    "person_id": "70fbf108-5269-41dd-89a8-5587b2d455dc",
+    "person_email": "trayner@gallinacos.com",
+    "company_id": "149f4b7f-3a64-49fd-bd66-1858f098e03c",
+    "campaign_name": "content/Leasing/L2/Manager/11-250/content",
+    "instantly_campaign_id": "f824be26-62f7-40c0-ae37-021ac407e91f",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:24:05.164448803Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "1c6aea18-4e65-4dbf-962d-b693c4e97d6d",
+    "person_id": "28215327-e5b9-4bf6-80a2-b5ffb36393c7",
+    "person_email": "clewis@baymgmtgroup.com",
+    "company_id": "16c6aa38-d096-4fe6-83b8-1da4ed5fa7d7",
+    "campaign_name": "sales/Ops/L3/Head/11-250/triage-escalation",
+    "instantly_campaign_id": "e291b272-b702-4d7d-aea0-65c7402bd079",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:23:32.988385295Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "1cb69a78-e4ca-40d0-8067-e1054e57f7d0",
+    "person_id": "80d8f766-720d-4eda-bb15-c2f0b8c4b970",
+    "person_email": "johnkerr@yorkproperties.com",
+    "company_id": "0da54f38-dca5-4aa2-b909-0967eb8f32e5",
+    "campaign_name": "sales/Ops/L3/Head/11-250/triage-escalation",
+    "instantly_campaign_id": "e291b272-b702-4d7d-aea0-65c7402bd079",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:24:13.173872487Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "1ebeaee0-fda6-40b4-ac1b-5df5561d147c",
+    "person_id": "11e0ec13-8534-4ff3-a3f2-7574c9194928",
+    "person_email": "jessicas@pmcpropertygroup.com",
+    "company_id": "17838d43-32ee-45a7-ab05-cc1e6ed89c2f",
+    "campaign_name": "sales/Ops/L2/Manager/11-250/triage-escalation",
+    "instantly_campaign_id": "4b82a01f-04b7-4a3b-85db-b2b318d9c8f3",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:23:10.784231458Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "2079e533-b749-47ef-a22a-6382596a60d0",
+    "person_id": "6b4c0581-596e-4062-8e61-6b2c459377d6",
+    "person_email": "peterpace@yorkproperties.com",
+    "company_id": "0da54f38-dca5-4aa2-b909-0967eb8f32e5",
+    "campaign_name": "sales/Leasing/L3/Head/11-250/speed-to-lead",
+    "instantly_campaign_id": "271a6666-b062-481a-9524-d3e241accf0b",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:23:36.292632715Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "2b19df2d-5552-4113-87b8-d33710e3b4e3",
+    "person_id": "7c79a824-6575-4444-987c-2f606bc51d25",
+    "person_email": "jkremer@carrfour.org",
+    "company_id": "1ccab1eb-6473-487a-b328-37275e254616",
+    "campaign_name": "content/Ops/L2/Manager/11-250/content",
+    "instantly_campaign_id": "f512bfe2-8838-404f-9029-a79deeb25bd8",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:23:54.625987135Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "3aa6aec8-d710-4c9a-bd88-681b46793a2e",
+    "person_id": "265658ad-06a8-4f39-945e-6d3f15999bd0",
+    "person_email": "srusso@carrfour.org",
+    "company_id": "1ccab1eb-6473-487a-b328-37275e254616",
+    "campaign_name": "sales/Ops/L3/Head/11-250/triage-escalation",
+    "instantly_campaign_id": "e291b272-b702-4d7d-aea0-65c7402bd079",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:23:34.798524778Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "3bf974f6-12b0-4045-abd3-fcc929557aea",
+    "person_id": "5ac386eb-a08c-4ee0-9f2a-2c0d8e3911c9",
+    "person_email": "sberman@carrfour.org",
+    "company_id": "1ccab1eb-6473-487a-b328-37275e254616",
+    "campaign_name": "podcast/L4/Owner/11-250/podcast",
+    "instantly_campaign_id": "67ddb0cb-0c08-4829-a05d-6a653f47fe83",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:23:26.812956475Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "4638bf6a-15e0-4d8a-a848-f52e453a8c4d",
+    "person_id": "53793d95-2efb-48b6-b812-002efd0bdb4c",
+    "person_email": "georgeyork@yorkproperties.com",
+    "company_id": "0da54f38-dca5-4aa2-b909-0967eb8f32e5",
+    "campaign_name": "podcast/L4/Owner/11-250/podcast",
+    "instantly_campaign_id": "67ddb0cb-0c08-4829-a05d-6a653f47fe83",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:23:30.088491989Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "58758b8d-d95a-4a9e-909d-bafdb7173367",
+    "person_id": "5df5eb0d-3af2-48e1-bf79-95d170c4c384",
+    "person_email": "aifshin@dlcmgmt.com",
+    "company_id": "17224b3e-51b3-449b-8b09-828ccfa6dfe0",
+    "campaign_name": "podcast/L4/Owner/11-250/podcast",
+    "instantly_campaign_id": "67ddb0cb-0c08-4829-a05d-6a653f47fe83",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:23:05.214022540Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "5aa9c495-889b-4f15-af62-1c24ce30faa4",
+    "person_id": "4a273f46-8c30-4ba6-a533-4fb444525fc0",
+    "person_email": "marguerite@houst.com",
+    "company_id": "14e9b088-e1c3-4b95-b5a3-d99f2333d6ac",
+    "campaign_name": "sales/Ops/L2/Manager/11-250/owner-reporting",
+    "instantly_campaign_id": "de1410eb-72f9-4cc8-a6e8-5cb3f9e6a7fd",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:22:51.200863213Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "6368257d-68b7-4be9-8776-17cd0b56ae3f",
+    "person_id": "6bad8348-444f-4fc5-9b55-e79c6201f716",
+    "person_email": "nick@specialized247.com",
+    "company_id": "25a6cc8b-a33d-43cd-b253-d6f7ca116644",
+    "campaign_name": "sales/Ops/L3/Head/11-250/triage-escalation",
+    "instantly_campaign_id": "e291b272-b702-4d7d-aea0-65c7402bd079",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:24:01.275883577Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "66eb5b26-2745-4db4-abc0-63ec28c85bad",
+    "person_id": "08ad7732-3c83-442e-880e-22a8a7b5bbdf",
+    "person_email": "michelle@burkelycommunities.com",
+    "company_id": "178fc20c-e70d-4aa0-b83e-7d34e29e202a",
+    "campaign_name": "sales/Leasing/L3/Head/11-250/speed-to-lead",
+    "instantly_campaign_id": "271a6666-b062-481a-9524-d3e241accf0b",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:23:50.222815113Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "754f6a82-8f42-4b69-9dca-90d139b435d3",
+    "person_id": "e30fb54a-8683-4bdd-9abc-e4b65ae586a5",
+    "person_email": "seantel@specialized247.com",
+    "company_id": "25a6cc8b-a33d-43cd-b253-d6f7ca116644",
+    "campaign_name": "sales/Maintenance/L2/Coordinator/11-250/invoice-intake",
+    "instantly_campaign_id": "1eb321b2-6b74-4762-93ff-4e6ee4331b74",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:24:14.840510434Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "826dbf85-6787-4e07-a7f2-6888115a5eaa",
+    "person_id": "6aa4ce30-fcb8-4be1-8cf9-11d12efdcd4c",
+    "person_email": "ashley@aftonprop.com",
+    "company_id": "0a7eb53f-fe30-4533-a86f-8821a6a06eea",
+    "campaign_name": "podcast/Ops/L3/Head/11-250/podcast",
+    "instantly_campaign_id": "58162844-f7ae-4246-8c18-20d3bfa84af9",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:23:17.075202773Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "84af09f9-c68b-4c36-bb2b-4319d0e4de5a",
+    "person_id": "038430df-6138-4265-af43-0c3fcf27135b",
+    "person_email": "jgallina@gallinacos.com",
+    "company_id": "149f4b7f-3a64-49fd-bd66-1858f098e03c",
+    "campaign_name": "mentorship/L4/Owner/11-250/mentorship",
+    "instantly_campaign_id": "98fdb0d1-7236-499d-9efd-561041d30ee0",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:23:44.468174094Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "8e0d21a0-493c-435d-8cfe-dfd18ef50826",
+    "person_id": "23bab985-e2a9-46be-a02f-9f7f7182fb09",
+    "person_email": "kipmclaurin@yorkproperties.com",
+    "company_id": "0da54f38-dca5-4aa2-b909-0967eb8f32e5",
+    "campaign_name": "sales/Maintenance/L3/Head/11-250/vendor-follow-up",
+    "instantly_campaign_id": "8d2e2e4f-c17a-45e4-a362-41f89207ddb1",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:23:39.011651107Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "8e892ece-12e5-40cd-ad9a-442bba4f704a",
+    "person_id": "018c0d3d-1177-421c-8f81-ba07ad1f1608",
+    "person_email": "cheris@renewinginc.com",
+    "company_id": "0da96d5a-46cb-4ab1-9146-36a533d5da74",
+    "campaign_name": "sales/Ops/L3/Head/11-250/owner-reporting",
+    "instantly_campaign_id": "f82b0b6c-949b-41e0-ae1f-52d7dcf40da8",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:23:03.828850498Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "8fd29727-fe7d-466f-85ee-0921f01fe4b6",
+    "person_id": "463b5281-7512-4d59-afe4-993c2c5726c2",
+    "person_email": "steven.formica@grandwelcome.com",
+    "company_id": "8f83c7be-cd13-4de8-afe4-6b561c0023f8",
+    "campaign_name": "sales/Ops/L2/Manager/11-250/owner-reporting",
+    "instantly_campaign_id": "de1410eb-72f9-4cc8-a6e8-5cb3f9e6a7fd",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:22:54.556038290Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "966a0890-3c1c-437b-8b61-1c261d57e0e4",
+    "person_id": "354c185e-40ee-4547-9fce-3a32cdb24c36",
+    "person_email": "am@houst.com",
+    "company_id": "14e9b088-e1c3-4b95-b5a3-d99f2333d6ac",
+    "campaign_name": "sales/Ops/L2/Manager/11-250/triage-escalation",
+    "instantly_campaign_id": "4b82a01f-04b7-4a3b-85db-b2b318d9c8f3",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:22:52.968285055Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "9f44eb11-a46c-400a-a07b-abee61d367f6",
+    "person_id": "8a0f8513-6020-442c-aa6a-e3377f2d9f36",
+    "person_email": "yaakov@aftonprop.com",
+    "company_id": "0a7eb53f-fe30-4533-a86f-8821a6a06eea",
+    "campaign_name": "podcast/L4/Owner/11-250/podcast",
+    "instantly_campaign_id": "67ddb0cb-0c08-4829-a05d-6a653f47fe83",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:23:43.195107232Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "a6ff2673-c1ee-4877-919f-7daa6b62b3bf",
+    "person_id": "566f1e55-e09a-4516-af0b-1630a1099f8a",
+    "person_email": "bill@reeapartments.com",
+    "company_id": "0945a071-371b-41d5-8a09-cf708493dc3b",
+    "campaign_name": "podcast/L4/Owner/11-250/podcast",
+    "instantly_campaign_id": "67ddb0cb-0c08-4829-a05d-6a653f47fe83",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:23:06.517979990Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "a91b0e73-6858-4065-9712-3802f5fb736b",
+    "person_id": "192d9318-e94e-4299-b301-b6405600ab60",
+    "person_email": "nicole.henry@newportpacific.com",
+    "company_id": "00a848fc-6fde-4cde-8e3e-2988302e328b",
+    "campaign_name": "sales/Ops/L2/Manager/11-250/triage-escalation",
+    "instantly_campaign_id": "4b82a01f-04b7-4a3b-85db-b2b318d9c8f3",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:23:23.013852355Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "a9ef34bc-9824-445d-aa53-3a77e9d22408",
+    "person_id": "3ac30c91-e4c1-405a-8585-4c6560d625af",
+    "person_email": "nicholas@buildinggroup.com",
+    "company_id": "1fc2994f-7872-49ec-a439-e09f03d42877",
+    "campaign_name": "sales/Ops/L3/Head/11-250/triage-escalation",
+    "instantly_campaign_id": "e291b272-b702-4d7d-aea0-65c7402bd079",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:22:59.483913944Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "ab36ed6a-ee0b-40bf-b9a5-e6f4b8a8c83e",
+    "person_id": "738cbb98-2f4a-4317-b938-1007b7413c6d",
+    "person_email": "cenzenroth@gallinacos.com",
+    "company_id": "149f4b7f-3a64-49fd-bd66-1858f098e03c",
+    "campaign_name": "podcast/L4/Owner/11-250/podcast",
+    "instantly_campaign_id": "67ddb0cb-0c08-4829-a05d-6a653f47fe83",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:23:19.801813834Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "b3994b86-457d-4051-a322-93263fbf6d7d",
+    "person_id": "b60052cd-8a9e-4951-9c58-d4724f41697b",
+    "person_email": "cluttio@reeapartments.com",
+    "company_id": "0945a071-371b-41d5-8a09-cf708493dc3b",
+    "campaign_name": "sales/Leasing/L3/Head/11-250/speed-to-lead",
+    "instantly_campaign_id": "271a6666-b062-481a-9524-d3e241accf0b",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:23:07.810674695Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "b8d205ba-1d12-41f3-a77c-c83310df3e8a",
+    "person_id": "c5cbd84d-4507-4fe5-8a22-51f7c1815352",
+    "person_email": "jlongwill@burkelycommunities.com",
+    "company_id": "178fc20c-e70d-4aa0-b83e-7d34e29e202a",
+    "campaign_name": "sales/Ops/L3/Head/11-250/triage-escalation",
+    "instantly_campaign_id": "e291b272-b702-4d7d-aea0-65c7402bd079",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:23:40.263263857Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "bb260d5b-6173-4d1e-bad2-020bed86ba62",
+    "person_id": "8cfac971-3048-4f41-a43d-bce0be2eb884",
+    "person_email": "istvan@surforsound.com",
+    "company_id": "08ed539b-a691-4033-b01f-525acf2d020e",
+    "campaign_name": "sales/Ops/L2/Manager/11-250/triage-escalation",
+    "instantly_campaign_id": "4b82a01f-04b7-4a3b-85db-b2b318d9c8f3",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:22:56.055167306Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "bc72e5ae-d7ab-4d45-bcb8-545fbe2e7227",
+    "person_id": "54d85bf2-b666-428a-9170-3b335b98125c",
+    "person_email": "mark.aronson@grandwelcome.com",
+    "company_id": "8f83c7be-cd13-4de8-afe4-6b561c0023f8",
+    "campaign_name": "sales/Ops/L2/Manager/11-250/triage-escalation",
+    "instantly_campaign_id": "4b82a01f-04b7-4a3b-85db-b2b318d9c8f3",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:22:49.684303017Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "bf254bc4-bc34-4210-8ec9-e31021fc48f1",
+    "person_id": "6eaac61c-ae75-4b63-8f5c-ef1df6e99694",
+    "person_email": "mike@specialized247.com",
+    "company_id": "25a6cc8b-a33d-43cd-b253-d6f7ca116644",
+    "campaign_name": "podcast/Ops/L3/Head/11-250/podcast",
+    "instantly_campaign_id": "58162844-f7ae-4246-8c18-20d3bfa84af9",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:23:21.214764786Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "c182d2fe-5431-4e6e-a0ea-6a161edd7424",
+    "person_id": "5a6076f5-4be1-47de-b814-31ac50667a5d",
+    "person_email": "bdonnelly@dlcmgmt.com",
+    "company_id": "17224b3e-51b3-449b-8b09-828ccfa6dfe0",
+    "campaign_name": "sales/Ops/L3/Head/11-250/triage-escalation",
+    "instantly_campaign_id": "e291b272-b702-4d7d-aea0-65c7402bd079",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:23:02.284294959Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "c18564bd-f65a-40dc-9fb5-f9a5d724a451",
+    "person_id": "47a57f80-1126-4291-b9f1-431779f09257",
+    "person_email": "karri.seeds@newportpacific.com",
+    "company_id": "00a848fc-6fde-4cde-8e3e-2988302e328b",
+    "campaign_name": "sales/Ops/L3/Head/11-250/triage-escalation",
+    "instantly_campaign_id": "e291b272-b702-4d7d-aea0-65c7402bd079",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:23:31.656520556Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "c787c472-2e96-41f9-9e8c-10f3fbaf3ffe",
+    "person_id": "4a373773-b5f8-4be9-8230-48ee1761b2cc",
+    "person_email": "gregg@lbpm.com",
+    "company_id": "0d51b941-9c24-48cb-912b-b189805adbf8",
+    "campaign_name": "mentorship/L4/Owner/11-250/mentorship",
+    "instantly_campaign_id": "98fdb0d1-7236-499d-9efd-561041d30ee0",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:23:53.198225507Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "ca18961b-7de5-446b-bf10-e34f38a5b098",
+    "person_id": "df056cf8-5b74-4a88-b70a-2bfd0a8beb37",
+    "person_email": "jgullick@gallinacos.com",
+    "company_id": "149f4b7f-3a64-49fd-bd66-1858f098e03c",
+    "campaign_name": "sales/Ops/L3/Head/11-250/triage-escalation",
+    "instantly_campaign_id": "e291b272-b702-4d7d-aea0-65c7402bd079",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:24:16.307979594Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "d62236c7-0f3f-4ddc-9350-3f129f2851b3",
+    "person_id": "7e7c6130-0dec-4ce8-940d-0f98aee8cd02",
+    "person_email": "g.bacheller@303rent.com",
+    "company_id": "208fe961-3c07-4035-a0be-32d04286b1f4",
+    "campaign_name": "podcast/L4/Owner/11-250/podcast",
+    "instantly_campaign_id": "67ddb0cb-0c08-4829-a05d-6a653f47fe83",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:23:37.640488377Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "d81c6bf2-6167-4b36-97c3-c833c858b6f8",
+    "person_id": "ab43f957-eff0-42ce-8fa1-dc6fba92cf08",
+    "person_email": "eomdahl@reeapartments.com",
+    "company_id": "0945a071-371b-41d5-8a09-cf708493dc3b",
+    "campaign_name": "mentorship/L4/Owner/11-250/mentorship",
+    "instantly_campaign_id": "98fdb0d1-7236-499d-9efd-561041d30ee0",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:24:09.194604152Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "db2fa950-fc9a-43d3-a466-4058a6aee9fc",
+    "person_id": "76ab89e5-a3cc-4153-aa0b-063c315a44ff",
+    "person_email": "zsteinberg@dlcmgmt.com",
+    "company_id": "17224b3e-51b3-449b-8b09-828ccfa6dfe0",
+    "campaign_name": "sales/Leasing/L3/Head/11-250/applicant-screening",
+    "instantly_campaign_id": "432d5ef7-f9ec-45d6-acab-c68a82bc2bbd",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:23:09.182780417Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "e05e6a67-b79b-4166-9717-c2949257cf53",
+    "person_id": "c2743e90-1e63-4db3-b779-59508a3ac45a",
+    "person_email": "k.ross@303rent.com",
+    "company_id": "208fe961-3c07-4035-a0be-32d04286b1f4",
+    "campaign_name": "podcast/Ops/L3/Head/11-250/podcast",
+    "instantly_campaign_id": "58162844-f7ae-4246-8c18-20d3bfa84af9",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:24:11.650148689Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "e3fb3872-0d20-4cba-860e-621557a2f957",
+    "person_id": "62743e76-a9d3-48e6-bac7-dfd930df83c3",
+    "person_email": "freeze@baymgmtgroup.com",
+    "company_id": "16c6aa38-d096-4fe6-83b8-1da4ed5fa7d7",
+    "campaign_name": "podcast/L4/Owner/11-250/podcast",
+    "instantly_campaign_id": "67ddb0cb-0c08-4829-a05d-6a653f47fe83",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:24:06.861577563Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "e51e80c4-e8e7-4918-b9ba-673424de0f60",
+    "person_id": "6d8164fa-9324-4228-823a-8565711bcbb2",
+    "person_email": "b.bishop@303rent.com",
+    "company_id": "208fe961-3c07-4035-a0be-32d04286b1f4",
+    "campaign_name": "sales/Leasing/L3/Head/11-250/speed-to-lead",
+    "instantly_campaign_id": "271a6666-b062-481a-9524-d3e241accf0b",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:24:03.373299252Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "e6195d16-0bae-4743-8934-4876dad191ba",
+    "person_id": "0dc699bb-005e-4c09-bfee-1483491556df",
+    "person_email": "tleftridge@carrfour.org",
+    "company_id": "1ccab1eb-6473-487a-b328-37275e254616",
+    "campaign_name": "sales/Ops/L2/Manager/11-250/owner-reporting",
+    "instantly_campaign_id": "de1410eb-72f9-4cc8-a6e8-5cb3f9e6a7fd",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:23:12.753283702Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "e836fb6d-da28-4807-bf2d-846baedbfcb6",
+    "person_id": "b3e87ac9-eeb3-4b1a-b77e-c357ea9b5b8e",
+    "person_email": "bert@burkelycommunities.com",
+    "company_id": "178fc20c-e70d-4aa0-b83e-7d34e29e202a",
+    "campaign_name": "sales/Maintenance/L3/Head/11-250/vendor-follow-up",
+    "instantly_campaign_id": "8d2e2e4f-c17a-45e4-a362-41f89207ddb1",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:23:51.761756363Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "ebc2de67-94dc-4ea4-ba5f-84f04d83f481",
+    "person_id": "674a59d9-2b92-4c70-b13c-0459524ed612",
+    "person_email": "darren@porticopm.com",
+    "company_id": "0168202b-6c7c-40c8-bac7-c30beabc3cd7",
+    "campaign_name": "podcast/L4/Owner/11-250/podcast",
+    "instantly_campaign_id": "67ddb0cb-0c08-4829-a05d-6a653f47fe83",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:23:46.496693317Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "ed9c86ce-4c6f-4a74-a061-0f001439501c",
+    "person_id": "01832fca-8a9a-4149-8f82-42dc07f6a764",
+    "person_email": "jkarczeski@paradisemanagement.net",
+    "company_id": "102fb5fe-beed-4eb3-920f-02f8f3610e4c",
+    "campaign_name": "sales/Leasing/L3/Head/11-250/speed-to-lead",
+    "instantly_campaign_id": "271a6666-b062-481a-9524-d3e241accf0b",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:23:48.029215351Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "efe5fb9a-4717-445a-93e1-f3d8e02b820d",
+    "person_id": "1c2def85-2d9a-4504-99a6-73ce42ce6e98",
+    "person_email": "t.cooper@aionmanagement.com",
+    "company_id": "0746b4e7-914e-4cf4-8480-b530a44e93db",
+    "campaign_name": "sales/Maintenance/L3/Head/11-250/omnichannel-triage",
+    "instantly_campaign_id": "c7680451-eb9c-4c10-9313-3b5c967cabd8",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:23:15.499799762Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "f8952471-8532-48d5-a170-73f4c6b8fc76",
+    "person_id": "c4fac85e-a801-47c0-8fb6-87e1c05dbe32",
+    "person_email": "daniel@aftonprop.com",
+    "company_id": "0a7eb53f-fe30-4533-a86f-8821a6a06eea",
+    "campaign_name": "mentorship/L4/Owner/11-250/mentorship",
+    "instantly_campaign_id": "98fdb0d1-7236-499d-9efd-561041d30ee0",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:23:57.959325479Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   },
+   {
+    "enrollment_id": "feb6f944-204f-4725-a09f-8d119fef2d36",
+    "person_id": "78767e6c-e5f9-4fde-b89b-55626f0b2e24",
+    "person_email": "stewart@specialized247.com",
+    "company_id": "25a6cc8b-a33d-43cd-b253-d6f7ca116644",
+    "campaign_name": "sales/Leasing/L2/Manager/11-250/applicant-screening",
+    "instantly_campaign_id": "214f94eb-f26a-4e87-a3a1-e99ab68e5af2",
+    "instantly_lead_id": null,
+    "smartlead_campaign_id": null,
+    "provider_field": null,
+    "outcome": "Never sent",
+    "created_at": "2026-09-15T13:23:18.321671730Z",
+    "verdict": "stop",
+    "reason": "repair:already_closed",
+    "detail": "outcome='Never sent'",
+    "verified": null
+   }
+  ],
+  "accounts": [
+   {
+    "company_id": "0da96d5a-46cb-4ab1-9146-36a533d5da74",
+    "name": "renewinginc.com",
+    "computed_state": "Available",
+    "computed_reason": "11 verified emailable",
+    "stored_sweep_state": null,
+    "active_person_ids": [],
+    "verdict": "stop",
+    "reason": "repair:still_available",
+    "verified": null
+   },
+   {
+    "company_id": "178fc20c-e70d-4aa0-b83e-7d34e29e202a",
+    "name": "burkelycommunities.com",
+    "computed_state": "Available",
+    "computed_reason": "12 verified emailable",
+    "stored_sweep_state": null,
+    "active_person_ids": [],
+    "verdict": "stop",
+    "reason": "repair:still_available",
+    "verified": null
+   },
+   {
+    "company_id": "0746b4e7-914e-4cf4-8480-b530a44e93db",
+    "name": "aionmanagement.com",
+    "computed_state": "Available",
+    "computed_reason": "13 verified emailable",
+    "stored_sweep_state": null,
+    "active_person_ids": [],
+    "verdict": "stop",
+    "reason": "repair:still_available",
+    "verified": null
+   },
+   {
+    "company_id": "208fe961-3c07-4035-a0be-32d04286b1f4",
+    "name": "303rent.com",
+    "computed_state": "Available",
+    "computed_reason": "11 verified emailable",
+    "stored_sweep_state": "Available",
+    "active_person_ids": [],
+    "verdict": "stop",
+    "reason": "repair:still_available",
+    "verified": null
+   },
+   {
+    "company_id": "8f83c7be-cd13-4de8-afe4-6b561c0023f8",
+    "name": "Grand Welcome",
+    "computed_state": "Available",
+    "computed_reason": "13 verified emailable",
+    "stored_sweep_state": "Available",
+    "active_person_ids": [],
+    "verdict": "stop",
+    "reason": "repair:still_available",
+    "verified": null
+   },
+   {
+    "company_id": "17838d43-32ee-45a7-ab05-cc1e6ed89c2f",
+    "name": "The Atrium",
+    "computed_state": "Available",
+    "computed_reason": "12 verified emailable",
+    "stored_sweep_state": null,
+    "active_person_ids": [],
+    "verdict": "stop",
+    "reason": "repair:still_available",
+    "verified": null
+   },
+   {
+    "company_id": "241294fd-cef8-4610-9765-c8a88af0687a",
+    "name": "tamresidential.com",
+    "computed_state": "Available",
+    "computed_reason": "9 verified emailable",
+    "stored_sweep_state": null,
+    "active_person_ids": [],
+    "verdict": "stop",
+    "reason": "repair:still_available",
+    "verified": null
+   },
+   {
+    "company_id": "16c6aa38-d096-4fe6-83b8-1da4ed5fa7d7",
+    "name": "baymgmtgroup.com",
+    "computed_state": "Available",
+    "computed_reason": "11 verified emailable",
+    "stored_sweep_state": null,
+    "active_person_ids": [],
+    "verdict": "stop",
+    "reason": "repair:still_available",
+    "verified": null
+   },
+   {
+    "company_id": "149f4b7f-3a64-49fd-bd66-1858f098e03c",
+    "name": "gallinacos.com",
+    "computed_state": "Available",
+    "computed_reason": "9 verified emailable",
+    "stored_sweep_state": null,
+    "active_person_ids": [],
+    "verdict": "stop",
+    "reason": "repair:still_available",
+    "verified": null
+   },
+   {
+    "company_id": "0a7eb53f-fe30-4533-a86f-8821a6a06eea",
+    "name": "aftonprop.com",
+    "computed_state": "Available",
+    "computed_reason": "9 verified emailable",
+    "stored_sweep_state": null,
+    "active_person_ids": [],
+    "verdict": "stop",
+    "reason": "repair:still_available",
+    "verified": null
+   },
+   {
+    "company_id": "00d2c4d1-2845-43bf-a360-22fc92ef0d24",
+    "name": "naialliance.com",
+    "computed_state": "Available",
+    "computed_reason": "9 verified emailable",
+    "stored_sweep_state": null,
+    "active_person_ids": [],
+    "verdict": "stop",
+    "reason": "repair:still_available",
+    "verified": null
+   },
+   {
+    "company_id": "0da54f38-dca5-4aa2-b909-0967eb8f32e5",
+    "name": "yorkproperties.com",
+    "computed_state": "Available",
+    "computed_reason": "9 verified emailable",
+    "stored_sweep_state": null,
+    "active_person_ids": [],
+    "verdict": "stop",
+    "reason": "repair:still_available",
+    "verified": null
+   },
+   {
+    "company_id": "2077f5fd-b4a0-4778-a990-68f30feb1cfd",
+    "name": "nainashville.com",
+    "computed_state": "Available",
+    "computed_reason": "10 verified emailable",
+    "stored_sweep_state": null,
+    "active_person_ids": [],
+    "verdict": "stop",
+    "reason": "repair:still_available",
+    "verified": null
+   },
+   {
+    "company_id": "17224b3e-51b3-449b-8b09-828ccfa6dfe0",
+    "name": "dlcmgmt.com",
+    "computed_state": "Available",
+    "computed_reason": "11 verified emailable",
+    "stored_sweep_state": null,
+    "active_person_ids": [],
+    "verdict": "stop",
+    "reason": "repair:still_available",
+    "verified": null
+   },
+   {
+    "company_id": "00a848fc-6fde-4cde-8e3e-2988302e328b",
+    "name": "Newport Pacific Property Management Solutions",
+    "computed_state": "Available",
+    "computed_reason": "6 verified emailable",
+    "stored_sweep_state": "Available",
+    "active_person_ids": [],
+    "verdict": "stop",
+    "reason": "repair:still_available",
+    "verified": null
+   },
+   {
+    "company_id": "1ccab1eb-6473-487a-b328-37275e254616",
+    "name": "Carrfour Supportive Housing",
+    "computed_state": "Available",
+    "computed_reason": "5 verified emailable",
+    "stored_sweep_state": null,
+    "active_person_ids": [],
+    "verdict": "stop",
+    "reason": "repair:still_available",
+    "verified": null
+   },
+   {
+    "company_id": "1f2559af-83c2-4df2-94f7-fb8c69e7760c",
+    "name": "Koelbel & Co",
+    "computed_state": "Available",
+    "computed_reason": "9 verified emailable",
+    "stored_sweep_state": "Available",
+    "active_person_ids": [],
+    "verdict": "stop",
+    "reason": "repair:still_available",
+    "verified": null
+   },
+   {
+    "company_id": "25a6cc8b-a33d-43cd-b253-d6f7ca116644",
+    "name": "Specialized Property Management Dallas",
+    "computed_state": "Available",
+    "computed_reason": "6 verified emailable",
+    "stored_sweep_state": "Available",
+    "active_person_ids": [],
+    "verdict": "stop",
+    "reason": "repair:still_available",
+    "verified": null
+   },
+   {
+    "company_id": "0168202b-6c7c-40c8-bac7-c30beabc3cd7",
+    "name": "porticopm.com",
+    "computed_state": "Available",
+    "computed_reason": "8 verified emailable",
+    "stored_sweep_state": null,
+    "active_person_ids": [],
+    "verdict": "stop",
+    "reason": "repair:still_available",
+    "verified": null
+   },
+   {
+    "company_id": "0945a071-371b-41d5-8a09-cf708493dc3b",
+    "name": "reeapartments.com",
+    "computed_state": "Available",
+    "computed_reason": "7 verified emailable",
+    "stored_sweep_state": null,
+    "active_person_ids": [],
+    "verdict": "stop",
+    "reason": "repair:still_available",
+    "verified": null
+   },
+   {
+    "company_id": "08ed539b-a691-4033-b01f-525acf2d020e",
+    "name": "surforsound.com",
+    "computed_state": "Available",
+    "computed_reason": "7 verified emailable",
+    "stored_sweep_state": "Available",
+    "active_person_ids": [],
+    "verdict": "stop",
+    "reason": "repair:still_available",
+    "verified": null
+   },
+   {
+    "company_id": "0d51b941-9c24-48cb-912b-b189805adbf8",
+    "name": "lbpm.com",
+    "computed_state": "Available",
+    "computed_reason": "11 verified emailable",
+    "stored_sweep_state": null,
+    "active_person_ids": [],
+    "verdict": "stop",
+    "reason": "repair:still_available",
+    "verified": null
+   },
+   {
+    "company_id": "14e9b088-e1c3-4b95-b5a3-d99f2333d6ac",
+    "name": "houst.com",
+    "computed_state": "Available",
+    "computed_reason": "8 verified emailable",
+    "stored_sweep_state": null,
+    "active_person_ids": [],
+    "verdict": "stop",
+    "reason": "repair:still_available",
+    "verified": null
+   },
+   {
+    "company_id": "1fc2994f-7872-49ec-a439-e09f03d42877",
+    "name": "buildinggroup.com",
+    "computed_state": "Available",
+    "computed_reason": "9 verified emailable",
+    "stored_sweep_state": "Available",
+    "active_person_ids": [],
+    "verdict": "stop",
+    "reason": "repair:still_available",
+    "verified": null
+   },
+   {
+    "company_id": "102fb5fe-beed-4eb3-920f-02f8f3610e4c",
+    "name": "paradisemanagement.net",
+    "computed_state": "Available",
+    "computed_reason": "7 verified emailable",
+    "stored_sweep_state": null,
+    "active_person_ids": [],
+    "verdict": "stop",
+    "reason": "repair:still_available",
+    "verified": null
+   }
+  ],
+  "api_errors": 0,
+  "people_stage_note": "dispatch.py writes no per-person marker as a side effect of enrolling or pushing someone (bench/sweep_no/hook_status are all write.py/schema.py fields, only ever READ by preflight.py's gates) -- this stage is intentionally empty, not unimplemented",
+  "caveat_gate_not_moved": "UPDATED 2026-09-16: account_state.py (commits 9406cab/f3dc4e9) now filters any enrollment with outcome == 'Never sent' out of account_view's activity/active-person derivation entirely, so writing outcome=Never sent on a row DOES flip tools/planner/accounts.py's live computed state on its very next read -- no more waiting for enrolled_date to age past the 7-day reply window. The company-level sweep_state/next_sweep write this module also makes is still bookkeeping only (account_view reads the stored sweep_state field only to detect Blocked), matching events._campaign_completed/_engage's precedent -- but the real gate is now fixed by account_state.py itself, not left open until 2026-09-22. See the module docstring for the full story, including the now-superseded original finding."
+ }
+}
