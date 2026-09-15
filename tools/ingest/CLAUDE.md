@@ -258,6 +258,39 @@ partial state, and enrollment history blocks re-entry.
 
 ## Things that will bite you again
 
+- **The copy's variable names are NOT Attio's slugs.** Instantly renders
+  four lead fields under names of its own — `{{firstName}}`, `{{lastName}}`,
+  `{{companyName}}`, `{{email}}` map to the top-level `first_name`,
+  `last_name`, `company_name`, `email` of the pushed lead — and everything
+  else is a custom variable matched on the exact spelling in the copy.
+  `segment.flatten` speaks a different language entirely: Attio slugs
+  (`name`, `company_name`, `primary_location`, company fields prefixed
+  `company_`). The push guard used to check the Campaigns tab's Required
+  names against `flatten`'s output and on 2026-09-15 held all 21 routable
+  leads on `firstName, companyName` — two fields every push had been
+  sending all along (`runs/2026-09-15-allowlist-dry.json`). The silent half
+  was worse: copy writing `{{location}}` rendered a hole while the guard
+  was perfectly satisfied, because no variable of that name was ever sent.
+  **The rule now: build the payload first (`dispatch.lead_payload`), judge
+  it second (`dispatch.resolve_required`).** One resolver, shared —
+  `preflight.judge_lead`'s hook check calls it too, so a lead is never held
+  at pre-flight for a fact the push guard thinks it has. `{{location}}` is
+  an ALIAS added by `segment.flatten` (the person's `primary_location`
+  city, else the company's, else absent); every Attio slug is still emitted
+  beside it. Add aliases, never rename — a rename breaks every campaign
+  already referencing the old name.
+- **Three names in the live copy are not lead variables at all** (dry read
+  of all 49 campaigns, 2026-09-15). `{{accountSignature}}` (37 campaigns)
+  is Instantly's *sending account* signature and `{{RANDOM | a | b | c}}`
+  (10 legacy campaigns) is Instantly spintax — both are rendered by
+  Instantly, never sent by us, and neither belongs in a Required list.
+  `{{personalization}}` (3 campaigns: `sales/Leasing/{L2,L3,L4}/.../
+  owner-report`) IS a lead variable and Attio has no attribute that can
+  fill it — the copy reads "a PM company in {{personalization}}", i.e. a
+  location. Until someone either repoints that copy at `{{location}}` or
+  writes a `personalization` fact into Attio, those campaigns' leads are
+  correctly held `push:missing_variable`. Do not invent a value for it.
+
 - **Fixed 2026-09-15 — a suppressed row was stopped at `screen` AND passed
   at `write`, so the same row appeared in two stages of the funnel.**
   Neither stage's own `arrived = passed + stopped` law was ever broken —

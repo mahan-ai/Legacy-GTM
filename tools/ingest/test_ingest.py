@@ -462,6 +462,11 @@ def test_variables_and_segments() -> None:
     check("empty attr absent", "company_leasing_response_days" in v, False)
     check("bookkeeping skipped", "record_id" in v, False)
     check("interaction skipped", "last_email_interaction" in v, False)
+    # The copy writes {{location}}; Attio slugs it `primary_location`. The
+    # alias is emitted BESIDE the slug, never instead of it — renaming one
+    # would break every campaign already referencing the other.
+    check("location alias emitted", v.get("location"), "New York")
+    check("the Attio slug stays", v.get("company_primary_location"), "New York")
 
     # THE BUG: in a dry run a brand-new person has no Attio record, so reading
     # seniority off `None` reported the whole file as no-seniority/no-role —
@@ -3101,6 +3106,168 @@ def test_ledger_dispatch_stations() -> None:
           (2, 9, 1, 1, 1, 1, 1))          # held_preflight: 4 original + 5 new gate:* codes
 
 
+def test_dispatch_required_variables() -> None:
+    """THE DEFECT (2026-09-15, `runs/2026-09-15-allowlist-dry.json`).
+
+    The Campaigns tab and the live copy name variables the way INSTANTLY
+    renders them - {{firstName}}, {{companyName}}, {{location}} - but the
+    push guard checked those names against `segment.flatten`'s ATTIO slugs
+    (`name`, `company_name`, `primary_location`). All 21 routable leads of
+    that run were held `push:missing_variable` on `firstName, companyName`:
+    two fields every push had been sending all along as Instantly's built-in
+    lead fields. The mirror image was worse and silent - a copy writing
+    {{location}} rendered a hole with the guard perfectly satisfied, because
+    no custom variable of that name was ever sent.
+
+    The fix is one resolver over the PAYLOAD, which is the only thing
+    Instantly ever sees.
+    """
+    from .dispatch import (Dispatcher, lead_payload, missing_required,
+                           resolve_required, segment_key)
+
+    def with_place(record: dict, *, locality=None, region=None) -> dict:
+        """Attio's `primary_location` is a location attribute; `locality` and
+        `region` are the two fields the copy could ever want."""
+        entry = {}
+        if locality:
+            entry["locality"] = locality
+        if region:
+            entry["region"] = region
+        record["values"]["primary_location"] = [entry]
+        return record
+
+    # ── the resolver itself ──────────────────────────────────────────────
+    dana = _person("p-dana", "Dana", "Whitfield", "dana@one.com", company="c-1")
+    radius = _company("c-1", name="Radius Properties")
+    payload = lead_payload(dana, radius)
+
+    check("payload: built-in fields are Instantly's own names",
+          (payload["first_name"], payload["last_name"], payload["company_name"],
+           payload["email"]),
+          ("Dana", "Whitfield", "Radius Properties", "dana@one.com"))
+    # THE BUG, at its smallest: these two names resolve, and the old guard
+    # said they did not.
+    check("firstName resolves to the built-in first_name",
+          resolve_required(payload, "firstName"), "Dana")
+    check("companyName resolves to the built-in company_name",
+          resolve_required(payload, "companyName"), "Radius Properties")
+    check("lastName and email resolve too",
+          (resolve_required(payload, "lastName"), resolve_required(payload, "email")),
+          ("Whitfield", "dana@one.com"))
+    check("a normal person is short of nothing",
+          missing_required(payload, ["firstName", "companyName"]), [])
+    # Anything else is matched on the EXACT spelling of the custom variable.
+    check("a custom variable resolves by its exact spelling",
+          resolve_required(payload, "outreach_hook"), "saw your talk")
+    check("a name nobody sends is missing",
+          missing_required(payload, ["firstName", "no_such_fact"]), ["no_such_fact"])
+    # Add, never rename: every Attio slug is still on the payload beside the
+    # Instantly-facing names.
+    check("Attio slugs survive untouched",
+          (payload["custom_variables"].get("company_name"),
+           payload["custom_variables"].get("name")),
+          ("Radius Properties", "Dana Whitfield"))
+
+    # ── {{location}}: person first, then company, then nothing ───────────
+    denver = with_place(_company("c-loc", name="Radius Properties"), locality="Denver")
+    check("location falls back to the company's city",
+          resolve_required(lead_payload(dana, denver), "location"), "Denver")
+    at_home = with_place(_person("p-home", "Rae", "Kim", "rae@two.com", company="c-loc"),
+                         locality="Boulder")
+    check("the person's own city wins over the company's",
+          resolve_required(lead_payload(at_home, denver), "location"), "Boulder")
+    only_region = with_place(_company("c-region", name="Beacon Realty"), region="Colorado")
+    check("region stands in when Attio holds no city",
+          resolve_required(lead_payload(dana, only_region), "location"), "Colorado")
+    check("no location anywhere resolves to empty",
+          resolve_required(lead_payload(dana, _company("c-2")), "location"), "")
+    check("the Attio slug is still emitted beside the alias",
+          lead_payload(dana, denver)["custom_variables"].get("company_primary_location"),
+          "Denver")
+
+    # ── the same rule, all the way through `execute` ─────────────────────
+    class _CapturingInstantly(_FakeInstantly):
+        """Records the body every push would send, dry run included - the
+        point of the fix is what the payload CONTAINS, not whether it flew."""
+
+        def __init__(self, *a, **kw):
+            super().__init__(*a, **kw)
+            self.pushed: list = []
+
+        def add_lead(self, cid, lead):
+            self.pushed.append((cid, lead))
+            return super().add_lead(cid, lead)
+
+    def plain_campaign(cid="cid-a", token="podcast-invite"):
+        """Copy with no {{outreach_hook}} in it, so the hook gate stays out
+        of the way of the variable guard."""
+        c = _campaign(id=cid, name=f"Podcast/l4/owner/11-250/{token}")
+        for step in c["sequences"][0]["steps"]:
+            for v in step["variants"]:
+                v["body"] = "plain copy for {{firstName}}"
+        return c
+
+    def run(people, companies, require, campaign=None):
+        camp = campaign or plain_campaign()
+        attio = _FakeAttio(people, companies, (), dry_run=True)
+        inst = _CapturingInstantly({"cid-a": camp}, membership={}, dry_run=True)
+        key = segment_key(people[0], companies[0])[0]
+        routing = {key: {"campaigns": ["cid-a"], "require": require}}
+        return Dispatcher(attio, inst, icp=_ICP).execute(
+            routing, write_run_report=False), inst
+
+    def stops(report, stage_name):
+        stage = next(s for s in report["ledger"] if s["name"] == stage_name)
+        return [(row["id"], row["reason"], row["detail"]) for row in stage["stopped"]]
+
+    # 1. The live case, the one that held 21 of 21: a normal person, the tab
+    #    asking for `firstName, companyName`. Nobody is short of anything.
+    report, inst = run([dana], [radius], ["companyName", "firstName"])
+    check("tab names: nobody held, the lead goes",
+          (report["routed"], report["held_missing_variables"], stops(report, "push")),
+          (1, 0, []))
+    check("tab names: the push carries them as built-in fields",
+          {k: v for k, v in inst.pushed[0][1].items() if k != "custom_variables"},
+          {"email": "dana@one.com", "first_name": "Dana", "last_name": "Whitfield",
+           "company_name": "Radius Properties"})
+
+    # 2. {{location}} from the COMPANY when the person has none of their own.
+    d2 = _person("p-dana", "Dana", "Whitfield", "dana@one.com", company="c-loc")
+    report, inst = run([d2], [denver], ["location"])
+    check("location: resolved from the company, lead goes",
+          (report["routed"], report["held_missing_variables"]), (1, 0))
+    check("location: and it is actually SENT, under that name",
+          inst.pushed[0][1]["custom_variables"].get("location"), "Denver")
+
+    # 3. Neither side holds one: held, and the detail names the variable so
+    #    the report says which fact to go and get.
+    beacon = _company("c-empty", name="Beacon Realty")
+    d3 = _person("p-dana", "Dana", "Whitfield", "dana@one.com", company="c-empty")
+    report, inst = run([d3], [beacon], ["location"])
+    check("location: missing everywhere is a hold",
+          (report["routed"], report["held_missing_variables"],
+           report["missing_variables"]),
+          (0, 1, {"location": 1}))
+    check("location: the stop names the variable",
+          stops(report, "push"), [("p-dana", "push:missing_variable", "location")])
+    check("location: nothing was pushed", inst.pushed, [])
+
+    # 4. A required {{outreach_hook}} the person has not got is ONE hold, at
+    #    the pre-flight gate, never a second `push:missing_variable` for the
+    #    same absent fact - both halves now ask `resolve_required`.
+    hookless = _person("p-nohook", "Dana", "Whitfield", "dana@one.com",
+                       company="c-1", hook=None)
+    report, inst = run([hookless], [radius], ["outreach_hook"],
+                       campaign=_campaign(id="cid-a"))     # copy DOES use the hook
+    check("hook: held once, at pre-flight",
+          (report["routed"], report["held_preflight"], report["held_missing_variables"]),
+          (0, 1, 0))
+    every_stop = [(rid, reason) for stage in report["ledger"]
+                  for rid, reason, _ in stops(report, stage["name"])]
+    check("hook: the person stops exactly once in the whole run",
+          every_stop, [("p-nohook", "preflight:hook")])
+
+
 def test_dispatch_batch_allowlist() -> None:
     """The 25-account rule, enforced at dispatch (decisions.md 2026-09-15).
 
@@ -3637,6 +3804,7 @@ def main() -> int:
                    test_writer_names, test_preflight_cli,
                    test_ledger_ingest_stations, test_ledger_dispatch_stations,
                    test_dispatch_batch_allowlist,
+                   test_dispatch_required_variables,
                    test_ledger_preflight_email_code,
                    test_screen_running_campaign_second_variant,
                    test_screen_open_deal_company_variant,

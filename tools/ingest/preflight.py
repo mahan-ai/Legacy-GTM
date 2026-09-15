@@ -32,7 +32,8 @@ from datetime import date, datetime
 
 from . import account_state
 from .attio import Attio, AttioError
-from .dispatch import REQUIRED_BCC, Instantly, _email, _email_ok, _names, use_case_token
+from .dispatch import (REQUIRED_BCC, Instantly, _email, _email_ok, lead_payload,
+                       resolve_required, use_case_token)
 from .qualify import load_icp, qualify
 from .reasons import ACCOUNT_STATE_TO_GATE_CODE
 
@@ -299,6 +300,12 @@ def judge_lead(lead: Lead, *, icp: dict, in_campaigns: set[str],
     flags: list[tuple[str, str]] = []
     person = lead.person
 
+    # The body Instantly would actually receive for this person. Built here
+    # so every check below judges the SAME thing dispatch's push guard judges
+    # (`dispatch.resolve_required`): one resolver, so a lead can never be
+    # held here for a fact the guard thinks it has, or the reverse.
+    payload = lead_payload(person, lead.company)
+
     # The rule is dispatch's `_email_ok`, reused: it is what decides who is
     # routable at all, so this only spells out which half failed.
     if not _email_ok(person):
@@ -306,7 +313,7 @@ def judge_lead(lead: Lead, *, icp: dict, in_campaigns: set[str],
         failures.append(("email", "no email address" if not lead.email
                          else f"email_verification is {v}, not Verified or Catch-all"))
 
-    first, _ = _names(person)
+    first = payload["first_name"]
     if not real_first_name(first):
         failures.append(("first_name", f"first_name {first!r} is not a single name"))
 
@@ -318,7 +325,11 @@ def judge_lead(lead: Lead, *, icp: dict, in_campaigns: set[str],
     failures.extend(("icp", f) for f in fails)
     flags.extend(("icp", f) for f in icp_flags)
 
-    if lead.needs_hook and not Attio.value(person, HOOK_VAR):
+    # `resolve_required`, not a second reading of the record: the push guard
+    # answers "does this lead carry {{outreach_hook}}" the same way, so the
+    # hook is a hold HERE or a `push:missing_variable` there, never both.
+    hook = resolve_required(payload, HOOK_VAR)
+    if lead.needs_hook and not hook:
         failures.append(("hook", "campaign copy uses {{outreach_hook}} and the person has none"))
 
     # ── WP6b: account state (account_state.py, via Gates.account_views) ──
@@ -390,7 +401,7 @@ def judge_lead(lead: Lead, *, icp: dict, in_campaigns: set[str],
     # ── WP6b: hook approval (decisions.md: hook review) ──
     # Only once the person actually HAS a hook — the `hook` check above
     # already owns the no-hook case and must keep firing first for that.
-    if gates and lead.needs_hook and Attio.value(person, HOOK_VAR):
+    if gates and lead.needs_hook and hook:
         status = Attio.value(person, "hook_status")
         if status != HOOK_APPROVED:
             failures.append(("hook_not_approved",

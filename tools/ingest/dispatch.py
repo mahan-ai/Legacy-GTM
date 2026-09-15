@@ -327,6 +327,64 @@ def _email_ok(person: dict) -> bool:
             and bool(_email(person)))
 
 
+# ──────────────────────────────────────────────── what the copy actually sees
+
+# Instantly renders four lead fields under names of its OWN; everything else
+# in an email is a custom variable, matched on the exact spelling the copy
+# uses. `segment.flatten` speaks Attio slugs (`name`, `company_name`), which
+# is a different vocabulary — and the missing-variable guard used to check
+# the Campaigns tab's Required names against it. On 2026-09-15 that held 21
+# of 21 leads on `firstName, companyName`, two variables dispatch had been
+# sending all along as built-in fields, while a copy writing {{location}}
+# would have rendered a hole with the guard perfectly satisfied. Both halves
+# now resolve against the PAYLOAD, which is the only thing Instantly sees.
+BUILTIN_VARS = {
+    "firstName": "first_name",
+    "lastName": "last_name",
+    "companyName": "company_name",
+    "email": "email",
+}
+
+
+def lead_payload(person: dict, company: dict | None,
+                 variables: dict[str, str] | None = None) -> dict:
+    """The exact body `Instantly.add_lead` posts for this person.
+
+    Built first and judged second, so the guard can never disagree with the
+    push about what this lead carries. `variables` overrides the flattened
+    custom variables (a caller that already computed them); it is never a
+    way to send a different set than the guard read.
+    """
+    first, last = _names(person)
+    return {
+        "email": _email(person) or "",
+        "first_name": first,
+        "last_name": last,
+        "company_name": (Attio.value(company, "name") if company else None) or "",
+        "custom_variables": flatten(person, company) if variables is None else variables,
+    }
+
+
+def resolve_required(payload: dict, name: str) -> str:
+    """What Instantly will render for `{{name}}` given this payload.
+
+    A built-in lead field under Instantly's own name (`firstName` ->
+    `first_name`), otherwise the custom variable spelled exactly that way.
+    Empty string means the copy would show a hole — the ONE definition of
+    "missing", shared by dispatch's push guard and `preflight`'s hook check
+    so a lead is never held twice for the same absent fact.
+    """
+    builtin = BUILTIN_VARS.get(name)
+    value = (payload.get(builtin) if builtin
+             else (payload.get("custom_variables") or {}).get(name))
+    return str(value).strip() if value is not None else ""
+
+
+def missing_required(payload: dict, required) -> list[str]:
+    """The required variables this payload cannot fill, in the order asked."""
+    return [v for v in (required or []) if not resolve_required(payload, v)]
+
+
 # Enrollments written before the 2026-09-15 rename still carry the old
 # campaign names; their last token must mean the same use case as the tab's,
 # or a person who sat in `PM/2026-09/podcast-invite` would be offered the
@@ -359,8 +417,7 @@ def cannot_go(person: dict, company: dict | None, tried: set[str],
     """
     if all(token and token in tried for _, token in options):
         return "exhausted"
-    variables = flatten(person, company)
-    if any(not variables.get(v) for v in required):
+    if missing_required(lead_payload(person, company), required):
         return "missing_variables"
     return None
 
@@ -930,8 +987,12 @@ class Dispatcher:
                 # variables in Notion; the agent carries them here. A lead
                 # short of one would receive copy with a hole in it, so it is
                 # held — counted, still queued, routed the day the fact lands.
-                variables = flatten(q.person, q.company)
-                missing = [v for v in required if not variables.get(v)]
+                # The payload is built FIRST and judged second: the names the
+                # tab and the copy use are Instantly's rendering names, not
+                # Attio slugs, so only the thing actually pushed can answer
+                # whether a variable is there (`resolve_required`).
+                payload = lead_payload(q.person, q.company)
+                missing = missing_required(payload, required)
                 if missing:
                     report["held_missing_variables"] += 1
                     for v in missing:
@@ -948,7 +1009,7 @@ class Dispatcher:
                     _ledger_safe(push_stage.stop, q.record_id, "push:already_enrolled")
                     continue
                 try:
-                    self._enroll_and_push(q, pick, campaigns[pick]["name"], variables)
+                    self._enroll_and_push(q, pick, campaigns[pick]["name"], payload)
                 except Exception as e:
                     detail = str(e)[:160]
                     report["failures"].append(f"{q.record_id}: {detail}")
@@ -984,8 +1045,11 @@ class Dispatcher:
 
     def _enroll_and_push(self, q: Queued, campaign_id: str,
                          campaign_name: str | None,
-                         variables: dict[str, str] | None = None) -> None:
-        first, last = _names(q.person)
+                         payload: dict | None = None) -> None:
+        # The SAME payload the push guard judged, passed through rather than
+        # rebuilt — a second build could differ from the one that was checked.
+        payload = lead_payload(q.person, q.company) if payload is None else payload
+        first, last = payload["first_name"], payload["last_name"]
         self.attio.create(ENROLLMENTS, {
             "name": f"{(first + ' ' + last).strip() or 'Unknown'} — {campaign_name or campaign_id}",
             "person": [{"target_object": "people", "target_record_id": q.record_id}],
@@ -1002,13 +1066,7 @@ class Dispatcher:
         # learns which ones matter — copy references what it needs, so a new
         # personalization idea is an Attio write plus a line of copy, never a
         # deploy. Instantly takes scalars only; `flatten` guarantees that.
-        self.instantly.add_lead(campaign_id, {
-            "email": _email(q.person),
-            "first_name": first, "last_name": last,
-            "company_name": (Attio.value(q.company, "name") if q.company else None) or "",
-            "custom_variables": variables if variables is not None
-                                else flatten(q.person, q.company),
-        })
+        self.instantly.add_lead(campaign_id, payload)
         self._remove_entry(q)
 
     def _remove_entry(self, q: Queued) -> None:

@@ -1107,6 +1107,48 @@ def test_dispatch_needs_activation() -> None:
     check("no leads, no needs_activation entry", rep2["needs_activation"], [])
 
 
+def test_hook_gate_shares_the_push_resolver() -> None:
+    """One resolver, so a lead is never held twice for the same absent fact.
+
+    The hook gate here used to read the record (`Attio.value(person,
+    HOOK_VAR)`) while dispatch's push guard read `segment.flatten`'s output.
+    Two readings of one fact is how a lead gets held at pre-flight for a hook
+    the push guard believes it has (or the reverse). Both now ask
+    `dispatch.resolve_required` over the payload Instantly actually receives.
+    """
+    from .dispatch import lead_payload, missing_required, resolve_required
+
+    co = _company("co-hookshare")
+    with_hook = Lead(person=_person("p-has-hook", company="co-hookshare",
+                                    hook="saw the panel", hook_status=HOOK_APPROVED),
+                     company=co, needs_hook=True)
+    without = Lead(person=_person("p-no-hook", company="co-hookshare", hook=None),
+                   company=co, needs_hook=True)
+
+    def hook_codes(lead):
+        fails, _ = judge_lead(lead, icp=_ICP, in_campaigns=set(),
+                              gates=Gates(today=TODAY))
+        return [c for c, _ in fails]
+
+    check("the gate and the guard agree: hook present",
+          (hook_codes(with_hook),
+           missing_required(lead_payload(with_hook.person, co), ["outreach_hook"])),
+          ([], []))
+    check("the gate and the guard agree: hook absent",
+          (hook_codes(without),
+           missing_required(lead_payload(without.person, co), ["outreach_hook"])),
+          (["hook"], ["outreach_hook"]))
+    # The hook-approval gate reads the SAME resolved value, so it can never
+    # fire on a hook the `hook` check above just called missing.
+    unapproved = Lead(person=_person("p-draft-hook", company="co-hookshare",
+                                     hook="saw the panel", hook_status="draft"),
+                      company=co, needs_hook=True)
+    check("approval judges the resolved hook, not a second reading",
+          (hook_codes(unapproved),
+           resolve_required(lead_payload(unapproved.person, co), "outreach_hook")),
+          (["hook_not_approved"], "saw the panel"))
+
+
 TESTS = (
     test_placeholder_copy_fails_the_campaign,
     test_draft_campaign_flagged_not_failed,
@@ -1128,6 +1170,7 @@ TESTS = (
     test_report_capacity_and_lead_cap,
     test_reasons_code_maps_cover_every_bare_code,
     test_precedence_multi_code,
+    test_hook_gate_shares_the_push_resolver,
     test_gate_fixture_all_codes_reachable,
 )
 
