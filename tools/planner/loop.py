@@ -7,12 +7,19 @@ One batch is five steps, in this order:
 
   1. `plan` dry, in-process (`run.plan`, never a shell-out to ourselves) —
      the cheap look at what today's 25 accounts can actually fill.
-  2. REFILL, only when the plan filled fewer people than the lanes still
-     need AND node 3 named accounts (`accounts:refill_needed`): the finder
-     runs per account as a child process, up to `REFILL_PARALLEL` at once,
-     their `*-people.csv` outputs are concatenated, and `tools.ingest.run`
-     ingests the concatenation. Then step 1 runs again over the same 25
-     accounts, now with a deeper bench.
+  2. REFILL, whenever node 3 named any picked account with fewer than 4
+     distinct benched-emailable slices (`accounts:refill_needed`) —
+     independent of whether the lanes still need more people (Luka,
+     2026-09-15: the outcome target is 4 emailable people per account,
+     every batch, not just enough to clear today's KPI). The finder runs
+     on every named account, up to all 25 picked (`BATCH_CAP`) and capped
+     at `DRY_REFILL_DOMAINS` in a dry loop, as a child process, up to
+     `REFILL_PARALLEL` at once; their `*-people.csv` outputs are
+     concatenated, and `tools.ingest.run` ingests the concatenation. Then
+     step 1 runs again over the same 25 accounts, now with a deeper bench.
+     Each targeted account's benched-emailable count and distinct-slice
+     count are snapshotted before and after, so the batch row can report
+     whether it actually reached 4.
   3. `plan` with the loop's own apply flag — the batch's `routing.json`.
   4. `tools.ingest.dispatch execute <routing.json>` as a child process
      (its pre-flight runs inside it).
@@ -476,9 +483,6 @@ def run_loop(*, attio, sheet, today: date, apply: bool = False,
     def kpi_short() -> list[LaneState]:
         return [s for s in lanes.values() if not s.met(apply)]
 
-    def need_total() -> int:
-        return sum(max(0, s.planned - s.executed(apply)) for s in lanes.values())
-
     refresh_lanes()
     if not lanes:
         notes.append('no lane has demand today: nothing to run')
@@ -519,19 +523,34 @@ def run_loop(*, attio, sheet, today: date, apply: bool = False,
         child_reports.append(plan_report.get('artifacts', {}).get('run_report'))
 
         # ----------------------------------------------------- step 2: refill
+        # Trigger: node 3 named ANY picked account under 4 distinct benched-
+        # emailable slices — independent of lane demand (Luka, 2026-09-15).
+        # A plan that already meets today's KPI still refills if a picked
+        # account is short, because the outcome target is 4 per account,
+        # every batch, not merely "enough to clear the KPI".
         refill = {'ran': False, 'accounts': [], 'cost_usd': 0.0, 'people_rows': 0,
-                  'ingested': None, 'notes': []}
-        filled = int(plan_report.get('report', {}).get('picks', 0) or 0)
-        still_needed = need_total()
-        domains = _refill_domains(plan_report)
-        if filled < still_needed and domains:
-            capped = domains[:BATCH_CAP]
-            if not apply:
-                capped = capped[:DRY_REFILL_DOMAINS]
-                refill['notes'].append(
-                    f'dry run: refill capped at {DRY_REFILL_DOMAINS} of {len(domains)} '
-                    f'domains — the finder bills the vendors even without --apply')
-            stop, detail = _refill(refill, capped, tag=tag, today=today, apply=apply,
+                  'ingested': None, 'notes': [],
+                  'targeted_accounts': 0,
+                  'benched_before': {}, 'benched_before_sum': 0,
+                  'benched_after': {}, 'benched_after_sum': 0, 'reached_4': 0}
+        entries = _refill_accounts(plan_report)
+        if entries:
+            capped_entries, cap_notes = _cap_refill_entries(entries, apply)
+            refill['notes'] += cap_notes
+            domains = [e['domain'] for e in capped_entries]
+            before_map = {
+                (e.get('record_id') or e['domain']): {
+                    'name': e.get('name'), 'domain': e.get('domain'),
+                    'benched_emailable': int(e.get('benched_emailable', 0) or 0),
+                    'distinct_slices': int(e.get('distinct_slices', 0) or 0),
+                }
+                for e in capped_entries
+            }
+            refill['targeted_accounts'] = len(capped_entries)
+            refill['benched_before'] = before_map
+            refill['benched_before_sum'] = sum(v['benched_emailable'] for v in before_map.values())
+
+            stop, detail = _refill(refill, domains, tag=tag, today=today, apply=apply,
                                     runner=runner, say=say, child_reports=child_reports,
                                     finder_dir=finder_dir)
             if stop:
@@ -541,6 +560,34 @@ def run_loop(*, attio, sheet, today: date, apply: bool = False,
                 plan_report = plan_once('refilled', False)
                 _assert_batch_size(plan_report, batch.n)
                 child_reports.append(plan_report.get('artifacts', {}).get('run_report'))
+
+                # After-snapshot: the re-plan's OWN picked-accounts list
+                # (`plan.json`'s `accounts`, `AccountPick.to_dict()`'s
+                # shape) carries every picked account's current bench,
+                # win or not — unlike `refill_accounts`, which only lists
+                # accounts still under 4 and so would silently drop an
+                # account that just reached the target.
+                after_doc = _load_json(plan_report.get('artifacts', {}).get('plan')) or {}
+                after_by_id = {a.get('record_id'): a for a in after_doc.get('accounts', [])}
+                after_map: dict[str, dict] = {}
+                for acct_id, before in before_map.items():
+                    acc = after_by_id.get(acct_id)
+                    after_map[acct_id] = {
+                        'name': before['name'], 'domain': before['domain'],
+                        'benched_emailable': int(acc.get('benched_emailable', 0) or 0)
+                            if acc else before['benched_emailable'],
+                        'distinct_slices': int(acc.get('distinct_slices', 0) or 0)
+                            if acc else before['distinct_slices'],
+                        'found_in_replan': acc is not None,
+                    }
+                refill['benched_after'] = after_map
+                refill['benched_after_sum'] = sum(v['benched_emailable'] for v in after_map.values())
+                refill['reached_4'] = sum(1 for v in after_map.values()
+                                          if v['distinct_slices'] >= 4)
+                if refill['reached_4'] < refill['targeted_accounts']:
+                    ledger_safe(batches_stage.flag, rid, 'loop:refill_incomplete',
+                                f"{refill['reached_4']}/{refill['targeted_accounts']} "
+                                f"targeted account(s) reached 4 benched-emailable slices")
 
         # ------------------------------------------- step 3: the routing plan
         if batch.stop is None:
@@ -716,17 +763,51 @@ def _assert_batch_size(plan_report: dict, n: int) -> None:
             f'(context/process/decisions.md, 2026-09-15)')
 
 
-def _refill_domains(plan_report: dict) -> list[str]:
-    """The domains node 3 named (`accounts:refill_needed`), read off the
-    plan's own refill artifact — the same file `tools/finder` is meant to be
-    pointed at by hand in `08-whole-loop-run.md`."""
+def _refill_accounts(plan_report: dict) -> list[dict]:
+    """The picked accounts node 3 named as under 4 distinct benched-emailable
+    slices (`accounts:refill_needed`), read off the plan's own refill
+    artifact, FULL entries — `record_id`, `name`, `domain`,
+    `benched_emailable`, `distinct_slices` (`accounts.pick_accounts`'s
+    `refill_candidates` shape) — so the loop can snapshot before/after
+    counts per account, not just hand the finder a bare domain list.
+    Deduped by domain, first occurrence wins; a malformed (non-dict) entry
+    has nothing to key a before/after snapshot on and is skipped."""
     doc = _load_json(plan_report.get('artifacts', {}).get('refill')) or {}
-    out: list[str] = []
+    out: list[dict] = []
+    seen: set[str] = set()
     for entry in doc.get('refill_accounts', []):
-        domain = entry.get('domain') if isinstance(entry, dict) else entry
-        if domain and domain not in out:
-            out.append(domain)
+        if not isinstance(entry, dict):
+            continue
+        domain = entry.get('domain')
+        if not domain or domain in seen:
+            continue
+        seen.add(domain)
+        out.append(entry)
     return out
+
+
+def _refill_domains(plan_report: dict) -> list[str]:
+    """Just the domains, in the same order `_refill_accounts` returns them —
+    the shape `tools/finder` is meant to be pointed at by hand in
+    `08-whole-loop-run.md`."""
+    return [e['domain'] for e in _refill_accounts(plan_report)]
+
+
+def _cap_refill_entries(entries: list[dict], apply: bool) -> tuple[list[dict], list[str]]:
+    """(capped entries, notes). `BATCH_CAP` always applies — up to all 25
+    picked accounts, never more — and a DRY loop additionally caps at
+    `DRY_REFILL_DOMAINS` because the finder bills the vendors with or
+    without `--apply`. A pure function on purpose: it is the one piece of
+    the refill trigger worth unit-testing directly, without ever having to
+    run the loop itself with `apply=True`."""
+    capped = entries[:BATCH_CAP]
+    notes: list[str] = []
+    if not apply:
+        capped = capped[:DRY_REFILL_DOMAINS]
+        notes.append(
+            f'dry run: refill capped at {DRY_REFILL_DOMAINS} of {len(entries)} '
+            f'domains — the finder bills the vendors even without --apply')
+    return capped, notes
 
 
 def _refill(refill: dict, domains: list[str], *, tag: str, today: date, apply: bool,
@@ -844,7 +925,10 @@ def _batch_line(row: dict, lanes: dict, apply: bool) -> str:
     refill = row['refill']
     if refill['ran']:
         refill_text = (f"refill {len(refill['accounts'])}acct ${refill['cost_usd']:.2f} "
-                       f"→{refill['ingested'] if refill['ingested'] is not None else '?'}")
+                       f"found {refill['people_rows']}→staged"
+                       f"{refill['ingested'] if refill['ingested'] is not None else '?'} "
+                       f"· bench {refill['benched_before_sum']}→{refill['benched_after_sum']} "
+                       f"(4/4:{refill['reached_4']}/{refill['targeted_accounts']})")
     else:
         refill_text = 'refill –'
     d = row['dispatch']

@@ -76,7 +76,13 @@ FLAGS = {
     'research': frozenset({'research:already_approved'}),
     'writeback': frozenset({'writeback:overwrote'}),
     'sweep': frozenset(),
-    'batches': frozenset(),
+    # A refill that ran but left one or more of its TARGETED accounts still
+    # under 4 distinct benched-emailable slices after the finder ran (the
+    # vendor simply didn't find enough for that account) — informational
+    # only, never a stop: the batch's before/after counts already carry the
+    # real numbers, this flag is what makes "didn't reach 4" greppable
+    # across a day of batches (decisions.md, 2026-09-15 outcome target).
+    'batches': frozenset({'loop:refill_incomplete'}),
     'lanes': frozenset(),
 }
 

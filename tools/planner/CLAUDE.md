@@ -52,11 +52,18 @@ A day is a LOOP of 25-account batches, never one big run (Luka,
 
 1. `plan` dry, **in process** (`run.plan`, one Attio and one sheet client
    for the whole day — the loop never shells out to itself).
-2. **Refill**, and only when `filled < what the lanes still need` AND node 3
-   named accounts: `tools.finder run --account <domain> --cap-usd 2` per
-   account, 6 children at a time, their `*-people.csv` concatenated into
-   `tools/finder/runs/<date>-loop-<batch>-people.csv` and ingested with
-   `tools.ingest.run run … --source finder --no-llm`. Then step 1 again.
+2. **Refill**, whenever node 3 named ANY picked account under 4 distinct
+   benched-emailable slices — independent of whether the lanes still need
+   more people (Luka, 2026-09-15: the outcome target is 4 emailable people
+   per account, every batch, not just enough to clear today's KPI):
+   `tools.finder run --account <domain> --cap-usd 2` per named account, up
+   to all 25 picked, 6 children at a time, their `*-people.csv`
+   concatenated into `tools/finder/runs/<date>-loop-<batch>-people.csv` and
+   ingested with `tools.ingest.run run … --source finder --no-llm`. Then
+   step 1 again. Each targeted account's benched-emailable count and
+   distinct-slice count are snapshotted before and after the refill, so
+   the batch row and the compact line both report whether it actually
+   reached 4.
 3. `plan` with the loop's own apply flag — this batch's `routing.json`.
 4. `tools.ingest.dispatch execute <routing.json> --planner-run <plan run id>`
    (its pre-flight runs inside it).
@@ -121,7 +128,10 @@ Gotchas that are not obvious:
 Flags (never affect `balance()`): `demand:capped_by_supply` ·
 `accounts:refill_needed` · `accounts:not_in_queue` · `fill:catch_all_used` ·
 `route:multi_use_case` · `route:segment_merged` · `research:already_approved` ·
-`writeback:overwrote`.
+`writeback:overwrote` · `loop:refill_incomplete` (a refill ran but one or
+more of its targeted accounts still hadn't reached 4 distinct
+benched-emailable slices afterward — the finder just didn't find enough;
+never a stop).
 
 `FILL_PRECEDENCE` and `ROUTE_PRECEDENCE` in `reasons.py` fix the order a row
 can hit those two stages' reasons — first match wins, so a row lands in
