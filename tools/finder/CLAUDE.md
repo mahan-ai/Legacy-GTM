@@ -11,7 +11,7 @@ emailed or not — to a hand-off CSV `tools/ingest` can pick up. Measured on
 | # | Station | Module | Ledger unit | What happens |
 |---|---|---|---|---|
 | 1 | Roster | `roster.py` | account | one Apify `harvestapi~linkedin-company-employees` run (Short mode) per company LinkedIn URL, cap 50 profiles |
-| 2 | Rank | `rank.py` | person | classify via `tools/ingest/enrich.py`, build the slice (`function/level/approach`), pick up to `picks_per_account` per account across distinct slices, resolve the ~4-10 picks' URNs to public slugs (`harvestapi~linkedin-profile-scraper`), drop leavers |
+| 2 | Rank | `rank.py` | person | classify via `tools/ingest/enrich.py`, then the same model tail `tools/ingest/llm.py` gives ingest for the titles the tables couldn't answer; build the slice (`function/level[/approach]`), keep a BENCH per account — up to `per_slice_candidates` (3) per function x level and `candidates_per_account` (12) overall, L4 first and regex-classified ahead of model-classified — resolve those picks' URNs to public slugs (`harvestapi~linkedin-profile-scraper`), drop leavers |
 | 3 | Convention | `convention.py` | person | learn the domain's email pattern from Attio's existing verified people or this run's own finds, build a candidate for every ranked name, batch-verify (skipped on a known catch-all domain) |
 | 4 | Finders | `finders.py` | person | pay-on-found waterfall — Findymail, then Prospeo, then Anymailfinder — on whoever convention didn't resolve |
 | 5 | Verify | `verify.py` | person | one true verify pass on every address (`vulnv~email-validator`, $0.002), graded against the domain's catch-all state |
@@ -38,6 +38,7 @@ python3 -m tools.finder run --accounts 25 --apply          # writes learned conv
 python3 -m tools.finder run --account acme.com              # one account by domain
 python3 -m tools.finder run --accounts 25 --cap-usd 5       # override config.json's usd_per_run
 python3 -m tools.finder run --accounts 25 --demand demand.json   # lane demand: {"sales":N,"podcast":N,"mentorship":N}
+python3 -m tools.finder run --accounts 25 --no-llm                # skip the model tail (pre-2026-09-15 rank)
 python3 -m tools.finder run --accounts 25 --fixtures tools/finder/fixtures --no-report   # zero-network replay
 python3 -m tools.finder.test_finder                          # spine tests (models/reasons/budget/accounts/handoff + one full dry batch)
 python3 -m tools.finder.test_roster_rank                     # station 1+2 tests
@@ -79,8 +80,94 @@ Flags (never affect `balance()`): `roster:duplicate_profile`, `roster:capped`,
 (a refusal that's still falling through the waterfall, not terminal),
 `finder:vendor_error` (a skipped rung, not terminal — see the gotcha below).
 
+## The two rank caps, and why they are not the dispatch rule
+
+`rank` keeps a bench; `dispatch` picks one person per slice. They are
+different jobs and they used to be the same code.
+
+Until 2026-09-15 rank allowed exactly ONE person per
+`function/level/approach` slice per account. On that day's 150-account run
+that cut **1,129 people `rank:slice_taken`** and left the email waterfall
+only ~3.6 names an account — about **2 emailable contacts an account**,
+against a required 4. Nothing about a second Ops/L2 makes her a worse
+*candidate*; she is only a worse *person to email this cycle*, and that
+decision belongs to `tools/planner/fill.py`, where the lane is actually
+known and `account_state.slices_collide` already enforces one active person
+per slice.
+
+So `config.json` now carries two discovery limits:
+
+| Key | Default | What it caps |
+|---|---|---|
+| `per_slice_candidates` | 3 | people kept per **function x level** bucket per account |
+| `candidates_per_account` | 12 | the whole bench at one account |
+
+`rank:slice_taken` and `rank:over_account_cap` still name what is cut, and
+now carry the limit that cut it in `detail`. `candidates_per_account` falls
+back to the caller's `picks_per_account` when the config doesn't name it,
+so an old call site keeps its old cap.
+
+**Measured, same evening, on the pinned 25-account cohort**
+(`tools/planner/runs/2026-09-15-cohort.txt`, one live `--apply` run per
+account, 6 in parallel —
+`runs/2026-09-15-yield-runner.py`, `runs/2026-09-15-yield-summary.json`):
+
+| Per account | Before (150-account run) | After |
+|---|---|---|
+| ranked into the waterfall | 3.6 | 11.0 |
+| **emailable contacts (Verified + Catch-all)** | **2.0** | **8.4** |
+| `rank:unclassified_title` | 6.8 | 1.8 |
+
+25 of 25 accounts reached 4 or more; 210 emailable contacts for $4.26, or
+**$0.020 per emailable contact** ($0.025 per Verified). Every stage balanced
+on every account.
+
+## The model tail on unclassified titles
+
+`rank.classify_tail` sends the titles the `enrich.py` lookup tables could
+not classify — and only those — to **`tools/ingest/llm.py`'s
+`classify_titles`, imported, never reimplemented**. It fills a blank
+`role_type` (and its `function`) and a blank `target_level`, the latter via
+`rank.SENIORITY_TO_LEVEL`, because the model answers a seniority and the
+L1-L4 band is our own taxonomy, not something a model is asked to guess.
+
+Four rules, all of them load-bearing:
+
+- **The regex is never overwritten.** A table answer is a rule someone
+  wrote down. A title the tables classified into a function we don't route
+  (Finance, Sales & BD) is never sent — the tables *could* classify it, we
+  just don't want the answer, and asking a model to disagree with our own
+  rule is how a taxonomy rots.
+- **A model answer is not automatically a keeper.** It can still stop
+  `rank:unmapped_function`, and `rank:unclassified_title` still fires when
+  the model can't answer either.
+- **It never crashes a run.** No `OPENROUTER_API_KEY`, no network, a 429, a
+  malformed reply — all come back as "no answers", the rows keep the stop
+  they already had, and the run report's `report.llm.skipped` says which it
+  was (the CLI also prints it to stderr).
+- **It never spends silently.** Metered on `Budget` under `llm_classify`,
+  gated before the call, charged per DISTINCT title sent. The rate
+  ($0.000025) is a measured per-title average, not a receipt — see
+  `config.py`.
+
+`--no-llm` disables the whole tail and restores the pre-2026-09-15
+behaviour exactly.
+
 ## Gotchas
 
+- **The model tail answers a SENIORITY, not a band.** `llm.classify_titles`
+  returns `Classification(seniority, role_type)` — there is no
+  `target_level` in it, and there must not be: L1-L4 is our own taxonomy
+  (`enrich.target_level`), not a list a model has ever seen.
+  `rank.SENIORITY_TO_LEVEL` is the bridge, and it only holds because the
+  regex already catches the two manager titles that are NOT L2 ("property
+  manager" L1, "operations manager" L3) — so a bare `Manager` reaching the
+  model really is an unrecognised middle band.
+- **Two candidates at one account can now share a full slice** when
+  `--demand` is given (the lane counter hands the same lane to both L4s in
+  a bucket). That is intended: rank picks candidates, fill picks the one
+  who gets emailed. Never "fix" it by putting the approach back in the
+  bucket key — that is exactly the 1,129-person cut above.
 - **Fixed 2026-09-15 — a run with no `--demand` file stamped a lane
   anyway.** `rank._select_approach` returned `'sales'` for every L1-L3
   person and alternated podcast/mentorship for L4 regardless of whether

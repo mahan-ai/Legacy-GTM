@@ -31,6 +31,7 @@ from datetime import datetime, timezone
 
 from ..ingest import report as report_mod
 from ..ingest.attio import Attio
+from ..ingest.enrich import Classification
 from ..ingest.ledger import Ledger
 from . import accounts as accounts_mod
 from . import convention, finders, handoff, rank as rank_mod, roster, verify as verify_mod
@@ -58,9 +59,14 @@ _FIXTURE_COMPANY = 'Placeholder Realty Group'
 # One shared synthetic roster, reused for every fixture account (the
 # ledger id is `person:<domain>:<urn>`, so reusing the same URNs across
 # accounts never collides). Four classify cleanly into four distinct
-# slices; the fifth is deliberately unclassifiable
-# (`rank:unclassified_title`) — the one rank-stage stop this batch exercises
-# on purpose, alongside the two roster-stage stops above.
+# function/level buckets. The fifth, 'Growth Hacker Ninja', is the model
+# tail's row: the lookup tables give it a role (Sales & BD) but no band, so
+# it used to stop `rank:unclassified_title`; `_fixture_classifier` below
+# now supplies the band exactly as the live model did on 2026-09-15 (IC ->
+# L1), and the row stops `rank:unmapped_function` instead — a model answer
+# is not automatically a keeper. That is the one rank-stage stop this batch
+# exercises on purpose, alongside the two roster-stage stops above, and it
+# walks the whole tail end to end without a network call.
 _FIXTURE_ROSTER = [
     {'firstName': 'Mary', 'lastName': 'Owner', 'urn': 'ACwAA_FIXTURE_OWNER',
      'title': 'Owner'},
@@ -214,20 +220,35 @@ def _fixture_vendor_transport(url: str, headers: dict, body: dict) -> Response:
     return Response(status=200, body={}, text='{}')
 
 
+def _fixture_classifier(titles: list[str]) -> dict:
+    """The `--fixtures` stand-in for `tools.ingest.llm.classify_titles` —
+    the replay must stay network-free, and the model tail is a network
+    call like any other. The one answer it knows is the recorded live
+    reply for the fixture roster's unclassifiable title (2026-09-15,
+    `qwen/qwen3.7-flash`); every other title comes back unanswered, which
+    is exactly how the real classifier reports "I can't tell either"."""
+    recorded = {'Growth Hacker Ninja': Classification(
+        seniority='IC', role_type='Sales & BD',
+        seniority_from='model', role_from='model')}
+    return {t: recorded[t] for t in titles if t in recorded}
+
+
 def _build_clients(*, fixtures_dir: str | None, config: dict, apply: bool):
-    """Returns `(attio, apify, vendor_env, transport)`. The only place that
-    decides real-vs-fixture, so `run_batch` never branches on it again."""
+    """Returns `(attio, apify, vendor_env, transport, classifier)`. The only
+    place that decides real-vs-fixture, so `run_batch` never branches on it
+    again. `classifier` is `None` for a real run — rank then uses
+    `tools/ingest/llm.py` itself, gated on the key being present."""
     if fixtures_dir:
         attio = FixtureAttio(fixtures_dir)
         apify = FixtureApify(config)
         vendor_env = {'FINDYMAIL_API_KEY': 'fixture', 'PROSPEO_API_KEY': 'fixture',
                       'ANYMAILFINDER_API_KEY': 'fixture'}
         transport: Transport = _fixture_vendor_transport
-        return attio, apify, vendor_env, transport
+        return attio, apify, vendor_env, transport, _fixture_classifier
 
     attio = Attio(dry_run=not apply)
     apify = ApifyClient(os.environ.get('APIFY_TOKEN'))
-    return attio, apify, os.environ, urllib_transport
+    return attio, apify, os.environ, urllib_transport, None
 
 
 # --------------------------------------------------------------- the batch
@@ -236,8 +257,8 @@ def _build_clients(*, fixtures_dir: str | None, config: dict, apply: bool):
 def run_batch(*, accounts_n: int | None, account_domain: str | None, apply: bool,
               label: str = 'batch', cap_usd: float | None = None,
               demand_path: str | None = None, fixtures_dir: str | None = None,
-              no_report: bool = False, runs_directory: str | None = None
-              ) -> tuple[int, dict]:
+              no_report: bool = False, runs_directory: str | None = None,
+              use_llm: bool = True) -> tuple[int, dict]:
     """Runs the five stations end to end and returns `(exit_code, report)`.
 
     Exactly one of `accounts_n` / `account_domain` should be set (the CLI
@@ -262,7 +283,7 @@ def run_batch(*, accounts_n: int | None, account_domain: str | None, apply: bool
         with open(demand_path) as f:
             demand = json.load(f)
 
-    attio, apify, vendor_env, transport = _build_clients(
+    attio, apify, vendor_env, transport, classifier = _build_clients(
         fixtures_dir=fixtures_dir, config=cfg, apply=apply)
 
     run_id = f"{started[:10]}-{_slugify(label)}"
@@ -286,9 +307,19 @@ def run_batch(*, accounts_n: int | None, account_domain: str | None, apply: bool
 
     # ---- station 2: rank
 
+    llm_stats: dict = {}
     ranked = rank_mod.rank(people, ledger.stage('rank'), apify=apify, demand=demand,
                             picks_per_account=cfg['picks_per_account'], budget=budget,
-                            config=cfg)
+                            config=cfg, classifier=classifier, use_llm=use_llm,
+                            llm_stats=llm_stats)
+    if llm_stats.get('skipped'):
+        # Never silent: a missing key, a refused call or `--no-llm` all
+        # leave rows stopped `rank:unclassified_title`, and the operator
+        # has to be able to tell that apart from "the model genuinely
+        # couldn't classify them".
+        print(f"[finder] model tail skipped: {llm_stats['skipped']} "
+              f"({llm_stats.get('people_pending', 0)} people, "
+              f"{llm_stats.get('titles_pending', 0)} distinct titles)", file=sys.stderr)
 
     # ---- catch-all: known values first, probe only what's genuinely unknown
 
@@ -364,28 +395,55 @@ def run_batch(*, accounts_n: int | None, account_domain: str | None, apply: bool
     # ---- report
 
     ended = _now_iso()
+    # Emailable = what the hand-off can actually send to: a Verified
+    # address, plus a Catch-all one (still sent, one per account per cycle
+    # — decisions.md). Invalid/Unknown are addresses we have and won't use,
+    # so they are counted separately and never in the denominator below.
+    n_verified = sum(1 for p in ranked if p.email_verification == 'Verified')
+    n_catch_all = sum(1 for p in ranked if p.email_verification == 'Catch-all')
+    n_emailable = n_verified + n_catch_all
+    total_usd = round(budget.spent_usd, 4)
+
     apify_kinds = ('roster_profile', 'profile_resolve', 'verify', 'catch_all_probe')
     cost = {
         'apify_usd': round(sum(budget.by_kind.get(k, 0.0) for k in apify_kinds), 4),
+        'llm_usd': round(budget.by_kind.get('llm_classify', 0.0), 6),
         'findymail_finds': sum(1 for p in found if p.email_source == 'findymail'),
         'prospeo_finds': sum(1 for p in found if p.email_source == 'prospeo'),
         'anymailfinder_finds': sum(1 for p in found if p.email_source == 'anymailfinder'),
-        'total_usd': round(budget.spent_usd, 4),
+        'total_usd': total_usd,
+        'verified_emails': n_verified,
+        'catch_all_emails': n_catch_all,
+        'emailable': n_emailable,
+        'usd_per_verified_email': round(total_usd / n_verified, 4) if n_verified else None,
+        'usd_per_emailable': round(total_usd / n_emailable, 4) if n_emailable else None,
     }
 
     roster_counts: dict[str, int] = {}
     for p in people:
         roster_counts[p.account.domain] = roster_counts.get(p.account.domain, 0) + 1
     picked_counts: dict[str, int] = {}
-    emailable_counts: dict[str, int] = {}
+    with_email_counts: dict[str, int] = {}
+    verified_counts: dict[str, int] = {}
+    catch_all_counts: dict[str, int] = {}
     for p in ranked:
         picked_counts[p.account.domain] = picked_counts.get(p.account.domain, 0) + 1
         if p.email:
-            emailable_counts[p.account.domain] = emailable_counts.get(p.account.domain, 0) + 1
+            with_email_counts[p.account.domain] = with_email_counts.get(p.account.domain, 0) + 1
+        if p.email_verification == 'Verified':
+            verified_counts[p.account.domain] = verified_counts.get(p.account.domain, 0) + 1
+        elif p.email_verification == 'Catch-all':
+            catch_all_counts[p.account.domain] = catch_all_counts.get(p.account.domain, 0) + 1
     account_stats = [
         {'domain': a.domain, 'roster': roster_counts.get(a.domain, 0),
          'picked': picked_counts.get(a.domain, 0),
-         'emailable': emailable_counts.get(a.domain, 0)}
+         # `with_email` is every address the run produced; `emailable` is
+         # the subset the hand-off can send to (Verified + Catch-all), and
+         # is the number the 4-per-account outcome is measured on.
+         'with_email': with_email_counts.get(a.domain, 0),
+         'verified': verified_counts.get(a.domain, 0),
+         'catch_all': catch_all_counts.get(a.domain, 0),
+         'emailable': verified_counts.get(a.domain, 0) + catch_all_counts.get(a.domain, 0)}
         for a in picked_accounts
     ]
 
@@ -397,6 +455,7 @@ def run_batch(*, accounts_n: int | None, account_domain: str | None, apply: bool
         'csv': csv_path,
         'finds_jsonl': jsonl_path,
         'budget': budget.to_dict(),
+        'llm': llm_stats,
         'accounts': account_stats,
         'conventions': conventions_used,
         'catch_all': catch_all_map,
@@ -442,6 +501,9 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
                          help='replay mode: directory holding accounts_25.json, '
                               'zero network, every vendor client faked')
     parser.add_argument('--no-report', action='store_true', dest='no_report')
+    parser.add_argument('--no-llm', action='store_true', dest='no_llm',
+                         help='skip the model tail on titles the lookup tables could '
+                              'not classify (the pre-2026-09-15 behaviour)')
     args = parser.parse_args(argv)
     if args.accounts is not None and args.accounts > BATCH_CAP:
         # Luka, 2026-09-15: the loop works 25 accounts at a time, no more,
@@ -457,6 +519,7 @@ def main(argv: list[str] | None = None) -> int:
         accounts_n=args.accounts, account_domain=args.account, apply=args.apply,
         label=args.label, cap_usd=args.cap_usd, demand_path=args.demand,
         fixtures_dir=args.fixtures, no_report=args.no_report,
+        use_llm=not args.no_llm,
     )
     return exit_code
 

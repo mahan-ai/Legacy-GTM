@@ -1,0 +1,369 @@
+{
+ "tool": "finder",
+ "run_id": "2026-09-15-yield-reeapartments-com",
+ "label": "yield-reeapartments.com",
+ "started": "2026-09-15T11:36:29Z",
+ "ended": "2026-09-15T11:39:11Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "roster",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:reeapartments.com",
+     "reason": "roster:capped",
+     "detail": ""
+    }
+   ],
+   "seconds": 36.801
+  },
+  {
+   "name": "rank",
+   "arrived": 50,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "person:reeapartments.com:ACwAAB1T-1cBL4muRNC4Ba_-gHg_8W_AEGZRorM",
+     "reason": "rank:slice_taken",
+     "detail": "Ops/L4: 3 candidates already kept"
+    },
+    {
+     "id": "person:reeapartments.com:ACwAABsm6LoBrXR21TDdeV3_RhQvSeAqpPllNtA",
+     "reason": "rank:slice_taken",
+     "detail": "Ops/L4: 3 candidates already kept"
+    },
+    {
+     "id": "person:reeapartments.com:ACwAAAqWUEMBv5Jc29oaJvzT_2oEle5bTY1mHGo",
+     "reason": "rank:slice_taken",
+     "detail": "Ops/L4: 3 candidates already kept"
+    },
+    {
+     "id": "person:reeapartments.com:ACwAAAIyE4cB6sPflQlHOEdMetpF5hx7pvsRMTM",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:reeapartments.com:ACwAAAEbEJoBx5t0Qvww3NYaERnii5cwQG3rup4",
+     "reason": "rank:slice_taken",
+     "detail": "Ops/L4: 3 candidates already kept"
+    },
+    {
+     "id": "person:reeapartments.com:ACwAAAOTAVEB6En2FZ0IzKPmIPu7y_O-VFU4W6M",
+     "reason": "rank:slice_taken",
+     "detail": "Ops/L4: 3 candidates already kept"
+    },
+    {
+     "id": "person:reeapartments.com:ACwAABEfxvMBEZknu-rbi5THZQ_sSrI5kIn_O3w",
+     "reason": "rank:slice_taken",
+     "detail": "Ops/L4: 3 candidates already kept"
+    },
+    {
+     "id": "person:reeapartments.com:ACwAAALONg8B9EUmQwm9ZhlKeL-49igJfR0yI-0",
+     "reason": "rank:slice_taken",
+     "detail": "Ops/L4: 3 candidates already kept"
+    },
+    {
+     "id": "person:reeapartments.com:ACwAABjI17EBwTrzMZICAQ8pYQZwNQEEQ7J0dNk",
+     "reason": "rank:slice_taken",
+     "detail": "Ops/L4: 3 candidates already kept"
+    },
+    {
+     "id": "person:reeapartments.com:ACwAAAGRP1MBJENaQQETfX1lfy0-NWKFRe37Nfw",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:reeapartments.com:ACwAAAB6u6oBn3avclf2ReLlqIa1whtZmGkjw10",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:reeapartments.com:ACwAABa6zIEB9eNlLATz76R6ppOFAP3ihf6C8bQ",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:reeapartments.com:ACwAAAMrS8MBIGAAH9nSe8P8wAjSbd7zd5KlgU0",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:reeapartments.com:ACwAAAGDfTYB6oajokEfJjDXE1VWER3fguK7U0U",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:reeapartments.com:ACwAAAWFAHMBJqeSrsFFtZsNDwftDrgM9ctlUck",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:reeapartments.com:ACwAABGWcZ8BQ9rud6yADw7v_0cxR3APuEe-q_A",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:reeapartments.com:ACwAAAE5x-IBgUQyDRXxc20LvPcMS2NUEdKmVuI",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:reeapartments.com:ACwAAAj47WwBgW_jkFT-NGoSiwTF03-X1Oky_Ww",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:reeapartments.com:ACwAAAg8qDMBXYkwOTN_W1buTosV92EQAOiuG7E",
+     "reason": "rank:slice_taken",
+     "detail": "Ops/L2: 3 candidates already kept"
+    },
+    {
+     "id": "person:reeapartments.com:ACwAABEx2-MBgGErTM7TKSwLpD0iskseua87g3w",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:reeapartments.com:ACwAAByMkhgBrK2Q83wE0HlX2qGu_rfArFyYHdc",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:reeapartments.com:ACwAABLO37sBDo8Hq0TTCHEScXM0K-Y-vrJLyJo",
+     "reason": "rank:over_account_cap",
+     "detail": "12 candidates already kept"
+    },
+    {
+     "id": "person:reeapartments.com:ACwAADhoW7YB_qDIDpCbomxnSMB-nu_hldAnL9c",
+     "reason": "rank:over_account_cap",
+     "detail": "12 candidates already kept"
+    },
+    {
+     "id": "person:reeapartments.com:ACwAAAdBaCsBz0ZQhmGd9o8ifRA5pIoMTNL64kY",
+     "reason": "rank:over_account_cap",
+     "detail": "12 candidates already kept"
+    },
+    {
+     "id": "person:reeapartments.com:ACwAADxef-wBJDsPnD-_4VuUJA61aXPtGRDIQzI",
+     "reason": "rank:over_account_cap",
+     "detail": "12 candidates already kept"
+    },
+    {
+     "id": "person:reeapartments.com:ACwAAC1pJl4BOVrSGskAHVbnDu9y-6Sdgyc1biA",
+     "reason": "rank:over_account_cap",
+     "detail": "12 candidates already kept"
+    },
+    {
+     "id": "person:reeapartments.com:ACwAAAuZuo0BW3U2pvK6vQPcVc7nl77mPBRJpjo",
+     "reason": "rank:over_account_cap",
+     "detail": "12 candidates already kept"
+    },
+    {
+     "id": "person:reeapartments.com:ACwAAAhMKNEBKRiMqWzot_TDdwxWM4lM0haTS2A",
+     "reason": "rank:over_account_cap",
+     "detail": "12 candidates already kept"
+    },
+    {
+     "id": "person:reeapartments.com:ACwAAAFqCpIB5rFvIucSOpV7csVGjQSiw5wmNWw",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:reeapartments.com:ACwAAA2QqQ8BubflZuCmmddh8CB78d7jNwnwyRg",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:reeapartments.com:ACwAAC5MxmABXrtS3f8gTkmuLVcOd_rg9y9Nvgk",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:reeapartments.com:ACwAAAFf6NQBcBYQ1MXEGOtYiiPaswYbx_UgJVM",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:reeapartments.com:ACwAAAO8Z8ABPoBRTTobtIeoduwaYbQ3VTLkACk",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:reeapartments.com:ACwAAAZGrG4BP3Pwpb9ou5_suS97fP_-pa4WxkI",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:reeapartments.com:ACwAAAO3IN4BTEeIlI3UB3Qqhk9gh8GxZGTG5oA",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:reeapartments.com:ACwAACA0oLIBuZ_ey4jCfLzZz2XDHQTdHQjyhoA",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:reeapartments.com:ACwAABDqPYsBP9maTUkGnrtsdJEi31IeLMNw2a4",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:reeapartments.com:ACwAAGKtV3sBVYrXd9sRyhcKLfX9AkSwo7zunzw",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:reeapartments.com:ACwAAEFafBUB9fVV2DdipDmIfXJPHNLlHLSYT6w",
+     "reason": "rank:left_company",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 54.289
+  },
+  {
+   "name": "convention",
+   "arrived": 11,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "person:reeapartments.com:ACwAAAqy9xMBipc7_MRT1o8UZsrhklMjbm1efKM",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "person:reeapartments.com:ACwAAAAW__QBiOmB70Z9GkbWCqPGQIPYcaO5wpM",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "person:reeapartments.com:ACwAAAHM_MoBI96I2XlOnplb7Zm9Sc_n6gvQRDM",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "person:reeapartments.com:ACwAABlCHl8B8-T3DynM_vMGgmt8l0rnwQ2Of5U",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "person:reeapartments.com:ACwAAAGRqG0BnO0E230S_j1jxN54cvVSyPVNyoA",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 13.142
+  },
+  {
+   "name": "finders",
+   "arrived": 5,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "person:reeapartments.com:ACwAAAqy9xMBipc7_MRT1o8UZsrhklMjbm1efKM",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "person:reeapartments.com:ACwAAAHM_MoBI96I2XlOnplb7Zm9Sc_n6gvQRDM",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "person:reeapartments.com:ACwAABlCHl8B8-T3DynM_vMGgmt8l0rnwQ2Of5U",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "person:reeapartments.com:ACwAAAGRqG0BnO0E230S_j1jxN54cvVSyPVNyoA",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 48.432
+  },
+  {
+   "name": "verify",
+   "arrived": 7,
+   "passed": 7,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.339
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.1651,
+  "llm_usd": 0.000425,
+  "findymail_finds": 1,
+  "prospeo_finds": 0,
+  "anymailfinder_finds": 0,
+  "total_usd": 0.1821,
+  "verified_emails": 7,
+  "catch_all_emails": 0,
+  "emailable": 7,
+  "usd_per_verified_email": 0.026,
+  "usd_per_emailable": 0.026
+ },
+ "timings": {
+  "total_seconds": 160.003,
+  "by_stage": {
+   "roster": 36.801,
+   "rank": 54.289,
+   "convention": 13.142,
+   "finders": 48.432,
+   "verify": 7.339
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-yield-reeapartments-com-people.csv",
+  "finds_jsonl": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-yield-reeapartments-com-finds.jsonl",
+  "budget": {
+   "cap_usd": 3.0,
+   "spent_usd": 0.1821,
+   "by_kind": {
+    "roster_profile": 0.145,
+    "llm_classify": 0.0004,
+    "profile_resolve": 0.02,
+    "verify": 0.0001,
+    "findymail_find": 0.0166,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0
+   }
+  },
+  "llm": {
+   "model": "qwen/qwen3.7-flash",
+   "titles_pending": 17,
+   "titles_sent": 17,
+   "titles_resolved": 17,
+   "people_pending": 22,
+   "people_filled": 22,
+   "usd": 0.000425,
+   "skipped": null
+  },
+  "accounts": [
+   {
+    "domain": "reeapartments.com",
+    "roster": 50,
+    "picked": 11,
+    "with_email": 7,
+    "verified": 7,
+    "catch_all": 0,
+    "emailable": 7
+   }
+  ],
+  "conventions": {
+   "reeapartments.com": "flast"
+  },
+  "catch_all": {
+   "reeapartments.com": "No"
+  },
+  "attio_writes": []
+ }
+}

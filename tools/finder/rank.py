@@ -5,12 +5,29 @@ person.
 
 Classification (target level, role type -> function) reuses
 `tools/ingest/enrich.py` unchanged — same lookup-table-first philosophy, same
-Attio option lists, no reason to duplicate it. This station adds the slice
+Attio option lists, no reason to duplicate it — and, for the titles those
+lookup tables genuinely cannot answer, the SAME model tail ingest uses
+(`tools/ingest/llm.py`, imported not copied). This station adds the slice
 (function/level/approach), the per-account pick with a lane-demand-aware
-approach, and the URN -> public-slug resolve that only touches the ~10 picks
+approach, and the URN -> public-slug resolve that only touches the picks
 per account, never the whole roster (that ordering — rank before resolve —
 is the entire reason this station exists before the resolve call, not after
 it: resolving every roster row would pay for people nobody picked).
+
+**Rank keeps candidates; dispatch picks one per slice (2026-09-15).** Rank
+used to allow exactly ONE person per `function/level/approach` slice per
+account, which on the 150-account run of 2026-09-15 cut 1,129 people
+`rank:slice_taken` and left the email waterfall only ~3.6 names per account
+— about 2 emailable contacts per account, against a required 4. The
+distinct-slice rule is a DISPATCH rule (one active person per slice, where
+the approach is actually known: `tools/planner/fill.py` /
+`account_state.slices_collide`), not a discovery rule: there is no reason to
+throw away a second Ops/L2 before anyone has tried to find her email. So
+rank now keeps up to `per_slice_candidates` people per function x level and
+`candidates_per_account` per account (config; 3 and 12), ordered L4-first
+then regex-classified ahead of model-classified, and hands the whole bench
+to the waterfall. `rank:slice_taken` and `rank:over_account_cap` still name
+what is cut, now with the limit that cut it in the detail.
 
 See context/process/02-find-people.md (stations 2-3) and
 context/research/data/finder-bakeoff-2026-09-10/e6_urn_resolve.json for the
@@ -22,6 +39,7 @@ import re
 import unicodedata
 
 from .models import Person
+from ..ingest import llm as ingest_llm
 from ..ingest.enrich import classify, target_level
 
 FUNCTION = {
@@ -32,6 +50,29 @@ LEVEL_ORDER = ('L4', 'L3', 'L2', 'L1')
 _FUNCTION_ORDER = ('Ops', 'Leasing', 'Maintenance')
 _LEGAL_SUFFIXES = {
     'llc', 'inc', 'corp', 'co', 'ltd', 'group', 'properties', 'management', 'realty',
+}
+
+# `config.json` is the real home of both rank-time candidate caps
+# (`per_slice_candidates` 3, `candidates_per_account` 12). This is only the
+# "a caller handed us a bare dict" fallback for the per-slice one; the
+# account cap falls back instead to the caller's own `picks_per_account`,
+# so an old call site keeps the cap it already passes.
+PER_SLICE_CANDIDATES = 3
+
+# The model tail answers `seniority` (one of enrich.SENIORITY), not a band —
+# `target_level` is our own L1-L4 taxonomy and no model is asked to guess at
+# it. This is the bridge, and it is the same mapping `enrich.target_level`'s
+# own bands already encode: owners and C-suite are L4, VP/Director is L3,
+# an unrecognised manager sits at L2 (the regex already catches the two
+# manager titles that are NOT L2 — "property manager" L1, "operations
+# manager" L3 — so anything still unclassified here is a manager the
+# taxonomy has no rule for), and an IC is L1.
+SENIORITY_TO_LEVEL = {
+    'Owner/Founder': 'L4',
+    'C-suite': 'L4',
+    'VP/Director': 'L3',
+    'Manager': 'L2',
+    'IC': 'L1',
 }
 
 
@@ -118,14 +159,143 @@ def _company_matches(resolved: str | None, roster_company: str | None,
     return key == _company_key(roster_company) or key == _company_key(account_name)
 
 
-def rank(people: list[Person], stage, *, apify, demand: dict[str, int] | None,
-         picks_per_account: int, budget, config: dict) -> list[Person]:
-    stage.arrive(people)
-
+def classify_people(people: list[Person]) -> None:
+    """The deterministic tier, in place: `tools/ingest/enrich.py`'s lookup
+    tables and nothing else. A person both tables answered is marked
+    `title_source='regex'`; anything they could not answer stays `None` and
+    is what `classify_tail` sends to the model."""
     for person in people:
         person.target_level = target_level(person.job_title)
         person.role_type = classify(person.job_title).role_type
         person.function = FUNCTION.get(person.role_type)
+        person.title_source = 'regex' if (person.target_level and person.role_type) else None
+
+
+def classify_tail(people: list[Person], *, classifier=None, budget=None) -> dict:
+    """The model tail — `tools/ingest/llm.py`'s `classify_titles`, imported,
+    never reimplemented — over the DISTINCT titles the lookup tables left
+    blank, and only those. Fills `role_type`/`function` and (via
+    `SENIORITY_TO_LEVEL`) `target_level` where each is still unset, marks
+    those people `title_source='model'`, and returns a stats dict for the
+    run report.
+
+    Three things this deliberately never does:
+
+    - **Never overwrite the regex.** A table answer is the better evidence
+      (it is a rule someone wrote down); the model only fills blanks. A
+      title the regex classified into a function we don't route (Finance,
+      Sales & BD) is NOT sent — the regex could classify it, the answer
+      just isn't one we want, and asking a model to disagree with our own
+      rule is how a taxonomy rots.
+    - **Never crash a run.** No `OPENROUTER_API_KEY`, no network, a 429, a
+      malformed reply — every one of them comes back as "no answers", the
+      rows keep their existing `rank:unclassified_title` /
+      `rank:unmapped_function` stop, and `skipped` in the returned dict
+      says which so the report can say it out loud.
+    - **Never spend silently.** The cost is metered on `budget` under
+      `llm_classify` (`config['unit_cost_usd']`), gated before the call
+      like every other paid step in this tool, and charged per DISTINCT
+      title actually sent. It is an estimate, not a receipt — OpenRouter
+      reports the true cost per request and `tools/ingest/llm.py` (which
+      this tool only reads) does not return it — so the rate in
+      `config.json` is a measured per-title average, rounded up.
+
+    `classifier` is the injection seam: `None` means the real
+    `llm.classify_titles` (gated on `llm.available()`); a callable means
+    use it as-is (the tests' fake), no availability check.
+    """
+    info: dict = {
+        'model': None, 'titles_pending': 0, 'titles_sent': 0, 'titles_resolved': 0,
+        'people_pending': 0, 'people_filled': 0, 'usd': 0.0, 'skipped': None,
+    }
+    pending = [p for p in people
+               if p.job_title and (p.target_level is None or p.role_type is None)]
+    info['people_pending'] = len(pending)
+    titles = list(dict.fromkeys(p.job_title for p in pending))
+    info['titles_pending'] = len(titles)
+    if not titles:
+        return info
+
+    use_real = classifier is None
+    if use_real:
+        classifier = ingest_llm.classify_titles
+        info['model'] = ingest_llm.model_name()
+        if not ingest_llm.available():
+            # The key is simply absent from .env — say so, stop nothing
+            # differently, and let the rows keep the reason they already
+            # have.
+            info['skipped'] = 'no_api_key: OPENROUTER_API_KEY not set'
+            return info
+
+    if budget is not None and budget.would_exceed('llm_classify', len(titles)):
+        info['skipped'] = 'budget_exceeded'
+        return info
+
+    try:
+        answers = classifier(titles) or {}
+    except Exception as exc:                      # noqa: BLE001 — see docstring
+        info['skipped'] = f'error: {type(exc).__name__}: {exc}'[:200]
+        return info
+
+    info['titles_sent'] = len(titles)
+    info['titles_resolved'] = len(answers)
+    if not answers:
+        # Nothing came back at all (network, 429, every line malformed).
+        # Charge nothing: there is no answer to have paid for.
+        info['skipped'] = 'no_answers'
+        return info
+    if budget is not None:
+        before = getattr(budget, 'spent_usd', 0.0)
+        budget.charge('llm_classify', n=len(titles))
+        info['usd'] = round(getattr(budget, 'spent_usd', before) - before, 6)
+
+    for person in pending:
+        got = answers.get(person.job_title)
+        if not got:
+            continue
+        filled = False
+        if person.role_type is None and getattr(got, 'role_type', None):
+            person.role_type = got.role_type
+            person.function = FUNCTION.get(got.role_type)
+            filled = True
+        if person.target_level is None and getattr(got, 'seniority', None):
+            level = SENIORITY_TO_LEVEL.get(got.seniority)
+            if level:
+                person.target_level = level
+                filled = True
+        if filled:
+            person.title_source = 'model'
+            info['people_filled'] += 1
+    return info
+
+
+def rank(people: list[Person], stage, *, apify, demand: dict[str, int] | None,
+         picks_per_account: int, budget, config: dict,
+         classifier=None, use_llm: bool = True,
+         llm_stats: dict | None = None) -> list[Person]:
+    """Classify, pick the account's candidate bench, resolve its slugs.
+
+    `use_llm=False` (the CLI's `--no-llm`) skips the model tail entirely —
+    the pre-2026-09-15 behaviour, kept as the one-flag way to reproduce an
+    old run. `classifier` injects a fake for the tests. `llm_stats`, when a
+    dict is passed, is filled in place with what the tail did, so `run.py`
+    can put it in the report without this function changing its return
+    type.
+    """
+    stage.arrive(people)
+
+    classify_people(people)
+    tail = (classify_tail(people, classifier=classifier, budget=budget)
+            if use_llm else
+            {'skipped': 'disabled: --no-llm', 'people_pending': 0, 'people_filled': 0,
+             'titles_pending': 0, 'titles_sent': 0, 'titles_resolved': 0, 'usd': 0.0,
+             'model': None})
+    if llm_stats is not None:
+        llm_stats.clear()
+        llm_stats.update(tail)
+
+    per_slice = int(config.get('per_slice_candidates') or PER_SLICE_CANDIDATES)
+    account_cap = int(config.get('candidates_per_account') or picks_per_account)
 
     demand_copy = dict(demand) if demand is not None else None
     l4_index = 0
@@ -149,15 +319,24 @@ def rank(people: list[Person], stage, *, apify, demand: dict[str, int] | None,
 
     for key in account_order:
         roster = by_account[key]
+        # Level first (L4 down to L1), then title confidence — a person the
+        # regex tables classified outranks one the model did, so a model
+        # guess never takes a seat from a deterministic classification —
+        # then function, then roster order for a stable tie-break.
         ordered = sorted(
             enumerate(roster),
             key=lambda pair: (
                 level_rank.get(pair[1].target_level, len(LEVEL_ORDER)),
+                0 if pair[1].title_source == 'regex' else 1,
                 function_rank.get(pair[1].function, len(_FUNCTION_ORDER)),
                 pair[0],
             ),
         )
-        taken_slices: set[str] = set()
+        # function/level -> how many candidates this account has kept there.
+        # Keyed on the TWO-token bucket, never the full slice: the approach
+        # is a lane decision the planner makes at fill time, so two L4s in
+        # different lanes are still the same discovery bucket here.
+        slice_counts: dict[str, int] = {}
         account_picks = 0
         start = len(picks)
 
@@ -172,6 +351,8 @@ def rank(people: list[Person], stage, *, apify, demand: dict[str, int] | None,
                 stage.stop(person, 'rank:unmapped_function')
                 continue
 
+            bucket = f'{person.function}/{person.target_level}'
+
             # No `--demand` file: this run has no lane-demand signal at all,
             # so the approach is UNKNOWN, not a guess. Emitting a lane here
             # (2026-09-15 defect) meant every no-demand run stamped
@@ -179,23 +360,24 @@ def rank(people: list[Person], stage, *, apify, demand: dict[str, int] | None,
             # verbatim — a lane the finder never decided. The slice stays
             # two tokens (`function/level`); `account_state.slices_collide`
             # already treats a short slice as colliding with any longer one
-            # that shares its prefix, so the taken-slices check below still
-            # blocks a second person in the same function+level at this
-            # account exactly as it did before.
+            # that shares its prefix, so dispatch still admits only one
+            # person per function+level at an account with no decided lane.
             if demand_copy is None:
                 approach = None
                 person.approach = None
-                person.slice = f'{person.function}/{person.target_level}'
+                person.slice = bucket
             else:
                 approach = _select_approach(person.target_level, l4_index, demand_copy)
                 person.approach = approach
-                person.slice = f'{person.function}/{person.target_level}/{approach}'
+                person.slice = f'{bucket}/{approach}'
 
-            if person.slice in taken_slices:
-                stage.stop(person, 'rank:slice_taken')
+            if slice_counts.get(bucket, 0) >= per_slice:
+                stage.stop(person, 'rank:slice_taken',
+                           detail=f'{bucket}: {per_slice} candidates already kept')
                 continue
-            if account_picks >= picks_per_account:
-                stage.stop(person, 'rank:over_account_cap')
+            if account_picks >= account_cap:
+                stage.stop(person, 'rank:over_account_cap',
+                           detail=f'{account_cap} candidates already kept')
                 continue
 
             # Only now — the person is actually kept — spend the lane
@@ -207,7 +389,7 @@ def rank(people: list[Person], stage, *, apify, demand: dict[str, int] | None,
                 if person.target_level == 'L4':
                     l4_index += 1
 
-            taken_slices.add(person.slice)
+            slice_counts[bucket] = slice_counts.get(bucket, 0) + 1
             account_picks += 1
             picks.append(person)
 

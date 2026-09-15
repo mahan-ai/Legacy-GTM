@@ -1,0 +1,381 @@
+{
+ "tool": "finder",
+ "run_id": "2026-09-15-yield-carrfour-org",
+ "label": "yield-carrfour.org",
+ "started": "2026-09-15T11:35:01Z",
+ "ended": "2026-09-15T11:37:34Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "roster",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:carrfour.org",
+     "reason": "roster:capped",
+     "detail": ""
+    }
+   ],
+   "seconds": 42.343
+  },
+  {
+   "name": "rank",
+   "arrived": 50,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "person:carrfour.org:ACwAAAukFbMBs14nwY-sXdpD5D8XYvpwCW8-b58",
+     "reason": "rank:slice_taken",
+     "detail": "Ops/L4: 3 candidates already kept"
+    },
+    {
+     "id": "person:carrfour.org:ACwAAAKt-_sBEIdvNYv49YMdjnKvvtm9Ev89VK8",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:carrfour.org:ACwAAAxqGg4BRPdf4S-9WZ5nOZvxLjRYp6pgNck",
+     "reason": "rank:slice_taken",
+     "detail": "Ops/L3: 3 candidates already kept"
+    },
+    {
+     "id": "person:carrfour.org:ACwAAAZpEcoBms7stkMLQzpH9CudbOC_UoZY27Y",
+     "reason": "rank:slice_taken",
+     "detail": "Ops/L3: 3 candidates already kept"
+    },
+    {
+     "id": "person:carrfour.org:ACwAAAmgfd8BS4IDpQlaCQfbSZkfBMwghux80qU",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:carrfour.org:ACwAAAtPkPIBQBrqUaFSCoK1VwV73_6DCtoKlz4",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:carrfour.org:ACwAAEgBbt0BusKq4WS4jyNCJjJ38r1cvVO60qc",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:carrfour.org:ACwAACbA258BBmnmnwC0Pxo4BJO2Ue5InHgsbt0",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:carrfour.org:ACwAACa_xtMB81ZFwS_OSGODXzney6fn8kQV6Ds",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:carrfour.org:ACwAABo8D6sB1jgP0ljI0ij3Zw6Tbtg5WR15hk4",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:carrfour.org:ACwAABeyfM4BYbqNu5f2643Ru3PFOYX5rO2NfwY",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:carrfour.org:ACwAADsV2BEBDTgV9pqCbzQTxY9x-XXWq_l4tM8",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:carrfour.org:ACwAAAqgQ6YBtpw_3Y2IjAbfO4hOqeZMR6HHliY",
+     "reason": "rank:slice_taken",
+     "detail": "Ops/L2: 3 candidates already kept"
+    },
+    {
+     "id": "person:carrfour.org:ACwAAAE4ly0B2NXsMepdU-eTPcQeI3m-QmkxxVQ",
+     "reason": "rank:slice_taken",
+     "detail": "Ops/L2: 3 candidates already kept"
+    },
+    {
+     "id": "person:carrfour.org:ACwAAF-_2NQBa31QqV0qqaF13U_FEN8Ci8pEGBw",
+     "reason": "rank:slice_taken",
+     "detail": "Ops/L2: 3 candidates already kept"
+    },
+    {
+     "id": "person:carrfour.org:ACwAAAtT2_4BkSNyiv3GsAKlIWKNwPZZSnWSL_A",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:carrfour.org:ACwAACOjwxMBcM21j0w3O7D4lTY2psLwHImt6lo",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:carrfour.org:ACwAAEFoiFEBaC6I6XFHql4jmv9KwuD_ui1RBBQ",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:carrfour.org:ACwAAAJn4KABJjIPeMHPuxwSHmq5pyaCxrWl6hk",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:carrfour.org:ACwAAAwBdWEB9Q6GZByveAdI2Xj0iRTKt2XY5Yo",
+     "reason": "rank:slice_taken",
+     "detail": "Ops/L1: 3 candidates already kept"
+    },
+    {
+     "id": "person:carrfour.org:ACwAABinU8YB48IeGrwyDDGffQ99AXLPnSXxg9U",
+     "reason": "rank:slice_taken",
+     "detail": "Ops/L1: 3 candidates already kept"
+    },
+    {
+     "id": "person:carrfour.org:ACwAADiAqaEBaV5uGUkBn0WAzltm-CeXlznM4rM",
+     "reason": "rank:slice_taken",
+     "detail": "Ops/L1: 3 candidates already kept"
+    },
+    {
+     "id": "person:carrfour.org:ACwAAArv0R0BM23NoR3CQHg3Gyb0Di4YT36n7Tw",
+     "reason": "rank:slice_taken",
+     "detail": "Ops/L1: 3 candidates already kept"
+    },
+    {
+     "id": "person:carrfour.org:ACwAAAqfUvsBAlOZlUi-F5DsiDIFWN64_3ApK5I",
+     "reason": "rank:slice_taken",
+     "detail": "Ops/L1: 3 candidates already kept"
+    },
+    {
+     "id": "person:carrfour.org:ACwAACz2pgsBWqa5MECe2vvaJiR8-rWnOnBXvpA",
+     "reason": "rank:slice_taken",
+     "detail": "Ops/L1: 3 candidates already kept"
+    },
+    {
+     "id": "person:carrfour.org:ACwAABWp-nQBP4YbHScdC_07mn_viYQjc63RVJg",
+     "reason": "rank:slice_taken",
+     "detail": "Ops/L1: 3 candidates already kept"
+    },
+    {
+     "id": "person:carrfour.org:ACwAAAJ1D2IBkKrMdP6CO84W8vGnRws79wo-UJU",
+     "reason": "rank:slice_taken",
+     "detail": "Ops/L1: 3 candidates already kept"
+    },
+    {
+     "id": "person:carrfour.org:ACwAADWAL8wB7_4fs6LBL_193qhm2Rip4NOnFYc",
+     "reason": "rank:slice_taken",
+     "detail": "Ops/L1: 3 candidates already kept"
+    },
+    {
+     "id": "person:carrfour.org:ACwAAA9ONZoBO_t4sf9JAqem2k1AyKwGlMqKP7Q",
+     "reason": "rank:over_account_cap",
+     "detail": "12 candidates already kept"
+    },
+    {
+     "id": "person:carrfour.org:ACwAADeaFe4ByPAt8Kk7YQfGH7dcz8duiUXWfRY",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:carrfour.org:ACwAABCEYSMBO7EO7rzysc6gFy0GEVprNbugu8I",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:carrfour.org:ACwAAA3r_P8B6aMUpgSwW0S9A6v-IYVUmpcYJBc",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:carrfour.org:ACwAADzhApUBwIVYuukYmTTKCu6FaXHYIrAsBMk",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:carrfour.org:ACwAACxDMEwBh5gcKsH97KCIfFTcmrSKwUqguu4",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:carrfour.org:ACwAABv36TMBfuhpALS2Q-hVEh0JrwxOh3b9EaY",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:carrfour.org:ACwAAE8W5xIBQVOkV3kt0pznYVm3lbnXGtDvjKc",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:carrfour.org:ACwAAAZmWi4BWA1bd9vWQW1KcSJP8jO112Qd8rY",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:carrfour.org:ACwAAA-2MzMBw_kk4h2Hulh9cO65lFn_nnKos4s",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:carrfour.org:ACwAADwRk3kBSBwDyHM-YPeKdXJoafZZ_9KO1pI",
+     "reason": "rank:left_company",
+     "detail": ""
+    },
+    {
+     "id": "person:carrfour.org:ACwAAATLgzcBi78xUjqZ1YNyv8hjFSSdWw_OjBc",
+     "reason": "rank:left_company",
+     "detail": ""
+    },
+    {
+     "id": "person:carrfour.org:ACwAAB4wN6IBLIxery42xcjqYuG0rzD2vxandoU",
+     "reason": "rank:left_company",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "person:carrfour.org:ACwAABf8I24BqvQZVvgFE26sScQrUZ4E5Anf0hE",
+     "reason": "rank:slug_unresolved",
+     "detail": ""
+    }
+   ],
+   "seconds": 69.848
+  },
+  {
+   "name": "convention",
+   "arrived": 9,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "person:carrfour.org:ACwAAAGIYX4BYv6Lq4DeilsZcfGVIBtr8y3K7aw",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "person:carrfour.org:ACwAACGywgMBbhLRE2FfgARpCIIiAHhif1Vyk0M",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "person:carrfour.org:ACwAAA9skUUBjtQxEIqpSCI8U2WA97l9dDJp_l0",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "person:carrfour.org:ACwAAAQ273IBHO8jL1mUmfZ17QbAAMxzKmuaxkE",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "person:carrfour.org:ACwAABf8I24BqvQZVvgFE26sScQrUZ4E5Anf0hE",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 13.112
+  },
+  {
+   "name": "finders",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "person:carrfour.org:ACwAAA9skUUBjtQxEIqpSCI8U2WA97l9dDJp_l0",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 18.012
+  },
+  {
+   "name": "verify",
+   "arrived": 8,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "person:carrfour.org:ACwAACGywgMBbhLRE2FfgARpCIIiAHhif1Vyk0M",
+     "reason": "verify:invalid",
+     "detail": ""
+    },
+    {
+     "id": "person:carrfour.org:ACwAABf8I24BqvQZVvgFE26sScQrUZ4E5Anf0hE",
+     "reason": "verify:invalid",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 7.366
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.1876,
+  "llm_usd": 0.00075,
+  "findymail_finds": 4,
+  "prospeo_finds": 0,
+  "anymailfinder_finds": 0,
+  "total_usd": 0.2548,
+  "verified_emails": 6,
+  "catch_all_emails": 0,
+  "emailable": 6,
+  "usd_per_verified_email": 0.0425,
+  "usd_per_emailable": 0.0425
+ },
+ "timings": {
+  "total_seconds": 150.681,
+  "by_stage": {
+   "roster": 42.343,
+   "rank": 69.848,
+   "convention": 13.112,
+   "finders": 18.012,
+   "verify": 7.366
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-yield-carrfour-org-people.csv",
+  "finds_jsonl": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-yield-carrfour-org-finds.jsonl",
+  "budget": {
+   "cap_usd": 3.0,
+   "spent_usd": 0.2548,
+   "by_kind": {
+    "roster_profile": 0.1375,
+    "llm_classify": 0.0008,
+    "profile_resolve": 0.04,
+    "verify": 0.0101,
+    "findymail_find": 0.0664,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0
+   }
+  },
+  "llm": {
+   "model": "qwen/qwen3.7-flash",
+   "titles_pending": 30,
+   "titles_sent": 30,
+   "titles_resolved": 30,
+   "people_pending": 33,
+   "people_filled": 33,
+   "usd": 0.00075,
+   "skipped": null
+  },
+  "accounts": [
+   {
+    "domain": "carrfour.org",
+    "roster": 50,
+    "picked": 9,
+    "with_email": 8,
+    "verified": 6,
+    "catch_all": 0,
+    "emailable": 6
+   }
+  ],
+  "conventions": {
+   "carrfour.org": "flast"
+  },
+  "catch_all": {
+   "carrfour.org": "No"
+  },
+  "attio_writes": []
+ }
+}

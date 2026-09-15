@@ -1,0 +1,322 @@
+{
+ "tool": "finder",
+ "run_id": "2026-09-15-yield-renewinginc-com",
+ "label": "yield-renewinginc.com",
+ "started": "2026-09-15T11:30:38Z",
+ "ended": "2026-09-15T11:32:37Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "roster",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:renewinginc.com",
+     "reason": "roster:duplicate_profile",
+     "detail": "25 dropped"
+    },
+    {
+     "id": "acct:renewinginc.com",
+     "reason": "roster:capped",
+     "detail": ""
+    }
+   ],
+   "seconds": 49.45
+  },
+  {
+   "name": "rank",
+   "arrived": 25,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "person:renewinginc.com:ACwAAA3HTcIBHfAg4uOyU8-rGSJRk-_Vm0Z_glM",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:renewinginc.com:ACwAAAg6lJwBtcx1JblS6s8sQ32j_Y76dXvc1jU",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:renewinginc.com:ACwAADd6oisB3x43GVH675ZgHiEzBYZeOsJrs1Y",
+     "reason": "rank:slice_taken",
+     "detail": "Ops/L3: 3 candidates already kept"
+    },
+    {
+     "id": "person:renewinginc.com:ACwAAC1o5VQBY6zPne4loTYrlcSla_u_Hnr7LfA",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:renewinginc.com:ACwAACo-KSMBCXvN54V_yRB9pjZUCd5LMc0Rh9M",
+     "reason": "rank:over_account_cap",
+     "detail": "12 candidates already kept"
+    },
+    {
+     "id": "person:renewinginc.com:ACwAAAj2vNYBxdxEsH2Ta8Y2h5p_0PQpuKd3Stc",
+     "reason": "rank:over_account_cap",
+     "detail": "12 candidates already kept"
+    },
+    {
+     "id": "person:renewinginc.com:ACwAAFZwOh8B5xviaqGTqLG2zbvfSV4cHlKq8mg",
+     "reason": "rank:over_account_cap",
+     "detail": "12 candidates already kept"
+    },
+    {
+     "id": "person:renewinginc.com:ACwAACqDMSABj-zklDwkfIUVVV_x0Jqs5qCrXIo",
+     "reason": "rank:over_account_cap",
+     "detail": "12 candidates already kept"
+    },
+    {
+     "id": "person:renewinginc.com:ACwAAFqIeTIBDyc-WJ9ObWhoidSb02sFnzV1Pf8",
+     "reason": "rank:over_account_cap",
+     "detail": "12 candidates already kept"
+    },
+    {
+     "id": "person:renewinginc.com:ACwAAC2HE4kBJztam4VZfl1Fd6aAiJcV01m7d-s",
+     "reason": "rank:over_account_cap",
+     "detail": "12 candidates already kept"
+    },
+    {
+     "id": "person:renewinginc.com:ACwAABh8YQ4B7-vtzAkOYx5NhMw2Mlo_CyV0HG8",
+     "reason": "rank:over_account_cap",
+     "detail": "12 candidates already kept"
+    },
+    {
+     "id": "person:renewinginc.com:ACwAAAPoJT4BbQ0sZXP_5DTaWTlNM_4FS-VcKSQ",
+     "reason": "rank:over_account_cap",
+     "detail": "12 candidates already kept"
+    },
+    {
+     "id": "person:renewinginc.com:ACwAAAZFku8BTFyzPWwYycgU7bWbAKG5ohfCpzc",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:renewinginc.com:ACwAAAxsctMBL-BUI0d5hMHP7PLx1uwz45sFc_Q",
+     "reason": "rank:left_company",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "person:renewinginc.com:ACwAABHsSGwBJn-TETiviQuNSbfL-3fpoR77LWw",
+     "reason": "rank:slug_unresolved",
+     "detail": ""
+    },
+    {
+     "id": "person:renewinginc.com:ACwAADklUQAB-LK1NSGPHY-NbFEozUlq8Hacp8E",
+     "reason": "rank:slug_unresolved",
+     "detail": ""
+    }
+   ],
+   "seconds": 47.188
+  },
+  {
+   "name": "convention",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "person:renewinginc.com:ACwAABdyAZ4BzFj_TkXyH2XIXiYs_Ho37MA75VA",
+     "reason": "convention:catch_all_domain",
+     "detail": ""
+    },
+    {
+     "id": "person:renewinginc.com:ACwAADcDGcIBWOYZXOjAGmCBv0uf3Yg5hGcW7Xw",
+     "reason": "convention:catch_all_domain",
+     "detail": ""
+    },
+    {
+     "id": "person:renewinginc.com:ACwAABHsSGwBJn-TETiviQuNSbfL-3fpoR77LWw",
+     "reason": "convention:catch_all_domain",
+     "detail": ""
+    },
+    {
+     "id": "person:renewinginc.com:ACwAABSnRPQBXYvqweysQgEl6R4vIvS_xrF4Aqk",
+     "reason": "convention:catch_all_domain",
+     "detail": ""
+    },
+    {
+     "id": "person:renewinginc.com:ACwAAAa3HsIBf4LDH5EKjnwSLM1rmQlvo3hoQz4",
+     "reason": "convention:catch_all_domain",
+     "detail": ""
+    },
+    {
+     "id": "person:renewinginc.com:ACwAADklUQAB-LK1NSGPHY-NbFEozUlq8Hacp8E",
+     "reason": "convention:catch_all_domain",
+     "detail": ""
+    },
+    {
+     "id": "person:renewinginc.com:ACwAABGs4M0BuUUc0ebXOREJjpL3MDQohbgPihg",
+     "reason": "convention:catch_all_domain",
+     "detail": ""
+    },
+    {
+     "id": "person:renewinginc.com:ACwAABQ7G60BCjJO0tyEwCaXdao59Ul2lxKMPw0",
+     "reason": "convention:catch_all_domain",
+     "detail": ""
+    },
+    {
+     "id": "person:renewinginc.com:ACwAAE6ysTkBG6_kvjAaLoFinIVE6uMOeGLpPxw",
+     "reason": "convention:catch_all_domain",
+     "detail": ""
+    },
+    {
+     "id": "person:renewinginc.com:ACwAADGlwbsBCFYmIP2pzucsjXkp3aBHPp6Ye1M",
+     "reason": "convention:catch_all_domain",
+     "detail": ""
+    },
+    {
+     "id": "person:renewinginc.com:ACwAABPZwncBR4Wc7brkoLc2e7nlq03AjgykgoA",
+     "reason": "convention:catch_all_domain",
+     "detail": ""
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "finders",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "verify",
+   "arrived": 11,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "person:renewinginc.com:ACwAABdyAZ4BzFj_TkXyH2XIXiYs_Ho37MA75VA",
+     "reason": "verify:catch_all",
+     "detail": ""
+    },
+    {
+     "id": "person:renewinginc.com:ACwAADcDGcIBWOYZXOjAGmCBv0uf3Yg5hGcW7Xw",
+     "reason": "verify:catch_all",
+     "detail": ""
+    },
+    {
+     "id": "person:renewinginc.com:ACwAABHsSGwBJn-TETiviQuNSbfL-3fpoR77LWw",
+     "reason": "verify:catch_all",
+     "detail": ""
+    },
+    {
+     "id": "person:renewinginc.com:ACwAABSnRPQBXYvqweysQgEl6R4vIvS_xrF4Aqk",
+     "reason": "verify:catch_all",
+     "detail": ""
+    },
+    {
+     "id": "person:renewinginc.com:ACwAAAa3HsIBf4LDH5EKjnwSLM1rmQlvo3hoQz4",
+     "reason": "verify:catch_all",
+     "detail": ""
+    },
+    {
+     "id": "person:renewinginc.com:ACwAADklUQAB-LK1NSGPHY-NbFEozUlq8Hacp8E",
+     "reason": "verify:catch_all",
+     "detail": ""
+    },
+    {
+     "id": "person:renewinginc.com:ACwAABGs4M0BuUUc0ebXOREJjpL3MDQohbgPihg",
+     "reason": "verify:invalid",
+     "detail": ""
+    },
+    {
+     "id": "person:renewinginc.com:ACwAABQ7G60BCjJO0tyEwCaXdao59Ul2lxKMPw0",
+     "reason": "verify:catch_all",
+     "detail": ""
+    },
+    {
+     "id": "person:renewinginc.com:ACwAAE6ysTkBG6_kvjAaLoFinIVE6uMOeGLpPxw",
+     "reason": "verify:invalid",
+     "detail": ""
+    },
+    {
+     "id": "person:renewinginc.com:ACwAADGlwbsBCFYmIP2pzucsjXkp3aBHPp6Ye1M",
+     "reason": "verify:catch_all",
+     "detail": ""
+    },
+    {
+     "id": "person:renewinginc.com:ACwAABPZwncBR4Wc7brkoLc2e7nlq03AjgykgoA",
+     "reason": "verify:catch_all",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 19.621
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.185,
+  "llm_usd": 7.5e-05,
+  "findymail_finds": 0,
+  "prospeo_finds": 0,
+  "anymailfinder_finds": 0,
+  "total_usd": 0.1851,
+  "verified_emails": 0,
+  "catch_all_emails": 9,
+  "emailable": 9,
+  "usd_per_verified_email": null,
+  "usd_per_emailable": 0.0206
+ },
+ "timings": {
+  "total_seconds": 116.259,
+  "by_stage": {
+   "roster": 49.45,
+   "rank": 47.188,
+   "convention": 0.0,
+   "finders": 0.0,
+   "verify": 19.621
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-yield-renewinginc-com-people.csv",
+  "finds_jsonl": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-yield-renewinginc-com-finds.jsonl",
+  "budget": {
+   "cap_usd": 3.0,
+   "spent_usd": 0.1851,
+   "by_kind": {
+    "roster_profile": 0.145,
+    "llm_classify": 0.0001,
+    "profile_resolve": 0.024,
+    "verify": 0.0161
+   }
+  },
+  "llm": {
+   "model": "qwen/qwen3.7-flash",
+   "titles_pending": 3,
+   "titles_sent": 3,
+   "titles_resolved": 3,
+   "people_pending": 4,
+   "people_filled": 4,
+   "usd": 7.5e-05,
+   "skipped": null
+  },
+  "accounts": [
+   {
+    "domain": "renewinginc.com",
+    "roster": 25,
+    "picked": 11,
+    "with_email": 11,
+    "verified": 0,
+    "catch_all": 9,
+    "emailable": 9
+   }
+  ],
+  "conventions": {
+   "renewinginc.com": "firstl"
+  },
+  "catch_all": {
+   "renewinginc.com": "Yes"
+  },
+  "attio_writes": []
+ }
+}

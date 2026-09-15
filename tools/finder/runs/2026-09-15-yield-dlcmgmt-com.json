@@ -1,0 +1,337 @@
+{
+ "tool": "finder",
+ "run_id": "2026-09-15-yield-dlcmgmt-com",
+ "label": "yield-dlcmgmt.com",
+ "started": "2026-09-15T11:34:38Z",
+ "ended": "2026-09-15T11:36:24Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "roster",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:dlcmgmt.com",
+     "reason": "roster:capped",
+     "detail": ""
+    }
+   ],
+   "seconds": 36.601
+  },
+  {
+   "name": "rank",
+   "arrived": 50,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "person:dlcmgmt.com:ACwAAAJdpDMBDv65n4-vTqNXVX6DzOni0QWLJK8",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:dlcmgmt.com:ACwAABbIyrYBuz95IMaZ9vnUxPLXrLNjKBIX2DA",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:dlcmgmt.com:ACwAABB7k4UBc35Msl0xo4v_l_VxBZXCj-ZZjPA",
+     "reason": "rank:slice_taken",
+     "detail": "Ops/L3: 3 candidates already kept"
+    },
+    {
+     "id": "person:dlcmgmt.com:ACwAAAMuqTkBRwF4bwgmFK3G7JM_Ct7KcUPp-ks",
+     "reason": "rank:slice_taken",
+     "detail": "Ops/L3: 3 candidates already kept"
+    },
+    {
+     "id": "person:dlcmgmt.com:ACwAABvFe_QBE_mKbWda49uIiUDLU6iHyxgEQBE",
+     "reason": "rank:slice_taken",
+     "detail": "Ops/L3: 3 candidates already kept"
+    },
+    {
+     "id": "person:dlcmgmt.com:ACwAAAdUZVYBbfHgpO_hGZ7voYJPmGu9JFIH-vs",
+     "reason": "rank:slice_taken",
+     "detail": "Ops/L3: 3 candidates already kept"
+    },
+    {
+     "id": "person:dlcmgmt.com:ACwAAAwg3VcBztnx7BP7DPXSZ-0TNH-GlZ_WZ64",
+     "reason": "rank:slice_taken",
+     "detail": "Ops/L3: 3 candidates already kept"
+    },
+    {
+     "id": "person:dlcmgmt.com:ACwAAABS43cBCc0pZsO3Uws6KPebgg3etNcF1io",
+     "reason": "rank:slice_taken",
+     "detail": "Ops/L3: 3 candidates already kept"
+    },
+    {
+     "id": "person:dlcmgmt.com:ACwAAA9_EEABcfutvybIcfvzGlt_OAUdxxz8H78",
+     "reason": "rank:slice_taken",
+     "detail": "Ops/L3: 3 candidates already kept"
+    },
+    {
+     "id": "person:dlcmgmt.com:ACwAAAT9f94BB--fhlP7gCoTl5YtQr-knUHU2_0",
+     "reason": "rank:slice_taken",
+     "detail": "Ops/L3: 3 candidates already kept"
+    },
+    {
+     "id": "person:dlcmgmt.com:ACwAAAUg7ucBdVjTkh_f_Qm_MQXaWJRrL90-3r4",
+     "reason": "rank:slice_taken",
+     "detail": "Ops/L3: 3 candidates already kept"
+    },
+    {
+     "id": "person:dlcmgmt.com:ACwAAA1ZcnMBK3P_LUm1PzEo5s9wO-2I2sZykaI",
+     "reason": "rank:slice_taken",
+     "detail": "Ops/L3: 3 candidates already kept"
+    },
+    {
+     "id": "person:dlcmgmt.com:ACwAADKq518BIa5jpXoj3XyOfnVdL2HuIzBMhXQ",
+     "reason": "rank:slice_taken",
+     "detail": "Ops/L3: 3 candidates already kept"
+    },
+    {
+     "id": "person:dlcmgmt.com:ACwAACcEZxYBcTA_bjZ7KOKk17lcefmclWhBWAY",
+     "reason": "rank:slice_taken",
+     "detail": "Ops/L3: 3 candidates already kept"
+    },
+    {
+     "id": "person:dlcmgmt.com:ACwAACmCrQMBFZcaIfHmJ-oCfHKWAIjgI5I4W_c",
+     "reason": "rank:slice_taken",
+     "detail": "Leasing/L3: 3 candidates already kept"
+    },
+    {
+     "id": "person:dlcmgmt.com:ACwAABLkelABvmVvIbj1Y38VJM1yCbrM2L2iL8E",
+     "reason": "rank:slice_taken",
+     "detail": "Leasing/L3: 3 candidates already kept"
+    },
+    {
+     "id": "person:dlcmgmt.com:ACwAAAGNcXcBRd4_oDfBO7B-6r9_XnqEiIX7y2U",
+     "reason": "rank:slice_taken",
+     "detail": "Leasing/L3: 3 candidates already kept"
+    },
+    {
+     "id": "person:dlcmgmt.com:ACwAAAE11TgBdMr0ChsaL0IoTHv5aRH-9TBskHc",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:dlcmgmt.com:ACwAAARFVloBK8C50X1qoxdLE2q6H0VTfqYUzZ0",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:dlcmgmt.com:ACwAAAXemeoBTPsZJhr0LW0bhoqWYzez7QGoEEg",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:dlcmgmt.com:ACwAAAGx8mIBPMB-3Gm8YYpwuu56ca5pGak01_w",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:dlcmgmt.com:ACwAACUxrt8BIptDLWNmCW26732FWaE57DBnA2k",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:dlcmgmt.com:ACwAACwVaCUBEsD8FxtvSWmesUUdd8iZMHtW8zw",
+     "reason": "rank:slice_taken",
+     "detail": "Leasing/L3: 3 candidates already kept"
+    },
+    {
+     "id": "person:dlcmgmt.com:ACwAAAyz2fYBeVV79S97AmboOSzBbipvxJDBUXw",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:dlcmgmt.com:ACwAABqs8bMBKYsWVus07DAIH9A_IOOwEZZ8y1M",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:dlcmgmt.com:ACwAACUFnFABPQwFdX2tWE5OIwKvH4GuiTHsBI4",
+     "reason": "rank:slice_taken",
+     "detail": "Ops/L2: 3 candidates already kept"
+    },
+    {
+     "id": "person:dlcmgmt.com:ACwAAAJCI60BwD_kHncvR7lFefOycGR1QFG0d7M",
+     "reason": "rank:slice_taken",
+     "detail": "Ops/L2: 3 candidates already kept"
+    },
+    {
+     "id": "person:dlcmgmt.com:ACwAAAdijp8BPcIfMJMzBepYYkfr2MQ4lhtW440",
+     "reason": "rank:slice_taken",
+     "detail": "Ops/L2: 3 candidates already kept"
+    },
+    {
+     "id": "person:dlcmgmt.com:ACwAADnOSM8BGyeSpLV-sJKRi6xaqVcIq6x8vK4",
+     "reason": "rank:slice_taken",
+     "detail": "Ops/L2: 3 candidates already kept"
+    },
+    {
+     "id": "person:dlcmgmt.com:ACwAABKFe4kBZ5SAyTkb20DrVyZAkPITdmzxqk0",
+     "reason": "rank:slice_taken",
+     "detail": "Ops/L2: 3 candidates already kept"
+    },
+    {
+     "id": "person:dlcmgmt.com:ACwAADsvt1AB6KnUgUhwfhRNVbrd1t8zHAN3M70",
+     "reason": "rank:over_account_cap",
+     "detail": "12 candidates already kept"
+    },
+    {
+     "id": "person:dlcmgmt.com:ACwAACPFI24Ba-0J3eNft6r_W_BINtXdx25goNs",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:dlcmgmt.com:ACwAABp9ylYBW2yiq-PgEC9meWOIK6UOQawNN_c",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:dlcmgmt.com:ACwAACaMOVYB6k748ClNCJ1umCNNrYGcN9df_vg",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:dlcmgmt.com:ACwAACleE2cBWt771yqW9Fhy84cfv_k8kBQJqsk",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:dlcmgmt.com:ACwAAC_OqGYBGb4_6DlPdtC4iCOnhz-xlyR3Go4",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:dlcmgmt.com:ACwAAAjgFDMBMb1a6cOOFhGDrBU81J7oMTEXnDU",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:dlcmgmt.com:ACwAABykk0wBPNr6ZQiYoKML3fZdjPINPNsU60c",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:dlcmgmt.com:ACwAAAHqR7gBYW3L2P2OtpXzn2y3eaevne-8Z2A",
+     "reason": "rank:left_company",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "person:dlcmgmt.com:ACwAAA07gh0B9gRoReBbTQwFi8I1kDtxobZ82eg",
+     "reason": "rank:slug_unresolved",
+     "detail": ""
+    }
+   ],
+   "seconds": 51.326
+  },
+  {
+   "name": "convention",
+   "arrived": 11,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "person:dlcmgmt.com:ACwAACKWgnEBzrOHCrNp-3GGpj1A_AeEg4hRIGc",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "person:dlcmgmt.com:ACwAAAJvQhsB_WYV-Qe4Xq7O9Lc8L6quLtJCDmI",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 7.286
+  },
+  {
+   "name": "finders",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.85
+  },
+  {
+   "name": "verify",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.272
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.1226,
+  "llm_usd": 0.0003,
+  "findymail_finds": 2,
+  "prospeo_finds": 0,
+  "anymailfinder_finds": 0,
+  "total_usd": 0.1561,
+  "verified_emails": 11,
+  "catch_all_emails": 0,
+  "emailable": 11,
+  "usd_per_verified_email": 0.0142,
+  "usd_per_emailable": 0.0142
+ },
+ "timings": {
+  "total_seconds": 104.335,
+  "by_stage": {
+   "roster": 36.601,
+   "rank": 51.326,
+   "convention": 7.286,
+   "finders": 1.85,
+   "verify": 7.272
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-yield-dlcmgmt-com-people.csv",
+  "finds_jsonl": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-yield-dlcmgmt-com-finds.jsonl",
+  "budget": {
+   "cap_usd": 3.0,
+   "spent_usd": 0.1561,
+   "by_kind": {
+    "roster_profile": 0.0825,
+    "llm_classify": 0.0003,
+    "profile_resolve": 0.04,
+    "verify": 0.0001,
+    "findymail_find": 0.0332
+   }
+  },
+  "llm": {
+   "model": "qwen/qwen3.7-flash",
+   "titles_pending": 12,
+   "titles_sent": 12,
+   "titles_resolved": 12,
+   "people_pending": 15,
+   "people_filled": 15,
+   "usd": 0.0003,
+   "skipped": null
+  },
+  "accounts": [
+   {
+    "domain": "dlcmgmt.com",
+    "roster": 50,
+    "picked": 11,
+    "with_email": 11,
+    "verified": 11,
+    "catch_all": 0,
+    "emailable": 11
+   }
+  ],
+  "conventions": {
+   "dlcmgmt.com": "flast"
+  },
+  "catch_all": {
+   "dlcmgmt.com": "No"
+  },
+  "attio_writes": []
+ }
+}

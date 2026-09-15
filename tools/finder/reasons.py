@@ -57,17 +57,26 @@ REASONS: dict[str, frozenset[str]] = {
     'rank': frozenset({
         # blank first or last name after `split_name`.
         'rank:no_name',
-        # `target_level(job_title)` is None — bake-off's measured 31% of a
-        # roster's titles; must be a coded stop, never a silent drop (leak
-        # #5 in context/process/e2e-tests.md §6).
+        # neither `enrich.target_level(job_title)` NOR the model tail
+        # (`tools/ingest/llm.py`, via `rank.classify_tail`) could put this
+        # title in a band — bake-off's measured 31% of a roster's titles
+        # before the tail existed. Must be a coded stop, never a silent
+        # drop (leak #5 in context/process/e2e-tests.md §6). A run with
+        # `--no-llm`, no `OPENROUTER_API_KEY`, or a model call that came
+        # back empty lands the same rows here, and the report's `llm`
+        # block says which of those it was.
         'rank:unclassified_title',
         # `role_type` classified but doesn't map to a function (Finance /
         # Sales & BD / Admin / Other / blank) — no lane it can fill.
         'rank:unmapped_function',
-        # this account already has a pick in this exact
-        # function/level/approach slice, ranked ahead of this person.
+        # this account already holds `per_slice_candidates` candidates in
+        # this function/level bucket, all ranked ahead of this person.
+        # NOT the dispatch rule: one ACTIVE person per slice is enforced at
+        # fill time, where the lane is known (rank.py, 2026-09-15) —
+        # `detail` carries the bucket and the limit that cut the row.
         'rank:slice_taken',
-        # the account already has `picks_per_account` picks.
+        # the account already holds `candidates_per_account` candidates;
+        # `detail` carries the limit.
         'rank:over_account_cap',
         # the profile-resolve gate: resolving the remaining picks would
         # exceed the per-run soft cap.

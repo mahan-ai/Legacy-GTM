@@ -103,6 +103,12 @@ class Person:
     target_level: str | None = None    # L1..L4
     role_type: str | None = None       # Attio role_type option title
     function: str | None = None        # Ops | Leasing | Maintenance
+    # How the title above was classified: 'regex' (tools/ingest/enrich.py's
+    # lookup tables answered it) or 'model' (the tail in tools/ingest/llm.py
+    # answered what the tables could not). Never written to Attio — rank.py
+    # orders candidates by it, regex-classified first, so a model guess
+    # never outranks a deterministic classification inside a slice.
+    title_source: str | None = None
     approach: str | None = None        # sales | podcast | mentorship | content
     slice: str | None = None           # f'{function}/{target_level}/{approach}'
     email: str | None = None

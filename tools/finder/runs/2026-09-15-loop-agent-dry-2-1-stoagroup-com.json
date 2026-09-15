@@ -1,0 +1,97 @@
+{
+ "tool": "finder",
+ "run_id": "2026-09-15-loop-agent-dry-2-1-stoagroup-com",
+ "label": "loop-agent-dry-2-1-stoagroup.com",
+ "started": "2026-09-15T08:50:52Z",
+ "ended": "2026-09-15T08:50:55Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "roster",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "acct:stoagroup.com",
+     "reason": "roster:actor_failed",
+     "detail": "ERROR: POST /acts/harvestapi~linkedin-company-employees/runs -> 403: {\n  \"error\": {\n    \"type\": \"platform-feature-disabled\",\n    \"message\": \"Monthly usage hard limit exceeded\"\n  }\n}"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.79
+  },
+  {
+   "name": "rank",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "finders",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "verify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "findymail_finds": 0,
+  "prospeo_finds": 0,
+  "anymailfinder_finds": 0,
+  "total_usd": 0.0
+ },
+ "timings": {
+  "total_seconds": 0.79,
+  "by_stage": {
+   "roster": 0.79,
+   "rank": 0.0,
+   "convention": 0.0,
+   "finders": 0.0,
+   "verify": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-loop-agent-dry-2-1-stoagroup-com-people.csv",
+  "finds_jsonl": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-loop-agent-dry-2-1-stoagroup-com-finds.jsonl",
+  "budget": {
+   "cap_usd": 2.0,
+   "spent_usd": 0.0,
+   "by_kind": {
+    "roster_profile": 0.0
+   }
+  },
+  "accounts": [
+   {
+    "domain": "stoagroup.com",
+    "roster": 0,
+    "picked": 0,
+    "emailable": 0
+   }
+  ],
+  "conventions": {},
+  "catch_all": {},
+  "attio_writes": []
+ }
+}

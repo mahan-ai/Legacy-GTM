@@ -1,0 +1,208 @@
+{
+ "tool": "finder",
+ "run_id": "2026-09-15-yield-paradisemanagement-net",
+ "label": "yield-paradisemanagement.net",
+ "started": "2026-09-15T11:39:11Z",
+ "ended": "2026-09-15T11:42:01Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "roster",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.209
+  },
+  {
+   "name": "rank",
+   "arrived": 20,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "person:paradisemanagement.net:ACwAABbNhsQBv0Er_TGUDCuOq7MG-aDvZ4RyYWk",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:paradisemanagement.net:ACwAACq7ZOsBDHmR6JbvLcLsRVGp_BYSMfUouWE",
+     "reason": "rank:slice_taken",
+     "detail": "Maintenance/L2: 3 candidates already kept"
+    },
+    {
+     "id": "person:paradisemanagement.net:ACwAACOnGkYBnyzgNrts9I2V1-G6LDZrrzKF4Mk",
+     "reason": "rank:slice_taken",
+     "detail": "Ops/L2: 3 candidates already kept"
+    },
+    {
+     "id": "person:paradisemanagement.net:ACwAACbDrEQBEJQwNszihilP6DOL1xvMW0jE2n8",
+     "reason": "rank:over_account_cap",
+     "detail": "12 candidates already kept"
+    },
+    {
+     "id": "person:paradisemanagement.net:ACwAAEMoLt0ByxHF0qy2nw08lZ4uYMlSuEA43Wk",
+     "reason": "rank:over_account_cap",
+     "detail": "12 candidates already kept"
+    },
+    {
+     "id": "person:paradisemanagement.net:ACwAAGaFWkkBL7YlHRVi2GWS16jauLKqG2ZMLv0",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:paradisemanagement.net:ACwAAE8SckIBB8T4hu76HvYkx0y11OJCAb1mclQ",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:paradisemanagement.net:ACwAAFtrft4B0JRrAtkaI7xiRI5FS2ff7RAy-j8",
+     "reason": "rank:unmapped_function",
+     "detail": ""
+    },
+    {
+     "id": "person:paradisemanagement.net:ACwAAC65VVwB9ei0kMkO8lRao68uOGy6mLWx-to",
+     "reason": "rank:left_company",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 41.636
+  },
+  {
+   "name": "convention",
+   "arrived": 11,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "person:paradisemanagement.net:ACwAABKPeU0BqZN_ujzZ8kWBuPMh5cOJ2PevOl8",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "person:paradisemanagement.net:ACwAAB8Vqn8BhDJKDOd2WOf0j4KmlZ6gJt7uNlA",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "person:paradisemanagement.net:ACwAABS28AsB7lEQ9xrP7uR14RESZMQCx3teWfE",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "person:paradisemanagement.net:ACwAABpAsm8BB-hz2pjAxkj-cFzeonK5XA9Oe5Y",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "person:paradisemanagement.net:ACwAACvGqXsB9LZpeEBBghPQ-WSGDl4ozkCB_N8",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 42.133
+  },
+  {
+   "name": "finders",
+   "arrived": 5,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "person:paradisemanagement.net:ACwAABS28AsB7lEQ9xrP7uR14RESZMQCx3teWfE",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "person:paradisemanagement.net:ACwAABpAsm8BB-hz2pjAxkj-cFzeonK5XA9Oe5Y",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "person:paradisemanagement.net:ACwAACvGqXsB9LZpeEBBghPQ-WSGDl4ozkCB_N8",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 62.379
+  },
+  {
+   "name": "verify",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.617
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.1241,
+  "llm_usd": 0.0001,
+  "findymail_finds": 2,
+  "prospeo_finds": 0,
+  "anymailfinder_finds": 0,
+  "total_usd": 0.1574,
+  "verified_emails": 8,
+  "catch_all_emails": 0,
+  "emailable": 8,
+  "usd_per_verified_email": 0.0197,
+  "usd_per_emailable": 0.0197
+ },
+ "timings": {
+  "total_seconds": 166.974,
+  "by_stage": {
+   "roster": 13.209,
+   "rank": 41.636,
+   "convention": 42.133,
+   "finders": 62.379,
+   "verify": 7.617
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-yield-paradisemanagement-net-people.csv",
+  "finds_jsonl": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-yield-paradisemanagement-net-finds.jsonl",
+  "budget": {
+   "cap_usd": 3.0,
+   "spent_usd": 0.1574,
+   "by_kind": {
+    "roster_profile": 0.07,
+    "llm_classify": 0.0001,
+    "profile_resolve": 0.036,
+    "verify": 0.0181,
+    "findymail_find": 0.0332,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0
+   }
+  },
+  "llm": {
+   "model": "qwen/qwen3.7-flash",
+   "titles_pending": 4,
+   "titles_sent": 4,
+   "titles_resolved": 4,
+   "people_pending": 4,
+   "people_filled": 4,
+   "usd": 0.0001,
+   "skipped": null
+  },
+  "accounts": [
+   {
+    "domain": "paradisemanagement.net",
+    "roster": 20,
+    "picked": 11,
+    "with_email": 8,
+    "verified": 8,
+    "catch_all": 0,
+    "emailable": 8
+   }
+  ],
+  "conventions": {
+   "paradisemanagement.net": "flast"
+  },
+  "catch_all": {
+   "paradisemanagement.net": "No"
+  },
+  "attio_writes": []
+ }
+}

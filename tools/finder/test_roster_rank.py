@@ -11,7 +11,9 @@ import json
 import os
 import unittest
 
+from ..ingest.enrich import Classification
 from ..ingest.ledger import Ledger, LedgerError
+from . import rank as rank_mod
 from .models import Account, ApifyRun, Person
 from .rank import choose_approach, rank
 from .reasons import FLAGS, REASONS
@@ -26,6 +28,14 @@ DEFAULT_CONFIG = {
     },
     'drop_on_resolve_failure': False,
 }
+
+# The 2026-09-15 discovery caps, as `config.json` ships them.
+CAPPED_CONFIG = {**DEFAULT_CONFIG, 'per_slice_candidates': 3,
+                 'candidates_per_account': 12}
+# One candidate per function/level bucket — the pre-2026-09-15 rank rule,
+# pinned here so the tests that are about DEMAND SPENDING (which needs a
+# rejected candidate) keep testing exactly that and nothing else.
+ONE_PER_SLICE = {**DEFAULT_CONFIG, 'per_slice_candidates': 1}
 
 
 def load_run(fixture_name: str, actor: str = 'test-actor') -> ApifyRun:
@@ -50,22 +60,48 @@ class FakeApify:
 
 
 class StubBudget:
-    """12-line stand-in for U1's Budget — never imported, so this test
-    never blocks on U1."""
+    """Small stand-in for U1's Budget — never imported, so this test never
+    blocks on U1. `unit_cost` is only consulted for a `charge()` with no
+    explicit `usd` (the model tail is billed that way: a per-title
+    estimate, not a receipt from the vendor)."""
 
-    def __init__(self, cap: float = 1000.0, force_exceed: bool = False):
+    def __init__(self, cap: float = 1000.0, force_exceed: bool = False,
+                 unit_cost: dict[str, float] | None = None):
         self.cap = cap
         self.spent = 0.0
         self.force_exceed = force_exceed
+        self.unit_cost = dict(unit_cost or {})
         self.charges: list[tuple[str, int, float]] = []
+
+    @property
+    def spent_usd(self) -> float:
+        return self.spent
 
     def would_exceed(self, kind: str, n: int = 1) -> bool:
         return self.force_exceed or self.spent >= self.cap
 
     def charge(self, kind: str, n: int = 1, usd: float | None = None) -> None:
-        amount = usd or 0.0
+        amount = usd if usd is not None else self.unit_cost.get(kind, 0.0) * n
         self.spent += amount
         self.charges.append((kind, n, amount))
+
+
+class FakeClassifier:
+    """The injected stand-in for `tools/ingest/llm.py`'s `classify_titles`.
+    Records what it was asked, answers only from `answers`, so a test can
+    prove both what reached the model and what never did."""
+
+    def __init__(self, answers: dict[str, Classification] | None = None,
+                 raises: Exception | None = None):
+        self.answers = answers or {}
+        self.raises = raises
+        self.calls: list[list[str]] = []
+
+    def __call__(self, titles: list[str]) -> dict[str, Classification]:
+        self.calls.append(list(titles))
+        if self.raises is not None:
+            raise self.raises
+        return {t: self.answers[t] for t in titles if t in self.answers}
 
 
 def make_account(domain='acme.com', **kw) -> Account:
@@ -247,17 +283,19 @@ class RankTests(unittest.TestCase):
         stage.balance()
 
     def test_slice_taken_without_budget_gate(self):
+        # Four people in ONE function/level bucket, the shipped cap of 3:
+        # three are kept as candidates, the fourth is the only one cut.
         ledger = new_ledger()
         stage = ledger.stage('rank')
         acct = make_account()
-        p1 = make_person(acct, first='Amy', last='First', title='Leasing Manager',
-                          urn='ACwAA_1')
-        p2 = make_person(acct, first='Bea', last='Second', title='Leasing Manager',
-                          urn='ACwAA_2')
+        people = [make_person(acct, first=f'P{i}', last=f'L{i}', title='Leasing Manager',
+                               urn=f'ACwAA_{i}') for i in range(4)]
         fake = FakeApify(ApifyRun(actor='x', status='FAILED', items=[], usd=0.0))
-        rank([p1, p2], stage, apify=fake, demand=None, picks_per_account=10,
-             budget=StubBudget(), config=DEFAULT_CONFIG)
-        self.assertIn('rank:slice_taken', stop_reasons(stage))
+        out = rank(people, stage, apify=fake, demand=None, picks_per_account=10,
+                   budget=StubBudget(), config=CAPPED_CONFIG)
+        self.assertEqual(len(out), 3)
+        self.assertEqual(stop_reasons(stage), ['rank:slice_taken'])
+        self.assertEqual(stage._stopped[0].detail, 'Leasing/L2: 3 candidates already kept')
         stage.balance()
 
     def test_over_account_cap_stops(self):
@@ -461,7 +499,7 @@ class RankTests(unittest.TestCase):
                   make_person(acct, first='B', last='Two', title='Founder', urn='ACwAA_b')]
         fake = FakeApify(ApifyRun(actor='x', status='FAILED', items=[], usd=0.0))
         out = rank(people, stage, apify=fake, demand=None, picks_per_account=10,
-                   budget=StubBudget(), config=DEFAULT_CONFIG)
+                   budget=StubBudget(), config=ONE_PER_SLICE)
         self.assertEqual(len(out), 1)
         self.assertEqual(stop_reasons(stage).count('rank:slice_taken'), 1)
         stage.balance()
@@ -485,12 +523,12 @@ class RankTests(unittest.TestCase):
         self.assertEqual(choose_approach('L4', 1, demand), 'mentorship')
 
     def test_demand_only_spent_for_people_actually_kept(self):
-        # Four L4 Ops titles collide into the SAME two possible slices for
-        # this account (Ops/L4/podcast, Ops/L4/mentorship — 'approach' is
-        # part of the slice, so an account can hold at most one pick per
-        # lane regardless of how many L4 candidates it has). A rejected
-        # candidate (`rank:slice_taken`) must never spend a lane counter —
-        # only the one person actually appended to `picks` may.
+        # Five L4 Ops titles, one candidate per bucket (`ONE_PER_SLICE`):
+        # four of them are rejected `rank:slice_taken`, and a rejected
+        # candidate must never spend a lane counter — only the one person
+        # actually appended to `picks` may. Pinned at one per slice on
+        # purpose: this test is about the SPENDING rule, and it needs
+        # rejects to exist at all.
         ledger = new_ledger()
         stage = ledger.stage('rank')
         acct = make_account()
@@ -500,7 +538,7 @@ class RankTests(unittest.TestCase):
         fake = FakeApify(ApifyRun(actor='x', status='FAILED', items=[], usd=0.0))
         demand = {'podcast': 2, 'mentorship': 2}
         out = rank(people, stage, apify=fake, demand=demand, picks_per_account=10,
-                   budget=StubBudget(), config=DEFAULT_CONFIG)
+                   budget=StubBudget(), config=ONE_PER_SLICE)
         self.assertEqual([(p.first_name, p.slice) for p in out], [('P0', 'Ops/L4/podcast')])
         self.assertEqual(stop_reasons(stage).count('rank:slice_taken'), 4)
         # the caller's own `demand` dict is never mutated (rank() copies
@@ -513,11 +551,18 @@ class RankTests(unittest.TestCase):
         # Regression for the exact leak: account 1's rejected L4 candidates
         # must not silently drain the lane demand a LATER account in the
         # same batch still needs.
+        #
+        # Two podcast slots, no mentorship demand, one candidate per bucket
+        # (so rejects exist), three L4 Ops titles at each of two accounts.
+        # Kept: A0 (spends podcast 2 -> 1) and B0. B0 must be 'podcast' —
+        # the second real slot. If account 1's two REJECTS had also spent,
+        # podcast would be 0 by account 2 and the default alternation would
+        # hand B0 'mentorship' instead, which is precisely the bug.
         ledger = new_ledger()
         stage = ledger.stage('rank')
         acct1 = make_account(domain='acme1.com')
         acct2 = make_account(domain='acme2.com')
-        titles = ['Owner', 'Founder', 'President', 'Managing Partner', 'Head of Operations']
+        titles = ['Owner', 'Founder', 'President']
         people = (
             [make_person(acct1, first=f'A{i}', last=f'L{i}', title=t, urn=f'ACwAA_a{i}')
              for i, t in enumerate(titles)]
@@ -525,15 +570,12 @@ class RankTests(unittest.TestCase):
                for i, t in enumerate(titles)]
         )
         fake = FakeApify(ApifyRun(actor='x', status='FAILED', items=[], usd=0.0))
-        demand = {'podcast': 2, 'mentorship': 2}
+        demand = {'podcast': 2, 'mentorship': 0}
         out = rank(people, stage, apify=fake, demand=demand, picks_per_account=10,
-                   budget=StubBudget(), config=DEFAULT_CONFIG)
+                   budget=StubBudget(), config=ONE_PER_SLICE)
         by_account = [p for p in out if p.account.domain == 'acme2.com']
-        # account 1 only ever needed (and only ever spent) ONE lane
-        # counter for its one real pick — account 2 must still see BOTH
-        # lanes available, not the all-sales fallback a fully-drained
-        # demand would force it into.
-        self.assertEqual(sorted(p.approach for p in by_account), ['mentorship', 'podcast'])
+        self.assertEqual([p.approach for p in by_account], ['podcast'])
+        self.assertEqual(stop_reasons(stage).count('rank:slice_taken'), 4)
         stage.balance()
 
     def test_arrive_covers_the_whole_roster_not_just_the_picks(self):
@@ -547,6 +589,274 @@ class RankTests(unittest.TestCase):
              budget=StubBudget(), config=DEFAULT_CONFIG)
         self.assertEqual(len(stage._arrived), 2)
         stage.balance()
+
+
+# ------------------------------------------------- candidate-cap tests (2026-09-15)
+
+class CandidateCapTests(unittest.TestCase):
+    """Rank keeps a BENCH now, not one person per slice: up to
+    `per_slice_candidates` per function/level and `candidates_per_account`
+    per account. The distinct-slice rule still exists — it lives at
+    dispatch/fill, where the lane is known. See rank.py's docstring."""
+
+    def test_three_candidates_per_bucket_reach_the_waterfall(self):
+        ledger = new_ledger()
+        stage = ledger.stage('rank')
+        acct = make_account()
+        people = [make_person(acct, first=f'P{i}', last=f'L{i}', title='Regional Manager',
+                               urn=f'ACwAA_{i}') for i in range(3)]
+        fake = FakeApify(ApifyRun(actor='x', status='FAILED', items=[], usd=0.0))
+        out = rank(people, stage, apify=fake, demand=None, picks_per_account=10,
+                   budget=StubBudget(), config=CAPPED_CONFIG)
+        self.assertEqual(len(out), 3)
+        self.assertEqual([p.slice for p in out], ['Ops/L2'] * 3)
+        self.assertEqual(stop_reasons(stage), [])
+        stage.balance()
+
+    def test_candidates_per_account_caps_the_bench_at_twelve(self):
+        # Five buckets x 3 candidates = 15 eligible; the account cap of 12
+        # cuts the last bucket (Maintenance/L2 — lowest function rank at
+        # the lowest level present).
+        ledger = new_ledger()
+        stage = ledger.stage('rank')
+        acct = make_account()
+        titles = (['Owner', 'Founder', 'President']                       # Ops/L4
+                   + ['Director of Leasing'] * 3                            # Leasing/L3
+                   + ['Regional Manager'] * 3                               # Ops/L2
+                   + ['Leasing Manager'] * 3                                # Leasing/L2
+                   + ['Maintenance Manager'] * 3)                           # Maintenance/L2
+        people = [make_person(acct, first=f'P{i}', last=f'L{i}', title=t, urn=f'ACwAA_{i}')
+                  for i, t in enumerate(titles)]
+        fake = FakeApify(ApifyRun(actor='x', status='FAILED', items=[], usd=0.0))
+        out = rank(people, stage, apify=fake, demand=None, picks_per_account=10,
+                   budget=StubBudget(), config=CAPPED_CONFIG)
+        self.assertEqual(len(out), 12)
+        self.assertEqual(stop_reasons(stage), ['rank:over_account_cap'] * 3)
+        self.assertEqual(stage._stopped[0].detail, '12 candidates already kept')
+        self.assertEqual({p.slice for p in out},
+                         {'Ops/L4', 'Leasing/L3', 'Ops/L2', 'Leasing/L2'})
+        stage.balance()
+
+    def test_account_cap_falls_back_to_picks_per_account_when_unconfigured(self):
+        # An old call site that only knows `picks_per_account` keeps its
+        # own cap — `candidates_per_account` is a config key, not a
+        # silent override of the argument.
+        ledger = new_ledger()
+        stage = ledger.stage('rank')
+        acct = make_account()
+        people = [make_person(acct, first=f'P{i}', last=f'L{i}', title='Regional Manager',
+                               urn=f'ACwAA_{i}') for i in range(3)]
+        fake = FakeApify(ApifyRun(actor='x', status='FAILED', items=[], usd=0.0))
+        out = rank(people, stage, apify=fake, demand=None, picks_per_account=2,
+                   budget=StubBudget(), config=DEFAULT_CONFIG)
+        self.assertEqual(len(out), 2)
+        self.assertEqual(stop_reasons(stage), ['rank:over_account_cap'])
+        self.assertEqual(stage._stopped[0].detail, '2 candidates already kept')
+        stage.balance()
+
+    def test_bench_is_ordered_by_level_then_title_confidence(self):
+        # Same bucket (Ops/L4), the model-classified person listed FIRST in
+        # roster order. A regex answer is a rule someone wrote down; a
+        # model answer is a guess — so the guess never outranks it.
+        ledger = new_ledger()
+        stage = ledger.stage('rank')
+        acct = make_account()
+        guessed = make_person(acct, first='Gil', last='Guess', title='Chief Vibes Wrangler',
+                               urn='ACwAA_model')
+        known = make_person(acct, first='Ada', last='Known', title='Owner', urn='ACwAA_regex')
+        classifier = FakeClassifier({'Chief Vibes Wrangler': Classification(
+            seniority='Owner/Founder', role_type='Executive / Owner')})
+        fake = FakeApify(ApifyRun(actor='x', status='FAILED', items=[], usd=0.0))
+        out = rank([guessed, known], stage, apify=fake, demand=None, picks_per_account=10,
+                   budget=StubBudget(), config=CAPPED_CONFIG, classifier=classifier)
+        self.assertEqual([p.first_name for p in out], ['Ada', 'Gil'])
+        self.assertEqual(known.title_source, 'regex')
+        self.assertEqual(guessed.title_source, 'model')
+        self.assertEqual([p.target_level for p in out], ['L4', 'L4'])
+        stage.balance()
+
+    def test_l4_still_outranks_a_regex_classified_l1(self):
+        ledger = new_ledger()
+        stage = ledger.stage('rank')
+        acct = make_account()
+        low = make_person(acct, first='Ivy', last='Ic', title='Leasing Coordinator',
+                           urn='ACwAA_low')
+        high = make_person(acct, first='Oli', last='Owner', title='Owner', urn='ACwAA_high')
+        fake = FakeApify(ApifyRun(actor='x', status='FAILED', items=[], usd=0.0))
+        out = rank([low, high], stage, apify=fake, demand=None, picks_per_account=10,
+                   budget=StubBudget(), config=CAPPED_CONFIG)
+        self.assertEqual([p.target_level for p in out], ['L4', 'L1'])
+        stage.balance()
+
+
+# --------------------------------------------- model-tail tests (2026-09-15)
+
+class ModelTailTests(unittest.TestCase):
+    """The tail is `tools/ingest/llm.py`'s classifier, imported, run only on
+    titles the lookup tables could not answer, and never allowed to crash a
+    run or spend silently."""
+
+    def _run(self, people, *, classifier=None, use_llm=True, budget=None,
+             config=None, stats=None):
+        ledger = new_ledger()
+        stage = ledger.stage('rank')
+        fake = FakeApify(ApifyRun(actor='x', status='FAILED', items=[], usd=0.0))
+        out = rank(people, stage, apify=fake, demand=None, picks_per_account=10,
+                   budget=budget or StubBudget(), config=config or CAPPED_CONFIG,
+                   classifier=classifier, use_llm=use_llm, llm_stats=stats)
+        stage.balance()
+        return out, stage
+
+    def test_unclassified_title_is_rescued_by_the_model(self):
+        # 'Vibe Curator' misses every lookup table — no band, no role —
+        # so before the tail existed this was a flat `rank:unclassified_title`.
+        acct = make_account()
+        p = make_person(acct, title='Vibe Curator', urn='ACwAA_1')
+        classifier = FakeClassifier({'Vibe Curator': Classification(
+            seniority='IC', role_type='Leasing')})
+        stats: dict = {}
+        out, stage = self._run([p], classifier=classifier, stats=stats)
+        self.assertEqual(out, [p])
+        self.assertEqual(p.target_level, 'L1')
+        self.assertEqual(p.role_type, 'Leasing')
+        self.assertEqual(p.function, 'Leasing')
+        self.assertEqual(p.title_source, 'model')
+        self.assertEqual(stop_reasons(stage), [])
+        self.assertEqual(stats['people_filled'], 1)
+        self.assertEqual(stats['titles_sent'], 1)
+        self.assertIsNone(stats['skipped'])
+
+    def test_model_answer_with_no_routable_function_still_stops(self):
+        # 'Growth Hacker Ninja': the regex tables DO give it a role
+        # (Sales & BD) and no band, so only the band is the model's to
+        # fill. It fills it — and the row still stops, because a model
+        # answer is not automatically a keeper: Sales & BD has no lane.
+        # (This is the fixture roster's fifth person, and the live
+        # 2026-09-15 reply for the title.)
+        acct = make_account()
+        p = make_person(acct, title='Growth Hacker Ninja', urn='ACwAA_1')
+        classifier = FakeClassifier({'Growth Hacker Ninja': Classification(
+            seniority='IC', role_type='Sales & BD')})
+        out, stage = self._run([p], classifier=classifier)
+        self.assertEqual(out, [])
+        self.assertEqual(stop_reasons(stage), ['rank:unmapped_function'])
+        self.assertEqual(p.target_level, 'L1')
+
+    def test_model_that_cannot_classify_leaves_the_existing_stop(self):
+        acct = make_account()
+        p = make_person(acct, title='Growth Hacker Ninja', urn='ACwAA_1')
+        classifier = FakeClassifier({})
+        stats: dict = {}
+        out, stage = self._run([p], classifier=classifier, stats=stats)
+        self.assertEqual(out, [])
+        self.assertEqual(stop_reasons(stage), ['rank:unclassified_title'])
+        self.assertEqual(classifier.calls, [['Growth Hacker Ninja']])
+        self.assertEqual(stats['skipped'], 'no_answers')
+
+    def test_the_model_never_sees_a_title_the_regex_answered(self):
+        acct = make_account()
+        clean = make_person(acct, first='Pat', last='Pm', title='Property Manager',
+                             urn='ACwAA_1')
+        # Classified by the regex into a function we don't route — the
+        # tables DID answer it, so it is not the model's business.
+        unrouted = make_person(acct, first='Cy', last='Cfo', title='Controller',
+                                urn='ACwAA_2')
+        odd = make_person(acct, first='Gil', last='Hack', title='Growth Hacker Ninja',
+                           urn='ACwAA_3')
+        classifier = FakeClassifier({})
+        self._run([clean, unrouted, odd], classifier=classifier)
+        self.assertEqual(classifier.calls, [['Growth Hacker Ninja']])
+
+    def test_the_model_never_overwrites_a_regex_answer(self):
+        # 'Senior Manager' levels L2 off the taxonomy but has no role rule.
+        # The model fills the FUNCTION only; the level it also offers (IC
+        # -> L1) must not touch the band the tables already decided.
+        acct = make_account()
+        p = make_person(acct, title='Senior Manager', urn='ACwAA_1')
+        classifier = FakeClassifier({'Senior Manager': Classification(
+            seniority='IC', role_type='Leasing')})
+        out, _stage = self._run([p], classifier=classifier)
+        self.assertEqual(out, [p])
+        self.assertEqual(p.target_level, 'L2')
+        self.assertEqual(p.function, 'Leasing')
+
+    def test_only_distinct_titles_are_sent(self):
+        acct = make_account()
+        people = [make_person(acct, first=f'P{i}', last=f'L{i}',
+                               title='Growth Hacker Ninja' if i < 2 else 'Vibe Curator',
+                               urn=f'ACwAA_{i}') for i in range(3)]
+        classifier = FakeClassifier({})
+        stats: dict = {}
+        self._run(people, classifier=classifier, stats=stats)
+        self.assertEqual(classifier.calls, [['Growth Hacker Ninja', 'Vibe Curator']])
+        self.assertEqual(stats['people_pending'], 3)
+        self.assertEqual(stats['titles_pending'], 2)
+
+    def test_no_llm_restores_todays_behaviour(self):
+        # `--no-llm`: the model is never called and the row keeps the exact
+        # stop the pre-2026-09-15 rank gave it.
+        acct = make_account()
+        p = make_person(acct, title='Growth Hacker Ninja', urn='ACwAA_1')
+        classifier = FakeClassifier({'Growth Hacker Ninja': Classification(
+            seniority='IC', role_type='Leasing')})
+        stats: dict = {}
+        out, stage = self._run([p], classifier=classifier, use_llm=False, stats=stats)
+        self.assertEqual(out, [])
+        self.assertEqual(stop_reasons(stage), ['rank:unclassified_title'])
+        self.assertEqual(classifier.calls, [])
+        self.assertEqual(stats['skipped'], 'disabled: --no-llm')
+        self.assertIsNone(p.title_source)
+
+    def test_a_missing_api_key_stops_the_rows_and_says_so(self):
+        acct = make_account()
+        p = make_person(acct, title='Growth Hacker Ninja', urn='ACwAA_1')
+        real_available = rank_mod.ingest_llm.available
+        rank_mod.ingest_llm.available = lambda: False
+        try:
+            stats: dict = {}
+            out, stage = self._run([p], classifier=None, stats=stats)
+        finally:
+            rank_mod.ingest_llm.available = real_available
+        self.assertEqual(out, [])
+        self.assertEqual(stop_reasons(stage), ['rank:unclassified_title'])
+        self.assertTrue(stats['skipped'].startswith('no_api_key'), stats['skipped'])
+        self.assertEqual(stats['titles_sent'], 0)
+
+    def test_a_raising_classifier_never_crashes_the_run(self):
+        acct = make_account()
+        p = make_person(acct, title='Growth Hacker Ninja', urn='ACwAA_1')
+        classifier = FakeClassifier(raises=RuntimeError('429 upstream'))
+        stats: dict = {}
+        out, stage = self._run([p], classifier=classifier, stats=stats)
+        self.assertEqual(out, [])
+        self.assertEqual(stop_reasons(stage), ['rank:unclassified_title'])
+        self.assertTrue(stats['skipped'].startswith('error: RuntimeError'), stats['skipped'])
+
+    def test_the_tail_is_metered_on_the_budget_per_distinct_title(self):
+        acct = make_account()
+        people = [make_person(acct, first=f'P{i}', last=f'L{i}',
+                               title='Growth Hacker Ninja' if i < 2 else 'Vibe Curator',
+                               urn=f'ACwAA_{i}') for i in range(3)]
+        classifier = FakeClassifier({'Vibe Curator': Classification(
+            seniority='Manager', role_type='Operations')})
+        budget = StubBudget(unit_cost={'llm_classify': 0.000025})
+        stats: dict = {}
+        self._run(people, classifier=classifier, budget=budget, stats=stats)
+        self.assertIn(('llm_classify', 2, 0.00005), budget.charges)
+        self.assertEqual(stats['usd'], 0.00005)
+
+    def test_the_budget_gate_skips_the_model_before_it_spends(self):
+        acct = make_account()
+        p = make_person(acct, title='Growth Hacker Ninja', urn='ACwAA_1')
+        classifier = FakeClassifier({'Growth Hacker Ninja': Classification(
+            seniority='IC', role_type='Leasing')})
+        stats: dict = {}
+        out, stage = self._run([p], classifier=classifier,
+                                budget=StubBudget(force_exceed=True), stats=stats)
+        self.assertEqual(out, [])
+        self.assertEqual(classifier.calls, [])
+        self.assertEqual(stats['skipped'], 'budget_exceeded')
+        self.assertEqual(stop_reasons(stage), ['rank:unclassified_title'])
 
 
 if __name__ == '__main__':

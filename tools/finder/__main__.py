@@ -12,7 +12,7 @@ from . import run
 USAGE = (
     'usage: python3 -m tools.finder run (--accounts N | --account DOMAIN) '
     '[--apply] [--label TEXT] [--cap-usd FLOAT] [--demand PATH] '
-    '[--fixtures DIR] [--no-report]'
+    '[--fixtures DIR] [--no-report] [--no-llm]'
 )
 
 
