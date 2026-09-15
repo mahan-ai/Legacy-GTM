@@ -25,6 +25,14 @@ REASONS = {
         # account, which still reads `accounts:not_available` exactly like
         # `pick_accounts` (same account-state machine, same detail).
         'accounts:cohort_unavailable',
+        # An account whose sub-niche values can route to no LIVE
+        # Campaigns-tab row at all (`route._sub_niche_applies` checked
+        # against every live row) would only ever reach
+        # `route:sub_niche_excluded` downstream, after it has already spent
+        # one of this batch's slots for zero output. Node 2 refuses it
+        # before it can occupy a slot (`accounts._has_routable_row`,
+        # 2026-09-15).
+        'accounts:no_routable_row',
     }),
     'fill': frozenset({
         'fill:person_suppressed', 'fill:no_email', 'fill:not_verified',

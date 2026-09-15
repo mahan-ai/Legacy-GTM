@@ -163,11 +163,11 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
         if cohort_ids is not None:
             say(f'node 2/3: picking the {len(cohort_ids)}-account cohort ({cohort_path})')
             picked, refill_candidates = accounts_mod.pick_cohort(
-                attio, cohort_ids, today=today, stage=accounts_stage)
+                attio, cohort_ids, today=today, stage=accounts_stage, rows=rows)
         else:
             say(f'node 2/3: picking up to {accounts} accounts')
             picked, refill_candidates = accounts_mod.pick_accounts(
-                attio, accounts, today=today, stage=accounts_stage)
+                attio, accounts, today=today, stage=accounts_stage, rows=rows)
 
         # ------------------------------------------------------------ node 4
         say(f'node 4: filling {len(picked)} account(s)')

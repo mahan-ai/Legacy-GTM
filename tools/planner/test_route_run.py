@@ -492,10 +492,10 @@ def _demand_tab_rows() -> list[list]:
 
 
 def _build_fixture_universe():
-    """Six companies, engineered against the REAL `account_state.py` /
-    `accounts.py` / `fill.py` logic (all read in full while building this
-    unit) to hit every accounts:* and fill:* reason at least once inside
-    ONE `plan()` call."""
+    """Seven companies, engineered against the REAL `account_state.py` /
+    `accounts.py` / `fill.py` / `route.py` logic (all read in full while
+    building this unit) to hit every accounts:* and fill:* reason at least
+    once inside ONE `plan()` call."""
     companies = [
         _company('company-a1', name='Acme A1', domain='a1.example.com',
                  sub_niche=('Third-party PM',)),
@@ -506,6 +506,14 @@ def _build_fixture_universe():
         _company('company-a4', name='Acme A4', domain='a4.example.com'),   # over_batch
         _company('company-a5', name='Acme A5', domain='a5.example.com'),   # blocked
         _company('company-a6', name='Acme A6', domain=None),               # no_domain
+        # Every live row in `fixtures/campaigns_tab.json` either requires
+        # asset class Multifamily or constrains operator model to
+        # Third-party PM alone (the content row) — an account whose only
+        # known values are Owner-operator + Commercial / Retail fails every
+        # one of them (`route._sub_niche_applies`), so node 2 must refuse
+        # it before it can occupy a batch slot -> accounts:no_routable_row.
+        _company('company-a7', name='Acme A7', domain='a7.example.com',
+                 sub_niche=('Owner-operator', 'Commercial / Retail')),
     ]
     companies[4]['values']['sweep_state'] = [{'option': {'title': 'Blocked'}}]
 
@@ -608,7 +616,12 @@ def _build_fixture_universe():
     a6_people = [sendable_person('a6-p01', company_id='company-a6', level='L2',
                                  slice_value='Ops/L2/sales')]
 
-    people = [a4_person] + a1_people + a2_people + a3_people + a6_people
+    # A7: same reason — needs one emailable person to read Available before
+    # the sub-niche routability check (precedence 3) ever runs.
+    a7_people = [sendable_person('a7-p01', company_id='company-a7', level='L2',
+                                 slice_value='Ops/L2/sales')]
+
+    people = [a4_person] + a1_people + a2_people + a3_people + a6_people + a7_people
     enrollments = a1_enrollments
 
     universe = (companies, people, enrollments)

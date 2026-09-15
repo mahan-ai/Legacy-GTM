@@ -29,6 +29,8 @@ from tools.ingest.attio import Attio
 from tools.ingest import account_state
 from tools.ingest.queue import Queue
 
+from . import models
+from . import route as route_mod
 from .models import AccountPick, SENDABLE_VERIFICATION
 
 COMPANIES = 'companies'
@@ -183,7 +185,31 @@ def benched_emailable(people: list[dict], view) -> tuple[int, int, list[str]]:
     return count, len(slices), slices
 
 
-def pick_accounts(attio, n: int, *, today: date, stage, universe=None
+def _has_routable_row(sub_niches: tuple[str, ...],
+                      rows: list[models.CampaignRow] | None) -> bool:
+    """True when at least one LIVE Campaigns-tab row's sub-niche cell can
+    match this account, by the exact two-taxonomy rule node 5 routes with
+    (`route._sub_niche_applies`). An account whose sub-niche values route to
+    no live row at all can only ever reach `route:sub_niche_excluded`
+    downstream — and only after it has already spent one of this batch's
+    slots for zero output — so node 2 refuses it before that happens
+    (`accounts:no_routable_row`, 2026-09-15).
+
+    `rows` is the SAME list `run.plan` already read once via
+    `sheet.read_campaigns` before node 2 runs — never a second sheet read
+    from here. `None`/empty means the caller hasn't wired the tab through
+    (a fixture, or a caller other than `run.plan`) and reads as "not
+    checked": this gate is additive, never the reason an unwired caller
+    starts picking nothing at all.
+    """
+    if not rows:
+        return True
+    return any(route_mod._sub_niche_applies(row, sub_niches)[0]
+              for row in rows if row.live)
+
+
+def pick_accounts(attio, n: int, *, today: date, stage, universe=None,
+                  rows: list[models.CampaignRow] | None = None
                   ) -> tuple[list[AccountPick], list[dict]]:
     """(picked, refill_candidates). Node 2 + node 3.
 
@@ -197,6 +223,12 @@ def pick_accounts(attio, n: int, *, today: date, stage, universe=None
          `screen.py` uses, so a person suppressed there and an account
          skipped here always agree).
       2. no bare domain on `domains`  -> `accounts:no_domain`.
+      3. its sub-niche values route to no LIVE Campaigns-tab row at all
+         (`_has_routable_row`, against `rows`) -> `accounts:no_routable_row`
+         (2026-09-15) — refused here, before it can spend a batch slot for
+         zero output at `route`. `rows` is the same list `run.plan` already
+         read via `sheet.read_campaigns`; this function never reads the
+         sheet itself.
 
     Survivors are ordered to fill people, not to visit accounts (fixed
     2026-09-15, the dry-day defect): the daily KPI is met by pushing PEOPLE
@@ -262,6 +294,10 @@ def pick_accounts(attio, n: int, *, today: date, stage, universe=None
         if _account_domain(company) is None:
             stage.stop(rid, 'accounts:no_domain')
             continue
+        sub_niches = tuple(Attio.options(company, 'sub_niche'))
+        if not _has_routable_row(sub_niches, rows):
+            stage.stop(rid, 'accounts:no_routable_row')
+            continue
         count, distinct, slices = benched_emailable(people, view)
         survivors.append((company, people, enrollments, view, count, distinct, slices))
 
@@ -310,7 +346,8 @@ def pick_accounts(attio, n: int, *, today: date, stage, universe=None
     return picked, refill_candidates
 
 
-def pick_cohort(attio, cohort_ids: list[str], *, today: date, stage, universe=None
+def pick_cohort(attio, cohort_ids: list[str], *, today: date, stage, universe=None,
+                rows: list[models.CampaignRow] | None = None
                 ) -> tuple[list[AccountPick], list[dict]]:
     """(picked, refill_candidates) — the `--cohort PATH` variant of node 2
     (Luka, 2026-09-15: "I only care about the 25 accounts, I don't want
@@ -331,6 +368,12 @@ def pick_cohort(attio, cohort_ids: list[str], *, today: date, stage, universe=No
          cohort account reads exactly like a found-but-unusable universe
          account, same account-state machine.
       3. no bare domain on `domains` -> `accounts:no_domain`.
+      4. its sub-niche values route to no LIVE Campaigns-tab row at all
+         (`_has_routable_row`, against `rows`) -> `accounts:no_routable_row`
+         (2026-09-15), same check `pick_accounts` runs — a cohort id that
+         cannot route is reported here, not silently filled. `rows` is the
+         same list `run.plan` already read; this function never reads the
+         sheet itself.
 
     Survivors are picked in COHORT FILE ORDER, never re-ranked by bench
     depth or recency — there is nothing to rank when the batch is a fixed,
@@ -370,6 +413,10 @@ def pick_cohort(attio, cohort_ids: list[str], *, today: date, stage, universe=No
         if _account_domain(company) is None:
             stage.stop(rid, 'accounts:no_domain')
             continue
+        sub_niches = tuple(Attio.options(company, 'sub_niche'))
+        if not _has_routable_row(sub_niches, rows):
+            stage.stop(rid, 'accounts:no_routable_row')
+            continue
 
         count, distinct, slices = benched_emailable(people, view)
         stage.pass_on(rid)
@@ -378,7 +425,7 @@ def pick_cohort(attio, cohort_ids: list[str], *, today: date, stage, universe=No
             name=Attio.value(company, 'name'),
             domain=_account_domain(company),
             employee_range=Attio.value(company, 'employee_range'),
-            sub_niches=tuple(Attio.options(company, 'sub_niche')),
+            sub_niches=sub_niches,
             view=view,
             last_touch=view.last_send,
             benched_emailable=count,

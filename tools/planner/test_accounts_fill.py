@@ -620,6 +620,142 @@ def test_fill_relanes_a_never_worked_person_with_a_baked_in_slice() -> None:
           if {'p-baked-l4', 'p-worked-l3'} <= set(by_id) else None, (True, False))
 
 
+def _blank_slice_person(rid: str, level: str, role_type: str = 'Operations') -> dict:
+    """A never-worked person with NO slice on record — the common
+    2026-09-15 shape (0 of 2,174 benched people carried one) — so
+    `fill_account` always runs `derive_slice` for them."""
+    return {'id': {'record_id': rid}, 'values': {
+        'name': [{'full_name': rid}],
+        'target_level': [{'option': {'title': level}}],
+        'role_type': [{'option': {'title': role_type}}],
+        'slice': [],
+        'email_addresses': [{'email_address': f'{rid}@example.com'}],
+        'email_verification': [{'option': {'title': 'Verified'},
+                                'active_from': '2026-09-15T00:00:00.000000000Z'}],
+        'do_not_contact': [], 'contact_status': [],
+    }}
+
+
+def test_derive_slice_avoids_collision_between_never_worked_siblings() -> None:
+    """Two never-worked Ops/L2 people at one account, demand open in both
+    `sales` and `content`: the old `derive_slice` picked "first lane with
+    demand" for both, so the second collided and died `fill:slice_taken`
+    while `content` sat unused. The fix must land them on two distinct
+    slices and pick both (the 85-vs-100 gap, decisions.md 2026-09-15)."""
+    p1 = _blank_slice_person('p-sib-1', 'L2')
+    p2 = _blank_slice_person('p-sib-2', 'L2')
+    account = _isolated_account('acct-siblings', [p1, p2])
+
+    ledger = Ledger('planner_test_isolated', vocabulary=REASONS, flag_vocabulary=FLAGS)
+    stage = ledger.stage('fill')
+    budget = LaneBudget({'sales': 5, 'content': 5})
+    picks, _ = fill_account(account, budget, stage, today=TODAY)
+    stage.balance()
+
+    by_id = {p.record_id: p for p in picks}
+    check("both siblings picked", set(by_id), {'p-sib-1', 'p-sib-2'})
+    check("first sibling lands on Ops/L2/sales",
+          by_id.get('p-sib-1').slice if 'p-sib-1' in by_id else None, 'Ops/L2/sales')
+    check("second sibling lands on the OTHER lane, Ops/L2/content",
+          by_id.get('p-sib-2').slice if 'p-sib-2' in by_id else None, 'Ops/L2/content')
+    check("no stops at all — both cleared distinct slices", stage._stopped, [])
+
+
+def test_derive_slice_gives_l3_three_distinct_lanes() -> None:
+    """Three never-worked Ops/L3 people, demand open in sales, podcast and
+    mentorship (`LANE_FOR_LEVEL['L3']`'s full order): each must land on a
+    different one of the three, in that order."""
+    people = [_blank_slice_person(f'p-l3-{i}', 'L3') for i in range(3)]
+    account = _isolated_account('acct-l3-triple', people)
+
+    ledger = Ledger('planner_test_isolated', vocabulary=REASONS, flag_vocabulary=FLAGS)
+    stage = ledger.stage('fill')
+    budget = LaneBudget({'sales': 5, 'podcast': 5, 'mentorship': 5})
+    picks, _ = fill_account(account, budget, stage, today=TODAY)
+    stage.balance()
+
+    by_id = {p.record_id: p for p in picks}
+    check("all three L3 siblings picked", len(by_id), 3)
+    check("three distinct slices, one per lane",
+          sorted(p.slice for p in picks),
+          ['Ops/L3/mentorship', 'Ops/L3/podcast', 'Ops/L3/sales'])
+    check("no stops — every lane found a home", stage._stopped, [])
+
+
+def test_derive_slice_falls_back_to_slice_taken_when_every_lane_collides() -> None:
+    """Two never-worked Ops/L2 people, but ONLY `sales` has demand this
+    cycle (content is fully spent): the first takes `Ops/L2/sales`, and the
+    second — with no non-colliding lane left to fall back to — must land on
+    the SAME slice and stop honestly as `fill:slice_taken`, not silently
+    vanish or double-book the lane."""
+    p1 = _blank_slice_person('p-clash-1', 'L2')
+    p2 = _blank_slice_person('p-clash-2', 'L2')
+    account = _isolated_account('acct-clash', [p1, p2])
+
+    ledger = Ledger('planner_test_isolated', vocabulary=REASONS, flag_vocabulary=FLAGS)
+    stage = ledger.stage('fill')
+    budget = LaneBudget({'sales': 5, 'content': 0})
+    picks, _ = fill_account(account, budget, stage, today=TODAY)
+    stage.balance()
+
+    check("only the first sibling is picked", [p.record_id for p in picks], ['p-clash-1'])
+    check("it takes Ops/L2/sales", picks[0].slice, 'Ops/L2/sales')
+    check("the second stops slice_taken, not no_slice or silently dropped",
+          [s.reason for s in stage._stopped], ['fill:slice_taken'])
+
+
+def test_pick_accounts_no_routable_row() -> None:
+    """An account whose only known sub-niche value is `Commercial / Retail`
+    against a tab whose only live row constrains asset class to
+    `Multifamily` can never route (`route._sub_niche_applies`) — node 2
+    must refuse it before it can occupy one of this batch's slots
+    (`accounts:no_routable_row`, 2026-09-15). A `PM - General` account
+    (the old classifier's "asset class unknown" catch-all, never an
+    exclusion) is still picked."""
+    from .models import CampaignRow
+
+    retail = _order_company('acct-retail', 'retail.example.com')
+    retail['values']['sub_niche'] = [{'option': {'title': 'Commercial / Retail'}}]
+    general = _order_company('acct-general', 'general.example.com')
+    general['values']['sub_niche'] = [{'option': {'title': 'PM - General'}}]
+    companies = [retail, general]
+
+    people = [
+        _order_person('p-retail', 'acct-retail', 'Ops/L2/content'),
+        _order_person('p-general', 'acct-general', 'Ops/L2/content'),
+    ]
+    ids = [Attio.record_id(c) for c in companies]
+    people_by_company: dict[str, list] = {cid: [] for cid in ids}
+    for p in people:
+        for e in (p.get('values') or {}).get('company') or []:
+            if e['target_record_id'] in people_by_company:
+                people_by_company[e['target_record_id']].append(p)
+    enrollments_by_company = {cid: [] for cid in ids}
+
+    live_row = CampaignRow(
+        name='sales/Ops/L2/Manager/11-50/test', campaign_id='cid-test',
+        niche='Property Management', sub_niches=('Multifamily',), target_level='L2',
+        persona='Manager', employee_range='11-50', use_case='test',
+        required_vars=(), live=True, approach='sales', function='Ops', row=1,
+    )
+
+    ledger = Ledger('planner_test_routable', vocabulary=REASONS, flag_vocabulary=FLAGS)
+    stage = ledger.stage('accounts')
+    picked, _refill = pick_accounts(
+        None, 5, today=TODAY, stage=stage,
+        universe=(companies, people_by_company, enrollments_by_company),
+        rows=[live_row])
+    stage.balance()
+
+    picked_ids = {p.record_id for p in picked}
+    check("Commercial / Retail account is never picked", 'acct-retail' in picked_ids, False)
+    check("PM - General account is still picked", 'acct-general' in picked_ids, True)
+
+    stopped = {s.id: s.reason for s in stage._stopped}
+    check("acct-retail stops accounts:no_routable_row",
+          stopped.get('acct-retail'), 'accounts:no_routable_row')
+
+
 def _isolated_account(record_id: str, people: list[dict]):
     from .models import AccountPick
     return AccountPick(
@@ -737,6 +873,10 @@ def test_zero_writes() -> None:
 TESTS = [
     test_fill_relanes_a_never_worked_person_with_a_baked_in_slice,
     test_fill_derives_slice_when_blank,
+    test_derive_slice_avoids_collision_between_never_worked_siblings,
+    test_derive_slice_gives_l3_three_distinct_lanes,
+    test_derive_slice_falls_back_to_slice_taken_when_every_lane_collides,
+    test_pick_accounts_no_routable_row,
     test_pick_accounts_reasons_and_flags_and_ordering,
     test_pick_accounts_new_order_ranks_bench_over_recency,
     test_read_cohort_parses_first_column_in_file_order,

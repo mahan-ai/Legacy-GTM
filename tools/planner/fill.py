@@ -18,6 +18,7 @@ from __future__ import annotations
 
 from datetime import date
 
+from tools.ingest.account_state import slices_collide
 from tools.ingest.attio import Attio
 from tools.ingest import account_state
 from tools.ingest.dispatch import use_case_token
@@ -91,13 +92,29 @@ def candidates(account) -> list[dict]:
     return sorted(account.people, key=key)
 
 
-def derive_slice(person: dict, budget) -> tuple[str | None, str | None, str | None]:
-    """(function, level, approach) for a person with no slice on record.
-    Function from role_type through enrich's FUNCTION table; an L4 with no
-    usable role_type is an owner and reads as Ops. Approach = the first lane
-    valid for the level (LANE_FOR_LEVEL order) with demand left, else the
-    first valid lane so the row goes on to stop as no_lane_demand rather than
-    no_slice. Pure."""
+def derive_slice(person: dict, budget, taken_slices: list[str] = ()
+                 ) -> tuple[str | None, str | None, str | None]:
+    """(function, level, approach) for a person with no slice on record, or
+    with a baked-in approach not even valid for their level (the re-lane
+    path in `fill_account`). Function from role_type through enrich's
+    FUNCTION table; an L4 with no usable role_type is an owner and reads
+    as Ops.
+
+    Approach is this plan's decision, never the record's: the first lane
+    valid for the level (LANE_FOR_LEVEL order) that BOTH has demand left
+    AND does not collide (`account_state.slices_collide`) with a slice
+    already taken at this account. Two never-worked people at the same
+    account must land on two different lanes when the level offers more
+    than one — picking "first with demand" alone, with no view of what a
+    sibling at the same account already holds, collapsed both Ops/L2
+    people onto `Ops/L2/sales` and let the second die `fill:slice_taken`
+    even though `Ops/L2/content` was free. When every lane with demand
+    collides, fall back to the first lane with demand regardless, so the
+    row goes on to stop honestly as `fill:slice_taken` rather than being
+    silently reassigned again. When no lane has demand at all, fall back
+    to the first valid lane for the level, so the row stops as
+    `fill:no_lane_demand` rather than `fill:no_slice`. Pure —
+    `taken_slices` is a plain list of strings, no Attio, no network."""
     level = Attio.value(person, 'target_level')
     role = Attio.value(person, 'role_type')
     function = ROLE_FUNCTION.get(role) if role else None
@@ -105,7 +122,15 @@ def derive_slice(person: dict, budget) -> tuple[str | None, str | None, str | No
         function = 'Ops'
     lanes = LANE_FOR_LEVEL.get(level, ())
     remaining = budget.remaining()
-    approach = next((lane for lane in lanes if remaining.get(lane, 0) > 0), lanes[0] if lanes else None)
+    demand_lanes = [lane for lane in lanes if remaining.get(lane, 0) > 0]
+
+    def collides(lane: str) -> bool:
+        candidate = f'{function}/{level}/{lane}'
+        return any(slices_collide(candidate, taken) for taken in taken_slices)
+
+    approach = next((lane for lane in demand_lanes if not collides(lane)), None)
+    if approach is None:
+        approach = demand_lanes[0] if demand_lanes else (lanes[0] if lanes else None)
     return function, level, approach
 
 
@@ -187,16 +212,16 @@ def fill_account(account, budget: LaneBudget, stage, *, today: date
             # all 460 people of 2026-09-15, L1 and L4 included, which would
             # have benched every content, podcast and mentorship candidate as
             # fill:lane_mismatch. Function and level stand; the lane is this
-            # plan's decision, from demand, and is written back under --apply,
-            # but ONLY when the baked approach is not even valid for this
-            # level — an unworked person whose baked approach already fits
-            # their level (an L4 already reading podcast, say) keeps it:
-            # `derive_slice` picks "the first lane with demand" with no idea
-            # which OTHER never-worked person at the same account already
-            # holds that same lane, so re-deriving a slice that was never
-            # broken collapses every L4 at an account onto one lane instead
-            # of leaving their distinct, already-valid approaches alone.
-            _f, _l, chosen = derive_slice(person, budget)
+            # plan's decision, from demand and from the slices already taken
+            # at this account (`derive_slice`, collision-aware since
+            # 2026-09-15), and is written back under --apply, but ONLY when
+            # the baked approach is not even valid for this level — an
+            # unworked person whose baked approach already fits their level
+            # (an L4 already reading podcast, say) keeps it as is, even if it
+            # happens to collide with a sibling's: this fold only fires on an
+            # approach that was never valid to begin with, never on one that
+            # merely collides.
+            _f, _l, chosen = derive_slice(person, budget, taken_slices)
             if chosen and chosen != approach:
                 approach = chosen
                 slice_value = f'{function}/{level}/{approach}'
@@ -207,10 +232,14 @@ def fill_account(account, budget: LaneBudget, stage, *, today: date
             # slice is function × level × approach; the first two are facts
             # on the record (role_type via enrich's FUNCTION table,
             # target_level), the approach is THIS plan's decision — the
-            # first lane valid for the level that still has demand. The
-            # derived slice is flagged, carried on the pick, and written to
-            # the person under --apply (run.py), so tomorrow reads it back.
-            function, level, approach = derive_slice(person, budget)
+            # first lane valid for the level that still has demand AND does
+            # not collide with a slice already taken at this account
+            # (`derive_slice`), falling back to the first lane with demand
+            # regardless when every valid lane collides, so the row then
+            # stops honestly as fill:slice_taken. The derived slice is
+            # flagged, carried on the pick, and written to the person under
+            # --apply (run.py), so tomorrow reads it back.
+            function, level, approach = derive_slice(person, budget, taken_slices)
             if function and level and approach:
                 slice_value = f'{function}/{level}/{approach}'
                 derived = True
