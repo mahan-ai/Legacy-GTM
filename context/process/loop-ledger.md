@@ -21,12 +21,12 @@ Rules:
 | WP3 Finder | **done** | gate green; 88 tests in 4 suites; fixture spine balanced; live 3 accounts: 50 profiles, 10 ranked, 2 verified, $0.12; commit `7329273` | first 25-account dry batch in WP8; Findymail Business and an Anymailfinder pack needed before rungs 1 and 3 do anything |
 | WP4 Ingest mods | **done** | gate green; 44 tests; finder_sample balanced per stage; commit `7329273` | WP6b: screen must `flag` a suppressed row, not `stop` it (a row was counted in two stages) |
 | WP5 Planner | **done** | 43 checks; live dry plan balanced; commit `1501ba3` | fill needs the slice backfill; planner picks must reach the Campaign queue (gap found by the gate) |
-| WP6 Gate, events, Instantly setup | **6a done** (config, pool of 57 connectable of 224, 14 exports = 18,083 leads, tab fixed); 6b (preflight/events code) after WP1 | commit `a972fcf`, reports `tools/ingest/runs/2026-09-14-instantly-*.json` | BLOCKED on Luka: (1) re-activate podcast-invite, paused by the config PATCH at 14:44:48Z; (2) go for --delete of 15,190 non-PM leads; (3) reconnect 166 errored inboxes (147 Zoho since 09-10/11, 19 Microsoft) |
+| WP6 Gate, events, Instantly setup | **done** (6a config + 35-campaign reconcile 09-15; 6b gates/events; Draft → flag pending test update) | commits `35cfa45`, `978cc29`, `fdee012` | activation is a go-step action |
 | WP7 Research + copy | **built, Exa funded 09-15** | gate green on tests; content copy draft at `context/strategy/content-campaign-copy-draft.md`; commit `7329273`; acceptance run stopped all 10 at discover: Exa 402 NO_MORE_CREDITS | BLOCKED on Luka: Exa top-up, then rerun batch-4 acceptance; credits-refusal reason fix in flight |
-| WP8 Whole loop | not started | | after WP3–WP7; live only on Luka's go |
+| WP8 Whole loop | **in progress** | finder 150 accounts done ($14), ingest applied (460 people, 282 queued), planner batch-1 dry 23 routed, research chain rehearsed 3/3 to stamp dry, `planner loop` + `daily-loop.js` built; Apify restored on Scale | tools/*/runs/2026-09-15-* | dry day loop through the workflow, then funnel table → Luka's go |
 | WP9 Sweep + post-reply | not started | | after WP8 |
 
-Wave: 3 complete 2026-09-15 10:40 Dubai; WP8 whole loop next (production launch tonight on Luka's go) · Last commit: `cdd15e2` · Last push: 2026-09-15 10:40 · Live sends approved: none yet
+Wave: WP8 (2026-09-15 afternoon) · Last commit: see git log · Last push: 2026-09-15 14:50 · Live sends approved: none yet; go expected tonight
 
 ## Log
 
