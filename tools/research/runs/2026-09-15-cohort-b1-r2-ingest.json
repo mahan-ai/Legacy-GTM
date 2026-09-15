@@ -1,0 +1,103 @@
+{
+ "tool": "research",
+ "run_id": "2026-09-15-cohort-b1-r2-ingest",
+ "label": "cohort-b1-r2-ingest",
+ "started": "2026-09-15T13:25:31Z",
+ "ended": "2026-09-15T13:25:31Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "identify",
+   "arrived": 43,
+   "passed": 33,
+   "stopped": [
+    {
+     "id": "038430df-6138-4265-af43-0c3fcf27135b",
+     "reason": "identify:collision",
+     "detail": ""
+    },
+    {
+     "id": "08114aca-c489-4978-9b62-057d1d1a96a5",
+     "reason": "identify:collision",
+     "detail": ""
+    },
+    {
+     "id": "0aaa1f46-4dd4-4708-9db9-00447f34966f",
+     "reason": "identify:collision",
+     "detail": ""
+    },
+    {
+     "id": "17f60baa-719d-4f1d-ac4b-601ae6a5026e",
+     "reason": "identify:collision",
+     "detail": ""
+    },
+    {
+     "id": "5afdec18-cead-4b91-af9c-f9dcb8d1f30d",
+     "reason": "identify:no_match",
+     "detail": ""
+    },
+    {
+     "id": "5fe35882-af0c-45b4-9204-43a87820c555",
+     "reason": "identify:collision",
+     "detail": ""
+    },
+    {
+     "id": "8a0f8513-6020-442c-aa6a-e3377f2d9f36",
+     "reason": "identify:no_match",
+     "detail": ""
+    },
+    {
+     "id": "90040ba4-7812-458d-9807-5aae5da0f6b2",
+     "reason": "identify:no_match",
+     "detail": ""
+    },
+    {
+     "id": "c2cb72b6-c975-477a-b6be-4bb7a358778d",
+     "reason": "identify:collision",
+     "detail": ""
+    },
+    {
+     "id": "c581abc4-3973-41d9-92e3-dbd85a4956d5",
+     "reason": "identify:no_match",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "b618c30b-a0ee-4c0f-9a8a-4c79d6856bd9",
+     "reason": "identify:stale_title",
+     "detail": ""
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "tier",
+   "arrived": 33,
+   "passed": 33,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "exa_searches": 220,
+  "exa_usd": 1.1
+ },
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "identify": 0.0,
+   "tier": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "by_status": {
+   "tiered": 33,
+   "stopped": 10
+  },
+  "dig_list": []
+ }
+}

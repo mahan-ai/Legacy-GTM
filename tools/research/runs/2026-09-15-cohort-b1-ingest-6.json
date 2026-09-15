@@ -1,0 +1,85 @@
+{
+ "tool": "research",
+ "run_id": "2026-09-15-cohort-b1-ingest-6",
+ "label": "cohort-b1-ingest",
+ "started": "2026-09-15T13:04:03Z",
+ "ended": "2026-09-15T13:04:03Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "judge",
+   "arrived": 7,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "2d7db72d-9526-4929-b4bd-dad25b9ce63d",
+     "reason": "judge:rewrite_failed",
+     "detail": "judge:no_invite"
+    }
+   ],
+   "flags": [
+    {
+     "id": "2d7db72d-9526-4929-b4bd-dad25b9ce63d",
+     "reason": "judge:no_invite",
+     "detail": "no advisor invite phrase"
+    },
+    {
+     "id": "2d7db72d-9526-4929-b4bd-dad25b9ce63d",
+     "reason": "judge:dropped_to_mentorship",
+     "detail": ""
+    },
+    {
+     "id": "674a59d9-2b92-4c70-b13c-0459524ed612",
+     "reason": "judge:rewritten",
+     "detail": ""
+    },
+    {
+     "id": "674a59d9-2b92-4c70-b13c-0459524ed612",
+     "reason": "judge:model_reject",
+     "detail": ""
+    },
+    {
+     "id": "738cbb98-2f4a-4317-b938-1007b7413c6d",
+     "reason": "judge:rewritten",
+     "detail": ""
+    },
+    {
+     "id": "738cbb98-2f4a-4317-b938-1007b7413c6d",
+     "reason": "judge:model_reject",
+     "detail": ""
+    },
+    {
+     "id": "c4fac85e-a801-47c0-8fb6-87e1c05dbe32",
+     "reason": "judge:rewritten",
+     "detail": ""
+    },
+    {
+     "id": "c4fac85e-a801-47c0-8fb6-87e1c05dbe32",
+     "reason": "judge:model_reject",
+     "detail": ""
+    }
+   ],
+   "seconds": 0.001
+  }
+ ],
+ "cost": {
+  "exa_searches": 175,
+  "exa_usd": 0.875
+ },
+ "timings": {
+  "total_seconds": 0.001,
+  "by_stage": {
+   "judge": 0.001
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "by_status": {
+   "judged": 24,
+   "stopped": 9,
+   "tiered": 1
+  },
+  "dig_list": []
+ }
+}

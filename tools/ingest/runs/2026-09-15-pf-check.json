@@ -1,0 +1,62 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-09-15-pf-check",
+ "label": "pf-check",
+ "started": "2026-09-15T08:58:20Z",
+ "ended": "2026-09-15T08:58:29Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "dispatch",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "route",
+   "input": "dispatch",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "instantly_pushes": 0
+ },
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "dispatch": 0.0,
+   "route": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "routed": 0,
+  "pushed": 0,
+  "exhausted_use_cases": 0,
+  "already_enrolled": 0,
+  "unrouted_people": 0,
+  "held_missing_variables": 0,
+  "held_preflight": 0,
+  "already_in_instantly": 0,
+  "lead_cap": null,
+  "capacity": {
+   "checked": true,
+   "inboxes": 225,
+   "healthy": 57,
+   "paused": 2,
+   "errored": 166,
+   "daily_send_capacity": 1140
+  },
+  "planner_writeback": {
+   "called": false,
+   "reason": "no campaign passed pre-flight"
+  }
+ }
+}
