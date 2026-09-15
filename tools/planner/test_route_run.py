@@ -174,6 +174,20 @@ def _pick(record_id='p1', *, lane='sales', function='Ops', level='L3',
     )
 
 
+def test_route_l1_content_folds_to_l2() -> None:
+    """The tab carries content rows at L2 only and the content copy is
+    written for managers and ICs alike, so an L1 content pick routes by
+    the L2 key with L2's persona (Maintenance → Supervisor)."""
+    from .route import slice_key
+    ops = slice_key(_pick('p-l1-ops', lane='content', function='Ops', level='L1', persona=None))
+    check("L1 content: level folds to L2", ops.level, 'L2')
+    check("L1 content: persona is L2's", ops.persona, 'Manager')
+    mnt = slice_key(_pick('p-l1-mnt', lane='content', function='Maintenance', level='L1', persona=None))
+    check("L1 content Maintenance: persona is Supervisor", mnt.persona, 'Supervisor')
+    sales = slice_key(_pick('p-l2-sales', lane='sales', function='Ops', level='L2', persona='Manager'))
+    check("a non-content pick is untouched", (sales.level, sales.persona), ('L2', 'Manager'))
+
+
 def test_route_no_live_row() -> None:
     rows = _campaigns_rows()
     # No live row exists for Facilities/L3 at all.

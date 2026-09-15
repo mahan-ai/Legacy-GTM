@@ -32,6 +32,7 @@ from dataclasses import dataclass
 
 from ..ingest.segment import key_and_facts
 from . import models
+from .models import persona_for
 
 
 @dataclass(frozen=True)
@@ -50,9 +51,19 @@ class SliceKey:
 
 
 def slice_key(pick: models.PersonPick) -> SliceKey:
+    """The tab key a pick routes by. One fold: the content lane's copy is
+    written for "Manager and IC segments" (content-campaign-copy-draft.md)
+    and the tab carries content rows at L2 only, so an L1 content pick
+    routes as L2 with L2's persona. Everything else is the pick as is;
+    without the fold the first live plan (2026-09-15) benched 19 of 25
+    picks as route:no_live_row while all 35 rows were live."""
+    level, persona = pick.level, pick.persona
+    if pick.lane == 'content' and level == 'L1':
+        level = 'L2'
+        persona = persona_for('L2', pick.function)
     return SliceKey(
-        approach=pick.lane, function=pick.function, level=pick.level,
-        persona=pick.persona, size=pick.employee_range,
+        approach=pick.lane, function=pick.function, level=level,
+        persona=persona, size=pick.employee_range,
     )
 
 
