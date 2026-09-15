@@ -25,6 +25,7 @@ import json
 import os
 import re
 import sys
+import time
 import tempfile
 import urllib.error
 import urllib.request
@@ -129,6 +130,10 @@ VOCABULARY: dict[str, frozenset[str]] = {
     # touching nothing. "arrived" here is a campaign id, not a lead id.
     "delete_campaigns": frozenset({
         "delete:pm_keep_list", "delete:not_exported", "delete:count_mismatch",
+        # Luka's 2026-09-15 go covered the NON-PM lists only ("delete the 15k
+        # non pm leads"); the three PM-niche lists are kept by exact name via
+        # --keep, and the refusal is a ledger row like every other refusal.
+        "delete:kept_by_name",
     }),
 }
 
@@ -185,7 +190,10 @@ class CleanupClient(Instantly):
             body: dict = {"campaign": campaign_id, "limit": limit}
             if cursor:
                 body["starting_after"] = cursor
-            page = self._request("POST", "/leads/list", body)
+            try:
+                page = self._request("POST", "/leads/list", body)
+            except (TimeoutError, OSError) as e:
+                raise FetchFailed(f"socket error while paging campaign {campaign_id}: {e}") from None
             items = page.get("items") or []
             if not items:
                 return
@@ -218,8 +226,18 @@ class CleanupClient(Instantly):
                      "User-Agent": "gtm-hub-dispatch/1.0"},
         )
         try:
-            with urllib.request.urlopen(req, timeout=60) as r:
-                r.read()
+            try:
+                with urllib.request.urlopen(req, timeout=60) as r:
+                    r.read()
+            except TimeoutError:
+                # A READ timeout surfaces as a bare TimeoutError, not a
+                # URLError (verified 2026-09-15: one crashed the whole run
+                # with nothing checkpointed). One retry after a pause; a
+                # second timeout is this lead's delete:api_error, never the
+                # run's.
+                time.sleep(2)
+                with urllib.request.urlopen(req, timeout=60) as r:
+                    r.read()
             return True
         except urllib.error.HTTPError as e:
             if e.code == 404:
@@ -228,11 +246,12 @@ class CleanupClient(Instantly):
                 f"instantly DELETE /leads/{lead_id} -> {e.code}: "
                 f"{e.read()[:300].decode(errors='replace')}"
             ) from None
-        except urllib.error.URLError as e:
+        except (urllib.error.URLError, TimeoutError, OSError) as e:
             # Broader than HTTPError: a socket timeout or connection drop
-            # raises this instead, and it must not crash the run mid-loop —
-            # run_delete's own `except RuntimeError` is what turns this into
-            # a `delete:api_error` stop and keeps going to the next lead.
+            # raises one of these instead, and it must not crash the run
+            # mid-loop — run_delete's own `except RuntimeError` is what turns
+            # this into a `delete:api_error` stop and keeps going to the next
+            # lead.
             raise RuntimeError(
                 f"instantly DELETE /leads/{lead_id} -> network error: {e.reason}"
             ) from None
@@ -466,6 +485,7 @@ def run_delete(
     *,
     out_dir: Path = EXPORT_DIR,
     checkpoint_every: int = 500,
+    keep_names: frozenset[str] = frozenset(),
 ) -> list[dict]:
     """Delete only ids read back from each campaign's own CSV, and account for
     every TARGET CAMPAIGN, not just every lead. Every campaign "arrives" at
@@ -521,6 +541,12 @@ def run_delete(
             entry["delete_status"], entry["reason"] = "refused", "delete:pm_keep_list"
             results.append(entry)
             continue  # refuse entirely; never even looked at
+
+        if name in keep_names:
+            campaigns_stage.stop(cid, "delete:kept_by_name", detail=name)
+            entry["delete_status"], entry["reason"] = "refused", "delete:kept_by_name"
+            results.append(entry)
+            continue  # kept by exact name on the operator's say-so
 
         manifest_entry = manifest.get(cid)
         csv_path = out_dir / manifest_entry["filename"] if manifest_entry else None
@@ -862,10 +888,13 @@ def run_selftest() -> bool:
         # reads it from the manifest run_export writes. Populate that
         # manifest by hand here since this CSV was written directly.
         _save_manifest(out_dir, {"keep-1": {"filename": "keep-1.csv"}})
-        del_analytics = {"keep-1": {"leads_count": 2}, "pm-skip": {"leads_count": 9}}
+        del_analytics = {"keep-1": {"leads_count": 2}, "pm-skip": {"leads_count": 9},
+                         "kept-1": {"leads_count": 4}}
         del_targets = [
             {"id": "keep-1", "name": "keep 1", "status": STATUS_COMPLETED},
             {"id": "pm-skip", "name": "PM/x", "status": STATUS_PAUSED},
+            # not on the PM keep-list, but named on the command line via --keep
+            {"id": "kept-1", "name": "PM list all in one", "status": STATUS_PAUSED},
         ]
         del_client = _FakePagesClient({"keep-1": [[{"id": "d1"}, {"id": "d2"}, {"id": "d3"}]]})
         del_client.delete_outcomes = {"d1": "ok", "d2": "not_found"}
@@ -873,7 +902,8 @@ def run_selftest() -> bool:
         run_report: dict = {"stages": []}
         del_results = run_delete(del_ledger, del_client, del_targets, del_analytics, {"pm-skip"},
                                   out_dir / "report.json", run_report, out_dir=out_dir,
-                                  checkpoint_every=500)
+                                  checkpoint_every=500,
+                                  keep_names=frozenset({"PM list all in one"}))
         del_by_id = {r["id"]: r for r in del_results}
         del_stage = del_ledger.to_dict()[0]
         del_campaigns_stage = del_ledger.to_dict()[1]
@@ -892,12 +922,16 @@ def run_selftest() -> bool:
                del_stage["passed"] == 1 and "d1" not in del_reasons, failures)
         _check("d3 (skipped_not_exported) is never sent to DELETE",
                "d3" not in del_client.delete_calls, failures)
+        _check("a campaign named with --keep is refused delete:kept_by_name",
+               del_campaign_reasons.get("kept-1") == "delete:kept_by_name", failures)
+        _check("the --keep campaign's 4 leads never enter the per-lead delete stage",
+               del_stage["arrived"] == 3, failures)
         _check("the PM campaign's leads never reach delete_lead at all",
                del_client.delete_calls == ["d1", "d2"], failures)
         _check("delete_campaigns stage: PM campaign gets a row and a reason, not silence",
                del_campaign_reasons.get("pm-skip") == "delete:pm_keep_list", failures)
-        _check("delete_campaigns stage: keep-1 attempted (passed), pm-skip refused (stopped)",
-               (del_campaigns_stage["passed"], len(del_campaigns_stage["stopped"])) == (1, 1),
+        _check("delete_campaigns stage: keep-1 attempted (passed), pm-skip and kept-1 refused (stopped)",
+               (del_campaigns_stage["passed"], len(del_campaigns_stage["stopped"])) == (1, 2),
                failures)
         _check("run_delete's report entry distinguishes deleted from refused",
                (del_by_id["keep-1"]["delete_status"], del_by_id["keep-1"]["deletes_done"],
@@ -1133,6 +1167,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--delete", action="store_true",
                          help="delete exported leads from Instantly (never run in WP6a)")
     parser.add_argument("--selftest", action="store_true", help="fixtures only, no network")
+    parser.add_argument("--keep", action="append", default=[], metavar="CAMPAIGN_NAME",
+                        help="with --delete: refuse this campaign by exact name "
+                             "(repeatable); lands as delete:kept_by_name")
     args = parser.parse_args(argv)
 
     if args.selftest:
@@ -1199,7 +1236,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.delete:
         delete_results = run_delete(ledger, client, targets, analytics_by_id, pm_ids,
-                                     run_path, report, out_dir=EXPORT_DIR)
+                                     run_path, report, out_dir=EXPORT_DIR,
+                                     keep_names=frozenset(args.keep))
         delete_by_id = {r["id"]: r for r in delete_results}
         for campaign_entry in report["campaigns"]:
             d = delete_by_id.get(campaign_entry["id"])

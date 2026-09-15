@@ -50,3 +50,9 @@ the answer as given. These override anything older in the process files.
 | Run reports | **Committed in the repo under `tools/<tool>/runs/`** |
 | Loop host | **This session, self-paced /loop, the main session orchestrating the swarm** |
 | Start | **Commit everything now, then Wave 1 immediately** |
+
+## 2026-09-15 additions
+
+- Vendors funded: Exa $50 top-up; Findymail Business 5k credits ($100); Anymailfinder 10k credits ($200). Scale as needed.
+- "reactive podcast" (09:05 Dubai) = go to reactivate the podcast campaign.
+- Every row of the Campaigns tab is its own Instantly campaign with the exact tab name; existing campaigns are renamed to the tab convention; the routing table vs Instantly reconciliation is an e2e outcome test.
