@@ -407,17 +407,48 @@ def use_case_token(campaign_name: str | None) -> str | None:
     return LEGACY_USE_CASE.get(token, token) if token else None
 
 
+def required_for(entry: dict, cid: str, campaigns: dict) -> list[str]:
+    """The full Required set for ONE segment-entry's use of `cid`: that
+    entry's own tab `require` union what `cid`'s own copy references
+    (`preflight.copy_required_vars`, already computed when the campaign was
+    judged — `campaigns[cid]["copy_required_vars"]`, no second fetch).
+
+    Computed per (segment, campaign) pair, never aggregated across every
+    segment that happens to route to the same campaign id: a campaign's
+    Required set is a property of its OWN copy and the ONE routing row
+    asking for it, not of every other row that reuses the id (two routing
+    entries can legitimately declare different `require` lists for the same
+    campaign — a fixture reusing one campaign id across segments is the
+    common case in tests, and each segment's own declared facts must stay
+    its own).
+    """
+    copy_vars = set(campaigns.get(cid, {}).get("copy_required_vars") or [])
+    return sorted(set(entry.get("require") or []) | copy_vars)
+
+
 def cannot_go(person: dict, company: dict | None, tried: set[str],
-              options: list[tuple[str, str]], required: list[str]) -> str | None:
+              options: list[tuple[str, str]],
+              required_by_cid: dict[str, list[str]]) -> str | None:
     """Why execute will drop this person before the push, known before the
     lead gate runs: every option's use case already tried (`assign` would
-    return None), or a Required variable missing. Pre-flight's one-per-company
-    rule must not let such a person claim the company slot, or the colleague
-    behind them is held for someone who never goes, run after run.
+    return None), or every live option is missing a Required variable.
+    Pre-flight's one-per-company rule must not let such a person claim the
+    company slot, or the colleague behind them is held for someone who never
+    goes, run after run.
+
+    `required_by_cid` maps each option's campaign id to ITS OWN required
+    set — the routing table's `require` union what that campaign's copy
+    actually uses (`execute`'s own `required_by_cid`, the same union the
+    push guard judges below). A person short of a fact only ONE option's
+    copy needs can still go via another option, so this only calls someone
+    blocked when EVERY live option would hold them — the same verdict the
+    guard would reach whichever option `assign` eventually picks.
     """
     if all(token and token in tried for _, token in options):
         return "exhausted"
-    if missing_required(lead_payload(person, company), required):
+    payload = lead_payload(person, company)
+    if options and all(missing_required(payload, required_by_cid.get(cid, []))
+                       for cid, _ in options):
         return "missing_variables"
     return None
 
@@ -736,6 +767,35 @@ class Dispatcher:
         cids_all = list(dict.fromkeys(c for e in plan.values() for c in e["campaigns"] if c))
         campaigns = preflight.check_campaigns(self.instantly, cids_all,
                                               strict=not self.attio.dry_run)
+
+        # THE DEFECT FIX (2026-09-15, campaign-copy-review-2026-09-15.md): a
+        # campaign's real Required set is its OWN routing entry's declared
+        # `require` UNION whatever its copy references (`required_for`,
+        # from `preflight.copy_required_vars` — already computed above when
+        # the campaign was judged, no second Instantly fetch). A campaign
+        # whose copy uses {{location}} while the tab names only `firstName`
+        # used to satisfy the push guard perfectly while rendering a hole;
+        # the copy is now the source of truth for what a lead needs. That
+        # per-segment union is applied at the two places that judge a lead
+        # against it (`cannot_go` below, and the push guard further down) —
+        # `required_for` is what computes it, called fresh for each segment
+        # so a campaign reused by several routing rows never inherits a
+        # variable another row declared for itself.
+        #
+        # `required_from_copy`, written back onto each campaign's judged
+        # dict (and therefore riding into `report.preflight.campaigns`), is
+        # a REPORTING fact only — every copy variable that at least one
+        # referencing routing row does not already declare — so the tab can
+        # be corrected later without re-deriving it from a run report.
+        required_from_copy_by_cid: dict[str, set[str]] = collections.defaultdict(set)
+        for entry in plan.values():
+            entry_require = set(entry["require"])
+            for cid in entry["campaigns"]:
+                copy_vars = set(campaigns.get(cid, {}).get("copy_required_vars") or [])
+                required_from_copy_by_cid[cid].update(copy_vars - entry_require)
+        for cid, camp in campaigns.items():
+            camp["required_from_copy"] = sorted(required_from_copy_by_cid.get(cid, set()))
+
         unknown = sorted(cid for cid, c in campaigns.items() if not c["exists"])
         if unknown and self.instantly.api_key:
             say(f"{len(unknown)} campaign ids not found in Instantly — their segments stay queued")
@@ -859,6 +919,16 @@ class Dispatcher:
         # push it (the same self-heal the enrollment check below does).
         # `blocked` tells the one-per-company rule which people the loop
         # below will drop anyway, so they never claim a company slot.
+        # Per-segment Required sets, once per live segment key rather than
+        # once per person: `required_for` is the tab's own `require` for
+        # THIS routing row union what each live campaign's copy references
+        # — see the comment above `required_from_copy_by_cid` for why this
+        # must stay per (segment, campaign), never a global per-cid table.
+        required_by_cid_by_key = {
+            key: {cid: required_for(plan[key], cid, campaigns) for cid in cids}
+            for key, cids in live_plan.items() if cids
+        }
+
         leads = []
         for key, q in batch:
             cids = live_plan[key]
@@ -867,7 +937,7 @@ class Dispatcher:
                 person=q.person, company=q.company,
                 needs_hook=any(campaigns[c]["uses_hook"] for c in cids),
                 blocked=cannot_go(q.person, q.company, history[q.record_id]["tokens"],
-                                  options, plan[key]["require"])))
+                                  options, required_by_cid_by_key[key])))
 
         # WP6b gate context: account state (already-loaded companies, two
         # batched Attio reads — see `preflight.fetch_account_views`) and the
@@ -946,7 +1016,6 @@ class Dispatcher:
 
         for key, seg in sorted(segments.items(), key=lambda kv: -kv[1].size):
             entry = plan.get(key) or {"campaigns": [], "require": []}
-            required = entry["require"]
             cids = live_plan.get(key) or []
             if not cids:
                 report["unrouted_people"] += seg.size
@@ -975,6 +1044,10 @@ class Dispatcher:
                 people.append(q)
             _ledger_safe(push_stage.arrive, [q.record_id for q in people])
             options = [(cid, campaigns[cid]["token"]) for cid in cids]
+            # THIS segment's own routing row union each live campaign's copy
+            # — see `required_for`'s docstring for why this is never a
+            # global per-cid table.
+            required_by_cid = {cid: required_for(entry, cid, campaigns) for cid in cids}
             tried = [history[q.record_id]["tokens"] for q in people]
             picks = assign(tried, options)     # even split over who actually goes
 
@@ -983,16 +1056,19 @@ class Dispatcher:
                     report["exhausted_use_cases"] += 1
                     _ledger_safe(push_stage.stop, q.record_id, "push:exhausted_use_cases")
                     continue
-                # The missing-variable guard. A campaign declares its Required
-                # variables in Notion; the agent carries them here. A lead
-                # short of one would receive copy with a hole in it, so it is
-                # held — counted, still queued, routed the day the fact lands.
-                # The payload is built FIRST and judged second: the names the
-                # tab and the copy use are Instantly's rendering names, not
-                # Attio slugs, so only the thing actually pushed can answer
-                # whether a variable is there (`resolve_required`).
+                # The missing-variable guard. A campaign's Required set is the
+                # tab's declared names UNION whatever `pick`'s own copy
+                # actually references (`required_by_cid` just above, from
+                # `preflight.copy_required_vars`) — the tab alone used to
+                # under-declare a copy that wrote {{location}} on its own. A
+                # lead short of one would receive copy with a hole in it, so
+                # it is held — counted, still queued, routed the day the fact
+                # lands. The payload is built FIRST and judged second: the
+                # names the tab and the copy use are Instantly's rendering
+                # names, not Attio slugs, so only the thing actually pushed
+                # can answer whether a variable is there (`resolve_required`).
                 payload = lead_payload(q.person, q.company)
-                missing = missing_required(payload, required)
+                missing = missing_required(payload, required_by_cid.get(pick, []))
                 if missing:
                     report["held_missing_variables"] += 1
                     for v in missing:

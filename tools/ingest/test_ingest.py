@@ -3268,6 +3268,75 @@ def test_dispatch_required_variables() -> None:
           every_stop, [("p-nohook", "preflight:hook")])
 
 
+def test_dispatch_required_from_copy() -> None:
+    """THE DEFECT, one level up from `test_dispatch_required_variables`
+    (campaign-copy-review-2026-09-15.md): the Campaigns tab's declared
+    Required list is not the whole truth of what a lead needs — the copy's
+    own {{variables}} are. Several sales rows use {{location}} or
+    {{firstName}} in copy without listing them as required, so the OLD
+    guard (tab names only) was satisfied while the send still had a hole.
+
+    The fix: a campaign's real Required set is the tab's `require` UNION
+    what its copy references (`preflight.copy_required_vars`), minus
+    Instantly-side tokens that render themselves and were never lead facts
+    — `{{accountSignature}}` (the sending account's own signature) and
+    `{{RANDOM | a | b}}` (spintax). `report.preflight.campaigns[cid].
+    required_from_copy` names exactly what the union added that the tab did
+    not already declare, so the tab can be corrected later.
+    """
+    from .dispatch import Dispatcher, segment_key
+    from .preflight import copy_required_vars
+
+    # ── the pure function: Instantly-side tokens never become requirements ──
+    camp = _campaign(id="cid-loc", name="Ops/l3/ops-leader/11-250/triage-escalation")
+    for step in camp["sequences"][0]["steps"]:
+        for v in step["variants"]:
+            v["body"] = ("{{RANDOM | Hi | Hey}} {{firstName}}, a PM company "
+                        "in {{location}}. {{accountSignature}}")
+    check("copy_required_vars: accountSignature and RANDOM spintax excluded",
+          copy_required_vars(camp), {"firstName", "location"})
+
+    # ── the same rule, all the way through `execute` ────────────────────────
+    def run(people, companies, require):
+        attio = _FakeAttio(people, companies, (), dry_run=True)
+        inst = _FakeInstantly({"cid-loc": camp}, membership={}, dry_run=True)
+        key = segment_key(people[0], companies[0])[0]
+        routing = {key: {"campaigns": ["cid-loc"], "require": require}}
+        return Dispatcher(attio, inst, icp=_ICP).execute(routing, write_run_report=False)
+
+    def stops(report, stage_name):
+        stage = next(s for s in report["ledger"] if s["name"] == stage_name)
+        return [(row["id"], row["reason"], row["detail"]) for row in stage["stopped"]]
+
+    # 1. The tab declares only `firstName`; the copy also needs {{location}}.
+    #    Nobody has one anywhere -> held, naming the fact the tab missed.
+    beacon = _company("c-nolocation", name="Beacon Realty")
+    dana = _person("p-dana", "Dana", "Whitfield", "dana@one.com", company="c-nolocation")
+    report = run([dana], [beacon], ["firstName"])
+    check("under-declared tab: held push:missing_variable, nothing routed",
+          (report["routed"], report["held_missing_variables"]), (0, 1))
+    check("under-declared tab: the stop names location, not firstName",
+          stops(report, "push"), [("p-dana", "push:missing_variable", "location")])
+
+    # 2. Same tab, same campaign — but the COMPANY carries a primary_location.
+    #    The union is satisfied (`location` resolves from the company) and
+    #    the lead goes, exactly as the guard intends.
+    denver = _company("c-denver", name="Radius Properties")
+    denver["values"]["primary_location"] = [{"locality": "Denver"}]
+    d2 = _person("p-dana2", "Dana", "Whitfield", "dana2@one.com", company="c-denver")
+    report = run([d2], [denver], ["firstName"])
+    check("location resolved from the company: the lead goes",
+          (report["routed"], report["held_missing_variables"]), (1, 0))
+
+    # 3. `required_from_copy` on the run report: exactly what the copy
+    #    needed that the tab did not already declare — `location` only,
+    #    never `firstName` (already in the tab) and never the two
+    #    Instantly-side tokens.
+    check("required_from_copy names the tab's gap",
+          report["preflight"]["campaigns"]["cid-loc"]["required_from_copy"],
+          ["location"])
+
+
 def test_dispatch_batch_allowlist() -> None:
     """The 25-account rule, enforced at dispatch (decisions.md 2026-09-15).
 
@@ -3805,6 +3874,7 @@ def main() -> int:
                    test_ledger_ingest_stations, test_ledger_dispatch_stations,
                    test_dispatch_batch_allowlist,
                    test_dispatch_required_variables,
+                   test_dispatch_required_from_copy,
                    test_ledger_preflight_email_code,
                    test_screen_running_campaign_second_variant,
                    test_screen_open_deal_company_variant,

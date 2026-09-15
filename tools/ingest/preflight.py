@@ -117,10 +117,35 @@ def copy_variables(campaign: dict) -> set[str]:
     return found
 
 
+# 2026-09-15 dry read of all 49 live campaigns (tools/ingest/CLAUDE.md,
+# "Things that will bite you again"): {{accountSignature}} is Instantly's own
+# sending-account signature and {{RANDOM | a | b}} is Instantly spintax —
+# both are rendered by Instantly itself, never sent by us, and neither is a
+# lead fact a Required-variables list should ever name.
+NON_LEAD_COPY_TOKENS = {"accountSignature", "RANDOM"}
+
+
+def copy_required_vars(campaign: dict) -> set[str]:
+    """The subset of `copy_variables(campaign)` that are actual LEAD
+    variables — everything the copy asks a lead's own facts to fill.
+
+    Excludes `NON_LEAD_COPY_TOKENS` (rendered by Instantly itself) and any
+    token that itself contains `|`: `_VAR` only ever captures the leading
+    identifier up to the first non-word character, so today's regex can
+    never actually return one, but a looser extraction (or a future
+    campaign whose spintax has no `RANDOM` keyword, `{{Hi|Hey|Hello}}`)
+    must not silently turn into a Required variable named after its first
+    alternative.
+    """
+    return {v for v in copy_variables(campaign)
+            if v not in NON_LEAD_COPY_TOKENS and "|" not in v}
+
+
 def _blank(cid: str) -> dict:
     return {"name": None, "exists": False, "status": None, "status_name": None,
             "token": None, "has_bcc": False, "delays": [], "senders": 0,
-            "uses_hook": False, "checks": {k: False for k in CHECKS},
+            "uses_hook": False, "copy_required_vars": [],
+            "checks": {k: False for k in CHECKS},
             "failures": [], "flags": [], "ok": False}
 
 
@@ -205,6 +230,11 @@ def judge_campaign(cid: str, campaign: dict | None,
                 f"placeholder copy (COPY PENDING) in step {step_no} variant {variant_no} {kind}")
 
     out["uses_hook"] = HOOK_VAR in copy_variables(campaign)
+    # The campaign's own required-from-copy facts, computed here (the raw
+    # `campaign` object is already in hand — no second Instantly fetch)
+    # so `dispatch.execute` can union it against the routing table's
+    # `require` without re-deriving it or re-fetching the campaign.
+    out["copy_required_vars"] = sorted(copy_required_vars(campaign))
     for k in CHECKS:
         if k != "exists":
             out["checks"][k] = not failures[k]
