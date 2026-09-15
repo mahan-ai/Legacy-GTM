@@ -1,0 +1,166 @@
+{
+  "tool": "finder (side research)",
+  "run_id": "2026-09-15-catchall-step0",
+  "label": "Step 0: garbage-address catch-all control, 5 cohort accounts",
+  "method": {
+    "probe_a": "tools.finder.convention.probe_catch_all (sumitr_mardy~email-verifier), called once per garbage local (3 rounds) across all 5 domains, config.apify.catch_all_probe_local swapped to the garbage local each round -- function itself unmodified",
+    "probe_b": "tools.finder.apify.ApifyClient.run_actor(config.apify.verifier_actor, ...) -- the same vulnv~email-validator call verify.verify() makes -- one batched call over all 15 garbage addresses, verdicts read with tools.finder.verify._vulnv_verdict (also unmodified)",
+    "garbage_locals_generated": [
+      "rdglwiyrhnmy",
+      "fvoqitczwtlv",
+      "wltgtkcetgti"
+    ],
+    "note": "same 3 random 12-char lowercase locals reused across all 5 domains -> 15 distinct garbage addresses tested, satisfying \"three garbage results per domain\" while keeping probe_catch_all batched (its real call shape) instead of adding a helper"
+  },
+  "spend": {
+    "cap_usd": 1.0,
+    "spent_usd": 0.0301,
+    "by_kind": {
+      "catch_all_probe": 0.0,
+      "verify": 0.0301
+    }
+  },
+  "vulnv_run_status": "SUCCEEDED",
+  "domains": {
+    "renewinginc.com": {
+      "garbage_addresses": [
+        "rdglwiyrhnmy@renewinginc.com",
+        "fvoqitczwtlv@renewinginc.com",
+        "wltgtkcetgti@renewinginc.com"
+      ],
+      "probe_catch_all_sumitr_mardy": [
+        "Yes",
+        "Yes",
+        "Yes"
+      ],
+      "vulnv_email_validator": [
+        "invalid",
+        "invalid",
+        "invalid"
+      ],
+      "accepts_all_3_on_probe_catch_all": true,
+      "accepts_all_3_on_vulnv": false,
+      "truly_accept_all_both_probes": false,
+      "recommendation": "NOT accept-all -- flip catch_all to No in Attio pending Luka's OK (not written by this run)",
+      "todays_finder_yield_verify_stage": {
+        "Verified": 0,
+        "Catch-all": 9,
+        "Invalid": 2,
+        "Unknown": 0,
+        "Catch-all_probe_failed": 0
+      }
+    },
+    "burkelycommunities.com": {
+      "garbage_addresses": [
+        "rdglwiyrhnmy@burkelycommunities.com",
+        "fvoqitczwtlv@burkelycommunities.com",
+        "wltgtkcetgti@burkelycommunities.com"
+      ],
+      "probe_catch_all_sumitr_mardy": [
+        "Yes",
+        "Yes",
+        "Yes"
+      ],
+      "vulnv_email_validator": [
+        "invalid",
+        "invalid",
+        "invalid"
+      ],
+      "accepts_all_3_on_probe_catch_all": true,
+      "accepts_all_3_on_vulnv": false,
+      "truly_accept_all_both_probes": false,
+      "recommendation": "NOT accept-all -- flip catch_all to No in Attio pending Luka's OK (not written by this run)",
+      "todays_finder_yield_verify_stage": {
+        "Verified": 0,
+        "Catch-all": 7,
+        "Invalid": 4,
+        "Unknown": 0,
+        "Catch-all_probe_failed": 0
+      }
+    },
+    "tamresidential.com": {
+      "garbage_addresses": [
+        "rdglwiyrhnmy@tamresidential.com",
+        "fvoqitczwtlv@tamresidential.com",
+        "wltgtkcetgti@tamresidential.com"
+      ],
+      "probe_catch_all_sumitr_mardy": [
+        "Yes",
+        "Yes",
+        "Yes"
+      ],
+      "vulnv_email_validator": [
+        "invalid",
+        "invalid",
+        "invalid"
+      ],
+      "accepts_all_3_on_probe_catch_all": true,
+      "accepts_all_3_on_vulnv": false,
+      "truly_accept_all_both_probes": false,
+      "recommendation": "NOT accept-all -- flip catch_all to No in Attio pending Luka's OK (not written by this run)",
+      "todays_finder_yield_verify_stage": {
+        "Verified": 0,
+        "Catch-all": 9,
+        "Invalid": 2,
+        "Unknown": 0,
+        "Catch-all_probe_failed": 0
+      }
+    },
+    "newportpacific.com": {
+      "garbage_addresses": [
+        "rdglwiyrhnmy@newportpacific.com",
+        "fvoqitczwtlv@newportpacific.com",
+        "wltgtkcetgti@newportpacific.com"
+      ],
+      "probe_catch_all_sumitr_mardy": [
+        "Yes",
+        "Yes",
+        "Yes"
+      ],
+      "vulnv_email_validator": [
+        "invalid",
+        "invalid",
+        "invalid"
+      ],
+      "accepts_all_3_on_probe_catch_all": true,
+      "accepts_all_3_on_vulnv": false,
+      "truly_accept_all_both_probes": false,
+      "recommendation": "NOT accept-all -- flip catch_all to No in Attio pending Luka's OK (not written by this run)",
+      "todays_finder_yield_verify_stage": {
+        "Verified": 0,
+        "Catch-all": 4,
+        "Invalid": 8,
+        "Unknown": 0,
+        "Catch-all_probe_failed": 0
+      }
+    },
+    "koelbelco.com": {
+      "garbage_addresses": [
+        "rdglwiyrhnmy@koelbelco.com",
+        "fvoqitczwtlv@koelbelco.com",
+        "wltgtkcetgti@koelbelco.com"
+      ],
+      "probe_catch_all_sumitr_mardy": [
+        "Yes",
+        "Yes",
+        "Yes"
+      ],
+      "vulnv_email_validator": [
+        "invalid",
+        "invalid",
+        "invalid"
+      ],
+      "accepts_all_3_on_probe_catch_all": true,
+      "accepts_all_3_on_vulnv": false,
+      "truly_accept_all_both_probes": false,
+      "recommendation": "NOT accept-all -- flip catch_all to No in Attio pending Luka's OK (not written by this run)",
+      "todays_finder_yield_verify_stage": {
+        "Verified": 0,
+        "Catch-all": 8,
+        "Invalid": 3,
+        "Unknown": 0,
+        "Catch-all_probe_failed": 0
+      }
+    }
+  }
+}

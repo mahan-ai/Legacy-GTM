@@ -159,3 +159,52 @@ WHAT IT COSTS TO BE WRONG: 80 bounces confined to 6 inboxes, 51 untouched. What 
 - Price: None
 - API: None
 - Verifier: None
+
+## Step 0 result (2026-09-15)
+
+Ran, read-only against Attio, ~$0.03 actual spend: 3 random 12-character
+lowercase local parts (`rdglwiyrhnmy`, `fvoqitczwtlv`, `wltgtkcetgti`),
+reused across all 5 domains for 15 distinct garbage addresses, pushed
+through both probes the finder already uses — `convention.probe_catch_all`
+(`sumitr_mardy~email-verifier`, one call per garbage local so the function
+ran unmodified) and `vulnv~email-validator` (one batched call, same shape
+`verify.py` makes, verdicts read with `verify._vulnv_verdict`). No helper
+added — both existing functions were callable directly. No email sent, no
+Attio record touched. Raw sanity check on `rdglwiyrhnmy@newportpacific.com`
+and `rdglwiyrhnmy@renewinginc.com` confirmed `checked: true`, an explicit
+`status: "invalid"`, no `error` — genuine SMTP verdicts, not probe failures.
+
+**THE NUMBER: 0 of 5 domains accept all three garbage addresses on both
+probes.** `sumitr_mardy~email-verifier` says `Yes` (accept-all) on all 5
+domains, all 3 rounds — but `vulnv~email-validator` rejected all 15 garbage
+addresses as `invalid`, on every domain, every round. The two actors
+disagree completely on this cohort, and the actor the finder actually
+verifies real people with (`vulnv`) says none of these five domains are
+genuinely catch-all.
+
+| Domain | Probe A: sumitr_mardy (3 garbage) | Probe B: vulnv (3 garbage) | Truly accept-all (both)? | Today's yield — verify stage (Verified / Catch-all / Invalid) |
+|---|---|---|---|---|
+| renewinginc.com | Yes, Yes, Yes | invalid, invalid, invalid | **No** | 0 / 9 / 2 |
+| burkelycommunities.com | Yes, Yes, Yes | invalid, invalid, invalid | **No** | 0 / 7 / 4 |
+| tamresidential.com | Yes, Yes, Yes | invalid, invalid, invalid | **No** | 0 / 9 / 2 |
+| newportpacific.com | Yes, Yes, Yes | invalid, invalid, invalid | **No** | 0 / 4 / 8 |
+| koelbelco.com | Yes, Yes, Yes | invalid, invalid, invalid | **No** | 0 / 8 / 3 |
+
+This is stronger than the prediction in Step 0 above (which expected 2 of 5
+to fail decisively and tamresidential/renewinginc to pass) — every domain
+in the cohort fails the control on `vulnv`. Combined with the per-account
+notes above (rejected real mailboxes discriminating between two forms of
+the same person — e.g. `rkoelbel@` rejected but `bkoelbel@` accepted), the
+weight of evidence is that `catch_all` is currently wrong for all five
+domains in Attio, not just the two flagged as strongest cases.
+
+**Recommendation, not yet applied**: flip `catch_all` to `No` in Attio for
+all five domains, pending Luka's OK — this run made no Attio writes. If
+applied, every benched Catch-all person at these five accounts becomes an
+ordinary Verified person under `verify.py`'s existing grading (ordinary
+SMTP-valid, non-catch-all path), and the one-per-account-per-cycle cap
+lifts to the normal cap immediately, at zero further spend — no need for
+Step 1/2's double-verification wave on this cohort specifically, since the
+open question there (is a "catch-all" address real) resolves to "domain
+isn't catch-all in the first place" for all five. Full data:
+`tools/finder/runs/2026-09-15-catchall-step0.json`.
