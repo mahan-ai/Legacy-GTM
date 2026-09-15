@@ -1,0 +1,515 @@
+"""
+Tests for unit U2: `accounts.py` (nodes 2/3) and `fill.py` (node 4).
+Stdlib only, zero network:
+
+    python3 -m tools.planner.test_accounts_fill
+
+Same FAILURES-list style as `tools/finder/test_finder.py` and
+`tools/planner/test_sheet_writeback.py`.
+
+One synthetic universe (`fixtures/attio_accounts.json`,
+`attio_people.json`, `attio_enrollments.json`) is run end to end through
+`pick_accounts` + `fill` — the "dry batch" tier of `context/process/
+e2e-tests.md` — plus a handful of small, hand-built scenarios for two
+reasons that are structurally impossible to reach in that one shared run
+without either doubling up another reason's count or fighting the
+precedence order `reasons.FILL_PRECEDENCE` fixes (see the two docstrings
+below, `test_fill_no_lane_demand_isolated` and
+`test_fill_catch_all_cap_isolated`, for exactly why).
+"""
+from __future__ import annotations
+
+import dataclasses
+import json
+import os
+from datetime import date
+
+from tools.ingest.account_state import account_view
+from tools.ingest.attio import Attio
+from tools.ingest.ledger import Ledger, LedgerError
+
+from .accounts import benched_emailable, flag_unqueued, pick_accounts
+from .fill import LaneBudget, candidates, fill, fill_account, tried_use_cases
+from .reasons import FLAGS, REASONS
+
+FAILURES: list[str] = []
+_FIXTURES = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fixtures')
+TODAY = date(2026, 9, 15)
+
+# Generous enough that nothing in the comprehensive run is blocked by
+# demand — `test_fill_no_lane_demand_isolated` is the dedicated test for
+# that reason instead (see its docstring for why it can't share this run).
+GENEROUS_BUDGET = {'podcast': 20, 'mentorship': 20, 'sales': 20, 'content': 50}
+
+
+def check(label: str, got, want) -> None:
+    if got != want:
+        FAILURES.append(f"{label}\n     got  {got!r}\n     want {want!r}")
+
+
+def _load(name: str) -> list[dict]:
+    with open(os.path.join(_FIXTURES, name)) as f:
+        doc = json.load(f)
+    return next(iter(doc.values()))
+
+
+# ------------------------------------------------------------------- fakes
+
+
+class FakeAttio:
+    """Only `.query` / `.referencing` / `.dry_run` — exactly what
+    `accounts.py` and `fill.py` promise to call against, mirroring
+    `tools/finder/test_finder.py`'s `FakeAttio`. `query` treats a leaf
+    condition on a field this fixture doesn't model as always-true, the
+    same forgiving match `tools/finder`'s fake uses, since these fixtures
+    only ever exercise `niche`/`employee_range` server-side.
+
+    Never implements a write. Any attempt records a call instead of doing
+    anything, so `test_zero_writes` has something concrete to assert on.
+    """
+
+    def __init__(self, companies: list[dict], people: list[dict], enrollments: list[dict]):
+        self._data = {'companies': companies, 'people': people,
+                      'campaign_enrollments': enrollments}
+        self.dry_run = True
+        self.write_calls = 0
+
+    @staticmethod
+    def _value(record: dict, field: str):
+        entries = (record.get('values') or {}).get(field)
+        if not entries:
+            return None
+        first = entries[0]
+        return first.get('value') or (first.get('option') or {}).get('title')
+
+    def _matches(self, record: dict, filt) -> bool:
+        if not filt:
+            return True
+        if '$and' in filt:
+            return all(self._matches(record, f) for f in filt['$and'])
+        if '$or' in filt:
+            return any(self._matches(record, f) for f in filt['$or'])
+        for key, want in filt.items():
+            got = self._value(record, key)
+            if got is None:
+                continue
+            if got != want:
+                return False
+        return True
+
+    def query(self, obj: str, filter: dict | None = None, limit: int = 500) -> list[dict]:
+        return [r for r in self._data.get(obj, []) if self._matches(r, filter)]
+
+    def referencing(self, obj: str, attribute: str, ids, target_object: str = 'people') -> list[dict]:
+        wanted = set(i for i in ids if i)
+        out = []
+        for record in self._data.get(obj, []):
+            for entry in (record.get('values') or {}).get(attribute) or []:
+                if entry.get('target_record_id') in wanted:
+                    out.append(record)
+                    break
+        return out
+
+    def merge(self, *a, **k):
+        self.write_calls += 1
+
+    def append_multiselect(self, *a, **k):
+        self.write_calls += 1
+
+    def create(self, *a, **k):
+        self.write_calls += 1
+
+
+def _build_attio() -> FakeAttio:
+    return FakeAttio(_load('attio_accounts.json'), _load('attio_people.json'),
+                     _load('attio_enrollments.json'))
+
+
+def _empty_account_view():
+    """A synthetic, always-Available view with no one active yet — for the
+    two isolated scenarios below, which need to test one precedence step in
+    total isolation from everything else competing for the same account's
+    cap or lane budget."""
+    return account_view(None, [], [], today=TODAY)
+
+
+# ----------------------------------------------------------- pick_accounts
+
+
+def test_pick_accounts_reasons_and_flags_and_ordering() -> None:
+    attio = _build_attio()
+    ledger = Ledger('planner_test', vocabulary=REASONS, flag_vocabulary=FLAGS)
+    stage = ledger.stage('accounts')
+
+    picked, refill = pick_accounts(attio, 7, today=TODAY, stage=stage)
+    stage.balance()
+
+    picked_ids = {p.record_id for p in picked}
+    stopped = {s.id: s.reason for s in stage._stopped}
+    detail = {s.id: s.detail for s in stage._stopped}
+
+    expected_picked = {
+        'acct-full', 'acct-thin', 'acct-owner-op', 'acct-uc',
+        'acct-hook-1', 'acct-hook-2', 'acct-hook-3',
+    }
+    check("picks exactly the 7 untouched Available accounts", picked_ids, expected_picked)
+
+    check("acct-in-seq -> not_available (In sequence)",
+          (stopped.get('acct-in-seq'), detail.get('acct-in-seq')),
+          ('accounts:not_available', 'In sequence'))
+    check("acct-cooling -> not_available (Cooling)",
+          (stopped.get('acct-cooling'), detail.get('acct-cooling')),
+          ('accounts:not_available', 'Cooling'))
+    check("acct-engaged -> not_available (Engaged)",
+          (stopped.get('acct-engaged'), detail.get('acct-engaged')),
+          ('accounts:not_available', 'Engaged'))
+    check("acct-blocked -> not_available (Blocked)",
+          (stopped.get('acct-blocked'), detail.get('acct-blocked')),
+          ('accounts:not_available', 'Blocked'))
+    check("acct-exhausted -> not_available (Exhausted)",
+          (stopped.get('acct-exhausted'), detail.get('acct-exhausted')),
+          ('accounts:not_available', 'Exhausted'))
+    check("acct-nodomain -> no_domain", stopped.get('acct-nodomain'), 'accounts:no_domain')
+    check("acct-spare-1 -> over_batch", stopped.get('acct-spare-1'), 'accounts:over_batch')
+    check("acct-spare-2 -> over_batch", stopped.get('acct-spare-2'), 'accounts:over_batch')
+
+    # every one of the three `accounts:*` reasons fires, each on the right rows
+    reasons_seen = {s.reason for s in stage._stopped}
+    check("all three accounts:* reasons appear",
+          reasons_seen, {'accounts:not_available', 'accounts:no_domain', 'accounts:over_batch'})
+
+    # flags: refill_needed fires exactly once (acct-thin), not_in_queue is
+    # exercised separately below (it needs its own attio stand-in)
+    refill_flags = [f for f in stage._flags if f.reason == 'accounts:refill_needed']
+    check("refill_needed fires exactly once", len(refill_flags), 1)
+    check("refill_needed fires on acct-thin", refill_flags[0].id, 'acct-thin')
+    check("refill_candidates holds exactly the acct-thin row",
+          [r['record_id'] for r in refill], ['acct-thin'])
+    check("acct-thin refill detail: 2 emailable in 2 slices",
+          (refill[0]['benched_emailable'], refill[0]['distinct_slices']), (2, 2))
+
+    # oldest-last-touch-first: re-run with room for one spare and confirm
+    # the OLDER touch (spare-1, touched 2026-06-07) wins the last slot over
+    # the newer one (spare-2, touched 2026-06-17).
+    ledger2 = Ledger('planner_test_order', vocabulary=REASONS, flag_vocabulary=FLAGS)
+    stage2 = ledger2.stage('accounts')
+    picked2, _ = pick_accounts(attio, 8, today=TODAY, stage=stage2)
+    stage2.balance()
+    picked_ids2 = {p.record_id for p in picked2}
+    check("one more slot picks the OLDER-touched spare", 'acct-spare-1' in picked_ids2, True)
+    check("the NEWER-touched spare still waits", 'acct-spare-2' in picked_ids2, False)
+
+
+def test_benched_emailable() -> None:
+    attio = _build_attio()
+    people = attio.query('people')
+    by_id = {Attio.record_id(p): p for p in people}
+    full_people = [p for p in people
+                   if any(e.get('target_record_id') == 'acct-full'
+                          for e in (p.get('values') or {}).get('company') or [])]
+    view = _empty_account_view()
+    count, distinct, slices = benched_emailable(full_people, view)
+    check("acct-full has well over 4 distinct slices (no refill flag)", distinct >= 4, True)
+
+    thin_people = [p for p in people
+                   if any(e.get('target_record_id') == 'acct-thin'
+                          for e in (p.get('values') or {}).get('company') or [])]
+    count, distinct, slices = benched_emailable(thin_people, view)
+    check("acct-thin: 2 emailable in 2 distinct slices", (count, distinct), (2, 2))
+
+
+# ------------------------------------------------------------------- fill
+
+
+def test_fill_comprehensive_run() -> None:
+    """One `pick_accounts` + `fill` pass over the whole fixture universe —
+    the dry-batch tier. `p-l2-catch2` is deliberately dropped from the
+    people list handed to `fill` for `acct-full` alone (see the comment at
+    the drop site): with `reasons.FILL_PRECEDENCE` checking `account_cap`
+    BEFORE `catch_all_cap` (confirmed against the real `reasons.py`,
+    unit U1's file, not a guess), a Catch-all candidate who arrives at the
+    exact moment the account's 4th slot is already taken always reads as
+    "account at cap," never "catch-all cap" — the two reasons can never
+    both fire in the same 4-slot account when the catch-all pick IS the
+    4th slot. `test_fill_catch_all_cap_isolated` below demonstrates
+    `fill:catch_all_cap` on its own, with headroom to spare, which is the
+    only way to reach it at all.
+    """
+    attio = _build_attio()
+    accounts_ledger = Ledger('planner_test', vocabulary=REASONS, flag_vocabulary=FLAGS)
+    accounts_stage = accounts_ledger.stage('accounts')
+    picked, refill = pick_accounts(attio, 7, today=TODAY, stage=accounts_stage)
+    accounts_stage.balance()
+
+    fill_accounts = []
+    for account in picked:
+        if account.record_id == 'acct-full':
+            trimmed = tuple(p for p in account.people if Attio.record_id(p) != 'p-l2-catch2')
+            account = dataclasses.replace(account, people=trimmed)
+        fill_accounts.append(account)
+
+    fill_ledger = Ledger('planner_test', vocabulary=REASONS, flag_vocabulary=FLAGS)
+    fill_stage = fill_ledger.stage('fill')
+    budget = LaneBudget(dict(GENEROUS_BUDGET))
+    picks, reverify = fill(fill_accounts, budget, fill_stage, today=TODAY)
+    fill_stage.balance()
+
+    stopped = {s.id: s.reason for s in fill_stage._stopped}
+    pick_ids = {p.record_id for p in picks}
+
+    # every fill:* reason this run is responsible for, exactly once
+    expected_singletons = {
+        'p-dnc': 'fill:person_suppressed',
+        'p-no-email': 'fill:no_email',
+        'p-invalid': 'fill:not_verified',
+        'p-no-slice': 'fill:no_slice',
+        'p-wrong-lane': 'fill:lane_mismatch',
+        'p-l3-dupe': 'fill:slice_taken',
+        'p-l1-over': 'fill:account_cap',
+        'p-stale': 'fill:bench_stale',
+    }
+    for rid, reason in expected_singletons.items():
+        check(f"{rid} -> {reason}", stopped.get(rid), reason)
+
+    reasons_seen = {s.reason for s in fill_stage._stopped}
+    check("this run's own share of fill:* reasons, no duplicates elsewhere",
+          reasons_seen, set(expected_singletons.values()))
+
+    for rid in ('p-l4-pod', 'p-l4-men', 'p-l3-sales', 'p-l2-catch', 'p-thin-nodemand',
+               'p-thin-leasing', 'p-oo-content', 'p-exhausted-uc',
+               'p-hook-approved', 'p-hook-rejected', 'p-hook-blank'):
+        check(f"{rid} passes fill", rid in pick_ids, True)
+
+    check("reverify_candidates holds exactly p-stale",
+          [r['record_id'] for r in reverify], ['p-stale'])
+
+    catch_all_flags = [f for f in fill_stage._flags if f.reason == 'fill:catch_all_used']
+    check("exactly one catch_all_used flag (acct-full's p-l2-catch)", len(catch_all_flags), 1)
+    check("it's p-l2-catch", catch_all_flags[0].id if catch_all_flags else None, 'p-l2-catch')
+
+    # no account ever exceeds ACCOUNT_CAP; no two picks at one account
+    # carry colliding slices; at most one Catch-all per account
+    by_account: dict[str, list] = {}
+    for pick in picks:
+        by_account.setdefault(pick.account_id, []).append(pick)
+    from tools.ingest.account_state import ACCOUNT_CAP, slices_collide
+    for account_id, account_picks in by_account.items():
+        check(f"{account_id} within ACCOUNT_CAP", len(account_picks) <= ACCOUNT_CAP, True)
+        for i, a in enumerate(account_picks):
+            for b in account_picks[i + 1:]:
+                check(f"{account_id}: {a.record_id} vs {b.record_id} don't collide",
+                      slices_collide(a.slice, b.slice), False)
+        catch_alls = [p for p in account_picks if p.verification == 'Catch-all']
+        check(f"{account_id}: at most one Catch-all", len(catch_alls) <= 1, True)
+
+    remaining = budget.remaining()
+    check("LaneBudget never goes negative", all(v >= 0 for v in remaining.values()), True)
+    check("spent + remaining == planned", {
+        lane: remaining[lane] + budget.spent()[lane] for lane in GENEROUS_BUDGET
+    }, GENEROUS_BUDGET)
+
+
+def test_fill_no_lane_demand_isolated() -> None:
+    """`fill:no_lane_demand` needs the shared 'sales' lane to already read 0
+    at the moment a lane-valid, otherwise-clean candidate is evaluated.
+    In the comprehensive run above the 'sales' lane is deliberately kept
+    generous so NOTHING there is blocked by demand (that run already has
+    its own required reason for every other row; adding scarcity would
+    either starve `p-thin-leasing`'s "passes fill" case or double up
+    `fill:no_lane_demand` across more than one row, since `p-thin-nodemand`
+    (L3) is always evaluated before `p-thin-leasing` (L2) at the same
+    account under `LEVEL_RANK` — whichever of the two hits an exhausted
+    lane first, the other hits it right behind). So this reason gets its
+    own tiny, deliberately starved scenario instead: `p-thin-nodemand`'s
+    real fixture record, alone, against a 'sales' budget of zero.
+    """
+    attio = _build_attio()
+    person = next(p for p in attio.query('people') if Attio.record_id(p) == 'p-thin-nodemand')
+    account = _isolated_account('acct-thin', [person])
+
+    ledger = Ledger('planner_test_isolated', vocabulary=REASONS, flag_vocabulary=FLAGS)
+    stage = ledger.stage('fill')
+    budget = LaneBudget({'sales': 0})
+    picks, reverify = fill_account(account, budget, stage, today=TODAY)
+    stage.balance()
+
+    check("no picks", picks, [])
+    check("p-thin-nodemand -> no_lane_demand once sales is spent",
+          stage._stopped[0].reason if stage._stopped else None, 'fill:no_lane_demand')
+    check("budget never went negative", budget.remaining()['sales'] >= 0, True)
+
+
+def test_fill_catch_all_cap_isolated() -> None:
+    """`fill:catch_all_cap` needs `catch_all_used >= CATCH_ALL_PER_ACCOUNT`
+    while `taken < ACCOUNT_CAP` — i.e. room still left in the account. In
+    the comprehensive run, the account's 4th and last slot IS the
+    Catch-all pick (`p-l2-catch`), so the very next candidate always reads
+    `account_cap` first (see that test's docstring). Give the same two
+    real Catch-all records room to spare (a fresh, empty account view) and
+    the intended reason for the second one shows up on its own.
+    """
+    attio = _build_attio()
+    people_by_id = {Attio.record_id(p): p for p in attio.query('people')}
+    ordered = [people_by_id['p-l2-catch'], people_by_id['p-l2-catch2']]
+    account = _isolated_account('acct-full', ordered)
+
+    ledger = Ledger('planner_test_isolated', vocabulary=REASONS, flag_vocabulary=FLAGS)
+    stage = ledger.stage('fill')
+    budget = LaneBudget({'sales': 10})
+    picks, _ = fill_account(account, budget, stage, today=TODAY)
+    stage.balance()
+
+    check("exactly one pick (the first Catch-all)", [p.record_id for p in picks], ['p-l2-catch'])
+    check("the second Catch-all hits catch_all_cap, not account_cap",
+          stage._stopped[0].reason if stage._stopped else None, 'fill:catch_all_cap')
+
+
+def _isolated_account(record_id: str, people: list[dict]):
+    from .models import AccountPick
+    return AccountPick(
+        record_id=record_id, name=record_id, domain=None, employee_range='11-50',
+        sub_niches=(), view=_empty_account_view(), last_touch=None,
+        benched_emailable=len(people), distinct_slices=0,
+        company={'id': {'record_id': record_id}, 'values': {}},
+        people=tuple(people), enrollments=(),
+    )
+
+
+def test_candidates_order() -> None:
+    attio = _build_attio()
+    people = attio.query('people')
+    full_people = tuple(p for p in people
+                        if any(e.get('target_record_id') == 'acct-full'
+                               for e in (p.get('values') or {}).get('company') or []))
+    account = _isolated_account('acct-full', list(full_people))
+    ordered = candidates(account)
+    levels = [Attio.value(p, 'target_level') for p in ordered]
+    check("L4s come before L3s before L2s before L1s",
+          levels == sorted(levels, key=lambda lv: {'L4': 0, 'L3': 1, 'L2': 2, 'L1': 3}.get(lv, 9)),
+          True)
+
+
+def test_tried_use_cases() -> None:
+    enrollments = _load('attio_enrollments.json')
+    uc_enrollments = [e for e in enrollments
+                      if any(p.get('target_record_id') == 'p-exhausted-uc'
+                             for p in (e.get('values') or {}).get('person') or [])]
+    tokens = tried_use_cases('p-exhausted-uc', uc_enrollments)
+    check("both live Ops L3 use cases show up, lowercased",
+          tokens, frozenset({'owner-reporting', 'triage-escalation'}))
+    check("a stranger's id gets nothing", tried_use_cases('nobody-here', uc_enrollments),
+          frozenset())
+
+
+def test_lane_budget() -> None:
+    budget = LaneBudget({'sales': 2, 'content': 0})
+    check("first take succeeds", budget.take('sales'), True)
+    check("second take succeeds", budget.take('sales'), True)
+    check("third take fails, never goes negative", budget.take('sales'), False)
+    check("remaining never negative", budget.remaining()['sales'], 0)
+    check("a lane never in `planned` reads as exhausted, not unlimited",
+          budget.take('podcast'), False)
+    check("spent tracks what was actually taken", budget.spent(), {'sales': 2, 'content': 0})
+
+
+def test_flag_unqueued_swallows_exceptions() -> None:
+    """The main `FakeAttio` has no `_request`, so `Queue._already_queued()`
+    raises — `flag_unqueued` must swallow that and flag nobody, never
+    crash the run (it is diagnostics, per its own docstring). Arrives its
+    id on the `fill` stage, never `accounts` — `flag_unqueued` checks
+    PERSON picks, and only `fill`/`route` ever arrive those (see
+    `flag_unqueued`'s own docstring for why `accounts` would raise)."""
+    attio = _build_attio()
+    ledger = Ledger('planner_test', vocabulary=REASONS, flag_vocabulary=FLAGS)
+    stage = ledger.stage('fill')
+    stage.arrive(['p-l4-pod'])
+
+    class Pick:
+        record_id = 'p-l4-pod'
+
+    notes, missing = flag_unqueued(attio, [Pick()], stage)
+    check("a note comes back instead of a crash", len(notes) >= 1, True)
+    check("no missing ids reported when the read itself failed", missing, set())
+    check("nobody gets flagged when the read itself failed",
+          [f for f in stage._flags if f.reason == 'fill:not_in_queue'], [])
+
+
+def test_flag_unqueued_flags_missing() -> None:
+    attio = _build_attio()
+
+    def fake_request(method, path, body=None):
+        if path == '/lists':
+            return {'data': [{'api_slug': 'campaign_queue',
+                              'id': {'list_id': 'list-1'}, 'name': 'Campaign queue'}]}
+        if path == '/lists/list-1/entries/query':
+            return {'data': [{'parent_record_id': 'p-l4-pod'}]}
+        raise AssertionError(f'unexpected call {method} {path}')
+
+    attio._request = fake_request  # type: ignore[attr-defined]
+
+    ledger = Ledger('planner_test', vocabulary=REASONS, flag_vocabulary=FLAGS)
+    stage = ledger.stage('fill')
+    stage.arrive(['p-l4-pod', 'p-l4-men'])
+
+    class Pick:
+        def __init__(self, rid):
+            self.record_id = rid
+
+    notes, missing = flag_unqueued(attio, [Pick('p-l4-pod'), Pick('p-l4-men')], stage)
+    check("no notes on a clean read", notes, [])
+    check("missing ids returned for downstream (writeback) use", missing, {'p-l4-men'})
+    flagged = {f.id for f in stage._flags if f.reason == 'fill:not_in_queue'}
+    check("only the missing one is flagged", flagged, {'p-l4-men'})
+
+
+def test_zero_writes() -> None:
+    attio = _build_attio()
+    ledger = Ledger('planner_test', vocabulary=REASONS, flag_vocabulary=FLAGS)
+    stage = ledger.stage('accounts')
+    picked, refill = pick_accounts(attio, 25, today=TODAY, stage=stage)
+    stage.balance()
+
+    fill_ledger = Ledger('planner_test', vocabulary=REASONS, flag_vocabulary=FLAGS)
+    fill_stage = fill_ledger.stage('fill')
+    budget = LaneBudget(dict(GENEROUS_BUDGET))
+    fill(picked, budget, fill_stage, today=TODAY)
+    fill_stage.balance()
+
+    check("the fake recorded zero write calls", attio.write_calls, 0)
+
+
+TESTS = [
+    test_pick_accounts_reasons_and_flags_and_ordering,
+    test_benched_emailable,
+    test_fill_comprehensive_run,
+    test_fill_no_lane_demand_isolated,
+    test_fill_catch_all_cap_isolated,
+    test_candidates_order,
+    test_tried_use_cases,
+    test_lane_budget,
+    test_flag_unqueued_swallows_exceptions,
+    test_flag_unqueued_flags_missing,
+    test_zero_writes,
+]
+
+
+def main() -> int:
+    for test in TESTS:
+        try:
+            test()
+        except LedgerError as e:
+            FAILURES.append(f"{test.__name__} raised LedgerError: {e}")
+        except Exception as e:  # noqa: BLE001
+            FAILURES.append(f"{test.__name__} raised {type(e).__name__}: {e}")
+
+    if FAILURES:
+        print(f"{len(FAILURES)} FAILURE(S)")
+        for f in FAILURES:
+            print(f"- {f}")
+        return 1
+    print(f"OK — {len(TESTS)} tests")
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

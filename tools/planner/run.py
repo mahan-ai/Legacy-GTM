@@ -1,0 +1,352 @@
+"""
+Orchestration (`context/process/04-decision-layer.md`, `06-instantly-dispatch.md`):
+wires nodes 1-6 to one `Ledger('planner', ...)`, in the order demand ->
+accounts -> fill -> route -> research, then persists the four hand-off
+artifacts and the run report. `writeback()` is the separate node-9 entry
+point, run later against a dispatch `execute` report.
+
+Every ledger call this module makes DIRECTLY goes through `_ledger_safe`,
+exactly like `tools.ingest.dispatch.Dispatcher.execute`: a bookkeeping bug
+must never kill a real run, and the swallowed errors are folded into the
+report via `ledger_errors` BEFORE it is written, so the persisted truth and
+the printed truth agree. Calls made by `accounts.py`/`fill.py`/`route.py`/
+`research.py` on their OWN stages are that module's responsibility, not
+re-wrapped here.
+
+Three of the six imported sibling modules would otherwise be shadowed by a
+same-named parameter or function this file defines (`sheet` is a keyword
+argument on both `plan()` and `writeback()`; `accounts` is `plan()`'s batch
+size; `writeback` is this module's own node-9 function) — each is imported
+under an alias for exactly that reason, never for style.
+"""
+from __future__ import annotations
+
+import json
+import math
+import os
+from datetime import date
+
+from ..ingest.attio import Attio
+from ..ingest.ledger import Ledger, LedgerError
+from ..ingest.report import build_report, now_iso, write_report
+from ..ingest.segment import key_and_facts
+
+from . import fill, models, reasons, research, route
+from . import accounts as accounts_mod
+from . import sheet as sheet_mod
+from . import writeback as writeback_mod
+
+TOOL = 'planner'
+
+
+def runs_dir() -> str:
+    """`<repo>/tools/planner/runs`, resolved from `__file__` — like
+    `tools.ingest.report.runs_dir`, never `/tmp`, never a scratchpad; run
+    reports and plan artifacts are committed."""
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), 'runs')
+
+
+def _ledger_safe(errors: list, fn, *args, **kwargs) -> None:
+    try:
+        fn(*args, **kwargs)
+    except LedgerError as e:
+        errors.append(e)
+
+
+def _write_json(path: str, data) -> None:
+    with open(path, 'w') as f:
+        f.write(json.dumps(data, indent=1))
+        f.write('\n')
+
+
+def _held_for_research(pick: models.PersonPick) -> bool:
+    """Mirrors `research.research_list`'s own precedence without reaching
+    into ledger internals: a podcast/mentorship pick is held unless its hook
+    is already approved; every other lane needs no hold at all."""
+    if pick.lane not in research.RESEARCH_LANES:
+        return False
+    hook_status = Attio.value(pick.person, 'hook_status') or ''
+    return hook_status != 'approved'
+
+
+def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
+         label: str = 'planner', write_run_report: bool = True,
+         report_dir: str | None = None, out_dir: str | None = None,
+         progress=None) -> dict:
+    """Nodes 1-6, in order, on one `Ledger('planner', REASONS, FLAGS)`.
+
+    When every lane stops at node 1 there is no demand, so nothing
+    downstream is worth reading: the run finishes immediately with a
+    balanced, empty run and a `note` in the report, still writing all four
+    artifacts (empty) for a uniform caller.
+    """
+    say = progress or (lambda m: None)
+    started = now_iso()
+    errors: list[LedgerError] = []
+
+    led = Ledger('planner', reasons.REASONS, reasons.FLAGS)
+    demand_stage = led.stage('demand')
+    accounts_stage = led.stage('accounts')
+    fill_stage = led.stage('fill', input='accounts')
+    route_stage = led.stage('route', input='fill')
+    research_stage = led.stage('research', input='route')
+
+    # ------------------------------------------------------------- node 1
+    say('node 1: reading demand')
+    demands, demand_stops = sheet_mod.read_demand(sheet, today)
+
+    for lane_label, reason in demand_stops:
+        rid = f'lane:{lane_label}'
+        _ledger_safe(errors, demand_stage.arrive, rid)
+        _ledger_safe(errors, demand_stage.stop, rid, reason)
+    for d in demands:
+        _ledger_safe(errors, demand_stage.arrive, d.ledger_id)
+        _ledger_safe(errors, demand_stage.pass_on, d.ledger_id)
+
+    total_planned = sum(d.planned for d in demands)
+    # 04-decision-layer.md node 1 — a NUMBER IN THE REPORT ONLY; `accounts`
+    # (the --accounts value) is what the run actually uses.
+    accounts_suggested = math.ceil(total_planned / models.EXPECTED_EMAILABLE_PER_ACCOUNT)
+
+    note = None
+    rows: list[models.CampaignRow] = []
+    picked: list[models.AccountPick] = []
+    refill_candidates: list[dict] = []
+    reverify_candidates: list[dict] = []
+    picks: list[models.PersonPick] = []
+    routed: list[models.Routed] = []
+    table: dict[str, dict] = {}
+    person_list: list[dict] = []
+    stamps: list[dict] = []
+    stamp_results: list[dict] = []
+    flag_unqueued_notes: list[str] = []
+    not_queued_ids: set[str] = set()
+
+    if demands:
+        # --------------------------------------------------------- node 2/3
+        # One read, before any Attio read, so a tab with no live rows is
+        # visible in the report even on a short run.
+        say(f'{len(demands)} lane(s) with demand; reading the Campaigns tab')
+        rows = sheet_mod.read_campaigns(sheet)
+
+        say(f'node 2/3: picking up to {accounts} accounts')
+        picked, refill_candidates = accounts_mod.pick_accounts(
+            attio, accounts, today=today, stage=accounts_stage)
+
+        # ------------------------------------------------------------ node 4
+        say(f'node 4: filling {len(picked)} account(s)')
+        lane_budget = fill.LaneBudget({d.lane: d.planned for d in demands})
+        picks, reverify_candidates = fill.fill(picked, lane_budget, fill_stage, today=today)
+
+        spent = lane_budget.spent()
+        for d in demands:
+            if spent.get(d.lane, 0) < d.planned:
+                _ledger_safe(errors, demand_stage.flag, d.ledger_id, 'demand:capped_by_supply')
+
+        # ------------------------------------------------------------ node 5
+        say(f'node 5: routing {len(picks)} pick(s)')
+        routed, table = route.route_picks(picks, rows, route_stage)
+
+        # ------------------------------------------------------------ node 6
+        say(f'node 6: research trigger over {len(routed)} routed pick(s)')
+        person_list, stamps = research.research_list(routed, research_stage)
+        stamp_results = research.stamp_hook_status(attio, stamps, apply=apply)
+
+        # ------------------------------------------------------------ node 3 (diagnostics)
+        # `picks` arrived (and passed/stopped) at `fill_stage`, never
+        # `accounts_stage` (accounts.flag_unqueued's own docstring) — a
+        # person id flagged on `accounts_stage` raises `LedgerError` because
+        # that stage only ever arrives company ids.
+        flag_unqueued_notes, not_queued_ids = accounts_mod.flag_unqueued(
+            attio, picks, fill_stage)
+    else:
+        note = 'no demand: every lane stopped; nothing downstream is worth reading'
+        say(note)
+
+    # ---------------------------------------------------------- artifacts
+    out_directory = out_dir or runs_dir()
+    os.makedirs(out_directory, exist_ok=True)
+    date_str = today.isoformat()
+    plan_path = os.path.join(out_directory, f'{date_str}-plan.json')
+    routing_path = os.path.join(out_directory, f'{date_str}-routing.json')
+    research_path = os.path.join(out_directory, f'{date_str}-research.json')
+    refill_path = os.path.join(out_directory, f'{date_str}-refill.json')
+
+    routed_by_id = {r.pick.ledger_id: r for r in routed}
+    pick_dicts = []
+    for p in picks:
+        r = routed_by_id.get(p.ledger_id)
+        d = p.to_dict()
+        d['campaign_ids'] = list(r.campaign_ids) if r else []
+        d['use_cases'] = list(r.use_cases) if r else []
+        d['segment_key'] = key_and_facts(p.person, p.company)[0]
+        d['hold'] = _held_for_research(p)
+        # `queued` is node 3's own diagnostic (`flag_unqueued`), snapshotted
+        # at PLAN time — `writeback.went_ids` reads it to keep a pick that
+        # never reached the Campaign queue from being credited as "went"
+        # just because dispatch's own ledger never saw it to stop it either.
+        d['queued'] = p.record_id not in not_queued_ids
+        pick_dicts.append(d)
+
+    demand_entries = [
+        {'lane': d.lane, 'label': d.label, 'planned': d.planned, 'executed': d.executed}
+        for d in demands
+    ]
+    demand_entries += [
+        {'lane': None, 'label': lane_label, 'planned': 0, 'stop': reason}
+        for lane_label, reason in demand_stops
+    ]
+
+    plan_doc = {
+        'date': date_str,
+        'accounts_requested': accounts,
+        'accounts_suggested': accounts_suggested,
+        'demand': demand_entries,
+        'accounts': [p.to_dict() for p in picked],
+        'picks': pick_dicts,
+        'routing_path': routing_path,
+        'research_path': research_path,
+        'refill_path': refill_path,
+    }
+
+    _write_json(plan_path, plan_doc)
+    _write_json(routing_path, table)
+    _write_json(research_path, person_list)
+    _write_json(refill_path, {
+        'refill_accounts': refill_candidates,      # tools/finder: not enough bench
+        'reverify_people': reverify_candidates,    # tools/finder verify station: bench too old
+    })
+
+    # -------------------------------------------------------------- report
+    ended = now_iso()
+    extra = {
+        'accounts_requested': accounts,
+        'accounts_suggested': accounts_suggested,
+        'accounts_picked': len(picked),
+        'refill_candidates': len(refill_candidates),
+        'reverify_candidates': len(reverify_candidates),
+        'picks': len(picks),
+        'routed': len(routed),
+        'person_list': len(person_list),
+        'stamps': stamp_results,
+        'flag_unqueued_notes': flag_unqueued_notes,
+    }
+    if note:
+        extra['note'] = note
+
+    kwargs = dict(tool='planner', label=label, ledger=led, started=started, ended=ended,
+                 cost={}, applied=apply, extra=extra, ledger_errors=errors)
+    if write_run_report:
+        report_path, report = write_report(directory=report_dir, **kwargs)
+    else:
+        report_path, report = None, build_report(**kwargs)
+
+    report['ledger_rendered'] = led.render()
+    report['artifacts'] = {
+        'plan': plan_path,
+        'routing': routing_path,
+        'research': research_path,
+        'refill': refill_path,
+        'run_report': report_path,
+    }
+    return report
+
+
+def writeback(*, attio, sheet, dispatch_report: dict, plan_doc: dict, today: date,
+              apply: bool = False, force: bool = False, label: str = 'writeback',
+              write_run_report: bool = True, report_dir: str | None = None,
+              progress=None) -> dict:
+    """Node 9. One `Ledger('planner', ...)` with two stages:
+
+      `writeback` — one row per lane (`lane:<label>`), from
+        `sheet.read_demand(sheet, today)` so the E cell's row/column are the
+        live ones. `writeback.went_ids` + `writeback.executed_by_lane` turn
+        the dispatch report and the plan doc into a per-lane executed count;
+        `sheet.write_executed` writes E under `--apply` and returns each
+        lane's outcome. `writeback.lane_by_campaign_id` is a CROSS-CHECK
+        only (recorded in the report, `sheet.write_executed`'s own outcome
+        drives the primary pass/stop) — a campaign id whose rows disagree on
+        approach cannot be resolved to one lane, so it never overrides a
+        decision `write_executed` already made.
+
+      `sweep` — one row per account in `plan_doc`, from
+        `writeback.sweep_updates()` (decides `sweep:not_dispatched` /
+        `sweep:no_company` with no Attio read) and
+        `writeback.apply_sweep_state()` (the one Attio write, under
+        `--apply`, and `sweep:already_in_sequence` / `sweep:failed`).
+    """
+    say = progress or (lambda m: None)
+    started = now_iso()
+    errors: list[LedgerError] = []
+
+    led = Ledger('planner', reasons.REASONS, reasons.FLAGS)
+    wb_stage = led.stage('writeback')
+    sweep_stage = led.stage('sweep')
+
+    say('writeback: reading today\'s demand and the Campaigns tab')
+    demands, demand_stops = sheet_mod.read_demand(sheet, today)
+    rows = sheet_mod.read_campaigns(sheet)
+
+    # `read_demand`'s own stops (e.g. every row `demand:no_day_column` when
+    # today has no P/E column at all) are node 1's vocabulary, not this
+    # stage's — `wb_stage`'s closed list only knows `writeback:*` codes.
+    # Without this, a missing day column left `demands` empty, wrote zero E
+    # cells, and this stage arrived nothing at all: a silent, "trivially
+    # balanced" no-op with no reason recorded anywhere in the run report.
+    for label, reason in demand_stops:
+        rid = f'lane:{label}'
+        wb_reason = 'writeback:no_day_column' if reason == 'demand:no_day_column' \
+            else 'writeback:no_lane_row'
+        _ledger_safe(errors, wb_stage.arrive, rid)
+        _ledger_safe(errors, wb_stage.stop, rid, wb_reason, detail=reason)
+
+    went, went_notes = writeback_mod.went_ids(dispatch_report, plan_doc)
+    executed = writeback_mod.executed_by_lane(plan_doc, went)
+    lane_cross_check, disagreeing_ids = writeback_mod.lane_by_campaign_id(rows)
+
+    say(f'writeback: writing E for {len(demands)} lane(s)')
+    outcomes = sheet_mod.write_executed(sheet, today, demands, executed, apply=apply, force=force)
+    for d, outcome in zip(demands, outcomes):
+        rid = d.ledger_id
+        _ledger_safe(errors, wb_stage.arrive, rid)
+        stop = outcome.get('stop')
+        if stop:
+            _ledger_safe(errors, wb_stage.stop, rid, stop, outcome.get('detail') or '')
+        else:
+            _ledger_safe(errors, wb_stage.pass_on, rid)
+            # write_executed's own docstring: the CALLER turns "previous
+            # non-empty and force" into the overwrite flag, since it already
+            # holds both d.executed and force.
+            if outcome.get('previous') and force:
+                _ledger_safe(errors, wb_stage.flag, rid, 'writeback:overwrote')
+
+    say(f'sweep: {len(plan_doc.get("accounts", []))} account(s) from this plan')
+    updates = writeback_mod.sweep_updates(plan_doc, went)
+    results = writeback_mod.apply_sweep_state(attio, updates, apply=apply)
+    for r in results:
+        rid = r.get('record_id') or f'sweep:no-record:{r.get("name") or "unknown"}'
+        _ledger_safe(errors, sweep_stage.arrive, rid)
+        stop = r.get('stop')
+        if stop:
+            _ledger_safe(errors, sweep_stage.stop, rid, stop, r.get('detail') or '')
+        else:
+            _ledger_safe(errors, sweep_stage.pass_on, rid)
+
+    ended = now_iso()
+    extra = {
+        'went': sorted(went),
+        'went_notes': went_notes,
+        'executed_by_lane': executed,
+        'lane_cross_check': lane_cross_check,
+        'lane_cross_check_disagreeing': disagreeing_ids,
+    }
+    kwargs = dict(tool='planner', label=label, ledger=led, started=started, ended=ended,
+                 cost={}, applied=apply, extra=extra, ledger_errors=errors)
+    if write_run_report:
+        report_path, report = write_report(directory=report_dir, **kwargs)
+    else:
+        report_path, report = None, build_report(**kwargs)
+
+    report['ledger_rendered'] = led.render()
+    report['run_report'] = report_path
+    return report

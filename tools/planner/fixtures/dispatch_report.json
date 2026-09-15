@@ -1,0 +1,99 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-09-15-dispatch",
+ "label": "dispatch",
+ "started": "2026-09-15T12:00:00Z",
+ "ended": "2026-09-15T12:02:00Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "dispatch",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.01
+  },
+  {
+   "name": "route",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "person-p3",
+     "reason": "route:campaign_failed_preflight",
+     "detail": "cid-leasing"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.01
+  },
+  {
+   "name": "preflight",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.01
+  },
+  {
+   "name": "push",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "person-p4",
+     "reason": "push:exhausted_use_cases",
+     "detail": ""
+    },
+    {
+     "id": "person-p5",
+     "reason": "push:missing_variable",
+     "detail": "outreach_hook"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.01
+  }
+ ],
+ "cost": {
+  "instantly_pushes": 2
+ },
+ "timings": {
+  "total_seconds": 0.04,
+  "by_stage": {
+   "dispatch": 0.01,
+   "route": 0.01,
+   "preflight": 0.01,
+   "push": 0.01
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "routed": 2,
+  "pushed": 2,
+  "exhausted_use_cases": 1,
+  "already_enrolled": 0,
+  "unrouted_people": 1,
+  "by_campaign": {
+   "cid-ops-owner": {
+    "name": "sales/Ops/L3/Head/11-250/owner-reporting",
+    "routed": 1
+   },
+   "cid-ops-triage": {
+    "name": "sales/Ops/L3/Head/11-250/triage-escalation",
+    "routed": 1
+   }
+  },
+  "unrouted_segments": [
+   {
+    "key": "Leasing/L2/sales",
+    "count": 1
+   }
+  ],
+  "held_missing_variables": 1,
+  "held_preflight": 0,
+  "already_in_instantly": 0
+ }
+}

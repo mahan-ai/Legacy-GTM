@@ -13,6 +13,7 @@ directory except this inventory row and any context it contributes to
 | `web-uploader/` | Browser UI: upload a lead CSV, watch the run, read the report | Vercel (TanStack Start) | `web-uploader/README.md` |
 | `research/` | Evidence packs from Exa, hook drafting and judging via Claude Code prompt files, Attio hook stamping | CLI on demand | `research/CLAUDE.md` |
 | `finder/` | ICP account → ranked bench of people with verified work emails; roster, rank, convention, finders, verify, CSV hand-off to ingest | CLI on demand | `finder/CLAUDE.md` |
+| `planner/` | Today's demand per lane → picked accounts → filled slices → routed people; routing.json for dispatch, research trigger, sheet write-back | CLI on demand | `planner/CLAUDE.md` |
 
 ## Adding a tool
 

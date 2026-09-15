@@ -1,0 +1,625 @@
+"""
+Tests for U3: `route.py`, `research.py`, `run.py`, `__main__.py`'s CLI wiring.
+Stdlib only, no network, no subprocess, never `apply=True`:
+
+    python3 -m tools.planner.test_route_run
+
+Same FAILURES-list style as `tools/ingest/test_ledger.py` and
+`tools/planner/test_sheet_writeback.py`.
+
+Two halves: (a) unit tests over `route.py`/`research.py` with hand-built
+`CampaignRow`/`PersonPick` objects, plus the real `campaigns_tab.json`
+fixture for the routing-table contract test; (b) one full fixture dry batch
+through `run.plan()`; (c) `run.writeback()` over the existing
+`fixtures/dispatch_report.json` plus the plan file (b) just wrote.
+
+`_FixtureAttio.referencing` returns the real flat-list contract
+(`accounts.load_universe` groups it itself via `_group_by_company` — fixed
+2026-09-15 after this unit hit `AttributeError: 'list' object has no
+attribute 'get'` against production Attio while building it; that
+grouping bug and its fix belong to `accounts.py`, not this file).
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+import tempfile
+from datetime import date
+
+from ..ingest.attio import Attio
+from ..ingest.dispatch import normalize_routing
+from ..ingest.ledger import Ledger
+from ..research.intake import parse_source
+
+from . import models, reasons, research, route, run, sheet
+
+FAILURES: list[str] = []
+_FIXTURES = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fixtures')
+_TODAY = date(2026, 9, 15)
+
+
+def check(label: str, got, want) -> None:
+    if got != want:
+        FAILURES.append(f"{label}\n     got  {got!r}\n     want {want!r}")
+
+
+def check_true(label: str, ok: bool, detail=None) -> None:
+    if not ok:
+        suffix = f' — {detail!r}' if detail else ''
+        FAILURES.append(f"{label}  (false){suffix}")
+
+
+def check_in(label: str, needle, haystack) -> None:
+    if needle not in haystack:
+        FAILURES.append(f"{label}\n     {needle!r} not in {haystack!r}")
+
+
+# ------------------------------------------------------------- Attio fakes
+
+def _entry(**kw) -> dict:
+    return kw
+
+
+def _person(record_id: str, *, name: str = 'Test Person', hook_status: str | None = None,
+           title: str | None = None, city: str | None = None, email: str | None = None,
+           seniority: str | None = None, role_type: str | None = None,
+           outreach_track: str | None = None) -> dict:
+    values: dict = {'name': [{'full_name': name}]}
+    if hook_status is not None:
+        values['hook_status'] = [{'option': {'title': hook_status}}]
+    if title is not None:
+        values['title'] = [{'value': title}]
+    if city is not None:
+        values['city'] = [{'value': city}]
+    if email is not None:
+        values['email_addresses'] = [{'email_address': email}]
+    if seniority is not None:
+        values['seniority'] = [{'option': {'title': seniority}}]
+    if role_type is not None:
+        values['role_type'] = [{'option': {'title': role_type}}]
+    if outreach_track is not None:
+        values['outreach_track'] = [{'option': {'title': outreach_track}}]
+    return {'id': {'record_id': record_id}, 'values': values}
+
+
+def _company(record_id: str, *, name: str = 'Test Co', domain: str | None = None,
+            niche: tuple[str, ...] = ('Property Management',),
+            sub_niche: tuple[str, ...] = (), employee_range: str | None = '11-250') -> dict:
+    values: dict = {'name': [{'value': name}]}
+    if domain is not None:
+        values['domains'] = [{'domain': domain}]
+    if niche:
+        values['niche'] = [{'option': {'title': n}} for n in niche]
+    if sub_niche:
+        values['sub_niche'] = [{'option': {'title': s}} for s in sub_niche]
+    if employee_range is not None:
+        values['employee_range'] = [{'option': {'title': employee_range}}]
+    return {'id': {'record_id': record_id}, 'values': values}
+
+
+class _FixtureAttio:
+    """Network-free Attio stand-in exposing exactly what `accounts.py`,
+    `fill.py` and `research.py` call."""
+
+    def __init__(self, companies, people, enrollments, *, dry_run: bool = True) -> None:
+        self.dry_run = dry_run
+        self.writes = 0
+        self.writes_skipped = 0
+        self._companies = companies
+        self._people = people
+        self._enrollments = enrollments
+
+    def _records(self, obj):
+        return {'companies': self._companies, 'people': self._people,
+               'campaign_enrollments': self._enrollments}.get(obj, [])
+
+    def query(self, obj, filter=None, limit=500):
+        return list(self._records(obj))[:limit]
+
+    def by_ids(self, obj, ids):
+        wanted = set(ids)
+        return {Attio.record_id(r): r for r in self._records(obj) if Attio.record_id(r) in wanted}
+
+    def referencing(self, obj, attribute, ids, target_object='people'):
+        """The real flat-list contract: every record of `obj` whose
+        `attribute` reference points at one of `ids` — grouping, if the
+        caller needs it, is the caller's job (`accounts._group_by_company`)."""
+        wanted = set(i for i in ids if i)
+        out = []
+        for record in self._records(obj):
+            for entry in (record.get('values') or {}).get(attribute) or []:
+                if entry.get('target_record_id') in wanted:
+                    out.append(record)
+                    break
+        return out
+
+    def resolve_by(self, obj, attribute, value):
+        for record in self._records(obj):
+            if Attio.value(record, attribute) == value:
+                return record
+        return None
+
+    def merge(self, obj, record_id, values):
+        if self.dry_run:
+            self.writes_skipped += 1
+            return None
+        self.writes += 1
+        return None
+
+
+# ---------------------------------------------------------------- (a) route
+
+def _campaigns_rows() -> list[models.CampaignRow]:
+    """The real `campaigns_tab.json` fixture, read through `sheet.py` — the
+    same file `test_sheet_writeback.py` uses, so route tests exercise the
+    live shape of the tab rather than a hand-invented one."""
+    with open(os.path.join(_FIXTURES, 'campaigns_tab.json')) as f:
+        ranges = json.load(f)
+    fs = sheet.FixtureSheet(ranges)
+    return sheet.read_campaigns(fs)
+
+
+def _pick(record_id='p1', *, lane='sales', function='Ops', level='L3',
+         persona='Department Head', employee_range='11-250',
+         sub_niches=('Third-party PM',), tried_use_cases=frozenset(),
+         person=None, company=None, account_id='acct-1') -> models.PersonPick:
+    return models.PersonPick(
+        record_id=record_id, account_id=account_id, name='Person ' + record_id,
+        email=f'{record_id}@example.com', verification='Verified',
+        verified_on=_TODAY, slice=f'{function}/{level}/{lane}', function=function,
+        level=level, persona=persona, employee_range=employee_range,
+        sub_niches=sub_niches, lane=lane, tried_use_cases=tried_use_cases,
+        person=person or _person(record_id), company=company or _company('c-' + record_id),
+    )
+
+
+def test_route_no_live_row() -> None:
+    rows = _campaigns_rows()
+    # No live row exists for Facilities/L3 at all.
+    pick = _pick('r-nolive', lane='sales', function='Facilities', level='L3', persona=None)
+    stage = Ledger('planner', reasons.REASONS, reasons.FLAGS).stage('route')
+    routed, _table = route.route_picks([pick], rows, stage)
+    check('no_live_row: nobody routed', len(routed), 0)
+    check('no_live_row: stop reason', stage.to_dict()['stopped'][0]['reason'], 'route:no_live_row')
+
+
+def test_route_sub_niche_excluded() -> None:
+    rows = _campaigns_rows()  # rows1/2 (Ops/L3/Head/11-250) carry Third-party PM, Multifamily
+    pick = _pick('r-subniche', lane='sales', function='Ops', level='L3',
+                persona='Department Head', sub_niches=('Owner-operator',))
+    stage = Ledger('planner', reasons.REASONS, reasons.FLAGS).stage('route')
+    routed, _table = route.route_picks([pick], rows, stage)
+    check('sub_niche_excluded: nobody routed', len(routed), 0)
+    check('sub_niche_excluded: stop reason',
+         stage.to_dict()['stopped'][0]['reason'], 'route:sub_niche_excluded')
+
+
+def test_route_no_campaign_id_and_persona_field() -> None:
+    """Row 6 (`sales/Maintenance/L2/Coordinator/11-250/invoice-intake`) has a
+    BLANK campaign id, and its NAME says Coordinator while its persona
+    COLUMN says Supervisor. A pick built with persona='Supervisor' (what
+    `models.persona_for('L2', 'Maintenance')` actually returns) must reach
+    'route:no_campaign_id' — proof the match used the persona field, not the
+    misleading name, because a name-based bug would have produced
+    'route:no_live_row' instead (no row would appear to match at all)."""
+    rows = _campaigns_rows()
+    persona = models.persona_for('L2', 'Maintenance')
+    check('persona_for L2 Maintenance override', persona, 'Supervisor')
+    pick = _pick('r-nocid', lane='sales', function='Maintenance', level='L2',
+                persona=persona, sub_niches=('Third-party PM',))
+    stage = Ledger('planner', reasons.REASONS, reasons.FLAGS).stage('route')
+    routed, _table = route.route_picks([pick], rows, stage)
+    check('no_campaign_id: nobody routed', len(routed), 0)
+    check('no_campaign_id: stop reason (persona field decided the match)',
+         stage.to_dict()['stopped'][0]['reason'], 'route:no_campaign_id')
+
+
+def test_route_exhausted_use_cases() -> None:
+    rows = _campaigns_rows()  # rows1/2: owner-reporting, triage-escalation
+    pick = _pick('r-exhausted', lane='sales', function='Ops', level='L3',
+                persona='Department Head',
+                tried_use_cases=frozenset({'owner-reporting', 'triage-escalation'}))
+    stage = Ledger('planner', reasons.REASONS, reasons.FLAGS).stage('route')
+    routed, _table = route.route_picks([pick], rows, stage)
+    check('exhausted_use_cases: nobody routed', len(routed), 0)
+    check('exhausted_use_cases: stop reason',
+         stage.to_dict()['stopped'][0]['reason'], 'route:exhausted_use_cases')
+
+
+def test_route_multi_use_case_flag() -> None:
+    rows = _campaigns_rows()  # rows1/2 share the Ops/L3/Head/11-250 slice
+    pick = _pick('r-multi', lane='sales', function='Ops', level='L3', persona='Department Head')
+    stage = Ledger('planner', reasons.REASONS, reasons.FLAGS).stage('route')
+    routed, _table = route.route_picks([pick], rows, stage)
+    check('multi_use_case: routed once', len(routed), 1)
+    check('multi_use_case: both campaign ids',
+         sorted(routed[0].campaign_ids), ['cid-ops-owner', 'cid-ops-triage'])
+    flags = [f['reason'] for f in stage.to_dict()['flags']]
+    check_in('multi_use_case flag fired', 'route:multi_use_case', flags)
+
+
+def test_route_five_token_wildcard() -> None:
+    """The four-token-plus-name-only 'podcast/L4/Owner/11-250/podcast' row
+    carries no function segment (`function is None`); an Ops/L4/podcast pick
+    must still match it — the regression test for the highest-value lane."""
+    rows = _campaigns_rows()
+    podcast_row = next(r for r in rows if r.name == 'podcast/L4/Owner/11-250/podcast')
+    check('five-token row has no function', podcast_row.function, None)
+    pick = _pick('r-wildcard', lane='podcast', function='Ops', level='L4', persona='Owner',
+                sub_niches=('Third-party PM',))
+    stage = Ledger('planner', reasons.REASONS, reasons.FLAGS).stage('route')
+    routed, _table = route.route_picks([pick], rows, stage)
+    check('five-token wildcard: routed', len(routed), 1)
+    if routed:
+        check('five-token wildcard: campaign id', routed[0].campaign_ids, ('cid-podcast',))
+
+
+def test_routing_table_segment_merge_and_dispatch_contract() -> None:
+    rows = _campaigns_rows()
+    company = _company('shared-co', sub_niche=('Third-party PM',))
+    person_a = _person('r-seg-a', seniority='Director', role_type='Operations',
+                       outreach_track='Direct Sale')
+    person_b = _person('r-seg-b', seniority='Director', role_type='Operations',
+                       outreach_track='Direct Sale')
+    pick_a = _pick('r-seg-a', lane='sales', function='Ops', level='L3',
+                  persona='Department Head', tried_use_cases=frozenset({'owner-reporting'}),
+                  person=person_a, company=company)
+    pick_b = _pick('r-seg-b', lane='sales', function='Ops', level='L3',
+                  persona='Department Head', tried_use_cases=frozenset({'triage-escalation'}),
+                  person=person_b, company=company)
+    stage = Ledger('planner', reasons.REASONS, reasons.FLAGS).stage('route')
+    routed, table = route.route_picks([pick_a, pick_b], rows, stage)
+    check('segment merge: both routed', len(routed), 2)
+    flags = [f['reason'] for f in stage.to_dict()['flags']]
+    check_in('segment_merged flag fired', 'route:segment_merged', flags)
+    check_true('segment merge: exactly one segment key', len(table) == 1, str(table))
+    entry = next(iter(table.values()))
+    check('segment merge: campaign ids unioned',
+         sorted(entry['campaigns']), ['cid-ops-owner', 'cid-ops-triage'])
+
+    # The contract test: a routing.json value survives dispatch's own
+    # normalizer unchanged.
+    normalized = normalize_routing(table)
+    check_true('normalize_routing(table) == table', normalized == table,
+              f'{normalized!r} != {table!r}')
+
+
+# ------------------------------------------------------------- (a) research
+
+def _routed(pick: models.PersonPick) -> models.Routed:
+    return models.Routed(pick=pick, campaign_ids=(), use_cases=(), required_vars=())
+
+
+def test_research_list() -> None:
+    approved = _pick('res-approved', lane='podcast', person=_person('res-approved', hook_status='approved'))
+    rejected = _pick('res-rejected', lane='mentorship', person=_person('res-rejected', hook_status='rejected'))
+    blank = _pick('res-blank', lane='podcast', person=_person('res-blank', title='VP Ops', city='Austin',
+                                                              email='blank@example.com'))
+    draft = _pick('res-draft', lane='mentorship', person=_person('res-draft', hook_status='draft'))
+    not_research = _pick('res-sales', lane='sales', person=_person('res-sales'))
+
+    routed = [_routed(p) for p in (approved, rejected, blank, draft, not_research)]
+    stage = Ledger('planner', reasons.REASONS, reasons.FLAGS).stage('research')
+    person_list, stamps = research.research_list(routed, stage)
+
+    d = stage.to_dict()
+    check('research: sales pick never arrives', d['arrived'], 4)
+    check('research: one pass (approved)', d['passed'], 1)
+    check('research: three stops (count)', len(d['stopped']), 3)
+
+    stop_reasons = {s['reason'] for s in d['stopped']}
+    check_in('hook_pending fired', 'research:hook_pending', stop_reasons)
+    check_in('hook_rejected fired', 'research:hook_rejected', stop_reasons)
+    flags = [f['reason'] for f in d['flags']]
+    check_in('already_approved flag fired', 'research:already_approved', flags)
+
+    ids_in_list = {e['record_id'] for e in person_list}
+    check_true('rejected hook never in person_list', 'res-rejected' not in ids_in_list)
+    check_true('approved hook never in person_list', 'res-approved' not in ids_in_list)
+    check('person_list has exactly the two pending people', len(person_list), 2)
+
+    want_keys = set(parse_source([{
+        'record_id': 'x', 'name': 'x', 'email': 'x', 'company': 'x', 'domain': 'x',
+        'title': 'x', 'city': 'x', 'lane': 'x', 'hook_status': 'x', 'target_level': 'x',
+    }])[0].__dict__.keys()) if False else {
+        'record_id', 'name', 'email', 'company', 'domain', 'title', 'city',
+        'lane', 'hook_status', 'target_level',
+    }
+    for entry in person_list:
+        check('person_list entry keys', set(entry.keys()), want_keys)
+
+    # Only the blank hook_status yields a stamp; 'draft' is already stamped.
+    check('stamps: exactly one (blank hook_status)', len(stamps), 1)
+    check('stamps: the blank one', stamps[0]['record_id'], 'res-blank')
+
+    # Lane is Title Case for intake._ALLOWED_LANES, not the lowercase
+    # Campaigns-tab vocabulary PersonPick.lane speaks.
+    blank_entry = next(e for e in person_list if e['record_id'] == 'res-blank')
+    check('lane is Title Case for tools.research.intake', blank_entry['lane'], 'Podcast')
+
+
+def test_stamp_hook_status_dry_run() -> None:
+    dry = _FixtureAttio([], [], [], dry_run=True)
+    results = research.stamp_hook_status(dry, [{'record_id': 'p1'}], apply=False)
+    check('dry run: nothing written', results[0]['written'], False)
+    check('dry run: attio untouched', dry.writes, 0)
+
+    live = _FixtureAttio([], [], [], dry_run=False)
+    results2 = research.stamp_hook_status(live, [{'record_id': 'p1'}], apply=True)
+    check('apply=True: written', results2[0]['written'], True)
+    check('apply=True: attio wrote once', live.writes, 1)
+
+
+# --------------------------------------------------------------- (b) plan()
+
+def _demand_tab_rows() -> list[list]:
+    # `day_columns` matches the header cell at 0-based index i and reads P
+    # from that SAME index, E from i+1 — the merged day header sits directly
+    # over the P column, never one cell to its right.
+    header = ['', 'Sep 15'] + [''] * 60
+    p_row = ['', 'P', 'E'] + [''] * 58
+    return [
+        header, p_row,
+        ['Podcast', '4', '0'] + [''] * 58,
+        ['Mentorship', '4', '0'] + [''] * 58,
+        ['Sales', '6', '2'] + [''] * 58,   # E already non-zero: exercises writeback:already_written
+        ['Content advice', '', ''] + [''] * 58,      # demand:no_demand
+        ['Partnerships', '5', '0'] + [''] * 58,      # demand:lane_dropped
+        ['Referrals', '3', '0'] + [''] * 58,         # demand:unknown_lane
+        ['Total', '', ''] + [''] * 58,
+    ]
+
+
+def _build_fixture_universe():
+    """Six companies, engineered against the REAL `account_state.py` /
+    `accounts.py` / `fill.py` logic (all read in full while building this
+    unit) to hit every accounts:* and fill:* reason at least once inside
+    ONE `plan()` call."""
+    companies = [
+        _company('company-a1', name='Acme A1', domain='a1.example.com',
+                 sub_niche=('Third-party PM',)),
+        _company('company-a2', name='Acme A2', domain='a2.example.com',
+                 sub_niche=('Third-party PM',)),
+        _company('company-a3', name='Acme A3', domain='a3.example.com',
+                 sub_niche=('Owner-operator',)),
+        _company('company-a4', name='Acme A4', domain='a4.example.com'),   # over_batch
+        _company('company-a5', name='Acme A5', domain='a5.example.com'),   # blocked
+        _company('company-a6', name='Acme A6', domain=None),               # no_domain
+    ]
+    companies[4]['values']['sweep_state'] = [{'option': {'title': 'Blocked'}}]
+
+    def sendable_person(record_id, *, company_id, level, slice_value, verification='Verified',
+                        active_from='2026-09-10', do_not_contact=False,
+                        contact_status=None, has_email=True):
+        p = _person(record_id, name=record_id)
+        p['values']['company'] = [{'target_record_id': company_id}]
+        if has_email:
+            p['values']['email_addresses'] = [{'email_address': f'{record_id}@x.com'}]
+        p['values']['target_level'] = [{'value': level}]
+        if slice_value is not None:
+            p['values']['slice'] = [{'value': slice_value}]
+        if verification is not None:
+            p['values']['email_verification'] = [
+                {'option': {'title': verification}, 'active_from': active_from}]
+        p['values']['do_not_contact'] = [{'value': do_not_contact}]
+        if contact_status is not None:
+            p['values']['contact_status'] = [{'option': {'title': contact_status}}]
+        return p
+
+    # A4: one Available, valid-domain, emailable account that never gets
+    # picked at all (batch size 3) -> accounts:over_batch.
+    a4_person = sendable_person('a4-p1', company_id='company-a4', level='L3',
+                                slice_value='Ops/L3/sales')
+
+    # A1: exercises person_suppressed, no_email, not_verified, no_slice,
+    # lane_mismatch, slice_taken, account_cap, plus 4 real picks.
+    a1_people = [
+        sendable_person('a1-p01', company_id='company-a1', level='L2', slice_value='Ops/L2/sales',
+                        do_not_contact=True),                                    # suppressed
+        sendable_person('a1-p02', company_id='company-a1', level='L2', slice_value='Ops/L2/sales',
+                        has_email=False),                                        # no_email
+        sendable_person('a1-p03', company_id='company-a1', level='L2', slice_value='Ops/L2/sales',
+                        verification='Unverified'),                              # not_verified
+        sendable_person('a1-p04', company_id='company-a1', level='L2', slice_value=None),  # no_slice
+        sendable_person('a1-p05', company_id='company-a1', level='L4',
+                        slice_value='Ops/L4/sales'),                             # lane_mismatch
+        sendable_person('a1-p06', company_id='company-a1', level='L4',
+                        slice_value='Ops/L4/podcast'),                           # PASS -> podcast
+        sendable_person('a1-p07', company_id='company-a1', level='L4',
+                        slice_value='Ops/L4/podcast'),                           # slice_taken
+        sendable_person('a1-p08', company_id='company-a1', level='L3',
+                        slice_value='Ops/L3/sales'),                             # PASS -> exhausted_use_cases
+        sendable_person('a1-p09', company_id='company-a1', level='L2',
+                        slice_value='Leasing/L2/sales'),                         # PASS -> no_live_row
+        sendable_person('a1-p10', company_id='company-a1', level='L2',
+                        slice_value='Maintenance/L2/sales'),                     # PASS -> no_campaign_id
+        sendable_person('a1-p11', company_id='company-a1', level='L1',
+                        slice_value='Ops/L1/content'),                           # account_cap
+    ]
+    a1_enrollments = [
+        {'id': {'record_id': 'enr-a1-1'},
+         'values': {'person': [{'target_record_id': 'a1-p08'}],
+                   'company': [{'target_record_id': 'company-a1'}],
+                   'campaign_name': [{'value': 'sales/Ops/L3/Head/11-250/owner-reporting'}]}},
+        {'id': {'record_id': 'enr-a1-2'},
+         'values': {'person': [{'target_record_id': 'a1-p08'}],
+                   'company': [{'target_record_id': 'company-a1'}],
+                   'campaign_name': [{'value': 'sales/Ops/L3/Head/11-250/triage-escalation'}]}},
+    ]
+
+    # A2: catch_all_cap, bench_stale, no_lane_demand, plus 1 real pick. That
+    # pick's id ('person-p4') deliberately matches one of the ids
+    # `fixtures/dispatch_report.json` stops at `push` — `writeback`'s own
+    # tests reuse the exact plan this dry batch writes, so the mentorship
+    # lane and company-a2's account both come up empty-handed in `went`,
+    # exercising 'writeback:nothing_executed' and 'sweep:not_dispatched'.
+    a2_people = [
+        sendable_person('person-p4', company_id='company-a2', level='L4',
+                        slice_value='Ops/L4/mentorship', verification='Catch-all'),  # PASS -> mentorship
+        sendable_person('a2-p02', company_id='company-a2', level='L3',
+                        slice_value='Ops/L3/sales', verification='Catch-all'),   # catch_all_cap
+        sendable_person('a2-p03', company_id='company-a2', level='L2',
+                        slice_value='Leasing/L2/sales', active_from='2026-01-01'),  # bench_stale
+        sendable_person('a2-p04', company_id='company-a2', level='L1',
+                        slice_value='Ops/L1/content'),                           # no_lane_demand
+    ]
+
+    # A3: sub_niche_excluded at route (fill passes cleanly).
+    a3_people = [sendable_person('a3-p01', company_id='company-a3', level='L3',
+                                 slice_value='Ops/L3/sales')]
+
+    # A6: needs one emailable person just so account_state reads it
+    # Available (not Exhausted) BEFORE the domain check ever runs — the
+    # state check (precedence 1) always comes before accounts:no_domain
+    # (precedence 2), so a domain-less, people-less company would stop
+    # 'accounts:not_available' first and never demonstrate no_domain at all.
+    a6_people = [sendable_person('a6-p01', company_id='company-a6', level='L2',
+                                 slice_value='Ops/L2/sales')]
+
+    people = [a4_person] + a1_people + a2_people + a3_people + a6_people
+    enrollments = a1_enrollments
+
+    universe = (companies, people, enrollments)
+    return universe
+
+
+def test_plan_full_fixture_dry_batch():
+    companies, people, enrollments = _build_fixture_universe()
+    attio = _FixtureAttio(companies, people, enrollments)
+    fs = sheet.FixtureSheet({
+        "'Sep 2026'!A1:BM12": _demand_tab_rows(),
+        'Campaigns!A1:N60': json.load(open(os.path.join(_FIXTURES, 'campaigns_tab.json')))
+                            ['Campaigns!A1:N60'],
+    })
+
+    with tempfile.TemporaryDirectory() as tmp:
+        report = run.plan(attio=attio, sheet=fs, today=_TODAY, accounts=3, apply=False,
+                          out_dir=tmp, report_dir=tmp)
+
+        check_true('plan(): balanced', report.get('balanced', False),
+                  report.get('unbalanced'))
+        check('plan(): not applied', report.get('applied'), False)
+        check_true('attio recorded zero writes', attio.writes == 0)
+
+        stages = {s['name']: s for s in report['stages']}
+        for name, stage in stages.items():
+            check(f'{name}: arrived == passed + stopped', stage['arrived'],
+                 stage['passed'] + len(stage['stopped']))
+            for stopped in stage['stopped']:
+                check_in(f'{name}: stop reason in closed vocabulary',
+                        stopped['reason'], reasons.REASONS[name])
+
+        want_demand = {'demand:no_demand', 'demand:lane_dropped', 'demand:unknown_lane'}
+        got_demand = {s['reason'] for s in stages['demand']['stopped']}
+        check_true('all 3 reachable demand reasons fired', want_demand <= got_demand,
+                  got_demand)
+
+        want_accounts = reasons.REASONS['accounts']
+        got_accounts = {s['reason'] for s in stages['accounts']['stopped']}
+        check_true('all 3 accounts reasons fired', want_accounts <= got_accounts, got_accounts)
+
+        want_fill = reasons.REASONS['fill']
+        got_fill = {s['reason'] for s in stages['fill']['stopped']}
+        check_true('all 10 fill reasons fired', want_fill <= got_fill, got_fill)
+
+        want_route = reasons.REASONS['route']
+        got_route = {s['reason'] for s in stages['route']['stopped']}
+        check_true('all 4 route reasons fired', want_route <= got_route, got_route)
+
+        no_person_twice = set()
+        collision = False
+        for stage in report['stages']:
+            for s in stage['stopped']:
+                if s['id'] in no_person_twice:
+                    collision = True
+                no_person_twice.add(s['id'])
+        check_true('no id stopped twice across stages', not collision)
+
+        artifacts = report['artifacts']
+        for key in ('plan', 'routing', 'research', 'refill', 'run_report'):
+            path = artifacts.get(key)
+            check_true(f'artifact {key} path present', bool(path))
+            check_true(f'artifact {key} exists', path and os.path.exists(path))
+            with open(path) as f:
+                json.load(f)   # parses
+
+        with open(artifacts['routing']) as f:
+            table = json.load(f)
+        check_true('routing table is non-empty', len(table) > 0)
+
+        with open(artifacts['plan']) as f:
+            plan_doc = json.load(f)
+
+    # separately: demand:no_day_column, reached the SAME way the documented
+    # `--fixtures DIR` CLI dry batch reaches it — `sheet.FixtureSheet.
+    # from_dir`, not a hand-opened file. `sheet_no_day.json` lives in its
+    # own `fixtures/no_day/` subdirectory, never alongside `sheet_sep_2026.
+    # json` in the main `fixtures/` dir: `from_dir` merges every `*.json` it
+    # finds into one range table, so the two files sharing the same A1 key
+    # ('Sep 2026'!A1:BM12) would let whichever sorts last silently clobber
+    # the other — `sheet_sep_2026.json` always would, making this case
+    # unreachable through `--fixtures tools/planner/fixtures` no matter what
+    # the CLI's own docstring promises.
+    no_day_sheet = sheet.FixtureSheet.from_dir(os.path.join(_FIXTURES, 'no_day'))
+    _demands, stops = sheet.read_demand(no_day_sheet, _TODAY)
+    check_true('demand:no_day_column reachable via FixtureSheet.from_dir',
+              any(r == 'demand:no_day_column' for _l, r in stops), stops)
+
+    return plan_doc
+
+
+# ----------------------------------------------------------- (c) writeback
+
+def test_writeback():
+    plan_doc = test_plan_full_fixture_dry_batch()
+
+    with open(os.path.join(_FIXTURES, 'dispatch_report.json')) as f:
+        dispatch_report = json.load(f)
+
+    companies, people, enrollments = _build_fixture_universe()
+    attio = _FixtureAttio(companies, people, enrollments)
+    fs = sheet.FixtureSheet({
+        "'Sep 2026'!A1:BM12": _demand_tab_rows(),
+        'Campaigns!A1:N60': json.load(open(os.path.join(_FIXTURES, 'campaigns_tab.json')))
+                            ['Campaigns!A1:N60'],
+    })
+
+    with tempfile.TemporaryDirectory() as tmp:
+        report = run.writeback(attio=attio, sheet=fs, dispatch_report=dispatch_report,
+                               plan_doc=plan_doc, today=_TODAY, apply=False, force=False,
+                               report_dir=tmp)
+
+    check_true('writeback(): balanced', report.get('balanced', False), report.get('unbalanced'))
+    check_true('FixtureSheet.writes stayed empty', fs.writes == [])
+
+    stages = {s['name']: s for s in report['stages']}
+    for name in ('writeback', 'sweep'):
+        stage = stages[name]
+        check(f'{name}: arrived == passed + stopped', stage['arrived'],
+             stage['passed'] + len(stage['stopped']))
+
+    got_writeback = {s['reason'] for s in stages['writeback']['stopped']}
+    check_in('writeback:nothing_executed fired', 'writeback:nothing_executed', got_writeback)
+    check_in('writeback:already_written fired', 'writeback:already_written', got_writeback)
+
+    got_sweep = {s['reason'] for s in stages['sweep']['stopped']}
+    check_in('sweep:not_dispatched fired', 'sweep:not_dispatched', got_sweep)
+
+
+def run_all() -> int:
+    tests = [v for k, v in sorted(globals().items())
+            if k.startswith('test_') and callable(v)]
+    for t in tests:
+        t()
+    if FAILURES:
+        print(f'{len(FAILURES)} FAILURES:')
+        for f in FAILURES:
+            print('-', f)
+        return 1
+    print(f'{len(tests)} test functions OK, {len(FAILURES)} failures')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(run_all())

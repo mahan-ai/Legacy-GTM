@@ -1,0 +1,386 @@
+"""
+Tests for the spine (unit U1): `models.py`'s small pure helpers, `reasons.py`'s
+closed vocabulary, `sheet.py`'s readers/writer/helpers, and `writeback.py`.
+Stdlib only, no network, no subprocess:
+
+    python3 -m tools.planner.test_sheet_writeback
+
+Same FAILURES-list style as `tools/finder/test_finder.py` and
+`tools/ingest/test_ledger.py`.
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+from datetime import date
+
+from .models import (
+    Demand, PersonPick, active_from, parse_slice, persona_for,
+)
+from .reasons import FILL_PRECEDENCE, FLAGS, PLANNER_STAGES, REASONS, ROUTE_PRECEDENCE
+from .sheet import (
+    CAMPAIGNS_RANGE, GsheetsCLI, FixtureSheet, SheetError,
+    col_letter, day_columns, month_tab, read_campaigns, read_demand, write_executed,
+)
+from .writeback import apply_sweep_state, executed_by_lane, sweep_updates, went_ids
+
+FAILURES: list[str] = []
+_FIXTURES = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fixtures')
+_DAY = date(2026, 9, 15)
+
+
+def check(label: str, got, want) -> None:
+    if got != want:
+        FAILURES.append(f"{label}\n     got  {got!r}\n     want {want!r}")
+
+
+def _load(name: str) -> dict:
+    with open(os.path.join(_FIXTURES, name)) as f:
+        return json.load(f)
+
+
+# --------------------------------------------------------------- models.py
+
+
+def test_persona_for() -> None:
+    check("L4 -> Owner", persona_for('L4', 'Ops'), 'Owner')
+    check("L3 -> Department Head", persona_for('L3', 'Leasing'), 'Department Head')
+    check("L2 Maintenance -> Supervisor override", persona_for('L2', 'Maintenance'), 'Supervisor')
+    check("L2 Ops -> Manager (no override)", persona_for('L2', 'Ops'), 'Manager')
+    check("L1 -> None", persona_for('L1', 'Ops'), None)
+    check("no level -> None", persona_for(None, 'Ops'), None)
+
+
+def test_parse_slice() -> None:
+    check("three tokens", parse_slice('Ops/L3/sales'), ('Ops', 'L3', 'sales'))
+    check("two tokens -> trailing None", parse_slice('Ops/L4'), ('Ops', 'L4', None))
+    check("one token -> two trailing Nones", parse_slice('Ops'), ('Ops', None, None))
+    check("blank -> all None", parse_slice(''), (None, None, None))
+    check("None -> all None", parse_slice(None), (None, None, None))
+
+
+def test_active_from() -> None:
+    record = {'values': {'email_verification': [
+        {'active_from': '2026-08-20T00:00:00.000000000Z', 'option': {'title': 'Verified'}},
+    ]}}
+    check("parses the first 10 chars of active_from", active_from(record, 'email_verification'),
+          date(2026, 8, 20))
+    check("missing slug -> None", active_from({'values': {}}, 'email_verification'), None)
+    check("no values at all -> None", active_from({}, 'email_verification'), None)
+    bad = {'values': {'email_verification': [{'active_from': 'not-a-date'}]}}
+    check("unparseable -> None", active_from(bad, 'email_verification'), None)
+
+
+def test_person_pick_to_dict_is_json_safe() -> None:
+    pick = PersonPick(
+        record_id='person-1', account_id='acct-1', name='Jamie Doe', email='jamie@acme.com',
+        verification='Verified', verified_on=date(2026, 9, 1), slice='Ops/L3/sales',
+        function='Ops', level='L3', persona='Department Head', employee_range='11-250',
+        sub_niches=('Third-party PM',), lane='sales', tried_use_cases=frozenset({'owner-reporting'}),
+        person={'id': {'record_id': 'person-1'}}, company={'id': {'record_id': 'acct-1'}},
+    )
+    as_dict = pick.to_dict()
+    check("no raw person object leaks", 'person' in as_dict, False)
+    check("no raw company object leaks", 'company' in as_dict, False)
+    check("verified_on serialises as ISO text", as_dict['verified_on'], '2026-09-01')
+    check("tried_use_cases serialises as a sorted list", as_dict['tried_use_cases'],
+          ['owner-reporting'])
+    json.dumps(as_dict)  # raises if anything non-primitive slipped through
+
+
+# --------------------------------------------------------------- reasons.py
+
+
+def test_vocabulary_shape() -> None:
+    check("REASONS/FLAGS/PLANNER_STAGES name the same stages",
+          set(REASONS) == set(FLAGS) == set(PLANNER_STAGES), True)
+    check("FILL_PRECEDENCE is exactly REASONS['fill']",
+          set(FILL_PRECEDENCE) == REASONS['fill'] and len(FILL_PRECEDENCE) == len(REASONS['fill']),
+          True)
+    check("ROUTE_PRECEDENCE is exactly REASONS['route']",
+          set(ROUTE_PRECEDENCE) == REASONS['route'] and len(ROUTE_PRECEDENCE) == len(REASONS['route']),
+          True)
+
+
+# ----------------------------------------------------------------- sheet.py
+
+
+def test_col_letter() -> None:
+    check("1 -> A", col_letter(1), 'A')
+    check("26 -> Z", col_letter(26), 'Z')
+    check("27 -> AA", col_letter(27), 'AA')
+    check("30 -> AD", col_letter(30), 'AD')
+    check("31 -> AE", col_letter(31), 'AE')
+
+
+def test_month_tab() -> None:
+    check("Sep 2026", month_tab(date(2026, 9, 15)), 'Sep 2026')
+    check("Jan 2027, no padding tricks", month_tab(date(2027, 1, 3)), 'Jan 2027')
+
+
+def test_day_columns_hit() -> None:
+    header = _load('sheet_sep_2026.json')["'Sep 2026'!A1:BM12"][0]
+    check("Sep 15 -> P=AD, E=AE", day_columns(header, _DAY), ('AD', 'AE'))
+
+
+def test_day_columns_miss() -> None:
+    header = _load('no_day/sheet_no_day.json')["'Sep 2026'!A1:BM12"][0]
+    check("no Sep 15 cell -> None", day_columns(header, _DAY), None)
+
+
+def test_day_columns_zero_padded_header() -> None:
+    header = ['Approach', 'Sep 01', '', 'Sep 02', '', 'Sep 03', '', 'Sep 04', '', 'Sep 05', '']
+    check("zero-padded 'Sep 05' still matches day 5", day_columns(header, date(2026, 9, 5)),
+          ('J', 'K'))
+
+
+def test_read_demand_stops() -> None:
+    ranges = _load('sheet_sep_2026.json')
+    client = FixtureSheet(ranges)
+    demands, stops = read_demand(client, _DAY)
+
+    by_lane = {d.lane: d for d in demands}
+    check("podcast planned 4", by_lane['podcast'].planned, 4)
+    check("mentorship planned 4", by_lane['mentorship'].planned, 4)
+    check("sales planned 10", by_lane['sales'].planned, 10)
+    check("no content demand made it through", 'content' in by_lane, False)
+    check("three real demands, day 15", len(demands), 3)
+    check("podcast P column is AD", by_lane['podcast'].p_col, 'AD')
+    check("podcast E column is AE", by_lane['podcast'].e_col, 'AE')
+
+    stop_reasons = dict(stops)
+    check("Partnerships stops lane_dropped", stop_reasons.get('Partnerships'), 'demand:lane_dropped')
+    check("Content advice stops no_demand", stop_reasons.get('Content advice'), 'demand:no_demand')
+    check("Webinar stops unknown_lane", stop_reasons.get('Webinar'), 'demand:unknown_lane')
+    check("Total never appears in stops", 'Total' in stop_reasons, False)
+    check("exactly three stops", len(stops), 3)
+
+
+def test_read_demand_no_day_column() -> None:
+    ranges = _load('no_day/sheet_no_day.json')
+    client = FixtureSheet(ranges)
+    demands, stops = read_demand(client, _DAY)
+
+    check("no demand at all without a day column", demands, [])
+    stop_reasons = dict(stops)
+    for label in ('Podcast', 'Mentorship', 'Sales', 'Partnerships', 'Content advice'):
+        check(f"{label} stops no_day_column", stop_reasons.get(label), 'demand:no_day_column')
+    check("Total is never a ledger unit here either", 'Total' in stop_reasons, False)
+    check("every non-ignored row stopped", len(stops), 5)
+
+
+def test_read_campaigns() -> None:
+    ranges = _load('campaigns_tab.json')
+    client = FixtureSheet(ranges)
+    rows = read_campaigns(client)
+
+    check("blank row and header excluded, 8 real rows", len(rows), 8)
+    by_id = {r.campaign_id: r for r in rows if r.campaign_id}
+
+    ops_owner = by_id['cid-ops-owner']
+    check("approach parsed off the name", ops_owner.approach, 'sales')
+    check("function parsed off the name (6 tokens)", ops_owner.function, 'Ops')
+    check("use_case is the LAST token of the name, not column H",
+          ops_owner.use_case, 'owner-reporting')
+    check("leading spaces stripped off every sub-niche token", ops_owner.sub_niches,
+          ('Third-party PM', 'Multifamily'))
+    check("required vars split and stripped", ops_owner.required_vars, ('firstName', 'location'))
+    check("live TRUE parses to True", ops_owner.live, True)
+    check("target_level from its own column", ops_owner.target_level, 'L3')
+
+    podcast = by_id['cid-podcast']
+    check("five-token L4 podcast row has no function (wildcard, never guessed)",
+          podcast.function, None)
+    check("podcast use_case is still the last name token", podcast.use_case, 'podcast')
+    check("podcast required vars include outreach_hook", podcast.required_vars,
+          ('firstName', 'outreach_hook'))
+
+    leasing = by_id['cid-leasing']
+    check("live FALSE parses to False", leasing.live, False)
+
+    maintenance = next(r for r in rows if 'invoice-intake' in r.name and not r.campaign_id)
+    check("blank Instantly id reads as ''", maintenance.campaign_id, '')
+    check("persona column wins over the name's 'Coordinator'", maintenance.persona, 'Supervisor')
+    check("target_level still L2", maintenance.target_level, 'L2')
+
+    short_row = next(r for r in rows if r.name == 'sales/Ops/L4/Owner/11-250/owner-reporting')
+    check("8-cell ragged row with no live column reads live=False", short_row.live, False)
+    check("8-cell ragged row with no required-vars column reads ()", short_row.required_vars, ())
+
+
+def test_write_executed_five_outcomes() -> None:
+    fixture = FixtureSheet({})
+
+    nothing = Demand(lane='sales', label='Sales', planned=10, executed=0,
+                      row=5, p_col='AD', e_col='AE')
+    r1 = write_executed(fixture, _DAY, [nothing], {}, apply=False, force=False)[0]
+    check("value 0 -> nothing_executed", r1['stop'], 'writeback:nothing_executed')
+    check("nothing_executed never writes", r1['written'], False)
+
+    conflicting = Demand(lane='sales', label='Sales', planned=10, executed=5,
+                         row=5, p_col='AD', e_col='AE')
+    r2 = write_executed(fixture, _DAY, [conflicting], {'sales': 8}, apply=False, force=False)[0]
+    check("differing previous value, no force -> already_written", r2['stop'],
+          'writeback:already_written')
+
+    r3 = write_executed(fixture, _DAY, [conflicting], {'sales': 8}, apply=False, force=True)[0]
+    check("force clears the already_written stop", r3['stop'], None)
+    check("apply=False still never writes, even forced", r3['written'], False)
+
+    fresh = Demand(lane='sales', label='Sales', planned=10, executed=0,
+                   row=5, p_col='AD', e_col='AE')
+    r4 = write_executed(fixture, _DAY, [fresh], {'sales': 8}, apply=False, force=False)[0]
+    check("fresh write (no prior value) has no stop", r4['stop'], None)
+    check("apply=False computes but never writes", r4['written'], False)
+
+    check("apply=False never touches FixtureSheet.writes", fixture.writes, [])
+
+    # Fifth outcome, sheet_error: exercised against an in-memory double that
+    # raises instead of shelling out — no network, no subprocess, and
+    # nothing is ever appended to its own `.writes` either.
+    class _RaisingSheet(FixtureSheet):
+        def update(self, a1, values):
+            raise SheetError('boom: the sheet rejected the write')
+
+    broken = _RaisingSheet({})
+    r5 = write_executed(broken, _DAY, [fresh], {'sales': 8}, apply=True, force=False)[0]
+    check("SheetError -> writeback:sheet_error", r5['stop'], 'writeback:sheet_error')
+    check("sheet_error never marks written", r5['written'], False)
+    check("the raising client recorded no write either", broken.writes, [])
+
+
+def test_gsheets_cli_dry_run_raises() -> None:
+    client = GsheetsCLI(dry_run=True)
+    try:
+        client.update('A1', [[1]])
+    except SheetError:
+        pass
+    else:
+        FAILURES.append("GsheetsCLI(dry_run=True).update() did not raise SheetError")
+
+
+def test_fixture_sheet_unknown_range_raises() -> None:
+    client = FixtureSheet({})
+    try:
+        client.get('Nowhere!A1:B2')
+    except SheetError:
+        pass
+    else:
+        FAILURES.append("FixtureSheet.get() on an unknown range did not raise SheetError")
+
+
+# -------------------------------------------------------------- writeback.py
+
+def _plan_doc() -> dict:
+    return {
+        'picks': [
+            {'record_id': 'person-p1', 'account_id': 'acct-1', 'lane': 'sales'},
+            {'record_id': 'person-p2', 'account_id': 'acct-1', 'lane': 'sales'},
+            {'record_id': 'person-p3', 'account_id': 'acct-2', 'lane': 'podcast'},
+            {'record_id': 'person-p4', 'account_id': 'acct-2', 'lane': 'podcast'},
+            {'record_id': 'person-p5', 'account_id': 'acct-3', 'lane': 'content'},
+        ],
+        'accounts': [
+            {'record_id': 'acct-1', 'name': 'Acme', 'sweep_state': None},
+            {'record_id': 'acct-2', 'name': 'Beta', 'sweep_state': None},
+            {'record_id': None, 'name': 'No Company Row', 'sweep_state': None},
+        ],
+    }
+
+
+def test_went_ids_subtraction() -> None:
+    dispatch_report = _load('dispatch_report.json')
+    plan_doc = _plan_doc()
+    went, notes = went_ids(dispatch_report, plan_doc)
+
+    check("p1 and p2 went (never stopped)", went, {'person-p1', 'person-p2'})
+    check("p3 stopped at route, p4/p5 stopped at push, none went", went & {'person-p3', 'person-p4', 'person-p5'}, set())
+    check("no notes: every stopped id was a real pick", notes, [])
+
+
+def test_executed_by_lane() -> None:
+    plan_doc = _plan_doc()
+    went = {'person-p1', 'person-p2'}
+    check("both survivors are sales", executed_by_lane(plan_doc, went), {'sales': 2})
+
+
+def test_sweep_updates() -> None:
+    plan_doc = _plan_doc()
+    went = {'person-p1', 'person-p2'}
+    updates = sweep_updates(plan_doc, went)
+    by_id = {u['record_id']: u for u in updates}
+
+    check("acct-1 had a survivor -> no stop", by_id['acct-1']['stop'], None)
+    check("acct-1 went count is 2", by_id['acct-1']['went'], 2)
+    check("acct-2's picks (p3, p4) both stopped -> not_dispatched",
+          by_id['acct-2']['stop'], 'sweep:not_dispatched')
+    check("account with no record_id -> no_company", by_id[None]['stop'], 'sweep:no_company')
+
+
+def test_apply_sweep_state() -> None:
+    class FakeAttio:
+        def __init__(self, fail_ids=frozenset()):
+            self.fail_ids = fail_ids
+            self.calls: list[tuple] = []
+
+        def merge(self, obj, record_id, values):
+            if record_id in self.fail_ids:
+                raise RuntimeError('boom: attio rejected the write')
+            self.calls.append((obj, record_id, values))
+            return None
+
+    updates = [
+        {'record_id': 'acct-A', 'name': 'A', 'went': 2, 'stop': None, 'sweep_state': None},
+        {'record_id': 'acct-B', 'name': 'B', 'went': 1, 'stop': None, 'sweep_state': 'In sequence'},
+        {'record_id': None, 'name': 'C', 'went': 0, 'stop': 'sweep:no_company', 'sweep_state': None},
+        {'record_id': 'acct-D', 'name': 'D', 'went': 0, 'stop': 'sweep:not_dispatched', 'sweep_state': None},
+        {'record_id': 'acct-E', 'name': 'E', 'went': 3, 'stop': None, 'sweep_state': None},
+    ]
+    attio = FakeAttio(fail_ids={'acct-E'})
+    results = apply_sweep_state(attio, updates, apply=True)
+    by_id = {r['record_id']: r for r in results}
+
+    check("A gets written and merge is called", by_id['acct-A']['stop'], None)
+    check("A is marked written", by_id['acct-A']['written'], True)
+    check("merge called with the right shape", attio.calls,
+          [('companies', 'acct-A', {'sweep_state': 'In sequence'})])
+    check("B already In sequence -> stop, no re-write", by_id['acct-B']['stop'],
+          'sweep:already_in_sequence')
+    check("C's earlier no_company stop survives untouched", by_id[None]['stop'], 'sweep:no_company')
+    check("D's earlier not_dispatched stop survives untouched", by_id['acct-D']['stop'],
+          'sweep:not_dispatched')
+    check("E's RuntimeError becomes sweep:failed", by_id['acct-E']['stop'], 'sweep:failed')
+    check("E carries a trimmed detail, never a traceback", 'detail' in by_id['acct-E'], True)
+
+    dry = apply_sweep_state(FakeAttio(), [updates[0]], apply=False)
+    check("apply=False never calls merge", dry[0].get('written', False), False)
+
+
+TESTS = (
+    test_persona_for, test_parse_slice, test_active_from, test_person_pick_to_dict_is_json_safe,
+    test_vocabulary_shape,
+    test_col_letter, test_month_tab, test_day_columns_hit, test_day_columns_miss,
+    test_day_columns_zero_padded_header,
+    test_read_demand_stops, test_read_demand_no_day_column, test_read_campaigns,
+    test_write_executed_five_outcomes, test_gsheets_cli_dry_run_raises,
+    test_fixture_sheet_unknown_range_raises,
+    test_went_ids_subtraction, test_executed_by_lane, test_sweep_updates,
+    test_apply_sweep_state,
+)
+
+
+def main() -> int:
+    for fn in TESTS:
+        fn()
+    if FAILURES:
+        print(f"{len(FAILURES)} FAILED\n")
+        for f in FAILURES:
+            print(f"  - {f}\n")
+        return 1
+    print(f"all {len(TESTS)} planner spine tests passed")
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

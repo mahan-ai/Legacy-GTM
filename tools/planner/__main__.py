@@ -1,0 +1,241 @@
+"""
+CLI for tools/planner.
+
+    python3 -m tools.planner plan [--accounts 25] [--apply] [--date YYYY-MM-DD]
+            [--label planner] [--fixtures DIR] [--no-report]
+    python3 -m tools.planner writeback <dispatch-report.json> [--plan PATH] [--apply]
+            [--force] [--date YYYY-MM-DD] [--label writeback] [--fixtures DIR] [--no-report]
+
+`--fixtures DIR` swaps BOTH network seams for deterministic, network-free
+fakes: `sheet.FixtureSheet.from_dir(DIR)` for the sheet, and `_FixtureAttio`
+(below) for Attio, loaded from `DIR/attio_accounts.json` +
+`attio_people.json` + `attio_enrollments.json`. This is the "dry batch" tier
+of `context/process/e2e-tests.md`; the tool's own tests (`test_route_run.py`)
+build their fixtures in Python instead of reading files from disk, so this
+path exists for a human running a CLI dry batch by hand.
+
+    python3 -m tools.planner plan --accounts 25 --date 2026-09-15 \
+        --fixtures tools/planner/fixtures --no-report          # normal demand
+    python3 -m tools.planner plan --date 2026-09-15 \
+        --fixtures tools/planner/fixtures/no_day --no-report   # demand:no_day_column
+
+The second form's directory holds only `sheet_no_day.json` — no
+`attio_*.json` needed, since a day-less demand tab stops every lane at node
+1 and node 2 never runs. It is its OWN directory, never a second file
+dropped into `fixtures/` next to `sheet_sep_2026.json`: both name the same
+`'Sep 2026'!A1:BM12` range, and `FixtureSheet.from_dir` refuses a directory
+whose files collide on a range key rather than silently letting one shadow
+the other.
+
+Never print a secret, an API key, or the gsheets command line: `GsheetsCLI`
+already keeps `~/bin/gsheets`'s stderr to one line for exactly this reason,
+and nothing below reads or forwards an environment variable.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+from datetime import date
+
+from ..ingest.attio import Attio
+from . import run, sheet
+
+
+class _FixtureAttio:
+    """Network-free Attio stand-in for `--fixtures DIR`. Loads the three
+    JSON files once and answers the handful of methods
+    `accounts.py`/`fill.py`/`research.py` call: `.query`, `.referencing`,
+    `.by_ids`, `.merge`, `.resolve_by`, `.dry_run` — counting writes instead
+    of performing them, exactly like the real `Attio(dry_run=True)`.
+
+    Each fixture file's top level is `{"<object>": [records...]}` — e.g.
+    `attio_accounts.json` is `{"companies": [...]}` — the same shape every
+    fixture under `fixtures/` actually is (verified against the files
+    themselves, not the docstring this replaces, which called them "a plain
+    list of Attio-shaped records": `json.load(f)` on that shape returns a
+    ONE-KEY DICT, and `list(dict)[:limit]` silently returns `['companies']`
+    — a one-element list of a string — instead of raising, so `query()`
+    handed back garbage no caller checked for).
+    """
+
+    def __init__(self, directory: str, *, dry_run: bool = True) -> None:
+        self.dry_run = dry_run
+        self.writes_skipped = 0
+        self.writes = 0
+
+        def load(name: str, key: str) -> list[dict]:
+            path = os.path.join(directory, name)
+            if not os.path.exists(path):
+                return []
+            with open(path) as f:
+                doc = json.load(f)
+            return doc.get(key, []) if isinstance(doc, dict) else doc
+
+        self._by_object = {
+            'companies': load('attio_accounts.json', 'companies'),
+            'people': load('attio_people.json', 'people'),
+            'campaign_enrollments': load('attio_enrollments.json', 'campaign_enrollments'),
+        }
+
+    def _records(self, obj: str) -> list[dict]:
+        return self._by_object.get(obj, [])
+
+    def query(self, obj: str, filter: dict | None = None, limit: int = 500) -> list[dict]:
+        # No filter evaluation — the fixture set is small and pre-scoped by
+        # whoever built the JSON files; every record of the object is a
+        # candidate, same as a real query with a permissive filter.
+        return list(self._records(obj))[:limit]
+
+    def by_ids(self, obj: str, ids) -> dict[str, dict]:
+        wanted = set(ids)
+        return {Attio.record_id(r): r for r in self._records(obj)
+                if Attio.record_id(r) in wanted}
+
+    def referencing(self, obj: str, attribute: str, ids,
+                    target_object: str = 'people') -> list[dict]:
+        wanted = set(i for i in ids if i)
+        out = []
+        for record in self._records(obj):
+            for entry in (record.get('values') or {}).get(attribute) or []:
+                if entry.get('target_record_id') in wanted:
+                    out.append(record)
+                    break
+        return out
+
+    def resolve_by(self, obj: str, attribute: str, value: str) -> dict | None:
+        for record in self._records(obj):
+            if Attio.value(record, attribute) == value:
+                return record
+        return None
+
+    def merge(self, obj: str, record_id: str, values: dict) -> dict | None:
+        if self.dry_run:
+            self.writes_skipped += 1
+            return None
+        self.writes += 1
+        return None
+
+
+def _build_attio(args):
+    if args.fixtures:
+        return _FixtureAttio(args.fixtures, dry_run=not args.apply)
+    return Attio(dry_run=not args.apply)
+
+
+def _build_sheet(args):
+    if args.fixtures:
+        return sheet.FixtureSheet.from_dir(args.fixtures)
+    return sheet.GsheetsCLI(dry_run=not args.apply)
+
+
+def _parse_date(value: str | None) -> date:
+    return date.fromisoformat(value) if value else date.today()
+
+
+def _print_summary(attio, apply: bool) -> None:
+    print(f"applied: {apply}")
+    skipped = getattr(attio, 'writes_skipped', None)
+    if not apply and skipped is not None:
+        print(f"attio writes skipped: {skipped}")
+
+
+def cmd_plan(args) -> int:
+    attio = _build_attio(args)
+    gsheet = _build_sheet(args)
+    today = _parse_date(args.date)
+
+    report = run.plan(
+        attio=attio, sheet=gsheet, today=today, accounts=args.accounts,
+        apply=args.apply, label=args.label, write_run_report=not args.no_report,
+    )
+
+    print(report.get('ledger_rendered', ''))
+
+    report_ok = args.no_report or bool(report.get('artifacts', {}).get('run_report'))
+    if not report.get('balanced', False) or not report_ok:
+        return 1
+
+    artifacts = report.get('artifacts', {})
+    for key in ('plan', 'routing', 'research', 'refill'):
+        print(f"{key}: {artifacts.get(key)}")
+
+    _print_summary(attio, args.apply)
+    return 0
+
+
+def cmd_writeback(args) -> int:
+    attio = _build_attio(args)
+    gsheet = _build_sheet(args)
+    today = _parse_date(args.date)
+
+    with open(args.dispatch_report) as f:
+        dispatch_report = json.load(f)
+
+    plan_path = args.plan
+    if not plan_path:
+        report_date = (dispatch_report.get('run_id') or dispatch_report.get('started') or '')[:10]
+        report_date = report_date or today.isoformat()
+        plan_path = os.path.join(run.runs_dir(), f'{report_date}-plan.json')
+
+    if not os.path.exists(plan_path):
+        # The write-back cannot be computed from the dispatch report alone
+        # (see writeback.went_ids) — print the missing path and stop.
+        print(plan_path)
+        return 1
+
+    with open(plan_path) as f:
+        plan_doc = json.load(f)
+
+    report = run.writeback(
+        attio=attio, sheet=gsheet, dispatch_report=dispatch_report, plan_doc=plan_doc,
+        today=today, apply=args.apply, force=args.force, label=args.label,
+        write_run_report=not args.no_report,
+    )
+
+    print(report.get('ledger_rendered', ''))
+
+    report_ok = args.no_report or bool(report.get('run_report'))
+    if not report.get('balanced', False) or not report_ok:
+        return 1
+
+    print(f"run_report: {report.get('run_report')}")
+    _print_summary(attio, args.apply)
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog='python3 -m tools.planner')
+    sub = parser.add_subparsers(dest='command', required=True)
+
+    p_plan = sub.add_parser('plan')
+    p_plan.add_argument('--accounts', type=int, default=25)
+    p_plan.add_argument('--apply', action='store_true')
+    p_plan.add_argument('--date', default=None)
+    p_plan.add_argument('--label', default='planner')
+    p_plan.add_argument('--fixtures', default=None)
+    p_plan.add_argument('--no-report', action='store_true')
+    p_plan.set_defaults(func=cmd_plan)
+
+    p_wb = sub.add_parser('writeback')
+    p_wb.add_argument('dispatch_report')
+    p_wb.add_argument('--plan', dest='plan', default=None)
+    p_wb.add_argument('--apply', action='store_true')
+    p_wb.add_argument('--force', action='store_true')
+    p_wb.add_argument('--date', default=None)
+    p_wb.add_argument('--label', default='writeback')
+    p_wb.add_argument('--fixtures', default=None)
+    p_wb.add_argument('--no-report', action='store_true')
+    p_wb.set_defaults(func=cmd_writeback)
+
+    return parser
+
+
+def main(argv=None) -> int:
+    args = build_parser().parse_args(argv)
+    return args.func(args)
+
+
+if __name__ == '__main__':
+    sys.exit(main())
