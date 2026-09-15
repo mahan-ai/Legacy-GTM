@@ -103,6 +103,72 @@ full design; the load-bearing facts for anyone editing this package:
   (written beside the new `report['already_in_campaign']`), and
   `preflight`'s raw-dict shim.
 
+### THE FLIP (WP15) — how the cutover is actually thrown
+
+`.env` is gitignored and never committed, so the cutover is not a code change
+and not a commit — it is an operator action, done two ways depending on what
+you're running.
+
+**Per-command, the safe form — the one every WP15 acceptance command uses:**
+
+```
+SENDING_PROVIDER=smartlead set -a && . ./.env && set +a && python3 -m tools.ingest.dispatch execute ...
+```
+
+Read that carefully before you copy it: the prefix has to **survive** the
+`.env` sourcing, and `.env` does not itself set `SENDING_PROVIDER`, so the
+prefix must sit on the command that actually runs, after the source, not
+before it. In practice that means:
+
+```
+set -a && . ./.env && set +a && SENDING_PROVIDER=smartlead python3 -m tools.ingest.dispatch execute ...
+```
+
+Putting `SENDING_PROVIDER=smartlead` before `set -a && . ./.env` still works
+by accident today (nothing in `.env` currently sets the var, so there is
+nothing to overwrite it) — but that ordering is fragile and exactly how a
+"switched" run silently stays on Instantly the day someone adds the line to
+`.env`. Always put the prefix on the command that runs *after* the source.
+
+**Permanent, for the operator only, once Luka gives the cutover go:** add the
+line `SENDING_PROVIDER=smartlead` to `.env` by hand, in the editor, on the
+machine — never through a script, never through this codebase. No tool in
+this repo writes `.env`, and `.env` is never committed; the line lives only
+on the operator's machine (and wherever else `.env` is deployed by hand).
+
+**The property this package proves.** After the flip — by either method —
+`provider.get(dry_run=...)` returns `SmartleadProvider` for **every** caller
+in the codebase, with **no further code change anywhere**. That is true
+because `_REGISTRY` and `PROVIDERS` are the same mapping: `PROVIDERS` is not
+a second list someone could forget to update, it is one dict and `get()`
+reads it. There is exactly one place a new provider name gets taught to the
+system.
+
+**Rollback** is the same one-line change back to `instantly` (env var or
+`.env` line). Instantly history stays fully readable after a rollback —
+`instantly_campaign_id` is never renamed, backfilled, or touched by any
+Smartlead-side write, so old enrollment rows resolve exactly as they did
+before the flip.
+
+### New enrollment fields (WP15)
+
+Dispatch now writes `provider` (select) on **every** new enrollment, and the
+campaign id into that provider's own slug — `smartlead_campaign_id` under
+Smartlead, `instantly_campaign_id` under Instantly. A Smartlead push never
+touches `instantly_campaign_id`; the two id columns never mix on one row.
+
+Consequence worth stating plainly: `push:already_enrolled` **starts empty on
+Smartlead** and refills naturally as enrollments accumulate under the new
+provider. That is by design, not a gap — per design §3.4 it is a self-heal
+for a half-finished run (catches a push that died after the enrollment row
+but before the vendor insert), never a suppression rule, so an empty set on
+day one costs nothing. The real re-touch memory — "has this person already
+been through this use case" — is `use_case_token(campaign_name)`, which reads
+the last slash-token of the campaign name, is id-free, and carries across the
+migration completely untouched: a person blocked from
+`podcast/L4/Owner/11-250/podcast` on Instantly is still blocked from the
+identically-named Smartlead campaign with zero backfill.
+
 ## The Smartlead provider (WP11)
 
 `smartlead.py` is `SmartleadProvider`, the whole `SendingProvider` surface
@@ -284,7 +350,28 @@ load-bearing facts for anyone editing either module:
   shared pool. A Smartlead campaign has no per-campaign BCC and no senders
   of its own, and the copy doc records a sender COUNT (57), not addresses —
   WP12 creates shells and copy, WP13 makes them sendable. **`wp12-verify`'s
-  check stage is empty only after WP13's apply.** Also: WP12 writes the
+  check stage is empty only after WP13's apply.**
+  **Two verdicts, not one (fixed 2026-09-16):** `wp12-verify-adopt` printed
+  `ROUTING TEST FAILED: 35 of 35` when all 35 tab rows were in fact one
+  correctly named campaign apiece with matching copy — the only gap was
+  senders, a `check:not_configured` stop, which answers a different
+  question than routing does. `judge_check`'s per-row order is now strictly
+  identity-and-content-first (id present → campaign exists → name matches
+  → copy matches per variant, `check:variants_mismatch` → required vars
+  present, `check:vars_missing`) with configuration
+  (senders/BCC/plain-text, `check:not_configured`) always LAST — and
+  `campaign_reconcile.routing_verdict(checks)` reads that same stop list
+  twice: ROUTING passes a row on anything up to and including a full pass
+  (a bare `check:not_configured` never fails it — that is exactly what let
+  a routing-correct, not-yet-sendable tab report FAILED); CONFIGURED
+  requires a full pass, same bar `run.failed_checks` always used. Both
+  numbers are printed (`ROUTING TEST PASSED/FAILED` line, `configured: N
+  of 35 (reasons…)` line) and persisted at the report's top level
+  (`report.routing`, `report.configured`, each `{passed, total, reasons}`).
+  The default exit code is unchanged — it still reflects CONFIGURED, so
+  `--apply` readiness is never overstated — but **`--routing-only`** exits
+  0 whenever routing alone is correct, for the e2e test in
+  `context/process/e2e-tests.md`. Also: WP12 writes the
   doc's 09:00–18:00 window on every campaign; the per-campaign `start_hour`
   STAGGER (design §1.5 #34, the concurrent-trigger / account-disconnection
   risk) is WP13's.
@@ -814,12 +901,15 @@ partial state, and enrollment history blocks re-entry.
   `"smartlead"` entry, so `SENDING_PROVIDER=smartlead` still raises
   `ProviderError`.** One line in `provider.py`, which belongs to WP15's
   cutover, not to this unit's file list.
-- **OPEN ISSUE (WP11, flagged for Luka) — `preflight:in_campaign` cannot be
-  added to `reasons.py` yet.** `test_preflight.test_gate_fixture_all_codes_
-  reachable` requires every preflight code to be reachable, and
-  `preflight.judge_lead` still emits the bare code `in_instantly` — the
-  rename needs `preflight.py` and `test_preflight.py` edited in the same
-  package (WP14/WP15).
+- **`preflight:in_campaign` (WP15) is the provider-neutral spelling of "this
+  person is already in a live campaign on this provider."** It replaces
+  `in_instantly` as the code the pipeline actually emits going forward.
+  `preflight:in_instantly` stays in the closed vocabulary — it is never
+  removed — but only so historical run reports (anything written before the
+  cutover) keep parsing; it is never emitted again after the flip. A person
+  whose enrollment already carries a live campaign id for the chosen
+  provider (Smartlead: `smartlead_campaign_id`; Instantly history is not
+  consulted for a Smartlead push) is the one this code stops.
 - **Fixed 2026-09-15 (WP10 review) — `SENDING_PROVIDER` was inert on every
   real entry point; only the Lambda ever read it.** `dispatch.main()`
   (`dispatch execute`, the command the planner's nightly loop and the
@@ -1336,6 +1426,18 @@ partial state, and enrollment history blocks re-entry.
   call, after review.
 
 ## Webhooks, event ingress and the completion sweep (WP14)
+
+**Ingress is the Vercel proxy, not the Lambda Function URL (decision
+2026-09-16 00:23).** Every Smartlead delivery enters through
+`POST https://gtm-ingest.vercel.app/api/webhook?source=smartlead&k=<WEBHOOK_SECRET>`
+— exactly the same public entry point Instantly and HeyReach already use.
+The Lambda's own Function URL is blocked **ACCOUNT-WIDE**: every anonymous
+POST to it returns `403 AccessDeniedException` from AWS before the function
+ever runs, while a SigV4-signed call reaches it fine, which is what proved
+the block is at the account level and not a resource-policy or URL-config
+mistake. Lifting that block is not being pursued — the Vercel proxy is the
+designed path, not a workaround waiting to be replaced. The live subscription
+is Smartlead `855794`, repointed at the Vercel URL.
 
 **1. The route.** `POST /webhook/smartlead?k=<WEBHOOK_SECRET>`, headers
 `X-Smartlead-Signature: sha256=<hex>`, `X-Request-Id`, `X-Webhook-Level`. The

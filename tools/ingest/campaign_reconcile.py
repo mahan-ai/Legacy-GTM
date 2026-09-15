@@ -1340,9 +1340,18 @@ def judge_check(row: TabRow, cid: str, view: CheckView | None, shared_with: int 
                 *, provider_name: str = "instantly",
                 spec: copy_doc.CampaignSpec | None = None,
                 variant_policy: str = "all") -> tuple[str, str]:
-    """`(reason, detail)`; `("", "")` passes. First true reason wins, in the
-    order a human would debug it: does this row name one campaign, is it the
-    right one, is it actually built, and is that campaign fit to send?
+    """`(reason, detail)`; `("", "")` passes. First true reason wins, in
+    IDENTITY-AND-CONTENT-FIRST order (fixed 2026-09-16, the routing/
+    configured split — see `routing_verdict` and CLAUDE.md's "Two
+    verdicts" note): does this row name one campaign, is it the right one,
+    is it actually built, does its copy match the doc per variant, are the
+    required variables present — and only THEN, last, is it configured to
+    send. Every reason up to and including `check:vars_missing`/
+    `check:variants_mismatch` says "this is not the campaign the tab
+    thinks it is"; `check:not_configured` alone says "this is the right
+    campaign, it just can't send mail yet" — which is exactly the
+    distinction `routing_verdict` draws when it decides ROUTING vs
+    CONFIGURED for a row.
 
     `spec`/`variant_policy` are smartlead-only and optional: when given (and
     `view.steps` is non-empty, i.e. a real per-id Smartlead read rather than
@@ -1350,7 +1359,9 @@ def judge_check(row: TabRow, cid: str, view: CheckView | None, shared_with: int 
     diffed against what the copy doc says this row should carry — the
     check-stage half of the multi-variant round trip that `build_
     smartlead_config`/`SmartleadProvider.create_campaign`'s own read-back
-    cover on the apply side."""
+    cover on the apply side. This diff now runs BEFORE the required-variable
+    scan, not after: a copy mismatch is a content defect, not a variable
+    defect, and should be diagnosed first."""
     label = _PROVIDER_LABEL.get(provider_name, provider_name)
     if not cid:
         return "check:missing_id", f"no {label} id in column {id_column(provider_name)}"
@@ -1366,15 +1377,19 @@ def judge_check(row: TabRow, cid: str, view: CheckView | None, shared_with: int 
     blob = view.copy_blob
     if COPY_PENDING in blob:
         return "check:copy_pending", "sequences still carry the placeholder"
-    present = set(VAR_RE.findall(blob))
-    missing = [v for v in expected_vars(row, provider_name) if v not in present]
-    if missing:
-        return "check:vars_missing", ",".join(missing)
     if provider_name == "smartlead" and spec is not None and view.steps:
         expected_steps = _expected_smartlead_steps(spec, variant_policy=variant_policy)
         mismatch = _variants_mismatch(expected_steps, view.steps)
         if mismatch:
             return "check:variants_mismatch", mismatch
+    present = set(VAR_RE.findall(blob))
+    missing = [v for v in expected_vars(row, provider_name) if v not in present]
+    if missing:
+        return "check:vars_missing", ",".join(missing)
+    # Configuration — last, deliberately. A row that reaches here is
+    # already the right campaign with the right copy; whether it can
+    # currently RECEIVE mail (senders/BCC/plain text) is a separate fact
+    # `routing_verdict` never lets break the ROUTING verdict.
     problems = []
     if REQUIRED_BCC not in view.bcc:
         problems.append("bcc_list")
@@ -1457,6 +1472,60 @@ def check_stage(stage, actions: list[Action], by_id: dict[str, CheckView], *,
         results.append({"row": a.row.row, "name": a.row.name, "id": cid,
                         "reason": reason, "detail": detail})
     return results
+
+
+# Any provider — `check:not_configured` is the one stop `judge_check`
+# produces that says "this is the right campaign, it just can't send yet"
+# rather than "this is not one correctly named campaign". Everything else
+# in `VOCABULARY["check"]` is a routing defect.
+_CONFIG_ONLY_REASON = "check:not_configured"
+
+
+def routing_verdict(checks: list[dict]) -> dict[str, dict]:
+    """Two verdicts over the same `check` stage results, not one — the
+    conflation this function exists to undo (2026-09-16). `wp12-verify-
+    adopt` printed `ROUTING TEST FAILED: 35 of 35` when all 35 tab rows
+    were in fact one correctly named campaign apiece, with real matching
+    copy — the only thing missing was senders, a `check:not_configured`
+    stop, which is a READINESS fact, not a ROUTING fact.
+
+        ROUTING     is this tab row one campaign, correctly named, with
+                    copy that matches the doc? `check:not_configured`
+                    alone does not fail this — every other `check:*`
+                    reason does.
+        CONFIGURED  can it also currently receive mail (senders, BCC,
+                    plain text, schedule)? A full pass (`reason == ""`)
+                    is the only thing that satisfies this — the same bar
+                    `run.failed_checks` always used.
+
+    Returns `{"routing": {...}, "configured": {...}}`, each
+    `{"passed", "total", "reasons"}` — `reasons` is a `{code: count}` map
+    of the stop reasons that counted against THAT verdict, so a
+    `check:not_configured` row shows up under `configured.reasons` and
+    never under `routing.reasons`."""
+    total = len(checks)
+    routing_reasons = Counter(c["reason"] for c in checks
+                              if c["reason"] and c["reason"] != _CONFIG_ONLY_REASON)
+    configured_reasons = Counter(c["reason"] for c in checks if c["reason"])
+    routing_failed = sum(routing_reasons.values())
+    configured_failed = sum(configured_reasons.values())
+    return {
+        "routing": {"passed": total - routing_failed, "total": total,
+                   "reasons": dict(routing_reasons)},
+        "configured": {"passed": total - configured_failed, "total": total,
+                       "reasons": dict(configured_reasons)},
+    }
+
+
+def verdict_exit_code(verdict: dict[str, dict], *, routing_only: bool,
+                      balanced: bool = True) -> int:
+    """0 only when the chosen verdict fully passed AND the ledger balanced
+    — an unbalanced ledger is a defect in the tool itself, not a routing or
+    configuration fact, and fails either verdict. `routing_only=True` is
+    `--routing-only`'s exit code for the e2e test: it never fails on a bare
+    `check:not_configured`, the whole reason this function exists."""
+    v = verdict["routing"] if routing_only else verdict["configured"]
+    return 0 if (balanced and v["passed"] == v["total"]) else 1
 
 
 # ────────────────────────────────────────────────────────── stage: orphans
@@ -2912,6 +2981,81 @@ def selftest() -> bool:
     check("re-running dry reproduces the same verdicts for the resolvable rows",
           [dry_after[2], dry_after[3], dry_after[4]], ["", "", ""])
 
+    print("\nrouting vs configured: two verdicts, not one (2026-09-16 — "
+          "wp12-verify-adopt printed ROUTING TEST FAILED 35 of 35 when "
+          "every row was in fact one correctly named campaign with real "
+          "copy, only missing senders)")
+
+    def _rt_name(i: int) -> str:
+        return f"sales/Ops/L2/Manager/11-250/routing-{i:02d}-sl"
+
+    def _rt_row(n: int, name: str, cid: str, vars_: tuple) -> TabRow:
+        r = TabRow(n, name, cid, vars_, "FALSE")
+        r.parts, _ = parse_name(name)
+        return r
+
+    # A fake workspace of 35 campaigns, each correctly named and carrying
+    # real copy (the required var renders in the blob), but with no
+    # senders/BCC/plain-text configured — exactly WP12's real 2026-09-15
+    # state, blocked on WP13's mailbox pool. The row's own `campaign_id`
+    # (column K) already carries the id, so `effective_id` resolves it
+    # with no apply needed.
+    rt_rows = [_rt_row(300 + i, _rt_name(i), f"rt-{i:02d}", ("firstName",))
+              for i in range(1, 36)]
+    rt_actions = [Action(row=r, action="unchanged", campaign_id=r.campaign_id)
+                 for r in rt_rows]
+    rt_by_id = {
+        f"rt-{i:02d}": CheckView(
+            id=f"rt-{i:02d}", name=_rt_name(i), status="DRAFTED",
+            copy_blob='[{"variants": [{"subject": "Hi {{first_name}}", '
+                      '"body": "Body {{first_name}}"}]}]',
+            step_count=1, bcc=(), text_only=False, senders=(), raw={})
+        for i in range(1, 36)
+    }
+    rt_ledger = Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS)
+    rt_checks = check_stage(rt_ledger.stage("check"), rt_actions, rt_by_id,
+                            provider_name="smartlead")
+    check("every one of the 35 fake rows stops check:not_configured "
+          "(no senders — correctly named, correct copy)",
+          {c["reason"] for c in rt_checks}, {"check:not_configured"})
+    rt_verdict = routing_verdict(rt_checks)
+    check("routing: 35 of 35 passed — a bare check:not_configured never "
+          "breaks routing",
+          (rt_verdict["routing"]["passed"], rt_verdict["routing"]["total"]), (35, 35))
+    check("routing carries none of the not_configured stops as reasons",
+          rt_verdict["routing"]["reasons"], {})
+    check("configured: 0 of 35 passed — senders are still missing",
+          (rt_verdict["configured"]["passed"], rt_verdict["configured"]["total"]), (0, 35))
+    check("configured carries all 35 not_configured stops",
+          rt_verdict["configured"]["reasons"], {"check:not_configured": 35})
+    check("exit code without --routing-only is 1 (not configured to send)",
+          verdict_exit_code(rt_verdict, routing_only=False), 1)
+    check("exit code with --routing-only is 0 (routing is fine)",
+          verdict_exit_code(rt_verdict, routing_only=True), 0)
+
+    # One of the 35 has drifted to a different live name — a real routing
+    # defect, not a configuration one.
+    rt_by_id_misnamed = dict(rt_by_id)
+    rt_by_id_misnamed["rt-05"] = dataclasses.replace(
+        rt_by_id["rt-05"], name=_rt_name(5) + "-renamed-by-hand")
+    rt_ledger2 = Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS)
+    rt_checks2 = check_stage(rt_ledger2.stage("check"), rt_actions, rt_by_id_misnamed,
+                             provider_name="smartlead")
+    rt_verdict2 = routing_verdict(rt_checks2)
+    check("one misnamed campaign: routing 34 of 35 passed",
+          (rt_verdict2["routing"]["passed"], rt_verdict2["routing"]["total"]), (34, 35))
+    check("the one routing failure is name_mismatch, counted once",
+          rt_verdict2["routing"]["reasons"], {"check:name_mismatch": 1})
+    check("configured also drops to 33 of 35 — 34 still not_configured, "
+          "1 now name_mismatch instead",
+          (rt_verdict2["configured"]["passed"], rt_verdict2["configured"]["total"]), (0, 35))
+    check("configured reasons show both stop codes",
+          rt_verdict2["configured"]["reasons"],
+          {"check:not_configured": 34, "check:name_mismatch": 1})
+    check("exit code without --routing-only is 1", verdict_exit_code(rt_verdict2, routing_only=False), 1)
+    check("exit code with --routing-only is also 1 — routing itself failed",
+          verdict_exit_code(rt_verdict2, routing_only=True), 1)
+
     return ok
 
 
@@ -2942,6 +3086,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--rename-b-header", action="store_true",
                    help="with --apply on smartlead: rename column B1 to 'instantly_id' "
                         "(default: off; every run prints the current header instead)")
+    p.add_argument("--routing-only", action="store_true",
+                   help="exit code reflects only the ROUTING verdict (35 tab rows = "
+                        "35 correctly named campaigns with matching copy) — a bare "
+                        "check:not_configured never fails it. For the e2e test; the "
+                        "default exit code still reflects the CONFIGURED verdict")
     args = p.parse_args(argv)
 
     if args.selftest:
@@ -3020,6 +3169,7 @@ def main(argv: list[str] | None = None) -> int:
     _print_run(run.actions, run.checks, run.orphans, run.ignored)
     print("\n" + run.ledger.render())
 
+    verdict = routing_verdict(run.checks)
     extra = {
         "provider": provider_name,
         "id_column": id_column(provider_name),
@@ -3042,6 +3192,13 @@ def main(argv: list[str] | None = None) -> int:
         "check": run.checks,
         "orphans": run.orphans,
         "ignored_campaigns": run.ignored,
+        # Two verdicts, not one (2026-09-16) — see `routing_verdict`'s
+        # docstring. `routing` is "35 tab rows = 35 correctly named
+        # campaigns with matching copy"; `configured` additionally
+        # requires senders/BCC/plain text and is the harder bar
+        # `run.failed_checks` always used.
+        "routing": verdict["routing"],
+        "configured": verdict["configured"],
     }
     path, report = write_report(tool=TOOL, label=run_label(args.label, args.apply),
                                 ledger=run.ledger, started=started, ended=now_iso(),
@@ -3049,13 +3206,22 @@ def main(argv: list[str] | None = None) -> int:
                                 directory=runs_dir("ingest"))
     print(f"\nwrote {path}", file=sys.stderr)
 
-    failed = run.failed_checks
-    if failed:
-        print(f"\nROUTING TEST FAILED: {len(failed)} of {len(run.checks)} tab rows are not "
-              f"one correctly named campaign", file=sys.stderr)
+    routing, configured = verdict["routing"], verdict["configured"]
+    if routing["passed"] == routing["total"]:
+        print(f"\nROUTING TEST PASSED: {routing['total']} of {routing['total']} tab rows "
+              f"are one correctly named campaign", file=sys.stderr)
+    else:
+        routing_reasons = ", ".join(f"{r} ({n})" for r, n in sorted(routing["reasons"].items()))
+        print(f"\nROUTING TEST FAILED: {routing['total'] - routing['passed']} of "
+              f"{routing['total']} tab rows are not one correctly named campaign "
+              f"({routing_reasons})", file=sys.stderr)
+    configured_reasons = ", ".join(f"{r} ({n})" for r, n in sorted(configured["reasons"].items()))
+    print(f"configured: {configured['passed']} of {configured['total']} rows"
+          + (f" ({configured_reasons})" if configured_reasons else ""), file=sys.stderr)
     if not report["balanced"]:
         print("\nLEDGER DID NOT BALANCE", file=sys.stderr)
-    return 1 if (failed or not report["balanced"]) else 0
+    return verdict_exit_code(verdict, routing_only=args.routing_only,
+                             balanced=report["balanced"])
 
 
 if __name__ == "__main__":
