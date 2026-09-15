@@ -19,6 +19,7 @@ should become), because the two are easy to confuse and the gap is the work.
 | 5 | Personalize | `05-personalize.md` | rules built as skills, run by hand four times; tool designed |
 | 6 | Instantly, the dispatch | `06-instantly-dispatch.md` | built; capacity and lead-cap checks, seed step and write-back designed |
 | 8 | The whole loop, run end to end | `08-whole-loop-run.md` | the WP8 chain, funnel table, the go gate |
+| 10 | Smartlead migration | `10-smartlead-migration.md` | provider layer, the six packages WP10–WP15, cutover checklist; sending runs on Smartlead from 2026-09-16 |
 | 9 | Operating the loop as an agent | `09-agent-operator.md` | how a Claude Code swarm runs the day: `workflows/daily-loop.js`, batches of 25 until the KPI |
 | 7 | Post-reply system | later | replies to humans, bounces, unsubscribes, deals |
 | 8 | 3-week account sweep | later | state machine and refill |
@@ -59,3 +60,4 @@ All decisions with their date: `decisions.md`.
 
 10. **Batches of 25 accounts, no more** (Luka, 2026-09-15). The day's KPI is the P per lane in the planner sheet; the loop works it 25 accounts at a time and repeats until E reaches P or supply runs out. Never a bigger batch, however far behind the KPI.
 11. **Four emailable people per account, about 100 contacts per batch** (Luka, 2026-09-15). A batch that pushes 21 is a defect, not a supply fact: the finder keeps enough candidates and the loop refills every picked account to 4 before dispatch.
+12. **Smartlead is the sending provider; Instantly is history** (Luka, 2026-09-15). All 35 campaigns live in Smartlead with the tab's exact names and the copy doc's verbatim copy, every A/B variant included, plain text, day 0/3/8. No write of any kind goes to Instantly again. Webhooks enter through the Vercel proxy (`/api/webhook?source=smartlead`), not the Lambda URL. `SENDING_PROVIDER=smartlead` selects the provider; dry run stays the default and `--apply` needs the approval in `decisions.md`.
