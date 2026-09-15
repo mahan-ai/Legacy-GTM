@@ -4,10 +4,15 @@ only:
 
     python3 -m tools.finder.test_convention_verify
 
-`FakeApify` replays the two recorded fixtures
-(`fixtures/apify_verify_vulnv.json`, `fixtures/apify_catchall_sumitr.json`),
-filtering each call down to the rows the request actually asked about — the
-same way the real Apify dataset only ever answers the batch it was given.
+`FakeApify` replays the recorded vulnv fixture
+(`fixtures/apify_verify_vulnv.json`), filtering each call down to the rows
+the request actually asked about — the same way the real Apify dataset only
+ever answers the batch it was given. Since 2026-09-15 the catch-all control
+is a vulnv call too (three random garbage locals per domain), so `FakeApify`
+also answers any address it has no fixture row for out of
+`garbage_verdicts`, keyed by domain — that is what lets a test say "this
+domain rejects garbage" or "this domain accepts everything" without a
+recorded row per random local.
 `Stage` and `REASONS`/`FLAGS` are the real ones from `tools/ingest/ledger.py`
 and `tools/finder/reasons.py` (both tool-agnostic / data-only, so importing
 them isn't a network or ingest dependency), and `Budget` is the real one
@@ -23,7 +28,8 @@ import sys
 from ..ingest.ledger import Ledger, LedgerError
 from .budget import Budget
 from .config import load as load_config
-from .convention import PATTERNS, apply_convention, build, learn, probe_catch_all
+from .convention import (CONTROL_LOCALS, PATTERNS, apply_convention, build,
+                          garbage_locals, learn, probe_catch_all)
 from .models import Account, ApifyRun, Person
 from .reasons import FLAGS, REASONS
 from .verify import verify
@@ -58,10 +64,16 @@ class FakeApify:
     rung was, or wasn't, actually spent."""
 
     def __init__(self, usd_per_email: float = 0.002, *, fail_actor_substring: str | None = None,
-                 fail_status: str = 'FAILED') -> None:
+                 fail_status: str = 'FAILED',
+                 garbage_verdicts: dict[str, str] | None = None) -> None:
         self.calls: list[tuple[str, dict]] = []
         self._verify_rows = _load('apify_verify_vulnv.json')
-        self._catchall_rows = _load('apify_catchall_sumitr.json')
+        # domain -> 'valid' | 'invalid' | 'missing' | 'error', the answer
+        # this fake gives for any address with no recorded fixture row —
+        # i.e. the catch-all control's random garbage locals. 'missing'
+        # returns no row at all (the join comes up empty); 'error' returns a
+        # row carrying an `error`, which `_vulnv_verdict` reads as unknown.
+        self.garbage_verdicts = dict(garbage_verdicts or {})
         self.usd_per_email = usd_per_email
         # a real run's `usageTotalUsd`/`items` are exactly this shape on a
         # FAILED/TIMED-OUT/ABORTED/ERROR run too — spent money, no rows —
@@ -77,11 +89,24 @@ class FakeApify:
                              usd=round(self.usd_per_email * len(emails), 4),
                              error='synthetic failure for a test')
         if 'vulnv' in actor:
-            items = [r for r in self._verify_rows
-                     if (r.get('input_email') or '').strip().lower() in emails]
-        elif 'sumitr' in actor:
-            items = [r for r in self._catchall_rows
-                     if (r.get('email') or '').strip().lower() in emails]
+            recorded = {(r.get('input_email') or '').strip().lower(): r
+                        for r in self._verify_rows}
+            items = []
+            for address in sorted(emails):
+                row = recorded.get(address)
+                if row is not None:
+                    items.append(row)
+                    continue
+                verdict = self.garbage_verdicts.get(address.rsplit('@', 1)[-1])
+                if verdict in (None, 'missing'):
+                    continue  # no row at all — the join comes up empty
+                if verdict == 'error':
+                    items.append({'input_email': address, 'checked': True,
+                                  'status': None, 'error': 'synthetic probe error'})
+                else:
+                    items.append({'input_email': address, 'checked': True,
+                                  'status': verdict, 'is_valid': verdict == 'valid',
+                                  'provider': 'fake', 'error': None})
         else:
             items = []
         return ApifyRun(actor=actor, status='SUCCEEDED', items=items,
@@ -390,42 +415,193 @@ def test_verify_catch_all_probe_failed_withholds_verified_stamp() -> None:
 
 # --------------------------------------------------- probe_catch_all + e2e
 
-def test_probe_catch_all() -> None:
-    budget = _budget()
-    apify = FakeApify()
-    result = probe_catch_all(
-        ['acme.com', 'catchall-realty.com', 'brightpm.com', 'altflag.com', 'nomx.com'],
-        apify=apify, config=_config(), budget=budget)
-    check('mailbox_not_found -> No', result['acme.com'], 'No')
-    check('sub_status catch_all -> Yes', result['catchall-realty.com'], 'Yes')
-    check('smtp_timeout -> Unknown (retry list, not a verdict)', result['brightpm.com'], 'Unknown')
-    check('checks.catch_all True -> Yes even when status is valid',
-          result['altflag.com'], 'Yes')
-    check('no MX -> Unknown (retry list, not a verdict)', result['nomx.com'], 'Unknown')
-    check('one batched call', len(apify.calls), 1)
-    check('charged once for the whole batch', budget.by_kind.get('catch_all_probe', 0.0) > 0, True)
+def test_garbage_locals_are_random_and_the_right_shape() -> None:
+    locals_a = garbage_locals()
+    locals_b = garbage_locals()
+    check('three control locals by default', len(locals_a), CONTROL_LOCALS)
+    check('twelve lowercase letters each',
+          all(len(l) == 12 and l.isalpha() and l.islower() for l in locals_a), True)
+    check('three distinct locals in one draw', len(set(locals_a)), CONTROL_LOCALS)
+    check('a second draw is a different set', locals_a == locals_b, False)
 
+
+def test_probe_catch_all_garbage_rejected_is_not_catch_all() -> None:
+    """The 2026-09-15 cohort's exact shape: the domain rejects mailboxes
+    nobody owns, so it is NOT accept-all however loudly any other actor
+    says otherwise. `sumitr_mardy~email-verifier` is never called."""
+    budget = _budget()
+    apify = FakeApify(garbage_verdicts={'renewinginc.com': 'invalid'})
+    result = probe_catch_all(['renewinginc.com'], apify=apify, config=_config(),
+                              budget=budget)
+    check('garbage rejected -> No', result, {'renewinginc.com': 'No'})
+    check('one batched call, to vulnv and nothing else',
+          [actor for actor, _ in apify.calls], ['vulnv~email-validator'])
+    check('three garbage addresses sent', len(apify.calls[0][1]['emails']), CONTROL_LOCALS)
+    check('every control address is on the probed domain',
+          {e.rsplit('@', 1)[1] for e in apify.calls[0][1]['emails']}, {'renewinginc.com'})
+    check('charged three checks, not one',
+          round(budget.by_kind.get('catch_all_probe', 0.0), 4),
+          round(_config()['unit_cost_usd']['catch_all_probe'] * CONTROL_LOCALS, 4))
+
+
+def test_probe_catch_all_garbage_accepted_is_catch_all() -> None:
+    budget = _budget()
+    apify = FakeApify(garbage_verdicts={'catchall-realty.com': 'valid'})
+    result = probe_catch_all(['catchall-realty.com'], apify=apify, config=_config(),
+                              budget=budget)
+    check('all three garbage accepted -> Yes', result, {'catchall-realty.com': 'Yes'})
+
+
+def test_probe_catch_all_vulnv_error_is_unknown_not_a_verdict() -> None:
+    budget = _budget()
+    apify = FakeApify(garbage_verdicts={'flaky.com': 'error', 'silent.com': 'missing'})
+    result = probe_catch_all(['flaky.com', 'silent.com'], apify=apify, config=_config(),
+                              budget=budget)
+    check('vulnv errored on the control -> Unknown, never Yes or No',
+          result, {'flaky.com': 'Unknown', 'silent.com': 'Unknown'})
+
+
+def test_probe_catch_all_one_rejection_out_of_three_is_enough() -> None:
+    """A server that discriminates on even one address of three is not
+    accept-all — `No` wins over any number of accepts, and over an
+    inconclusive row. This is the mixed case the cohort's per-account notes
+    describe (`rkoelbel@` rejected, `bkoelbel@` accepted for one man)."""
+
+    class MixedApify(FakeApify):
+        def run_actor(self, actor, input):
+            self.calls.append((actor, dict(input)))
+            addresses = sorted((e or '').strip().lower() for e in input.get('emails', []))
+            verdicts = ['valid', 'invalid', None]  # None -> no row at all
+            items = []
+            for address, verdict in zip(addresses, verdicts):
+                if verdict is None:
+                    continue
+                items.append({'input_email': address, 'checked': True,
+                              'status': verdict, 'is_valid': verdict == 'valid',
+                              'provider': 'fake', 'error': None})
+            return ApifyRun(actor=actor, status='SUCCEEDED', items=items,
+                             usd=round(0.002 * len(addresses), 4))
+
+    result = probe_catch_all(['mixed.com'], apify=MixedApify(), config=_config(),
+                              budget=_budget())
+    check('one invalid among three -> No', result, {'mixed.com': 'No'})
+
+
+def test_probe_catch_all_records_its_evidence() -> None:
+    evidence: dict = {}
+    probe_catch_all(['renewinginc.com'], apify=FakeApify(
+        garbage_verdicts={'renewinginc.com': 'invalid'}), config=_config(),
+        budget=_budget(), evidence=evidence)
+    check('evidence keyed by domain', list(evidence), ['renewinginc.com'])
+    check('evidence carries the three addresses actually sent',
+          len(evidence['renewinginc.com']['addresses']), CONTROL_LOCALS)
+    check('evidence carries the three verdicts',
+          evidence['renewinginc.com']['verdicts'], ['invalid'] * CONTROL_LOCALS)
+
+
+def test_probe_catch_all_budget_gate() -> None:
     over_cap = _budget(cap_usd=0.0)
-    apify2 = FakeApify()
+    apify = FakeApify()
     check('over cap returns {} and spends nothing',
-          probe_catch_all(['acme.com'], apify=apify2, config=_config(), budget=over_cap), {})
-    check('over cap makes no call', apify2.calls, [])
+          probe_catch_all(['acme.com'], apify=apify, config=_config(), budget=over_cap), {})
+    check('over cap makes no call', apify.calls, [])
+
+    # the gate must price all three checks, not one: a cap with room for a
+    # single check is NOT room for a control.
+    one_check = _budget(cap_usd=_config()['unit_cost_usd']['catch_all_probe'])
+    apify2 = FakeApify()
+    check('a cap with room for one check refuses the three-check control',
+          probe_catch_all(['acme.com'], apify=apify2, config=_config(), budget=one_check), {})
+    check('and makes no call', apify2.calls, [])
 
 
 def test_probe_catch_all_failed_run_never_reads_as_not_catch_all() -> None:
-    # A FAILED/TIMED-OUT/ABORTED/ERROR probe run also comes back with
-    # `items=[]` — the exact shape a SUCCEEDED-but-found-nothing run has.
-    # Returning `{}` here would be silently indistinguishable from "none of
-    # these domains are catch-all", and every one of them would default
-    # straight to a binary Verified stamp downstream.
+    # A FAILED/TIMED-OUT/ABORTED/ERROR control run also comes back with
+    # `items=[]` — the exact shape a SUCCEEDED run has when nothing joined
+    # back. Returning `{}` here would be silently indistinguishable from
+    # "none of these domains are catch-all", and every one of them would
+    # default straight to a binary Verified stamp downstream.
     budget = _budget()
-    apify = FakeApify(fail_actor_substring='sumitr')
+    apify = FakeApify(fail_actor_substring='vulnv')
     result = probe_catch_all(['acme.com', 'brightpm.com'], apify=apify,
                               config=_config(), budget=budget)
-    check('failed probe run: every requested domain reads Error, not absent',
+    check('failed control run: every requested domain reads Error, not absent',
           result, {'acme.com': 'Error', 'brightpm.com': 'Error'})
-    check('failed probe run: still charged (the run really did spend)',
+    check('failed control run: still charged (the run really did spend)',
           budget.by_kind.get('catch_all_probe', 0.0) > 0, True)
+
+
+# -------------------------------------- detection -> a person's own grade
+
+def test_control_rejects_garbage_so_the_person_is_verified() -> None:
+    """The regression lock on the 2026-09-15 mislabel: a domain whose
+    control rejects garbage is not catch-all, and a person there whose own
+    address vulnv calls 'valid' is Verified — NOT Catch-all, and not capped
+    at one send a cycle."""
+    domain = 'brightpm.com'
+    control = probe_catch_all([domain], apify=FakeApify(garbage_verdicts={domain: 'invalid'}),
+                               config=_config(), budget=_budget())
+    check('control: not catch-all', control[domain], 'No')
+
+    stage = _ledger().stage('verify')
+    person = _person(_account(domain), 'Carlos', 'Diaz', email='carlos.diaz@brightpm.com')
+    passed = verify([person], stage, apify=FakeApify(), config=_config(),
+                     budget=_budget(), catch_all=control)
+    check('person passes the ledger', passed, [person])
+    check('person is Verified, not Catch-all', person.email_verification, 'Verified')
+    check('person is benched', person.bench, True)
+    check('no catch-all flag on a settled domain', stage._flags, [])
+    check('balances', balanced(stage), True)
+
+
+def test_control_accepts_garbage_so_the_person_is_catch_all() -> None:
+    domain = 'catchall-realty.com'
+    control = probe_catch_all([domain], apify=FakeApify(garbage_verdicts={domain: 'valid'}),
+                               config=_config(), budget=_budget())
+    check('control: accept-all', control[domain], 'Yes')
+
+    stage = _ledger().stage('verify')
+    person = _person(_account(domain), 'Amy', 'Chen', email='amy.chen@catchall-realty.com')
+    passed = verify([person], stage, apify=FakeApify(), config=_config(),
+                     budget=_budget(), catch_all=control)
+    check('no ledger pass on a catch-all row', passed, [])
+    check('person is Catch-all', person.email_verification, 'Catch-all')
+    check('still benched and still sent', person.bench, True)
+    check('stop reason', stage._stopped[0].reason, 'verify:catch_all')
+    check('balances', balanced(stage), True)
+
+
+def test_control_unknown_keeps_vulnvs_verdict_with_a_flag() -> None:
+    """vulnv errored on the control, so the domain's state is genuinely
+    unsettled. That says nothing about whether THIS person's mailbox
+    exists, so the person keeps vulnv's own verdict on their own address —
+    and carries a flag saying the domain was never settled."""
+    domain = 'brightpm.com'
+    control = probe_catch_all([domain], apify=FakeApify(garbage_verdicts={domain: 'error'}),
+                               config=_config(), budget=_budget())
+    check('control: unknown', control[domain], 'Unknown')
+
+    stage = _ledger().stage('verify')
+    person = _person(_account(domain), 'Carlos', 'Diaz', email='carlos.diaz@brightpm.com')
+    passed = verify([person], stage, apify=FakeApify(), config=_config(),
+                     budget=_budget(), catch_all=control)
+    check('vulnv said valid, so the person is Verified', person.email_verification, 'Verified')
+    check('and passes the ledger — an unsettled domain is not a stop', passed, [person])
+    check('flagged, not stopped',
+          [f.reason for f in stage._flags], ['verify:catch_all_unknown'])
+    check('nothing stopped', stage._stopped, [])
+    check('balances', balanced(stage), True)
+
+    # the same unsettled domain never upgrades an invalid address either
+    stage2 = _ledger().stage('verify')
+    bad = _person(_account('acme.com'), 'Jane', 'Doe', email='jdoe@acme.com')
+    verify([bad], stage2, apify=FakeApify(), config=_config(), budget=_budget(),
+           catch_all={'acme.com': 'Unknown'})
+    check('an invalid address stays Invalid on an unsettled domain',
+          bad.email_verification, 'Invalid')
+    check('and still carries the flag',
+          [f.reason for f in stage2._flags], ['verify:catch_all_unknown'])
+    check('balances', balanced(stage2), True)
 
 
 def test_catch_all_then_verify_end_to_end() -> None:
@@ -500,8 +676,17 @@ def main() -> int:
         test_verify_budget_exceeded,
         test_verify_run_failure_stops_everyone_verify_error,
         test_verify_catch_all_probe_failed_withholds_verified_stamp,
-        test_probe_catch_all,
+        test_garbage_locals_are_random_and_the_right_shape,
+        test_probe_catch_all_garbage_rejected_is_not_catch_all,
+        test_probe_catch_all_garbage_accepted_is_catch_all,
+        test_probe_catch_all_vulnv_error_is_unknown_not_a_verdict,
+        test_probe_catch_all_one_rejection_out_of_three_is_enough,
+        test_probe_catch_all_records_its_evidence,
+        test_probe_catch_all_budget_gate,
         test_probe_catch_all_failed_run_never_reads_as_not_catch_all,
+        test_control_rejects_garbage_so_the_person_is_verified,
+        test_control_accepts_garbage_so_the_person_is_catch_all,
+        test_control_unknown_keeps_vulnvs_verdict_with_a_flag,
         test_catch_all_then_verify_end_to_end,
         test_waterfall_contract,
     ):

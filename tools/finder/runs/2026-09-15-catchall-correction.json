@@ -1,0 +1,664 @@
+{
+ "tool": "finder",
+ "run_id": "2026-09-15-catchall-correction",
+ "label": "catchall-correction",
+ "started": "2026-09-15T13:00:39Z",
+ "ended": "2026-09-15T13:03:54Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "companies",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 10.406
+  },
+  {
+   "name": "people",
+   "arrived": 47,
+   "passed": 47,
+   "stopped": [],
+   "flags": [],
+   "seconds": 174.916
+  }
+ ],
+ "cost": {
+  "cap_usd": 1.0,
+  "spent_usd": 0.0001,
+  "by_kind": {
+   "verify": 0.0001
+  }
+ },
+ "timings": {
+  "total_seconds": 185.322,
+  "by_stage": {
+   "companies": 10.406,
+   "people": 174.916
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "why": "sumitr_mardy~email-verifier called all five accept-all; vulnv rejected all 15 garbage locals on the same five. Not catch-all. See 2026-09-15-catchall-step0.json.",
+  "cohort": [
+   "renewinginc.com",
+   "burkelycommunities.com",
+   "tamresidential.com",
+   "newportpacific.com",
+   "koelbelco.com"
+  ],
+  "companies": [
+   {
+    "domain": "renewinginc.com",
+    "record_id": "0da96d5a-46cb-4ab1-9146-36a533d5da74",
+    "catch_all_before": "Yes",
+    "catch_all_after": "No"
+   },
+   {
+    "domain": "burkelycommunities.com",
+    "record_id": "178fc20c-e70d-4aa0-b83e-7d34e29e202a",
+    "catch_all_before": "Yes",
+    "catch_all_after": "No"
+   },
+   {
+    "domain": "tamresidential.com",
+    "record_id": "241294fd-cef8-4610-9765-c8a88af0687a",
+    "catch_all_before": "Yes",
+    "catch_all_after": "No"
+   },
+   {
+    "domain": "newportpacific.com",
+    "record_id": "00a848fc-6fde-4cde-8e3e-2988302e328b",
+    "catch_all_before": "Yes",
+    "catch_all_after": "No"
+   },
+   {
+    "domain": "koelbelco.com",
+    "record_id": "1f2559af-83c2-4df2-94f7-fb8c69e7760c",
+    "catch_all_before": "Yes",
+    "catch_all_after": "No"
+   }
+  ],
+  "people": [
+   {
+    "record_id": "00a14424-450d-41e0-9c89-c3ad3d480181",
+    "domain": "tamresidential.com",
+    "name": "Elizabeth Mitchell",
+    "email": "elizabeth.mitchell@tamresidential.com",
+    "before": "Catch-all",
+    "verdict": "valid",
+    "after": "Verified",
+    "verification_date": "2026-09-15T13:01:06.413766593Z",
+    "read_back": "Verified"
+   },
+   {
+    "record_id": "018c0d3d-1177-421c-8f81-ba07ad1f1608",
+    "domain": "renewinginc.com",
+    "name": "Cheri Steele",
+    "email": "cheris@renewinginc.com",
+    "before": "Catch-all",
+    "verdict": "valid",
+    "after": "Verified",
+    "verification_date": "2026-09-15T13:01:09.340383722Z",
+    "read_back": "Verified"
+   },
+   {
+    "record_id": "08114aca-c489-4978-9b62-057d1d1a96a5",
+    "domain": "renewinginc.com",
+    "name": "Erin Hight",
+    "email": "erinh@renewinginc.com",
+    "before": "Catch-all",
+    "verdict": "valid",
+    "after": "Verified",
+    "verification_date": "2026-09-15T13:01:11.332423616Z",
+    "read_back": "Verified"
+   },
+   {
+    "record_id": "08ad7732-3c83-442e-880e-22a8a7b5bbdf",
+    "domain": "burkelycommunities.com",
+    "name": "Michelle Shinault",
+    "email": "michelle@burkelycommunities.com",
+    "before": "Catch-all",
+    "verdict": "valid",
+    "after": "Verified",
+    "verification_date": "2026-09-15T13:01:12.830002275Z",
+    "read_back": "Verified"
+   },
+   {
+    "record_id": "09df60bc-3589-4cb1-b0a8-e4a11c54527a",
+    "domain": "burkelycommunities.com",
+    "name": "R Kelly",
+    "email": "rsk@burkelycommunities.com",
+    "before": "Catch-all",
+    "verdict": "valid",
+    "after": "Verified",
+    "verification_date": "2026-09-15T13:01:14.794148870Z",
+    "read_back": "Verified"
+   },
+   {
+    "record_id": "124dcab5-78f3-4831-81eb-d623229db6fa",
+    "domain": "renewinginc.com",
+    "name": "Stori M",
+    "email": "sm@renewinginc.com",
+    "before": "Catch-all",
+    "verdict": "valid",
+    "after": "Verified",
+    "verification_date": "2026-09-15T13:01:16.248210210Z",
+    "read_back": "Verified"
+   },
+   {
+    "record_id": "1254e512-34ad-40a0-9b18-553f3c025a62",
+    "domain": "renewinginc.com",
+    "name": "Veronica Holiday",
+    "email": "veronicah@renewinginc.com",
+    "before": "Catch-all",
+    "verdict": "valid",
+    "after": "Verified",
+    "verification_date": "2026-09-15T13:01:18.310601142Z",
+    "read_back": "Verified"
+   },
+   {
+    "record_id": "145c06b1-7abc-47e3-95ad-fbd4a66ed663",
+    "domain": "burkelycommunities.com",
+    "name": "Mark Everhart",
+    "email": "mark@burkelycommunities.com",
+    "before": "Catch-all",
+    "verdict": "valid",
+    "after": "Verified",
+    "verification_date": "2026-09-15T13:01:19.574778723Z",
+    "read_back": "Verified"
+   },
+   {
+    "record_id": "16c105fc-bc0c-4595-8618-12601e405d6d",
+    "domain": "burkelycommunities.com",
+    "name": "Carrie Langley",
+    "email": "carrie@burkelycommunities.com",
+    "before": "Catch-all",
+    "verdict": "valid",
+    "after": "Verified",
+    "verification_date": "2026-09-15T13:01:20.947878043Z",
+    "read_back": "Verified"
+   },
+   {
+    "record_id": "17f60baa-719d-4f1d-ac4b-601ae6a5026e",
+    "domain": "newportpacific.com",
+    "name": "Mike Sullivan",
+    "email": "mike@newportpacific.com",
+    "before": "Catch-all",
+    "verdict": "valid",
+    "after": "Verified",
+    "verification_date": "2026-09-15T13:01:22.770808476Z",
+    "read_back": "Verified"
+   },
+   {
+    "record_id": "18e7d117-7c2d-4440-a0b8-50b898d63e25",
+    "domain": "koelbelco.com",
+    "name": "Luke Cannon",
+    "email": "lcannon@koelbelco.com",
+    "before": "Catch-all",
+    "verdict": "valid",
+    "after": "Verified",
+    "verification_date": "2026-09-15T13:01:24.003470612Z",
+    "read_back": "Verified"
+   },
+   {
+    "record_id": "192d9318-e94e-4299-b301-b6405600ab60",
+    "domain": "newportpacific.com",
+    "name": "Nicole Henry",
+    "email": "nicole.henry@newportpacific.com",
+    "before": "Catch-all",
+    "verdict": "valid",
+    "after": "Verified",
+    "verification_date": "2026-09-15T13:01:25.775886333Z",
+    "read_back": "Verified"
+   },
+   {
+    "record_id": "3a0a8d14-4341-4d37-b73f-4e7aac1be021",
+    "domain": "koelbelco.com",
+    "name": "Robert Koelbel",
+    "email": "bkoelbel@koelbelco.com",
+    "before": "Catch-all",
+    "verdict": "valid",
+    "after": "Verified",
+    "verification_date": "2026-09-15T13:01:26.894414893Z",
+    "read_back": "Verified"
+   },
+   {
+    "record_id": "465d2ec4-6a60-4197-9519-f0ea9e2937f0",
+    "domain": "koelbelco.com",
+    "name": "Taylor Cox",
+    "email": "tcox@koelbelco.com",
+    "before": "Catch-all",
+    "verdict": "valid",
+    "after": "Verified",
+    "verification_date": "2026-09-15T13:01:29.506243526Z",
+    "read_back": "Verified"
+   },
+   {
+    "record_id": "47a57f80-1126-4291-b9f1-431779f09257",
+    "domain": "newportpacific.com",
+    "name": "Karri Seeds",
+    "email": "karri.seeds@newportpacific.com",
+    "before": "Catch-all",
+    "verdict": "valid",
+    "after": "Verified",
+    "verification_date": "2026-09-15T13:01:31.273418014Z",
+    "read_back": "Verified"
+   },
+   {
+    "record_id": "55083bc0-a739-478a-af0f-a12b70ca61a4",
+    "domain": "renewinginc.com",
+    "name": "Ethan Fernhaber",
+    "email": "ethan@renewinginc.com",
+    "before": "Catch-all",
+    "verdict": "valid",
+    "after": "Verified",
+    "verification_date": "2026-09-15T13:01:33.632162044Z",
+    "read_back": "Verified"
+   },
+   {
+    "record_id": "5b638c93-767a-4d53-a3da-9d75c56ba582",
+    "domain": "tamresidential.com",
+    "name": "Natalie Griego",
+    "email": "natalie.griego@tamresidential.com",
+    "before": "Catch-all",
+    "verdict": "valid",
+    "after": "Verified",
+    "verification_date": "2026-09-15T13:01:38.819737805Z",
+    "read_back": "Verified"
+   },
+   {
+    "record_id": "5b7640a7-0a18-42a2-a362-20041c494237",
+    "domain": "burkelycommunities.com",
+    "name": "Terrence Dawson",
+    "email": "terrence@burkelycommunities.com",
+    "before": "Catch-all",
+    "verdict": "valid",
+    "after": "Verified",
+    "verification_date": "2026-09-15T13:01:40.968927552Z",
+    "read_back": "Verified"
+   },
+   {
+    "record_id": "5d609121-e498-47a3-bf25-910fb042deec",
+    "domain": "renewinginc.com",
+    "name": "Matt Philpott",
+    "email": "mattp@renewinginc.com",
+    "before": "Catch-all",
+    "verdict": "valid",
+    "after": "Verified",
+    "verification_date": "2026-09-15T13:01:42.894374802Z",
+    "read_back": "Verified"
+   },
+   {
+    "record_id": "6971dfcf-b3ec-405c-ab03-201cfeef7844",
+    "domain": "koelbelco.com",
+    "name": "Trevor Corbin",
+    "email": "tcorbin@koelbelco.com",
+    "before": "Catch-all",
+    "verdict": "valid",
+    "after": "Verified",
+    "verification_date": "2026-09-15T13:01:45.615536513Z",
+    "read_back": "Verified"
+   },
+   {
+    "record_id": "726ca8f6-5e06-4fb0-bdd6-488b317bbf95",
+    "domain": "burkelycommunities.com",
+    "name": "Lori Meredith",
+    "email": "lori@burkelycommunities.com",
+    "before": "Catch-all",
+    "verdict": "valid",
+    "after": "Verified",
+    "verification_date": "2026-09-15T13:01:48.389895522Z",
+    "read_back": "Verified"
+   },
+   {
+    "record_id": "79344496-1343-4f16-aa36-c68855573948",
+    "domain": "renewinginc.com",
+    "name": "Kelsi Garrison",
+    "email": "kelsig@renewinginc.com",
+    "before": "Catch-all",
+    "verdict": "valid",
+    "after": "Verified",
+    "verification_date": "2026-09-15T13:01:50.785099175Z",
+    "read_back": "Verified"
+   },
+   {
+    "record_id": "7e1864df-fb5f-4b99-b2b6-01f3d0d7f973",
+    "domain": "tamresidential.com",
+    "name": "Dara Vaziri",
+    "email": "dara.vaziri@tamresidential.com",
+    "before": "Catch-all",
+    "verdict": "valid",
+    "after": "Verified",
+    "verification_date": "2026-09-15T13:01:51.834159430Z",
+    "read_back": "Verified"
+   },
+   {
+    "record_id": "7e5eb484-9aef-4fda-b619-4852553bff76",
+    "domain": "koelbelco.com",
+    "name": "Ryan Williams",
+    "email": "rwilliams@koelbelco.com",
+    "before": "Catch-all",
+    "verdict": "valid",
+    "after": "Verified",
+    "verification_date": "2026-09-15T13:01:54.240901769Z",
+    "read_back": "Verified"
+   },
+   {
+    "record_id": "8dc3e0d6-ea7f-42cf-92a6-b27da0a451b4",
+    "domain": "burkelycommunities.com",
+    "name": "Ashley Kennedy",
+    "email": "ashley@burkelycommunities.com",
+    "before": "Catch-all",
+    "verdict": "valid",
+    "after": "Verified",
+    "verification_date": "2026-09-15T13:01:55.023397555Z",
+    "read_back": "Verified"
+   },
+   {
+    "record_id": "8fae2a3a-bf39-4f70-b514-b0d71be8928a",
+    "domain": "newportpacific.com",
+    "name": "Jessica Macias",
+    "email": "jessica.macias@newportpacific.com",
+    "before": "Catch-all",
+    "verdict": "valid",
+    "after": "Verified",
+    "verification_date": "2026-09-15T13:01:57.280924469Z",
+    "read_back": "Verified"
+   },
+   {
+    "record_id": "94738e37-593f-4aaf-9ed0-fcf3a0030bb6",
+    "domain": "tamresidential.com",
+    "name": "Holly Thall",
+    "email": "holly.thall@tamresidential.com",
+    "before": "Catch-all",
+    "verdict": "valid",
+    "after": "Verified",
+    "verification_date": "2026-09-15T13:01:59.984330341Z",
+    "read_back": "Verified"
+   },
+   {
+    "record_id": "98ae140a-9c11-4ff2-8589-e16430968360",
+    "domain": "tamresidential.com",
+    "name": "William Ballew",
+    "email": "william.ballew@tamresidential.com",
+    "before": "Catch-all",
+    "verdict": "valid",
+    "after": "Verified",
+    "verification_date": "2026-09-15T13:02:01.796279463Z",
+    "read_back": "Verified"
+   },
+   {
+    "record_id": "9d30f547-fffc-4f8c-a639-b7c893211850",
+    "domain": "renewinginc.com",
+    "name": "Chase Farley",
+    "email": "chasef@renewinginc.com",
+    "before": "Catch-all",
+    "verdict": "valid",
+    "after": "Verified",
+    "verification_date": "2026-09-15T13:02:03.694708410Z",
+    "read_back": "Verified"
+   },
+   {
+    "record_id": "a3df79f7-4702-4125-85ec-a91c2ab08832",
+    "domain": "koelbelco.com",
+    "name": "Dean Koelbel",
+    "email": "dkoelbel@koelbelco.com",
+    "before": "Catch-all",
+    "verdict": "valid",
+    "after": "Verified",
+    "verification_date": "2026-09-15T13:02:04.622652842Z",
+    "read_back": "Verified"
+   },
+   {
+    "record_id": "a6bfb594-18a2-42aa-8aed-a312a22f13fa",
+    "domain": "burkelycommunities.com",
+    "name": "Kyra Petty",
+    "email": "kyra@burkelycommunities.com",
+    "before": "Catch-all",
+    "verdict": "valid",
+    "after": "Verified",
+    "verification_date": "2026-09-15T13:02:06.489492656Z",
+    "read_back": "Verified"
+   },
+   {
+    "record_id": "aa699c55-de2d-4292-91f2-d858dd558c6e",
+    "domain": "renewinginc.com",
+    "name": "Steve Jackson",
+    "email": "stevej@renewinginc.com",
+    "before": "Catch-all",
+    "verdict": "valid",
+    "after": "Verified",
+    "verification_date": "2026-09-15T13:02:28.501258483Z",
+    "read_back": "Verified"
+   },
+   {
+    "record_id": "ab3c0d2d-7126-451f-9d68-d73e21501cec",
+    "domain": "tamresidential.com",
+    "name": "Lara Stoughton",
+    "email": "lara.stoughton@tamresidential.com",
+    "before": "Catch-all",
+    "verdict": "valid",
+    "after": "Verified",
+    "verification_date": "2026-09-15T13:02:29.638363125Z",
+    "read_back": "Verified"
+   },
+   {
+    "record_id": "ad2ac163-da1a-4f96-b642-590d3e4a5884",
+    "domain": "koelbelco.com",
+    "name": "Christina Peacock",
+    "email": "cpeacock@koelbelco.com",
+    "before": "Catch-all",
+    "verdict": "valid",
+    "after": "Verified",
+    "verification_date": "2026-09-15T13:02:36.363650647Z",
+    "read_back": "Verified"
+   },
+   {
+    "record_id": "b2d44535-4e65-471b-aa83-18113fd2ae7f",
+    "domain": "tamresidential.com",
+    "name": "Rhea Carreon",
+    "email": "rhea.carreon@tamresidential.com",
+    "before": "Catch-all",
+    "verdict": "valid",
+    "after": "Verified",
+    "verification_date": "2026-09-15T13:02:37.620708928Z",
+    "read_back": "Verified"
+   },
+   {
+    "record_id": "b3e87ac9-eeb3-4b1a-b77e-c357ea9b5b8e",
+    "domain": "burkelycommunities.com",
+    "name": "Bert Travis",
+    "email": "bert@burkelycommunities.com",
+    "before": "Catch-all",
+    "verdict": "valid",
+    "after": "Verified",
+    "verification_date": "2026-09-15T13:02:38.523977999Z",
+    "read_back": "Verified"
+   },
+   {
+    "record_id": "b5e9efb2-baa1-4a05-85c2-9a5b40f48e88",
+    "domain": "renewinginc.com",
+    "name": "Amanda Warren",
+    "email": "amanda@renewinginc.com",
+    "before": "Catch-all",
+    "verdict": "valid",
+    "after": "Verified",
+    "verification_date": "2026-09-15T13:02:39.404185533Z",
+    "read_back": "Verified"
+   },
+   {
+    "record_id": "b61734f2-325e-4fef-b09d-1655df0a89b5",
+    "domain": "newportpacific.com",
+    "name": "Susan Fekete",
+    "email": "susan.fekete@newportpacific.com",
+    "before": "Catch-all",
+    "verdict": "valid",
+    "after": "Verified",
+    "verification_date": "2026-09-15T13:03:32.747874129Z",
+    "read_back": "Verified"
+   },
+   {
+    "record_id": "c581abc4-3973-41d9-92e3-dbd85a4956d5",
+    "domain": "newportpacific.com",
+    "name": "Jon Patton",
+    "email": "jonathan@newportpacific.com",
+    "before": "Catch-all",
+    "verdict": "valid",
+    "after": "Verified",
+    "verification_date": "2026-09-15T13:03:33.697079450Z",
+    "read_back": "Verified"
+   },
+   {
+    "record_id": "c5cbd84d-4507-4fe5-8a22-51f7c1815352",
+    "domain": "burkelycommunities.com",
+    "name": "Jody Longwill",
+    "email": "jlongwill@burkelycommunities.com",
+    "before": "Catch-all",
+    "verdict": "valid",
+    "after": "Verified",
+    "verification_date": "2026-09-15T13:03:34.884543691Z",
+    "read_back": "Verified"
+   },
+   {
+    "record_id": "c7e2c9cd-6b25-462a-998f-b1c3d0dcab5e",
+    "domain": "koelbelco.com",
+    "name": "Joey James",
+    "email": "jjames@koelbelco.com",
+    "before": "Catch-all",
+    "verdict": "valid",
+    "after": "Verified",
+    "verification_date": "2026-09-15T13:03:36.476923612Z",
+    "read_back": "Verified"
+   },
+   {
+    "record_id": "d82082b1-7f95-4900-a126-66fe94ef0003",
+    "domain": "tamresidential.com",
+    "name": "Miriam Flores",
+    "email": "miriam.flores@tamresidential.com",
+    "before": "Catch-all",
+    "verdict": "valid",
+    "after": "Verified",
+    "verification_date": "2026-09-15T13:03:40.862498815Z",
+    "read_back": "Verified"
+   },
+   {
+    "record_id": "d8a23b8c-dc07-4cb6-a59c-38548dc28b6c",
+    "domain": "tamresidential.com",
+    "name": "Moises Garcia",
+    "email": "moises.garcia@tamresidential.com",
+    "before": "Catch-all",
+    "verdict": "valid",
+    "after": "Verified",
+    "verification_date": "2026-09-15T13:03:41.710233701Z",
+    "read_back": "Verified"
+   },
+   {
+    "record_id": "d92e547a-6e0a-4ec5-a0c9-0cdffd2a7cd0",
+    "domain": "burkelycommunities.com",
+    "name": "Stafford Kelly",
+    "email": "stafford@burkelycommunities.com",
+    "before": "Catch-all",
+    "verdict": "valid",
+    "after": "Verified",
+    "verification_date": "2026-09-15T13:03:42.936225506Z",
+    "read_back": "Verified"
+   },
+   {
+    "record_id": "db9bd582-d99d-4d20-a47c-0d8da549b623",
+    "domain": "burkelycommunities.com",
+    "name": "Tim L",
+    "email": "tim@burkelycommunities.com",
+    "before": "Catch-all",
+    "verdict": "valid",
+    "after": "Verified",
+    "verification_date": "2026-09-15T13:03:43.917325173Z",
+    "read_back": "Verified"
+   },
+   {
+    "record_id": "df13c7ef-4b54-46e3-ae89-0576c33126da",
+    "domain": "renewinginc.com",
+    "name": "Robert Hodge",
+    "email": "roberth@renewinginc.com",
+    "before": "Catch-all",
+    "verdict": "valid",
+    "after": "Verified",
+    "verification_date": "2026-09-15T13:03:44.995059505Z",
+    "read_back": "Verified"
+   },
+   {
+    "record_id": "eae14858-5fce-4909-9491-e751defd67e6",
+    "domain": "koelbelco.com",
+    "name": "Carl Koelbel",
+    "email": "ckoelbel@koelbelco.com",
+    "before": "Catch-all",
+    "verdict": "valid",
+    "after": "Verified",
+    "verification_date": "2026-09-15T13:03:45.960937291Z",
+    "read_back": "Verified"
+   }
+  ],
+  "before_counts": {
+   "renewinginc.com": {
+    "Catch-all": 11,
+    "Invalid": 2
+   },
+   "burkelycommunities.com": {
+    "Catch-all": 12,
+    "Invalid": 2
+   },
+   "tamresidential.com": {
+    "Catch-all": 9,
+    "Invalid": 2,
+    "None": 1
+   },
+   "newportpacific.com": {
+    "Invalid": 6,
+    "Catch-all": 6,
+    "None": 2
+   },
+   "koelbelco.com": {
+    "Catch-all": 9,
+    "Invalid": 2
+   }
+  },
+  "after_counts": {
+   "renewinginc.com": {
+    "Catch-all": 0,
+    "Invalid": 2,
+    "Verified": 11
+   },
+   "burkelycommunities.com": {
+    "Catch-all": 0,
+    "Invalid": 2,
+    "Verified": 12
+   },
+   "tamresidential.com": {
+    "Catch-all": 0,
+    "Invalid": 2,
+    "None": 1,
+    "Verified": 9
+   },
+   "newportpacific.com": {
+    "Invalid": 6,
+    "Catch-all": 0,
+    "None": 2,
+    "Verified": 6
+   },
+   "koelbelco.com": {
+    "Catch-all": 0,
+    "Invalid": 2,
+    "Verified": 9
+   }
+  },
+  "vulnv_run_status": "SUCCEEDED",
+  "budget": {
+   "cap_usd": 1.0,
+   "spent_usd": 0.0001,
+   "by_kind": {
+    "verify": 0.0001
+   }
+  }
+ }
+}

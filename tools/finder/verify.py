@@ -4,13 +4,22 @@ gets before it can be marked Verified, batched through Apify's
 `vulnv~email-validator` at $0.002 each (`decisions.md`: "Apify
 `vulnv/email-validator` only, no new account").
 
-`vulnv` carries no catch-all signal of its own — its recorded item is
+`vulnv`'s row for ONE address carries no catch-all signal of its own — it is
 `{input_email, email, checked, is_valid, status, provider, error}`, nothing
-about whether the domain accepts anything. That is exactly why the catch-all
-probe exists (`convention.probe_catch_all`) and why `decisions.md` pairs the
-two: a `sumitr_mardy~email-verifier` result for the same domain is just as
-authoritative as vulnv's own 'valid', so this function reads the domain's
-probe verdict in as `catch_all` and grades on both together.
+about whether the domain accepts anything. The domain-level answer comes
+from `convention.probe_catch_all`, which asks the SAME actor about three
+random 12-character locals nobody owns: reject any one of them and the
+domain discriminates, so a 'valid' here means a real mailbox; accept all
+three and 'valid' means nothing. This function reads that control's verdict
+in as `catch_all`.
+
+**A person's own grade follows vulnv's verdict on their own address**
+(2026-09-15, `decisions.md` 23:15) — `valid` -> Verified, `invalid` ->
+Invalid — and `Catch-all` is reached ONLY when the control proved the domain
+accept-all. Until that day the decider was `sumitr_mardy~email-verifier`'s
+accept-all flag, which claimed Yes on five cohort domains the control
+rejects outright; every person at them was graded Catch-all off a domain
+flag that was simply wrong.
 
 A `verify:catch_all` stop is NOT a discard. The person keeps the address,
 `bench=True`, and still reaches the hand-off CSV — with
@@ -63,17 +72,27 @@ def verify(people: list[Person], stage, *, apify, config: dict, budget,
     - `status == 'valid'` and `catch_all[domain] == 'Yes'` -> `'Catch-all'`,
       `bench=True`, `stop(..., 'verify:catch_all')` — still sent, see the
       module docstring.
-    - `status == 'valid'` and `catch_all[domain] == 'Error'` (the probe run
-      itself failed, `convention.probe_catch_all`) -> `'Unknown'`,
+    - `status == 'valid'` and `catch_all[domain] == 'Error'` (the control
+      run itself failed, `convention.probe_catch_all`) -> `'Unknown'`,
       `bench=False`, `stop(..., 'verify:catch_all_probe_failed')` — a
       binary "valid" is never enough on its own when we don't actually know
       whether the domain is catch-all; distinct from the plain
       `verify:unknown` below so a report can tell "vulnv had nothing to
-      say" apart from "the catch-all probe crashed".
+      say" apart from "the catch-all control crashed".
     - `status == 'invalid'` -> `'Invalid'`, `bench=False`,
-      `verify:invalid`.
+      `verify:invalid` — including on a catch-all domain: an explicit
+      rejection is information, and it is the one thing a true accept-all
+      server can never produce.
     - `checked is False`, an `error`, or a missing result row -> `'Unknown'`,
       `bench=False`, `verify:unknown`.
+
+    `catch_all[domain] == 'Unknown'` (the control ran, rejected none of the
+    three garbage locals, but didn't get a definite `valid` on all of them
+    either) is NOT a stop and never downgrades anyone: the person keeps
+    vulnv's own verdict on their own address and carries the flag
+    `verify:catch_all_unknown` so the report can say which grades rest on a
+    domain we couldn't settle. A control failing says nothing about whether
+    this person's mailbox exists.
 
     `budget.would_exceed('verify', n)` is checked once, before the call —
     over cap stops everyone `verify:budget_exceeded` and spends nothing.
@@ -130,10 +149,10 @@ def verify(people: list[Person], stage, *, apify, config: dict, budget,
             stage.stop(person, 'verify:unknown')
         elif catch_all_state == 'Error':
             # verdict == 'valid' here, but the domain's catch-all state is
-            # unknown for a reason worse than "inconclusive probe" — the
-            # probe run itself never finished. Never treat this the same
-            # as a genuinely-probed `'Unknown'` (which IS graded Verified,
-            # by design — see `test_verify_verified`).
+            # unknown for a reason worse than "inconclusive control" — the
+            # control run itself never finished, so NO domain in that batch
+            # got an answer. Never treat this the same as a genuinely-run
+            # `'Unknown'`, which IS graded Verified (and flagged) below.
             person.email_verification = 'Unknown'
             person.bench = False
             stage.stop(person, 'verify:catch_all_probe_failed')
@@ -146,5 +165,12 @@ def verify(people: list[Person], stage, *, apify, config: dict, budget,
             person.bench = True
             stage.pass_on(person)
             passed.append(person)
+
+        if catch_all_state == 'Unknown':
+            # Informational only — the grade above already stands on
+            # vulnv's own verdict for this address. Flagged so a run report
+            # can separate "Verified on a domain we proved discriminates"
+            # from "Verified on a domain whose control was inconclusive".
+            stage.flag(person, 'verify:catch_all_unknown')
 
     return passed

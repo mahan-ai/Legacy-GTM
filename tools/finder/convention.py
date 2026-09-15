@@ -19,10 +19,22 @@ credit there would only ever say "valid" and mean nothing. The candidate
 is still built and still passed on, with `email_source='convention'` —
 station 5 (`verify.py`) is what actually grades it `Catch-all`.
 `probe_catch_all`'s map holds a third state, `'Error'`, for a domain whose
-probe run itself failed — that is NOT the same as "not catch-all" and
+control run itself failed — that is NOT the same as "not catch-all" and
 `verify.py` is what withholds the Verified stamp for it, never this
 module (this module only skips a KNOWN 'Yes' when deciding whether to
 spend a verify credit at all).
+
+**Catch-all is decided by a garbage-address control on the same verifier
+the run grades people with, and by nothing else** (2026-09-15, Luka;
+`context/process/decisions.md` 23:15). `sumitr_mardy~email-verifier` used
+to be the decider and was wrong: on the pinned cohort it answered
+"accept-all: Yes" for all five domains while `vulnv~email-validator`
+rejected every one of fifteen random 12-character locals on the same
+domains as invalid. A domain that rejects a mailbox nobody owns is not
+accept-all, so those five accounts — and every person at them — were
+mislabelled `Catch-all` and then capped at one send per cycle by the
+planner. The `sumitr_mardy` actor is no longer called anywhere in this
+tool; nothing else read its result.
 
 Imports nothing from `.apify`, `.finders`, `.roster` or `.rank` by design —
 this station only ever sees a `Person`/`Account` and an injected Apify
@@ -30,6 +42,8 @@ client with one method, `run_actor`.
 """
 from __future__ import annotations
 
+import random
+import string
 import unicodedata
 
 from .models import Account, ApifyRun, Person, bare_domain
@@ -141,18 +155,50 @@ def _vulnv_verdict(item: dict | None) -> str:
     return status if status in ('valid', 'invalid') else 'unknown'
 
 
-def probe_catch_all(domains: list[str], *, apify, config: dict, budget) -> dict[str, str]:
-    """One batched probe of `sumitr_mardy~email-verifier` across every
-    domain in `domains` — the caller decides which ones need it at all
-    (`Account.catch_all is None or 'Unknown'`; a domain Attio already
-    marked 'Yes' or 'No' doesn't need re-probing).
+CONTROL_LOCALS = 3
+_CONTROL_LOCAL_LEN = 12
 
-    Response mapping (`context/research/data/finder-bakeoff-2026-09-10/
-    e7_catchall_scan.json`): `sub_status == 'catch_all'` or
-    `checks.catch_all is True` -> `'Yes'`; `status == 'invalid'` or
-    `sub_status == 'mailbox_not_found'` -> `'No'`; anything else
-    (`smtp_timeout`, greylisted, no MX) -> `'Unknown'` — a retry candidate,
-    never a verdict (148 of the TAM's 1,090 domains read exactly this way).
+
+def garbage_locals(n: int = CONTROL_LOCALS, *, rng: random.Random | None = None) -> list[str]:
+    """`n` random lowercase local parts, 12 characters each — addresses no
+    human has ever owned. 12 characters of `[a-z]` is ~5.7e16 possibilities,
+    so a collision with a real mailbox is not a risk worth engineering
+    around; freshly drawn per domain per run so a server that remembers one
+    probe can't learn it."""
+    r = rng or random
+    return [''.join(r.choice(string.ascii_lowercase) for _ in range(_CONTROL_LOCAL_LEN))
+            for _ in range(n)]
+
+
+def probe_catch_all(domains: list[str], *, apify, config: dict, budget,
+                     rng: random.Random | None = None,
+                     evidence: dict | None = None) -> dict[str, str]:
+    """Is each domain genuinely accept-all? Decided by ONE control and one
+    only: `CONTROL_LOCALS` (3) random 12-character local parts per domain,
+    pushed through `vulnv~email-validator` — the same actor `verify.py`
+    grades real people with — in one batched call.
+
+    - every control address `valid` -> `'Yes'` (a server that accepts three
+      mailboxes nobody owns accepts anything)
+    - ANY control address `invalid` -> `'No'` (a server that rejects a
+      mailbox nobody owns is discriminating, so its `valid` on a real
+      address means something)
+    - anything else (vulnv errored, `checked is False`, or no row joined
+      back) -> `'Unknown'` — a retry candidate, never a verdict
+
+    `sumitr_mardy~email-verifier`'s own accept-all flag is NOT consulted and
+    is no longer called at all: it said `Yes` on all five pinned-cohort
+    domains that this control rejects on every one of fifteen garbage
+    addresses (module docstring, `tools/finder/runs/2026-09-15-catchall-step0.json`).
+
+    Cost is `CONTROL_LOCALS` verifier checks per domain, metered on the
+    run's `catch_all_probe` kind (whose unit cost IS vulnv's $0.002), once
+    per account per cycle — the caller decides which domains need it at all
+    (`Account.catch_all is None or 'Unknown'`).
+
+    Pass `evidence` to collect `{domain: {'addresses': [...], 'verdicts':
+    [...]}}` for the run report; the return value stays the plain verdict
+    map every call site already reads.
 
     Returns `{}` outright when the batch would exceed the run's soft cap —
     every domain then reads as absent, which every caller treats the same
@@ -168,38 +214,47 @@ def probe_catch_all(domains: list[str], *, apify, config: dict, budget) -> dict[
             seen.append(host)
     if not seen:
         return {}
-    if budget.would_exceed('catch_all_probe', len(seen)):
+    checks = len(seen) * CONTROL_LOCALS
+    if budget.would_exceed('catch_all_probe', checks):
         return {}
 
-    probe_local = config['apify']['catch_all_probe_local']
-    emails = [f'{probe_local}@{d}' for d in seen]
-    run: ApifyRun = apify.run_actor(config['apify']['catch_all_actor'], {'emails': emails})
-    budget.charge('catch_all_probe', n=len(seen), usd=run.usd)
+    r = rng or random.Random()
+    by_domain: dict[str, list[str]] = {
+        d: [f'{local}@{d}' for local in garbage_locals(rng=r)] for d in seen
+    }
+    emails = [address for d in seen for address in by_domain[d]]
+
+    run: ApifyRun = apify.run_actor(config['apify']['verifier_actor'], {'emails': emails})
+    budget.charge('catch_all_probe', n=checks, usd=run.usd)
 
     if run.status != 'SUCCEEDED':
         # The run failed outright (FAILED/TIMED-OUT/ABORTED/ERROR), so
         # `run.items` is `[]` — the exact same shape a SUCCEEDED run
-        # returns when nothing in the batch is catch-all. Returning `{}`
-        # here would be silently indistinguishable from that, and every
-        # domain would default straight to a binary Verified stamp
+        # returns when it has nothing to say about any of them. Returning
+        # `{}` here would be silently indistinguishable from that, and
+        # every domain would default straight to a binary Verified stamp
         # downstream (process rule 6). `'Error'` is a state of its own —
         # `verify.py` reads it in and withholds the Verified stamp instead
         # of guessing either way.
         return {d: 'Error' for d in seen}
 
-    result: dict[str, str] = {}
+    rows: dict[str, dict] = {}
     for item in run.items:
-        domain = bare_domain(item.get('domain')) or bare_domain(item.get('email'))
-        if not domain:
-            continue
-        sub_status = item.get('sub_status')
-        checks = item.get('checks') or {}
-        if sub_status == 'catch_all' or checks.get('catch_all') is True:
-            result[domain] = 'Yes'
-        elif item.get('status') == 'invalid' or sub_status == 'mailbox_not_found':
-            result[domain] = 'No'
+        key = (item.get('input_email') or '').strip().lower()
+        if key:
+            rows[key] = item
+
+    result: dict[str, str] = {}
+    for d in seen:
+        verdicts = [_vulnv_verdict(rows.get(a.strip().lower())) for a in by_domain[d]]
+        if evidence is not None:
+            evidence[d] = {'addresses': by_domain[d], 'verdicts': verdicts}
+        if any(v == 'invalid' for v in verdicts):
+            result[d] = 'No'
+        elif all(v == 'valid' for v in verdicts):
+            result[d] = 'Yes'
         else:
-            result[domain] = 'Unknown'
+            result[d] = 'Unknown'
     return result
 
 

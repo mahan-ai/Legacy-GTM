@@ -208,3 +208,135 @@ Step 1/2's double-verification wave on this cohort specifically, since the
 open question there (is a "catch-all" address real) resolves to "domain
 isn't catch-all in the first place" for all five. Full data:
 `tools/finder/runs/2026-09-15-catchall-step0.json`.
+
+## Correction (2026-09-15, applied)
+
+Step 0's finding was acted on. The finder's catch-all detection was wrong,
+the cohort was corrected, and everything else Attio holds at
+`catch_all = Yes` was re-probed dry.
+
+### What was actually wrong
+
+`convention.probe_catch_all` decided "is this domain accept-all?" from
+`sumitr_mardy~email-verifier`'s own accept-all flag. Nothing else in the
+tool ever read that actor. On the pinned cohort it said Yes for all five
+domains while `vulnv~email-validator` — the actor the finder grades real
+people with — rejected all fifteen garbage addresses on those same domains
+as invalid. A server that rejects a mailbox nobody owns is not accept-all.
+
+The mislabel did not stop at the company record. `verify.py` reads the
+company's catch-all state in and grades every person at the domain against
+it, so an entire account's bench was stamped `Catch-all` off a domain flag
+rather than off each person's own address — renewinginc.com's yield run
+recorded 0 Verified / 9 Catch-all / 2 Invalid. The planner then applied the
+house rule (one catch-all address per account per cycle) and capped those
+accounts at 1 of 4.
+
+### The new rule
+
+Catch-all is decided by the garbage-address control and by nothing else
+(`decisions.md` 23:15). `probe_catch_all` now asks vulnv itself about three
+random 12-character locals per domain, one batched call:
+
+- all three accepted -> `Yes`
+- any one rejected -> `No`
+- anything else (vulnv errored, nothing joined back) -> `Unknown`, a retry
+  candidate and never a verdict
+- the run itself failing -> `Error`, unchanged, still `verify:catch_all_probe_failed`
+
+A person's grade then follows vulnv's verdict on their **own** address —
+valid -> Verified, invalid -> Invalid — and `Catch-all` is reached only when
+the control proved the domain accept-all. An `Unknown` control never
+downgrades anyone; the person keeps their own verdict and carries the new
+`verify:catch_all_unknown` flag. Cost is three vulnv checks a domain, once
+per account per cycle, metered under `catch_all_probe`. The `sumitr_mardy`
+actor and its config keys are gone.
+
+### Why the control is trustworthy: both halves, same domain, same window
+
+A verifier that simply rejected every address it had never seen would
+produce the identical negative result, so the negative half alone proves
+nothing. The positive half is what closes it: on the same domains, in the
+same run window, vulnv **accepted** the real mailboxes. renewinginc.com:
+3 garbage locals invalid, 11 real addresses valid. Across the 21 swept
+domains, 16 show both halves (the other 5 hold no Catch-all person, so
+there was no real address to accept). That is a server discriminating
+between addresses, which is precisely what an accept-all server cannot do.
+
+### The cohort correction — applied
+
+`tools/finder/runs/2026-09-15-catchall-correction.py --apply`,
+report `tools/finder/runs/2026-09-15-catchall-correction.json`.
+Both ledger stages balanced (companies 5/5, people 47/47).
+
+| Domain | catch_all | People before | People after |
+|---|---|---|---|
+| renewinginc.com | Yes -> No | Catch-all 11, Invalid 2 | **Verified 11**, Invalid 2 |
+| burkelycommunities.com | Yes -> No | Catch-all 12, Invalid 2 | **Verified 12**, Invalid 2 |
+| tamresidential.com | Yes -> No | Catch-all 9, Invalid 2, none 1 | **Verified 9**, Invalid 2, none 1 |
+| newportpacific.com | Yes -> No | Catch-all 6, Invalid 6, none 2 | **Verified 6**, Invalid 6, none 2 |
+| koelbelco.com | Yes -> No | Catch-all 9, Invalid 2 | **Verified 9**, Invalid 2 |
+| **Total** | 5 flipped | **47 Catch-all** | **47 Verified, 0 Invalid, 0 Unknown** |
+
+Every one of the 47 came back `valid` from vulnv on its own address and was
+read back from Attio as `Verified` with an `active_from` of 2026-09-15 —
+the date `preflight.verification_age_days` ages a benched address from. All
+five accounts go from 1 sendable contact a cycle to their normal cap, at
+zero further spend.
+
+### The sweep — DRY, awaiting Luka's OK
+
+`tools/finder/runs/2026-09-15-catchall-sweep.py`,
+report `tools/finder/runs/2026-09-15-catchall-sweep-dry.json`. No Attio
+write of any kind. 21 companies carry `catch_all = Yes` beyond the cohort;
+every one was stamped by a 2026-09-15 `wp8-*` / `wp8r-*` finder run.
+
+**All 21 fail the control — 63 of 63 garbage addresses rejected — and all
+33 Catch-all people at them re-verify `valid`.** So 26 of 26 domains the old
+decider ever called accept-all were false positives; it has no true positive
+anywhere in Attio.
+
+| Domain | Garbage | Catch-all people | Would become |
+|---|---|---|---|
+| accessmgt.com | 3 invalid | 3 | Verified 3 |
+| cottonwoodpropertiesnc.com | 3 invalid | 0 | — |
+| edinhart.com | 3 invalid | 1 | Verified 1 |
+| grantmgmt.com | 3 invalid | 2 | Verified 2 |
+| gulfstreamdev.com | 3 invalid | 3 | Verified 3 |
+| hoamgmt.com | 3 invalid | 2 | Verified 2 |
+| keypm.com | 3 invalid | 0 | — |
+| legendsre.com | 3 invalid | 0 | — |
+| northoak.com | 3 invalid | 3 | Verified 3 |
+| pmisouthernstates.com | 3 invalid | 1 | Verified 1 |
+| ptmproperties.com | 3 invalid | 2 | Verified 2 |
+| realwise.com | 3 invalid | 1 | Verified 1 |
+| rubinproperties.com | 3 invalid | 2 | Verified 2 |
+| scc1031.com | 3 invalid | 3 | Verified 3 |
+| serenerealtyinc.com | 3 invalid | 0 | — |
+| sternmanagement.com | 3 invalid | 3 | Verified 3 |
+| sturgespg.com | 3 invalid | 0 | — |
+| transwest.us | 3 invalid | 3 | Verified 3 |
+| triumphpm.com | 3 invalid | 1 | Verified 1 |
+| vidaltalife.com | 3 invalid | 1 | Verified 1 |
+| wpirealestate.com | 3 invalid | 2 | Verified 2 |
+| **Total** | **63/63 rejected** | **33** | **33 Verified** |
+
+Sweep spend: $0.0841 reported against a $2.00 cap (63 control checks + 33
+positive-control checks). Note the meter records Apify's own
+`usageTotalUsd`, which came back well under the $0.002 list rate on these
+runs — the list-rate cost of 96 checks is ~$0.19.
+
+### What this does to the rest of the plan
+
+Steps 1 and 2 of the calibration wave are **not needed for this cohort, and
+not needed for any domain currently in Attio**. Their open question — "is a
+Catch-all address real?" — resolves to "the domain was never catch-all" in
+26 of 26 cases. Nothing was bought: no BounceBan, no Anymail Finder Verify,
+no Scrubby. Total spend to settle it, including both sweeps and the
+correction, is under $0.25.
+
+The 19%-of-TAM catch-all figure from bake-off E7 came from the same
+`sumitr_mardy` actor and should be treated as unmeasured until a domain
+actually passes the new control. Keep the one-per-account-per-cycle cap for
+genuine catch-all domains — it is now simply a rule with nothing in scope,
+which is the right state for a guard against a risk nobody has measured.

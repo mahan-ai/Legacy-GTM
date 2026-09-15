@@ -133,9 +133,11 @@ REASONS: dict[str, frozenset[str]] = {
     'verify': frozenset({
         # the address is undeliverable.
         'verify:invalid',
-        # the domain accepts anything (a binary "verified" means nothing
-        # here — 19% of TAM domains, bake-off E7); the row still reaches the
-        # hand-off CSV with this state, only the ledger pass is withheld.
+        # the domain accepts anything — proven by the garbage-address
+        # control in `convention.probe_catch_all`, which is the ONLY thing
+        # that decides this since 2026-09-15 (a binary "verified" means
+        # nothing on such a domain); the row still reaches the hand-off CSV
+        # with this state, only the ledger pass is withheld.
         'verify:catch_all',
         # `checked is False`, an `error` field, or no result row at all for
         # this address — vulnv had nothing definite to say, never treated
@@ -144,8 +146,10 @@ REASONS: dict[str, frozenset[str]] = {
         'verify:budget_exceeded',
         'verify:no_api_key',
         'verify:error',
-        # vulnv itself said 'valid', but the catch-all probe run for this
-        # domain FAILED/TIMED-OUT/ABORTED/ERRORed outright — distinct from
+        # vulnv itself said 'valid', but the catch-all control run for
+        # this domain FAILED/TIMED-OUT/ABORTED/ERRORed outright — the
+        # whole batched run died, so no domain in it got an answer at all.
+        # Distinct from
         # `verify:unknown` (vulnv had nothing to say) and never silently
         # folded into a Verified stamp just because the probe map came back
         # empty for this domain; see `convention.probe_catch_all`.
@@ -205,5 +209,16 @@ FLAGS: dict[str, frozenset[str]] = {
         # terminal case (every rung the row reached was missing its key).
         'finder:vendor_error',
     }),
-    'verify': frozenset(),
+    'verify': frozenset({
+        # this person's domain never got a definite catch-all answer: the
+        # garbage-address control (`convention.probe_catch_all`) came back
+        # 'Unknown' — vulnv errored, or nothing joined back, on at least
+        # one of the three random locals and rejected none of them. The
+        # person keeps vulnv's own verdict on their OWN address (Verified /
+        # Invalid / Unknown) — a flag, never a stop, because the control
+        # failing says nothing about whether their mailbox exists. Distinct
+        # from `verify:catch_all_probe_failed`, which is the control RUN
+        # dying outright and IS a stop.
+        'verify:catch_all_unknown',
+    }),
 }

@@ -146,7 +146,8 @@ class FixtureAttio:
 
 class FixtureApify:
     """The `--fixtures` stand-in for `.apify.ApifyClient`. Branches on the
-    actor name — the same four actors `config.json` names — and answers
+    actor name — the same three actors `config.json` names (the catch-all
+    control shares `verifier_actor` since 2026-09-15) — and answers
     deterministically from the shared synthetic roster above, never from the
     network.
     """
@@ -190,19 +191,16 @@ class FixtureApify:
                              usd=round(0.004 * len(urns), 4))
 
         if actor == self._cfg['verifier_actor']:
+            # Also the catch-all control's actor since 2026-09-15
+            # (`convention.probe_catch_all` no longer calls a second one).
+            # Never exercised by that path in the dry batch — all 25
+            # fixture accounts already carry a known `catch_all`, so
+            # `probe_catch_all` is handed an empty domain list.
             emails = input.get('emails') or []
             items = [{'input_email': e, 'checked': True, 'status': 'valid', 'is_valid': True,
                       'provider': 'fixture', 'error': None} for e in emails]
             return ApifyRun(actor=actor, status='SUCCEEDED', items=items,
                              usd=round(0.002 * len(emails), 4))
-
-        if actor == self._cfg['catch_all_actor']:
-            # Never exercised by the dry batch — every fixture account
-            # already has a known `catch_all`, so `probe_catch_all` never
-            # calls this actor at all — kept only so a config or fixture
-            # change that DOES need a probe degrades to "found nothing"
-            # rather than an unhandled actor.
-            return ApifyRun(actor=actor, status='SUCCEEDED', items=[], usd=0.0)
 
         return ApifyRun(actor=actor, status='ERROR', items=[], usd=0.0,
                          error=f'FixtureApify: unrecognised actor {actor!r}')
@@ -331,7 +329,9 @@ def run_batch(*, accounts_n: int | None, account_domain: str | None, apply: bool
         a.domain for a in picked_accounts
         if a.domain in ranked_domains and a.catch_all not in ('Yes', 'No')
     ]
-    probed = convention.probe_catch_all(need_probe, apify=apify, config=cfg, budget=budget)
+    catch_all_control: dict = {}
+    probed = convention.probe_catch_all(need_probe, apify=apify, config=cfg,
+                                          budget=budget, evidence=catch_all_control)
     catch_all_map.update(probed)
 
     # ---- station 3: convention
@@ -459,6 +459,12 @@ def run_batch(*, accounts_n: int | None, account_domain: str | None, apply: bool
         'accounts': account_stats,
         'conventions': conventions_used,
         'catch_all': catch_all_map,
+        # The garbage-address control behind every `probed` verdict above:
+        # {domain: {addresses, verdicts}}. Persisted because a catch-all
+        # call is the difference between an account sending 1 a cycle and
+        # sending 4, and on 2026-09-15 the old decider got five of them
+        # wrong with nothing on record to audit.
+        'catch_all_control': catch_all_control,
         'attio_writes': attio_writes,
     }
 

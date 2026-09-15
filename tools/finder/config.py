@@ -15,6 +15,12 @@ title, rounded up to $0.000025. It is an estimate per title sent, not a
 receipt — OpenRouter reports the true cost per request and `llm.py` (which
 this tool only reads) does not return it.
 
+There is no `catch_all_actor` any more: catch-all is decided by
+`convention.probe_catch_all`'s garbage-address control on
+`verifier_actor` itself (2026-09-15), so `catch_all_probe` in
+`unit_cost_usd` is vulnv's own $0.002 a check, charged three times per
+domain.
+
 The two candidate caps, `per_slice_candidates` and
 `candidates_per_account`, are rank's discovery limits, NOT the dispatch
 rule: one active person per slice is enforced later, at fill time, where
@@ -41,8 +47,6 @@ DEFAULT: dict = {
         'profile_actor': 'harvestapi~linkedin-profile-scraper',
         'profile_mode': 'Profile details no email ($4 per 1k)',
         'verifier_actor': 'vulnv~email-validator',
-        'catch_all_actor': 'sumitr_mardy~email-verifier',
-        'catch_all_probe_local': 'zqv7catchallprobe',
     },
     'unit_cost_usd': {
         'roster_profile': 0.004,

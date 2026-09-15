@@ -1,0 +1,557 @@
+{
+ "tool": "finder",
+ "run_id": "2026-09-15-catchall-sweep-dry",
+ "label": "catchall-sweep-dry",
+ "started": "2026-09-15T13:05:53Z",
+ "ended": "2026-09-15T13:06:54Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "domains",
+   "arrived": 21,
+   "passed": 21,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "cap_usd": 2.0,
+  "spent_usd": 0.0841,
+  "by_kind": {
+   "catch_all_probe": 0.084,
+   "verify": 0.0001
+  }
+ },
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "domains": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "dry": true,
+  "attio_writes": "NONE \u2014 this sweep never writes. Luka's OK turns it into writes.",
+  "cap_usd": 2.0,
+  "checks_planned": 63,
+  "estimate_usd": 0.126,
+  "refused_over_cap": false,
+  "skipped_already_corrected": [
+   "burkelycommunities.com",
+   "koelbelco.com",
+   "newportpacific.com",
+   "renewinginc.com",
+   "tamresidential.com"
+  ],
+  "domains": [
+   {
+    "domain": "accessmgt.com",
+    "record_id": "0dd08a83-578f-4a6a-ab22-82a259cd07d8",
+    "name": "accessmgt.com",
+    "attio_catch_all": "Yes",
+    "control": "No",
+    "garbage_verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ],
+    "would_flip_to_no": true,
+    "catch_all_people": 3,
+    "people_total": 5,
+    "would_become": {
+     "Verified": 3
+    },
+    "discriminates": true,
+    "stamped_by": [
+     "2026-09-15-wp8-accessmgt-com"
+    ]
+   },
+   {
+    "domain": "cottonwoodpropertiesnc.com",
+    "record_id": "1d1b2b3e-66f9-4edb-910f-cecc61ac518c",
+    "name": "cottonwoodpropertiesnc.com",
+    "attio_catch_all": "Yes",
+    "control": "No",
+    "garbage_verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ],
+    "would_flip_to_no": true,
+    "catch_all_people": 0,
+    "people_total": 5,
+    "would_become": {},
+    "discriminates": false,
+    "stamped_by": [
+     "2026-09-15-wp8-cottonwoodpropertiesnc-com"
+    ]
+   },
+   {
+    "domain": "edinhart.com",
+    "record_id": "0e7dd8a6-bad1-47ad-9643-bb6d79b582b8",
+    "name": "edinhart.com",
+    "attio_catch_all": "Yes",
+    "control": "No",
+    "garbage_verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ],
+    "would_flip_to_no": true,
+    "catch_all_people": 1,
+    "people_total": 2,
+    "would_become": {
+     "Verified": 1
+    },
+    "discriminates": true,
+    "stamped_by": [
+     "2026-09-15-wp8-edinhart-com"
+    ]
+   },
+   {
+    "domain": "grantmgmt.com",
+    "record_id": "0225627a-0c86-4978-9623-5f05d9184326",
+    "name": "grantmgmt.com",
+    "attio_catch_all": "Yes",
+    "control": "No",
+    "garbage_verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ],
+    "would_flip_to_no": true,
+    "catch_all_people": 2,
+    "people_total": 4,
+    "would_become": {
+     "Verified": 2
+    },
+    "discriminates": true,
+    "stamped_by": [
+     "2026-09-15-wp8-grantmgmt-com"
+    ]
+   },
+   {
+    "domain": "gulfstreamdev.com",
+    "record_id": "184fafc3-afd1-43a6-94ea-7ad1ad5ee2b3",
+    "name": "gulfstreamdev.com",
+    "attio_catch_all": "Yes",
+    "control": "No",
+    "garbage_verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ],
+    "would_flip_to_no": true,
+    "catch_all_people": 3,
+    "people_total": 6,
+    "would_become": {
+     "Verified": 3
+    },
+    "discriminates": true,
+    "stamped_by": [
+     "2026-09-15-wp8-gulfstreamdev-com"
+    ]
+   },
+   {
+    "domain": "hoamgmt.com",
+    "record_id": "0b268c74-38dc-4040-9699-50c838e67641",
+    "name": "hoamgmt.com",
+    "attio_catch_all": "Yes",
+    "control": "No",
+    "garbage_verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ],
+    "would_flip_to_no": true,
+    "catch_all_people": 2,
+    "people_total": 5,
+    "would_become": {
+     "Verified": 2
+    },
+    "discriminates": true,
+    "stamped_by": [
+     "2026-09-15-wp8-hoamgmt-com"
+    ]
+   },
+   {
+    "domain": "keypm.com",
+    "record_id": "2408e36d-c025-45bc-8af9-bc79d1b61b4e",
+    "name": "keypm.com",
+    "attio_catch_all": "Yes",
+    "control": "No",
+    "garbage_verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ],
+    "would_flip_to_no": true,
+    "catch_all_people": 0,
+    "people_total": 5,
+    "would_become": {},
+    "discriminates": false,
+    "stamped_by": [
+     "2026-09-15-wp8r-keypm-com"
+    ]
+   },
+   {
+    "domain": "legendsre.com",
+    "record_id": "17158500-df9c-4309-ac15-9531bded178f",
+    "name": "legendsre.com",
+    "attio_catch_all": "Yes",
+    "control": "No",
+    "garbage_verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ],
+    "would_flip_to_no": true,
+    "catch_all_people": 0,
+    "people_total": 4,
+    "would_become": {},
+    "discriminates": false,
+    "stamped_by": [
+     "2026-09-15-wp8-legendsre-com"
+    ]
+   },
+   {
+    "domain": "northoak.com",
+    "record_id": "1dfe0be2-da6f-49a1-bbcb-0f91f4b51b56",
+    "name": "North Oak Property Management",
+    "attio_catch_all": "Yes",
+    "control": "No",
+    "garbage_verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ],
+    "would_flip_to_no": true,
+    "catch_all_people": 3,
+    "people_total": 4,
+    "would_become": {
+     "Verified": 3
+    },
+    "discriminates": true,
+    "stamped_by": [
+     "2026-09-15-wp8-northoak-com"
+    ]
+   },
+   {
+    "domain": "pmisouthernstates.com",
+    "record_id": "01b17626-4c66-47fa-a3e6-3029213985e4",
+    "name": "PMI Southern States",
+    "attio_catch_all": "Yes",
+    "control": "No",
+    "garbage_verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ],
+    "would_flip_to_no": true,
+    "catch_all_people": 1,
+    "people_total": 1,
+    "would_become": {
+     "Verified": 1
+    },
+    "discriminates": true,
+    "stamped_by": [
+     "2026-09-15-wp8-pmisouthernstates-com"
+    ]
+   },
+   {
+    "domain": "ptmproperties.com",
+    "record_id": "0cea6b0a-2d1b-4bb9-8b7e-0509581bf05f",
+    "name": "ptmproperties.com",
+    "attio_catch_all": "Yes",
+    "control": "No",
+    "garbage_verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ],
+    "would_flip_to_no": true,
+    "catch_all_people": 2,
+    "people_total": 6,
+    "would_become": {
+     "Verified": 2
+    },
+    "discriminates": true,
+    "stamped_by": [
+     "2026-09-15-wp8-ptmproperties-com"
+    ]
+   },
+   {
+    "domain": "realwise.com",
+    "record_id": "1dc8770f-53ff-4ce2-9f32-175600002f86",
+    "name": "RealWise Property Management",
+    "attio_catch_all": "Yes",
+    "control": "No",
+    "garbage_verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ],
+    "would_flip_to_no": true,
+    "catch_all_people": 1,
+    "people_total": 3,
+    "would_become": {
+     "Verified": 1
+    },
+    "discriminates": true,
+    "stamped_by": [
+     "2026-09-15-wp8-realwise-com"
+    ]
+   },
+   {
+    "domain": "rubinproperties.com",
+    "record_id": "087b4fd1-97e3-4130-a273-dbf49880cd00",
+    "name": "rubinproperties.com",
+    "attio_catch_all": "Yes",
+    "control": "No",
+    "garbage_verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ],
+    "would_flip_to_no": true,
+    "catch_all_people": 2,
+    "people_total": 2,
+    "would_become": {
+     "Verified": 2
+    },
+    "discriminates": true,
+    "stamped_by": [
+     "2026-09-15-wp8-rubinproperties-com"
+    ]
+   },
+   {
+    "domain": "scc1031.com",
+    "record_id": "1b438938-0505-4000-a082-3b429484acfd",
+    "name": "scc1031.com",
+    "attio_catch_all": "Yes",
+    "control": "No",
+    "garbage_verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ],
+    "would_flip_to_no": true,
+    "catch_all_people": 3,
+    "people_total": 7,
+    "would_become": {
+     "Verified": 3
+    },
+    "discriminates": true,
+    "stamped_by": [
+     "2026-09-15-wp8-scc1031-com"
+    ]
+   },
+   {
+    "domain": "serenerealtyinc.com",
+    "record_id": "0ff26417-00a1-4281-a917-6d3358c36a62",
+    "name": "Serene Realty, Inc.",
+    "attio_catch_all": "Yes",
+    "control": "No",
+    "garbage_verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ],
+    "would_flip_to_no": true,
+    "catch_all_people": 0,
+    "people_total": 2,
+    "would_become": {},
+    "discriminates": false,
+    "stamped_by": [
+     "2026-09-15-wp8-serenerealtyinc-com"
+    ]
+   },
+   {
+    "domain": "sternmanagement.com",
+    "record_id": "0a770155-ceca-4cb0-b842-9d6b15d9e35d",
+    "name": "Stern Property Management",
+    "attio_catch_all": "Yes",
+    "control": "No",
+    "garbage_verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ],
+    "would_flip_to_no": true,
+    "catch_all_people": 3,
+    "people_total": 4,
+    "would_become": {
+     "Verified": 3
+    },
+    "discriminates": true,
+    "stamped_by": [
+     "2026-09-15-wp8-sternmanagement-com"
+    ]
+   },
+   {
+    "domain": "sturgespg.com",
+    "record_id": "154f94de-4465-47d6-876b-0420cb31994d",
+    "name": "Sturges Property Group",
+    "attio_catch_all": "Yes",
+    "control": "No",
+    "garbage_verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ],
+    "would_flip_to_no": true,
+    "catch_all_people": 0,
+    "people_total": 3,
+    "would_become": {},
+    "discriminates": false,
+    "stamped_by": [
+     "2026-09-15-wp8-sturgespg-com"
+    ]
+   },
+   {
+    "domain": "transwest.us",
+    "record_id": "065761da-a9a5-49d3-b21b-75c11f797293",
+    "name": "transwest.us",
+    "attio_catch_all": "Yes",
+    "control": "No",
+    "garbage_verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ],
+    "would_flip_to_no": true,
+    "catch_all_people": 3,
+    "people_total": 8,
+    "would_become": {
+     "Verified": 3
+    },
+    "discriminates": true,
+    "stamped_by": [
+     "2026-09-15-wp8-transwest-us"
+    ]
+   },
+   {
+    "domain": "triumphpm.com",
+    "record_id": "08fd03fc-c926-4113-b53c-b8666ae2a407",
+    "name": "Triumph Property Management - Las Vegas, NV",
+    "attio_catch_all": "Yes",
+    "control": "No",
+    "garbage_verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ],
+    "would_flip_to_no": true,
+    "catch_all_people": 1,
+    "people_total": 4,
+    "would_become": {
+     "Verified": 1
+    },
+    "discriminates": true,
+    "stamped_by": [
+     "2026-09-15-wp8-triumphpm-com"
+    ]
+   },
+   {
+    "domain": "vidaltalife.com",
+    "record_id": "221c2370-15b4-453f-b0e1-0c29ece04240",
+    "name": "vidaltalife.com",
+    "attio_catch_all": "Yes",
+    "control": "No",
+    "garbage_verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ],
+    "would_flip_to_no": true,
+    "catch_all_people": 1,
+    "people_total": 5,
+    "would_become": {
+     "Verified": 1
+    },
+    "discriminates": true,
+    "stamped_by": [
+     "2026-09-15-wp8r-vidaltalife-com"
+    ]
+   },
+   {
+    "domain": "wpirealestate.com",
+    "record_id": "25dca1fb-0b91-4114-a366-3fed485d5ced",
+    "name": "wpirealestate.com",
+    "attio_catch_all": "Yes",
+    "control": "No",
+    "garbage_verdicts": [
+     "invalid",
+     "invalid",
+     "invalid"
+    ],
+    "would_flip_to_no": true,
+    "catch_all_people": 2,
+    "people_total": 2,
+    "would_become": {
+     "Verified": 2
+    },
+    "discriminates": true,
+    "stamped_by": [
+     "2026-09-15-wp8r-wpirealestate-com"
+    ]
+   }
+  ],
+  "would_flip_to_no": [
+   "accessmgt.com",
+   "cottonwoodpropertiesnc.com",
+   "edinhart.com",
+   "grantmgmt.com",
+   "gulfstreamdev.com",
+   "hoamgmt.com",
+   "keypm.com",
+   "legendsre.com",
+   "northoak.com",
+   "pmisouthernstates.com",
+   "ptmproperties.com",
+   "realwise.com",
+   "rubinproperties.com",
+   "scc1031.com",
+   "serenerealtyinc.com",
+   "sternmanagement.com",
+   "sturgespg.com",
+   "transwest.us",
+   "triumphpm.com",
+   "vidaltalife.com",
+   "wpirealestate.com"
+  ],
+  "catch_all_people_freed": 33,
+  "would_become_verified": 33,
+  "would_become_invalid": 0,
+  "would_become_unknown": 0,
+  "positive_control_run_status": "SUCCEEDED",
+  "domains_proven_discriminating": [
+   "accessmgt.com",
+   "edinhart.com",
+   "grantmgmt.com",
+   "gulfstreamdev.com",
+   "hoamgmt.com",
+   "northoak.com",
+   "pmisouthernstates.com",
+   "ptmproperties.com",
+   "realwise.com",
+   "rubinproperties.com",
+   "scc1031.com",
+   "sternmanagement.com",
+   "transwest.us",
+   "triumphpm.com",
+   "vidaltalife.com",
+   "wpirealestate.com"
+  ],
+  "budget": {
+   "cap_usd": 2.0,
+   "spent_usd": 0.0841,
+   "by_kind": {
+    "catch_all_probe": 0.084,
+    "verify": 0.0001
+   }
+  }
+ }
+}

@@ -16,6 +16,10 @@ emailed or not — to a hand-off CSV `tools/ingest` can pick up. Measured on
 | 4 | Finders | `finders.py` | person | pay-on-found waterfall — Findymail, then Prospeo, then Anymailfinder — on whoever convention didn't resolve |
 | 5 | Verify | `verify.py` | person | one true verify pass on every address (`vulnv~email-validator`, $0.002), graded against the domain's catch-all state |
 
+The catch-all state itself is decided in `convention.probe_catch_all`, by
+the garbage-address control described below — same actor, three random
+locals per domain, once per account per cycle.
+
 Spine (this unit, U1) that every station above imports and none redefines:
 
 | File | What it is |
@@ -78,7 +82,9 @@ Flags (never affect `balance()`): `roster:duplicate_profile`, `roster:capped`,
 `rank:resolve_failed`, `rank:slug_unresolved`, `convention:pattern_learned`,
 `convention:catch_all_domain`, `finder:off_domain`, `finder:credits_exhausted`
 (a refusal that's still falling through the waterfall, not terminal),
-`finder:vendor_error` (a skipped rung, not terminal — see the gotcha below).
+`finder:vendor_error` (a skipped rung, not terminal — see the gotcha below),
+`verify:catch_all_unknown` (the domain's control was inconclusive; the
+person keeps vulnv's own verdict — a note, never a downgrade).
 
 ## The two rank caps, and why they are not the dispatch rule
 
@@ -197,12 +203,34 @@ behaviour exactly.
   joins the resolve response back to a pick by NAME within each account's
   window, never by id, with a positional fallback only when the name match
   is ambiguous.
-- **`vulnv~email-validator` carries no catch-all signal of its own.** Its
-  item is `{input_email, email, checked, is_valid, status, provider,
-  error}` — nothing about whether the domain accepts anything. That's why
-  `convention.probe_catch_all` (`sumitr_mardy~email-verifier`) exists as a
-  separate, per-domain check, and both `convention.py` and `verify.py` read
-  its result in as `catch_all` to grade a "valid" verdict correctly.
+- **Catch-all is decided by a garbage-address control on vulnv, and by
+  nothing else** (2026-09-15, `decisions.md` 23:15). One vulnv row says
+  nothing about a domain — it is `{input_email, email, checked, is_valid,
+  status, provider, error}` — so `convention.probe_catch_all` asks the SAME
+  actor about `CONTROL_LOCALS` (3) random 12-character locals nobody owns:
+  **all three accepted -> `'Yes'`; any one rejected -> `'No'`; anything
+  else -> `'Unknown'`.** Both `convention.py` and `verify.py` read that map
+  in as `catch_all`.
+- **`sumitr_mardy~email-verifier` is gone, and its answer was wrong.** It
+  was the decider until 2026-09-15, when it reported "accept-all: Yes" for
+  all five pinned-cohort domains while vulnv rejected every one of fifteen
+  random garbage addresses on those same domains
+  (`runs/2026-09-15-catchall-step0.json`). A server that rejects a mailbox
+  nobody owns is not accept-all, so the finder mislabelled those accounts,
+  the label propagated to every person at them (renewinginc.com:
+  0 Verified / 9 Catch-all / 2 Invalid), and the planner then capped each
+  at one send per cycle. The actor is no longer called anywhere — nothing
+  else ever read it — and `catch_all_actor` / `catch_all_probe_local` are
+  out of `config.json`. Corrected in `runs/2026-09-15-catchall-correction.json`.
+- **A person's grade follows vulnv's verdict on their OWN address.**
+  `valid` -> Verified, `invalid` -> Invalid (including on an accept-all
+  domain — an explicit rejection is the one thing a true catch-all server
+  can never produce), and `Catch-all` only when the control proved the
+  domain accept-all.
+- **The control costs 3 checks a domain, not 1.** Metered on
+  `catch_all_probe`, whose unit cost IS vulnv's $0.002. The budget gate
+  prices all three: a cap with room for one check refuses the control
+  rather than running a partial one.
 - **A stop at `convention` or `finders` is not a discard** — see "the reason
   vocabulary" above. Miscounting this the same way Findymail's 826 refused
   calls were once miscounted as misses is exactly the leak
@@ -216,12 +244,18 @@ behaviour exactly.
   waterfall. A row only stops terminally — `finder:credits_exhausted` or
   `finder:vendor_error` / `no_api_key` — once every configured rung has
   been walked or skipped and no vendor ever gave it a real try.
-- **`convention.probe_catch_all` returns `'Error'` for a domain whose probe
-  run itself failed** (FAILED/TIMED-OUT/ABORTED/ERROR) — never `{}`, which
-  would be indistinguishable from "nothing here is catch-all". `verify.py`
-  reads `'Error'` in and stops the row `verify:catch_all_probe_failed`
-  instead of stamping a binary Verified off a probe that never finished;
+- **`'Error'` and `'Unknown'` are different failures and grade
+  differently.** `probe_catch_all` returns `'Error'` for every domain in a
+  control run that failed outright (FAILED/TIMED-OUT/ABORTED/ERROR) —
+  never `{}`, which would be indistinguishable from "nothing here is
+  catch-all"; `verify.py` stops those rows `verify:catch_all_probe_failed`
+  rather than stamping a binary Verified off a run that never finished, and
   `run.py` never writes `'Error'` back to Attio's `catch_all` field.
+  `'Unknown'` is the control RUNNING and coming back inconclusive (vulnv
+  errored or nothing joined back, and it rejected none of the three) — that
+  is a note, not a stop: the person keeps vulnv's own verdict and carries
+  the `verify:catch_all_unknown` flag, because a failed control says
+  nothing about whether their mailbox exists.
 - **Company LinkedIn URLs keep `www.`** (the same ingest gotcha as
   `tools/ingest/CLAUDE.md`) — `Account.linkedin` is never canonicalised to a
   bare host, or the roster actor's company lookup silently misses.
@@ -237,4 +271,12 @@ back `test_finder.py`'s `pick()` ordering test (ties, exclusions, a
 is the 25-account set the `--fixtures` end-to-end dry batch runs over —
 2 accounts excluded before roster even starts or return nothing, 2 catch-all
 domains, 10 with a known convention, 11 with none, so the batch balances at
-every stage without ever touching the network.
+every stage without ever touching the network. All 25 already carry a
+`catch_all` value, so the dry batch never runs the control at all.
+
+There is no catch-all fixture file any more (`apify_catchall_sumitr.json`
+was deleted with its actor on 2026-09-15). The control's garbage locals are
+random by construction, so no recorded response could ever match them —
+`test_convention_verify.FakeApify` answers them from `garbage_verdicts`,
+a `{domain: 'valid'|'invalid'|'error'|'missing'}` map, which is how a test
+says "this domain rejects garbage" without a row per random local.
