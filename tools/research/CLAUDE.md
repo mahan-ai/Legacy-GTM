@@ -34,17 +34,34 @@ python3 -m tools.research prepare judge  --run RUN_ID
 #                       under 3 KB for the same 10 people)
 # --max-searches N      Exa search budget for the whole run, default 200 (prepare only)
 # --max-searches-per-person N   per-person cap on discover's up-to-six query
-#                        shapes, default 4 (prepare only). Independent of the
-#                        cap, discover also stops a person early once two
-#                        shapes have already turned up strong evidence (a hit
-#                        on their own domain, or a hit whose title names them
-#                        directly) — enough evidence beats more evidence.
+#                        shapes, default 3 (was 4 until 2026-09-15's Exa
+#                        spend cut — decisions.md 21:13; prepare only).
+#                        Independent of the cap, discover also stops a
+#                        person early once two shapes have already turned
+#                        up strong evidence (a hit on their own domain, or
+#                        a hit whose title names them directly) — enough
+#                        evidence beats more evidence.
 # --max-chars N          contents.text.maxCharacters sent to Exa per hit,
 #                        default 900 (prepare only; was a hardcoded 1200)
 # --contents-top-n N     numResults sent to Exa per search — the number of
 #                        results that come back WITH contents text, since
 #                        Exa returns contents for every result it hands back
-#                        (prepare only, default 5)
+#                        (prepare only, default 3, was 5 until 2026-09-15's
+#                        Exa spend cut)
+# --exa-target-usd-per-person N   target average Exa spend per person for
+#                        the whole run, default 0.20 (prepare only).
+#                        discover() tracks the running average exa_usd per
+#                        person processed so far; once at least 5 people
+#                        are done and that average tops this target, every
+#                        remaining person in the run is downshifted to
+#                        numResults=2 and a 2-search-per-person cap,
+#                        regardless of --contents-top-n / --max-searches-
+#                        per-person — a one-way latch for the rest of the
+#                        run, never a step back up even if the average
+#                        later drops. `prepare`'s own summary line
+#                        (`exa: $X.XX total, $Y.YYY/person (target
+#                        $0.20), adapted at person N` or `not adapted`)
+#                        always says whether it fired.
 # --offline             discover with no live Exa calls (fixtures/tests)
 # --no-attio            intake skips the Attio read-only enrichment pass (prepare only)
 
@@ -252,6 +269,19 @@ the orchestrating.
   deterministic whole-batch allocation from artifact kinds
   (`angles.assign_angles`) and so is reported in `acceptance.md` for
   visibility only.
+
+- **discover's adaptive downshift (`--exa-target-usd-per-person`, default
+  0.20) only ever ratchets down, never back up, and never mid-person** —
+  it's checked once per person, after that person is fully processed, not
+  inside the per-person search loop. `state['cost']['exa_adapted']` is the
+  bool to check first; `exa_adapted_at_person` /
+  `exa_avg_usd_before_adapt` / `exa_avg_usd_after_adapt` only exist when
+  it's `True`. The average is over every person `discover()` was handed in
+  this call (whether or not they ever actually hit Exa — a `no_query` or
+  `credits_exhausted` stop before any search still counts as "processed"),
+  not over `exa_usd_by_person`'s billed-only keys — a different
+  denominator from `exa_usd_avg_per_person` (`__main__.py`'s own average,
+  billed people only), so don't assume the two numbers should match.
 
 - **`regex_judge`'s invite check is lane-aware, not just "podcast present or
   not"** (2026-09-15, `2026-09-15-cohort-b1`). Podcast tier still requires a

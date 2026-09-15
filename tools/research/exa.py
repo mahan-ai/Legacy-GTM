@@ -79,7 +79,7 @@ class _Limiter:
 
 class Exa:
     def __init__(self, api_key: str | None = None, *, offline: bool = False,
-                 num_results: int = 5, max_searches: int = 200,
+                 num_results: int = 3, max_searches: int = 200,
                  max_chars: int = 900, qps: float = 4.0, timeout: int = 30) -> None:
         self._key = api_key or os.environ.get('EXA_API_KEY')
         self.offline = offline
@@ -88,8 +88,9 @@ class Exa:
         # back" and "how many of them get contents" are the same knob on
         # this one-call client -- there is no vendor feature to fetch more
         # candidate URLs than that and only get text for the top few. The
-        # CLI's `--contents-top-n` sets this value; default 5 matches what
-        # this client already did before it was configurable.
+        # CLI's `--contents-top-n` sets this value; default 3 (was 5 until
+        # 2026-09-15's Exa spend cut, decisions.md 21:13) matches what this
+        # client already did before it was configurable.
         self.num_results = num_results
         self.max_searches = max_searches
         self.max_chars = max_chars

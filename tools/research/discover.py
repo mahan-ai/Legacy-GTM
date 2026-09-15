@@ -167,8 +167,14 @@ def build_pack(p: Person, hits: dict[str, list[dict]], *, budget_chars: int = 12
     }
 
 
+_ADAPTED_CAP = 2
+_ADAPTED_NUM_RESULTS = 2
+_ADAPT_MIN_PEOPLE = 5
+
+
 def discover(people: list[Person], exa: Exa, run: RunDir, stage: Stage, state: dict, *,
-             max_searches_per_person: int = 4) -> dict[str, dict]:
+             max_searches_per_person: int = 3,
+             exa_target_usd_per_person: float | None = 0.20) -> dict[str, dict]:
     """Runs the `discover` ledger stage: up to six queries per person, an
     evidence pack written to `run.pack_path(key)`, and the stops from
     context/process/05-personalize.md:
@@ -190,8 +196,9 @@ def discover(people: list[Person], exa: Exa, run: RunDir, stage: Stage, state: d
     answer, and fewer than three answering shapes is flagged
     `discover:partial_shapes` rather than treated as a failure.
 
-    `max_searches_per_person` (default 4) caps how many of a person's up-to-
-    six query shapes actually get sent to Exa, in `QUERY_SHAPES` priority
+    `max_searches_per_person` (default 3, was 4 until 2026-09-15's Exa
+    spend cut — decisions.md 21:13) caps how many of a person's up-to-six
+    query shapes actually get sent to Exa, in `QUERY_SHAPES` priority
     order. Independent of the cap, and checked every iteration, is an
     early-stop rule: once two shapes have already turned up strong evidence
     — a hit on the person's own domain, or a hit whose title names them
@@ -202,6 +209,24 @@ def discover(people: list[Person], exa: Exa, run: RunDir, stage: Stage, state: d
     costed exactly: `exa.last_cost` (Exa's own `costDollars.total` for that
     call) is used when the vendor returned it, falling back to the flat
     `_COST_PER_SEARCH` estimate only when it didn't.
+
+    Adaptive downshift (decisions.md 2026-09-15 21:13): once at least
+    `_ADAPT_MIN_PEOPLE` (5) people have been processed — any outcome, a
+    stop before ever touching Exa counts too, since this tracks the
+    running average `exa_usd` per person processed so far in the whole
+    run — and that average tops `exa_target_usd_per_person` (default
+    0.20, `None` disables the rule), every remaining person in this run
+    is searched with `numResults=2` and a per-person cap of 2, regardless
+    of what `max_searches_per_person`/the client's own configured
+    `num_results` were. This is a one-way latch for the run: it never
+    reverts even if the average later drops back under target, and it
+    never raises the sample size above what was configured — only ever
+    down to 2/2. `state['cost']['exa_adapted']` is always set (bool); when
+    True, `exa_adapted_at_person` (the 1-based count of people processed
+    when it kicked in), `exa_avg_usd_before_adapt` (the running average
+    right before the switch) and `exa_avg_usd_after_adapt` (the run's
+    final average per person, over every person `discover()` was given)
+    are set too.
     """
     stage.arrive(people)
     packs: dict[str, dict] = {}
@@ -209,19 +234,21 @@ def discover(people: list[Person], exa: Exa, run: RunDir, stage: Stage, state: d
     # later person is stopped without touching Exa again (never re-checked
     # against the live API — a workspace does not refill mid-run).
     credits_detail: str | None = None
+    adapt = {'on': False, 'at_person': None, 'avg_before': None}
 
-    for p in people:
+    def _process_person(p: Person, *, cap: int, num_results: int | None) -> None:
+        nonlocal credits_detail
         key = p.key
         queries = [(shape, q) for shape, q in queries_for(p) if q]
         if not queries:
             stage.stop(p, 'discover:no_query')
             stop_row(state, key, 'discover', 'discover:no_query')
-            continue
+            return
 
         if credits_detail is not None:
             stage.stop(p, 'discover:credits_exhausted', credits_detail)
             stop_row(state, key, 'discover', 'discover:credits_exhausted', credits_detail)
-            continue
+            return
 
         hits_by_shape: dict[str, list[dict]] = {}
         errors = 0
@@ -232,13 +259,13 @@ def discover(people: list[Person], exa: Exa, run: RunDir, stage: Stage, state: d
         hit_credits = False
 
         for i, (shape, q) in enumerate(queries):
-            if attempted >= max_searches_per_person:
+            if attempted >= cap:
                 break  # per-person search cap reached
             if strong_shapes >= 2:
                 break  # early-stop: enough evidence already, per the docstring
             attempted += 1
             try:
-                hits = exa.search(q)
+                hits = exa.search(q, num_results=num_results)
                 hits_by_shape[shape] = hits
                 state['cost']['exa_searches'] = state['cost'].get('exa_searches', 0) + 1
                 cost = getattr(exa, 'last_cost', None)
@@ -264,17 +291,17 @@ def discover(people: list[Person], exa: Exa, run: RunDir, stage: Stage, state: d
             credits_detail = last_error_detail  # short-circuits every later person too
             stage.stop(p, 'discover:credits_exhausted', last_error_detail)
             stop_row(state, key, 'discover', 'discover:credits_exhausted', last_error_detail)
-            continue
+            return
 
         if budget_exhausted_first:
             stage.stop(p, 'discover:budget_exhausted')
             stop_row(state, key, 'discover', 'discover:budget_exhausted')
-            continue
+            return
 
         if attempted > 0 and errors == attempted:
             stage.stop(p, 'discover:api_error', last_error_detail)
             stop_row(state, key, 'discover', 'discover:api_error', last_error_detail)
-            continue
+            return
 
         pack = build_pack(p, hits_by_shape)
         pack_path = run.pack_path(key)
@@ -290,7 +317,7 @@ def discover(people: list[Person], exa: Exa, run: RunDir, stage: Stage, state: d
             state['dig_list'].append(key)
             stage.stop(p, 'discover:empty_pack')
             stop_row(state, key, 'discover', 'discover:empty_pack')
-            continue
+            return
 
         if len(pack['shapes_with_hits']) < 3:
             stage.flag(p, 'discover:partial_shapes')
@@ -298,8 +325,29 @@ def discover(people: list[Person], exa: Exa, run: RunDir, stage: Stage, state: d
         entry['status'] = 'researched'
         stage.pass_on(p)
 
+    for idx, p in enumerate(people):
+        cap = _ADAPTED_CAP if adapt['on'] else max_searches_per_person
+        num_results = _ADAPTED_NUM_RESULTS if adapt['on'] else None
+        _process_person(p, cap=cap, num_results=num_results)
+
+        people_done = idx + 1
+        if (not adapt['on'] and exa_target_usd_per_person is not None
+                and people_done >= _ADAPT_MIN_PEOPLE):
+            avg = state['cost'].get('exa_usd', 0.0) / people_done
+            if avg > exa_target_usd_per_person:
+                adapt['on'] = True
+                adapt['at_person'] = people_done
+                adapt['avg_before'] = round(avg, 4)
+
     # `exa_searches` and `exa_usd` (total and per-person) are already exact,
     # accumulated call-by-call above using Exa's own reported cost where the
     # vendor provided it — recomputing a flat estimate here would silently
     # throw that away. See the docstring's cost paragraph.
+    state['cost']['exa_adapted'] = adapt['on']
+    if adapt['on']:
+        state['cost']['exa_adapted_at_person'] = adapt['at_person']
+        state['cost']['exa_avg_usd_before_adapt'] = adapt['avg_before']
+        final_avg = state['cost'].get('exa_usd', 0.0) / len(people) if people else 0.0
+        state['cost']['exa_avg_usd_after_adapt'] = round(final_avg, 4)
+
     return packs

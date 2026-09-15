@@ -15,7 +15,7 @@ Groups, matching the plan's fixture list:
   EXA-1..EXA-3   exa.py's own pure credits-refusal classification (402,
                  NO_MORE_CREDITS/"credits limit" bodies, and the negative
                  case) — tested directly, never via urllib or the network
-  DIS-1..DIS-14  discover's stops, its one flag, two "don't miscode this"
+  DIS-1..DIS-16  discover's stops, its one flag, two "don't miscode this"
                  cases (a query that returns nothing isn't an error; a
                  mid-person budget death isn't a first-query one), the
                  vendor-message detail on api_error/credits_exhausted, the
@@ -131,10 +131,16 @@ class _FakeExa:
         self._costs = list(costs) if costs is not None else None
         self._i = 0
         self.calls: list[str] = []
+        # One entry per successful (non-raising) call, the `num_results`
+        # discover.py actually passed through -- `None` means "use the
+        # client's own configured default", `2` means the adaptive
+        # downshift (DIS-15/16) overrode it for that call.
+        self.num_results_calls: list[int | None] = []
         self.last_cost: float | None = None
 
     def search(self, query: str, *, num_results: int | None = None) -> list[dict]:
         self.calls.append(query)
+        self.num_results_calls.append(num_results)
         idx = self._i
         step = self._steps[idx] if idx < len(self._steps) else []
         self._i += 1
@@ -476,7 +482,7 @@ def test_discover_stage_fixtures() -> None:
         # plan-spec DIS-1: all six shapes return hits -> pack written to
         # run.pack_path(key), the row passes, and pack['chars'] <= 12000
         # (build_pack's default budget_chars). The per-person cap defaults
-        # to 4 now (see DIS-11 below), so this fixture — whose whole point
+        # to 3 now (see DIS-11 below), so this fixture — whose whole point
         # is proving all six shapes CAN land in one pack — explicitly asks
         # for all six.
         stage = Stage('discover', REASONS['discover'], FLAGS['discover'])
@@ -686,6 +692,66 @@ def test_discover_stage_fixtures() -> None:
         check('DIS-14 per-person cost for p2 (one estimate, one exact)',
               state['cost']['exa_usd_by_person'][p2.key],
               round(discover_mod._COST_PER_SEARCH + 0.011, 4))
+
+        # DIS-15: the adaptive downshift (decisions.md 2026-09-15 21:13,
+        # --exa-target-usd-per-person, default 0.20) fires once at least 5
+        # people are done and the running average tops the target --
+        # every person after that point is searched with numResults=2 and
+        # a 2-search cap, never more, and the report records exactly when
+        # and what the average was on both sides of the switch.
+        stage = Stage('discover', REASONS['discover'], FLAGS['discover'])
+        state = _fresh_state()
+        people15 = [_mk_person(f'dis-15-{i}', name=f'Casey Rivera {i}', domain='acme.com')
+                    for i in range(6)]
+        for p in people15:
+            _seed(state, p)
+        # Every hit is weak, off-domain and unnamed -- never trips the
+        # two-shapes-of-strong-evidence early stop, so every person makes
+        # exactly `max_searches_per_person` (3) calls unless adapted.
+        # Every search costs exactly $0.10: 3 calls/person = $0.30/person,
+        # well over the $0.20 target.
+        exa15 = _FakeExa([[_hit(url=f'https://other.com/{i}')] for i in range(30)],
+                          costs=[0.10] * 30)
+        discover_mod.discover(people15, exa15, run, stage, state,
+                               max_searches_per_person=3, exa_target_usd_per_person=0.20)
+        check('DIS-15 exa_adapted recorded true', state['cost']['exa_adapted'], True)
+        check('DIS-15 fired once person 5 is done '
+              '(5 people * 3 calls * $0.10 = $0.30/person avg)',
+              state['cost']['exa_adapted_at_person'], 5)
+        check('DIS-15 avg before adapt is $0.30',
+              state['cost']['exa_avg_usd_before_adapt'], 0.30)
+        check('DIS-15 the first 5 people made 3 calls each (15 total), unadapted',
+              exa15.num_results_calls[:15], [None] * 15)
+        check("DIS-15 the 6th (post-adapt) person made only 2 calls, not 3",
+              len(exa15.calls) - 15, 2)
+        check('DIS-15 the 6th person\'s calls used the adapted numResults=2',
+              exa15.num_results_calls[15:], [2, 2])
+        check('DIS-15 avg after adapt reflects the cheaper tail (18 calls, $1.70 total)',
+              (state['cost']['exa_usd'], state['cost']['exa_avg_usd_after_adapt']),
+              (1.70, round(1.70 / 6, 4)))
+
+        # DIS-16: same shape, but every search is cheap enough that the
+        # running average never tops the target -- the rule only ever
+        # ratchets down, it never fires speculatively just because 5
+        # people have gone by.
+        stage = Stage('discover', REASONS['discover'], FLAGS['discover'])
+        state = _fresh_state()
+        people16 = [_mk_person(f'dis-16-{i}', name=f'Drew Malone {i}', domain='acme.com')
+                    for i in range(6)]
+        for p in people16:
+            _seed(state, p)
+        exa16 = _FakeExa([[_hit(url=f'https://other.com/{i}')] for i in range(30)],
+                          costs=[0.01] * 30)
+        discover_mod.discover(people16, exa16, run, stage, state,
+                               max_searches_per_person=3, exa_target_usd_per_person=0.20)
+        check('DIS-16 exa_adapted stays false when under target',
+              state['cost']['exa_adapted'], False)
+        check('DIS-16 no adapted_at_person key when it never adapted',
+              'exa_adapted_at_person' in state['cost'], False)
+        check('DIS-16 every one of the 6 people still made all 3 calls (cap never dropped)',
+              len(exa16.calls), 18)
+        check('DIS-16 no call ever received the adapted numResults=2 override',
+              any(n == 2 for n in exa16.num_results_calls), False)
 
 
 # ------------------------------------------------------------- VOC-1..VOC-3
@@ -913,6 +979,8 @@ def test_identify_ingest_wires_tier_into_write_prepare() -> None:
 
             common = dict(from_=None, label=None, run=run.run_id,
                           batch_size=10, max_searches=200,
+                          max_searches_per_person=3, max_chars=900, contents_top_n=3,
+                          exa_target_usd_per_person=0.20,
                           offline=False, no_attio=False)
 
             # prepare identify: one batch of three, prompt path printed.
@@ -1017,7 +1085,7 @@ def main() -> int:
             print(f"  - {f}\n")
         return 1
     print("all research spine tests passed "
-          "(INT-1..10, EXA-1..3, DIS-1..14, VOC-1..3, REP-1..2, answer-key, CLI-1..4)")
+          "(INT-1..10, EXA-1..3, DIS-1..16, VOC-1..3, REP-1..2, answer-key, CLI-1..4)")
     return 0
 
 
