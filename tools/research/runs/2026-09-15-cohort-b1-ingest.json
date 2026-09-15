@@ -1,0 +1,88 @@
+{
+ "tool": "research",
+ "run_id": "2026-09-15-cohort-b1-ingest",
+ "label": "cohort-b1-ingest",
+ "started": "2026-09-15T12:35:03Z",
+ "ended": "2026-09-15T12:35:03Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "identify",
+   "arrived": 34,
+   "passed": 30,
+   "stopped": [
+    {
+     "id": "5afdec18-cead-4b91-af9c-f9dcb8d1f30d",
+     "reason": "identify:collision",
+     "detail": ""
+    },
+    {
+     "id": "5fe35882-af0c-45b4-9204-43a87820c555",
+     "reason": "identify:collision",
+     "detail": ""
+    },
+    {
+     "id": "90040ba4-7812-458d-9807-5aae5da0f6b2",
+     "reason": "identify:no_match",
+     "detail": ""
+    },
+    {
+     "id": "c2cb72b6-c975-477a-b6be-4bb7a358778d",
+     "reason": "identify:no_match",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "1fc78ca5-7f12-45b1-a672-e8ffb6399688",
+     "reason": "identify:no_artifact",
+     "detail": ""
+    },
+    {
+     "id": "738cbb98-2f4a-4317-b938-1007b7413c6d",
+     "reason": "identify:stale_title",
+     "detail": ""
+    },
+    {
+     "id": "8a0f8513-6020-442c-aa6a-e3377f2d9f36",
+     "reason": "identify:stale_title",
+     "detail": ""
+    },
+    {
+     "id": "8a0f8513-6020-442c-aa6a-e3377f2d9f36",
+     "reason": "identify:no_artifact",
+     "detail": ""
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "tier",
+   "arrived": 30,
+   "passed": 30,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "exa_searches": 175,
+  "exa_usd": 0.875
+ },
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "identify": 0.0,
+   "tier": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "by_status": {
+   "tiered": 30,
+   "stopped": 4
+  },
+  "dig_list": []
+ }
+}

@@ -75,6 +75,11 @@ FLAGS: dict[str, frozenset[str]] = {
         'judge:discovery_verb',
         'judge:duplicate_opener',
         'judge:no_invite',
+        # mentorship-tier hook names the podcast — the invite belongs to the
+        # wrong lane (a podcast ask on an advisor/mentorship row). Distinct
+        # from judge:no_invite (no ask at all): this one DID ask, just for
+        # the wrong thing.
+        'judge:wrong_lane_invite',
         'judge:model_reject',
         'judge:rewritten',
         'judge:dropped_to_mentorship',

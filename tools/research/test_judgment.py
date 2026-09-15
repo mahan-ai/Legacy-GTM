@@ -643,6 +643,60 @@ def test_judge_regex() -> None:
     check("JUD-10: distinct opener not flagged",
           'judge:duplicate_opener' in codes10_fresh, False)
 
+    # JUD-16: mentorship tier, an advising ask (closed-list phrase, real
+    # cohort-b1 shape) -> zero findings. Also covers the other closed-list
+    # phrases and the "would love to" / "?" ask-form fallback the DEFECT
+    # explicitly calls out (2026-09-15-cohort-b1).
+    mentorship_clean_hooks = (
+        "was searching linkedin for property management owners around the valley when "
+        "your profile came up, thirty plus years running the same shop. would you be "
+        "open to advising on what i'm building?",
+        "i was googling affordable housing developers and found your profile. would love "
+        "to pick your brain sometime on how those deals come together.",
+        "was reading up on real estate execs and found the note about your award. would "
+        "love to grab time to hear about the career that got you there.",
+        "was scrolling property management linkedin and your post popped up. would you be "
+        "up for a quick call sometime to talk through how you think about staffing?",
+    )
+    for hook in mentorship_clean_hooks:
+        findings16 = regex_judge(hook, company='Acme Co', domain='acme.com', tier='mentorship')
+        check(f"JUD-16: mentorship advising ask passes clean ({hook[:30]!r})", findings16, [])
+
+    # JUD-17: a mentorship hook that mentions the podcast is the WRONG lane
+    # -> judge:wrong_lane_invite, not judge:no_invite (it did ask, just for
+    # the wrong thing).
+    wrong_lane_hook = (
+        "went down a rabbit hole on family run property companies and landed on the "
+        "writeup about you taking over as ceo. would love to hear that handoff story on "
+        "my podcast."
+    )
+    codes17 = [f.code for f in regex_judge(
+        wrong_lane_hook, company='Acme Co', domain='acme.com', tier='mentorship')]
+    check("JUD-17: wrong-lane podcast mention flagged", 'judge:wrong_lane_invite' in codes17, True)
+    check("JUD-17: not double-flagged as no_invite", 'judge:no_invite' in codes17, False)
+
+    # JUD-18: a mentorship hook that only describes and never asks -> still
+    # judge:no_invite (some invite is still required, just not a podcast one).
+    no_ask_hook = (
+        "was reading up on real estate execs and found the note about your award. that "
+        "career is a hell of a run."
+    )
+    codes18 = [f.code for f in regex_judge(
+        no_ask_hook, company='Acme Co', domain='acme.com', tier='mentorship')]
+    check("JUD-18: no ask at all still no_invite", 'judge:no_invite' in codes18, True)
+
+    # JUD-19: podcast-tier behaviour is unchanged by the lane-aware rule — an
+    # advisor-style closed-list phrase with no "podcast" mention still fires
+    # judge:no_invite when the tier is podcast (or unset, today's default).
+    advisor_phrase_no_podcast = "would love to pick your brain on how you built that."
+    codes19a = [f.code for f in regex_judge(
+        advisor_phrase_no_podcast, company='Acme', domain='acme.com', tier='podcast')]
+    codes19b = [f.code for f in regex_judge(
+        advisor_phrase_no_podcast, company='Acme', domain='acme.com')]  # tier omitted
+    check("JUD-19: podcast tier still requires 'podcast'", 'judge:no_invite' in codes19a, True)
+    check("JUD-19: default (unset) tier still requires 'podcast'",
+          'judge:no_invite' in codes19b, True)
+
 
 def test_judge_ingest() -> None:
     with tempfile.TemporaryDirectory() as td:
@@ -761,6 +815,39 @@ def test_judge_ingest() -> None:
         check("JUD-15: the actually-missing key stops too",
               reasons15.get('jud15b@x.com'), 'judge:not_in_response')
 
+        # JUD-20: full ingest() pipeline, tier='mentorship' on the entry ->
+        # an advising-ask hook with no podcast mention passes clean (the
+        # exact 2026-09-15-cohort-b1 false-positive shape, fixed).
+        mentorship_hook = (
+            "would you be open to advising on what i'm building? pick your brain on how "
+            "you run things."
+        )
+        state20 = _state({
+            'jud20@x.com': _entry(status='written', tier='mentorship', hook=mentorship_hook,
+                                   company='Acme Co', domain='acme.com'),
+        })
+        judge.prepare(run, state20, batch_size=10)
+        stage20 = new_ledger().stage('judge')
+        r20 = [{'people': [{'key': 'jud20@x.com', 'verdict': 'pass', 'reasons': [], 'hook': ''}]}]
+        s20 = judge.ingest(run, state20, r20, stage20)
+        check("JUD-20: mentorship advising hook passes via full ingest", s20['passed'], 1)
+        check("JUD-20: status becomes judged",
+              state20['people']['jud20@x.com']['status'], 'judged')
+
+        # JUD-21: tier field not yet set ('') but the upstream lane
+        # (person.lane, Attio's outreach_track shape) says 'Mentorship' ->
+        # regex_judge falls back to it and still accepts the advisor ask.
+        state21 = _state({
+            'jud21@x.com': _entry(status='written', tier='', hook=mentorship_hook,
+                                   company='Acme Co', domain='acme.com'),
+        })
+        state21['people']['jud21@x.com']['person']['lane'] = 'Mentorship'
+        judge.prepare(run, state21, batch_size=10)
+        stage21 = new_ledger().stage('judge')
+        r21 = [{'people': [{'key': 'jud21@x.com', 'verdict': 'pass', 'reasons': [], 'hook': ''}]}]
+        s21 = judge.ingest(run, state21, r21, stage21)
+        check("JUD-21: lane fallback treats it as mentorship", s21['passed'], 1)
+
 
 TESTS = (test_angles, test_identify, test_tier, test_write,
          test_judge_regex, test_judge_ingest)
@@ -781,7 +868,7 @@ def main() -> int:
             print(f"  - {f}\n")
         return 1
     print("all judgment tests passed "
-          "(ANG-1..2, IDE-1..8, TIE-1..3, WRI-1..6, JUD-1..15)")
+          "(ANG-1..2, IDE-1..8, TIE-1..3, WRI-1..6, JUD-1..21)")
     return 0
 
 

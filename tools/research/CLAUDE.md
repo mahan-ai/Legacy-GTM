@@ -217,3 +217,22 @@ the orchestrating.
   deterministic whole-batch allocation from artifact kinds
   (`angles.assign_angles`) and so is reported in `acceptance.md` for
   visibility only.
+
+- **`regex_judge`'s invite check is lane-aware, not just "podcast present or
+  not"** (2026-09-15, `2026-09-15-cohort-b1`). Podcast tier still requires a
+  literal "podcast" mention. Mentorship tier never wants one at all — a
+  mentorship hook that says "podcast" ANYWHERE, even in an incidental
+  provenance clause ("was searching linkedin for podcast guests..."), fires
+  `judge:wrong_lane_invite`, not just the ask itself. Instead mentorship
+  accepts an invite from `_MENTORSHIP_INVITE_PHRASES` (advising / advise /
+  pick your brain / 20 minutes / a call / keep me honest / your take) or a
+  question mark / "would love to" ask form; a hook with no ask at all is
+  still `judge:no_invite`. The tier comes from `entry['tier']` (tier.py),
+  falling back to the person's upstream `lane` (Attio's `outreach_track`,
+  title case) via `judge._effective_tier` for a row judge sees before
+  tier.py has run. Re-judging the cohort with this fix genuinely fixed 4
+  false-positive `judge:no_invite` stops, but also caught 3 previously-passed
+  hooks whose model rewrite left a stray "podcast" mention in the discovery
+  clause while asking for advising — a real lane-confusion bug the old,
+  lane-blind rule could never see. `judge:duplicate_opener` on the remaining
+  stopped rows is a separate, pre-existing bug, unrelated to this fix.

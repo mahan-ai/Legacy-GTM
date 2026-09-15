@@ -67,6 +67,11 @@ LEGAL_SUFFIXES: frozenset[str] = frozenset({
     'llc', 'inc', 'corp', 'co', 'ltd', 'lp', 'llp', 'plc', 'group', 'holdings',
 })
 
+_MENTORSHIP_INVITE_PHRASES: tuple[str, ...] = (
+    'advising', 'advise', 'pick your brain', '20 minutes', 'a call',
+    'keep me honest', 'your take',
+)
+
 GENERIC_TOKENS: frozenset[str] = frozenset({
     'property', 'properties', 'management', 'managers', 'realty', 'real',
     'estate', 'companies', 'company', 'partners', 'services', 'associates',
@@ -118,10 +123,20 @@ def opener_key(hook: str) -> str:
     return ' '.join(cleaned.split()[:4])
 
 
-def regex_judge(hook: str, *, company: str, domain: str = '',
+def regex_judge(hook: str, *, company: str, domain: str = '', tier: str = '',
                  batch_openers: list[str] | None = None) -> list[Finding]:
     """Every check below always runs, never short-circuits, so a hook
-    with three problems reports all three."""
+    with three problems reports all three.
+
+    `tier` makes the invite check lane-aware (the podcast/mentorship split,
+    context/strategy/advisor-pilot-batch-1.md). `tier == 'mentorship'` never
+    wants a podcast mention (that is the wrong lane, `judge:wrong_lane_invite`)
+    and instead accepts an invite phrase drawn from the approved advisor copy
+    (`_MENTORSHIP_INVITE_PHRASES`) or a question mark / "would love to" ask
+    form; a mentorship hook that only describes and never asks is still
+    `judge:no_invite`. Every other tier value (including '' — a person
+    tier.py or the upstream lane hasn't labeled yet) keeps today's rule: a
+    literal "podcast" mention is required."""
     text = hook or ''
     findings: list[Finding] = []
 
@@ -147,7 +162,21 @@ def regex_judge(hook: str, *, company: str, domain: str = '',
     if _DISCOVERY_VERB_RE.match(text):
         findings.append(Finding('judge:discovery_verb', text[:40]))
 
-    if not re.search(r'\bpodcast\b', text, re.IGNORECASE):
+    mentions_podcast = bool(re.search(r'\bpodcast\b', text, re.IGNORECASE))
+    if tier == 'mentorship':
+        if mentions_podcast:
+            findings.append(Finding('judge:wrong_lane_invite',
+                                     'mentorship hook names the podcast'))
+        else:
+            has_phrase = any(
+                re.search(rf'\b{re.escape(p)}\b', text, re.IGNORECASE)
+                for p in _MENTORSHIP_INVITE_PHRASES
+            )
+            has_ask_form = '?' in text or bool(
+                re.search(r'\bwould love to\b', text, re.IGNORECASE))
+            if not (has_phrase or has_ask_form):
+                findings.append(Finding('judge:no_invite', 'no advisor invite phrase'))
+    elif not mentions_podcast:
         findings.append(Finding('judge:no_invite', 'no "podcast" mention'))
 
     if batch_openers is not None:
@@ -156,6 +185,25 @@ def regex_judge(hook: str, *, company: str, domain: str = '',
             findings.append(Finding('judge:duplicate_opener', key))
 
     return findings
+
+
+# upstream lane values (Attio outreach_track, title case, set by the
+# decision layer before tier.py ever runs) mapped to the lowercase tier
+# vocabulary regex_judge's invite check reads. Mirrors tier.py's own
+# _FIXED_LANE_TIER so the two never drift.
+_LANE_TIER: dict[str, str] = {'Podcast': 'podcast', 'Mentorship': 'mentorship'}
+
+
+def _effective_tier(entry: dict, who: dict) -> str:
+    """`entry['tier']` (tier.py's own field, set once tier has run) wins
+    outright. Falls back to the person's upstream lane
+    (`who['lane']`, e.g. Attio's `outreach_track`) for a row judge sees
+    before tier.py has labeled it. '' means neither is set, and
+    `regex_judge` treats that the same as 'podcast' (today's behavior)."""
+    tier = entry.get('tier', '')
+    if tier:
+        return tier
+    return _LANE_TIER.get(who.get('lane', ''), '')
 
 
 def _who(entry: dict) -> dict:
@@ -220,7 +268,8 @@ def prepare(run: 'RunDir', state: dict, *, batch_size: int = 10) -> list[str]:
             hook = person.get('hook', '')
             findings = regex_judge(
                 hook, company=who.get('company', ''),
-                domain=who.get('domain', ''), batch_openers=batch_openers,
+                domain=who.get('domain', ''), tier=_effective_tier(person, who),
+                batch_openers=batch_openers,
             )
             blocks.append(_person_block(key, person, findings))
             opener = opener_key(hook)
@@ -332,7 +381,8 @@ def ingest(run: 'RunDir', state: dict, responses: list[dict], stage: Stage) -> d
         who = _who(person)
         findings = regex_judge(
             final_hook, company=who.get('company', ''),
-            domain=who.get('domain', ''), batch_openers=batch_openers,
+            domain=who.get('domain', ''), tier=_effective_tier(person, who),
+            batch_openers=batch_openers,
         )
         for finding in findings:
             stage.flag(key, finding.code, finding.detail)

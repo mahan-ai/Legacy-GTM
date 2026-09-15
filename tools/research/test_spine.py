@@ -625,8 +625,8 @@ def test_vocabulary_shape() -> None:
         'write': set(),
         'judge': {'judge:em_dash', 'judge:company_named', 'judge:capitalised_opener',
                   'judge:too_long', 'judge:banned_tell', 'judge:discovery_verb',
-                  'judge:duplicate_opener', 'judge:no_invite', 'judge:model_reject',
-                  'judge:rewritten', 'judge:dropped_to_mentorship'},
+                  'judge:duplicate_opener', 'judge:no_invite', 'judge:wrong_lane_invite',
+                  'judge:model_reject', 'judge:rewritten', 'judge:dropped_to_mentorship'},
         'stamp': {'stamp:dry_run'},
     }
     for stage_name, codes in expected_flags.items():
