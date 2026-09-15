@@ -1,0 +1,107 @@
+[
+  {
+    "id": 10760988,
+    "created_at": "2026-09-15T19:42:04.771Z",
+    "updated_at": "2026-09-15T19:42:04.771Z",
+    "email_campaign_id": 3964227,
+    "seq_number": 1,
+    "seq_delay_details": {"delayInDays": 0, "delay_in_days": 0},
+    "subject": "",
+    "email_body": "",
+    "sequence_variants": [
+      {
+        "id": 7697787,
+        "created_at": "2026-09-15T19:42:04.771737+00:00",
+        "updated_at": "2026-09-15T19:42:04.771737+00:00",
+        "is_deleted": false,
+        "subject": "probe A",
+        "email_body": "plain text body A {{first_name}}",
+        "email_campaign_seq_id": 10760988,
+        "variant_label": "A",
+        "optional_email_body_1": null,
+        "variant_distribution_percentage": null,
+        "year": 2024,
+        "user_id": 651020
+      },
+      {
+        "id": 7697788,
+        "created_at": "2026-09-15T19:42:04.771737+00:00",
+        "updated_at": "2026-09-15T19:42:04.771737+00:00",
+        "is_deleted": false,
+        "subject": "probe B",
+        "email_body": "plain text body B {{first_name}}",
+        "email_campaign_seq_id": 10760988,
+        "variant_label": "B",
+        "optional_email_body_1": null,
+        "variant_distribution_percentage": null,
+        "year": 2024,
+        "user_id": 651020
+      }
+    ]
+  },
+  {
+    "id": 10760989,
+    "created_at": "2026-09-15T19:42:04.771Z",
+    "updated_at": "2026-09-15T19:42:04.771Z",
+    "email_campaign_id": 3964227,
+    "seq_number": 2,
+    "seq_delay_details": {"delayInDays": 3, "delay_in_days": 3},
+    "subject": "",
+    "email_body": "",
+    "sequence_variants": [
+      {
+        "id": 7697789,
+        "created_at": "2026-09-15T19:42:04.771737+00:00",
+        "updated_at": "2026-09-15T19:42:04.771737+00:00",
+        "is_deleted": false,
+        "subject": "",
+        "email_body": "follow-up A",
+        "email_campaign_seq_id": 10760989,
+        "variant_label": "A",
+        "optional_email_body_1": null,
+        "variant_distribution_percentage": null,
+        "year": 2024,
+        "user_id": 651020
+      },
+      {
+        "id": 7697790,
+        "created_at": "2026-09-15T19:42:04.771737+00:00",
+        "updated_at": "2026-09-15T19:42:04.771737+00:00",
+        "is_deleted": false,
+        "subject": "",
+        "email_body": "follow-up B",
+        "email_campaign_seq_id": 10760989,
+        "variant_label": "B",
+        "optional_email_body_1": null,
+        "variant_distribution_percentage": null,
+        "year": 2024,
+        "user_id": 651020
+      },
+      {
+        "id": 7697791,
+        "created_at": "2026-09-15T19:42:04.771737+00:00",
+        "updated_at": "2026-09-15T19:42:04.771737+00:00",
+        "is_deleted": false,
+        "subject": "",
+        "email_body": "follow-up C",
+        "email_campaign_seq_id": 10760989,
+        "variant_label": "C",
+        "optional_email_body_1": null,
+        "variant_distribution_percentage": null,
+        "year": 2024,
+        "user_id": 651020
+      }
+    ]
+  },
+  {
+    "id": 10760990,
+    "created_at": "2026-09-15T19:42:04.771Z",
+    "updated_at": "2026-09-15T19:42:04.771Z",
+    "email_campaign_id": 3964227,
+    "seq_number": 3,
+    "seq_delay_details": {"delayInDays": 5, "delay_in_days": 5},
+    "subject": "",
+    "email_body": "single-variant last step",
+    "sequence_variants": null
+  }
+]

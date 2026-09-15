@@ -715,48 +715,68 @@ def _retry_after_seconds(headers) -> int | None:
         return None
 
 
+def _variant_label(index: int) -> str:
+    """`0 -> "A"`, `1 -> "B"`, ... `25 -> "Z"`. No live sequence has ever
+    needed a 27th variant; if one does, this raises rather than silently
+    emitting a wrong/blank label."""
+    if not (0 <= index < 26):
+        raise ValueError(f"_variant_label: index {index} has no A-Z label")
+    return chr(ord("A") + index)
+
+
 def _build_sequences_payload(steps: list[Step], before: list[int]) -> list[dict]:
     """Shared by `create_campaign` and `set_sequence`: the exact request
-    shape for `POST /campaigns/{id}/sequences` — `seq_number`,
-    `seq_delay_details`, `subject`, `email_body` ONLY.
+    shape for `POST /campaigns/{id}/sequences`, PROVEN live against the
+    real API on 2026-09-15 (`tools/ingest/runs/2026-09-15-smartlead-variant-probe.json`
+    — every request and response body from that probe, verbatim).
 
-    `sequence_variants` (and a bare `variant_label` at the top level) are
-    NEVER written here. This was tried — "belt and braces", both the
-    top-level fields and `sequence_variants` in the same request — and
-    confirmed live against the real API on 2026-09-15: the endpoint 400s
-    with `"sequences[0].sequence_variants" is not allowed` (and, tried
-    separately, `"sequences[0].variant_label" is not allowed`) regardless
-    of variant count, one variant or several. That 400 is exactly why the
-    delay round trip smoke probe kept failing — `set_sequence` raised
-    before the write, or before `create_campaign` ever got a first
-    request in, on every run through this path. Multi-variant (A/B)
-    sequence writes are UNRESOLVED against this endpoint — no known
-    request shape gets a second variant onto a step — so a `Step` carrying
-    more than one variant raises `ValueError` rather than silently
-    dropping the extra variant or guessing a shape that will 400 in
-    production. Single-variant steps (every step WP11/WP12 write today)
-    are unaffected.
+    A single-variant step keeps the old top-level shape: `seq_number`,
+    `seq_delay_details`, `subject`, `email_body` — no `seq_variants` key.
+    A multi-variant step instead carries `variant_distribution_type:
+    "MANUAL_EQUAL"` and a `seq_variants` list, one dict per variant in
+    order (`{"subject", "email_body", "variant_label"}`, labelled A, B,
+    C... by position — never derived from anything on `Variant` itself,
+    which has no label field) and NO top-level `subject`/`email_body` on
+    that step. Mixed single- and multi-variant steps in one request are
+    fine — the probe's 3-step request (2 variants / 3 variants / 1
+    variant) 200'd whole. A follow-up variant's subject is commonly empty
+    (`""`) and is sent verbatim, never defaulted to anything else. Plain
+    text bodies round-trip unchanged (no `<p>` wrapping observed).
+
+    The earlier 09-15 probe that raised `ValueError` here tried
+    `sequence_variants` (the READ-side field name) and a bare
+    `variant_label` at the top level — both 400'd. The two names are NOT
+    interchangeable: this function writes `seq_variants`; the GET response
+    (`assemble_campaign`, below) reads the variants back under the
+    DIFFERENT name `sequence_variants`. That asymmetry is a Smartlead
+    inconsistency, not a bug in either direction here — re-posting a
+    step's own returned `id`s with this same `seq_variants` shape updates
+    it in place (also proven in the probe's update-round-trip attempt).
 
     Variant.disabled is NEVER written — same reasoning as the read side in
     `assemble_campaign`: a disabled variant has no known Smartlead
     representation."""
     payload = []
     for i, step in enumerate(steps):
-        if len(step.variants) > 1:
-            raise ValueError(
-                f"_build_sequences_payload: step {i + 1} has {len(step.variants)} variants — "
-                f"multi-variant sequence writes are unresolved against the live Smartlead API "
-                f"(POST /campaigns/{{id}}/sequences 400s on both `sequence_variants` and "
-                f"`variant_label`, confirmed 2026-09-15); only a single-variant step can be "
-                f"written until a working request shape is found"
-            )
-        top = step.variants[0] if step.variants else Variant()
-        payload.append({
+        entry = {
             "seq_number": i + 1,
             "seq_delay_details": {"delay_in_days": before[i]},
-            "subject": top.subject,
-            "email_body": top.body,
-        })
+        }
+        if len(step.variants) > 1:
+            entry["variant_distribution_type"] = "MANUAL_EQUAL"
+            entry["seq_variants"] = [
+                {
+                    "subject": v.subject,
+                    "email_body": v.body,
+                    "variant_label": _variant_label(j),
+                }
+                for j, v in enumerate(step.variants)
+            ]
+        else:
+            top = step.variants[0] if step.variants else Variant()
+            entry["subject"] = top.subject
+            entry["email_body"] = top.body
+        payload.append(entry)
     return payload
 
 

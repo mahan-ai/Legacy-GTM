@@ -27,7 +27,7 @@ import urllib.error
 import urllib.request
 
 from . import provider
-from .provider import Account, Campaign, Event, SendingProvider
+from .provider import Account, Campaign, Event, SendingProvider, Step, Variant
 from . import smartlead
 from .smartlead import (
     SMARTLEAD_BASE,
@@ -49,6 +49,7 @@ from .smartlead import (
     analytics_row,
     load_categories,
     to_event,
+    _build_sequences_payload,
 )
 
 FAILURES: list[str] = []
@@ -239,6 +240,133 @@ def test_campaign_assembly():
 
     check("raw carries the sequences", _raw_has(c.raw, seqs), True)
     check("raw carries the assigned accounts", _raw_has(c.raw, accts), True)
+
+
+# ------------------------------------------------------------------ 2b. multi-variant sequence payload
+#
+# Proven live 2026-09-15 against a real campaign
+# (`tools/ingest/runs/2026-09-15-smartlead-variant-probe.json`): a
+# multi-variant step carries `variant_distribution_type: "MANUAL_EQUAL"`
+# and `seq_variants` (labels A, B, C... by position); a single-variant step
+# keeps the old top-level `subject`/`email_body` shape with no
+# `seq_variants` key at all. `_build_sequences_payload` used to raise
+# `ValueError` on any step with more than one variant — that guard is gone.
+
+def test_build_sequences_payload_multi_variant_shape():
+    steps = [
+        Step(delay_after_days=3, variants=(
+            Variant(subject="probe A", body="plain text body A {{first_name}}"),
+            Variant(subject="probe B", body="plain text body B {{first_name}}"),
+        )),
+        Step(delay_after_days=5, variants=(
+            Variant(subject="", body="follow-up A"),
+            Variant(subject="", body="follow-up B"),
+            Variant(subject="", body="follow-up C"),
+        )),
+        Step(delay_after_days=0, variants=(
+            Variant(subject="", body="single-variant last step"),
+        )),
+    ]
+    before = to_smartlead_delays([s.delay_after_days for s in steps])
+    check("to_smartlead_delays([3,5,0]) == [0,3,5]", before, [0, 3, 5])
+
+    payload = _build_sequences_payload(steps, before)
+    check("payload has one entry per step", len(payload), 3)
+
+    want = [
+        {
+            "seq_number": 1,
+            "seq_delay_details": {"delay_in_days": 0},
+            "variant_distribution_type": "MANUAL_EQUAL",
+            "seq_variants": [
+                {"subject": "probe A", "email_body": "plain text body A {{first_name}}",
+                 "variant_label": "A"},
+                {"subject": "probe B", "email_body": "plain text body B {{first_name}}",
+                 "variant_label": "B"},
+            ],
+        },
+        {
+            "seq_number": 2,
+            "seq_delay_details": {"delay_in_days": 3},
+            "variant_distribution_type": "MANUAL_EQUAL",
+            "seq_variants": [
+                {"subject": "", "email_body": "follow-up A", "variant_label": "A"},
+                {"subject": "", "email_body": "follow-up B", "variant_label": "B"},
+                {"subject": "", "email_body": "follow-up C", "variant_label": "C"},
+            ],
+        },
+        {
+            "seq_number": 3,
+            "seq_delay_details": {"delay_in_days": 5},
+            "subject": "",
+            "email_body": "single-variant last step",
+        },
+    ]
+    check("exact payload for a 2/3/1-variant spec, delays converted", payload, want)
+
+    check("multi-variant steps carry no top-level subject/email_body key",
+          ("subject" in payload[0], "email_body" in payload[0]), (False, False))
+    check("single-variant step carries no seq_variants/variant_distribution_type key",
+          ("seq_variants" in payload[2], "variant_distribution_type" in payload[2]), (False, False))
+
+
+def test_build_sequences_payload_single_variant_keeps_old_shape():
+    steps = [
+        Step(delay_after_days=0, variants=(Variant(subject="hi {{first_name}}", body="body one"),)),
+    ]
+    before = to_smartlead_delays([s.delay_after_days for s in steps])
+    payload = _build_sequences_payload(steps, before)
+    check("single-variant payload, exact shape", payload, [
+        {
+            "seq_number": 1,
+            "seq_delay_details": {"delay_in_days": 0},
+            "subject": "hi {{first_name}}",
+            "email_body": "body one",
+        },
+    ])
+
+
+def test_build_sequences_payload_write_then_read_round_trips():
+    # The write side (`_build_sequences_payload`) and the read side
+    # (`assemble_campaign`, off the probe's own real GET response fixture)
+    # must agree: build a spec, confirm the payload this module WOULD send,
+    # then feed the probe's actual read-back into `assemble_campaign` and
+    # confirm subjects/bodies/delays compare equal to the spec that
+    # produced the write.
+    steps = [
+        Step(delay_after_days=3, variants=(
+            Variant(subject="probe A", body="plain text body A {{first_name}}"),
+            Variant(subject="probe B", body="plain text body B {{first_name}}"),
+        )),
+        Step(delay_after_days=5, variants=(
+            Variant(subject="", body="follow-up A"),
+            Variant(subject="", body="follow-up B"),
+            Variant(subject="", body="follow-up C"),
+        )),
+        Step(delay_after_days=0, variants=(
+            Variant(subject="", body="single-variant last step"),
+        )),
+    ]
+    before = to_smartlead_delays([s.delay_after_days for s in steps])
+    payload = _build_sequences_payload(steps, before)
+    check("write payload seq_delay_details, before conversion",
+          [p["seq_delay_details"]["delay_in_days"] for p in payload], [0, 3, 5])
+
+    readback = fx("variant-probe-readback.json")
+    c = assemble_campaign({"id": 3964227, "name": "zz-probe-variants"}, readback, [])
+
+    check("round trip: same step count", len(c.steps), len(steps))
+    check("round trip: delays, after conversion back to our own semantics (before <-> after)",
+          tuple(s.delay_after_days for s in c.steps),
+          tuple(s.delay_after_days for s in steps))
+
+    for i, (got_step, want_step) in enumerate(zip(c.steps, steps)):
+        check(f"round trip: step[{i}] variant count", len(got_step.variants), len(want_step.variants))
+        got_pairs = [(v.subject, v.body) for v in got_step.variants]
+        want_pairs = [(v.subject, v.body) for v in want_step.variants]
+        check(f"round trip: step[{i}] subjects/bodies, in order", got_pairs, want_pairs)
+        for v in got_step.variants:
+            check(f"round trip: step[{i}] variant.disabled always False", v.disabled, False)
 
 
 def test_schedule_parses_the_live_nested_shape():
@@ -1060,6 +1188,9 @@ TESTS = (
     test_smoke_has_no_apply_flag,
     test_delay_inversion_is_exact,
     test_campaign_assembly,
+    test_build_sequences_payload_multi_variant_shape,
+    test_build_sequences_payload_single_variant_keeps_old_shape,
+    test_build_sequences_payload_write_then_read_round_trips,
     test_schedule_parses_the_live_nested_shape,
     test_current_schedule_for_write_translates_read_names_to_write_names,
     test_post_full_schedule_merges_and_refuses_when_timezone_is_still_missing,
