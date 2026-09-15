@@ -825,13 +825,18 @@ def test_lead_cap_arithmetic():
         p.analytics = lambda: [{"leads_count": 10000}, {"leads_count": 10000}, {"leads_count": 9000}]
 
         cap = p.lead_cap(500)
+        # Same keys `preflight.fetch_lead_cap`'s analytics fallback returns
+        # (held/incoming/limit/free/would_be/over) — `judge_batch` and its
+        # refusal message read exactly these, not `used`/`would_exceed`
+        # (review fix, 2026-09-16: the old shape never matched the gate).
         check("lead_cap limit == SMARTLEAD_LEAD_CAP", cap["limit"], SMARTLEAD_LEAD_CAP)
-        check("lead_cap used sums leads_count", cap["used"], 29000)
+        check("lead_cap held sums leads_count", cap["held"], 29000)
         check("lead_cap incoming", cap["incoming"], 500)
-        check("lead_cap would_exceed False under the cap", cap["would_exceed"], False)
+        check("lead_cap free", cap["free"], SMARTLEAD_LEAD_CAP - 29000)
+        check("lead_cap over False under the cap", cap["over"], False)
 
         cap2 = p.lead_cap(2000)
-        check("lead_cap would_exceed True over the cap", cap2["would_exceed"], True)
+        check("lead_cap over True over the cap", cap2["over"], True)
 
         os.environ["SMARTLEAD_LEAD_CAP"] = "40000"
         p2 = SmartleadProvider(api_key="test-key", dry_run=False)

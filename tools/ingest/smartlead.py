@@ -1387,6 +1387,16 @@ class SmartleadProvider:
         return rows
 
     def lead_cap(self, incoming: int) -> dict | None:
+        """Same dict shape `preflight.fetch_lead_cap`'s analytics fallback
+        already returns (`held`/`incoming`/`limit`/`free`/`would_be`/`over`)
+        — `judge_batch` reads `gates.lead_cap.get("over")` and the refusal
+        message reads `cap['held']`/`cap['free']`, and `fetch_lead_cap`
+        passes this dict straight through verbatim plus a `source` key, so
+        this is the one place that shape has to be right (review fix,
+        2026-09-16: this used to return `{limit, used, incoming,
+        would_exceed}`, a different-looking dict the gate silently never
+        matched — `over` was always absent, so the 30,000-contact cap never
+        fired)."""
         if not self.api_key:
             return None
         limit = SMARTLEAD_LEAD_CAP
@@ -1401,9 +1411,11 @@ class SmartleadProvider:
                     # Unlimited Smart, design §1.4 row 29 — no ceiling.
                     return None
                 limit = parsed
-        used = sum(row.get("leads_count") or 0 for row in self.analytics())
-        return {"limit": limit, "used": used, "incoming": incoming,
-               "would_exceed": used + incoming > limit}
+        held = sum(row.get("leads_count") or 0 for row in self.analytics())
+        would_be = held + incoming
+        return {"held": held, "incoming": incoming, "limit": limit,
+               "free": max(limit - held, 0), "would_be": would_be,
+               "over": would_be > limit}
 
     # ─────────────────────────────────────────────────────────── webhooks
 
