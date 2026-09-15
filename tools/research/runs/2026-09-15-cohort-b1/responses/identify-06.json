@@ -1,0 +1,91 @@
+{
+  "stage": "identify",
+  "batch": 6,
+  "people": [
+    {
+      "key": "acafd43a-b543-4d65-a18e-bccfbb004278",
+      "identity": "confirmed",
+      "company_matches": true,
+      "city_matches": true,
+      "title_matches": true,
+      "artifact": {
+        "url": "https://www.dlcmgmt.com/jonathan-wigser-honored-with-duke-universitys-charles-a-dukes-award/",
+        "kind": "award",
+        "title": "Jonathan Wigser Honored with Duke University's Charles A. Dukes Award",
+        "published": "2025-09-24",
+        "what": "he was honored with Duke University's Charles A. Dukes Award",
+        "theme": "a longtime industry exec being recognized by his alma mater",
+        "provenance": "reading up on real estate execs tied to Duke University and finding DLC's note about his award"
+      },
+      "notes": "Company and title confirmed via LinkedIn and the DLC team page (CIO/EVP since 2002, exact title match). The award page's body text came back as corrupted/unreadable binary in the evidence pull, only the page title survived, so there is no real story detail behind the award, just the fact of it. Treat as a thin artifact, if write stage can't find a fuller version of this story elsewhere it should probably fall back to the AI-thoughts angle rather than dress up a headline as a story."
+    },
+    {
+      "key": "adc5e7fc-d160-4623-9984-d0d1f409f87a",
+      "identity": "confirmed",
+      "company_matches": true,
+      "city_matches": true,
+      "title_matches": true,
+      "artifact": {
+        "url": "https://therealdeal.com/chicago/2019/10/02/after-payouts-developer-jim-stoller-plans-uptown-sro-conversion/",
+        "kind": "news",
+        "title": "After payouts, developer Jim Stoller plans Uptown SRO conversion",
+        "published": "2019-10-02",
+        "what": "he's converting the 161-unit Lorali Hotel SRO in Chicago's Uptown into an 80-unit apartment building",
+        "theme": "seeing a shot at new life in a building everyone else had written off",
+        "provenance": "reading up on Chicago apartment conversions and finding The Real Deal's piece on his Uptown project"
+      },
+      "notes": "President/CEO and Building Group match confirmed across LinkedIn, aiHit, and The Real Deal (which also calls him 'President and CEO'). aiHit bio adds he's a licensed architect and 40-year veteran of condo/co-op management, useful backup context but the SRO conversion story is the stronger, more specific artifact."
+    },
+    {
+      "key": "b618c30b-a0ee-4c0f-9a8a-4c79d6856bd9",
+      "identity": "confirmed",
+      "company_matches": true,
+      "city_matches": true,
+      "title_matches": true,
+      "artifact": {
+        "url": "https://www.linkedin.com/posts/bruce-panczner-2849aba_in-2010-we-took-on-our-first-and-only-client-activity-7488659562808475648-J3Q_",
+        "kind": "linkedin",
+        "title": "In 2010, we took on our first and only client: the Robert I. Toll family trust.",
+        "published": "2026-07-30",
+        "what": "Paradise Management landed the Robert I. Toll (Toll Brothers co-founder) family trust as its first client in 2010 by promising to treat every property like it was the only one that mattered, not by pitching scale or tech",
+        "theme": "building a firm on one relationship of trust instead of chasing scale",
+        "provenance": "looking through property management posts on linkedin and finding his about landing that first client"
+      },
+      "notes": "Primary match is the West Chester PA LinkedIn profile ('Owner of Paradise Management, LLC', 16 years building it) plus his own post, both consistent with Co-Founder at paradisemanagement.net. There is a second, thinner LinkedIn record for a Bruce Panczner at 'Paradise Management LLC' listing Brooklyn NY / 2005 founding / offshore staff, likely a stale or duplicate scrape of the same company rather than a different person, flagging it but not treating it as a collision since the primary profile and the post both line up cleanly with the target."
+    },
+    {
+      "key": "c2743e90-1e63-4db3-b779-59508a3ac45a",
+      "identity": "confirmed",
+      "company_matches": true,
+      "city_matches": true,
+      "title_matches": true,
+      "artifact": {
+        "url": "https://www.linkedin.com/in/kate-ross-43a431131",
+        "kind": "linkedin",
+        "title": "Kate Ross - VP Of Accounting at Real Property Management Colorado",
+        "published": "2026-08-10",
+        "what": "she worked her way from staff accountant up to VP of Accounting at Real Property Management Colorado over about 11 years, all at the same firm",
+        "theme": "growing into leadership by staying and building at one company",
+        "provenance": "looking for finance leaders at Denver-area property management firms and finding her linkedin"
+      },
+      "notes": "This is the only hit that matches company (Real Property Management Colorado / 303rent.com), title (VP of Accounting), and city (Denver). The other six Kate Ross hits are unrelated people sharing the name: a DU social work professor, a Salt Lake City escrow assistant, a Valparaiso IN realtor, and a UK-based ad agency co-founder/podcast guest. No richer personal artifact (interview, quote, award) turned up for the real target, so the career-progression LinkedIn line is the best available story."
+    },
+    {
+      "key": "c2cb72b6-c975-477a-b6be-4bb7a358778d",
+      "identity": "unknown",
+      "company_matches": false,
+      "city_matches": false,
+      "title_matches": false,
+      "artifact": {
+        "url": "",
+        "kind": "none",
+        "title": "",
+        "published": "",
+        "what": "",
+        "theme": "",
+        "provenance": ""
+      },
+      "notes": "None of the eight hits are the target. Every result is about a different Eric Bloom: the Blue Oyster Cult musician, jazz trumpeter Eric 'Benny' Bloom, and a Nigel Hall concert setlist. Nothing ties to a VP at 'The Atrium' or pmcpropertygroup.com. No verified artifact exists for this person from this evidence pack, this is a no-story case, tier down to the AI-thoughts angle or drop the personalized hook entirely rather than force a fit."
+    }
+  ]
+}

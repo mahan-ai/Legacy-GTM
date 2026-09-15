@@ -1,0 +1,91 @@
+{
+  "stage": "identify",
+  "batch": 5,
+  "people": [
+    {
+      "key": "7e7c6130-0dec-4ce8-940d-0f98aee8cd02",
+      "identity": "confirmed",
+      "company_matches": true,
+      "city_matches": true,
+      "title_matches": true,
+      "artifact": {
+        "url": "https://www.linkedin.com/in/gregbacheller",
+        "kind": "linkedin",
+        "title": "Greg Bacheller",
+        "published": "2026-08-22",
+        "what": "His LinkedIn about section describes him as a real estate investor advocate and national speaker focused on maximizing profitability for investors, and he has owned Real Property Management Colorado (the company behind the 303rent.com domain) for over 19 years.",
+        "theme": "spending almost two decades helping real estate investors get more out of their rental properties",
+        "provenance": "was looking into property management owners in denver and found his linkedin"
+      },
+      "notes": "Other hits are noise: unrelated LLC/company profiles (Vizion Capital Partners, NextGen Filter) and several unrelated French business registry entries for different people entirely. One hit ties a 'Gregory Joseph Bacheller' to Vizion Capital Partners LLC as registered agent in Centennial, CO, plausibly the same person but not corroborated further and not used. The 303rent.com domain lines up with Real Property Management Colorado being Denver based (303 area code), which is why company_matches is true despite the record showing a different-looking domain than the company name."
+    },
+    {
+      "key": "84a2e8fc-f913-40a0-b434-56f1bccd20f9",
+      "identity": "confirmed",
+      "company_matches": true,
+      "city_matches": true,
+      "title_matches": true,
+      "artifact": {
+        "url": "https://buildinggroup.com/about",
+        "kind": "about",
+        "title": "Chicago Condominium Management Team",
+        "published": "",
+        "what": "The Building Group's own about page bio says he began his career as an attorney specializing in multifamily real estate transactions before moving into operations, serving as Director of Operations, and eventually becoming CEO.",
+        "theme": "trading a law career for running buildings day to day",
+        "provenance": "found his bio on the building group's about page while reading up on chicago condo management firms"
+      },
+      "notes": "Two same-name hits are collisions, not this person: a 'Zachary Pollack, Director of Investor Days at Corbin Advisors' in NYC (different company, different bio), and a LinkedIn post nominally posted by a Zachary Pollack but whose body text actually describes a 'Zachary Parent,' an electrical designer, a clear data mixup. Neither used. Company about page and his own LinkedIn (Chief Executive Officer at The Building Group, Chicago) agree on company, title, and the attorney-to-operations career path."
+    },
+    {
+      "key": "8a0f8513-6020-442c-aa6a-e3377f2d9f36",
+      "identity": "confirmed",
+      "company_matches": true,
+      "city_matches": true,
+      "title_matches": false,
+      "artifact": {
+        "url": "",
+        "kind": "none",
+        "title": "",
+        "published": "",
+        "what": "",
+        "theme": "",
+        "provenance": ""
+      },
+      "notes": "Only hit that actually ties this name to Afton Properties is a stale VisualVisitor company directory entry listing him as Vice President Operations, not CEO, so title_matches is false and the record's CEO title is unconfirmed (could be a promotion the sources haven't caught up to, or a stale title on our side). No personal bio, interview, or story exists in the evidence for him specifically. A Georgia lawsuit judgment lists a 'Yaakov Litvin' as a defendant alongside a residential building entity (Ralston GA LLC); could be the same person or a namesake, nothing in it ties back to Afton Properties or a city, so not used. RocketReach's current Afton Properties leadership list (Maggie Martinez, Ekaterina Ward, Michael Ozery) doesn't include him at all, another sign his role/tenure there needs verifying before any personalized outreach. No usable artifact, so no hook should be written on this evidence, catch-all angle only."
+    },
+    {
+      "key": "90040ba4-7812-458d-9807-5aae5da0f6b2",
+      "identity": "unknown",
+      "company_matches": false,
+      "city_matches": true,
+      "title_matches": false,
+      "artifact": {
+        "url": "",
+        "kind": "none",
+        "title": "",
+        "published": "",
+        "what": "",
+        "theme": "",
+        "provenance": ""
+      },
+      "notes": "The one plausible hit is a LinkedIn profile for a Tanner Appel in Los Angeles describing a pivot from media production, education, and marketing into real estate operations, which is directionally consistent with an LBPM operations role (LBPM is Sherman Oaks / LA area), but the visible profile text never names LBPM or single family homes, so company and title are unconfirmed. The rest of the batch is name-collision noise: an actor named Tanner Appel in an unrelated indie film, two unrelated Tanner/Tanner-surname court cases in Texas, and a people-search site showing two different Tanner Appels in different states. Not enough here to confirm this is the right person; no personalized hook should be written without a direct LBPM tie."
+    },
+    {
+      "key": "ab43f957-eff0-42ce-8fa1-dc6fba92cf08",
+      "identity": "confirmed",
+      "company_matches": true,
+      "city_matches": true,
+      "title_matches": true,
+      "artifact": {
+        "url": "https://platform.reverecre.com/user/eric.omdahl",
+        "kind": "about",
+        "title": "Eric Omdahl - Development Partner - Real Estate Equities Apartments | Revere",
+        "published": "",
+        "what": "His profile on Revere, the commercial real estate professionals' network, says he joined Real Estate Equities in 2020 as Development Partner, identifying and structuring workforce and senior affordable housing developments nationwide, after seven years at another affordable housing developer before that.",
+        "theme": "spending a career building affordable and workforce housing that actually gets financed and built",
+        "provenance": "was digging through revere's cre network looking at affordable housing developers and found his profile"
+      },
+      "notes": "Real Estate Equities' company site and several news pieces (GlobeNewswire, In Business Phoenix, Construction Review, Housing Finance Magazine) cover Copa Flats, the company's first Arizona project, a 312 unit affordable development in Maricopa funded partly through a 4% low income housing tax credit. This lines up with his stated focus on affordable/workforce housing, but none of those articles name him personally, so it's flagged as supporting company context only, not used as the primary personal artifact to avoid overstating what's verified about him individually."
+    }
+  ]
+}
