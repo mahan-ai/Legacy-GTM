@@ -205,8 +205,94 @@ def test_route_sub_niche_excluded() -> None:
     stage = Ledger('planner', reasons.REASONS, reasons.FLAGS).stage('route')
     routed, _table = route.route_picks([pick], rows, stage)
     check('sub_niche_excluded: nobody routed', len(routed), 0)
-    check('sub_niche_excluded: stop reason',
-         stage.to_dict()['stopped'][0]['reason'], 'route:sub_niche_excluded')
+    stop = stage.to_dict()['stopped'][0]
+    check('sub_niche_excluded: stop reason', stop['reason'], 'route:sub_niche_excluded')
+    check_in('sub_niche_excluded: detail names the failed operator-model token',
+            'Third-party PM', stop['detail'])
+
+
+def _sub_niche_row(sub_niches: tuple[str, ...]) -> models.CampaignRow:
+    """A minimal live row for unit-testing `_sub_niche_applies` directly,
+    without going through the sheet fixture."""
+    return models.CampaignRow(
+        name='sales/Ops/L3/Head/11-250/test', campaign_id='cid-test',
+        niche='Property Management', sub_niches=sub_niches, target_level='L3',
+        persona='Department Head', employee_range='11-250', use_case='test',
+        required_vars=(), live=True, approach='sales', function='Ops', row=999,
+    )
+
+
+def test_sub_niche_two_taxonomies() -> None:
+    """The 2026-09-15 two-taxonomy fix (route.py's module docstring):
+    operator-model and asset-class are independent constraints, matched by
+    normalised canonical value across spelling variants, and an unknown
+    value in either taxonomy (no value at all, or `PM - General`) never
+    excludes."""
+    full_row = _sub_niche_row(('Third-party PM', 'Owner-operator', 'Multifamily'))
+    op_only_row = _sub_niche_row(('Third-party PM', 'Owner-operator'))
+    blank_row = _sub_niche_row(())
+
+    # Residential - Multifamily (Attio's spelling) applies to a row written
+    # with the tab's shorter 'Multifamily'.
+    applies, failed = route._sub_niche_applies(full_row, ('Residential - Multifamily',))
+    check_true('Residential - Multifamily applies (asset-class alias)', applies, failed)
+
+    # PM - General is a KNOWN token meaning "no real asset class" -> unknown,
+    # never an exclusion.
+    applies, failed = route._sub_niche_applies(full_row, ('PM - General',))
+    check_true('PM - General (unknown asset class) applies', applies, failed)
+
+    # A real, different asset class is a genuine exclusion.
+    applies, failed = route._sub_niche_applies(full_row, ('Commercial / Retail',))
+    check_true('Commercial / Retail excluded', not applies)
+    check('Commercial / Retail failed tokens (asset class only)', failed, ('Multifamily',))
+
+    # Operator-model matches, but asset class doesn't (Single Family isn't
+    # in the row's asset-class set) -> excluded on asset class alone.
+    mixed_account = ('Owner-operator', 'Residential - Single Family')
+    applies, failed = route._sub_niche_applies(full_row, mixed_account)
+    check_true('Owner-operator + Single Family excluded on asset class', not applies)
+    check('excluded token is the asset-class one, not the operator-model one',
+         failed, ('Multifamily',))
+
+    # The SAME account applies to a row that only constrains operator model
+    # (no asset-class token to fail against).
+    applies, failed = route._sub_niche_applies(op_only_row, mixed_account)
+    check_true('operator-model-only row applies (asset class unconstrained)', applies, failed)
+
+    # A blank row cell applies to everyone, sub-niche mismatch or not.
+    applies, failed = route._sub_niche_applies(blank_row, ('Commercial / Retail',))
+    check_true('blank row cell applies to everyone', applies, failed)
+
+    # An account with no sub_niches at all has nothing to exclude against.
+    applies, failed = route._sub_niche_applies(full_row, ())
+    check_true('account with no sub_niches applies', applies, failed)
+
+
+def test_route_sub_niche_pm_general_applies() -> None:
+    """End-to-end version of the live 2026-09-15 finding: an account whose
+    only recorded sub_niche is the old classifier's `PM - General`
+    catch-all must route through a real live row, not stop on
+    `route:sub_niche_excluded` the way exact-token matching used to."""
+    rows = _campaigns_rows()
+    pick = _pick('r-pmgeneral', lane='sales', function='Ops', level='L3',
+                persona='Department Head', sub_niches=('Third-party PM', 'PM - General'))
+    stage = Ledger('planner', reasons.REASONS, reasons.FLAGS).stage('route')
+    routed, _table = route.route_picks([pick], rows, stage)
+    check('PM - General account routes', len(routed), 1)
+
+
+def test_route_sub_niche_asset_class_alias() -> None:
+    """`Residential - Multifamily` (Attio's spelling) must route through a
+    row written with the tab's `Multifamily` — the other half of the
+    2026-09-15 finding."""
+    rows = _campaigns_rows()
+    pick = _pick('r-resmf', lane='sales', function='Ops', level='L3',
+                persona='Department Head',
+                sub_niches=('Third-party PM', 'Residential - Multifamily'))
+    stage = Ledger('planner', reasons.REASONS, reasons.FLAGS).stage('route')
+    routed, _table = route.route_picks([pick], rows, stage)
+    check('Residential - Multifamily alias routes', len(routed), 1)
 
 
 def test_route_no_campaign_id_and_persona_field() -> None:

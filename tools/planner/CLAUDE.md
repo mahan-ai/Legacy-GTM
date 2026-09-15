@@ -182,6 +182,31 @@ exactly one bucket.
   reaches the queue before `execute` is expected to push it. Since
   2026-09-15 dispatch at least reports the gap: an allowlisted pick missing
   from the queue lands in the dispatch report's `picks_not_in_queue`.
+- **`sub_niche` is two taxonomies in one Attio multiselect, not one flat
+  set** (`route._sub_niche_applies`, fixed 2026-09-15). Values split into
+  OPERATOR MODEL (`Third-party PM`, `Owner-operator`) and ASSET CLASS
+  (`Residential - Multifamily`, `Residential - Single Family`, `Commercial
+  / Retail`, `Short-Term Rental`, `HOA / Community Association`, `Student
+  Housing`, plus `PM - General` — the old classifier's catch-all meaning
+  "asset class never set"). The Campaigns tab mixes both freely in one cell
+  and spells the asset class shorter (`Multifamily`, not `Residential -
+  Multifamily`). A flat set intersection excluded an account whenever its
+  only value sat in a taxonomy the row never mentioned, or used the
+  longer Attio spelling — the first live dry plan
+  (`2026-09-15-pick-order-dry`) stopped 44 of 81 picks
+  `route:sub_niche_excluded`. The fix: for each taxonomy the ROW actually
+  constrains, the account must share a value in that taxonomy OR have no
+  known value there at all (unknown never excludes, in either direction;
+  `PM - General` counts as unknown asset class); a taxonomy the row never
+  mentions never constrains. Re-run same-day on the identical 81 picks
+  (`2026-09-15-subniche-dry`): `route:sub_niche_excluded` fell from 44 to
+  14, a strict subset of the original 44 — 15 were `PM - General` only, 7
+  were `Residential - Multifamily` only, 8 more carried a mix that included
+  one of those two, and the remaining 14 are genuine `Commercial / Retail`
+  accounts against rows that list only `Multifamily` (a real, intended
+  exclusion). The stop's `detail` now carries `sub_niche_failed=<tokens>`
+  alongside the slice key, so an operator can read which taxonomy and
+  which values actually mismatched.
 - **`routing.json` carries the batch allowlist** (`route.with_people`,
   2026-09-15): one reserved top-level `"people"` key holding the sorted
   record ids of `plan.json`'s `picks` — built from the SAME list, so the

@@ -24,6 +24,41 @@ sides as numeric `[lo, hi]` and matches when the row's band contains the
 company's band; a literal `row.employee_range == key.size` fast path keeps
 today's exact matches (and any future non-numeric option) working exactly
 as before.
+
+**Sub-niche is TWO taxonomies in one multiselect, never one flat set.**
+Attio's `sub_niche` field holds both which OPERATOR MODEL runs the
+business (`Third-party PM`, `Owner-operator`) and which ASSET CLASS it
+manages (`Residential - Multifamily`, `Residential - Single Family`,
+`Commercial / Retail`, `Short-Term Rental`, `HOA / Community Association`,
+`Student Housing`, plus `PM - General` — the old classifier's catch-all for
+"asset class never set"). The Campaigns tab's sub-niche cell mixes tokens
+from both freely (`'Third-party PM, Owner-operator, Multifamily'`) and uses
+its own shorter spelling for the asset class (`Multifamily`, not
+`Residential - Multifamily`). A flat `set & set` intersection therefore
+excluded an account whenever its only recorded value sat in a taxonomy the
+row never mentioned, or used the longer Attio spelling of a value the row
+did list — 30 of the first live dry plan's 44 `route:sub_niche_excluded`
+stops (`2026-09-15-pick-order-dry`) were exactly this: 15 `PM - General`
+only (unknown asset class, should never exclude), 7 `Residential -
+Multifamily` only (same value as the tab's `Multifamily`, different
+spelling), and 8 more carrying a mix of asset-class values that included
+one of those two.
+
+`_sub_niche_applies()` fixes this: split both sides into operator-model and
+asset-class tokens via `_TAXONOMY`'s normalisation table (case/whitespace/
+hyphen-insensitive; `PM - General` maps to a KNOWN-but-unknown asset-class
+token, distinct from a token nobody recognises). For each taxonomy the
+row's cell actually constrains (has at least one value in), the account
+must have a value in that taxonomy that intersects the row's set, OR have
+no known value in that taxonomy at all — an unknown value is never grounds
+for exclusion, in either direction. A taxonomy the row's cell never
+mentions never constrains, and an empty cell still applies to everyone, as
+before. Re-run same-day (`2026-09-15-subniche-dry`, same 81 picks, same
+account order): `route:sub_niche_excluded` fell from 44 to 14, a strict
+subset of the original 44 — every one of the remaining 14 is a genuine
+asset-class mismatch, an account whose only value is `Commercial / Retail`
+against rows that list only `Multifamily`. See `tools/planner/CLAUDE.md`
+for the full before/after numbers.
 """
 from __future__ import annotations
 
@@ -129,40 +164,129 @@ def _row_applies(row: models.CampaignRow, key: SliceKey) -> bool:
     return True
 
 
-def _sub_niche_applies(row: models.CampaignRow, sub_niches: tuple[str, ...]) -> bool:
-    """A row with an empty `sub_niches` tuple applies to every sub-niche; a
-    company with no sub_niche at all (`sub_niches` empty) is never excluded
-    — there is nothing to exclude it against."""
+_OPERATOR_MODEL = 'operator_model'
+_ASSET_CLASS = 'asset_class'
+
+
+def _norm_token(text: str) -> str:
+    """Case/whitespace/hyphen-insensitive key: lowercase, hyphens become
+    spaces, runs of whitespace collapse to one. `'Residential - Multifamily'`
+    and `'residential-multifamily'` both key to `'residential multifamily'`,
+    which is also what `'Multifamily'` alone does NOT key to — the alias is
+    handled by giving both spellings their own entry in `_TAXONOMY` below,
+    not by this function trying to guess word-level synonyms."""
+    text = (text or '').strip().lower().replace('-', ' ')
+    return re.sub(r'\s+', ' ', text).strip()
+
+
+# Every recognised `sub_niche` token, normalised-key -> (which taxonomy it
+# belongs to, its canonical display value). `PM - General` is a KNOWN token
+# that means "no real asset class was ever set" — its canonical value is
+# `None`, which is deliberately different from an unrecognised token (also
+# dropped, by `_taxonomy_values` below) only in intent, not in effect: both
+# contribute nothing to match against, so both are equally non-exclusionary.
+_TAXONOMY: dict[str, tuple[str, str | None]] = {
+    _norm_token('Third-party PM'): (_OPERATOR_MODEL, 'Third-party PM'),
+    _norm_token('Owner-operator'): (_OPERATOR_MODEL, 'Owner-operator'),
+    _norm_token('Multifamily'): (_ASSET_CLASS, 'Multifamily'),
+    _norm_token('Residential - Multifamily'): (_ASSET_CLASS, 'Multifamily'),
+    _norm_token('Single Family'): (_ASSET_CLASS, 'Single Family'),
+    _norm_token('Single-family'): (_ASSET_CLASS, 'Single Family'),
+    _norm_token('Residential - Single Family'): (_ASSET_CLASS, 'Single Family'),
+    _norm_token('Commercial / Retail'): (_ASSET_CLASS, 'Commercial / Retail'),
+    _norm_token('Short-Term Rental'): (_ASSET_CLASS, 'Short-Term Rental'),
+    _norm_token('HOA / Community Association'): (_ASSET_CLASS, 'HOA / Community Association'),
+    _norm_token('Student Housing'): (_ASSET_CLASS, 'Student Housing'),
+    _norm_token('PM - General'): (_ASSET_CLASS, None),
+}
+
+
+def _taxonomy_values(tokens: tuple[str, ...]) -> dict[str, set[str]]:
+    """`tokens` split into `{'operator_model': {...}, 'asset_class': {...}}`
+    canonical values. An unrecognised token and a known-but-unknown one
+    (`PM - General`) both drop out here — neither is a value to match
+    against, which is exactly what makes both non-exclusionary."""
+    groups: dict[str, set[str]] = {_OPERATOR_MODEL: set(), _ASSET_CLASS: set()}
+    for token in tokens:
+        classified = _TAXONOMY.get(_norm_token(token))
+        if classified is None:
+            continue
+        taxonomy, canonical = classified
+        if canonical is not None:
+            groups[taxonomy].add(canonical)
+    return groups
+
+
+def _sub_niche_applies(row: models.CampaignRow,
+                       sub_niches: tuple[str, ...]) -> tuple[bool, tuple[str, ...]]:
+    """The two-taxonomy rule (module docstring, "Sub-niche is TWO
+    taxonomies"). A row with an empty `sub_niches` cell applies to every
+    sub-niche. Otherwise, split both the row's cell and the account's
+    values into operator-model and asset-class tokens: for each taxonomy
+    the row's cell actually constrains (has at least one value in), the
+    account must have a value in that taxonomy that intersects the row's
+    set, OR have no known value in that taxonomy at all — unknown is never
+    grounds for exclusion. A taxonomy the row's cell never mentions never
+    constrains.
+
+    Returns `(applies, failed_tokens)`: `failed_tokens` is the row's own
+    canonical values in whichever taxonomy actually excluded the account
+    (empty when it applies) — the caller folds these into a stop's detail
+    so an operator can read WHY, not just which slice was checked.
+    """
     if not row.sub_niches:
-        return True
-    if not sub_niches:
-        return True
-    return bool(set(row.sub_niches) & set(sub_niches))
+        return True, ()
+    row_groups = _taxonomy_values(row.sub_niches)
+    acct_groups = _taxonomy_values(sub_niches)
+    failed: list[str] = []
+    for taxonomy, row_values in row_groups.items():
+        if not row_values:
+            continue  # this row doesn't constrain this taxonomy at all
+        acct_values = acct_groups[taxonomy]
+        if not acct_values:
+            continue  # account has no known value here -> unknown, never excludes
+        if not (row_values & acct_values):
+            failed.extend(sorted(row_values))
+    return (not failed, tuple(failed))
 
 
 def matching_rows(rows: list[models.CampaignRow], key: SliceKey,
-                  sub_niches: tuple[str, ...]) -> tuple[list[models.CampaignRow], str | None]:
-    """(usable rows, stop code or None), in `reasons.ROUTE_PRECEDENCE` order:
+                  sub_niches: tuple[str, ...],
+                  ) -> tuple[list[models.CampaignRow], str | None, str | None]:
+    """(usable rows, stop code or None, extra detail or None), in
+    `reasons.ROUTE_PRECEDENCE` order:
 
       no row matched at all                                -> 'route:no_live_row'
-      matched, but every row's non-empty sub_niches is
-        disjoint from `sub_niches`                          -> 'route:sub_niche_excluded'
+      matched, but every row is excluded by the two-taxonomy
+        sub-niche rule (`_sub_niche_applies`)                -> 'route:sub_niche_excluded'
       applicable, but every row's campaign_id is blank       -> 'route:no_campaign_id'
-      else (rows, None)
+      else (rows, None, None)
+
+    The extra detail (only set for `route:sub_niche_excluded`) is the
+    sorted, de-duplicated union of every matched row's `failed_tokens` —
+    the canonical sub-niche values that excluded this account, across
+    whichever taxonomy actually mismatched.
     """
     matched = [r for r in rows if _row_applies(r, key)]
     if not matched:
-        return [], 'route:no_live_row'
+        return [], 'route:no_live_row', None
 
-    applicable = [r for r in matched if _sub_niche_applies(r, sub_niches)]
+    applicable: list[models.CampaignRow] = []
+    failed_tokens: set[str] = set()
+    for r in matched:
+        applies, failed = _sub_niche_applies(r, sub_niches)
+        if applies:
+            applicable.append(r)
+        else:
+            failed_tokens.update(failed)
     if not applicable:
-        return [], 'route:sub_niche_excluded'
+        return [], 'route:sub_niche_excluded', ','.join(sorted(failed_tokens))
 
     usable = [r for r in applicable if r.campaign_id]
     if not usable:
-        return [], 'route:no_campaign_id'
+        return [], 'route:no_campaign_id', None
 
-    return usable, None
+    return usable, None, None
 
 
 def route_picks(picks: list[models.PersonPick], rows: list[models.CampaignRow],
@@ -190,9 +314,12 @@ def route_picks(picks: list[models.PersonPick], rows: list[models.CampaignRow],
         stage.arrive(pick)
         key = slice_key(pick)
 
-        usable, stop_code = matching_rows(rows, key, pick.sub_niches)
+        usable, stop_code, extra_detail = matching_rows(rows, key, pick.sub_niches)
         if stop_code:
-            stage.stop(pick, stop_code, detail=key.as_prefix())
+            detail = key.as_prefix()
+            if extra_detail:
+                detail = f'{detail} sub_niche_failed={extra_detail}'
+            stage.stop(pick, stop_code, detail=detail)
             continue
 
         surviving = [r for r in usable if r.use_case not in pick.tried_use_cases]
