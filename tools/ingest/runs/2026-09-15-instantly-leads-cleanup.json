@@ -1,11 +1,11 @@
 {
   "tool": "instantly_leads_cleanup",
   "run_id": "2026-09-15-instantly-leads-cleanup",
-  "started": "2026-09-15T05:06:10.159496+00:00",
-  "ended": "2026-09-15T05:07:53.213182+00:00",
-  "mode": "apply",
+  "started": "2026-09-15T05:47:32.661274+00:00",
+  "ended": "2026-09-15T06:40:52.966977+00:00",
+  "mode": "delete",
   "workspace_before": {
-    "campaign_leads_total": 18117,
+    "campaign_leads_total": 17291,
     "note": "campaign-held leads only; no workspace lead-count endpoint (GET /workspaces/current has none, /leads/count 400s); ~53 lead lists hold an unknown extra on top of this (the 18,712 figure in 06-instantly-dispatch.md implies roughly 595)"
   },
   "campaigns": [
@@ -13,11 +13,18 @@
       "id": "cb556a49-979d-4f1c-8ba9-f39a2daf1435",
       "name": "3PL List",
       "status": 2,
-      "leads_count": 1749,
+      "leads_count": 923,
       "export_path": "context/research/data/instantly-exports/3pl-list.csv",
-      "rows_written": 1749,
-      "verified": true,
-      "delete_eligible": true
+      "rows_written": null,
+      "verified": false,
+      "delete_eligible": false,
+      "note": "dry run: planned only, nothing fetched or written",
+      "delete": {
+        "status": "deleted",
+        "reason": null,
+        "deletes_done": 923,
+        "leads_total": 923
+      }
     },
     {
       "id": "bc7aba43-7432-4ab5-a8c5-d68ae4dd469a",
@@ -25,9 +32,16 @@
       "status": 2,
       "leads_count": 1237,
       "export_path": "context/research/data/instantly-exports/re-brokerage-list.csv",
-      "rows_written": 1237,
-      "verified": true,
-      "delete_eligible": true
+      "rows_written": null,
+      "verified": false,
+      "delete_eligible": false,
+      "note": "dry run: planned only, nothing fetched or written",
+      "delete": {
+        "status": "deleted",
+        "reason": null,
+        "deletes_done": 1237,
+        "leads_total": 1237
+      }
     },
     {
       "id": "af4a97ae-fe6e-48d2-872b-9efe7beb42a1",
@@ -35,9 +49,16 @@
       "status": 2,
       "leads_count": 1927,
       "export_path": "context/research/data/instantly-exports/dental-list.csv",
-      "rows_written": 1927,
-      "verified": true,
-      "delete_eligible": true
+      "rows_written": null,
+      "verified": false,
+      "delete_eligible": false,
+      "note": "dry run: planned only, nothing fetched or written",
+      "delete": {
+        "status": "deleted",
+        "reason": null,
+        "deletes_done": 1926,
+        "leads_total": 1927
+      }
     },
     {
       "id": "a1615c8e-52d2-45ef-a959-63a1f0c3d511",
@@ -45,9 +66,16 @@
       "status": 2,
       "leads_count": 1780,
       "export_path": "context/research/data/instantly-exports/pm-list-all-in-one.csv",
-      "rows_written": 1780,
-      "verified": true,
-      "delete_eligible": true
+      "rows_written": null,
+      "verified": false,
+      "delete_eligible": false,
+      "note": "dry run: planned only, nothing fetched or written",
+      "delete": {
+        "status": "refused",
+        "reason": "delete:kept_by_name",
+        "deletes_done": 0,
+        "leads_total": null
+      }
     },
     {
       "id": "7d4bddf4-a325-4de5-9f69-c6e6ff6c33ab",
@@ -55,9 +83,16 @@
       "status": 2,
       "leads_count": 1111,
       "export_path": "context/research/data/instantly-exports/done-pm-company-list.csv",
-      "rows_written": 1111,
-      "verified": true,
-      "delete_eligible": true
+      "rows_written": null,
+      "verified": false,
+      "delete_eligible": false,
+      "note": "dry run: planned only, nothing fetched or written",
+      "delete": {
+        "status": "refused",
+        "reason": "delete:kept_by_name",
+        "deletes_done": 0,
+        "leads_total": null
+      }
     },
     {
       "id": "6c0d2bd2-d649-4e34-9ec8-ad96050e4345",
@@ -65,9 +100,16 @@
       "status": 2,
       "leads_count": 2447,
       "export_path": "context/research/data/instantly-exports/solar-company-list.csv",
-      "rows_written": 2447,
-      "verified": true,
-      "delete_eligible": true
+      "rows_written": null,
+      "verified": false,
+      "delete_eligible": false,
+      "note": "dry run: planned only, nothing fetched or written",
+      "delete": {
+        "status": "deleted",
+        "reason": null,
+        "deletes_done": 2447,
+        "leads_total": 2447
+      }
     },
     {
       "id": "67642d75-7379-4847-a860-24c2b0a2b8f0",
@@ -75,9 +117,16 @@
       "status": 2,
       "leads_count": 2,
       "export_path": "context/research/data/instantly-exports/zz-test-crm-bcc-verification.csv",
-      "rows_written": 2,
-      "verified": true,
-      "delete_eligible": true
+      "rows_written": null,
+      "verified": false,
+      "delete_eligible": false,
+      "note": "dry run: planned only, nothing fetched or written",
+      "delete": {
+        "status": "deleted",
+        "reason": null,
+        "deletes_done": 2,
+        "leads_total": 2
+      }
     },
     {
       "id": "39bef6cf-9141-4ded-ad0b-850d02cd5563",
@@ -85,9 +134,16 @@
       "status": 2,
       "leads_count": 100,
       "export_path": "context/research/data/instantly-exports/done-medical-staffing-agency.csv",
-      "rows_written": 100,
-      "verified": true,
-      "delete_eligible": true
+      "rows_written": null,
+      "verified": false,
+      "delete_eligible": false,
+      "note": "dry run: planned only, nothing fetched or written",
+      "delete": {
+        "status": "deleted",
+        "reason": null,
+        "deletes_done": 100,
+        "leads_total": 100
+      }
     },
     {
       "id": "32eb684a-bb47-4831-8acb-fd47ede3a81e",
@@ -95,9 +151,16 @@
       "status": 3,
       "leads_count": 2,
       "export_path": "context/research/data/instantly-exports/done-commercial-pm-list.csv",
-      "rows_written": 2,
-      "verified": true,
-      "delete_eligible": true
+      "rows_written": null,
+      "verified": false,
+      "delete_eligible": false,
+      "note": "dry run: planned only, nothing fetched or written",
+      "delete": {
+        "status": "refused",
+        "reason": "delete:kept_by_name",
+        "deletes_done": 0,
+        "leads_total": null
+      }
     },
     {
       "id": "25e2bb5c-aa30-43d8-9da7-103d266bbbe3",
@@ -105,9 +168,16 @@
       "status": 2,
       "leads_count": 1344,
       "export_path": "context/research/data/instantly-exports/vet-clinic-list.csv",
-      "rows_written": 1344,
-      "verified": true,
-      "delete_eligible": true
+      "rows_written": null,
+      "verified": false,
+      "delete_eligible": false,
+      "note": "dry run: planned only, nothing fetched or written",
+      "delete": {
+        "status": "deleted",
+        "reason": null,
+        "deletes_done": 1344,
+        "leads_total": 1344
+      }
     },
     {
       "id": "205ed1e8-71f0-4fad-af16-e4fe7098a8e9",
@@ -115,9 +185,16 @@
       "status": 2,
       "leads_count": 1714,
       "export_path": "context/research/data/instantly-exports/franchise-owner-list.csv",
-      "rows_written": 1714,
-      "verified": true,
-      "delete_eligible": true
+      "rows_written": null,
+      "verified": false,
+      "delete_eligible": false,
+      "note": "dry run: planned only, nothing fetched or written",
+      "delete": {
+        "status": "deleted",
+        "reason": null,
+        "deletes_done": 1714,
+        "leads_total": 1714
+      }
     },
     {
       "id": "0f34bab3-6191-4eed-ac14-411cea82d501",
@@ -125,9 +202,16 @@
       "status": 2,
       "leads_count": 1538,
       "export_path": "context/research/data/instantly-exports/funeral-homes.csv",
-      "rows_written": 1538,
-      "verified": true,
-      "delete_eligible": true
+      "rows_written": null,
+      "verified": false,
+      "delete_eligible": false,
+      "note": "dry run: planned only, nothing fetched or written",
+      "delete": {
+        "status": "deleted",
+        "reason": null,
+        "deletes_done": 1538,
+        "leads_total": 1538
+      }
     },
     {
       "id": "092346eb-7d65-468d-bfa4-1a44f4c91692",
@@ -135,9 +219,16 @@
       "status": 2,
       "leads_count": 2311,
       "export_path": "context/research/data/instantly-exports/hvac-services.csv",
-      "rows_written": 2311,
-      "verified": true,
-      "delete_eligible": true
+      "rows_written": null,
+      "verified": false,
+      "delete_eligible": false,
+      "note": "dry run: planned only, nothing fetched or written",
+      "delete": {
+        "status": "deleted",
+        "reason": null,
+        "deletes_done": 2297,
+        "leads_total": 2311
+      }
     },
     {
       "id": "035c5592-e800-4d6e-b67a-d51d054f5cb3",
@@ -145,66 +236,198 @@
       "status": 2,
       "leads_count": 821,
       "export_path": "context/research/data/instantly-exports/self-storage.csv",
-      "rows_written": 821,
-      "verified": true,
-      "delete_eligible": true
+      "rows_written": null,
+      "verified": false,
+      "delete_eligible": false,
+      "note": "dry run: planned only, nothing fetched or written",
+      "delete": {
+        "status": "deleted",
+        "reason": null,
+        "deletes_done": 816,
+        "leads_total": 821
+      }
     }
   ],
   "stages": [
     {
       "name": "select",
-      "arrived": 24,
+      "arrived": 49,
       "passed": 14,
       "stopped": [
         {
           "id": "f82b0b6c-949b-41e0-ae1f-52d7dcf40da8",
-          "reason": "select:pm_lane",
-          "detail": "Ops/l3/ops-leader/11-250/owner-reporting"
+          "reason": "select:tab_drift",
+          "detail": "sales/Ops/L3/Head/11-250/owner-reporting"
+        },
+        {
+          "id": "f824be26-62f7-40c0-ae37-021ac407e91f",
+          "reason": "select:status_not_done",
+          "detail": "content/Leasing/L2/Manager/11-250/content"
+        },
+        {
+          "id": "f512bfe2-8838-404f-9029-a79deeb25bd8",
+          "reason": "select:status_not_done",
+          "detail": "content/Ops/L2/Manager/11-250/content"
+        },
+        {
+          "id": "ef070fdd-96f6-4f8f-87ad-8594df7f0bd2",
+          "reason": "select:status_not_done",
+          "detail": "sales/Maintenance/L4/Owner/11-250/vendor-follow-up"
         },
         {
           "id": "e291b272-b702-4d7d-aea0-65c7402bd079",
-          "reason": "select:pm_lane",
-          "detail": "Ops/l3/ops-leader/11-250/triage-escalation"
+          "reason": "select:tab_drift",
+          "detail": "sales/Ops/L3/Head/11-250/triage-escalation"
+        },
+        {
+          "id": "de1410eb-72f9-4cc8-a6e8-5cb3f9e6a7fd",
+          "reason": "select:status_not_done",
+          "detail": "sales/Ops/L2/Manager/11-250/owner-reporting"
+        },
+        {
+          "id": "d6a65a8e-531b-4f27-8f40-f8c1aff16dbd",
+          "reason": "select:status_not_done",
+          "detail": "sales/Maintenance/L3/Head/11-250/invoice-intake"
+        },
+        {
+          "id": "c7680451-eb9c-4c10-9313-3b5c967cabd8",
+          "reason": "select:status_not_done",
+          "detail": "sales/Maintenance/L3/Head/11-250/omnichannel-triage"
         },
         {
           "id": "c40f9808-dc8e-4353-9221-34dc782d2908",
-          "reason": "select:pm_lane",
-          "detail": "Maintenance/l2/supervisor/11-250/omnichannel-triage"
+          "reason": "select:tab_drift",
+          "detail": "sales/Maintenance/L2/Coordinator/11-250/omnichannel-triage"
+        },
+        {
+          "id": "c290424d-f395-432c-96a9-581fe99afb36",
+          "reason": "select:status_not_done",
+          "detail": "sales/Leasing/L4/Owner/11-250/applicant-screening"
+        },
+        {
+          "id": "a49f2323-90f7-4ff1-bf80-1bd3b821fc03",
+          "reason": "select:status_not_done",
+          "detail": "sales/Ops/L4/Owner/11-250/triage-escalation"
         },
         {
           "id": "98fdb0d1-7236-499d-9efd-561041d30ee0",
-          "reason": "select:pm_lane",
-          "detail": "PM/2026-09/advisor-invite"
+          "reason": "select:tab_drift",
+          "detail": "mentorship/L4/Owner/11-250/mentorship"
+        },
+        {
+          "id": "8d2e2e4f-c17a-45e4-a362-41f89207ddb1",
+          "reason": "select:status_not_done",
+          "detail": "sales/Maintenance/L3/Head/11-250/vendor-follow-up"
+        },
+        {
+          "id": "8cfb6e31-c848-44f8-a4e7-660d4c6cee86",
+          "reason": "select:status_not_done",
+          "detail": "sales/Leasing/L4/Owner/11-250/owner-report"
+        },
+        {
+          "id": "864a1548-4ca1-4aab-ad33-07c66a9fd9cc",
+          "reason": "select:status_not_done",
+          "detail": "mentorship/Ops/L3/Head/11-250/mentorship"
+        },
+        {
+          "id": "80460663-d84d-40a9-8275-62ccf1b60a6c",
+          "reason": "select:status_not_done",
+          "detail": "content/Maintenance/L2/Coordinator/11-250/content"
+        },
+        {
+          "id": "685fc04a-67be-4575-9474-d76a0549ef23",
+          "reason": "select:status_not_done",
+          "detail": "mentorship/Leasing/L3/Head/11-250/mentorship"
         },
         {
           "id": "67ddb0cb-0c08-4829-a05d-6a653f47fe83",
-          "reason": "select:pm_lane",
-          "detail": "PM/2026-09/podcast-invite"
+          "reason": "select:tab_drift",
+          "detail": "podcast/L4/Owner/11-250/podcast"
         },
         {
           "id": "63578018-9440-4990-8a2b-2dc9c0257c34",
-          "reason": "select:pm_lane",
-          "detail": "Leasing/l2/manager/11-250/dom-owner-report"
+          "reason": "select:tab_drift",
+          "detail": "sales/Leasing/L2/Manager/11-250/owner-report"
         },
         {
           "id": "605e5bfd-260c-4c71-89c2-f1be08fb03a7",
-          "reason": "select:pm_lane",
-          "detail": "Leasing/l2/manager/11-250/speed-to-lead"
+          "reason": "select:tab_drift",
+          "detail": "sales/Leasing/L2/Manager/11-250/speed-to-lead"
+        },
+        {
+          "id": "5e2a4bb7-d598-4623-b6c0-e67f6c65db74",
+          "reason": "select:status_not_done",
+          "detail": "sales/Ops/L4/Owner/11-250/owner-reporting"
+        },
+        {
+          "id": "5ba688c3-8168-4145-88e1-984cf8b85b92",
+          "reason": "select:status_not_done",
+          "detail": "mentorship/Maintenance/L3/Head/11-250/mentorship"
+        },
+        {
+          "id": "58162844-f7ae-4246-8c18-20d3bfa84af9",
+          "reason": "select:status_not_done",
+          "detail": "podcast/Ops/L3/Head/11-250/podcast"
+        },
+        {
+          "id": "4c196d5b-77aa-4e4f-b2ba-9ed5c3947b09",
+          "reason": "select:status_not_done",
+          "detail": "sales/Leasing/L4/Owner/11-250/speed-to-lead"
+        },
+        {
+          "id": "4b82a01f-04b7-4a3b-85db-b2b318d9c8f3",
+          "reason": "select:status_not_done",
+          "detail": "sales/Ops/L2/Manager/11-250/triage-escalation"
+        },
+        {
+          "id": "46c7c60e-d157-49e6-a834-d91f6ca1f383",
+          "reason": "select:status_not_done",
+          "detail": "sales/Leasing/L3/Head/11-250/owner-report"
+        },
+        {
+          "id": "432d5ef7-f9ec-45d6-acab-c68a82bc2bbd",
+          "reason": "select:status_not_done",
+          "detail": "sales/Leasing/L3/Head/11-250/applicant-screening"
         },
         {
           "id": "430b8fd6-a128-448b-b911-d4b03cb2dfb4",
-          "reason": "select:pm_lane",
-          "detail": "Maintenance/l2/supervisor/11-250/vendor-follow-up"
+          "reason": "select:tab_drift",
+          "detail": "sales/Maintenance/L2/Coordinator/11-250/vendor-follow-up"
+        },
+        {
+          "id": "32693888-60f2-4b9e-8a73-1c184c7fcb73",
+          "reason": "select:status_not_done",
+          "detail": "podcast/Leasing/L3/Head/11-250/podcast"
+        },
+        {
+          "id": "28d5ec8d-3c63-48f1-b9e8-f2d395ddab4b",
+          "reason": "select:status_not_done",
+          "detail": "sales/Maintenance/L4/Owner/11-250/omnichannel-triage"
+        },
+        {
+          "id": "271a6666-b062-481a-9524-d3e241accf0b",
+          "reason": "select:status_not_done",
+          "detail": "sales/Leasing/L3/Head/11-250/speed-to-lead"
+        },
+        {
+          "id": "24a9bb3d-546d-4e7e-815b-84751ddfd752",
+          "reason": "select:status_not_done",
+          "detail": "podcast/Maintenance/L3/Head/11-250/podcast"
         },
         {
           "id": "214f94eb-f26a-4e87-a3a1-e99ab68e5af2",
-          "reason": "select:pm_lane",
-          "detail": "Leasing/l2/manager/11-250/applicant-screening"
+          "reason": "select:tab_drift",
+          "detail": "sales/Leasing/L2/Manager/11-250/applicant-screening"
+        },
+        {
+          "id": "20923531-a7ab-4414-be72-09d1dece9ddf",
+          "reason": "select:status_not_done",
+          "detail": "sales/Maintenance/L4/Owner/11-250/invoice-intake"
         },
         {
           "id": "1eb321b2-6b74-4762-93ff-4e6ee4331b74",
-          "reason": "select:pm_lane",
-          "detail": "Maintenance/l2/supervisor/11-250/invoice-intake"
+          "reason": "select:tab_drift",
+          "detail": "sales/Maintenance/L2/Coordinator/11-250/invoice-intake"
         }
       ],
       "flags": [],
@@ -216,7 +439,140 @@
       "passed": 14,
       "stopped": [],
       "flags": [],
-      "seconds": 100.907
+      "seconds": 0.001
+    },
+    {
+      "name": "delete",
+      "arrived": 14364,
+      "passed": 14344,
+      "stopped": [
+        {
+          "id": "019f7ad2-d366-7fb8-890a-ee78f2251e7c",
+          "reason": "delete:not_found",
+          "detail": "af4a97ae-fe6e-48d2-872b-9efe7beb42a1"
+        },
+        {
+          "id": "019f79e0-3313-72ee-81d1-0d76edca5391",
+          "reason": "delete:not_found",
+          "detail": "092346eb-7d65-468d-bfa4-1a44f4c91692"
+        },
+        {
+          "id": "019f79e0-3313-72ee-81d1-0d77f75b00a4",
+          "reason": "delete:not_found",
+          "detail": "092346eb-7d65-468d-bfa4-1a44f4c91692"
+        },
+        {
+          "id": "019f79e0-3313-72ee-81d1-0d7860a50141",
+          "reason": "delete:not_found",
+          "detail": "092346eb-7d65-468d-bfa4-1a44f4c91692"
+        },
+        {
+          "id": "019f79e0-3313-72ee-81d1-0d7ad62c6dfe",
+          "reason": "delete:not_found",
+          "detail": "092346eb-7d65-468d-bfa4-1a44f4c91692"
+        },
+        {
+          "id": "019f79e0-3313-72ee-81d1-0d7b65a8b5ff",
+          "reason": "delete:not_found",
+          "detail": "092346eb-7d65-468d-bfa4-1a44f4c91692"
+        },
+        {
+          "id": "019f79e0-3313-72ee-81d1-0e1d3ebe1a6c",
+          "reason": "delete:not_found",
+          "detail": "092346eb-7d65-468d-bfa4-1a44f4c91692"
+        },
+        {
+          "id": "019f79e0-3313-72ee-81d1-0e7b92de7059",
+          "reason": "delete:not_found",
+          "detail": "092346eb-7d65-468d-bfa4-1a44f4c91692"
+        },
+        {
+          "id": "019f79e0-36b9-77dc-b332-2897ab10bb91",
+          "reason": "delete:not_found",
+          "detail": "092346eb-7d65-468d-bfa4-1a44f4c91692"
+        },
+        {
+          "id": "019f79e0-36ba-767d-9e52-29663c474265",
+          "reason": "delete:not_found",
+          "detail": "092346eb-7d65-468d-bfa4-1a44f4c91692"
+        },
+        {
+          "id": "019f79e0-36ba-767d-9e52-29e044dcb026",
+          "reason": "delete:not_found",
+          "detail": "092346eb-7d65-468d-bfa4-1a44f4c91692"
+        },
+        {
+          "id": "019f79e0-36bb-7cd8-af82-faa62a6ac62d",
+          "reason": "delete:not_found",
+          "detail": "092346eb-7d65-468d-bfa4-1a44f4c91692"
+        },
+        {
+          "id": "019f79e0-36bb-7cd8-af82-faac19da5e1f",
+          "reason": "delete:api_error",
+          "detail": "instantly DELETE /leads/019f79e0-36bb-7cd8-af82-faac19da5e1f -> network error: [Errno 54] Connection reset by peer"
+        },
+        {
+          "id": "019f79e0-39c1-7afe-b19a-d4cd330cc42b",
+          "reason": "delete:not_found",
+          "detail": "092346eb-7d65-468d-bfa4-1a44f4c91692"
+        },
+        {
+          "id": "019f79e0-39c2-7868-88c5-40409ca6fdd5",
+          "reason": "delete:api_error",
+          "detail": "instantly DELETE /leads/019f79e0-39c2-7868-88c5-40409ca6fdd5 -> network error: [Errno 54] Connection reset by peer"
+        },
+        {
+          "id": "019f2d05-1766-7dd3-b475-843caf067064",
+          "reason": "delete:not_found",
+          "detail": "035c5592-e800-4d6e-b67a-d51d054f5cb3"
+        },
+        {
+          "id": "019f2d0d-146b-7f0b-9f26-7d0cde61ffd8",
+          "reason": "delete:not_found",
+          "detail": "035c5592-e800-4d6e-b67a-d51d054f5cb3"
+        },
+        {
+          "id": "019f79de-5c09-7d12-b58d-33fbe6f0a3d9",
+          "reason": "delete:not_found",
+          "detail": "035c5592-e800-4d6e-b67a-d51d054f5cb3"
+        },
+        {
+          "id": "019f79de-5c0a-7362-9489-7d94c942be96",
+          "reason": "delete:api_error",
+          "detail": "instantly DELETE /leads/019f79de-5c0a-7362-9489-7d94c942be96 -> network error: [Errno 54] Connection reset by peer"
+        },
+        {
+          "id": "019f79de-5f07-7f5d-93c2-d4d5782b9ddf",
+          "reason": "delete:not_found",
+          "detail": "035c5592-e800-4d6e-b67a-d51d054f5cb3"
+        }
+      ],
+      "flags": [],
+      "seconds": 3191.754
+    },
+    {
+      "name": "delete_campaigns",
+      "arrived": 14,
+      "passed": 11,
+      "stopped": [
+        {
+          "id": "a1615c8e-52d2-45ef-a959-63a1f0c3d511",
+          "reason": "delete:kept_by_name",
+          "detail": "PM list all in one"
+        },
+        {
+          "id": "7d4bddf4-a325-4de5-9f69-c6e6ff6c33ab",
+          "reason": "delete:kept_by_name",
+          "detail": "DONE/ PM company list"
+        },
+        {
+          "id": "32eb684a-bb47-4831-8acb-fd47ede3a81e",
+          "reason": "delete:kept_by_name",
+          "detail": "DONE/ Commercial PM list"
+        }
+      ],
+      "flags": [],
+      "seconds": 3197.65
     }
   ],
   "balanced": true
