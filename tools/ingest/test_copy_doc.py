@@ -1,0 +1,708 @@
+"""
+Tests for WP12 Unit 1's `copy_doc.py` — the pure parser for
+`context/strategy/campaign-copy-review-2026-09-15.md`. Fixtures + the real
+doc (read only), no network, no writes.
+
+Harness shape copied from `test_provider.py`/`test_smartlead.py`: a
+module-level `check(label, got, want)` collecting into a `FAILURES` list, a
+`TESTS` tuple, and `main()` that runs every test and returns 1 if anything
+failed.
+
+    python3 -m tools.ingest.test_copy_doc
+"""
+from __future__ import annotations
+
+import os
+import sys
+
+from . import copy_doc as cd
+from .copy_doc import (
+    COPY_DOC,
+    COPY_PENDING,
+    KNOWN_TOKENS,
+    SIGNATURE_TOKENS,
+    UNFILLABLE_TOKENS,
+    VAR_RE,
+    VAR_RENAMES,
+    CampaignSpec,
+    CopyDocError,
+    DocStep,
+    DocVariant,
+    main as copy_doc_main,
+    parse,
+    parse_lenient,
+    parse_text,
+    parse_text_lenient,
+    rename_required_vars,
+    rename_variables,
+    scan_tokens,
+    strip_signature,
+    validate_lines,
+)
+
+FAILURES: list[str] = []
+
+_FIXTURES = os.path.join(os.path.dirname(__file__), "fixtures")
+_GOOD_FIXTURE = os.path.join(_FIXTURES, "wp12-copy-doc.md")
+_BAD_FIXTURE = os.path.join(_FIXTURES, "wp12-copy-doc-bad.md")
+
+
+def check(label: str, got, want) -> None:
+    if got != want:
+        FAILURES.append(f"{label}\n     got  {got!r}\n     want {want!r}")
+
+
+def _expect_raises(label: str, fn, *args, exc=CopyDocError) -> None:
+    try:
+        fn(*args)
+    except exc:
+        return
+    except Exception as e:  # pragma: no cover - wrong exception type
+        FAILURES.append(f"{label}\n     raised {type(e).__name__}: {e}\n     want {exc.__name__}")
+        return
+    FAILURES.append(f"{label}\n     did not raise\n     want {exc.__name__}")
+
+
+# ---------------------------------------------------------------- (a) rename_variables
+
+def test_rename_variables_basic():
+    check("firstName renamed",
+          rename_variables("Hi {{firstName}}"), "Hi {{first_name}}")
+    check("lastName renamed",
+          rename_variables("{{lastName}}"), "{{last_name}}")
+    check("companyName renamed",
+          rename_variables("at {{companyName}}"), "at {{company_name}}")
+
+
+def test_rename_variables_tolerates_inner_whitespace():
+    check("inner whitespace both sides",
+          rename_variables("{{ firstName }}"), "{{first_name}}")
+    check("inner whitespace one side",
+          rename_variables("{{firstName }}"), "{{first_name}}")
+
+
+def test_rename_variables_leaves_unknown_tokens_alone():
+    # (c): {{personalization}} is never a VAR_RENAMES key, so it must survive
+    # rename_variables byte-for-byte.
+    check("personalization untouched",
+          rename_variables("in {{personalization}}"), "in {{personalization}}")
+    check("outreach_hook untouched",
+          rename_variables("{{outreach_hook}}"), "{{outreach_hook}}")
+    check("accountSignature untouched by rename (that's strip_signature's job)",
+          rename_variables("{{accountSignature}}"), "{{accountSignature}}")
+
+
+def test_var_renames_table_is_exactly_three_entries():
+    check("VAR_RENAMES", dict(VAR_RENAMES), {
+        "firstName": "first_name",
+        "lastName": "last_name",
+        "companyName": "company_name",
+    })
+
+
+# ---------------------------------------------------------------- (b) strip_signature
+
+def test_strip_signature_drops_the_token_and_its_now_empty_line():
+    text = "Hey {{firstName}},\n\nBody line.\n\n{{accountSignature}}"
+    check("signature-only line dropped",
+          strip_signature(text), "Hey {{firstName}},\n\nBody line.")
+
+
+def test_strip_signature_keeps_a_line_with_other_content():
+    text = "Thanks,\n{{accountSignature}} - Luka"
+    check("token removed, rest of line kept",
+          strip_signature(text), "Thanks,\n - Luka")
+
+
+def test_strip_signature_never_touches_a_line_with_no_signature_token():
+    text = "Line one.\n\nLine two.\n\nLine three."
+    check("no signature token: text unchanged",
+          strip_signature(text), text)
+
+
+def test_strip_signature_collapses_blank_runs_and_rstrips():
+    text = "Hey,\n\n{{accountSignature}}\n\n\n"
+    check("trailing blank collapsed and rstripped",
+          strip_signature(text), "Hey,")
+
+
+def test_strip_signature_tolerates_inner_whitespace():
+    text = "Hey,\n\n{{ accountSignature }}"
+    check("whitespace-padded token still recognised as a signature token",
+          strip_signature(text), "Hey,")
+
+
+def test_strip_signature_never_invents_a_replacement():
+    text = "{{accountSignature}}"
+    check("a signature-only body becomes empty, never a placeholder",
+          strip_signature(text), "")
+
+
+# ---------------------------------------------------------------- scan_tokens
+
+def test_scan_tokens_buckets_known_unmapped_unfillable():
+    known, unmapped, unfillable = scan_tokens(
+        "{{first_name}} {{location}} {{weirdToken}} {{personalization}}")
+    check("known", known, ("first_name", "location"))
+    check("unmapped", unmapped, ("weirdToken",))
+    check("unfillable", unfillable, ("personalization",))
+
+
+def test_scan_tokens_deduplicates_in_first_seen_order():
+    known, _, _ = scan_tokens("{{first_name}} {{location}} {{first_name}}")
+    check("dedup order", known, ("first_name", "location"))
+
+
+def test_scan_tokens_empty_text():
+    check("no tokens at all", scan_tokens("plain text, no braces"), ((), (), ()))
+
+
+def test_scan_tokens_asserts_on_a_not_yet_renamed_token():
+    # A token still spelled firstName/lastName/companyName after (a) is a
+    # parser bug, not doc data — this is the regression lock for that.
+    try:
+        scan_tokens("{{firstName}}")
+    except AssertionError:
+        return
+    FAILURES.append("scan_tokens on an un-renamed token should assert, did not")
+
+
+def test_known_and_unfillable_tables_do_not_overlap():
+    check("KNOWN_TOKENS and UNFILLABLE_TOKENS are disjoint",
+          bool(KNOWN_TOKENS & UNFILLABLE_TOKENS), False)
+    check("SIGNATURE_TOKENS and KNOWN_TOKENS are disjoint",
+          bool(SIGNATURE_TOKENS & KNOWN_TOKENS), False)
+
+
+# ---------------------------------------------------------------- rename_required_vars
+
+def test_rename_required_vars():
+    check("renames the three, passes the rest through",
+          rename_required_vars(("firstName", "location", "companyName")),
+          ("first_name", "location", "company_name"))
+    check("empty stays empty", rename_required_vars(()), ())
+
+
+# ---------------------------------------------------------------- fixture parse: shape
+
+def _fixture_specs() -> dict[str, CampaignSpec]:
+    return parse(_GOOD_FIXTURE)
+
+
+def test_fixture_has_exactly_seven_sections_keyed_by_heading():
+    specs = _fixture_specs()
+    check("count", len(specs), 7)
+    check("## lane headers are not campaigns",
+          any(name.startswith("Sales campaigns") or name.startswith("Podcast")
+              or name.startswith("Mentorship") or name.startswith("Content")
+              for name in specs), False)
+
+
+def test_fixture_basic_rename_section():
+    spec = _fixture_specs()["sales/Ops/L4/Owner/11-250/fx-basic-rename"]
+    check("status", spec.status, "draft")
+    check("instantly_id", spec.instantly_id, "11111111-1111-1111-1111-111111111111")
+    check("tab_row", spec.tab_row, 2)
+    check("sender_count", spec.sender_count, 57)
+    check("bcc_list", spec.bcc_list, ("crm@naironai.com",))
+    check("text_only", spec.text_only, True)
+    check("daily_limit", spec.daily_limit, 10000)
+    check("email_gap", spec.email_gap, 12)
+    check("delays", spec.delays, (0,))
+    check("schedule", (spec.schedule_start, spec.schedule_end, spec.timezone),
+          ("09:00", "18:00", "America/Detroit"))
+    check("required_vars renamed", spec.required_vars, ("first_name", "location"))
+    check("one step", len(spec.steps), 1)
+    check("two variants", len(spec.steps[0].variants), 2)
+    check("subject renamed", spec.steps[0].variants[0].subject,
+          "Hi {{first_name}}, quick one")
+    check("body renamed and signature stripped",
+          "{{accountSignature}}" in spec.steps[0].variants[0].body, False)
+    check("body carries the renamed company/location tokens",
+          "{{company_name}}" in spec.steps[0].variants[0].body
+          and "{{location}}" in spec.steps[0].variants[0].body, True)
+    check("copy_pending", spec.copy_pending, False)
+    check("no unmapped", spec.unmapped_tokens, ())
+    check("no unfillable", spec.unfillable_tokens, ())
+    check("signature_stripped is True: this section's raw body carries "
+          "{{accountSignature}} before (b) drops it",
+          spec.signature_stripped, True)
+
+
+def test_fixture_uneven_variant_counts_per_step():
+    spec = _fixture_specs()["podcast/Ops/L3/Head/11-250/fx-uneven-variants"]
+    check("status", spec.status, "active")
+    check("signature_stripped is False: this section never carries "
+          "{{accountSignature}} to begin with",
+          spec.signature_stripped, False)
+    check("delays", spec.delays, (3, 5, 0))
+    check("three steps", len(spec.steps), 3)
+    check("variant counts differ per step (3, 1, 1)",
+          tuple(len(s.variants) for s in spec.steps), (3, 1, 1))
+    check("step delays carried verbatim (after-semantics, no inversion)",
+          tuple(s.delay_after_days for s in spec.steps), (3, 5, 0))
+    check("blank subject on step 2 parses to empty string, not None",
+          spec.steps[1].variants[0].subject, "")
+    check("required_vars includes outreach_hook, renamed table untouched it",
+          spec.required_vars, ("first_name", "outreach_hook"))
+
+
+def test_fixture_paused_status_maps_correctly():
+    spec = _fixture_specs()["mentorship/L4/Owner/11-250/fx-paused-status"]
+    check("Paused (2) -> paused", spec.status, "paused")
+    check("three steps, delays intact", spec.delays, (3, 5, 0))
+
+
+def test_fixture_copy_pending_flag():
+    spec = _fixture_specs()["content/Ops/L2/Manager/11-250/fx-copy-pending"]
+    check("copy_pending detected in subject or body", spec.copy_pending, True)
+    check("required_vars renamed", spec.required_vars, ("first_name", "company_name"))
+
+
+def test_fixture_copy_pending_true_only_for_that_one_section():
+    specs = _fixture_specs()
+    pending = [name for name, spec in specs.items() if spec.copy_pending]
+    check("exactly one fixture section is copy_pending",
+          pending, ["content/Ops/L2/Manager/11-250/fx-copy-pending"])
+
+
+def test_fixture_personalization_carried_unchanged():
+    spec = _fixture_specs()["sales/Leasing/L4/Owner/11-250/fx-personalization-carry"]
+    check("personalization token survives rename+strip verbatim",
+          "{{personalization}}" in spec.steps[0].variants[0].body, True)
+    check("reported as unfillable, not unmapped",
+          spec.unfillable_tokens, ("personalization",))
+    check("never counted as unmapped", spec.unmapped_tokens, ())
+    check("empty required vars parses to empty tuple", spec.required_vars, ())
+
+
+def test_fixture_unknown_status_and_unmapped_token():
+    spec = _fixture_specs()["sales/Ops/L2/Manager/11-250/fx-unknown-status-and-unmapped"]
+    check("Bounced (9) is not in the closed map -> unknown", spec.status, "unknown")
+    check("unmapped token reported", spec.unmapped_tokens, ("weirdToken",))
+    check("two-address bcc_list parses as a tuple of two",
+          spec.bcc_list, ("crm@naironai.com", "ops@naironai.com"))
+
+
+def test_fixture_whitespace_tolerant_rename_and_lastname_email():
+    spec = _fixture_specs()["sales/Maintenance/L3/Head/11-250/fx-whitespace-tolerant"]
+    body = spec.steps[0].variants[0].body
+    check("firstName renamed despite inner whitespace",
+          "{{first_name}}" in spec.steps[0].variants[0].subject, True)
+    check("lastName renamed", "{{last_name}}" in body, True)
+    check("email is a known token, present verbatim", "{{email}}" in body, True)
+    check("whitespace-padded accountSignature still stripped",
+          "accountSignature" in body, False)
+    check("required_vars all renamed", spec.required_vars,
+          ("first_name", "last_name", "email"))
+    check("no unmapped, no unfillable",
+          (spec.unmapped_tokens, spec.unfillable_tokens), ((), ()))
+
+
+# ---------------------------------------------------------------- FAIL LOUD
+
+def _bad_section_text(name_fragment: str) -> str:
+    text = open(_BAD_FIXTURE, encoding="utf-8").read()
+    for chunk in cd._SECTION_SPLIT_RE.split(text)[1:]:
+        if chunk.split("\n", 1)[0].strip().endswith(name_fragment):
+            return "### " + chunk
+    raise AssertionError(f"no bad-fixture section ending in {name_fragment!r}")
+
+
+def test_missing_config_table_raises():
+    _expect_raises("no config table at all",
+                    parse_text, _bad_section_text("fx-bad-no-config-table"))
+
+
+def test_delay_step_count_mismatch_raises():
+    _expect_raises("delays length != step count",
+                    parse_text, _bad_section_text("fx-bad-delay-mismatch"))
+
+
+def test_zero_step_blocks_raises():
+    text = (
+        "### sales/Ops/L4/Owner/11-250/fx-zero-steps\n\n"
+        "Instantly id: `aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa`  \n"
+        "Tab row 2 · target_level `L4` · persona `Owner` · use-case `fx-zero-steps` · live column `TRUE`\n\n"
+        "| field | value |\n|---|---|\n| status | Draft (0) |\n| senders | 57 |\n"
+        "| bcc_list | crm@naironai.com |\n| text_only | True |\n| daily_limit | 10000 |\n"
+        "| email_gap | 12 |\n| delays per step | [0] |\n"
+        "| schedule window / timezone | 09:00–18:00 / America/Detroit |\n"
+        "| required vars (tab) | firstName |\n| variables copy actually uses | firstName |\n"
+        "| variables outside the known set | (none) |\n\n"
+        "judge_campaign flags: preflight:draft_needs_activation\n"
+    )
+    _expect_raises("no **Step** blocks at all", parse_text, text)
+
+
+def test_zero_variant_step_raises():
+    text = (
+        "### sales/Ops/L4/Owner/11-250/fx-zero-variants\n\n"
+        "Instantly id: `bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb`  \n"
+        "Tab row 2 · target_level `L4` · persona `Owner` · use-case `fx-zero-variants` · live column `TRUE`\n\n"
+        "| field | value |\n|---|---|\n| status | Draft (0) |\n| senders | 57 |\n"
+        "| bcc_list | crm@naironai.com |\n| text_only | True |\n| daily_limit | 10000 |\n"
+        "| email_gap | 12 |\n| delays per step | [0] |\n"
+        "| schedule window / timezone | 09:00–18:00 / America/Detroit |\n"
+        "| required vars (tab) | firstName |\n| variables copy actually uses | firstName |\n"
+        "| variables outside the known set | (none) |\n\n"
+        "judge_campaign flags: preflight:draft_needs_activation\n\n"
+        "**Step 1** (delay 0d)\n\n"
+        "no _Variant_ block follows this step header at all.\n"
+    )
+    _expect_raises("a Step header with no variant blocks", parse_text, text)
+
+
+def test_parse_never_returns_a_half_built_dict_on_error():
+    # parse_text raises before returning anything for a doc where the FIRST
+    # section is fine and the SECOND is broken — the good one must not leak
+    # out as a partial result. This is `parse`/`parse_text`'s deliberate,
+    # permanent contract (the `--validate` CLI wants an all-or-nothing
+    # verdict); `parse_lenient`/`parse_text_lenient` below are the OTHER
+    # contract, for a caller that must not lose 34 good campaigns to 1 bad
+    # one (WP12 review, 2026-09-15).
+    good = open(_GOOD_FIXTURE, encoding="utf-8").read()
+    bad_section = _bad_section_text("fx-bad-no-config-table")
+    combined = good + "\n" + bad_section
+    _expect_raises("a good section followed by a broken one still raises whole",
+                    parse_text, combined)
+
+
+def test_lenient_isolates_one_bad_section_and_keeps_the_good_ones():
+    good = open(_GOOD_FIXTURE, encoding="utf-8").read()
+    bad_section = _bad_section_text("fx-bad-no-config-table")
+    combined = good + "\n" + bad_section
+    specs, errors = parse_text_lenient(combined)
+    good_specs, _ = parse_text_lenient(good)
+    check("every good section still parses despite the trailing bad one",
+          sorted(specs), sorted(good_specs))
+    check("the bad section is named in errors, not silently dropped",
+          any(name.endswith("fx-bad-no-config-table") for name in errors), True)
+    check("the bad section never sneaks into specs",
+          any(name.endswith("fx-bad-no-config-table") for name in specs), False)
+
+
+def test_lenient_a_bad_section_first_does_not_cost_the_good_one_after_it():
+    good = open(_GOOD_FIXTURE, encoding="utf-8").read()
+    bad_section = _bad_section_text("fx-bad-delay-mismatch")
+    combined = bad_section + "\n" + good
+    specs, errors = parse_text_lenient(combined)
+    good_specs, _ = parse_text_lenient(good)
+    check("order doesn't matter: the good sections after a bad one still parse",
+          sorted(specs), sorted(good_specs))
+    check("exactly one error, for the bad section",
+          list(errors), [n for n in errors if n.endswith("fx-bad-delay-mismatch")])
+
+
+def test_lenient_error_message_is_the_same_carried_by_the_strict_raise():
+    bad_section = _bad_section_text("fx-bad-no-config-table")
+    _, errors = parse_text_lenient(bad_section)
+    try:
+        parse_text(bad_section)
+        raise AssertionError("expected CopyDocError")
+    except CopyDocError as e:
+        strict_message = str(e)
+    name = next(iter(errors))
+    check("lenient records the identical message the strict parser raises",
+          errors[name], strict_message)
+
+
+def test_lenient_on_a_clean_doc_has_no_errors_and_matches_strict():
+    good = open(_GOOD_FIXTURE, encoding="utf-8").read()
+    specs, errors = parse_text_lenient(good)
+    strict_specs = parse_text(good)
+    check("no errors on an entirely well-formed doc", errors, {})
+    check("lenient matches strict when nothing is broken",
+          sorted(specs), sorted(strict_specs))
+
+
+def test_lenient_an_unnamed_heading_still_raises():
+    # There is no name to file the error under, so this one case stays
+    # fatal even for the lenient parser.
+    _expect_raises("a '### ' heading with an empty name", parse_text_lenient, "### \n\nbody\n")
+
+
+def test_parse_lenient_reads_the_real_doc_with_no_errors():
+    specs, errors = parse_lenient()
+    check("the real doc has 35 clean campaigns under the lenient parser too",
+          len(specs), 35)
+    check("no malformed sections in the real doc", errors, {})
+
+
+# ---------------------------------------------------------------- validate_lines / CLI
+
+def test_validate_lines_format():
+    specs = _fixture_specs()
+    lines = validate_lines({"sales/Ops/L4/Owner/11-250/fx-basic-rename":
+                             specs["sales/Ops/L4/Owner/11-250/fx-basic-rename"]})
+    check("one line", len(lines), 1)
+    line = lines[0]
+    check("names the campaign", line.startswith("sales/Ops/L4/Owner/11-250/fx-basic-rename"), True)
+    check("carries steps=", "steps=1" in line, True)
+    check("carries variants=", "variants=2" in line, True)
+    check("copy_pending=n", "copy_pending=n" in line, True)
+    check("unmapped placeholder is a dash when empty", "unmapped=-" in line, True)
+    check("unfillable placeholder is a dash when empty", "unfillable=-" in line, True)
+
+
+def test_validate_lines_lists_unmapped_and_unfillable_by_name():
+    specs = _fixture_specs()
+    key = "sales/Ops/L2/Manager/11-250/fx-unknown-status-and-unmapped"
+    line = validate_lines({key: specs[key]})[0]
+    check("unmapped token named", "unmapped=weirdToken" in line, True)
+
+    key2 = "sales/Leasing/L4/Owner/11-250/fx-personalization-carry"
+    line2 = validate_lines({key2: specs[key2]})[0]
+    check("unfillable token named", "unfillable=personalization" in line2, True)
+
+
+def test_cli_exit_1_on_the_good_fixture_because_it_has_an_unmapped_token():
+    rc = copy_doc_main(["--validate", _GOOD_FIXTURE])
+    check("exit 1: the fixture deliberately carries one unmapped token", rc, 1)
+
+
+def test_cli_exit_1_on_a_malformed_doc():
+    rc = copy_doc_main(["--validate", _BAD_FIXTURE])
+    check("exit 1: CopyDocError caught and reported, not raised out of main", rc, 1)
+
+
+def test_cli_exit_0_on_the_real_doc():
+    rc = copy_doc_main(["--validate", COPY_DOC])
+    check("the real doc is clean: exit 0", rc, 0)
+
+
+def test_cli_default_path_is_copy_doc_constant():
+    rc = copy_doc_main([])
+    check("no --validate given: defaults to COPY_DOC, still clean", rc, 0)
+
+
+# ---------------------------------------------------------------- the real doc
+
+def test_real_doc_parses_to_35_campaigns():
+    specs = parse()
+    check("35 campaigns", len(specs), 35)
+
+
+def test_real_doc_keys_are_exactly_its_35_headings():
+    text = open(COPY_DOC, encoding="utf-8").read()
+    headings = []
+    for chunk in cd._SECTION_SPLIT_RE.split(text)[1:]:
+        first_line = chunk.split("\n", 1)[0].strip()
+        if "/" in first_line:  # a real campaign heading, not a lane divider
+            headings.append(first_line)
+    specs = parse()
+    check("parsed keys == the doc's own ### headings",
+          sorted(specs.keys()), sorted(headings))
+
+
+def test_real_doc_lane_shape_matches_design_section_3_2():
+    specs = parse()
+    by_lane: dict[str, set[tuple[int, tuple[int, ...]]]] = {}
+    for name, spec in specs.items():
+        lane = name.split("/", 1)[0]
+        shape = (len(spec.steps), tuple(len(s.variants) for s in spec.steps))
+        by_lane.setdefault(lane, set()).add(shape)
+
+    check("24 sales campaigns, 1 step / 2 variants",
+          sum(1 for n in specs if n.startswith("sales/")), 24)
+    check("sales campaigns are uniformly 1-step/2-variant",
+          by_lane.get("sales"), {(1, (2,))})
+
+    check("4 podcast campaigns, 3 steps",
+          sum(1 for n in specs if n.startswith("podcast/")), 4)
+    check("4 mentorship campaigns, 3 steps",
+          sum(1 for n in specs if n.startswith("mentorship/")), 4)
+    check("3 content campaigns, 3 steps",
+          sum(1 for n in specs if n.startswith("content/")), 3)
+
+
+def test_real_doc_delays_are_after_semantics_never_inverted():
+    specs = parse()
+    for name, spec in specs.items():
+        if len(spec.steps) == 1:
+            check(f"{name}: single-step delay is [0]", spec.delays, (0,))
+        elif len(spec.steps) == 3:
+            check(f"{name}: three-step delay is our after-semantics [3, 5, 0]",
+                  spec.delays, (3, 5, 0))
+
+
+def test_real_doc_renamed_spelling_actually_appears():
+    # The absence check (below) would pass vacuously on a doc with no name
+    # tokens at all. Prove the renamed spellings are actually present.
+    specs = parse()
+    seen_first_name = False
+    seen_company_name = False
+    for spec in specs.values():
+        for step in spec.steps:
+            for variant in step.variants:
+                text = variant.subject + variant.body
+                seen_first_name = seen_first_name or "{{first_name}}" in text
+                seen_company_name = seen_company_name or "{{company_name}}" in text
+    check("{{first_name}} appears somewhere in the real doc", seen_first_name, True)
+    check("{{company_name}} appears somewhere in the real doc", seen_company_name, True)
+
+
+def test_real_doc_has_no_leftover_old_spelling_anywhere():
+    # If rename_variables ever regressed, scan_tokens's own assert would have
+    # already raised during parse() — this is a second, independent check
+    # straight over the parsed text.
+    specs = parse()
+    for name, spec in specs.items():
+        for step in spec.steps:
+            for variant in step.variants:
+                for old in VAR_RENAMES:
+                    check(f"{name}: no literal {{{{{old}}}}} survives in subject",
+                          old in variant.subject, False)
+                    check(f"{name}: no literal {{{{{old}}}}} survives in body",
+                          old in variant.body, False)
+
+
+def test_real_doc_never_has_the_signature_token_left_in_a_body():
+    specs = parse()
+    for name, spec in specs.items():
+        for step in spec.steps:
+            for variant in step.variants:
+                check(f"{name}: accountSignature stripped",
+                      "accountSignature" in variant.body, False)
+
+
+def test_real_doc_signature_stripped_flag_is_reachable_and_sales_only():
+    """WP12 review finding: `copy:signature_stripped` was in the flag
+    vocabulary but nothing on `CampaignSpec` could ever set it, so the
+    real doc's 24 sales campaigns lost their signature line silently. This
+    checks the flag's only source (`CampaignSpec.signature_stripped`)
+    actually fires on the real doc, and only where {{accountSignature}}
+    lived (sales — never podcast/mentorship/content, design §3.2)."""
+    specs = parse()
+    stripped = [name for name, spec in specs.items() if spec.signature_stripped]
+    check("at least one real campaign had accountSignature stripped",
+          len(stripped) > 0, True)
+    check("every campaign with the flag set is sales-lane",
+          all(name.startswith("sales/") for name in stripped), True)
+
+
+def test_real_doc_sender_counts_and_bcc_present_on_every_campaign():
+    specs = parse()
+    for name, spec in specs.items():
+        check(f"{name}: sender_count is a positive count, not an email list",
+              spec.sender_count > 0, True)
+        check(f"{name}: bcc_list is a non-empty tuple of strings",
+              len(spec.bcc_list) > 0 and all(isinstance(a, str) for a in spec.bcc_list), True)
+
+
+# ---------------------------------------------------------------- module hygiene
+
+def test_module_imports_stdlib_and_dataclasses_only():
+    src = open(os.path.join(os.path.dirname(__file__), "copy_doc.py"),
+               encoding="utf-8").read()
+    for forbidden in ("smartlead", "campaign_reconcile", "dispatch", "provider"):
+        check(f"copy_doc.py never imports {forbidden}",
+              (f"import {forbidden}" in src) or (f"from .{forbidden}" in src)
+              or (f"from tools.ingest.{forbidden}" in src),
+              False)
+
+
+def test_module_makes_no_network_calls_by_construction():
+    # `parse` must be pure: a source scan for the modules that would let this
+    # file reach a socket at all. Absence of the import is the guarantee,
+    # not just absence of a call site.
+    src = open(os.path.join(os.path.dirname(__file__), "copy_doc.py"),
+               encoding="utf-8").read()
+    for forbidden in ("urllib", "socket", "http", "subprocess"):
+        check(f"copy_doc.py never imports {forbidden}",
+              (f"import {forbidden}" in src) or (f"from {forbidden}" in src),
+              False)
+
+
+def test_dataclasses_are_frozen():
+    for cls in (DocVariant, DocStep, CampaignSpec):
+        check(f"{cls.__name__} is frozen",
+              cls.__dataclass_params__.frozen, True)
+
+
+def test_var_re_matches_the_documented_shape():
+    check("VAR_RE finds names inside braces",
+          VAR_RE.findall("{{firstName}} {{ location }}"), ["firstName", "location"])
+
+
+def test_copy_pending_constant_is_the_literal_string():
+    check("COPY_PENDING literal", COPY_PENDING, "COPY PENDING")
+
+
+# ---------------------------------------------------------------- run all
+
+TESTS = (
+    test_rename_variables_basic,
+    test_rename_variables_tolerates_inner_whitespace,
+    test_rename_variables_leaves_unknown_tokens_alone,
+    test_var_renames_table_is_exactly_three_entries,
+    test_strip_signature_drops_the_token_and_its_now_empty_line,
+    test_strip_signature_keeps_a_line_with_other_content,
+    test_strip_signature_never_touches_a_line_with_no_signature_token,
+    test_strip_signature_collapses_blank_runs_and_rstrips,
+    test_strip_signature_tolerates_inner_whitespace,
+    test_strip_signature_never_invents_a_replacement,
+    test_scan_tokens_buckets_known_unmapped_unfillable,
+    test_scan_tokens_deduplicates_in_first_seen_order,
+    test_scan_tokens_empty_text,
+    test_scan_tokens_asserts_on_a_not_yet_renamed_token,
+    test_known_and_unfillable_tables_do_not_overlap,
+    test_rename_required_vars,
+    test_fixture_has_exactly_seven_sections_keyed_by_heading,
+    test_fixture_basic_rename_section,
+    test_fixture_uneven_variant_counts_per_step,
+    test_fixture_paused_status_maps_correctly,
+    test_fixture_copy_pending_flag,
+    test_fixture_copy_pending_true_only_for_that_one_section,
+    test_fixture_personalization_carried_unchanged,
+    test_fixture_unknown_status_and_unmapped_token,
+    test_fixture_whitespace_tolerant_rename_and_lastname_email,
+    test_missing_config_table_raises,
+    test_delay_step_count_mismatch_raises,
+    test_zero_step_blocks_raises,
+    test_zero_variant_step_raises,
+    test_parse_never_returns_a_half_built_dict_on_error,
+    test_lenient_isolates_one_bad_section_and_keeps_the_good_ones,
+    test_lenient_a_bad_section_first_does_not_cost_the_good_one_after_it,
+    test_lenient_error_message_is_the_same_carried_by_the_strict_raise,
+    test_lenient_on_a_clean_doc_has_no_errors_and_matches_strict,
+    test_lenient_an_unnamed_heading_still_raises,
+    test_parse_lenient_reads_the_real_doc_with_no_errors,
+    test_validate_lines_format,
+    test_validate_lines_lists_unmapped_and_unfillable_by_name,
+    test_cli_exit_1_on_the_good_fixture_because_it_has_an_unmapped_token,
+    test_cli_exit_1_on_a_malformed_doc,
+    test_cli_exit_0_on_the_real_doc,
+    test_cli_default_path_is_copy_doc_constant,
+    test_real_doc_parses_to_35_campaigns,
+    test_real_doc_keys_are_exactly_its_35_headings,
+    test_real_doc_lane_shape_matches_design_section_3_2,
+    test_real_doc_delays_are_after_semantics_never_inverted,
+    test_real_doc_renamed_spelling_actually_appears,
+    test_real_doc_has_no_leftover_old_spelling_anywhere,
+    test_real_doc_never_has_the_signature_token_left_in_a_body,
+    test_real_doc_signature_stripped_flag_is_reachable_and_sales_only,
+    test_real_doc_sender_counts_and_bcc_present_on_every_campaign,
+    test_module_imports_stdlib_and_dataclasses_only,
+    test_module_makes_no_network_calls_by_construction,
+    test_dataclasses_are_frozen,
+    test_var_re_matches_the_documented_shape,
+    test_copy_pending_constant_is_the_literal_string,
+)
+
+
+def main(argv: list[str] | None = None) -> int:
+    for fn in TESTS:
+        fn()
+
+    if FAILURES:
+        print(f"{len(FAILURES)} FAILED\n")
+        for f in FAILURES:
+            print(f"  - {f}\n")
+        return 1
+    print(f"all {len(TESTS)} copy_doc (WP12 U1) tests passed")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

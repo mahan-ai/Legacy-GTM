@@ -1,0 +1,200 @@
+{
+  "campaigns": [
+    {
+      "campaign": {
+        "id": "sl-unchanged",
+        "name": "sales/Ops/L3/Head/11-250/owner-reporting-sl",
+        "status": "ACTIVE",
+        "send_as_plain_text": true,
+        "track_settings": [
+          "DONT_EMAIL_OPEN",
+          "DONT_LINK_CLICK"
+        ],
+        "scheduler_cron_value": {
+          "tz": "America/Detroit",
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "startHour": "09:00",
+          "endHour": "18:00"
+        },
+        "min_time_btwn_emails": 12,
+        "max_leads_per_day": 100
+      },
+      "sequences": [
+        {
+          "seq_number": 1,
+          "seq_delay_details": {
+            "delay_in_days": 0
+          },
+          "sequence_variants": [
+            {
+              "subject": "Quick one for {{first_name}}",
+              "email_body": "Hi {{first_name}}, thinking about {{location}}."
+            }
+          ]
+        }
+      ],
+      "email_accounts": [
+        {
+          "id": "acct-1",
+          "from_email": "rep1@nairon.example",
+          "bcc": [
+            "crm@naironai.com"
+          ]
+        }
+      ]
+    },
+    {
+      "campaign": {
+        "id": "sl-rename",
+        "name": "Ops/l3/old/11-250/triage-escalation",
+        "status": "ACTIVE",
+        "send_as_plain_text": true,
+        "track_settings": [
+          "DONT_EMAIL_OPEN",
+          "DONT_LINK_CLICK"
+        ],
+        "scheduler_cron_value": {
+          "tz": "America/Detroit",
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "startHour": "09:00",
+          "endHour": "18:00"
+        },
+        "min_time_btwn_emails": 12,
+        "max_leads_per_day": 100
+      },
+      "sequences": [
+        {
+          "seq_number": 1,
+          "seq_delay_details": {
+            "delay_in_days": 0
+          },
+          "sequence_variants": [
+            {
+              "subject": "Hi {{first_name}}",
+              "email_body": "Body for {{first_name}}"
+            }
+          ]
+        }
+      ],
+      "email_accounts": [
+        {
+          "id": "acct-2",
+          "from_email": "rep2@nairon.example",
+          "bcc": [
+            "crm@naironai.com"
+          ]
+        }
+      ]
+    },
+    {
+      "campaign": {
+        "id": "sl-adopt",
+        "name": "sales/Leasing/L2/Manager/11-250/speed-to-lead-sl",
+        "status": "DRAFTED",
+        "send_as_plain_text": true,
+        "track_settings": [
+          "DONT_EMAIL_OPEN",
+          "DONT_LINK_CLICK"
+        ],
+        "scheduler_cron_value": {
+          "tz": "America/Detroit",
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "startHour": "09:00",
+          "endHour": "18:00"
+        },
+        "min_time_btwn_emails": 12,
+        "max_leads_per_day": 100
+      },
+      "sequences": [
+        {
+          "seq_number": 1,
+          "seq_delay_details": {
+            "delay_in_days": 0
+          },
+          "sequence_variants": [
+            {
+              "subject": "Hi {{first_name}}",
+              "email_body": "Body for {{first_name}}"
+            }
+          ]
+        }
+      ],
+      "email_accounts": [
+        {
+          "id": "acct-3",
+          "from_email": "rep3@nairon.example",
+          "bcc": [
+            "crm@naironai.com"
+          ]
+        }
+      ]
+    },
+    {
+      "campaign": {
+        "id": "sl-stale-refused",
+        "name": "sales/Maintenance/L3/Head/11-250/stale-refused-sl",
+        "status": "ACTIVE",
+        "send_as_plain_text": true,
+        "track_settings": [
+          "DONT_EMAIL_OPEN",
+          "DONT_LINK_CLICK"
+        ],
+        "scheduler_cron_value": {
+          "tz": "America/Detroit",
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "startHour": "09:00",
+          "endHour": "18:00"
+        },
+        "min_time_btwn_emails": 12,
+        "max_leads_per_day": 100
+      },
+      "sequences": [
+        {
+          "seq_number": 1,
+          "seq_delay_details": {
+            "delay_in_days": 0
+          },
+          "sequence_variants": [
+            {
+              "subject": "Hi {{first_name}}",
+              "email_body": "This is a fully-built, previously-approved body for {{first_name}}."
+            }
+          ]
+        }
+      ],
+      "email_accounts": [
+        {
+          "id": "acct-stale-1",
+          "from_email": "rep-stale@nairon.example",
+          "bcc": [
+            "crm@naironai.com"
+          ]
+        }
+      ]
+    }
+  ]
+}

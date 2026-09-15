@@ -1,0 +1,1534 @@
+{
+ "tool": "campaign_reconcile",
+ "run_id": "2026-09-15-campaign-reconcile-wp12-verify-4",
+ "label": "campaign-reconcile-wp12-verify",
+ "started": "2026-09-15T19:13:22Z",
+ "ended": "2026-09-15T19:13:24Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "table",
+   "arrived": 35,
+   "passed": 35,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "copy",
+   "arrived": 35,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "row2:sales/Ops/L4/Owner/11-250/owner-reporting",
+     "reason": "copy:multi_variant_unsupported",
+     "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+    },
+    {
+     "id": "row3:sales/Ops/L4/Owner/11-250/triage-escalation",
+     "reason": "copy:multi_variant_unsupported",
+     "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+    },
+    {
+     "id": "row4:sales/Leasing/L4/Owner/11-250/owner-report",
+     "reason": "copy:multi_variant_unsupported",
+     "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+    },
+    {
+     "id": "row5:sales/Leasing/L4/Owner/11-250/speed-to-lead",
+     "reason": "copy:multi_variant_unsupported",
+     "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+    },
+    {
+     "id": "row6:sales/Leasing/L4/Owner/11-250/applicant-screening",
+     "reason": "copy:multi_variant_unsupported",
+     "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+    },
+    {
+     "id": "row7:sales/Maintenance/L4/Owner/11-250/omnichannel-triage",
+     "reason": "copy:multi_variant_unsupported",
+     "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+    },
+    {
+     "id": "row8:sales/Maintenance/L4/Owner/11-250/vendor-follow-up",
+     "reason": "copy:multi_variant_unsupported",
+     "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+    },
+    {
+     "id": "row9:sales/Maintenance/L4/Owner/11-250/invoice-intake",
+     "reason": "copy:multi_variant_unsupported",
+     "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+    },
+    {
+     "id": "row10:sales/Ops/L3/Head/11-250/owner-reporting",
+     "reason": "copy:multi_variant_unsupported",
+     "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+    },
+    {
+     "id": "row11:sales/Ops/L3/Head/11-250/triage-escalation",
+     "reason": "copy:multi_variant_unsupported",
+     "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+    },
+    {
+     "id": "row12:sales/Leasing/L3/Head/11-250/owner-report",
+     "reason": "copy:multi_variant_unsupported",
+     "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+    },
+    {
+     "id": "row13:sales/Leasing/L3/Head/11-250/speed-to-lead",
+     "reason": "copy:multi_variant_unsupported",
+     "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+    },
+    {
+     "id": "row14:sales/Leasing/L3/Head/11-250/applicant-screening",
+     "reason": "copy:multi_variant_unsupported",
+     "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+    },
+    {
+     "id": "row15:sales/Maintenance/L3/Head/11-250/omnichannel-triage",
+     "reason": "copy:multi_variant_unsupported",
+     "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+    },
+    {
+     "id": "row16:sales/Maintenance/L3/Head/11-250/vendor-follow-up",
+     "reason": "copy:multi_variant_unsupported",
+     "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+    },
+    {
+     "id": "row17:sales/Maintenance/L3/Head/11-250/invoice-intake",
+     "reason": "copy:multi_variant_unsupported",
+     "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+    },
+    {
+     "id": "row18:sales/Ops/L2/Manager/11-250/owner-reporting",
+     "reason": "copy:multi_variant_unsupported",
+     "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+    },
+    {
+     "id": "row19:sales/Ops/L2/Manager/11-250/triage-escalation",
+     "reason": "copy:multi_variant_unsupported",
+     "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+    },
+    {
+     "id": "row20:sales/Leasing/L2/Manager/11-250/owner-report",
+     "reason": "copy:multi_variant_unsupported",
+     "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+    },
+    {
+     "id": "row21:sales/Leasing/L2/Manager/11-250/speed-to-lead",
+     "reason": "copy:multi_variant_unsupported",
+     "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+    },
+    {
+     "id": "row22:sales/Leasing/L2/Manager/11-250/applicant-screening",
+     "reason": "copy:multi_variant_unsupported",
+     "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+    },
+    {
+     "id": "row23:sales/Maintenance/L2/Coordinator/11-250/omnichannel-triage",
+     "reason": "copy:multi_variant_unsupported",
+     "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+    },
+    {
+     "id": "row24:sales/Maintenance/L2/Coordinator/11-250/vendor-follow-up",
+     "reason": "copy:multi_variant_unsupported",
+     "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+    },
+    {
+     "id": "row25:sales/Maintenance/L2/Coordinator/11-250/invoice-intake",
+     "reason": "copy:multi_variant_unsupported",
+     "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+    },
+    {
+     "id": "row27:podcast/L4/Owner/11-250/podcast",
+     "reason": "copy:multi_variant_unsupported",
+     "detail": "3 of 3 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+    },
+    {
+     "id": "row28:podcast/Ops/L3/Head/11-250/podcast",
+     "reason": "copy:multi_variant_unsupported",
+     "detail": "3 of 3 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+    },
+    {
+     "id": "row29:podcast/Leasing/L3/Head/11-250/podcast",
+     "reason": "copy:multi_variant_unsupported",
+     "detail": "3 of 3 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+    },
+    {
+     "id": "row30:podcast/Maintenance/L3/Head/11-250/podcast",
+     "reason": "copy:multi_variant_unsupported",
+     "detail": "3 of 3 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+    },
+    {
+     "id": "row32:mentorship/L4/Owner/11-250/mentorship",
+     "reason": "copy:multi_variant_unsupported",
+     "detail": "3 of 3 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+    },
+    {
+     "id": "row33:mentorship/Ops/L3/Head/11-250/mentorship",
+     "reason": "copy:multi_variant_unsupported",
+     "detail": "3 of 3 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+    },
+    {
+     "id": "row34:mentorship/Leasing/L3/Head/11-250/mentorship",
+     "reason": "copy:multi_variant_unsupported",
+     "detail": "3 of 3 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+    },
+    {
+     "id": "row35:mentorship/Maintenance/L3/Head/11-250/mentorship",
+     "reason": "copy:multi_variant_unsupported",
+     "detail": "3 of 3 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+    },
+    {
+     "id": "row37:content/Ops/L2/Manager/11-250/content",
+     "reason": "copy:multi_variant_unsupported",
+     "detail": "1 of 3 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+    },
+    {
+     "id": "row38:content/Leasing/L2/Manager/11-250/content",
+     "reason": "copy:multi_variant_unsupported",
+     "detail": "1 of 3 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+    },
+    {
+     "id": "row39:content/Maintenance/L2/Coordinator/11-250/content",
+     "reason": "copy:multi_variant_unsupported",
+     "detail": "1 of 3 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "match",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "check",
+   "arrived": 35,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "row2:sales/Ops/L4/Owner/11-250/owner-reporting",
+     "reason": "check:missing_id",
+     "detail": "no Smartlead id in column K"
+    },
+    {
+     "id": "row3:sales/Ops/L4/Owner/11-250/triage-escalation",
+     "reason": "check:missing_id",
+     "detail": "no Smartlead id in column K"
+    },
+    {
+     "id": "row4:sales/Leasing/L4/Owner/11-250/owner-report",
+     "reason": "check:missing_id",
+     "detail": "no Smartlead id in column K"
+    },
+    {
+     "id": "row5:sales/Leasing/L4/Owner/11-250/speed-to-lead",
+     "reason": "check:missing_id",
+     "detail": "no Smartlead id in column K"
+    },
+    {
+     "id": "row6:sales/Leasing/L4/Owner/11-250/applicant-screening",
+     "reason": "check:missing_id",
+     "detail": "no Smartlead id in column K"
+    },
+    {
+     "id": "row7:sales/Maintenance/L4/Owner/11-250/omnichannel-triage",
+     "reason": "check:missing_id",
+     "detail": "no Smartlead id in column K"
+    },
+    {
+     "id": "row8:sales/Maintenance/L4/Owner/11-250/vendor-follow-up",
+     "reason": "check:missing_id",
+     "detail": "no Smartlead id in column K"
+    },
+    {
+     "id": "row9:sales/Maintenance/L4/Owner/11-250/invoice-intake",
+     "reason": "check:missing_id",
+     "detail": "no Smartlead id in column K"
+    },
+    {
+     "id": "row10:sales/Ops/L3/Head/11-250/owner-reporting",
+     "reason": "check:missing_id",
+     "detail": "no Smartlead id in column K"
+    },
+    {
+     "id": "row11:sales/Ops/L3/Head/11-250/triage-escalation",
+     "reason": "check:missing_id",
+     "detail": "no Smartlead id in column K"
+    },
+    {
+     "id": "row12:sales/Leasing/L3/Head/11-250/owner-report",
+     "reason": "check:missing_id",
+     "detail": "no Smartlead id in column K"
+    },
+    {
+     "id": "row13:sales/Leasing/L3/Head/11-250/speed-to-lead",
+     "reason": "check:missing_id",
+     "detail": "no Smartlead id in column K"
+    },
+    {
+     "id": "row14:sales/Leasing/L3/Head/11-250/applicant-screening",
+     "reason": "check:missing_id",
+     "detail": "no Smartlead id in column K"
+    },
+    {
+     "id": "row15:sales/Maintenance/L3/Head/11-250/omnichannel-triage",
+     "reason": "check:missing_id",
+     "detail": "no Smartlead id in column K"
+    },
+    {
+     "id": "row16:sales/Maintenance/L3/Head/11-250/vendor-follow-up",
+     "reason": "check:missing_id",
+     "detail": "no Smartlead id in column K"
+    },
+    {
+     "id": "row17:sales/Maintenance/L3/Head/11-250/invoice-intake",
+     "reason": "check:missing_id",
+     "detail": "no Smartlead id in column K"
+    },
+    {
+     "id": "row18:sales/Ops/L2/Manager/11-250/owner-reporting",
+     "reason": "check:missing_id",
+     "detail": "no Smartlead id in column K"
+    },
+    {
+     "id": "row19:sales/Ops/L2/Manager/11-250/triage-escalation",
+     "reason": "check:missing_id",
+     "detail": "no Smartlead id in column K"
+    },
+    {
+     "id": "row20:sales/Leasing/L2/Manager/11-250/owner-report",
+     "reason": "check:missing_id",
+     "detail": "no Smartlead id in column K"
+    },
+    {
+     "id": "row21:sales/Leasing/L2/Manager/11-250/speed-to-lead",
+     "reason": "check:missing_id",
+     "detail": "no Smartlead id in column K"
+    },
+    {
+     "id": "row22:sales/Leasing/L2/Manager/11-250/applicant-screening",
+     "reason": "check:missing_id",
+     "detail": "no Smartlead id in column K"
+    },
+    {
+     "id": "row23:sales/Maintenance/L2/Coordinator/11-250/omnichannel-triage",
+     "reason": "check:missing_id",
+     "detail": "no Smartlead id in column K"
+    },
+    {
+     "id": "row24:sales/Maintenance/L2/Coordinator/11-250/vendor-follow-up",
+     "reason": "check:missing_id",
+     "detail": "no Smartlead id in column K"
+    },
+    {
+     "id": "row25:sales/Maintenance/L2/Coordinator/11-250/invoice-intake",
+     "reason": "check:missing_id",
+     "detail": "no Smartlead id in column K"
+    },
+    {
+     "id": "row27:podcast/L4/Owner/11-250/podcast",
+     "reason": "check:missing_id",
+     "detail": "no Smartlead id in column K"
+    },
+    {
+     "id": "row28:podcast/Ops/L3/Head/11-250/podcast",
+     "reason": "check:missing_id",
+     "detail": "no Smartlead id in column K"
+    },
+    {
+     "id": "row29:podcast/Leasing/L3/Head/11-250/podcast",
+     "reason": "check:missing_id",
+     "detail": "no Smartlead id in column K"
+    },
+    {
+     "id": "row30:podcast/Maintenance/L3/Head/11-250/podcast",
+     "reason": "check:missing_id",
+     "detail": "no Smartlead id in column K"
+    },
+    {
+     "id": "row32:mentorship/L4/Owner/11-250/mentorship",
+     "reason": "check:missing_id",
+     "detail": "no Smartlead id in column K"
+    },
+    {
+     "id": "row33:mentorship/Ops/L3/Head/11-250/mentorship",
+     "reason": "check:missing_id",
+     "detail": "no Smartlead id in column K"
+    },
+    {
+     "id": "row34:mentorship/Leasing/L3/Head/11-250/mentorship",
+     "reason": "check:missing_id",
+     "detail": "no Smartlead id in column K"
+    },
+    {
+     "id": "row35:mentorship/Maintenance/L3/Head/11-250/mentorship",
+     "reason": "check:missing_id",
+     "detail": "no Smartlead id in column K"
+    },
+    {
+     "id": "row37:content/Ops/L2/Manager/11-250/content",
+     "reason": "check:missing_id",
+     "detail": "no Smartlead id in column K"
+    },
+    {
+     "id": "row38:content/Leasing/L2/Manager/11-250/content",
+     "reason": "check:missing_id",
+     "detail": "no Smartlead id in column K"
+    },
+    {
+     "id": "row39:content/Maintenance/L2/Coordinator/11-250/content",
+     "reason": "check:missing_id",
+     "detail": "no Smartlead id in column K"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "orphans",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "table": 0.0,
+   "copy": 0.0,
+   "match": 0.0,
+   "check": 0.0,
+   "orphans": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "provider": "smartlead",
+  "id_column": "K",
+  "sheet": {
+   "id": "1kQGmoW1n1RA4n_nzf9867MzVTI272-hhx_TMU48no90",
+   "tab": "Campaigns",
+   "rows": 35,
+   "blank_rows": 3,
+   "bad_rows": 0
+  },
+  "plan": [
+   {
+    "row": 2,
+    "name": "sales/Ops/L4/Owner/11-250/owner-reporting",
+    "action": "stopped",
+    "tab_id": null,
+    "resolved_id": null,
+    "current_name": null,
+    "instantly_id": "5e2a4bb7-d598-4623-b6c0-e67f6c65db74",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "location"
+    ]
+   },
+   {
+    "row": 3,
+    "name": "sales/Ops/L4/Owner/11-250/triage-escalation",
+    "action": "stopped",
+    "tab_id": null,
+    "resolved_id": null,
+    "current_name": null,
+    "instantly_id": "a49f2323-90f7-4ff1-bf80-1bd3b821fc03",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "location"
+    ]
+   },
+   {
+    "row": 4,
+    "name": "sales/Leasing/L4/Owner/11-250/owner-report",
+    "action": "stopped",
+    "tab_id": null,
+    "resolved_id": null,
+    "current_name": null,
+    "instantly_id": "8cfb6e31-c848-44f8-a4e7-660d4c6cee86",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "location"
+    ]
+   },
+   {
+    "row": 5,
+    "name": "sales/Leasing/L4/Owner/11-250/speed-to-lead",
+    "action": "stopped",
+    "tab_id": null,
+    "resolved_id": null,
+    "current_name": null,
+    "instantly_id": "4c196d5b-77aa-4e4f-b2ba-9ed5c3947b09",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write",
+    "live": "TRUE",
+    "required_vars": []
+   },
+   {
+    "row": 6,
+    "name": "sales/Leasing/L4/Owner/11-250/applicant-screening",
+    "action": "stopped",
+    "tab_id": null,
+    "resolved_id": null,
+    "current_name": null,
+    "instantly_id": "c290424d-f395-432c-96a9-581fe99afb36",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write",
+    "live": "TRUE",
+    "required_vars": []
+   },
+   {
+    "row": 7,
+    "name": "sales/Maintenance/L4/Owner/11-250/omnichannel-triage",
+    "action": "stopped",
+    "tab_id": null,
+    "resolved_id": null,
+    "current_name": null,
+    "instantly_id": "28d5ec8d-3c63-48f1-b9e8-f2d395ddab4b",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write",
+    "live": "TRUE",
+    "required_vars": []
+   },
+   {
+    "row": 8,
+    "name": "sales/Maintenance/L4/Owner/11-250/vendor-follow-up",
+    "action": "stopped",
+    "tab_id": null,
+    "resolved_id": null,
+    "current_name": null,
+    "instantly_id": "ef070fdd-96f6-4f8f-87ad-8594df7f0bd2",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write",
+    "live": "TRUE",
+    "required_vars": []
+   },
+   {
+    "row": 9,
+    "name": "sales/Maintenance/L4/Owner/11-250/invoice-intake",
+    "action": "stopped",
+    "tab_id": null,
+    "resolved_id": null,
+    "current_name": null,
+    "instantly_id": "20923531-a7ab-4414-be72-09d1dece9ddf",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write",
+    "live": "TRUE",
+    "required_vars": []
+   },
+   {
+    "row": 10,
+    "name": "sales/Ops/L3/Head/11-250/owner-reporting",
+    "action": "stopped",
+    "tab_id": null,
+    "resolved_id": null,
+    "current_name": null,
+    "instantly_id": "f82b0b6c-949b-41e0-ae1f-52d7dcf40da8",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "location"
+    ]
+   },
+   {
+    "row": 11,
+    "name": "sales/Ops/L3/Head/11-250/triage-escalation",
+    "action": "stopped",
+    "tab_id": null,
+    "resolved_id": null,
+    "current_name": null,
+    "instantly_id": "e291b272-b702-4d7d-aea0-65c7402bd079",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "location"
+    ]
+   },
+   {
+    "row": 12,
+    "name": "sales/Leasing/L3/Head/11-250/owner-report",
+    "action": "stopped",
+    "tab_id": null,
+    "resolved_id": null,
+    "current_name": null,
+    "instantly_id": "46c7c60e-d157-49e6-a834-d91f6ca1f383",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "location"
+    ]
+   },
+   {
+    "row": 13,
+    "name": "sales/Leasing/L3/Head/11-250/speed-to-lead",
+    "action": "stopped",
+    "tab_id": null,
+    "resolved_id": null,
+    "current_name": null,
+    "instantly_id": "271a6666-b062-481a-9524-d3e241accf0b",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "location"
+    ]
+   },
+   {
+    "row": 14,
+    "name": "sales/Leasing/L3/Head/11-250/applicant-screening",
+    "action": "stopped",
+    "tab_id": null,
+    "resolved_id": null,
+    "current_name": null,
+    "instantly_id": "432d5ef7-f9ec-45d6-acab-c68a82bc2bbd",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "location"
+    ]
+   },
+   {
+    "row": 15,
+    "name": "sales/Maintenance/L3/Head/11-250/omnichannel-triage",
+    "action": "stopped",
+    "tab_id": null,
+    "resolved_id": null,
+    "current_name": null,
+    "instantly_id": "c7680451-eb9c-4c10-9313-3b5c967cabd8",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "location"
+    ]
+   },
+   {
+    "row": 16,
+    "name": "sales/Maintenance/L3/Head/11-250/vendor-follow-up",
+    "action": "stopped",
+    "tab_id": null,
+    "resolved_id": null,
+    "current_name": null,
+    "instantly_id": "8d2e2e4f-c17a-45e4-a362-41f89207ddb1",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "location"
+    ]
+   },
+   {
+    "row": 17,
+    "name": "sales/Maintenance/L3/Head/11-250/invoice-intake",
+    "action": "stopped",
+    "tab_id": null,
+    "resolved_id": null,
+    "current_name": null,
+    "instantly_id": "d6a65a8e-531b-4f27-8f40-f8c1aff16dbd",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "location"
+    ]
+   },
+   {
+    "row": 18,
+    "name": "sales/Ops/L2/Manager/11-250/owner-reporting",
+    "action": "stopped",
+    "tab_id": null,
+    "resolved_id": null,
+    "current_name": null,
+    "instantly_id": "de1410eb-72f9-4cc8-a6e8-5cb3f9e6a7fd",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write",
+    "live": "TRUE",
+    "required_vars": []
+   },
+   {
+    "row": 19,
+    "name": "sales/Ops/L2/Manager/11-250/triage-escalation",
+    "action": "stopped",
+    "tab_id": null,
+    "resolved_id": null,
+    "current_name": null,
+    "instantly_id": "4b82a01f-04b7-4a3b-85db-b2b318d9c8f3",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write",
+    "live": "TRUE",
+    "required_vars": []
+   },
+   {
+    "row": 20,
+    "name": "sales/Leasing/L2/Manager/11-250/owner-report",
+    "action": "stopped",
+    "tab_id": null,
+    "resolved_id": null,
+    "current_name": null,
+    "instantly_id": "63578018-9440-4990-8a2b-2dc9c0257c34",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "location"
+    ]
+   },
+   {
+    "row": 21,
+    "name": "sales/Leasing/L2/Manager/11-250/speed-to-lead",
+    "action": "stopped",
+    "tab_id": null,
+    "resolved_id": null,
+    "current_name": null,
+    "instantly_id": "605e5bfd-260c-4c71-89c2-f1be08fb03a7",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "location"
+    ]
+   },
+   {
+    "row": 22,
+    "name": "sales/Leasing/L2/Manager/11-250/applicant-screening",
+    "action": "stopped",
+    "tab_id": null,
+    "resolved_id": null,
+    "current_name": null,
+    "instantly_id": "214f94eb-f26a-4e87-a3a1-e99ab68e5af2",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "location"
+    ]
+   },
+   {
+    "row": 23,
+    "name": "sales/Maintenance/L2/Coordinator/11-250/omnichannel-triage",
+    "action": "stopped",
+    "tab_id": null,
+    "resolved_id": null,
+    "current_name": null,
+    "instantly_id": "c40f9808-dc8e-4353-9221-34dc782d2908",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "location"
+    ]
+   },
+   {
+    "row": 24,
+    "name": "sales/Maintenance/L2/Coordinator/11-250/vendor-follow-up",
+    "action": "stopped",
+    "tab_id": null,
+    "resolved_id": null,
+    "current_name": null,
+    "instantly_id": "430b8fd6-a128-448b-b911-d4b03cb2dfb4",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "location"
+    ]
+   },
+   {
+    "row": 25,
+    "name": "sales/Maintenance/L2/Coordinator/11-250/invoice-intake",
+    "action": "stopped",
+    "tab_id": null,
+    "resolved_id": null,
+    "current_name": null,
+    "instantly_id": "1eb321b2-6b74-4762-93ff-4e6ee4331b74",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "location"
+    ]
+   },
+   {
+    "row": 27,
+    "name": "podcast/L4/Owner/11-250/podcast",
+    "action": "stopped",
+    "tab_id": null,
+    "resolved_id": null,
+    "current_name": null,
+    "instantly_id": "67ddb0cb-0c08-4829-a05d-6a653f47fe83",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "3 of 3 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "outreach_hook"
+    ]
+   },
+   {
+    "row": 28,
+    "name": "podcast/Ops/L3/Head/11-250/podcast",
+    "action": "stopped",
+    "tab_id": null,
+    "resolved_id": null,
+    "current_name": null,
+    "instantly_id": "58162844-f7ae-4246-8c18-20d3bfa84af9",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "3 of 3 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "outreach_hook"
+    ]
+   },
+   {
+    "row": 29,
+    "name": "podcast/Leasing/L3/Head/11-250/podcast",
+    "action": "stopped",
+    "tab_id": null,
+    "resolved_id": null,
+    "current_name": null,
+    "instantly_id": "32693888-60f2-4b9e-8a73-1c184c7fcb73",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "3 of 3 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "outreach_hook"
+    ]
+   },
+   {
+    "row": 30,
+    "name": "podcast/Maintenance/L3/Head/11-250/podcast",
+    "action": "stopped",
+    "tab_id": null,
+    "resolved_id": null,
+    "current_name": null,
+    "instantly_id": "24a9bb3d-546d-4e7e-815b-84751ddfd752",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "3 of 3 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "outreach_hook"
+    ]
+   },
+   {
+    "row": 32,
+    "name": "mentorship/L4/Owner/11-250/mentorship",
+    "action": "stopped",
+    "tab_id": null,
+    "resolved_id": null,
+    "current_name": null,
+    "instantly_id": "98fdb0d1-7236-499d-9efd-561041d30ee0",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "3 of 3 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "outreach_hook"
+    ]
+   },
+   {
+    "row": 33,
+    "name": "mentorship/Ops/L3/Head/11-250/mentorship",
+    "action": "stopped",
+    "tab_id": null,
+    "resolved_id": null,
+    "current_name": null,
+    "instantly_id": "864a1548-4ca1-4aab-ad33-07c66a9fd9cc",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "3 of 3 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "outreach_hook"
+    ]
+   },
+   {
+    "row": 34,
+    "name": "mentorship/Leasing/L3/Head/11-250/mentorship",
+    "action": "stopped",
+    "tab_id": null,
+    "resolved_id": null,
+    "current_name": null,
+    "instantly_id": "685fc04a-67be-4575-9474-d76a0549ef23",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "3 of 3 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "outreach_hook"
+    ]
+   },
+   {
+    "row": 35,
+    "name": "mentorship/Maintenance/L3/Head/11-250/mentorship",
+    "action": "stopped",
+    "tab_id": null,
+    "resolved_id": null,
+    "current_name": null,
+    "instantly_id": "5ba688c3-8168-4145-88e1-984cf8b85b92",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "3 of 3 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "outreach_hook"
+    ]
+   },
+   {
+    "row": 37,
+    "name": "content/Ops/L2/Manager/11-250/content",
+    "action": "stopped",
+    "tab_id": null,
+    "resolved_id": null,
+    "current_name": null,
+    "instantly_id": "f512bfe2-8838-404f-9029-a79deeb25bd8",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 3 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "companyName"
+    ]
+   },
+   {
+    "row": 38,
+    "name": "content/Leasing/L2/Manager/11-250/content",
+    "action": "stopped",
+    "tab_id": null,
+    "resolved_id": null,
+    "current_name": null,
+    "instantly_id": "f824be26-62f7-40c0-ae37-021ac407e91f",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 3 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "companyName"
+    ]
+   },
+   {
+    "row": 39,
+    "name": "content/Maintenance/L2/Coordinator/11-250/content",
+    "action": "stopped",
+    "tab_id": null,
+    "resolved_id": null,
+    "current_name": null,
+    "instantly_id": "80460663-d84d-40a9-8275-62ccf1b60a6c",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 3 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "companyName"
+    ]
+   }
+  ],
+  "copy": [
+   {
+    "row": 2,
+    "name": "sales/Ops/L4/Owner/11-250/owner-reporting",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+   },
+   {
+    "row": 3,
+    "name": "sales/Ops/L4/Owner/11-250/triage-escalation",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+   },
+   {
+    "row": 4,
+    "name": "sales/Leasing/L4/Owner/11-250/owner-report",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+   },
+   {
+    "row": 5,
+    "name": "sales/Leasing/L4/Owner/11-250/speed-to-lead",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+   },
+   {
+    "row": 6,
+    "name": "sales/Leasing/L4/Owner/11-250/applicant-screening",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+   },
+   {
+    "row": 7,
+    "name": "sales/Maintenance/L4/Owner/11-250/omnichannel-triage",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+   },
+   {
+    "row": 8,
+    "name": "sales/Maintenance/L4/Owner/11-250/vendor-follow-up",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+   },
+   {
+    "row": 9,
+    "name": "sales/Maintenance/L4/Owner/11-250/invoice-intake",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+   },
+   {
+    "row": 10,
+    "name": "sales/Ops/L3/Head/11-250/owner-reporting",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+   },
+   {
+    "row": 11,
+    "name": "sales/Ops/L3/Head/11-250/triage-escalation",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+   },
+   {
+    "row": 12,
+    "name": "sales/Leasing/L3/Head/11-250/owner-report",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+   },
+   {
+    "row": 13,
+    "name": "sales/Leasing/L3/Head/11-250/speed-to-lead",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+   },
+   {
+    "row": 14,
+    "name": "sales/Leasing/L3/Head/11-250/applicant-screening",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+   },
+   {
+    "row": 15,
+    "name": "sales/Maintenance/L3/Head/11-250/omnichannel-triage",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+   },
+   {
+    "row": 16,
+    "name": "sales/Maintenance/L3/Head/11-250/vendor-follow-up",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+   },
+   {
+    "row": 17,
+    "name": "sales/Maintenance/L3/Head/11-250/invoice-intake",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+   },
+   {
+    "row": 18,
+    "name": "sales/Ops/L2/Manager/11-250/owner-reporting",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+   },
+   {
+    "row": 19,
+    "name": "sales/Ops/L2/Manager/11-250/triage-escalation",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+   },
+   {
+    "row": 20,
+    "name": "sales/Leasing/L2/Manager/11-250/owner-report",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+   },
+   {
+    "row": 21,
+    "name": "sales/Leasing/L2/Manager/11-250/speed-to-lead",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+   },
+   {
+    "row": 22,
+    "name": "sales/Leasing/L2/Manager/11-250/applicant-screening",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+   },
+   {
+    "row": 23,
+    "name": "sales/Maintenance/L2/Coordinator/11-250/omnichannel-triage",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+   },
+   {
+    "row": 24,
+    "name": "sales/Maintenance/L2/Coordinator/11-250/vendor-follow-up",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+   },
+   {
+    "row": 25,
+    "name": "sales/Maintenance/L2/Coordinator/11-250/invoice-intake",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 1 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+   },
+   {
+    "row": 27,
+    "name": "podcast/L4/Owner/11-250/podcast",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "3 of 3 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+   },
+   {
+    "row": 28,
+    "name": "podcast/Ops/L3/Head/11-250/podcast",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "3 of 3 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+   },
+   {
+    "row": 29,
+    "name": "podcast/Leasing/L3/Head/11-250/podcast",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "3 of 3 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+   },
+   {
+    "row": 30,
+    "name": "podcast/Maintenance/L3/Head/11-250/podcast",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "3 of 3 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+   },
+   {
+    "row": 32,
+    "name": "mentorship/L4/Owner/11-250/mentorship",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "3 of 3 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+   },
+   {
+    "row": 33,
+    "name": "mentorship/Ops/L3/Head/11-250/mentorship",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "3 of 3 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+   },
+   {
+    "row": 34,
+    "name": "mentorship/Leasing/L3/Head/11-250/mentorship",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "3 of 3 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+   },
+   {
+    "row": 35,
+    "name": "mentorship/Maintenance/L3/Head/11-250/mentorship",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "3 of 3 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+   },
+   {
+    "row": 37,
+    "name": "content/Ops/L2/Manager/11-250/content",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 3 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+   },
+   {
+    "row": 38,
+    "name": "content/Leasing/L2/Manager/11-250/content",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 3 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+   },
+   {
+    "row": 39,
+    "name": "content/Maintenance/L2/Coordinator/11-250/content",
+    "stop": "copy:multi_variant_unsupported",
+    "detail": "1 of 3 step(s) carry more than one variant; smartlead rejects a multi-variant sequence write"
+   }
+  ],
+  "incomplete": [],
+  "check": [
+   {
+    "row": 2,
+    "name": "sales/Ops/L4/Owner/11-250/owner-reporting",
+    "id": "",
+    "reason": "check:missing_id",
+    "detail": "no Smartlead id in column K"
+   },
+   {
+    "row": 3,
+    "name": "sales/Ops/L4/Owner/11-250/triage-escalation",
+    "id": "",
+    "reason": "check:missing_id",
+    "detail": "no Smartlead id in column K"
+   },
+   {
+    "row": 4,
+    "name": "sales/Leasing/L4/Owner/11-250/owner-report",
+    "id": "",
+    "reason": "check:missing_id",
+    "detail": "no Smartlead id in column K"
+   },
+   {
+    "row": 5,
+    "name": "sales/Leasing/L4/Owner/11-250/speed-to-lead",
+    "id": "",
+    "reason": "check:missing_id",
+    "detail": "no Smartlead id in column K"
+   },
+   {
+    "row": 6,
+    "name": "sales/Leasing/L4/Owner/11-250/applicant-screening",
+    "id": "",
+    "reason": "check:missing_id",
+    "detail": "no Smartlead id in column K"
+   },
+   {
+    "row": 7,
+    "name": "sales/Maintenance/L4/Owner/11-250/omnichannel-triage",
+    "id": "",
+    "reason": "check:missing_id",
+    "detail": "no Smartlead id in column K"
+   },
+   {
+    "row": 8,
+    "name": "sales/Maintenance/L4/Owner/11-250/vendor-follow-up",
+    "id": "",
+    "reason": "check:missing_id",
+    "detail": "no Smartlead id in column K"
+   },
+   {
+    "row": 9,
+    "name": "sales/Maintenance/L4/Owner/11-250/invoice-intake",
+    "id": "",
+    "reason": "check:missing_id",
+    "detail": "no Smartlead id in column K"
+   },
+   {
+    "row": 10,
+    "name": "sales/Ops/L3/Head/11-250/owner-reporting",
+    "id": "",
+    "reason": "check:missing_id",
+    "detail": "no Smartlead id in column K"
+   },
+   {
+    "row": 11,
+    "name": "sales/Ops/L3/Head/11-250/triage-escalation",
+    "id": "",
+    "reason": "check:missing_id",
+    "detail": "no Smartlead id in column K"
+   },
+   {
+    "row": 12,
+    "name": "sales/Leasing/L3/Head/11-250/owner-report",
+    "id": "",
+    "reason": "check:missing_id",
+    "detail": "no Smartlead id in column K"
+   },
+   {
+    "row": 13,
+    "name": "sales/Leasing/L3/Head/11-250/speed-to-lead",
+    "id": "",
+    "reason": "check:missing_id",
+    "detail": "no Smartlead id in column K"
+   },
+   {
+    "row": 14,
+    "name": "sales/Leasing/L3/Head/11-250/applicant-screening",
+    "id": "",
+    "reason": "check:missing_id",
+    "detail": "no Smartlead id in column K"
+   },
+   {
+    "row": 15,
+    "name": "sales/Maintenance/L3/Head/11-250/omnichannel-triage",
+    "id": "",
+    "reason": "check:missing_id",
+    "detail": "no Smartlead id in column K"
+   },
+   {
+    "row": 16,
+    "name": "sales/Maintenance/L3/Head/11-250/vendor-follow-up",
+    "id": "",
+    "reason": "check:missing_id",
+    "detail": "no Smartlead id in column K"
+   },
+   {
+    "row": 17,
+    "name": "sales/Maintenance/L3/Head/11-250/invoice-intake",
+    "id": "",
+    "reason": "check:missing_id",
+    "detail": "no Smartlead id in column K"
+   },
+   {
+    "row": 18,
+    "name": "sales/Ops/L2/Manager/11-250/owner-reporting",
+    "id": "",
+    "reason": "check:missing_id",
+    "detail": "no Smartlead id in column K"
+   },
+   {
+    "row": 19,
+    "name": "sales/Ops/L2/Manager/11-250/triage-escalation",
+    "id": "",
+    "reason": "check:missing_id",
+    "detail": "no Smartlead id in column K"
+   },
+   {
+    "row": 20,
+    "name": "sales/Leasing/L2/Manager/11-250/owner-report",
+    "id": "",
+    "reason": "check:missing_id",
+    "detail": "no Smartlead id in column K"
+   },
+   {
+    "row": 21,
+    "name": "sales/Leasing/L2/Manager/11-250/speed-to-lead",
+    "id": "",
+    "reason": "check:missing_id",
+    "detail": "no Smartlead id in column K"
+   },
+   {
+    "row": 22,
+    "name": "sales/Leasing/L2/Manager/11-250/applicant-screening",
+    "id": "",
+    "reason": "check:missing_id",
+    "detail": "no Smartlead id in column K"
+   },
+   {
+    "row": 23,
+    "name": "sales/Maintenance/L2/Coordinator/11-250/omnichannel-triage",
+    "id": "",
+    "reason": "check:missing_id",
+    "detail": "no Smartlead id in column K"
+   },
+   {
+    "row": 24,
+    "name": "sales/Maintenance/L2/Coordinator/11-250/vendor-follow-up",
+    "id": "",
+    "reason": "check:missing_id",
+    "detail": "no Smartlead id in column K"
+   },
+   {
+    "row": 25,
+    "name": "sales/Maintenance/L2/Coordinator/11-250/invoice-intake",
+    "id": "",
+    "reason": "check:missing_id",
+    "detail": "no Smartlead id in column K"
+   },
+   {
+    "row": 27,
+    "name": "podcast/L4/Owner/11-250/podcast",
+    "id": "",
+    "reason": "check:missing_id",
+    "detail": "no Smartlead id in column K"
+   },
+   {
+    "row": 28,
+    "name": "podcast/Ops/L3/Head/11-250/podcast",
+    "id": "",
+    "reason": "check:missing_id",
+    "detail": "no Smartlead id in column K"
+   },
+   {
+    "row": 29,
+    "name": "podcast/Leasing/L3/Head/11-250/podcast",
+    "id": "",
+    "reason": "check:missing_id",
+    "detail": "no Smartlead id in column K"
+   },
+   {
+    "row": 30,
+    "name": "podcast/Maintenance/L3/Head/11-250/podcast",
+    "id": "",
+    "reason": "check:missing_id",
+    "detail": "no Smartlead id in column K"
+   },
+   {
+    "row": 32,
+    "name": "mentorship/L4/Owner/11-250/mentorship",
+    "id": "",
+    "reason": "check:missing_id",
+    "detail": "no Smartlead id in column K"
+   },
+   {
+    "row": 33,
+    "name": "mentorship/Ops/L3/Head/11-250/mentorship",
+    "id": "",
+    "reason": "check:missing_id",
+    "detail": "no Smartlead id in column K"
+   },
+   {
+    "row": 34,
+    "name": "mentorship/Leasing/L3/Head/11-250/mentorship",
+    "id": "",
+    "reason": "check:missing_id",
+    "detail": "no Smartlead id in column K"
+   },
+   {
+    "row": 35,
+    "name": "mentorship/Maintenance/L3/Head/11-250/mentorship",
+    "id": "",
+    "reason": "check:missing_id",
+    "detail": "no Smartlead id in column K"
+   },
+   {
+    "row": 37,
+    "name": "content/Ops/L2/Manager/11-250/content",
+    "id": "",
+    "reason": "check:missing_id",
+    "detail": "no Smartlead id in column K"
+   },
+   {
+    "row": 38,
+    "name": "content/Leasing/L2/Manager/11-250/content",
+    "id": "",
+    "reason": "check:missing_id",
+    "detail": "no Smartlead id in column K"
+   },
+   {
+    "row": 39,
+    "name": "content/Maintenance/L2/Coordinator/11-250/content",
+    "id": "",
+    "reason": "check:missing_id",
+    "detail": "no Smartlead id in column K"
+   }
+  ],
+  "orphans": [],
+  "ignored_campaigns": 0
+ }
+}

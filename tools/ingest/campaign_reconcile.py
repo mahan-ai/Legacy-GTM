@@ -1,52 +1,72 @@
 """
-Campaign reconcile — make Instantly match the Campaigns tab of the Outreach
-Planner, and fail loudly while it doesn't.
+Campaign reconcile — make Instantly (or Smartlead) match the Campaigns tab of
+the Outreach Planner, and fail loudly while it doesn't.
 
 **The tab is the routing table and the authority** (decisions.md, 2026-09-15):
-every non-blank row of `Campaigns` is exactly one Instantly campaign carrying
-the exact tab name. The planner routes a person by naming a row; dispatch
-pushes into the id in column B. If a row has no id, or two rows share one, or
-the campaign behind an id is called something else, routing is a guess — and
-a guess in this system sends the wrong copy to a real person.
+every non-blank row of `Campaigns` is exactly one campaign carrying the exact
+tab name. The planner routes a person by naming a row; dispatch pushes into
+the id in the provider's id column. If a row has no id, or two rows share
+one, or the campaign behind an id is called something else, routing is a
+guess — and a guess in this system sends the wrong copy to a real person.
 
 So this module is two things at once, deliberately:
 
-    a reconciler   `--apply` renames and creates until Instantly matches
+    a reconciler   `--apply` renames and creates until the provider matches
     the routing e2e test   the `check` stage runs on every run, dry or apply,
                            and a non-empty check means exit 1
 
-Five stages, each a ledger (`context/process/e2e-tests.md` §4):
+Stages, each a ledger (`context/process/e2e-tests.md` §4):
 
     table    every non-blank tab row -> a parsed row, or a name grammar stop
+    copy     SMARTLEAD ONLY: joins each row to its copy-doc section by name
+             and refuses anything that cannot become a real sequence —
+             missing section, no steps, a multi-variant step (unresolved
+             against the live Smartlead API), or a `COPY PENDING` body.
+             Never created on the Instantly path.
     match    one action per row, in tab order: unchanged / rename / adopt /
              create. Tab order matters: the FIRST row carrying a shared id
-             keeps it, later rows are created as clones of it
+             keeps it, later rows are created as clones of it (Instantly) or
+             built fresh from the copy doc (Smartlead)
     apply    `--apply` only: the writes, each verified by reading the
-             campaign back (`instantly_setup._verify_patch`) — a field
-             Instantly 2xx'd but silently never applied is a stop, not a pass
+             campaign back — a field the vendor 2xx'd but silently never
+             applied is a stop, not a pass
     check    the outcome test: every row is exactly one correctly named,
-             configured campaign. Dry runs it against CURRENT Instantly, so
-             a dry run reports exactly what an apply would fix
-    orphans  every Instantly campaign whose name looks like a tab name but
+             configured campaign. Dry runs it against CURRENT provider state,
+             so a dry run reports exactly what an apply would fix
+    orphans  every provider campaign whose name looks like a tab name but
              isn't in the tab. Reported, never deleted — this tool has no
              delete path at all
 
-Nothing here changes a campaign's `status`. Renames go through
+Nothing here changes a campaign's `status`. On Instantly, renames go through
 `InstantlyProvider.rename_campaign` (never `update_campaign`, which by
 convention never carries a `name` key — renaming is not configuring); this
 is the one sanctioned name write in the repo, and its body is exactly
 `{"name": ...}`. `rename_campaign` also absorbs Instantly's pause-on-any-
 PATCH behaviour on its own — see `InstantlyProvider._patch_and_recover` in
 `instantly.py` — so a rename that pauses an Active campaign is repaired at
-the client, not here.
+the client, not here. On Smartlead, a rename Smartlead cannot actually apply
+(§7 Q1 of the migration design) degrades to a `create` and the old campaign
+is left to the `orphans` report.
 
-Column J (`live`) is never written. Flipping a row live stays a human act
-after `preflight.py` passes (`06-instantly-dispatch.md`, node 1).
+**Provider-aware id column** (WP12): `ID_COLUMN` ("B") stays the module
+default so nothing that already reads it drifts; `id_column`/`id_index`
+pick the right column and the right grid index for whichever provider is
+running. Column B is the Instantly id, frozen, and is NEVER written by the
+Smartlead path — its header is renamed to `instantly_id` only behind the
+explicit, off-by-default `--rename-b-header` flag; every run prints the
+current header instead so a human can do it by hand. Smartlead's id lives in
+a brand-new column placed immediately after `live` (column J) — closer than
+the design doc originally proposed, same purpose, never overlapping B.
 
-    python3 -m tools.ingest.campaign_reconcile                # dry run (default)
-    python3 -m tools.ingest.campaign_reconcile --apply        # the only thing that writes
-    python3 -m tools.ingest.campaign_reconcile --selftest     # fixtures only, no network, no sheet
-    python3 -m tools.ingest.campaign_reconcile --label dry-1  # its own run report
+Column J (`live`) is still never written by any tool. Flipping a row live
+stays a human act after `preflight.py` passes (`06-instantly-dispatch.md`,
+node 1).
+
+    python3 -m tools.ingest.campaign_reconcile                       # dry run, Instantly
+    python3 -m tools.ingest.campaign_reconcile --provider smartlead  # dry run, Smartlead
+    python3 -m tools.ingest.campaign_reconcile --apply               # the only thing that writes
+    python3 -m tools.ingest.campaign_reconcile --selftest            # fixtures only, no network, no sheet
+    python3 -m tools.ingest.campaign_reconcile --label dry-1         # its own run report
 
 Secrets come from `.env`:
 
@@ -60,6 +80,7 @@ from __future__ import annotations
 import argparse
 import copy
 import csv
+import dataclasses
 import json
 import os
 import re
@@ -75,7 +96,11 @@ from .instantly import InstantlyProvider
 # of that script. Two copies would be two things to keep in step.
 from .instantly_setup import _replace_delays, _verify_patch, target_delays
 from .ledger import Ledger
+from .provider import Campaign, Step, Variant, resolved_name as resolved_provider_name
 from .report import now_iso, runs_dir, write_report
+from . import copy_doc
+from . import smartlead
+from .smartlead import SmartleadCreateIncomplete, SmartleadRenameUnsupported
 
 TOOL = "campaign_reconcile"
 
@@ -86,16 +111,47 @@ TAB = "Campaigns"
 TAB_RANGE = f"'{TAB}'!A1:L200"
 GSHEETS = os.path.expanduser("~/bin/gsheets")
 
-# Column letters, because the write-back targets one cell by name. B is the
-# only column this tool ever writes; J (`live`) is a human decision.
+# Column letters, because the write-back targets one cell by name.
+# `ID_COLUMN` stays the module default (Instantly, column B) so nothing that
+# already imports it drifts — `id_column()`/`id_index()` below are the
+# provider-aware readers everything new goes through. J (`live`) is a human
+# decision and no write in this module can ever reach it: every write is a
+# single-cell range.
 ID_COLUMN = "B"
+SMARTLEAD_ID_COLUMN = "K"
+SMARTLEAD_ID_HEADER = "Smartlead id"
+INSTANTLY_ID_HEADER = "instantly_id"
 
 # Header order, verified live 2026-09-15. Read by position, not by header
 # text: the Sheets API truncates trailing empty cells, so a row can be 8
-# cells long and still be complete.
+# cells long and still be complete. Column K is the Smartlead id, added
+# immediately after J (`live`) — the design doc's own draft proposed a column
+# two further over; this package's standing instruction is the closer one,
+# same purpose.
 COL_NAME, COL_ID, COL_NICHE, COL_SUBNICHE = 0, 1, 2, 3
 COL_LEVEL, COL_PERSONA, COL_SIZE, COL_USECASE = 4, 5, 6, 7
 COL_VARS, COL_LIVE = 8, 9
+COL_SMARTLEAD_ID = 10
+
+_PROVIDER_LABEL = {"instantly": "Instantly", "smartlead": "Smartlead"}
+
+
+def id_column(provider_name: str) -> str:
+    """The tab column letter holding this provider's authoritative id."""
+    if provider_name == "instantly":
+        return ID_COLUMN
+    if provider_name == "smartlead":
+        return SMARTLEAD_ID_COLUMN
+    raise ValueError(f"unknown provider {provider_name!r}")
+
+
+def id_index(provider_name: str) -> int:
+    """The same column, as a 0-indexed grid position."""
+    if provider_name == "instantly":
+        return COL_ID
+    if provider_name == "smartlead":
+        return COL_SMARTLEAD_ID
+    raise ValueError(f"unknown provider {provider_name!r}")
 
 
 # ─────────────────────────────────────────────────────────── the vocabulary
@@ -104,13 +160,34 @@ COL_VARS, COL_LIVE = 8, 9
 # ingest/dispatch station vocabulary — different stages, different tool.
 VOCABULARY: dict[str, frozenset] = {
     "table": frozenset({"table:bad_name", "table:duplicate_name"}),
+    # Smartlead only — the Instantly path never creates this stage.
+    # `copy:no_steps` (a `spec.steps` empty check) was removed here (WP12
+    # review, 2026-09-15): `copy_doc._parse_steps` guarantees at least one
+    # step with at least one variant or raises `CopyDocError` — a
+    # `CampaignSpec` with zero steps can never actually reach this stage, so
+    # the branch was permanently dead code, closed-vocabulary or not.
+    "copy": frozenset({"copy:no_section", "copy:malformed_section", "copy:copy_pending",
+                       "copy:unmapped_variable", "copy:multi_variant_unsupported",
+                       "copy:required_var_dropped"}),
     "match": frozenset({"match:id_not_found", "match:no_source"}),
     "apply": frozenset({"apply:api_error", "apply:verify_failed",
-                        "apply:sheet_write_failed"}),
+                        "apply:sheet_write_failed", "apply:incomplete_build"}),
     "check": frozenset({"check:missing_id", "check:shared_id",
-                        "check:name_mismatch", "check:copy_pending",
-                        "check:vars_missing", "check:not_configured"}),
+                        "check:name_mismatch", "check:incomplete_build",
+                        "check:copy_pending", "check:vars_missing",
+                        "check:not_configured", "check:upstream_refused"}),
     "orphans": frozenset({"orphans:not_in_tab"}),
+}
+
+# Informational only — never changes a row's fate. `copy:signature_stripped`
+# (design §3.2's transformation (b)) is set from `copy_doc.CampaignSpec.
+# signature_stripped`, which `copy_doc._parse_section` computes BEFORE
+# `strip_signature` deletes the token — this module never re-parses or
+# re-derives it (WP12 review fix, 2026-09-15: this flag was previously
+# unreachable and the flag list below was the only trace of it).
+FLAGS: dict[str, frozenset] = {
+    "copy": frozenset({"copy:signature_stripped", "copy:unfillable_variable",
+                       "copy:variants_dropped"}),
 }
 
 
@@ -176,13 +253,20 @@ def parse_name(name: str) -> tuple[Name | None, str]:
 class TabRow:
     """One non-blank row of the Campaigns tab, with the sheet row number it
     came from — that number is half its identity in the ledger and the exact
-    cell an adopted or created id is written back into."""
+    cell an adopted or created id is written back into.
+
+    `campaign_id` always holds the AUTHORITATIVE id for the provider THIS RUN
+    is reconciling — column B on Instantly, column K on Smartlead.
+    `instantly_id` is always column B regardless of provider, READ ONLY,
+    reporting only — it is never the field routing or matching reads.
+    """
     row: int
     name: str
     campaign_id: str
     required_vars: tuple[str, ...]
     live: str
     parts: Name | None = None
+    instantly_id: str = ""
 
     @property
     def ledger_id(self) -> str:
@@ -209,10 +293,16 @@ def _split_vars(raw: str) -> tuple[str, ...]:
     return tuple(out)
 
 
-def tab_rows(grid: list[list[str]]) -> tuple[list[TabRow], int]:
+def tab_rows(grid: list[list[str]], *, id_index: int = COL_ID) -> tuple[list[TabRow], int]:
     """`(rows, blank_row_count)` from a raw cell grid whose first row is the
     header. Blank rows are the tab's lane separators and are not rows — they
-    never arrive anywhere, so they can never go missing either."""
+    never arrive anywhere, so they can never go missing either.
+
+    `id_index` selects which column is THIS run's authoritative id (column B
+    by default, matching every existing caller); column B is always ALSO
+    captured into `TabRow.instantly_id` regardless, since that column never
+    stops being readable history.
+    """
     rows: list[TabRow] = []
     blanks = 0
     for index, cells in enumerate(grid, start=1):
@@ -224,7 +314,8 @@ def tab_rows(grid: list[list[str]]) -> tuple[list[TabRow], int]:
         rows.append(TabRow(
             row=index,
             name=_cell(cells, COL_NAME),
-            campaign_id=_cell(cells, COL_ID),
+            campaign_id=_cell(cells, id_index),
+            instantly_id=_cell(cells, COL_ID),
             required_vars=_split_vars(_cell(cells, COL_VARS)),
             live=_cell(cells, COL_LIVE),
         ))
@@ -232,7 +323,7 @@ def tab_rows(grid: list[list[str]]) -> tuple[list[TabRow], int]:
 
 
 def tab_campaign_ids(rows: list[TabRow]) -> dict[str, str]:
-    """`{instantly id: tab name}`, in tab order, first row wins a shared id.
+    """`{id: tab name}`, in tab order, first row wins a shared id.
 
     Exposed so `instantly_setup.PM_CAMPAIGNS` and the leads-cleanup keep-list
     can take the tab as their id source instead of a hardcoded dict. Nothing
@@ -277,12 +368,27 @@ def read_fixture(path: str | Path) -> list[list[str]]:
         return [list(row) for row in csv.reader(f)]
 
 
-def write_id_cell(sheet_id: str, row_number: int, value: str) -> None:
-    """Write one campaign id into column B of one row. A single-cell range on
-    purpose: column J (`live`) cannot be inside it, so no write here can flip
-    a campaign live by accident."""
-    rng = f"'{TAB}'!{ID_COLUMN}{row_number}"
+def write_id_cell(sheet_id: str, row_number: int, value: str, *,
+                  column: str = ID_COLUMN) -> None:
+    """Write one value into one cell of one row. A single-cell range on
+    purpose: `live` cannot be inside it whatever `column` is, so no write
+    here can ever flip a campaign live by accident. Used for both a row's id
+    cell and (rarely, and only with a human's explicit opt-in) a header
+    cell — `main()` is the only caller that ever passes `row_number=1`."""
+    rng = f"'{TAB}'!{column}{row_number}"
     _run([GSHEETS, "update", sheet_id, rng, json.dumps([[value]])])
+
+
+def refuse_unknown_k1(current: str) -> str | None:
+    """Guards the Smartlead id column's header before anything is ever
+    written under `--apply`: `None` means it is blank or already says
+    `SMARTLEAD_ID_HEADER` (safe to (re)write); a string is the refusal
+    message and the run must stop, exit 2 — never overwrite a column a human
+    is using for something else."""
+    if current and current != SMARTLEAD_ID_HEADER:
+        return (f"column {SMARTLEAD_ID_COLUMN}1 already holds {current!r}, not "
+                f"{SMARTLEAD_ID_HEADER!r} — refusing to overwrite an unknown column")
+    return None
 
 
 # ──────────────────────────────────────────────────────────── stage: table
@@ -309,6 +415,234 @@ def table_stage(stage, rows: list[TabRow]) -> list[TabRow]:
     return survivors
 
 
+# ──────────────────────────────────────────────────────────── the check view
+
+@dataclass(frozen=True)
+class CheckView:
+    """One provider-agnostic currency the `check` stage judges — built from a
+    fat Instantly dict OR a fanned-out Smartlead read, never both at once, so
+    `judge_check`/`plan`/`orphans_stage` never learn which vendor is behind
+    a row."""
+    id: str
+    name: str
+    status: object                 # vendor-shaped, reporting only (the orphan line)
+    copy_blob: str                 # what COPY_PENDING and VAR_RE are scanned over
+    step_count: int
+    bcc: tuple[str, ...]           # lowercased
+    text_only: bool
+    senders: tuple[str, ...]       # lowercased; empty means no pool assigned
+    raw: dict
+
+
+def view_from_instantly(raw: dict) -> CheckView:
+    """`copy_blob` MUST stay `json.dumps(raw.get("sequences") or [])` — that
+    exact expression is what today's verdicts are computed from, and this
+    function must never move them by one character."""
+    sequences = raw.get("sequences") or []
+    steps = ((sequences[0].get("steps") if sequences else None) or [])
+    return CheckView(
+        id=raw.get("id") or "",
+        name=raw.get("name") or "",
+        status=raw.get("status"),
+        copy_blob=json.dumps(raw.get("sequences") or []),
+        step_count=len(steps),
+        bcc=tuple((e or "").strip().lower() for e in (raw.get("bcc_list") or [])),
+        text_only=raw.get("text_only") is True,
+        senders=tuple((e or "").strip().lower() for e in (raw.get("email_list") or [])),
+        raw=raw,
+    )
+
+
+def view_from_smartlead(c: Campaign) -> CheckView:
+    return CheckView(
+        id=c.id,
+        name=c.name or "",
+        status=c.status,
+        copy_blob=json.dumps([[s.delay_after_days, [[v.subject, v.body] for v in s.variants]]
+                              for s in c.steps]),
+        step_count=len(c.steps),
+        bcc=tuple((e or "").strip().lower() for e in c.bcc),
+        text_only=bool(c.text_only),
+        senders=tuple((e or "").strip().lower() for e in c.senders),
+        raw=c.raw,
+    )
+
+
+def workspace_views(provider, provider_name: str) -> list[CheckView]:
+    """The cheap workspace inventory — ONE list call. On Instantly,
+    `campaigns_raw()` already carries sequences and senders (the full
+    check-ready shape); on Smartlead, `campaigns()` is the bare list endpoint
+    (id/name/status only, empty steps/senders by construction) because a
+    Smartlead campaign read is four requests and the observed rate limit is
+    200 per window — the richer per-row view for `check` is built separately,
+    only for the ids rows actually resolve to (see `reconcile`)."""
+    if provider_name == "smartlead":
+        return [view_from_smartlead(c) for c in provider.campaigns()]
+    return [view_from_instantly(c) for c in provider.campaigns_raw()]
+
+
+def expected_vars(row: TabRow, provider_name: str) -> tuple[str, ...]:
+    """The tab's `required vars` are written in Instantly's spelling
+    (`firstName`) on both providers; on Smartlead the copy itself is renamed
+    through `copy_doc.VAR_RENAMES` (`{{first_name}}`), so the comparison has
+    to rename the tab's side too or every Smartlead row fails
+    `check:vars_missing` on a spelling difference that isn't a defect."""
+    if provider_name != "smartlead":
+        return row.required_vars
+    return tuple(copy_doc.VAR_RENAMES.get(v, v) for v in row.required_vars)
+
+
+# ──────────────────────────────────────────────────────────── stage: copy
+
+COPY_PENDING = "COPY PENDING"
+PLACEHOLDER_BODY = (
+    "<div>COPY PENDING — content-lane copy is not approved yet; "
+    "see context/strategy/content-campaign-copy-draft.md</div>"
+)
+
+
+def _placeholder_spec(spec: copy_doc.CampaignSpec) -> copy_doc.CampaignSpec:
+    """The same literal `placeholder_sequences()` already uses on Instantly,
+    wrapped as a `CampaignSpec` so `build_smartlead_config` never has to know
+    a row is content-lane. `unmapped_tokens`/`unfillable_tokens` are reset:
+    a synthetic body with no `{{...}}` in it can carry neither defect,
+    whatever the real doc content happened to have."""
+    placeholder_steps = (copy_doc.DocStep(
+        delay_after_days=0,
+        variants=(copy_doc.DocVariant(subject=COPY_PENDING, body=PLACEHOLDER_BODY),),
+    ),)
+    return dataclasses.replace(spec, steps=placeholder_steps, delays=(0,),
+                               copy_pending=True, unmapped_tokens=(), unfillable_tokens=())
+
+
+def copy_stage(stage, rows: list[TabRow], specs: dict[str, copy_doc.CampaignSpec], *,
+              variant_policy: str = "refuse", content_copy: str = "doc",
+              copy_doc_errors: dict[str, str] | None = None
+              ) -> tuple[list[TabRow], list["Action"]]:
+    """Smartlead only. Joins every table-surviving row to its copy-doc
+    section by exact name and refuses anything that cannot become a real
+    sequence — before a single API call is spent on it.
+
+    `copy_doc_errors` is `copy_doc.parse_lenient`'s second return value: the
+    name of every `### ` section that failed to parse, mapped to why. A row
+    whose section is IN that dict gets `copy:malformed_section` (the doc has
+    a section for it, but it's broken); a row that never had a section at
+    all still gets `copy:no_section`. Without this the caller would have to
+    use the strict, whole-doc-or-nothing `copy_doc.parse`, under which one
+    malformed section among 35 refuses every single row (WP12 review,
+    2026-09-15) — this stage is the one place that per-row refusal actually
+    belongs.
+
+    Refused rows come back as `Action(row, "stopped", stop="copy:...")`: the
+    caller excludes them from `match`'s population but still folds them into
+    `run.actions` so `check` arrives them too (they have no id, so they land
+    on `check:missing_id` — exactly right, a row whose copy cannot be built
+    is never created).
+    """
+    stage.arrive(rows)
+    survivors: list[TabRow] = []
+    refused: list[Action] = []
+    copy_doc_errors = copy_doc_errors or {}
+
+    for row in rows:
+        spec = specs.get(row.name)
+        if spec is None:
+            if row.name in copy_doc_errors:
+                detail = copy_doc_errors[row.name]
+                stage.stop(row, "copy:malformed_section", detail)
+                refused.append(Action(row, "stopped", stop="copy:malformed_section",
+                                      detail=detail))
+            else:
+                detail = "no matching section in the copy doc"
+                stage.stop(row, "copy:no_section", detail)
+                refused.append(Action(row, "stopped", stop="copy:no_section", detail=detail))
+            continue
+
+        is_content = bool(row.parts and row.parts.approach == "content")
+        if is_content and content_copy == "placeholder":
+            # `--content-copy placeholder` restores today's Instantly
+            # posture: content-lane copy is ignored regardless of what the
+            # doc currently says, and the row is always refused for the
+            # same literal reason. `doc` (the default) lets a row through
+            # once Luka approves the doc and it stops carrying COPY PENDING.
+            spec = _placeholder_spec(spec)
+
+        # No `if not spec.steps:` guard here — `copy_doc._parse_steps`
+        # guarantees at least one step with at least one variant or the
+        # section never made it into `specs` at all (it raised, and lands
+        # in `copy_doc_errors` above instead). See the `copy:no_steps`
+        # removal note on `VOCABULARY` (WP12 review, 2026-09-15).
+
+        multi_variant_steps = [s for s in spec.steps if len(s.variants) > 1]
+        if multi_variant_steps and variant_policy == "refuse":
+            detail = (f"{len(multi_variant_steps)} of {len(spec.steps)} step(s) carry more "
+                      f"than one variant; smartlead rejects a multi-variant sequence write")
+            stage.stop(row, "copy:multi_variant_unsupported", detail)
+            refused.append(Action(row, "stopped", stop="copy:multi_variant_unsupported",
+                                  detail=detail))
+            continue
+
+        if spec.copy_pending:
+            detail = "the copy doc section still carries the COPY PENDING placeholder"
+            stage.stop(row, "copy:copy_pending", detail)
+            refused.append(Action(row, "stopped", stop="copy:copy_pending", detail=detail))
+            continue
+
+        if spec.unmapped_tokens:
+            detail = ",".join(spec.unmapped_tokens)
+            stage.stop(row, "copy:unmapped_variable", detail)
+            refused.append(Action(row, "stopped", stop="copy:unmapped_variable", detail=detail))
+            continue
+
+        if spec.unfillable_tokens:
+            # {{personalization}}: Attio has no attribute to fill it and the
+            # defect is carried across unchanged, on purpose — never a stop,
+            # never an invented value.
+            stage.flag(row, "copy:unfillable_variable", ",".join(spec.unfillable_tokens))
+
+        if spec.signature_stripped:
+            # design §3.2 transformation (b): {{accountSignature}} was
+            # dropped from this campaign's copy and never replaced — the
+            # real `signature` is meant to land on each mailbox in WP13
+            # (fleet.py), which this package cannot confirm or set (out of
+            # WP12's scope). Informational only, never a stop — but no
+            # longer silent (WP12 review finding, 2026-09-15): a run report
+            # now names exactly which campaigns would send with no sign-off
+            # until that mailbox-side signature is verified in place.
+            stage.flag(row, "copy:signature_stripped",
+                      "accountSignature dropped; confirm WP13 set a mailbox signature")
+
+        if multi_variant_steps and variant_policy == "first-only":
+            dropped = [v.subject for s in multi_variant_steps for v in s.variants[1:]]
+            # Truncating to variant 1 must not silently lose the only
+            # occurrence of a required var (WP12 review, 2026-09-15):
+            # measured against the live copy doc, 14 of 35 sales sections
+            # use `{{location}}` only in variant 2. Under the old code this
+            # built and created a campaign that then stopped forever on
+            # `check:vars_missing`, two stages later, against a live
+            # campaign this tool itself had just built wrong. The refusal
+            # belongs here, at the copy stage, before any API call.
+            surviving_text = "\n".join(
+                s.variants[0].subject + "\n" + s.variants[0].body for s in spec.steps
+            )
+            surviving_known, _, _ = copy_doc.scan_tokens(surviving_text)
+            lost = [v for v in expected_vars(row, "smartlead") if v not in surviving_known]
+            if lost:
+                detail = (f"variant 1 alone does not cover required var(s) "
+                          f"{', '.join(lost)}; --variant-policy first-only would create "
+                          f"a campaign that can never pass check:vars_missing")
+                stage.stop(row, "copy:required_var_dropped", detail)
+                refused.append(Action(row, "stopped", stop="copy:required_var_dropped",
+                                      detail=detail))
+                continue
+            stage.flag(row, "copy:variants_dropped", "; ".join(dropped))
+
+        stage.pass_on(row)
+        survivors.append(row)
+
+    return survivors, refused
+
+
 # ──────────────────────────────────────────────────────────── stage: match
 
 @dataclass
@@ -317,11 +651,11 @@ class Action:
     row: TabRow
     action: str                      # unchanged | rename | adopt | create | stopped
     campaign_id: str | None = None   # the campaign this row already resolves to
-    current_name: str | None = None  # what Instantly calls it today
-    source_id: str | None = None     # the campaign a `create` is cloned from
+    current_name: str | None = None  # what the provider calls it today
+    source_id: str | None = None     # (Instantly only) the campaign a `create` clones
     source_row: int | None = None
     source_why: str = ""
-    stop: str | None = None          # match:id_not_found | match:no_source
+    stop: str | None = None          # match:id_not_found | match:no_source | copy:*
     detail: str = ""
     applied_id: str | None = None    # the id an apply actually produced
 
@@ -331,15 +665,17 @@ class Action:
         the apply wrote one back.
 
         Deliberately not `self.campaign_id`: an `adopt` row has found its
-        campaign but column B is still empty, and dispatch routes on column
-        B. Until the id is written the row does not route, so a dry run must
-        report it as `check:missing_id` — what the apply would fix.
+        campaign but its id cell is still empty, and dispatch routes on that
+        cell. Until the id is written the row does not route, so a dry run
+        must report it as `check:missing_id` — what the apply would fix.
         """
         return self.applied_id or self.row.campaign_id or ""
 
 
 def _find_source(row: TabRow, resolved: list[Action]) -> tuple[Action | None, str]:
-    """Which existing campaign a new one is cloned from, by approach:
+    """Which existing campaign a new one is cloned from, by approach —
+    INSTANTLY ONLY (there is no cloning on Smartlead; its copy comes from
+    the copy doc, already validated by `copy_stage`):
 
     podcast / mentorship  the row of the same approach that has an id — the
                           four rows of a lane are one sequence, split only so
@@ -379,18 +715,20 @@ def _find_source(row: TabRow, resolved: list[Action]) -> tuple[Action | None, st
     return None, ""
 
 
-def plan(rows: list[TabRow], by_id: dict[str, dict],
-         by_name: dict[str, dict]) -> list[Action]:
+def plan(rows: list[TabRow], by_id: dict[str, CheckView],
+         by_name: dict[str, CheckView], *, provider_name: str = "instantly") -> list[Action]:
     """One action per surviving row, in tab order. Pure — no client, no
     sheet — so the selftest exercises the whole decision.
 
     Two passes, because a clone source has to be a campaign that really
     exists: pass one resolves every row that already points at a campaign,
-    pass two hands each remaining row a source from those.
+    pass two hands each remaining Instantly `create` row a source from
+    those. Smartlead never runs the second pass at all — its copy already
+    came from `copy_stage`, so a `create` row needs no sibling to clone.
 
-    An id written in column B always beats a name match: the id is a human
-    statement, adoption is an inference. So a campaign some other row
-    declares is never adopted out from under it, whatever the tab order.
+    An id written in the tab's id column always beats a name match: the id
+    is a human statement, adoption is an inference. So a campaign some other
+    row declares is never adopted out from under it, whatever the tab order.
     """
     actions: list[Action] = []
     claimed: dict[str, TabRow] = {}
@@ -411,10 +749,10 @@ def plan(rows: list[TabRow], by_id: dict[str, dict],
                 # the sheet because verification failed), leaving six empty
                 # duplicates to delete by hand.
                 existing = by_name.get(row.name)
-                if existing is not None and existing.get("id") not in declared \
-                        and existing.get("id") not in claimed:
-                    claimed[existing["id"]] = row
-                    actions.append(Action(row, "adopt", campaign_id=existing["id"],
+                if existing is not None and existing.id not in declared \
+                        and existing.id not in claimed:
+                    claimed[existing.id] = row
+                    actions.append(Action(row, "adopt", campaign_id=existing.id,
                                           current_name=row.name,
                                           source_why="exact name already exists; the id shared "
                                                      f"with row {owner.row} was never this row's"))
@@ -427,34 +765,35 @@ def plan(rows: list[TabRow], by_id: dict[str, dict],
                 actions.append(Action(row, "stopped", stop="match:id_not_found", detail=cid))
                 continue
             claimed[cid] = row
-            current = campaign.get("name") or ""
+            current = campaign.name or ""
             if current == row.name:
                 actions.append(Action(row, "unchanged", campaign_id=cid, current_name=current))
             else:
                 actions.append(Action(row, "rename", campaign_id=cid, current_name=current))
             continue
         found = by_name.get(row.name)
-        if (found and found.get("id") and found["id"] not in claimed
-                and found["id"] not in declared):
+        if (found and found.id and found.id not in claimed
+                and found.id not in declared):
             # The id was lost, not the campaign — adopt it back into the tab
             # rather than creating a duplicate. This is also how a create
             # whose sheet write-back failed heals itself on the next run.
-            claimed[found["id"]] = row
-            actions.append(Action(row, "adopt", campaign_id=found["id"], current_name=row.name))
+            claimed[found.id] = row
+            actions.append(Action(row, "adopt", campaign_id=found.id, current_name=row.name))
         else:
             actions.append(Action(row, "create"))
 
-    resolved = [a for a in actions if a.campaign_id]
-    for action in actions:
-        if action.action != "create" or action.source_id is not None:
-            continue
-        source, why = _find_source(action.row, resolved)
-        if source is None:
-            action.action, action.stop = "stopped", "match:no_source"
-            action.detail = f"nothing to clone for {action.row.parts.approach}"
-            continue
-        action.source_id, action.source_row, action.source_why = (
-            source.campaign_id, source.row.row, why)
+    if provider_name != "smartlead":
+        resolved = [a for a in actions if a.campaign_id]
+        for action in actions:
+            if action.action != "create" or action.source_id is not None:
+                continue
+            source, why = _find_source(action.row, resolved)
+            if source is None:
+                action.action, action.stop = "stopped", "match:no_source"
+                action.detail = f"nothing to clone for {action.row.parts.approach}"
+                continue
+            action.source_id, action.source_row, action.source_why = (
+                source.campaign_id, source.row.row, why)
     return actions
 
 
@@ -472,8 +811,8 @@ def match_stage(stage, actions: list[Action]) -> list[Action]:
 
 # ──────────────────────────────────────────────────────────── stage: apply
 
-# Copied onto a clone, in this order. `status` is absent and must stay absent:
-# a created campaign is a draft until a human activates it.
+# Copied onto an Instantly clone, in this order. `status` is absent and must
+# stay absent: a created campaign is a draft until a human activates it.
 CLONED_FIELDS = (
     "campaign_schedule", "email_gap", "random_wait_max", "text_only",
     "email_list", "daily_limit", "stop_on_reply", "stop_on_auto_reply",
@@ -481,11 +820,27 @@ CLONED_FIELDS = (
     "bcc_list", "match_lead_esp",
 )
 
-COPY_PENDING = "COPY PENDING"
-PLACEHOLDER_BODY = (
-    "<div>COPY PENDING — content-lane copy is not approved yet; "
-    "see context/strategy/content-campaign-copy-draft.md</div>"
-)
+# §7 Q5 (0=Sunday vs 1=Monday) is unresolved by Smartlead's own docs, which
+# disagree with themselves, and WP11's smoke (runs/2026-09-15-smartlead-
+# smoke-9.json, q5) only proved that `days_of_the_week=[1]` round-trips —
+# that tells us nothing about which end of the week 0 or 1 lands on. There
+# is no list of 7 values that is valid AND complete under both numberings
+# at once, so `build_smartlead_config`'s schedule NEVER carries
+# `days_of_the_week` — the same posture `instantly_setup.
+# desired_schedule_smartlead` already takes (WP13, `instantly_setup.py`
+# around line 431) for the identical reason; guessing a domain here would
+# just be the same bet under a different name, and would contradict the
+# sibling package for no reason. A previous pass wrote an
+# `ALL_DAYS = (0..6)` guess on the theory that "every day" needs only the
+# right SET of 7 values, never the right mapping — that reasoning does not
+# hold (0..6 is itself a guess at the domain, not a numbering-independent
+# fact), and this line was never actually removed despite this package's
+# own CLAUDE.md already claiming it had been (WP12 review, 2026-09-15,
+# third pass). This fix makes the code match the doc and the sibling
+# package. Until §7 Q5 gets a real probe (write `days_of_the_week=[0]` to
+# a smoke campaign, read back which weekday stopped sending), a created
+# campaign's day-of-week schedule is whatever Smartlead defaults an unset
+# value to — OPEN ISSUE for Luka/WP11, unchanged from the prior note.
 
 
 def placeholder_sequences() -> list[dict]:
@@ -502,11 +857,65 @@ def placeholder_sequences() -> list[dict]:
     }]}]
 
 
-def build_create_body(name: str, source: dict, *, placeholder: bool) -> dict:
-    """The POST body for a clone: the tab name plus the source's sending
-    configuration. Delays are normalized to `[3, 5, 0]`-shape on the way out
-    (`instantly_setup.target_delays`) so a clone can never inherit the
-    `[0, 3, 5]` bug that sent two steps twenty minutes apart."""
+def build_smartlead_config(spec: copy_doc.CampaignSpec, *,
+                           variant_policy: str = "refuse") -> dict:
+    """The `CampaignConfig` dict `SmartleadProvider.create_campaign` already
+    consumes. Steps carry OUR after-semantics verbatim from `spec.delays` —
+    the inversion into Smartlead's before-semantics happens exactly once,
+    inside the provider (`to_smartlead_delays`); this function never calls
+    it. No `"senders"` key (the doc records a sender COUNT, not addresses,
+    and the pool is WP13's) and no `"status"` key, ever."""
+    steps: list[Step] = []
+    for i, s in enumerate(spec.steps):
+        variants = tuple(s.variants)
+        if len(variants) > 1:
+            if variant_policy == "first-only":
+                variants = variants[:1]
+            else:
+                raise ValueError(
+                    f"build_smartlead_config: step {i + 1} carries {len(variants)} "
+                    f"variants under variant_policy={variant_policy!r}"
+                )
+        steps.append(Step(
+            delay_after_days=spec.delays[i],
+            variants=tuple(Variant(subject=v.subject, body=v.body) for v in variants),
+        ))
+    return {
+        "steps": steps,
+        "settings": {
+            "send_as_plain_text": True,
+            "track_settings": ["DONT_EMAIL_OPEN", "DONT_LINK_CLICK"],
+        },
+        "schedule": {
+            "timezone": spec.timezone,
+            # No `days_of_the_week` key — see the comment above this
+            # function's `# §7 Q5` block. §7 Q5 (0=Sunday vs 1=Monday) is
+            # unresolved, so this module never sends a guess at the day
+            # numbering; the campaign's existing days survive
+            # `_post_full_schedule`'s merge, same as `instantly_setup.
+            # desired_schedule_smartlead`.
+            "start_hour": spec.schedule_start,
+            "end_hour": spec.schedule_end,
+            "min_time_btw_emails": spec.email_gap,
+            "max_new_leads_per_day": spec.daily_limit,
+        },
+    }
+
+
+def build_create_body(name: str, source: dict | None, *, placeholder: bool,
+                      spec: copy_doc.CampaignSpec | None = None,
+                      variant_policy: str = "refuse") -> dict:
+    """The POST body for a create. When `spec` is given (the Smartlead path)
+    this delegates entirely to `build_smartlead_config`, forcing the same
+    literal placeholder Instantly uses when `placeholder` is True. Otherwise
+    (Instantly) it clones the source's sending configuration verbatim, as
+    before. Delays on the Instantly clone are normalized to `[3, 5, 0]`-shape
+    on the way out (`instantly_setup.target_delays`) so a clone can never
+    inherit the `[0, 3, 5]` bug that sent two steps twenty minutes apart."""
+    if spec is not None:
+        effective = _placeholder_spec(spec) if placeholder else spec
+        return build_smartlead_config(effective, variant_policy=variant_policy)
+
     body: dict = {"name": name}
     for field_name in CLONED_FIELDS:
         if field_name in source:
@@ -570,10 +979,12 @@ def _error_head(error: Exception) -> str:
     return str(error)[:300]
 
 
-def apply_actions(provider: InstantlyProvider | None = None,
-                  actions: list[Action] | None = None, stage=None, *,
+def apply_actions(provider=None, actions: list[Action] | None = None, stage=None, *,
                   sheet_id: str = SHEET_ID, write_cell=write_id_cell,
-                  log=None, client: InstantlyProvider | None = None) -> None:
+                  log=None, client=None, provider_name: str = "instantly",
+                  specs: dict[str, copy_doc.CampaignSpec] | None = None,
+                  variant_policy: str = "refuse",
+                  incomplete: list[dict] | None = None) -> None:
     """The only thing that writes. Rows that need no write (`unchanged`)
     never arrive — this stage's population is exactly the work.
 
@@ -584,44 +995,77 @@ def apply_actions(provider: InstantlyProvider | None = None,
     action exists to prevent.
 
     `client=` is a deprecated alias for `provider=`, kept for one wave
-    (WP10 §2.9).
+    (WP10 §2.9). No code path here ever calls `provider.activate()`,
+    `add_lead()`, `assign_accounts()` or `_set_status()` — a created
+    Smartlead campaign is left DRAFTED for WP15's cutover.
     """
     provider = provider if provider is not None else client
     if getattr(provider, "dry_run", False):
-        # Renames and creates go through `_request` directly, which does not
-        # honour the client's dry-run flag. Refuse rather than half-apply.
+        # Writes go through provider methods directly, which do not honour a
+        # dry-run flag on their own. Refuse rather than half-apply.
         raise RuntimeError("apply_actions needs a live client; this one is dry_run")
     todo = [a for a in actions if a.action in ("rename", "adopt", "create")]
     stage.arrive([a.row for a in todo])
     say = log or (lambda *_: None)
+    column = id_column(provider_name)
 
     for a in todo:
         if a.action == "rename":
-            # The one sanctioned name write in the repo, through
-            # `InstantlyProvider.rename_campaign` — never `update_campaign`,
-            # which by convention never carries a `name` key (renaming is not
-            # configuring). `rename_campaign` also absorbs Instantly's
-            # pause-on-any-PATCH behaviour on its own (dispatch.py's
-            # `_patch_and_recover`), so a rename that pauses an Active
-            # campaign is repaired at the client, invisibly to this stage.
-            try:
-                after = provider.rename_campaign(a.campaign_id, a.row.name)
-            except Exception as e:
-                stage.stop(a.row, "apply:api_error", _error_head(e))
+            if provider_name == "smartlead":
+                try:
+                    provider.rename_campaign(a.campaign_id, a.row.name)
+                except SmartleadRenameUnsupported as e:
+                    # §7 Q1 fallback: degrade to a create under the tab name
+                    # and let `orphans_stage` report the now-unreferenced old
+                    # campaign. Never let this escape as an exception.
+                    say(f"rename unsupported for {a.campaign_id} ({e}); creating "
+                        f"{a.row.name!r} instead — {a.campaign_id} will report as an orphan")
+                    a.action = "create"
+                    a.source_id = None
+                except Exception as e:
+                    # Anything else — a `SmartleadError` off a 5xx, an
+                    # exhausted 429 backoff, a urllib timeout — used to
+                    # propagate straight out of `apply_actions`/`reconcile`/
+                    # `main` with no run report ever written (WP12 review,
+                    # 2026-09-15): this branch previously caught only
+                    # `SmartleadRenameUnsupported`, unlike the Instantly
+                    # branch just below, which has always caught `Exception`
+                    # here. A row this happens to stops honestly instead of
+                    # killing every row queued after it, ids already written
+                    # for earlier rows included.
+                    stage.stop(a.row, "apply:api_error", _error_head(e))
+                    continue
+                else:
+                    a.applied_id = a.campaign_id
+                    stage.pass_on(a.row)
+                    say(f"renamed {a.campaign_id} -> {a.row.name}")
+                    continue
+            else:
+                # The one sanctioned name write in the repo, through
+                # `InstantlyProvider.rename_campaign` — never
+                # `update_campaign`, which by convention never carries a
+                # `name` key. `rename_campaign` also absorbs Instantly's
+                # pause-on-any-PATCH behaviour on its own (`dispatch.py`'s
+                # `_patch_and_recover`), so a rename that pauses an Active
+                # campaign is repaired at the client, invisibly to this stage.
+                try:
+                    after = provider.rename_campaign(a.campaign_id, a.row.name)
+                except Exception as e:
+                    stage.stop(a.row, "apply:api_error", _error_head(e))
+                    continue
+                unverified = _verify_patch({"name": a.row.name},
+                                           {"name": a.current_name}, after)
+                if unverified:
+                    stage.stop(a.row, "apply:verify_failed", ",".join(unverified))
+                    continue
+                a.applied_id = a.campaign_id
+                stage.pass_on(a.row)
+                say(f"renamed {a.campaign_id} -> {a.row.name}")
                 continue
-            unverified = _verify_patch({"name": a.row.name},
-                                       {"name": a.current_name}, after)
-            if unverified:
-                stage.stop(a.row, "apply:verify_failed", ",".join(unverified))
-                continue
-            a.applied_id = a.campaign_id
-            stage.pass_on(a.row)
-            say(f"renamed {a.campaign_id} -> {a.row.name}")
-            continue
 
         if a.action == "adopt":
             try:
-                write_cell(sheet_id, a.row.row, a.campaign_id)
+                write_cell(sheet_id, a.row.row, a.campaign_id, column=column)
             except Exception as e:
                 stage.stop(a.row, "apply:sheet_write_failed", _error_head(e))
                 continue
@@ -630,10 +1074,47 @@ def apply_actions(provider: InstantlyProvider | None = None,
             say(f"adopted {a.campaign_id} into row {a.row.row}")
             continue
 
-        # create — clone the source's settings under the tab name. RAW read:
-        # build_create_body/_verify_created below index the campaign dict
-        # field by field (email_list, bcc_list, sequences, ...), so this
-        # needs the vendor shape, not the normalised Campaign dataclass.
+        if provider_name == "smartlead":
+            spec = (specs or {}).get(a.row.name)
+            if spec is None:
+                # Should not happen: `copy_stage` already refused any row
+                # with no matching section before `match` ever saw it.
+                stage.stop(a.row, "apply:api_error",
+                          "no copy spec for this row at apply time")
+                continue
+            try:
+                config = build_create_body(a.row.name, None, placeholder=False,
+                                           spec=spec, variant_policy=variant_policy)
+                campaign = provider.create_campaign(a.row.name, config)
+            except SmartleadCreateIncomplete as e:
+                # The campaign DOES exist, half-built. Do NOT write the id
+                # back — the next run adopts it by name and `check:
+                # incomplete_build` fires on it (the protection against a
+                # partial create being silently adopted as done).
+                stage.stop(a.row, "apply:incomplete_build",
+                          f"{e.campaign_id}: {'; '.join(e.problems)}")
+                if incomplete is not None:
+                    incomplete.append({"row": a.row.row, "name": a.row.name,
+                                       "id": e.campaign_id, "problems": list(e.problems)})
+                continue
+            except Exception as e:
+                stage.stop(a.row, "apply:api_error", _error_head(e))
+                continue
+            try:
+                write_cell(sheet_id, a.row.row, campaign.id, column=column)
+            except Exception as e:
+                stage.stop(a.row, "apply:sheet_write_failed", _error_head(e))
+                continue
+            a.applied_id = campaign.id
+            stage.pass_on(a.row)
+            say(f"created {campaign.id} as {a.row.name} (smartlead)")
+            continue
+
+        # create — clone an Instantly sibling's settings under the tab name.
+        # RAW read: build_create_body/_verify_created below index the
+        # campaign dict field by field (email_list, bcc_list, sequences,
+        # ...), so this needs the vendor shape, not the normalised Campaign
+        # dataclass.
         source = provider.campaign_raw(a.source_id)
         if source is None:
             stage.stop(a.row, "apply:api_error", f"clone source {a.source_id} vanished")
@@ -667,7 +1148,7 @@ def apply_actions(provider: InstantlyProvider | None = None,
             stage.stop(a.row, "apply:verify_failed", ",".join(unverified))
             continue
         try:
-            write_cell(sheet_id, a.row.row, new_id)
+            write_cell(sheet_id, a.row.row, new_id, column=column)
         except Exception as e:
             stage.stop(a.row, "apply:sheet_write_failed", _error_head(e))
             continue
@@ -678,50 +1159,59 @@ def apply_actions(provider: InstantlyProvider | None = None,
 
 # ──────────────────────────────────────────────────────────── stage: check
 
-def judge_check(row: TabRow, cid: str, campaign: dict | None,
-                shared_with: int | None) -> tuple[str, str]:
+def judge_check(row: TabRow, cid: str, view: CheckView | None, shared_with: int | None,
+                *, provider_name: str = "instantly") -> tuple[str, str]:
     """`(reason, detail)`; `("", "")` passes. First true reason wins, in the
     order a human would debug it: does this row name one campaign, is it the
-    right one, and is that campaign fit to send?"""
+    right one, is it actually built, and is that campaign fit to send?"""
+    label = _PROVIDER_LABEL.get(provider_name, provider_name)
     if not cid:
-        return "check:missing_id", "no Instantly id in column B"
+        return "check:missing_id", f"no {label} id in column {id_column(provider_name)}"
     if shared_with is not None:
         return "check:shared_id", f"{cid} also on row {shared_with}"
-    if campaign is None:
+    if view is None:
         return "check:missing_id", f"id {cid} names no campaign"
-    current = campaign.get("name") or ""
+    current = view.name or ""
     if current != row.name:
-        return "check:name_mismatch", f"instantly calls it {current!r}"
-    blob = json.dumps(campaign.get("sequences") or [])
+        return "check:name_mismatch", f"{label} calls it {current!r}"
+    if view.step_count == 0:
+        return "check:incomplete_build", "campaign exists with no sequence at all"
+    blob = view.copy_blob
     if COPY_PENDING in blob:
         return "check:copy_pending", "sequences still carry the placeholder"
     present = set(VAR_RE.findall(blob))
-    missing = [v for v in row.required_vars if v not in present]
+    missing = [v for v in expected_vars(row, provider_name) if v not in present]
     if missing:
         return "check:vars_missing", ",".join(missing)
     problems = []
-    bcc = [(e or "").strip().lower() for e in (campaign.get("bcc_list") or [])]
-    if REQUIRED_BCC not in bcc:
+    if REQUIRED_BCC not in view.bcc:
         problems.append("bcc_list")
-    if campaign.get("text_only") is not True:
+    if not view.text_only:
         problems.append("text_only")
-    if not (campaign.get("email_list") or []):
+    if not view.senders:
         problems.append("email_list")
     if problems:
         return "check:not_configured", ",".join(problems)
     return "", ""
 
 
-def check_stage(stage, actions: list[Action], by_id: dict[str, dict]) -> list[dict]:
+def check_stage(stage, actions: list[Action], by_id: dict[str, CheckView], *,
+                provider_name: str = "instantly",
+                incomplete: list[dict] | None = None) -> list[dict]:
     """The routing outcome test. Every row that got past `table` arrives —
-    including the ones `match` stopped, because a row `match` could not place
-    is exactly a row that is not one campaign.
+    including the ones `match` or `copy` stopped: usually a row that never
+    resolved to a campaign is exactly a row that is not one campaign, but a
+    `copy`-stage refusal is different — the row can still carry a stale id
+    from an earlier, cleaner run, so it gets its own branch below rather
+    than falling through to `judge_check`'s live-campaign read (see that
+    branch's comment; WP12 review finding, 2026-09-15).
 
-    `by_id` is CURRENT Instantly state: in a dry run that makes the check a
+    `by_id` is CURRENT provider state: in a dry run that makes the check a
     list of what an apply would fix; after an apply it is the verdict.
     """
     stage.arrive([a.row for a in actions])
     owner: dict[str, int] = {}
+    incomplete_by_row = {d["row"]: d for d in (incomplete or [])}
     results: list[dict] = []
     for a in actions:
         cid = a.effective_id
@@ -730,7 +1220,34 @@ def check_stage(stage, actions: list[Action], by_id: dict[str, dict]) -> list[di
             first = owner.setdefault(cid, a.row.row)
             if first != a.row.row:
                 shared_with = first
-        reason, detail = judge_check(a.row, cid, by_id.get(cid) if cid else None, shared_with)
+        if cid and a.stop and a.stop.startswith("copy:"):
+            # This run's `copy` stage already refused this row (Smartlead
+            # only — COPY PENDING, an unmapped variable, an unsupported
+            # multi-variant step) yet the tab's id column still holds an id
+            # from an earlier run. Unlike a `match` stop (where the id
+            # itself fails to resolve to a live campaign, so `judge_check`
+            # already reports it missing below), a copy-stage refusal says
+            # nothing about whether the LIVE campaign happens to look fine
+            # right now — it says this run does not trust the row's copy.
+            # Letting `judge_check` inspect the live campaign anyway would
+            # silently override that refusal (WP12 review finding,
+            # 2026-09-15): a row refused `copy:copy_pending` or
+            # `copy:unmapped_variable` with a stale id could report
+            # `check: pass` and stay routable. A refused row is never pass.
+            reason = "check:upstream_refused"
+            detail = f"refused at copy this run ({a.stop}): {a.detail}".strip()
+        elif not cid and a.row.row in incomplete_by_row:
+            # This run's own apply half-built a campaign for this row and
+            # deliberately never wrote its id back — this is more
+            # informative than the generic "missing" every other
+            # never-attempted row would report.
+            d = incomplete_by_row[a.row.row]
+            reason = "check:incomplete_build"
+            detail = f"{d['id']}: " + "; ".join(d.get("problems") or [])
+        else:
+            view = by_id.get(cid) if cid else None
+            reason, detail = judge_check(a.row, cid, view, shared_with,
+                                        provider_name=provider_name)
         if reason:
             stage.stop(a.row, reason, detail)
         else:
@@ -754,7 +1271,7 @@ def _looks_like_lane(name: str) -> bool:
     return "/" in name and name.split("/", 1)[0].strip() in LANE_FIRST_TOKENS
 
 
-def orphans_stage(stage, campaigns: list[dict], tab_ids: set[str]) -> tuple[list[dict], int]:
+def orphans_stage(stage, campaigns: list[CheckView], tab_ids: set[str]) -> tuple[list[dict], int]:
     """`(orphans, ignored)`. A campaign whose name carries a `/` is claiming
     to be a routing row; if the tab doesn't know its id, one of the two is
     wrong and a person could be routed into it by name alone. Reported,
@@ -763,15 +1280,15 @@ def orphans_stage(stage, campaigns: list[dict], tab_ids: set[str]) -> tuple[list
     Names without a `/` are the old niche lists (`Dental list`, `3PL list`).
     Not this tool's business; they pass as ignored.
     """
-    rows = [f"{c.get('id')}:{c.get('name')}" for c in campaigns]
+    rows = [f"{c.id}:{c.name}" for c in campaigns]
     stage.arrive(rows)
     orphans: list[dict] = []
     ignored = 0
     for c, rid in zip(campaigns, rows):
-        name = c.get("name") or ""
-        if _looks_like_lane(name) and c.get("id") not in tab_ids:
+        name = c.name or ""
+        if _looks_like_lane(name) and c.id not in tab_ids:
             stage.stop(rid, "orphans:not_in_tab", name)
-            orphans.append({"id": c.get("id"), "name": name, "status": c.get("status")})
+            orphans.append({"id": c.id, "name": name, "status": c.status})
         else:
             stage.pass_on(rid)
             if not _looks_like_lane(name):
@@ -792,7 +1309,8 @@ class Run:
     checks: list[dict] = field(default_factory=list)
     orphans: list[dict] = field(default_factory=list)
     ignored: int = 0
-    workspace: list[dict] = field(default_factory=list)
+    workspace: list[CheckView] = field(default_factory=list)
+    incomplete: list[dict] = field(default_factory=list)
 
     @property
     def failed_checks(self) -> list[dict]:
@@ -800,37 +1318,67 @@ class Run:
 
 
 def reconcile(provider, grid: list[list[str]], *, apply: bool = False,
-              sheet_id: str = SHEET_ID, write_cell=write_id_cell, log=None) -> Run:
-    """table -> match -> [apply] -> check -> orphans, in that order.
+             sheet_id: str = SHEET_ID, write_cell=write_id_cell, log=None,
+             provider_name: str = "instantly",
+             specs: dict[str, copy_doc.CampaignSpec] | None = None,
+             variant_policy: str = "refuse", content_copy: str = "doc",
+             copy_doc_errors: dict[str, str] | None = None) -> Run:
+    """table -> [copy] -> match -> [apply] -> check -> orphans, in that
+    order. `copy` exists only for Smartlead; the Instantly report shape is
+    unchanged.
 
-    The order is the argument: `check` runs last so that a dry run judges
-    CURRENT Instantly (what an apply would fix) and an apply judges the
-    state it just produced (the verdict).
+    `check` runs last so that a dry run judges CURRENT provider state (what
+    an apply would fix) and an apply judges the state it just produced (the
+    verdict).
     """
-    run = Run(ledger=Ledger(TOOL, vocabulary=VOCABULARY))
-    run.rows, run.blanks = tab_rows(grid)
-    survivors = table_stage(run.ledger.stage("table"), run.rows)
+    run = Run(ledger=Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS))
+    run.rows, run.blanks = tab_rows(grid, id_index=id_index(provider_name))
+    table_survivors = table_stage(run.ledger.stage("table"), run.rows)
 
-    # RAW reads: judge_check/plan/_verify_created (below and in check_stage)
-    # index these dicts field by field — the raw Instantly shape, not the
-    # normalised Campaign dataclass.
-    workspace = provider.campaigns_raw()
-    by_id = {c["id"]: c for c in workspace if c.get("id")}
-    by_name: dict[str, dict] = {}
-    for c in workspace:
-        by_name.setdefault(c.get("name") or "", c)
+    if provider_name == "smartlead":
+        match_input, copy_refused = copy_stage(
+            run.ledger.stage("copy"), table_survivors, specs or {},
+            variant_policy=variant_policy, content_copy=content_copy,
+            copy_doc_errors=copy_doc_errors)
+    else:
+        match_input, copy_refused = table_survivors, []
 
-    run.actions = plan(survivors, by_id, by_name)
-    match_stage(run.ledger.stage("match"), run.actions)
+    workspace = workspace_views(provider, provider_name)
+    by_id = {v.id: v for v in workspace if v.id}
+    by_name: dict[str, CheckView] = {}
+    for v in workspace:
+        by_name.setdefault(v.name or "", v)
+
+    plan_actions = plan(match_input, by_id, by_name, provider_name=provider_name)
+    match_stage(run.ledger.stage("match"), plan_actions)
+    run.actions = plan_actions + copy_refused
 
     if apply:
-        apply_actions(provider, [a for a in run.actions if not a.stop],
+        apply_actions(provider, [a for a in plan_actions if not a.stop],
                       run.ledger.stage("apply"), sheet_id=sheet_id,
-                      write_cell=write_cell, log=log)
-        workspace = provider.campaigns_raw()
-        by_id = {c["id"]: c for c in workspace if c.get("id")}
+                      write_cell=write_cell, log=log, provider_name=provider_name,
+                      specs=specs, variant_policy=variant_policy,
+                      incomplete=run.incomplete)
+        workspace = workspace_views(provider, provider_name)
+        by_id = {v.id: v for v in workspace if v.id}
 
-    run.checks = check_stage(run.ledger.stage("check"), run.actions, by_id)
+    if provider_name == "smartlead":
+        # Per-row fetch only for the ids rows actually resolve to — a
+        # Smartlead campaign read is four requests and the cheap list call
+        # above carries no sequence/sender detail to judge from.
+        check_by_id: dict[str, CheckView] = {}
+        for a in run.actions:
+            cid = a.effective_id
+            if not cid or cid in check_by_id:
+                continue
+            full = provider.campaign(cid)
+            if full is not None:
+                check_by_id[cid] = view_from_smartlead(full)
+    else:
+        check_by_id = by_id
+
+    run.checks = check_stage(run.ledger.stage("check"), run.actions, check_by_id,
+                             provider_name=provider_name, incomplete=run.incomplete)
     tab_ids = {a.effective_id for a in run.actions if a.effective_id}
     run.orphans, run.ignored = orphans_stage(
         run.ledger.stage("orphans"), workspace, tab_ids)
@@ -858,9 +1406,11 @@ def plan_table(actions: list[Action]) -> str:
             source, reason = _short(a.campaign_id), f"was {a.current_name!r}"
         elif a.action == "adopt":
             source, reason = _short(a.campaign_id), "campaign with this exact name exists"
-        else:
+        elif a.source_id:
             source = f"row{a.source_row} {_short(a.source_id)}"
             reason = a.source_why
+        else:
+            source, reason = "", "copy doc"
         lines.append((str(a.row.row), a.row.name, a.action, source, reason))
     widths = [max(len(r[i]) for r in lines) for i in range(len(header))]
     out = []
@@ -1015,9 +1565,220 @@ def _fixture_workspace() -> list[dict]:
     ]
 
 
+def _views(campaigns: list[dict]) -> tuple[dict[str, CheckView], dict[str, CheckView]]:
+    """`(by_id, by_name)` — the CheckView-shaped maps `plan`/`check_stage`/
+    `orphans_stage` take, from a list of raw Instantly dicts."""
+    vs = [view_from_instantly(c) for c in campaigns]
+    return {v.id: v for v in vs}, {v.name: v for v in vs}
+
+
+# ─────────────────────────────────────────────── Smartlead: fake + fixtures
+
+class FakeSmartlead:
+    """In-memory Smartlead for `--selftest`: no key, no network. Builds its
+    `Campaign`s via the REAL `smartlead.assemble_campaign` over the JSON
+    fixture's `{campaign, sequences, email_accounts}` triples, so a test
+    against this fake proves the real normaliser (the BCC intersection, the
+    delay inversion on read) rather than a hand-rolled shortcut.
+
+    Deliberately defines NO `activate`, `add_lead` or `assign_accounts` — a
+    stray call from this package is an AttributeError, not a silent
+    success (guardrail: this package never activates a campaign or pushes a
+    lead, under any flag).
+    """
+
+    name = "smartlead"
+    dry_run = False
+
+    def __init__(self, workspace: dict, *, fail_create: str | None = None,
+                 incomplete: str | None = None, rename_unsupported: bool = False,
+                 fail_rename: str | None = None) -> None:
+        self.api_key = "fake"
+        self.pushes_skipped = 0
+        self.reactivations = 0
+        self.fail_create = fail_create            # a name substring -> create raises
+        self.incomplete = incomplete              # a name substring -> SmartleadCreateIncomplete
+        self.rename_unsupported = rename_unsupported
+        self.fail_rename = fail_rename            # a name substring -> a GENERIC rename error
+                                                   # (SmartleadError, not SmartleadRenameUnsupported)
+        self.calls: list[tuple] = []
+        self._campaigns: dict[str, Campaign] = {}
+        self._accounts: dict[str, dict] = {}
+        self._next = 0
+        for triple in workspace.get("campaigns", []):
+            for acct in triple.get("email_accounts", []):
+                self._accounts.setdefault(str(acct.get("id")), acct)
+            built = smartlead.assemble_campaign(
+                triple["campaign"], triple.get("sequences", []),
+                triple.get("email_accounts", []))
+            self._campaigns[built.id] = built
+
+    def campaign(self, cid) -> Campaign | None:
+        self.calls.append(("campaign", str(cid)))
+        return self._campaigns.get(str(cid))
+
+    def campaigns(self) -> list[Campaign]:
+        """Mirrors the real list endpoint: id/name/status only — empty
+        steps/senders by construction, never the rich per-id shape."""
+        self.calls.append(("campaigns",))
+        return [Campaign(id=c.id, name=c.name, status=c.status, raw=c.raw)
+                for c in self._campaigns.values()]
+
+    def create_campaign(self, name: str, config: dict) -> Campaign:
+        self.calls.append(("create_campaign", name, copy.deepcopy(config)))
+        if self.fail_create and self.fail_create in name:
+            raise RuntimeError(f"fake smartlead: create refused for {name!r}")
+        self._next += 1
+        new_id = f"fake-{self._next}"
+        if self.incomplete and self.incomplete in name:
+            # The campaign DOES exist, half-built — exactly what
+            # `apply:incomplete_build` protects against being silently
+            # adopted as done on a later run.
+            self._campaigns[new_id] = Campaign(id=new_id, name=name, status="draft")
+            raise SmartleadCreateIncomplete(new_id, ["sequence delays did not round-trip"])
+        steps = tuple(config.get("steps") or ())
+        settings = config.get("settings") or {}
+        # A fresh create assigns NO senders (WP13's job) — check:not_configured
+        # is the correct, expected outcome right after this package's own
+        # apply, not a bug in this fake.
+        campaign = Campaign(id=new_id, name=name, status="draft", steps=steps,
+                            senders=(), bcc=(),
+                            text_only=bool(settings.get("send_as_plain_text")),
+                            raw={"config": config})
+        self._campaigns[new_id] = campaign
+        return campaign
+
+    def rename_campaign(self, cid, name: str) -> dict:
+        self.calls.append(("rename_campaign", str(cid), name))
+        if self.fail_rename and self.fail_rename in name:
+            # A 5xx / exhausted retry / timeout — anything that is NOT the
+            # documented "no rename endpoint" case. Regression lock for the
+            # WP12 review fix: this must stop the row `apply:api_error`,
+            # never escape `apply_actions` (2026-09-15).
+            raise smartlead.SmartleadError("fake: 500 internal error")
+        if self.rename_unsupported:
+            raise SmartleadRenameUnsupported("fake: no rename endpoint")
+        old = self._campaigns.get(str(cid))
+        if old is not None:
+            self._campaigns[str(cid)] = dataclasses.replace(old, name=name)
+        return {"id": str(cid), "name": name}
+
+
+def _sl_views(campaigns: list[Campaign]) -> tuple[dict[str, CheckView], dict[str, CheckView]]:
+    vs = [view_from_smartlead(c) for c in campaigns]
+    return {v.id: v for v in vs}, {v.name: v for v in vs}
+
+
+def _copy_doc_section(name: str, *, tab_row: int, vars_: str, steps: list[list[tuple[str, str]]],
+                      delays: list[int] | None = None) -> str:
+    """Builds one `### ` section of copy-doc markdown, in exactly the shape
+    `copy_doc.parse_text` expects, so the selftest exercises the REAL parser
+    rather than hand-built `CampaignSpec` objects. `steps` is a list of
+    steps, each a list of `(subject, body)` variant tuples."""
+    delays = delays if delays is not None else [0] * len(steps)
+    lines = [
+        f"### {name}", "",
+        "Instantly id: `none`",
+        f"Tab row {tab_row}", "",
+        "| field | value |",
+        "|---|---|",
+        "| status | Draft (0) |",
+        "| senders | 5 |",
+        "| bcc_list | crm@naironai.com |",
+        "| text_only | true |",
+        "| daily_limit | 100 |",
+        "| email_gap | 12 |",
+        f"| delays per step | [{', '.join(str(d) for d in delays)}] |",
+        "| schedule window / timezone | 09:00–18:00 / America/Detroit |",
+        f"| required vars (tab) | {vars_} |",
+        "",
+    ]
+    for i, variants in enumerate(steps, start=1):
+        lines.append(f"**Step {i}** (delay {delays[i - 1]}d)")
+        lines.append("")
+        for j, (subject, body) in enumerate(variants, start=1):
+            lines.append(f"_Variant {j}_")
+            lines.append("```")
+            lines.append(f"Subject: {subject}")
+            lines.append("")
+            lines.append(body)
+            lines.append("```")
+            lines.append("")
+    return "\n".join(lines) + "\n"
+
+
+def _wp12_copy_doc_text() -> str:
+    """The whole synthetic copy doc for the smartlead selftest — one section
+    per row in `wp12-campaigns-tab-smartlead.csv` that needs one (row 7,
+    `no-section-sl`, deliberately has none, to exercise `copy:no_section`)."""
+    parts = [
+        _copy_doc_section(
+            "sales/Ops/L3/Head/11-250/owner-reporting-sl", tab_row=2,
+            vars_="firstName, location",
+            steps=[[("Quick one for {{firstName}}",
+                    "Hi {{firstName}}, thinking about {{location}}.")]]),
+        _copy_doc_section(
+            "sales/Ops/L3/Head/11-250/triage-escalation-sl", tab_row=3,
+            vars_="firstName",
+            steps=[[("Hi {{firstName}}", "Body for {{firstName}}")]]),
+        _copy_doc_section(
+            "sales/Leasing/L2/Manager/11-250/speed-to-lead-sl", tab_row=4,
+            vars_="firstName",
+            steps=[[("Hi {{firstName}}", "Body for {{firstName}}")]]),
+        _copy_doc_section(
+            "sales/Ops/L2/Manager/11-250/new-clean-sl", tab_row=5,
+            vars_="firstName, location",
+            steps=[[("Hi {{firstName}}", "About {{location}} for {{firstName}}")]]),
+        _copy_doc_section(
+            "content/Ops/L2/Manager/11-250/content-sl", tab_row=6,
+            vars_="firstName",
+            steps=[[("COPY PENDING", "COPY PENDING for {{firstName}}")]]),
+        # row 7, no-section-sl: deliberately no section at all.
+        _copy_doc_section(
+            "podcast/L4/Owner/11-250/podcast-sl", tab_row=8,
+            vars_="firstName, outreach_hook",
+            delays=[3, 5, 0],
+            steps=[
+                [("A {{firstName}}", "{{outreach_hook}}"),
+                 ("A2 {{firstName}}", "{{outreach_hook}} v2"),
+                 ("A3 {{firstName}}", "{{outreach_hook}} v3")],
+                [("B", "{{outreach_hook}}"),
+                 ("B2", "{{outreach_hook}} v2"),
+                 ("B3", "{{outreach_hook}} v3")],
+                [("C", "{{firstName}}"),
+                 ("C2", "{{firstName}} v2"),
+                 ("C3", "{{firstName}} v3")],
+            ]),
+        _copy_doc_section(
+            "sales/Leasing/L2/Manager/11-250/owner-report-sl", tab_row=9,
+            vars_="firstName",
+            steps=[[("Hi {{firstName}}", "a PM company in {{personalization}}")]]),
+        _copy_doc_section(
+            "sales/Maintenance/L2/Coordinator/11-250/unmapped-sl", tab_row=10,
+            vars_="firstName",
+            steps=[[("Hi {{firstName}}", "weird token {{someUnknownThing}}")]]),
+        _copy_doc_section(
+            "sales/Maintenance/L3/Head/11-250/ghost-sl", tab_row=11,
+            vars_="firstName",
+            steps=[[("Hi {{firstName}}", "Body for {{firstName}}")]]),
+        # row 12: the doc's copy for this row now regressed (an unmapped
+        # variable), so `copy_stage` refuses it — but column K still holds
+        # `sl-stale-refused` from a run when the copy was clean, and that
+        # campaign is fully built in the fake workspace. Proves `check`
+        # respects the refusal instead of reporting the stale, otherwise-
+        # fine live campaign as a pass (WP12 review finding, 2026-09-15).
+        _copy_doc_section(
+            "sales/Maintenance/L3/Head/11-250/stale-refused-sl", tab_row=12,
+            vars_="firstName",
+            steps=[[("Hi {{firstName}}", "weird token {{someOtherUnknownThing}}")]]),
+    ]
+    return "\n".join(parts)
+
+
 def selftest() -> bool:
     """Fixtures only, no network, no sheet: one row per closed stop reason,
-    run through every judge and every stage."""
+    run through every judge and every stage — Instantly first (the
+    regression lock), then Smartlead."""
     ok = True
 
     def check(name, actual, expected) -> None:
@@ -1044,6 +1805,22 @@ def selftest() -> bool:
                 "sales/Ops/L3/Head/11 to 250/x", "sales/Ops/L3/Head//x", ""):
         check(f"bad name rejected: {bad!r}", parse_name(bad)[0], None)
 
+    print("\nid column")
+    check("instantly column", id_column("instantly"), "B")
+    check("smartlead column", id_column("smartlead"), "K")
+    check("instantly index", id_index("instantly"), COL_ID)
+    check("smartlead index", id_index("smartlead"), COL_SMARTLEAD_ID)
+    try:
+        id_column("heyreach")
+        check("unknown provider raises", "no exception", "ValueError")
+    except ValueError:
+        check("unknown provider raises", True, True)
+    check("K1 header guard: blank is safe", refuse_unknown_k1(""), None)
+    check("K1 header guard: already ours is safe",
+          refuse_unknown_k1(SMARTLEAD_ID_HEADER), None)
+    check("K1 header guard: refuses an unknown header",
+          refuse_unknown_k1("some other column") is not None, True)
+
     print("\ntab parsing")
     fixture = Path(__file__).resolve().parent / "fixtures" / "campaigns_tab.csv"
     rows, blanks = tab_rows(read_fixture(fixture))
@@ -1058,9 +1835,19 @@ def selftest() -> bool:
           (("firstName", "outreach_hook"), (), ()))
     check("tab_campaign_ids: first row wins a shared id",
           tab_campaign_ids(rows)["c-podcast"], "podcast/L4/Owner/11-250/podcast")
+    check("instantly_id is captured even when it's also the routing column",
+          rows[0].instantly_id, rows[0].campaign_id)
+
+    sl_fixture = Path(__file__).resolve().parent / "fixtures" / "wp12-campaigns-tab-smartlead.csv"
+    sl_rows, sl_blanks = tab_rows(read_fixture(sl_fixture), id_index=COL_SMARTLEAD_ID)
+    check("smartlead tab: 11 rows, no blanks", (len(sl_rows), sl_blanks), (11, 0))
+    check("smartlead tab: campaign_id reads column K",
+          sl_rows[0].campaign_id, "sl-unchanged")
+    check("smartlead tab: instantly_id still reads column B (blank here)",
+          sl_rows[0].instantly_id, "")
 
     print("\nstage: table")
-    ledger = Ledger(TOOL, vocabulary=VOCABULARY)
+    ledger = Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS)
     table = ledger.stage("table")
     survivors = table_stage(table, rows)
     stops = {s.id: s.reason for s in table._stopped}
@@ -1073,10 +1860,9 @@ def selftest() -> bool:
           table.to_dict()["passed"] + len(table._stopped))
     check("survivors", len(survivors), len(rows) - 2)
 
-    print("\nstage: match")
+    print("\nstage: match (instantly)")
     workspace = _fixture_workspace()
-    by_id = {c["id"]: c for c in workspace}
-    by_name = {c["name"]: c for c in workspace}
+    by_id, by_name = _views(workspace)
     actions = plan(survivors, by_id, by_name)
     got = {a.row.row: (a.action, a.stop, a.source_row, a.source_why) for a in actions}
     check("unchanged: id present, found, name already right", got[2][:2], ("unchanged", None))
@@ -1093,8 +1879,8 @@ def selftest() -> bool:
     # (its id never reached the sheet) must adopt that clone, not make another.
     row8 = next(r for r in survivors if r.row == 8)
     stray = _fixture_campaign("c-stray-clone", row8.name)
-    by_name_with_clone = dict(by_name, **{row8.name: stray})
-    by_id_with_clone = dict(by_id, **{"c-stray-clone": stray})
+    by_name_with_clone = dict(by_name, **{row8.name: view_from_instantly(stray)})
+    by_id_with_clone = dict(by_id, **{"c-stray-clone": view_from_instantly(stray)})
     again = {a.row.row: a for a in plan(survivors, by_id_with_clone, by_name_with_clone)}
     check("shared-id row adopts an existing exact-name clone instead of creating",
           (again[8].action, again[8].campaign_id), ("adopt", "c-stray-clone"))
@@ -1122,12 +1908,17 @@ def selftest() -> bool:
         [_row(2, "sales/Ops/L3/Head/11-250/owner-reporting"),
          _row(3, "sales/Ops/L3/Head/11-250/triage-escalation", "c-unchanged")],
         by_id, by_name)
-    check("a column-B id beats a name match, whatever the tab order: row 2 "
+    check("a column-id beats a name match, whatever the tab order: row 2 "
           "does not adopt the campaign row 3 declares",
           [(a.action, a.campaign_id) for a in declared_later],
           [("create", None), ("rename", "c-unchanged")])
+    check("plan(provider_name=smartlead) never runs the clone-source pass: "
+          "a nameless create just has no source, never match:no_source",
+          [a.action for a in plan([_row(2, "sales/Ops/L2/Manager/11-250/brand-new")],
+                                  {}, {}, provider_name="smartlead")],
+          ["create"])
 
-    print("\nstage: check (dry — current Instantly state)")
+    print("\nstage: check (dry — current provider state)")
     checks = ledger.stage("check")
     results = check_stage(checks, actions, by_id)
     by_row = {c["row"]: c["reason"] for c in results}
@@ -1146,18 +1937,26 @@ def selftest() -> bool:
 
     row = TabRow(2, "sales/Ops/L3/Head/11-250/owner-reporting", "c1", ("firstName",), "")
     check("not_configured: text_only false",
-          judge_check(row, "c1", _fixture_campaign("c1", row.name, text_only=False), None),
+          judge_check(row, "c1", view_from_instantly(
+              _fixture_campaign("c1", row.name, text_only=False)), None),
           ("check:not_configured", "text_only"))
     check("not_configured: empty email_list",
-          judge_check(row, "c1", _fixture_campaign("c1", row.name, email_list=[]), None),
+          judge_check(row, "c1", view_from_instantly(
+              _fixture_campaign("c1", row.name, email_list=[])), None),
           ("check:not_configured", "email_list"))
     check("not_configured: bcc missing",
-          judge_check(row, "c1", _fixture_campaign("c1", row.name, bcc_list=["x@y.com"]), None),
+          judge_check(row, "c1", view_from_instantly(
+              _fixture_campaign("c1", row.name, bcc_list=["x@y.com"])), None),
           ("check:not_configured", "bcc_list"))
+    check("incomplete_build: a campaign exists with zero steps",
+          judge_check(row, "c1", view_from_instantly(
+              _fixture_campaign("c1", row.name, sequences=[])), None)[0],
+          "check:incomplete_build")
 
     print("\nstage: orphans")
     orphan_stage = ledger.stage("orphans")
-    orphans, ignored = orphans_stage(orphan_stage, workspace, set(tab_campaign_ids(rows)))
+    workspace_views_i = [view_from_instantly(c) for c in workspace]
+    orphans, ignored = orphans_stage(orphan_stage, workspace_views_i, set(tab_campaign_ids(rows)))
     check("orphan: slash-named, not in the tab",
           [o["id"] for o in orphans], ["c-adopt", "c-orphan"])
     check("a list campaign without a slash is ignored, not an orphan", ignored, 1)
@@ -1165,8 +1964,8 @@ def selftest() -> bool:
           orphan_stage.to_dict()["passed"] + len(orphan_stage._stopped))
     check("the whole ledger balances", ledger.balanced(), True)
 
-    print("\ncreate bodies")
-    source = by_id["c-podcast"]
+    print("\ncreate bodies (instantly)")
+    source = by_id["c-podcast"].raw
     body = build_create_body("podcast/Ops/L3/Head/11-250/podcast", source, placeholder=False)
     check("clone carries the tab name", body["name"], "podcast/Ops/L3/Head/11-250/podcast")
     check("clone copies every sending field",
@@ -1186,7 +1985,7 @@ def selftest() -> bool:
     check("clone normalizes delays to [3, 5, 0]",
           [s["delay"] for s in body["sequences"][0]["steps"]], target_delays(3))
     content = build_create_body("content/Ops/L2/Manager/11-250/content",
-                                by_id["c-unchanged"], placeholder=True)
+                                by_id["c-unchanged"].raw, placeholder=True)
     check("content body is one placeholder step",
           [(v["subject"], v["body"]) for v in content["sequences"][0]["steps"][0]["variants"]],
           [(COPY_PENDING, PLACEHOLDER_BODY)])
@@ -1198,16 +1997,15 @@ def selftest() -> bool:
           _rejected_fields("instantly POST /campaigns -> 400: match_lead_esp unsupported"),
           ["match_lead_esp"])
 
-    print("\nstage: apply (fake client, fake sheet)")
+    print("\nstage: apply (fake instantly client, fake sheet)")
     fake = FakeInstantly(_fixture_workspace())
     written: list[tuple] = []
-    apply_ledger = Ledger(TOOL, vocabulary=VOCABULARY)
+    apply_ledger = Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS)
     apply_stage = apply_ledger.stage("apply")
-    live_actions = [a for a in plan(survivors, {c["id"]: c for c in fake.campaigns_raw()},
-                                    {c["name"]: c for c in fake.campaigns_raw()})
-                    if not a.stop]
+    fake_by_id, fake_by_name = _views(fake.campaigns_raw())
+    live_actions = [a for a in plan(survivors, fake_by_id, fake_by_name) if not a.stop]
     apply_actions(fake, live_actions, apply_stage, sheet_id="fake",
-                  write_cell=lambda s, r, v: written.append((r, v)))
+                  write_cell=lambda s, r, v, column=ID_COLUMN: written.append((r, v, column)))
     check("apply balances", apply_stage.to_dict()["arrived"],
           apply_stage.to_dict()["passed"] + len(apply_stage._stopped))
     check("apply stopped nothing", [s.reason for s in apply_stage._stopped], [])
@@ -1219,53 +2017,54 @@ def selftest() -> bool:
           {tuple(c[2]) for c in patches}, {("name",)})
     check("no write ever carries a status key",
           [c for c in fake.calls if "status" in (c[2] or {})], [])
-    check("ids are written back into the sheet",
-          [r for r, _ in written], [4, 5, 6, 8, 9])
+    check("ids are written back into column B (the instantly default)",
+          [(r, col) for r, _, col in written], [(4, "B"), (5, "B"), (6, "B"), (8, "B"), (9, "B")])
     check("every row of the tab now resolves",
           all(a.effective_id for a in live_actions), True)
 
     fake2 = FakeInstantly(_fixture_workspace(), silent_fields=("name",))
-    silent_ledger = Ledger(TOOL, vocabulary=VOCABULARY)
+    silent_ledger = Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS)
     silent_stage = silent_ledger.stage("apply")
-    renames = [a for a in plan(survivors, {c["id"]: c for c in fake2.campaigns_raw()},
-                               {c["name"]: c for c in fake2.campaigns_raw()})
-               if a.action == "rename"]
+    by_id2, by_name2 = _views(fake2.campaigns_raw())
+    renames = [a for a in plan(survivors, by_id2, by_name2) if a.action == "rename"]
     apply_actions(fake2, renames, silent_stage, sheet_id="fake",
-                  write_cell=lambda *a: None)
+                  write_cell=lambda *a, **k: None)
     check("a rename Instantly 2xx'd but never applied is verify_failed",
           {s.reason for s in silent_stage._stopped}, {"apply:verify_failed"})
 
     fake3 = FakeInstantly(_fixture_workspace(), fail_post="COPY PENDING")
-    err_ledger = Ledger(TOOL, vocabulary=VOCABULARY)
+    err_ledger = Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS)
     err_stage = err_ledger.stage("apply")
-    content_rows = [a for a in plan(survivors, {c["id"]: c for c in fake3.campaigns_raw()},
-                                    {c["name"]: c for c in fake3.campaigns_raw()})
+    by_id3, by_name3 = _views(fake3.campaigns_raw())
+    content_rows = [a for a in plan(survivors, by_id3, by_name3)
                     if a.action == "create" and a.row.parts.approach == "content"]
-    apply_actions(fake3, content_rows, err_stage, sheet_id="fake", write_cell=lambda *a: None)
+    apply_actions(fake3, content_rows, err_stage, sheet_id="fake",
+                  write_cell=lambda *a, **k: None)
     check("an unrecoverable create error is api_error",
           {s.reason for s in err_stage._stopped}, {"apply:api_error"})
 
     fake4 = FakeInstantly(_fixture_workspace())
-    sheet_ledger = Ledger(TOOL, vocabulary=VOCABULARY)
+    sheet_ledger = Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS)
     sheet_stage = sheet_ledger.stage("apply")
-    adopts = [a for a in plan(survivors, {c["id"]: c for c in fake4.campaigns_raw()},
-                              {c["name"]: c for c in fake4.campaigns_raw()})
-              if a.action == "adopt"]
+    by_id4, by_name4 = _views(fake4.campaigns_raw())
+    adopts = [a for a in plan(survivors, by_id4, by_name4) if a.action == "adopt"]
 
-    def _boom(*_):
+    def _boom(*_a, **_k):
         raise RuntimeError("gsheets exited 1: permission denied")
 
     apply_actions(fake4, adopts, sheet_stage, sheet_id="fake", write_cell=_boom)
     check("a failed sheet write is sheet_write_failed",
           {s.reason for s in sheet_stage._stopped}, {"apply:sheet_write_failed"})
 
-    print("\nthe whole run, applied against the fake (the convergence test)")
+    print("\nthe whole instantly run, applied against the fake (convergence)")
     grid = read_fixture(fixture)
     converged = FakeInstantly(_fixture_workspace())
     cells: list[tuple] = []
     run = reconcile(converged, grid, apply=True, sheet_id="fake",
-                    write_cell=lambda s, r, v: cells.append((r, v)))
+                    write_cell=lambda s, r, v, column=ID_COLUMN: cells.append((r, v, column)))
     check("every stage balances", run.ledger.balanced(), True)
+    check("no 'copy' stage exists on the instantly path",
+          "copy" not in [s["name"] for s in run.ledger.to_dict()], True)
     after = {c["row"]: c["reason"] for c in run.checks}
     check("nothing is left missing an id, sharing one, or misnamed, except the "
           "rows a human has to fix (a dead id, a lane with nothing to clone)",
@@ -1295,6 +2094,316 @@ def selftest() -> bool:
     check("a custom label is added, never substituted", run_label("dry-1", False),
           "campaign-reconcile-dry-1")
 
+    # ══════════════════════════════════════════════════════ smartlead path
+
+    print("\ncopy_doc contract sanity (real parser, synthetic doc)")
+    specs = copy_doc.parse_text(_wp12_copy_doc_text())
+    check("10 sections parsed (row 7 deliberately has none)", len(specs), 10)
+    check("var rename applied inside the doc",
+          "{{first_name}}" in specs["sales/Ops/L3/Head/11-250/owner-reporting-sl"]
+          .steps[0].variants[0].subject, True)
+    check("content section is copy_pending",
+          specs["content/Ops/L2/Manager/11-250/content-sl"].copy_pending, True)
+    check("podcast section has 3 steps of 3 variants each",
+          [len(s.variants) for s in specs["podcast/L4/Owner/11-250/podcast-sl"].steps],
+          [3, 3, 3])
+    check("personalization is unfillable, not unmapped",
+          specs["sales/Leasing/L2/Manager/11-250/owner-report-sl"].unfillable_tokens,
+          ("personalization",))
+    check("an unknown token is unmapped",
+          specs["sales/Maintenance/L2/Coordinator/11-250/unmapped-sl"].unmapped_tokens,
+          ("someUnknownThing",))
+    check("expected_vars renames through copy_doc.VAR_RENAMES",
+          expected_vars(TabRow(2, "x", "id", ("firstName", "location"), ""), "smartlead"),
+          ("first_name", "location"))
+    check("expected_vars is a no-op on instantly",
+          expected_vars(TabRow(2, "x", "id", ("firstName",), ""), "instantly"),
+          ("firstName",))
+
+    print("\nstage: copy")
+    sl_grid = read_fixture(sl_fixture)
+    sl_all_rows, _ = tab_rows(sl_grid, id_index=COL_SMARTLEAD_ID)
+    sl_survivors = table_stage(Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS)
+                               .stage("table"), sl_all_rows)
+    copy_ledger = Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS)
+    copy_survivors, copy_refused = copy_stage(copy_ledger.stage("copy"), sl_survivors, specs)
+    refused_by_row = {a.row.row: a.stop for a in copy_refused}
+    check("no_section: row 7 has no doc entry", refused_by_row.get(7), "copy:no_section")
+    check("copy_pending: row 6 (content) stopped",
+          refused_by_row.get(6), "copy:copy_pending")
+    check("multi_variant_unsupported: row 8 (podcast) stopped under the refuse default",
+          refused_by_row.get(8), "copy:multi_variant_unsupported")
+    check("unmapped_variable: row 10 stopped",
+          refused_by_row.get(10), "copy:unmapped_variable")
+    check("unmapped_variable: row 12 stopped despite already holding an id",
+          refused_by_row.get(12), "copy:unmapped_variable")
+    check("survivors are exactly the clean rows",
+          sorted(r.row for r in copy_survivors), [2, 3, 4, 5, 9, 11])
+    copy_stage_obj = copy_ledger.stage("copy")
+    check("copy stage balances", copy_stage_obj.to_dict()["arrived"],
+          copy_stage_obj.to_dict()["passed"] + len(copy_stage_obj._stopped))
+    flags_by_row = {f.id: f.reason for f in copy_stage_obj._flags}
+    check("row 9 (personalization) is flagged, never stopped",
+          "row9:sales/Leasing/L2/Manager/11-250/owner-report-sl" in
+          [f.id for f in copy_stage_obj._flags if f.reason == "copy:unfillable_variable"],
+          True)
+
+    print("\nstage: copy — variant_policy=first-only")
+    fo_ledger = Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS)
+    fo_survivors, fo_refused = copy_stage(fo_ledger.stage("copy"), sl_survivors, specs,
+                                          variant_policy="first-only")
+    check("podcast row 8 now survives (variants dropped, not refused)",
+          8 in [r.row for r in fo_survivors], True)
+    fo_flags = [f for f in fo_ledger.stage("copy")._flags if f.reason == "copy:variants_dropped"]
+    check("row 8 flags the dropped variant subjects",
+          any(f.id.startswith("row8:") and "A2" in f.detail for f in fo_flags), True)
+
+    print("\nstage: copy — first-only must not drop the only occurrence of a "
+          "required var (WP12 review fix, 2026-09-15)")
+    drop_loc_name = "sales/Ops/L4/Owner/11-250/owner-reporting-drop-loc-sl"
+    drop_loc_text = _copy_doc_section(
+        drop_loc_name, tab_row=13, vars_="firstName, location",
+        steps=[[("Hi {{firstName}}", "Results, no location mentioned here."),
+               ("Hi {{firstName}} v2", "About {{location}} for you.")]])
+    malformed_name = "sales/Maintenance/L4/Owner/11-250/broken-doc-sl"
+    malformed_text = (
+        f"### {malformed_name}\n\n"
+        "Instantly id: `none`\n"
+        "Tab row 14\n\n"
+        "| field | value |\n|---|---|\n"
+        "| status | Draft (0) |\n| senders | 5 |\n"
+        "| bcc_list | crm@naironai.com |\n| text_only | true |\n"
+        "| daily_limit | 100 |\n| email_gap | 12 |\n"
+        "| delays per step | [0, 3] |\n"  # 2 delays, 1 **Step** block -> CopyDocError
+        "| schedule window / timezone | 09:00–18:00 / America/Detroit |\n"
+        "| required vars (tab) | firstName |\n\n"
+        "**Step 1** (delay 0d)\n\n"
+        "_Variant 1_\n```\nSubject: Hi {{firstName}}\n\nBody for {{firstName}}\n```\n\n"
+    )
+    # `parse_text_lenient`, not `parse_text`: proves the good section here
+    # survives a trailing malformed one instead of the whole call raising
+    # (that all-or-nothing behavior is `parse_text`'s own, separately
+    # locked contract — see `test_copy_doc.py`).
+    rvd_specs, rvd_errors = copy_doc.parse_text_lenient(drop_loc_text + "\n" + malformed_text)
+    check("the good section still parses despite the trailing malformed one",
+          drop_loc_name in rvd_specs, True)
+    check("the malformed section is named in errors, not silently dropped",
+          malformed_name in rvd_errors, True)
+
+    rvd_rows = [
+        TabRow(row=13, name=drop_loc_name, campaign_id="",
+              required_vars=("firstName", "location"), live="FALSE"),
+        TabRow(row=14, name=malformed_name, campaign_id="",
+              required_vars=("firstName",), live="FALSE"),
+    ]
+    for r in rvd_rows:
+        r.parts, _ = parse_name(r.name)
+    rvd_ledger = Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS)
+    rvd_survivors, rvd_refused = copy_stage(
+        rvd_ledger.stage("copy"), rvd_rows, rvd_specs,
+        variant_policy="first-only", copy_doc_errors=rvd_errors)
+    rvd_by_row = {a.row.row: a.stop for a in rvd_refused}
+    check("variant 1 alone loses the only {{location}}: refused, never built wrong",
+          rvd_by_row.get(13), "copy:required_var_dropped")
+    check("a malformed section is refused copy:malformed_section, not copy:no_section",
+          rvd_by_row.get(14), "copy:malformed_section")
+    check("neither row silently survives to be created", len(rvd_survivors), 0)
+
+    print("\nstage: copy — content_copy=placeholder forces refusal regardless of the doc")
+    ph_ledger = Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS)
+    ph_survivors, ph_refused = copy_stage(ph_ledger.stage("copy"), sl_survivors, specs,
+                                          content_copy="placeholder")
+    ph_by_row = {a.row.row: a.stop for a in ph_refused}
+    check("content row still refused, same reason, even with placeholder mode",
+          ph_by_row.get(6), "copy:copy_pending")
+
+    print("\nbuild_smartlead_config")
+    clean_spec = specs["sales/Ops/L2/Manager/11-250/new-clean-sl"]
+    cfg = build_smartlead_config(clean_spec)
+    check("steps carry OUR after-semantics verbatim from spec.delays",
+          [s.delay_after_days for s in cfg["steps"]], list(clean_spec.delays))
+    check("no senders key", "senders" in cfg, False)
+    check("no status key", "status" in cfg, False)
+    check("settings forces plain text and the confirmed tracking spelling",
+          cfg["settings"], {"send_as_plain_text": True,
+                            "track_settings": ["DONT_EMAIL_OPEN", "DONT_LINK_CLICK"]})
+    check("schedule carries the doc's window, never a days_of_the_week guess "
+          "(§7 Q5 unresolved)",
+          cfg["schedule"], {"timezone": clean_spec.timezone,
+                            "start_hour": clean_spec.schedule_start,
+                            "end_hour": clean_spec.schedule_end,
+                            "min_time_btw_emails": clean_spec.email_gap,
+                            "max_new_leads_per_day": clean_spec.daily_limit})
+    check("build_smartlead_config never carries days_of_the_week",
+          "days_of_the_week" in cfg["schedule"], False)
+
+    podcast_spec = specs["podcast/L4/Owner/11-250/podcast-sl"]
+    try:
+        build_smartlead_config(podcast_spec)
+        check("multi-variant under refuse raises", "no exception", "ValueError")
+    except ValueError:
+        check("multi-variant under refuse raises", True, True)
+    fo_cfg = build_smartlead_config(podcast_spec, variant_policy="first-only")
+    check("first-only keeps exactly variant 1 per step",
+          [len(s.variants) for s in fo_cfg["steps"]], [1, 1, 1])
+
+    content_spec = specs["content/Ops/L2/Manager/11-250/content-sl"]
+    delegated = build_create_body("content/Ops/L2/Manager/11-250/content-sl", None,
+                                  placeholder=True, spec=content_spec)
+    check("build_create_body delegates to build_smartlead_config when spec is given, "
+          "and placeholder=True forces the literal placeholder",
+          [(v.subject, v.body) for v in delegated["steps"][0].variants],
+          [(COPY_PENDING, PLACEHOLDER_BODY)])
+
+    print("\nFakeSmartlead: real assemble_campaign, no dangerous methods")
+    workspace_json = json.loads(
+        (Path(__file__).resolve().parent / "fixtures" / "wp12-smartlead-workspace.json")
+        .read_text())
+    fsl = FakeSmartlead(workspace_json)
+    unchanged_view = view_from_smartlead(fsl.campaign("sl-unchanged"))
+    check("assemble_campaign built a real Campaign with the BCC intersection",
+          unchanged_view.bcc, (REQUIRED_BCC,))
+    check("assemble_campaign's step count survived the round trip",
+          unchanged_view.step_count, 1)
+    for dangerous in ("activate", "add_lead", "assign_accounts", "_set_status"):
+        check(f"FakeSmartlead has no {dangerous}", hasattr(fsl, dangerous), False)
+
+    print("\nstage: match (smartlead)")
+    sl_by_id, sl_by_name = _sl_views(fsl.campaigns())
+    sl_actions_all = plan(copy_survivors, sl_by_id, sl_by_name, provider_name="smartlead")
+    sl_got = {a.row.row: a.action for a in sl_actions_all}
+    check("row 2 (K=sl-unchanged, name matches) is unchanged", sl_got[2], "unchanged")
+    check("row 3 (K=sl-rename, name differs) is rename", sl_got[3], "rename")
+    check("row 4 (blank K, exact name exists) is adopt", sl_got[4], "adopt")
+    check("row 5 (blank K, no such campaign) is create", sl_got[5], "create")
+    check("row 9 (blank K, no such campaign) is create", sl_got[9], "create")
+    check("row 11 (K=sl-ghost-missing, not in workspace) is match:id_not_found",
+          [a.stop for a in sl_actions_all if a.row.row == 11], ["match:id_not_found"])
+
+    print("\napply_actions (smartlead)")
+    sl_apply_ledger = Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS)
+    sl_apply_stage = sl_apply_ledger.stage("apply")
+    sl_written: list[tuple] = []
+    creates_and_more = [a for a in sl_actions_all if a.action in ("rename", "adopt", "create")]
+    apply_actions(fsl, creates_and_more, sl_apply_stage, sheet_id="fake",
+                  write_cell=lambda s, r, v, column=ID_COLUMN: sl_written.append((r, v, column)),
+                  provider_name="smartlead", specs=specs)
+    check("apply balances", sl_apply_stage.to_dict()["arrived"],
+          sl_apply_stage.to_dict()["passed"] + len(sl_apply_stage._stopped))
+    check("apply stopped nothing on the clean rows",
+          [s.reason for s in sl_apply_stage._stopped], [])
+    check("every write lands in column K",
+          all(col == "K" for _, _, col in sl_written), True)
+    check("no code path called activate/add_lead/assign_accounts/_set_status",
+          [c for c in fsl.calls if c[0] in
+           ("activate", "add_lead", "assign_accounts", "_set_status")], [])
+    check("create_campaign was called with a real config (no senders/status key)",
+          all("senders" not in c[2] and "status" not in c[2]
+              for c in fsl.calls if c[0] == "create_campaign"), True)
+
+    print("\napply_actions (smartlead) — incomplete build")
+    inc_fake = FakeSmartlead(workspace_json, incomplete="new-clean-sl")
+    inc_ledger = Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS)
+    inc_stage = inc_ledger.stage("apply")
+    row5_action = next(a for a in sl_actions_all if a.row.row == 5)
+    incomplete_list: list[dict] = []
+    apply_actions(inc_fake, [row5_action], inc_stage, sheet_id="fake",
+                  write_cell=lambda *a, **k: (_ for _ in ()).throw(
+                      AssertionError("must never write an id back on an incomplete build")),
+                  provider_name="smartlead", specs=specs, incomplete=incomplete_list)
+    check("incomplete build stops apply:incomplete_build",
+          {s.reason for s in inc_stage._stopped}, {"apply:incomplete_build"})
+    check("the incomplete list records the half-built campaign",
+          incomplete_list, [{"row": 5, "name": "sales/Ops/L2/Manager/11-250/new-clean-sl",
+                             "id": "fake-1", "problems": ["sequence delays did not round-trip"]}])
+
+    print("\napply_actions (smartlead) — rename unsupported degrades to create")
+    ru_fake = FakeSmartlead(workspace_json, rename_unsupported=True)
+    ru_ledger = Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS)
+    ru_stage = ru_ledger.stage("apply")
+    ru_written: list[tuple] = []
+    row3_action = next(a for a in sl_actions_all if a.row.row == 3)
+    apply_actions(ru_fake, [row3_action], ru_stage, sheet_id="fake",
+                  write_cell=lambda s, r, v, column=ID_COLUMN: ru_written.append((r, v, column)),
+                  provider_name="smartlead", specs=specs)
+    check("a rename Smartlead can't apply degrades to a create, never raises",
+          row3_action.action, "create")
+    check("apply passed the degraded row", [s.reason for s in ru_stage._stopped], [])
+    check("the new campaign's id was written back, not the old one",
+          ru_written[0][1] != "sl-rename", True)
+
+    print("\napply_actions (smartlead) — a generic rename failure stops the row, "
+          "never escapes (WP12 review fix, 2026-09-15)")
+    fr_fake = FakeSmartlead(workspace_json, fail_rename="triage-escalation-sl")
+    fr_ledger = Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS)
+    fr_stage = fr_ledger.stage("apply")
+    # A fresh `plan()` call, not the already-mutated `row3_action` above —
+    # `plan` is pure, so this reruns it to get an unconsumed "rename" Action
+    # for the same row.
+    fr_actions_all = plan(copy_survivors, sl_by_id, sl_by_name, provider_name="smartlead")
+    fr_row3_action = next(a for a in fr_actions_all if a.row.row == 3)
+    check("row 3 is still a plain rename before this apply", fr_row3_action.action, "rename")
+    apply_actions(fr_fake, [fr_row3_action], fr_stage, sheet_id="fake",
+                  write_cell=lambda *a, **k: (_ for _ in ()).throw(
+                      AssertionError("must never write an id back on a failed rename")),
+                  provider_name="smartlead", specs=specs)
+    check("a SmartleadError off the rename stops the row, exactly like Instantly's branch",
+          [s.reason for s in fr_stage._stopped], ["apply:api_error"])
+    check("apply_actions itself never raises — this call already returned", True, True)
+
+    print("\ncheck_stage: incomplete-build override, same run")
+    check_ledger = Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS)
+    check_stg = check_ledger.stage("check")
+    row5_after_incomplete = dataclasses.replace(row5_action, applied_id=None)
+    check_results = check_stage(check_stg, [row5_after_incomplete], {},
+                                provider_name="smartlead", incomplete=incomplete_list)
+    check("a row this run's apply half-built reports incomplete_build, not missing_id",
+          check_results[0]["reason"], "check:incomplete_build")
+
+    print("\nthe whole smartlead run, applied against the fake (convergence)")
+    sl_converged = FakeSmartlead(workspace_json)
+    sl_cells: list[tuple] = []
+    sl_run = reconcile(sl_converged, sl_grid, apply=True, sheet_id="fake",
+                       write_cell=lambda s, r, v, column=ID_COLUMN: sl_cells.append((r, v, column)),
+                       provider_name="smartlead", specs=specs)
+    check("every stage balances", sl_run.ledger.balanced(), True)
+    check("a 'copy' stage exists on the smartlead path",
+          "copy" in [s["name"] for s in sl_run.ledger.to_dict()], True)
+    sl_after = {c["row"]: c["reason"] for c in sl_run.checks}
+    sl_detail = {c["row"]: c["detail"] for c in sl_run.checks}
+    check("rows 6/7/8/10 never got an id: refused before match ever ran",
+          all(sl_after[r] == "check:missing_id" for r in (6, 7, 10)), True)
+    check("row 7 (no_section) also missing_id", sl_after[7], "check:missing_id")
+    check("row 11 (dead id) still id_not_found at match, missing_id at check",
+          sl_after[11], "check:missing_id")
+    check("row 12 (copy-refused, stale id from a cleaner run) never passes "
+          "check even though its live campaign is otherwise fully built — "
+          "an upstream refusal is never overridden by the live read (WP12 "
+          "review finding, 2026-09-15)",
+          sl_after[12], "check:upstream_refused")
+    check("row 12's check detail names the copy-stage refusal it inherited",
+          "copy:unmapped_variable" in sl_detail[12], True)
+    check("rows 2/3/4 (unchanged/rename/adopt of a fully-configured campaign) pass clean",
+          [sl_after[2], sl_after[3], sl_after[4]], ["", "", ""])
+    check("freshly created rows 5/9 correctly flag not_configured — no senders "
+          "assigned yet is WP13's job, not a defect in this package",
+          [sl_after[5], sl_after[9]], ["check:not_configured", "check:not_configured"])
+    check("no write in this whole run ever touched column B",
+          all(col != "B" for _, _, col in sl_cells), True)
+    check("every id write landed in column K",
+          all(col == "K" for _, _, col in sl_cells), True)
+
+    print("\nreconcile: dry run after a real apply shows an empty check stage "
+          "for everything that was ever actually creatable")
+    sl_dry_grid = [list(r) for r in sl_grid]
+    for r, v, _col in sl_cells:
+        sl_dry_grid[r - 1][COL_SMARTLEAD_ID] = v
+    sl_dry_run = reconcile(sl_converged, sl_dry_grid, apply=False, sheet_id="fake",
+                           provider_name="smartlead", specs=specs)
+    dry_after = {c["row"]: c["reason"] for c in sl_dry_run.checks}
+    check("re-running dry reproduces the same verdicts for the resolvable rows",
+          [dry_after[2], dry_after[3], dry_after[4]], ["", "", ""])
+
     return ok
 
 
@@ -1309,6 +2418,20 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--label", default="campaign-reconcile",
                    help="run report is <date>-campaign-reconcile[-<label>][-apply].json")
     p.add_argument("--sheet", default=SHEET_ID, help="spreadsheet id (default: Outreach Planner)")
+    p.add_argument("--provider", choices=("instantly", "smartlead"),
+                   default=resolved_provider_name(),
+                   help="sending provider (default: SENDING_PROVIDER, else instantly)")
+    p.add_argument("--copy-doc", default=copy_doc.COPY_DOC,
+                   help="smartlead only: the copy doc campaigns are built from")
+    p.add_argument("--variant-policy", choices=("refuse", "first-only"), default="refuse",
+                   help="smartlead only: refuse a multi-variant step (default), or keep "
+                        "variant 1 and flag the rest as dropped")
+    p.add_argument("--content-copy", choices=("doc", "placeholder"), default="doc",
+                   help="smartlead only: use the doc's content-lane copy as written "
+                        "(default), or force the COPY PENDING placeholder regardless")
+    p.add_argument("--rename-b-header", action="store_true",
+                   help="with --apply on smartlead: rename column B1 to 'instantly_id' "
+                        "(default: off; every run prints the current header instead)")
     args = p.parse_args(argv)
 
     if args.selftest:
@@ -1316,15 +2439,42 @@ def main(argv: list[str] | None = None) -> int:
         print("\nSELFTEST " + ("PASSED" if ok else "FAILED"))
         return 0 if ok else 1
 
-    # This tool is Instantly-only by design (10-smartlead-migration.md §1.6):
-    # it works on raw Instantly dicts (build_create_body, judge_check,
-    # _canonical_sequences), so it constructs InstantlyProvider directly
-    # rather than going through provider.get(), which could hand back a
-    # different vendor's client.
-    provider = InstantlyProvider(dry_run=not args.apply)
-    if not provider.api_key:
-        print("INSTANTLY_API_KEY not set (set -a && . ./.env && set +a)", file=sys.stderr)
-        return 2
+    provider_name = args.provider
+    specs: dict[str, copy_doc.CampaignSpec] = {}
+    copy_doc_errors: dict[str, str] = {}
+
+    if provider_name == "smartlead":
+        provider = smartlead.SmartleadProvider(dry_run=not args.apply)
+        if not provider.api_key:
+            print("SMARTLEAD_API_KEY not set (set -a && . ./.env && set +a)", file=sys.stderr)
+            return 2
+        try:
+            # `parse_lenient`, not `parse`: one malformed `### ` section
+            # must refuse exactly that campaign, never all 35 (WP12 review,
+            # 2026-09-15). Only a genuinely doc-wide failure — the file is
+            # unreadable, or a heading has no name at all — is fatal here;
+            # everything else becomes a per-row `copy:malformed_section`
+            # stop inside `copy_stage`, with a report still written.
+            specs, copy_doc_errors = copy_doc.parse_lenient(args.copy_doc)
+        except OSError as e:
+            print(f"could not read the copy doc {args.copy_doc}: {e}", file=sys.stderr)
+            return 2
+        except copy_doc.CopyDocError as e:
+            print(f"could not parse the copy doc {args.copy_doc}: {e}", file=sys.stderr)
+            return 2
+        for name, err in copy_doc_errors.items():
+            print(f"copy doc section {name!r} is malformed; that row will be "
+                  f"refused as copy:malformed_section: {err}", file=sys.stderr)
+    else:
+        # This branch is Instantly-only by design (10-smartlead-migration.md
+        # §1.6): it works on raw Instantly dicts (build_create_body,
+        # judge_check via view_from_instantly, _canonical_sequences), so it
+        # constructs InstantlyProvider directly rather than going through
+        # provider.get(), which could hand back a different vendor's client.
+        provider = InstantlyProvider(dry_run=not args.apply)
+        if not provider.api_key:
+            print("INSTANTLY_API_KEY not set (set -a && . ./.env && set +a)", file=sys.stderr)
+            return 2
 
     started = now_iso()
     try:
@@ -1333,26 +2483,52 @@ def main(argv: list[str] | None = None) -> int:
         print(f"could not read the Campaigns tab: {e}", file=sys.stderr)
         return 2
 
+    b1 = grid[0][COL_ID] if len(grid[0]) > COL_ID else ""
+    print(f"column B1 (instantly id header) is currently {b1!r}", file=sys.stderr)
+    if args.rename_b_header and args.apply and b1 != INSTANTLY_ID_HEADER:
+        write_id_cell(args.sheet, 1, INSTANTLY_ID_HEADER, column=ID_COLUMN)
+        print(f"renamed column B1 to {INSTANTLY_ID_HEADER!r}", file=sys.stderr)
+
+    if provider_name == "smartlead":
+        k1 = grid[0][COL_SMARTLEAD_ID] if len(grid[0]) > COL_SMARTLEAD_ID else ""
+        if args.apply:
+            refusal = refuse_unknown_k1(k1)
+            if refusal:
+                print(refusal, file=sys.stderr)
+                return 2
+            if k1 != SMARTLEAD_ID_HEADER:
+                write_id_cell(args.sheet, 1, SMARTLEAD_ID_HEADER, column=SMARTLEAD_ID_COLUMN)
+                print(f"wrote {SMARTLEAD_ID_HEADER!r} into column {SMARTLEAD_ID_COLUMN}1",
+                      file=sys.stderr)
+
     run = reconcile(provider, grid, apply=args.apply, sheet_id=args.sheet,
-                    log=lambda m: print(m, file=sys.stderr))
+                    log=lambda m: print(m, file=sys.stderr),
+                    provider_name=provider_name, specs=specs,
+                    variant_policy=args.variant_policy, content_copy=args.content_copy,
+                    copy_doc_errors=copy_doc_errors)
 
     _print_run(run.actions, run.checks, run.orphans, run.ignored)
     print("\n" + run.ledger.render())
 
     extra = {
+        "provider": provider_name,
+        "id_column": id_column(provider_name),
         "sheet": {"id": args.sheet, "tab": TAB, "rows": len(run.rows),
                   "blank_rows": run.blanks,
                   "bad_rows": len(run.rows) - len(run.actions)},
-        # `tab_id` is what column B holds (after an apply, what it now holds);
-        # `resolved_id` is the campaign this row already IS — null on a create,
-        # even when the tab still carries a shared id it is losing.
+        # `tab_id` is what the id column holds (after an apply, what it now
+        # holds); `resolved_id` is the campaign this row already IS — null on
+        # a create, even when the tab still carries a shared id it is losing.
         "plan": [{"row": a.row.row, "name": a.row.name, "action": a.action,
                   "tab_id": a.effective_id or None, "resolved_id": a.campaign_id,
-                  "current_name": a.current_name,
+                  "current_name": a.current_name, "instantly_id": a.row.instantly_id,
                   "source_row": a.source_row, "source_id": a.source_id,
                   "source_why": a.source_why, "stop": a.stop, "detail": a.detail,
                   "live": a.row.live, "required_vars": list(a.row.required_vars)}
                  for a in run.actions],
+        "copy": [{"row": a.row.row, "name": a.row.name, "stop": a.stop, "detail": a.detail}
+                 for a in run.actions if a.stop and a.stop.startswith("copy:")],
+        "incomplete": run.incomplete,
         "check": run.checks,
         "orphans": run.orphans,
         "ignored_campaigns": run.ignored,
