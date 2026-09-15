@@ -1,22 +1,29 @@
 """
-The 2026-09-15 catch-all correction, for the pinned cohort's five false
-positives and nothing else.
+The 2026-09-15 catch-all correction. Originally pinned to the cohort's five
+false positives; generalised the same day so it can also apply the sweep's
+findings (`2026-09-15-catchall-sweep.py`) to any other domain the same
+broken decider mislabelled — the correction logic is identical, only the
+domain list changed.
 
 WHY. Until 2026-09-15 `convention.probe_catch_all` decided "is this domain
 accept-all?" from `sumitr_mardy~email-verifier`'s own accept-all flag. On
-these five domains that flag said Yes while `vulnv~email-validator` —
-the actor the finder actually grades people with — rejected all fifteen
+the cohort's five domains that flag said Yes while `vulnv~email-validator`
+— the actor the finder actually grades people with — rejected all fifteen
 random 12-character garbage locals thrown at them as invalid
 (`2026-09-15-catchall-step0.json`). A server that rejects a mailbox nobody
-owns is not accept-all. So the five companies carry `catch_all = Yes` in
+owns is not accept-all. So those companies carried `catch_all = Yes` in
 Attio, every person the finder resolved at them was graded `Catch-all`
 off that company flag rather than off their own address, and the planner
-then capped each account at one send a cycle.
+then capped each account at one send a cycle. The dry sweep
+(`2026-09-15-catchall-sweep-dry.json`) ran the same garbage control over
+every OTHER company Attio held at `catch_all = Yes` and found the same
+false positive on all of them: 21 domains, garbage rejected on every one,
+33 Catch-all people who all re-verify valid.
 
-WHAT THIS DOES, on `--apply`, for these five domains only (Luka's outcome
-rule, 2026-09-15 23:15):
+WHAT THIS DOES, on `--apply`, for whichever domains it is given (Luka's
+outcome rule, 2026-09-15 23:15):
 
-  1. companies.catch_all = No on all five.
+  1. companies.catch_all = No on each one.
   2. every person at them whose `email_verification` is `Catch-all` is
      re-verified against vulnv — one check per address, one batched run —
      and rewritten Verified / Invalid / Unknown from vulnv's own verdict on
@@ -25,16 +32,27 @@ rule, 2026-09-15 23:15):
      what `tools/ingest/preflight.py:verification_age_days` reads to age a
      benched address.
 
-It writes `2026-09-15-catchall-correction.json` (two ledger stages,
-companies and people, both balanced) and prints before/after per domain.
+The domain list comes from one of three sources, in this order:
+  --domain <domain>          repeatable, an explicit list
+  --domains-from <path>      a sweep-dry report JSON; takes every domain
+                              whose `would_flip_to_no` is true
+  (neither given)            the original pinned cohort of five, unchanged
+
+It writes `<date>-<label>.json` (default label `catchall-correction`; pass
+`--label` to route a sweep-apply run to its own report) with two ledger
+stages, companies and people, both balanced, and prints before/after per
+domain.
 
 The reason vocabulary is defined here, not in `tools/finder/reasons.py`:
 this is a one-off correction of existing records, not a station in the
 five-station pipeline, and the pipeline's closed per-stage lists must not
 grow codes no station can ever emit.
 
-    python3 tools/finder/runs/2026-09-15-catchall-correction.py            # dry
-    python3 tools/finder/runs/2026-09-15-catchall-correction.py --apply     # writes
+    python3 tools/finder/runs/2026-09-15-catchall-correction.py            # dry, cohort of 5
+    python3 tools/finder/runs/2026-09-15-catchall-correction.py --apply     # writes, cohort of 5
+    python3 tools/finder/runs/2026-09-15-catchall-correction.py \\
+        --domains-from tools/finder/runs/2026-09-15-catchall-sweep-dry.json \\
+        --label catchall-sweep-apply                                       # dry, the 21 swept domains
 """
 from __future__ import annotations
 
@@ -55,14 +73,31 @@ from tools.ingest.attio import Attio                          # noqa: E402
 from tools.ingest.ledger import Ledger                        # noqa: E402
 from tools.ingest import report as report_mod                 # noqa: E402
 
-LABEL = 'catchall-correction'
-COHORT = [
+DEFAULT_LABEL = 'catchall-correction'
+DEFAULT_COHORT = [
     'renewinginc.com',
     'burkelycommunities.com',
     'tamresidential.com',
     'newportpacific.com',
     'koelbelco.com',
 ]
+
+
+def domains_from_sweep_report(path: str) -> list[str]:
+    """The domains a sweep-dry report proved should flip `catch_all` to
+    `No` — i.e. the ones whose garbage control failed. Reads
+    `report.would_flip_to_no` when present (the sweep already computed it);
+    otherwise falls back to filtering `report.domains` for
+    `would_flip_to_no: true`, so a differently-shaped report still works."""
+    with open(path) as f:
+        data = json.load(f)
+    inner = data.get('report') or {}
+    flip = inner.get('would_flip_to_no')
+    if flip is not None:
+        return list(flip)
+    return [row['domain'] for row in inner.get('domains') or []
+            if row.get('would_flip_to_no')]
+
 
 REASONS = {
     'companies': frozenset({
@@ -117,7 +152,24 @@ def main(argv: list[str]) -> int:
     ap.add_argument('--apply', action='store_true',
                     help='write to Attio (default: dry, read + verify only)')
     ap.add_argument('--cap-usd', type=float, default=1.0)
+    ap.add_argument('--domain', action='append', default=[],
+                    help='a domain to correct; repeatable')
+    ap.add_argument('--domains-from', default=None,
+                    help='a catchall-sweep-dry report JSON; corrects every '
+                         'domain whose would_flip_to_no is true')
+    ap.add_argument('--label', default=DEFAULT_LABEL,
+                    help='run label -> report filename <date>-<label>.json')
     args = ap.parse_args(argv)
+
+    if args.domain:
+        domains = list(dict.fromkeys(args.domain))
+    elif args.domains_from:
+        domains = domains_from_sweep_report(args.domains_from)
+    else:
+        domains = list(DEFAULT_COHORT)
+    if not domains:
+        print('[correction] no domains to correct — nothing to do', file=sys.stderr)
+        return 0
 
     cfg = load_config()
     budget = Budget(args.cap_usd, cfg['unit_cost_usd'])
@@ -129,11 +181,11 @@ def main(argv: list[str]) -> int:
     # ---- companies
 
     comp_stage = ledger.stage('companies')
-    comp_stage.arrive(list(COHORT))
+    comp_stage.arrive(list(domains))
 
     records: dict[str, dict] = {}
     company_rows: list[dict] = []
-    for domain in COHORT:
+    for domain in domains:
         record = attio.resolve_by('companies', 'domains', domain)
         if record is None:
             comp_stage.stop(domain, 'company:not_found')
@@ -155,7 +207,7 @@ def main(argv: list[str]) -> int:
         row['catch_all_after'] = 'No'
         comp_stage.pass_on(domain)
 
-    # ---- people: everyone at those five graded Catch-all
+    # ---- people: everyone at these domains graded Catch-all
 
     ids = {Attio.record_id(r): d for d, r in records.items()}
     linked = attio.referencing('people', 'company', list(ids),
@@ -163,7 +215,7 @@ def main(argv: list[str]) -> int:
 
     by_person_domain: dict[str, str] = {}
     catch_all_people: list[dict] = []
-    before_counts: dict[str, dict[str, int]] = {d: {} for d in COHORT}
+    before_counts: dict[str, dict[str, int]] = {d: {} for d in domains}
     for person in linked:
         domain = None
         for link in (person.get('values') or {}).get('company') or []:
@@ -209,7 +261,7 @@ def main(argv: list[str]) -> int:
                 verdicts[email.strip().lower()] = _vulnv_verdict(rows.get(email.strip().lower()))
 
     people_rows: list[dict] = []
-    after_counts: dict[str, dict[str, int]] = {d: dict(before_counts[d]) for d in COHORT}
+    after_counts: dict[str, dict[str, int]] = {d: dict(before_counts[d]) for d in domains}
 
     for person, email in checkable:
         pid = Attio.record_id(person)
@@ -257,10 +309,12 @@ def main(argv: list[str]) -> int:
 
     ended = report_mod.now_iso()
     extra = {
-        'why': ('sumitr_mardy~email-verifier called all five accept-all; vulnv '
-                'rejected all 15 garbage locals on the same five. Not catch-all. '
-                'See 2026-09-15-catchall-step0.json.'),
-        'cohort': COHORT,
+        'why': (f"sumitr_mardy~email-verifier's accept-all flag mislabelled these "
+                f"{len(domains)} domain(s) catch-all; vulnv's garbage-address "
+                "control rejected every garbage local it was sent on the same "
+                "domains. Not catch-all. See 2026-09-15-catchall-step0.json "
+                "(cohort) and 2026-09-15-catchall-sweep-dry.json (sweep)."),
+        'domains': domains,
         'companies': company_rows,
         'people': people_rows,
         'before_counts': before_counts,
@@ -269,14 +323,14 @@ def main(argv: list[str]) -> int:
         'budget': budget.to_dict(),
     }
     path, report = report_mod.write_report(
-        tool='finder', label=LABEL, ledger=ledger, started=started, ended=ended,
+        tool='finder', label=args.label, ledger=ledger, started=started, ended=ended,
         cost=budget.to_dict(), applied=args.apply, extra=extra)
 
     # ---- print
 
     mode = 'APPLIED' if args.apply else 'DRY'
-    print(f'\n[{mode}] catch-all correction, cohort of {len(COHORT)}\n')
-    width = max(len(d) for d in COHORT)
+    print(f'\n[{mode}] catch-all correction, {len(domains)} domain(s)\n')
+    width = max(len(d) for d in domains)
     print(f'{"domain".ljust(width)}  catch_all      people before                people after')
     for row in company_rows:
         d = row['domain']
