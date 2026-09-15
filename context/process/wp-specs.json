@@ -248,6 +248,11 @@
       "campaign_format": "plain text for all 35 campaigns (locked at creation; no HTML unsubscribe link)",
       "api_key_env": "SMARTLEAD_API_KEY",
       "decided": "2026-09-16 05:15"
+    },
+    "approvals_2026-09-16": {
+      "WP12": "apply approved by Luka 05:30 once WP11 --smoke passes: create all 35 campaigns in Smartlead (plain text, copy verbatim, delays converted); never activate",
+      "WP13": "apply approved by Luka 05:30: connect accounts (CSV bulk via API: email, first_name, last_name, smtp_host, smtp_port, smtp_user, smtp_password, imap_host, imap_port, imap_user, imap_password; OAuth-only accounts via the browser), warmup on, BCC crm@naironai.com on every account, one shared pool on every campaign, staggered schedules; never activate a campaign",
+      "cutover": "leads and activation only on the cutover go"
     }
   }
 }
