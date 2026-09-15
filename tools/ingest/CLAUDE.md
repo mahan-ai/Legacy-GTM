@@ -1719,6 +1719,41 @@ check keys off whether an account has a FRESH close this run, never off
 the stored field alone, precisely so a stale value never wrongly skips a
 real release.
 
+**2026-09-16 update — the caveat above is fixed, not just documented.**
+`account_state.account_view` now filters out any enrollment whose
+`outcome == 'Never sent'` (`NEVER_SENT_OUTCOME`) before computing
+activity/recency, active-person, or interest_status at all — such a row
+contributes no In sequence, no Engaged, no Cooling, no last-touch, exactly
+as if it did not exist; the account's state falls through to its other
+enrollments or reads Available. This is a narrow, deliberate exception to
+"outcome never confirms activity" (module docstring): `Never sent` only
+ever *discards* a row, it never *keeps one alive* that recency would
+otherwise drop, so the `test_account_state_stale_active_is_not_in_sequence`
+regression still holds untouched. `tools/planner/accounts.py` calls
+`account_state.account_view` directly (no duplicated state logic there),
+so `accounts:not_available` picks up the fix for free. Proven live: after
+the orchestrator's `enrollment_repair --apply` landed on the pinned cohort
+(confirmed by two independent read-only checks —
+`tools/ingest/runs/2026-09-15-enrollment-repair-cohort-recheck.json` and
+`-dry-2.json`, both finding all 55 enrollments already
+`outcome='Never sent'`), a planner dry run on the same cohort
+(`tools/planner/runs/2026-09-15-cohort-after-repair.json`, `--label
+cohort-after-repair`) read the accounts stage as `arrived 25 / passed 25 /
+stopped 0` — the 22 previously-stuck accounts now compute Available/other,
+no 2026-09-22 wait needed. Tests: `test_account_state_never_sent_is_ignored`
+in `test_account_state.py`.
+Separately checked and left alone (out of this fix's allowed files):
+`tools/planner/fill.py`'s `tried_use_cases` reads EVERY enrollment
+matching a person, `Never sent` included, to decide which use-case tokens
+they've "already tried" (consumed by `route.py`'s
+`r.use_case not in pick.tried_use_cases` gate) — a person whose only
+attempt at a use case closed `Never sent` would still read as having tried
+it and never get routed there again, even though nothing was ever sent.
+Not fixed here (fill.py is not in this work package's file list); flagged
+for whoever owns fill.py next. `screen.py`'s own enrollment index already
+excludes it correctly — it queries only `outcome in ("Active", "Paused")`,
+so a `Never sent` row is never fetched into that blocking index at all.
+
 ## docs/
 
 | File | What it is |
