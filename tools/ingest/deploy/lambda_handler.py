@@ -25,6 +25,7 @@ import os
 import time
 import traceback
 import urllib.parse
+import urllib.request
 import uuid
 
 import boto3
@@ -49,20 +50,54 @@ FUNCTION = os.environ.get("AWS_LAMBDA_FUNCTION_NAME", "")
 # environment, and the dispatch path needs SMARTLEAD_API_KEY — same
 # standing hazard already written up here and in tools/ingest/CLAUDE.md for
 # SENDING_PROVIDER: deploy.sh's `aws lambda update-function-configuration
-# --environment "$ENVVARS"` REPLACES the whole environment on every deploy,
-# and $ENVVARS does not list either one, so a value set by hand on the
-# Lambda survives only until the next deploy, which silently wipes it back
-# to unset. Not fixed here — deploy.sh is outside this package's file list.
-# Review fix (2026-09-15, high): the wipe itself is still not fixed (still
-# deploy.sh's file), but its blast radius is now bounded — a missing
-# SMARTLEAD_WEBHOOK_SECRET answers a Smartlead webhook 500 (retried), never
-# the 401 a bad signature gets (permanent, never retried). Before this fix
-# the wipe was silent AND permanent: every delivery from the moment of the
-# next deploy was lost with nothing to distinguish it from a genuine bad
-# signer. See `http()`'s webhook route, below.
+# --environment "$ENVVARS"` REPLACES the whole environment on every deploy.
+# Decision (2026-09-15 23:51, context/process/decisions.md): `deploy.sh`'s
+# `$ENVVARS` now lists all three of `SMARTLEAD_API_KEY`,
+# `SMARTLEAD_WEBHOOK_SECRET` and `SLACK_WEBHOOK_URL`, so a value set by hand
+# on the Lambda now survives a redeploy instead of being silently wiped —
+# the wipe hazard this comment used to describe is resolved for these three
+# vars specifically (other vars not yet in `$ENVVARS` can still be wiped).
+# Review fix (2026-09-15, high), now superseded by the decision above: a
+# missing `SMARTLEAD_WEBHOOK_SECRET` used to answer a Smartlead webhook 500
+# (retried), distinct from the 401 a bad signature gets (permanent, never
+# retried). That distinction is gone because the 500 path itself is gone —
+# `events.verify_webhook_request` now treats "no secret configured" as a
+# supported auth mode (token-only, or unverified-signature), never a
+# misconfiguration — see that function's docstring and `http()`'s webhook
+# route, below.
 
 s3 = boto3.client("s3")
 lam = boto3.client("lambda")
+
+# Slack notifier (goal item 3, 2026-09-15 23:51 decision): install a real
+# notifier only when SLACK_WEBHOOK_URL is configured. `events.SLACK_NOTIFIER`
+# stays None (its own default) when the var is unset — `events.notify_slack`
+# already treats that as "no notifier installed" and routes the message to
+# the durable Attio-task follow-up instead, exactly as before this existed.
+SLACK_WEBHOOK_URL = os.environ.get("SLACK_WEBHOOK_URL", "")
+
+
+def _slack_notify(text: str) -> bool:
+    """POSTs `{"text": text}` to the incoming-webhook URL. Never raises —
+    `events.notify_slack` already wraps any notifier call in try/except, but
+    this stays defensive on its own so a bad response body or a network
+    hiccup can never surface as an unhandled exception on the webhook path.
+    Never logs the URL (it's a bearer credential in this scheme)."""
+    try:
+        req = urllib.request.Request(
+            SLACK_WEBHOOK_URL,
+            data=json.dumps({"text": text}).encode(),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=5) as resp:
+            return 200 <= resp.status < 300
+    except Exception:
+        return False
+
+
+if SLACK_WEBHOOK_URL:
+    events_mod.SLACK_NOTIFIER = _slack_notify
 
 
 class S3SeenStore:
@@ -300,17 +335,21 @@ def http(event: dict) -> dict:
     #      heyreach are UNVERIFIED SOURCES BY DESIGN (neither vendor signs
     #      its webhooks); it returns True for them unchanged and they reach
     #      step 5 exactly as before. smartlead is the one source that
-    #      actually checks a signature, and now returns one of THREE
-    #      things, never conflated (review fix, 2026-09-15, high): True
-    #      (verified), False (a genuine bad signature — 401, NEVER 200:
-    #      Smartlead treats 4xx as a permanent failure with no retry,
-    #      which is the correct outcome for a bad signer), or None
-    #      (SMARTLEAD_WEBHOOK_SECRET missing from this Lambda's own
-    #      environment — a misconfiguration, not a bad signer, and a 500
-    #      so Smartlead's retry can recover once the secret is restored,
-    #      rather than the same permanent-failure 401 a bad signature
-    #      gets). Never log the signature or the secret — only the
-    #      source and whether a signature header was even present.
+    #      actually checks a signature. Decision (2026-09-15 23:51,
+    #      context/process/decisions.md): this now returns a plain bool,
+    #      never None — a missing SMARTLEAD_WEBHOOK_SECRET is a SUPPORTED
+    #      auth mode (Smartlead's signing-secret source is undocumented),
+    #      not a misconfiguration to 500 on. False is still ALWAYS a 401
+    #      (Smartlead treats 4xx as a permanent failure with no retry, the
+    #      correct outcome for a request that failed to prove who sent
+    #      it) — a secret genuinely configured that Smartlead fails to
+    #      match, or that carries no signature header at all. True passes
+    #      through under one of four modes; `events.webhook_auth_flag`
+    #      names WHICH one (`events:token_only_auth` /
+    #      `events:signature_unverified` / `None` when a configured secret
+    #      verified normally) so every run report shows it. Never log the
+    #      signature or the secret — only the source and whether a
+    #      signature header was even present.
     #   5. only now does the body get parsed as JSON.
     #   6. handed to events.handle, inside the existing try/except — the
     #      except still returns 200 with the error in the body, because a
@@ -320,7 +359,8 @@ def http(event: dict) -> dict:
     #      so that in-memory dedupe alone cannot catch a genuine retry —
     #      a SEPARATE invocation minutes later, per Smartlead's own retry
     #      schedule. `WEBHOOK_SEEN_STORE` (`S3SeenStore`, above) is the
-    #      state that actually outlives one invocation.
+    #      state that actually outlives one invocation. `auth_flag=auth_flag`
+    #      rides along too, so `events.handle` can put it on the ledger.
     # `run_dispatch_job` needs no further change: it already goes through
     # `sending_provider.get()`.
     if path.startswith("/webhook/") and method == "POST":
@@ -330,29 +370,26 @@ def http(event: dict) -> dict:
         headers = {str(k).lower(): v for k, v in (event.get("headers") or {}).items()}
         raw = events_mod.raw_body(event)
         verified = events_mod.verify_webhook_request(source, headers, raw)
-        if verified is None:
-            # Review fix (2026-09-15, high): SMARTLEAD_WEBHOOK_SECRET is
-            # absent from THIS invocation's environment — most likely
-            # deploy.sh's documented hazard (tools/ingest/CLAUDE.md §3):
-            # `aws lambda update-function-configuration --environment`
-            # replaces the whole environment on every deploy, and
-            # $ENVVARS never lists this var, so a value set by hand
-            # survives only until the next unrelated deploy. This is a
-            # MISCONFIGURATION, never a bad signature, and must never
-            # answer the same 401 a bad signer gets: Smartlead treats 4xx
-            # as a permanent failure with no retry, so a 401 here would
-            # silently and permanently drop every webhook from the
-            # moment the secret went missing, indistinguishable in the
-            # logs from a genuine bad signer. 500 instead — a 5xx IS
-            # retried, so restoring the secret still recovers whatever
-            # arrives inside Smartlead's own retry window.
-            print(f"webhook {source}: SMARTLEAD_WEBHOOK_SECRET is not set in "
-                  "this Lambda's environment - failing 500 (retried), never 401")
-            return reply(500, {"error": "webhook secret not configured"})
         if not verified:
             print(f"webhook {source}: bad signature "
                   f"(signature header present: {'x-smartlead-signature' in headers})")
             return reply(401, {"error": "bad signature"})
+        # Decision (2026-09-15 23:51, context/process/decisions.md): a
+        # missing SMARTLEAD_WEBHOOK_SECRET is no longer a misconfiguration —
+        # it's a supported auth mode (the `?k=` URL token alone, checked
+        # above this whole block, is still the first gate for every
+        # source). The old `if verified is None: return 500` branch is
+        # gone; `verify_webhook_request` never returns None any more.
+        # `webhook_auth_flag` records WHICH mode this delivery came in
+        # under, so every report shows it, without changing whether the
+        # request is let through.
+        auth_flag = events_mod.webhook_auth_flag(source, headers)
+        if auth_flag == "events:signature_unverified":
+            # This is how we'll learn Smartlead signs, once it does: never
+            # print the signature value itself, only that one arrived.
+            print(f"webhook {source}: signature header present but no "
+                  "SMARTLEAD_WEBHOOK_SECRET configured - accepted on the "
+                  "URL token alone, signature not verified")
         try:
             payload = json.loads(raw or b"{}")
         except ValueError:
@@ -360,7 +397,7 @@ def http(event: dict) -> dict:
         try:
             result = handle_event(source, payload, Attio(dry_run=False),
                                   event_id=headers.get("x-request-id"), headers=headers,
-                                  seen_store=WEBHOOK_SEEN_STORE)
+                                  seen_store=WEBHOOK_SEEN_STORE, auth_flag=auth_flag)
         except Exception as e:
             # Always 200. A 500 makes the provider retry forever on a payload
             # we will never parse; the error belongs in our logs, not in a

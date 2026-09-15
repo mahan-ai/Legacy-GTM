@@ -60,8 +60,9 @@ URL actually delivers: `requestContext.http`, `queryStringParameters`,
 | `wp14-lambda-url-base64.json` | the SAME bytes, base64-encoded | `true` | same good signature | `True` — `raw_body` on this file must equal `raw_body` on the plain file byte-for-byte |
 | `wp14-lambda-url-badsig.json` | the same plain body | `false` | `webhook_hmac_bad.json`'s signature (one hex character flipped) | `False` |
 | `wp14-lambda-url-reserialised.json` | `json.dumps(json.loads(body), indent=2)` — same JSON object, different whitespace and key order | `false` | the ORIGINAL good signature | `False` — this is the fixture that proves why the raw bytes are never round-tripped through `json.loads`/`json.dumps` before the HMAC check: re-serialising a byte-identical-looking payload changes the bytes the signature was computed over, and a verifier that parses-then-reserialises before checking would wrongly pass a payload that never actually matched |
+| `wp14-lambda-url-nosig.json` | same plain body | `false` | absent entirely (no `x-smartlead-signature` key) | Depends on `SMARTLEAD_WEBHOOK_SECRET`: `False` when a secret IS configured (a configured secret means every delivery must sign), `True` when it is not (token-only auth — `webhook_auth_flag` returns `events:token_only_auth` for this one) — see the 2026-09-15 23:51 decision in `context/process/decisions.md` |
 
-All four share `x-request-id: wp14-req-100` and
+All five share `x-request-id: wp14-req-100` and
 `queryStringParameters.k: wp14-url-secret` (the outer `?k=` gate — checked
 before any of this, by the Lambda, not by `verify_webhook_request` itself,
 which only ever answers the signature question).

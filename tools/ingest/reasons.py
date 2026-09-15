@@ -295,7 +295,21 @@ EVENT_FLAGS = {'events': frozenset({
     # not-yet-seen and processed normally. Visible so an S3 outage on the
     # dedupe path shows up somewhere, rather than only as a silent
     # occasional double-apply.
-    'events:seen_store_unreachable'})}
+    'events:seen_store_unreachable',
+    # 2026-09-15 23:51 decision (context/process/decisions.md): Smartlead's
+    # signing-secret source is undocumented, so the webhook route runs in
+    # one of two modes below the `?k=` URL-token gate. Both are pass-through
+    # (never a stop) — they exist so every report shows WHICH mode a
+    # delivery came in under, not to block anything.
+    'events:token_only_auth',      # no SMARTLEAD_WEBHOOK_SECRET configured,
+                                    # no signature header either: the URL
+                                    # token is the only authentication.
+    'events:signature_unverified', # no SMARTLEAD_WEBHOOK_SECRET configured,
+                                    # but a signature header arrived anyway
+                                    # (this is how we'll learn Smartlead
+                                    # signs) — accepted on the URL token,
+                                    # the signature itself is never checked.
+    })}
 
 # ---------------------------------------------------------------- smoke
 # `tools.ingest.smartlead --smoke` resolves the 14 open questions in

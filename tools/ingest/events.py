@@ -1011,8 +1011,18 @@ def handle_smartlead(sink: EventSink, stage, rid: str, payload: dict,
 def handle(source: str, payload: dict, attio: Attio, *, ledger: Ledger | None = None,
            report: bool = False, label: str | None = None,
            event_id: str | None = None, headers: dict | None = None,
-           seen_store: object | None = None) -> dict:
+           seen_store: object | None = None, auth_flag: str | None = None) -> dict:
     """Apply one event to Attio, ledgered (context/process/e2e-tests.md).
+
+    `auth_flag` is the `events:*` flag (if any) `webhook_auth_flag` computed
+    for this delivery — `events:token_only_auth` or
+    `events:signature_unverified`, both from the 2026-09-15 23:51 decision
+    on Smartlead webhook auth modes. Recorded here, not at
+    `verify_webhook_request`'s call site, because flagging a row on the
+    ledger needs `rid` — the very thing this function computes. Only ever
+    set on a freshly-arrived row (never on an already-seen duplicate: that
+    row never calls `stage.arrive` on this ledger at all, so there is
+    nothing here for `stage.flag` to attach it to).
 
     Builds its own single-stage `Ledger` when `ledger` isn't passed in, and
     defaults `report=False`: a webhook is one event, and writing a run
@@ -1123,6 +1133,9 @@ def handle(source: str, payload: dict, attio: Attio, *, ledger: Ledger | None = 
         try:
             stage.arrive(rid)
             duplicate = False
+            if auth_flag:
+                stage.flag(rid, auth_flag,
+                           detail="smartlead webhook: no SMARTLEAD_WEBHOOK_SECRET configured")
         except LedgerError:
             # WP6b review fix: "Providers retry, and both send duplicates in
             # normal operation" (module docstring) — and `--replay` (below)
@@ -1267,7 +1280,12 @@ def raw_body(http_event: dict) -> bytes:
     return body.encode("utf-8")
 
 
-def verify_webhook_request(source: str, headers: dict, raw: bytes) -> bool | None:
+def _smartlead_signature_present(headers: dict) -> bool:
+    lowered = {str(k).lower(): v for k, v in (headers or {}).items()}
+    return bool(lowered.get("x-smartlead-signature"))
+
+
+def verify_webhook_request(source: str, headers: dict, raw: bytes) -> bool:
     """The Lambda's one-line signature gate. Instantly and HeyReach are
     unchanged and unverified today — gated by the `?k=` shared secret only —
     so any source outside `VERIFIED_SOURCES` reads True here without
@@ -1279,42 +1297,88 @@ def verify_webhook_request(source: str, headers: dict, raw: bytes) -> bool | Non
     `verify_webhook` only ever reads `SMARTLEAD_WEBHOOK_SECRET` and the
     request itself.
 
-    Review fix (2026-09-15, high): a missing `SMARTLEAD_WEBHOOK_SECRET` is
-    now `None`, never folded into the same `False` a bad signature
-    returns. Before this fix `SmartleadProvider.verify_webhook` returned
-    False for BOTH "no secret configured" and "signature doesn't match",
-    and the Lambda turned any False into a 401 — indistinguishable from a
-    bad signer. `deploy/deploy.sh` wipes `SMARTLEAD_WEBHOOK_SECRET` off the
-    Lambda's environment on every unrelated deploy (tools/ingest/CLAUDE.md
-    §3, a documented, not-yet-fixed hazard in a file outside this
-    package's list); with the old return value, the very next deploy after
-    someone set the secret by hand silently and PERMANENTLY 401'd every
-    Smartlead delivery — Smartlead treats 4xx as a no-retry permanent
-    failure, so nothing was ever recoverable, and the failure mode was
-    invisible: it reads in the logs exactly like a bad signer, never like
-    a missing config. The check reads the same environment variable
-    `SmartleadProvider.verify_webhook` reads, ahead of calling it, so a
-    missing secret is caught here and never has to reach that call at all.
-    Missing header or mismatched signature (a secret genuinely IS
-    configured) still return False, exactly as
-    `SmartleadProvider.verify_webhook` documents ("a missing secret or
-    signature header is a FAILURE, never a silent bypass") — this only
-    splits out the ONE sub-case that is a config problem, not a signer
-    problem.
+    Decision (2026-09-15 23:51, `context/process/decisions.md`): Smartlead's
+    signing-secret source is undocumented — no create-webhook request or
+    response field, no UI screen, names where it comes from — so a Lambda
+    with no `SMARTLEAD_WEBHOOK_SECRET` set is the NORMAL state today, not a
+    misconfiguration to 500 on. The `?k=<WEBHOOK_SECRET>` URL token (checked
+    by the Lambda ahead of this function, for every source) is the standing
+    first gate; this function only ever adds a second, Smartlead-specific
+    check on top of it, in one of four modes:
 
-    The caller (`deploy/lambda_handler.py`) must answer each outcome
-    differently: True passes through, False is ALWAYS a 401 (Smartlead
-    treats 4xx as a permanent failure with no retry — correct for a
-    request that failed to prove who sent it), and None is a 500 — a
-    misconfigured Lambda should be retried once fixed, never permanently
-    dropped like a bad signer.
+        secret set   + signature present -> HMAC verify; mismatch is False
+        secret set   + signature absent  -> False (a configured secret means
+                                             every delivery must carry one)
+        secret unset + signature absent  -> True (token-only auth; the
+                                             caller flags
+                                             `events:token_only_auth` via
+                                             `webhook_auth_flag`, below)
+        secret unset + signature present -> True (the signature is NOT
+                                             checked — there is no secret to
+                                             check it against — but the
+                                             caller flags
+                                             `events:signature_unverified` and
+                                             logs that a signature arrived
+                                             with no secret configured; this
+                                             is how we will learn Smartlead
+                                             signs, once it does)
+
+    Review fix superseded (2026-09-15, high): an earlier revision of this
+    function returned `None` for "secret not configured" so the Lambda could
+    answer 500 (retried) instead of the 401 a bad signature gets — necessary
+    back when a missing secret was always a config problem. It no longer is:
+    the decision above makes "no secret" a supported, expected auth mode,
+    so there is nothing to retry-on-fix. `None` is never returned; every
+    outcome for every source is now a plain bool, and the Lambda's old
+    `if verified is None: return 500` branch is gone
+    (`deploy/lambda_handler.py`). `deploy.sh` still wipes
+    `SMARTLEAD_WEBHOOK_SECRET` off the Lambda's environment on every
+    unrelated deploy (tools/ingest/CLAUDE.md §3) — that hazard is unchanged,
+    but its blast radius is now "silently falls back to token-only mode,
+    flagged on every report" rather than "every delivery permanently 401s".
+
+    A missing signature header while a secret IS configured, and a mismatched
+    signature, both still return False — a secret genuinely configured means
+    Smartlead is expected to sign, and the Lambda answers False with a 401
+    exactly as before (Smartlead treats 4xx as a permanent failure with no
+    retry, correct for a request that failed to prove who sent it).
     """
     if source not in VERIFIED_SOURCES:
         return True
-    if not os.environ.get("SMARTLEAD_WEBHOOK_SECRET"):
-        return None
+    secret = os.environ.get("SMARTLEAD_WEBHOOK_SECRET")
+    if not secret:
+        # No secret configured: the URL token alone authenticates, whether
+        # or not a signature header happens to be present (see
+        # `webhook_auth_flag`, which records which of those two it was).
+        return True
+    if not _smartlead_signature_present(headers):
+        return False
     from .smartlead import SmartleadProvider
     return SmartleadProvider(api_key="", dry_run=True).verify_webhook(headers, raw)
+
+
+def webhook_auth_flag(source: str, headers: dict) -> str | None:
+    """Which `events:*` flag (informational only — never a stop) records HOW
+    a delivery was authenticated, for the ledger/every run report. Kept
+    separate from `verify_webhook_request` on purpose: that function answers
+    ONE question (let this through or not), this one answers a different
+    one (which of the two secret-unset modes was it) — folding them together
+    would make the pass/fail return value carry two meanings at once.
+
+    Only `"smartlead"` (today's one `VERIFIED_SOURCES` member) ever returns
+    non-`None`: every other source authenticates on the `?k=` URL token
+    alone, with no secondary mode to record. Returns `None` too when a
+    `SMARTLEAD_WEBHOOK_SECRET` IS configured — the HMAC check is the real
+    gate then, and a verified signature is the unremarkable, expected case,
+    nothing to flag.
+    """
+    if source not in VERIFIED_SOURCES:
+        return None
+    if os.environ.get("SMARTLEAD_WEBHOOK_SECRET"):
+        return None
+    if _smartlead_signature_present(headers):
+        return "events:signature_unverified"
+    return "events:token_only_auth"
 
 
 # ───────────────────────────────────────────────────────────────── selftest
@@ -2215,37 +2279,63 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
     _check("a bytes body is returned untouched",
            raw_body({"body": b"already-bytes"}) == b"already-bytes", failures)
 
-    # ---- 16. verify_webhook_request ----
-    print("smartlead: verify_webhook_request (#16)")
+    # ---- 16. verify_webhook_request / webhook_auth_flag ----
+    # The four auth modes from the 2026-09-15 23:51 decision
+    # (context/process/decisions.md), each exercised once here:
+    #   secret set   + signature present -> HMAC verify (good and bad)
+    #   secret set   + signature absent  -> False
+    #   secret unset + signature absent  -> True, events:token_only_auth
+    #   secret unset + signature present -> True, events:signature_unverified
+    print("smartlead: verify_webhook_request / webhook_auth_flag (#16)")
     hmac_fixture = load_fixture("webhook_hmac.json")
     lambda_badsig = load_fixture("wp14-lambda-url-badsig.json")
     lambda_reser = load_fixture("wp14-lambda-url-reserialised.json")
+    lambda_nosig = load_fixture("wp14-lambda-url-nosig.json")
     prior_webhook_secret = os.environ.pop("SMARTLEAD_WEBHOOK_SECRET", None)
     try:
         os.environ["SMARTLEAD_WEBHOOK_SECRET"] = hmac_fixture["secret"]
-        _check("plain body, good signature -> True",
+        _check("secret set, plain body, good signature -> True",
                verify_webhook_request("smartlead", lambda_plain["headers"],
                                       raw_body(lambda_plain)) is True, failures)
-        _check("base64-decoded body, good signature -> True",
+        _check("secret set, base64-decoded body, good signature -> True",
                verify_webhook_request("smartlead", lambda_b64["headers"],
                                       raw_body(lambda_b64)) is True, failures)
-        _check("bad signature -> False",
+        _check("secret set, bad signature -> False",
                verify_webhook_request("smartlead", lambda_badsig["headers"],
                                       raw_body(lambda_badsig)) is False, failures)
-        _check("re-serialised body (same JSON, different bytes), original signature -> False",
+        _check("secret set, re-serialised body (same JSON, different bytes), "
+               "original signature -> False",
                verify_webhook_request("smartlead", lambda_reser["headers"],
                                       raw_body(lambda_reser)) is False, failures)
+        _check("secret set, no signature header at all -> False",
+               verify_webhook_request("smartlead", lambda_nosig["headers"],
+                                      raw_body(lambda_nosig)) is False, failures)
+        _check("secret set -> webhook_auth_flag is None (HMAC is the real gate)",
+               webhook_auth_flag("smartlead", lambda_plain["headers"]) is None, failures)
         _check("source 'instantly' is always True, secret set or not",
                verify_webhook_request("instantly", {}, b"") is True, failures)
+        _check("source 'instantly' never carries an auth flag",
+               webhook_auth_flag("instantly", {}) is None, failures)
         del os.environ["SMARTLEAD_WEBHOOK_SECRET"]
-        # Review fix (2026-09-15, high): missing secret -> None, not False.
-        # None and False must reach the caller as different HTTP statuses
-        # (500 vs 401) — folding them back into one value here would silently
-        # reopen the exact bug this fix closes.
-        _check("no SMARTLEAD_WEBHOOK_SECRET in the environment -> None "
-               "(misconfiguration, never the same False a bad signature gets)",
+        # Decision (2026-09-15 23:51): no SMARTLEAD_WEBHOOK_SECRET is a
+        # SUPPORTED mode, not a misconfiguration — verify_webhook_request
+        # never returns None any more (the old 500-on-missing-secret path is
+        # gone from the Lambda). The URL token alone authenticates; which of
+        # the two secret-unset shapes a delivery took is recorded by
+        # webhook_auth_flag, not by verify_webhook_request's return value.
+        _check("no secret, signature header present -> True (token-only, "
+               "signature not checked)",
                verify_webhook_request("smartlead", lambda_plain["headers"],
-                                      raw_body(lambda_plain)) is None, failures)
+                                      raw_body(lambda_plain)) is True, failures)
+        _check("no secret, signature header present -> events:signature_unverified",
+               webhook_auth_flag("smartlead", lambda_plain["headers"])
+               == "events:signature_unverified", failures)
+        _check("no secret, no signature header -> True (token-only)",
+               verify_webhook_request("smartlead", lambda_nosig["headers"],
+                                      raw_body(lambda_nosig)) is True, failures)
+        _check("no secret, no signature header -> events:token_only_auth",
+               webhook_auth_flag("smartlead", lambda_nosig["headers"])
+               == "events:token_only_auth", failures)
         _check("source 'instantly' is still True with no secret at all",
                verify_webhook_request("instantly", {}, b"") is True, failures)
     finally:
@@ -2253,6 +2343,27 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
             os.environ.pop("SMARTLEAD_WEBHOOK_SECRET", None)
         else:
             os.environ["SMARTLEAD_WEBHOOK_SECRET"] = prior_webhook_secret
+
+    # ---- 16b. handle()'s auth_flag actually lands on the ledger ----
+    # `webhook_auth_flag`'s string is only useful if a report ever shows it
+    # — this proves `handle(auth_flag=...)` puts it on the `events` stage
+    # as a flag (never a stop) on the row it authenticated.
+    print("smartlead: handle(auth_flag=...) reaches the ledger (#16b)")
+    auth_flag_led = Ledger("ingest", vocabulary=EVENT_REASONS, flag_vocabulary=EVENT_FLAGS)
+    handle("smartlead", load_fixture("event_email_sent.json"), sl_fake,
+          ledger=auth_flag_led, event_id="wp14-auth-flag-token-only",
+          auth_flag="events:token_only_auth")
+    handle("smartlead", load_fixture("event_email_sent.json"), sl_fake,
+          ledger=auth_flag_led, event_id="wp14-auth-flag-sig-unverified",
+          auth_flag="events:signature_unverified")
+    auth_flag_stage = next(s for s in auth_flag_led.to_dict() if s["name"] == "events")
+    auth_flag_reasons = {f["reason"] for f in auth_flag_stage["flags"]}
+    _check("events:token_only_auth landed on the events stage as a flag",
+           "events:token_only_auth" in auth_flag_reasons, failures)
+    _check("events:signature_unverified landed on the events stage as a flag",
+           "events:signature_unverified" in auth_flag_reasons, failures)
+    _check("neither auth-mode flag stopped its row (both rows passed)",
+           auth_flag_stage["stopped"] == [], failures)
 
     # ---- 17. the irreversible-action guard, asserted rather than trusted ----
     # Each banned call name is built by concatenation on purpose: writing

@@ -1,0 +1,17 @@
+{
+  "requestContext": {
+    "http": {
+      "method": "POST",
+      "path": "/webhook/smartlead"
+    }
+  },
+  "queryStringParameters": {
+    "k": "wp14-url-secret"
+  },
+  "headers": {
+    "x-request-id": "wp14-req-100",
+    "content-type": "application/json"
+  },
+  "body": "{\"event_type\":\"EMAIL_SENT\",\"campaign_id\":4001,\"lead_email\":\"dana@examplepm.com\",\"to_email\":\"dana@examplepm.com\",\"sequence_number\":1,\"event_timestamp\":\"2026-09-16T05:10:00.000Z\"}",
+  "isBase64Encoded": false
+}
