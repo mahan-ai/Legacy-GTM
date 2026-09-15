@@ -25,10 +25,19 @@ the bench and are consumed 25 accounts at a time from here on.
 | 5 | Routing table is sane | `python3 -m tools.ingest.campaign_reconcile` | nothing | `tools/ingest/runs/<date>-campaign-reconcile-*.json` |
 | 6 | Dispatch, dry | `python3 -m tools.ingest.dispatch execute <routing.json>` (pre-flight runs inside) | nothing | `tools/ingest/runs/<date>-dispatch-*.json` |
 | 7 | **Luka's go** | `python3 -m tools.ingest.dispatch execute <routing.json> --apply --planner-run <id>` | leads into Instantly, enrollments, sweep_state, sheet E column | same |
+| 8 | Activate what received leads | for every campaign in the dispatch report's `needs_activation`: `activate_campaign` (Instantly MCP) or POST `/campaigns/{id}/activate`; verify status 1 | campaign status | ledger entry per activation |
 
 Steps 1 and 2 run with `--apply` in WP8: writing found people to Attio is the
 system's normal function (rule 4 in `README.md`), not a send. Steps 3 to 6
 are dry. Step 7 only on the word "go" in the thread, recorded in the ledger.
+
+## Push, then activate
+
+Instantly refuses to activate a campaign with no leads, and any PATCH pauses an
+active campaign. So a new campaign is a Draft until its first push; pre-flight
+flags it (`preflight:draft_needs_activation`) instead of failing it, dispatch
+lists it under `needs_activation`, and the go step activates exactly those
+campaigns after the push. Dispatch never activates anything itself.
 
 ## What "green" means
 

@@ -129,3 +129,13 @@ truthiness and a canonical (delay, subject, body) projection; and **any PATCH
 to a campaign, even a name-only rename, pauses it** — re-activate after
 editing a live campaign (podcast was paused twice this way: WP6a's pool
 PATCH and the 09-15 rename).
+
+### Model tail, proven agent-runnable (2026-09-15)
+
+The research chain ran end to end on three real podcast picks with subagents
+doing the model work: intake 3 → discover 3 (Exa) → identify 3 → tier 3 →
+write 3 → judge 3 (one rewrite for opener diversity) → stamp 3 (dry). Run:
+`tools/research/runs/2026-09-15-b1-rehearsal-2`. Two defects found and fixed
+on the way: the tier rule never ran after `ingest identify`, and `prepare`
+exited 0 silently when it wrote no prompts. The rehearsal of 2026-09-15 is the
+reference for what a green hook stage looks like.
