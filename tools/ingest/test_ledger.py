@@ -120,11 +120,15 @@ def test_ledger_law() -> None:
     check("None reason raises",
           raises(lambda: no_reason2.stop('n2', None)), 'no reason is not a reason')
 
-    # flag() never changes balance and rejects an unknown flag.
-    flagged = Stage('screen', REASONS['screen'], FLAGS['screen'])
+    # flag() never changes balance and rejects an unknown flag. Scratch
+    # vocabularies, on purpose: since WP6b the real `screen` stage only
+    # flags (a suppressed row is written, then stopped at `queue`), so its
+    # REASONS entry is empty and this test must not lean on it.
+    flagged = Stage('screen', frozenset({'screen:scratch_stop'}),
+                    frozenset({'gate:new_company', 'gate:size_unknown'}))
     flagged.arrive(['p', 'q'])
     flagged.pass_on('p')
-    flagged.stop('q', 'screen:do_not_contact')
+    flagged.stop('q', 'screen:scratch_stop')
     flagged.flag('p', 'gate:new_company')
     flagged.flag('p', 'gate:size_unknown')  # a row may carry several flags
     check("flag does not affect balance", flagged.balance(), None)
