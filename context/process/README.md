@@ -58,3 +58,4 @@ All decisions with their date: `decisions.md`.
 - **Proposed**: my suggestion, not yet decided by Luka.
 
 10. **Batches of 25 accounts, no more** (Luka, 2026-09-15). The day's KPI is the P per lane in the planner sheet; the loop works it 25 accounts at a time and repeats until E reaches P or supply runs out. Never a bigger batch, however far behind the KPI.
+11. **Four emailable people per account, about 100 contacts per batch** (Luka, 2026-09-15). A batch that pushes 21 is a defect, not a supply fact: the finder keeps enough candidates and the loop refills every picked account to 4 before dispatch.
