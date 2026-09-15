@@ -1,0 +1,49 @@
+{
+  "date": "2026-09-16",
+  "label": "smartlead-webhook-repoint",
+  "context": "Repoint the Smartlead workspace webhook subscription (id 855794) from the blocked Lambda Function URL to the newly-deployed Vercel proxy, per decisions.md 2026-09-16 00:23 entry and context/research/smartlead-webhooks-2026-09-15.md's confirmation that the singular route family (PUT /webhook/update/{id}) is real and the plural family 404s.",
+  "route_used": "PUT https://server.smartlead.ai/api/v1/webhook/update/855794?api_key=<redacted>",
+  "route_choice": "update route exists and worked on the first call (200, {\"ok\":true,\"data\":[1]}) - no fallback to create-new+delete-old was needed.",
+  "request_body_sent": {
+    "webhook_url": "https://gtm-ingest.vercel.app/api/webhook?source=smartlead&k=<redacted>",
+    "name": "gtm-hub attio ingress",
+    "association_type": "user",
+    "event_type_map": {
+      "EMAIL_SENT": true,
+      "EMAIL_REPLY": true,
+      "EMAIL_BOUNCE": true,
+      "LEAD_UNSUBSCRIBED": true,
+      "LEAD_CATEGORY_UPDATED": true,
+      "CAMPAIGN_STATUS_CHANGED": true
+    },
+    "note": "Same name and event_type_map as the original 2026-09-16 create (tools/ingest/runs/2026-09-16-smartlead-webhook-subscribe.json); only webhook_url changed, from the Lambda Function URL to the Vercel proxy URL."
+  },
+  "response_status": 200,
+  "response_body": {
+    "ok": true,
+    "data": [
+      1
+    ]
+  },
+  "verification": {
+    "route": "GET https://server.smartlead.ai/api/v1/webhook/855794?api_key=<redacted>",
+    "before": {
+      "id": 855794,
+      "webhook_url_host": "wjuq2blptbd7leovnhzijxvwsm0yshlx.lambda-url.us-east-1.on.aws",
+      "webhook_url_redacted": "https://wjuq2blptbd7leovnhzijxvwsm0yshlx.lambda-url.us-east-1.on.aws/webhook/smartlead?k=<redacted>",
+      "updated_at": "2026-09-15T20:21:07.642Z"
+    },
+    "after": {
+      "id": 855794,
+      "webhook_url_host": "gtm-ingest.vercel.app",
+      "webhook_url_redacted": "https://gtm-ingest.vercel.app/api/webhook?source=smartlead&k=<redacted>",
+      "event_type_map_unchanged": true,
+      "association_type_unchanged": "user (user_id 651020 present, client_id/email_campaign_id null)",
+      "name_unchanged": "gtm-hub attio ingress",
+      "updated_at": "2026-09-15T20:28:09.587Z"
+    },
+    "result": "PASS - stored URL host is gtm-ingest.vercel.app"
+  },
+  "id": 855794,
+  "stored_host": "gtm-ingest.vercel.app"
+}

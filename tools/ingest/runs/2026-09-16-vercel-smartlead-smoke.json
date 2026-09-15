@@ -1,0 +1,217 @@
+{
+  "date": "2026-09-16",
+  "label": "vercel-smartlead-smoke",
+  "context": "Deploying tools/web-uploader with new smartlead webhook.ts route so Smartlead deliveries can enter via the Vercel proxy, per context/process/decisions.md 2026-09-16 00:23 entry.",
+  "step1_env_check": {
+    "command": "vercel env ls production",
+    "project": "nairon-ai/gtm-ingest",
+    "required_names": [
+      "AWS_ACCESS_KEY_ID",
+      "AWS_SECRET_ACCESS_KEY",
+      "AWS_REGION",
+      "WEBHOOK_SECRET",
+      "APP_PASSWORD",
+      "INGEST_FUNCTION"
+    ],
+    "present": [
+      "AWS_ACCESS_KEY_ID",
+      "AWS_SECRET_ACCESS_KEY",
+      "AWS_REGION",
+      "WEBHOOK_SECRET",
+      "APP_PASSWORD",
+      "INGEST_FUNCTION"
+    ],
+    "missing": [],
+    "result": "pass"
+  },
+  "step2_deploy": {
+    "command": "vercel --prod --yes",
+    "deployment_id": "dpl_938mLVb8sLzLB5e55NeNZegAyfPH",
+    "deployment_url": "https://gtm-ingest-9srf947in-nairon-ai.vercel.app",
+    "target": "production",
+    "status": "READY",
+    "build": "success, no errors",
+    "vercel_ls_prod_confirms_ready": true,
+    "vercel_inspect_aliases": [
+      "https://gtm-ingest.vercel.app",
+      "https://gtm-ingest-nairon-ai.vercel.app"
+    ],
+    "alias_check_result": "pass - both production aliases point at the new deployment"
+  },
+  "step3_smoke": {
+    "endpoint": "https://gtm-ingest.vercel.app/api/webhook?source=smartlead&k=<redacted>",
+    "fixture_used": "tools/ingest/fixtures/smartlead/wp14-lambda-url-nosig.json (body field extracted, Lambda event wrapper discarded)",
+    "body_sent": {
+      "event_type": "EMAIL_SENT",
+      "campaign_id": 4001,
+      "lead_email": "dana@examplepm.com",
+      "to_email": "dana@examplepm.com",
+      "sequence_number": 1,
+      "event_timestamp": "2026-09-16T05:10:00.000Z"
+    },
+    "requests": [
+      {
+        "n": 1,
+        "description": "nosig body, correct k, fresh X-Request-Id",
+        "request": {
+          "method": "POST",
+          "url": "https://gtm-ingest.vercel.app/api/webhook?source=smartlead&k=<redacted>",
+          "headers": {
+            "Content-Type": "application/json",
+            "X-Request-Id": "vercel-smoke-1789503948-1"
+          }
+        },
+        "expected": "200 with events:token_only_auth",
+        "actual_status": 200,
+        "actual_body": {
+          "ok": true,
+          "unknown_person": "dana@examplepm.com",
+          "event": "email_sent",
+          "id": "vercel-smoke-1789503948-1",
+          "ledger": [
+            {
+              "name": "events",
+              "arrived": 1,
+              "passed": 0,
+              "stopped": [
+                {
+                  "id": "vercel-smoke-1789503948-1",
+                  "reason": "events:unknown_person",
+                  "detail": "dana@examplepm.com"
+                }
+              ],
+              "flags": [
+                {
+                  "id": "vercel-smoke-1789503948-1",
+                  "reason": "events:token_only_auth",
+                  "detail": "smartlead webhook: no SMARTLEAD_WEBHOOK_SECRET configured"
+                }
+              ],
+              "seconds": 0.457
+            }
+          ]
+        },
+        "flag_match": "events:token_only_auth present - PASS"
+      },
+      {
+        "n": 2,
+        "description": "identical body, SAME X-Request-Id as request 1 (duplicate/replay proof)",
+        "request": {
+          "method": "POST",
+          "url": "https://gtm-ingest.vercel.app/api/webhook?source=smartlead&k=<redacted>",
+          "headers": {
+            "Content-Type": "application/json",
+            "X-Request-Id": "vercel-smoke-1789503948-1"
+          }
+        },
+        "expected": "duplicate no-op",
+        "actual_status": 200,
+        "actual_body": {
+          "ok": true,
+          "duplicate": true,
+          "note": "event id 'vercel-smoke-1789503948-1' already delivered before this invocation; not reprocessed",
+          "id": "vercel-smoke-1789503948-1",
+          "ledger": [
+            {
+              "name": "events",
+              "arrived": 0,
+              "passed": 0,
+              "stopped": [],
+              "flags": [],
+              "seconds": 0
+            }
+          ]
+        },
+        "dedupe_proof": "PASS - second delivery with same X-Request-Id returned duplicate:true, ledger arrived:0 (no re-apply, no double count)"
+      },
+      {
+        "n": 3,
+        "description": "wrong k (bad webhook secret)",
+        "request": {
+          "method": "POST",
+          "url": "https://gtm-ingest.vercel.app/api/webhook?source=smartlead&k=<redacted-wrong-value>",
+          "headers": {
+            "Content-Type": "application/json",
+            "X-Request-Id": "vercel-smoke-<ts>-wrongk"
+          }
+        },
+        "expected": "401",
+        "actual_status": 401,
+        "actual_body": {
+          "error": "unauthorized"
+        },
+        "result": "PASS - rejected at the ?k= outer gate before Lambda invocation"
+      },
+      {
+        "n": 4,
+        "description": "correct k, bad X-Smartlead-Signature (sha256=deadbeef), new X-Request-Id",
+        "request": {
+          "method": "POST",
+          "url": "https://gtm-ingest.vercel.app/api/webhook?source=smartlead&k=<redacted>",
+          "headers": {
+            "Content-Type": "application/json",
+            "X-Request-Id": "vercel-smoke-1789503959-badsig",
+            "X-Smartlead-Signature": "sha256=deadbeef"
+          }
+        },
+        "expected": "200 with events:signature_unverified",
+        "actual_status": 200,
+        "actual_body": {
+          "ok": true,
+          "unknown_person": "dana@examplepm.com",
+          "event": "email_sent",
+          "id": "vercel-smoke-1789503959-badsig",
+          "ledger": [
+            {
+              "name": "events",
+              "arrived": 1,
+              "passed": 0,
+              "stopped": [
+                {
+                  "id": "vercel-smoke-1789503959-badsig",
+                  "reason": "events:unknown_person",
+                  "detail": "dana@examplepm.com"
+                }
+              ],
+              "flags": [
+                {
+                  "id": "vercel-smoke-1789503959-badsig",
+                  "reason": "events:signature_unverified",
+                  "detail": "smartlead webhook: no SMARTLEAD_WEBHOOK_SECRET configured"
+                }
+              ],
+              "seconds": 0.791
+            }
+          ]
+        },
+        "flag_match": "events:signature_unverified present - PASS"
+      }
+    ],
+    "note_on_unknown_person": "The fixture's lead_email (dana@examplepm.com) has no matching Attio person record, so events:unknown_person also stops the row on every request - expected, not a failure; the flags asked for by the run plan (token_only_auth, signature_unverified) are both present as required. SMARTLEAD_WEBHOOK_SECRET is still unset in the Lambda's environment as of this run, which is why every delivery lands in one of the two unsigned-auth modes rather than a verified-signature path.",
+    "cloudwatch_logs": {
+      "log_group": "/aws/lambda/gtm-ingest",
+      "region": "us-east-1",
+      "window": "last 10 minutes from run time",
+      "filter_pattern": "webhook",
+      "lines_matched": [
+        {
+          "timestamp": 1789503960059,
+          "message": "webhook smartlead: signature header present but no SMARTLEAD_WEBHOOK_SECRET configured - accepted on the URL token alone, signature not verified"
+        }
+      ],
+      "note": "Only the signature_unverified path logs an explicit warning line matching 'webhook'; the token_only_auth, duplicate, and 401 paths produce no equivalent console output in this Lambda, which is expected (401 never reaches the Lambda at all - rejected by webhook.ts's own ?k= gate)."
+    },
+    "cloudwatch_report_lines": {
+      "filter_pattern": "REPORT",
+      "count_in_window": 4,
+      "note": "4 REPORT lines in the 10-minute window; 3 correspond to this smoke run's Lambda invocations (request 1, request 2, request 4 - request 3's 401 never reached the Lambda), 1 earlier invocation (timestamp 1789503456709) predates the smoke test and is unrelated.",
+      "lines": [
+        "REPORT RequestId: 43e1c374-6fca-4c3b-85c8-11d8f3908b68 Duration: 2.02 ms Billed Duration: 610 ms Memory Size: 2048 MB Max Memory Used: 102 MB Init Duration: 607 (pre-smoke, unrelated)",
+        "REPORT RequestId: 5ff131b1-b3f9-4245-a668-e16f71463bce Duration: 573.56 ms Billed Duration: 1181 ms Memory Size: 2048 MB Max Memory Used: 106 MB (request 1)",
+        "REPORT RequestId: 3c4752ce-36bf-4c5f-9fd1-01d4ec668299 Duration: 49.95 ms Billed Duration: 50 ms Memory Size: 2048 MB Max Memory Used: 106 MB (request 2, duplicate - fast path)",
+        "REPORT RequestId: eb95ffba-fe3f-4ab5-b820-7c3c561ef2f7 Duration: 837.04 ms Billed Duration: 838 ms Memory Size: 2048 MB Max Memory Used: 106 MB (request 4)"
+      ]
+    }
+  },
+  "overall_result": "PASS - deploy live, both aliases confirmed, all four smoke outcomes matched expectations, dedupe proven, CloudWatch confirms Lambda invocations and the signature_unverified warning line."
+}
