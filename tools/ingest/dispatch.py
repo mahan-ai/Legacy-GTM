@@ -293,13 +293,26 @@ def _email_ok(person: dict) -> bool:
             and bool(_email(person)))
 
 
+# Enrollments written before the 2026-09-15 rename still carry the old
+# campaign names; their last token must mean the same use case as the tab's,
+# or a person who sat in `PM/2026-09/podcast-invite` would be offered the
+# podcast lane again as if new.
+LEGACY_USE_CASE = {
+    "podcast-invite": "podcast",
+    "advisor-invite": "mentorship",
+    "dom-owner-report": "owner-report",
+}
+
+
 def use_case_token(campaign_name: str | None) -> str | None:
     """`Ops/l3/ops-leader/11-250/triage-escalation` -> `triage-escalation`.
     Close-era names ("PM list all in one") have no slash and yield None —
-    history from before the naming convention can't block anything."""
+    history from before the naming convention can't block anything. Legacy
+    lane names map through LEGACY_USE_CASE."""
     if not campaign_name or "/" not in campaign_name:
         return None
-    return campaign_name.rstrip("/").rsplit("/", 1)[-1].strip().lower() or None
+    token = campaign_name.rstrip("/").rsplit("/", 1)[-1].strip().lower() or None
+    return LEGACY_USE_CASE.get(token, token) if token else None
 
 
 def cannot_go(person: dict, company: dict | None, tried: set[str],

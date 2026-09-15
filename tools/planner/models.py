@@ -193,6 +193,7 @@ class PersonPick:
     tried_use_cases: frozenset[str]
     person: dict
     company: dict
+    slice_derived: bool = False  # slice computed at fill time, not read off the record
 
     @property
     def ledger_id(self) -> str:
@@ -202,6 +203,7 @@ class PersonPick:
         """JSON-safe primitives only — never the raw `person`/`company`
         objects, which is what `<date>-plan.json` actually serialises."""
         return {
+            'slice_derived': self.slice_derived,
             'record_id': self.record_id,
             'account_id': self.account_id,
             'name': self.name,

@@ -959,7 +959,25 @@ def test_gate_fixture_all_codes_reachable() -> None:
           "p-fx-ca-a" in all_stopped_ids, False)
 
 
+
+def test_placeholder_copy_fails_the_campaign() -> None:
+    """A content campaign cloned by campaign_reconcile carries COPY PENDING
+    until its copy is approved; judge_campaign must refuse it outright."""
+    from .preflight import judge_campaign
+    campaign = {
+        "id": "c-placeholder", "name": "content/Ops/L2/Manager/11-250/content", "status": 0,
+        "text_only": True, "bcc_list": ["crm@naironai.com"], "email_list": ["a@x.com"],
+        "sequences": [{"steps": [{"type": "email", "delay": 0, "variants": [
+            {"subject": "COPY PENDING", "body": "<div>COPY PENDING — see the draft</div>"}]}]}],
+    }
+    out = judge_campaign("c-placeholder", campaign, None)
+    check("placeholder copy: campaign is not ok", out["ok"], False)
+    check("placeholder copy: the failure names it",
+          any("COPY PENDING" in f for f in out["failures"]), True)
+
+
 TESTS = (
+    test_placeholder_copy_fails_the_campaign,
     test_verification_age_days,
     test_judge_lead_no_gates_unchanged,
     test_judge_lead_account_state,

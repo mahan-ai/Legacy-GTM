@@ -143,6 +143,23 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
             if spent.get(d.lane, 0) < d.planned:
                 _ledger_safe(errors, demand_stage.flag, d.ledger_id, 'demand:capped_by_supply')
 
+        # A slice derived at fill time becomes the person's slice on record
+        # under --apply (the same merge research.stamp_hook_status uses), so
+        # the next plan and the account's active_slices read it back.
+        derived = [p for p in picks if p.slice_derived]
+        slice_writes = []
+        for p in derived:
+            written, err = False, None
+            if apply:
+                try:
+                    attio.merge('people', p.record_id, {'slice': p.slice})
+                    written = True
+                except Exception as e:  # never let a write kill the plan
+                    err = str(e)[:200]
+            slice_writes.append({'record_id': p.record_id, 'slice': p.slice,
+                                 'written': written, 'error': err})
+        say(f'node 4: {len(derived)} slice(s) derived' + (' and written' if apply else ' (dry)'))
+
         # ------------------------------------------------------------ node 5
         say(f'node 5: routing {len(picks)} pick(s)')
         routed, table = route.route_picks(picks, rows, route_stage)
@@ -220,6 +237,7 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
     # -------------------------------------------------------------- report
     ended = now_iso()
     extra = {
+        'slice_writes': slice_writes,
         'accounts_requested': accounts,
         'accounts_suggested': accounts_suggested,
         'accounts_picked': len(picked),

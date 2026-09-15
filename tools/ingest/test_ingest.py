@@ -377,6 +377,12 @@ def test_dispatch_assign() -> None:
     # Close-era names have no slash — history from before the convention must
     # not block anything, or nobody contacted pre-migration is routable.
     check("legacy name yields no token", use_case_token("PM list all in one"), None)
+    check("pre-rename podcast name maps to the tab's use case",
+          use_case_token("PM/2026-09/podcast-invite"), "podcast")
+    check("pre-rename advisor name maps to mentorship",
+          use_case_token("PM/2026-09/advisor-invite"), "mentorship")
+    check("pre-rename dom-owner-report maps to owner-report",
+          use_case_token("Leasing/l2/manager/11-250/dom-owner-report"), "owner-report")
     check("empty name yields no token", use_case_token(None), None)
 
     a = ("cid-a", "speed-to-lead")
@@ -776,7 +782,7 @@ def test_preflight_campaign() -> None:
     check("clean ok", (j["ok"], j["failures"]), (True, []))
     check("clean checks", all(j["checks"].values()), True)
     check("clean facts", (j["token"], j["uses_hook"], j["delays"], j["senders"]),
-          ("podcast-invite", True, [3, 5, 0], 2))
+          ("podcast", True, [3, 5, 0], 2))
 
     j = judge(_campaign(status=0))
     check("draft fails", (any("Draft" in f for f in j["failures"]), j["checks"]["status"]),
@@ -1219,7 +1225,7 @@ def test_dispatch_gate() -> None:
           [("referencing", "campaign_enrollments", ["p-a", "p-b"])])
     check("history: tokens and ids parse",
           (h["p-a"]["tokens"], h["p-a"]["campaign_ids"], h["p-b"]["tokens"]),
-          ({"podcast-invite"}, {"cid-old"}, set()))
+          ({"podcast"}, {"cid-old"}, set()))
     attio, inst, log = fakes()
     check("history: nobody wanted, no read", (dispatcher(attio, inst)._history(set()), attio.batches),
           ({}, []))

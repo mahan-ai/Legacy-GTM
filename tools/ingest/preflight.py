@@ -38,6 +38,7 @@ from .reasons import ACCOUNT_STATE_TO_GATE_CODE
 
 EM_DASH = "\u2014"          # written as the escape so this file never contains one
 HOOK_VAR = "outreach_hook"
+COPY_PENDING = "COPY PENDING"
 SENDABLE_STATUS = {1: "Active", 2: "Paused"}
 STATUS_NAME = {0: "Draft", 1: "Active", 2: "Paused", 3: "Completed",
                4: "Running Subsequences", -99: "Account Suspended",
@@ -183,6 +184,12 @@ def judge_campaign(cid: str, campaign: dict | None,
             failures["copy"].append(f"step 1 variant {variant_no} has an empty subject")
         if EM_DASH in text:
             failures["copy"].append(f"em dash in step {step_no} variant {variant_no} {kind}")
+        if COPY_PENDING in text:
+            # campaign_reconcile clones a content campaign with this
+            # placeholder until its copy is approved; nobody may be pushed
+            # into it (2026-09-15, all 35 tab rows live).
+            failures["copy"].append(
+                f"placeholder copy (COPY PENDING) in step {step_no} variant {variant_no} {kind}")
 
     out["uses_hook"] = HOOK_VAR in copy_variables(campaign)
     for k in CHECKS:

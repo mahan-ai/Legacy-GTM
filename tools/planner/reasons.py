@@ -54,7 +54,7 @@ FLAGS = {
     # accounts`'s `stage.arrive(companies)`), so a person id flagged there
     # raises `LedgerError: ... flagged but never arrived`. See `accounts.
     # flag_unqueued`'s docstring.
-    'fill': frozenset({'fill:catch_all_used', 'fill:not_in_queue'}),
+    'fill': frozenset({'fill:catch_all_used', 'fill:not_in_queue', 'fill:slice_derived'}),
     'route': frozenset({'route:multi_use_case', 'route:segment_merged'}),
     'research': frozenset({'research:already_approved'}),
     'writeback': frozenset({'writeback:overwrote'}),

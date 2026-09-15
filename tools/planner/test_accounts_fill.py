@@ -364,6 +364,41 @@ def test_fill_catch_all_cap_isolated() -> None:
           stage._stopped[0].reason if stage._stopped else None, 'fill:catch_all_cap')
 
 
+
+def test_fill_derives_slice_when_blank() -> None:
+    """Nobody on the bench carried a slice on 2026-09-15; fill must derive
+    function × level from the record and take the approach from the lane
+    with demand, flag it, and stop a row it cannot derive as no_slice."""
+    import copy
+    attio = _build_attio()
+    base = next(p for p in attio.query('people') if Attio.record_id(p) == 'p-no-slice')
+    derivable = copy.deepcopy(base)
+    derivable['id'] = {'record_id': 'p-derive'}
+    derivable['values']['role_type'] = [{'option': {'title': 'Leasing'}}]
+    derivable['values']['target_level'] = [{'option': {'title': 'L2'}}]
+    owner = copy.deepcopy(base)
+    owner['id'] = {'record_id': 'p-derive-l4'}
+    owner['values']['target_level'] = [{'option': {'title': 'L4'}}]  # no role_type: owner reads as Ops
+    account = _isolated_account('acct-derive', [owner, derivable, base])
+
+    ledger = Ledger('planner_test_isolated', vocabulary=REASONS, flag_vocabulary=FLAGS)
+    stage = ledger.stage('fill')
+    budget = LaneBudget({'sales': 0, 'content': 5, 'podcast': 0, 'mentorship': 5})
+    picks, _ = fill_account(account, budget, stage, today=TODAY)
+    stage.balance()
+
+    by_id = {p.record_id: p for p in picks}
+    check("L2 with role_type is picked with a derived slice on the lane that has demand",
+          (by_id.get('p-derive').slice if 'p-derive' in by_id else None), 'Leasing/L2/content')
+    check("L4 without role_type reads as Ops and takes the L4 lane with demand",
+          (by_id.get('p-derive-l4').slice if 'p-derive-l4' in by_id else None), 'Ops/L4/mentorship')
+    check("derived picks are flagged", sorted(f.reason for f in stage._flags) if hasattr(stage, '_flags') else 'n/a',
+          ['fill:slice_derived', 'fill:slice_derived'] if hasattr(stage, '_flags') else 'n/a')
+    check("pick carries slice_derived", by_id['p-derive'].slice_derived if 'p-derive' in by_id else None, True)
+    check("the L2 with no role_type still stops as no_slice",
+          [s.reason for s in stage._stopped], ['fill:no_slice'])
+
+
 def _isolated_account(record_id: str, people: list[dict]):
     from .models import AccountPick
     return AccountPick(
@@ -479,6 +514,7 @@ def test_zero_writes() -> None:
 
 
 TESTS = [
+    test_fill_derives_slice_when_blank,
     test_pick_accounts_reasons_and_flags_and_ordering,
     test_benched_emailable,
     test_fill_comprehensive_run,

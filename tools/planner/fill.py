@@ -21,6 +21,7 @@ from datetime import date
 from tools.ingest.attio import Attio
 from tools.ingest import account_state
 from tools.ingest.dispatch import use_case_token
+from tools.ingest.enrich import FUNCTION as ROLE_FUNCTION
 
 from . import reasons
 from .models import (
@@ -88,6 +89,24 @@ def candidates(account) -> list[dict]:
         return (LEVEL_RANK.get(level, 9), verified_rank, -verified_at.toordinal(),
                 Attio.record_id(person))
     return sorted(account.people, key=key)
+
+
+def derive_slice(person: dict, budget) -> tuple[str | None, str | None, str | None]:
+    """(function, level, approach) for a person with no slice on record.
+    Function from role_type through enrich's FUNCTION table; an L4 with no
+    usable role_type is an owner and reads as Ops. Approach = the first lane
+    valid for the level (LANE_FOR_LEVEL order) with demand left, else the
+    first valid lane so the row goes on to stop as no_lane_demand rather than
+    no_slice. Pure."""
+    level = Attio.value(person, 'target_level')
+    role = Attio.value(person, 'role_type')
+    function = ROLE_FUNCTION.get(role) if role else None
+    if not function and level == 'L4':
+        function = 'Ops'
+    lanes = LANE_FOR_LEVEL.get(level, ())
+    remaining = budget.remaining()
+    approach = next((lane for lane in lanes if remaining.get(lane, 0) > 0), lanes[0] if lanes else None)
+    return function, level, approach
 
 
 def fill_account(account, budget: LaneBudget, stage, *, today: date
@@ -158,6 +177,20 @@ def fill_account(account, budget: LaneBudget, stage, *, today: date
 
         slice_value = Attio.value(person, 'slice')
         function, level, approach = parse_slice(slice_value)
+        derived = False
+        if not slice_value:
+            # The bench was never worked, so nobody wrote a slice: 0 of
+            # 2,174 people at ICP accounts carried one on 2026-09-15. The
+            # slice is function × level × approach; the first two are facts
+            # on the record (role_type via enrich's FUNCTION table,
+            # target_level), the approach is THIS plan's decision — the
+            # first lane valid for the level that still has demand. The
+            # derived slice is flagged, carried on the pick, and written to
+            # the person under --apply (run.py), so tomorrow reads it back.
+            function, level, approach = derive_slice(person, budget)
+            if function and level and approach:
+                slice_value = f'{function}/{level}/{approach}'
+                derived = True
         if not slice_value or not (function and level and approach):
             stage.stop(rid, 'fill:no_slice')
             continue
@@ -202,6 +235,8 @@ def fill_account(account, budget: LaneBudget, stage, *, today: date
         if verification == 'Catch-all':
             catch_all_used += 1
             stage.flag(rid, 'fill:catch_all_used')
+        if derived:
+            stage.flag(rid, 'fill:slice_derived')
 
         picks.append(PersonPick(
             record_id=rid,
@@ -220,6 +255,7 @@ def fill_account(account, budget: LaneBudget, stage, *, today: date
             tried_use_cases=tried_use_cases(rid, account.enrollments),
             person=person,
             company=account.company,
+            slice_derived=derived,
         ))
 
     return picks, reverify_candidates
