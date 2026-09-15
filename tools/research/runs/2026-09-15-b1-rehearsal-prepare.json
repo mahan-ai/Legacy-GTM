@@ -1,0 +1,77 @@
+{
+ "tool": "research",
+ "run_id": "2026-09-15-b1-rehearsal-prepare",
+ "label": "b1-rehearsal-prepare",
+ "started": "2026-09-15T09:01:26Z",
+ "ended": "2026-09-15T09:01:36Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "intake",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "17f60baa-719d-4f1d-ac4b-601ae6a5026e",
+     "reason": "intake:no_city",
+     "detail": ""
+    },
+    {
+     "id": "202d9039-0b73-45d5-809c-4059ebf10b90",
+     "reason": "intake:no_city",
+     "detail": ""
+    },
+    {
+     "id": "f3f04a33-48ee-4251-9d37-31193097a5ad",
+     "reason": "intake:no_city",
+     "detail": ""
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "discover",
+   "arrived": 3,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "17f60baa-719d-4f1d-ac4b-601ae6a5026e",
+     "reason": "discover:credits_exhausted",
+     "detail": "{\"requestId\":\"d7ee098f6e4a6cb6a7ca723c23557bd5\",\"error\":\"You have exceeded your credits limit. Please top up to keep using Exa at dashboard.exa.ai\",\"tag\":\"NO_MORE_CREDITS\"}"
+    },
+    {
+     "id": "202d9039-0b73-45d5-809c-4059ebf10b90",
+     "reason": "discover:credits_exhausted",
+     "detail": "{\"requestId\":\"d7ee098f6e4a6cb6a7ca723c23557bd5\",\"error\":\"You have exceeded your credits limit. Please top up to keep using Exa at dashboard.exa.ai\",\"tag\":\"NO_MORE_CREDITS\"}"
+    },
+    {
+     "id": "f3f04a33-48ee-4251-9d37-31193097a5ad",
+     "reason": "discover:credits_exhausted",
+     "detail": "{\"requestId\":\"d7ee098f6e4a6cb6a7ca723c23557bd5\",\"error\":\"You have exceeded your credits limit. Please top up to keep using Exa at dashboard.exa.ai\",\"tag\":\"NO_MORE_CREDITS\"}"
+    }
+   ],
+   "flags": [],
+   "seconds": 1.483
+  }
+ ],
+ "cost": {
+  "exa_searches": 0,
+  "exa_usd": 0.0
+ },
+ "timings": {
+  "total_seconds": 1.483,
+  "by_stage": {
+   "intake": 0.0,
+   "discover": 1.483
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "by_status": {
+   "stopped": 3
+  },
+  "dig_list": []
+ }
+}

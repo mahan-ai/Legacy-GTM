@@ -29,6 +29,22 @@ actually needs them, so this CLI stays usable — `stamp`, `report`, and the
 intake/discover half of `prepare` — before those units land. Nothing here
 writes anywhere except `stamp --apply`; every other command is read-only by
 construction (no `--apply` flag exists on it to pass).
+
+`ingest identify` also runs the `tier` rule (tier.py) over every person it
+just moved to 'identified', in the same command and the same ledger — tier
+has no prompt/response of its own (reasons.RESEARCH_STAGES puts it right
+after identify), and nothing else in this CLI ever calls it, so skipping this
+step would leave every identified person stuck at status 'identified'
+forever: `prepare write`'s eligibility filter is status 'tiered', and angle
+assignment (angles.py) already happens inside `write.prepare()` itself, per
+person, once a batch is chunked — there is no separate 'angle' CLI stage to
+wire in.
+
+`prepare <stage>` never prints nothing: it prints every prompt path it wrote,
+or, when a stage's own eligibility filter leaves nobody to prepare, the
+stage's stop table (every person's current status, and every stopped
+person's reason) and exits 1 — a silent zero-prompt run is exactly the defect
+that hid the missing tier step above.
 """
 from __future__ import annotations
 
@@ -117,6 +133,42 @@ def _load_stage_module(name: str):
     return mod
 
 
+# The status `prepare <stage>` filters `state['people']` on — kept here, not
+# re-derived from each module, so a zero-prompt run can explain itself
+# without importing every stage module just to ask its docstring.
+_PREPARE_ELIGIBLE_STATUS = {'identify': 'researched', 'write': 'tiered', 'judge': 'written'}
+
+
+def _prepare_stop_table(stage_name: str, state: dict) -> str:
+    """`prepare <stage>` must never print nothing (see module docstring): when
+    a stage's eligibility filter matches zero people, this is what explains
+    why, in the same shape `Ledger.render()` uses for a ledger's own stopped
+    rows — one line per status this run's people are actually sitting at,
+    plus a reason breakdown for anyone already `status: 'stopped'`."""
+    required = _PREPARE_ELIGIBLE_STATUS.get(stage_name, '?')
+    by_status: dict[str, int] = {}
+    by_stop_reason: dict[str, int] = {}
+    for entry in (state.get('people') or {}).values():
+        status = entry.get('status', '')
+        by_status[status] = by_status.get(status, 0) + 1
+        if status == 'stopped':
+            reason = (entry.get('stop') or {}).get('reason') or '(no reason recorded)'
+            by_stop_reason[reason] = by_stop_reason.get(reason, 0) + 1
+
+    lines = [f"prepare {stage_name}: 0 prompts written "
+             f"(eligible status is '{required}') -- every person, by current status:"]
+    if not by_status:
+        lines.append("  (no people at all in this run)")
+    else:
+        for status, count in sorted(by_status.items()):
+            lines.append(f"  {status or '(blank)'}: {count}")
+    if by_stop_reason:
+        lines.append("  -- stopped, by reason --")
+        for reason, count in sorted(by_stop_reason.items()):
+            lines.append(f"    {reason}: {count}")
+    return "\n".join(lines)
+
+
 def cmd_prepare(args) -> int:
     lg = new_ledger()
     started = now_iso()
@@ -155,9 +207,10 @@ def cmd_prepare(args) -> int:
     # generating identify prompts for a stage the caller isn't ready for.
     if args.stage == 'discover':
         mod = None
+        paths: list[str] = []
     else:
         mod = _load_stage_module(args.stage)
-        mod.prepare(run, state, batch_size=args.batch_size)
+        paths = mod.prepare(run, state, batch_size=args.batch_size)
 
     run.save(state)
     ended = now_iso()
@@ -166,7 +219,23 @@ def cmd_prepare(args) -> int:
         started=started, ended=ended, applied=None,
         cost=state.get('cost', {}), extra=_summaries(state),
     )
-    print(lg.render())
+
+    # A stage that prepared prompts prints their paths; a stage that found
+    # nobody eligible prints why (see _prepare_stop_table) and exits 1 rather
+    # than looking indistinguishable from a clean, silent success.
+    zero_prompts = mod is not None and not paths
+    if zero_prompts:
+        print(_prepare_stop_table(args.stage, state))
+    else:
+        for path in paths:
+            print(path)
+
+    ledger_text = lg.render()
+    if ledger_text:
+        print(ledger_text)
+
+    if zero_prompts:
+        return 1
     return 0 if report['balanced'] else 1
 
 
@@ -188,6 +257,14 @@ def cmd_ingest(args) -> int:
         batch_count = len(state.get('batches', {}).get(mod.STAGE, []))
         responses = _load_responses(args.responses, batch_count)
         mod.ingest(run, state, responses, stage_obj)
+        if args.stage == 'identify':
+            # tier immediately follows identify (reasons.RESEARCH_STAGES) and
+            # nothing else in this CLI ever calls it — running it here, in
+            # the same ledger, is what makes the chain complete instead of a
+            # hidden manual step every identified person would otherwise
+            # need before `prepare write` could ever find them.
+            from . import tier as tier_mod
+            tier_mod.tier(state, lg.stage(tier_mod.STAGE))
     except Exception as e:
         error = f'{type(e).__name__}: {e}'
 

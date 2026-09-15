@@ -1,0 +1,61 @@
+{
+ "tool": "research",
+ "run_id": "2026-09-15-b1-rehearsal-2-prepare",
+ "label": "b1-rehearsal-2-prepare",
+ "started": "2026-09-15T09:02:40Z",
+ "ended": "2026-09-15T09:03:11Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "intake",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "17f60baa-719d-4f1d-ac4b-601ae6a5026e",
+     "reason": "intake:no_city",
+     "detail": ""
+    },
+    {
+     "id": "202d9039-0b73-45d5-809c-4059ebf10b90",
+     "reason": "intake:no_city",
+     "detail": ""
+    },
+    {
+     "id": "f3f04a33-48ee-4251-9d37-31193097a5ad",
+     "reason": "intake:no_city",
+     "detail": ""
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "discover",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 26.127
+  }
+ ],
+ "cost": {
+  "exa_searches": 15,
+  "exa_usd": 0.075
+ },
+ "timings": {
+  "total_seconds": 26.127,
+  "by_stage": {
+   "intake": 0.0,
+   "discover": 26.127
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "by_status": {
+   "researched": 3
+  },
+  "dig_list": []
+ }
+}

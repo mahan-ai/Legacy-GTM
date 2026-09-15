@@ -30,6 +30,9 @@ answer-key hygiene test against the real batch 4 file.
 """
 from __future__ import annotations
 
+import argparse
+import contextlib
+import io
 import json
 import os
 import sys
@@ -37,8 +40,10 @@ import tempfile
 
 from ..ingest.ledger import LedgerError, Stage
 from ..ingest.report import now_iso, write_report
+from . import __main__ as cli
 from . import discover as discover_mod
 from . import exa as exa_mod
+from . import state as state_mod
 from .exa import Exa, ExaCreditsExhausted, ExaError
 from .intake import detect_shape, enrich_from_attio, intake, parse_source
 from .reasons import FLAGS, REASONS, RESEARCH_STAGES
@@ -749,6 +754,138 @@ def test_answer_key_hygiene() -> None:
                   phrase in blob, False)
 
 
+# -------------------------------------------------- CLI wiring: identify -> tier -> write
+
+def _cli_person(key: str, *, status: str) -> dict:
+    """Matches `intake._fresh_person_entry`'s exact shape (see
+    test_judgment.py's `_entry`) — person facts nested under `entry['person']`,
+    pipeline fields at the top level."""
+    return {
+        'person': {
+            'key': key, 'name': f'Person {key}', 'company': 'Acme Co',
+            'domain': 'acme.com', 'title': 'CEO', 'city': 'Austin',
+            'email': f'{key}@acme.com', 'record_id': f'rec-{key}',
+            'lane': '', 'hook_status': '', 'target_level': 'L4',
+        },
+        'status': status,
+        'stop': {'stage': '', 'reason': '', 'detail': ''},
+        'pack': '', 'identity': '',
+        'artifact': {'url': '', 'kind': '', 'title': '', 'published': '',
+                     'what': '', 'theme': '', 'provenance': ''},
+        'tier': '', 'angle': '', 'hook': '', 'evidence': '', 'topic': '',
+        'judge': {'findings': [], 'verdict': '', 'rewritten': False},
+    }
+
+
+def test_identify_ingest_wires_tier_into_write_prepare() -> None:
+    """The 2026-09-15 rehearsal defect, reproduced and then proven fixed
+    through the REAL CLI commands (`cli.cmd_prepare` / `cli.cmd_ingest`),
+    never the bare stage modules: after `ingest identify` balanced 3/3,
+    every person in state.json was stuck at status 'identified' with
+    tier == '' and angle == '', because nothing ever called `tier.tier()` —
+    `prepare write` (eligible: status 'tiered') found nobody and printed
+    NOTHING while still exiting 0.
+
+    Walks identify-ingest -> tier -> angles -> write-prepare end to end, and
+    separately proves a stage prepare with nobody eligible now explains
+    itself (a printed stop table) and exits 1 instead of going silent."""
+    with tempfile.TemporaryDirectory() as tmp:
+        original_root = state_mod._default_root
+        state_mod._default_root = lambda: tmp
+        try:
+            run = open_run('wiring-test', root=tmp)
+            state = run.load()
+            state['label'] = run.label
+            state['run_id'] = run.run_id
+            keys = ['pw-1', 'pw-2', 'pw-3']
+            for key in keys:
+                state['people'][key] = _cli_person(key, status='researched')
+            run.save(state)
+
+            common = dict(from_=None, label=None, run=run.run_id,
+                          batch_size=10, max_searches=200,
+                          offline=False, no_attio=False)
+
+            # prepare identify: one batch of three, prompt path printed.
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = cli.cmd_prepare(argparse.Namespace(stage='identify', **common))
+            check('CLI-1 prepare identify exits 0', rc, 0)
+            check('CLI-1 prepare identify prints its prompt path',
+                  'identify-01.md' in buf.getvalue(), True)
+
+            # Hand-write the identify response the way a model subagent would
+            # — all three confirmed, artifact kind 'podcast'.
+            response = {
+                'stage': 'identify', 'batch': 1,
+                'people': [
+                    {'key': key, 'identity': 'confirmed', 'company_matches': True,
+                     'city_matches': True, 'title_matches': True,
+                     'artifact': {'url': f'https://acme.com/{key}', 'kind': 'podcast',
+                                  'title': 'T', 'published': '2026-01-01',
+                                  'what': 'w', 'theme': 'a theme', 'provenance': 'p'},
+                     'notes': ''}
+                    for key in keys
+                ],
+            }
+            with open(run.response_path('identify', 1), 'w') as f:
+                json.dump(response, f)
+
+            # ingest identify: must ALSO advance every row past 'identified'
+            # to 'tiered' with a real tier — the fix under test.
+            buf2 = io.StringIO()
+            with contextlib.redirect_stdout(buf2):
+                rc2 = cli.cmd_ingest(argparse.Namespace(
+                    stage='identify', responses=[run.response_path('identify', 1)],
+                    run=run.run_id))
+            check('CLI-2 ingest identify exits 0', rc2, 0)
+            check('CLI-2 ingest identify\'s ledger shows BOTH identify and tier',
+                  ('identify  arrived' in buf2.getvalue()
+                   and 'tier  arrived' in buf2.getvalue()), True)
+
+            state_after = run.load()
+            for key in keys:
+                entry = state_after['people'][key]
+                check(f'CLI-2 {key} left status "identified" for "tiered"',
+                      entry['status'], 'tiered')
+                check(f'CLI-2 {key} got a real tier, not blank',
+                      entry['tier'] in ('podcast', 'mentorship'), True)
+
+            # prepare write: now finds the three tiered people and assigns
+            # each a distinct angle (angles.assign_angles, inside
+            # write.prepare() itself — there is no separate CLI angle stage).
+            buf3 = io.StringIO()
+            with contextlib.redirect_stdout(buf3):
+                rc3 = cli.cmd_prepare(argparse.Namespace(stage='write', **common))
+            check('CLI-3 prepare write exits 0 now that people are tiered', rc3, 0)
+            check('CLI-3 prepare write prints its prompt path',
+                  'write-01.md' in buf3.getvalue(), True)
+            check('CLI-3 prepare write actually wrote the prompt file to disk',
+                  os.path.exists(run.prompt_path('write', 1)), True)
+
+            state_after2 = run.load()
+            angles_assigned = [state_after2['people'][k]['angle'] for k in keys]
+            check('CLI-3 every person got a non-empty angle',
+                  '' in angles_assigned, False)
+            check('CLI-3 the three angles are distinct',
+                  len(set(angles_assigned)), 3)
+
+            # prepare judge: nobody is 'written' yet -> must not go silent.
+            buf4 = io.StringIO()
+            with contextlib.redirect_stdout(buf4):
+                rc4 = cli.cmd_prepare(argparse.Namespace(stage='judge', **common))
+            out4 = buf4.getvalue()
+            check('CLI-4 prepare judge with nobody eligible exits 1 (never 0)', rc4, 1)
+            check('CLI-4 prepare judge prints WHY, not nothing',
+                  out4.strip() != '', True)
+            check('CLI-4 stop table names judge\'s own eligible status',
+                  "eligible status is 'written'" in out4, True)
+            check('CLI-4 stop table shows where the three people actually are',
+                  'tiered: 3' in out4, True)
+        finally:
+            state_mod._default_root = original_root
+
+
 TESTS = (
     test_parse_source_shapes,
     test_intake_fixtures,
@@ -758,6 +895,7 @@ TESTS = (
     test_vocabulary_shape,
     test_state_and_report_fixtures,
     test_answer_key_hygiene,
+    test_identify_ingest_wires_tier_into_write_prepare,
 )
 
 
@@ -770,7 +908,7 @@ def main() -> int:
             print(f"  - {f}\n")
         return 1
     print("all research spine tests passed "
-          "(INT-1..10, EXA-1..3, DIS-1..10, VOC-1..3, REP-1..2, answer-key)")
+          "(INT-1..10, EXA-1..3, DIS-1..10, VOC-1..3, REP-1..2, answer-key, CLI-1..4)")
     return 0
 
 
