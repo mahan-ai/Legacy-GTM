@@ -1,0 +1,121 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-09-15-cutover-checklist",
+ "label": "cutover-checklist",
+ "started": "2026-09-15T22:23:09Z",
+ "ended": "2026-09-15T22:23:09Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "checklist",
+   "arrived": 9,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "fleet report",
+     "reason": "cutover:blocked_fleet",
+     "detail": "blocked(Jay)"
+    },
+    {
+     "id": "Pre-flight per campaign",
+     "reason": "cutover:blocked_fleet",
+     "detail": "blocked(Jay)"
+    },
+    {
+     "id": "Webhook subscription live with nonzero last-24h deliveries",
+     "reason": "cutover:blocked_fleet",
+     "detail": "blocked(Jay)"
+    },
+    {
+     "id": "sweep_completed scheduled",
+     "reason": "cutover:blocked_orchestrator",
+     "detail": "blocked(orchestrator)"
+    }
+   ],
+   "flags": [
+    {
+     "id": "SLACK_WEBHOOK_URL (positive-reply Slack DM)",
+     "reason": "cutover:unverified",
+     "detail": "unverified"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "checklist": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "checklist": [
+   {
+    "item": "SENDING_PROVIDER flip documented",
+    "status": "ok",
+    "who": null,
+    "evidence": ".env (SENDING_PROVIDER=smartlead, verified live: grep .env); tools/ingest/CLAUDE.md#\"THE FLIP (WP15)\"",
+    "note": ".env carries SENDING_PROVIDER=smartlead (confirmed live this run). tools/ingest/CLAUDE.md's \"THE FLIP (WP15)\" section documents the operator step and both ordering pitfalls: the prefix must survive the .env source, and .env itself is never committed."
+   },
+   {
+    "item": "schema check green",
+    "status": "ok",
+    "who": null,
+    "evidence": "live run this session (set -a && . ./.env && set +a && python3 -m tools.ingest.schema check)",
+    "note": "11/11 attributes, 17/17 options present, ok:true, balanced:true \u2014 includes the three design section 3.3 campaign_enrollments attributes (smartlead_campaign_id, smartlead_lead_id, provider with instantly/smartlead/heyreach). The prior gate failure (ATTIO_API_KEY not set) was the acceptance command missing the .env source prefix, not a code defect \u2014 confirmed by this session's run with the prefix present."
+   },
+   {
+    "item": "fleet report",
+    "status": "blocked(Jay)",
+    "who": "Jay",
+    "evidence": "tools/ingest/runs/2026-09-15-fleet-report-15.json (live this session)",
+    "note": "0 of 0 mailboxes pool-ready in the Smartlead workspace \u2014 provider.accounts() returns nothing. Zero accounts would pass design section 4.2's days_in_warmup >= 14 rule today (nothing to measure). Design section 4 sizing needs 150-220 mailboxes at 10-15 sends/day after warmup for ~30,000 sends/month for the full program; a fraction of that is enough for the pinned 25-account cohort, but a fraction of zero is still zero."
+   },
+   {
+    "item": "35 campaigns in Smartlead carrying the tab's ids",
+    "status": "ok",
+    "who": null,
+    "evidence": "live Campaigns tab read (gsheets get 'Campaigns'!A1:L40, this session)",
+    "note": "Verified live, not assumed: all 35 non-blank tab rows carry a column K Smartlead id (0 missing, ids 3964367-3964415). Settles addendum open question (a): column K is NOT empty \u2014 WP12 apply run 2 did write it."
+   },
+   {
+    "item": "Pre-flight per campaign",
+    "status": "blocked(Jay)",
+    "who": "Jay",
+    "evidence": "tools/ingest/runs/2026-09-15-campaign-reconcile-wp15-checklist-verify.json (routing 35/35 pass, configured 0/35, all check:not_configured); tools/ingest/runs/2026-09-15-wp15-dry-11.json (fresh dispatch pre-flight verdicts on the 4 campaigns this cohort actually routes to, this session)",
+    "note": "All 35 fail identically on check:not_configured (bcc_list lacks crm@naironai.com; email_list is empty: no sender accounts) \u2014 the same root cause as the fleet row above. The 3 content rows fail on the SAME reason as every other row, NOT on COPY PENDING: the copy stage passes all 35 (the approved content copy was written into those 3 campaigns on 2026-09-15 11:35), so counting them separately from the fleet blocker changes nothing this run \u2014 verified live, not waved through. Also verified per this unit's instruction (b): campaign STATUS 'draft' only ever flags preflight:draft_needs_activation (checks.status:true on every campaign) and never appears among the `failures` list on any of the 4 routed campaigns in this session's fresh dispatch run. No code bug found."
+   },
+   {
+    "item": "Webhook subscription live with nonzero last-24h deliveries",
+    "status": "blocked(Jay)",
+    "who": "Jay",
+    "evidence": "tools/ingest/runs/2026-09-16-smartlead-webhook-subscribe.json, -smartlead-webhook-repoint.json, -vercel-smartlead-smoke.json (WP14, same day)",
+    "note": "Subscription 855794 is live and repointed at the Vercel proxy (gtm-ingest.vercel.app), not the blocked Lambda Function URL. 'Nonzero last-24h deliveries' is not proven as real traffic: the 3 recorded invocations are WP14's own smoke test, not a real Smartlead-originated delivery \u2014 zero real campaigns are sending because of the same 0-mailbox blocker. Reported as unproven, not green, per this unit's instruction."
+   },
+   {
+    "item": "sweep_completed scheduled",
+    "status": "blocked(orchestrator)",
+    "who": "orchestrator/Luka",
+    "evidence": "tools/ingest/runs/2026-09-15-sweep-completed-8.json (live dry run this session)",
+    "note": "No cron and no documented manual daily run exists today. Ran DRY once this session as instructed: sweep arrived 10206, stopped 10206 (0 yet meet the completion window under Smartlead's campaign definitions), close arrived 0 passed 0 stopped 0 \u2014 balanced:true. Scheduling itself needs the orchestrator or Luka, not a code change in this package's file list."
+   },
+   {
+    "item": "Instantly export completed and archived",
+    "status": "ok",
+    "who": null,
+    "evidence": "context/research/data/instantly-exports/ (verified live this session)",
+    "note": "15 files present including _manifest.json (14 campaign CSVs + the manifest), matching decisions.md's 2026-09-15 export record."
+   },
+   {
+    "item": "SLACK_WEBHOOK_URL (positive-reply Slack DM)",
+    "status": "unverified",
+    "who": "Luka",
+    "evidence": ".env (no SLACK_WEBHOOK_URL key present \u2014 grep confirmed live this session)",
+    "note": "Still unset. decisions.md 2026-09-15 23:51 leaves this blocked on Luka (create at api.slack.com/apps -> Incoming Webhooks -> the channel or DM he wants). The positive-reply Slack DM stays dead until it exists; the Attio task on a positive reply is unaffected. Informational only \u2014 flagged, not a stop."
+   }
+  ]
+ }
+}

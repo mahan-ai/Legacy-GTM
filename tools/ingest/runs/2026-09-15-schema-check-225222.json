@@ -1,0 +1,56 @@
+{
+  "tool": "schema",
+  "run_id": "schema-check-2026-09-15T22:52:22Z",
+  "started": "2026-09-15T22:52:22Z",
+  "ended": "2026-09-15T22:52:24Z",
+  "stages": [
+    {
+      "name": "attributes",
+      "arrived": 11,
+      "passed": 11,
+      "stopped": []
+    },
+    {
+      "name": "options",
+      "arrived": 17,
+      "passed": 17,
+      "stopped": []
+    }
+  ],
+  "items": {
+    "attributes": {
+      "companies.sweep_state": "present",
+      "companies.next_sweep": "present",
+      "companies.email_convention": "present",
+      "companies.catch_all": "present",
+      "people.slice": "present",
+      "people.bench": "present",
+      "people.sweep_no": "present",
+      "people.hook_status": "present",
+      "campaign_enrollments.smartlead_campaign_id": "present",
+      "campaign_enrollments.smartlead_lead_id": "present",
+      "campaign_enrollments.provider": "present"
+    },
+    "options": {
+      "companies.sweep_state:Available": "present",
+      "companies.sweep_state:In sequence": "present",
+      "companies.sweep_state:Engaged": "present",
+      "companies.sweep_state:Cooling": "present",
+      "companies.sweep_state:Exhausted": "present",
+      "companies.sweep_state:Blocked": "present",
+      "companies.catch_all:Yes": "present",
+      "companies.catch_all:No": "present",
+      "companies.catch_all:Unknown": "present",
+      "people.hook_status:none": "present",
+      "people.hook_status:draft": "present",
+      "people.hook_status:approved": "present",
+      "people.hook_status:rejected": "present",
+      "campaign_enrollments.provider:instantly": "present",
+      "campaign_enrollments.provider:smartlead": "present",
+      "campaign_enrollments.provider:heyreach": "present",
+      "people.email_verification:Catch-all": "present"
+    }
+  },
+  "ok": true,
+  "balanced": true
+}
