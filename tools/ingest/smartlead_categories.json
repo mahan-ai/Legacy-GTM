@@ -1,0 +1,8 @@
+{
+  "_comment": "Smartlead LEAD_CATEGORY_UPDATED category name -> our SEND_EVENTS name. WP14 owns filling in Luka's real category names once he sets them up in the Smartlead UI. Matching is case-insensitive. An unmapped category returns None and the caller logs events:ignored_event — never a guess.",
+  "categories": {
+    "Interested": "lead_interested",
+    "Meeting Request": "lead_meeting_booked",
+    "Not Interested": "lead_not_interested"
+  }
+}

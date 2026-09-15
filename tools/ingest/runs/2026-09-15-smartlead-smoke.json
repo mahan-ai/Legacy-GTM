@@ -1,0 +1,226 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-09-15-smartlead-smoke",
+ "label": "smartlead-smoke",
+ "started": "2026-09-15T16:14:01Z",
+ "ended": "2026-09-15T16:14:26Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "questions",
+   "arrived": 14,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "q13",
+     "reason": "smoke:unresolved",
+     "detail": "UNKNOWN \u2014 no existing campaign with assigned accounts to check (documented yes, with a shared-daily-limit caveat)"
+    },
+    {
+     "id": "q7",
+     "reason": "smoke:unresolved",
+     "detail": "UNKNOWN \u2014 no webhook list route answered read-only"
+    },
+    {
+     "id": "q8",
+     "reason": "smoke:unresolved",
+     "detail": "UNKNOWN \u2014 no signing secret visible on any read-only route"
+    },
+    {
+     "id": "q9",
+     "reason": "smoke:unresolved",
+     "detail": "UNKNOWN \u2014 retry schedule cannot be observed without a real webhook delivery outage; the docs disagree (1/5/30 min x3 vs 1/5/15/60/360 min x5)"
+    },
+    {
+     "id": "q11",
+     "reason": "smoke:unresolved",
+     "detail": "UNKNOWN \u2014 no published bounce payload sample exists and none was observed this run; never guess a field mapping for it"
+    },
+    {
+     "id": "q5",
+     "reason": "smoke:api_error",
+     "detail": "smartlead POST https://server.smartlead.ai/api/v1/campaigns/3962666/schedule?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"timezone\\\" is required\",\"validation\":{\"source\":\"body\",\"keys\":[\"timezone\"]}}"
+    }
+   ],
+   "flags": [
+    {
+     "id": "q9",
+     "reason": "smoke:doc_only",
+     "detail": "UNKNOWN \u2014 retry schedule cannot be observed without a real webhook delivery outage; the docs disagree (1/5/30 min x3 vs 1/5/15/60/360 min x5)"
+    },
+    {
+     "id": "q11",
+     "reason": "smoke:doc_only",
+     "detail": "UNKNOWN \u2014 no published bounce payload sample exists and none was observed this run; never guess a field mapping for it"
+    }
+   ],
+   "seconds": 25.028
+  },
+  {
+   "name": "writes",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 25.028
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 50.056,
+  "by_stage": {
+   "questions": 25.028,
+   "writes": 25.028
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "provider": "smartlead",
+  "answers": {
+   "q13": "UNKNOWN \u2014 no existing campaign with assigned accounts to check (documented yes, with a shared-daily-limit caveat)",
+   "q14": "the key works (reads succeed); /client/ -> []",
+   "q7": "UNKNOWN \u2014 no webhook list route answered read-only",
+   "q8": "UNKNOWN \u2014 no signing secret visible on any read-only route",
+   "q9": "UNKNOWN \u2014 retry schedule cannot be observed without a real webhook delivery outage; the docs disagree (1/5/30 min x3 vs 1/5/15/60/360 min x5)",
+   "q11": "UNKNOWN \u2014 no published bounce payload sample exists and none was observed this run; never guess a field mapping for it",
+   "q1": "a rename endpoint exists (POST .../settings {name}) and the read-back name changed",
+   "q3": "pushed 25 custom_fields keys; add_lead reported ok=True \u2014 inspect this run's report for a Smartlead-side truncation",
+   "q4": "a 2-lead lead_list in one request: {'ok': True, 'upload_count': 2, 'total_leads': 2, 'skipped_in_other_campaign_count': 0, 'block_count': 0, 'duplicate_count': 0, 'invalid_email_count': 0, 'invalid_emails': [], 'already_added_to_campai",
+   "q2": "campaigns_holding('smoke-2026-09-15@example.com') -> {'smoke-2026-09-15@example.com': {'3962666'}} \u2014 see _campaign_ids_from_lead for the parse",
+   "q5": "UNKNOWN (api_error: smartlead POST https://server.smartlead.ai/api/v1/campaigns/3962666/schedule?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"timezone\\\" is required\",\"validation\":{\"source\":\"body\",\"keys\":[\"timezone\"]}})",
+   "q6": "accepted spelling: DONT_EMAIL_OPEN / DONT_LINK_CLICK; read back link_tracking=False open_tracking=False",
+   "q12": "resolved analytics path: '/campaigns/{id}/analytics'; row for the smoke campaign: {'campaign_id': '3962666', 'campaign_name': 'zz-smoke-2026-09-15-renamed', 'sent_count': '0', 'open_count': '0', 'reply_count': '0', 'bounce_count': '0', 'unsubscribed_count': '0', 'campaign_lead_stats': {'total': 3, 'paused': 0, 'blocked': 0, 'revenue': 0, 'stopped': 0, 'completed': 0, 'inprogress': 0, 'interested': 0, 'notStarted': 3}, 'leads_count': 3, 'contacted_count': '0'}",
+   "q10": "observed 25 response(s) carrying a rate-limit/retry-after header this run: [{'x-ratelimit-limit': '200', 'x-ratelimit-remaining': '199', 'x-ratelimit-reset': '1789488903'}, {'x-ratelimit-limit': '200', 'x-ratelimit-remaining': '198', 'x-ratelimit-reset': '1789488903'}, {'x-ratelimit-limit': '200', 'x-ratelimit-remaining': '197', 'x-ratelimit-reset': '1789488903'}]"
+  },
+  "rate_limit_headers": [
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "199",
+    "x-ratelimit-reset": "1789488903"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "198",
+    "x-ratelimit-reset": "1789488903"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "197",
+    "x-ratelimit-reset": "1789488903"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "196",
+    "x-ratelimit-reset": "1789488903"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "195",
+    "x-ratelimit-reset": "1789488903"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "194",
+    "x-ratelimit-reset": "1789488903"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "193",
+    "x-ratelimit-reset": "1789488903"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "192",
+    "x-ratelimit-reset": "1789488903"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "191",
+    "x-ratelimit-reset": "1789488903"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "190",
+    "x-ratelimit-reset": "1789488903"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "189",
+    "x-ratelimit-reset": "1789488903"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "188",
+    "x-ratelimit-reset": "1789488903"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "187",
+    "x-ratelimit-reset": "1789488903"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "186",
+    "x-ratelimit-reset": "1789488903"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "185",
+    "x-ratelimit-reset": "1789488903"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "184",
+    "x-ratelimit-reset": "1789488903"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "183",
+    "x-ratelimit-reset": "1789488903"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "182",
+    "x-ratelimit-reset": "1789488903"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "181",
+    "x-ratelimit-reset": "1789488903"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "180",
+    "x-ratelimit-reset": "1789488903"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "179",
+    "x-ratelimit-reset": "1789488903"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "178",
+    "x-ratelimit-reset": "1789488903"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "177",
+    "x-ratelimit-reset": "1789488903"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "176",
+    "x-ratelimit-reset": "1789488903"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "175",
+    "x-ratelimit-reset": "1789488903"
+   }
+  ],
+  "round_trip_ok": false,
+  "delete_ok": true
+ }
+}

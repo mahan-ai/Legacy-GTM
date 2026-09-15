@@ -60,6 +60,8 @@ Deploy: `./tools/ingest/deploy/deploy.sh` (idempotent; plain zip, no Docker).
 | `attio.py` | — | The only module that talks to Attio |
 | `bench_models.py` | — | Scores a candidate model against ground truth before you trust it |
 | `schema.py` | — | Attio attribute + option management. Create-only: never deletes, renames or archives. `check` reads, `apply --apply` creates, `backfill-slice` stamps the slice |
+| `smartlead.py` | — | `SmartleadProvider`, the whole `SendingProvider` surface against `https://server.smartlead.ai/api/v1`, plus the `--smoke` CLI that resolves the 14 open API questions. Auth is a QUERY PARAMETER |
+| `smartlead_categories.json` | — | Smartlead lead-category name → our event name. Configuration, not code; WP14 fills in Luka's real category names |
 
 **Everything is dry-run by default.** `Attio(dry_run=True)` is the constructor
 default, so a caller who forgets gets a no-op rather than a surprise mutation.
@@ -100,6 +102,140 @@ full design; the load-bearing facts for anyone editing this package:
   `InstantlyProvider`), `Dispatcher.instantly`, `report['already_in_instantly']`
   (written beside the new `report['already_in_campaign']`), and
   `preflight`'s raw-dict shim.
+
+## The Smartlead provider (WP11)
+
+`smartlead.py` is `SmartleadProvider`, the whole `SendingProvider` surface
+against `https://server.smartlead.ai/api/v1`. Read
+`context/process/10-smartlead-migration.md` for the full design; the
+load-bearing facts for anyone editing this module:
+
+- **Commands**: `python3 -m tools.ingest.test_smartlead` (fixtures only, no
+  network) and `set -a && . ./.env && set +a && python3 -m
+  tools.ingest.smartlead --smoke` (live, resolves the 14 open API questions
+  from design §7). **This module has no `--apply` flag.** Its only write
+  path is `--smoke`'s own `zz-smoke-<date>` campaign, created and deleted
+  inside one run, inside a try/finally — it never touches a real campaign,
+  mailbox or lead.
+- **The api_key is a query parameter, never a header, and a built URL is
+  never logged.** It lands in Smartlead's access logs; every message naming
+  a URL goes through `redact()` first.
+- **The delay inversion, both directions, lives only in `smartlead.py`.**
+  Ours is days-to-wait-AFTER a step (last step 0); Smartlead's
+  `seq_delay_details.delay_in_days` is days-to-wait-BEFORE this step.
+  `to_smartlead_delays([3,5,0]) == [0,3,5]`; the read path is the exact
+  inverse. `preflight.delays_ok` is never edited and never learns this. This
+  is the exact bug class that double-sent both September campaigns.
+  **LIVE-VERIFIED 2026-09-15** (`tools/ingest/runs/2026-09-15-smartlead-smoke-{6,7}.json`,
+  `round_trip_ok: true`, reproduced twice) — the two earlier same-day
+  reports (`-smoke.json`, `-smoke-2.json`, `round_trip_ok: false`) were a
+  DIFFERENT bug, not this inversion: `POST /campaigns/{id}/sequences` 400s
+  on `sequence_variants` (see `_build_sequences_payload`'s docstring), which
+  raised before the write ever landed. Fixed by never sending
+  `sequence_variants`; the inversion itself was correct the whole time. If
+  the round trip ever fails again, do not assume it's this — check the
+  actual exception first.
+- **A campaign's BCC is the INTERSECTION of its assigned accounts' `bcc`
+  fields, not the union.** Smartlead has no per-campaign BCC; `crm@naironai.com`
+  lives on the mailbox. A campaign "has BCC" iff EVERY assigned sender
+  carries it, and an empty pool reads `()` so the check fails rather than
+  vacuously passes. `judge_campaign` is untouched because the provider fills
+  `Campaign.bcc`.
+- **A disabled variant has no known Smartlead representation.**
+  `Variant.disabled` always reads False off Smartlead and `set_sequence`
+  never attempts to write it. This is a known unknown adjacent to §7, not a
+  bug — do not re-derive it as one.
+- **`SMARTLEAD_STATUS` is the only place a Smartlead status spelling
+  lives**, mirroring `preflight.STATUS_NAME`'s role for Instantly.
+  `preflight.py` is never edited to learn one. `ARCHIVED` normalises to
+  `stopped`; `COMPLETED` is unverified. The WRITE enum is different again —
+  `START` (not `ACTIVE`), `PAUSED`, and **`STOPPED` is permanent and is
+  refused in code**.
+- **`activate()` is the only status write in the module**, and it carries
+  Smartlead's own documented constraint: sequences cannot be edited while
+  ACTIVE, so an active campaign is PAUSED, changed, then STARTed, counting
+  `self.reactivations` exactly as `InstantlyProvider._patch_and_recover` does.
+  Unlike that precedent, which recovers from a pause INSTANTLY itself
+  causes, `activate()` deliberately causes this one — so the resume ALWAYS
+  runs even when the edit inside raises, and the edit's exception is
+  re-raised afterwards. A campaign this method paused must never be left
+  paused silently just because the edit failed.
+- **`unsubscribe_lead` is IRREVERSIBLE** on Smartlead and is never called
+  from any path except the one the design names for it. `--smoke` never
+  calls it; nothing in WP11 calls it.
+- **`add_lead` promotes `website`, `location`, `linkedin_profile` and
+  `phone_number` OUT of `custom_fields` into Smartlead's own first-class
+  lead fields.** Consequence WP12 must honour: copy referencing
+  `{{company_domain}}`, `{{primary_location}}`, `{{linkedin}}` or
+  `{{phone}}` no longer resolves as a custom field — the variable rename map
+  at campaign-creation time has to account for it alongside the
+  `{{firstName}}` → `{{first_name}}` rewrite.
+- **The custom-fields cap is NOT enforced** (`CUSTOM_FIELD_CAP = None`): §7
+  Q3 claims a 20-key limit and we send ~25. **LIVE-MEASURED 2026-09-15**:
+  `--smoke` now reads the lead BACK and counts `custom_fields` on it (an
+  `add_lead` 2xx/`upload_count` alone can't tell — Smartlead reports
+  `upload_count: 1` whether it kept every key or silently dropped some) —
+  all 25 pushed keys landed, no cap observed at 25. `CUSTOM_FIELD_CAP`
+  stays `None` on that evidence; re-measure if a future account/plan
+  behaves differently.
+- **`POST /campaigns/{id}/schedule` takes the WHOLE schedule object, not a
+  field patch** — a single-field POST 400s with `"timezone" is required`,
+  confirmed live 2026-09-15. `_post_full_schedule` (used by both
+  `update_campaign` and `create_campaign`) reads the campaign's current
+  schedule and layers the desired fields on top before posting. **The READ
+  and WRITE endpoints use DIFFERENT field names for the same data** —
+  `GET /campaigns/{id}` nests it under `scheduler_cron_value`
+  (`tz`/`days`/`startHour`/`endHour`) plus top-level `min_time_btwn_emails`/
+  `max_leads_per_day`, while the WRITE endpoint takes flat
+  `timezone`/`days_of_the_week`/`start_hour`/`end_hour`/
+  `min_time_btw_emails`/`max_new_leads_per_day` — `_current_schedule_for_write`
+  is the one place that translation happens; `assemble_campaign` reads the
+  live (nested) shape directly for `Campaign.schedule`, with the flat shape
+  kept only as a fixture fallback. A campaign with NO schedule configured
+  yet has nothing to merge `timezone` in from — `_post_full_schedule`
+  raises `ValueError` rather than guess one; the first schedule write for
+  any campaign must be a complete one (WP13's job when it first connects a
+  campaign to the fleet).
+- **`accounts()`'s fleet cache is keyed by the `warmup_stats` flag itself**,
+  not one shared map — a `warmup_stats=False` fetch omits every account's
+  warmup data, so caching it under one key let a later
+  `accounts(warmup_stats=True)` call be silently served that no-warmup
+  snapshot instead of ever making the per-account warmup-stats calls it
+  asked for. Each flag value gets its own fetch and its own cache entry.
+- **`campaigns_holding` is one request per address** (no 100-per-request
+  batch exists), and whether the response lists every campaign membership or
+  just one is §7 Q2, unresolved. The parser is deliberately written to never
+  assume a single-campaign response is complete.
+- **`analytics()` carries `leads_count` and `contacted_count` beside the
+  Smartlead names** so `preflight.fetch_lead_cap` and
+  `instantly_leads_cleanup`'s arithmetic read the same keys on either
+  provider. `lead_cap` is sized to the Pro plan (`SMARTLEAD_LEAD_CAP =
+  30_000`, `SMARTLEAD_LEAD_CAP` env override, `<= 0` means no ceiling).
+- **`normalise_event` never produces `campaign_completed`** — Smartlead
+  publishes no such event (design §2.6); the deterministic sweep is WP14's
+  `sweep_completed.py`. And **`FIRST_EMAIL_SENT` is refused in code, not
+  only in the webhook subscription**, because it and `EMAIL_SENT` both fire
+  on step 1 and would double-count `emails_sent` — the same posture as
+  `events.HEYREACH_IGNORED`.
+- **Every write's read-back check compares by value (`_write_verified`),
+  never truthiness.** `bool(x) != bool(y)` passes any two non-empty values
+  regardless of whether they're EQUAL — that's exactly how a rename posted
+  to the same `/settings` route `update_campaign` uses could report
+  "verified" when the old and new names were merely both non-empty.
+  `create_campaign`, `update_campaign` and `rename_campaign` all compare
+  the actual value (a list/tuple as an unordered set); nothing in this
+  module still uses `bool(...) != bool(...)` for a field's read-back.
+- **`verify_webhook` fails closed**: a missing `X-Smartlead-Signature`
+  header or a missing `SMARTLEAD_WEBHOOK_SECRET` is a verification FAILURE,
+  never a silent bypass, and the Lambda must hand it the exact raw bytes
+  (`json.dumps(json.loads(body))` changes the bytes and the HMAC fails).
+- **The five fleet-only methods** (`save_oauth_account`, `save_smtp_account`,
+  `set_warmup`, `warmup_stats`, `set_account_bcc`) are on the concrete class
+  and deliberately NOT on the shared `SendingProvider` Protocol — Instantly
+  has no equivalent. `set_account_bcc` is the one endpoint the design did
+  not name: it goes through `POST /email-accounts/save` with the account
+  id, is read-back-proven, and WP13 is the first package to exercise it for
+  real.
 
 ## The ledger and the run report
 
@@ -315,6 +451,16 @@ partial state, and enrollment history blocks re-entry.
 
 ## Things that will bite you again
 
+- **OPEN ISSUE (WP11, flagged for Luka) — `provider._REGISTRY` has no
+  `"smartlead"` entry, so `SENDING_PROVIDER=smartlead` still raises
+  `ProviderError`.** One line in `provider.py`, which belongs to WP15's
+  cutover, not to this unit's file list.
+- **OPEN ISSUE (WP11, flagged for Luka) — `preflight:in_campaign` cannot be
+  added to `reasons.py` yet.** `test_preflight.test_gate_fixture_all_codes_
+  reachable` requires every preflight code to be reachable, and
+  `preflight.judge_lead` still emits the bare code `in_instantly` — the
+  rename needs `preflight.py` and `test_preflight.py` edited in the same
+  package (WP14/WP15).
 - **Fixed 2026-09-15 (WP10 review) — `SENDING_PROVIDER` was inert on every
   real entry point; only the Lambda ever read it.** `dispatch.main()`
   (`dispatch execute`, the command the planner's nightly loop and the

@@ -102,6 +102,17 @@ REASONS: dict[str, frozenset[str]] = {
     'preflight': frozenset({
         'preflight:email',
         'preflight:first_name',
+        # NOTE (WP11, 2026-09-16): design §1.9 row 66 invites a rename to
+        # `preflight:in_campaign` now that a second provider exists, but
+        # `preflight.judge_lead` still emits the bare code `in_instantly`
+        # and `test_preflight.test_gate_fixture_all_codes_reachable`
+        # (test_preflight.py:1047) asserts every code in
+        # `set(REASONS["preflight"]) - {"preflight:email"}` is reachable
+        # from the gate fixture — a new `preflight:in_campaign` alongside
+        # this one would be unreachable and would fail that test, which
+        # lives outside WP11's file list. The rename needs `preflight.py`
+        # and `test_preflight.py` edited together (WP14/WP15). Do not
+        # re-derive this as a bug; do not add the new code here.
         'preflight:in_instantly',
         'preflight:icp',
         'preflight:hook',
@@ -278,3 +289,26 @@ EVENT_REASONS = {'events': frozenset({
     'events:unknown_source', 'events:ignored_event', 'events:unknown_person'})}
 EVENT_FLAGS = {'events': frozenset({
     'events:no_company', 'events:slack_unreachable', 'events:task_not_created'})}
+
+# ---------------------------------------------------------------- smoke
+# `tools.ingest.smartlead --smoke` resolves the 14 open questions in
+# context/process/10-smartlead-migration.md §7 against the live API. Its own
+# closed vocabulary, kept out of REASONS/FLAGS for the same reason
+# EVENT_REASONS is (test_ledger.test_vocabulary_shape pins those keys to the
+# ingest and dispatch stages).
+SMOKE_STAGES = ('questions', 'writes')
+SMOKE_REASONS = {
+    'questions': frozenset({
+        'smoke:unresolved',      # the live API did not settle this question
+        'smoke:api_error',       # the probe itself errored
+        'smoke:not_attempted',   # a prerequisite failed, so it was never probed
+    }),
+    'writes': frozenset({
+        'smoke:create_failed',
+        'smoke:delete_failed',
+    }),
+}
+SMOKE_FLAGS = {
+    'questions': frozenset({'smoke:partial', 'smoke:doc_only'}),
+    'writes': frozenset({'smoke:leftover_campaign'}),
+}

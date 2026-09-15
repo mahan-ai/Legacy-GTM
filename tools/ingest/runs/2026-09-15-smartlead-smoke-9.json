@@ -1,0 +1,296 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-09-15-smartlead-smoke-9",
+ "label": "smartlead-smoke",
+ "started": "2026-09-15T17:08:33Z",
+ "ended": "2026-09-15T17:09:03Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "questions",
+   "arrived": 14,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "q13",
+     "reason": "smoke:unresolved",
+     "detail": "documented yes, but NOT independently confirmed this run \u2014 no shared account observed across this workspace's 2 campaigns, which does not establish either way whether Smartlead would allow or refuse it"
+    },
+    {
+     "id": "q14",
+     "reason": "smoke:unresolved",
+     "detail": "the key works (reads succeed); /client/ -> [] (responded, but empty \u2014 no plan/limits content)"
+    },
+    {
+     "id": "q7",
+     "reason": "smoke:unresolved",
+     "detail": "UNKNOWN \u2014 no webhook list route answered read-only"
+    },
+    {
+     "id": "q8",
+     "reason": "smoke:unresolved",
+     "detail": "UNKNOWN \u2014 no signing secret visible on any read-only route"
+    },
+    {
+     "id": "q9",
+     "reason": "smoke:unresolved",
+     "detail": "UNKNOWN \u2014 retry schedule cannot be observed without a real webhook delivery outage; the docs disagree (1/5/30 min x3 vs 1/5/15/60/360 min x5)"
+    },
+    {
+     "id": "q11",
+     "reason": "smoke:unresolved",
+     "detail": "UNKNOWN \u2014 no published bounce payload sample exists and none was observed this run; never guess a field mapping for it"
+    }
+   ],
+   "flags": [
+    {
+     "id": "q9",
+     "reason": "smoke:doc_only",
+     "detail": "UNKNOWN \u2014 retry schedule cannot be observed without a real webhook delivery outage; the docs disagree (1/5/30 min x3 vs 1/5/15/60/360 min x5)"
+    },
+    {
+     "id": "q11",
+     "reason": "smoke:doc_only",
+     "detail": "UNKNOWN \u2014 no published bounce payload sample exists and none was observed this run; never guess a field mapping for it"
+    }
+   ],
+   "seconds": 30.647
+  },
+  {
+   "name": "writes",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 30.647
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 61.294,
+  "by_stage": {
+   "questions": 30.647,
+   "writes": 30.647
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "provider": "smartlead",
+  "answers": {
+   "q13": "documented yes, but NOT independently confirmed this run \u2014 no shared account observed across this workspace's 2 campaigns, which does not establish either way whether Smartlead would allow or refuse it",
+   "q14": "the key works (reads succeed); /client/ -> [] (responded, but empty \u2014 no plan/limits content)",
+   "q7": "UNKNOWN \u2014 no webhook list route answered read-only",
+   "q8": "UNKNOWN \u2014 no signing secret visible on any read-only route",
+   "q9": "UNKNOWN \u2014 retry schedule cannot be observed without a real webhook delivery outage; the docs disagree (1/5/30 min x3 vs 1/5/15/60/360 min x5)",
+   "q11": "UNKNOWN \u2014 no published bounce payload sample exists and none was observed this run; never guess a field mapping for it",
+   "q1": "a rename endpoint exists (POST .../settings {name}) and the read-back name changed",
+   "q3": "pushed 25 custom_fields keys; add_lead reported ok=True; read-back lead has 25 custom_fields \u2014 no cap observed at 25",
+   "q4": "a 2-lead lead_list in one request: {'ok': True, 'upload_count': 2, 'total_leads': 2, 'skipped_in_other_campaign_count': 0, 'block_count': 0, 'duplicate_count': 0, 'invalid_email_count': 0, 'invalid_emails': [], 'already_added_to_campai",
+   "q2": "campaigns_holding('smoke-2026-09-15@example.com') -> {'smoke-2026-09-15@example.com': {'3963112'}} \u2014 see _campaign_ids_from_lead for the parse",
+   "q5": "posted a full schedule with days_of_the_week=[1]; read back days=(1,)",
+   "q6": "accepted spelling: DONT_EMAIL_OPEN / DONT_LINK_CLICK; read back link_tracking=False open_tracking=False",
+   "q12": "resolved analytics path: '/campaigns/{id}/analytics'; row for the smoke campaign: {'campaign_id': '3963112', 'campaign_name': 'zz-smoke-2026-09-15-renamed', 'sent_count': '0', 'open_count': '0', 'reply_count': '0', 'bounce_count': '0', 'unsubscribed_count': '0', 'campaign_lead_stats': {'total': 3, 'paused': 0, 'blocked': 0, 'revenue': 0, 'stopped': 0, 'completed': 0, 'inprogress': 0, 'interested': 0, 'notStarted': 3}, 'leads_count': 3, 'contacted_count': '0'}",
+   "q10": "observed 39 response(s) carrying a rate-limit/retry-after header this run: [{'x-ratelimit-limit': '200', 'x-ratelimit-remaining': '199', 'x-ratelimit-reset': '1789492174'}, {'x-ratelimit-limit': '200', 'x-ratelimit-remaining': '198', 'x-ratelimit-reset': '1789492174'}, {'x-ratelimit-limit': '200', 'x-ratelimit-remaining': '197', 'x-ratelimit-reset': '1789492174'}]"
+  },
+  "rate_limit_headers": [
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "199",
+    "x-ratelimit-reset": "1789492174"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "198",
+    "x-ratelimit-reset": "1789492174"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "197",
+    "x-ratelimit-reset": "1789492174"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "196",
+    "x-ratelimit-reset": "1789492174"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "195",
+    "x-ratelimit-reset": "1789492174"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "194",
+    "x-ratelimit-reset": "1789492174"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "193",
+    "x-ratelimit-reset": "1789492174"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "192",
+    "x-ratelimit-reset": "1789492174"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "191",
+    "x-ratelimit-reset": "1789492174"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "190",
+    "x-ratelimit-reset": "1789492174"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "189",
+    "x-ratelimit-reset": "1789492174"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "188",
+    "x-ratelimit-reset": "1789492174"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "187",
+    "x-ratelimit-reset": "1789492174"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "186",
+    "x-ratelimit-reset": "1789492174"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "185",
+    "x-ratelimit-reset": "1789492174"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "184",
+    "x-ratelimit-reset": "1789492174"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "183",
+    "x-ratelimit-reset": "1789492174"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "182",
+    "x-ratelimit-reset": "1789492174"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "181",
+    "x-ratelimit-reset": "1789492174"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "180",
+    "x-ratelimit-reset": "1789492174"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "179",
+    "x-ratelimit-reset": "1789492174"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "178",
+    "x-ratelimit-reset": "1789492174"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "177",
+    "x-ratelimit-reset": "1789492174"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "176",
+    "x-ratelimit-reset": "1789492174"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "175",
+    "x-ratelimit-reset": "1789492174"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "174",
+    "x-ratelimit-reset": "1789492174"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "173",
+    "x-ratelimit-reset": "1789492174"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "172",
+    "x-ratelimit-reset": "1789492174"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "171",
+    "x-ratelimit-reset": "1789492174"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "170",
+    "x-ratelimit-reset": "1789492174"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "169",
+    "x-ratelimit-reset": "1789492174"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "168",
+    "x-ratelimit-reset": "1789492174"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "167",
+    "x-ratelimit-reset": "1789492174"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "166",
+    "x-ratelimit-reset": "1789492174"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "165",
+    "x-ratelimit-reset": "1789492174"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "164",
+    "x-ratelimit-reset": "1789492174"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "163",
+    "x-ratelimit-reset": "1789492174"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "162",
+    "x-ratelimit-reset": "1789492174"
+   },
+   {
+    "x-ratelimit-limit": "200",
+    "x-ratelimit-remaining": "161",
+    "x-ratelimit-reset": "1789492174"
+   }
+  ],
+  "round_trip_ok": true,
+  "delete_ok": true
+ }
+}

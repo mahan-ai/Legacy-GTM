@@ -1,0 +1,35 @@
+[
+  {
+    "id": 9002,
+    "seq_number": 2,
+    "seq_delay_details": {"delay_in_days": 3},
+    "subject": "quick follow up, {{first_name}}",
+    "email_body": "Hi {{first_name}}, wanted to bump this in case it slipped by. Still curious how {{company_name}} handles turnover reporting today. Worth 15 minutes?",
+    "sequence_variants": [
+      {"id": 90021, "subject": "quick follow up, {{first_name}}", "email_body": "Hi {{first_name}}, wanted to bump this in case it slipped by. Still curious how {{company_name}} handles turnover reporting today. Worth 15 minutes?", "variant_label": "A"},
+      {"id": 90022, "subject": "following up, {{first_name}}", "email_body": "Hey {{first_name}}, circling back on this one. Curious how {{company_name}} tracks turnover today. Open to a short call?", "variant_label": "B"}
+    ]
+  },
+  {
+    "id": 9001,
+    "seq_number": 1,
+    "seq_delay_details": {"delay_in_days": 0},
+    "subject": "a question about {{company_name}}",
+    "email_body": "Hi {{first_name}}, saw {{company_name}} manages a solid unit count in the area. Most owner-operators we talk to are flying blind on maintenance turnaround. How does your team track it today?",
+    "sequence_variants": [
+      {"id": 90011, "subject": "a question about {{company_name}}", "email_body": "Hi {{first_name}}, saw {{company_name}} manages a solid unit count in the area. Most owner-operators we talk to are flying blind on maintenance turnaround. How does your team track it today?", "variant_label": "A"},
+      {"id": 90012, "subject": "{{company_name}} and maintenance turnaround", "email_body": "Hi {{first_name}}, most owner-operators we speak with are flying blind on maintenance turnaround. Curious how {{company_name}} handles it.", "variant_label": "B"}
+    ]
+  },
+  {
+    "id": 9003,
+    "seq_number": 3,
+    "seq_delay_details": {"delay_in_days": 5},
+    "subject": "last one, {{first_name}}",
+    "email_body": "Hi {{first_name}}, I will leave this here. If {{company_name}} ever wants to compare notes on maintenance turnaround, the door's open.",
+    "sequence_variants": [
+      {"id": 90031, "subject": "last one, {{first_name}}", "email_body": "Hi {{first_name}}, I will leave this here. If {{company_name}} ever wants to compare notes on maintenance turnaround, the door's open.", "variant_label": "A"},
+      {"id": 90032, "subject": "closing the loop, {{first_name}}", "email_body": "Hi {{first_name}}, last note from me. Happy to swap notes on maintenance turnaround with {{company_name}} whenever it's useful.", "variant_label": "B"}
+    ]
+  }
+]

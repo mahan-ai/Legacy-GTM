@@ -1,0 +1,1108 @@
+"""
+Tests for WP11's `smartlead.py` — the whole `SendingProvider` surface against
+Smartlead. Fixtures only, from `tools/ingest/fixtures/smartlead/`. No test in
+this module may reach a live vendor: every provider here is either built
+keyless (`api_key=""`, which never falls back to `SMARTLEAD_API_KEY`) or
+built with `_request` replaced by a fixture-backed stub before it is ever
+called with a real-looking key.
+
+Harness shape copied from `test_provider.py`: a module-level `check(label,
+got, want)` collecting into a `FAILURES` list, a `TESTS` tuple, and `main()`
+that runs every test and returns 1 if anything failed.
+
+    python3 -m tools.ingest.test_smartlead
+"""
+from __future__ import annotations
+
+import contextlib
+import glob
+import hashlib
+import hmac
+import inspect
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.request
+
+from . import provider
+from .provider import Account, Campaign, Event, SendingProvider
+from . import smartlead
+from .smartlead import (
+    SMARTLEAD_BASE,
+    SMARTLEAD_LEAD_CAP,
+    LEAD_BATCH_MAX,
+    CUSTOM_FIELD_CAP,
+    SMARTLEAD_STATUS,
+    SMARTLEAD_IGNORED,
+    SmartleadError,
+    SmartleadRenameUnsupported,
+    SmartleadProvider,
+    status_word,
+    to_smartlead_delays,
+    from_smartlead_delays,
+    assemble_campaign,
+    to_account,
+    lead_body,
+    route_patch,
+    analytics_row,
+    load_categories,
+    to_event,
+)
+
+FAILURES: list[str] = []
+
+
+def check(label: str, got, want) -> None:
+    if got != want:
+        FAILURES.append(f"{label}\n     got  {got!r}\n     want {want!r}")
+
+
+# ---------------------------------------------------------------- env isolation
+
+@contextlib.contextmanager
+def _clean_smartlead_env():
+    """Clear SMARTLEAD_API_KEY / SMARTLEAD_WEBHOOK_SECRET / SMARTLEAD_LEAD_CAP
+    from the environment for the duration, restoring whatever was there (or
+    its absence) afterward. Modelled on `test_provider._no_instantly_key` —
+    a WP10 test once reached a live POST because the shell had sourced
+    `.env`, and every no-key / env-dependent test in this module is isolated
+    the same way so that can never happen here."""
+    keys = ("SMARTLEAD_API_KEY", "SMARTLEAD_WEBHOOK_SECRET", "SMARTLEAD_LEAD_CAP")
+    had = {k: k in os.environ for k in keys}
+    saved = {k: os.environ.get(k) for k in keys}
+    for k in keys:
+        os.environ.pop(k, None)
+    try:
+        yield
+    finally:
+        for k in keys:
+            if had[k]:
+                os.environ[k] = saved[k]
+            else:
+                os.environ.pop(k, None)
+
+
+# ---------------------------------------------------------------- fixtures
+
+FIXTURES_DIR = os.path.join(os.path.dirname(__file__), "fixtures", "smartlead")
+
+
+def fx(name: str):
+    with open(os.path.join(FIXTURES_DIR, name)) as f:
+        return json.load(f)
+
+
+def _router(mapping: dict[tuple[str, str], object]):
+    """A `_request(method, path, body=None, params=None)` stub that matches
+    on `(method, path)` prefix and returns the mapped fixture (a filename,
+    loaded via `fx()`) or literal value. Every call is recorded onto the
+    returned callable's own `.calls` list so a test can assert against it."""
+    calls: list[tuple[str, str, object, object]] = []
+
+    def _request(method, path, body=None, params=None):
+        calls.append((method, path, body, params))
+        for (want_method, want_prefix), value in mapping.items():
+            if method == want_method and path.startswith(want_prefix):
+                return fx(value) if isinstance(value, str) else value
+        raise AssertionError(f"_router: no route mapped for {method} {path}")
+
+    _request.calls = calls
+    return _request
+
+
+def _raw_has(raw: dict, value) -> bool:
+    """True if some value in `raw` IS (or equals) `value` — used where the
+    contract promises a fact lands somewhere in `.raw` without naming the
+    exact key, so the test does not re-derive an internal key name that
+    belongs to the sibling module."""
+    return any(v is value or v == value for v in raw.values())
+
+
+# ------------------------------------------------------------------ no-network guards
+
+def test_no_network_guard():
+    with _clean_smartlead_env():
+        p = SmartleadProvider(api_key="", dry_run=True)
+
+        def boom(*a, **k):
+            raise AssertionError("keyless SmartleadProvider must never call _request")
+        p._request = boom
+
+        check("keyless accounts()", p.accounts(), {})
+        check("keyless campaigns()", p.campaigns(), [])
+        check("keyless lead_cap(10)", p.lead_cap(10), None)
+        check("keyless campaigns_holding([...])", p.campaigns_holding(["a@x.com"]), {})
+
+
+def test_module_never_logs_a_built_url():
+    src = inspect.getsource(smartlead)
+    src_lines = src.splitlines()
+
+    # Any f-string that interpolates a variable literally named `url` must
+    # be wrapped through redact() on the same line.
+    for m in re.finditer(r'f(?:"[^"\n]*\{url\}[^"\n]*"|\'[^\'\n]*\{url\}[^\'\n]*\')', src):
+        line = m.group(0)
+        check(f"f-string interpolating {{url}} is wrapped in redact(): {line!r}",
+              "redact(" in line, True)
+
+    # At minimum, every `raise SmartleadError(` call whose message names a
+    # url also calls redact() — checked over a short window, not just the
+    # opening line, since the f-string with the url in it is often the
+    # continuation line of a multi-line call.
+    for i, line in enumerate(src_lines):
+        if "raise SmartleadError(" not in line:
+            continue
+        window = " ".join(src_lines[i:i + 5])
+        if re.search(r"\burl\b", window, re.IGNORECASE):
+            check(f"raise SmartleadError(...) naming a url also calls redact(): {line.strip()!r}",
+                  "redact(" in window, True)
+
+
+def test_smoke_has_no_apply_flag():
+    # The module doc legitimately SAYS "there is no --apply flag" in a
+    # comment; what must never exist is an actual flag registration
+    # (`add_argument("--apply", ...)` or equivalent) — so every line
+    # mentioning the string has to be a comment/docstring line, never code.
+    src = inspect.getsource(smartlead)
+    for line in src.splitlines():
+        if "--apply" in line:
+            stripped = line.strip()
+            check(f"'--apply' mention is a comment/docstring, not a flag definition: {stripped!r}",
+                  stripped.startswith("#") or '"""' in stripped or "'''" in stripped,
+                  True)
+
+
+# ------------------------------------------------------------------ 1. delay inversion
+
+def test_delay_inversion_is_exact():
+    cases = [
+        ([3, 5, 0], [0, 3, 5]),
+        ([3, 3, 3, 0], [0, 3, 3, 3]),
+        ([0], [0]),
+    ]
+    for after, before in cases:
+        got_before = to_smartlead_delays(after)
+        check(f"to_smartlead_delays({after})", got_before, before)
+        check(f"round trip from_smartlead_delays(to_smartlead_delays({after})) == {after}",
+              from_smartlead_delays(got_before), after)
+    check("to_smartlead_delays([]) == []", to_smartlead_delays([]), [])
+    check("from_smartlead_delays([]) == []", from_smartlead_delays([]), [])
+
+    c = assemble_campaign(fx("campaign.json"), fx("campaign_sequences.json"),
+                           fx("campaign_email_accounts.json"))
+    check("assemble_campaign real read-path delay round trip",
+          tuple(s.delay_after_days for s in c.steps), (3, 5, 0))
+
+    c1 = assemble_campaign(fx("campaign.json"), fx("campaign_sequences_one_step.json"),
+                            fx("campaign_email_accounts.json"))
+    check("assemble_campaign one-step read-path delay", tuple(s.delay_after_days for s in c1.steps), (0,))
+
+
+# ------------------------------------------------------------------ 2. campaign assembly
+
+def test_campaign_assembly():
+    camp = fx("campaign.json")
+    seqs = fx("campaign_sequences.json")
+    accts = fx("campaign_email_accounts.json")
+    c = assemble_campaign(camp, seqs, accts)
+
+    check("Campaign.id coerced to str", c.id, str(camp["id"]))
+    check("Campaign.name", c.name, camp["name"])
+    check("Campaign.status is a valid normalised word", c.status in provider.STATUSES, True)
+    check("Campaign.status DRAFTED -> draft", c.status, "draft")
+
+    check("Campaign.steps count", len(c.steps), 3)
+    check("steps sorted by seq_number despite the out-of-order fixture list",
+          [s.delay_after_days for s in c.steps], [3, 5, 0])
+
+    for i, step in enumerate(c.steps):
+        check(f"step[{i}] has two variants", len(step.variants), 2)
+        for v in step.variants:
+            check(f"step[{i}] variant.disabled is always False (no Smartlead representation)",
+                  v.disabled, False)
+            check(f"step[{i}] variant.subject is non-empty", bool(v.subject), True)
+            check(f"step[{i}] variant.body is non-empty", bool(v.body), True)
+
+    expected_senders = {a["from_email"].lower() for a in accts}
+    check("Campaign.senders lowercased from from_email", set(c.senders), expected_senders)
+
+    check("Campaign.text_only True (send_as_plain_text)", c.text_only, True)
+    check("Campaign.link_tracking False (DONT_LINK_CLICK)", c.link_tracking, False)
+    check("Campaign.open_tracking False (DONT_EMAIL_OPEN)", c.open_tracking, False)
+
+    check("Schedule.timezone", c.schedule.timezone, "America/Detroit")
+    check("Schedule.start", c.schedule.start, "09:00")
+    check("Schedule.end", c.schedule.end, "18:00")
+    check("Schedule.days non-empty", len(c.schedule.days) > 0, True)
+
+    check("raw carries the sequences", _raw_has(c.raw, seqs), True)
+    check("raw carries the assigned accounts", _raw_has(c.raw, accts), True)
+
+
+def test_schedule_parses_the_live_nested_shape():
+    # Confirmed live 2026-09-15 against a real campaign: `GET /campaigns/{id}`
+    # nests the schedule under `scheduler_cron_value` (`tz`/`days`/
+    # `startHour`/`endHour`), never the flat keys — a real response shaped
+    # like this used to leave Campaign.schedule silently None.
+    camp = {
+        "id": 999, "name": "live-shape", "status": "ACTIVE",
+        "scheduler_cron_value": {
+            "tz": "America/Detroit", "days": [1, 2, 3, 4, 5],
+            "startHour": "09:00", "endHour": "18:00",
+        },
+        "min_time_btwn_emails": 20, "max_leads_per_day": 100,
+    }
+    c = assemble_campaign(camp, [], [])
+    check("nested shape: schedule is not None", c.schedule is not None, True)
+    check("nested shape: timezone", c.schedule.timezone, "America/Detroit")
+    check("nested shape: start", c.schedule.start, "09:00")
+    check("nested shape: end", c.schedule.end, "18:00")
+    check("nested shape: days", c.schedule.days, (1, 2, 3, 4, 5))
+
+    # A campaign with no schedule configured at all (a fresh create) reads
+    # back with `scheduler_cron_value: null` — must stay None, not error.
+    fresh = {"id": 1000, "name": "fresh", "status": "DRAFTED",
+             "scheduler_cron_value": None}
+    c2 = assemble_campaign(fresh, [], [])
+    check("no schedule configured yet -> Campaign.schedule is None", c2.schedule, None)
+
+    # The flat fixture shape (never seen live, but kept as a fallback) must
+    # still parse — this is test_campaign_assembly's existing coverage,
+    # re-asserted here as the explicit dual-shape contract.
+    flat = {"id": 1001, "name": "flat", "status": "DRAFTED",
+            "timezone": "Etc/UTC", "days_of_the_week": [2], "start_hour": "10:00",
+            "end_hour": "17:00"}
+    c3 = assemble_campaign(flat, [], [])
+    check("flat fallback shape still parses", c3.schedule.timezone, "Etc/UTC")
+
+
+def test_current_schedule_for_write_translates_read_names_to_write_names():
+    live_raw = {
+        "scheduler_cron_value": {
+            "tz": "America/Detroit", "days": [1, 2, 3, 4, 5],
+            "startHour": "09:00", "endHour": "18:00",
+        },
+        "min_time_btwn_emails": 20, "max_leads_per_day": 100,
+        "schedule_start_time": None,
+    }
+    out = smartlead._current_schedule_for_write(live_raw)
+    check("tz -> timezone", out.get("timezone"), "America/Detroit")
+    check("days -> days_of_the_week", out.get("days_of_the_week"), [1, 2, 3, 4, 5])
+    check("startHour -> start_hour", out.get("start_hour"), "09:00")
+    check("endHour -> end_hour", out.get("end_hour"), "18:00")
+    check("min_time_btwn_emails -> min_time_btw_emails", out.get("min_time_btw_emails"), 20)
+    check("max_leads_per_day -> max_new_leads_per_day", out.get("max_new_leads_per_day"), 100)
+    check("a None schedule_start_time is omitted, not written as None",
+          "schedule_start_time" in out, False)
+
+    check("no scheduler_cron_value at all -> empty (nothing to merge from)",
+          smartlead._current_schedule_for_write({}), {})
+
+
+def test_post_full_schedule_merges_and_refuses_when_timezone_is_still_missing():
+    # A campaign that already has a schedule: a partial patch is layered on
+    # top of the translated current state and posted as a FULL object.
+    p = SmartleadProvider(api_key="test-key", dry_run=False)
+    p.campaign = lambda cid: Campaign(id=cid, raw={
+        "scheduler_cron_value": {"tz": "America/Detroit", "days": [1, 2, 3, 4, 5],
+                                 "startHour": "09:00", "endHour": "18:00"},
+        "min_time_btwn_emails": 20, "max_leads_per_day": 100,
+    })
+    posted = {}
+    def _request(method, path, body=None, params=None):
+        posted["method"], posted["path"], posted["body"] = method, path, body
+        return {}
+    p._request = _request
+    p._post_full_schedule("cmp-1", {"days_of_the_week": [1]})
+    check("posts to the schedule endpoint", posted["path"], "/campaigns/cmp-1/schedule")
+    check("the patched field wins", posted["body"].get("days_of_the_week"), [1])
+    check("timezone is carried over from the current state, not dropped",
+          posted["body"].get("timezone"), "America/Detroit")
+    check("start_hour is carried over too", posted["body"].get("start_hour"), "09:00")
+
+    # A campaign with NO schedule yet: a bare field patch cannot supply the
+    # required timezone by itself — this must raise a clear ValueError
+    # naming the problem, never let Smartlead's opaque 400 through, and
+    # never silently guess a timezone.
+    p2 = SmartleadProvider(api_key="test-key", dry_run=False)
+    p2.campaign = lambda cid: Campaign(id=cid, raw={"scheduler_cron_value": None})
+    p2._request = lambda *a, **k: (_ for _ in ()).throw(
+        AssertionError("must never reach the vendor without a timezone"))
+    try:
+        p2._post_full_schedule("cmp-2", {"days_of_the_week": [1]})
+        FAILURES.append("_post_full_schedule should refuse when timezone is still missing")
+    except ValueError as e:
+        check("the error names the missing field", "timezone" in str(e), True)
+
+
+# ------------------------------------------------------------------ 3. bcc intersection
+
+def test_campaign_bcc_is_an_intersection_not_a_union():
+    camp = fx("campaign.json")
+    seqs = fx("campaign_sequences.json")
+
+    both = fx("campaign_email_accounts.json")
+    c = assemble_campaign(camp, seqs, both)
+    check("bcc is the intersection when every assigned account carries it",
+          c.bcc, ("crm@naironai.com",))
+
+    mixed = fx("campaign_email_accounts_mixed_bcc.json")
+    c2 = assemble_campaign(camp, seqs, mixed)
+    check("bcc is EMPTY when one assigned account lacks it (a union would wrongly pass)",
+          c2.bcc, ())
+
+    c3 = assemble_campaign(camp, seqs, [])
+    check("bcc is empty with no assigned accounts (never 'everything')", c3.bcc, ())
+
+
+# ------------------------------------------------------------------ 4. account remap
+
+def test_account_remap():
+    accounts = fx("email_accounts.json")
+    by_id = {a["id"]: a for a in accounts}
+
+    a11 = to_account(by_id[11])
+    check("account 11 from_name", a11.from_name, "Luka Eric")
+    check("account 11 healthy", a11.healthy, True)
+    check("account 11 daily_limit", a11.daily_limit, 15)
+    check("account 11 warmed", a11.warmed, True)
+    check("account 11 bcc", a11.bcc, ("crm@naironai.com",))
+
+    a12 = to_account(by_id[12])
+    check("account 12 from_name (bare single-name shape)", a12.from_name, "Jay")
+
+    a13 = to_account(by_id[13])
+    check("account 13 from_name is None (blank first+last)", a13.from_name, None)
+    check("account 13 warmed False (PAUSED)", a13.warmed, False)
+    check("account 13 bcc empty (blank string)", a13.bcc, ())
+
+    a14 = to_account(by_id[14])
+    check("account 14 healthy False (is_suspended)", a14.healthy, False)
+    check("account 14 LIST-shaped bcc parses the same as the comma-string one",
+          a14.bcc, ("crm@naironai.com",))
+
+    warmup = fx("warmup_stats.json")
+    a11w = to_account(by_id[11], warmup)
+    ws = a11w.raw.get("warmup_stats")
+    check("warmup_stats reachable at Account.raw['warmup_stats']", ws is not None, True)
+    check("warmup_reputation reachable", ws.get("warmup_reputation"), warmup["warmup_reputation"])
+    check("days_in_warmup reachable", ws.get("days_in_warmup"), warmup["days_in_warmup"])
+
+
+def test_accounts_cache_is_keyed_by_warmup_stats():
+    # A `warmup_stats=False` fetch omits every account's warmup data. If the
+    # cache were one shared map regardless of the flag, a later
+    # `accounts(warmup_stats=True)` call could be served that no-warmup
+    # snapshot instead of ever making the per-account warmup-stats calls it
+    # asked for — this locks in that the two flag values are cached
+    # separately and each triggers its own fleet read.
+    accounts_page = fx("email_accounts.json")
+    calls: list[tuple[str, str]] = []
+
+    def _request(method, path, body=None, params=None):
+        calls.append((method, path))
+        if path == "/email-accounts/":
+            return accounts_page
+        if path.endswith("/warmup-stats"):
+            return {"warmup_reputation": "100%"}
+        raise AssertionError(f"unexpected call: {method} {path}")
+
+    p = SmartleadProvider(api_key="test-key", dry_run=False)
+    p._request = _request
+
+    out_false = p.accounts(warmup_stats=False)
+    calls_after_false = len(calls)
+    check("warmup_stats=False makes no per-account warmup-stats calls",
+          all("warmup-stats" not in c[1] for c in calls), True)
+    check("warmup_stats is the empty-dict default on every account (False fetch)",
+          all(a.raw.get("warmup_stats") == {} for a in out_false.values()), True)
+
+    out_false_again = p.accounts(warmup_stats=False)
+    check("a second False call is served from cache (no new requests)",
+          len(calls), calls_after_false)
+    check("cached False result is the same object", out_false_again is out_false, True)
+
+    out_true = p.accounts(warmup_stats=True)
+    check("warmup_stats=True triggers its OWN fresh fleet read, not the False cache",
+          len(calls) > calls_after_false, True)
+    check("True fetch DOES carry warmup data",
+          all(a.raw.get("warmup_stats", {}).get("warmup_reputation") == "100%"
+              for a in out_true.values()), True)
+    check("False cache is untouched by the True fetch (still the empty-dict default)",
+          all(a.raw.get("warmup_stats") == {} for a in p.accounts(warmup_stats=False).values()),
+          True)
+
+
+# ------------------------------------------------------------------ 5. status_word
+
+def test_status_word_every_documented_string():
+    pairs = {
+        "DRAFTED": "draft", "ACTIVE": "active", "PAUSED": "paused",
+        "STOPPED": "stopped", "ARCHIVED": "stopped", "COMPLETED": "completed",
+    }
+    for raw, want in pairs.items():
+        check(f"status_word({raw!r})", status_word(raw), want)
+        check(f"status_word({raw.lower()!r}) lowercase spelling resolves the same",
+              status_word(raw.lower()), want)
+        check(f"status_word({('  ' + raw + '  ')!r}) whitespace-padded resolves the same",
+              status_word(f"  {raw}  "), want)
+
+    for bad in (None, "", "NOPE", 1, True):
+        check(f"status_word({bad!r}) -> unknown", status_word(bad), "unknown")
+
+    for raw, word in SMARTLEAD_STATUS.items():
+        check(f"SMARTLEAD_STATUS[{raw!r}] is a member of provider.STATUSES",
+              word in provider.STATUSES, True)
+
+    check("the two sendable words are active and paused",
+          {"active", "paused"} <= set(provider.STATUSES), True)
+
+
+# ------------------------------------------------------------------ 6. add_lead payload shape
+
+def test_add_lead_payload_shape():
+    lead = {
+        "email": "dana@examplepm.com", "first_name": "Dana", "last_name": "Reeve",
+        "company_name": "Example PM",
+        "custom_variables": {
+            "outreach_hook": "...", "company_domain": "examplepm.com",
+            "primary_location": "Detroit, MI",
+            "linkedin": "https://www.linkedin.com/in/dana",
+            "phone": "+1 555 0100", "unit_count": 640,
+        },
+    }
+    body = lead_body(lead)
+    check("body has lead_list", "lead_list" in body, True)
+    check("body has settings", "settings" in body, True)
+    check("exactly one entry in lead_list", len(body["lead_list"]), 1)
+    check("lead_list within LEAD_BATCH_MAX", len(body["lead_list"]) <= LEAD_BATCH_MAX, True)
+    check("ignore_duplicate_leads_in_other_campaign is False (Smartlead's own safety net stays armed)",
+          body["settings"].get("ignore_duplicate_leads_in_other_campaign"), False)
+
+    out = body["lead_list"][0]
+    check("custom_variables became custom_fields", "custom_fields" in out, True)
+    cf = out.get("custom_fields", {})
+
+    check("website promoted to a first-class field", out.get("website"), "examplepm.com")
+    check("location promoted to a first-class field", out.get("location"), "Detroit, MI")
+    check("linkedin_profile promoted to a first-class field", out.get("linkedin_profile"),
+          "https://www.linkedin.com/in/dana")
+    check("phone_number promoted to a first-class field", out.get("phone_number"), "+1 555 0100")
+
+    for gone in ("company_domain", "primary_location", "linkedin", "phone"):
+        check(f"{gone!r} no longer a key of custom_fields", gone in cf, False)
+    for stays in ("outreach_hook", "unit_count"):
+        check(f"{stays!r} still a key of custom_fields", stays in cf, True)
+        check(f"{stays!r} value unchanged", cf.get(stays), lead["custom_variables"][stays])
+
+
+def test_add_lead_never_truncates_custom_fields():
+    check("CUSTOM_FIELD_CAP is None until --smoke answers §7 Q3", CUSTOM_FIELD_CAP, None)
+    custom = {f"key_{i}": f"value_{i}" for i in range(25)}
+    lead = {"email": "many@examplepm.com", "custom_variables": custom}
+    body = lead_body(lead)
+    cf = body["lead_list"][0].get("custom_fields", {})
+    check("25 custom keys survive intact", len(cf), 25)
+    for k, v in custom.items():
+        check(f"custom field {k} survives untruncated", cf.get(k), v)
+
+
+def test_custom_fields_landed_counts_the_readback_not_the_push():
+    # §7 Q3 can only be answered by counting what a read-back of the lead
+    # actually carries — add_lead's own ok/upload_count says nothing about
+    # whether Smartlead silently dropped keys.
+    full = {"data": [{"id": 1, "email": "a@x.com",
+                      "custom_fields": {f"k{i}": i for i in range(25)}}]}
+    check("25 keys landed, all present", smartlead._custom_fields_landed(full), 25)
+
+    truncated = {"data": [{"id": 1, "email": "a@x.com",
+                           "custom_fields": {f"k{i}": i for i in range(20)}}]}
+    check("a real cap shows up as fewer landed than pushed",
+          smartlead._custom_fields_landed(truncated), 20)
+
+    no_row = {"data": []}
+    check("no lead row at all -> None, never 0 (0 would misreport as a cap)",
+          smartlead._custom_fields_landed(no_row), None)
+
+    no_custom_fields_key = {"data": [{"id": 1, "email": "a@x.com"}]}
+    check("a row with no custom_fields key at all -> None, not 0",
+          smartlead._custom_fields_landed(no_custom_fields_key), None)
+
+    empty_but_present = {"data": [{"id": 1, "email": "a@x.com", "custom_fields": {}}]}
+    check("an explicitly empty custom_fields IS 0, distinct from missing/None",
+          smartlead._custom_fields_landed(empty_but_present), 0)
+
+    check("a bare list response (no 'data' wrapper) is also parsed",
+          smartlead._custom_fields_landed([{"id": 1, "custom_fields": {"a": 1}}]), 1)
+
+
+# ------------------------------------------------------------------ 7. lead_cap arithmetic
+
+def test_lead_cap_arithmetic():
+    with _clean_smartlead_env():
+        p = SmartleadProvider(api_key="test-key", dry_run=False)
+        p.analytics = lambda: [{"leads_count": 10000}, {"leads_count": 10000}, {"leads_count": 9000}]
+
+        cap = p.lead_cap(500)
+        check("lead_cap limit == SMARTLEAD_LEAD_CAP", cap["limit"], SMARTLEAD_LEAD_CAP)
+        check("lead_cap used sums leads_count", cap["used"], 29000)
+        check("lead_cap incoming", cap["incoming"], 500)
+        check("lead_cap would_exceed False under the cap", cap["would_exceed"], False)
+
+        cap2 = p.lead_cap(2000)
+        check("lead_cap would_exceed True over the cap", cap2["would_exceed"], True)
+
+        os.environ["SMARTLEAD_LEAD_CAP"] = "40000"
+        p2 = SmartleadProvider(api_key="test-key", dry_run=False)
+        p2.analytics = lambda: [{"leads_count": 29000}]
+        check("SMARTLEAD_LEAD_CAP env override raises the limit", p2.lead_cap(500)["limit"], 40000)
+        os.environ.pop("SMARTLEAD_LEAD_CAP", None)
+
+        os.environ["SMARTLEAD_LEAD_CAP"] = "0"
+        p3 = SmartleadProvider(api_key="test-key", dry_run=False)
+        p3.analytics = lambda: [{"leads_count": 29000}]
+        check("SMARTLEAD_LEAD_CAP=0 means no ceiling (None)", p3.lead_cap(500), None)
+        os.environ.pop("SMARTLEAD_LEAD_CAP", None)
+
+        p4 = SmartleadProvider(api_key="", dry_run=True)
+        check("a keyless client's lead_cap is None", p4.lead_cap(10), None)
+
+
+# ------------------------------------------------------------------ 8. analytics_row
+
+def test_analytics_row_shape():
+    camp = assemble_campaign(fx("campaign.json"), fx("campaign_sequences.json"),
+                              fx("campaign_email_accounts.json"))
+    raw = fx("campaign_analytics.json")
+    row = analytics_row(camp, raw)
+
+    for key in ("sent_count", "open_count", "reply_count", "bounce_count",
+                "unsubscribed_count", "campaign_lead_stats"):
+        check(f"analytics_row carries {key}", key in row, True)
+
+    check("campaign_lead_stats.total is 96", row["campaign_lead_stats"]["total"], 96)
+    check("leads_count == campaign_lead_stats.total (Instantly-overlap key)",
+          row["leads_count"], row["campaign_lead_stats"]["total"])
+    check("leads_count == 96", row["leads_count"], 96)
+    check("contacted_count == unique_sent_count (Instantly-overlap key)",
+          row["contacted_count"], raw["unique_sent_count"])
+    check("contacted_count == 96", row["contacted_count"], 96)
+
+
+# ------------------------------------------------------------------ 9. verify_webhook
+
+def test_verify_webhook():
+    good = fx("webhook_hmac.json")
+    secret = good["secret"]
+    raw_body = good["body"].encode()
+    recomputed = hmac.new(secret.encode(), raw_body, hashlib.sha256).hexdigest()
+    fixture_hex = good["signature"].split("sha256=", 1)[-1]
+    check("the fixture's own signature is genuinely correct (recomputed)",
+          fixture_hex, recomputed)
+
+    bad = fx("webhook_hmac_bad.json")
+    bad_raw = bad["body"].encode()
+
+    with _clean_smartlead_env():
+        os.environ["SMARTLEAD_WEBHOOK_SECRET"] = secret
+        p = SmartleadProvider(api_key="", dry_run=True)
+
+        check("good signature verifies True",
+              p.verify_webhook({"X-Smartlead-Signature": good["signature"]}, raw_body), True)
+        check("bad signature verifies False",
+              p.verify_webhook({"X-Smartlead-Signature": bad["signature"]}, bad_raw), False)
+        check("lowercase header key verifies True (case-insensitive lookup)",
+              p.verify_webhook({"x-smartlead-signature": good["signature"]}, raw_body), True)
+        check("bare hex with no sha256= prefix verifies True",
+              p.verify_webhook({"X-Smartlead-Signature": fixture_hex}, raw_body), True)
+        check("a missing header verifies False",
+              p.verify_webhook({}, raw_body), False)
+
+        os.environ.pop("SMARTLEAD_WEBHOOK_SECRET", None)
+        p2 = SmartleadProvider(api_key="", dry_run=True)
+        check("a missing secret means even the GOOD signature verifies False (never a silent bypass)",
+              p2.verify_webhook({"X-Smartlead-Signature": good["signature"]}, raw_body), False)
+
+
+# ------------------------------------------------------------------ 10-13. event normalisation
+
+# event_type -> fixture file, one per name and alias in design §2.5.
+EVENT_FIXTURES = {
+    "EMAIL_SENT": "event_email_sent.json",
+    "FIRST_EMAIL_SENT": "event_first_email_sent.json",
+    "EMAIL_REPLY": "event_email_reply.json",
+    "EMAIL_REPLIED": "event_email_replied.json",
+    "LEAD_REPLIED": "event_lead_replied.json",
+    "EMAIL_BOUNCE": "event_email_bounce.json",
+    "EMAIL_BOUNCED": "event_email_bounced.json",
+    "LEAD_BOUNCED": "event_lead_bounced.json",
+    "LEAD_UNSUBSCRIBED": "event_lead_unsubscribed.json",
+    "LEAD_CATEGORY_UPDATED": "event_lead_category_updated.json",
+    "CAMPAIGN_STATUS_CHANGED": "event_campaign_status_changed.json",
+    "EMAIL_OPEN": "event_email_open.json",
+    "EMAIL_LINK_CLICK": "event_email_link_click.json",
+    "UNTRACKED_REPLIES": "event_untracked_replies.json",
+    "MANUAL_STEP_REACHED": "event_manual_step_reached.json",
+}
+
+
+def test_normalise_event_every_name_and_alias():
+    categories = load_categories()
+
+    ev = to_event(fx(EVENT_FIXTURES["EMAIL_SENT"]))
+    check("EMAIL_SENT -> email_sent", ev.name, "email_sent")
+    check("Event.campaign_id is the STRING '4001', never the int", ev.campaign_id, "4001")
+
+    for key in ("EMAIL_REPLY", "EMAIL_REPLIED", "LEAD_REPLIED"):
+        payload = fx(EVENT_FIXTURES[key])
+        ev = to_event(payload)
+        check(f"{key} -> reply_received", ev.name, "reply_received")
+        check(f"{key} Event.interest is None (sentiment never rides on a reply)", ev.interest, None)
+        check(f"{key} reply text reachable only through Event.raw",
+              ev.raw.get("reply_body"), payload["reply_body"])
+
+    for key in ("EMAIL_BOUNCE", "EMAIL_BOUNCED", "LEAD_BOUNCED"):
+        ev = to_event(fx(EVENT_FIXTURES[key]))
+        check(f"{key} -> email_bounced", ev.name, "email_bounced")
+
+    unsub_payload = fx(EVENT_FIXTURES["LEAD_UNSUBSCRIBED"])
+    ev = to_event(unsub_payload)
+    check("LEAD_UNSUBSCRIBED -> lead_unsubscribed", ev.name, "lead_unsubscribed")
+    check("Event.email taken from lead_email", ev.email, unsub_payload["lead_email"])
+    check("Event.email does NOT equal the fixture's to_email",
+          ev.email == unsub_payload["to_email"], False)
+
+    cat_payload = fx(EVENT_FIXTURES["LEAD_CATEGORY_UPDATED"])
+    ev = to_event(cat_payload, categories=categories)
+    check("LEAD_CATEGORY_UPDATED (Interested) -> lead_interested", ev.name, "lead_interested")
+
+
+def test_first_email_sent_is_refused():
+    check("FIRST_EMAIL_SENT normalises to None",
+          to_event(fx(EVENT_FIXTURES["FIRST_EMAIL_SENT"])), None)
+    check("'FIRST_EMAIL_SENT' is in SMARTLEAD_IGNORED",
+          "FIRST_EMAIL_SENT" in SMARTLEAD_IGNORED, True)
+
+
+def test_ignored_events_return_none():
+    for key in ("EMAIL_OPEN", "EMAIL_LINK_CLICK", "CAMPAIGN_STATUS_CHANGED",
+                "UNTRACKED_REPLIES", "MANUAL_STEP_REACHED"):
+        check(f"{key} normalises to None (ignored)", to_event(fx(EVENT_FIXTURES[key])), None)
+
+
+def test_unmapped_category_returns_none():
+    check("an unmapped lead_category normalises to None, never a guess",
+          to_event(fx("event_lead_category_unmapped.json"), categories=load_categories()), None)
+
+
+def test_never_produces_campaign_completed():
+    categories = load_categories()
+    seen_any = False
+    for path in glob.glob(os.path.join(FIXTURES_DIR, "event_*.json")):
+        with open(path) as f:
+            payload = json.load(f)
+        seen_any = True
+        ev = to_event(payload, categories=categories)
+        if ev is not None:
+            check(f"{os.path.basename(path)} never normalises to campaign_completed",
+                  ev.name == "campaign_completed", False)
+    check("at least one event fixture was actually swept", seen_any, True)
+
+
+def test_event_id_from_x_request_id():
+    payload = fx(EVENT_FIXTURES["EMAIL_SENT"])
+    ev = to_event(payload, headers={"X-Request-Id": "req-abc"})
+    check("event_id from X-Request-Id header", ev.event_id, "req-abc")
+
+    ev2 = to_event(payload, headers={"x-request-id": "req-lower"})
+    check("header lookup is case-insensitive", ev2.event_id, "req-lower")
+
+    ev3 = to_event(payload, headers=None)
+    check("with no header, event_id falls back to the payload's own id or None",
+          ev3.event_id == payload.get("id") or ev3.event_id is None, True)
+
+
+# ------------------------------------------------------------------ 15. categories stub
+
+def test_categories_stub():
+    cats = load_categories()
+    check("interested -> lead_interested", cats.get("interested"), "lead_interested")
+    check("meeting request -> lead_meeting_booked", cats.get("meeting request"), "lead_meeting_booked")
+    check("not interested -> lead_not_interested", cats.get("not interested"), "lead_not_interested")
+    check("keys are lowercased", all(k == k.lower() for k in cats), True)
+    check("'_comment' key is ignored", "_comment" not in cats, True)
+    check("every value is a member of provider.SEND_EVENTS",
+          all(v in provider.SEND_EVENTS for v in cats.values()), True)
+    check("a nonexistent path returns {}",
+          load_categories("/definitely/not/a/real/path/nope.json"), {})
+
+
+# ------------------------------------------------------------------ 16. update_campaign / route_patch
+
+def test_update_campaign_refuses_status_and_routes_fields():
+    p = SmartleadProvider(api_key="", dry_run=True)
+
+    def boom(*a, **k):
+        raise AssertionError("dry-run update_campaign must never call _request")
+    p._request = boom
+
+    try:
+        p.update_campaign("cmp-1", {"status": "START"})
+        FAILURES.append("update_campaign should refuse a 'status' key")
+    except ValueError:
+        pass
+
+    routed = route_patch({
+        "send_as_plain_text": True,
+        "timezone": "America/Detroit",
+        "start_hour": "09:20",
+        "email_list": ["a@x.com"],
+    })
+    check("send_as_plain_text routes to settings", "send_as_plain_text" in routed.get("settings", {}), True)
+    check("timezone routes to schedule", "timezone" in routed.get("schedule", {}), True)
+    check("start_hour routes to schedule", "start_hour" in routed.get("schedule", {}), True)
+    check("email_list routes to email-accounts",
+          "email_list" in routed.get("email-accounts", {}), True)
+
+    try:
+        route_patch({"nonsense_field": 1})
+        FAILURES.append("route_patch should raise ValueError on an unrouteable key")
+    except ValueError as e:
+        check("route_patch's ValueError names the bad key", "nonsense_field" in str(e), True)
+
+    result = p.update_campaign("cmp-1", {"send_as_plain_text": True})
+    check("dry-run update_campaign returns dry_run True", result.get("dry_run"), True)
+
+
+# ------------------------------------------------------------------ 17. activate()
+
+def test_activate_is_the_only_status_write():
+    # Only status-WRITING calls are logged (a body carrying a `status` key) —
+    # this stays correct whether activate() reads the current status via
+    # `self.campaign(cid)` (monkeypatched below, and cheaper given the
+    # per-instance cache) or via its own `_request` read, since a read call
+    # never carries a `status` key in its body.
+    def _recorder(calls):
+        def _request(method, path, body=None, params=None):
+            if body and "status" in body:
+                calls.append(("request", body["status"]))
+            return {"ok": True}
+        return _request
+
+    # ACTIVE + an apply_change: PAUSED -> the change -> START, in that order.
+    calls = []
+    p = SmartleadProvider(api_key="test-key", dry_run=False)
+    p.campaign = lambda cid: Campaign(id=cid, status="active")
+    p._request = _recorder(calls)
+    p.activate("cmp-1", apply_change=lambda: calls.append(("change", None)))
+    check("ACTIVE+apply_change call order is PAUSED, change, START", calls,
+          [("request", "PAUSED"), ("change", None), ("request", "START")])
+    check("reactivations counted exactly once", p.reactivations, 1)
+
+    # DRAFTED: only START, reactivations stays 0.
+    calls2 = []
+    p2 = SmartleadProvider(api_key="test-key", dry_run=False)
+    p2.campaign = lambda cid: Campaign(id=cid, status="draft")
+    p2._request = _recorder(calls2)
+    p2.activate("cmp-2")
+    check("DRAFTED: only one status call, START", calls2, [("request", "START")])
+    check("DRAFTED reactivations stays 0", p2.reactivations, 0)
+
+    # ACTIVE, apply_change=None: no status call at all.
+    calls3 = []
+    p3 = SmartleadProvider(api_key="test-key", dry_run=False)
+    p3.campaign = lambda cid: Campaign(id=cid, status="active")
+    p3._request = _recorder(calls3)
+    p3.activate("cmp-3", apply_change=None)
+    check("ACTIVE+no apply_change: no status call is made", calls3, [])
+
+    # STOPPED never appears as a value this module SENDS. Reading it (the
+    # SMARTLEAD_STATUS vocabulary entry that maps the vendor's own STOPPED
+    # status into our "stopped" word) is fine and expected; what must never
+    # exist is a call that writes it. A short window (not just the single
+    # line) covers a refusal guard whose `raise ValueError` sits on the next
+    # line, e.g. `if status == "STOPPED": / raise ValueError(...)`.
+    src = inspect.getsource(smartlead)
+    src_lines = src.splitlines()
+    for i, line in enumerate(src_lines):
+        if "STOPPED" not in line:
+            continue
+        stripped = line.strip()
+        window = " ".join(src_lines[i:i + 3])
+        is_read_refusal_or_comment = (
+            stripped.startswith("#") or '"""' in stripped or "'''" in stripped
+            or re.match(r'^"STOPPED"\s*:', stripped) is not None
+            or "raise" in window or "ValueError" in window or "permanent" in window.lower()
+        )
+        check(f"STOPPED-mentioning line is a read-mapping, refusal, or comment: {stripped!r}",
+              is_read_refusal_or_comment, True)
+
+    p_guard = SmartleadProvider(api_key="test-key", dry_run=False)
+    p_guard._request = _recorder([])
+    try:
+        p_guard._set_status("cmp-9", "STOPPED")
+        FAILURES.append("_set_status(cid, 'STOPPED') should raise ValueError")
+    except ValueError:
+        pass
+
+    # Dry-run activate performs no request.
+    p4 = SmartleadProvider(api_key="", dry_run=True)
+
+    def boom(*a, **k):
+        raise AssertionError("dry-run activate() must never call _request")
+    p4._request = boom
+    p4.campaign = lambda cid: Campaign(id=cid, status="active")
+    p4.activate("cmp-4", apply_change=lambda: None)
+
+
+def test_activate_resumes_even_when_apply_change_raises():
+    # This method is the one that deliberately pauses a LIVE campaign, so
+    # it must never leave it paused just because the edit inside raised —
+    # unlike InstantlyProvider._patch_and_recover, which recovers from a
+    # pause INSTANTLY itself causes, this one owns the pause it made.
+    calls: list[tuple] = []
+
+    def _request(method, path, body=None, params=None):
+        if body and "status" in body:
+            calls.append(("status", body["status"]))
+        return {"ok": True}
+
+    p = SmartleadProvider(api_key="test-key", dry_run=False)
+    p.campaign = lambda cid: Campaign(id=cid, status="active")
+    p._request = _request
+
+    def boom():
+        raise smartlead.SmartleadError("sequence write failed")
+
+    try:
+        p.activate("cmp-1", apply_change=boom)
+        FAILURES.append("activate() should re-raise apply_change's exception")
+    except smartlead.SmartleadError:
+        pass
+
+    check("PAUSED then START both ran despite apply_change raising", calls,
+          [("status", "PAUSED"), ("status", "START")])
+    check("reactivations still counted (a pause/resume cycle DID happen)",
+          p.reactivations, 1)
+
+
+# ------------------------------------------------------------------ 18. rename_campaign
+
+def test_rename_is_readback_proven():
+    p = SmartleadProvider(api_key="test-key", dry_run=False)
+    p._request = lambda *a, **k: {"id": "cmp-1", "name": "new-name"}
+    p.campaign = lambda cid: Campaign(id=cid, name="new-name")
+    result = p.rename_campaign("cmp-1", "new-name")
+    check("rename_campaign returns normally when the read-back shows the new name",
+          result is not None, True)
+
+    p2 = SmartleadProvider(api_key="test-key", dry_run=False)
+    p2._request = lambda *a, **k: {"id": "cmp-1", "name": "old-name"}
+    p2.campaign = lambda cid: Campaign(id=cid, name="old-name")
+    try:
+        p2.rename_campaign("cmp-1", "new-name")
+        FAILURES.append("rename_campaign should raise SmartleadRenameUnsupported when the "
+                         "read-back still shows the OLD name")
+    except SmartleadRenameUnsupported:
+        pass
+
+    check("SmartleadRenameUnsupported subclasses NotImplementedError "
+          "(campaign_reconcile catches on that)",
+          issubclass(SmartleadRenameUnsupported, NotImplementedError), True)
+
+
+# ------------------------------------------------------------------ 19. assign_accounts
+
+def test_assign_accounts_verifies_and_refuses_unknown_emails():
+    accounts = {
+        "a@x.com": Account(email="a@x.com", raw={"id": 1}),
+        "b@x.com": Account(email="b@x.com", raw={"id": 2}),
+    }
+    p = SmartleadProvider(api_key="test-key", dry_run=False)
+    p.accounts = lambda **k: accounts
+
+    try:
+        p.assign_accounts("cmp-1", ["unknown@x.com"])
+        FAILURES.append("assign_accounts should refuse an unresolvable email")
+    except ValueError as e:
+        check("ValueError names the unresolvable email", "unknown@x.com" in str(e), True)
+
+    calls = []
+
+    def _request(method, path, body=None, params=None):
+        calls.append((method, path, body))
+        if method == "POST":
+            return {"email_account_ids": [1, 2]}
+        return {"email_account_ids": [1]}   # read-back missing id 2
+
+    p._request = _request
+    try:
+        p.assign_accounts("cmp-1", ["a@x.com", "b@x.com"])
+        FAILURES.append("assign_accounts should raise SmartleadError when the read-back "
+                         "is missing one of the requested ids")
+    except SmartleadError:
+        pass
+    check("the POST body carries email_account_ids", calls[0][2], {"email_account_ids": [1, 2]})
+
+
+# ------------------------------------------------------------------ 20. campaigns_holding
+
+def test_campaigns_holding_parses_a_membership_list():
+    membership = fx("leads_by_email.json")
+    empty = {"data": []}
+    calls = []
+
+    def _request(method, path, body=None, params=None):
+        calls.append((method, path, params))
+        haystack = f"{path} {params or {}}".lower()
+        if "empty@examplepm.com" in haystack:
+            return empty
+        return membership
+
+    p = SmartleadProvider(api_key="test-key", dry_run=False)
+    p._request = _request
+
+    result = p.campaigns_holding(["dana@examplepm.com", "Dana@ExamplePM.com", "empty@examplepm.com"])
+    check("campaigns_holding returns STRING ids, BOTH memberships",
+          result.get("dana@examplepm.com"), {"4001", "4002"})
+    check("an address with no membership is omitted from the result",
+          "empty@examplepm.com" in result, False)
+    check("exactly one request per unique lowercased address (deduped input)", len(calls), 2)
+
+
+# ------------------------------------------------------------------ 21. Protocol conformance
+
+FLEET_ONLY_METHODS = ("save_oauth_account", "save_smtp_account", "set_warmup",
+                      "warmup_stats", "set_account_bcc")
+
+PROTOCOL_METHODS = ("campaign", "campaigns", "create_campaign", "rename_campaign",
+                    "update_campaign", "activate", "set_sequence", "accounts",
+                    "assign_accounts", "add_lead", "campaigns_holding", "pause_lead",
+                    "unsubscribe_lead", "analytics", "lead_cap", "verify_webhook",
+                    "normalise_event")
+
+
+def test_implements_every_protocol_method():
+    p = SmartleadProvider(api_key="", dry_run=True)
+    for method in PROTOCOL_METHODS:
+        check(f"SmartleadProvider has {method}()",
+              hasattr(p, method) and callable(getattr(p, method)), True)
+    for attr in ("name", "api_key", "dry_run", "pushes_skipped", "reactivations"):
+        check(f"SmartleadProvider has attribute {attr}", hasattr(p, attr), True)
+    check("SmartleadProvider.name == 'smartlead'", p.name, "smartlead")
+
+    for extension in FLEET_ONLY_METHODS:
+        check(f"SmartleadProvider has fleet-only extension {extension}()",
+              hasattr(p, extension) and callable(getattr(p, extension)), True)
+        check(f"{extension} is deliberately NOT named on the SendingProvider Protocol",
+              hasattr(SendingProvider, extension), False)
+    for method in PROTOCOL_METHODS:
+        check(f"{method} IS named on the SendingProvider Protocol",
+              hasattr(SendingProvider, method), True)
+
+
+# ------------------------------------------------------------------ 22. backoff on 429
+
+class _FakeResponse:
+    """A minimal stand-in for `http.client.HTTPResponse` — a context manager
+    with `.headers` and `.read()`, since `_request` does
+    `with urllib.request.urlopen(...) as r: r.headers ... r.read()`."""
+
+    def __init__(self, body: bytes, headers=None):
+        self._body = body
+        self.headers = headers or {}
+
+    def read(self):
+        return self._body
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+
+def test_backoff_on_429():
+    sleeps: list[float] = []
+    attempts = {"n": 0}
+    real_urlopen = urllib.request.urlopen
+
+    def fake_urlopen(req, timeout=None):
+        attempts["n"] += 1
+        if attempts["n"] <= 2:
+            raise urllib.error.HTTPError(
+                getattr(req, "full_url", "https://server.smartlead.ai/api/v1/campaigns"),
+                429, "Too Many Requests", {}, None)
+        return _FakeResponse(b'{"ok": true}')
+
+    p = SmartleadProvider(api_key="test-key", dry_run=False, max_retries=6,
+                           sleep=lambda s: sleeps.append(s))
+    urllib.request.urlopen = fake_urlopen
+    try:
+        result = p._request("GET", "/campaigns")
+    finally:
+        urllib.request.urlopen = real_urlopen
+
+    check("the call eventually succeeded", result is not None, True)
+    check("sleep was called twice (two 429s before success)", len(sleeps), 2)
+    check("sleep values increase (exponential backoff)", sleeps[1] > sleeps[0], True)
+    check("max_retries is a constructor argument, not a buried literal",
+          "max_retries" in inspect.signature(SmartleadProvider.__init__).parameters, True)
+
+
+# ---------------------------------------------------------------- run all
+
+TESTS = (
+    test_no_network_guard,
+    test_module_never_logs_a_built_url,
+    test_smoke_has_no_apply_flag,
+    test_delay_inversion_is_exact,
+    test_campaign_assembly,
+    test_schedule_parses_the_live_nested_shape,
+    test_current_schedule_for_write_translates_read_names_to_write_names,
+    test_post_full_schedule_merges_and_refuses_when_timezone_is_still_missing,
+    test_campaign_bcc_is_an_intersection_not_a_union,
+    test_account_remap,
+    test_accounts_cache_is_keyed_by_warmup_stats,
+    test_status_word_every_documented_string,
+    test_add_lead_payload_shape,
+    test_add_lead_never_truncates_custom_fields,
+    test_custom_fields_landed_counts_the_readback_not_the_push,
+    test_lead_cap_arithmetic,
+    test_analytics_row_shape,
+    test_verify_webhook,
+    test_normalise_event_every_name_and_alias,
+    test_first_email_sent_is_refused,
+    test_ignored_events_return_none,
+    test_unmapped_category_returns_none,
+    test_never_produces_campaign_completed,
+    test_event_id_from_x_request_id,
+    test_categories_stub,
+    test_update_campaign_refuses_status_and_routes_fields,
+    test_activate_is_the_only_status_write,
+    test_activate_resumes_even_when_apply_change_raises,
+    test_rename_is_readback_proven,
+    test_assign_accounts_verifies_and_refuses_unknown_emails,
+    test_campaigns_holding_parses_a_membership_list,
+    test_implements_every_protocol_method,
+    test_backoff_on_429,
+)
+
+
+def main(argv: list[str] | None = None) -> int:
+    for fn in TESTS:
+        fn()
+
+    if FAILURES:
+        print(f"{len(FAILURES)} FAILED\n")
+        for f in FAILURES:
+            print(f"  - {f}\n")
+        return 1
+    print(f"all {len(TESTS)} smartlead (WP11) tests passed")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
