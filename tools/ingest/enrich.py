@@ -187,8 +187,20 @@ def slice_for_row(row) -> tuple[str | None, str | None]:
     (`enrich:slice_no_outreach_track`) until it's written and
     `schema.backfill_slice` picks the person up — same story for L1 as for
     L4, not an L4-only carve-out any more.
+
+    A source's `slice` column is only trusted whole — function AND level
+    AND approach, three non-empty tokens. The finder emits a two-token
+    `function/level` slice on a run with no `--demand` file (rank.py: the
+    approach is genuinely unknown, not a guess), and that partial slice
+    must never be written to Attio as if it were complete — the 2026-09-15
+    defect was exactly this, one token short of that: finder used to fill
+    the missing approach with a hardcoded `sales` default and this
+    function then passed it straight through. A two-token (or blank) slice
+    falls through to the same derivation every other slice-less row gets,
+    off `row.role_type`/`row.target_level`/`row.outreach_track` — never a
+    hardcoded approach of its own.
     """
-    if row.slice:
+    if row.slice and len([t for t in row.slice.split('/') if t]) >= 3:
         return row.slice, None
     if not row.role_type or row.role_type not in FUNCTION:
         return None, "enrich:slice_no_function"

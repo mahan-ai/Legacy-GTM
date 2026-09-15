@@ -172,9 +172,24 @@ def rank(people: list[Person], stage, *, apify, demand: dict[str, int] | None,
                 stage.stop(person, 'rank:unmapped_function')
                 continue
 
-            approach = _select_approach(person.target_level, l4_index, demand_copy)
-            person.approach = approach
-            person.slice = f'{person.function}/{person.target_level}/{approach}'
+            # No `--demand` file: this run has no lane-demand signal at all,
+            # so the approach is UNKNOWN, not a guess. Emitting a lane here
+            # (2026-09-15 defect) meant every no-demand run stamped
+            # `.../sales` on L1-L4 alike and ingest wrote it to Attio
+            # verbatim — a lane the finder never decided. The slice stays
+            # two tokens (`function/level`); `account_state.slices_collide`
+            # already treats a short slice as colliding with any longer one
+            # that shares its prefix, so the taken-slices check below still
+            # blocks a second person in the same function+level at this
+            # account exactly as it did before.
+            if demand_copy is None:
+                approach = None
+                person.approach = None
+                person.slice = f'{person.function}/{person.target_level}'
+            else:
+                approach = _select_approach(person.target_level, l4_index, demand_copy)
+                person.approach = approach
+                person.slice = f'{person.function}/{person.target_level}/{approach}'
 
             if person.slice in taken_slices:
                 stage.stop(person, 'rank:slice_taken')
@@ -186,9 +201,11 @@ def rank(people: list[Person], stage, *, apify, demand: dict[str, int] | None,
             # Only now — the person is actually kept — spend the lane
             # counter and advance the L4 alternation. A person rejected by
             # either check above never touches `demand_copy` or `l4_index`.
-            _spend_approach(person.target_level, approach, demand_copy)
-            if person.target_level == 'L4':
-                l4_index += 1
+            # Both are no-ops when there was no demand to begin with.
+            if demand_copy is not None:
+                _spend_approach(person.target_level, approach, demand_copy)
+                if person.target_level == 'L4':
+                    l4_index += 1
 
             taken_slices.add(person.slice)
             account_picks += 1

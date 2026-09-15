@@ -151,13 +151,14 @@ def test_enrich() -> None:
 
 def test_finder_mapping() -> None:
     """Station 1's `finder` mapping (sources.py), end to end against the real
-    12-row fixture — one row per path the finder's CSV can take
+    14-row fixture — one row per path the finder's CSV can take, plus rows
+    13-14 covering the no-approach `slice` a no-demand finder run emits
     (docs/ingest-flow.md, "finder map")."""
     from .enrich import target_level
     from .sources import GENERIC, choose, read_csv
 
     rows, headers = read_csv(FINDER_SAMPLE_CSV)
-    check("finder sample: 12 data rows", len(rows), 12)
+    check("finder sample: 14 data rows", len(rows), 14)
 
     mapping, coverage = choose(headers)
     check("finder sample: chosen mapping is finder", mapping.name, "finder")
@@ -174,7 +175,7 @@ def test_finder_mapping() -> None:
           round(GENERIC.coverage(law_headers), 2), 0.62)
 
     kept, dropped = normalize(rows, mapping)
-    check("finder sample: 12 kept, 0 dropped", (len(kept), len(dropped)), (12, 0))
+    check("finder sample: 14 kept, 0 dropped", (len(kept), len(dropped)), (14, 0))
 
     by_name = {(r.first_name, r.last_name): r for r in kept}
 
@@ -234,6 +235,28 @@ def test_enrich_slice() -> None:
           "broken two-token 'Ops/L4' this pipeline used to write", row9.slice, None)
     check("row 9: flagged slice_no_outreach_track, not slice_approach_pending",
           row9.slice_flag, "enrich:slice_no_outreach_track")
+
+    # Rows 13-14 (2026-09-15 fix): a finder run with no `--demand` file now
+    # writes a two-token `function/level` slice — approach genuinely
+    # unknown, never a `.../sales` guess. That partial slice must be
+    # treated exactly like no slice at all, never passed through as if it
+    # were complete.
+    row13 = by_name[("Nora", "Vance")]
+    check("row 13: a two-token finder slice ('Ops/L1', no approach) is "
+          "NOT trusted whole — it never becomes '.../sales'",
+          row13.slice, None)
+    check("row 13: falls through to the same no-outreach-track flag as a "
+          "blank slice, not a new hardcoded default",
+          row13.slice_flag, "enrich:slice_no_outreach_track")
+    check("row 13: target_level and role_type still land even with no slice",
+          (row13.target_level, row13.role_type), ("L1", "Property Management"))
+
+    row14 = by_name[("Owen", "King")]
+    check("row 14: a two-token finder slice ('Ops/L4') with outreach_track "
+          "now known DERIVES the real slice from outreach_track, not from "
+          "the incomplete CSV value", row14.slice, "Ops/L4/mentorship")
+    check("row 14: no flag — the derived slice resolved cleanly",
+          row14.slice_flag, None)
 
     no_function = Row(source_index=1000, raw={}, name="No Function", first_name="No",
                       last_name="Function", role_type="Admin / Office", target_level="L2")
@@ -1282,8 +1305,12 @@ def test_dispatch_gate() -> None:
     check("dry: one membership question", inst.asked, [5])
     check("dry: nothing written", log, [])
     check("dry: writes suppressed", (attio.writes_skipped, inst.pushes_skipped), (5, 2))
+    # Exit 0 since 2026-09-15: three leads are held but two were routed, so
+    # the run is a normal partial day, not a hard stop. The held leads still
+    # shout on stderr and still ride in `report.preflight` — see
+    # `dispatch.verdict` and `test_dispatch_exit_codes`.
     attio, inst, log = fakes()
-    check("dry: exit 1", _run_main({key: ["cid-a"]}, attio, inst), 1)
+    check("dry: leads held but two routed, exit 0", _run_main({key: ["cid-a"]}, attio, inst), 0)
 
     # Apply, same batch: enrollment row, then push, then dequeue, per person.
     attio, inst, log = fakes(dry_run=False)
@@ -2586,7 +2613,7 @@ def test_ledger_finder_stations() -> None:
     mapping, _coverage = choose(headers)
     check("finder stations: mapping is finder", mapping.name, "finder")
     kept, dropped = normalize(rows, mapping)
-    check("finder stations: 12 kept, 0 dropped", (len(kept), len(dropped)), (12, 0))
+    check("finder stations: 14 kept, 0 dropped", (len(kept), len(dropped)), (14, 0))
     for row in kept:
         enrich_row(row)
     by_name = {(r.first_name, r.last_name): r for r in kept}
@@ -3293,6 +3320,163 @@ def test_ledger_unbalanced_exits_one() -> None:
     check("unbalanced run names the hanging row", "row-left-hanging" in stderr, True)
 
 
+def _run_main_capture(routing, attio, instantly, *, apply=False, dispatcher=None):
+    """`_run_main` plus the two things the exit-code rule is judged on: what
+    the CLI wrote to stderr, and the run report it PERSISTED (into a tempdir,
+    never `tools/ingest/runs/`). Returns `(code, stderr, persisted_or_None)`."""
+    import io
+    import json as _json
+    import tempfile
+    from . import dispatch
+    from .report import write_report as real_write_report
+
+    written: list[str | None] = []
+    swaps = {"Attio": _attio_class(attio), "Instantly": lambda *a, **k: instantly,
+             "load_icp": lambda: _ICP}
+    if dispatcher is not None:
+        swaps["Dispatcher"] = dispatcher
+    with tempfile.TemporaryDirectory() as tmp:
+        def redirected(**kw):
+            kw["directory"] = tmp
+            path, built = real_write_report(**kw)
+            written.append(path)
+            return path, built
+
+        with _json_file(routing) as path, \
+                _swap(dispatch, write_report=redirected, **swaps), \
+                contextlib.redirect_stdout(io.StringIO()), \
+                contextlib.redirect_stderr(io.StringIO()) as err:
+            code = dispatch.main(["execute", path] + (["--apply"] if apply else []))
+        persisted = None
+        if written and written[-1]:
+            with open(written[-1]) as f:
+                persisted = _json.load(f)
+    return code, err.getvalue(), persisted
+
+
+def test_dispatch_exit_codes() -> None:
+    """THE EXIT RULE (2026-09-15). `execute` already routes around a campaign
+    that fails pre-flight — its leads stop with `route:campaign_failed_preflight`
+    and everyone else is pushed — yet the CLI used to exit 1 whenever any
+    campaign problem existed, which hard-stopped the whole day's batch loop
+    over a campaign nobody was waiting on. Exit 1 now means only: unbalanced,
+    or pre-flight failed AND nothing could be routed at all.
+
+    Three fixtures, one per row of that table, plus the persisted report: the
+    failures must survive in `tools/ingest/runs/<date>-<label>.json` so an
+    agent can read which campaign broke without re-running a 3-minute sweep.
+    """
+    from .dispatch import segment_key, verdict
+
+    cos = {"c-1": _company("c-1", name="Company 1"),
+           "c-2": _company("c-2", name="Company 2"),
+           "c-5": _company("c-5", name="Company 5")}
+    good = [_person("p-1", "Dana", "Whitfield", "1@x1.com", company="c-1"),
+            _person("p-2", "Eli", "Stone", "2@x2.com", company="c-2")]
+    # A different seniority puts Ava in her own segment, so exactly one
+    # segment can be aimed at the broken campaign.
+    ava = _person("p-9", "Ava", "Long", "ava@f.com", company="c-5", seniority="C-suite")
+    key_ok = segment_key(good[0], cos["c-1"])[0]
+    key_bad = segment_key(ava, cos["c-5"])[0]
+
+    def ok_campaign(cid="cid-ok"):
+        return _campaign(id=cid, name="podcast/L4/Owner/11-250/podcast")
+
+    def draft_campaign(cid="cid-draft", token="triage-escalation"):
+        # The real 2026-09-15 failure: reconciled, BCC'd, 57 senders, never
+        # activated — status 0 (Draft), so Instantly would hold the leads
+        # and send nothing.
+        return _campaign(id=cid, status=0,
+                         name=f"sales/Ops/L2/Manager/11-250/{token}")
+
+    def fakes(campaigns, people):
+        return (_FakeAttio(people, cos.values(), dry_run=True),
+                _FakeInstantly(campaigns, membership={}, dry_run=True))
+
+    # 1 · One campaign fails, its sibling takes the rest: exit 0.
+    attio, inst = fakes({"cid-ok": ok_campaign(), "cid-draft": draft_campaign()},
+                        good + [ava])
+    code, err, persisted = _run_main_capture(
+        {key_ok: ["cid-ok"], key_bad: ["cid-draft"]}, attio, inst)
+    check("routed around a failed campaign: exit 0", code, 0)
+    check("routed around: stderr says so",
+          "PRE-FLIGHT: 1 campaign problem(s) routed around" in err, True)
+    check("routed around: stderr names the campaign",
+          "sales/Ops/L2/Manager/11-250/triage-escalation" in err, True)
+    check("routed around: stderr does not cry FAILED", "PRE-FLIGHT FAILED" in err, False)
+    pf = (persisted or {}).get("report", {}).get("preflight", {})
+    check("persisted report carries preflight.campaigns",
+          sorted(pf.get("campaigns", {})), ["cid-draft", "cid-ok"])
+    check("persisted report carries the failure text",
+          pf["campaigns"]["cid-draft"]["failures"],
+          ["status is Draft (0); must be Active (1) or Paused (2)"])
+    check("persisted report: the good campaign still passed",
+          pf["campaigns"]["cid-ok"]["ok"], True)
+    check("persisted report: two people routed", persisted["report"]["routed"], 2)
+    route = next(s for s in persisted["stages"] if s["name"] == "route")
+    check("the failed campaign's segment stopped with its own code",
+          [(r["id"], r["reason"]) for r in route["stopped"]],
+          [("p-9", "route:campaign_failed_preflight")])
+
+    # 2 · Every routed campaign fails: nobody has anywhere to go, exit 1.
+    attio, inst = fakes({"cid-draft": draft_campaign(),
+                        "cid-draft2": draft_campaign("cid-draft2", "owner-reporting")},
+                        good + [ava])
+    code, err, persisted = _run_main_capture(
+        {key_ok: ["cid-draft"], key_bad: ["cid-draft2"]}, attio, inst)
+    check("every campaign failed: exit 1", code, 1)
+    check("every campaign failed: stderr says FAILED",
+          "PRE-FLIGHT FAILED: 2 campaign problem(s), 0 lead failure(s)" in err, True)
+    check("every campaign failed: both named in the persisted report",
+          sorted((persisted or {})["report"]["preflight"]["campaigns"]),
+          ["cid-draft", "cid-draft2"])
+    check("every campaign failed: queue never read",
+          persisted["report"]["preflight"]["leads"].get("skipped"),
+          "no campaign passed pre-flight; queue not read")
+
+    # 3 · Unbalanced beats everything: routed around or not, exit 1.
+    class _UnbalancedButRouted(_UnbalancedDispatcher):
+        def execute(self, routing, progress=None, **kw):
+            rep = super().execute(routing, progress=progress, **kw)
+            rep["routed"] = 2
+            rep["preflight"] = {"ok": False, "leads": {"failures": []}, "campaigns": {
+                "cid-draft": {"name": "sales/Ops/L2/Manager/11-250/triage-escalation",
+                              "ok": False, "failures": ["status is Draft (0)"]},
+                "cid-ok": {"name": "podcast/L4/Owner/11-250/podcast",
+                           "ok": True, "failures": []}}}
+            return rep
+
+    code, err, _ = _run_main_capture({}, _FakeAttio([], []), _FakeInstantly({}),
+                                     dispatcher=_UnbalancedButRouted)
+    check("unbalanced with everything else routed: exit 1", code, 1)
+    check("unbalanced: still says UNBALANCED", "UNBALANCED" in err, True)
+    check("unbalanced: still reports the routed-around campaign",
+          "routed around" in err, True)
+
+    # 4 · The rest of the table, straight against the pure rule.
+    def rep(**kw):
+        base = {"balanced": True, "routed": 0, "pushed": 0,
+                "preflight": {"ok": True, "campaigns": {}, "leads": {"failures": []}}}
+        base.update(kw)
+        return base
+
+    held = [{"record_id": "p-c", "code": "first_name", "reason": "not a first name"}]
+    check("lead failures with nothing pushed: exit 1",
+          verdict(rep(preflight={"ok": False, "campaigns": {},
+                                 "leads": {"failures": held}}))[0], 1)
+    check("lead failures with people routed: exit 0",
+          verdict(rep(routed=2, preflight={"ok": False, "campaigns": {},
+                                           "leads": {"failures": held}}))[0], 0)
+    check("lead failures on an apply run that pushed: exit 0",
+          verdict(rep(routed=2, pushed=2, preflight={"ok": False, "campaigns": {},
+                                                     "leads": {"failures": held}}))[0], 0)
+    check("clean run: exit 0", verdict(rep())[0], 0)
+    check("nothing routed, nothing failed, still clean: exit 0",
+          verdict(rep(preflight={"ok": True, "campaigns": {
+              "cid-ok": {"name": "x", "ok": True, "failures": []}},
+              "leads": {"failures": []}}))[0], 0)
+
+
 @contextlib.contextmanager
 def _no_real_run_reports():
     """Every `Dispatcher.execute()` call writes a run report by default
@@ -3354,7 +3538,7 @@ def main() -> int:
                    test_screen_open_deal_company_variant,
                    test_screen_slice_active_unclassified_pair,
                    test_preflight_multi_code_precedence,
-                   test_ledger_unbalanced_exits_one,
+                   test_ledger_unbalanced_exits_one, test_dispatch_exit_codes,
                    test_finder_mapping, test_enrich_slice, test_ledger_finder_stations):
             _run(fn)
         # test_ledger.py and test_account_state.py are separate files (no

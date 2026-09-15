@@ -81,6 +81,23 @@ Flags (never affect `balance()`): `roster:duplicate_profile`, `roster:capped`,
 
 ## Gotchas
 
+- **Fixed 2026-09-15 — a run with no `--demand` file stamped a lane
+  anyway.** `rank._select_approach` returned `'sales'` for every L1-L3
+  person and alternated podcast/mentorship for L4 regardless of whether
+  demand was ever given, so a run's `slice` column always carried a full
+  `function/level/approach` even when the lane was never decided — 460
+  people ingested from the 2026-09-15 no-demand run all landed on
+  `.../sales` in Attio, a default that looked like a decision. `rank()` now
+  only calls `_select_approach`/`_spend_approach` when `demand` is not
+  `None`; with no demand the slice stays two tokens (`function/level`,
+  `person.approach` unset) and the planner decides the lane later at fill
+  time (`tools/planner/fill.py`). `account_state.slices_collide` already
+  treats a short slice as colliding with any longer one sharing its
+  prefix, so `rank:slice_taken` still blocks a second same-function/level
+  pick at an account with no demand — including two L4s, who used to
+  survive as `podcast`/`mentorship` even without a decided lane.
+  `test_no_demand_never_asserts_an_approach` and
+  `test_no_demand_two_l4s_at_one_account_collide` are the regression lock.
 - **Apify actor ids use `~` as the owner separator in the URL path**
   (`harvestapi~linkedin-company-employees`), never `/` — a bare slash 404s.
   `apify.py`'s `run_actor` translates it so no caller has to remember.

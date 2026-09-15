@@ -403,6 +403,69 @@ class RankTests(unittest.TestCase):
         self.assertEqual(len(slices), len(set(slices)))
         stage.balance()
 
+    def test_no_demand_never_asserts_an_approach(self):
+        # The 2026-09-15 defect: a run with no `--demand` file stamped
+        # `.../sales` on every L1-L4 person (a default masquerading as a
+        # decision), and ingest wrote it to Attio verbatim. Without demand
+        # the approach is UNKNOWN — the slice stays two tokens and
+        # `person.approach` stays unset, for every level, L4 included.
+        ledger = new_ledger()
+        stage = ledger.stage('rank')
+        acct = make_account()
+        titles = ['Owner', 'Director of Leasing', 'Regional Manager', 'Leasing Manager',
+                   'Maintenance Manager']
+        people = [make_person(acct, first=f'P{i}', last=f'L{i}', title=t, urn=f'ACwAA_{i}')
+                  for i, t in enumerate(titles)]
+        fake = FakeApify(ApifyRun(actor='x', status='FAILED', items=[], usd=0.0))
+        out = rank(people, stage, apify=fake, demand=None, picks_per_account=10,
+                   budget=StubBudget(), config=DEFAULT_CONFIG)
+        self.assertTrue(out)
+        for person in out:
+            self.assertIsNone(person.approach)
+            self.assertEqual(person.slice, f'{person.function}/{person.target_level}')
+            self.assertNotIn('sales', person.slice)
+            self.assertNotIn('podcast', person.slice)
+            self.assertNotIn('mentorship', person.slice)
+        stage.balance()
+
+    def test_demand_given_still_asserts_an_approach(self):
+        # The companion case: a demand file present keeps today's behaviour
+        # exactly — L1-L3 sales, L4 spends the lane counters — so this fix
+        # only changes the no-demand path.
+        ledger = new_ledger()
+        stage = ledger.stage('rank')
+        acct = make_account()
+        titles = ['Director of Leasing', 'Regional Manager', 'Leasing Manager']
+        people = [make_person(acct, first=f'P{i}', last=f'L{i}', title=t, urn=f'ACwAA_{i}')
+                  for i, t in enumerate(titles)]
+        fake = FakeApify(ApifyRun(actor='x', status='FAILED', items=[], usd=0.0))
+        demand = {'sales': 10}
+        out = rank(people, stage, apify=fake, demand=demand, picks_per_account=10,
+                   budget=StubBudget(), config=DEFAULT_CONFIG)
+        self.assertTrue(out)
+        for person in out:
+            self.assertEqual(person.approach, 'sales')
+            self.assertEqual(person.slice, f'{person.function}/{person.target_level}/sales')
+        stage.balance()
+
+    def test_no_demand_two_l4s_at_one_account_collide(self):
+        # Before the fix, two L4s at one account got DIFFERENT slices
+        # without demand (podcast/mentorship alternation) and both
+        # survived. Without a decided lane there is only one L4 slot per
+        # account to give away — the second must collide, same as any
+        # other same-function/level pair.
+        ledger = new_ledger()
+        stage = ledger.stage('rank')
+        acct = make_account()
+        people = [make_person(acct, first='A', last='One', title='Owner', urn='ACwAA_a'),
+                  make_person(acct, first='B', last='Two', title='Founder', urn='ACwAA_b')]
+        fake = FakeApify(ApifyRun(actor='x', status='FAILED', items=[], usd=0.0))
+        out = rank(people, stage, apify=fake, demand=None, picks_per_account=10,
+                   budget=StubBudget(), config=DEFAULT_CONFIG)
+        self.assertEqual(len(out), 1)
+        self.assertEqual(stop_reasons(stage).count('rank:slice_taken'), 1)
+        stage.balance()
+
     def test_l4_alternation_is_50_50_over_six_l4s(self):
         results = [choose_approach('L4', i, None) for i in range(6)]
         self.assertEqual(results.count('podcast'), 3)
