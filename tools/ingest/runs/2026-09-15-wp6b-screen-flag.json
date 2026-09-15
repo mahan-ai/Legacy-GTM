@@ -1,0 +1,231 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-09-14-wp6b-screen-flag",
+ "label": "wp6b-screen-flag",
+ "started": "2026-09-14T21:09:06Z",
+ "ended": "2026-09-14T21:09:20Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "clean",
+   "input": "csv",
+   "arrived": 11,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "row:1",
+     "reason": "clean:role_account",
+     "detail": "info@acme-pm.example.com"
+    },
+    {
+     "id": "row:2",
+     "reason": "clean:email_malformed",
+     "detail": "ada(at)acme-pm.example.com"
+    },
+    {
+     "id": "row:3",
+     "reason": "clean:linkedin_not_profile",
+     "detail": "https://www.linkedin.com/company/acme-pm"
+    },
+    {
+     "id": "row:5",
+     "reason": "clean:missing_name",
+     "detail": ""
+    },
+    {
+     "id": "row:6",
+     "reason": "clean:no_identifiers",
+     "detail": ""
+    },
+    {
+     "id": "row:7",
+     "reason": "clean:in_batch_duplicate",
+     "detail": "row 0"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "match",
+   "input": "clean",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "enrich",
+   "input": "match",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "row:0",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:4",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:8",
+     "reason": "enrich:unclassified_title",
+     "detail": ""
+    },
+    {
+     "id": "row:8",
+     "reason": "enrich:slice_no_outreach_track",
+     "detail": ""
+    },
+    {
+     "id": "row:9",
+     "reason": "enrich:slice_no_function",
+     "detail": ""
+    },
+    {
+     "id": "row:10",
+     "reason": "enrich:slice_no_function",
+     "detail": ""
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "screen",
+   "input": "enrich",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "row:0",
+     "reason": "gate:new_company",
+     "detail": ""
+    },
+    {
+     "id": "row:0",
+     "reason": "gate:target_level_unknown",
+     "detail": ""
+    },
+    {
+     "id": "row:4",
+     "reason": "gate:new_company",
+     "detail": ""
+    },
+    {
+     "id": "row:4",
+     "reason": "gate:target_level_unknown",
+     "detail": ""
+    },
+    {
+     "id": "row:8",
+     "reason": "gate:new_company",
+     "detail": ""
+    },
+    {
+     "id": "row:8",
+     "reason": "gate:target_level_unknown",
+     "detail": ""
+    },
+    {
+     "id": "row:9",
+     "reason": "gate:new_company",
+     "detail": ""
+    },
+    {
+     "id": "row:9",
+     "reason": "gate:target_level_unknown",
+     "detail": ""
+    },
+    {
+     "id": "row:10",
+     "reason": "gate:new_company",
+     "detail": ""
+    },
+    {
+     "id": "row:10",
+     "reason": "gate:target_level_unknown",
+     "detail": ""
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "write",
+   "input": "enrich",
+   "arrived": 5,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "row:9",
+     "reason": "write:company_only",
+     "detail": ""
+    },
+    {
+     "id": "row:10",
+     "reason": "write:no_company_key",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "queue",
+   "input": "screen",
+   "arrived": 5,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "row:0",
+     "reason": "queue:no_person_record",
+     "detail": ""
+    },
+    {
+     "id": "row:4",
+     "reason": "queue:no_person_record",
+     "detail": ""
+    },
+    {
+     "id": "row:8",
+     "reason": "queue:no_person_record",
+     "detail": ""
+    },
+    {
+     "id": "row:9",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    },
+    {
+     "id": "row:10",
+     "reason": "queue:bench_no_verified_email",
+     "detail": "written and benched; no verified email"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "model_rows_sent": 0
+ },
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "clean": 0.0,
+   "match": 0.0,
+   "enrich": 0.0,
+   "screen": 0.0,
+   "write": 0.0,
+   "queue": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {}
+}

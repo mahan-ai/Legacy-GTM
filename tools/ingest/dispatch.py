@@ -42,13 +42,14 @@ import urllib.request
 from dataclasses import dataclass, field
 from datetime import date
 
-from .attio import Attio
+from .attio import Attio, AttioError
 from .ledger import Ledger, LedgerError
 from .qualify import load_icp
 from .queue import LIST_NAME, LIST_SLUG
-from .reasons import FLAGS, PREFLIGHT_PRECEDENCE, REASONS
+from .reasons import FLAGS, PREFLIGHT_CODE, PREFLIGHT_FLAG_CODE, PREFLIGHT_PRECEDENCE, REASONS
 from .report import build_report, now_iso, write_report
 from .segment import flatten, key_and_facts
+from .write import SENDABLE_VERIFICATION
 
 PEOPLE = "people"
 ENROLLMENTS = "campaign_enrollments"
@@ -282,7 +283,14 @@ def _names(person: dict) -> tuple[str, str]:
 
 
 def _email_ok(person: dict) -> bool:
-    return Attio.value(person, "email_verification") == "Verified" and bool(_email(person))
+    # decisions.md + write.SENDABLE_VERIFICATION: Verified AND Catch-all are
+    # both sendable (Catch-all capped at one per account per cycle — see
+    # `preflight.judge_batch`'s `catch_all_kept`). A literal-"Verified"-only
+    # check here made `gate:catch_all_cap` unreachable: every Catch-all
+    # person was dropped right here, before routing, and failed
+    # `preflight:email` a second time if reached directly (WP6b review).
+    return (Attio.value(person, "email_verification") in SENDABLE_VERIFICATION
+            and bool(_email(person)))
 
 
 def use_case_token(campaign_name: str | None) -> str | None:
@@ -487,7 +495,8 @@ class Dispatcher:
 
     def execute(self, routing: dict[str, list[str]], progress=None, *,
                 label: str = "dispatch", write_run_report: bool = True,
-                report_dir: str | None = None) -> dict:
+                report_dir: str | None = None,
+                planner_run: str | None = None) -> dict:
         """Take the agent's routing table and make it real.
 
         Order per person is load-bearing: enrollment row FIRST, then the
@@ -511,6 +520,11 @@ class Dispatcher:
         bookkeeping must never take down a real push. Every ledger call is
         routed through `_ledger_safe`, which swallows `LedgerError` and lets
         the resulting imbalance show up in the report instead of a traceback.
+
+        `planner_run`, when given, calls `planner_writeback` once execute has
+        finished — see that function's docstring. It never changes anything
+        about the push itself; it is purely what happens to the numbers
+        afterward.
         """
         from . import preflight          # preflight imports this module; no cycle at load
         say = progress or (lambda m: None)
@@ -526,8 +540,21 @@ class Dispatcher:
                 say(f"ledger bookkeeping bug (never fatal): {e}")
 
         def _finish(rep: dict) -> dict:
+            # Planner write-back happens here, immediately before the report
+            # is persisted, so the file on disk and the dict this returns
+            # always agree on what was called. The early "no campaign passed
+            # pre-flight" return never reaches this at all — its own literal
+            # {"called": False, ...} is set at the return site instead.
+            if "planner_writeback" in rep:
+                pass          # the early short-circuit already set its own literal
+            elif planner_run:
+                rep["planner_writeback"] = planner_writeback(
+                    planner_run, rep, attio=self.attio, apply=not self.attio.dry_run)
+            else:
+                rep["planner_writeback"] = None
             ended = now_iso()
             cost = {"instantly_pushes": rep.get("pushed", 0)}
+            pf = rep.get("preflight") or {}
             extra = {
                 "routed": rep.get("routed", 0), "pushed": rep.get("pushed", 0),
                 "exhausted_use_cases": rep.get("exhausted_use_cases", 0),
@@ -536,6 +563,9 @@ class Dispatcher:
                 "held_missing_variables": rep.get("held_missing_variables", 0),
                 "held_preflight": rep.get("held_preflight", 0),
                 "already_in_instantly": rep.get("already_in_instantly", 0),
+                "lead_cap": pf.get("lead_cap"),
+                "capacity": pf.get("capacity"),
+                "planner_writeback": rep.get("planner_writeback"),
             }
             kwargs = dict(tool="ingest", label=label, ledger=led, started=started,
                          ended=ended, cost=cost, applied=not self.attio.dry_run,
@@ -573,6 +603,11 @@ class Dispatcher:
         if bad and self.instantly.api_key:
             say(f"{len(bad)} campaigns failed pre-flight: their segments stay queued")
 
+        # Fleet capacity is a read, not a gate (decisions.md 2026-09-14):
+        # computed once here so both the short-circuit report below and the
+        # real one further down carry the same number.
+        capacity = preflight.fleet_capacity(preflight.fetch_accounts(self.instantly))
+
         report = {
             "applied": not self.attio.dry_run,
             "routed": 0, "pushed": 0, "exhausted_use_cases": 0,
@@ -581,7 +616,7 @@ class Dispatcher:
             "campaigns_missing_bcc": missing_bcc,
             "missing_variables": {}, "held_missing_variables": 0,
             "held_preflight": 0, "already_in_instantly": 0,
-            "preflight": preflight.report(campaigns, None),
+            "preflight": preflight.report(campaigns, None, capacity=capacity),
             "failures": [],
         }
         if not any(live_plan.values()):
@@ -593,6 +628,12 @@ class Dispatcher:
             # for the read this branch exists to avoid.
             report["note"] = "no campaign passed pre-flight; queue not read"
             report["preflight"]["leads"]["skipped"] = report["note"]
+            # The planner has nothing to write back either — no campaign
+            # means nobody went — and this branch never reaches the real
+            # write-back call further down `_finish`, so its own literal
+            # takes the place `_finish` would otherwise fill in.
+            report["planner_writeback"] = {"called": False,
+                                           "reason": "no campaign passed pre-flight"}
             return _finish(report)
 
         queued = self.sweep(say, ledger=dispatch_stage)
@@ -645,9 +686,38 @@ class Dispatcher:
                 needs_hook=any(campaigns[c]["uses_hook"] for c in cids),
                 blocked=cannot_go(q.person, q.company, history[q.record_id]["tokens"],
                                   options, plan[key]["require"])))
+
+        # WP6b gate context: account state (already-loaded companies, two
+        # batched Attio reads — see `preflight.fetch_account_views`) and the
+        # workspace lead cap (one Instantly analytics read). `strict` mirrors
+        # the campaign gate above: an apply run that cannot count the cap
+        # refuses every lead rather than pushing unverified.
+        companies_by_id = {Attio.record_id(q.company): q.company
+                           for _, q in batch if q.company is not None}
+        # Review fix (2026-09-15): this read used to be unguarded — an
+        # Attio outage mid-`referencing()` call raised straight out of
+        # `execute()`, aborting the whole run before `_finish` ever wrote a
+        # report, even though the sweep and campaign gate above had already
+        # done real work worth recording. `account_views=None` is the exact
+        # "not fetched" state `Gates`/`judge_lead` already know how to treat
+        # as "this check cannot run" — degrade, never crash.
+        catch_all_active: dict[str, bool] = {}
+        try:
+            account_views = preflight.fetch_account_views(
+                self.attio, companies_by_id, catch_all_active_out=catch_all_active)
+        except AttioError as e:
+            say(f"account views could not be fetched, account-state gate skipped "
+                f"this run (never fatal): {e}")
+            account_views = None
+            catch_all_active = None
+        gates = preflight.Gates(
+            today=date.today(), account_views=account_views,
+            lead_cap=preflight.fetch_lead_cap(self.instantly, incoming=len(leads)),
+            catch_all_active=catch_all_active)
         icp = self.icp if self.icp is not None else load_icp()
-        verdict = preflight.check_leads(self.instantly, leads, icp=icp)
-        report["preflight"] = preflight.report(campaigns, verdict)
+        verdict = preflight.check_leads(self.instantly, leads, icp=icp, gates=gates,
+                                        strict=not self.attio.dry_run)
+        report["preflight"] = preflight.report(campaigns, verdict, capacity=capacity)
         dequeue = {f["record_id"] for f in verdict["failures"] if f["code"] == "in_instantly"}
         held = {f["record_id"] for f in verdict["failures"]} - dequeue
         say(f"pre-flight: {verdict['checked']} leads checked, {len(held)} held, "
@@ -673,9 +743,15 @@ class Dispatcher:
             detail = first["reason"]
             if rest:
                 detail += "; also failed: " + ", ".join(rest)
-            _ledger_safe(preflight_stage.stop, rid, f"preflight:{first['code']}", detail)
+            # An unmapped bare code falls back to the old `preflight:` guess
+            # and, if that isn't a real reasons.py code either, raises
+            # LedgerError inside `_ledger_safe` — fail closed, never a
+            # silent bucket a new WP6b code could slip into unnoticed.
+            code = PREFLIGHT_CODE.get(first["code"]) or f"preflight:{first['code']}"
+            _ledger_safe(preflight_stage.stop, rid, code, detail)
         for fl in verdict["flags"]:
-            _ledger_safe(preflight_stage.flag, fl["record_id"], "preflight:icp_flag", fl["reason"])
+            flag_code = PREFLIGHT_FLAG_CODE.get(fl["code"], "preflight:icp_flag")
+            _ledger_safe(preflight_stage.flag, fl["record_id"], flag_code, fl["reason"])
         for _, q in batch:
             if q.record_id not in fails_by_person:
                 _ledger_safe(preflight_stage.pass_on, q.record_id)
@@ -803,6 +879,55 @@ class Dispatcher:
         self.attio._request("DELETE", f"/lists/{list_id}/entries/{q.entry_id}")
 
 
+def planner_writeback(planner_run: str, report: dict, *, attio=None, apply: bool = False) -> dict:
+    """tools/planner is built in parallel (WP5). Import it ONLY inside a
+    try/except and tolerate the signature: a mismatch must be a line in
+    the run report, never a crash on the dispatch hot path.
+
+    CONTRACT asked of WP5:
+        tools.planner.writeback(report: dict, *, planner_run: str,
+                                attio=None, apply: bool = False) -> dict
+
+    `writeback` may be a function on the package or a submodule exposing
+    one; both are accepted. Unsupported kwargs are dropped via
+    inspect.signature, and a bare fn(report) is the last fallback.
+
+    Returns {"called": bool, "reason": str, "result": ...} and never raises:
+    every way this can go wrong (the package doesn't exist yet, it exists
+    but has no writeback, the signature doesn't match, the call itself
+    raises) is a line in the returned dict, not an exception out of
+    `execute`.
+    """
+    import importlib
+    try:
+        planner_pkg = importlib.import_module("tools.planner")
+    except ImportError as e:
+        return {"called": False, "reason": f"tools.planner not importable: {e}", "result": None}
+
+    fn = getattr(planner_pkg, "writeback", None)
+    if fn is not None and not callable(fn):
+        # `writeback` resolved to a submodule (tools/planner/writeback.py)
+        # rather than a function on the package itself — look one level in.
+        fn = getattr(fn, "writeback", None)
+    if not callable(fn):
+        return {"called": False, "reason": "tools.planner exposes no callable writeback()",
+               "result": None}
+
+    import inspect
+    offered = {"planner_run": planner_run, "attio": attio, "apply": apply}
+    try:
+        params = inspect.signature(fn).parameters
+        accepted = {k: v for k, v in offered.items() if k in params}
+    except (TypeError, ValueError):
+        accepted = {}          # a signature inspect can't read: fall back to fn(report)
+
+    try:
+        result = fn(report, **accepted) if accepted else fn(report)
+    except Exception as e:          # noqa: BLE001 — any failure here is a report line, not a crash
+        return {"called": False, "reason": f"tools.planner.writeback raised: {e}", "result": None}
+    return {"called": True, "reason": "ok", "result": result}
+
+
 def _coverage(seg: Segment) -> dict[str, int]:
     """Which variables only *some* of this segment has.
 
@@ -850,6 +975,8 @@ def main(argv: list[str] | None = None) -> int:
                     help="actually enroll, push, and dequeue (default: dry run)")
     ex.add_argument("--label", default="dispatch",
                     help="run report label (default: dispatch)")
+    ex.add_argument("--planner-run", dest="planner_run", default=None,
+                    help="planner run id; calls tools.planner.writeback after a successful execute")
     args = p.parse_args(argv)
 
     apply = getattr(args, "apply", False)
@@ -861,8 +988,15 @@ def main(argv: list[str] | None = None) -> int:
     else:
         with open(args.routing) as f:
             routing = json.load(f)
-        report = d.execute(routing, progress=lambda m: print(f"  [{m}]", flush=True),
-                           label=getattr(args, "label", "dispatch"))
+        execute_kwargs = {"progress": lambda m: print(f"  [{m}]", flush=True),
+                          "label": getattr(args, "label", "dispatch")}
+        # Omitted entirely, not passed as None, when --planner-run wasn't
+        # given — keeps `execute()` callable exactly as before for anyone
+        # (including a test double) built before this flag existed.
+        planner_run = getattr(args, "planner_run", None)
+        if planner_run:
+            execute_kwargs["planner_run"] = planner_run
+        report = d.execute(routing, **execute_kwargs)
         print(json.dumps(report, indent=1))
         if not apply:
             print(f"\nDRY RUN — {d.attio.writes_skipped} Attio writes and "

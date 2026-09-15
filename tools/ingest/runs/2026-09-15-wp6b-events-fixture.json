@@ -1,0 +1,123 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-09-15-wp6b-events-fixture",
+ "label": "wp6b-events-fixture",
+ "started": "2026-09-15T00:00:00Z",
+ "ended": "2026-09-15T04:58:47Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "events",
+   "arrived": 21,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "evt-1",
+     "reason": "events:unknown_source",
+     "detail": "carrier-pigeon"
+    },
+    {
+     "id": "evt-2",
+     "reason": "events:ignored_event",
+     "detail": "some_bogus_event"
+    },
+    {
+     "id": "evt-3",
+     "reason": "events:ignored_event",
+     "detail": "duplicate of every_message_reply_received"
+    },
+    {
+     "id": "evt-3b",
+     "reason": "events:ignored_event",
+     "detail": "some_other_bogus"
+    },
+    {
+     "id": "evt-4",
+     "reason": "events:unknown_person",
+     "detail": "ghost@nowhere.com"
+    },
+    {
+     "id": "evt-5",
+     "reason": "events:unknown_person",
+     "detail": "https://www.linkedin.com/in/ghost"
+    }
+   ],
+   "flags": [
+    {
+     "id": "evt-9",
+     "reason": "events:slack_unreachable",
+     "detail": "notify_slack unreachable or absent"
+    },
+    {
+     "id": "evt-10",
+     "reason": "events:slack_unreachable",
+     "detail": "notify_slack unreachable or absent"
+    },
+    {
+     "id": "evt-11",
+     "reason": "events:task_not_created",
+     "detail": "duplicate open task"
+    },
+    {
+     "id": "evt-11",
+     "reason": "events:slack_unreachable",
+     "detail": "notify_slack unreachable or absent"
+    },
+    {
+     "id": "evt-15",
+     "reason": "events:no_company",
+     "detail": "campaign_completed: no company reference"
+    },
+    {
+     "id": "evt-16",
+     "reason": "events:slack_unreachable",
+     "detail": "notify_slack unreachable or absent"
+    },
+    {
+     "id": "evt-17",
+     "reason": "events:slack_unreachable",
+     "detail": "notify_slack unreachable or absent"
+    }
+   ],
+   "seconds": 0.002
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.002,
+  "by_stage": {
+   "events": 0.002
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "follow_ups": [
+   {
+    "channel": "slack_dm",
+    "to": "Luka",
+    "text": "Ann Lee just reply received on PM/2026-09/podcast-invite (company co-enr-a) \u2014 check Attio and reply."
+   },
+   {
+    "channel": "slack_dm",
+    "to": "Luka",
+    "text": "Ann Lee just lead interested on PM/2026-09/podcast-invite (company co-enr-a) \u2014 check Attio and reply."
+   },
+   {
+    "channel": "slack_dm",
+    "to": "Luka",
+    "text": "Cy Fox just lead meeting booked (company co-c) \u2014 check Attio and reply."
+   },
+   {
+    "channel": "slack_dm",
+    "to": "Luka",
+    "text": "Ann Lee just lead auto tagged positive on PM/2026-09/podcast-invite (company co-enr-a) \u2014 check Attio and reply."
+   },
+   {
+    "channel": "slack_dm",
+    "to": "Luka",
+    "text": "Ann Lee just lead tag updated on PM/2026-09/podcast-invite (company co-enr-a) \u2014 check Attio and reply."
+   }
+  ]
+ }
+}

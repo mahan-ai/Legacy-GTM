@@ -68,17 +68,31 @@ The six stations plus dispatch account for every row through `ledger.py`:
 `clean` (input `csv`) `-> match -> enrich -> screen -> write -> queue`, one
 `Stage` each, `arrived = passed + stopped` enforced per stage. A stop code
 always comes from `reasons.py` — `clean:*` from `normalize.Dropped`,
-`gate:*`/`screen:*` from `qualify.qualify_coded` and `screen.Verdict.codes`,
 `write:*` and `queue:*` decided in `pipeline.ledger_row` from the writer's
 and queue's own outcomes. **`write` does not chain off `screen`** — a
-suppressed person is still written and enriched, only the eligible ones
-reach `queue`, which chains off `screen` instead and doesn't exist at all on
-a `--no-queue` run. `queue.stats.queued` keeps its old dry-run meaning (intent,
+suppressed person is still written and enriched, so `write` takes its input
+from `enrich`, same as `screen` does.
+
+**`screen` flags, it never stops (fixed 2026-09-15).** `qualify.qualify_coded`
+and `screen.Verdict.codes` decide whether a person is eligible, but every one
+of those `gate:*`/`screen:*` codes now lands on the `screen` stage as a
+`flag`, never a `stop` — `screen.pass_on(row)` runs unconditionally. A
+suppression was never actually a stop at `screen` to begin with: the row
+keeps going, it is still written and enriched, exactly as designed — so
+stopping it at `screen` AND passing it at `write` counted the same row
+twice, once in each stage's tally. The suppressed row's **one terminal
+stop is `queue`**, under the identical code (`verdict.codes[0]`, same detail
+text) — `queue.add_outcome` returns `'suppressed'` for exactly these rows.
+`queue` chains off `screen` and only exists at all when `queue_enabled`: a
+`--no-queue` run never creates the stage, so a suppressed row on that run
+simply passes `screen` (a flag, not a stop) and `write`, and records **no
+terminal stop anywhere** — there is nothing to queue into and nothing was
+queued. `queue.stats.queued` keeps its old dry-run meaning (intent,
 including a brand-new person with no record id yet); the ledger is what's
 authoritative for a row with `no_person_record`.
 
-**The account-state screen adds seven `screen:*` codes**, appended after the
-per-person ones so no existing code moved: `screen:account_blocked`,
+**The account-state screen adds seven codes**, appended after the per-person
+ones so no existing code moved: `screen:account_blocked`,
 `screen:account_engaged`, `screen:account_cooling`, `screen:account_exhausted`
 (one per non-fillable `account_state.AccountView` state, via
 `reasons.ACCOUNT_STATE_TO_CODE`), plus `screen:slice_active` (the person's
@@ -86,7 +100,10 @@ slice is already active at this account) and `screen:account_cap` (4 active
 people at the account already) — both checked on a fillable account
 (`AccountView.fillable`: Available, or In sequence with room), not just an
 Available one. `reasons.SCREEN_ACCOUNT_PRECEDENCE` fixes the order a row can
-hit them — first match wins, so a row lands in exactly one bucket.
+hit them — first match wins, so a row lands in exactly one bucket. Every one
+of these seven, plus the nine person-level codes, lives in
+`reasons.SCREEN_SUPPRESSION` — flagged on `screen`, and (for exactly the
+codes on an ineligible row) the code `queue` stops that row with.
 `screen:account_in_sequence` is the seventh code and stays in the
 vocabulary, but `Screener.screen()` itself can no longer produce it as of
 2026-09-15 — see "Things that will bite you again" below. **`queue` adds `queue:bench_no_verified_email`**: written
@@ -195,6 +212,177 @@ partial state, and enrollment history blocks re-entry.
 
 ## Things that will bite you again
 
+- **Fixed 2026-09-15 — a suppressed row was stopped at `screen` AND passed
+  at `write`, so the same row appeared in two stages of the funnel.**
+  Neither stage's own `arrived = passed + stopped` law was ever broken —
+  each stage balanced fine on its own — but reading the whole funnel
+  showed the same person as both "screened out" and "written," which is
+  exactly the kind of double-counting `e2e-tests.md` exists to catch.
+  Screen was never actually stopping anyone in spirit: a suppressed person
+  keeps going, still written and enriched, by design. Screen is an
+  annotation stage now — `pipeline.ledger_row` always calls
+  `screen.pass_on(row)` and flags every code the screener found instead of
+  ever calling `screen.stop`. The suppressed row's one terminal stop moved
+  to `queue`, under the identical code. `test_ledger_ingest_stations` and
+  `test_ledger_finder_stations`'s `_stops_by_row` checks are the regression
+  lock for this.
+- WP6b also adds, for the two units built alongside this fix: (i)
+  pre-flight's nine new `gate:*` lead codes (`gate:lead_cap`,
+  `gate:account_blocked`, `gate:account_engaged`, `gate:account_cooling`,
+  `gate:stale_verification`, `gate:hook_not_approved`, `gate:catch_all_cap`,
+  `gate:account_cap`, `gate:slice_active`)
+  — the workspace lead-cap guard is counted from `GET /campaigns/analytics`
+  `leads_count` (the same method `instantly_leads_cleanup.py` already
+  uses), fleet capacity stays reported and never enforced, and
+  `dispatch execute --planner-run <id>` calls `tools.planner.writeback`
+  after a successful execute, import-guarded since `tools/planner` is
+  built in parallel; (ii) `events.py` sets `companies.sweep_state` /
+  `next_sweep`, creates an Attio task via `POST /tasks` (which goes through
+  `Attio._request` and therefore MUST check `attio.dry_run` itself —
+  `_request` has no dry-run guard of its own), and falls back to writing
+  the DM text into the run report as a follow-up when no Slack notifier is
+  installed.
+- **OPEN ISSUE — `python3 -m tools.ingest.test_ingest` still exits 1**:
+  `test_ledger.test_ledger_law` (test_ledger.py:127) does `flagged.stop('q',
+  'screen:do_not_contact')` on a `Stage('screen', REASONS['screen'], ...)`,
+  but `REASONS['screen']` is `frozenset()` (see the fix directly above), so
+  it raises `LedgerError`. Putting `SCREEN_SUPPRESSION` back into
+  `REASONS['screen']` to satisfy that call was tried and reverted: `queue`'s
+  `REASONS` set already carries every one of those same codes (needed for
+  real — `pipeline.ledger_row` does `queue.stop(row, verdict.codes[0],
+  ...)`), and `test_ledger.test_vocabulary_shape` separately asserts every
+  `REASONS` code is globally unique across stages, so a code cannot live in
+  both `screen` and `queue`'s closed stop lists at once. `test_ingest.py`'s
+  `main()` now runs every test through a `_run()` wrapper that catches and
+  records an exception instead of letting it escape (2026-09-15 review fix)
+  — the point earlier reviews raised was that ONE crash silently skipped
+  `ACCOUNT_STATE_TESTS`, `PREFLIGHT_TESTS` and the events selftest entirely;
+  now they all run and report regardless, and this is the one remaining red
+  line. The actual fix is a one-line change to test_ledger.py:127 (a scratch
+  code local to that test, not a real `REASONS['screen']` member) — outside
+  every allowed-files list this and the original WP6b unit were given, so
+  it is flagged here for Luka rather than guessed at.
+- **Fixed 2026-09-15 (review) — `gate:catch_all_cap` could never fire, and
+  Catch-all leads never reached dispatch at all.** `dispatch._email_ok`
+  accepted only a literal `"Verified"` `email_verification`; `judge_lead`'s
+  "email" check reuses it verbatim, so every Catch-all person failed
+  "email" before `judge_batch`'s `catch_all_kept` bookkeeping could ever be
+  reached (`elif not failures` never held), and dispatch's own stage-1
+  filter (`execute`, `prepare`) dropped them before routing even started —
+  despite `decisions.md` calling Catch-all sendable and
+  `write.SENDABLE_VERIFICATION` already including it. `_email_ok` now
+  accepts `Verified` or `Catch-all`, matching `write.SENDABLE_VERIFICATION`.
+  One side effect worth knowing: `judge_batch`'s `kept` dict (the general
+  one-person-per-company slot) does not distinguish by verification
+  quality, so the FIRST lead at a company — Catch-all or not — claims it;
+  a second Catch-all lead at the same company then fails both
+  `one_per_company` and `catch_all_cap` together (precedence resolves it to
+  `catch_all_cap`). Whether a company should be able to keep one Verified
+  AND one Catch-all lead in the same run (two genuinely separate slots, per
+  `catch_all_kept`'s own comment) is a separate, unresolved design question
+  — untouched here since no confirmed finding asked for it.
+  `test_preflight.test_judge_batch_catch_all_cap` and
+  `test_gate_fixture_all_codes_reachable` are the regression lock.
+- **Fixed 2026-09-15 (review) — the distinct-slice rule was inert for any
+  row or active person whose `slice` was unset**, which is most of today's
+  data (`outreach_track` — and therefore `slice` — is only populated by the
+  finder's own CSV). `_account_codes` skipped the whole slice check
+  whenever the CANDIDATE's own slice was falsy (`if candidate and
+  view.slice_is_active(candidate)`), and separately `AccountView.
+  active_slices` (account_state.py) drops any ACTIVE person with a falsy
+  slice before `screen.py` ever sees them — so neither side of the missing
+  case could ever collide, and four unclassified people at one account
+  (the exact "four leasing managers" case `decisions.md` forbids) would all
+  pass individually. Fixed inside `screen.py` alone (account_state.py
+  wasn't ours to touch): `Screener` now caches the raw `people` fetch
+  alongside each `AccountView`, and a new `_has_unclassified_active_person`
+  reads it directly — when the incoming candidate's slice is unset AND an
+  already-active person at the account is ALSO unclassified, that is now
+  treated as a collision (`screen:slice_active`), not as "obviously
+  distinct." A candidate with a known slice is unaffected.
+  `test_screen_slice_active_unclassified_pair` is the regression lock.
+- **Fixed 2026-09-15 (review) — a duplicate event id crashed
+  `handle_batch` and lost the whole run's report.** `Stage.arrive` raises
+  `LedgerError` on a second arrival of the same id, and `handle_batch`'s
+  loop had no try/except around `handle(...)`, so the exception escaped
+  before `write_report` ever ran — for the WHOLE batch, not just the
+  duplicate row. The module's own docstring says providers retry and send
+  duplicates in normal operation, and `--replay` exists specifically to
+  replay a webhook log (the one input guaranteed to contain them). `handle`
+  now catches that one `LedgerError`, treats the row as an already-decided
+  duplicate (not re-judged, no second ledger entry — that would break
+  `arrived = passed + stopped` for the row, not repair it), and returns
+  `{"ok": True, "duplicate": True, ...}` instead. The events selftest's
+  "handle_batch: duplicate event id" block is the regression lock.
+- **Fixed 2026-09-15 (review) — the synthetic event row id, when a payload
+  carries neither a provider id nor a timestamp, was too coarse and
+  collapsed two genuinely different events into one on a shared ledger.**
+  The fallback was `source:event:identity:today` — two separate
+  `email_sent` payloads for the same address on the same day hashed to the
+  identical key, so the second arrival hit the duplicate guard above and
+  was silently dropped: `duplicate: True`, no second ledger entry, no
+  second write, arrived=1 for two real events. `handle()` now hashes the
+  WHOLE payload (`hashlib.sha256(json.dumps(payload, sort_keys=True,
+  default=str))`) into that fallback key only when both id and timestamp
+  are absent — a byte-identical retry still hashes the same and dedupes
+  correctly, but anything that actually differs gets its own row. The
+  events selftest's "row id determinism" block ("no id, no timestamp: two
+  DIFFERENT payloads get different row ids" / "a byte-identical retry
+  ... still dedupes") is the regression lock.
+- **Fixed 2026-09-15 (review) — `campaign_completed` overwrote an Engaged
+  account's `sweep_state` with `Cooling`, un-freezing an account a positive
+  reply had just frozen.** `_campaign_completed` used to set `{sweep_state:
+  Cooling, next_sweep: ...}` on the company whenever `company_id` was
+  truthy, with no check on the account's current state — and this is the
+  NORMAL sequence, not an edge case: a positive reply on day 2 fires
+  `lead_interested` (`_engage` sets `sweep_state = Engaged`), the sequence
+  still runs to completion on day 8 and fires `campaign_completed`
+  regardless. `_campaign_completed` now reads the CLOSING enrollment's own
+  `interest_status` — the identical fact `_engage` set on that same row —
+  against `account_state.ENGAGED_INTEREST`, and skips the company write
+  entirely when it's already engaged (the enrollment itself still closes
+  either way). The events selftest's "an Engaged enrollment's completion
+  never touches the company" checks are the regression lock. Known
+  boundary, not fixed here: an account frozen by a DIFFERENT enrollment at
+  the same company (not the one being closed) isn't caught by this
+  read — flagged for Luka rather than guessed at, since closing that gap
+  needs a company-level read this fix's scope didn't ask for.
+- **Fixed 2026-09-15 (review) — the pre-flight gate never enforced the
+  4-per-account cap or the distinct-slice rule, and the catch-all cap was
+  per-run only.** `judge_lead` used to consult only
+  `ACCOUNT_STATE_TO_GATE_CODE` (Blocked/Engaged/Cooling), so an account
+  already 'In sequence' passed no matter how many people were already
+  active there or whether the incoming lead's slice collided with one
+  already active — the exact "4 leasing managers at one firm" case
+  decisions.md forbids, and invisible to a lead queued before the cap was
+  hit and judged again once it was (`screen.py` already caught this at
+  ingest time; the gate, judging a lead again at dispatch, did not). Fixed
+  by mirroring `screen._account_codes`'s already-fixed logic at the gate
+  layer: on a fillable account (`AccountView.fillable`), `judge_lead` now
+  checks `view.slice_is_active(candidate)` (`gate:slice_active`) and
+  `view.at_cap` (`gate:account_cap`) before letting the lead through.
+  `gate:catch_all_cap` also gained a cross-run half: `fetch_account_views`
+  now also reports, per company, whether a currently-active person there
+  is already a Catch-all address (`Gates.catch_all_active`, read off the
+  same rows already fetched for the account view — no extra request), so a
+  second run cannot stack a second Catch-all lead onto an account that
+  already has one in flight; the same-run `judge_batch.catch_all_kept`
+  check is unchanged and still catches the same-run case.
+  `test_preflight.test_judge_lead_account_cap_and_slice_active` and the
+  extended `test_gate_fixture_all_codes_reachable` are the regression lock.
+- **Fixed 2026-09-15 (review) — an unguarded Attio read inside
+  `dispatch.execute()` could abort the whole run before a report was ever
+  written.** `preflight.fetch_account_views(...)` was called directly in
+  `execute()` with no try/except; an Attio outage mid-`referencing()` call
+  raised `AttioError` straight out of `execute()`, even though the sweep
+  and campaign gate earlier in the same run had already done real,
+  reportable work. `execute()` now catches `AttioError` around that one
+  call and degrades to `account_views=None` (the same "not fetched, this
+  check cannot run" state `Gates`/`judge_lead` already handle) rather than
+  crashing — `_finish` still runs and a report still gets written.
+  `preflight.fetch_lead_cap` got the equivalent guard around its own
+  Instantly read (matching `fetch_accounts`'s existing try/except
+  pattern), for the same reason.
 - **Account state is computed from recency, never from `outcome`.** 10,118
   enrollment rows sit at `Active` because campaigns were paused; an account
   is In sequence only while its last send is inside the 7-day reply window.

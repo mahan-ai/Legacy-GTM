@@ -30,6 +30,16 @@ from .test_account_state import (
     FAILURES as ACCOUNT_STATE_FAILURES, TESTS as ACCOUNT_STATE_TESTS,
 )
 
+# WP6b Unit 2 (preflight.py's new gate checks) lives in its own test file,
+# built in parallel by a different unit of this same work package. Guard on
+# file existence so an absent file just skips (this unit landing first is
+# expected) but a present-and-broken file raises loudly rather than being
+# silently skipped.
+if os.path.exists(os.path.join(os.path.dirname(__file__), 'test_preflight.py')):
+    from .test_preflight import FAILURES as PREFLIGHT_FAILURES, TESTS as PREFLIGHT_TESTS
+else:
+    PREFLIGHT_TESTS, PREFLIGHT_FAILURES = (), []
+
 FAILURES: list[str] = []
 
 # This unit's fixture file — one `clean` reason per row (docs in the test
@@ -447,8 +457,25 @@ def test_variables_and_segments() -> None:
 
 
 def test_events() -> None:
-    """Event ingress, with a fake Attio so no network is needed."""
-    from .events import EventSink, handle_instantly, handle_heyreach, _dig
+    """Event ingress, with a fake Attio so no network is needed.
+
+    WP6b gave `handle_instantly`/`handle_heyreach` a `stage, rid` pair (the
+    ledgering — context/process/e2e-tests.md) ahead of `payload`, and
+    `events.py` now owns a much larger fixture of its own (`events.selftest`,
+    run from this file's `main()`) covering the ledger, the cooldown, the
+    Engaged freeze, and task/Slack safety. This function keeps its original
+    job — the pre-WP6b regression locks for bounce/unsubscribe/completed/
+    counters/unknown-person/dedupe/case-normalization — routed through the
+    public `handle()` entry point instead of calling the two provider
+    handlers directly, so it exercises the real ledgered path rather than a
+    signature this file would otherwise have to fake."""
+    from .events import EventSink, handle, _dig
+
+    def handle_instantly(sink_unused, payload):
+        return handle("instantly", payload, sink_unused.attio)
+
+    def handle_heyreach(sink_unused, payload):
+        return handle("heyreach", payload, sink_unused.attio)
 
     class FakeAttio:
         """Records writes instead of making them."""
@@ -657,7 +684,19 @@ def _campaign(**overrides) -> dict:
 
 
 def _person(rid, first, last, email, *, verified="Verified", company=None,
-            hook="saw your talk", level="L4", seniority="Owner/Founder") -> dict:
+            hook="saw your talk", level="L4", seniority="Owner/Founder",
+            hook_status="approved", bench=None, verification_active_from=None) -> dict:
+    """`hook_status` defaults to `"approved"` (WP6b, 2026-09-15): every
+    fixture built before `gate:hook_not_approved` existed already meant "this
+    lead's hook is fine to send" whenever it set a `hook`, and `judge_batch`/
+    `check_leads` now always carry a `Gates` (never None) so that new check
+    is live on every path through here — leaving the default unset would
+    silently flip dozens of pre-existing "this lead should pass" fixtures
+    into new failures that have nothing to do with what they're testing.
+    Pass `hook_status=None` (or "draft"/"rejected"/"none") to exercise the
+    gate itself. `bench` defaults to unset (no field at all) so
+    `verification_age_days`/the stale-verification gate stay untouched
+    unless a fixture explicitly opts in."""
     values = {
         "name": [{"first_name": first, "last_name": last,
                   "full_name": f"{first} {last}".strip()}],
@@ -667,13 +706,20 @@ def _person(rid, first, last, email, *, verified="Verified", company=None,
     if email:
         values["email_addresses"] = [{"email_address": email}]
     if verified:
-        values["email_verification"] = [{"option": {"title": verified}}]
+        entry = {"option": {"title": verified}}
+        if verification_active_from:
+            entry["active_from"] = verification_active_from
+        values["email_verification"] = [entry]
     if company:
         values["company"] = [{"target_object": "companies", "target_record_id": company}]
     if hook:
         values["outreach_hook"] = [{"value": hook}]
+        if hook_status:
+            values["hook_status"] = [{"option": {"title": hook_status}}]
     if level:
         values["target_level"] = [{"option": {"title": level}}]
+    if bench is not None:
+        values["bench"] = [{"value": bench}]
     return {"id": {"record_id": rid}, "values": values}
 
 
@@ -1029,11 +1075,20 @@ class _FakeAttio:
 
 
 class _FakeInstantly:
-    def __init__(self, campaigns, *, membership=None, api_key="k", dry_run=True, log=None):
+    def __init__(self, campaigns, *, membership=None, api_key="k", dry_run=True, log=None,
+                analytics=None):
         self.api_key, self.dry_run, self.pushes_skipped = api_key, dry_run, 0
         self.log = log if log is not None else []
         self._campaigns, self._membership = campaigns, membership or {}
         self.asked: list[int] = []
+        # Left UNDEFINED (not even as a method returning []) unless a case
+        # opts in: `preflight.fetch_lead_cap` treats a client with no
+        # `campaign_analytics` at all as "cannot count" (same as no key),
+        # which is exactly the pre-WP6b behaviour every other fixture in
+        # this file already depends on. Only `analytics=[...]` (WP6b's
+        # workspace lead-cap fixture) turns this into a real read.
+        if analytics is not None:
+            self.campaign_analytics = lambda: analytics
 
     def campaign(self, cid):
         return self._campaigns.get(cid)
@@ -1196,10 +1251,17 @@ def test_dispatch_gate() -> None:
     check("bcc: segment stays queued", r["unrouted_segments"], [{"key": key2, "count": 1}])
     check("bcc: nobody pushed into it",
           [e for e in log if e in (("create", "p-f"), ("add_lead", "ava@f.com"))], [])
-    # Ava's segment has no live campaign, so her history is never read.
+    # Ava's segment has no live campaign, so her history AND her company
+    # (c-5) are never read — neither by `_history` nor by WP6b's
+    # `fetch_account_views`, which reads account state for the routed
+    # batch's companies (people-by-company, then enrollment-by-company).
+    referencing_calls = [(o, sorted(i)) for k, o, i in attio.batches if k == "referencing"]
     check("history: routed people only",
-          [sorted(i) for k, _, i in attio.batches if k == "referencing"],
-          [["p-a", "p-b", "p-c", "p-d", "p-e"]])
+          referencing_calls[0], ("campaign_enrollments", ["p-a", "p-b", "p-c", "p-d", "p-e"]))
+    check("account views: routed companies only, not Ava's c-5",
+          referencing_calls[1:],
+          [("people", ["c-1", "c-2", "c-3", "c-4"]),
+           ("campaign_enrollments", ["c-1", "c-2", "c-3", "c-4"])])
 
     # Dry run, mixed batch: A and B clean, C has a full name in first_name,
     # D is already in an Instantly campaign, E is a second person at A's company.
@@ -1329,6 +1391,168 @@ def test_dispatch_gate() -> None:
     check("blocked: control, first person goes",
           (r["routed"], r["held_preflight"], [e for e in log if e[0] == "add_lead"]),
           (1, 1, [("add_lead", "x@one.com")]))
+
+
+def test_planner_writeback() -> None:
+    """`dispatch.planner_writeback` (WP6b): `execute(..., planner_run=...)`
+    calls `tools.planner.writeback` after a successful run, import-guarded
+    since tools/planner is built in parallel. `tools.planner` may already
+    be a real (in-progress) package on disk, so every case here swaps
+    `sys.modules['tools.planner']` for a controlled double and restores
+    whatever was there before — never asserting against the real package,
+    which this unit does not own."""
+    import types
+    from .dispatch import Dispatcher, segment_key
+
+    def campaign(cid, token):
+        return _campaign(id=cid, name=f"Podcast/l4/owner/11-250/{token}")
+
+    def one_clean_dispatcher(*, dry_run=True):
+        co = _company("c-wb")
+        person = _person("p-wb", "Wren", "Back", "wren@wb.com", company="c-wb")
+        key = segment_key(person, co)[0]
+        attio = _FakeAttio([person], [co], [], dry_run=dry_run)
+        inst = _FakeInstantly({"cid-a": campaign("cid-a", "podcast-invite")},
+                              membership={}, dry_run=dry_run)
+        return Dispatcher(attio, inst, icp=_ICP), {key: ["cid-a"]}, attio
+
+    @contextlib.contextmanager
+    def fake_planner_module(fn):
+        """Installs a fake `tools.planner` (a plain module object with a
+        `writeback` attribute) for the duration of the block, restoring
+        whatever `sys.modules` held before — the real in-progress package,
+        or nothing at all."""
+        prior = sys.modules.get("tools.planner")
+        fake = types.ModuleType("tools.planner")
+        if fn is not None:
+            fake.writeback = fn
+        sys.modules["tools.planner"] = fake
+        try:
+            yield fake
+        finally:
+            if prior is None:
+                sys.modules.pop("tools.planner", None)
+            else:
+                sys.modules["tools.planner"] = prior
+
+    # (a) a working writeback: called=True, and it receives exactly the
+    # documented contract kwargs.
+    calls: list[dict] = []
+
+    def writeback_ok(report, *, planner_run, attio=None, apply=False):
+        calls.append({"report_is_dict": isinstance(report, dict),
+                      "planner_run": planner_run, "attio": attio, "apply": apply})
+        return {"went": 1}
+
+    d, routing, attio = one_clean_dispatcher(dry_run=True)
+    with fake_planner_module(writeback_ok):
+        r = d.execute(routing, planner_run="run-1", write_run_report=False)
+    check("(a) called is True", r["planner_writeback"]["called"], True)
+    check("(a) result comes back from the real call", r["planner_writeback"]["result"], {"went": 1})
+    check("(a) contract kwargs: planner_run, attio, apply match",
+          (calls[0]["planner_run"], calls[0]["attio"] is attio, calls[0]["apply"]),
+          ("run-1", True, False))          # dry_run=True -> apply=False
+    check("(a) the report handed in is the real dict", calls[0]["report_is_dict"], True)
+
+    # apply=True mirrors attio.dry_run being False.
+    d2, routing2, attio2 = one_clean_dispatcher(dry_run=False)
+    calls.clear()
+    with fake_planner_module(writeback_ok):
+        r2 = d2.execute(routing2, planner_run="run-2", write_run_report=False)
+    check("(a) apply mirrors attio.dry_run", calls[0]["apply"], True)
+    check("(a) apply run still returns called True", r2["planner_writeback"]["called"], True)
+
+    # (b) a raising writeback never crashes execute — it's a report line.
+    def writeback_raises(report, *, planner_run, attio=None, apply=False):
+        raise RuntimeError("boom")
+
+    d3, routing3, _ = one_clean_dispatcher(dry_run=True)
+    with fake_planner_module(writeback_raises):
+        r3 = d3.execute(routing3, planner_run="run-3", write_run_report=False)
+    check("(b) called is False", r3["planner_writeback"]["called"], False)
+    check("(b) reason names the raise", "raised" in r3["planner_writeback"]["reason"], True)
+    check("(b) execute still returns a normal, balanced report",
+          (r3["balanced"], r3["routed"]), (True, 1))
+
+    # (c) tools.planner not importable at all — None in sys.modules is the
+    # standard way to force ImportError without touching the real package.
+    d4, routing4, _ = one_clean_dispatcher(dry_run=True)
+    prior = sys.modules.get("tools.planner")
+    sys.modules["tools.planner"] = None
+    try:
+        r4 = d4.execute(routing4, planner_run="run-4", write_run_report=False)
+    finally:
+        if prior is None:
+            sys.modules.pop("tools.planner", None)
+        else:
+            sys.modules["tools.planner"] = prior
+    check("(c) called is False", r4["planner_writeback"]["called"], False)
+    check("(c) reason names the import failure",
+          "tools.planner not importable" in r4["planner_writeback"]["reason"], True)
+    check("(c) execute still returns normally", r4["balanced"], True)
+
+    # (d) no --planner-run at all: writeback is never attempted.
+    d5, routing5, _ = one_clean_dispatcher(dry_run=True)
+    with fake_planner_module(writeback_ok) as fake5:
+        calls.clear()
+        r5 = d5.execute(routing5, write_run_report=False)          # no planner_run kwarg
+    check("(d) planner_writeback is None, not attempted", r5["planner_writeback"], None)
+    check("(d) the fake was never called", calls, [])
+
+    # (e) the early "no campaign passed pre-flight" short-circuit sets its
+    # own literal and never reaches the real writeback call at all, even
+    # with planner_run given.
+    broken = campaign("cid-a", "podcast-invite")
+    for step, delay in zip(broken["sequences"][0]["steps"], [0, 3, 5]):
+        step["delay"] = delay          # the classic [0,3,5] bug: fails delays_ok
+    co = _company("c-broken")
+    person = _person("p-broken", "Bee", "Kaye", "bee@bk.com", company="c-broken")
+    key = segment_key(person, co)[0]
+    attio_e = _FakeAttio([person], [co], [], dry_run=True)
+    inst_e = _FakeInstantly({"cid-a": broken}, membership={}, dry_run=True)
+    d6 = Dispatcher(attio_e, inst_e, icp=_ICP)
+    with fake_planner_module(writeback_ok):
+        calls.clear()
+        r6 = d6.execute({key: ["cid-a"]}, planner_run="run-6", write_run_report=False)
+    check("(e) early short-circuit literal, writeback never called",
+          (r6["planner_writeback"], calls), ({"called": False, "reason": "no campaign passed pre-flight"}, []))
+
+
+def test_dispatch_lead_cap_integration() -> None:
+    """WP6b's workspace lead-cap guard, through the real `Dispatcher.execute`
+    path (fake Attio + fake Instantly, no network): one segment, one live
+    campaign, one lead — but the workspace is already over the 25,000 cap,
+    so the whole batch is refused before any per-lead judging runs."""
+    from .dispatch import Dispatcher, segment_key
+
+    co = _company("co-cap")
+    person = _person("p-cap", "Cap", "Ping", "cap@x.example", company="co-cap")
+    key = segment_key(person, co)[0]
+    campaign = _campaign(id="cid-a", name="Podcast/l4/owner/11-250/podcast-invite")
+
+    attio = _FakeAttio([person], [co], [], dry_run=False)
+    # held (25,000) + incoming (1) > the 25,000 limit -> over.
+    inst = _FakeInstantly({"cid-a": campaign}, membership={}, dry_run=False,
+                          analytics=[{"leads_count": 25_000}])
+
+    d = Dispatcher(attio, inst, icp=_ICP)
+    report = d.execute({key: ["cid-a"]}, write_run_report=False)
+
+    check("dispatch integration: ledger balances", report["balanced"], True)
+    preflight_stage = next(s for s in report["ledger"] if s["name"] == "preflight")
+    check("dispatch integration: exactly one preflight row",
+          len(preflight_stage["stopped"]), 1)
+    check("dispatch integration: it stops on gate:lead_cap",
+          preflight_stage["stopped"][0]["reason"], "gate:lead_cap")
+    check("dispatch integration: nothing pushed", report["pushed"], 0)
+    check("dispatch integration: zero enrollment rows created",
+          [e for e in attio.log if e[0] == "create"], [])
+    check("dispatch integration: the run report carries a lead_cap block",
+          report["preflight"]["lead_cap"] is not None
+          and report["preflight"]["lead_cap"]["over"] is True, True)
+    check("dispatch integration: the run report carries a capacity block",
+          report["preflight"]["capacity"] is not None
+          and report["preflight"]["capacity"]["checked"] is True, True)
 
 
 def test_attio_batches() -> None:
@@ -1790,6 +2014,42 @@ def _stop_detail(stage, rid: str) -> str | None:
     return None
 
 
+def _by_flag(stage) -> dict:
+    """{reason: [row ids]} from a live `Stage` object's private `_flags`
+    list — the flag-side mirror of `_by_reason`, for the screen stage, which
+    now only ever flags (2026-09-15: screen annotates, it never stops)."""
+    out: dict = {}
+    for s in stage._flags:
+        out.setdefault(s.reason, []).append(s.id)
+    return out
+
+
+def _flag_detail(stage, rid: str) -> str | None:
+    """The `detail` string a specific row was FLAGGED with, or None if it
+    carries no flag with a detail on this stage — the flag-side mirror of
+    `_stop_detail`."""
+    for s in stage._flags:
+        if s.id == rid:
+            return s.detail
+    return None
+
+
+def _stops_by_row(led) -> dict[str, list[str]]:
+    """row id -> the stage names that stopped it, across every stage this
+    ledger has. THIS IS THE REGRESSION TEST FOR THE WHOLE FIX (2026-09-15):
+    before it, a suppressed row was stopped at `screen` AND passed at
+    `write` (never itself a double-stop, but it meant the same row appeared
+    in two stages of the funnel — one row, two "terminal" outcomes). Now
+    every row must have at most one stage that stopped it, full stop — the
+    ledger law's `arrived = passed + stopped`, held not just per stage but
+    per row across the whole run."""
+    out: dict[str, list[str]] = {}
+    for stage in led._stages.values():
+        for s in stage._stopped:
+            out.setdefault(s.id, []).append(stage.name)
+    return out
+
+
 def _run_station(led, screener, writer, queue, row, *, person=None, company=None,
                  queue_enabled=True):
     """One row through screen -> write -> queue, in the exact order and with
@@ -2154,35 +2414,95 @@ def test_ledger_ingest_stations() -> None:
                                   company_only_row=by_idx[9],
                                   no_company_key_row=by_idx[10])
 
-    from .reasons import SCREEN_ACCOUNT_PRECEDENCE
-    for name in ("screen", "write", "queue"):
+    from .reasons import FLAGS, SCREEN_ACCOUNT_PRECEDENCE
+
+    # ---- screen: 2026-09-15 — annotates, never stops ----
+    NINE_PERSON_LEVEL_CODES = {
+        "gate:niche", "gate:size", "screen:do_not_contact", "screen:contact_status",
+        "screen:no_channel", "screen:cooling_off", "screen:running_campaign",
+        "screen:in_play", "screen:open_deal",
+    }
+    screen_stage = led.stage("screen")
+    check("screen: balances", screen_stage.balance(), None)
+    check("screen: stopped list is now empty (annotates, never stops)",
+          screen_stage._stopped, [])
+    screen_flags = _by_flag(screen_stage)
+    check("screen: flags every one of the nine person-level suppression codes",
+          set(screen_flags) >= NINE_PERSON_LEVEL_CODES, True)
+    check("screen: every flagged code is in FLAGS['screen']",
+          set(screen_flags) <= FLAGS["screen"], True)
+
+    for name in ("write", "queue"):
         stage = led.stage(name)
         check(f"{name}: balances", stage.balance(), None)
         by_reason = _by_reason(stage)
         expected = set(REASONS[name])
-        if name == "screen":
-            # The seven account/slice/cap codes are this law fixture's
-            # companies computing Available (every row here carries a
-            # Verified email — see `_law_row`'s default — so `incoming_
-            # emailable=1` keeps every one of them off Exhausted, and none
-            # is given an injected account_people/account_enrollments
-            # history to be In sequence/Cooling/Engaged/Blocked/at cap
-            # from). That's by design: `test_ledger_finder_stations` proves
-            # all seven with real account fixtures; this one proves the
-            # nine person-level codes it always has.
-            expected -= set(SCREEN_ACCOUNT_PRECEDENCE)
+        if name == "queue":
+            # The suppressed row's ONE terminal bucket is now `queue`
+            # (2026-09-15: screen used to stop these, double-counting the
+            # row across two stages). 13 codes: the 4 queue:* plus the 9
+            # person-level suppression codes above — the seven account/
+            # slice/cap codes are excluded here for the same reason they
+            # always were: this law fixture's companies all compute
+            # Available (every row carries a Verified email — see
+            # `_law_row`'s default — so `incoming_emailable=1` keeps every
+            # one of them off Exhausted, and none is given an injected
+            # account history to be In sequence/Cooling/Engaged/Blocked/at
+            # cap from). `test_ledger_finder_stations` proves all seven
+            # with real account fixtures.
+            expected = set(REASONS["queue"]) - set(SCREEN_ACCOUNT_PRECEDENCE)
         check(f"{name}: every reason has a fixture", set(by_reason), expected)
         for reason, ids in by_reason.items():
             check(f"{name}: {reason} lands in exactly one row", len(ids), 1)
 
     # screen:contact_status must carry the actual status, not just the code —
     # "Unsubscribed" rides in the detail so the report is legible on its own.
-    screen_stage = led.stage("screen")
-    status_detail = _stop_detail(screen_stage, screen_row_of["screen:contact_status"])
-    check("screen:contact_status detail names the status",
-          "Unsubscribed" in (status_detail or ""), True)
+    # The terminal stop is now on `queue` (screen only flags), so the check
+    # moves there; the same detail must also survive onto the screen flag.
+    queue_stage = led.stage("queue")
+    contact_status_row = screen_row_of["screen:contact_status"]
+    queue_status_detail = _stop_detail(queue_stage, contact_status_row)
+    check("queue:contact_status detail names the status",
+          "Unsubscribed" in (queue_status_detail or ""), True)
+    screen_status_detail = _flag_detail(screen_stage, contact_status_row)
+    check("screen flag detail also names the status",
+          "Unsubscribed" in (screen_status_detail or ""), True)
+
+    # Every one of the nine suppressed rows must ALSO have passed `write` —
+    # the whole point of the fix: suppression at screen never means "held
+    # back from write," it means "not queued."
+    write_stage = led.stage("write")
+    for reason in NINE_PERSON_LEVEL_CODES:
+        rid = screen_row_of[reason]
+        check(f"{reason}: suppressed row also passed write",
+              rid in write_stage._passed, True)
 
     check("law fixture: every station balances", led.balanced(), True)
+
+    # THE REGRESSION TEST FOR THE WHOLE FIX: none of the nine person-level
+    # suppression fixtures is EVER stopped in more than one stage. Before
+    # 2026-09-15 a suppressed row was stopped at `screen` AND (separately)
+    # passed at `write` — never a double *stop*, but the row showed up as a
+    # terminal outcome in two stages of the funnel. Now it is stopped
+    # exactly once, at `queue`.
+    #
+    # Scoped to the fixtures this fix actually touches, not the whole
+    # ledger: `_run_write_and_queue_fixtures` (unchanged by this unit) has
+    # two OTHER, pre-existing, intentional double-stops of its own that
+    # predate and are orthogonal to this fix — a company-only row
+    # (`write:company_only` + `queue:bench_no_verified_email`: no person to
+    # write, no email to send to) and a conflicting-identity row
+    # (`write:conflicting_identity` + `queue:no_person_record`: write
+    # refused the write, queue has nobody to queue) — both documented in
+    # that helper's own comments as deliberate "doubling". Those are two
+    # independent facts about a row that never had a person-level screen
+    # verdict to begin with, not the screen/write double-count this fix
+    # closes, so `_stops_by_row` stays a general-purpose helper but this
+    # assertion is scoped to what the fix actually changed.
+    stops = _stops_by_row(led)
+    suppressed_rows = set(screen_row_of.values())
+    check("REGRESSION: every suppressed row is stopped in at most one stage",
+          all(len(stops.get(rid, [])) <= 1 for rid in suppressed_rows), True)
 
 
 def _finder_account_person(pid, *, verified=True, slice_=None) -> dict:
@@ -2385,8 +2705,12 @@ def test_ledger_finder_stations() -> None:
     v8, _, _, _ = run(hugo)
     check("row 8 (fernhollow): stops screen:account_cooling",
           v8.codes[0] if not v8.eligible else None, "screen:account_cooling")
+    # The terminal stop moved from `screen` to `queue` on 2026-09-15 — screen
+    # only flags a suppressed row now, it never stops one — so the detail
+    # check moves to the queue stop.
     screen_stage = led.stage("screen")
-    cooling_detail = _stop_detail(screen_stage, hugo.ledger_id)
+    queue_stage = led.stage("queue")
+    cooling_detail = _stop_detail(queue_stage, hugo.ledger_id)
     check("row 8: view's next_sweep is 2026-09-23, and it's in the detail",
           "2026-09-23" in (cooling_detail or ""), True)
 
@@ -2454,32 +2778,34 @@ def test_ledger_finder_stations() -> None:
 
     # ---- coverage ----
     check("finder stations: screen balances", screen_stage.balance(), None)
-    queue_stage = led.stage("queue")
+    check("finder stations: screen never stops a row (annotates only)",
+          screen_stage._stopped, [])
     check("finder stations: queue balances", queue_stage.balance(), None)
 
-    screen_by_reason = _by_reason(screen_stage)
     queue_by_reason = _by_reason(queue_stage)
     # The four account-state codes the SHARED ledger reaches, each proven
-    # on exactly one row. `screen:account_in_sequence` is excluded on
-    # purpose — the fix above means Screener.screen() can no longer emit
-    # it (see this function's docstring); `slice_active`/`account_cap` are
-    # excluded too, not because they're unreachable any more but because
-    # rows 10/11 prove them on their OWN isolated ledgers instead (checked
-    # right below), same reason those two live off the shared `led`.
+    # on exactly one row — checked against the QUEUE stage now (2026-09-15:
+    # screen only flags a suppressed row, `queue` is where it terminally
+    # stops). `screen:account_in_sequence` is excluded on purpose — the fix
+    # above means Screener.screen() can no longer emit it (see this
+    # function's docstring); `slice_active`/`account_cap` are excluded too,
+    # not because they're unreachable any more but because rows 10/11 prove
+    # them on their OWN isolated ledgers instead (checked right below), same
+    # reason those two live off the shared `led`.
     reachable_account_codes = set(SCREEN_ACCOUNT_PRECEDENCE) - {
         "screen:account_in_sequence", "screen:slice_active", "screen:account_cap"}
     check("finder stations: four reachable-on-this-ledger account codes "
           "each land on one row",
-          {c for c in screen_by_reason if c in SCREEN_ACCOUNT_PRECEDENCE},
+          {c for c in queue_by_reason if c in SCREEN_ACCOUNT_PRECEDENCE},
           reachable_account_codes)
     for reason in reachable_account_codes:
         check(f"finder stations: {reason} lands in exactly one row",
-              len(screen_by_reason.get(reason, [])), 1)
+              len(queue_by_reason.get(reason, [])), 1)
     check("finder stations: screen:slice_active proven on row 10's own ledger",
-          _by_reason(led10.stage("screen")).get("screen:slice_active"),
+          _by_reason(led10.stage("queue")).get("screen:slice_active"),
           [jonas.ledger_id])
     check("finder stations: screen:account_cap proven on row 11's own ledger",
-          _by_reason(led11.stage("screen")).get("screen:account_cap"),
+          _by_reason(led11.stage("queue")).get("screen:account_cap"),
           [kira.ledger_id])
     check("finder stations: no row on the shared ledger benches for lack "
           "of a verified email any more (Catch-all sends)",
@@ -2489,6 +2815,20 @@ def test_ledger_finder_stations() -> None:
           _by_reason(led5.stage("queue")).get("queue:bench_no_verified_email"),
           [elle.ledger_id])
     check("finder stations: led balanced", led.balanced(), True)
+
+    # THE REGRESSION TEST FOR THE WHOLE FIX (see test_ledger_ingest_stations
+    # for the full rationale and the two documented, pre-existing, unrelated
+    # exceptions this scoping sidesteps). Every account-suppressed row on
+    # the shared ledger — gia, hugo, iris, liam — is stopped exactly once,
+    # at `queue`, never also at `screen`.
+    stops = _stops_by_row(led)
+    suppressed_rows = {gia.ledger_id, hugo.ledger_id, iris.ledger_id, liam.ledger_id}
+    check("REGRESSION: every account-suppressed row is stopped in at most one stage",
+          all(len(stops.get(rid, [])) <= 1 for rid in suppressed_rows), True)
+    check("REGRESSION: row 10 (jonas, own ledger) stopped in at most one stage",
+          len(_stops_by_row(led10).get(jonas.ledger_id, [])) <= 1, True)
+    check("REGRESSION: row 11 (kira, own ledger) stopped in at most one stage",
+          len(_stops_by_row(led11).get(kira.ledger_id, [])) <= 1, True)
 
 
 def test_ledger_dispatch_stations() -> None:
@@ -2502,6 +2842,8 @@ def test_ledger_dispatch_stations() -> None:
     def campaign(cid, token, **overrides):
         return _campaign(id=cid, name=f"Podcast/l4/owner/11-250/{token}", **overrides)
 
+    from datetime import date, timedelta
+
     companies = [
         _company("co-live-1"), _company("co-live-2"), _company("co-live-3"),
         _company("co-live-4"), _company("co-live-5"), _company("co-live-6"),
@@ -2510,6 +2852,14 @@ def test_ledger_dispatch_stations() -> None:
         _company("co-unrouted", size="51-250"),
         _company("co-dead"),
         _company("co-missingvar"),
+        # WP6b: the six new gate:* codes, each its own default-shaped
+        # company (matching co-live-*'s niche/size, so it lands in the same
+        # SK_LIVE segment with no new routing entry needed).
+        _company("co-blocked", sweep_state="Blocked"),
+        _company("co-engaged", associated_deals=True),
+        _company("co-cooling"),
+        _company("co-stale"),
+        _company("co-hooknotapproved"),
     ]
     by_id = {c["id"]["record_id"]: c for c in companies}
 
@@ -2530,6 +2880,28 @@ def test_ledger_dispatch_stations() -> None:
                           company="co-live-6")
     p_hook = _person("p-hook", "Hu", "Ook", "hook@x7.example", company="co-hook", hook=None)
 
+    # WP6b's six new gate:* codes, each its own SK_LIVE person, otherwise
+    # clean (default hook_status="approved" so `hook`/`hook_not_approved`
+    # never cross-fire on the ones not testing that rule).
+    p_blocked = _person("p-blocked", "Bea", "Block", "block@x14.example", company="co-blocked")
+    p_engaged = _person("p-engaged", "En", "Gage", "engage@x15.example", company="co-engaged")
+    p_cooling = _person("p-cooling", "Cool", "Down", "cooling@x16.example", company="co-cooling")
+    # Benched, and the verification is 45 days old (limit 30) — must be
+    # re-verified before dispatch (decisions.md).
+    p_stale = _person("p-stale", "Stan", "Ley", "stale@x17.example", company="co-stale",
+                      bench=True,
+                      verification_active_from=(date.today() - timedelta(days=45)).isoformat())
+    p_hooknotapproved = _person("p-hooknotapproved", "Hank", "Draft", "hna@x18.example",
+                                company="co-hooknotapproved", hook_status="draft")
+    # gate:catch_all_cap is NOT fixtured here on purpose — not because it
+    # can't fire any more (WP6b review fix: `dispatch._email_ok` now
+    # accepts Catch-all, matching `write.SENDABLE_VERIFICATION`, so it IS
+    # reachable — see `test_preflight.test_judge_batch_catch_all_cap`), but
+    # because a second person at the same company here would ALSO collide
+    # with `one_per_company` first (both are same-run, per-company caps),
+    # which is noise this fixture doesn't need. Its own dedicated fixture
+    # is `test_preflight.test_gate_fixture_all_codes_reachable`.
+
     # Each of these gets its own segment (a distinct company niche/size or
     # person seniority), so its route/preflight/push code can't collide with
     # SK_LIVE's.
@@ -2548,7 +2920,8 @@ def test_ledger_dispatch_stations() -> None:
 
     people = [p_onepercompanyA, p_onepercompanyB, p_exhausted, p_failed,
              p_alreadyenrolled, p_ininstantly, p_firstname, p_hook, p_icp,
-             p_unrouted, p_dead, p_missingvar, p_nolinkedin, p_linkedin]
+             p_unrouted, p_dead, p_missingvar, p_nolinkedin, p_linkedin,
+             p_blocked, p_engaged, p_cooling, p_stale, p_hooknotapproved]
 
     enr_exhausted = {"id": {"record_id": "enr-ex"}, "values": {
         "person": [{"target_record_id": "p-exhausted"}],
@@ -2558,6 +2931,12 @@ def test_ledger_dispatch_stations() -> None:
         "person": [{"target_record_id": "p-alreadyenrolled"}],
         "campaign_name": [{"value": "PM list all in one"}],
         "instantly_campaign_id": [{"value": "cid-a"}]}}
+    # account_state.account_view derives Cooling from enrollment activity —
+    # sequence ended 5 days ago, so today < ended + 14-day cooldown, and no
+    # `person`/activity field here keeps this account out of "In sequence".
+    enr_cooling = {"id": {"record_id": "enr-cooling"}, "values": {
+        "company": [{"target_record_id": "co-cooling"}],
+        "ended_date": [{"value": (date.today() - timedelta(days=5)).isoformat()}]}}
 
     class _RaisingAttio(_FakeAttio):
         """Like `_FakeAttio`, but the enrollment create for one person
@@ -2572,7 +2951,7 @@ def test_ledger_dispatch_stations() -> None:
                 raise RuntimeError("attio create failed: simulated")
             return super().create(obj, values)
 
-    attio = _RaisingAttio(people, companies, [enr_exhausted, enr_alreadyenrolled],
+    attio = _RaisingAttio(people, companies, [enr_exhausted, enr_alreadyenrolled, enr_cooling],
                           dry_run=True, ghost_entries=["p-ghost"], fail_person="p-failed")
     inst = _FakeInstantly({"cid-a": campaign("cid-a", "podcast-invite"),
                            "cid-dead": campaign("cid-dead", "draft-campaign", status=0)},
@@ -2617,24 +2996,48 @@ def test_ledger_dispatch_stations() -> None:
     check("dispatch: every reason has a fixture", set(dr), set(REASONS["dispatch"]))
     for reason, ids in dr.items():
         check(f"dispatch: {reason} lands once", len(ids), 1)
-    check("dispatch: arrived", dispatch_stage["arrived"], 15)      # 14 real + 1 ghost
-    check("dispatch: passed", dispatch_stage["passed"], 12)
+    check("dispatch: arrived", dispatch_stage["arrived"], 20)      # 14 real + 1 ghost + 5 new gate people
+    check("dispatch: passed", dispatch_stage["passed"], 17)
 
     route_stage = find_stage("route")
     rr = stopped_reasons(route_stage)
     check("route: every reason has a fixture", set(rr), set(REASONS["route"]))
     for reason, ids in rr.items():
         check(f"route: {reason} lands once", len(ids), 1)
-    check("route: arrived", route_stage["arrived"], 12)
-    check("route: passed", route_stage["passed"], 10)
+    check("route: arrived", route_stage["arrived"], 17)
+    check("route: passed", route_stage["passed"], 15)
 
     preflight_stage = find_stage("preflight")
     pr = stopped_reasons(preflight_stage)
-    expected_preflight = set(REASONS["preflight"]) - {"preflight:email"}
+    # `preflight:email` never reaches this path (stage 1's `_email_ok` filter
+    # already removed anyone it would catch — its own fixture is
+    # `test_ledger_preflight_email_code`). `gate:lead_cap` is structurally
+    # incompatible with a "every code lands exactly once" shared fixture: it
+    # is a whole-BATCH refusal by design (decisions.md), so the moment it
+    # fires it swallows every other code in the run rather than landing on
+    # one row — its own dedicated fixture is `test_preflight.py`'s lead-cap
+    # unit, which is exactly where "every lead fails" belongs. `gate:catch_
+    # all_cap` is reachable now (WP6b review fix), but not fixtured on THIS
+    # shared path for the same reason noted above it isn't fixtured in
+    # `test_ledger_dispatch_stations` — see `test_preflight.
+    # test_gate_fixture_all_codes_reachable` for its dedicated fixture.
+    # `gate:account_cap` and `gate:slice_active` (review fix, 2026-09-15:
+    # `judge_lead` now checks `AccountView.at_cap`/`slice_is_active` on a
+    # fillable — Available or In-sequence-with-room — account) need a
+    # company with 4 real active enrollments, or two people sharing a
+    # `slice`, to reach through this fixture's real `account_state.
+    # account_view` computation; that's fixture weight this shared path
+    # doesn't carry for any of its other codes either. Their dedicated,
+    # hand-built-`AccountView` fixture is `test_preflight.
+    # test_gate_fixture_all_codes_reachable` (also
+    # `test_judge_lead_account_cap_and_slice_active`).
+    expected_preflight = (set(REASONS["preflight"])
+                          - {"preflight:email", "gate:lead_cap", "gate:catch_all_cap",
+                             "gate:account_cap", "gate:slice_active"})
     check("preflight: every reachable reason has a fixture", set(pr), expected_preflight)
     for reason, ids in pr.items():
         check(f"preflight: {reason} lands once", len(ids), 1)
-    check("preflight: arrived", preflight_stage["arrived"], 10)
+    check("preflight: arrived", preflight_stage["arrived"], 15)
     check("preflight: passed", preflight_stage["passed"], 5)
 
     push_stage = find_stage("push")
@@ -2652,7 +3055,7 @@ def test_ledger_dispatch_stations() -> None:
            report["already_in_instantly"], report["exhausted_use_cases"],
            report["held_missing_variables"], report["already_enrolled"],
            report["routed"]),
-          (2, 4, 1, 1, 1, 1, 1))
+          (2, 9, 1, 1, 1, 1, 1))          # held_preflight: 4 original + 5 new gate:* codes
 
 
 def test_ledger_preflight_email_code() -> None:
@@ -2731,15 +3134,78 @@ def test_screen_open_deal_company_variant() -> None:
     verdict = screener.screen(person, company)
     # The account-level state machine sees the same `associated_deals` fact
     # and calls it Engaged (account_state.account_view) — appended LAST, so
-    # it never displaces `screen:open_deal` as codes[0] (what the ledger
-    # actually stops the row with), but it does legitimately widen the full
+    # it never displaces `screen:open_deal` as codes[0] (what the queue
+    # stage stops the row with), but it does legitimately widen the full
     # `codes` list now that both checks read the same company.
     check("company-side open deal blocks the person",
           verdict.codes, ["screen:open_deal", "screen:account_engaged"])
-    check("the ledger stop reason is still screen:open_deal (codes[0])",
+    check("what the queue stage stops the row with is still screen:open_deal (codes[0])",
           verdict.codes[0], "screen:open_deal")
     check("company-side open deal detail says which side",
           "company on an open deal" in verdict.reason, True)
+
+
+def test_screen_slice_active_unclassified_pair() -> None:
+    """WP6b review finding: an incoming candidate with no `slice` used to
+    ALWAYS pass the distinct-slice rule, even against an account that
+    already has an active person with no `slice` either — exactly the
+    "four leasing managers, none classified yet" case decisions.md
+    forbids, since most rows have no `outreach_track` yet and so never get
+    a `slice` at all (tools/ingest/CLAUDE.md). `_account_codes` used to
+    read `if candidate and view.slice_is_active(candidate)`, skipping the
+    whole rule the moment the candidate's own slice was falsy, and
+    `AccountView.active_slices` (account_state.py) drops any active person
+    with a falsy slice before `screen.py` ever sees them either — so
+    neither side of the comparison could ever see an unset slice. Fixed by
+    `Screener._has_unclassified_active_person`, which reads the raw
+    `people` fetch (cached alongside the `AccountView`) directly, since
+    `active_slices` itself cannot be changed here (account_state.py is
+    another unit's file). Only reachable through the real `_account_view`
+    fetch path (`_FakeLawAttio`), not through `_account_view_fixture`'s
+    direct injection, which never fetches `people` at all."""
+    from datetime import date
+
+    from .screen import Screener
+
+    company = _company("co-unclassified")
+    person = _person("p-unclassified-candidate", "Noor", "Kade", "noor@unclassified.example")
+    check("the candidate itself carries no slice",
+          "slice" in person["values"], False)
+
+    account_people = {
+        "co-unclassified": [_finder_account_person("existing-unclassified-1", slice_=None)],
+    }
+    account_enrollments = {
+        "co-unclassified": [_finder_account_enrollment(
+            "enr-unclassified-1", "existing-unclassified-1", last_contacted="2026-09-13")],
+    }
+    attio = _FakeLawAttio(account_people=account_people, account_enrollments=account_enrollments)
+    screener = Screener(attio, running_campaign_ids=set(), today=date(2026, 9, 14))
+
+    verdict = screener.screen(person, company)
+    check("an unclassified candidate at an account with an unclassified "
+          "active person is NOT eligible", verdict.eligible, False)
+    check("it lands on screen:slice_active — two unknowns are treated as "
+          "a collision, not as 'obviously distinct'",
+          "screen:slice_active" in verdict.codes, True)
+
+    # Control: the SAME unclassified account, but this candidate's own
+    # slice IS known — `elif not candidate` must not fire just because some
+    # active person elsewhere happens to be unclassified.
+    company2 = _company("co-unclassified-2")
+    account_people2 = {
+        "co-unclassified-2": [_finder_account_person("existing-unclassified-2", slice_=None)],
+    }
+    account_enrollments2 = {
+        "co-unclassified-2": [_finder_account_enrollment(
+            "enr-unclassified-2", "existing-unclassified-2", last_contacted="2026-09-13")],
+    }
+    attio2 = _FakeLawAttio(account_people=account_people2, account_enrollments=account_enrollments2)
+    screener2 = Screener(attio2, running_campaign_ids=set(), today=date(2026, 9, 14))
+    known_row = _law_row(9002, slice="Leasing/L2/sales")
+    verdict2 = screener2.screen(None, company2, known_row)
+    check("a candidate with a KNOWN slice is unaffected by an unclassified "
+          "active person elsewhere at the account", verdict2.eligible, True)
 
 
 def test_preflight_multi_code_precedence() -> None:
@@ -2848,32 +3314,70 @@ def _no_real_run_reports():
             yield
 
 
+def _run(fn) -> None:
+    """Call one test function, and if it raises rather than recording a
+    FAILURE the normal way, catch it here and record it as one instead.
+
+    WP6b review finding: a single uncaught exception anywhere in this
+    file's own test tuple (previously: whatever `fn()` in a bare loop
+    raised) escaped straight out of `main()`, so every suite after it
+    NEVER RAN — including the two merged-in suites this exists to cover,
+    `ACCOUNT_STATE_TESTS` and `PREFLIGHT_TESTS`, and the events selftest.
+    One test's crash is real information (it stays a FAILED line below,
+    never swallowed into a false green) but it must not blind the one
+    documented entry point (`tools/CLAUDE.md`) to every other station."""
+    try:
+        fn()
+    except Exception as e:  # noqa: BLE001 - deliberately broad, see above
+        name = getattr(fn, '__name__', repr(fn))
+        FAILURES.append(f"{name} raised {e.__class__.__name__}: {e}")
+
+
 def main() -> int:
     with _no_real_run_reports():
         for fn in (test_linkedin, test_email, test_domain, test_name, test_enrich,
                    test_normalize, test_dispatch_assign, test_variables_and_segments,
                    test_events, test_icp_gate, test_preflight_campaign, test_preflight_leads,
                    test_instantly_client, test_attio_batches, test_dispatch_gate,
+                   test_planner_writeback, test_dispatch_lead_cap_integration,
                    test_preload_threshold, test_resolver_live_paths, test_resolver_company_of,
                    test_writer_names, test_preflight_cli,
                    test_ledger_ingest_stations, test_ledger_dispatch_stations,
                    test_ledger_preflight_email_code,
                    test_screen_running_campaign_second_variant,
                    test_screen_open_deal_company_variant,
+                   test_screen_slice_active_unclassified_pair,
                    test_preflight_multi_code_precedence,
                    test_ledger_unbalanced_exits_one,
                    test_finder_mapping, test_enrich_slice, test_ledger_finder_stations):
-            fn()
+            _run(fn)
         # test_ledger.py and test_account_state.py are separate files (no
         # cycle: neither imports this module) but this stays the one entry
         # point per the law in tools/CLAUDE.md, so their tests run here too
-        # and their failures merge in.
+        # and their failures merge in. Each suite runs even if an earlier
+        # one raised — see `_run`.
         for fn in LEDGER_TESTS:
-            fn()
+            _run(fn)
         for fn in ACCOUNT_STATE_TESTS:
-            fn()
+            _run(fn)
+        # WP6b Unit 2 — preflight's new gate checks (test_preflight.py),
+        # same one-entry-point law; PREFLIGHT_TESTS is empty until that
+        # unit's file exists (see the import guard above).
+        for fn in PREFLIGHT_TESTS:
+            _run(fn)
+        # WP6b Unit 3 — events.py's own selftest, run in-process the same
+        # way rather than via a separate `python3 -m` invocation, so one
+        # command still covers the whole package.
+        from . import events as _events
+        _st = getattr(_events, 'selftest', None)
+        if callable(_st):
+            try:
+                FAILURES.extend(_st())
+            except Exception as e:  # noqa: BLE001 - see `_run`
+                FAILURES.append(f"events.selftest raised {e.__class__.__name__}: {e}")
     FAILURES.extend(LEDGER_FAILURES)
     FAILURES.extend(ACCOUNT_STATE_FAILURES)
+    FAILURES.extend(PREFLIGHT_FAILURES)
     if FAILURES:
         print(f"{len(FAILURES)} FAILED\n")
         for f in FAILURES:

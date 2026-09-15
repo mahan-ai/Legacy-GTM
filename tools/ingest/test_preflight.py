@@ -1,0 +1,1018 @@
+"""
+Tests for WP6b's pre-flight gate: the five new lead checks (account state,
+stale bench verification, hook approval, catch-all cap, workspace lead cap),
+the fetchers that feed them, and the capacity report.
+
+Self-contained by design (context/process/loop-ledger.md, WP6b unit split):
+own `_person`/`_company`/`_account_view` fixture helpers, own `check()`
+collecting into `FAILURES`, a `TESTS` tuple and `main()` — the same shape as
+`test_account_state.py`. Does NOT import `test_ingest.py` (that file's own
+fixtures predate `hook_status`/`bench`/account-state gating and are owned by
+other units in this same work package).
+
+No network: every case here hand-builds Attio-shaped dicts, or a tiny stub
+client with just the methods `preflight.py`'s fetchers call. `Gates` is
+built directly rather than through `check_leads`'s auto-fetch wherever a
+test wants one specific fact fixed (account_views, lead_cap) without
+needing a stub Instantly/Attio at all.
+
+    python3 -m tools.ingest.test_preflight            # tests only
+    python3 -m tools.ingest.test_preflight --report   # + the evidence file
+"""
+from __future__ import annotations
+
+import sys
+from datetime import date, timedelta
+
+from .account_state import AccountView
+from .ledger import Ledger
+from .preflight import (
+    Gates,
+    HEALTHY_ACCOUNT_STATUS,
+    HOOK_APPROVED,
+    Lead,
+    STALE_VERIFICATION_DAYS,
+    WORKSPACE_LEAD_CAP,
+    check_leads,
+    fetch_account_views,
+    fetch_lead_cap,
+    fleet_capacity,
+    judge_batch,
+    judge_lead,
+    report as preflight_report,
+    verification_age_days,
+)
+from .reasons import (
+    ACCOUNT_STATE_TO_GATE_CODE,
+    FLAGS,
+    PREFLIGHT_CODE,
+    PREFLIGHT_FLAG_CODE,
+    PREFLIGHT_PRECEDENCE,
+    REASONS,
+)
+from .report import now_iso, write_report
+
+FAILURES: list[str] = []
+
+# Fixed "today" so bench-age arithmetic never drifts with the calendar
+# (account_state's own tests use the same trick).
+TODAY = date(2026, 9, 15)
+
+_ICP = {"niche": "Property Management", "size_bands": ["11-50", "51-250"],
+       "size_blank": "pass_flagged", "require_target_level": True}
+
+
+def check(label: str, got, want) -> None:
+    if got != want:
+        FAILURES.append(f"{label}\n     got  {got!r}\n     want {want!r}")
+
+
+# ---------------------------------------------------------------- fixtures
+
+def _person(rid, first="Dana", last="Whitfield", email="dana@x.example", *,
+           verified="Verified", verified_from=None, company=None,
+           hook="saw the panel", hook_status=None, bench=None,
+           seniority="Owner/Founder", target_level="L4", slice=None) -> dict:
+    values: dict = {
+        "name": [{"first_name": first, "last_name": last,
+                  "full_name": f"{first} {last}".strip()}],
+    }
+    if seniority:
+        values["seniority"] = [{"option": {"title": seniority}}]
+    if target_level:
+        values["target_level"] = [{"option": {"title": target_level}}]
+    if email:
+        values["email_addresses"] = [{"email_address": email}]
+    if verified:
+        entry: dict = {"option": {"title": verified}}
+        if verified_from:
+            entry["active_from"] = verified_from
+        values["email_verification"] = [entry]
+    if company:
+        values["company"] = [{"target_object": "companies", "target_record_id": company}]
+    if hook:
+        values["outreach_hook"] = [{"value": hook}]
+    if hook_status:
+        values["hook_status"] = [{"option": {"title": hook_status}}]
+    if bench is not None:
+        values["bench"] = [{"value": bench}]
+    if slice is not None:
+        values["slice"] = [{"value": slice}]
+    return {"id": {"record_id": rid}, "values": values}
+
+
+def _company(rid, name=None, *, size="11-50", niche="Property Management") -> dict:
+    values: dict = {"name": [{"value": name or rid}]}
+    if niche:
+        values["niche"] = [{"option": {"title": niche}}]
+    if size:
+        values["employee_range"] = [{"option": {"title": size}}]
+    return {"id": {"record_id": rid}, "values": values}
+
+
+def _account_view(state: str, *, reason="test", next_sweep=None,
+                  verified_people=1, active_person_ids=(), active_slices=()) -> AccountView:
+    """A minimal, hand-built `AccountView` — the shape `account_state.py`
+    itself would compute, without needing real people/enrollment rows."""
+    return AccountView(state=state, next_sweep=next_sweep, reason=reason,
+                       active_person_ids=tuple(active_person_ids),
+                       active_slices=tuple(active_slices),
+                       verified_people=verified_people, catch_all_people=0,
+                       last_send=None, sequence_end=None)
+
+
+class _StubInstantly:
+    """Just the two methods `preflight.py`'s fetchers call. `has_analytics`
+    lets a case simulate a client built before `campaign_analytics`
+    existed — `fetch_lead_cap` must treat that the same as no key, never
+    raise (see the docstring on `fetch_lead_cap`)."""
+
+    def __init__(self, *, api_key="k", analytics=None, has_analytics=True,
+                membership=None):
+        self.api_key = api_key
+        self._membership = membership or {}
+        if has_analytics:
+            self.campaign_analytics = lambda: (analytics if analytics is not None else [])
+
+    def leads_by_email(self, emails):
+        wanted = {e.lower() for e in emails}
+        return {e: set(v) for e, v in self._membership.items() if e in wanted}
+
+
+class _StubAttio:
+    """Just `referencing()`, filtered the same way the real Attio (and
+    `_FakeAttio` in test_ingest.py) does: a record matches when one of its
+    `attribute` entries points at a wanted id."""
+
+    def __init__(self, people=(), enrollments=()):
+        self._records = {"people": list(people), "campaign_enrollments": list(enrollments)}
+        self.calls: list[tuple[str, str, tuple]] = []
+
+    def referencing(self, obj, attribute, ids, target_object="people"):
+        ids = list(dict.fromkeys(i for i in ids if i))
+        self.calls.append((obj, attribute, tuple(ids)))
+        out = []
+        for r in self._records[obj]:
+            entries = (r.get("values") or {}).get(attribute) or []
+            if any(e.get("target_record_id") in ids for e in entries):
+                out.append(r)
+        return out
+
+
+# ---------------------------------------------------------- verification age
+
+def test_verification_age_days() -> None:
+    no_entry = _person("p1", verified=None)
+    check("no email_verification entry -> None", verification_age_days(no_entry, TODAY), None)
+
+    no_active_from = _person("p2", verified="Verified")
+    check("entry with no active_from -> None",
+          verification_age_days(no_active_from, TODAY), None)
+
+    exactly_30 = _person("p3", verified="Verified",
+                         verified_from=(TODAY - timedelta(days=30)).isoformat())
+    check("exactly 30 days ago", verification_age_days(exactly_30, TODAY), 30)
+
+    thirty_one = _person("p4", verified="Verified",
+                         verified_from=(TODAY - timedelta(days=31)).isoformat())
+    check("31 days ago", verification_age_days(thirty_one, TODAY), 31)
+
+    unparseable = _person("p5", verified="Verified")
+    unparseable["values"]["email_verification"][0]["active_from"] = "not-a-date"
+    check("unparseable active_from -> None", verification_age_days(unparseable, TODAY), None)
+
+    # Only the first 10 characters matter — a full timestamp still parses.
+    timestamp = _person("p6", verified="Verified",
+                        verified_from=(TODAY - timedelta(days=5)).isoformat() + "T09:00:00Z")
+    check("timestamp truncates to the date", verification_age_days(timestamp, TODAY), 5)
+
+
+# ---------------------------------------------------- judge_lead: no gates
+
+def test_judge_lead_no_gates_unchanged() -> None:
+    """THE NON-BREAKING RULE: `judge_lead` called without `gates` (the
+    default) must never emit a WP6b code, even when the underlying fact
+    (an unapproved hook, a benched-and-stale email) would fail the gated
+    check. The five existing checks are the only ones that can ever fire.
+
+    Every lead here carries a company matching `_ICP` on purpose — a bare
+    `company=None` lead always flags `icp:new company` (`qualify.py`), which
+    would just be noise unrelated to what this test is checking.
+    """
+    co = _company("co-nogates")
+
+    clean = Lead(person=_person("p-clean", company="co-nogates"), company=co)
+    check("clean lead, no gates", judge_lead(clean, icp=_ICP, in_campaigns=set()), ([], []))
+
+    # Has a hook, needs one, no hook_status at all — WOULD fail
+    # hook_not_approved if gates were given (see the next test).
+    needs_hook_unapproved = Lead(
+        person=_person("p-hook-noapprove", company="co-nogates"), company=co, needs_hook=True)
+    check("needs_hook + no hook_status, no gates: still passes",
+          judge_lead(needs_hook_unapproved, icp=_ICP, in_campaigns=set()), ([], []))
+
+    # Benched, verification 90 days old — WOULD fail stale_verification if
+    # gates were given.
+    stale_no_gates = Lead(
+        person=_person("p-stale-nogates", company="co-nogates", bench=True,
+                       verified_from=(TODAY - timedelta(days=90)).isoformat()),
+        company=co)
+    check("benched + stale, no gates: still passes",
+          judge_lead(stale_no_gates, icp=_ICP, in_campaigns=set()), ([], []))
+
+    # A company whose account_state would read Blocked — WOULD fail
+    # account_blocked if gates carried its view.
+    blocked_co = _company("co-blocked-nogates")
+    blocked_no_gates = Lead(person=_person("p-blocked-nogates", company="co-blocked-nogates"),
+                            company=blocked_co)
+    check("blockable account, no gates: still passes",
+          judge_lead(blocked_no_gates, icp=_ICP, in_campaigns=set()), ([], []))
+
+    # A lead with no company at all still gets nothing new — just the
+    # pre-existing `icp:new company` flag `qualify.py` always gives one.
+    no_company = Lead(person=_person("p-nocompany-nogates"), company=None)
+    check("no company at all, no gates: only the pre-existing icp flag",
+          judge_lead(no_company, icp=_ICP, in_campaigns=set()),
+          ([], [("icp", "icp: new company, facts pending")]))
+
+    # Explicit gates=None (the CLI/unit-test spelling) behaves identically
+    # to simply omitting the keyword.
+    check("gates=None matches the default",
+          judge_lead(clean, icp=_ICP, in_campaigns=set(), gates=None), ([], []))
+
+
+# --------------------------------------------------------- account state
+
+def test_judge_lead_account_state() -> None:
+    co_blocked = _company("co-blocked")
+    co_engaged = _company("co-engaged")
+    co_cooling = _company("co-cooling")
+    co_seq = _company("co-inseq")
+    co_exhausted = _company("co-exhausted")
+    co_available = _company("co-avail")
+    co_unknown = _company("co-not-in-views")
+
+    views = {
+        "co-blocked": _account_view("Blocked", reason="account_status=Do Not Contact"),
+        "co-engaged": _account_view("Engaged", reason="interest_status=Interested"),
+        "co-cooling": _account_view("Cooling",
+                                    reason="sequence ended 2026-09-01, cooldown to 2026-09-20",
+                                    next_sweep=date(2026, 9, 20)),
+        "co-inseq": _account_view("In sequence", reason="last send 2026-09-12"),
+        "co-exhausted": _account_view("Exhausted", reason="0 emailable", verified_people=0),
+        "co-avail": _account_view("Available", reason="1 verified"),
+    }
+    gates = Gates(today=TODAY, account_views=views)
+
+    def lead_for(company_id, company) -> Lead:
+        return Lead(person=_person(f"p-{company_id}", company=company_id), company=company)
+
+    f, fl = judge_lead(lead_for("co-blocked", co_blocked), icp=_ICP, in_campaigns=set(),
+                       gates=gates)
+    check("Blocked fails with the gate code", [c for c, _ in f], ["account_blocked"])
+    check("Blocked reason names the state and the account_state reason",
+          ("Blocked" in f[0][1], "Do Not Contact" in f[0][1]), (True, True))
+
+    f, _ = judge_lead(lead_for("co-engaged", co_engaged), icp=_ICP, in_campaigns=set(),
+                      gates=gates)
+    check("Engaged fails with the gate code", [c for c, _ in f], ["account_engaged"])
+
+    f, _ = judge_lead(lead_for("co-cooling", co_cooling), icp=_ICP, in_campaigns=set(),
+                      gates=gates)
+    check("Cooling fails with the gate code", [c for c, _ in f], ["account_cooling"])
+    check("Cooling reason includes next_sweep", "next sweep 2026-09-20" in f[0][1], True)
+
+    check("In sequence passes", judge_lead(lead_for("co-inseq", co_seq), icp=_ICP,
+                                           in_campaigns=set(), gates=gates), ([], []))
+    check("Exhausted passes — the lead in hand IS the emailable person",
+          judge_lead(lead_for("co-exhausted", co_exhausted), icp=_ICP, in_campaigns=set(),
+                    gates=gates), ([], []))
+    check("Available passes", judge_lead(lead_for("co-avail", co_available), icp=_ICP,
+                                         in_campaigns=set(), gates=gates), ([], []))
+
+    # Not in the fetched views at all: a flag, never a failure.
+    f, fl = judge_lead(lead_for("co-not-in-views", co_unknown), icp=_ICP, in_campaigns=set(),
+                       gates=gates)
+    check("unknown account flags, does not fail", (f, [c for c, _ in fl]), ([], ["account_unknown"]))
+
+    # gates given but account_views itself is None: the check cannot run at
+    # all (a caller that fetched a lead-cap but not account views, say).
+    gates_no_views = Gates(today=TODAY)
+    check("gates present, account_views None: check does not run",
+          judge_lead(lead_for("co-blocked", co_blocked), icp=_ICP, in_campaigns=set(),
+                    gates=gates_no_views), ([], []))
+
+    # A lead with no company at all has nothing to look up — only the
+    # pre-existing `icp:new company` flag fires (qualify.py, unrelated to
+    # this check).
+    check("no company: account check never runs, just the pre-existing icp flag",
+          judge_lead(Lead(person=_person("p-nocompany"), company=None), icp=_ICP,
+                    in_campaigns=set(), gates=gates),
+          ([], [("icp", "icp: new company, facts pending")]))
+
+
+# ------------------------------------------------- account cap / slice active
+
+def test_judge_lead_account_cap_and_slice_active() -> None:
+    """Review fix (2026-09-15): an 'In sequence' account used to pass
+    `judge_lead` unconditionally, so a queued lead judged weeks after the
+    account hit its 4-person cap, or whose slice was already active there,
+    slipped straight through the gate — even though `screen.py` already
+    catches the identical case at ingest time (`_account_codes`). These
+    mirror that fix at the gate layer, over the same `AccountView.at_cap` /
+    `slice_is_active` the screen already uses.
+    """
+    co_cap = _company("co-cap")
+    at_cap_view = _account_view(
+        "In sequence", reason="4 active",
+        active_person_ids=("act-1", "act-2", "act-3", "act-4"),
+        active_slices=("Ops/L3/sales",) * 4)
+    gates = Gates(today=TODAY, account_views={"co-cap": at_cap_view})
+
+    fifth = Lead(person=_person("p-fifth", company="co-cap"), company=co_cap)
+    f, _ = judge_lead(fifth, icp=_ICP, in_campaigns=set(), gates=gates)
+    check("a 5th person at a capped account fails account_cap",
+          [c for c, _ in f], ["account_cap"])
+    check("account_cap names the current count and the cap",
+          ("4 already active" in f[0][1], "cap 4" in f[0][1]), (True, True))
+
+    co_slice = _company("co-slice")
+    slice_view = _account_view(
+        "In sequence", reason="1 active",
+        active_person_ids=("act-1",), active_slices=("Leasing/L2/sales",))
+    gates2 = Gates(today=TODAY, account_views={"co-slice": slice_view})
+
+    same_slice = Lead(person=_person("p-sameslice", company="co-slice",
+                                     slice="Leasing/L2/sales"), company=co_slice)
+    f2, _ = judge_lead(same_slice, icp=_ICP, in_campaigns=set(), gates=gates2)
+    check("a same-slice lead at a non-capped account fails slice_active, not account_cap",
+          [c for c, _ in f2], ["slice_active"])
+
+    diff_slice = Lead(person=_person("p-diffslice", company="co-slice",
+                                     slice="Ops/L3/sales"), company=co_slice)
+    check("a different-slice lead at a non-capped, non-colliding account passes",
+          judge_lead(diff_slice, icp=_ICP, in_campaigns=set(), gates=gates2), ([], []))
+
+    no_slice = Lead(person=_person("p-noslice", company="co-slice"), company=co_slice)
+    check("a lead with no slice at all: slice_active never fires on a falsy candidate "
+         "(nothing to compare — same posture as the pre-existing checks)",
+          judge_lead(no_slice, icp=_ICP, in_campaigns=set(), gates=gates2), ([], []))
+
+    # Cross-run catch-all cap: an already-active Catch-all person at the
+    # account blocks a SECOND Catch-all lead even across separate runs —
+    # the thing `judge_batch`'s same-run-only `catch_all_kept` can't see.
+    co_ca = _company("co-ca-active")
+    ca_view = _account_view("In sequence", reason="1 active",
+                            active_person_ids=("act-ca",))
+    gates3 = Gates(today=TODAY, account_views={"co-ca-active": ca_view},
+                   catch_all_active={"co-ca-active": True})
+    new_catch_all = Lead(person=_person("p-newca", company="co-ca-active",
+                                        verified="Catch-all"), company=co_ca)
+    f3, _ = judge_lead(new_catch_all, icp=_ICP, in_campaigns=set(), gates=gates3)
+    check("a new Catch-all lead at an account with one already active fails catch_all_cap",
+          [c for c, _ in f3], ["catch_all_cap"])
+
+    new_verified = Lead(person=_person("p-newverified", company="co-ca-active"), company=co_ca)
+    check("a Verified lead (not Catch-all) at the same account is unaffected",
+          judge_lead(new_verified, icp=_ICP, in_campaigns=set(), gates=gates3), ([], []))
+
+    gates_no_catch_all = Gates(today=TODAY, account_views={"co-ca-active": ca_view})
+    check("catch_all_active not fetched (None): the cross-run check never runs",
+          judge_lead(new_catch_all, icp=_ICP, in_campaigns=set(), gates=gates_no_catch_all),
+          ([], []))
+
+
+# --------------------------------------------------------- stale verification
+
+def test_judge_lead_stale_verification() -> None:
+    # A company matching `_ICP` throughout, so the pre-existing
+    # `icp:new company` flag (`company=None`) never muddies these results.
+    co = _company("co-stale-tests")
+    gates = Gates(today=TODAY)
+
+    def person(rid, **kw):
+        return _person(rid, company="co-stale-tests", **kw)
+
+    fresh = Lead(person=person("p-fresh", bench=True,
+                               verified_from=(TODAY - timedelta(days=10)).isoformat()),
+                company=co)
+    check("benched, 10 days old: passes", judge_lead(fresh, icp=_ICP, in_campaigns=set(),
+                                                      gates=gates), ([], []))
+
+    boundary = Lead(person=person("p-boundary", bench=True,
+                                  verified_from=(TODAY - timedelta(days=30)).isoformat()),
+                    company=co)
+    check("benched, exactly 30 days: passes", judge_lead(boundary, icp=_ICP, in_campaigns=set(),
+                                                          gates=gates), ([], []))
+
+    stale = Lead(person=person("p-stale", bench=True,
+                               verified_from=(TODAY - timedelta(days=31)).isoformat()),
+                company=co)
+    f, fl = judge_lead(stale, icp=_ICP, in_campaigns=set(), gates=gates)
+    check("benched, 31 days: fails", [c for c, _ in f], ["stale_verification"])
+    check("stale reason names the age and the limit",
+          ("31 days" in f[0][1], "limit 30" in f[0][1]), (True, True))
+    check("stale lead flags nothing", fl, [])
+
+    not_benched = Lead(person=person("p-notbenched", bench=False,
+                                     verified_from=(TODAY - timedelta(days=400)).isoformat()),
+                       company=co)
+    check("not benched, however old: the check never runs",
+          judge_lead(not_benched, icp=_ICP, in_campaigns=set(), gates=gates), ([], []))
+
+    no_bench_field = Lead(person=person("p-nobenchfield",
+                                       verified_from=(TODAY - timedelta(days=400)).isoformat()),
+                          company=co)
+    check("bench field absent entirely: the check never runs",
+          judge_lead(no_bench_field, icp=_ICP, in_campaigns=set(), gates=gates), ([], []))
+
+    no_active_from = Lead(person=person("p-noactivefrom", bench=True), company=co)
+    f, fl = judge_lead(no_active_from, icp=_ICP, in_campaigns=set(), gates=gates)
+    check("benched, nothing to age: flags, does not fail",
+          (f, [c for c, _ in fl]), ([], ["verification_age_unknown"]))
+
+    # A caller's own `stale_days` override is honoured.
+    lenient = Gates(today=TODAY, stale_days=60)
+    f, _ = judge_lead(stale, icp=_ICP, in_campaigns=set(), gates=lenient)
+    check("a wider stale_days window still passes at 31 days", f, [])
+
+
+# ------------------------------------------------------------- hook approval
+
+def test_judge_lead_hook_approval() -> None:
+    gates = Gates(today=TODAY)
+
+    no_hook_at_all = Lead(person=_person("p-nohook", hook=None), company=None, needs_hook=True)
+    f, _ = judge_lead(no_hook_at_all, icp=_ICP, in_campaigns=set(), gates=gates)
+    check("no hook at all: the OLD `hook` check fires, not hook_not_approved",
+          [c for c, _ in f], ["hook"])
+
+    unapproved = Lead(person=_person("p-unapproved"), company=None, needs_hook=True)
+    f, _ = judge_lead(unapproved, icp=_ICP, in_campaigns=set(), gates=gates)
+    check("has a hook, no hook_status at all: fails hook_not_approved",
+          [c for c, _ in f], ["hook_not_approved"])
+    check("reason names the actual value and cites decisions.md",
+          ("None" in f[0][1], "decisions.md" in f[0][1]), (True, True))
+
+    for status in ("draft", "rejected", "none"):
+        lead = Lead(person=_person(f"p-{status}", hook_status=status), company=None,
+                   needs_hook=True)
+        f, _ = judge_lead(lead, icp=_ICP, in_campaigns=set(), gates=gates)
+        check(f"hook_status={status!r} fails", [c for c, _ in f], ["hook_not_approved"])
+
+    # A real company here (matching `_ICP`) so these two truly-clean cases
+    # aren't muddied by the pre-existing `icp:new company` flag.
+    co = _company("co-hookapproval")
+    approved = Lead(person=_person("p-approved", company="co-hookapproval",
+                                   hook_status=HOOK_APPROVED), company=co, needs_hook=True)
+    check("hook_status=approved passes",
+          judge_lead(approved, icp=_ICP, in_campaigns=set(), gates=gates), ([], []))
+
+    not_needed = Lead(person=_person("p-notneeded", company="co-hookapproval"), company=co,
+                      needs_hook=False)
+    check("campaign copy doesn't use the hook: check never runs",
+          judge_lead(not_needed, icp=_ICP, in_campaigns=set(), gates=gates), ([], []))
+
+
+# --------------------------------------------------------------- lead cap
+
+def test_judge_batch_lead_cap() -> None:
+    over = {"held": 24_800, "incoming": 300, "limit": WORKSPACE_LEAD_CAP,
+           "free": 200, "would_be": 25_100, "over": True, "campaigns": 40}
+    gates = Gates(today=TODAY, lead_cap=over)
+    leads = [Lead(person=_person("p-a", email="a@x.example"), company=None),
+            Lead(person=_person("p-b", email="b@x.example"), company=None)]
+    v = judge_batch(leads, icp=_ICP, membership=None, gates=gates)
+    check("every lead in the batch fails, lead_cap",
+          sorted((f["record_id"], f["code"]) for f in v["failures"]),
+          [("p-a", "lead_cap"), ("p-b", "lead_cap")])
+    check("checked still counts the batch", v["checked"], 2)
+    check("lead_cap surfaces on the output", v["lead_cap"], over)
+    check("gates_checked is true", v["gates_checked"], True)
+    reason = v["failures"][0]["reason"]
+    check("reason names held, incoming, limit and free",
+          all(s in reason for s in ("24800", "300", str(WORKSPACE_LEAD_CAP), "200")), True)
+
+    under = {**over, "over": False}
+    gates_ok = Gates(today=TODAY, lead_cap=under)
+    v = judge_batch(leads, icp=_ICP, membership=None, gates=gates_ok)
+    check("under cap: no lead_cap failures",
+          [f for f in v["failures"] if f["code"] == "lead_cap"], [])
+
+    check("no gates at all: lead_cap never fires",
+          judge_batch(leads, icp=_ICP, membership=None)["failures"], [])
+
+
+# ----------------------------------------------------------- catch-all cap
+
+def test_judge_batch_catch_all_cap() -> None:
+    """`catch_all_cap` fires now (WP6b review fix): `dispatch._email_ok`
+    widened to accept Catch-all, matching
+    `write.SENDABLE_VERIFICATION = {"Verified", "Catch-all"}` — the
+    pre-existing "email" check no longer drops every Catch-all lead before
+    the batch-level rules ever see it.
+
+    The first Catch-all lead at a company passes every other check, so it
+    claims BOTH `kept` (the general one-person-per-company slot) and
+    `catch_all_kept` (the Catch-all-specific one) — `kept` does not
+    distinguish by verification quality. The second Catch-all lead at the
+    same company therefore fails `one_per_company` AND `catch_all_cap`
+    together; `PREFLIGHT_PRECEDENCE` puts `catch_all_cap` first, so that is
+    the code a real run stops it under (see `test_gate_fixture_all_codes_
+    reachable`). Whether a company should be able to keep one Verified lead
+    AND one Catch-all lead in the same run (two distinct slots, per this
+    module's own `catch_all_kept` comment) is a separate, unresolved design
+    question — untouched here since no confirmed finding asked for it.
+    """
+    co = _company("co-catchall")
+    first = Lead(person=_person("p-ca-a", email="ca-a@x.example", verified="Catch-all",
+                                company="co-catchall"), company=co)
+    second = Lead(person=_person("p-ca-b", email="ca-b@x.example", verified="Catch-all",
+                                 company="co-catchall"), company=co)
+    v = judge_batch([first, second], icp=_ICP, membership={}, gates=None)
+
+    def codes_for(rid: str) -> set[str]:
+        return {f["code"] for f in v["failures"] if f["record_id"] == rid}
+
+    check("the first Catch-all lead passes clean", codes_for("p-ca-a"), set())
+    check("the second fails both one_per_company and catch_all_cap",
+          codes_for("p-ca-b"), {"one_per_company", "catch_all_cap"})
+    check("catch_all_cap names the kept address",
+          next(f["reason"] for f in v["failures"]
+               if f["record_id"] == "p-ca-b" and f["code"] == "catch_all_cap"),
+          "second Catch-all address at co-catchall this run (kept ca-a@x.example)")
+
+    # The code IS wired the way the spec asks (readable directly in
+    # `judge_batch`): a `catch_all_kept` dict, keyed by company, populated
+    # under the identical "passes every other check, not blocked" gate
+    # `kept` uses. Once a Catch-all lead can ever satisfy that gate, the
+    # second-at-a-company case fires with no further change to this file.
+
+
+# --------------------------------------------------------------- check_leads
+
+def test_check_leads_builds_gates_and_fetches_cap() -> None:
+    inst = _StubInstantly(analytics=[{"leads_count": 100}, {"leads_count": 50}])
+    leads = [Lead(person=_person("p-1", email="p1@x.example"), company=None)]
+    v = check_leads(inst, leads, icp=_ICP)
+    check("no gates given: lead_cap auto-fetched", v["lead_cap"],
+          {"held": 150, "incoming": 1, "limit": WORKSPACE_LEAD_CAP,
+           "free": WORKSPACE_LEAD_CAP - 150, "would_be": 151, "over": False, "campaigns": 2})
+    check("gates_checked is true even when the caller gave none", v["gates_checked"], True)
+
+    given_gates = Gates(today=TODAY, lead_cap={"held": 1, "incoming": 1, "limit": 25_000,
+                                              "free": 24_999, "would_be": 2, "over": False,
+                                              "campaigns": 1})
+    v2 = check_leads(inst, leads, icp=_ICP, gates=given_gates)
+    check("a caller-supplied lead_cap is never re-fetched", v2["lead_cap"], given_gates.lead_cap)
+
+    check("empty batch: no leads to check, no crash",
+          check_leads(inst, [], icp=_ICP)["checked"], 0)
+
+    # A test double built before this fetcher existed (no campaign_analytics
+    # at all) must never crash — it's treated as "cannot count", same as no key.
+    old_stub = _StubInstantly(has_analytics=False)
+    v3 = check_leads(old_stub, leads, icp=_ICP)
+    check("client without campaign_analytics: lead_cap is None, no crash", v3["lead_cap"], None)
+
+
+def test_check_leads_strict_no_key_fails_all() -> None:
+    no_key = _StubInstantly(api_key=None)
+    leads = [Lead(person=_person("p-1", email="p1@x.example"), company=None),
+            Lead(person=_person("p-2", email="p2@x.example"), company=None)]
+
+    v = check_leads(no_key, leads, icp=_ICP, strict=True)
+    check("strict, no key: every lead fails lead_cap",
+          sorted((f["record_id"], f["code"]) for f in v["failures"]),
+          [("p-1", "lead_cap"), ("p-2", "lead_cap")])
+    check("the reason names the missing key",
+          "INSTANTLY_API_KEY not set" in v["failures"][0]["reason"], True)
+
+    v2 = check_leads(no_key, leads, icp=_ICP, strict=False)
+    check("dry run, no key: normal per-lead judging, no blanket failure",
+          [f for f in v2["failures"] if f["code"] == "lead_cap"], [])
+
+
+# ----------------------------------------------------------------- fetchers
+
+def test_fetch_account_views() -> None:
+    co_a = _company("co-a")
+    co_b = _company("co-b")
+    person_a = _person("p-a", email="a@x.example", company="co-a")
+    enr_a = {"id": {"record_id": "enr-a"}, "values": {
+        "company": [{"target_record_id": "co-a"}],
+        "person": [{"target_record_id": "p-a"}],
+        "outcome": [{"option": {"title": "Active"}}],
+        "last_contacted": [{"value": TODAY.isoformat()}]}}
+    stub = _StubAttio(people=[person_a], enrollments=[enr_a])
+
+    views = fetch_account_views(stub, {"co-a": co_a, "co-b": co_b}, today=TODAY)
+    check("every requested company gets a view", sorted(views), ["co-a", "co-b"])
+    check("co-a is In sequence (an active enrollment inside the reply window)",
+          views["co-a"].state, "In sequence")
+    check("co-b has no people or enrollments at all: Exhausted, not Available "
+         "(a company record with 0 emailable is Exhausted; Available needs "
+         "either some history or company=None — account_state.py's own rule)",
+          views["co-b"].state, "Exhausted")
+    check("two batched reads, not one per company", len(stub.calls), 2)
+    check("both reads scoped to the batch's companies",
+          {c[1]: sorted(c[2]) for c in stub.calls},
+          {"company": ["co-a", "co-b"]})
+
+    check("no companies: no reads at all, empty result",
+          (fetch_account_views(stub, {}), len(stub.calls)), ({}, 2))
+
+
+def test_fetch_lead_cap() -> None:
+    inst = _StubInstantly(analytics=[{"leads_count": 24_000}, {"leads_count": 500},
+                                     {"leads_count": None}])
+    cap = fetch_lead_cap(inst, incoming=600)
+    check("sums leads_count, treats None as 0",
+          cap, {"held": 24_500, "incoming": 600, "limit": WORKSPACE_LEAD_CAP,
+               "free": 500, "would_be": 25_100, "over": True, "campaigns": 3})
+
+    small = fetch_lead_cap(inst, incoming=10, limit=100)
+    check("a caller-given limit is honoured, free floors at 0",
+          (small["limit"], small["free"], small["over"]), (100, 0, True))
+
+    check("no api key: None", fetch_lead_cap(_StubInstantly(api_key=None), incoming=1), None)
+    check("no campaign_analytics at all: None, no crash",
+          fetch_lead_cap(_StubInstantly(has_analytics=False), incoming=1), None)
+
+
+def test_fleet_capacity() -> None:
+    check("accounts could not be fetched at all", fleet_capacity(None),
+          {"checked": False, "inboxes": 0, "healthy": 0, "paused": 0,
+           "errored": 0, "daily_send_capacity": 0})
+
+    accounts = {
+        "a@x.com": {"status": 3, "daily_limit": 20},     # healthy SMTP box
+        "b@x.com": {"status": 1, "daily_limit": 30},     # also healthy per HEALTHY_ACCOUNT_STATUS
+        "c@x.com": {"status": 2, "daily_limit": 20},     # paused
+        "d@x.com": {"status": -1, "daily_limit": 20},    # errored (OAuth failure)
+        "e@x.com": {"status": 3},                        # healthy, no daily_limit on the record
+    }
+    cap = fleet_capacity(accounts)
+    check("fleet capacity tallies each bucket",
+          cap, {"checked": True, "inboxes": 5, "healthy": 3, "paused": 1, "errored": 1,
+               "daily_send_capacity": 50})
+    check("HEALTHY_ACCOUNT_STATUS is (1, 3) per CLAUDE.md", HEALTHY_ACCOUNT_STATUS, (1, 3))
+
+
+def test_report_capacity_and_lead_cap() -> None:
+    capacity = {"checked": True, "inboxes": 5, "healthy": 3, "paused": 1, "errored": 1,
+               "daily_send_capacity": 50}
+    clean_campaigns = {"cid-a": {"ok": True, "failures": []}}
+    clean_leads = {"checked": 0, "failures": [], "flags": [], "membership_checked": False,
+                  "lead_cap": {"over": False}, "gates_checked": True}
+
+    rep = preflight_report(clean_campaigns, clean_leads, capacity=capacity)
+    check("capacity rides along on the report", rep["capacity"], capacity)
+    check("lead_cap is surfaced at the top level too", rep["lead_cap"], clean_leads["lead_cap"])
+    check("ok stays true: capacity never gates anything", rep["ok"], True)
+
+    errored_capacity = {**capacity, "errored": 5, "healthy": 0}
+    rep2 = preflight_report(clean_campaigns, clean_leads, capacity=errored_capacity)
+    check("even a fully-errored fleet leaves ok untouched", rep2["ok"], True)
+
+    rep3 = preflight_report(clean_campaigns, None)
+    check("no leads given: capacity defaults to None, lead_cap to None",
+          (rep3["capacity"], rep3["lead_cap"]), (None, None))
+
+
+# ------------------------------------------------------- code map consistency
+
+def test_reasons_code_maps_cover_every_bare_code() -> None:
+    """A guard against `preflight.py` and `reasons.py` drifting apart: every
+    bare code either module can produce must be a key in `PREFLIGHT_CODE` (or
+    be one of the two that predate the map and still fall back correctly),
+    and every state `ACCOUNT_STATE_TO_GATE_CODE` can return must itself be a
+    `PREFLIGHT_CODE` key."""
+    check("PREFLIGHT_PRECEDENCE has exactly 15 bare codes",
+          len(PREFLIGHT_PRECEDENCE), 15)
+    check("every precedence code is a PREFLIGHT_CODE key",
+          set(PREFLIGHT_PRECEDENCE) <= set(PREFLIGHT_CODE), True)
+    check("every PREFLIGHT_CODE value is a real preflight reasons.py code",
+          set(PREFLIGHT_CODE.values()) <= REASONS["preflight"], True)
+    check("every PREFLIGHT_FLAG_CODE value is a real preflight flag code",
+          set(PREFLIGHT_FLAG_CODE.values()) <= FLAGS["preflight"], True)
+    check("every ACCOUNT_STATE_TO_GATE_CODE value is a PREFLIGHT_CODE key",
+          set(ACCOUNT_STATE_TO_GATE_CODE.values()) <= set(PREFLIGHT_CODE), True)
+    # Deliberately only the three freezing states — In sequence, Exhausted
+    # and Available all pass the gate (see the module docstring).
+    check("only Blocked/Engaged/Cooling map to a gate code",
+          set(ACCOUNT_STATE_TO_GATE_CODE), {"Blocked", "Engaged", "Cooling"})
+
+
+# ----------------------------------------------------------- precedence
+
+def _winner(failures: list[tuple[str, str]]) -> tuple[str, str]:
+    """The same walk `dispatch.execute`/`_resolve` do: sort by
+    `PREFLIGHT_PRECEDENCE`, the first is the code that wins (with the rest
+    folded into its detail), never a second stop for the same row."""
+    precedence = {code: i for i, code in enumerate(PREFLIGHT_PRECEDENCE)}
+    ordered = sorted(failures, key=lambda f: precedence.get(f[0], len(PREFLIGHT_PRECEDENCE)))
+    first, rest = ordered[0], [c for c, _ in ordered[1:]]
+    detail = first[1]
+    if rest:
+        detail += "; also failed: " + ", ".join(rest)
+    return PREFLIGHT_CODE.get(first[0]) or f"preflight:{first[0]}", detail
+
+
+def test_precedence_multi_code() -> None:
+    """WP6b widens `PREFLIGHT_PRECEDENCE` from 6 codes to 15; this locks the
+    ordering down at both ends of the new range, not just the pre-existing
+    first_name/hook case `test_ingest.test_preflight_multi_code_precedence`
+    already covers."""
+    # `gate:lead_cap` is a whole-BATCH refusal (`judge_batch` returns before
+    # any per-lead check runs once `gates.lead_cap["over"]` is true — see
+    # `test_judge_batch_lead_cap`), so a real lead can never carry lead_cap
+    # AND email AND hook_not_approved out of one `judge_lead`/`judge_batch`
+    # call. What's under test here is the SORT ITSELF — `_winner`, the exact
+    # walk `dispatch.execute` does over whatever failures a row carries —
+    # proving lead_cap wins over both even when a row is (hypothetically,
+    # or via some future check ordering) carrying all three, exactly as
+    # PREFLIGHT_PRECEDENCE's own comment promises ("first ... so a refused
+    # batch reads as one story").
+    code, detail = _winner([
+        ("hook_not_approved", "hook_status is 'draft', must be 'approved'"),
+        ("lead_cap", "batch refused: 24990 leads held + 20 incoming would exceed 25000"),
+        ("email", "email_verification is Risky, not Verified"),
+    ])
+    check("lead_cap wins over email and hook_not_approved", code, "gate:lead_cap")
+    check("the detail names both runners-up, in precedence order",
+          detail, "batch refused: 24990 leads held + 20 incoming would exceed 25000"
+                  "; also failed: email, hook_not_approved")
+
+    # account_cooling vs icp CAN genuinely co-occur through one real
+    # `judge_lead` call (no short-circuit involved): a Cooling account whose
+    # company is also off-ICP.
+    co = _company("co-cooling-icp", niche="Solar")          # off-ICP: wrong niche
+    gates = Gates(today=TODAY, account_views={
+        "co-cooling-icp": _account_view("Cooling", reason="sequence ended 2026-09-01",
+                                        next_sweep=date(2026, 9, 29))})
+    lead = Lead(person=_person("p-cooling-icp", email="ci@x.example", company="co-cooling-icp"),
+               company=co)
+    failures, _flags = judge_lead(lead, icp=_ICP, in_campaigns=set(), gates=gates)
+    codes = {c for c, _ in failures}
+    check("this lead genuinely fails both account_cooling and icp",
+          {"account_cooling", "icp"} <= codes, True)
+    code2, _detail2 = _winner(failures)
+    check("account_cooling wins over icp", code2, "gate:account_cooling")
+
+
+# --------------------------------------------------------- the gate fixture
+
+def _resolve(stage, rid: str, verdict: dict) -> None:
+    """One row's fate on the `preflight` ledger stage, the exact walk
+    `dispatch.execute` does: sort this record's failures by
+    `PREFLIGHT_PRECEDENCE`, stop under the first (bare-code -> ledger-code
+    via `PREFLIGHT_CODE`), or pass it on when there are none."""
+    precedence = {code: i for i, code in enumerate(PREFLIGHT_PRECEDENCE)}
+    fails = [f for f in verdict["failures"] if f["record_id"] == rid]
+    if not fails:
+        stage.pass_on(rid)
+        return
+    fails = sorted(fails, key=lambda f: precedence.get(f["code"], len(PREFLIGHT_PRECEDENCE)))
+    first, rest = fails[0], [f["code"] for f in fails[1:]]
+    detail = first["reason"]
+    if rest:
+        detail += "; also failed: " + ", ".join(rest)
+    code = PREFLIGHT_CODE.get(first["code"]) or f"preflight:{first['code']}"
+    stage.stop(rid, code, detail)
+
+
+def _build_gate_fixture() -> tuple[Ledger, dict]:
+    """One `preflight` ledger stage producing every one of the thirteen
+    closed `preflight`/`gate:*` codes at least once — the WP6b half of
+    `test_ledger_dispatch_stations`'s "every reachable reason has a
+    fixture" walk, done here with hand-built `Lead`s and `Gates` so it
+    needs no Dispatcher, no fake Instantly/Attio HTTP surface.
+
+    Three separate `judge_batch` calls feed the one ledger stage, because
+    the workspace lead-cap guard refuses a WHOLE batch — it cannot share a
+    call with rows meant to pass or fail some other way — and the account
+    state / stale verification / hook approval / catch-all rows need their
+    own `Gates` (account_views, bench dates) that would be noise on the
+    six pre-WP6b codes' rows.
+
+    Returns (ledger, notes) — `notes` documents the one code
+    (`catch_all_cap`) that fires correctly but never wins ledger precedence
+    over the pre-existing `email` check (see this unit's final report).
+    """
+    led = Ledger("ingest", vocabulary=REASONS, flag_vocabulary=FLAGS)
+    stage = led.stage("preflight", input="route")
+
+    # ---- batch 1: the six pre-WP6b codes, gates=None (they don't need any) ----
+    email_lead = Lead(person=_person("p-fx-email", email=None), company=None)
+    firstname_lead = Lead(person=_person("p-fx-firstname", first="Mitch Walters"), company=None)
+    in_instantly_lead = Lead(person=_person("p-fx-ininstantly", email="fx-inst@x.example"),
+                             company=None)
+    icp_co = _company("co-fx-icp", niche="Solar")
+    icp_lead = Lead(person=_person("p-fx-icp", email="fx-icp@x.example", company="co-fx-icp"),
+                    company=icp_co)
+    hook_co = _company("co-fx-hook")
+    hook_lead = Lead(person=_person("p-fx-hook", email="fx-hook@x.example",
+                                    company="co-fx-hook", hook=None),
+                     company=hook_co, needs_hook=True)
+    opc_co = _company("co-fx-opc")
+    opc_first = Lead(person=_person("p-fx-opc-a", email="fx-opc-a@x.example",
+                                    company="co-fx-opc"), company=opc_co)
+    opc_second = Lead(person=_person("p-fx-opc-b", email="fx-opc-b@x.example",
+                                     company="co-fx-opc"), company=opc_co)
+
+    batch1 = [email_lead, firstname_lead, in_instantly_lead, icp_lead, hook_lead,
+             opc_first, opc_second]
+    stage.arrive([l.record_id for l in batch1])
+    membership = {"fx-inst@x.example": {"cid-other"}}
+    verdict1 = judge_batch(batch1, icp=_ICP, membership=membership, gates=None)
+    for lead in batch1:
+        _resolve(stage, lead.record_id, verdict1)
+
+    # ---- batch 2: the account-state / stale / hook-review / catch-all codes ----
+    co_blocked = _company("co-fx-blocked")
+    co_engaged = _company("co-fx-engaged")
+    co_cooling = _company("co-fx-cooling")
+    co_stale = _company("co-fx-stale")
+    co_hna = _company("co-fx-hna")
+    co_catchall = _company("co-fx-catchall")
+    co_cap = _company("co-fx-cap")
+    co_slice = _company("co-fx-slice")
+
+    account_views = {
+        "co-fx-blocked": _account_view("Blocked", reason="account_status=Do Not Contact"),
+        "co-fx-engaged": _account_view("Engaged", reason="interest_status=Interested"),
+        "co-fx-cooling": _account_view(
+            "Cooling", reason="sequence ended 2026-09-01, cooldown to 2026-09-20",
+            next_sweep=date(2026, 9, 20)),
+        # These three don't need a fixture — flat "Available" keeps them from
+        # generating a spurious `account_unknown` flag alongside their own
+        # target code.
+        "co-fx-stale": _account_view("Available"),
+        "co-fx-hna": _account_view("Available"),
+        "co-fx-catchall": _account_view("Available"),
+        # Review fix (2026-09-15): 'In sequence' with the fourth slot taken,
+        # and 'In sequence' with the incoming lead's own slice already
+        # active — the two codes an account that already has room-for-more
+        # people could never previously fail on.
+        "co-fx-cap": _account_view("In sequence", reason="4 active",
+                                   active_person_ids=("a1", "a2", "a3", "a4")),
+        "co-fx-slice": _account_view("In sequence", reason="1 active",
+                                     active_person_ids=("a1",),
+                                     active_slices=("Leasing/L2/sales",)),
+    }
+
+    ab_lead = Lead(person=_person("p-fx-blocked", email="fx-blocked@x.example",
+                                  company="co-fx-blocked"), company=co_blocked)
+    ae_lead = Lead(person=_person("p-fx-engaged", email="fx-engaged@x.example",
+                                  company="co-fx-engaged"), company=co_engaged)
+    ac_lead = Lead(person=_person("p-fx-cooling", email="fx-cooling@x.example",
+                                  company="co-fx-cooling"), company=co_cooling)
+    stale_lead = Lead(
+        person=_person("p-fx-stale", email="fx-stale@x.example", company="co-fx-stale",
+                       bench=True, verified_from=(TODAY - timedelta(days=45)).isoformat()),
+        company=co_stale)
+    hna_lead = Lead(
+        person=_person("p-fx-hna", email="fx-hna@x.example", company="co-fx-hna",
+                       hook="great episode", hook_status="draft"),
+        company=co_hna, needs_hook=True)
+    # Two Catch-all leads at the same company — the scenario `catch_all_cap`
+    # is written for. The first keeps the slot; the second is the row that
+    # produces catch_all_cap (see test_judge_batch_catch_all_cap).
+    ca_first = Lead(person=_person("p-fx-ca-a", email="fx-ca-a@x.example", verified="Catch-all",
+                                   company="co-fx-catchall"), company=co_catchall)
+    ca_second = Lead(person=_person("p-fx-ca-b", email="fx-ca-b@x.example", verified="Catch-all",
+                                    company="co-fx-catchall"), company=co_catchall)
+    cap_lead_5th = Lead(person=_person("p-fx-acctcap", email="fx-acctcap@x.example",
+                                       company="co-fx-cap"), company=co_cap)
+    slice_lead = Lead(person=_person("p-fx-slice", email="fx-slice@x.example",
+                                     company="co-fx-slice", slice="Leasing/L2/sales"),
+                      company=co_slice)
+
+    batch2 = [ab_lead, ae_lead, ac_lead, stale_lead, hna_lead, ca_first, ca_second,
+             cap_lead_5th, slice_lead]
+    stage.arrive([l.record_id for l in batch2])
+    gates2 = Gates(today=TODAY, account_views=account_views)
+    verdict2 = judge_batch(batch2, icp=_ICP, membership=None, gates=gates2)
+    for lead in batch2:
+        _resolve(stage, lead.record_id, verdict2)
+
+    # ---- batch 3: the workspace lead cap, alone (refuses the whole batch) ----
+    cap_lead = Lead(person=_person("p-fx-cap", email="fx-cap@x.example"), company=None)
+    stage.arrive([cap_lead.record_id])
+    gates3 = Gates(today=TODAY, lead_cap={"held": 24_999, "incoming": 5, "limit": 25_000,
+                                          "free": 1, "would_be": 25_004, "over": True,
+                                          "campaigns": 12})
+    verdict3 = judge_batch([cap_lead], icp=_ICP, membership=None, gates=gates3)
+    _resolve(stage, cap_lead.record_id, verdict3)
+
+    notes = {
+        "catch_all_cap": (
+            "gate:catch_all_cap now has a row (WP6b review fix): "
+            "p-fx-ca-a keeps the company's slot, p-fx-ca-b fails both "
+            "one_per_company and catch_all_cap, and PREFLIGHT_PRECEDENCE "
+            "resolves it to catch_all_cap. See "
+            "test_judge_batch_catch_all_cap for the full account."
+        ),
+        "account_cap": (
+            "gate:account_cap (review fix, 2026-09-15): an 'In sequence' "
+            "account at the 4-person cap used to pass judge_lead with no "
+            "further check. p-fx-acctcap is the 5th person at co-fx-cap."
+        ),
+        "slice_active": (
+            "gate:slice_active (review fix, 2026-09-15): p-fx-slice's own "
+            "slice collides with the one active person already at "
+            "co-fx-slice."
+        ),
+    }
+    return led, notes
+
+
+def test_gate_fixture_all_codes_reachable() -> None:
+    led, _ = _build_gate_fixture()
+    check("ledger balances", led.balanced(), True)
+    stage = next(s for s in led.to_dict() if s["name"] == "preflight")
+
+    by_reason: dict[str, list[str]] = {}
+    for row in stage["stopped"]:
+        by_reason.setdefault(row["reason"], []).append(row["id"])
+
+    # gate:catch_all_cap is reachable now (WP6b review fix: `dispatch.
+    # _email_ok` accepts Catch-all) — every closed preflight code gets a
+    # primary row except preflight:email, which still lands on more than
+    # one id (checked separately below).
+    expected_primary = set(REASONS["preflight"]) - {"preflight:email"}
+    check("every reachable code gets its own primary row",
+          set(by_reason) - {"preflight:email"}, expected_primary)
+    for reason, ids in by_reason.items():
+        if reason == "preflight:email":
+            continue
+        check(f"{reason} lands exactly once", len(ids), 1)
+    check("preflight:email lands on exactly p-fx-email — the Catch-all "
+          "leads now pass that check",
+          by_reason["preflight:email"], ["p-fx-email"])
+    check("catch_all_cap lands on the second Catch-all lead",
+          by_reason["gate:catch_all_cap"], ["p-fx-ca-b"])
+    all_stopped_ids = {row["id"] for row in stage["stopped"]}
+    check("the first Catch-all lead is not stopped under any code — it "
+          "passed preflight clean",
+          "p-fx-ca-a" in all_stopped_ids, False)
+
+
+TESTS = (
+    test_verification_age_days,
+    test_judge_lead_no_gates_unchanged,
+    test_judge_lead_account_state,
+    test_judge_lead_account_cap_and_slice_active,
+    test_judge_lead_stale_verification,
+    test_judge_lead_hook_approval,
+    test_judge_batch_lead_cap,
+    test_judge_batch_catch_all_cap,
+    test_check_leads_builds_gates_and_fetches_cap,
+    test_check_leads_strict_no_key_fails_all,
+    test_fetch_account_views,
+    test_fetch_lead_cap,
+    test_fleet_capacity,
+    test_report_capacity_and_lead_cap,
+    test_reasons_code_maps_cover_every_bare_code,
+    test_precedence_multi_code,
+    test_gate_fixture_all_codes_reachable,
+)
+
+
+def main(argv: list[str] | None = None) -> int:
+    report_flag = argv is not None and "--report" in argv
+    if argv is None:
+        report_flag = "--report" in sys.argv[1:]
+
+    for fn in TESTS:
+        fn()
+
+    if FAILURES:
+        print(f"{len(FAILURES)} FAILED\n")
+        for f in FAILURES:
+            print(f"  - {f}\n")
+        return 1
+    print(f"all {len(TESTS)} preflight (WP6b gate) tests passed")
+
+    if report_flag:
+        led, notes = _build_gate_fixture()
+        # Pinned, not `now_iso()`: the unit's required evidence filename is
+        # the literal `2026-09-15-wp6b-gate-fixture.json` — real UTC on the
+        # host can sit on either side of midnight relative to the session's
+        # "today" (Dubai, UTC+4), which would otherwise misname the file.
+        started = "2026-09-15T00:00:00Z"
+        path, built = write_report(
+            tool="ingest", label="wp6b-gate-fixture", ledger=led,
+            started=started, ended=now_iso(), applied=False,
+            extra={"notes": notes, "codes_covered": sorted(REASONS["preflight"])},
+        )
+        print(f"evidence written: {path} (balanced={built['balanced']})")
+        if not built["balanced"]:
+            print(built["unbalanced"], file=sys.stderr)
+            return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

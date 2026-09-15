@@ -75,23 +75,25 @@ flowchart TD
     S3c --> S4
 
     subgraph ST4["4 · SCREEN 🔨"]
-      S4{"Eligible for outreach?"}
+      S4["🚩 Flags eligibility<br/>(2026-09-15: never stops a row)"]
     end
 
-    S4 -->|"do-not-contact<br/>active enrollment<br/>Next Eligible in future<br/>terminal status<br/>company in deal"| SUPP["⛔ Suppressed<br/>record IS written + enriched<br/>just not queued"]
-    S4 -->|"eligible"| S5
+    S4 --> S5
 
     subgraph ST5["5 · WRITE 🔨"]
-      S5["Company first, then person<br/>PATCH (merge-safe, never PUT)<br/>stamp source / source_batch / imported_at"]
+      S5["Company first, then person<br/>PATCH (merge-safe, never PUT)<br/>stamp source / source_batch / imported_at<br/>runs on EVERY row, flagged or not"]
     end
 
     S5 --> S6
 
     subgraph ST6["6 · QUEUE 📋"]
-      S6["Add to 'Campaign queue' list<br/>Luka eyeballs before send"]
+      S6{"Eligible?<br/>(reads screen's flags)"}
     end
 
-    S6 --> AGENT["🤖 Agent picks campaign<br/>(segment level, never row level)"]
+    S6 -->|"do-not-contact<br/>active enrollment<br/>Next Eligible in future<br/>terminal status<br/>company in deal<br/>account blocked / engaged / cooling / exhausted<br/>slice already active / account at cap"| SUPP["⛔ Suppressed<br/>record IS written + enriched<br/>just not queued<br/>(this is the row's ONE terminal stop)"]
+    S6 -->|"eligible"| S6b["Add to 'Campaign queue' list<br/>Luka eyeballs before send"]
+
+    S6b --> AGENT["🤖 Agent picks campaign<br/>(segment level, never row level)"]
     AGENT --> ENROLL["Write enrollment row FIRST<br/>then call Instantly / HeyReach"]
     ENROLL --> EMPTY["Queue empties"]
 
@@ -336,6 +338,19 @@ every other suppression-vs-denial split in this pipeline.
 
 Suppression ≠ rejection. **The record is always written and enriched.** Suppression only means "doesn't enter the campaign queue."
 
+**Screen flags, it never stops (fixed 2026-09-15).** Every rule below used
+to `stop` the row right here in the ledger — which was never actually true
+in spirit, since the row keeps going regardless (still written, still
+enriched), so counting it as a `screen` stop AND a `write` pass showed the
+same person as two different terminal outcomes in the same funnel. Now
+`screen` only `flag`s the codes it finds and always passes the row through
+to `write`. The row's **one terminal stop is `queue`**, under the identical
+code — a suppressed person is written and enriched exactly the same either
+way, `queue` is just where the ledger now records "and not queued." A
+`--no-queue` run creates no `queue` stage at all, so on that run a
+suppressed row records no terminal stop anywhere — nothing was queued, so
+there's nothing for the row to be stopped from.
+
 | Rule | Kind | Clears when |
 |---|---|---|
 | do_not_contact = true | Permanent | Never. **Means exactly one thing: they asked us to stop.** Overloading it with "their email bounced" is what created a 140-person mess that couldn't self-clear |
@@ -387,7 +402,8 @@ for another person" — the sweep needs that, at the account level, shared with
 the planner (`account_state.py`, `04-decision-layer.md`). Appended to the
 **end** of `Screener.screen()`, after every person-level rule above, so no
 existing suppression code moves — a row lands in exactly one of these buckets,
-checked in this order:
+checked in this order (flagged on `screen`, and — for an ineligible row —
+the code `queue` stops it with):
 
 | Order | Code | Fires when |
 |---|---|---|
@@ -681,3 +697,4 @@ record named CBRE whose description is for Babson College.
 | Sub-niche not routable | Free text by choice, and existing values already drift ("Installer-Both", "Single-Family Rental"). Segments key on niche + seniority + signal instead |
 | **2026-09-14 — seven `screen:*` account codes** (`account_blocked`, `account_engaged`, `account_in_sequence`, `account_cooling`, `account_exhausted`, `slice_active`, `account_cap`) and one `queue:bench_no_verified_email` code, added to `reasons.py` | `decisions.md` ("Slice", "Reply window / cooldown", "Bench freshness"), `04-decision-layer.md` ("Account state, the table the sweep and the selector share") — the account-sweep rules already decided, now enforced in code rather than by hand |
 | **2026-09-15 — review fix-up: `bench_decision` no longer requires the literal string `"Verified"`, `enrich.slice_for_row` reads `outreach_track` instead of a hardcoded `"sales"`, `AccountView.fillable` replaces `available` in `screen._account_codes`** | Same-day review of the 2026-09-14 work found all three wrong: a missing `email_verification` column (every non-finder source) benched every row; the hardcoded approach was the exact bug the WP2 review already fixed once in `schema.py`, just not carried into ingest; and "In sequence" blocking outright made `screen:slice_active`/`screen:account_cap` unreachable and the real account cap ONE, not four |
+| **2026-09-15 — WP6b: `screen` flags a suppressed row instead of stopping it; `queue` is now the row's one terminal stop, under the identical code** | A suppressed row was never actually stopped in spirit — it keeps going, still written and enriched — so stopping it at `screen` and passing it at `write` showed the same person as two different outcomes in the funnel. `pipeline.ledger_row` now calls `screen.pass_on(row)` unconditionally and flags every code the screener found (`reasons.SCREEN_SUPPRESSION`); `queue.stop(row, verdict.codes[0], ...)` is the one place a suppressed row now stops. A `--no-queue` run creates no `queue` stage, so it records no terminal stop for these rows at all |

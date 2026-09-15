@@ -1,0 +1,114 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-09-15-wp6b-gate-fixture",
+ "label": "wp6b-gate-fixture",
+ "started": "2026-09-15T00:00:00Z",
+ "ended": "2026-09-15T04:59:59Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "preflight",
+   "input": "route",
+   "arrived": 15,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "p-fx-email",
+     "reason": "preflight:email",
+     "detail": "no email address"
+    },
+    {
+     "id": "p-fx-firstname",
+     "reason": "preflight:first_name",
+     "detail": "first_name 'Mitch Walters' is not a single name"
+    },
+    {
+     "id": "p-fx-ininstantly",
+     "reason": "preflight:in_instantly",
+     "detail": "already in Instantly campaign(s): cid-other"
+    },
+    {
+     "id": "p-fx-icp",
+     "reason": "preflight:icp",
+     "detail": "icp: niche not Property Management"
+    },
+    {
+     "id": "p-fx-hook",
+     "reason": "preflight:hook",
+     "detail": "campaign copy uses {{outreach_hook}} and the person has none"
+    },
+    {
+     "id": "p-fx-opc-b",
+     "reason": "preflight:one_per_company",
+     "detail": "second person at co-fx-opc in this batch (kept fx-opc-a@x.example)"
+    },
+    {
+     "id": "p-fx-blocked",
+     "reason": "gate:account_blocked",
+     "detail": "account Blocked: account_status=Do Not Contact"
+    },
+    {
+     "id": "p-fx-engaged",
+     "reason": "gate:account_engaged",
+     "detail": "account Engaged: interest_status=Interested"
+    },
+    {
+     "id": "p-fx-cooling",
+     "reason": "gate:account_cooling",
+     "detail": "account Cooling: sequence ended 2026-09-01, cooldown to 2026-09-20; next sweep 2026-09-20"
+    },
+    {
+     "id": "p-fx-stale",
+     "reason": "gate:stale_verification",
+     "detail": "benched, email_verification set 45 days ago (limit 30); re-verify before sending"
+    },
+    {
+     "id": "p-fx-hna",
+     "reason": "gate:hook_not_approved",
+     "detail": "hook_status is 'draft', must be 'approved' (decisions.md: hook review)"
+    },
+    {
+     "id": "p-fx-ca-b",
+     "reason": "gate:catch_all_cap",
+     "detail": "second Catch-all address at co-fx-catchall this run (kept fx-ca-a@x.example); also failed: one_per_company"
+    },
+    {
+     "id": "p-fx-cap",
+     "reason": "gate:lead_cap",
+     "detail": "batch refused: 24999 leads held + 5 incoming would exceed the 25000 workspace cap (1 free)"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "preflight": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "notes": {
+   "catch_all_cap": "gate:catch_all_cap now has a row (WP6b review fix): p-fx-ca-a keeps the company's slot, p-fx-ca-b fails both one_per_company and catch_all_cap, and PREFLIGHT_PRECEDENCE resolves it to catch_all_cap. See test_judge_batch_catch_all_cap for the full account."
+  },
+  "codes_covered": [
+   "gate:account_blocked",
+   "gate:account_cooling",
+   "gate:account_engaged",
+   "gate:catch_all_cap",
+   "gate:hook_not_approved",
+   "gate:lead_cap",
+   "gate:stale_verification",
+   "preflight:email",
+   "preflight:first_name",
+   "preflight:hook",
+   "preflight:icp",
+   "preflight:in_instantly",
+   "preflight:one_per_company"
+  ]
+ }
+}

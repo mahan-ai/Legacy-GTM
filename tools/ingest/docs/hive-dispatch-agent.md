@@ -172,6 +172,64 @@ Rules the plumbing enforces (the agent does not need to):
 When no campaign passes pre-flight the queue is not read at all; the report
 carries `"note": "no campaign passed pre-flight; queue not read"`.
 
+### 2a · WP6b — the seven `gate:*` refusal codes
+
+Added 2026-09-15 alongside the six original lead checks (`email`,
+`first_name`, `in_instantly`, `icp`, `hook`, `one_per_company` — all still
+`preflight:*`). Same shape: a failing lead is held, listed under
+`preflight.leads.failures`, and stays queued for the next run once the
+underlying fact changes. The agent needs no new logic for any of these —
+they show up in the same `failures` list it already reads — just what each
+one means when reporting to Luka:
+
+| Code | Means | Clears when |
+|---|---|---|
+| `gate:account_blocked` | The lead's company is Blocked (a human owns it, or DNC) | never automatically — a person decision |
+| `gate:account_engaged` | The company already has a live human reply/deal | the deal or thread resolves |
+| `gate:account_cooling` | The company is inside its 14-day post-sequence cooldown | the reason text names the exact date the cooldown ends |
+| `gate:stale_verification` | A benched lead's email was verified more than 30 days ago | a fresh third-party re-verify |
+| `gate:hook_not_approved` | The campaign uses `{{outreach_hook}}` and this person's `hook_status` isn't `approved` | the hook review step approves it |
+| `gate:catch_all_cap` | This company already has one Catch-all address kept this run | it's a same-run, per-batch limit — the next run starts fresh |
+| `gate:lead_cap` | The workspace's held-lead cap (25,000, decisions.md) would be exceeded | freeing workspace slots (`instantly_leads_cleanup.py`) |
+
+**`gate:lead_cap` is special: it refuses the WHOLE batch, not just the
+leads over the line.** Decisions.md's cap is a guard on the run, not a
+trim — if pushing this batch would put the workspace over 25,000 held
+leads, every lead in it comes back held with this code, none partially
+routed. Report it as "the workspace is full, nothing went this run," not
+as a per-lead problem.
+
+**Fleet capacity (inboxes healthy/paused/errored, daily send capacity) is
+reported, never enforced** (`report.preflight.capacity` — decisions.md
+2026-09-14: dispatch is independent of capacity, Instantly schedules and
+rolls over). It never appears as a refusal code and never holds a lead;
+it's context for the report only, not something to route around.
+
+**Fixed 2026-09-15 (review):** `gate:catch_all_cap` used to be unreachable
+— every Catch-all-verified lead failed the older `preflight:email` check
+first (it required a literal `Verified` `email_verification`), so no
+Catch-all lead ever reached the catch-all bookkeeping. `preflight:email`
+now accepts `Verified` or `Catch-all` (matching `write.SENDABLE_VERIFICATION`
+and decisions.md's "send Catch-all, capped at one per account per cycle"),
+so a second Catch-all address at the same company in the same run correctly
+lands on `gate:catch_all_cap`, and the first one at that company passes
+clean. See `test_preflight.test_gate_fixture_all_codes_reachable` for the
+fixture that proves it.
+
+### 2b · Planner write-back (`--planner-run`)
+
+The CLI (and `execute(..., planner_run=...)`) accepts an optional planner
+run id. When given, once `execute` finishes it calls
+`tools.planner.writeback(report, planner_run=..., attio=..., apply=...)` —
+guarded: `tools/planner` not existing yet, having no `writeback`, or that
+call raising all show up as a line in `report.planner_writeback`
+(`{"called": false, "reason": "..."}`) rather than crashing the push. It is
+never called when no campaign passed pre-flight (nothing to write back);
+that early return sets `{"called": false, "reason": "no campaign passed
+pre-flight"}` itself. This is plumbing for the planner's own daily-demand
+loop, not something the Hive dispatch agent needs to pass — it's a CLI/API
+concern between dispatch and the planner.
+
 ## 3 · What the agent's prompt should say
 
 Luka authors the agent; the plumbing assumes only this of it:
@@ -203,6 +261,7 @@ Luka authors the agent; the plumbing assumes only this of it:
 python3 -m tools.ingest.dispatch prepare
 python3 -m tools.ingest.dispatch execute routing.json          # dry run
 python3 -m tools.ingest.dispatch execute routing.json --apply
+python3 -m tools.ingest.dispatch execute routing.json --planner-run 2026-09-15-batch-1
 ```
 
 ## 5 · The runbook, as the agent reads it

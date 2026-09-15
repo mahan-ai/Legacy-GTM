@@ -109,22 +109,28 @@ def ledger_row(led: Ledger, row, verdict, company, person, queue_outcome, *,
     """One row through the last three stations, in the order the code
     already decides them.
 
+    `screen` only ANNOTATES — it never stops a row. A suppressed person was
+    never actually stopped at screen (the row keeps going: it is still
+    written and enriched, exactly as designed), so stopping it there AND
+    passing it at `write` counted the same row twice, once in each stage's
+    tally. The suppressed row's one terminal bucket is `queue`, under the
+    same code: `queue.add_outcome` returns 'suppressed' for exactly these
+    rows, and every code screen found is flagged here on the `screen` stage
+    for visibility.
+
     `write` does NOT chain off `screen` — a suppressed person is still
-    written and enriched, only the eligible ones reach the queue, so `write`
-    takes its input from `enrich` same as `screen` does. `queue` takes its
-    input from `screen` and only exists at all when `queue_enabled`: a
-    `--no-queue` run never creates the stage, rather than creating an empty
-    one nobody fed.
+    written and enriched, so `write` takes its input from `enrich` same as
+    `screen` does. `queue` takes its input from `screen` and only exists at
+    all when `queue_enabled`: a `--no-queue` run never creates the stage, so
+    a suppressed row on that run simply passes `screen` (an annotation, not
+    a stop) and `write`, and records no terminal stop anywhere — there is
+    nothing to queue into and nothing was queued.
     """
     screen = led.stage('screen', input='enrich')
     screen.arrive(row)
-    if verdict.eligible:
-        screen.pass_on(row)
-    else:
-        # `codes[0]` is the first reason the screener hit; the full text —
-        # every reason, not just the first — rides along as detail, so a
-        # multi-reason suppression is never quietly reduced to one line.
-        screen.stop(row, verdict.codes[0], detail=verdict.reason)
+    screen.pass_on(row)          # screen ANNOTATES, it never stops a row
+    for code, text in zip(verdict.codes, verdict.reasons):
+        screen.flag(row, code, detail=text)
     for code in verdict.flag_codes:
         screen.flag(row, code)
 
@@ -147,10 +153,14 @@ def ledger_row(led: Ledger, row, verdict, company, person, queue_outcome, *,
     else:
         write.pass_on(row)
 
-    if queue_enabled and verdict.eligible:
+    if queue_enabled:
         queue = led.stage('queue', input='screen')
         queue.arrive(row)
-        if queue_outcome == 'queued':
+        if not verdict.eligible:
+            # The suppressed row's ONE terminal bucket. `queue.add_outcome`
+            # returns 'suppressed' for exactly these rows.
+            queue.stop(row, verdict.codes[0], detail=verdict.reason)
+        elif queue_outcome == 'queued':
             queue.pass_on(row)
         elif queue_outcome == 'already_present':
             queue.stop(row, 'queue:already_present')

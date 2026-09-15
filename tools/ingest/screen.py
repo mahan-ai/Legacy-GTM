@@ -52,8 +52,10 @@ class Verdict:
     channels: set[str] = field(default_factory=lambda: {"email", "linkedin"})
     flags: list[str] = field(default_factory=list)  # informational, never block
     # Ledger accounting, appended last so positional construction still works.
-    # `codes[0]` is the reason pipeline.py stops a suppressed row with; the
-    # rest of the story stays in `reason` as `detail`, never a second stop.
+    # `codes[0]` is now the reason the **queue** stage stops a suppressed row
+    # with (screen itself never stops — every code here is flagged on the
+    # **screen** stage instead, purely for visibility); the rest of the
+    # story stays in `reason` as `detail`, never a second stop.
     codes: list[str] = field(default_factory=list)
     flag_codes: list[str] = field(default_factory=list)
 
@@ -95,6 +97,13 @@ class Screener:
         # than paying for `_account_view`'s own `referencing` calls.
         self._injected_views = account_views or {}
         self._account_cache: dict[str, account_state.AccountView] = {}
+        # WP6b review fix: `AccountView.active_slices` (account_state.py)
+        # only ever collects people with a NON-empty `slice`, so a person
+        # whose slice is unset never shows up there at all — the raw
+        # `people` fetch is cached here, alongside the view, so
+        # `_has_unclassified_active_person` can still see them without a
+        # second `referencing` call.
+        self._people_cache: dict[str, list[dict]] = {}
 
     # ------------------------------------------------------------- enrollments
 
@@ -311,7 +320,34 @@ class Screener:
             incoming_emailable=incoming_emailable,
         )
         self._account_cache[cid] = view
+        self._people_cache[cid] = people
         return view
+
+    def _has_unclassified_active_person(self, company: dict | None,
+                                        view: "account_state.AccountView") -> bool:
+        """True when an already-active person at this account has no
+        `slice` set at all — the case `AccountView.active_slices` cannot
+        see (it drops falsy slices before this ever reaches `screen.py`).
+
+        Only consulted from `_account_codes` when the INCOMING row's own
+        slice is also unset: two unclassified people are the exact
+        "distinct slice" failure decisions.md forbids (e.g. four leasing
+        managers at one firm, all still awaiting `outreach_track` /
+        classification) that a same-known-slice comparison can never
+        catch. No people were fetched for an injected `AccountView` (tests,
+        `tools/planner`), so this degrades to "unknown" (False) there,
+        same as before this fix — only the real `_account_view` fetch path
+        gains the check.
+        """
+        if company is None or not view.active_person_ids:
+            return False
+        cid = Attio.record_id(company)
+        people = self._people_cache.get(cid)
+        if not people:
+            return False
+        active_ids = set(view.active_person_ids)
+        return any(Attio.record_id(p) in active_ids and not Attio.value(p, "slice")
+                  for p in people)
 
     def _account_codes(self, person: dict | None, company: dict | None,
                         row=None) -> tuple[list[str], list[str]]:
@@ -320,6 +356,11 @@ class Screener:
         disagree. Empty when the account is fillable (Available or In
         sequence with room), under cap, and the row's slice isn't already
         active there.
+
+        Every code returned here ends up flagged on the **screen** stage
+        (`pipeline.ledger_row`) and, when the row is suppressed, becomes the
+        reason the **queue** stage stops it with (`codes[0]`) — screen.py
+        itself never stops a row any more, it only decides and annotates.
 
         The elif chain is deliberate: a row lands in exactly ONE new bucket,
         per SCREEN_ACCOUNT_PRECEDENCE — a non-fillable account state
@@ -349,6 +390,21 @@ class Screener:
             )
             if candidate and view.slice_is_active(candidate):
                 reasons.append(f"slice {candidate} already active at this account")
+                codes.append("screen:slice_active")
+            elif not candidate and self._has_unclassified_active_person(company, view):
+                # WP6b review fix: an unset slice is UNKNOWN, not "obviously
+                # distinct" from whoever is already active. `slices_collide`'s
+                # own docstring treats a partial (but present) slice as
+                # colliding rather than assuming distinctness it cannot
+                # prove ("deliberately conservative... risking a double
+                # send") — a fully unset slice deserves the same reading,
+                # not the opposite one. Most rows have no `outreach_track`
+                # yet (only the finder's CSV sets it), so without this an
+                # account could queue any number of unclassified people at
+                # once — exactly the "four leasing managers" case
+                # decisions.md forbids.
+                reasons.append("an unclassified active person already exists at this "
+                               "account (slice unset on both sides)")
                 codes.append("screen:slice_active")
             elif view.at_cap:
                 reasons.append(

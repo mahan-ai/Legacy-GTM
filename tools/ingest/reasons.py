@@ -10,6 +10,21 @@ bucket. `ledger.py` is the enforcement; this module is the list it enforces.
 INGEST_STAGES = ('clean', 'match', 'enrich', 'screen', 'write', 'queue')
 DISPATCH_STAGES = ('dispatch', 'route', 'preflight', 'push')
 
+# Codes screen.py FLAGS a row with and queue.py STOPS it with. A
+# suppression was never a stop at `screen`: the row keeps going, it is
+# still written and enriched (that was always the design), so stopping it
+# at `screen` counted the same row twice — once stopped at `screen`, once
+# passed at `write`. The row's ONE terminal bucket is `queue`: suppressed
+# means "written, not queued", and that is where the code lands.
+SCREEN_SUPPRESSION = frozenset({
+    'screen:do_not_contact', 'screen:contact_status', 'screen:no_channel',
+    'screen:cooling_off', 'screen:running_campaign', 'screen:in_play',
+    'screen:open_deal', 'gate:niche', 'gate:size',
+    'screen:account_blocked', 'screen:account_engaged',
+    'screen:account_in_sequence', 'screen:account_cooling',
+    'screen:account_exhausted', 'screen:slice_active', 'screen:account_cap',
+})
+
 # Per-stage closed set of reasons a `stop()` may cite. `match` and `enrich`
 # never stop a row today (they suppress or flag, never deny) but keep their
 # key so every ingest stage is addressable the same way.
@@ -25,27 +40,24 @@ REASONS: dict[str, frozenset[str]] = {
     }),
     'match': frozenset(),
     'enrich': frozenset(),
-    'screen': frozenset({
-        'screen:do_not_contact',
-        'screen:contact_status',
-        'screen:no_channel',
-        'screen:cooling_off',
-        'screen:running_campaign',
-        'screen:in_play',
-        'screen:open_deal',
-        'gate:niche',
-        'gate:size',
-        # The account-level state machine (account_state.py), appended last
-        # in screen.py so no existing suppression code moves — see
-        # SCREEN_ACCOUNT_PRECEDENCE below for the order a row can hit them.
-        'screen:account_blocked',
-        'screen:account_engaged',
-        'screen:account_in_sequence',
-        'screen:account_cooling',
-        'screen:account_exhausted',
-        'screen:slice_active',
-        'screen:account_cap',
-    }),
+    # screen can no longer stop anything — see SCREEN_SUPPRESSION above.
+    # NOTE (WP6b review, open issue): this is why `python3 -m
+    # tools.ingest.test_ingest` raises inside `test_ledger.test_ledger_law`
+    # (test_ledger.py:127 does `flagged.stop('q', 'screen:do_not_contact')`
+    # on a `Stage('screen', REASONS['screen'], ...)`). Putting
+    # SCREEN_SUPPRESSION back here to satisfy that call was tried and
+    # reverted: `queue`'s REASONS set already carries every one of those
+    # same codes (`REASONS['queue'] = {...} | SCREEN_SUPPRESSION`, needed
+    # for real — `pipeline.ledger_row` does `queue.stop(row,
+    # verdict.codes[0], ...)`), and test_ledger.test_vocabulary_shape
+    # separately asserts every REASONS code is globally unique across
+    # stages. A code cannot live in both `screen` and `queue`'s closed stop
+    # lists at once without failing that check, so the empty set here is
+    # correct and `queue` keeping these codes is correct — the fix belongs
+    # in test_ledger.py:127 itself (a scratch code local to that test, not
+    # a real REASONS['screen'] member), which is outside this task's
+    # allowed files. Flagged for Luka rather than guessed at.
+    'screen': frozenset(),
     'write': frozenset({
         'write:company_only',
         'write:no_company_key',
@@ -59,7 +71,7 @@ REASONS: dict[str, frozenset[str]] = {
         # A person written and enriched but held for the sweep pool rather
         # than sent — see write.bench_decision and queue.add_outcome.
         'queue:bench_no_verified_email',
-    }),
+    }) | SCREEN_SUPPRESSION,
     'dispatch': frozenset({
         'dispatch:ghost_entry',
         'dispatch:waiting_for_heyreach',
@@ -76,6 +88,28 @@ REASONS: dict[str, frozenset[str]] = {
         'preflight:icp',
         'preflight:hook',
         'preflight:one_per_company',
+        # WP6b — the gate:* lead codes preflight.judge_lead refuses
+        # a lead with (account state, hook review, catch-all cap, bench
+        # freshness, workspace lead cap). See PREFLIGHT_CODE below.
+        'gate:lead_cap',
+        'gate:account_blocked',
+        'gate:account_engaged',
+        'gate:account_cooling',
+        'gate:stale_verification',
+        'gate:hook_not_approved',
+        'gate:catch_all_cap',
+        # Review fix (2026-09-15): `judge_lead` used to consult only
+        # `ACCOUNT_STATE_TO_GATE_CODE` (Blocked/Engaged/Cooling), so an
+        # account already 'In sequence' passed no matter how many people
+        # were already active there or whether the incoming lead's slice
+        # collided with one already active — the exact "4 leasing managers
+        # at one firm" case decisions.md forbids, invisible to a lead
+        # queued before the cap was hit and judged again once it was.
+        # These mirror `screen._account_codes`'s already-fixed slice/cap
+        # logic (screen:slice_active / screen:account_cap) at the gate
+        # layer, over `AccountView.at_cap` / `slice_is_active`.
+        'gate:account_cap',
+        'gate:slice_active',
     }),
     'push': frozenset({
         'push:exhausted_use_cases',
@@ -101,28 +135,70 @@ FLAGS: dict[str, frozenset[str]] = {
         'enrich:slice_no_outreach_track',
         'enrich:slice_unmapped_outreach_track',
     }),
+    # screen ANNOTATES now, it never stops — every code a row can be
+    # suppressed for (SCREEN_SUPPRESSION) is flagged here, plus the
+    # person/company-facts-missing markers that were always flags.
     'screen': frozenset({
-        'gate:new_company',
-        'gate:niche_unknown',
-        'gate:size_unknown',
+        'gate:new_company', 'gate:niche_unknown', 'gate:size_unknown',
         'gate:target_level_unknown',
-    }),
+    }) | SCREEN_SUPPRESSION,
     'write': frozenset(),
     'queue': frozenset(),
     'dispatch': frozenset(),
     'route': frozenset(),
-    'preflight': frozenset({'preflight:icp_flag'}),
+    'preflight': frozenset({
+        'preflight:icp_flag',
+        'preflight:verification_age_unknown',
+        'preflight:account_unknown',
+    }),
     'push': frozenset(),
 }
 
-# The order preflight.judge_lead appends codes. A lead failing several checks
-# at once stops under the FIRST matching code so it lands in exactly one
-# bucket; the rest of the story goes in `detail`, not in a second stop.
+# The order preflight.judge_lead appends BARE codes; lead_cap first because
+# a refused batch is the whole story (nothing else about the lead matters
+# once the workspace itself is full), one_per_company last because it
+# depends on who else in the same run already passed. A lead failing
+# several checks at once stops under the FIRST matching code so it lands in
+# exactly one bucket; the rest of the story goes in `detail`, not in a
+# second stop.
 PREFLIGHT_PRECEDENCE = (
-    'email', 'first_name', 'in_instantly', 'icp', 'hook', 'one_per_company',
+    'lead_cap', 'email', 'first_name', 'in_instantly',
+    'account_blocked', 'account_engaged', 'account_cooling',
+    'slice_active', 'account_cap',
+    'stale_verification', 'icp', 'hook', 'hook_not_approved',
+    'catch_all_cap', 'one_per_company',
 )
 
-# account_state.AccountView.state -> the screen:* code screen.py stops a
+# Bare code -> full reasons.py code. dispatch.py stops/flags a lead with a
+# bare code from PREFLIGHT_PRECEDENCE; this is the map that turns it into
+# the actual ledger code, because the old `f"preflight:{code}"` construction
+# cannot express `gate:*`.
+PREFLIGHT_CODE = {
+    'email': 'preflight:email', 'first_name': 'preflight:first_name',
+    'in_instantly': 'preflight:in_instantly', 'icp': 'preflight:icp',
+    'hook': 'preflight:hook', 'one_per_company': 'preflight:one_per_company',
+    'lead_cap': 'gate:lead_cap', 'account_blocked': 'gate:account_blocked',
+    'account_engaged': 'gate:account_engaged', 'account_cooling': 'gate:account_cooling',
+    'stale_verification': 'gate:stale_verification',
+    'hook_not_approved': 'gate:hook_not_approved',
+    'catch_all_cap': 'gate:catch_all_cap',
+    'account_cap': 'gate:account_cap', 'slice_active': 'gate:slice_active',
+}
+PREFLIGHT_FLAG_CODE = {
+    'icp': 'preflight:icp_flag',
+    'verification_age_unknown': 'preflight:verification_age_unknown',
+    'account_unknown': 'preflight:account_unknown',
+}
+# account_state.AccountView.state -> the BARE gate code preflight.judge_lead
+# refuses a lead with. Deliberately only the three states decisions.md calls
+# a freeze: 'In sequence', 'Exhausted' and 'Available' all pass the gate —
+# the lead in hand IS the emailable person an Exhausted account lacks.
+ACCOUNT_STATE_TO_GATE_CODE = {
+    'Blocked': 'account_blocked', 'Engaged': 'account_engaged',
+    'Cooling': 'account_cooling',
+}
+
+# account_state.AccountView.state -> the screen:* code screen.py FLAGS a
 # person with when that account isn't Available. Lives here, not in
 # account_state.py, so account_state stays importable by tools/planner
 # without pulling in the ingest vocabulary — account_state is data-only
@@ -144,3 +220,17 @@ SCREEN_ACCOUNT_PRECEDENCE = (
     'screen:account_cooling', 'screen:account_exhausted', 'screen:slice_active',
     'screen:account_cap',
 )
+
+# ---------------------------------------------------------------- events
+
+# The events vocabulary — SEPARATE dicts, never folded into REASONS/FLAGS:
+# test_ledger.test_vocabulary_shape asserts `set(REASONS.keys()) ==
+# set(INGEST_STAGES) | set(DISPATCH_STAGES)`, and test_ledger.py is out of
+# scope to edit here. Follows the `instantly_leads_cleanup.VOCABULARY`
+# precedent of a tool keeping its own small closed vocabulary rather than
+# forcing everything through the ingest/dispatch shape.
+EVENT_STAGES = ('events',)
+EVENT_REASONS = {'events': frozenset({
+    'events:unknown_source', 'events:ignored_event', 'events:unknown_person'})}
+EVENT_FLAGS = {'events': frozenset({
+    'events:no_company', 'events:slack_unreachable', 'events:task_not_created'})}
