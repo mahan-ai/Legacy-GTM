@@ -169,4 +169,15 @@ exactly one bucket.
   already in the queue, using the routed segment `routing.json` hands it —
   the planner and the queue are two separate inputs to `execute`, not one
   pipeline. Open issue for whoever wires the CLI: decide how a planner pick
-  reaches the queue before `execute` is expected to push it.
+  reaches the queue before `execute` is expected to push it. Since
+  2026-09-15 dispatch at least reports the gap: an allowlisted pick missing
+  from the queue lands in the dispatch report's `picks_not_in_queue`.
+- **`routing.json` carries the batch allowlist** (`route.with_people`,
+  2026-09-15): one reserved top-level `"people"` key holding the sorted
+  record ids of `plan.json`'s `picks` — built from the SAME list, so the
+  plan and the allowlist cannot disagree. It is what makes "batches of 25
+  accounts, no more" true at dispatch: routing is by SEGMENT but dispatch's
+  population is the whole Campaign queue, so before this a 25-account batch
+  routed 791 people who merely shared a segment key with a pick. Everyone
+  outside it stops `dispatch:not_in_batch`. Never hand-edit the key out of
+  a routing.json to "get more sends" — that is the defect, not a lever.

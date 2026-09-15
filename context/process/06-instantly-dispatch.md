@@ -31,6 +31,15 @@ where it is; the consolidation only assigns each rule one owner. (Luka,
 | Campaigns tab rows with `live = TRUE` | a lead in Instantly with `firstName`, `lastName`, `companyName` and ~25 custom variables |
 | Instantly fleet state: inboxes, daily limits, workspace lead count | webhook events into `events.py`, then Attio person and enrollment fields |
 
+**`routing.json` carries the batch, not just the segments** (2026-09-15):
+alongside the `{segment key: {campaigns, require}}` entries the planner
+writes one reserved top-level `"people"` key — the sorted Attio person record
+ids of that batch's picks — and dispatch pushes only those, stopping every
+other queue entry `dispatch:not_in_batch`, because routing is by segment
+while the population is the whole Campaign queue and a 25-account batch
+otherwise held 791 people against decisions.md's "batches of 25 accounts, no
+more". A routing with no `people` key sweeps the queue exactly as before.
+
 ## The nodes
 
 | # | Node | Module | What happens | Current | Designed |

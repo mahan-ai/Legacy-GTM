@@ -223,6 +223,10 @@ def routing_table(routed: list[models.Routed], stage) -> dict[str, dict]:
 
         {"<segment key>": {"campaigns": ["cid", ...], "require": ["var", ...]}}
 
+    plus, once `with_people()` has been applied on the way to disk, the one
+    RESERVED top-level key `"people": [record id, ...]` — the batch
+    allowlist, never a segment (see `with_people`).
+
     The key is `tools.ingest.segment.key_and_facts(r.pick.person,
     r.pick.company)[0]` — called here, never re-derived. It is `niche /
     sub_niche / employee_range / seniority / role_type / outreach_track`,
@@ -249,3 +253,37 @@ def routing_table(routed: list[models.Routed], stage) -> dict[str, dict]:
         entry['campaigns'] = sorted(set(entry['campaigns']) | set(r.campaign_ids))
         entry['require'] = sorted(set(entry['require']) | set(r.required_vars))
     return table
+
+
+# The reserved top-level key of a routing.json. `tools.ingest.dispatch.
+# PEOPLE_KEY` is the same string on the reading side; a real segment key is
+# always six " / "-joined parts (`ingest.segment.key_and_facts`), so the two
+# namespaces cannot collide.
+PEOPLE_KEY = 'people'
+
+
+def with_people(table: dict[str, dict], pick_dicts: list[dict]) -> dict:
+    """The routing table plus this batch's allowlist, ready to write to disk.
+
+    **Why it exists** (decisions.md 2026-09-15, "batches of 25 accounts, no
+    more"). The planner picks 25 accounts and at most 4 people each, but
+    dispatch's population is the whole Campaign queue and routing is by
+    SEGMENT — so every queued person who happened to share a segment key with
+    one of the batch's picks rode along. The first dry loop on 25 accounts
+    held 791 people. `people` bounds dispatch to exactly this batch's picks;
+    everyone else stops `dispatch:not_in_batch`.
+
+    **One source, by construction.** `pick_dicts` is the SAME list `run.plan`
+    writes into plan.json's `picks` — not a re-derivation from `routed`, not a
+    second pass over `picks` — so the plan and the allowlist cannot disagree.
+    Every pick is on it, routed or not: a pick the routing table has no
+    segment for is already stopped at `route`, and listing it here keeps the
+    allowlist meaning "the batch", not "the routable part of the batch".
+
+    Sorted and de-duplicated; a pick dict with no `record_id` (a dry-run
+    person with no Attio record yet) is skipped rather than written as null.
+    """
+    out = dict(table)
+    out[PEOPLE_KEY] = sorted({d.get('record_id') for d in pick_dicts
+                              if d.get('record_id')})
+    return out

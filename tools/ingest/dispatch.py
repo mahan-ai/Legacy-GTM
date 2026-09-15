@@ -248,6 +248,13 @@ def segment_key(person: dict | None, company: dict | None) -> tuple[str, dict]:
     return key_and_facts(person, company)
 
 
+# The one RESERVED top-level key in a routing.json: the batch allowlist the
+# planner writes (`tools.planner.route.with_people`), never a segment key. A
+# real segment key is always six " / "-joined parts (`segment.key_and_facts`),
+# so this name can never collide with one.
+PEOPLE_KEY = "people"
+
+
 def normalize_routing(routing: dict) -> dict[str, dict]:
     """Accept both routing shapes the agent may send.
 
@@ -256,9 +263,17 @@ def normalize_routing(routing: dict) -> dict[str, dict]:
 
     `require` carries the campaign's **Required variables** from Notion. The
     agent copies them across; nothing here reads Notion.
+
+    A `"people": [record id, ...]` entry alongside the segments is the
+    planner's batch allowlist and is NOT a segment: it is skipped here and
+    read separately by `routing_people()`. Accepting a routing dict with or
+    without it is the backward-compatible half of the 25-account rule — a
+    hand-written routing keeps working untouched.
     """
     out: dict[str, dict] = {}
     for key, value in (routing or {}).items():
+        if key == PEOPLE_KEY:
+            continue
         if isinstance(value, dict):
             out[key] = {
                 "campaigns": [c for c in (value.get("campaigns") or []) if isinstance(c, str)],
@@ -268,6 +283,25 @@ def normalize_routing(routing: dict) -> dict[str, dict]:
             out[key] = {"campaigns": [c for c in (value or []) if isinstance(c, str)],
                         "require": []}
     return out
+
+
+def routing_people(routing: dict) -> set[str] | None:
+    """The batch allowlist, or None when the routing carries no `people` key.
+
+    None means "unbounded", the pre-2026-09-15 behaviour: every queue entry
+    whose segment is in the table is routed. A set — even an empty one —
+    means the planner bounded this run to exactly those Attio person record
+    ids, and everyone else in the queue stops `dispatch:not_in_batch`.
+
+    None and `[]` are deliberately different answers, so "the planner picked
+    nobody" can never be read as "route the whole queue".
+    """
+    if not isinstance(routing, dict) or PEOPLE_KEY not in routing:
+        return None
+    value = routing.get(PEOPLE_KEY)
+    if value is None:
+        return None
+    return {r for r in (value or []) if isinstance(r, str) and r}
 
 
 def _email(person: dict) -> str | None:
@@ -534,6 +568,21 @@ class Dispatcher:
         routed through `_ledger_safe`, which swallows `LedgerError` and lets
         the resulting imbalance show up in the report instead of a traceback.
 
+        **The batch allowlist** (`routing["people"]`, 2026-09-15). Routing is
+        by SEGMENT, but the population is the whole Campaign queue, so a
+        25-account batch routed every queued person who happened to share a
+        segment key with one of its picks — 791 people on the day this was
+        found, against decisions.md's "batches of 25 accounts, no more". When
+        the routing carries `people`, this run is bounded to exactly those
+        Attio person record ids: everyone else in the queue still ARRIVES at
+        the `dispatch` stage and stops `dispatch:not_in_batch`, so the ledger
+        balances and the report says how many were left for later batches.
+        Nobody is ever enqueued here — a pick on the allowlist that is not in
+        the queue is reported under `picks_not_in_queue` (the dispatch-side
+        truth behind the planner's own `fill:not_in_queue` flag), never
+        added. Without `people` nothing changes: a hand-written routing
+        table sweeps the queue exactly as before.
+
         `planner_run`, when given, calls `planner_writeback` once execute has
         finished — see that function's docstring. It never changes anything
         about the push itself; it is purely what happens to the numbers
@@ -576,6 +625,14 @@ class Dispatcher:
                 "held_missing_variables": rep.get("held_missing_variables", 0),
                 "held_preflight": rep.get("held_preflight", 0),
                 "already_in_instantly": rep.get("already_in_instantly", 0),
+                # The 25-account rule's three numbers, on disk for the same
+                # reason `preflight` and `needs_activation` are: "how much of
+                # the queue did this batch leave alone, and which of its own
+                # picks never made it to the queue" must be answerable from
+                # tools/ingest/runs/<date>-<label>.json, not from scrollback.
+                "batch_people": rep.get("batch_people"),
+                "not_in_batch": rep.get("not_in_batch", 0),
+                "picks_not_in_queue": rep.get("picks_not_in_queue", []),
                 "lead_cap": pf.get("lead_cap"),
                 "capacity": pf.get("capacity"),
                 # The whole pre-flight verdict, campaigns included, rides into
@@ -609,6 +666,11 @@ class Dispatcher:
             return rep
 
         plan = normalize_routing(routing)
+        # None = unbounded (legacy hand-written routing); a set = this run is
+        # the planner's batch and nothing outside it moves. See the docstring.
+        allowlist = routing_people(routing)
+        if allowlist is not None:
+            say(f"batch allowlist: {len(allowlist)} people from the plan's picks")
 
         # Campaign gate: every id judged against Instantly once, up front, and
         # before any Attio read. The judge carries name/exists/token/has_bcc
@@ -643,6 +705,14 @@ class Dispatcher:
             "campaigns_missing_bcc": missing_bcc,
             "missing_variables": {}, "held_missing_variables": 0,
             "held_preflight": 0, "already_in_instantly": 0,
+            # The batch allowlist's two numbers. `batch_people` is None when
+            # the routing carried no `people` key (unbounded, legacy);
+            # `not_in_batch` counts the queue entries left for a later batch;
+            # `picks_not_in_queue` names the allowlisted picks the sweep never
+            # saw — dispatch enqueues nobody, so this is a report, not a fix.
+            "batch_people": None if allowlist is None else len(allowlist),
+            "not_in_batch": 0,
+            "picks_not_in_queue": [],
             "preflight": preflight.report(campaigns, None, capacity=capacity),
             "failures": [],
             # Every Draft (status 0) campaign that received (or, in a dry
@@ -671,11 +741,31 @@ class Dispatcher:
 
         queued = self.sweep(say, ledger=dispatch_stage)
 
+        def in_batch(q: Queued) -> bool:
+            return allowlist is None or q.record_id in allowlist
+
+        if allowlist is not None:
+            # Purely a report line: the allowlisted picks the sweep never
+            # returned. Measured against what came back, so a ghost entry
+            # (queued, but the person record is deleted) counts here too —
+            # dispatch could not act on it either way. Never enqueued.
+            report["picks_not_in_queue"] = sorted(
+                allowlist - {q.record_id for q in queued})
+            if report["picks_not_in_queue"]:
+                say(f"{len(report['picks_not_in_queue'])} pick(s) on the allowlist "
+                    f"are not in the queue; reported, never enqueued")
+
         # Stage 1, `dispatch`: everyone `sweep` returned already arrived and
         # had its ghosts stopped; decide the rest of the swept people here —
         # the same filter `segments` below applies, now recorded per person.
+        # Batch membership is decided FIRST: it is the coarser fact (this
+        # person belongs to a later batch, whatever else is true of them),
+        # and it is the 25-account rule, so it owns the whole stop.
         for q in queued:
-            if not _email_ok(q.person):
+            if not in_batch(q):
+                report["not_in_batch"] += 1
+                _ledger_safe(dispatch_stage.stop, q.record_id, "dispatch:not_in_batch")
+            elif not _email_ok(q.person):
                 if Attio.value(q.person, "linkedin"):
                     _ledger_safe(dispatch_stage.stop, q.record_id,
                                 "dispatch:waiting_for_heyreach")
@@ -683,10 +773,12 @@ class Dispatcher:
                     _ledger_safe(dispatch_stage.stop, q.record_id, "dispatch:no_channel")
             else:
                 _ledger_safe(dispatch_stage.pass_on, q.record_id)
+        if allowlist is not None:
+            say(f"{report['not_in_batch']} queue entr(ies) left for a later batch")
 
         segments: dict[str, Segment] = {}
         for q in queued:
-            if not _email_ok(q.person):
+            if not in_batch(q) or not _email_ok(q.person):
                 continue
             key, facts = segment_key(q.person, q.company)
             segments.setdefault(key, Segment(key=key, facts=facts)).people.append(q)

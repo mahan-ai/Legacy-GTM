@@ -242,7 +242,13 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
     }
 
     _write_json(plan_path, plan_doc)
-    _write_json(routing_path, table)
+    # The routing table plus this batch's allowlist, built from the very
+    # `pick_dicts` list `plan_doc['picks']` was just written from — one
+    # source, so the plan and the allowlist can never disagree. Dispatch
+    # bounds its run to these ids (`dispatch.routing_people`); without the
+    # key it would route the whole Campaign queue by segment, which is how a
+    # 25-account batch held 791 people on 2026-09-15.
+    _write_json(routing_path, route.with_people(table, pick_dicts))
     _write_json(research_path, person_list)
     _write_json(refill_path, {
         'refill_accounts': refill_candidates,      # tools/finder: not enough bench

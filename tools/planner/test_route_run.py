@@ -28,7 +28,7 @@ import tempfile
 from datetime import date
 
 from ..ingest.attio import Attio
-from ..ingest.dispatch import normalize_routing
+from ..ingest.dispatch import normalize_routing, routing_people
 from ..ingest.ledger import Ledger
 from ..research.intake import parse_source
 
@@ -297,6 +297,25 @@ def test_routing_table_segment_merge_and_dispatch_contract() -> None:
     normalized = normalize_routing(table)
     check_true('normalize_routing(table) == table', normalized == table,
               f'{normalized!r} != {table!r}')
+
+    # …and the same table WITH the batch allowlist attached still normalizes
+    # to exactly the segments (the reserved `people` key is not a segment),
+    # while `routing_people` reads the allowlist back. This is the whole
+    # backward-compatibility contract of the 25-account fix, in two lines.
+    with_allow = route.with_people(table, [{'record_id': 'r-seg-b'},
+                                           {'record_id': 'r-seg-a'},
+                                           {'record_id': None}])
+    check('with_people: allowlist is sorted and de-nulled',
+          with_allow['people'], ['r-seg-a', 'r-seg-b'])
+    check_true('with_people: segments untouched',
+              normalize_routing(with_allow) == table,
+              f'{normalize_routing(with_allow)!r} != {table!r}')
+    check('routing_people reads the allowlist back',
+          routing_people(with_allow), {'r-seg-a', 'r-seg-b'})
+    check('routing_people on a legacy table is None (unbounded)',
+          routing_people(table), None)
+    check('routing_people distinguishes an EMPTY allowlist from an absent one',
+          routing_people({'people': []}), set())
 
 
 # ------------------------------------------------------------- (a) research
@@ -575,6 +594,21 @@ def test_plan_full_fixture_dry_batch():
 
         with open(artifacts['plan']) as f:
             plan_doc = json.load(f)
+
+        # The 25-account rule's planner half (decisions.md 2026-09-15): the
+        # routing.json a plan writes carries the batch allowlist, and it is
+        # EXACTLY this plan's picks — same list, one source, so dispatch can
+        # never route a person the plan didn't pick.
+        check_in("routing.json carries the reserved `people` key", 'people', table)
+        check('routing.json `people` == the plan\'s picks',
+              table.get('people'),
+              sorted({p['record_id'] for p in plan_doc['picks'] if p.get('record_id')}))
+        check_true('`people` is never a segment key',
+                   'people' not in normalize_routing(table),
+                   sorted(normalize_routing(table)))
+        check_true('every other routing key is still a real segment key',
+                   all(' / ' in k for k in table if k != 'people'),
+                   sorted(table))
 
     # separately: demand:no_day_column, reached the SAME way the documented
     # `--fixtures DIR` CLI dry batch reaches it — `sheet.FixtureSheet.

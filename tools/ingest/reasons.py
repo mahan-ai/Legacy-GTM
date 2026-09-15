@@ -76,6 +76,18 @@ REASONS: dict[str, frozenset[str]] = {
         'dispatch:ghost_entry',
         'dispatch:waiting_for_heyreach',
         'dispatch:no_channel',
+        # decisions.md 2026-09-15: "batches of 25 accounts, no more." The
+        # planner picks 25 accounts and at most 4 people each, but dispatch's
+        # population is the WHOLE Campaign queue (3,049 entries on the day
+        # this was found), and routing is by SEGMENT — so every queued person
+        # sharing a segment key with a pick rode along, 791 people on a
+        # 25-account batch. A routing.json carrying the planner's `people`
+        # allowlist now bounds the run to the batch's own picks; everyone
+        # else still ARRIVES here and stops under this code, so the ledger
+        # balances and the report says how many were left for later batches.
+        # A hand-written routing with no `people` key is unbounded exactly as
+        # before, and this code never fires.
+        'dispatch:not_in_batch',
     }),
     'route': frozenset({
         'route:unrouted_segment',

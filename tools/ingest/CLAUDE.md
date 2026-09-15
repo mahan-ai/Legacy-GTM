@@ -140,6 +140,28 @@ python3 -m tools.ingest.instantly_leads_cleanup --delete  # NEVER run without ch
 # deployed: POST /api/dispatch-prepare · POST /api/dispatch-execute · GET /api/status?job=
 ```
 
+**`routing.json` bounds the batch, not just the routes** (2026-09-15). The
+table is `{segment key: {campaigns, require}}` plus ONE reserved top-level
+key, `"people": [attio person record id, …]` — the batch allowlist the
+planner writes (`tools.planner.route.with_people`, built from the same list
+that becomes `plan.json`'s `picks`, so the two can never disagree). Routing
+is by segment but dispatch's population is the whole Campaign queue, so
+without it a 25-account batch routed every queued person who happened to
+share a segment key with a pick — 791 people on the day it was found,
+against decisions.md's "batches of 25 accounts, no more". With it:
+
+- only allowlisted people are routed; everyone else in the queue still
+  ARRIVES at the `dispatch` stage and stops `dispatch:not_in_batch`, so the
+  ledger balances and `report.not_in_batch` says how many were left for
+  later batches;
+- an allowlisted pick that is NOT in the queue is named in
+  `report.picks_not_in_queue` — dispatch enqueues nobody, ever, so that is a
+  report, not a fix (the planner's own `fill:not_in_queue` flag is the
+  upstream half of the same fact);
+- **no `people` key means unbounded**, the pre-2026-09-15 behaviour, for
+  hand-written routing tables. `"people": []` is a different answer — the
+  planner picked nobody — and routes nobody.
+
 **Pre-flight runs inside every execute**, dry run and apply alike. Campaign
 checks (exists, Active/Paused, step delays, BCC, named senders, copy) and lead
 checks (verified email, single first name, one person per company, not already

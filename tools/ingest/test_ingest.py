@@ -3030,7 +3030,13 @@ def test_ledger_dispatch_stations() -> None:
 
     dispatch_stage = find_stage("dispatch")
     dr = stopped_reasons(dispatch_stage)
-    check("dispatch: every reason has a fixture", set(dr), set(REASONS["dispatch"]))
+    # `dispatch:not_in_batch` cannot fire here: this routing carries no
+    # `people` key, so the run is unbounded (the legacy hand-written-routing
+    # path, which is exactly what this fixture is). Its own fixture — both
+    # the bounded and the unbounded halves of the same 6-entry queue — is
+    # `test_dispatch_batch_allowlist`.
+    expected_dispatch = set(REASONS["dispatch"]) - {"dispatch:not_in_batch"}
+    check("dispatch: every reachable reason has a fixture", set(dr), expected_dispatch)
     for reason, ids in dr.items():
         check(f"dispatch: {reason} lands once", len(ids), 1)
     check("dispatch: arrived", dispatch_stage["arrived"], 20)      # 14 real + 1 ghost + 5 new gate people
@@ -3093,6 +3099,94 @@ def test_ledger_dispatch_stations() -> None:
            report["held_missing_variables"], report["already_enrolled"],
            report["routed"]),
           (2, 9, 1, 1, 1, 1, 1))          # held_preflight: 4 original + 5 new gate:* codes
+
+
+def test_dispatch_batch_allowlist() -> None:
+    """The 25-account rule, enforced at dispatch (decisions.md 2026-09-15).
+
+    The defect this locks: the planner picks 25 accounts and at most 4 people
+    each, but dispatch's population is the WHOLE Campaign queue and routing
+    is by SEGMENT — so every queued person sharing a segment key with a pick
+    rode along (791 people on a 25-account batch, found on the 2026-09-15 dry
+    loop). One 6-entry queue, run twice:
+
+      routing WITH `people` naming 2 of them  -> exactly 2 routed, the other
+        4 stopped `dispatch:not_in_batch`, ledger balanced
+      the SAME routing without `people`       -> all 6 routed, as before
+
+    Plus the third case the report has to make visible: an allowlisted pick
+    that is not in the queue at all. Dispatch never enqueues anyone, so the
+    only honest answer is to name it — `picks_not_in_queue`, the dispatch-side
+    twin of the planner's own `fill:not_in_queue` flag.
+    """
+    from .dispatch import Dispatcher, segment_key
+
+    # Six people, six DIFFERENT companies (so pre-flight's one-per-company
+    # rule can't hold five of them and confuse the count) but identical
+    # niche/size/seniority/role_type — therefore one shared segment key,
+    # which is the whole point: segment routing alone cannot tell them apart.
+    companies = [_company(f"co-batch-{i}") for i in range(1, 7)]
+    people = [_person(f"p-batch-{i}", f"First{i}", f"Last{i}",
+                      f"batch{i}@x.example", company=f"co-batch-{i}")
+              for i in range(1, 7)]
+    by_id = {c["id"]["record_id"]: c for c in companies}
+    sk = segment_key(people[0], by_id["co-batch-1"])[0]
+
+    def run(routing):
+        attio = _FakeAttio(people, companies, [], dry_run=True)
+        inst = _FakeInstantly({"cid-a": _campaign(id="cid-a")}, dry_run=True)
+        return Dispatcher(attio, inst, icp=_ICP).execute(routing, write_run_report=False)
+
+    # ---------------------------------------------------- bounded (the fix)
+    bounded = run({sk: ["cid-a"], "people": ["p-batch-2", "p-batch-5"]})
+    check("allowlist: balanced", bounded["balanced"], True)
+    check("allowlist: nothing unbalanced", bounded["unbalanced"], [])
+    check("allowlist: batch size reported", bounded["batch_people"], 2)
+    check("allowlist: only the batch routed", bounded["routed"], 2)
+    check("allowlist: the rest left for a later batch", bounded["not_in_batch"], 4)
+    check("allowlist: no pick missing from the queue", bounded["picks_not_in_queue"], [])
+
+    def stage(report, name):
+        return next(s for s in report["ledger"] if s["name"] == name)
+
+    d_stage = stage(bounded, "dispatch")
+    check("allowlist: every queue entry still arrives", d_stage["arrived"], 6)
+    check("allowlist: only the batch passes stage 1", d_stage["passed"], 2)
+    not_in_batch = sorted(r["id"] for r in d_stage["stopped"]
+                          if r["reason"] == "dispatch:not_in_batch")
+    check("allowlist: the four non-picks stop under the new code", not_in_batch,
+          ["p-batch-1", "p-batch-3", "p-batch-4", "p-batch-6"])
+    check("allowlist: nothing else stopped at dispatch",
+          {r["reason"] for r in d_stage["stopped"]}, {"dispatch:not_in_batch"})
+    check("allowlist: route arrives only the batch", stage(bounded, "route")["arrived"], 2)
+    check("allowlist: push passes only the batch", stage(bounded, "push")["passed"], 2)
+    check("allowlist: pushes are the batch's",
+          sorted(bounded["by_campaign"]["cid-a"].keys()), ["name", "routed"])
+
+    # ------------------------------------------- unbounded (legacy routing)
+    legacy = run({sk: ["cid-a"]})
+    check("no allowlist: unchanged, all six routed", legacy["routed"], 6)
+    check("no allowlist: balanced", legacy["balanced"], True)
+    check("no allowlist: the key is absent, not empty", legacy["batch_people"], None)
+    check("no allowlist: nothing stopped as not_in_batch", legacy["not_in_batch"], 0)
+    check("no allowlist: stage 1 passes everyone",
+          stage(legacy, "dispatch")["passed"], 6)
+
+    # -------------------------------------- a pick that never hit the queue
+    missing = run({sk: ["cid-a"], "people": ["p-batch-2", "p-never-queued"]})
+    check("missing pick: named in the report", missing["picks_not_in_queue"],
+          ["p-never-queued"])
+    check("missing pick: balanced anyway", missing["balanced"], True)
+    check("missing pick: only the queued one routed", missing["routed"], 1)
+    check("missing pick: nobody was enqueued",
+          [r for r in missing["ledger"] if r["name"] == "dispatch"][0]["arrived"], 6)
+
+    # An empty allowlist is a real answer ("the planner picked nobody"), not
+    # the absent key — it must never be read as "route the whole queue".
+    empty = run({sk: ["cid-a"], "people": []})
+    check("empty allowlist: nobody routed", empty["routed"], 0)
+    check("empty allowlist: whole queue left for later", empty["not_in_batch"], 6)
+    check("empty allowlist: balanced", empty["balanced"], True)
 
 
 def test_ledger_preflight_email_code() -> None:
@@ -3542,6 +3636,7 @@ def main() -> int:
                    test_preload_threshold, test_resolver_live_paths, test_resolver_company_of,
                    test_writer_names, test_preflight_cli,
                    test_ledger_ingest_stations, test_ledger_dispatch_stations,
+                   test_dispatch_batch_allowlist,
                    test_ledger_preflight_email_code,
                    test_screen_running_campaign_second_variant,
                    test_screen_open_deal_company_variant,
