@@ -32,8 +32,16 @@ from ..ingest.dispatch import normalize_routing, routing_people
 from ..ingest.ledger import Ledger
 from ..research.intake import parse_source
 
+import importlib
+
 from . import __main__ as cli
 from . import models, reasons, research, route, run, sheet
+
+# `from . import writeback` would bind the FUNCTION `tools.planner.writeback`
+# (the package's own `__init__.py` re-exports it under that name), not the
+# submodule — the same shadowing `run.py`'s own top-of-file docstring
+# explains and works around the identical way.
+writeback_mod = importlib.import_module('.writeback', __package__)
 
 FAILURES: list[str] = []
 _FIXTURES = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fixtures')
@@ -483,7 +491,10 @@ def _demand_tab_rows() -> list[list]:
         header, p_row,
         ['Podcast', '4', '0'] + [''] * 58,
         ['Mentorship', '4', '0'] + [''] * 58,
-        ['Sales', '6', '2'] + [''] * 58,   # E already non-zero: exercises writeback:already_written
+        ['Sales', '6', '3'] + [''] * 58,   # preset E (3) disagrees with the honest computed
+                                            # E (2, test_writeback's own inline dispatch
+                                            # report crediting a1-p08/a1-p09): exercises
+                                            # writeback:already_written
         ['Content advice', '', ''] + [''] * 58,      # demand:no_demand
         ['Partnerships', '5', '0'] + [''] * 58,      # demand:lane_dropped
         ['Referrals', '3', '0'] + [''] * 58,         # demand:unknown_lane
@@ -736,10 +747,78 @@ def test_plan_full_fixture_dry_batch():
 # ----------------------------------------------------------- (c) writeback
 
 def test_writeback():
+    """`fixtures/dispatch_report.json` is shared with `test_sheet_writeback.py`
+    (its own `person-p1..p5` fixture ids), so it is never edited here —
+    this test instead builds its OWN dispatch report, inline, referencing
+    this SAME plan doc's real picks (`a1-p08`/`a1-p09`/`a1-p10`, all lane
+    `sales` on `company-a1`, plus `a3-p01` on `company-a3`). The old
+    version of this test fed the shared fixture's disjoint `person-p1..p5`
+    ids against this plan doc, which share no ids with it at all
+    (`tools/planner/CLAUDE.md`'s "known, pre-existing fallout" gotcha).
+    This dispatch report stops `a3-p01` at `route` and `a1-p10` at `push`,
+    so the corrected `went_ids` (capped at dispatch's own `pushed: 2`,
+    never a bare subtraction) has exactly one honest answer: `a1-p08` and
+    `a1-p09` went, both `sales`, both on `company-a1`."""
     plan_doc = test_plan_full_fixture_dry_batch()
 
-    with open(os.path.join(_FIXTURES, 'dispatch_report.json')) as f:
-        dispatch_report = json.load(f)
+    dispatch_report = {
+        'tool': 'ingest', 'run_id': '2026-09-15-dispatch', 'label': 'dispatch',
+        'started': '2026-09-15T12:00:00Z', 'ended': '2026-09-15T12:02:00Z',
+        'applied': False,
+        'stages': [
+            {'name': 'dispatch', 'arrived': 4, 'passed': 4, 'stopped': [], 'flags': [],
+             'seconds': 0.01},
+            {'name': 'route', 'arrived': 4, 'passed': 3, 'flags': [], 'seconds': 0.01,
+             'stopped': [
+                 {'id': 'a3-p01', 'reason': 'route:campaign_failed_preflight',
+                  'detail': 'cid-leasing'},
+             ]},
+            {'name': 'preflight', 'arrived': 3, 'passed': 3, 'stopped': [], 'flags': [],
+             'seconds': 0.01},
+            {'name': 'push', 'arrived': 3, 'passed': 2, 'flags': [], 'seconds': 0.01,
+             'stopped': [
+                 {'id': 'a1-p10', 'reason': 'push:exhausted_use_cases', 'detail': ''},
+             ]},
+        ],
+        'cost': {'instantly_pushes': 2},
+        'timings': {'total_seconds': 0.03,
+                    'by_stage': {'dispatch': 0.01, 'route': 0.01, 'preflight': 0.01,
+                                 'push': 0.01}},
+        'balanced': True, 'unbalanced': [],
+        'report': {
+            'routed': 3, 'pushed': 2, 'exhausted_use_cases': 1, 'already_enrolled': 0,
+            'unrouted_people': 0,
+            'by_campaign': {
+                'cid-ops-owner': {'name': 'sales/Ops/L3/Head/11-250/owner-reporting',
+                                  'routed': 2},
+                'cid-ops-triage': {'name': 'sales/Ops/L3/Head/11-250/triage-escalation',
+                                   'routed': 1},
+            },
+            'unrouted_segments': [], 'held_missing_variables': 0, 'held_preflight': 0,
+            'already_in_instantly': 0,
+        },
+    }
+
+    # Pin down went_ids()'s own answer before running it through the full
+    # writeback pipeline below — this is the "honest" assertion the old
+    # fixture never let anyone make: exactly 2 people, exactly these ids.
+    went, went_notes = writeback_mod.went_ids(dispatch_report, plan_doc)
+    check('went_ids(): exactly the 2 pushed picks', went, {'a1-p08', 'a1-p09'})
+    check_true('went_ids(): no "forced empty" / mismatch notes',
+              not any('forced empty' in n for n in went_notes), went_notes)
+
+    executed = writeback_mod.executed_by_lane(plan_doc, went)
+    check('executed_by_lane(): E per lane comes from the 2 went picks\' own lane',
+         executed, {'sales': 2})
+
+    sweep = writeback_mod.sweep_updates(plan_doc, went)
+    by_account = {u['record_id']: u for u in sweep}
+    check("sweep: company-a1 (both went picks) flips, no stop",
+         (by_account['company-a1']['went'], by_account['company-a1']['stop']), (2, None))
+    check("sweep: company-a2 (its only pick was on hold) does not flip",
+         by_account['company-a2']['stop'], 'sweep:not_dispatched')
+    check("sweep: company-a3 (its pick stopped at route) does not flip",
+         by_account['company-a3']['stop'], 'sweep:not_dispatched')
 
     companies, people, enrollments = _build_fixture_universe()
     attio = _FixtureAttio(companies, people, enrollments)
@@ -757,6 +836,11 @@ def test_writeback():
     check_true('writeback(): balanced', report.get('balanced', False), report.get('unbalanced'))
     check_true('FixtureSheet.writes stayed empty', fs.writes == [])
 
+    check('writeback(): report["report"]["went"] matches went_ids()',
+         report['report']['went'], sorted(went))
+    check('writeback(): report["report"]["executed_by_lane"] matches',
+         report['report']['executed_by_lane'], executed)
+
     stages = {s['name']: s for s in report['stages']}
     for name in ('writeback', 'sweep'):
         stage = stages[name]
@@ -764,8 +848,14 @@ def test_writeback():
              stage['passed'] + len(stage['stopped']))
 
     got_writeback = {s['reason'] for s in stages['writeback']['stopped']}
-    check_in('writeback:nothing_executed fired', 'writeback:nothing_executed', got_writeback)
-    check_in('writeback:already_written fired', 'writeback:already_written', got_writeback)
+    check_in('writeback:nothing_executed fired (podcast/mentorship/content: E=0)',
+            'writeback:nothing_executed', got_writeback)
+    # The Sales row's preset E (3, `_demand_tab_rows`) genuinely disagrees
+    # with the honest computed E (2, from the 2 real went picks) — this is
+    # what should still make already_written fire, not an artifact of
+    # crediting every plan pick.
+    check_in('writeback:already_written fired (preset E=3 genuinely disagrees with computed E=2)',
+            'writeback:already_written', got_writeback)
 
     got_sweep = {s['reason'] for s in stages['sweep']['stopped']}
     check_in('sweep:not_dispatched fired', 'sweep:not_dispatched', got_sweep)

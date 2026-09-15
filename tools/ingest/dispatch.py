@@ -690,10 +690,52 @@ class Dispatcher:
                 say(f"ledger bookkeeping bug (never fatal): {e}")
 
         def _finish(rep: dict) -> dict:
+            # THE FIX (2026-09-16): the ledger — `stages` (and `ledger`, the
+            # older name test_ingest.py already reads — same list, same
+            # shape, `Stage.to_dict()`), `balanced`, `unbalanced`,
+            # `ledger_rendered` — is attached to `rep` FIRST, before
+            # `planner_writeback` is ever called. Before this fix, the call
+            # order was reversed: `planner_writeback(planner_run, rep, ...)`
+            # ran, and only afterward did `rep['ledger']` (and friends) get
+            # set. `pushed`/`by_campaign`/`needs_activation`/
+            # `picks_not_in_queue` were already on `rep` by the time
+            # `_finish` runs either way — those are set earlier in
+            # `execute` — but the per-stage id detail was not, so on the
+            # live `--apply --planner-run` hot path the planner's own
+            # `tools.planner.writeback.went_ids` always got a report with NO
+            # `stages` key at all: only the top-level counters, never a
+            # positive, itemised account of who actually reached `push`.
+            # `went_ids` now defends itself against that shape regardless
+            # (`tools/planner/CLAUDE.md`), but dispatch should hand over the
+            # finished report, not force the planner to guess around a
+            # half-built one.
+            #
+            # These are computed straight off `led` (the same object
+            # `build_report`/`write_report` will read again just below) —
+            # not by calling `build_report` here — because `build_report`
+            # needs `extra`, and `extra` itself needs to carry this call's
+            # own `planner_writeback` result. Computing it twice is
+            # redundant but not wrong: nothing about `led` mutates between
+            # the two reads, so both computations agree.
+            stages = led.to_dict()
+            ledger_unbalanced: list[str] = []
+            for stg in led._stages.values():
+                try:
+                    stg.balance()
+                except LedgerError as e:
+                    ledger_unbalanced.append(str(e))
+            rep["ledger"] = stages
+            rep["stages"] = stages
+            rep["balanced"] = not ledger_unbalanced
+            rep["unbalanced"] = ledger_unbalanced
+            rep["ledger_rendered"] = led.render()
+
             # Planner write-back happens here, immediately before the report
             # is persisted, so the file on disk and the dict this returns
-            # always agree on what was called. The early "no campaign passed
-            # pre-flight" return never reaches this at all — its own literal
+            # always agree on what was called — and the planner now sees the
+            # complete, finished report (ledger included), never a
+            # half-built one. The early "no campaign passed pre-flight"
+            # return never reaches this at all — its own literal
             # {"called": False, ...} is set at the return site instead.
             if "planner_writeback" in rep:
                 pass          # the early short-circuit already set its own literal
@@ -746,7 +788,13 @@ class Dispatcher:
                 path, built = write_report(directory=report_dir, **kwargs)
             else:
                 path, built = None, build_report(**kwargs)
-            rep["ledger"] = led.to_dict()
+            # `built` recomputes the identical ledger facts already attached
+            # to `rep` above (same `led`, nothing mutates it in between) —
+            # reassigning from `built` here keeps the persisted file and the
+            # returned dict provably in agreement rather than trusting two
+            # independent computations to have matched.
+            rep["ledger"] = built["stages"]
+            rep["stages"] = built["stages"]
             rep["balanced"] = built["balanced"]
             rep["unbalanced"] = built["unbalanced"]
             rep["run_report"] = path

@@ -48,17 +48,21 @@ Why the seams are where they are:
   live either way), so a dry loop caps refill at `DRY_REFILL_DOMAINS`
   domains and says so on the batch line.
 
-Why E is computed the way it is: `writeback.went_ids` + `executed_by_lane`
-are the SAME two functions the real write-back uses to decide what goes in
-the E cell, so the loop's in-memory carry-forward is by construction the
-number a later `--apply` write-back would write. The dispatch report's
-`by_campaign` counts are recorded next to it as a cross-check only — one
-Instantly id serves all four podcast rows and a tab row can carry a blank
-id, so a campaign id alone cannot always name a lane (`writeback.py`'s own
-docstring). Both numbers are in every batch row of the run report, and the
-SMALLER of the two is what moves the KPI — see `_clamp_to_dispatch`, which
-exists because the first live run of this loop watched six picks dispatch
-never arrived survive the subtraction while `routed` was 0.
+Why E is computed the way it is: `writeback.went_ids` is the SAME function
+the real write-back uses to decide who actually went, so the loop's
+in-memory carry-forward is by construction the same set a later `--apply`
+write-back would credit. `went_ids` (fixed 2026-09-16) is now itself the
+one place that caps a candidate against dispatch's own positive counts
+(`pushed`, and the `push` stage's own `passed` when available) and forces
+`went` empty outright when dispatch pushed nobody — see its own docstring
+for the 2026-09-15/16 incident that made this necessary. This loop used to
+re-derive that cap itself (`_clamp_to_dispatch`, against the dispatch
+report's `by_campaign` counts folded to lanes) because `went_ids`'s
+subtraction alone could not be trusted; now that `went_ids` already does
+the capping, the loop just trusts its output — one source, not two that
+can drift apart. `by_campaign` folded to lanes is still recorded on every
+batch row as `executed_by_lane_cross_check`, but purely as a read-only
+diagnostic now, never as a second gate.
 
 Stops, per the law (`context/process/e2e-tests.md`): stage `batches` (one
 row per batch, passes when its dispatch report balanced) and stage `lanes`
@@ -266,55 +270,6 @@ def _went_by_lane(plan_doc: dict, went: set, seen: set) -> dict[str, list[str]]:
         if rid in went and rid not in seen and lane:
             out.setdefault(lane, []).append(rid)
     return {lane: sorted(ids) for lane, ids in out.items()}
-
-
-def _clamp_to_dispatch(by_lane: dict[str, list[str]], counts: dict,
-                        cross_check: dict) -> tuple[dict[str, list[str]], list[str]]:
-    """Never credit more people than dispatch says it actually routed.
-
-    `writeback.went_ids` computes who went by SUBTRACTION — every pick
-    dispatch did not explicitly stop — and its own docstring lists the two
-    holes it plugs (`hold`, `queued`). The first real run of this loop found
-    a third, live on 2026-09-15: dispatch reported `routed: 0` while its
-    queue read arrived 2,935 OTHER people, and six content picks that
-    dispatch never arrived at all survived the subtraction untouched. The
-    plan's `queued` flag said `True` for them, so nothing upstream caught it.
-
-    `by_campaign` (and the `routed` total behind it) is the positive count —
-    incremented once per person actually enrolled and pushed, would-be in a
-    dry run — so it is the ceiling:
-
-      * `routed == 0` — nobody went, whatever the subtraction says.
-      * `by_campaign` present — cap each lane at its own campaign total and
-        say so when the two disagree.
-      * neither available (the persisted-report fallback shape drops
-        `by_campaign`) — keep the subtraction and note that it is unchecked.
-
-    Under-counting only ever costs an extra batch; over-counting marks a
-    lane "met" for sends that never happened, which is the leak the law
-    exists to catch.
-    """
-    notes: list[str] = []
-    total = sum(len(ids) for ids in by_lane.values())
-    routed = int(counts.get('routed') or 0)
-    if routed <= 0:
-        if total:
-            notes.append(f'dispatch routed nobody; {total} plan pick(s) it never arrived are '
-                          f'NOT counted as executed')
-        return {}, notes
-    if cross_check:
-        out: dict[str, list[str]] = {}
-        for lane, ids in by_lane.items():
-            cap = cross_check.get(lane, 0)
-            if len(ids) > cap:
-                notes.append(f'{lane}: the plan says {len(ids)} went, dispatch\'s by_campaign '
-                              f'says {cap}; took the smaller')
-            kept = ids[:cap]
-            if kept:
-                out[lane] = kept
-        return out, notes
-    notes.append('dispatch reported no by_campaign counts; the plan-side subtraction is unchecked')
-    return by_lane, notes
 
 
 def _by_campaign_lane(by_campaign: dict, lane_of_campaign: dict) -> dict:
@@ -668,17 +623,18 @@ def run_loop(*, attio, sheet, today: date, apply: bool = False,
         cross_check: dict[str, int] = {}
         if dispatch_doc is not None:
             plan_doc = _load_json(plan_report.get('artifacts', {}).get('plan')) or {}
+            # `went_ids` is now the one place that decides "who actually
+            # went", already capped against dispatch's own positive counts
+            # and forced empty when dispatch pushed nobody — see its own
+            # docstring. No second clamp here: one source, not two that can
+            # drift apart (`tools/planner/CLAUDE.md`).
             went, went_notes = writeback_mod.went_ids(dispatch_doc, plan_doc)
             cross_check = _by_campaign_lane(counts['by_campaign'], lane_of_campaign)
-            by_lane, clamp_notes = _clamp_to_dispatch(
-                _went_by_lane(plan_doc, went, seen_people), counts, cross_check)
+            by_lane = _went_by_lane(plan_doc, went, seen_people)
             executed_new = {lane: len(ids) for lane, ids in by_lane.items()}
             for ids in by_lane.values():
                 seen_people |= set(ids)
-            notes += [f'batch {batch.n}: {n}' for n in clamp_notes]
-            if went_notes:
-                notes.append(f'batch {batch.n}: dispatch stopped {len(went_notes)} id(s) '
-                              f'this plan never picked')
+            notes += [f'batch {batch.n}: {n}' for n in went_notes]
             for lane, n in executed_new.items():
                 state = lanes.get(lane)
                 if state is not None:

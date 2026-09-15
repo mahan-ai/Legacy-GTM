@@ -1572,6 +1572,34 @@ def test_planner_writeback() -> None:
     check("(e) early short-circuit literal, writeback never called",
           (r6["planner_writeback"], calls), ({"called": False, "reason": "no campaign passed pre-flight"}, []))
 
+    # (f) THE DEFECT FIX (2026-09-16): `_finish` used to call
+    # `planner_writeback` BEFORE `rep['ledger']`/`rep['stages']` were ever
+    # set, so the live `--apply --planner-run` hot path always handed the
+    # planner's own write-back a report with no per-stage id detail at
+    # all — only the top-level counters. `writeback_capture` records the
+    # actual dict `tools.planner.writeback` receives; it must already carry
+    # a `stages` list with a `push` stage, and its top-level `pushed` must
+    # equal this run's own `pushed` count, not zero or missing.
+    captured: list[dict] = []
+
+    def writeback_capture(report, *, planner_run, attio=None, apply=False):
+        captured.append(report)
+        return {"went": 1}
+
+    d7, routing7, _ = one_clean_dispatcher(dry_run=False)          # apply: a real push happens
+    with fake_planner_module(writeback_capture):
+        r7 = d7.execute(routing7, planner_run="run-7", write_run_report=False)
+    seen = captured[0]
+    push_stage = next((s for s in seen.get("stages", []) if s.get("name") == "push"), None)
+    check("(f) writeback receives a `stages` list with a `push` stage",
+          push_stage is not None, True)
+    check("(f) that push stage's own passed count matches this run's pushed",
+          push_stage["passed"] if push_stage else None, r7["pushed"])
+    check("(f) the report handed to writeback carries the run's real pushed count",
+          (seen.get("pushed"), r7["pushed"]), (1, 1))
+    check("(f) the write-back result lands in the persisted/returned report",
+          r7["planner_writeback"], {"called": True, "reason": "ok", "result": {"went": 1}})
+
 
 def test_dispatch_lead_cap_integration() -> None:
     """WP6b's workspace lead-cap guard, through the real `Dispatcher.execute`

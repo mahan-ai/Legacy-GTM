@@ -357,8 +357,17 @@ def writeback(*, attio, sheet, dispatch_report: dict, plan_doc: dict, today: dat
     # Without this, a missing day column left `demands` empty, wrote zero E
     # cells, and this stage arrived nothing at all: a silent, "trivially
     # balanced" no-op with no reason recorded anywhere in the run report.
-    for label, reason in demand_stops:
-        rid = f'lane:{label}'
+    #
+    # `lane_label` (fixed 2026-09-16, not `label`): this loop used to reuse
+    # the `label` NAME, silently shadowing this function's own `label`
+    # parameter (default `'writeback'`) for the rest of the function body —
+    # `kwargs = dict(..., label=label, ...)` further down then built the
+    # run's `run_id` off whatever lane happened to be the LAST one iterated
+    # here. The live incident report shows exactly this: an adapter run
+    # labelled "Partnerships" / run_id "2026-09-15-partnerships-3" that had
+    # nothing to do with a Partnerships run at all.
+    for lane_label, reason in demand_stops:
+        rid = f'lane:{lane_label}'
         wb_reason = 'writeback:no_day_column' if reason == 'demand:no_day_column' \
             else 'writeback:no_lane_row'
         _ledger_safe(errors, wb_stage.arrive, rid)

@@ -25,6 +25,7 @@ from .sheet import (
     CAMPAIGNS_RANGE, GsheetsCLI, FixtureSheet, SheetError,
     col_letter, day_columns, month_tab, read_campaigns, read_demand, write_executed,
 )
+from . import run as run_mod
 from .writeback import apply_sweep_state, executed_by_lane, sweep_updates, went_ids
 
 FAILURES: list[str] = []
@@ -301,6 +302,104 @@ def test_went_ids_subtraction() -> None:
     check("no notes: every stopped id was a real pick", notes, [])
 
 
+def test_went_ids_push_passed_zero_forces_empty() -> None:
+    """The 2026-09-16 incident (`tools/ingest/runs/2026-09-15-cohort-go.
+    json`): a live `--apply` push where every one of 55 leads that reached
+    `push` got a `push:failed` (Instantly 403 lead-limit), `pushed: 0`.
+
+    On the LIVE hot path, `tools.ingest.dispatch.planner_writeback` hands
+    `tools.planner.writeback` the RAW `rep` dict `Dispatcher.execute()`
+    builds -- and it does so BEFORE `_finish` ever sets `rep['ledger']`, so
+    this dict never carries a `'stages'` key at all. The OLD bare
+    subtraction had nothing to subtract against on this shape and silently
+    returned every one of the plan's own picks as "went". `went_ids` must
+    now force `went` empty the moment `pushed <= 0`, on this exact shape,
+    with no `stages` key anywhere in sight."""
+    plan_doc = _plan_doc()
+    live_shape_report = {
+        'pushed': 0,
+        'routed': 0,
+        'by_campaign': {},
+        'picks_not_in_queue': [],
+        # deliberately no 'stages' key -- this is the live `rep` shape
+    }
+    went, notes = went_ids(live_shape_report, plan_doc)
+
+    check("pushed=0 on the live (no-stages) shape forces went empty", went, set())
+    check("a note explains why, mentioning the report's own pushed count",
+          any('pushed=0' in n for n in notes), True)
+
+
+def test_went_ids_push_stage_passed_zero_forces_empty() -> None:
+    """Same gate, the OTHER shape: a persisted run report DOES carry
+    `stages`, and the `push` stage's own `passed` count is the more
+    specific signal when it's available. Zero there forces empty even if a
+    (buggy) top-level `pushed` counter said otherwise."""
+    plan_doc = _plan_doc()
+    report = {
+        'pushed': 3,   # inconsistent with the push stage on purpose
+        'stages': [
+            {'name': 'dispatch', 'arrived': 5, 'passed': 5, 'stopped': []},
+            {'name': 'route', 'arrived': 5, 'passed': 5, 'stopped': []},
+            {'name': 'preflight', 'arrived': 5, 'passed': 5, 'stopped': []},
+            {'name': 'push', 'arrived': 5, 'passed': 0, 'stopped': [
+                {'id': 'person-p1', 'reason': 'push:failed', 'detail': '403'},
+                {'id': 'person-p2', 'reason': 'push:failed', 'detail': '403'},
+                {'id': 'person-p3', 'reason': 'push:failed', 'detail': '403'},
+                {'id': 'person-p4', 'reason': 'push:failed', 'detail': '403'},
+                # person-p5 deliberately left unaccounted for here -- a bare
+                # subtraction would have called it "went"; the point of
+                # this test is that the gate catches it anyway.
+            ]},
+        ],
+    }
+    went, notes = went_ids(report, plan_doc)
+    check("push stage passed=0 forces went empty even though report.pushed=3", went, set())
+    check("a note names the push stage's own passed count",
+          any('push stage passed=0' in n for n in notes), True)
+
+
+def test_went_ids_picks_not_in_queue_excluded() -> None:
+    """A plan pick dispatch's own sweep never found in the Instantly queue
+    at all never ARRIVES at the `dispatch` stage, so it can never be
+    STOPPED there either -- it would survive a bare stage-subtraction
+    untouched. `report['picks_not_in_queue']` is dispatch's own positive
+    list of exactly those ids; `went_ids` must exclude them even when
+    `pushed` is otherwise healthy."""
+    plan_doc = _plan_doc()
+    dispatch_report = _load('dispatch_report.json')
+    report = dict(dispatch_report)
+    report['picks_not_in_queue'] = ['person-p1']
+
+    went, notes = went_ids(report, plan_doc)
+    check("p1 excluded via picks_not_in_queue despite surviving the stage subtraction",
+          'person-p1' in went, False)
+    check("p2 still goes", went, {'person-p2'})
+    check("a note names the exclusion", any('picks_not_in_queue' in n for n in notes), True)
+
+
+def test_went_ids_caps_candidate_to_dispatchs_own_count() -> None:
+    """Three picks survive the stage-level subtraction untouched, but
+    dispatch's own `push` stage says only one was actually pushed --
+    `went_ids` must trust the smaller, positive number, never the larger,
+    optimistic one a subtraction alone would produce."""
+    plan_doc = _plan_doc()   # p1, p2, p3, p4, p5 -- none stopped anywhere here
+    report = {
+        'pushed': 1,
+        'stages': [
+            {'name': 'dispatch', 'arrived': 5, 'passed': 5, 'stopped': []},
+            {'name': 'route', 'arrived': 5, 'passed': 5, 'stopped': []},
+            {'name': 'preflight', 'arrived': 5, 'passed': 5, 'stopped': []},
+            {'name': 'push', 'arrived': 5, 'passed': 1, 'stopped': []},
+        ],
+    }
+    went, notes = went_ids(report, plan_doc)
+    check("capped to exactly 1, dispatch's own reported count", len(went), 1)
+    check_true_subset = went <= {'person-p1', 'person-p2', 'person-p3', 'person-p4', 'person-p5'}
+    check("the survivor is one of the real picks", check_true_subset, True)
+    check("a note explains the cap", any('took the smaller' in n for n in notes), True)
+
+
 def test_executed_by_lane() -> None:
     plan_doc = _plan_doc()
     went = {'person-p1', 'person-p2'}
@@ -357,6 +456,138 @@ def test_apply_sweep_state() -> None:
 
     dry = apply_sweep_state(FakeAttio(), [updates[0]], apply=False)
     check("apply=False never calls merge", dry[0].get('written', False), False)
+
+
+# ------------------------------------------------ run.writeback() end-to-end
+
+
+def _writeback_sheet() -> FixtureSheet:
+    ranges = dict(_load('sheet_sep_2026.json'))
+    ranges.update(_load('campaigns_tab.json'))
+    return FixtureSheet(ranges)
+
+
+class _RecordingAttio:
+    def __init__(self):
+        self.calls: list[tuple] = []
+
+    def merge(self, obj, record_id, values):
+        self.calls.append((obj, record_id, values))
+
+
+def test_writeback_push_passed_zero_no_writes_no_flips() -> None:
+    """End-to-end node-9 check for the 2026-09-16 incident: a dispatch
+    report where the push stage passed nobody must write NOTHING -- no E
+    in the sheet, no company flipped to "In sequence" -- even though the
+    plan had live picks and `apply=True`."""
+    plan_doc = _plan_doc()
+    dispatch_report = {
+        'pushed': 0,
+        'routed': 0,
+        'by_campaign': {},
+        'picks_not_in_queue': [],
+        # no 'stages' key: the live shape the 2026-09-15 incident actually
+        # went through (see `writeback.went_ids`'s own docstring).
+    }
+    sheet = _writeback_sheet()
+    attio = _RecordingAttio()
+
+    report = run_mod.writeback(attio=attio, sheet=sheet, dispatch_report=dispatch_report,
+                               plan_doc=plan_doc, today=_DAY, apply=True,
+                               write_run_report=False)
+
+    check("balanced", report.get('balanced'), True)
+    check("went is empty in the report", report['report']['went'], [])
+    check("no lane got an executed count", report['report']['executed_by_lane'], {})
+    check("nothing written to the sheet", sheet.writes, [])
+    check("nothing written to attio (no sweep flips)", attio.calls, [])
+
+
+def test_writeback_three_pushed_ids_exact_e_and_sweep() -> None:
+    """The positive case: dispatch's own report says exactly 3 were
+    pushed, `went_ids` names exactly those 3, E is written per THEIR
+    lanes, and only the companies holding one of them flip to
+    "In sequence"."""
+    plan_doc = _plan_doc()
+    # p1, p2 -> sales/acct-1; p3 -> podcast/acct-2; p4 stopped at route,
+    # p5 stopped at preflight, neither reaches push.
+    dispatch_report = {
+        'report': {'pushed': 3},
+        'stages': [
+            {'name': 'dispatch', 'arrived': 5, 'passed': 5, 'stopped': []},
+            {'name': 'route', 'arrived': 5, 'passed': 4, 'stopped': [
+                {'id': 'person-p4', 'reason': 'route:campaign_failed_preflight', 'detail': ''},
+            ]},
+            {'name': 'preflight', 'arrived': 4, 'passed': 3, 'stopped': [
+                {'id': 'person-p5', 'reason': 'preflight:not_verified', 'detail': ''},
+            ]},
+            {'name': 'push', 'arrived': 3, 'passed': 3, 'stopped': []},
+        ],
+    }
+    sheet = _writeback_sheet()
+    attio = _RecordingAttio()
+
+    report = run_mod.writeback(attio=attio, sheet=sheet, dispatch_report=dispatch_report,
+                               plan_doc=plan_doc, today=_DAY, apply=True,
+                               write_run_report=False)
+
+    check("balanced", report.get('balanced'), True)
+    check("exactly p1, p2, p3 went", report['report']['went'],
+          ['person-p1', 'person-p2', 'person-p3'])
+    check("E per lane from those 3's own lanes", report['report']['executed_by_lane'],
+          {'sales': 2, 'podcast': 1})
+
+    written = {a1: values[0][0] for a1, values in sheet.writes}
+    check("sales E cell written to 2", any(v == 2 for v in written.values()), True)
+    check("podcast E cell written to 1", any(v == 1 for v in written.values()), True)
+    check("only two lanes actually wrote (mentorship stayed at 0, no write)",
+          len(sheet.writes), 2)
+
+    flipped = {rid for _obj, rid, _values in attio.calls}
+    check("only acct-1 (p1,p2) and acct-2 (p3) flip to In sequence",
+          flipped, {'acct-1', 'acct-2'})
+    check("nothing else got merged", len(attio.calls), 2)
+
+
+def test_writeback_adapter_label_derives_from_planner_run() -> None:
+    """The incident's adapter run was labelled "Partnerships" / run_id
+    "2026-09-15-partnerships-3" -- a stray lane label leaking out of a
+    `for label, reason in demand_stops` loop inside `run.writeback` that
+    shadowed its own `label` parameter (fixed there, separately). Fixed
+    here too: the adapter now passes an explicit label DERIVED from the
+    `planner_run` it was given, so the write-back run is self-describing
+    even if that shadowing bug ever came back."""
+    from . import sheet as sheet_mod
+    pkg_writeback = getattr(importlib.import_module('tools.planner'), 'writeback')
+
+    dispatch_report = _load('dispatch_report.json')
+    plan_doc = _plan_doc()
+    fake_sheet = _writeback_sheet()
+
+    class _FakeGsheetsCLI:
+        def __new__(cls, dry_run=True):
+            return fake_sheet
+
+    orig_runs_dir = run_mod.runs_dir
+    orig_gsheets_cli = sheet_mod.GsheetsCLI
+    try:
+        with tempfile.TemporaryDirectory() as plan_dir, tempfile.TemporaryDirectory() as report_dir:
+            run_mod.runs_dir = lambda: plan_dir
+            sheet_mod.GsheetsCLI = _FakeGsheetsCLI
+            with open(os.path.join(plan_dir, '2026-09-15-plan.json'), 'w') as f:
+                json.dump(plan_doc, f)
+
+            result = pkg_writeback(dispatch_report, planner_run='2026-09-15-cohort-go',
+                                   attio=_RecordingAttio(), apply=False, report_dir=report_dir)
+    finally:
+        run_mod.runs_dir = orig_runs_dir
+        sheet_mod.GsheetsCLI = orig_gsheets_cli
+
+    check("no error", result.get('error'), None)
+    check("the adapter's run is labelled off the planner_run it was given",
+          result.get('label'), '2026-09-15-cohort-go-writeback')
+    check("never a stray lane label like the incident's 'Partnerships'",
+          result.get('label') in ('Partnerships', 'writeback'), False)
 
 
 # ------------------------------------------------------- package-level hook
@@ -456,8 +687,14 @@ TESTS = (
     test_read_demand_stops, test_read_demand_no_day_column, test_read_campaigns,
     test_write_executed_five_outcomes, test_gsheets_cli_dry_run_raises,
     test_fixture_sheet_unknown_range_raises,
-    test_went_ids_subtraction, test_executed_by_lane, test_sweep_updates,
+    test_went_ids_subtraction, test_went_ids_push_passed_zero_forces_empty,
+    test_went_ids_push_stage_passed_zero_forces_empty,
+    test_went_ids_picks_not_in_queue_excluded, test_went_ids_caps_candidate_to_dispatchs_own_count,
+    test_executed_by_lane, test_sweep_updates,
     test_apply_sweep_state,
+    test_writeback_push_passed_zero_no_writes_no_flips,
+    test_writeback_three_pushed_ids_exact_e_and_sweep,
+    test_writeback_adapter_label_derives_from_planner_run,
     test_planner_package_exposes_writeback, test_planner_writeback_adapter_calls_nothing_live,
 )
 

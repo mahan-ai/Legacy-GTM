@@ -696,9 +696,11 @@ def test_dispatch_stops_are_subtracted_from_e() -> None:
 
 def test_nobody_is_credited_when_dispatch_routed_nobody() -> None:
     """The leak the first live run found: dispatch reported `routed: 0`
-    while its queue read arrived thousands of OTHER people, so six picks it
-    never arrived survived `went_ids`\' subtraction. `routed` is the
-    ceiling — zero routed means zero executed, whatever the plan hoped."""
+    (so `pushed: 0` too, in this fixture's shape) while its queue read
+    arrived thousands of OTHER people, so six picks it never arrived
+    survived `went_ids`'s old bare subtraction. `went_ids` now gates hard
+    on dispatch's own `pushed` count — zero pushed means `went` is forced
+    empty outright, whatever the plan hoped."""
     with tempfile.TemporaryDirectory() as tmp:
         planner = _FakePlanner([{'picks': [('p1', 'content'), ('p2', 'content')],
                                  'accounts_picked': 25}])
@@ -709,7 +711,7 @@ def test_nobody_is_credited_when_dispatch_routed_nobody() -> None:
         check('nobody is credited', report['report']['batches'][0]['executed_new_by_lane'], {})
         check('E stays where it was', report['report']['kpi'][0]['executed'], 0)
         check_true('and the run report says why, by batch',
-                   any('dispatch routed nobody' in n for n in report['report']['notes']),
+                   any('dispatch pushed nobody' in n for n in report['report']['notes']),
                    report['report']['notes'])
 
 

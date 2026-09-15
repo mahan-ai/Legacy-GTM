@@ -1,0 +1,202 @@
+{
+ "tool": "planner",
+ "run_id": "2026-09-15-partnerships-3",
+ "label": "Partnerships",
+ "started": "2026-09-15T13:24:17Z",
+ "ended": "2026-09-15T13:24:28Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "writeback",
+   "arrived": 5,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "lane:Partnerships",
+     "reason": "writeback:no_lane_row",
+     "detail": "demand:lane_dropped"
+    },
+    {
+     "id": "lane:Podcast",
+     "reason": "writeback:nothing_executed",
+     "detail": ""
+    },
+    {
+     "id": "lane:Mentorship",
+     "reason": "writeback:nothing_executed",
+     "detail": ""
+    },
+    {
+     "id": "lane:Content advice",
+     "reason": "writeback:nothing_executed",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.944
+  },
+  {
+   "name": "sweep",
+   "arrived": 25,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "0da96d5a-46cb-4ab1-9146-36a533d5da74",
+     "reason": "sweep:not_dispatched",
+     "detail": ""
+    },
+    {
+     "id": "178fc20c-e70d-4aa0-b83e-7d34e29e202a",
+     "reason": "sweep:not_dispatched",
+     "detail": ""
+    },
+    {
+     "id": "0746b4e7-914e-4cf4-8480-b530a44e93db",
+     "reason": "sweep:not_dispatched",
+     "detail": ""
+    },
+    {
+     "id": "17838d43-32ee-45a7-ab05-cc1e6ed89c2f",
+     "reason": "sweep:not_dispatched",
+     "detail": ""
+    },
+    {
+     "id": "241294fd-cef8-4610-9765-c8a88af0687a",
+     "reason": "sweep:not_dispatched",
+     "detail": ""
+    },
+    {
+     "id": "16c6aa38-d096-4fe6-83b8-1da4ed5fa7d7",
+     "reason": "sweep:not_dispatched",
+     "detail": ""
+    },
+    {
+     "id": "149f4b7f-3a64-49fd-bd66-1858f098e03c",
+     "reason": "sweep:not_dispatched",
+     "detail": ""
+    },
+    {
+     "id": "0a7eb53f-fe30-4533-a86f-8821a6a06eea",
+     "reason": "sweep:not_dispatched",
+     "detail": ""
+    },
+    {
+     "id": "00d2c4d1-2845-43bf-a360-22fc92ef0d24",
+     "reason": "sweep:not_dispatched",
+     "detail": ""
+    },
+    {
+     "id": "0da54f38-dca5-4aa2-b909-0967eb8f32e5",
+     "reason": "sweep:not_dispatched",
+     "detail": ""
+    },
+    {
+     "id": "2077f5fd-b4a0-4778-a990-68f30feb1cfd",
+     "reason": "sweep:not_dispatched",
+     "detail": ""
+    },
+    {
+     "id": "17224b3e-51b3-449b-8b09-828ccfa6dfe0",
+     "reason": "sweep:not_dispatched",
+     "detail": ""
+    },
+    {
+     "id": "1ccab1eb-6473-487a-b328-37275e254616",
+     "reason": "sweep:not_dispatched",
+     "detail": ""
+    },
+    {
+     "id": "0168202b-6c7c-40c8-bac7-c30beabc3cd7",
+     "reason": "sweep:not_dispatched",
+     "detail": ""
+    },
+    {
+     "id": "0945a071-371b-41d5-8a09-cf708493dc3b",
+     "reason": "sweep:not_dispatched",
+     "detail": ""
+    },
+    {
+     "id": "0d51b941-9c24-48cb-912b-b189805adbf8",
+     "reason": "sweep:not_dispatched",
+     "detail": ""
+    },
+    {
+     "id": "14e9b088-e1c3-4b95-b5a3-d99f2333d6ac",
+     "reason": "sweep:not_dispatched",
+     "detail": ""
+    },
+    {
+     "id": "102fb5fe-beed-4eb3-920f-02f8f3610e4c",
+     "reason": "sweep:not_dispatched",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.944,
+  "by_stage": {
+   "writeback": 0.944,
+   "sweep": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "went": [
+   "18e7d117-7c2d-4440-a0b8-50b898d63e25",
+   "192d9318-e94e-4299-b301-b6405600ab60",
+   "34ce03fa-2d1c-49d0-bd7a-03f78322e599",
+   "3ac30c91-e4c1-405a-8585-4c6560d625af",
+   "78767e6c-e5f9-4fde-b89b-55626f0b2e24",
+   "7a50db5f-4d8c-4ee0-abe1-74c826eba73b",
+   "8cfac971-3048-4f41-a43d-bce0be2eb884",
+   "8f11804a-93eb-4015-a973-06f6b8c806f5"
+  ],
+  "went_notes": [],
+  "executed_by_lane": {
+   "sales": 8
+  },
+  "lane_cross_check": {
+   "5e2a4bb7-d598-4623-b6c0-e67f6c65db74": "sales",
+   "a49f2323-90f7-4ff1-bf80-1bd3b821fc03": "sales",
+   "8cfb6e31-c848-44f8-a4e7-660d4c6cee86": "sales",
+   "4c196d5b-77aa-4e4f-b2ba-9ed5c3947b09": "sales",
+   "c290424d-f395-432c-96a9-581fe99afb36": "sales",
+   "28d5ec8d-3c63-48f1-b9e8-f2d395ddab4b": "sales",
+   "ef070fdd-96f6-4f8f-87ad-8594df7f0bd2": "sales",
+   "20923531-a7ab-4414-be72-09d1dece9ddf": "sales",
+   "f82b0b6c-949b-41e0-ae1f-52d7dcf40da8": "sales",
+   "e291b272-b702-4d7d-aea0-65c7402bd079": "sales",
+   "46c7c60e-d157-49e6-a834-d91f6ca1f383": "sales",
+   "271a6666-b062-481a-9524-d3e241accf0b": "sales",
+   "432d5ef7-f9ec-45d6-acab-c68a82bc2bbd": "sales",
+   "c7680451-eb9c-4c10-9313-3b5c967cabd8": "sales",
+   "8d2e2e4f-c17a-45e4-a362-41f89207ddb1": "sales",
+   "d6a65a8e-531b-4f27-8f40-f8c1aff16dbd": "sales",
+   "de1410eb-72f9-4cc8-a6e8-5cb3f9e6a7fd": "sales",
+   "4b82a01f-04b7-4a3b-85db-b2b318d9c8f3": "sales",
+   "63578018-9440-4990-8a2b-2dc9c0257c34": "sales",
+   "605e5bfd-260c-4c71-89c2-f1be08fb03a7": "sales",
+   "214f94eb-f26a-4e87-a3a1-e99ab68e5af2": "sales",
+   "c40f9808-dc8e-4353-9221-34dc782d2908": "sales",
+   "430b8fd6-a128-448b-b911-d4b03cb2dfb4": "sales",
+   "1eb321b2-6b74-4762-93ff-4e6ee4331b74": "sales",
+   "67ddb0cb-0c08-4829-a05d-6a653f47fe83": "podcast",
+   "58162844-f7ae-4246-8c18-20d3bfa84af9": "podcast",
+   "32693888-60f2-4b9e-8a73-1c184c7fcb73": "podcast",
+   "24a9bb3d-546d-4e7e-815b-84751ddfd752": "podcast",
+   "98fdb0d1-7236-499d-9efd-561041d30ee0": "mentorship",
+   "864a1548-4ca1-4aab-ad33-07c66a9fd9cc": "mentorship",
+   "685fc04a-67be-4575-9474-d76a0549ef23": "mentorship",
+   "5ba688c3-8168-4145-88e1-984cf8b85b92": "mentorship",
+   "f512bfe2-8838-404f-9029-a79deeb25bd8": "content",
+   "f824be26-62f7-40c0-ae37-021ac407e91f": "content",
+   "80460663-d84d-40a9-8275-62ccf1b60a6c": "content"
+  },
+  "lane_cross_check_disagreeing": []
+ }
+}

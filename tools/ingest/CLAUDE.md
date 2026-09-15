@@ -323,6 +323,30 @@ partial state, and enrollment history blocks re-entry.
   to `queue`, under the identical code. `test_ledger_ingest_stations` and
   `test_ledger_finder_stations`'s `_stops_by_row` checks are the regression
   lock for this.
+- **Fixed 2026-09-16 — `execute()`'s `_finish` called `planner_writeback`
+  BEFORE the ledger was ever attached to the report, so the planner's own
+  write-back could never see what actually got pushed.** `rep['ledger']`
+  (and `rep['balanced']`/`rep['unbalanced']`/`rep['ledger_rendered']`) used
+  to be set only AFTER `planner_writeback(planner_run, rep, ...)` ran and
+  after `write_report` was called — so on the live `--apply --planner-run`
+  hot path, `tools.planner.writeback` always received a report with no
+  per-stage id detail at all, only the top-level counters
+  (`pushed`/`by_campaign`/`needs_activation`/`picks_not_in_queue`, already
+  set earlier in `execute` regardless of this bug). `tools/planner`'s own
+  `went_ids` now defends itself against that shape (see
+  `tools/planner/CLAUDE.md`), but dispatch should hand over the finished
+  report rather than force the planner to guess around a half-built one.
+  `_finish` now computes `led.to_dict()` / the ledger's own balance /
+  `led.render()` straight off `led` FIRST, attaches them to `rep` under
+  both `ledger` (the name this file's tests already read) and `stages`
+  (the name `tools.planner.writeback.went_ids` reads), and only THEN calls
+  `planner_writeback` — so the dict the planner sees, and the dict this
+  function returns, agree from that point on. The persisted run report
+  (`write_report`/`build_report`) is unchanged: `rep['planner_writeback']`
+  still lands inside the file's own `report.planner_writeback`, exactly as
+  before. `test_planner_writeback`'s case (f) (`test_ingest.py`) is the
+  regression lock: a captured report must carry a `stages` list with a
+  `push` stage whose own `passed` count matches the run's `pushed`.
 - WP6b also adds, for the two units built alongside this fix: (i)
   pre-flight's nine new `gate:*` lead codes (`gate:lead_cap`,
   `gate:account_blocked`, `gate:account_engaged`, `gate:account_cooling`,

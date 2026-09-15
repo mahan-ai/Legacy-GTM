@@ -6,16 +6,66 @@ Pure computation over two already-loaded JSON documents — a dispatch report
 `AccountPick.to_dict()` in `models.py`). No network, no filesystem, no
 Attio calls except the one explicit `attio.merge()` in `apply_sweep_state`.
 
-**Who went is computed by subtraction, never by a positive "sent" list.**
-The persisted dispatch report cannot tell you who passed:
-`tools.ingest.ledger.Stage.to_dict()` serialises `arrived`/`passed` as
-COUNTS and only `stopped` as ids, and `Dispatcher.execute` keeps
-`by_campaign` in its returned dict only — it never reaches
-`report['report']` (which carries just the `extra` counters passed to
-`build_report`). So `went_ids` is every pick id in `plan_doc['picks']` that
-was actually `queued` and not `hold`ed at plan time (see this function's
-own docstring — dispatch's report has no id for a pick it never arrived at
-all) MINUS every id stopped at `dispatch`, `route`, `preflight` or `push`.
+**Who went is the dispatch report's own positive truth, never a bare
+subtraction.** (Fixed 2026-09-16, after the incident below.) The dispatch
+report comes in two shapes, and `went_ids` has to read both:
+
+  1. The RAW dict `Dispatcher.execute()`'s `rep` local returns — this is
+     what `tools.ingest.dispatch.planner_writeback` actually hands
+     `tools.planner.writeback` on the LIVE `--apply --planner-run` hot
+     path, and it is handed over BEFORE `_finish` ever sets `rep['ledger']`
+     (`dispatch.py`'s own `_finish`: `planner_writeback(...)` is called,
+     THEN `write_report`/`led.to_dict()` runs, THEN `rep['ledger'] =
+     led.to_dict()`). So on this shape there is no per-stage id detail at
+     all — no `stages` key, nothing to subtract against — only the
+     top-level counters (`pushed`, `routed`, `by_campaign`,
+     `picks_not_in_queue`, ...).
+  2. The PERSISTED run-report file (`tools.ingest.report.build_report`'s
+     shape, e.g. `tools/ingest/runs/<date>-<label>.json`, what the
+     `tools.planner writeback <path> --apply` CLI loads off disk) — this
+     DOES carry `stages` (one dict per ledger stage, `Stage.to_dict()`'s
+     shape: `arrived`/`passed` as COUNTS, `stopped` as a list of ids with
+     reasons), plus the same counters nested under `report`.
+
+  Neither shape ever gives a positive list of the record ids the `push`
+  stage PASSED — `Stage.to_dict()` only ever serialises `stopped` as ids.
+  So `went_ids` reconstructs a candidate the only way either shape allows
+  (`plan_doc['picks']` minus every id a stage explicitly stopped, minus
+  every id dispatch's own `picks_not_in_queue` says never even reached the
+  ledger) and then treats that candidate as PROVISIONAL, gated hard against
+  the report's own positive counts: `pushed`, and — when shape 2's
+  `stages` are available — the `push` stage's own `passed` count. Zero on
+  either gate forces `went` empty outright, and a nonzero gate CAPS the
+  candidate rather than trusting it — this is what "never a bare
+  subtraction" means in practice: subtraction only ever narrows a set that
+  a real positive count from dispatch has already bounded from above.
+
+  **The incident this closes** (2026-09-16, `tools/ingest/runs/
+  2026-09-15-cohort-go.json`): a live `--apply` push where every one of 55
+  leads that reached `push` got a `push:failed` (Instantly 403,
+  `pushed: 0`). Because that call went over shape 1 (no `stages` at all —
+  see above), the OLD subtraction had *nothing* to subtract and quietly
+  returned `went = plan_doc['picks']` in full (8 people that day) — E got
+  written to the sheet and 7 companies flipped to "In sequence" for a push
+  that sent nothing. The `pushed <= 0` gate below returns `went = set()`
+  for this exact report, regardless of shape.
+
+  Two more holes neither `hold` nor `queued` (both plan-side, already
+  excluded from the candidate universe) plugs, both closed here:
+
+    - `queued: False` / `hold: True` misses a pick that WAS queued and
+      unheld at plan time but that dispatch's own sweep never found in the
+      Instantly queue when it actually ran (a stale plan, a deleted
+      record) — dispatch reports these by id, positively, as
+      `picks_not_in_queue`; such a pick never ARRIVES at the `dispatch`
+      stage and so can never appear in any stage's `stopped` list either,
+      surviving a bare subtraction untouched. Subtracted here explicitly.
+    - A candidate count that disagrees with dispatch's own `pushed` (or,
+      on shape 2, the `push` stage's own `passed`) is capped to the
+      smaller number, deterministically (sorted, truncated) — the same
+      "never the optimistic number" rule `tools/planner/loop.py` used to
+      apply on its own; `went_ids` is now the one place that decides this,
+      and `loop.py` just trusts it (`tools/planner/CLAUDE.md`).
 """
 from __future__ import annotations
 
@@ -27,17 +77,65 @@ from .models import CampaignRow
 DISPATCH_STAGE_NAMES = ('dispatch', 'route', 'preflight', 'push')
 
 
+def _report_int(dispatch_report: dict, key: str) -> int:
+    """One counter off dispatch's own report, in whichever of the two
+    shapes this module's own docstring describes: the raw `rep` dict
+    (`Dispatcher.execute()`'s own return, the counter at the top level) or
+    the persisted run report (the same counter nested one level down,
+    under `report` — `tools.ingest.report.build_report`'s `extra`).
+    `tools.planner.loop._dispatch_counts` reads the identical two shapes
+    for its own KPI line; this is the same split, kept local so this
+    module never has to import `loop`."""
+    if key in dispatch_report:
+        value = dispatch_report[key]
+    else:
+        inner = dispatch_report.get('report')
+        value = inner.get(key) if isinstance(inner, dict) else None
+    try:
+        return int(value or 0)
+    except (TypeError, ValueError):
+        return 0
+
+
+def _report_ids(dispatch_report: dict, key: str) -> set[str]:
+    """Same two-shape split as `_report_int`, for a counter that is a list
+    of ids (only `picks_not_in_queue` today) rather than a number — read
+    from BOTH places when both happen to be present, since the two shapes
+    are never mixed in practice but nothing stops a caller from handing
+    over an already-merged dict."""
+    ids = set(dispatch_report.get(key) or [])
+    inner = dispatch_report.get('report')
+    if isinstance(inner, dict):
+        ids |= set(inner.get(key) or [])
+    return ids
+
+
+def _push_stage_passed(dispatch_report: dict):
+    """The `push` stage's own PASSED count off `dispatch_report['stages']`
+    — `None` when this report carries no stage-level detail at all (shape
+    1, the live hot path — see the module docstring), which is NOT the
+    same thing as zero: shape 1 has no way to say the push stage passed
+    anything, but `_report_int(..., 'pushed')` still does."""
+    for stage in dispatch_report.get('stages') or []:
+        if stage.get('name') == 'push':
+            return int(stage.get('passed') or 0)
+    return None
+
+
 def went_ids(dispatch_report: dict, plan_doc: dict) -> tuple[set[str], list[str]]:
-    """(person record ids that actually went, notes).
+    """(person record ids that actually went, notes) — see this module's
+    own docstring for the full reasoning; this is the mechanics.
 
-    `notes` lists any stopped id from the dispatch report that never
-    appeared in `plan_doc['picks']` at all — evidence the two documents
-    disagree about who was even routed, worth surfacing rather than
-    silently dropping.
+    `notes` collects, in order: any stopped id from the dispatch report
+    that never appeared in `plan_doc['picks']` at all (the two documents
+    disagreeing about who was even routed); why `went` was forced empty,
+    when it was; which plan picks `picks_not_in_queue` ruled out; and
+    whether the candidate had to be capped against dispatch's own counts.
 
-    The candidate universe is `plan_doc['picks']` MINUS two things dispatch
-    itself can never see, because both stop the pick INSIDE the planner's
-    own ledger, before dispatch's `dispatch` stage ever arrives it:
+    The candidate universe starts as `plan_doc['picks']` MINUS two things
+    dispatch itself can never see, because both stop the pick INSIDE the
+    planner's own ledger, before dispatch's `dispatch` stage ever arrives
+    it:
 
       - `hold: True` (node 6, `research:hook_pending` — a podcast/mentorship
         pick still waiting on hook approval).
@@ -46,12 +144,9 @@ def went_ids(dispatch_report: dict, plan_doc: dict) -> tuple[set[str], list[str]
         gotcha: "the planner writes routing.json but does NOT put anyone in
         the Campaign queue").
 
-    Without this, a pick dispatch never touched is absent from every
-    stage's `stopped` list (dispatch only records ids it ARRIVED and then
-    dropped) and so survives the subtraction below untouched — credited as
-    "went" for a send that never happened. `queued` defaults to `True` (an
-    older plan doc predating this field is treated as fully queued, the
-    historical assumption) and `hold` defaults to `False`.
+    `queued` defaults to `True` (an older plan doc predating this field is
+    treated as fully queued, the historical assumption) and `hold` defaults
+    to `False`.
     """
     pick_ids = {
         p.get('record_id') for p in plan_doc.get('picks', [])
@@ -59,7 +154,7 @@ def went_ids(dispatch_report: dict, plan_doc: dict) -> tuple[set[str], list[str]
     }
 
     stopped_ids: set[str] = set()
-    for stage in dispatch_report.get('stages', []):
+    for stage in dispatch_report.get('stages') or []:
         if stage.get('name') not in DISPATCH_STAGE_NAMES:
             continue
         for entry in stage.get('stopped', []):
@@ -67,9 +162,45 @@ def went_ids(dispatch_report: dict, plan_doc: dict) -> tuple[set[str], list[str]
             if sid:
                 stopped_ids.add(sid)
 
-    went = pick_ids - stopped_ids
     notes = sorted(sid for sid in stopped_ids if sid not in pick_ids)
-    return went, notes
+
+    pushed_total = _report_int(dispatch_report, 'pushed')
+    push_passed = _push_stage_passed(dispatch_report)
+
+    # The hard gate. `push_passed` is only ever a signal when this report's
+    # shape actually carries stage detail (`push_passed is not None`) —
+    # shape 1 (the live hot path) simply cannot say the push stage passed
+    # zero, so it must never be treated as if it had.
+    if pushed_total <= 0 or (push_passed is not None and push_passed <= 0):
+        stranded = pick_ids - stopped_ids
+        if stranded:
+            detail = f"report pushed={pushed_total}"
+            if push_passed is not None:
+                detail += f", push stage passed={push_passed}"
+            notes.append(f"dispatch pushed nobody ({detail}); went forced empty for "
+                        f"{len(stranded)} plan pick(s) not counted as executed")
+        return set(), notes
+
+    never_in_queue = _report_ids(dispatch_report, 'picks_not_in_queue')
+    stranded_in_queue = sorted(pick_ids & never_in_queue)
+    if stranded_in_queue:
+        notes.append(f"{len(stranded_in_queue)} plan pick(s) never reached the Instantly "
+                     f"queue at all (picks_not_in_queue); not credited as went")
+
+    candidate = pick_ids - stopped_ids - never_in_queue
+
+    # The final cap: whichever of the two positive counts dispatch actually
+    # gave us, never the optimistic (uncapped) subtraction result.
+    cap = pushed_total if push_passed is None else min(pushed_total, push_passed)
+    if len(candidate) > cap:
+        notes.append(f"{len(candidate)} plan pick(s) survived elimination but dispatch's "
+                     f"own count says only {cap} were actually pushed; took the smaller, "
+                     f"deterministic subset")
+        candidate = set(sorted(candidate)[:cap])
+
+    return candidate, notes
+
+
 
 
 def executed_by_lane(plan_doc: dict, went: set[str]) -> dict[str, int]:
@@ -260,6 +391,16 @@ def writeback(report: dict, *, planner_run: str, attio=None, apply: bool = False
         return run_mod.writeback(
             attio=attio_client, sheet=sheet_client, dispatch_report=report,
             plan_doc=plan_doc, today=today, apply=apply, report_dir=report_dir,
+            # Fixed 2026-09-16: this run's own label/run_id must name the
+            # planner run it is reconciling, never whatever `run.writeback`
+            # defaults to — the incident report shows this adapter labelled
+            # its run "Partnerships" / run_id "2026-09-15-partnerships-3",
+            # a leftover lane label from a `for label, reason in
+            # demand_stops` loop inside `run.writeback` that SHADOWED its
+            # own `label` parameter (fixed there too). Passing an explicit
+            # label here makes the run self-describing even if that bug
+            # ever came back.
+            label=f'{planner_run}-writeback',
         )
     except Exception as e:  # noqa: BLE001 — never break the dispatch hot path
         return {"error": str(e)}
