@@ -191,6 +191,55 @@
         "secrets from .env only"
       ],
       "apply_allowed": "finder and ingest only"
+    },
+    "WP10": {
+      "wp": "WP10",
+      "title": "SendingProvider interface + InstantlyProvider (refactor only, zero behaviour change)",
+      "process_files": [
+        "context/process/10-smartlead-migration.md",
+        "context/process/06-instantly-dispatch.md",
+        "context/process/decisions.md",
+        "context/process/e2e-tests.md"
+      ],
+      "scope": "Package 1 of context/process/10-smartlead-migration.md. Put an interface between tools/ingest and the sending platform, with ONE implementation (today's Instantly client) behind it, and prove nothing changed. NO Smartlead code in this package and no network call to Smartlead. (1) New tools/ingest/provider.py: the frozen dataclasses Variant(subject, body, disabled), Step(delay_after_days, variants), Account(email, from_name, healthy, daily_limit, warmed, bcc, raw), Schedule, Campaign(id, name, status, steps, senders, bcc, text_only, unsubscribe_header, link_tracking, open_tracking, schedule, raw), Event(name, email, campaign_id, event_id, interest, raw); the tuple SEND_EVENTS (the eight names today's events.INSTANTLY_EVENTS carries, moved here unchanged and re-exported from events.py); the SendingProvider Protocol with the methods listed in section 2.1 of the design doc (campaign, campaigns, create_campaign, rename_campaign, update_campaign, activate, set_sequence, accounts, assign_accounts, add_lead, campaigns_holding, pause_lead, unsubscribe_lead, analytics, lead_cap, verify_webhook, normalise_event); and a factory provider.get(dry_run=...) selecting on SENDING_PROVIDER in the environment, defaulting to instantly. Campaign.status is our OWN normalised vocabulary - draft, active, paused, completed, stopped, unhealthy, unknown - and Step.delay_after_days is ALWAYS our after-semantics (days to wait AFTER this step, last step 0), because preflight.delays_ok must never learn which vendor is behind it. Nothing in provider.py touches the network. (2) New tools/ingest/instantly.py: class Instantly moves here verbatim, renamed InstantlyProvider with Instantly kept as an alias, plus thin adapters that build Campaign/Account/Event out of the raw dicts it already fetches (status ints 0/1/2/3/4/-99/-1/-2 -> our words via preflight.STATUS_NAME; sequences[0].steps[].delay -> Step.delay_after_days unchanged; bcc_list -> Campaign.bcc; email_list -> Campaign.senders; accounts' first_name+last_name -> Account.from_name). dispatch.py re-exports Instantly so every existing import keeps working. (3) Call sites take a provider instead of a client, keeping a deprecated instantly= alias for one wave: Dispatcher.__init__, preflight.fetch_campaigns/fetch_accounts/fetch_membership/fetch_lead_cap/check_campaigns/check_leads, instantly_setup.configure/main, campaign_reconcile.apply_actions/main, instantly_leads_cleanup.CleanupClient, deploy/lambda_handler.run_dispatch_job. preflight.judge_campaign and judge_batch now judge the Campaign dataclass rather than a raw dict - this is the whole point of the package and the only signature change inside the judges. (4) dispatch.execute's Draft test becomes status == 'draft' instead of status == 0; report gains report['provider'] = provider.name; report['already_in_instantly'] is ALSO written as report['already_in_campaign'] (both keys, same value, for one wave) and tools/planner/loop.py reads either. (5) reasons.py gains 'preflight:in_campaign' beside 'preflight:in_instantly' and PREFLIGHT_CODE maps both; no code is removed from the closed vocabulary, so historical run reports still parse. (6) New tools/ingest/test_provider.py: fixtures only, no network - one case per adapter proving a recorded Instantly campaign dict becomes the expected Campaign (delays, bcc, senders, status word, copy variables), one proving Campaign.status covers every int in preflight.STATUS_NAME, one proving the factory refuses an unknown SENDING_PROVIDER rather than defaulting silently. THE ACCEPTANCE BAR IS ZERO BEHAVIOUR CHANGE: a dry dispatch execute on the current routing must produce a report identical to the last pre-refactor run field for field except timestamps and the two new keys.",
+      "files_allowed": [
+        "tools/ingest/provider.py",
+        "tools/ingest/instantly.py",
+        "tools/ingest/test_provider.py",
+        "tools/ingest/dispatch.py",
+        "tools/ingest/preflight.py",
+        "tools/ingest/instantly_setup.py",
+        "tools/ingest/campaign_reconcile.py",
+        "tools/ingest/instantly_leads_cleanup.py",
+        "tools/ingest/events.py",
+        "tools/ingest/reasons.py",
+        "tools/ingest/deploy/lambda_handler.py",
+        "tools/planner/loop.py",
+        "tools/ingest/CLAUDE.md"
+      ],
+      "acceptance": [
+        "cd /Users/lukaeric/.superset/projects/gtm-hub && python3 -m tools.ingest.test_provider",
+        "cd /Users/lukaeric/.superset/projects/gtm-hub && python3 -m tools.ingest.test_ingest",
+        "cd /Users/lukaeric/.superset/projects/gtm-hub && python3 -m tools.ingest.test_preflight",
+        "cd /Users/lukaeric/.superset/projects/gtm-hub && python3 -m tools.ingest.instantly_setup --selftest",
+        "cd /Users/lukaeric/.superset/projects/gtm-hub && python3 -m tools.ingest.campaign_reconcile --selftest",
+        "cd /Users/lukaeric/.superset/projects/gtm-hub && python3 -m tools.ingest.instantly_leads_cleanup --selftest",
+        "cd /Users/lukaeric/.superset/projects/gtm-hub && python3 -m tools.ingest.events --selftest",
+        "cd /Users/lukaeric/.superset/projects/gtm-hub && python3 -m tools.planner.test_loop",
+        "cd /Users/lukaeric/.superset/projects/gtm-hub && set -a && . ./.env && set +a && python3 -m tools.ingest.dispatch execute \"$(ls -t tools/planner/runs/*-routing.json | head -1)\" --label wp10-parity && ls -t tools/ingest/runs/ | head -1"
+      ],
+      "constraints": [
+        "never pass --apply",
+        "no Smartlead code, no Smartlead network call, no Smartlead account",
+        "no Instantly writes of any kind: no create, no rename, no PATCH, no activate, no lead delete",
+        "zero behaviour change is the bar: the wp10-parity report must match the last pre-refactor dry run field for field except timestamps, report['provider'] and report['already_in_campaign']",
+        "no reason code is removed from reasons.py, only added",
+        "keep `instantly=` and the name `Instantly` working as aliases for one wave",
+        "tests never call a live vendor",
+        "stdlib only",
+        "secrets from .env only"
+      ],
+      "apply_allowed": false
     }
   }
 }
