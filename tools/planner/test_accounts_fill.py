@@ -188,9 +188,12 @@ def test_pick_accounts_reasons_and_flags_and_ordering() -> None:
     check("acct-thin refill detail: 2 emailable in 2 slices",
           (refill[0]['benched_emailable'], refill[0]['distinct_slices']), (2, 2))
 
-    # oldest-last-touch-first: re-run with room for one spare and confirm
-    # the OLDER touch (spare-1, touched 2026-06-07) wins the last slot over
-    # the newer one (spare-2, touched 2026-06-17).
+    # spare-1 and spare-2 TIE on benched count (1 each) — this is the
+    # recency tie-break, not the primary sort (see
+    # test_pick_accounts_new_order_ranks_bench_over_recency below for that):
+    # re-run with room for one spare and confirm the OLDER touch (spare-1,
+    # touched 2026-08-20) wins the last slot over the newer one (spare-2,
+    # touched 2026-08-24).
     ledger2 = Ledger('planner_test_order', vocabulary=REASONS, flag_vocabulary=FLAGS)
     stage2 = ledger2.stage('accounts')
     picked2, _ = pick_accounts(attio, 8, today=TODAY, stage=stage2)
@@ -198,6 +201,112 @@ def test_pick_accounts_reasons_and_flags_and_ordering() -> None:
     picked_ids2 = {p.record_id for p in picked2}
     check("one more slot picks the OLDER-touched spare", 'acct-spare-1' in picked_ids2, True)
     check("the NEWER-touched spare still waits", 'acct-spare-2' in picked_ids2, False)
+
+
+def _order_company(rid: str, domain: str) -> dict:
+    return {'id': {'record_id': rid}, 'values': {
+        'name': [{'value': rid}],
+        'niche': [{'option': {'title': 'Property Management'}}],
+        'employee_range': [{'option': {'title': '11-50'}}],
+        'sub_niche': [],
+        'domains': [{'domain': domain}],
+        'account_status': [], 'do_not_contact': [], 'sweep_state': [],
+    }}
+
+
+def _order_person(rid: str, company_rid: str, slice_value: str) -> dict:
+    return {'id': {'record_id': rid}, 'values': {
+        'name': [{'first_name': 'X', 'last_name': 'Y', 'full_name': 'X Y'}],
+        'company': [{'target_object': 'companies', 'target_record_id': company_rid}],
+        'target_level': [{'option': {'title': 'L2'}}],
+        'slice': [{'value': slice_value}],
+        'email_addresses': [{'email_address': f'{rid}@example.com'}],
+        'email_verification': [{'option': {'title': 'Verified'},
+                                'active_from': '2026-09-15T00:00:00.000000000Z'}],
+        'do_not_contact': [], 'contact_status': [],
+    }}
+
+
+def _order_enrollment(rid: str, company_rid: str, person_rid: str, last_contacted: str) -> dict:
+    return {'id': {'record_id': rid}, 'values': {
+        'company': [{'target_object': 'companies', 'target_record_id': company_rid}],
+        'person': [{'target_object': 'people', 'target_record_id': person_rid}],
+        'campaign_name': [{'value': 'Ops/l2/manager/11-250/owner-reporting'}],
+        'last_contacted': [{'value': last_contacted}],
+        'ended_date': [], 'interest_status': [],
+    }}
+
+
+def test_pick_accounts_new_order_ranks_bench_over_recency() -> None:
+    """The 2026-09-15 fix, isolated from the shared fixture universe so the
+    counts are unambiguous: bench depth is the PRIMARY sort, oldest
+    last-touch only the tie-break.
+
+    Four synthetic accounts, none of them sharing the big fixture's people
+    or enrollments:
+
+      - `acct-case1-new`: touched 2026-08-20 (Available — see the module's
+        cooldown math), 3 benched people.
+      - `acct-case1-old`: never touched, 1 benched person — standing in for
+        "old, almost empty" (a literal ZERO can't reach this function; see
+        `pick_accounts`'s own docstring for why `account_state` forces a
+        truly empty Available account to Exhausted first).
+      - `acct-case2-old`: touched 2026-02-01 (older than case1-new), 2
+        benched people.
+      - `acct-case2-new`: touched 2026-08-20 (same date as case1-new, i.e.
+        "new" relative to case2-old), 1 benched person.
+
+    Case 1 is the actual regression: under the OLD oldest-last-touch-first
+    rule, `acct-case1-old` (never touched) would have sorted before
+    `acct-case1-new` (touched), exactly the dry-day defect. Case 2 checks
+    the same rule the other way round — more bench wins even when the
+    richer account is ALSO the older one — so the fix isn't "recency lost,"
+    it's "bench count is what's being sorted on now."
+    """
+    old_never = _order_company('acct-case1-old', 'case1old.example.com')
+    new_rich = _order_company('acct-case1-new', 'case1new.example.com')
+    old_rich = _order_company('acct-case2-old', 'case2old.example.com')
+    new_thin = _order_company('acct-case2-new', 'case2new.example.com')
+    companies = [old_never, new_rich, old_rich, new_thin]
+
+    people = (
+        [_order_person(f'p-case1-old-{i}', 'acct-case1-old', 'Ops/L2/content') for i in range(1)]
+        + [_order_person(f'p-case1-new-{i}', 'acct-case1-new', f'Ops/L2/content/{i}')
+           for i in range(3)]
+        + [_order_person(f'p-case2-old-{i}', 'acct-case2-old', f'Ops/L2/content/{i}')
+           for i in range(2)]
+        + [_order_person(f'p-case2-new-{i}', 'acct-case2-new', 'Ops/L2/content') for i in range(1)]
+    )
+    enrollments = [
+        _order_enrollment('enr-case1-new', 'acct-case1-new', 'p-case1-new-0', '2026-08-20'),
+        _order_enrollment('enr-case2-old', 'acct-case2-old', 'p-case2-old-0', '2026-02-01'),
+        _order_enrollment('enr-case2-new', 'acct-case2-new', 'p-case2-new-0', '2026-08-20'),
+    ]
+
+    ids = [Attio.record_id(c) for c in companies]
+    people_by_company = {cid: [] for cid in ids}
+    for p in people:
+        for e in (p.get('values') or {}).get('company') or []:
+            people_by_company[e['target_record_id']].append(p)
+    enrollments_by_company = {cid: [] for cid in ids}
+    for e in enrollments:
+        for c in (e.get('values') or {}).get('company') or []:
+            enrollments_by_company[c['target_record_id']].append(e)
+
+    ledger = Ledger('planner_test_order2', vocabulary=REASONS, flag_vocabulary=FLAGS)
+    stage = ledger.stage('accounts')
+    picked, _ = pick_accounts(None, 4, today=TODAY, stage=stage,
+                              universe=(companies, people_by_company, enrollments_by_company))
+    stage.balance()
+
+    order = [p.record_id for p in picked]
+    check("all 4 synthetic accounts pass (none over batch)", len(order), 4)
+    check("case 1: recently-touched 3-benched outranks never-touched 1-benched",
+          order.index('acct-case1-new') < order.index('acct-case1-old'), True)
+    check("case 2: old 2-benched outranks new 1-benched",
+          order.index('acct-case2-old') < order.index('acct-case2-new'), True)
+    check("bench count is the primary key: full order is new(3), old(2), old(1), new(1)",
+          order, ['acct-case1-new', 'acct-case2-old', 'acct-case1-old', 'acct-case2-new'])
 
 
 def test_benched_emailable() -> None:
@@ -557,6 +666,7 @@ TESTS = [
     test_fill_relanes_a_never_worked_person_with_a_baked_in_slice,
     test_fill_derives_slice_when_blank,
     test_pick_accounts_reasons_and_flags_and_ordering,
+    test_pick_accounts_new_order_ranks_bench_over_recency,
     test_benched_emailable,
     test_fill_comprehensive_run,
     test_fill_no_lane_demand_isolated,

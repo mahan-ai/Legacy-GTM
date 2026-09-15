@@ -159,23 +159,49 @@ def pick_accounts(attio, n: int, *, today: date, stage, universe=None
          skipped here always agree).
       2. no bare domain on `domains`  -> `accounts:no_domain`.
 
-    Survivors are ordered OLDEST LAST-TOUCH FIRST:
+    Survivors are ordered to fill people, not to visit accounts (fixed
+    2026-09-15, the dry-day defect): the daily KPI is met by pushing PEOPLE
+    into campaigns, and a 25-account batch spent on accounts with almost no
+    bench wastes the entire batch on refill instead. So the order is:
 
-        key = (view.last_send is not None, view.last_send or date.min, rid)
+        key = (count == 0, -count,
+               view.last_send is not None, view.last_send or date.min, rid)
 
-    so a never-touched account (nothing to compare) sorts before any
-    touched one, and ties break on record id. There is no `last_touched`
-    field on companies in this workspace (verified 2026-09-15) —
-    `AccountView.last_send`, derived from the enrollment rows, IS the last
-    touch; nothing here invents a field account_state doesn't already
-    expose.
+    i.e. accounts with at least one benched emailable person (`count`, from
+    `benched_emailable`) sort before accounts with none, ranked by MORE
+    benched people first; oldest last-touch is only the TIE-BREAKER within
+    each of those two bands (a never-touched account, having nothing to
+    compare, still sorts before any touched one at the same count). The
+    2026-09-15 dry run picked 25 untouched, almost-empty imports (38 benched
+    total) ahead of 150 accounts the finder had just filled with 4+ benched
+    people each, purely because "untouched" beat "touched today" under the
+    old oldest-last-touch-first rule — this key fixes that by making bench
+    depth the primary sort, recency the tie-break.
+
+    A `count == 0` survivor cannot actually occur through this function
+    today: `account_state.account_view` forces zero-emailable accounts to
+    Exhausted before they ever read Available, so they stop at step 1
+    above and never reach this ordering at all. The `count == 0` band in
+    the key is kept anyway — cheap, and it is exactly the accounts that
+    would be pure refill candidates (see below) if that invariant ever
+    changed; `test_pick_accounts_new_order_ranks_bench_over_recency`
+    exercises the ranking directly rather than assuming the invariant holds
+    forever.
+
+    There is no `last_touched` field on companies in this workspace
+    (verified 2026-09-15) — `AccountView.last_send`, derived from the
+    enrollment rows, IS the last touch; nothing here invents a field
+    account_state doesn't already expose.
 
     The first `n` survivors pass; every remaining survivor stops
     `accounts:over_batch`. For each PICKED account, `benched_emailable` runs
-    for free (its people and enrollments are already in hand): fewer than 4
+    for free (its people and enrollments are already in hand, and its count
+    is exactly what the ordering above already needed): fewer than 4
     distinct slices flags `accounts:refill_needed` and the account is
     appended to `refill_candidates`, the hand-off list `tools/finder`
-    consumes. An account with ZERO emailable people never reaches this
+    consumes — unaffected by the new order, which only changes WHICH
+    accounts land in the first `n`, never how a picked account's own bench
+    is judged. An account with ZERO emailable people never reaches this
     function at all — `account_state.account_view` already reads that as
     Exhausted, and it stops at step 1.
     """
@@ -185,7 +211,7 @@ def pick_accounts(attio, n: int, *, today: date, stage, universe=None
 
     stage.arrive(companies)
 
-    survivors: list[tuple[dict, list[dict], list[dict], object]] = []
+    survivors: list[tuple[dict, list[dict], list[dict], object, int, int, list[str]]] = []
     for company in companies:
         rid = Attio.record_id(company)
         people = people_by_company.get(rid, [])
@@ -197,22 +223,23 @@ def pick_accounts(attio, n: int, *, today: date, stage, universe=None
         if _account_domain(company) is None:
             stage.stop(rid, 'accounts:no_domain')
             continue
-        survivors.append((company, people, enrollments, view))
+        count, distinct, slices = benched_emailable(people, view)
+        survivors.append((company, people, enrollments, view, count, distinct, slices))
 
     survivors.sort(key=lambda row: (
+        row[4] == 0, -row[4],
         row[3].last_send is not None, row[3].last_send or date.min, Attio.record_id(row[0]),
     ))
 
     picked: list[AccountPick] = []
     refill_candidates: list[dict] = []
-    for index, (company, people, enrollments, view) in enumerate(survivors):
+    for index, (company, people, enrollments, view, count, distinct, slices) in enumerate(survivors):
         rid = Attio.record_id(company)
         if index >= n:
             stage.stop(rid, 'accounts:over_batch')
             continue
 
         stage.pass_on(rid)
-        count, distinct, slices = benched_emailable(people, view)
         pick = AccountPick(
             record_id=rid,
             name=Attio.value(company, 'name'),
