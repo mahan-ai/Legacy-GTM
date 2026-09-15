@@ -1,0 +1,938 @@
+{
+ "tool": "campaign_reconcile",
+ "run_id": "2026-09-15-campaign-reconcile-check-3",
+ "label": "campaign-reconcile-check-3",
+ "started": "2026-09-15T06:08:21Z",
+ "ended": "2026-09-15T06:08:24Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "table",
+   "arrived": 35,
+   "passed": 35,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "match",
+   "arrived": 35,
+   "passed": 35,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "check",
+   "arrived": 35,
+   "passed": 32,
+   "stopped": [
+    {
+     "id": "row37:content/Ops/L2/Manager/11-250/content",
+     "reason": "check:copy_pending",
+     "detail": "sequences still carry the placeholder"
+    },
+    {
+     "id": "row38:content/Leasing/L2/Manager/11-250/content",
+     "reason": "check:copy_pending",
+     "detail": "sequences still carry the placeholder"
+    },
+    {
+     "id": "row39:content/Maintenance/L2/Coordinator/11-250/content",
+     "reason": "check:copy_pending",
+     "detail": "sequences still carry the placeholder"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "orphans",
+   "arrived": 49,
+   "passed": 49,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.001,
+  "by_stage": {
+   "table": 0.0,
+   "match": 0.0,
+   "check": 0.001,
+   "orphans": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "sheet": {
+   "id": "1kQGmoW1n1RA4n_nzf9867MzVTI272-hhx_TMU48no90",
+   "tab": "Campaigns",
+   "rows": 35,
+   "blank_rows": 3,
+   "bad_rows": 0
+  },
+  "plan": [
+   {
+    "row": 2,
+    "name": "sales/Ops/L4/Owner/11-250/owner-reporting",
+    "action": "unchanged",
+    "tab_id": "5e2a4bb7-d598-4623-b6c0-e67f6c65db74",
+    "resolved_id": "5e2a4bb7-d598-4623-b6c0-e67f6c65db74",
+    "current_name": "sales/Ops/L4/Owner/11-250/owner-reporting",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "location"
+    ]
+   },
+   {
+    "row": 3,
+    "name": "sales/Ops/L4/Owner/11-250/triage-escalation",
+    "action": "unchanged",
+    "tab_id": "a49f2323-90f7-4ff1-bf80-1bd3b821fc03",
+    "resolved_id": "a49f2323-90f7-4ff1-bf80-1bd3b821fc03",
+    "current_name": "sales/Ops/L4/Owner/11-250/triage-escalation",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "location"
+    ]
+   },
+   {
+    "row": 4,
+    "name": "sales/Leasing/L4/Owner/11-250/owner-report",
+    "action": "unchanged",
+    "tab_id": "8cfb6e31-c848-44f8-a4e7-660d4c6cee86",
+    "resolved_id": "8cfb6e31-c848-44f8-a4e7-660d4c6cee86",
+    "current_name": "sales/Leasing/L4/Owner/11-250/owner-report",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "live": "TRUE",
+    "required_vars": []
+   },
+   {
+    "row": 5,
+    "name": "sales/Leasing/L4/Owner/11-250/speed-to-lead",
+    "action": "unchanged",
+    "tab_id": "4c196d5b-77aa-4e4f-b2ba-9ed5c3947b09",
+    "resolved_id": "4c196d5b-77aa-4e4f-b2ba-9ed5c3947b09",
+    "current_name": "sales/Leasing/L4/Owner/11-250/speed-to-lead",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "live": "TRUE",
+    "required_vars": []
+   },
+   {
+    "row": 6,
+    "name": "sales/Leasing/L4/Owner/11-250/applicant-screening",
+    "action": "unchanged",
+    "tab_id": "c290424d-f395-432c-96a9-581fe99afb36",
+    "resolved_id": "c290424d-f395-432c-96a9-581fe99afb36",
+    "current_name": "sales/Leasing/L4/Owner/11-250/applicant-screening",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "live": "TRUE",
+    "required_vars": []
+   },
+   {
+    "row": 7,
+    "name": "sales/Maintenance/L4/Owner/11-250/omnichannel-triage",
+    "action": "unchanged",
+    "tab_id": "28d5ec8d-3c63-48f1-b9e8-f2d395ddab4b",
+    "resolved_id": "28d5ec8d-3c63-48f1-b9e8-f2d395ddab4b",
+    "current_name": "sales/Maintenance/L4/Owner/11-250/omnichannel-triage",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "live": "TRUE",
+    "required_vars": []
+   },
+   {
+    "row": 8,
+    "name": "sales/Maintenance/L4/Owner/11-250/vendor-follow-up",
+    "action": "unchanged",
+    "tab_id": "ef070fdd-96f6-4f8f-87ad-8594df7f0bd2",
+    "resolved_id": "ef070fdd-96f6-4f8f-87ad-8594df7f0bd2",
+    "current_name": "sales/Maintenance/L4/Owner/11-250/vendor-follow-up",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "live": "TRUE",
+    "required_vars": []
+   },
+   {
+    "row": 9,
+    "name": "sales/Maintenance/L4/Owner/11-250/invoice-intake",
+    "action": "unchanged",
+    "tab_id": "20923531-a7ab-4414-be72-09d1dece9ddf",
+    "resolved_id": "20923531-a7ab-4414-be72-09d1dece9ddf",
+    "current_name": "sales/Maintenance/L4/Owner/11-250/invoice-intake",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "live": "TRUE",
+    "required_vars": []
+   },
+   {
+    "row": 10,
+    "name": "sales/Ops/L3/Head/11-250/owner-reporting",
+    "action": "unchanged",
+    "tab_id": "f82b0b6c-949b-41e0-ae1f-52d7dcf40da8",
+    "resolved_id": "f82b0b6c-949b-41e0-ae1f-52d7dcf40da8",
+    "current_name": "sales/Ops/L3/Head/11-250/owner-reporting",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "location"
+    ]
+   },
+   {
+    "row": 11,
+    "name": "sales/Ops/L3/Head/11-250/triage-escalation",
+    "action": "unchanged",
+    "tab_id": "e291b272-b702-4d7d-aea0-65c7402bd079",
+    "resolved_id": "e291b272-b702-4d7d-aea0-65c7402bd079",
+    "current_name": "sales/Ops/L3/Head/11-250/triage-escalation",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "location"
+    ]
+   },
+   {
+    "row": 12,
+    "name": "sales/Leasing/L3/Head/11-250/owner-report",
+    "action": "unchanged",
+    "tab_id": "46c7c60e-d157-49e6-a834-d91f6ca1f383",
+    "resolved_id": "46c7c60e-d157-49e6-a834-d91f6ca1f383",
+    "current_name": "sales/Leasing/L3/Head/11-250/owner-report",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "personalization",
+     "location"
+    ]
+   },
+   {
+    "row": 13,
+    "name": "sales/Leasing/L3/Head/11-250/speed-to-lead",
+    "action": "unchanged",
+    "tab_id": "271a6666-b062-481a-9524-d3e241accf0b",
+    "resolved_id": "271a6666-b062-481a-9524-d3e241accf0b",
+    "current_name": "sales/Leasing/L3/Head/11-250/speed-to-lead",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "location"
+    ]
+   },
+   {
+    "row": 14,
+    "name": "sales/Leasing/L3/Head/11-250/applicant-screening",
+    "action": "unchanged",
+    "tab_id": "432d5ef7-f9ec-45d6-acab-c68a82bc2bbd",
+    "resolved_id": "432d5ef7-f9ec-45d6-acab-c68a82bc2bbd",
+    "current_name": "sales/Leasing/L3/Head/11-250/applicant-screening",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "location"
+    ]
+   },
+   {
+    "row": 15,
+    "name": "sales/Maintenance/L3/Head/11-250/omnichannel-triage",
+    "action": "unchanged",
+    "tab_id": "c7680451-eb9c-4c10-9313-3b5c967cabd8",
+    "resolved_id": "c7680451-eb9c-4c10-9313-3b5c967cabd8",
+    "current_name": "sales/Maintenance/L3/Head/11-250/omnichannel-triage",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "location"
+    ]
+   },
+   {
+    "row": 16,
+    "name": "sales/Maintenance/L3/Head/11-250/vendor-follow-up",
+    "action": "unchanged",
+    "tab_id": "8d2e2e4f-c17a-45e4-a362-41f89207ddb1",
+    "resolved_id": "8d2e2e4f-c17a-45e4-a362-41f89207ddb1",
+    "current_name": "sales/Maintenance/L3/Head/11-250/vendor-follow-up",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "location"
+    ]
+   },
+   {
+    "row": 17,
+    "name": "sales/Maintenance/L3/Head/11-250/invoice-intake",
+    "action": "unchanged",
+    "tab_id": "d6a65a8e-531b-4f27-8f40-f8c1aff16dbd",
+    "resolved_id": "d6a65a8e-531b-4f27-8f40-f8c1aff16dbd",
+    "current_name": "sales/Maintenance/L3/Head/11-250/invoice-intake",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "location"
+    ]
+   },
+   {
+    "row": 18,
+    "name": "sales/Ops/L2/Manager/11-250/owner-reporting",
+    "action": "unchanged",
+    "tab_id": "de1410eb-72f9-4cc8-a6e8-5cb3f9e6a7fd",
+    "resolved_id": "de1410eb-72f9-4cc8-a6e8-5cb3f9e6a7fd",
+    "current_name": "sales/Ops/L2/Manager/11-250/owner-reporting",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "live": "TRUE",
+    "required_vars": []
+   },
+   {
+    "row": 19,
+    "name": "sales/Ops/L2/Manager/11-250/triage-escalation",
+    "action": "unchanged",
+    "tab_id": "4b82a01f-04b7-4a3b-85db-b2b318d9c8f3",
+    "resolved_id": "4b82a01f-04b7-4a3b-85db-b2b318d9c8f3",
+    "current_name": "sales/Ops/L2/Manager/11-250/triage-escalation",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "live": "TRUE",
+    "required_vars": []
+   },
+   {
+    "row": 20,
+    "name": "sales/Leasing/L2/Manager/11-250/owner-report",
+    "action": "unchanged",
+    "tab_id": "63578018-9440-4990-8a2b-2dc9c0257c34",
+    "resolved_id": "63578018-9440-4990-8a2b-2dc9c0257c34",
+    "current_name": "sales/Leasing/L2/Manager/11-250/owner-report",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "personalization",
+     "location"
+    ]
+   },
+   {
+    "row": 21,
+    "name": "sales/Leasing/L2/Manager/11-250/speed-to-lead",
+    "action": "unchanged",
+    "tab_id": "605e5bfd-260c-4c71-89c2-f1be08fb03a7",
+    "resolved_id": "605e5bfd-260c-4c71-89c2-f1be08fb03a7",
+    "current_name": "sales/Leasing/L2/Manager/11-250/speed-to-lead",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "location"
+    ]
+   },
+   {
+    "row": 22,
+    "name": "sales/Leasing/L2/Manager/11-250/applicant-screening",
+    "action": "unchanged",
+    "tab_id": "214f94eb-f26a-4e87-a3a1-e99ab68e5af2",
+    "resolved_id": "214f94eb-f26a-4e87-a3a1-e99ab68e5af2",
+    "current_name": "sales/Leasing/L2/Manager/11-250/applicant-screening",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "location"
+    ]
+   },
+   {
+    "row": 23,
+    "name": "sales/Maintenance/L2/Coordinator/11-250/omnichannel-triage",
+    "action": "unchanged",
+    "tab_id": "c40f9808-dc8e-4353-9221-34dc782d2908",
+    "resolved_id": "c40f9808-dc8e-4353-9221-34dc782d2908",
+    "current_name": "sales/Maintenance/L2/Coordinator/11-250/omnichannel-triage",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "location"
+    ]
+   },
+   {
+    "row": 24,
+    "name": "sales/Maintenance/L2/Coordinator/11-250/vendor-follow-up",
+    "action": "unchanged",
+    "tab_id": "430b8fd6-a128-448b-b911-d4b03cb2dfb4",
+    "resolved_id": "430b8fd6-a128-448b-b911-d4b03cb2dfb4",
+    "current_name": "sales/Maintenance/L2/Coordinator/11-250/vendor-follow-up",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "location"
+    ]
+   },
+   {
+    "row": 25,
+    "name": "sales/Maintenance/L2/Coordinator/11-250/invoice-intake",
+    "action": "unchanged",
+    "tab_id": "1eb321b2-6b74-4762-93ff-4e6ee4331b74",
+    "resolved_id": "1eb321b2-6b74-4762-93ff-4e6ee4331b74",
+    "current_name": "sales/Maintenance/L2/Coordinator/11-250/invoice-intake",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "location"
+    ]
+   },
+   {
+    "row": 27,
+    "name": "podcast/L4/Owner/11-250/podcast",
+    "action": "unchanged",
+    "tab_id": "67ddb0cb-0c08-4829-a05d-6a653f47fe83",
+    "resolved_id": "67ddb0cb-0c08-4829-a05d-6a653f47fe83",
+    "current_name": "podcast/L4/Owner/11-250/podcast",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "outreach_hook"
+    ]
+   },
+   {
+    "row": 28,
+    "name": "podcast/Ops/L3/Head/11-250/podcast",
+    "action": "unchanged",
+    "tab_id": "58162844-f7ae-4246-8c18-20d3bfa84af9",
+    "resolved_id": "58162844-f7ae-4246-8c18-20d3bfa84af9",
+    "current_name": "podcast/Ops/L3/Head/11-250/podcast",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "outreach_hook"
+    ]
+   },
+   {
+    "row": 29,
+    "name": "podcast/Leasing/L3/Head/11-250/podcast",
+    "action": "unchanged",
+    "tab_id": "32693888-60f2-4b9e-8a73-1c184c7fcb73",
+    "resolved_id": "32693888-60f2-4b9e-8a73-1c184c7fcb73",
+    "current_name": "podcast/Leasing/L3/Head/11-250/podcast",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "outreach_hook"
+    ]
+   },
+   {
+    "row": 30,
+    "name": "podcast/Maintenance/L3/Head/11-250/podcast",
+    "action": "unchanged",
+    "tab_id": "24a9bb3d-546d-4e7e-815b-84751ddfd752",
+    "resolved_id": "24a9bb3d-546d-4e7e-815b-84751ddfd752",
+    "current_name": "podcast/Maintenance/L3/Head/11-250/podcast",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "outreach_hook"
+    ]
+   },
+   {
+    "row": 32,
+    "name": "mentorship/L4/Owner/11-250/mentorship",
+    "action": "unchanged",
+    "tab_id": "98fdb0d1-7236-499d-9efd-561041d30ee0",
+    "resolved_id": "98fdb0d1-7236-499d-9efd-561041d30ee0",
+    "current_name": "mentorship/L4/Owner/11-250/mentorship",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "outreach_hook"
+    ]
+   },
+   {
+    "row": 33,
+    "name": "mentorship/Ops/L3/Head/11-250/mentorship",
+    "action": "unchanged",
+    "tab_id": "864a1548-4ca1-4aab-ad33-07c66a9fd9cc",
+    "resolved_id": "864a1548-4ca1-4aab-ad33-07c66a9fd9cc",
+    "current_name": "mentorship/Ops/L3/Head/11-250/mentorship",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "outreach_hook"
+    ]
+   },
+   {
+    "row": 34,
+    "name": "mentorship/Leasing/L3/Head/11-250/mentorship",
+    "action": "unchanged",
+    "tab_id": "685fc04a-67be-4575-9474-d76a0549ef23",
+    "resolved_id": "685fc04a-67be-4575-9474-d76a0549ef23",
+    "current_name": "mentorship/Leasing/L3/Head/11-250/mentorship",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "outreach_hook"
+    ]
+   },
+   {
+    "row": 35,
+    "name": "mentorship/Maintenance/L3/Head/11-250/mentorship",
+    "action": "unchanged",
+    "tab_id": "5ba688c3-8168-4145-88e1-984cf8b85b92",
+    "resolved_id": "5ba688c3-8168-4145-88e1-984cf8b85b92",
+    "current_name": "mentorship/Maintenance/L3/Head/11-250/mentorship",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "outreach_hook"
+    ]
+   },
+   {
+    "row": 37,
+    "name": "content/Ops/L2/Manager/11-250/content",
+    "action": "unchanged",
+    "tab_id": "f512bfe2-8838-404f-9029-a79deeb25bd8",
+    "resolved_id": "f512bfe2-8838-404f-9029-a79deeb25bd8",
+    "current_name": "content/Ops/L2/Manager/11-250/content",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "companyName"
+    ]
+   },
+   {
+    "row": 38,
+    "name": "content/Leasing/L2/Manager/11-250/content",
+    "action": "unchanged",
+    "tab_id": "f824be26-62f7-40c0-ae37-021ac407e91f",
+    "resolved_id": "f824be26-62f7-40c0-ae37-021ac407e91f",
+    "current_name": "content/Leasing/L2/Manager/11-250/content",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "companyName"
+    ]
+   },
+   {
+    "row": 39,
+    "name": "content/Maintenance/L2/Coordinator/11-250/content",
+    "action": "unchanged",
+    "tab_id": "80460663-d84d-40a9-8275-62ccf1b60a6c",
+    "resolved_id": "80460663-d84d-40a9-8275-62ccf1b60a6c",
+    "current_name": "content/Maintenance/L2/Coordinator/11-250/content",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "live": "TRUE",
+    "required_vars": [
+     "firstName",
+     "companyName"
+    ]
+   }
+  ],
+  "check": [
+   {
+    "row": 2,
+    "name": "sales/Ops/L4/Owner/11-250/owner-reporting",
+    "id": "5e2a4bb7-d598-4623-b6c0-e67f6c65db74",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 3,
+    "name": "sales/Ops/L4/Owner/11-250/triage-escalation",
+    "id": "a49f2323-90f7-4ff1-bf80-1bd3b821fc03",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 4,
+    "name": "sales/Leasing/L4/Owner/11-250/owner-report",
+    "id": "8cfb6e31-c848-44f8-a4e7-660d4c6cee86",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 5,
+    "name": "sales/Leasing/L4/Owner/11-250/speed-to-lead",
+    "id": "4c196d5b-77aa-4e4f-b2ba-9ed5c3947b09",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 6,
+    "name": "sales/Leasing/L4/Owner/11-250/applicant-screening",
+    "id": "c290424d-f395-432c-96a9-581fe99afb36",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 7,
+    "name": "sales/Maintenance/L4/Owner/11-250/omnichannel-triage",
+    "id": "28d5ec8d-3c63-48f1-b9e8-f2d395ddab4b",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 8,
+    "name": "sales/Maintenance/L4/Owner/11-250/vendor-follow-up",
+    "id": "ef070fdd-96f6-4f8f-87ad-8594df7f0bd2",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 9,
+    "name": "sales/Maintenance/L4/Owner/11-250/invoice-intake",
+    "id": "20923531-a7ab-4414-be72-09d1dece9ddf",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 10,
+    "name": "sales/Ops/L3/Head/11-250/owner-reporting",
+    "id": "f82b0b6c-949b-41e0-ae1f-52d7dcf40da8",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 11,
+    "name": "sales/Ops/L3/Head/11-250/triage-escalation",
+    "id": "e291b272-b702-4d7d-aea0-65c7402bd079",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 12,
+    "name": "sales/Leasing/L3/Head/11-250/owner-report",
+    "id": "46c7c60e-d157-49e6-a834-d91f6ca1f383",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 13,
+    "name": "sales/Leasing/L3/Head/11-250/speed-to-lead",
+    "id": "271a6666-b062-481a-9524-d3e241accf0b",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 14,
+    "name": "sales/Leasing/L3/Head/11-250/applicant-screening",
+    "id": "432d5ef7-f9ec-45d6-acab-c68a82bc2bbd",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 15,
+    "name": "sales/Maintenance/L3/Head/11-250/omnichannel-triage",
+    "id": "c7680451-eb9c-4c10-9313-3b5c967cabd8",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 16,
+    "name": "sales/Maintenance/L3/Head/11-250/vendor-follow-up",
+    "id": "8d2e2e4f-c17a-45e4-a362-41f89207ddb1",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 17,
+    "name": "sales/Maintenance/L3/Head/11-250/invoice-intake",
+    "id": "d6a65a8e-531b-4f27-8f40-f8c1aff16dbd",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 18,
+    "name": "sales/Ops/L2/Manager/11-250/owner-reporting",
+    "id": "de1410eb-72f9-4cc8-a6e8-5cb3f9e6a7fd",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 19,
+    "name": "sales/Ops/L2/Manager/11-250/triage-escalation",
+    "id": "4b82a01f-04b7-4a3b-85db-b2b318d9c8f3",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 20,
+    "name": "sales/Leasing/L2/Manager/11-250/owner-report",
+    "id": "63578018-9440-4990-8a2b-2dc9c0257c34",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 21,
+    "name": "sales/Leasing/L2/Manager/11-250/speed-to-lead",
+    "id": "605e5bfd-260c-4c71-89c2-f1be08fb03a7",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 22,
+    "name": "sales/Leasing/L2/Manager/11-250/applicant-screening",
+    "id": "214f94eb-f26a-4e87-a3a1-e99ab68e5af2",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 23,
+    "name": "sales/Maintenance/L2/Coordinator/11-250/omnichannel-triage",
+    "id": "c40f9808-dc8e-4353-9221-34dc782d2908",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 24,
+    "name": "sales/Maintenance/L2/Coordinator/11-250/vendor-follow-up",
+    "id": "430b8fd6-a128-448b-b911-d4b03cb2dfb4",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 25,
+    "name": "sales/Maintenance/L2/Coordinator/11-250/invoice-intake",
+    "id": "1eb321b2-6b74-4762-93ff-4e6ee4331b74",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 27,
+    "name": "podcast/L4/Owner/11-250/podcast",
+    "id": "67ddb0cb-0c08-4829-a05d-6a653f47fe83",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 28,
+    "name": "podcast/Ops/L3/Head/11-250/podcast",
+    "id": "58162844-f7ae-4246-8c18-20d3bfa84af9",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 29,
+    "name": "podcast/Leasing/L3/Head/11-250/podcast",
+    "id": "32693888-60f2-4b9e-8a73-1c184c7fcb73",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 30,
+    "name": "podcast/Maintenance/L3/Head/11-250/podcast",
+    "id": "24a9bb3d-546d-4e7e-815b-84751ddfd752",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 32,
+    "name": "mentorship/L4/Owner/11-250/mentorship",
+    "id": "98fdb0d1-7236-499d-9efd-561041d30ee0",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 33,
+    "name": "mentorship/Ops/L3/Head/11-250/mentorship",
+    "id": "864a1548-4ca1-4aab-ad33-07c66a9fd9cc",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 34,
+    "name": "mentorship/Leasing/L3/Head/11-250/mentorship",
+    "id": "685fc04a-67be-4575-9474-d76a0549ef23",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 35,
+    "name": "mentorship/Maintenance/L3/Head/11-250/mentorship",
+    "id": "5ba688c3-8168-4145-88e1-984cf8b85b92",
+    "reason": "",
+    "detail": ""
+   },
+   {
+    "row": 37,
+    "name": "content/Ops/L2/Manager/11-250/content",
+    "id": "f512bfe2-8838-404f-9029-a79deeb25bd8",
+    "reason": "check:copy_pending",
+    "detail": "sequences still carry the placeholder"
+   },
+   {
+    "row": 38,
+    "name": "content/Leasing/L2/Manager/11-250/content",
+    "id": "f824be26-62f7-40c0-ae37-021ac407e91f",
+    "reason": "check:copy_pending",
+    "detail": "sequences still carry the placeholder"
+   },
+   {
+    "row": 39,
+    "name": "content/Maintenance/L2/Coordinator/11-250/content",
+    "id": "80460663-d84d-40a9-8275-62ccf1b60a6c",
+    "reason": "check:copy_pending",
+    "detail": "sequences still carry the placeholder"
+   }
+  ],
+  "orphans": [],
+  "ignored_campaigns": 14
+ }
+}

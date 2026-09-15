@@ -1,5 +1,7 @@
 # Content lane campaign copy, three step draft
 
+> **Status 2026-09-15:** the Campaign 1 (L2) copy below is loaded into the three live-flagged content campaigns (`content/Ops|Leasing|Maintenance/L2/…/content`), three subject-line variants on step 1, delays [3, 5, 0]. Campaign 2 (L3/L4) is unused: L3/L4 route to podcast and mentorship. Edit in Instantly or here and re-push before tonight's go.
+
 Status: DRAFT, awaiting Luka's approval
 Date: 2026-09-14
 Authority: `context/process/decisions.md` (WP0, "Authority for the swarm"),
