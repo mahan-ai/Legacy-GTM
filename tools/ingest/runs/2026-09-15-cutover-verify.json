@@ -1,0 +1,108 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-09-15-cutover-verify",
+ "label": "cutover-verify",
+ "started": "2026-09-15T23:25:41Z",
+ "ended": "2026-09-15T23:26:35Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "checklist",
+   "arrived": 10,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "Routing: 35/35 tab rows are one correctly named campaign",
+     "reason": "cutover:blocked_jay",
+     "detail": "routing 35/35; configured 0/35 (check:not_configured x35)"
+    },
+    {
+     "id": "Fleet: mailboxes pool-ready with BCC",
+     "reason": "cutover:blocked_jay",
+     "detail": "0 of 0 mailboxes pool-ready with BCC (need >= 10)"
+    },
+    {
+     "id": "SLACK_WEBHOOK_URL set (.env and the Lambda)",
+     "reason": "cutover:blocked_luka",
+     "detail": "SLACK_WEBHOOK_URL not set in .env \u2014 create at api.slack.com/apps -> Incoming Webhooks"
+    },
+    {
+     "id": "Cutover go recorded in loop-ledger.md",
+     "reason": "cutover:blocked_luka",
+     "detail": "no loop-ledger.md line dated 2026-09-15 recording the cutover go"
+    },
+    {
+     "id": "Mailbox warmup age (>= 14 days)",
+     "reason": "cutover:blocked_jay",
+     "detail": "0 of 0 mailboxes have >= 14 days warmup; no warmup stats available"
+    }
+   ],
+   "flags": [],
+   "seconds": 54.486
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 54.486,
+  "by_stage": {
+   "checklist": 54.486
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "checklist": [
+   {
+    "item": "SENDING_PROVIDER=smartlead in .env and the Lambda",
+    "status": "ok",
+    "detail": "SENDING_PROVIDER=smartlead in both .env and the Lambda"
+   },
+   {
+    "item": "Attio schema: 0 missing",
+    "status": "ok",
+    "detail": "12 attributes, 26 options present, 0 missing"
+   },
+   {
+    "item": "Routing: 35/35 tab rows are one correctly named campaign",
+    "status": "blocked_jay",
+    "detail": "routing 35/35; configured 0/35 (check:not_configured x35)"
+   },
+   {
+    "item": "Fleet: mailboxes pool-ready with BCC",
+    "status": "blocked_jay",
+    "detail": "0 of 0 mailboxes pool-ready with BCC (need >= 10)"
+   },
+   {
+    "item": "Webhook subscription live with real deliveries",
+    "status": "ok",
+    "detail": "webhook 855794 configured correctly, 1 deliveries in the last 24h"
+   },
+   {
+    "item": "sweep_completed scheduled",
+    "status": "ok",
+    "detail": "daily-loop step 0"
+   },
+   {
+    "item": "Instantly export archived",
+    "status": "ok",
+    "detail": "14 files archived in /Users/lukaeric/.superset/projects/gtm-hub/context/research/data/instantly-exports/_manifest.json"
+   },
+   {
+    "item": "SLACK_WEBHOOK_URL set (.env and the Lambda)",
+    "status": "blocked_luka",
+    "detail": "SLACK_WEBHOOK_URL not set in .env \u2014 create at api.slack.com/apps -> Incoming Webhooks"
+   },
+   {
+    "item": "Cutover go recorded in loop-ledger.md",
+    "status": "blocked_luka",
+    "detail": "no loop-ledger.md line dated 2026-09-15 recording the cutover go"
+   },
+   {
+    "item": "Mailbox warmup age (>= 14 days)",
+    "status": "blocked_jay",
+    "detail": "0 of 0 mailboxes have >= 14 days warmup; no warmup stats available"
+   }
+  ]
+ },
+ "go": false
+}

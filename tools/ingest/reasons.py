@@ -485,18 +485,32 @@ SWEEP_FLAGS = {
 }
 
 # ---------------------------------------------------------------- cutover (WP15)
-# The go-checklist report U4 prints (`tools/ingest/runs/<date>-cutover-
-# checklist.json`) is not a ledger stage over rows — it is one row per
-# checklist item — but every item still needs a closed reason for why it
-# isn't `ok`, per the same law as everything else in this file. Kept out of
-# REASONS/FLAGS for the same reason EVENT_REASONS, SMOKE_REASONS,
-# FLEET_REASONS and SWEEP_REASONS are: test_ledger.test_vocabulary_shape
-# pins REASONS' keys to INGEST_STAGES | DISPATCH_STAGES. This unit only
-# defines the vocabulary; U4 writes the checklist itself.
+# `tools.ingest.cutover` prints the go checklist
+# (`tools/ingest/runs/<date>-cutover[-<label>].json`) any day, live — not a
+# ledger stage over rows, one row per checklist item, but every item still
+# needs a closed reason for why it isn't `ok`, per the same law as
+# everything else in this file. Kept out of REASONS/FLAGS for the same
+# reason EVENT_REASONS, SMOKE_REASONS, FLEET_REASONS and SWEEP_REASONS are:
+# test_ledger.test_vocabulary_shape pins REASONS' keys to INGEST_STAGES |
+# DISPATCH_STAGES.
+#
+# Four owners, not one bucket: `blocked_jay` (mailboxes/credentials from
+# Jay's platform — the fleet and warmup-age items live here), `blocked_luka`
+# (only Luka edits .env, creates SLACK_WEBHOOK_URL, rotates a key, or
+# records the go) and `blocked_orchestrator` (a redeploy, a `schema apply`,
+# a manifest export — anything the operator swarm can do itself) replace
+# the original two-bucket split (`blocked_fleet` folded into
+# `blocked_orchestrator`) once the checklist needed to say WHO clears an
+# item, not just that someone must. `cutover:unverified` stays a FLAG, never
+# a stop: a row that could not be evaluated (no key, no network, a
+# dependency down) is not blocked on anyone — it still `pass_on`s the
+# ledger, flagged with why, and the checklist's own `go` boolean (not the
+# ledger) is what keeps an unverified row from counting as ready.
 CUTOVER_STAGES = ('checklist',)
 CUTOVER_REASONS = {'checklist': frozenset({
-    'cutover:blocked_fleet',        # waiting on mailboxes from Jay (0 in Smartlead today)
-    'cutover:blocked_orchestrator', # only the orchestrator or Luka can clear it (cron, a go, a key)
+    'cutover:blocked_jay',          # needs mailboxes/credentials from Jay's platform
+    'cutover:blocked_luka',         # needs Luka: the go, SLACK_WEBHOOK_URL, key rotation
+    'cutover:blocked_orchestrator', # something the operator can still do itself
     'cutover:failing',              # the check ran and came back red
 })}
-CUTOVER_FLAGS = {'checklist': frozenset({'cutover:unverified'})}  # could not be read live
+CUTOVER_FLAGS = {'checklist': frozenset({'cutover:unverified'})}  # could not be evaluated live
