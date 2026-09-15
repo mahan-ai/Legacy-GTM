@@ -19,14 +19,23 @@
  },
  "Property Management / Residential - Multifamily / 51-250 / Owner/Founder / Executive / Owner / no-track": {
   "campaigns": [
-   "4b82a01f-04b7-4a3b-85db-b2b318d9c8f3",
    "67ddb0cb-0c08-4829-a05d-6a653f47fe83",
-   "98fdb0d1-7236-499d-9efd-561041d30ee0",
-   "de1410eb-72f9-4cc8-a6e8-5cb3f9e6a7fd"
+   "98fdb0d1-7236-499d-9efd-561041d30ee0"
   ],
   "require": [
    "firstName",
    "outreach_hook"
+  ]
+ },
+ "Property Management / Residential - Multifamily / 51-250 / VP/Director / Maintenance / Facilities / no-track": {
+  "campaigns": [
+   "8d2e2e4f-c17a-45e4-a362-41f89207ddb1",
+   "c7680451-eb9c-4c10-9313-3b5c967cabd8",
+   "d6a65a8e-531b-4f27-8f40-f8c1aff16dbd"
+  ],
+  "require": [
+   "firstName",
+   "location"
   ]
  },
  "Property Management / Residential - Multifamily / 51-250 / VP/Director / Executive / Owner / no-track": {
@@ -50,17 +59,7 @@
    "outreach_hook"
   ]
  },
- "Property Management / PM - General / 11-50 / VP/Director / Operations / no-track": {
-  "campaigns": [
-   "e291b272-b702-4d7d-aea0-65c7402bd079",
-   "f82b0b6c-949b-41e0-ae1f-52d7dcf40da8"
-  ],
-  "require": [
-   "firstName",
-   "location"
-  ]
- },
- "Property Management / PM - General / 11-50 / Manager / Leasing / no-track": {
+ "Property Management / PM - General / 11-50 / VP/Director / Leasing / no-track": {
   "campaigns": [
    "271a6666-b062-481a-9524-d3e241accf0b",
    "432d5ef7-f9ec-45d6-acab-c68a82bc2bbd",
@@ -71,16 +70,33 @@
    "location"
   ]
  },
- "Property Management / PM - General / 11-50 / no-seniority / Leasing / no-track": {
+ "Property Management / PM - General / 11-50 / VP/Director / Operations / no-track": {
   "campaigns": [
-   "214f94eb-f26a-4e87-a3a1-e99ab68e5af2",
-   "605e5bfd-260c-4c71-89c2-f1be08fb03a7",
-   "63578018-9440-4990-8a2b-2dc9c0257c34"
+   "e291b272-b702-4d7d-aea0-65c7402bd079",
+   "f82b0b6c-949b-41e0-ae1f-52d7dcf40da8"
   ],
   "require": [
    "firstName",
    "location"
   ]
+ },
+ "Property Management / PM - General / 11-50 / Manager / Property Management / no-track": {
+  "campaigns": [
+   "4b82a01f-04b7-4a3b-85db-b2b318d9c8f3",
+   "de1410eb-72f9-4cc8-a6e8-5cb3f9e6a7fd",
+   "f512bfe2-8838-404f-9029-a79deeb25bd8"
+  ],
+  "require": [
+   "companyName",
+   "firstName"
+  ]
+ },
+ "Property Management / Short-Term Rental / 51-250 / no-seniority / Operations / no-track": {
+  "campaigns": [
+   "4b82a01f-04b7-4a3b-85db-b2b318d9c8f3",
+   "de1410eb-72f9-4cc8-a6e8-5cb3f9e6a7fd"
+  ],
+  "require": []
  },
  "Property Management / Owner-operator / 51-250 / C-suite / Operations / no-track": {
   "campaigns": [
@@ -103,28 +119,24 @@
  "Property Management / Owner-operator / 51-250 / Manager / Property Management / no-track": {
   "campaigns": [
    "4b82a01f-04b7-4a3b-85db-b2b318d9c8f3",
-   "de1410eb-72f9-4cc8-a6e8-5cb3f9e6a7fd"
-  ],
-  "require": []
- },
- "Property Management / Owner-operator / 51-250 / no-seniority / Leasing / no-track": {
-  "campaigns": [
-   "f824be26-62f7-40c0-ae37-021ac407e91f"
+   "de1410eb-72f9-4cc8-a6e8-5cb3f9e6a7fd",
+   "f512bfe2-8838-404f-9029-a79deeb25bd8"
   ],
   "require": [
    "companyName",
    "firstName"
   ]
  },
- "Property Management / Residential - Multifamily / 51-250 / VP/Director / Maintenance / Facilities / no-track": {
+ "Property Management / Residential - Multifamily / 51-250 / VP/Director / Operations / no-track": {
   "campaigns": [
-   "8d2e2e4f-c17a-45e4-a362-41f89207ddb1",
-   "c7680451-eb9c-4c10-9313-3b5c967cabd8",
-   "d6a65a8e-531b-4f27-8f40-f8c1aff16dbd"
+   "67ddb0cb-0c08-4829-a05d-6a653f47fe83",
+   "e291b272-b702-4d7d-aea0-65c7402bd079",
+   "f82b0b6c-949b-41e0-ae1f-52d7dcf40da8"
   ],
   "require": [
    "firstName",
-   "location"
+   "location",
+   "outreach_hook"
   ]
  },
  "Property Management / Residential - Multifamily+Residential - Single Family / 51-250 / Owner/Founder / Executive / Owner / no-track": {
@@ -146,6 +158,13 @@
    "location"
   ]
  },
+ "Property Management / Residential - Multifamily+Residential - Single Family / 51-250 / Manager / Property Management / no-track": {
+  "campaigns": [
+   "4b82a01f-04b7-4a3b-85db-b2b318d9c8f3",
+   "de1410eb-72f9-4cc8-a6e8-5cb3f9e6a7fd"
+  ],
+  "require": []
+ },
  "Property Management / Residential - Multifamily+Residential - Single Family / 51-250 / Manager / Leasing / no-track": {
   "campaigns": [
    "214f94eb-f26a-4e87-a3a1-e99ab68e5af2",
@@ -155,15 +174,6 @@
   "require": [
    "firstName",
    "location"
-  ]
- },
- "Property Management / Residential - Multifamily+Residential - Single Family / 51-250 / Manager / Property Management / no-track": {
-  "campaigns": [
-   "f512bfe2-8838-404f-9029-a79deeb25bd8"
-  ],
-  "require": [
-   "companyName",
-   "firstName"
   ]
  },
  "Property Management / no-sub / 11-50 / C-suite / Executive / Owner / no-track": {
@@ -362,6 +372,16 @@
    "outreach_hook"
   ]
  },
+ "Property Management / Third-party PM / 11-50 / Manager / Property Management / no-track": {
+  "campaigns": [
+   "e291b272-b702-4d7d-aea0-65c7402bd079",
+   "f82b0b6c-949b-41e0-ae1f-52d7dcf40da8"
+  ],
+  "require": [
+   "firstName",
+   "location"
+  ]
+ },
  "Property Management / Third-party PM / 11-50 / Manager / Leasing / no-track": {
   "campaigns": [
    "214f94eb-f26a-4e87-a3a1-e99ab68e5af2",
@@ -393,32 +413,15 @@
    "firstName"
   ]
  },
- "Property Management / Third-party PM / 11-50 / IC / Maintenance / Facilities / no-track": {
+ "Property Management / Residential - Multifamily / 51-250 / Manager / Maintenance / Facilities / no-track": {
   "campaigns": [
-   "80460663-d84d-40a9-8275-62ccf1b60a6c"
-  ],
-  "require": [
-   "companyName",
-   "firstName"
-  ]
- },
- "Property Management / Residential - Multifamily / 51-250 / VP/Director / Operations / no-track": {
-  "campaigns": [
-   "e291b272-b702-4d7d-aea0-65c7402bd079",
-   "f82b0b6c-949b-41e0-ae1f-52d7dcf40da8"
+   "1eb321b2-6b74-4762-93ff-4e6ee4331b74",
+   "430b8fd6-a128-448b-b911-d4b03cb2dfb4",
+   "c40f9808-dc8e-4353-9221-34dc782d2908"
   ],
   "require": [
    "firstName",
    "location"
-  ]
- },
- "Property Management / Residential - Multifamily / 51-250 / Manager / Property Management / no-track": {
-  "campaigns": [
-   "f512bfe2-8838-404f-9029-a79deeb25bd8"
-  ],
-  "require": [
-   "companyName",
-   "firstName"
   ]
  },
  "Property Management / PM - General / 51-250 / VP/Director / Operations / no-track": {
@@ -445,9 +448,17 @@
   ],
   "require": []
  },
+ "Property Management / Commercial / Retail+HOA / Community Association+Residential - Multifamily+Residential - Single Family / 51-250 / no-seniority / Executive / Owner / no-track": {
+  "campaigns": [
+   "67ddb0cb-0c08-4829-a05d-6a653f47fe83"
+  ],
+  "require": [
+   "firstName",
+   "outreach_hook"
+  ]
+ },
  "Property Management / Commercial / Retail+HOA / Community Association+Residential - Multifamily+Residential - Single Family / 51-250 / Owner/Founder / Executive / Owner / no-track": {
   "campaigns": [
-   "67ddb0cb-0c08-4829-a05d-6a653f47fe83",
    "98fdb0d1-7236-499d-9efd-561041d30ee0"
   ],
   "require": [
@@ -455,7 +466,7 @@
    "outreach_hook"
   ]
  },
- "Property Management / Commercial / Retail+HOA / Community Association+Residential - Multifamily+Residential - Single Family / 51-250 / VP/Director / Property Management / no-track": {
+ "Property Management / Commercial / Retail+HOA / Community Association+Residential - Multifamily+Residential - Single Family / 51-250 / VP/Director / Executive / Owner / no-track": {
   "campaigns": [
    "e291b272-b702-4d7d-aea0-65c7402bd079",
    "f82b0b6c-949b-41e0-ae1f-52d7dcf40da8"
@@ -493,15 +504,6 @@
    "outreach_hook"
   ]
  },
- "Property Management / PM - General / 11-50 / Manager / Property Management / no-track": {
-  "campaigns": [
-   "f512bfe2-8838-404f-9029-a79deeb25bd8"
-  ],
-  "require": [
-   "companyName",
-   "firstName"
-  ]
- },
  "Property Management / no-sub / 11-50 / VP/Director / Leasing / no-track": {
   "campaigns": [
    "271a6666-b062-481a-9524-d3e241accf0b",
@@ -513,7 +515,7 @@
    "location"
   ]
  },
- "Property Management / no-sub / 11-50 / Manager / Operations / no-track": {
+ "Property Management / no-sub / 11-50 / VP/Director / Operations / no-track": {
   "campaigns": [
    "e291b272-b702-4d7d-aea0-65c7402bd079",
    "f82b0b6c-949b-41e0-ae1f-52d7dcf40da8"
@@ -538,23 +540,34 @@
   "07b49819-dc4e-489e-ab53-54c6cc30ac64",
   "09df60bc-3589-4cb1-b0a8-e4a11c54527a",
   "0aaa1f46-4dd4-4708-9db9-00447f34966f",
+  "0ce985c3-2f75-469a-adda-7959fe2411d8",
   "0dc699bb-005e-4c09-bfee-1483491556df",
+  "0ff0eb62-b74c-4053-a5e7-b81af6333d1e",
+  "11e0ec13-8534-4ff3-a3f2-7574c9194928",
+  "15640245-87c7-43db-8f21-bba745a4896b",
+  "17c2fc9c-819d-4f1b-bd3c-08e17eee23bd",
   "17f60baa-719d-4f1d-ac4b-601ae6a5026e",
-  "19020392-599d-48e0-89b9-da48b3b0ea45",
-  "2145d8e5-b81f-4c9f-aad2-10f05b293a50",
+  "1b2c8b6b-a9de-42fe-9cae-271fb8779d03",
+  "1c2def85-2d9a-4504-99a6-73ce42ce6e98",
+  "1c918bbd-1dde-4e1d-8376-769598e1b4c6",
+  "1ce279ee-234c-4de5-b55e-2e6f8c51108d",
+  "1fc78ca5-7f12-45b1-a672-e8ffb6399688",
+  "2269cadf-db9d-4e20-9c0b-3d1c3a1cde88",
   "23bab985-e2a9-46be-a02f-9f7f7182fb09",
-  "23ed7364-93c6-43a3-84fb-6ae7e74d05e5",
-  "25e6b404-49de-4225-90e3-0974817418a2",
   "265658ad-06a8-4f39-945e-6d3f15999bd0",
+  "27c32371-b44e-4b55-911a-d2f3a312d75f",
   "28215327-e5b9-4bf6-80a2-b5ffb36393c7",
   "2d7db72d-9526-4929-b4bd-dad25b9ce63d",
   "31ca0209-7cbc-4f9d-aae7-82379c79cbaf",
   "331f6382-68c2-4df2-9f10-0b87feab65bb",
+  "34ce03fa-2d1c-49d0-bd7a-03f78322e599",
   "354c185e-40ee-4547-9fce-3a32cdb24c36",
+  "386263a8-64bb-4a7c-9ad8-f102ee3b807a",
   "3a0a8d14-4341-4d37-b73f-4e7aac1be021",
   "3ac30c91-e4c1-405a-8585-4c6560d625af",
   "3e384226-ba72-4c59-9152-8aaf6009819a",
   "462d1059-0c73-4297-a007-71cd76dbf448",
+  "463b5281-7512-4d59-afe4-993c2c5726c2",
   "48be25f7-1e6a-4784-b0db-09d2debf5127",
   "4a273f46-8c30-4ba6-a533-4fb444525fc0",
   "4a373773-b5f8-4be9-8230-48ee1761b2cc",
@@ -563,54 +576,47 @@
   "566f1e55-e09a-4516-af0b-1630a1099f8a",
   "5a6076f5-4be1-47de-b814-31ac50667a5d",
   "5ac386eb-a08c-4ee0-9f2a-2c0d8e3911c9",
-  "5c51dc6e-5bca-41d9-b4e9-a5b4da6f66ec",
   "5cd544bd-e44b-4927-af2a-c1895c195157",
   "5df5eb0d-3af2-48e1-bf79-95d170c4c384",
   "6229fa23-2f38-48ad-ba53-99632ced5a3c",
   "62743e76-a9d3-48e6-bac7-dfd930df83c3",
-  "64224103-df79-4e32-b2a6-74aa7de59a92",
   "674a59d9-2b92-4c70-b13c-0459524ed612",
   "6b4c0581-596e-4062-8e61-6b2c459377d6",
+  "6bad8348-444f-4fc5-9b55-e79c6201f716",
+  "6d8164fa-9324-4228-823a-8565711bcbb2",
+  "70fbf108-5269-41dd-89a8-5587b2d455dc",
   "738cbb98-2f4a-4317-b938-1007b7413c6d",
+  "76ab89e5-a3cc-4153-aa0b-063c315a44ff",
   "78767e6c-e5f9-4fde-b89b-55626f0b2e24",
-  "797bb9d7-737b-4b12-836d-646582297dff",
+  "7a50db5f-4d8c-4ee0-abe1-74c826eba73b",
   "7c79a824-6575-4444-987c-2f606bc51d25",
+  "7cf97c89-f4df-479e-ac3d-c4ee476a8638",
+  "7e1864df-fb5f-4b99-b2b6-01f3d0d7f973",
   "7e7c6130-0dec-4ce8-940d-0f98aee8cd02",
+  "80d8f766-720d-4eda-bb15-c2f0b8c4b970",
   "84a2e8fc-f913-40a0-b434-56f1bccd20f9",
-  "89196120-0987-458f-9904-f672ec2a2ef4",
+  "8779d324-a811-409e-9c7b-9d27bfde4d67",
   "8a0f8513-6020-442c-aa6a-e3377f2d9f36",
   "8cfac971-3048-4f41-a43d-bce0be2eb884",
   "8f11804a-93eb-4015-a973-06f6b8c806f5",
-  "96d367ce-a371-4e1b-b5c4-34f457416948",
-  "98ae140a-9c11-4ff2-8589-e16430968360",
-  "99305501-bdf6-47b0-a7de-3399e942a80f",
-  "9b495625-9981-464e-8eb8-88cd25941a2d",
-  "a467c7a0-683e-4def-8e75-fcfd21d8bb52",
-  "a469bde5-23e0-44dd-90ac-0d4704f800cd",
-  "a485face-3bb2-4c1d-bfce-c5cde953b6c9",
+  "a141a6e4-ba31-400c-84bd-5f2dd3dd0d98",
   "acafd43a-b543-4d65-a18e-bccfbb004278",
   "adc5e7fc-d160-4623-9984-d0d1f409f87a",
   "b0a3f676-ce36-4969-862a-4c297d47eb1f",
-  "b0d0988d-e823-4a7b-af3f-2005a78c2891",
   "b58b0ede-aaa3-4735-94ef-9567a61139c3",
   "b60052cd-8a9e-4951-9c58-d4724f41697b",
   "b618c30b-a0ee-4c0f-9a8a-4c79d6856bd9",
-  "b6b83e0d-e669-400c-adf8-973e503e834e",
   "b9e0be31-8d8b-45aa-ba3e-4203f6412eb7",
   "b9e86e85-65d2-455f-bd25-219a73beaae1",
-  "beb7425c-c6c5-4c71-b559-c740ca33ef23",
-  "c94cd4b7-d0c4-4ebe-a65e-8b7466939c50",
-  "ca6d1dd0-0b26-4efc-8227-8360c64027a8",
-  "cbb4ff8c-1543-4aaf-9df4-395a9843a1a4",
-  "cbd22b9b-7f90-497c-b320-3a505cfcf30a",
+  "bcb433c7-34a5-4671-8e50-557acf3009c7",
+  "bf5fd436-c2b8-4a18-8eb4-31887e4bb9a8",
+  "bf71fa09-1a02-4295-9aeb-bcce3ec4b274",
+  "c654017f-a808-4fa2-974d-cfd9e6a9dc9b",
+  "cb10e595-c7f0-4f5d-962a-153cc431d896",
   "cded0328-19d8-4a90-af6d-b7f14c817d12",
+  "df056cf8-5b74-4a88-b70a-2bfd0a8beb37",
   "e06b123a-6b68-46b3-bdfc-9dd995ccef24",
   "e30fb54a-8683-4bdd-9abc-e4b65ae586a5",
-  "e35760b6-01c2-4d52-bfe9-dfaf92b6fd6f",
-  "e859d4cc-238f-475a-8293-8b951345cc6d",
-  "f10c1e5d-46a0-4899-8502-3cf34c6d9fed",
-  "f3309936-174a-40fb-924d-b60138ffef24",
-  "f4e2c791-3faf-418e-a0be-487c34231dc9",
-  "ff19c1c6-2bab-464a-9d04-d03cd3f67a54"
+  "f4e2c791-3faf-418e-a0be-487c34231dc9"
  ]
 }
