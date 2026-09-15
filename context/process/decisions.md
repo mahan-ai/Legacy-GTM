@@ -59,3 +59,4 @@ the answer as given. These override anything older in the process files.
 - 09:55: run with the 57 live inboxes; the disconnected 162 come back later and are not a blocker for the e2e system.
 - 10:55: full authority to set the tab's live flags; 32 rows TRUE, content rows FALSE until the copy is approved.
 - 11:10: all 35 rows live, content included; content copy still pending, so content campaigns are refused by the routing check and by pre-flight until the copy is approved.
+- 11:15: the whole-loop e2e runs across all 35 campaigns; production launch of all 35 tonight (2026-09-15) on Luka's go.

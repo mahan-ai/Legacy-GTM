@@ -28,7 +28,7 @@ is complete.
 | Roster (Apify, by company LinkedIn URL) | Built | WP3: `tools/finder/roster.py`; live run on 3 accounts pulled 50 profiles |
 | Rank (classify, slice, slug resolve, employer check) | Built | WP3: `rank.py`; reasons slice_taken, unclassified_title, unmapped_function |
 | Convention (learn, build, verify) | Built | WP3: `convention.py`, learns from Attio and from the run's own finds |
-| Finders (Findymail, Prospeo, Anymailfinder) | Built, two rungs unfunded | WP3: `finders.py`, pay-on-found, a refusal is never counted as not-found; Findymail free credits gone (Business not bought yet), Anymailfinder trial expired |
+| Finders (Findymail, Prospeo, Anymailfinder) | Built | WP3: `finders.py`; all three funded 09-15 (5,000 / 4,820 / 10,041 credits); the "Findymail refused" of 09-14 was a Cloudflare 403 on Python's User-Agent, fixed |
 | Verify and hand off (Apify verifier, CSV to ingest) | Built | WP3: `verify.py`, `handoff.py`; the CSV is what WP4's finder Mapping reads |
 
 ## 3 · Ingest people (`03-ingest-people.md`)
@@ -45,11 +45,11 @@ is complete.
 
 | Node | Status | Note |
 |---|---|---|
-| Demand (read P per lane from the planner) | Designed | sheet exists, crm@ helper exists |
-| Pick accounts (Available state, batch of 25, refill trigger) | Designed | state machine written; depends on schema rows above |
-| Fill (4 per account, distinct slices, verified, lane order) | Designed | |
-| Route (Campaigns tab, `live = TRUE`, even split, use-case re-entry) | Needs modification | tab ↔ Instantly reconciled 2026-09-15 (35 rows = 35 campaigns, ids in column B); WP5 builds the routing file from the tab; all 35 rows still FALSE |
-| Research trigger (hook_status) | Designed | |
+| Demand (read P per lane from the planner) | Built | WP5: `tools/planner` demand stage; Sep 15 P set (100/100/200/100) |
+| Pick accounts (Available state, batch of 25, refill trigger) | Built | WP5: `accounts.py`; live: 1,934 → 25 picked, refill list per account |
+| Fill (4 per account, distinct slices, verified, lane order) | Built | WP5: `fill.py`; fills nothing until the slice backfill runs (0 of 2,174 people carried a slice on 09-15) |
+| Route (Campaigns tab, `live = TRUE`, even split, use-case re-entry) | Built | WP5: `route.py` writes dispatch's routing.json from the tab; 35 rows live since 09-15 |
+| Research trigger (hook_status) | Built | WP5: `research.py`; dispatch holds hook campaigns until approved (WP6b gate:hook_not_approved) |
 | Partnerships lane audience | Decided: dropped for now | see `decisions.md` |
 | Mentorship definition | Decided: equal split of the L3/L4 pool with podcast | see `decisions.md` |
 | Volume vs capacity | Decided: dispatch independent of capacity, overfill is fine; target ~15k fresh contacts a month | see `decisions.md` |
@@ -68,10 +68,10 @@ is complete.
 
 | Node | Status | Note |
 |---|---|---|
-| Gate (pre-flight campaign + lead checks) | Needs modification | add lead-cap guard, account state, hook_status, catch-all cap, bench re-verify; no seed step, no capacity refusal |
+| Gate (pre-flight campaign + lead checks) | Built | WP6b: 7 new gate codes, one fixture row each; live 6/6 on the podcast campaign |
 | Enroll and push (row → insert → dequeue) | Built | |
-| Send (Instantly pacing, BCC to Attio) | Needs modification | mailboxes on the 8 sales campaigns; podcast built |
-| Events back (8 webhooks → Attio) | Needs modification | start the 21-day cooldown on `campaign_completed`; write E to the planner |
+| Send (Instantly pacing, BCC to Attio) | Built | 35 campaigns on the 57-inbox pool, crm@ BCC, text only (09-15) |
+| Events back (8 webhooks → Attio) | Built | WP6b: `events.py` cooling (14 d), engaged + Attio task + Slack fallback; write-back via `--planner-run` |
 | Lead cap | Exported (14 files, 18,083 leads); delete of 15,190 non-PM leads awaits Luka's go | WP6a |
 | Campaign fleet reconcile (tab ↔ Instantly, routing e2e test) | Built | 2026-09-15: `campaign_reconcile.py`, 35 rows = 35 campaigns, 0 orphans; 3 content rows wait on copy |
 
@@ -79,9 +79,9 @@ is complete.
 
 | Status | Count |
 |---|---|
-| Built | 27 |
-| Needs modification | 4 |
-| Designed | 5 |
+| Built | 35 |
+| Needs modification | 0 |
+| Designed | 1 |
 | TBD | 0, all decided 2026-09-14 (`decisions.md`) |
 
 Not on this board yet: post-reply system, 3-week sweep as its own section,
