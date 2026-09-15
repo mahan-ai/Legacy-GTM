@@ -1,0 +1,7 @@
+{
+  "_comment": "WP13 fleet settings. Warmup values are design §4.2's PROPOSAL, not a decision - change them here, never in code.",
+  "warmup": {"warmup_enabled": true, "daily_rampup": true, "total_warmup_per_day": 20, "reply_rate_percentage": 30},
+  "pool": {"min_days_in_warmup": 14, "good_reputation": ["good", "excellent"], "min_reputation_percent": 90},
+  "bcc": ["crm@naironai.com"],
+  "schedule": {"base_start": "09:00", "end_hour": "18:00", "offset_minutes": 5, "slots": 36, "timezone": "America/Detroit"}
+}

@@ -288,7 +288,14 @@ EVENT_STAGES = ('events',)
 EVENT_REASONS = {'events': frozenset({
     'events:unknown_source', 'events:ignored_event', 'events:unknown_person'})}
 EVENT_FLAGS = {'events': frozenset({
-    'events:no_company', 'events:slack_unreachable', 'events:task_not_created'})}
+    'events:no_company', 'events:slack_unreachable', 'events:task_not_created',
+    # WP14, review fix (2026-09-15): the cross-invocation seen_store
+    # (events.handle's durable half of the duplicate guard) failed open —
+    # raised on `.seen()` or `.mark()` — so this delivery was treated as
+    # not-yet-seen and processed normally. Visible so an S3 outage on the
+    # dedupe path shows up somewhere, rather than only as a silent
+    # occasional double-apply.
+    'events:seen_store_unreachable'})}
 
 # ---------------------------------------------------------------- smoke
 # `tools.ingest.smartlead --smoke` resolves the 14 open questions in
@@ -311,4 +318,143 @@ SMOKE_REASONS = {
 SMOKE_FLAGS = {
     'questions': frozenset({'smoke:partial', 'smoke:doc_only'}),
     'writes': frozenset({'smoke:leftover_campaign'}),
+}
+
+# ---------------------------------------------------------------- fleet (WP13)
+# `tools.ingest.fleet` connects, warms and surveys the Smartlead mailbox
+# fleet (context/process/10-smartlead-migration.md §4). Its own closed
+# vocabulary, kept out of REASONS/FLAGS for the same reason EVENT_REASONS
+# and SMOKE_REASONS are: test_ledger.test_vocabulary_shape pins REASONS'
+# keys to the ingest and dispatch stages.
+#
+# The spec named three codes up front — fleet:missing_credentials,
+# fleet:already_connected, fleet:warmup_not_ready. The other codes exist
+# because the ledger law forbids a stop without a code: a failed vendor
+# call (connect), a duplicate CSV row (credentials), a failed warmup call
+# (warm), a failed BCC backfill (bcc) and an un-connected OAuth mailbox
+# (oauth) are all real stops that need their own reason rather than being
+# folded into one of the three named ones.
+#
+# Review fixes, 2026-09-15 (WP13 package):
+# - `fleet:oauth_duplicate_email` — a second row in the OAuth-expected file
+#   for the same (case-folded) address used to reuse that email as the
+#   ledger row id a second time; `Stage.arrive` raises on that, uncaught,
+#   before `cmd_oauth_status` ever wrote a report. Mirrors
+#   `fleet:duplicate_email`'s fix for the credentials CSV.
+# - `fleet:bcc_write_unsafe` / `fleet:bcc_skipped_unsafe_route` — Smartlead
+#   publishes no dedicated BCC route; `set_account_bcc` goes through the
+#   same `/email-accounts/save` path `save_smtp_account` uses to CREATE a
+#   mailbox with a full body, and whether that route merges a partial body
+#   or upserts the whole object is UNVERIFIED against the live API (no
+#   fleet has existed yet to test it against). `cmd_connect` and `cmd_bcc`
+#   now independently prove no other field got blanked by that write
+#   (`fleet._blanked_by_write`, generic and field-name-agnostic — it never
+#   assumes which keys Smartlead's GET happens to return) rather than
+#   trusting `set_account_bcc`'s own bcc-only read-back alone. The first row
+#   this fires on stops `fleet:bcc_write_unsafe` and the run refuses to keep
+#   writing the same route against the rest of the fleet — one confirmed
+#   full-object-upsert would corrupt every remaining mailbox identically,
+#   so continuing would compound the damage rather than merely report it.
+#   `cmd_bcc` stops every subsequent row `fleet:bcc_skipped_unsafe_route`
+#   (its whole job is this one write, so a refused write is a stop);
+#   `cmd_connect` instead flags subsequent rows `fleet:bcc_not_set` and
+#   still connects them, since account creation itself is a separate,
+#   unaffected write. OPEN ISSUE for whoever owns `smartlead.py` next
+#   (out of this package's file list): probe `/email-accounts/save`'s
+#   partial-body semantics against one throwaway mailbox before `fleet bcc
+#   --apply` ever runs against the real 150-220 box fleet, and give
+#   `set_account_bcc` a body built from the account's own current fields
+#   (or a real dedicated route, if Smartlead ships one) rather than `{"id",
+#   "bcc"}` alone.
+# - `pool:no_signature` (in `smartlead_pool`, surfaced through
+#   `fleet:not_pool_ready`'s detail and through `active_pool`'s own
+#   `pool:no_signature` stop in `instantly_setup.py`) — WP12 stripped
+#   `{{accountSignature}}` from every campaign on the promise that "the real
+#   signature goes on each mailbox in WP13"; nothing in this package wrote
+#   one until now. `credentials_body` includes an optional `signature`
+#   column when the CSV carries it, and `smartlead_pool` now excludes any
+#   mailbox with no `signature` on the account exactly the way it already
+#   excludes one with no `from_name` or no BCC — a mailbox connected before
+#   this column existed, or an OAuth mailbox (this package never writes to
+#   those), holds itself out of the shared pool instead of sending
+#   sign-off-free mail silently. OPEN ISSUE for whoever owns `smartlead.py`
+#   next: backfilling a signature onto an ALREADY-connected mailbox (the
+#   OAuth boxes, or SMTP boxes connected before this column existed) needs
+#   a write method there (`set_account_bcc`'s equivalent for `signature`) —
+#   `fleet.py` has no such route to call, the same gap `set_account_bcc`
+#   itself once was.
+# - `fleet:warmup_not_ready` unchanged; `cmd_warm` itself no longer skips a
+#   mailbox whose warmup was merely SWITCHED ON (`acct.warmed`) — see
+#   `fleet.cmd_warm`'s own docstring-equivalent comment for why that used
+#   to mean zero mailboxes ever received design §4.2's actual settings.
+FLEET_STAGES = ('credentials', 'connect', 'bcc', 'warm', 'oauth', 'survey')
+FLEET_REASONS = {
+    'credentials': frozenset({
+        'fleet:missing_credentials',   # a CSV row with no email or an empty required secret
+        'fleet:already_connected',     # the address is already in provider.accounts()
+        'fleet:duplicate_email',       # the same email appears twice in one CSV
+    }),
+    'connect': frozenset({
+        'fleet:connect_failed',        # save_smtp_account raised; vendor text kept verbatim
+        'fleet:bcc_write_unsafe',      # the bcc write blanked other fields on this mailbox
+    }),
+    'bcc': frozenset({
+        'fleet:bcc_failed',                 # set_account_bcc raised; vendor text kept verbatim
+        'fleet:bcc_write_unsafe',           # the bcc write blanked other fields on this mailbox
+        'fleet:bcc_skipped_unsafe_route',   # refused: an earlier row this run proved the route unsafe
+    }),
+    'warm': frozenset({
+        'fleet:warmup_not_ready',      # the mailbox cannot be warmed (suspended/unhealthy)
+        'fleet:warmup_failed',         # set_warmup raised
+    }),
+    'oauth': frozenset({
+        'fleet:oauth_not_connected',   # expected OAuth mailbox still absent from the fleet
+        'fleet:oauth_duplicate_email', # the same (case-folded) email appears twice in the file
+    }),
+    'survey': frozenset({
+        'fleet:not_pool_ready',        # connected, but not admitted to the shared pool
+    }),
+}
+FLEET_FLAGS = {
+    'credentials': frozenset(),
+    'connect': frozenset({'fleet:bcc_not_set'}),   # connected, but the BCC write did not (safely) land
+    'bcc': frozenset({'fleet:bcc_already_set'}),   # already carried the required BCC; nothing written
+    'warm': frozenset({'fleet:already_warm'}),     # was already switched on; config still (re)applied
+    'oauth': frozenset(),
+    'survey': frozenset(),
+}
+
+# ---------------------------------------------------------------- sweep (WP14)
+# `tools.ingest.sweep_completed` derives the `campaign_completed` event
+# Smartlead never publishes (context/process/10-smartlead-migration.md §2.6):
+# it closes an Active enrollment whose sequence has run past its own
+# duration plus the reply window. Its own closed vocabulary, kept out of
+# REASONS/FLAGS for the same reason EVENT_REASONS, SMOKE_REASONS and
+# FLEET_REASONS are: test_ledger.test_vocabulary_shape pins REASONS' keys to
+# INGEST_STAGES | DISPATCH_STAGES.
+SWEEP_STAGES = ('sweep', 'close')
+SWEEP_REASONS = {
+    'sweep': frozenset({
+        'sweep:not_active',        # outcome is already terminal; nothing to close
+        'sweep:replied',           # a genuinely ENGAGED interest_status (a plain replied_date
+                                    # or replies count with no sentiment runs its course and
+                                    # closes on schedule instead — see judge_enrollment's docstring)
+        'sweep:not_sent',          # no first_sent — the sequence never started
+        'sweep:window_open',       # first_sent + duration + REPLY_WINDOW_DAYS is still in the future
+        'sweep:no_campaign',       # no campaign id on any provider column
+        'sweep:campaign_unknown',  # the campaign could not be read, so its duration is unknowable
+    }),
+    'close': frozenset({'close:apply_failed'}),
+}
+SWEEP_FLAGS = {
+    'sweep': frozenset(),
+    # 'close:blocked_freeze_kept' — review fix (2026-09-15, medium): the
+    # same class of bug close:engaged_freeze_kept already guards against,
+    # for the OTHER account state nothing but a human ever sets. A stale
+    # Active enrollment closing on a company already marked Blocked (the
+    # manual DNC/off-limits escape hatch, account_state.py rule 1) used to
+    # get its sweep_state silently overwritten with Cooling — the block
+    # was gone for good 14 days later when the cooldown lapsed. See
+    # events._campaign_completed / events._engage.
+    'close': frozenset({'close:no_company', 'close:engaged_freeze_kept', 'close:blocked_freeze_kept'}),
 }

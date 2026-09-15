@@ -237,6 +237,283 @@ load-bearing facts for anyone editing this module:
   id, is read-back-proven, and WP13 is the first package to exercise it for
   real.
 
+## WP12 — the 35 campaigns in Smartlead
+
+`campaign_reconcile.py`'s `--provider smartlead` path extends the same
+name-keyed, idempotent reconciler that already does this job for Instantly;
+`copy_doc.py` is the new module supplying its content. Read
+`context/process/10-smartlead-migration.md` §3.2 for the full design; the
+load-bearing facts for anyone editing either module:
+
+- **Column K, never column M.** The design (§3.1) proposed the Smartlead id
+  at column M; the standing instruction (2026-09-16) moved it to **K**,
+  header `Smartlead id`, immediately after J (`live`) rather than skipping
+  two columns. `campaign_reconcile.id_column()` selects it from the provider
+  name exactly as `provider.resolved_name()`/`SENDING_PROVIDER` already
+  selects the client. **WP15's equivalent read in `tools/planner/sheet.py`
+  (design §1.9 row 67) must use K too** — this note exists so WP15 does not
+  re-derive M from the design doc.
+- **Column B (`instantly_id`) is frozen and is NEVER written by the
+  smartlead path** — not a data cell, not the header. The B1 header rename
+  is behind `--rename-b-header`, default off; every run prints B1's current
+  value instead. History stays readable and a rollback stays a one-line env
+  change.
+- **The copy source on Smartlead is
+  `context/strategy/campaign-copy-review-2026-09-15.md`, parsed by
+  `copy_doc.py`.** There is no sibling campaign to clone from on an empty
+  workspace. The join key is the `###` heading, which IS the tab `name` —
+  nothing is guessed or matched fuzzily.
+- **The three transformations, and the two things deliberately not done.**
+  Variable renames come from `copy_doc.VAR_RENAMES`, mechanically, never per
+  campaign. `{{accountSignature}}` is STRIPPED and never replaced — the real
+  `signature` goes on each mailbox in WP13. `{{personalization}}` is carried
+  across EXACTLY as written, is never renamed and never given a value; Attio
+  has no attribute that can fill it and those leads are correctly held
+  `push:missing_variable` today. **The delay inversion does NOT happen in
+  `copy_doc.py`** — it happens exactly once, inside
+  `SmartleadProvider.set_sequence`/`create_campaign`. Two inversion sites
+  would be the `[0,3,5]` bug all over again.
+- **The tab's `required vars` are renamed at CHECK time**
+  (`campaign_reconcile.expected_vars`), because the tab says `firstName` and
+  the migrated copy says `{{first_name}}`. Without this every one of the 35
+  rows fails `check:vars_missing`. The tab's column I is never written by
+  this tool.
+- **Sequencing dependency on WP13, expected and not a bug:**
+  `check:not_configured` will stop every row on `bcc_list` and `email_list`
+  until WP13 sets `bcc = crm@naironai.com` on every mailbox and assigns the
+  shared pool. A Smartlead campaign has no per-campaign BCC and no senders
+  of its own, and the copy doc records a sender COUNT (57), not addresses —
+  WP12 creates shells and copy, WP13 makes them sendable. **`wp12-verify`'s
+  check stage is empty only after WP13's apply.** Also: WP12 writes the
+  doc's 09:00–18:00 window on every campaign; the per-campaign `start_hour`
+  STAGGER (design §1.5 #34, the concurrent-trigger / account-disconnection
+  risk) is WP13's.
+- **Activation is never part of this package.** No code path here calls
+  `provider.activate()`, under any flag, `--apply` included. A created
+  campaign is left DRAFTED, exactly as `needs_activation` expects; the real
+  activation is WP15's cutover go. Same for leads: this package creates
+  campaign shells and copy and never enrolls or pushes anybody.
+- **`check:incomplete_build` / `apply:incomplete_build`, and why.** One POST
+  became five, so a campaign can exist with no sequence. On
+  `SmartleadCreateIncomplete` the id is deliberately NOT written back to
+  column K, so the next run adopts the half-built campaign by name and
+  `check:incomplete_build` (fired by `step_count == 0`) refuses it —
+  otherwise the existing self-heal would adopt it and call the tab
+  reconciled. The check is deliberately narrow: an empty sender list stays
+  `check:not_configured` (that is WP13's, above) and a campaign's status is
+  not judged, so a re-run after cutover does not flag an activated
+  campaign.
+- **Multi-variant sequence writes are still unresolved against the live
+  API.** `smartlead._build_sequences_payload` raises on any step with more
+  than one variant (both `sequence_variants` and `variant_label` 400,
+  confirmed live 2026-09-15). 35 of the 35 campaigns carry 2–3 A/B variants
+  per step (every section in the copy doc has at least one multi-variant
+  step, corrected 2026-09-15 — an earlier "31 of the 35" undercounted this
+  by the four podcast/mentorship-lane sections, which also fail the check).
+  The default `--variant-policy refuse` stops those rows at the
+  `copy` stage rather than silently deleting copy; `--variant-policy
+  first-only` exists for the day Luka decides and flags
+  `copy:variants_dropped` naming every dropped subject. **Open with Luka —
+  do not flip the default.**
+- **The content lane's copy is real, not a placeholder.** The design text
+  says the three content rows still carry `COPY PENDING`; the doc on disk
+  does not — the approved content copy was written into the three campaigns
+  on 2026-09-15 11:35 and the copy doc (22:20) renders it, which is why the
+  last live reconcile passed 35/35. `--content-copy doc` is the default;
+  `--content-copy placeholder` restores the old behaviour. A section that
+  DOES carry the `COPY PENDING` literal is stopped `copy:copy_pending` and
+  never created — invented copy is never an option.
+- **The commands**, in the house format:
+  `python3 -m tools.ingest.campaign_reconcile --selftest`;
+  `python3 -m tools.ingest.test_copy_doc`;
+  `python3 -m tools.ingest.copy_doc --validate
+  context/strategy/campaign-copy-review-2026-09-15.md`; and the
+  orchestrator-gated `set -a && . ./.env && set +a && python3 -m
+  tools.ingest.campaign_reconcile --provider smartlead --label wp12-dry` /
+  `--apply --label wp12-apply` / `--label wp12-verify`.
+- **One read costs four requests.** A Smartlead campaign is assembled from
+  four GETs; 35 rows is ~140 requests against an observed
+  `x-ratelimit-limit: 200` window
+  (`tools/ingest/runs/2026-09-15-smartlead-smoke-9.json`). Use
+  `provider.campaigns()` once for the plan and the orphan stage, and
+  `provider.campaign(cid)` only for rows that resolve to an id.
+- **Review fixes, 2026-09-15 (WP12 package).** Four confirmed findings from
+  a review of this package, and where each one landed:
+  - `copy:signature_stripped` is now reachable. `copy_doc.CampaignSpec`
+    gained a `signature_stripped` field, set before `strip_signature`
+    deletes the token (`copy_doc._has_signature_token`), and `copy_stage`
+    flags it per campaign. Previously the flag sat in `FLAGS` with nothing
+    on `CampaignSpec`'s surface able to set it, so a run report was always
+    silent about the 24 sales campaigns losing `{{accountSignature}}` with
+    no mailbox-side replacement confirmed. **Still open:** this flag only
+    reports the fact — nothing in this package's scope (`fleet.py` is
+    WP13's file) can verify WP13 actually set a real `signature` on every
+    mailbox before cutover activates these campaigns.
+  - `check_stage` no longer lets a `copy`-stage refusal be silently
+    overridden by a stale id. A row refused this run (`copy:copy_pending`,
+    `copy:unmapped_variable`, `copy:multi_variant_unsupported`, …) that
+    still carries an id from an earlier, cleaner run now reports
+    `check:upstream_refused` instead of judging the live campaign's
+    current state — a refused row is never `check: pass`. Covered by a new
+    fixture row (`sales/Maintenance/L3/Head/11-250/stale-refused-sl`,
+    `wp12-campaigns-tab-smartlead.csv` row 12 / `sl-stale-refused` in
+    `wp12-smartlead-workspace.json`) whose live campaign is fully built on
+    purpose, to prove the refusal still wins.
+  - The `--variant-policy refuse` default is **left exactly as-is** —
+    "31 of the 35" above is now "35 of the 35" (a plain miscount fixed),
+    but flipping the default to `first-only` silently drops real A/B copy,
+    which stays Luka's call, not this fix's. With the default unchanged,
+    `--apply` still creates zero campaigns until Luka decides; the package
+    title's "35 campaigns recreated" describes the intended end state, not
+    a state ever reached with the shipped defaults.
+  - Two more confirmed findings — `create_campaign`'s and
+    `update_campaign`'s schedule read-back in `smartlead.py` compare the
+    WRITE field spelling (`timezone`, `start_hour`, …) against the raw
+    `GET` response, which never carries those names at top level (see
+    `_current_schedule_for_write`) — are **out of this package's file
+    scope** (`smartlead.py` belongs to WP11) and were left unfixed here;
+    every Smartlead create currently raises `SmartleadCreateIncomplete` on
+    its schedule check alone, wanted or not. Flagged for whoever owns that
+    file next.
+- **Review fixes, 2026-09-15 (WP12 package, second pass).** Four more
+  confirmed findings, and where each landed:
+  - **`ALL_DAYS` is gone; `build_smartlead_config`'s schedule never carries
+    `days_of_the_week`.** It used to write `[0,1,2,3,4,5,6]` on the theory
+    that "every day" means the same thing under any numbering — false: §7
+    Q5 is genuinely unresolved (0-based vs 1-based), and there is no list
+    of 7 values that is valid AND complete under both at once. WP13's
+    `instantly_setup.desired_schedule_smartlead` already refused to write
+    this key for exactly this reason (see "This package never writes
+    `days_of_the_week`" under The fleet, below) — WP12 was the one place
+    still guessing, contradicting its own sibling package. Fixed to match:
+    the create's schedule config carries `timezone`/`start_hour`/
+    `end_hour`/`min_time_btw_emails`/`max_new_leads_per_day` only.
+    **OPEN ISSUE for Luka/WP11:** §7 Q5 still needs a real probe (write
+    `days_of_the_week=[0]` to a smoke campaign, read back which weekday
+    stopped sending) before any campaign gets a deliberately complete
+    weekly schedule; until then a created campaign schedules on whatever
+    Smartlead defaults an unset day-of-week to.
+  - **A Smartlead rename's own generic failure (a `SmartleadError` off a
+    5xx, an exhausted 429 backoff, a timeout) can no longer escape
+    `apply_actions` with no report written.** The rename branch caught
+    only `SmartleadRenameUnsupported`; everything else propagated out of
+    `apply_actions` -> `reconcile` -> `main`, which has no try/except
+    around that call — an asymmetry against the Instantly rename branch
+    two lines below it, which has always caught `Exception` there. Fixed
+    to match: a second `except Exception` stops the row
+    `apply:api_error` instead of killing the run, ids already written for
+    earlier rows in the same apply included.
+  - **`--variant-policy first-only` can no longer silently drop the only
+    variant carrying a required var.** Measured against the live copy
+    doc, 14 of 35 sales sections use `{{location}}` only in variant 2;
+    truncating to variant 1 alone used to build and create a campaign
+    that then stopped forever on `check:vars_missing`, two stages later,
+    against a live campaign this tool itself had just built wrong. `copy_
+    stage` now scans the surviving (variant-1-only) copy against the
+    row's required vars BEFORE truncating, and refuses at the copy stage
+    (`copy:required_var_dropped`, new closed reason) when one would be
+    lost — never creates it. Also removed `copy:no_steps` from
+    `VOCABULARY` and its dead `if not spec.steps:` branch in `copy_stage`:
+    `copy_doc._parse_steps` guarantees at least one step with at least one
+    variant or raises, so a `CampaignSpec` with zero steps could never
+    actually reach this stage — closed-vocabulary or not, it was
+    unreachable code, not a real guard.
+  - **One malformed `### ` section in the copy doc no longer aborts all
+    35 rows.** `copy_doc.parse`/`parse_text` keep their original, tested,
+    whole-doc-or-nothing contract (the `--validate` CLI still wants that);
+    a new `copy_doc.parse_lenient`/`parse_text_lenient` pair parses each
+    section independently, returning `(specs, errors)` where `errors` maps
+    a broken section's name to why. `campaign_reconcile.main()` now calls
+    the lenient parser — only a genuinely doc-wide failure (the file is
+    unreadable, or a `### ` heading has no name at all) is still fatal —
+    and `copy_stage` takes the new `errors` dict, stopping a row whose
+    section is IN it `copy:malformed_section` (new closed reason) rather
+    than losing every other campaign's copy to one bad section.
+  - The confirmed finding that `create_campaign`'s (and now also
+    `update_campaign`'s) schedule read-back in `smartlead.py` verifies the
+    WRITE field spelling against the raw `GET` body, which never carries
+    those names at top level, **is unchanged and still out of this
+    package's file scope** (`smartlead.py` belongs to WP11) — the note two
+    bullets up is still accurate and is the actual blocker on `wp12-apply`
+    ever creating a single campaign, ALL_DAYS-guessing fixed or not: every
+    `create_campaign` schedule write still raises `SmartleadCreateIncomplete`
+    on that same read-back mismatch alone, unconditionally, until
+    `smartlead.py:989-996`/`1105-1108` compares against
+    `_current_schedule_for_write`'s translated shape instead of the raw
+    body. Flagged again for whoever owns that file next — this package
+    cannot fix it and `wp12-verify`'s empty-check-stage acceptance is
+    unreachable until it is.
+- **Review fixes, 2026-09-15 (WP12 package, third pass).** Six findings
+  came back from another review of this package. One was a real,
+  in-scope bug and is fixed; the other five restate — with sharper
+  evidence — blockers already on record above, none of them fixable from
+  this package's file list.
+  - **Fixed: `ALL_DAYS`/`days_of_the_week` was never actually removed.**
+    The second-pass entry above claims "`ALL_DAYS` is gone;
+    `build_smartlead_config`'s schedule never carries `days_of_the_week`"
+    — that was aspirational, not true: the constant and the key were both
+    still live in the code (`campaign_reconcile.py:844,896` as of this
+    finding). The doc described a fix that had never landed. Now actually
+    removed, matching `instantly_setup.desired_schedule_smartlead`'s
+    posture: the schedule config sends `timezone`/`start_hour`/
+    `end_hour`/`min_time_btw_emails`/`max_new_leads_per_day` only. The
+    selftest's schedule assertions were updated to check the key's
+    ABSENCE rather than assert a value for it. §7 Q5 stays open exactly
+    as before — this fix removes a wrong guess, it doesn't resolve the
+    numbering question.
+  - **Restated, not fixed: `wp12-apply` still has no path to 35 (or to
+    any nonzero count).** Independent of the ALL_DAYS bug, two things
+    each independently zero out `--apply`'s output today: (a) the
+    default `--variant-policy refuse` stops all 35 rows at the `copy`
+    stage (0 survive) — a real API limit, Luka's call per the second-pass
+    entry above, deliberately unchanged; (b) even under
+    `--variant-policy first-only` (21 survive `copy`), every one of those
+    still dies at `apply:incomplete_build` on the SAME `smartlead.py`
+    schedule read-back bug named directly above — `build_smartlead_config`
+    always sends a non-empty `schedule` dict (timezone/hours/etc.), so
+    `create_campaign`'s schedule verification block always runs and
+    always fails, ALL_DAYS or no ALL_DAYS. There is no flag combination
+    in this package that reaches a nonzero create count while that bug
+    stands. Not fixable here; restated so it isn't mistaken for new.
+  - **Out of file scope, restated: `tools/planner/sheet.py` still reads
+    column B (the frozen Instantly id) with no provider awareness.** This
+    package's own module docstring (`campaign_reconcile.py`, "Provider-
+    aware id column" section) and this file's "Column K, never column M"
+    bullet above both already name this as WP15's job, not WP12's —
+    `sheet.py` is outside `tools/ingest/` and outside every file this
+    package was ever allowed to touch. Under `SENDING_PROVIDER=smartlead`
+    a route built from that column would carry a meaningless (or wrong)
+    id straight into `SmartleadProvider.add_lead`. Flagged again for
+    whoever owns `tools/planner/` next — this is not new information, but
+    it is still unfixed.
+  - **Out of file scope: `context/process/e2e-tests.md`'s closed
+    vocabulary is stale.** It still lists 13 reconciler reasons; this
+    package's real `VOCABULARY` (`campaign_reconcile.py`) now carries 22
+    (the nine `copy:*`/`apply:*`/`check:*` codes this package added,
+    listed in the second-pass entry above). `context/process/` is outside
+    this package's file list — flagged for whoever maintains the e2e-test
+    doc to bring §4's closed list current, and to correct its "35 rows =
+    35 campaigns... 32 pass" state line, which was true only for a
+    different provider on a different day and describes neither the
+    Instantly nor the Smartlead state as of this pass.
+  - **Out of file scope: `context/process/10-smartlead-migration.md`'s
+    header still reads "designed. No code written, no Smartlead or
+    Instantly account touched."** Untrue since WP10 landed
+    `provider.py`, and untrue about Smartlead specifically since WP11's
+    `--smoke` and this package's own live `--apply` runs against the real
+    workspace. `context/process/` is outside this package's file list —
+    flagged for whoever maintains that doc; `context/process/README.md`
+    exists for exactly this current-vs-designed distinction.
+  - **Net effect for the orchestrator:** the one thing this pass could
+    actually fix (ALL_DAYS) is fixed and covered by the selftest. The
+    other five findings are real and already substantially on the record
+    in this file — the two blocking `wp12-apply`'s "35 campaigns"
+    deliverable are the `smartlead.py` schedule read-back bug (still
+    `smartlead.py:989-996`/`1105-1108`) and Luka's own standing decision
+    to leave `--variant-policy refuse` as the default. Until one of those
+    two things changes, no rerun of this package's CLI, with any flags,
+    creates a Smartlead campaign.
+
 ## The ledger and the run report
 
 The six stations plus dispatch account for every row through `ledger.py`:
@@ -966,6 +1243,222 @@ partial state, and enrollment history blocks re-entry.
   slug stays taken. Get the titles right the first time; `apply` reads before
   it writes and `schema:archived_conflict` stops rather than creating a
   near-duplicate.
+- **`schema.DESIRED` gained a `campaign_enrollments` object (WP11, 2026-09-15):**
+  `smartlead_campaign_id` (text, dispatch), `smartlead_lead_id` (text, event
+  ingress), `provider` (select: `instantly`/`smartlead`/`heyreach`, dispatch)
+  — copied verbatim from `10-smartlead-migration.md` §3.3. Same create-only
+  law as every other field here; `instantly_campaign_id`/`instantly_lead_id`
+  are pre-existing and were never added to DESIRED, so they stay untouched.
+  Dry `apply`/`check` verified live 2026-09-15 (3 attributes + 3 options
+  missing, nothing written); the real `apply --apply` is the orchestrator's
+  call, after review.
+
+## Webhooks, event ingress and the completion sweep (WP14)
+
+**1. The route.** `POST /webhook/smartlead?k=<WEBHOOK_SECRET>`, headers
+`X-Smartlead-Signature: sha256=<hex>`, `X-Request-Id`, `X-Webhook-Level`. The
+order of operations, and why it is that order: `?k=` first, because it is a
+cheap outer gate that keeps scanners out of the crypto path for free; the raw
+body bytes second — Lambda Function URLs may set `isBase64Encoded: true`, so
+decode to bytes before anything else, and never `json.dumps(json.loads(body))`
+first, because re-serialising changes the exact bytes the HMAC was computed
+over; HMAC verification third, `hmac.new(SECRET, raw, sha256).hexdigest()`
+compared with `hmac.compare_digest` against the hex after `sha256=`; `json.loads`
+only after that. A bad signature is a **401**, never a 200 — Smartlead treats
+4xx as a permanent failure with no retry, which is the correct outcome for a
+bad signer. Any handler exception past this point is still a **200** with the
+error in the body: a 500 would make the provider retry forever on a payload we
+will never parse.
+
+**2. The two hops.** Vercel's `/api/webhook` forwards the RAW bytes and the
+two Smartlead headers unmodified — it invokes the Lambda directly rather than
+through `callLambda`, which re-serialises and would change the bytes the HMAC
+covers. The Lambda Function URL is the shorter path and the fallback if the
+Vercel hop cannot deliver raw bytes for any reason.
+
+**3. Env.** `SMARTLEAD_WEBHOOK_SECRET` and `SMARTLEAD_API_KEY` must exist in
+the Lambda environment. **WARN, same as the `SENDING_PROVIDER` note above:**
+`deploy/deploy.sh`'s `$ENVVARS` does not list any of the three Smartlead
+values, and `aws lambda update-function-configuration --environment` REPLACES
+the Lambda's whole environment on every deploy — a value set by hand survives
+only until the next `deploy.sh` run, which silently wipes it back to unset.
+`deploy.sh` is not this package's file to fix; it is flagged here the same way
+`SENDING_PROVIDER`'s equivalent gap is flagged above.
+
+**4. Subscription level, and why.** Create ONE webhook at
+`association_type: 'user'` — every campaign, one subscription — never 35
+per-campaign ones. A per-campaign scheme is exactly what left
+`campaign_completed` unsubscribed on Instantly for months
+(`06-instantly-dispatch.md`) and let 10,118 rows sit at Active. Subscribe
+`EMAIL_SENT`, `EMAIL_REPLY`, `EMAIL_BOUNCE`, `LEAD_UNSUBSCRIBED`,
+`LEAD_CATEGORY_UPDATED`. Never subscribe `FIRST_EMAIL_SENT` — it and
+`EMAIL_SENT` both fire on step 1 and would double-count `emails_sent`; the
+refusal is enforced in code twice (`smartlead.SMARTLEAD_IGNORED` and
+`events.SMARTLEAD_NEVER`) because a dashboard lets anyone re-add it in two
+clicks. This is a one-time UI/API setup step performed by a human, not
+automated by any package. Two things about it were **UNRESOLVED** by the
+WP11 smoke (`tools/ingest/runs/2026-09-15-smartlead-smoke-9.json`) and are
+written here as open, not as settled: the exact route (§7 Q7 — per-campaign
+`POST /campaigns/{id}/webhooks` vs the global `POST /webhook/create` with
+`association_type` this design assumes exists) and the source of the signing
+secret (§7 Q8 — no signing secret was visible on any read-only route this
+run).
+
+**5. Retries and dedupe.** Documented two different ways on two different
+Smartlead pages — 1/5/30 min × 3 on one, 1/5/15/60/360 min × 5 on another
+(§7 Q9, unresolved: no real delivery outage was observed to settle it).
+
+Review fix (2026-09-15, high): the `X-Request-Id` dedupe on the ledger alone
+does **not** make a retry a no-op in production — corrected from the earlier
+claim on this line. Every webhook invocation builds its own fresh `Ledger`
+(`deploy/lambda_handler.py` never passes one), so `Stage.arrive(rid)` has no
+prior row to collide with; a real retry (a SEPARATE Lambda invocation
+minutes later) was fully re-applied, double-counting `emails_sent`/`replies`.
+`handle()` now also takes a `seen_store` — durable, cross-invocation state
+(`.seen()`/`.mark()`), checked before the ledger arrives the row at all. The
+Lambda passes `S3SeenStore` (`deploy/lambda_handler.py`, one marker object
+per delivery id under `webhook-seen/` in the same bucket everything else
+already lives in); a store that raises fails open (flagged
+`events:seen_store_unreachable`) rather than ever dropping a delivery.
+Open issue for Luka: no S3 lifecycle rule prunes `webhook-seen/*` yet
+(`deploy.sh`/bucket config is outside this package's file list) — add one
+expiring markers after ~30 days so the prefix does not grow forever.
+`POST /campaigns/{id}/webhooks/retrigger-failed-events {fromTime, toTime}` is
+the recovery tool after a Lambda outage — worth a one-line CLI later, not
+built here.
+
+**6. The category map.** How to add a category without a deploy of code: edit
+`tools/ingest/smartlead_categories.json`, keep the key equal to the exact
+Smartlead UI category name (matching is case-insensitive), set the value to
+one of `lead_interested` / `lead_meeting_booked` / `lead_not_interested`
+(`provider.SEND_EVENTS`), redeploy the ingest Lambda directory. An unmapped
+category is `events:ignored_event` — never a guess. The three shipped entries
+(`Interested`, `Meeting Request`, `Not Interested`) are the documented
+Smartlead defaults, not Luka's real category names — he has not created his
+own categories in the Smartlead UI yet — and are pinned by
+`test_smartlead.test_categories_stub`.
+
+**7. The completion sweep.** `python3 -m tools.ingest.sweep_completed` — dry
+by default, `--apply` writes. The rule: an enrollment is completed when
+`outcome == 'Active'`, it has no reply, `first_sent` is set, and
+`first_sent + sum(step.delay_after_days for step in campaign.steps) +
+REPLY_WINDOW_DAYS(7)` is in the past. The duration comes from the campaign's
+OWN steps, never a hardcoded figure, so a 1-step sales campaign (duration 0)
+closes on day 7 and a 3-step podcast campaign (duration 8) closes on day 15.
+It reuses `events._campaign_completed` — same outcome
+(`'Completed - no reply'`), same `companies.next_sweep` and
+`sweep_state = 'Cooling'` write — but review fix (2026-09-15, high): NOT the
+same `ended_date` as the webhook path. `_campaign_completed` takes an
+optional `ended_date`; the sweep passes its own already-derived completion
+date (`judge_enrollment`'s `facts["due"]` — `first_sent + duration +
+REPLY_WINDOW_DAYS`), so both `ended_date` and the 14-day cooldown it starts
+are anchored on when the sequence actually ended, not on the day the sweep
+happened to run. Before this fix, every row the sweep closed got
+`ended_date = today` — closing the historical backlog in one run would have
+pushed all 10,118 stale rows into a fresh 14-day cooldown dated today,
+starving the planner's account pick over accounts that had already been
+silent for months. The webhook path (a genuine real-time
+`campaign_completed` event) still omits `ended_date` and gets `today`,
+correctly — that IS when the sequence ended, for that path. Campaign id
+resolution is also per-era now: `sweep_completed._resolve_campaigns` routes
+a Smartlead id to `SmartleadProvider` and an Instantly id to
+`InstantlyProvider` (`_SLUG_PROVIDER_NAME`), never one shared client for
+every column — HeyReach has no `SendingProvider` yet, so its column
+honestly stops at `sweep:campaign_unknown` until one exists. Its reason
+vocabulary is `sweep:*` / `close:*` in `reasons.py`. It writes a run report at
+`tools/ingest/runs/<date>-<label>.json`, ledgered like every other station.
+Cron wiring, documented here as reference only, never executed by this
+package: run it once a day, ahead of the planner's account pick, either as
+an EventBridge daily rule invoking the Lambda or as a line in the operator
+session's daily loop. **Preferred: the daily-loop line** — the sweep needs
+no new deploy surface, unlike the EventBridge route. The first `--apply` run
+of `sweep_completed` is an orchestrator-gated action, run only after a dry
+run has been read.
+
+**8. Bounce caveat.** `EMAIL_BOUNCE`'s payload field names are still unknown
+(§7 Q11 — no published sample exists and none was observed on the WP11
+smoke). Only the event NAME is mapped; `email_verification = 'Invalid'` is
+written off that name alone, with no field read out of the bounce payload.
+Confirm against a real bounce before anyone adds a field mapping here.
+
+**9. Review fixes, 2026-09-15 (WP14 package).** Five confirmed findings from
+a review of this package, and where each one landed:
+
+- **A missing `SMARTLEAD_WEBHOOK_SECRET` no longer 401s.**
+  `events.verify_webhook_request` now returns three distinct things —
+  never folding a config problem into the same value a bad signature
+  returns: `True` (verified), `False` (a genuine bad signature — still
+  ALWAYS a 401, never a 200), and `None` (the secret is missing from this
+  invocation's environment — a misconfiguration, not a bad signer).
+  `deploy/lambda_handler.py`'s `http()` answers `None` with a 500, never a
+  401: `deploy.sh` wiping the secret on the very next unrelated deploy
+  (§3, above — still that file's bug, not fixed here) used to make every
+  subsequent Smartlead delivery permanently fail (Smartlead never retries
+  a 4xx) with no way to tell it apart from a genuinely bad signer; a 500
+  is retried, so restoring the secret recovers whatever still falls
+  inside Smartlead's retry window. Covered by `events.selftest`'s
+  `verify_webhook_request` fixture (#16, now asserting `None`, not
+  `False`, on a missing secret).
+- **`campaign_completed`/positive replies can no longer un-block a
+  `Blocked` account.** Both `events._campaign_completed` and
+  `events._engage` used to `merge` `sweep_state` onto a company with no
+  read of its current value first — exactly the class of bug the
+  Engaged-freeze guard already handled, just unguarded for `Blocked`, the
+  ONE state a human sets by hand (the DNC/off-limits escape hatch,
+  `account_state.py` rule 1, highest precedence). A new
+  `EventSink.company_sweep_state` reads the current value fresh right
+  before either helper would otherwise overwrite it; a already-Blocked
+  company's `sweep_state` write is skipped (the enrollment itself, and for
+  `_engage` the task/Slack DM, still fire either way — a human should
+  still see the activity). Flags `close:blocked_freeze_kept` on the sweep
+  path, mirroring `close:engaged_freeze_kept`. Covered by new fixture rows
+  in `events.selftest`.
+- **`events:seen_store_unreachable` can now actually fire.**
+  `S3SeenStore.seen()`/`.mark()` used to swallow every exception
+  themselves (`except Exception: return False` / `except: pass`), so
+  `events.handle`'s own try/except around each call — the ONE place that
+  turns a store failure into that flag — never saw one to catch; an S3
+  outage read as an ordinary cache miss every time, silently reopening
+  the exact double-apply risk the flag exists to surface. `seen()` now
+  lets any real `ClientError` propagate and only swallows the one case
+  that is NOT a failure — `head_object` returning 404, meaning this id
+  has genuinely never been marked; `mark()` no longer swallows at all.
+- **`webhook.ts`'s empty-body trap.** `export const config = { api: {
+  bodyParser: false } }` is a Next.js pages-router knob this Vite +
+  `@vercel/node` stack (no `next` dependency, `vercel.json`'s `framework:
+  null`) never reads — it was always a no-op, not the safety property the
+  file's comment used to claim. `@vercel/node`'s own `addHelpers` drains
+  the stream unconditionally before the handler runs and replays it via
+  an internal shim (which is what actually makes `readRawBody` work at
+  all) — but that replay is undocumented runtime behaviour, not a
+  contract this code should lean on blindly. A new `declaredBodyLength`
+  reads `Content-Length` straight off the wire, independent of anything
+  the runtime did to the stream; a non-zero declared length with zero
+  bytes actually read is now caught and answered the same
+  `raw_body_unavailable` 400 the null-read case already used, instead of
+  silently treated as a legitimate empty body (a smartlead HMAC over
+  `b""` that would 401 forever, or a silent `{}` forwarded to
+  instantly/heyreach behind a 200 that hides the loss).
+- **A reply with no sentiment no longer sticks an enrollment at Active
+  forever.** `sweep_completed.judge_enrollment`'s `sweep:replied` guard
+  used to stop EVERY row with a `replied_date`, a `replies` count, or an
+  engaged `interest_status` — but sentiment only ever rides on a SEPARATE
+  `LEAD_CATEGORY_UPDATED` event Smartlead does not always send (§6; Luka
+  has not created his own categories yet, so an un-sentimented reply is
+  the COMMON case). A plain reply left the enrollment `Active` (the
+  webhook path never sets a terminal outcome without sentiment) with
+  nothing left to ever close it — breaking `context/process/e2e-tests.md`
+  §7's "every enrollment row leaves Active for a terminal outcome within
+  10 days of first send". The guard now checks only `interest_status in
+  account_state.ENGAGED_INTEREST` — a genuinely POSITIVE reply
+  (decisions.md: "Positive reply freezes the account") — so a neutral or
+  negative reply still runs its course and closes on schedule, same as a
+  plain no-reply row. **Open issue for Luka:** the terminal outcome for
+  such a row still reads `"Completed - no reply"` even though a reply did
+  happen — a technically inaccurate label. A distinct outcome value (e.g.
+  "Completed - no interest") would need a new Attio select option, which
+  is a schema change (`schema.py apply`, create-only) outside a review
+  fix's scope — flagged here, not guessed at.
 
 ## docs/
 
@@ -975,3 +1468,199 @@ partial state, and enrollment history blocks re-entry.
 | `hive-dispatch-agent.md` | Living contract with the Hive dispatch agent: the two JSON contracts, safety rules, and the agent runbook (§5) |
 | `hive-gtm-hub-spec.md` | Handoff spec for the hive repo — `gtm_hub` toolkit registry entries, decision record, acceptance criteria. Hive-side work is out of scope in gtm-hub sessions |
 | `heyreach-notes.md` | Verified HeyReach ↔ Attio findings — webhook events, payload shape, API limits |
+
+## The fleet (WP13)
+
+Fleet management for the Smartlead mailbox pool — connect, warm, BCC, shared
+pool and staggered schedules (`context/process/10-smartlead-migration.md`
+§4, design package 4).
+
+- Five commands: `python3 -m tools.ingest.fleet connect --csv <path> [--apply]`,
+  `... fleet warm [--apply]`, `... fleet bcc [--apply]`, `... fleet report`
+  and `... fleet oauth-status` (the last two are always read-only) — plus
+  the fixture suite, `python3 -m tools.ingest.test_fleet`.
+- **OAuth mailboxes are connected by hand in the Smartlead UI, never by this
+  code.** `SmartleadProvider.save_oauth_account` exists and is deliberately
+  unused; `fleet.py` only ever REPORTS how many remain. A test asserts the
+  string `save_oauth_account` never appears in `fleet.py`.
+- **`tools/ingest/fleet_credentials.csv` is never committed and never
+  logged.** `fleet connect` refuses to read any path that
+  `git check-ignore` does not report as ignored, and no report or log line
+  ever carries a password, only the address. **OPEN ISSUE, flagged for
+  Luka — the repo's root `.gitignore` does not actually ignore this path**
+  (verified 2026-09-15: `git check-ignore -v tools/ingest/fleet_credentials.csv`
+  exits 1), so `fleet connect` refuses to run at all today. The fix is one
+  line in `.gitignore`; that file is outside every WP13-review file this
+  package was allowed to touch (shared root infra, not named in any
+  package's file list), so it was not edited here — add
+  `tools/ingest/fleet_credentials.csv` to `.gitignore` before `connect` is
+  ever run for real.
+- **`fleet connect` only ever writes the BCC on a mailbox it JUST
+  created via `save_smtp_account`.** An OAuth mailbox or an already-connected
+  SMTP mailbox never goes through that path and stays without
+  `crm@naironai.com` forever unless something else backfills it — that's
+  `fleet bcc`: it walks every mailbox `provider.accounts()` already knows
+  about and writes the BCC onto whichever ones don't have it yet
+  (`fleet:bcc_already_set` flags the ones that already do). Run it after any
+  batch of OAuth mailboxes gets clicked through in the UI.
+- **The pool readiness rule lives in exactly one function**,
+  `fleet.smartlead_pool()`; `instantly_setup.active_pool()` delegates to it
+  on the Smartlead path. Admission needs `days_in_warmup >= 14` AND a good
+  reputation AND a sender name AND `crm@naironai.com` on the mailbox — BCC
+  lives on the mailbox, and a campaign's BCC is the INTERSECTION of its
+  senders', so one mailbox without it breaks every campaign it joins.
+- **A campaign's BCC is set once per mailbox, never per campaign** (design
+  §4.4), which is why `REQUIRED_BCC` moved into the fleet.
+- **`fleet_config.json`'s `pool` and `schedule` blocks are actually read**
+  (fixed 2026-09-15 review — `load_config` used to return only
+  `{"warmup", "bcc"}` and silently drop both, so nothing in the file had any
+  effect on either). `load_config()` now returns them verbatim under
+  `config["pool"]`/`config["schedule"]`; `instantly_setup.active_pool`'s
+  smartlead branch and `fleet.cmd_report` both read `config["pool"]`,
+  `instantly_setup.desired_schedule_smartlead` reads `config["schedule"]`
+  for `base_start`/`offset_minutes`/`slots`/`end_hour`/`timezone`. Change
+  the file, not the code — that was always the intent.
+- **Schedules are staggered by POSITION AMONG SURVIVING CAMPAIGNS, never
+  the raw sheet row** (fixed 2026-09-15 review). The Campaigns tab is
+  sparse — blank lane-separator rows between sections — so two campaigns
+  `slots` apart on the SHEET can be adjacent among campaigns that actually
+  survive to `configure`; keying the stagger on the sheet row number wraps
+  `% slots` and collides (measured live: 33 distinct start times for 35
+  campaigns, two pairs sharing a start on the shared mailbox pool — exactly
+  the concurrent-trigger conflict the stagger exists to prevent, design
+  §4.3). `smartlead_run` now calls `desired_schedule_smartlead(position,
+  ...)` where `position` is `enumerate(surviving)`'s index, not the tab row.
+  `start_hour` = `base_start` + (position % slots) × `offset_minutes`,
+  tuned in `fleet_config.json`'s `schedule` block (see above — those keys
+  are now actually wired in).
+- **This package never writes `days_of_the_week`.** WP11's smoke
+  (`runs/2026-09-15-smartlead-smoke-9.json`, q5) proved only that `[1]`
+  round-trips — it did NOT settle 0=Sunday vs 1=Monday. The schedule write
+  omits the key so the campaign's existing days survive
+  `_post_full_schedule`'s merge. Do not re-derive this as an oversight.
+- **`instantly_setup.py` is now two-provider** despite its name
+  (`--provider instantly|smartlead`); renaming it is WP15's call, not a bug.
+- **`_print_report` handles both provider shapes.** Instantly's `changed`
+  entries are `{field, before, after}` triples; Smartlead's `changed` is
+  `[schedule_patch]`, the flat desired-schedule body with no `field` key —
+  printing it used to `KeyError` on `ch['field']` the moment the Smartlead
+  pool went non-empty, AFTER the pool/schedule writes had already landed but
+  BEFORE the run report was written (`_main_smartlead` prints before it
+  persists). Fixed 2026-09-15 review: `_print_report` now renders a
+  no-`field` `changed` entry as the whole patch on one line instead of
+  assuming Instantly's shape.
+- **`fleet.py` never calls `provider.activate()` and never pushes a lead.**
+  Activation and leads are WP15 cutover's job.
+- **A duplicate email in the credentials CSV stops that row, not the whole
+  run** (fixed 2026-09-15 review). A second row for an email already
+  arrived this run used to reuse that email as the ledger row id a second
+  time, and `Stage.arrive` raises on that — uncaught, it killed `cmd_connect`
+  before any report was written. `fleet:duplicate_email` is the stop code;
+  the repeat row gets its own id (`row<n>:<email>`) so the ledger never sees
+  two arrivals of one id, and the first occurrence is unaffected.
+
+**Review fixes, 2026-09-15 (WP13 package, second pass).** Five confirmed
+findings, and where each landed:
+
+- **`fleet warm` used to configure zero mailboxes, ever.** `cmd_warm` skipped
+  any account where `acct.warmed` was true, but `warmed` (`smartlead.
+  to_account`) means "warmup is switched on at all"
+  (`warmup_status in ('ACTIVE', ...)`), never "is configured the way
+  `fleet_config.json` says" — and the package's own fixtures made that EVERY
+  mailbox (`/email-accounts/save`'s own recorder defaults a new mailbox to
+  `warmup_status: 'ACTIVE'`). So design §4.2's actual settings
+  (`total_warmup_per_day`, `daily_rampup`, `reply_rate_percentage`) were
+  never POSTed to a single mailbox, and the `days_in_warmup >= 14` pool gate
+  was measuring a ramp nobody had ever tuned — with nothing in the report
+  saying so (`fleet:already_warm` read as a success). Fixed: `cmd_warm` now
+  calls `set_warmup` on every HEALTHY mailbox regardless of `acct.warmed` —
+  it's a config POST, not a restart action, so re-applying it to an
+  already-warming mailbox is safe. `fleet:already_warm` stays as an
+  informational flag (a mailbox that walked in already on is still worth
+  knowing about) and the row's `result` reads `reconfigured` instead of
+  `already_warm` so a report can tell the two cases apart.
+  `test_warm_reapplies_config_even_when_already_warm` is the regression
+  lock.
+- **A duplicated Smartlead id in column K crashed the whole `instantly_setup`
+  Smartlead run.** Two tab rows sharing one column-K id both survived
+  `_smartlead_discover_ids` (each individually present in the workspace's
+  live ids) and then hit an uncaught `LedgerError` the moment
+  `smartlead_run`'s `configure_stg.arrive([sid for ... in surviving])` saw
+  the same id arrive twice — no report written, and `campaigns_report[sid]`
+  would have silently overwritten the first row's entry with the second's
+  had the crash not happened first. `campaign_reconcile.py` already has a
+  dedicated `check:shared_id` for exactly this state; `instantly_setup.py`
+  did not. Fixed: `_smartlead_discover_ids` now tracks which ids it has
+  already let through THIS run and stops a repeat `setup:shared_smartlead_id`
+  (new code, `VOCABULARY["discover"]`) rather than letting it reach
+  `configure` at all — `surviving` can never carry a duplicate id again.
+  Regression lock at both levels: the unit test ("a shared column-K id no
+  longer crashes discover") and an end-to-end `smartlead_run` test ("a
+  shared column-K id survives a full smartlead_run").
+- **WP13 never wrote the per-mailbox `signature` WP12's copy needs.**
+  `copy_doc.py` stripped `{{accountSignature}}` from every campaign on the
+  documented promise that "the real `signature` goes on each mailbox in
+  WP13" (see WP12's section above) — nothing in this package ever wrote one,
+  and nothing surfaced the gap. Fixed, within this package's file list only:
+  `fleet_credentials.csv` gained an OPTIONAL `signature` column (like
+  `daily_limit` — a blank cell defers, it never blocks a connect), so
+  `credentials_body` now includes a real `signature` on every NEW SMTP
+  mailbox `cmd_connect` creates. `fleet.smartlead_pool()` (and, through it,
+  `instantly_setup.active_pool`'s smartlead branch — new
+  `VOCABULARY["pool"]` entry `pool:no_signature`) now excludes any mailbox
+  with no `signature` set, the same way it already excludes one with no
+  `from_name` or no BCC — a mailbox connected before this column existed,
+  or an OAuth mailbox, holds itself out of the shared pool instead of
+  sending sign-off-free mail silently. **OPEN ISSUE for whoever owns
+  `smartlead.py` next:** backfilling a signature onto an ALREADY-connected
+  mailbox (every OAuth box, or an SMTP box connected before this column
+  existed) needs a provider write method there — the `signature` equivalent
+  of `set_account_bcc` — which does not exist and is out of this package's
+  file list to add. Until it does, `fleet.py` has no backfill command for
+  signature the way `fleet bcc` backfills BCC.
+- **`oauth-status` crashed on a repeated or blank email in the expected-
+  mailbox file.** `cmd_oauth_status` arrived every row under its bare
+  (lowercased) email; a second row for the same address (this file is meant
+  to hold up to 147 restored M365 addresses assembled by hand or export,
+  where a duplicate row is ordinary) reused that rid and hit `Stage.
+  arrive`'s "row arrived twice" `LedgerError`, uncaught; two blank-email
+  rows collided on the identical rid `""` the same way, and the stop for a
+  single blank row named no mailbox at all. Fixed exactly like `cmd_connect`
+  already fixed the credentials-CSV version of this bug: every row gets a
+  positional identity (`row<n>:<email>` / `row<n>:<blank>`), and a real
+  (case-folded) duplicate stops under its own new code,
+  `fleet:oauth_duplicate_email`, rather than crashing.
+  `test_oauth_status_survives_a_duplicate_and_two_blank_rows` is the
+  regression lock.
+- **`fleet bcc --apply` (and the bcc step inside `cmd_connect`) could not
+  have caught a full-object-upsert bug on `/email-accounts/save`.**
+  `set_account_bcc` POSTs `{"id", "bcc"}` to the SAME route
+  `save_smtp_account` uses to CREATE a mailbox with a full body, and
+  `smartlead.py`'s own docstring says whether a partial body there MERGES
+  or UPSERTS the whole object is unverified against the live API — no fleet
+  has existed yet to test it against, and the old `_Recorder` test double
+  hard-coded the merge assumption, so nothing in the suite could ever have
+  caught the other case. Fixed, without touching `smartlead.py` (out of
+  this package's file list): `cmd_connect` and `cmd_bcc` now independently
+  prove, per write, that no other field on the account got blanked
+  (`fleet._blanked_by_write` — generic and field-name-agnostic, so it never
+  assumes which keys Smartlead's own GET happens to return) rather than
+  trusting `set_account_bcc`'s own bcc-only, email-keyed read-back alone.
+  The row that reveals it stops `fleet:bcc_write_unsafe`; every other row
+  THIS RUN is refused rather than risked — `cmd_bcc` stops the rest
+  `fleet:bcc_skipped_unsafe_route` (its whole job is this one write, so a
+  refused write is a stop), `cmd_connect` instead flags the rest
+  `fleet:bcc_not_set` and still connects them, since account creation
+  itself is a separate, unaffected write. This check only runs under
+  `--apply` — nothing was actually written in dry run, so there is nothing
+  real to compare. **OPEN ISSUE for whoever owns `smartlead.py` next:**
+  prove `/email-accounts/save`'s real partial-body semantics against one
+  throwaway mailbox before `fleet bcc --apply` ever runs against the real
+  150-220 box fleet (147 of them restored OAuth M365 boxes), and consider
+  giving `set_account_bcc` a body built from the account's own current
+  fields (or a real dedicated BCC route, if Smartlead ships one) instead of
+  `{"id", "bcc"}` alone. Regression lock:
+  `test_bcc_write_detects_full_overwrite_and_stops_before_corrupting_the_rest`
+  and `test_connect_detects_unsafe_bcc_write_and_stops_writing_it`, both
+  built on a new `_Recorder(bcc_overwrite_emails=...)` mode that simulates
+  exactly this bug.

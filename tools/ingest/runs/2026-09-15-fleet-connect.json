@@ -1,0 +1,47 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-09-15-fleet-connect",
+ "label": "fleet-connect",
+ "started": "2026-09-15T17:54:12Z",
+ "ended": "2026-09-15T17:54:12Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "credentials",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "connect",
+   "input": "credentials",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "credentials": 0.0,
+   "connect": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "accounts": [
+   {
+    "email": "new1@example.com",
+    "result": "connected",
+    "vendor_message": null,
+    "bcc_set": true
+   }
+  ]
+ }
+}

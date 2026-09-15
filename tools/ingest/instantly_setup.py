@@ -47,6 +47,7 @@ from pathlib import Path
 from .dispatch import REQUIRED_BCC
 from .instantly import InstantlyProvider
 from .preflight import STATUS_NAME
+from . import provider as _provider_mod
 
 try:
     from .ledger import Ledger  # type: ignore
@@ -123,8 +124,29 @@ VOCABULARY: dict[str, frozenset] = {
     "pool": frozenset({
         "pool:connection_error", "pool:paused", "pool:warmup_incomplete",
         "pool:setup_pending", "pool:no_sender_name",
+        # Smartlead-only (WP13): a mailbox without crm@naironai.com. A
+        # campaign's BCC is the INTERSECTION of its senders', so one such
+        # mailbox breaks every campaign it joins.
+        "pool:no_bcc",
+        # Smartlead-only (WP13, review fix 2026-09-15): a mailbox with no
+        # `signature` set. WP12 stripped `{{accountSignature}}` from every
+        # campaign's copy on the promise that a real one is set on the
+        # mailbox here — see `fleet.smartlead_pool`'s docstring.
+        "pool:no_signature",
     }),
-    "discover": frozenset({"setup:not_pm_lane", "setup:tab_drift"}),
+    "discover": frozenset({
+        "setup:not_pm_lane", "setup:tab_drift",
+        # Smartlead-only (WP13): a tab row whose column K is empty.
+        "setup:no_smartlead_id",
+        # Smartlead-only (WP13, review fix 2026-09-15): two tab rows
+        # carrying the SAME column-K id — `campaign_reconcile` has its own
+        # `check:shared_id` for exactly this state, and it is a known real
+        # one, not hypothetical. Caught here, at discover, rather than
+        # letting both survive to `configure_stg.arrive([...])`, which
+        # raised an uncaught `LedgerError` on the repeat (two arrivals of
+        # the same id) before this fix.
+        "setup:shared_smartlead_id",
+    }),
     "configure": frozenset({
         "setup:not_found", "setup:patch_failed", "setup:no_active_senders",
         # One reason covering a readback verification failure on ANY patched
@@ -183,6 +205,30 @@ def pm_campaigns() -> dict[str, str]:
     print(f"pm_campaigns: {len(ids)} campaigns from the Campaigns tab")
     return ids
 
+# ────────────────────────────────────────────────────────── the tab, col K
+
+# Column K (0-based 10) is the Smartlead campaign id, written by WP12's
+# reconciler. Column B stays Instantly's. NEVER column M.
+SMARTLEAD_ID_COL = 10
+
+
+def smartlead_tab_ids(grid: list[list[str]]) -> list[tuple[int, str, str]]:
+    """[(row_number, tab name, smartlead id)] in tab order, header skipped,
+    entirely-blank rows skipped (they are the tab's lane separators and are
+    not rows). A short row is a normal row - the Sheets API truncates
+    trailing empty cells - so index defensively, never `cells[10]`."""
+    out: list[tuple[int, str, str]] = []
+    for index, cells in enumerate(grid, start=1):
+        if index == 1:
+            continue  # the header
+        if not any((c or "").strip() for c in cells):
+            continue  # a blank lane-separator row: never arrives anywhere
+        name = cells[0].strip() if len(cells) > 0 else ""
+        smartlead_id = cells[SMARTLEAD_ID_COL].strip() if len(cells) > SMARTLEAD_ID_COL else ""
+        out.append((index, name, smartlead_id))
+    return out
+
+
 DESIRED_SCALARS = {
     "text_only": True,
     "insert_unsubscribe_header": True,
@@ -193,11 +239,39 @@ DESIRED_SCALARS = {
 
 # ────────────────────────────────────────────────────────────────────── pool
 
-def active_pool(accounts: list[dict]) -> tuple[list[str], list[dict]]:
+def active_pool(accounts, *, provider_name: str = "instantly",
+                warmup: dict[str, dict] | None = None,
+                config: dict | None = None) -> tuple[list[str], list[dict]]:
     """The shared sending pool: every account IN the pool, and every one
     excluded with a closed reason, checked in this order (a box that is
     both connection-broken and nameless is `pool:connection_error`, not
-    `pool:no_sender_name` — the first true reason wins, always)."""
+    `pool:no_sender_name` — the first true reason wins, always).
+
+    `provider_name == "instantly"` (default) is today's code, completely
+    unchanged, called positionally exactly as before: `accounts` is a list
+    of raw Instantly dicts.
+
+    `provider_name == "smartlead"` — `accounts` is
+    `dict[str, provider.Account]` (what `SmartleadProvider.accounts()`
+    returns) and `warmup` is `{email: warmup_stats}`, built by the caller
+    from `Account.raw["warmup_stats"]` (never a second round of per-account
+    calls). This branch DELEGATES, it never re-implements: the
+    `days_in_warmup >= 14 AND good reputation` rule lives in exactly one
+    place, `fleet.smartlead_pool` — this file only routes to it, per
+    `10-smartlead-migration.md` §4.2."""
+    if provider_name == "smartlead":
+        from .fleet import smartlead_pool  # noqa: PLC0415 - avoids a hard
+        # import-time dependency on WP13 U2's module for callers that only
+        # ever use the Instantly path.
+        pool_cfg = (config or {}).get("pool", {})
+        return smartlead_pool(
+            accounts, warmup or {},
+            min_days=pool_cfg.get("min_days_in_warmup", 14),
+            good_reputation=tuple(pool_cfg.get("good_reputation", ("good", "excellent"))),
+            min_reputation_percent=float(pool_cfg.get("min_reputation_percent", 90)),
+            required_bcc=REQUIRED_BCC,
+        )
+
     emails: list[str] = []
     exclusions: list[dict] = []
     for acct in accounts:
@@ -323,6 +397,59 @@ def _desired_schedule(existing: dict | None) -> dict:
             "days": {str(d): True for d in range(7)},
             "timezone": "America/Detroit",
         }]
+    }
+
+
+def stagger_start_hour(index: int, *, base: str = "09:00",
+                       offset_minutes: int = 5, slots: int = 36) -> str:
+    """PURE: 'HH:MM'. base + (index % slots) * offset_minutes. 35 campaigns
+    on a shared mailbox pool must not share a start time - identical
+    schedules cause concurrent trigger conflicts, a documented cause of
+    account disconnection (design §4.3). Defaults give 36 distinct slots
+    from 09:00 to 11:55, so all 35 differ and the shortest sending window is
+    still over six hours against an 18:00 end.
+
+    `index` MUST be the campaign's position among SURVIVING campaigns
+    (`enumerate(surviving)` in `smartlead_run`), never the raw Campaigns-tab
+    row number — the tab is sparse (blank lane-separator rows between
+    sections), so two rows `slots` apart on the SHEET can be adjacent among
+    campaigns that actually reach `configure`, and keying on the row number
+    wraps `% slots` and collides (measured live 2026-09-15: rows 2 and 38
+    both landed on 09:10 with `slots=36`)."""
+    base_h, base_m = (int(x) for x in base.split(":"))
+    total = base_h * 60 + base_m + (index % slots) * offset_minutes
+    h, m = divmod(total, 60)
+    return f"{h:02d}:{m:02d}"
+
+
+def desired_schedule_smartlead(position: int, *, config: dict) -> dict:
+    """The flat SCHEDULE_FIELDS body POST /campaigns/{id}/schedule takes:
+    {'timezone': ..., 'start_hour': stagger_start_hour(...), 'end_hour': ...}.
+    `position` is the campaign's index among SURVIVING campaigns, not a
+    sheet row — see `stagger_start_hour`'s docstring.
+
+    IT DELIBERATELY OMITS 'days_of_the_week'. WP11's smoke (runs/
+    2026-09-15-smartlead-smoke-9.json, q5) proved only that [1] round-trips;
+    it did NOT settle 0=Sunday vs 1=Monday (design §7 Q5 is still open).
+    `SmartleadProvider._post_full_schedule` merges this patch onto the
+    campaign's CURRENT schedule, so omitting the key preserves whatever
+    WP12 set at creation. Never guess the numbering here.
+
+    Every field but `start_hour` itself comes straight off
+    `config['schedule']` (`fleet_config.json`, via `fleet.load_config()`) —
+    `base_start`/`offset_minutes`/`slots` feed `stagger_start_hour` and
+    `timezone`/`end_hour` are used directly, so tuning the file actually
+    changes the write; it used to be silently discarded here."""
+    schedule_cfg = (config or {}).get("schedule") or {}
+    return {
+        "timezone": schedule_cfg.get("timezone", "America/Detroit"),
+        "start_hour": stagger_start_hour(
+            position,
+            base=schedule_cfg.get("base_start", "09:00"),
+            offset_minutes=schedule_cfg.get("offset_minutes", 5),
+            slots=schedule_cfg.get("slots", 36),
+        ),
+        "end_hour": schedule_cfg.get("end_hour", "18:00"),
     }
 
 
@@ -461,6 +588,142 @@ def configure(provider: InstantlyProvider, pm_campaigns: dict[str, str], by_id: 
     return report
 
 
+# ────────────────────────────────────────────────────────── smartlead: discover
+
+def _smartlead_discover_ids(stage, tab_ids: list[tuple[int, str, str]],
+                            live_ids: set[str]) -> list[tuple[int, str, str]]:
+    """The `discover` half of `smartlead_run`, split out so it can be tested
+    with no `SmartleadProvider` and no pool at all: every non-blank tab row
+    arrives as `row<n>:<name>`. A blank column K stops `setup:no_smartlead_id`.
+    A column-K id absent from the workspace's live campaign ids stops
+    `setup:tab_drift` — the tab and Smartlead disagree, never silently
+    resolved in either direction. A column-K id ALREADY CLAIMED by an
+    earlier row this run stops `setup:shared_smartlead_id` — two tab rows
+    sharing one Smartlead id is a known real state (`campaign_reconcile`
+    has its own `check:shared_id` for it), and letting both survive used to
+    mean `smartlead_run`'s `configure_stg.arrive([sid for ... in
+    surviving])` saw the same id arrive twice, an uncaught `LedgerError`
+    that killed the whole run before any report was written; it also meant
+    `campaigns_report[sid]` would have silently overwritten the first row's
+    entry with the second's. Returns the surviving `(row, name, id)`
+    triples, in tab order, each with a DISTINCT id."""
+    stage.arrive([f"row{row}:{name}" for row, name, _sid in tab_ids])
+    surviving: list[tuple[int, str, str]] = []
+    claimed: dict[str, int] = {}
+    for row, name, sid in tab_ids:
+        rid = f"row{row}:{name}"
+        if not sid:
+            stage.stop(rid, "setup:no_smartlead_id")
+            continue
+        if sid not in live_ids:
+            stage.stop(rid, "setup:tab_drift")
+            continue
+        if sid in claimed:
+            stage.stop(rid, "setup:shared_smartlead_id",
+                      detail=f"{sid} already claimed by row {claimed[sid]}")
+            continue
+        claimed[sid] = row
+        stage.pass_on(rid)
+        surviving.append((row, name, sid))
+    return surviving
+
+
+# ───────────────────────────────────────────────────────── smartlead: the run
+
+def smartlead_run(provider, ledger, tab_grid: list[list[str]], *,
+                  config: dict, apply: bool) -> dict:
+    """The Smartlead sibling of the Instantly `main()` body — same three
+    stage names (`pool`, `discover`, `configure`) so the report shape is
+    unchanged, built on top of `provider.assign_accounts`/`update_campaign`
+    (`smartlead.py`) instead of raw-dict PATCHes, and column K
+    (`smartlead_tab_ids`) instead of `PM_CAMPAIGNS`.
+
+    `provider` is a `SmartleadProvider` (or a stand-in exposing the same
+    surface — every selftest here uses one). Never calls `provider.activate()`
+    — `update_campaign` already refuses a `status` key, so no assembled body
+    here ever carries one either."""
+    pool_stg = ledger.stage("pool")
+    discover_stg = ledger.stage("discover")
+    configure_stg = ledger.stage("configure")
+
+    # ---- pool: pool_stage-equivalent over provider.accounts(warmup_stats=True)
+    accounts = provider.accounts(warmup_stats=True)
+    warmup = {email: (getattr(acct, "raw", None) or {}).get("warmup_stats") or {}
+              for email, acct in accounts.items()}
+    pool_emails, exclusions = active_pool(
+        accounts, provider_name="smartlead", warmup=warmup, config=config)
+    excluded_by_email = {e["email"]: e["reason"] for e in exclusions}
+    pool_stg.arrive(list(accounts))
+    for email in accounts:
+        reason = excluded_by_email.get(email)
+        pool_stg.stop(email, reason) if reason else pool_stg.pass_on(email)
+
+    # ---- discover: every non-blank tab row -> one of Smartlead's own ids
+    tab_ids = smartlead_tab_ids(tab_grid)
+    live_ids = {str(c.id) for c in provider.campaigns()}
+    surviving = _smartlead_discover_ids(discover_stg, tab_ids, live_ids)
+
+    # ---- configure: the empty-pool hard guard comes first and is absolute.
+    # Zero writes of ANY kind when the pool itself is empty — no pool
+    # assignment and no schedule write. Today's live outcome (Smartlead
+    # holds 0 mailboxes) is exactly this branch, not a failure.
+    configure_stg.arrive([sid for _row, _name, sid in surviving])
+    campaigns_report: dict[str, dict] = {}
+
+    if not pool_emails:
+        for _row, name, sid in surviving:
+            configure_stg.stop(sid, "setup:no_active_senders")
+            campaigns_report[sid] = {"name": name, "changed": []}
+        return {"pool": {"size": len(pool_emails), "emails": pool_emails,
+                          "exclusions": exclusions},
+                "campaigns": campaigns_report}
+
+    for position, (row, name, sid) in enumerate(surviving):
+        # Stagger key is POSITION among surviving campaigns, never the raw
+        # sheet row number: the Campaigns tab is sparse (blank lane
+        # separators between rows), so two rows that are `slots` apart on
+        # the tab but adjacent among surviving campaigns would otherwise
+        # collide on the same start_hour (e.g. rows 2 and 38 both landing
+        # on offset 0 mod 36) — exactly the concurrent-trigger conflict the
+        # stagger exists to prevent (design §4.3).
+        schedule_patch = desired_schedule_smartlead(position, config=config)
+        try:
+            provider.assign_accounts(sid, pool_emails)
+            provider.update_campaign(sid, schedule_patch)
+        except Exception as e:  # ValueError (unresolved email) or SmartleadError
+            configure_stg.stop(sid, "setup:patch_failed", str(e))
+            campaigns_report[sid] = {"name": name, "changed": [], "error": str(e)}
+            continue
+
+        if apply:
+            # Re-read and verify both writes ourselves — never trust a 2xx
+            # alone (the standing `_verify_patch` posture, §10-smartlead-
+            # migration.md #37). Minute-granularity start_hour values are
+            # unverified against the live API, so this check is the only
+            # proof the write actually landed, not a formality.
+            refreshed = provider.campaign(sid)
+            unverified: list[str] = []
+            senders = set((refreshed.senders if refreshed else ()) or ())
+            if not set(pool_emails).issubset(senders):
+                unverified.append("senders")
+            actual_start = (refreshed.schedule.start
+                            if refreshed and refreshed.schedule else None)
+            if actual_start != schedule_patch["start_hour"]:
+                unverified.append("schedule.start")
+            if unverified:
+                configure_stg.stop(sid, "setup:patch_not_applied")
+                campaigns_report[sid] = {"name": name, "changed": [schedule_patch],
+                                         "unverified_fields": unverified}
+                continue
+
+        configure_stg.pass_on(sid)
+        campaigns_report[sid] = {"name": name, "changed": [schedule_patch]}
+
+    return {"pool": {"size": len(pool_emails), "emails": pool_emails,
+                      "exclusions": exclusions},
+            "campaigns": campaigns_report}
+
+
 # ──────────────────────────────────────────────────────────────────── report
 
 def _stage_report(stage) -> dict:
@@ -495,12 +758,25 @@ def _print_report(report: dict) -> None:
     print(f"pool: {report['pool']['size']} active senders "
           f"({len(report['pool']['exclusions'])} excluded)")
     for cid, c in report["campaigns"].items():
-        print(f"\n{c['name']}  [{c['status_name'] or 'unknown'}]  ({cid})")
+        # Smartlead's campaign entries carry no `status_name` (this tool
+        # never reads a campaign's status on that path) — fall back to
+        # "unknown" rather than KeyError.
+        print(f"\n{c['name']}  [{c.get('status_name') or 'unknown'}]  ({cid})")
         if not c["changed"]:
             print("  no change needed")
             continue
         for ch in c["changed"]:
-            print(f"  {ch['field']}: {ch['before']!r} -> {ch['after']!r}")
+            if "field" in ch:
+                # Instantly's shape: one field/before/after triple per change.
+                print(f"  {ch['field']}: {ch['before']!r} -> {ch['after']!r}")
+            else:
+                # Smartlead's shape: `changed` holds the flat schedule-patch
+                # body itself (`smartlead_run`), not a field/before/after
+                # triple — there is no "before" to show, so print the whole
+                # desired patch on one line instead of KeyError-ing on
+                # `ch['field']`.
+                fields = ", ".join(f"{k}={v!r}" for k, v in ch.items())
+                print(f"  schedule -> {fields}")
     for stage in report["stages"]:
         if stage["stopped"]:
             print(f"\n{stage['name']} stops:")
@@ -938,7 +1214,489 @@ def selftest() -> bool:
     check("ledger law: the refused row is still unaccounted, not silently stopped",
           law_ledger.balanced(), False)
 
+    # ═══════════════════════════════════ WP13: provider-aware pool + Smartlead
+
+    print("\nWP13: active_pool positional Instantly-path regression")
+    pos_emails, pos_exclusions = active_pool(accounts)
+    check("active_pool(accounts) positional still returns exactly today's result",
+          (pos_emails, {e['email']: e['reason'] for e in pos_exclusions}),
+          (emails, reasons))
+
+    print("\nWP13: stagger_start_hour")
+    check("stagger_start_hour(0) == 09:00", stagger_start_hour(0), "09:00")
+    stagger_values = [stagger_start_hour(i) for i in range(35)]
+    check("35 consecutive indices -> 35 DISTINCT start times",
+          len(set(stagger_values)), 35)
+    check("index 36 wraps back to 09:00", stagger_start_hour(36), "09:00")
+    end_hour = "18:00"
+    for v in stagger_values:
+        h, m = v.split(":")
+        ok_format = len(h) == 2 and len(m) == 2 and h.isdigit() and m.isdigit()
+        check(f"stagger value {v!r} parses as HH:MM and precedes {end_hour}",
+              (ok_format, v < end_hour), (True, True))
+
+    print("\nWP13: desired_schedule_smartlead")
+    sched1 = desired_schedule_smartlead(0, config={})
+    check("desired_schedule_smartlead never carries days_of_the_week",
+          "days_of_the_week" in sched1, False)
+    check("desired_schedule_smartlead always carries timezone",
+          "timezone" in sched1, True)
+    check("desired_schedule_smartlead(0) start_hour matches stagger_start_hour(0)",
+          sched1["start_hour"], "09:00")
+    sched2 = desired_schedule_smartlead(1, config={"schedule": {"timezone": "America/New_York",
+                                                                "end_hour": "19:00"}})
+    check("desired_schedule_smartlead reads timezone/end_hour from config",
+          (sched2["timezone"], sched2["end_hour"]), ("America/New_York", "19:00"))
+    check("desired_schedule_smartlead(1) still omits days_of_the_week with a config override",
+          "days_of_the_week" in sched2, False)
+
+    print("\nWP13: smartlead_tab_ids")
+    from .campaign_reconcile import read_fixture as _read_fixture  # noqa: PLC0415
+    wp13_grid = _read_fixture(Path(__file__).resolve().parent / "fixtures" / "wp13-campaigns-tab.csv")
+    wp13_tab_ids = smartlead_tab_ids(wp13_grid)
+    check("smartlead_tab_ids: exactly 5 non-blank rows (the fully-blank row never arrives)",
+          len(wp13_tab_ids), 5)
+    check("smartlead_tab_ids: three rows carry the clean ids, in tab order",
+          [sid for _r, _n, sid in wp13_tab_ids[:3]], ["4001", "4002", "4003"])
+    check("smartlead_tab_ids: one blank-K row (a short row, never `cells[10]`)",
+          sum(1 for _r, _n, sid in wp13_tab_ids if sid == ""), 1)
+    check("smartlead_tab_ids: the drift row's id is carried through untouched",
+          [sid for _r, _n, sid in wp13_tab_ids if sid == "9999"], ["9999"])
+
+    print("\nWP13: discover over the column-K grid")
+    wp13_live_ids = {"4001", "4002", "4003"}
+    discover_sl_ledger = Ledger("selftest-smartlead-discover", vocabulary=VOCABULARY)
+    discover_sl_stg = discover_sl_ledger.stage("discover")
+    wp13_surviving = _smartlead_discover_ids(discover_sl_stg, wp13_tab_ids, wp13_live_ids)
+    dsl = discover_sl_stg.to_dict()
+    dsl_reasons = [s["reason"] for s in dsl["stopped"]]
+    check("discover(smartlead): three passes", dsl["passed"], 3)
+    check("discover(smartlead): setup:no_smartlead_id exactly once",
+          dsl_reasons.count("setup:no_smartlead_id"), 1)
+    check("discover(smartlead): setup:tab_drift exactly once",
+          dsl_reasons.count("setup:tab_drift"), 1)
+    check("discover(smartlead) balances", discover_sl_ledger.balanced(), True)
+    check("discover(smartlead): the three surviving ids are the three real ones",
+          sorted(sid for _r, _n, sid in wp13_surviving), ["4001", "4002", "4003"])
+
+    print("\nWP13: a shared column-K id no longer crashes discover (review fix)")
+    # Two tab rows carrying the SAME Smartlead id — `campaign_reconcile`
+    # already has a dedicated `check:shared_id` for exactly this state, and
+    # `_smartlead_discover_ids` used to pass BOTH rows through (each one
+    # individually present in `live_ids`), which then hit an uncaught
+    # `LedgerError` the moment `smartlead_run`'s `configure_stg.arrive([sid
+    # for ...])` saw the same id arrive twice.
+    shared_tab_ids = [
+        (2, "sales/a", "9001"),
+        (3, "sales/b", "9001"),   # same id as row 2 — the shared-id row
+        (4, "sales/c", "9002"),
+    ]
+    shared_live_ids = {"9001", "9002"}
+    shared_ledger = Ledger("selftest-smartlead-shared-id", vocabulary=VOCABULARY)
+    shared_stg = shared_ledger.stage("discover")
+    shared_surviving = _smartlead_discover_ids(shared_stg, shared_tab_ids, shared_live_ids)
+    shared_dict = shared_stg.to_dict()
+    check("shared-id: no crash — a report-shaped dict comes back", bool(shared_dict), True)
+    check("shared-id: exactly one setup:shared_smartlead_id stop",
+          [s["reason"] for s in shared_dict["stopped"]], ["setup:shared_smartlead_id"])
+    check("shared-id: the FIRST row claiming an id survives, the repeat does not",
+          sorted(sid for _r, _n, sid in shared_surviving), ["9001", "9002"])
+    check("shared-id: surviving ids are never duplicated — configure_stg.arrive is now safe",
+          len(shared_surviving), len({sid for _r, _n, sid in shared_surviving}))
+    check("shared-id discover balances", shared_ledger.balanced(), True)
+
+    # ---- The remaining WP13 checks delegate to `fleet.smartlead_pool`
+    # (WP13 U2's module, built in parallel in this same wave). If it isn't
+    # present yet in this working tree, these checks cannot be verified —
+    # reported plainly as a failure, per this file's rule against
+    # re-implementing the rule locally, rather than silently skipped.
+    try:
+        from . import fleet as _fleet_probe  # noqa: F401,PLC0415
+        _fleet_ready = True
+    except ImportError as e:
+        _fleet_ready = False
+        ok = False
+        print(f"FAIL WP13: tools.ingest.fleet not importable yet ({e}) — "
+              f"the smartlead pool/configure checks below cannot run until "
+              f"WP13 U2 lands fleet.py. Not re-implemented here on purpose "
+              f"(the unit spec: 'exactly ONE place').", file=sys.stderr)
+
+    if _fleet_ready:
+        from .smartlead import to_account as _to_account  # noqa: PLC0415
+
+        print("\nWP13: Smartlead pool (fixtures/wp13-accounts.json + wp13-warmup-stats.json)")
+        fx_dir = Path(__file__).resolve().parent / "fixtures"
+        wp13_raw_accounts = json.loads((fx_dir / "wp13-accounts.json").read_text())
+        wp13_warmup = json.loads((fx_dir / "wp13-warmup-stats.json").read_text())
+        wp13_accounts = {a["from_email"].strip().lower(): _to_account(a) for a in wp13_raw_accounts}
+        wp13_pool_emails, wp13_pool_exclusions = active_pool(
+            wp13_accounts, provider_name="smartlead", warmup=wp13_warmup, config={})
+        wp13_pool_reasons = {e["email"]: e["reason"] for e in wp13_pool_exclusions}
+        check("smartlead pool: exactly one admitted account (101)",
+              wp13_pool_emails, ["pool-ok@nairon-pm.com"])
+        check("smartlead pool: 102 suspended -> pool:connection_error",
+              wp13_pool_reasons.get("suspended@nairon-pm.com"), "pool:connection_error")
+        check("smartlead pool: 103 too few days -> pool:warmup_incomplete",
+              wp13_pool_reasons.get("young@nairon-pm.com"), "pool:warmup_incomplete")
+        check("smartlead pool: 104 bad reputation -> pool:warmup_incomplete",
+              wp13_pool_reasons.get("badrep@nairon-pm.com"), "pool:warmup_incomplete")
+        check("smartlead pool: 105 no sender name -> pool:no_sender_name",
+              wp13_pool_reasons.get("noname@nairon-pm.com"), "pool:no_sender_name")
+        check("smartlead pool: 106 no crm@ bcc -> pool:no_bcc",
+              wp13_pool_reasons.get("nobcc@nairon-pm.com"), "pool:no_bcc")
+        check("smartlead pool: 107 suspended beats nameless -> pool:connection_error",
+              wp13_pool_reasons.get("suspended-noname@nairon-pm.com"), "pool:connection_error")
+        check("smartlead pool: 108 warmup-stats fetch error -> pool:warmup_incomplete",
+              wp13_pool_reasons.get("statserror@nairon-pm.com"), "pool:warmup_incomplete")
+        check("smartlead pool: 109 no signature -> pool:no_signature",
+              wp13_pool_reasons.get("nosig@nairon-pm.com"), "pool:no_signature")
+        check("smartlead pool: all 9 rows accounted for (1 admitted + 8 excluded)",
+              len(wp13_pool_emails) + len(wp13_pool_exclusions), 9)
+
+        # ---- a minimal stand-in for SmartleadProvider exposing exactly the
+        # surface `smartlead_run` calls, recording every write so the
+        # empty-pool guard and the never-activate invariant are provable.
+        class _FakeCampaign:
+            def __init__(self, cid, senders=(), start=None):
+                self.id = cid
+                self.senders = tuple(senders)
+                self.schedule = type("S", (), {"start": start})()
+
+        class _FakeSmartlead:
+            def __init__(self, accounts_map, campaign_ids, *, assign_ok=True,
+                        readback_start=None):
+                self._accounts = accounts_map
+                self._campaign_ids = campaign_ids
+                self._assign_ok = assign_ok
+                self._readback_start = readback_start
+                self.calls: list = []
+                self.activate_calls = 0
+                self.update_bodies: list[dict] = []
+                self._assigned: dict[str, tuple] = {}
+
+            def accounts(self, *, warmup_stats=True):
+                self.calls.append(("accounts", warmup_stats))
+                return self._accounts
+
+            def campaigns(self):
+                self.calls.append(("campaigns",))
+                return [_FakeCampaign(cid) for cid in self._campaign_ids]
+
+            def assign_accounts(self, cid, emails):
+                self.calls.append(("assign_accounts", cid, tuple(emails)))
+                if not self._assign_ok:
+                    raise ValueError(f"assign_accounts: unresolved email(s) for {cid}")
+                self._assigned[cid] = tuple(emails)
+
+            def update_campaign(self, cid, patch):
+                self.calls.append(("update_campaign", cid, dict(patch)))
+                self.update_bodies.append(dict(patch))
+                if "status" in patch:
+                    raise ValueError("update_campaign refuses a 'status' key")
+                return {"id": cid, "applied": patch, "unverified": []}
+
+            def campaign(self, cid):
+                self.calls.append(("campaign", cid))
+                start = (self._readback_start if self._readback_start is not None
+                        else self._campaign_ids.get(cid, {}).get("start"))
+                return _FakeCampaign(cid, senders=self._assigned.get(cid, ()),
+                                    start=start)
+
+            def activate(self, cid, apply_change=None):
+                self.activate_calls += 1
+
+        print("\nWP13: empty-pool hard guard (Smartlead)")
+        empty_accounts = {"a@x.com": _to_account({
+            "id": 1, "from_email": "a@x.com", "is_suspended": True,
+            "max_email_per_day": 12, "bcc": "crm@naironai.com"})}
+        empty_provider = _FakeSmartlead(empty_accounts, {"4001": {}, "4002": {}, "4003": {}})
+        empty_ledger = Ledger("selftest-smartlead-empty-pool", vocabulary=VOCABULARY)
+        empty_result = smartlead_run(empty_provider, empty_ledger, wp13_grid,
+                                     config={}, apply=False)
+        empty_configure = empty_ledger.stage("configure").to_dict()
+        check("empty-pool guard: zero assign_accounts/update_campaign calls",
+              [c for c in empty_provider.calls if c[0] in ("assign_accounts", "update_campaign")],
+              [])
+        check("empty-pool guard: 3 x setup:no_active_senders",
+              [s["reason"] for s in empty_configure["stopped"]],
+              ["setup:no_active_senders"] * 3)
+        check("empty-pool guard balances", empty_ledger.balanced(), True)
+
+        print("\nWP13: happy path, a two-email pool")
+        happy_raw = [
+            {"id": 201, "from_email": "one@nairon-pm.com", "first_name": "One", "last_name": "Sender",
+             "is_suspended": False, "max_email_per_day": 12, "warmup_status": "ACTIVE",
+             "bcc": "crm@naironai.com", "signature": "One Sender"},
+            {"id": 202, "from_email": "two@nairon-pm.com", "first_name": "Two", "last_name": "Sender",
+             "is_suspended": False, "max_email_per_day": 12, "warmup_status": "ACTIVE",
+             "bcc": "crm@naironai.com", "signature": "Two Sender"},
+        ]
+        happy_warmup = {"one@nairon-pm.com": {"warmup_reputation": "95%", "days_in_warmup": 30},
+                        "two@nairon-pm.com": {"warmup_reputation": "95%", "days_in_warmup": 30}}
+        # active_pool needs the warmup map built the way smartlead_run itself
+        # builds it (from Account.raw["warmup_stats"]) — construct the
+        # accounts here WITH warmup already folded in, matching what
+        # `SmartleadProvider.accounts(warmup_stats=True)` would return.
+        happy_accounts_with_warmup = {
+            a["from_email"]: _to_account(a, happy_warmup.get(a["from_email"]))
+            for a in happy_raw
+        }
+        happy_provider = _FakeSmartlead(happy_accounts_with_warmup,
+                                        {"4001": {}, "4002": {}, "4003": {}})
+
+        def _happy_campaign(cid):
+            happy_provider.calls.append(("campaign", cid))
+            # Position among SURVIVING campaigns (0,1,2), not the sheet row
+            # number (2,3,4) - see the stagger-collision fix below.
+            position = {"4001": 0, "4002": 1, "4003": 2}[cid]
+            return _FakeCampaign(cid, senders=happy_provider._assigned.get(cid, ()),
+                                 start=stagger_start_hour(position))
+        happy_provider.campaign = _happy_campaign
+
+        happy_ledger = Ledger("selftest-smartlead-happy", vocabulary=VOCABULARY)
+        happy_result = smartlead_run(happy_provider, happy_ledger, wp13_grid,
+                                     config={}, apply=False)
+        happy_configure = happy_ledger.stage("configure").to_dict()
+        assign_calls = [c for c in happy_provider.calls if c[0] == "assign_accounts"]
+        check("happy path: assign_accounts called once per surviving campaign, full pool",
+              sorted((cid, sorted(emails)) for _n, cid, emails in assign_calls),
+              [("4001", ["one@nairon-pm.com", "two@nairon-pm.com"]),
+               ("4002", ["one@nairon-pm.com", "two@nairon-pm.com"]),
+               ("4003", ["one@nairon-pm.com", "two@nairon-pm.com"])])
+        update_starts = {cid: patch["start_hour"] for _n, cid, patch in
+                         [c for c in happy_provider.calls if c[0] == "update_campaign"]}
+        # Keyed on POSITION among surviving campaigns (0,1,2 for
+        # 4001/4002/4003 in tab order), not the raw sheet row (2,3,4) - see
+        # the stagger-collision fix below.
+        check("happy path: the schedule body carries the staggered start_hour per position",
+              update_starts, {"4001": stagger_start_hour(0), "4002": stagger_start_hour(1),
+                              "4003": stagger_start_hour(2)})
+        check("happy path: all three campaigns pass", happy_configure["passed"], 3)
+        check("happy path balances", happy_ledger.balanced(), True)
+
+        print("\nWP13: read-back mismatch on --apply")
+        mismatch_provider = _FakeSmartlead(happy_accounts_with_warmup,
+                                           {"4001": {}, "4002": {}, "4003": {}})
+        mismatch_provider.campaign = lambda cid: _FakeCampaign(
+            cid, senders=mismatch_provider._assigned.get(cid, ()), start="23:59")
+        mismatch_ledger = Ledger("selftest-smartlead-mismatch", vocabulary=VOCABULARY)
+        mismatch_result = smartlead_run(mismatch_provider, mismatch_ledger, wp13_grid,
+                                        config={}, apply=True)
+        mismatch_configure = mismatch_ledger.stage("configure").to_dict()
+        check("read-back mismatch: every campaign stops setup:patch_not_applied",
+              [s["reason"] for s in mismatch_configure["stopped"]],
+              ["setup:patch_not_applied"] * 3)
+        check("read-back mismatch: the mismatched field is named in the report",
+              mismatch_result["campaigns"]["4001"]["unverified_fields"], ["schedule.start"])
+        check("read-back mismatch balances", mismatch_ledger.balanced(), True)
+
+        print("\nWP13: a shared column-K id survives a full smartlead_run (review fix)")
+        # End-to-end regression, one level up from the `_smartlead_discover_
+        # ids` unit test above: two tab rows sharing a Smartlead id used to
+        # survive `discover` (each individually present in `live_ids`) and
+        # then crash `configure_stg.arrive([sid for ... in surviving])` with
+        # an uncaught `LedgerError` — killing the run before any report was
+        # written, AFTER the pool/schedule writes for earlier rows had
+        # already landed. `campaigns_report[sid]` would also have silently
+        # overwritten the first row's entry with the second's had the crash
+        # not happened first.
+        dup_header = ["name", "Instantly id", "niche", "sub-niche", "target_level",
+                      "persona", "Employee_range", "use-case", "required vars",
+                      "live", "Smartlead id"]
+        dup_rows = [
+            ["sales/dup-a"] + [""] * 9 + ["4001"],
+            ["sales/dup-b"] + [""] * 9 + ["4001"],  # same id as the row above
+        ]
+        dup_grid = [dup_header] + dup_rows
+        dup_provider = _FakeSmartlead(happy_accounts_with_warmup, {"4001": {}})
+
+        def _dup_campaign(cid):
+            return _FakeCampaign(cid, senders=dup_provider._assigned.get(cid, ()),
+                                 start=stagger_start_hour(0))
+        dup_provider.campaign = _dup_campaign
+
+        dup_ledger = Ledger("selftest-smartlead-shared-id-e2e", vocabulary=VOCABULARY)
+        dup_result = smartlead_run(dup_provider, dup_ledger, dup_grid, config={}, apply=False)
+        check("shared-id e2e: no crash — a result dict comes back", bool(dup_result), True)
+        dup_discover = dup_ledger.stage("discover").to_dict()
+        dup_configure = dup_ledger.stage("configure").to_dict()
+        check("shared-id e2e: discover stops exactly the repeat row",
+              [s["reason"] for s in dup_discover["stopped"]], ["setup:shared_smartlead_id"])
+        check("shared-id e2e: configure only ever sees the id ONCE",
+              dup_configure["arrived"], 1)
+        check("shared-id e2e: the one surviving campaign is configured",
+              dup_configure["passed"], 1)
+        check("shared-id e2e: exactly one campaign in the report, never overwritten twice",
+              list(dup_result["campaigns"].keys()), ["4001"])
+        check("shared-id e2e balances", dup_ledger.balanced(), True)
+
+        print("\nWP13: never-activate, across every smartlead_run path exercised above")
+        total_activate_calls = (empty_provider.activate_calls + happy_provider.activate_calls
+                                + mismatch_provider.activate_calls)
+        check("provider.activate() was called zero times across every path",
+              total_activate_calls, 0)
+        all_bodies = (empty_provider.update_bodies + happy_provider.update_bodies
+                     + mismatch_provider.update_bodies)
+        check("no assembled update_campaign body ever carries a 'status' key",
+              any("status" in b for b in all_bodies), False)
+
+        print("\nWP13: _print_report survives a smartlead-shaped report")
+        import contextlib  # noqa: PLC0415
+        import io  # noqa: PLC0415
+        smartlead_report = {
+            "tool": "instantly_setup",
+            "provider": "smartlead",
+            "run_id": "selftest-print-report",
+            "started": "2026-09-15T00:00:00+00:00",
+            "ended": "2026-09-15T00:00:01+00:00",
+            "stages": [_stage_report(happy_ledger.stage(n))
+                      for n in ("pool", "discover", "configure")],
+            "pool": happy_result["pool"],
+            "campaigns": happy_result["campaigns"],
+            "balanced": True,
+        }
+        printed_ok = True
+        buf = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(buf):
+                _print_report(smartlead_report)
+        except KeyError as e:
+            printed_ok = False
+            print(f"FAIL WP13: _print_report raised KeyError({e}) on a "
+                  f"smartlead-shaped report", file=sys.stderr)
+            ok = False
+        check("_print_report does not KeyError on smartlead's flat schedule-patch "
+              "'changed' shape", printed_ok, True)
+        if printed_ok:
+            check("_print_report renders the schedule patch instead of crashing",
+                  "start_hour" in buf.getvalue(), True)
+
+        print("\nWP13: stagger is keyed on position, never the raw sheet row "
+              "(regression for the 33-distinct-starts-for-35-campaigns collision)")
+        # Mirrors the real Campaigns tab: sparse rows 2..39 with blank lane
+        # separators at three positions, so surviving campaigns are NOT at
+        # consecutive sheet rows. Keying the stagger on the raw row number
+        # (the pre-fix behaviour) wraps `% 36` and collides; keying on
+        # position among survivors (the fix) never does, for any row span.
+        sparse_header = ["name", "niche", "sub-niche", "target_level", "persona",
+                         "Employee_range", "use-case", "required vars", "live",
+                         "note", "smartlead_id"]
+        blank_rows = {26, 31, 36}
+        sparse_ids = iter(range(7001, 7036))
+        sparse_data_rows = []
+        sparse_live_ids = set()
+        for r in range(2, 40):  # rows 2..39: 38 rows, 3 blank -> 35 campaigns
+            if r in blank_rows:
+                sparse_data_rows.append([""] * 11)
+            else:
+                cid = str(next(sparse_ids))
+                sparse_live_ids.add(cid)
+                row = [""] * 11
+                row[0] = f"row{r}"
+                row[SMARTLEAD_ID_COL] = cid
+                sparse_data_rows.append(row)
+        sparse_grid = [sparse_header] + sparse_data_rows
+        check("sparse fixture: exactly 35 campaign ids built", len(sparse_live_ids), 35)
+
+        sparse_provider = _FakeSmartlead(happy_accounts_with_warmup,
+                                         {cid: {} for cid in sparse_live_ids})
+        sparse_ledger = Ledger("selftest-smartlead-sparse-stagger", vocabulary=VOCABULARY)
+        sparse_result = smartlead_run(sparse_provider, sparse_ledger, sparse_grid,
+                                      config={}, apply=False)
+        sparse_starts = [c["changed"][0]["start_hour"]
+                         for c in sparse_result["campaigns"].values()
+                         if c["changed"]]
+        check("35 surviving campaigns all get a schedule write",
+              len(sparse_starts), 35)
+        check("every one of the 35 staggered start times is distinct "
+              "(no two campaigns share a start time on the shared pool)",
+              len(set(sparse_starts)), 35)
+
     return ok
+
+
+# ──────────────────────────────────────────────────────────────── cli, Smartlead
+
+def _main_smartlead(args) -> int:
+    """The Smartlead branch of `main()`. Constructs `SmartleadProvider`
+    directly from `.smartlead` (`provider._REGISTRY` gains its 'smartlead'
+    entry in WP15), reads column K off the live Campaigns tab, and delegates
+    the whole run to `smartlead_run`."""
+    from .smartlead import SmartleadProvider  # noqa: PLC0415
+
+    sl_provider = SmartleadProvider(dry_run=not args.apply)
+    if not sl_provider.api_key:
+        print("SMARTLEAD_API_KEY not set (set -a && . ./.env && set +a)", file=sys.stderr)
+        return 2
+
+    try:
+        from . import fleet  # noqa: PLC0415 - WP13 U2's module
+    except ImportError as e:
+        print(f"smartlead: tools.ingest.fleet is not available yet ({e}) — "
+              f"WP13 U2 (fleet.py) has not landed in this working tree", file=sys.stderr)
+        return 2
+
+    try:
+        config = fleet.load_config()
+    except Exception as e:
+        print(f"smartlead: fleet.load_config() failed ({type(e).__name__}: {e})", file=sys.stderr)
+        return 2
+
+    try:
+        from .campaign_reconcile import read_tab  # noqa: PLC0415
+        tab_grid = read_tab()
+    except Exception as e:
+        print(f"smartlead: could not read the Campaigns tab ({type(e).__name__}: {e})",
+              file=sys.stderr)
+        return 2
+
+    started = datetime.now(timezone.utc).isoformat()
+    ledger = Ledger("instantly_setup", vocabulary=VOCABULARY)
+
+    tab_ids = smartlead_tab_ids(tab_grid)
+    zero_ids = not any(sid for _row, _name, sid in tab_ids)
+
+    result = smartlead_run(sl_provider, ledger, tab_grid, config=config, apply=args.apply)
+
+    ended = datetime.now(timezone.utc).isoformat()
+    balanced = ledger.balanced()
+    run_id = _run_stem(args.apply, args.label)
+    report = {
+        "tool": "instantly_setup",
+        "provider": "smartlead",
+        "run_id": run_id,
+        "started": started,
+        "ended": ended,
+        "stages": [_stage_report(ledger.stage(n)) for n in ("pool", "discover", "configure")],
+        "pool": result["pool"],
+        "campaigns": result["campaigns"],
+        "balanced": balanced,
+    }
+
+    if zero_ids:
+        print("smartlead: column K carried 0 campaign ids - WP12 has not written them yet; "
+              "zero campaigns configured")
+
+    _print_report(report)
+
+    if not balanced:
+        print("\nLEDGER DID NOT BALANCE — refusing to write a report", file=sys.stderr)
+        return 1
+
+    out_path = _run_path(args.apply, args.label)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    if out_path.exists():
+        print(f"\nWARNING: overwriting an existing run report at {out_path} — "
+              f"its record of what an earlier run actually changed is gone once this "
+              f"write lands. Pass --label to give a same-day re-run its own file.",
+              file=sys.stderr)
+    with open(out_path, "w") as f:
+        json.dump(report, f, indent=1)
+    print(f"\nwrote {out_path}", file=sys.stderr)
+    # The zero-ids case is a correct, expected outcome (WP12's apply hasn't
+    # landed yet), not a failure — exit 0 stays reserved for the ledger
+    # balancing, which it does here.
+    return 0
 
 
 # ──────────────────────────────────────────────────────────────────────── cli
@@ -949,6 +1707,9 @@ def main(argv: list[str] | None = None) -> int:
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--apply", action="store_true", help="write the changes (default: dry run)")
     p.add_argument("--selftest", action="store_true", help="fixtures only, no network")
+    p.add_argument("--provider", choices=("instantly", "smartlead"), default=None,
+                    help="which sending provider to configure (default: "
+                         "SENDING_PROVIDER in .env, else instantly)")
     p.add_argument("--label", default="instantly-setup",
                     help="run report filename is <today>-<label>[-apply].json "
                          "(default: instantly-setup) — pick a distinct label for a "
@@ -959,6 +1720,11 @@ def main(argv: list[str] | None = None) -> int:
         ok = selftest()
         print("\nSELFTEST " + ("PASSED" if ok else "FAILED"))
         return 0 if ok else 1
+
+    chosen_provider = args.provider or _provider_mod.resolved_name()
+
+    if chosen_provider == "smartlead":
+        return _main_smartlead(args)
 
     # This tool is Instantly-only by design (10-smartlead-migration.md §1.5):
     # it works on raw Instantly dicts (build_patch, the sequence rewrite),

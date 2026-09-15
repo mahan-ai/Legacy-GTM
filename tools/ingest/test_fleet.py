@@ -1,0 +1,908 @@
+"""
+Tests for WP13's `fleet.py` — connect, warm, report, oauth-status. Fixtures
+only, from `tools/ingest/fixtures/wp13-*`. No test in this module may reach
+a live vendor: every provider here is either a plain fake object exposing
+just the methods a command calls, or a real `SmartleadProvider(api_key="",
+dry_run=...)` with `_request` replaced by `_Recorder` BEFORE any
+real-looking key is ever set on it — `test_provider.py`'s isolation bug
+(ledger 2026-09-16 07:30) is the precedent for that ordering.
+
+Harness shape copied from `test_smartlead.py`: a module-level `check(label,
+got, want)` collecting into a `FAILURES` list, a `TESTS` tuple, and `main()`
+that runs every test and returns 1 if anything failed.
+
+    python3 -m tools.ingest.test_fleet
+"""
+from __future__ import annotations
+
+import contextlib
+import io
+import json
+import os
+import re
+import sys
+import tempfile
+
+from . import fleet
+from .fleet import (
+    CREDENTIAL_COLUMNS,
+    FLEET_REASONS,
+    REQUIRED_BCC,
+    SECRET_COLUMNS,
+    cmd_bcc,
+    cmd_connect,
+    cmd_oauth_status,
+    cmd_report,
+    cmd_warm,
+    credentials_body,
+    load_config,
+    oauth_diff,
+    read_credentials,
+    reputation_ok,
+    row_problem,
+    safe_row,
+    smartlead_pool,
+    warmup_ready,
+)
+from .provider import Account
+from .smartlead import SmartleadError, SmartleadProvider, to_account
+
+FAILURES: list[str] = []
+_REACHED_CODES: set[str] = set()
+
+
+def check(label: str, got, want) -> None:
+    if got != want:
+        FAILURES.append(f"{label}\n     got  {got!r}\n     want {want!r}")
+
+
+FIXTURES_DIR = os.path.join(os.path.dirname(__file__), "fixtures")
+
+
+def fpath(name: str) -> str:
+    return os.path.join(FIXTURES_DIR, name)
+
+
+def fx(name: str):
+    with open(fpath(name)) as f:
+        return json.load(f)
+
+
+PASSWORD_VALUE = "REDACTED-FIXTURE"
+
+
+def _record_stops(report: dict) -> None:
+    """Folds every stop code a report actually emitted into the module-level
+    reachability set `test_every_fleet_reason_code_is_reachable` checks
+    against at the end — the model is test_preflight's
+    `test_gate_fixture_all_codes_reachable`."""
+    for stage in report.get("stages", []):
+        for stop in stage.get("stopped", []):
+            _REACHED_CODES.add(stop["reason"])
+
+
+@contextlib.contextmanager
+def _captured():
+    out, err = io.StringIO(), io.StringIO()
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+        yield out, err
+
+
+# ---------------------------------------------------------------- fake providers
+
+class _FakeAccountsProvider:
+    """The minimum a command needs when the test only cares about
+    `.accounts()` and never exercises a write path — `oauth-status` and
+    some `report` scenarios."""
+
+    def __init__(self, accounts: dict[str, Account]):
+        self._accounts = accounts
+
+    def accounts(self, *, warmup_stats: bool = True):
+        return self._accounts
+
+
+def _accounts_from_raw(raw_rows: list[dict], warmup: dict[str, dict] | None = None) -> dict[str, Account]:
+    warmup = warmup or {}
+    out = {}
+    for raw in raw_rows:
+        email = (raw.get("from_email") or "").strip().lower()
+        out[email] = to_account(raw, warmup.get(email))
+    return out
+
+
+class _Recorder:
+    """A `_request(method, path, body=None, params=None)` stub for a real
+    `SmartleadProvider`, built around one mutable fixture-shaped accounts
+    list — a connected mailbox really does show up in the next
+    `accounts()` read, exactly like the live API. Every call lands on
+    `.calls` so a test can assert method/path directly."""
+
+    def __init__(self, accounts_raw: list[dict], warmup: dict[str, dict] | None = None,
+                fail_emails: tuple[str, ...] = (), fail_message: str | None = None,
+                bcc_fail_emails: tuple[str, ...] = (), warmup_fail_ids: tuple[int, ...] = (),
+                bcc_overwrite_emails: tuple[str, ...] = ()):
+        self.accounts_raw = [dict(a) for a in accounts_raw]
+        self.warmup = dict(warmup or {})
+        self.fail_emails = set(fail_emails)
+        self.fail_message = fail_message or "smartlead 500: mailbox rejected, DNS not verified"
+        self.bcc_fail_emails = set(bcc_fail_emails)
+        self.warmup_fail_ids = set(warmup_fail_ids)
+        # Simulates `/email-accounts/save` being a full-object UPSERT rather
+        # than a merge — the exact live-semantics question the WP13 review
+        # flagged as unproven. Every OTHER account in this recorder keeps
+        # the (currently assumed) merge behaviour; only emails named here
+        # get the destructive one, so a test can prove fleet.py's own
+        # corruption detector catches it without making every other test in
+        # this module simulate a bug nobody has confirmed generally.
+        self.bcc_overwrite_emails = set(bcc_overwrite_emails)
+        self.calls: list[tuple[str, str, object, object]] = []
+        self._next_id = 1 + max((a.get("id", 0) for a in self.accounts_raw), default=1000)
+
+    def _by_id(self, acct_id):
+        for a in self.accounts_raw:
+            if a.get("id") == acct_id:
+                return a
+        return None
+
+    def _email_for_id(self, acct_id):
+        a = self._by_id(acct_id)
+        return (a or {}).get("from_email")
+
+    def __call__(self, method, path, body=None, params=None):
+        self.calls.append((method, path, body, params))
+
+        if method == "GET" and path == "/email-accounts/":
+            return list(self.accounts_raw)
+
+        m = re.match(r"^/email-accounts/(\d+)/warmup-stats$", path)
+        if method == "GET" and m:
+            email = self._email_for_id(int(m.group(1)))
+            return self.warmup.get(email, {})
+
+        if method == "POST" and path == "/email-accounts/save":
+            if set(body.keys()) == {"id", "bcc"}:
+                acct = self._by_id(body["id"])
+                email = (acct or {}).get("from_email")
+                if email in self.bcc_fail_emails:
+                    raise SmartleadError(f"smartlead: bcc write refused for {email}, mailbox locked")
+                if email in self.bcc_overwrite_emails:
+                    # The bug under test: the route replaces the WHOLE
+                    # stored object with the posted body, blanking every
+                    # field the partial `{"id", "bcc"}` body didn't carry —
+                    # smtp_host, smtp_user, first_name, everything. `email`
+                    # survives (the route still resolves the row by `id` and
+                    # the account's address doesn't disappear) specifically
+                    # so `set_account_bcc`'s OWN bcc-only, email-keyed
+                    # read-back still passes — proving that check alone
+                    # cannot catch this, only a broader one can.
+                    idx = self.accounts_raw.index(acct)
+                    self.accounts_raw[idx] = {**body, "from_email": email}
+                    return self.accounts_raw[idx]
+                acct["bcc"] = body["bcc"]
+                return {"id": body["id"]}
+            email = (body.get("from_email") or "").strip().lower()
+            if email in self.fail_emails:
+                raise SmartleadError(self.fail_message)
+            new_id = self._next_id
+            self._next_id += 1
+            row = dict(body)
+            row["id"] = new_id
+            row["from_email"] = email
+            row.setdefault("is_suspended", False)
+            row.setdefault("warmup_status", "ACTIVE")
+            self.accounts_raw.append(row)
+            return row
+
+        m = re.match(r"^/email-accounts/(\d+)/warmup$", path)
+        if method == "POST" and m:
+            acct_id = int(m.group(1))
+            if acct_id in self.warmup_fail_ids:
+                raise SmartleadError("smartlead warmup refused: mailbox not yet DNS-verified")
+            return {"ok": True}
+
+        raise AssertionError(f"_Recorder: no route mapped for {method} {path}")
+
+
+def _provider(recorder: _Recorder, *, dry_run: bool = False) -> SmartleadProvider:
+    """A real `SmartleadProvider` with `_request` swapped in BEFORE any
+    real-looking key lands on it."""
+    p = SmartleadProvider(api_key="", dry_run=dry_run)
+    p._request = recorder
+    p.api_key = "fixture-key"
+    return p
+
+
+# ---------------------------------------------------------------- 1-2. read_credentials
+
+def test_credentials_header_must_be_exact():
+    rows, problems = read_credentials(fpath("wp13-credentials-missing-header.csv"))
+    check("missing imap_password named in header_problems", "imap_password" in problems, True)
+    check("zero rows on a bad header", rows, [])
+
+
+def test_missing_credentials_on_blank_secret_and_blank_email():
+    rows, problems = read_credentials(fpath("wp13-credentials-sample.csv"))
+    check("good header, no problems", problems, [])
+    row4, row5 = rows[3], rows[4]
+    check("row 4 is the broken (blank smtp_password) row",
+          row4["email"], "broken@nairon-pm.com")
+    check("row 4's problem names smtp_password", row_problem(row4), "smtp_password")
+    check("row 5 is the blank-email row", row5["email"], "")
+    check("row 5's problem names email", row_problem(row5), "email")
+
+
+# ---------------------------------------------------------------- 3. already connected
+
+def test_already_connected_is_skipped_not_reconnected():
+    accounts_raw = fx("wp13-accounts.json")
+    recorder = _Recorder(accounts_raw, fail_emails=("boom@nairon-pm.com",))
+    provider = _provider(recorder)
+    with tempfile.TemporaryDirectory() as tmp:
+        code1, report1 = cmd_connect(fpath("wp13-credentials-sample.csv"), apply_=True,
+                                     provider=provider, directory=tmp)
+        _record_stops(report1)
+        pool_ok_calls = [c for c in recorder.calls
+                        if c[0] == "POST" and c[2] and c[2].get("from_email") == "pool-ok@nairon-pm.com"]
+        check("save_smtp_account never called for the already-connected row",
+              pool_ok_calls, [])
+        check("run 1 exits 0", code1, 0)
+
+        fleet_before = json.dumps(sorted(recorder.accounts_raw, key=lambda a: a["id"]), sort_keys=True)
+        code2, report2 = cmd_connect(fpath("wp13-credentials-sample.csv"), apply_=True,
+                                     provider=provider, directory=tmp, label="fleet-connect-2")
+        fleet_after = json.dumps(sorted(recorder.accounts_raw, key=lambda a: a["id"]), sort_keys=True)
+        check("run 2 exits 0", code2, 0)
+        check("a second full run changes nothing about the fleet (idempotent)",
+              fleet_after, fleet_before)
+
+
+# ---------------------------------------------------------------- 4-5. failure + verbatim
+
+def test_connect_continues_past_a_row_failure():
+    accounts_raw = fx("wp13-accounts.json")
+    fail_msg = "smartlead refused mailbox boom@nairon-pm.com: sending domain not verified"
+    recorder = _Recorder(accounts_raw, fail_emails=("boom@nairon-pm.com",), fail_message=fail_msg)
+    provider = _provider(recorder)
+    with tempfile.TemporaryDirectory() as tmp:
+        code, report = cmd_connect(fpath("wp13-credentials-sample.csv"), apply_=True,
+                                   provider=provider, directory=tmp)
+        _record_stops(report)
+    by_email = {r["email"]: r for r in report["report"]["accounts"]}
+    check("connect run exits 0 (balanced ledger)", code, 0)
+    check("row 6 (boom) failed", by_email["boom@nairon-pm.com"]["result"], "failed")
+    check("row 7 (after-boom) still connected",
+          by_email["after-boom@nairon-pm.com"]["result"], "connected")
+    check("connect stage balanced", report["balanced"], True)
+
+
+def test_vendor_message_is_verbatim():
+    accounts_raw = fx("wp13-accounts.json")
+    fail_msg = "smartlead 422: unprocessable — the sending domain has an SPF record but no DKIM key"
+    recorder = _Recorder(accounts_raw, fail_emails=("boom@nairon-pm.com",), fail_message=fail_msg)
+    provider = _provider(recorder)
+    with tempfile.TemporaryDirectory() as tmp:
+        _, report = cmd_connect(fpath("wp13-credentials-sample.csv"), apply_=True,
+                                provider=provider, directory=tmp)
+        _record_stops(report)
+    by_email = {r["email"]: r for r in report["report"]["accounts"]}
+    check("vendor message reproduced exactly, unparaphrased",
+          by_email["boom@nairon-pm.com"]["vendor_message"], fail_msg)
+
+
+# ---------------------------------------------------------------- 6. no secret leak
+
+def test_no_secret_reaches_the_report_or_stdout():
+    accounts_raw = fx("wp13-accounts.json")
+    recorder = _Recorder(accounts_raw, fail_emails=("boom@nairon-pm.com",))
+    provider = _provider(recorder)
+    with tempfile.TemporaryDirectory() as tmp, _captured() as (out, err):
+        _, report = cmd_connect(fpath("wp13-credentials-sample.csv"), apply_=True,
+                                provider=provider, directory=tmp)
+        _record_stops(report)
+    stdout_text, stderr_text = out.getvalue(), err.getvalue()
+    dumped = json.dumps(report)
+    check("password never on stdout", PASSWORD_VALUE in stdout_text, False)
+    check("password never on stderr", PASSWORD_VALUE in stderr_text, False)
+    check("password never in the persisted report", PASSWORD_VALUE in dumped, False)
+
+
+# ---------------------------------------------------------------- 7. daily_limit passthrough
+
+def test_daily_limit_passed_through_only_when_present():
+    rows, problems = read_credentials(fpath("wp13-credentials-sample.csv"))
+    check("no header problems", problems, [])
+    row1, row2 = rows[0], rows[1]
+    check("row 1 is new1 with daily_limit 12", (row1["email"], row1["daily_limit"]),
+          ("new1@nairon-pm.com", "12"))
+    check("row 2 is new2 with a blank daily_limit", (row2["email"], row2["daily_limit"]),
+          ("new2@nairon-pm.com", ""))
+    body1 = credentials_body(row1)
+    body2 = credentials_body(row2)
+    check("row 1's body carries max_email_per_day: 12", body1.get("max_email_per_day"), 12)
+    check("row 2's body has no max_email_per_day key", "max_email_per_day" in body2, False)
+
+
+# ---------------------------------------------------------------- 8. bcc on every connect
+
+def test_bcc_set_on_every_connected_account():
+    accounts_raw = fx("wp13-accounts.json")
+    recorder = _Recorder(accounts_raw, fail_emails=("boom@nairon-pm.com",),
+                         bcc_fail_emails=("new2@nairon-pm.com",))
+    provider = _provider(recorder)
+    with tempfile.TemporaryDirectory() as tmp:
+        _, report = cmd_connect(fpath("wp13-credentials-sample.csv"), apply_=True,
+                                provider=provider, directory=tmp)
+        _record_stops(report)
+
+    bcc_calls = [c for c in recorder.calls if c[0] == "POST" and c[2] and set(c[2].keys()) == {"id", "bcc"}]
+    connected_rows = [r for r in report["report"]["accounts"] if r["result"] == "connected"]
+    check("one set_account_bcc call per connected row",
+          len(bcc_calls), len(connected_rows))
+    check("every bcc call asked for the required address",
+          all(c[2]["bcc"] == REQUIRED_BCC for c in bcc_calls), True)
+
+    connect_stage = next(s for s in report["stages"] if s["name"] == "connect")
+    by_email = {r["email"]: r for r in report["report"]["accounts"]}
+    check("new2 still PASSES connect despite the bcc write failing",
+          by_email["new2@nairon-pm.com"]["result"], "connected")
+    check("new2's failed bcc write is flagged, not stopped",
+          any(f["id"] == "new2@nairon-pm.com" and f["reason"] == "fleet:bcc_not_set"
+              for f in connect_stage["flags"]), True)
+    check("new2's bcc_set reads False in the report",
+          by_email["new2@nairon-pm.com"]["bcc_set"], False)
+
+
+# ---------------------------------------------------------------- 8b. unsafe bcc route on connect
+
+def test_connect_detects_unsafe_bcc_write_and_stops_writing_it():
+    """`cmd_connect`'s half of the same review finding as `cmd_bcc`'s
+    corruption test: a mailbox this run JUST created, whose immediate
+    bcc-set write blanks its own freshly-written credentials, must be
+    caught (never reported plain 'connected'), and no later row in the same
+    CSV should get the same treatment attempted on it."""
+    accounts_raw = fx("wp13-accounts.json")
+    recorder = _Recorder(accounts_raw, bcc_overwrite_emails=("new1@nairon-pm.com",))
+    provider = _provider(recorder)
+    with tempfile.TemporaryDirectory() as tmp:
+        _, report = cmd_connect(fpath("wp13-credentials-sample.csv"), apply_=True,
+                                provider=provider, directory=tmp)
+        _record_stops(report)
+
+    by_email = {r["email"]: r for r in report["report"]["accounts"]}
+    check("new1 is reported unsafe, never plain 'connected'",
+          by_email["new1@nairon-pm.com"]["result"], "connected_unsafe")
+    check("new1's bcc_set reads False", by_email["new1@nairon-pm.com"]["bcc_set"], False)
+    check("new2 (a later row) still connects — account creation is unaffected",
+          by_email["new2@nairon-pm.com"]["result"], "connected")
+    check("new2's bcc write is skipped, not attempted, once the route proved unsafe",
+          by_email["new2@nairon-pm.com"]["bcc_set"], False)
+
+    connect_stage = next(s for s in report["stages"] if s["name"] == "connect")
+    stopped = {s["id"]: s["reason"] for s in connect_stage["stopped"]}
+    check("new1 stops fleet:bcc_write_unsafe",
+          stopped.get("new1@nairon-pm.com"), "fleet:bcc_write_unsafe")
+
+    bcc_calls = [c for c in recorder.calls if c[0] == "POST" and c[2] and set(c[2].keys()) == {"id", "bcc"}]
+    check("exactly one bcc write is attempted across the whole run",
+          len(bcc_calls), 1)
+
+
+# ---------------------------------------------------------------- 9. dry run
+
+def test_dry_run_issues_zero_writes():
+    accounts_raw = fx("wp13-accounts.json")
+    recorder = _Recorder(accounts_raw)
+    provider = _provider(recorder, dry_run=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        code, report = cmd_connect(fpath("wp13-credentials-sample.csv"), apply_=False,
+                                   provider=provider, directory=tmp)
+    posts = [c for c in recorder.calls if c[0] == "POST"]
+    check("dry run issues zero POSTs", posts, [])
+    check("report says applied: false", report["applied"], False)
+    check("dry run still exits 0", code, 0)
+
+
+# ---------------------------------------------------------------- 9b. duplicate email in the CSV
+
+def test_duplicate_email_stops_cleanly_instead_of_crashing():
+    """Regression: a second row for an email already arrived this run used
+    to hit `Stage.arrive`'s "row arrived twice" `LedgerError`, uncaught, and
+    take down the whole run before any report was written."""
+    accounts_raw = fx("wp13-accounts.json")
+    recorder = _Recorder(accounts_raw)
+    provider = _provider(recorder)
+    with tempfile.TemporaryDirectory() as tmp:
+        code, report = cmd_connect(fpath("wp13-credentials-duplicate.csv"), apply_=True,
+                                   provider=provider, directory=tmp)
+        _record_stops(report)
+    check("a duplicated row no longer raises - a report comes back", bool(report), True)
+    check("connect run with a duplicate row still exits 0 (balanced ledger)", code, 0)
+    check("credentials stage balanced despite the duplicate", report["balanced"], True)
+
+    cred_stage = next(s for s in report["stages"] if s["name"] == "credentials")
+    check("exactly one fleet:duplicate_email stop",
+          [s["reason"] for s in cred_stage["stopped"]].count("fleet:duplicate_email"), 1)
+
+    save_calls = [c for c in recorder.calls if c[0] == "POST" and c[2]
+                 and c[2].get("from_email") == "new1@nairon-pm.com"]
+    check("the duplicate row never triggers a second save_smtp_account call",
+          len(save_calls), 1)
+
+    by_email = [r for r in report["report"]["accounts"] if r["email"] == "new1@nairon-pm.com"]
+    check("first new1 row connects, second is reported as a duplicate",
+          sorted(r["result"] for r in by_email), ["connected", "duplicate"])
+
+
+# ---------------------------------------------------------------- 10-12. warm
+
+def test_warm_reapplies_config_even_when_already_warm():
+    """Regression: `acct.warmed` means "warmup is switched on at all"
+    (Smartlead's `warmup_status in ('ACTIVE', ...)`), never "is configured
+    the way `fleet_config.json` says". Skipping every already-on mailbox on
+    that signal used to mean design §4.2's actual warmup settings were
+    POSTed to zero mailboxes on any fleet Smartlead already had warming —
+    which, per the package's own fixtures, was every one of them. `cmd_warm`
+    must now call `set_warmup` on every healthy mailbox regardless of
+    `acct.warmed`, carrying the configured values, and still flag (not
+    skip) the ones that walked in already on."""
+    accounts_raw = fx("wp13-warm-accounts.json")
+    recorder = _Recorder(accounts_raw)
+    provider = _provider(recorder)
+    with tempfile.TemporaryDirectory() as tmp:
+        _, report = cmd_warm(apply_=True, provider=provider, directory=tmp)
+        _record_stops(report)
+    warm_calls = [c for c in recorder.calls if c[0] == "POST" and c[1].endswith("/203/warmup")]
+    check("already-warm account still gets ONE set_warmup call", len(warm_calls), 1)
+    check("that call carries the configured warmup settings",
+          warm_calls[0][2], dict(fleet.DEFAULT_WARMUP_CONFIG))
+    warm_stage = next(s for s in report["stages"] if s["name"] == "warm")
+    check("already-warm flagged fleet:already_warm (informational, not a skip)",
+          any(f["id"] == "already-warm@nairon-pm.com" and f["reason"] == "fleet:already_warm"
+              for f in warm_stage["flags"]), True)
+    by_email = {r["email"]: r for r in report["report"]["accounts"]}
+    check("already-warm's result reads 'reconfigured', not 'already_warm'",
+          by_email["already-warm@nairon-pm.com"]["result"], "reconfigured")
+    check("a mailbox warming for the first time still reads 'warming'",
+          by_email["warm-ready@nairon-pm.com"]["result"], "warming")
+
+
+def test_warm_stops_a_suspended_mailbox_with_warmup_not_ready():
+    accounts_raw = fx("wp13-warm-accounts.json")
+    recorder = _Recorder(accounts_raw)
+    provider = _provider(recorder)
+    with tempfile.TemporaryDirectory() as tmp:
+        _, report = cmd_warm(apply_=True, provider=provider, directory=tmp)
+        _record_stops(report)
+    warm_stage = next(s for s in report["stages"] if s["name"] == "warm")
+    stopped = {s["id"]: s["reason"] for s in warm_stage["stopped"]}
+    check("suspended mailbox stops fleet:warmup_not_ready",
+          stopped.get("suspended-warm@nairon-pm.com"), "fleet:warmup_not_ready")
+    warm_calls = [c for c in recorder.calls if c[0] == "POST" and c[1].endswith("/204/warmup")]
+    check("a not-ready mailbox never gets a set_warmup call", warm_calls, [])
+
+
+def test_warm_failure_is_verbatim_and_continues():
+    accounts_raw = fx("wp13-warm-accounts.json")
+    recorder = _Recorder(accounts_raw, warmup_fail_ids=(202,))
+    provider = _provider(recorder)
+    with tempfile.TemporaryDirectory() as tmp:
+        _, report = cmd_warm(apply_=True, provider=provider, directory=tmp)
+        _record_stops(report)
+    warm_stage = next(s for s in report["stages"] if s["name"] == "warm")
+    by_email = {r["email"]: r for r in report["report"]["accounts"]}
+    check("warm-fail's vendor message is verbatim",
+          by_email["warm-fail@nairon-pm.com"]["vendor_message"],
+          "smartlead warmup refused: mailbox not yet DNS-verified")
+    check("warm-ready still warms despite warm-fail's failure",
+          by_email["warm-ready@nairon-pm.com"]["result"], "warming")
+    check("warm stage balanced", report["balanced"], True)
+
+
+# ---------------------------------------------------------------- 12b. bcc backfill
+
+def test_bcc_backfill_writes_missing_and_flags_already_set():
+    """Regression: `connect` only ever writes the BCC on a mailbox it just
+    created — an OAuth mailbox or an already-connected SMTP one never goes
+    through that path, and `pool:no_bcc` holds it out of the shared pool
+    forever unless something else backfills it. `cmd_bcc` is that
+    something else."""
+    accounts_raw = fx("wp13-accounts.json")
+    # id 106 (nobcc@nairon-pm.com) already carries no bcc in the shared
+    # fixture — reused here, plus one extra row (own copy, not edited in
+    # the shared fixture) to exercise the failure path too.
+    fail_row = dict(accounts_raw[5])
+    check("fixture sanity: row 5 really is the no-bcc row", fail_row["from_email"], "nobcc@nairon-pm.com")
+    fail_row = {**fail_row, "id": 999, "from_email": "bcc-fail@nairon-pm.com"}
+    accounts_raw = accounts_raw + [fail_row]
+    recorder = _Recorder(accounts_raw, bcc_fail_emails=("bcc-fail@nairon-pm.com",))
+    provider = _provider(recorder)
+    with tempfile.TemporaryDirectory() as tmp:
+        code, report = cmd_bcc(apply_=True, provider=provider, directory=tmp)
+        _record_stops(report)
+
+    bcc_calls = [c for c in recorder.calls if c[0] == "POST" and c[2] and set(c[2].keys()) == {"id", "bcc"}]
+    called_ids = sorted(c[2]["id"] for c in bcc_calls)
+    check("a write is attempted only for the two accounts missing the bcc",
+          called_ids, [106, 999])
+
+    by_email = {r["email"]: r for r in report["report"]["accounts"]}
+    check("nobcc gets the bcc written", by_email["nobcc@nairon-pm.com"]["result"], "set")
+    check("bcc-fail's vendor message is verbatim",
+          by_email["bcc-fail@nairon-pm.com"]["vendor_message"],
+          "smartlead: bcc write refused for bcc-fail@nairon-pm.com, mailbox locked")
+    check("an account that already carries the bcc is never re-written",
+          by_email["pool-ok@nairon-pm.com"]["result"], "already_set")
+
+    bcc_stage = next(s for s in report["stages"] if s["name"] == "bcc")
+    check("the already-set account is flagged fleet:bcc_already_set",
+          any(f["id"] == "pool-ok@nairon-pm.com" and f["reason"] == "fleet:bcc_already_set"
+              for f in bcc_stage["flags"]), True)
+    check("bcc-fail stops fleet:bcc_failed",
+          next(s["reason"] for s in bcc_stage["stopped"] if s["id"] == "bcc-fail@nairon-pm.com"),
+          "fleet:bcc_failed")
+    check("bcc stage balances (one real stop, everything else accounted for)",
+          report["balanced"], True)
+    check("cmd_bcc still exits 0 (a stopped row doesn't unbalance the ledger)", code, 0)
+
+
+# ---------------------------------------------------------------- 12c. unsafe bcc route
+
+def test_bcc_write_detects_full_overwrite_and_stops_before_corrupting_the_rest():
+    """Regression for the review finding that `set_account_bcc`'s
+    `{"id", "bcc"}` body goes through the SAME `/email-accounts/save` route
+    `save_smtp_account` uses to CREATE a mailbox with a full body, and
+    whether a partial body there merges or upserts the whole object is
+    UNVERIFIED against the live API. The old `_Recorder` hard-coded the
+    merge assumption, so nothing in this suite could ever have caught a
+    full-object-upsert bug; `bcc_overwrite_emails` now simulates exactly
+    that, and `cmd_bcc` must (a) detect it independently of
+    `set_account_bcc`'s own bcc-only read-back, (b) stop that row
+    `fleet:bcc_write_unsafe` rather than report `set`, and (c) refuse every
+    remaining row this run rather than risk corrupting it identically."""
+    accounts_raw = fx("wp13-accounts.json")
+    # A second missing-bcc row, sorting AFTER nobcc@ so it is the one that
+    # proves the circuit breaker refuses a LATER, otherwise-writable row —
+    # every other account in the shared fixture already carries the bcc.
+    second_missing = {**dict(accounts_raw[5]), "id": 999, "from_email": "zzz-no-bcc@nairon-pm.com"}
+    check("fixture sanity: the row copied for the second gap really lacked bcc",
+          second_missing["bcc"], "")
+    accounts_raw = accounts_raw + [second_missing]
+    recorder = _Recorder(accounts_raw, bcc_overwrite_emails=("nobcc@nairon-pm.com",))
+    provider = _provider(recorder)
+    with tempfile.TemporaryDirectory() as tmp:
+        code, report = cmd_bcc(apply_=True, provider=provider, directory=tmp)
+        _record_stops(report)
+
+    by_email = {r["email"]: r for r in report["report"]["accounts"]}
+    check("the corrupted row is reported unsafe, never 'set'",
+          by_email["nobcc@nairon-pm.com"]["result"], "unsafe")
+    check("its vendor_message names the blanked fields",
+          "first_name" in by_email["nobcc@nairon-pm.com"]["vendor_message"], True)
+    check("a later, otherwise-writable row is refused, not written",
+          by_email["zzz-no-bcc@nairon-pm.com"]["result"], "skipped_unsafe")
+
+    bcc_stage = next(s for s in report["stages"] if s["name"] == "bcc")
+    stopped = {s["id"]: s["reason"] for s in bcc_stage["stopped"]}
+    check("nobcc stops fleet:bcc_write_unsafe",
+          stopped.get("nobcc@nairon-pm.com"), "fleet:bcc_write_unsafe")
+    check("the later row stops fleet:bcc_skipped_unsafe_route",
+          stopped.get("zzz-no-bcc@nairon-pm.com"), "fleet:bcc_skipped_unsafe_route")
+
+    write_attempts = [c for c in recorder.calls
+                      if c[0] == "POST" and c[2] and set(c[2].keys()) == {"id", "bcc"}]
+    check("exactly one bcc write is attempted — the one that revealed the bug",
+          [c[2]["id"] for c in write_attempts], [106])
+    check("bcc stage balances (every row lands passed or stopped somewhere)",
+          report["balanced"], True)
+    check("cmd_bcc still exits 0 (stops don't unbalance the ledger)", code, 0)
+
+
+def test_load_config_passes_pool_and_schedule_through_verbatim():
+    """Regression: `load_config` used to return only {"warmup", "bcc"},
+    silently discarding `fleet_config.json`'s `pool` and `schedule` blocks
+    no matter what was tuned in the file."""
+    with tempfile.TemporaryDirectory() as tmp:
+        path = os.path.join(tmp, "fleet_config.json")
+        with open(path, "w") as f:
+            json.dump({
+                "warmup": {"total_warmup_per_day": 40},
+                "bcc": ["crm@naironai.com"],
+                "pool": {"min_days_in_warmup": 21, "min_reputation_percent": 95},
+                "schedule": {"base_start": "10:00", "slots": 12, "offset_minutes": 10},
+            }, f)
+        config = load_config(path)
+    check("pool block passed through verbatim", config["pool"],
+          {"min_days_in_warmup": 21, "min_reputation_percent": 95})
+    check("schedule block passed through verbatim", config["schedule"],
+          {"base_start": "10:00", "slots": 12, "offset_minutes": 10})
+    check("warmup override still applied on top of the defaults",
+          config["warmup"]["total_warmup_per_day"], 40)
+
+
+def test_load_config_defaults_pool_and_schedule_to_empty_dicts():
+    with tempfile.TemporaryDirectory() as tmp:
+        config = load_config(os.path.join(tmp, "no-such-file.json"))
+    check("no file on disk: pool defaults to {}", config["pool"], {})
+    check("no file on disk: schedule defaults to {}", config["schedule"], {})
+
+
+# ---------------------------------------------------------------- 13-15. smartlead_pool
+
+def test_smartlead_pool_one_row_per_exclusion_reason():
+    accounts_raw = fx("wp13-accounts.json")
+    warmup = fx("wp13-warmup-stats.json")
+    accounts = _accounts_from_raw(accounts_raw, warmup)
+    pool, exclusions = smartlead_pool(accounts, warmup)
+    check("exactly one email admitted", pool, ["pool-ok@nairon-pm.com"])
+    by_email = {e["email"]: e["reason"] for e in exclusions}
+    check("102 suspended -> connection_error",
+          by_email["suspended@nairon-pm.com"], "pool:connection_error")
+    check("103 too young -> warmup_incomplete",
+          by_email["young@nairon-pm.com"], "pool:warmup_incomplete")
+    check("104 bad reputation -> warmup_incomplete",
+          by_email["badrep@nairon-pm.com"], "pool:warmup_incomplete")
+    check("105 no name -> no_sender_name",
+          by_email["noname@nairon-pm.com"], "pool:no_sender_name")
+    check("106 no bcc -> no_bcc",
+          by_email["nobcc@nairon-pm.com"], "pool:no_bcc")
+    check("107 suspended AND no name -> connection_error wins (precedence)",
+          by_email["suspended-noname@nairon-pm.com"], "pool:connection_error")
+    check("108 errored warmup stats -> warmup_incomplete",
+          by_email["statserror@nairon-pm.com"], "pool:warmup_incomplete")
+    check("109 no signature -> no_signature",
+          by_email["nosig@nairon-pm.com"], "pool:no_signature")
+    check("every non-admitted email got exactly one exclusion",
+          len(exclusions), len(accounts_raw) - 1)
+
+
+def test_reputation_ok_percent_word_and_unparseable():
+    good = ("good", "excellent")
+    check('"95%" is ok', reputation_ok("95%", good=good, min_percent=90.0), True)
+    check("95 (number) is ok", reputation_ok(95, good=good, min_percent=90.0), True)
+    check('"good" (word) is ok', reputation_ok("good", good=good, min_percent=90.0), True)
+    check('"40%" is not ok', reputation_ok("40%", good=good, min_percent=90.0), False)
+    check("None is not ok (fails closed)", reputation_ok(None, good=good, min_percent=90.0), False)
+    check('"" is not ok (fails closed)', reputation_ok("", good=good, min_percent=90.0), False)
+    check('"banana" is not ok (fails closed)',
+          reputation_ok("banana", good=good, min_percent=90.0), False)
+
+
+def test_missing_or_errored_warmup_stats_never_admits_to_pool():
+    warmup = fx("wp13-warmup-stats.json")
+    stats_108 = warmup["statserror@nairon-pm.com"]
+    check("account 108's stats carry an error key", "error" in stats_108, True)
+    ready, detail = warmup_ready(stats_108, min_days=14, good=("good", "excellent"), min_percent=90.0)
+    check("errored warmup stats are never ready", ready, False)
+    check("the error detail names the failure", "error" in detail.lower() or "500" in detail, True)
+    check("None stats are never ready",
+          warmup_ready(None, min_days=14, good=("good", "excellent"), min_percent=90.0)[0], False)
+    check("empty-dict stats are never ready",
+          warmup_ready({}, min_days=14, good=("good", "excellent"), min_percent=90.0)[0], False)
+
+
+# ---------------------------------------------------------------- 16. oauth-status
+
+def test_oauth_status_counts_and_lists_the_remaining():
+    accounts_raw = fx("wp13-accounts.json")
+    accounts = _accounts_from_raw(accounts_raw)
+    provider = _FakeAccountsProvider(accounts)
+    with tempfile.TemporaryDirectory() as tmp, _captured() as (out, _):
+        code, report = cmd_oauth_status(path=fpath("wp13-oauth-expected.json"),
+                                        provider=provider, directory=tmp)
+        _record_stops(report)
+    printed = out.getvalue()
+    check("oauth-status exits 0", code, 0)
+    check("prints the exact count line",
+          "2 of 4 OAuth mailboxes remain to be clicked through in the Smartlead UI" in printed, True)
+    check("both missing emails are listed", "m365a@nairon-pm.com" in printed, True)
+    check("both missing emails are listed (2)", "gmail1@nairon-pm.com" in printed, True)
+    check("the two already-connected emails are NOT listed as missing",
+          "pool-ok@nairon-pm.com" in printed.split("Smartlead UI")[1], False)
+
+
+def test_oauth_status_survives_a_duplicate_and_two_blank_rows():
+    """Regression: `cmd_oauth_status` used to arrive every row under its
+    bare (lowercased) email — a second row for the same address (a
+    case-difference included, since this file is meant to hold up to 147
+    restored M365 addresses assembled by hand or export, where duplicates
+    are ordinary) reused that rid and hit `Stage.arrive`'s "row arrived
+    twice" `LedgerError`, uncaught, before any report was written; two
+    blank-email rows collided on the identical rid "" the same way. Every
+    row now gets a positional identity, so both classes stop cleanly
+    instead of crashing, and a real duplicate gets its own named reason."""
+    accounts_raw = fx("wp13-accounts.json")
+    accounts = _accounts_from_raw(accounts_raw)
+    # "dup@nairon-pm.com" is connected so the FIRST occurrence passes and
+    # only the repeat is the interesting row.
+    accounts["dup@nairon-pm.com"] = to_account({"from_email": "dup@nairon-pm.com",
+                                                 "is_suspended": False})
+    provider = _FakeAccountsProvider(accounts)
+    with tempfile.TemporaryDirectory() as tmp:
+        code, report = cmd_oauth_status(path=fpath("wp13-oauth-expected-duplicate.json"),
+                                        provider=provider, directory=tmp)
+        _record_stops(report)
+    check("a duplicated/blank-row file no longer raises - a report comes back", bool(report), True)
+    check("oauth-status with a duplicate and two blanks still exits 0", code, 0)
+    check("oauth stage balances despite the duplicate and the blanks", report["balanced"], True)
+
+    oauth_stage = next(s for s in report["stages"] if s["name"] == "oauth")
+    reasons = [s["reason"] for s in oauth_stage["stopped"]]
+    check("exactly one fleet:oauth_duplicate_email stop",
+          reasons.count("fleet:oauth_duplicate_email"), 1)
+    check("the two blank rows each stop under their OWN identity, not one shared blank rid",
+          reasons.count("fleet:oauth_not_connected"), 2)
+    stopped_ids = {s["id"] for s in oauth_stage["stopped"]}
+    check("the two blank-row stops carry two DIFFERENT positional ids",
+          sum(1 for rid in stopped_ids if rid.endswith(":<blank>")), 2)
+    check("the first dup@ occurrence passed (it's connected), the repeat did not",
+          oauth_stage["passed"], 1)
+
+
+# ---------------------------------------------------------------- 17-18. hard rules
+
+def test_fleet_py_never_mentions_save_oauth_account():
+    with open(fleet.__file__) as f:
+        src = f.read()
+    check("save_oauth_account never appears in fleet.py",
+          "save_oauth_account" in src, False)
+
+
+def test_fleet_py_never_activates_a_campaign():
+    with open(fleet.__file__) as f:
+        src = f.read()
+    check(".activate( never appears in fleet.py", ".activate(" in src, False)
+    check("add_lead never appears in fleet.py", "add_lead" in src, False)
+
+
+# ---------------------------------------------------------------- 19. report is GET-only
+
+def test_report_command_issues_only_gets():
+    accounts_raw = fx("wp13-accounts.json")
+    warmup = fx("wp13-warmup-stats.json")
+    recorder = _Recorder(accounts_raw, warmup=warmup)
+    provider = _provider(recorder, dry_run=True)
+    with tempfile.TemporaryDirectory() as tmp, _captured() as (out, _):
+        code, report = cmd_report(provider=provider, directory=tmp)
+        _record_stops(report)
+    printed = out.getvalue()
+    check("report exits 0", code, 0)
+    check("every call the report command made was a GET",
+          all(c[0] == "GET" for c in recorder.calls), True)
+    check("at least one call happened", len(recorder.calls) > 0, True)
+    check("summary line printed", "of 9 mailboxes are pool-ready" in printed, True)
+
+
+def test_report_has_no_apply_flag():
+    # A structural check: the "report" subparser in main() must never see
+    # add_argument("--apply", ...) — read the source around its registration.
+    with open(fleet.__file__) as f:
+        lines = f.read().splitlines()
+    idx = next(i for i, l in enumerate(lines) if 'sub.add_parser("report")' in l)
+    check('the report subparser is a one-line registration (no --apply added)',
+          lines[idx].strip(), 'sub.add_parser("report")')
+
+
+# ---------------------------------------------------------------- 20. gitignore guard
+
+def test_gitignore_guard_refuses_an_unignored_path():
+    with tempfile.TemporaryDirectory() as tmp:
+        csv_path = os.path.join(tmp, "fleet_credentials.csv")
+        with open(csv_path, "w") as f:
+            f.write("email\n")
+        with _captured() as (_, err):
+            code = fleet.main(["connect", "--csv", csv_path])
+        check("an unignored --csv path returns 2", code, 2)
+        check("the refusal names the reason", "not gitignored" in err.getvalue(), True)
+
+
+def test_missing_csv_at_an_unignored_path_still_reaches_zero():
+    """Regression for the prior gate failure: `main()` used to run the
+    gitignore guard before checking the file even exists, so the DEFAULT
+    csv path (which today doesn't exist - Jay hasn't delivered it - and
+    isn't named in the repo .gitignore, since a file that doesn't exist has
+    nothing to gitignore) refused unconditionally and `cmd_connect`'s own
+    graceful "not delivered yet" branch was dead code. Existence now comes
+    first: a --csv path with no file at it reaches that branch and returns
+    0 regardless of whether the path is gitignored, and only a path that
+    DOES exist is ever handed to the guard."""
+    original_write_report = fleet.write_report
+    with tempfile.TemporaryDirectory() as tmp:
+        csv_path = os.path.join(tmp, "fleet_credentials.csv")  # never created
+
+        def _redirected(**kwargs):
+            kwargs["directory"] = tmp
+            return original_write_report(**kwargs)
+
+        fleet.write_report = _redirected
+        try:
+            with _captured() as (out, err):
+                code = fleet.main(["connect", "--csv", csv_path])
+        finally:
+            fleet.write_report = original_write_report
+    check("a missing --csv path returns 0, not a gitignore refusal", code, 0)
+    check("prints the not-delivered-yet message",
+          "has not delivered it yet" in out.getvalue(), True)
+    check("no gitignore refusal is printed for a file that isn't there",
+          "not gitignored" in err.getvalue(), False)
+
+
+# ---------------------------------------------------------------- 21. report persisted
+
+def test_run_report_persisted_and_balanced():
+    accounts_raw = fx("wp13-accounts.json")
+    accounts = _accounts_from_raw(accounts_raw)
+    provider = _FakeAccountsProvider(accounts)
+    with tempfile.TemporaryDirectory() as tmp:
+        _, report = cmd_oauth_status(path=fpath("wp13-oauth-expected.json"),
+                                     provider=provider, directory=tmp)
+        _record_stops(report)
+        files = os.listdir(tmp)
+    check("exactly one report file written", len(files), 1)
+    check("report says balanced", report["balanced"], True)
+
+
+# ---------------------------------------------------------------- 22. every code reachable
+
+def test_every_fleet_reason_code_is_reachable():
+    all_codes: set[str] = set()
+    for codes in FLEET_REASONS.values():
+        all_codes |= set(codes)
+    missing = all_codes - _REACHED_CODES
+    check(f"every FLEET_REASONS stop code was reached by some earlier test "
+          f"(missing: {sorted(missing)})", missing, set())
+
+
+# ---------------------------------------------------------------- run all
+
+TESTS = (
+    test_credentials_header_must_be_exact,
+    test_missing_credentials_on_blank_secret_and_blank_email,
+    test_already_connected_is_skipped_not_reconnected,
+    test_connect_continues_past_a_row_failure,
+    test_vendor_message_is_verbatim,
+    test_no_secret_reaches_the_report_or_stdout,
+    test_daily_limit_passed_through_only_when_present,
+    test_bcc_set_on_every_connected_account,
+    test_connect_detects_unsafe_bcc_write_and_stops_writing_it,
+    test_dry_run_issues_zero_writes,
+    test_duplicate_email_stops_cleanly_instead_of_crashing,
+    test_warm_reapplies_config_even_when_already_warm,
+    test_warm_stops_a_suspended_mailbox_with_warmup_not_ready,
+    test_warm_failure_is_verbatim_and_continues,
+    test_bcc_backfill_writes_missing_and_flags_already_set,
+    test_bcc_write_detects_full_overwrite_and_stops_before_corrupting_the_rest,
+    test_load_config_passes_pool_and_schedule_through_verbatim,
+    test_load_config_defaults_pool_and_schedule_to_empty_dicts,
+    test_smartlead_pool_one_row_per_exclusion_reason,
+    test_reputation_ok_percent_word_and_unparseable,
+    test_missing_or_errored_warmup_stats_never_admits_to_pool,
+    test_oauth_status_counts_and_lists_the_remaining,
+    test_oauth_status_survives_a_duplicate_and_two_blank_rows,
+    test_fleet_py_never_mentions_save_oauth_account,
+    test_fleet_py_never_activates_a_campaign,
+    test_report_command_issues_only_gets,
+    test_report_has_no_apply_flag,
+    test_gitignore_guard_refuses_an_unignored_path,
+    test_missing_csv_at_an_unignored_path_still_reaches_zero,
+    test_run_report_persisted_and_balanced,
+    # must run last — it reads what every earlier test folded into _REACHED_CODES
+    test_every_fleet_reason_code_is_reachable,
+)
+
+
+def main(argv: list[str] | None = None) -> int:
+    for fn in TESTS:
+        fn()
+
+    if FAILURES:
+        print(f"{len(FAILURES)} FAILED\n")
+        for f in FAILURES:
+            print(f"  - {f}\n")
+        return 1
+    print(f"all {len(TESTS)} fleet (WP13) tests passed")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
