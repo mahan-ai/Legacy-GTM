@@ -692,6 +692,88 @@ def test_apply_creates_everything_when_all_missing() -> None:
     check("not no_changes", report["no_changes"], False)
 
 
+# ============================================== campaign_enrollments (WP11)
+# Three create-only attributes for the Smartlead migration
+# (`context/process/10-smartlead-migration.md` §3.3): `smartlead_campaign_id`
+# and `smartlead_lead_id` (text) plus `provider` (select, three options).
+# These ride the same generic DESIRED-driven paths fixtures 11-19 already
+# exercise (so the shared totals `_TOTAL_ATTRS`/`_TOTAL_OPTS` above already
+# grew to include them) — the tests below assert the new object's own shape
+# and behaviour explicitly, on top of that generic coverage.
+
+def test_campaign_enrollments_desired_shape() -> None:
+    fields = {f["api_slug"]: f for f in schema.DESIRED["campaign_enrollments"]}
+    check("campaign_enrollments has exactly the three WP11 attributes",
+          set(fields), {"smartlead_campaign_id", "smartlead_lead_id", "provider"})
+    check("smartlead_campaign_id is text with no options",
+          (fields["smartlead_campaign_id"]["type"], fields["smartlead_campaign_id"]["options"]),
+          ("text", []))
+    check("smartlead_lead_id is text with no options",
+          (fields["smartlead_lead_id"]["type"], fields["smartlead_lead_id"]["options"]),
+          ("text", []))
+    check("provider is select with exactly the three design-doc options, in order",
+          (fields["provider"]["type"], fields["provider"]["options"]),
+          ("select", ["instantly", "smartlead", "heyreach"]))
+    # instantly_campaign_id / instantly_lead_id are pre-existing attributes on
+    # campaign_enrollments this module has never created — WP11 adds new
+    # fields beside them and must never rename or adopt them into DESIRED.
+    check("instantly_campaign_id stays outside this module's contract",
+          "instantly_campaign_id" in fields, False)
+    check("instantly_lead_id stays outside this module's contract",
+          "instantly_lead_id" in fields, False)
+
+
+def test_campaign_enrollments_check_reports_all_three_missing() -> None:
+    fake = _bare_fake()
+    report = schema.check(fake)
+    missing_attrs = {k for k in report["items"]["attributes"] if k.startswith("campaign_enrollments.")}
+    check("check reports all three campaign_enrollments attributes missing",
+          missing_attrs, {"campaign_enrollments.smartlead_campaign_id",
+                          "campaign_enrollments.smartlead_lead_id",
+                          "campaign_enrollments.provider"})
+    missing_opts = {k for k in report["items"]["options"] if k.startswith("campaign_enrollments.provider:")}
+    check("check reports all three provider options missing",
+          missing_opts, {"campaign_enrollments.provider:instantly",
+                        "campaign_enrollments.provider:smartlead",
+                        "campaign_enrollments.provider:heyreach"})
+    check("check balances", schema.balance(report), True)
+
+
+def test_campaign_enrollments_apply_creates_attributes_then_options() -> None:
+    fake = _bare_fake(dry_run=False)
+    report = schema.apply_schema(fake, apply=True)
+    created_attrs = {c[2] for c in fake.log if c[0] == "create_attribute" and c[1] == "campaign_enrollments"}
+    check("apply creates all three campaign_enrollments attributes",
+          created_attrs, {"smartlead_campaign_id", "smartlead_lead_id", "provider"})
+    created_opts = {c[3] for c in fake.log
+                    if c[0] == "create_option" and c[1:3] == ("campaign_enrollments", "provider")}
+    check("apply creates all three provider options",
+          created_opts, {"instantly", "smartlead", "heyreach"})
+    check("apply balances", schema.balance(report), True)
+
+
+def test_campaign_enrollments_apply_is_idempotent() -> None:
+    attrs = _desired_attributes()
+    opts = _desired_options()
+    fake = _FakeAttio(attrs, opts, dry_run=False)
+    report = schema.apply_schema(fake, apply=True)
+    ce_stops = {s["id"]: s["reason"] for s in report["stages"][0]["stopped"]
+                if s["id"].startswith("campaign_enrollments.")}
+    check("a second apply stops all three attributes as already_exists",
+          ce_stops, {"campaign_enrollments.smartlead_campaign_id": "schema:already_exists",
+                    "campaign_enrollments.smartlead_lead_id": "schema:already_exists",
+                    "campaign_enrollments.provider": "schema:already_exists"})
+    ce_opt_stops = {s["id"]: s["reason"] for s in report["stages"][1]["stopped"]
+                    if s["id"].startswith("campaign_enrollments.provider:")}
+    check("a second apply stops all three provider options as already_exists",
+          ce_opt_stops, {"campaign_enrollments.provider:instantly": "schema:already_exists",
+                        "campaign_enrollments.provider:smartlead": "schema:already_exists",
+                        "campaign_enrollments.provider:heyreach": "schema:already_exists"})
+    check("nothing written on the idempotent pass",
+          [c for c in fake.log if c[1] == "campaign_enrollments"], [])
+    check("apply balances", schema.balance(report), True)
+
+
 def main() -> int:
     for fn in (
         test_fixture_1_leasing_l2,
@@ -726,6 +808,10 @@ def main() -> int:
         test_apply_type_conflict_on_a_select_blocks_its_options_too,
         test_apply_type_conflict_on_extra_option_attribute,
         test_apply_creates_everything_when_all_missing,
+        test_campaign_enrollments_desired_shape,
+        test_campaign_enrollments_check_reports_all_three_missing,
+        test_campaign_enrollments_apply_creates_attributes_then_options,
+        test_campaign_enrollments_apply_is_idempotent,
     ):
         fn()
     if FAILURES:

@@ -34,10 +34,12 @@ RUNS_DIR = Path(__file__).parent / "runs"
 
 # ------------------------------------------------------------- the contract
 
-# The eight attributes the sweep process needs, in creation order. Slugs,
-# titles, types and option titles are the contract — copied verbatim from
-# the design doc (`context/process/01-crm-schema.md`). `is_multiselect` is
-# False for every one of them.
+# The attributes this module manages, in creation order: the original eight
+# for the sweep process (`companies`/`people`, `context/process/01-crm-schema.md`)
+# plus WP11's three on `campaign_enrollments` (`context/process/
+# 10-smartlead-migration.md` §3.3). Slugs, titles, types and option titles
+# are the contract — copied verbatim from each design doc. `is_multiselect`
+# is False for every one of them.
 DESIRED: dict[str, list[dict]] = {
     "companies": [
         {
@@ -97,6 +99,36 @@ DESIRED: dict[str, list[dict]] = {
             "type": "select",
             "options": ["none", "draft", "approved", "rejected"],  # lowercase on purpose
             "description": "State of the personalised hook for this person.",
+        },
+    ],
+    # Three create-only attributes for the Smartlead migration (WP11), copied
+    # verbatim from the design doc (`context/process/10-smartlead-migration.md`
+    # §3.3, table row 71). Nothing here renames or backfills anything — the
+    # pre-existing `campaign_name`, `instantly_campaign_id`, `instantly_lead_id`,
+    # `sending_inbox` and `heyreach_campaign_id` attributes on this object are
+    # deliberately absent from DESIRED and stay exactly as they are; Instantly
+    # history keeps reading from them untouched.
+    "campaign_enrollments": [
+        {
+            "api_slug": "smartlead_campaign_id",
+            "title": "Smartlead campaign id",
+            "type": "text",
+            "options": [],
+            "description": "The Smartlead campaign id for this enrollment, written by dispatch.",
+        },
+        {
+            "api_slug": "smartlead_lead_id",
+            "title": "Smartlead lead id",
+            "type": "text",
+            "options": [],
+            "description": "The Smartlead lead id for this enrollment, written by event ingress.",
+        },
+        {
+            "api_slug": "provider",
+            "title": "Provider",
+            "type": "select",
+            "options": ["instantly", "smartlead", "heyreach"],  # lowercase on purpose, per the design doc
+            "description": "Which sending provider this enrollment lives on, written by dispatch.",
         },
     ],
 }
