@@ -32,12 +32,13 @@ Five stages, each a ledger (`context/process/e2e-tests.md` §4):
              delete path at all
 
 Nothing here changes a campaign's `status`. Renames go through
-`Instantly.rename_campaign` (never `update_campaign`, which by convention
-never carries a `name` key — renaming is not configuring); this is the one
-sanctioned name write in the repo, and its body is exactly `{"name": ...}`.
-`rename_campaign` also absorbs Instantly's pause-on-any-PATCH behaviour on
-its own — see `Instantly._patch_and_recover` in dispatch.py — so a rename
-that pauses an Active campaign is repaired at the client, not here.
+`InstantlyProvider.rename_campaign` (never `update_campaign`, which by
+convention never carries a `name` key — renaming is not configuring); this
+is the one sanctioned name write in the repo, and its body is exactly
+`{"name": ...}`. `rename_campaign` also absorbs Instantly's pause-on-any-
+PATCH behaviour on its own — see `InstantlyProvider._patch_and_recover` in
+`instantly.py` — so a rename that pauses an Active campaign is repaired at
+the client, not here.
 
 Column J (`live`) is never written. Flipping a row live stays a human act
 after `preflight.py` passes (`06-instantly-dispatch.md`, node 1).
@@ -67,7 +68,8 @@ import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .dispatch import REQUIRED_BCC, Instantly
+from .dispatch import REQUIRED_BCC
+from .instantly import InstantlyProvider
 # Private on purpose in `instantly_setup`, imported here on purpose: the delay
 # pattern and the read-back verification are invariants of the workspace, not
 # of that script. Two copies would be two things to keep in step.
@@ -568,9 +570,10 @@ def _error_head(error: Exception) -> str:
     return str(error)[:300]
 
 
-def apply_actions(client: Instantly, actions: list[Action], stage, *,
+def apply_actions(provider: InstantlyProvider | None = None,
+                  actions: list[Action] | None = None, stage=None, *,
                   sheet_id: str = SHEET_ID, write_cell=write_id_cell,
-                  log=None) -> None:
+                  log=None, client: InstantlyProvider | None = None) -> None:
     """The only thing that writes. Rows that need no write (`unchanged`)
     never arrive — this stage's population is exactly the work.
 
@@ -579,8 +582,12 @@ def apply_actions(client: Instantly, actions: list[Action], stage, *,
     next run sees a row with no id and a campaign with its exact name, and
     adopts it. The duplicate this would otherwise create is what the `adopt`
     action exists to prevent.
+
+    `client=` is a deprecated alias for `provider=`, kept for one wave
+    (WP10 §2.9).
     """
-    if getattr(client, "dry_run", False):
+    provider = provider if provider is not None else client
+    if getattr(provider, "dry_run", False):
         # Renames and creates go through `_request` directly, which does not
         # honour the client's dry-run flag. Refuse rather than half-apply.
         raise RuntimeError("apply_actions needs a live client; this one is dry_run")
@@ -591,14 +598,14 @@ def apply_actions(client: Instantly, actions: list[Action], stage, *,
     for a in todo:
         if a.action == "rename":
             # The one sanctioned name write in the repo, through
-            # `Instantly.rename_campaign` — never `update_campaign`, which
-            # by convention never carries a `name` key (renaming is not
+            # `InstantlyProvider.rename_campaign` — never `update_campaign`,
+            # which by convention never carries a `name` key (renaming is not
             # configuring). `rename_campaign` also absorbs Instantly's
             # pause-on-any-PATCH behaviour on its own (dispatch.py's
             # `_patch_and_recover`), so a rename that pauses an Active
             # campaign is repaired at the client, invisibly to this stage.
             try:
-                after = client.rename_campaign(a.campaign_id, a.row.name)
+                after = provider.rename_campaign(a.campaign_id, a.row.name)
             except Exception as e:
                 stage.stop(a.row, "apply:api_error", _error_head(e))
                 continue
@@ -623,15 +630,18 @@ def apply_actions(client: Instantly, actions: list[Action], stage, *,
             say(f"adopted {a.campaign_id} into row {a.row.row}")
             continue
 
-        # create — clone the source's settings under the tab name
-        source = client.campaign(a.source_id)
+        # create — clone the source's settings under the tab name. RAW read:
+        # build_create_body/_verify_created below index the campaign dict
+        # field by field (email_list, bcc_list, sequences, ...), so this
+        # needs the vendor shape, not the normalised Campaign dataclass.
+        source = provider.campaign_raw(a.source_id)
         if source is None:
             stage.stop(a.row, "apply:api_error", f"clone source {a.source_id} vanished")
             continue
         placeholder = bool(a.row.parts and a.row.parts.approach == "content")
         body = build_create_body(a.row.name, source, placeholder=placeholder)
         try:
-            created = client._request("POST", "/campaigns", body)
+            created = provider._request("POST", "/campaigns", body)
         except Exception as e:
             dropped = _rejected_fields(_error_head(e))
             if not dropped:
@@ -640,7 +650,7 @@ def apply_actions(client: Instantly, actions: list[Action], stage, *,
             say(f"create {a.row.name}: instantly rejected {dropped}, retrying without")
             body = {k: v for k, v in body.items() if k not in dropped}
             try:
-                created = client._request("POST", "/campaigns", body)
+                created = provider._request("POST", "/campaigns", body)
             except Exception as e2:
                 stage.stop(a.row, "apply:api_error", _error_head(e2))
                 continue
@@ -648,7 +658,7 @@ def apply_actions(client: Instantly, actions: list[Action], stage, *,
         if not new_id:
             stage.stop(a.row, "apply:api_error", "create returned no id")
             continue
-        after = client.campaign(new_id)
+        after = provider.campaign_raw(new_id)
         # Verify against what was SENT, not against the source: a content
         # campaign is meant to differ from its source, and every other field
         # was copied verbatim.
@@ -789,7 +799,7 @@ class Run:
         return [c for c in self.checks if c["reason"]]
 
 
-def reconcile(client, grid: list[list[str]], *, apply: bool = False,
+def reconcile(provider, grid: list[list[str]], *, apply: bool = False,
               sheet_id: str = SHEET_ID, write_cell=write_id_cell, log=None) -> Run:
     """table -> match -> [apply] -> check -> orphans, in that order.
 
@@ -801,7 +811,10 @@ def reconcile(client, grid: list[list[str]], *, apply: bool = False,
     run.rows, run.blanks = tab_rows(grid)
     survivors = table_stage(run.ledger.stage("table"), run.rows)
 
-    workspace = client.campaigns()
+    # RAW reads: judge_check/plan/_verify_created (below and in check_stage)
+    # index these dicts field by field — the raw Instantly shape, not the
+    # normalised Campaign dataclass.
+    workspace = provider.campaigns_raw()
     by_id = {c["id"]: c for c in workspace if c.get("id")}
     by_name: dict[str, dict] = {}
     for c in workspace:
@@ -811,10 +824,10 @@ def reconcile(client, grid: list[list[str]], *, apply: bool = False,
     match_stage(run.ledger.stage("match"), run.actions)
 
     if apply:
-        apply_actions(client, [a for a in run.actions if not a.stop],
+        apply_actions(provider, [a for a in run.actions if not a.stop],
                       run.ledger.stage("apply"), sheet_id=sheet_id,
                       write_cell=write_cell, log=log)
-        workspace = client.campaigns()
+        workspace = provider.campaigns_raw()
         by_id = {c["id"]: c for c in workspace if c.get("id")}
 
     run.checks = check_stage(run.ledger.stage("check"), run.actions, by_id)
@@ -907,22 +920,22 @@ class FakeInstantly:
         self.silent_fields = silent_fields  # fields a write pretends to apply
         self._next = 0
 
-    def campaigns(self) -> list[dict]:
+    def campaigns_raw(self) -> list[dict]:
         return [copy.deepcopy(c) for c in self._by_id.values()]
 
-    def campaign(self, cid: str) -> dict | None:
+    def campaign_raw(self, cid: str) -> dict | None:
         c = self._by_id.get(cid)
         return copy.deepcopy(c) if c else None
 
     def rename_campaign(self, cid: str, name: str) -> dict:
-        """Mirrors `Instantly.rename_campaign`'s shape (PATCH, then hand
-        back the read-back campaign) without modelling the pause/re-
+        """Mirrors `InstantlyProvider.rename_campaign`'s shape (PATCH, then
+        hand back the read-back campaign) without modelling the pause/re-
         activate recovery — this fixture carries no `status`-flips-on-
         PATCH behaviour and no `/activate` route, so there is nothing for
         that recovery to do here. `test_ingest.py` exercises the real
-        recovery path against the real `Instantly` class directly."""
+        recovery path against the real `InstantlyProvider` class directly."""
         self._request("PATCH", f"/campaigns/{cid}", {"name": name})
-        return self.campaign(cid)
+        return self.campaign_raw(cid)
 
     def _request(self, method: str, path: str, body: dict | None = None) -> dict:
         self.calls.append((method, path, copy.deepcopy(body)))
@@ -1190,8 +1203,8 @@ def selftest() -> bool:
     written: list[tuple] = []
     apply_ledger = Ledger(TOOL, vocabulary=VOCABULARY)
     apply_stage = apply_ledger.stage("apply")
-    live_actions = [a for a in plan(survivors, {c["id"]: c for c in fake.campaigns()},
-                                    {c["name"]: c for c in fake.campaigns()})
+    live_actions = [a for a in plan(survivors, {c["id"]: c for c in fake.campaigns_raw()},
+                                    {c["name"]: c for c in fake.campaigns_raw()})
                     if not a.stop]
     apply_actions(fake, live_actions, apply_stage, sheet_id="fake",
                   write_cell=lambda s, r, v: written.append((r, v)))
@@ -1214,8 +1227,8 @@ def selftest() -> bool:
     fake2 = FakeInstantly(_fixture_workspace(), silent_fields=("name",))
     silent_ledger = Ledger(TOOL, vocabulary=VOCABULARY)
     silent_stage = silent_ledger.stage("apply")
-    renames = [a for a in plan(survivors, {c["id"]: c for c in fake2.campaigns()},
-                               {c["name"]: c for c in fake2.campaigns()})
+    renames = [a for a in plan(survivors, {c["id"]: c for c in fake2.campaigns_raw()},
+                               {c["name"]: c for c in fake2.campaigns_raw()})
                if a.action == "rename"]
     apply_actions(fake2, renames, silent_stage, sheet_id="fake",
                   write_cell=lambda *a: None)
@@ -1225,8 +1238,8 @@ def selftest() -> bool:
     fake3 = FakeInstantly(_fixture_workspace(), fail_post="COPY PENDING")
     err_ledger = Ledger(TOOL, vocabulary=VOCABULARY)
     err_stage = err_ledger.stage("apply")
-    content_rows = [a for a in plan(survivors, {c["id"]: c for c in fake3.campaigns()},
-                                    {c["name"]: c for c in fake3.campaigns()})
+    content_rows = [a for a in plan(survivors, {c["id"]: c for c in fake3.campaigns_raw()},
+                                    {c["name"]: c for c in fake3.campaigns_raw()})
                     if a.action == "create" and a.row.parts.approach == "content"]
     apply_actions(fake3, content_rows, err_stage, sheet_id="fake", write_cell=lambda *a: None)
     check("an unrecoverable create error is api_error",
@@ -1235,8 +1248,8 @@ def selftest() -> bool:
     fake4 = FakeInstantly(_fixture_workspace())
     sheet_ledger = Ledger(TOOL, vocabulary=VOCABULARY)
     sheet_stage = sheet_ledger.stage("apply")
-    adopts = [a for a in plan(survivors, {c["id"]: c for c in fake4.campaigns()},
-                              {c["name"]: c for c in fake4.campaigns()})
+    adopts = [a for a in plan(survivors, {c["id"]: c for c in fake4.campaigns_raw()},
+                              {c["name"]: c for c in fake4.campaigns_raw()})
               if a.action == "adopt"]
 
     def _boom(*_):
@@ -1272,7 +1285,7 @@ def selftest() -> bool:
     check("adopting cleared the orphan, only the true stranger is left",
           [o["id"] for o in run.orphans], ["c-orphan"])
     check("no campaign was deleted",
-          len(converged.campaigns()) >= len(_fixture_workspace()), True)
+          len(converged.campaigns_raw()) >= len(_fixture_workspace()), True)
 
     print("\nreport naming")
     check("default label keeps the tool name", run_label("campaign-reconcile", False),
@@ -1303,8 +1316,13 @@ def main(argv: list[str] | None = None) -> int:
         print("\nSELFTEST " + ("PASSED" if ok else "FAILED"))
         return 0 if ok else 1
 
-    client = Instantly(dry_run=not args.apply)
-    if not client.api_key:
+    # This tool is Instantly-only by design (10-smartlead-migration.md §1.6):
+    # it works on raw Instantly dicts (build_create_body, judge_check,
+    # _canonical_sequences), so it constructs InstantlyProvider directly
+    # rather than going through provider.get(), which could hand back a
+    # different vendor's client.
+    provider = InstantlyProvider(dry_run=not args.apply)
+    if not provider.api_key:
         print("INSTANTLY_API_KEY not set (set -a && . ./.env && set +a)", file=sys.stderr)
         return 2
 
@@ -1315,7 +1333,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"could not read the Campaigns tab: {e}", file=sys.stderr)
         return 2
 
-    run = reconcile(client, grid, apply=args.apply, sheet_id=args.sheet,
+    run = reconcile(provider, grid, apply=args.apply, sheet_id=args.sheet,
                     log=lambda m: print(m, file=sys.stderr))
 
     _print_run(run.actions, run.checks, run.orphans, run.ignored)

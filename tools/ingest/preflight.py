@@ -3,16 +3,18 @@ Pre-flight: is the campaign fit to send, is each person fit to receive.
 
 Two halves, kept apart on purpose:
 
-    judges    pure functions over Attio-shaped and Instantly-shaped dicts.
-              No I/O, every rule has a test.
+    judges    pure functions over the normalised `provider.Campaign` /
+              `provider.Account`. No I/O, every rule has a test, and no
+              judge ever learns which vendor is behind the campaign
+              (WP10 \u00b7 context/process/10-smartlead-migration.md).
     fetchers  the few reads the judges need. They only fetch.
 
 `dispatch.execute()` runs both gates on every call, dry run or apply: campaign
 checks before any Attio read, lead checks after the routed people are loaded
 and before anything is pushed. Refusal is per target. A campaign that fails a
 check receives nobody (its segments stay queued). A lead that fails a check is
-held in the queue and reported, except one Instantly already holds in any
-campaign, which is dequeued (nothing here could ever push it).
+held in the queue and reported, except one already held by any campaign,
+which is dequeued (nothing here could ever push it).
 
     python3 -m tools.ingest.preflight CAMPAIGN_ID [...]            # campaign checks
     python3 -m tools.ingest.preflight --routing routing.json       # campaign + lead checks
@@ -31,19 +33,33 @@ from dataclasses import dataclass
 from datetime import date, datetime
 
 from . import account_state
+from . import instantly as instantly_mod
+from . import provider as sending_provider
 from .attio import Attio, AttioError
 from .dispatch import (REQUIRED_BCC, Instantly, _email, _email_ok, lead_payload,
                        resolve_required, use_case_token)
+from .provider import Account, Campaign, Step, Variant
 from .qualify import load_icp, qualify
 from .reasons import ACCOUNT_STATE_TO_GATE_CODE
 
 EM_DASH = "\u2014"          # written as the escape so this file never contains one
 HOOK_VAR = "outreach_hook"
 COPY_PENDING = "COPY PENDING"
-SENDABLE_STATUS = {1: "Active", 2: "Paused"}
+# `STATUS_NAME` is Instantly's own int -> Title map. Kept exactly as it was:
+# instantly_setup.py still imports it and reads raw Instantly ints directly,
+# and U1's provider coverage test compares it against instantly.STATUS_WORD.
 STATUS_NAME = {0: "Draft", 1: "Active", 2: "Paused", 3: "Completed",
                4: "Running Subsequences", -99: "Account Suspended",
                -1: "Accounts Unhealthy", -2: "Bounce Protect"}
+# Our own normalised words now (provider.Campaign.status), not Instantly's
+# ints \u2014 the dict SHAPE is unchanged so both existing uses (`status not in
+# SENDABLE_STATUS`, and a label lookup elsewhere) keep working unmodified.
+SENDABLE_STATUS = {"active": "Active", "paused": "Paused"}
+# Every word `provider.STATUSES` can carry, and the label a report shows for
+# it. `judge_campaign` looks a campaign's status up here for `status_name`.
+STATUS_LABEL = {"draft": "Draft", "active": "Active", "paused": "Paused",
+               "completed": "Completed", "stopped": "Stopped",
+               "unhealthy": "Accounts Unhealthy", "unknown": "Unknown"}
 CHECKS = ("exists", "status", "delays", "bcc", "senders", "copy")
 _VAR = re.compile(r"\{\{\s*([A-Za-z0-9_]+)")          # {{name}} and {{name|fallback}}
 _BAD_FIRST = set(',;:/()"')
@@ -90,22 +106,52 @@ def real_first_name(first: str | None) -> bool:
     return not any(ch in _BAD_FIRST for ch in s)
 
 
-def steps(campaign: dict) -> list[dict]:
-    """Instantly sends sequences[0] only."""
-    return (campaign.get("sequences") or [{}])[0].get("steps") or []
+#           ── the WP10 compatibility shim (one wave, then deleted) ──
+#
+# `judge_campaign`, `copy_texts` and `copy_variables` are called by
+# test_ingest.py and test_preflight.py with RAW Instantly dicts (those
+# files are frozen for this package), and by real callers with the
+# normalised `provider.Campaign`/`provider.Account`. `_as_campaign` and
+# `_as_accounts` are the one place that duck-types between the two — exactly
+# like the `instantly=` alias kept below. Every public judge calls the shim
+# on entry; nothing else in this file ever touches a raw vendor dict except
+# the one legacy read in `_legacy_delay_units`. WP11 updates the fakes in
+# those test files and this shim goes away.
+
+def _as_campaign(obj: "Campaign | dict | None") -> "Campaign | None":
+    if obj is None:
+        return None
+    if isinstance(obj, Campaign):
+        return obj
+    return instantly_mod.to_campaign(obj)
 
 
-def copy_texts(campaign: dict) -> list[tuple[int, int, str, str]]:
+def _as_accounts(obj):
+    if obj is None:
+        return None
+    return {email: (acct if isinstance(acct, Account) else instantly_mod.to_account(acct))
+            for email, acct in obj.items()}
+
+
+def steps(campaign: "Campaign | dict | None") -> list[Step]:
+    """Every step of the campaign's one sequence, in our normalised shape."""
+    campaign = _as_campaign(campaign)
+    return list(campaign.steps) if campaign is not None else []
+
+
+def copy_texts(campaign: "Campaign | dict | None") -> list[tuple[int, int, str, str]]:
     """[(step_no, variant_no, "subject" | "body", text)] over enabled variants.
-    Numbers are 1-based and count disabled variants too, so they match what a
-    person sees in the Instantly editor."""
+    Numbers are 1-based and count disabled variants too (a disabled variant's
+    NUMBER is kept, its texts are skipped), so they match what a person sees
+    in the sending platform's own editor — today's numbering must not move."""
+    campaign = _as_campaign(campaign)
     out: list[tuple[int, int, str, str]] = []
     for step_no, step in enumerate(steps(campaign), 1):
-        for variant_no, variant in enumerate(step.get("variants") or [], 1):
-            if variant.get("v_disabled"):
+        for variant_no, variant in enumerate(step.variants, 1):
+            if variant.disabled:
                 continue
-            out.append((step_no, variant_no, "subject", variant.get("subject") or ""))
-            out.append((step_no, variant_no, "body", variant.get("body") or ""))
+            out.append((step_no, variant_no, "subject", variant.subject or ""))
+            out.append((step_no, variant_no, "body", variant.body or ""))
     return out
 
 
@@ -149,60 +195,91 @@ def _blank(cid: str) -> dict:
             "failures": [], "flags": [], "ok": False}
 
 
-def judge_campaign(cid: str, campaign: dict | None,
-                   accounts: dict[str, dict] | None) -> dict:
-    """Is this campaign fit to receive anyone. `campaign` is the Instantly
-    campaign object (None = not found); `accounts` is {email: account} from
-    Instantly, or None when they could not be fetched (sender names are then
-    flagged as unchecked rather than failed)."""
+def _legacy_delay_units(campaign: "Campaign") -> list[str | None]:
+    """The one legacy vendor-shaped read left in this module: `Step` carries
+    no delay UNIT, only our own already-normalised `delay_after_days`, so
+    the "delay_unit is hours, not days" flag can only be recovered by
+    peeking at the raw dict the provider stashed on `campaign.raw`. A
+    Smartlead-assembled `raw` has no `sequences` key at all, so this simply
+    returns [] there and the flag never fires for a Smartlead campaign.
+    WP11 removes this once `Step` carries its own unit guarantee."""
+    raw = campaign.raw
+    if not isinstance(raw, dict):
+        return []
+    seq = (raw.get("sequences") or [{}])[0].get("steps") or []
+    return [s.get("delay_unit") for s in seq]
+
+
+def judge_campaign(cid: str, campaign: "Campaign | dict | None",
+                   accounts: "dict[str, Account] | dict[str, dict] | None") -> dict:
+    """Is this campaign fit to receive anyone. `campaign` is the normalised
+    `provider.Campaign` (None = not found); `accounts` is {email: Account},
+    or None when they could not be fetched (sender names are then flagged as
+    unchecked rather than failed). Judges the campaign in OUR OWN terms —
+    this is the whole point of the provider interface: no judge here ever
+    learns which vendor is behind the campaign it is looking at."""
+    campaign = _as_campaign(campaign)
+    accounts = _as_accounts(accounts)
     out = _blank(cid)
     if campaign is None:
         out["failures"] = ["campaign not found in Instantly"]
         return out
 
-    name = campaign.get("name")
+    name = campaign.name
     out.update({"name": name, "exists": True, "token": use_case_token(name)})
     out["checks"]["exists"] = True
     failures: dict[str, list[str]] = {k: [] for k in CHECKS}
     flags: list[str] = []
 
-    status = campaign.get("status")
-    out["status"] = status
-    out["status_name"] = STATUS_NAME.get(status)
-    if status == 0:
-        # A campaign cloned by campaign_reconcile is born Draft and Instantly
-        # refuses to activate a campaign with no leads assigned ("The
-        # campaign must have leads and email accounts assigned") — so the
-        # only possible order is push leads into the Draft, THEN activate
-        # it. Failing a never-sent Draft here made that order impossible:
-        # dispatch would route around it forever, waiting for an activation
-        # that itself waits on a push this check refused. Draft is flagged,
-        # never failed (2026-09-15); Completed (3) and every other
-        # non-sendable status still fail exactly as before — this branch
-        # only carves out status 0.
+    out["status"] = campaign.status
+    out["status_name"] = STATUS_LABEL.get(campaign.status, "Unknown")
+    if campaign.status == "draft":
+        # A campaign cloned by campaign_reconcile is born Draft and the
+        # sending platform refuses to activate a campaign with no leads
+        # assigned — so the only possible order is push leads into the
+        # Draft, THEN activate it. Failing a never-sent Draft here made
+        # that order impossible: dispatch would route around it forever,
+        # waiting for an activation that itself waits on a push this check
+        # refused. Draft is flagged, never failed (2026-09-15); Completed
+        # and every other non-sendable status still fail exactly as before
+        # — this branch only carves out draft.
         flags.append("preflight:draft_needs_activation")
-    elif status not in SENDABLE_STATUS:
-        failures["status"].append(
-            f"status is {STATUS_NAME.get(status, 'unknown')} ({status}); "
-            f"must be Active (1) or Paused (2)")
+    elif campaign.status not in SENDABLE_STATUS:
+        # WP10 zero-behaviour-change: the pre-refactor message named
+        # Instantly's raw status INT directly ("status is Completed (3);
+        # must be Active (1) or Paused (2)"), and test_ingest.py's persisted-
+        # report fixture asserts that exact string. `campaign.raw` still
+        # carries that int for an Instantly-sourced campaign, so it is
+        # reproduced from there; a provider with no such int (a future
+        # Smartlead campaign, whose raw carries a status STRING) falls back
+        # to the new, vendor-neutral wording — WP11 removes this branch once
+        # nothing depends on the exact old text.
+        raw_status = campaign.raw.get("status") if isinstance(campaign.raw, dict) else None
+        if isinstance(raw_status, int) and raw_status in STATUS_NAME:
+            failures["status"].append(
+                f"status is {STATUS_NAME[raw_status]} ({raw_status}); "
+                f"must be Active (1) or Paused (2)")
+        else:
+            failures["status"].append(
+                f"status is {out['status_name']} ({campaign.status}); "
+                f"must be Active or Paused")
 
-    seq = steps(campaign)
-    delays = [int(s.get("delay") or 0) for s in seq]
+    delays = [s.delay_after_days for s in campaign.steps]
     out["delays"] = delays
     if not delays_ok(delays):
         failures["delays"].append(
             f"step delays {delays}: every step but the last needs a wait above 0, "
             f"the last must be 0")
-    for n, s in enumerate(seq[:-1], 1):
-        unit = s.get("delay_unit")
+    units = _legacy_delay_units(campaign)
+    for n, unit in enumerate(units[:-1], 1):
         if unit and unit != "days":
             flags.append(f"step {n} delay_unit is {unit}, not days")
 
-    out["has_bcc"] = REQUIRED_BCC in (campaign.get("bcc_list") or [])
+    out["has_bcc"] = REQUIRED_BCC in campaign.bcc
     if not out["has_bcc"]:
         failures["bcc"].append(f"bcc_list lacks {REQUIRED_BCC}")
 
-    senders = [s for s in (campaign.get("email_list") or []) if s]
+    senders = list(campaign.senders)
     out["senders"] = len(senders)
     if not senders:
         failures["senders"].append("email_list is empty: no sender accounts")
@@ -213,7 +290,7 @@ def judge_campaign(cid: str, campaign: dict | None,
             acct = accounts.get(s.lower())
             if acct is None:
                 failures["senders"].append(f"sender {s} not found in Instantly accounts")
-            elif not (acct.get("first_name") and acct.get("last_name")):
+            elif not acct.from_name:
                 failures["senders"].append(
                     f"sender {s} has no first_name or last_name set in Instantly")
 
@@ -456,6 +533,11 @@ def judge_batch(leads: list[Lead], *, icp: dict,
     judging — the literal reading of decisions.md's workspace cap: a run
     that would push the workspace over 25,000 held leads is refused outright,
     never silently trimmed down to whatever headroom is left.
+
+    WP10 note: no `Campaign` ever reaches this function or `judge_lead` — a
+    lead is judged against ICP, account state and campaign membership, never
+    against the campaign it would be pushed into, so there is nothing here
+    for the provider refactor to change.
     """
     out = {"checked": len(leads), "failures": [], "flags": [],
            "membership_checked": membership is not None,
@@ -541,19 +623,31 @@ def judge_batch(leads: list[Lead], *, icp: dict,
 
 # ─────────────────────────────────────────────────────────────────── fetchers
 
-def fetch_campaigns(instantly: Instantly, cids: list[str]) -> dict[str, dict | None]:
-    return {cid: instantly.campaign(cid) for cid in dict.fromkeys(cids)}
+# `provider=` is the real parameter; `instantly=` is kept as a deprecated
+# alias for one wave so every existing positional call (`fetch_campaigns(inst,
+# cids)`, ...) keeps working unmodified while call sites migrate.
+
+def fetch_campaigns(provider=None, cids: list[str] | None = None, *,
+                    instantly=None) -> dict[str, "Campaign | None"]:
+    provider = provider if provider is not None else instantly
+    return {cid: _as_campaign(provider.campaign(cid)) for cid in dict.fromkeys(cids or [])}
 
 
-def fetch_accounts(instantly: Instantly) -> dict[str, dict] | None:
+def fetch_accounts(provider=None, *, instantly=None) -> "dict[str, Account] | None":
+    provider = provider if provider is not None else instantly
     try:
-        return instantly.accounts()
+        return _as_accounts(provider.accounts())
     except RuntimeError:
         return None
 
 
-def fetch_membership(instantly: Instantly, emails: list[str]) -> dict[str, set[str]]:
-    return instantly.leads_by_email(emails)
+def fetch_membership(provider=None, emails: list[str] | None = None, *,
+                     instantly=None) -> dict[str, set[str]]:
+    # `leads_by_email`, not `campaigns_holding` — the pre-WP10 test fakes
+    # only define the former; `campaigns_holding` is the provider-Protocol
+    # name and stays an alias WP11 switches this call to.
+    provider = provider if provider is not None else instantly
+    return provider.leads_by_email(emails)
 
 
 def _ref_ids(record: dict, slug: str) -> list[str]:
@@ -620,25 +714,29 @@ def fetch_account_views(attio, companies: dict[str, dict], *,
     return views
 
 
-def fetch_lead_cap(instantly: Instantly, incoming: int, *,
-                   limit: int = WORKSPACE_LEAD_CAP) -> dict | None:
+def fetch_lead_cap(provider=None, incoming: int = 0, *,
+                   limit: int = WORKSPACE_LEAD_CAP, instantly=None) -> dict | None:
     """Workspace leads currently held by campaigns, counted the way
     `instantly_leads_cleanup.py` already counts them: sum of `leads_count`
-    over `Instantly.campaign_analytics()` (a bare, unpaginated JSON list).
+    over the provider's analytics call (a bare, unpaginated JSON list).
 
-    Returns None when there is no API key, when the given client has no
-    `campaign_analytics` at all (a test double built before this check
-    existed, say), or when the read itself fails (an Instantly outage) — the
-    caller (`check_leads`) decides what an uncounted cap means; this
-    function only ever reports what it could actually verify, and never
-    raises out of a live `dispatch.execute()` (review fix, 2026-09-15: this
-    read used to be unguarded, so a transient Instantly failure crashed the
-    whole run before a report could be written — same posture
-    `fetch_accounts` already takes for the same reason).
+    Returns None when there is no API key, when the given client has neither
+    `campaign_analytics` nor `analytics` at all (a test double built before
+    this check existed, say), or when the read itself fails (a vendor
+    outage) — the caller (`check_leads`) decides what an uncounted cap
+    means; this function only ever reports what it could actually verify,
+    and never raises out of a live `dispatch.execute()` (review fix,
+    2026-09-15: this read used to be unguarded, so a transient Instantly
+    failure crashed the whole run before a report could be written — same
+    posture `fetch_accounts` already takes for the same reason).
     Returns {held, incoming, limit, free, would_be, over, campaigns} otherwise."""
-    if not instantly.api_key:
+    provider = provider if provider is not None else instantly
+    if not provider.api_key:
         return None
-    fetch = getattr(instantly, "campaign_analytics", None)
+    # `campaign_analytics` first (today's fakes and the live Instantly
+    # client), then `analytics` (the provider.SendingProvider Protocol name)
+    # — so either shape of client works with no call-site change.
+    fetch = getattr(provider, "campaign_analytics", None) or getattr(provider, "analytics", None)
     if fetch is None:
         return None
     try:
@@ -652,13 +750,20 @@ def fetch_lead_cap(instantly: Instantly, incoming: int, *,
            "over": would_be > limit, "campaigns": len(analytics)}
 
 
-def fleet_capacity(accounts: dict[str, dict] | None) -> dict:
+def fleet_capacity(accounts) -> dict:
     """REPORTED, NEVER ENFORCED (decisions.md 2026-09-14: dispatch is
     independent of capacity; Instantly schedules and rolls over). Nothing
     here may ever produce a failure code — this is a read for the report,
     not a gate. `accounts` is `fetch_accounts`'s result: None means the
     fleet could not be read at all, reported as `checked: False` rather than
     guessed at as empty.
+
+    Accepts EITHER shape (test_preflight.py still hand-builds raw dicts):
+    a `provider.Account` reads `a.healthy`/`a.daily_limit` directly, with
+    the paused/errored split taken from `a.raw.get('status')` (WP11 gives
+    `Account` a normalised state of its own; until then this is the one
+    other legacy read in the module, same spirit as `_legacy_delay_units`).
+    A raw dict keeps today's code path byte for byte.
 
     Returns {checked, inboxes, healthy, paused, errored, daily_send_capacity}.
     """
@@ -668,14 +773,24 @@ def fleet_capacity(accounts: dict[str, dict] | None) -> dict:
     healthy = paused = errored = 0
     daily_send_capacity = 0
     for acct in accounts.values():
-        status = acct.get("status")
-        if status in HEALTHY_ACCOUNT_STATUS:
-            healthy += 1
-            daily_send_capacity += acct.get("daily_limit") or 0
-        elif status == 2:
-            paused += 1
+        if isinstance(acct, Account):
+            raw_status = acct.raw.get("status") if isinstance(acct.raw, dict) else None
+            if acct.healthy:
+                healthy += 1
+                daily_send_capacity += acct.daily_limit or 0
+            elif raw_status == 2:
+                paused += 1
+            else:
+                errored += 1
         else:
-            errored += 1
+            status = acct.get("status")
+            if status in HEALTHY_ACCOUNT_STATUS:
+                healthy += 1
+                daily_send_capacity += acct.get("daily_limit") or 0
+            elif status == 2:
+                paused += 1
+            else:
+                errored += 1
     return {"checked": True, "inboxes": len(accounts), "healthy": healthy,
            "paused": paused, "errored": errored,
            "daily_send_capacity": daily_send_capacity}
@@ -683,13 +798,15 @@ def fleet_capacity(accounts: dict[str, dict] | None) -> dict:
 
 # ─────────────────────────────────────────────────────────────────── assembly
 
-def check_campaigns(instantly: Instantly, cids: list[str], *, strict: bool) -> dict[str, dict]:
-    """Judge every campaign id once. Without an Instantly key nothing can be
+def check_campaigns(provider=None, cids: list[str] | None = None, *, strict: bool,
+                    instantly=None) -> dict[str, dict]:
+    """Judge every campaign id once. Without an API key nothing can be
     verified: a dry run (strict=False) passes them through unverified, exactly
     as before; an apply run (strict=True) fails them all, because writing
     enrollment rows for a push that can never happen is the worse outcome."""
-    cids = list(dict.fromkeys(c for c in cids if c))
-    if not instantly.api_key:
+    provider = provider if provider is not None else instantly
+    cids = list(dict.fromkeys(c for c in (cids or []) if c))
+    if not provider.api_key:
         out = {}
         for cid in cids:
             j = _blank(cid)
@@ -699,33 +816,35 @@ def check_campaigns(instantly: Instantly, cids: list[str], *, strict: bool) -> d
             j["ok"] = not strict
             out[cid] = j
         return out
-    raw = fetch_campaigns(instantly, cids)
-    accounts = fetch_accounts(instantly) if any(c is not None for c in raw.values()) else None
+    raw = fetch_campaigns(provider, cids)
+    accounts = fetch_accounts(provider) if any(c is not None for c in raw.values()) else None
     return {cid: judge_campaign(cid, raw[cid], accounts) for cid in cids}
 
 
-def check_leads(instantly: Instantly, leads: list[Lead], *, icp: dict,
-                gates: Gates | None = None, strict: bool = False) -> dict:
+def check_leads(provider=None, leads: list[Lead] | None = None, *, icp: dict,
+                gates: Gates | None = None, strict: bool = False, instantly=None) -> dict:
     """One membership fetch for the whole batch, then the judges.
 
-    Builds a `Gates` when none is given, and fetches `lead_cap` from
-    Instantly when the given (or built) `Gates` doesn't already carry one.
+    Builds a `Gates` when none is given, and fetches `lead_cap` from the
+    provider when the given (or built) `Gates` doesn't already carry one.
     `strict` mirrors `check_campaigns`: when the cap could not be counted at
     all (no API key), every lead fails rather than passing through
     unweighed — writing enrollment rows for a push that cannot be verified
     is the worse outcome, the same posture `check_campaigns(strict=True)`
     already takes for a campaign it cannot verify.
     """
+    provider = provider if provider is not None else instantly
+    leads = leads or []
     if gates is None:
         gates = Gates(today=date.today())
-    if gates.lead_cap is None and instantly.api_key:
+    if gates.lead_cap is None and provider.api_key:
         gates = Gates(today=gates.today, account_views=gates.account_views,
-                      lead_cap=fetch_lead_cap(instantly, incoming=len(leads)),
+                      lead_cap=fetch_lead_cap(provider, incoming=len(leads)),
                       stale_days=gates.stale_days,
                       catch_all_active=gates.catch_all_active)
     if not leads:
         return judge_batch([], icp=icp, membership=None, gates=gates)
-    if strict and gates.lead_cap is None and not instantly.api_key:
+    if strict and gates.lead_cap is None and not provider.api_key:
         reason = "INSTANTLY_API_KEY not set: cannot count workspace leads"
         out = {"checked": len(leads), "failures": [], "flags": [],
               "membership_checked": False, "lead_cap": None, "gates_checked": True}
@@ -734,8 +853,8 @@ def check_leads(instantly: Instantly, leads: list[Lead], *, icp: dict,
                                     "code": "lead_cap", "reason": reason})
         return out
     membership = None
-    if instantly.api_key:
-        membership = fetch_membership(instantly, [l.email for l in leads if l.email])
+    if provider.api_key:
+        membership = fetch_membership(provider, [l.email for l in leads if l.email])
     return judge_batch(leads, icp=icp, membership=membership, gates=gates)
 
 
@@ -771,9 +890,21 @@ def main(argv: list[str] | None = None) -> int:
     if not args.campaign_ids and not args.routing:
         p.error("give at least one CAMPAIGN_ID or --routing")
 
-    inst = Instantly(dry_run=True)
+    # This on-demand CLI must obey `SENDING_PROVIDER` exactly like `dispatch
+    # execute` does, since its job is to answer "is this campaign fit to
+    # send" for whatever platform is actually configured to send it. The
+    # default ("instantly") case still constructs through this module's own
+    # `Instantly` name rather than the factory, because that name is the
+    # seam every existing `_swap(preflight, Instantly=...)` test double
+    # patches (test_ingest.py); any OTHER resolved name goes through the
+    # shared factory, so a real switch is never silently ignored — see
+    # `provider.resolved_name`'s docstring for why the split exists.
+    _chosen = sending_provider.resolved_name()
+    inst = (Instantly(dry_run=True) if _chosen == "instantly"
+           else sending_provider.get(dry_run=True, name=_chosen))
     if not inst.api_key:
-        print(json.dumps({"ok": False, "error": "INSTANTLY_API_KEY not set"}))
+        missing = "INSTANTLY_API_KEY" if inst.name == "instantly" else f"{inst.name.upper()}_API_KEY"
+        print(json.dumps({"ok": False, "error": f"{missing} not set"}))
         return 2
 
     if args.routing:

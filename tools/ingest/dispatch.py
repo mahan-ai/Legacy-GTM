@@ -34,11 +34,7 @@ from __future__ import annotations
 
 import collections
 import json
-import os
 import sys
-import urllib.error
-import urllib.parse
-import urllib.request
 from dataclasses import dataclass, field
 from datetime import date
 
@@ -63,223 +59,11 @@ REQUIRED_BCC = "crm@naironai.com"
 
 # ─────────────────────────────────────────────────────────────────── instantly
 
-class Instantly:
-    """The few Instantly calls dispatch needs. Same dry-run posture as Attio:
-    no key or dry run and every push is counted, not sent."""
-
-    def __init__(self, api_key: str | None = None, dry_run: bool = True,
-                logger=None) -> None:
-        self.api_key = api_key or os.environ.get("INSTANTLY_API_KEY")
-        self.dry_run = dry_run
-        self.pushes_skipped = 0
-        # How many times `update_campaign`/`rename_campaign` had to repair
-        # Instantly's own pause-on-any-PATCH behaviour by re-activating a
-        # campaign that was Active before the PATCH (`_patch_and_recover`).
-        # A run report reads this off the client instance when it's done —
-        # the counter the first step of outreach-platforms-2026-09-16.md
-        # asked for, so whether this is actually costing anything is a
-        # number, not a feeling.
-        self.reactivations = 0
-        # Optional callable(message) for the re-activation warning; a bare
-        # `print` to stderr when none is given, so a caller with real
-        # logging can wire it up without this module knowing what logging
-        # framework that is.
-        self.logger = logger
-
-    def _request(self, method: str, path: str, body: dict | None = None) -> dict:
-        req = urllib.request.Request(
-            f"https://api.instantly.ai/api/v2{path}",
-            method=method,
-            data=json.dumps(body).encode() if body is not None else None,
-            headers={"Authorization": f"Bearer {self.api_key}",
-                     "Content-Type": "application/json",
-                     # Cloudflare in front of api.instantly.ai bans the default
-                     # `Python-urllib/3.x` UA outright (error 1010). Any real
-                     # product string passes; absence of this header fails.
-                     "User-Agent": "gtm-hub-dispatch/1.0"},
-        )
-        try:
-            with urllib.request.urlopen(req, timeout=60) as r:
-                return json.load(r)
-        except urllib.error.HTTPError as e:
-            raise RuntimeError(
-                f"instantly {method} {path} -> {e.code}: {e.read()[:300].decode()}"
-            ) from None
-
-    def campaign(self, campaign_id: str) -> dict | None:
-        """The full campaign object, or None if the id doesn't exist. This is
-        only the fetch: `preflight.judge_campaign` decides whether the campaign
-        is fit to receive (status, delays, BCC, senders, copy). Which campaigns
-        *should* receive is still the agent's call, made from Notion."""
-        try:
-            return self._request("GET", f"/campaigns/{campaign_id}")
-        except RuntimeError as e:
-            if "-> 404" in str(e):
-                return None
-            raise
-
-    def accounts(self) -> dict[str, dict]:
-        """Every sender account, keyed by lowercased email. Pre-flight checks
-        that each sender has a first and last name set, because without them
-        the recipient sees the raw address. Reads run in dry run too."""
-        if not self.api_key:
-            return {}
-        out: dict[str, dict] = {}
-        cursor, seen = None, set()
-        while True:
-            path = "/accounts?limit=100"
-            if cursor:
-                # The cursor carries '&' and '@'; quote it or the query splits.
-                path += "&starting_after=" + urllib.parse.quote(cursor, safe="")
-            page = self._request("GET", path)
-            items = page.get("items") or []
-            for acct in items:
-                email = (acct.get("email") or "").strip().lower()
-                if email:
-                    out[email] = acct
-            cursor = page.get("next_starting_after")
-            if not cursor or not items or cursor in seen:
-                return out
-            seen.add(cursor)
-
-    def leads_by_email(self, emails: list[str]) -> dict[str, set[str]]:
-        """{email: {campaign ids}} for every given email Instantly already
-        holds in a campaign. This is the cross-lane exclusion: one question
-        to the system that actually sends, no date logic on our side."""
-        if not self.api_key:
-            return {}
-        out: dict[str, set[str]] = collections.defaultdict(set)
-        unique = list(dict.fromkeys(e.strip().lower() for e in emails if e and e.strip()))
-        for i in range(0, len(unique), 100):
-            body = {"contacts": unique[i:i + 100], "in_campaign": True, "limit": 100}
-            seen = set()
-            while True:
-                page = self._request("POST", "/leads/list", body)
-                items = page.get("items") or []
-                for row in items:
-                    # One row per membership; list-only rows have no campaign.
-                    if row.get("campaign") and row.get("email"):
-                        out[row["email"].strip().lower()].add(row["campaign"])
-                # Instantly returns `next_starting_after` on every non-empty
-                # page, full or not, so the cursor alone would cost a second,
-                # empty request per chunk. A short page is the last page.
-                if len(items) < body["limit"] or not page.get("next_starting_after"):
-                    break
-                cursor = items[-1].get("id")
-                if not cursor or cursor in seen:
-                    break
-                seen.add(cursor)
-                body = {**body, "starting_after": cursor}
-        return dict(out)
-
-    def add_lead(self, campaign_id: str, lead: dict) -> bool:
-        if self.dry_run or not self.api_key:
-            self.pushes_skipped += 1
-            return True
-        self._request("POST", "/leads", {"campaign": campaign_id, **lead})
-        return True
-
-    def campaigns(self) -> list[dict]:
-        """Every campaign in the workspace, full objects. Paginated exactly
-        like `accounts()` — same cursor, same quoting, same stop condition —
-        because `instantly_setup` cross-checks its hardcoded PM_CAMPAIGNS
-        dict against this list and the two pagers must never drift apart."""
-        if not self.api_key:
-            return []
-        out: list[dict] = []
-        cursor, seen = None, set()
-        while True:
-            path = "/campaigns?limit=100"
-            if cursor:
-                # Same cursor hazard as accounts(): it carries '&' and '@'.
-                path += "&starting_after=" + urllib.parse.quote(cursor, safe="")
-            page = self._request("GET", path)
-            items = page.get("items") or []
-            out.extend(items)
-            cursor = page.get("next_starting_after")
-            if not cursor or not items or cursor in seen:
-                return out
-            seen.add(cursor)
-
-    def campaign_analytics(self) -> list[dict]:
-        """Per-campaign lead and contact counts. VERIFIED: a bare JSON list
-        ({campaign_id, campaign_name, leads_count, contacted_count, ...}) —
-        unlike every other list endpoint here, this one is not paginated."""
-        if not self.api_key:
-            return []
-        return self._request("GET", "/campaigns/analytics")
-
-    def update_campaign(self, campaign_id: str, patch: dict) -> dict:
-        """PATCH the campaign (VERIFIED route: POST and PUT both 404 on
-        this endpoint). The never-activate-a-campaign-that-wasn't-already-
-        Active invariant lives here, in the client, first line, non-
-        negotiable — so no caller, present or future, can PATCH a status
-        through this method.
-
-        Instantly pauses ANY active campaign on ANY PATCH — a bare rename
-        included (tools/ingest/CLAUDE.md, seen twice on 2026-09-14/15) —
-        so this method absorbs that side effect itself rather than leaving
-        every caller to remember to check and fix it: see
-        `_patch_and_recover`, which reads the campaign's status before the
-        PATCH and re-activates only if it was Active and came back
-        something else. `reactivated: True` rides in the returned dict
-        when that happened; `self.reactivations` counts it across the
-        client's lifetime so a run report can carry the number.
-        """
-        if "status" in patch:
-            raise ValueError("update_campaign refuses a 'status' key: "
-                             "campaigns are never activated or paused from here")
-        if self.dry_run or not self.api_key:
-            return {"dry_run": True, "id": campaign_id, "patch": patch}
-        return self._patch_and_recover(campaign_id, patch)
-
-    def rename_campaign(self, campaign_id: str, name: str) -> dict:
-        """The one sanctioned name write in the repo (campaign_reconcile.py's
-        renames). `update_campaign` by convention never carries a `name` key
-        — renaming is not configuring — so this is the dedicated route for
-        it, through the SAME pause-recovery path (`_patch_and_recover`) as
-        `update_campaign`. Nothing outside this class needs `_request` for a
-        rename any more.
-        """
-        if self.dry_run or not self.api_key:
-            return {"dry_run": True, "id": campaign_id, "patch": {"name": name}}
-        return self._patch_and_recover(campaign_id, {"name": name})
-
-    def _patch_and_recover(self, campaign_id: str, patch: dict) -> dict:
-        """PATCH `campaign_id`, then repair Instantly's own pause-on-any-
-        PATCH behaviour: read the campaign's status BEFORE the PATCH, and
-        if it was Active (1) and comes back anything else afterward, POST
-        `/campaigns/{id}/activate` and read back once more. A campaign
-        that was NOT Active before this PATCH is never activated here,
-        whatever status it lands on — this is recovery from a side effect
-        Instantly itself causes, never a way to turn on a Draft or Paused
-        campaign.
-
-        Only reached from a live client: `update_campaign` and
-        `rename_campaign` both return before this point for a dry run or a
-        missing key, so a dry-run client never PATCHes and therefore never
-        needs to recover from one either.
-        """
-        before = self.campaign(campaign_id) or {}
-        was_active = before.get("status") == 1
-        self._request("PATCH", f"/campaigns/{campaign_id}", patch)
-        after = self.campaign(campaign_id) or {}
-        result = dict(after)
-        if was_active and after.get("status") != 1:
-            self._warn(f"instantly campaign {campaign_id} was paused by its "
-                      f"own PATCH; re-activating")
-            self._request("POST", f"/campaigns/{campaign_id}/activate", {})
-            after = self.campaign(campaign_id) or {}
-            result = dict(after)
-            result["reactivated"] = True
-            self.reactivations += 1
-        return result
-
-    def _warn(self, message: str) -> None:
-        if callable(self.logger):
-            self.logger(message)
-        else:
-            print(f"[instantly] {message}", file=sys.stderr)
+from . import provider as sending_provider
+from .instantly import Instantly, InstantlyProvider   # noqa: F401 — every existing
+                                                        # `from .dispatch import Instantly` keeps
+                                                        # working, and test_ingest patches
+                                                        # `dispatch.Instantly`
 
 
 # ──────────────────────────────────────────────────────────────────── sweeping
@@ -552,10 +336,24 @@ def assign(people_tried: list[set[str]], options: list[tuple[str, str]]) -> list
 # ──────────────────────────────────────────────────────────────────── the work
 
 class Dispatcher:
-    def __init__(self, attio: Attio, instantly: Instantly | None = None,
-                 icp: dict | None = None) -> None:
+    def __init__(self, attio: Attio, provider=None, icp: dict | None = None, *,
+                 instantly=None) -> None:
         self.attio = attio
-        self.instantly = instantly or Instantly(dry_run=attio.dry_run)
+        # `provider` is the second positional slot (still a client object, as
+        # every caller today passes one); `instantly=` is the deprecated
+        # keyword alias kept for one wave (WP10 package scope). Neither
+        # `provider` nor `instantly=` is given by any caller in this repo
+        # today (every one of them constructs its own client and passes it
+        # explicitly) — but when both ARE omitted, the fallback goes through
+        # `sending_provider.get()`, the same `SENDING_PROVIDER`-reading
+        # factory every other entry point uses, rather than hardcoding
+        # `Instantly` here too: a `Dispatcher()` built with no provider must
+        # obey the same switch as one built explicitly through the factory,
+        # never default to Instantly regardless of `.env`.
+        self.provider = provider if provider is not None else (
+            instantly if instantly is not None else
+            sending_provider.get(dry_run=attio.dry_run))
+        self.instantly = self.provider    # deprecated alias attribute, one wave
         # The ICP the lead gate judges against. None means `icp.json` is read
         # at execute time (the "ICP changed" lever); tests inject their own.
         self.icp = icp
@@ -818,10 +616,17 @@ class Dispatcher:
                     planner_run, rep, attio=self.attio, apply=not self.attio.dry_run)
             else:
                 rep["planner_writeback"] = None
+            # WP10: `already_in_campaign` is the same fact as
+            # `already_in_instantly` under the provider-neutral name — one
+            # wave, both spellings, one value. `tools/planner/loop.py` reads
+            # either. Set on the returned dict here, before `extra` (below)
+            # carries both into the persisted file too.
+            rep["already_in_campaign"] = rep.get("already_in_instantly", 0)
             ended = now_iso()
             cost = {"instantly_pushes": rep.get("pushed", 0)}
             pf = rep.get("preflight") or {}
             extra = {
+                "provider": rep.get("provider"),
                 "routed": rep.get("routed", 0), "pushed": rep.get("pushed", 0),
                 "exhausted_use_cases": rep.get("exhausted_use_cases", 0),
                 "already_enrolled": rep.get("already_enrolled", 0),
@@ -829,6 +634,7 @@ class Dispatcher:
                 "held_missing_variables": rep.get("held_missing_variables", 0),
                 "held_preflight": rep.get("held_preflight", 0),
                 "already_in_instantly": rep.get("already_in_instantly", 0),
+                "already_in_campaign": rep.get("already_in_campaign", 0),
                 # The 25-account rule's three numbers, on disk for the same
                 # reason `preflight` and `needs_activation` are: "how much of
                 # the queue did this batch leave alone, and which of its own
@@ -887,7 +693,7 @@ class Dispatcher:
         # for the rest of execute; `ok` is the strict superset of the old
         # exists-and-has-bcc test (status, delays, senders, copy on top).
         cids_all = list(dict.fromkeys(c for e in plan.values() for c in e["campaigns"] if c))
-        campaigns = preflight.check_campaigns(self.instantly, cids_all,
+        campaigns = preflight.check_campaigns(self.provider, cids_all,
                                               strict=not self.attio.dry_run)
 
         # THE DEFECT FIX (2026-09-15, campaign-copy-review-2026-09-15.md): a
@@ -919,25 +725,29 @@ class Dispatcher:
             camp["required_from_copy"] = sorted(required_from_copy_by_cid.get(cid, set()))
 
         unknown = sorted(cid for cid, c in campaigns.items() if not c["exists"])
-        if unknown and self.instantly.api_key:
+        if unknown and self.provider.api_key:
             say(f"{len(unknown)} campaign ids not found in Instantly — their segments stay queued")
         missing_bcc = sorted(cid for cid, c in campaigns.items()
                              if c["exists"] and not c["has_bcc"])
-        if missing_bcc and self.instantly.api_key:
+        if missing_bcc and self.provider.api_key:
             say(f"{len(missing_bcc)} campaigns missing the {REQUIRED_BCC} BCC — refusing to push into them")
         live_plan = {key: [c for c in e["campaigns"] if c in campaigns and campaigns[c]["ok"]]
                      for key, e in plan.items()}
         bad = [c for c in cids_all if not campaigns[c]["ok"]]
-        if bad and self.instantly.api_key:
+        if bad and self.provider.api_key:
             say(f"{len(bad)} campaigns failed pre-flight: their segments stay queued")
 
         # Fleet capacity is a read, not a gate (decisions.md 2026-09-14):
         # computed once here so both the short-circuit report below and the
         # real one further down carry the same number.
-        capacity = preflight.fleet_capacity(preflight.fetch_accounts(self.instantly))
+        capacity = preflight.fleet_capacity(preflight.fetch_accounts(self.provider))
 
         report = {
             "applied": not self.attio.dry_run,
+            # Duck-typed fakes built before the provider interface existed
+            # (test doubles included) have no `.name` attribute — default to
+            # 'instantly' rather than crash on one.
+            "provider": getattr(self.provider, "name", "instantly"),
             "routed": 0, "pushed": 0, "exhausted_use_cases": 0,
             "already_enrolled": 0, "unrouted_people": 0,
             "by_campaign": {}, "unrouted_segments": [], "unknown_campaign_ids": unknown,
@@ -954,7 +764,7 @@ class Dispatcher:
             "picks_not_in_queue": [],
             "preflight": preflight.report(campaigns, None, capacity=capacity),
             "failures": [],
-            # Every Draft (status 0) campaign that received (or, in a dry
+            # Every Draft campaign that received (or, in a dry
             # run, would have received) at least one lead THIS run — the go
             # step's punch list for which campaigns to activate now that
             # they have leads. Empty here; the real loop below fills it in
@@ -1086,13 +896,18 @@ class Dispatcher:
             catch_all_active = None
         gates = preflight.Gates(
             today=date.today(), account_views=account_views,
-            lead_cap=preflight.fetch_lead_cap(self.instantly, incoming=len(leads)),
+            lead_cap=preflight.fetch_lead_cap(self.provider, incoming=len(leads)),
             catch_all_active=catch_all_active)
         icp = self.icp if self.icp is not None else load_icp()
-        verdict = preflight.check_leads(self.instantly, leads, icp=icp, gates=gates,
+        verdict = preflight.check_leads(self.provider, leads, icp=icp, gates=gates,
                                         strict=not self.attio.dry_run)
         report["preflight"] = preflight.report(campaigns, verdict, capacity=capacity)
-        dequeue = {f["record_id"] for f in verdict["failures"] if f["code"] == "in_instantly"}
+        # Forward-compat with U2's Campaign.status vocabulary: no emitter of
+        # the bare 'in_campaign' code exists yet (judge_lead still emits
+        # 'in_instantly' only), so this widens the set with no behaviour
+        # change today.
+        dequeue = {f["record_id"] for f in verdict["failures"]
+                   if f["code"] in ("in_instantly", "in_campaign")}
         held = {f["record_id"] for f in verdict["failures"]} - dequeue
         say(f"pre-flight: {verdict['checked']} leads checked, {len(held)} held, "
             f"{len(dequeue)} already in Instantly")
@@ -1220,8 +1035,8 @@ class Dispatcher:
                 _ledger_safe(push_stage.pass_on, q.record_id)
             say(f"routed segment: {key} ({seg.size})")
 
-        report["pushed"] = report["routed"] - self.instantly.pushes_skipped \
-            if not self.instantly.dry_run else 0
+        report["pushed"] = report["routed"] - self.provider.pushes_skipped \
+            if not self.provider.dry_run else 0
 
         # A Draft campaign is never failed by pre-flight (`preflight.
         # judge_campaign`: `preflight:draft_needs_activation`), so `live_plan`
@@ -1237,7 +1052,7 @@ class Dispatcher:
         report["needs_activation"] = [
             {"campaign_id": cid, "name": stats["name"], "pushed": stats["routed"]}
             for cid, stats in report["by_campaign"].items()
-            if campaigns.get(cid, {}).get("status") == 0 and stats["routed"] > 0
+            if campaigns.get(cid, {}).get("status") == 'draft' and stats["routed"] > 0
         ]
         return _finish(report)
 
@@ -1264,7 +1079,7 @@ class Dispatcher:
         # learns which ones matter — copy references what it needs, so a new
         # personalization idea is an Attio write plus a line of copy, never a
         # deploy. Instantly takes scalars only; `flatten` guarantees that.
-        self.instantly.add_lead(campaign_id, payload)
+        self.provider.add_lead(campaign_id, payload)
         self._remove_entry(q)
 
     def _remove_entry(self, q: Queued) -> None:
@@ -1437,8 +1252,21 @@ def main(argv: list[str] | None = None) -> int:
     args = p.parse_args(argv)
 
     apply = getattr(args, "apply", False)
-    d = Dispatcher(Attio(dry_run=not apply),
-                   Instantly(dry_run=not apply))
+    # `SENDING_PROVIDER` has to reach this, the real entry point the
+    # planner's nightly loop and the documented CLI command both drive, the
+    # same way it reaches the Lambda's `sending_provider.get()` call — a
+    # hardcoded `Instantly(...)` here is exactly the bug that made the
+    # switch inert. The default ("instantly") case still constructs through
+    # this module's own `Instantly` name rather than the factory, because
+    # that name is the seam every existing `_swap(dispatch, Instantly=...)`
+    # test double patches (`sending_provider.get()` imports a fresh
+    # `InstantlyProvider` a monkeypatch here would never reach); any OTHER
+    # resolved name goes through the shared factory, so a real switch is
+    # never silently ignored.
+    _chosen = sending_provider.resolved_name()
+    send_provider = (Instantly(dry_run=not apply) if _chosen == "instantly"
+                     else sending_provider.get(dry_run=not apply, name=_chosen))
+    d = Dispatcher(Attio(dry_run=not apply), send_provider)
     if args.cmd == "prepare":
         print(json.dumps(d.prepare(progress=lambda m: print(f"  [{m}]", flush=True)),
                          indent=1))

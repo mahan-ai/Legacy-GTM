@@ -34,7 +34,7 @@ from collections.abc import Iterator
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-from .dispatch import Instantly
+from .instantly import InstantlyProvider
 
 try:
     from .ledger import Ledger, LedgerError  # type: ignore
@@ -176,8 +176,14 @@ class FetchFailed(RuntimeError):
     """A campaign's lead pages could not be read to the end."""
 
 
-class CleanupClient(Instantly):
-    """The two Instantly calls this cleanup needs beyond the base client."""
+class CleanupClient(InstantlyProvider):
+    """The two Instantly calls this cleanup needs beyond the base client.
+
+    This tool is Instantly-only by design — its reason to exist is the 25k
+    workspace lead cap, which has no equivalent to guard against on a
+    provider with no such cap (`context/process/10-smartlead-migration.md`
+    §1.7) — so it subclasses `InstantlyProvider` directly rather than going
+    through `provider.get()`."""
 
     def leads_in_campaign(self, campaign_id: str) -> Iterator[dict]:
         """Page /leads/list for one campaign. GOTCHA (same as
@@ -1134,7 +1140,10 @@ def run_selftest() -> bool:
 
         delete_calls: list = []
         orig_run_delete = _self_module.run_delete
-        orig_campaigns = CleanupClient.campaigns
+        # WP10: main() now reads campaigns_raw(), not campaigns() — patch the
+        # method it actually calls, or this would fall through to the real
+        # (network) InstantlyProvider.campaigns_raw() despite the fixture key.
+        orig_campaigns = CleanupClient.campaigns_raw
         orig_analytics = CleanupClient.campaign_analytics
         orig_export_dir = _self_module.EXPORT_DIR
         orig_runs_dir = _self_module.RUNS_DIR
@@ -1142,7 +1151,7 @@ def run_selftest() -> bool:
         orig_environ = os.environ.get("INSTANTLY_API_KEY")
         try:
             _self_module.run_delete = lambda *a, **k: delete_calls.append((a, k))
-            CleanupClient.campaigns = lambda self: fake_campaigns
+            CleanupClient.campaigns_raw = lambda self: fake_campaigns
             CleanupClient.campaign_analytics = lambda self: fake_analytics
             _self_module.EXPORT_DIR = Path(tmp_main) / "exports"
             _self_module.RUNS_DIR = scratch_runs
@@ -1151,7 +1160,7 @@ def run_selftest() -> bool:
             exit_code = _self_module.main([])  # dry run: no --apply, no --delete
         finally:
             _self_module.run_delete = orig_run_delete
-            CleanupClient.campaigns = orig_campaigns
+            CleanupClient.campaigns_raw = orig_campaigns
             CleanupClient.campaign_analytics = orig_analytics
             _self_module.EXPORT_DIR = orig_export_dir
             _self_module.RUNS_DIR = orig_runs_dir
@@ -1210,7 +1219,9 @@ def main(argv: list[str] | None = None) -> int:
     client = CleanupClient(api_key=api_key, dry_run=not (args.apply or args.delete))
     ledger = Ledger("instantly_leads_cleanup", vocabulary=VOCABULARY)
 
-    campaigns = client.campaigns()
+    # RAW read: run_select/run_export below index these dicts by key
+    # (id, name, status) — the vendor shape, not the normalised Campaign.
+    campaigns = client.campaigns_raw()
     analytics = client.campaign_analytics()
     analytics_by_id = {a.get("campaign_id"): a for a in analytics}
     campaign_leads_total = sum((a.get("leads_count") or 0) for a in analytics)

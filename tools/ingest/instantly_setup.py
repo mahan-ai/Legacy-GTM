@@ -23,7 +23,7 @@ campaign that looks like a PM lane but isn't in the dict (a new one, or a
 renamed one), and reports the disagreement (`setup:tab_drift`) rather than
 silently preferring either source.
 
-**The never-activate invariant lives in `Instantly.update_campaign`**
+**The never-activate invariant lives in `InstantlyProvider.update_campaign`**
 (`dispatch.py`), not here — this script never builds a patch containing
 `status`, `name`, or `id`, and the client would refuse it anyway.
 
@@ -44,7 +44,8 @@ import sys
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-from .dispatch import REQUIRED_BCC, Instantly
+from .dispatch import REQUIRED_BCC
+from .instantly import InstantlyProvider
 from .preflight import STATUS_NAME
 
 try:
@@ -151,7 +152,8 @@ PM_CAMPAIGNS: dict[str, str] = {
     "98fdb0d1-7236-499d-9efd-561041d30ee0": "PM/2026-09/advisor-invite",
 }
 
-# Cross-check rule, run over `client.campaigns()`, never the authority for
+# Cross-check rule, run over `provider.campaigns_raw()` (this module is
+# Instantly-only and works on the raw dicts), never the authority for
 # which ids get configured. The first four are the pre-tab spellings the ten
 # original campaigns wore; the last four are the tab convention every
 # campaign carries since the 2026-09-15 reconcile.
@@ -393,11 +395,17 @@ def discover(stage, all_campaigns: list[dict], pm_campaigns: dict[str, str]) -> 
 
 # ───────────────────────────────────────────────────────────────── configure
 
-def configure(client: Instantly, pm_campaigns: dict[str, str], by_id: dict[str, dict],
-              pool_emails: list[str], stage, *, apply: bool) -> dict[str, dict]:
+def configure(provider: InstantlyProvider, pm_campaigns: dict[str, str], by_id: dict[str, dict],
+              pool_emails: list[str], stage, *, apply: bool,
+              instantly: InstantlyProvider | None = None) -> dict[str, dict]:
     """The ten -> known-good, or stopped with a reason. HARD GUARD: an empty
     pool stops every campaign with `setup:no_active_senders` and issues zero
-    PATCHes — never blanks a campaign's email_list."""
+    PATCHes — never blanks a campaign's email_list.
+
+    `instantly=` is a deprecated alias for `provider=`, kept for one wave
+    (WP10 §2.9) so a caller that hasn't moved to the new keyword yet still
+    works."""
+    provider = provider if provider is not None else instantly
     stage.arrive(list(pm_campaigns))
     report: dict[str, dict] = {}
 
@@ -424,14 +432,18 @@ def configure(client: Instantly, pm_campaigns: dict[str, str], by_id: dict[str, 
             continue
 
         try:
-            client.update_campaign(cid, patch)
+            provider.update_campaign(cid, patch)
         except RuntimeError:
             stage.stop(cid, "setup:patch_failed")
             report[cid] = {"name": display_name, "status_name": status_name, "changed": changed}
             continue
 
         if apply:
-            refetched = client.campaign(cid)
+            # RAW read: `_verify_patch` below indexes the refetch with
+            # `.get(field)` field by field (email_list, bcc_list, the
+            # tracking scalars, the whole `sequences` block) — it needs the
+            # vendor dict, not the normalised `Campaign` dataclass.
+            refetched = provider.campaign_raw(cid)
             unverified = _verify_patch(patch, campaign, refetched)
             if unverified:
                 print(json.dumps({"patch_not_applied": cid, "fields": unverified,
@@ -579,7 +591,7 @@ def selftest() -> bool:
     check("pool stage arrived/passed/stopped",
           (pd["arrived"], pd["passed"], len(pd["stopped"])), (7, 1, 6))
 
-    inst = Instantly(api_key="k", dry_run=True)
+    inst = InstantlyProvider(api_key="k", dry_run=True)
     raised = False
     try:
         inst.update_campaign("cid", {"status": 1})
@@ -594,7 +606,7 @@ def selftest() -> bool:
     # _request the fixture would actually try to build a real HTTPS call —
     # monkeypatching _request lets us prove zero requests were issued rather
     # than just that the raise happened.
-    inst_live = Instantly(api_key="k", dry_run=False)
+    inst_live = InstantlyProvider(api_key="k", dry_run=False)
     live_calls: list = []
     inst_live._request = lambda *a, **k: (live_calls.append((a, k)), {})[1]
     raised_live = False
@@ -742,7 +754,7 @@ def selftest() -> bool:
     check("(same, via the drift detector)",
           _sequences_match_except_delay(rich_seq, rich_new), True)
 
-    inst2 = Instantly(api_key="k", dry_run=True)
+    inst2 = InstantlyProvider(api_key="k", dry_run=True)
     calls: list = []
     inst2._request = lambda *a, **k: calls.append(a) or {}
     guard_ledger = Ledger("selftest-guard", vocabulary=VOCABULARY)
@@ -785,7 +797,7 @@ def selftest() -> bool:
 
     # configure(): a PM_CAMPAIGNS id whose fetch (by_id.get) came back None —
     # a 404 from Instantly — stops with setup:not_found, never a KeyError
-    inst3 = Instantly(api_key="k", dry_run=True)
+    inst3 = InstantlyProvider(api_key="k", dry_run=True)
     not_found_ledger = Ledger("selftest-not-found", vocabulary=VOCABULARY)
     nf_stg = not_found_ledger.stage("configure")
     nf_report = configure(inst3, {"cid-missing": "Ops/missing"}, {}, ["f@x.com"],
@@ -801,7 +813,7 @@ def selftest() -> bool:
     # literal 3-step [3,5,0] shape from the unit spec) goes through pass_on,
     # never stop — "no change needed" is a PASS with changed: [], not a
     # bucket of its own, and issues zero PATCH calls.
-    inst4 = Instantly(api_key="k", dry_run=True)
+    inst4 = InstantlyProvider(api_key="k", dry_run=True)
     conforming_calls: list = []
     inst4._request = lambda *a, **k: conforming_calls.append(a) or {}
     conforming = dict(good, sequences=_seq([3, 5, 0]))
@@ -821,7 +833,7 @@ def selftest() -> bool:
     # configure(): a campaign that DOES need a real patch is passed with the
     # patch actually sent to update_campaign — the happy path the guard and
     # not_found tests above don't exercise.
-    inst5 = Instantly(api_key="k", dry_run=True)
+    inst5 = InstantlyProvider(api_key="k", dry_run=True)
     patch_calls: list = []
     inst5.update_campaign = lambda cid, patch: (
         patch_calls.append((cid, patch)),
@@ -860,10 +872,12 @@ def selftest() -> bool:
     # Instantly's legacy `bcc` key (06-instantly-dispatch.md invariant 2).
     print("configure --apply verification")
 
-    def _stub_client(refetch_by_cid: dict[str, dict | None]) -> Instantly:
-        inst = Instantly(api_key="k", dry_run=True)
+    def _stub_client(refetch_by_cid: dict[str, dict | None]) -> InstantlyProvider:
+        inst = InstantlyProvider(api_key="k", dry_run=True)
         inst.update_campaign = lambda cid, patch: {"dry_run": True}
-        inst.campaign = lambda cid: refetch_by_cid.get(cid)
+        # configure() now refetches via campaign_raw() (see the comment at
+        # its call site) — the stub monkeypatches the same method.
+        inst.campaign_raw = lambda cid: refetch_by_cid.get(cid)
         return inst
 
     before_silent = dict(good, email_list=["stale@x.com"])
@@ -946,8 +960,12 @@ def main(argv: list[str] | None = None) -> int:
         print("\nSELFTEST " + ("PASSED" if ok else "FAILED"))
         return 0 if ok else 1
 
-    client = Instantly(dry_run=not args.apply)
-    if not client.api_key:
+    # This tool is Instantly-only by design (10-smartlead-migration.md §1.5):
+    # it works on raw Instantly dicts (build_patch, the sequence rewrite),
+    # so it constructs InstantlyProvider directly rather than going through
+    # provider.get(), which could hand back a different vendor's client.
+    provider = InstantlyProvider(dry_run=not args.apply)
+    if not provider.api_key:
         print("INSTANTLY_API_KEY not set (set -a && . ./.env && set +a)", file=sys.stderr)
         return 2
 
@@ -958,16 +976,16 @@ def main(argv: list[str] | None = None) -> int:
     discover_stage = ledger.stage("discover")
     configure_stage = ledger.stage("configure")
 
-    account_list = list(client.accounts().values())
+    account_list = list(provider.accounts_raw().values())
     pool_emails, exclusions = pool_stage(pool_ledger_stage, account_list)
 
-    all_campaigns = client.campaigns()
+    all_campaigns = provider.campaigns_raw()
     by_id = {c.get("id"): c for c in all_campaigns if c.get("id")}
     owned = pm_campaigns()
     discover(discover_stage, all_campaigns, owned)
 
     campaigns_report = configure(
-        client, owned, by_id, pool_emails, configure_stage, apply=args.apply)
+        provider, owned, by_id, pool_emails, configure_stage, apply=args.apply)
 
     ended = datetime.now(timezone.utc).isoformat()
     stages = [pool_ledger_stage, discover_stage, configure_stage]

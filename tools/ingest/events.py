@@ -68,6 +68,7 @@ from . import account_state
 from . import report as report_mod
 from .attio import Attio
 from .ledger import Ledger, LedgerError
+from .provider import SEND_EVENTS
 from .reasons import EVENT_FLAGS, EVENT_REASONS
 
 PEOPLE = "people"
@@ -374,11 +375,12 @@ def _engage(sink: EventSink, person: dict, company_id: str | None,
 # Instantly's own event ids -> what each one means for the record. Listed
 # explicitly rather than pattern-matched: an unrecognised event should be
 # reported and ignored, never guessed at.
-INSTANTLY_EVENTS = (
-    "email_sent", "email_bounced", "reply_received", "lead_unsubscribed",
-    "lead_interested", "lead_not_interested", "lead_meeting_booked",
-    "campaign_completed",
-)
+# WP10: these eight names are now OUR internal vocabulary, not Instantly's —
+# `provider.SEND_EVENTS` is the shared tuple every provider maps its own raw
+# events into (the same object, not a copy, re-exported here under the old
+# name so nothing downstream has to change). Instantly happens to use these
+# exact strings today; a second provider only needs to normalise into them.
+INSTANTLY_EVENTS = SEND_EVENTS
 
 _INTEREST = {
     "lead_interested": ("Interested", "Replied - positive", "Replied - positive"),

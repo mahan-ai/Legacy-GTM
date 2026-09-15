@@ -220,7 +220,15 @@ def _dispatch_counts(doc: dict) -> dict:
         'pushed': pick('pushed'),
         'held_preflight': pick('held_preflight'),
         'held_missing_variables': pick('held_missing_variables'),
-        'already_in_instantly': pick('already_in_instantly'),
+        # WP10: dispatch writes both `already_in_campaign` (the
+        # provider-neutral name) and `already_in_instantly` for one wave —
+        # prefer the new spelling when either shape of the doc carries it,
+        # but this function's own OUTPUT key stays `already_in_instantly`
+        # (test_loop.py / test_route_run.py fixtures and every downstream
+        # reader depend on that name, not on which provider sent the mail).
+        'already_in_instantly': (pick('already_in_campaign')
+                                 if ('already_in_campaign' in doc or 'already_in_campaign' in inner)
+                                 else pick('already_in_instantly')),
         'failed': len(doc.get('failures') or []),
         'by_campaign': doc.get('by_campaign') or {},
     }

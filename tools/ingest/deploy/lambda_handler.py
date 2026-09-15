@@ -30,7 +30,8 @@ import uuid
 import boto3
 
 from ingest.attio import Attio
-from ingest.dispatch import Dispatcher, Instantly
+from ingest.dispatch import Dispatcher
+from ingest import provider as sending_provider
 from ingest.events import handle as handle_event
 from ingest.pipeline import run_pipeline
 
@@ -118,7 +119,26 @@ def run_dispatch_job(job: str, kind: str, routing: dict, apply: bool) -> None:
                          "seconds": round(time.time() - started)})
 
     try:
-        d = Dispatcher(Attio(dry_run=not apply), Instantly(dry_run=not apply))
+        # This job always goes through the provider factory — nothing
+        # monkeypatches this module, so there's no test relying on a
+        # specific vendor here. `deploy.sh` copies the whole tools/ingest
+        # directory on every deploy, so provider.py and instantly.py ship
+        # automatically — no separate step to remember there.
+        #
+        # `SENDING_PROVIDER` itself is a DIFFERENT story: `deploy.sh`'s
+        # `aws lambda update-function-configuration --environment
+        # "$ENVVARS"` REPLACES the Lambda's whole environment on every
+        # deploy, and `$ENVVARS` does not list `SENDING_PROVIDER` — so a
+        # value set by hand (console or `aws lambda update-function-
+        # configuration`) survives only until the next `deploy.sh` run,
+        # which silently wipes it back to unset (the factory's "instantly"
+        # default) with no error anywhere. `deploy.sh` is not this
+        # package's file to fix in this pass — flagged in
+        # tools/ingest/CLAUDE.md and for Luka as an open issue: either add
+        # `SENDING_PROVIDER=${SENDING_PROVIDER:-}` to `$ENVVARS` so a
+        # redeploy preserves whatever the operator set, or read it from
+        # `.env` the same way `ATTIO_API_KEY` already is.
+        d = Dispatcher(Attio(dry_run=not apply), sending_provider.get(dry_run=not apply))
         if kind == "dispatch_prepare":
             result = d.prepare(progress)
         else:

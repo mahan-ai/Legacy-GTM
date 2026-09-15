@@ -43,6 +43,8 @@ Deploy: `./tools/ingest/deploy/deploy.sh` (idempotent; plain zip, no Docker).
 
 | Module | Station | Notes |
 |---|---|---|
+| `provider.py` | — | The `SendingProvider` interface: the normalised `Campaign`/`Account`/`Event`/`Step` dataclasses, `SEND_EVENTS`, and the `provider.get(dry_run=…)` factory selecting on `SENDING_PROVIDER`. No network, no vendor knowledge — this is our own vocabulary |
+| `instantly.py` | — | The Instantly client, `InstantlyProvider` (`Instantly` kept as a deprecated alias); `dispatch.py` re-exports it so every existing import keeps working |
 | `sources.py` | 1 | Per-source column maps — `ample_leads`, `generic`, `finder`. Adding a source = one `Mapping` entry |
 | `normalize.py` | 1 | The 13 clean checks; DENY drops the row, MODIFY repairs it |
 | `resolve.py` | 2 | Match cascade — **one resolver, two callers** (CSV + n8n webhooks) |
@@ -61,6 +63,43 @@ Deploy: `./tools/ingest/deploy/deploy.sh` (idempotent; plain zip, no Docker).
 
 **Everything is dry-run by default.** `Attio(dry_run=True)` is the constructor
 default, so a caller who forgets gets a no-op rather than a surprise mutation.
+
+## The sending provider
+
+One switch: `SENDING_PROVIDER` in `.env`, default `instantly`. Everything
+that sends mail goes through the `SendingProvider` interface in
+`provider.py` rather than through a vendor client directly, so a second
+implementation (Smartlead, WP11) can land beside `InstantlyProvider` without
+touching a judge. Read `context/process/10-smartlead-migration.md` for the
+full design; the load-bearing facts for anyone editing this package:
+
+- **`Campaign.status` is our own vocabulary**, not the vendor's —
+  `draft | active | paused | completed | stopped | unhealthy | unknown`.
+  `preflight.judge_campaign` judges this word, never a vendor int or string.
+- **`Step.delay_after_days` is ALWAYS days-to-wait-AFTER a step, last step
+  0**, whatever the vendor's own convention is (Instantly already counts
+  this way; Smartlead counts the opposite way and converts at its own
+  boundary). `preflight.delays_ok` never learns which vendor is behind it —
+  this is the exact bug (`[0, 3, 5]` vs `[3, 5, 0]`) that burned two podcast
+  batches, and normalising it here is what stops a second provider from
+  reintroducing it.
+- **A judge never sees a vendor dict.** `campaign()`, `campaigns()` and
+  `accounts()` return normalised `Campaign`/`Account` dataclasses; every
+  provider is responsible for presenting itself in our terms, not the other
+  way round.
+- **`campaign_raw`, `campaigns_raw` and `accounts_raw` are the vendor-shaped
+  reads** the three Instantly-only CLIs (`instantly_setup.py`,
+  `campaign_reconcile.py`, `instantly_leads_cleanup.py`) still use, because
+  they work on Instantly's own dict shape by design (`build_patch`,
+  `judge_check`, `_canonical_sequences`, `classify`, the export CSVs) and
+  construct `InstantlyProvider` directly rather than going through
+  `provider.get()`.
+- **One-wave aliases, removed in WP11**: the `instantly=` keyword (kept
+  alongside `provider=` on `instantly_setup.configure` and
+  `campaign_reconcile.apply_actions`), the name `Instantly` (an alias for
+  `InstantlyProvider`), `Dispatcher.instantly`, `report['already_in_instantly']`
+  (written beside the new `report['already_in_campaign']`), and
+  `preflight`'s raw-dict shim.
 
 ## The ledger and the run report
 
@@ -275,6 +314,67 @@ Re-runs stay safe either way: a killed run before the push step leaves no
 partial state, and enrollment history blocks re-entry.
 
 ## Things that will bite you again
+
+- **Fixed 2026-09-15 (WP10 review) — `SENDING_PROVIDER` was inert on every
+  real entry point; only the Lambda ever read it.** `dispatch.main()`
+  (`dispatch execute`, the command the planner's nightly loop and the
+  documented CLI both run), `preflight.main()`, and `Dispatcher.__init__`'s
+  own no-argument fallback all hardcoded `Instantly(...)` instead of going
+  through `provider.get()` — so setting `SENDING_PROVIDER=smartlead` in
+  `.env` would silently keep pushing into Instantly on every path except
+  `POST /api/dispatch-execute`. Fixed: `dispatch.main()` and
+  `preflight.main()` now resolve the name first
+  (`provider.resolved_name()`) and only construct through their own
+  module-level `Instantly` name when it resolves to the default
+  (`"instantly"`) — preserving the existing `_swap(dispatch,
+  Instantly=...)` / `_swap(preflight, Instantly=...)` test-double seam —
+  and go through `provider.get(name=...)` for any OTHER resolved name, so a
+  real switch is never silently ignored. `Dispatcher.__init__`'s fallback
+  (never exercised by any caller in this repo — every one passes its own
+  provider explicitly) goes straight through `provider.get()`, no branch
+  needed. `provider.get()` itself no longer validates a name against
+  `PROVIDERS` and then unconditionally builds `InstantlyProvider` regardless
+  of which name passed — the class WP11's "smartlead" addition to
+  `PROVIDERS` would have silently returned. It is now a `{name: constructor}`
+  registry (`provider._REGISTRY`); `PROVIDERS` is derived from the
+  registry's own keys, so the name and the class it builds cannot drift
+  apart. **Still open, outside this package's files —** `deploy/deploy.sh`'s
+  `aws lambda update-function-configuration --environment "$ENVVARS"`
+  REPLACES the Lambda's whole environment on every deploy, and `$ENVVARS`
+  never lists `SENDING_PROVIDER` — so a value set by hand on the Lambda
+  survives only until the next deploy, which silently wipes it back to
+  unset. `deploy.sh` needs `SENDING_PROVIDER=${SENDING_PROVIDER:-}` added to
+  `$ENVVARS` (or a read from `.env`, same as `ATTIO_API_KEY`) before WP15
+  cutover — flagged here and in `lambda_handler.py`'s own comment rather
+  than fixed, since `deploy.sh` was outside this work package's file list.
+- **Fixed 2026-09-15 (WP10 review) — `InstantlyProvider.set_sequence`
+  rebuilt the whole `sequences` object from `Step`/`Variant` alone,
+  deleting any vendor field those dataclasses don't carry** (`delay_unit`,
+  a step's `type`, a variant's own `id`, anything Instantly adds later) —
+  the opposite of this file's own gotcha below ("deep-copy it and mutate
+  only the delay int"). Nothing calls `set_sequence` in production today,
+  but it is the Protocol's sanctioned sequence write WP11/WP12 will use.
+  Fixed: when live (not dry-run, has a key), `set_sequence` now fetches the
+  campaign's own current `sequences` first, deep-copies it, and mutates
+  only `delay`, and per-variant `subject`/`body`/`v_disabled` on the
+  MATCHED step/variant — everything else on that step or variant survives
+  untouched. A step or variant beyond the live sequence's length is written
+  bare (nothing to preserve); one beyond `steps`'s own length is dropped,
+  since the caller asked for exactly this many. Dry-run/keyless calls (the
+  common case, and every existing test) skip the read entirely and build
+  the same bare shape as before, so this never turns a no-op into a network
+  call.
+
+- **WP10 (2026-09-16): the dispatch report now carries `report['provider']`
+  and writes `report['already_in_campaign']` beside
+  `report['already_in_instantly']` (same value, both keys, for one wave),
+  and `report.preflight.campaigns[*].status` is a WORD from this date on
+  (`draft`, `active`, `paused`, `completed`, `stopped`, `unhealthy`,
+  `unknown`), never the old Instantly ints (0/1/2/3/4/-99/-1/-2).** Anything
+  that reads an old run report from before 2026-09-16 alongside a new one —
+  a funnel screen, a diff script, a human comparing two files — must accept
+  both a status int and a status word, and both spellings of the
+  already-in-a-campaign key.
 
 - **The copy's variable names are NOT Attio's slugs.** Instantly renders
   four lead fields under names of its own — `{{firstName}}`, `{{lastName}}`,
