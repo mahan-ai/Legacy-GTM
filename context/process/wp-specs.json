@@ -13,69 +13,184 @@
     "WP3": {
       "wp": "WP3",
       "title": "Finder: roster, rank, convention, finders, verify, hand-off",
-      "process_files": ["context/process/02-find-people.md", "context/research/people-finder-bakeoff-2026-09-10.md", "context/research/contact-finder-input-compatibility-2026-09-11.md", "context/research/contact-finder-input-compatibility-2026-09-11-part2.md"],
+      "process_files": [
+        "context/process/02-find-people.md",
+        "context/research/people-finder-bakeoff-2026-09-10.md",
+        "context/research/contact-finder-input-compatibility-2026-09-11.md",
+        "context/research/contact-finder-input-compatibility-2026-09-11-part2.md"
+      ],
       "scope": "Create tools/finder/ as a self-contained tool with its own CLAUDE.md and one row in tools/README.md. Five stations, each using tools/ingest/ledger.py and writing to the run report via tools/ingest/report.py: (1) roster: Apify actor harvestapi/linkedin-company-employees, Short mode, one run per company LinkedIn URL from Attio, cap 50 profiles, titles from currentPositions[0]; (2) rank: classify titles with tools/ingest/enrich.py into target_level and role_type, build the slice as function/level/approach where approach comes from lane demand (default sales for L1-L3, an equal podcast/mentorship split for L4 per decisions.md), pick up to 10 per account across distinct slices, then resolve the URN to a public slug with harvestapi/linkedin-profile-scraper (profileIds input, mode 'Profile details no email ($4 per 1k)') and drop people whose currentPosition company no longer matches; (3) convention: learn the domain's email pattern from any verified address Attio already holds for that domain (email_addresses where email_verification = Verified) and from this run's finds, build candidates for ranked names, verify them; write the learned pattern to companies.email_convention and the catch-all probe result to companies.catch_all (both under --apply only); (4) finders, pay-on-found, in order Findymail (POST https://app.findymail.com/api/search/name, Bearer FINDYMAIL_API_KEY, body {name, domain}), Prospeo (POST https://api.prospeo.io/bulk-enrich-person, header X-KEY PROSPEO_API_KEY, 50 per request, only_verified_email true, company_website and company_linkedin_url), Anymailfinder (POST https://api.anymailfinder.com/v5.1/find-email/person, Authorization ANYMAILFINDER_API_KEY, first_name last_name domain); each adapter saves as it goes, stops after three consecutive credit or quota refusals, and records the refusal as finder:credits_exhausted not as not_found; (5) verify: Apify actor vulnv~email-validator on every address ($0.002); statuses map to Verified / Invalid / Catch-all (use the sumitr_mardy~email-verifier catch_all sub_status or the domain's catch_all probe to set Catch-all); hand-off writes a CSV in the shape tools/ingest/sources.py can map (add the Mapping in WP4) with columns first_name,last_name,job_title,email,email_verification,linkedin,company_domain,company_name,slice,bench,target_level,role_type,source_list. Per-run budget: read a soft cap from tools/finder/config.json (default usd_per_run 30) and stop with a ledger reason when exceeded. CLI: python3 -m tools.finder run --accounts N [--apply] (picks N Available accounts from Attio: niche Property Management, employee_range 11-50 or 51-250, has domains and linkedin, fewest free verified people first) and python3 -m tools.finder run --account <domain>. Fixtures: recorded vendor responses under tools/finder/fixtures/ so tests never call a live vendor; one fixture row per stop reason. Dry run writes the report and the CSV but nothing to Attio.",
-      "files_allowed": ["tools/finder/", "tools/README.md", "tools/ingest/attio.py"],
+      "files_allowed": [
+        "tools/finder/",
+        "tools/README.md",
+        "tools/ingest/attio.py"
+      ],
       "acceptance": [
         "cd /Users/lukaeric/.superset/projects/gtm-hub && python3 -m tools.finder.test_finder",
         "cd /Users/lukaeric/.superset/projects/gtm-hub && set -a && . ./.env && set +a && python3 -m tools.finder run --accounts 3 && ls -t tools/finder/runs/ | head -1"
       ],
-      "constraints": ["never pass --apply in acceptance", "tests never call a live vendor", "the live dry run on 3 accounts may spend up to $3 on Apify and finder credits", "Exa is not used for names", "no Instantly credits anywhere", "stdlib only"],
+      "constraints": [
+        "never pass --apply in acceptance",
+        "tests never call a live vendor",
+        "the live dry run on 3 accounts may spend up to $3 on Apify and finder credits",
+        "Exa is not used for names",
+        "no Instantly credits anywhere",
+        "stdlib only"
+      ],
       "apply_allowed": false
     },
     "WP4": {
       "wp": "WP4",
       "title": "Ingest modifications: finder mapping, slice, account state, bench, catch-all",
-      "process_files": ["context/process/03-ingest-people.md", "context/process/04-decision-layer.md", "context/process/01-crm-schema.md"],
+      "process_files": [
+        "context/process/03-ingest-people.md",
+        "context/process/04-decision-layer.md",
+        "context/process/01-crm-schema.md"
+      ],
       "scope": "Four bounded changes to tools/ingest/, each with a fixture row per new stop reason and the 20 existing tests kept green. (1) sources.py: a Mapping named finder for the CSV tools/finder writes (columns in the WP3 spec), carrying slice, bench, email_verification, target_level and role_type through to the person write. (2) enrich.py: emit slice when the row does not carry one, as function/level/approach with approach defaulting to sales for L1-L3 and unset for L4. (3) account_state.py (new, shared with the planner): compute Available / In sequence / Engaged / Cooling / Exhausted / Blocked for a company from its enrollment rows and people, with a 7-day reply window after the last send and a 14-day cooldown after the sequence ends (decisions.md), an open deal or interest_status Interested / Meeting booked meaning Engaged, and account-level do-not-contact meaning Blocked; expose next_sweep. screen.py uses it: a person at an account that is not Available is suppressed with reason screen:account_<state>; a person whose slice is already active at that account is suppressed with screen:slice_active; more than 4 active at the account is screen:account_cap. (4) write.py and queue.py: write email_verification = Catch-all when the row says so; write bench = true and keep the person out of the Campaign queue when there is no verified email or the slice or cap rule blocked them; queue everyone else as today; write companies.email_convention and catch_all when the row carries them. Every station uses the ledger from WP1; every reason is added to reasons.py.",
-      "files_allowed": ["tools/ingest/sources.py", "tools/ingest/enrich.py", "tools/ingest/account_state.py", "tools/ingest/screen.py", "tools/ingest/write.py", "tools/ingest/queue.py", "tools/ingest/reasons.py", "tools/ingest/pipeline.py", "tools/ingest/test_ingest.py", "tools/ingest/test_account_state.py", "tools/ingest/fixtures/", "tools/ingest/CLAUDE.md", "tools/ingest/docs/ingest-flow.md"],
+      "files_allowed": [
+        "tools/ingest/sources.py",
+        "tools/ingest/enrich.py",
+        "tools/ingest/account_state.py",
+        "tools/ingest/screen.py",
+        "tools/ingest/write.py",
+        "tools/ingest/queue.py",
+        "tools/ingest/reasons.py",
+        "tools/ingest/pipeline.py",
+        "tools/ingest/test_ingest.py",
+        "tools/ingest/test_account_state.py",
+        "tools/ingest/fixtures/",
+        "tools/ingest/CLAUDE.md",
+        "tools/ingest/docs/ingest-flow.md"
+      ],
       "acceptance": [
         "cd /Users/lukaeric/.superset/projects/gtm-hub && python3 -m tools.ingest.test_ingest",
         "cd /Users/lukaeric/.superset/projects/gtm-hub && python3 -m tools.ingest.test_account_state",
         "cd /Users/lukaeric/.superset/projects/gtm-hub && set -a && . ./.env && set +a && python3 -m tools.ingest.run run tools/ingest/fixtures/finder_sample.csv --source finder --no-llm"
       ],
-      "constraints": ["never pass --apply", "no network in tests", "do not change any existing station decision, only add the new suppressions and writes", "stdlib only"],
+      "constraints": [
+        "never pass --apply",
+        "no network in tests",
+        "do not change any existing station decision, only add the new suppressions and writes",
+        "stdlib only"
+      ],
       "apply_allowed": false
     },
     "WP5": {
       "wp": "WP5",
       "title": "Planner: demand, pick accounts, fill, route from the Campaigns tab, research trigger, write-back",
-      "process_files": ["context/process/04-decision-layer.md", "context/process/decisions.md", "context/process/06-instantly-dispatch.md"],
+      "process_files": [
+        "context/process/04-decision-layer.md",
+        "context/process/decisions.md",
+        "context/process/06-instantly-dispatch.md"
+      ],
       "scope": "Create tools/planner/ with its own CLAUDE.md and one row in tools/README.md. Nodes, each ledgered: (1) demand: read today's P per lane from the Outreach Planner sheet 1kQGmoW1n1RA4n_nzf9867MzVTI272-hhx_TMU48no90, month tab, via ~/bin/gsheets (acts as crm@naironai.com); lanes are podcast, mentorship, sales, content (partnerships dropped); (2) pick accounts: Available accounts via tools/ingest/account_state.py, batch size from --accounts (default 25), oldest last-touch first; accounts with fewer than 4 benched emailable people in distinct slices are listed as refill candidates for the finder; (3) fill: per account up to 4 people, one per slice, email_verification Verified or Catch-all (Catch-all capped at one per account per cycle), benched people older than 30 days flagged for re-verification, lane-demand order L4 to podcast/mentorship (equal split), L3 ops to sales Ops, L2 leasing and maintenance to their use-case campaigns, L1 to content; (4) route: read the Campaigns tab, build the slice key approach/function/level/persona/size, take rows with that prefix where live = TRUE, even split across live use cases minus any the person has been through (enrollment campaign_name last token), write the routing.json that tools/ingest/dispatch.py execute consumes; people with no live row are benched with route:no_live_row; (5) research trigger: picks routed to podcast or mentorship are listed for tools/research with hook_status none, and dispatch is told to hold them until hook_status = approved; (6) write-back: after a dispatch execute report, write E per lane for today into the sheet and set companies.sweep_state = In sequence (under --apply). CLI: python3 -m tools.planner plan --accounts 25 [--apply] producing tools/planner/runs/<date>.json and routing.json; python3 -m tools.planner writeback <dispatch-report>. Fixtures for every stop reason (cap, slice, state, no live row, catch-all cap, bench age).",
-      "files_allowed": ["tools/planner/", "tools/README.md", "tools/ingest/account_state.py", "tools/ingest/dispatch.py"],
+      "files_allowed": [
+        "tools/planner/",
+        "tools/README.md",
+        "tools/ingest/account_state.py",
+        "tools/ingest/dispatch.py"
+      ],
       "acceptance": [
         "cd /Users/lukaeric/.superset/projects/gtm-hub && python3 -m tools.planner.test_planner",
         "cd /Users/lukaeric/.superset/projects/gtm-hub && set -a && . ./.env && set +a && python3 -m tools.planner plan --accounts 25 && ls -t tools/planner/runs/ | head -1"
       ],
-      "constraints": ["never pass --apply in acceptance", "never flip a live flag on the tab", "routing only from rows with live = TRUE", "stdlib only; the sheet is read through the ~/bin/gsheets helper, never a personal token"],
+      "constraints": [
+        "never pass --apply in acceptance",
+        "never flip a live flag on the tab",
+        "routing only from rows with live = TRUE",
+        "stdlib only; the sheet is read through the ~/bin/gsheets helper, never a personal token"
+      ],
       "apply_allowed": false
     },
     "WP6b": {
       "wp": "WP6b",
       "title": "Gate and events code: lead-cap guard, account state, hook_status, catch-all cap, bench age, cooldown, write-back hook",
-      "process_files": ["context/process/06-instantly-dispatch.md", "context/process/decisions.md"],
+      "process_files": [
+        "context/process/06-instantly-dispatch.md",
+        "context/process/decisions.md"
+      ],
       "scope": "In tools/ingest/preflight.py add lead checks: account not Engaged / Cooling / Blocked (via account_state.py) -> gate:account_<state>; hook_status must be approved when the campaign copy uses {{outreach_hook}} -> gate:hook_not_approved; at most one Catch-all address per account per run -> gate:catch_all_cap; a benched person whose email_verification is older than 30 days must be re-verified first -> gate:stale_verification; a workspace lead-cap guard that refuses a batch which would exceed 25,000 (read current_lead_count from the billing plan endpoint the MCP exposes, or fall back to counting) -> gate:lead_cap. Capacity is reported in the report, never enforced. In tools/ingest/events.py: campaign_completed sets companies.next_sweep = today + 14 days and sweep_state = Cooling; a positive reply or lead_interested sets sweep_state = Engaged and creates an Attio task on the person and posts a Slack DM to Luka (use the Slack MCP if reachable, otherwise write the DM text to the report and log it as a follow-up); lead_not_interested marks the person only. Add a hook in dispatch.execute that calls tools.planner writeback when a planner run id is present. Fixtures for every new code.",
-      "files_allowed": ["tools/ingest/preflight.py", "tools/ingest/events.py", "tools/ingest/dispatch.py", "tools/ingest/reasons.py", "tools/ingest/test_ingest.py", "tools/ingest/test_preflight.py", "tools/ingest/fixtures/", "tools/ingest/CLAUDE.md", "tools/ingest/docs/hive-dispatch-agent.md"],
+      "files_allowed": [
+        "tools/ingest/preflight.py",
+        "tools/ingest/events.py",
+        "tools/ingest/dispatch.py",
+        "tools/ingest/reasons.py",
+        "tools/ingest/test_ingest.py",
+        "tools/ingest/test_preflight.py",
+        "tools/ingest/fixtures/",
+        "tools/ingest/CLAUDE.md",
+        "tools/ingest/docs/hive-dispatch-agent.md"
+      ],
       "acceptance": [
         "cd /Users/lukaeric/.superset/projects/gtm-hub && python3 -m tools.ingest.test_ingest",
         "cd /Users/lukaeric/.superset/projects/gtm-hub && python3 -m tools.ingest.test_preflight",
         "cd /Users/lukaeric/.superset/projects/gtm-hub && set -a && . ./.env && set +a && python3 -m tools.ingest.preflight 67ddb0cb-0c08-4829-a05d-6a653f47fe83"
       ],
-      "constraints": ["never pass --apply", "no seed step, no capacity refusal", "existing pre-flight checks stay exactly as they are", "stdlib only"],
+      "constraints": [
+        "never pass --apply",
+        "no seed step, no capacity refusal",
+        "existing pre-flight checks stay exactly as they are",
+        "stdlib only"
+      ],
       "apply_allowed": false
     },
     "WP7": {
       "wp": "WP7",
       "title": "Research tool and content-lane copy",
-      "process_files": ["context/process/05-personalize.md", "context/strategy/podcast-pilot-batch-4.md", "context/strategy/data-hook-drafts-batch-4.json"],
+      "process_files": [
+        "context/process/05-personalize.md",
+        "context/strategy/podcast-pilot-batch-4.md",
+        "context/strategy/data-hook-drafts-batch-4.json"
+      ],
       "scope": "Create tools/research/ with its own CLAUDE.md and a row in tools/README.md. Nodes: (1) intake: a list of person ids or a planner run's podcast/mentorship picks; skip anyone with hook_status approved or in another lane; (2) discover: the six query shapes per person through the Exa API (EXA_API_KEY in .env): name+company, +interview, +podcast, +LinkedIn, +news or award, nickname variant; top hits saved as an evidence pack of about 3k tokens per person under tools/research/runs/<run>/packs/; (3) identify and tier: the evidence pack plus the person's company, city and title are judged for identity; artifact found -> podcast tier, none -> mentorship tier, empty pack -> dig list; lanes are then balanced to an equal podcast/mentorship split per decisions.md; (4) write: ten hooks per call using the rules in ~/.claude/skills/outreach-hooks/SKILL.md and ~/.claude/skills/human-copy/SKILL.md as the prompt, angles assigned across the batch first; (5) judge: regex first (em dashes, the company name, capitalised opener, length, banned tells) then one model pass per ten for specificity, voice and diversity; one rewrite on fail, then drop a tier; (6) approve/stamp: write outreach_track, outreach_hook (lowercase first word), outreach_evidence and hook_status = draft under --apply, and a snapshot JSON under context/strategy/. Model calls: the tool prepares prompts and parses responses; the actual model calls are made by Claude Code subagents invoked from the CLI's prompt files (python3 -m tools.research prepare / ingest-results), because the owner's constraint is that model work runs inside Claude Code, not through an API key. Acceptance: run the pipeline on batch 4's 15 researched people (context/strategy/data-hook-drafts-batch-4.json holds the approved ten) and compare: at least 8 of 10 approved hooks matched on artifact and angle, none naming the company, all distinct openers. Plus: draft the content-lane campaign copy (subject, bodies A/B/C, steps 2 and 3) with the human-copy skill into context/strategy/content-campaign-copy-draft.md for Luka's approval; do not create the campaign.",
-      "files_allowed": ["tools/research/", "tools/README.md", "context/strategy/content-campaign-copy-draft.md", "context/strategy/"],
+      "files_allowed": [
+        "tools/research/",
+        "tools/README.md",
+        "context/strategy/content-campaign-copy-draft.md",
+        "context/strategy/"
+      ],
       "acceptance": [
         "cd /Users/lukaeric/.superset/projects/gtm-hub && python3 -m tools.research.test_research",
         "cd /Users/lukaeric/.superset/projects/gtm-hub && set -a && . ./.env && set +a && python3 -m tools.research prepare --from context/strategy/data-hook-drafts-batch-4.json && ls -t tools/research/runs/ | head -1"
       ],
-      "constraints": ["never pass --apply in acceptance", "Exa spend for the acceptance run under $5", "no company names in any hook, no em dashes, sentence caps", "stdlib only"],
+      "constraints": [
+        "never pass --apply in acceptance",
+        "Exa spend for the acceptance run under $5",
+        "no company names in any hook, no em dashes, sentence caps",
+        "stdlib only"
+      ],
       "apply_allowed": false
+    },
+    "WP8": {
+      "wp": "WP8",
+      "title": "Whole loop on 25 accounts: finder → ingest → planner → research → routing check → dispatch dry; funnel table; wait for go",
+      "process_files": [
+        "context/process/08-whole-loop-run.md",
+        "context/process/README.md",
+        "context/process/e2e-tests.md",
+        "context/process/decisions.md"
+      ],
+      "scope": "Run the chain in context/process/08-whole-loop-run.md on 25 Available accounts. Steps 1 and 2 with --apply (Attio writes of found people are the system's normal function), steps 3 to 6 dry. Fill the funnel table from the run reports only. Fix nothing silently: a stage that does not balance or a reason outside a closed list is a finding, recorded in the ledger with the report path. Post the table and the per-person spend, then stop before step 7.",
+      "files_allowed": [
+        "tools/finder/runs/",
+        "tools/ingest/runs/",
+        "tools/planner/runs/",
+        "tools/research/runs/",
+        "context/process/loop-ledger.md",
+        "context/process/08-whole-loop-run.md"
+      ],
+      "acceptance": [
+        "every run report under tools/*/runs/ dated today balances"
+      ],
+      "constraints": [
+        "no dispatch --apply",
+        "no campaign activation",
+        "no Instantly deletes",
+        "record vendor spend per run",
+        "secrets from .env only"
+      ],
+      "apply_allowed": "finder and ingest only"
     }
   }
 }
