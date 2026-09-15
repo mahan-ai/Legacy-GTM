@@ -460,6 +460,17 @@ def _build_fixture_universe():
          'values': {'person': [{'target_record_id': 'a1-p08'}],
                    'company': [{'target_record_id': 'company-a1'}],
                    'campaign_name': [{'value': 'sales/Ops/L3/Head/11-250/triage-escalation'}]}},
+        # a1-p05's baked Ops/L4/sales slice is invalid for L4 (fill:lane_
+        # mismatch is the point of this row) — but fill only honours a
+        # stored, invalid approach for someone already WORKED; a never-
+        # worked person with an invalid approach gets re-laned instead
+        # (`fill.fill_account`'s re-lane block). One prior enrollment
+        # makes a1-p05 worked, same trick as `p-wrong-lane` in
+        # `test_accounts_fill`'s canonical fixtures.
+        {'id': {'record_id': 'enr-a1-3'},
+         'values': {'person': [{'target_record_id': 'a1-p05'}],
+                   'company': [{'target_record_id': 'company-a1'}],
+                   'campaign_name': [{'value': 'sales/Ops/L4/Owner/11-250/owner-reporting'}]}},
     ]
 
     # A2: catch_all_cap, bench_stale, no_lane_demand, plus 1 real pick. That

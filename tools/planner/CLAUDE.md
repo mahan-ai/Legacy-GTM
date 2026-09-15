@@ -17,6 +17,7 @@ decisions in `context/process/decisions.md`.
 | 5 | Research trigger | `route.py` / `research.py` (U3) | `research` |
 | 6 | Write-back | `writeback.py` (U1), driven off `dispatch execute`'s report | `writeback` |
 | — | Sweep (`sweep_state`) | `writeback.py` (U1) | `sweep` |
+| — | Daily driver | `loop.py` | `batches` · `lanes` |
 
 This unit (U1) owns the spine every other node imports: `models.py`
 (dataclasses + lookup tables), `reasons.py` (the closed vocabulary),
@@ -31,13 +32,77 @@ python3 -m tools.planner plan --accounts 25                 # dry run (U2/U3 CLI
 python3 -m tools.planner plan --accounts 25 --apply          # writes to Attio + the sheet
 python3 -m tools.planner writeback tools/ingest/runs/<date>-dispatch.json         # dry run
 python3 -m tools.planner writeback tools/ingest/runs/<date>-dispatch.json --apply
-python3 -m tools.planner.test_sheet_writeback                # this unit's tests, no network
+python3 -m tools.planner loop                                # the whole day, dry
+python3 -m tools.planner loop --apply --label tuesday        # the whole day, for real
+python3 -m tools.planner.test_planner                        # every suite, no network
 ```
 
 `plan` writes `tools/planner/runs/<date>-plan.json` and
 `tools/planner/runs/<date>-routing.json`; `writeback` reads a persisted
 dispatch report (`tools.ingest.report.build_report`'s shape) plus the plan
 doc it was run against.
+
+## `loop` — the daily driver
+
+    python3 -m tools.planner loop [--apply] [--max-batches 20] [--label L]
+                                  [--date YYYY-MM-DD] [--fixtures DIR] [--no-report]
+
+A day is a LOOP of 25-account batches, never one big run (Luka,
+2026-09-15). One batch is five steps:
+
+1. `plan` dry, **in process** (`run.plan`, one Attio and one sheet client
+   for the whole day — the loop never shells out to itself).
+2. **Refill**, and only when `filled < what the lanes still need` AND node 3
+   named accounts: `tools.finder run --account <domain> --cap-usd 2` per
+   account, 6 children at a time, their `*-people.csv` concatenated into
+   `tools/finder/runs/<date>-loop-<batch>-people.csv` and ingested with
+   `tools.ingest.run run … --source finder --no-llm`. Then step 1 again.
+3. `plan` with the loop's own apply flag — this batch's `routing.json`.
+4. `tools.ingest.dispatch execute <routing.json> --planner-run <plan run id>`
+   (its pre-flight runs inside it).
+5. KPI: P and E re-read from the sheet, and the day stops when every live
+   lane has `E >= P`.
+
+It also stops when two consecutive batches route nobody new (supply
+exhausted), at `--max-batches` (default 20), or hard on any child that
+exits non-zero or any child report that does not balance. Exit 1 on a hard
+stop or an unbalanced ledger, 0 otherwise.
+
+Artifacts: `tools/planner/runs/<date>-loop[-<label>].json` (the loop's own
+ledgered report, one row per batch) plus
+`tools/planner/runs/<date>-loop[-<label>]/batch-<n>/<step>/` holding each
+in-process plan's own artifacts and run report.
+
+Gotchas that are not obvious:
+
+- **Dry still costs money.** The finder bills the vendors with or without
+  `--apply`, so a dry loop caps refill at the first 5 domains and says so
+  on the batch line. Nothing else in a dry loop writes anything.
+- **Dry E is `sheet + carry`; apply E is `max(sheet, baseline + carry)`.**
+  A successful write-back already put the number in the sheet; adding the
+  carry on top would double it.
+- **A person is counted once per day, not once per batch.** A dry loop
+  writes no `sweep_state`, so `pick_accounts` returns the same 25 accounts
+  every batch; the loop dedupes by person record id, which is also what
+  makes "routed nobody new" a true end-of-supply signal.
+- **E is the SMALLER of two numbers, never the optimistic one.**
+  `writeback.went_ids` computes who went by subtraction (every pick
+  dispatch did not explicitly stop); `by_campaign`/`routed` is dispatch's
+  own positive count. The first live dry run (2026-09-15) had dispatch
+  report `routed: 0` while its queue read arrived 2,935 other people — and
+  six content picks it never arrived survived the subtraction untouched,
+  with the plan's `queued` flag saying `True`. So `loop._clamp_to_dispatch`
+  caps each lane at what dispatch actually routed, records the
+  disagreement as a note, and credits nobody at all when `routed` is 0.
+  Under-counting costs one extra batch; over-counting marks a lane met for
+  sends that never happened.
+- **`--planner-run` is passed, but `dispatch.planner_writeback` currently
+  cannot find a callable**: `tools/planner/__init__.py` is empty, so
+  `getattr(tools.planner, 'writeback')` misses and the dispatch report
+  records `{"called": false, …}`. Until that is wired, an `--apply` day
+  still needs `python3 -m tools.planner writeback <dispatch report> --apply`
+  to put E in the sheet — the loop's carry-forward keeps the KPI honest in
+  the meantime.
 
 ## The reason vocabulary
 
@@ -50,6 +115,8 @@ doc it was run against.
 | `research` | `research:hook_pending` · `research:hook_rejected` |
 | `writeback` | `writeback:no_day_column` · `writeback:no_lane_row` · `writeback:nothing_executed` · `writeback:already_written` · `writeback:ambiguous_lane` · `writeback:sheet_error` |
 | `sweep` | `sweep:not_dispatched` · `sweep:no_company` · `sweep:already_in_sequence` · `sweep:failed` |
+| `batches` | `loop:refill_failed` · `loop:ingest_failed` · `loop:plan_failed` · `loop:dispatch_failed` · `loop:unbalanced` |
+| `lanes` | `loop:kpi_short` · `loop:supply_exhausted` · `loop:max_batches` (detail is always `E/P`) |
 
 Flags (never affect `balance()`): `demand:capped_by_supply` ·
 `accounts:refill_needed` · `accounts:not_in_queue` · `fill:catch_all_used` ·

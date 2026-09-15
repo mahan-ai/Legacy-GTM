@@ -9,7 +9,8 @@ that ledger enforces, the same split `tools/ingest/reasons.py` and
 `tools/finder/reasons.py` use.
 """
 
-PLANNER_STAGES = ('demand', 'accounts', 'fill', 'route', 'research', 'writeback', 'sweep')
+PLANNER_STAGES = ('demand', 'accounts', 'fill', 'route', 'research', 'writeback', 'sweep',
+                  'batches', 'lanes')
 
 REASONS = {
     'demand': frozenset({
@@ -42,6 +43,22 @@ REASONS = {
         'sweep:not_dispatched', 'sweep:no_company',
         'sweep:already_in_sequence', 'sweep:failed',
     }),
+    # The daily driver (`loop.py`) is itself a ledgered tool: one row per
+    # batch, one row per live lane. A batch dies at exactly one of its four
+    # steps — refill, ingest, plan, dispatch — plus the catch-all a child
+    # report that does not balance gets, because an unbalanced child is a
+    # leak, not a failed step (context/process/e2e-tests.md, "the law").
+    'batches': frozenset({
+        'loop:refill_failed', 'loop:ingest_failed', 'loop:plan_failed',
+        'loop:dispatch_failed', 'loop:unbalanced',
+    }),
+    # A live lane that ends the day short says WHY the loop stopped feeding
+    # it: it simply ran out of day (`loop:kpi_short`), it ran out of people
+    # (`loop:supply_exhausted`), or it hit the batch ceiling
+    # (`loop:max_batches`). Detail is always "E/P".
+    'lanes': frozenset({
+        'loop:kpi_short', 'loop:supply_exhausted', 'loop:max_batches',
+    }),
 }
 
 FLAGS = {
@@ -59,6 +76,8 @@ FLAGS = {
     'research': frozenset({'research:already_approved'}),
     'writeback': frozenset({'writeback:overwrote'}),
     'sweep': frozenset(),
+    'batches': frozenset(),
+    'lanes': frozenset(),
 }
 
 FILL_PRECEDENCE = (

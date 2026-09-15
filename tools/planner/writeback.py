@@ -19,6 +19,9 @@ all) MINUS every id stopped at `dispatch`, `route`, `preflight` or `push`.
 """
 from __future__ import annotations
 
+import json
+import os
+
 from .models import CampaignRow
 
 DISPATCH_STAGE_NAMES = ('dispatch', 'route', 'preflight', 'push')
@@ -169,3 +172,94 @@ def apply_sweep_state(attio, updates: list[dict], *, apply: bool) -> list[dict]:
         entry['written'] = True
         results.append(entry)
     return results
+
+
+# ---------------------------------------------------------------- node-9 hook
+
+
+def writeback(report: dict, *, planner_run: str, attio=None, apply: bool = False,
+              report_dir: str | None = None) -> dict:
+    """The adapter `tools.ingest.dispatch.planner_writeback` goes looking
+    for — its own docstring's CONTRACT, verbatim:
+
+        tools.planner.writeback(report: dict, *, planner_run: str,
+                                attio=None, apply: bool = False) -> dict
+
+    `report_dir` is not part of that contract (`dispatch.planner_writeback`
+    only ever offers `planner_run`/`attio`/`apply` — an unlisted kwarg is
+    simply never passed) — it exists so a test can point this run's OWN
+    persisted report at a tmp directory instead of the committed
+    `tools/planner/runs/`, the same seam `run.plan`/`run.writeback` already
+    give every other caller.
+
+    Before this existed, `tools/planner/__init__.py` was empty, so
+    `getattr(tools.planner, 'writeback')` missed and every `--apply
+    dispatch execute --planner-run <id>` left E out of the sheet until
+    someone remembered to run `python3 -m tools.planner writeback
+    <dispatch-report> --apply` by hand (`CLAUDE.md`'s "planner-run is
+    passed, but..." gotcha — this closes it).
+
+    `report` is dispatch's own persisted report dict, passed straight
+    through as `run.writeback`'s `dispatch_report` — this module has no
+    opinion on its shape beyond what `went_ids`/`executed_by_lane` already
+    read. `planner_run` is a plan run's `run_id` (`<date>-<slug>`,
+    `tools.ingest.report.build_report`'s own format — `loop.py` reads it
+    straight off `plan_report['run_id']` before handing it to `dispatch
+    execute --planner-run`); only its leading `YYYY-MM-DD` matters here,
+    because `run.plan` always writes the plan DOC (as opposed to the run
+    REPORT) to `<runs_dir>/<date>-plan.json`, never under the label — the
+    exact reason `CLAUDE.md` gives for the two files having different
+    names at all. This is the identical date-from-`run_id` resolution
+    `__main__.cmd_writeback` already does when no explicit `--plan PATH` is
+    given; reused here rather than reinvented.
+
+    The CONTRACT above has no sheet slot, so this builds its own
+    `sheet.GsheetsCLI` (dry unless `apply`) exactly like `__main__.
+    _build_sheet` does for the CLI. `attio` is used as given when the
+    caller already has a client (`dispatch.execute` always passes
+    `self.attio`); a bare direct call gets its own dry-unless-`apply`
+    `Attio()`.
+
+    Never raises — every failure (`planner_run` too short to hold a date,
+    no plan doc on disk yet, `run.writeback` itself blowing up) comes back
+    as `{"error": str}` instead of an exception, because this runs on
+    dispatch's hot path: a reconciliation step going wrong must never take
+    the push down with it (`dispatch.planner_writeback`'s own docstring
+    already wraps every OTHER way this call can fail — a missing package.
+    a non-callable attribute — the same posture continues on the inside).
+    Imports `run`/`sheet`/`Attio` lazily, at call time, not at module load:
+    `run.py` imports this module (`writeback_mod`, via `importlib` — see
+    its own docstring for why not `from . import writeback`) at ITS top
+    level, so importing `run` back at THIS module's top level would be a
+    real circular import, not just an unnecessary one.
+    """
+    try:
+        from datetime import date as _date
+
+        from ..ingest.attio import Attio
+        from . import run as run_mod
+        from . import sheet as sheet_mod
+
+        report_date = (planner_run or '')[:10]
+        try:
+            today = _date.fromisoformat(report_date)
+        except ValueError:
+            return {"error": f"writeback: planner_run {planner_run!r} has no "
+                             f"leading YYYY-MM-DD to resolve a plan doc from"}
+
+        plan_path = os.path.join(run_mod.runs_dir(), f'{report_date}-plan.json')
+        if not os.path.exists(plan_path):
+            return {"error": f"writeback: no plan doc at {plan_path} "
+                             f"for planner_run {planner_run!r}"}
+        with open(plan_path) as f:
+            plan_doc = json.load(f)
+
+        attio_client = attio if attio is not None else Attio(dry_run=not apply)
+        sheet_client = sheet_mod.GsheetsCLI(dry_run=not apply)
+
+        return run_mod.writeback(
+            attio=attio_client, sheet=sheet_client, dispatch_report=report,
+            plan_doc=plan_doc, today=today, apply=apply, report_dir=report_dir,
+        )
+    except Exception as e:  # noqa: BLE001 — never break the dispatch hot path
+        return {"error": str(e)}

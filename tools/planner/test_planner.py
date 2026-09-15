@@ -6,12 +6,13 @@ tools/planner/test_planner.py — the package's one entry point:
 Stdlib only, no network, no subprocess, never `apply=True`. This file does
 two things, in order:
 
-  1. Runs the three unit suites this package already has —
+  1. Runs the four unit suites this package already has —
      `test_sheet_writeback` (U1: models/reasons/sheet/writeback),
      `test_accounts_fill` (U2: accounts/fill), `test_route_run`
-     (U3: route/research/run/CLI) — each is its own process-free `main()` /
-     `run_all()`, called here so one command proves the whole package green
-     and one failing suite still reports its own failures by name.
+     (U3: route/research/run/CLI), `test_loop` (the daily batch driver) —
+     each is its own process-free `main()` / `run_all()`, called here so one
+     command proves the whole package green and one failing suite still
+     reports its own failures by name.
   2. Adds the one check none of the three owns: the CANONICAL fixture
      universe named in the work-package spec — `fixtures/attio_accounts.json`,
      `attio_people.json`, `attio_enrollments.json`, `campaigns_tab.json` —
@@ -84,6 +85,7 @@ from .accounts import pick_accounts
 from .fill import LaneBudget, fill
 
 from . import test_accounts_fill as _taf
+from . import test_loop as _tl
 from . import test_route_run as _trr
 from . import test_sheet_writeback as _tsw
 
@@ -211,6 +213,7 @@ def main() -> int:
     rc_sheet = _run_sibling('test_sheet_writeback (U1)', _tsw)
     rc_fill = _run_sibling('test_accounts_fill (U2)', _taf)
     rc_route = _run_sibling('test_route_run (U3)', _trr)
+    rc_loop = _run_sibling('test_loop (daily driver)', _tl)
 
     print("=== test_planner: canonical fixtures -> route/research ===")
     for test in TESTS:
@@ -221,14 +224,14 @@ def main() -> int:
         except Exception as e:  # noqa: BLE001
             FAILURES.append(f"{test.__name__} raised {type(e).__name__}: {e}")
 
-    if FAILURES or rc_sheet or rc_fill or rc_route:
+    if FAILURES or rc_sheet or rc_fill or rc_route or rc_loop:
         print(f"\n{len(FAILURES)} FAILURE(S) surfaced directly in test_planner.py:")
         for f in FAILURES:
             print(f"- {f}")
         return 1
 
-    print(f"\nOK — test_sheet_writeback, test_accounts_fill, test_route_run all green, "
-          f"plus {len(TESTS)} canonical-fixture route/research check(s)")
+    print(f"\nOK — test_sheet_writeback, test_accounts_fill, test_route_run, test_loop "
+          f"all green, plus {len(TESTS)} canonical-fixture route/research check(s)")
     return 0
 
 

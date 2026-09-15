@@ -399,6 +399,46 @@ def test_fill_derives_slice_when_blank() -> None:
           [s.reason for s in stage._stopped], ['fill:no_slice'])
 
 
+def test_fill_relanes_a_never_worked_person_with_a_baked_in_slice() -> None:
+    """The finder/ingest of 2026-09-15 wrote `.../sales` on everyone. For a
+    person with no enrollment history the lane is the plan's decision:
+    an L4 with `Ops/L4/sales` goes to the L4 lane with demand; an L1 with
+    `Ops/L1/sales` goes to content; a worked person keeps their slice."""
+    import copy
+    attio = _build_attio()
+    base = next(p for p in attio.query('people') if Attio.record_id(p) == 'p-no-slice')
+    def person(rid, level, slice_value):
+        p = copy.deepcopy(base); p['id'] = {'record_id': rid}
+        p['values']['target_level'] = [{'option': {'title': level}}]
+        p['values']['role_type'] = [{'option': {'title': 'Operations'}}]
+        p['values']['slice'] = [{'value': slice_value}]
+        return p
+    owner = person('p-baked-l4', 'L4', 'Ops/L4/sales')
+    ic = person('p-baked-l1', 'L1', 'Ops/L1/sales')
+    worked = person('p-worked-l3', 'L3', 'Ops/L3/sales')
+    enrollment = {'id': {'record_id': 'enr-w'}, 'values': {
+        'person': [{'target_object': 'people', 'target_record_id': 'p-worked-l3'}],
+        'campaign_name': [{'value': 'sales/Ops/L3/Head/11-250/owner-reporting'}]}}
+    account = _isolated_account('acct-baked', [owner, ic, worked])
+    account = type(account)(**{**account.__dict__, 'enrollments': (enrollment,)})
+
+    ledger = Ledger('planner_test_isolated', vocabulary=REASONS, flag_vocabulary=FLAGS)
+    stage = ledger.stage('fill')
+    budget = LaneBudget({'sales': 5, 'content': 5, 'podcast': 5, 'mentorship': 5})
+    picks, _ = fill_account(account, budget, stage, today=TODAY)
+    stage.balance()
+    by_id = {p.record_id: p for p in picks}
+    check("never-worked L4 with a baked sales slice is re-laned to podcast",
+          by_id['p-baked-l4'].slice if 'p-baked-l4' in by_id else None, 'Ops/L4/podcast')
+    check("never-worked L1 with a baked sales slice is re-laned to content",
+          by_id['p-baked-l1'].slice if 'p-baked-l1' in by_id else None, 'Ops/L1/content')
+    check("a worked L3 keeps the sales slice",
+          by_id['p-worked-l3'].slice if 'p-worked-l3' in by_id else None, 'Ops/L3/sales')
+    check("re-laned picks carry slice_derived; the worked one does not",
+          (by_id['p-baked-l4'].slice_derived, by_id['p-worked-l3'].slice_derived)
+          if {'p-baked-l4', 'p-worked-l3'} <= set(by_id) else None, (True, False))
+
+
 def _isolated_account(record_id: str, people: list[dict]):
     from .models import AccountPick
     return AccountPick(
@@ -514,6 +554,7 @@ def test_zero_writes() -> None:
 
 
 TESTS = [
+    test_fill_relanes_a_never_worked_person_with_a_baked_in_slice,
     test_fill_derives_slice_when_blank,
     test_pick_accounts_reasons_and_flags_and_ordering,
     test_benched_emailable,

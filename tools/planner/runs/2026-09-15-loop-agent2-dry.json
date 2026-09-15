@@ -1,0 +1,174 @@
+{
+ "tool": "planner",
+ "run_id": "2026-09-15-loop-agent2-dry",
+ "label": "loop-agent2-dry",
+ "started": "2026-09-15T09:17:27Z",
+ "ended": "2026-09-15T09:29:25Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "batches",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 715.176
+  },
+  {
+   "name": "lanes",
+   "arrived": 4,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "lane:Podcast",
+     "reason": "loop:max_batches",
+     "detail": "0/100"
+    },
+    {
+     "id": "lane:Mentorship",
+     "reason": "loop:max_batches",
+     "detail": "0/100"
+    },
+    {
+     "id": "lane:Sales",
+     "reason": "loop:max_batches",
+     "detail": "0/200"
+    },
+    {
+     "id": "lane:Content advice",
+     "reason": "loop:max_batches",
+     "detail": "0/100"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 715.176,
+  "by_stage": {
+   "batches": 715.176,
+   "lanes": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "batches": [
+   {
+    "batch": 1,
+    "accounts_picked": 25,
+    "filled": 25,
+    "routed": 25,
+    "routed_new_people": 0,
+    "refill": {
+     "ran": true,
+     "accounts": [
+      "cepcomanagement.com",
+      "stoagroup.com",
+      "almarealty.com",
+      "grandpeaks.com",
+      "thornhillproperties.com"
+     ],
+     "cost_usd": 0.4799,
+     "people_rows": 22,
+     "ingested": 1,
+     "notes": [
+      "dry run: refill capped at 5 of 24 domains \u2014 the finder bills the vendors even without --apply"
+     ],
+     "csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-loop-agent2-dry-1-people.csv"
+    },
+    "dispatch": {
+     "routed": 0,
+     "pushed": 0,
+     "held_preflight": 23,
+     "held_missing_variables": 768,
+     "already_in_instantly": 0,
+     "failed": 0
+    },
+    "dispatch_by_campaign": {},
+    "executed_new_by_lane": {},
+    "executed_by_lane_cross_check": {},
+    "lanes": {
+     "podcast": {
+      "planned": 100,
+      "executed": 0,
+      "source": "sheet+carry"
+     },
+     "mentorship": {
+      "planned": 100,
+      "executed": 0,
+      "source": "sheet+carry"
+     },
+     "sales": {
+      "planned": 200,
+      "executed": 0,
+      "source": "sheet+carry"
+     },
+     "content": {
+      "planned": 100,
+      "executed": 0,
+      "source": "sheet+carry"
+     }
+    },
+    "reports": [
+     "/Users/lukaeric/.superset/projects/gtm-hub/tools/planner/runs/2026-09-15-loop-agent2-dry/batch-1/dry/2026-09-15-loop-agent2-dry-1-dry.json",
+     "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-loop-agent2-dry-1-cepcomanagement-com.json",
+     "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-loop-agent2-dry-1-stoagroup-com.json",
+     "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-loop-agent2-dry-1-almarealty-com.json",
+     "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-loop-agent2-dry-1-grandpeaks-com.json",
+     "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-15-loop-agent2-dry-1-thornhillproperties-com.json",
+     "/Users/lukaeric/.superset/projects/gtm-hub/tools/ingest/runs/2026-09-15-loop-agent2-dry-1.json",
+     "/Users/lukaeric/.superset/projects/gtm-hub/tools/planner/runs/2026-09-15-loop-agent2-dry/batch-1/refilled/2026-09-15-loop-agent2-dry-1-refilled.json",
+     "/Users/lukaeric/.superset/projects/gtm-hub/tools/ingest/runs/2026-09-15-loop-agent2-dry-1-2.json"
+    ],
+    "stop": null,
+    "detail": "",
+    "warnings": []
+   }
+  ],
+  "batches_run": 1,
+  "max_batches": 1,
+  "stop_cause": "max_batches",
+  "stop_detail": "1 batches",
+  "kpi": [
+   {
+    "lane": "podcast",
+    "label": "Podcast",
+    "planned": 100,
+    "executed": 0,
+    "source": "sheet+carry",
+    "met": false
+   },
+   {
+    "lane": "mentorship",
+    "label": "Mentorship",
+    "planned": 100,
+    "executed": 0,
+    "source": "sheet+carry",
+    "met": false
+   },
+   {
+    "lane": "sales",
+    "label": "Sales",
+    "planned": 200,
+    "executed": 0,
+    "source": "sheet+carry",
+    "met": false
+   },
+   {
+    "lane": "content",
+    "label": "Content advice",
+    "planned": 100,
+    "executed": 0,
+    "source": "sheet+carry",
+    "met": false
+   }
+  ],
+  "notes": [
+   "batch 1: dispatch routed nobody; 4 plan pick(s) it never arrived are NOT counted as executed"
+  ],
+  "artifacts_dir": "/Users/lukaeric/.superset/projects/gtm-hub/tools/planner/runs/2026-09-15-loop-agent2-dry"
+ }
+}

@@ -18,9 +18,23 @@ same-named parameter or function this file defines (`sheet` is a keyword
 argument on both `plan()` and `writeback()`; `accounts` is `plan()`'s batch
 size; `writeback` is this module's own node-9 function) — each is imported
 under an alias for exactly that reason, never for style.
+
+`writeback_mod` is loaded via `importlib.import_module`, not `from . import
+writeback`: `tools/planner/__init__.py` exposes the package-level
+`tools.planner.writeback` ADAPTER FUNCTION (`writeback.writeback`, the hook
+`tools.ingest.dispatch.planner_writeback` calls) under the identical name
+`writeback` — the same one this submodule is named. Once `__init__.py` has
+run, `tools.planner.writeback` (attribute access) resolves to that function,
+so any later `from . import writeback` anywhere, this file included, would
+silently rebind `writeback_mod` to the FUNCTION instead of the SUBMODULE
+(Python resolves `from pkg import name` via `getattr(pkg, name)` first, and
+that now succeeds before it ever considers importing a submodule).
+`importlib.import_module` looks the submodule up in `sys.modules` directly
+and is immune to that shadow.
 """
 from __future__ import annotations
 
+import importlib
 import json
 import math
 import os
@@ -34,7 +48,8 @@ from ..ingest.segment import key_and_facts
 from . import fill, models, reasons, research, route
 from . import accounts as accounts_mod
 from . import sheet as sheet_mod
-from . import writeback as writeback_mod
+
+writeback_mod = importlib.import_module('.writeback', __package__)
 
 TOOL = 'planner'
 

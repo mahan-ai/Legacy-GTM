@@ -10,9 +10,11 @@ Same FAILURES-list style as `tools/finder/test_finder.py` and
 """
 from __future__ import annotations
 
+import importlib
 import json
 import os
 import sys
+import tempfile
 from datetime import date
 
 from .models import (
@@ -357,6 +359,95 @@ def test_apply_sweep_state() -> None:
     check("apply=False never calls merge", dry[0].get('written', False), False)
 
 
+# ------------------------------------------------------- package-level hook
+
+
+def test_planner_package_exposes_writeback() -> None:
+    """`tools.ingest.dispatch.planner_writeback`'s CONTRACT: a callable
+    reachable as `getattr(tools.planner, 'writeback')`. Import fresh
+    (not the `from .writeback import ...` already at this file's top) so
+    this checks the PACKAGE attribute `__init__.py` wires, not the
+    submodule function directly."""
+    pkg = importlib.import_module('tools.planner')
+    check("tools.planner.writeback exists and is callable",
+          callable(getattr(pkg, 'writeback', None)), True)
+
+
+def test_planner_writeback_adapter_calls_nothing_live() -> None:
+    """`tools.planner.writeback(report, planner_run=..., attio=fake,
+    apply=False)` — the exact call `dispatch.planner_writeback` makes —
+    resolves the plan doc from `planner_run`'s date, builds its own sheet
+    client, and returns `run.writeback`'s report dict, without shelling out
+    to the real `gsheets` binary or writing to the real Attio. `GsheetsCLI`
+    and `run.runs_dir` are swapped for fakes for exactly the one call;
+    `report_dir` (not part of the CONTRACT, an adapter-only extra) keeps
+    the run's OWN persisted report out of the committed
+    `tools/planner/runs/` directory too."""
+    from . import run as run_mod
+    from . import sheet as sheet_mod
+
+    pkg_writeback = getattr(importlib.import_module('tools.planner'), 'writeback')
+
+    dispatch_report = _load('dispatch_report.json')
+    plan_doc = _plan_doc()
+
+    class FakeAttio:
+        def __init__(self):
+            self.calls: list[tuple] = []
+
+        def merge(self, obj, record_id, values):
+            self.calls.append((obj, record_id, values))
+
+    fake_attio = FakeAttio()
+
+    fixture_ranges = dict(_load('sheet_sep_2026.json'))
+    fixture_ranges.update(_load('campaigns_tab.json'))
+    fake_sheet = FixtureSheet(fixture_ranges)
+
+    class _FakeGsheetsCLI:
+        def __new__(cls, dry_run=True):
+            return fake_sheet
+
+    orig_runs_dir = run_mod.runs_dir
+    orig_gsheets_cli = sheet_mod.GsheetsCLI
+    try:
+        with tempfile.TemporaryDirectory() as plan_dir, tempfile.TemporaryDirectory() as report_dir:
+            run_mod.runs_dir = lambda: plan_dir
+            sheet_mod.GsheetsCLI = _FakeGsheetsCLI
+            with open(os.path.join(plan_dir, '2026-09-15-plan.json'), 'w') as f:
+                json.dump(plan_doc, f)
+
+            result = pkg_writeback(dispatch_report, planner_run='2026-09-15-planner',
+                                   attio=fake_attio, apply=False, report_dir=report_dir)
+
+            check("adapter reached a real run.writeback() call",
+                  os.listdir(report_dir) != [], True)
+    finally:
+        run_mod.runs_dir = orig_runs_dir
+        sheet_mod.GsheetsCLI = orig_gsheets_cli
+
+    check("no error", result.get('error'), None)
+    check("adapter returns run.writeback()'s own report shape", 'balanced' in result, True)
+    check("apply=False: nothing written to the fake sheet", fake_sheet.writes, [])
+    check("apply=False: nothing written to the fake attio", fake_attio.calls, [])
+
+    # A planner_run whose date has no plan doc yet: a clean error dict, never
+    # a raise — this call sits on dispatch's hot path (writeback.py's own
+    # docstring).
+    try:
+        with tempfile.TemporaryDirectory() as empty_dir:
+            run_mod.runs_dir = lambda: empty_dir
+            missing = pkg_writeback(dispatch_report, planner_run='2026-09-15-planner',
+                                    attio=fake_attio, apply=False)
+    finally:
+        run_mod.runs_dir = orig_runs_dir
+    check("no plan doc on disk -> an error dict, not a raise", 'error' in missing, True)
+
+    # A planner_run with no usable date prefix at all: same, never a raise.
+    no_date = pkg_writeback(dispatch_report, planner_run='not-a-date', attio=fake_attio, apply=False)
+    check("unparseable planner_run -> an error dict, not a raise", 'error' in no_date, True)
+
+
 TESTS = (
     test_persona_for, test_parse_slice, test_active_from, test_person_pick_to_dict_is_json_safe,
     test_vocabulary_shape,
@@ -367,6 +458,7 @@ TESTS = (
     test_fixture_sheet_unknown_range_raises,
     test_went_ids_subtraction, test_executed_by_lane, test_sweep_updates,
     test_apply_sweep_state,
+    test_planner_package_exposes_writeback, test_planner_writeback_adapter_calls_nothing_live,
 )
 
 

@@ -5,6 +5,13 @@ CLI for tools/planner.
             [--label planner] [--fixtures DIR] [--no-report]
     python3 -m tools.planner writeback <dispatch-report.json> [--plan PATH] [--apply]
             [--force] [--date YYYY-MM-DD] [--label writeback] [--fixtures DIR] [--no-report]
+    python3 -m tools.planner loop [--apply] [--max-batches 20] [--label L]
+            [--date YYYY-MM-DD] [--fixtures DIR] [--no-report]
+
+`loop` is the DAILY DRIVER: it runs `plan` -> refill -> `plan` -> dispatch on
+25 accounts at a time and keeps starting batches until every live lane's E
+reaches its P (Luka, 2026-09-15). `loop.py`'s own docstring is the design;
+this file only parses the flags.
 
 `--fixtures DIR` swaps BOTH network seams for deterministic, network-free
 fakes: `sheet.FixtureSheet.from_dir(DIR)` for the sheet, and `_FixtureAttio`
@@ -42,7 +49,7 @@ import sys
 from datetime import date
 
 from ..ingest.attio import Attio
-from . import run, sheet
+from . import loop as loop_mod, run, sheet
 
 
 class _FixtureAttio:
@@ -207,6 +214,30 @@ def cmd_writeback(args) -> int:
     return 0
 
 
+def cmd_loop(args) -> int:
+    """The day, as a loop of `BATCH_CAP` batches. Every write this command
+    can make lives behind `--apply`, which it passes to `run.plan` and to
+    every child process; without it nothing writes anywhere."""
+    attio = _build_attio(args)
+    gsheet = _build_sheet(args)
+    today = _parse_date(args.date)
+
+    try:
+        exit_code, _report = loop_mod.run_loop(
+            attio=attio, sheet=gsheet, today=today, apply=args.apply,
+            max_batches=args.max_batches, label=args.label,
+            write_run_report=not args.no_report,
+        )
+    except loop_mod.LoopError as e:
+        # An invariant of the loop itself (a batch over 25, a BATCH_CAP that
+        # drifted between modules) — loud, and never a half-run day.
+        print(f'LOOP STOPPED — {e}', file=sys.stderr)
+        return 1
+
+    _print_summary(attio, args.apply)
+    return exit_code
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog='python3 -m tools.planner')
     sub = parser.add_subparsers(dest='command', required=True)
@@ -230,6 +261,17 @@ def build_parser() -> argparse.ArgumentParser:
     p_wb.add_argument('--fixtures', default=None)
     p_wb.add_argument('--no-report', action='store_true')
     p_wb.set_defaults(func=cmd_writeback)
+
+    p_loop = sub.add_parser('loop')
+    p_loop.add_argument('--apply', action='store_true')
+    p_loop.add_argument('--max-batches', dest='max_batches', type=int,
+                        default=loop_mod.MAX_BATCHES_DEFAULT)
+    p_loop.add_argument('--label', default=None)
+    p_loop.add_argument('--date', default=None)
+    p_loop.add_argument('--fixtures', default=None)
+    p_loop.add_argument('--no-report', action='store_true')
+    # No --accounts: the batch size is `loop.BATCH_CAP`, never a flag.
+    p_loop.set_defaults(func=cmd_loop)
 
     return parser
 

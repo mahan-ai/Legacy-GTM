@@ -178,6 +178,29 @@ def fill_account(account, budget: LaneBudget, stage, *, today: date
         slice_value = Attio.value(person, 'slice')
         function, level, approach = parse_slice(slice_value)
         derived = False
+        worked = bool(tried_use_cases(rid, account.enrollments))
+        if (slice_value and function and level and not worked
+                and approach not in LANE_FOR_LEVEL.get(level, ())):
+            # A slice on record only means "this is the lane they are worked
+            # in" once they have been worked. Before that it is whatever the
+            # source baked in — the finder and ingest wrote `.../sales` on
+            # all 460 people of 2026-09-15, L1 and L4 included, which would
+            # have benched every content, podcast and mentorship candidate as
+            # fill:lane_mismatch. Function and level stand; the lane is this
+            # plan's decision, from demand, and is written back under --apply,
+            # but ONLY when the baked approach is not even valid for this
+            # level — an unworked person whose baked approach already fits
+            # their level (an L4 already reading podcast, say) keeps it:
+            # `derive_slice` picks "the first lane with demand" with no idea
+            # which OTHER never-worked person at the same account already
+            # holds that same lane, so re-deriving a slice that was never
+            # broken collapses every L4 at an account onto one lane instead
+            # of leaving their distinct, already-valid approaches alone.
+            _f, _l, chosen = derive_slice(person, budget)
+            if chosen and chosen != approach:
+                approach = chosen
+                slice_value = f'{function}/{level}/{approach}'
+                derived = True
         if not slice_value:
             # The bench was never worked, so nobody wrote a slice: 0 of
             # 2,174 people at ICP accounts carried one on 2026-09-15. The
