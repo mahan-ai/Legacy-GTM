@@ -826,3 +826,9 @@ What the live runs changed in the design above:
 - **deploy.sh**: the `Variables={…}` shorthand breaks on values containing `=`; WP15 moves it to `--environment file://`.
 
 Still blocked outside the repo: mailboxes from Jay's platform (fleet configure, staggered starts, warmup), Luka's cutover go per batch, `SLACK_WEBHOOK_URL`, key rotation.
+
+Added after the first cutover pass (2026-09-16, 04:xx Dubai):
+
+- **A failed push rolls back in the same run.** `Dispatcher` closes the enrollment as `Never sent` (new option on `campaign_enrollments.outcome`) and restores the company's prior state unless someone at that company was pushed; `account_state.account_view()` and the planner's `tried_use_cases` ignore `Never sent` rows. `tools/ingest/enrollment_repair.py` cleans up after any older incident (the 09-15 Instantly push left 55 such rows; repaired).
+- **The go checklist is a tool.** `python3 -m tools.ingest.cutover` evaluates ten live items with an owner per blocker (Jay, Luka, orchestrator) and persists a ledgered report; `--strict` exits 1 while go is false.
+- **Cohort proof after repair.** Planner on the pinned 25: 25 accounts → 100 filled → 82 routed (WP8 baseline), 18 `route:sub_niche_excluded`; dispatch dry run reaches pre-flight on all 35 Smartlead ids and stops only on empty sender lists (`tools/ingest/runs/2026-09-15-wp15-dry-cohort-final.json`).

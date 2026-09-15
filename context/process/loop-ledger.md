@@ -23,10 +23,16 @@ Rules:
 | WP5 Planner | **done** | 43 checks; live dry plan balanced; commit `1501ba3` | fill needs the slice backfill; planner picks must reach the Campaign queue (gap found by the gate) |
 | WP6 Gate, events, Instantly setup | **done** (6a config + 35-campaign reconcile 09-15; 6b gates/events; Draft → flag pending test update) | commits `35cfa45`, `978cc29`, `fdee012` | activation is a go-step action |
 | WP7 Research + copy | **done** (acceptance PASS 09-15 17:05) | gate green on tests; content copy draft at `context/strategy/content-campaign-copy-draft.md`; commit `7329273`; acceptance run stopped all 10 at discover: Exa 402 NO_MORE_CREDITS | BLOCKED on Luka: Exa top-up, then rerun batch-4 acceptance; credits-refusal reason fix in flight |
-| WP8 Whole loop | **blocked** — Instantly retired 09-16 (decisions.md 04:00, "no more Instantly"); provider flipped to Smartlead, WP15 re-ran the dry run on the same pinned cohort and it still stops short of the WP8 baseline, on two blockers neither fixable in code | planner fill 12/38 passed (22 of 25 cohort accounts aged to "In sequence"); dispatch stopped before pre-flight on all 4 routed campaigns, `check:not_configured` (0 Smartlead mailboxes); `tools/ingest/runs/2026-09-15-wp15-dry-11.json`, `tools/planner/runs/2026-09-15-wp15-dry-9.json`, full table in e2e-tests.md "WP15 cutover dry run" | blocked(Luka): refresh/widen the pinned cohort (decisions.md 2026-09-15 19:25) · blocked(Jay): fund/connect Smartlead mailboxes → rerun the WP15 dry run clean → then the live push, Luka's go per batch |
-| WP9 Sweep + post-reply | not started | | after WP8 |
+| WP8 Whole loop | **dry-proven on Smartlead; live day waits for mailboxes + go** | cohort dry 09-16: 25 accounts → 100 filled → 82 routed → pre-flight stops on empty sender lists (`tools/ingest/runs/2026-09-15-wp15-dry-cohort-final.json`); 09-15 Instantly push failed for every lead and was rolled back (`enrollment_repair`) | first live batch on the pinned cohort on Luka's go, once Jay's mailboxes are pool-ready |
+| WP9 Sweep + post-reply | **sweep built (WP14), scheduled as daily-loop step 0**; positive reply → Attio task built; Slack DM waits for `SLACK_WEBHOOK_URL` | `tools/ingest/sweep_completed.py`; `events.py` | deals-on-positive-reply stays Designed |
+| WP10 Provider layer | **done** | `provider.py`, 59 tests; registry instantly + smartlead | |
+| WP11 Smartlead provider | **done** | `smartlead.py`, 38 tests; live smoke; A/B variants via `seq_variants` (probe 09-15) | |
+| WP12 35 campaigns in Smartlead | **done** | 35 adopted + configured, ids in column K, routing 35/35 (`2026-09-15-campaign-reconcile-wp12-apply-adopt-apply.json`, `-routing-only.json`) | senders wait for mailboxes |
+| WP13 Fleet | **built, waits for mailboxes** | `fleet.py` 31 tests; `2026-09-16-wp13-apply-2-apply.json` configure 35 × `setup:no_active_senders` | runs the cycle after Jay's uploads land |
+| WP14 Webhooks | **live via the Vercel proxy** | smoke 4/4 `2026-09-16-vercel-smartlead-smoke.json`; subscription 855794 repointed; token-only auth until a secret exists | real deliveries need mailboxes; Slack needs `SLACK_WEBHOOK_URL` |
+| WP15 Cutover | **code done; go blocked on Jay + Luka** | flag in `.env` + Lambda; `preflight:in_campaign`; provider fields; column K; `tools.ingest.cutover` 5 ok / 3 Jay / 2 Luka (`2026-09-15-cutover-verify.json`) | |
 
-Wave: Smartlead migration — WP10–WP14 done; WP15 provider flip (`.env` `SENDING_PROVIDER=smartlead`) + Attio fields + docs done, whole-loop dry run STOPPED (misses the WP8 baseline; aged cohort + 0 Smartlead mailboxes — open issue for Luka, e2e-tests.md WP15) · Last commit: see git log · Last push: 2026-09-16 00:03 · Live sends approved: cutover go pending (WP15)
+Wave: Smartlead migration complete in code (WP10–WP15); production go blocked on Jay's mailboxes and Luka's go · Last commit: see git log · Last push: 2026-09-16 03:38 · Live sends approved: none yet (cutover go is Luka's)
 
 ## Log
 
@@ -161,3 +167,23 @@ Wave: Smartlead migration — WP10–WP14 done; WP15 provider flip (`.env` `SEND
 | 2026-09-16 03:26 | Go checklist tool | `python3 -m tools.ingest.cutover` (commit `014a324`) prints the cutover checklist live any day, ledgered, read-only; today (`tools/ingest/runs/2026-09-15-cutover-verify.json`): go false — ok: provider flag in .env + Lambda, schema 12/12 + 26/26, webhook 855794 live (1 delivery in 24h), sweep scheduled, Instantly export archived (14 files); blocked on Jay: configured campaigns 0/35, pool-ready mailboxes 0, warmup ≥14d 0; blocked on Luka: `SLACK_WEBHOOK_URL`, the go line in this ledger. | |
 | 2026-09-16 03:30 | **Cohort repaired** · 25/25 available | `enrollment_repair` (commit below): the 55 enrollments carry `Never sent`; with the account_state rule (`9406cab`) every cohort account computes Available live, so no company write was needed (`tools/ingest/runs/2026-09-15-enrollment-repair-cohort-dry-2.json`: 25 × `repair:still_available`). Planner dry run on the cohort (`tools/planner/runs/2026-09-15-cohort-after-repair-2.json`, balanced): accounts 25/25, fill 319 → 100 (rule 11), route 100 → 60 (`route:exhausted_use_cases` 22, `route:sub_niche_excluded` 18), research 23 → 13 (10 `research:hook_pending`). WP8 baseline was route 82: the 22 exhausted-use-case stops are checked next. | |
 | 2026-09-16 03:36 | Planner · cohort back at baseline | `fill.tried_use_cases` ignores `Never sent` enrollments (commit below). Cohort dry run `tools/planner/runs/2026-09-15-cohort-after-repair-3.json`: accounts 25/25, fill 319 → 100, **route 100 → 82** (= WP8 baseline; only `route:sub_niche_excluded` 18 remains, a data fact), research 43 → 33 (10 hooks pending for new picks). Planner suites: spine 35, accounts_fill 25, route_run 19, loop 25. | |
+
+## Hand-off report (2026-09-16 03:38 Dubai)
+
+**Outcome by outcome** (goal prompt of 2026-09-15):
+
+| # | Outcome | State | Proof |
+|---|---|---|---|
+| 1 | Smartlead end to end, 35 campaigns, verbatim copy, plain text, 0/3/8, tab ids | **campaigns done**; pool / BCC / warmup / stagger wait for mailboxes | `tools/ingest/runs/2026-09-15-campaign-reconcile-wp12-apply-adopt-apply.json`, `-wp12-routing-only.json` (35/35), Smartlead holds exactly 35 |
+| 2 | Every uploaded mailbox configured within one cycle | **tool ready, 0 mailboxes yet** | `2026-09-16-wp13-apply-2-apply.json`; `fleet report` 0 of 0; monitor polls Smartlead every 5 min |
+| 3 | Webhooks → Attio, sweep, positive reply → task + Slack | **route live, sweep scheduled, task built; Slack blocked on `SLACK_WEBHOOK_URL`; real deliveries need mailboxes** | `2026-09-16-vercel-smartlead-smoke.json`, `-smartlead-webhook-repoint.json`, `daily-loop.js` step 0 |
+| 4 | Daily loop in batches of 25 until E ≥ P, ~100 per batch, hooks Sonnet/Opus | **built and dry-proven** | `workflows/daily-loop.js`; cohort plan 25 → 100 → 82 (`tools/planner/runs/2026-09-15-cohort-after-repair-3.json`) |
+| 5 | First live day on the pinned cohort | **blocked**: mailboxes (Jay) + go (Luka) | dry chain reaches pre-flight on all 35 Smartlead ids (`2026-09-15-wp15-dry-cohort-final.json`) |
+| 6 | Everything tested and green | **true** | 24 suites green tonight (ingest 11, planner 4, finder 4, research 3, schema check 12/12); routing 35/35; 789 run reports dated 09-15/16 all balanced |
+| 7 | Record current | **true** | status board, README rule 12, decisions, migration doc §6, this ledger |
+
+**What runs next, in order, without further design:** (1) mailboxes land → `fleet report`, `fleet warm --apply`, `instantly_setup --provider smartlead --apply` (pool, BCC, 35 staggered starts), `campaign_reconcile --provider smartlead` verify → configured 35/35; (2) Luka records the go in this ledger and sets `SLACK_WEBHOOK_URL` in `.env` (redeploy with `deploy.sh`); (3) `daily-loop.js` with `cohort: tools/planner/runs/2026-09-15-cohort.txt, apply: true` → funnel table, activation of the campaigns that received leads, E written back; (4) daily batches of 25 until E ≥ P; (5) first real reply/bounce/unsubscribe/interest deliveries settle the signature question and the bounce payload.
+
+**Blocked on Luka:** the cutover go; `SLACK_WEBHOOK_URL`; rotate `SMARTLEAD_API_KEY`, `INBOXINSIDERS_API_KEY`, `WEBHOOK_SECRET` (update Inbox Insiders' integration screen, the Smartlead subscription URL via `PUT /webhook/update/855794`, `.env`, redeploy). **Blocked on Jay:** mailboxes uploaded into Smartlead (or the credentials CSV per `jay-mailbox-handoff.md`).
+
+**Spend tonight:** no vendor spend (no finder or research runs); Smartlead Pro $94/mo active. Cumulative 09-15 ≈ $60 for ~455 emailable contacts.
