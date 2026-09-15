@@ -106,7 +106,11 @@ def check_in(label: str, needle, haystack) -> None:
 def _campaign_rows() -> list:
     with open(os.path.join(_FIXTURES, 'campaigns_tab.json')) as f:
         ranges = json.load(f)
-    return sheet.read_campaigns(sheet.FixtureSheet(ranges))
+    # The fixture's ids live in column B (Instantly); pin the provider
+    # explicitly rather than letting it inherit SENDING_PROVIDER from the
+    # shell — the same class of environment leak WP10's ledger records (a
+    # test reaching a live vendor because a key was exported).
+    return sheet.read_campaigns(sheet.FixtureSheet(ranges), provider='instantly')
 
 
 def _new_stage(name: str):

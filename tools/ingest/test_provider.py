@@ -21,6 +21,7 @@ from .provider import (
     CampaignConfig,
     Event,
     ProviderError,
+    PROVIDERS,
     Schedule,
     SEND_EVENTS,
     STATUSES,
@@ -202,34 +203,41 @@ def test_factory_reads_env_var():
 
 
 def test_factory_refuses_unknown_provider():
-    # The whole point: an unknown name raises, it never silently falls back
-    # to instantly. 'smartlead' is exactly the name WP11 will register.
+    # An unknown name raises, it never silently falls back to instantly.
     try:
-        provider_get(dry_run=True, name="smartlead")
-        FAILURES.append("factory should have refused 'smartlead'")
-    except ProviderError as e:
-        check("ProviderError mentions the bad name", "smartlead" in str(e), True)
-        check("ProviderError lists known providers", "instantly" in str(e), True)
-
-    try:
-        provider_get(dry_run=True, name="totally-bogus")
+        provider_get(dry_run=True, name="totally-bogus", api_key="")
         FAILURES.append("factory should have refused 'totally-bogus'")
     except ProviderError:
         pass
 
 
+def test_factory_builds_smartlead():
+    # The positive counterpart of the refusal test above, now that
+    # "smartlead" is a registered provider: it builds, it is a
+    # SmartleadProvider, and dry_run carries through exactly like every
+    # other provider name. api_key="" explicitly on every call — a fake key
+    # falling back to a real SMARTLEAD_API_KEY in the shell would break the
+    # no-network isolation this whole module depends on.
+    from .smartlead import SmartleadProvider
+    p = provider_get(dry_run=True, name="smartlead", api_key="")
+    check("smartlead builds -> name", p.name, "smartlead")
+    check("smartlead builds -> dry_run", p.dry_run, True)
+    check("smartlead builds -> SmartleadProvider", isinstance(p, SmartleadProvider), True)
+
+
 def test_factory_name_beats_env(monkeypatch=None):
     import os
+    from .smartlead import SmartleadProvider
     saved = os.environ.get("SENDING_PROVIDER")
     os.environ["SENDING_PROVIDER"] = "instantly"
     try:
-        # An explicit bad `name=` still refuses even with a valid env var —
-        # the explicit argument wins, it is not just a fallback source.
-        try:
-            provider_get(dry_run=True, name="smartlead")
-            FAILURES.append("explicit name= should win over env and still refuse")
-        except ProviderError:
-            pass
+        # An explicit `name=` still wins over a valid env var — that is the
+        # property under test — and now that "smartlead" is registered this
+        # is provable positively: the env says instantly, the explicit
+        # argument says smartlead, and smartlead is what gets built.
+        p = provider_get(dry_run=True, name="smartlead", api_key="")
+        check("explicit name= beats env: name", p.name, "smartlead")
+        check("explicit name= beats env: type", isinstance(p, SmartleadProvider), True)
     finally:
         if saved is None:
             os.environ.pop("SENDING_PROVIDER", None)
@@ -896,6 +904,12 @@ def test_events_vocab_exact_order_and_reexport_identity():
 
 def test_factory1_selection_and_refusal():
     import os
+    # PROV-2: the registry is exactly these two names, in this order — the
+    # same tuple every ProviderError message is built from, and the exact
+    # thing that keeps a third silently-added provider from going unnoticed
+    # by this suite.
+    check("PROV-2 PROVIDERS is exactly (instantly, smartlead)", PROVIDERS,
+          ("instantly", "smartlead"))
     saved = os.environ.get("SENDING_PROVIDER")
     had = "SENDING_PROVIDER" in os.environ
     try:
@@ -914,23 +928,24 @@ def test_factory1_selection_and_refusal():
         p = provider_get(dry_run=True, api_key="")
         check("FACTORY-1 case/whitespace-insensitive -> instantly", p.name, "instantly")
 
+        from .smartlead import SmartleadProvider
         os.environ["SENDING_PROVIDER"] = "smartlead"
-        try:
-            provider_get(dry_run=True)
-            FAILURES.append("FACTORY-1 SENDING_PROVIDER=smartlead should have refused")
-        except ProviderError as e:
-            check("FACTORY-1 smartlead error names smartlead", "smartlead" in str(e), True)
-            check("FACTORY-1 smartlead error lists known providers", "instantly" in str(e), True)
+        p = provider_get(dry_run=True, api_key="")
+        check("FACTORY-1 SENDING_PROVIDER=smartlead -> smartlead", p.name, "smartlead")
+        check("FACTORY-1 SENDING_PROVIDER=smartlead -> SmartleadProvider",
+              isinstance(p, SmartleadProvider), True)
 
         os.environ["SENDING_PROVIDER"] = "bogus"
         try:
-            provider_get(dry_run=True)
+            provider_get(dry_run=True, api_key="")
             FAILURES.append("FACTORY-1 SENDING_PROVIDER=bogus should have refused")
-        except ProviderError:
-            pass
+        except ProviderError as e:
+            check("FACTORY-1 bogus error names bogus", "bogus" in str(e), True)
+            check("FACTORY-1 bogus error lists BOTH known providers",
+                  "instantly" in str(e) and "smartlead" in str(e), True)
 
         try:
-            provider_get(dry_run=True, name="bogus")
+            provider_get(dry_run=True, name="bogus", api_key="")
             FAILURES.append("FACTORY-1 get(name='bogus') should have refused")
         except ProviderError:
             pass
@@ -965,6 +980,16 @@ def test_net1_no_network_guard():
                 FAILURES.append(f"NET-1 {fn.__name__} called _request instead of raising NotImplementedError")
 
 
+def test_provnet1_smartlead_empty_key_guard():
+    # SmartleadProvider falls back to os.environ["SMARTLEAD_API_KEY"] when
+    # api_key is None — a key that IS set in this repo's .env, which reached
+    # a live POST in the WP10 ledger for exactly this reason. Every test in
+    # this module that builds a "smartlead" provider passes api_key=""
+    # explicitly; this test covers the guard itself.
+    p = provider_get(name="smartlead", api_key="", dry_run=True)
+    check("PROV-NET-1 api_key stays the empty string, no env fallback", p.api_key, "")
+
+
 # ---------------------------------------------------------------- run all
 
 TESTS = (
@@ -974,6 +999,7 @@ TESTS = (
     test_factory_defaults_to_instantly,
     test_factory_reads_env_var,
     test_factory_refuses_unknown_provider,
+    test_factory_builds_smartlead,
     test_factory_name_beats_env,
     test_keyless_provider_short_circuits,
     test_instantly_alias_still_works,
@@ -1025,6 +1051,7 @@ TESTS = (
     test_events_vocab_exact_order_and_reexport_identity,
     test_factory1_selection_and_refusal,
     test_net1_no_network_guard,
+    test_provnet1_smartlead_empty_key_guard,
 )
 
 

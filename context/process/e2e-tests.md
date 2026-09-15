@@ -139,3 +139,104 @@ write 3 → judge 3 (one rewrite for opener diversity) → stamp 3 (dry). Run:
 on the way: the tier rule never ran after `ingest identify`, and `prepare`
 exited 0 silently when it wrote no prompts. The rehearsal of 2026-09-15 is the
 reference for what a green hook stage looks like.
+
+### WP15 cutover dry run (2026-09-16)
+
+Re-run after U1 (`provider._REGISTRY["smartlead"]`) and U2
+(`sheet.read_campaigns`'s provider-selected id column) landed. Exact
+commands, in order, `.env` sourced before the provider prefix so it isn't
+overwritten:
+
+```
+set -a && . ./.env && set +a && SENDING_PROVIDER=smartlead python3 -m tools.planner plan --cohort tools/planner/runs/2026-09-15-cohort.txt --label wp15-dry
+set -a && . ./.env && set +a && SENDING_PROVIDER=smartlead python3 -m tools.ingest.dispatch execute tools/planner/runs/2026-09-16-routing.json --label wp15-dry
+```
+
+The acceptance bar is 08-whole-loop-run.md's own WP8 baseline table on the
+identical pinned cohort (`tools/planner/runs/2026-09-15-cohort.txt`). Both
+runs balanced at every stage they reached; no `--apply`, nothing pushed.
+
+| Stage | Arrived | Passed | WP8 baseline passed | Top stop reasons |
+|---|---|---|---|---|
+| planner · demand | 5 | 4 | 4 | `demand:lane_dropped` × 1 (Partnerships — same as baseline) |
+| planner · accounts | 25 | **3** | 25 | `accounts:not_available` × 22 — aged Available → "In sequence" since the baseline was measured |
+| planner · fill | 38 | **12** | 100 | `fill:account_cap` 11, `fill:not_verified` 7, `fill:slice_taken` 5, `fill:no_email` 3 — proportional to 3 accounts, not a new defect |
+| planner · route | 12 | **4** | 82 | `route:sub_niche_excluded` × 8 |
+| planner · research | 3 | 3 | 0 (43 held) | nobody stopped; all 3 routed podcast/mentorship picks already carry an approved hook |
+| dispatch · dispatch/route | 0 | 0 | 81/81 | **never populated** — see below, not the same shape as the baseline's per-row stop |
+| dispatch · pre-flight | 4 campaigns | 0 | 35/35 | `check:not_configured` on all 4 routed campaigns (senders 0, bcc missing) |
+| dispatch · would push (dry) | 0 | 0 | 35 | exit 1, `PRE-FLIGHT FAILED: 8 campaign problem(s), 0 lead failure(s)` |
+
+Sources (U4's own acceptance pass, re-run clean end to end):
+`tools/planner/runs/2026-09-15-wp15-dry-9.json` (plan run — the `.env`/UTC
+report date lands on 2026-09-15 even though the walk-clock date is
+2026-09-16, same as every other report tonight; `tools/planner/runs/2026-09-16-plan.json`
+and `-routing.json` are the same run's "latest" copies, fixed filenames the
+planner always overwrites regardless of `--label`),
+`tools/ingest/runs/2026-09-15-wp15-dry-11.json` (dispatch run),
+`tools/ingest/runs/2026-09-15-cutover-checklist.json` (go checklist,
+regenerated this pass with fresh live evidence). Live tab read confirms
+column K holds all 35 Smartlead ids (0 missing) — the addendum's open
+question (a) is settled: K is not empty. All 11 required test suites
+(`test_provider`, `test_preflight`, `test_ingest`, `test_ledger`,
+`test_schema`, `test_smartlead`, `test_fleet`, `test_planner`,
+`test_route_run`, `test_sheet_writeback`, `test_loop`) ran green twice each,
+bare and with `SENDING_PROVIDER=smartlead` exported, before this dry run —
+22 green runs, 0 red. `schema check`'s earlier gate failure
+(`ATTIO_API_KEY is not set`) was confirmed to be the acceptance command
+missing the `set -a && . ./.env && set +a` prefix, not a code defect: run
+with the prefix, it is 11/11 attributes, 17/17 options, `ok: true,
+balanced: true`.
+
+**Two things worth stating precisely, not waved through:**
+
+1. **Dispatch's `dispatch`/`route` ledger stages read 0 arrived, not 12 or
+   94.** When every campaign a batch routes to fails campaign-level
+   pre-flight, `dispatch.execute` short-circuits before reading the queue at
+   all (`note: "no campaign passed pre-flight; queue not read"`) — this is
+   the documented "every routed campaign failed pre-flight → exit 1" branch
+   of `dispatch.verdict`'s table, not a new bug, but it means no row is
+   individually stopped `route:campaign_failed_preflight` this run — the
+   whole batch (`batch_people: 12`) is refused at the campaign level before
+   any per-lead reason is ever assigned. Anyone reading only the ledger
+   stages would see an empty, trivially-balanced 0=0+0 and miss that 12
+   people were in fact held; `report.batch_people` is where that count
+   actually lives.
+2. **Campaign STATUS `draft` never appears among the failure reasons.**
+   Every one of the 4 routed campaigns carries `"checks": {"status": true}`
+   and `"flags": ["preflight:draft_needs_activation"]` — `judge_campaign`
+   flags Draft, it never fails it. The only two `failures` on any campaign
+   are `bcc_list lacks crm@naironai.com` and `email_list is empty: no
+   sender accounts`. No code bug found here.
+
+**Verdict: STOP, on two independent blockers, neither fixable from this
+package's file list:**
+
+1. **The pinned cohort is still aged** (`blocked(Luka)`) — 22 of 25 accounts
+   remain "In sequence", unchanged from the prior dry run. decisions.md
+   (2026-09-15 19:25) pins this package to the one cohort; a dry run that
+   reaches WP8's fill/route volume needs Luka's go to widen or refresh it.
+2. **Smartlead still holds 0 mailboxes** (`blocked(Jay)`) — confirmed live
+   today (`fleet report`: 0 of 0 pool-ready) and via a fresh 35-campaign
+   `campaign_reconcile --provider smartlead` dry run: all 35 fail
+   `check:not_configured`, content rows (row37-39) included on the exact
+   same reason, not `COPY PENDING` — the copy stage passes 35/35 live.
+   Scope item 6's "ZERO `route:campaign_failed_preflight`" target is
+   unreachable until mailboxes exist, and per finding (1) above the code
+   doesn't even reach a point where that specific per-row reason would be
+   assigned — the whole batch is refused one stage earlier.
+
+**The go checklist** (`tools/ingest/runs/2026-09-15-cutover-checklist.json`,
+one `checklist` stage over `reasons.CUTOVER_STAGES`/`CUTOVER_REASONS`/
+`CUTOVER_FLAGS`, `preflight:in_campaign` is the provider-neutral code that
+replaces vendor-named "already in a live campaign" checks): 9 rows arrived,
+4 passed (`status: "ok"` in the persisted report — SENDING_PROVIDER flip
+documented, schema check green, 35 campaigns carrying tab ids, Instantly
+export archived), 4 stopped — 3 `cutover:blocked_fleet` (fleet report,
+pre-flight per campaign, webhook subscription's real-traffic proof) and 1
+`cutover:blocked_orchestrator` (sweep_completed has no cron and no
+documented manual run yet), plus 1 informational `cutover:unverified` flag
+(`SLACK_WEBHOOK_URL` still unset, blocked on Luka per decisions.md
+2026-09-15 23:51 — not a pass, and not one of the 4). Balanced by
+construction; nothing activated, nothing pushed — the live push stays
+Luka's go, per batch.

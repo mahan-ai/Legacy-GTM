@@ -44,10 +44,13 @@ because the hook step needs subagents.
 ## Guardrails the agent enforces on itself
 
 - Batch size is 25. The CLIs refuse more; do not work around them.
-- Never activate a campaign, never delete in Instantly, never push a lead
-  past a pre-flight failure. A gate stop is the system working.
-- Any campaign edit pauses it in Instantly (rename included); after an edit
-  check status and re-activate only with a go.
+- Never activate a campaign, never delete in the sending provider, never push
+  a lead past a pre-flight failure. A gate stop is the system working.
+- Any campaign edit pauses it on the sending provider (rename included);
+  after an edit check status and re-activate only with a go.
+- Instantly is history: no write of any kind goes there again
+  (`decisions.md`, rule 12). Live sends run on Smartlead —
+  `context/process/10-smartlead-migration.md`.
 - Vendor spend is reported per run; soft cap $0.10 per dispatched person.
 - Secrets come from `.env` and are never printed. Reports live under
   `tools/<tool>/runs/` and are committed; nothing lives in a scratchpad.

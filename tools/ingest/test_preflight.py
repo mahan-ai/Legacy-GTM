@@ -623,7 +623,8 @@ def test_check_leads_builds_gates_and_fetches_cap() -> None:
     v = check_leads(inst, leads, icp=_ICP)
     check("no gates given: lead_cap auto-fetched", v["lead_cap"],
           {"held": 150, "incoming": 1, "limit": WORKSPACE_LEAD_CAP,
-           "free": WORKSPACE_LEAD_CAP - 150, "would_be": 151, "over": False, "campaigns": 2})
+           "free": WORKSPACE_LEAD_CAP - 150, "would_be": 151, "over": False, "campaigns": 2,
+           "source": "analytics"})
     check("gates_checked is true even when the caller gave none", v["gates_checked"], True)
 
     given_gates = Gates(today=TODAY, lead_cap={"held": 1, "incoming": 1, "limit": 25_000,
@@ -695,7 +696,8 @@ def test_fetch_lead_cap() -> None:
     cap = fetch_lead_cap(inst, incoming=600)
     check("sums leads_count, treats None as 0",
           cap, {"held": 24_500, "incoming": 600, "limit": WORKSPACE_LEAD_CAP,
-               "free": 500, "would_be": 25_100, "over": True, "campaigns": 3})
+               "free": 500, "would_be": 25_100, "over": True, "campaigns": 3,
+               "source": "analytics"})
 
     small = fetch_lead_cap(inst, incoming=10, limit=100)
     check("a caller-given limit is honoured, free floors at 0",
@@ -875,12 +877,16 @@ def _build_gate_fixture() -> tuple[Ledger, dict]:
     stage = led.stage("preflight", input="route")
 
     # ---- batch 1: the same-run-only codes, gates=None (they don't need any) ----
-    # (`preflight:email/first_name/in_instantly/icp/hook`, plus the two
+    # (`preflight:email/first_name/in_campaign/icp/hook`, plus the two
     # 2026-09-15 account-rule codes below, `preflight:account_cap` and
     # `preflight:slice_collision` — `judge_batch`'s own bookkeeping, counted
     # purely within this run since no `Gates.account_views` is given.)
     email_lead = Lead(person=_person("p-fx-email", email=None), company=None)
     firstname_lead = Lead(person=_person("p-fx-firstname", first="Mitch Walters"), company=None)
+    # WP15: the code emitted here is `preflight:in_campaign` (provider-
+    # neutral — a judge never names a vendor); `preflight:in_instantly` is
+    # retained in the closed vocabulary only so historical reports still
+    # parse and is deliberately never emitted, so it has no fixture row.
     in_instantly_lead = Lead(person=_person("p-fx-ininstantly", email="fx-inst@x.example"),
                              company=None)
     icp_co = _company("co-fx-icp", niche="Solar")
@@ -1043,8 +1049,13 @@ def test_gate_fixture_all_codes_reachable() -> None:
     # gate:catch_all_cap is reachable now (WP6b review fix: `dispatch.
     # _email_ok` accepts Catch-all) — every closed preflight code gets a
     # primary row except preflight:email, which still lands on more than
-    # one id (checked separately below).
-    expected_primary = set(REASONS["preflight"]) - {"preflight:email"}
+    # one id (checked separately below). `preflight:in_instantly` is
+    # excluded too: it is retained in the closed vocabulary only so
+    # historical reports (written before the WP15 rename) still parse, and
+    # `judge_lead` deliberately never emits it any more, so it can have no
+    # fixture row.
+    expected_primary = (
+        set(REASONS["preflight"]) - {"preflight:email", "preflight:in_instantly"})
     check("every reachable code gets its own primary row",
           set(by_reason) - {"preflight:email"}, expected_primary)
     for reason, ids in by_reason.items():

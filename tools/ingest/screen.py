@@ -44,6 +44,17 @@ IN_PLAY_INTEREST = {"Interested", "Meeting booked", "Meeting completed", "Won"}
 
 DEFAULT_STALE_DAYS = 3
 
+# Review fix (2026-09-16): mirrors `sweep_completed._CAMPAIGN_ID_SLUGS` —
+# WP15 made dispatch's write provider-selected (`dispatch.ENROLLMENT_ID_SLUG`),
+# so a live Smartlead enrollment carries `smartlead_campaign_id` and never
+# `instantly_campaign_id`. This is the SECOND reader of the same rows
+# (`sweep_completed` is the first) and was left checking only the two old
+# columns — a person actively enrolled in a running Smartlead campaign read
+# as unenrolled here and could be re-benched and re-queued into it.
+CAMPAIGN_ID_SLUGS = (
+    "smartlead_campaign_id", "instantly_campaign_id", "heyreach_campaign_id",
+)
+
 
 @dataclass
 class Verdict:
@@ -153,9 +164,11 @@ class Screener:
             if outcome not in ("Active", "Paused", None):
                 continue
 
-            campaign_id = Attio.value(row, "instantly_campaign_id") or Attio.value(
-                row, "heyreach_campaign_id"
-            )
+            campaign_id = None
+            for slug in CAMPAIGN_ID_SLUGS:
+                campaign_id = Attio.value(row, slug)
+                if campaign_id:
+                    break
             if self.running_campaign_ids is not None:
                 if campaign_id and campaign_id in self.running_campaign_ids:
                     return f"active enrollment in running campaign {campaign_id}"

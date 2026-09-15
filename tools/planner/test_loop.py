@@ -224,18 +224,33 @@ class _FakeRunner:
 
 def _run(tmp: str, *, planner, runner, lanes, apply=False, max_batches=20,
          label='test', cohort_path=None) -> tuple[int, dict, list[str]]:
-    printed: list[str] = []
-    exit_code, report = loop_mod.run_loop(
-        attio=object(), sheet=_fixture_sheet(lanes), today=TODAY, apply=apply,
-        max_batches=max_batches, label=label, planner=planner, runner=runner,
-        out_dir=os.path.join(tmp, 'planner-runs'),
-        report_dir=os.path.join(tmp, 'planner-runs'),
-        finder_dir=os.path.join(tmp, 'finder-runs'),
-        ingest_dir=os.path.join(tmp, 'ingest-runs'),
-        cohort_path=cohort_path,
-        say=printed.append,
-    )
-    return exit_code, report, printed
+    # `run_loop`'s own `executed_by_lane_cross_check` reads the Campaigns
+    # tab through `sheet.read_campaigns()` with no explicit provider —
+    # `_fixture_sheet()`'s ids live in column B (Instantly) only, so the
+    # provider is pinned for the duration rather than inherited from the
+    # shell. Same class of environment leak WP10's ledger records (a test
+    # reaching a live vendor because a key was exported).
+    had_provider = 'SENDING_PROVIDER' in os.environ
+    saved_provider = os.environ.get('SENDING_PROVIDER')
+    os.environ['SENDING_PROVIDER'] = 'instantly'
+    try:
+        printed: list[str] = []
+        exit_code, report = loop_mod.run_loop(
+            attio=object(), sheet=_fixture_sheet(lanes), today=TODAY, apply=apply,
+            max_batches=max_batches, label=label, planner=planner, runner=runner,
+            out_dir=os.path.join(tmp, 'planner-runs'),
+            report_dir=os.path.join(tmp, 'planner-runs'),
+            finder_dir=os.path.join(tmp, 'finder-runs'),
+            ingest_dir=os.path.join(tmp, 'ingest-runs'),
+            cohort_path=cohort_path,
+            say=printed.append,
+        )
+        return exit_code, report, printed
+    finally:
+        if had_provider:
+            os.environ['SENDING_PROVIDER'] = saved_provider
+        else:
+            os.environ.pop('SENDING_PROVIDER', None)
 
 
 def _stage(report: dict, name: str) -> dict:
@@ -735,6 +750,67 @@ def test_e_is_capped_by_the_by_campaign_counts() -> None:
                    report['report']['notes'])
 
 
+def test_dispatch_counts_reads_already_in_campaign_alone() -> None:
+    """LOOP-K-1: a Smartlead-shaped dispatch report carries ONLY
+    `already_in_campaign` (WP10's provider-neutral name), never the old
+    `already_in_instantly` key. `_dispatch_counts`'s own OUTPUT key stays
+    `already_in_instantly` — nothing downstream is renamed — but the
+    number comes through."""
+    doc = {'routed': 5, 'pushed': 5, 'held_preflight': 0, 'held_missing_variables': 0,
+          'already_in_campaign': 3, 'failures': [], 'by_campaign': {}}
+    counts = loop_mod._dispatch_counts(doc)
+    check("already_in_campaign alone still reports under already_in_instantly",
+          counts['already_in_instantly'], 3)
+
+
+def test_dispatch_counts_reads_already_in_instantly_alone() -> None:
+    """LOOP-K-2: the existing fixture at line ~164 (the old spelling
+    alone) still reports correctly — this is the sibling case, added
+    beside it rather than changing it."""
+    doc = {'routed': 5, 'pushed': 5, 'held_preflight': 0, 'held_missing_variables': 0,
+          'already_in_instantly': 4, 'failures': [], 'by_campaign': {}}
+    counts = loop_mod._dispatch_counts(doc)
+    check("already_in_instantly alone reports its own number",
+          counts['already_in_instantly'], 4)
+
+
+def test_dispatch_counts_both_spellings_same_value_no_double_count() -> None:
+    """LOOP-K-3: a report carrying BOTH spellings with the same value (a
+    transition-wave report, or a caller that writes both defensively)
+    reports that one number once — never double-counted by summing the
+    two keys."""
+    doc = {'routed': 5, 'pushed': 5, 'held_preflight': 0, 'held_missing_variables': 0,
+          'already_in_campaign': 2, 'already_in_instantly': 2, 'failures': [], 'by_campaign': {}}
+    counts = loop_mod._dispatch_counts(doc)
+    check("both spellings at the same value report that value once, not double",
+          counts['already_in_instantly'], 2)
+
+
+def test_dispatch_counts_prefers_already_in_campaign_when_shapes_conflict() -> None:
+    """Companion to LOOP-K-3: when the two spellings disagree, the
+    provider-neutral name wins (the docstring's own stated preference),
+    proving the preference is real and not incidental to the values
+    happening to match above."""
+    doc = {'routed': 5, 'pushed': 5, 'held_preflight': 0, 'held_missing_variables': 0,
+          'already_in_campaign': 7, 'already_in_instantly': 1, 'failures': [], 'by_campaign': {}}
+    counts = loop_mod._dispatch_counts(doc)
+    check("already_in_campaign wins when the two disagree",
+          counts['already_in_instantly'], 7)
+
+
+def test_dispatch_counts_already_in_campaign_under_persisted_report_shape() -> None:
+    """The persisted-report shape (`{'report': {...}}`) also prefers
+    `already_in_campaign` when either shape of the doc carries it, exactly
+    as the live hot path's raw dict does — the same split
+    `_dispatch_counts`'s docstring describes for every other counter."""
+    doc = {'report': {'routed': 5, 'pushed': 5, 'held_preflight': 0,
+                       'held_missing_variables': 0, 'already_in_campaign': 6,
+                       'failures': [], 'by_campaign': {}}}
+    counts = loop_mod._dispatch_counts(doc)
+    check("persisted-report shape reads already_in_campaign too",
+          counts['already_in_instantly'], 6)
+
+
 def test_vocabulary_is_closed_and_new() -> None:
     """Both new stages exist in `reasons.py`, and adding them did not touch
     the seven that were already there."""
@@ -771,6 +847,11 @@ TESTS = [
     test_dispatch_stops_are_subtracted_from_e,
     test_nobody_is_credited_when_dispatch_routed_nobody,
     test_e_is_capped_by_the_by_campaign_counts,
+    test_dispatch_counts_reads_already_in_campaign_alone,
+    test_dispatch_counts_reads_already_in_instantly_alone,
+    test_dispatch_counts_both_spellings_same_value_no_double_count,
+    test_dispatch_counts_prefers_already_in_campaign_when_shapes_conflict,
+    test_dispatch_counts_already_in_campaign_under_persisted_report_shape,
     test_vocabulary_is_closed_and_new,
 ]
 

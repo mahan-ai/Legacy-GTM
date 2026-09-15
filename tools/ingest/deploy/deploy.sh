@@ -5,8 +5,14 @@
 #
 #   ./tools/ingest/deploy/deploy.sh
 #
-# Reads ATTIO_API_KEY / OPENROUTER_API_KEY / APP_PASSWORD from .env and sets them
-# as Lambda environment variables. Nothing secret is written to the repo.
+# Reads from .env and sets as Lambda environment variables: INGEST_BUCKET,
+# APP_PASSWORD, ATTIO_API_KEY, OPENROUTER_API_KEY, OPENROUTER_MODEL,
+# INSTANTLY_API_KEY, WEBHOOK_SECRET, SMARTLEAD_API_KEY,
+# SMARTLEAD_WEBHOOK_SECRET, SLACK_WEBHOOK_URL, and SENDING_PROVIDER (defaults
+# to `instantly` when unset, so a deploy run before the cutover carries no
+# behaviour change and a deploy run after it carries the flip). Nothing
+# secret is written to the repo — the environment is built into a gitignored
+# temp file, passed to AWS as `file://`, and removed on exit.
 #
 # The pipeline has no third-party Python dependencies (stdlib only), so this is a
 # plain zip rather than a container image — no ECR, no Docker, ~40KB upload.
@@ -81,7 +87,42 @@ find "$BUILD" -name 'bench_models.py' -delete 2>/dev/null || true
 (cd "$BUILD" && zip -qr /tmp/gtm-ingest.zip .)
 echo "package $(du -h /tmp/gtm-ingest.zip | cut -f1)"
 
-ENVVARS="Variables={INGEST_BUCKET=$BUCKET,APP_PASSWORD=$APP_PASSWORD,ATTIO_API_KEY=$ATTIO_API_KEY,OPENROUTER_API_KEY=${OPENROUTER_API_KEY:-},OPENROUTER_MODEL=${OPENROUTER_MODEL:-qwen/qwen3.7-flash},INSTANTLY_API_KEY=${INSTANTLY_API_KEY:-},WEBHOOK_SECRET=${WEBHOOK_SECRET:-},SMARTLEAD_API_KEY=${SMARTLEAD_API_KEY:-},SMARTLEAD_WEBHOOK_SECRET=${SMARTLEAD_WEBHOOK_SECRET:-},SLACK_WEBHOOK_URL=${SLACK_WEBHOOK_URL:-}}"
+# The `Variables={...}` shorthand parser breaks on any value containing `=`
+# — this bit live 2026-09-16 when the Instantly key's base64 padding broke
+# the deploy, and that deploy was finished by hand with
+# `--environment file://env.json`. A JSON file has no such limit, so every
+# value is written through a tiny stdlib json.dumps rather than hand-quoted
+# into a string — never sed a secret into JSON.
+ENVFILE=$(mktemp -t gtm-ingest-env)
+trap 'rm -f "$ENVFILE"' EXIT
+# The KEY="value" lines below must sit BEFORE `python3 -c`, not after it —
+# a `command \` continuation followed by `KEY=val \` lines makes those lines
+# ARGV to the command that precedes them, not environment assignments, the
+# moment they come after it. Review fix, 2026-09-16: they used to trail the
+# python3 call, so `os.environ.get(k, "")` never saw them and every key
+# not already exported by `set -a; . ./.env` (INGEST_BUCKET is never set in
+# .env — it's computed into this script's own $BUCKET above) shipped empty,
+# and the next deploy's whole-environment REPLACE would have wiped it.
+INGEST_BUCKET="$BUCKET" \
+APP_PASSWORD="$APP_PASSWORD" \
+ATTIO_API_KEY="$ATTIO_API_KEY" \
+OPENROUTER_API_KEY="${OPENROUTER_API_KEY:-}" \
+OPENROUTER_MODEL="${OPENROUTER_MODEL:-qwen/qwen3.7-flash}" \
+INSTANTLY_API_KEY="${INSTANTLY_API_KEY:-}" \
+WEBHOOK_SECRET="${WEBHOOK_SECRET:-}" \
+SMARTLEAD_API_KEY="${SMARTLEAD_API_KEY:-}" \
+SMARTLEAD_WEBHOOK_SECRET="${SMARTLEAD_WEBHOOK_SECRET:-}" \
+SLACK_WEBHOOK_URL="${SLACK_WEBHOOK_URL:-}" \
+SENDING_PROVIDER="${SENDING_PROVIDER:-instantly}" \
+python3 -c '
+import json, os, sys
+keys = ["INGEST_BUCKET", "APP_PASSWORD", "ATTIO_API_KEY", "OPENROUTER_API_KEY",
+        "OPENROUTER_MODEL", "INSTANTLY_API_KEY", "WEBHOOK_SECRET",
+        "SMARTLEAD_API_KEY", "SMARTLEAD_WEBHOOK_SECRET", "SLACK_WEBHOOK_URL",
+        "SENDING_PROVIDER"]
+out = {k: os.environ.get(k, "") for k in keys}
+json.dump({"Variables": out}, sys.stdout)
+' > "$ENVFILE"
 
 if aws lambda get-function --function-name "$FUNCTION" --region "$REGION" >/dev/null 2>&1; then
   echo "updating function"
@@ -89,7 +130,7 @@ if aws lambda get-function --function-name "$FUNCTION" --region "$REGION" >/dev/
     --zip-file fileb:///tmp/gtm-ingest.zip >/dev/null
   aws lambda wait function-updated --function-name "$FUNCTION" --region "$REGION"
   aws lambda update-function-configuration --function-name "$FUNCTION" --region "$REGION" \
-    --timeout 900 --memory-size 2048 --environment "$ENVVARS" >/dev/null
+    --timeout 900 --memory-size 2048 --environment "file://$ENVFILE" >/dev/null
 else
   echo "creating function"
   # 2 GB because preload holds ~21k companies + 37k people in memory; 15 min
@@ -98,7 +139,7 @@ else
     --runtime python3.12 --handler lambda_handler.handler \
     --role "arn:aws:iam::$ACCOUNT:role/$ROLE" \
     --timeout 900 --memory-size 2048 \
-    --zip-file fileb:///tmp/gtm-ingest.zip --environment "$ENVVARS" >/dev/null
+    --zip-file fileb:///tmp/gtm-ingest.zip --environment "file://$ENVFILE" >/dev/null
 fi
 aws lambda wait function-updated --function-name "$FUNCTION" --region "$REGION"
 

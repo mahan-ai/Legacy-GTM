@@ -102,17 +102,13 @@ REASONS: dict[str, frozenset[str]] = {
     'preflight': frozenset({
         'preflight:email',
         'preflight:first_name',
-        # NOTE (WP11, 2026-09-16): design §1.9 row 66 invites a rename to
-        # `preflight:in_campaign` now that a second provider exists, but
-        # `preflight.judge_lead` still emits the bare code `in_instantly`
-        # and `test_preflight.test_gate_fixture_all_codes_reachable`
-        # (test_preflight.py:1047) asserts every code in
-        # `set(REASONS["preflight"]) - {"preflight:email"}` is reachable
-        # from the gate fixture — a new `preflight:in_campaign` alongside
-        # this one would be unreachable and would fail that test, which
-        # lives outside WP11's file list. The rename needs `preflight.py`
-        # and `test_preflight.py` edited together (WP14/WP15). Do not
-        # re-derive this as a bug; do not add the new code here.
+        # WP15 (design §1.9 row 66): `preflight:in_campaign` is the code a
+        # judge now emits for "already in a live campaign on this
+        # provider" — provider-neutral, so a judge never names a vendor.
+        # `preflight:in_instantly` is kept ONLY so historical run reports
+        # (written before this rename) still parse against this closed
+        # vocabulary; nothing in this codebase emits it any more.
+        'preflight:in_campaign',
         'preflight:in_instantly',
         'preflight:icp',
         'preflight:hook',
@@ -210,7 +206,7 @@ FLAGS: dict[str, frozenset[str]] = {
 # exactly one bucket; the rest of the story goes in `detail`, not in a
 # second stop.
 PREFLIGHT_PRECEDENCE = (
-    'lead_cap', 'email', 'first_name', 'in_instantly',
+    'lead_cap', 'email', 'first_name', 'in_campaign',
     'account_blocked', 'account_engaged', 'account_cooling',
     'slice_active', 'account_cap',
     'stale_verification', 'icp', 'hook', 'hook_not_approved',
@@ -223,6 +219,7 @@ PREFLIGHT_PRECEDENCE = (
 # cannot express `gate:*`.
 PREFLIGHT_CODE = {
     'email': 'preflight:email', 'first_name': 'preflight:first_name',
+    'in_campaign': 'preflight:in_campaign',
     'in_instantly': 'preflight:in_instantly', 'icp': 'preflight:icp',
     'hook': 'preflight:hook',
     # `judge_batch`'s own same-run bookkeeping — deliberately NOT the bare
@@ -472,3 +469,20 @@ SWEEP_FLAGS = {
     # events._campaign_completed / events._engage.
     'close': frozenset({'close:no_company', 'close:engaged_freeze_kept', 'close:blocked_freeze_kept'}),
 }
+
+# ---------------------------------------------------------------- cutover (WP15)
+# The go-checklist report U4 prints (`tools/ingest/runs/<date>-cutover-
+# checklist.json`) is not a ledger stage over rows — it is one row per
+# checklist item — but every item still needs a closed reason for why it
+# isn't `ok`, per the same law as everything else in this file. Kept out of
+# REASONS/FLAGS for the same reason EVENT_REASONS, SMOKE_REASONS,
+# FLEET_REASONS and SWEEP_REASONS are: test_ledger.test_vocabulary_shape
+# pins REASONS' keys to INGEST_STAGES | DISPATCH_STAGES. This unit only
+# defines the vocabulary; U4 writes the checklist itself.
+CUTOVER_STAGES = ('checklist',)
+CUTOVER_REASONS = {'checklist': frozenset({
+    'cutover:blocked_fleet',        # waiting on mailboxes from Jay (0 in Smartlead today)
+    'cutover:blocked_orchestrator', # only the orchestrator or Luka can clear it (cron, a go, a key)
+    'cutover:failing',              # the check ran and came back red
+})}
+CUTOVER_FLAGS = {'checklist': frozenset({'cutover:unverified'})}  # could not be read live

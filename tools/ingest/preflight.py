@@ -425,8 +425,9 @@ def judge_lead(lead: Lead, *, icp: dict, in_campaigns: set[str],
         failures.append(("first_name", f"first_name {first!r} is not a single name"))
 
     if in_campaigns:
-        failures.append(("in_instantly",
-                         "already in Instantly campaign(s): " + ", ".join(sorted(in_campaigns))))
+        failures.append(("in_campaign",
+                         "already in a live campaign on this provider: "
+                         + ", ".join(sorted(in_campaigns))))
 
     fails, icp_flags = qualify(lead.company, person, icp)
     failures.extend(("icp", f) for f in fails)
@@ -643,11 +644,18 @@ def fetch_accounts(provider=None, *, instantly=None) -> "dict[str, Account] | No
 
 def fetch_membership(provider=None, emails: list[str] | None = None, *,
                      instantly=None) -> dict[str, set[str]]:
-    # `leads_by_email`, not `campaigns_holding` — the pre-WP10 test fakes
-    # only define the former; `campaigns_holding` is the provider-Protocol
-    # name and stays an alias WP11 switches this call to.
+    # Prefer the Protocol name (`campaigns_holding`); fall back to
+    # `leads_by_email` for the pre-WP10 test fakes (and InstantlyProvider,
+    # which defines both). WP15 real bug fix: SmartleadProvider defines
+    # `campaigns_holding` and has NO `leads_by_email` alias, so calling
+    # `leads_by_email` unconditionally raised AttributeError on the very
+    # first Smartlead dispatch.
     provider = provider if provider is not None else instantly
-    return provider.leads_by_email(emails)
+    fn = getattr(provider, "campaigns_holding", None) or getattr(provider, "leads_by_email", None)
+    if fn is None:
+        raise TypeError(
+            f"{provider!r} exposes neither campaigns_holding nor leads_by_email")
+    return fn(emails)
 
 
 def _ref_ids(record: dict, slug: str) -> list[str]:
@@ -714,25 +722,104 @@ def fetch_account_views(attio, companies: dict[str, dict], *,
     return views
 
 
+def _legacy_lead_cap_shape(result: dict, incoming: int) -> dict:
+    """Translates a pre-WP15 `provider.lead_cap()` result
+    (`{limit, used, incoming, would_exceed}`, `InstantlyProvider`'s shape)
+    into the current one (`{held, incoming, limit, free, would_be, over}`,
+    `SmartleadProvider`'s shape and the one `judge_batch` reads). Called
+    only when the result has no `over` key, so a provider already returning
+    the current shape passes through untouched. `limit` of `None` (an
+    unlimited-plan provider that still returned a dict instead of a clean
+    `None`, if one ever did) leaves `free`/`over` as `None`/`False` rather
+    than raising, matching this module's own "uncounted cap" posture
+    elsewhere."""
+    limit = result.get("limit")
+    held = result.get("used", 0)
+    inc = result.get("incoming", incoming)
+    would_be = held + inc
+    over = result.get("would_exceed")
+    if over is None:
+        over = would_be > limit if limit is not None else False
+    return {"held": held, "incoming": inc, "limit": limit,
+           "free": None if limit is None else max(limit - held, 0),
+           "would_be": would_be, "over": over}
+
+
 def fetch_lead_cap(provider=None, incoming: int = 0, *,
                    limit: int = WORKSPACE_LEAD_CAP, instantly=None) -> dict | None:
-    """Workspace leads currently held by campaigns, counted the way
-    `instantly_leads_cleanup.py` already counts them: sum of `leads_count`
-    over the provider's analytics call (a bare, unpaginated JSON list).
+    """The workspace's lead-cap gate, provider-aware since WP15.
 
-    Returns None when there is no API key, when the given client has neither
-    `campaign_analytics` nor `analytics` at all (a test double built before
-    this check existed, say), or when the read itself fails (a vendor
-    outage) — the caller (`check_leads`) decides what an uncounted cap
-    means; this function only ever reports what it could actually verify,
-    and never raises out of a live `dispatch.execute()` (review fix,
-    2026-09-15: this read used to be unguarded, so a transient Instantly
-    failure crashed the whole run before a report could be written — same
-    posture `fetch_accounts` already takes for the same reason).
-    Returns {held, incoming, limit, free, would_be, over, campaigns} otherwise."""
+    Prefers `provider.lead_cap(incoming)` — the provider's OWN plan limit
+    (Smartlead: `SMARTLEAD_LEAD_CAP`, `<= 0` meaning unlimited, design §1.4
+    row 29) — when the provider exposes that method. A dict comes back
+    verbatim plus a `"source"` key. A CLEAN `None` from that call is itself
+    the answer ("this provider's plan has no ceiling") and is returned
+    as-is, never treated as a cue to fall back to a different provider's
+    cap (review fix, 2026-09-16: this used to fall through to the analytics
+    path below on ANY non-dict result, including a genuine "no cap" answer
+    — an unlimited-plan provider would silently get judged against
+    Instantly's unrelated `WORKSPACE_LEAD_CAP` instead of going uncapped).
+    Only a provider with NO `lead_cap` method at all, or one whose call
+    raises `RuntimeError` (a transient read failure), falls through to
+    today's pre-WP15 behaviour: workspace leads currently held by
+    campaigns, counted the way `instantly_leads_cleanup.py` already counts
+    them, summed against `WORKSPACE_LEAD_CAP` (Instantly's own 25,000,
+    meaningless for a different provider's plan) — that fallback dict
+    carries `"source": "analytics"`.
+
+    Returns None when there is no API key, when neither path is available
+    (a test double built before this check existed, say), when a provider
+    with no `lead_cap` method also has no analytics method, or when every
+    available read fails — the caller (`check_leads`) decides what an
+    uncounted cap means; this function only ever reports what it could
+    actually verify, and never raises out of a live `dispatch.execute()`
+    (review fix, 2026-09-15: this read used to be unguarded, so a transient
+    Instantly failure crashed the whole run before a report could be
+    written — same posture `fetch_accounts` already takes for the same
+    reason)."""
     provider = provider if provider is not None else instantly
     if not provider.api_key:
         return None
+
+    lead_cap_fn = getattr(provider, "lead_cap", None)
+    if lead_cap_fn is not None:
+        try:
+            result = lead_cap_fn(incoming)
+        except RuntimeError:
+            result = None
+        else:
+            if isinstance(result, dict):
+                if "over" not in result:
+                    # Review fix, 2026-09-16: `InstantlyProvider.lead_cap`
+                    # still returns its pre-WP15 shape
+                    # (`limit`/`used`/`incoming`/`would_exceed`) — the one
+                    # this function itself computes below under
+                    # `"source": "analytics"` — rather than the
+                    # `held`/`incoming`/`limit`/`free`/`would_be`/`over`
+                    # shape `judge_batch` actually reads. `instantly.py` is
+                    # outside this package's file list, so the fix lives
+                    # here, at the one seam every provider's `lead_cap`
+                    # result already passes through: a legacy-shaped dict
+                    # (no `over` key) is translated into the current shape
+                    # before anything downstream sees it, instead of the
+                    # cap gate silently reading `None` for `over` (batch
+                    # admitted regardless of the workspace cap) and, on the
+                    # rare run where it DID fire, `judge_batch`'s refusal
+                    # string raising `KeyError` on the missing `held`/`free`.
+                    result = _legacy_lead_cap_shape(result, incoming)
+                return {**result, "source": "provider.lead_cap"}
+            # A clean call that returned None means THIS PROVIDER says its
+            # plan has no ceiling (Smartlead: `SMARTLEAD_LEAD_CAP <= 0`,
+            # "Unlimited Smart", design §1.4 row 29) — that IS the answer,
+            # never a cue to go measure against a different provider's cap
+            # (review fix, 2026-09-16: this used to fall through to the
+            # analytics path below, which sums THIS provider's own
+            # `leads_count` against Instantly's 25,000 `WORKSPACE_LEAD_CAP`
+            # — an unrelated ceiling for an unlimited plan).
+            return None
+        # Only a RuntimeError (a transient read failure) reaches here, and
+        # falls through to the analytics path as a best-effort fallback.
+
     # `campaign_analytics` first (today's fakes and the live Instantly
     # client), then `analytics` (the provider.SendingProvider Protocol name)
     # — so either shape of client works with no call-site change.
@@ -747,7 +834,8 @@ def fetch_lead_cap(provider=None, incoming: int = 0, *,
     would_be = held + incoming
     return {"held": held, "incoming": incoming, "limit": limit,
            "free": max(limit - held, 0), "would_be": would_be,
-           "over": would_be > limit, "campaigns": len(analytics)}
+           "over": would_be > limit, "campaigns": len(analytics),
+           "source": "analytics"}
 
 
 def fleet_capacity(accounts) -> dict:

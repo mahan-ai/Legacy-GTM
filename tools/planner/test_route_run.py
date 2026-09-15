@@ -166,7 +166,11 @@ def _campaigns_rows() -> list[models.CampaignRow]:
     with open(os.path.join(_FIXTURES, 'campaigns_tab.json')) as f:
         ranges = json.load(f)
     fs = sheet.FixtureSheet(ranges)
-    return sheet.read_campaigns(fs)
+    # The fixture's ids live in column B (Instantly); pin the provider
+    # explicitly rather than letting it inherit SENDING_PROVIDER from the
+    # shell — the same class of environment leak WP10's ledger records (a
+    # test reaching a live vendor because a key was exported).
+    return sheet.read_campaigns(fs, provider='instantly')
 
 
 def _pick(record_id='p1', *, lane='sales', function='Ops', level='L3',
@@ -649,8 +653,23 @@ def test_plan_full_fixture_dry_batch():
     })
 
     with tempfile.TemporaryDirectory() as tmp:
-        report = run.plan(attio=attio, sheet=fs, today=_TODAY, accounts=3, apply=False,
-                          out_dir=tmp, report_dir=tmp)
+        # `run.plan()` reaches `route.py`, which reads the Campaigns tab
+        # through `sheet.read_campaigns()` with no explicit provider —
+        # this fixture's ids live in column B (Instantly) only, so the
+        # provider is pinned for the duration rather than inherited from
+        # the shell. Same class of environment leak WP10's ledger records
+        # (a test reaching a live vendor because a key was exported).
+        _had_provider = 'SENDING_PROVIDER' in os.environ
+        _saved_provider = os.environ.get('SENDING_PROVIDER')
+        os.environ['SENDING_PROVIDER'] = 'instantly'
+        try:
+            report = run.plan(attio=attio, sheet=fs, today=_TODAY, accounts=3, apply=False,
+                              out_dir=tmp, report_dir=tmp)
+        finally:
+            if _had_provider:
+                os.environ['SENDING_PROVIDER'] = _saved_provider
+            else:
+                os.environ.pop('SENDING_PROVIDER', None)
 
         check_true('plan(): balanced', report.get('balanced', False),
                   report.get('unbalanced'))

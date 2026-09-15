@@ -175,15 +175,23 @@ def _instantly(dry_run: bool, **kwargs) -> "SendingProvider":
     return InstantlyProvider(dry_run=dry_run, **kwargs)
 
 
+def _smartlead(dry_run: bool, **kwargs) -> "SendingProvider":
+    # Lazy import for the same reason `_instantly` is: smartlead.py imports
+    # THIS module for Account/Campaign/Event/Step/SEND_EVENTS.
+    from .smartlead import SmartleadProvider
+    return SmartleadProvider(dry_run=dry_run, **kwargs)
+
+
 # name -> constructor. A `{name: constructor}` registry, not a validated-
 # then-ignored name: PROVIDERS (the set of valid names) and the class each
-# one builds are the SAME mapping, so adding a provider (WP11's "smartlead")
-# and wiring its constructor are one edit, not two that can drift apart —
-# validating `chosen` against a name list and then unconditionally building
+# one builds are the SAME mapping, so registering a provider and wiring its
+# constructor are one edit, not two that can drift apart — validating
+# `chosen` against a name list and then unconditionally building
 # `InstantlyProvider` regardless of which name passed is exactly the bug
-# this registry closes.
+# this registry closes. Both "instantly" and "smartlead" build today.
 _REGISTRY: dict[str, Callable[..., SendingProvider]] = {
     "instantly": _instantly,
+    "smartlead": _smartlead,
 }
 
 PROVIDERS = tuple(_REGISTRY)
@@ -199,9 +207,10 @@ def resolved_name(name: str | None = None) -> str:
     module-level `Instantly` name, because that is the exact seam every
     existing `_swap(dispatch, Instantly=...)`/`_swap(preflight,
     Instantly=...)` test double patches, while any other resolved name
-    (WP11's "smartlead", once registered) goes through `get()` — so
-    `SENDING_PROVIDER` is never silently ignored for a real switch, and
-    today's tests never need to fake the module they don't import."""
+    (including "smartlead", registered in `_REGISTRY` above) goes through
+    `get()` — so `SENDING_PROVIDER` is never silently ignored for a real
+    switch, and today's tests never need to fake the module they don't
+    import."""
     return (name or os.environ.get("SENDING_PROVIDER") or "instantly").strip().lower()
 
 

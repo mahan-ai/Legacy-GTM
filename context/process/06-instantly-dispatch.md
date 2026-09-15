@@ -1,3 +1,9 @@
+> **This document is the historical record of the Instantly-era dispatch**
+> and remains accurate for `InstantlyProvider`, which still reads Instantly
+> for history. From the cutover go, the system **sends on Smartlead** — see
+> `context/process/10-smartlead-migration.md`. No write of any kind goes to
+> Instantly again (`decisions.md`, rule 12).
+
 # 6 · Instantly: the dispatch
 
 **Job:** put gated people into the right Instantly campaign with every Attio

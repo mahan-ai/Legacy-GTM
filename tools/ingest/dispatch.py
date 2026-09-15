@@ -50,6 +50,33 @@ from .write import SENDABLE_VERIFICATION
 PEOPLE = "people"
 ENROLLMENTS = "campaign_enrollments"
 
+# Provider name -> the `campaign_enrollments` text attribute that carries
+# THAT provider's campaign id, mirroring `sweep_completed.ENROLLMENT_
+# CAMPAIGN_SLUGS`'s own map (that module reads across every provider column
+# to find whichever one is set; this one picks the single column the CURRENT
+# provider writes). `instantly_campaign_id` is Instantly's, created long
+# before this map existed; `smartlead_campaign_id` and `heyreach_campaign_id`
+# are the create-only Attio attributes WP15's schema apply added.
+ENROLLMENT_ID_SLUG: dict[str, str] = {
+    "instantly": "instantly_campaign_id",
+    "smartlead": "smartlead_campaign_id",
+    "heyreach":  "heyreach_campaign_id",
+}
+
+
+def enrollment_id_slug(provider_name: str) -> str:
+    """The `campaign_enrollments` attribute a given provider's campaign id
+    lives under. Raises ValueError (never the bare KeyError) on a provider
+    this map doesn't know, so the error names the actual unknown value
+    rather than a raw dict lookup traceback."""
+    try:
+        return ENROLLMENT_ID_SLUG[provider_name]
+    except KeyError:
+        raise ValueError(
+            f"no enrollment id attribute known for provider {provider_name!r}; "
+            f"known providers: {', '.join(sorted(ENROLLMENT_ID_SLUG))}"
+        ) from None
+
 # Every campaign must BCC the CRM funnel or its sends never reach Attio's
 # email sync (the counters still move via webhooks, so the gap is invisible).
 # Field is `bcc_list` — the legacy `bcc` key is always null. Dispatch refuses
@@ -196,11 +223,41 @@ def _email_ok(person: dict) -> bool:
 # sending all along as built-in fields, while a copy writing {{location}}
 # would have rendered a hole with the guard perfectly satisfied. Both halves
 # now resolve against the PAYLOAD, which is the only thing Instantly sees.
+#
+# Review fix (2026-09-16): WP12's `copy_doc.VAR_RENAMES` rewrote every
+# Smartlead campaign's copy to `{{first_name}}`/`{{last_name}}`/
+# `{{company_name}}` — Instantly's own spelling, renamed to Smartlead's.
+# This map only ever knew Instantly's spellings, so on Smartlead
+# `resolve_required` fell through to `custom_variables`, which never
+# carries those keys (`segment.flatten` emits the Attio slug `name`, a
+# single full-name string, never split `first_name`/`last_name` fields) —
+# every routed lead held `push:missing_variable` the moment a campaign
+# pre-flight actually passed. Both spellings now resolve to the exact same
+# payload fact; a campaign's copy is free to use either vendor's naming.
 BUILTIN_VARS = {
     "firstName": "first_name",
     "lastName": "last_name",
     "companyName": "company_name",
     "email": "email",
+    "first_name": "first_name",
+    "last_name": "last_name",
+    "company_name": "company_name",
+}
+
+# The equivalent gap for the fields `smartlead.PROMOTED_FIELDS` pulls out of
+# `custom_variables` at push time (design §1.1 row 6) — a campaign's copy
+# may reference the Smartlead-promoted name while the fact only ever
+# arrived under one of the OTHER spellings that map lists as a candidate.
+# Deliberately the identical source tuples as `smartlead.PROMOTED_FIELDS`,
+# copied rather than imported (this guard judges the payload before any
+# vendor sees it, and duplicating a small table here is what keeps dispatch
+# provider-agnostic rather than importing vendor code) — keep the two in
+# sync if either changes. Only `location` is missing from this table: it
+# already resolves on its own (`segment.LOCATION_VAR`, emitted directly).
+CUSTOM_VAR_ALIASES = {
+    "website": ("website", "company_domain", "domain"),
+    "linkedin_profile": ("linkedin_profile", "linkedin", "linkedin_url"),
+    "phone_number": ("phone_number", "phone"),
 }
 
 
@@ -224,18 +281,26 @@ def lead_payload(person: dict, company: dict | None,
 
 
 def resolve_required(payload: dict, name: str) -> str:
-    """What Instantly will render for `{{name}}` given this payload.
+    """What the vendor will render for `{{name}}` given this payload.
 
-    A built-in lead field under Instantly's own name (`firstName` ->
-    `first_name`), otherwise the custom variable spelled exactly that way.
-    Empty string means the copy would show a hole — the ONE definition of
-    "missing", shared by dispatch's push guard and `preflight`'s hook check
-    so a lead is never held twice for the same absent fact.
+    A built-in lead field under either vendor's own name (`firstName` or
+    `first_name` -> `first_name`), else a custom variable under a name a
+    vendor promotes it to (`CUSTOM_VAR_ALIASES`, first alias present wins),
+    else the custom variable spelled exactly that way. Empty string means
+    the copy would show a hole — the ONE definition of "missing", shared by
+    dispatch's push guard and `preflight`'s hook check so a lead is never
+    held twice for the same absent fact.
     """
     builtin = BUILTIN_VARS.get(name)
-    value = (payload.get(builtin) if builtin
-             else (payload.get("custom_variables") or {}).get(name))
-    return str(value).strip() if value is not None else ""
+    if builtin:
+        value = payload.get(builtin)
+        return str(value).strip() if value is not None else ""
+    custom = payload.get("custom_variables") or {}
+    for alias in CUSTOM_VAR_ALIASES.get(name, (name,)):
+        value = custom.get(alias)
+        if value not in (None, ""):
+            return str(value).strip()
+    return ""
 
 
 def missing_required(payload: dict, required) -> list[str]:
@@ -444,6 +509,16 @@ class Dispatcher:
         # Filtered server-side on the person reference, batched by id, so the
         # read is sized by the routed people (not the 37k rows in the object).
         say(f"reading enrollment history for {len(wanted)} people")
+        # Provider-neutral read (WP15): only the CURRENT provider's own id
+        # column is consulted — never `instantly_campaign_id` under a
+        # Smartlead push. This is the load-bearing half of the migration:
+        # `push:already_enrolled` (which compares exact campaign ids) starts
+        # empty on Smartlead and refills naturally as real Smartlead
+        # enrollments accumulate — a self-heal, not a suppression rule
+        # (design §3.4). `use_case_token(campaign_name)` below is UNCHANGED:
+        # the re-touch rule reads the campaign NAME and is what actually
+        # carries history across the migration.
+        id_slug = enrollment_id_slug(getattr(self.provider, "name", "instantly"))
         for row in self.attio.referencing(ENROLLMENTS, "person", wanted):
             ref = (row.get("values") or {}).get("person") or []
             pid = ref[0].get("target_record_id") if ref else None
@@ -452,7 +527,7 @@ class Dispatcher:
             token = use_case_token(Attio.value(row, "campaign_name"))
             if token:
                 out[pid]["tokens"].add(token)
-            cid = Attio.value(row, "instantly_campaign_id")
+            cid = Attio.value(row, id_slug)
             if cid:
                 out[pid]["campaign_ids"].add(cid)
         return out
@@ -772,14 +847,33 @@ class Dispatcher:
             "needs_activation": [],
         }
         if not any(live_plan.values()):
-            # Nothing can receive, so the queue is not worth reading — the
-            # size-aware read this module is built around. Nobody is swept,
-            # so nobody arrives at `dispatch` or `route` either: 0 = 0 + 0,
-            # both stages balance with nothing in them. There is no id to
-            # stop a `route:campaign_failed_preflight` against without paying
-            # for the read this branch exists to avoid.
+            # Nothing can receive, so the QUEUE is not worth reading — the
+            # size-aware read this module is built around. That read is what
+            # this branch still avoids. But a bounded batch (`allowlist` is
+            # not None) already names every id it was going to route, paid
+            # for 87 lines earlier at `routing_people(routing)` — there is no
+            # excuse for those ids to vanish with no reason. Review fix
+            # (2026-09-16): each one now arrives and stops
+            # `route:campaign_failed_preflight` here, exactly the code and
+            # stage this same failure uses further down when it's found
+            # per-segment instead of for the whole batch at once.
             report["note"] = "no campaign passed pre-flight; queue not read"
             report["preflight"]["leads"]["skipped"] = report["note"]
+            if allowlist is not None:
+                ids = sorted(allowlist)
+                _ledger_safe(dispatch_stage.arrive, ids)
+                for rid in ids:
+                    _ledger_safe(dispatch_stage.pass_on, rid)
+                _ledger_safe(route_stage.arrive, ids)
+                detail = ", ".join(sorted(cids_all)) or "no campaigns routed"
+                for rid in ids:
+                    _ledger_safe(route_stage.stop, rid,
+                                "route:campaign_failed_preflight", detail)
+                # Per-segment people counts need the queue read this branch
+                # exists to avoid — `unrouted_people` is the one number this
+                # path can state honestly, `unrouted_segments` stays empty
+                # (the default `report` shape) rather than a guess.
+                report["unrouted_people"] = len(ids)
             # The planner has nothing to write back either — no campaign
             # means nobody went — and this branch never reaches the real
             # write-back call further down `_finish`, so its own literal
@@ -902,15 +996,14 @@ class Dispatcher:
         verdict = preflight.check_leads(self.provider, leads, icp=icp, gates=gates,
                                         strict=not self.attio.dry_run)
         report["preflight"] = preflight.report(campaigns, verdict, capacity=capacity)
-        # Forward-compat with U2's Campaign.status vocabulary: no emitter of
-        # the bare 'in_campaign' code exists yet (judge_lead still emits
-        # 'in_instantly' only), so this widens the set with no behaviour
-        # change today.
+        # `judge_lead` emits 'in_campaign' from WP15 on; 'in_instantly' is
+        # accepted here too so an old run's fixtures and any lingering
+        # historical report still dequeue the same way.
         dequeue = {f["record_id"] for f in verdict["failures"]
                    if f["code"] in ("in_instantly", "in_campaign")}
         held = {f["record_id"] for f in verdict["failures"]} - dequeue
         say(f"pre-flight: {verdict['checked']} leads checked, {len(held)} held, "
-            f"{len(dequeue)} already in Instantly")
+            f"{len(dequeue)} already enrolled")
 
         # Stage 3, `preflight`: arrives every id in `batch`. A lead failing
         # several checks stops under the FIRST by `PREFLIGHT_PRECEDENCE`, so
@@ -1063,6 +1156,13 @@ class Dispatcher:
         # rebuilt — a second build could differ from the one that was checked.
         payload = lead_payload(q.person, q.company) if payload is None else payload
         first, last = payload["first_name"], payload["last_name"]
+        # Provider-neutral write (WP15): the enrollment carries the current
+        # provider's OWN id column plus a `provider` select, never
+        # `instantly_campaign_id` under any other name. Under Instantly the
+        # payload is byte-identical to before this package plus the
+        # `provider` key; under Smartlead `instantly_campaign_id` is NEVER
+        # written — Instantly history stays exactly where it is.
+        name = getattr(self.provider, "name", "instantly")
         self.attio.create(ENROLLMENTS, {
             "name": f"{(first + ' ' + last).strip() or 'Unknown'} — {campaign_name or campaign_id}",
             "person": [{"target_object": "people", "target_record_id": q.record_id}],
@@ -1070,7 +1170,8 @@ class Dispatcher:
                              "target_record_id": Attio.record_id(q.company)}]}
                if q.company else {}),
             "campaign_name": campaign_name or campaign_id,
-            "instantly_campaign_id": campaign_id,
+            enrollment_id_slug(name): campaign_id,
+            "provider": name,
             "enrolled_date": date.today().isoformat(),
             "outcome": "Active",
             "channel": "Email",

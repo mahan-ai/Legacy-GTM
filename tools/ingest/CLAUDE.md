@@ -897,10 +897,11 @@ partial state, and enrollment history blocks re-entry.
 
 ## Things that will bite you again
 
-- **OPEN ISSUE (WP11, flagged for Luka) — `provider._REGISTRY` has no
-  `"smartlead"` entry, so `SENDING_PROVIDER=smartlead` still raises
-  `ProviderError`.** One line in `provider.py`, which belongs to WP15's
-  cutover, not to this unit's file list.
+- **Fixed (WP15 cutover) — `provider._REGISTRY` now has a `"smartlead"`
+  entry** (`provider.py:178-195`, wired to `_smartlead`/`SmartleadProvider`
+  alongside `"instantly"`). `SENDING_PROVIDER=smartlead` no longer raises
+  `ProviderError`; `.env` sets it and every command sourcing `.env` (see
+  "THE FLIP (WP15)" above) resolves to Smartlead.
 - **`preflight:in_campaign` (WP15) is the provider-neutral spelling of "this
   person is already in a live campaign on this provider."** It replaces
   `in_instantly` as the code the pipeline actually emits going forward.
@@ -933,15 +934,15 @@ partial state, and enrollment history blocks re-entry.
   `PROVIDERS` would have silently returned. It is now a `{name: constructor}`
   registry (`provider._REGISTRY`); `PROVIDERS` is derived from the
   registry's own keys, so the name and the class it builds cannot drift
-  apart. **Still open, outside this package's files —** `deploy/deploy.sh`'s
-  `aws lambda update-function-configuration --environment "$ENVVARS"`
-  REPLACES the Lambda's whole environment on every deploy, and `$ENVVARS`
-  never lists `SENDING_PROVIDER` — so a value set by hand on the Lambda
-  survives only until the next deploy, which silently wipes it back to
-  unset. `deploy.sh` needs `SENDING_PROVIDER=${SENDING_PROVIDER:-}` added to
-  `$ENVVARS` (or a read from `.env`, same as `ATTIO_API_KEY`) before WP15
-  cutover — flagged here and in `lambda_handler.py`'s own comment rather
-  than fixed, since `deploy.sh` was outside this work package's file list.
+  apart. **Fixed (WP15 cutover) —** `deploy/deploy.sh`'s `$ENVVARS` now
+  lists `SENDING_PROVIDER` (`deploy.sh:103`), defaulted
+  `SENDING_PROVIDER="${SENDING_PROVIDER:-instantly}"` (`deploy.sh:117`) so a
+  deploy run with no override in the shell still ships a value rather than
+  an unset key. `aws lambda update-function-configuration --environment
+  "$ENVVARS"` still REPLACES the Lambda's whole environment on every
+  deploy, same as before — the fix is that `SENDING_PROVIDER` is now always
+  one of the keys in that replacement, so it survives a redeploy instead of
+  being silently wiped back to unset.
 - **Fixed 2026-09-15 (WP10 review) — `InstantlyProvider.set_sequence`
   rebuilt the whole `sequences` object from `Step`/`Variant` alone,
   deleting any vendor field those dataclasses don't carry** (`delay_unit`,
@@ -1467,8 +1468,9 @@ var. **Resolved 2026-09-15 23:51 for these three vars:** `deploy/deploy.sh`'s
 `SMARTLEAD_WEBHOOK_SECRET`, `SLACK_WEBHOOK_URL`), so `aws lambda
 update-function-configuration --environment`'s whole-environment REPLACE on
 every deploy no longer silently wipes a value set by hand — it now carries
-forward. `SENDING_PROVIDER`'s equivalent gap (above) is UNCHANGED and still
-open; this fix covers only these three.
+forward. `SENDING_PROVIDER`'s equivalent gap (above) is **also now fixed**
+(WP15 cutover, see "Things that will bite you again" above) — `$ENVVARS`
+lists it too.
 
 **Smartlead webhook auth modes** (decision 2026-09-15 23:51,
 `context/process/decisions.md`; research: `context/research/smartlead-webhooks-2026-09-15.md`).

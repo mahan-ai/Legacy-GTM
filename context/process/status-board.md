@@ -90,11 +90,15 @@ Events back.
 
 ## 7 · Sending provider: Smartlead migration (`10-smartlead-migration.md`, 2026-09-16)
 
+**Smartlead is the sending provider.** WP10–WP14 are complete; WP15 is
+partial — see its row below. Instantly is kept for history only — no write
+of any kind goes there again (`decisions.md`, rule 12).
+
 | Node | Status | Note |
 |---|---|---|
-| Provider layer (`provider.py`, Protocol + factory) | Built | WP10; `SENDING_PROVIDER` selects; Instantly adapter kept for history |
-| Smartlead provider (`smartlead.py`) | Built | WP11; live smoke 8/14 questions; A/B variants written as `seq_variants` (probe 09-15) |
-| 35 campaigns recreated in Smartlead (`campaign_reconcile --provider smartlead`) | Built, apply pending | WP12; reconcile emits variants after the 09-16 fix; apply writes ids to column K |
-| Fleet: connect, warm, BCC, shared pool, staggered schedules (`fleet.py`, `instantly_setup --provider smartlead`) | Built | WP13; 0 mailboxes in Smartlead until Jay's uploads land |
-| Webhooks: Lambda route, verification, dedupe, normaliser, completion sweep | Built, deploy pending | WP14; token-only auth until Smartlead exposes a secret; Slack ping needs `SLACK_WEBHOOK_URL` |
-| Cutover: `SENDING_PROVIDER=smartlead`, Attio fields, docs, whole-loop dry run, go checklist | In progress | WP15; Attio attributes created 09-16 (`schema check` 11/11) |
+| Provider layer (`provider.py`, Protocol + factory) | Complete | WP10; `SENDING_PROVIDER` selects; Instantly adapter kept for history |
+| Smartlead provider (`smartlead.py`) | Complete | WP11; live smoke 8/14 questions resolved; A/B variants written as `seq_variants` (probe 09-15) |
+| 35 campaigns recreated in Smartlead (`campaign_reconcile --provider smartlead`) | Complete | WP12; all 35 adopted/configured, ids written to column K |
+| Fleet: connect, warm, BCC, shared pool, staggered schedules (`fleet.py`, `instantly_setup --provider smartlead`) | Complete | WP13; **0 mailboxes in Smartlead until Jay's uploads land** — the code path is done, the fleet is not populated |
+| Webhooks: Lambda route, verification, dedupe, normaliser, completion sweep | Complete | WP14; live through the Vercel proxy; token-only auth until Smartlead exposes a signing secret; Slack ping needs `SLACK_WEBHOOK_URL` |
+| Cutover: `SENDING_PROVIDER=smartlead`, Attio fields, docs, whole-loop dry run, go checklist | **Provider flip + Attio fields + docs done; whole-loop dry run STOPPED, not proven** | WP15; `.env` now sets `SENDING_PROVIDER=smartlead` (review fix, 2026-09-16 — this was the missing piece: `daily-loop.js`/`09-agent-operator.md` already source `.env` verbatim, so no runbook file needed a separate change) and the three `campaign_enrollments` Attio fields exist. The pinned-cohort dry run misses 08-whole-loop-run.md's own WP8 baseline by an order of magnitude and never reaches dispatch — a STOP under the spec, not a pass. Root causes, both outside this package's remit to fix: 22 of the cohort's 25 accounts have aged from Available into "In sequence" since the baseline was measured (`accounts:not_available`), and Smartlead still holds 0 mailboxes (fleet row above), so every campaign fails pre-flight on `senders: 0`. **Open issue for Luka:** decisions.md (2026-09-15 19:25) pins this package to the one cohort with no outside experiments — re-running needs either Luka's go to widen/refresh the cohort, or waiting on Jay's mailboxes (fleet row) before a dry run can exercise dispatch at all. The live push still separately waits on Luka's per-batch go. Evidence: see `e2e-tests.md` WP15 |

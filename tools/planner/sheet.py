@@ -227,17 +227,37 @@ def read_demand(client, day: date) -> tuple[list[Demand], list[tuple[str, str]]]
     return demands, stops
 
 
-def read_campaigns(client) -> list[CampaignRow]:
+def read_campaigns(client, *, provider: str | None = None) -> list[CampaignRow]:
     """ONE `get()` of the Campaigns tab. Row 1 is the header; skip it and
     any row whose first cell is blank (rows 26/31/36 come back as `[]` —
     verified live). Rows are RAGGED: some carry only 8 cells (no required
-    vars, no live) — never index blind.
+    vars, no live) — never index blind, and under `provider='smartlead'` a
+    row shorter than 11 cells yields an EMPTY `campaign_id` rather than an
+    error (route then stops those rows with its existing
+    `route:no_live_row`/`route:unrouted_segment` codes — that is the
+    correct, ledgered behaviour, not a crash).
+
+    The id cell is PROVIDER-SELECTED: column B (`instantly_id`) under
+    `instantly`, column K (`Smartlead id`) under `smartlead`.
+    `provider=None` resolves from `SENDING_PROVIDER` in the environment,
+    same as every other caller in this repo. An unrecognised provider name
+    raises `SheetError` rather than silently reading the wrong column.
 
     `approach`/`use_case`/`function` are parsed off the campaign NAME
     (column A); `target_level`/`persona`/`employee_range` come from their
     own columns, never the name — rows 23-25/39 have `Coordinator` in the
     name and `Supervisor` in column F, and the column wins.
     """
+    from tools.ingest.provider import resolved_name
+    from tools.ingest.campaign_reconcile import id_index
+
+    name = provider or resolved_name()
+    try:
+        id_col = id_index(name)
+    except ValueError:
+        raise SheetError(f"SENDING_PROVIDER={name!r} has no campaign-id column on the "
+                         f"Campaigns tab") from None
+
     rows = client.get(CAMPAIGNS_RANGE)
     data_rows = rows[1:] if rows else []
 
@@ -251,7 +271,7 @@ def read_campaigns(client) -> list[CampaignRow]:
             return row[i] if i < len(row) else ''
 
         name = (cell(0) or '').strip()
-        campaign_id = (cell(1) or '').strip()
+        campaign_id = (cell(id_col) or '').strip()
         niche = (cell(2) or '').strip()
         sub_niches = tuple(t.strip() for t in (cell(3) or '').split(',') if t.strip())
         target_level = (cell(4) or '').strip()

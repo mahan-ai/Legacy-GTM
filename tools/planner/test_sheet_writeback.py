@@ -10,6 +10,8 @@ Same FAILURES-list style as `tools/finder/test_finder.py` and
 """
 from __future__ import annotations
 
+import copy
+import dataclasses
 import importlib
 import json
 import os
@@ -36,6 +38,12 @@ _DAY = date(2026, 9, 15)
 def check(label: str, got, want) -> None:
     if got != want:
         FAILURES.append(f"{label}\n     got  {got!r}\n     want {want!r}")
+
+
+def check_true(label: str, ok: bool, detail=None) -> None:
+    if not ok:
+        suffix = f' — {detail!r}' if detail else ''
+        FAILURES.append(f"{label}  (false){suffix}")
 
 
 def _load(name: str) -> dict:
@@ -176,7 +184,11 @@ def test_read_demand_no_day_column() -> None:
 def test_read_campaigns() -> None:
     ranges = _load('campaigns_tab.json')
     client = FixtureSheet(ranges)
-    rows = read_campaigns(client)
+    # The fixture's ids live in column B (Instantly); pin the provider
+    # explicitly rather than letting it inherit SENDING_PROVIDER from the
+    # shell — the same class of environment leak WP10's ledger records (a
+    # test reaching a live vendor because a key was exported).
+    rows = read_campaigns(client, provider='instantly')
 
     check("blank row and header excluded, 8 real rows", len(rows), 8)
     by_id = {r.campaign_id: r for r in rows if r.campaign_id}
@@ -210,6 +222,155 @@ def test_read_campaigns() -> None:
     short_row = next(r for r in rows if r.name == 'sales/Ops/L4/Owner/11-250/owner-reporting')
     check("8-cell ragged row with no live column reads live=False", short_row.live, False)
     check("8-cell ragged row with no required-vars column reads ()", short_row.required_vars, ())
+
+
+# ------------------------------------------------ U2 · provider-selected id
+
+# Smartlead ids, one per data row of `campaigns_tab.json` in file order
+# (header and the trailing `[]` blank row are skipped). Built in memory —
+# `tools/planner/fixtures/` is outside this unit's allowed list and
+# `test_planner.py`/`test_route_run.py` share the JSON file on disk, so it
+# is never edited.
+_SMARTLEAD_IDS = ['sl-ops-owner', 'sl-ops-triage', 'sl-podcast', 'sl-mentorship',
+                  'sl-leasing', 'sl-maintenance', 'sl-content', 'sl-ops-owner-l4']
+
+
+def _campaigns_ranges_with_smartlead_ids(*, sentinel_at_m: str | None = None) -> dict:
+    """Deep-copies `campaigns_tab.json`'s range and extends every data row
+    to at least 11 cells, writing one of `_SMARTLEAD_IDS` at column K
+    (index 10). `sentinel_at_m`, when given, also plants that value at
+    column M (index 12) on every row — the guard SHEET-K-3 needs against a
+    future editor reviving the design doc's stale column-M draft."""
+    doc = copy.deepcopy(_load('campaigns_tab.json'))
+    rows = doc[CAMPAIGNS_RANGE]
+    sl_ids = iter(_SMARTLEAD_IDS)
+    for row in rows[1:]:
+        if not row or not (row[0] or '').strip():
+            continue
+        while len(row) < 11:
+            row.append('')
+        row[10] = next(sl_ids)
+        if sentinel_at_m is not None:
+            while len(row) < 13:
+                row.append('')
+            row[12] = sentinel_at_m
+    return doc
+
+
+def test_read_campaigns_smartlead_column_k() -> None:
+    """SHEET-K-1: the id cell is provider-selected — column K under
+    smartlead, column B under instantly, on the SAME rows — and nothing
+    else about a row changes with the provider."""
+    ranges = _campaigns_ranges_with_smartlead_ids()
+    sl_rows = read_campaigns(FixtureSheet(copy.deepcopy(ranges)), provider='smartlead')
+    in_rows = read_campaigns(FixtureSheet(copy.deepcopy(ranges)), provider='instantly')
+
+    check("same number of rows under either provider", len(sl_rows), len(in_rows))
+
+    ops_owner_name = 'sales/Ops/L3/Head/11-250/owner-reporting'
+    sl_by_name = {r.name: r for r in sl_rows}
+    in_by_name = {r.name: r for r in in_rows}
+    check("smartlead reads column K", sl_by_name[ops_owner_name].campaign_id, 'sl-ops-owner')
+    check("instantly reads column B, unaffected", in_by_name[ops_owner_name].campaign_id,
+          'cid-ops-owner')
+
+    for name, sl_row in sl_by_name.items():
+        in_row = in_by_name[name]
+        check(f"{name}: only campaign_id differs between providers",
+              dataclasses.replace(sl_row, campaign_id='') ==
+              dataclasses.replace(in_row, campaign_id=''), True)
+
+
+def test_read_campaigns_smartlead_blank_id_on_short_rows() -> None:
+    """SHEET-K-2: rows left at their original (10-cell) width read an EMPTY
+    smartlead id, never an exception, and the row is not dropped — routing
+    is what refuses a blank id, not the reader."""
+    ranges = _load('campaigns_tab.json')
+    rows = read_campaigns(FixtureSheet(ranges), provider='smartlead')
+
+    check("row count unchanged", len(rows), 8)
+    check("every row reads a blank smartlead id",
+          all(r.campaign_id == '' for r in rows), True)
+
+
+def test_read_campaigns_smartlead_never_column_m() -> None:
+    """SHEET-K-3: the column-M guard. A sentinel planted at column M on
+    every row must never surface as the smartlead id — the design doc's
+    §3.1 draft proposed M, WP12/WP13 wrote to K instead, and this is what
+    stops a future editor from reviving the stale draft."""
+    ranges = _campaigns_ranges_with_smartlead_ids(sentinel_at_m='SENTINEL-COLUMN-M')
+    rows = read_campaigns(FixtureSheet(ranges), provider='smartlead')
+
+    check("no row's id is the column-M sentinel",
+          any(r.campaign_id == 'SENTINEL-COLUMN-M' for r in rows), False)
+    check("every id is one of the column-K values",
+          {r.campaign_id for r in rows}, set(_SMARTLEAD_IDS))
+
+
+def test_read_campaigns_provider_none_resolves_from_environment() -> None:
+    """SHEET-K-4: `provider=None` resolves `SENDING_PROVIDER` from the
+    environment, exactly like every other caller in the repo. Save/restore
+    follows `tools.ingest.test_provider`'s own env-test pattern, including
+    the case where the variable was unset to begin with."""
+    ranges = _campaigns_ranges_with_smartlead_ids()
+    had = 'SENDING_PROVIDER' in os.environ
+    saved = os.environ.get('SENDING_PROVIDER')
+    os.environ['SENDING_PROVIDER'] = 'smartlead'
+    try:
+        rows = read_campaigns(FixtureSheet(ranges), provider=None)
+        by_name = {r.name: r for r in rows}
+        check("SENDING_PROVIDER=smartlead in the environment reads column K",
+              by_name['sales/Ops/L3/Head/11-250/owner-reporting'].campaign_id, 'sl-ops-owner')
+    finally:
+        if had:
+            os.environ['SENDING_PROVIDER'] = saved
+        else:
+            os.environ.pop('SENDING_PROVIDER', None)
+
+
+def test_read_campaigns_unknown_provider_raises() -> None:
+    """SHEET-K-5: an unrecognised provider name raises `SheetError` naming
+    both the offending value and `SENDING_PROVIDER`, rather than silently
+    reading the wrong column or defaulting to one."""
+    ranges = _load('campaigns_tab.json')
+    raised = None
+    try:
+        read_campaigns(FixtureSheet(ranges), provider='bogus')
+    except SheetError as e:
+        raised = str(e)
+    check_true("SheetError raised for an unknown provider", raised is not None, raised)
+    check_true("... names SENDING_PROVIDER", 'SENDING_PROVIDER' in (raised or ''), raised)
+    check_true("... names the bad value", 'bogus' in (raised or ''), raised)
+
+
+def test_writeback_went_unaffected_by_provider_label() -> None:
+    """WB-K-1: `went_ids` (the write-back's `went` computation, per the
+    2026-09-16 03:10 fix — push-stage passed ids ∩ picks) reads dispatch's
+    counters and stages only; a provider label on the report changes
+    nothing about who went."""
+    plan_doc = {'picks': [
+        {'record_id': 'person-p1', 'account_id': 'acct-1', 'lane': 'sales',
+         'hold': False, 'queued': True},
+        {'record_id': 'person-p2', 'account_id': 'acct-1', 'lane': 'sales',
+         'hold': False, 'queued': True},
+    ]}
+    base_report = {
+        'report': {'pushed': 2, 'provider': 'instantly'},
+        'stages': [
+            {'name': 'dispatch', 'arrived': 2, 'passed': 2, 'stopped': []},
+            {'name': 'push', 'arrived': 2, 'passed': 2, 'stopped': []},
+        ],
+    }
+    smartlead_report = copy.deepcopy(base_report)
+    smartlead_report['report']['provider'] = 'smartlead'
+
+    instantly_went, _ = went_ids(base_report, plan_doc)
+    smartlead_went, _ = went_ids(smartlead_report, plan_doc)
+
+    check("went is identical regardless of the provider label",
+          instantly_went, smartlead_went)
+    check("went is exactly the two pushed picks",
+          instantly_went, {'person-p1', 'person-p2'})
 
 
 def test_write_executed_five_outcomes() -> None:
@@ -685,6 +846,12 @@ TESTS = (
     test_col_letter, test_month_tab, test_day_columns_hit, test_day_columns_miss,
     test_day_columns_zero_padded_header,
     test_read_demand_stops, test_read_demand_no_day_column, test_read_campaigns,
+    test_read_campaigns_smartlead_column_k,
+    test_read_campaigns_smartlead_blank_id_on_short_rows,
+    test_read_campaigns_smartlead_never_column_m,
+    test_read_campaigns_provider_none_resolves_from_environment,
+    test_read_campaigns_unknown_provider_raises,
+    test_writeback_went_unaffected_by_provider_label,
     test_write_executed_five_outcomes, test_gsheets_cli_dry_run_raises,
     test_fixture_sheet_unknown_range_raises,
     test_went_ids_subtraction, test_went_ids_push_passed_zero_forces_empty,

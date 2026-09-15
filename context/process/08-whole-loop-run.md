@@ -33,11 +33,15 @@ are dry. Step 7 only on the word "go" in the thread, recorded in the ledger.
 
 ## Push, then activate
 
-Instantly refuses to activate a campaign with no leads, and any PATCH pauses an
-active campaign. So a new campaign is a Draft until its first push; pre-flight
-flags it (`preflight:draft_needs_activation`) instead of failing it, dispatch
-lists it under `needs_activation`, and the go step activates exactly those
-campaigns after the push. Dispatch never activates anything itself.
+The sending provider refuses to activate a campaign with no leads, and any
+edit to a campaign pauses it if it's active — true on Instantly and on
+Smartlead alike. So a new campaign is a Draft until its first push;
+pre-flight flags it (`preflight:draft_needs_activation`) instead of failing
+it, dispatch lists it under `needs_activation`, and the go step activates
+exactly those campaigns after the push. Dispatch never activates anything
+itself. Instantly is history from the cutover on — no write of any kind
+goes there again (`decisions.md`, rule 12); live pushes and activations run
+against Smartlead (`context/process/10-smartlead-migration.md`).
 
 ## What "green" means
 
@@ -45,20 +49,34 @@ campaigns after the push. Dispatch never activates anything itself.
   that tool's closed list; no row is counted in two terminal buckets.
 - The funnel table below is filled from the reports, not from memory.
 - Vendor spend per dispatched person ≤ $0.10 soft cap (reported, not enforced).
-- Nothing was pushed, activated or deleted in Instantly without a go.
+- Nothing was pushed, activated or deleted in the sending provider without a
+  go. Instantly is history — no write of any kind goes there again
+  (`decisions.md`, rule 12); live activity runs on Smartlead.
 
-## Funnel table (template)
+## Funnel table — the WP8 baseline on the pinned cohort
+
+These are the WP8 baseline numbers on the pinned cohort
+`tools/planner/runs/2026-09-15-cohort.txt`, and they are the range WP15's
+whole-loop dry run is measured against (`context/process/decisions.md`,
+2026-09-15 19:25: one cohort, nothing else). Pulled from the two persisted
+run reports named below, not from memory.
 
 | Stage | Arrived | Passed | Stopped | Top stop reasons |
 |---|---|---|---|---|
-| finder · accounts | 25 | | | |
-| finder · roster → ranked people | | | | |
-| finder · emails found → verified | | | | |
-| ingest · clean → queue (written / bench / queued) | | | | |
-| planner · demand → pick → fill → route | | | | |
-| research · discover → identify → write → judge → approve | | | | |
-| dispatch · route → pre-flight → would push | | | | |
-| spend | finder $ · research $ · per dispatched person $ | | | |
+| planner · demand (lanes) | 5 | 4 | 1 | one live lane closed for this cohort |
+| planner · accounts | 25 | 25 | 0 | — |
+| planner · fill (bench candidates → picked) | 319 | 100 | 219 | slice_taken, no_email, catch_all_cap, not_verified, account_cap |
+| planner · route | 100 | 82 | 18 | route:sub_niche_excluded (commercial/retail-only accounts, the tab's exclusion) |
+| planner · research (people still needing a hook) | 43 | 0 | 43 | held for hooks this cycle; 24 already-approved hooks from an earlier pass cover the rest of the routed picks |
+| dispatch · batch (queue → this batch's allowlist) | 3,228 | 94 | 3,134 | `dispatch:not_in_batch` (the rest of the queue, left for a later batch) |
+| dispatch · route | 94 | 81 | 13 | `route:unrouted_segment` |
+| dispatch · pre-flight | 81 | 35 | 46 | 26 `preflight:hook`, 20 `gate:hook_not_approved` |
+| dispatch · would push (dry) | 35 | 35 | 0 | zero `route:campaign_failed_preflight` |
+
+Sources: `tools/planner/runs/2026-09-15-cohort-dry-4.json` (demand, accounts,
+fill, route, research stages) and `tools/ingest/runs/2026-09-15-cohort-go-dry.json`
+(dispatch, route, preflight, push stages). Both reports balanced at every
+stage.
 
 ## Known gaps to close before or during WP8
 

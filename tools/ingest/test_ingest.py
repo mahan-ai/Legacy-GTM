@@ -903,7 +903,7 @@ def test_preflight_leads() -> None:
     f, _ = judge(lead(first="Mitch Walters"))
     check("full name in first_name", [c for c, _ in f], ["first_name"])
     f, _ = judge(lead(), {"cid-x"})
-    check("in instantly", [(c, "cid-x" in r) for c, r in f], [("in_instantly", True)])
+    check("in campaign", [(c, "cid-x" in r) for c, r in f], [("in_campaign", True)])
     # The ICP rule is qualify's, reused: its strings arrive verbatim.
     f, _ = judge(lead(company=_company("c-2", size="1-10")))
     check("icp size", f, [("icp", "icp: size 1-10 out of band")])
@@ -962,11 +962,11 @@ def test_preflight_leads() -> None:
 
     v = judge_batch([lead()], icp=_ICP, membership=None)
     check("membership not fetched",
-          (v["membership_checked"], [f for f in v["failures"] if f["code"] == "in_instantly"]),
+          (v["membership_checked"], [f for f in v["failures"] if f["code"] == "in_campaign"]),
           (False, []))
     v = judge_batch([lead()], icp=_ICP, membership={"dana@radius.com": {"cid-1"}})
     check("membership hit", (v["membership_checked"], [f["code"] for f in v["failures"]]),
-          (True, ["in_instantly"]))
+          (True, ["in_campaign"]))
     v = judge_batch([lead(first="Mitch Walters", company=_company("c-9", size=None))],
                     icp=_ICP, membership={})
     for entry in v["failures"] + v["flags"]:
@@ -1243,6 +1243,34 @@ def _swap(module, **attrs):
             setattr(module, k, v)
 
 
+@contextlib.contextmanager
+def _env_without(*keys):
+    """Pop the given `os.environ` keys for the duration of the block,
+    restoring whatever was there after. `dispatch.main()`/`preflight.main()`
+    (WP10) resolve `SENDING_PROVIDER` for real, going through the shared
+    factory for any name other than "instantly" — the exact seam that lets
+    the `_swap(dispatch, Instantly=...)`/`_swap(preflight, Instantly=...)`
+    test doubles below be bypassed by nothing more than an ambient
+    `SENDING_PROVIDER=smartlead` in the CALLER's shell (this unit's own
+    acceptance run sets exactly that, to prove the suite is unaffected by
+    it). Every CLI-level test in this file exists to exercise its fixture
+    through the "instantly" branch those swaps patch; clearing the variable
+    here means the shell running these tests can never change which branch
+    they take."""
+    import os
+    saved = {k: os.environ.get(k) for k in keys}
+    for k in keys:
+        os.environ.pop(k, None)
+    try:
+        yield
+    finally:
+        for k, v in saved.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
+
 def _attio_class(attio):
     """A stand-in for the Attio class whose constructor returns `attio`, with
     the static helpers the modules call on the class itself."""
@@ -1278,7 +1306,8 @@ def _run_main(routing, attio, instantly, apply=False) -> int:
     pinned to the test fixture, output captured."""
     import io
     from . import dispatch
-    with _json_file(routing) as path, \
+    with _env_without("SENDING_PROVIDER"), \
+            _json_file(routing) as path, \
             _swap(dispatch, Attio=_attio_class(attio), Instantly=lambda *a, **k: instantly,
                   load_icp=lambda: _ICP), \
             contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
@@ -1357,6 +1386,30 @@ def test_dispatch_gate() -> None:
     attio, inst, log = fakes(campaigns={"cid-a": broken})
     check("short-circuit exit 1", _run_main({key: ["cid-a"]}, attio, inst), 1)
 
+    # Review fix (2026-09-16): the SAME short-circuit, but the routing
+    # carries a batch allowlist (`"people": [...]`) — the exact shape that
+    # used to let a routed batch vanish with no ledger entry at all
+    # ("balanced: true" while 12 people were refused and unaccounted for).
+    # The allowlist's own ids were already in hand before this branch ever
+    # ran, so they must each stop `route:campaign_failed_preflight` rather
+    # than disappear.
+    attio, inst, log = fakes(campaigns={"cid-a": broken})
+    r = dispatcher(attio, inst).execute({key: ["cid-a"], "people": ["p-a", "p-b"]})
+    check("bounded short-circuit: still never reads the queue", attio.requests, [])
+    check("bounded short-circuit: unrouted_people counts the allowlist",
+          r["unrouted_people"], 2)
+    route = next(s for s in r["stages"] if s["name"] == "route")
+    check("bounded short-circuit: route stage balanced",
+          (route["arrived"], route["passed"], len(route["stopped"])), (2, 0, 2))
+    check("bounded short-circuit: every allowlisted id stopped with a reason",
+          sorted((s["id"], s["reason"]) for s in route["stopped"]),
+          [("p-a", "route:campaign_failed_preflight"), ("p-b", "route:campaign_failed_preflight")])
+    dispatch_stg = next(s for s in r["stages"] if s["name"] == "dispatch")
+    check("bounded short-circuit: dispatch stage also balanced",
+          (dispatch_stg["arrived"], dispatch_stg["passed"], len(dispatch_stg["stopped"])),
+          (2, 2, 0))
+    check("bounded short-circuit: ledger balanced overall", r["balanced"], True)
+
     # The BCC guard survives inside the gate: that campaign receives nobody.
     nobcc = campaign("cid-nobcc", "advisor-invite")
     nobcc["bcc_list"] = []
@@ -1396,7 +1449,7 @@ def test_dispatch_gate() -> None:
     check("dry: preflight not ok", r["preflight"]["ok"], False)
     check("dry: verdicts",
           sorted((f["record_id"], f["code"]) for f in r["preflight"]["leads"]["failures"]),
-          [("p-c", "first_name"), ("p-d", "in_instantly")])
+          [("p-c", "first_name"), ("p-d", "in_campaign")])
     check("dry: one membership question", inst.asked, [5])
     check("dry: nothing written", log, [])
     check("dry: writes suppressed", (attio.writes_skipped, inst.pushes_skipped), (7, 3))
@@ -1718,6 +1771,313 @@ def test_dispatch_lead_cap_integration() -> None:
           and report["preflight"]["capacity"]["checked"] is True, True)
 
 
+class _NamedProvider:
+    """The minimal provider surface `Dispatcher._enroll_and_push`/`_history`
+    touch, with an explicit `.name` — WP15's enrollment-write tests need a
+    provider that answers a specific name, not the real Instantly/Smartlead
+    client."""
+
+    def __init__(self, name: str, *, api_key: str = "k", dry_run: bool = False):
+        self.name = name
+        self.api_key = api_key
+        self.dry_run = dry_run
+        self.pushes_skipped = 0
+
+    def add_lead(self, cid, lead):
+        if self.dry_run:
+            self.pushes_skipped += 1
+        return True
+
+    def accounts(self):
+        # `_ACCOUNTS` (this file's shared fixture) carries the two sender
+        # addresses `_campaign()`'s `email_list` names, so a full
+        # `execute()` run through this provider judges senders exactly like
+        # every other Instantly-fixture test does.
+        return dict(_ACCOUNTS)
+
+
+class _CapturingEnrollmentAttio:
+    """Just enough Attio for `_enroll_and_push`: records every `create()`
+    body whole (not just a log tuple), so a test can inspect exactly which
+    keys landed — the thing ENR-1/ENR-2 exist to prove."""
+
+    def __init__(self):
+        self.dry_run = False
+        self.writes_skipped = 0
+        self.created: list[tuple[str, dict]] = []
+
+    def create(self, obj, values):
+        self.created.append((obj, dict(values)))
+        return {"data": {"id": {"record_id": "enr-captured"}}}
+
+    def _request(self, method, path, body=None):
+        # `_remove_entry` no-ops when `entry_id` is None (every test below
+        # passes one), so this only exists to fail loudly if that changes.
+        raise AssertionError(f"unexpected {method} {path}")
+
+
+def test_enr1_instantly_enrollment_writes_instantly_slug() -> None:
+    """ENR-1: an Instantly-named provider writes `instantly_campaign_id` +
+    `provider` on the enrollment it creates, and never touches
+    `smartlead_campaign_id` — the byte-identical-plus-`provider` shape the
+    unit spec asks for."""
+    from .dispatch import Dispatcher, ENROLLMENTS, Queued
+
+    attio = _CapturingEnrollmentAttio()
+    d = Dispatcher(attio, _NamedProvider("instantly"), icp=_ICP)
+    person = _person("p-enr1", "Dana", "Whitfield", "dana@enr1.example", company="co-enr1")
+    company = _company("co-enr1")
+    d._enroll_and_push(Queued(person=person, company=company, entry_id=None),
+                       "cid-1", "Some Campaign")
+
+    check("ENR-1 exactly one enrollment created", len(attio.created), 1)
+    obj, body = attio.created[0]
+    check("ENR-1 object", obj, ENROLLMENTS)
+    check("ENR-1 instantly_campaign_id", body.get("instantly_campaign_id"), "cid-1")
+    check("ENR-1 provider", body.get("provider"), "instantly")
+    check("ENR-1 no smartlead_campaign_id", "smartlead_campaign_id" in body, False)
+
+
+def test_enr2_smartlead_enrollment_writes_smartlead_slug_never_instantly() -> None:
+    """ENR-2: the assertion that proves Instantly history is never touched
+    by a Smartlead push — `instantly_campaign_id` must be absent, not just
+    unequal to something."""
+    from .dispatch import Dispatcher, ENROLLMENTS, Queued
+
+    attio = _CapturingEnrollmentAttio()
+    d = Dispatcher(attio, _NamedProvider("smartlead"), icp=_ICP)
+    person = _person("p-enr2", "Eli", "Stone", "eli@enr2.example", company="co-enr2")
+    company = _company("co-enr2")
+    d._enroll_and_push(Queued(person=person, company=company, entry_id=None),
+                       "4001", "Some Campaign")
+
+    check("ENR-2 exactly one enrollment created", len(attio.created), 1)
+    obj, body = attio.created[0]
+    check("ENR-2 object", obj, ENROLLMENTS)
+    check("ENR-2 smartlead_campaign_id", body.get("smartlead_campaign_id"), "4001")
+    check("ENR-2 provider", body.get("provider"), "smartlead")
+    check("ENR-2 no instantly_campaign_id (Instantly history never touched)",
+          "instantly_campaign_id" in body, False)
+
+
+def test_hist1_and_hist2_history_reads_only_the_current_providers_column() -> None:
+    """HIST-1/HIST-2: enrollment rows carrying ONLY `instantly_campaign_id`
+    for a person whose next pick routes to the same-spelled campaign id
+    ('cid-x') — a Smartlead-named dispatcher must NOT consult that column
+    (the person is not stopped `push:already_enrolled`, HIST-1), while an
+    Instantly-named dispatcher still does (today's behaviour, unchanged,
+    HIST-2). Full `execute()` path, not just `_history`, so the assertion is
+    the actual externally-visible stop code."""
+    from .dispatch import Dispatcher, segment_key
+
+    def build(name: str):
+        co = _company(f"co-hist-{name}")
+        person = _person(f"p-hist-{name}", "Dana", "Whitfield",
+                         f"dana@hist-{name}.example", company=f"co-hist-{name}")
+        key = segment_key(person, co)[0]
+        campaign = _campaign(id="cid-x", name="Podcast/l4/owner/11-250/podcast-invite")
+        # The enrollment's `campaign_name` deliberately carries a DIFFERENT
+        # use-case token than the campaign being routed to now (a renamed
+        # campaign's history, in real life) — so `assign`'s re-touch rule
+        # (which reads `campaign_name`, unchanged by this unit) never
+        # exhausts the pick before the campaign-id check under test even
+        # gets a chance to run.
+        enr_row = {
+            "id": {"record_id": f"enr-hist-{name}"},
+            "values": {
+                "person": [{"target_record_id": f"p-hist-{name}"}],
+                "campaign_name": [{"value": "Podcast/l4/owner/11-250/old-podcast-name"}],
+                "instantly_campaign_id": [{"value": "cid-x"}],
+            },
+        }
+        attio = _FakeAttio([person], [co], [enr_row], dry_run=False)
+        provider = _NamedProvider(name, dry_run=False)
+        provider._campaigns = {"cid-x": campaign}
+        provider.campaign = lambda cid, _p=provider: _p._campaigns.get(cid)
+        provider.leads_by_email = lambda emails: {}
+        d = Dispatcher(attio, provider, icp=_ICP)
+        report = d.execute({key: ["cid-x"]}, write_run_report=False)
+        push_stage = next(s for s in report["ledger"] if s["name"] == "push")
+        stopped = {r["id"]: r["reason"] for r in push_stage["stopped"]}
+        return report, stopped, f"p-hist-{name}"
+
+    report1, stopped1, pid1 = build("smartlead")
+    check("HIST-1 smartlead: ledger balances", report1["balanced"], True)
+    check("HIST-1 smartlead: NOT stopped push:already_enrolled",
+          stopped1.get(pid1), None)
+    check("HIST-1 smartlead: actually pushed", report1["pushed"], 1)
+
+    report2, stopped2, pid2 = build("instantly")
+    check("HIST-2 instantly: ledger balances", report2["balanced"], True)
+    check("HIST-2 instantly: IS stopped push:already_enrolled",
+          stopped2.get(pid2), "push:already_enrolled")
+
+
+def test_mem1_membership_prefers_campaigns_holding() -> None:
+    """MEM-1: a fake exposing ONLY `campaigns_holding` (the SmartleadProvider
+    shape) — `fetch_membership` must use it; today, before the WP15 fix,
+    this raised AttributeError."""
+    from .preflight import fetch_membership
+
+    class _OnlyHolding:
+        def __init__(self):
+            self.calls: list[list[str]] = []
+
+        def campaigns_holding(self, emails):
+            self.calls.append(list(emails))
+            return {"a@x.example": {"cid-1"}}
+
+    p = _OnlyHolding()
+    result = fetch_membership(p, ["a@x.example"])
+    check("MEM-1 result", result, {"a@x.example": {"cid-1"}})
+    check("MEM-1 called campaigns_holding", p.calls, [["a@x.example"]])
+
+
+def test_mem2_membership_falls_back_to_leads_by_email() -> None:
+    """MEM-2: a fake exposing ONLY `leads_by_email` (the pre-WP10 fixture
+    shape) — still works, unmodified."""
+    from .preflight import fetch_membership
+
+    class _OnlyLeadsByEmail:
+        def leads_by_email(self, emails):
+            return {"b@x.example": {"cid-2"}}
+
+    result = fetch_membership(_OnlyLeadsByEmail(), ["b@x.example"])
+    check("MEM-2 result", result, {"b@x.example": {"cid-2"}})
+
+
+def test_cap1_lead_cap_prefers_provider_lead_cap() -> None:
+    """CAP-1: a fake whose `lead_cap(incoming)` returns a dict —
+    `fetch_lead_cap` returns it with `source == "provider.lead_cap"`, and
+    the 25,000-limit analytics path is never called."""
+    from .preflight import fetch_lead_cap
+
+    class _ProviderWithCap:
+        api_key = "k"
+
+        def __init__(self):
+            self.calls: list[int] = []
+            self.analytics_called = False
+
+        def lead_cap(self, incoming):
+            self.calls.append(incoming)
+            return {"held": 10, "limit": 30_000, "over": False}
+
+        def campaign_analytics(self):
+            self.analytics_called = True
+            return [{"leads_count": 999_999}]
+
+    p = _ProviderWithCap()
+    result = fetch_lead_cap(p, incoming=10)
+    check("CAP-1 result carries provider.lead_cap's dict plus source", result,
+          {"held": 10, "limit": 30_000, "over": False, "source": "provider.lead_cap"})
+    check("CAP-1 called provider.lead_cap(incoming)", p.calls, [10])
+    check("CAP-1 the analytics path is never used", p.analytics_called, False)
+
+
+def test_cap2_lead_cap_falls_back_to_analytics_when_no_lead_cap() -> None:
+    """CAP-2: a fake with no `lead_cap` at all — the analytics path still
+    runs, unchanged, and reports `source == "analytics"`."""
+    from .preflight import fetch_lead_cap
+
+    class _ProviderNoCap:
+        api_key = "k"
+
+        def campaign_analytics(self):
+            return [{"leads_count": 100}, {"leads_count": 50}]
+
+    result = fetch_lead_cap(_ProviderNoCap(), incoming=1)
+    check("CAP-2 source is analytics", result["source"], "analytics")
+    check("CAP-2 held sums leads_count", result["held"], 150)
+
+
+def test_cap3_lead_cap_none_from_provider_means_uncapped_not_analytics_fallback() -> None:
+    """CAP-3: a provider WITH `lead_cap` that cleanly returns `None`
+    (Smartlead's own "Unlimited Smart" answer, `SMARTLEAD_LEAD_CAP <= 0`)
+    must come back as `None` — never fall through to the analytics path
+    and get judged against Instantly's unrelated `WORKSPACE_LEAD_CAP`
+    (review fix, 2026-09-16)."""
+    from .preflight import fetch_lead_cap
+
+    class _ProviderUnlimited:
+        api_key = "k"
+
+        def __init__(self):
+            self.analytics_called = False
+
+        def lead_cap(self, incoming):
+            return None
+
+        def campaign_analytics(self):
+            self.analytics_called = True
+            return [{"leads_count": 999_999}]
+
+    p = _ProviderUnlimited()
+    check("CAP-3 result is None, not an analytics dict", fetch_lead_cap(p, incoming=10), None)
+    check("CAP-3 the analytics path is never used", p.analytics_called, False)
+
+
+def test_cap4_lead_cap_runtime_error_still_falls_back_to_analytics() -> None:
+    """CAP-4: a provider WITH `lead_cap` that RAISES (a transient read
+    failure) is a different case from a clean `None` — this one still
+    falls through to the analytics path, unchanged from before."""
+    from .preflight import fetch_lead_cap
+
+    class _ProviderFlaky:
+        api_key = "k"
+
+        def lead_cap(self, incoming):
+            raise RuntimeError("smartlead outage")
+
+        def campaign_analytics(self):
+            return [{"leads_count": 100}]
+
+    result = fetch_lead_cap(_ProviderFlaky(), incoming=1)
+    check("CAP-4 falls back to analytics on a raise", result["source"], "analytics")
+
+
+def test_cap5_lead_cap_normalises_a_legacy_provider_shape() -> None:
+    """CAP-5 (review fix, 2026-09-16): `InstantlyProvider.lead_cap` still
+    returns its pre-WP15 shape (`limit`/`used`/`incoming`/`would_exceed`) —
+    `instantly.py` is outside this package's file list, so this proves the
+    fix lives in `fetch_lead_cap` instead: a legacy-shaped dict (no `over`
+    key) is translated into the current shape before `judge_batch` ever
+    sees it, rather than the cap gate silently reading `None` for `over`
+    (a genuinely over-cap batch admitted regardless) and, on the run where
+    it did fire, `KeyError`-ing on the missing `held`/`free` inside
+    `judge_batch`'s own refusal string. Reproduces the exact live call from
+    the finding."""
+    from .preflight import fetch_lead_cap, judge_batch, Gates
+    from datetime import date
+
+    class _ProviderLegacyShape:
+        api_key = "fake"
+
+        def lead_cap(self, incoming):
+            used = 24_500
+            limit = 25_000
+            return {"limit": limit, "used": used, "incoming": incoming,
+                    "would_exceed": used + incoming > limit}
+
+    result = fetch_lead_cap(_ProviderLegacyShape(), incoming=600)
+    check("CAP-5 legacy shape translated: over is True, not missing",
+          result["over"], True)
+    check("CAP-5 legacy shape translated: held/free present",
+          (result["held"], result["free"]), (24_500, 500))
+    check("CAP-5 source is still provider.lead_cap",
+          result["source"], "provider.lead_cap")
+
+    class _FakeLead:
+        def __init__(self, record_id, email):
+            self.record_id, self.email = record_id, email
+            self.company, self.person, self.blocked = None, {}, False
+
+    gates = Gates(today=date(2026, 9, 16), lead_cap=result)
+    out = judge_batch([_FakeLead("r1", "a@x.example")], icp=None, membership=None, gates=gates)
+    check("CAP-5 judge_batch refuses the whole batch, no KeyError",
+          out["failures"][0]["code"], "lead_cap")
+
+
 def test_attio_batches() -> None:
     from .attio import Attio
 
@@ -1991,7 +2351,12 @@ def test_preflight_cli() -> None:
 
     def run(argv):
         out = io.StringIO()
-        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+        # `preflight.main()` resolves `SENDING_PROVIDER` for real (WP10); an
+        # ambient `SENDING_PROVIDER=smartlead` in the caller's shell — this
+        # unit's own acceptance run sets exactly that — must never bypass
+        # the `_swap(preflight, Instantly=...)` test doubles this test uses.
+        with _env_without("SENDING_PROVIDER"), \
+                contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
             rc = preflight.main(argv)
         return rc, json.loads(out.getvalue())
 
@@ -3219,9 +3584,14 @@ def test_ledger_dispatch_stations() -> None:
     # test_judge_batch_account_cap_and_slice_collision`.
     # `preflight:slice_collision` DOES reach through this path: p-onepercompanyA/B
     # share a slice at co-live-1.
+    # `preflight:in_instantly` is retained in the closed vocabulary only so
+    # historical reports (written before the WP15 in_campaign rename) still
+    # parse; `judge_lead` deliberately never emits it any more, so no
+    # fixture here or anywhere else reaches it.
     expected_preflight = (set(REASONS["preflight"])
                           - {"preflight:email", "gate:lead_cap", "gate:catch_all_cap",
-                             "gate:account_cap", "gate:slice_active", "preflight:account_cap"})
+                             "gate:account_cap", "gate:slice_active", "preflight:account_cap",
+                             "preflight:in_instantly"})
     check("preflight: every reachable reason has a fixture", set(pr), expected_preflight)
     for reason, ids in pr.items():
         check(f"preflight: {reason} lands once", len(ids), 1)
@@ -3307,6 +3677,46 @@ def test_dispatch_required_variables() -> None:
           (payload["custom_variables"].get("company_name"),
            payload["custom_variables"].get("name")),
           ("Radius Properties", "Dana Whitfield"))
+
+    # ── Review fix (2026-09-16): the Smartlead-spelled copy names ────────
+    # WP12's `copy_doc.VAR_RENAMES` rewrote every Smartlead campaign's copy
+    # to `{{first_name}}`/`{{last_name}}`/`{{company_name}}` — Instantly's
+    # OWN facts, under Smartlead's OWN spelling. `BUILTIN_VARS` only ever
+    # knew Instantly's spellings, so these fell through to
+    # `custom_variables` (which never carries `first_name`/`last_name` —
+    # `segment.flatten` only ever emits the Attio slug `name`, one combined
+    # string) and read as missing on every routed Smartlead lead.
+    check("first_name/last_name (Smartlead spelling) resolve to the same facts",
+          (resolve_required(payload, "first_name"), resolve_required(payload, "last_name")),
+          ("Dana", "Whitfield"))
+    check("company_name (Smartlead spelling, same word as the Attio slug) resolves",
+          resolve_required(payload, "company_name"), "Radius Properties")
+    check("a normal person is short of nothing under the Smartlead spelling either",
+          missing_required(payload, ["first_name", "last_name", "company_name"]), [])
+    # The same gap in `CUSTOM_VAR_ALIASES` (mirrors `smartlead.
+    # PROMOTED_FIELDS`'s own candidate spellings, see its docstring): a
+    # campaign referencing the Smartlead-promoted name for a fact that only
+    # ever arrived under one of the other candidate keys. Built directly on
+    # `custom_variables` rather than a real Attio record, since the point
+    # under test is the alias table's own candidate matching, not any one
+    # attribute's real schema slug.
+    promoted_payload = lead_payload(dana, radius, variables={
+        "company_domain": "acme.example.com",
+        "linkedin": "https://www.linkedin.com/in/dana",
+        "phone": "+15550001111",
+    })
+    check("website resolves via the company_domain candidate",
+          resolve_required(promoted_payload, "website"), "acme.example.com")
+    check("linkedin_profile resolves via the linkedin candidate",
+          resolve_required(promoted_payload, "linkedin_profile"),
+          "https://www.linkedin.com/in/dana")
+    check("phone_number resolves via the phone candidate",
+          resolve_required(promoted_payload, "phone_number"), "+15550001111")
+    check("the first candidate present wins over a later one",
+          resolve_required(lead_payload(dana, radius, variables={
+              "website": "already-first-class.example.com",
+              "company_domain": "should-not-win.example.com"}), "website"),
+          "already-first-class.example.com")
 
     # ── {{location}}: person first, then company, then nothing ───────────
     denver = with_place(_company("c-loc", name="Radius Properties"), locality="Denver")
@@ -3626,6 +4036,39 @@ def test_screen_running_campaign_second_variant() -> None:
           later.screen(p_stale, _company("co-stale-ok")).eligible, True)
 
 
+def test_screen_running_campaign_smartlead_variant() -> None:
+    """Review fix (2026-09-16): `_blocking_enrollment` used to read only
+    `instantly_campaign_id`/`heyreach_campaign_id` — a live Smartlead
+    enrollment (WP15's `dispatch.ENROLLMENT_ID_SLUG` writes
+    `smartlead_campaign_id` and never touches the Instantly column) fell
+    through to `campaign_id = None` and never blocked, even against the
+    authoritative `running_campaign_ids` branch. This is the exact
+    provider WP15 cut the codebase over to — the regression this fixture
+    locks in."""
+    from .screen import Screener
+
+    p = _person("p-screen-smartlead", "Sky", "Lark", "sky@screen.example")
+    enr = {"id": {"record_id": "enr-smartlead"}, "values": {
+        "person": [{"target_record_id": "p-screen-smartlead"}],
+        "outcome": [{"option": {"title": "Active"}}],
+        "smartlead_campaign_id": [{"value": "sl-live-campaign"}]}}
+
+    screener = Screener(_FakeLawAttio(enrollments=[enr]),
+                        running_campaign_ids={"sl-live-campaign"})
+    verdict = screener.screen(p, _company("co-smartlead-ok"))
+    check("a live Smartlead enrollment blocks re-entry",
+          verdict.codes, ["screen:running_campaign"])
+    check("the reason names the Smartlead campaign id",
+          "sl-live-campaign" in verdict.reason, True)
+
+    # The same row against a DIFFERENT running set never blocks — proves the
+    # id is actually being compared, not just "any campaign id present".
+    not_running = Screener(_FakeLawAttio(enrollments=[enr]),
+                           running_campaign_ids={"sl-other-campaign"})
+    check("a Smartlead enrollment in a campaign that isn't running never blocks",
+          not_running.screen(p, _company("co-smartlead-ok")).eligible, True)
+
+
 def test_screen_open_deal_company_variant() -> None:
     """`screen:open_deal` fires from either side — the person's own deal
     (covered in the ledger walk) or the company's, which needs its own
@@ -3780,7 +4223,8 @@ def test_ledger_unbalanced_exits_one() -> None:
     import io
     from . import dispatch
 
-    with _json_file({}) as path, \
+    with _env_without("SENDING_PROVIDER"), \
+            _json_file({}) as path, \
             _swap(dispatch, Dispatcher=_UnbalancedDispatcher,
                  Attio=_attio_class(_FakeAttio([], [])),
                  Instantly=lambda *a, **k: _FakeInstantly({})), \
@@ -3816,7 +4260,8 @@ def _run_main_capture(routing, attio, instantly, *, apply=False, dispatcher=None
             written.append(path)
             return path, built
 
-        with _json_file(routing) as path, \
+        with _env_without("SENDING_PROVIDER"), \
+                _json_file(routing) as path, \
                 _swap(dispatch, write_report=redirected, **swaps), \
                 contextlib.redirect_stdout(io.StringIO()), \
                 contextlib.redirect_stderr(io.StringIO()) as err:
@@ -4017,11 +4462,23 @@ def main() -> int:
                    test_dispatch_required_from_copy,
                    test_ledger_preflight_email_code,
                    test_screen_running_campaign_second_variant,
+                   test_screen_running_campaign_smartlead_variant,
                    test_screen_open_deal_company_variant,
                    test_screen_slice_active_unclassified_pair,
                    test_preflight_multi_code_precedence,
                    test_ledger_unbalanced_exits_one, test_dispatch_exit_codes,
-                   test_finder_mapping, test_enrich_slice, test_ledger_finder_stations):
+                   test_finder_mapping, test_enrich_slice, test_ledger_finder_stations,
+                   # WP15 U1 — provider-neutral enrollment writes and reads.
+                   test_enr1_instantly_enrollment_writes_instantly_slug,
+                   test_enr2_smartlead_enrollment_writes_smartlead_slug_never_instantly,
+                   test_hist1_and_hist2_history_reads_only_the_current_providers_column,
+                   test_mem1_membership_prefers_campaigns_holding,
+                   test_mem2_membership_falls_back_to_leads_by_email,
+                   test_cap1_lead_cap_prefers_provider_lead_cap,
+                   test_cap2_lead_cap_falls_back_to_analytics_when_no_lead_cap,
+                   test_cap3_lead_cap_none_from_provider_means_uncapped_not_analytics_fallback,
+                   test_cap4_lead_cap_runtime_error_still_falls_back_to_analytics,
+                   test_cap5_lead_cap_normalises_a_legacy_provider_shape):
             _run(fn)
         # test_ledger.py and test_account_state.py are separate files (no
         # cycle: neither imports this module) but this stays the one entry
