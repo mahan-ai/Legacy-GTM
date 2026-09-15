@@ -80,3 +80,21 @@ since every address passed a third-party verifier.
 2. BCC is `bcc_list`; the legacy `bcc` key is always null and silently fails, and the enrollment counters keep moving so the gap is invisible.
 3. A person in any other Instantly campaign is refused; enrollment history alone cannot see other lanes.
 4. Enrollment row before push, never after.
+
+### Campaign fleet, realized 2026-09-15
+
+`tools/ingest/campaign_reconcile.py` made Instantly match the Campaigns tab:
+35 rows → 35 campaigns with the exact tab names (24 sales across L2/L3/L4,
+4 podcast, 4 mentorship, 3 content), the 10 pre-existing campaigns renamed
+(`PM/2026-09/podcast-invite` → `podcast/L4/Owner/11-250/podcast`,
+`PM/2026-09/advisor-invite` → `mentorship/L4/Owner/11-250/mentorship`, the
+eight `Ops/…`, `Leasing/…`, `Maintenance/…` drafts → `sales/…`), 25 created
+as clones of a sibling's sending configuration, ids written back to column B.
+The three content campaigns carry a `COPY PENDING` placeholder step until the
+content copy is approved; the routing check refuses them until then. Its dry
+run is the routing e2e test (`e2e-tests.md`). Gotcha recorded there: any
+campaign PATCH pauses the campaign, rename included. Follow-ups: source
+`instantly_setup.PM_CAMPAIGNS` and the cleanup keep-list from
+`campaign_reconcile.tab_campaign_ids`; map the legacy enrollment names
+(`podcast-invite`, `advisor-invite`, `dom-owner-report`) to their use-case
+tokens in one place before WP8's routing relies on "already been through".

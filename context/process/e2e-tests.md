@@ -101,3 +101,31 @@ No stage field on the person, no Convex store, no funnel screen, no event
 bus. Those are a weekend once three stages produce balanced reports from
 real batches. The ledger and the report files are the part that must exist
 from the first line of every new tool.
+
+### Routing table ↔ Instantly (added 2026-09-15)
+
+The Campaigns tab is the routing table, so "routing is correct" is a
+measurable outcome: every non-blank tab row is exactly one Instantly campaign
+carrying the exact tab name, configured to send (crm@ BCC, text only, the
+shared pool), with every `required var` present in its copy and no
+placeholder left. The test is the tool's own dry run:
+
+    set -a && . ./.env && set +a && python3 -m tools.ingest.campaign_reconcile
+
+Stages `table → match → check` (+ `orphans`), each balanced; the command
+exits 1 while any `check:` stop remains, so it fails the way a test fails.
+Closed vocabulary: `table:bad_name`, `table:duplicate_name`,
+`match:id_not_found`, `match:no_source`, `apply:api_error`,
+`apply:verify_failed`, `apply:sheet_write_failed`, `check:missing_id`,
+`check:shared_id`, `check:name_mismatch`, `check:copy_pending`,
+`check:vars_missing`, `check:not_configured`, `orphans:not_in_tab`.
+Fixtures: `tools/ingest/fixtures/campaigns_tab.csv` + `--selftest`.
+
+State on 2026-09-15 after the first apply: 35 rows = 35 campaigns, 0 orphans,
+32 pass, 3 stopped `check:copy_pending` (the content lane, until its copy is
+approved). Two things the first live apply taught: Instantly omits a false
+boolean from the read-back and decorates sequences, so verification compares
+truthiness and a canonical (delay, subject, body) projection; and **any PATCH
+to a campaign, even a name-only rename, pauses it** — re-activate after
+editing a live campaign (podcast was paused twice this way: WP6a's pool
+PATCH and the 09-15 rename).

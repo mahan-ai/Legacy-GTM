@@ -60,7 +60,7 @@ is complete.
 |---|---|---|
 | Discover (six query shapes, evidence pack) | Built, blocked | WP7: `discover.py`; Exa account has no credits (402), acceptance against batch 4 not yet run |
 | Identify and tier (Haiku, rule) | Built | WP7 |
-| Write (Sonnet, 10 per call, the two skills) | Designed | skills are Built and in use |
+| Write (Sonnet, 10 per call, the two skills) | Built | WP7: prompts prepared per batch; the two skills unchanged |
 | Judge (regex + model, one rewrite) | Built | WP7 |
 | Approve (stamp, hook_status, Luka's sample review) | Built | WP7: `stamp.py` under --apply; sample review stays in Attio |
 
@@ -78,11 +78,12 @@ is complete.
 
 | Status | Count |
 |---|---|
-| Built | 25 |
+| Built | 27 |
 | Needs modification | 4 |
-| Designed | 6 |
+| Designed | 5 |
 | TBD | 0, all decided 2026-09-14 (`decisions.md`) |
 
 Not on this board yet: post-reply system, 3-week sweep as its own section,
 find accounts system. The sweep's logic is already inside Pick accounts and
 Events back.
+| Campaign fleet reconcile (tab ↔ Instantly, routing e2e test) | Built | 2026-09-15: `campaign_reconcile.py`, 35 rows = 35 campaigns, 0 orphans; 3 content rows wait on copy |
