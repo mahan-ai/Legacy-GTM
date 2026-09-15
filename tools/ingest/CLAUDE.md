@@ -303,18 +303,22 @@ load-bearing facts for anyone editing either module:
   `check:not_configured` (that is WP13's, above) and a campaign's status is
   not judged, so a re-run after cutover does not flag an activated
   campaign.
-- **Multi-variant sequence writes are still unresolved against the live
-  API.** `smartlead._build_sequences_payload` raises on any step with more
-  than one variant (both `sequence_variants` and `variant_label` 400,
-  confirmed live 2026-09-15). 35 of the 35 campaigns carry 2–3 A/B variants
-  per step (every section in the copy doc has at least one multi-variant
-  step, corrected 2026-09-15 — an earlier "31 of the 35" undercounted this
-  by the four podcast/mentorship-lane sections, which also fail the check).
-  The default `--variant-policy refuse` stops those rows at the
-  `copy` stage rather than silently deleting copy; `--variant-policy
-  first-only` exists for the day Luka decides and flags
-  `copy:variants_dropped` naming every dropped subject. **Open with Luka —
-  do not flip the default.**
+- **Multi-variant sequence writes are proven live and `all` is the
+  default.** A step's variants write as `seq_variants` (A/B/C…) with
+  `variant_distribution_type: MANUAL_EQUAL`; a single-variant step keeps the
+  old top-level `subject`/`email_body` shape — both proven against the real
+  API 2026-09-15 (`tools/ingest/runs/2026-09-15-smartlead-variant-probe.json`),
+  implemented in `smartlead._build_sequences_payload`. Per decisions.md
+  (2026-09-15 23:40: copy stays verbatim, every variant included),
+  `--variant-policy all` is now the default: `copy_stage` passes every
+  multi-variant step through and `build_smartlead_config` emits every
+  variant in document order. `first-only` (keep variant 1, flag the rest
+  `copy:variants_dropped`) and `refuse` (stop the row at `copy`) still exist
+  as explicit flags for history. `check_stage` diffs a live campaign's
+  `sequence_variants` read-back against the copy doc per variant
+  (`judge_check` -> `_variants_mismatch`) and stops a mismatch
+  `check:variants_mismatch` — a dropped or reworded variant is never a
+  silent pass.
 - **The content lane's copy is real, not a placeholder.** The design text
   says the three content rows still carry `COPY PENDING`; the doc on disk
   does not — the approved content copy was written into the three campaigns
@@ -1277,13 +1281,43 @@ covers. The Lambda Function URL is the shorter path and the fallback if the
 Vercel hop cannot deliver raw bytes for any reason.
 
 **3. Env.** `SMARTLEAD_WEBHOOK_SECRET` and `SMARTLEAD_API_KEY` must exist in
-the Lambda environment. **WARN, same as the `SENDING_PROVIDER` note above:**
-`deploy/deploy.sh`'s `$ENVVARS` does not list any of the three Smartlead
-values, and `aws lambda update-function-configuration --environment` REPLACES
-the Lambda's whole environment on every deploy — a value set by hand survives
-only until the next `deploy.sh` run, which silently wipes it back to unset.
-`deploy.sh` is not this package's file to fix; it is flagged here the same way
-`SENDING_PROVIDER`'s equivalent gap is flagged above.
+the Lambda environment; `SLACK_WEBHOOK_URL` (below) is the third webhook-path
+var. **Resolved 2026-09-15 23:51 for these three vars:** `deploy/deploy.sh`'s
+`$ENVVARS` now lists all three (`SMARTLEAD_API_KEY`,
+`SMARTLEAD_WEBHOOK_SECRET`, `SLACK_WEBHOOK_URL`), so `aws lambda
+update-function-configuration --environment`'s whole-environment REPLACE on
+every deploy no longer silently wipes a value set by hand — it now carries
+forward. `SENDING_PROVIDER`'s equivalent gap (above) is UNCHANGED and still
+open; this fix covers only these three.
+
+**Smartlead webhook auth modes** (decision 2026-09-15 23:51,
+`context/process/decisions.md`; research: `context/research/smartlead-webhooks-2026-09-15.md`).
+Smartlead's signing-secret source is undocumented, so
+`events.verify_webhook_request` runs one of four modes below the `?k=`
+URL-token gate (checked first, for every source, by the Lambda itself):
+
+| `SMARTLEAD_WEBHOOK_SECRET` | `X-Smartlead-Signature` | Result | Flag on the delivery |
+|---|---|---|---|
+| set | present | HMAC-SHA256 verify; mismatch is `False` (401) | none (verified) |
+| set | absent | `False` (401) | none |
+| unset | absent | `True` — token-only auth | `events:token_only_auth` |
+| unset | present | `True` — signature NOT checked (no secret to check it against) | `events:signature_unverified` |
+
+A missing secret is never a 500 any more — that path is gone from
+`lambda_handler.py`. Both flags are informational only (never a stop), added
+to `reasons.EVENT_FLAGS['events']` so every run report shows which mode a
+delivery came in under; `events:signature_unverified` is also printed
+(never the signature value itself) — the first sign that Smartlead has
+started signing for real, since where the secret would come from is still
+undocumented on Smartlead's side.
+
+**Slack notifier.** `SLACK_WEBHOOK_URL` (an incoming-webhook URL, from
+api.slack.com/apps → Incoming Webhooks) installs `events.SLACK_NOTIFIER` at
+Lambda import time (`lambda_handler.py`'s `_slack_notify`, a plain
+`urllib.request` POST of `{"text": ...}`, 5s timeout, never raises, never
+logs the URL). Unset — the default until Luka creates one — leaves
+`SLACK_NOTIFIER` at its own `None` default, and `events.notify_slack` falls
+back to the durable Attio-task follow-up exactly as before this existed.
 
 **4. Subscription level, and why.** Create ONE webhook at
 `association_type: 'user'` — every campaign, one subscription — never 35
@@ -1384,21 +1418,20 @@ Confirm against a real bounce before anyone adds a field mapping here.
 **9. Review fixes, 2026-09-15 (WP14 package).** Five confirmed findings from
 a review of this package, and where each one landed:
 
-- **A missing `SMARTLEAD_WEBHOOK_SECRET` no longer 401s.**
-  `events.verify_webhook_request` now returns three distinct things —
-  never folding a config problem into the same value a bad signature
-  returns: `True` (verified), `False` (a genuine bad signature — still
-  ALWAYS a 401, never a 200), and `None` (the secret is missing from this
-  invocation's environment — a misconfiguration, not a bad signer).
-  `deploy/lambda_handler.py`'s `http()` answers `None` with a 500, never a
-  401: `deploy.sh` wiping the secret on the very next unrelated deploy
-  (§3, above — still that file's bug, not fixed here) used to make every
-  subsequent Smartlead delivery permanently fail (Smartlead never retries
-  a 4xx) with no way to tell it apart from a genuinely bad signer; a 500
-  is retried, so restoring the secret recovers whatever still falls
-  inside Smartlead's retry window. Covered by `events.selftest`'s
-  `verify_webhook_request` fixture (#16, now asserting `None`, not
-  `False`, on a missing secret).
+- **A missing `SMARTLEAD_WEBHOOK_SECRET` no longer 401s — superseded again,
+  2026-09-15 23:51.** This bullet originally fixed the 401 by making a
+  missing secret return `None` and answering it with a 500 (retried) — a
+  config-problem posture, on the assumption the secret would always
+  eventually be set. The 23:51 decision (§3's auth-mode table, above)
+  replaces that assumption: Smartlead's signing-secret source is
+  undocumented, so "no secret" is now a SUPPORTED mode
+  (`events:token_only_auth` / `events:signature_unverified`), not a
+  misconfiguration. `events.verify_webhook_request` returns a plain `bool`
+  again (never `None`), and `lambda_handler.py`'s `if verified is None:
+  return 500` branch is gone. `events.selftest`'s `verify_webhook_request`
+  fixture (#16) now asserts `True` (not `None`) on a missing secret, split
+  across the two secret-unset shapes; a new #16b proves
+  `handle(auth_flag=...)` lands the mode on the ledger.
 - **`campaign_completed`/positive replies can no longer un-block a
   `Blocked` account.** Both `events._campaign_completed` and
   `events._engage` used to `merge` `sweep_state` onto a company with no

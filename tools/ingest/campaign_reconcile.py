@@ -175,7 +175,8 @@ VOCABULARY: dict[str, frozenset] = {
     "check": frozenset({"check:missing_id", "check:shared_id",
                         "check:name_mismatch", "check:incomplete_build",
                         "check:copy_pending", "check:vars_missing",
-                        "check:not_configured", "check:upstream_refused"}),
+                        "check:not_configured", "check:upstream_refused",
+                        "check:variants_mismatch"}),
     "orphans": frozenset({"orphans:not_in_tab"}),
 }
 
@@ -432,6 +433,13 @@ class CheckView:
     text_only: bool
     senders: tuple[str, ...]       # lowercased; empty means no pool assigned
     raw: dict
+    steps: tuple[Step, ...] = ()   # smartlead only — the structured per-variant
+                                    # read `judge_check` diffs against a spec's
+                                    # `_expected_smartlead_steps` for
+                                    # `check:variants_mismatch`. Empty on
+                                    # Instantly (`view_from_instantly` never
+                                    # sets it): that check only ever runs
+                                    # `provider_name == "smartlead"`.
 
 
 def view_from_instantly(raw: dict) -> CheckView:
@@ -465,6 +473,7 @@ def view_from_smartlead(c: Campaign) -> CheckView:
         text_only=bool(c.text_only),
         senders=tuple((e or "").strip().lower() for e in c.senders),
         raw=c.raw,
+        steps=c.steps,
     )
 
 
@@ -516,7 +525,7 @@ def _placeholder_spec(spec: copy_doc.CampaignSpec) -> copy_doc.CampaignSpec:
 
 
 def copy_stage(stage, rows: list[TabRow], specs: dict[str, copy_doc.CampaignSpec], *,
-              variant_policy: str = "refuse", content_copy: str = "doc",
+              variant_policy: str = "all", content_copy: str = "doc",
               copy_doc_errors: dict[str, str] | None = None
               ) -> tuple[list[TabRow], list["Action"]]:
     """Smartlead only. Joins every table-surviving row to its copy-doc
@@ -612,30 +621,45 @@ def copy_stage(stage, rows: list[TabRow], specs: dict[str, copy_doc.CampaignSpec
             stage.flag(row, "copy:signature_stripped",
                       "accountSignature dropped; confirm WP13 set a mailbox signature")
 
-        if multi_variant_steps and variant_policy == "first-only":
-            dropped = [v.subject for s in multi_variant_steps for v in s.variants[1:]]
-            # Truncating to variant 1 must not silently lose the only
-            # occurrence of a required var (WP12 review, 2026-09-15):
+        if multi_variant_steps and variant_policy in ("first-only", "all"):
+            # The required-variable check runs for BOTH surviving policies,
+            # over whichever variants actually survive: `first-only` keeps
+            # only variant 1 per step (truncating must not silently lose the
+            # only occurrence of a required var — WP12 review, 2026-09-15:
             # measured against the live copy doc, 14 of 35 sales sections
-            # use `{{location}}` only in variant 2. Under the old code this
-            # built and created a campaign that then stopped forever on
-            # `check:vars_missing`, two stages later, against a live
-            # campaign this tool itself had just built wrong. The refusal
-            # belongs here, at the copy stage, before any API call.
+            # use `{{location}}` only in variant 2); `all` (the default,
+            # decisions.md 2026-09-15 23:40: copy stays verbatim, every
+            # variant included) keeps every variant, so the "surviving" set
+            # is the whole spec and this check can only ever catch a
+            # required var the doc never used anywhere at all — a real
+            # defect worth stopping at copy, not two stages later against a
+            # live campaign this tool itself just built.
+            if variant_policy == "first-only":
+                surviving_variant_sets = [s.variants[:1] for s in spec.steps]
+                dropped = [v.subject for s in multi_variant_steps for v in s.variants[1:]]
+            else:
+                surviving_variant_sets = [s.variants for s in spec.steps]
+                dropped = []
             surviving_text = "\n".join(
-                s.variants[0].subject + "\n" + s.variants[0].body for s in spec.steps
+                v.subject + "\n" + v.body
+                for variants in surviving_variant_sets for v in variants
             )
             surviving_known, _, _ = copy_doc.scan_tokens(surviving_text)
             lost = [v for v in expected_vars(row, "smartlead") if v not in surviving_known]
             if lost:
                 detail = (f"variant 1 alone does not cover required var(s) "
                           f"{', '.join(lost)}; --variant-policy first-only would create "
-                          f"a campaign that can never pass check:vars_missing")
+                          f"a campaign that can never pass check:vars_missing"
+                          if variant_policy == "first-only" else
+                          f"required var(s) {', '.join(lost)} appear in no variant of "
+                          f"any step; the campaign this policy builds can never pass "
+                          f"check:vars_missing")
                 stage.stop(row, "copy:required_var_dropped", detail)
                 refused.append(Action(row, "stopped", stop="copy:required_var_dropped",
                                       detail=detail))
                 continue
-            stage.flag(row, "copy:variants_dropped", "; ".join(dropped))
+            if dropped:
+                stage.flag(row, "copy:variants_dropped", "; ".join(dropped))
 
         stage.pass_on(row)
         survivors.append(row)
@@ -857,29 +881,52 @@ def placeholder_sequences() -> list[dict]:
     }]}]
 
 
-def build_smartlead_config(spec: copy_doc.CampaignSpec, *,
-                           variant_policy: str = "refuse") -> dict:
-    """The `CampaignConfig` dict `SmartleadProvider.create_campaign` already
-    consumes. Steps carry OUR after-semantics verbatim from `spec.delays` —
-    the inversion into Smartlead's before-semantics happens exactly once,
-    inside the provider (`to_smartlead_delays`); this function never calls
-    it. No `"senders"` key (the doc records a sender COUNT, not addresses,
-    and the pool is WP13's) and no `"status"` key, ever."""
+def _expected_smartlead_steps(spec: copy_doc.CampaignSpec, *,
+                              variant_policy: str = "all") -> tuple[Step, ...]:
+    """The `Step`s a create/set_sequence for `spec` sends (or ought to have
+    sent) under `variant_policy` — shared by `build_smartlead_config` (what
+    actually gets written) and `judge_check` (what a live campaign is
+    compared against at `check`), so the two can never silently disagree on
+    what "correct" means for a given policy.
+
+    `all` (the default, decisions.md 2026-09-15 23:40: copy stays verbatim,
+    every variant included) keeps every variant of every step, in document
+    order — `SmartleadProvider._build_sequences_payload` writes them as
+    `seq_variants` A/B/C... (proven live,
+    `tools/ingest/runs/2026-09-15-smartlead-variant-probe.json`).
+    `first-only` truncates a multi-variant step to variant 1 alone.
+    `refuse` raises — this function is never meant to be called for a
+    multi-variant step under `refuse`; `copy_stage` stops those rows first,
+    but the raise stays as a guard for any other caller."""
     steps: list[Step] = []
     for i, s in enumerate(spec.steps):
         variants = tuple(s.variants)
         if len(variants) > 1:
             if variant_policy == "first-only":
                 variants = variants[:1]
+            elif variant_policy == "all":
+                pass  # every variant, document order — nothing to trim
             else:
                 raise ValueError(
-                    f"build_smartlead_config: step {i + 1} carries {len(variants)} "
+                    f"_expected_smartlead_steps: step {i + 1} carries {len(variants)} "
                     f"variants under variant_policy={variant_policy!r}"
                 )
         steps.append(Step(
             delay_after_days=spec.delays[i],
             variants=tuple(Variant(subject=v.subject, body=v.body) for v in variants),
         ))
+    return tuple(steps)
+
+
+def build_smartlead_config(spec: copy_doc.CampaignSpec, *,
+                           variant_policy: str = "all") -> dict:
+    """The `CampaignConfig` dict `SmartleadProvider.create_campaign` already
+    consumes. Steps carry OUR after-semantics verbatim from `spec.delays` —
+    the inversion into Smartlead's before-semantics happens exactly once,
+    inside the provider (`to_smartlead_delays`); this function never calls
+    it. No `"senders"` key (the doc records a sender COUNT, not addresses,
+    and the pool is WP13's) and no `"status"` key, ever."""
+    steps = list(_expected_smartlead_steps(spec, variant_policy=variant_policy))
     return {
         "steps": steps,
         "settings": {
@@ -904,7 +951,7 @@ def build_smartlead_config(spec: copy_doc.CampaignSpec, *,
 
 def build_create_body(name: str, source: dict | None, *, placeholder: bool,
                       spec: copy_doc.CampaignSpec | None = None,
-                      variant_policy: str = "refuse") -> dict:
+                      variant_policy: str = "all") -> dict:
     """The POST body for a create. When `spec` is given (the Smartlead path)
     this delegates entirely to `build_smartlead_config`, forcing the same
     literal placeholder Instantly uses when `placeholder` is True. Otherwise
@@ -983,7 +1030,7 @@ def apply_actions(provider=None, actions: list[Action] | None = None, stage=None
                   sheet_id: str = SHEET_ID, write_cell=write_id_cell,
                   log=None, client=None, provider_name: str = "instantly",
                   specs: dict[str, copy_doc.CampaignSpec] | None = None,
-                  variant_policy: str = "refuse",
+                  variant_policy: str = "all",
                   incomplete: list[dict] | None = None) -> None:
     """The only thing that writes. Rows that need no write (`unchanged`)
     never arrive — this stage's population is exactly the work.
@@ -1159,11 +1206,46 @@ def apply_actions(provider=None, actions: list[Action] | None = None, stage=None
 
 # ──────────────────────────────────────────────────────────── stage: check
 
+def _variants_mismatch(expected: tuple[Step, ...], actual: tuple[Step, ...]) -> str:
+    """`""` when `actual` (a live Smartlead read, via `view_from_smartlead`
+    -> `assemble_campaign`'s `sequence_variants` parsing) structurally
+    matches `expected` (`_expected_smartlead_steps(spec, variant_policy=…)`
+    — the same shape `build_smartlead_config` sent); otherwise a detail
+    string naming the first difference. A 2-variant step that reads back as
+    two variants with the same subject/body passes; a dropped, added, or
+    reworded variant — or a whole missing step — fails here."""
+    if len(expected) != len(actual):
+        return (f"expected {len(expected)} step(s) from the copy doc, "
+                f"campaign has {len(actual)}")
+    for i, (exp_step, act_step) in enumerate(zip(expected, actual), start=1):
+        if exp_step.delay_after_days != act_step.delay_after_days:
+            return (f"step {i}: expected delay {exp_step.delay_after_days}d, "
+                    f"campaign has {act_step.delay_after_days}d")
+        if len(exp_step.variants) != len(act_step.variants):
+            return (f"step {i}: expected {len(exp_step.variants)} variant(s), "
+                    f"campaign has {len(act_step.variants)}")
+        for j, (ev, av) in enumerate(zip(exp_step.variants, act_step.variants)):
+            if ev.subject != av.subject or ev.body != av.body:
+                return (f"step {i} variant {smartlead._variant_label(j)}: "
+                        f"subject/body does not match the copy doc")
+    return ""
+
+
 def judge_check(row: TabRow, cid: str, view: CheckView | None, shared_with: int | None,
-                *, provider_name: str = "instantly") -> tuple[str, str]:
+                *, provider_name: str = "instantly",
+                spec: copy_doc.CampaignSpec | None = None,
+                variant_policy: str = "all") -> tuple[str, str]:
     """`(reason, detail)`; `("", "")` passes. First true reason wins, in the
     order a human would debug it: does this row name one campaign, is it the
-    right one, is it actually built, and is that campaign fit to send?"""
+    right one, is it actually built, and is that campaign fit to send?
+
+    `spec`/`variant_policy` are smartlead-only and optional: when given (and
+    `view.steps` is non-empty, i.e. a real per-id Smartlead read rather than
+    the bare list endpoint's shape), the live campaign's steps/variants are
+    diffed against what the copy doc says this row should carry — the
+    check-stage half of the multi-variant round trip that `build_
+    smartlead_config`/`SmartleadProvider.create_campaign`'s own read-back
+    cover on the apply side."""
     label = _PROVIDER_LABEL.get(provider_name, provider_name)
     if not cid:
         return "check:missing_id", f"no {label} id in column {id_column(provider_name)}"
@@ -1183,6 +1265,11 @@ def judge_check(row: TabRow, cid: str, view: CheckView | None, shared_with: int 
     missing = [v for v in expected_vars(row, provider_name) if v not in present]
     if missing:
         return "check:vars_missing", ",".join(missing)
+    if provider_name == "smartlead" and spec is not None and view.steps:
+        expected_steps = _expected_smartlead_steps(spec, variant_policy=variant_policy)
+        mismatch = _variants_mismatch(expected_steps, view.steps)
+        if mismatch:
+            return "check:variants_mismatch", mismatch
     problems = []
     if REQUIRED_BCC not in view.bcc:
         problems.append("bcc_list")
@@ -1197,7 +1284,9 @@ def judge_check(row: TabRow, cid: str, view: CheckView | None, shared_with: int 
 
 def check_stage(stage, actions: list[Action], by_id: dict[str, CheckView], *,
                 provider_name: str = "instantly",
-                incomplete: list[dict] | None = None) -> list[dict]:
+                incomplete: list[dict] | None = None,
+                specs: dict[str, copy_doc.CampaignSpec] | None = None,
+                variant_policy: str = "all") -> list[dict]:
     """The routing outcome test. Every row that got past `table` arrives —
     including the ones `match` or `copy` stopped: usually a row that never
     resolved to a campaign is exactly a row that is not one campaign, but a
@@ -1208,6 +1297,12 @@ def check_stage(stage, actions: list[Action], by_id: dict[str, CheckView], *,
 
     `by_id` is CURRENT provider state: in a dry run that makes the check a
     list of what an apply would fix; after an apply it is the verdict.
+
+    `specs`/`variant_policy` (smartlead only) are threaded through to
+    `judge_check` for the per-variant `check:variants_mismatch` diff — the
+    same copy-doc specs and run-wide policy `copy`/`apply` already used, so
+    `check` never judges a row against a different idea of "correct" than
+    what this run itself tried to build.
     """
     stage.arrive([a.row for a in actions])
     owner: dict[str, int] = {}
@@ -1246,8 +1341,10 @@ def check_stage(stage, actions: list[Action], by_id: dict[str, CheckView], *,
             detail = f"{d['id']}: " + "; ".join(d.get("problems") or [])
         else:
             view = by_id.get(cid) if cid else None
+            spec = (specs or {}).get(a.row.name)
             reason, detail = judge_check(a.row, cid, view, shared_with,
-                                        provider_name=provider_name)
+                                        provider_name=provider_name,
+                                        spec=spec, variant_policy=variant_policy)
         if reason:
             stage.stop(a.row, reason, detail)
         else:
@@ -1321,7 +1418,7 @@ def reconcile(provider, grid: list[list[str]], *, apply: bool = False,
              sheet_id: str = SHEET_ID, write_cell=write_id_cell, log=None,
              provider_name: str = "instantly",
              specs: dict[str, copy_doc.CampaignSpec] | None = None,
-             variant_policy: str = "refuse", content_copy: str = "doc",
+             variant_policy: str = "all", content_copy: str = "doc",
              copy_doc_errors: dict[str, str] | None = None) -> Run:
     """table -> [copy] -> match -> [apply] -> check -> orphans, in that
     order. `copy` exists only for Smartlead; the Instantly report shape is
@@ -1378,7 +1475,8 @@ def reconcile(provider, grid: list[list[str]], *, apply: bool = False,
         check_by_id = by_id
 
     run.checks = check_stage(run.ledger.stage("check"), run.actions, check_by_id,
-                             provider_name=provider_name, incomplete=run.incomplete)
+                             provider_name=provider_name, incomplete=run.incomplete,
+                             specs=specs, variant_policy=variant_policy)
     tab_ids = {a.effective_id for a in run.actions if a.effective_id}
     run.orphans, run.ignored = orphans_stage(
         run.ledger.stage("orphans"), workspace, tab_ids)
@@ -1734,6 +1832,10 @@ def _wp12_copy_doc_text() -> str:
             vars_="firstName",
             steps=[[("COPY PENDING", "COPY PENDING for {{firstName}}")]]),
         # row 7, no-section-sl: deliberately no section at all.
+        # 3-2-2 variants per step — the real shape of all 8 podcast/mentorship
+        # sections in the live doc (WP12 gate verdict, 2026-09-15), not the
+        # 3-3-3 this fixture used before variant_policy=all became the
+        # default.
         _copy_doc_section(
             "podcast/L4/Owner/11-250/podcast-sl", tab_row=8,
             vars_="firstName, outreach_hook",
@@ -1743,11 +1845,9 @@ def _wp12_copy_doc_text() -> str:
                  ("A2 {{firstName}}", "{{outreach_hook}} v2"),
                  ("A3 {{firstName}}", "{{outreach_hook}} v3")],
                 [("B", "{{outreach_hook}}"),
-                 ("B2", "{{outreach_hook}} v2"),
-                 ("B3", "{{outreach_hook}} v3")],
+                 ("B2", "{{outreach_hook}} v2")],
                 [("C", "{{firstName}}"),
-                 ("C2", "{{firstName}} v2"),
-                 ("C3", "{{firstName}} v3")],
+                 ("C2", "{{firstName}} v2")],
             ]),
         _copy_doc_section(
             "sales/Leasing/L2/Manager/11-250/owner-report-sl", tab_row=9,
@@ -2104,9 +2204,9 @@ def selftest() -> bool:
           .steps[0].variants[0].subject, True)
     check("content section is copy_pending",
           specs["content/Ops/L2/Manager/11-250/content-sl"].copy_pending, True)
-    check("podcast section has 3 steps of 3 variants each",
+    check("podcast section has 3 steps, 3-2-2 variants (the real doc shape)",
           [len(s.variants) for s in specs["podcast/L4/Owner/11-250/podcast-sl"].steps],
-          [3, 3, 3])
+          [3, 2, 2])
     check("personalization is unfillable, not unmapped",
           specs["sales/Leasing/L2/Manager/11-250/owner-report-sl"].unfillable_tokens,
           ("personalization",))
@@ -2120,25 +2220,30 @@ def selftest() -> bool:
           expected_vars(TabRow(2, "x", "id", ("firstName",), ""), "instantly"),
           ("firstName",))
 
-    print("\nstage: copy")
+    print("\nstage: copy — variant_policy=all (default)")
     sl_grid = read_fixture(sl_fixture)
     sl_all_rows, _ = tab_rows(sl_grid, id_index=COL_SMARTLEAD_ID)
     sl_survivors = table_stage(Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS)
                                .stage("table"), sl_all_rows)
     copy_ledger = Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS)
+    # No `variant_policy=` — this is exactly what a bare call gets, and the
+    # default is now `all` (decisions.md 2026-09-15 23:40: copy stays
+    # verbatim, every variant included).
     copy_survivors, copy_refused = copy_stage(copy_ledger.stage("copy"), sl_survivors, specs)
     refused_by_row = {a.row.row: a.stop for a in copy_refused}
     check("no_section: row 7 has no doc entry", refused_by_row.get(7), "copy:no_section")
     check("copy_pending: row 6 (content) stopped",
           refused_by_row.get(6), "copy:copy_pending")
-    check("multi_variant_unsupported: row 8 (podcast) stopped under the refuse default",
-          refused_by_row.get(8), "copy:multi_variant_unsupported")
+    check("row 8 (podcast, 3 multi-variant steps) now SURVIVES under the "
+          "all default — no longer refused",
+          refused_by_row.get(8), None)
     check("unmapped_variable: row 10 stopped",
           refused_by_row.get(10), "copy:unmapped_variable")
     check("unmapped_variable: row 12 stopped despite already holding an id",
           refused_by_row.get(12), "copy:unmapped_variable")
-    check("survivors are exactly the clean rows",
-          sorted(r.row for r in copy_survivors), [2, 3, 4, 5, 9, 11])
+    check("survivors are exactly the clean rows (row 8's multi-variant copy "
+          "is no longer a disqualifier)",
+          sorted(r.row for r in copy_survivors), [2, 3, 4, 5, 8, 9, 11])
     copy_stage_obj = copy_ledger.stage("copy")
     check("copy stage balances", copy_stage_obj.to_dict()["arrived"],
           copy_stage_obj.to_dict()["passed"] + len(copy_stage_obj._stopped))
@@ -2147,6 +2252,22 @@ def selftest() -> bool:
           "row9:sales/Leasing/L2/Manager/11-250/owner-report-sl" in
           [f.id for f in copy_stage_obj._flags if f.reason == "copy:unfillable_variable"],
           True)
+    check("row 8 is never flagged copy:variants_dropped under all — nothing "
+          "was dropped",
+          any(f.id.startswith("row8:") and f.reason == "copy:variants_dropped"
+              for f in copy_stage_obj._flags),
+          False)
+
+    print("\nstage: copy — variant_policy=refuse (kept for history, no "
+          "longer the default)")
+    refuse_ledger = Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS)
+    refuse_survivors, refuse_refused = copy_stage(
+        refuse_ledger.stage("copy"), sl_survivors, specs, variant_policy="refuse")
+    refuse_refused_by_row = {a.row.row: a.stop for a in refuse_refused}
+    check("multi_variant_unsupported: row 8 (podcast) stopped under refuse",
+          refuse_refused_by_row.get(8), "copy:multi_variant_unsupported")
+    check("survivors under refuse exclude row 8, same as the old default",
+          sorted(r.row for r in refuse_survivors), [2, 3, 4, 5, 9, 11])
 
     print("\nstage: copy — variant_policy=first-only")
     fo_ledger = Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS)
@@ -2238,8 +2359,14 @@ def selftest() -> bool:
           "days_of_the_week" in cfg["schedule"], False)
 
     podcast_spec = specs["podcast/L4/Owner/11-250/podcast-sl"]
+    all_cfg = build_smartlead_config(podcast_spec)
+    check("default (all) keeps every variant, document order, no exception",
+          [len(s.variants) for s in all_cfg["steps"]], [3, 2, 2])
+    check("default (all) preserves variant order within a step",
+          [v.subject for v in all_cfg["steps"][0].variants],
+          [v.subject for v in podcast_spec.steps[0].variants])
     try:
-        build_smartlead_config(podcast_spec)
+        build_smartlead_config(podcast_spec, variant_policy="refuse")
         check("multi-variant under refuse raises", "no exception", "ValueError")
     except ValueError:
         check("multi-variant under refuse raises", True, True)
@@ -2371,7 +2498,7 @@ def selftest() -> bool:
           "copy" in [s["name"] for s in sl_run.ledger.to_dict()], True)
     sl_after = {c["row"]: c["reason"] for c in sl_run.checks}
     sl_detail = {c["row"]: c["detail"] for c in sl_run.checks}
-    check("rows 6/7/8/10 never got an id: refused before match ever ran",
+    check("rows 6/7/10 never got an id: refused before match ever ran",
           all(sl_after[r] == "check:missing_id" for r in (6, 7, 10)), True)
     check("row 7 (no_section) also missing_id", sl_after[7], "check:missing_id")
     check("row 11 (dead id) still id_not_found at match, missing_id at check",
@@ -2385,13 +2512,123 @@ def selftest() -> bool:
           "copy:unmapped_variable" in sl_detail[12], True)
     check("rows 2/3/4 (unchanged/rename/adopt of a fully-configured campaign) pass clean",
           [sl_after[2], sl_after[3], sl_after[4]], ["", "", ""])
-    check("freshly created rows 5/9 correctly flag not_configured — no senders "
-          "assigned yet is WP13's job, not a defect in this package",
-          [sl_after[5], sl_after[9]], ["check:not_configured", "check:not_configured"])
+    check("freshly created rows 5/8/9 correctly flag not_configured — no senders "
+          "assigned yet is WP13's job, not a defect in this package (row 8, "
+          "3 multi-variant steps, now reaches create/apply under the all "
+          "default instead of being refused at copy)",
+          [sl_after[5], sl_after[8], sl_after[9]],
+          ["check:not_configured", "check:not_configured", "check:not_configured"])
+    row8_cid = next(c["id"] for c in sl_run.checks if c["row"] == 8)
+    row8_view = view_from_smartlead(sl_converged.campaign(row8_cid))
+    check("row 8's freshly created campaign round-trips its 3-2-2 variant "
+          "shape end to end (build_smartlead_config -> FakeSmartlead.create_"
+          "campaign -> view_from_smartlead)",
+          [len(s.variants) for s in row8_view.steps], [3, 2, 2])
     check("no write in this whole run ever touched column B",
           all(col != "B" for _, _, col in sl_cells), True)
     check("every id write landed in column K",
           all(col == "K" for _, _, col in sl_cells), True)
+
+    print("\nvariant round trip: 2-variant sales / 3-2-2 podcast / 3-1-1 "
+          "content all reach apply and pass check under variant_policy=all")
+    two_var_name = "sales/Ops/L2/Manager/11-250/two-variant-sl"
+    two_var_text = _copy_doc_section(
+        two_var_name, tab_row=15, vars_="firstName",
+        steps=[[("Hi {{firstName}} A", "Body A for {{firstName}}"),
+               ("Hi {{firstName}} B", "Body B for {{firstName}}")]])
+    content_311_name = "content/Ops/L2/Manager/11-250/three-one-one-sl"
+    content_311_text = _copy_doc_section(
+        content_311_name, tab_row=16, vars_="firstName",
+        delays=[3, 5, 0],
+        steps=[
+            [("C1a {{firstName}}", "Body 1a"),
+             ("C1b {{firstName}}", "Body 1b"),
+             ("C1c {{firstName}}", "Body 1c")],
+            [("C2 {{firstName}}", "Body 2")],
+            [("C3 {{firstName}}", "Body 3")],
+        ])
+    variant_extra_specs = copy_doc.parse_text(two_var_text + "\n" + content_311_text)
+    two_var_spec = variant_extra_specs[two_var_name]
+    content_311_spec = variant_extra_specs[content_311_name]
+    check("the 2-variant sales section really is 1 step, 2 variants",
+          [len(s.variants) for s in two_var_spec.steps], [2])
+    check("the 3-1-1 content section really is 3 steps, 3-1-1 variants",
+          [len(s.variants) for s in content_311_spec.steps], [3, 1, 1])
+
+    v_specs = dict(specs)
+    v_specs[two_var_name] = two_var_spec
+    v_specs[content_311_name] = content_311_spec
+
+    def _v_row(n: int, name: str, vars_: tuple) -> TabRow:
+        r = TabRow(n, name, "", vars_, "FALSE")
+        r.parts, _ = parse_name(name)
+        return r
+
+    v_rows = [
+        _v_row(15, two_var_name, ("firstName",)),
+        _v_row(16, content_311_name, ("firstName",)),
+        _v_row(8, "podcast/L4/Owner/11-250/podcast-sl", ("firstName", "outreach_hook")),
+    ]
+    v_ledger = Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS)
+    v_survivors, v_refused = copy_stage(v_ledger.stage("copy"), v_rows, v_specs)
+    check("all three multi-variant rows survive copy under variant_policy=all",
+          sorted(r.row for r in v_survivors), [8, 15, 16])
+    check("copy refused none of them", v_refused, [])
+
+    v_fake = FakeSmartlead({"campaigns": []})
+    v_actions = plan(v_survivors, {}, {}, provider_name="smartlead")
+    check("all three are creates against an empty workspace",
+          {a.action for a in v_actions}, {"create"})
+    v_apply_ledger = Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS)
+    v_apply_stage = v_apply_ledger.stage("apply")
+    v_cells: list[tuple] = []
+    apply_actions(v_fake, v_actions, v_apply_stage, sheet_id="fake",
+                  write_cell=lambda s, r, val, column=ID_COLUMN: v_cells.append((r, val, column)),
+                  provider_name="smartlead", specs=v_specs)
+    check("apply stopped none of the three multi-variant creates",
+          [s.reason for s in v_apply_stage._stopped], [])
+
+    # Simulate WP13 (out of this package's scope) having already assigned a
+    # sender pool and BCC — isolates the multi-variant round trip from
+    # check:not_configured, a separate concern already covered above.
+    for _row, cid, _col in v_cells:
+        live = v_fake._campaigns[cid]
+        v_fake._campaigns[cid] = dataclasses.replace(
+            live, bcc=(REQUIRED_BCC,), senders=("mailbox@naironai.com",), text_only=True)
+
+    v_check_by_id = {cid: view_from_smartlead(v_fake.campaign(cid)) for _row, cid, _col in v_cells}
+    v_check_ledger = Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS)
+    v_check_results = check_stage(v_check_ledger.stage("check"), v_actions, v_check_by_id,
+                                  provider_name="smartlead", specs=v_specs)
+    v_reasons_by_row = {c["row"]: c["reason"] for c in v_check_results}
+    check("2-variant sales, 3-2-2 podcast, and 3-1-1 content all pass check "
+          "once sending is configured — proves the multi-variant round trip, "
+          "not just that a campaign got created",
+          {v_reasons_by_row[15], v_reasons_by_row[16], v_reasons_by_row[8]}, {""})
+
+    print("\ncheck:variants_mismatch: a full read-back passes, a dropped "
+          "variant fails with a closed reason")
+    row15_cid = next(cid for _row, cid, _col in v_cells if _row == 15)
+    intact_view = v_check_by_id[row15_cid]
+    check("the 2-variant sales campaign's live read carries both variants",
+          len(intact_view.steps[0].variants), 2)
+    dropped_step = Step(delay_after_days=intact_view.steps[0].delay_after_days,
+                        variants=intact_view.steps[0].variants[:1])
+    dropped_view = dataclasses.replace(intact_view, steps=(dropped_step,))
+    row15_spec = v_specs[two_var_name]
+    row15_row = next(r for r in v_rows if r.row == 15)
+    ok_reason, ok_detail = judge_check(
+        row15_row, row15_cid, intact_view, None, provider_name="smartlead",
+        spec=row15_spec, variant_policy="all")
+    check("a full 2-of-2 variant read-back passes check", (ok_reason, ok_detail), ("", ""))
+    bad_reason, bad_detail = judge_check(
+        row15_row, row15_cid, dropped_view, None, provider_name="smartlead",
+        spec=row15_spec, variant_policy="all")
+    check("a live campaign missing one of its two variants fails "
+          "check:variants_mismatch, not a silent pass",
+          bad_reason, "check:variants_mismatch")
+    check("the mismatch detail names the step and the variant count",
+          "step 1" in bad_detail and "variant" in bad_detail, True)
 
     print("\nreconcile: dry run after a real apply shows an empty check stage "
           "for everything that was ever actually creatable")
@@ -2423,9 +2660,11 @@ def main(argv: list[str] | None = None) -> int:
                    help="sending provider (default: SENDING_PROVIDER, else instantly)")
     p.add_argument("--copy-doc", default=copy_doc.COPY_DOC,
                    help="smartlead only: the copy doc campaigns are built from")
-    p.add_argument("--variant-policy", choices=("refuse", "first-only"), default="refuse",
-                   help="smartlead only: refuse a multi-variant step (default), or keep "
-                        "variant 1 and flag the rest as dropped")
+    p.add_argument("--variant-policy", choices=("all", "first-only", "refuse"), default="all",
+                   help="smartlead only: write every variant of a multi-variant step "
+                        "(default — decisions.md 2026-09-15 23:40: copy stays verbatim), "
+                        "keep variant 1 and flag the rest as dropped, or refuse the row "
+                        "at the copy stage (kept for history)")
     p.add_argument("--content-copy", choices=("doc", "placeholder"), default="doc",
                    help="smartlead only: use the doc's content-lane copy as written "
                         "(default), or force the COPY PENDING placeholder regardless")
