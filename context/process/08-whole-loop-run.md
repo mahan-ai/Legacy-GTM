@@ -51,7 +51,10 @@ are dry. Step 7 only on the word "go" in the thread, recorded in the ledger.
   planner route) — one table, one place.
 - `instantly_setup.PM_CAMPAIGNS` and the cleanup keep-list should read
   `campaign_reconcile.tab_campaign_ids` so the 35 campaigns are the authority.
-- Content campaigns carry `COPY PENDING`; they stay out of routing until the
-  copy is approved (their tab rows are FALSE anyway).
+- Content campaigns carry `COPY PENDING` and their tab rows are TRUE (Luka,
+  11:10): pre-flight needs a `gate:copy_pending` refusal (sequence subject or
+  body contains COPY PENDING) so nobody is pushed into placeholder copy; the
+  routing check already stops them. Approving the content copy and PATCHing
+  it into the three Draft campaigns clears both.
 - Fleet capacity is 57 inboxes until the 162 disconnected ones return
   (Luka, 2026-09-15: not a blocker).
