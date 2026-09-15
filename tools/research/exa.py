@@ -80,20 +80,38 @@ class _Limiter:
 class Exa:
     def __init__(self, api_key: str | None = None, *, offline: bool = False,
                  num_results: int = 5, max_searches: int = 200,
-                 qps: float = 4.0, timeout: int = 30) -> None:
+                 max_chars: int = 900, qps: float = 4.0, timeout: int = 30) -> None:
         self._key = api_key or os.environ.get('EXA_API_KEY')
         self.offline = offline
+        # `num_results` does double duty, honestly: Exa returns contents
+        # text for every result it hands back, so "how many results come
+        # back" and "how many of them get contents" are the same knob on
+        # this one-call client -- there is no vendor feature to fetch more
+        # candidate URLs than that and only get text for the top few. The
+        # CLI's `--contents-top-n` sets this value; default 5 matches what
+        # this client already did before it was configurable.
         self.num_results = num_results
         self.max_searches = max_searches
+        self.max_chars = max_chars
         self.timeout = timeout
         self._limiter = _Limiter(qps)
         self.searches = 0
         self.searches_skipped = 0
         self.errors = 0
+        # Set after every completed (non-offline) call. `last_cost` is
+        # Exa's own `costDollars.total` for that one call when the response
+        # carried it, else None -- callers (discover.py) fall back to the
+        # flat per-search estimate only when this is None, so real spend
+        # is used the moment the vendor reports it instead of forever
+        # guessing. `last_cost_exact` says which case just happened.
+        self.last_cost: float | None = None
+        self.last_cost_exact: bool = False
 
     def search(self, query: str, *, num_results: int | None = None) -> list[dict]:
         if self.offline:
             self.searches_skipped += 1
+            self.last_cost = None
+            self.last_cost_exact = False
             return []
         if self.searches >= self.max_searches:
             raise ExaError(f'budget exhausted: max_searches={self.max_searches}')
@@ -105,7 +123,7 @@ class Exa:
         body = json.dumps({
             'query': query,
             'numResults': n,
-            'contents': {'text': {'maxCharacters': 1200}},
+            'contents': {'text': {'maxCharacters': self.max_chars}},
         }).encode()
 
         self._limiter.wait()
@@ -146,7 +164,22 @@ class Exa:
             raise ExaError(f'unparseable response: {e}') from None
 
         self.searches += 1
+        self.last_cost, self.last_cost_exact = _extract_cost(parsed)
         return _normalize(parsed)
+
+
+def _extract_cost(raw) -> tuple[float | None, bool]:
+    """Pulls `costDollars.total` out of Exa's own response body. Returns
+    `(None, False)` when the body doesn't carry it (an older API version,
+    or a shape this client doesn't recognise) so a caller can fall back to
+    an estimate instead of a fabricated exact number."""
+    if isinstance(raw, dict):
+        cd = raw.get('costDollars')
+        if isinstance(cd, dict):
+            total = cd.get('total')
+            if isinstance(total, (int, float)) and not isinstance(total, bool):
+                return float(total), True
+    return None, False
 
 
 def _normalize(raw) -> list[dict]:

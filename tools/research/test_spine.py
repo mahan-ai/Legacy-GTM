@@ -15,11 +15,14 @@ Groups, matching the plan's fixture list:
   EXA-1..EXA-3   exa.py's own pure credits-refusal classification (402,
                  NO_MORE_CREDITS/"credits limit" bodies, and the negative
                  case) — tested directly, never via urllib or the network
-  DIS-1..DIS-10  discover's stops, its one flag, two "don't miscode this"
+  DIS-1..DIS-14  discover's stops, its one flag, two "don't miscode this"
                  cases (a query that returns nothing isn't an error; a
                  mid-person budget death isn't a first-query one), the
-                 vendor-message detail on api_error/credits_exhausted, and
-                 the cross-person short-circuit once credits are exhausted
+                 vendor-message detail on api_error/credits_exhausted, the
+                 cross-person short-circuit once credits are exhausted, the
+                 per-person search cap, the two-shapes-of-strong-evidence
+                 early-stop rule (own domain / named article), and exact
+                 vs. estimated per-search cost accounting
   VOC-1..VOC-3   the closed vocabulary itself: ledger(), the stage-key
                  shape, and the exact codes
   REP-1..REP-2   the run directory / state.json contract and a real,
@@ -111,19 +114,34 @@ class _FakeExa:
     """A tiny in-file fake exposing search(), per the unit spec — never a
     monkeypatched urllib. Each call consumes the next item of `steps`: a
     list of hit dicts is a normal answer, an Exception instance is raised
-    (an ExaError, typically) exactly as the real client would raise it."""
+    (an ExaError, typically) exactly as the real client would raise it.
 
-    def __init__(self, steps: list) -> None:
+    `costs` optionally supplies the real `Exa.last_cost` a matching real
+    call would have set — `costs[i]` (or None) for the i-th successful
+    call, `None` for every call past the end of the list. This mirrors the
+    real client's public `last_cost` attribute so discover.py's
+    `getattr(exa, 'last_cost', None)` read exercises the same code path a
+    real Exa instance would hit; a caller that never passes `costs` gets
+    `last_cost` always None, i.e. discover.py always falls back to the
+    flat per-search estimate — the pre-existing behaviour every fixture
+    above this one already assumes."""
+
+    def __init__(self, steps: list, costs: list | None = None) -> None:
         self._steps = list(steps)
+        self._costs = list(costs) if costs is not None else None
         self._i = 0
         self.calls: list[str] = []
+        self.last_cost: float | None = None
 
     def search(self, query: str, *, num_results: int | None = None) -> list[dict]:
         self.calls.append(query)
-        step = self._steps[self._i] if self._i < len(self._steps) else []
+        idx = self._i
+        step = self._steps[idx] if idx < len(self._steps) else []
         self._i += 1
         if isinstance(step, Exception):
             raise step
+        self.last_cost = (self._costs[idx]
+                           if self._costs is not None and idx < len(self._costs) else None)
         return step
 
 
@@ -457,7 +475,10 @@ def test_discover_stage_fixtures() -> None:
 
         # plan-spec DIS-1: all six shapes return hits -> pack written to
         # run.pack_path(key), the row passes, and pack['chars'] <= 12000
-        # (build_pack's default budget_chars).
+        # (build_pack's default budget_chars). The per-person cap defaults
+        # to 4 now (see DIS-11 below), so this fixture — whose whole point
+        # is proving all six shapes CAN land in one pack — explicitly asks
+        # for all six.
         stage = Stage('discover', REASONS['discover'], FLAGS['discover'])
         state = _fresh_state()
         # 'Thomas' has a known nickname ('Tom'), so all six queries_for()
@@ -465,7 +486,7 @@ def test_discover_stage_fixtures() -> None:
         p = _mk_person('dis-spec-1', name='Thomas Reilly')
         _seed(state, p)
         exa = _FakeExa([[_hit(url=f'https://a.com/{i}')] for i in range(6)])
-        discover_mod.discover([p], exa, run, stage, state)
+        discover_mod.discover([p], exa, run, stage, state, max_searches_per_person=6)
         check('plan DIS-1: passes with all six shapes answering',
               p.key in stage._passed, True)
         check('plan DIS-1: pack file exists on disk',
@@ -577,6 +598,94 @@ def test_discover_stage_fixtures() -> None:
         check('DIS-10 Exa was called exactly once total across all three '
               'people - no hammering', len(exa.calls), 1)
         check('DIS-10 ledger still balances', stage.balance(), None)
+
+        # DIS-11: the per-person search cap stops a person's own shapes
+        # even though none of them ever produces "strong evidence" (weak,
+        # off-domain, un-named hits) — the cap is a hard ceiling on spend,
+        # independent of the early-stop rule below.
+        stage = Stage('discover', REASONS['discover'], FLAGS['discover'])
+        state = _fresh_state()
+        p = _mk_person('dis-11', name='Morgan Lee', domain='acme.com')
+        _seed(state, p)
+        exa = _FakeExa([[_hit(url=f'https://other.com/{i}')] for i in range(5)])
+        discover_mod.discover([p], exa, run, stage, state, max_searches_per_person=2)
+        check('DIS-11 cap stops Exa calls at the cap, not at 5 possible shapes',
+              len(exa.calls), 2)
+        with open(run.pack_path(p.key)) as f:
+            capped_pack = json.load(f)
+        check('DIS-11 pack has hits from exactly the 2 attempted shapes',
+              len(capped_pack['shapes_with_hits']), 2)
+        check('DIS-11 fewer than 3 shapes answered -> flagged partial_shapes',
+              [f.reason for f in stage._flags if f.id == p.key], ['discover:partial_shapes'])
+
+        # DIS-12: the early-stop rule fires on its own — two shapes each
+        # returning a hit on the person's own domain stop the loop before
+        # the per-person cap (6, effectively no cap here) is ever reached.
+        stage = Stage('discover', REASONS['discover'], FLAGS['discover'])
+        state = _fresh_state()
+        p = _mk_person('dis-12', name='Priya Shah', domain='acme.com')
+        _seed(state, p)
+        exa = _FakeExa([
+            [_hit(url='https://acme.com/press/1')],   # own-domain hit #1
+            [_hit(url='https://acme.com/blog/2')],    # own-domain hit #2 -> stop here
+            [_hit(url='https://other.com/3')],        # must never be attempted
+            [], [], [],
+        ])
+        discover_mod.discover([p], exa, run, stage, state, max_searches_per_person=6)
+        check('DIS-12 early-stop on own-domain evidence: only 2 shapes searched',
+              len(exa.calls), 2)
+        check('DIS-12 the third (unreached) shape never entered hits_by_shape / the pack',
+              exa.calls, [dict(discover_mod.queries_for(p))['name_company'],
+                          dict(discover_mod.queries_for(p))['interview']])
+
+        # DIS-13: the early-stop rule's other trigger — a hit whose TITLE
+        # names the person directly (a named article about them), not a
+        # domain match. Two of those are enough too.
+        def _titled_hit(title: str, url: str) -> dict:
+            return {'title': title, 'url': url, 'publishedDate': '', 'author': '',
+                    'text': 'some evidence text', 'score': 1.0}
+
+        stage = Stage('discover', REASONS['discover'], FLAGS['discover'])
+        state = _fresh_state()
+        p = _mk_person('dis-13', name='Devon Clarke', domain='acme.com')
+        _seed(state, p)
+        exa = _FakeExa([
+            [_titled_hit('Devon Clarke wins industry award', 'https://other.com/1')],
+            [_titled_hit('Devon Clarke featured in trade magazine', 'https://other.com/2')],
+            [_hit(url='https://other.com/3')],  # must never be attempted
+            [], [], [],
+        ])
+        discover_mod.discover([p], exa, run, stage, state, max_searches_per_person=6)
+        check('DIS-13 early-stop on named-article evidence: only 2 shapes searched',
+              len(exa.calls), 2)
+
+        # DIS-14: cost accounting sums Exa's own costDollars.total per
+        # search, exactly, and falls back to the flat per-search estimate
+        # only for the calls where the vendor didn't report one — both per
+        # person and across the whole run.
+        stage = Stage('discover', REASONS['discover'], FLAGS['discover'])
+        state = _fresh_state()
+        p1 = _mk_person('dis-14-a', name='Alex Nunez', domain='acme.com')
+        p2 = _mk_person('dis-14-b', name='Blair Osei', domain='other.org')
+        _seed(state, p1)
+        _seed(state, p2)
+        # p1's two calls both report an exact cost; p2's first call reports
+        # none (-> falls back to _COST_PER_SEARCH) and its second does.
+        exa = _FakeExa(
+            steps=[[_hit(url='https://x.com/1')], [_hit(url='https://x.com/2')],
+                   [_hit(url='https://x.com/3')], [_hit(url='https://x.com/4')]],
+            costs=[0.007, 0.009, None, 0.011],
+        )
+        discover_mod.discover([p1, p2], exa, run, stage, state, max_searches_per_person=2)
+        check('DIS-14 exa_searches counts all 4 successful calls',
+              state['cost']['exa_searches'], 4)
+        check('DIS-14 exa_usd sums exact costs plus the one estimate fallback',
+              state['cost']['exa_usd'], round(0.007 + 0.009 + discover_mod._COST_PER_SEARCH + 0.011, 4))
+        check('DIS-14 per-person cost for p1 (both exact)',
+              state['cost']['exa_usd_by_person'][p1.key], round(0.007 + 0.009, 4))
+        check('DIS-14 per-person cost for p2 (one estimate, one exact)',
+              state['cost']['exa_usd_by_person'][p2.key],
+              round(discover_mod._COST_PER_SEARCH + 0.011, 4))
 
 
 # ------------------------------------------------------------- VOC-1..VOC-3
@@ -908,7 +1017,7 @@ def main() -> int:
             print(f"  - {f}\n")
         return 1
     print("all research spine tests passed "
-          "(INT-1..10, EXA-1..3, DIS-1..10, VOC-1..3, REP-1..2, answer-key, CLI-1..4)")
+          "(INT-1..10, EXA-1..3, DIS-1..14, VOC-1..3, REP-1..2, answer-key, CLI-1..4)")
     return 0
 
 

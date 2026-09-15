@@ -32,7 +32,19 @@ python3 -m tools.research prepare judge  --run RUN_ID
 #                       "things that will bite you again" below), write and
 #                       judge 10 (no evidence text in either prompt, stayed
 #                       under 3 KB for the same 10 people)
-# --max-searches N      Exa search budget for a fresh run, default 200 (prepare only)
+# --max-searches N      Exa search budget for the whole run, default 200 (prepare only)
+# --max-searches-per-person N   per-person cap on discover's up-to-six query
+#                        shapes, default 4 (prepare only). Independent of the
+#                        cap, discover also stops a person early once two
+#                        shapes have already turned up strong evidence (a hit
+#                        on their own domain, or a hit whose title names them
+#                        directly) — enough evidence beats more evidence.
+# --max-chars N          contents.text.maxCharacters sent to Exa per hit,
+#                        default 900 (prepare only; was a hardcoded 1200)
+# --contents-top-n N     numResults sent to Exa per search — the number of
+#                        results that come back WITH contents text, since
+#                        Exa returns contents for every result it hands back
+#                        (prepare only, default 5)
 # --offline             discover with no live Exa calls (fixtures/tests)
 # --no-attio            intake skips the Attio read-only enrichment pass (prepare only)
 
@@ -116,6 +128,29 @@ written, and it stays inside the same subsidized Claude Code session doing
 the orchestrating.
 
 ## Things that will bite you again
+
+- **`__main__.py` used to overwrite discover's own exact cost accounting
+  with a flat estimate, right after computing it** (2026-09-15 cost-cut
+  work). `discover()` sums `state['cost']['exa_searches']`/`exa_usd` (and
+  now `exa_usd_by_person`) call-by-call as it goes, using Exa's own
+  `costDollars.total` when the response carries it and the flat
+  `_COST_PER_SEARCH` estimate only when it doesn't — but `cmd_prepare` then
+  ran `state['cost']['exa_usd'] = round(exa.searches * 0.005, 4)` right
+  after `discover()` returned, silently discarding the real number. That
+  line is gone now. If a future "simplify the cost line" pass reintroduces
+  a recompute-from-a-flat-rate step anywhere after `discover()` runs, it
+  will reproduce exactly this bug — the visible symptom is a report.json
+  whose `cost.exa_usd` is suspiciously round and never varies with which
+  hits Exa actually returned.
+
+- **The per-person search cap (`--max-searches-per-person`, default 4) and
+  the two-shapes-of-strong-evidence early-stop rule are independent and
+  both apply every call**, not just under the CLI's default. `discover()`
+  itself defaults to 4 (not "unlimited"), so a test or script that wants to
+  prove all six query shapes can land in one pack has to pass
+  `max_searches_per_person=6` explicitly (see `test_spine.py`'s "plan
+  DIS-1" fixture) — the old assumption that `discover()` always tries every
+  shape no longer holds without that override.
 
 - **This tool never holds a model API key.** Identify/write/judge only
   prepare prompts and ingest responses; the model work happens inside

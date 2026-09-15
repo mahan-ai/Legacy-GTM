@@ -209,10 +209,14 @@ def cmd_prepare(args) -> int:
 
         passed = intake(people, lg.stage('intake'), state)
 
-        exa = Exa(offline=args.offline, max_searches=args.max_searches)
-        discover(passed, exa, run, lg.stage('discover'), state)
-        state['cost']['exa_searches'] = exa.searches
-        state['cost']['exa_usd'] = round(exa.searches * 0.005, 4)
+        exa = Exa(offline=args.offline, max_searches=args.max_searches,
+                  max_chars=args.max_chars, num_results=args.contents_top_n)
+        discover(passed, exa, run, lg.stage('discover'), state,
+                 max_searches_per_person=args.max_searches_per_person)
+        # discover() already accumulated 'exa_searches'/'exa_usd' (and
+        # 'exa_usd_by_person') call-by-call, using Exa's own costDollars.total
+        # where the vendor reported it — nothing to recompute here. See
+        # discover.py's docstring.
 
     # 'discover' is not a model stage with its own prepare()/ingest() — it
     # already ran unconditionally above as part of every fresh --from run.
@@ -232,6 +236,16 @@ def cmd_prepare(args) -> int:
             paths = mod.prepare(run, state, batch_size=args.batch_size)
         else:
             paths = mod.prepare(run, state)
+
+    # Per-person average folded into the cost dict itself before it's
+    # persisted, so a report.json reader gets the number without redoing
+    # the division — 'exa_usd_by_person' is discover.py's exact,
+    # call-by-call accounting (real costDollars.total where Exa reported
+    # it, the flat estimate only where it didn't).
+    by_person = state.get('cost', {}).get('exa_usd_by_person') or {}
+    if by_person:
+        state['cost']['exa_usd_avg_per_person'] = round(
+            sum(by_person.values()) / len(by_person), 4)
 
     run.save(state)
     ended = now_iso()
@@ -254,6 +268,15 @@ def cmd_prepare(args) -> int:
     ledger_text = lg.render()
     if ledger_text:
         print(ledger_text)
+
+    # Exa cost, printed every prepare call (not just a fresh --from run) so
+    # a resumed run's accumulated spend is always visible, never something
+    # you have to go dig out of report.json yourself.
+    cost = state.get('cost', {})
+    print(f"Exa cost: ${cost.get('exa_usd', 0.0):.4f} total "
+          f"across {cost.get('exa_searches', 0)} searches "
+          f"over {len(by_person)} people "
+          f"(avg ${cost.get('exa_usd_avg_per_person', 0.0):.4f}/person)")
 
     if zero_prompts:
         return 1
@@ -411,6 +434,9 @@ def build_parser() -> argparse.ArgumentParser:
     pp.add_argument('--run', default=None)
     pp.add_argument('--batch-size', type=int, default=None)
     pp.add_argument('--max-searches', type=int, default=200)
+    pp.add_argument('--max-searches-per-person', type=int, default=4)
+    pp.add_argument('--max-chars', type=int, default=900)
+    pp.add_argument('--contents-top-n', type=int, default=5)
     pp.add_argument('--offline', action='store_true')
     pp.add_argument('--no-attio', action='store_true')
     pp.set_defaults(func=cmd_prepare)

@@ -80,6 +80,41 @@ def _normalize_url(url: str) -> str:
     return u.rstrip('/')
 
 
+def _own_domain_hit(p: Person, hits: list[dict]) -> bool:
+    """True when one of this shape's hits sits on the person's own domain
+    (or a subdomain of it) -- e.g. their company's press page or blog."""
+    dom = (p.domain or '').strip().lower()
+    if dom.startswith('www.'):
+        dom = dom[4:]
+    if not dom:
+        return False
+    for h in hits:
+        host = _normalize_url(h.get('url') or '').split('/', 1)[0]
+        if host and (host == dom or host.endswith('.' + dom)):
+            return True
+    return False
+
+
+def _named_article_hit(p: Person, hits: list[dict]) -> bool:
+    """True when one of this shape's hits has the person's own name in its
+    title -- a named article about them, not just an incidental mention."""
+    name = (p.name or '').strip().lower()
+    if not name:
+        return False
+    for h in hits:
+        if name in (h.get('title') or '').lower():
+            return True
+    return False
+
+
+def _shape_has_strong_evidence(p: Person, hits: list[dict]) -> bool:
+    """The early-stop rule's definition of 'enough evidence': a hit on the
+    person's own domain, or a hit whose title names them directly. Two
+    shapes clearing this bar is worth more than four more shapes of
+    generic search noise -- see `discover`'s docstring."""
+    return _own_domain_hit(p, hits) or _named_article_hit(p, hits)
+
+
 def build_pack(p: Person, hits: dict[str, list[dict]], *, budget_chars: int = 12000,
                per_hit_chars: int = 1200) -> dict:
     """Pure. Dedupes hits by normalised URL (first shape to find a URL wins,
@@ -132,8 +167,9 @@ def build_pack(p: Person, hits: dict[str, list[dict]], *, budget_chars: int = 12
     }
 
 
-def discover(people: list[Person], exa: Exa, run: RunDir, stage: Stage, state: dict) -> dict[str, dict]:
-    """Runs the `discover` ledger stage: the six queries per person, an
+def discover(people: list[Person], exa: Exa, run: RunDir, stage: Stage, state: dict, *,
+             max_searches_per_person: int = 4) -> dict[str, dict]:
+    """Runs the `discover` ledger stage: up to six queries per person, an
     evidence pack written to `run.pack_path(key)`, and the stops from
     context/process/05-personalize.md:
 
@@ -143,16 +179,29 @@ def discover(people: list[Person], exa: Exa, run: RunDir, stage: Stage, state: d
       happens, every remaining person in this call is stopped the same way
       without another call to Exa — a credits refusal never improves by
       hammering it again)
-    - every one of this person's queries raised, none of  -> discover:api_error
-      them a credits refusal                                (detail = str(e) of the last one)
+    - every query this person actually got to attempt     -> discover:api_error
+      raised, none of them a credits refusal                (detail = str(e) of the last one)
     - the budget was already exhausted at the first query -> discover:budget_exhausted
     - every query ran but the pack has zero hits          -> discover:empty_pack
       (the key is also appended to `state['dig_list']`)
 
-    A query that fails without exhausting every shape for that person is
-    not a stop: the pack is built from whatever shapes did answer, and
-    fewer than three answering shapes is flagged `discover:partial_shapes`
-    rather than treated as a failure.
+    A query that fails without exhausting every shape this person actually
+    attempted is not a stop: the pack is built from whatever shapes did
+    answer, and fewer than three answering shapes is flagged
+    `discover:partial_shapes` rather than treated as a failure.
+
+    `max_searches_per_person` (default 4) caps how many of a person's up-to-
+    six query shapes actually get sent to Exa, in `QUERY_SHAPES` priority
+    order. Independent of the cap, and checked every iteration, is an
+    early-stop rule: once two shapes have already turned up strong evidence
+    — a hit on the person's own domain, or a hit whose title names them
+    directly (`_shape_has_strong_evidence`) — no further shapes are
+    searched for that person either. Enough evidence beats more evidence;
+    both rules exist to cut Exa spend without losing the hits that
+    actually produce good hooks. Every search that IS made is still
+    costed exactly: `exa.last_cost` (Exa's own `costDollars.total` for that
+    call) is used when the vendor returned it, falling back to the flat
+    `_COST_PER_SEARCH` estimate only when it didn't.
     """
     stage.arrive(people)
     packs: dict[str, dict] = {}
@@ -176,14 +225,30 @@ def discover(people: list[Person], exa: Exa, run: RunDir, stage: Stage, state: d
 
         hits_by_shape: dict[str, list[dict]] = {}
         errors = 0
+        attempted = 0
+        strong_shapes = 0
         budget_exhausted_first = False
         last_error_detail = ''
         hit_credits = False
 
         for i, (shape, q) in enumerate(queries):
+            if attempted >= max_searches_per_person:
+                break  # per-person search cap reached
+            if strong_shapes >= 2:
+                break  # early-stop: enough evidence already, per the docstring
+            attempted += 1
             try:
-                hits_by_shape[shape] = exa.search(q)
+                hits = exa.search(q)
+                hits_by_shape[shape] = hits
                 state['cost']['exa_searches'] = state['cost'].get('exa_searches', 0) + 1
+                cost = getattr(exa, 'last_cost', None)
+                if cost is None:
+                    cost = _COST_PER_SEARCH
+                state['cost']['exa_usd'] = round(state['cost'].get('exa_usd', 0.0) + cost, 4)
+                by_person = state['cost'].setdefault('exa_usd_by_person', {})
+                by_person[key] = round(by_person.get(key, 0.0) + cost, 4)
+                if _shape_has_strong_evidence(p, hits):
+                    strong_shapes += 1
             except ExaCreditsExhausted as e:
                 errors += 1
                 last_error_detail = str(e)
@@ -206,7 +271,7 @@ def discover(people: list[Person], exa: Exa, run: RunDir, stage: Stage, state: d
             stop_row(state, key, 'discover', 'discover:budget_exhausted')
             continue
 
-        if errors == len(queries):
+        if attempted > 0 and errors == attempted:
             stage.stop(p, 'discover:api_error', last_error_detail)
             stop_row(state, key, 'discover', 'discover:api_error', last_error_detail)
             continue
@@ -233,5 +298,8 @@ def discover(people: list[Person], exa: Exa, run: RunDir, stage: Stage, state: d
         entry['status'] = 'researched'
         stage.pass_on(p)
 
-    state['cost']['exa_usd'] = round(state['cost'].get('exa_searches', 0) * _COST_PER_SEARCH, 4)
+    # `exa_searches` and `exa_usd` (total and per-person) are already exact,
+    # accumulated call-by-call above using Exa's own reported cost where the
+    # vendor provided it — recomputing a flat estimate here would silently
+    # throw that away. See the docstring's cost paragraph.
     return packs

@@ -1,0 +1,88 @@
+{
+ "tool": "research",
+ "run_id": "2026-09-15-exa-cap-check-prepare",
+ "label": "exa-cap-check-prepare",
+ "started": "2026-09-15T16:50:10Z",
+ "ended": "2026-09-15T16:50:21Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "intake",
+   "arrived": 5,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "55083bc0-a739-478a-af0f-a12b70ca61a4",
+     "reason": "intake:hook_approved",
+     "detail": ""
+    },
+    {
+     "id": "b5e9efb2-baa1-4a05-85c2-9a5b40f48e88",
+     "reason": "intake:hook_approved",
+     "detail": ""
+    },
+    {
+     "id": "09df60bc-3589-4cb1-b0a8-e4a11c54527a",
+     "reason": "intake:hook_approved",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "08114aca-c489-4978-9b62-057d1d1a96a5",
+     "reason": "intake:no_city",
+     "detail": ""
+    },
+    {
+     "id": "cded0328-19d8-4a90-af6d-b7f14c817d12",
+     "reason": "intake:no_city",
+     "detail": ""
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "discover",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "08114aca-c489-4978-9b62-057d1d1a96a5",
+     "reason": "discover:partial_shapes",
+     "detail": ""
+    },
+    {
+     "id": "cded0328-19d8-4a90-af6d-b7f14c817d12",
+     "reason": "discover:partial_shapes",
+     "detail": ""
+    }
+   ],
+   "seconds": 6.302
+  }
+ ],
+ "cost": {
+  "exa_searches": 4,
+  "exa_usd": 0.028,
+  "exa_usd_by_person": {
+   "08114aca-c489-4978-9b62-057d1d1a96a5": 0.014,
+   "cded0328-19d8-4a90-af6d-b7f14c817d12": 0.014
+  },
+  "exa_usd_avg_per_person": 0.014
+ },
+ "timings": {
+  "total_seconds": 6.302,
+  "by_stage": {
+   "intake": 0.0,
+   "discover": 6.302
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "by_status": {
+   "researched": 2
+  },
+  "dig_list": []
+ }
+}
