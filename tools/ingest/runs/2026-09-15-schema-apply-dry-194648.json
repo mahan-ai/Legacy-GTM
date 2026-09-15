@@ -1,0 +1,114 @@
+{
+  "tool": "schema",
+  "run_id": "schema-apply-2026-09-15T19:46:48Z",
+  "started": "2026-09-15T19:46:48Z",
+  "ended": "2026-09-15T19:46:51Z",
+  "applied": false,
+  "stages": [
+    {
+      "name": "attributes",
+      "arrived": 11,
+      "passed": 3,
+      "stopped": [
+        {
+          "id": "companies.sweep_state",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "companies.next_sweep",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "companies.email_convention",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "companies.catch_all",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "people.slice",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "people.bench",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "people.sweep_no",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "people.hook_status",
+          "reason": "schema:already_exists"
+        }
+      ]
+    },
+    {
+      "name": "options",
+      "arrived": 17,
+      "passed": 3,
+      "stopped": [
+        {
+          "id": "companies.sweep_state:Available",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "companies.sweep_state:In sequence",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "companies.sweep_state:Engaged",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "companies.sweep_state:Cooling",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "companies.sweep_state:Exhausted",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "companies.sweep_state:Blocked",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "companies.catch_all:Yes",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "companies.catch_all:No",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "companies.catch_all:Unknown",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "people.hook_status:none",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "people.hook_status:draft",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "people.hook_status:approved",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "people.hook_status:rejected",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "people.email_verification:Catch-all",
+          "reason": "schema:already_exists"
+        }
+      ]
+    }
+  ],
+  "no_changes": false,
+  "ok": true,
+  "balanced": true
+}

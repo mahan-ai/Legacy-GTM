@@ -1,0 +1,82 @@
+{
+  "tool": "schema",
+  "run_id": "schema-check-2026-09-15T19:47:22Z",
+  "started": "2026-09-15T19:47:22Z",
+  "ended": "2026-09-15T19:47:25Z",
+  "stages": [
+    {
+      "name": "attributes",
+      "arrived": 11,
+      "passed": 8,
+      "stopped": [
+        {
+          "id": "campaign_enrollments.smartlead_campaign_id",
+          "reason": "schema:missing"
+        },
+        {
+          "id": "campaign_enrollments.smartlead_lead_id",
+          "reason": "schema:missing"
+        },
+        {
+          "id": "campaign_enrollments.provider",
+          "reason": "schema:missing"
+        }
+      ]
+    },
+    {
+      "name": "options",
+      "arrived": 17,
+      "passed": 14,
+      "stopped": [
+        {
+          "id": "campaign_enrollments.provider:instantly",
+          "reason": "schema:missing"
+        },
+        {
+          "id": "campaign_enrollments.provider:smartlead",
+          "reason": "schema:missing"
+        },
+        {
+          "id": "campaign_enrollments.provider:heyreach",
+          "reason": "schema:missing"
+        }
+      ]
+    }
+  ],
+  "items": {
+    "attributes": {
+      "companies.sweep_state": "present",
+      "companies.next_sweep": "present",
+      "companies.email_convention": "present",
+      "companies.catch_all": "present",
+      "people.slice": "present",
+      "people.bench": "present",
+      "people.sweep_no": "present",
+      "people.hook_status": "present",
+      "campaign_enrollments.smartlead_campaign_id": "missing",
+      "campaign_enrollments.smartlead_lead_id": "missing",
+      "campaign_enrollments.provider": "missing"
+    },
+    "options": {
+      "companies.sweep_state:Available": "present",
+      "companies.sweep_state:In sequence": "present",
+      "companies.sweep_state:Engaged": "present",
+      "companies.sweep_state:Cooling": "present",
+      "companies.sweep_state:Exhausted": "present",
+      "companies.sweep_state:Blocked": "present",
+      "companies.catch_all:Yes": "present",
+      "companies.catch_all:No": "present",
+      "companies.catch_all:Unknown": "present",
+      "people.hook_status:none": "present",
+      "people.hook_status:draft": "present",
+      "people.hook_status:approved": "present",
+      "people.hook_status:rejected": "present",
+      "campaign_enrollments.provider:instantly": "missing",
+      "campaign_enrollments.provider:smartlead": "missing",
+      "campaign_enrollments.provider:heyreach": "missing",
+      "people.email_verification:Catch-all": "present"
+    }
+  },
+  "ok": false,
+  "balanced": true
+}

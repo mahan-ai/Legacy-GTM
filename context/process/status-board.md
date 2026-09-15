@@ -87,3 +87,14 @@ is complete.
 Not on this board yet: post-reply system, 3-week sweep as its own section,
 find accounts system. The sweep's logic is already inside Pick accounts and
 Events back.
+
+## 7 · Sending provider: Smartlead migration (`10-smartlead-migration.md`, 2026-09-16)
+
+| Node | Status | Note |
+|---|---|---|
+| Provider layer (`provider.py`, Protocol + factory) | Built | WP10; `SENDING_PROVIDER` selects; Instantly adapter kept for history |
+| Smartlead provider (`smartlead.py`) | Built | WP11; live smoke 8/14 questions; A/B variants written as `seq_variants` (probe 09-15) |
+| 35 campaigns recreated in Smartlead (`campaign_reconcile --provider smartlead`) | Built, apply pending | WP12; reconcile emits variants after the 09-16 fix; apply writes ids to column K |
+| Fleet: connect, warm, BCC, shared pool, staggered schedules (`fleet.py`, `instantly_setup --provider smartlead`) | Built | WP13; 0 mailboxes in Smartlead until Jay's uploads land |
+| Webhooks: Lambda route, verification, dedupe, normaliser, completion sweep | Built, deploy pending | WP14; token-only auth until Smartlead exposes a secret; Slack ping needs `SLACK_WEBHOOK_URL` |
+| Cutover: `SENDING_PROVIDER=smartlead`, Attio fields, docs, whole-loop dry run, go checklist | In progress | WP15; Attio attributes created 09-16 (`schema check` 11/11) |
