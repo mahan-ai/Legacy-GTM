@@ -1059,6 +1059,86 @@ def test_instantly_client() -> None:
     calls = []
     check("leads_by_email without a key", (inst.leads_by_email(["a@b.c"]), calls), ({}, []))
 
+    # update_campaign / rename_campaign: the pause-on-any-PATCH recovery
+    # (outreach-platforms-2026-09-16.md's first step). A fake `_request`
+    # models Instantly's real bug directly: any PATCH on an Active (1)
+    # campaign drops it to Paused (2); `/activate` is the only way back.
+    def _reactivation_client(status: int):
+        client = Instantly(api_key="k", dry_run=False)
+        state = {"id": "cid-a", "name": "old-name", "status": status}
+        calls: list = []
+
+        def fake(method, path, body=None):
+            calls.append((method, path, body))
+            if method == "GET":
+                return dict(state)
+            if method == "PATCH":
+                state.update(body or {})
+                if state["status"] == 1:
+                    state["status"] = 2      # Instantly's own pause-on-PATCH bug
+                return dict(state)
+            if method == "POST" and path.endswith("/activate"):
+                state["status"] = 1
+                return dict(state)
+            raise RuntimeError(f"unexpected {method} {path}")
+        client._request = fake
+        return client, calls, state
+
+    def _activate_calls(calls):
+        return [c for c in calls if c[0] == "POST" and c[1].endswith("/activate")]
+
+    client, calls, state = _reactivation_client(1)          # Active before
+    result = client.update_campaign("cid-a", {"email_gap": 20})
+    check("Active campaign PATCHed: activate is called once",
+          len(_activate_calls(calls)), 1)
+    check("reactivated flag on the returned dict", result.get("reactivated"), True)
+    check("reactivations counted on the client", client.reactivations, 1)
+    check("status is Active again after recovery", state["status"], 1)
+
+    client, calls, state = _reactivation_client(0)           # Draft before
+    result = client.update_campaign("cid-a", {"email_gap": 20})
+    check("Draft campaign PATCHed: activate is never called", _activate_calls(calls), [])
+    check("no reactivated flag on a Draft campaign", result.get("reactivated"), None)
+    check("reactivations stays 0 for a Draft campaign", client.reactivations, 0)
+
+    client, calls, state = _reactivation_client(2)           # Paused before
+    result = client.update_campaign("cid-a", {"email_gap": 20})
+    check("Paused campaign PATCHed: activate is never called", _activate_calls(calls), [])
+    check("no reactivated flag on a Paused campaign", result.get("reactivated"), None)
+    check("reactivations stays 0 for a Paused campaign", client.reactivations, 0)
+
+    client, calls, state = _reactivation_client(1)
+    result = client.rename_campaign("cid-a", "new-name")
+    check("rename_campaign goes through the same recovery path",
+          len(_activate_calls(calls)), 1)
+    check("rename_campaign reactivates and counts it too",
+          (result.get("reactivated"), client.reactivations), (True, 1))
+    check("rename_campaign's PATCH body is exactly {'name': ...}",
+          [c[2] for c in calls if c[0] == "PATCH"], [{"name": "new-name"}])
+
+    warned: list[str] = []
+    client, calls, state = _reactivation_client(1)
+    client.logger = warned.append
+    client.update_campaign("cid-a", {"email_gap": 20})
+    check("a re-activation is logged through the client's logger",
+          len(warned) == 1 and "cid-a" in warned[0], True)
+
+    dry = Instantly(api_key="k", dry_run=True)
+    check("dry-run update_campaign never PATCHes",
+          dry.update_campaign("cid-a", {"email_gap": 20}),
+          {"dry_run": True, "id": "cid-a", "patch": {"email_gap": 20}})
+    check("dry-run rename_campaign never PATCHes",
+          dry.rename_campaign("cid-a", "x"),
+          {"dry_run": True, "id": "cid-a", "patch": {"name": "x"}})
+    check("a dry-run client never counts a reactivation", dry.reactivations, 0)
+
+    refused = False
+    try:
+        dry.update_campaign("cid-a", {"status": 1})
+    except ValueError:
+        refused = True
+    check("update_campaign still refuses a status key even dry", refused, True)
+
 
 class _FakeAttio:
     """Duck-typed Attio for dispatch: serves the queue list and the three

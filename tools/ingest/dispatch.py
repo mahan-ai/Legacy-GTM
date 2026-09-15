@@ -67,10 +67,24 @@ class Instantly:
     """The few Instantly calls dispatch needs. Same dry-run posture as Attio:
     no key or dry run and every push is counted, not sent."""
 
-    def __init__(self, api_key: str | None = None, dry_run: bool = True) -> None:
+    def __init__(self, api_key: str | None = None, dry_run: bool = True,
+                logger=None) -> None:
         self.api_key = api_key or os.environ.get("INSTANTLY_API_KEY")
         self.dry_run = dry_run
         self.pushes_skipped = 0
+        # How many times `update_campaign`/`rename_campaign` had to repair
+        # Instantly's own pause-on-any-PATCH behaviour by re-activating a
+        # campaign that was Active before the PATCH (`_patch_and_recover`).
+        # A run report reads this off the client instance when it's done —
+        # the counter the first step of outreach-platforms-2026-09-16.md
+        # asked for, so whether this is actually costing anything is a
+        # number, not a feeling.
+        self.reactivations = 0
+        # Optional callable(message) for the re-activation warning; a bare
+        # `print` to stderr when none is given, so a caller with real
+        # logging can wire it up without this module knowing what logging
+        # framework that is.
+        self.logger = logger
 
     def _request(self, method: str, path: str, body: dict | None = None) -> dict:
         req = urllib.request.Request(
@@ -197,15 +211,75 @@ class Instantly:
 
     def update_campaign(self, campaign_id: str, patch: dict) -> dict:
         """PATCH the campaign (VERIFIED route: POST and PUT both 404 on
-        this endpoint). The never-activate invariant lives here, in the
-        client, first line, non-negotiable — so no caller, present or
-        future, can PATCH a status through this method."""
+        this endpoint). The never-activate-a-campaign-that-wasn't-already-
+        Active invariant lives here, in the client, first line, non-
+        negotiable — so no caller, present or future, can PATCH a status
+        through this method.
+
+        Instantly pauses ANY active campaign on ANY PATCH — a bare rename
+        included (tools/ingest/CLAUDE.md, seen twice on 2026-09-14/15) —
+        so this method absorbs that side effect itself rather than leaving
+        every caller to remember to check and fix it: see
+        `_patch_and_recover`, which reads the campaign's status before the
+        PATCH and re-activates only if it was Active and came back
+        something else. `reactivated: True` rides in the returned dict
+        when that happened; `self.reactivations` counts it across the
+        client's lifetime so a run report can carry the number.
+        """
         if "status" in patch:
             raise ValueError("update_campaign refuses a 'status' key: "
                              "campaigns are never activated or paused from here")
         if self.dry_run or not self.api_key:
             return {"dry_run": True, "id": campaign_id, "patch": patch}
-        return self._request("PATCH", f"/campaigns/{campaign_id}", patch)
+        return self._patch_and_recover(campaign_id, patch)
+
+    def rename_campaign(self, campaign_id: str, name: str) -> dict:
+        """The one sanctioned name write in the repo (campaign_reconcile.py's
+        renames). `update_campaign` by convention never carries a `name` key
+        — renaming is not configuring — so this is the dedicated route for
+        it, through the SAME pause-recovery path (`_patch_and_recover`) as
+        `update_campaign`. Nothing outside this class needs `_request` for a
+        rename any more.
+        """
+        if self.dry_run or not self.api_key:
+            return {"dry_run": True, "id": campaign_id, "patch": {"name": name}}
+        return self._patch_and_recover(campaign_id, {"name": name})
+
+    def _patch_and_recover(self, campaign_id: str, patch: dict) -> dict:
+        """PATCH `campaign_id`, then repair Instantly's own pause-on-any-
+        PATCH behaviour: read the campaign's status BEFORE the PATCH, and
+        if it was Active (1) and comes back anything else afterward, POST
+        `/campaigns/{id}/activate` and read back once more. A campaign
+        that was NOT Active before this PATCH is never activated here,
+        whatever status it lands on — this is recovery from a side effect
+        Instantly itself causes, never a way to turn on a Draft or Paused
+        campaign.
+
+        Only reached from a live client: `update_campaign` and
+        `rename_campaign` both return before this point for a dry run or a
+        missing key, so a dry-run client never PATCHes and therefore never
+        needs to recover from one either.
+        """
+        before = self.campaign(campaign_id) or {}
+        was_active = before.get("status") == 1
+        self._request("PATCH", f"/campaigns/{campaign_id}", patch)
+        after = self.campaign(campaign_id) or {}
+        result = dict(after)
+        if was_active and after.get("status") != 1:
+            self._warn(f"instantly campaign {campaign_id} was paused by its "
+                      f"own PATCH; re-activating")
+            self._request("POST", f"/campaigns/{campaign_id}/activate", {})
+            after = self.campaign(campaign_id) or {}
+            result = dict(after)
+            result["reactivated"] = True
+            self.reactivations += 1
+        return result
+
+    def _warn(self, message: str) -> None:
+        if callable(self.logger):
+            self.logger(message)
+        else:
+            print(f"[instantly] {message}", file=sys.stderr)
 
 
 # ──────────────────────────────────────────────────────────────────── sweeping

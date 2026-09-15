@@ -611,11 +611,33 @@ partial state, and enrollment history blocks re-entry.
   this run, as `{campaign_id, name, pushed}` — the exact punch list for
   which campaigns to activate next. Activation itself is still never done
   here (`Instantly.update_campaign` refuses a `status` key outright) — one
-  activate per campaign in Instantly is a human/agent go-step action, and
-  **any campaign PATCH, a rename included, pauses an active campaign**, so
-  activate as the LAST step after any edit and re-check with
-  `python3 -m tools.ingest.preflight CAMPAIGN_ID`.
+  activate per campaign in Instantly is a human/agent go-step action. **Any
+  campaign PATCH, a rename included, pauses an active campaign** — the
+  client does the re-activation itself and counts it now (see below), so
+  this is no longer a manual step; re-check with
+  `python3 -m tools.ingest.preflight CAMPAIGN_ID` after any edit anyway,
+  since re-activation only repairs the pause, not whatever the edit itself
+  changed.
 
+- **The client now repairs Instantly's own pause-on-any-PATCH behaviour
+  itself (2026-09-16, `context/research/outreach-platforms-2026-09-16.md`'s
+  first step)** — no more manual re-activation. `Instantly.update_campaign`
+  and the new `Instantly.rename_campaign` (the one sanctioned name write;
+  `campaign_reconcile.py` no longer calls `_request` directly for a rename)
+  both go through a shared `_patch_and_recover`: read the campaign's status
+  BEFORE the PATCH, PATCH, read it back, and if it was Active (1) before
+  and is not Active after, `POST /campaigns/{id}/activate` and read back
+  once more. A campaign that was NOT Active before the PATCH is never
+  activated — this is recovery from a side effect, never a way to turn on
+  a Draft or Paused campaign. A successful recovery adds `reactivated:
+  True` to the returned dict, logs a warning through `Instantly.logger`
+  (falls back to `print` on stderr), and increments `self.reactivations`
+  so a run report can carry the number across the client's lifetime — the
+  counter the research doc asked for, to answer "is this actually costing
+  us anything" with data instead of a feeling. Dry-run clients never PATCH,
+  so they never reach this path at all. Regression lock:
+  `test_instantly_client` in `test_ingest.py` (Active/Draft/Paused PATCHed,
+  plus `rename_campaign`).
 - **The campaign update route is `PATCH /api/v2/campaigns/{id}`.** POST and
   PUT both 404. Changing a step delay means sending the WHOLE `sequences`
   object back, so deep-copy it and mutate only the delay int — anything you

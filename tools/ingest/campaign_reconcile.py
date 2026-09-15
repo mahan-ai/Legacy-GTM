@@ -31,11 +31,13 @@ Five stages, each a ledger (`context/process/e2e-tests.md` §4):
              isn't in the tab. Reported, never deleted — this tool has no
              delete path at all
 
-Nothing here changes a campaign's `status`. Renames go through `_request`
-directly because `Instantly.update_campaign` is the *configure* path (it
-refuses a `status` key outright and by design never carries `name` or `id`);
-this is the one sanctioned name write in the repo, and its body is exactly
-`{"name": ...}`.
+Nothing here changes a campaign's `status`. Renames go through
+`Instantly.rename_campaign` (never `update_campaign`, which by convention
+never carries a `name` key — renaming is not configuring); this is the one
+sanctioned name write in the repo, and its body is exactly `{"name": ...}`.
+`rename_campaign` also absorbs Instantly's pause-on-any-PATCH behaviour on
+its own — see `Instantly._patch_and_recover` in dispatch.py — so a rename
+that pauses an Active campaign is repaired at the client, not here.
 
 Column J (`live`) is never written. Flipping a row live stays a human act
 after `preflight.py` passes (`06-instantly-dispatch.md`, node 1).
@@ -588,21 +590,20 @@ def apply_actions(client: Instantly, actions: list[Action], stage, *,
 
     for a in todo:
         if a.action == "rename":
-            # `Instantly.update_campaign` is the CONFIGURE path: it refuses a
-            # `status` key outright and by design never carries `name` or `id`
-            # (see instantly_setup's docstring) — renaming is not configuring.
-            # This is the one sanctioned name write in the repo, so it goes
-            # straight through `_request`, and the body is exactly
-            # `{"name": ...}`: no `status` key ever crosses this line, so no
-            # campaign can be activated or paused from here either.
-            patch = {"name": a.row.name}
+            # The one sanctioned name write in the repo, through
+            # `Instantly.rename_campaign` — never `update_campaign`, which
+            # by convention never carries a `name` key (renaming is not
+            # configuring). `rename_campaign` also absorbs Instantly's
+            # pause-on-any-PATCH behaviour on its own (dispatch.py's
+            # `_patch_and_recover`), so a rename that pauses an Active
+            # campaign is repaired at the client, invisibly to this stage.
             try:
-                client._request("PATCH", f"/campaigns/{a.campaign_id}", patch)
+                after = client.rename_campaign(a.campaign_id, a.row.name)
             except Exception as e:
                 stage.stop(a.row, "apply:api_error", _error_head(e))
                 continue
-            after = client.campaign(a.campaign_id)
-            unverified = _verify_patch(patch, {"name": a.current_name}, after)
+            unverified = _verify_patch({"name": a.row.name},
+                                       {"name": a.current_name}, after)
             if unverified:
                 stage.stop(a.row, "apply:verify_failed", ",".join(unverified))
                 continue
@@ -912,6 +913,16 @@ class FakeInstantly:
     def campaign(self, cid: str) -> dict | None:
         c = self._by_id.get(cid)
         return copy.deepcopy(c) if c else None
+
+    def rename_campaign(self, cid: str, name: str) -> dict:
+        """Mirrors `Instantly.rename_campaign`'s shape (PATCH, then hand
+        back the read-back campaign) without modelling the pause/re-
+        activate recovery — this fixture carries no `status`-flips-on-
+        PATCH behaviour and no `/activate` route, so there is nothing for
+        that recovery to do here. `test_ingest.py` exercises the real
+        recovery path against the real `Instantly` class directly."""
+        self._request("PATCH", f"/campaigns/{cid}", {"name": name})
+        return self.campaign(cid)
 
     def _request(self, method: str, path: str, body: dict | None = None) -> dict:
         self.calls.append((method, path, copy.deepcopy(body)))
