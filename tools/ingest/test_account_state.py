@@ -272,6 +272,68 @@ def test_account_cap_and_slices() -> None:
           got_4.slice_is_active("Leasing/L3/sales"), False)
 
 
+def test_account_state_never_sent_is_ignored() -> None:
+    """The 2026-09-16 fix: an enrollment closed `outcome = 'Never sent'`
+    (dispatch.PUSH_FAILED_ENROLLMENT_OUTCOME — the row was written before a
+    provider push that then failed, so no email ever went out) must count
+    for NOTHING in state derivation: no In sequence, no Engaged, no Cooling,
+    no last-touch recency. Mirrors the 22-account cohort-repair incident in
+    decisions.md."""
+    # (a) A company whose ONLY enrollment is Never sent, enrolled_date
+    # today -> Available (would read In sequence under the old bug, since
+    # today is well within REPLY_WINDOW_DAYS of `enrolled_date`).
+    p_a = _person("p-never-a", email="a@x.com", verified="Verified")
+    enr_a = _enrollment("enr-never-a", "p-never-a",
+                         enrolled_date=TODAY, outcome="Never sent")
+    got_a = account_view(_company("co-never-a"), [p_a], [enr_a], today=TODAY)
+    check("(a) Never sent alone, enrolled today -> Available", got_a.state, "Available")
+    check("(a) active_person_ids empty", got_a.active_person_ids, ())
+    check("(a) last_send is None (Never sent contributes no activity)",
+          got_a.last_send, None)
+
+    # (b) One Never sent enrollment plus one genuinely Active enrollment on
+    # a DIFFERENT person at the same account -> In sequence, driven by the
+    # Active one alone; the Never sent row still contributes nothing.
+    p_b1 = _person("p-never-b1", email="b1@x.com", verified="Verified")
+    p_b2 = _person("p-never-b2", email="b2@x.com", verified="Verified")
+    enr_b_never = _enrollment("enr-never-b1", "p-never-b1",
+                               enrolled_date=TODAY, outcome="Never sent")
+    enr_b_active = _enrollment("enr-never-b2", "p-never-b2",
+                                last_contacted=TODAY - timedelta(days=1),
+                                outcome="Active")
+    got_b = account_view(_company("co-never-b"), [p_b1, p_b2],
+                          [enr_b_never, enr_b_active], today=TODAY)
+    check("(b) In sequence, driven by the Active enrollment", got_b.state, "In sequence")
+    check("(b) active_person_ids holds only the Active person",
+          got_b.active_person_ids, ("p-never-b2",))
+
+    # (c) A Never sent enrollment that ALSO carries a replied_date and an
+    # Engaged interest_status (should not happen in practice — dispatch
+    # never sets both — but if it does, treat it as Never sent: still
+    # ignored entirely, never Engaged, never a recency contributor).
+    p_c = _person("p-never-c", email="c@x.com", verified="Verified")
+    enr_c = _enrollment("enr-never-c", "p-never-c",
+                         enrolled_date=TODAY - timedelta(days=1),
+                         replied_date=TODAY, interest_status="Interested",
+                         outcome="Never sent")
+    got_c = account_view(_company("co-never-c"), [p_c], [enr_c], today=TODAY)
+    check("(c) Never sent wins even with a replied_date/interest_status -> Available",
+          got_c.state, "Available")
+    check("(c) not Engaged despite interest_status=Interested on the row",
+          got_c.state != "Engaged", True)
+    check("(c) active_person_ids empty", got_c.active_person_ids, ())
+
+    # (d) Existing fixture unchanged: a stale Active enrollment (the
+    # pre-existing regression) is still Available, not affected by the
+    # Never sent filter running alongside it.
+    co_d = _company("co-never-d")
+    p_d = _person("p-never-d", email="d@x.com", verified="Verified")
+    enr_d = _enrollment("enr-never-d", "p-never-d",
+                         last_contacted=TODAY - timedelta(days=90), outcome="Active")
+    got_d = account_view(co_d, [p_d], [enr_d], today=TODAY)
+    check("(d) unaffected stale-Active fixture still Available", got_d.state, "Available")
+
+
 def test_account_state_no_company() -> None:
     got = account_view(None, [], [], today=TODAY)
     check("account_view(None, [], []) -> Available", got.state, "Available")
@@ -289,6 +351,7 @@ TESTS = (
     test_account_state_in_sequence,
     test_account_state_cooling,
     test_account_state_stale_active_is_not_in_sequence,
+    test_account_state_never_sent_is_ignored,
     test_account_state_exhausted,
     test_account_state_available,
     test_account_cap_and_slices,

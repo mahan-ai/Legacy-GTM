@@ -26,6 +26,23 @@ an enrollment whose most recent activity date falls within
 `test_account_state_stale_active_is_not_in_sequence` is the regression test
 for this; do not "fix" it by reading `outcome`.
 
+**The one narrow exception: `outcome == 'Never sent'` (2026-09-16).** A
+push that fails after `dispatch._enroll_and_push` already wrote the
+enrollment row leaves an enrollment with a real, recent `enrolled_date` but
+no email ever sent — `dispatch.PUSH_FAILED_ENROLLMENT_OUTCOME`. Recency
+alone would read that row exactly like a real send and freeze the account
+In sequence for the full 7-day window over nothing. This is not a
+contradiction of the invariant above (which says outcome never *confirms*
+activity) — reading `Never sent` only ever *discards* a row, it never keeps
+one alive that recency would otherwise drop. `account_view` filters every
+`Never sent` enrollment out before any derivation runs: it contributes no
+activity date, no active person, no interest_status — the account's state
+comes from its other enrollments, or is Available. A `Never sent` row that
+also happens to carry a `replied_date`/`interest_status` (should not occur
+in practice) is filtered identically; nothing reads those fields on a
+`Never sent` row. `test_account_state_never_sent_is_ignored` is the
+regression test for this.
+
 `ENGAGED_INTEREST` is deliberately narrower than `screen.IN_PLAY_INTEREST`
 (which also holds 'Meeting completed' and 'Won'): the per-person screen keeps
 its own four-value set, unchanged, because a completed meeting or a won deal
@@ -70,6 +87,16 @@ UNREACHABLE_CONTACT_STATUS = frozenset({
 })
 
 BLOCKED_ACCOUNT_STATUS = frozenset({'Do Not Contact'})
+
+# An enrollment closed at this outcome never sent anything — the row exists
+# only because `dispatch._enroll_and_push` writes the enrollment BEFORE the
+# provider push, and the push itself failed (`dispatch.
+# PUSH_FAILED_ENROLLMENT_OUTCOME`). It must count for NOTHING here: no
+# activity date, no active person, no interest_status read — the account's
+# state comes from its other enrollments, or is Available. See the module
+# docstring's 2026-09-16 addition for the incident this fixes (22 cohort
+# accounts stuck In sequence on a push that never sent a single email).
+NEVER_SENT_OUTCOME = 'Never sent'
 
 
 def as_date(value) -> date | None:
@@ -210,6 +237,12 @@ def account_view(company: dict | None, people, enrollments, *,
     today = today or date.today()
     people = list(people or [])
     enrollments = list(enrollments or [])
+    # `Never sent` never sent an email — drop it before ANY derivation
+    # touches it, so it contributes no activity date, no active person, no
+    # interest_status: every read below (In sequence, Cooling, Engaged) is
+    # already blind to it once this line runs.  See `NEVER_SENT_OUTCOME`.
+    enrollments = [e for e in enrollments
+                   if Attio.value(e, 'outcome') != NEVER_SENT_OUTCOME]
 
     activities: list[date] = []
     endeds: list[date] = []
