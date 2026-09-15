@@ -1,0 +1,72 @@
+export const meta = {
+  name: 'daily-loop',
+  description: 'Run the outbound day as batches of 25 accounts until every lane meets its KPI: plan → refill → hooks (Sonnet swarm, Opus judge) → stamp → dispatch, ledgered at every step',
+  phases: [{ title: 'Batch' }, { title: 'Hooks' }, { title: 'Dispatch' }, { title: 'KPI' }],
+}
+// args: { repo, date, apply: boolean, max_batches: number, label: string }
+// The operator is a Claude Code session. Everything deterministic runs through
+// the tools' CLIs (each a ledger with a run report); only the hook writing and
+// judging are model work, done by subagents reading the research tool's prompt
+// files (tools/research/CLAUDE.md, "the model tail"). `apply` is false unless
+// the day's go is recorded in context/process/loop-ledger.md.
+const R = args.repo
+const APPLY = args.apply ? '--apply' : ''
+const env = 'set -a && . ./.env && set +a'
+const BATCH = { type: 'object', required: ['batch', 'picked', 'filled', 'routed', 'plan_run', 'routing_path', 'research_path', 'research_people', 'balanced', 'notes'], properties: {
+  batch: { type: 'integer' }, picked: { type: 'integer' }, filled: { type: 'integer' }, routed: { type: 'integer' },
+  plan_run: { type: 'string' }, routing_path: { type: 'string' }, research_path: { type: 'string' }, research_people: { type: 'integer' },
+  balanced: { type: 'boolean' }, notes: { type: 'string' } } }
+const PROMPTS = { type: 'object', required: ['run_id', 'stage', 'prompts'], properties: { run_id: { type: 'string' }, stage: { type: 'string' }, prompts: { type: 'array', items: { type: 'string' } } } }
+const RESP = { type: 'object', required: ['response_path', 'written'], properties: { response_path: { type: 'string' }, written: { type: 'boolean' }, notes: { type: 'string' } } }
+const DISPATCH = { type: 'object', required: ['pushed', 'held', 'failed', 'balanced', 'report'], properties: { pushed: { type: 'integer' }, held: { type: 'integer' }, failed: { type: 'integer' }, balanced: { type: 'boolean' }, report: { type: 'string' }, by_campaign: { type: 'object' } } }
+const KPI = { type: 'object', required: ['lanes', 'met', 'supply_left'], properties: { lanes: { type: 'object' }, met: { type: 'boolean' }, supply_left: { type: 'boolean' } } }
+
+const guard = `Work only inside ${R}. Secrets come from .env via "${env}" and are never printed. Batches are 25 accounts, never more (context/process/decisions.md). ${args.apply ? 'This run is APPROVED for --apply: the go is in the ledger.' : 'DRY RUN: never pass --apply to any command.'} Never activate a campaign, never delete anything in Instantly, never bypass a pre-flight failure. Every command you run is a ledger: read its run report, and if a stage does not balance, stop and report it instead of continuing. Do not commit.`
+
+const runBatch = (n) => agent(`You run batch ${n} of the day (${args.date}) in ${R}. Read tools/planner/CLAUDE.md and context/process/08-whole-loop-run.md first. Steps, in order, each through its CLI: (1) ${env} && python3 -m tools.planner plan --accounts 25 --label loop-${args.label}-b${n} → read the plan report; (2) if it filled fewer people than the lanes still need AND its refill file lists accounts, run the finder on those accounts (at most 25; 6 in parallel; ${args.apply ? '--apply' : 'dry, first 5 only'}): python3 -u -m tools.finder run --account DOMAIN ${APPLY} --label loop-${args.label}-b${n}-DOMAIN --cap-usd 2; concatenate their *-people.csv (same header) to tools/finder/runs/${args.date}-loop-${args.label}-b${n}-people.csv and run python3 -u -m tools.ingest.run run THAT.csv --source finder --no-llm ${APPLY} --label loop-${args.label}-b${n}; then re-run the plan; (3) run the plan once more with ${APPLY || 'no --apply'} so derived slices and hook stamps ${args.apply ? 'are written' : 'would be written'}. Return the numbers and paths. ${guard}`,
+  { label: `batch-${n}:plan`, phase: 'Batch', model: 'opus', effort: 'high', schema: BATCH })
+
+const prepare = (n, stage, from) => agent(`In ${R}: ${env} && python3 -m tools.research prepare ${stage} ${from ? `--from ${from} --label loop-${args.label}-b${n}` : `--run loop-${args.label}-b${n}`} ${stage === 'identify' && from ? '--max-searches 600' : ''} --batch-size 10. Return the run id, the stage, and the absolute paths of every prompt file it wrote (look under tools/research/runs/<run>/prompts/). ${guard}`,
+  { label: `batch-${n}:prepare-${stage}`, phase: 'Hooks', model: 'sonnet', effort: 'medium', schema: PROMPTS })
+
+const write = (n, stage, p) => agent(`You are one worker of the research tool's model tail (tools/research/CLAUDE.md). Stage ${stage}. Read ~/.claude/skills/human-copy/SKILL.md and ~/.claude/skills/outreach-hooks/SKILL.md, then the prompt file ${p} in full, and do exactly what it asks: one JSON object of the shape it specifies, written to the exact response path it names. Never invent facts; if the evidence does not support a hook, say so in the field the prompt provides. No em dashes, no data recital, curiosity over claims. Return written=true only after the file exists and parses. ${guard}`,
+  { label: `batch-${n}:${stage}:${p.split('/').pop()}`, phase: 'Hooks', model: stage === 'judge' ? 'opus' : 'sonnet', effort: 'high', schema: RESP })
+
+const ingestStage = (n, stage) => agent(`In ${R}: ${env} && python3 -m tools.research ingest ${stage} tools/research/runs/loop-${args.label}-b${n}/responses/${stage}-*.json --run loop-${args.label}-b${n}. Return the run id, stage, and an empty prompts list plus notes with the stage's arrived/passed/stopped. ${guard}`,
+  { label: `batch-${n}:ingest-${stage}`, phase: 'Hooks', model: 'sonnet', effort: 'medium', schema: PROMPTS })
+
+const stamp = (n) => agent(`In ${R}: ${env} && python3 -m tools.research stamp --run loop-${args.label}-b${n} ${APPLY}. Return pushed=approved hooks stamped, held=drafts not approved, failed=errors, balanced, report path. ${guard}`,
+  { label: `batch-${n}:stamp`, phase: 'Hooks', model: 'sonnet', effort: 'medium', schema: DISPATCH })
+
+const dispatch = (n, routing, planRun) => agent(`In ${R}: ${env} && python3 -m tools.ingest.dispatch execute ${routing} --label loop-${args.label}-b${n} ${APPLY} --planner-run ${planRun}. Pre-flight runs inside; a lead held by gate:hook_not_approved is expected until its hook is approved. Return pushed, held (gated), failed, balanced, the report path, and by_campaign counts. ${guard}`,
+  { label: `batch-${n}:dispatch`, phase: 'Dispatch', model: 'opus', effort: 'high', schema: DISPATCH })
+
+const kpi = (n) => agent(`In ${R}: read today's P and E per lane from the Outreach Planner sheet (~/bin/gsheets get 1kQGmoW1n1RA4n_nzf9867MzVTI272-hhx_TMU48no90 "'Sep 2026'!A1:BM8", the two columns under today's date) and the newest tools/planner/runs/${args.date}-*plan*.json to see whether Available accounts remain. Return lanes {lane: {P, E}}, met = every live lane has E >= P, supply_left = accounts remain. ${args.apply ? '' : 'DRY RUN: E in the sheet will not move; add the would-be pushes from tools/ingest/runs/' + args.date + '-loop-' + args.label + '-b*.json to E in memory.'} ${guard}`,
+  { label: `batch-${n}:kpi`, phase: 'KPI', model: 'sonnet', effort: 'medium', schema: KPI })
+
+const summary = []
+let emptyStreak = 0
+for (let n = 1; n <= (args.max_batches || 20); n++) {
+  const b = await runBatch(n)
+  if (!b || !b.balanced) { summary.push({ batch: n, stop: 'plan unbalanced or missing' }); break }
+  if (b.research_people > 0) {
+    let prompts = await prepare(n, 'identify', b.research_path)
+    for (const stage of ['identify', 'write', 'judge']) {
+      if (stage !== 'identify') prompts = await prepare(n, stage, null)
+      if (prompts && prompts.prompts.length) {
+        await parallel(prompts.prompts.map(p => () => write(n, stage, p)))
+        await ingestStage(n, stage)
+      }
+    }
+    await stamp(n)
+  }
+  const d = await dispatch(n, b.routing_path, b.plan_run)
+  const k = await kpi(n)
+  summary.push({ batch: n, picked: b.picked, filled: b.filled, routed: b.routed, pushed: d && d.pushed, held: d && d.held, failed: d && d.failed, lanes: k && k.lanes })
+  log(`batch ${n}: picked ${b.picked} filled ${b.filled} routed ${b.routed} pushed ${d && d.pushed} held ${d && d.held}; KPI met ${k && k.met}`)
+  if (!d || !d.balanced) { summary.push({ batch: n, stop: 'dispatch unbalanced' }); break }
+  emptyStreak = b.routed === 0 ? emptyStreak + 1 : 0
+  if (k && k.met) { summary.push({ stop: 'KPI met' }); break }
+  if (emptyStreak >= 2 || (k && !k.supply_left)) { summary.push({ stop: 'supply exhausted' }); break }
+}
+return summary

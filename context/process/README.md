@@ -19,6 +19,7 @@ should become), because the two are easy to confuse and the gap is the work.
 | 5 | Personalize | `05-personalize.md` | rules built as skills, run by hand four times; tool designed |
 | 6 | Instantly, the dispatch | `06-instantly-dispatch.md` | built; capacity and lead-cap checks, seed step and write-back designed |
 | 8 | The whole loop, run end to end | `08-whole-loop-run.md` | the WP8 chain, funnel table, the go gate |
+| 9 | Operating the loop as an agent | `09-agent-operator.md` | how a Claude Code swarm runs the day: `workflows/daily-loop.js`, batches of 25 until the KPI |
 | 7 | Post-reply system | later | replies to humans, bounces, unsubscribes, deals |
 | 8 | 3-week account sweep | later | state machine and refill |
 | 9 | Find accounts system | later | TAM pulls, classification, import |
