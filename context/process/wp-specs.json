@@ -478,7 +478,10 @@
     "cd /Users/lukaeric/.superset/projects/gtm-hub && set -a && . ./.env && set +a && python3 -m tools.ingest.heyreach --smoke --label wpl1-smoke",
     "cd /Users/lukaeric/.superset/projects/gtm-hub && set -a && . ./.env && set +a && python3 -m tools.ingest.heyreach --smoke --smoke-write --label wpl1-smoke-write"
    ],
-   "constraints": "No lead pushes, no StartCampaign on a real campaign, no deletes except the zz-smoke campaign you created. Never print the API key.",
+   "constraints": [
+    "No lead pushes, no StartCampaign on a real campaign, no deletes except the zz-smoke campaign you created",
+    "Never print the API key."
+   ],
    "apply_allowed": "the --smoke-write throwaway campaign only"
   },
   "WPL2": {
@@ -513,7 +516,11 @@
     "cd /Users/lukaeric/.superset/projects/gtm-hub && python3 -m tools.ingest.test_ledger",
     "cd /Users/lukaeric/.superset/projects/gtm-hub && set -a && . ./.env && set +a && python3 -m tools.planner plan --cohort tools/planner/runs/2026-09-15-cohort.txt --label wpl2-dry && python3 -m tools.ingest.dispatch execute \"$(ls -t tools/planner/runs/*-routing.json | head -1)\" --label wpl2-dry"
    ],
-   "constraints": "Dry only. The live sheet already carries the new columns and the LinkedIn block (written 2026-09-16 by the orchestrator's agent); read it, never restructure it. No pushes.",
+   "constraints": [
+    "Dry only",
+    "The live sheet already carries the new columns and the LinkedIn block (written 2026-09-16 by the orchestrator's agent); read it, never restructure it",
+    "No pushes."
+   ],
    "apply_allowed": "none"
   },
   "WPL3": {
@@ -539,7 +546,10 @@
     "cd /Users/lukaeric/.superset/projects/gtm-hub && python3 -m tools.ingest.test_ledger",
     "cd /Users/lukaeric/.superset/projects/gtm-hub && set -a && . ./.env && set +a && python3 -m tools.ingest.campaign_reconcile --provider heyreach --label wpl3-dry"
    ],
-   "constraints": "Dry only inside the pipeline; the orchestrator runs --apply after Luka approves the copy doc. Depends on WPL1 (provider) being importable; if tools/ingest/heyreach.py is absent when you start, build against the Protocol and a fake, and say so.",
+   "constraints": [
+    "Dry only inside the pipeline; the orchestrator runs --apply after Luka approves the copy doc",
+    "Depends on WPL1 (provider) being importable; if tools/ingest/heyreach.py is absent when you start, build against the Protocol and a fake, and say so."
+   ],
    "apply_allowed": "none inside the pipeline"
   },
   "WPL4": {
@@ -574,7 +584,10 @@
     "cd /Users/lukaeric/.superset/projects/gtm-hub && set -a && . ./.env && set +a && python3 -m tools.ingest.cutover --label wpl4",
     "cd /Users/lukaeric/.superset/projects/gtm-hub && node -e \"const fs=require('fs');let s=fs.readFileSync('context/process/workflows/daily-loop.js','utf8').replace(/export const meta/,'const meta');new Function('args','agent','parallel','log','return (async()=>{'+s+'})()');console.log('ok')\""
    ],
-   "constraints": "No HeyReach writes. No pushes.",
+   "constraints": [
+    "No HeyReach writes",
+    "No pushes."
+   ],
    "apply_allowed": "none"
   }
  },
