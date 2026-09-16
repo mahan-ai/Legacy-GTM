@@ -9,7 +9,7 @@ directory except this inventory row and any context it contributes to
 
 | Tool | What it does | Runs as | Docs |
 |---|---|---|---|
-| `ingest/` | Scraper CSV → reviewed, deduplicated, enriched Attio records; campaign-queue dispatch to the sending provider selected by `SENDING_PROVIDER` (Smartlead in production from the cutover; Instantly kept for history); webhook event ingress; the go-cutover checklist, evaluated live | CLI on demand + the `gtm-ingest` AWS Lambda | `ingest/docs/ingest-flow.md` |
+| `ingest/` | Scraper CSV → reviewed, deduplicated, enriched Attio records; campaign-queue dispatch to the sending provider selected by `SENDING_PROVIDER` (Smartlead in production from the cutover; Instantly kept for history). Smartlead-era commands: `campaign_reconcile.py --provider smartlead` (routing + config), `fleet.py` (mailbox pool: connect/warm/bcc/report/oauth-status), `events.py` (webhook ingress), `sweep_completed.py` (daily completion sweep, replaces the `campaign_completed` event Smartlead does not send), `cutover.py` (the go checklist, read-only), `dispatch.py` (`prepare`/`execute`, `--max-push N` pilot cap) | CLI on demand + the `gtm-ingest` AWS Lambda | `ingest/docs/ingest-flow.md`, `ingest/CLAUDE.md`'s State block |
 | `web-uploader/` | Browser UI: upload a lead CSV, watch the run, read the report | Vercel (TanStack Start) | `web-uploader/README.md` |
 | `research/` | Evidence packs from Exa, hook drafting and judging via Claude Code prompt files, Attio hook stamping | CLI on demand | `research/CLAUDE.md` |
 | `finder/` | ICP account → ranked bench of people with verified work emails; roster, rank, convention, finders, verify, CSV hand-off to ingest | CLI on demand | `finder/CLAUDE.md` |

@@ -1,10 +1,15 @@
 # tools/planner — today's demand to picked, filled, routed people
 
 Turns the Outreach Planner sheet's daily demand into specific people going
-into specific Instantly campaigns, without breaking any account rule, and
-writes back what actually went. Designed in
-`context/process/04-decision-layer.md` and `06-instantly-dispatch.md`;
-decisions in `context/process/decisions.md`.
+into specific campaigns on the active sending provider, without breaking any
+account rule, and writes back what actually went. **Corrected 2026-09-16:**
+this said "Instantly campaigns" when the sending provider was Instantly;
+the provider is Smartlead now (see `tools/ingest/CLAUDE.md`'s State block),
+and this module was already provider-neutral in code (`sheet.read_campaigns`
+selects the id column by provider), just not in this sentence. Designed in
+`context/process/04-decision-layer.md` and `06-instantly-dispatch.md`
+(both written for Instantly and not yet updated for Smartlead); decisions in
+`context/process/decisions.md`.
 
 ## The nodes
 
@@ -38,6 +43,12 @@ python3 -m tools.planner plan --cohort tools/planner/runs/<date>-cohort.txt --la
 python3 -m tools.planner loop --cohort tools/planner/runs/<date>-cohort.txt --label cohort
 python3 -m tools.planner.test_planner                        # every suite, no network
 ```
+
+**Test modules** (all green as of 2026-09-16, run via `python3 -m
+tools.planner.test_planner`, no network): `test_sheet_writeback.py` 35,
+`test_accounts_fill.py` 25, `test_route_run.py` 19, `test_loop.py` 25, plus
+1 canonical-fixture route/research check in `test_planner.py` itself (the
+umbrella runner, not a separate suite). 105 checks total.
 
 `plan` writes `tools/planner/runs/<date>-plan.json` and
 `tools/planner/runs/<date>-routing.json`; `writeback` reads a persisted
@@ -96,6 +107,15 @@ report. `loop --cohort` runs exactly ONE batch on the cohort and stops
 lane still short after that batch gets `loop:cohort_done`, not
 `loop:kpi_short`/`loop:max_batches`. Refused at the CLI, like
 `--accounts > 25`, when the cohort file names more than `BATCH_CAP` ids.
+
+**`--max-push` is a `dispatch execute` flag, not a `loop.py` flag** (Luka,
+2026-09-16 "Pilot plan"). `tools.planner.loop` has no `--max-push` argument
+of its own; the pilot cap is passed in by the `daily-loop.js` workflow,
+which appends `--max-push N` to the dispatch step only when its own
+`max_push` argument is set, leaving `plan`/refill/research untouched. The
+first N routable people (batch-allowlist order) reach push; the rest stop
+`dispatch:pilot_cap` and are picked up by the next run. See
+`tools/ingest/CLAUDE.md`'s dispatch section for the mechanics.
 
 Gotchas that are not obvious:
 
@@ -233,10 +253,30 @@ exactly one bucket.
   `tools.ingest.dispatch.use_case_token()` produces from an enrollment's
   `campaign_name`, which is the only thing the re-entry check can compare
   against.
+- **`fill.tried_use_cases` ignores any enrollment whose `outcome` is
+  `Never sent`** (`account_state.NEVER_SENT_OUTCOME`, matching the same
+  exception `account_state.account_view` already carries). A push that
+  wrote the enrollment row and then failed before the vendor accepted the
+  lead must not count as "already tried this use case", the exact
+  cohort-repair incident from 2026-09-15/16 (55 dead Instantly
+  enrollments). Every OTHER enrollment, including `Paused`, still counts.
 - **Persona comes from column F, which disagrees with the name on the
   Maintenance L2 rows.** The name says `Coordinator`; column F says
   `Supervisor`. The column always wins — `read_campaigns` never parses
   persona out of the name.
+- **The campaign-id column is provider-selected, resolved 2026-09-16.**
+  `sheet.read_campaigns` reads column B (`instantly_id`) under
+  `SENDING_PROVIDER=instantly` and column K (`Smartlead id`) under
+  `smartlead`, choosing the column from `tools.ingest.campaign_reconcile.
+  id_index(provider)`; `provider=None` (the default) resolves from
+  `SENDING_PROVIDER` in the environment, same as every other caller in
+  this repo. Column B is frozen and never written on the Smartlead path,
+  so old Instantly ids stay readable there for history; a row shorter
+  than 11 cells under `smartlead` yields an empty `campaign_id`, never a
+  crash (route stops it with the existing `route:no_live_row`/
+  `route:unrouted_segment` codes). This closes what used to be an open
+  issue (`tools/ingest/CLAUDE.md`'s WP12 section once flagged `sheet.py`
+  as "reads column B with no provider awareness"; it is fixed).
 - **The sheet read is ragged — never index blind.** The Google Sheets API
   truncates trailing empty cells, so a Campaigns row can arrive with as few
   as 8 cells (no required vars, no live) and a demand row can be shorter

@@ -183,8 +183,11 @@ the orchestrating.
   acceptance run against that file forever, not just the one that leaked.
 
 - **Hooks are stored lowercase-first** (`stamp.lowercase_first`) because the
-  Instantly template is `{{firstName}}, {{outreach_hook}}` — a capitalised
-  hook reads as a second sentence, not a continuation.
+  live template is `{{first_name}}, {{outreach_hook}}` (`{{firstName}},
+  {{outreach_hook}}` on the old Instantly copy). Corrected 2026-09-16: the
+  variable name changed with the Smartlead migration
+  (`tools.ingest.copy_doc.VAR_RENAMES`), but the reason is unchanged, a
+  capitalised hook reads as a second sentence, not a continuation.
 
 - **`hook_status`'s options are lowercase** (`none` / `draft` / `approved` /
   `rejected`) **while `outreach_track`'s options are title case** (`Podcast`,

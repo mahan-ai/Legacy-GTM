@@ -1,5 +1,43 @@
 # tools/ingest — lead ingest pipeline
 
+## State on 2026-09-16
+
+- **Sending provider is Smartlead.** `SENDING_PROVIDER=smartlead` is set in
+  `.env` and in the Lambda's environment; the flip already happened, it is
+  not a future step. Instantly gets no writes ever again. Its history
+  stays readable through `InstantlyProvider`, but nothing pushes leads or
+  edits campaigns there anymore.
+- **Live:** all 35 campaigns exist in Smartlead with tab ids in column K
+  (`campaign_reconcile --provider smartlead`); webhook ingress is the
+  Vercel proxy (`POST /api/webhook?source=smartlead&k=...`) because the
+  Lambda's own Function URL is blocked account-wide; the completion sweep
+  (`sweep_completed.py`) replaces Instantly's `campaign_completed` event,
+  which Smartlead does not publish.
+- **Operator entry points:** `campaign_reconcile.py --provider smartlead`
+  (routing + config, `--routing-only` for the e2e check), `fleet.py`
+  (connect / warm / bcc / report / oauth-status), `instantly_setup.py
+  --provider smartlead` (pool, BCC, staggered starts; the name is
+  historical, the tool is two-provider), `events.py` (webhook ingress),
+  `sweep_completed.py` (daily completion sweep), `enrollment_repair.py`
+  (one-off cohort repair, done), `cutover.py` (the go checklist, read-only),
+  `dispatch.py` (`prepare` / `execute`, `--max-push N` for the pilot cap).
+- **Tests, all green:** `test_provider` 59, `test_smartlead` 38,
+  `test_copy_doc` 56, `test_fleet` 31, `test_preflight` 23, `test_schema` 36,
+  `test_ledger` 3, `test_ingest` 202, `test_account_state` 12,
+  `test_dispatch_cap` 5. Selftests: `campaign_reconcile --selftest` (223
+  checks), `instantly_setup --selftest`, `events --selftest`,
+  `sweep_completed --selftest`, `enrollment_repair --selftest` (37),
+  `cutover --selftest` (9).
+- **Run-report convention:** every station writes
+  `tools/ingest/runs/<date>-<label>.json` (`--label`, default the input's
+  basename); printing to stdout is never persisting. A run that doesn't
+  balance (`arrived = passed + stopped`) still writes its report and exits 1.
+- **Blocked on people, not code:** mailboxes from Jay's platform (fleet is
+  built, Smartlead holds 0 accounts as of the last check) and Luka's go for
+  the first live push, recorded in `context/process/loop-ledger.md`. See
+  that file's hand-off report and `context/process/decisions.md` for the
+  full decision trail.
+
 Turns a scraper CSV into reviewed, deduplicated, enriched Attio records. Six
 stations, specified in `docs/ingest-flow.md`. Also home to the dispatch queue
 (the Hive agent's tools) and webhook event ingress.
@@ -56,24 +94,64 @@ Deploy: `./tools/ingest/deploy/deploy.sh` (idempotent; plain zip, no Docker).
 | `dispatch.py` | — | Drains the queue: `prepare` (segments out) / `execute` (routing in) |
 | `preflight.py` | — | Campaign + lead pre-flight, run inside `execute`; pure judges over fetched facts |
 | `instantly_setup.py` | — | Configures the ten PM-lane campaigns and assigns the one shared mailbox pool. Never touches status |
-| `instantly_leads_cleanup.py` | — | Exports non-PM Completed/Paused campaigns to `context/research/data/instantly-exports/`, then optionally deletes those leads to free workspace slots |
+| `instantly_leads_cleanup.py` | — | Exports non-PM Completed/Paused campaigns to `context/research/data/instantly-exports/`, then optionally deletes those leads to free workspace slots. Instantly-only by design (the workspace lead cap it worked around does not exist on Smartlead's plan) |
 | `attio.py` | — | The only module that talks to Attio |
 | `bench_models.py` | — | Scores a candidate model against ground truth before you trust it |
 | `schema.py` | — | Attio attribute + option management. Create-only: never deletes, renames or archives. `check` reads, `apply --apply` creates, `backfill-slice` stamps the slice |
-| `smartlead.py` | — | `SmartleadProvider`, the whole `SendingProvider` surface against `https://server.smartlead.ai/api/v1`, plus the `--smoke` CLI that resolves the 14 open API questions. Auth is a QUERY PARAMETER |
-| `smartlead_categories.json` | — | Smartlead lead-category name → our event name. Configuration, not code; WP14 fills in Luka's real category names |
+| `smartlead.py` | — | `SmartleadProvider`, the whole `SendingProvider` surface against `https://server.smartlead.ai/api/v1`, plus the `--smoke` CLI that round-trips the open API questions. Auth is a QUERY PARAMETER |
+| `smartlead_categories.json` | — | Smartlead lead-category name → our event name. Configuration, not code |
+| `campaign_reconcile.py` | — | Make the sending provider match the Campaigns tab, and fail loudly while it doesn't. `--provider instantly\|smartlead`, `--routing-only` for the e2e check, `--variant-policy all\|first-only\|refuse` (default `all`), `--content-copy doc\|placeholder` (default `doc`), `--apply`, `--selftest` |
+| `copy_doc.py` | — | Pure parser for the campaign-copy-review doc, the verbatim source of all 35 campaigns' copy and config on Smartlead. `--validate PATH` |
+| `cutover.py` | — | The WP15 go checklist as a real, read-only tool. Ten live-evaluated items, no `--apply` anywhere. `--strict` (exit 1 while go is false), `--min-mailboxes`, `--webhook-id`, `--selftest` |
+| `enrollment_repair.py` | — | Closes false `Active` state a failed push leaves behind. `--cohort PATH`, `--failed-run PATH`, `--since`, `--apply` (nothing in the codebase calls this for it; standing instruction is dry only), `--selftest` |
+| `events.py` | — | Webhook event ingress; Instantly and Smartlead (and HeyReach) POST here. `--report`, `--replay FILE`, `--selftest` |
+| `fleet.py` | — | Smartlead mailbox pool management. Subcommands `connect --csv PATH [--apply]`, `warm [--apply]`, `bcc [--apply]`, `report`, `oauth-status` (report/oauth-status always read-only) |
+| `sweep_completed.py` | — | Deterministic completion sweep, provider-agnostic; replaces the `campaign_completed` event Smartlead never sends. `--apply`, `--limit N`, `--provider`, `--selftest` |
+| `fix_blocked.py` | — | One-off: separates "bad email address" (`do_not_contact`) from "this person opted out" |
+| `qualify.py` | — | The ICP gate CLI. `sweep [--apply]` re-checks the Campaign queue against `icp.json` |
+| `segment.py` | 6 | Segment key and variable flattening: one definition, two callers (queue building and dispatch's lead payload) |
+| `enrich.py` | 3 | Station 3 (company/person facts): niche, sub_niche, signal, slice; feeds `screen.py`'s account rule |
+| `pipeline.py` | — | The six stations as one callable, returning a structured report. The CLI renders it, the Lambda serialises it |
+| `ledger.py` | — | The ledger law itself: `arrived = passed + stopped`, closed reason per stop, no row vanishes or passes twice |
+| `report.py` | — | Persists the ledger law to `tools/ingest/runs/<date>-<label>.json`. Printing is not persisting |
+| `reasons.py` | — | The closed reason vocabulary for every station in this package |
+| `run.py` | — | The `run` CLI entry point: `inspect` / `clean` / `match` / `run` (see command block above) |
+
+**Test modules** (all green as of 2026-09-16, run with `python3 -m tools.ingest.<name>`, no network):
+
+| Test module | Checks |
+|---|---|
+| `test_provider.py` | 59 |
+| `test_smartlead.py` | 38 |
+| `test_copy_doc.py` | 56 |
+| `test_fleet.py` | 31 |
+| `test_preflight.py` | 23 |
+| `test_schema.py` | 36 |
+| `test_ledger.py` | 3 |
+| `test_ingest.py` | 202 |
+| `test_account_state.py` | 12 |
+| `test_dispatch_cap.py` | 5 |
+
+Plus the CLIs whose own fixture suites live behind `--selftest` rather than a
+sibling `test_*.py` file: `campaign_reconcile --selftest` (223 checks),
+`instantly_setup --selftest`, `events --selftest`, `sweep_completed
+--selftest`, `enrollment_repair --selftest` (37), `cutover --selftest` (9).
 
 **Everything is dry-run by default.** `Attio(dry_run=True)` is the constructor
 default, so a caller who forgets gets a no-op rather than a surprise mutation.
 
 ## The sending provider
 
-One switch: `SENDING_PROVIDER` in `.env`, default `instantly`. Everything
-that sends mail goes through the `SendingProvider` interface in
-`provider.py` rather than through a vendor client directly, so a second
-implementation (Smartlead, WP11) can land beside `InstantlyProvider` without
-touching a judge. Read `context/process/10-smartlead-migration.md` for the
-full design; the load-bearing facts for anyone editing this package:
+One switch: `SENDING_PROVIDER` in `.env`. The code's own default, if the
+var is unset anywhere, is `instantly`, but **as of 2026-09-16 `.env` and
+the Lambda environment both actually carry `SENDING_PROVIDER=smartlead`**,
+so every real run resolves to Smartlead today; the "default instantly"
+fact only matters for a machine or deploy that has not been given the
+line. Everything that sends mail goes through the `SendingProvider`
+interface in `provider.py` rather than through a vendor client directly,
+so a second implementation (Smartlead) lands beside `InstantlyProvider`
+without touching a judge. Read `context/process/10-smartlead-migration.md`
+for the full design; the load-bearing facts for anyone editing this package:
 
 - **`Campaign.status` is our own vocabulary**, not the vendor's —
   `draft | active | paused | completed | stopped | unhealthy | unknown`.
@@ -105,6 +183,12 @@ full design; the load-bearing facts for anyone editing this package:
 
 ### THE FLIP (WP15) — how the cutover is actually thrown
 
+**Corrected 2026-09-16: the flip already happened.** `.env` now carries
+`SENDING_PROVIDER=smartlead` by hand (the operator step described below),
+and so does the Lambda's environment. The two forms below are kept as
+reference for how a future rollback or a fresh machine does this; they
+are not instructions for a still-pending step.
+
 `.env` is gitignored and never committed, so the cutover is not a code change
 and not a commit — it is an operator action, done two ways depending on what
 you're running.
@@ -116,25 +200,28 @@ SENDING_PROVIDER=smartlead set -a && . ./.env && set +a && python3 -m tools.inge
 ```
 
 Read that carefully before you copy it: the prefix has to **survive** the
-`.env` sourcing, and `.env` does not itself set `SENDING_PROVIDER`, so the
-prefix must sit on the command that actually runs, after the source, not
+`.env` sourcing. Before 2026-09-16, `.env` did not itself set
+`SENDING_PROVIDER`, so the prefix had to sit on the command that actually
+runs, after the source, not
 before it. In practice that means:
 
 ```
 set -a && . ./.env && set +a && SENDING_PROVIDER=smartlead python3 -m tools.ingest.dispatch execute ...
 ```
 
-Putting `SENDING_PROVIDER=smartlead` before `set -a && . ./.env` still works
-by accident today (nothing in `.env` currently sets the var, so there is
-nothing to overwrite it) — but that ordering is fragile and exactly how a
-"switched" run silently stays on Instantly the day someone adds the line to
-`.env`. Always put the prefix on the command that runs *after* the source.
+**Corrected 2026-09-16: `.env` now DOES set `SENDING_PROVIDER=smartlead`,**
+so putting a prefix before `set -a && . ./.env` today would be silently
+overwritten by the sourced value rather than merely redundant. The
+warning above about "fragile, works by accident" described the pre-flip
+state and no longer applies; the safe form (prefix after the source) is
+now simply the correct form, not a defense against an empty `.env`.
+Always put the prefix on the command that runs *after* the source.
 
-**Permanent, for the operator only, once Luka gives the cutover go:** add the
-line `SENDING_PROVIDER=smartlead` to `.env` by hand, in the editor, on the
-machine — never through a script, never through this codebase. No tool in
-this repo writes `.env`, and `.env` is never committed; the line lives only
-on the operator's machine (and wherever else `.env` is deployed by hand).
+**Permanent, for the operator only:** the line `SENDING_PROVIDER=smartlead`
+is now in `.env` by hand, in the editor, on the machine, never through a
+script, never through this codebase. No tool in this repo writes `.env`,
+and `.env` is never committed; the line lives only on the operator's
+machine (and wherever else `.env` is deployed by hand).
 
 **The property this package proves.** After the flip — by either method —
 `provider.get(dry_run=...)` returns `SmartleadProvider` for **every** caller
@@ -742,11 +829,16 @@ in `reasons.py` before it needs a line of station code.
 **Zero agent code in this repo** — gtm-hub is deployed plumbing a Hive agent
 calls as tools. The agent routes *segments* (never individual leads), reads
 campaign context from Notion itself at run time (Notion is the decision layer;
-nothing about ICPs is compiled in), and returns Instantly campaign ids — the
-one stable contract. Even split across several ids = A/B; enrollment history
-blocks re-entering a use case (last token of the campaign name). Overflow is
-deliberate: everything routed is pushed, Instantly's own limits pace the
-sending. v1 is email-only. Full wiring spec: `docs/hive-dispatch-agent.md`.
+nothing about ICPs is compiled in), and returns campaign ids for the active
+sending provider, the one stable contract. **Corrected 2026-09-16:** this
+originally said "Instantly campaign ids"; that was true when written and is
+stale now that Smartlead is the sending provider. The ids are whatever
+`provider.get()` resolves to (Smartlead's numeric ids today). Even split
+across several ids = A/B; enrollment history blocks re-entering a use case
+(last token of the campaign name). Overflow is deliberate: everything routed
+is pushed, the provider's own limits pace the sending. v1 is email-only.
+Full wiring spec: `docs/hive-dispatch-agent.md` (Hive-side; out of scope for
+edits in a gtm-hub session per the repo's ground rules).
 
 ```bash
 python3 -m tools.ingest.dispatch prepare                     # segment payload, read-only
@@ -1074,26 +1166,27 @@ partial state, and enrollment history blocks re-entry.
   `_request` has no dry-run guard of its own), and falls back to writing
   the DM text into the run report as a follow-up when no Slack notifier is
   installed.
-- **OPEN ISSUE — `python3 -m tools.ingest.test_ingest` still exits 1**:
-  `test_ledger.test_ledger_law` (test_ledger.py:127) does `flagged.stop('q',
-  'screen:do_not_contact')` on a `Stage('screen', REASONS['screen'], ...)`,
-  but `REASONS['screen']` is `frozenset()` (see the fix directly above), so
-  it raises `LedgerError`. Putting `SCREEN_SUPPRESSION` back into
-  `REASONS['screen']` to satisfy that call was tried and reverted: `queue`'s
-  `REASONS` set already carries every one of those same codes (needed for
-  real — `pipeline.ledger_row` does `queue.stop(row, verdict.codes[0],
-  ...)`), and `test_ledger.test_vocabulary_shape` separately asserts every
-  `REASONS` code is globally unique across stages, so a code cannot live in
-  both `screen` and `queue`'s closed stop lists at once. `test_ingest.py`'s
-  `main()` now runs every test through a `_run()` wrapper that catches and
-  records an exception instead of letting it escape (2026-09-15 review fix)
-  — the point earlier reviews raised was that ONE crash silently skipped
-  `ACCOUNT_STATE_TESTS`, `PREFLIGHT_TESTS` and the events selftest entirely;
-  now they all run and report regardless, and this is the one remaining red
-  line. The actual fix is a one-line change to test_ledger.py:127 (a scratch
-  code local to that test, not a real `REASONS['screen']` member) — outside
-  every allowed-files list this and the original WP6b unit were given, so
-  it is flagged here for Luka rather than guessed at.
+- **Fixed (was: OPEN ISSUE, `python3 -m tools.ingest.test_ingest` still
+  exits 1), corrected 2026-09-16.** The original problem: `test_ledger.
+  test_ledger_law` did `flagged.stop('q', 'screen:do_not_contact')` on a
+  `Stage('screen', REASONS['screen'], ...)`, but `REASONS['screen']` is
+  `frozenset()` (see the fix directly above), so it raised `LedgerError`.
+  Putting `SCREEN_SUPPRESSION` back into `REASONS['screen']` to satisfy
+  that call was tried and reverted: `queue`'s `REASONS` set already carries
+  every one of those same codes (needed for real, `pipeline.ledger_row`
+  does `queue.stop(row, verdict.codes[0], ...)`), and `test_ledger.
+  test_vocabulary_shape` separately asserts every `REASONS` code is
+  globally unique across stages, so a code cannot live in both `screen`
+  and `queue`'s closed stop lists at once. The actual fix: `test_ledger.
+  py`'s ledger-law test now builds its `Stage('screen', ...)` with a
+  scratch vocabulary (`frozenset({'screen:scratch_stop'})`) instead of the
+  real, now-empty `REASONS['screen']`, a test-local fixture change, not a
+  change to the real vocabulary. `test_ingest.py`'s `main()` also runs
+  every test through a `_run()` wrapper that catches and records an
+  exception instead of letting it escape (2026-09-15 review fix), so one
+  crash can no longer silently skip `ACCOUNT_STATE_TESTS`, `PREFLIGHT_
+  TESTS` or the events selftest. **Verified 2026-09-16: `python3 -m
+  tools.ingest.test_ingest` exits 0, 202 checks passed.**
 - **Fixed 2026-09-15 (review) — `gate:catch_all_cap` could never fire, and
   Catch-all leads never reached dispatch at all.** `dispatch._email_ok`
   accepted only a literal `"Verified"` `email_verification`; `judge_lead`'s
@@ -1290,6 +1383,18 @@ partial state, and enrollment history blocks re-entry.
   fine. A fixture meaning to guarantee "never matches a live record" wants
   `something.example.com`, never a bare `.example` domain — the bare form
   doesn't fail closed with an empty result, it aborts the whole run.
+
+### Instantly-era gotchas, history for the `InstantlyProvider` adapter
+
+**Added 2026-09-16.** Everything from here to "The eight sales campaigns are
+ONE step, not three" below is about the Instantly API specifically, from
+before the Smartlead cutover. Instantly is no longer the sending provider
+and gets no writes ever again (see the State block at the top of this
+file). These bullets stay because `InstantlyProvider`, `instantly_setup.py`
+and `instantly_leads_cleanup.py` still exist in the codebase, and old
+enrollment rows still resolve through them. Read this block as "how that
+adapter behaves," not as "how mail goes out today."
+
 - **Instantly's step `delay` means "days to wait AFTER this step", not
   "before it"** (the MCP schema says "before" — it's wrong). Setting
   [0, 3, 5] on a 3-step sequence sends steps 1+2 twenty minutes apart and the
@@ -1400,6 +1505,9 @@ partial state, and enrollment history blocks re-entry.
   `preflight.delays_ok` requires the last delay to be 0, so a single-step
   campaign's correct delay is `[0]`; `[3, 5, 0]` applies only to a three-step
   sequence.
+
+*(End of the Instantly-era block. What follows is general Attio/pipeline
+gotchas, not specific to either sending provider.)*
 
 - **Personal-name components need PATCH, and `full_name` is required.**
   `name: [{"first_name", "last_name", "full_name"}]` applies via PATCH; the
@@ -1787,15 +1895,13 @@ pool and staggered schedules (`context/process/10-smartlead-migration.md`
 - **`tools/ingest/fleet_credentials.csv` is never committed and never
   logged.** `fleet connect` refuses to read any path that
   `git check-ignore` does not report as ignored, and no report or log line
-  ever carries a password, only the address. **OPEN ISSUE, flagged for
-  Luka — the repo's root `.gitignore` does not actually ignore this path**
-  (verified 2026-09-15: `git check-ignore -v tools/ingest/fleet_credentials.csv`
-  exits 1), so `fleet connect` refuses to run at all today. The fix is one
-  line in `.gitignore`; that file is outside every WP13-review file this
-  package was allowed to touch (shared root infra, not named in any
-  package's file list), so it was not edited here — add
-  `tools/ingest/fleet_credentials.csv` to `.gitignore` before `connect` is
-  ever run for real.
+  ever carries a password, only the address. **Fixed, corrected 2026-09-16
+  (was: OPEN ISSUE, flagged for Luka: the root `.gitignore` did not
+  actually ignore this path).** Verified 2026-09-15 the gap was real
+  (`git check-ignore -v tools/ingest/fleet_credentials.csv` exited 1); the
+  root `.gitignore` now lists `tools/ingest/fleet_credentials.csv` (line 9,
+  confirmed live 2026-09-16), so `fleet connect` no longer refuses on this
+  ground.
 - **`fleet connect` only ever writes the BCC on a mailbox it JUST
   created via `save_smtp_account`.** An OAuth mailbox or an already-connected
   SMTP mailbox never goes through that path and stays without
@@ -1834,11 +1940,20 @@ pool and staggered schedules (`context/process/10-smartlead-migration.md`
   `start_hour` = `base_start` + (position % slots) × `offset_minutes`,
   tuned in `fleet_config.json`'s `schedule` block (see above — those keys
   are now actually wired in).
-- **This package never writes `days_of_the_week`.** WP11's smoke
-  (`runs/2026-09-15-smartlead-smoke-9.json`, q5) proved only that `[1]`
-  round-trips — it did NOT settle 0=Sunday vs 1=Monday. The schedule write
-  omits the key so the campaign's existing days survive
-  `_post_full_schedule`'s merge. Do not re-derive this as an oversight.
+- **Superseded 2026-09-16, this package used to never write
+  `days_of_the_week`.** At the time this was written, WP11's smoke
+  (`runs/2026-09-15-smartlead-smoke-9.json`, q5) had proved only that `[1]`
+  round-trips and had NOT settled 0=Sunday vs 1=Monday, so the schedule
+  write omitted the key entirely. **That question is now resolved**: the
+  live `wp12-apply` run hit a `"days_of_the_week" is required"` 400, which
+  forced the resolution documented in the WP12 section above (§7 Q5
+  RESOLVED against Smartlead's own published reference: `0=Sunday`,
+  `SMARTLEAD_WEEKDAYS_MON_FRI = [1,2,3,4,5]`). `build_smartlead_config`'s
+  schedule now always carries `days_of_the_week`. This fleet package's own
+  schedule write should be re-checked against that constant rather than
+  continuing to omit the key on the old "unresolved" reasoning. Flagged
+  here since fixing it is outside this file-scope note's own edit, not
+  guessed at.
 - **`instantly_setup.py` is now two-provider** despite its name
   (`--provider instantly|smartlead`); renaming it is WP15's call, not a bug.
 - **`_print_report` handles both provider shapes.** Instantly's `changed`
