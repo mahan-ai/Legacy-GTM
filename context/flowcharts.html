@@ -277,10 +277,10 @@ const AI_DETAILS = {
     label: "hive agent matches segment to campaign reads notion for the criteria",
     when: "Once per <i>segment</i> on the daily sweep — not once per person. A queue of thousands typically collapses to a few dozen segments.",
     input: "From this system, facts only: <code>niche</code>, <code>sub_niche</code>, <code>employee_range</code>, <code>seniority</code>, <code>role_type</code>, the channel mix, and a few real job titles from the segment. <b>The agent fetches campaign context from Notion itself</b> — it has access.",
-    outLabel: "Output — an Instantly campaign id, or nothing",
+    outLabel: "Output — a Smartlead campaign id, or nothing",
     opts: ["one live campaign id", "no match → leave queued"],
     rules: [
-      "<b>Notion never enters the code.</b> Campaigns, ICPs and use cases change weekly. The agent looks them up at run time; dispatch only validates that the id it gets back is live in Instantly.",
+      "<b>Notion never enters the code.</b> Campaigns, ICPs and use cases change weekly. The agent looks them up at run time; dispatch only validates that the id it gets back is live in Smartlead.",
       "<b>The contract is a campaign id.</b> Stable, and it belongs to the system we actually push to. Notion can be restructured — properties renamed, databases split, a 500+ ICP added — without dispatch noticing.",
       "<b>Code holds no opinion about fit.</b> Its only filter is whether a send is possible at all: opted out since queueing, or no channel open. That is law and physics, not targeting.",
       "<b>'No campaign yet' is a state, not an exclusion.</b> The segment stays queued. Write its campaign in Notion and tomorrow's sweep routes it.",
@@ -357,13 +357,16 @@ id:"system", tab:"1 · Whole system",
 
   subgraph DIS["DISPATCH — built + deployed"]
     direction LR
-    HIVE[("<b>Hive</b> — daily routine<br/>reads Notion for criteria<br/><i>zero agent code in gtm-hub</i>")]
+    HIVE[("<b>Operator</b> — Claude Code swarm<br/>workflows/daily-loop.js, batches of 25<br/><i>Sonnet writes hooks, Opus judges</i>")]
     T7["<b>TAB 7</b><br/>route — Notion's <b>Channel</b><br/>picks the lane"]
     T8V["<b>TAB 8</b><br/>LinkedIn VIP — <i>person level</i><br/>agent nominates, you approve"]
     T9V["<b>TAB 9</b><br/>variables — every Attio fact<br/>rides as {{var}}"]
-    SENDE(["→ Instantly · <i>segment level</i><br/>autonomous after trial"])
+    SENDE(["→ <b>provider.get()</b> → Smartlead<br/><i>segment level</i><br/>autonomous after pilot<br/><i>InstantlyProvider kept for<br/>history — no writes</i>"])
     SENDL(["→ HeyReach · <i>approved only</i>"])
   end
+
+  MBX{{"fleet: mailboxes ready<br/>warmup · BCC crm@naironai.com ·<br/>shared pool · staggered starts<br/><b>blocked — waiting on Jay</b>"}}
+  MBX -.-> SENDE
 
   T6 --> Q
   HIVE -.-> T7
@@ -376,14 +379,14 @@ id:"system", tab:"1 · Whole system",
 
   subgraph EXE["EXECUTION — built + live"]
     direction LR
-    T10["<b>TAB 10</b><br/>event ingress<br/>Instantly + HeyReach webhooks"]
+    T10["<b>TAB 10</b><br/>event ingress<br/>Smartlead + HeyReach webhooks<br/>via the Vercel proxy"]
     RC["Attio recomputes<br/>Last Touched -> Next Eligible +90d"]
   end
 
   SENDE --> T10
   SENDL --> T10
   T10 --> RC
-  RC --> SWEEP{{"<b>TAB 11</b><br/>queue refill — not built"}}
+  RC --> SWEEP{{"<b>TAB 11</b><br/>sweep built (WP14) — daily-loop step 0"}}
   SWEEP -->|"cooling off expired"| RETQ(["↺ re-enters the<br/>CAMPAIGN QUEUE"])
   HELD -.-> SWEEP
 
@@ -550,30 +553,39 @@ id:"dispatch", tab:"7 · Dispatch",
     S3(["inbound / bought lists"]) --> QQ
   end
 
-  QQ --> SWEEP["<b>Hive routine — daily</b><br/>the agent calls prepare over HTTPS<br/><i>zero agent code in gtm-hub</i>"]
+  QQ --> SWEEP["<b>daily-loop.js — per batch</b><br/>the operator runs dispatch prepare/execute through the CLI<br/><i>ledgered run report every step</i>"]
   SWEEP --> RECHK{"still sendable?"}
   RECHK -->|"opted out since queueing ·<br/>no verified email<br/><i>LinkedIn-only wait for HeyReach</i>"| HOLD(["held"])
   RECHK -->|"yes"| SEG["group into segments<br/><b>facts only, no judgement</b><br/>niche · sub_niche · employee_range<br/>seniority · role_type · signals · tier<br/>+ variable coverage counts"]
 
-  SEG --> D2["Hive agent matches segment to campaign<br/><b>reads Notion for the criteria</b>"]
+  SEG --> D2["planner route matches segment to campaign<br/><b>reads the Campaigns tab (sub-niche, level, persona, use case)</b>"]
   D2 -.->|"looks up, every run"| NOTION[("<b>Notion</b><br/>campaigns · ICPs · use cases<br/><i>changes weekly — never in the code</i>")]
 
   D2 -->|"no campaign for it yet"| STAY(["stays queued<br/><i>a state, not an exclusion</i>"])
-  D2 -->|"an Instantly campaign id"| VAL{"id live in<br/>Instantly?"}
+  D2 -->|"a Smartlead campaign id"| VAL{"id live in<br/>Smartlead?"}
   VAL -->|"no"| STAY
   VAL -->|"yes"| ENR["<b>write the enrollment row FIRST</b><br/>status Active · channel · campaign id"]
 
-  VAL -.- TRIAL["<b>trial gate</b><br/>routing table posted in #gtm<br/>for approval before apply;<br/>flip to autonomous after trial"]
+  VAL -.- TRIAL["<b>pilot gate</b><br/>10 leads first at US morning,<br/>rest of the cohort if it looks good;<br/>flip to autonomous after the pilot"]
 
-  ENR --> PUSH["bulk push to Instantly<br/><i>v1 email-only</i><br/><b>every lead carries its Attio facts<br/>as {{variables}} — tab 9</b>"]
-  PUSH --> PACE(["<b>Instantly paces the sending</b><br/>schedules weeks ahead — by design"])
+  ENR --> PUSH["bulk push via <b>provider.get()</b><br/>→ SmartleadProvider<br/><i>v1 email-only</i><br/><b>every lead carries its Attio facts<br/>as {{variables}} — tab 9</b>"]
+
+  PUSH -.->|"push fails"| RB(["enrollment rolled back to<br/><b>Never sent</b><br/>company state restored<br/><i>ignored by account_view +<br/>the planner's tried_use_cases</i>"])
+
+  PUSH -->|"push ok"| ACT["activate only the campaigns<br/>that received a lead this run<br/><i>needs_activation — draft only</i>"]
+  ACT --> PACE(["<b>Smartlead paces the sending</b><br/>schedules weeks ahead — by design"])
   PACE --> EV(["to event ingress"])
+
+  GO{{"pilot go recorded in<br/><code>loop-ledger.md</code><br/><b>blocked — waiting on Luka</b>"}}
+  MBXD{{"fleet has active senders<br/>warmup · BCC · shared pool<br/><b>blocked — waiting on Jay</b>"}}
+  GO -.-> PUSH
+  MBXD -.-> PUSH
 
   D2 -.- CONTRACT["<b>the only contract is a campaign id</b><br/>Notion structure never enters the code.<br/>restructure it freely — add a 500+ ICP,<br/>rename a property, split a database —<br/>dispatch cannot break"]
 
   ENR -.- ORDER["<b>this order is load-bearing</b><br/>push first and a send exists with no<br/>enrollment row — invisible to screening,<br/>so tomorrow's sweep queues them again"]
 
-  PUSH -.- OVERFLOW["<b>overflow on purpose</b><br/>everything queued is pushed. no capacity<br/>maths here — a second pacer would only<br/>disagree with Instantly's own limits"]
+  PUSH -.- OVERFLOW["<b>overflow on purpose</b><br/>everything queued is pushed. no capacity<br/>maths here — a second pacer would only<br/>disagree with Smartlead's own limits"]
 
   style CONTRACT fill:#B7791F22,stroke:#B7791F
   style ORDER fill:#B7791F22,stroke:#B7791F
@@ -621,7 +633,7 @@ id:"variables", tab:"9 · Dispatch · variables",
 
   PA --> FL["flatten to {{variables}}<br/>person bare — {{seniority}}<br/>company prefixed — {{company_city}}<br/>multi-select → comma list<br/>blank → variable simply absent"]
   CA --> FL
-  FL --> LEAD["the lead as pushed to Instantly<br/>email · name · <b>every variable it has</b>"]
+  FL --> LEAD["the lead as pushed to Smartlead<br/>email · name · <b>every variable it has</b>"]
 
   NREQ[("Notion campaign row<br/><b>Required variables</b><br/><i>you declare them when<br/>you write the copy</i>")] -.-> CARRY
   CARRY["agent copies the requirement<br/>into the routing table<br/>{ campaigns: […], require: [company_city] }"] --> CHK
@@ -643,7 +655,7 @@ id:"variables", tab:"9 · Dispatch · variables",
 id:"events", tab:"10 · Event ingress",
   ai:[],
   src:`flowchart LR
-  S(["a send goes out<br/>Instantly or HeyReach"]) --> Q{"what does this<br/>event need to be?"}
+  S(["a send goes out<br/>Smartlead or HeyReach"]) --> Q{"what does this<br/>event need to be?"}
 
   Q -->|"READABLE<br/>a human opens the record"| M1["BCC every send to<br/>crm@naironai.com"]
   M1 --> M2["Attio syncs that one mailbox"]
@@ -651,17 +663,19 @@ id:"events", tab:"10 · Event ingress",
 
   M1 -.- WHY["<b>why a mailbox at all</b><br/>Attio has no write API for email<br/>200+ sending mailboxes<br/>only ~2 can be connected<br/>so: aggregate into one, sync that"]
 
-  Q -->|"ACTIONABLE<br/>the system must react"| W1["webhook to n8n"]
-  W1 --> R["the SAME resolver<br/>ingest uses<br/><i>one implementation, three callers</i>"]
+  Q -->|"ACTIONABLE<br/>the system must react"| WH["Smartlead webhook<br/><i>user-level subscription 855794 —<br/>every campaign, one webhook</i>"]
+  WH --> VP["<b>Vercel proxy</b><br/><code>/api/webhook?source=smartlead</code><br/>raw bytes · URL token authenticates<br/><i>the Lambda Function URL is blocked<br/>account-wide — this is the public hop</i>"]
+  VP --> LAM["Lambda <b>gtm-ingest</b><br/>signature verified when a secret exists ·<br/><code>X-Request-Id</code> dedupes retries"]
+  LAM --> R["the SAME resolver<br/>ingest uses<br/><i>one implementation, every caller</i>"]
 
   R --> E1["email_sent<br/>-> last_contacted"]
   R --> E2["email_bounced<br/>-> email_verification = Invalid<br/><i>blocks email, not the person</i>"]
   R --> E3["reply_received<br/>-> last_replied + contact_status"]
-  R --> E4["lead_interested<br/>-> create Deal"]
-  R --> E5["campaign_completed<br/>-> CLOSE the enrollment"]
-  R --> E6["HeyReach reply<br/>-> linkedin_activities row"]
+  R --> E4["lead_interested<br/>-> create Deal + Attio task<br/><i>+ Slack DM when SLACK_WEBHOOK_URL is set</i>"]
+  R --> E5["campaign_completed<br/>-> derived by the daily sweep — tab 11<br/><i>Smartlead publishes no such event</i>"]
+  R --> E6["HeyReach reply<br/>-> linkedin_activities row<br/><i>same Vercel proxy, source=heyreach</i>"]
 
-  E5 -.- FIX["nothing was subscribed to this,<br/>which is exactly why<br/>10,118 enrollments never closed"]
+  E5 -.- FIX["Instantly-era gap: nothing was<br/>subscribed to this event, which is<br/>why 10,118 enrollments never closed.<br/>Smartlead has no equivalent event at all —<br/>closed by deriving it, not by subscribing."]
 
   E1 --> RC(["Last Touched -> Next Eligible"])
   E3 --> RC
@@ -674,24 +688,26 @@ id:"events", tab:"10 · Event ingress",
 id:"sweep", tab:"11 · Queue refill",
   ai:[],
   src:`flowchart LR
-  CRON(["<b>daily — Hive routine</b><br/>refill runs before dispatch"]) --> Q1["query Attio<br/><code>next_eligible &lt;= today</code><br/><i>server-side filter, ~1.6s</i>"]
+  SWEEPC(["<b>step 0 — sweep_completed</b><br/>closes enrollments idle past<br/>first_sent + 8d + 7d reply window<br/>with no reply · starts the<br/><b>14-day cooldown</b>"]) --> CRON["<b>then — the daily loop</b><br/><code>workflows/daily-loop.js</code><br/>Claude Code swarm · batches of<br/>25 accounts · --max-push pilot cap"]
+
+  CRON --> Q1["query Attio<br/><code>next_eligible &lt;= today</code><br/><i>server-side filter, ~1.6s</i>"]
 
   Q1 --> D1{"opted out or<br/>terminal status?"}
   D1 -->|"yes"| X1(["stays out — the only<br/>rule that crosses channels"])
   D1 -->|"no"| D2{"any channel<br/>open at all?"}
   D2 -->|"no email, no LinkedIn"| X2(["unreachable"])
   D2 -->|"yes"| D3{"already queued, or<br/>enrollment still Active?"}
-  D3 -->|"yes"| X4(["skip — refill is idempotent<br/>tab 10 closes enrollments"])
+  D3 -->|"yes"| X4(["skip — refill is idempotent<br/>tab 10 events + sweep_completed<br/>close enrollments"])
   D3 -->|"no"| ADD["add to the <b>CAMPAIGN QUEUE</b><br/><i>one queue, no channel opinion</i>"]
 
   ADD --> SEG["dispatch groups into segments<br/>each tagged: <b>which channels are open</b>"]
 
-  SEG --> AGENT["Hive agent routes — reads Notion,<br/>where each campaign declares its <b>Channel</b>"]
+  SEG --> AGENT["planner routes — reads the Campaigns tab,<br/>where each row declares its <b>lane and Smartlead id</b>"]
 
-  AGENT --> LANEE["<b>EMAIL lane</b> — segment level<br/>every eligible person<br/>autonomous after trial"]
+  AGENT --> LANEE["<b>EMAIL lane</b> — segment level<br/>every eligible person<br/>autonomous after pilot"]
   AGENT --> LANEL["<b>LINKEDIN lane</b> — person level<br/>agent nominates VIPs, you approve<br/><b>see tab 8</b>"]
 
-  LANEE --> PUSHE(["push → Instantly<br/><i>Instantly paces</i>"])
+  LANEE --> PUSHE(["push via <b>provider.get()</b><br/>→ Smartlead · <i>Smartlead paces</i>"])
   LANEL --> PUSHL(["push → HeyReach<br/><i>HeyReach paces</i>"])
 
   PUSHE --> EV(["to event ingress — tab 10"])
@@ -699,7 +715,7 @@ id:"sweep", tab:"11 · Queue refill",
 
   AGENT -.- BOTH["<b>parallel, not a fallback</b><br/>a person can be in an email campaign and a<br/>LinkedIn campaign at the same time. LinkedIn is<br/>not 'what you use when email is dead' — it is a<br/>separate motion for a different persona.<br/>Only <code>do_not_contact</code> crosses channels."]
 
-  LANEL -.- NOQUOTA["<b>no quota maths here</b><br/>HeyReach paces like Instantly does. The 800/month<br/>plan limit is theirs to enforce, not ours to model.<br/>Criteria this strict make supply and demand meet<br/>on their own; if a backlog ever builds inside<br/>HeyReach, pause a campaign in Notion."]
+  LANEL -.- NOQUOTA["<b>no quota maths here</b><br/>HeyReach paces like Smartlead does. The 800/month<br/>plan limit is theirs to enforce, not ours to model.<br/>Criteria this strict make supply and demand meet<br/>on their own; if a backlog ever builds inside<br/>HeyReach, pause a campaign in Notion."]
 
   click AGENT call goTab(6) "open tab 7"
   click EV call goTab(9) "open tab 11"
