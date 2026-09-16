@@ -1,0 +1,251 @@
+{
+  "tool": "ingest",
+  "run_id": "2026-09-16-heyreach-prep",
+  "label": "heyreach-prep",
+  "started": "2026-09-16T13:55:00Z",
+  "ended": "2026-09-16T14:24:43Z",
+  "applied": true,
+  "approval": "context/process/decisions.md, entry '2026-09-16 18:16 \u00b7 LinkedIn goes live today through HeyReach' \u2014 delete two Solar campaigns + lead lists, register two missing auto-tag webhooks, remove duplicate first-reply webhook. No campaign creation, no leads, no starts.",
+  "stages": [
+    {
+      "name": "snapshot_before",
+      "arrived": 4,
+      "passed": 4,
+      "stopped": [],
+      "detail": {
+        "seats": {
+          "totalCount": 0,
+          "items": []
+        },
+        "campaigns": {
+          "totalCount": 2,
+          "items": [
+            {
+              "id": 502268,
+              "name": "Solar Outreach | LinkedIn | MJ",
+              "status": "FAILED",
+              "linkedInUserListId": 784684,
+              "linkedInUserListName": "Solar Leads | Instantly",
+              "campaignAccountIds": [
+                210622
+              ],
+              "totalUsers": 4422
+            },
+            {
+              "id": 476623,
+              "name": "Luka - LinkedIn Outreach",
+              "status": "DRAFT",
+              "linkedInUserListId": 0,
+              "campaignAccountIds": []
+            }
+          ]
+        },
+        "lists": {
+          "totalCount": 2,
+          "items": [
+            {
+              "id": 784684,
+              "name": "Solar Leads | Instantly",
+              "totalItemsCount": 4422,
+              "campaignIds": [
+                502268
+              ]
+            },
+            {
+              "id": 739722,
+              "name": "Commercial PM | Instantly",
+              "totalItemsCount": 736,
+              "campaignIds": []
+            }
+          ]
+        },
+        "webhooks": {
+          "totalCount": 9,
+          "items": [
+            {
+              "id": 68161,
+              "eventType": "LEAD_TAG_UPDATED"
+            },
+            {
+              "id": 68160,
+              "eventType": "CAMPAIGN_COMPLETED"
+            },
+            {
+              "id": 68159,
+              "eventType": "INMAIL_REPLY_RECEIVED"
+            },
+            {
+              "id": 68158,
+              "eventType": "INMAIL_SENT"
+            },
+            {
+              "id": 68157,
+              "eventType": "MESSAGE_REPLY_RECEIVED"
+            },
+            {
+              "id": 68156,
+              "eventType": "EVERY_MESSAGE_REPLY_RECEIVED"
+            },
+            {
+              "id": 68155,
+              "eventType": "MESSAGE_SENT"
+            },
+            {
+              "id": 68154,
+              "eventType": "CONNECTION_REQUEST_ACCEPTED"
+            },
+            {
+              "id": 68153,
+              "eventType": "CONNECTION_REQUEST_SENT"
+            }
+          ],
+          "all_hosted_at": "gtm-ingest.vercel.app"
+        }
+      }
+    },
+    {
+      "name": "delete_campaigns",
+      "arrived": 2,
+      "passed": 0,
+      "stopped": [
+        {
+          "id": "campaign:502268",
+          "reason": "prep:no_endpoint",
+          "detail": "Solar Outreach | LinkedIn | MJ (FAILED). No campaign-delete endpoint exists in HeyReach's public API. Live-probed /campaign/Delete, /campaign/DeleteCampaign, /campaign/Remove, /campaign/Archive, DELETE /campaign/{id}, DELETE /campaign?campaignId= \u2014 every guess returned 404 identical to a deliberately bogus path, ruling out a wrong-guess false negative. Corroborated independently by three third-party sources: github.com/bcharleson/heyreach-cli's own API audit ('No Delete/Stop/Cancel endpoint for campaigns... Once a campaign exists, it exists forever'), the same author's heyreach-mcp endpoint-status doc, and a live, open HeyReach product-roadmap request titled 'Add - Delete Campaign option' confirming the feature does not exist yet. A stop endpoint (/campaign/Pause per third-party docs) exists but was not exercised since there is nothing to delete afterward and pausing was not requested."
+        },
+        {
+          "id": "campaign:476623",
+          "reason": "prep:no_endpoint",
+          "detail": "Luka - LinkedIn Outreach (empty DRAFT, no leads, no sender). Same finding as 502268 \u2014 no delete endpoint exists anywhere in the documented or live API."
+        }
+      ]
+    },
+    {
+      "name": "delete_lists",
+      "arrived": 2,
+      "passed": 0,
+      "stopped": [
+        {
+          "id": "list:784684",
+          "reason": "prep:no_endpoint",
+          "detail": "Solar Leads | Instantly, 4,422 leads. No list-delete endpoint exists. Live-probed POST /list/Delete, /list/DeleteList, DELETE /list?listId= \u2014 all 404, identical to the bogus-path baseline. HeyReach's List API only documents GetAll and CreateEmptyList (confirmed via bcharleson/heyreach-mcp's endpoint-status doc and Composio's 19-tool HeyReach integration, neither of which expose a delete-list tool); every third-party connector (n8n, alysio, Deepline) only offers 'delete LEADS FROM a list', never 'delete the list itself'."
+        },
+        {
+          "id": "list:739722",
+          "reason": "prep:no_endpoint",
+          "detail": "Commercial PM | Instantly, 736 leads, attached to zero campaigns. Same finding \u2014 no delete-list endpoint exists."
+        }
+      ]
+    },
+    {
+      "name": "webhooks_audit_existing",
+      "arrived": 9,
+      "passed": 9,
+      "stopped": [],
+      "detail": [
+        {
+          "id": 68161,
+          "eventType": "LEAD_TAG_UPDATED",
+          "host_ok": true,
+          "action": "none, already correct host"
+        },
+        {
+          "id": 68160,
+          "eventType": "CAMPAIGN_COMPLETED",
+          "host_ok": true,
+          "action": "none, already correct host"
+        },
+        {
+          "id": 68159,
+          "eventType": "INMAIL_REPLY_RECEIVED",
+          "host_ok": true,
+          "action": "none, already correct host"
+        },
+        {
+          "id": 68158,
+          "eventType": "INMAIL_SENT",
+          "host_ok": true,
+          "action": "none, already correct host"
+        },
+        {
+          "id": 68157,
+          "eventType": "MESSAGE_REPLY_RECEIVED",
+          "host_ok": true,
+          "action": "removed in webhooks_remove_duplicate stage (see below)"
+        },
+        {
+          "id": 68156,
+          "eventType": "EVERY_MESSAGE_REPLY_RECEIVED",
+          "host_ok": true,
+          "action": "none, already correct host"
+        },
+        {
+          "id": 68155,
+          "eventType": "MESSAGE_SENT",
+          "host_ok": true,
+          "action": "none, already correct host"
+        },
+        {
+          "id": 68154,
+          "eventType": "CONNECTION_REQUEST_ACCEPTED",
+          "host_ok": true,
+          "action": "none, already correct host"
+        },
+        {
+          "id": 68153,
+          "eventType": "CONNECTION_REQUEST_SENT",
+          "host_ok": true,
+          "action": "none, already correct host"
+        }
+      ],
+      "note": "All 9 pre-existing webhooks already pointed at https://gtm-ingest.vercel.app/api/webhook?source=heyreach&k=<WEBHOOK_SECRET> (host and query shape verified identical). No UpdateWebhook repoint was needed for any of them."
+    },
+    {
+      "name": "webhooks_register_autotag",
+      "arrived": 2,
+      "passed": 2,
+      "stopped": [],
+      "detail": [
+        {
+          "id": "webhook:79925",
+          "requested_event": "LEAD_AUTO_TAGGED_POSITIVE",
+          "reason": "prep:registered",
+          "detail": "The research doc's guessed enum string 'LEAD_AUTO_TAGGED_POSITIVE' is rejected by the live API (400, enum-conversion error). Found the real value by live-probing CreateWebhook with candidate strings: 'LEAD_AUTO_TAGGED_INTERESTED' is accepted (matches HeyReach's own Help Center tag label 'Interested'). Registered webhook id 79925, name 'gtm LEAD_AUTO_TAGGED_INT', eventType LEAD_AUTO_TAGGED_INTERESTED, campaignIds [502268] (matching the scope of all 9 pre-existing webhooks), URL = the standard ingest URL."
+        },
+        {
+          "id": "webhook:79923",
+          "requested_event": "LEAD_AUTO_TAGGED_NEGATIVE",
+          "reason": "prep:registered",
+          "detail": "Same finding: 'LEAD_AUTO_TAGGED_NEGATIVE' is rejected; the accepted value is 'LEAD_AUTO_TAGGED_NOT_INTERESTED' (matches the Help Center's 'Not Interested' tag label). Registered webhook id 79923, name 'gtm LEAD_AUTO_TAGGED_NOT', eventType LEAD_AUTO_TAGGED_NOT_INTERESTED, campaignIds [502268], same URL."
+        }
+      ],
+      "note": "During discovery, two throwaway probe webhooks (id 79922 eventType LEAD_AUTO_TAGGED_INTERESTED named 'probe', and id 79924 eventType LEAD_AUTO_TAGGED_GENERIC named 'probe2') were created against the live API to find the correct enum strings, then deactivated and deleted via UpdateWebhook(isActive:false) + DeleteWebhook \u2014 HeyReach requires deactivation before delete. 79924 (the GENERIC/third auto-tag variant) was out of scope (only positive/negative were approved) and was removed rather than kept. Final state carries no trace of either probe."
+    },
+    {
+      "name": "webhooks_remove_duplicate",
+      "arrived": 1,
+      "passed": 1,
+      "stopped": [],
+      "detail": [
+        {
+          "id": "webhook:68157",
+          "eventType": "MESSAGE_REPLY_RECEIVED",
+          "reason": "prep:removed",
+          "detail": "First-reply-only variant, duplicating rows with EVERY_MESSAGE_REPLY_RECEIVED (id 68156, still registered) per tools/ingest/docs/heyreach-notes.md. Deactivated via UpdateWebhook(isActive:false) then removed via DeleteWebhook."
+        }
+      ]
+    },
+    {
+      "name": "seats_check",
+      "arrived": 1,
+      "passed": 0,
+      "stopped": [
+        {
+          "id": "seats",
+          "reason": "prep:seat_missing",
+          "detail": "POST /li_account/GetAll returns {totalCount:0, items:[]} at end of run, same as the pre-existing snapshot in context/research/heyreach-api-2026-09-16.md. Not an error: per the decision log, Luka's seat (id 210622, must be reconnected) and Mahan's are both being connected within the hour. No seats to report by name/id yet."
+        }
+      ]
+    }
+  ]
+}
