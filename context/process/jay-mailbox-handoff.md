@@ -4,6 +4,14 @@ We are moving sending from Instantly to Smartlead. Instantly-managed inboxes
 cannot move, so every mailbox Jay provides must be connectable to Smartlead
 ourselves. Two ways in; the first is fully automated on our side.
 
+**Update, 2026-09-16.** Jay's platform is Inbox Insiders (inboxinsiders.io).
+Its Inbox Insiders → Smartlead integration is connected and verified by
+Luka: mailboxes Jay uploads to Inbox Insiders land directly in Smartlead
+through that saved integration, no CSV or manual connect step needed on our
+side for those. Smartlead still shows 0 email accounts as of this writing:
+the integration is live, uploads have not. The CSV path below stays the
+fallback for any mailbox that does not go through Inbox Insiders.
+
 ## Target
 
 | | |

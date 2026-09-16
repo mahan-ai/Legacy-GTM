@@ -1,21 +1,28 @@
 # 4 · Decision layer
 
+> **This document is the historical record of the Instantly-era decision
+> layer design** (routing, pre-flight, enroll/push) and remains accurate for
+> the mechanism, which now runs through `provider.py`. From the cutover go
+> the system sends on Smartlead, see `context/process/10-smartlead-migration.md`.
+> No write of any kind goes to Instantly again (`decisions.md`, rule 12).
+
 **Job:** turn today's demand into a list of specific people going into specific
 campaigns, without breaking any of the account rules, and record what was
 sent.
 
-**State: half built.** Everything from the queue onwards is code and ran on
-batch 4 (`dispatch prepare` / `execute`, `preflight.py`, enrollment rows,
-events). Everything before the queue, choosing accounts and people against
-demand and the slice rules, is **designed**, done by hand for the four
-batches so far. Routing is a hand-written `routing.json` today.
+**State, 2026-09-16: built.** `tools/planner` implements Read demand, Pick
+accounts, Fill, Route and Research trigger (WP5); routing is generated from
+the Campaigns tab, not hand-written, and reads the sending provider's id from
+column K (Smartlead) with Instantly's id kept in column B as history
+(`status-board.md` §4). The paragraphs and tables below describe the design
+as written on 2026-09-14 and are otherwise still accurate.
 
 ## Inputs and outputs
 
 | In | Out |
 |---|---|
 | Planner sheet, tab for the month: P per lane per day (Podcast, Mentorship, Sales, Partnerships, Content advice) | enrollment rows in Attio, written before the push |
-| Campaigns tab: campaign name, Instantly id, niche, sub-niche, level, persona, size, use case, required vars, live | leads in Instantly with every Attio fact as a variable |
+| Campaigns tab: campaign name, Instantly id (column B, history), Smartlead id (column K, live routing key), niche, sub-niche, level, persona, size, use case, required vars, live | leads in the sending provider with every Attio fact as a variable |
 | Attio: accounts with state, people with slice, email state, enrollment history | E per lane per day written back to the planner |
 | The two lane skills for L3/L4 hooks (see `05-personalize.md`) | held and refused people, with the reason, in the run report |
 
@@ -27,10 +34,10 @@ batches so far. Routing is a hand-written `routing.json` today.
 | 2 | Pick accounts | only **Available** accounts (state table below); batches of 25; oldest last-touch first | chosen in a session | a query over Attio facts, no new object |
 | 3 | Refill trigger | an account with fewer than 4 benched emailable people in distinct slices goes to Find People first | by hand | automatic, per account |
 | 4 | Fill per account | up to 4 people, one per **slice** (function × seniority × approach), verified email only, in lane-demand order: L4 owners to podcast or mentorship, L3 ops to Ops campaigns, L2 leasing and maintenance managers to their use-case campaigns, L1 to content | by hand | deterministic selector; "two leasing managers at one firm" is impossible by construction |
-| 5 | Route | slice × lane → Instantly campaign id, from the Campaigns tab where `live = TRUE` | hand-written `routing.json` per run | generated from the sheet; routing is a lookup, not a judgment |
+| 5 | Route | slice × lane → sending-provider campaign id (Smartlead's, column K; Instantly's, column B, kept as history), from the Campaigns tab where `live = TRUE` | hand-written `routing.json` per run | generated from the sheet; routing is a lookup, not a judgment |
 | 6 | Research trigger | people routed to podcast or mentorship go to Personalize and come back with an approved hook; everyone else proceeds | by hand | a status on the person: hook draft / approved / rejected |
-| 7 | Pre-flight | campaign: exists, Active or Paused, delays `[3, 5, 0]`, `bcc_list` crm@, senders, copy present. Lead: verified email, single first name, one per company per run, **not in any Instantly campaign**, ICP, hook present when the copy needs it | **built**, per target refusal, exits 1 | add: account not Engaged or Cooling; hook status approved; slice not already active at that account |
-| 8 | Enroll, push, dequeue | enrollment row first, then the Instantly insert, then queue removal; a killed run leaves no partial state | **built**, 10 pushed in 116 s | unchanged |
+| 7 | Pre-flight | campaign: exists, Active or Paused, delays `[3, 5, 0]`, `bcc_list` crm@, senders, copy present. Lead: verified email, single first name, one per company per run, **not already in a live campaign** (`preflight:in_campaign`, provider-neutral since 2026-09-16), ICP, hook present when the copy needs it | **built**, per target refusal, exits 1 | add: account not Engaged or Cooling; hook status approved; slice not already active at that account |
+| 8 | Enroll, push, dequeue | enrollment row first, then the sending-provider insert (Instantly historically, Smartlead today), then queue removal; a killed run leaves no partial state | **built**, 10 pushed in 116 s | unchanged |
 | 9 | Write back | E per lane for today; account state flips to In sequence | not done | one write to the planner, one to Attio |
 
 ## Account state, the table the sweep and the selector share
@@ -76,7 +83,8 @@ content  / Maintenance / L2 / Coordinator / 11-250
 | size | company `employee_range` | 11-250 today; the gate already enforces 11-50 and 51-250 |
 | use-case | re-entry key | the last token of the campaign name blocks a person re-entering the same use case; sales rows have one, personalised lanes carry `-` |
 | niche, sub-niche | company `niche`, `sub_niche` | copy applicability: owner-facing use cases exclude Owner-operator |
-| Instantly id | destination | blank rows cannot be live |
+| Instantly id (column B) | destination, history | blank rows cannot be live |
+| Smartlead id (column K, 2026-09-16) | destination, live | the routing key today; all 35 rows populated |
 | required vars | pre-flight | `firstName, location`; podcast and mentorship rows need `outreach_hook` |
 
 **Node 5 in one sentence:** for a picked person, build the key from their
@@ -121,7 +129,7 @@ first accounts come due again. Steady state supports ~800 sends a day.
 
 ## Decisions, all taken 2026-09-14
 
-Partnerships dropped; mentorship is an equal split with podcast; dispatch volume is independent of sending capacity (Instantly schedules); same person in a second lane only after 90 days and a non-reply; 7-day reply window, 14-day cooldown. Full list in `decisions.md`.
+Partnerships dropped; mentorship is an equal split with podcast; dispatch volume is independent of sending capacity (the sending provider schedules); same person in a second lane only after 90 days and a non-reply; 7-day reply window, 14-day cooldown. Full list in `decisions.md`.
 
 ## Build
 

@@ -102,15 +102,15 @@ bus. Those are a weekend once three stages produce balanced reports from
 real batches. The ledger and the report files are the part that must exist
 from the first line of every new tool.
 
-### Routing table ↔ Instantly (added 2026-09-15)
+### Routing table ↔ the sending provider (added 2026-09-15, Instantly; superseded 2026-09-16, Smartlead)
 
 The Campaigns tab is the routing table, so "routing is correct" is a
-measurable outcome: every non-blank tab row is exactly one Instantly campaign
-carrying the exact tab name, configured to send (crm@ BCC, text only, the
-shared pool), with every `required var` present in its copy and no
-placeholder left. The test is the tool's own dry run:
+measurable outcome: every non-blank tab row is exactly one sending-provider
+campaign carrying the exact tab name, configured to send (crm@ BCC, text only,
+the shared pool), with every `required var` present in its copy and no
+placeholder left. The test is the tool's own dry run, now run per provider:
 
-    set -a && . ./.env && set +a && python3 -m tools.ingest.campaign_reconcile
+    set -a && . ./.env && set +a && python3 -m tools.ingest.campaign_reconcile --provider smartlead --routing-only
 
 Stages `table → match → check` (+ `orphans`), each balanced; the command
 exits 1 while any `check:` stop remains, so it fails the way a test fails.
@@ -121,14 +121,25 @@ Closed vocabulary: `table:bad_name`, `table:duplicate_name`,
 `check:vars_missing`, `check:not_configured`, `orphans:not_in_tab`.
 Fixtures: `tools/ingest/fixtures/campaigns_tab.csv` + `--selftest`.
 
-State on 2026-09-15 after the first apply: 35 rows = 35 campaigns, 0 orphans,
-32 pass, 3 stopped `check:copy_pending` (the content lane, until its copy is
-approved). Two things the first live apply taught: Instantly omits a false
-boolean from the read-back and decorates sequences, so verification compares
-truthiness and a canonical (delay, subject, body) projection; and **any PATCH
-to a campaign, even a name-only rename, pauses it** — re-activate after
-editing a live campaign (podcast was paused twice this way: WP6a's pool
-PATCH and the 09-15 rename).
+**State today (2026-09-16), Smartlead: 35 of 35.**
+`campaign_reconcile --provider smartlead --routing-only` passes clean:
+`ROUTING TEST PASSED: 35 of 35 tab rows are one correctly named campaign`,
+exit 0, ids read from column K. `configured` is the separate verdict
+(senders, BCC, plain text) and stays 0 of 35 until Jay's mailboxes land;
+`--routing-only` deliberately never fails on that fact
+(`tools/ingest/CLAUDE.md`). This is also cutover-checklist item 3
+(`tools/ingest/cutover.py`).
+
+History, Instantly, 2026-09-15 after the first apply: 35 rows = 35 campaigns,
+0 orphans, 32 pass, 3 stopped `check:copy_pending` (the content lane, until
+its copy was approved; since resolved, the copy stage now passes 35 of 35
+on Smartlead). Two things the first live apply taught: Instantly omits a
+false boolean from the read-back and decorates sequences, so verification
+compares truthiness and a canonical (delay, subject, body) projection; and
+**any PATCH to a campaign, even a name-only rename, pauses it** — re-activate
+after editing a live campaign (podcast was paused twice this way: WP6a's pool
+PATCH and the 09-15 rename). Both facts still hold for `campaign_reconcile`
+against Smartlead.
 
 ### Model tail, proven agent-runnable (2026-09-15)
 
@@ -240,3 +251,18 @@ documented manual run yet), plus 1 informational `cutover:unverified` flag
 2026-09-15 23:51 — not a pass, and not one of the 4). Balanced by
 construction; nothing activated, nothing pushed — the live push stays
 Luka's go, per batch.
+
+**Superseded the same night: the aged-cohort blocker was fixed, this is the
+clean re-run.** Blocker 1 above (22 of 25 accounts aged to "In sequence")
+was the same 55 enrollments from the failed 09-15 Instantly push;
+`enrollment_repair --apply` (`decisions.md`, 2026-09-16 03:13) closed them
+`Never sent` and returned the 22 accounts to Available. Re-run on the
+identical pinned cohort with the same two commands above: **25 accounts →
+100 filled → 82 routed**, matching the WP8 baseline exactly (18
+`route:sub_niche_excluded`), and the dispatch dry run reaches pre-flight on
+all 35 Smartlead ids, stopping only on `check:not_configured` (empty sender
+lists) (`tools/ingest/runs/2026-09-15-wp15-dry-cohort-final.json`,
+`10-smartlead-migration.md` §6, `loop-ledger.md` WP8 row). **Verdict: PASS
+at the planner layer.** The cohort and the provider flip are proven;
+blocker 2 (Smartlead holds 0 mailboxes) is the only thing still stopping the
+chain, exactly as pre-flight is designed to do with no senders.

@@ -4,7 +4,8 @@ The first time every tool runs in one chain on real accounts. Dry everywhere
 a send could happen; real where the design says the system writes anyway
 (everyone found is written to Attio). The outcome is one funnel table, stage
 by stage, every stage balanced under the law (`e2e-tests.md`), posted to
-Luka; the push to Instantly waits for his "go".
+Luka; the push to the sending provider (Smartlead, 2026-09-16; Instantly
+gets no further writes, `decisions.md` rule 12) waits for his "go".
 
 ## Batch rule
 
@@ -24,8 +25,8 @@ the bench and are consumed 25 accounts at a time from here on.
 | 4 | Research the podcast / mentorship picks | `python3 -m tools.research prepare --from <plan> --label wp8` then the Claude Code agents write the hooks, then `ingest` and `stamp` (`--apply` stamps `hook_status`) | Attio `outreach_hook`, `hook_status` | `tools/research/runs/<date>-wp8*` |
 | 5 | Routing table is sane | `python3 -m tools.ingest.campaign_reconcile` | nothing | `tools/ingest/runs/<date>-campaign-reconcile-*.json` |
 | 6 | Dispatch, dry | `python3 -m tools.ingest.dispatch execute <routing.json>` (pre-flight runs inside) | nothing | `tools/ingest/runs/<date>-dispatch-*.json` |
-| 7 | **Luka's go** | `python3 -m tools.ingest.dispatch execute <routing.json> --apply --planner-run <id>` | leads into Instantly, enrollments, sweep_state, sheet E column | same |
-| 8 | Activate what received leads | for every campaign in the dispatch report's `needs_activation`: `activate_campaign` (Instantly MCP) or POST `/campaigns/{id}/activate`; verify status 1 | campaign status | ledger entry per activation |
+| 7 | **Luka's go** | `python3 -m tools.ingest.dispatch execute <routing.json> --apply --planner-run <id>` | leads into the sending provider (Smartlead, `SENDING_PROVIDER=smartlead`), enrollments, sweep_state, sheet E column | same |
+| 8 | Activate what received leads | for every campaign in the dispatch report's `needs_activation`: the provider's activate call (Smartlead API today; the Instantly MCP path is history) or POST `/campaigns/{id}/activate`; verify status 1 | campaign status | ledger entry per activation |
 
 Steps 1 and 2 run with `--apply` in WP8: writing found people to Attio is the
 system's normal function (rule 4 in `README.md`), not a send. Steps 3 to 6
@@ -53,13 +54,20 @@ against Smartlead (`context/process/10-smartlead-migration.md`).
   go. Instantly is history — no write of any kind goes there again
   (`decisions.md`, rule 12); live activity runs on Smartlead.
 
-## Funnel table — the WP8 baseline on the pinned cohort
+## Funnel table — the WP8 baseline on the pinned cohort (2026-09-15, Instantly-era measurement)
 
 These are the WP8 baseline numbers on the pinned cohort
 `tools/planner/runs/2026-09-15-cohort.txt`, and they are the range WP15's
 whole-loop dry run is measured against (`context/process/decisions.md`,
 2026-09-15 19:25: one cohort, nothing else). Pulled from the two persisted
 run reports named below, not from memory.
+
+**Dated, 2026-09-15, before the move off Instantly.** The last row's "zero
+`route:campaign_failed_preflight`" reflects the 57 Instantly inboxes live
+that day; it is not a Smartlead number. The range stays the acceptance bar
+because it measures the planner/dispatch logic, not the provider. See
+`e2e-tests.md`'s WP15 sections for the Smartlead dry runs measured against
+it, including the clean re-run that reached this same 25 → 100 → 82 shape.
 
 | Stage | Arrived | Passed | Stopped | Top stop reasons |
 |---|---|---|---|---|

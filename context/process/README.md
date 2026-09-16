@@ -12,12 +12,12 @@ should become), because the two are easy to confuse and the gap is the work.
 
 | # | Section | File | State today |
 |---|---|---|---|
-| 1 | CRM schema | `01-crm-schema.md` | built; five fields still missing for the sweep |
-| 2 | Find people | `02-find-people.md` | measured on 50 accounts, not built as a tool |
-| 3 | Ingest people | `03-ingest-people.md` | built, 20 tests, ~85% of the designed state |
-| 4 | Decision layer | `04-decision-layer.md` | dispatch and pre-flight built; account picker, slices, sweep designed |
-| 5 | Personalize | `05-personalize.md` | rules built as skills, run by hand four times; tool designed |
-| 6 | Instantly, the dispatch | `06-instantly-dispatch.md` | built; capacity and lead-cap checks, seed step and write-back designed |
+| 1 | CRM schema | `01-crm-schema.md` | built; all sweep fields live; enrollment gained provider fields 2026-09-16 (`status-board.md` §1) |
+| 2 | Find people | `02-find-people.md` | built (`tools/finder/`), live on 25-account batches (`status-board.md` §2) |
+| 3 | Ingest people | `03-ingest-people.md` | built, ledger-backed, 44+ tests (`status-board.md` §3) |
+| 4 | Decision layer | `04-decision-layer.md` | built (`tools/planner`); routing reads Smartlead ids from column K (`status-board.md` §4) |
+| 5 | Personalize | `05-personalize.md` | built (`tools/research`); discover blocked on Exa credits (`status-board.md` §5) |
+| 6 | Instantly, the dispatch | `06-instantly-dispatch.md` | built; sending runs on Smartlead through the provider layer since 2026-09-16, Instantly kept for history only (`status-board.md` §6, `10-smartlead-migration.md`) |
 | 8 | The whole loop, run end to end | `08-whole-loop-run.md` | the WP8 chain, funnel table, the go gate |
 | 10 | Smartlead migration | `10-smartlead-migration.md` | provider layer, the six packages WP10–WP15, cutover checklist; sending runs on Smartlead from 2026-09-16 |
 | 9 | Operating the loop as an agent | `09-agent-operator.md` | how a Claude Code swarm runs the day: `workflows/daily-loop.js`, batches of 25 until the KPI |

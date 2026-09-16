@@ -23,7 +23,7 @@ it with `python3 -m http.server 8787 --directory docs`.
         │
         ▼
   DISPATCH  ───────────────────────   route → nominate → push
-        │   ├─ email lane    segment level, autonomous  → Instantly
+        │   ├─ email lane    segment level, autonomous  → sending provider
         │   └─ LinkedIn lane person level, you approve  → HeyReach   (designed)
         ▼
   EXECUTION  ──────────────────────   webhooks land, Attio updates, enrollments close
@@ -40,6 +40,13 @@ it with `python3 -m http.server 8787 --directory docs`.
 > (`live = TRUE`), the only run-time judgment is the L3/L4 hook, and every
 > tool obeys the ledger law in `process/e2e-tests.md`. Read `process/README.md`
 > first; this file still describes the built plumbing accurately.
+
+> **Sending provider, 2026-09-16.** Everywhere below that names Instantly as
+> the destination of the email lane, the routing-id contract, or the webhook
+> source, that is the mechanism this file documents (dispatch stages,
+> campaign ids, event ingress), not today's vendor. The live sender is
+> Smartlead; Instantly receives no write of any kind again (`decisions.md`,
+> rule 12; `process/10-smartlead-migration.md`).
 
 ## 2 · The four systems and who decides what
 
@@ -218,13 +225,14 @@ per campaign:
 Question 4 is the only reason this step needs a model at all. Everything
 mechanical was extracted into code deliberately.
 
-It returns **Instantly campaign ids** — the one stable contract. Notion
-structure never enters the code, so it can be restructured freely.
+It returns **provider campaign ids**, the one stable contract (Instantly
+historically; Smartlead from 2026-09-16, `process/10-smartlead-migration.md`).
+Notion structure never enters the code, so it can be restructured freely.
 
 ### execute — the rules code enforces
 
 ```
-validate ids against Instantly       unknown ids leave their segment queued
+validate ids against the provider     unknown ids leave their segment queued
 even split across several ids        an A/B test, not an ambiguity
 re-touch block                       nobody re-enters a use case they've had
 missing-variable guard               short leads held, counted, re-routed later
@@ -302,7 +310,7 @@ for a different persona, and the same person can be in both at once. Only
 | Selection | everything eligible | agent nominates, **you approve** |
 | Autonomy | autonomous after trial | gate is permanent |
 | Target | all six personas | CEO/COO of large PM firms |
-| Pacing | Instantly | HeyReach |
+| Pacing | Smartlead (Instantly historically) | HeyReach |
 
 The campaign's **Channel** field in Notion picks which API gets the push.
 Nothing else in code needs to know.
@@ -324,12 +332,19 @@ quarter.
 
 ## 8 · Execution — what comes back
 
-`tools/ingest/events.py`; flowchart tab 10. **Built and live for both providers.**
+`tools/ingest/events.py`; flowchart tab 10. **Built and live for all three providers.**
 
 ```
 POST /api/webhook?source=instantly&k=<secret>
 POST /api/webhook?source=heyreach&k=<secret>
+POST /api/webhook?source=smartlead&k=<secret>
 ```
+
+**2026-09-16.** Smartlead deliveries are the live path (Instantly gets no
+further traffic). Ingress is the Vercel proxy shown above
+(`tools/web-uploader/api/webhook.ts`) invoking the Lambda by name; the
+Lambda's own Function URL is blocked account-wide and is not a reachable
+target on its own.
 
 Handled **inline, not as a job** — a webhook wants a fast 200 or the sender
 retries. One event is a handful of Attio calls with no preload, ~1.5s.
@@ -448,13 +463,18 @@ A caller who forgets gets a no-op, not a surprise mutation of 20,000 records.
 | Campaign queue | **Live** |
 | Dispatch — prepare/execute | **Built · deployed · verified end to end** |
 | Variables + missing-variable guard | **Built · deployed** |
-| Event ingress — Instantly + HeyReach | **Built · deployed · webhooks registered** |
+| Event ingress — Instantly + HeyReach + Smartlead (2026-09-16, live path) | **Built · deployed · webhooks registered** |
 | Queue refill | Designed (tab 11) |
 | LinkedIn VIP lane | Designed (tab 8) |
 | Deal auto-create on positive reply | Not started |
 | HeyReach historical backfill | Not started |
 
 ### To actually run it
+
+> **Superseded, 2026-09-16.** Item 1 below is the pre-migration snapshot (8
+> Instantly campaigns). Today there are 35 campaigns configured in Smartlead
+> waiting on mailboxes from Jay, not on an Instantly assignment
+> (`process/jay-mailbox-handoff.md`, `process/10-smartlead-migration.md`).
 
 1. **Assign mailboxes** to the 8 Instantly campaigns — all currently have
    `email_list = []`, so nothing can send

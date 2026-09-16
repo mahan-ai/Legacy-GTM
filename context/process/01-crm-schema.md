@@ -64,12 +64,13 @@ of `tools/ingest/CLAUDE.md` (write gotchas), `history/status.md` (state).
 |---|---|---|---|---|
 | **person**, company | reference | | dispatch | who and where |
 | **campaign_name**, **instantly_campaign_id** | text | e.g. `PM/2026-09/podcast-invite` | dispatch | re-entry block keys on the last token of the name (the use case) |
-| **enrolled_date** | date | | dispatch, **before** the Instantly push | the memory screening trusts |
-| **outcome** | select | Active, Completed - no reply, Replied - positive, Replied - negative, Bounced, Unsubscribed, Paused, Meeting booked | event ingress | sequence lifecycle; Completed is what should start the cooldown |
-| interest_status | select | Interested, Meeting booked, Meeting completed, Won, Not interested, Wrong person, Lost, Out of office | event ingress | Instantly's lead label |
+| **enrolled_date** | date | | dispatch, **before** the sending-provider push (Instantly historically, Smartlead today) | the memory screening trusts |
+| **outcome** | select | Active, Completed - no reply, Replied - positive, Replied - negative, Bounced, Unsubscribed, Paused, Meeting booked, **Never sent** | event ingress; **`Never sent` written by `Dispatcher`'s rollback** | sequence lifecycle; Completed is what should start the cooldown; `Never sent` closes an enrollment whose push failed at the provider (added WP15, 2026-09-16) so screening and the planner's `tried_use_cases` ignore it, and `account_state.account_view()` does not count it toward In sequence |
+| interest_status | select | Interested, Meeting booked, Meeting completed, Won, Not interested, Wrong person, Lost, Out of office | event ingress | the sending provider's lead label |
 | emails_sent, opens, clicks, replies, step_reached | number / text | | event ingress | engagement counters |
 | first_sent, last_contacted, replied_date, ended_date | date | | event ingress | timeline |
 | channel | select | Email, LinkedIn | dispatch | lane medium |
+| **provider** | text | e.g. `smartlead`, `instantly` | dispatch, at enrollment time (added WP15, 2026-09-16) | which sending-provider adapter wrote this row; lets a mixed history (Instantly rows, Smartlead rows) be told apart without guessing from which id column is populated |
 | instantly_lead_id, sending_inbox, heyreach_campaign_id, **smartlead_lead_id, smartlead_campaign_id** | text | | event ingress | provider keys. The two Smartlead columns sit beside their Instantly counterparts — same type, same writer, nothing renamed and no history moved. Documentation only here: the attribute itself is created by `tools.ingest.schema apply --apply` (WP15), not by this page |
 
 Event → field map (`tools/ingest/events.py`): `email_sent` → person.last_contacted, contact_status=In sequence, enrollment.emails_sent/first_sent · `email_bounced` → email_verification=Invalid, contact_status=Bounced, outcome=Bounced · `reply_received` → last_replied, replies · `lead_interested / not_interested / meeting_booked` → contact_status + interest_status + outcome · `lead_unsubscribed` → do_not_contact=true, outcome=Unsubscribed · `campaign_completed` → outcome=Completed - no reply, ended_date.

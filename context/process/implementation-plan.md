@@ -8,6 +8,13 @@ from ~200 dispatched a day. Goal: **every node on
 the board reads Built, proven by one real 25-account batch that runs end to
 end, balanced at every stage, and then by a daily cadence of such batches.**
 
+> **2026-09-16.** WP0–WP9 below are complete (`loop-ledger.md`); every
+> mention of "Instantly" in this plan (pushes, config, campaigns) describes
+> the mechanism as it stood when the plan was written, still built the same
+> way today through `provider.py`. The sending provider is now Smartlead
+> (WP10–WP15, `10-smartlead-migration.md`); Instantly receives no write of
+> any kind again (`decisions.md`, rule 12).
+
 ## 0 · Principles the plan follows
 
 1. **The law comes first.** The ledger and report files exist before any new tool, so no new tool can be built leaky.

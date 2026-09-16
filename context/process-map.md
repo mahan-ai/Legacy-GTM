@@ -22,25 +22,30 @@ are the territory. Companions: `system.md` (architecture),
 flowchart LR
   FA[Find accounts<br/>MEASURED] --> CRM[(Attio<br/>BUILT)]
   PL[Planner sheet<br/>demand per lane] --> SEL
-  CRM --> SEL[Select accounts + people<br/>DESIGNED]
-  SEL --> FP[Find people<br/>MEASURED]
+  CRM --> SEL[Select accounts + people<br/>BUILT]
+  SEL --> FP[Find people<br/>BUILT]
   FP --> ING[Ingest<br/>BUILT]
   ING --> CRM
   CRM --> GATE[Gate: pre-flight<br/>BUILT]
-  SEL --> HOOK[Research + hook<br/>L3/L4 only, LLM<br/>manual today]
+  SEL --> HOOK[Research + hook<br/>L3/L4 only, LLM<br/>BUILT, Luka reviews manually]
   HOOK --> GATE
   GATE --> SEND[Enroll, push, dequeue<br/>BUILT]
-  SEND --> INST[Instantly]
+  SEND --> INST[Smartlead<br/>2026-09-16]
   INST --> EV[Events back<br/>BUILT]
   EV --> CRM
   EV --> HUM[Human: replies]
-  CRM --> SWEEP[3-week sweep<br/>account state<br/>DESIGNED]
+  CRM --> SWEEP[3-week sweep<br/>account state<br/>BUILT]
   SWEEP --> SEL
   SEND --> PL
 ```
 
 The loop closes in two places that the whiteboard originally lacked: events
 change account state, and the 3-week sweep returns accounts to Select.
+
+**2026-09-16.** Node states above are current against `status-board.md`
+(read there for per-node detail); `SEND --> INST` is drawn as `Instantly` in
+the original whiteboard shape, but the live sender is Smartlead. Instantly
+receives no write of any kind again (`decisions.md`, rule 12).
 
 ---
 
@@ -80,7 +85,8 @@ Fields the loop depends on: company `domains`, `linkedin`, `niche`,
 `seniority`, `email_verification` (Verified / Invalid; **needs a third
 "catch-all, unconfirmed" state**), `outreach_track`, `outreach_hook`,
 `outreach_evidence`, `do_not_contact`, `contact_status`; enrollment
-`campaign_name`, `instantly_campaign_id`, `outcome`, dates.
+`campaign_name`, `instantly_campaign_id` (history), `smartlead_campaign_id`,
+`smartlead_lead_id`, `provider` (added 2026-09-16), `outcome`, dates.
 
 **Gotchas that cost us data** (all in `tools/ingest/CLAUDE.md`): PUT by id
 ignores name components (PATCH + `full_name` required); `record_id $in` fails
@@ -188,7 +194,7 @@ zero dupes; 20 tests pass. Full station table in `history/session-log-2026-09.md
 | 6 | Cap and slice: 4 active per account, one per slice, other lanes excluded | DESIGNED; only one-per-company-per-run exists | no |
 | 7 | Campaign gate (`preflight.py`): exists, status, delays `[3,5,0]`, `bcc_list`, senders, copy | BUILT | yes |
 | 8 | History: use cases tried, campaigns in | BUILT | yes; re-entry blocked by the campaign name's last token |
-| 9 | Lead gate: verified email, single first name, one per company, not in any Instantly campaign, ICP, hook present | BUILT | yes; batch 4: 10 checked, 0 held |
+| 9 | Lead gate: verified email, single first name, one per company, not already in a live campaign (`preflight:in_campaign`, provider-neutral since 2026-09-16, covers Smartlead, was Instantly-only), ICP, hook present | BUILT | yes; batch 4: 10 checked, 0 held |
 | 10 | Assign, even split, re-touch rule | BUILT | yes, pure function |
 | 11 | Research + hook, L3/L4 | skills + Sonnet swarm, manual | LLM, by design |
 | 12 | Enroll row → push → dequeue | BUILT | yes; batch 4: 10 pushed, 116 s, 0 post-push fixes |
@@ -235,6 +241,11 @@ for empty evidence packs. Projected ~5k tokens per hook; 300 leads in ~25 min.
 
 ## 7 · Instantly — BUILT, config invariants enforced
 
+**2026-09-16.** This section is the Instantly-era record of these config
+invariants and fleet numbers; the code enforcing them still runs unchanged,
+now through `provider.py`, and the live sending provider is Smartlead
+(`process/10-smartlead-migration.md`). Instantly receives no further writes.
+
 Campaigns: `PM/2026-09/podcast-invite` Active (29 leads, 2 replies),
 `PM/2026-09/advisor-invite` Paused, 8 sales campaigns in Draft with no
 mailboxes. Fleet: 225 inboxes, 29 domains, ~1,839 sends/day. Lead cap 18,712
@@ -279,15 +290,17 @@ main loop picks it up. Bench under 4 → finder runs for that account only.
 
 ---
 
-## 10 · Planner — sheet exists, integration DESIGNED
+## 10 · Planner, BUILT (2026-09-16, was DESIGNED on 09-14)
 
 `Outreach Planner` (sheet `1kQGmoW1n1RA4n_nzf9867MzVTI272-hhx_TMU48no90`):
-monthly tabs with P/E per lane per day; `Campaigns` tab (name, Instantly id,
+monthly tabs with P/E per lane per day; `Campaigns` tab (name, Instantly id
+in column B as history, Smartlead id in column K as the live routing key,
 niche, sub-niche, level, persona, size, use case, required vars, live);
-`Instantly Capacity`. Known issues: podcast and advisor campaigns missing from
-the tab; `Employee_range` typos on 7 rows; all rows `live = FALSE`.
+`Instantly Capacity`. The known issues listed on 09-14 (missing podcast/advisor
+rows, all rows `live = FALSE`) are resolved: 35 rows, all live, 35/35 routed
+(`status-board.md`).
 
-Desired: Select reads P and the Campaigns tab; Send writes E.
+Built: Select reads P and the Campaigns tab (`tools/planner`); Send writes E.
 
 ---
 
