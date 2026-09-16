@@ -452,3 +452,128 @@ mega-metro pilot's 47%**. Vegas and Nashville slices ran thick with realtors,
 vendors, and single-community apartment sites. 715 domains (24%) bounced as
 unreachable — mostly Cloudflare — a browser-retry pool that's still unspent.
 Dataset of record: `research/data/tam-maps-tranche1-2026-09-09.csv`.
+
+## 09-14 · The outbound loop, decided in one sitting and built the same day
+
+- Luka's grill answered every open question (lane volume, the account/reply/
+  slice rules, vendor spend, swarm authority) in one sitting; folded into the
+  build plan and committed together (`bc16cd5`).
+- The loop ledger was created as the build loop's memory outside any session,
+  the thing every step reads before acting and appends after (`d5cbf73`);
+  work-package specs for waves 2 and 3 followed (`2288e61`).
+- Wave 1 shipped in parallel: WP2 schema (`sweep_state`, `catch_all`, `slice`,
+  `bench`, `hook_status` and the enrollment event fields created in Attio, 31
+  schema tests plus 20 ingest tests green, `eac75fb`); WP6a Instantly setup
+  (campaign config, a shared sender pool across 224 inboxes, lead exports,
+  Campaigns tab hygiene, `a972fcf`), during which the gate surfaced an
+  incident: an `email_list` PATCH had paused both live campaigns without ever
+  restoring status; WP1 "the law" (ledger, reasons, a run report on every
+  station, 33 tests, fixture dry run balanced, `774a883`).
+- Wave 1 closed and pushed; wave 2 (WP3 finder, WP4 ingest, WP7 research)
+  launched the same night, spilling past midnight into 09-15.
+
+## 09-15 · 35 campaigns live, batches capped at 25, Instantly hits its ceiling
+
+- Wave 2 closed: WP3 finder (roster, rank, convention, three finders, verify;
+  88 tests), WP4 ingest modifications, and WP7 research plus a content copy
+  draft, all in one commit (`7329273`); WP7's acceptance run stopped on Exa
+  `NO_MORE_CREDITS`, given its own stop reason the same day (`d6ab993`).
+- Non-PM lead cleanup: 11 Instantly campaigns exported (18,083 leads) then
+  15,190 leads deleted, three PM-named lists kept by name (`b3de050`,
+  `2ff4cfd`, and the completed run reported later at 11:37, `9c5e0fa`).
+- `campaign_reconcile.py` built: the Campaigns tab reconciled against
+  Instantly, 10 renames plus 25 creates, ids written back, a routing e2e test
+  added (`978cc29`); the tab became the campaign authority for setup and
+  cleanup (`28d7459`). By day's end all 35 rows were live per Luka's
+  authority, with content copy loaded into the three content campaigns and
+  routing checked 35 of 35 (`4404027`, `38c8db0`).
+- Decision: **batches of 25 accounts, no more**, the daily KPI stays the
+  target but the loop runs in capped batches until each lane's E reaches its
+  P; enforced as a CLI refusal in the finder and planner (`ba9b18c`). The
+  operator was named as a Claude Code session running a Sonnet/Opus swarm
+  through `workflows/daily-loop.js` and `workflows/hook-swarm.js`
+  (`0340bb1`).
+- **Blocker, Apify:** the org's Starter plan cap (`maxMonthlyUsageUsd` 100)
+  disabled every Actor mid-batch; Luka upgraded to Scale ($199/mo) and the
+  finder resumed (ledger 09-15 13:45 and 14:25; no separate commit).
+- Root cause fixed: `rank._select_approach` had been defaulting every person
+  to the `sales` slice with no demand file, and ingest trusted any non-empty
+  CSV slice; the finder now emits function/level only and ingest derives the
+  approach itself (`1a4e174`). A Draft campaign was wrongly treated as a
+  pre-flight failure; it now flags `draft_needs_activation` and reports
+  `needs_activation` for the go step instead (`3c342ab`).
+- The push guard's required variables were checked against Attio's slugs
+  instead of the lead payload Instantly actually receives; fixed to the
+  union of the tab's vars and what the copy uses, with a `location` alias
+  (`5e0deb9`, `0cac808`). The old one-per-company rule was replaced with an
+  account cap (up to 4 per account, distinct slices) (`bae8b9d`).
+- The catch-all detector had zero true positives: it trusted the wrong
+  vendor's accept-all flag. Rewritten to decide catch-all only by `vulnv`'s
+  garbage-address control; the cohort's five flagged companies were false
+  positives, corrected (`a9b7270`).
+- WP7 acceptance was redefined as a quality gate (every stage balanced, the
+  judge passes, openers stay distinct, no company named) rather than exact
+  reproduction of a prior batch, and passed 10 of 10 (`92059f9`).
+- **Live push failed at Instantly.** The cohort's first `--apply` push (94 in
+  batch, 81 routed, 55 passed pre-flight) returned 403 "Lead limit reached"
+  on every lead (`697433f`, `24b5efd`). Diagnosis: the workspace's outreach
+  plan was a **Free Trial**, capped at 250 leads total, not the paid
+  25,000-lead plan the guard assumed. A write-back bug that had credited 8
+  sends and moved 7 accounts to "In sequence" despite zero pushes was found
+  and reverted the same night (`8cf171d`, fixed later at `93f6d6a`).
+- Side research into outreach platforms recommended staying on Instantly's
+  Hypergrowth plan ($97/mo); Luka rejected it over a separate wrongful $400
+  charge and chose to leave Instantly for Smartlead instead (decision carried
+  into 09-16, research in `context/research/outreach-platforms-2026-09-16.md`).
+
+## 09-16 · The Smartlead migration, built end to end, cutover blocked on mailboxes
+
+- Migration designed the same night: 72 Instantly touchpoints across 16
+  files, six work packages (WP10 to WP15) behind a `SendingProvider`
+  Protocol (`f41b450`); Luka supplied the Smartlead API key and chose Pro
+  ($94/mo, 30,000 contacts) with plain text over the unsubscribe link.
+- WP10 provider layer: `provider.py` plus `InstantlyProvider`, 59 tests, a
+  parity dry run matching the pre-refactor behaviour field for field
+  (`c8ed03a`).
+- WP11 `SmartleadProvider`: 33 to 38 tests, a live smoke campaign resolving 8
+  of 14 open API questions (rename via settings, the delay inversion,
+  25 custom fields, rate limit 200/window) (`6a495b9`). A follow-up probe on
+  a throwaway campaign proved A/B variants write as `seq_variants` with
+  `variant_distribution_type: MANUAL_EQUAL` (`0cf193d`).
+- WP12, the 35 campaigns: a copy-doc parser (56 tests, `3c020a6`) and an
+  extended `campaign_reconcile.py`. First apply created all 35 but the
+  schedule write failed on a missing `days_of_the_week` (`2462eeb`); fixed,
+  plus a same-name adopt path (`match:adopted_by_name`) so a second apply
+  never duplicates (`eaa31d8`). Adopt-and-configure run: 35 of 35, ids in
+  column K, verify stops only on the empty sender list (`e4c4a6d`). Routing
+  and configuration were split into two verdicts, `--routing-only` added,
+  selftest 223 ok (`cdfc009`).
+- WP13 fleet: `fleet.py` (connect, warm, BCC, report, OAuth status), 31
+  tests, shared pool and staggered schedules wired into
+  `instantly_setup --provider smartlead` (`fc4a013`); apply against 0
+  mailboxes stops all 35 at `setup:no_active_senders`, waiting on Jay.
+- WP14 webhooks: the Lambda route, HMAC verification when a secret exists,
+  `X-Request-Id` dedupe, event normalisation, and the completion sweep
+  (`10b9d50`, `f36a18f`). The Lambda's own Function URL turned out to be
+  blocked account-wide (403 before invoke); ingress moved to the Vercel
+  proxy already used by Instantly and HeyReach, smoke 4/4, subscription
+  `855794` repointed (`7293e09`, live commit that day).
+- WP15 cutover: `.env` actually flips `SENDING_PROVIDER=smartlead` (a review
+  caught that the flag had never been written, which would have breached
+  "no writes to Instantly" on the next live batch); Attio gains
+  `Never sent` as an enrollment outcome; a failed push now rolls back in the
+  same run instead of leaving a stuck enrollment (`f3dc4e9`).
+- Cohort repair: the 09-15 Instantly failure had left 55 enrollments stuck
+  and 22 of 25 cohort accounts wrongly aged into "In sequence"; closed as
+  `Never sent` and released, 37 selftest checks (`1482bab`); `account_state`
+  taught to ignore `Never sent` rows, 12 tests (`9406cab`); the planner's
+  fill logic likewise (`03a3c0d`). Cohort re-plans back to the WP8 baseline:
+  25 accounts, 100 filled, 82 routed.
+- The go checklist became a tool: `python3 -m tools.ingest.cutover`, ten live
+  items with an owner each; today 5 ok, 3 blocked on Jay, 2 blocked on Luka
+  (`014a324`). Hand-off report written and pushed (`b79f854`).
+- Luka's pilot plan: cancel the dry e2e run, set up Smartlead mailboxes
+  first, then push exactly 10 leads at US morning before the rest of the
+  cohort follows. `dispatch --max-push 10` and a matching `daily-loop.js`
+  argument were added, 5 cap tests (`b1dfd4b`), plus a step-by-step pilot
+  runbook (`70bceee`).

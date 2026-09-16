@@ -286,3 +286,133 @@ wants to know what the business is.
 4. **Reply to Bridget Goncalves** (Luka) — the only live conversation.
 5. **Fix the Campaigns tab** — the two live campaigns are missing from it, and
    seven rows carry `Employee_range` typos (11-251 … 11-257 for 11-250).
+
+---
+
+## 10 · The outbound loop, decided and built, then a forced migration off Instantly (09-14 → 09-16)
+
+Two and a half days that answered every open product question in one sitting,
+built the whole daily-sending machine on top of the answers, pushed a first
+live batch, watched Instantly refuse it outright, and rebuilt the entire
+sending layer on Smartlead in about a day. Written 2026-09-16 from
+`decisions.md`, `loop-ledger.md`, `10-smartlead-migration.md`, and the git
+log; every number below traces to one of those or to a run report under
+`tools/*/runs/`.
+
+### What was asked
+
+Luka answered every TBD on the status board (lane volume, the account and
+reply rules, vendor spend, swarm authority) in one grill session on 09-14, then
+told the swarm to build the whole outbound loop against those answers and run
+the daily loop as a Sonnet/Opus swarm operator, not a human clicking buttons.
+Later, once Instantly refused to send, he told the swarm to migrate the
+sending layer to Smartlead without changing anything upstream of dispatch.
+
+### What was built
+
+- The full outbound loop: schema fields for sweep state and catch-all
+  (WP2), the ledger and run-report law on every station (WP1), the finder's
+  roster/rank/convention/verify chain (WP3), ingest's write and queue stage
+  (WP4), the planner's demand/pick/fill/route stages with a daily-KPI loop
+  (WP5), pre-flight gates and event write-back (WP6), a five-station research
+  pipeline for cheap personalised hooks (WP7), and `campaign_reconcile.py`
+  putting all 35 Campaigns-tab rows live in Instantly first, then in
+  Smartlead.
+- The whole Smartlead migration (WP10 to WP15): a `SendingProvider` Protocol
+  with `InstantlyProvider` behind it and zero behaviour change, a
+  `SmartleadProvider` covering the full surface, the 35 campaigns recreated
+  and adopted, the mailbox fleet tool, the webhook route with event
+  normalisation and a completion sweep, and the cutover flag plus a go
+  checklist tool.
+- The pilot cap: `dispatch --max-push N` so the first live day can be exactly
+  10 leads before the rest of the cohort follows.
+
+### What broke, and how it was fixed
+
+- **Instantly's lead cap.** The cohort's first live push (55 leads past
+  pre-flight) came back 403 "Lead limit reached" on every single one. Root
+  cause: the workspace's outreach plan was a **Free Trial** capped at 250
+  leads total, not the 25,000-lead paid ceiling the guard had assumed. There
+  was no paid sending plan to retry against. This is the event that forced
+  the Smartlead migration.
+- **Findymail's 403 misread as a credit refusal.** The finder's vendor calls
+  carried no real User-Agent or Accept header; Findymail's Cloudflare front
+  door returned a bare 403 that the code treated as "out of credits" when it
+  was actually being blocked as a bot. Fixed by sending a real User-Agent and
+  Accept on every vendor call, and by treating a bare 403 as an error rather
+  than a credit refusal (`cdd15e2`).
+- **Exa cost per hook ran high.** Adaptive caps were added: 3 results per
+  search, 3 searches per person, early stop after two strong hits, and a
+  one-way downshift to 2 results once the running average passes $0.20 a
+  person. Every research report now states cost per person.
+- **Smartlead's multi-variant write shape was undocumented and wrong twice.**
+  The first attempt sent the GET response's field name (`sequence_variants`)
+  and a bare `variant_label`; both 400'd. A probe on a throwaway campaign
+  proved the write shape is `seq_variants` plus
+  `variant_distribution_type: MANUAL_EQUAL`.
+- **Schedule writes needed `days_of_the_week`.** The first campaign-creation
+  apply created all 35 campaigns and then failed every schedule write with
+  400 `days_of_the_week is required`, leaving 35 campaigns with no id
+  written back. Fixed by adding the field (Smartlead numbers Sunday as 0);
+  read-back verifies through `scheduler_cron_value`.
+- **Adopt-by-name, so a retry never duplicates.** Because the schedule
+  failure above left 35 real campaigns with an empty tab column, the fix
+  above alone would have created 35 more on the next apply. The match stage
+  now adopts an existing same-name campaign when the tab id is empty
+  (`match:adopted_by_name`), and stops on an ambiguous double match rather
+  than guessing.
+- **The Lambda's own Function URL is blocked account-wide.** Every anonymous
+  POST to it returned 403 `AccessDeniedException` from AWS before the
+  function ran, even though a SigV4-signed call reached it fine and the
+  resource policy was correct. Rather than chase an account-level SCP,
+  ingress moved to the Vercel proxy already carrying Instantly and HeyReach
+  traffic.
+- **`deploy.sh`'s environment shorthand.** The `--environment
+  Variables={...}` CLI shorthand breaks on any value containing `=` (the
+  Instantly key ends in base64 padding); the deploy that day used
+  `--environment file://env.json` by hand as a workaround, and `deploy.sh`
+  itself needs the same fix.
+- **A failed push left no way back.** The Instantly rejection above wrote
+  enrollment rows for leads that were never actually sent, and a separate
+  write-back bug credited 8 sends against zero pushes. `Dispatcher` now
+  rolls a failed push back in the same run: the enrollment closes as
+  `Never sent` and the company's prior sweep state is restored unless
+  someone else at that company did get pushed.
+- **`Never sent` had to be invisible to state and planning, not just to the
+  send.** Without a fix, `account_state.account_view()` and the planner's
+  `fill.tried_use_cases` would have read those closed-but-never-sent
+  enrollments as real activity, locking 22 of the cohort's 25 accounts out
+  until the 7-day window passed on its own. Both were taught to ignore any
+  enrollment whose outcome is `Never sent`; the cohort re-plans to the WP8
+  baseline (100 filled, 82 routed) once they were fixed.
+
+### Decisions taken
+
+- Batches of 25 accounts, no more; the daily KPI is still the target, batches
+  repeat until each lane's E reaches its P.
+- Catch-all decided only by `vulnv`'s garbage-address control, after the old
+  detector was found to have zero true positives.
+- Research acceptance redefined as a quality gate (every stage balanced, the
+  judge passes, distinct openers, no company named) rather than exact
+  reproduction of a prior batch.
+- Leave Instantly for Smartlead entirely; Instantly is kept for history only,
+  no further writes of any kind.
+- Smartlead plan: Pro ($94/mo, 30,000 contacts); plain text over the
+  one-click unsubscribe link (mutually exclusive on Smartlead, permanent per
+  campaign).
+- The first live day is a 10-lead pilot at US morning, not the full cohort
+  batch; the rest follows only if the pilot looks good.
+
+### Spend
+
+- **09-15: about $60** for roughly 455 emailable contacts, across Findymail
+  (356 credits), Anymailfinder (20), Prospeo (~24), Apify ($10.93), and Exa
+  (~$26), the last being the line that was subsequently capped.
+- **09-16: no vendor spend.** No finder or research runs; Smartlead Pro
+  ($94/mo) is the only new recurring cost, already active.
+
+### What's next
+
+Mailboxes from Jay, the cutover go from Luka, `SLACK_WEBHOOK_URL`, and a key
+rotation are the only things standing between the current state and the first
+real send. Full resume order in `status.md`.

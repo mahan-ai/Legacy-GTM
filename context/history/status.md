@@ -1,142 +1,150 @@
-# Where we are — verified 2026-09-09
+# Where we are, verified 2026-09-16
 
 The doc to open after a gap. What is live right now, what changed, and what to
-do next. Every state claim below was checked against Attio, Instantly, or the
-running services today — not recalled.
+do next. Every state claim below traces to `decisions.md`, `loop-ledger.md`,
+`10-smartlead-migration.md` section 6, `status-board.md`, the two-day git log,
+or a run report under `tools/*/runs/`, not to memory.
 
-**One-line answer: the machine is built, filled, and sending; the constraint is
-now research throughput and L3/L4 supply, and the daily planner that would turn
-a demand number into a batch is designed but unbuilt.**
+**One-line answer: the machine is built and tested on Smartlead. 35 campaigns
+are live as drafts with tab ids. Webhook ingress is live via the Vercel proxy.
+Cutover code is done. Production start waits on mailboxes from Jay's platform
+and Luka's go. A 10-lead pilot is planned at US morning, then the rest.**
 
-Companions: `../process/README.md` (the build design, current vs designed per node) · `system.md` (how it works) · `timeline.md` (the complete record) ·
+Companions: `../process/README.md` (the build design, current vs designed per
+node) · `system.md` (how it works) · `timeline.md` (the complete record) ·
 `session-log-2026-09.md` (this month in detail) · `build-log.md` (what each
 piece cost to learn) · `flowcharts.html` (the diagrams).
 
 ---
 
-## 1 · The arc in four sentences
+## 1 · What is live right now
 
-**August built the machine** — six ingest stations, dispatch, event ingress,
-all deployed — and then discovered it had ~11 sendable people to work on.
-
-**Early September filled it** — a TAM mass pull plus a classification swarm put
-1,033 verified ICP accounts into Attio, and owner-operators were brought into
-the ICP as a sub-niche rather than excluded.
-
-**Mid September sent through it** — three podcast batches and one advisor
-batch, which surfaced two silent defects (Instantly's step-delay semantics, and
-cross-lane double enrollment) that a pre-flight gate now makes impossible.
-
-**Now the bottleneck has moved twice over**: not sending, not dispatch, but the
-cost of researching a personalised hook and the thinness of the L3/L4 pool.
-
----
-
-## 2 · What is live right now
+**Smartlead (the sending provider as of `.env`'s `SENDING_PROVIDER=smartlead`)**
 
 | Thing | State |
 |---|---|
-| `PM/2026-09/podcast-invite` | **Active** · 29 leads · 30 contacted · **2 replies** · 0 bounces |
-| `PM/2026-09/advisor-invite` | **Paused** after the 09-07 incidents · 2 leads |
-| 8 sales campaigns (Leasing / Maintenance / Ops) | **Draft**, still no mailboxes assigned |
-| Lambda `gtm-ingest` | Active |
-| Vercel `gtm-ingest.vercel.app` | 200 · `/api/health` OK |
-| Instantly + HeyReach webhooks | Registered and active |
-| Attio `campaign_queue` | 2,817 entries |
-| Ingest test suite | **20 tests, all passing** |
-| Instantly fleet | 225 inboxes · 29 domains · ~1,839 sends/day |
+| Campaigns | 35 adopted and configured, ids in Campaigns tab column K, exactly 35 in the workspace, 0 orphans |
+| Copy | Verbatim from the copy review doc, every A/B variant written (`seq_variants` + `MANUAL_EQUAL`), plain text, delays 0/3/8 |
+| Schedule | Mon to Fri, 09:00 to 18:00 America/Detroit, written via `days_of_the_week` |
+| Senders | 0 mailboxes; every campaign stops `setup:no_active_senders` until Jay's mailboxes land |
+| Routing check | `campaign_reconcile --routing-only`: 35 of 35 tab rows correctly named, exit 0 |
 
-**The one live conversation:** Bridget Goncalves replied twice, both times
-asking for the Nairon PM company link rather than the podcast site. Worth
-reading as frame feedback, not just a lead — the invite reads as a media pitch
-and the recipient wants to know what the business actually is.
+**Attio schema**
 
----
+- `campaign_enrollments` carries `smartlead_campaign_id`, `smartlead_lead_id`,
+  `provider` (instantly / smartlead / heyreach), and a new `outcome` option
+  `Never sent`. `schema check`: 12/12 attributes, 26/26 options.
 
-## 3 · The supply picture — the real constraint
+**Lambda and Vercel**
 
-Measured against Attio on 09-09:
+- Lambda `gtm-ingest` redeployed with the WP14 route and the Smartlead/Slack
+  env, but its Function URL returns 403 `AccessDeniedException` on any
+  anonymous call, an account-wide block confirmed by a working SigV4 call.
+- Ingress is the Vercel proxy `gtm-ingest.vercel.app/api/webhook?source=smartlead`
+  (same raw-bytes hop Instantly and HeyReach already use). Smoke 4/4: valid
+  token, dedupe on repeated `X-Request-Id`, wrong token 401, unverifiable
+  signature flagged not rejected.
+- Smartlead's user-level webhook subscription `855794` is live, repointed to
+  the Vercel URL. Auth is token-only until Smartlead documents a signing
+  secret; once `SMARTLEAD_WEBHOOK_SECRET` is set, HMAC is enforced and a
+  bad or missing signature is refused.
 
-| | Count |
-|---|---|
-| ICP-size PM companies (11–250 employees) | 1,893 |
-| People at them | 2,174 |
-| Already enrolled somewhere | 1,345 |
-| **Free and verified** | **782** |
-| of which L4 / L3 / L2 / L1 | **3 / 11 / 95 / 671** |
-| ICP companies holding no free verified person | 1,111 |
+**Operator workflow**
 
-The Outreach Planner sheet asks for 600 sends a day (Podcast 100 · Mentorship
-100 · Sales 200 · Partnerships 100 · Content advice 100). **Every lane is
-supply-bound.** Podcast and mentorship need 200 L3/L4 against 14 in stock.
-Sales needs 200 L2/L3 personas against ~106, almost none in leasing or
-maintenance titles. Only content advice has depth.
+- The operator is a Claude Code session running a Sonnet/Opus swarm through
+  `workflows/daily-loop.js`, in batches of 25 accounts until each lane's E
+  reaches its P. The pinned 25-account cohort for the live test is
+  `tools/planner/runs/2026-09-15-cohort.txt`.
+- `python3 -m tools.ingest.cutover` prints the go checklist any day: today
+  5 items ok, 3 blocked on Jay (mailboxes, warmup, configured campaigns),
+  2 blocked on Luka (`SLACK_WEBHOOK_URL`, the go line itself).
 
-The second constraint sits next to it: **a researched hook currently costs
-~100k tokens and several minutes**, because the orchestrating session does the
-per-lead work. Two thirds of the tokens in a batch are the main session
-re-reading its own context, not the researchers.
+**Instantly**
 
----
-
-## 4 · What changed since 08-31
-
-| Change | Effect |
-|---|---|
-| TAM mass pull + classification swarm | 1,033 verified ICP accounts imported |
-| Owner-operators moved **into** the ICP as a sub-niche | Doubled the addressable account base |
-| `target_level` L1–L4 on people, regex-first | Lane routing became possible |
-| ICP gate (`qualify.py` + `icp.json`) | Queue holds only in-ICP people; 597 out-of-band entries swept |
-| **`preflight.py`**, runs inside every `execute` | Campaign and lead checks; cross-lane collisions now impossible |
-| Size-aware reads (`by_ids`, `referencing`, preload threshold) | Dispatch 10 min → ~2 min; ingest 10 rows in 113 s |
-| Name components written on create (PATCH semantics) | No more "Mitch Walters," in the greeting |
-| Three copy skills (`human-copy`, `outreach-hooks`, `google-docs-crm`) | Batch 4 passed review with zero rewrite rounds |
-
-Full narrative and evidence: `session-log-2026-09.md`.
+- Left as the sending provider on 09-15 after its Free Trial lead cap (250
+  leads, not the 25,000-lead paid ceiling the guard assumed) refused every
+  lead in the cohort's live push. Kept for history only, no further writes of
+  any kind (rule 12 in `context/process/README.md`).
+- 57 SMTP inboxes still connected; 147 Microsoft 365 inboxes were deleted from
+  the tenant on 09-11 (restorable to about 10-11, not pursued for Smartlead).
+  15,190 non-PM leads were deleted across 11 campaigns, exported first to
+  `context/research/data/instantly-exports/`.
 
 ---
 
-## 5 · What's built vs what isn't
+## 2 · What changed in the last two days
 
-| Stage | State |
-|---|---|
-| Ingest — 6 stations | **Built · deployed · in daily use** |
-| ICP gate | **Built · swept** |
-| Dispatch — prepare/execute | **Built · rebuilt for size · in daily use** |
-| Pre-flight gate | **Built · runs inside every execute** |
-| Event ingress — both providers | **Built · deployed** |
-| Copy system (3 skills) | **Built · calibrated over 4 batches** |
-| Account supply (TAM pull, classification) | **Repeatable: pull → dedupe → swarm → bank ran twice** (mega-metro wave 09-08, mid-metro tranche 1 09-13) |
-| **`tools/planner/`** — daily order → batch | **Designed, not built** |
-| **`tools/research/`** — cheap hook pipeline | **Designed, not built** |
-| Account restock mechanism | **Designed, not built** |
-| Hive agent calling the tools | Specced, never registered |
-| Deal auto-create on positive reply | Not started |
+- **09-15, Instantly hit its ceiling.** The cohort's first live push (94 in
+  batch, 81 routed, 55 passed pre-flight) returned 403 "Lead limit reached"
+  on every lead: the workspace's outreach plan was a Free Trial with a
+  250-lead cap, not a paid plan. Luka decided to leave Instantly for
+  Smartlead the same night (research verdict in
+  `context/research/outreach-platforms-2026-09-16.md`).
+- **The whole Smartlead migration, WP10 to WP15, built in about a day.**
+  Provider abstraction (`provider.py`), the Smartlead client
+  (`smartlead.py`), the 35 campaigns recreated via an extended
+  `campaign_reconcile.py` (A/B variants, schedule days, adopt-by-name repair),
+  the mailbox fleet tool (`fleet.py`, waits for mailboxes), the webhook route
+  and completion sweep, and the cutover flag plus go checklist. Full detail
+  in `10-smartlead-migration.md` section 6 and `build-log.md`.
+- **Cohort repair.** The failed 09-15 Instantly push had left 55 enrollments
+  stuck and 22 of the cohort's 25 accounts flipped to "In sequence" with no
+  email ever sent. `enrollment_repair --apply` closed those 55 as
+  `Never sent` and released the accounts; `account_state` and the planner's
+  fill logic were both taught to ignore `Never sent` rows. The cohort now
+  plans back to the WP8 baseline: 25 accounts, 100 filled, 82 routed.
+- **The pilot cap.** Luka's plan for the first live day is a 10-lead pilot,
+  not the full batch. `dispatch --max-push 10` and a matching `daily-loop.js`
+  argument were added so the first 10 routable leads push and the rest stay
+  queued, identity kept, ledger balanced.
 
 ---
 
-## 6 · Resume — in order
+## 3 · What is blocked, and on whom
 
-**You, ~10 minutes — these block the planner build**
+**Jay:** mailboxes uploaded into Smartlead (or the credentials CSV per
+`jay-mailbox-handoff.md`). Nothing in fleet configure, warmup, BCC, pool, or
+staggered starts can run until at least one mailbox exists.
 
-1. **Define the Partnerships lane.** 100/day is in the plan with no audience
-   and therefore no supply source.
-2. **Define mentorship.** Its own pool with its own criteria, or the "no strong
-   public artifact" remainder of L3/L4?
-3. **Confirm the daily number.** 600 new leads/day on 3-step sequences reaches
-   ~1,800 sends/day by week two against a 1,839/day fleet cap. Hold 600 and
-   accept the ceiling, or size to ~400?
+**Luka:**
+- The cutover go itself, recorded as a row in `loop-ledger.md`.
+- `SLACK_WEBHOOK_URL` in `.env` (the positive-reply Slack DM; the Attio task
+  side of that flow already works without it).
+- Key rotation: `SMARTLEAD_API_KEY`, `INBOXINSIDERS_API_KEY`, and
+  `WEBHOOK_SECRET` (the last was echoed once in an agent terminal, never
+  committed).
 
-**Then, in this order**
+---
 
-4. **`tools/planner/`** — read the day's order from the Outreach Planner sheet,
-   fill from inventory, rank the personalisation 200, restock each short lane
-   from ICP accounts, write executed counts back. Half a day.
-5. **`tools/research/`** — five stations, ~5k tokens per hook instead of ~100k.
-   Acceptance test: reproduce batch 4's ten approved hooks. Half a day.
-6. **Fix the Campaigns tab** — the two live campaigns are missing from it, and
-   seven rows carry `Employee_range` typos (11-251 … 11-257 for 11-250).
-7. **Reply to Bridget Goncalves** — the only live conversation.
+## 4 · Resume, in order
 
-**Sending is still not the constraint.** ~1,839/day of capacity against 782
-free verified people, 14 of whom are L3/L4. The whole game is upstream.
+1. **Fleet cycle**, once mailboxes land: `fleet report`, `fleet warm --apply`,
+   then `instantly_setup --provider smartlead --apply` (pool, BCC, the 35
+   staggered start times), then `campaign_reconcile --provider smartlead`
+   verify until `configured: 35 of 35`.
+2. **Cutover checklist**: `python3 -m tools.ingest.cutover` must show the
+   fleet rows ok before anything pushes.
+3. **The go row**: Luka appends one line to `loop-ledger.md`'s log, exact
+   format in `decisions.md` 2026-09-16 08:39.
+4. **Daily loop with the cap**: `daily-loop.js` on the pinned cohort with
+   `apply: true` and `max_push: 10`, at US morning (09:00 America/Detroit =
+   17:00 Dubai). If the pilot looks good, the rest of the cohort batch
+   follows, then the ordinary daily loop (batches of 25 until E reaches P).
+5. **Funnel table and a second go.** The pilot and the follow-up run are two
+   separate gos, both recorded in `loop-ledger.md`.
+
+---
+
+## 5 · Proof paths
+
+- Hand-off report: `context/process/loop-ledger.md`, "Hand-off report
+  (2026-09-16 03:38 Dubai)" and the log rows after it.
+- Cutover checklist: `tools/ingest/runs/2026-09-15-cutover-verify.json`
+- Cohort repair: `tools/ingest/runs/2026-09-15-enrollment-repair-cohort-dry-2.json`
+- Cohort plan at baseline: `tools/planner/runs/2026-09-15-cohort-after-repair-3.json`
+- Campaign adopt/configure: `tools/ingest/runs/2026-09-15-campaign-reconcile-wp12-apply-adopt-apply.json`
+- Fleet, waiting on mailboxes: `tools/ingest/runs/2026-09-16-wp13-apply-2-apply.json`
+- Webhook proxy smoke: `tools/ingest/runs/2026-09-16-vercel-smartlead-smoke.json`
+- Dispatch dry to pre-flight: `tools/ingest/runs/2026-09-15-wp15-dry-cohort-final.json`
+- Pilot cap runbook: `context/process/decisions.md` 2026-09-16 08:42, git
+  commits `70bceee` (runbook) and `b1dfd4b` (`--max-push`, 5 cap tests)

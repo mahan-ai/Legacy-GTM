@@ -494,3 +494,193 @@ was enrichment versus sourcing. Enrichment is now done and the answer was
 sourcing. The same question has simply moved up a level: we hold plenty of
 property managers and almost no owners, and only the owners qualify for the
 lanes that need a researched hook.
+
+---
+
+## The outbound loop and the Smartlead migration, 09-14 → 09-16
+
+Six work packages built the daily-sending machine (WP1-WP9), then a live push
+was refused outright by Instantly's plan limits and six more work packages
+(WP10-WP15) rebuilt the entire sending layer on Smartlead, in code, in about
+one day. Written 2026-09-16 from `loop-ledger.md`, `10-smartlead-migration.md`,
+and the git log.
+
+### 40 · `provider.py` - one `SendingProvider` Protocol behind every campaign write
+
+Every place `dispatch.py`, `preflight.py`, `instantly_setup.py`, and
+`campaign_reconcile.py` talked to Instantly directly now goes through a
+Protocol, with `InstantlyProvider` as the first implementation and zero
+behaviour change proven by a parity dry run matching the pre-refactor report
+field for field. `SENDING_PROVIDER` in `.env` selects the implementation.
+
+Tests: `test_provider.py`, 59 tests. Commit `c8ed03a`.
+
+### 41 · `smartlead.py` - the second provider, and the delay inversion caught before it shipped
+
+The whole `SendingProvider` surface against Smartlead's API: exponential
+backoff on 429, the assembled campaign object, the account-level BCC, and
+critically the **delay inversion** - Smartlead's delay is measured before a
+step, the reverse of Instantly's after - the exact class of bug that had
+double-sent both September campaigns. A live smoke campaign resolved 8 of 14
+open questions about Smartlead's self-contradicting docs (rename endpoint,
+delay direction, custom-field cap, rate limits). A later probe on a
+throwaway campaign proved multi-variant steps write as `seq_variants` with
+`variant_distribution_type: MANUAL_EQUAL`, not the GET field name
+(`sequence_variants`) tried first.
+
+Tests: `test_smartlead.py`, 38 tests (grew from an initial 33 as the variant
+and lead-cap fixes landed). Commits `6a495b9`, `0cf193d`, `465b617`.
+
+### 42 · `copy_doc.py` - parsing the 35-campaign copy doc into a write payload
+
+New module that reads `campaign-copy-review-2026-09-15.md` (35 sections, one
+per campaign, verbatim copy plus config) into the structure
+`campaign_reconcile.py` writes to Smartlead, so the campaign content itself
+never gets retyped by hand.
+
+Tests: 56 tests. Commit `3c020a6`.
+
+### 43 · `campaign_reconcile.py` - the Smartlead path, a routing verdict, and adopt-by-name
+
+Extended with a `--provider smartlead` path covering copy, match, apply,
+check, and orphan stages. Two defects found live and fixed in sequence: the
+first apply run created all 35 campaigns then failed every schedule write on
+a missing `days_of_the_week` field, leaving 35 real campaigns with no id
+written back; the fix added the field and a **match-by-name adopt path**
+(`match:adopted_by_name`) so the next apply adopts those 35 instead of
+creating 35 more, stopping only on an ambiguous double match. The tool now
+also reports two separate verdicts instead of one: **routing** (id in the
+tab, campaign exists, exact name, copy per variant, required vars) and
+**configured** (senders, BCC, plain text) - so "35 of 35 routed" and "0 of 35
+configured because there are no mailboxes yet" can both be true and both be
+reported honestly.
+
+Tests: selftest 223 ok (grew from 172 at first Smartlead-path commit, then
+189 after the variant fix). Commits `3c020a6`, `2462eeb`, `eaa31d8`,
+`e4c4a6d`, `cdfc009`.
+
+### 44 · `fleet.py` - connect, warm, pool, BCC, stagger, provider-neutral
+
+New module for mailbox operations: OAuth connect for M365/Google, SMTP
+connect for the rest, warmup status, the shared-pool assignment across all 35
+campaigns, BCC to `crm@naironai.com`, and staggered per-campaign start times.
+`instantly_setup.py` gained a `--provider smartlead` mode that calls it. Live
+against Smartlead's 0 mailboxes, every campaign stops cleanly at
+`setup:no_active_senders` rather than half-configuring.
+
+Tests: 31 tests, selftest 173 ok. Commit `fc4a013`.
+
+### 45 · Webhooks: the Lambda route, `sweep_completed.py`, and `webhook.ts` gain a second source
+
+`events.py` and the Lambda handler gained a Smartlead event map (normalising
+three separate vocabularies into one), HMAC-SHA256 verification when a
+signing secret exists (token-only otherwise, flagged rather than silently
+unverified), and `X-Request-Id` as the dedupe key against replay. A new
+`sweep_completed.py` closes campaigns deterministically on a 14-day cooldown,
+since Smartlead has no `campaign_completed` event to listen for. The Lambda's
+own Function URL turned out to be blocked account-wide (403
+`AccessDeniedException` before the function ever runs, confirmed against a
+working SigV4 call); `tools/web-uploader/api/webhook.ts` on Vercel became the
+ingress instead, exactly like the existing Instantly/HeyReach routes, smoke
+4/4 through the real proxy URL.
+
+Tests: `events.py --selftest` and `sweep_completed.py --selftest`, both
+green (no total test count stated); live route smoke 4/4. Commits `10b9d50`,
+`f36a18f`, `7293e09`.
+
+### 46 · Schema additions - three provider fields and one new outcome
+
+`campaign_enrollments` gained `smartlead_campaign_id`, `smartlead_lead_id`,
+and `provider` (instantly / smartlead / heyreach), all create-only against
+production Attio, plus a `Never sent` option on the existing `outcome`
+select (needed once a failed push had to be closeable without ever having
+sent an email).
+
+Tests: `test_schema.py`, 36 tests; `schema check` reached 12/12 attributes,
+26/26 options. Commits `90a25da` (the first three attributes), `f3dc4e9`
+(`Never sent`).
+
+### 47 · Dispatch - provider fields on push, rollback on failure, and the pilot cap
+
+Three changes to `dispatch.py` in sequence. First, every push now writes the
+provider's own campaign and lead ids onto the enrollment row instead of only
+Instantly's. Second, and the more load-bearing fix: when a provider push
+fails **after** the enrollment row was already written, `Dispatcher` now
+compensates inside the same run rather than leaving a phantom row - the
+enrollment closes as `Never sent` and the company's prior sweep state is
+restored unless someone else at that company was pushed (`push:rolled_back`
+/ `push:rollback_failed`). Third, `--max-push N` caps a run to the first N
+routable leads in routing order for the pilot; the rest stop
+`dispatch:pilot_cap` and stay queued, identity intact.
+
+Tests: ingest suite 202 (covers the rollback path), plus 5 dedicated cap
+tests for `--max-push`. Commits `f3dc4e9`, `b1dfd4b`.
+
+### 48 · `enrollment_repair.py` - cleaning up after a push that never should have counted
+
+New module, built specifically to undo the damage from the 09-15 Instantly
+push that Instantly refused end to end: it closes the 55 stuck enrollments as
+`Never sent` and releases the companies whose `sweep_state` had wrongly
+advanced, in a crash-safe, ledgered, idempotent way (the first run crashed
+on an Attio 400 clearing `next_sweep`; the tool now persists a report even on
+an interrupted run, and a second run resumes cleanly).
+
+Tests: 37 selftest checks. Commit `1482bab`.
+
+### 49 · `cutover.py` - the go checklist as a tool, not a memory
+
+New module, `python3 -m tools.ingest.cutover`, that evaluates ten live items
+against the real state of `.env`, Attio, and Smartlead (provider flag set,
+schema present, webhook live, fleet mailboxes pool-ready, `SLACK_WEBHOOK_URL`
+set, the go line itself recorded) and prints who each open item is blocked
+on. Read-only; `--strict` exits 1 while go is false.
+
+No unit test count stated in the ledger; proven live against the real
+account, persisting a ledgered report each run. Commit `014a324`.
+
+### 50 · `account_state.py` - a `Never sent` enrollment counts for nothing
+
+`account_view()` derives a company's sweep state (Available, In sequence,
+Engaged, Cooling) from its enrollment history; without this fix, the 22
+cohort accounts closed by the repair above would have stayed locked out
+until the ordinary 7-day window passed on its own, even though no email was
+ever sent to them. An enrollment with `outcome = Never sent` now contributes
+nothing to that computation.
+
+Tests: 12 tests. Commit `9406cab`.
+
+### 51 · Planner fill rule - `tried_use_cases` ignores `Never sent` too
+
+The same blind spot existed one layer up: the planner's fill stage was
+reading `Never sent` enrollments as evidence a use case had already been
+tried for that person, so it would never re-offer them a lane. Fixed
+alongside the account-state rule; the cohort re-plans to the WP8 baseline
+(25 accounts, 100 filled, 82 routed) once both fixes landed.
+
+Tests: proven against the planner suite (spine 35, accounts_fill 25,
+route_run 19, loop 25 - no count specific to this one rule stated in the
+ledger). Commit `03a3c0d`.
+
+### 52 · `workflows/daily-loop.js` - cohort mode, activation through the provider, and the pilot arg
+
+The operator's own script gained `--cohort` (one exact batch of accounts,
+then stop), activation of campaigns routed through the provider layer rather
+than hardcoded to Instantly, and a `max_push` argument matching dispatch's
+new pilot cap.
+
+No unit test module (it is the operator's workflow script, not a library);
+proven by repeated dry runs through the real `workflows/*.js` harness,
+most recently the cancelled dry e2e on the cohort (`wf_e9a1dcec-7b2`).
+Commit `0df882d`.
+
+### 53 · `deploy.sh` - the environment-variable bug that forced a manual deploy
+
+The `--environment Variables={...}` shorthand breaks silently on any value
+containing an `=` character, which the Instantly API key's base64 padding
+does; the WP14 Lambda deploy that carried the Smartlead and Slack env had to
+be run by hand with `--environment file://env.json` instead. `deploy.sh`
+itself needs the same fix, tracked as an open WP15 item.
+
+No test module (an ops script); the workaround was proven by the live deploy
+it shipped. Commit `f36a18f` (env-carrying change), fix tracked, not yet
+landed in the script itself.
