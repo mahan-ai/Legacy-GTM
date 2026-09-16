@@ -36,6 +36,7 @@ Per batch it does, through the tools' CLIs and nothing else:
 | Plan, apply | same plan with `--apply` (derived slices, hook stamps) | none |
 | Hooks | `python3 -m tools.research prepare identify --from <research.json>` → subagents write responses → `ingest identify` → `prepare write` → subagents → `ingest write` → `prepare judge` → Opus subagents → `ingest judge` → `stamp --apply` (defaults carry the Exa spend cut: 3 results/3 searches per person, auto-downshifting to 2/2 once the run's average cost per person tops $0.20 after the first 5 people) | Sonnet writes, Opus judges, one subagent per prompt file |
 | Dispatch | `python3 -m tools.ingest.dispatch execute <routing.json> --apply --planner-run <id>` (pre-flight inside; hook-lane leads are held by `gate:hook_not_approved` until stamped) | none |
+| Dispatch, pilot cap | add `--max-push <N>` to bound this run's push stage to the first N routable people (`dispatch:pilot_cap`); everyone else stays queued for the next run (decisions.md 2026-09-16 "Pilot plan") | none |
 | KPI | read P and E per lane from the sheet; stop when every live lane has E ≥ P, when two batches routed nobody, or when a report does not balance | none |
 
 `python3 -m tools.planner loop` is the in-process driver for the deterministic

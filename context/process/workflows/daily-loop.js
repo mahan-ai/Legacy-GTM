@@ -3,7 +3,7 @@ export const meta = {
   description: 'Run the outbound day as batches of 25 accounts until every lane meets its KPI: plan → refill → hooks (Sonnet swarm, Opus judge) → stamp → dispatch, ledgered at every step',
   phases: [{ title: 'Batch' }, { title: 'Hooks' }, { title: 'Dispatch' }, { title: 'KPI' }],
 }
-// args: { repo, date, apply: boolean, max_batches: number, label: string, cohort?: path to a tab-separated cohort file (record id, domain, name) — when given the day is exactly one batch on those accounts }
+// args: { repo, date, apply: boolean, max_batches: number, label: string, cohort?: path to a tab-separated cohort file (record id, domain, name) — when given the day is exactly one batch on those accounts, max_push?: integer — decisions.md 2026-09-16 "Pilot plan" cap; when set, appends --max-push to the dispatch step only }
 // The operator is a Claude Code session. Everything deterministic runs through
 // the tools' CLIs (each a ledger with a run report); only the hook writing and
 // judging are model work, done by subagents reading the research tool's prompt
@@ -11,6 +11,7 @@ export const meta = {
 // the day's go is recorded in context/process/loop-ledger.md.
 const R = args.repo
 const APPLY = args.apply ? '--apply' : ''
+const MAX_PUSH = args.max_push ? ` --max-push ${args.max_push}` : ''   // decisions.md 2026-09-16 "Pilot plan": dispatch step only
 const env = 'set -a && . ./.env && set +a'
 const BATCH = { type: 'object', required: ['batch', 'picked', 'filled', 'routed', 'plan_run', 'routing_path', 'research_path', 'research_people', 'balanced', 'notes'], properties: {
   batch: { type: 'integer' }, picked: { type: 'integer' }, filled: { type: 'integer' }, routed: { type: 'integer' },
@@ -42,7 +43,7 @@ const ingestStage = (n, stage) => agent(`In ${R}: ${env} && python3 -m tools.res
 const stamp = (n) => agent(`In ${R}: ${env} && python3 -m tools.research stamp --run ${RUN(n)} ${APPLY}. Return pushed=approved hooks stamped, held=drafts not approved, failed=errors, balanced, report path. ${guard}`,
   { label: `batch-${n}:stamp`, phase: 'Hooks', model: 'sonnet', effort: 'medium', schema: DISPATCH })
 
-const dispatch = (n, routing, planRun) => agent(`In ${R}: ${env} && python3 -m tools.ingest.dispatch execute ${routing} --label loop-${args.label}-b${n} ${APPLY} --planner-run ${planRun}. Pre-flight runs inside; a lead held by gate:hook_not_approved is expected until its hook is approved. Return pushed, held (gated), failed, balanced, the report path, and by_campaign counts. ${guard}`,
+const dispatch = (n, routing, planRun) => agent(`In ${R}: ${env} && python3 -m tools.ingest.dispatch execute ${routing} --label loop-${args.label}-b${n} ${APPLY} --planner-run ${planRun}${MAX_PUSH}. Pre-flight runs inside; a lead held by gate:hook_not_approved is expected until its hook is approved. Return pushed, held (gated), failed, balanced, the report path, and by_campaign counts. ${guard}`,
   { label: `batch-${n}:dispatch`, phase: 'Dispatch', model: 'opus', effort: 'high', schema: DISPATCH })
 
 const activate = (n, dispatchReport) => agent(`In ${R}: the dispatch report ${dispatchReport} carries needs_activation: the Draft campaigns that just received leads. For each one, with ${env}: run

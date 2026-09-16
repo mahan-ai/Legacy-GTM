@@ -752,6 +752,7 @@ sending. v1 is email-only. Full wiring spec: `docs/hive-dispatch-agent.md`.
 python3 -m tools.ingest.dispatch prepare                     # segment payload, read-only
 python3 -m tools.ingest.dispatch execute routing.json        # dry run
 python3 -m tools.ingest.dispatch execute routing.json --apply
+python3 -m tools.ingest.dispatch execute routing.json --apply --max-push 10   # pilot cap, below
 python3 -m tools.ingest.preflight CAMPAIGN_ID [--routing routing.json]   # the same checks, on demand, read-only
 python3 -m tools.ingest.instantly_setup                 # dry run: campaign config + shared pool
 python3 -m tools.ingest.instantly_setup --apply
@@ -782,6 +783,12 @@ against decisions.md's "batches of 25 accounts, no more". With it:
 - **no `people` key means unbounded**, the pre-2026-09-15 behaviour, for
   hand-written routing tables. `"people": []` is a different answer — the
   planner picked nobody — and routes nobody.
+
+**`--max-push N` caps THIS run's push stage, never who's routable** (decisions.md
+2026-09-16 "Pilot plan"): the first N push candidates (batch-allowlist order,
+else sweep order) proceed; the rest stop `dispatch:pilot_cap` with no write, so
+the next run picks them up untouched. Fixtures: `python3 -m
+tools.ingest.test_dispatch_cap` (kept out of the 4,700-line `test_ingest.py`).
 
 **Pre-flight runs inside every execute**, dry run and apply alike. Campaign
 checks (exists, Active/Paused, step delays, BCC, named senders, copy) and lead

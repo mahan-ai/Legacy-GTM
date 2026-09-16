@@ -189,6 +189,28 @@ def routing_people(routing: dict) -> set[str] | None:
     return {r for r in (value or []) if isinstance(r, str) and r}
 
 
+def people_order(routing: dict) -> list[str] | None:
+    """The `people` list's own order, first-occurrence deduped — never
+    resorted. `routing_people()` above answers "who is in the batch"; this
+    answers "in what order", which `--max-push` (2026-09-16, decisions.md's
+    Pilot plan) needs and nothing else did before it. `None` on the same
+    terms as `routing_people()`: no `people` key at all, or an explicit
+    `null` — there is no routing-file order to use, and the caller (`execute`)
+    falls back to the queue's own sweep order instead."""
+    if not isinstance(routing, dict) or PEOPLE_KEY not in routing:
+        return None
+    value = routing.get(PEOPLE_KEY)
+    if value is None:
+        return None
+    seen: set[str] = set()
+    out: list[str] = []
+    for r in (value or []):
+        if isinstance(r, str) and r and r not in seen:
+            seen.add(r)
+            out.append(r)
+    return out
+
+
 def _email(person: dict) -> str | None:
     entries = (person.get("values") or {}).get("email_addresses") or []
     return entries[0].get("email_address") if entries else None
@@ -622,7 +644,8 @@ class Dispatcher:
     def execute(self, routing: dict[str, list[str]], progress=None, *,
                 label: str = "dispatch", write_run_report: bool = True,
                 report_dir: str | None = None,
-                planner_run: str | None = None) -> dict:
+                planner_run: str | None = None,
+                max_push: int | None = None) -> dict:
         """Take the agent's routing table and make it real.
 
         Order per person is load-bearing: enrollment row FIRST, then the
@@ -666,6 +689,31 @@ class Dispatcher:
         finished — see that function's docstring. It never changes anything
         about the push itself; it is purely what happens to the numbers
         afterward.
+
+        **`max_push`** (decisions.md 2026-09-16, "Pilot plan"): a cap on how
+        many people actually reach the push stage THIS run — not a cap on
+        who is routable, and not a gate. Everyone who would otherwise arrive
+        at `push` (passed `dispatch`/`route`/`preflight`, not already
+        dequeued or held) still arrives; only the first `max_push` of them,
+        in a deterministic order, go on to `_enroll_and_push`. Every further
+        one stops `dispatch:pilot_cap` right there — nothing is written to
+        Attio for them, their queue entry is never removed, and their
+        enrollment history is untouched, so the next run (no cap, or a
+        larger one) picks them up exactly where this one left them. `None`
+        (the default) means no cap, unchanged from before this existed.
+
+        **Order** — the first N by:
+          1. the routing file's own top-level `"people"` list order, when
+             the batch allowlist is in use (`people_order(routing)`): the
+             planner's own pick order, already load-bearing for identity via
+             `routing_people`; or
+          2. `sweep()`'s own return order (the Attio list-entries fetch
+             order) when the routing carries no `people` key and there is
+             therefore no routing-file order to fall back to.
+        Ranked once, over the WHOLE run's push candidates — never per
+        segment, since segments are visited largest-first (an unrelated
+        tie-break) and the cap is a property of the run, not of which
+        segment happens to be walked first.
         """
         from . import preflight          # preflight imports this module; no cycle at load
         say = progress or (lambda m: None)
@@ -762,6 +810,13 @@ class Dispatcher:
                 "batch_people": rep.get("batch_people"),
                 "not_in_batch": rep.get("not_in_batch", 0),
                 "picks_not_in_queue": rep.get("picks_not_in_queue", []),
+                # decisions.md 2026-09-16 "Pilot plan": the cap this run was
+                # given (or None) and how many otherwise-routable people it
+                # held back — on disk for the same reason `needs_activation`
+                # is, so "was this the pilot, and who got capped" survives
+                # past terminal scrollback.
+                "max_push": rep.get("max_push"),
+                "capped": rep.get("capped", 0),
                 "lead_cap": pf.get("lead_cap"),
                 "capacity": pf.get("capacity"),
                 # The whole pre-flight verdict, campaigns included, rides into
@@ -804,6 +859,7 @@ class Dispatcher:
         # None = unbounded (legacy hand-written routing); a set = this run is
         # the planner's batch and nothing outside it moves. See the docstring.
         allowlist = routing_people(routing)
+        order = people_order(routing)
         if allowlist is not None:
             say(f"batch allowlist: {len(allowlist)} people from the plan's picks")
 
@@ -895,6 +951,14 @@ class Dispatcher:
             # this short-circuit path (no campaign passed pre-flight, so
             # nothing was ever enrolled) — the real loop fills it in below.
             "rollbacks": {"enrollments_closed": 0, "accounts_restored": 0, "failures": []},
+            # decisions.md 2026-09-16 "Pilot plan": `max_push` is the cap
+            # this run was given (or None — no cap), and `capped` is how many
+            # otherwise-routable people were stopped `dispatch:pilot_cap`
+            # rather than pushed. Set on the skeleton so both the short-
+            # circuit path (no campaign passed pre-flight) and the real one
+            # below report the same shape.
+            "max_push": max_push,
+            "capped": 0,
         }
         if not any(live_plan.values()):
             # Nothing can receive, so the QUEUE is not worth reading — the
@@ -1112,6 +1176,23 @@ class Dispatcher:
         company_succeeded: set[str] = set()
         pending_rollbacks: list[dict] = []
 
+        # ---- the pilot cap (decisions.md 2026-09-16 "Pilot plan"). Ranked
+        # once, over every person who will arrive at `push` across the WHOLE
+        # run (every `batch` member not already dequeued or held) — see the
+        # "Order" section of this method's docstring for which order and
+        # why. `capped_ids` names exactly the ones beyond the cap; nothing
+        # else changes about who is routable, only who proceeds past arrival.
+        capped_ids: set[str] = set()
+        if max_push is not None:
+            rank = ({rid: i for i, rid in enumerate(order)} if order is not None
+                    else {q.record_id: i for i, q in enumerate(queued)})
+            push_candidates = sorted(
+                (q for _, q in batch if q.record_id not in dequeue and q.record_id not in held),
+                key=lambda q: rank.get(q.record_id, len(rank)))
+            capped_ids = {q.record_id for q in push_candidates[max_push:]}
+            if capped_ids:
+                say(f"pilot cap: {max_push} proceed to push, {len(capped_ids)} held for the next run")
+
         for key, seg in sorted(segments.items(), key=lambda kv: -kv[1].size):
             entry = plan.get(key) or {"campaigns": [], "require": []}
             cids = live_plan.get(key) or []
@@ -1141,6 +1222,20 @@ class Dispatcher:
                     continue
                 people.append(q)
             _ledger_safe(push_stage.arrive, [q.record_id for q in people])
+
+            # The pilot cap is applied right at arrival: a capped person did
+            # reach push (they passed dispatch/route/preflight, were never
+            # dequeued or held), they simply don't proceed past it this run.
+            # No enrollment write, no queue removal — `continue`-equivalent
+            # via exclusion from `people` before `assign()` ever sees them.
+            if capped_ids:
+                capped_here = [q for q in people if q.record_id in capped_ids]
+                if capped_here:
+                    people = [q for q in people if q.record_id not in capped_ids]
+                    for q in capped_here:
+                        report["capped"] += 1
+                        _ledger_safe(push_stage.stop, q.record_id, "dispatch:pilot_cap")
+
             options = [(cid, campaigns[cid]["token"]) for cid in cids]
             # THIS segment's own routing row union each live campaign's copy
             # — see `required_for`'s docstring for why this is never a
@@ -1497,6 +1592,7 @@ def main(argv: list[str] | None = None) -> int:
         python3 -m tools.ingest.dispatch prepare
         python3 -m tools.ingest.dispatch execute routing.json          # dry run
         python3 -m tools.ingest.dispatch execute routing.json --apply
+        python3 -m tools.ingest.dispatch execute routing.json --apply --max-push 10
     """
     import argparse
     p = argparse.ArgumentParser(prog="dispatch", description=main.__doc__)
@@ -1510,6 +1606,10 @@ def main(argv: list[str] | None = None) -> int:
                     help="run report label (default: dispatch)")
     ex.add_argument("--planner-run", dest="planner_run", default=None,
                     help="planner run id; calls tools.planner.writeback after a successful execute")
+    ex.add_argument("--max-push", dest="max_push", type=int, default=None,
+                    help="cap on how many routable people proceed to the push stage this "
+                         "run (default: no cap); the rest stop dispatch:pilot_cap and are "
+                         "picked up by the next run")
     args = p.parse_args(argv)
 
     apply = getattr(args, "apply", False)
@@ -1542,6 +1642,9 @@ def main(argv: list[str] | None = None) -> int:
         planner_run = getattr(args, "planner_run", None)
         if planner_run:
             execute_kwargs["planner_run"] = planner_run
+        max_push = getattr(args, "max_push", None)
+        if max_push is not None:
+            execute_kwargs["max_push"] = max_push
         report = d.execute(routing, **execute_kwargs)
         print(json.dumps(report, indent=1))
         if not apply:

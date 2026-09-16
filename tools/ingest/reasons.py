@@ -151,6 +151,16 @@ REASONS: dict[str, frozenset[str]] = {
         'push:missing_variable',
         'push:already_enrolled',
         'push:failed',
+        # decisions.md 2026-09-16 "Pilot plan": `--max-push N` on
+        # `dispatch execute` caps how many routable people actually reach
+        # the push stage this run. The code is named `dispatch:pilot_cap`
+        # (a property of the whole run, not of push's own vocabulary) but
+        # lives in THIS stage's closed list because push is where the cap
+        # is applied — a capped person still ARRIVES at push (they already
+        # passed dispatch/route/preflight; the cap is not a gate) and is
+        # stopped here, before `_enroll_and_push`, so their queue entry and
+        # their place in line survive untouched for the next run.
+        'dispatch:pilot_cap',
     }),
 }
 

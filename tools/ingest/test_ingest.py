@@ -3644,7 +3644,11 @@ def test_ledger_dispatch_stations() -> None:
 
     push_stage = find_stage("push")
     pu = stopped_reasons(push_stage)
-    check("push: every reason has a fixture", set(pu), set(REASONS["push"]))
+    # `dispatch:pilot_cap` needs `execute(..., max_push=N)`, which this
+    # shared, no-cap fixture never passes — its own dedicated fixture is
+    # `test_dispatch_max_push`.
+    check("push: every reachable reason has a fixture", set(pu),
+          set(REASONS["push"]) - {"dispatch:pilot_cap"})
     for reason, ids in pu.items():
         check(f"push: {reason} lands once", len(ids), 1)
     check("push: arrived", push_stage["arrived"], 5)
