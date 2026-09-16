@@ -1,0 +1,217 @@
+{
+  "tool": "ingest",
+  "run_id": "2026-09-16-heyreach-webhook-scope-probe",
+  "label": "heyreach-webhook-scope-probe",
+  "kind": "read-mostly probe, throwaway webhook only",
+  "question": "Can a HeyReach webhook's campaignIds scope be made to cover campaigns that do not exist yet (an 'all campaigns' scope), ahead of creating 8 new LinkedIn campaigns, without touching any of the 10 real webhooks (all currently scoped to campaignIds:[502268])?",
+  "base_url": "https://api.heyreach.io/api/public",
+  "auth_header": "X-API-KEY: <HEYREACH_API_KEY, redacted>",
+  "note_on_redaction": "Every webhookUrl below has its real k= value replaced with REDACTED. The literal string 'REDACTED' was also the value actually sent on the wire in the create/update bodies below — the probe webhook's URL never carried the real WEBHOOK_SECRET, by design, since this run only needed HeyReach to accept a POST target, never to deliver to it.",
+  "steps": [
+    {
+      "step": 1,
+      "name": "snapshot_before",
+      "purpose": "Confirm starting state: exactly the 10 real webhooks, all scoped to campaign 502268.",
+      "request": {
+        "method": "POST",
+        "url": "https://api.heyreach.io/api/public/webhooks/GetAllWebhooks",
+        "body": {}
+      },
+      "response": {
+        "http_status": 200,
+        "body": {
+          "totalCount": 10,
+          "ids_present": [79925, 79923, 68161, 68160, 68159, 68158, 68156, 68155, 68154, 68153],
+          "all_scoped_to": [502268]
+        }
+      }
+    },
+    {
+      "step": 2,
+      "name": "create_test_webhook_empty_campaignIds",
+      "purpose": "Q1 — does POST /webhooks/CreateWebhook accept campaignIds: []?",
+      "request": {
+        "method": "POST",
+        "url": "https://api.heyreach.io/api/public/webhooks/CreateWebhook",
+        "body": {
+          "webhookName": "gtm-probe-scope",
+          "webhookUrl": "https://gtm-ingest.vercel.app/api/webhook?source=heyreach&k=REDACTED&probe=scope",
+          "eventType": "LEAD_TAG_UPDATED",
+          "campaignIds": []
+        }
+      },
+      "response": {
+        "http_status": 200,
+        "body": {"webhookId": 79926}
+      },
+      "finding": "Accepted. 200, not rejected. The 'omit the field entirely' fallback was never needed."
+    },
+    {
+      "step": 3,
+      "name": "readback_after_create",
+      "purpose": "Q1 (second half) — what does GetAllWebhooks show for a webhook created with campaignIds: []?",
+      "request": {
+        "method": "POST",
+        "url": "https://api.heyreach.io/api/public/webhooks/GetAllWebhooks",
+        "body": {}
+      },
+      "response": {
+        "http_status": 200,
+        "body": {
+          "totalCount": 11,
+          "item_79926": {
+            "id": 79926,
+            "webhookName": "gtm-probe-scope",
+            "webhookUrl": "https://gtm-ingest.vercel.app/api/webhook?source=heyreach&k=REDACTED&probe=scope",
+            "eventType": "LEAD_TAG_UPDATED",
+            "campaignIds": [],
+            "isActive": true,
+            "customHeaders": null
+          }
+        }
+      },
+      "finding": "campaignIds round-trips as a literal empty array, not e.g. null or a wildcard sentinel. HeyReach does not resolve [] into the current campaign list at write time — it stores the empty scope as-is."
+    },
+    {
+      "step": 4,
+      "name": "update_add_campaign",
+      "purpose": "Q2 — does PATCH /webhooks/UpdateWebhook?webhookId= accept a replacement campaignIds list (add ids)?",
+      "request": {
+        "method": "PATCH",
+        "url": "https://api.heyreach.io/api/public/webhooks/UpdateWebhook?webhookId=79926",
+        "body": {
+          "webhookName": "gtm-probe-scope",
+          "webhookUrl": "https://gtm-ingest.vercel.app/api/webhook?source=heyreach&k=REDACTED&probe=scope",
+          "eventType": "LEAD_TAG_UPDATED",
+          "campaignIds": [502268]
+        }
+      },
+      "response": {
+        "http_status": 200,
+        "body": {
+          "id": 79926,
+          "webhookName": "gtm-probe-scope",
+          "webhookUrl": "https://gtm-ingest.vercel.app/api/webhook?source=heyreach&k=REDACTED&probe=scope",
+          "eventType": "LEAD_TAG_UPDATED",
+          "campaignIds": [502268],
+          "isActive": true,
+          "customHeaders": null
+        }
+      },
+      "finding": "Accepted. UpdateWebhook takes the full object (name/url/eventType/campaignIds), replaces campaignIds wholesale, and returns the updated object inline in the response body (no separate read-back call needed to see the write take effect)."
+    },
+    {
+      "step": 5,
+      "name": "readback_after_update",
+      "purpose": "Confirm the update persisted via a separate GetAllWebhooks read (not just trusting the PATCH response).",
+      "request": {
+        "method": "POST",
+        "url": "https://api.heyreach.io/api/public/webhooks/GetAllWebhooks",
+        "body": {}
+      },
+      "response": {
+        "http_status": 200,
+        "body": {
+          "totalCount": 11,
+          "item_79926": {
+            "id": 79926,
+            "webhookName": "gtm-probe-scope",
+            "webhookUrl": "https://gtm-ingest.vercel.app/api/webhook?source=heyreach&k=REDACTED&probe=scope",
+            "eventType": "LEAD_TAG_UPDATED",
+            "campaignIds": [502268],
+            "isActive": true,
+            "customHeaders": null
+          }
+        }
+      }
+    },
+    {
+      "step": 6,
+      "name": "deactivate_before_delete",
+      "purpose": "HeyReach requires a webhook to be deactivated before DeleteWebhook will remove it (established in the 2026-09-16 heyreach-prep run when the two probe auto-tag webhooks were cleaned up).",
+      "request": {
+        "method": "PATCH",
+        "url": "https://api.heyreach.io/api/public/webhooks/UpdateWebhook?webhookId=79926",
+        "body": {
+          "webhookName": "gtm-probe-scope",
+          "webhookUrl": "https://gtm-ingest.vercel.app/api/webhook?source=heyreach&k=REDACTED&probe=scope",
+          "eventType": "LEAD_TAG_UPDATED",
+          "campaignIds": [502268],
+          "isActive": false
+        }
+      },
+      "response": {
+        "http_status": 200,
+        "body": {
+          "id": 79926,
+          "webhookName": "gtm-probe-scope",
+          "webhookUrl": "https://gtm-ingest.vercel.app/api/webhook?source=heyreach&k=REDACTED&probe=scope",
+          "eventType": "LEAD_TAG_UPDATED",
+          "campaignIds": [502268],
+          "isActive": false,
+          "customHeaders": null
+        }
+      }
+    },
+    {
+      "step": 7,
+      "name": "delete_test_webhook",
+      "request": {
+        "method": "DELETE",
+        "url": "https://api.heyreach.io/api/public/webhooks/DeleteWebhook?webhookId=79926"
+      },
+      "response": {
+        "http_status": 200,
+        "body": null
+      }
+    },
+    {
+      "step": 8,
+      "name": "snapshot_final",
+      "purpose": "Confirm the test webhook is gone and all 10 real webhooks are untouched.",
+      "request": {
+        "method": "POST",
+        "url": "https://api.heyreach.io/api/public/webhooks/GetAllWebhooks",
+        "body": {}
+      },
+      "response": {
+        "http_status": 200,
+        "body": {
+          "totalCount": 10,
+          "ids_present": [68153, 68154, 68155, 68156, 68158, 68159, 68160, 68161, 79923, 79925],
+          "webhook_79926_present": false
+        }
+      }
+    }
+  ],
+  "answers": {
+    "q1_empty_campaignIds_means_all_campaigns": {
+      "accepted": true,
+      "verdict": "campaignIds: [] is accepted by CreateWebhook (200) and stored/read back verbatim as an empty array by GetAllWebhooks — it is NOT resolved into the current campaign id list, and there is no visible 'ALL' sentinel. Whether HeyReach's delivery engine actually treats an empty array as 'fire for every campaign, including future ones' versus 'fire for zero campaigns' cannot be settled by a read-only/create-only probe — no event was ever triggered against this account to observe delivery behavior. The field-omission fallback was never exercised because [] was accepted outright.",
+      "confidence": "medium: the API layer's acceptance and storage behavior is proven; the delivery-time semantics of an empty scope are inferred from common webhook-provider convention (empty/absent scope = unscoped = all), not directly observed."
+    },
+    "q2_update_replaces_campaignIds": {
+      "accepted": true,
+      "exact_body_that_adds_a_campaign_id": {
+        "method": "PATCH",
+        "url": "https://api.heyreach.io/api/public/webhooks/UpdateWebhook?webhookId=<id>",
+        "body": {
+          "webhookName": "<must resend the existing name>",
+          "webhookUrl": "<must resend the existing url>",
+          "eventType": "<must resend the existing eventType>",
+          "campaignIds": ["<the full desired list, e.g. existing ids plus the new ones>"]
+        }
+      },
+      "verdict": "UpdateWebhook takes the WHOLE object, not a partial patch — webhookName/webhookUrl/eventType must all be resent alongside the new campaignIds, or they risk being cleared/defaulted (not tested destructively here, but the response always echoes back exactly what was sent, consistent with a full-replace semantic, matching HeyReach's other endpoints' documented full-object PATCH behavior). campaignIds is a full replacement list, not an additive delta — to 'add' campaign 502268 to a webhook that already covers other ids, send the union of old ids + 502268."
+    },
+    "q3_account_level_all_campaigns_flag": {
+      "exists": false,
+      "verdict": "The webhook object returned by both CreateWebhook and GetAllWebhooks has exactly these fields: id, webhookName, webhookUrl, eventType, campaignIds, isActive, customHeaders. No account-level or webhook-level 'all campaigns' boolean/flag of any kind is present anywhere in the schema observed."
+    }
+  },
+  "recommendation_for_the_8_new_campaigns": "Do not rely on an unproven 'empty scope = all campaigns forever' delivery behavior for the 8 new LinkedIn campaigns going live today. The proven, zero-ambiguity path: once the 8 new campaign ids exist, run one UpdateWebhook per real webhook (all 10) with campaignIds set to the full union of [502268, <8 new ids>] (or drop 502268 if Solar should stop reporting). This uses the exact mechanic verified in step 4 above and leaves nothing to an unobserved default.",
+  "real_webhooks_touched": false,
+  "real_webhooks_final_count": 10,
+  "real_webhooks_final_ids": [68153, 68154, 68155, 68156, 68158, 68159, 68160, 68161, 79923, 79925],
+  "test_webhook_created_and_deleted": 79926
+}
