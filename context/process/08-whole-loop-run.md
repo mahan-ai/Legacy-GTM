@@ -93,3 +93,18 @@ stage.
   it into the three Draft campaigns clears both.
 - Fleet capacity is 57 inboxes until the 162 disconnected ones return
   (Luka, 2026-09-15: not a blocker).
+
+## Pilot: the first 10 leads through Smartlead (2026-09-16 plan)
+
+Runs once, at the US morning (09:00 America/Detroit = 17:00 Dubai), after Luka has put mailboxes into Smartlead. Two gos: one for the 10, one for the rest.
+
+| # | Step | Command / evidence | Who |
+|---|---|---|---|
+| 1 | Mailboxes present | `python3 -m tools.ingest.fleet report` shows the accounts; then `fleet warm --apply` (warmup on), `instantly_setup --provider smartlead --apply` (shared pool on all 35, BCC crm@naironai.com, 35 distinct staggered starts); `campaign_reconcile --provider smartlead` shows configured 35/35 | operator |
+| 2 | Go checklist | `python3 -m tools.ingest.cutover --label pilot` → fleet rows ok, routing 35/35, webhook 855794 ok; Slack row may stay blocked | operator |
+| 3 | Go line | Luka appends the go row to `loop-ledger.md` (format in `decisions.md`, 2026-09-16 08:39 entry), scoped "pilot, 10 leads" | Luka |
+| 4 | Pilot run | `daily-loop.js` with `cohort: tools/planner/runs/2026-09-15-cohort.txt, apply: true, max_batches: 1, max_push: 10, label: pilot` → sweep, plan, hooks (approved ones already stamped), dispatch pushes the first 10 routable leads, activates only the campaigns that received them, writes E back | operator |
+| 5 | Proof | Smartlead: 10 leads across the named campaigns, those campaigns ACTIVE; first `EMAIL_SENT` deliveries reach Attio through the webhook (person.last_contacted, enrollment.first_sent); funnel table posted in the ledger | operator |
+| 6 | Second go | Luka records the go for the rest; same run without `max_push`; the 20+ people stopped `dispatch:pilot_cap` are picked up first | Luka, then operator |
+
+Warmup note: Smartlead recommends two to three weeks of warmup before volume; a 10-lead pilot on fresh mailboxes is a deliverability risk Luka accepts knowingly, or the pilot waits for pre-warmed mailboxes.
