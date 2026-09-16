@@ -118,3 +118,18 @@ the answer as given. These override anything older in the process files.
 - **What the tools need for the pilot.** A push cap on dispatch (`--max-push 10`: the first 10 routable leads pass the push stage, the rest stop `dispatch:pilot_cap` and stay queued for the next run, identity kept, ledger balanced) and the same cap as a `daily-loop.js` argument. Activation stays limited to the campaigns named in that run's `needs_activation`.
 - **The go.** Luka's go for the pilot is recorded in `loop-ledger.md` at pilot time (format in the previous entry); the pilot run and the follow-up run are two separate gos.
 - **Before the pilot, the checklist must show:** fleet rows ok (mailboxes pool-ready with BCC), configured campaigns 35/35, webhook 855794 live; `SLACK_WEBHOOK_URL` optional for the pilot.
+
+### 2026-09-16 18:16 · LinkedIn goes live today through HeyReach (Luka's grill answers)
+
+- **Why.** Mailboxes may take two weeks; Luka: "we MUST go live today". Email rows in the Campaigns tab go `live = FALSE` today (routing off), back to TRUE when mailboxes land.
+- **Seats.** Luka's LinkedIn (HeyReach id 210622, must be reconnected) and Mahan's, both connected within the hour. **Rate: 40 requests per seat per day from today** (Luka's call; HeyReach's hard cap is 200 per seat per week and its warm recommendation 25 a day; both seats are cold; the risk is recorded and accepted).
+- **Grain.** Same Campaigns-tab routing as email (channel column), no per-person approval; the planner limits volume per lane through a **LinkedIn block** in the planner sheet: rows Podcast LinkedIn, Mentorship LinkedIn, Sales LinkedIn, Content LinkedIn with their own P and E per day. Today's P: 20 / 20 / 30 / 10 = 80.
+- **Campaigns today.** 4 lanes × 2 variants = 8 HeyReach campaigns, both seats on every campaign: no-note request vs 300-character note request (split test from day one). Sequence: request → message 1 on accept (hook + ask) → message 2 after 3 days → message 3 after 7 days → end. Each campaign has its own copy; Sonnet adapts the email copy, Luka approves all eight in one Google Doc (crm@ helper) plus a chat summary before activation. Each seat signs as itself via a variable.
+- **Later, not today.** Sales on LinkedIn splits into separate campaigns per use case with distinct copy, mirroring the tab; Luka: "all 35 campaigns MUST have different copy, we'll work on this slowly later" (applies to the email rows too).
+- **Account cap.** 2 people per account per 14 days on LinkedIn; distinct slices; a person is in one channel at a time (14 days).
+- **Load and state.** Load exactly the day's quota (push cap = quota); In sequence when HeyReach reports the request sent; `campaign_completed` closes the enrollment and starts the 14-day cooldown; a failed push rolls back as on email.
+- **Old data.** Delete the two Solar campaigns and the lead lists in HeyReach (irreversible; Attio keeps the history); pre-flight excludes anyone already in a HeyReach campaign.
+- **Replies.** Seat owners reply in HeyReach; positive auto-tag → Attio task + Slack DM (Luka adds `SLACK_WEBHOOK_URL` today); register the two missing auto-tag webhooks; keep `every_message_reply_received` only.
+- **Hooks.** Same rule as email: Luka sees the first two batches' hooks, then autonomous.
+- **Go.** Two go rows in the ledger: pilot of 10 requests at US morning (17:00 Dubai), then the day's 80. Both seats must show connected first.
+- **Amendment (2026-09-16 18:18, Luka).** Today only the podcast, mentorship and content LinkedIn rows are live; the two sales LinkedIn campaigns are created but `live = FALSE`. Today's LinkedIn P: podcast 20, mentorship 20, sales 0, content 40 (the sales slots go to content).

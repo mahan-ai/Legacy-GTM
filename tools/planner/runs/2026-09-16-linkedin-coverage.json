@@ -1,0 +1,131 @@
+{
+  "tool": "planner",
+  "run_id": "2026-09-16-linkedin-coverage",
+  "label": "linkedin-coverage",
+  "question": "If LinkedIn (HeyReach) becomes the live channel today, how many bench people can we reach?",
+  "cohort": {
+    "companies": 25,
+    "total_people": 319,
+    "people_per_company": {
+      "tamresidential.com": 12,
+      "Grand Welcome": 15,
+      "porticopm.com": 11,
+      "paradisemanagement.net": 11,
+      "renewinginc.com": 13,
+      "nainashville.com": 16,
+      "gallinacos.com": 12,
+      "aftonprop.com": 15,
+      "surforsound.com": 11,
+      "Specialized Property Management Dallas": 11,
+      "burkelycommunities.com": 14,
+      "naialliance.com": 11,
+      "The Atrium": 12,
+      "baymgmtgroup.com": 17,
+      "Carrfour Supportive Housing": 8,
+      "Newport Pacific Property Management Solutions": 14,
+      "buildinggroup.com": 14,
+      "dlcmgmt.com": 14,
+      "303rent.com": 12,
+      "Koelbel & Co": 11,
+      "aionmanagement.com": 16,
+      "lbpm.com": 12,
+      "reeapartments.com": 13,
+      "yorkproperties.com": 14,
+      "houst.com": 10
+    },
+    "people_with_linkedin": 288,
+    "people_with_linkedin_pct": 90.3,
+    "by_target_level": {
+      "L1": 71,
+      "L3": 92,
+      "None": 21,
+      "L4": 60,
+      "L2": 75
+    },
+    "by_target_level_with_linkedin": {
+      "L1": 67,
+      "L3": 84,
+      "None": 10,
+      "L4": 58,
+      "L2": 69
+    },
+    "by_lane_bucket": {
+      "content": {
+        "total": 146,
+        "with_verified_email": 100,
+        "without_verified_email": 46,
+        "with_linkedin_and_verified_email": 91,
+        "with_linkedin_no_verified_email": 45
+      },
+      "podcast_mentorship": {
+        "total": 90,
+        "with_verified_email": 78,
+        "without_verified_email": 12,
+        "with_linkedin_and_verified_email": 71,
+        "with_linkedin_no_verified_email": 11
+      },
+      "sales": {
+        "total": 62,
+        "with_verified_email": 54,
+        "without_verified_email": 8,
+        "with_linkedin_and_verified_email": 52,
+        "with_linkedin_no_verified_email": 8
+      },
+      "unclassified": {
+        "total": 21,
+        "with_verified_email": 0,
+        "without_verified_email": 21,
+        "with_linkedin_and_verified_email": 0,
+        "with_linkedin_no_verified_email": 10
+      }
+    },
+    "fill_stage_picks": {
+      "total_picks": 100,
+      "picks_resolved_in_attio": 100,
+      "picks_with_linkedin": 95,
+      "picks_with_linkedin_pct": 95.0
+    }
+  },
+  "supply_available_icp_companies": {
+    "universe_companies_queried": 1934,
+    "available_companies": 1062,
+    "available_total_people": 1782,
+    "available_people_with_linkedin": 1682,
+    "available_people_with_linkedin_pct": 94.4,
+    "available_by_target_level": {
+      "L4": 393,
+      "L1": 857,
+      "L2": 219,
+      "None": 155,
+      "L3": 158
+    },
+    "available_by_target_level_with_linkedin": {
+      "L4": 390,
+      "L1": 850,
+      "L2": 211,
+      "L3": 148,
+      "None": 83
+    },
+    "companies_with_2plus_linkedin_people": 161,
+    "companies_with_4plus_linkedin_people": 89
+  },
+  "data_quality": {
+    "universe_people_deduped": 2830,
+    "linkedin_value_breakdown": {
+      "full_profile_url": 2408,
+      "none": 422
+    },
+    "people_with_linkedin_but_no_email_at_all": 245,
+    "cohort_linkedin_value_breakdown": {
+      "full_profile_url": 288,
+      "none": 31
+    },
+    "cohort_people_with_linkedin_but_no_email_at_all": 49
+  },
+  "finder_sources_for_linkedin": {
+    "roster_station": "tools/finder/roster.py \u2014 Apify harvestapi~linkedin-company-employees per account (keyed by company linkedin URL), builds linkedinUrl or https://www.linkedin.com/in/<publicIdentifier> (tools/finder/rank.py:458-461)",
+    "prospeo_backfill": "tools/finder/finders.py:255-259 \u2014 a vendor result can backfill person.linkedin when not already set",
+    "ingest_normalize": "tools/ingest/normalize.py clean_linkedin() canonicalizes to https://www.linkedin.com/in/slug (keeps www.); _is_profile_url() drops anything not /in/... (company pages, /pub/ links) unless the row also has an email, in which case linkedin is blanked rather than dropping the row",
+    "implication": "a refill (tools/finder roster+rank) CAN add LinkedIn URLs for anyone whose company has a LinkedIn page and who appears in the Apify roster \u2014 it is a normal by-product of the existing roster/rank stations, not a new integration"
+  }
+}
