@@ -43,3 +43,14 @@ The same fleet reaches 1,500 a day by lifting the rate to 15 once placement data
 ## Division of labour
 
 InboxKit: tenants, mailboxes, app passwords, admin console, SPF/DKIM/DMARC, tracking domain, replacements. Cloudflare: domain registration, redirect to naironai.com. Smartlead: warm-up, sending, unified inbox. Our tools: connect, pool, BCC, caps, pacing, placement tests, the loop. Luka: signups, payments, density call (default 4 per domain).
+
+## Corrections from the playbook (2026-09-17, `../research/email-deliverability-playbook-2026-09-17.md`)
+
+1. **Domains stay on Cloudflare nameservers.** Cloudflare Registrar forbids third-party nameservers and pointing a zone at InboxKit wipes it; InboxKit's Cloudflare API-key mode writes records into our zone instead. Token scope: Zone / DNS / Edit on the named zones only. Order-blocking pilot question 1.
+2. **DMARC starts at `p=none`.** InboxKit defaults to `p=quarantine`; we set `p=none` with Cloudflare DMARC Management as the reporting address per zone (a shared mailbox for 33 domains needs `_report._dmarc` authorization records or receivers ignore it). Quarantine after two clean weeks.
+3. **Smartlead settings lock once a campaign sends.** Tracking off and plain-text mode are set before the first send; plain-text mode strips the unsubscribe link, so the unsubscribe line lives in the body text.
+4. **Microsoft 365 DKIM at 2048 bits from day one**; fixing later costs two 96-hour rotations per domain. Pilot question.
+5. **Registrant email verified at Cloudflare** before ordering; an unverified ICANN registrant email parks every domain at once.
+6. **Feedback loops:** Yahoo CFL is domain-based and one address covers all domains; Postmaster Tools stays near blank at our volume; SNDS and JMRP are IP-scoped and useless for Workspace or 365 senders. Placement at Microsoft 365 business recipients is decided by the Bulk Complaint Level, which no tool shows us; weekly seed tests are the only view.
+7. **naironai.com:** SPF and DMARC with reporting published on Vercel on 2026-09-17; DKIM waits for the Workspace key; registrar lock to be set at the registrar (Luka).
+8. **Known cost recorded:** M3AAWG advises against cousin domains and calls domain replacement on a cycle "snowshoe". We hold domains long, retire only burned ones, never rotate on a schedule, and keep sends per domain low.
