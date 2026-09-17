@@ -3126,6 +3126,7 @@ That is the same rule the wave scripts already enforce at unit level, applied at
 | **WPU9** | `UnipileProvider` facade over the ten HTTP routes, dispatch and pre-flight wiring | **WPU3b**, WPU4, WPU5, WPU8 | 4 | **no** | 2.0 |
 | **WPU10** | Ledger roll-up route, the committed daily report, Slack alerts | WPU4, WPU9 | 4 | **no** | 1.0 |
 | **WPU11** | Deploy: env into the deployment, `npx convex deploy`, `--smoke`, the two race probes, the restore rehearsal | WPU1 to WPU10 | 5 | **yes**, the dev deployment only | 1.0 |
+| **WPU10b** | The whole-loop dry day on LinkedIn: one full chain run on the pinned cohort, dev deployment, FakeUnipile transport, before stage 0 opens | WPU9, WPU10, WPU11 | 5b, after WPU11 and before WPU12 | **yes**, the dev deployment only, FakeUnipile (no LinkedIn or Unipile call) | 1.0 |
 | **WPU12** | Canary operations on the throwaway seat, stage 0 and the clean observation period | WPU11 | 6 | **yes**, Unipile | 2.0 build, then calendar |
 | **WPU13** | **The backup restore rehearsal**, on a deployment of its own, and the export retention job | WPU11 | 7, **gated on §9.5 stage 3** | **yes**, an isolated deployment only | 1.5 |
 | | **Total, as an engineering budget** | | | | **25.5** |
@@ -4028,6 +4029,75 @@ WPU13
   apply_allowed: "an isolated throwaway deployment only"
   estimate_days: 1.5
 ```
+
+### 10.2b WPU10b: the whole-loop dry day on LinkedIn, and what "on the right path" means before it
+
+**Why this package exists.** Every wave up to WPU11 proves its own component in isolation: the
+governor offline, the transport against a fixture, the sequence engine against a scenario suite,
+the facade against a fake, the deploy script against a smoke slot. None of that proves the pieces
+fit together the way `08-whole-loop-run.md` already proved for email on WP8's 25-account cohort.
+WPU10b is that same exercise, one channel over: one dry run of the entire chain, on the pinned
+cohort `tools/planner/runs/2026-09-15-cohort.txt`, with the LinkedIn rows already live in the
+Campaigns tab and the planner's LinkedIn block carrying today's P (Podcast 8, Mentorship 7, Sales
+0 live=FALSE, Content 15, summing to 30), driven by `daily-loop.js` exactly as
+`09-agent-operator.md` describes the operator running a day. The engine runs on the dev
+deployment fine-ladybug-452 with `control:dry_run` engaged, and its transport is pointed at
+`FakeUnipile` through a narrowly guarded deployment flag rather than a vitest mock, because this
+is the first time the chain runs against a real deployment end to end and the point is to prove
+the wiring, not the offline logic a second time.
+
+**The chain, stage by stage.** Planner picks and fills the cohort's accounts, routes the
+LinkedIn-eligible picks to the li/ rows, the hook gate holds anyone whose hook is not yet
+approved, dispatch calls the UnipileProvider facade, orders land in Convex as enrollments, the
+governor draws the day's slots and runs its decisions, `send.run`'s `beginSend` refuses the actual
+network write because dry_run is engaged, fake events (an accept, a reply, one checkpoint) are
+injected through the real webhook route from fixture payloads signed with the deployment's own
+webhook secret, detection and the reconciler pick them up on the next poll pass, the Attio mirror
+runs in dry mode, E is computed from the governor's allow verdicts and read by the KPI step, which
+reads the LinkedIn block precisely as it reads the email lanes today. The daily roll-up is written
+under `tools/linkedin/runs/` and the funnel table is posted stage by stage in
+`08-whole-loop-run.md`'s shape: accounts, filled, routed, ordered, governed slots, would-send,
+fake accepts, fake replies, stops by reason. Every stage balances under the ledger law, and the
+KPI step reads the LinkedIn block.
+
+**What green means, precisely.** The bands come from the cohort's already-measured numbers: 25
+accounts arrive and 25 pass; up to 100 of the bench's candidates fill, matching the WP8 baseline;
+82 of the 100 route on email, unchanged, because the email block still runs beside the LinkedIn
+block in a whole-loop run; of the 100 filled picks, 95 carry a linkedin URL and are
+LinkedIn-routing-eligible; orders created are capped at today's LinkedIn P sum of 30, because
+dispatch loads the queue and the governor, not dispatch, meters what actually goes out. Allowed
+stop reasons: `govern:no_window_today`, `fill:channel_busy`, `fill:account_cap`,
+`gate:hook_not_approved`, plus the pre-existing email-side reasons the WP8 baseline already named.
+Forbidden, and each a hard stop for this package's own acceptance: any reason carrying an
+api-error shape (`send:api_429`, `send:provider_429`, `send:checkpoint`, `send:rejected`,
+`events:bad_signature`, or any code this run was not told to expect), any stage anywhere under
+`tools/*/runs/` for that date where arrived does not equal passed plus stopped, and any evidence
+of a real write, because dry mode never writes.
+
+**What "on the right path" means at each earlier milestone.** This is the checklist the swarm
+follows before WPU10b closes the loop, each one a different kind of evidence for a different kind
+of risk:
+
+- **Wave 1 (WPU1, WPU2, WPU3):** the governor's own week simulation and the schema's contract
+  tests. No network exists yet; the evidence is that the pure decision function and the data model
+  hold under a week of synthetic pressure with no human watching.
+- **WPU3b:** live Unipile responses diffed against the fixtures wave 1 to 3 were built against.
+  The evidence is that the inferred shapes and the provider's real shapes agree, before three more
+  packages are written on top of them.
+- **Wave 3 (WPU4 to WPU7):** the scenario suite for a late accept, a reply, a checkpoint, and a
+  crash between send and record. The evidence is that the sequence engine and the detection path
+  survive the failure modes a live seat will actually produce, still with no network involved.
+- **Wave 4, proved by this dry day:** WPU10b is not wave 4's own build gate, since it runs after
+  WPU11's deploy; it is wave 4's integration proof. The facade (WPU9) and the daily report
+  (WPU10) were each tested against a fake in isolation; this dry day is the evidence that they
+  compose correctly with the planner, dispatch, the governor and the webhook route, on a real
+  deployment, with nothing simulated except the far end of the wire.
+- **Wave 5 (WPU11):** the deployed dry slot balances, from `--smoke` and the two race probes. The
+  evidence is that the deployment itself, its environment and its concurrency behave once real
+  infrastructure is involved, independent of whether the whole loop has been run across it yet.
+- **Stage 0 and stage 1 (PRD 9.5):** the live gates. Everything above is evidence gathered with no
+  LinkedIn or Unipile call in it; stage 0 is the first controlled call against the real API, and
+  stage 1 is the first real prospect. Nothing in WPU10b substitutes for either.
 
 ### 10.3 The fake Unipile fixture set
 
