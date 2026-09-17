@@ -215,6 +215,17 @@ def test_finder_sample_skips_mock_domains() -> None:
     check("cohort csv exists and yields rows", bool(rows), True)
     check("no .test domains", any(r["job_title"] and ".test" in r["record_id"] for r in rows), False)
     check("titles are real strings", all(r["job_title"] for r in rows), True)
+    hundred = sample_finder(path, 100)
+    check("cohort has at least 100 real titles", len(hundred) >= 100, True)
+
+
+def test_min_n_pads_from_finder_dir() -> None:
+    from .bench_jev import FINDER_RUNS_DIR, sample_finder_dir
+    rows = sample_finder_dir(FINDER_RUNS_DIR, 100)
+    check("finder dir pads to 100", len(rows) >= 100, True)
+    check("padded titles unique", len({r["job_title"] for r in rows}), len(rows))
+    check("no .test in padded sample",
+          any(".test" in (r["record_id"] or "") for r in rows), False)
 
 
 def test_available_without_key() -> None:
@@ -239,6 +250,7 @@ TESTS = (
     test_identify_decide_fake,
     test_judge_decide_fake,
     test_finder_sample_skips_mock_domains,
+    test_min_n_pads_from_finder_dir,
     test_available_without_key,
 )
 

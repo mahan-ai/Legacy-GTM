@@ -17,7 +17,7 @@ TYPESAFE_API_KEY and that half records `skipped`, the existing path
 still runs. OpenRouter is the same.
 
     python3 -m tools.ingest.bench_jev
-    python3 -m tools.ingest.bench_jev --classify-n 80 --no-jev
+    python3 -m tools.ingest.bench_jev --classify-n 100 --min-n 100 --no-jev
 """
 from __future__ import annotations
 
@@ -39,6 +39,9 @@ DEFAULT_IDENTIFY_RUN = os.path.join(
     REPO, "tools", "research", "runs", "2026-09-15-batch-4-acc")
 DEFAULT_FINDER_CSV = os.path.join(
     REPO, "tools", "finder", "runs", "2026-09-15-cohort-people.csv")
+FINDER_RUNS_DIR = os.path.join(REPO, "tools", "finder", "runs")
+RESEARCH_RUNS_DIR = os.path.join(REPO, "tools", "research", "runs")
+MIN_CLASSIFY = 100
 
 
 def _read_json(path: str):
@@ -78,32 +81,46 @@ def _person_row(record: dict) -> dict | None:
 
 
 def sample_attio(attio: Attio, n: int) -> list[dict]:
-    """One page of live people who already have a title. Ground truth is
-    the seniority / role_type Attio already stores — the production
-    regex-then-model path, not a fixture."""
-    body = {"limit": min(max(n * 4, 50), 200),
-            "filter": {"$and": [
-                {"job_title": {"$not_empty": True}},
-                {"seniority": {"$not_empty": True}},
-            ]}}
-    try:
-        page = attio._request("POST", "/objects/people/records/query", body)["data"]
-    except AttioError:
-        page = attio._request(
-            "POST", "/objects/people/records/query",
-            {"limit": min(max(n * 4, 50), 200)},
-        )["data"]
-    rows = []
-    for rec in page:
-        row = _person_row(rec)
-        if row:
-            rows.append(row)
-    tail = [r for r in rows if not r["regex_complete"]]
-    head = [r for r in rows if r["regex_complete"]]
+    """Live people who already have a title. Ground truth is the
+    seniority / role_type Attio already stores — the production
+    regex-then-model path, not a fixture. Pages until `n` unique titles
+    (or the scan cap), so a 100-row bench is not stuck on one 200-record
+    page that happened to be regex-heavy."""
+    collected: list[dict] = []
+    seen: set[str] = set()
+    offset = 0
+    page_size = 200
+    scan_cap = max(n * 5, 500)
+    filt = {"$and": [
+        {"job_title": {"$not_empty": True}},
+        {"seniority": {"$not_empty": True}},
+    ]}
+    while len(collected) < n * 2 and offset < scan_cap:
+        body: dict = {"limit": page_size, "offset": offset, "filter": filt}
+        try:
+            page = attio._request("POST", "/objects/people/records/query", body)["data"]
+        except AttioError:
+            page = attio._request(
+                "POST", "/objects/people/records/query",
+                {"limit": page_size, "offset": offset},
+            )["data"]
+        if not page:
+            break
+        for rec in page:
+            row = _person_row(rec)
+            if not row or row["job_title"] in seen:
+                continue
+            seen.add(row["job_title"])
+            collected.append(row)
+        if len(page) < page_size:
+            break
+        offset += page_size
+    tail = [r for r in collected if not r["regex_complete"]]
+    head = [r for r in collected if r["regex_complete"]]
     half = max(n // 2, 1)
     sample = tail[:half] + head[: n - len(tail[:half])]
     if len(sample) < n:
-        extra = [r for r in rows if r not in sample]
+        extra = [r for r in collected if r not in sample]
         sample.extend(extra[: n - len(sample)])
     return sample[:n]
 
@@ -136,6 +153,29 @@ def sample_finder(path: str, n: int) -> list[dict]:
             })
     tail = [r for r in out if not r["regex_complete"]]
     return (tail + [r for r in out if r["regex_complete"]])[:n]
+
+
+def sample_finder_dir(directory: str, n: int, *, skip_titles: set[str] | None = None) -> list[dict]:
+    """Union of real finder people.csv files under `directory`, same
+    catchall/.test skip as `sample_finder`. Used to pad the sample to
+    MIN_CLASSIFY when one roster file is short."""
+    skip_titles = set(skip_titles or ())
+    out: list[dict] = []
+    seen: set[str] = set(skip_titles)
+    if not os.path.isdir(directory):
+        return []
+    for name in sorted(os.listdir(directory)):
+        if not name.endswith("-people.csv"):
+            continue
+        path = os.path.join(directory, name)
+        for row in sample_finder(path, 10_000):
+            if row["job_title"] in seen:
+                continue
+            seen.add(row["job_title"])
+            out.append(row)
+            if len(out) >= n:
+                return out
+    return out[:n]
 
 
 def _agree(got, want) -> bool | None:
@@ -255,154 +295,193 @@ def run_classify(rows: list[dict], *, use_jev: bool, use_openrouter: bool) -> di
 
 # ---------------------------------------------------------------- identify / judge
 
+def _load_json(path: str):
+    if not os.path.exists(path):
+        return None
+    return _read_json(path)
+
+
 def _load_run(run_dir: str) -> tuple[dict, dict, dict]:
-    state = _read_json(os.path.join(run_dir, "state.json"))
-    identify = _read_json(os.path.join(run_dir, "responses", "identify-01.json"))
-    judge_resp = _read_json(os.path.join(run_dir, "responses", "judge-01.json"))
-    write = _read_json(os.path.join(run_dir, "responses", "write-01.json"))
+    state = _load_json(os.path.join(run_dir, "state.json")) or {}
+    identify = _load_json(os.path.join(run_dir, "responses", "identify-01.json")) or {}
+    judge_resp = _load_json(os.path.join(run_dir, "responses", "judge-01.json")) or {}
+    write = _load_json(os.path.join(run_dir, "responses", "write-01.json")) or {}
     write_by = {p["key"]: p for p in write.get("people") or []
                 if isinstance(p, dict) and "key" in p}
     return state, identify, {"judge": judge_resp, "write_by": write_by}
 
 
-def run_identify(run_dir: str, *, use_jev: bool) -> dict:
+def research_run_dirs(root: str = RESEARCH_RUNS_DIR) -> list[str]:
+    """Every research run that has a stamped identify response. batch-4-acc
+    first — that's the accepted pack — then the rest alphabetically, keys
+    de-duped by the callers so a rehearsal of the same person doesn't
+    count twice."""
+    if not os.path.isdir(root):
+        return []
+    dirs = []
+    for name in sorted(os.listdir(root)):
+        d = os.path.join(root, name)
+        if os.path.isfile(os.path.join(d, "responses", "identify-01.json")):
+            dirs.append(d)
+    dirs.sort(key=lambda d: (0 if d.endswith("batch-4-acc") else 1, d))
+    return dirs
+
+
+def run_identify(run_dirs: list[str], *, use_jev: bool) -> dict:
     from ..research import identify as identify_mod
     from ..research.state import RunDir
 
-    state, sonnet, _ = _load_run(run_dir)
-    run_id = os.path.basename(run_dir.rstrip("/"))
-    run = RunDir(run_id=run_id, label=run_id, root=run_dir)
-    sonnet_by = {p["key"]: p for p in sonnet.get("people") or []
-                 if isinstance(p, dict) and "key" in p}
     stats = {
         "n": 0, "identity_agree": 0, "kind_agree": 0, "title_matches_agree": 0,
         "jev_skipped": 0, "jev_seconds": 0.0, "jev_usd": 0.0,
         "jev_schema_ok": 0, "sonnet_schema_ok": 0, "rows": [],
+        "runs": [],
     }
-    for key, entry in state.get("people", {}).items():
-        truth = sonnet_by.get(key)
-        if not truth:
-            continue
-        hits = identify_mod._read_pack(run, key)
-        stats["n"] += 1
-        if truth.get("identity") in ("confirmed", "collision", "unknown"):
-            stats["sonnet_schema_ok"] += 1
-        if not use_jev:
-            stats["rows"].append({"key": key, "truth_identity": truth.get("identity"),
-                                  "jev_skipped": "disabled"})
-            continue
-        got = identify_mod.decide(key, entry, hits)
-        meta = got.get("_jev") or {}
-        stats["jev_seconds"] += meta.get("seconds") or 0
-        stats["jev_usd"] += meta.get("usd") or 0
-        skipped = bool(meta.get("skipped"))
-        if skipped:
-            stats["jev_skipped"] += 1
-        if got.get("identity") in ("confirmed", "collision", "unknown") and not skipped:
-            stats["jev_schema_ok"] += 1
-        if not skipped:
-            if got.get("identity") == truth.get("identity"):
-                stats["identity_agree"] += 1
-            if (got.get("artifact") or {}).get("kind") == (truth.get("artifact") or {}).get("kind"):
-                stats["kind_agree"] += 1
-            if got.get("title_matches") == truth.get("title_matches"):
-                stats["title_matches_agree"] += 1
-        stats["rows"].append({
-            "key": key,
-            "truth_identity": truth.get("identity"),
-            "jev_identity": got.get("identity"),
-            "truth_kind": (truth.get("artifact") or {}).get("kind"),
-            "jev_kind": (got.get("artifact") or {}).get("kind"),
-            "truth_title_matches": truth.get("title_matches"),
-            "jev_title_matches": got.get("title_matches"),
-            "jev_url": (got.get("artifact") or {}).get("url"),
-            "truth_url": (truth.get("artifact") or {}).get("url"),
-            "skipped": meta.get("skipped"),
-            "seconds": meta.get("seconds"),
-            "confidence": meta.get("identity_confidence"),
-        })
-    stats["jev_usd"] = round(stats["jev_usd"], 8)
-    stats["jev_seconds"] = round(stats["jev_seconds"], 4)
-    return stats
-
-
-def run_judge(run_dir: str, *, use_jev: bool) -> dict:
-    from ..research import judge as judge_mod
-
-    state, _, extra = _load_run(run_dir)
-    sonnet_by = {p["key"]: p for p in extra["judge"].get("people") or []
-                 if isinstance(p, dict) and "key" in p}
-    write_by = extra["write_by"]
-    stats = {
-        "n": 0, "verdict_agree": 0, "regex_findings": 0,
-        "sonnet_rewrite": 0, "jev_rewrite": 0, "sonnet_pass": 0, "jev_pass": 0,
-        "jev_skipped": 0, "jev_seconds": 0.0, "jev_usd": 0.0,
-        "jev_schema_ok": 0, "sonnet_schema_ok": 0,
-        "regex_clears_after_sonnet": 0, "rows": [],
-    }
-    people = state.get("people", {})
-    keys = [k for k in sorted(people) if k in write_by and k in sonnet_by]
-    batch_hooks = [write_by[k].get("hook") or "" for k in keys]
-    for key in keys:
-        entry = dict(people[key])
-        original = write_by[key].get("hook") or ""
-        entry["hook"] = original
-        who = judge_mod._who(entry)
-        findings = judge_mod.regex_judge(
-            original, company=who.get("company", ""),
-            domain=who.get("domain", ""),
-            tier=judge_mod._effective_tier(entry, who),
-        )
-        truth = sonnet_by[key]
-        stats["n"] += 1
-        if findings:
-            stats["regex_findings"] += 1
-        if truth.get("verdict") in ("pass", "rewrite"):
-            stats["sonnet_schema_ok"] += 1
-        if truth.get("verdict") == "rewrite":
-            stats["sonnet_rewrite"] += 1
-        else:
-            stats["sonnet_pass"] += 1
-        sonnet_hook = (truth.get("hook") or "").strip() or original
-        after = judge_mod.regex_judge(
-            sonnet_hook, company=who.get("company", ""),
-            domain=who.get("domain", ""),
-            tier=judge_mod._effective_tier(entry, who),
-        )
-        if not after:
-            stats["regex_clears_after_sonnet"] += 1
-
-        jev_row = None
-        skipped = False
-        if use_jev:
-            others = [h for k2, h in zip(keys, batch_hooks) if k2 != key]
-            jev_row = judge_mod.decide(key, entry, findings, batch_hooks=others)
-            meta = jev_row.get("_jev") or {}
+    seen: set[str] = set()
+    for run_dir in run_dirs:
+        state, sonnet, _ = _load_run(run_dir)
+        run_id = os.path.basename(run_dir.rstrip("/"))
+        run = RunDir(run_id=run_id, label=run_id, root=run_dir)
+        sonnet_by = {p["key"]: p for p in sonnet.get("people") or []
+                     if isinstance(p, dict) and "key" in p}
+        stats["runs"].append(run_id)
+        for key, entry in state.get("people", {}).items():
+            if key in seen:
+                continue
+            truth = sonnet_by.get(key)
+            if not truth:
+                continue
+            seen.add(key)
+            hits = identify_mod._read_pack(run, key)
+            stats["n"] += 1
+            if truth.get("identity") in ("confirmed", "collision", "unknown"):
+                stats["sonnet_schema_ok"] += 1
+            if not use_jev:
+                stats["rows"].append({"key": key, "run": run_id,
+                                      "truth_identity": truth.get("identity"),
+                                      "jev_skipped": "disabled"})
+                continue
+            got = identify_mod.decide(key, entry, hits)
+            meta = got.get("_jev") or {}
             stats["jev_seconds"] += meta.get("seconds") or 0
             stats["jev_usd"] += meta.get("usd") or 0
             skipped = bool(meta.get("skipped"))
             if skipped:
                 stats["jev_skipped"] += 1
+            if got.get("identity") in ("confirmed", "collision", "unknown") and not skipped:
+                stats["jev_schema_ok"] += 1
+            if not skipped:
+                if got.get("identity") == truth.get("identity"):
+                    stats["identity_agree"] += 1
+                if (got.get("artifact") or {}).get("kind") == (truth.get("artifact") or {}).get("kind"):
+                    stats["kind_agree"] += 1
+                if got.get("title_matches") == truth.get("title_matches"):
+                    stats["title_matches_agree"] += 1
+            stats["rows"].append({
+                "key": key,
+                "run": run_id,
+                "truth_identity": truth.get("identity"),
+                "jev_identity": got.get("identity"),
+                "truth_kind": (truth.get("artifact") or {}).get("kind"),
+                "jev_kind": (got.get("artifact") or {}).get("kind"),
+                "truth_title_matches": truth.get("title_matches"),
+                "jev_title_matches": got.get("title_matches"),
+                "jev_url": (got.get("artifact") or {}).get("url"),
+                "truth_url": (truth.get("artifact") or {}).get("url"),
+                "skipped": meta.get("skipped"),
+                "seconds": meta.get("seconds"),
+                "confidence": meta.get("identity_confidence"),
+            })
+    stats["jev_usd"] = round(stats["jev_usd"], 8)
+    stats["jev_seconds"] = round(stats["jev_seconds"], 4)
+    return stats
+
+
+def run_judge(run_dirs: list[str], *, use_jev: bool) -> dict:
+    from ..research import judge as judge_mod
+
+    stats = {
+        "n": 0, "verdict_agree": 0, "regex_findings": 0,
+        "sonnet_rewrite": 0, "jev_rewrite": 0, "sonnet_pass": 0, "jev_pass": 0,
+        "jev_skipped": 0, "jev_seconds": 0.0, "jev_usd": 0.0,
+        "jev_schema_ok": 0, "sonnet_schema_ok": 0,
+        "regex_clears_after_sonnet": 0, "rows": [], "runs": [],
+    }
+    seen: set[str] = set()
+    for run_dir in run_dirs:
+        state, _, extra = _load_run(run_dir)
+        run_id = os.path.basename(run_dir.rstrip("/"))
+        sonnet_by = {p["key"]: p for p in extra["judge"].get("people") or []
+                     if isinstance(p, dict) and "key" in p}
+        write_by = extra["write_by"]
+        if not sonnet_by or not write_by:
+            continue
+        stats["runs"].append(run_id)
+        people = state.get("people", {})
+        keys = [k for k in sorted(people)
+                if k in write_by and k in sonnet_by and k not in seen]
+        batch_hooks = [write_by[k].get("hook") or "" for k in keys]
+        for key in keys:
+            seen.add(key)
+            entry = dict(people[key])
+            original = write_by[key].get("hook") or ""
+            entry["hook"] = original
+            who = judge_mod._who(entry)
+            findings = judge_mod.regex_judge(
+                original, company=who.get("company", ""),
+                domain=who.get("domain", ""),
+                tier=judge_mod._effective_tier(entry, who),
+            )
+            truth = sonnet_by[key]
+            stats["n"] += 1
+            if findings:
+                stats["regex_findings"] += 1
+            if truth.get("verdict") in ("pass", "rewrite"):
+                stats["sonnet_schema_ok"] += 1
+            if truth.get("verdict") == "rewrite":
+                stats["sonnet_rewrite"] += 1
             else:
-                if jev_row.get("verdict") in ("pass", "rewrite"):
-                    stats["jev_schema_ok"] += 1
-                if jev_row.get("verdict") == "rewrite":
-                    stats["jev_rewrite"] += 1
+                stats["sonnet_pass"] += 1
+            sonnet_hook = (truth.get("hook") or "").strip() or original
+            after = judge_mod.regex_judge(
+                sonnet_hook, company=who.get("company", ""),
+                domain=who.get("domain", ""),
+                tier=judge_mod._effective_tier(entry, who),
+            )
+            if not after:
+                stats["regex_clears_after_sonnet"] += 1
+
+            jev_row = None
+            if use_jev:
+                others = [h for k2, h in zip(keys, batch_hooks) if k2 != key]
+                jev_row = judge_mod.decide(key, entry, findings, batch_hooks=others)
+                meta = jev_row.get("_jev") or {}
+                stats["jev_seconds"] += meta.get("seconds") or 0
+                stats["jev_usd"] += meta.get("usd") or 0
+                skipped = bool(meta.get("skipped"))
+                if skipped:
+                    stats["jev_skipped"] += 1
                 else:
-                    stats["jev_pass"] += 1
-                if jev_row.get("verdict") == truth.get("verdict"):
-                    stats["verdict_agree"] += 1
-        stats["rows"].append({
-            "key": key,
-            "regex_codes": [f.code for f in findings],
-            "sonnet_verdict": truth.get("verdict"),
-            "jev_verdict": None if jev_row is None else jev_row.get("verdict"),
-            "jev_reasons": None if jev_row is None else jev_row.get("reasons"),
-            "sonnet_hook": sonnet_hook,
-            "original_hook": original,
-            "regex_clears_after_sonnet": not after,
-            "skipped": None if jev_row is None else (jev_row.get("_jev") or {}).get("skipped"),
-        })
+                    if jev_row.get("verdict") in ("pass", "rewrite"):
+                        stats["jev_schema_ok"] += 1
+                    if jev_row.get("verdict") == "rewrite":
+                        stats["jev_rewrite"] += 1
+                    else:
+                        stats["jev_pass"] += 1
+                    if jev_row.get("verdict") == truth.get("verdict"):
+                        stats["verdict_agree"] += 1
+            stats["rows"].append({
+                "key": key,
+                "run": run_id,
+                "regex_codes": [f.code for f in findings],
+                "sonnet_verdict": truth.get("verdict"),
+                "jev_verdict": None if jev_row is None else jev_row.get("verdict"),
+                "jev_reasons": None if jev_row is None else jev_row.get("reasons"),
+                "sonnet_hook": sonnet_hook,
+                "original_hook": original,
+                "regex_clears_after_sonnet": not after,
+                "skipped": None if jev_row is None else (jev_row.get("_jev") or {}).get("skipped"),
+            })
     stats["jev_usd"] = round(stats["jev_usd"], 8)
     stats["jev_seconds"] = round(stats["jev_seconds"], 4)
     return stats
@@ -465,12 +544,18 @@ def _print_judge(s: dict) -> None:
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="bench_jev", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--classify-n", type=int, default=40,
-                   help="Attio people to sample (live read, default 40)")
+    p.add_argument("--classify-n", type=int, default=MIN_CLASSIFY,
+                   help="Attio people to sample (live read, default 100)")
     p.add_argument("--finder", default=DEFAULT_FINDER_CSV,
                    help="real finder people.csv to fold into the title sample")
-    p.add_argument("--finder-n", type=int, default=40)
-    p.add_argument("--identify-run", default=DEFAULT_IDENTIFY_RUN)
+    p.add_argument("--finder-n", type=int, default=MIN_CLASSIFY,
+                   help="finder titles to fold in (default 100)")
+    p.add_argument("--min-n", type=int, default=MIN_CLASSIFY,
+                   help="pad from other finder rosters until the unique "
+                        "title sample reaches this (default 100)")
+    p.add_argument("--identify-run", default=None,
+                   help="single research run dir (default: every run with "
+                        "a stamped identify-01.json)")
     p.add_argument("--no-attio", action="store_true",
                    help="skip the live Attio page; still uses finder + research run")
     p.add_argument("--no-openrouter", action="store_true")
@@ -506,12 +591,20 @@ def main(argv: list[str] | None = None) -> int:
             continue
         seen.add(row["job_title"])
         uniq.append(row)
+    if len(uniq) < args.min_n:
+        uniq.extend(sample_finder_dir(
+            FINDER_RUNS_DIR, args.min_n - len(uniq), skip_titles=seen))
+        seen = {r["job_title"] for r in uniq}
+        extra["finder_padded"] = True
     classify_rows = uniq
+    extra["classify_n"] = len(classify_rows)
 
     extra["classify"] = run_classify(
         classify_rows, use_jev=use_jev, use_openrouter=not args.no_openrouter)
-    extra["identify"] = run_identify(args.identify_run, use_jev=use_jev)
-    extra["judge"] = run_judge(args.identify_run, use_jev=use_jev)
+    identify_dirs = ([args.identify_run] if args.identify_run
+                     else research_run_dirs())
+    extra["identify"] = run_identify(identify_dirs, use_jev=use_jev)
+    extra["judge"] = run_judge(identify_dirs, use_jev=use_jev)
 
     _print_classify(extra["classify"])
     _print_identify(extra["identify"])
