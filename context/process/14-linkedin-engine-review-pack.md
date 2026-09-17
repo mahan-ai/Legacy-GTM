@@ -10,6 +10,9 @@ is fiction, a single point of failure nobody named.
 
 ---
 
+
+> **For an AI reviewer:** use the single bundle `context/process/review/linkedin-engine-review-bundle-2026-09-17.md` (1.26 MB, 14,400 lines, 23 documents inlined in full, with the review request and the JSON output schema at the top). This pack is the human-facing index of the same material.
+
 ## 1 · One-page brief
 
 **What is being built.** A sequencer for LinkedIn outreach (connection request, then up to three
