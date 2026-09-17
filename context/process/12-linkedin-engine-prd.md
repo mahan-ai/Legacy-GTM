@@ -3,8 +3,11 @@
 **Status:** design, nothing built. **Scope:** internal only, Nairon's own seats, for Luka's
 network building. Nothing here is commercialised (`decisions.md`, 2026-09-17 13:58).
 **Provider today:** HeyReach stays in production until the canary passes (same entry).
-**Component research:** `context/research/linkedin-engine/01` to `07`, plus
+**Component research:** `context/research/linkedin-engine/01` to `08`, plus
 `context/research/unipile-prior-art-2026-09-17.md` and `unipile-reliability-2026-09-17.md`.
+**Runtime:** Convex (`decisions.md`, 2026-09-17 18:35), on the verified platform facts in
+note `08-convex-runtime.md`. Sections 3 and 10 are written against it; note 04's Lambda and
+DynamoDB recommendation is superseded and section 3.4 maps every mechanism across.
 **Integration contract:** unchanged from `11-linkedin-heyreach.md`. Only the provider changes.
 
 Every table row below cites the note it comes from. Where two notes disagree, the row says
@@ -25,9 +28,10 @@ which one this PRD followed and why.
 
 ### 1.2 The decision
 
-Build our own sequencer on Unipile's primitives, as a headless Python service that presents
+Build our own sequencer on Unipile's primitives, as a headless engine that presents
 itself to the existing pipeline through a `UnipileProvider` facade satisfying the
-`SendingProvider` Protocol (`tools/ingest/provider.py`). First seat is Mahan's throwaway
+`SendingProvider` Protocol (`tools/ingest/provider.py`). **The engine runs on Convex and the
+facade stays in Python** (`decisions.md`, 2026-09-17 18:35); the boundary is section 3.2. First seat is Mahan's throwaway
 account, so a canary exists before any daily-driver seat is touched. 80 invitations per seat
 per week is the accepted rate. HeyReach keeps running production until the canary passes.
 (`decisions.md`, 2026-09-17 13:58 and 13:51.)
@@ -41,7 +45,7 @@ per week is the accepted rate. HeyReach keeps running production until the canar
 | **No commercial use.** Nothing from this repo is sold or operated for anyone else | Luka's scope statement. It does not change LinkedIn's restriction mechanics at all, only the blast radius | decisions.md 2026-09-17 13:58; note 07 §5.1 |
 | **No sales lane on day one** | The sales pair (`li/sales/L3/Ops/*`) is created and not live today; the canary carries podcast, mentorship and content only | `11-linkedin-heyreach.md` §2; decisions.md 2026-09-17 11:28 |
 | **No profile-view step, no warm-up posting automation, no withdrawal-as-incident-response** | The profile fetch already is the view; posting is a human habit, not engine scope; withdrawing during an incident does not lift a restriction and costs a 3-week re-invite lockout per person | note 03 §(b.8); note 07 §2.2 item 4 |
-| **No Convex, no container, no second runtime** | The ledger law, the Attio client and the reason vocabulary are load-bearing Python already; this engine is the missing half of an existing Python pipeline | note 04 §6 |
+| **No second backend beyond Convex, and no container** | One Convex deployment plus the existing Python pipeline. The ledger law, the Attio client and the reason vocabulary stay load-bearing Python, so the boundary in section 3.2 is the whole of the split. **This row previously read "no Convex"; the 2026-09-17 18:35 decision reversed it, and section 3.1 records both the reasons and the price** | decisions.md 2026-09-17 18:35 |
 
 ### 1.4 Success criteria
 
@@ -122,11 +126,11 @@ notes and are marked.
 | I3 | **The ledger balances.** For every run, at the `govern` stage, `arrived == passed + stopped`, every stop carrying a code from the closed list | note 02 §(e.9)3; `tools/CLAUDE.md` |
 | I4 | **A defer always names a time, or names why it cannot.** `verdict='defer'` implies `next_eligible_at` is set, or the reason is one of the three where no time is knowable: `govern:seat_paused`, `govern:pending_invites_ceiling`, `govern:human_reserve_exhausted` | note 02 §(e.9)4 |
 | I5 | **Halt is sticky and first-reason-wins.** Once halted, no path other than an operator release changes it, and `halted_reason` records the **first** trigger | note 02 §(e.9)5 |
-| I6 | **One write in flight per seat.** At no instant do two action rows for the same seat sit `reserved` with non-expired leases | note 02 §(e.9)6; note 04 §3.1 |
-| I7 | **Reserved rows do not leak.** Every `reserved` row reaches a terminal outcome or is swept by the orphan reconciler within one lease TTL plus one poll interval | note 02 §(e.9)7 |
+| I6 | **One write in flight per seat.** At no instant do two action rows for the same seat sit `reserved` with the seat's current fence. On Convex this is a data property, not a lock: two reserves both patch the seat document, so the second conflicts and is re-run | note 02 §(e.9)6; note 08 §1.9 |
+| I7 | **Reserved rows do not leak.** Every `reserved` row reaches a terminal outcome or is swept by the orphan reconciler within one reconcile horizon plus one poll interval | note 02 §(e.9)7 |
 | I8 | **The day plan is drawn at most once per seat-local day**, enforced by a unique constraint, not by application code | note 02 §(e.9)8 |
 | I9 | **Slots are consumed at most once.** `consumed_by_event_id` is set exactly once and never cleared | note 02 §(e.9)9 |
-| I10 | **Reads never take the lease and writes always do.** A read path that takes it is a bug; a write path that does not is a worse one | note 02 §(e.9)10 |
+| I10 | **Reads never serialise and writes always do.** A read path that forces itself through the seat's write serialisation is a bug; a write path that does not go through the reserve mutation is a worse one | note 02 §(e.9)10; note 08 §1.9 |
 | I11 | **The observed-invitation table only grows.** No delete, and `first_seen_at` is never updated after insert | note 02 §(e.9)11 |
 | I12 | **The kill switch short-circuits everything.** When engaged, `decide()` returns before touching the clock, the budget or the store, and it is read fresh, never cached | note 02 §(e.9)12 |
 | I13 | **A step with a `sent` outbox row is never attempted again, full stop.** The idempotency key is the row's existence, not a header, because Unipile documents no idempotency key | note 03 §(c.5); note 05 §1.2; note 04 §3.3 |
@@ -145,9 +149,9 @@ budget, the clock, the lock and the halt, and it owns the audit record of every 
 
 - **`peek(seat, action_type, at)`** is read-only, takes no lock, and is for planning, dry runs
   and reports.
-- **`reserve(seat, action_type, our_action_id, at)`** holds the seat lease and, on `allow`,
-  writes the `reserved` action row **inside the same transaction as the checks**. Nothing else
-  may reserve.
+- **`reserve(seat, action_type, our_action_id, at)`** runs **inside one mutation** and, on
+  `allow`, writes the `reserved` action row **in the same transaction as the checks**. Nothing
+  else may reserve.
 
 **Three verdicts, not two: `allow`, `defer`, `halt`.** The distinction between a hard block and
 a waitable soft block is what turns a governor into something a scheduler can plan against
@@ -158,8 +162,8 @@ spacing and cooldown are waitable.
 (final and free), group 2 the clock (cheap, and it sets a real next-eligible instant), group 3
 the budget (the expensive query, so it goes after the cheap gates), group 4 health (invitations
 only), group 5 rhythm (last, because it is the only group whose answer changes second by
-second), group 6 the lease, which **re-evaluates groups 3 to 5 inside the transaction** because
-the lease may have been held for minutes.
+second), group 6 the commit, which **re-evaluates groups 3 to 5 inside the same transaction**
+because the caller may have decided on a `peek` taken minutes earlier.
 
 #### The numbers, at 80 invitations per seat per week
 
@@ -226,7 +230,7 @@ Four layers, ordered by how fast an agent can pull them (note 04 §3.6; note 02 
 | 1 | `control pause` (global) | Zero writes on every seat. **Reads keep running**, because losing the accept and human-activity picture the moment we stop is exactly backwards: reconciliation is not outreach | one tick, 5 minutes | every seat |
 | 2 | `control seat-pause <id>` | Zero writes on one seat, reads continue. **More than 5 days paused means it resumes into ramp W1** | one tick | one seat |
 | 3 | `control dry-run` | Every step runs, only the network write is skipped, and a full run report is still produced with `applied: false`. **This is the rehearsal switch and it is what makes the swarm safe to iterate** | one tick | every seat |
-| 4 | `aws scheduler update-schedule --name li-tick --state DISABLED` | No ticks at all | immediate | the whole engine |
+| 4 | The dashboard's **Pause deployment** | No function calls at all, crons skipped. **It queues scheduled jobs rather than cancelling them, so they all fire on Resume**: always engage layer 1 first and never Resume with it cleared (section 3.9) | immediate | the whole deployment |
 
 Three rules on the kill switch itself (note 02 §(e.6)):
 
@@ -257,7 +261,7 @@ recorded reason, and the seat comes back at ramp W1, never at its pre-incident v
 | **Webhook** | Endpoint down, signature wrong, event lost | **Nothing breaks, because no state is written only by a webhook.** Bad signature is a 401 and nothing is written; a lost event is picked up by the next poll | v2 retries only twice at 2s and 12s with no dead-letter queue and **no resend endpoint**, so a lost event is permanently lost from Unipile's side. The poll is the recovery path by design | note 04 §3.5; note 05 §3, §6.1 |
 | **Duplicate webhook** | Same event delivered twice | **Dedupe on the Event Object `id` in front of any side-effecting logic**, not just in front of a database insert | A duplicate `relation.new` that slips past a naive INSERT guard can still re-trigger a "send message 1" action if the dedupe check is in the wrong layer | note 05 §6.5 |
 | **Copy** | An unrendered `{{variable}}`, a missing hook, an over-length note | **Refuse the send and raise.** A missing hook on a hook lane excludes the person entirely | Unipile performs no substitution: whatever string we pass is what a real prospect reads | note 06 §3 |
-| **Two workers** | Overlapping ticks, a rolling deploy | **The lease grants one holder and the fence token rejects a stale holder's late write** | A bare TTL lock does not stop the zombie's final write | note 02 §(e.6); note 04 §3.1 |
+| **Two workers** | Overlapping slot runs, a deploy mid-flight | **The mutation is the critical section, and the fence token rejects a zombie action's late write** | Serializable mutations mean the second reserve conflicts and is re-run, and the fence means an action that wakes after its event moved on writes nothing. A bare TTL lock closed neither | note 02 §(e.6); note 08 §1.9, §9.1 |
 | **Everything else** | A bug in the caller, a retried queue message, a `while True` with a swallowed exception | **Bounded by data, not by code correctness.** The governor is the only thing that can spend budget and it spends it transactionally against a durable count, so the caller's loop rate is irrelevant | note 02 §(f.1); note 04 R13 |
 
 
@@ -267,370 +271,650 @@ recorded reason, and the seat comes back at ramp W1, never at its pre-incident v
 
 ### 3.1 The runtime, and why
 
-**Chosen: one Python Lambda (`gtm-linkedin`), EventBridge Scheduler, DynamoDB.** Note 04
-scored three candidates against sixteen requirements and recommends A on four grounds
-(note 04 §6):
+**Chosen: Convex.** One Convex deployment owns the governor, the seat lifecycle, the sequence
+state, the slot scheduling, every Unipile call, the webhook ingress, the polls, message storage
+and a small Attio mirror. Python keeps the planner, the routing, the hooks, the copy parsing, the
+rendering with its no-brace gate, the ledger and the reason vocabularies, and the
+`UnipileProvider` facade, which hands Convex fully rendered enrollment orders over HTTP and reads
+status back. Attio stays the system of record for people, companies, enrollments and activities
+(`decisions.md`, 2026-09-17 18:35).
 
-| # | Reason | Detail | Source |
+**This supersedes note 04 §6**, which scored three candidates and recommended one Python Lambda
+with EventBridge Scheduler and DynamoDB. Note 04 was not wrong on its own terms; the decision
+changed the terms. Six reasons, each tied to a verified platform fact in note 08 rather than to a
+preference:
+
+| # | Reason | The fact behind it | Source |
 |---|---|---|---|
-| 1 | The ledger law is Python, and the law is the product | `ledger.py`, `report.py`, `reasons.py`, `attio.py`, `account_state.py`, `copy_doc.py` already encode correctness we paid for twice. Reimplementing them in TypeScript is re-earning it | note 04 §6 point 1, R15 |
-| 2 | This engine is the missing half of an existing Python pipeline | It terminates in a `UnipileProvider` behind the `SendingProvider` Protocol so `dispatch.py`, `preflight.py`, `cutover.py`, `sweep_completed.py` do not change shape | note 04 §6 point 2; `tools/ingest/provider.py` |
-| 3 | Business hours in a named timezone are two lines of cron in A and a calendar library everywhere else | EventBridge Scheduler does DST itself; Convex crons are UTC only | note 04 §3.4, §6 point 3 |
-| 4 | Cost, cold start and blast radius are identical across all three, so the tiebreaker is testing, and testing favours the language the fixtures are in | under $0.50/month | note 04 §5, §6 point 4 |
+| 1 | **The reserve is a real transaction**, not a hand-rolled lock protocol | Mutations are ACID under optimistic concurrency control, with "true serializability", and a conflicting mutation is re-run automatically | note 08 §1.1, §1.2 |
+| 2 | **One write in flight per seat falls out of the data model** | Two reserves on one seat both patch the seat document, so the second conflicts and is retried. There is no lease protocol to get wrong | note 08 §1.9, §9.1 |
+| 3 | **Per-slot scheduling is native** | `ctx.scheduler.runAt` per pre-drawn slot, scheduled atomically with the mutation that drew the day; if the mutation rolls back, nothing is scheduled | note 08 §1.10, §2.1 |
+| 4 | **The webhook lands first-party, one hop, verified on raw bytes** | HTTP actions at `<deployment>.convex.site`, `await request.text()`, Web Crypto in the default runtime, no cold start | note 08 §3.1, §3.5, §3.9 |
+| 5 | **A deploy cannot wipe a secret** | Variables declared in `convex/convex.config.ts` are validated at deploy time, and environment is deployment state, not deploy payload | note 08 §4.8, §4.9 |
+| 6 | **The dashboard is the operator view**, so there is no console to build | Data, Functions, Logs, Schedules and Deployment Settings, plus `npx convex run` and `npx convex logs` for the swarm | note 08 §7.1, §7.2 |
 
-**The rule this writes down**, so the repo's standard stack is not quietly contradicted:
-Convex is the standard for tools with a frontend; a headless worker extending an existing
-Python pipeline follows the `tools/ingest` precedent (note 04 §6). If a LinkedIn inbox UI is
-ever built, that is a separate frontend decision and the answer then is a Convex-backed
-frontend reading a mirror, not a rewrite of the engine (note 04 §11).
+**What it costs, stated plainly, so nobody discovers it mid-build.**
 
-**Two things stolen from Convex because it is better at them** (note 04 §6):
+- The governor is **re-implemented in TypeScript, not ported**. That is real work, it is why WPU1
+  is first, offline and the largest package, and it is the one place where note 04's "testing
+  favours the language the fixtures are in" argument still bites.
+- Convex crons are **UTC only** (note 08 §2.12). Seat-local business hours therefore live in the
+  day plan, never in a cron. Note 04 counted DST-aware cron as a point for EventBridge; the
+  answer is that the day plan already had to own windows, jitter and holidays, so nothing moved.
+- **Scheduled actions are at most once** and are never retried by Convex (note 08 §1.11). That is
+  the correct pairing for a vendor with no idempotency key, and it means recovery is our
+  reconciler, not a retrier. `@convex-dev/action-retrier` is explicitly **not** used on the send
+  path.
+- On the Free and Starter class only **8 scheduled jobs run at once** (note 08 §2.3). This is the
+  tightest number in the platform and section 3.6 budgets against it.
+- There is **no native TTL** (note 08 §5.5). The sweep is ours, and it is WPU2.
 
-- The control surface is a **named verb**, never a raw CLI incantation:
-  `python3 -m tools.linkedin.control pause|resume|dry-run|seat-pause <id>|status`.
-- A deploy must never be able to wipe a secret: import-time assertion on every required
-  variable, plus a post-deploy dry-run smoke invoke.
+**Plan, region and the standard stack.** Starter, not Free, from day one: same hardware and same
+included amounts, but Free stops writes when a cap is hit while Starter bills the overage, and an
+engine that silently stops mid-month is exactly the failure the kill switch exists to prevent
+(note 08 §7.7, §8.6, §10). Region US East, fixed at creation and not movable (note 08 §5.11).
+Expected bill at our volume is $0. **Non-goal 1.3's "no Convex, no second runtime" row is
+withdrawn** by the 18:35 decision and replaced by the boundary in 3.2; the repo's standard stack
+(Convex, `tools/CLAUDE.md`) now covers this tool too, and the deviation that needed explaining has
+gone away rather than grown.
 
-### 3.2 Components and responsibilities
+**Deployments.** Dev is `fine-ladybug-452` (team Nairon, project gtm-hub, US East), recorded in
+the git-ignored `.env.local`. Production is a separate deployment reached with
+`CONVEX_DEPLOY_KEY` in `.env`. The repo root holds `package.json` and `convex.json`, and
+`convex.json` points at `tools/linkedin/convex/`, so **every `npx convex` command runs from the
+repo root** (`tools/linkedin/CLAUDE.md`).
+
+**Two rules carried over from the Lambda design, because they were right about operations and not
+about AWS** (note 04 §6):
+
+- The control surface is a **named verb**, never a raw incantation:
+  `npx convex run control:pause '{"scope":"global","by":"luka","reason":"..."}'`.
+- A deploy must never be able to ship without a secret. On Convex that is stronger than the
+  import-time assertion note 04 proposed: `convex.config.ts` declares the variables and the deploy
+  fails (note 08 §4.8).
+
+### 3.2 Components and the Python/Convex boundary
+
+**The boundary, in one sentence.** Python decides *who* gets contacted and *what the words are*;
+Convex decides *whether, when and how* the action happens and performs it.
+
+**Convex, under `tools/linkedin/convex/`:**
 
 | Component | Module | Responsibility | Never does | Source |
 |---|---|---|---|---|
-| **Governor** | `tools/linkedin/governor.py` | Answers one question: may this seat do this action right now. Two entry points, `peek` (read-only, no lock) and `reserve` (holds the lease, writes the reservation in the same transaction). Owns the budget, the clock, the lock and the halt, and writes one `li_decisions` row for every answer. Pure logic, `now` is a parameter | Never calls Unipile; never reads the clock; never chooses who to contact or writes copy | note 02 §(e); note 04 §3.2 |
-| **Store** | `tools/linkedin/store.py` | Exactly `get`, `put_if_absent`, `update_if`, `add_if_under`, `transact`, `query_index`, `scan`. Two implementations, `DynamoStore` and `MemoryStore` | Nothing above those seven operations | note 04 §3.10, §10.1 |
-| **Transport** | `tools/linkedin/unipile.py` | Raw `urllib` calls to Unipile: `send_invitation`, `send_message`, `start_chat`, `get_profile`, `list_sent_invitations`, `list_relations`, `list_chats`, `list_chat_messages`, `withdraw_invitation`, `get_account`. No SDK (the Python SDK is generated, beta-only, not on PyPI) | No retries of its own; no policy | note 04 §3.10, §10.1 |
-| **Sequence engine** | `tools/linkedin/sequence.py` | The per-lead state machine, due-step computation, write-ahead, verify-before-retry, the nine stop rules | Never decides pacing; asks the governor | note 03 §(c) |
-| **Reconciler / poll** | `tools/linkedin/poll.py` | Resolve maybe-sents, reconcile accepts, refresh seat health, sweep due-date drift | Never sends | note 04 §8.5; note 05 §5 |
-| **Webhook ingress** | `tools/ingest/deploy/lambda_handler.py` (extended) plus `tools/linkedin/events_unipile.py` | Verify HMAC over raw bytes, dedupe on event id, write the receipt, return 2xx, defer all work | Never branches a sequence inline | note 04 §3.5; note 05 §3 |
-| **Seat fleet** | `tools/linkedin/seats.py` | Connect, reconnect, checkpoint handling, health reads, the `halted_by_governor` state | Never solves a checkpoint automatically | note 01 §"Proposed spec section" |
-| **Provider facade** | `tools/ingest/unipile_provider.py` | `UnipileProvider` satisfying `SendingProvider` verbatim, registered in `provider._REGISTRY` | Never selected by `SENDING_PROVIDER`; chosen per campaign row by column L `channel` | `tools/ingest/provider.py`; `11-linkedin-heyreach.md` §1 |
-| **Control** | `tools/linkedin/control.py` | The only supported way to touch `li_control` and a seat's `paused` flag | No other write path | note 04 §3.6, §6 |
-| **Reasons** | `tools/linkedin/reasons.py` | The closed stop vocabulary. A new drop path means adding the code first | Never a free-text stop | `tools/CLAUDE.md`; note 03 §(c.8) |
+| **Governor, pure** | `governor.ts` | `decide(seat, actionType, now, windows, control)` as a pure function over plain inputs: six gate groups in the stated order, three verdicts, the drawn cap, the slot draw, the window and holiday walk, the accept-rate floor, the penalty cost. No `ctx`, no clock, no `fetch` | Never touches the database, the network or the clock | note 02 §(e); note 08 §8.2 |
+| **Governor, wrapped** | `reserve.ts` | `peek` as an `internalQuery` (read-only, `now` passed in) and the reserve path inside `tick.runSlot`. Writes one `decisions` row for every answer | Never calls Unipile | note 02 §(e.3) |
+| **Schema and control** | `schema.ts`, `control.ts` | The eleven tables of 3.3 with validators and indexes; `pause`, `resume`, `seatPause`, `seatResume`, `setDryRun`, `halt`, `release`, `status` | `control` is the only write path to a pause or a halt | note 08 §9.5 |
+| **Slot planner** | `plan.ts` | `drawDay` (insert-if-absent per seat-local date), `drawAllSeats` (the 30-minute safety cron), `cancelOpenSlots`, re-draw with a new `revision` | Never sends | note 08 §9.2 |
+| **Tick** | `tick.ts` | `runSlot`: one slot run is one `internalMutation` that reads control, picks the due enrollment, calls `decide`, inserts the `reserved` event, consumes the slot, bumps the fence, schedules the send | Never `fetch`es | note 08 §9.1 |
+| **Send** | `send.ts` | The one `internalAction` on the write path: per-call jitter, one `fetch`, then `record` | Never decides pacing, never writes directly | note 08 §9.1 |
+| **Transport** | `unipile.ts` | A thin `fetch` wrapper over Unipile v2 and `errors.ts`, the closed error taxonomy with its four control-flow classes | No retries of its own, no policy | note 01 §3.1; note 03 §(a.3) |
+| **Sequence** | `sequence.ts` | The per-lead state machine, due-step computation, the write-ahead outbox claim, the verifier, the nine stop rules | Never decides pacing; asks the governor | note 03 §(c) |
+| **Poll and reconciler** | `poll.ts` | The three polls paging seat by seat inside one action, the maybe-sent resolver, the high-water-mark fold, the seat-health refresh, the lag and loss instrumentation | Never sends | note 05 §5 |
+| **Webhook** | `http.ts`, `events.ts` | The `httpAction` that verifies on raw bytes and the receipt mutation that dedupes and defers | Never branches a sequence inline | note 08 §9.3 |
+| **Seats** | `seats.ts` | Connect, reconnect, checkpoint handling, health reads, `governState` transitions | Never solves a checkpoint automatically | note 01 |
+| **Attio mirror** | `attio.ts` | The section 8.1 transition table, written from the `record` mutation through a scheduled action | Never the system of record | note 07 §3 |
+| **Report** | `report.ts` | The per-run ledger row and the daily roll-up query behind `GET /report/daily` | Never writes a git file | `tools/CLAUDE.md` |
+| **Crons and env** | `crons.ts`, `convex.config.ts` | Four crons (3.6) and the six typed environment variables (3.7) | | note 08 §2.12, §4.8 |
 
-Reused unchanged: `tools/ingest/ledger.py`, `report.py`, `attio.py`, `account_state.py`,
-`copy_doc.py`, `normalize.py`, `events.notify_slack` (note 04 §6, R15).
+**Python, unchanged where it can be:**
+
+| Component | Module | Responsibility |
+|---|---|---|
+| **Provider facade** | `tools/ingest/unipile_provider.py` | `UnipileProvider` satisfying `SendingProvider` verbatim, registered in `provider._REGISTRY` as `unipile`, chosen per campaign row by column L `channel`, never by `SENDING_PROVIDER` |
+| **Engine client** | `tools/linkedin/engine_client.py` | `urllib` over the five facade routes with the `x-engine-key` header. No SDK, no deploy key |
+| **Rendering** | `tools/ingest/render_linkedin.py`, `copy_doc.py` | The four rendering rules, the post-render no-brace gate, the two-point length check, `normalizeOutboundText`, deterministic variant assignment |
+| **Daily roll-up** | `tools/linkedin/daily.py` | Pulls `GET /report/daily` and writes `tools/linkedin/runs/<date>-daily.json`, committed |
+| **Reused unchanged** | `ledger.py`, `report.py`, `reasons.py`, `attio.py`, `account_state.py`, `normalize.py`, `events.notify_slack` | The ledger law, the closed vocabularies and the CRM client stay exactly as they are |
+
+**The seam: five facade routes plus one webhook route.** All six are declared in
+`convex/http.ts` and served at `https://<deployment>.convex.site` (note 08 §3.1).
+
+| Route | Method | Guard | Serves |
+|---|---|---|---|
+| `/orders` | POST | `x-engine-key` | `add_lead` / `add_leads`: a fully rendered enrollment order, idempotent on `orderKey`. A repeat returns the existing enrollment with `created: false` |
+| `/orders/cancel` | POST | `x-engine-key` | `pause_lead` and `unsubscribe_lead`: stop an enrollment with a code from the closed list |
+| `/orders/holding` | GET | `x-engine-key` | `campaigns_holding`: which enrollments already hold these profile ids, for the pre-flight gate |
+| `/status` | GET | `x-engine-key` | Control rows, both seat state axes, today's drawn cap, pending count, accept rate, reserved rows older than the reconcile horizon, and a governor `peek` per seat |
+| `/report/daily` | GET | `x-engine-key` | Yesterday's ledger: per seat `arrived = passed + stopped`, every stop id and reason, budget consumption, maybe-sent rows, seat health, accept lag, webhook loss |
+| `/unipile` | POST | Unipile HMAC | The webhook (3.5) |
+
+**A refinement of note 08 §9.6, flagged.** Note 08 counted `/unipile` among the five. This PRD
+separates them: the five facade routes are guarded by a shared secret Python holds, `/unipile` is
+guarded by Unipile's HMAC and holds no secret of ours, and the two are built by different work
+packages (WPU9 and WPU6). `/orders/holding` takes the fifth slot because pre-flight needs it and a
+provider Protocol method exists for it.
+
+**Why a secret header and not the Python Convex client.** `pip install convex` with
+`set_admin_auth(deploy_key)` would remove the router, but a deploy key is a full-access admin
+credential and would then live in the Python runtime and in `.env`. The facade keeps that key on
+Luka's machine and in CI only, and the ingest pipeline's precedent is already a shared-secret
+header on a first-party endpoint (note 08 §6.12, §9.6). If a deploy key turns out to be scopeable
+to "run these functions only", this reverses (open question Q22).
+
+**Where the reason vocabulary lives, and why it is in two places.** The closed stop vocabulary is
+Python law (`tools/CLAUDE.md`) and the ledger that enforces it is Python. Convex needs the same
+codes to stamp its rows. The rule: **`tools/linkedin/reasons.py` is the source**, and
+`tools/linkedin/convex/reasons.ts` is a mirror whose only job is to be identical. A test on each
+side fails if the two lists differ, and a new code is added to the Python file first, always.
+Section 3.8's `govern:`, `select:`, `outbox:`, `send:`, `record:`, `events:` and `sequence:`
+vocabularies are unchanged.
 
 ### 3.3 Data model
 
-Note 04 §7 is the storage design and is authoritative on **mechanism**. Note 02 §(e.2) is the
-governor spec and is authoritative on **policy**, including what a count is computed from. Note
-04 §0 states that split itself and note 04 §3.2 already concedes the one place it binds. This
-section is note 04's table layout with note 02's logical tables folded in and note 03's finer
-state set adopted.
+Note 04 §7 was the storage design and is superseded on **mechanism**. Note 02 §(e.2) is the
+governor spec and is still authoritative on **policy**, including what a count is computed from.
+The four reconciliations recorded in the previous draft all stand and none of them was about
+DynamoDB:
 
-**The reconciliation, stated once so nobody re-opens it.**
-
-| Question | Note 04 | Note 02 | Followed | Why |
-|---|---|---|---|---|
-| Where does a count come from? | `li_budgets`, calendar-day and ISO-week counters, atomically decremented | Timestamped `action_event` rows summed over a **true** rolling window; day bucketing is *"an entire class of clock bug"* | **Note 02** | Note 04 §3.2 concedes this in its own text: with 02's rule, `li_budgets` *"can be dropped entirely without touching anything else"*. **`li_budgets` is dropped.** `li_actions` replaces it |
-| Do human-sent invitations count? | not modelled | yes, `source='human'` rows folded from an hourly poll into a high-water-mark table | **Note 02** | Two humans share these seats. A governor that counts only its own sends measures the wrong number |
-| Is the gap drawn at send time or planned? | `next_slot_at = now + uniform(8,15) min`, set after every send | Slots for the whole day generated up front and persisted, per Unipile's own instruction *"Store all generated slots in your database"* | **Note 02** | A per-send draw cannot guarantee the day finishes and cannot be inspected before the day starts. `li_seats.next_slot_at` becomes a cached pointer at the next open slot, not the source of the gap |
-| How many enrollment states? | eleven | note 03 gives a finer set with `*_sending` write-ahead and the accept-window states | **Note 03** | The write-ahead states are what prevent the double-send, and note 04 §3.3 already assumes exactly that outbox shape |
-| What is a seat's state? | one `status` mirrored from Unipile | a six-value governor lifecycle (`provisioning`/`ramping`/`active`/`paused`/`halted`/`retired`) | **Both, as two fields** | They are different axes. `unipile_status` is what the vendor reports; `govern_state` is what we allow. Note 01's `halted_by_governor` is exactly this distinction and it can be true while Unipile still says `running` |
-
-**Nine tables, not six, and not one.** Single-table DynamoDB exists to collapse round trips at
-high volume; at roughly 100 actions a day it buys nothing and costs the one thing we need most,
-which is an operator (human or agent) being able to scan one table and understand it. Legibility
-beats index gymnastics here and that is a deliberate call (note 04 §7, §0). All tables: on-demand
-capacity, point-in-time recovery on, TTL where noted.
-
-#### `li_seats` (PK `seat_id`)
-
-Two to five items, always scanned whole, no index. Folds note 04's `li_seats`, note 02's `seat`,
-`caps` and `seat_lock`, and note 01's status vocabulary.
-
-| Attribute | Type | Notes | Source |
-|---|---|---|---|
-| `seat_id` (PK) | S | our id, e.g. `mahan-throwaway` | note 04 §7 |
-| `unipile_account_id`, `owner`, `label` | S | | note 02 §(e.2); note 04 §7 |
-| `unipile_status` | S | `running` / `errored` / `disconnected` / `degraded` / `partial` / `paused`, mirrored from `account.status.*`. **Note 04 §7 lists `credentials`, which is the v1 name for `disconnected`; followed note 01 §1.5, the v2 vocabulary, because the engine is built on v2** | note 01 §1.5 |
-| `is_locked` | BOOL | Unipile has blocked API access. Hard stop, no reason code exposed on this field | note 01 §1.5, §5 |
-| `govern_state` | S | `provisioning` / `ramping` / `active` / `paused` / `halted` / `retired`. **Ours, not Unipile's** | note 02 §(e.1) |
-| `ramp_stage`, `ramp_stage_started_on` | N, S | 1 to 4, meaningless unless `ramping`. Date is seat-local | note 02 §(e.2) |
-| `timezone` | S | **IANA, never a UTC offset.** An offset is wrong twice a year. Missing or invalid raises at seat creation | note 02 §(e.5), §(f.3) |
-| `holiday_calendar_id` | S | per-seat list of local dates. **No prior art has this** | note 02 §(e.5) |
-| `active_days` | L | weekday set, default Mon to Fri | note 02 §(e.3); note 03 §(c.4) |
-| `caps` | M | per action type (`invite`, `message`, `profile_view`, `withdraw`, `poll_relations`, `poll_invites`, `poll_messages`): `day_max`, `week_max`, `randomisation_floor_pct` (80), `hard_stop_day`, `hard_stop_week` | note 02 §(e.2) |
-| `human_reserve` | N | 8 of the 80. **A named config value, not a fudge**: it is the honest price of a one-hour blind window on hand-sent invitations | note 02 §(c.3) |
-| `next_slot_at` | N | epoch seconds, a **cached pointer** at the next open slot in today's `li_day_plans` row. Not the source of the gap | note 04 §7 reconciled with note 02 §(e.4) |
-| `last_write_at` | N | any write, not per type. Drives the 90s floor and the 5-day dormancy check | note 02 §(e.2), §(e.5) |
-| `lease_holder`, `lease_until`, `lease_epoch` | S, N, N | the lease and **the fencing token**. `lease_epoch` is monotonic and incremented on every acquisition | note 04 §8.3; note 02 §(e.6) |
-| `halted_at`, `halted_reason`, `halted_detail` | N, S, S | **first reason wins**; halting an already-halted seat preserves the first | note 02 §(e.2), §(e.8) |
-| `released_by`, `released_at`, `release_note` | S, N, S | who un-halted it and why | note 02 §(e.2) |
-| `accept_rate_30d`, `accept_denominator_30d` | N, N | recomputed, never incremented. The floor cannot act below 30 of denominator | note 02 §(d), §(e.3) |
-| `pending_invites` | N | last observed pending count | note 01 §5; note 02 §(d) |
-| `paused`, `pause_reason` | BOOL, S | per-seat kill switch, a separate row in `li_control` mirrors it | note 04 §7 |
-| `updated_at` | N | | note 04 §7 |
-
-#### `li_actions` (PK `event_id`): **the append-only spine**
-
-**This is the only place a count comes from** (note 02 §(e.2)). It replaces note 04's
-`li_budgets`.
-
-| Attribute | Type | Notes | Source |
-|---|---|---|---|
-| `event_id` (PK) | S | | note 02 §(e.2) |
-| `seat_id`, `action_type` | S | | note 02 §(e.2) |
-| `occurred_at` | N | **UTC instant. The window is computed off this.** No day buckets anywhere | note 02 §(e.2) |
-| `source` | S | `machine` / `human` / `penalty` | note 02 §(e.2) |
-| `cost` | N | 1 normally, **5 for a penalty** | note 02 §(e.2), §(e.6) |
-| `outcome` | S | `reserved` / `sent` / `indeterminate` / `failed` | note 02 §(e.2) |
-| `our_action_id` | S | the `li_outbox.action_key`. **Null means a human sent it** | note 02 §(e.2), §(c.2) |
-| `external_id` | S | Unipile's `invitation_id` or `message_id`, once known | note 02 §(e.2) |
-| `target_provider_id` | S | | note 02 §(e.2) |
-
-**GSI `by_seat_time`**: PK `seat_id`, SK `occurred_at`. Rolling windows are
-`SUM(cost) WHERE seat_id = ? AND action_type = ? AND occurred_at > now - interval AND outcome IN
-('reserved','sent','indeterminate')`. **`failed` does not count. `indeterminate` does.**
-
-#### `li_observed_invitations` (PK `seat_id#invited_user_id`): the high-water mark
-
-**Never deleted.** This table exists because `GET /users/invite/sent` is documented
-**pending-only**: an accepted invitation leaves the list, so a rolling 7-day count taken live
-from it *systematically undercounts by roughly the accept rate, in the unsafe direction*. That
-is the hole note 02 found in printing-press's budget module, which nobody had noticed
-(note 02 §(a), §(b.3), §(c.2)).
-
-| Attribute | Type | Notes |
+| Question | Followed | Why, unchanged |
 |---|---|---|
-| `seat_id#invited_user_id` (PK) | S | Unipile's provider id is the natural key |
-| `first_seen_at` | N | when **we** first saw it pending. **Never updated after insert** |
-| `sent_at` | N | `parsed_datetime` from Unipile, the real send time; the windows read this |
-| `last_seen_pending_at` | N | updated on every poll that still shows it |
-| `our_action_id` | S | **null means a human sent it.** Attribution is an exact join on `invited_user_id` against our own send log, never a timing heuristic |
-| `resolved_at`, `resolution` | N, S | `accepted` / `withdrawn` / `unknown`, set when it leaves the list. **The row is kept** |
+| Where does a count come from? | **Note 02** | Timestamped `actionEvents` rows summed over a true rolling window. Day buckets are "an entire class of clock bug". `li_budgets` stays dropped |
+| Do human-sent invitations count? | **Note 02** | Yes, `source: "human"` rows folded from the hourly poll into the high-water mark. Two humans share these seats |
+| Is the gap drawn at send time or planned? | **Note 02** | Slots for the whole day drawn up front and persisted. On Convex each slot is additionally one `runAt` job |
+| How many enrollment states? | **Note 03** | The finer set with the `*_sending` write-ahead states, which are what prevent the double send |
+| What is a seat's state? | **Both, as two fields** | `unipileStatus` is what the vendor reports, `governState` is what we allow |
 
-#### `li_day_plans` (PK `seat_id#local_date`): the drawn cap and the slots
+**Eleven physical tables for nine logical ones.** The nine logical tables are seats, the actions
+spine, observed invitations, day plans, the outbox, the enrollment runtime, threads and messages,
+webhook receipts and control. Two more exist for reasons that are Convex's, not ours: the day
+plan's slot list becomes **its own `slots` table**, because a document is capped at 1 MiB and
+8,192 array elements and because each slot must carry a cancellable scheduler job id (note 08
+§5.6, §2.1); and the governor's **`decisions`** audit record keeps its own table, as it did in the
+DynamoDB draft, because invariant I2 demands one row per call to `decide()`.
 
-| Attribute | Type | Notes | Source |
-|---|---|---|---|
-| `seat_id#local_date` (PK) | S | the seat's **own** calendar date | note 02 §(e.2) |
-| `drawn_cap` | N | drawn once from 80 to 100% of `day_max` and persisted | note 02 §(e.4) |
-| `window_open`, `window_close` | S | local times, jittered off 09:30 (+0 to 45 min) and 17:30 (-0 to 30 min) | note 02 §(e.4) |
-| `slots` | L | ordered local timestamps, one per unit of `drawn_cap`, min-gap-swept, each with `state` (`open`/`consumed`/`expired`), `consumed_by_event_id`, `consumed_at` | note 02 §(e.2), §(e.4) |
-| `random_seed` | S | **recorded**, so a day's decisions are reproducible after an incident | note 02 §(f.9) |
-| `drawn_at` | N | | note 02 §(e.2) |
+Rules that apply to every table (note 08 §5.1, §5.3, §5.5):
 
-**The draw is an insert-if-absent enforced by a unique constraint**, not a read-then-write in
-application code. Two workers starting at 09:30 must produce exactly one plan
-(note 02 §(e.8), §(f.7)).
+- Every field carries a validator. Schema validation is on, so a wrong insert fails at the write,
+  not at a read three days later.
+- Every table is queried through a named index, never through a filter over a scan. Index fields
+  are queried in the order they are declared, and index names spell out their fields.
+- `_id` and `_creationTime` are added automatically and `_creationTime` is appended to every
+  index, so no table declares its own creation-time field.
+- No table carries more than three indexes. Each index is priced as another copy of the table.
+- Three tables carry `expiresAt` and a `by_expires` index, because there is no native TTL. The
+  actions spine, the outbox and observed invitations carry **no expiry ever**
+  (`decisions.md`, 2026-09-17 18:35).
 
-#### `li_enrollments` (PK `enrollment_id` = `<campaign_id>#<person_id>`)
+#### `seats`
 
-| Attribute | Type | Notes | Source |
-|---|---|---|---|
-| `enrollment_id` (PK) | S | deterministic | note 04 §7 |
-| `seat_id` | S | a lead never changes seat mid-sequence | note 03 §(c.2) |
-| `campaign_id`, `person_id`, `attio_record_id` | S | | note 04 §7 |
-| `state` | S | `planned`, `invite_sending`, `invite_sent`, `invite_indeterminate`, `accept_window_closed`, `connected`, `m1_sending`, `m1_sent`, `m2_sending`, `m2_sent`, `m3_sending`, `m3_sent`, `replied`, `withdrawn`, `completed_no_reply`, `unsubscribed`, `unreachable`, `paused_seat_halted`, `never_sent`, `needs_human` | note 03 §(c.3) plus note 04 §7's `needs_human` |
-| `state_since`, `updated_at` | N | | note 03 §(c.2) |
-| `next_step_id`, `next_due_at` | S, N | **the only two fields the tick reads** | note 03 §(c.2); note 04 §7 |
-| `public_identifier`, `profile_url` | S | canonicalised via `normalize.clean_linkedin` | note 03 §(c.2) |
-| `provider_id`, `provider_id_resolved_at` | S, N | classic `ACo...`/`ADo...` only; re-resolve if older than 30 days. **A Sales Navigator `ACw...` id will not work on a classic send** | note 03 §(c.2), §(b.3) |
-| `invitation_id`, `invite_sent_at` | S, N | the anchor for the accept window and the withdrawal age | note 03 §(c.2) |
-| `accept_detected_at`, `accept_source`, `relation_created_at` | N, S, N | source in `webhook`/`relations_poll`/`invitations_diff`/`chat_inferred`/`already_connected`. **`relation_created_at` is the relation's own `created_at`, so the true accept time survives the lag** | note 03 §(c.2); note 05 §1.1 |
-| `chat_id` | S | resolved before m1, reused by m2 and m3 | note 03 §(b.4) |
-| `m1_sent_at`, `m1_message_id` (and m2, m3) | N, S | | note 03 §(c.2) |
-| `reply_detected_at`, `reply_message_id`, `reply_chat_id` | N, S, S | | note 03 §(c.2) |
-| `withdraw_due_at`, `withdrawn_at` | N | | note 03 §(c.2) |
-| `variant_index` | N | deterministic opener/closer pick, hash of person id modulo variant count | note 06 §3 |
-| `attempts` | M | `{step_id: n}` | note 03 §(c.2) |
-| `last_error_code`, `last_error_at` | S, N | openclaw's `UnipileErrorCode` vocabulary | note 03 §(a.3) |
-| `indeterminate_step`, `indeterminate_since`, `verify_attempts` | S, N, N | the timeout path | note 03 §(c.5) |
-| `stop_reason` | S | a code from `reasons.py`, never free text | note 04 §7 |
-| `terminal_outcome`, `terminal_reason`, `ended_at` | S, S, N | | note 03 §(c.2) |
+Two to five documents, always read whole.
 
-**GSI `by_seat_due`**: PK `seat_id`, SK `next_due_at`, projection KEYS_ONLY plus `state`. The one
-query the tick makes, `Limit=1` (note 04 §7).
-**GSI `by_state`**: PK `state`, SK `next_due_at`. Used by the poll and the daily report
-(note 04 §7).
+```ts
+seats: defineTable({
+  seatId: v.string(),                                   // our id, e.g. "mahan-throwaway"
+  unipileAccountId: v.string(), owner: v.string(), label: v.string(),
+  unipileStatus: v.union(v.literal("running"), v.literal("errored"), v.literal("disconnected"),
+                         v.literal("degraded"), v.literal("partial"), v.literal("paused")),
+  isLocked: v.boolean(),                                // Unipile has blocked API access. Hard stop
+  governState: v.union(v.literal("provisioning"), v.literal("ramping"), v.literal("active"),
+                       v.literal("paused"), v.literal("halted"), v.literal("retired")),
+  rampStage: v.number(), rampStageStartedOn: v.string(),// 1..4, seat-local date
+  timezone: v.string(),                                 // IANA. "UTC+2" raises at seat creation
+  holidayCalendarId: v.optional(v.string()),
+  activeDays: v.array(v.number()),                      // default Mon..Fri
+  caps: v.record(v.string(), v.object({                 // invite | message | profile_view | withdraw
+    dayMax: v.number(), weekMax: v.optional(v.number()),//  | poll_relations | poll_invites | poll_messages
+    randomisationFloorPct: v.number(),                  // 80
+    hardStopDay: v.number(), hardStopWeek: v.optional(v.number()),
+  })),
+  humanReserve: v.number(),                             // 8 of 80 on a daily driver, 0 on the throwaway
+  proxyCountry: v.string(),                             // "ae" on every seat (decisions.md 18:35, batch 4)
+  nextSlotAt: v.optional(v.number()),                   // cached pointer, not the source of the gap
+  lastWriteAt: v.optional(v.number()),                  // 90s floor and the 5-day dormancy check
+  fence: v.number(),                                    // monotonic. Replaces the lease entirely (3.4)
+  haltedAt: v.optional(v.number()), haltedReason: v.optional(v.string()),
+  haltedDetail: v.optional(v.string()),                 // first reason wins
+  releasedBy: v.optional(v.string()), releasedAt: v.optional(v.number()),
+  releaseNote: v.optional(v.string()),
+  acceptRate30d: v.number(), acceptDenominator30d: v.number(),
+  pendingInvites: v.number(),
+  paused: v.boolean(), pauseReason: v.optional(v.string()),
+  updatedAt: v.number(),
+}).index("by_seatId", ["seatId"]),
+```
 
-#### `li_outbox` (PK `action_key` = `<campaign_id>#<person_id>#<step_id>`)
+`unipileStatus` follows note 01 §1.5, the v2 vocabulary; note 04 §7's `credentials` is the v1 name
+for `disconnected`. `isLocked`, `governState` and the halt fields are ours, not Unipile's, and
+`governState: "halted"` can be true while Unipile still says `running`.
 
-Append-heavy, never deleted, no TTL: this is the audit trail, and **this key is the idempotency
-guarantee**, because Unipile documents no idempotency key on any write route (note 04 §7;
-note 03 §(c.5); note 05 §1.2).
+#### `actionEvents`: the append-only spine
 
-| Attribute | Type | Notes |
-|---|---|---|
-| `action_key` (PK) | S | `step_id` in `invite` / `m1` / `m2` / `m3` / `withdraw` |
-| `state` | S | `claimed` / `sending` / `sent` / `failed` / `released` / `needs_human` |
-| `seat_id`, `action_type` | S | |
-| `attempt_id`, `lease_epoch` | S, N | the invocation and the fencing token at claim time |
-| `claimed_at`, `sending_at`, `sent_at` | N | |
-| `provider_id` | S | Unipile's `invitation_id` or `message_id` |
-| `error_type`, `reason` | S | the vendor type and our own reason code |
-| `usage_pct` | N | the invite response's optional `usage` percentage. **Log it unconditionally from the first send**: if it populates for LinkedIn it is a first-party quota signal at 50/75/90/95 that beats every vendor-consensus number in the table above (note 03 §(a) finding 1) |
-| `body_hash` | S | sha256 of what we sent, **after `normalizeOutboundText`**, so the verifier can compare byte for byte |
+**The only place a count comes from** (note 02 §(e.2)). Never expires. About 75 rows a day at
+under 1 KB, which is roughly 27 MB a year including indexes (note 08 §5, closing note).
 
-**GSI `by_seat_sent`**: PK `seat_id`, SK `sent_at` (note 04 §7).
+```ts
+actionEvents: defineTable({
+  seatId: v.id("seats"), actionType: v.string(),
+  occurredAt: v.number(),                               // UTC instant. THE window is computed off this
+  source: v.union(v.literal("machine"), v.literal("human"), v.literal("penalty")),
+  cost: v.number(),                                     // 1 normally, 5 for a penalty
+  outcome: v.union(v.literal("reserved"), v.literal("sent"), v.literal("indeterminate"),
+                   v.literal("failed"), v.literal("dry_run")),
+  actionKey: v.optional(v.string()),                    // <campaign>#<person>#<step>. Absent means a human sent it
+  fence: v.number(),
+  externalId: v.optional(v.string()),                   // invitation_id or message_id, once known
+  targetProviderId: v.optional(v.string()),
+  errorType: v.optional(v.string()), usagePct: v.optional(v.number()),
+})
+  .index("by_seat_and_actionType_and_occurredAt", ["seatId", "actionType", "occurredAt"])
+  .index("by_actionKey", ["actionKey"])
+  .index("by_outcome_and_occurredAt", ["outcome", "occurredAt"]),
+```
 
-#### `li_decisions` (PK `decision_id`): the governor's audit record
+Rolling windows are `SUM(cost)` over
+`by_seat_and_actionType_and_occurredAt` with `occurredAt > now - interval` and outcome in
+`reserved` / `sent` / `indeterminate`. **`failed` does not count, `dry_run` does not count,
+`indeterminate` does.**
 
-One row for **every** call to the decision function, allowed or not (note 02 §(e.2), invariant I2).
+**How the window is read, and the one rule that keeps it honest.** The Convex guidelines forbid
+`.collect().length` and forbid an unbounded read, so the window read is
+`.take(WINDOW_ROW_CAP)` with `WINDOW_ROW_CAP = 2000`, roughly three times the largest honest
+7-day window at five seats. **If the take comes back full, the governor refuses the send** with
+`govern:window_unreadable` rather than summing a truncated window. That is the fail-closed
+direction section 2.5 already requires for a budget count, applied to the one place where a
+Convex limit could silently lie. `by_outcome_and_occurredAt` exists for the reconciler, which
+wants every `reserved` row older than the reconcile horizon across all seats.
 
-| Attribute | Type | Notes |
-|---|---|---|
-| `decision_id` (PK), `at`, `seat_id`, `action_type`, `our_action_id` | S, N, S, S, S | |
-| `verdict` | S | `allow` / `defer` / `halt` |
-| `reason` | S | a code from the closed `govern:` list. Null only when `allow` |
-| `next_eligible_at` | N | set on `defer`, null otherwise, except the three reasons where no time is knowable |
-| `snapshot` | M | the window counts the decision was made on |
-| `ttl` | N | 90 days |
+#### `observedInvitations`: the high-water mark
+
+Never deleted, never expires. `GET /users/invite/sent` is pending-only, so a live count
+undercounts by roughly the accept rate in the unsafe direction (note 02 §(a), §(c.2)).
+
+```ts
+observedInvitations: defineTable({
+  seatId: v.id("seats"), invitedUserId: v.string(),     // Unipile's provider id is the natural key
+  firstSeenAt: v.number(),                              // NEVER updated after insert (invariant I11)
+  sentAt: v.number(),                                   // parsed_datetime from Unipile; the windows read this
+  lastSeenPendingAt: v.number(),
+  actionKey: v.optional(v.string()),                    // absent means a human sent it
+  resolvedAt: v.optional(v.number()),
+  resolution: v.optional(v.union(v.literal("accepted"), v.literal("withdrawn"), v.literal("unknown"))),
+})
+  .index("by_seat_and_invitedUserId", ["seatId", "invitedUserId"])
+  .index("by_seat_and_sentAt", ["seatId", "sentAt"]),
+```
+
+#### `dayPlans` and `slots`
+
+```ts
+dayPlans: defineTable({
+  seatId: v.id("seats"), localDate: v.string(),         // the seat's OWN calendar date
+  revision: v.number(),                                 // a re-draw supersedes, never edits
+  drawnCap: v.number(),                                 // drawn once from 80..100% of dayMax
+  windowOpen: v.string(), windowClose: v.string(),      // local times, jittered off 09:30 / 17:30
+  randomSeed: v.string(),                               // recorded, so a day is reproducible after an incident
+  drawnAt: v.number(), superseded: v.boolean(),
+}).index("by_seat_and_localDate_and_revision", ["seatId", "localDate", "revision"]),
+
+slots: defineTable({
+  planId: v.id("dayPlans"), seatId: v.id("seats"), index: v.number(),
+  at: v.number(),                                       // UTC instant of the local slot time
+  state: v.union(v.literal("open"), v.literal("consumed"), v.literal("expired")),
+  jobId: v.optional(v.id("_scheduled_functions")),      // so a re-draw or a pause can cancel it
+  consumedBy: v.optional(v.id("actionEvents")), consumedAt: v.optional(v.number()),
+  expiredReason: v.optional(v.string()),                // a code from the closed list
+})
+  .index("by_plan_and_index", ["planId", "index"])
+  .index("by_seat_and_state_and_at", ["seatId", "state", "at"]),
+```
+
+**The draw is insert-if-absent inside one mutation** on `(seatId, localDate)`: query the index,
+insert when empty. Serializability is what makes two workers at 09:30 produce exactly one plan
+(note 08 §5.4); WPU11 proves it on the dev deployment (open question Q19). A slot is consumed at
+most once and `consumedBy` is never cleared (invariant I9).
+
+#### `enrollments`
+
+```ts
+enrollments: defineTable({
+  enrollmentId: v.string(),                             // <campaignId>#<personId>, deterministic
+  orderKey: v.string(),                                 // the facade's idempotency key
+  seatId: v.id("seats"),                                // a lead never changes seat mid-sequence
+  campaignId: v.string(), personId: v.string(), attioRecordId: v.string(),
+  state: v.union(                                       // note 03 §(c.3) plus needs_human
+    v.literal("planned"), v.literal("invite_sending"), v.literal("invite_sent"),
+    v.literal("invite_indeterminate"), v.literal("accept_window_closed"), v.literal("connected"),
+    v.literal("m1_sending"), v.literal("m1_sent"), v.literal("m2_sending"), v.literal("m2_sent"),
+    v.literal("m3_sending"), v.literal("m3_sent"), v.literal("replied"), v.literal("withdrawn"),
+    v.literal("completed_no_reply"), v.literal("unsubscribed"), v.literal("unreachable"),
+    v.literal("paused_seat_halted"), v.literal("never_sent"), v.literal("needs_human")),
+  stateSince: v.number(), updatedAt: v.number(),
+  nextStepId: v.optional(v.string()), nextDueAt: v.optional(v.number()),  // the only two the tick reads
+  publicIdentifier: v.string(), profileUrl: v.string(),
+  providerId: v.optional(v.string()), providerIdResolvedAt: v.optional(v.number()),
+  steps: v.array(v.object({ stepId: v.string(), text: v.string(), bodyHash: v.string() })),
+  noteRequiresHook: v.boolean(), variantIndex: v.number(),
+  invitationId: v.optional(v.string()), inviteSentAt: v.optional(v.number()),
+  acceptDetectedAt: v.optional(v.number()),
+  acceptSource: v.optional(v.union(v.literal("webhook"), v.literal("relations_poll"),
+    v.literal("invitations_diff"), v.literal("chat_inferred"), v.literal("already_connected"))),
+  relationCreatedAt: v.optional(v.number()),            // the relation's own created_at: survives the lag
+  chatId: v.optional(v.string()),
+  m1SentAt: v.optional(v.number()), m1MessageId: v.optional(v.string()),
+  m2SentAt: v.optional(v.number()), m2MessageId: v.optional(v.string()),
+  m3SentAt: v.optional(v.number()), m3MessageId: v.optional(v.string()),
+  replyDetectedAt: v.optional(v.number()), replyMessageId: v.optional(v.string()),
+  replyChatId: v.optional(v.string()),
+  withdrawDueAt: v.optional(v.number()), withdrawnAt: v.optional(v.number()),
+  attempts: v.record(v.string(), v.number()),
+  lastErrorCode: v.optional(v.string()), lastErrorAt: v.optional(v.number()),
+  indeterminateStep: v.optional(v.string()), indeterminateSince: v.optional(v.number()),
+  verifyAttempts: v.number(),
+  stopReason: v.optional(v.string()),                   // a code from reasons.py, never free text
+  terminalOutcome: v.optional(v.string()), terminalReason: v.optional(v.string()),
+  endedAt: v.optional(v.number()),
+})
+  .index("by_seat_and_nextDueAt", ["seatId", "nextDueAt"])   // the one query a slot run makes, .first()
+  .index("by_state_and_nextDueAt", ["state", "nextDueAt"])   // the poll and the daily report
+  .index("by_orderKey", ["orderKey"]),                       // the facade's idempotent upsert
+```
+
+`steps` holds the fully rendered copy Python posted, with `bodyHash` computed after
+`normalizeOutboundText` so the verifier can compare byte for byte. It is a bounded array of three
+or four short strings, which is the one array field in the schema and is nowhere near the 8,192
+element or 1 MiB limits. A `providerId` older than 30 days is re-resolved; a Sales Navigator
+`ACw...` id will not work on a classic send (note 03 §(b.3)).
+
+#### `outbox`
+
+Append-heavy, never deleted, no expiry: **this key is the idempotency guarantee**, because Unipile
+documents no idempotency key on any write route.
+
+```ts
+outbox: defineTable({
+  actionKey: v.string(),                                // <campaignId>#<personId>#<stepId>
+  seatId: v.id("seats"), actionType: v.string(), stepId: v.string(),  // invite | m1 | m2 | m3 | withdraw
+  state: v.union(v.literal("claimed"), v.literal("sending"), v.literal("sent"),
+                 v.literal("failed"), v.literal("released"), v.literal("needs_human")),
+  attemptId: v.string(), fence: v.number(),             // the invocation and the fence at claim time
+  claimedAt: v.number(), sendingAt: v.optional(v.number()), sentAt: v.optional(v.number()),
+  providerId: v.optional(v.string()),                   // invitation_id or message_id
+  errorType: v.optional(v.string()), reason: v.optional(v.string()),
+  usagePct: v.optional(v.number()),                     // log unconditionally from the first send
+  bodyHash: v.string(),
+})
+  .index("by_actionKey", ["actionKey"])
+  .index("by_seat_and_sentAt", ["seatId", "sentAt"])
+  .index("by_state_and_sendingAt", ["state", "sendingAt"]),   // the maybe-sent sweep
+```
+
+#### `messages`: full threads, one document per message, 12-month expiry
+
+Batch 4 (`decisions.md`, 2026-09-17 18:35) puts full threads in the engine store with a 12-month
+TTL. **A thread cannot be one document**: documents cap at 1 MiB and 8,192 array elements, and
+every append would rewrite the whole document (note 08 §5.6). So the thread is an index, not a
+container.
+
+```ts
+messages: defineTable({
+  seatId: v.id("seats"), chatId: v.string(), messageId: v.string(),   // Message.id, the dedupe key
+  enrollmentId: v.optional(v.id("enrollments")), providerId: v.optional(v.string()),
+  isSender: v.boolean(), messageType: v.string(),       // MESSAGE | INVITATION | INMAIL_REPLY | ...
+  text: v.string(), sentAt: v.number(), seenAt: v.optional(v.number()),
+  source: v.union(v.literal("ours"), v.literal("human"), v.literal("inbound")),
+  expiresAt: v.number(),                                // sentAt + 12 months
+})
+  .index("by_messageId", ["messageId"])
+  .index("by_chatId_and_sentAt", ["chatId", "sentAt"])
+  .index("by_expiresAt", ["expiresAt"]),
+```
+
+`source: "human"` is the negative match of section 6.7: `isSender` true on a `messageId` that is
+not in our outbox. An `INVITATION` message of ours must never read as a reply.
+
+#### `webhookReceipts`: 30-day expiry
+
+```ts
+webhookReceipts: defineTable({
+  eventId: v.string(),                                  // Unipile's Event Object id, THE dedupe key
+  type: v.string(), accountId: v.string(),
+  raw: v.string(), receivedAt: v.number(),
+  processedAt: v.optional(v.number()), webhookSeenAt: v.optional(v.number()),
+  httpStatus: v.optional(v.number()), outcome: v.optional(v.string()),
+  expiresAt: v.number(),                                // receivedAt + 30 days
+})
+  .index("by_eventId", ["eventId"])
+  .index("by_expiresAt", ["expiresAt"]),
+```
+
+`webhookSeenAt` is recorded even when the poll got there first, purely for the lag measurement
+(note 05 §5.5). Retention is 30 days rather than the 14-second v2 retry ladder, so a redelivery
+after our own downtime is still caught.
+
+#### `decisions`: the governor's audit record, 90-day expiry
+
+One document for **every** call to `decide()`, allowed or not (invariant I2).
+
+```ts
+decisions: defineTable({
+  seatId: v.id("seats"), at: v.number(), actionType: v.string(),
+  actionKey: v.optional(v.string()), eventId: v.optional(v.id("actionEvents")),
+  verdict: v.union(v.literal("allow"), v.literal("defer"), v.literal("halt")),
+  reason: v.optional(v.string()),                       // a govern: code. Absent only when allow
+  nextEligibleAt: v.optional(v.number()),               // set on defer, except the three unknowable reasons
+  snapshot: v.object({ day: v.number(), week: v.number(), dayCap: v.number(),
+                       weekMax: v.number(), pending: v.number(), acceptRate: v.number() }),
+  expiresAt: v.number(),                                // at + 90 days (open question Q21)
+})
+  .index("by_seat_and_at", ["seatId", "at"])
+  .index("by_expiresAt", ["expiresAt"]),
+```
 
 **The run report is per run; the decision rows are the timeline.** Both exist because "why did
-this seat send only 9 yesterday" needs the timeline and "did this run balance" needs the report
-(note 02 §(e.7)).
+this seat send only 9 yesterday" needs the timeline and "did this run balance" needs the report.
 
-#### `li_events` (PK `event_id`): webhook receipts
+#### `control`
 
-Replaces the S3 seen store's two-call `head_object`/`put_object` with one genuinely atomic
-`PutItem ... attribute_not_exists` (note 04 §7, §3.5).
-
-| Attribute | Type | Notes |
-|---|---|---|
-| `event_id` (PK) | S | Unipile's Event Object `id`, **the dedupe key** |
-| `type`, `account_id` | S | |
-| `received_at`, `processed_at`, `webhook_seen_at` | N | `webhook_seen_at` is recorded even when the poll got there first, purely for the lag measurement (note 05 §5.5) |
-| `payload` | S | raw JSON, or an S3 pointer if large |
-| `ttl` | N | 30 days |
-
-#### `li_control` (PK `scope`, `global` or a `seat_id`)
-
-| Attribute | Type | Notes |
-|---|---|---|
-| `scope` (PK) | S | `global` or a seat id |
-| `engaged` | BOOL | the kill switch. **Read fresh on every decision, strongly consistent, never cached** |
-| `dry_run` | BOOL | do everything, skip the network write, still write a report |
-| `max_actions_per_tick` | N | a hard ceiling independent of budgets, default 1 |
-| `engaged_by`, `engaged_at`, `reason`, `updated_at` | S, N, S, N | |
-
-#### What must be atomic
-
-Note 02 §(e.8), which is the part a storage choice can silently break.
-
-| Operation | Atomic unit | What breaks otherwise |
-|---|---|---|
-| **Reserve** | Re-check the budget, health and rhythm groups **and** insert the `reserved` `li_actions` row **and** consume the slot, in one transaction | Two workers both read "15 of 16 used" and both send. This is the failure the whole component exists to prevent |
-| **Draw the day plan** | Insert-if-absent on `(seat_id, local_date)`, enforced by the store | Two workers each draw a cap at 09:30 and the seat gets roughly double the day |
-| **Acquire the lease** | Compare-and-set on `lease_until <= now`, incrementing `lease_epoch` in the same operation | Two holders. The fence token is what makes a stale holder's write rejectable rather than silently applied |
-| **Halt the seat** | Compare-and-set on `govern_state`, **idempotent**, preserving the first reason | The second trigger overwrites the first and the human debugs the symptom instead of the cause |
-| **Resolve an outcome** | Single-row update keyed on `event_id`, `reserved` to `sent` / `indeterminate` / `failed` | A retry writes a second event and the same send is counted twice |
-| **Fold the invitation poll** | Upsert on `(seat_id, invited_user_id)`, **never delete** | The high-water mark stops being one and the undercount bug comes back |
-| **Claim an outbox row** | Conditional insert, `attribute_not_exists(action_key)` | The idempotency guarantee is gone |
-| **Dedupe a webhook** | `PutItem` with `attribute_not_exists(event_id)`, **in front of any side-effecting logic** | A duplicate `relation.new` re-triggers "send message 1" |
-| **Read the kill switch** | Consistent read, never cached | A stop that does not stop |
-
-**One non-requirement, stated so nobody over-builds it.** The rolling-window sums need not be
-atomic with anything: they are read inside the reserve transaction and that is sufficient.
-Materialised counters are a performance optimisation that at five seats and a hundred actions a
-day are not needed, and they would introduce a second source of truth, which is the specific
-mistake YALC made by running a token bucket and a row count that can disagree (note 02 §(e.8)).
-
-### 3.4 Scheduling and locking
-
-| Schedule | Expression | Timezone | Flexible window | Does | Source |
-|---|---|---|---|---|---|
-| `li-tick` | `cron(0/5 8-18 ? * MON-FRI *)` | `America/New_York` | FLEXIBLE, 2 min | One action per seat per tick | note 04 §8.1 |
-| `li-poll-fast` | `rate(1 hour)` | UTC | FLEXIBLE, 20 min | Fold `users/invite/sent` into the high-water mark; pull `messages?after=<cursor>` for replies and hand-sent messages; resolve maybe-sents older than 10 minutes | note 02 §(c.3), §(d) |
-| `li-poll-relations` | `rate(4 hours)` | UTC | FLEXIBLE, 90 min | Relations diff, seat health refresh, due-date drift sweep | note 02 §(d); note 04 §8.5; note 05 §5.2 |
-| `li-report` | `cron(0 23 ? * MON-FRI *)` | `America/New_York` | OFF | Roll the day's ticks into the committed daily report | note 04 §8.1 |
-
-**Two divergences, flagged.**
-
-1. Note 04 §8.1 has one `li-poll` at `rate(4 hours)`. Note 05 §5.2 wants a separate chat poll
-   every 15 to 30 minutes because messaging has its own rate budget. Note 02 §(c.3) says
-   invitations and messages hourly, relations on the strict 4-hour randomised cooldown, because
-   **the relations endpoint is the only one Unipile attaches a disconnection warning to** and
-   the invitation list is what shrinks the human blind window. **Followed note 02**: hourly for
-   the two cheap lists, four-hourly for the dangerous one. Reply latency is one hour worst case,
-   and the `message.new` webhook is the accelerator that makes that acceptable.
-2. Note 04's tick cron is `8-17`; this PRD widens it to `8-18` so it always spans the union of
-   every seat's jittered local window. **If a seat is ever added in another timezone (note 01
-   §2.1 raises UAE), this cron must widen again or move to `rate(5 minutes)` with the seat row's
-   window as the only gate.** The seat-row window check is a belt either way, so a misconfigured
-   schedule cannot send at 3am (note 04 §8.1).
-
-Three rules, so nobody re-litigates them (note 04 §8.1):
-
-- **The flexible window is not the pacing jitter.** It disperses infrastructure load only. Pacing
-  comes from the day's pre-drawn slots. Conflating the two produces a system whose pacing cannot
-  be tested offline.
-- **EventBridge Scheduler is at-least-once**, so a tick can arrive twice. Harmless by
-  construction: the lease serialises and the outbox claim makes the work idempotent. A design
-  needing exactly-once delivery would be a broken design.
-- **Business hours, weekdays and DST live in the cron and in the seat row.** AWS handles DST for
-  the named timezone; the day plan handles holidays and jitter.
-
-**The lease and the fencing token** (note 04 §3.1, §8.3; note 02 §(e.6)). `LEASE_SECONDS = 90`,
-deliberately longer than the 60-second Lambda timeout so a killed tick's lease outlives it:
-
-```
-UpdateItem  table=li_seats  key={seat_id}
-  UpdateExpression:    SET lease_holder = :me, lease_until = :now_plus_90
-                       ADD lease_epoch :one
-  ConditionExpression: attribute_not_exists(lease_until) OR lease_until < :now
+```ts
+control: defineTable({
+  scope: v.string(),                                    // "global" or a seatId
+  paused: v.boolean(), dryRun: v.boolean(),
+  maxActionsPerTick: v.number(),                        // a hard ceiling independent of budgets, default 1
+  engagedBy: v.optional(v.string()), engagedAt: v.optional(v.number()),
+  reason: v.optional(v.string()), updatedAt: v.number(),
+}).index("by_scope", ["scope"]),
 ```
 
-The returned `lease_epoch` is the fencing token, written into the outbox row at claim time and
-re-checked on every subsequent conditional write, so a zombie invocation that wakes after its
-lease expired cannot complete a write a newer holder already took over. **A bare TTL lock does
-not close that race**, and no prior-art source has this (note 02 §(b.4), §(f.4)).
+**Every mutation on a write path reads the global and seat control documents before anything
+else** (invariant I12). Convex needs no special path for this: a mutation reads committed state
+at its start and there is no cache to bypass (note 08 §7.11). `dryRun` lives here and not in an
+environment variable, because a function's exported set is fixed at deploy time and an
+env-conditional export is not allowed (note 08 §4.10).
 
-Reserved concurrency of 1 is deliberately **not** used: it would queue the webhook path behind
-the tick, and mutual exclusion here is a data property, not a concurrency setting (note 04 §3.1).
+#### `runs`: the per-run ledger
 
-**One action per seat per tick.** At about 16 invitations a seat a day against 120 ticks there is
-no reason to do two, and doing one makes every failure a single-item problem (note 04 §8.2).
+The Lambda design wrote one JSON file per tick to S3. On Convex the per-run ledger is a document
+and the daily roll-up is the file (3.8).
 
-**Reads never take the lease.** Serialising reads is not safety, it is a throughput bug, and
-openclaw's own reasoning is that concurrent *writes* from one account are the bot-detection
-fingerprint while concurrent reads are not (note 02 §(b.1), §(f.4)).
+```ts
+runs: defineTable({
+  runId: v.string(), kind: v.string(),                  // slot | poll | sweep | report | webhook
+  seatId: v.optional(v.id("seats")), startedAt: v.number(), endedAt: v.number(),
+  stage: v.string(),                                    // select | govern | send | record
+  arrived: v.number(), passed: v.number(),
+  stops: v.array(v.object({ id: v.string(), reason: v.string(), detail: v.optional(v.string()) })),
+  applied: v.boolean(), balanced: v.boolean(),
+  expiresAt: v.number(),                                // 90 days; the daily roll-up is the durable record
+}).index("by_startedAt", ["startedAt"]).index("by_expiresAt", ["expiresAt"]),
+```
 
-### 3.5 Secrets and deploy
+### 3.4 Every mechanism of the previous draft, mapped
 
-`./tools/linkedin/deploy/deploy.sh`, modelled line for line on `tools/ingest/deploy/deploy.sh`:
-idempotent, plain zip, no Docker, no ECR (note 04 §9.1).
+The 2026-09-17 draft named a DynamoDB or AWS mechanism for each of note 02 §(e.8)'s atomicity
+requirements. Each maps to a Convex pattern, and every row below cites the fact that makes it
+safe. **Nothing in note 02 §(e.8) needs extra machinery on Convex**; most of it needs less.
+
+| Mechanism in the previous draft | Convex pattern | Why it holds | Source |
+|---|---|---|---|
+| **Reserve** as a DynamoDB `transact` of budget re-check, `reserved` row and slot consume | **One `internalMutation`, `tick.runSlot`**: read control, pick the due enrollment on `by_seat_and_nextDueAt`, check the outbox key, call the pure `decide()` over the window read, insert the `reserved` event, patch the slot to `consumed`, bump the seat's `fence`, `ctx.scheduler.runAfter(0, internal.send.run, { eventId, fence })`, insert the decision row | The mutation is the transaction. Scheduling from a mutation is atomic with it: commit and the send is scheduled, roll back and nothing is | note 08 §1.1, §1.10, §9.1 |
+| **The 90-second lease with a `lease_epoch` fence token** | **No lease.** The mutation is the critical section. `fence` stays on the seat document as a **data construct**, incremented on every reserve and carried into the event, the outbox row and the send action's arguments | Two reserves on one seat both patch the seat, so the second sees a conflict and Convex re-runs it. A zombie action that wakes late finds `ev.fence !== a.fence` and does nothing. A bare TTL lock never closed that race; a fence does, and it no longer needs a clock | note 08 §1.9, §9.1; note 02 §(b.4) |
+| **Reserved Lambda concurrency of 1**, deliberately not used | Still not used, and now there is nothing to use. Mutual exclusion is a data property | note 04 §3.1 |
+| **The send as a Lambda invocation with a 60-second timeout under a 90-second lease** | **`internalAction` in the default V8 runtime**, one `fetch`, at most once, never retried by Convex. Per-call jitter of 400 to 1500 ms inside the action | At-most-once is the correct pairing for a vendor with no idempotency key. `@convex-dev/action-retrier` is explicitly not used here | note 08 §1.11, §1.12, §4.3 |
+| **Resolve an outcome**: single-row conditional update keyed on `event_id` | **`send.record` internalMutation**, idempotent and fenced: a second call, or a stale fence, returns without writing | note 08 §9.1 |
+| **Draw the day plan**: `PutItem ... attribute_not_exists` on `(seat_id, local_date)` | **Insert-if-absent inside one mutation**: query `by_seat_and_localDate_and_revision`, insert when empty | True serializability rules out the phantom on an empty range. WPU11 proves it with two concurrent draws on the dev deployment (Q19) | note 08 §5.4, §1 closing note |
+| **One `next_slot_at` per seat, redrawn per send** | **One `runAt` job per pre-drawn slot**, its id stored on the slot so a pause or a re-draw can cancel it | Scheduling precision is "no earlier than", which is exactly what a pacing slot needs; the minimum-gap check inside the reserve absorbs a late slot | note 08 §2.2, §9.2 |
+| **Halt the seat**: compare-and-set on `govern_state`, idempotent, first reason wins | **Read-then-patch in one mutation.** No compare-and-set needed | note 08 §1.1 |
+| **Fold the invitation poll**: upsert on `(seat_id, invited_user_id)`, never delete | **Query `by_seat_and_invitedUserId`, insert or patch, never delete.** `firstSeenAt` is never patched | note 08 §5.4 |
+| **Claim an outbox row**: conditional insert `attribute_not_exists(action_key)` | **Query `by_actionKey`, insert when empty**, inside the reserve mutation so the claim and the budget move together | note 08 §5.4 |
+| **Dedupe a webhook**: `PutItem ... attribute_not_exists(event_id)` in front of any side effect | **`events.receive` internalMutation** queries `by_eventId` and inserts when absent, **then** schedules `events.process`. The dedupe sits in front of the scheduling, so a duplicate schedules nothing and cannot re-trigger "send message 1" | note 08 §9.3 |
+| **Read the kill switch**: strongly consistent read, never cached | **Read the control documents first in every write path.** There is no cache layer | note 08 §7.11 |
+| **DynamoDB TTL on `li_events.ttl` and `li_decisions.ttl`** | **No native TTL.** `expiresAt` plus a `by_expiresAt` index on `messages`, `webhookReceipts`, `decisions` and `runs`, swept by a daily cron that deletes in `.take(500)` batches and re-schedules itself in a fresh transaction while a batch comes back full | 500 deletes is two orders of magnitude inside the 16,000-document and 1-second limits; at our volume the continuation branch is insurance, not a path that runs | note 08 §5.5, §9.4, §1.5 |
+| **EventBridge Scheduler, four schedules, flexible windows** | **Four crons** (3.6) plus one `runAt` per slot. The flexible window disappears, because slot jitter was never the scheduler's job | note 08 §2.12 |
+| **A cron in `America/New_York` so AWS handles DST** | **Convex crons are UTC only.** Seat-local windows, DST, holidays and jitter live in the day plan, computed from the seat's IANA zone | note 08 §2.12; note 02 §(e.5) |
+| **Lambda Function URL blocked account-wide, so ingress is the Vercel proxy** | **`httpAction` at `<deployment>.convex.site/unipile`.** The proxy hop disappears | note 08 §3.1 |
+| **HMAC in the Python handler over raw bytes** | **`await request.text()` first**, `crypto.subtle` HMAC-SHA256 over `${t}.${raw}`, a hand-written constant-time compare, a 300-second age check, then one `ctx.runMutation`, then 2xx | `node:crypto.timingSafeEqual` is not in the default runtime, so the compare is written by hand. The HTTP action has no `ctx.db`, so the receipt insert is a mutation and therefore transactional | note 08 §3.5, §3.6, §3.9 |
+| **Per-tick run report to `s3://<bucket>/linkedin/runs/`** | **A `runs` document per run**, rolled up daily and pulled into git by Python through `GET /report/daily`. Logs are capped at 256 lines per execution, so the report is a table and never a log | note 08 §7.4 |
+| **Six DynamoDB tables created by `deploy.sh`, PITR on** | **`convex/schema.ts` pushed by `npx convex deploy`.** There is no point-in-time recovery on serverless classes, so the backup is a weekly `npx convex export` committed under `tools/linkedin/runs/` | note 08 §5.9, §5.10 |
+| **`li_budgets` day and week counters** | Already dropped in the previous draft in favour of the actions spine. Nothing to map, and the same reasoning still applies: materialised counters would be a second source of truth | note 02 §(e.8) |
+
+**One deliberate departure from Convex's own agent guidelines, recorded here so a reviewer does
+not file it as a defect.** The guidelines say to use `@convex-dev/rate-limiter` for per-key quotas
+and cooldowns rather than hand-rolling a counter. **The governor is not a rate limiter and the
+component cannot express it**: drawn daily caps persisted per seat-local day, seat-local business
+hours with a holiday calendar, human-sent invitations folded into the same window, a three-verdict
+answer with a `nextEligibleAt`, an audit row for every decision including the refusals, a ramp
+with reset rules, and an accept-rate floor with a minimum denominator. The governor **is** the
+product of this build (section 2). Every other guideline is followed, including the index rules,
+the validator rules, the bounded-read rule, the no-wall-clock-in-a-query rule and the cron API.
+
+### 3.5 The webhook path
+
+Route `/unipile`, `POST`, in `convex/http.ts` (note 08 §9.3). Order of operations, which is the
+order already tested for Smartlead with the proxy hop removed:
+
+1. `const raw = await request.text()`. **Raw first, never `request.json()`.** With `raw` feeding
+   both the HMAC and the parser there is no second serialisation to get wrong.
+2. Parse `unipile-signature: t=<unix>,v0=<hex>`; reject an age over 300 seconds with 401.
+3. `crypto.subtle` HMAC-SHA256 over `${t}.${raw}` with `UNIPILE_WEBHOOK_SECRET` from the typed
+   `env`, compared with a hand-written constant-time compare. A bad signature is a 401 and
+   nothing is written.
+4. `JSON.parse(raw)`, then narrow every field before use (the guidelines treat a parsed body as
+   `unknown`); a body that fails validation is a 400.
+5. One `ctx.runMutation(internal.events.receive, ...)`, which dedupes on `eventId`, inserts the
+   receipt with `expiresAt`, and **only then** schedules `internal.events.process`.
+6. Return 202 when fresh, 200 when duplicate. Both are 2xx and both are returned before any real
+   work.
+
+**The ack budget is comfortable under every reading of Unipile's contested 5 seconds**, because
+the runtime is always up and this is one hop with no cold start (note 08 §3.9 ack note). Section
+2.5's webhook row is unchanged: nothing breaks if every webhook is lost, because no state is
+written only by a webhook path and the poll is the source of truth (invariant I16).
+
+Subscribed events: `account.status.*`, `account.locked` / `unlocked`, `relation.new`,
+`message.new`. `relation.new` triggers the profile-fetch confirmation, never a direct state write.
+
+### 3.6 Scheduling, and the concurrency budget under the 8-job limit
+
+**Four crons, all UTC** (note 08 §2.12), declared with `crons.interval` and `crons.cron` only, per
+the Convex guidelines:
+
+| Cron | Expression | Does | Source |
+|---|---|---|---|
+| `draw day plans` | `crons.interval({ minutes: 30 })` | For each seat, compute its local date from its IANA zone and call `drawDay`, which is insert-if-absent. **The 30-minute safety cron**: it guarantees a plan exists within 30 minutes of a seat's local day starting, and costs one index read per seat when the plan is already there. It also expires slots whose window has closed | note 08 §9.2 |
+| `poll unipile` | `crons.interval({ minutes: 30 })` | **One action that pages seat by seat.** Each poll type is gated by the governor's own cooldown, so relations still run at most every 4 hours at a randomised per-seat offset, and invitations and messages hourly. The cron cadence is not the poll cadence | note 02 §(c.3), §(d) |
+| `sweep expired` | `crons.cron("17 3 * * *")` | Delete by `expiresAt` in `.take(500)` batches across `messages`, `webhookReceipts`, `decisions` and `runs`, re-scheduling itself while a batch comes back full | note 08 §9.4 |
+| `daily report` | `crons.cron("5 4 * * *")` | Roll the day's `runs` rows into the daily report that `GET /report/daily` serves | note 04 §3.8 |
+
+**Why the relations poll is not its own 4-hour cron.** `crons.interval({ hours: 4 })` fires at
+deploy-anchored times, which is a fixed hour by another name, and Unipile's account-lifecycle page
+names non-randomised relation polling as a documented cause of disconnection. Putting the cadence
+in the governor as a `poll_relations` cooldown with a per-seat random offset satisfies both the
+randomisation rule and the existing invariant that every poll is a budgeted action. A cron also
+skips an overdue run rather than stacking it (note 08 §2.12), which is the right failure.
+
+**The concurrency budget.** On the Starter class only **8 scheduled jobs run at once** (note 08
+§2.3). This is the tightest platform number, so it is budgeted explicitly:
+
+| Job | Steady state | Worst case at five seats |
+|---|---|---|
+| `tick.runSlot` mutations | 1 per seat whose slot is due at that instant | 5, and only if five seats' slots collide |
+| `send.run` actions | 1 per reserve, and **never two per seat**, by the one-write-in-flight rule | 5 |
+| `poll.run` | 1 | 1 |
+| `sweep` / `report` | 1 | 1 |
+| `events.process` | scheduled from the receipt mutation, milliseconds each | ~150 a day |
+
+Two rules keep this inside 8 and make an overflow harmless:
+
+- **The poll never fans out.** One action pages seat by seat and, if it approaches the action
+  time limit, re-schedules itself with a cursor. The reconciler is likewise one action that pages,
+  never one action per enrollment (note 08 §2, closing note; §8.3).
+- **The day-plan draw de-collides across seats.** After each seat's slots are drawn and min-gap
+  swept, the draw pushes any slot that lands within 60 seconds of another seat's slot to the next
+  free second. Five seats then cannot collide by construction.
+
+**And if it overflows anyway, it costs lateness, not correctness.** A queued job runs late rather
+than never, every slot run re-derives eligibility from committed state, and the minimum-gap and
+window checks decide whether a late slot still sends. Nothing in the design depends on scheduled
+ordering (note 08 §8.4). **How late `runAt` actually fires on this class is measured in WPU11**
+(open question Q20).
+
+**One action per seat per slot.** At about 16 invitations a seat a day there is no reason to do
+two, and doing one makes every failure a single-item problem.
+
+**Reads never take a write path's place in the queue.** Serialising reads is not safety, it is a
+throughput bug; concurrent *writes* from one account are the bot-detection fingerprint, concurrent
+reads are not (note 02 §(b.1), §(f.4)).
+
+### 3.7 Secrets, environment and deploy
+
+**Six variables, declared and typed** in `tools/linkedin/convex/convex.config.ts`, so a deploy
+that would ship without one fails instead (note 08 §4.8):
+
+```ts
+// convex/convex.config.ts
+export default defineApp({
+  env: {
+    UNIPILE_API_KEY: v.string(),        // a v2 SCOPED key used by nothing else
+    UNIPILE_DSN: v.string(),
+    UNIPILE_WEBHOOK_SECRET: v.string(),
+    ENGINE_FACADE_KEY: v.string(),      // the x-engine-key the Python facade sends
+    SLACK_WEBHOOK_URL: v.string(),
+    ATTIO_API_KEY: v.string(),
+  },
+});
+```
+
+Read them with `env` imported from `./_generated/server`, never `process.env`, and **never declare
+`CONVEX_SITE_URL` or `CONVEX_CLOUD_URL`**: they are already on `env` and redeclaring them fails the
+deploy (Convex guidelines; note 08 §3.2).
 
 | Step | What | Source |
 |---|---|---|
-| 1 | Read `.env`, assert `UNIPILE_API_KEY`, `UNIPILE_DSN`, `UNIPILE_WEBHOOK_SECRET`, `ATTIO_API_KEY`, `WEBHOOK_SECRET`, `SLACK_WEBHOOK_URL` non-empty | note 04 §9.1, §3.7 |
-| 2 | Create the six DynamoDB tables if absent, on-demand, PITR on, TTL on `li_budgets.ttl` and `li_events.ttl`, the three GSIs | note 04 §9.1 |
-| 3 | `gtm-linkedin-role` with an inline policy scoped to exactly those six table ARNs plus indexes, `s3:PutObject` on `<bucket>/linkedin/*`, basic execution. **No wildcards on table names** | note 04 §9.1 |
-| 4 | Zip `tools/linkedin` as the package root plus `deploy/lambda_handler.py`, same structure as the ingest zip so imports do not depend on repo layout | note 04 §9.1 |
-| 5 | Lambda: `python3.12`, 512 MB, **timeout 60s** (a safety property under the 90s lease, not a performance knob). Environment written through `json.dumps` to a gitignored temp file and passed as `file://`, because the `Variables={...}` shorthand breaks on any value containing `=` and bit the ingest deploy live on 2026-09-16 | note 04 §9.1, §3.9 |
-| 6 | `gtm-linkedin-scheduler-role` and the four schedules with their flexible windows | note 04 §9.1 plus §3.4 above |
-| 7 | **No Function URL.** Anonymous POSTs to Lambda Function URLs are blocked account-wide in this AWS account; ingress is the Vercel proxy. Print the exact URL to register in the Unipile dashboard: `https://gtm-ingest.vercel.app/api/webhook?source=unipile&k=<WEBHOOK_SECRET>` | note 04 §9.1, §3.5 |
-| 8 | `--smoke`: invoke `{"mode":"tick","force_dry_run":true}`, fail non-zero if the returned report is unbalanced, if `applied` is not false, or if any required env var came back empty | note 04 §9.1 |
+| 1 | Values live in `.env` on Luka's machine. `npx convex env set --from-file` pushes them into the deployment, dev and production separately; a variable a function expects must exist in every deployment | note 08 §4.6 |
+| 2 | `npx convex deploy` **from the repo root**, where `convex.json` points at `tools/linkedin/convex/`. `CONVEX_DEPLOY_KEY` in the environment makes it non-interactive for CI and the swarm | note 08 §6.8; `tools/linkedin/CLAUDE.md` |
+| 3 | `--smoke`: `npx convex run control:status`, then a dry-run slot on a two-person cohort, asserting the returned report balances, `applied` is false, and every declared variable reads back non-empty | note 08 §10 |
+| 4 | Backups: a weekly `npx convex export --path tools/linkedin/runs/backups/` committed to git. There is no point-in-time recovery on serverless, manual backups are kept 7 days, and Free and Starter store two at a time, so the repo is the retention | note 08 §5.9, §5.10 |
+| 5 | Rotation: change `.env`, `npx convex env set`, re-register the webhook secret in the Unipile dashboard. **The key is never logged**, the same rule `events.py` already follows for the Slack URL | note 04 §9.2 |
 
-**The known hazard, closed.** `update-function-configuration --environment` replaces the whole
-environment and `tools/ingest` lost values to it twice. Mitigation is threefold: the script
-lists every variable in one array the handler also imports as its required list; the handler
-asserts non-empty at import time; step 8 fails the deploy if the assertion trips. A wiped
-secret becomes a failed deploy, never a silent Monday morning (note 04 §9.2).
+**The hazard that closed itself.** `update-function-configuration --environment` replaced the whole
+Lambda environment and `tools/ingest` lost values to it twice. On Convex the environment is
+deployment state rather than deploy payload, and a missing declared variable fails the deploy
+(note 08 §4.8, §4.9). The mitigation is now structural rather than a script convention. **Backups
+do not include environment variables or pending scheduled functions**, which is worth knowing
+before a restore (note 08 §5.9, §2.10).
 
-**Scope and rotation.** A Unipile **v2 scoped API key** used by nothing else, so a leak is
-bounded to the LinkedIn seats. Never logged, the same rule `events.py` already follows for the
-Slack URL. Rotation is: change `.env`, re-run `deploy.sh`, re-register the webhook secret in
-the Unipile dashboard (note 04 §9.2).
-
-### 3.6 Observability and the daily committed report, under the ledger law
-
-A 5-minute tick produces roughly 2,640 runs a month, so committing one file per tick to git is
-absurd. The adaptation, and its reasoning (note 04 §3.8):
+### 3.8 Observability and the daily committed report, under the ledger law
 
 | Layer | What | Source |
 |---|---|---|
-| Per tick | A real ledger with stages `select`, `lease`, `govern`, `send`, `record`, built with `ledger.py` unchanged, against the closed vocabulary in `tools/linkedin/reasons.py`. **Note 04 §3.8 names the third stage `budget`; renamed to `govern` because the budget gate is now one of six gate groups inside the governor, not a stage of its own** | note 04 §3.8 reconciled with note 02 §(e.7) |
-| Per tick, persisted | `s3://<bucket>/linkedin/runs/<date>/<HHMM>-tick.json`. S3 is persisting; the law's point is durability, not git. `report.write_report` already degrades correctly on a read-only Lambda filesystem, so the S3 sink is a small writer beside it | note 04 §3.8 |
-| Per day, committed | `li-report` rolls the day's ticks into `tools/linkedin/runs/<date>-daily.json` with the shape `build_report` already produces: every seat's arrived/passed/stopped, every stop id and reason, budget consumption, maybe-sent rows, seat health, accept lag, webhook loss. **This is the file that goes in git** | note 04 §3.8; `tools/CLAUDE.md` |
-| Slack | Via the existing `SLACK_WEBHOOK_URL` notifier, on: a seat going `disconnected`/`errored`, a day cap hit before mid-afternoon, any row stuck in `sending`, any unbalanced ledger, any tick that raised, plus the five incident texts in section 9 | note 04 §3.8; note 07 §2.4 |
-| Logs | CloudWatch, one structured JSON line per decision, queryable with Logs Insights, `aws logs tail` for the swarm | note 04 §3.8 |
+| **Per run** | A real ledger with stages `select`, `govern`, `send`, `record`, built against the closed vocabulary. **Note 04 §3.8's `lease` stage is dropped**, because there is no lease; **and its `budget` stage stays renamed to `govern`**, because the budget gate is one of six gate groups inside the governor, not a stage of its own | note 04 §3.8 reconciled with note 02 §(e.7) |
+| **Per run, persisted** | One `runs` document. **Not a log line**: logs cap at 256 lines per execution at 4 KiB each, and the dashboard's Logs page is for debugging, not for the ledger | note 08 §7.4 |
+| **Per decision** | One structured `console.log` line per decision for the Logs page, plus the `decisions` row, which is the durable timeline | note 08 §7.1 |
+| **Per day, committed** | `internal.report.daily` rolls the day's `runs` rows into the shape `build_report` already produces. `python3 -m tools.linkedin.daily` pulls it through `GET /report/daily` and writes `tools/linkedin/runs/<date>-daily.json`. **This is the file that goes in git**, and the ledger law is satisfied by the same Python `report.py` it always was | `tools/CLAUDE.md`; note 04 §3.8 |
+| **Slack** | From an `internalAction` posting to `SLACK_WEBHOOK_URL`, on: a seat going `disconnected` or `errored`, a day cap hit before mid-afternoon, any row stuck in `sending`, any unbalanced ledger, any run that raised, plus the five incident texts in section 9. **Convex has no native alerting**, and log streaming and Sentry are Professional-plan features we are not buying at launch | note 08 §7.3, §7.5 |
+| **Operator reads** | `npx convex run control:status`, `npx convex logs`, `npx convex run --watch` for a live query, and the dashboard's Data, Functions, Logs and Schedules pages | note 08 §7.1, §7.2, §6.9 |
 
-**Ledger reason vocabulary**, `tools/linkedin/reasons.py`. The `govern:` stage is note 02
-§(e.7) verbatim; the `select:`/`lease:`/`outbox:`/`send:`/`record:` codes are note 04 §3.8; the
-`sequence:` codes are note 03 §(c.8). Note 04's `budget:day_cap` / `budget:week_cap` are dropped
-in favour of note 02's `govern:day_cap_spent` / `govern:week_budget_spent`, because the budget
-gate now lives in the governor and a code must be globally unique across stages.
+**Ledger reason vocabulary** is unchanged from the previous draft and lives in
+`tools/linkedin/reasons.py`, mirrored to `convex/reasons.ts` (3.2). Three codes change and one is
+added, all mechanism words:
+
+- `lease:held_elsewhere` is **removed**. There is no lease; the equivalent outcome is an OCC
+  retry, which is invisible and correct, or `outbox:already_claimed`.
+- `control:paused` and `control:dry_run` stay exactly as they are and are now the first two checks
+  of every write path.
+- `govern:window_unreadable` is **added**, for the fail-closed case in 3.3 where the window read
+  comes back at its row cap.
 
 Stage `govern`, stops:
 
@@ -642,6 +926,7 @@ govern:day_cap_spent           govern:total_actions_cap       govern:pending_inv
 govern:accept_rate_floor       govern:poll_cooldown           govern:min_gap
 govern:no_slot_yet             govern:no_slots_left           govern:seat_locked
 govern:human_reserve_exhausted govern:checkpoint_cooldown     govern:ramp_cap_spent
+govern:window_unreadable
 ```
 
 Stage `govern`, flags (informational, never change a row's fate, so never enter `balance()`):
@@ -651,34 +936,82 @@ govern:cap_held_low_accept     govern:near_day_limit          govern:near_week_l
 govern:human_activity_observed govern:penalty_charged         govern:slot_pushed_by_min_gap
 ```
 
-Stages `select`, `lease`, `send`, `record`, `events`:
+Stages `select`, `send`, `record`, `events`:
 
 ```
 control:paused        control:dry_run       select:not_due        select:nothing_due
-lease:held_elsewhere  outbox:already_claimed
+outbox:already_claimed
 send:api_429          send:provider_429     send:checkpoint       send:rejected
 record:maybe_sent
 events:duplicate      events:bad_signature  events:unknown_account
 ```
 
-Stage `sequence`:
+Stage `sequence` is unchanged (eighteen codes, note 03 §(c.8)).
 
-```
-sequence:window_closed      sequence:budget_exhausted   sequence:spacing
-sequence:seat_halted        sequence:seat_disconnected  sequence:already_connected
-sequence:invite_pending     sequence:email_required     sequence:unreachable
-sequence:replied            sequence:do_not_contact     sequence:unsubscribed
-sequence:indeterminate      sequence:accept_window_expired
-sequence:invite_withdrawn   sequence:duplicate_profile  sequence:no_provider_id
-sequence:copy_invalid
-```
+**A `defer` is not a third bucket.** Unchanged: a deferred action is *stopped for this run*, with
+its reason code and its `nextEligibleAt` in the `detail` field, and it re-arrives in a later run.
+The law holds exactly and the report shows every deferral with its id and reason, never only a
+tally (note 02 §(e.7)).
 
-**A `defer` is not a third bucket.** The ledger has two terminal buckets and the governor has
-three verdicts, which would break `balance()`. The resolution is the one the ingest pipeline
-already uses for suppressions: **a deferred action is *stopped for this run*, with its reason
-code and its `next_eligible_at` in the `detail` field, and it re-arrives in a later run.** The
-law holds exactly and the report shows every deferral with its id and reason, never only a tally
-(note 02 §(e.7)).
+### 3.9 Kill switches, and the pause-deployment gotcha
+
+Section 2.4's four layers, with their Convex mechanics. The rules on the switch itself are
+unchanged: it is not reachable from application code, it is read fresh on every decision, and it
+records who set it, when and why.
+
+| # | Switch | Mechanism | Latency | Reaches |
+|---|---|---|---|---|
+| 1 | `control:pause` (global) | Sets `paused` on the `global` control document **and cancels every open slot's scheduled job** with `ctx.scheduler.cancel`. Reads keep running | next slot run, and immediate for anything already cancelled | every seat |
+| 2 | `control:seatPause <id>` | The same on one seat's control document, cancelling that seat's open slots. **More than 5 days paused means it resumes into ramp W1** | same | one seat |
+| 3 | `control:setDryRun` | `dryRun` on the global document. Every step runs, the network write is skipped, and a full run report is still produced with `applied: false`. **This is the rehearsal switch and it is what makes the swarm safe to iterate** | next slot run | every seat |
+| 4 | Dashboard **Pause deployment** | New function calls error, crons are skipped, and **scheduled jobs queue rather than cancel** | immediate | the whole deployment, webhooks included |
+
+**The gotcha, and the rule that disarms it.** Pausing the deployment does **not** cancel the day's
+slot jobs; it queues them, and they all fire on Resume (note 08 §7.10). For a slot-scheduled
+engine that is a burst of sends at the worst possible moment. Two things make it harmless and both
+are requirements, not suggestions:
+
+1. **Always `control:pause` before pausing the deployment, and never Resume with the control
+   switch cleared.** Layer 4 is the last resort, layer 1 is the first move.
+2. **Every queued slot run reads the control documents before it does anything**, so a drained
+   queue expires its slots with `govern:kill_switch_global` instead of sending. The drain runs 8
+   jobs at a time and each one is milliseconds (note 08 §8.7).
+
+**Un-halting is deliberately annoying** and is a separate act from un-pausing: a named human, a
+recorded reason, and the seat comes back at ramp W1, never at its pre-incident volume. `resume`
+also re-draws today's plan, so a seat coming back does not inherit a plan drawn for a day it did
+not work.
+
+### 3.10 Local testing, and what cannot be tested offline
+
+**Everything except the two race questions runs offline, in memory, with no deployment**
+(note 08 §6.1, §6.10).
+
+| Layer | Tool | Detail |
+|---|---|---|
+| **Pure governor** | `vitest` | `decide()`, the slot draw, the window walk and the ramp are pure functions over plain inputs. A simulated business week is a loop over timestamps, not a timer, because `now` is an explicit argument. A frozen-clock week replays byte-identically from the recorded seed |
+| **Convex functions** | `convex-test` + `vitest` + `@edge-runtime/vm` | `convexTest(schema, import.meta.glob("./**/*.ts"))`, then `t.mutation`, `t.query`, `t.action` and `t.run` for direct database setup. `environment: "edge-runtime"` in the vitest config. Test files live inside `convex/` |
+| **HTTP actions** | `t.fetch(path, init)` | The webhook tests post a signed body, a wrong signature, a re-serialised body and a duplicate delivery. `t.fetch` is unaffected by a global `fetch` stub |
+| **Unipile** | `vi.stubGlobal("fetch", ...)` | The `FakeUnipile` fixture set from 10.3 becomes the stubbed `fetch`'s response table. No network ever, in any test, in WPU1 to WPU10 |
+| **Scheduled chains** | `vi.useFakeTimers()` plus `t.finishAllScheduledFunctions(vi.runAllTimers)` | Proves reserve to send to record to Attio mirror end to end without waiting |
+
+**The two things `convex-test` cannot prove**, because it does not simulate the OCC retry path
+(note 08 §6.5): whether two concurrent `drawDay` mutations for the same seat-day produce exactly
+one plan, and whether two concurrent `runSlot`s on one seat produce exactly one `reserved` event.
+Both are answered on the dev deployment `fine-ladybug-452` in **WPU11**, not in wave 1, because
+wave 1 is offline by constraint. They are open questions Q19 and Q20.
+
+**The three rehearsal levels an agent uses, in order:**
+
+1. `npx vitest run --config tools/linkedin/vitest.config.ts`: fixtures, in-memory backend,
+   `FakeUnipile`. Free, instant, offline.
+2. `npx convex run tick:dryRunSlot '{"seatId":"..."}'` against the **dev** deployment with
+   `dryRun` engaged: real schema, real enrollments, no network write, a real report with
+   `applied: false`.
+3. `npx convex deploy` then the `--smoke` step: the deployed code, dry run, ledger must balance.
+
+**Only after all three does anything real get sent, and the first real run uses
+`maxActionsPerTick = 1`.**
 
 ---
 
@@ -915,7 +1248,7 @@ on 2026-09-17.
 
 ### 5.2 Per-lead runtime state
 
-One row per `(campaign, person)` in `li_enrollments`, fields as in section 3.3. **This is the
+One document per `(campaign, person)` in `enrollments`, fields as in section 3.3. **This is the
 only mutable state the engine owns; Attio is a mirror, never the source of truth for
 scheduling** (note 03 §(c.2)).
 
@@ -994,7 +1327,7 @@ def due_at(anchor_utc, n_business_days, seat) -> datetime_utc:
 **Unipile documents no idempotency key on any write route.** The whole guarantee is ours
 (note 03 §(c.5); note 05 §1.2; note 04 §3.3).
 
-**The key** is `(campaign_id, person_id, step_id)`, unique in `li_outbox`. `step_id` is one of
+**The key** is `(campaign_id, person_id, step_id)`, unique in `outbox`. `step_id` is one of
 `invite`, `m1`, `m2`, `m3`, `withdraw`. **A step with a `sent` row is never attempted again,
 full stop; the key is the row's existence, not a header.**
 
@@ -1002,7 +1335,7 @@ full stop; the key is the row's existence, not a header.**
 
 | # | Step | Detail |
 |---|---|---|
-| 1 | Claim | Conditional insert of the outbox row, `state = claimed`, with `attempts[step] += 1` and the lease epoch. If the row exists, stop with `outbox:already_claimed` |
+| 1 | Claim | Insert-if-absent on the outbox row, `state = claimed`, with `attempts[step] += 1` and the seat's fence at claim time, inside the reserve mutation. If the row exists, stop with `outbox:already_claimed` |
 | 2 | Reserve budget | **Before the send, never after.** An over-count under-sends by one; an under-count breaches a LinkedIn cap. Day and week move together or not at all |
 | 3 | Mark `sending` | Conditional on the row still being `claimed` **and** the epoch still ours. After this line a crash is a maybe-sent |
 | 4 | Send | The only network write in the tick |
@@ -1449,7 +1782,7 @@ separable reasons:
 
 **Mechanically:** after each push, E is the count of `linkedin_activities` rows with `event_type`
 in the outbound-invitation family for that lane's campaigns in the current planning window.
-**On Unipile there is a better source and it is the one to use:** `li_observed_invitations` rows
+**On Unipile there is a better source and it is the one to use:** `observedInvitations` documents
 with `sent_at` inside the window, which already includes hand-sent invitations by construction
 (section 3.3; note 02 §(c.2)). Note 07 §3.5 proposes the provider's own analytics call, which on
 HeyReach is `stats/GetOverallStats`; Unipile has no campaign object and therefore no equivalent,
@@ -1470,7 +1803,7 @@ Unchanged from `11-linkedin-heyreach.md` §1:
 | Dispatch | provider **per campaign row from its channel**, never from `SENDING_PROVIDER`. Enrollments carry provider, channel and the campaign id; a failed push rolls back |
 | Pre-flight | campaign live, seat assigned, profile URL, not already enrolled, hook gate. **Plus, new on Unipile: the no-brace gate, the note-length gate, and a governor `peek` that refuses a push the seat cannot possibly pace today** |
 | Pacing | **This is what changes.** HeyReach paced per seat and we loaded the day's quota. Unipile does not pace at all: *"We don't enforce any limits on our side."* **Our governor is the pacer**, and dispatch loads the queue while the tick meters it out |
-| Events | Unipile webhooks through the same Vercel proxy to the same Lambda to Attio, same lifecycle map |
+| Events | Unipile webhooks straight to the engine's own `https://<deployment>.convex.site/unipile` route, then to Attio through the mirror, same lifecycle map. **The Vercel proxy hop is gone**: a Convex HTTP action is first-party ingress (section 3.5) |
 | Sweep | step 0 of the daily loop; **21-day horizon for LinkedIn stragglers**, unchanged |
 | KPI stop | E at or above P per LinkedIn lane |
 | Operator | `daily-loop.js`, batches of 25, `max_push`; activation through the provider layer for LinkedIn rows |
@@ -1666,415 +1999,656 @@ an incident (note 07 §4).
 ## 10 · Build plan for the swarm
 
 Twelve work packages in dependency order. **The governor is first and is fully testable with no
-network at all**, which is the point: the component where a bug costs a seat gets built and proved
-before anything can reach LinkedIn.
+network and no deployment at all**, which is the point: the component where a bug costs a seat
+gets built and proved before anything can reach LinkedIn.
 
-Specs below mirror the shape in `context/process/wp-specs.json` (`wp`, `title`, `scope`,
-`files_allowed`, `acceptance`, `constraints`, `apply_allowed`) so a session can relaunch any
-package without re-deriving it. Every package obeys the ledger law and the swarm guardrails in
-`09-agent-operator.md`: batches of 25, dry run is the default, `--apply` only where the day's go
-is recorded in `loop-ledger.md`, secrets from `.env` and never printed, reports under
-`tools/<tool>/runs/` and committed.
+Specs below mirror the shape in `context/process/wp-specs.json` (`wp`, `title`, `process_files`,
+`depends_on`, `scope`, `files_allowed`, `acceptance`, `constraints`, `apply_allowed`,
+`estimate_days`) so a session can relaunch any package without re-deriving it. Every package obeys
+the ledger law and the swarm guardrails in `09-agent-operator.md`: batches of 25, dry run is the
+default, `--apply` only where the day's go is recorded in `loop-ledger.md`, secrets from `.env` and
+never printed, reports under `tools/<tool>/runs/` and committed.
+
+**Three rules that come from the runtime and shape every package below.**
+
+1. **Every `npx` command runs from the repo root.** `package.json` and `convex.json` live there
+   and `convex.json` points at `tools/linkedin/convex/` (`tools/linkedin/CLAUDE.md`).
+2. **There is no `convex test` subcommand.** `convex-test` is a Vitest library, so every
+   TypeScript acceptance command is `npx vitest run --config tools/linkedin/vitest.config.ts
+   <filter>` plus a `tsc --noEmit` typecheck (note 08 §6.1, §6.10).
+3. **Every function file, every schema field and every index follows
+   `tools/linkedin/convex/_generated/ai/guidelines.md`**: argument validators on every function,
+   `internalQuery` / `internalMutation` / `internalAction` for everything the public internet must
+   not call, `withIndex` instead of `filter`, bounded reads instead of `.collect()`, no wall-clock
+   read inside a query, `crons.interval` and `crons.cron` only, and the two-argument
+   `ctx.db.get(table, id)` and `ctx.db.delete(table, id)` forms.
+
+**WPU2 is deliberately a skeleton.** It ships the schema, the control surface, the crons and four
+no-op entry-point stubs (`plan.drawAllSeats`, `poll.run`, `sweep.run`, `report.daily`). Every later
+package then **replaces exactly one file**, so no two packages inside a wave ever share an owner.
+That is the same rule the wave scripts already enforce at unit level, applied at package level.
 
 ### 10.1 Dependency order and estimates
 
-| WP | Title | Depends on | Network needed? | Days |
-|---|---|---|---|---|
-| **WPU1** | The governor, pure and offline | none | **no** | 3.0 |
-| **WPU2** | `Store`: `MemoryStore`, `DynamoStore`, and the contract test | none (parallel with WPU1) | DynamoDB only for the contract test's second half | 1.5 |
-| **WPU3** | `UnipileTransport`, `FakeUnipile`, the fixture set, the error taxonomy | none (parallel) | **no** | 2.0 |
-| **WPU4** | The sequence engine: states, due-step, write-ahead, verifier, stop rules | WPU1, WPU2, WPU3 | **no** | 3.0 |
-| **WPU5** | Detection: the three polls, the reconciler, the high-water-mark table | WPU2, WPU3 | **no** | 2.0 |
-| **WPU6** | Webhook ingress: signature, dedupe, deferral | WPU2, WPU3 | **no** | 1.0 |
-| **WPU7** | Seat lifecycle, checkpoints, and the `control` CLI | WPU1, WPU2 | **no** | 1.5 |
-| **WPU8** | Copy rendering, the no-brace gate, variants, the Attio mirror | WPU4 | **no** | 1.5 |
-| **WPU9** | `UnipileProvider`: the `SendingProvider` facade, registry, pre-flight and dispatch wiring | WPU4, WPU5, WPU8 | **no** | 2.0 |
-| **WPU10** | Ledger, per-tick S3 report, the committed daily roll-up, Slack | WPU1, WPU4 | **no** | 1.0 |
-| **WPU11** | `deploy.sh`, IAM, four schedules, `--smoke` | WPU1 to WPU10 | **yes**, AWS | 1.5 |
-| **WPU12** | Canary operations: connect the throwaway seat, run the 48-hour test list, publish the measurements | WPU11 | **yes**, Unipile | 2.0 build, then calendar |
-| | **Total engineering** | | | **22.0** |
+| WP | Title | Depends on | Wave | Network? | Days |
+|---|---|---|---|---|---|
+| **WPU1** | The governor, pure TypeScript and offline | none | 1 | **no** | 3.0 |
+| **WPU2** | Schema, control, kill switch, TTL sweep, crons, the skeleton | none (parallel with WPU1) | 1 | **no** | 1.5 |
+| **WPU3** | Unipile transport as actions, `FakeUnipile`, the fixture set, the error taxonomy | none (parallel) | 1 | **no** | 2.0 |
+| **WPU4** | The sequence engine: state machine, due-step, write-ahead outbox, fenced record, verifier, nine stop rules | WPU1, WPU2, WPU3 | 2 | **no** | 3.0 |
+| **WPU5** | Detection: the three polls, the reconciler, the high-water mark | WPU2, WPU3 | 2 | **no** | 2.0 |
+| **WPU6** | Webhook HTTP action: raw body, HMAC, dedupe, deferral | WPU2, WPU3 | 2 | **no** | 1.0 |
+| **WPU7** | Seat lifecycle, checkpoints, the control surface | WPU1, WPU2 | 2 | **no** | 1.5 |
+| **WPU8** | Rendering in Python, the no-brace gate, variants, the Attio mirror in TypeScript | WPU4 | 3 | **no** | 1.5 |
+| **WPU9** | `UnipileProvider` facade over the five HTTP routes, dispatch and pre-flight wiring | WPU4, WPU5, WPU8 | 3 | **no** | 2.0 |
+| **WPU10** | Ledger roll-up route, the committed daily report, Slack alerts | WPU4, WPU9 | 3 | **no** | 1.0 |
+| **WPU11** | Deploy: env into the deployment, `npx convex deploy`, `--smoke`, the two race probes | WPU1 to WPU10 | 4 | **yes**, the dev deployment only | 1.0 |
+| **WPU12** | Canary operations on the throwaway seat, the 48-hour test list | WPU11 | 5 | **yes**, Unipile | 2.0 build, then calendar |
+| | **Total engineering** | | | | **21.5** |
 
-**Calendar, not effort.** WPU1 to WPU3 run in parallel in one wave, then WPU4 to WPU7 in a second,
-then WPU8 to WPU10 in a third, then WPU11 and WPU12. **With the swarm running each wave in
-parallel that is roughly 5 to 7 working sessions of build**, followed by the rollout calendar in
-section 9.5, which is 6 to 8 weeks and is not compressible. This lands inside the 15 to 22 day
-parity estimate the reliability file gave, with the 3 to 5 day reduction the prior art buys
-(prior-art §(a)).
+**File ownership per wave, which is why the waves are cut where they are.** `convex/crons.ts` and
+`convex/schema.ts` are written once, by WPU2. `convex/control.ts` is created by WPU2 (wave 1) and
+extended by WPU7 (wave 2). `convex/http.ts` is created by WPU6 (wave 2) and extended by WPU9
+(wave 3). `convex/plan.ts`, `poll.ts`, `report.ts` and `sweep.ts` are stubbed by WPU2 and each is
+replaced by exactly one later package. **No file has two owners inside one wave.**
+
+**Calendar, not effort.** With the swarm running each wave in parallel that is roughly 5 to 7
+working sessions of build, followed by the rollout calendar in section 9.5, which is 6 to 8 weeks
+and is not compressible. The Convex runtime moves work rather than removing it: WPU2 and WPU11 get
+cheaper (no store contract test, no IAM, no zip, no table creation script), WPU1 gets no cheaper
+because a governor re-written in TypeScript is still a governor, and the total lands half a day
+under the Lambda plan's 22.0.
 
 ### 10.2 The specs
 
 ```
 WPU1
-  title:  The governor, pure and offline
-  scope:  Create tools/linkedin/ as a self-contained tool with its own CLAUDE.md and one row in
-          tools/README.md. Implement governor.py exactly to section 2.3 and note 02 section (e):
-          peek() and reserve() over one decide() body, six gate groups in the stated order, the
-          three verdicts allow/defer/halt, the closed govern: reason and flag vocabularies in
-          tools/linkedin/reasons.py, the day-plan draw (cap drawn 80 to 100 percent of day_max,
-          window open and close jittered, slots drawn then min-gap-swept then persisted, the
-          random seed recorded), the seat-local business-hours and holiday gate walking one
-          minute at a time over an eight-day horizon, the rolling 24-hour and 7-day sums computed
-          from timestamped action rows and never from day buckets, the human_reserve subtraction,
-          the ramp stage caps 5/8/12/16, the accept-rate floor with its 30-invite denominator and
-          its ramp exemption, the 90-second minimum gap, the 5x penalty cost with the 120-second
-          spacing bonus, and the lease acquire/release with a monotonic fence token. Every
-          function takes `now` as a parameter; nothing reads the clock. Every randomisation draws
-          from a seeded generator recorded in the day plan. Reuse tools/ingest/ledger.py and
-          report.py unchanged, as tools/finder already does.
-  files_allowed: ["tools/linkedin/", "tools/README.md"]
+  title:  The governor, pure TypeScript and offline
+  depends_on: []
+  wave:   1
+  scope:  Create tools/linkedin/ as a self-contained tool (its CLAUDE.md exists; add one row to
+          tools/README.md) and stand up the TypeScript test harness: devDependencies convex-test,
+          vitest and @edge-runtime/vm in the repo-root package.json, tools/linkedin/vitest.config.ts
+          with environment "edge-runtime" and an explicit root of tools/linkedin, and
+          tools/linkedin/convex/tsconfig.json. Implement convex/governor.ts and convex/pacing.ts as
+          PURE TypeScript to PRD section 2.3 and research note 02 section (e): one decide(seat,
+          actionType, now, windows, control) body behind two entry points (peek is read-only and
+          takes no write path; the reserve path calls the same body inside the tick mutation), the
+          six gate groups in the stated order (kill switches and seat state, clock, budget, health,
+          rhythm, and the commit re-check), the three verdicts allow/defer/halt, the day-plan draw
+          (cap drawn 80 to 100 percent of dayMax, window open and close jittered off 09:30 and
+          17:30, slots drawn then min-gap swept then de-collided across seats, the random seed
+          recorded), the seat-local business-hours and holiday gate walking one minute at a time
+          over an eight-day horizon, the rolling 24-hour and 7-day sums computed from timestamped
+          action rows and never from day buckets, the humanReserve subtraction (8 of 80 on a daily
+          driver, 0 on the throwaway), the ramp stage caps 5/8/12/16, the accept-rate floor with its
+          30-invite denominator and its ramp exemption, the 90-second minimum gap, the 5x penalty
+          cost with the 120-second spacing bonus, and the govern:window_unreadable fail-closed path
+          when the window read comes back at its row cap. NOTHING in these two files imports
+          _generated/server, touches ctx, reads Date.now() or reads env: now, the window rows and
+          the control flags are all arguments, which is what makes a simulated week a loop rather
+          than a timer. Write the closed reason and flag vocabulary in tools/linkedin/reasons.py
+          (the source of truth, Python, per tools/CLAUDE.md) and mirror it to
+          convex/reasons.ts, with tools/linkedin/test_reasons.py parsing the TypeScript file and
+          failing if the two lists differ in either direction. Derived from this section's
+          acceptance list, the test suite must additionally prove: every invariant I1 to I12 (PRD
+          section 2.2) has at least one named test; a whole-week frozen-clock simulation (note 02
+          section f.9) passes and is byte-identical on replay with the same seed; decide() called
+          10000 times against drawnCap 16 returns allow exactly 16 times and returns a decision
+          record every single time, bounded by count and not by wall time; evaluating at 23:59 and
+          00:01 UTC on the same seat-local day gives an identical 7-day rolling sum; a seat in
+          America/Los_Angeles with 16 sends evaluated at 17:01 Pacific still reads 16 and returns
+          govern:day_cap_spent; a seat built with timezone "UTC+2" raises while "Europe/Paris" does
+          not; spring-forward and fall-back days each produce exactly one day plan with a full slot
+          list; a window read returned at its row cap returns govern:window_unreadable and never a
+          truncated sum; and arrived == passed + stopped on the govern stage in every test.
+  files_allowed: ["tools/linkedin/convex/governor.ts", "tools/linkedin/convex/pacing.ts",
+          "tools/linkedin/convex/reasons.ts", "tools/linkedin/convex/governor.test.ts",
+          "tools/linkedin/convex/pacing.test.ts", "tools/linkedin/convex/tsconfig.json",
+          "tools/linkedin/vitest.config.ts", "tools/linkedin/reasons.py",
+          "tools/linkedin/test_reasons.py", "tools/linkedin/__init__.py",
+          "tools/linkedin/CLAUDE.md", "tools/README.md", "package.json"]
   acceptance:
-    - "python3 -m tools.linkedin.test_governor  # all green, no network"
-    - "Every invariant I1 to I12 has at least one named test asserting it"
-    - "The whole-week frozen-clock simulation (note 02 f.9) passes and is byte-identical on a replay with the same seed"
-    - "reserve() called 10000 times against drawn_cap=16 produces exactly 16 reserved rows, 10000 decision rows, and is bounded by count not by wall time (proved with the clock frozen)"
-    - "The same test with a deliberately slow store still produces exactly 16"
-    - "Freezing the clock at 23:59 and 00:01 UTC on the same seat-local day gives an identical 7-day rolling sum"
-    - "A seat in America/Los_Angeles with 16 sends and the clock advanced to 17:01 Pacific still reads 16 and returns govern:day_cap_spent"
-    - "Creating a seat with timezone 'UTC+2' raises; 'Europe/Paris' does not"
-    - "Spring-forward and fall-back days each produce exactly one day_plan row"
-    - "Two threads calling reserve() 100 times each against drawn_cap=16 produce exactly 16 reserved rows, over 50 repeats"
-    - "A holder whose lease expired and whose fence token moved has its late write rejected, not applied"
-    - "Two concurrent reads do overlap (serialising reads is a throughput bug, not safety)"
-    - "arrived == passed + stopped on the govern stage in every test"
+    - "cd <repo> && npx vitest run --config tools/linkedin/vitest.config.ts governor"
+    - "cd <repo> && npx vitest run --config tools/linkedin/vitest.config.ts pacing"
+    - "cd <repo> && npx tsc --noEmit -p tools/linkedin/convex/tsconfig.json"
+    - "cd <repo> && python3 -m tools.linkedin.test_reasons"
   constraints:
-    - "No network, no clock reads, no os.environ reads inside the governor"
+    - "No network, no deployment, no npx convex dev, no npx convex deploy in this package"
+    - "governor.ts and pacing.ts import nothing from convex/ and nothing from _generated"
     - "No day buckets anywhere. Windows are summed from timestamped rows"
-    - "A new way to defer means adding the code to reasons.py FIRST; an unknown code raises LedgerError"
-    - "Attribute openclaw-unipile (MIT) and YALC (MIT) in a module comment; the printing-press counting model is an idea, not code, so nothing attaches"
+    - "A new way to defer means adding the code to reasons.py FIRST, then mirroring it"
+    - "Attribute openclaw-unipile (MIT) and YALC (MIT) in a module comment"
     - "Do not port: YALC's UTC isToday, its fail-open blocklist, its constant pace delay, its catch-block revert on timeout"
+    - "The governor is deliberately NOT @convex-dev/rate-limiter; PRD 3.4 records why"
   apply_allowed: false
+  estimate_days: 3.0
 ```
 
 ```
 WPU2
-  title:  Store: MemoryStore, DynamoStore, and the contract test
-  scope:  Implement tools/linkedin/store.py with exactly seven operations: get, put_if_absent,
-          update_if, add_if_under, transact, query_index, scan. Two implementations, MemoryStore
-          and DynamoStore. Define the nine tables and three GSIs of section 3.3 as data, in one
-          module, so deploy.sh and the stores read the same definition. The contract test is the
-          deliverable: ONE scenario matrix runs against both stores and MemoryStore must reject
-          exactly what DynamoDB rejects. Without that, offline tests are theatre.
-  files_allowed: ["tools/linkedin/store.py", "tools/linkedin/tables.py", "tools/linkedin/test_store.py"]
+  title:  Schema, control, kill switch, TTL sweep, crons, the skeleton
+  depends_on: []
+  wave:   1
+  scope:  Implement convex/schema.ts as PRD section 3.3 verbatim: the eleven tables (seats,
+          actionEvents, observedInvitations, dayPlans, slots, enrollments, outbox, messages,
+          webhookReceipts, decisions, control, runs) with a validator on every field and exactly
+          the named indexes, index fields spelled into the index name, no table over three indexes,
+          expiresAt plus by_expiresAt on messages, webhookReceipts, decisions and runs, and NO
+          expiry on actionEvents, outbox or observedInvitations. Implement convex/convex.config.ts
+          declaring the six required environment variables (UNIPILE_API_KEY, UNIPILE_DSN,
+          UNIPILE_WEBHOOK_SECRET, ENGINE_FACADE_KEY, SLACK_WEBHOOK_URL, ATTIO_API_KEY) so a deploy
+          missing one fails; never declare CONVEX_SITE_URL or CONVEX_CLOUD_URL. Implement
+          convex/control.ts: readControl (global plus seat, read first in every write path),
+          pause, resume, seatPause, seatResume, setDryRun and a status internalQuery, with pause
+          cancelling every open slot's scheduled job via ctx.scheduler.cancel so a resume is quiet
+          by construction. Implement convex/sweep.ts as PRD 3.4's TTL pattern: delete by
+          by_expiresAt in .take(500) batches per table and re-schedule with
+          ctx.scheduler.runAfter(0, ...) while a batch comes back full. Implement convex/crons.ts
+          with exactly four crons using only crons.interval and crons.cron: draw day plans every 30
+          minutes, poll unipile every 30 minutes, sweep expired at 03:17 UTC, daily report at 04:05
+          UTC. Ship convex/plan.ts, convex/poll.ts and convex/report.ts as NO-OP STUBS with the
+          right signatures and validators so crons.ts and the later packages typecheck; WPU4, WPU5
+          and WPU10 each replace exactly one of them. report.daily's stub returns a balanced empty
+          report over the runs table. Contract tests with convex-test: every table accepts a valid
+          document and rejects a malformed one, every index is queried at least once, the sweep
+          deletes exactly the expired rows and nothing else and continues past 500, a paused
+          control document is visible to the very next mutation with no cache to bypass, pause
+          cancels open slot jobs, and setDryRun is readable from a mutation.
+  files_allowed: ["tools/linkedin/convex/schema.ts", "tools/linkedin/convex/convex.config.ts",
+          "tools/linkedin/convex/control.ts", "tools/linkedin/convex/sweep.ts",
+          "tools/linkedin/convex/crons.ts", "tools/linkedin/convex/plan.ts",
+          "tools/linkedin/convex/poll.ts", "tools/linkedin/convex/report.ts",
+          "tools/linkedin/convex/schema.test.ts", "tools/linkedin/convex/control.test.ts",
+          "tools/linkedin/convex/sweep.test.ts"]
   acceptance:
-    - "python3 -m tools.linkedin.test_store             # MemoryStore, no network, all green"
-    - "python3 -m tools.linkedin.test_store --dynamo    # same matrix against a scratch table set"
-    - "put_if_absent on an existing key raises the same error type in both stores"
-    - "add_if_under at the cap raises in both; at cap-1 succeeds in both"
-    - "transact is all-or-nothing in both"
-    - "update_if with a stale fence token fails in both"
+    - "cd <repo> && npx vitest run --config tools/linkedin/vitest.config.ts schema"
+    - "cd <repo> && npx vitest run --config tools/linkedin/vitest.config.ts control"
+    - "cd <repo> && npx vitest run --config tools/linkedin/vitest.config.ts sweep"
+    - "cd <repo> && npx tsc --noEmit -p tools/linkedin/convex/tsconfig.json"
   constraints:
-    - "No operation beyond the seven. A store method the engine does not need is a store method that will be misused"
-    - "The table definitions live in exactly one place"
+    - "No network, no deployment, no npx convex dev or deploy in this package"
+    - "Read env through the typed `env` import from ./_generated/server, never process.env"
+    - "crons.hourly, crons.daily and crons.weekly are forbidden; only crons.interval and crons.cron"
+    - "Never .collect() an unbounded table; .take() or paginate everywhere"
+    - "actionEvents, outbox and observedInvitations carry no expiresAt and are never swept"
   apply_allowed: false
+  estimate_days: 1.5
 ```
 
 ```
 WPU3
-  title:  UnipileTransport, FakeUnipile, the fixture set, the error taxonomy
-  scope:  Implement tools/linkedin/unipile.py as raw urllib against Unipile v2 (no SDK: the
-          Python SDK is generated, beta-only and not on PyPI). Methods: get_profile,
-          send_invitation, withdraw_invitation, list_sent_invitations, list_relations,
-          start_chat_from_inbox, send_message, list_chats, list_chat_messages, get_account,
-          list_accounts. Implement tools/linkedin/errors.py with the full RFC 7807 type table
-          from note 01 section 3.1 plus the 422 sub-type table from note 03 section (a.3), mapping
-          each to one of a closed UnipileErrorCode set and to one of four control-flow classes:
-          definite-failure, indeterminate, halt-the-lead, halt-the-seat. isIndeterminateSend is
-          deliberately narrow: only errors/request_timeout or HTTP 504, and ONLY on write
-          categories. Implement FakeUnipile replaying JSON fixtures from tools/linkedin/fixtures/
-          and able to be told to fail with any fixture error.
-  files_allowed: ["tools/linkedin/unipile.py", "tools/linkedin/errors.py", "tools/linkedin/fake_unipile.py", "tools/linkedin/fixtures/", "tools/linkedin/test_errors.py"]
+  title:  Unipile transport as actions, FakeUnipile, the fixture set, the error taxonomy
+  depends_on: []
+  wave:   1
+  scope:  Implement convex/unipile.ts as a thin fetch wrapper over Unipile v2 in the DEFAULT
+          Convex runtime, never "use node": getProfile, sendInvitation, withdrawInvitation,
+          listSentInvitations, listRelations, startChatFromInbox, sendMessage, listChats,
+          listChatMessages, getAccount, listAccounts. Every call takes its base URL and key from
+          the typed env import, sends 400 to 1500 ms of per-call jitter from the caller not from
+          inside the wrapper, and returns a discriminated result rather than throwing a bare
+          Error. Implement convex/errors.ts with the full RFC 7807 type table from note 01 section
+          3.1 plus the 422 sub-type table from note 03 section (a.3), mapping each to one of a
+          closed UnipileErrorCode set and to one of four control-flow classes: definite-failure,
+          indeterminate, halt-the-lead, halt-the-seat. isIndeterminateSend is deliberately narrow:
+          only errors/request_timeout or HTTP 504, and ONLY on write categories. Implement
+          convex/fakeUnipile.ts as a response table the tests install with
+          vi.stubGlobal("fetch", ...); it takes the loaded fixture table as a constructor argument
+          so no non-test module under convex/ reaches outside that directory. Write the fixture set
+          of section 10.3 as JSON under tools/linkedin/fixtures/unipile/, loaded in tests with
+          import.meta.glob("../../fixtures/unipile/*.json", { eager: true }). Derived from this
+          section's acceptance list, the tests must prove: a 504 on a write classifies
+          indeterminate while a 504 on profile_read classifies as an ordinary failure with cost 0;
+          errors/cannot_resend_yet classifies halt-the-lead (per target) and errors/limit_exceeded
+          classifies halt-the-seat-week; every documented type maps to exactly one class; and every
+          fixture file loads and is referenced by at least one named test.
+  files_allowed: ["tools/linkedin/convex/unipile.ts", "tools/linkedin/convex/errors.ts",
+          "tools/linkedin/convex/fakeUnipile.ts", "tools/linkedin/fixtures/unipile/",
+          "tools/linkedin/convex/unipile.test.ts", "tools/linkedin/convex/errors.test.ts"]
   acceptance:
-    - "python3 -m tools.linkedin.test_errors  # every documented type maps to exactly one class"
-    - "A 504 on a write classifies indeterminate; a 504 on profile_read classifies as an ordinary failure with cost 0"
-    - "errors/cannot_resend_yet classifies halt-the-lead (per-target), errors/limit_exceeded classifies halt-the-seat-week"
-    - "Every fixture file loads and every fixture is referenced by at least one test"
+    - "cd <repo> && npx vitest run --config tools/linkedin/vitest.config.ts errors"
+    - "cd <repo> && npx vitest run --config tools/linkedin/vitest.config.ts unipile"
+    - "cd <repo> && npx tsc --noEmit -p tools/linkedin/convex/tsconfig.json"
   constraints:
+    - "No network. Every test replaces fetch with the fixture table"
+    - "Never add \"use node\" to any file; fetch and Web Crypto are in the default runtime"
     - "No retries inside the transport. Retry policy belongs to the engine"
     - "The Unipile key and the signature value are never logged"
-    - "Log the invite response's optional `usage` percentage unconditionally from the first send"
+    - "Log the invite response's optional usage percentage unconditionally from the first send"
     - "Pin the 422 sub-type question open: the first real 422 from a live seat gets captured into a fixture before either reading is trusted"
   apply_allowed: false
+  estimate_days: 2.0
 ```
 
 ```
 WPU4
   title:  The sequence engine
-  scope:  Implement tools/linkedin/sequence.py to section 5: the sequence YAML loader with its six
-          pre-flight rules, the per-lead state set, the transition table, due_at() counting forward
-          in business days in the seat's timezone with the time of day preserved and the window
-          boundary jittered 0 to 45 minutes, the daily budget rolling at seat-local midnight, the
-          five-step write-ahead with its three outcomes, the crash sweep of *_sending rows older
-          than the call timeout, the verify-before-retry table (3 attempts over at least 30
-          minutes, then exactly one retry, then sequence:indeterminate and a page), the nine stop
-          rules re-evaluated immediately before every write, and the duplicate-provider_id rule
-          the planner cannot see.
-  files_allowed: ["tools/linkedin/sequence.py", "tools/linkedin/schedule.py", "tools/linkedin/tick.py", "tools/linkedin/reasons.py", "tools/linkedin/test_sequence.py", "tools/linkedin/fixtures/"]
+  depends_on: ["WPU1", "WPU2", "WPU3"]
+  wave:   2
+  scope:  Implement PRD section 5 across four files. convex/plan.ts REPLACES WPU2's stub: drawDay
+          as an insert-if-absent inside one mutation on (seatId, localDate), persisting the day
+          plan and one slots document per slot, each slot scheduled with ctx.scheduler.runAt and
+          its returned job id patched back onto the slot; drawAllSeats computing each seat's local
+          date from its IANA zone; a re-draw cancelling open slot jobs and inserting a new revision.
+          convex/tick.ts: runSlot as ONE internalMutation that reads control first, loads the slot
+          and returns if it is not open, picks the due enrollment on by_seat_and_nextDueAt with
+          .first(), refuses on an existing outbox actionKey with outbox:already_claimed, calls the
+          pure decide() over the window read (.take(2000), fail closed on a full take), inserts the
+          reserved actionEvents row, claims the outbox row, patches the slot to consumed, bumps the
+          seat's fence, schedules internal.send.run with { eventId, fence }, and inserts the
+          decisions row. convex/send.ts: the single internalAction on the write path, which
+          re-loads the order, returns immediately if the outcome is not reserved or the fence moved,
+          honours dryRun without a network call, applies per-call jitter, makes ONE fetch, and calls
+          the idempotent fenced record mutation, which advances the enrollment, schedules the Attio
+          mirror on success and the Slack alert on indeterminate or penalty. convex/sequence.ts:
+          the sequence definition loader with its six pre-flight rules, the per-lead state set and
+          transition table, dueAt() counting forward in business days in the seat's timezone with
+          the time of day preserved and the window boundary jittered 0 to 45 minutes, the daily
+          budget rolling at seat-local midnight, the five-step write-ahead with its three outcomes,
+          the crash sweep of *_sending rows older than the call timeout, the verify-before-retry
+          table (3 attempts over at least 30 minutes, then exactly one retry, then
+          sequence:indeterminate and a page), the nine stop rules re-evaluated immediately before
+          every write, and the duplicate-providerId rule the planner cannot see. The tests must
+          cover PRD section 5's eight edge cases verbatim, plus: a note over 300 characters is
+          caught at load and the campaign never goes live (sequence:copy_invalid);
+          errors/limit_exceeded on an invite stops the seat's invitations for the rolling window
+          while already-connected leads keep receiving messages; a crash between fetch and record
+          leaves the event reserved, still charged, and the reconciler resolves it; and a second
+          call to record, or a call carrying a stale fence, writes nothing.
+  files_allowed: ["tools/linkedin/convex/plan.ts", "tools/linkedin/convex/tick.ts",
+          "tools/linkedin/convex/send.ts", "tools/linkedin/convex/sequence.ts",
+          "tools/linkedin/convex/plan.test.ts", "tools/linkedin/convex/tick.test.ts",
+          "tools/linkedin/convex/send.test.ts", "tools/linkedin/convex/sequence.test.ts",
+          "tools/linkedin/fixtures/sequences/"]
   acceptance:
-    - "python3 -m tools.linkedin.test_sequence  # no network"
-    - "python3 -m tools.linkedin.tick --selftest"
-    - "Edge case 1: accept at D9 with window_days=7 -> accept_window_closed at D7 with the enrollment still Active, connected at D9, m1 scheduled for the next open slot. With window_days=1 the sequence does NOT silently end for a D2 accepter"
-    - "Edge case 2: no accept by D21 -> exactly one withdraw call, outcome Completed - no reply, step_reached invite_withdrawn, a 21-day re-entry block; 300 leads past the age produce at most 10 withdrawals in one tick"
-    - "Edge case 3: reply to the invitation note before accepting -> replied, sending stops, and the later accept does NOT trigger m1. Our own INVITATION message does NOT register as a reply"
-    - "Edge case 4: FIRST_DEGREE at pre-flight and 422 already_connected both reach connected with accept_source=already_connected, no invitation budget token consumed on the pre-flight path, no connection_request_sent row"
-    - "Edge case 5: two picks resolving to one provider_id -> the second stops sequence:duplicate_profile with Never sent and the ledger balances"
-    - "Edge case 6: m2 due Friday 19:30 rolls to Monday 09:00 to 09:45, state unchanged, recorded as a stop not a failure, and the offset differs across two consecutive Mondays"
-    - "Edge case 7: a checkpoint with 40 leads mid-sequence -> zero retries, all 40 to paused_seat_halted with Attio Paused, next_due_at FROZEN not advanced; on resume, delays recompute from the ORIGINAL anchors and the resume day sends no more than that day's cap"
-    - "Edge case 8: 504 on m2 -> m2_indeterminate, budget charged, no retry this tick; verifier finds the message and promotes with exactly one message on LinkedIn; three failed verifications then one retry then sequence:indeterminate; a kill between the call and the success write is swept to indeterminate on restart"
-    - "A note over 300 characters is caught at load; the campaign never goes live; sequence:copy_invalid"
-    - "errors/limit_exceeded on an invite stops the seat's invitations for the rolling window while already-connected leads keep receiving messages"
+    - "cd <repo> && npx vitest run --config tools/linkedin/vitest.config.ts sequence"
+    - "cd <repo> && npx vitest run --config tools/linkedin/vitest.config.ts tick"
+    - "cd <repo> && npx vitest run --config tools/linkedin/vitest.config.ts send"
+    - "cd <repo> && npx vitest run --config tools/linkedin/vitest.config.ts plan"
+    - "cd <repo> && npx tsc --noEmit -p tools/linkedin/convex/tsconfig.json"
   constraints:
-    - "Never call Unipile directly; go through the transport and the governor"
+    - "No network. FakeUnipile through vi.stubGlobal, scheduled chains through vi.useFakeTimers and t.finishAllScheduledFunctions"
+    - "Never call Unipile outside send.ts; never decide pacing outside governor.ts"
     - "The reply and do_not_contact check FAILS CLOSED"
     - "Due is never re-anchored and never skipped. Lateness is a reported number"
     - "normalizeOutboundText runs before a body is stored, so stored and read-back bodies are byte-comparable"
+    - "Never use @convex-dev/action-retrier on the send path: Unipile has no idempotency key"
   apply_allowed: false
+  estimate_days: 3.0
 ```
 
 ```
 WPU5
-  title:  Detection: the three polls, the reconciler, the high-water-mark table
-  scope:  Implement tools/linkedin/poll.py to section 6: the hourly invitations-sent fold into
-          li_observed_invitations (upsert on (seat_id, invited_user_id), never delete, resolution
-          set when a row leaves the pending list), the hourly messages pull with an `after` cursor
-          and the is_sender / message_id negative match that identifies a human's hand-sent
-          message, the four-hourly relations diff at a randomised offset reading the first page
-          only unless the cursor moved, the seat-health refresh, the maybe-sent resolver for
-          li_outbox rows in `sending` older than 10 minutes, the due-date drift sweep, and the
-          lag and loss instrumentation (webhook_seen_at, poll_confirmed_at, relation_created_at,
-          accept_lag, webhook loss rate).
-  files_allowed: ["tools/linkedin/poll.py", "tools/linkedin/detect.py", "tools/linkedin/test_poll.py", "tools/linkedin/fixtures/"]
+  title:  Detection: the three polls, the reconciler, the high-water mark
+  depends_on: ["WPU2", "WPU3"]
+  wave:   2
+  scope:  Implement PRD section 6. convex/poll.ts REPLACES WPU2's stub: ONE internalAction that
+          pages seat by seat and poll type by poll type, never fanning out one action per seat,
+          and re-schedules itself with a cursor argument if it approaches the action time limit,
+          because only 8 scheduled jobs run at once on this deployment class. Each poll type is
+          gated by the governor's own cooldown as a budgeted action type (poll_relations at 4 hours
+          with a randomised per-seat offset and first page only unless the cursor moved,
+          poll_invites hourly, poll_messages hourly with an `after` cursor), so the 30-minute cron
+          cadence is never the poll cadence. The invitations fold upserts observedInvitations on
+          (seatId, invitedUserId), never deletes, never patches firstSeenAt, and sets resolution
+          when a row leaves the pending list. The messages pull writes one messages document per
+          message with expiresAt at 12 months and applies the is_sender / messageId negative match
+          that identifies a human's hand-sent message. convex/detect.ts holds the join by
+          providerId and the accept-source ranking. convex/reconcile.ts resolves reserved
+          actionEvents and outbox rows in `sending` older than the reconcile horizon against
+          Unipile's read side, sweeps due-date drift, refreshes seat health, and records the lag
+          and loss instrumentation (webhookSeenAt, pollConfirmedAt, relationCreatedAt, acceptLag,
+          webhook loss rate). Tests must prove: re-running the same invitation poll writes zero new
+          rows, and a poll where 5 of 30 vanished does NOT reduce the count but DOES set resolution
+          on those 5; 30 hand-sent invitations seeded as source human make the next 50 decide()
+          calls defer with govern:week_budget_spent and a nextEligibleAt equal to the instant the
+          oldest leaves the 7-day window; with the poll stubbed to lag one hour the machine's
+          additional sends in that hour are at most 2; a messages response with is_sender true on
+          messageIds we never sent lands as source human; dropping every webhook for 24 hours and
+          running only the polls recovers the correct accept state; poll_relations events in any
+          rolling hour never exceed 4; an accept confirmed by poll with no webhook inside 24 hours
+          is counted in the webhook loss rate; and the poll never schedules more than two
+          concurrent jobs.
+  files_allowed: ["tools/linkedin/convex/poll.ts", "tools/linkedin/convex/detect.ts",
+          "tools/linkedin/convex/reconcile.ts", "tools/linkedin/convex/poll.test.ts",
+          "tools/linkedin/convex/detect.test.ts", "tools/linkedin/convex/reconcile.test.ts"]
   acceptance:
-    - "python3 -m tools.linkedin.test_poll  # no network"
-    - "Re-running the same invitation poll writes zero new rows; a poll where 5 of 30 vanished does NOT reduce the count but DOES set resolution on those 5"
-    - "30 hand-sent invitations seeded as source=human -> the next 50 reserve() calls all defer with govern:week_budget_spent and next_eligible_at equals the instant the oldest leaves the 7-day window"
-    - "With the poll stubbed to lag one hour, the machine's additional sends in that hour are at most 2"
-    - "A /messages response with is_sender true on message_ids we never sent lands as source=human message events"
-    - "Dropping every webhook for 24 hours and running only the polls recovers the correct accept state"
-    - "poll_relations events in any rolling hour never exceed 4"
-    - "An accept confirmed by poll with no webhook inside 24 hours is counted in the webhook loss rate"
+    - "cd <repo> && npx vitest run --config tools/linkedin/vitest.config.ts poll"
+    - "cd <repo> && npx vitest run --config tools/linkedin/vitest.config.ts detect"
+    - "cd <repo> && npx vitest run --config tools/linkedin/vitest.config.ts reconcile"
+    - "cd <repo> && npx tsc --noEmit -p tools/linkedin/convex/tsconfig.json"
   constraints:
+    - "No network. FakeUnipile through vi.stubGlobal"
     - "Polls are budgeted actions and go through the governor with their own cooldowns"
     - "Never walk the full relations cursor chain when the first page shows nothing new"
     - "Branch pagination on the account product; do not assume one style"
-    - "li_observed_invitations only grows; first_seen_at is never updated after insert"
+    - "observedInvitations only grows; firstSeenAt is never updated after insert"
+    - "One polling action that pages, never one action per seat: the concurrency limit is 8"
   apply_allowed: false
+  estimate_days: 2.0
 ```
 
 ```
 WPU6
-  title:  Webhook ingress
-  scope:  Extend the existing Vercel proxy route and tools/ingest/deploy/lambda_handler.py for
-          source=unipile, and implement tools/linkedin/events_unipile.py. Order of operations is
-          the one already tested for Smartlead: URL token first, raw bytes second, HMAC third,
-          json.loads last. Verify unipile-signature: t=,v0= as HMAC-SHA256 over
-          `${timestamp}.${raw_body}` with a constant-time compare against the RAW bytes and a
-          300-second age check. Dedupe with PutItem ... attribute_not_exists(event_id) IN FRONT OF
-          any side-effecting logic. Return 2xx inside the strictest assumed budget (5 seconds) and
-          defer all real work. Subscribe to account.status.*, account.locked/unlocked,
-          relation.new, message.new.
-  files_allowed: ["tools/linkedin/events_unipile.py", "tools/ingest/deploy/lambda_handler.py", "tools/web-uploader/api/webhook.ts", "tools/linkedin/test_events.py", "tools/linkedin/fixtures/"]
+  title:  Webhook ingress as an HTTP action
+  depends_on: ["WPU2", "WPU3"]
+  wave:   2
+  scope:  Implement convex/http.ts (creating it) with the httpRouter and the POST /unipile route,
+          and convex/events.ts with the receipt and processing mutations, to PRD section 3.5. Order
+          of operations: const raw = await request.text() FIRST and never request.json(); parse
+          unipile-signature as t=<unix>,v0=<hex> and reject an age over 300 seconds with 401;
+          HMAC-SHA256 over `${t}.${raw}` with crypto.subtle and UNIPILE_WEBHOOK_SECRET from the
+          typed env import, compared with a HAND-WRITTEN constant-time compare because
+          node:crypto's timingSafeEqual is not in the default runtime; JSON.parse(raw) and narrow
+          every field as unknown before use, returning 400 on a body that fails validation; ONE
+          ctx.runMutation to events.receive, which queries webhookReceipts by_eventId, inserts with
+          expiresAt at 30 days when absent, and ONLY THEN schedules internal.events.process, so the
+          dedupe sits in front of the side effect and not merely in front of the insert; return 202
+          when fresh and 200 when duplicate, both before any real work. Register the five facade
+          route paths as guarded 501 stubs so the router shape exists and WPU9 fills them in.
+          Subscribe to account.status.*, account.locked/unlocked, relation.new and message.new.
+          relation.new triggers the profile-fetch confirmation, never a direct state write;
+          message.new is written straight to the messages table. Tests use t.fetch(path, init).
+  files_allowed: ["tools/linkedin/convex/http.ts", "tools/linkedin/convex/events.ts",
+          "tools/linkedin/convex/http.test.ts", "tools/linkedin/convex/events.test.ts",
+          "tools/linkedin/fixtures/unipile/webhooks/"]
   acceptance:
-    - "python3 -m tools.linkedin.test_events"
-    - "A wrong signature returns 401 and writes nothing"
-    - "A body re-serialised before verification returns 401 (proves we verify raw bytes)"
-    - "The same event delivered three times produces one state change and two events:duplicate"
-    - "A duplicate relation.new does NOT re-trigger a send-message-1 action (the dedupe sits in front of the side effect, not in front of the insert)"
-    - "relation.new triggers a profile-fetch confirmation, never a direct state write"
-    - "message.new is written straight to the store"
-    - "A handler exception past the signature check still returns 200"
+    - "cd <repo> && npx vitest run --config tools/linkedin/vitest.config.ts http"
+    - "cd <repo> && npx vitest run --config tools/linkedin/vitest.config.ts events"
+    - "cd <repo> && npx tsc --noEmit -p tools/linkedin/convex/tsconfig.json"
   constraints:
-    - "No Function URL. Anonymous POSTs to Lambda Function URLs are blocked account-wide; the Vercel proxy is the designed path"
+    - "No network, no deployment. Every webhook test goes through t.fetch"
+    - "A wrong signature returns 401 and writes nothing; a body re-serialised before verification returns 401"
+    - "The same event delivered three times produces one state change and two events:duplicate"
+    - "A duplicate relation.new does NOT re-trigger a send-message-1 action"
+    - "A handler exception past the signature check still returns 2xx"
     - "No state is written only by a webhook path"
     - "Re-read Unipile's event-type reference before wiring subscriptions; the list is explicitly versioned and grows"
   apply_allowed: false
+  estimate_days: 1.0
 ```
 
 ```
 WPU7
-  title:  Seat lifecycle, checkpoints, and the control CLI
-  scope:  Implement tools/linkedin/seats.py to section 4 (connect via Hosted Auth for the
-          throwaway, the cookie path documented but not wired until a daily-driver seat is added,
-          proxy country pinned, the two state axes, the transition table, the checkpoint-to-action
-          table, the health reads, the seven alerts) and tools/linkedin/control.py as the ONLY
-          supported way to touch li_control or a seat's paused flag:
-          `control pause|resume|dry-run|seat-pause <id>|seat-resume <id>|halt <id> <reason>|release
-          <id> <who> <note>|status`. Un-halt is human-only, records who and why, and always
-          returns the seat to ramp stage 1.
-  files_allowed: ["tools/linkedin/seats.py", "tools/linkedin/control.py", "tools/linkedin/test_seats.py"]
+  title:  Seat lifecycle, checkpoints, and the control surface
+  depends_on: ["WPU1", "WPU2"]
+  wave:   2
+  scope:  Implement convex/seats.ts to PRD section 4: connect via Hosted Auth for the throwaway
+          seat, the cookie path documented but not wired until a daily-driver seat is added, the
+          proxy country pinned to "ae" on every seat (decisions.md 2026-09-17 18:35, batch 4), the
+          two state axes (unipileStatus mirrored from Unipile, governState ours), the transition
+          table, the checkpoint-to-action table, the health reads and the seven alerts. Extend
+          convex/control.ts (created by WPU2) with halt, release and the full status query: halt is
+          idempotent and first-reason-wins, release is human-only, records who and why, always
+          returns the seat to ramping stage 1 and re-draws today's plan, and status returns every
+          seat's two state axes, caps, today's drawn cap, pending count, accept rate, open slots,
+          reserved events older than the reconcile horizon and today's counts. The operator surface
+          is `npx convex run control:<verb>` with JSON arguments, from the repo root; it is the
+          ONLY supported way to touch a control document, a seat's paused flag or a halt. Tests
+          must prove: a checkpoint then a 422 changes state once and keeps the CHECKPOINT as
+          haltedReason; every decide() after a halt returns halt before evaluating the clock or the
+          budget; release returns the seat as ramping stage 1, never active; a seat paused more
+          than 5 days resumes into ramping stage 1; a seat with no writes for more than 5 days
+          moves from active to ramping stage 1 at plan-draw time; and pausing a seat cancels its
+          open slot jobs so a resume does not fire a queued burst.
+  files_allowed: ["tools/linkedin/convex/seats.ts", "tools/linkedin/convex/control.ts",
+          "tools/linkedin/convex/seats.test.ts", "tools/linkedin/convex/control.test.ts"]
   acceptance:
-    - "python3 -m tools.linkedin.test_seats"
-    - "python3 -m tools.linkedin.control status  # prints every seat, both state axes, caps, today's drawn cap, pending count, accept rate"
-    - "A checkpoint then a 422 changes state once and keeps the CHECKPOINT as halted_reason"
-    - "Every decide() after a halt returns halt before evaluating the clock or the budget"
-    - "release() returns the seat as ramping stage 1, never active"
-    - "A seat paused more than 5 days resumes into ramping stage 1"
-    - "A seat with no writes for more than 5 days moves from active to ramping stage 1 at plan-draw time"
+    - "cd <repo> && npx vitest run --config tools/linkedin/vitest.config.ts seats"
+    - "cd <repo> && npx vitest run --config tools/linkedin/vitest.config.ts control"
+    - "cd <repo> && npx tsc --noEmit -p tools/linkedin/convex/tsconfig.json"
   constraints:
+    - "No network, no deployment in this package"
     - "The engine can never clear a kill switch or a halt"
-    - "A checkpoint is never solved automatically; the TOTP/Infinite-Login path is not built (open decision D4)"
+    - "A checkpoint is never solved automatically; the TOTP / Infinite-Login path is not built (D4: throwaway seat only)"
     - "Reads continue while paused or halted; only writes stop"
+    - "Every control verb records who set it, when and why"
   apply_allowed: false
+  estimate_days: 1.5
 ```
 
 ```
 WPU8
-  title:  Copy rendering, the no-brace gate, variants, the Attio mirror
-  scope:  Implement tools/linkedin/render.py to section 7.3 and 7.4: the four rendering rules, the
-          post-render `\{\{|\}\}` hard gate, the two-point length check (300 at load, 280 at
-          pre-flight), normalizeOutboundText, and deterministic variant assignment (hash of person
-          id modulo variant count) for the sales and content lanes. Extend copy_doc.py's parser to
-          read 2 to 3 opener/closer variants per message slot from the sequences file. Implement
-          tools/linkedin/mirror.py writing the section 8.1 transition table through
-          tools/ingest/attio.py unchanged.
-  files_allowed: ["tools/linkedin/render.py", "tools/linkedin/mirror.py", "tools/ingest/copy_doc.py", "tools/linkedin/test_render.py"]
+  title:  Rendering in Python, the no-brace gate, variants, and the Attio mirror
+  depends_on: ["WPU4"]
+  wave:   3
+  scope:  Rendering STAYS IN PYTHON, in tools/ingest, because the copy parser, the hook gate and
+          the approval flow already live there and the engine receives fully rendered strings
+          (decisions.md 2026-09-17 18:35, the boundary). Implement tools/ingest/render_linkedin.py
+          to PRD sections 7.3 and 7.4: the four rendering rules, the post-render hard gate on any
+          surviving brace pair, the two-point length check (300 at load, 280 at pre-flight),
+          normalizeOutboundText, and deterministic variant assignment (hash of person id modulo
+          variant count) for the sales and content lanes. Extend tools/ingest/copy_doc.py's parser
+          to read 2 to 3 opener and closer variants per message slot from the sequences file.
+          Implement convex/attio.ts as the mirror: an internalAction scheduled from send.record and
+          from the detection path, writing PRD section 8.1's transition table through the Attio
+          REST API with the same PUT-versus-PATCH and multiselect rules tools/ingest/attio.py
+          already encodes, reading ATTIO_API_KEY from the typed env import. Attio stays the system
+          of record; the mirror never reads back into engine state.
+  files_allowed: ["tools/ingest/render_linkedin.py", "tools/ingest/copy_doc.py",
+          "tools/ingest/test_render_linkedin.py", "tools/ingest/test_copy_doc.py",
+          "tools/linkedin/convex/attio.ts", "tools/linkedin/convex/attio.test.ts",
+          "tools/ingest/fixtures/"]
   acceptance:
-    - "python3 -m tools.linkedin.test_render"
-    - "python3 -m tools.ingest.test_copy_doc  # still green, 84+ tests"
-    - "A missing outreach_hook on podcast/mentorship excludes the person; nothing is sent with an empty clause or a literal brace"
+    - "cd <repo> && python3 -m tools.ingest.test_render_linkedin"
+    - "cd <repo> && python3 -m tools.ingest.test_copy_doc"
+    - "cd <repo> && npx vitest run --config tools/linkedin/vitest.config.ts attio"
+    - "cd <repo> && npx tsc --noEmit -p tools/linkedin/convex/tsconfig.json"
+  constraints:
+    - "No network. The Attio mirror's tests stub fetch"
+    - "Unipile substitutes nothing. Whatever string we pass is what a real prospect reads"
+    - "A missing outreach_hook on podcast or mentorship excludes the person; nothing is sent with an empty clause or a literal brace"
     - "A missing first_name drops the leading clause and capitalises the next word, with no filler"
     - "A missing company_name or sender_first_name excludes the person"
     - "Re-rendering the same lead twice picks the same variant"
-    - "A note rendered over 280 characters is refused by pre-flight before Unipile's own 400 can fire"
     - "No Bounced outcome and no emails_sent bump is ever written from the LinkedIn lane"
-  constraints:
-    - "Unipile substitutes nothing. Whatever string we pass is what a real prospect reads"
     - "Variants go through the same per-campaign approval in the Google Doc as the single version"
   apply_allowed: false
+  estimate_days: 1.5
 ```
 
 ```
 WPU9
-  title:  UnipileProvider, the SendingProvider facade
-  scope:  Implement tools/ingest/unipile_provider.py satisfying the SendingProvider Protocol in
-          tools/ingest/provider.py verbatim, and register it in _REGISTRY as "unipile". The facade
-          adapts the engine to OUR vocabulary, never the other way round: Campaign.status is our
-          normalised STATUSES, Step.delay_after_days is ALWAYS days to wait AFTER a step with the
-          last step 0. Because Unipile has no campaign object, `campaign()` and `campaigns()` are
-          served from our own campaign store and `activate()` flips our own live flag. add_lead
-          creates an li_enrollments row; campaigns_holding answers from our store; pause_lead and
-          unsubscribe_lead write our stop rules. normalise_event maps Unipile events onto the
-          eight-name SEND_EVENTS tuple. Wire channel-aware dispatch and pre-flight so a LinkedIn
-          row routes to this provider from the Campaigns tab's column L, never from
-          SENDING_PROVIDER.
-  files_allowed: ["tools/ingest/unipile_provider.py", "tools/ingest/provider.py", "tools/ingest/dispatch.py", "tools/ingest/preflight.py", "tools/ingest/events.py", "tools/ingest/test_provider.py", "tools/ingest/fixtures/"]
+  title:  UnipileProvider over the five HTTP routes, dispatch and pre-flight wiring
+  depends_on: ["WPU4", "WPU5", "WPU8"]
+  wave:   3
+  scope:  Implement tools/linkedin/engine_client.py: urllib over the five facade routes with the
+          x-engine-key header from ENGINE_FACADE_KEY, a 20-second timeout, no SDK and no deploy
+          key. Implement tools/ingest/unipile_provider.py satisfying the SendingProvider Protocol
+          in tools/ingest/provider.py VERBATIM and register it in _REGISTRY as "unipile". The
+          facade adapts the engine to OUR vocabulary, never the other way round: Campaign.status is
+          our normalised STATUSES, Step.delay_after_days is ALWAYS days to wait AFTER a step with
+          the last step 0. Because Unipile has no campaign object, campaign() and campaigns() are
+          served from our own campaign store and activate() flips our own live flag. add_lead posts
+          a fully rendered order to POST /orders; campaigns_holding answers from GET
+          /orders/holding; pause_lead and unsubscribe_lead post to POST /orders/cancel with a code
+          from the closed list; analytics reads GET /report/daily. normalise_event maps Unipile
+          events onto the eight-name SEND_EVENTS tuple. On the Convex side, extend convex/http.ts
+          (created by WPU6) by replacing the five 501 stubs with real handlers behind a
+          constant-time x-engine-key check, and implement convex/orders.ts with the idempotent
+          upsert on orderKey and the cancel mutation. Wire channel-aware dispatch and pre-flight so
+          a LinkedIn row routes to this provider from the Campaigns tab's column L, never from
+          SENDING_PROVIDER, and so pre-flight adds the no-brace gate, the note-length gate and a
+          governor peek that refuses a push the seat cannot possibly pace today.
+  files_allowed: ["tools/linkedin/engine_client.py", "tools/linkedin/test_engine_client.py",
+          "tools/ingest/unipile_provider.py", "tools/ingest/provider.py",
+          "tools/ingest/dispatch.py", "tools/ingest/preflight.py", "tools/ingest/events.py",
+          "tools/ingest/test_provider.py", "tools/ingest/fixtures/",
+          "tools/linkedin/convex/http.ts", "tools/linkedin/convex/orders.ts",
+          "tools/linkedin/convex/orders.test.ts"]
   acceptance:
-    - "python3 -m tools.ingest.test_provider   # green, including the new unipile rows"
-    - "python3 -m tools.ingest.test_dispatch_cap && python3 -m tools.ingest.test_preflight"
-    - "provider.get(name='unipile') builds UnipileProvider; an unknown name still raises ProviderError"
+    - "cd <repo> && python3 -m tools.linkedin.test_engine_client"
+    - "cd <repo> && python3 -m tools.ingest.test_provider"
+    - "cd <repo> && python3 -m tools.ingest.test_dispatch_cap"
+    - "cd <repo> && python3 -m tools.ingest.test_preflight"
+    - "cd <repo> && npx vitest run --config tools/linkedin/vitest.config.ts orders"
+    - "cd <repo> && npx tsc --noEmit -p tools/linkedin/convex/tsconfig.json"
+  constraints:
+    - "No network. The Python tests run against a fake facade, never against a deployment"
+    - "Every Protocol method signature is matched verbatim; WPU10 and WPU12 code against them"
     - "SENDING_PROVIDER stays smartlead; flipping it never selects unipile"
     - "A LinkedIn campaign row is never activated on an email provider; a needs_activation entry with no resolvable channel is HELD, never guessed"
     - "A failed push rolls the enrollment back to Never sent"
     - "dispatch --max-push N bounds ENROLLMENTS created; the daily report shows enrollments created and invitations sent as two separate numbers"
-  constraints:
-    - "Every Protocol method signature is matched verbatim; U2, U3 and U4 code against them"
     - "Never a 'status' key in update_campaign; activate() is the only status write in the repo"
     - "Instantly is history: no write of any kind goes there"
+    - "The facade never holds a Convex deploy key; the x-engine-key shared secret is the only credential"
   apply_allowed: false
+  estimate_days: 2.0
 ```
 
 ```
 WPU10
-  title:  Ledger, the per-tick S3 report, the committed daily roll-up, Slack
-  scope:  Every tick builds a real ledger with stages select, lease, govern, send, record using
-          tools/ingest/ledger.py unchanged and the closed vocabulary in tools/linkedin/reasons.py,
-          persists it to s3://<bucket>/linkedin/runs/<date>/<HHMM>-tick.json, and the li-report run
-          rolls the day into tools/linkedin/runs/<date>-daily.json with the shape build_report
-          already produces plus: per-seat arrived/passed/stopped, every stop id and reason, budget
-          consumption, maybe-sent rows, seat health, enrollments created vs invitations sent,
-          accept lag p50/p95, webhook loss rate, human-sent invitations observed. Slack via the
-          existing notify_slack on the five texts in section 9.4 plus: a seat going
-          disconnected/errored, a day cap hit before mid-afternoon, any row stuck in sending, any
-          unbalanced ledger, any tick that raised.
-  files_allowed: ["tools/linkedin/report_sink.py", "tools/linkedin/daily.py", "tools/linkedin/runs/", "tools/linkedin/test_report.py"]
+  title:  The ledger roll-up route, the committed daily report, Slack alerts
+  depends_on: ["WPU4", "WPU9"]
+  wave:   3
+  scope:  Replace WPU2's convex/report.ts stub with the real thing: every run writes one `runs`
+          document with stages select, govern, send and record against the closed vocabulary in
+          convex/reasons.ts, and internal.report.daily rolls the day's runs rows into the shape
+          tools/ingest/report.py's build_report already produces, plus per-seat arrived, passed and
+          stopped, every stop id and reason, budget consumption, maybe-sent rows, seat health,
+          enrollments created versus invitations sent as two separate numbers, accept lag p50 and
+          p95, webhook loss rate and human-sent invitations observed. The daily cron already
+          registered by WPU2 calls it. Implement tools/linkedin/daily.py, which pulls GET
+          /report/daily through engine_client and writes tools/linkedin/runs/<date>-daily.json,
+          committed: printing is not persisting, and this file is the ledger law's durable record.
+          Implement convex/alerts.ts as an internalAction posting to SLACK_WEBHOOK_URL on a seat
+          going disconnected or errored, a day cap hit before mid-afternoon, any row stuck in
+          sending, any unbalanced ledger, any run that raised, plus the five incident texts in PRD
+          section 9.4. A deferred action appears as a stop for that run with its id, its reason and
+          its nextEligibleAt in detail, and the run still balances; an unbalanced stage makes the
+          CLI print the ledger and exit 1, and the report is written even when a stage does not
+          balance.
+  files_allowed: ["tools/linkedin/convex/report.ts", "tools/linkedin/convex/alerts.ts",
+          "tools/linkedin/convex/report.test.ts", "tools/linkedin/convex/alerts.test.ts",
+          "tools/linkedin/daily.py", "tools/linkedin/test_daily.py", "tools/linkedin/runs/"]
   acceptance:
-    - "python3 -m tools.linkedin.test_report"
-    - "python3 -m tools.linkedin.daily --date <d> --dry-run  # writes a balanced daily report"
-    - "A deferred action appears as a stop for that run with its id, its reason and its next_eligible_at in detail, and the run still balances"
-    - "An unbalanced stage makes the CLI print the ledger and exit 1"
-    - "The report is written even when a stage does not balance"
+    - "cd <repo> && npx vitest run --config tools/linkedin/vitest.config.ts report"
+    - "cd <repo> && npx vitest run --config tools/linkedin/vitest.config.ts alerts"
+    - "cd <repo> && python3 -m tools.linkedin.test_daily"
+    - "cd <repo> && python3 -m tools.linkedin.daily --date 2026-09-17 --dry-run --fake-facade"
+    - "cd <repo> && npx tsc --noEmit -p tools/linkedin/convex/tsconfig.json"
   constraints:
+    - "No network. The daily CLI test runs against a fake facade"
     - "Printing is not persisting"
     - "Never log a credential or a webhook URL"
-    - "Committing one file per tick to git is forbidden; S3 per tick, git per day"
+    - "The per-run ledger is a runs document, never a log line: logs cap at 256 lines per execution"
+    - "Committing one file per run to git is forbidden; a runs document per run, a git file per day"
   apply_allowed: false
+  estimate_days: 1.0
 ```
 
 ```
 WPU11
-  title:  deploy.sh, IAM, the four schedules, --smoke
-  scope:  Implement tools/linkedin/deploy/deploy.sh to section 3.5, modelled line for line on
-          tools/ingest/deploy/deploy.sh: idempotent, plain zip, no Docker, no ECR. Nine DynamoDB
-          tables on-demand with PITR and TTL where noted, three GSIs, gtm-linkedin-role with an
-          inline policy scoped to exactly those table ARNs plus indexes and s3:PutObject on
-          <bucket>/linkedin/* with NO wildcards on table names, the Lambda on python3.12 at 512MB
-          with a 60-second timeout, the environment written through json.dumps to a gitignored
-          temp file and passed as file://, gtm-linkedin-scheduler-role and the four schedules with
-          their flexible windows, and --smoke.
-  files_allowed: ["tools/linkedin/deploy/", "tools/linkedin/CLAUDE.md", "tools/README.md"]
+  title:  Deploy: environment into the deployment, npx convex deploy, --smoke, the two race probes
+  depends_on: ["WPU1", "WPU2", "WPU3", "WPU4", "WPU5", "WPU6", "WPU7", "WPU8", "WPU9", "WPU10"]
+  wave:   4
+  scope:  Implement tools/linkedin/deploy/deploy.sh to PRD section 3.7, modelled on
+          tools/ingest/deploy/deploy.sh for its posture (idempotent, exits non-zero on a missing
+          secret, prints nothing sensitive) and on nothing else, because there is no zip, no IAM,
+          no table creation and no scheduler to create. Steps: read .env and assert the six
+          required variables non-empty; push them with `npx convex env set --from-file` into the
+          target deployment, dev and production held separately; run `npx convex deploy` from the
+          REPO ROOT (or `npx convex dev --once` for the dev deployment fine-ladybug-452), which
+          fails rather than ships if convex.config.ts declares a variable the deployment does not
+          hold; then --smoke: `npx convex run control:status`, then a dry-run slot on a two-person
+          cohort, failing non-zero if the returned report is unbalanced, if applied is not false,
+          or if any declared variable reads back empty. Print the exact webhook URL to register in
+          the Unipile dashboard: https://<deployment>.convex.site/unipile. Add a weekly `npx convex
+          export --path tools/linkedin/runs/backups/` step, because there is no point-in-time
+          recovery on this plan and manual backups are kept only 7 days. Finally, settle the two
+          questions convex-test cannot answer, on the DEV deployment only, and commit the evidence
+          under tools/linkedin/runs/: (Q19) fire two drawDay mutations for the same seat-day inside
+          one action with Promise.all and assert exactly one plan, and two runSlots on one seat and
+          assert exactly one reserved event; (Q20) schedule 100 jobs across an hour, read
+          scheduledTime versus actual start from the _scheduled_functions system table, and publish
+          the lateness distribution.
+  files_allowed: ["tools/linkedin/deploy/", "tools/linkedin/convex/ops.ts",
+          "tools/linkedin/runs/", "tools/linkedin/CLAUDE.md", "tools/README.md"]
   acceptance:
-    - "./tools/linkedin/deploy/deploy.sh --smoke  # exit 0, report balanced, applied:false"
-    - "Re-running the script twice changes nothing and still exits 0"
-    - "Removing one required env var makes the deploy fail non-zero at the smoke step, not at the next tick"
-    - "The printed webhook URL is the Vercel proxy URL with the source and token query string"
-    - "aws dynamodb describe-table shows PITR on and TTL enabled on li_budgets-equivalent windows and li_events"
+    - "cd <repo> && ./tools/linkedin/deploy/deploy.sh --dev --smoke"
+    - "cd <repo> && npx convex run control:status"
+    - "cd <repo> && npx convex run ops:raceProbe '{\"repeats\":50}'"
+    - "cd <repo> && npx convex run ops:latenessProbe '{\"jobs\":100,\"spanMinutes\":60}'"
+    - "cd <repo> && python3 -m tools.linkedin.test_daily"
   constraints:
-    - "No Function URL"
-    - "The handler asserts every required variable non-empty at import time"
-    - "The Unipile key is a v2 SCOPED key used by nothing else"
-    - "The env is written as one JSON file, never sed'ed, because the Variables={...} shorthand breaks on any value containing '='"
-  apply_allowed: true
+    - "The DEV deployment fine-ladybug-452 only. Never --prod, never a production deploy key"
+    - "No Unipile call of any kind in this package; the smoke runs with dryRun engaged"
+    - "The Unipile key is a v2 SCOPED key used by nothing else and is never printed"
+    - "Removing one required env var must make the deploy fail, not the next slot run"
+    - "Every npx command runs from the repo root, where convex.json lives"
+    - "Commit the raceProbe and latenessProbe results under tools/linkedin/runs/ and write the answers into PRD section 11.2"
+  apply_allowed: "the dev deployment fine-ladybug-452 only"
+  estimate_days: 1.0
 ```
 
 ```
 WPU12
   title:  Canary operations on Mahan's throwaway seat
-  scope:  Connect the throwaway seat via Hosted Auth, pin the proxy country, register the webhook
-          endpoint, seed one campaign at 5 invites a day, and run the 48-hour test list in section
-          10.4 followed by the week-one list. Publish the measurements (accept lag p50/p95,
+  depends_on: ["WPU11"]
+  wave:   5
+  scope:  Connect the throwaway seat via Hosted Auth, pin the proxy country to "ae", register
+          https://<deployment>.convex.site/unipile in the Unipile dashboard with the webhook
+          secret, seed one campaign at 5 invites a day, and run the 48-hour test list in section
+          10.4 followed by the week-one list. Publish the measurements (accept lag p50 and p95,
           webhook loss rate, the real per-method rate limits read off the dashboard, the first real
-          422's type) back into this file and into context/process/loop-ledger.md.
-  files_allowed: ["tools/linkedin/runs/", "context/process/loop-ledger.md", "context/process/12-linkedin-engine-prd.md", "tools/linkedin/fixtures/"]
+          422's type, and whether the invite response's usage percentage populates for LinkedIn)
+          back into this file and into context/process/loop-ledger.md, and capture the first real
+          422 and the first real usage response into tools/linkedin/fixtures/unipile/ so the error
+          taxonomy stops being an inference.
+  files_allowed: ["tools/linkedin/runs/", "tools/linkedin/fixtures/unipile/",
+          "context/process/loop-ledger.md", "context/process/12-linkedin-engine-prd.md"]
   acceptance:
-    - "python3 -m tools.linkedin.control status shows one seat, running, ramping stage 1, cap 5"
-    - "48 hours elapsed with zero checkpoints, zero 429s, zero 422s"
-    - "Every tick report for the period is in S3 and every daily report is committed and balances"
+    - "cd <repo> && npx convex run control:status  # one seat, running, ramping stage 1, cap 5"
+    - "cd <repo> && python3 -m tools.linkedin.daily --date <d>  # committed and balanced, every day of the period"
+    - "48 hours elapsed with zero checkpoints, zero 429s and zero 422s"
     - "accept_lag p50 and p95 published from at least 20 accepts (200 by the end of week 3)"
     - "The dashboard's actual per-method rate limits are recorded in this PRD"
   constraints:
     - "A throwaway account only. NO real prospect receives anything until the week-4 gate"
     - "Two go rows in loop-ledger.md, canonical format, one for the pilot and one for the day's quota. Two gos, two rows"
     - "Any checkpoint of any type stops the canary and pages Luka; no retry, ever"
-  apply_allowed: true
+    - "maxActionsPerTick stays 1 for the first real run"
+    - "Do not run the deliberate 429 test on this seat (section 10.4's closing note)"
+  apply_allowed: "the throwaway seat only, at 5 invitations a day"
+  estimate_days: 2.0
 ```
 
 ### 10.3 The fake Unipile fixture set
 
-`tools/linkedin/fixtures/`, JSON, one file per case, so the whole suite runs offline and each
-fixture is referenced by at least one named test (note 04 §10.2; note 03 §(d); note 02 §(f)).
+`tools/linkedin/fixtures/unipile/`, JSON, one file per case, loaded into tests with
+`import.meta.glob` and installed as the stubbed `fetch`'s response table, so the whole suite runs
+offline and each fixture is referenced by at least one named test (note 04 §10.2; note 03 §(d);
+note 02 §(f)).
 
 | Group | Fixtures |
 |---|---|
 | **Profile** | `profile_third_degree.json`, `profile_first_degree.json` (the accept confirmation), `profile_not_found_404.json` |
 | **Invitation** | `invite_ok.json` (with `invitation_id`), `invite_ok_with_usage_90.json` (the quota signal), `invite_422_already_connected.json`, `invite_422_cannot_resend_yet.json`, `invite_422_limit_exceeded.json`, `invite_422_cannot_invite_attendee.json`, `invite_422_blocked_recipient.json`, `invite_400_too_many_characters.json`, `invite_504_timeout.json` |
 | **Lists** | `invites_sent_page.json` (pending only), `invites_sent_after_accept.json` (five rows vanished), `relations_page.json`, `relations_page_unchanged.json`, `relations_429_provider.json` |
-| **Messaging** | `start_chat_ok.json` (`chat_id` + `message_id`), `send_message_ok.json`, `send_message_504.json`, `messages_page_inbound_reply.json`, `messages_page_our_invitation_echo.json` (`message_type: INVITATION`, must NOT read as a reply), `messages_page_human_sent.json` (`is_sender: true`, `message_id` not in our outbox) |
+| **Messaging** | `start_chat_ok.json` (`chat_id` plus `message_id`), `send_message_ok.json`, `send_message_504.json`, `messages_page_inbound_reply.json`, `messages_page_our_invitation_echo.json` (`message_type: INVITATION`, must NOT read as a reply), `messages_page_human_sent.json` (`is_sender: true`, `message_id` not in our outbox) |
 | **Rate limits** | `429_api_too_many_requests.json` (with `retry-after`), `429_provider_too_many_requests.json` (no retry hint), `500_internal.json` |
 | **Account** | `account_running.json`, `account_disconnected.json`, `account_errored_proxy.json`, `account_locked.json`, `checkpoint_2fa.json`, `checkpoint_captcha.json`, `checkpoint_try_another_way.json` |
-| **Webhooks** | `webhook_relation_new.json`, `webhook_message_new.json`, `webhook_account_status_errored.json`, `webhook_signed_body.json` with its matching `unipile-signature` header, and **`webhook_signed_body_reserialised.json`, which must fail verification** |
+| **Webhooks** (`fixtures/unipile/webhooks/`) | `webhook_relation_new.json`, `webhook_message_new.json`, `webhook_account_status_errored.json`, `webhook_signed_body.json` with its matching `unipile-signature` header, and **`webhook_signed_body_reserialised.json`, which must fail verification** |
 
-**Time is a parameter.** `now` is passed into every function; nothing in the engine calls
-`time.time()`. A full simulated business day of 120 ticks runs in milliseconds, which is what lets
-the swarm test pacing, budget rollover and the weekly cap without waiting (note 04 §10.3).
+**Time is a parameter.** `now`, the window rows and the control flags are arguments to the
+governor; nothing in `governor.ts` or `pacing.ts` calls `Date.now()`. A full simulated business
+day runs in milliseconds, which is what lets the swarm test pacing, budget rollover and the weekly
+cap without waiting. Where a Convex function must be exercised end to end, `vi.useFakeTimers()`
+plus `t.finishAllScheduledFunctions(vi.runAllTimers)` drives the scheduled chain (note 08 §6.2,
+§6.3).
 
-**The three rehearsal levels an agent uses, in order** (note 04 §10.5):
+**The three rehearsal levels an agent uses, in order** (PRD 3.10):
 
-1. `--selftest`: fixtures, `MemoryStore`, `FakeUnipile`. Free, instant, offline.
-2. `python3 -m tools.linkedin.tick --dry-run`: real DynamoDB, real enrollments, **no network
-   write**. Produces a real report with `applied: false`.
-3. `deploy.sh --smoke`: the deployed Lambda, dry run, ledger must balance.
+1. `npx vitest run --config tools/linkedin/vitest.config.ts`: fixtures, in-memory backend,
+   `FakeUnipile`. Free, instant, offline.
+2. `npx convex run tick:dryRunSlot` against the **dev** deployment with `dryRun` engaged: real
+   schema, real enrollments, no network write, a real report with `applied: false`.
+3. `./tools/linkedin/deploy/deploy.sh --dev --smoke`: the deployed code, dry run, ledger must
+   balance.
 
 **Only after all three does anything real get sent, and the first real run uses
-`max_actions_per_tick = 1`.**
+`maxActionsPerTick = 1`.**
 
 ### 10.4 The throwaway-seat live test list, first 48 hours
 
@@ -2086,7 +2660,7 @@ two measurement questions.
 |---|---|---|---|
 | 1 | Connect the seat via Hosted Auth. Record which checkpoint types actually appear versus what the docs describe, and time the whole flow against the 5-minute intent window | The real connect experience, and whether CAPTCHA is reachable at all | note 01 test 1 |
 | 2 | `GET /v2/accounts/{id}` immediately after connect | Confirms `running` without waiting for a webhook | note 01 test 2 |
-| 3 | Set the proxy country explicitly and confirm the assigned proxy matches via the dashboard or an IP lookup | Whether pinning works, not just whether the field exists | note 01 test 3 |
+| 3 | Set the proxy country to `ae` explicitly and confirm the assigned proxy matches via the dashboard or an IP lookup | Whether pinning works, not just whether the field exists. Every seat egresses from the UAE (decisions.md 2026-09-17 18:35, batch 4) | note 01 test 3 |
 | 4 | Read pending invitations and relations; confirm `total_count` is present and sensible | Whether the pending-count alarm has a number to read | note 01 test 4 |
 | 5 | **Read the dashboard's Rate Limits page and record the actual per-method numbers** | Unipile publishes zero concrete numbers anywhere else. **This is the only way to know our real ceilings** | note 01 test 6, §4.5 |
 | 6 | **Check whether `/api/v1/users/invite/sent` returns a `cursor` field** | The OpenAPI shows only `limit` and `account_id`. At 250 pending we would be blind to the overflow and not know it | note 02 §(g)6 |
@@ -2094,7 +2668,7 @@ two measurement questions.
 | 8 | Send a **no-note** invitation to a second account we control. Accept it at a logged wall-clock time | **Starts the accept-lag measurement**, the single most-cited missing number in the corpus | note 05 day 1 |
 | 9 | Send a **note-carrying** invitation to a third controlled account. Accept it; separately have a recipient reply to the note **without** accepting | Whether `message.new` really fires immediately on accept, and reproduces Unipile's own documented trap | note 05 day 1 |
 | 10 | Send the identical relation request twice in immediate succession with the same `user_id` | **Whether Unipile silently dedupes or actually sends two invitations.** No idempotency key is documented either way | note 05 day 2 |
-| 11 | Register the webhook endpoint, subscribe to `relation.new` and `message.new`, then return 500 for 60 seconds before recovering. Then query `GET /v2/webhooks/conversations/` | **Settles the contested ack budget and retry ladder with wall-clock evidence**, and confirms the delivery log reflects failed attempts | note 04 §12; note 05 day 3 |
+| 11 | Point the webhook at `https://<deployment>.convex.site/unipile`, subscribe to `relation.new` and `message.new`, then return 500 for 60 seconds before recovering. Then query `GET /v2/webhooks/conversations/` | **Settles the contested ack budget and retry ladder with wall-clock evidence**, and confirms the delivery log reflects failed attempts. **The Vercel hop is gone, so this now measures our own endpoint and nothing else** | note 04 §12; note 05 day 3 |
 | 12 | Call the v1 and v2 relations endpoints for the same account and diff the fields | Whether `member_urn` is present on v2 | note 05 day 1 |
 | 13 | Have a human send a connection request manually from the LinkedIn app while the API is live on the same account | **Confirms the human-attribution join works**: the manual invite appears in the same list and our "not in our outbox" detection flags it | note 05 day 4; note 02 §(f.6) |
 | 14 | Send a message from the API, reply from the other controlled account, check `is_sender`, `is_seen`, `is_delivered`, and the read receipt | Confirms the reply-detection fields behave as documented, end to end | note 05 day 4 |
@@ -2116,34 +2690,56 @@ here so nobody quietly re-adds it.
 
 ### 11.1 Decisions for Luka
 
-Collected from all seven notes plus the prior-art file, deduplicated, blocking ones first.
+**Twelve of the fourteen are closed.** The grill of 2026-09-17 answered D1 to D10 in batches 1 and
+2, batch 3 set the Unipile workspace, the canary shape, the timing and the alerting, batch 4 set
+message storage, the human reserve and the proxy egress, and the 18:35 entry set the runtime and
+the Python-to-Convex boundary. All of it is in `decisions.md` under those timestamps and is
+already law in sections 2 to 10 of this file. In one line each, so nobody re-opens them:
+
+| Was | Answer | Where it now lives |
+|---|---|---|
+| D1 paid LinkedIn on every seat | Yes, all three seats. Note campaigns may run anywhere; the canary tests both variants | §7.2 |
+| D2 API version | v2: signed webhooks, scoped keys, `retry-after`. Polling stays the source of truth | §6, invariant I16 |
+| D3 daily-driver connection method | Cookie method, proxy pinned to the human's country, one LinkedIn-visible session | §4.1 |
+| D4 infinite login | Password plus 2FA secret on the **throwaway seat only**, never a daily driver | §4.1, WPU7 constraint |
+| D5 reply handling | A reply stops the sequence, pings Slack, a human answers in LinkedIn. The engine never classifies sentiment | §5.6 rule 1, §9.4 |
+| D6 a `Withdrawn` Attio outcome | No. It rides in `step_reached` | §8.1 |
+| D7 `provider_event_id` on `linkedin_activities` | Yes, text, create-only, for exact event dedupe | §6.5 |
+| D8 hook in the invitation note | Optional per campaign, carried as `note_requires_hook` in the sequence definition | §7.3, `enrollments.noteRequiresHook` |
+| D9 note plus message 1 as one block | Luka re-cuts the four note campaigns so message 1 continues the note | §7.4 |
+| D10 variants per slot | Two pre-approved variants per slot on sales and content | §7.4, WPU8 |
+| Batch 3 canary | 5 a day week 1 on Mahan's throwaway, Mahan owns the seat, Luka gets the Slack ping and decides halts, ramp only above a 25% accept rate | §9.5 |
+| Batch 3 timing | Recipient-local 09:00 to 17:00 weekdays, message 1 after a 10 to 90 minute randomised delay | §7.5 |
+| Batch 4 message storage | Full threads in the engine store, 12-month TTL; the actions spine kept forever | §3.3 `messages`, `actionEvents` |
+| Batch 4 human reserve | 8 of the 80 weekly invitations on a daily driver, none on the throwaway | §2.3, `seats.humanReserve` |
+| Batch 4 egress | UAE for every seat, both humans being in the UAE | §4.2, `seats.proxyCountry` |
+| 18:35 runtime | Convex, with the Python-to-Convex boundary in §3.2 | §3 entire |
+
+**Settled since, without needing a decision.** Convex plan and region: Starter, US East. The dev
+deployment `fine-ladybug-452` already exists at US East, and region is permanent per deployment,
+so note 08's open question 11.4 is closed by the deployment that exists (note 08 §5.11, §10).
+
+**Two decisions are still open, and neither blocks wave 1.**
 
 | # | Decision | Why it matters | Recommendation | Source |
 |---|---|---|---|---|
-| **D1** | **Are both seats on a paid LinkedIn plan?** | A free account allows **5 invitations with a custom note per month**. That breaks the four `note` campaigns inside the first day. Note length also drops from 300 to 200 characters | **Confirm before any `note` campaign goes live.** If either seat is free, run that seat on `no-note` variants only and treat the paid upgrade as a prerequisite, not a nice-to-have. This is the only decision that can silently break a live campaign | note 06 §2, open question 1 |
-| **D2** | **v1 or v2 of the Unipile API?** | The state machine is identical either way but the reconciler is not. v2 adds HMAC-signed webhooks, scoped API keys and rate-limit headers; v2 also **removes `user_email` from the invite**, renames `provider_id` to `user_id`, switches one listing's pagination, and **drops the webhook from its own accept-detection guide** while keeping the event type live. v2 is still beta | **v2.** The signature, the scoped key and the `retry-after` headers are worth more than `user_email`, which we never use because every message follows an accepted invite. Accept that a lead LinkedIn will only let us invite by email is simply not invitable and terminates with a reason code | note 03 open question 2; decisions.md 2026-09-17 12:52 |
-| **D3** | **Connection method for the two daily-driver seats, when they join** | Credentials create a **second, LinkedIn-visible session**, which is the "two live access points" condition five independent sources name as a top-tier restriction signal. Cookies ride the human's own session and create none, but the engine goes down whenever that browser's session rotates | **Cookie method, with the proxy country pinned to the human's own** and, if their ISP and city are stable, a custom static proxy there. Accept the coupling: it is the price of not running two sessions. **Nothing about this is proven** (LinkedIn publishes nothing on session conflicts) so it is a risk-weighted choice | note 01 §2.5 |
-| **D4** | **"Infinite login": do we store a seat's LinkedIn password and 2FA shared secret in our own backend?** | It is the only fully automated reconnection path and Unipile documents it by name. The cost is a live copy of Luka's or Mahan's LinkedIn credential sitting in our infrastructure. A vendor selling the same pattern is candid about the blast radius: *"Anyone who can open this identity can generate valid codes"* | **Test it on the throwaway seat only. Do not adopt it for a daily-driver seat.** Page a human on every disconnect instead. This is a security decision, not a convenience one, and it should not be made by an engineer mid-build | note 01 §1.4, §1.7 |
-| **D5** | **What happens on a reply, given Unipile classifies nothing?** | HeyReach auto-tagged sentiment for us and `events.py` has live branches for positive and negative. Unipile has no equivalent. Options: (a) leave `outcome = Active`, ping Slack, let the human inbox decide; (b) run our own classifier; (c) fire the existing `_engage` tail (Attio task plus Slack) on every reply | **(a), with the Slack ping.** We are two people, and the same evidence that justified deferring the inbox applies: a public operator running this exact shape calls a Slack-plus-Notion workflow *"workable for 2 people"*. A classifier is a model dependency added to a safety-critical path for no volume reason | note 03 open question 6; prior-art §(f) |
-| **D6** | **Add a `Withdrawn` value to the enrollment `outcome` select?** | Attio select options **cannot be un-created**. A withdrawal currently has to be represented as `Completed - no reply` plus `step_reached = invite_withdrawn` | **No.** Overload the existing value plus `step_reached`, which says the same thing, needs no schema change and is reversible. Revisit only if the planner's re-entry logic actually needs to tell "we sent and it never converted" apart from "we pulled it back" | note 03 open question 7; note 07 open question 4 |
-| **D7** | **Add a `provider_event_id` text field to `linkedin_activities`?** | Today activity dedupe is content-based with an `event_type` plus `occurred_at` fallback, because the fixed schema has nowhere to put a provider id. Unipile gives us `message_id` and `invitation_id`, which would make dedupe exact | **Yes.** Adding a field is create-only, the `schema apply` script already exists, and exact dedupe removes a whole class of duplicate-activity bug. This is the cheap half of the pair with D6 | note 03 open question 8 |
-| **D8** | **Does the invitation note carry a hook?** | Today the note is a fixed one-liner per campaign and only message 1 carries `{{outreach_hook}}`. The pre-flight hook gate needs to know which | **No, keep the note fixed, and make the gate exempt it explicitly.** A researched hook inside a 280-character note leaves almost nothing for the ask, and the note is the one message a stranger reads before deciding whether to accept | note 03 open question 9 |
-| **D9** | **Does message 1 read right sitting immediately under the note it repeats context from?** | On the four `note` campaigns LinkedIn keeps one 1-to-1 chat per person, so the accepted note and message 1 land in the same thread, one above the other. **A copy question, not an engineering one** | **Read the four `note` campaigns' note and message 1 as one block and edit for that.** Cheapest fix if it reads badly: open message 1 with a bridge rather than restating the context | note 03 open question 10 |
-| **D10** | **How many copy variants per message slot on the sales and content lanes?** | Those two lanes are byte-identical after merge fields, which is the pattern ten independent sources call fingerprintable. No source ties a variant count to an outcome | **Start at 2 per slot, pre-approved through the same Google Doc process. Add a third only if a fingerprint signal actually appears.** Do not build a variant engine for a problem we have not observed | note 06 §3, open question 5 |
-| **D11** | **Do the daily-driver seats run a narrower send window than the throwaway, to avoid firing while the human is live in the app?** | There is a plausible argument that concurrent human activity is a collision signal, and an equally plausible one that it is cover. **No evidence either way was found anywhere in the corpus** | **Do not guess. Instrument.** Run the same window on the canary, log the human's own activity through the hourly message and invitation polls, and decide at the week-6 gate with our own data | note 02 open question 7 |
-| **D12** | **Holidays: per-seat hand-maintained, or a shared calendar?** | No prior art has holidays at all. Two humans in different places share this system, and a seat sending on its owner's public holiday is a small, free tell to remove | **Hand-maintained per seat now.** It is a dozen dates a year for two people. Revisit at seat four | note 02 §(e.5), open question 8 |
+| **D11** | **Do the daily-driver seats run a narrower send window than the throwaway, to avoid firing while the human is live in the app?** | There is a plausible argument that concurrent human activity is a collision signal, and an equally plausible one that it is cover. **No evidence either way was found anywhere in the corpus** | **Do not guess. Instrument.** Batch 3 already fixed the method: run the same window on the canary, log the human's own activity through the hourly message and invitation polls, and decide at the week-6 gate with our own data. What is still open is only the answer | note 02 open question 7; decisions.md 2026-09-17 15:46 |
+| **D12** | **Holidays: per-seat hand-maintained, or a shared calendar?** | No prior art has holidays at all. Two humans in the same country share this system, and a seat sending on its owner's public holiday is a small, free tell to remove | **Hand-maintained per seat now.** It is a dozen dates a year for two people, and `seats.holidayCalendarId` already carries it. Revisit at seat four | note 02 §(e.5), open question 8 |
 
 ### 11.2 Open technical questions only a trial settles
 
 None of these can be closed from documentation. Each names the test that closes it and where it
-sits in section 10.4.
+sits. **Q1 to Q18 are Unipile and LinkedIn questions** and sit in the 48-hour list in section
+10.4. **Q19 to Q22 are Convex platform questions** carried over from note 08 section 11; they sit
+in WPU11, on the dev deployment, because `convex-test` runs entirely in memory and cannot answer
+them and because waves 1 to 3 are offline by constraint.
 
 | # | Question | Why it is open | How the trial settles it | Source |
 |---|---|---|---|---|
 | **Q1** | **What is the real `relation.new` lag, p50 and p95?** | v1 states an 8-hour ceiling with no observed p50 behind it. **The v2 guide silently drops the number while keeping the event.** Nobody in the public record has ever measured it | Test 8, repeated at three times of day on three days, then 200 accepts across the canary. **The largest single unknown in the build; the accept-rate floor, the withdrawal age and the pending ceiling all read off a number whose latency we do not know** | note 02 §(g)1; note 03 §(e)1; note 05 open question 1; note 07 open question 2 |
 | **Q2** | **Which 422 type comes back when the weekly invitation ceiling is reached?** | The prior-art table reads `cannot_resend_yet` as the weekly signal; openclaw's production telemetry reads it as a per-target duplicate refusal and puts the quota on `errors/limit_exceeded`. **Unipile documents neither.** One halts a lead, the other halts a seat's week | Capture the first real 422 from a live seat and pin it in a fixture before either reading is trusted | note 03 §(a.3), open question 4 |
 | **Q3** | **Does sending the same relation request twice produce two invitations, or does Unipile dedupe?** | No idempotency key or dedupe behaviour is documented on `createRelationRequest` in either version | Test 10: send it twice in immediate succession and look | note 05 open question 3 |
-| **Q4** | **Is the v2 webhook ack budget really 5 seconds with two retries?** | Three Unipile surfaces disagree: 5s/two retries (recorded), no numbers at all (a re-read of the same page today), 30s/five retries (v1), and five with exponential backoff plus a replayable log (marketing) | Test 11: return 500 from a deliberately slow endpoint for 60 seconds and read the delivery log. **A 20-minute experiment.** The design is correct under all four readings because the poll is the source of truth, but the number decides whether the Vercel hop is ever a risk | note 04 §3.5, §12; note 05 §3 |
+| **Q4** | **Is the v2 webhook ack budget really 5 seconds with two retries?** | Three Unipile surfaces disagree: 5s/two retries (recorded), no numbers at all (a re-read of the same page today), 30s/five retries (v1), and five with exponential backoff plus a replayable log (marketing) | Test 11: return 500 from a deliberately slow endpoint for 60 seconds and read the delivery log. **A 20-minute experiment.** The design is correct under all four readings because the poll is the source of truth, but the number decides how much headroom a first-party `.convex.site` route actually has. **The Vercel hop it used to be measured against no longer exists** | note 04 §3.5, §12; note 05 §3; note 08 §3.9 |
 | **Q5** | **Does the invite response's `usage` percentage actually populate for LinkedIn?** | Documented as firing at 50, 75, 90 and 95, but Unipile does not say which providers emit it. **If it does populate it is a first-party quota signal that beats every vendor-consensus number in the governor table** | Log it unconditionally from the first send and look after 20 invitations | note 03 §(a) finding 1, open question 5 |
 | **Q6** | **Can a `provider_id` be cached from the finder stage, or must it be re-resolved shortly before dispatch?** | Unipile's outreach guide says to resolve it *"shortly before dispatch, throughout the day"* precisely because the fetch is itself a metered, visible action | Test 18. **If it can be cached the invite becomes a one-call action and the profile-view budget stops being a constraint at all, halving the seat's action footprint** | note 02 open question 5 |
 | **Q7** | **Is there a pagination cursor on `/users/invite/sent`?** | The vendored OpenAPI shows only `limit` (1 to 250) and `account_id`. At a steady-state pending count near 170 we are fine; at 250 we would be blind to the overflow and would not know it | Test 6: check the actual response for a cursor field on the first real call | note 02 open question 6 |
@@ -2158,6 +2754,10 @@ sits in section 10.4.
 | **Q16** | **Which HeyReach number is real, 200 actions a day or 40?** | **Both are live in HeyReach's own help centre today.** Our incumbent's published guidance is the benchmark our numbers get compared against internally, and right now it is not a benchmark | One support email. Worth sending regardless of the migration | note 02 open question 3 |
 | **Q17** | **Is withdrawal a recovery lever, or only hygiene?** | Expandi's Director of Sales: *"We had clients get back from a throttled weekly limit inside two weeks just by clearing the backlog."* LinkedIn's own page says withdrawing does **not** lift an active restriction. Those can both be true and mean different things | Measure it if we ever hit a throttle. **Do not test it deliberately** | note 02 open question 9; note 07 §2.2 |
 | **Q18** | **How many incidents actually trigger LinkedIn's permanent restriction?** | Not documented anywhere, including by LinkedIn. The repeated "three strikes" figure has no primary source | **Unanswerable, and deliberately so.** Our stop posture is stricter than waiting to find out: the second incident is already where LinkedIn's own word "repeated" starts to apply | note 07 open question 1 |
+| **Q19** | **Does an insert-if-absent over an empty index range conflict under OCC, as true serializability implies?** | The day-plan draw and the webhook receipt insert both rely on it, and note 02 §(e.8) calls the plan draw the most important atomicity requirement after the reserve. `convex-test` does not simulate the OCC retry path, so no offline test can answer it | **WPU11, on the dev deployment `fine-ladybug-452`:** fire two `drawDay` mutations for the same seat-day inside one action with `Promise.all` and assert exactly one plan; then two `runSlot`s on one seat and assert exactly one `reserved` event. Repeat 50 times and commit the result under `tools/linkedin/runs/` | note 08 §1 closing note, §5.4, §6.5, open question 11.1 |
+| **Q20** | **How late do `runAt` jobs actually fire on the S16 (Starter) class at our load?** | Scheduling precision is **not documented**; Convex staff say only "we try pretty hard to be on time, but there are no guarantees on which time window". It sets the tolerance in the minimum-gap check and tells us whether a slot can drift into the next slot's window. Only 8 scheduled jobs run at once on this class, which is the other half of the same question | **WPU11:** schedule 100 jobs across an hour on the dev deployment, read `scheduledTime` against actual start from the `_scheduled_functions` system table, and commit the distribution under `tools/linkedin/runs/` | note 08 §2.2, §2.3, open question 11.2 |
+| **Q21** | **How long do `decisions` rows live?** | Invariant I2 says every decision is recorded; nothing says forever. At roughly 100 a day it is 36k documents a year, small but the fastest-growing table, and there is no native TTL so the answer is a number in our own sweep | **Proposal, shipped in WPU2: 90 days**, swept by the daily cron, with the daily report keeping the aggregate. Revisit if an incident ever needs a timeline older than a quarter | note 08 §5.5, open question 11.5 |
+| **Q22** | **Can a Convex deploy key be scoped to "run these internal functions only", with no data read or write?** | It decides whether the Python facade stays five HTTP routes behind a shared secret (section 3.2) or becomes the `convex` package plus a scoped key. Today a deploy key is a full-access admin credential, which is why the facade exists | Read `docs.convex.dev/cli/deploy-key-types` in full and try `npx convex deployment token create` with a minimal scope on the dev deployment, during WPU11. **If it cannot be scoped, nothing changes and this closes permanently** | note 08 §6.12, §9.6, open question 11.3 |
 
 ### 11.3 What would make us stop, or switch
 
@@ -2166,10 +2766,10 @@ sits in section 10.4.
 | Any checkpoint on Mahan's **real** seat during weeks 4 to 8 | Full incident runbook, restart that seat's ramp at week 1. **Do not quietly ramp back** | note 07 §4 |
 | Any checkpoint on **Luka's** seat during its read-only phase | **Pause the whole migration off HeyReach.** It means the account itself, not the automation, is the sensitive one | note 07 §4 |
 | The canary cannot hold zero checkpoints at 5 a day for a week | Stop. The problem is not the pacing, and 80 a week is not reachable on this stack | note 07 §4 |
-| A LinkedIn inbox UI becomes necessary for two senders | **Not a rewrite.** A Convex-backed frontend reading a mirror; the engine stays as it is | note 04 §11 |
-| This ever becomes a product for customers | The engine gets rebuilt on the standard stack, which exists precisely for that | note 04 §11 |
+| A LinkedIn inbox UI becomes necessary for two senders | **Not a rewrite, and now not even a mirror.** A TanStack Start frontend reads the engine's own Convex deployment directly; the engine stays as it is | note 04 §11; decisions.md 2026-09-17 18:35 |
+| This ever becomes a product for customers | The engine is already on the standard stack, so what changes is scope, tenancy and the safety model, not the runtime. **Nothing here is commercialised today** (§1.3) | note 04 §11; decisions.md 2026-09-17 13:58 |
 | Unipile's v2 webhooks turn out worse than documented | **No change.** The 4-hour poll is the source of truth by design. It would justify moving only the *ingress* to a first-party endpoint | note 04 §11 |
-| We hand-roll the lease wrong | **No change to the recommendation**, but it is exactly why section 10's concurrency scenarios are mandatory rather than optional | note 04 §11 |
+| The serializability we are relying on is not what the docs claim | **No change to the recommendation**, but it is exactly why WPU11's two race probes (Q19) are mandatory rather than optional, and why the fence token stays even though the lease is gone | note 04 §11; note 08 §1 closing note |
 
 ---
 
@@ -2179,7 +2779,7 @@ The seven component notes under `context/research/linkedin-engine/`
 (`01-seat-session-and-checkpoints.md`, `02-governor-and-pacing.md`,
 `03-sequence-engine-and-state.md`, `04-runtime-and-storage.md`,
 `05-accept-and-reply-detection.md`, `06-messaging-and-copy.md`,
-`07-safety-ops-crm-and-rollout.md`), plus
+`07-safety-ops-crm-and-rollout.md`, `08-convex-runtime.md`), plus
 `context/research/unipile-prior-art-2026-09-17.md`,
 `context/research/unipile-reliability-2026-09-17.md`,
 `context/process/decisions.md` (2026-09-17 entries),
@@ -2187,7 +2787,8 @@ The seven component notes under `context/research/linkedin-engine/`
 `context/process/09-agent-operator.md`,
 `context/process/01-crm-schema.md`,
 `context/strategy/linkedin-sequences-2026-09-16.md`,
-`tools/CLAUDE.md`, `tools/ingest/CLAUDE.md`, `tools/ingest/provider.py`,
+`tools/CLAUDE.md`, `tools/ingest/CLAUDE.md`, `tools/linkedin/CLAUDE.md`,
+`tools/linkedin/convex/_generated/ai/guidelines.md`, `convex.json`, `tools/ingest/provider.py`,
 `tools/planner/fill.py`, `tools/planner/models.py`, and
 `context/process/wp-specs.json` for the work-package shape.
 

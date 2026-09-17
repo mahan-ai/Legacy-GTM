@@ -592,301 +592,446 @@
   },
   "WPU1": {
    "wp": "WPU1",
-   "title": "The governor, pure and offline",
+   "title": "The governor, pure TypeScript and offline",
    "process_files": [
     "context/process/12-linkedin-engine-prd.md",
-    "context/research/linkedin-engine/02-governor-and-pacing.md"
+    "context/research/linkedin-engine/08-convex-runtime.md",
+    "context/research/linkedin-engine/02-governor-and-pacing.md",
+    "tools/linkedin/convex/_generated/ai/guidelines.md"
    ],
    "depends_on": [],
-   "scope": "Create tools/linkedin/ as a self-contained tool with its own CLAUDE.md and one row in tools/README.md (PRD 12-linkedin-engine-prd.md section 10.2, WPU1). Implement governor.py exactly to PRD section 2.3 and research note 02 section (e): peek() (read-only, no lock) and reserve() (holds the lease, writes the reservation row inside the same transaction) over one decide() body, the six gate groups in the stated order (kill switches/seat state, clock, budget, health, rhythm, lease re-check), the three verdicts allow/defer/halt, the closed govern: reason and flag vocabularies in tools/linkedin/reasons.py, the day-plan draw (cap drawn 80 to 100 percent of day_max, window open/close jittered, slots drawn then min-gap-swept then persisted, the random seed recorded), the seat-local business-hours and holiday gate walking one minute at a time over an eight-day horizon, the rolling 24-hour and 7-day sums computed from timestamped action rows and never from day buckets, the human_reserve subtraction (8 of 80), the ramp stage caps 5/8/12/16, the accept-rate floor with its 30-invite denominator and its ramp exemption, the 90-second minimum gap, the 5x penalty cost with the 120-second spacing bonus, and the lease acquire/release with a monotonic fence token. Every function takes `now` as a parameter; nothing reads the clock, the network or os.environ inside the governor. Every randomisation draws from a seeded generator recorded in the day plan. Reuse tools/ingest/ledger.py and report.py unchanged, as tools/finder already does. Derived from PRD section 10.2 (WPU1 acceptance list), the test suite must additionally prove: every invariant I1 to I12 (PRD section 2.2) has at least one named test; a whole-week frozen-clock simulation (note 02 section f.9) passes and is byte-identical on replay with the same seed; reserve() called 10000 times against drawn_cap=16 produces exactly 16 reserved rows and 10000 decision rows, bounded by count not wall time, both with a normal store and a deliberately slow one; freezing the clock at 23:59 and 00:01 UTC on the same seat-local day gives an identical 7-day rolling sum; a seat in America/Los_Angeles with 16 sends and the clock advanced to 17:01 Pacific still reads 16 and returns govern:day_cap_spent; creating a seat with timezone 'UTC+2' raises while 'Europe/Paris' does not; spring-forward and fall-back days each produce exactly one day_plan row; two threads calling reserve() 100 times each against drawn_cap=16 produce exactly 16 reserved rows over 50 repeats; a holder whose lease expired and whose fence token moved has its late write rejected, not applied; two concurrent reads do overlap (serialising reads is a throughput bug, not a safety one); and arrived == passed + stopped on the govern stage in every test.",
+   "scope": "Ground truth: PRD sections 2.2, 2.3, 3.1, 3.2, 3.10 and 10.2 (WPU1), research note 02 section (e), research note 08 sections 1, 6 and 8, and tools/linkedin/convex/_generated/ai/guidelines.md. Create tools/linkedin/ as a self-contained tool (its CLAUDE.md exists; add one row to tools/README.md) and stand up the TypeScript test harness: devDependencies convex-test, vitest and @edge-runtime/vm in the repo-root package.json, tools/linkedin/vitest.config.ts with environment 'edge-runtime' and an explicit root of tools/linkedin so a --config run from the repo root resolves correctly, and tools/linkedin/convex/tsconfig.json. Implement convex/governor.ts and convex/pacing.ts as PURE TypeScript to PRD section 2.3 and note 02 section (e): one decide(seat, actionType, now, windows, control) body behind two entry points (peek is read-only and takes no write path; the reserve path calls the same body inside the tick mutation built by WPU4), the six gate groups in the stated order (kill switches and seat state, clock, budget, health, rhythm, and the commit re-check), the three verdicts allow/defer/halt, the day-plan draw (cap drawn 80 to 100 percent of dayMax, window open and close jittered off 09:30 and 17:30, slots drawn then min-gap swept at a 90-second floor then de-collided across seats so five seats cannot collide inside the 8-job scheduled-concurrency limit, the random seed recorded), the seat-local business-hours and holiday gate walking one minute at a time over an eight-day horizon, the rolling 24-hour and 7-day sums computed from timestamped action rows and never from day buckets, the humanReserve subtraction (8 of 80 on a daily driver, 0 on the throwaway), the ramp stage caps 5/8/12/16, the accept-rate floor with its 30-invite denominator and its ramp exemption, the 5x penalty cost with the 120-second spacing bonus, and the govern:window_unreadable fail-closed path for when the window read comes back at its row cap (WINDOW_ROW_CAP 2000). NOTHING in these two files imports _generated/server, touches ctx, reads Date.now() or reads env: now, the window rows and the control flags are all arguments, which is what makes a simulated week a loop rather than a timer. Write the closed reason and flag vocabulary in tools/linkedin/reasons.py (Python is the source of truth, per tools/CLAUDE.md) and mirror it to convex/reasons.ts, with tools/linkedin/test_reasons.py parsing the TypeScript file and failing if the two lists differ in either direction; the vocabulary is PRD section 3.8 verbatim, which drops lease:held_elsewhere and adds govern:window_unreadable. Derived from PRD section 10.2 (WPU1), the test suite must additionally prove: every invariant I1 to I12 (PRD section 2.2) has at least one named test; a whole-week frozen-clock simulation (note 02 section f.9) passes and is byte-identical on replay with the same seed; decide() called 10000 times against drawnCap 16 returns allow exactly 16 times and returns a decision record every single time, bounded by count and not by wall time; evaluating at 23:59 and 00:01 UTC on the same seat-local day gives an identical 7-day rolling sum; a seat in America/Los_Angeles with 16 sends evaluated at 17:01 Pacific still reads 16 and returns govern:day_cap_spent; a seat built with timezone 'UTC+2' raises while 'Europe/Paris' does not; spring-forward and fall-back days each produce exactly one day plan with a full slot list; a window read returned at its row cap returns govern:window_unreadable and never a truncated sum; and arrived == passed + stopped on the govern stage in every test.",
    "files_allowed": [
-    "tools/linkedin/",
-    "tools/README.md"
+    "tools/linkedin/convex/governor.ts",
+    "tools/linkedin/convex/pacing.ts",
+    "tools/linkedin/convex/reasons.ts",
+    "tools/linkedin/convex/governor.test.ts",
+    "tools/linkedin/convex/pacing.test.ts",
+    "tools/linkedin/convex/tsconfig.json",
+    "tools/linkedin/vitest.config.ts",
+    "tools/linkedin/reasons.py",
+    "tools/linkedin/test_reasons.py",
+    "tools/linkedin/__init__.py",
+    "tools/linkedin/CLAUDE.md",
+    "tools/README.md",
+    "package.json"
    ],
    "acceptance": [
-    "cd /Users/lukaeric/.superset/projects/gtm-hub && python3 -m tools.linkedin.test_governor  # all green, no network"
+    "cd /Users/lukaeric/.superset/projects/gtm-hub && npx vitest run --config tools/linkedin/vitest.config.ts governor",
+    "cd /Users/lukaeric/.superset/projects/gtm-hub && npx vitest run --config tools/linkedin/vitest.config.ts pacing",
+    "cd /Users/lukaeric/.superset/projects/gtm-hub && npx tsc --noEmit -p tools/linkedin/convex/tsconfig.json",
+    "cd /Users/lukaeric/.superset/projects/gtm-hub && python3 -m tools.linkedin.test_reasons"
    ],
    "constraints": [
-    "No network, no clock reads, no os.environ reads inside the governor",
+    "Follow tools/linkedin/convex/_generated/ai/guidelines.md in every file: argument validators on every function, internalQuery/internalMutation/internalAction for anything the public internet must not call, withIndex instead of filter, bounded reads instead of .collect(), no wall-clock read inside a query, crons.interval and crons.cron only, and the two-argument ctx.db.get(table, id) and ctx.db.delete(table, id) forms",
+    "Every npx command runs from the repo root, where package.json and convex.json live; convex.json points at tools/linkedin/convex/",
+    "No network, no deployment, no npx convex dev and no npx convex deploy in this package",
+    "governor.ts and pacing.ts import nothing from convex/_generated and never touch ctx, Date.now() or env",
     "No day buckets anywhere. Windows are summed from timestamped rows",
-    "A new way to defer means adding the code to reasons.py FIRST; an unknown code raises LedgerError",
+    "A new way to defer means adding the code to tools/linkedin/reasons.py FIRST, then mirroring it to convex/reasons.ts",
     "Attribute openclaw-unipile (MIT) and YALC (MIT) in a module comment; the printing-press counting model is an idea, not code, so nothing attaches",
-    "Do not port: YALC's UTC isToday, its fail-open blocklist, its constant pace delay, its catch-block revert on timeout"
+    "Do not port: YALC's UTC isToday, its fail-open blocklist, its constant pace delay, its catch-block revert on timeout",
+    "The governor is deliberately NOT @convex-dev/rate-limiter, against the guidelines' default advice; PRD section 3.4 records why and that reasoning must not be quietly reversed"
    ],
-   "apply_allowed": false
+   "apply_allowed": false,
+   "estimate_days": 3.0
   },
   "WPU2": {
    "wp": "WPU2",
-   "title": "Store: MemoryStore, DynamoStore, and the contract test",
+   "title": "Schema, control, kill switch, TTL sweep, crons, the skeleton",
    "process_files": [
     "context/process/12-linkedin-engine-prd.md",
-    "context/research/linkedin-engine/04-runtime-and-storage.md",
-    "context/research/linkedin-engine/02-governor-and-pacing.md"
+    "context/research/linkedin-engine/08-convex-runtime.md",
+    "context/research/linkedin-engine/02-governor-and-pacing.md",
+    "tools/linkedin/convex/_generated/ai/guidelines.md"
    ],
    "depends_on": [],
-   "scope": "Implement tools/linkedin/store.py with exactly seven operations: get, put_if_absent, update_if, add_if_under, transact, query_index, scan (PRD section 10.2, WPU2). Two implementations, MemoryStore and DynamoStore. Define the nine tables (li_seats, li_actions, li_observed_invitations, li_day_plans, li_enrollments, li_outbox, li_decisions, li_events, li_control) and three GSIs (by_seat_time, by_seat_due, by_state, by_seat_sent) of PRD section 3.3 as data, in one module (tools/linkedin/tables.py), so deploy.sh and both stores read the same definition. The contract test is the deliverable: ONE scenario matrix runs against both stores and MemoryStore must reject exactly what DynamoDB rejects, otherwise the offline test suite the rest of the swarm depends on is theatre. No store operation beyond the seven exists; a store method the engine does not need is a store method that will be misused.",
+   "scope": "Ground truth: PRD sections 3.3, 3.4, 3.6, 3.9 and 10.2 (WPU2), research note 08 sections 1, 2, 5, 7 and 9, and tools/linkedin/convex/_generated/ai/guidelines.md. Implement convex/schema.ts as PRD section 3.3 verbatim: eleven tables (seats, actionEvents, observedInvitations, dayPlans, slots, enrollments, outbox, messages, webhookReceipts, decisions, control, runs) with a validator on every field and exactly the named indexes, index fields spelled into the index name, no table over three indexes, expiresAt plus by_expiresAt on messages (12 months), webhookReceipts (30 days), decisions (90 days) and runs (90 days), and NO expiry on actionEvents, outbox or observedInvitations (decisions.md 2026-09-17 18:35: the actions spine is kept forever). Implement convex/convex.config.ts declaring the six required environment variables (UNIPILE_API_KEY, UNIPILE_DSN, UNIPILE_WEBHOOK_SECRET, ENGINE_FACADE_KEY, SLACK_WEBHOOK_URL, ATTIO_API_KEY) so a deploy missing one fails rather than ships; never declare CONVEX_SITE_URL or CONVEX_CLOUD_URL, which are already on the typed env and whose redeclaration fails the deploy. Implement convex/control.ts: readControl (the global row plus the seat row, read FIRST in every write path, invariant I12), pause, resume, seatPause, seatResume, setDryRun and a status internalQuery, with pause cancelling every open slot's scheduled job via ctx.scheduler.cancel so a resume is quiet by construction and the pause-deployment queue drain is harmless. Implement convex/sweep.ts as PRD section 3.4's TTL pattern: there is no native TTL, so delete by by_expiresAt in .take(500) batches per table and re-schedule with ctx.scheduler.runAfter(0, internal.sweep.run, { table }) while a batch comes back full. Implement convex/crons.ts with exactly four crons using ONLY crons.interval and crons.cron: draw day plans every 30 minutes, poll unipile every 30 minutes, sweep expired at 03:17 UTC, daily report at 04:05 UTC; crons are UTC only, so no seat-local time appears in this file. Ship convex/plan.ts, convex/poll.ts and convex/report.ts as NO-OP STUBS with the right signatures and validators so crons.ts and the later packages typecheck; WPU4, WPU5 and WPU10 each replace exactly one of them, which is what keeps one owner per file per wave. report.daily's stub returns a balanced empty report over the runs table. Contract tests with convex-test: every table accepts a valid document and rejects a malformed one, every index is queried at least once, the sweep deletes exactly the expired rows and nothing else and continues past 500 in a fresh transaction, a paused control document is visible to the very next mutation with no cache to bypass, pause cancels open slot jobs, and setDryRun is readable from a mutation.",
    "files_allowed": [
-    "tools/linkedin/store.py",
-    "tools/linkedin/tables.py",
-    "tools/linkedin/test_store.py"
+    "tools/linkedin/convex/schema.ts",
+    "tools/linkedin/convex/convex.config.ts",
+    "tools/linkedin/convex/control.ts",
+    "tools/linkedin/convex/sweep.ts",
+    "tools/linkedin/convex/crons.ts",
+    "tools/linkedin/convex/plan.ts",
+    "tools/linkedin/convex/poll.ts",
+    "tools/linkedin/convex/report.ts",
+    "tools/linkedin/convex/schema.test.ts",
+    "tools/linkedin/convex/control.test.ts",
+    "tools/linkedin/convex/sweep.test.ts"
    ],
    "acceptance": [
-    "cd /Users/lukaeric/.superset/projects/gtm-hub && python3 -m tools.linkedin.test_store             # MemoryStore, no network, all green",
-    "cd /Users/lukaeric/.superset/projects/gtm-hub && python3 -m tools.linkedin.test_store --dynamo    # same matrix against a scratch table set"
+    "cd /Users/lukaeric/.superset/projects/gtm-hub && npx vitest run --config tools/linkedin/vitest.config.ts schema",
+    "cd /Users/lukaeric/.superset/projects/gtm-hub && npx vitest run --config tools/linkedin/vitest.config.ts control",
+    "cd /Users/lukaeric/.superset/projects/gtm-hub && npx vitest run --config tools/linkedin/vitest.config.ts sweep",
+    "cd /Users/lukaeric/.superset/projects/gtm-hub && npx tsc --noEmit -p tools/linkedin/convex/tsconfig.json"
    ],
    "constraints": [
-    "No operation beyond the seven. A store method the engine does not need is a store method that will be misused",
-    "The table definitions live in exactly one place",
-    "put_if_absent on an existing key raises the same error type in both stores",
-    "add_if_under at the cap raises in both; at cap-1 succeeds in both",
-    "transact is all-or-nothing in both",
-    "update_if with a stale fence token fails in both"
+    "Follow tools/linkedin/convex/_generated/ai/guidelines.md in every file: argument validators on every function, internalQuery/internalMutation/internalAction for anything the public internet must not call, withIndex instead of filter, bounded reads instead of .collect(), no wall-clock read inside a query, crons.interval and crons.cron only, and the two-argument ctx.db.get(table, id) and ctx.db.delete(table, id) forms",
+    "Every npx command runs from the repo root, where package.json and convex.json live; convex.json points at tools/linkedin/convex/",
+    "No network, no deployment, no npx convex dev and no npx convex deploy in this package",
+    "Read environment variables through the typed env import from ./_generated/server, never process.env",
+    "crons.hourly, crons.daily and crons.weekly are forbidden; only crons.interval and crons.cron",
+    "Never .collect() an unbounded table; .take() or paginate everywhere, and never .collect().length to count",
+    "actionEvents, outbox and observedInvitations carry no expiresAt and are never swept",
+    "plan.ts, poll.ts and report.ts ship as stubs only; implementing them here would take a file another package owns"
    ],
-   "apply_allowed": false
+   "apply_allowed": false,
+   "estimate_days": 1.5
   },
   "WPU3": {
    "wp": "WPU3",
-   "title": "UnipileTransport, FakeUnipile, the fixture set, the error taxonomy",
+   "title": "Unipile transport as actions, FakeUnipile, the fixture set, the error taxonomy",
    "process_files": [
     "context/process/12-linkedin-engine-prd.md",
+    "context/research/linkedin-engine/08-convex-runtime.md",
     "context/research/linkedin-engine/01-seat-session-and-checkpoints.md",
-    "context/research/linkedin-engine/03-sequence-engine-and-state.md"
+    "context/research/linkedin-engine/03-sequence-engine-and-state.md",
+    "tools/linkedin/convex/_generated/ai/guidelines.md"
    ],
    "depends_on": [],
-   "scope": "Implement tools/linkedin/unipile.py as raw urllib against Unipile v2, no SDK: the Python SDK is generated, beta-only and not on PyPI (PRD section 10.2, WPU3). Methods: get_profile, send_invitation, withdraw_invitation, list_sent_invitations, list_relations, start_chat_from_inbox, send_message, list_chats, list_chat_messages, get_account, list_accounts. Implement tools/linkedin/errors.py with the full RFC 7807 type table from note 01 section 3.1 plus the 422 sub-type table from note 03 section (a.3), mapping each to one of a closed UnipileErrorCode set and to one of four control-flow classes: definite-failure, indeterminate, halt-the-lead, halt-the-seat. isIndeterminateSend is deliberately narrow: only errors/request_timeout or HTTP 504, and ONLY on write categories. Implement FakeUnipile replaying JSON fixtures from tools/linkedin/fixtures/ and able to be told to fail with any fixture error. No retries live inside the transport; retry policy belongs to the engine. Derived from PRD section 10.2, the test suite must additionally prove: a 504 on a write classifies indeterminate while a 504 on profile_read classifies as an ordinary failure with cost 0; errors/cannot_resend_yet classifies halt-the-lead (per-target) and errors/limit_exceeded classifies halt-the-seat-week; and every fixture file loads and is referenced by at least one test.",
+   "scope": "Ground truth: PRD sections 3.2, 10.2 (WPU3) and 10.3, research note 01 section 3.1, research note 03 section (a.3), research note 08 sections 3, 4 and 6, and tools/linkedin/convex/_generated/ai/guidelines.md. Implement convex/unipile.ts as a thin fetch wrapper over Unipile v2 in the DEFAULT Convex runtime, never 'use node': getProfile, sendInvitation, withdrawInvitation, listSentInvitations, listRelations, startChatFromInbox, sendMessage, listChats, listChatMessages, getAccount, listAccounts. fetch and Web Crypto are both in the default runtime, so no Node runtime is needed and none is used: 'use node' would add cold starts, cut memory and double the compute rate for no capability we need. Every call reads its base URL and key from the typed env import, and per-call jitter (400 to 1500 ms) is applied by the caller in send.ts, not inside the wrapper. Each method returns a discriminated result rather than throwing a bare Error. Implement convex/errors.ts with the full RFC 7807 type table from note 01 section 3.1 plus the 422 sub-type table from note 03 section (a.3), mapping each to one of a closed UnipileErrorCode set and to one of four control-flow classes: definite-failure, indeterminate, halt-the-lead, halt-the-seat. isIndeterminateSend is deliberately narrow: only errors/request_timeout or HTTP 504, and ONLY on write categories; over-applying it stalls the queue. Implement convex/fakeUnipile.ts as a response table the tests install with vi.stubGlobal('fetch', ...); it takes the loaded fixture table as a constructor argument so no non-test module under convex/ reaches outside that directory and nothing unnecessary is bundled at deploy time. Write the fixture set of PRD section 10.3 as JSON under tools/linkedin/fixtures/unipile/, loaded in tests with import.meta.glob('../../fixtures/unipile/*.json', { eager: true }). Derived from PRD section 10.2, the tests must prove: a 504 on a write classifies indeterminate while a 504 on profile_read classifies as an ordinary failure with cost 0; errors/cannot_resend_yet classifies halt-the-lead (per target) and errors/limit_exceeded classifies halt-the-seat-week; every documented type maps to exactly one class; and every fixture file loads and is referenced by at least one named test.",
    "files_allowed": [
-    "tools/linkedin/unipile.py",
-    "tools/linkedin/errors.py",
-    "tools/linkedin/fake_unipile.py",
-    "tools/linkedin/fixtures/",
-    "tools/linkedin/test_errors.py"
+    "tools/linkedin/convex/unipile.ts",
+    "tools/linkedin/convex/errors.ts",
+    "tools/linkedin/convex/fakeUnipile.ts",
+    "tools/linkedin/fixtures/unipile/",
+    "tools/linkedin/convex/unipile.test.ts",
+    "tools/linkedin/convex/errors.test.ts"
    ],
    "acceptance": [
-    "cd /Users/lukaeric/.superset/projects/gtm-hub && python3 -m tools.linkedin.test_errors  # every documented type maps to exactly one class"
+    "cd /Users/lukaeric/.superset/projects/gtm-hub && npx vitest run --config tools/linkedin/vitest.config.ts errors",
+    "cd /Users/lukaeric/.superset/projects/gtm-hub && npx vitest run --config tools/linkedin/vitest.config.ts unipile",
+    "cd /Users/lukaeric/.superset/projects/gtm-hub && npx tsc --noEmit -p tools/linkedin/convex/tsconfig.json"
    ],
    "constraints": [
-    "No retries inside the transport. Retry policy belongs to the engine",
+    "Follow tools/linkedin/convex/_generated/ai/guidelines.md in every file: argument validators on every function, internalQuery/internalMutation/internalAction for anything the public internet must not call, withIndex instead of filter, bounded reads instead of .collect(), no wall-clock read inside a query, crons.interval and crons.cron only, and the two-argument ctx.db.get(table, id) and ctx.db.delete(table, id) forms",
+    "Every npx command runs from the repo root, where package.json and convex.json live; convex.json points at tools/linkedin/convex/",
+    "No network, no deployment. Every test replaces fetch with the fixture table via vi.stubGlobal",
+    "Never add \"use node\" to any file; fetch and Web Crypto are in the default runtime",
+    "No retries inside the transport. Retry policy belongs to the engine, and @convex-dev/action-retrier is never used on the send path",
     "The Unipile key and the signature value are never logged",
     "Log the invite response's optional usage percentage unconditionally from the first send",
-    "Pin the 422 sub-type question open: the first real 422 from a live seat gets captured into a fixture before either reading is trusted"
+    "Pin the 422 sub-type question open (PRD Q2): the first real 422 from a live seat gets captured into a fixture in WPU12 before either reading is trusted"
    ],
-   "apply_allowed": false
+   "apply_allowed": false,
+   "estimate_days": 2.0
   },
   "WPU4": {
    "wp": "WPU4",
-   "title": "The sequence engine",
+   "title": "The sequence engine: state machine, due-step, write-ahead outbox, fenced record, verifier, nine stop rules",
    "process_files": [
     "context/process/12-linkedin-engine-prd.md",
-    "context/research/linkedin-engine/03-sequence-engine-and-state.md"
+    "context/research/linkedin-engine/08-convex-runtime.md",
+    "context/research/linkedin-engine/03-sequence-engine-and-state.md",
+    "tools/linkedin/convex/_generated/ai/guidelines.md"
    ],
    "depends_on": [
     "WPU1",
     "WPU2",
     "WPU3"
    ],
-   "scope": "Implement tools/linkedin/sequence.py to PRD section 5: the sequence YAML loader with its six pre-flight rules, the per-lead state set, the transition table, due_at() counting forward in business days in the seat's timezone with the time of day preserved and the window boundary jittered 0 to 45 minutes, the daily budget rolling at seat-local midnight, the five-step write-ahead with its three outcomes, the crash sweep of *_sending rows older than the call timeout, the verify-before-retry table (3 attempts over at least 30 minutes, then exactly one retry, then sequence:indeterminate and a page), the nine stop rules re-evaluated immediately before every write, and the duplicate-provider_id rule the planner cannot see. Never call Unipile directly; go through the transport and the governor. The reply and do_not_contact check FAILS CLOSED. Due is never re-anchored and never skipped; lateness is a reported number. normalizeOutboundText runs before a body is stored, so stored and read-back bodies are byte-comparable. Derived from PRD section 10.2, the test suite must additionally prove eight edge cases: (1) accept at D9 with window_days=7 closes the accept window at D7 while the enrollment stays Active, connects at D9 and schedules m1 for the next open slot, and with window_days=1 the sequence does not silently end for a D2 accepter; (2) no accept by D21 produces exactly one withdraw call, outcome Completed - no reply, step_reached invite_withdrawn, a 21-day re-entry block, and 300 aged leads produce at most 10 withdrawals in one tick; (3) a reply to the invitation note before accepting stops sending and a later accept does not trigger m1, while our own INVITATION message never registers as a reply; (4) FIRST_DEGREE at pre-flight and a 422 already_connected both reach connected with accept_source=already_connected, no invitation budget consumed, no connection_request_sent row; (5) two picks resolving to one provider_id stop the second with sequence:duplicate_profile and Never sent while the ledger balances; (6) m2 due Friday 19:30 rolls to Monday 09:00-09:45 with state unchanged, recorded as a stop not a failure, and the offset differs across two consecutive Mondays; (7) a checkpoint with 40 leads mid-sequence produces zero retries, all 40 to paused_seat_halted with Attio Paused and next_due_at frozen, and on resume delays recompute from the original anchors with the resume day capped; (8) a 504 on m2 charges the budget with no retry that tick, the verifier finds the message and promotes with exactly one LinkedIn message, three failed verifications then one retry then sequence:indeterminate, and a kill between the call and the success write sweeps to indeterminate on restart. Also: a note over 300 characters is caught at load and the campaign never goes live (sequence:copy_invalid); errors/limit_exceeded on an invite stops the seat's invitations for the rolling window while already-connected leads keep receiving messages.",
+   "scope": "Ground truth: PRD section 5 entire, sections 3.4, 3.6 and 10.2 (WPU4), research note 03 section (c), research note 08 sections 1, 2 and 9, and tools/linkedin/convex/_generated/ai/guidelines.md. convex/plan.ts REPLACES WPU2's stub: drawDay as an insert-if-absent inside ONE mutation on (seatId, localDate) (query the index, insert when empty; serializability is what makes the race safe), persisting the day plan and one slots document per slot, each slot scheduled with ctx.scheduler.runAt and its returned job id patched back onto the slot so a pause or a re-draw can cancel it; drawAllSeats computing each seat's local date from its IANA zone; a re-draw cancelling open slot jobs and inserting a new revision rather than editing the old plan. convex/tick.ts: runSlot as ONE internalMutation that reads control first, loads the slot and returns if it is not open, picks the due enrollment on by_seat_and_nextDueAt with .first(), refuses on an existing outbox actionKey with outbox:already_claimed, calls the pure decide() from WPU1 over the window read (.take(2000), fail closed with govern:window_unreadable on a full take), inserts the reserved actionEvents row, claims the outbox row, patches the slot to consumed, bumps the seat's fence, schedules internal.send.run with { eventId, fence }, and inserts the decisions row. Scheduling from a mutation is atomic with it, which is what makes reserve-then-send exactly-once on the reserve side. convex/send.ts: the single internalAction on the write path, at most once and never retried by Convex, which re-loads the order, returns immediately if the outcome is not reserved or the fence moved (the zombie case), honours dryRun without a network call, applies 400 to 1500 ms of per-call jitter, makes ONE fetch, and calls the idempotent fenced record mutation; record advances the enrollment, schedules the Attio mirror on success, and schedules the Slack alert on indeterminate or penalty. A crash between fetch and record leaves the event reserved, still charged against the budget, for the reconciler. convex/sequence.ts: the sequence definition loader with its six pre-flight rules, the per-lead state set and transition table, dueAt() counting forward in business days in the SEAT's timezone with the time of day preserved and the window boundary jittered 0 to 45 minutes, the sendability gate as the intersection of the seat's window and the lead's local 09:00 to 18:00, the daily budget rolling at seat-local midnight, the five-step write-ahead with its three outcomes, the crash sweep of *_sending rows older than the call timeout, the verify-before-retry table (3 attempts over at least 30 minutes, then exactly one retry, then sequence:indeterminate and a page), the nine stop rules re-evaluated immediately before every write, and the duplicate-providerId rule the planner cannot see. Tests must cover PRD section 5's eight edge cases verbatim, plus: a note over 300 characters is caught at load and the campaign never goes live (sequence:copy_invalid); errors/limit_exceeded on an invite stops the seat's invitations for the rolling window while already-connected leads keep receiving messages; a crash between fetch and record leaves the event reserved and still charged; and a second call to record, or a call carrying a stale fence, writes nothing.",
    "files_allowed": [
-    "tools/linkedin/sequence.py",
-    "tools/linkedin/schedule.py",
-    "tools/linkedin/tick.py",
-    "tools/linkedin/reasons.py",
-    "tools/linkedin/test_sequence.py",
-    "tools/linkedin/fixtures/"
+    "tools/linkedin/convex/plan.ts",
+    "tools/linkedin/convex/tick.ts",
+    "tools/linkedin/convex/send.ts",
+    "tools/linkedin/convex/sequence.ts",
+    "tools/linkedin/convex/plan.test.ts",
+    "tools/linkedin/convex/tick.test.ts",
+    "tools/linkedin/convex/send.test.ts",
+    "tools/linkedin/convex/sequence.test.ts",
+    "tools/linkedin/fixtures/sequences/"
    ],
    "acceptance": [
-    "cd /Users/lukaeric/.superset/projects/gtm-hub && python3 -m tools.linkedin.test_sequence  # no network",
-    "cd /Users/lukaeric/.superset/projects/gtm-hub && python3 -m tools.linkedin.tick --selftest"
+    "cd /Users/lukaeric/.superset/projects/gtm-hub && npx vitest run --config tools/linkedin/vitest.config.ts sequence",
+    "cd /Users/lukaeric/.superset/projects/gtm-hub && npx vitest run --config tools/linkedin/vitest.config.ts tick",
+    "cd /Users/lukaeric/.superset/projects/gtm-hub && npx vitest run --config tools/linkedin/vitest.config.ts send",
+    "cd /Users/lukaeric/.superset/projects/gtm-hub && npx vitest run --config tools/linkedin/vitest.config.ts plan",
+    "cd /Users/lukaeric/.superset/projects/gtm-hub && npx tsc --noEmit -p tools/linkedin/convex/tsconfig.json"
    ],
    "constraints": [
-    "Never call Unipile directly; go through the transport and the governor",
+    "Follow tools/linkedin/convex/_generated/ai/guidelines.md in every file: argument validators on every function, internalQuery/internalMutation/internalAction for anything the public internet must not call, withIndex instead of filter, bounded reads instead of .collect(), no wall-clock read inside a query, crons.interval and crons.cron only, and the two-argument ctx.db.get(table, id) and ctx.db.delete(table, id) forms",
+    "Every npx command runs from the repo root, where package.json and convex.json live; convex.json points at tools/linkedin/convex/",
+    "No network, no deployment. FakeUnipile through vi.stubGlobal, scheduled chains through vi.useFakeTimers and t.finishAllScheduledFunctions(vi.runAllTimers)",
+    "Never call Unipile outside send.ts; never decide pacing outside governor.ts",
     "The reply and do_not_contact check FAILS CLOSED",
     "Due is never re-anchored and never skipped. Lateness is a reported number",
-    "normalizeOutboundText runs before a body is stored, so stored and read-back bodies are byte-comparable"
+    "normalizeOutboundText runs before a body is stored, so stored and read-back bodies are byte-comparable",
+    "Never use @convex-dev/action-retrier or any automatic retry on the send path: Unipile documents no idempotency key",
+    "Do not touch convex/crons.ts, convex/schema.ts, convex/control.ts, convex/poll.ts or convex/report.ts; other packages own them"
    ],
-   "apply_allowed": false
+   "apply_allowed": false,
+   "estimate_days": 3.0
   },
   "WPU5": {
    "wp": "WPU5",
-   "title": "Detection: the three polls, the reconciler, the high-water-mark table",
+   "title": "Detection: the three polls, the reconciler, the high-water mark",
    "process_files": [
     "context/process/12-linkedin-engine-prd.md",
-    "context/research/linkedin-engine/05-accept-and-reply-detection.md"
+    "context/research/linkedin-engine/08-convex-runtime.md",
+    "context/research/linkedin-engine/05-accept-and-reply-detection.md",
+    "context/research/linkedin-engine/02-governor-and-pacing.md",
+    "tools/linkedin/convex/_generated/ai/guidelines.md"
    ],
    "depends_on": [
     "WPU2",
     "WPU3"
    ],
-   "scope": "Implement tools/linkedin/poll.py to PRD section 6: the hourly invitations-sent fold into li_observed_invitations (upsert on (seat_id, invited_user_id), never delete, resolution set when a row leaves the pending list), the hourly messages pull with an `after` cursor and the is_sender / message_id negative match that identifies a human's hand-sent message, the four-hourly relations diff at a randomised offset reading the first page only unless the cursor moved, the seat-health refresh, the maybe-sent resolver for li_outbox rows in `sending` older than 10 minutes, the due-date drift sweep, and the lag and loss instrumentation (webhook_seen_at, poll_confirmed_at, relation_created_at, accept_lag, webhook loss rate). Polls are budgeted actions and go through the governor with their own cooldowns. Never walk the full relations cursor chain when the first page shows nothing new. Branch pagination on the account product; do not assume one style. li_observed_invitations only grows; first_seen_at is never updated after insert. Derived from PRD section 10.2, the test suite must additionally prove: re-running the same invitation poll writes zero new rows, and a poll where 5 of 30 vanished does not reduce the count but does set resolution on those 5; 30 hand-sent invitations seeded as source=human make the next 50 reserve() calls all defer with govern:week_budget_spent and next_eligible_at equal to the instant the oldest leaves the 7-day window; with the poll stubbed to lag one hour, the machine's additional sends in that hour are at most 2; a /messages response with is_sender true on message_ids we never sent lands as source=human message events; dropping every webhook for 24 hours and running only the polls recovers the correct accept state; poll_relations events in any rolling hour never exceed 4; and an accept confirmed by poll with no webhook inside 24 hours is counted in the webhook loss rate.",
+   "scope": "Ground truth: PRD section 6 entire, sections 3.3, 3.6 and 10.2 (WPU5), research note 05 section 5, research note 02 sections (c) and (d), research note 08 sections 2, 4 and 8, and tools/linkedin/convex/_generated/ai/guidelines.md. convex/poll.ts REPLACES WPU2's stub: ONE internalAction that pages seat by seat and poll type by poll type, never fanning out one action per seat, and re-schedules itself with a cursor argument if it approaches the action time limit, because only 8 scheduled jobs run at once on this deployment class and an action caps at 10 minutes. Each poll type is gated by the governor's own cooldown as a budgeted action type (poll_relations at 4 hours with a randomised per-seat offset, reading the first page only unless the cursor moved; poll_invites hourly at a randomised offset; poll_messages hourly with an `after` cursor), so the 30-minute cron cadence is never the poll cadence: a fixed 4-hour interval cron would be a fixed hour by another name, and Unipile names non-randomised relation polling as a documented cause of disconnection. The invitations fold upserts observedInvitations on (seatId, invitedUserId), NEVER deletes, NEVER patches firstSeenAt, and sets resolution when a row leaves the pending list, which is the fix for the pending-only undercount in note 02 section (c.2). The messages pull writes one messages document per message with expiresAt at 12 months and applies the is_sender / messageId negative match that identifies a human's hand-sent message; our own INVITATION message must never read as a reply. convex/detect.ts holds the join by providerId and the accept-source ranking (webhook, relations_poll, invitations_diff, chat_inferred, already_connected), resolving to exactly one acceptDetectedAt write. convex/reconcile.ts resolves reserved actionEvents and outbox rows in `sending` older than the reconcile horizon against Unipile's read side, sweeps due-date drift, refreshes seat health, and records the lag and loss instrumentation (webhookSeenAt, pollConfirmedAt, relationCreatedAt, acceptLag, webhook loss rate); it pages, and never runs one action per enrollment. Tests must prove: re-running the same invitation poll writes zero new rows, and a poll where 5 of 30 vanished does NOT reduce the count but DOES set resolution on those 5; 30 hand-sent invitations seeded as source human make the next 50 decide() calls defer with govern:week_budget_spent and a nextEligibleAt equal to the instant the oldest leaves the 7-day window; with the poll stubbed to lag one hour the machine's additional sends in that hour are at most 2; a messages response with is_sender true on messageIds we never sent lands as source human; dropping every webhook for 24 hours and running only the polls recovers the correct accept state; poll_relations events in any rolling hour never exceed 4; an accept confirmed by poll with no webhook inside 24 hours is counted in the webhook loss rate; and the poll never schedules more than two concurrent jobs.",
    "files_allowed": [
-    "tools/linkedin/poll.py",
-    "tools/linkedin/detect.py",
-    "tools/linkedin/test_poll.py",
-    "tools/linkedin/fixtures/"
+    "tools/linkedin/convex/poll.ts",
+    "tools/linkedin/convex/detect.ts",
+    "tools/linkedin/convex/reconcile.ts",
+    "tools/linkedin/convex/poll.test.ts",
+    "tools/linkedin/convex/detect.test.ts",
+    "tools/linkedin/convex/reconcile.test.ts"
    ],
    "acceptance": [
-    "cd /Users/lukaeric/.superset/projects/gtm-hub && python3 -m tools.linkedin.test_poll  # no network"
+    "cd /Users/lukaeric/.superset/projects/gtm-hub && npx vitest run --config tools/linkedin/vitest.config.ts poll",
+    "cd /Users/lukaeric/.superset/projects/gtm-hub && npx vitest run --config tools/linkedin/vitest.config.ts detect",
+    "cd /Users/lukaeric/.superset/projects/gtm-hub && npx vitest run --config tools/linkedin/vitest.config.ts reconcile",
+    "cd /Users/lukaeric/.superset/projects/gtm-hub && npx tsc --noEmit -p tools/linkedin/convex/tsconfig.json"
    ],
    "constraints": [
+    "Follow tools/linkedin/convex/_generated/ai/guidelines.md in every file: argument validators on every function, internalQuery/internalMutation/internalAction for anything the public internet must not call, withIndex instead of filter, bounded reads instead of .collect(), no wall-clock read inside a query, crons.interval and crons.cron only, and the two-argument ctx.db.get(table, id) and ctx.db.delete(table, id) forms",
+    "Every npx command runs from the repo root, where package.json and convex.json live; convex.json points at tools/linkedin/convex/",
+    "No network, no deployment. FakeUnipile through vi.stubGlobal",
     "Polls are budgeted actions and go through the governor with their own cooldowns",
     "Never walk the full relations cursor chain when the first page shows nothing new",
     "Branch pagination on the account product; do not assume one style",
-    "li_observed_invitations only grows; first_seen_at is never updated after insert"
+    "observedInvitations only grows; firstSeenAt is never updated after insert",
+    "One polling action that pages, never one action per seat: the scheduled-job concurrency limit is 8",
+    "The poll is the source of truth; no state is written only by a webhook path (invariant I16)"
    ],
-   "apply_allowed": false
+   "apply_allowed": false,
+   "estimate_days": 2.0
   },
   "WPU6": {
    "wp": "WPU6",
-   "title": "Webhook ingress: signature, dedupe, deferral",
+   "title": "Webhook ingress as an HTTP action: raw body, HMAC, dedupe, deferral",
    "process_files": [
     "context/process/12-linkedin-engine-prd.md",
-    "context/research/linkedin-engine/04-runtime-and-storage.md",
-    "context/research/linkedin-engine/05-accept-and-reply-detection.md"
+    "context/research/linkedin-engine/08-convex-runtime.md",
+    "context/research/linkedin-engine/05-accept-and-reply-detection.md",
+    "tools/linkedin/convex/_generated/ai/guidelines.md"
    ],
    "depends_on": [
     "WPU2",
     "WPU3"
    ],
-   "scope": "Extend the existing Vercel proxy route and tools/ingest/deploy/lambda_handler.py for source=unipile, and implement tools/linkedin/events_unipile.py (PRD section 10.2, WPU6). Order of operations is the one already tested for Smartlead: URL token first, raw bytes second, HMAC third, json.loads last. Verify `unipile-signature: t=,v0=` as HMAC-SHA256 over `${timestamp}.${raw_body}` with a constant-time compare against the RAW bytes and a 300-second age check. Dedupe with PutItem ... attribute_not_exists(event_id) IN FRONT OF any side-effecting logic. Return 2xx inside the strictest assumed budget (5 seconds) and defer all real work. Subscribe to account.status.*, account.locked/unlocked, relation.new, message.new. No Function URL: anonymous POSTs to Lambda Function URLs are blocked account-wide, so the Vercel proxy is the designed path. No state is written only by a webhook path. Re-read Unipile's event-type reference before wiring subscriptions since the list is explicitly versioned and grows. Derived from PRD section 10.2, the test suite must additionally prove: a wrong signature returns 401 and writes nothing; a body re-serialised before verification returns 401 (proves raw bytes are verified, not a re-encoded copy); the same event delivered three times produces one state change and two events:duplicate; a duplicate relation.new does NOT re-trigger a send-message-1 action (the dedupe sits in front of the side effect, not in front of the insert); relation.new triggers a profile-fetch confirmation, never a direct state write; message.new is written straight to the store; and a handler exception past the signature check still returns 200.",
+   "scope": "Ground truth: PRD sections 3.5, 6.3, 6.5 and 10.2 (WPU6), research note 05 sections 3, 5.3, 5.4 and 6.5, research note 08 sections 3 and 9.3, and tools/linkedin/convex/_generated/ai/guidelines.md. Implement convex/http.ts (creating it; the file must be named exactly http.ts) with an httpRouter and the POST /unipile route, and convex/events.ts with the receipt and processing mutations. Order of operations: const raw = await request.text() FIRST and never request.json(); parse unipile-signature as t=<unix>,v0=<hex> and reject an age over 300 seconds with 401; HMAC-SHA256 over `${t}.${raw}` with crypto.subtle and UNIPILE_WEBHOOK_SECRET from the typed env import, compared with a HAND-WRITTEN constant-time compare because node:crypto's timingSafeEqual is not in the default runtime; JSON.parse(raw) and narrow every field as unknown before use, returning 400 on a body that fails validation; ONE ctx.runMutation to events.receive (an httpAction has no ctx.db, so the write is a mutation and therefore transactional), which queries webhookReceipts by_eventId, inserts with expiresAt at 30 days when absent, and ONLY THEN schedules internal.events.process, so the dedupe sits in front of the side effect and not merely in front of the insert; return 202 when fresh and 200 when duplicate, both before any real work. Register the five facade route paths (/orders, /orders/cancel, /orders/holding, /status, /report/daily) as guarded 501 stubs behind a constant-time x-engine-key check so the router shape exists and WPU9 fills them in without a second package touching http.ts in the same wave. Subscribe to account.status.*, account.locked/unlocked, relation.new and message.new. relation.new triggers the profile-fetch confirmation, never a direct state write, because the webhook is Unipile's own poll re-surfaced; message.new is written straight to the messages table. Tests drive the route with t.fetch(path, init), which is unaffected by a global fetch stub.",
    "files_allowed": [
-    "tools/linkedin/events_unipile.py",
-    "tools/ingest/deploy/lambda_handler.py",
-    "tools/web-uploader/api/webhook.ts",
-    "tools/linkedin/test_events.py",
-    "tools/linkedin/fixtures/"
+    "tools/linkedin/convex/http.ts",
+    "tools/linkedin/convex/events.ts",
+    "tools/linkedin/convex/http.test.ts",
+    "tools/linkedin/convex/events.test.ts",
+    "tools/linkedin/fixtures/unipile/webhooks/"
    ],
    "acceptance": [
-    "cd /Users/lukaeric/.superset/projects/gtm-hub && python3 -m tools.linkedin.test_events"
+    "cd /Users/lukaeric/.superset/projects/gtm-hub && npx vitest run --config tools/linkedin/vitest.config.ts http",
+    "cd /Users/lukaeric/.superset/projects/gtm-hub && npx vitest run --config tools/linkedin/vitest.config.ts events",
+    "cd /Users/lukaeric/.superset/projects/gtm-hub && npx tsc --noEmit -p tools/linkedin/convex/tsconfig.json"
    ],
    "constraints": [
-    "No Function URL. Anonymous POSTs to Lambda Function URLs are blocked account-wide; the Vercel proxy is the designed path",
-    "No state is written only by a webhook path",
-    "Re-read Unipile's event-type reference before wiring subscriptions; the list is explicitly versioned and grows"
+    "Follow tools/linkedin/convex/_generated/ai/guidelines.md in every file: argument validators on every function, internalQuery/internalMutation/internalAction for anything the public internet must not call, withIndex instead of filter, bounded reads instead of .collect(), no wall-clock read inside a query, crons.interval and crons.cron only, and the two-argument ctx.db.get(table, id) and ctx.db.delete(table, id) forms",
+    "Every npx command runs from the repo root, where package.json and convex.json live; convex.json points at tools/linkedin/convex/",
+    "No network, no deployment. Every webhook test goes through t.fetch",
+    "A wrong signature returns 401 and writes nothing; a body re-serialised before verification returns 401",
+    "The same event delivered three times produces one state change and two events:duplicate",
+    "A duplicate relation.new does NOT re-trigger a send-message-1 action: the dedupe sits in front of the scheduling",
+    "A handler exception past the signature check still returns 2xx",
+    "No state is written only by a webhook path; the engine must be correct if every webhook is lost",
+    "Re-read Unipile's event-type reference before wiring subscriptions; the list is explicitly versioned and grows",
+    "Do not implement the five facade routes here; ship them as guarded 501 stubs for WPU9"
    ],
-   "apply_allowed": false
+   "apply_allowed": false,
+   "estimate_days": 1.0
   },
   "WPU7": {
    "wp": "WPU7",
-   "title": "Seat lifecycle, checkpoints, and the control CLI",
+   "title": "Seat lifecycle, checkpoints, and the control surface",
    "process_files": [
     "context/process/12-linkedin-engine-prd.md",
-    "context/research/linkedin-engine/01-seat-session-and-checkpoints.md"
+    "context/research/linkedin-engine/08-convex-runtime.md",
+    "context/research/linkedin-engine/01-seat-session-and-checkpoints.md",
+    "context/research/linkedin-engine/02-governor-and-pacing.md",
+    "tools/linkedin/convex/_generated/ai/guidelines.md"
    ],
    "depends_on": [
     "WPU1",
     "WPU2"
    ],
-   "scope": "Implement tools/linkedin/seats.py to PRD section 4 (connect via Hosted Auth for the throwaway, the cookie path documented but not wired until a daily-driver seat is added, proxy country pinned, the two state axes unipile_status/govern_state, the transition table, the checkpoint-to-action table, the health reads, the seven alerts) and tools/linkedin/control.py as the ONLY supported way to touch li_control or a seat's paused flag: `control pause|resume|dry-run|seat-pause <id>|seat-resume <id>|halt <id> <reason>|release <id> <who> <note>|status`. Un-halt is human-only, records who and why, and always returns the seat to ramp stage 1. The engine can never clear a kill switch or a halt. A checkpoint is never solved automatically; the TOTP/Infinite-Login path is not built (open decision D4). Reads continue while paused or halted; only writes stop. Derived from PRD section 10.2, the test suite must additionally prove: `control status` prints every seat, both state axes, caps, today's drawn cap, pending count and accept rate; a checkpoint then a 422 changes state once and keeps the CHECKPOINT as halted_reason; every decide() after a halt returns halt before evaluating the clock or the budget; release() returns the seat as ramping stage 1, never active; a seat paused more than 5 days resumes into ramping stage 1; and a seat with no writes for more than 5 days moves from active to ramping stage 1 at plan-draw time.",
+   "scope": "Ground truth: PRD section 4 entire, sections 2.4, 3.9 and 10.2 (WPU7), research note 01, research note 02 sections (e.1) and (e.6), research note 08 sections 7.10 and 9.5, and tools/linkedin/convex/_generated/ai/guidelines.md. Implement convex/seats.ts to PRD section 4: connect via Hosted Auth for the throwaway seat, the cookie path documented but NOT wired until a daily-driver seat is added (D3), the proxy country pinned to 'ae' on every seat (decisions.md 2026-09-17 18:35, batch 4: UAE egress for every seat), the two state axes (unipileStatus mirrored from Unipile, governState ours and able to say halted while Unipile still says running), the transition table, the checkpoint-to-action table, the health reads and the seven alerts. Extend convex/control.ts (created by WPU2) with halt, release and the full status query: halt is idempotent and first-reason-wins, release is human-only, records who and why, always returns the seat to ramping stage 1 and re-draws today's plan so a seat coming back does not inherit a plan drawn for a day it did not work, and status returns every seat's two state axes, caps, today's drawn cap, pending count, accept rate, open slots, reserved events older than the reconcile horizon and today's counts. The operator surface is `npx convex run control:<verb> '<json>'` from the repo root, and it is the ONLY supported way to touch a control document, a seat's paused flag or a halt. Tests must prove: a checkpoint then a 422 changes state once and keeps the CHECKPOINT as haltedReason; every decide() after a halt returns halt before evaluating the clock or the budget; release returns the seat as ramping stage 1, never active; a seat paused more than 5 days resumes into ramping stage 1; a seat with no writes for more than 5 days moves from active to ramping stage 1 at plan-draw time; and pausing a seat cancels its open slot jobs so a resume does not fire a queued burst.",
    "files_allowed": [
-    "tools/linkedin/seats.py",
-    "tools/linkedin/control.py",
-    "tools/linkedin/test_seats.py"
+    "tools/linkedin/convex/seats.ts",
+    "tools/linkedin/convex/control.ts",
+    "tools/linkedin/convex/seats.test.ts",
+    "tools/linkedin/convex/control.test.ts"
    ],
    "acceptance": [
-    "cd /Users/lukaeric/.superset/projects/gtm-hub && python3 -m tools.linkedin.test_seats",
-    "cd /Users/lukaeric/.superset/projects/gtm-hub && python3 -m tools.linkedin.control status  # prints every seat, both state axes, caps, today's drawn cap, pending count, accept rate"
+    "cd /Users/lukaeric/.superset/projects/gtm-hub && npx vitest run --config tools/linkedin/vitest.config.ts seats",
+    "cd /Users/lukaeric/.superset/projects/gtm-hub && npx vitest run --config tools/linkedin/vitest.config.ts control",
+    "cd /Users/lukaeric/.superset/projects/gtm-hub && npx tsc --noEmit -p tools/linkedin/convex/tsconfig.json"
    ],
    "constraints": [
-    "The engine can never clear a kill switch or a halt",
-    "A checkpoint is never solved automatically; the TOTP/Infinite-Login path is not built (open decision D4)",
-    "Reads continue while paused or halted; only writes stop"
+    "Follow tools/linkedin/convex/_generated/ai/guidelines.md in every file: argument validators on every function, internalQuery/internalMutation/internalAction for anything the public internet must not call, withIndex instead of filter, bounded reads instead of .collect(), no wall-clock read inside a query, crons.interval and crons.cron only, and the two-argument ctx.db.get(table, id) and ctx.db.delete(table, id) forms",
+    "Every npx command runs from the repo root, where package.json and convex.json live; convex.json points at tools/linkedin/convex/",
+    "No network, no deployment in this package",
+    "The engine can never clear a kill switch or a halt; only a named human through a control verb can",
+    "A checkpoint is never solved automatically; the TOTP / Infinite-Login path is not built (D4: the throwaway seat only)",
+    "Reads continue while paused or halted; only writes stop",
+    "Every control verb records who set it, when and why",
+    "Do not touch convex/http.ts; WPU6 owns it in this wave and WPU9 extends it in the next"
    ],
-   "apply_allowed": false
+   "apply_allowed": false,
+   "estimate_days": 1.5
   },
   "WPU8": {
    "wp": "WPU8",
-   "title": "Copy rendering, the no-brace gate, variants, the Attio mirror",
+   "title": "Rendering in Python, the no-brace gate, variants, and the Attio mirror in TypeScript",
    "process_files": [
     "context/process/12-linkedin-engine-prd.md",
-    "context/research/linkedin-engine/06-messaging-and-copy.md"
+    "context/research/linkedin-engine/08-convex-runtime.md",
+    "context/research/linkedin-engine/06-messaging-and-copy.md",
+    "context/process/01-crm-schema.md",
+    "tools/linkedin/convex/_generated/ai/guidelines.md"
    ],
    "depends_on": [
     "WPU4"
    ],
-   "scope": "Implement tools/linkedin/render.py to PRD section 7.3 and 7.4: the four rendering rules, the post-render `{{`/`}}` hard gate, the two-point length check (300 at load, 280 at pre-flight), normalizeOutboundText, and deterministic variant assignment (hash of person id modulo variant count) for the sales and content lanes. Extend copy_doc.py's parser to read 2 to 3 opener/closer variants per message slot from the sequences file. Implement tools/linkedin/mirror.py writing the section 8.1 transition table through tools/ingest/attio.py unchanged. Unipile substitutes nothing: whatever string we pass is what a real prospect reads. Variants go through the same per-campaign approval in the Google Doc as the single version. Derived from PRD section 10.2, the test suite must additionally prove: a missing outreach_hook on podcast/mentorship excludes the person, with nothing sent carrying an empty clause or a literal brace; a missing first_name drops the leading clause and capitalises the next word with no filler; a missing company_name or sender_first_name excludes the person; re-rendering the same lead twice picks the same variant; a note rendered over 280 characters is refused by pre-flight before Unipile's own 400 can fire; and no Bounced outcome and no emails_sent bump is ever written from the LinkedIn lane. tools/ingest/test_copy_doc.py must stay green at 84+ tests.",
+   "scope": "Ground truth: PRD sections 7.3, 7.4, 8.1, 3.2 and 10.2 (WPU8), research note 06 section 3, and tools/linkedin/convex/_generated/ai/guidelines.md. Rendering STAYS IN PYTHON, in tools/ingest, because the copy parser, the hook gate and the Google Doc approval flow already live there and the engine receives fully rendered strings (decisions.md 2026-09-17 18:35, the Python-to-Convex boundary). Implement tools/ingest/render_linkedin.py to PRD sections 7.3 and 7.4: the four rendering rules, the post-render HARD gate on any surviving brace pair, the two-point length check (300 at load, 280 at pre-flight, before Unipile's own 400 can fire), normalizeOutboundText, and deterministic variant assignment (hash of person id modulo variant count) for the sales and content lanes. Extend tools/ingest/copy_doc.py's parser to read 2 to 3 opener and closer variants per message slot from the sequences file, keeping its existing test suite green. Implement convex/attio.ts as the mirror: an internalAction scheduled from send.record and from the detection path, writing PRD section 8.1's transition table through the Attio REST API with the same PUT-versus-PATCH and multiselect-wholesale-replace rules tools/ingest/attio.py already encodes, reading ATTIO_API_KEY from the typed env import. Attio stays the system of record; the mirror never reads back into engine state and never invents an outcome value. Tests must prove: a missing outreach_hook on podcast or mentorship excludes the person and nothing is sent with an empty clause or a literal brace; a missing first_name drops the leading clause and capitalises the next word with no filler; a missing company_name or sender_first_name excludes the person; re-rendering the same lead twice picks the same variant; a note rendered over 280 characters is refused by pre-flight; and no Bounced outcome and no emails_sent bump is ever written from the LinkedIn lane.",
    "files_allowed": [
-    "tools/linkedin/render.py",
-    "tools/linkedin/mirror.py",
+    "tools/ingest/render_linkedin.py",
     "tools/ingest/copy_doc.py",
-    "tools/linkedin/test_render.py"
+    "tools/ingest/test_render_linkedin.py",
+    "tools/ingest/test_copy_doc.py",
+    "tools/linkedin/convex/attio.ts",
+    "tools/linkedin/convex/attio.test.ts",
+    "tools/ingest/fixtures/"
    ],
    "acceptance": [
-    "cd /Users/lukaeric/.superset/projects/gtm-hub && python3 -m tools.linkedin.test_render",
-    "cd /Users/lukaeric/.superset/projects/gtm-hub && python3 -m tools.ingest.test_copy_doc  # still green, 84+ tests"
+    "cd /Users/lukaeric/.superset/projects/gtm-hub && python3 -m tools.ingest.test_render_linkedin",
+    "cd /Users/lukaeric/.superset/projects/gtm-hub && python3 -m tools.ingest.test_copy_doc",
+    "cd /Users/lukaeric/.superset/projects/gtm-hub && npx vitest run --config tools/linkedin/vitest.config.ts attio",
+    "cd /Users/lukaeric/.superset/projects/gtm-hub && npx tsc --noEmit -p tools/linkedin/convex/tsconfig.json"
    ],
    "constraints": [
+    "Follow tools/linkedin/convex/_generated/ai/guidelines.md in every file: argument validators on every function, internalQuery/internalMutation/internalAction for anything the public internet must not call, withIndex instead of filter, bounded reads instead of .collect(), no wall-clock read inside a query, crons.interval and crons.cron only, and the two-argument ctx.db.get(table, id) and ctx.db.delete(table, id) forms",
+    "Every npx command runs from the repo root, where package.json and convex.json live; convex.json points at tools/linkedin/convex/",
+    "No network, no deployment. The Attio mirror's tests stub fetch",
     "Unipile substitutes nothing. Whatever string we pass is what a real prospect reads",
-    "Variants go through the same per-campaign approval in the Google Doc as the single version"
+    "A missing hook on a hook lane excludes the person entirely; an unrendered brace pair refuses the send and raises",
+    "Variants go through the same per-campaign approval in the Google Doc as the single version",
+    "Never create a new Attio select option; withdrawal rides in step_reached (D6)",
+    "Do not touch tools/ingest/dispatch.py, preflight.py or provider.py; WPU9 owns them in this wave"
    ],
-   "apply_allowed": false
+   "apply_allowed": false,
+   "estimate_days": 1.5
   },
   "WPU9": {
    "wp": "WPU9",
-   "title": "UnipileProvider: the SendingProvider facade, registry, pre-flight and dispatch wiring",
+   "title": "UnipileProvider over the five HTTP routes, dispatch and pre-flight wiring",
    "process_files": [
     "context/process/12-linkedin-engine-prd.md",
-    "context/research/linkedin-engine/04-runtime-and-storage.md"
+    "context/research/linkedin-engine/08-convex-runtime.md",
+    "context/process/11-linkedin-heyreach.md",
+    "tools/linkedin/convex/_generated/ai/guidelines.md"
    ],
    "depends_on": [
     "WPU4",
     "WPU5",
     "WPU8"
    ],
-   "scope": "Implement tools/ingest/unipile_provider.py satisfying the SendingProvider Protocol in tools/ingest/provider.py verbatim, and register it in _REGISTRY as \"unipile\" (PRD section 10.2, WPU9). The facade adapts the engine to OUR vocabulary, never the other way round: Campaign.status is our normalised STATUSES, Step.delay_after_days is ALWAYS days to wait AFTER a step with the last step 0. Because Unipile has no campaign object, `campaign()` and `campaigns()` are served from our own campaign store and `activate()` flips our own live flag. add_lead creates an li_enrollments row; campaigns_holding answers from our store; pause_lead and unsubscribe_lead write our stop rules. normalise_event maps Unipile events onto the eight-name SEND_EVENTS tuple. Wire channel-aware dispatch and pre-flight so a LinkedIn row routes to this provider from the Campaigns tab's column L, never from SENDING_PROVIDER. Every Protocol method signature is matched verbatim so unrelated callers never notice which provider is behind it. Never a 'status' key in update_campaign; activate() is the only status write in the repo. Instantly is history: no write of any kind goes there. Derived from PRD section 10.2, the test suite must additionally prove: provider.get(name='unipile') builds UnipileProvider while an unknown name still raises ProviderError; SENDING_PROVIDER stays smartlead and flipping it never selects unipile; a LinkedIn campaign row is never activated on an email provider, and a needs_activation entry with no resolvable channel is HELD, never guessed; a failed push rolls the enrollment back to Never sent; and dispatch --max-push N bounds ENROLLMENTS created, with the daily report showing enrollments created and invitations sent as two separate numbers.",
+   "scope": "Ground truth: PRD sections 3.2, 8.3 and 10.2 (WPU9), tools/ingest/provider.py (the Protocol), context/process/11-linkedin-heyreach.md section 1 (the integration contract, unchanged), research note 08 sections 6 and 9.6, and tools/linkedin/convex/_generated/ai/guidelines.md. Implement tools/linkedin/engine_client.py: urllib over the five facade routes with the x-engine-key header from ENGINE_FACADE_KEY, a 20-second timeout, no SDK and no Convex deploy key, because a deploy key is a full-access admin credential and the facade exists precisely to keep it off the Python runtime. Implement tools/ingest/unipile_provider.py satisfying the SendingProvider Protocol in tools/ingest/provider.py VERBATIM and register it in _REGISTRY as 'unipile'. The facade adapts the engine to OUR vocabulary, never the other way round: Campaign.status is our normalised STATUSES, Step.delay_after_days is ALWAYS days to wait AFTER a step with the last step 0. Because Unipile has no campaign object, campaign() and campaigns() are served from our own campaign store and activate() flips our own live flag. add_lead and add_leads post fully rendered orders to POST /orders (idempotent on orderKey); campaigns_holding answers from GET /orders/holding; pause_lead and unsubscribe_lead post to POST /orders/cancel with a code from the closed list; analytics reads GET /report/daily. normalise_event maps Unipile events onto the eight-name SEND_EVENTS tuple. On the Convex side, extend convex/http.ts (created by WPU6) by replacing the five 501 stubs with real handlers behind a constant-time x-engine-key check, and implement convex/orders.ts with the idempotent upsert on orderKey (a repeat returns the existing enrollment with created false) and the cancel mutation. The /report/daily handler delegates to internal.report.daily, which WPU2 stubbed and WPU10 fills in. Wire channel-aware dispatch and pre-flight so a LinkedIn row routes to this provider from the Campaigns tab's column L, never from SENDING_PROVIDER, and so pre-flight adds the no-brace gate, the note-length gate and a governor peek that refuses a push the seat cannot possibly pace today.",
    "files_allowed": [
+    "tools/linkedin/engine_client.py",
+    "tools/linkedin/test_engine_client.py",
     "tools/ingest/unipile_provider.py",
     "tools/ingest/provider.py",
     "tools/ingest/dispatch.py",
     "tools/ingest/preflight.py",
     "tools/ingest/events.py",
     "tools/ingest/test_provider.py",
-    "tools/ingest/fixtures/"
+    "tools/ingest/fixtures/",
+    "tools/linkedin/convex/http.ts",
+    "tools/linkedin/convex/orders.ts",
+    "tools/linkedin/convex/orders.test.ts"
    ],
    "acceptance": [
-    "cd /Users/lukaeric/.superset/projects/gtm-hub && python3 -m tools.ingest.test_provider   # green, including the new unipile rows",
-    "cd /Users/lukaeric/.superset/projects/gtm-hub && python3 -m tools.ingest.test_dispatch_cap && python3 -m tools.ingest.test_preflight"
+    "cd /Users/lukaeric/.superset/projects/gtm-hub && python3 -m tools.linkedin.test_engine_client",
+    "cd /Users/lukaeric/.superset/projects/gtm-hub && python3 -m tools.ingest.test_provider",
+    "cd /Users/lukaeric/.superset/projects/gtm-hub && python3 -m tools.ingest.test_dispatch_cap",
+    "cd /Users/lukaeric/.superset/projects/gtm-hub && python3 -m tools.ingest.test_preflight",
+    "cd /Users/lukaeric/.superset/projects/gtm-hub && npx vitest run --config tools/linkedin/vitest.config.ts orders",
+    "cd /Users/lukaeric/.superset/projects/gtm-hub && npx tsc --noEmit -p tools/linkedin/convex/tsconfig.json"
    ],
    "constraints": [
-    "Every Protocol method signature is matched verbatim; U2, U3 and U4 code against them",
+    "Follow tools/linkedin/convex/_generated/ai/guidelines.md in every file: argument validators on every function, internalQuery/internalMutation/internalAction for anything the public internet must not call, withIndex instead of filter, bounded reads instead of .collect(), no wall-clock read inside a query, crons.interval and crons.cron only, and the two-argument ctx.db.get(table, id) and ctx.db.delete(table, id) forms",
+    "Every npx command runs from the repo root, where package.json and convex.json live; convex.json points at tools/linkedin/convex/",
+    "No network, no deployment. The Python tests run against a fake facade, never against a Convex deployment",
+    "Every Protocol method signature is matched verbatim; WPU10 and WPU12 code against them",
+    "SENDING_PROVIDER stays smartlead; flipping it never selects unipile",
+    "A LinkedIn campaign row is never activated on an email provider; a needs_activation entry with no resolvable channel is HELD, never guessed",
+    "A failed push rolls the enrollment back to Never sent",
+    "dispatch --max-push N bounds ENROLLMENTS created, not invitations sent; the daily report shows them as two separate numbers",
     "Never a 'status' key in update_campaign; activate() is the only status write in the repo",
-    "Instantly is history: no write of any kind goes there"
+    "Instantly is history: no write of any kind goes there",
+    "The facade never holds a Convex deploy key; the x-engine-key shared secret is the only credential it carries"
    ],
-   "apply_allowed": false
+   "apply_allowed": false,
+   "estimate_days": 2.0
   },
   "WPU10": {
    "wp": "WPU10",
-   "title": "Ledger, per-tick S3 report, the committed daily roll-up, Slack",
+   "title": "The ledger roll-up route, the committed daily report, Slack alerts",
    "process_files": [
     "context/process/12-linkedin-engine-prd.md",
-    "context/research/linkedin-engine/07-safety-ops-crm-and-rollout.md"
+    "context/research/linkedin-engine/08-convex-runtime.md",
+    "context/process/09-agent-operator.md",
+    "tools/linkedin/convex/_generated/ai/guidelines.md"
    ],
    "depends_on": [
-    "WPU1",
-    "WPU4"
+    "WPU4",
+    "WPU9"
    ],
-   "scope": "Every tick builds a real ledger with stages select, lease, govern, send, record using tools/ingest/ledger.py unchanged and the closed vocabulary in tools/linkedin/reasons.py, persists it to s3://<bucket>/linkedin/runs/<date>/<HHMM>-tick.json, and the li-report run rolls the day into tools/linkedin/runs/<date>-daily.json with the shape build_report already produces plus: per-seat arrived/passed/stopped, every stop id and reason, budget consumption, maybe-sent rows, seat health, enrollments created vs invitations sent, accept lag p50/p95, webhook loss rate, human-sent invitations observed (PRD section 10.2, WPU10). Slack via the existing notify_slack on the five texts in PRD section 9.4 plus: a seat going disconnected/errored, a day cap hit before mid-afternoon, any row stuck in sending, any unbalanced ledger, any tick that raised. Printing is not persisting. Never log a credential or a webhook URL. Committing one file per tick to git is forbidden: S3 per tick, git per day. Derived from PRD section 10.2, the test suite must additionally prove: a deferred action appears as a stop for that run with its id, its reason and its next_eligible_at in detail, and the run still balances; an unbalanced stage makes the CLI print the ledger and exit 1; and the report is written even when a stage does not balance.",
+   "scope": "Ground truth: PRD sections 3.8, 9.4 and 10.2 (WPU10), tools/CLAUDE.md (the ledger law), tools/ingest/ledger.py and tools/ingest/report.py (reused unchanged), research note 08 sections 7.3, 7.4 and 7.5, and tools/linkedin/convex/_generated/ai/guidelines.md. Replace WPU2's convex/report.ts stub with the real thing: every run writes ONE `runs` document with stages select, govern, send and record against the closed vocabulary in convex/reasons.ts (note 04's lease stage is gone because there is no lease, and its budget stage stays renamed to govern), and internal.report.daily rolls the day's runs documents into the shape tools/ingest/report.py's build_report already produces, plus per-seat arrived, passed and stopped, every stop id and reason, budget consumption, maybe-sent rows, seat health, enrollments created versus invitations sent as two separate numbers, accept lag p50 and p95, webhook loss rate and human-sent invitations observed. The daily cron registered by WPU2 calls it and the /report/daily route wired by WPU9 serves it. Implement tools/linkedin/daily.py, which pulls GET /report/daily through engine_client and writes tools/linkedin/runs/<date>-daily.json, committed: printing is not persisting, and this file is the ledger law's durable record. A deferred action appears as a stop for that run with its id, its reason and its nextEligibleAt in the detail field, and the run still balances; an unbalanced stage makes the CLI print the ledger and exit 1, and the report is written even when a stage does not balance. Implement convex/alerts.ts as an internalAction posting to SLACK_WEBHOOK_URL (Convex has no native alerting, and log streaming and Sentry are Professional-plan features we are not buying at launch) on: a seat going disconnected or errored, a day cap hit before mid-afternoon, any row stuck in sending, any unbalanced ledger, any run that raised, plus the five incident texts in PRD section 9.4.",
    "files_allowed": [
-    "tools/linkedin/report_sink.py",
+    "tools/linkedin/convex/report.ts",
+    "tools/linkedin/convex/alerts.ts",
+    "tools/linkedin/convex/report.test.ts",
+    "tools/linkedin/convex/alerts.test.ts",
     "tools/linkedin/daily.py",
-    "tools/linkedin/runs/",
-    "tools/linkedin/test_report.py"
+    "tools/linkedin/test_daily.py",
+    "tools/linkedin/runs/"
    ],
    "acceptance": [
-    "cd /Users/lukaeric/.superset/projects/gtm-hub && python3 -m tools.linkedin.test_report",
-    "cd /Users/lukaeric/.superset/projects/gtm-hub && python3 -m tools.linkedin.daily --date <d> --dry-run  # writes a balanced daily report"
+    "cd /Users/lukaeric/.superset/projects/gtm-hub && npx vitest run --config tools/linkedin/vitest.config.ts report",
+    "cd /Users/lukaeric/.superset/projects/gtm-hub && npx vitest run --config tools/linkedin/vitest.config.ts alerts",
+    "cd /Users/lukaeric/.superset/projects/gtm-hub && python3 -m tools.linkedin.test_daily",
+    "cd /Users/lukaeric/.superset/projects/gtm-hub && python3 -m tools.linkedin.daily --date 2026-09-17 --dry-run --fake-facade",
+    "cd /Users/lukaeric/.superset/projects/gtm-hub && npx tsc --noEmit -p tools/linkedin/convex/tsconfig.json"
    ],
    "constraints": [
+    "Follow tools/linkedin/convex/_generated/ai/guidelines.md in every file: argument validators on every function, internalQuery/internalMutation/internalAction for anything the public internet must not call, withIndex instead of filter, bounded reads instead of .collect(), no wall-clock read inside a query, crons.interval and crons.cron only, and the two-argument ctx.db.get(table, id) and ctx.db.delete(table, id) forms",
+    "Every npx command runs from the repo root, where package.json and convex.json live; convex.json points at tools/linkedin/convex/",
+    "No network, no deployment. The daily CLI acceptance runs against a fake facade",
     "Printing is not persisting",
     "Never log a credential or a webhook URL",
-    "Committing one file per tick to git is forbidden; S3 per tick, git per day"
+    "The per-run ledger is a runs document, never a log line: logs cap at 256 lines per execution at 4 KiB each",
+    "Committing one file per run to git is forbidden; a runs document per run, a git file per day",
+    "Do not touch convex/http.ts; WPU9 owns it in this wave and already registers /report/daily"
    ],
-   "apply_allowed": false
+   "apply_allowed": false,
+   "estimate_days": 1.0
   },
   "WPU11": {
    "wp": "WPU11",
-   "title": "deploy.sh, IAM, four schedules, --smoke",
+   "title": "Deploy: environment into the deployment, npx convex deploy, --smoke, the two race probes",
    "process_files": [
     "context/process/12-linkedin-engine-prd.md",
-    "context/research/linkedin-engine/04-runtime-and-storage.md"
+    "context/research/linkedin-engine/08-convex-runtime.md",
+    "tools/linkedin/convex/_generated/ai/guidelines.md"
    ],
    "depends_on": [
     "WPU1",
@@ -900,51 +1045,71 @@
     "WPU9",
     "WPU10"
    ],
-   "scope": "Implement tools/linkedin/deploy/deploy.sh to PRD section 3.5, modelled line for line on tools/ingest/deploy/deploy.sh: idempotent, plain zip, no Docker, no ECR (PRD section 10.2, WPU11). Nine DynamoDB tables on-demand with PITR and TTL where noted, three GSIs, gtm-linkedin-role with an inline policy scoped to exactly those table ARNs plus indexes and s3:PutObject on <bucket>/linkedin/* with NO wildcards on table names, the Lambda on python3.12 at 512MB with a 60-second timeout, the environment written through json.dumps to a gitignored temp file and passed as file://, gtm-linkedin-scheduler-role and the four schedules (li-tick, li-poll-fast, li-poll-relations, li-report) with their flexible windows, and --smoke. No Function URL. The handler asserts every required variable non-empty at import time. The Unipile key is a v2 SCOPED key used by nothing else. The env is written as one JSON file, never sed'ed, because the Variables={...} shorthand breaks on any value containing '='. This is the one package in the twelve that touches real AWS infrastructure and needs network access. Derived from PRD section 10.2, the acceptance run must additionally prove: re-running the script twice changes nothing and still exits 0; removing one required env var makes the deploy fail non-zero at the smoke step, not at the next tick; the printed webhook URL is the Vercel proxy URL with the source and token query string; and `aws dynamodb describe-table` shows PITR on and TTL enabled on the li_budgets-equivalent windows table and li_events.",
+   "scope": "Ground truth: PRD sections 3.1, 3.7, 3.10, 10.2 (WPU11) and 11.2 (Q19 to Q22), tools/linkedin/CLAUDE.md (the dev deployment fine-ladybug-452, US East, recorded in the git-ignored .env.local), research note 08 sections 4, 5, 6 and 10, and tools/linkedin/convex/_generated/ai/guidelines.md. Implement tools/linkedin/deploy/deploy.sh to PRD section 3.7, modelled on tools/ingest/deploy/deploy.sh for its POSTURE (idempotent, exits non-zero on a missing secret, prints nothing sensitive) and on nothing else, because there is no zip, no IAM, no table creation and no scheduler to create. Steps: read .env and assert the six required variables non-empty; push them with `npx convex env set --from-file` into the target deployment, dev and production held separately because a variable a function expects must exist in every deployment; run the push from the REPO ROOT (`npx convex dev --once` for the dev deployment, `npx convex deploy` for production), which fails rather than ships if convex.config.ts declares a variable the deployment does not hold; then --smoke: `npx convex run control:status`, then a dry-run slot on a two-person cohort, failing non-zero if the returned report is unbalanced, if applied is not false, or if any declared variable reads back empty. Print the exact webhook URL to register in the Unipile dashboard: https://<deployment>.convex.site/unipile. Add a weekly `npx convex export --path tools/linkedin/runs/backups/` step, because there is no point-in-time recovery on this plan, manual backups are kept only 7 days, Free and Starter store two at a time, and backups exclude environment variables and pending scheduled functions. Then settle the two questions convex-test cannot answer, on the DEV deployment only, in convex/ops.ts, committing the evidence under tools/linkedin/runs/ and writing the answers back into PRD section 11.2: (Q19) fire two drawDay mutations for the same seat-day inside one action with Promise.all and assert exactly one plan, then two runSlots on one seat and assert exactly one reserved event, repeated 50 times; (Q20) schedule 100 jobs across an hour, read scheduledTime against actual start from the _scheduled_functions system table, and publish the lateness distribution. While on the deployment, also try `npx convex deployment token create` with a minimal scope to settle Q22.",
    "files_allowed": [
     "tools/linkedin/deploy/",
+    "tools/linkedin/convex/ops.ts",
+    "tools/linkedin/runs/",
     "tools/linkedin/CLAUDE.md",
     "tools/README.md"
    ],
    "acceptance": [
-    "cd /Users/lukaeric/.superset/projects/gtm-hub && ./tools/linkedin/deploy/deploy.sh --smoke  # exit 0, report balanced, applied:false"
+    "cd /Users/lukaeric/.superset/projects/gtm-hub && ./tools/linkedin/deploy/deploy.sh --dev --smoke",
+    "cd /Users/lukaeric/.superset/projects/gtm-hub && npx convex run control:status",
+    "cd /Users/lukaeric/.superset/projects/gtm-hub && npx convex run ops:raceProbe '{\"repeats\":50}'",
+    "cd /Users/lukaeric/.superset/projects/gtm-hub && npx convex run ops:latenessProbe '{\"jobs\":100,\"spanMinutes\":60}'",
+    "cd /Users/lukaeric/.superset/projects/gtm-hub && python3 -m tools.linkedin.test_daily"
    ],
    "constraints": [
-    "No Function URL",
-    "The handler asserts every required variable non-empty at import time",
-    "The Unipile key is a v2 SCOPED key used by nothing else",
-    "The env is written as one JSON file, never sed'ed, because the Variables={...} shorthand breaks on any value containing '='"
+    "Follow tools/linkedin/convex/_generated/ai/guidelines.md in every file: argument validators on every function, internalQuery/internalMutation/internalAction for anything the public internet must not call, withIndex instead of filter, bounded reads instead of .collect(), no wall-clock read inside a query, crons.interval and crons.cron only, and the two-argument ctx.db.get(table, id) and ctx.db.delete(table, id) forms",
+    "Every npx command runs from the repo root, where package.json and convex.json live; convex.json points at tools/linkedin/convex/",
+    "The DEV deployment fine-ladybug-452 only. Never --prod, never a production deploy key, never npx convex deploy without --dev in this package",
+    "No Unipile call of any kind in this package; the smoke runs with dryRun engaged on the control document",
+    "The Unipile key is a v2 SCOPED key used by nothing else and is never printed",
+    "Removing one required env var must make the deploy fail, not the next slot run",
+    "Commit the raceProbe and latenessProbe results under tools/linkedin/runs/ and write the answers into PRD section 11.2 (Q19, Q20, Q22)",
+    "convex/ops.ts exists for these probes only; it is never called by a cron, a slot or a route",
+    "control:status and the two probes target fine-ladybug-452 because CONVEX_DEPLOYMENT is set in .env.local; --prod is never passed"
    ],
-   "apply_allowed": true
+   "apply_allowed": "the dev deployment fine-ladybug-452 only",
+   "estimate_days": 1.0
   },
   "WPU12": {
    "wp": "WPU12",
-   "title": "Canary operations: connect the throwaway seat, run the 48-hour test list, publish the measurements",
+   "title": "Canary operations on Mahan's throwaway seat, the first 48 hours",
    "process_files": [
     "context/process/12-linkedin-engine-prd.md",
     "context/research/linkedin-engine/07-safety-ops-crm-and-rollout.md",
-    "context/research/unipile-prior-art-2026-09-17.md",
-    "context/research/unipile-reliability-2026-09-17.md"
+    "context/process/loop-ledger.md",
+    "context/research/linkedin-engine/08-convex-runtime.md"
    ],
    "depends_on": [
     "WPU11"
    ],
-   "scope": "Connect the throwaway seat via Hosted Auth, pin the proxy country, register the webhook endpoint, seed one campaign at 5 invites a day, and run the 48-hour test list in PRD section 10.4 followed by the week-one list (PRD section 10.2, WPU12). Publish the measurements (accept lag p50/p95, webhook loss rate, the real per-method rate limits read off the dashboard, the first real 422's type) back into this PRD file and into context/process/loop-ledger.md. This is a live-operations package, not a code package: it is network-dependent on the real Unipile API and unfolds over a 48-hour window and then a full week, per the calendar in PRD section 10.1 and section 9.5. A throwaway account only. NO real prospect receives anything until the week-4 gate. Two go rows in loop-ledger.md, canonical format, one for the pilot and one for the day's quota. Two gos, two rows. Any checkpoint of any type stops the canary and pages Luka; no retry, ever. Deliberately not in the 48 hours: forcing a 429 by polling relations faster than 4 per hour, per PRD section 10.4 -- run that test on a second throwaway seat, or at the end of the canary, never during week 1, because it risks poisoning the concurrent accept-lag measurement. Derived from PRD section 10.2 and 10.4, the acceptance bar is operational, not a single test command: 48 hours elapse with zero checkpoints, zero 429s and zero 422s; every tick report for the period is in S3 and every daily report is committed and balances; accept_lag p50 and p95 are published from at least 20 accepts, 200 by the end of week 3; and the dashboard's actual per-method rate limits are recorded in this PRD.",
+   "scope": "Ground truth: PRD sections 9.5, 10.2 (WPU12), 10.4 (the 18-test list) and 11.2 (Q1 to Q18), research note 07 section 4, and decisions.md 2026-09-17 15:46 (batch 3: 5 invitations a day in week 1, Mahan owns the seat, Luka gets the Slack ping and decides halts). Connect the throwaway seat via Hosted Auth, pin the proxy country to 'ae', register https://<deployment>.convex.site/unipile in the Unipile dashboard with the webhook secret, seed one campaign at 5 invitations a day, and run the 48-hour test list in PRD section 10.4 followed by the week-one list. Publish the measurements (accept lag p50 and p95, webhook loss rate, the real per-method rate limits read off the Unipile dashboard, the first real 422's type, and whether the invite response's usage percentage populates for LinkedIn) back into context/process/12-linkedin-engine-prd.md and into context/process/loop-ledger.md, and capture the first real 422 and the first real usage response into tools/linkedin/fixtures/unipile/ so the error taxonomy stops being an inference. Deliberately NOT run in this window: forcing a 429 by over-polling relations, which Unipile documents as a possible disconnection cause and which would poison the accept-lag measurement on the same seat.",
    "files_allowed": [
     "tools/linkedin/runs/",
+    "tools/linkedin/fixtures/unipile/",
     "context/process/loop-ledger.md",
-    "context/process/12-linkedin-engine-prd.md",
-    "tools/linkedin/fixtures/"
+    "context/process/12-linkedin-engine-prd.md"
    ],
    "acceptance": [
-    "cd /Users/lukaeric/.superset/projects/gtm-hub && python3 -m tools.linkedin.control status  # shows one seat, running, ramping stage 1, cap 5"
+    "cd /Users/lukaeric/.superset/projects/gtm-hub && npx convex run control:status  # one seat, running, ramping stage 1, cap 5",
+    "cd /Users/lukaeric/.superset/projects/gtm-hub && python3 -m tools.linkedin.daily --date <d>  # committed and balanced, for every day of the period",
+    "48 hours elapsed with zero checkpoints, zero 429s and zero 422s",
+    "accept_lag p50 and p95 published from at least 20 accepts (200 by the end of week 3)",
+    "The Unipile dashboard's actual per-method rate limits are recorded in PRD section 11.2 (Q10)"
    ],
    "constraints": [
     "A throwaway account only. NO real prospect receives anything until the week-4 gate",
-    "Two go rows in loop-ledger.md, canonical format, one for the pilot and one for the day's quota. Two gos, two rows",
-    "Any checkpoint of any type stops the canary and pages Luka; no retry, ever"
+    "Two go rows in context/process/loop-ledger.md, canonical format, one for the pilot and one for the day's quota. Two gos, two rows",
+    "Any checkpoint of any type stops the canary and pages Luka; no retry, ever",
+    "maxActionsPerTick stays 1 on the control document for the first real run",
+    "Do not run the deliberate 429 relations test on this seat (PRD section 10.4's closing note)",
+    "Every npx command runs from the repo root"
    ],
-   "apply_allowed": true
+   "apply_allowed": "the throwaway seat only, at 5 invitations a day",
+   "estimate_days": 2.0
   }
  },
  "notes_for_next_specs": {
