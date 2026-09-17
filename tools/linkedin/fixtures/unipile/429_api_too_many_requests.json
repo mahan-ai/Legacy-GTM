@@ -1,0 +1,16 @@
+{
+  "status": 429,
+  "headers": {
+    "retry-after": "60",
+    "x-ratelimit-remaining": "0",
+    "x-ratelimit-limit": "100"
+  },
+  "body": {
+    "type": "api/too_many_requests",
+    "status": 429,
+    "title": "Too Many Requests",
+    "detail": "Unipile's own limiter stopped this request.",
+    "req_id": "req_test_0013"
+  },
+  "_source": "unipile-docs"
+}

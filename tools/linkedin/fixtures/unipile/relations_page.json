@@ -1,0 +1,56 @@
+{
+  "status": 200,
+  "headers": {},
+  "body": {
+    "object": "UserRelationsList",
+    "data": [
+      {
+        "object": "UserRelation",
+        "id": "relation_test_0001",
+        "created_at": 1757901000,
+        "user": {
+          "object": "User",
+          "id": "ACoAAtest0001rl",
+          "type": "LINKEDIN",
+          "public_identifier": "test-relation-01",
+          "display_name": "Rel1 Contact",
+          "first_name": "Rel1",
+          "last_name": "Contact",
+          "profile_url": "https://www.linkedin.com/in/test-relation-01"
+        }
+      },
+      {
+        "object": "UserRelation",
+        "id": "relation_test_0002",
+        "created_at": 1757902000,
+        "user": {
+          "object": "User",
+          "id": "ACoAAtest0002rl",
+          "type": "LINKEDIN",
+          "public_identifier": "test-relation-02",
+          "display_name": "Rel2 Contact",
+          "first_name": "Rel2",
+          "last_name": "Contact",
+          "profile_url": "https://www.linkedin.com/in/test-relation-02"
+        }
+      },
+      {
+        "object": "UserRelation",
+        "id": "relation_test_0003",
+        "created_at": 1757903000,
+        "user": {
+          "object": "User",
+          "id": "ACoAAtest0003rl",
+          "type": "LINKEDIN",
+          "public_identifier": "test-relation-03",
+          "display_name": "Rel3 Contact",
+          "first_name": "Rel3",
+          "last_name": "Contact",
+          "profile_url": "https://www.linkedin.com/in/test-relation-03"
+        }
+      }
+    ],
+    "next_cursor": null
+  },
+  "_source": "inferred"
+}
