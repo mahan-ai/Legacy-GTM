@@ -37,6 +37,7 @@ from .fleet import (
     cmd_seats,
     cmd_warm,
     credentials_body,
+    imap_mismatch,
     load_config,
     oauth_diff,
     read_credentials,
@@ -538,6 +539,89 @@ def test_daily_limit_passed_through_only_when_present():
     body2 = credentials_body(row2)
     check("row 1's body carries max_email_per_day: 12", body1.get("max_email_per_day"), 12)
     check("row 2's body has no max_email_per_day key", "max_email_per_day" in body2, False)
+
+
+# ---------------------------------------------------------------- 7b. credentials_body's Smartlead field names
+
+def test_credentials_body_uses_smartleads_documented_field_names():
+    # Verified 2026-09-17 against api.smartlead.ai/api-reference/
+    # email-accounts/add-smtp, api.smartlead.ai/quickstart and the OpenAPI
+    # mirror: `from_name` (one string, required), `user_name`/`password`
+    # (one pair for both SMTP and IMAP), never `first_name`/`last_name`/
+    # `smtp_user`/`smtp_password`/`imap_user`/`imap_password` on the wire.
+    row = {
+        "email": "new1@nairon-pm.com", "first_name": "New", "last_name": "One",
+        "smtp_host": "smtp.nairon-pm.com", "smtp_port": "587",
+        "smtp_user": "new1@nairon-pm.com", "smtp_password": "REDACTED-FIXTURE",
+        "imap_host": "imap.nairon-pm.com", "imap_port": "993",
+        "imap_user": "new1@nairon-pm.com", "imap_password": "REDACTED-FIXTURE",
+    }
+    body = credentials_body(row)
+    check("from_name combines first+last", body["from_name"], "New One")
+    check("from_email carries the row's email", body["from_email"], "new1@nairon-pm.com")
+    check("user_name carries the SMTP username", body["user_name"], "new1@nairon-pm.com")
+    check("password carries the SMTP password", body["password"], "REDACTED-FIXTURE")
+    check("type is sent explicitly as SMTP", body["type"], "SMTP")
+    check("no first_name key on the wire", "first_name" in body, False)
+    check("no last_name key on the wire", "last_name" in body, False)
+    check("no smtp_user key on the wire", "smtp_user" in body, False)
+    check("no smtp_password key on the wire", "smtp_password" in body, False)
+    check("no imap_user key on the wire", "imap_user" in body, False)
+    check("no imap_password key on the wire", "imap_password" in body, False)
+    check("imap_host still rides through under its own name",
+          body["imap_host"], "imap.nairon-pm.com")
+    check("imap_port still rides through, cast to int", body["imap_port"], 993)
+
+
+def test_imap_mismatch_true_only_when_imap_creds_differ():
+    same = {"smtp_user": "a@x.com", "smtp_password": "p1",
+            "imap_user": "a@x.com", "imap_password": "p1"}
+    diff_user = {**same, "imap_user": "b@x.com"}
+    diff_password = {**same, "imap_password": "p2"}
+    check("identical smtp/imap creds: no mismatch", imap_mismatch(same), False)
+    check("differing imap_user: mismatch", imap_mismatch(diff_user), True)
+    check("differing imap_password: mismatch", imap_mismatch(diff_password), True)
+
+
+def test_connect_stops_a_row_whose_imap_credentials_differ():
+    recorder = _Recorder([])
+    provider = _provider(recorder)
+    csv_text = (
+        "email,first_name,last_name,smtp_host,smtp_port,smtp_user,smtp_password,"
+        "imap_host,imap_port,imap_user,imap_password,daily_limit\n"
+        "mismatch@nairon-pm.com,Mismatch,Row,smtp.nairon-pm.com,587,"
+        "mismatch@nairon-pm.com,REDACTED-FIXTURE,imap.nairon-pm.com,993,"
+        "other-mismatch@nairon-pm.com,REDACTED-FIXTURE,\n"
+    )
+    with tempfile.TemporaryDirectory() as tmp:
+        csv_path = os.path.join(tmp, "creds.csv")
+        with open(csv_path, "w") as f:
+            f.write(csv_text)
+        code, report = cmd_connect(csv_path, apply_=True, provider=provider, directory=tmp)
+        _record_stops(report)
+    check("connect run exits 0 (the stop is clean, not a crash)", code, 0)
+    check("save_smtp_account is never called for the mismatched row",
+          [c for c in recorder.calls if c[0] == "POST" and c[1] == "/email-accounts/save"], [])
+    stops = [s for stage in report["stages"] for s in stage.get("stopped", [])]
+    reasons = {s["reason"] for s in stops}
+    check("the row stops fleet:imap_user_differs", "fleet:imap_user_differs" in reasons, True)
+
+
+def test_safe_row_redacts_credentials_body_output():
+    row = {
+        "email": "new1@nairon-pm.com", "first_name": "New", "last_name": "One",
+        "smtp_host": "smtp.nairon-pm.com", "smtp_port": "587",
+        "smtp_user": "new1@nairon-pm.com", "smtp_password": PASSWORD_VALUE,
+        "imap_host": "imap.nairon-pm.com", "imap_port": "993",
+        "imap_user": "new1@nairon-pm.com", "imap_password": PASSWORD_VALUE,
+    }
+    safe_body = safe_row(credentials_body(row))
+    check("credentials_body's password key is redacted", safe_body["password"], "***")
+    check("the real password never survives in the safe body",
+          PASSWORD_VALUE in json.dumps(safe_body), False)
+    safe_raw = safe_row(row)
+    check("a raw CSV row's smtp_password is still redacted", safe_raw["smtp_password"], "***")
+    check("a raw CSV row's imap_password is still redacted", safe_raw["imap_password"], "***")
 
 
 # ---------------------------------------------------------------- 8. bcc on every connect
@@ -1080,6 +1164,10 @@ TESTS = (
     test_vendor_message_is_verbatim,
     test_no_secret_reaches_the_report_or_stdout,
     test_daily_limit_passed_through_only_when_present,
+    test_credentials_body_uses_smartleads_documented_field_names,
+    test_imap_mismatch_true_only_when_imap_creds_differ,
+    test_connect_stops_a_row_whose_imap_credentials_differ,
+    test_safe_row_redacts_credentials_body_output,
     test_bcc_set_on_every_connected_account,
     test_connect_detects_unsafe_bcc_write_and_stops_writing_it,
     test_dry_run_issues_zero_writes,

@@ -2702,6 +2702,57 @@ pool and staggered schedules (`context/process/10-smartlead-migration.md`
   `... fleet warm [--apply]`, `... fleet bcc [--apply]`, `... fleet report`
   and `... fleet oauth-status` (the last two are always read-only) — plus
   the fixture suite, `python3 -m tools.ingest.test_fleet`.
+- **Fixed 2026-09-17 (pre-live-run verification) — `credentials_body()`
+  sent field names Smartlead's `POST /email-accounts/save` does not
+  document.** It built `smtp_user`/`smtp_password`/`imap_user`/
+  `imap_password` and `first_name`/`last_name` — none of which appear in
+  any published Smartlead example. Verified against
+  api.smartlead.ai/api-reference/email-accounts/add-smtp,
+  api.smartlead.ai/quickstart, api.smartlead.ai/guides/email-warmup,
+  smartlead.readme.io/reference/create-an-email-account, and the OpenAPI
+  mirror at raw.githubusercontent.com/api-evangelist/smartlead-ai (all
+  fetched 2026-09-17): every documented example sends ONE `user_name`/
+  `password` pair (used for both SMTP and IMAP) and a single `from_name`
+  string — which is a REQUIRED field (the docs' own 400 example is
+  literally `{"error": "from_name is required"}`), so every one of the
+  220 planned connects would likely have 400'd on a missing required
+  field, not merely mis-set IMAP as the original finding suspected. Fixed:
+  `credentials_body()` now maps `smtp_user`->`user_name`,
+  `smtp_password`->`password`, `first_name`+`last_name`->one `from_name`,
+  and sends `type: "SMTP"` explicitly; `imap_host`/`imap_port` were
+  already correct and are unchanged. The CSV's own 11 `CREDENTIAL_COLUMNS`
+  are UNCHANGED — this only touched the outgoing POST body. **Where SMTP
+  and IMAP logins genuinely differ, the row now stops
+  `fleet:imap_user_differs`** rather than guessing a write-side field
+  name: Smartlead's add-smtp reference page mentions an optional IMAP
+  override in prose only ("if different from SMTP"), its READ-side schema
+  exposes `imap_username`/`imap_password`/`is_different_imap_account`, but
+  no worked example anywhere shows the WRITE-side field's real name, and
+  the older readme.io schema omits any IMAP override at all — `fleet.
+  imap_mismatch()` is the new pure check, run in `cmd_connect`'s
+  `credentials` stage before `save_smtp_account` is ever called.
+  `smartlead.to_account()` also gained a fallback: it now reads `from_name`
+  directly when no `first_name`/`last_name` pair is present (the shape the
+  fixed `credentials_body()` now sends and — per the docs above — the only
+  shape Smartlead's own account object actually documents), so a mailbox
+  this repo just connected doesn't read back as sender-name-less and get
+  wrongly excluded by `smartlead_pool`'s `pool:no_sender_name` check.
+  `python3 -m tools.ingest.test_fleet`: 45 checks (41 + 4 new). `python3 -m
+  tools.ingest.test_smartlead`: 38 (unchanged function count; two new
+  assertions added inside the existing `test_account_remap`). **A live
+  one-mailbox `fleet connect --apply` test is still needed before the
+  220-row run** — this fix is grounded in Smartlead's public docs, not a
+  live round trip, and two things stay genuinely open: (a) whether the
+  POST response is flat (as this repo's fixtures assume) or wrapped under
+  `data`/`email_account` (both shapes appear across different Smartlead
+  doc pages) — `save_smtp_account`'s `to_account(resp or {})` assumes flat
+  and was not changed, since fixing an envelope shape on no live evidence
+  risks trading one guess for another; and (b) whether `warmup_enabled`
+  needs to ride on the create call at all (readme.io says it defaults to
+  `false` if omitted, matching this package's two-phase connect-then-
+  `fleet warm` design, so it was deliberately left off `credentials_body`'s
+  output). See `context/research/smartlead-mailbox-connect-2026-09-17.md`
+  for the fuller citation trail this fix is built on.
 - **OAuth mailboxes are connected by hand in the Smartlead UI, never by this
   code.** `SmartleadProvider.save_oauth_account` exists and is deliberately
   unused; `fleet.py` only ever REPORTS how many remain. A test asserts the

@@ -55,7 +55,12 @@ CREDENTIAL_COLUMNS = ("email", "first_name", "last_name",
 # silently connecting a mailbox with no sign-off — the CSV rewards the
 # operator for filling it in, it never blocks a connect for lacking it.
 OPTIONAL_COLUMNS = ("daily_limit", "signature")
-SECRET_COLUMNS = ("smtp_password", "imap_password")
+# `password` is the name the credentials_body() OUTPUT carries the SMTP/IMAP
+# secret under (Smartlead's own field, see credentials_body's docstring);
+# `smtp_password`/`imap_password` are the CSV's own column names, still
+# present on a raw row from `read_credentials`. `safe_row` redacts by key
+# name alone, so both shapes stay covered whichever one it's handed.
+SECRET_COLUMNS = ("smtp_password", "imap_password", "password")
 
 # Same literal `dispatch.REQUIRED_BCC` already uses, kept as its own
 # constant here rather than imported — `dispatch.py` pulls in Attio and the
@@ -142,31 +147,70 @@ def read_credentials(path: str) -> tuple[list[dict], list[str]]:
     return rows, []
 
 
+def imap_mismatch(row: dict) -> bool:
+    """PURE: True when the row's IMAP username or password differs from its
+    SMTP username/password. Verified 2026-09-17 against Smartlead's own
+    docs (api.smartlead.ai/api-reference/email-accounts/add-smtp,
+    api.smartlead.ai/quickstart, api.smartlead.ai/guides/email-warmup,
+    smartlead.readme.io/reference/create-an-email-account, and the OpenAPI
+    mirror at raw.githubusercontent.com/api-evangelist/smartlead-ai): every
+    published `POST /email-accounts/save` example sends exactly ONE
+    `user_name`/`password` pair, used for both SMTP and IMAP. The add-smtp
+    reference page's prose mentions an optional IMAP override ("IMAP
+    username/password, if different from SMTP") and Smartlead's READ-side
+    schema (`GET /email-accounts/`) does expose `imap_username`/
+    `imap_password`/`is_different_imap_account` fields — but no worked
+    example anywhere shows what the WRITE-side field is actually called,
+    and the older readme.io schema (updated 10 months before this check)
+    omits any IMAP override at all. Rather than guess a write-side field
+    name against a 220-mailbox live run, `credentials_body` assumes SMTP
+    and IMAP share one login — `cmd_connect` calls this function first and
+    stops (`fleet:imap_user_differs`) any row where that assumption is
+    false, instead of silently sending an unverified field or silently
+    dropping the differing IMAP credential."""
+    return (row.get("smtp_user", "") != row.get("imap_user", "") or
+            row.get("smtp_password", "") != row.get("imap_password", ""))
+
+
 def credentials_body(row: dict) -> dict:
-    """PURE: one CSV row -> the `save_smtp_account` body. `email` becomes
-    `from_email`; every other CREDENTIAL_COLUMNS value rides verbatim under
-    its own name; the two ports are cast to `int` (Smartlead's API wants a
-    number, the CSV only ever has a string); `max_email_per_day` is added
-    only when the row's own `daily_limit` is present and non-empty — an
-    absent key, never a written-in default, is how a blank cell defers to
-    whatever Smartlead's own default is. `signature` is the same shape:
-    present only when the row's own `signature` cell is non-empty, so a
-    mailbox connected before this column existed (or a row that simply
-    hasn't been given real sign-off copy yet) sends no key at all rather
-    than an empty string that would still read as "connected" everywhere
-    except `smartlead_pool`'s own `pool:no_signature` check."""
+    """PURE: one CSV row -> the `save_smtp_account` body, in SMARTLEAD's
+    OWN documented field names (verified 2026-09-17 — see `imap_mismatch`'s
+    docstring for the full source list). This replaces an earlier version
+    of this function that sent `smtp_user`/`smtp_password`/`imap_user`/
+    `imap_password`/`first_name`/`last_name` — none of which appear in any
+    published Smartlead example; every one of those examples uses
+    `from_name` (one display-name string — Smartlead has no separate
+    first/last fields, and `from_name` is a REQUIRED field: the docs' own
+    400 example is `{"error": "from_name is required"}`) and a single
+    `user_name`/`password` pair covering both SMTP and IMAP.
+
+    Callers MUST check `imap_mismatch(row)` and stop the row before calling
+    this — it assumes `smtp_user == imap_user` and `smtp_password ==
+    imap_password`, which `cmd_connect` guarantees by stopping any row
+    that isn't (`fleet:imap_user_differs`). The CSV's own 11
+    `CREDENTIAL_COLUMNS` are UNCHANGED (`smtp_user`/`smtp_password` are
+    still the columns Jay fills in) — only the OUTGOING body's key names
+    changed, per `context/process/jay-mailbox-handoff.md`'s CSV contract.
+
+    `email` -> `from_email`; `first_name`+`last_name` -> one `from_name`;
+    `smtp_user` -> `user_name`; `smtp_password` -> `password`; the two
+    ports cast to `int`; `imap_host`/`imap_port` ride through under their
+    own (already-correct) names; `type: "SMTP"` is sent explicitly, matching
+    the documented "Custom SMTP Configuration" example. `max_email_per_day`
+    and `signature` are added only when the row's own `daily_limit`/
+    `signature` cell is present and non-empty — an absent key, never a
+    written-in default, is how a blank cell defers to whatever Smartlead's
+    own default is."""
     body = {
+        "from_name": " ".join(x for x in (row.get("first_name"), row.get("last_name")) if x).strip(),
         "from_email": row.get("email", ""),
-        "first_name": row.get("first_name", ""),
-        "last_name": row.get("last_name", ""),
+        "user_name": row.get("smtp_user", ""),
+        "password": row.get("smtp_password", ""),
         "smtp_host": row.get("smtp_host", ""),
         "smtp_port": int(row.get("smtp_port")),
-        "smtp_user": row.get("smtp_user", ""),
-        "smtp_password": row.get("smtp_password", ""),
         "imap_host": row.get("imap_host", ""),
         "imap_port": int(row.get("imap_port")),
-        "imap_user": row.get("imap_user", ""),
-        "imap_password": row.get("imap_password", ""),
+        "type": "SMTP",
     }
     daily_limit = row.get("daily_limit")
     if daily_limit not in (None, ""):
@@ -650,6 +694,12 @@ def cmd_connect(csv_path: str, *, apply_: bool = False, label: str | None = None
         problem = row_problem(row)
         if problem is not None:
             cred_stage.stop(rid, "fleet:missing_credentials", detail=problem)
+            continue
+        if imap_mismatch(row):
+            cred_stage.stop(rid, "fleet:imap_user_differs",
+                            detail="smtp_user/smtp_password and imap_user/imap_password "
+                                   "differ; Smartlead's documented save body has no "
+                                   "confirmed separate IMAP credential field")
             continue
         if email.lower() in existing:
             cred_stage.stop(rid, "fleet:already_connected", detail="")

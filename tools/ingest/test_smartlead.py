@@ -662,6 +662,24 @@ def test_account_remap():
     check("account 14 LIST-shaped bcc parses the same as the comma-string one",
           a14.bcc, ("crm@naironai.com",))
 
+    # `fleet.credentials_body` (verified 2026-09-17 against Smartlead's own
+    # docs) sends a single `from_name` string, never `first_name`/
+    # `last_name` — no documented Smartlead account shape carries those two
+    # fields at all. `to_account` must read `from_name` back when there's
+    # no first/last pair to prefer, so a mailbox this repo just created
+    # doesn't read as sender-name-less the moment it comes back off a GET.
+    from_name_only = {"id": 99, "from_email": "solo@nairon-pm.com",
+                      "from_name": "Solo Sender", "is_suspended": False}
+    a_solo = to_account(from_name_only)
+    check("to_account falls back to from_name when first/last are absent",
+          a_solo.from_name, "Solo Sender")
+
+    first_last_wins = {"id": 98, "from_email": "both@nairon-pm.com",
+                       "from_name": "Should Not Win", "first_name": "Real", "last_name": "Name"}
+    a_both = to_account(first_last_wins)
+    check("a real first+last pair still wins over from_name when both are present",
+          a_both.from_name, "Real Name")
+
     warmup = fx("warmup_stats.json")
     a11w = to_account(by_id[11], warmup)
     ws = a11w.raw.get("warmup_stats")

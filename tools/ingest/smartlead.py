@@ -371,8 +371,18 @@ def to_account(raw: dict, warmup: dict | None = None) -> Account:
     first, last = raw.get("first_name"), raw.get("last_name")
     # An EMPTY from_name reads as None; a bare local part like "sales"
     # reads as "sales" — judge_campaign's sender-name sub-check (design
-    # §2.3) tests exactly these two shapes.
+    # §2.3) tests exactly these two shapes. `first_name`/`last_name` never
+    # appear in any documented Smartlead account shape (verified 2026-09-17
+    # — see `fleet.credentials_body`'s docstring); Smartlead's own field is
+    # the single `from_name` string, which `credentials_body` now sends and
+    # `to_account` must read back. Older fixtures built around a first/last
+    # pair keep working unchanged — that shape wins when present, `from_name`
+    # is only the fallback.
     from_name = " ".join(x for x in (first, last) if x).strip() or None
+    if not from_name:
+        explicit = raw.get("from_name")
+        if isinstance(explicit, str) and explicit.strip():
+            from_name = explicit.strip()
 
     daily_limit = 0
     for key in ("max_email_per_day", "message_per_day"):

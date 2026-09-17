@@ -478,6 +478,16 @@ FLEET_REASONS = {
         'fleet:missing_credentials',   # a CSV row with no email or an empty required secret
         'fleet:already_connected',     # the address is already in provider.accounts()
         'fleet:duplicate_email',       # the same email appears twice in one CSV
+        'fleet:imap_user_differs',     # smtp_user/imap_user (or their passwords) differ — see
+                                        # fleet.imap_mismatch's docstring: Smartlead's documented
+                                        # POST /email-accounts/save body has no CONFIRMED separate
+                                        # IMAP credential field (verified 2026-09-17 against
+                                        # api.smartlead.ai/api-reference/email-accounts/add-smtp,
+                                        # api.smartlead.ai/quickstart, and the readme.io/OpenAPI
+                                        # mirrors — every worked example sends ONE user_name/
+                                        # password pair for both protocols), so a row that
+                                        # genuinely needs a different IMAP login is stopped
+                                        # rather than guessed at.
     }),
     'connect': frozenset({
         'fleet:connect_failed',        # save_smtp_account raised; vendor text kept verbatim
