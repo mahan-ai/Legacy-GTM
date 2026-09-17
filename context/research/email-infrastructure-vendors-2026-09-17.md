@@ -1085,3 +1085,10 @@ and can outlast the 30-day transfer window.
     want to know a mailbox is down before a campaign stalls, that monitoring is
     ours to own regardless of vendor. InboxKit's InfraGuard is the only bundled
     answer and is worth testing on its merits during the pilot.
+
+## Addendum (2026-09-17 19:58): InboxKit MCP, read live with the account key
+
+- 74 MCP tools: domains (search, availability with price and ban status, register .com/.net/.org/.shop at $12.50 with $15 renewal, DNS records, nameservers, forwarding), Cloudflare connect by API credentials, mailboxes (buy, status, signature, forwarding on Google only, Microsoft consent and client-id requests), sequencer integrations and export, warm-up add-on, inbox placement tests, InfraGuard monitoring, pre-warmed inventory, billing and wallet, health and bounce insights.
+- Pricing seen: Professional plan $372 a year with 10 Google slots, add-on mailboxes $3.10 a month (Google) and $5 (Microsoft); wallet credits at 3 credits per mailbox on either platform (credit price not exposed by the API). Account today: 0 credits, no plan, one auto-created workspace.
+- Workspace and Microsoft 365 availability confirmed for getnairon.com, naironhq.com, naironteam.com. Pre-warmed inventory is random-name .co domains: not for us.
+- The sequencer "add" action wants a Smartlead username and password, not an API key: we do not hand a vendor our Smartlead login; the connect stays on our fleet tool through the credentials export.
