@@ -1,0 +1,20 @@
+{
+ "getnairon.com": {
+  "before": "v=DMARC1; p=reject; pct=100; rua=mailto:dmarcrua@getnairon.c",
+  "after": "v=DMARC1; p=none; pct=100; rua=mailto:dmarcrua@getnairon.com",
+  "ok": true,
+  "errors": []
+ },
+ "naironhq.com": {
+  "before": "v=DMARC1; p=reject; pct=100; rua=mailto:domainreports@nairon",
+  "after": "v=DMARC1; p=none; pct=100; rua=mailto:domainreports@naironhq",
+  "ok": true,
+  "errors": []
+ },
+ "naironteam.com": {
+  "before": "v=DMARC1; p=reject; pct=100; rua=mailto:dmarcintel@nairontea",
+  "after": "v=DMARC1; p=none; pct=100; rua=mailto:dmarcintel@naironteam.",
+  "ok": true,
+  "errors": []
+ }
+}

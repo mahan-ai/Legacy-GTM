@@ -1,0 +1,185 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-09-17-pilot-connect-apply",
+ "label": "pilot-connect-apply",
+ "started": "2026-09-17T20:02:14Z",
+ "ended": "2026-09-17T20:02:20Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "credentials",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "connect",
+   "input": "credentials",
+   "arrived": 13,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "luka@getnairon.com",
+     "reason": "fleet:connect_failed",
+     "detail": "smartlead POST https://server.smartlead.ai/api/v1/email-accounts/save?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"warmup_enabled\\\" is required\",\"validation\":{\"source\":\"body\",\"keys\":[\"warmup_enabled\"]}}"
+    },
+    {
+     "id": "luka.eric@getnairon.com",
+     "reason": "fleet:connect_failed",
+     "detail": "smartlead POST https://server.smartlead.ai/api/v1/email-accounts/save?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"warmup_enabled\\\" is required\",\"validation\":{\"source\":\"body\",\"keys\":[\"warmup_enabled\"]}}"
+    },
+    {
+     "id": "lukaeric@getnairon.com",
+     "reason": "fleet:connect_failed",
+     "detail": "smartlead POST https://server.smartlead.ai/api/v1/email-accounts/save?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"warmup_enabled\\\" is required\",\"validation\":{\"source\":\"body\",\"keys\":[\"warmup_enabled\"]}}"
+    },
+    {
+     "id": "l.eric@getnairon.com",
+     "reason": "fleet:connect_failed",
+     "detail": "smartlead POST https://server.smartlead.ai/api/v1/email-accounts/save?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"warmup_enabled\\\" is required\",\"validation\":{\"source\":\"body\",\"keys\":[\"warmup_enabled\"]}}"
+    },
+    {
+     "id": "luka.e@getnairon.com",
+     "reason": "fleet:connect_failed",
+     "detail": "smartlead POST https://server.smartlead.ai/api/v1/email-accounts/save?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"warmup_enabled\\\" is required\",\"validation\":{\"source\":\"body\",\"keys\":[\"warmup_enabled\"]}}"
+    },
+    {
+     "id": "luka@naironhq.com",
+     "reason": "fleet:connect_failed",
+     "detail": "smartlead POST https://server.smartlead.ai/api/v1/email-accounts/save?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"warmup_enabled\\\" is required\",\"validation\":{\"source\":\"body\",\"keys\":[\"warmup_enabled\"]}}"
+    },
+    {
+     "id": "luka.eric@naironhq.com",
+     "reason": "fleet:connect_failed",
+     "detail": "smartlead POST https://server.smartlead.ai/api/v1/email-accounts/save?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"warmup_enabled\\\" is required\",\"validation\":{\"source\":\"body\",\"keys\":[\"warmup_enabled\"]}}"
+    },
+    {
+     "id": "lukaeric@naironhq.com",
+     "reason": "fleet:connect_failed",
+     "detail": "smartlead POST https://server.smartlead.ai/api/v1/email-accounts/save?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"warmup_enabled\\\" is required\",\"validation\":{\"source\":\"body\",\"keys\":[\"warmup_enabled\"]}}"
+    },
+    {
+     "id": "l.eric@naironhq.com",
+     "reason": "fleet:connect_failed",
+     "detail": "smartlead POST https://server.smartlead.ai/api/v1/email-accounts/save?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"warmup_enabled\\\" is required\",\"validation\":{\"source\":\"body\",\"keys\":[\"warmup_enabled\"]}}"
+    },
+    {
+     "id": "luka.e@naironhq.com",
+     "reason": "fleet:connect_failed",
+     "detail": "smartlead POST https://server.smartlead.ai/api/v1/email-accounts/save?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"warmup_enabled\\\" is required\",\"validation\":{\"source\":\"body\",\"keys\":[\"warmup_enabled\"]}}"
+    },
+    {
+     "id": "luka@naironteam.com",
+     "reason": "fleet:connect_failed",
+     "detail": "smartlead POST https://server.smartlead.ai/api/v1/email-accounts/save?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"warmup_enabled\\\" is required\",\"validation\":{\"source\":\"body\",\"keys\":[\"warmup_enabled\"]}}"
+    },
+    {
+     "id": "luka.eric@naironteam.com",
+     "reason": "fleet:connect_failed",
+     "detail": "smartlead POST https://server.smartlead.ai/api/v1/email-accounts/save?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"warmup_enabled\\\" is required\",\"validation\":{\"source\":\"body\",\"keys\":[\"warmup_enabled\"]}}"
+    },
+    {
+     "id": "lukaeric@naironteam.com",
+     "reason": "fleet:connect_failed",
+     "detail": "smartlead POST https://server.smartlead.ai/api/v1/email-accounts/save?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"warmup_enabled\\\" is required\",\"validation\":{\"source\":\"body\",\"keys\":[\"warmup_enabled\"]}}"
+    }
+   ],
+   "flags": [],
+   "seconds": 5.016
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 5.016,
+  "by_stage": {
+   "credentials": 0.0,
+   "connect": 5.016
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "accounts": [
+   {
+    "email": "luka@getnairon.com",
+    "result": "failed",
+    "vendor_message": "smartlead POST https://server.smartlead.ai/api/v1/email-accounts/save?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"warmup_enabled\\\" is required\",\"validation\":{\"source\":\"body\",\"keys\":[\"warmup_enabled\"]}}",
+    "bcc_set": false
+   },
+   {
+    "email": "luka.eric@getnairon.com",
+    "result": "failed",
+    "vendor_message": "smartlead POST https://server.smartlead.ai/api/v1/email-accounts/save?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"warmup_enabled\\\" is required\",\"validation\":{\"source\":\"body\",\"keys\":[\"warmup_enabled\"]}}",
+    "bcc_set": false
+   },
+   {
+    "email": "lukaeric@getnairon.com",
+    "result": "failed",
+    "vendor_message": "smartlead POST https://server.smartlead.ai/api/v1/email-accounts/save?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"warmup_enabled\\\" is required\",\"validation\":{\"source\":\"body\",\"keys\":[\"warmup_enabled\"]}}",
+    "bcc_set": false
+   },
+   {
+    "email": "l.eric@getnairon.com",
+    "result": "failed",
+    "vendor_message": "smartlead POST https://server.smartlead.ai/api/v1/email-accounts/save?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"warmup_enabled\\\" is required\",\"validation\":{\"source\":\"body\",\"keys\":[\"warmup_enabled\"]}}",
+    "bcc_set": false
+   },
+   {
+    "email": "luka.e@getnairon.com",
+    "result": "failed",
+    "vendor_message": "smartlead POST https://server.smartlead.ai/api/v1/email-accounts/save?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"warmup_enabled\\\" is required\",\"validation\":{\"source\":\"body\",\"keys\":[\"warmup_enabled\"]}}",
+    "bcc_set": false
+   },
+   {
+    "email": "luka@naironhq.com",
+    "result": "failed",
+    "vendor_message": "smartlead POST https://server.smartlead.ai/api/v1/email-accounts/save?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"warmup_enabled\\\" is required\",\"validation\":{\"source\":\"body\",\"keys\":[\"warmup_enabled\"]}}",
+    "bcc_set": false
+   },
+   {
+    "email": "luka.eric@naironhq.com",
+    "result": "failed",
+    "vendor_message": "smartlead POST https://server.smartlead.ai/api/v1/email-accounts/save?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"warmup_enabled\\\" is required\",\"validation\":{\"source\":\"body\",\"keys\":[\"warmup_enabled\"]}}",
+    "bcc_set": false
+   },
+   {
+    "email": "lukaeric@naironhq.com",
+    "result": "failed",
+    "vendor_message": "smartlead POST https://server.smartlead.ai/api/v1/email-accounts/save?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"warmup_enabled\\\" is required\",\"validation\":{\"source\":\"body\",\"keys\":[\"warmup_enabled\"]}}",
+    "bcc_set": false
+   },
+   {
+    "email": "l.eric@naironhq.com",
+    "result": "failed",
+    "vendor_message": "smartlead POST https://server.smartlead.ai/api/v1/email-accounts/save?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"warmup_enabled\\\" is required\",\"validation\":{\"source\":\"body\",\"keys\":[\"warmup_enabled\"]}}",
+    "bcc_set": false
+   },
+   {
+    "email": "luka.e@naironhq.com",
+    "result": "failed",
+    "vendor_message": "smartlead POST https://server.smartlead.ai/api/v1/email-accounts/save?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"warmup_enabled\\\" is required\",\"validation\":{\"source\":\"body\",\"keys\":[\"warmup_enabled\"]}}",
+    "bcc_set": false
+   },
+   {
+    "email": "luka@naironteam.com",
+    "result": "failed",
+    "vendor_message": "smartlead POST https://server.smartlead.ai/api/v1/email-accounts/save?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"warmup_enabled\\\" is required\",\"validation\":{\"source\":\"body\",\"keys\":[\"warmup_enabled\"]}}",
+    "bcc_set": false
+   },
+   {
+    "email": "luka.eric@naironteam.com",
+    "result": "failed",
+    "vendor_message": "smartlead POST https://server.smartlead.ai/api/v1/email-accounts/save?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"warmup_enabled\\\" is required\",\"validation\":{\"source\":\"body\",\"keys\":[\"warmup_enabled\"]}}",
+    "bcc_set": false
+   },
+   {
+    "email": "lukaeric@naironteam.com",
+    "result": "failed",
+    "vendor_message": "smartlead POST https://server.smartlead.ai/api/v1/email-accounts/save?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"warmup_enabled\\\" is required\",\"validation\":{\"source\":\"body\",\"keys\":[\"warmup_enabled\"]}}",
+    "bcc_set": false
+   }
+  ]
+ }
+}

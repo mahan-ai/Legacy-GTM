@@ -1,0 +1,46 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-09-17-pilot-active",
+ "label": "pilot-active",
+ "started": "2026-09-17T20:01:44Z",
+ "ended": "2026-09-17T20:01:59Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "mailboxes",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "credentials",
+   "input": "mailboxes",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [],
+   "seconds": 13.594
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 13.594,
+  "by_stage": {
+   "mailboxes": 0.0,
+   "credentials": 13.594
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "workspace_status_filter": "active",
+  "listed": 13,
+  "mailboxes_passed": 13,
+  "credentials_passed": 13,
+  "written": 13,
+  "out_path": "tools/ingest/fleet_credentials.csv",
+  "dry_run": false
+ }
+}
