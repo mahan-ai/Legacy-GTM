@@ -1,0 +1,44 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-09-17-repro",
+ "label": "repro",
+ "started": "2026-09-17T03:43:30Z",
+ "ended": "2026-09-17T03:43:30Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "seats",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "seat_quorum",
+     "reason": "prep:seat_missing",
+     "detail": "0 of 0 usable LinkedIn seats connected, need >= 2. Cross-check by hand in the HeyReach UI (LinkedIn Accounts panel) before concluding the seats are gone: on 2026-09-16, li_account/GetAll returned 0 while seat 210622 was still attributed on the campaign and the inbox with authIsValid: true (research \u00a73/\u00a78) \u2014 a zero count here may be the same read gap, not a real zero."
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "seats": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "seats": [],
+  "summary": {
+   "connected": 0,
+   "total": 0,
+   "required": 2,
+   "ready": false,
+   "campaign_ids": [],
+   "error": ""
+  }
+ }
+}

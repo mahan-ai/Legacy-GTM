@@ -23,17 +23,37 @@ SendingProvider" is now ONE PER ERA, never one shared client for every id.
 A Smartlead numeric id and an Instantly hash id are never valid keys into
 the other vendor's API — `_build_slug_providers`/`_resolve_campaigns` route
 each id to the client for the column it actually came from
-(`_SLUG_PROVIDER_NAME`), so a Smartlead-configured run still closes
-Instantly-era rows and vice versa. HeyReach has no `SendingProvider` yet
-(open issue below); its column honestly stops at `sweep:campaign_unknown`
-until one exists, rather than silently claiming coverage this module does
-not have.
+(`_SLUG_PROVIDER_NAME`). This was written when HeyReach had no
+`SendingProvider` at all, so its column honestly stopped every row at
+`sweep:campaign_unknown`. WPL4 unit D (below) replaces that with something
+stronger for LinkedIn specifically: not "no client yet", but "no client
+EVER, by design" — a LinkedIn row's close never depends on resolving a
+campaign, whether or not `heyreach.py`'s `HeyReachProvider` exists or is
+ready.
 
 Never invent a default sequence duration. A campaign we cannot read stops
 its rows at `sweep:campaign_unknown` — it does not fall back to the day-8
 figure the podcast/mentorship lanes happen to use; a 1-step sales campaign
 (duration 0) and a 3-step podcast campaign (duration 8) must both close on
 their own numbers.
+
+WPL4 unit D: LinkedIn stragglers, a fixed 21-day horizon, no campaign read.
+A LinkedIn enrollment normally closes on HeyReach's own `campaign_completed`
+webhook (`events.handle_heyreach` -> `apply_event` -> `_campaign_completed`),
+which is why a row the event already closed stops here at `sweep:not_active`
+— this sweep never re-closes it. This sweep is the straggler net for the two
+cases the event never fires for: a connection request that was never
+accepted (no acceptance, no messages, no completion — the lead just goes
+quiet) and a campaign that finishes without ever POSTing the event. Unlike
+every email row, a LinkedIn row's duration is NOT its campaign's own step
+delays: HeyReach's sequence is a branching tree (`conditionalNode`/
+`unconditionalNode`, `context/research/heyreach-api-2026-09-16.md` §6), not
+this module's flat `Step` tuple, and a lead who never accepts the request
+never reaches messages 1–3 at all — there is no single "this campaign takes
+N days" number to read. So a LinkedIn row's close is judged on a fixed
+21-day horizon from `first_sent` alone (`LINKEDIN_HORIZON_DAYS`), never on a
+resolved campaign's steps, and `_resolve_campaigns` never spends a call
+reading one.
 """
 from __future__ import annotations
 
@@ -58,6 +78,28 @@ from .reasons import SWEEP_FLAGS, SWEEP_REASONS
 # window, then a 14-day cooldown").
 REPLY_WINDOW_DAYS = account_state.REPLY_WINDOW_DAYS
 
+# WPL4 unit D. LinkedIn has no per-campaign duration to read (module
+# docstring, above) — every LinkedIn row closes on the SAME fixed horizon
+# from `first_sent`, never on a resolved campaign's own steps.
+LINKEDIN_CHANNEL = "LinkedIn"
+LINKEDIN_HORIZON_DAYS = 21   # decisions.md / 11-linkedin-heyreach.md §1: request + 3 + 7 +
+                             # the 7-day reply window. Also HeyReach's own connection-request
+                             # withdrawal window (research §6, `toBeWithdrawnAfterDays: 21`),
+                             # so a still-pending request is never closed before HeyReach
+                             # itself gives up on it.
+LINKEDIN_SEQUENCE_DAYS = LINKEDIN_HORIZON_DAYS - REPLY_WINDOW_DAYS  # 14, reported as
+                             # `duration_days` so the fact stays consistent with the email
+                             # formula (due = first_sent + duration_days + REPLY_WINDOW_DAYS).
+
+
+def is_linkedin(enrollment: dict) -> bool:
+    """The `channel` select first (dispatch writes it, `01-crm-schema.md`),
+    the `heyreach_campaign_id` column second. Either alone is enough, so a
+    legacy row written before the channel field existed is still judged as
+    LinkedIn."""
+    return (Attio.value(enrollment, "channel") == LINKEDIN_CHANNEL
+            or bool(Attio.value(enrollment, "heyreach_campaign_id")))
+
 # The Smartlead-first, Instantly-second, HeyReach-third order — the sweep
 # closes rows from every era, not just the current provider.
 _CAMPAIGN_ID_SLUGS = (
@@ -69,11 +111,19 @@ _CAMPAIGN_ID_SLUGS = (
 # Smartlead numeric id and an Instantly hash id are never valid keys into
 # the OTHER vendor's API — asking one client for both eras' ids is exactly
 # how every pre-migration row died at `sweep:campaign_unknown` no matter
-# which `SENDING_PROVIDER` the sweep ran under. HeyReach has no
-# `SendingProvider` yet (`tools/ingest/CLAUDE.md`, "OPEN ISSUE"), so its
-# column has no client to resolve against and honestly maps to `None` —
-# those rows still stop at `sweep:campaign_unknown`, for the true reason
-# (no client exists) rather than a wrong one (asked of the wrong vendor).
+# which `SENDING_PROVIDER` the sweep ran under.
+#
+# WPL4 unit D: `heyreach_campaign_id` stays in this map for shape (every
+# slug this module knows about names a provider), but `_resolve_campaigns`
+# below never asks it for anything — a LinkedIn row's close is judged on a
+# fixed 21-day horizon, never a resolved campaign's steps (module
+# docstring), so there is nothing for a HeyReach client to answer here even
+# now that `heyreach.py`/`HeyReachProvider` exist as a sibling package's
+# file. Skipping the slug entirely, rather than building the client and
+# never calling it, is what keeps this sweep from gaining a dependency on
+# that client's readiness (its own test suite is not green yet as of
+# 2026-09-17) and from spending a single call resolving an id whose answer
+# `judge_enrollment` would throw away regardless.
 _SLUG_PROVIDER_NAME = {
     "smartlead_campaign_id": "smartlead",
     "instantly_campaign_id": "instantly",
@@ -131,6 +181,18 @@ def judge_enrollment(enrollment: dict, campaigns: dict[str, Campaign | None],
     `sweep:no_campaign`; that id not resolvable -> `sweep:campaign_unknown`;
     the reply window still open -> `sweep:window_open`; otherwise completed.
 
+    WPL4 unit D: a LinkedIn row (`is_linkedin`) branches right after the
+    `first_sent` check, before the `campaign_id`/`campaigns.get(...)` lookups
+    below even run — see the module docstring for why a per-campaign
+    duration is impossible for this channel. A LinkedIn row with no campaign
+    id on any column still stops `sweep:no_campaign` (the same reason an
+    email row with no id gets, for the same missing fact); otherwise its
+    `duration_days`/`due` are computed from the fixed
+    `LINKEDIN_HORIZON_DAYS`, never a resolved campaign, and it is judged
+    against the same `due >= today` test every other row uses. A LinkedIn
+    row therefore can never stop `sweep:campaign_unknown` — there is no
+    campaign lookup on this path to fail.
+
     Review fix (2026-09-15, medium): "a genuinely ENGAGED reply", not "a
     reply of any kind" as this used to read. `events.apply_event`'s
     `reply_received` branch writes `replied_date`/`replies` on EVERY reply,
@@ -156,10 +218,12 @@ def judge_enrollment(enrollment: dict, campaigns: dict[str, Campaign | None],
     which is a schema change outside a review fix's scope).
     """
     campaign_id = _campaign_id_of(enrollment)
+    linkedin = is_linkedin(enrollment)
     facts: dict = {
         "id": Attio.record_id(enrollment),
         "campaign_id": campaign_id,
         "campaign_name": Attio.value(enrollment, "campaign_name"),
+        "channel": LINKEDIN_CHANNEL if linkedin else None,
         "first_sent": None,
         "due": None,
         "duration_days": None,
@@ -178,6 +242,19 @@ def judge_enrollment(enrollment: dict, campaigns: dict[str, Campaign | None],
     if first_sent is None:
         return False, "sweep:not_sent", facts
     facts["first_sent"] = first_sent
+
+    if linkedin:
+        # WPL4 unit D: no campaign id -> the exact same missing-fact reason
+        # an email row gets; otherwise a fixed horizon, never a campaign
+        # read (module docstring).
+        if not campaign_id:
+            return False, "sweep:no_campaign", facts
+        facts["duration_days"] = LINKEDIN_SEQUENCE_DAYS
+        due = first_sent + timedelta(days=LINKEDIN_HORIZON_DAYS)
+        facts["due"] = due
+        if due >= today:
+            return False, "sweep:window_open", facts
+        return True, None, facts
 
     if not campaign_id:
         return False, "sweep:no_campaign", facts
@@ -231,11 +308,18 @@ def _get_provider(name: str | None, *, dry_run: bool):
 def _build_slug_providers(*, dry_run: bool) -> dict[str, object | None]:
     """One provider client per id column, keyed by the slug it belongs to
     (`_SLUG_PROVIDER_NAME`) — built once per run, never per row or per id.
-    A name `_get_provider` cannot build (`ProviderError`: HeyReach has no
-    `SendingProvider` yet) maps to `None` rather than failing the whole
-    sweep; `_resolve_campaigns` already treats a `None` provider as "every
-    id on this column resolves to `sweep:campaign_unknown`", which is the
-    honest outcome until WP15 or later gives HeyReach a real client."""
+    A name `_get_provider` cannot build (`ProviderError`) maps to `None`
+    rather than failing the whole sweep; `_resolve_campaigns` treats a
+    `None` provider as "every id on this column resolves to
+    `sweep:campaign_unknown`" for the columns it actually reads.
+
+    WPL4 unit D: whatever this returns for `heyreach_campaign_id` — a real
+    `HeyReachProvider`, or `None` if one couldn't be built — is moot.
+    `_resolve_campaigns` skips that slug before it ever looks at
+    `slug_providers`, so building (or failing to build) a HeyReach client
+    here has zero effect on any LinkedIn row's outcome; this function keeps
+    trying anyway only because iterating `_SLUG_PROVIDER_NAME` uniformly is
+    simpler than special-casing one key out of a three-entry dict."""
     out: dict[str, object | None] = {}
     for slug, name in _SLUG_PROVIDER_NAME.items():
         try:
@@ -261,10 +345,20 @@ def _resolve_campaigns(enrollments: list[dict],
     ids to `None` without a call. A read that raises is caught per id and
     stored as `None`, same as before: `judge_enrollment` already treats
     that identically to "not found" (`sweep:campaign_unknown`), never a
-    crashed run."""
+    crashed run.
+
+    WPL4 unit D: `heyreach_campaign_id` is skipped here entirely, never
+    added to `candidates` — LinkedIn never needs a campaign read (module
+    docstring, `is_linkedin`'s branch in `judge_enrollment`), so this
+    function spends no call resolving one and gains no dependency on
+    whatever HeyReach client `slug_providers` happens to hold at run time
+    (built or not, healthy or not — WPL1's own client is a sibling
+    package's file and this sweep never waits on its readiness)."""
     candidates: dict[str, set[str]] = {slug: set() for slug in _CAMPAIGN_ID_SLUGS}
     for enrollment in enrollments:
         for slug in _CAMPAIGN_ID_SLUGS:
+            if slug == "heyreach_campaign_id":
+                continue  # LinkedIn never needs a campaign read — see above
             value = Attio.value(enrollment, slug)
             if value:
                 candidates[slug].add(str(value))
@@ -400,6 +494,17 @@ def _load_fixture_enrollments() -> list[dict]:
         return json.load(f)
 
 
+def _load_fixture_linkedin_enrollments() -> list[dict]:
+    """WPL4 unit D's own fixture — deliberately NOT under `fixtures/smartlead/`
+    (that directory is WP14's, untouched by this unit): one file at
+    `fixtures/wpl4-sweep-linkedin-enrollments.json`, loaded alongside the
+    smartlead fixture in `selftest()`, never merged into it on disk."""
+    path = os.path.join(os.path.dirname(__file__), "fixtures",
+                         "wpl4-sweep-linkedin-enrollments.json")
+    with open(path) as f:
+        return json.load(f)
+
+
 class _FakeSweepAttio:
     """No network, duck-typed like `Attio`. `merge` mirrors the real
     dry-run guard (`_FakeEventsAttio`'s precedent in events.py) so a dry
@@ -454,20 +559,38 @@ EXPECTED_STOPS = {
     "enr-bounced": "sweep:not_active",
     "enr-no-campaign": "sweep:no_campaign",
     "enr-unknown-camp": "sweep:campaign_unknown",
+    # WPL4 unit D: the LinkedIn horizon, `fixtures/wpl4-sweep-linkedin-
+    # enrollments.json`. A LinkedIn row can never stop `sweep:campaign_
+    # unknown` (no campaign lookup on this path) — that reason has no
+    # LinkedIn row here on purpose.
+    "enr-li-open": "sweep:window_open",       # 10 days back, horizon is 21 not 7
+    "enr-li-boundary": "sweep:window_open",   # due == today, the existing due >= today strictness
+    "enr-li-channel-only": "sweep:no_campaign",       # channel says LinkedIn, no id on any column
+    "enr-li-closed-by-event": "sweep:not_active",     # the webhook already closed it
+    "enr-li-interested": "sweep:replied",             # a genuinely ENGAGED interest_status
 }
 EXPECTED_COMPLETED = {"enr-3step-due", "enr-1step-due", "enr-legacy-inst", "enr-no-company",
-                       "enr-replied-date", "enr-replies-count"}
+                       "enr-replied-date", "enr-replies-count",
+                       # WPL4 unit D: completed on the id column alone (enr-li-no-channel-field
+                       # carries no `channel` value at all) and on the fixed 21-day horizon
+                       # (enr-li-due, 26 days back).
+                       "enr-li-due", "enr-li-no-channel-field"}
 
 
 def selftest() -> list[str]:
     """Fixture tier, no network: the 14 enrollments in
     `fixtures/smartlead/wp14-sweep-enrollments.json` against the 3
     campaigns in `wp14-sweep-campaigns.json`, one row per known stop
-    reason plus the four completions design section 2.6 asks for."""
+    reason plus the four completions design section 2.6 asks for, PLUS
+    (WPL4 unit D) the 7 LinkedIn rows in
+    `fixtures/wpl4-sweep-linkedin-enrollments.json`, loaded alongside — a
+    separate file, never merged into WP14's fixture on disk — judged
+    against the same `today`, exercising the fixed 21-day horizon rather
+    than any campaign's own steps."""
     failures: list[str] = []
     today = date(2026, 9, 15)
     campaigns = _load_fixture_campaigns()
-    enrollments = _load_fixture_enrollments()
+    enrollments = _load_fixture_enrollments() + _load_fixture_linkedin_enrollments()
 
     print("sequence_duration_days")
     _check("3-step podcast [3,5,0] -> 8", sequence_duration_days(campaigns["4001"]) == 8, failures)
@@ -494,12 +617,15 @@ def selftest() -> list[str]:
                             steps=(Step(delay_after_days=0),))
     inst_campaign = Campaign(id="i-4003", name="inst-only", status="active",
                               steps=(Step(delay_after_days=0),))
+    hr_campaign = Campaign(id="hr-1", name="hr-only", status="active",
+                            steps=(Step(delay_after_days=0),))
     fake_sl_provider = _FakeSlugProvider({"4001": sl_campaign})
     fake_inst_provider = _FakeSlugProvider({"i-4003": inst_campaign})
+    fake_hr_provider = _FakeSlugProvider({"hr-1": hr_campaign})
     fake_slug_providers = {
         "smartlead_campaign_id": fake_sl_provider,
         "instantly_campaign_id": fake_inst_provider,
-        "heyreach_campaign_id": None,
+        "heyreach_campaign_id": fake_hr_provider,
     }
     mixed_era_enrollments = [
         {"id": {"record_id": "e-sl"},
@@ -519,10 +645,18 @@ def selftest() -> list[str]:
            "i-4003" not in fake_sl_provider.asked, failures)
     _check("the Instantly provider is never asked for the Smartlead id",
            "4001" not in fake_inst_provider.asked, failures)
-    _check("a HeyReach id with no provider resolves to None, not a crash",
-           mixed_resolved.get("hr-1") is None, failures)
+    # WPL4 unit D: `heyreach_campaign_id` never even reaches `candidates` —
+    # a HeyReach provider given a KNOWN answer for "hr-1" is still never
+    # asked, proving the skip is a genuine short-circuit and not an
+    # accident of a `None` provider. LinkedIn never needs a campaign read.
+    _check("a HeyReach id never resolves through this function at all",
+           "hr-1" not in mixed_resolved, failures)
+    _check("the HeyReach provider is never asked for its own id either — "
+           "the slug is skipped before any provider is consulted",
+           fake_hr_provider.asked == [], failures)
 
-    print("_build_slug_providers: real clients per column, HeyReach honestly None")
+    print("_build_slug_providers: real clients per column, including HeyReach's own "
+          "(unused by _resolve_campaigns, which skips the slug regardless)")
     real_slug_providers = _build_slug_providers(dry_run=True)
     _check("smartlead_campaign_id gets a SmartleadProvider",
            getattr(real_slug_providers.get("smartlead_campaign_id"), "name", None) == "smartlead",
@@ -530,8 +664,11 @@ def selftest() -> list[str]:
     _check("instantly_campaign_id gets an InstantlyProvider",
            getattr(real_slug_providers.get("instantly_campaign_id"), "name", None) == "instantly",
            failures)
-    _check("heyreach_campaign_id is None (no SendingProvider registered for it yet)",
-           real_slug_providers.get("heyreach_campaign_id") is None, failures)
+    _check("heyreach_campaign_id builds fine (or maps to None if it can't) — either way "
+           "irrelevant, since _resolve_campaigns never looks at it",
+           real_slug_providers.get("heyreach_campaign_id") is None
+           or getattr(real_slug_providers.get("heyreach_campaign_id"), "name", None) == "heyreach",
+           failures)
 
     print("judge_enrollment, per row")
     led = Ledger("ingest", vocabulary=SWEEP_REASONS, flag_vocabulary=SWEEP_FLAGS)
@@ -550,10 +687,10 @@ def selftest() -> list[str]:
             expected = EXPECTED_STOPS.get(rid)
             _check(f"{rid} stops {reason} (expected {expected})", reason == expected, failures)
 
-    _check("sweep stage balances 14 = 6 passed + 8 stopped",
-           len(enrollments) == 14 and len(completed_ids) == 6
-           and len(enrollments) == len(completed_ids) + 8, failures)
-    _check("completed set is exactly the 6 named rows", completed_ids == EXPECTED_COMPLETED, failures)
+    _check("sweep stage balances 21 = 8 passed + 13 stopped (14 smartlead-era + 7 LinkedIn)",
+           len(enrollments) == 21 and len(completed_ids) == 8
+           and len(enrollments) == len(completed_ids) + 13, failures)
+    _check("completed set is exactly the 8 named rows", completed_ids == EXPECTED_COMPLETED, failures)
     try:
         sweep_stage.balance()
         sweep_balanced = True
@@ -563,8 +700,48 @@ def selftest() -> list[str]:
 
     print("find_completed_enrollments")
     found = find_completed_enrollments(enrollments, campaigns, today)
-    _check("returns exactly the 6 completed facts dicts",
+    _check("returns exactly the 8 completed facts dicts",
            {f["id"] for f in found} == EXPECTED_COMPLETED, failures)
+
+    print("LinkedIn horizon: the facts a fixed 21-day horizon must produce, exactly")
+    li_by_id = {Attio.record_id(e): e for e in enrollments}
+    _, _, facts_li_due = judge_enrollment(li_by_id["enr-li-due"], campaigns, today)
+    _check("enr-li-due: due = first_sent (2026-08-20) + 21 = 2026-09-10",
+           facts_li_due["due"] == date(2026, 9, 10), failures)
+    _check("enr-li-due: duration_days = 21 - 7 = 14, the same reply-window formula "
+           "email rows use",
+           facts_li_due["duration_days"] == 14, failures)
+    _check("enr-li-due: facts['channel'] == 'LinkedIn'",
+           facts_li_due["channel"] == LINKEDIN_CHANNEL, failures)
+    _, _, facts_li_nc = judge_enrollment(li_by_id["enr-li-no-channel-field"], campaigns, today)
+    _check("enr-li-no-channel-field: completed on the heyreach_campaign_id column alone, "
+           "with no channel value at all — is_linkedin() still says yes",
+           facts_li_nc["channel"] == LINKEDIN_CHANNEL, failures)
+    _, _, facts_li_boundary = judge_enrollment(li_by_id["enr-li-boundary"], campaigns, today)
+    _check("enr-li-boundary: due == today (2026-09-15) itself",
+           facts_li_boundary["due"] == today, failures)
+    _, _, facts_email = judge_enrollment(li_by_id["enr-3step-due"], campaigns, today)
+    _check("an email row's facts['channel'] is None, never 'LinkedIn'",
+           facts_email["channel"] is None, failures)
+
+    print("LinkedIn rows never appear in campaign resolution — no campaign read on this path")
+    li_fixture_campaign = Campaign(id="900001", name="li/podcast/L4/Owner/no-note",
+                                    status="active", steps=(Step(delay_after_days=0),))
+    li_slug_providers = {
+        "smartlead_campaign_id": _FakeSlugProvider({}),
+        "instantly_campaign_id": _FakeSlugProvider({}),
+        "heyreach_campaign_id": _FakeSlugProvider({"900001": li_fixture_campaign}),
+    }
+    li_resolved = _resolve_campaigns(enrollments, li_slug_providers)
+    heyreach_ids_in_fixture = {Attio.value(e, "heyreach_campaign_id") for e in enrollments
+                                if Attio.value(e, "heyreach_campaign_id")}
+    _check("the fixture actually carries HeyReach ids to test against",
+           heyreach_ids_in_fixture == {"900001", "900002"}, failures)
+    _check("none of those ids ever became a key in the resolved campaigns dict",
+           not (heyreach_ids_in_fixture & li_resolved.keys()), failures)
+    _check("the HeyReach slug provider (which COULD have answered '900001') "
+           "was never asked, over the full 21-row fixture set",
+           li_slug_providers["heyreach_campaign_id"].asked == [], failures)
 
     print("an Engaged row is never even reached for a downgrade")
     for rid in ("enr-interested", "enr-meeting"):
@@ -593,7 +770,7 @@ def selftest() -> list[str]:
             close_dry.flag(enrollment, "close:blocked_freeze_kept")
         close_dry.pass_on(enrollment)
     _check("zero merges recorded on the fake Attio", fake_dry.merged == [], failures)
-    _check("close stage balances 6 = 6 passed + 0 stopped", _stage_balanced(close_dry), failures)
+    _check("close stage balances 8 = 8 passed + 0 stopped", _stage_balanced(close_dry), failures)
 
     print("close: apply, one merge fails")
     fail_id = "enr-1step-due"
@@ -622,7 +799,7 @@ def selftest() -> list[str]:
     _check("the failing row stops close:apply_failed",
            any(s.id == fail_id and s.reason == "close:apply_failed" for s in close_live._stopped),
            failures)
-    _check("close stage still balances 6 = 5 passed + 1 stopped", _stage_balanced(close_live), failures)
+    _check("close stage still balances 8 = 7 passed + 1 stopped", _stage_balanced(close_live), failures)
     _check("enr-no-company flagged close:no_company",
            any(f.id == "enr-no-company" and f.reason == "close:no_company"
                for f in close_live._flags), failures)

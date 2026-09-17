@@ -1,0 +1,122 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-09-17-heyreach-smoke-write-2",
+ "label": "heyreach-smoke-write",
+ "started": "2026-09-17T04:06:12Z",
+ "ended": "2026-09-17T04:06:16Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "questions",
+   "arrived": 10,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "q2",
+     "reason": "heyreach:unresolved",
+     "detail": "li_account/GetAll returned 0 seats, but campaign 502268 still names campaignAccountIds=[210622]"
+    },
+    {
+     "id": "q8",
+     "reason": "heyreach:not_attempted",
+     "detail": "customUserFields name/underscore rules need a real lead push, which this smoke's guardrail forbids"
+    },
+    {
+     "id": "q4",
+     "reason": "heyreach:not_attempted",
+     "detail": "campaign create failed: heyreach POST https://api.heyreach.io/api/public/campaign/Create -> 403: {\"errorMessage\":\"You do not have an active subscription. Please check your subscription in the account settings and try again.\"}"
+    },
+    {
+     "id": "q5",
+     "reason": "heyreach:not_attempted",
+     "detail": "campaign create failed: heyreach POST https://api.heyreach.io/api/public/campaign/Create -> 403: {\"errorMessage\":\"You do not have an active subscription. Please check your subscription in the account settings and try again.\"}"
+    },
+    {
+     "id": "q6",
+     "reason": "heyreach:not_attempted",
+     "detail": "campaign create failed: heyreach POST https://api.heyreach.io/api/public/campaign/Create -> 403: {\"errorMessage\":\"You do not have an active subscription. Please check your subscription in the account settings and try again.\"}"
+    },
+    {
+     "id": "q7",
+     "reason": "heyreach:not_attempted",
+     "detail": "campaign create failed: heyreach POST https://api.heyreach.io/api/public/campaign/Create -> 403: {\"errorMessage\":\"You do not have an active subscription. Please check your subscription in the account settings and try again.\"}"
+    },
+    {
+     "id": "q1",
+     "reason": "heyreach:unresolved",
+     "detail": "no rate-limit headers observed on any response this run \u2014 do not hard-code either documented table (60/min vs 300/min org-wide)"
+    }
+   ],
+   "flags": [
+    {
+     "id": "q8",
+     "reason": "heyreach:guardrail_blocked",
+     "detail": "customUserFields name/underscore rules need a real lead push, which this smoke's guardrail forbids"
+    },
+    {
+     "id": "q9",
+     "reason": "heyreach:doc_only",
+     "detail": "HEYREACH_NAME_MAX=50 is enforced in code before any network call; not independently probed against a live 51-character name this run"
+    }
+   ],
+   "seconds": 4.651
+  },
+  {
+   "name": "writes",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "zz-smoke-2026-09-17",
+     "reason": "heyreach:create_failed",
+     "detail": "heyreach POST https://api.heyreach.io/api/public/campaign/Create -> 403: {\"errorMessage\":\"You do not have an active subscription. Please check your subscription in the account settings and try again.\"}"
+    }
+   ],
+   "flags": [],
+   "seconds": 4.651
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 9.302,
+  "by_stage": {
+   "questions": 4.651,
+   "writes": 4.651
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "provider": "heyreach",
+  "answers": {
+   "q2": "li_account/GetAll returned 0 seats, but campaign 502268 still names campaignAccountIds=[210622]",
+   "q3": "campaign 502268: note='' request_delay_after_days=0 messages=[(\"Hey {{FIRST_NAME}}, quick question - what does a permit set + PTO application cost you per job right now? Most installers we talk to are at $200-300 between labor and software. We're currenlty building AI systems that generate code-compliant plan sets from site photos and the proposal, and we're working with 3-4 solar companies this quarter to get that cost down to single digits per job. I can send a 3-min video showing how it works - worth a look?\", 2), ('Hey {{FIRST_NAME}}, wanted to follow up on this - let me know if you want to know more about the program', 3), (\"{{FIRST_NAME}}, wanted to follow up one last time - we've already onboarded a few solar firms this month - want to know if we should keep a spot open for your firm as well.\", 0)] hour_unit_seen=True",
+   "q10": "10 webhook(s); event types=['CAMPAIGN_COMPLETED', 'CONNECTION_REQUEST_ACCEPTED', 'CONNECTION_REQUEST_SENT', 'EVERY_MESSAGE_REPLY_RECEIVED', 'INMAIL_REPLY_RECEIVED', 'INMAIL_SENT', 'LEAD_AUTO_TAGGED_INTERESTED', 'LEAD_AUTO_TAGGED_NOT_INTERESTED', 'LEAD_TAG_UPDATED', 'MESSAGE_SENT']; positive auto-tag registered=True; negative auto-tag registered=True; all scoped to campaignIds=[502268]=True; urls=['https://gtm-ingest.vercel.app/api/webhook?source=heyreach&k=***', 'https://gtm-ingest.vercel.app/api/webhook?source=heyreach&k=***', 'https://gtm-ingest.vercel.app/api/webhook?source=heyreach&k=***', 'https://gtm-ingest.vercel.app/api/webhook?source=heyreach&k=***', 'https://gtm-ingest.vercel.app/api/webhook?source=heyreach&k=***', 'https://gtm-ingest.vercel.app/api/webhook?source=heyreach&k=***', 'https://gtm-ingest.vercel.app/api/webhook?source=heyreach&k=***', 'https://gtm-ingest.vercel.app/api/webhook?source=heyreach&k=***', 'https://gtm-ingest.vercel.app/api/webhook?source=heyreach&k=***', 'https://gtm-ingest.vercel.app/api/webhook?source=heyreach&k=***']",
+   "q8": "NOT ATTEMPTED (customUserFields name/underscore rules need a real lead push, which this smoke's guardrail forbids)",
+   "q9": "HEYREACH_NAME_MAX=50 is enforced in code before any network call; not independently probed against a live 51-character name this run",
+   "q4": "NOT ATTEMPTED (campaign create failed: heyreach POST https://api.heyreach.io/api/public/campaign/Create -> 403: {\"errorMessage\":\"You do not have an active subscription. Please check your subscription in the account settings and try again.\"})",
+   "q5": "NOT ATTEMPTED (campaign create failed: heyreach POST https://api.heyreach.io/api/public/campaign/Create -> 403: {\"errorMessage\":\"You do not have an active subscription. Please check your subscription in the account settings and try again.\"})",
+   "q6": "NOT ATTEMPTED (campaign create failed: heyreach POST https://api.heyreach.io/api/public/campaign/Create -> 403: {\"errorMessage\":\"You do not have an active subscription. Please check your subscription in the account settings and try again.\"})",
+   "q7": "NOT ATTEMPTED (campaign create failed: heyreach POST https://api.heyreach.io/api/public/campaign/Create -> 403: {\"errorMessage\":\"You do not have an active subscription. Please check your subscription in the account settings and try again.\"})",
+   "q1": "no rate-limit headers observed on any response this run \u2014 do not hard-code either documented table (60/min vs 300/min org-wide)"
+  },
+  "seats": [],
+  "campaigns": [
+   {
+    "id": "502268",
+    "name": "Solar Outreach | LinkedIn | MJ",
+    "status": "unhealthy"
+   },
+   {
+    "id": "476623",
+    "name": "Luka - LinkedIn Outreach",
+    "status": "draft"
+   }
+  ],
+  "rate_limit_headers": [],
+  "sequence_body_shape": null,
+  "activate_path": null,
+  "round_trip_ok": false,
+  "delete_ok": false
+ }
+}

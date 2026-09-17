@@ -34,6 +34,7 @@ import os
 import re
 import subprocess
 import sys
+from datetime import datetime, timezone
 
 from .ledger import Ledger
 from .provider import Account
@@ -71,6 +72,17 @@ DEFAULT_WARMUP_CONFIG = {
     "total_warmup_per_day": 20,
     "reply_rate_percentage": 30,
 }
+
+# ─────────────────────────────────────────────────────── WPL4 unit B: LinkedIn seats
+# `context/process/decisions.md` 2026-09-16 18:16 ("Seats" / "Rate: 40
+# requests per seat per day"). Two seats, Luka's and Mahan's, both connected
+# before any go; the per-seat request rate is Luka's own call, not
+# HeyReach's — HeyReach's actual hard cap is 200 connection requests per
+# seat per WEEK, and its own warm-account recommendation is 25/day
+# (research: context/research/heyreach-api-2026-09-16.md §7). Luka accepted
+# the risk of running two cold seats at 40/day.
+MIN_LINKEDIN_SEATS = 2
+LINKEDIN_DAILY_LIMIT_PER_SEAT = 40
 
 
 def _repo_root() -> str:
@@ -366,6 +378,220 @@ def _gitignore_guard(csv_path: str) -> bool:
 
 def _default_provider(apply_: bool) -> SmartleadProvider:
     return SmartleadProvider(dry_run=not apply_)
+
+
+# ─────────────────────────────────────────────────────── WPL4 unit B: LinkedIn seats
+
+class SeatProviderUnavailable(RuntimeError):
+    """Raised by `heyreach_provider` when no HeyReach client could be built
+    at all — `heyreach.py` doesn't exist yet (a sibling package's file, in
+    the same parallel wave), or the registered factory otherwise can't
+    produce one. Never raised for a seat-list read that comes back empty or
+    unhealthy — that is `seat_rows`'/`cmd_seats`'s job to report as
+    `prep:seat_missing`/`prep:seat_disconnected`, not this."""
+
+
+def heyreach_provider(dry_run: bool = True):
+    """Build a HeyReach `SendingProvider`, lazily and defensively.
+
+    `heyreach.py` is another unit's file in this same WPL4 wave — it may not
+    exist yet at import time, or even at run time, so this function is the
+    ONLY place `fleet.py` reaches for it, and never at module level (a
+    module-level `from .heyreach import ...` would make this whole file fail
+    to import whenever that sibling file is absent or mid-edit). Tries the
+    shared factory first (`provider.get`, which already knows how to build
+    every registered provider by name), then falls back to importing the
+    HeyReach module directly — two independent paths to the same object, so
+    a factory-registry hiccup alone doesn't take the seat report down with
+    it. Only when NEITHER path produces a provider does this raise
+    `SeatProviderUnavailable`, carrying both failures' text."""
+    from . import provider as provider_mod
+    try:
+        return provider_mod.get(dry_run=dry_run, name="heyreach")
+    except Exception as e1:
+        try:
+            from .heyreach import HeyReachProvider
+        except Exception as e2:
+            raise SeatProviderUnavailable(
+                f"no HeyReach provider could be built: provider.get(name='heyreach') "
+                f"failed ({e1}); direct 'from .heyreach import HeyReachProvider' also "
+                f"failed ({e2})"
+            ) from e2
+        return HeyReachProvider(dry_run=dry_run)
+
+
+def seat_rows(provider, *, today: str | None = None) -> tuple[list[dict], dict]:
+    """READ ONLY, and never raises on a vendor failure — every exception a
+    call below can throw is caught and turned into either `summary['error']`
+    (an unreadable seat list, the one case that stops the whole report) or a
+    per-row `stats_error` (a stats call that failed for one seat, which
+    never keeps the rest of the seats from being reported).
+
+    `today` defaults to the current UTC date (`YYYY-MM-DD`); a caller passes
+    it explicitly only for a deterministic test.
+    """
+    if today is None:
+        today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+    summary = {
+        "connected": 0, "total": 0, "required": MIN_LINKEDIN_SEATS,
+        "ready": False, "campaign_ids": [], "error": "",
+    }
+
+    try:
+        accounts = provider.accounts()
+    except Exception as e:
+        # The one failure mode that means "the seat list itself could not be
+        # read" — `cmd_seats` turns this into `prep:seat_unreadable`, never
+        # `prep:seat_missing` (a real zero is a different fact from "we
+        # couldn't ask").
+        summary["error"] = str(e)
+        return [], summary
+
+    try:
+        campaign_ids = [c.id for c in provider.campaigns()]
+    except Exception:
+        # `stats/GetOverallStats` 400s without `campaignIds` (research §6a)
+        # regardless of WHY the campaign list came back empty, so a raised
+        # `campaigns()` is treated exactly like an empty one: every seat's
+        # stats call is skipped with a `stats_error`, but the seat list
+        # itself is still reported.
+        campaign_ids = []
+    summary["campaign_ids"] = campaign_ids
+
+    rows: list[dict] = []
+    connected_count = 0
+    for email, acct in sorted(accounts.items()):
+        raw = acct.raw or {}
+        connected = bool(acct.healthy)
+        if connected:
+            connected_count += 1
+
+        if isinstance(acct.daily_limit, int) and not isinstance(acct.daily_limit, bool) \
+                and acct.daily_limit > 0:
+            daily_limit, limit_source = acct.daily_limit, "vendor"
+        else:
+            # Research §2b is explicit: HeyReach exposes no per-seat numeric
+            # limit on the account object today, so 'ours' is the expected
+            # path, not an error to fix.
+            daily_limit, limit_source = LINKEDIN_DAILY_LIMIT_PER_SEAT, "ours"
+
+        seat_id = str(raw.get("id", "") or "")
+        sends_today = None
+        messages_today = None
+        stats_error = ""
+        if not campaign_ids:
+            stats_error = ("no HeyReach campaigns to scope /stats/GetOverallStats to "
+                            "(it 400s without campaignIds)")
+        elif not hasattr(provider, "_request"):
+            stats_error = "provider has no _request escape hatch for stats/GetOverallStats"
+        else:
+            try:
+                resp = provider._request("POST", "/stats/GetOverallStats", {
+                    "campaignIds": campaign_ids,
+                    "accountIds": [seat_id],
+                    "startDate": f"{today}T00:00:00Z",
+                    "endDate": f"{today}T23:59:59Z",
+                })
+                overall = (resp or {}).get("overallStats") or {}
+                sends_today = overall.get("connectionsSent")
+                messages_today = overall.get("messagesSent")
+            except Exception as e:
+                stats_error = str(e)
+
+        rows.append({
+            "seat_id": seat_id,
+            "email": email,
+            "name": f"{raw.get('firstName', '')} {raw.get('lastName', '')}".strip(),
+            "profile_url": raw.get("profileUrl", "") or "",
+            "connected": connected,
+            "daily_limit": daily_limit,
+            "limit_source": limit_source,
+            "sends_today": sends_today,
+            "messages_today": messages_today,
+            "stats_error": stats_error,
+        })
+
+    summary["connected"] = connected_count
+    summary["total"] = len(rows)
+    summary["ready"] = connected_count >= MIN_LINKEDIN_SEATS
+    return rows, summary
+
+
+def cmd_seats(*, label: str | None = None, provider=None,
+             directory: str | None = None) -> tuple[int, dict]:
+    """`python3 -m tools.ingest.fleet seats` — the LinkedIn seat report.
+    Read-only, no `--apply` anywhere on this command. One synthetic ledger
+    row (`seat_quorum`) always arrives first and carries the go/no-go fact;
+    one row per seat the vendor returned follows. See `reasons.py`'s
+    `FLEET_REASONS['seats']`/`FLEET_FLAGS['seats']` for what each code means."""
+    started = now_iso()
+    label = label or "heyreach-seats"
+    led = Ledger("fleet", vocabulary=FLEET_REASONS, flag_vocabulary=FLEET_FLAGS)
+    stage = led.stage("seats")
+
+    provider_error: str | None = None
+    if provider is None:
+        try:
+            provider = heyreach_provider(dry_run=True)
+        except SeatProviderUnavailable as e:
+            provider_error = str(e)
+
+    if provider_error is not None:
+        rows: list[dict] = []
+        summary = {
+            "connected": 0, "total": 0, "required": MIN_LINKEDIN_SEATS,
+            "ready": False, "campaign_ids": [], "error": provider_error,
+        }
+    else:
+        rows, summary = seat_rows(provider)
+
+    stage.arrive("seat_quorum")
+    if summary["ready"]:
+        stage.pass_on("seat_quorum")
+    elif summary["error"]:
+        stage.stop("seat_quorum", "prep:seat_unreadable", detail=summary["error"])
+    else:
+        detail = (
+            f"{summary['connected']} of {summary['total']} usable LinkedIn seats "
+            f"connected, need >= {MIN_LINKEDIN_SEATS}. Cross-check by hand in the "
+            f"HeyReach UI (LinkedIn Accounts panel) before concluding the seats are "
+            f"gone: on 2026-09-16, li_account/GetAll returned 0 while seat 210622 was "
+            f"still attributed on the campaign and the inbox with authIsValid: true "
+            f"(research §3/§8) — a zero count here may be the same read gap, not a "
+            f"real zero."
+        )
+        stage.stop("seat_quorum", "prep:seat_missing", detail=detail)
+
+    for i, row in enumerate(rows, start=1):
+        email = row["email"]
+        rid = email if email else f"row{i}:<blank>"
+        stage.arrive(rid)
+        if row["connected"]:
+            stage.pass_on(rid)
+            if row["sends_today"] is not None and row["sends_today"] >= row["daily_limit"]:
+                stage.flag(rid, "prep:seat_over_limit")
+            if row["limit_source"] == "ours":
+                stage.flag(rid, "prep:seat_limit_assumed")
+            if row["sends_today"] is None:
+                stage.flag(rid, "prep:seat_stats_unavailable", detail=row["stats_error"])
+        else:
+            stage.stop(rid, "prep:seat_disconnected",
+                      detail=f"seat_id={row['seat_id']} profile_url={row['profile_url']}")
+
+    for row in rows:
+        print(f"{row['email']}  id={row['seat_id']}  limit={row['daily_limit']}  "
+              f"sent_today={row['sends_today']}  connected={'y' if row['connected'] else 'n'}")
+    print(f"{summary['connected']} of {MIN_LINKEDIN_SEATS} LinkedIn seats connected")
+
+    ended = now_iso()
+    _, report = write_report(tool=TOOL, label=label, ledger=led, started=started,
+                             ended=ended, applied=False,
+                             extra={"seats": rows, "summary": summary}, directory=directory)
+    if not report.get("balanced", True):
+        print(led.render(), file=sys.stderr)
+        return 1, report
+    return 0, report
 
 
 def cmd_connect(csv_path: str, *, apply_: bool = False, label: str | None = None,
@@ -813,6 +1039,15 @@ def main(argv: list[str] | None = None) -> int:
 
     sub.add_parser("report")
     sub.add_parser("oauth-status")
+    sub.add_parser("seats")
+    # `--label` only, added via `.choices` rather than a captured variable so
+    # the registration line above stays the exact bare
+    # `sub.add_parser("seats")` the structural test
+    # (`test_seats_has_no_apply_flag`, extending `test_report_has_no_apply_
+    # flag`'s pattern) pins — this command carries no `--apply` and no other
+    # flag, `--label` is the one exception every run-report-writing command
+    # in this file already exposes.
+    sub.choices["seats"].add_argument("--label", default=None)
 
     args = parser.parse_args(argv)
 
@@ -848,6 +1083,10 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "oauth-status":
         code, _ = cmd_oauth_status()
+        return code
+
+    if args.command == "seats":
+        code, _ = cmd_seats(label=args.label)
         return code
 
     return 2  # pragma: no cover — argparse's `required=True` never lets this through

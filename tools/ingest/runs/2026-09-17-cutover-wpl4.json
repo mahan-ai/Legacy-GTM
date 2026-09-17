@@ -1,0 +1,183 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-09-17-cutover-wpl4",
+ "label": "cutover-wpl4",
+ "started": "2026-09-17T03:27:14Z",
+ "ended": "2026-09-17T03:28:12Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "checklist",
+   "arrived": 15,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "Routing: 35/35 tab rows are one correctly named campaign",
+     "reason": "cutover:blocked_jay",
+     "detail": "routing 35/35; configured 0/35 (check:not_configured x35)"
+    },
+    {
+     "id": "Fleet: mailboxes pool-ready with BCC",
+     "reason": "cutover:blocked_jay",
+     "detail": "0 of 0 mailboxes pool-ready with BCC (need >= 10)"
+    },
+    {
+     "id": "SLACK_WEBHOOK_URL set (.env and the Lambda)",
+     "reason": "cutover:blocked_luka",
+     "detail": "SLACK_WEBHOOK_URL not set in .env \u2014 create at api.slack.com/apps -> Incoming Webhooks"
+    },
+    {
+     "id": "Cutover go recorded in loop-ledger.md",
+     "reason": "cutover:blocked_luka",
+     "detail": "no loop-ledger.md line dated 2026-09-17 recording the cutover go"
+    },
+    {
+     "id": "Mailbox warmup age (>= 14 days)",
+     "reason": "cutover:blocked_jay",
+     "detail": "0 of 0 mailboxes have >= 14 days warmup; no warmup stats available"
+    },
+    {
+     "id": "LinkedIn seats connected (>= 2)",
+     "reason": "cutover:blocked_luka",
+     "detail": "0 of 2 LinkedIn seats connected \u2014 only Luka and Mahan can connect their own LinkedIn accounts in HeyReach. li_account/GetAll read 0 on 2026-09-16 while seat 210622 was still attributed on the campaign and in the inbox with authIsValid: true, so a zero here is cross-checked by hand in the HeyReach UI before it is believed."
+    },
+    {
+     "id": "LinkedIn routing: 8/8 tab rows are one HeyReach campaign with an id in column M",
+     "reason": "cutover:failing",
+     "detail": "routing 0/8; configured 0/8 (check:missing_id x8)"
+    },
+    {
+     "id": "HeyReach webhooks registered (incl. both auto-tag events)",
+     "reason": "cutover:blocked_orchestrator",
+     "detail": "missing required event(s): LEAD_AUTO_TAGGED_NEGATIVE, LEAD_AUTO_TAGGED_POSITIVE; scoped to a campaign id list instead of account-wide: CAMPAIGN_COMPLETED -> [502268]; CONNECTION_REQUEST_ACCEPTED -> [502268]; CONNECTION_REQUEST_SENT -> [502268]; EVERY_MESSAGE_REPLY_RECEIVED -> [502268]; LEAD_TAG_UPDATED -> [502268]; MESSAGE_SENT -> [502268]"
+    },
+    {
+     "id": "Planner LinkedIn block present with today's P",
+     "reason": "cutover:blocked_orchestrator",
+     "detail": "all 4 LinkedIn rows present but none has P > 0 today: Podcast LinkedIn -> 0, Mentorship LinkedIn -> 0, Sales LinkedIn -> 0, Content LinkedIn -> 0"
+    },
+    {
+     "id": "LinkedIn go recorded in loop-ledger.md",
+     "reason": "cutover:blocked_luka",
+     "detail": "no loop-ledger.md line dated 2026-09-17 recording the LinkedIn go \u2014 canonical row: | 2026-09-17 | linkedin go recorded | pilot, 10 connection requests, HeyReach | Luka |"
+    }
+   ],
+   "flags": [
+    {
+     "id": "Webhook subscription live with real deliveries",
+     "reason": "cutover:unverified",
+     "detail": "webhook 855794 configured correctly (url https://gtm-ingest.vercel.app/api/webhook?source=smartlead&k=***) but 0 deliveries in the last 24h \u2014 no traffic yet"
+    }
+   ],
+   "seconds": 58.389
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 58.389,
+  "by_stage": {
+   "checklist": 58.389
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "checklist": [
+   {
+    "item": "SENDING_PROVIDER=smartlead in .env and the Lambda",
+    "channel": "email",
+    "status": "ok",
+    "detail": "SENDING_PROVIDER=smartlead in both .env and the Lambda"
+   },
+   {
+    "item": "Attio schema: 0 missing",
+    "channel": "both",
+    "status": "ok",
+    "detail": "12 attributes, 26 options present, 0 missing"
+   },
+   {
+    "item": "Routing: 35/35 tab rows are one correctly named campaign",
+    "channel": "email",
+    "status": "blocked_jay",
+    "detail": "routing 35/35; configured 0/35 (check:not_configured x35)"
+   },
+   {
+    "item": "Fleet: mailboxes pool-ready with BCC",
+    "channel": "email",
+    "status": "blocked_jay",
+    "detail": "0 of 0 mailboxes pool-ready with BCC (need >= 10)"
+   },
+   {
+    "item": "Webhook subscription live with real deliveries",
+    "channel": "email",
+    "status": "unverified",
+    "detail": "webhook 855794 configured correctly (url https://gtm-ingest.vercel.app/api/webhook?source=smartlead&k=***) but 0 deliveries in the last 24h \u2014 no traffic yet"
+   },
+   {
+    "item": "sweep_completed scheduled",
+    "channel": "both",
+    "status": "ok",
+    "detail": "daily-loop step 0"
+   },
+   {
+    "item": "Instantly export archived",
+    "channel": "email",
+    "status": "ok",
+    "detail": "14 files archived in /Users/lukaeric/.superset/projects/gtm-hub/context/research/data/instantly-exports/_manifest.json"
+   },
+   {
+    "item": "SLACK_WEBHOOK_URL set (.env and the Lambda)",
+    "channel": "email",
+    "status": "blocked_luka",
+    "detail": "SLACK_WEBHOOK_URL not set in .env \u2014 create at api.slack.com/apps -> Incoming Webhooks"
+   },
+   {
+    "item": "Cutover go recorded in loop-ledger.md",
+    "channel": "email",
+    "status": "blocked_luka",
+    "detail": "no loop-ledger.md line dated 2026-09-17 recording the cutover go"
+   },
+   {
+    "item": "Mailbox warmup age (>= 14 days)",
+    "channel": "email",
+    "status": "blocked_jay",
+    "detail": "0 of 0 mailboxes have >= 14 days warmup; no warmup stats available"
+   },
+   {
+    "item": "LinkedIn seats connected (>= 2)",
+    "channel": "linkedin",
+    "status": "blocked_luka",
+    "detail": "0 of 2 LinkedIn seats connected \u2014 only Luka and Mahan can connect their own LinkedIn accounts in HeyReach. li_account/GetAll read 0 on 2026-09-16 while seat 210622 was still attributed on the campaign and in the inbox with authIsValid: true, so a zero here is cross-checked by hand in the HeyReach UI before it is believed."
+   },
+   {
+    "item": "LinkedIn routing: 8/8 tab rows are one HeyReach campaign with an id in column M",
+    "channel": "linkedin",
+    "status": "failing",
+    "detail": "routing 0/8; configured 0/8 (check:missing_id x8)"
+   },
+   {
+    "item": "HeyReach webhooks registered (incl. both auto-tag events)",
+    "channel": "linkedin",
+    "status": "blocked_orchestrator",
+    "detail": "missing required event(s): LEAD_AUTO_TAGGED_NEGATIVE, LEAD_AUTO_TAGGED_POSITIVE; scoped to a campaign id list instead of account-wide: CAMPAIGN_COMPLETED -> [502268]; CONNECTION_REQUEST_ACCEPTED -> [502268]; CONNECTION_REQUEST_SENT -> [502268]; EVERY_MESSAGE_REPLY_RECEIVED -> [502268]; LEAD_TAG_UPDATED -> [502268]; MESSAGE_SENT -> [502268]"
+   },
+   {
+    "item": "Planner LinkedIn block present with today's P",
+    "channel": "linkedin",
+    "status": "blocked_orchestrator",
+    "detail": "all 4 LinkedIn rows present but none has P > 0 today: Podcast LinkedIn -> 0, Mentorship LinkedIn -> 0, Sales LinkedIn -> 0, Content LinkedIn -> 0"
+   },
+   {
+    "item": "LinkedIn go recorded in loop-ledger.md",
+    "channel": "linkedin",
+    "status": "blocked_luka",
+    "detail": "no loop-ledger.md line dated 2026-09-17 recording the LinkedIn go \u2014 canonical row: | 2026-09-17 | linkedin go recorded | pilot, 10 connection requests, HeyReach | Luka |"
+   }
+  ]
+ },
+ "go": false,
+ "go_by_channel": {
+  "email": false,
+  "linkedin": false
+ }
+}
