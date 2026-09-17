@@ -1,0 +1,102 @@
+[
+  {
+    "id": "F1",
+    "severity": "major",
+    "section": "PRD §3.2, §6.2; §13.3 G14",
+    "claim": "Pushing suppression on dispatch and event ingress supplies the fifteen-minute freshness required before every send.",
+    "problem": "G14 fixes the direction of the interface but leaves its liveness unresolved. A healthy system with no new dispatch or event for fifteen minutes becomes stale, so scheduled outreach stops during ordinary quiet periods, not just Python outages. A payload listing suppressions also needs to distinguish an explicitly checked, clear person from a person that was never checked.",
+    "evidence": "The only refresh triggers in §3.2 and operative WPU9 are dispatch and event-ingress writes; §6.2 requires evidence no older than fifteen minutes. Reasoning from those intervals and triggers.",
+    "proposed_change": "Keep pushed stop events, but let the existing send action refresh stale Attio evidence before calling beginSend, then persist the result for that mutation to inspect. Mutations cannot fetch; actions can, so G14 does not require making Python an always-running refresh service. Store an explicit per-person clear/suppressed result and observation time, reject older updates, and preserve locally observed unsubscribe signals until explicitly released. Test a due send after an otherwise quiet hour and an Attio failure.",
+    "affects": ["WPU2", "WPU4", "WPU9"]
+  },
+  {
+    "id": "F2",
+    "severity": "blocker",
+    "section": "PRD §3.3, §10.2 WPU2; §13.1 S21 and §13.3 G1/G14",
+    "claim": "WPU2 can implement the revised safety contracts by copying the thirteen-table schema verbatim.",
+    "problem": "The declared enrollments schema still has neither the recipient timezone nor recipientTzSource, despite requiring both on every order. There is also no declared home for suppression values and their asOf timestamps, or the observation timestamps needed for freshness checks. The operative WPU9 spec additionally still contains GET /suppression instructions and refusal of missing states alongside the newer POST and fallback requirements.",
+    "evidence": "Bundle document 2, §3.3 schema blocks, compared with §2.3 and §6.2; bundle document 25, WPU2 scope and WPU9 scope/constraints. These are missing representations and contradictory instructions, not resolved by the §12/§13 indexes.",
+    "proposed_change": "Before WPU2 starts, assign each required observation and timezone field a concrete validator and storage location, including explicit unknown states. Check the revised order and beginSend payloads against that schema. Remove superseded clauses from operative WPU9 rather than appending another correction; keep explanatory history in the review log.",
+    "affects": ["WPU2", "WPU4", "WPU5", "WPU9"]
+  },
+  {
+    "id": "F3",
+    "severity": "major",
+    "section": "PRD §5.5, §5.6; §12 F3",
+    "claim": "Every positively classified non-delivery may be retried once at a later slot.",
+    "problem": "The F3 resolution conflates knowing a request did not deliver with permission to retry it. Its retry list includes blocked_recipient, invalid_message, already_connected and limit_exceeded, while §5.6 requires termination, campaign halt, alternate progression or a quota stop for those cases. The claim rule also refuses any existing outbox row, without defining how a released row becomes a new permitted attempt.",
+    "evidence": "PRD §5.5 verification-outcome table and closed non-delivery list versus §5.6 rules 6–9 and §5.5 claim step.",
+    "proposed_change": "Give each error one disposition: terminate, halt, transition without sending, defer, or retry. Non-delivery certainty should be a separate attribute, never the retry decision itself. Define the conditional released-to-claimed transition with a new attempt ID, retain prior attempt evidence, and keep ambiguous delivery non-retryable.",
+    "affects": ["WPU3", "WPU4"]
+  },
+  {
+    "id": "F4",
+    "severity": "major",
+    "section": "PRD §3.3 actionEvents, §5.4, §5.5; §12 F7",
+    "claim": "Keeping occurredAt at reservation time preserves correct rolling consumption when execution is delayed.",
+    "problem": "F7's resolution rechecks eligibility at execution but still ages the charge out from the earlier reservation instant. A reservation executed twenty minutes late therefore leaves the rolling window twenty minutes before the actual send should. A successful recheck today does not prevent that future undercount, and the same issue affects spacing if lastWriteAt means reservation time.",
+    "evidence": "§3.3 sums by occurredAt; §5.4 defines it as the reserve instant; §5.5 explicitly preserves it. The twenty-minute delayed-action case is already required by G10.",
+    "proposed_change": "Keep reservedAt for audit and define a separate effective budget timestamp for delivery. Count unresolved attempts conservatively; after completion, anchor the charge to a trusted send time or the later response-observation time. Base subsequent spacing on actual execution/completion rather than reservation. Test window expiry following the existing twenty-minute delayed-send scenario.",
+    "affects": ["WPU1", "WPU2", "WPU4", "WPU5"]
+  },
+  {
+    "id": "F5",
+    "severity": "major",
+    "section": "PRD §3.2 order lookup and uncertainty handling; §12 F8",
+    "claim": "A 404 from GET /orders/{orderKey} proves an uncertain submission was never accepted.",
+    "problem": "The original POST can still be executing when the lookup runs. The lookup may return 404, Python may release its hold, and the original request may then commit the enrollment. F8's held-on-timeout change is correct, but this negative-lookup interpretation reintroduces the race through a second route.",
+    "evidence": "Reasoning: a read showing absence does not prevent a concurrent, already-issued create from committing afterward. The route table explicitly describes 404 as never accepted.",
+    "proposed_change": "Treat 404 as not present yet and keep the submission held. Resolve by retrying the same immutable order with the same key. If the operator wants to abandon an uncertain submission, persist a cancellation tombstone for that key which the create mutation checks atomically, including when no enrollment exists yet. Test lookup-before-original-commit.",
+    "affects": ["WPU2", "WPU9"]
+  },
+  {
+    "id": "F6",
+    "severity": "major",
+    "section": "PRD §6.7, §2.3; §13.3 G2",
+    "claim": "Positively withdrawn invitations should leave the acceptance-rate denominator.",
+    "problem": "G2's applied resolution is wrong for the safety metric. A withdrawn invitation was still sent and not accepted; removing it improves the reported rate without another acceptance. For example, thirty accepts from one hundred invitations become thirty from thirty if the remaining seventy are withdrawn, potentially releasing a safety gate through backlog cleanup alone.",
+    "evidence": "Reasoning and arithmetic; §6.7 rule 2 removes positively withdrawn rows, while §2.3 uses the resulting rate to control ramping and halts.",
+    "proposed_change": "Keep all sent invitations in the chosen acceptance cohort denominator, including withdrawn invitations. Count positively confirmed accepts in the numerator and report withdrawals separately. If immature invitations need exclusion, define a fixed cohort-maturity rule independent of withdrawal. Test that withdrawal alone cannot improve acceptance rate or authorize a ramp increase.",
+    "affects": ["WPU1", "WPU5", "WPU10"]
+  },
+  {
+    "id": "F7",
+    "severity": "major",
+    "section": "PRD §3.7 restore procedure, §9.5, §10.2 WPU13; §13.2 S32",
+    "claim": "The existing attempt reconciler can safely recover the interval lost when restoring a snapshot.",
+    "problem": "The normal reconciler starts from recorded attempts, but restoring an old snapshot removes precisely the attempts it would need to examine. Holding only unresolved outbox rows misses deliveries whose rows no longer exist. Restoring control data can also overwrite the pause, and zero open slots does not prove no consumed slot has a running send action. S32's rationale additionally overlooks that stage 1 now contacts real prospects.",
+    "evidence": "§3.7 steps 1–4; §3.6 describes reconciliation of reserved/sending rows; §9.5 permits real-prospect invitations from stage 1. The schema stores control in the same backed-up database.",
+    "proposed_change": "Restore into an isolated deployment with outbound provider access disabled until reconciliation is complete. Quarantine potentially affected steps even when no attempt row survives, and reconcile the restored state with provider history and the surviving dispatch/ledger records. Do not resume unresolved work. Either rehearse before stage 1 or explicitly prohibit restoring and resuming the canary until WPU13 passes.",
+    "affects": ["WPU5", "WPU11", "WPU12", "WPU13"]
+  },
+  {
+    "id": "F8",
+    "severity": "major",
+    "section": "PRD §9.5 stage 5; §12 F13",
+    "claim": "Pausing HeyReach campaigns and observing seventy-two quiet hours guarantees only Unipile retains a live provider session.",
+    "problem": "The F13 resolution makes sending sequential, but does not establish that authentication sessions are sequential. Pausing campaign execution is not evidence that the vendor disconnected the account or ceased background access. The stated one-session guarantee therefore remains unproven even after a quiet period.",
+    "evidence": "§9.5 specifies campaign pause and observed inactivity, but no account disconnect or session revocation. Reasoning about the distinction between campaign execution and retained authentication.",
+    "proposed_change": "Add an explicit old-provider account disconnect and verify the available session-revocation behavior before connecting the new provider. Preserve campaign configuration and subscription for rollback, but reconnect only after disconnecting Unipile. If the vendor cannot establish session termination, record that limitation rather than claiming the invariant is proved.",
+    "affects": ["WPU7", "WPU12"]
+  },
+  {
+    "id": "F9",
+    "severity": "major",
+    "section": "PRD §3.4, §5.5 human-resolution runbook; §13.3 G12",
+    "claim": "The new human-resolution verbs provide a complete exit from an irreducibly uncertain attempt.",
+    "problem": "G12's cannot-tell branch ends the enrollment with resolveEnrollment, but only resolveAttempt, record and reconciliation may clear activeAttemptId. The seat therefore remains blocked on the branch intended to let a human abandon uncertainty. Conversely, globally rejecting late record calls as stale conflicts with the requirement to retain late positive evidence after a human has released ownership.",
+    "evidence": "§5.5 runbook step 6 and the following exclusive list of lane-clearing operations; §3.4 record row; §5.5 late-evidence rule.",
+    "proposed_change": "Define an explicit abandon-without-retry outcome: after ensuring the old local invocation cannot issue another request, end the enrollment, retain its charge and permanent no-retry marker, and conditionally release its seat ownership. Separate recording a fact about an old attempt from clearing the current owner's lane. Test abandonment, a subsequent attempt, and late evidence from the abandoned attempt.",
+    "affects": ["WPU4", "WPU5", "WPU7"]
+  },
+  {
+    "id": "F10",
+    "severity": "major",
+    "section": "PRD §6.7 measurement redesign, §9.5 stage 0/1; §13.1 S4/S5",
+    "claim": "The controlled cohort can supply the six fresh accepts required to graduate stage 1.",
+    "problem": "The reduced count fixes the invitation-budget arithmetic but not the recipient supply. Stage 0 supplies only two controlled recipient accounts and connects them; six fresh acceptance events on that seat require more distinct relationships or an explicitly designed reset procedure. Repeatedly disconnecting and reconnecting the same relationships would also contaminate the ordinary first-accept measurement.",
+    "evidence": "§9.5 stage 0 specifies two owned recipient accounts; §6.7 and stage 1 require six controlled accepts across multiple times and days.",
+    "proposed_change": "Name enough distinct, consenting controlled recipients before imposing the six-accept gate, or reduce the functional gate to the controlled relationships actually available. Report individual observations and sample size; accumulate broader latency evidence during the canary instead of blocking on an unavailable test cohort.",
+    "affects": ["WPU3b", "WPU12"]
+  }
+]
