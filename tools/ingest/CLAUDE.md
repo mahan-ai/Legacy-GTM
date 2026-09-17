@@ -2985,6 +2985,54 @@ findings, and where each landed:
   and `test_connect_detects_unsafe_bcc_write_and_stops_writing_it`, both
   built on a new `_Recorder(bcc_overwrite_emails=...)` mode that simulates
   exactly this bug.
+- **Fixed 2026-09-18 (live pilot failure, resolves the OPEN ISSUE directly
+  above) — `set_account_bcc` now uses Smartlead's own dedicated update
+  route, in `smartlead.py`, and the open question about `/email-accounts/
+  save`'s partial-body semantics is moot because that route is no longer
+  used for an update at all.** Live failure:
+  `tools/ingest/runs/2026-09-17-pilot-connect-apply-2.json` — after 8
+  Google mailboxes saved fine, `set_account_bcc`'s `{"id", "bcc"}` POST to
+  `/email-accounts/save` 400'd `"from_name" is required"` on every one:
+  the CREATE route requires a FULL body even when `id` is present, it does
+  not partial-update. Smartlead documents a separate, dedicated update
+  endpoint for exactly this — `POST /email-accounts/{id}` (no `/save`
+  suffix), all fields optional, omitted fields unchanged, no SMTP/IMAP
+  credentials ever required (api.smartlead.ai/api-reference/email-accounts/
+  update, fetched 2026-09-18; corroborated by helpcenter.smartlead.ai/en/
+  articles/125's own endpoint list and the api-evangelist OpenAPI mirror's
+  `POST /v1/email-accounts/{account_id}` operation) — `set_account_bcc`
+  now calls that, body `{"bcc": "..."}` alone. `credentials_body()` (this
+  file's own module) also now sends `bcc` on the SAME create call
+  (`POST /email-accounts/save` documents `bcc` as a real field on that
+  route too), defaulting to `REQUIRED_BCC`, so a brand-new mailbox never
+  depends solely on the separate write to become sendable — `cmd_connect`
+  passes `config["bcc"]` through and still calls `set_account_bcc`
+  afterward as a read-back proof, now safe against the corrected route.
+  **A second, independent bug surfaced by the live verification, also
+  fixed in `smartlead.py`:** `to_account`'s BCC read was looking at the
+  wrong field — the live `GET /email-accounts/` row carries the value
+  under `bcc_email`, never a bare `bcc` key; every fixture in this repo
+  happened to use `bcc` on both read and write, which is why this went
+  unnoticed until a real GET was read against `luka@getnairon.com` right
+  after the write. `to_account` now reads `bcc` when present (unchanged
+  fixture behaviour) and falls back to `bcc_email`. **Live-verified**: all
+  8 already-connected Google mailboxes
+  (`luka@getnairon.com`/`luka.eric@getnairon.com`/`lukaeric@getnairon.com`/
+  `l.eric@getnairon.com`/`luka.e@getnairon.com`/`luka@naironteam.com`/
+  `luka.eric@naironteam.com`/`lukaeric@naironteam.com`) now read
+  `bcc == ("crm@naironai.com",)` through `provider.accounts()`, and a
+  second `fleet bcc --apply` run reports `already_set` for all 8 with zero
+  writes issued — confirming both the write and the read-back are correct
+  and idempotent (`tools/ingest/runs/2026-09-17-pilot-bcc-2.json`,
+  `-pilot-bcc-3.json`). `python3 -m tools.ingest.test_smartlead`: 40
+  checks (38 + 2 new: the dedicated-route body shape, the `bcc_email`
+  read-back fallback). `python3 -m tools.ingest.test_fleet`: 51 checks
+  (49 + 2 new: `bcc` on the create body, `credentials_body`'s comma-joined
+  multi-address format) — the `_Recorder` test double's bcc-route
+  simulation moved from `/email-accounts/save` to the new
+  `/email-accounts/{id}` path, keeping the `bcc_overwrite_emails`
+  corruption-detector regression tests meaningful against the route that's
+  actually used now.
 
 ## The InboxKit export
 

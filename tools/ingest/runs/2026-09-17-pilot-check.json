@@ -1,0 +1,112 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-09-17-pilot-check",
+ "label": "pilot-check",
+ "started": "2026-09-17T17:38:28Z",
+ "ended": "2026-09-17T17:38:29Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "mailboxes",
+   "arrived": 13,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "5b1ce758-8386-4e8a-9e08-a4edc935ef88",
+     "reason": "export:not_active",
+     "detail": "status='configuring_dkim'"
+    },
+    {
+     "id": "0d63fe05-a30a-4d99-b1b6-24ddd648c737",
+     "reason": "export:not_active",
+     "detail": "status='scheduled'"
+    },
+    {
+     "id": "75925382-7a0d-414c-9b4d-003d38be24fd",
+     "reason": "export:not_active",
+     "detail": "status='scheduled'"
+    },
+    {
+     "id": "6348e868-d36d-489b-ab79-79bcf61afb3a",
+     "reason": "export:not_active",
+     "detail": "status='scheduled'"
+    },
+    {
+     "id": "e5b9ad88-7ae3-4a83-a666-4794b45a6474",
+     "reason": "export:not_active",
+     "detail": "status='scheduled'"
+    },
+    {
+     "id": "1b5f1e8c-aa56-4f88-ac52-f95234dcb258",
+     "reason": "export:not_active",
+     "detail": "status='processing'"
+    },
+    {
+     "id": "62e5b727-c76d-4497-a8c2-fb575605ea14",
+     "reason": "export:not_active",
+     "detail": "status='scheduled'"
+    },
+    {
+     "id": "19e78b94-199f-48fe-82ad-0f43d9d1ad38",
+     "reason": "export:not_active",
+     "detail": "status='scheduled'"
+    },
+    {
+     "id": "0178b9d6-c3b1-4cb6-8a3e-24effdff35f9",
+     "reason": "export:not_active",
+     "detail": "status='scheduled'"
+    },
+    {
+     "id": "7c9f9412-a6a3-4314-a315-6a8762522e57",
+     "reason": "export:not_active",
+     "detail": "status='scheduled'"
+    },
+    {
+     "id": "8d18b5af-ab11-430f-a310-3f58e49b2247",
+     "reason": "export:not_active",
+     "detail": "status='configuring_dkim'"
+    },
+    {
+     "id": "9f9cea12-117e-4d67-bbb4-c1d6afd8cdad",
+     "reason": "export:not_active",
+     "detail": "status='scheduled'"
+    },
+    {
+     "id": "66f0cf56-35c4-4ad2-8dce-9553c5efaf7c",
+     "reason": "export:not_active",
+     "detail": "status='scheduled'"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "credentials",
+   "input": "mailboxes",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "mailboxes": 0.0,
+   "credentials": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "workspace_status_filter": "",
+  "listed": 13,
+  "mailboxes_passed": 0,
+  "credentials_passed": 0,
+  "written": 0,
+  "out_path": "tools/ingest/fleet_credentials.csv",
+  "dry_run": true
+ }
+}

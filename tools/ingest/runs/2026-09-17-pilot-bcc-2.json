@@ -1,0 +1,112 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-09-17-pilot-bcc-2",
+ "label": "pilot-bcc-2",
+ "started": "2026-09-17T20:22:06Z",
+ "ended": "2026-09-17T20:22:12Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "bcc",
+   "arrived": 8,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "l.eric@getnairon.com",
+     "reason": "fleet:bcc_failed",
+     "detail": "set_account_bcc: value did not land for 'l.eric@getnairon.com'"
+    },
+    {
+     "id": "luka.e@getnairon.com",
+     "reason": "fleet:bcc_failed",
+     "detail": "set_account_bcc: value did not land for 'luka.e@getnairon.com'"
+    },
+    {
+     "id": "luka.eric@getnairon.com",
+     "reason": "fleet:bcc_failed",
+     "detail": "set_account_bcc: value did not land for 'luka.eric@getnairon.com'"
+    },
+    {
+     "id": "luka.eric@naironteam.com",
+     "reason": "fleet:bcc_failed",
+     "detail": "set_account_bcc: value did not land for 'luka.eric@naironteam.com'"
+    },
+    {
+     "id": "luka@getnairon.com",
+     "reason": "fleet:bcc_failed",
+     "detail": "set_account_bcc: value did not land for 'luka@getnairon.com'"
+    },
+    {
+     "id": "luka@naironteam.com",
+     "reason": "fleet:bcc_failed",
+     "detail": "set_account_bcc: value did not land for 'luka@naironteam.com'"
+    },
+    {
+     "id": "lukaeric@getnairon.com",
+     "reason": "fleet:bcc_failed",
+     "detail": "set_account_bcc: value did not land for 'lukaeric@getnairon.com'"
+    },
+    {
+     "id": "lukaeric@naironteam.com",
+     "reason": "fleet:bcc_failed",
+     "detail": "set_account_bcc: value did not land for 'lukaeric@naironteam.com'"
+    }
+   ],
+   "flags": [],
+   "seconds": 6.089
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 6.089,
+  "by_stage": {
+   "bcc": 6.089
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "accounts": [
+   {
+    "email": "l.eric@getnairon.com",
+    "result": "failed",
+    "vendor_message": "set_account_bcc: value did not land for 'l.eric@getnairon.com'"
+   },
+   {
+    "email": "luka.e@getnairon.com",
+    "result": "failed",
+    "vendor_message": "set_account_bcc: value did not land for 'luka.e@getnairon.com'"
+   },
+   {
+    "email": "luka.eric@getnairon.com",
+    "result": "failed",
+    "vendor_message": "set_account_bcc: value did not land for 'luka.eric@getnairon.com'"
+   },
+   {
+    "email": "luka.eric@naironteam.com",
+    "result": "failed",
+    "vendor_message": "set_account_bcc: value did not land for 'luka.eric@naironteam.com'"
+   },
+   {
+    "email": "luka@getnairon.com",
+    "result": "failed",
+    "vendor_message": "set_account_bcc: value did not land for 'luka@getnairon.com'"
+   },
+   {
+    "email": "luka@naironteam.com",
+    "result": "failed",
+    "vendor_message": "set_account_bcc: value did not land for 'luka@naironteam.com'"
+   },
+   {
+    "email": "lukaeric@getnairon.com",
+    "result": "failed",
+    "vendor_message": "set_account_bcc: value did not land for 'lukaeric@getnairon.com'"
+   },
+   {
+    "email": "lukaeric@naironteam.com",
+    "result": "failed",
+    "vendor_message": "set_account_bcc: value did not land for 'lukaeric@naironteam.com'"
+   }
+  ]
+ }
+}

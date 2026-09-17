@@ -400,7 +400,24 @@ def to_account(raw: dict, warmup: dict | None = None) -> Account:
     warmed = warmup_status in ("ACTIVE", "active", True, 1)
 
     healthy = not bool(raw.get("is_suspended"))
-    bcc = _bcc_values(raw.get("bcc"))
+    # **Fixed 2026-09-18 (live pilot verification, `fleet bcc --apply`
+    # against 8 real Google mailboxes)** — the live `GET /email-accounts/`
+    # row does NOT carry a `bcc` key at all; the field is spelled
+    # `bcc_email` on read (confirmed live: `luka@getnairon.com`'s raw row
+    # carried `"bcc_email": "crm@naironai.com"` right after
+    # `set_account_bcc` wrote it, with no `bcc` key present anywhere on
+    # the row). The WRITE side is genuinely `bcc` (both `/email-accounts/
+    # save` and the dedicated `/email-accounts/{id}` update route document
+    # and accept it under that name) — this is a read/write field-name
+    # split, not a fixture error; every existing fixture in this repo
+    # happens to use `bcc` for both directions, which is why this went
+    # unnoticed until a real GET was read. `bcc` still wins when present
+    # (keeps every existing fixture/test working unchanged), `bcc_email`
+    # is the fallback for the shape the live API actually returns.
+    bcc_raw = raw.get("bcc")
+    if bcc_raw is None:
+        bcc_raw = raw.get("bcc_email")
+    bcc = _bcc_values(bcc_raw)
 
     return Account(
         email=email,
@@ -1497,18 +1514,36 @@ class SmartleadProvider:
 
     def set_account_bcc(self, email: str, bcc: list[str]) -> None:
         """The write side of the REQUIRED_BCC invariant (design §1.3 row
-        14). Smartlead publishes no dedicated BCC route, so this goes
-        through the documented account-save path and read-back proves the
-        value landed — WP13 is the first package to exercise it for real.
-        A dedicated route should replace this if --smoke or WP13 finds
-        one."""
+        14). **Fixed 2026-09-18 (live pilot failure) — this used to POST
+        `{"id", "bcc"}` to `/email-accounts/save`, the CREATE route, on the
+        theory that a partial body there updates in place. It doesn't:
+        that route requires a FULL body even when `id` is present — proven
+        live, 8/8 already-connected Google mailboxes 400'd `"from_name" is
+        required"` (`tools/ingest/runs/2026-09-17-pilot-connect-apply-2.json`),
+        matching `api.smartlead.ai/api-reference/email-accounts/add-smtp`'s
+        own documented 400 example verbatim.
+
+        Smartlead documents a SEPARATE, dedicated update route for exactly
+        this: `POST /email-accounts/{id}` (no `/save` suffix) — "Update
+        Email Account" (api.smartlead.ai/api-reference/email-accounts/update,
+        fetched 2026-09-18). Every field is optional and omitted fields are
+        left unchanged (`max_email_per_day`, `from_name`,
+        `custom_tracking_url`, `bcc`, `signature`, `client_id`,
+        `time_to_wait_in_mins`, a suspend flag) — no SMTP/IMAP credentials,
+        no password, ever required. Corroborated by two independent
+        sources: helpcenter.smartlead.ai/en/articles/125's own endpoint
+        list (`POST /email-accounts/{email_account_id}` — "Update email
+        account") and the api-evangelist OpenAPI mirror's
+        `POST /v1/email-accounts/{account_id}` "Update Email Account"
+        operation. This now calls that route with only the field being
+        changed — never the create route, never a resent credential."""
         if self.dry_run or not self.api_key:
             return
         acct = self.accounts(warmup_stats=False).get(email.strip().lower())
         if acct is None:
             raise ValueError(f"set_account_bcc: no such mailbox {email!r}")
-        self._request("POST", "/email-accounts/save",
-                      {"id": acct.raw.get("id"), "bcc": ",".join(bcc)})
+        self._request("POST", f"/email-accounts/{acct.raw.get('id')}",
+                      {"bcc": ",".join(bcc)})
         self._accounts_cache.clear()
         updated = self.accounts(warmup_stats=False).get(email.strip().lower())
         wanted = {b.strip() for b in bcc if b.strip()}

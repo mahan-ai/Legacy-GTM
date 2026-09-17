@@ -1,8 +1,8 @@
 {
-  "_comment": "WP13 fleet settings. Warmup values are design \u00a74.2's PROPOSAL, not a decision - change them here, never in code.",
+  "_comment": "WP13 fleet settings. Warmup values are design \u00a74.2's PROPOSAL, not a decision - change them here, never in code. daily_rampup floor is 5: Smartlead's POST /email-accounts/{id}/warmup rejects lower values (400 'must be larger than or equal to 5') even though /email-accounts/save accepts 2.",
   "warmup": {
     "warmup_enabled": true,
-    "daily_rampup": 2,
+    "daily_rampup": 5,
     "total_warmup_per_day": 20,
     "reply_rate_percentage": 30
   },

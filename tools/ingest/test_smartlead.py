@@ -687,6 +687,23 @@ def test_account_remap():
     check("warmup_reputation reachable", ws.get("warmup_reputation"), warmup["warmup_reputation"])
     check("days_in_warmup reachable", ws.get("days_in_warmup"), warmup["days_in_warmup"])
 
+    # Fixed 2026-09-18 (live pilot verification, `fleet bcc --apply`
+    # against 8 real Google mailboxes): the live GET /email-accounts/ row
+    # carries the BCC under `bcc_email`, never a bare `bcc` key — every
+    # fixture in this repo happened to use `bcc` for both read and write,
+    # which is why this only surfaced against the real API.
+    bcc_email_shape = {"id": 97, "from_email": "live-shape@nairon-pm.com",
+                       "bcc_email": "crm@naironai.com"}
+    a_bcc_email = to_account(bcc_email_shape)
+    check("to_account reads the live bcc_email field when bcc is absent",
+          a_bcc_email.bcc, ("crm@naironai.com",))
+
+    both_bcc_keys = {"id": 96, "from_email": "both-bcc@nairon-pm.com",
+                     "bcc": "old@nairon-pm.com", "bcc_email": "crm@naironai.com"}
+    a_both_bcc = to_account(both_bcc_keys)
+    check("bcc wins over bcc_email when both are present (every existing fixture's shape)",
+          a_both_bcc.bcc, ("old@nairon-pm.com",))
+
 
 def test_accounts_cache_is_keyed_by_warmup_stats():
     # A `warmup_stats=False` fetch omits every account's warmup data. If the
@@ -1249,6 +1266,58 @@ def test_assign_accounts_verifies_and_refuses_unknown_emails():
     check("the POST body carries email_account_ids", calls[0][2], {"email_account_ids": [1, 2]})
 
 
+# ------------------------------------------------------------------ 19b. set_account_bcc
+
+def test_set_account_bcc_uses_the_dedicated_update_route_not_save():
+    """Fixed 2026-09-18 (live pilot failure, tools/ingest/runs/
+    2026-09-17-pilot-connect-apply-2.json: 8/8 already-connected Google
+    mailboxes 400'd "from_name" is required" POSTing {"id", "bcc"} to
+    /email-accounts/save). The write must hit the DEDICATED update route,
+    POST /email-accounts/{id} — never /email-accounts/save — and must
+    carry ONLY the field being changed: no from_name, no password, no id
+    in the body (the id is in the URL)."""
+    calls = []
+    reads = {"n": 0}
+
+    def _accounts(**k):
+        reads["n"] += 1
+        bcc = ("crm@naironai.com",) if reads["n"] > 1 else ()
+        return {"a@x.com": Account(email="a@x.com", bcc=bcc, raw={"id": 42, "bcc": ",".join(bcc)})}
+
+    def _request(method, path, body=None, params=None):
+        calls.append((method, path, body))
+        return {"ok": True}
+
+    p = SmartleadProvider(api_key="test-key", dry_run=False)
+    p.accounts = _accounts
+    p._request = _request
+
+    p.set_account_bcc("a@x.com", ["crm@naironai.com"])
+
+    check("exactly one write call", len(calls), 1)
+    method, path, body = calls[0]
+    check("the write is a POST", method, "POST")
+    check("the write hits the dedicated update route, by id, never /save",
+          path, "/email-accounts/42")
+    check("the write body carries ONLY bcc — no from_name, no password, no id",
+          body, {"bcc": "crm@naironai.com"})
+
+
+def test_set_account_bcc_still_raises_when_the_value_does_not_land():
+    def _accounts(**k):
+        return {"a@x.com": Account(email="a@x.com", bcc=(), raw={"id": 42, "bcc": ""})}
+
+    p = SmartleadProvider(api_key="test-key", dry_run=False)
+    p.accounts = _accounts
+    p._request = lambda *a, **k: {"ok": True}
+
+    try:
+        p.set_account_bcc("a@x.com", ["crm@naironai.com"])
+        FAILURES.append("set_account_bcc should raise when the read-back bcc never changed")
+    except SmartleadError:
+        pass
+
+
 # ------------------------------------------------------------------ 20. campaigns_holding
 
 def test_campaigns_holding_parses_a_membership_list():
@@ -1392,6 +1461,8 @@ TESTS = (
     test_activate_resumes_even_when_apply_change_raises,
     test_rename_is_readback_proven,
     test_assign_accounts_verifies_and_refuses_unknown_emails,
+    test_set_account_bcc_uses_the_dedicated_update_route_not_save,
+    test_set_account_bcc_still_raises_when_the_value_does_not_land,
     test_campaigns_holding_parses_a_membership_list,
     test_implements_every_protocol_method,
     test_backoff_on_429,

@@ -245,3 +245,15 @@ the answer as given. These override anything older in the process files.
 - **Email.** Eight mailboxes landed in Smartlead at 00:13; the fleet cycle configures them (approved WP13 apply). Luka: keep email off for now; the 35 email rows stay live FALSE; no email pilot.
 - **Overnight.** Goal prompt `goal-prompt-linkedin-engine-2026-09-18.md`: wave 1, then WPU6 and WPU7, park at WPU3b until Mahan connects the throwaway; dev deployment only; no LinkedIn actions.
 - **D13.** The content lane with two alternating copy versions runs on the throwaway canary from day one.
+
+### 2026-09-18 00:38 · Pilot facts and the Microsoft connect decision (open for Luka)
+
+- **Facts.** Smartlead account updates use `POST /email-accounts/{id}`, never `/save` (create-only). Smartlead's warm-up endpoint floors `daily_rampup` at 5; `fleet_config.json` now says 5. Google pilot mailboxes: 8 of 8 connected, BCC crm@naironai.com, warm-up ACTIVE 15–20 a day. Pool assignment waits for the 14-day rule (dry run: 35 × `setup:no_active_senders`).
+- **Placement probe.** Google→Google inside the fleet lands in the inbox with all three checks passing. Microsoft→Google lands in **spam with SPF, DKIM and DMARC passing**: reputation only (new domain, no history, InboxKit's South-India Azure tenant). No campaign send before two clean warm-up weeks; the Microsoft share of the wave (52 of 130) is reconsidered after the pilot's warm-up numbers, and InboxKit is asked whether US-region tenants exist.
+- **Microsoft mailboxes cannot reach Smartlead over IMAP.** Exchange Online retired IMAP basic auth for every tenant in 2023; only SMTP AUTH still takes a password. Smartlead's only Outlook door is per-mailbox OAuth in its web app; there is no API or bulk path. Three ways, Luka's choice:
+  1. **Luka connects the 5 in Smartlead** (Email Accounts → Connect Mailbox → Smartlead's Infrastructure → Outlook; sign in with each mailbox's password from the InboxKit dashboard; accept). About 2 minutes each, 10 minutes total. Does not scale to 52.
+  2. **InboxKit completes Smartlead's OAuth for us** (`consent-request/initiate`): Luka opens Connect Mailbox → Outlook once, copies the Microsoft sign-in URL from the popup and pastes it in chat; I file one consent request per mailbox and InboxKit's worker signs in and accepts. If the URL is reusable this is the wave path (52 mailboxes, no clicking). Unproven until tried; nothing is charged.
+  3. **InboxKit's sequencer export** (they hold a Smartlead login and push mailboxes). Conflicts with "never hand a vendor the Smartlead login" unless a dedicated Smartlead team-member login is created for them.
+  Recommendation: try 2 now (it costs one copied URL and doubles as the wave test); fall back to 1 for the pilot.
+- **Unresolved.** Sends from getnairon.com to luka@naironai.com and luka@rhetoraai.com do not appear in the naironai Gmail connector although Google accepted them and Google→Google inside the fleet works. Luka: Workspace Admin console → Reporting → Email log search for "pilot delivery check" (quarantine or a routing rule would show there).
+

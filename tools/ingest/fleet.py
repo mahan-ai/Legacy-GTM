@@ -86,7 +86,7 @@ REQUIRED_BCC = "crm@naironai.com"
 # despite what this file's history previously assumed from readme.io.
 DEFAULT_WARMUP_CONFIG = {
     "warmup_enabled": True,
-    "daily_rampup": 2,
+    "daily_rampup": 5,  # Smartlead warmup endpoint floor (400 below 5)
     "total_warmup_per_day": 20,
     "reply_rate_percentage": 30,
 }
@@ -210,7 +210,7 @@ def smtp_type(smtp_host: str) -> str:
     return "SMTP"
 
 
-def credentials_body(row: dict, *, warmup: dict | None = None) -> dict:
+def credentials_body(row: dict, *, warmup: dict | None = None, bcc: list[str] | None = None) -> dict:
     """PURE: one CSV row -> the `save_smtp_account` body, in SMARTLEAD's
     OWN documented field names (verified 2026-09-17 — see `imap_mismatch`'s
     docstring for the full source list). This replaces an earlier version
@@ -260,7 +260,28 @@ def credentials_body(row: dict, *, warmup: dict | None = None) -> dict:
     the double-warmup conflict `context/research/
     smartlead-mailbox-connect-2026-09-17.md` §4 warns about) — deliberately
     NOT the other three fields in that case, since they're meaningless
-    once warmup is off and Smartlead's own docs mark them optional."""
+    once warmup is off and Smartlead's own docs mark them optional.
+
+    **Fixed 2026-09-18 (live pilot failure, same root cause as
+    `set_account_bcc`'s fix in `smartlead.py`) — `bcc` now rides on this
+    same create call.** The old design connected a mailbox first and set
+    its BCC in a SEPARATE write (`set_account_bcc`, called right after
+    `save_smtp_account` inside `cmd_connect`) — which is what surfaced the
+    live 400 in the first place (`tools/ingest/runs/
+    2026-09-17-pilot-connect-apply-2.json`: `set_account_bcc` POSTing
+    `{"id", "bcc"}` to `/email-accounts/save` on an already-saved mailbox).
+    `bcc` is a documented field on `POST /email-accounts/save` itself
+    (api.smartlead.ai/api-reference/email-accounts/add-smtp, "BCC email
+    address for all outgoing emails"), so a NEW mailbox can carry it from
+    the very first write and never need the separate call at all. `cmd_
+    connect` still calls `set_account_bcc` afterward as a belt-and-suspenders
+    read-back proof (now safe — `set_account_bcc` itself was fixed to use
+    Smartlead's dedicated `POST /email-accounts/{id}` update route, never
+    `/save`), and `fleet bcc` still needs `set_account_bcc` on its own for
+    every mailbox that predates this column or was connected by hand
+    (OAuth). `bcc` defaults to `fleet.REQUIRED_BCC` (`crm@naironai.com`)
+    when the caller passes none, comma-joined for a multi-address list —
+    same format `set_account_bcc` already sends."""
     smtp_host = row.get("smtp_host", "")
     body = {
         "from_name": " ".join(x for x in (row.get("first_name"), row.get("last_name")) if x).strip(),
@@ -272,6 +293,7 @@ def credentials_body(row: dict, *, warmup: dict | None = None) -> dict:
         "imap_host": row.get("imap_host", ""),
         "imap_port": int(row.get("imap_port")),
         "type": smtp_type(smtp_host),
+        "bcc": ",".join(bcc) if bcc else REQUIRED_BCC,
     }
     body.update(dict(DEFAULT_WARMUP_CONFIG) if warmup is None else dict(warmup))
     daily_limit = row.get("daily_limit")
@@ -795,7 +817,8 @@ def cmd_connect(csv_path: str, *, apply_: bool = False, label: str | None = None
     for rid, row, email in survivors:
         connect_stage.arrive(rid)
         try:
-            created = provider.save_smtp_account(credentials_body(row, warmup=warmup_body))
+            created = provider.save_smtp_account(
+                credentials_body(row, warmup=warmup_body, bcc=config["bcc"]))
         except Exception as e:
             connect_stage.stop(rid, "fleet:connect_failed", detail=str(e))
             rows_out.append({"email": email, "result": "failed",
@@ -833,7 +856,7 @@ def cmd_connect(csv_path: str, *, apply_: bool = False, label: str | None = None
         if blanked:
             bcc_route_unsafe = True
             detail = (f"account-save route blanked field(s) on write: {', '.join(blanked)}"
-                      f" — treating /email-accounts/save as unsafe for the rest of this run")
+                      f" — treating the bcc-write route as unsafe for the rest of this run")
             connect_stage.stop(rid, "fleet:bcc_write_unsafe", detail=detail)
             rows_out.append({"email": email, "result": "connected_unsafe",
                               "vendor_message": detail, "bcc_set": False})
@@ -979,7 +1002,7 @@ def cmd_bcc(*, apply_: bool = False, label: str | None = None, config: dict | No
         if blanked:
             bcc_route_unsafe = True
             detail = (f"account-save route blanked field(s) on write: {', '.join(blanked)}"
-                      f" — treating /email-accounts/save as unsafe for the rest of this run")
+                      f" — treating the bcc-write route as unsafe for the rest of this run")
             stage.stop(email, "fleet:bcc_write_unsafe", detail=detail)
             rows_out.append({"email": email, "result": "unsafe", "vendor_message": detail})
             continue

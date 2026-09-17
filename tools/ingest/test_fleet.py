@@ -166,26 +166,6 @@ class _Recorder:
             return self.warmup.get(email, {})
 
         if method == "POST" and path == "/email-accounts/save":
-            if set(body.keys()) == {"id", "bcc"}:
-                acct = self._by_id(body["id"])
-                email = (acct or {}).get("from_email")
-                if email in self.bcc_fail_emails:
-                    raise SmartleadError(f"smartlead: bcc write refused for {email}, mailbox locked")
-                if email in self.bcc_overwrite_emails:
-                    # The bug under test: the route replaces the WHOLE
-                    # stored object with the posted body, blanking every
-                    # field the partial `{"id", "bcc"}` body didn't carry —
-                    # smtp_host, smtp_user, first_name, everything. `email`
-                    # survives (the route still resolves the row by `id` and
-                    # the account's address doesn't disappear) specifically
-                    # so `set_account_bcc`'s OWN bcc-only, email-keyed
-                    # read-back still passes — proving that check alone
-                    # cannot catch this, only a broader one can.
-                    idx = self.accounts_raw.index(acct)
-                    self.accounts_raw[idx] = {**body, "from_email": email}
-                    return self.accounts_raw[idx]
-                acct["bcc"] = body["bcc"]
-                return {"id": body["id"]}
             email = (body.get("from_email") or "").strip().lower()
             if email in self.fail_emails:
                 raise SmartleadError(self.fail_message)
@@ -198,6 +178,40 @@ class _Recorder:
             row.setdefault("warmup_status", "ACTIVE")
             self.accounts_raw.append(row)
             return row
+
+        # `set_account_bcc`'s FIXED route (2026-09-18) — the dedicated
+        # `POST /email-accounts/{id}` update endpoint, never `/save`. Real
+        # Smartlead documents this as a partial merge ("all fields
+        # optional... omitted fields remain unchanged"), so the default
+        # behaviour here is a real merge (`acct.update(body)`) —
+        # `bcc_overwrite_emails` still simulates the OLD full-upsert bug on
+        # this route so `fleet._blanked_by_write`'s generic corruption
+        # detector stays regression-locked even though the route it was
+        # built to defend against has moved.
+        m = re.match(r"^/email-accounts/(\d+)$", path)
+        if method == "POST" and m:
+            acct_id = int(m.group(1))
+            acct = self._by_id(acct_id)
+            if acct is None:
+                raise SmartleadError(f"smartlead: email account {acct_id} not found")
+            email = acct.get("from_email")
+            if email in self.bcc_fail_emails:
+                raise SmartleadError(f"smartlead: bcc write refused for {email}, mailbox locked")
+            if email in self.bcc_overwrite_emails:
+                # The bug under test: the route replaces the WHOLE stored
+                # object with the posted body, blanking every field the
+                # partial body didn't carry — smtp_host, smtp_user,
+                # first_name, everything. `email`/`id` survive (the route
+                # still resolves the row by id and the account's address
+                # doesn't disappear) specifically so `set_account_bcc`'s
+                # OWN bcc-only, email-keyed read-back still passes —
+                # proving that check alone cannot catch this, only a
+                # broader one can.
+                idx = self.accounts_raw.index(acct)
+                self.accounts_raw[idx] = {**body, "id": acct_id, "from_email": email}
+                return {"ok": True}
+            acct.update(body)
+            return {"ok": True}
 
         m = re.match(r"^/email-accounts/(\d+)/warmup$", path)
         if method == "POST" and m:
@@ -216,6 +230,24 @@ def _provider(recorder: _Recorder, *, dry_run: bool = False) -> SmartleadProvide
     p._request = recorder
     p.api_key = "fixture-key"
     return p
+
+
+_BCC_ROUTE_RE = re.compile(r"^/email-accounts/(\d+)$")
+
+
+def _bcc_calls(calls) -> list[tuple[int, dict]]:
+    """`set_account_bcc`'s FIXED route (2026-09-18): `POST
+    /email-accounts/{id}` with a body carrying only `{"bcc": ...}` — never
+    `/email-accounts/save`, and the id rides in the PATH now, not the
+    body. Returns `[(id, body), ...]` for every call matching that shape."""
+    out = []
+    for method, path, body, _params in calls:
+        if method != "POST" or not body or set(body.keys()) != {"bcc"}:
+            continue
+        m = _BCC_ROUTE_RE.match(path)
+        if m:
+            out.append((int(m.group(1)), body))
+    return out
 
 
 # ---------------------------------------------------------------- WPL4 unit B: LinkedIn seats
@@ -689,6 +721,43 @@ def test_connect_sends_warmup_fields_on_every_create():
               body.get("reply_rate_percentage"), 30)
 
 
+def test_connect_sends_bcc_on_the_create_call_itself():
+    """Fixed 2026-09-18 (live pilot failure, tools/ingest/runs/
+    2026-09-17-pilot-connect-apply-2.json). `bcc` is a documented field on
+    `POST /email-accounts/save` itself (api.smartlead.ai/api-reference/
+    email-accounts/add-smtp), so a NEW mailbox carries it from the very
+    first write and never has to rely solely on the separate
+    `set_account_bcc` call to become sendable."""
+    recorder = _Recorder([])
+    provider = _provider(recorder)
+    config = {"warmup": dict(fleet.DEFAULT_WARMUP_CONFIG), "bcc": [REQUIRED_BCC],
+              "pool": {}, "schedule": {}}
+    with tempfile.TemporaryDirectory() as tmp:
+        cmd_connect(fpath("wp13-credentials-sample.csv"), apply_=True,
+                   provider=provider, config=config, directory=tmp)
+    bodies = _save_bodies(recorder)
+    check("at least one mailbox was created this run", len(bodies) > 0, True)
+    for body in bodies:
+        check(f"{body['from_email']}'s create body already carries the required bcc",
+              body.get("bcc"), REQUIRED_BCC)
+
+
+def test_credentials_body_carries_bcc_at_save_time():
+    row = {
+        "email": "new1@nairon-pm.com", "first_name": "New", "last_name": "One",
+        "smtp_host": "smtp.nairon-pm.com", "smtp_port": "587",
+        "smtp_user": "new1@nairon-pm.com", "smtp_password": "x",
+        "imap_host": "imap.nairon-pm.com", "imap_port": "993",
+        "imap_user": "new1@nairon-pm.com", "imap_password": "x",
+    }
+    default_body = credentials_body(row)
+    check("bcc defaults to REQUIRED_BCC when the caller passes none",
+          default_body["bcc"], REQUIRED_BCC)
+    explicit_body = credentials_body(row, bcc=["a@x.com", "b@x.com"])
+    check("an explicit multi-address bcc list is comma-joined, same format set_account_bcc uses",
+          explicit_body["bcc"], "a@x.com,b@x.com")
+
+
 def test_connect_no_warmup_flag_sends_warmup_enabled_false_only():
     # A vendor mailbox that arrives pre-warmed by the vendor's own tool —
     # `--no-warmup` sends `warmup_enabled: False` alone, never the other
@@ -743,12 +812,12 @@ def test_bcc_set_on_every_connected_account():
                                 provider=provider, directory=tmp)
         _record_stops(report)
 
-    bcc_calls = [c for c in recorder.calls if c[0] == "POST" and c[2] and set(c[2].keys()) == {"id", "bcc"}]
+    bcc_calls = _bcc_calls(recorder.calls)
     connected_rows = [r for r in report["report"]["accounts"] if r["result"] == "connected"]
     check("one set_account_bcc call per connected row",
           len(bcc_calls), len(connected_rows))
     check("every bcc call asked for the required address",
-          all(c[2]["bcc"] == REQUIRED_BCC for c in bcc_calls), True)
+          all(body["bcc"] == REQUIRED_BCC for _id, body in bcc_calls), True)
 
     connect_stage = next(s for s in report["stages"] if s["name"] == "connect")
     by_email = {r["email"]: r for r in report["report"]["accounts"]}
@@ -791,7 +860,7 @@ def test_connect_detects_unsafe_bcc_write_and_stops_writing_it():
     check("new1 stops fleet:bcc_write_unsafe",
           stopped.get("new1@nairon-pm.com"), "fleet:bcc_write_unsafe")
 
-    bcc_calls = [c for c in recorder.calls if c[0] == "POST" and c[2] and set(c[2].keys()) == {"id", "bcc"}]
+    bcc_calls = _bcc_calls(recorder.calls)
     check("exactly one bcc write is attempted across the whole run",
           len(bcc_calls), 1)
 
@@ -938,8 +1007,8 @@ def test_bcc_backfill_writes_missing_and_flags_already_set():
         code, report = cmd_bcc(apply_=True, provider=provider, directory=tmp)
         _record_stops(report)
 
-    bcc_calls = [c for c in recorder.calls if c[0] == "POST" and c[2] and set(c[2].keys()) == {"id", "bcc"}]
-    called_ids = sorted(c[2]["id"] for c in bcc_calls)
+    bcc_calls = _bcc_calls(recorder.calls)
+    called_ids = sorted(acct_id for acct_id, _body in bcc_calls)
     check("a write is attempted only for the two accounts missing the bcc",
           called_ids, [106, 999])
 
@@ -1006,10 +1075,9 @@ def test_bcc_write_detects_full_overwrite_and_stops_before_corrupting_the_rest()
     check("the later row stops fleet:bcc_skipped_unsafe_route",
           stopped.get("zzz-no-bcc@nairon-pm.com"), "fleet:bcc_skipped_unsafe_route")
 
-    write_attempts = [c for c in recorder.calls
-                      if c[0] == "POST" and c[2] and set(c[2].keys()) == {"id", "bcc"}]
+    write_attempts = _bcc_calls(recorder.calls)
     check("exactly one bcc write is attempted — the one that revealed the bug",
-          [c[2]["id"] for c in write_attempts], [106])
+          [acct_id for acct_id, _body in write_attempts], [106])
     check("bcc stage balances (every row lands passed or stopped somewhere)",
           report["balanced"], True)
     check("cmd_bcc still exits 0 (stops don't unbalance the ledger)", code, 0)
@@ -1286,6 +1354,8 @@ TESTS = (
     test_imap_mismatch_true_only_when_imap_creds_differ,
     test_connect_stops_a_row_whose_imap_credentials_differ,
     test_connect_sends_warmup_fields_on_every_create,
+    test_connect_sends_bcc_on_the_create_call_itself,
+    test_credentials_body_carries_bcc_at_save_time,
     test_connect_no_warmup_flag_sends_warmup_enabled_false_only,
     test_safe_row_redacts_credentials_body_output,
     test_bcc_set_on_every_connected_account,
