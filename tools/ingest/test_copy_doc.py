@@ -20,6 +20,12 @@ from .copy_doc import (
     COPY_DOC,
     COPY_PENDING,
     KNOWN_TOKENS,
+    LINKEDIN_COPY_DOC,
+    LINKEDIN_DEFAULT_DELAYS,
+    LINKEDIN_KNOWN_TOKENS,
+    LINKEDIN_MESSAGE,
+    LINKEDIN_NOTE_MAX,
+    LINKEDIN_REQUEST,
     SIGNATURE_TOKENS,
     UNFILLABLE_TOKENS,
     VAR_RE,
@@ -28,9 +34,16 @@ from .copy_doc import (
     CopyDocError,
     DocStep,
     DocVariant,
+    LinkedInMessage,
+    LinkedInSpec,
     main as copy_doc_main,
     parse,
     parse_lenient,
+    parse_linkedin,
+    parse_linkedin_lenient,
+    parse_linkedin_text,
+    parse_linkedin_text_lenient,
+    linkedin_validate_lines,
     parse_text,
     parse_text_lenient,
     rename_required_vars,
@@ -45,6 +58,8 @@ FAILURES: list[str] = []
 _FIXTURES = os.path.join(os.path.dirname(__file__), "fixtures")
 _GOOD_FIXTURE = os.path.join(_FIXTURES, "wp12-copy-doc.md")
 _BAD_FIXTURE = os.path.join(_FIXTURES, "wp12-copy-doc-bad.md")
+_LI_GOOD_FIXTURE = os.path.join(_FIXTURES, "wpl3-linkedin-copy.md")
+_LI_BAD_FIXTURE = os.path.join(_FIXTURES, "wpl3-linkedin-copy-bad.md")
 
 
 def check(label: str, got, want) -> None:
@@ -590,6 +605,327 @@ def test_real_doc_sender_counts_and_bcc_present_on_every_campaign():
               len(spec.bcc_list) > 0 and all(isinstance(a, str) for a in spec.bcc_list), True)
 
 
+# ---------------------------------------------------------------- WPL3 U1: LinkedIn parser
+
+def test_scan_tokens_default_args_are_unchanged_for_existing_callers():
+    # No `known=`/`unfillable=` passed: must behave exactly as the
+    # single-argument function did before the widening.
+    known, unmapped, unfillable = scan_tokens(
+        "{{first_name}} {{personalization}} {{weird_one}}")
+    check("scan_tokens default known", known, ("first_name",))
+    check("scan_tokens default unmapped", unmapped, ("weird_one",))
+    check("scan_tokens default unfillable", unfillable, ("personalization",))
+
+
+def test_sender_first_name_unmapped_by_default_known_under_linkedin():
+    known, unmapped, unfillable = scan_tokens("{{sender_first_name}}")
+    check("sender_first_name unmapped under default known", unmapped,
+          ("sender_first_name",))
+    check("sender_first_name not known under default known", known, ())
+
+    known2, unmapped2, unfillable2 = scan_tokens(
+        "{{sender_first_name}}", known=LINKEDIN_KNOWN_TOKENS)
+    check("sender_first_name known under LINKEDIN_KNOWN_TOKENS", known2,
+          ("sender_first_name",))
+    check("sender_first_name not unmapped under LINKEDIN_KNOWN_TOKENS", unmapped2, ())
+
+    check("LINKEDIN_KNOWN_TOKENS is KNOWN_TOKENS plus sender_first_name",
+          LINKEDIN_KNOWN_TOKENS, KNOWN_TOKENS | {"sender_first_name"})
+    check("KNOWN_TOKENS itself never gained sender_first_name",
+          "sender_first_name" in KNOWN_TOKENS, False)
+
+
+def test_linkedin_fixture_has_exactly_eight_sections_keyed_by_heading():
+    specs = parse_linkedin(_LI_GOOD_FIXTURE)
+    check("fixture section names", set(specs.keys()), {
+        "li/podcast/L4/Owner/no-note",
+        "li/podcast/L4/Owner/note",
+        "li/mentorship/L4/Owner/note",
+        "li/content/L2/Manager/no-note",
+        "li/sales/L3/Ops/note",
+        "li/sales/L3/Ops/no-note",
+        "li/mentorship/L4/Owner/no-note",
+        "li/content/L2/Manager/note",
+    })
+
+
+def test_linkedin_fixture_no_note_sections_have_blank_request_and_no_note():
+    specs = parse_linkedin(_LI_GOOD_FIXTURE)
+    no_note_names = (
+        "li/podcast/L4/Owner/no-note",
+        "li/content/L2/Manager/no-note",
+        "li/sales/L3/Ops/no-note",
+        "li/mentorship/L4/Owner/no-note",
+    )
+    check("exactly 4 no-note sections in the fixture",
+          {n for n in specs if n.endswith("/no-note")}, set(no_note_names))
+    for name in no_note_names:
+        spec = specs[name]
+        check(f"{name}: blank request body", spec.messages[0].body, "")
+        check(f"{name}: has_note False", spec.has_note, False)
+        check(f"{name}: note_chars 0", spec.note_chars, 0)
+        check(f"{name}: request kind/index", (spec.messages[0].kind, spec.messages[0].index),
+              (LINKEDIN_REQUEST, 0))
+
+
+def test_linkedin_fixture_note_sections_have_a_real_note():
+    specs = parse_linkedin(_LI_GOOD_FIXTURE)
+    for name in ("li/podcast/L4/Owner/note", "li/mentorship/L4/Owner/note",
+                 "li/sales/L3/Ops/note", "li/content/L2/Manager/note"):
+        spec = specs[name]
+        check(f"{name}: has_note True", spec.has_note, True)
+        check(f"{name}: note_chars matches body length", spec.note_chars,
+              len(spec.messages[0].body))
+
+
+def test_linkedin_fixture_no_delay_labels_default_to_0_3_7_0():
+    # li/podcast/L4/Owner/no-note carries no "(+N days)" label anywhere.
+    spec = parse_linkedin(_LI_GOOD_FIXTURE)["li/podcast/L4/Owner/no-note"]
+    check("default delays", [m.delay_after_days for m in spec.messages], [0, 3, 7, 0])
+    check("all defaulted", [m.delay_explicit for m in spec.messages],
+          [False, False, False, False])
+    check("delays_defaulted True", spec.delays_defaulted, True)
+    check("LINKEDIN_DEFAULT_DELAYS", LINKEDIN_DEFAULT_DELAYS, (3, 7))
+
+
+def test_linkedin_fixture_explicit_delay_labels_shift_onto_the_prior_message():
+    # li/podcast/L4/Owner/note carries "Message 2 (+5 days)" and
+    # "Message 3 (+9 days)" -> message 1's delay is 5 (from Message 2's own
+    # label), message 2's delay is 9 (from Message 3's own label), message 3
+    # (last) is always 0, and nothing here was defaulted.
+    spec = parse_linkedin(_LI_GOOD_FIXTURE)["li/podcast/L4/Owner/note"]
+    delays = [m.delay_after_days for m in spec.messages]
+    explicit = [m.delay_explicit for m in spec.messages]
+    check("delays with two explicit annotations", delays, [0, 5, 9, 0])
+    check("explicit flags", explicit, [False, True, True, False])
+    check("delays_defaulted False (nothing defaulted)", spec.delays_defaulted, False)
+    check("last message kind/index", (spec.messages[-1].kind, spec.messages[-1].index),
+          (LINKEDIN_MESSAGE, 3))
+
+
+def test_linkedin_fixture_approval_markers_cover_all_three_states():
+    specs = parse_linkedin(_LI_GOOD_FIXTURE)
+    yes_spec = specs["li/podcast/L4/Owner/no-note"]
+    check("**Approve:** yes -> approved True", yes_spec.approved, True)
+    check("approval_note verbatim value", yes_spec.approval_note, "yes")
+
+    changes_spec = specs["li/mentorship/L4/Owner/note"]
+    check("Approve: changes -> approved False", changes_spec.approved, False)
+    check("approval_note verbatim value", changes_spec.approval_note, "changes")
+
+    unmarked_spec = specs["li/content/L2/Manager/no-note"]
+    check("no marker -> approved None", unmarked_spec.approved, None)
+    check("no marker -> approval_note empty", unmarked_spec.approval_note, "")
+
+
+def test_linkedin_fixture_note_chars_320_over_the_cap_parser_only_reports():
+    # The parser never enforces LINKEDIN_NOTE_MAX; it only reports the
+    # count. The length stop (copy:note_too_long) belongs to the reconciler.
+    spec = parse_linkedin(_LI_GOOD_FIXTURE)["li/sales/L3/Ops/note"]
+    check("note_chars 320", spec.note_chars, 320)
+    check("320 is over LINKEDIN_NOTE_MAX (280)", spec.note_chars > LINKEDIN_NOTE_MAX, True)
+    check("parsing itself does not raise on an over-cap note", spec.has_note, True)
+
+
+def test_linkedin_fixture_unfillable_and_unmapped_tokens():
+    spec = parse_linkedin(_LI_GOOD_FIXTURE)["li/sales/L3/Ops/no-note"]
+    check("personalization is unfillable", spec.unfillable_tokens, ("personalization",))
+    check("job_title is unmapped", spec.unmapped_tokens, ("job_title",))
+
+
+def test_linkedin_fixture_copy_pending_flag():
+    spec = parse_linkedin(_LI_GOOD_FIXTURE)["li/mentorship/L4/Owner/no-note"]
+    check("copy_pending True", spec.copy_pending, True)
+
+    others = parse_linkedin(_LI_GOOD_FIXTURE)
+    check("copy_pending True for exactly one section",
+          [n for n, s in others.items() if s.copy_pending],
+          ["li/mentorship/L4/Owner/no-note"])
+
+
+def test_linkedin_fixture_two_message_section_stays_valid_with_delays_0_3_0():
+    # li/content/L2/Manager/note carries only Message 1 and Message 2 —
+    # fewer than the usual three, and still a valid section.
+    spec = parse_linkedin(_LI_GOOD_FIXTURE)["li/content/L2/Manager/note"]
+    check("request + 2 messages, not 4", len(spec.messages), 3)
+    check("delays [0, 3, 0]", [m.delay_after_days for m in spec.messages], [0, 3, 0])
+    check("message 1 defaulted, message 2 (last) is not", spec.delays_defaulted, True)
+
+
+def test_linkedin_fixture_tokens_accumulate_across_the_whole_section():
+    spec = parse_linkedin(_LI_GOOD_FIXTURE)["li/sales/L3/Ops/note"]
+    check("known tokens include request + message vars",
+          set(spec.known_tokens),
+          {"first_name", "company_name", "sender_first_name"})
+
+
+def test_linkedin_fixture_bogus_stat_bullets_are_ignored_by_the_parser():
+    # li/podcast/L4/Owner/no-note's own "- chars: 999 | words: 999" /
+    # "- variables: nonexistent_token_zzz" bullets under its Request block
+    # disagree with the real (blank) body — proving the parser never reads
+    # them for anything.
+    spec = parse_linkedin(_LI_GOOD_FIXTURE)["li/podcast/L4/Owner/no-note"]
+    check("request body is really blank, not 999 chars", spec.messages[0].body, "")
+    check("the bogus token never entered known/unmapped/unfillable",
+          "nonexistent_token_zzz" in (spec.known_tokens + spec.unmapped_tokens
+                                       + spec.unfillable_tokens), False)
+    for m in spec.messages:
+        check(f"{m.kind}{m.index}: no stray bullet text leaked into the body",
+              ("chars:" in m.body) or ("variables:" in m.body), False)
+
+
+def test_linkedin_lenient_isolates_bad_sections_and_keeps_the_good_one():
+    specs, errors = parse_linkedin_lenient(_LI_BAD_FIXTURE)
+    check("only the good section survives", set(specs.keys()),
+          {"li/podcast/L4/Owner/no-note"})
+    check("five bad sections recorded by name", set(errors.keys()), {
+        "li/bad/L4/Owner/no-request",
+        "li/bad/L4/Owner/no-messages",
+        "li/bad/L4/Owner/gap",
+        "li/bad/L4/Owner/blank-message",
+        "li/bad/L4/Owner/no-fence",
+    })
+    check("no **Request** block",
+          "no **Request** block" in errors["li/bad/L4/Owner/no-request"], True)
+    check("zero **Message N** blocks",
+          "zero **Message N** blocks" in errors["li/bad/L4/Owner/no-messages"], True)
+    check("message numbers not contiguous",
+          "not contiguous from 1" in errors["li/bad/L4/Owner/gap"], True)
+    check("blank placeholder used in a Message block",
+          "blank placeholder used in a Message block" in errors["li/bad/L4/Owner/blank-message"],
+          True)
+    check("label with no fenced body",
+          "has no fenced body" in errors["li/bad/L4/Owner/no-fence"], True)
+    check("every error prefixed with its section name",
+          all(errors[name].startswith(name + ":") for name in errors), True)
+
+
+def test_linkedin_parse_strict_raises_on_the_bad_fixture():
+    _expect_raises("strict parse_linkedin raises on the bad fixture",
+                    parse_linkedin, _LI_BAD_FIXTURE)
+
+
+def test_linkedin_an_unnamed_heading_still_raises_even_lenient():
+    _expect_raises("strict: '## ' with no name raises",
+                    parse_linkedin_text, "## \nbody\n")
+    _expect_raises("lenient: '## ' with no name still raises",
+                    parse_linkedin_text_lenient, "## \nbody\n")
+
+
+def test_linkedin_non_li_sections_are_discarded_without_error():
+    text = (
+        "# Title\n\nSome preamble.\n\n---\n\n"
+        "## not-a-campaign-heading\n\nignored text\n\n---\n\n"
+        "## li/only/one\n\n**Request**\n```\n"
+        "(blank — no note, plain connection request)\n```\n\n"
+        "**Message 1**\n```\nBody one.\n\n- {{sender_first_name}}\n```\n"
+    )
+    specs = parse_linkedin_text(text)
+    check("only the li/ section is kept", set(specs.keys()), {"li/only/one"})
+
+
+def test_linkedin_validate_lines_format():
+    specs = parse_linkedin(_LI_GOOD_FIXTURE)
+    lines = linkedin_validate_lines(specs)
+    check("one line per campaign", len(lines), len(specs))
+    for line in lines:
+        check(f"line has the steps field: {line!r}", "steps=" in line, True)
+        check(f"line has the note field: {line!r}", "· note=" in line, True)
+        check(f"line has the approved field: {line!r}", "· approved=" in line, True)
+        check(f"line has the delays field: {line!r}", "· delays=" in line, True)
+        check(f"line has the unmapped field: {line!r}", "· unmapped=" in line, True)
+        check(f"line has the unfillable field: {line!r}", "· unfillable=" in line, True)
+
+
+def test_linkedin_cli_exit_1_on_the_good_fixture_because_it_has_an_unmapped_token():
+    check("--linkedin exit code on the fixture",
+          copy_doc_main(["--linkedin", "--validate", _LI_GOOD_FIXTURE]), 1)
+
+
+def test_linkedin_cli_exit_1_on_a_malformed_doc():
+    check("--linkedin exit code on the bad fixture",
+          copy_doc_main(["--linkedin", "--validate", _LI_BAD_FIXTURE]), 1)
+
+
+def test_linkedin_cli_exit_0_on_the_real_doc():
+    check("--linkedin exit code on the real doc", copy_doc_main(["--linkedin"]), 0)
+
+
+def test_linkedin_cli_default_path_is_the_linkedin_constant():
+    check("LINKEDIN_COPY_DOC points at the real 2026-09-16 doc", LINKEDIN_COPY_DOC,
+          "context/strategy/linkedin-sequences-2026-09-16.md")
+
+
+def test_linkedin_cli_without_the_flag_uses_the_old_parser_and_default_path():
+    # Byte-identical to the pre-existing Smartlead-doc CLI path: no
+    # --linkedin means COPY_DOC's parser (splits on '### ', which the
+    # LinkedIn fixture has none of) — zero sections, clean, exit 0 — not
+    # the LinkedIn parser's 8-section reading of the same file.
+    check("no --linkedin against the li fixture: old parser sees 0 sections",
+          copy_doc_main(["--validate", _LI_GOOD_FIXTURE]), 0)
+
+
+
+def test_real_linkedin_doc_has_exactly_8_sections_named_for_the_8_tabs():
+    specs = parse_linkedin()
+    check("8 LinkedIn campaigns", len(specs), 8)
+    check("names match the tab", set(specs.keys()), {
+        "li/podcast/L4/Owner/no-note",
+        "li/podcast/L4/Owner/note",
+        "li/mentorship/L4/Owner/no-note",
+        "li/mentorship/L4/Owner/note",
+        "li/sales/L3/Ops/no-note",
+        "li/sales/L3/Ops/note",
+        "li/content/L2/Manager/no-note",
+        "li/content/L2/Manager/note",
+    })
+
+
+def test_real_linkedin_doc_every_section_has_4_messages_with_delays_0_3_7_0():
+    specs = parse_linkedin()
+    for name, spec in specs.items():
+        check(f"{name}: 4 messages", len(spec.messages), 4)
+        check(f"{name}: delays [0,3,7,0]",
+              [m.delay_after_days for m in spec.messages], [0, 3, 7, 0])
+
+
+def test_real_linkedin_doc_no_note_sections_have_no_note():
+    specs = parse_linkedin()
+    no_note = [name for name in specs if name.endswith("/no-note")]
+    check("exactly 4 no-note sections", len(no_note), 4)
+    for name in no_note:
+        check(f"{name}: has_note False", specs[name].has_note, False)
+
+
+def test_real_linkedin_doc_note_sections_stay_under_the_character_cap():
+    specs = parse_linkedin()
+    for name, spec in specs.items():
+        if spec.has_note:
+            check(f"{name}: note_chars <= LINKEDIN_NOTE_MAX",
+                  spec.note_chars <= LINKEDIN_NOTE_MAX, True)
+
+
+def test_real_linkedin_doc_has_no_unmapped_tokens_anywhere():
+    specs = parse_linkedin()
+    for name, spec in specs.items():
+        check(f"{name}: no unmapped tokens", spec.unmapped_tokens, ())
+
+
+def test_real_linkedin_doc_approved_is_none_or_true_for_all_8():
+    # Written to survive Luka actually approving the doc: today every
+    # section is unmarked (None); once approved it flips to True, never
+    # False, and this assertion still holds either way.
+    specs = parse_linkedin()
+    check("approved in (None, True) for all 8",
+          all(spec.approved in (None, True) for spec in specs.values()), True)
+
+
+def test_linkedin_parse_lenient_reads_the_good_fixture_with_no_errors():
+    specs, errors = parse_linkedin_lenient(_LI_GOOD_FIXTURE)
+    check("no errors on a clean doc", errors, {})
+    check("lenient matches strict on a clean doc", specs, parse_linkedin(_LI_GOOD_FIXTURE))
+
+
 # ---------------------------------------------------------------- module hygiene
 
 def test_module_imports_stdlib_and_dataclasses_only():
@@ -615,7 +951,7 @@ def test_module_makes_no_network_calls_by_construction():
 
 
 def test_dataclasses_are_frozen():
-    for cls in (DocVariant, DocStep, CampaignSpec):
+    for cls in (DocVariant, DocStep, CampaignSpec, LinkedInMessage, LinkedInSpec):
         check(f"{cls.__name__} is frozen",
               cls.__dataclass_params__.frozen, True)
 
@@ -683,6 +1019,37 @@ TESTS = (
     test_real_doc_never_has_the_signature_token_left_in_a_body,
     test_real_doc_signature_stripped_flag_is_reachable_and_sales_only,
     test_real_doc_sender_counts_and_bcc_present_on_every_campaign,
+    test_scan_tokens_default_args_are_unchanged_for_existing_callers,
+    test_sender_first_name_unmapped_by_default_known_under_linkedin,
+    test_linkedin_fixture_has_exactly_eight_sections_keyed_by_heading,
+    test_linkedin_fixture_no_note_sections_have_blank_request_and_no_note,
+    test_linkedin_fixture_note_sections_have_a_real_note,
+    test_linkedin_fixture_no_delay_labels_default_to_0_3_7_0,
+    test_linkedin_fixture_explicit_delay_labels_shift_onto_the_prior_message,
+    test_linkedin_fixture_approval_markers_cover_all_three_states,
+    test_linkedin_fixture_note_chars_320_over_the_cap_parser_only_reports,
+    test_linkedin_fixture_unfillable_and_unmapped_tokens,
+    test_linkedin_fixture_copy_pending_flag,
+    test_linkedin_fixture_two_message_section_stays_valid_with_delays_0_3_0,
+    test_linkedin_fixture_tokens_accumulate_across_the_whole_section,
+    test_linkedin_fixture_bogus_stat_bullets_are_ignored_by_the_parser,
+    test_linkedin_lenient_isolates_bad_sections_and_keeps_the_good_one,
+    test_linkedin_parse_strict_raises_on_the_bad_fixture,
+    test_linkedin_an_unnamed_heading_still_raises_even_lenient,
+    test_linkedin_non_li_sections_are_discarded_without_error,
+    test_linkedin_validate_lines_format,
+    test_linkedin_cli_exit_1_on_the_good_fixture_because_it_has_an_unmapped_token,
+    test_linkedin_cli_exit_1_on_a_malformed_doc,
+    test_linkedin_cli_exit_0_on_the_real_doc,
+    test_linkedin_cli_default_path_is_the_linkedin_constant,
+    test_linkedin_cli_without_the_flag_uses_the_old_parser_and_default_path,
+    test_real_linkedin_doc_has_exactly_8_sections_named_for_the_8_tabs,
+    test_real_linkedin_doc_every_section_has_4_messages_with_delays_0_3_7_0,
+    test_real_linkedin_doc_no_note_sections_have_no_note,
+    test_real_linkedin_doc_note_sections_stay_under_the_character_cap,
+    test_real_linkedin_doc_has_no_unmapped_tokens_anywhere,
+    test_real_linkedin_doc_approved_is_none_or_true_for_all_8,
+    test_linkedin_parse_lenient_reads_the_good_fixture_with_no_errors,
     test_module_imports_stdlib_and_dataclasses_only,
     test_module_makes_no_network_calls_by_construction,
     test_dataclasses_are_frozen,

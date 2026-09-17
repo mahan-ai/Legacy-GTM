@@ -35,6 +35,15 @@ that wants the doc trustworthy or not at all (the `--validate` CLI).
 `parse_lenient`/`parse_text_lenient` isolate each section instead, so a
 single bad campaign never costs the other 34 (`campaign_reconcile.
 copy_stage`, WP12 review, 2026-09-15) — see their docstrings.
+
+WPL3 Unit 1 adds a SECOND, independent pure parser below (`parse_linkedin*`)
+for `context/strategy/linkedin-sequences-2026-09-16.md` — a different doc
+shape entirely: `## ` headings (not `### `), no config table, no `Subject:`
+lines, no A/B variants, fenced blocks labelled `**Request**`/`**Message N**`,
+tokens already snake_case. It shares only `scan_tokens` (widened with
+optional `known`/`unfillable` keywords, defaults unchanged) and
+`CopyDocError` with the Smartlead-doc parser above; nothing else is reused,
+and nothing new here changes an existing function's behaviour or dataclass.
 """
 from __future__ import annotations
 
@@ -189,13 +198,20 @@ def _has_signature_token(text: str) -> bool:
     return any(t in SIGNATURE_TOKENS for t in VAR_RE.findall(text))
 
 
-def scan_tokens(text: str) -> tuple[tuple[str, ...], tuple[str, ...], tuple[str, ...]]:
+def scan_tokens(text: str, *, known: frozenset = KNOWN_TOKENS,
+                 unfillable: frozenset = UNFILLABLE_TOKENS
+                 ) -> tuple[tuple[str, ...], tuple[str, ...], tuple[str, ...]]:
     """Runs AFTER (a) and (b). Buckets every `{{...}}` token in `text` into
     (known, unmapped, unfillable), each de-duplicated in first-seen order.
-    `unmapped` is what `--validate` flags as "outside the known set"."""
-    known: list[str] = []
-    unmapped: list[str] = []
-    unfillable: list[str] = []
+    `unmapped` is what `--validate` flags as "outside the known set".
+
+    `known`/`unfillable` default to the Smartlead-doc tables so every
+    existing caller behaves exactly as before; the LinkedIn parser passes
+    `known=LINKEDIN_KNOWN_TOKENS` to accept `sender_first_name` without
+    changing what the Smartlead path calls unmapped."""
+    known_out: list[str] = []
+    unmapped_out: list[str] = []
+    unfillable_out: list[str] = []
     seen: set[str] = set()
     for m in VAR_RE.finditer(text):
         name = m.group(1)
@@ -206,13 +222,13 @@ def scan_tokens(text: str) -> tuple[tuple[str, ...], tuple[str, ...], tuple[str,
             f"token {name!r} is still spelled its old name after "
             f"rename_variables — this is a parser bug, not doc data"
         )
-        if name in KNOWN_TOKENS:
-            known.append(name)
-        elif name in UNFILLABLE_TOKENS:
-            unfillable.append(name)
+        if name in known:
+            known_out.append(name)
+        elif name in unfillable:
+            unfillable_out.append(name)
         else:
-            unmapped.append(name)
-    return tuple(known), tuple(unmapped), tuple(unfillable)
+            unmapped_out.append(name)
+    return tuple(known_out), tuple(unmapped_out), tuple(unfillable_out)
 
 
 def rename_required_vars(vars_: tuple[str, ...]) -> tuple[str, ...]:
@@ -489,17 +505,340 @@ def validate_lines(specs: dict[str, CampaignSpec]) -> list[str]:
     return lines
 
 
+# =================================================================== WPL3 U1
+# The LinkedIn/HeyReach copy doc — a SIBLING parser, not a reuse of
+# `_parse_section`. See the module docstring for why: no config table, no
+# `Subject:` lines, no A/B variants, `## ` (not `### `) headings, fenced
+# blocks labelled `**Request**`/`**Message N**`, already-snake_case tokens.
+# Nothing above this banner is changed by anything below it.
+
+LINKEDIN_COPY_DOC = "context/strategy/linkedin-sequences-2026-09-16.md"
+
+# `sender_first_name` is known ONLY on the LinkedIn path — never added to
+# KNOWN_TOKENS itself, or an unmapped Smartlead token would silently become
+# "known" everywhere.
+LINKEDIN_KNOWN_TOKENS: frozenset[str] = KNOWN_TOKENS | {"sender_first_name"}
+
+LINKEDIN_NOTE_MAX = 280        # LinkedIn's REAL connection-note cap. This used to read
+                                # 300, matching decisions.md 2026-09-16 18:16's own
+                                # "300-character note request" line — but heyreach.py's
+                                # CONNECTION_NOTE_MAX (`_check_note`, enforced, never
+                                # truncated) and context/process/11-linkedin-heyreach.md §2
+                                # both say 280, and 280 is LinkedIn's actual platform cap;
+                                # decisions.md's 300 was wrong. Left at 300 here, a
+                                # 281-300 char note used to clear this stage's
+                                # `copy:note_too_long` gate cleanly and then die at apply
+                                # time as an `apply:api_error` instead — the stop reason
+                                # that exists to catch exactly this, off by 20 characters.
+LINKEDIN_DEFAULT_DELAYS: tuple[int, ...] = (3, 7)   # days AFTER the previous message
+LINKEDIN_REQUEST = "request"
+LINKEDIN_MESSAGE = "message"
+
+# Split on `## ` (two hashes). This doc never uses `### `, so there is no
+# ambiguity with the Smartlead doc's `_SECTION_SPLIT_RE` above.
+_LI_SECTION_SPLIT_RE = re.compile(r"(?m)^## ")
+
+# A block label: **Request** or **Message N**, optionally carrying the
+# doc's own "(+N days)" annotation on the SAME heading it appears on.
+_LI_LABEL_RE = re.compile(
+    r"(?m)^\*\*(Request|Message\s+(\d+))(?:\s*\(\+\s*(\d+)\s*days?\))?\*\*\s*$"
+)
+
+# The first fenced block after a label. Content is everything between the
+# opening fence's newline and the closing fence, verbatim.
+_LI_FENCE_RE = re.compile(r"```[^\n]*\n(.*?)```", re.DOTALL)
+
+# Today's doc literally: "(blank — no note, plain connection request)".
+_LI_BLANK_RE = re.compile(r"^\(\s*blank\b.*\)$", re.IGNORECASE | re.DOTALL)
+
+_LI_APPROVED_RE = re.compile(
+    r"(?mi)^\s*(?:[-*]\s*)?(?:\*\*)?Approved?(?:\*\*)?\s*:\s*(?:\*\*)?\s*"
+    r"([^*\n]+?)\s*(?:\*\*)?\s*$"
+)
+
+_LI_APPROVED_TRUE_VALUES = {"yes", "y", "approved"}
+
+
+@dataclass(frozen=True)
+class LinkedInMessage:
+    kind: str               # LINKEDIN_REQUEST | LINKEDIN_MESSAGE
+    index: int               # 0 for the request, then 1, 2, 3 …
+    body: str                # verbatim, {{token}} spelling, "" for a no-note request
+    delay_after_days: int    # OUR after-semantics: days to wait AFTER this step; last step 0
+    delay_explicit: bool     # True when the heading carried "(+N days)"
+
+
+@dataclass(frozen=True)
+class LinkedInSpec:
+    name: str                       # the `## ` heading = the tab name = the join key
+    approved: bool | None            # True = "yes"; False = an explicit non-yes; None = no marker
+    approval_note: str               # the marker's verbatim value, "" when absent
+    messages: tuple[LinkedInMessage, ...]   # request first, then message 1..n
+    note_chars: int                  # len(messages[0].body)
+    has_note: bool                   # bool(messages[0].body.strip())
+    copy_pending: bool
+    known_tokens: tuple[str, ...]
+    unmapped_tokens: tuple[str, ...]
+    unfillable_tokens: tuple[str, ...]
+    delays_defaulted: bool           # any message delay came from LINKEDIN_DEFAULT_DELAYS
+
+
+def _li_fence_body(segment: str) -> str | None:
+    """The first fenced block's content in `segment`, or None if there is
+    none. Body normalisation only: drop one leading blank line if present,
+    rstrip trailing whitespace. Bullet lines after the closing fence (the
+    doc's own `- chars: …` / `- words: …` / `- variables: …`) are outside
+    `segment`'s first-fence match and so are never read at all."""
+    m = _LI_FENCE_RE.search(segment)
+    if not m:
+        return None
+    raw = m.group(1)
+    if raw.startswith("\n"):
+        raw = raw[1:]  # one leading blank line inside the fence, if present
+    return raw.rstrip()
+
+
+def _li_segment_after(label: re.Match, all_labels: list[re.Match], chunk: str) -> str:
+    """Text from the end of `label`'s heading line to the start of the next
+    label in `all_labels` (or the end of `chunk`)."""
+    later = [m.start() for m in all_labels if m.start() > label.start()]
+    end = min(later) if later else len(chunk)
+    return chunk[label.end():end]
+
+
+def _li_extract_body(name: str, label: re.Match, label_repr: str, *,
+                      is_request: bool, all_labels: list[re.Match], chunk: str) -> str:
+    segment = _li_segment_after(label, all_labels, chunk)
+    raw = _li_fence_body(segment)
+    if raw is None:
+        raise CopyDocError(f"{name}: {label_repr} has no fenced body")
+    stripped = raw.strip()
+    if _LI_BLANK_RE.match(stripped):
+        if not is_request:
+            raise CopyDocError(f"{name}: the blank placeholder used in a Message block")
+        return ""
+    if stripped == "":
+        return ""
+    return raw
+
+
+def _parse_linkedin_section(name: str, chunk: str) -> LinkedInSpec:
+    labels = list(_LI_LABEL_RE.finditer(chunk))
+    request_matches = [m for m in labels if m.group(1) == "Request"]
+    message_matches = [m for m in labels if m.group(1) != "Request"]
+
+    if not request_matches:
+        raise CopyDocError(f"{name}: no **Request** block")
+    if not message_matches:
+        raise CopyDocError(f"{name}: zero **Message N** blocks")
+
+    seen_labels: set[str] = set()
+    for m in labels:
+        ident = "request" if m.group(1) == "Request" else f"message{m.group(2)}"
+        if ident in seen_labels:
+            raise CopyDocError(
+                f"{name}: two blocks with the same label ({m.group(1).strip()})"
+            )
+        seen_labels.add(ident)
+
+    nums = sorted(int(m.group(2)) for m in message_matches)
+    if nums != list(range(1, len(nums) + 1)):
+        raise CopyDocError(f"{name}: message numbers not contiguous from 1: {nums}")
+
+    req_m = request_matches[0]
+    request_body = _li_extract_body(
+        name, req_m, "Request", is_request=True, all_labels=labels, chunk=chunk
+    )
+
+    message_matches_sorted = sorted(message_matches, key=lambda m: int(m.group(2)))
+    message_bodies: dict[int, str] = {}
+    message_explicit_days: dict[int, int | None] = {}
+    for m in message_matches_sorted:
+        num = int(m.group(2))
+        body = _li_extract_body(
+            name, m, f"Message {num}", is_request=False, all_labels=labels, chunk=chunk
+        )
+        message_bodies[num] = body
+        message_explicit_days[num] = int(m.group(3)) if m.group(3) else None
+
+    n = len(message_bodies)
+
+    known_acc: list[str] = []
+    unmapped_acc: list[str] = []
+    unfillable_acc: list[str] = []
+    seen_tok: set[str] = set()
+    copy_pending = COPY_PENDING in request_body
+
+    def _accumulate(body: str) -> None:
+        nonlocal copy_pending
+        if COPY_PENDING in body:
+            copy_pending = True
+        known, unmapped, unfillable = scan_tokens(body, known=LINKEDIN_KNOWN_TOKENS)
+        for tok in known:
+            if tok not in seen_tok:
+                seen_tok.add(tok)
+                known_acc.append(tok)
+        for tok in unmapped:
+            if tok not in seen_tok:
+                seen_tok.add(tok)
+                unmapped_acc.append(tok)
+        for tok in unfillable:
+            if tok not in seen_tok:
+                seen_tok.add(tok)
+                unfillable_acc.append(tok)
+
+    _accumulate(request_body)
+    for num in range(1, n + 1):
+        _accumulate(message_bodies[num])
+
+    messages: list[LinkedInMessage] = [
+        LinkedInMessage(kind=LINKEDIN_REQUEST, index=0, body=request_body,
+                         delay_after_days=0, delay_explicit=False)
+    ]
+    delays_defaulted = False
+    for i in range(1, n + 1):
+        if i == n:
+            delay, explicit = 0, False  # the last message never carries a wait
+        else:
+            next_days = message_explicit_days.get(i + 1)
+            if next_days is not None:
+                delay, explicit = next_days, True
+            else:
+                default_idx = i - 1
+                delay = LINKEDIN_DEFAULT_DELAYS[default_idx] \
+                    if default_idx < len(LINKEDIN_DEFAULT_DELAYS) else 0
+                explicit = False
+                delays_defaulted = True
+        messages.append(LinkedInMessage(
+            kind=LINKEDIN_MESSAGE, index=i, body=message_bodies[i],
+            delay_after_days=delay, delay_explicit=explicit,
+        ))
+
+    approved: bool | None = None
+    approval_note = ""
+    am = _LI_APPROVED_RE.search(chunk)
+    if am:
+        approval_note = am.group(1).strip()
+        approved = approval_note.lower() in _LI_APPROVED_TRUE_VALUES
+
+    return LinkedInSpec(
+        name=name,
+        approved=approved,
+        approval_note=approval_note,
+        messages=tuple(messages),
+        note_chars=len(messages[0].body),
+        has_note=bool(messages[0].body.strip()),
+        copy_pending=copy_pending,
+        known_tokens=tuple(known_acc),
+        unmapped_tokens=tuple(unmapped_acc),
+        unfillable_tokens=tuple(unfillable_acc),
+        delays_defaulted=delays_defaulted,
+    )
+
+
+def _li_split_sections(text: str):
+    """Yields (name, chunk) for every `## ` chunk whose first line starts
+    with `li/`; everything else (the `# ` title, the preamble, any other
+    `## ` block) is silently discarded — except a heading with no name at
+    all, which always raises, strict or lenient, because there is nothing
+    to file it under."""
+    for chunk in _LI_SECTION_SPLIT_RE.split(text)[1:]:
+        cut = chunk.find("\n## ")
+        if cut != -1:
+            chunk = chunk[:cut]
+        first_line = chunk.split("\n", 1)[0].strip()
+        if not first_line:
+            raise CopyDocError("a '## ' heading with no campaign name")
+        if not first_line.startswith("li/"):
+            continue
+        yield first_line, chunk
+
+
+def parse_linkedin_text(text: str) -> dict[str, LinkedInSpec]:
+    """All-or-nothing: one malformed `li/…` section raises and nothing
+    comes back. Mirrors `parse_text`'s contract on the Smartlead doc."""
+    specs: dict[str, LinkedInSpec] = {}
+    for name, chunk in _li_split_sections(text):
+        specs[name] = _parse_linkedin_section(name, chunk)
+    return specs
+
+
+def parse_linkedin(path: str = LINKEDIN_COPY_DOC) -> dict[str, LinkedInSpec]:
+    with open(path, "r", encoding="utf-8") as f:
+        text = f.read()
+    return parse_linkedin_text(text)
+
+
+def parse_linkedin_text_lenient(text: str) -> tuple[dict[str, LinkedInSpec], dict[str, str]]:
+    """Mirrors `parse_text_lenient` exactly: one malformed section is
+    caught and recorded by name in the second dict, the rest still come
+    back; a `## ` heading with no name still raises even here."""
+    specs: dict[str, LinkedInSpec] = {}
+    errors: dict[str, str] = {}
+    for name, chunk in _li_split_sections(text):
+        try:
+            specs[name] = _parse_linkedin_section(name, chunk)
+        except CopyDocError as e:
+            errors[name] = str(e)
+    return specs, errors
+
+
+def parse_linkedin_lenient(path: str = LINKEDIN_COPY_DOC) -> tuple[dict[str, LinkedInSpec], dict[str, str]]:
+    with open(path, "r", encoding="utf-8") as f:
+        text = f.read()
+    return parse_linkedin_text_lenient(text)
+
+
+def linkedin_validate_lines(specs: dict[str, LinkedInSpec]) -> list[str]:
+    lines: list[str] = []
+    for name, spec in specs.items():
+        delays = [m.delay_after_days for m in spec.messages]
+        approved_str = ("unmarked" if spec.approved is None
+                         else "yes" if spec.approved else "no")
+        unmapped = ", ".join(spec.unmapped_tokens) if spec.unmapped_tokens else "-"
+        unfillable = ", ".join(spec.unfillable_tokens) if spec.unfillable_tokens else "-"
+        lines.append(
+            f"{name} · steps={len(spec.messages)} "
+            f"· note={'y' if spec.has_note else 'n'}({spec.note_chars}) "
+            f"· approved={approved_str} · delays={delays} "
+            f"· unmapped={unmapped} · unfillable={unfillable}"
+        )
+    return lines
+
+
 def main(argv: list[str] | None = None) -> int:
     """`--validate <path>`: parse PATH and print one line per campaign, a
     human sanity check with zero writes and zero network. Exits 0 only when
-    nothing raised and no unmapped token was found anywhere."""
+    nothing raised and no unmapped token was found anywhere. `--linkedin`
+    switches the whole command to the LinkedIn/HeyReach doc and parser;
+    without it, behaviour is byte-identical to before this flag existed."""
     ap = argparse.ArgumentParser(prog="copy_doc")
-    ap.add_argument("--validate", metavar="PATH", default=COPY_DOC,
-                     help=f"doc to parse (default: {COPY_DOC})")
+    ap.add_argument("--validate", metavar="PATH", default=None,
+                     help=f"doc to parse (default: {COPY_DOC}, or "
+                          f"{LINKEDIN_COPY_DOC} with --linkedin)")
+    ap.add_argument("--linkedin", action="store_true",
+                     help="parse the LinkedIn/HeyReach sequence doc instead")
     args = ap.parse_args(argv)
 
+    if args.linkedin:
+        path = args.validate if args.validate is not None else LINKEDIN_COPY_DOC
+        try:
+            specs = parse_linkedin(path)
+        except (CopyDocError, OSError) as e:
+            print(f"CopyDocError: {e}", file=sys.stderr)
+            return 1
+
+        for line in linkedin_validate_lines(specs):
+            print(line)
+
+        any_unmapped = any(spec.unmapped_tokens for spec in specs.values())
+        print(f"{len(specs)} campaigns parsed"
+              + (", UNMAPPED TOKEN FOUND" if any_unmapped else ", clean"))
+        return 1 if any_unmapped else 0
+
+    path = args.validate if args.validate is not None else COPY_DOC
     try:
-        specs = parse(args.validate)
+        specs = parse(path)
     except (CopyDocError, OSError) as e:
         print(f"CopyDocError: {e}", file=sys.stderr)
         return 1

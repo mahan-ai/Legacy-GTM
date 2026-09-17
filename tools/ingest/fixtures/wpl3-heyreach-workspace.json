@@ -1,0 +1,253 @@
+{
+  "campaigns": [
+    {
+      "id": "hr-unchanged",
+      "name": "li/podcast/L4/Owner/note",
+      "status": "DRAFT",
+      "senders": [
+        "luka@fake.li",
+        "mahan@fake.li"
+      ],
+      "messages": [
+        {
+          "kind": "connection_request",
+          "body": "{{first_name}}, would love to connect.",
+          "delay_after_days": 0
+        },
+        {
+          "kind": "message",
+          "body": "{{first_name}}, {{outreach_hook}} want to connect?\n\n- {{sender_first_name}}",
+          "delay_after_days": 3
+        },
+        {
+          "kind": "message",
+          "body": "Following up on that.\n\n- {{sender_first_name}}",
+          "delay_after_days": 7
+        },
+        {
+          "kind": "message",
+          "body": "Last note from me.\n\n- {{sender_first_name}}",
+          "delay_after_days": 0
+        }
+      ]
+    },
+    {
+      "id": "hr-rename",
+      "name": "Mentorship LinkedIn (old)",
+      "status": "DRAFT",
+      "senders": [
+        "luka@fake.li",
+        "mahan@fake.li"
+      ],
+      "messages": [
+        {
+          "kind": "connection_request",
+          "body": "",
+          "delay_after_days": 0
+        },
+        {
+          "kind": "message",
+          "body": "{{first_name}}, {{outreach_hook}} open to a quick call?\n\n- {{sender_first_name}}",
+          "delay_after_days": 3
+        },
+        {
+          "kind": "message",
+          "body": "Second message body.\n\n- {{sender_first_name}}",
+          "delay_after_days": 7
+        },
+        {
+          "kind": "message",
+          "body": "Third message body.\n\n- {{sender_first_name}}",
+          "delay_after_days": 0
+        }
+      ]
+    },
+    {
+      "id": "hr-adopt-target",
+      "name": "li/mentorship/L4/Owner/note",
+      "status": "DRAFT",
+      "senders": [
+        "luka@fake.li",
+        "mahan@fake.li"
+      ],
+      "messages": [
+        {
+          "kind": "connection_request",
+          "body": "{{first_name}}, would love to connect.",
+          "delay_after_days": 0
+        },
+        {
+          "kind": "message",
+          "body": "{{first_name}}, {{outreach_hook}} open to a quick call?\n\n- {{sender_first_name}}",
+          "delay_after_days": 3
+        },
+        {
+          "kind": "message",
+          "body": "Second message body.\n\n- {{sender_first_name}}",
+          "delay_after_days": 7
+        },
+        {
+          "kind": "message",
+          "body": "Third message body.\n\n- {{sender_first_name}}",
+          "delay_after_days": 0
+        }
+      ]
+    },
+    {
+      "id": "hr-dup-a",
+      "name": "li/sales/L3/Ops/note",
+      "status": "DRAFT",
+      "senders": [
+        "luka@fake.li"
+      ],
+      "messages": [
+        {
+          "kind": "connection_request",
+          "body": "{{first_name}}, would love to connect.",
+          "delay_after_days": 0
+        },
+        {
+          "kind": "message",
+          "body": "{{first_name}}, worth a look at {{company_name}}?\n\n- {{sender_first_name}}",
+          "delay_after_days": 3
+        },
+        {
+          "kind": "message",
+          "body": "Circling back on this.\n\n- {{sender_first_name}}",
+          "delay_after_days": 7
+        },
+        {
+          "kind": "message",
+          "body": "Last one from me.\n\n- {{sender_first_name}}",
+          "delay_after_days": 0
+        }
+      ]
+    },
+    {
+      "id": "hr-dup-b",
+      "name": "li/sales/L3/Ops/note",
+      "status": "DRAFT",
+      "senders": [
+        "mahan@fake.li"
+      ],
+      "messages": [
+        {
+          "kind": "connection_request",
+          "body": "{{first_name}}, would love to connect.",
+          "delay_after_days": 0
+        },
+        {
+          "kind": "message",
+          "body": "{{first_name}}, worth a look at {{company_name}}?\n\n- {{sender_first_name}}",
+          "delay_after_days": 3
+        },
+        {
+          "kind": "message",
+          "body": "Circling back on this.\n\n- {{sender_first_name}}",
+          "delay_after_days": 7
+        },
+        {
+          "kind": "message",
+          "body": "Last one from me.\n\n- {{sender_first_name}}",
+          "delay_after_days": 0
+        }
+      ]
+    },
+    {
+      "id": "hr-seq-drift",
+      "name": "li/content/L2/Manager/no-note",
+      "status": "DRAFT",
+      "senders": [
+        "luka@fake.li",
+        "mahan@fake.li"
+      ],
+      "messages": [
+        {
+          "kind": "connection_request",
+          "body": "",
+          "delay_after_days": 0
+        },
+        {
+          "kind": "message",
+          "body": "{{first_name}}, curious what eats the day at {{company_name}}?\n\n- {{sender_first_name}}",
+          "delay_after_days": 3
+        },
+        {
+          "kind": "message",
+          "body": "Still curious on this one — REWORDED on the live campaign.\n\n- {{sender_first_name}}",
+          "delay_after_days": 7
+        },
+        {
+          "kind": "message",
+          "body": "Last note here.\n\n- {{sender_first_name}}",
+          "delay_after_days": 0
+        }
+      ]
+    },
+    {
+      "id": "hr-no-seats",
+      "name": "li/content/L2/Manager/note",
+      "status": "DRAFT",
+      "senders": [],
+      "messages": [
+        {
+          "kind": "connection_request",
+          "body": "{{first_name}}, would love to connect.",
+          "delay_after_days": 0
+        },
+        {
+          "kind": "message",
+          "body": "{{first_name}}, curious what eats the day at {{company_name}}?\n\n- {{sender_first_name}}",
+          "delay_after_days": 3
+        },
+        {
+          "kind": "message",
+          "body": "Still curious on this one.\n\n- {{sender_first_name}}",
+          "delay_after_days": 7
+        },
+        {
+          "kind": "message",
+          "body": "Last note here.\n\n- {{sender_first_name}}",
+          "delay_after_days": 0
+        }
+      ]
+    },
+    {
+      "id": "hr-orphan",
+      "name": "li/sales/L4/Owner/note",
+      "status": "DRAFT",
+      "senders": [
+        "luka@fake.li"
+      ],
+      "messages": [
+        {
+          "kind": "connection_request",
+          "body": "{{first_name}}, would love to connect.",
+          "delay_after_days": 0
+        },
+        {
+          "kind": "message",
+          "body": "{{first_name}}, worth a look at {{company_name}}?\n\n- {{sender_first_name}}",
+          "delay_after_days": 3
+        },
+        {
+          "kind": "message",
+          "body": "Circling back on this.\n\n- {{sender_first_name}}",
+          "delay_after_days": 7
+        },
+        {
+          "kind": "message",
+          "body": "Last one from me.\n\n- {{sender_first_name}}",
+          "delay_after_days": 0
+        }
+      ]
+    },
+    {
+      "id": "solar-mj",
+      "name": "Solar Outreach | LinkedIn | MJ",
+      "status": "FINISHED",
+      "senders": [],
+      "messages": []
+    }
+  ]
+}

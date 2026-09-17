@@ -1,0 +1,624 @@
+{
+ "tool": "campaign_reconcile",
+ "run_id": "2026-09-17-campaign-reconcile-wpl3-dry-4",
+ "label": "campaign-reconcile-wpl3-dry",
+ "started": "2026-09-17T04:25:29Z",
+ "ended": "2026-09-17T04:25:33Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "table",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "copy",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "row40:li/podcast/L4/Owner/no-note",
+     "reason": "copy:approval_unmarked",
+     "detail": "no Approve: line yet"
+    },
+    {
+     "id": "row40:li/podcast/L4/Owner/no-note",
+     "reason": "copy:delay_defaulted",
+     "detail": "defaults applied: (3, 7)"
+    },
+    {
+     "id": "row40:li/podcast/L4/Owner/no-note",
+     "reason": "copy:no_note_request",
+     "detail": "no-note arm; blank request is intended"
+    },
+    {
+     "id": "row41:li/podcast/L4/Owner/note",
+     "reason": "copy:approval_unmarked",
+     "detail": "no Approve: line yet"
+    },
+    {
+     "id": "row41:li/podcast/L4/Owner/note",
+     "reason": "copy:delay_defaulted",
+     "detail": "defaults applied: (3, 7)"
+    },
+    {
+     "id": "row42:li/mentorship/L4/Owner/no-note",
+     "reason": "copy:approval_unmarked",
+     "detail": "no Approve: line yet"
+    },
+    {
+     "id": "row42:li/mentorship/L4/Owner/no-note",
+     "reason": "copy:delay_defaulted",
+     "detail": "defaults applied: (3, 7)"
+    },
+    {
+     "id": "row42:li/mentorship/L4/Owner/no-note",
+     "reason": "copy:no_note_request",
+     "detail": "no-note arm; blank request is intended"
+    },
+    {
+     "id": "row43:li/mentorship/L4/Owner/note",
+     "reason": "copy:approval_unmarked",
+     "detail": "no Approve: line yet"
+    },
+    {
+     "id": "row43:li/mentorship/L4/Owner/note",
+     "reason": "copy:delay_defaulted",
+     "detail": "defaults applied: (3, 7)"
+    },
+    {
+     "id": "row44:li/sales/L3/Ops/no-note",
+     "reason": "copy:approval_unmarked",
+     "detail": "no Approve: line yet"
+    },
+    {
+     "id": "row44:li/sales/L3/Ops/no-note",
+     "reason": "copy:delay_defaulted",
+     "detail": "defaults applied: (3, 7)"
+    },
+    {
+     "id": "row44:li/sales/L3/Ops/no-note",
+     "reason": "copy:no_note_request",
+     "detail": "no-note arm; blank request is intended"
+    },
+    {
+     "id": "row45:li/sales/L3/Ops/note",
+     "reason": "copy:approval_unmarked",
+     "detail": "no Approve: line yet"
+    },
+    {
+     "id": "row45:li/sales/L3/Ops/note",
+     "reason": "copy:delay_defaulted",
+     "detail": "defaults applied: (3, 7)"
+    },
+    {
+     "id": "row46:li/content/L2/Manager/no-note",
+     "reason": "copy:approval_unmarked",
+     "detail": "no Approve: line yet"
+    },
+    {
+     "id": "row46:li/content/L2/Manager/no-note",
+     "reason": "copy:delay_defaulted",
+     "detail": "defaults applied: (3, 7)"
+    },
+    {
+     "id": "row46:li/content/L2/Manager/no-note",
+     "reason": "copy:no_note_request",
+     "detail": "no-note arm; blank request is intended"
+    },
+    {
+     "id": "row47:li/content/L2/Manager/note",
+     "reason": "copy:approval_unmarked",
+     "detail": "no Approve: line yet"
+    },
+    {
+     "id": "row47:li/content/L2/Manager/note",
+     "reason": "copy:delay_defaulted",
+     "detail": "defaults applied: (3, 7)"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "match",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "check",
+   "arrived": 8,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "row40:li/podcast/L4/Owner/no-note",
+     "reason": "check:missing_id",
+     "detail": "no HeyReach id in column M"
+    },
+    {
+     "id": "row41:li/podcast/L4/Owner/note",
+     "reason": "check:missing_id",
+     "detail": "no HeyReach id in column M"
+    },
+    {
+     "id": "row42:li/mentorship/L4/Owner/no-note",
+     "reason": "check:missing_id",
+     "detail": "no HeyReach id in column M"
+    },
+    {
+     "id": "row43:li/mentorship/L4/Owner/note",
+     "reason": "check:missing_id",
+     "detail": "no HeyReach id in column M"
+    },
+    {
+     "id": "row44:li/sales/L3/Ops/no-note",
+     "reason": "check:missing_id",
+     "detail": "no HeyReach id in column M"
+    },
+    {
+     "id": "row45:li/sales/L3/Ops/note",
+     "reason": "check:missing_id",
+     "detail": "no HeyReach id in column M"
+    },
+    {
+     "id": "row46:li/content/L2/Manager/no-note",
+     "reason": "check:missing_id",
+     "detail": "no HeyReach id in column M"
+    },
+    {
+     "id": "row47:li/content/L2/Manager/note",
+     "reason": "check:missing_id",
+     "detail": "no HeyReach id in column M"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "orphans",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "table": 0.0,
+   "copy": 0.0,
+   "match": 0.0,
+   "check": 0.0,
+   "orphans": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "provider": "heyreach",
+  "id_column": "M",
+  "sheet": {
+   "id": "1kQGmoW1n1RA4n_nzf9867MzVTI272-hhx_TMU48no90",
+   "tab": "Campaigns",
+   "rows": 43,
+   "blank_rows": 3,
+   "bad_rows": 0
+  },
+  "plan": [
+   {
+    "row": 40,
+    "name": "li/podcast/L4/Owner/no-note",
+    "action": "create",
+    "tab_id": null,
+    "resolved_id": null,
+    "current_name": null,
+    "instantly_id": "",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "live": "TRUE",
+    "required_vars": [
+     "first_name",
+     "outreach_hook"
+    ]
+   },
+   {
+    "row": 41,
+    "name": "li/podcast/L4/Owner/note",
+    "action": "create",
+    "tab_id": null,
+    "resolved_id": null,
+    "current_name": null,
+    "instantly_id": "",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "live": "TRUE",
+    "required_vars": [
+     "first_name",
+     "outreach_hook"
+    ]
+   },
+   {
+    "row": 42,
+    "name": "li/mentorship/L4/Owner/no-note",
+    "action": "create",
+    "tab_id": null,
+    "resolved_id": null,
+    "current_name": null,
+    "instantly_id": "",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "live": "TRUE",
+    "required_vars": [
+     "first_name",
+     "outreach_hook"
+    ]
+   },
+   {
+    "row": 43,
+    "name": "li/mentorship/L4/Owner/note",
+    "action": "create",
+    "tab_id": null,
+    "resolved_id": null,
+    "current_name": null,
+    "instantly_id": "",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "live": "TRUE",
+    "required_vars": [
+     "first_name",
+     "outreach_hook"
+    ]
+   },
+   {
+    "row": 44,
+    "name": "li/sales/L3/Ops/no-note",
+    "action": "create",
+    "tab_id": null,
+    "resolved_id": null,
+    "current_name": null,
+    "instantly_id": "",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "live": "FALSE",
+    "required_vars": [
+     "first_name"
+    ]
+   },
+   {
+    "row": 45,
+    "name": "li/sales/L3/Ops/note",
+    "action": "create",
+    "tab_id": null,
+    "resolved_id": null,
+    "current_name": null,
+    "instantly_id": "",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "live": "FALSE",
+    "required_vars": [
+     "first_name"
+    ]
+   },
+   {
+    "row": 46,
+    "name": "li/content/L2/Manager/no-note",
+    "action": "create",
+    "tab_id": null,
+    "resolved_id": null,
+    "current_name": null,
+    "instantly_id": "",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "live": "TRUE",
+    "required_vars": [
+     "first_name"
+    ]
+   },
+   {
+    "row": 47,
+    "name": "li/content/L2/Manager/note",
+    "action": "create",
+    "tab_id": null,
+    "resolved_id": null,
+    "current_name": null,
+    "instantly_id": "",
+    "source_row": null,
+    "source_id": null,
+    "source_why": "",
+    "stop": null,
+    "detail": "",
+    "live": "TRUE",
+    "required_vars": [
+     "first_name"
+    ]
+   }
+  ],
+  "copy": [],
+  "incomplete": [],
+  "check": [
+   {
+    "row": 40,
+    "name": "li/podcast/L4/Owner/no-note",
+    "id": "",
+    "reason": "check:missing_id",
+    "detail": "no HeyReach id in column M"
+   },
+   {
+    "row": 41,
+    "name": "li/podcast/L4/Owner/note",
+    "id": "",
+    "reason": "check:missing_id",
+    "detail": "no HeyReach id in column M"
+   },
+   {
+    "row": 42,
+    "name": "li/mentorship/L4/Owner/no-note",
+    "id": "",
+    "reason": "check:missing_id",
+    "detail": "no HeyReach id in column M"
+   },
+   {
+    "row": 43,
+    "name": "li/mentorship/L4/Owner/note",
+    "id": "",
+    "reason": "check:missing_id",
+    "detail": "no HeyReach id in column M"
+   },
+   {
+    "row": 44,
+    "name": "li/sales/L3/Ops/no-note",
+    "id": "",
+    "reason": "check:missing_id",
+    "detail": "no HeyReach id in column M"
+   },
+   {
+    "row": 45,
+    "name": "li/sales/L3/Ops/note",
+    "id": "",
+    "reason": "check:missing_id",
+    "detail": "no HeyReach id in column M"
+   },
+   {
+    "row": 46,
+    "name": "li/content/L2/Manager/no-note",
+    "id": "",
+    "reason": "check:missing_id",
+    "detail": "no HeyReach id in column M"
+   },
+   {
+    "row": 47,
+    "name": "li/content/L2/Manager/note",
+    "id": "",
+    "reason": "check:missing_id",
+    "detail": "no HeyReach id in column M"
+   }
+  ],
+  "orphans": [],
+  "ignored_campaigns": 2,
+  "channel": "LinkedIn",
+  "excluded_rows": [
+   {
+    "row": 2,
+    "name": "sales/Ops/L4/Owner/11-250/owner-reporting",
+    "channel": "Email"
+   },
+   {
+    "row": 3,
+    "name": "sales/Ops/L4/Owner/11-250/triage-escalation",
+    "channel": "Email"
+   },
+   {
+    "row": 4,
+    "name": "sales/Leasing/L4/Owner/11-250/owner-report",
+    "channel": "Email"
+   },
+   {
+    "row": 5,
+    "name": "sales/Leasing/L4/Owner/11-250/speed-to-lead",
+    "channel": "Email"
+   },
+   {
+    "row": 6,
+    "name": "sales/Leasing/L4/Owner/11-250/applicant-screening",
+    "channel": "Email"
+   },
+   {
+    "row": 7,
+    "name": "sales/Maintenance/L4/Owner/11-250/omnichannel-triage",
+    "channel": "Email"
+   },
+   {
+    "row": 8,
+    "name": "sales/Maintenance/L4/Owner/11-250/vendor-follow-up",
+    "channel": "Email"
+   },
+   {
+    "row": 9,
+    "name": "sales/Maintenance/L4/Owner/11-250/invoice-intake",
+    "channel": "Email"
+   },
+   {
+    "row": 10,
+    "name": "sales/Ops/L3/Head/11-250/owner-reporting",
+    "channel": "Email"
+   },
+   {
+    "row": 11,
+    "name": "sales/Ops/L3/Head/11-250/triage-escalation",
+    "channel": "Email"
+   },
+   {
+    "row": 12,
+    "name": "sales/Leasing/L3/Head/11-250/owner-report",
+    "channel": "Email"
+   },
+   {
+    "row": 13,
+    "name": "sales/Leasing/L3/Head/11-250/speed-to-lead",
+    "channel": "Email"
+   },
+   {
+    "row": 14,
+    "name": "sales/Leasing/L3/Head/11-250/applicant-screening",
+    "channel": "Email"
+   },
+   {
+    "row": 15,
+    "name": "sales/Maintenance/L3/Head/11-250/omnichannel-triage",
+    "channel": "Email"
+   },
+   {
+    "row": 16,
+    "name": "sales/Maintenance/L3/Head/11-250/vendor-follow-up",
+    "channel": "Email"
+   },
+   {
+    "row": 17,
+    "name": "sales/Maintenance/L3/Head/11-250/invoice-intake",
+    "channel": "Email"
+   },
+   {
+    "row": 18,
+    "name": "sales/Ops/L2/Manager/11-250/owner-reporting",
+    "channel": "Email"
+   },
+   {
+    "row": 19,
+    "name": "sales/Ops/L2/Manager/11-250/triage-escalation",
+    "channel": "Email"
+   },
+   {
+    "row": 20,
+    "name": "sales/Leasing/L2/Manager/11-250/owner-report",
+    "channel": "Email"
+   },
+   {
+    "row": 21,
+    "name": "sales/Leasing/L2/Manager/11-250/speed-to-lead",
+    "channel": "Email"
+   },
+   {
+    "row": 22,
+    "name": "sales/Leasing/L2/Manager/11-250/applicant-screening",
+    "channel": "Email"
+   },
+   {
+    "row": 23,
+    "name": "sales/Maintenance/L2/Coordinator/11-250/omnichannel-triage",
+    "channel": "Email"
+   },
+   {
+    "row": 24,
+    "name": "sales/Maintenance/L2/Coordinator/11-250/vendor-follow-up",
+    "channel": "Email"
+   },
+   {
+    "row": 25,
+    "name": "sales/Maintenance/L2/Coordinator/11-250/invoice-intake",
+    "channel": "Email"
+   },
+   {
+    "row": 27,
+    "name": "podcast/L4/Owner/11-250/podcast",
+    "channel": "Email"
+   },
+   {
+    "row": 28,
+    "name": "podcast/Ops/L3/Head/11-250/podcast",
+    "channel": "Email"
+   },
+   {
+    "row": 29,
+    "name": "podcast/Leasing/L3/Head/11-250/podcast",
+    "channel": "Email"
+   },
+   {
+    "row": 30,
+    "name": "podcast/Maintenance/L3/Head/11-250/podcast",
+    "channel": "Email"
+   },
+   {
+    "row": 32,
+    "name": "mentorship/L4/Owner/11-250/mentorship",
+    "channel": "Email"
+   },
+   {
+    "row": 33,
+    "name": "mentorship/Ops/L3/Head/11-250/mentorship",
+    "channel": "Email"
+   },
+   {
+    "row": 34,
+    "name": "mentorship/Leasing/L3/Head/11-250/mentorship",
+    "channel": "Email"
+   },
+   {
+    "row": 35,
+    "name": "mentorship/Maintenance/L3/Head/11-250/mentorship",
+    "channel": "Email"
+   },
+   {
+    "row": 37,
+    "name": "content/Ops/L2/Manager/11-250/content",
+    "channel": "Email"
+   },
+   {
+    "row": 38,
+    "name": "content/Leasing/L2/Manager/11-250/content",
+    "channel": "Email"
+   },
+   {
+    "row": 39,
+    "name": "content/Maintenance/L2/Coordinator/11-250/content",
+    "channel": "Email"
+   }
+  ],
+  "seats": {
+   "ids": [],
+   "count": 0
+  },
+  "routing": {
+   "passed": 0,
+   "total": 8,
+   "reasons": {
+    "check:missing_id": 8
+   }
+  },
+  "configured": {
+   "passed": 0,
+   "total": 8,
+   "reasons": {
+    "check:missing_id": 8
+   }
+  }
+ }
+}

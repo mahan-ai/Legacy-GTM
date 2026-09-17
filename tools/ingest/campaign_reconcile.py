@@ -97,7 +97,7 @@ from .instantly import InstantlyProvider
 # of that script. Two copies would be two things to keep in step.
 from .instantly_setup import _replace_delays, _verify_patch, target_delays
 from .ledger import Ledger
-from .provider import Campaign, Step, Variant, resolved_name as resolved_provider_name
+from .provider import Account, Campaign, Step, Variant, resolved_name as resolved_provider_name
 from .report import now_iso, runs_dir, write_report
 from . import copy_doc
 from . import smartlead
@@ -109,7 +109,7 @@ TOOL = "campaign_reconcile"
 
 SHEET_ID = "1kQGmoW1n1RA4n_nzf9867MzVTI272-hhx_TMU48no90"
 TAB = "Campaigns"
-TAB_RANGE = f"'{TAB}'!A1:L200"
+TAB_RANGE = f"'{TAB}'!A1:M200"          # widened from L — column M is the HeyReach id
 GSHEETS = os.path.expanduser("~/bin/gsheets")
 
 # Column letters, because the write-back targets one cell by name.
@@ -122,19 +122,35 @@ ID_COLUMN = "B"
 SMARTLEAD_ID_COLUMN = "K"
 SMARTLEAD_ID_HEADER = "Smartlead id"
 INSTANTLY_ID_HEADER = "instantly_id"
+HEYREACH_ID_COLUMN = "M"
+HEYREACH_ID_HEADER = "HeyReach id"
+CHANNEL_COLUMN = "L"
+CHANNEL_HEADER = "channel"
 
 # Header order, verified live 2026-09-15. Read by position, not by header
 # text: the Sheets API truncates trailing empty cells, so a row can be 8
 # cells long and still be complete. Column K is the Smartlead id, added
 # immediately after J (`live`) — the design doc's own draft proposed a column
 # two further over; this package's standing instruction is the closer one,
-# same purpose.
+# same purpose. Columns L/M (channel, HeyReach id) added 2026-09-16 for the
+# LinkedIn go-live — see the "channel rule" section below.
 COL_NAME, COL_ID, COL_NICHE, COL_SUBNICHE = 0, 1, 2, 3
 COL_LEVEL, COL_PERSONA, COL_SIZE, COL_USECASE = 4, 5, 6, 7
 COL_VARS, COL_LIVE = 8, 9
 COL_SMARTLEAD_ID = 10
+COL_CHANNEL, COL_HEYREACH_ID = 11, 12
 
-_PROVIDER_LABEL = {"instantly": "Instantly", "smartlead": "Smartlead"}
+# The tab's channel column (L) selects the provider per row: Email routes
+# through Instantly/Smartlead, LinkedIn through HeyReach. A blank cell reads
+# as Email so every campaign written before this column existed keeps
+# routing exactly as it always did — see `row_channel`/`select_channel`
+# below, which are what actually enforce this, symmetrically, for every
+# provider.
+CHANNEL_EMAIL, CHANNEL_LINKEDIN = "Email", "LinkedIn"
+PROVIDER_CHANNEL = {"instantly": CHANNEL_EMAIL, "smartlead": CHANNEL_EMAIL,
+                    "heyreach": CHANNEL_LINKEDIN}
+
+_PROVIDER_LABEL = {"instantly": "Instantly", "smartlead": "Smartlead", "heyreach": "HeyReach"}
 
 
 def id_column(provider_name: str) -> str:
@@ -143,6 +159,8 @@ def id_column(provider_name: str) -> str:
         return ID_COLUMN
     if provider_name == "smartlead":
         return SMARTLEAD_ID_COLUMN
+    if provider_name == "heyreach":
+        return HEYREACH_ID_COLUMN
     raise ValueError(f"unknown provider {provider_name!r}")
 
 
@@ -152,7 +170,45 @@ def id_index(provider_name: str) -> int:
         return COL_ID
     if provider_name == "smartlead":
         return COL_SMARTLEAD_ID
+    if provider_name == "heyreach":
+        return COL_HEYREACH_ID
     raise ValueError(f"unknown provider {provider_name!r}")
+
+
+def channel_for(provider_name: str) -> str:
+    """The tab channel this provider's rows must carry — Email for
+    instantly/smartlead, LinkedIn for heyreach (decisions.md 2026-09-16
+    18:16: column L `channel` selects the provider per campaign row)."""
+    return PROVIDER_CHANNEL.get(provider_name, CHANNEL_EMAIL)
+
+
+def row_channel(row: "TabRow") -> str:
+    """Column L, verbatim. Blank or whitespace-only reads as Email so
+    every campaign row written before this column existed keeps routing
+    exactly as it always did — the LinkedIn rows are the only ones that
+    ever need to say otherwise."""
+    value = (row.channel or "").strip()
+    return value if value else CHANNEL_EMAIL
+
+
+def select_channel(rows: list["TabRow"], channel: str) -> tuple[list["TabRow"], list[dict]]:
+    """`(kept, excluded)` — SYMMETRIC for every provider: an instantly or
+    smartlead run excludes every `LinkedIn` row, a heyreach run excludes
+    everything else. Excluded rows never arrive at any stage (the same
+    treatment blank separator rows already get in `tab_rows`); the count
+    belongs on `Run`, the rows themselves in the report's
+    `extra["excluded_rows"]` — the row, never only a tally, same law as
+    every stop in this file. Without this, the 8 new `li/` tab rows would
+    break the email path's passing routing count."""
+    kept: list["TabRow"] = []
+    excluded: list[dict] = []
+    for row in rows:
+        rc = row_channel(row)
+        if rc == channel:
+            kept.append(row)
+        else:
+            excluded.append({"row": row.row, "name": row.name, "channel": rc})
+    return kept, excluded
 
 
 # ─────────────────────────────────────────────────────────── the vocabulary
@@ -160,24 +216,36 @@ def id_index(provider_name: str) -> int:
 # Closed, per-stage, and local to this module: `reasons.py` is the
 # ingest/dispatch station vocabulary — different stages, different tool.
 VOCABULARY: dict[str, frozenset] = {
-    "table": frozenset({"table:bad_name", "table:duplicate_name"}),
-    # Smartlead only — the Instantly path never creates this stage.
+    # `table:name_too_long` is heyreach-only — HeyReach caps a campaign
+    # name at 50 chars (research §9); the email path's names never exceed
+    # it in practice, but the check is real vocabulary, not dead code.
+    "table": frozenset({"table:bad_name", "table:duplicate_name", "table:name_too_long"}),
+    # Smartlead AND heyreach — the Instantly path never creates this stage.
     # `copy:no_steps` (a `spec.steps` empty check) was removed here (WP12
     # review, 2026-09-15): `copy_doc._parse_steps` guarantees at least one
     # step with at least one variant or raises `CopyDocError` — a
     # `CampaignSpec` with zero steps can never actually reach this stage, so
     # the branch was permanently dead code, closed-vocabulary or not.
+    # `copy:not_approved`/`copy:note_too_long`/`copy:missing_message`/
+    # `copy:note_arm_mismatch` are heyreach-only (`linkedin_copy_stage`);
+    # everything else here is smartlead-only (`copy_stage`) — one shared
+    # ledger stage name, two disjoint stop vocabularies living in the same
+    # set.
     "copy": frozenset({"copy:no_section", "copy:malformed_section", "copy:copy_pending",
                        "copy:unmapped_variable", "copy:multi_variant_unsupported",
-                       "copy:required_var_dropped"}),
+                       "copy:required_var_dropped", "copy:not_approved",
+                       "copy:note_too_long", "copy:missing_message",
+                       "copy:note_arm_mismatch"}),
     "match": frozenset({"match:id_not_found", "match:no_source", "match:ambiguous_name"}),
     "apply": frozenset({"apply:api_error", "apply:verify_failed",
-                        "apply:sheet_write_failed", "apply:incomplete_build"}),
+                        "apply:sheet_write_failed", "apply:incomplete_build",
+                        "apply:no_seats"}),
     "check": frozenset({"check:missing_id", "check:shared_id",
                         "check:name_mismatch", "check:incomplete_build",
                         "check:copy_pending", "check:vars_missing",
                         "check:not_configured", "check:upstream_refused",
-                        "check:variants_mismatch"}),
+                        "check:variants_mismatch", "check:campaign_failed",
+                        "check:sequence_mismatch"}),
     "orphans": frozenset({"orphans:not_in_tab"}),
 }
 
@@ -188,15 +256,27 @@ VOCABULARY: dict[str, frozenset] = {
 # re-derives it (WP12 review fix, 2026-09-15: this flag was previously
 # unreachable and the flag list below was the only trace of it).
 FLAGS: dict[str, frozenset] = {
+    # `copy:delay_defaulted`/`copy:no_note_request`/`copy:approval_unmarked`
+    # are heyreach-only (`linkedin_copy_stage`); the other three are
+    # smartlead-only (`copy_stage`).
     "copy": frozenset({"copy:signature_stripped", "copy:unfillable_variable",
-                       "copy:variants_dropped"}),
-    # Smartlead only: an empty-column-K row adopted a live campaign purely
-    # by exact name match (`plan`'s bottom branch, provider_name ==
-    # "smartlead") rather than by a tab-declared id — worth a note on the
-    # run report even though it's the correct, intended recovery from the
-    # 2026-09-15 apply that created 35 campaigns and stopped on every
-    # schedule write before an id was ever written back.
+                       "copy:variants_dropped", "copy:delay_defaulted",
+                       "copy:no_note_request", "copy:approval_unmarked"}),
+    # Smartlead AND heyreach: an empty-id-column row adopted a live
+    # campaign purely by exact name match (`plan`'s bottom branch,
+    # `_copy_driven(provider_name)`) rather than by a tab-declared id —
+    # worth a note on the run report even though it's the correct,
+    # intended recovery path (first proven necessary by the 2026-09-15
+    # Smartlead apply that created 35 campaigns and stopped on every
+    # schedule write before an id was ever written back; the live HeyReach
+    # workspace already holds look-alike campaigns for the same reason).
     "match": frozenset({"match:adopted_by_name"}),
+    # New stage key (WPL3): informational only, heyreach-only —
+    # `_sequence_mismatch` found the live campaign's copy matched the doc
+    # only after both sides were canonicalised through single-brace ->
+    # double-brace token syntax (WPL1 stores HeyReach's own `{token}`
+    # spelling on both write and read).
+    "check": frozenset({"check:token_syntax_normalised"}),
 }
 
 
@@ -209,29 +289,83 @@ SIZE_RE = re.compile(r"^\d+-\d+$")
 TOKEN_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 VAR_RE = re.compile(r"\{\{\s*([A-Za-z0-9_]+)\s*\}\}")
 
+# HeyReach caps a campaign name at 50 characters (research §9). The `li/`
+# names in the strategy doc are all under it; this is a defensive stop, not
+# a naming convention change.
+HEYREACH_NAME_MAX = 50
+NOTE_FLAGS = ("note", "no-note")
+
+# The env var `--heyreach-seats` falls back to when the flag is not given.
+# Neither this constant nor `resolved_heyreach_seat_ids` picks a seat id of
+# its own — an operator who has confirmed the real connected seats in the
+# HeyReach UI supplies them here; that stays true even when `li_account/
+# GetAll` itself is the thing returning 0 (open issue recorded in
+# tools/ingest/CLAUDE.md's "Live finding" note under WPL1 — not resolved
+# by guessing a default seat here either).
+HEYREACH_SEAT_IDS_ENV = "HEYREACH_SEAT_IDS"
+
+
+def resolved_heyreach_seat_ids(cli_value: str | None) -> tuple[str, ...]:
+    """`--heyreach-seats` wins over `$HEYREACH_SEAT_IDS`; either is a
+    comma-separated list of raw seat ids (`heyreach.Client.assign_accounts`
+    already accepts numeric ids as well as emails). Blank entries and
+    surrounding whitespace are dropped; `None`/empty input is `()`."""
+    raw = cli_value if cli_value is not None else os.environ.get(HEYREACH_SEAT_IDS_ENV)
+    if not raw:
+        return ()
+    return tuple(s.strip() for s in raw.split(",") if s.strip())
+
 
 @dataclass(frozen=True)
 class Name:
     """A tab name taken apart. `function` is None on the 5-token form — the
-    L4 owner rows, where there is no department to address."""
+    L4 owner rows, where there is no department to address, AND every
+    LinkedIn (`li/...`) name, which never carries a function at all.
+    `channel`/`note` default to the email shape so nothing that already
+    builds a `Name` by hand has to change."""
     approach: str
     function: str | None
     level: str
     persona: str
     size: str
     use_case: str
+    channel: str = CHANNEL_EMAIL
+    note: str | None = None
 
 
 def parse_name(name: str) -> tuple[Name | None, str]:
-    """`(Name, "")` or `(None, why)`. The grammar is
+    """`(Name, "")` or `(None, why)`.
+
+    Two grammars, disambiguated by the first token: `li/<approach>/<level>/
+    <persona>/<note-flag>` (5 tokens, LinkedIn) when the first token is
+    literally `li`; otherwise the email grammar,
     `approach/[function/]level/persona/size/use-case` — 6 tokens, or 5 when
-    the row has no function. Strict on purpose: a name that doesn't parse
-    cannot be matched to a campaign, cloned from a sibling, or routed to, so
-    it stops at the door rather than half-working downstream."""
+    the row has no function — UNCHANGED, byte-identical to before this
+    function learned the LinkedIn form. Strict on purpose either way: a
+    name that doesn't parse cannot be matched to a campaign, cloned from a
+    sibling, or routed to, so it stops at the door rather than
+    half-working downstream."""
     raw = (name or "").strip()
     if not raw:
         return None, "empty name"
     tokens = raw.split("/")
+    if tokens and tokens[0] == "li":
+        if len(tokens) != 5:
+            return None, f"{len(tokens)} slash tokens, want 5 for a li/ name"
+        if any(not t.strip() for t in tokens):
+            return None, "an empty token"
+        _, approach, level, persona, note_flag = tokens
+        if approach not in APPROACHES:
+            return None, f"approach {approach!r} not in {APPROACHES}"
+        if level not in LEVELS:
+            return None, f"level {level!r} not in {LEVELS}"
+        if not TOKEN_RE.match(persona):
+            return None, f"persona {persona!r} is not a single bare token"
+        if note_flag not in NOTE_FLAGS:
+            return None, f"note-flag {note_flag!r} not in {NOTE_FLAGS}"
+        return Name(approach=approach, function=None, level=level, persona=persona,
+                   size="", use_case=approach, channel=CHANNEL_LINKEDIN,
+                   note=note_flag), ""
     if len(tokens) not in (5, 6):
         return None, f"{len(tokens)} slash tokens, want 5 or 6"
     if any(not t.strip() for t in tokens):
@@ -276,6 +410,7 @@ class TabRow:
     live: str
     parts: Name | None = None
     instantly_id: str = ""
+    channel: str = ""    # column L, verbatim — see `row_channel` for the blank -> Email rule
 
     @property
     def ledger_id(self) -> str:
@@ -327,6 +462,7 @@ def tab_rows(grid: list[list[str]], *, id_index: int = COL_ID) -> tuple[list[Tab
             instantly_id=_cell(cells, COL_ID),
             required_vars=_split_vars(_cell(cells, COL_VARS)),
             live=_cell(cells, COL_LIVE),
+            channel=_cell(cells, COL_CHANNEL),
         ))
     return rows, blanks
 
@@ -388,23 +524,79 @@ def write_id_cell(sheet_id: str, row_number: int, value: str, *,
     _run([GSHEETS, "update", sheet_id, rng, json.dumps([[value]])])
 
 
-def refuse_unknown_k1(current: str) -> str | None:
-    """Guards the Smartlead id column's header before anything is ever
-    written under `--apply`: `None` means it is blank or already says
-    `SMARTLEAD_ID_HEADER` (safe to (re)write); a string is the refusal
-    message and the run must stop, exit 2 — never overwrite a column a human
-    is using for something else."""
-    if current and current != SMARTLEAD_ID_HEADER:
-        return (f"column {SMARTLEAD_ID_COLUMN}1 already holds {current!r}, not "
-                f"{SMARTLEAD_ID_HEADER!r} — refusing to overwrite an unknown column")
+def refuse_unknown_header(current: str, expected: str, column: str) -> str | None:
+    """Guards an id column's header before anything is ever written under
+    `--apply`: `None` means it is blank or already says `expected` (safe to
+    (re)write); a string is the refusal message and the run must stop, exit
+    2 — never overwrite a column a human is using for something else.
+    `refuse_unknown_k1`/`refuse_unknown_m1` are thin wrappers over this for
+    their own column, kept as named functions since existing tests and
+    `main()` already call them by name."""
+    if current and current != expected:
+        return (f"column {column}1 already holds {current!r}, not "
+                f"{expected!r} — refusing to overwrite an unknown column")
     return None
+
+
+def refuse_unknown_k1(current: str) -> str | None:
+    return refuse_unknown_header(current, SMARTLEAD_ID_HEADER, SMARTLEAD_ID_COLUMN)
+
+
+def refuse_unknown_m1(current: str) -> str | None:
+    return refuse_unknown_header(current, HEYREACH_ID_HEADER, HEYREACH_ID_COLUMN)
+
+
+def linkedin_approval_gate(rows: list["TabRow"], specs: dict[str, "copy_doc.LinkedInSpec"],
+                          *, confirm_copy_approved: bool = False
+                          ) -> tuple[list[str], list[str]]:
+    """`--apply`'s approval gate for heyreach, factored out of `main()` so
+    it has its own `--selftest` coverage (WPL3 review fix, 2026-09-17 —
+    this logic used to live inline in `main()`, untested, which is exactly
+    how a gate that could never be satisfied shipped past 223 checks).
+
+    Two states hide behind `spec.approved is not True`, and they are NOT
+    the same thing:
+
+    - `rejected`: no section at all, OR a section explicitly marked
+      `Approve: changes` (or anything but `yes`). A real rejection
+      signal — every name here always blocks the run, `confirm_copy_approved`
+      or not.
+    - `unmarked`: a section exists but carries no `Approve:` line in THIS
+      file. `copy_doc.LINKEDIN_COPY_DOC`'s own doc says the marker lives
+      in "the companion Google Doc", and decisions.md 2026-09-16 18:16
+      puts the actual approval there too — a doc this package has no
+      Google Docs integration to read. Left unconditional, this state can
+      never self-clear: the gate would refuse `--apply` forever no matter
+      how many times the real approval happens. `confirm_copy_approved`
+      is the operator's explicit attestation, after checking that Google
+      Doc, that this batch is done — it empties `unmarked`'s block on the
+      run but has zero effect on `rejected`.
+
+    Returns `(rejected, unmarked)`, both name lists, in `rows` order.
+    """
+    rejected: list[str] = []
+    unmarked: list[str] = []
+    for row in rows:
+        spec = specs.get(row.name)
+        if spec is None or spec.approved is False:
+            rejected.append(row.name)
+        elif spec.approved is None:
+            unmarked.append(row.name)
+    if confirm_copy_approved:
+        unmarked = []
+    return rejected, unmarked
 
 
 # ──────────────────────────────────────────────────────────── stage: table
 
-def table_stage(stage, rows: list[TabRow]) -> list[TabRow]:
-    """Every non-blank row arrives; a row survives with a parsed name and a
-    name no earlier row already used."""
+def table_stage(stage, rows: list[TabRow], *, provider_name: str = "instantly") -> list[TabRow]:
+    """Every non-blank row arrives; a row survives with a parsed name, a
+    name no earlier row already used, and (heyreach only) a name no longer
+    than `HEYREACH_NAME_MAX`. `provider_name` defaults to `"instantly"` so
+    every existing caller's behaviour is unchanged — the length check never
+    fires unless the heyreach path is actually running, and by the time
+    this stage runs the channel filter has already made that the only rows
+    it will ever see anyway."""
     stage.arrive(rows)
     survivors: list[TabRow] = []
     first_seen: dict[str, int] = {}
@@ -412,6 +604,11 @@ def table_stage(stage, rows: list[TabRow]) -> list[TabRow]:
         parts, why = parse_name(row.name)
         if parts is None:
             stage.stop(row, "table:bad_name", why)
+            continue
+        if provider_name == "heyreach" and len(row.name) > HEYREACH_NAME_MAX:
+            stage.stop(row, "table:name_too_long",
+                      f"{len(row.name)} chars, HeyReach caps a campaign name at "
+                      f"{HEYREACH_NAME_MAX}")
             continue
         earlier = first_seen.get(row.name)
         if earlier is not None:
@@ -485,6 +682,142 @@ def view_from_smartlead(c: Campaign) -> CheckView:
     )
 
 
+# ─────────────────────────────────────────────────── heyreach: flat <-> tree
+
+# This package speaks only `provider.Step`/`Variant` — the branching tree
+# HeyReach's own sequence actually is lives entirely inside `heyreach.py`
+# (WPL1). LinkedIn has no subject line, so `Variant.subject` carries the
+# NODE KIND instead (request vs message); exactly one variant per step,
+# always — HeyReach has no A/B split at the message-node level the way
+# Instantly/Smartlead do.
+HEYREACH_REQUEST_KIND = "connection_request"
+HEYREACH_MESSAGE_KIND = "message"
+
+# The `{{token}}` <-> HeyReach's single-brace `{token}` rewrite happens
+# inside heyreach.py on BOTH write and read (per the WPL3/WPL1 contract) —
+# this package never writes single-brace copy itself. `canonical_tokens`
+# exists only so a COMPARISON (`_sequence_mismatch`, `view_from_heyreach`'s
+# `copy_blob`) can treat the two spellings as equal without this package
+# ever producing single-brace text of its own.
+_SINGLE_VAR_RE = re.compile(r"(?<!\{)\{([A-Za-z0-9_]+)\}(?!\})")
+
+
+def canonical_tokens(text: str) -> str:
+    """`{first_name}` -> `{{first_name}}`, but ONLY for names in
+    `copy_doc.LINKEDIN_KNOWN_TOKENS` — so a prose `{word}` that happens to
+    use single braces for some unrelated reason is never a token this
+    system knows, and survives untouched rather than being silently
+    mangled by a comparison helper."""
+    def _sub(m: re.Match) -> str:
+        name = m.group(1)
+        return "{{" + name + "}}" if name in copy_doc.LINKEDIN_KNOWN_TOKENS else m.group(0)
+    return _SINGLE_VAR_RE.sub(_sub, text)
+
+
+def _expected_heyreach_steps(spec: "copy_doc.LinkedInSpec") -> tuple[Step, ...]:
+    """One `Step` per `LinkedInMessage`, in doc order (request first, then
+    message 1..n) — `m.delay_after_days` is already OUR after-semantics
+    verbatim from `copy_doc`, so no inversion happens here, unlike
+    Smartlead's before/after boundary."""
+    steps: list[Step] = []
+    for m in spec.messages:
+        kind = (HEYREACH_REQUEST_KIND if m.kind == copy_doc.LINKEDIN_REQUEST
+               else HEYREACH_MESSAGE_KIND)
+        steps.append(Step(delay_after_days=m.delay_after_days,
+                          variants=(Variant(subject=kind, body=m.body),)))
+    return tuple(steps)
+
+
+def build_heyreach_config(spec: "copy_doc.LinkedInSpec",
+                          account_ids: tuple[str, ...] = ()) -> dict:
+    """The `CampaignConfig` dict `HeyReachProvider.create_campaign`
+    consumes — `{"steps": [...]}` plus, when `account_ids` is non-empty,
+    `{"account_ids": [...]}` — no `"status"` key, ever: a created campaign
+    is left DRAFT for the go rows in loop-ledger.md.
+
+    `account_ids` is REQUIRED by the live API (`LinkedInAccountIds`,
+    confirmed 2026-09-17, `tools/ingest/runs/2026-09-17-wpl1-smoke-write.json`)
+    — `create_campaign` 400s without it. The only caller, `apply_actions`,
+    never invokes this with an empty `seats` tuple: it stops every todo row
+    `apply:no_seats` and returns before reaching a single `create` first
+    (see the seats guard at the top of that function), so the empty
+    default here is a safe fallback for direct callers (tests), never the
+    live create path."""
+    config: dict = {"steps": list(_expected_heyreach_steps(spec))}
+    if account_ids:
+        config["account_ids"] = list(account_ids)
+    return config
+
+
+def _sequence_mismatch(expected: tuple[Step, ...],
+                       actual: tuple[Step, ...]) -> tuple[str, bool]:
+    """`("", normalised)` passes; otherwise a detail naming the FIRST
+    difference: step count, then per step: delay, node kind
+    (`variant.subject`), body. `normalised` is True only when the two
+    sequences matched AFTER `canonical_tokens()` was applied to both
+    sides — i.e. WPL1 stored the live copy with single-brace tokens and
+    the raw strings would otherwise have disagreed."""
+    if len(expected) != len(actual):
+        return f"expected {len(expected)} step(s), campaign has {len(actual)}", False
+    for i, (exp, act) in enumerate(zip(expected, actual), start=1):
+        if exp.delay_after_days != act.delay_after_days:
+            return (f"step {i}: expected delay {exp.delay_after_days}d, "
+                    f"campaign has {act.delay_after_days}d", False)
+        if len(exp.variants) != 1 or len(act.variants) != 1:
+            return (f"step {i}: expected exactly 1 variant, campaign has "
+                    f"{len(act.variants)}", False)
+        # Node kind is compared only when the ACTUAL side actually carries
+        # one: WPL1's real round trip (`heyreach.steps_from_sequence`) never
+        # sets `Variant.subject` at all (position alone determines kind on
+        # both sides — index 0 is always the request, by construction of
+        # both `_expected_heyreach_steps` and the vendor's own tree shape),
+        # so treating a blank actual subject as a mismatch would fail every
+        # live campaign that ever existed. A future actual reader that DOES
+        # carry a conflicting kind still gets caught.
+        if act.variants[0].subject and exp.variants[0].subject != act.variants[0].subject:
+            return (f"step {i}: expected node kind {exp.variants[0].subject!r}, "
+                    f"campaign has {act.variants[0].subject!r}", False)
+    if all(exp.variants[0].body == act.variants[0].body
+          for exp, act in zip(expected, actual)):
+        return "", False
+    if all(canonical_tokens(exp.variants[0].body) == canonical_tokens(act.variants[0].body)
+          for exp, act in zip(expected, actual)):
+        return "", True
+    for i, (exp, act) in enumerate(zip(expected, actual), start=1):
+        if canonical_tokens(exp.variants[0].body) != canonical_tokens(act.variants[0].body):
+            return f"step {i} ({exp.variants[0].subject}): body does not match the copy doc", False
+    return "", False  # unreachable — the two all()s above are exhaustive
+
+
+def view_from_heyreach(c: Campaign) -> CheckView:
+    """`status` stays the vendor string (`raw["status"]`, e.g. DRAFT /
+    IN_PROGRESS / FAILED) for reporting — `judge_check`'s heyreach branch
+    is the only judge that reads it, and only to detect FAILED.
+    `bcc`/`text_only` are forced to the values that make those two tests a
+    no-op (`judge_check` never runs them for heyreach; forcing them here
+    too means a stray future caller of this view can never be fooled into
+    thinking HeyReach has either concept). `copy_blob` canonicalises every
+    body so `VAR_RE`'s double-brace scan finds a HeyReach single-brace
+    token exactly as if it had come back double-braced."""
+    raw = c.raw or {}
+    seats = c.senders or tuple(str(x) for x in (raw.get("campaignAccountIds") or ()))
+    copy_blob = json.dumps([[s.delay_after_days,
+                             [[v.subject, canonical_tokens(v.body)] for v in s.variants]]
+                            for s in c.steps])
+    return CheckView(
+        id=c.id,
+        name=c.name or "",
+        status=raw.get("status") or c.status,
+        copy_blob=copy_blob,
+        step_count=len(c.steps),
+        bcc=(),
+        text_only=True,
+        senders=tuple(str(s).strip().lower() for s in seats),
+        raw=raw,
+        steps=c.steps,
+    )
+
+
 def workspace_views(provider, provider_name: str) -> list[CheckView]:
     """The cheap workspace inventory — ONE list call. On Instantly,
     `campaigns_raw()` already carries sequences and senders (the full
@@ -492,19 +825,26 @@ def workspace_views(provider, provider_name: str) -> list[CheckView]:
     (id/name/status only, empty steps/senders by construction) because a
     Smartlead campaign read is four requests and the observed rate limit is
     200 per window — the richer per-row view for `check` is built separately,
-    only for the ids rows actually resolve to (see `reconcile`)."""
+    only for the ids rows actually resolve to (see `reconcile`). HeyReach's
+    `campaigns()` is the same cheap shape, for the same reason — a full
+    read costs a sequence fetch the list endpoint doesn't carry."""
     if provider_name == "smartlead":
         return [view_from_smartlead(c) for c in provider.campaigns()]
+    if provider_name == "heyreach":
+        return [view_from_heyreach(c) for c in provider.campaigns()]
     return [view_from_instantly(c) for c in provider.campaigns_raw()]
 
 
 def expected_vars(row: TabRow, provider_name: str) -> tuple[str, ...]:
     """The tab's `required vars` are written in Instantly's spelling
-    (`firstName`) on both providers; on Smartlead the copy itself is renamed
-    through `copy_doc.VAR_RENAMES` (`{{first_name}}`), so the comparison has
-    to rename the tab's side too or every Smartlead row fails
-    `check:vars_missing` on a spelling difference that isn't a defect."""
-    if provider_name != "smartlead":
+    (`firstName`) on both email providers; on Smartlead the copy itself is
+    renamed through `copy_doc.VAR_RENAMES` (`{{first_name}}`), so the
+    comparison has to rename the tab's side too or every Smartlead row
+    fails `check:vars_missing` on a spelling difference that isn't a
+    defect. The LinkedIn tab cells are already snake_case, so running them
+    through the same rename table is a harmless identity mapping — one
+    branch stays one branch rather than growing a second copy of it."""
+    if provider_name not in ("smartlead", "heyreach"):
         return row.required_vars
     return tuple(copy_doc.VAR_RENAMES.get(v, v) for v in row.required_vars)
 
@@ -675,6 +1015,137 @@ def copy_stage(stage, rows: list[TabRow], specs: dict[str, copy_doc.CampaignSpec
     return survivors, refused
 
 
+def linkedin_copy_stage(stage, rows: list[TabRow],
+                        specs: dict[str, "copy_doc.LinkedInSpec"], *,
+                        copy_doc_errors: dict[str, str] | None = None
+                        ) -> tuple[list[TabRow], list["Action"]]:
+    """HeyReach only. Mirrors `copy_stage`'s contract exactly, over the
+    LinkedIn doc's `LinkedInSpec` shape instead of Smartlead's
+    `CampaignSpec`: same ledger stage name (`"copy"`), same refusal
+    contract (survivors plus `Action(row, "stopped", stop=...)` refusals
+    the caller folds into `run.actions` so a refused row still reaches
+    `check` and lands on `check:missing_id`/`check:upstream_refused`).
+
+    No `--content-copy`/`--variant-policy` branch here at all — HeyReach's
+    doc carries no config table and exactly one variant per step, always
+    (the split test is two whole campaigns, note vs no-note, never an A/B
+    inside one), so neither Smartlead-only concept applies.
+    """
+    stage.arrive(rows)
+    survivors: list[TabRow] = []
+    refused: list[Action] = []
+    copy_doc_errors = copy_doc_errors or {}
+
+    for row in rows:
+        spec = specs.get(row.name)
+        if spec is None:
+            if row.name in copy_doc_errors:
+                detail = copy_doc_errors[row.name]
+                stage.stop(row, "copy:malformed_section", detail)
+                refused.append(Action(row, "stopped", stop="copy:malformed_section",
+                                      detail=detail))
+            else:
+                detail = "no matching section in the linkedin sequence doc"
+                stage.stop(row, "copy:no_section", detail)
+                refused.append(Action(row, "stopped", stop="copy:no_section", detail=detail))
+            continue
+
+        if spec.approved is False:
+            detail = spec.approval_note
+            stage.stop(row, "copy:not_approved", detail)
+            refused.append(Action(row, "stopped", stop="copy:not_approved", detail=detail))
+            continue
+
+        # The row NAME'S note-flag (`li/.../note` or `.../no-note`) is the
+        # actual A/B arm the planner and dispatch route by; `spec.has_note`
+        # is what the copy doc's Request block actually contains. Nothing
+        # compared the two before this check (WPL3 review fix, 2026-09-17)
+        # -- a `/note` row whose Request block got blanked (or left as the
+        # doc's own "(blank -- ...)" placeholder) passed clean, the later
+        # `copy:no_note_request` flag below asserted the blank was
+        # INTENDED (it names the arm off `spec.has_note` alone, never off
+        # the row), and the campaign shipped a plain connection request --
+        # silently killing the day-one note-vs-no-note split test
+        # (decisions.md 2026-09-16 18:16) while the run still reported
+        # routing 8 of 8. `row.parts` is set by `table_stage` on the real
+        # pipeline; fall back to a fresh `parse_name` for a direct/unit
+        # call that skipped that stage (a name that still fails to parse
+        # here isn't this stage's problem -- `table_stage` is what stops
+        # `table:bad_name` in production -- so the arm check is simply
+        # skipped rather than raising).
+        parts = row.parts if row.parts is not None else parse_name(row.name)[0]
+        expected_has_note = None if parts is None else parts.note == "note"
+        if expected_has_note is not None and expected_has_note != spec.has_note:
+            detail = (f"row name is a {parts.note!r} row but the copy doc "
+                      f"section {'has a request note' if spec.has_note else 'has a blank request'} "
+                      f"({spec.note_chars} char note)")
+            stage.stop(row, "copy:note_arm_mismatch", detail)
+            refused.append(Action(row, "stopped", stop="copy:note_arm_mismatch", detail=detail))
+            continue
+
+        if len(spec.messages) < 2:
+            detail = (f"{len(spec.messages)} message(s) parsed, need a request and "
+                      f"at least Message 1")
+            stage.stop(row, "copy:missing_message", detail)
+            refused.append(Action(row, "stopped", stop="copy:missing_message", detail=detail))
+            continue
+
+        if spec.copy_pending:
+            detail = "the linkedin sequence doc section still carries the COPY PENDING placeholder"
+            stage.stop(row, "copy:copy_pending", detail)
+            refused.append(Action(row, "stopped", stop="copy:copy_pending", detail=detail))
+            continue
+
+        if spec.unmapped_tokens:
+            detail = ",".join(spec.unmapped_tokens)
+            stage.stop(row, "copy:unmapped_variable", detail)
+            refused.append(Action(row, "stopped", stop="copy:unmapped_variable", detail=detail))
+            continue
+
+        if spec.note_chars > copy_doc.LINKEDIN_NOTE_MAX:
+            detail = (f"{spec.note_chars} chars, LinkedIn caps a connection note at "
+                      f"{copy_doc.LINKEDIN_NOTE_MAX}")
+            stage.stop(row, "copy:note_too_long", detail)
+            refused.append(Action(row, "stopped", stop="copy:note_too_long", detail=detail))
+            continue
+
+        # Required vars: `expected_vars(row, "heyreach")` each must appear
+        # as a literal `{{var}}` somewhere in the concatenated message
+        # bodies (request included — a request-only var, like {{first_name}}
+        # on the note arm, is a real and common shape in this doc).
+        body_text = "\n".join(m.body for m in spec.messages)
+        required = expected_vars(row, "heyreach")
+        missing = [v for v in required if ("{{" + v + "}}") not in body_text]
+        if missing:
+            detail = ",".join(missing)
+            stage.stop(row, "copy:required_var_dropped", detail)
+            refused.append(Action(row, "stopped", stop="copy:required_var_dropped",
+                                  detail=detail))
+            continue
+
+        if spec.unfillable_tokens:
+            # Never a stop — same posture as the Smartlead path's
+            # {{personalization}}: reported, never invented, never dropped.
+            stage.flag(row, "copy:unfillable_variable", ",".join(spec.unfillable_tokens))
+
+        if spec.approved is None:
+            stage.flag(row, "copy:approval_unmarked", "no Approve: line yet")
+
+        if spec.delays_defaulted:
+            stage.flag(row, "copy:delay_defaulted",
+                      f"defaults applied: {copy_doc.LINKEDIN_DEFAULT_DELAYS}")
+
+        if not spec.has_note:
+            # Names the A/B arm in the report — a blank request on the
+            # `no-note` variant is the intended shape, not a missing one.
+            stage.flag(row, "copy:no_note_request", "no-note arm; blank request is intended")
+
+        stage.pass_on(row)
+        survivors.append(row)
+
+    return survivors, refused
+
+
 # ──────────────────────────────────────────────────────────── stage: match
 
 @dataclass
@@ -746,6 +1217,16 @@ def _find_source(row: TabRow, resolved: list[Action]) -> tuple[Action | None, st
             return sales_fn[0], f"sales settings, same function ({parts.function})"
         return None, ""
     return None, ""
+
+
+def _copy_driven(provider_name: str) -> bool:
+    """Smartlead and heyreach both build a `create` row's copy from a doc
+    (never a cloned sibling campaign), so both need `plan()`'s ambiguity-
+    checked adopt-by-name branch (the live HeyReach workspace already
+    holds look-alike campaigns, same reason WP12's Smartlead incident
+    needed it) and both skip the Instantly clone-source pass entirely —
+    `match:no_source` can never fire for either."""
+    return provider_name in ("smartlead", "heyreach")
 
 
 def plan(rows: list[TabRow], by_id: dict[str, CheckView],
@@ -822,7 +1303,7 @@ def plan(rows: list[TabRow], by_id: dict[str, CheckView],
                 actions.append(Action(row, "rename", campaign_id=cid, current_name=current))
             continue
         found = by_name.get(row.name)
-        if provider_name == "smartlead":
+        if _copy_driven(provider_name):
             count = name_counts.get(row.name, 0)
             if count > 1:
                 actions.append(Action(
@@ -848,7 +1329,7 @@ def plan(rows: list[TabRow], by_id: dict[str, CheckView],
         else:
             actions.append(Action(row, "create"))
 
-    if provider_name != "smartlead":
+    if not _copy_driven(provider_name):
         resolved = [a for a in actions if a.campaign_id]
         for action in actions:
             if action.action != "create" or action.source_id is not None:
@@ -1072,14 +1553,39 @@ def _error_head(error: Exception) -> str:
     return str(error)[:300]
 
 
+def _heyreach_problems(name: str, expected: tuple[Step, ...], live) -> list[str]:
+    """What every heyreach `apply_actions` branch checks before trusting a
+    create/rename/adopt/unchanged write enough to touch column M — name,
+    sequence (via `_sequence_mismatch`), and at least one assigned seat.
+    `live` is whatever `provider.campaign(cid)` just returned (a
+    `Campaign`); `None` is its own problem, not an AttributeError."""
+    if live is None:
+        return ["campaign vanished after the write"]
+    problems: list[str] = []
+    if (live.name or "") != name:
+        problems.append(f"name mismatch: {live.name!r}")
+    mismatch, _ = _sequence_mismatch(expected, live.steps)
+    if mismatch:
+        problems.append(f"sequence mismatch: {mismatch}")
+    if len(live.senders) < 1:
+        problems.append("no seats assigned")
+    return problems
+
+
 def apply_actions(provider=None, actions: list[Action] | None = None, stage=None, *,
                   sheet_id: str = SHEET_ID, write_cell=write_id_cell,
                   log=None, client=None, provider_name: str = "instantly",
-                  specs: dict[str, copy_doc.CampaignSpec] | None = None,
+                  specs: dict | None = None,
                   variant_policy: str = "all",
-                  incomplete: list[dict] | None = None) -> None:
+                  incomplete: list[dict] | None = None,
+                  live_views: dict[str, CheckView] | None = None,
+                  heyreach_seat_ids: tuple[str, ...] = ()) -> None:
     """The only thing that writes. Rows that need no write (`unchanged`)
-    never arrive — this stage's population is exactly the work.
+    never arrive on the email paths — this stage's population is exactly
+    the work. HeyReach is the one exception: its `unchanged` rows DO
+    arrive too, because every heyreach write below is conditional on a
+    read-back diff rather than on the action label alone, so an idempotent
+    re-run still has to look before deciding there is nothing to do.
 
     Order for a create is POST, verify, then the sheet write-back. If the
     write-back fails the campaign exists but the tab doesn't know it: the
@@ -1089,20 +1595,160 @@ def apply_actions(provider=None, actions: list[Action] | None = None, stage=None
 
     `client=` is a deprecated alias for `provider=`, kept for one wave
     (WP10 §2.9). No code path here ever calls `provider.activate()`,
-    `add_lead()`, `assign_accounts()` or `_set_status()` — a created
-    Smartlead campaign is left DRAFTED for WP15's cutover.
+    `add_lead()` or `pause_lead()`/`unsubscribe_lead()` for ANY provider —
+    a created Smartlead OR HeyReach campaign is left DRAFTED for the go
+    rows in loop-ledger.md.
+
+    `live_views` (heyreach only) is the pre-apply `CheckView` per resolved
+    id that `reconcile()` fetched before calling this — one
+    `provider.campaign(cid)` per distinct id, reused here instead of a
+    second fetch for the rename/adopt/unchanged branches' "before" read.
     """
     provider = provider if provider is not None else client
     if getattr(provider, "dry_run", False):
         # Writes go through provider methods directly, which do not honour a
         # dry-run flag on their own. Refuse rather than half-apply.
         raise RuntimeError("apply_actions needs a live client; this one is dry_run")
-    todo = [a for a in actions if a.action in ("rename", "adopt", "create")]
+    todo_labels = ("rename", "adopt", "create", "unchanged") if provider_name == "heyreach" \
+        else ("rename", "adopt", "create")
+    todo = [a for a in actions if a.action in todo_labels]
     stage.arrive([a.row for a in todo])
     say = log or (lambda *_: None)
     column = id_column(provider_name)
 
+    seats: tuple[str, ...] = ()
+    if provider_name == "heyreach":
+        # Fetched ONCE, before the loop — the live workspace has reported 0
+        # seats before (research §3/§8, `tools/ingest/runs/2026-09-17-wpl1-
+        # smoke-write.json`, q2: `li_account/GetAll` returned 0 while
+        # campaign 502268 still names a real assigned seat), and two
+        # connected seats is a go precondition (decisions.md), not
+        # something this tool can wait out. `heyreach_seat_ids` is the
+        # config path for exactly that gap — supplied by the caller
+        # (`--heyreach-seats` / `HEYREACH_SEAT_IDS`, see `main()`), never
+        # guessed at here: this module picks no seat id of its own, it
+        # only accepts the ones an operator who has checked the HeyReach
+        # UI hands it. Every todo row stops here and NOTHING is created
+        # unless one source or the other produces at least one seat.
+        seats = tuple(sorted(provider.accounts()))
+        if not seats and heyreach_seat_ids:
+            seats = tuple(sorted(heyreach_seat_ids))
+            say(f"li_account/GetAll returned 0 seats; using {len(seats)} "
+                f"seat id(s) supplied via --heyreach-seats/HEYREACH_SEAT_IDS")
+        if not seats:
+            for a in todo:
+                stage.stop(a.row, "apply:no_seats", "0 connected seats; nothing created")
+            return
+
     for a in todo:
+        if provider_name == "heyreach" and a.action == "create":
+            spec = (specs or {}).get(a.row.name)
+            if spec is None:
+                stage.stop(a.row, "apply:api_error",
+                          "no copy spec for this row at apply time")
+                continue
+            expected = _expected_heyreach_steps(spec)
+            try:
+                campaign = provider.create_campaign(
+                    a.row.name, build_heyreach_config(spec, account_ids=seats))
+                # Always, even though `create_campaign` may already have
+                # taken `config["steps"]` itself — belt and suspenders
+                # against a create that silently didn't (WPL1 contract).
+                provider.set_sequence(campaign.id, list(expected))
+                provider.assign_accounts(campaign.id, list(seats))
+                live = provider.campaign(campaign.id)
+            except Exception as e:
+                stage.stop(a.row, "apply:api_error", _error_head(e))
+                continue
+            problems = _heyreach_problems(a.row.name, expected, live)
+            if problems:
+                cid = live.id if live is not None else campaign.id
+                # DO NOT write column M — the next run adopts this
+                # half-built campaign by name instead of duplicating it.
+                stage.stop(a.row, "apply:incomplete_build", "; ".join(problems))
+                if incomplete is not None:
+                    incomplete.append({"row": a.row.row, "name": a.row.name, "id": cid,
+                                       "problems": problems})
+                continue
+            try:
+                write_cell(sheet_id, a.row.row, campaign.id, column=column)
+            except Exception as e:
+                stage.stop(a.row, "apply:sheet_write_failed", _error_head(e))
+                continue
+            a.applied_id = campaign.id
+            stage.pass_on(a.row)
+            say(f"created {campaign.id} as {a.row.name} (heyreach)")
+            continue
+
+        if provider_name == "heyreach" and a.action in ("rename", "adopt", "unchanged"):
+            spec = (specs or {}).get(a.row.name)
+            if spec is None:
+                stage.stop(a.row, "apply:api_error",
+                          "no copy spec for this row at apply time")
+                continue
+            cid = a.campaign_id
+            view = (live_views or {}).get(cid)
+            if view is None:
+                try:
+                    c = provider.campaign(cid)
+                except Exception as e:
+                    stage.stop(a.row, "apply:api_error", _error_head(e))
+                    continue
+                view = view_from_heyreach(c) if c is not None else None
+            if view is None:
+                stage.stop(a.row, "apply:api_error", f"campaign {cid} vanished")
+                continue
+            expected = _expected_heyreach_steps(spec)
+            raw_status = str(view.status or "").strip().upper()
+            running = raw_status in ("IN_PROGRESS", "STARTING")
+            name_needed = (view.name or "") != a.row.name
+            mismatch, _ = _sequence_mismatch(expected, view.steps)
+            seq_needed = bool(mismatch)
+            seats_needed = len(view.senders) == 0
+            if running and (name_needed or seq_needed):
+                # HeyReach reverts an edited SCHEDULED/active campaign back
+                # to DRAFT as a side effect of any settings/sequence call
+                # (research §6/§9) — refuse rather than un-schedule a
+                # campaign that's already sending.
+                stage.stop(a.row, "apply:api_error",
+                          "refusing to edit a running campaign (HeyReach reverts it to DRAFT)")
+                continue
+            try:
+                if name_needed:
+                    provider.rename_campaign(cid, a.row.name)
+                if seq_needed:
+                    provider.set_sequence(cid, list(expected))
+                if seats_needed:
+                    provider.assign_accounts(cid, list(seats))
+            except Exception as e:
+                stage.stop(a.row, "apply:api_error", _error_head(e))
+                continue
+            if a.action == "adopt":
+                # The tab cell is empty (that's what made this an adopt) —
+                # write the id whether or not anything else needed a write.
+                try:
+                    write_cell(sheet_id, a.row.row, cid, column=column)
+                except Exception as e:
+                    stage.stop(a.row, "apply:sheet_write_failed", _error_head(e))
+                    continue
+            try:
+                after = provider.campaign(cid)
+            except Exception as e:
+                stage.stop(a.row, "apply:api_error", _error_head(e))
+                continue
+            problems = _heyreach_problems(a.row.name, expected, after)
+            if problems:
+                stage.stop(a.row, "apply:incomplete_build", "; ".join(problems))
+                if incomplete is not None:
+                    incomplete.append({"row": a.row.row, "name": a.row.name, "id": cid,
+                                       "problems": problems})
+                continue
+            a.applied_id = cid
+            stage.pass_on(a.row)
+            say(f"{a.action} {cid} (heyreach)"
+                + ("" if (name_needed or seq_needed or seats_needed) else " — no changes needed"))
+            continue
+
         if a.action == "rename":
             if provider_name == "smartlead":
                 try:
@@ -1382,10 +2028,25 @@ def judge_check(row: TabRow, cid: str, view: CheckView | None, shared_with: int 
         mismatch = _variants_mismatch(expected_steps, view.steps)
         if mismatch:
             return "check:variants_mismatch", mismatch
+    if provider_name == "heyreach" and spec is not None:
+        expected_steps = _expected_heyreach_steps(spec)
+        mismatch, _normalised = _sequence_mismatch(expected_steps, view.steps)
+        if mismatch:
+            return "check:sequence_mismatch", mismatch
+        status_str = str(view.status or "")
+        if status_str.upper() == "FAILED" or status_str == "unhealthy":
+            return "check:campaign_failed", f"heyreach status {status_str!r}"
     present = set(VAR_RE.findall(blob))
     missing = [v for v in expected_vars(row, provider_name) if v not in present]
     if missing:
         return "check:vars_missing", ",".join(missing)
+    if provider_name == "heyreach":
+        # No BCC / text_only / email_list on LinkedIn — the only
+        # configuration gap that exists is a seat. Never fake the other
+        # three true; they simply never run here.
+        if not view.senders:
+            return "check:not_configured", "no_seat_assigned"
+        return "", ""
     # Configuration — last, deliberately. A row that reaches here is
     # already the right campaign with the right copy; whether it can
     # currently RECEIVE mail (senders/BCC/plain text) is a separate fact
@@ -1469,6 +2130,18 @@ def check_stage(stage, actions: list[Action], by_id: dict[str, CheckView], *,
             stage.stop(a.row, reason, detail)
         else:
             stage.pass_on(a.row)
+            if provider_name == "heyreach" and cid:
+                # Informational only: WPL1 stores single-brace tokens, so a
+                # row that passed only after `_sequence_mismatch` folded
+                # both sides through `canonical_tokens()` is worth a note
+                # even though it's a correct pass.
+                flag_view = by_id.get(cid)
+                flag_spec = (specs or {}).get(a.row.name)
+                if flag_view is not None and flag_spec is not None:
+                    _, normalised = _sequence_mismatch(
+                        _expected_heyreach_steps(flag_spec), flag_view.steps)
+                    if normalised:
+                        stage.flag(a.row, "check:token_syntax_normalised", "")
         results.append({"row": a.row.row, "name": a.row.name, "id": cid,
                         "reason": reason, "detail": detail})
     return results
@@ -1535,7 +2208,7 @@ def verdict_exit_code(verdict: dict[str, dict], *, routing_only: bool,
 # live dry run (2026-09-15). A lane name starts with one of the four
 # approaches, or one of the pre-tab prefixes the ten original campaigns wore.
 LANE_FIRST_TOKENS = frozenset({"sales", "podcast", "mentorship", "content",
-                               "Ops", "Leasing", "Maintenance", "PM"})
+                               "Ops", "Leasing", "Maintenance", "PM", "li"})
 
 
 def _looks_like_lane(name: str) -> bool:
@@ -1582,6 +2255,8 @@ class Run:
     ignored: int = 0
     workspace: list[CheckView] = field(default_factory=list)
     incomplete: list[dict] = field(default_factory=list)
+    excluded_rows: list[dict] = field(default_factory=list)   # select_channel's other pile
+    seats: tuple[str, ...] = ()                               # heyreach only, for reporting
 
     @property
     def failed_checks(self) -> list[dict]:
@@ -1591,12 +2266,22 @@ class Run:
 def reconcile(provider, grid: list[list[str]], *, apply: bool = False,
              sheet_id: str = SHEET_ID, write_cell=write_id_cell, log=None,
              provider_name: str = "instantly",
-             specs: dict[str, copy_doc.CampaignSpec] | None = None,
+             specs: dict | None = None,
              variant_policy: str = "all", content_copy: str = "doc",
-             copy_doc_errors: dict[str, str] | None = None) -> Run:
+             copy_doc_errors: dict[str, str] | None = None,
+             heyreach_seat_ids: tuple[str, ...] = ()) -> Run:
     """table -> [copy] -> match -> [apply] -> check -> orphans, in that
-    order. `copy` exists only for Smartlead; the Instantly report shape is
+    order. `copy` runs for Smartlead (`copy_stage`, `CampaignSpec`) AND
+    HeyReach (`linkedin_copy_stage`, `LinkedInSpec`) — two disjoint
+    functions sharing one ledger stage name; the Instantly report shape is
     unchanged.
+
+    The channel filter (`select_channel`) runs BETWEEN `tab_rows` and
+    `table_stage`, symmetrically for every provider: an instantly/smartlead
+    run never sees a `LinkedIn` row, a heyreach run never sees anything
+    else. Excluded rows never arrive at any stage; the count lives on
+    `Run.excluded_rows`, the rows themselves in the run report's
+    `extra["excluded_rows"]`.
 
     `check` runs last so that a dry run judges CURRENT provider state (what
     an apply would fix) and an apply judges the state it just produced (the
@@ -1604,12 +2289,18 @@ def reconcile(provider, grid: list[list[str]], *, apply: bool = False,
     """
     run = Run(ledger=Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS))
     run.rows, run.blanks = tab_rows(grid, id_index=id_index(provider_name))
-    table_survivors = table_stage(run.ledger.stage("table"), run.rows)
+    channel_rows, run.excluded_rows = select_channel(run.rows, channel_for(provider_name))
+    table_survivors = table_stage(run.ledger.stage("table"), channel_rows,
+                                  provider_name=provider_name)
 
     if provider_name == "smartlead":
         match_input, copy_refused = copy_stage(
             run.ledger.stage("copy"), table_survivors, specs or {},
             variant_policy=variant_policy, content_copy=content_copy,
+            copy_doc_errors=copy_doc_errors)
+    elif provider_name == "heyreach":
+        match_input, copy_refused = linkedin_copy_stage(
+            run.ledger.stage("copy"), table_survivors, specs or {},
             copy_doc_errors=copy_doc_errors)
     else:
         match_input, copy_refused = table_survivors, []
@@ -1624,27 +2315,48 @@ def reconcile(provider, grid: list[list[str]], *, apply: bool = False,
     match_stage(run.ledger.stage("match"), plan_actions)
     run.actions = plan_actions + copy_refused
 
+    if provider_name == "heyreach":
+        run.seats = tuple(sorted(provider.accounts()))
+
+    live_views: dict[str, CheckView] | None = None
+    if apply and provider_name == "heyreach":
+        # One `provider.campaign(cid)` per distinct resolved id (≤8 calls;
+        # the list endpoint above carries no sequence) — `apply_actions`'
+        # rename/adopt/unchanged branches reuse this instead of a second
+        # fetch for their "before" read.
+        live_views = {}
+        for a in plan_actions:
+            cid = a.campaign_id
+            if not cid or cid in live_views:
+                continue
+            c = provider.campaign(cid)
+            if c is not None:
+                live_views[cid] = view_from_heyreach(c)
+
     if apply:
         apply_actions(provider, [a for a in plan_actions if not a.stop],
                       run.ledger.stage("apply"), sheet_id=sheet_id,
                       write_cell=write_cell, log=log, provider_name=provider_name,
                       specs=specs, variant_policy=variant_policy,
-                      incomplete=run.incomplete)
+                      incomplete=run.incomplete, live_views=live_views,
+                      heyreach_seat_ids=heyreach_seat_ids)
         workspace = workspace_views(provider, provider_name)
         by_id = {v.id: v for v in workspace if v.id}
 
-    if provider_name == "smartlead":
+    if provider_name in ("smartlead", "heyreach"):
         # Per-row fetch only for the ids rows actually resolve to — a
         # Smartlead campaign read is four requests and the cheap list call
-        # above carries no sequence/sender detail to judge from.
+        # above carries no sequence/sender detail to judge from; HeyReach's
+        # list endpoint is the same shape, for the same reason.
         check_by_id: dict[str, CheckView] = {}
+        view_fn = view_from_smartlead if provider_name == "smartlead" else view_from_heyreach
         for a in run.actions:
             cid = a.effective_id
             if not cid or cid in check_by_id:
                 continue
             full = provider.campaign(cid)
             if full is not None:
-                check_by_id[cid] = view_from_smartlead(full)
+                check_by_id[cid] = view_fn(full)
     else:
         check_by_id = by_id
 
@@ -1969,6 +2681,256 @@ def _sl_views(campaigns: list[Campaign]) -> tuple[dict[str, CheckView], dict[str
     return {v.id: v for v in vs}, {v.name: v for v in vs}
 
 
+# ────────────────────────────────────────────── HeyReach: fake + fixtures
+
+# A tiny, LOCAL vendor-status vocabulary — NOT `heyreach.HEYREACH_STATUS`.
+# This fake deliberately never imports `heyreach.py` at all (the selftest
+# must never depend on WPL1 being importable); it proves THIS package's own
+# logic (`_expected_heyreach_steps`, `_sequence_mismatch`, `canonical_
+# tokens`, `apply_actions`, `judge_check`) against plain `provider.Campaign`/
+# `Step`/`Variant` objects, the shared vocabulary both sides speak — WPL1's
+# own test suite is where its tree-building internals get proven.
+_FAKE_HEYREACH_STATUS: dict[str, str] = {
+    "DRAFT": "draft", "IN_PROGRESS": "active", "STARTING": "active",
+    "FAILED": "unhealthy", "FINISHED": "completed",
+}
+
+
+def _to_single_brace(text: str) -> str:
+    """The inverse of `canonical_tokens`, LOCAL to this fake: `{{first_name}}`
+    -> `{first_name}`, only for names in `copy_doc.LINKEDIN_KNOWN_TOKENS`.
+    Used by `FakeHeyReach(single_brace=True)` to simulate WPL1's own
+    single-brace storage, so `check:token_syntax_normalised` is exercised
+    against a real round trip through `canonical_tokens` rather than a
+    body the test hand-wrote already single-braced."""
+    def _sub(m: re.Match) -> str:
+        name = m.group(1)
+        return "{" + name + "}" if name in copy_doc.LINKEDIN_KNOWN_TOKENS else m.group(0)
+    return VAR_RE.sub(_sub, text)
+
+
+def _fake_heyreach_steps(messages: list[dict], *, single_brace: bool) -> tuple[Step, ...]:
+    """`[{"kind": "request"|"message", "body": ..., "delay_after_days": N}, ...]`
+    (request first) -> `Step`s. `variants[0].subject` is left `""` on
+    purpose — matching WPL1's real `steps_from_sequence`, which never sets
+    it either (position alone is the kind, on both sides), so a test
+    against this fake proves `_sequence_mismatch`'s tolerance of that shape
+    rather than a shape the real provider never actually produces."""
+    steps = []
+    for m in messages:
+        body = _to_single_brace(m["body"]) if single_brace else m["body"]
+        steps.append(Step(delay_after_days=m.get("delay_after_days", 0),
+                          variants=(Variant(body=body),)))
+    return tuple(steps)
+
+
+class FakeHeyReach:
+    """In-memory HeyReach for `--selftest`: no key, no network, every call
+    recorded in `self.calls`. Built from `fixtures/wpl3-heyreach-workspace.json`
+    (a flat `{"campaigns": [{"id", "name", "status", "senders", "messages"},
+    ...]}` shape — no HeyReach tree at all, since this fake speaks only the
+    shared `provider.Step`/`Variant` vocabulary, never WPL1's internals).
+
+    Deliberately defines ONLY `campaign`, `campaigns`, `create_campaign`,
+    `rename_campaign`, `set_sequence`, `accounts`, `assign_accounts` — no
+    `activate`, `add_lead` or `update_campaign`, so a stray call from this
+    package is an `AttributeError`, never a silent success (guardrail: no
+    lead push, no activation, no status write on this path, ever).
+
+    Constructor knobs: `fail_create` (a name substring -> `create_campaign`
+    raises), `incomplete` (a name substring -> that campaign's READ always
+    comes back one step short of whatever was actually stored, simulating
+    "create succeeds, the read-back sequence comes back short" without
+    needing a special exception type this package would have to import
+    from WPL1 to catch), `seats` (default two, `()` to exercise
+    `apply:no_seats`), `running` (a name substring whose status is
+    IN_PROGRESS), `single_brace` (stores every loaded body single-braced,
+    to exercise `check:token_syntax_normalised`).
+    """
+
+    name = "heyreach"
+    dry_run = False
+
+    def __init__(self, workspace: dict, *, seats: tuple[str, ...] | None = None,
+                 fail_create: str | None = None, incomplete: str | None = None,
+                 running: str | None = None, single_brace: bool = False) -> None:
+        self.api_key = "fake"
+        self.pushes_skipped = 0
+        self.reactivations = 0
+        self.fail_create = fail_create
+        self.incomplete = incomplete
+        self.calls: list[tuple] = []
+        self._campaigns: dict[str, Campaign] = {}
+        self._next = 0
+        self._seats: tuple[str, ...] = (
+            ("luka@fake.li", "mahan@fake.li") if seats is None else tuple(seats))
+        for entry in workspace.get("campaigns", []):
+            steps = _fake_heyreach_steps(entry.get("messages") or [], single_brace=single_brace)
+            vendor_status = entry.get("status", "DRAFT")
+            if running and running in entry["name"]:
+                vendor_status = "IN_PROGRESS"
+            self._campaigns[str(entry["id"])] = Campaign(
+                id=str(entry["id"]), name=entry["name"],
+                status=_FAKE_HEYREACH_STATUS.get(vendor_status, "unknown"),
+                steps=steps, senders=tuple(entry.get("senders") or ()),
+                raw={"status": vendor_status},
+            )
+
+    def campaign(self, cid) -> Campaign | None:
+        self.calls.append(("campaign", str(cid)))
+        c = self._campaigns.get(str(cid))
+        if c is None:
+            return None
+        if self.incomplete and self.incomplete in (c.name or "") and c.steps:
+            # "create succeeds, the read-back sequence comes back short" —
+            # a permanently truncated READ, regardless of what a later
+            # `set_sequence` call stores, so the post-write verification
+            # this package always does is what has to catch it, not the
+            # write call's own return value.
+            return dataclasses.replace(c, steps=c.steps[:-1])
+        return c
+
+    def campaigns(self) -> list[Campaign]:
+        """Mirrors the real list endpoint: id/name/status/senders — EMPTY
+        steps, never the rich per-id shape."""
+        self.calls.append(("campaigns",))
+        return [Campaign(id=c.id, name=c.name, status=c.status, senders=c.senders,
+                         raw=c.raw) for c in self._campaigns.values()]
+
+    def create_campaign(self, name: str, config: dict) -> Campaign:
+        self.calls.append(("create_campaign", name, copy.deepcopy(config)))
+        if self.fail_create and self.fail_create in name:
+            raise RuntimeError(f"fake heyreach: create refused for {name!r}")
+        if not config.get("account_ids"):
+            # Mirrors the live contract (heyreach.py's `create_campaign`
+            # docstring; `LinkedInAccountIds` confirmed required 2026-09-17,
+            # `tools/ingest/runs/2026-09-17-wpl1-smoke-write.json`) — a fake
+            # that accepted an empty `account_ids` here is exactly how the
+            # missing-field bug shipped past 347 selftest checks the first
+            # time (WPL3 review, 2026-09-17).
+            raise RuntimeError(
+                "fake heyreach: create_campaign called with no account_ids "
+                "(live API 400s: 'The LinkedInAccountIds field is required.')")
+        self._next += 1
+        new_id = f"fake-hr-{self._next}"
+        steps = tuple(config.get("steps") or ())
+        self._campaigns[new_id] = Campaign(id=new_id, name=name, status="draft",
+                                           steps=steps, senders=(), raw={"status": "DRAFT"})
+        return self.campaign(new_id)
+
+    def rename_campaign(self, cid, name: str) -> dict:
+        self.calls.append(("rename_campaign", str(cid), name))
+        c = self._campaigns.get(str(cid))
+        if c is not None:
+            self._campaigns[str(cid)] = dataclasses.replace(c, name=name)
+        return {"id": str(cid), "name": name}
+
+    def set_sequence(self, cid, steps) -> None:
+        self.calls.append(("set_sequence", str(cid), list(steps)))
+        c = self._campaigns.get(str(cid))
+        if c is None:
+            raise RuntimeError(f"fake heyreach: no such campaign {cid}")
+        self._campaigns[str(cid)] = dataclasses.replace(c, steps=tuple(steps))
+
+    def accounts(self) -> dict[str, Account]:
+        self.calls.append(("accounts",))
+        return {s: Account(email=s) for s in self._seats}
+
+    def assign_accounts(self, cid, emails: list[str]) -> None:
+        self.calls.append(("assign_accounts", str(cid), list(emails)))
+        c = self._campaigns.get(str(cid))
+        if c is None:
+            raise RuntimeError(f"fake heyreach: no such campaign {cid}")
+        self._campaigns[str(cid)] = dataclasses.replace(c, senders=tuple(emails))
+
+
+def _hr_views(campaigns: list[Campaign]) -> tuple[dict[str, CheckView], dict[str, CheckView]]:
+    vs = [view_from_heyreach(c) for c in campaigns]
+    return {v.id: v for v in vs}, {v.name: v for v in vs}
+
+
+def _linkedin_copy_section(name: str, *, note: str | None = None,
+                          messages: list[str] | None = None,
+                          delay_labels: list[str | None] | None = None,
+                          approved: str | None = "yes") -> str:
+    """Builds one `## ` section of LinkedIn-sequence-doc markdown, in
+    exactly the shape `copy_doc.parse_linkedin_text` expects — mirrors
+    `_copy_doc_section`'s role for the Smartlead doc, so the selftest
+    exercises the REAL parser rather than hand-built `LinkedInSpec`
+    objects. `note=None` (or `""`) writes the doc's own blank-request
+    placeholder; a non-empty string writes it as the connection note.
+    `messages` is the Message N bodies in order (at least one, matching
+    the real doc's own requirement); `delay_labels[i]` optionally adds a
+    literal `(+K days)` to that message's heading. `approved=None` omits
+    the `Approve:` line entirely (exercises `copy:approval_unmarked`)."""
+    messages = messages or ["Message 1 body.\n\n- {{sender_first_name}}"]
+    lines = [f"## {name}", "", "**Request**", "```",
+            note if note else "(blank — no note, plain connection request)",
+            "```", ""]
+    for i, body in enumerate(messages, start=1):
+        label = f"**Message {i}**"
+        if delay_labels and i - 1 < len(delay_labels) and delay_labels[i - 1] is not None:
+            label = f"**Message {i} (+{delay_labels[i - 1]} days)**"
+        lines += [label, "```", body, "```", ""]
+    if approved is not None:
+        lines += [f"Approve: {approved}", ""]
+    return "\n".join(lines)
+
+
+def _wpl3_copy_doc_text() -> str:
+    """The whole synthetic LinkedIn copy doc for the heyreach selftest —
+    one section per `li/...` row in `wpl3-campaigns-tab-linkedin.csv` that
+    actually needs one, every one `Approve: yes` so the approval gate never
+    blocks the apply scenarios below (the gate itself is tested separately,
+    directly, not through this doc) — EXCEPT two rows this doc deliberately
+    diverges from the tab on:
+
+    - `li/sales/L2/Manager/no-note` (row 16) has NO section at all — this
+      IS the fixture for `copy:no_section`, so adding one here would erase
+      the scenario it exists to prove.
+    - `li/sales/L2/Manager/note` (row 17) has a section, but carries
+      `Approve: changes` instead of `yes` — the fixture for
+      `copy:not_approved`.
+    """
+    podcast_msgs = ["{{first_name}}, {{outreach_hook}} want to connect?\n\n- {{sender_first_name}}",
+                   "Following up on that.\n\n- {{sender_first_name}}",
+                   "Last note from me.\n\n- {{sender_first_name}}"]
+    mentorship_msgs = ["{{first_name}}, {{outreach_hook}} open to a quick call?\n\n- {{sender_first_name}}",
+                       "Second message body.\n\n- {{sender_first_name}}",
+                       "Third message body.\n\n- {{sender_first_name}}"]
+    sales_msgs = ["{{first_name}}, worth a look at {{company_name}}?\n\n- {{sender_first_name}}",
+                 "Circling back on this.\n\n- {{sender_first_name}}",
+                 "Last one from me.\n\n- {{sender_first_name}}"]
+    content_msgs = ["{{first_name}}, curious what eats the day at {{company_name}}?\n\n- {{sender_first_name}}",
+                   "Still curious on this one.\n\n- {{sender_first_name}}",
+                   "Last note here.\n\n- {{sender_first_name}}"]
+    parts = [
+        _linkedin_copy_section("li/podcast/L4/Owner/no-note", messages=podcast_msgs),
+        _linkedin_copy_section("li/podcast/L4/Owner/note",
+                              note="{{first_name}}, would love to connect.",
+                              messages=podcast_msgs),
+        _linkedin_copy_section("li/mentorship/L4/Owner/no-note", messages=mentorship_msgs),
+        _linkedin_copy_section("li/mentorship/L4/Owner/note",
+                              note="{{first_name}}, would love to connect.",
+                              messages=mentorship_msgs),
+        _linkedin_copy_section("li/sales/L3/Ops/no-note", messages=sales_msgs),
+        _linkedin_copy_section("li/sales/L3/Ops/note",
+                              note="{{first_name}}, would love to connect.",
+                              messages=sales_msgs),
+        _linkedin_copy_section("li/content/L2/Manager/no-note", messages=content_msgs),
+        _linkedin_copy_section("li/content/L2/Manager/note",
+                              note="{{first_name}}, would love to connect.",
+                              messages=content_msgs),
+        # Row 17: a real section, deliberately unapproved -> copy:not_approved.
+        # Row 16 (`li/sales/L2/Manager/no-note`) is intentionally absent —
+        # see the docstring above.
+        _linkedin_copy_section("li/sales/L2/Manager/note",
+                              note="{{first_name}}, would love to connect.",
+                              messages=sales_msgs, approved="changes"),
+    ]
+    return "\n".join(parts)
+
+
 def _copy_doc_section(name: str, *, tab_row: int, vars_: str, steps: list[list[tuple[str, str]]],
                       delays: list[int] | None = None) -> str:
     """Builds one `### ` section of copy-doc markdown, in exactly the shape
@@ -2110,13 +3072,20 @@ def selftest() -> bool:
     print("\nid column")
     check("instantly column", id_column("instantly"), "B")
     check("smartlead column", id_column("smartlead"), "K")
+    check("heyreach column", id_column("heyreach"), "M")
     check("instantly index", id_index("instantly"), COL_ID)
     check("smartlead index", id_index("smartlead"), COL_SMARTLEAD_ID)
+    check("heyreach index", id_index("heyreach"), COL_HEYREACH_ID)
     try:
-        id_column("heyreach")
+        id_column("carrier-pigeon")
         check("unknown provider raises", "no exception", "ValueError")
     except ValueError:
         check("unknown provider raises", True, True)
+    check("M1 header guard: blank is safe", refuse_unknown_m1(""), None)
+    check("M1 header guard: already ours is safe",
+          refuse_unknown_m1(HEYREACH_ID_HEADER), None)
+    check("M1 header guard: refuses an unknown header",
+          refuse_unknown_m1("some other column") is not None, True)
     check("K1 header guard: blank is safe", refuse_unknown_k1(""), None)
     check("K1 header guard: already ours is safe",
           refuse_unknown_k1(SMARTLEAD_ID_HEADER), None)
@@ -3056,6 +4025,587 @@ def selftest() -> bool:
     check("exit code with --routing-only is also 1 — routing itself failed",
           verdict_exit_code(rt_verdict2, routing_only=True), 1)
 
+    print("\nheyreach: name grammar")
+    li_good, li_why = parse_name("li/podcast/L4/Owner/no-note")
+    check("li/ 5 tokens parse", (li_good, li_why),
+          (Name("podcast", None, "L4", "Owner", "", "podcast",
+               channel=CHANNEL_LINKEDIN, note="no-note"), ""))
+    check("li/ approach echoed as use_case", li_good.use_case, "podcast")
+    check("li/ channel is LinkedIn", li_good.channel, CHANNEL_LINKEDIN)
+    for bad in ("li/podcast/L4/Owner", "li/podcast/L4/Owner/no-note/extra",
+               "li/outbound/L4/Owner/no-note", "li/podcast/L9/Owner/no-note",
+               "li/podcast/L4/Owner Name/no-note", "li/podcast/L4/Owner/maybe"):
+        check(f"bad li/ name rejected: {bad!r}", parse_name(bad)[0], None)
+    check("email grammar untouched: channel defaults to Email",
+          parse_name("sales/Ops/L3/Head/11-250/x")[0].channel, CHANNEL_EMAIL)
+    check("email grammar untouched: note defaults to None",
+          parse_name("sales/Ops/L3/Head/11-250/x")[0].note, None)
+
+    long_name = "li/mentorship/L4/" + ("Owner" * 8) + "/no-note"
+    check("50-char stop fixture name is actually over the cap",
+          len(long_name) > HEYREACH_NAME_MAX, True)
+    long_row = TabRow(row=99, name=long_name, campaign_id="", required_vars=(), live="FALSE")
+    hr_len_ledger = Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS)
+    hr_len_survivors = table_stage(hr_len_ledger.stage("table"), [long_row],
+                                   provider_name="heyreach")
+    check("over-length li/ name stops table:name_too_long", hr_len_survivors, [])
+    check("...with the right reason",
+          hr_len_ledger.stage("table")._stopped[0].reason, "table:name_too_long")
+    same_name_smartlead = table_stage(
+        Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS).stage("table"),
+        [dataclasses.replace(long_row, row=100)], provider_name="smartlead")
+    check("the same long name is NOT length-checked on a non-heyreach run",
+          len(same_name_smartlead), 1)
+
+    print("\nheyreach: channel filter and tab parsing")
+    li_fixture = Path(__file__).resolve().parent / "fixtures" / "wpl3-campaigns-tab-linkedin.csv"
+    li_grid = read_fixture(li_fixture)
+    li_rows, li_blanks = tab_rows(li_grid, id_index=COL_HEYREACH_ID)
+    check("linkedin tab fixture: 15 data rows, 1 blank separator (row 10)",
+          (len(li_rows), li_blanks), (15, 1))
+    li_by_name = {r.name: r for r in li_rows}
+    check("a li/ row reads channel LinkedIn",
+          li_by_name["li/mentorship/L4/Owner/no-note"].channel, "LinkedIn")
+    check("a blank-channel email row reads as Email via row_channel",
+          row_channel(li_by_name["content/Ops/L2/Manager/11-250/content"]), CHANNEL_EMAIL)
+    check("an empty-M li/ row's campaign_id reads column M as blank",
+          li_by_name["li/podcast/L4/Owner/no-note"].campaign_id, "")
+    check("a populated-M li/ row's campaign_id reads column M",
+          li_by_name["li/mentorship/L4/Owner/no-note"].campaign_id, "hr-rename")
+
+    email_kept, email_excluded = select_channel(li_rows, CHANNEL_EMAIL)
+    li_kept, li_excluded = select_channel(li_rows, CHANNEL_LINKEDIN)
+    check("channel filter, Email: keeps exactly the 2 Email rows (14, 15)",
+          sorted(r.row for r in email_kept), [14, 15])
+    check("channel filter, Email: excludes the 13 LinkedIn rows", len(email_excluded), 13)
+    check("channel filter, LinkedIn: keeps exactly the 13 li/ rows", len(li_kept), 13)
+    check("channel filter, LinkedIn: excludes the 2 Email rows (14, 15)",
+          sorted(r["row"] for r in li_excluded), [14, 15])
+    check("excluded entries carry row/name/channel, never only a tally",
+          set(li_excluded[0].keys()), {"row", "name", "channel"})
+
+    print("\nheyreach: regression — a smartlead selection over the SAME "
+          "fixture still sees only the Email rows (protects WP12's 35/35)")
+    sl_kept, _ = select_channel(li_rows, channel_for("smartlead"))
+    check("smartlead channel selection over the linkedin fixture: 2 rows (14, 15)",
+          sorted(r.row for r in sl_kept), [14, 15])
+
+    print("\nheyreach: linkedin_copy_stage, direct")
+
+    def _li_row(name, required_vars=()):
+        return TabRow(row=1, name=name, campaign_id="", required_vars=required_vars, live="FALSE")
+
+    lc_specs, _ = copy_doc.parse_linkedin_text_lenient(
+        _linkedin_copy_section("li/sales/L3/Ops/no-note", messages=["ok body"]))
+    _, no_section_refused = linkedin_copy_stage(
+        Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS).stage("copy"),
+        [_li_row("li/podcast/L4/Owner/no-note")], lc_specs)
+    check("no matching section -> copy:no_section", no_section_refused[0].stop, "copy:no_section")
+
+    bad_text = ("## li/sales/L3/Ops/no-note\n\n**Request**\n```\n"
+               "(blank — no note, plain connection request)\n```\n")
+    good_text = _linkedin_copy_section("li/content/L2/Manager/no-note", messages=["fine"])
+    mixed_specs, mixed_errors = copy_doc.parse_linkedin_text_lenient(bad_text + "\n" + good_text)
+    check("a broken section is isolated, the good one still parses",
+          (list(mixed_errors.keys()), list(mixed_specs.keys())),
+          (["li/sales/L3/Ops/no-note"], ["li/content/L2/Manager/no-note"]))
+    _, malformed_refused = linkedin_copy_stage(
+        Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS).stage("copy"),
+        [_li_row("li/sales/L3/Ops/no-note")], mixed_specs, copy_doc_errors=mixed_errors)
+    check("a section IN copy_doc_errors -> copy:malformed_section",
+          malformed_refused[0].stop, "copy:malformed_section")
+
+    na_specs, _ = copy_doc.parse_linkedin_text_lenient(
+        _linkedin_copy_section("li/sales/L3/Ops/no-note", messages=["ok body"], approved="no"))
+    _, na_refused = linkedin_copy_stage(
+        Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS).stage("copy"),
+        [_li_row("li/sales/L3/Ops/no-note")], na_specs)
+    check("Approve: no -> copy:not_approved", na_refused[0].stop, "copy:not_approved")
+    check("detail carries the approval note verbatim", na_refused[0].detail, "no")
+
+    # copy:missing_message — hand-built: the REAL parser structurally
+    # cannot produce fewer than 2 messages (it raises first, landing the
+    # section in copy_doc_errors instead), so this proves the defensive
+    # guard directly rather than through a doc text that could never
+    # reach it (same posture as WP12's now-removed copy:no_steps note).
+    mm_spec = copy_doc.LinkedInSpec(
+        name="li/sales/L3/Ops/no-note", approved=True, approval_note="yes",
+        messages=(copy_doc.LinkedInMessage(kind=copy_doc.LINKEDIN_REQUEST, index=0,
+                                           body="", delay_after_days=0, delay_explicit=False),),
+        note_chars=0, has_note=False, copy_pending=False, known_tokens=(),
+        unmapped_tokens=(), unfillable_tokens=(), delays_defaulted=False)
+    _, mm_refused = linkedin_copy_stage(
+        Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS).stage("copy"),
+        [_li_row("li/sales/L3/Ops/no-note")], {"li/sales/L3/Ops/no-note": mm_spec})
+    check("fewer than 2 messages -> copy:missing_message", mm_refused[0].stop, "copy:missing_message")
+
+    cp_specs, _ = copy_doc.parse_linkedin_text_lenient(
+        _linkedin_copy_section("li/sales/L3/Ops/no-note", messages=["COPY PENDING for this one"]))
+    _, cp_refused = linkedin_copy_stage(
+        Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS).stage("copy"),
+        [_li_row("li/sales/L3/Ops/no-note")], cp_specs)
+    check("COPY PENDING literal -> copy:copy_pending", cp_refused[0].stop, "copy:copy_pending")
+
+    um_specs, _ = copy_doc.parse_linkedin_text_lenient(
+        _linkedin_copy_section("li/sales/L3/Ops/no-note",
+                              messages=["weird token {{someUnknownThing}}"]))
+    _, um_refused = linkedin_copy_stage(
+        Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS).stage("copy"),
+        [_li_row("li/sales/L3/Ops/no-note")], um_specs)
+    check("unmapped token -> copy:unmapped_variable", um_refused[0].stop, "copy:unmapped_variable")
+
+    rv_specs, _ = copy_doc.parse_linkedin_text_lenient(
+        _linkedin_copy_section("li/sales/L3/Ops/no-note", messages=["no company name in here"]))
+    _, rv_refused = linkedin_copy_stage(
+        Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS).stage("copy"),
+        [_li_row("li/sales/L3/Ops/no-note", required_vars=("company_name",))], rv_specs)
+    check("required var never appears -> copy:required_var_dropped",
+          rv_refused[0].stop, "copy:required_var_dropped")
+
+    long_note = "x" * (copy_doc.LINKEDIN_NOTE_MAX + 1)
+    nt_specs, _ = copy_doc.parse_linkedin_text_lenient(
+        _linkedin_copy_section("li/sales/L3/Ops/note", note=long_note, messages=["ok body"]))
+    _, nt_refused = linkedin_copy_stage(
+        Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS).stage("copy"),
+        [_li_row("li/sales/L3/Ops/note")], nt_specs)
+    check(f"note over {copy_doc.LINKEDIN_NOTE_MAX} chars -> copy:note_too_long",
+          nt_refused[0].stop, "copy:note_too_long")
+
+    # WPL3 review fix (2026-09-17): LINKEDIN_NOTE_MAX itself used to be 300,
+    # 20 characters above heyreach.py's real CONNECTION_NOTE_MAX (280) — a
+    # note this stage waved through at 281-300 chars would 400 at apply
+    # time instead of stopping cleanly here. Pin the constant so a future
+    # transcription slip is caught by this suite, not live.
+    check("LINKEDIN_NOTE_MAX matches HeyReach's real 280-char connection-note cap",
+          copy_doc.LINKEDIN_NOTE_MAX, 280)
+    boundary_specs, _ = copy_doc.parse_linkedin_text_lenient(
+        _linkedin_copy_section("li/sales/L3/Ops/note", note="x" * 280, messages=["ok body"]))
+    _, boundary_refused = linkedin_copy_stage(
+        Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS).stage("copy"),
+        [_li_row("li/sales/L3/Ops/note")], boundary_specs)
+    check("a 280-char note (exactly at cap) is not refused as too long", boundary_refused, [])
+
+    print("\nheyreach: copy:note_arm_mismatch — the note/no-note split test is "
+          "actually validated (WPL3 review fix, 2026-09-17)")
+    # A `/note` row whose Request block was blanked (or left as the doc's
+    # own placeholder) used to pass clean and get flagged
+    # `copy:no_note_request` — the WRONG reason, naming an arm the row
+    # itself never claimed.
+    blanked_note_specs, _ = copy_doc.parse_linkedin_text_lenient(
+        _linkedin_copy_section("li/sales/L3/Ops/note", messages=["ok body"]))
+    _, blanked_note_refused = linkedin_copy_stage(
+        Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS).stage("copy"),
+        [_li_row("li/sales/L3/Ops/note")], blanked_note_specs)
+    check("a /note row with a blanked Request block stops, never passes clean",
+          len(blanked_note_refused), 1)
+    check("...with the real reason", blanked_note_refused[0].stop, "copy:note_arm_mismatch")
+    # The symmetric case: a `/no-note` row whose Request block carries a
+    # real note body — equally unchecked before this fix.
+    surprise_note_specs, _ = copy_doc.parse_linkedin_text_lenient(
+        _linkedin_copy_section("li/sales/L3/Ops/no-note",
+                              note="{{first_name}}, would love to connect.",
+                              messages=["ok body"]))
+    _, surprise_note_refused = linkedin_copy_stage(
+        Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS).stage("copy"),
+        [_li_row("li/sales/L3/Ops/no-note")], surprise_note_specs)
+    check("a /no-note row with a real note body also stops",
+          len(surprise_note_refused), 1)
+    check("...with the real reason", surprise_note_refused[0].stop, "copy:note_arm_mismatch")
+    # A row whose name never parses (direct-call caller skipped table_stage)
+    # is not this check's problem — the arm check is skipped, not raised.
+    unparseable_specs, _ = copy_doc.parse_linkedin_text_lenient(
+        _linkedin_copy_section("li/sales/L3/Ops/note", messages=["ok body"]))
+    _, unparseable_refused = linkedin_copy_stage(
+        Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS).stage("copy"),
+        [TabRow(row=1, name="not-a-real-name", campaign_id="", required_vars=(), live="FALSE")],
+        {"not-a-real-name": blanked_note_specs["li/sales/L3/Ops/note"]})
+    check("an unparseable row name never raises out of the arm check",
+          [a.stop for a in unparseable_refused], [])
+
+    fl_specs, _ = copy_doc.parse_linkedin_text_lenient(
+        _linkedin_copy_section("li/sales/L3/Ops/no-note",
+                              messages=["body with {{personalization}} in it",
+                                       "second message body"],
+                              approved=None))
+    fl_stage = Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS).stage("copy")
+    fl_survivors, fl_refused = linkedin_copy_stage(
+        fl_stage, [_li_row("li/sales/L3/Ops/no-note")], fl_specs)
+    fl_reasons = {f.reason for f in fl_stage._flags}
+    check("no stop for the flag-only row", fl_refused, [])
+    check("row survives", len(fl_survivors), 1)
+    check("copy:unfillable_variable flagged", "copy:unfillable_variable" in fl_reasons, True)
+    check("copy:approval_unmarked flagged (no Approve: line at all)",
+          "copy:approval_unmarked" in fl_reasons, True)
+    check("copy:delay_defaulted flagged (no (+N days) label anywhere)",
+          "copy:delay_defaulted" in fl_reasons, True)
+    check("copy:no_note_request flagged (blank request is the intended no-note shape)",
+          "copy:no_note_request" in fl_reasons, True)
+
+    print("\nheyreach: linkedin_approval_gate, direct (WPL3 review fix, 2026-09-17)")
+
+    def _ag_row(name):
+        return TabRow(row=1, name=name, campaign_id="", required_vars=(), live="FALSE")
+
+    ag_yes_specs, _ = copy_doc.parse_linkedin_text_lenient(
+        _linkedin_copy_section("li/sales/L3/Ops/no-note", messages=["ok body"], approved="yes"))
+    ag_changes_specs, _ = copy_doc.parse_linkedin_text_lenient(
+        _linkedin_copy_section("li/sales/L3/Ops/note", note="a note",
+                              messages=["ok body"], approved="changes"))
+    ag_unmarked_specs, _ = copy_doc.parse_linkedin_text_lenient(
+        _linkedin_copy_section("li/content/L2/Manager/no-note",
+                              messages=["ok body"], approved=None))
+    ag_specs = {**ag_yes_specs, **ag_changes_specs, **ag_unmarked_specs}
+    ag_rows = [_ag_row("li/sales/L3/Ops/no-note"), _ag_row("li/sales/L3/Ops/note"),
+              _ag_row("li/content/L2/Manager/no-note"), _ag_row("li/mentorship/L4/Owner/note")]
+
+    ag_rejected, ag_unmarked = linkedin_approval_gate(ag_rows, ag_specs)
+    check("Approve: yes -> not rejected, not unmarked",
+          "li/sales/L3/Ops/no-note" in ag_rejected + ag_unmarked, False)
+    check("Approve: changes -> rejected, always, gate not confirmed",
+          ag_rejected, ["li/sales/L3/Ops/note", "li/mentorship/L4/Owner/note"])
+    check("no 'Approve:' line at all -> unmarked, gate not confirmed",
+          ag_unmarked, ["li/content/L2/Manager/no-note"])
+
+    ag_rejected2, ag_unmarked2 = linkedin_approval_gate(
+        ag_rows, ag_specs, confirm_copy_approved=True)
+    check("--confirm-copy-approved empties unmarked", ag_unmarked2, [])
+    check("--confirm-copy-approved has ZERO effect on an explicit 'changes' rejection "
+          "(the whole point: it only covers the state this repo has no opinion on)",
+          ag_rejected2, ["li/sales/L3/Ops/note", "li/mentorship/L4/Owner/note"])
+    check("a row with no section at all is always rejected, confirmed or not",
+          "li/mentorship/L4/Owner/note" in ag_rejected2, True)
+
+    print("\nheyreach: judge_check, direct")
+    hr_probe_specs, hr_probe_errors = copy_doc.parse_linkedin_text_lenient(_wpl3_copy_doc_text())
+    check("9 li/ sections parse cleanly from the inline doc (8 core + row 17)",
+          (len(hr_probe_specs), hr_probe_errors), (9, {}))
+    jc_spec = hr_probe_specs["li/podcast/L4/Owner/no-note"]
+    jc_expected = _expected_heyreach_steps(jc_spec)
+    jc_blob = json.dumps([[s.delay_after_days, [[v.subject, v.body] for v in s.variants]]
+                         for s in jc_expected])
+    jc_row = TabRow(row=1, name=jc_spec.name, campaign_id="hr-x", required_vars=(), live="FALSE")
+    jc_clean_view = CheckView(id="hr-x", name=jc_spec.name, status="DRAFT", copy_blob=jc_blob,
+                              step_count=len(jc_expected), bcc=(), text_only=True,
+                              senders=("luka@fake.li",), raw={"status": "DRAFT"},
+                              steps=jc_expected)
+    check("judge_check: no id -> check:missing_id",
+          judge_check(jc_row, "", None, None, provider_name="heyreach")[0], "check:missing_id")
+    check("judge_check: id resolves to nothing -> check:missing_id",
+          judge_check(jc_row, "hr-x", None, None, provider_name="heyreach")[0], "check:missing_id")
+    check("judge_check: shared id -> check:shared_id",
+          judge_check(jc_row, "hr-x", jc_clean_view, 5, provider_name="heyreach")[0],
+          "check:shared_id")
+    misnamed_view = dataclasses.replace(jc_clean_view, name="something-else")
+    check("judge_check: live name differs -> check:name_mismatch",
+          judge_check(jc_row, "hr-x", misnamed_view, None, provider_name="heyreach")[0],
+          "check:name_mismatch")
+    empty_view = dataclasses.replace(jc_clean_view, step_count=0)
+    check("judge_check: zero steps -> check:incomplete_build",
+          judge_check(jc_row, "hr-x", empty_view, None, provider_name="heyreach")[0],
+          "check:incomplete_build")
+    check("judge_check: a clean, fully-seated campaign passes clean",
+          judge_check(jc_row, "hr-x", jc_clean_view, None,
+                     provider_name="heyreach", spec=jc_spec), ("", ""))
+    failed_view = dataclasses.replace(jc_clean_view, status="FAILED", raw={"status": "FAILED"})
+    check("judge_check: FAILED vendor status -> check:campaign_failed",
+          judge_check(jc_row, "hr-x", failed_view, None,
+                     provider_name="heyreach", spec=jc_spec)[0], "check:campaign_failed")
+    noseat_view = dataclasses.replace(jc_clean_view, senders=())
+    check("judge_check: no seat -> check:not_configured / no_seat_assigned",
+          judge_check(jc_row, "hr-x", noseat_view, None,
+                     provider_name="heyreach", spec=jc_spec),
+          ("check:not_configured", "no_seat_assigned"))
+    jc_row_vars = TabRow(row=1, name=jc_spec.name, campaign_id="hr-x",
+                        required_vars=("company_name",), live="FALSE")
+    check("judge_check: required var absent from the blob -> check:vars_missing",
+          judge_check(jc_row_vars, "hr-x", jc_clean_view, None,
+                     provider_name="heyreach", spec=jc_spec)[0], "check:vars_missing")
+    reworded_last = jc_expected[:-1] + (dataclasses.replace(
+        jc_expected[-1],
+        variants=(dataclasses.replace(jc_expected[-1].variants[0],
+                                     body="something else entirely"),)),)
+    mismatch_view = dataclasses.replace(
+        jc_clean_view,
+        copy_blob=json.dumps([[s.delay_after_days, [[v.subject, v.body] for v in s.variants]]
+                             for s in reworded_last]),
+        steps=reworded_last)
+    check("judge_check: reworded last step -> check:sequence_mismatch",
+          judge_check(jc_row, "hr-x", mismatch_view, None,
+                     provider_name="heyreach", spec=jc_spec)[0], "check:sequence_mismatch")
+
+    single_brace_steps = tuple(
+        Step(delay_after_days=s.delay_after_days,
+            variants=(Variant(body=_to_single_brace(s.variants[0].body)),))
+        for s in jc_expected)
+    _, sb_normalised = _sequence_mismatch(jc_expected, single_brace_steps)
+    check("_sequence_mismatch: a single-brace live body still normalises to a match",
+          sb_normalised, True)
+    empty_subject_steps = tuple(
+        Step(delay_after_days=s.delay_after_days, variants=(Variant(body=s.variants[0].body),))
+        for s in jc_expected)
+    empty_mismatch, _ = _sequence_mismatch(jc_expected, empty_subject_steps)
+    check("_sequence_mismatch: an empty actual subject (WPL1's real shape) is never "
+          "treated as a node-kind mismatch",
+          empty_mismatch, "")
+
+    print("\nheyreach: WPL3 17-row fixture — dry run covers every bucket")
+    hr_fixture = Path(__file__).resolve().parent / "fixtures" / "wpl3-campaigns-tab-linkedin.csv"
+    hr_workspace_path = Path(__file__).resolve().parent / "fixtures" / "wpl3-heyreach-workspace.json"
+    with open(hr_workspace_path) as f:
+        hr_workspace = json.load(f)
+    hr_specs, hr_spec_errors = copy_doc.parse_linkedin_text_lenient(_wpl3_copy_doc_text())
+    check("9 li/ sections parsed cleanly from the inline doc (8 core + row 17)",
+          (len(hr_specs), hr_spec_errors), (9, {}))
+    check("row 16 has no section at all (the copy:no_section fixture)",
+          "li/sales/L2/Manager/no-note" in hr_specs, False)
+    check("row 17's section is present but unapproved",
+          hr_specs["li/sales/L2/Manager/note"].approved, False)
+
+    hr_grid = [list(row) for row in read_fixture(hr_fixture)]
+    hr_original_b_and_k = [(_cell(row, COL_ID), _cell(row, COL_SMARTLEAD_ID)) for row in hr_grid[1:]]
+
+    def _hr_write(sheet_id, row_number, value, column=ID_COLUMN):
+        hr_grid[row_number - 1][COL_HEYREACH_ID] = value
+
+    hr_fake = FakeHeyReach(hr_workspace)
+
+    hr_dry = reconcile(hr_fake, hr_grid, apply=False, sheet_id="fake",
+                      write_cell=_hr_write, provider_name="heyreach", specs=hr_specs)
+    check("pass 0 (dry): every stage balances", hr_dry.ledger.balanced(), True)
+    check("pass 0: exactly one blank separator row (row 10)", hr_dry.blanks, 1)
+    check("pass 0: 13 LinkedIn-channel rows arrive, 2 email rows excluded",
+          len(hr_dry.rows) - len(hr_dry.excluded_rows), 13)
+    check("pass 0: the excluded rows are exactly the two Email-channel rows",
+          {e["name"] for e in hr_dry.excluded_rows},
+          {"sales/Ops/L3/Head/11-250/owner-reporting",
+           "content/Ops/L2/Manager/11-250/content"})
+
+    table_stops = {s.id: s.reason for s in hr_dry.ledger._stages["table"]._stopped}
+    check("row 11 (dup of row 3's name): table:duplicate_name",
+          table_stops["row11:li/podcast/L4/Owner/note"], "table:duplicate_name")
+    check("row 12 (li/badname/...): table:bad_name",
+          table_stops["row12:li/badname/L4/Owner/no-note"], "table:bad_name")
+    check("row 13 (60+ char persona token): table:name_too_long",
+          table_stops["row13:li/podcast/L4/AVeryLongPersonaTokenThatRunsPastFiftyCharsTotal/note"],
+          "table:name_too_long")
+    check("row 13's assembled name really is over the 50-char cap",
+          len("li/podcast/L4/AVeryLongPersonaTokenThatRunsPastFiftyCharsTotal/note")
+          > HEYREACH_NAME_MAX, True)
+
+    copy_stops = {a.row.ledger_id: a.stop for a in hr_dry.actions if a.stop and a.stop.startswith("copy:")}
+    check("row 16 (no section in the doc): copy:no_section",
+          copy_stops["row16:li/sales/L2/Manager/no-note"], "copy:no_section")
+    check("row 17 (Approve: changes): copy:not_approved",
+          copy_stops["row17:li/sales/L2/Manager/note"], "copy:not_approved")
+
+    hr_dry_actions = {a.row.name: a for a in hr_dry.actions}
+    check("row 2 (M blank, no matching campaign): create",
+          hr_dry_actions["li/podcast/L4/Owner/no-note"].action, "create")
+    check("row 3 (M=hr-unchanged, exact name + sequence + seats): unchanged",
+          hr_dry_actions["li/podcast/L4/Owner/note"].action, "unchanged")
+    check("row 4 (M=hr-rename, live campaign carries the old name): rename",
+          hr_dry_actions["li/mentorship/L4/Owner/no-note"].action, "rename")
+    check("row 5 (M blank, exact-name campaign exists elsewhere): adopt",
+          hr_dry_actions["li/mentorship/L4/Owner/note"].action, "adopt")
+    check("row 5's adopt is flagged match:adopted_by_name",
+          hr_dry_actions["li/mentorship/L4/Owner/note"].flag, "match:adopted_by_name")
+    check("row 6 (M=hr-missing, live FALSE): match:id_not_found",
+          hr_dry_actions["li/sales/L3/Ops/no-note"].stop, "match:id_not_found")
+    check("row 7 (M blank, two same-named live campaigns): match:ambiguous_name",
+          hr_dry_actions["li/sales/L3/Ops/note"].stop, "match:ambiguous_name")
+    check("row 8 (M=hr-seq-drift, exact name): unchanged (the drift shows up at check)",
+          hr_dry_actions["li/content/L2/Manager/no-note"].action, "unchanged")
+    check("row 9 (M=hr-no-seats, exact name): unchanged (the empty seat list shows up at check)",
+          hr_dry_actions["li/content/L2/Manager/note"].action, "unchanged")
+
+    hr_dry_checks = {c["name"]: c for c in hr_dry.checks}
+    check("row 3: full pass, name + sequence + seats all already correct",
+          hr_dry_checks["li/podcast/L4/Owner/note"]["reason"], "")
+    check("row 8: check:sequence_mismatch (message 2 reworded on the live campaign)",
+          hr_dry_checks["li/content/L2/Manager/no-note"]["reason"], "check:sequence_mismatch")
+    check("row 9: check:not_configured (campaignAccountIds is empty)",
+          hr_dry_checks["li/content/L2/Manager/note"]["reason"], "check:not_configured")
+
+    check("row 14 (Email channel, real Smartlead id): excluded from the heyreach run",
+          "sales/Ops/L3/Head/11-250/owner-reporting" in hr_dry_actions, False)
+    check("row 15 (channel blank -> defaults Email): excluded from the heyreach run",
+          "content/Ops/L2/Manager/11-250/content" in hr_dry_actions, False)
+
+    # Dry run: `tab_ids` is built from `effective_id` (the TAB CELL), never
+    # `Action.campaign_id` — until an apply actually writes an id back, a
+    # row that only RESOLVED to a campaign (row 5's adopt target, row 7's
+    # two ambiguous look-alikes) still reads as "the tab doesn't know this
+    # id" here too. hr-orphan is the one campaign no row will EVER resolve
+    # to, dry or applied — that is the fact this assertion actually proves.
+    check("orphans: hr-orphan (li/sales/L4/Owner/note, in no tab row)",
+          "hr-orphan" in {o["id"] for o in hr_dry.orphans}, True)
+    check("orphans: 'Solar Outreach | LinkedIn | MJ' is ignored, never an orphan",
+          any(o["id"] == "solar-mj" for o in hr_dry.orphans), False)
+    check("ignored count includes the Solar campaign", hr_dry.ignored >= 1, True)
+
+    # WPL3 review fix (2026-09-17): the run report's `bad_rows` used to be
+    # `len(run.rows) - len(run.actions)`, which folds the 2 channel-excluded
+    # Email rows into "bad" even though they're healthy rows for a
+    # different channel, already reported separately as
+    # `extra["excluded_rows"]`. The corrected formula subtracts them:
+    # `len(run.rows) - len(run.excluded_rows) - len(run.actions)` — for
+    # this fixture that isolates exactly the 3 real table-stage failures
+    # (row 11 duplicate, row 12 bad name, row 13 name too long), never the
+    # 2 excluded rows.
+    check("bad_rows (old, buggy formula) wrongly counts the 2 excluded rows as bad",
+          len(hr_dry.rows) - len(hr_dry.actions), 5)
+    check("bad_rows (corrected formula) counts only the 3 real table-stage failures",
+          len(hr_dry.rows) - len(hr_dry.excluded_rows) - len(hr_dry.actions), 3)
+
+    print("\nheyreach: same fixture, --apply — the 6 survivors reach clean, "
+          "idempotent on a second run")
+    hr_apply1 = reconcile(hr_fake, hr_grid, apply=True, sheet_id="fake",
+                         write_cell=_hr_write, provider_name="heyreach", specs=hr_specs)
+    check("pass 1 (apply): every stage balances", hr_apply1.ledger.balanced(), True)
+    hr_apply1_actions = {a.row.name: a for a in hr_apply1.actions}
+    check("pass 1: exactly the one fresh row created",
+          sorted(n for n, a in hr_apply1_actions.items() if a.action == "create"),
+          ["li/podcast/L4/Owner/no-note"])
+    create_calls = [c for c in hr_fake.calls if c[0] == "create_campaign"]
+    check("pass 1: exactly 1 create_campaign call", len(create_calls), 1)
+    check("pass 1: rename_campaign called for the row-4 repair",
+          any(c[0] == "rename_campaign" and c[1] == "hr-rename" for c in hr_fake.calls), True)
+    check("pass 1: set_sequence called for the row-8 repair (reworded message)",
+          any(c[0] == "set_sequence" and c[1] == "hr-seq-drift" for c in hr_fake.calls), True)
+    check("pass 1: no set_sequence call for the already-clean row 3",
+          any(c[0] == "set_sequence" and c[1] == "hr-unchanged" for c in hr_fake.calls), False)
+    check("pass 1: assign_accounts called for the row-9 repair (no seats)",
+          any(c[0] == "assign_accounts" and c[1] == "hr-no-seats" for c in hr_fake.calls), True)
+    check("pass 1: assign_accounts NOT called for the already-seated row 3",
+          any(c[0] == "assign_accounts" and c[1] == "hr-unchanged" for c in hr_fake.calls), False)
+    check("pass 1: row 5's id (hr-adopt-target) landed on the grid (column M)",
+          hr_grid[hr_dry_actions["li/mentorship/L4/Owner/note"].row.row - 1][COL_HEYREACH_ID],
+          "hr-adopt-target")
+    hr_apply1_checks = {c["name"]: c for c in hr_apply1.checks}
+    for n in ("li/podcast/L4/Owner/no-note", "li/podcast/L4/Owner/note",
+             "li/mentorship/L4/Owner/no-note", "li/mentorship/L4/Owner/note",
+             "li/content/L2/Manager/no-note", "li/content/L2/Manager/note"):
+        check(f"pass 1: {n} now passes clean", hr_apply1_checks[n]["reason"], "")
+    check("pass 1: no write ever touched column K or B (untouched vs. the original grid)",
+          [(_cell(row, COL_ID), _cell(row, COL_SMARTLEAD_ID)) for row in hr_grid[1:]],
+          hr_original_b_and_k)
+    check("pass 1: hr-adopt-target is no longer an orphan (row 5's id is now on the tab)",
+          "hr-adopt-target" in {o["id"] for o in hr_apply1.orphans}, False)
+    check("pass 1: hr-dup-a/hr-dup-b stay orphans forever (row 7 never resolves to either)",
+          {"hr-dup-a", "hr-dup-b"} <= {o["id"] for o in hr_apply1.orphans}, True)
+    check("pass 1: hr-orphan is still an orphan after the apply too",
+          "hr-orphan" in {o["id"] for o in hr_apply1.orphans}, True)
+
+    calls_before_apply2 = len(hr_fake.calls)
+    hr_apply2 = reconcile(hr_fake, hr_grid, apply=True, sheet_id="fake",
+                         write_cell=_hr_write, provider_name="heyreach", specs=hr_specs)
+    check("pass 2 (idempotent re-run): every stage balances", hr_apply2.ledger.balanced(), True)
+    six_survivors = {"li/podcast/L4/Owner/no-note", "li/podcast/L4/Owner/note",
+                    "li/mentorship/L4/Owner/no-note", "li/mentorship/L4/Owner/note",
+                    "li/content/L2/Manager/no-note", "li/content/L2/Manager/note"}
+    check("pass 2: every one of the 6 survivors now reads unchanged",
+          {a.action for a in hr_apply2.actions if a.row.name in six_survivors}, {"unchanged"})
+    pass2_calls = hr_fake.calls[calls_before_apply2:]
+    check("pass 2: zero create_campaign calls", [c for c in pass2_calls if c[0] == "create_campaign"], [])
+    check("pass 2: zero rename_campaign calls", [c for c in pass2_calls if c[0] == "rename_campaign"], [])
+    check("pass 2: zero set_sequence calls", [c for c in pass2_calls if c[0] == "set_sequence"], [])
+    check("pass 2: zero assign_accounts calls", [c for c in pass2_calls if c[0] == "assign_accounts"], [])
+
+    print("\nheyreach: apply:no_seats (seats=())")
+    hr_noseat_before = [list(r) for r in read_fixture(hr_fixture)]
+    hr_noseat_grid = [list(row) for row in hr_noseat_before]
+    hr_noseat_fake = FakeHeyReach(hr_workspace, seats=())
+    hr_noseat_run = reconcile(hr_noseat_fake, hr_noseat_grid, apply=True, sheet_id="fake",
+                             write_cell=lambda *a, **k: None,
+                             provider_name="heyreach", specs=hr_specs)
+    apply_stops = hr_noseat_run.ledger._stages["apply"]._stopped
+    check("apply:no_seats: every todo row stops with it",
+          {s.reason for s in apply_stops}, {"apply:no_seats"})
+    check("apply:no_seats: all 6 create/rename/adopt/unchanged rows stopped",
+          len(apply_stops), 6)
+    check("apply:no_seats: zero create_campaign calls",
+          [c for c in hr_noseat_fake.calls if c[0] == "create_campaign"], [])
+    check("apply:no_seats: the grid is untouched", hr_noseat_grid, hr_noseat_before)
+
+    print("\nheyreach: --heyreach-seats/HEYREACH_SEAT_IDS override, direct "
+          "(WPL3 review fix, 2026-09-17)")
+    check("resolved_heyreach_seat_ids: CLI value wins, comma-split, trimmed",
+          resolved_heyreach_seat_ids(" 210622 , 999001 "), ("210622", "999001"))
+    check("resolved_heyreach_seat_ids: no CLI value, no env -> ()",
+          resolved_heyreach_seat_ids(None), ())
+    os.environ["HEYREACH_SEAT_IDS"] = "210622,999001"
+    try:
+        check("resolved_heyreach_seat_ids: falls back to $HEYREACH_SEAT_IDS",
+              resolved_heyreach_seat_ids(None), ("210622", "999001"))
+        check("resolved_heyreach_seat_ids: an explicit '' CLI value does not "
+              "fall through to the env var",
+              resolved_heyreach_seat_ids(""), ())
+    finally:
+        del os.environ["HEYREACH_SEAT_IDS"]
+
+    hr_override_grid = [list(row) for row in read_fixture(hr_fixture)]
+    hr_override_fake = FakeHeyReach(hr_workspace, seats=())
+    hr_override_run = reconcile(hr_override_fake, hr_override_grid, apply=True, sheet_id="fake",
+                               write_cell=lambda *a, **k: None,
+                               provider_name="heyreach", specs=hr_specs,
+                               heyreach_seat_ids=("210622", "999001"))
+    check("--heyreach-seats override: apply balances with 0 live seats",
+          hr_override_run.ledger.balanced(), True)
+    check("--heyreach-seats override: zero apply:no_seats stops",
+          [s for s in hr_override_run.ledger._stages["apply"]._stopped
+           if s.reason == "apply:no_seats"], [])
+    override_creates = [c for c in hr_override_fake.calls if c[0] == "create_campaign"]
+    check("--heyreach-seats override: the one fresh row still gets created",
+          len(override_creates), 1)
+    check("--heyreach-seats override: create_campaign carries the override "
+          "seat ids as account_ids (the field the live API 400s without)",
+          override_creates[0][2].get("account_ids"), ["210622", "999001"])
+
+    print("\nheyreach: token-normalisation flag (single_brace=True)")
+    hr_sb_fake = FakeHeyReach(hr_workspace, single_brace=True)
+    hr_sb_grid = [list(row) for row in read_fixture(hr_fixture)]
+    hr_sb_dry = reconcile(hr_sb_fake, hr_sb_grid, apply=False,
+                         write_cell=lambda *a, **k: None, provider_name="heyreach",
+                         specs=hr_specs)
+    sb_checks = {c["name"]: c for c in hr_sb_dry.checks}
+    check("single_brace=True: a byte-for-byte-elsewhere-clean campaign still passes",
+          sb_checks["li/podcast/L4/Owner/note"]["reason"], "")
+    sb_normalised_flags = [f for f in hr_sb_dry.ledger._stages["check"]._flags
+                           if f.reason == "check:token_syntax_normalised"]
+    check("single_brace=True: at least one row flagged check:token_syntax_normalised",
+          len(sb_normalised_flags) > 0, True)
+
+    print("\nheyreach: apply:api_error and apply:sheet_write_failed, direct")
+    hr_err_fake = FakeHeyReach(hr_workspace, fail_create="li/podcast/L4/Owner/no-note")
+    hr_err_grid = [list(row) for row in read_fixture(hr_fixture)]
+    hr_err_run = reconcile(hr_err_fake, hr_err_grid, apply=True, sheet_id="fake",
+                          write_cell=lambda *a, **k: None, provider_name="heyreach",
+                          specs=hr_specs)
+    hr_err_by_row = {s.id: s for s in hr_err_run.ledger._stages["apply"]._stopped}
+    check("a raising create_campaign -> apply:api_error",
+          any(s.reason == "apply:api_error" for s in hr_err_by_row.values()), True)
+
+    def _boom_write(*a, **k):
+        raise RuntimeError("sheet is down")
+
+    hr_wf_fake = FakeHeyReach(hr_workspace)
+    hr_wf_grid = [list(row) for row in read_fixture(hr_fixture)]
+    hr_wf_run = reconcile(hr_wf_fake, hr_wf_grid, apply=True, sheet_id="fake",
+                         write_cell=_boom_write, provider_name="heyreach", specs=hr_specs)
+    check("a raising write_cell -> apply:sheet_write_failed",
+          any(s.reason == "apply:sheet_write_failed"
+              for s in hr_wf_run.ledger._stages["apply"]._stopped),
+          True)
+
+    print("\nheyreach: orphans, direct (isolated from the tab entirely)")
+    orphan_campaigns = [Campaign(id="stray-1", name="li/orphan/L2/Manager/no-note",
+                                status="draft", raw={"status": "DRAFT"})]
+    orphan_views = [view_from_heyreach(c) for c in orphan_campaigns]
+    orphan_ledger = Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS)
+    hr_orphans, hr_ignored = orphans_stage(orphan_ledger.stage("orphans"), orphan_views, set())
+    check("a stray li/ campaign not in the tab is reported as an orphan",
+          [o["id"] for o in hr_orphans], ["stray-1"])
+
     return ok
 
 
@@ -3070,19 +4620,24 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--label", default="campaign-reconcile",
                    help="run report is <date>-campaign-reconcile[-<label>][-apply].json")
     p.add_argument("--sheet", default=SHEET_ID, help="spreadsheet id (default: Outreach Planner)")
-    p.add_argument("--provider", choices=("instantly", "smartlead"),
+    p.add_argument("--provider", choices=("instantly", "smartlead", "heyreach"),
                    default=resolved_provider_name(),
                    help="sending provider (default: SENDING_PROVIDER, else instantly)")
-    p.add_argument("--copy-doc", default=copy_doc.COPY_DOC,
-                   help="smartlead only: the copy doc campaigns are built from")
+    p.add_argument("--copy-doc", default=None,
+                   help="the copy doc campaigns are built from (default: "
+                        f"{copy_doc.COPY_DOC} for instantly/smartlead, "
+                        f"{copy_doc.LINKEDIN_COPY_DOC} for heyreach)")
     p.add_argument("--variant-policy", choices=("all", "first-only", "refuse"), default="all",
-                   help="smartlead only: write every variant of a multi-variant step "
-                        "(default — decisions.md 2026-09-15 23:40: copy stays verbatim), "
-                        "keep variant 1 and flag the rest as dropped, or refuse the row "
-                        "at the copy stage (kept for history)")
+                   help="smartlead only, ignored on --provider heyreach (a HeyReach step "
+                        "carries exactly one variant, never truncated): write every "
+                        "variant of a multi-variant step (default — decisions.md "
+                        "2026-09-15 23:40: copy stays verbatim), keep variant 1 and flag "
+                        "the rest as dropped, or refuse the row at the copy stage (kept "
+                        "for history)")
     p.add_argument("--content-copy", choices=("doc", "placeholder"), default="doc",
-                   help="smartlead only: use the doc's content-lane copy as written "
-                        "(default), or force the COPY PENDING placeholder regardless")
+                   help="smartlead only, ignored on --provider heyreach: use the doc's "
+                        "content-lane copy as written (default), or force the COPY "
+                        "PENDING placeholder regardless")
     p.add_argument("--rename-b-header", action="store_true",
                    help="with --apply on smartlead: rename column B1 to 'instantly_id' "
                         "(default: off; every run prints the current header instead)")
@@ -3091,6 +4646,20 @@ def main(argv: list[str] | None = None) -> int:
                         "35 correctly named campaigns with matching copy) — a bare "
                         "check:not_configured never fails it. For the e2e test; the "
                         "default exit code still reflects the CONFIGURED verdict")
+    p.add_argument("--heyreach-seats", default=None,
+                   help="heyreach --apply only: comma-separated seat ids to use when "
+                        "li_account/GetAll reports 0 connected seats despite a real "
+                        "one existing (falls back to $HEYREACH_SEAT_IDS; this tool "
+                        "picks no seat id of its own — supply the ones you have "
+                        "confirmed connected in the HeyReach UI)")
+    p.add_argument("--confirm-copy-approved", action="store_true",
+                   help="heyreach --apply only: the repo copy doc carries no "
+                        "'Approve: yes' line by design (decisions.md 2026-09-16 "
+                        "18:16 — approval happens in the companion Google Doc); "
+                        "pass this once you have checked every campaign's approval "
+                        "there. Never bypasses a section explicitly marked "
+                        "'Approve: changes' or a row with no section at all — "
+                        "those still refuse the run unconditionally")
     args = p.parse_args(argv)
 
     if args.selftest:
@@ -3099,10 +4668,37 @@ def main(argv: list[str] | None = None) -> int:
         return 0 if ok else 1
 
     provider_name = args.provider
-    specs: dict[str, copy_doc.CampaignSpec] = {}
+    specs: dict = {}
     copy_doc_errors: dict[str, str] = {}
+    if args.copy_doc is None:
+        args.copy_doc = copy_doc.LINKEDIN_COPY_DOC if provider_name == "heyreach" \
+            else copy_doc.COPY_DOC
 
-    if provider_name == "smartlead":
+    if provider_name == "heyreach":
+        try:
+            # Lazy, deliberately: WPL1 (`heyreach.py`) is a sibling
+            # package's file. `--selftest` above never reaches this branch
+            # at all, so the selftest never depends on it either.
+            from . import heyreach
+        except ImportError:
+            print("tools/ingest/heyreach.py is not built yet (WPL1)", file=sys.stderr)
+            return 2
+        provider = heyreach.HeyReachProvider(dry_run=not args.apply)
+        if not provider.api_key:
+            print("HEYREACH_API_KEY not set (set -a && . ./.env && set +a)", file=sys.stderr)
+            return 2
+        try:
+            specs, copy_doc_errors = copy_doc.parse_linkedin_lenient(args.copy_doc)
+        except OSError as e:
+            print(f"could not read the copy doc {args.copy_doc}: {e}", file=sys.stderr)
+            return 2
+        except copy_doc.CopyDocError as e:
+            print(f"could not parse the copy doc {args.copy_doc}: {e}", file=sys.stderr)
+            return 2
+        for name, err in copy_doc_errors.items():
+            print(f"linkedin copy doc section {name!r} is malformed; that row will be "
+                  f"refused as copy:malformed_section: {err}", file=sys.stderr)
+    elif provider_name == "smartlead":
         provider = smartlead.SmartleadProvider(dry_run=not args.apply)
         if not provider.api_key:
             print("SMARTLEAD_API_KEY not set (set -a && . ./.env && set +a)", file=sys.stderr)
@@ -3160,11 +4756,79 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"wrote {SMARTLEAD_ID_HEADER!r} into column {SMARTLEAD_ID_COLUMN}1",
                       file=sys.stderr)
 
+    if provider_name == "heyreach":
+        m1 = grid[0][COL_HEYREACH_ID] if len(grid[0]) > COL_HEYREACH_ID else ""
+        if args.apply:
+            refusal = refuse_unknown_m1(m1)
+            if refusal:
+                print(refusal, file=sys.stderr)
+                return 2
+            if m1 != HEYREACH_ID_HEADER:
+                write_id_cell(args.sheet, 1, HEYREACH_ID_HEADER, column=HEYREACH_ID_COLUMN)
+                print(f"wrote {HEYREACH_ID_HEADER!r} into column {HEYREACH_ID_COLUMN}1",
+                      file=sys.stderr)
+
+        if args.apply:
+            # The approval gate. Decisions.md (2026-09-16 18:16) makes
+            # creating these 8 campaigns conditional on Luka approving the
+            # copy; there is no flag anywhere in this design that skips it.
+            # Computed over the exact rows that would actually reach
+            # `match` this run — channel-filtered, table-stage-survived —
+            # so a row this run would never touch can't block one it would.
+            #
+            # Two genuinely different states hide behind `spec.approved is
+            # not True`, and this gate used to refuse both identically
+            # (WPL3 review fix, 2026-09-17):
+            #   - `approved is False` — a section marked `Approve: changes`
+            #     (or missing entirely). A real rejection signal. Always
+            #     refuses; no flag anywhere skips this one.
+            #   - `approved is None` — no `Approve:` line in THIS file.
+            #     The strategy doc this tool reads by default
+            #     (`copy_doc.LINKEDIN_COPY_DOC`) says outright that the
+            #     marker lives in "the companion Google Doc", and
+            #     decisions.md 2026-09-16 18:16 puts the real approval
+            #     there too ("Luka approves all eight in one Google Doc").
+            #     That doc is outside this package's reach (no Google
+            #     Docs integration in scope here), so this state can
+            #     NEVER self-clear no matter how many times the real
+            #     approval happens — the gate would refuse forever. This
+            #     tool still refuses it by default (never a silent
+            #     bypass), but `--confirm-copy-approved` lets the operator
+            #     who has actually checked the Google Doc say so
+            #     explicitly; it does nothing at all for a row that is
+            #     REJECTED (`approved is False`) — only for one this repo
+            #     simply has no opinion on yet.
+            gate_rows, _ = tab_rows(grid, id_index=id_index(provider_name))
+            gate_rows, _ = select_channel(gate_rows, channel_for(provider_name))
+            gate_ledger = Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS)
+            gate_survivors = table_stage(gate_ledger.stage("table"), gate_rows,
+                                        provider_name=provider_name)
+            rejected, unmarked = linkedin_approval_gate(
+                gate_survivors, specs, confirm_copy_approved=args.confirm_copy_approved)
+            if rejected or unmarked:
+                print("refusing --apply:", file=sys.stderr)
+                if rejected:
+                    print("  marked 'Approve: changes' (or missing a section "
+                          "entirely) in the copy doc:", file=sys.stderr)
+                    for name in rejected:
+                        print(f"    {name}", file=sys.stderr)
+                if unmarked:
+                    print("  carry no 'Approve: yes' line in "
+                          f"{args.copy_doc or copy_doc.LINKEDIN_COPY_DOC} — approval for "
+                          "this batch lives in the companion Google Doc "
+                          "(decisions.md 2026-09-16 18:16); re-run with "
+                          "--confirm-copy-approved once you've checked it there:",
+                          file=sys.stderr)
+                    for name in unmarked:
+                        print(f"    {name}", file=sys.stderr)
+                return 2
+
     run = reconcile(provider, grid, apply=args.apply, sheet_id=args.sheet,
                     log=lambda m: print(m, file=sys.stderr),
                     provider_name=provider_name, specs=specs,
                     variant_policy=args.variant_policy, content_copy=args.content_copy,
-                    copy_doc_errors=copy_doc_errors)
+                    copy_doc_errors=copy_doc_errors,
+                    heyreach_seat_ids=resolved_heyreach_seat_ids(args.heyreach_seats))
 
     _print_run(run.actions, run.checks, run.orphans, run.ignored)
     print("\n" + run.ledger.render())
@@ -3175,7 +4839,16 @@ def main(argv: list[str] | None = None) -> int:
         "id_column": id_column(provider_name),
         "sheet": {"id": args.sheet, "tab": TAB, "rows": len(run.rows),
                   "blank_rows": run.blanks,
-                  "bad_rows": len(run.rows) - len(run.actions)},
+                  # `run.rows` is every non-blank row BEFORE the channel
+                  # filter (`reconcile`'s own docstring); `run.excluded_rows`
+                  # is the other-channel pile that filter set aside — a
+                  # healthy Email row on a heyreach run, or vice versa.
+                  # Subtracting it here used to be missing (WPL3 review fix,
+                  # 2026-09-17), so a --provider heyreach run against the
+                  # 35-row mixed-channel tab reported ~22 "bad" rows that
+                  # were never bad at all, just the wrong channel — already
+                  # reported, correctly, in `extra["excluded_rows"]` below.
+                  "bad_rows": len(run.rows) - len(run.excluded_rows) - len(run.actions)},
         # `tab_id` is what the id column holds (after an apply, what it now
         # holds); `resolved_id` is the campaign this row already IS — null on
         # a create, even when the tab still carries a shared id it is losing.
@@ -3192,6 +4865,9 @@ def main(argv: list[str] | None = None) -> int:
         "check": run.checks,
         "orphans": run.orphans,
         "ignored_campaigns": run.ignored,
+        "channel": channel_for(provider_name),
+        "excluded_rows": run.excluded_rows,
+        "seats": {"ids": list(run.seats), "count": len(run.seats)},
         # Two verdicts, not one (2026-09-16) — see `routing_verdict`'s
         # docstring. `routing` is "35 tab rows = 35 correctly named
         # campaigns with matching copy"; `configured` additionally
