@@ -239,3 +239,9 @@ the answer as given. These override anything older in the process files.
 
 - **Source.** `review/linkedin-engine-review-round-2-findings-2026-09-17.json`. Reviewer: v2 substantially better; keep the architecture; the remaining problems are contract and recovery gaps. Biggest three: suppression freshness refreshed inside the send action before `beginSend`; withdrawn invitations stay in the acceptance-rate denominator; recovery quarantines potentially delivered steps whose records disappeared.
 - **Decision.** All ten applied as proposed into PRD v1.3 (§14) and the specs. Wave 1 starts selectively as the reviewer allows: WPU3 (transport, fake, fixtures) now; WPU2 after the missing schema fields are written; WPU1 after the acceptance-rate and delayed-send accounting rules are settled in v1.3.
+
+### 2026-09-18 00:15 · Overnight build go; email stays off; D13 yes
+
+- **Email.** Eight mailboxes landed in Smartlead at 00:13; the fleet cycle configures them (approved WP13 apply). Luka: keep email off for now; the 35 email rows stay live FALSE; no email pilot.
+- **Overnight.** Goal prompt `goal-prompt-linkedin-engine-2026-09-18.md`: wave 1, then WPU6 and WPU7, park at WPU3b until Mahan connects the throwaway; dev deployment only; no LinkedIn actions.
+- **D13.** The content lane with two alternating copy versions runs on the throwaway canary from day one.
