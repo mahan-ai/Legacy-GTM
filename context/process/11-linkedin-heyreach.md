@@ -48,4 +48,4 @@ the copy doc (agent), Luka's approvals, `campaign_reconcile --provider heyreach 
 
 1. Both seats connected in HeyReach (Luka, Mahan). 2. Copy approved in the Doc. 3. `--apply`: 8 campaigns created, sequences written, seats assigned, ids in column M; routing 8 of 8.
 4. `cutover` shows the LinkedIn rows ok. 5. Go row "pilot, 10 requests" → `daily-loop.js` with `max_push: 10`; look. 6. Go row for the day → run to the block's P (80) or capacity.
-Rate accepted by Luka: 40 requests per seat per day (HeyReach's hard cap is 200 per seat per week; recommended warm rate 25 a day).
+Rate (Luka, 2026-09-17): 80 invitations per seat per week, 15 a day; a cold seat ramps from 5 to 8 a day. The earlier 40 a day is withdrawn (it equalled HeyReach's weekly ceiling; every practitioner number sits at or under 20 a day, see `../research/unipile-prior-art-2026-09-17.md`). Today's planner LinkedIn P: podcast 8, mentorship 7, sales 0, content 15.
