@@ -19,3 +19,30 @@ Status 2026-09-17: scaffold only. Design: `context/process/12-linkedin-engine-pr
 - Dry run is the default; no LinkedIn action without the governor's decision record.
 - Secrets only in `.env` / `.env.local` and the Convex deployment's environment variables.
 - Reports under `runs/`, committed; every run balances under the ledger law (`tools/CLAUDE.md`).
+
+## Commands
+
+Every `npx` command below runs from the **repo root**, where `package.json`
+and `convex.json` live — never from inside `tools/linkedin/`.
+
+- `npx vitest run --config tools/linkedin/vitest.config.ts governor` — the governor test suite
+- `npx vitest run --config tools/linkedin/vitest.config.ts pacing` — the pacing/day-plan test suite
+- `npx vitest run --config tools/linkedin/vitest.config.ts timezones` — the timezone lookup and feasibility test suite
+- `npx tsc --noEmit -p tools/linkedin/convex/tsconfig.json` — typecheck every Convex function under `convex/`
+- `python3 -m tools.linkedin.test_reasons` — mirror test, `reasons.py` against `convex/reasons.ts`
+- `python3 -m tools.linkedin.test_timezones` — mirror test, `timezones.py` against `convex/timezones.ts`
+
+## Module map
+
+- `convex/governor.ts` — the root of trust: `decide(seat, actionType, now, windows, control)` behind the `peek`/`reserve` entry points, the six gate groups, the three verdicts
+- `convex/pacing.ts` — the day-plan draw (drawn cap, jittered window, slots, min-gap sweep) and the rolling budget sums the governor reads
+- `convex/timezones.ts` — mirror of `timezones.py`: the state-to-IANA lookup and the timezone feasibility check
+- `convex/reasons.ts` — mirror of `reasons.py`: the closed reason and flag vocabulary every ledger stop cites
+
+## Gotchas
+
+- `reasons.py` and `timezones.py` are the source and the `.ts` files are mirrors — the `.py` changes first and the mirror test fails until the `.ts` matches.
+- `governor.ts` and `pacing.ts` import nothing from `_generated` and never touch `ctx`, `Date.now()` or `env`, which is what makes a simulated week a loop rather than a timer.
+- There are no day buckets and no midnight reset — the 24-hour and 7-day windows are true rolling sums off `chargeAt`, and an unresolved row never ages out.
+- There is no cross-seat slot de-collision and adding one is a defect (review F14).
+- The governor is deliberately not `@convex-dev/rate-limiter`, and PRD §3.4 records why.
