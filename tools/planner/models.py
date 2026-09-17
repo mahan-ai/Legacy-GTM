@@ -25,14 +25,68 @@ from tools.ingest.attio import Attio
 
 LANES = ('podcast', 'mentorship', 'sales', 'content')
 
+# The two providers a lane can send through (11-linkedin-heyreach.md,
+# decisions.md 2026-09-16 18:16). `Email` stays the default everywhere a
+# channel isn't recorded yet (an old plan doc, a fixture predating this
+# package) — never guessed as `LinkedIn`.
+CHANNELS = ('Email', 'LinkedIn')
+LINKEDIN = 'LinkedIn'
+LINKEDIN_ACCOUNT_CAP = 2      # decisions.md: 2 people per account per 14 days on LinkedIn
+CHANNEL_WINDOW_DAYS = 14      # decisions.md: one channel per person per 14 days
+
+# Sentinel `channel` value `fill.choose_slice` returns when NO (lane,
+# channel) pair for a candidate is both budgeted AND routable, but at
+# least one pair still has budget left — never a real channel, never a
+# dict key, never written to a person or a plan doc. It exists so
+# `fill.fill_account` can tell "nothing to spend on, spend nothing"
+# apart from the honest "budget is simply exhausted" case (which still
+# falls through to `LaneBudget.take` and stops `fill:no_lane_demand`,
+# unchanged): a candidate that reaches `fill_account` with this channel
+# is stopped immediately as `fill:no_route`, before it can take budget or
+# an account-cap slot for a pick nothing can ever route (2026-09-17 fix —
+# the fallback used to silently default to `('<lane>', 'Email')`, which
+# `budget.take` would then happily succeed on whenever Email still had
+# demand, even though no Email row was actually live).
+NO_ROUTE = '__no_route__'
+
+
+def lane_key(channel: str, lane: str) -> str:
+    """THE key for lane demand, budgets, executed counts and KPI state from
+    now on — a bare lane string must never be used as one of those dict
+    keys again. Email 'podcast' and LinkedIn 'podcast' are two different
+    lanes with two different P/E cells on the sheet and two different
+    budgets; folding them onto one key would let one channel silently
+    spend the other's demand."""
+    return f'{channel}:{lane}'
+
+
 # Column A labels on the month tab -> lane. `None` means "a real row we
-# deliberately drop" (Partnerships, decisions.md 2026-09-14).
+# deliberately drop" (Partnerships, decisions.md 2026-09-14). Extended
+# additively (2026-09-16) with the LinkedIn block's four rows — same lane
+# names, a different channel (`SHEET_CHANNEL_ROWS`, below) and a different
+# P/E cell on the sheet.
 SHEET_LANE_ROWS = {
     'Podcast': 'podcast', 'Mentorship': 'mentorship', 'Sales': 'sales',
     'Content advice': 'content', 'Partnerships': None,
+    'Podcast LinkedIn': 'podcast', 'Mentorship LinkedIn': 'mentorship',
+    'Sales LinkedIn': 'sales', 'Content LinkedIn': 'content',
 }
 
-IGNORED_SHEET_ROWS = ('Total', '')          # never ledger units
+# Column A labels on the month tab -> channel. Only the four LinkedIn block
+# rows are LinkedIn; every other label (including one this map has never
+# heard of) defaults to Email — a NEW map, kept separate from
+# `SHEET_LANE_ROWS`, so that map's value stays a plain lane string rather
+# than becoming a `(lane, channel)` tuple everywhere it's already read.
+SHEET_CHANNEL_ROWS = {
+    'Podcast LinkedIn': 'LinkedIn', 'Mentorship LinkedIn': 'LinkedIn',
+    'Sales LinkedIn': 'LinkedIn', 'Content LinkedIn': 'LinkedIn',
+}
+
+# 'Total'/'' were already never ledger units; 'LinkedIn' (the section label,
+# column A only) and 'LinkedIn total' join them (2026-09-16) — the blank
+# row between the email block and the LinkedIn section label already reads
+# as label `''` and was covered already.
+IGNORED_SHEET_ROWS = ('Total', '', 'LinkedIn', 'LinkedIn total')
 
 SENDABLE_VERIFICATION = ('Verified', 'Catch-all')   # decisions.md: catch-all is sendable
 BENCH_MAX_AGE_DAYS = 30                              # decisions.md: re-verify anything older
@@ -107,9 +161,13 @@ class Demand:
     row: int            # 1-based sheet row
     p_col: str           # 'AD'
     e_col: str           # 'AE'
+    channel: str = 'Email'   # 'Email' or 'LinkedIn' (SHEET_CHANNEL_ROWS)
 
     @property
     def ledger_id(self) -> str:
+        # Labels are already unique across the whole tab ('Podcast' vs
+        # 'Podcast LinkedIn' are two distinct column-A strings), so the
+        # label alone is still a safe ledger id — no channel prefix needed.
         return f'lane:{self.label}'
 
 
@@ -128,6 +186,10 @@ class CampaignRow:
     approach: str
     function: str | None
     row: int
+    channel: str = 'Email'                       # column L, verbatim
+    variant: str | None = None                    # 'note' / 'no-note', LinkedIn rows only
+    target_levels: tuple[str, ...] = ()           # column E, comma-split
+    personas: tuple[str, ...] = ()                # column F, comma-split
 
     @property
     def ledger_id(self) -> str:
@@ -202,6 +264,8 @@ class PersonPick:
     person: dict
     company: dict
     slice_derived: bool = False  # slice computed at fill time, not read off the record
+    channel: str = 'Email'       # 'Email' or 'LinkedIn' — this pick's chosen provider
+    linkedin: str | None = None  # the person's LinkedIn URL, as read (LinkedIn picks only)
 
     @property
     def ledger_id(self) -> str:
@@ -209,7 +273,10 @@ class PersonPick:
 
     def to_dict(self) -> dict:
         """JSON-safe primitives only — never the raw `person`/`company`
-        objects, which is what `<date>-plan.json` actually serialises."""
+        objects, which is what `<date>-plan.json` actually serialises.
+        `channel` is read by dispatch out of the plan doc via routing.json;
+        `linkedin` lets a downstream reader see the URL a HeyReach lead
+        needs without re-fetching the person record."""
         return {
             'slice_derived': self.slice_derived,
             'record_id': self.record_id,
@@ -225,6 +292,8 @@ class PersonPick:
             'employee_range': self.employee_range,
             'sub_niches': list(self.sub_niches),
             'lane': self.lane,
+            'channel': self.channel,
+            'linkedin': self.linkedin,
             'tried_use_cases': sorted(self.tried_use_cases),
         }
 
@@ -235,6 +304,7 @@ class Routed:
     campaign_ids: tuple[str, ...]
     use_cases: tuple[str, ...]
     required_vars: tuple[str, ...]
+    channel: str = 'Email'
 
     @property
     def ledger_id(self) -> str:

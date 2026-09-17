@@ -40,7 +40,7 @@ The second form's directory holds only `sheet_no_day.json` — no
 `attio_*.json` needed, since a day-less demand tab stops every lane at node
 1 and node 2 never runs. It is its OWN directory, never a second file
 dropped into `fixtures/` next to `sheet_sep_2026.json`: both name the same
-`'Sep 2026'!A1:BM12` range, and `FixtureSheet.from_dir` refuses a directory
+`'Sep 2026'!A1:BM20` range, and `FixtureSheet.from_dir` refuses a directory
 whose files collide on a range key rather than silently letting one shadow
 the other.
 

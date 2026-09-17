@@ -1,258 +1,499 @@
 {
- "campaign_enrollments": [
-  {
-   "id": {
-    "record_id": "enr-inseq-1"
-   },
-   "values": {
-    "company": [
-     {
-      "target_object": "companies",
-      "target_record_id": "acct-in-seq"
-     }
-    ],
-    "person": [
-     {
-      "target_object": "people",
-      "target_record_id": "p-inseq-1"
-     }
-    ],
-    "campaign_name": [
-     {
-      "value": "Ops/l2/manager/11-250/owner-reporting"
-     }
-    ],
-    "last_contacted": [
-     {
-      "value": "2026-09-13"
-     }
-    ],
-    "ended_date": [],
-    "interest_status": []
-   }
-  },
-  {
-   "id": {
-    "record_id": "enr-cooling-1"
-   },
-   "values": {
-    "company": [
-     {
-      "target_object": "companies",
-      "target_record_id": "acct-cooling"
-     }
-    ],
-    "person": [
-     {
-      "target_object": "people",
-      "target_record_id": "p-cooling-1"
-     }
-    ],
-    "campaign_name": [
-     {
-      "value": "Ops/l2/manager/11-250/owner-reporting"
-     }
-    ],
-    "last_contacted": [],
-    "ended_date": [
-     {
-      "value": "2026-09-10"
-     }
-    ],
-    "interest_status": []
-   }
-  },
-  {
-   "id": {
-    "record_id": "enr-engaged-1"
-   },
-   "values": {
-    "company": [
-     {
-      "target_object": "companies",
-      "target_record_id": "acct-engaged"
-     }
-    ],
-    "person": [
-     {
-      "target_object": "people",
-      "target_record_id": "p-engaged-1"
-     }
-    ],
-    "campaign_name": [
-     {
-      "value": "Ops/l2/manager/11-250/owner-reporting"
-     }
-    ],
-    "last_contacted": [],
-    "ended_date": [],
-    "interest_status": [
-     {
-      "option": {
-       "title": "Interested"
-      }
-     }
+    "campaign_enrollments": [
+        {
+            "id": {
+                "record_id": "enr-inseq-1"
+            },
+            "values": {
+                "company": [
+                    {
+                        "target_object": "companies",
+                        "target_record_id": "acct-in-seq"
+                    }
+                ],
+                "person": [
+                    {
+                        "target_object": "people",
+                        "target_record_id": "p-inseq-1"
+                    }
+                ],
+                "campaign_name": [
+                    {
+                        "value": "Ops/l2/manager/11-250/owner-reporting"
+                    }
+                ],
+                "last_contacted": [
+                    {
+                        "value": "2026-09-13"
+                    }
+                ],
+                "ended_date": [],
+                "interest_status": []
+            }
+        },
+        {
+            "id": {
+                "record_id": "enr-cooling-1"
+            },
+            "values": {
+                "company": [
+                    {
+                        "target_object": "companies",
+                        "target_record_id": "acct-cooling"
+                    }
+                ],
+                "person": [
+                    {
+                        "target_object": "people",
+                        "target_record_id": "p-cooling-1"
+                    }
+                ],
+                "campaign_name": [
+                    {
+                        "value": "Ops/l2/manager/11-250/owner-reporting"
+                    }
+                ],
+                "last_contacted": [],
+                "ended_date": [
+                    {
+                        "value": "2026-09-10"
+                    }
+                ],
+                "interest_status": []
+            }
+        },
+        {
+            "id": {
+                "record_id": "enr-engaged-1"
+            },
+            "values": {
+                "company": [
+                    {
+                        "target_object": "companies",
+                        "target_record_id": "acct-engaged"
+                    }
+                ],
+                "person": [
+                    {
+                        "target_object": "people",
+                        "target_record_id": "p-engaged-1"
+                    }
+                ],
+                "campaign_name": [
+                    {
+                        "value": "Ops/l2/manager/11-250/owner-reporting"
+                    }
+                ],
+                "last_contacted": [],
+                "ended_date": [],
+                "interest_status": [
+                    {
+                        "option": {
+                            "title": "Interested"
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "id": {
+                "record_id": "enr-spare1-1"
+            },
+            "values": {
+                "company": [
+                    {
+                        "target_object": "companies",
+                        "target_record_id": "acct-spare-1"
+                    }
+                ],
+                "person": [
+                    {
+                        "target_object": "people",
+                        "target_record_id": "p-spare1-1"
+                    }
+                ],
+                "campaign_name": [
+                    {
+                        "value": "Ops/l2/manager/11-250/owner-reporting"
+                    }
+                ],
+                "last_contacted": [
+                    {
+                        "value": "2026-08-20"
+                    }
+                ],
+                "ended_date": [],
+                "interest_status": []
+            }
+        },
+        {
+            "id": {
+                "record_id": "enr-spare2-1"
+            },
+            "values": {
+                "company": [
+                    {
+                        "target_object": "companies",
+                        "target_record_id": "acct-spare-2"
+                    }
+                ],
+                "person": [
+                    {
+                        "target_object": "people",
+                        "target_record_id": "p-spare2-1"
+                    }
+                ],
+                "campaign_name": [
+                    {
+                        "value": "Ops/l2/manager/11-250/owner-reporting"
+                    }
+                ],
+                "last_contacted": [
+                    {
+                        "value": "2026-08-24"
+                    }
+                ],
+                "ended_date": [],
+                "interest_status": []
+            }
+        },
+        {
+            "id": {
+                "record_id": "enr-wrong-lane-1"
+            },
+            "values": {
+                "company": [
+                    {
+                        "target_object": "companies",
+                        "target_record_id": "acct-full"
+                    }
+                ],
+                "person": [
+                    {
+                        "target_object": "people",
+                        "target_record_id": "p-wrong-lane"
+                    }
+                ],
+                "campaign_name": [
+                    {
+                        "value": "sales/Ops/l4/owner/11-250/owner-reporting"
+                    }
+                ],
+                "last_contacted": [
+                    {
+                        "value": "2026-08-01"
+                    }
+                ],
+                "ended_date": [
+                    {
+                        "value": "2026-08-05"
+                    }
+                ],
+                "interest_status": []
+            }
+        },
+        {
+            "id": {
+                "record_id": "enr-uc-1"
+            },
+            "values": {
+                "company": [
+                    {
+                        "target_object": "companies",
+                        "target_record_id": "acct-uc"
+                    }
+                ],
+                "person": [
+                    {
+                        "target_object": "people",
+                        "target_record_id": "p-exhausted-uc"
+                    }
+                ],
+                "campaign_name": [
+                    {
+                        "value": "Ops/l3/ops-leader/11-250/owner-reporting"
+                    }
+                ],
+                "last_contacted": [
+                    {
+                        "value": "2026-07-17"
+                    }
+                ],
+                "ended_date": [],
+                "interest_status": []
+            }
+        },
+        {
+            "id": {
+                "record_id": "enr-uc-2"
+            },
+            "values": {
+                "company": [
+                    {
+                        "target_object": "companies",
+                        "target_record_id": "acct-uc"
+                    }
+                ],
+                "person": [
+                    {
+                        "target_object": "people",
+                        "target_record_id": "p-exhausted-uc"
+                    }
+                ],
+                "campaign_name": [
+                    {
+                        "value": "Ops/l3/ops-leader/11-250/triage-escalation"
+                    }
+                ],
+                "last_contacted": [
+                    {
+                        "value": "2026-07-17"
+                    }
+                ],
+                "ended_date": [],
+                "interest_status": []
+            }
+        },
+        {
+            "id": {
+                "record_id": "enr-wpl2-d"
+            },
+            "values": {
+                "company": [
+                    {
+                        "target_object": "companies",
+                        "target_record_id": "acct-wpl2-channels"
+                    }
+                ],
+                "person": [
+                    {
+                        "target_object": "people",
+                        "target_record_id": "p-wpl2-d"
+                    }
+                ],
+                "campaign_name": [
+                    {
+                        "value": "sales/Ops/L3/Head/11-250/owner-reporting"
+                    }
+                ],
+                "channel": [
+                    {
+                        "option": {
+                            "title": "Email"
+                        }
+                    }
+                ],
+                "enrolled_date": [
+                    {
+                        "value": "2026-09-12"
+                    }
+                ],
+                "ended_date": [],
+                "interest_status": [],
+                "outcome": [
+                    {
+                        "value": "Active"
+                    }
+                ]
+            }
+        },
+        {
+            "id": {
+                "record_id": "enr-wpl2-e"
+            },
+            "values": {
+                "company": [
+                    {
+                        "target_object": "companies",
+                        "target_record_id": "acct-wpl2-channels"
+                    }
+                ],
+                "person": [
+                    {
+                        "target_object": "people",
+                        "target_record_id": "p-wpl2-e"
+                    }
+                ],
+                "campaign_name": [
+                    {
+                        "value": "li/podcast/L4/Owner/no-note"
+                    }
+                ],
+                "channel": [
+                    {
+                        "option": {
+                            "title": "LinkedIn"
+                        }
+                    }
+                ],
+                "enrolled_date": [
+                    {
+                        "value": "2026-09-12"
+                    }
+                ],
+                "ended_date": [],
+                "interest_status": [],
+                "outcome": [
+                    {
+                        "value": "Active"
+                    }
+                ]
+            }
+        },
+        {
+            "id": {
+                "record_id": "enr-wpl2-f"
+            },
+            "values": {
+                "company": [
+                    {
+                        "target_object": "companies",
+                        "target_record_id": "acct-wpl2-channels"
+                    }
+                ],
+                "person": [
+                    {
+                        "target_object": "people",
+                        "target_record_id": "p-wpl2-f"
+                    }
+                ],
+                "campaign_name": [
+                    {
+                        "value": "li/podcast/L4/Owner/no-note"
+                    }
+                ],
+                "channel": [
+                    {
+                        "option": {
+                            "title": "LinkedIn"
+                        }
+                    }
+                ],
+                "enrolled_date": [
+                    {
+                        "value": "2026-09-12"
+                    }
+                ],
+                "ended_date": [],
+                "interest_status": [],
+                "outcome": [
+                    {
+                        "value": "Never sent"
+                    }
+                ]
+            }
+        },
+        {
+            "id": {
+                "record_id": "enr-wpl2-cap-ghost1"
+            },
+            "values": {
+                "company": [
+                    {
+                        "target_object": "companies",
+                        "target_record_id": "acct-wpl2-li-cap"
+                    }
+                ],
+                "person": [
+                    {
+                        "target_object": "people",
+                        "target_record_id": "ghost-wpl2-li-1"
+                    }
+                ],
+                "campaign_name": [
+                    {
+                        "value": "li/podcast/L4/Owner/no-note"
+                    }
+                ],
+                "channel": [
+                    {
+                        "option": {
+                            "title": "LinkedIn"
+                        }
+                    }
+                ],
+                "enrolled_date": [
+                    {
+                        "value": "2026-09-10"
+                    }
+                ],
+                "ended_date": [],
+                "interest_status": [],
+                "outcome": [
+                    {
+                        "value": "Active"
+                    }
+                ]
+            }
+        },
+        {
+            "id": {
+                "record_id": "enr-wpl2-cap-ghost2"
+            },
+            "values": {
+                "company": [
+                    {
+                        "target_object": "companies",
+                        "target_record_id": "acct-wpl2-li-cap"
+                    }
+                ],
+                "person": [
+                    {
+                        "target_object": "people",
+                        "target_record_id": "ghost-wpl2-li-2"
+                    }
+                ],
+                "campaign_name": [
+                    {
+                        "value": "li/podcast/L4/Owner/no-note"
+                    }
+                ],
+                "channel": [
+                    {
+                        "option": {
+                            "title": "LinkedIn"
+                        }
+                    }
+                ],
+                "enrolled_date": [
+                    {
+                        "value": "2026-09-11"
+                    }
+                ],
+                "ended_date": [],
+                "interest_status": [],
+                "outcome": [
+                    {
+                        "value": "Active"
+                    }
+                ]
+            }
+        },
+        {
+            "id": {
+                "record_id": "enr-wpl2-legacy-li"
+            },
+            "values": {
+                "company": [
+                    {
+                        "target_object": "companies",
+                        "target_record_id": "acct-wpl2-channels"
+                    }
+                ],
+                "person": [
+                    {
+                        "target_object": "people",
+                        "target_record_id": "p-wpl2-c"
+                    }
+                ],
+                "campaign_name": [
+                    {
+                        "value": "li/podcast/L4/Owner/no-note"
+                    }
+                ],
+                "ended_date": [],
+                "interest_status": []
+            }
+        }
     ]
-   }
-  },
-  {
-   "id": {
-    "record_id": "enr-spare1-1"
-   },
-   "values": {
-    "company": [
-     {
-      "target_object": "companies",
-      "target_record_id": "acct-spare-1"
-     }
-    ],
-    "person": [
-     {
-      "target_object": "people",
-      "target_record_id": "p-spare1-1"
-     }
-    ],
-    "campaign_name": [
-     {
-      "value": "Ops/l2/manager/11-250/owner-reporting"
-     }
-    ],
-    "last_contacted": [
-     {
-      "value": "2026-08-20"
-     }
-    ],
-    "ended_date": [],
-    "interest_status": []
-   }
-  },
-  {
-   "id": {
-    "record_id": "enr-spare2-1"
-   },
-   "values": {
-    "company": [
-     {
-      "target_object": "companies",
-      "target_record_id": "acct-spare-2"
-     }
-    ],
-    "person": [
-     {
-      "target_object": "people",
-      "target_record_id": "p-spare2-1"
-     }
-    ],
-    "campaign_name": [
-     {
-      "value": "Ops/l2/manager/11-250/owner-reporting"
-     }
-    ],
-    "last_contacted": [
-     {
-      "value": "2026-08-24"
-     }
-    ],
-    "ended_date": [],
-    "interest_status": []
-   }
-  },
-  {
-   "id": {
-    "record_id": "enr-wrong-lane-1"
-   },
-   "values": {
-    "company": [
-     {
-      "target_object": "companies",
-      "target_record_id": "acct-full"
-     }
-    ],
-    "person": [
-     {
-      "target_object": "people",
-      "target_record_id": "p-wrong-lane"
-     }
-    ],
-    "campaign_name": [
-     {
-      "value": "sales/Ops/l4/owner/11-250/owner-reporting"
-     }
-    ],
-    "last_contacted": [
-     {
-      "value": "2026-08-01"
-     }
-    ],
-    "ended_date": [
-     {
-      "value": "2026-08-05"
-     }
-    ],
-    "interest_status": []
-   }
-  },
-  {
-   "id": {
-    "record_id": "enr-uc-1"
-   },
-   "values": {
-    "company": [
-     {
-      "target_object": "companies",
-      "target_record_id": "acct-uc"
-     }
-    ],
-    "person": [
-     {
-      "target_object": "people",
-      "target_record_id": "p-exhausted-uc"
-     }
-    ],
-    "campaign_name": [
-     {
-      "value": "Ops/l3/ops-leader/11-250/owner-reporting"
-     }
-    ],
-    "last_contacted": [
-     {
-      "value": "2026-07-17"
-     }
-    ],
-    "ended_date": [],
-    "interest_status": []
-   }
-  },
-  {
-   "id": {
-    "record_id": "enr-uc-2"
-   },
-   "values": {
-    "company": [
-     {
-      "target_object": "companies",
-      "target_record_id": "acct-uc"
-     }
-    ],
-    "person": [
-     {
-      "target_object": "people",
-      "target_record_id": "p-exhausted-uc"
-     }
-    ],
-    "campaign_name": [
-     {
-      "value": "Ops/l3/ops-leader/11-250/triage-escalation"
-     }
-    ],
-    "last_contacted": [
-     {
-      "value": "2026-07-17"
-     }
-    ],
-    "ended_date": [],
-    "interest_status": []
-   }
-  }
- ]
 }

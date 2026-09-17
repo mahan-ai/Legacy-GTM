@@ -171,12 +171,15 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
 
         # ------------------------------------------------------------ node 4
         say(f'node 4: filling {len(picked)} account(s)')
-        lane_budget = fill.LaneBudget({d.lane: d.planned for d in demands})
-        picks, reverify_candidates = fill.fill(picked, lane_budget, fill_stage, today=today)
+        lane_budget = fill.LaneBudget({models.lane_key(d.channel, d.lane): d.planned
+                                       for d in demands})
+        picks, reverify_candidates = fill.fill(picked, lane_budget, fill_stage,
+                                               today=today, rows=rows)
 
         spent = lane_budget.spent()
         for d in demands:
-            if spent.get(d.lane, 0) < d.planned:
+            key = models.lane_key(d.channel, d.lane)
+            if spent.get(key, 0) < d.planned:
                 _ledger_safe(errors, demand_stage.flag, d.ledger_id, 'demand:capped_by_supply')
 
         # A slice derived at fill time becomes the person's slice on record
@@ -265,13 +268,14 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
     }
 
     _write_json(plan_path, plan_doc)
-    # The routing table plus this batch's allowlist, built from the very
-    # `pick_dicts` list `plan_doc['picks']` was just written from — one
-    # source, so the plan and the allowlist can never disagree. Dispatch
-    # bounds its run to these ids (`dispatch.routing_people`); without the
-    # key it would route the whole Campaign queue by segment, which is how a
-    # 25-account batch held 791 people on 2026-09-15.
-    _write_json(routing_path, route.with_people(table, pick_dicts))
+    # The routing table plus this batch's allowlist and channel maps, built
+    # from the very `pick_dicts` list `plan_doc['picks']` was just written
+    # from, plus `routed` (node 5's own output) — one source, so the plan
+    # and the allowlist can never disagree. Dispatch bounds its run to
+    # these ids (`dispatch.routing_people`); without the key it would route
+    # the whole Campaign queue by segment, which is how a 25-account batch
+    # held 791 people on 2026-09-15.
+    _write_json(routing_path, route.with_people(table, pick_dicts, routed))
     _write_json(research_path, person_list)
     _write_json(refill_path, {
         'refill_accounts': refill_candidates,      # tools/finder: not enough bench

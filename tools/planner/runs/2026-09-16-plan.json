@@ -1,7 +1,7 @@
 {
  "date": "2026-09-16",
  "accounts_requested": 25,
- "accounts_suggested": 193,
+ "accounts_suggested": 224,
  "cohort_path": "tools/planner/runs/2026-09-15-cohort.txt",
  "cohort_ids": [
   "0da96d5a-46cb-4ab1-9146-36a533d5da74",
@@ -56,10 +56,40 @@
    "executed": 0
   },
   {
+   "lane": "podcast",
+   "label": "Podcast LinkedIn",
+   "planned": 20,
+   "executed": 0
+  },
+  {
+   "lane": "mentorship",
+   "label": "Mentorship LinkedIn",
+   "planned": 20,
+   "executed": 0
+  },
+  {
+   "lane": "content",
+   "label": "Content LinkedIn",
+   "planned": 40,
+   "executed": 0
+  },
+  {
    "lane": null,
    "label": "Partnerships",
    "planned": 0,
    "stop": "demand:lane_dropped"
+  },
+  {
+   "lane": null,
+   "label": "Webinar",
+   "planned": 0,
+   "stop": "demand:unknown_lane"
+  },
+  {
+   "lane": null,
+   "label": "Sales LinkedIn",
+   "planned": 0,
+   "stop": "demand:no_demand"
   }
  ],
  "accounts": [
@@ -456,13 +486,11 @@
     "PM - General"
    ],
    "lane": "mentorship",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/ethan-fernhaber",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964405"
-   ],
-   "use_cases": [
-    "mentorship"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / PM - General / 51-250 / Owner/Founder / Executive / Owner / Mentorship",
    "hold": false,
    "queued": false
@@ -484,15 +512,13 @@
     "PM - General"
    ],
    "lane": "podcast",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/amanda-warren-792893ab",
    "tried_use_cases": [
     "pm company list"
    ],
-   "campaign_ids": [
-    "3964398"
-   ],
-   "use_cases": [
-    "podcast"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / PM - General / 51-250 / Owner/Founder / Executive / Owner / Podcast",
    "hold": false,
    "queued": false
@@ -514,45 +540,91 @@
     "PM - General"
    ],
    "lane": "sales",
+   "channel": "Email",
+   "linkedin": null,
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964375",
-    "3964376"
-   ],
-   "use_cases": [
-    "owner-reporting",
-    "triage-escalation"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / PM - General / 51-250 / VP/Director / Executive / Owner / no-track",
    "hold": false,
    "queued": false
   },
   {
-   "slice_derived": true,
-   "record_id": "08114aca-c489-4978-9b62-057d1d1a96a5",
+   "slice_derived": false,
+   "record_id": "aa699c55-de2d-4292-91f2-d858dd558c6e",
    "account_id": "0da96d5a-46cb-4ab1-9146-36a533d5da74",
-   "name": "Erin Hight",
-   "email": "erinh@renewinginc.com",
+   "name": "Steve Jackson",
+   "email": "stevej@renewinginc.com",
    "verification": "Verified",
    "verified_on": "2026-09-15",
-   "slice": "Ops/L3/podcast",
-   "function": "Ops",
+   "slice": "Maintenance/L3/sales",
+   "function": "Maintenance",
    "level": "L3",
    "persona": "Department Head",
    "employee_range": "51-250",
    "sub_niches": [
     "PM - General"
    ],
-   "lane": "podcast",
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/steve-jackson-70406498",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964400"
+   "campaign_ids": [],
+   "use_cases": [],
+   "segment_key": "Property Management / PM - General / 51-250 / VP/Director / Maintenance / Facilities / no-track",
+   "hold": false,
+   "queued": false
+  },
+  {
+   "slice_derived": false,
+   "record_id": "1254e512-34ad-40a0-9b18-553f3c025a62",
+   "account_id": "0da96d5a-46cb-4ab1-9146-36a533d5da74",
+   "name": "Veronica Holiday",
+   "email": "veronicah@renewinginc.com",
+   "verification": "Verified",
+   "verified_on": "2026-09-15",
+   "slice": "Ops/L2/sales",
+   "function": "Ops",
+   "level": "L2",
+   "persona": "Manager",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "PM - General"
    ],
-   "use_cases": [
-    "podcast"
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": null,
+   "tried_use_cases": [],
+   "campaign_ids": [],
+   "use_cases": [],
+   "segment_key": "Property Management / PM - General / 51-250 / Manager / Property Management / no-track",
+   "hold": false,
+   "queued": false
+  },
+  {
+   "slice_derived": false,
+   "record_id": "df13c7ef-4b54-46e3-ae89-0576c33126da",
+   "account_id": "0da96d5a-46cb-4ab1-9146-36a533d5da74",
+   "name": "Robert Hodge",
+   "email": "roberth@renewinginc.com",
+   "verification": "Verified",
+   "verified_on": "2026-09-15",
+   "slice": "Maintenance/L2/sales",
+   "function": "Maintenance",
+   "level": "L2",
+   "persona": "Supervisor",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "PM - General"
    ],
-   "segment_key": "Property Management / PM - General / 51-250 / VP/Director / Operations / no-track",
-   "hold": true,
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/robert-hodge-57980695",
+   "tried_use_cases": [],
+   "campaign_ids": [],
+   "use_cases": [],
+   "segment_key": "Property Management / PM - General / 51-250 / IC / Maintenance / Facilities / no-track",
+   "hold": false,
    "queued": true
   },
   {
@@ -573,13 +645,11 @@
     "Residential - Multifamily"
    ],
    "lane": "podcast",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/r-sterling-kelly-iii-ba42219",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964398"
-   ],
-   "use_cases": [
-    "podcast"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / Residential - Multifamily+Student Housing / 51-250 / C-suite / Executive / Owner / Podcast",
    "hold": false,
    "queued": false
@@ -602,19 +672,13 @@
     "Residential - Multifamily"
    ],
    "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/michelle-shinault",
    "tried_use_cases": [
     "pm company list"
    ],
-   "campaign_ids": [
-    "3964378",
-    "3964380",
-    "3964381"
-   ],
-   "use_cases": [
-    "applicant-screening",
-    "owner-report",
-    "speed-to-lead"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / Residential - Multifamily+Student Housing / 51-250 / VP/Director / Leasing / no-track",
    "hold": false,
    "queued": false
@@ -637,17 +701,11 @@
     "Residential - Multifamily"
    ],
    "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/bert-travis-3295253aa",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964383",
-    "3964384",
-    "3964387"
-   ],
-   "use_cases": [
-    "invoice-intake",
-    "omnichannel-triage",
-    "vendor-follow-up"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / Residential - Multifamily+Student Housing / 51-250 / VP/Director / Maintenance / Facilities / no-track",
    "hold": false,
    "queued": false
@@ -670,16 +728,66 @@
     "Residential - Multifamily"
    ],
    "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/jody-longwill",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964375",
-    "3964376"
-   ],
-   "use_cases": [
-    "owner-reporting",
-    "triage-escalation"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / Residential - Multifamily+Student Housing / 51-250 / VP/Director / Operations / no-track",
+   "hold": false,
+   "queued": false
+  },
+  {
+   "slice_derived": false,
+   "record_id": "145c06b1-7abc-47e3-95ad-fbd4a66ed663",
+   "account_id": "178fc20c-e70d-4aa0-b83e-7d34e29e202a",
+   "name": "Mark Everhart",
+   "email": "mark@burkelycommunities.com",
+   "verification": "Verified",
+   "verified_on": "2026-09-15",
+   "slice": "Ops/L2/sales",
+   "function": "Ops",
+   "level": "L2",
+   "persona": "Manager",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Student Housing",
+    "Residential - Multifamily"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/mark-everhart-7416ab17",
+   "tried_use_cases": [],
+   "campaign_ids": [],
+   "use_cases": [],
+   "segment_key": "Property Management / Residential - Multifamily+Student Housing / 51-250 / Manager / Property Management / no-track",
+   "hold": false,
+   "queued": false
+  },
+  {
+   "slice_derived": true,
+   "record_id": "726ca8f6-5e06-4fb0-bdd6-488b317bbf95",
+   "account_id": "178fc20c-e70d-4aa0-b83e-7d34e29e202a",
+   "name": "Lori Meredith",
+   "email": "lori@burkelycommunities.com",
+   "verification": "Verified",
+   "verified_on": "2026-09-15",
+   "slice": "Ops/L2/content",
+   "function": "Ops",
+   "level": "L2",
+   "persona": "Manager",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Student Housing",
+    "Residential - Multifamily"
+   ],
+   "lane": "content",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/lori-meredith-143834128",
+   "tried_use_cases": [],
+   "campaign_ids": [],
+   "use_cases": [],
+   "segment_key": "Property Management / Residential - Multifamily+Student Housing / 51-250 / Manager / Property Management / no-track",
    "hold": false,
    "queued": false
   },
@@ -700,41 +808,11 @@
     "Residential - Multifamily"
    ],
    "lane": "mentorship",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/lindseyherdeg",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964405"
-   ],
-   "use_cases": [
-    "mentorship"
-   ],
-   "segment_key": "Property Management / Residential - Multifamily / 51-250 / Owner/Founder / Executive / Owner / no-track",
-   "hold": true,
-   "queued": true
-  },
-  {
-   "slice_derived": false,
-   "record_id": "e06b123a-6b68-46b3-bdfc-9dd995ccef24",
-   "account_id": "0746b4e7-914e-4cf4-8480-b530a44e93db",
-   "name": "Laura Dobslaw-Heetland",
-   "email": "l.dobslaw@aionmanagement.com",
-   "verification": "Verified",
-   "verified_on": "2026-09-15",
-   "slice": "Ops/L4/podcast",
-   "function": "Ops",
-   "level": "L4",
-   "persona": "Owner",
-   "employee_range": "51-250",
-   "sub_niches": [
-    "Residential - Multifamily"
-   ],
-   "lane": "podcast",
-   "tried_use_cases": [],
-   "campaign_ids": [
-    "3964398"
-   ],
-   "use_cases": [
-    "podcast"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / Residential - Multifamily / 51-250 / Owner/Founder / Executive / Owner / no-track",
    "hold": true,
    "queued": true
@@ -756,17 +834,11 @@
     "Residential - Multifamily"
    ],
    "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/travis-cooper-2615773b3",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964383",
-    "3964384",
-    "3964387"
-   ],
-   "use_cases": [
-    "invoice-intake",
-    "omnichannel-triage",
-    "vendor-follow-up"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / Residential - Multifamily / 51-250 / VP/Director / Maintenance / Facilities / no-track",
    "hold": false,
    "queued": false
@@ -788,16 +860,90 @@
     "Residential - Multifamily"
    ],
    "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/donald-long-b5391",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964375",
-    "3964376"
-   ],
-   "use_cases": [
-    "owner-reporting",
-    "triage-escalation"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / Residential - Multifamily / 51-250 / VP/Director / Executive / Owner / no-track",
+   "hold": false,
+   "queued": false
+  },
+  {
+   "slice_derived": false,
+   "record_id": "64224103-df79-4e32-b2a6-74aa7de59a92",
+   "account_id": "0746b4e7-914e-4cf4-8480-b530a44e93db",
+   "name": "Danielle Short",
+   "email": "d.short@aionmanagement.com",
+   "verification": "Verified",
+   "verified_on": "2026-09-15",
+   "slice": "Ops/L2/sales",
+   "function": "Ops",
+   "level": "L2",
+   "persona": "Manager",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Residential - Multifamily"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/danielleqshort",
+   "tried_use_cases": [],
+   "campaign_ids": [],
+   "use_cases": [],
+   "segment_key": "Property Management / Residential - Multifamily / 51-250 / Owner/Founder / Executive / Owner / no-track",
+   "hold": false,
+   "queued": false
+  },
+  {
+   "slice_derived": true,
+   "record_id": "6dec9e13-2253-48a0-a022-8f048735f0f8",
+   "account_id": "0746b4e7-914e-4cf4-8480-b530a44e93db",
+   "name": "William Roberts",
+   "email": "w.roberts@aionmanagement.com",
+   "verification": "Verified",
+   "verified_on": "2026-09-15",
+   "slice": "Maintenance/L2/sales",
+   "function": "Maintenance",
+   "level": "L2",
+   "persona": "Supervisor",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Residential - Multifamily"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/william-roberts-894a6886",
+   "tried_use_cases": [],
+   "campaign_ids": [],
+   "use_cases": [],
+   "segment_key": "Property Management / Residential - Multifamily / 51-250 / Manager / Maintenance / Facilities / no-track",
+   "hold": false,
+   "queued": false
+  },
+  {
+   "slice_derived": true,
+   "record_id": "52f2ea71-901f-4aa3-b753-cfd92e305ab0",
+   "account_id": "0746b4e7-914e-4cf4-8480-b530a44e93db",
+   "name": "Steve Barcoski",
+   "email": "s.barcoski@aionmanagement.com",
+   "verification": "Verified",
+   "verified_on": "2026-09-15",
+   "slice": "Maintenance/L1/content",
+   "function": "Maintenance",
+   "level": "L1",
+   "persona": null,
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Residential - Multifamily"
+   ],
+   "lane": "content",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/steve-barcoski-2b1887125",
+   "tried_use_cases": [],
+   "campaign_ids": [],
+   "use_cases": [],
+   "segment_key": "Property Management / Residential - Multifamily / 51-250 / IC / Maintenance / Facilities / no-track",
    "hold": false,
    "queued": false
   },
@@ -818,13 +964,11 @@
     "PM - General"
    ],
    "lane": "podcast",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/greg-bacheller-2a05948",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964398"
-   ],
-   "use_cases": [
-    "podcast"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / PM - General / 11-50 / Owner/Founder / Executive / Owner / Podcast",
    "hold": false,
    "queued": false
@@ -846,17 +990,11 @@
     "PM - General"
    ],
    "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/brandi-bishop-61736568",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964378",
-    "3964380",
-    "3964381"
-   ],
-   "use_cases": [
-    "applicant-screening",
-    "owner-report",
-    "speed-to-lead"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / PM - General / 11-50 / VP/Director / Leasing / no-track",
    "hold": false,
    "queued": false
@@ -878,44 +1016,90 @@
     "PM - General"
    ],
    "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/richard-diaz-327360426",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964375",
-    "3964376"
-   ],
-   "use_cases": [
-    "owner-reporting",
-    "triage-escalation"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / PM - General / 11-50 / VP/Director / Operations / no-track",
    "hold": false,
    "queued": true
   },
   {
    "slice_derived": true,
-   "record_id": "c2743e90-1e63-4db3-b779-59508a3ac45a",
+   "record_id": "2269cadf-db9d-4e20-9c0b-3d1c3a1cde88",
    "account_id": "208fe961-3c07-4035-a0be-32d04286b1f4",
-   "name": "Kate Ross",
-   "email": "k.ross@303rent.com",
+   "name": "Justin Carlson",
+   "email": "j.carlson@303rent.com",
    "verification": "Verified",
    "verified_on": "2026-09-15",
-   "slice": "Ops/L3/podcast",
+   "slice": "Ops/L2/content",
    "function": "Ops",
-   "level": "L3",
-   "persona": "Department Head",
+   "level": "L2",
+   "persona": "Manager",
    "employee_range": "11-50",
    "sub_niches": [
     "PM - General"
    ],
-   "lane": "podcast",
+   "lane": "content",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/-justin-carlson",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964400"
+   "campaign_ids": [],
+   "use_cases": [],
+   "segment_key": "Property Management / PM - General / 11-50 / Manager / Property Management / no-track",
+   "hold": false,
+   "queued": false
+  },
+  {
+   "slice_derived": false,
+   "record_id": "5c51dc6e-5bca-41d9-b4e9-a5b4da6f66ec",
+   "account_id": "208fe961-3c07-4035-a0be-32d04286b1f4",
+   "name": "Hector Cortez",
+   "email": "h.cortez@303rent.com",
+   "verification": "Verified",
+   "verified_on": "2026-09-15",
+   "slice": "Leasing/L2/sales",
+   "function": "Leasing",
+   "level": "L2",
+   "persona": "Manager",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "PM - General"
    ],
-   "use_cases": [
-    "podcast"
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/h\u00e9ctor-cortez-484028227",
+   "tried_use_cases": [],
+   "campaign_ids": [],
+   "use_cases": [],
+   "segment_key": "Property Management / PM - General / 11-50 / no-seniority / Leasing / no-track",
+   "hold": false,
+   "queued": false
+  },
+  {
+   "slice_derived": false,
+   "record_id": "6f3f6be2-2e70-4ca6-96ee-dc86d8c1d431",
+   "account_id": "208fe961-3c07-4035-a0be-32d04286b1f4",
+   "name": "Alex Welge",
+   "email": "a.welge@303rent.com",
+   "verification": "Verified",
+   "verified_on": "2026-09-15",
+   "slice": "Maintenance/L2/sales",
+   "function": "Maintenance",
+   "level": "L2",
+   "persona": "Supervisor",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "PM - General"
    ],
-   "segment_key": "Property Management / PM - General / 11-50 / VP/Director / Executive / Owner / Podcast",
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/alex-welge",
+   "tried_use_cases": [],
+   "campaign_ids": [],
+   "use_cases": [],
+   "segment_key": "Property Management / PM - General / 11-50 / Manager / Maintenance / Facilities / no-track",
    "hold": false,
    "queued": false
   },
@@ -936,6 +1120,8 @@
     "Short-Term Rental"
    ],
    "lane": "podcast",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/steven-formica-1874b2",
    "tried_use_cases": [],
    "campaign_ids": [],
    "use_cases": [],
@@ -960,6 +1146,8 @@
     "Short-Term Rental"
    ],
    "lane": "mentorship",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/mark-aronson-5a265a92",
    "tried_use_cases": [],
    "campaign_ids": [],
    "use_cases": [],
@@ -984,36 +1172,14 @@
     "Short-Term Rental"
    ],
    "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/jdugyon",
    "tried_use_cases": [],
    "campaign_ids": [],
    "use_cases": [],
    "segment_key": "Property Management / Short-Term Rental / 51-250 / VP/Director / Operations / no-track",
    "hold": false,
    "queued": true
-  },
-  {
-   "slice_derived": true,
-   "record_id": "7aa86aeb-45d6-4de8-a241-3b32207052ef",
-   "account_id": "8f83c7be-cd13-4de8-afe4-6b561c0023f8",
-   "name": "Kevin Drudge CFE",
-   "email": "kevin.drudge@grandwelcome.com",
-   "verification": "Verified",
-   "verified_on": "2026-09-15",
-   "slice": "Ops/L3/podcast",
-   "function": "Ops",
-   "level": "L3",
-   "persona": "Department Head",
-   "employee_range": "51-250",
-   "sub_niches": [
-    "Short-Term Rental"
-   ],
-   "lane": "podcast",
-   "tried_use_cases": [],
-   "campaign_ids": [],
-   "use_cases": [],
-   "segment_key": "Property Management / Short-Term Rental / 51-250 / VP/Director / Executive / Owner / no-track",
-   "hold": true,
-   "queued": false
   },
   {
    "slice_derived": false,
@@ -1032,13 +1198,11 @@
     "Owner-operator"
    ],
    "lane": "podcast",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/greg-webster-16217830",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964398"
-   ],
-   "use_cases": [
-    "podcast"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / Owner-operator / 51-250 / C-suite / Operations / Podcast",
    "hold": false,
    "queued": false
@@ -1060,43 +1224,13 @@
     "Owner-operator"
    ],
    "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/kategroshong",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964376"
-   ],
-   "use_cases": [
-    "triage-escalation"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / Owner-operator / 51-250 / VP/Director / Executive / Owner / no-track",
    "hold": false,
-   "queued": false
-  },
-  {
-   "slice_derived": true,
-   "record_id": "c2cb72b6-c975-477a-b6be-4bb7a358778d",
-   "account_id": "17838d43-32ee-45a7-ab05-cc1e6ed89c2f",
-   "name": "Eric Bloom",
-   "email": "ericb@pmcpropertygroup.com",
-   "verification": "Verified",
-   "verified_on": "2026-09-15",
-   "slice": "Ops/L3/podcast",
-   "function": "Ops",
-   "level": "L3",
-   "persona": "Department Head",
-   "employee_range": "51-250",
-   "sub_niches": [
-    "Owner-operator"
-   ],
-   "lane": "podcast",
-   "tried_use_cases": [],
-   "campaign_ids": [
-    "3964400"
-   ],
-   "use_cases": [
-    "podcast"
-   ],
-   "segment_key": "Property Management / Owner-operator / 51-250 / VP/Director / Executive / Owner / no-track",
-   "hold": true,
    "queued": false
   },
   {
@@ -1105,6 +1239,32 @@
    "account_id": "17838d43-32ee-45a7-ab05-cc1e6ed89c2f",
    "name": "Jessica Soens",
    "email": "jessicas@pmcpropertygroup.com",
+   "verification": "Verified",
+   "verified_on": "2026-09-15",
+   "slice": "Ops/L2/content",
+   "function": "Ops",
+   "level": "L2",
+   "persona": "Manager",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "lane": "content",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/jessicasoens",
+   "tried_use_cases": [],
+   "campaign_ids": [],
+   "use_cases": [],
+   "segment_key": "Property Management / Owner-operator / 51-250 / Manager / Property Management / no-track",
+   "hold": false,
+   "queued": false
+  },
+  {
+   "slice_derived": false,
+   "record_id": "23ed7364-93c6-43a3-84fb-6ae7e74d05e5",
+   "account_id": "17838d43-32ee-45a7-ab05-cc1e6ed89c2f",
+   "name": "Carissa Just",
+   "email": "carissaj@pmcpropertygroup.com",
    "verification": "Verified",
    "verified_on": "2026-09-15",
    "slice": "Ops/L2/sales",
@@ -1116,18 +1276,14 @@
     "Owner-operator"
    ],
    "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/carissa-just-a8512373",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964389",
-    "3964390"
-   ],
-   "use_cases": [
-    "owner-reporting",
-    "triage-escalation"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / Owner-operator / 51-250 / Manager / Property Management / no-track",
    "hold": false,
-   "queued": false
+   "queued": true
   },
   {
    "slice_derived": true,
@@ -1146,14 +1302,38 @@
     "Residential - Multifamily"
    ],
    "lane": "podcast",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/dara-vaziri",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964398"
-   ],
-   "use_cases": [
-    "podcast"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / Residential - Multifamily / 51-250 / VP/Director / Operations / no-track",
+   "hold": true,
+   "queued": false
+  },
+  {
+   "slice_derived": true,
+   "record_id": "2d65fcf5-21d6-438c-8d39-9e33ad244d43",
+   "account_id": "241294fd-cef8-4610-9765-c8a88af0687a",
+   "name": "Jonathan D",
+   "email": "jonathan.d@tamresidential.com",
+   "verification": "Invalid",
+   "verified_on": "2026-09-15",
+   "slice": "Ops/L4/mentorship",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "Owner",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Residential - Multifamily"
+   ],
+   "lane": "mentorship",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/jonathanpdenton",
+   "tried_use_cases": [],
+   "campaign_ids": [],
+   "use_cases": [],
+   "segment_key": "Property Management / Residential - Multifamily / 51-250 / Owner/Founder / Executive / Owner / no-track",
    "hold": true,
    "queued": false
   },
@@ -1174,15 +1354,11 @@
     "Residential - Multifamily"
    ],
    "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/natalie-griego-8bbb564b",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964375",
-    "3964376"
-   ],
-   "use_cases": [
-    "owner-reporting",
-    "triage-escalation"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / Residential - Multifamily / 51-250 / VP/Director / Operations / no-track",
    "hold": false,
    "queued": false
@@ -1204,50 +1380,40 @@
     "Residential - Multifamily"
    ],
    "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/william-ballew-a27a44152",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964383",
-    "3964384",
-    "3964387"
-   ],
-   "use_cases": [
-    "invoice-intake",
-    "omnichannel-triage",
-    "vendor-follow-up"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / Residential - Multifamily / 51-250 / VP/Director / Maintenance / Facilities / no-track",
    "hold": false,
    "queued": false
   },
   {
    "slice_derived": true,
-   "record_id": "ab3c0d2d-7126-451f-9d68-d73e21501cec",
+   "record_id": "94738e37-593f-4aaf-9ed0-fcf3a0030bb6",
    "account_id": "241294fd-cef8-4610-9765-c8a88af0687a",
-   "name": "Lara Stoughton",
-   "email": "lara.stoughton@tamresidential.com",
+   "name": "Holly Thall",
+   "email": "holly.thall@tamresidential.com",
    "verification": "Verified",
    "verified_on": "2026-09-15",
-   "slice": "Ops/L3/podcast",
-   "function": "Ops",
-   "level": "L3",
-   "persona": "Department Head",
+   "slice": "Maintenance/L2/sales",
+   "function": "Maintenance",
+   "level": "L2",
+   "persona": "Supervisor",
    "employee_range": "51-250",
    "sub_niches": [
     "Residential - Multifamily"
    ],
-   "lane": "podcast",
-   "tried_use_cases": [
-    "pm company list"
-   ],
-   "campaign_ids": [
-    "3964400"
-   ],
-   "use_cases": [
-    "podcast"
-   ],
-   "segment_key": "Property Management / Residential - Multifamily / 51-250 / VP/Director / Operations / Podcast",
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/holly-thall",
+   "tried_use_cases": [],
+   "campaign_ids": [],
+   "use_cases": [],
+   "segment_key": "Property Management / Residential - Multifamily / 51-250 / Manager / Maintenance / Facilities / no-track",
    "hold": false,
-   "queued": false
+   "queued": true
   },
   {
    "slice_derived": false,
@@ -1267,13 +1433,11 @@
     "Residential - Multifamily"
    ],
    "lane": "podcast",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/patrick-freeze-10358931",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964398"
-   ],
-   "use_cases": [
-    "podcast"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / Residential - Multifamily+Residential - Single Family / 51-250 / Owner/Founder / Executive / Owner / Mentorship",
    "hold": false,
    "queued": false
@@ -1296,13 +1460,11 @@
     "Residential - Multifamily"
    ],
    "lane": "mentorship",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/peter-conkling-5806b676",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964405"
-   ],
-   "use_cases": [
-    "mentorship"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / Residential - Multifamily+Residential - Single Family / 51-250 / C-suite / Executive / Owner / Mentorship",
    "hold": false,
    "queued": false
@@ -1325,46 +1487,40 @@
     "Residential - Multifamily"
    ],
    "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/chelsea-lewis-648910104",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964375",
-    "3964376"
-   ],
-   "use_cases": [
-    "owner-reporting",
-    "triage-escalation"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / Residential - Multifamily+Residential - Single Family / 51-250 / VP/Director / Property Management / no-track",
    "hold": false,
    "queued": false
   },
   {
-   "slice_derived": true,
-   "record_id": "5afdec18-cead-4b91-af9c-f9dcb8d1f30d",
+   "slice_derived": false,
+   "record_id": "b58b0ede-aaa3-4735-94ef-9567a61139c3",
    "account_id": "16c6aa38-d096-4fe6-83b8-1da4ed5fa7d7",
-   "name": "S. Rigney",
-   "email": "srigney@baymgmtgroup.com",
+   "name": "Adriane DiCamillo",
+   "email": "adicamillo@baymgmtgroup.com",
    "verification": "Verified",
    "verified_on": "2026-09-15",
-   "slice": "Ops/L3/podcast",
-   "function": "Ops",
-   "level": "L3",
-   "persona": "Department Head",
+   "slice": "Leasing/L2/sales",
+   "function": "Leasing",
+   "level": "L2",
+   "persona": "Manager",
    "employee_range": "51-250",
    "sub_niches": [
     "Residential - Single Family",
     "Residential - Multifamily"
    ],
-   "lane": "podcast",
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/adriane-dicamillo-7a73b4152",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964400"
-   ],
-   "use_cases": [
-    "podcast"
-   ],
-   "segment_key": "Property Management / Residential - Multifamily+Residential - Single Family / 51-250 / VP/Director / Operations / no-track",
-   "hold": true,
+   "campaign_ids": [],
+   "use_cases": [],
+   "segment_key": "Property Management / Residential - Multifamily+Residential - Single Family / 51-250 / Manager / Leasing / no-track",
+   "hold": false,
    "queued": false
   },
   {
@@ -1382,13 +1538,11 @@
    "employee_range": "11-50",
    "sub_niches": [],
    "lane": "mentorship",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/joe-gallina-998521157",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964405"
-   ],
-   "use_cases": [
-    "mentorship"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / no-sub / 11-50 / C-suite / Executive / Owner / Mentorship",
    "hold": false,
    "queued": false
@@ -1408,13 +1562,11 @@
    "employee_range": "11-50",
    "sub_niches": [],
    "lane": "podcast",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/craig-enzenroth-849a1680",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964398"
-   ],
-   "use_cases": [
-    "podcast"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / no-sub / 11-50 / Owner/Founder / Executive / Owner / Mentorship",
    "hold": false,
    "queued": true
@@ -1434,42 +1586,12 @@
    "employee_range": "11-50",
    "sub_niches": [],
    "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/jaclyn-gullick-05178b2a5",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964375",
-    "3964376"
-   ],
-   "use_cases": [
-    "owner-reporting",
-    "triage-escalation"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / no-sub / 11-50 / VP/Director / Executive / Owner / no-track",
-   "hold": false,
-   "queued": false
-  },
-  {
-   "slice_derived": true,
-   "record_id": "70fbf108-5269-41dd-89a8-5587b2d455dc",
-   "account_id": "149f4b7f-3a64-49fd-bd66-1858f098e03c",
-   "name": "Tanesha Rayner",
-   "email": "trayner@gallinacos.com",
-   "verification": "Verified",
-   "verified_on": "2026-09-15",
-   "slice": "Leasing/L1/content",
-   "function": "Leasing",
-   "level": "L1",
-   "persona": null,
-   "employee_range": "11-50",
-   "sub_niches": [],
-   "lane": "content",
-   "tried_use_cases": [],
-   "campaign_ids": [
-    "3964413"
-   ],
-   "use_cases": [
-    "content"
-   ],
-   "segment_key": "Property Management / no-sub / 11-50 / no-seniority / Leasing / no-track",
    "hold": false,
    "queued": false
   },
@@ -1488,40 +1610,12 @@
    "employee_range": "51-250",
    "sub_niches": [],
    "lane": "podcast",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/yaakov-litvin-3536b2a",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964398"
-   ],
-   "use_cases": [
-    "podcast"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / no-sub / 51-250 / C-suite / Executive / Owner / Podcast",
-   "hold": false,
-   "queued": false
-  },
-  {
-   "slice_derived": true,
-   "record_id": "c4fac85e-a801-47c0-8fb6-87e1c05dbe32",
-   "account_id": "0a7eb53f-fe30-4533-a86f-8821a6a06eea",
-   "name": "Daniel J Schwartz",
-   "email": "daniel@aftonprop.com",
-   "verification": "Verified",
-   "verified_on": "2026-09-15",
-   "slice": "Ops/L4/mentorship",
-   "function": "Ops",
-   "level": "L4",
-   "persona": "Owner",
-   "employee_range": "51-250",
-   "sub_niches": [],
-   "lane": "mentorship",
-   "tried_use_cases": [],
-   "campaign_ids": [
-    "3964405"
-   ],
-   "use_cases": [
-    "mentorship"
-   ],
-   "segment_key": "Property Management / no-sub / 51-250 / C-suite / Operations / Mentorship",
    "hold": false,
    "queued": false
   },
@@ -1540,44 +1634,86 @@
    "employee_range": "51-250",
    "sub_niches": [],
    "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/jodi-reyes-86b349133",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964375",
-    "3964376"
-   ],
-   "use_cases": [
-    "owner-reporting",
-    "triage-escalation"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / no-sub / 51-250 / VP/Director / Operations / no-track",
    "hold": false,
    "queued": false
   },
   {
-   "slice_derived": true,
-   "record_id": "6aa4ce30-fcb8-4be1-8cf9-11d12efdcd4c",
+   "slice_derived": false,
+   "record_id": "f4e2c791-3faf-418e-a0be-487c34231dc9",
    "account_id": "0a7eb53f-fe30-4533-a86f-8821a6a06eea",
-   "name": "Ashley B",
-   "email": "ashley@aftonprop.com",
+   "name": "Michael Lopez",
+   "email": "michael@aftonprop.com",
    "verification": "Verified",
    "verified_on": "2026-09-15",
-   "slice": "Ops/L3/podcast",
-   "function": "Ops",
+   "slice": "Maintenance/L3/sales",
+   "function": "Maintenance",
    "level": "L3",
    "persona": "Department Head",
    "employee_range": "51-250",
    "sub_niches": [],
-   "lane": "podcast",
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/michael-lopez-73365246",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964400"
-   ],
-   "use_cases": [
-    "podcast"
-   ],
-   "segment_key": "Property Management / no-sub / 51-250 / VP/Director / Operations / Podcast",
+   "campaign_ids": [],
+   "use_cases": [],
+   "segment_key": "Property Management / no-sub / 51-250 / VP/Director / Maintenance / Facilities / no-track",
    "hold": false,
-   "queued": true
+   "queued": false
+  },
+  {
+   "slice_derived": true,
+   "record_id": "386263a8-64bb-4a7c-9ad8-f102ee3b807a",
+   "account_id": "0a7eb53f-fe30-4533-a86f-8821a6a06eea",
+   "name": "Luis Garcia",
+   "email": "luis@aftonprop.com",
+   "verification": "Verified",
+   "verified_on": "2026-09-15",
+   "slice": "Maintenance/L2/sales",
+   "function": "Maintenance",
+   "level": "L2",
+   "persona": "Supervisor",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/luis-garcia-aab14a1b0",
+   "tried_use_cases": [],
+   "campaign_ids": [],
+   "use_cases": [],
+   "segment_key": "Property Management / no-sub / 51-250 / Manager / Maintenance / Facilities / no-track",
+   "hold": false,
+   "queued": false
+  },
+  {
+   "slice_derived": true,
+   "record_id": "ae81a59d-6c22-40d0-a58a-02fd595c3bc2",
+   "account_id": "0a7eb53f-fe30-4533-a86f-8821a6a06eea",
+   "name": "Johnathan Wilson",
+   "email": "jwilson@aftonprop.com",
+   "verification": "Verified",
+   "verified_on": "2026-09-15",
+   "slice": "Maintenance/L1/content",
+   "function": "Maintenance",
+   "level": "L1",
+   "persona": null,
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "lane": "content",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/johnathan-wilson-365b71196",
+   "tried_use_cases": [],
+   "campaign_ids": [],
+   "use_cases": [],
+   "segment_key": "Property Management / no-sub / 51-250 / IC / Maintenance / Facilities / no-track",
+   "hold": false,
+   "queued": false
   },
   {
    "slice_derived": true,
@@ -1596,6 +1732,8 @@
     "Commercial / Retail"
    ],
    "lane": "podcast",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/danoster",
    "tried_use_cases": [],
    "campaign_ids": [],
    "use_cases": [],
@@ -1620,6 +1758,8 @@
     "Commercial / Retail"
    ],
    "lane": "mentorship",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/brian-egan-3b9baa3",
    "tried_use_cases": [],
    "campaign_ids": [],
    "use_cases": [],
@@ -1644,35 +1784,13 @@
     "Commercial / Retail"
    ],
    "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/kelly-bland-aa10407",
    "tried_use_cases": [],
    "campaign_ids": [],
    "use_cases": [],
    "segment_key": "Property Management+Real Estate Brokerage / Commercial / Retail / 11-50 / VP/Director / Executive / Owner / no-track",
    "hold": false,
-   "queued": false
-  },
-  {
-   "slice_derived": true,
-   "record_id": "abafc2d6-b250-4a18-ae7d-4c2cef9edb4b",
-   "account_id": "00d2c4d1-2845-43bf-a360-22fc92ef0d24",
-   "name": "Anthony Machabee",
-   "email": "tmachabee@naialliance.com",
-   "verification": "Verified",
-   "verified_on": "2026-09-15",
-   "slice": "Ops/L3/podcast",
-   "function": "Ops",
-   "level": "L3",
-   "persona": "Department Head",
-   "employee_range": "11-50",
-   "sub_niches": [
-    "Commercial / Retail"
-   ],
-   "lane": "podcast",
-   "tried_use_cases": [],
-   "campaign_ids": [],
-   "use_cases": [],
-   "segment_key": "Property Management+Real Estate Brokerage / Commercial / Retail / 11-50 / VP/Director / Executive / Owner / no-track",
-   "hold": true,
    "queued": false
   },
   {
@@ -1692,16 +1810,40 @@
     "PM - General"
    ],
    "lane": "podcast",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/george-york-ccim-7662431",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964398"
-   ],
-   "use_cases": [
-    "podcast"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management+Real Estate Brokerage / PM - General / 51-250 / C-suite / Executive / Owner / Podcast",
    "hold": false,
    "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "a475feca-2a83-4f83-860e-f9afdf5c92df",
+   "account_id": "0da54f38-dca5-4aa2-b909-0967eb8f32e5",
+   "name": "Andrew Barbas",
+   "email": "",
+   "verification": null,
+   "verified_on": null,
+   "slice": "Ops/L4/mentorship",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "Owner",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "PM - General"
+   ],
+   "lane": "mentorship",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/andrewbarbas",
+   "tried_use_cases": [],
+   "campaign_ids": [],
+   "use_cases": [],
+   "segment_key": "Property Management+Real Estate Brokerage / PM - General / 51-250 / Owner/Founder / Executive / Owner / no-track",
+   "hold": true,
+   "queued": false
   },
   {
    "slice_derived": false,
@@ -1720,17 +1862,11 @@
     "PM - General"
    ],
    "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/kip-mclaurin-09465652",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964383",
-    "3964384",
-    "3964387"
-   ],
-   "use_cases": [
-    "invoice-intake",
-    "omnichannel-triage",
-    "vendor-follow-up"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management+Real Estate Brokerage / PM - General / 51-250 / VP/Director / Maintenance / Facilities / no-track",
    "hold": false,
    "queued": false
@@ -1752,17 +1888,11 @@
     "PM - General"
    ],
    "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/peter-pace-sior-00651012",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964378",
-    "3964380",
-    "3964381"
-   ],
-   "use_cases": [
-    "applicant-screening",
-    "owner-report",
-    "speed-to-lead"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management+Real Estate Brokerage / PM - General / 51-250 / VP/Director / Leasing / no-track",
    "hold": false,
    "queued": false
@@ -1784,15 +1914,11 @@
     "PM - General"
    ],
    "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/john-kerr-3a3763a",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964375",
-    "3964376"
-   ],
-   "use_cases": [
-    "owner-reporting",
-    "triage-escalation"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management+Real Estate Brokerage / PM - General / 51-250 / VP/Director / Executive / Owner / no-track",
    "hold": false,
    "queued": false
@@ -1814,6 +1940,8 @@
     "Commercial / Retail"
    ],
    "lane": "mentorship",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/benclaybaker",
    "tried_use_cases": [],
    "campaign_ids": [],
    "use_cases": [],
@@ -1838,6 +1966,8 @@
     "Commercial / Retail"
    ],
    "lane": "podcast",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/devinmcclendon",
    "tried_use_cases": [],
    "campaign_ids": [],
    "use_cases": [],
@@ -1862,35 +1992,13 @@
     "Commercial / Retail"
    ],
    "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/john-melville-0ba7771b",
    "tried_use_cases": [],
    "campaign_ids": [],
    "use_cases": [],
    "segment_key": "Property Management+Real Estate Brokerage / Commercial / Retail / 11-50 / VP/Director / Property Management / no-track",
    "hold": false,
-   "queued": false
-  },
-  {
-   "slice_derived": true,
-   "record_id": "53288198-864d-4cae-a235-5482dc7dd656",
-   "account_id": "2077f5fd-b4a0-4778-a990-68f30feb1cfd",
-   "name": "William Hackford",
-   "email": "bhackford@nainashville.com",
-   "verification": "Verified",
-   "verified_on": "2026-09-15",
-   "slice": "Ops/L3/podcast",
-   "function": "Ops",
-   "level": "L3",
-   "persona": "Department Head",
-   "employee_range": "11-50",
-   "sub_niches": [
-    "Commercial / Retail"
-   ],
-   "lane": "podcast",
-   "tried_use_cases": [],
-   "campaign_ids": [],
-   "use_cases": [],
-   "segment_key": "Property Management+Real Estate Brokerage / Commercial / Retail / 11-50 / VP/Director / Executive / Owner / no-track",
-   "hold": true,
    "queued": false
   },
   {
@@ -1910,15 +2018,13 @@
     "PM - General"
    ],
    "lane": "podcast",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/adamifshin",
    "tried_use_cases": [
     "commercial pm list"
    ],
-   "campaign_ids": [
-    "3964398"
-   ],
-   "use_cases": [
-    "podcast"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / PM - General / 51-250 / C-suite / Executive / Owner / Podcast",
    "hold": false,
    "queued": false
@@ -1940,13 +2046,11 @@
     "PM - General"
    ],
    "lane": "mentorship",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/jonathan-wigser-715a4",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964405"
-   ],
-   "use_cases": [
-    "mentorship"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / PM - General / 51-250 / VP/Director / Executive / Owner / Mentorship",
    "hold": false,
    "queued": true
@@ -1968,15 +2072,11 @@
     "PM - General"
    ],
    "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/basil-donnelly-ny-581407142",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964375",
-    "3964376"
-   ],
-   "use_cases": [
-    "owner-reporting",
-    "triage-escalation"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / PM - General / 51-250 / VP/Director / Executive / Owner / no-track",
    "hold": false,
    "queued": false
@@ -1998,18 +2098,38 @@
     "PM - General"
    ],
    "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/zach-steinberg-6413162a",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964378",
-    "3964380",
-    "3964381"
-   ],
-   "use_cases": [
-    "applicant-screening",
-    "owner-report",
-    "speed-to-lead"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / PM - General / 51-250 / VP/Director / Leasing / no-track",
+   "hold": false,
+   "queued": false
+  },
+  {
+   "slice_derived": false,
+   "record_id": "6d82a896-067a-4bf1-a18a-87acfd525d28",
+   "account_id": "17224b3e-51b3-449b-8b09-828ccfa6dfe0",
+   "name": "Kyle Hopkins",
+   "email": "khopkins@dlcmgmt.com",
+   "verification": "Verified",
+   "verified_on": "2026-09-15",
+   "slice": "Ops/L2/sales",
+   "function": "Ops",
+   "level": "L2",
+   "persona": "Manager",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "PM - General"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": null,
+   "tried_use_cases": [],
+   "campaign_ids": [],
+   "use_cases": [],
+   "segment_key": "Property Management / PM - General / 51-250 / Manager / Property Management / no-track",
    "hold": false,
    "queued": false
   },
@@ -2030,13 +2150,11 @@
     "Third-party PM"
    ],
    "lane": "podcast",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/mike-sullivan-05040213",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964398"
-   ],
-   "use_cases": [
-    "podcast"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / Third-party PM / 51-250 / Owner/Founder / Executive / Owner / no-track",
    "hold": true,
    "queued": false
@@ -2058,13 +2176,11 @@
     "Third-party PM"
    ],
    "lane": "mentorship",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/pnpinc",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964405"
-   ],
-   "use_cases": [
-    "mentorship"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / Third-party PM / 51-250 / Owner/Founder / Executive / Owner / no-track",
    "hold": true,
    "queued": false
@@ -2086,15 +2202,11 @@
     "Third-party PM"
    ],
    "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/karri-seeds-b0773322",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964375",
-    "3964376"
-   ],
-   "use_cases": [
-    "owner-reporting",
-    "triage-escalation"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / Third-party PM / 51-250 / VP/Director / Operations / no-track",
    "hold": false,
    "queued": false
@@ -2116,15 +2228,11 @@
     "Third-party PM"
    ],
    "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/nicole-henry-0ba63a107",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964389",
-    "3964390"
-   ],
-   "use_cases": [
-    "owner-reporting",
-    "triage-escalation"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / Third-party PM / 51-250 / Manager / Property Management / no-track",
    "hold": false,
    "queued": true
@@ -2146,13 +2254,11 @@
     "Owner-operator"
    ],
    "lane": "podcast",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/stephanie-berman-eisenberg",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964398"
-   ],
-   "use_cases": [
-    "podcast"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / Owner-operator / 51-250 / C-suite / Executive / Owner / Podcast",
    "hold": false,
    "queued": true
@@ -2174,13 +2280,11 @@
     "Owner-operator"
    ],
    "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/salvatore~russo",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964376"
-   ],
-   "use_cases": [
-    "triage-escalation"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / Owner-operator / 51-250 / VP/Director / Property Management / no-track",
    "hold": false,
    "queued": false
@@ -2202,15 +2306,11 @@
     "Owner-operator"
    ],
    "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/terrance-leftridge-ucs",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964389",
-    "3964390"
-   ],
-   "use_cases": [
-    "owner-reporting",
-    "triage-escalation"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / Owner-operator / 51-250 / Manager / Property Management / no-track",
    "hold": false,
    "queued": false
@@ -2232,13 +2332,11 @@
     "Owner-operator"
    ],
    "lane": "content",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/josh-kremer-7a49b728",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964411"
-   ],
-   "use_cases": [
-    "content"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / Owner-operator / 51-250 / IC / Property Management / no-track",
    "hold": false,
    "queued": false
@@ -2260,13 +2358,11 @@
     "Owner-operator"
    ],
    "lane": "mentorship",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/robertkoelbel",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964405"
-   ],
-   "use_cases": [
-    "mentorship"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / Owner-operator / 11-50 / Owner/Founder / Executive / Owner / Mentorship",
    "hold": false,
    "queued": true
@@ -2288,13 +2384,11 @@
     "Owner-operator"
    ],
    "lane": "podcast",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/carl-koelbel-6a91885",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964398"
-   ],
-   "use_cases": [
-    "podcast"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / Owner-operator / 11-50 / C-suite / Executive / Owner / Podcast",
    "hold": false,
    "queued": false
@@ -2316,44 +2410,66 @@
     "Owner-operator"
    ],
    "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/luke-cannon-a1a5b31a",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964376"
-   ],
-   "use_cases": [
-    "triage-escalation"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / Owner-operator / 11-50 / VP/Director / Executive / Owner / no-track",
    "hold": false,
    "queued": true
   },
   {
    "slice_derived": true,
-   "record_id": "a3df79f7-4702-4125-85ec-a91c2ab08832",
-   "account_id": "1f2559af-83c2-4df2-94f7-fb8c69e7760c",
-   "name": "Dean Koelbel",
-   "email": "dkoelbel@koelbelco.com",
-   "verification": "Verified",
-   "verified_on": "2026-09-15",
-   "slice": "Ops/L3/podcast",
+   "record_id": "6e8b0802-d655-4739-8306-1ee423991780",
+   "account_id": "25a6cc8b-a33d-43cd-b253-d6f7ca116644",
+   "name": "Ari Lund",
+   "email": "",
+   "verification": null,
+   "verified_on": null,
+   "slice": "Ops/L4/podcast",
    "function": "Ops",
-   "level": "L3",
-   "persona": "Department Head",
+   "level": "L4",
+   "persona": "Owner",
    "employee_range": "11-50",
    "sub_niches": [
-    "Owner-operator"
+    "Third-party PM"
    ],
    "lane": "podcast",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/ari-lund-1718a5147",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964400"
+   "campaign_ids": [],
+   "use_cases": [],
+   "segment_key": "Property Management / Third-party PM / 11-50 / C-suite / Operations / no-track",
+   "hold": true,
+   "queued": false
+  },
+  {
+   "slice_derived": true,
+   "record_id": "9a4ac139-b57d-433f-a938-9af4eb25102d",
+   "account_id": "25a6cc8b-a33d-43cd-b253-d6f7ca116644",
+   "name": "Rodd Schifferdecker",
+   "email": "",
+   "verification": null,
+   "verified_on": null,
+   "slice": "Ops/L4/mentorship",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "Owner",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
    ],
-   "use_cases": [
-    "podcast"
-   ],
-   "segment_key": "Property Management / Owner-operator / 11-50 / VP/Director / Executive / Owner / Podcast",
-   "hold": false,
-   "queued": true
+   "lane": "mentorship",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/rodd-schifferdecker-bba73815",
+   "tried_use_cases": [],
+   "campaign_ids": [],
+   "use_cases": [],
+   "segment_key": "Property Management / Third-party PM / 11-50 / Owner/Founder / Executive / Owner / no-track",
+   "hold": true,
+   "queued": false
   },
   {
    "slice_derived": true,
@@ -2372,78 +2488,14 @@
     "Third-party PM"
    ],
    "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/nick-guadagnino-01120217b",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964375",
-    "3964376"
-   ],
-   "use_cases": [
-    "owner-reporting",
-    "triage-escalation"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / Third-party PM / 11-50 / Manager / Property Management / no-track",
    "hold": false,
    "queued": false
-  },
-  {
-   "slice_derived": true,
-   "record_id": "6eaac61c-ae75-4b63-8f5c-ef1df6e99694",
-   "account_id": "25a6cc8b-a33d-43cd-b253-d6f7ca116644",
-   "name": "Mike Jeppson",
-   "email": "mike@specialized247.com",
-   "verification": "Verified",
-   "verified_on": "2026-09-15",
-   "slice": "Ops/L3/podcast",
-   "function": "Ops",
-   "level": "L3",
-   "persona": "Department Head",
-   "employee_range": "11-50",
-   "sub_niches": [
-    "Third-party PM"
-   ],
-   "lane": "podcast",
-   "tried_use_cases": [],
-   "campaign_ids": [
-    "3964400"
-   ],
-   "use_cases": [
-    "podcast"
-   ],
-   "segment_key": "Property Management / Third-party PM / 11-50 / VP/Director / Executive / Owner / Podcast",
-   "hold": false,
-   "queued": true
-  },
-  {
-   "slice_derived": true,
-   "record_id": "78767e6c-e5f9-4fde-b89b-55626f0b2e24",
-   "account_id": "25a6cc8b-a33d-43cd-b253-d6f7ca116644",
-   "name": "Stewart Hoy",
-   "email": "stewart@specialized247.com",
-   "verification": "Verified",
-   "verified_on": "2026-09-15",
-   "slice": "Leasing/L2/sales",
-   "function": "Leasing",
-   "level": "L2",
-   "persona": "Manager",
-   "employee_range": "11-50",
-   "sub_niches": [
-    "Third-party PM"
-   ],
-   "lane": "sales",
-   "tried_use_cases": [],
-   "campaign_ids": [
-    "3964392",
-    "3964393",
-    "3964394"
-   ],
-   "use_cases": [
-    "applicant-screening",
-    "owner-report",
-    "speed-to-lead"
-   ],
-   "segment_key": "Property Management / Third-party PM / 11-50 / Manager / Leasing / no-track",
-   "hold": false,
-   "queued": true
   },
   {
    "slice_derived": true,
@@ -2462,17 +2514,11 @@
     "Third-party PM"
    ],
    "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/seantel-hopkins-225a1a2a3",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964395",
-    "3964396",
-    "3964397"
-   ],
-   "use_cases": [
-    "invoice-intake",
-    "omnichannel-triage",
-    "vendor-follow-up"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / Third-party PM / 11-50 / Manager / Maintenance / Facilities / no-track",
    "hold": false,
    "queued": false
@@ -2494,13 +2540,11 @@
     "Residential - Multifamily"
    ],
    "lane": "mentorship",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/clint-thomas-1a2a2564",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964405"
-   ],
-   "use_cases": [
-    "mentorship"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / Residential - Multifamily / 51-250 / VP/Director / Executive / Owner / Mentorship",
    "hold": false,
    "queued": false
@@ -2522,13 +2566,11 @@
     "Residential - Multifamily"
    ],
    "lane": "podcast",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/darren-williams-7b76ba12",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964398"
-   ],
-   "use_cases": [
-    "podcast"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / Residential - Multifamily / 51-250 / Owner/Founder / Executive / Owner / Mentorship",
    "hold": false,
    "queued": false
@@ -2550,45 +2592,39 @@
     "Residential - Multifamily"
    ],
    "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/heather-richardson-603b9bbb",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964375",
-    "3964376"
-   ],
-   "use_cases": [
-    "owner-reporting",
-    "triage-escalation"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / Residential - Multifamily / 51-250 / VP/Director / Operations / no-track",
    "hold": false,
    "queued": false
   },
   {
    "slice_derived": true,
-   "record_id": "5fe35882-af0c-45b4-9204-43a87820c555",
+   "record_id": "cb10e595-c7f0-4f5d-962a-153cc431d896",
    "account_id": "0168202b-6c7c-40c8-bac7-c30beabc3cd7",
-   "name": "Cara Horn",
-   "email": "chorn@porticopm.com",
+   "name": "Joshua Wauchek",
+   "email": "jwauchek@porticopm.com",
    "verification": "Verified",
    "verified_on": "2026-09-15",
-   "slice": "Ops/L3/podcast",
-   "function": "Ops",
-   "level": "L3",
-   "persona": "Department Head",
+   "slice": "Maintenance/L2/sales",
+   "function": "Maintenance",
+   "level": "L2",
+   "persona": "Supervisor",
    "employee_range": "51-250",
    "sub_niches": [
     "Residential - Multifamily"
    ],
-   "lane": "podcast",
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/joshua-wauchek-6a95aa232",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964400"
-   ],
-   "use_cases": [
-    "podcast"
-   ],
-   "segment_key": "Property Management / Residential - Multifamily / 51-250 / VP/Director / Executive / Owner / no-track",
-   "hold": true,
+   "campaign_ids": [],
+   "use_cases": [],
+   "segment_key": "Property Management / Residential - Multifamily / 51-250 / Manager / Maintenance / Facilities / no-track",
+   "hold": false,
    "queued": false
   },
   {
@@ -2608,13 +2644,11 @@
     "PM - General"
    ],
    "lane": "podcast",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/bill-bisanz-358608",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964398"
-   ],
-   "use_cases": [
-    "podcast"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / PM - General / 51-250 / C-suite / Executive / Owner / Podcast",
    "hold": false,
    "queued": false
@@ -2636,13 +2670,11 @@
     "PM - General"
    ],
    "lane": "mentorship",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/eric-omdahl-9667a749",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964405"
-   ],
-   "use_cases": [
-    "mentorship"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / PM - General / 51-250 / Owner/Founder / Executive / Owner / Mentorship",
    "hold": false,
    "queued": false
@@ -2664,17 +2696,11 @@
     "PM - General"
    ],
    "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/christie-luttio-991585233",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964378",
-    "3964380",
-    "3964381"
-   ],
-   "use_cases": [
-    "applicant-screening",
-    "owner-report",
-    "speed-to-lead"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / PM - General / 51-250 / VP/Director / Leasing / no-track",
    "hold": false,
    "queued": false
@@ -2696,16 +2722,38 @@
     "PM - General"
    ],
    "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/rafael-sabio-30a26247",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964375",
-    "3964376"
-   ],
-   "use_cases": [
-    "owner-reporting",
-    "triage-escalation"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / PM - General / 51-250 / VP/Director / Operations / no-track",
+   "hold": false,
+   "queued": false
+  },
+  {
+   "slice_derived": false,
+   "record_id": "462d1059-0c73-4297-a007-71cd76dbf448",
+   "account_id": "0945a071-371b-41d5-8a09-cf708493dc3b",
+   "name": "Sharon Hernandez",
+   "email": "shernandez@reeapartments.com",
+   "verification": "Verified",
+   "verified_on": "2026-09-15",
+   "slice": "Ops/L2/sales",
+   "function": "Ops",
+   "level": "L2",
+   "persona": "Manager",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "PM - General"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/sharon-hernandez-ba557294",
+   "tried_use_cases": [],
+   "campaign_ids": [],
+   "use_cases": [],
+   "segment_key": "Property Management / PM - General / 51-250 / Manager / Property Management / no-track",
    "hold": false,
    "queued": false
   },
@@ -2726,6 +2774,8 @@
     "Short-Term Rental"
    ],
    "lane": "podcast",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/annah-petty-886bb490",
    "tried_use_cases": [
     "pm company list"
    ],
@@ -2752,35 +2802,13 @@
     "Short-Term Rental"
    ],
    "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/molly-lapachinsky-62a84022a",
    "tried_use_cases": [],
    "campaign_ids": [],
    "use_cases": [],
    "segment_key": "Property Management / Short-Term Rental / 11-50 / Manager / Operations / no-track",
    "hold": false,
-   "queued": true
-  },
-  {
-   "slice_derived": true,
-   "record_id": "e1792f89-b420-454f-9fee-f105c8925a86",
-   "account_id": "08ed539b-a691-4033-b01f-525acf2d020e",
-   "name": "Morgan V",
-   "email": "morgan@surforsound.com",
-   "verification": "Verified",
-   "verified_on": "2026-09-15",
-   "slice": "Ops/L3/podcast",
-   "function": "Ops",
-   "level": "L3",
-   "persona": "Department Head",
-   "employee_range": "11-50",
-   "sub_niches": [
-    "Short-Term Rental"
-   ],
-   "lane": "podcast",
-   "tried_use_cases": [],
-   "campaign_ids": [],
-   "use_cases": [],
-   "segment_key": "Property Management / Short-Term Rental / 11-50 / VP/Director / Operations / no-track",
-   "hold": true,
    "queued": true
   },
   {
@@ -2800,18 +2828,40 @@
     "Short-Term Rental"
    ],
    "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/istvan-undefined-a92251304",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964389",
-    "3964390"
-   ],
-   "use_cases": [
-    "owner-reporting",
-    "triage-escalation"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / Short-Term Rental / 11-50 / Manager / Operations / no-track",
    "hold": false,
    "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "b582753f-9c7f-4bd1-b1f2-67e81d07f86d",
+   "account_id": "08ed539b-a691-4033-b01f-525acf2d020e",
+   "name": "Leigh Uithoven",
+   "email": "",
+   "verification": null,
+   "verified_on": null,
+   "slice": "Ops/L2/content",
+   "function": "Ops",
+   "level": "L2",
+   "persona": "Manager",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Short-Term Rental"
+   ],
+   "lane": "content",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/leigh-uithoven-b4b1b429",
+   "tried_use_cases": [],
+   "campaign_ids": [],
+   "use_cases": [],
+   "segment_key": "Property Management / Short-Term Rental / 11-50 / Manager / Operations / no-track",
+   "hold": false,
+   "queued": false
   },
   {
    "slice_derived": true,
@@ -2819,37 +2869,6 @@
    "account_id": "0d51b941-9c24-48cb-912b-b189805adbf8",
    "name": "Maria Polizzano Whitford",
    "email": "maria@lbpm.com",
-   "verification": "Verified",
-   "verified_on": "2026-09-15",
-   "slice": "Ops/L4/podcast",
-   "function": "Ops",
-   "level": "L4",
-   "persona": "Owner",
-   "employee_range": "51-250",
-   "sub_niches": [
-    "Residential - Multifamily",
-    "HOA / Community Association",
-    "Commercial / Retail",
-    "Residential - Single Family"
-   ],
-   "lane": "podcast",
-   "tried_use_cases": [],
-   "campaign_ids": [
-    "3964398"
-   ],
-   "use_cases": [
-    "podcast"
-   ],
-   "segment_key": "Property Management / Commercial / Retail+HOA / Community Association+Residential - Multifamily+Residential - Single Family / 51-250 / no-seniority / Executive / Owner / Podcast",
-   "hold": false,
-   "queued": false
-  },
-  {
-   "slice_derived": false,
-   "record_id": "4a373773-b5f8-4be9-8230-48ee1761b2cc",
-   "account_id": "0d51b941-9c24-48cb-912b-b189805adbf8",
-   "name": "Bernstein te Gregg",
-   "email": "gregg@lbpm.com",
    "verification": "Verified",
    "verified_on": "2026-09-15",
    "slice": "Ops/L4/mentorship",
@@ -2864,17 +2883,42 @@
     "Residential - Single Family"
    ],
    "lane": "mentorship",
-   "tried_use_cases": [
-    "commercial pm list"
-   ],
-   "campaign_ids": [
-    "3964405"
-   ],
-   "use_cases": [
-    "mentorship"
-   ],
-   "segment_key": "Property Management / Commercial / Retail+HOA / Community Association+Residential - Multifamily+Residential - Single Family / 51-250 / Owner/Founder / Executive / Owner / Mentorship",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/maria-polizzano-whitford-0952988",
+   "tried_use_cases": [],
+   "campaign_ids": [],
+   "use_cases": [],
+   "segment_key": "Property Management / Commercial / Retail+HOA / Community Association+Residential - Multifamily+Residential - Single Family / 51-250 / no-seniority / Executive / Owner / Podcast",
    "hold": false,
+   "queued": false
+  },
+  {
+   "slice_derived": false,
+   "record_id": "f3309936-174a-40fb-924d-b60138ffef24",
+   "account_id": "0d51b941-9c24-48cb-912b-b189805adbf8",
+   "name": "Brandon Stein",
+   "email": "bstein@lbpm.com",
+   "verification": "Verified",
+   "verified_on": "2026-09-15",
+   "slice": "Ops/L4/podcast",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "Owner",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Residential - Multifamily",
+    "HOA / Community Association",
+    "Commercial / Retail",
+    "Residential - Single Family"
+   ],
+   "lane": "podcast",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/brandon-stein-5885604",
+   "tried_use_cases": [],
+   "campaign_ids": [],
+   "use_cases": [],
+   "segment_key": "Property Management / Commercial / Retail+HOA / Community Association+Residential - Multifamily+Residential - Single Family / 51-250 / Owner/Founder / Executive / Owner / no-track",
+   "hold": true,
    "queued": false
   },
   {
@@ -2897,29 +2941,25 @@
     "Residential - Single Family"
    ],
    "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/janice-eisenberg-96828b69",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964375",
-    "3964376"
-   ],
-   "use_cases": [
-    "owner-reporting",
-    "triage-escalation"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / Commercial / Retail+HOA / Community Association+Residential - Multifamily+Residential - Single Family / 51-250 / VP/Director / Executive / Owner / no-track",
    "hold": false,
    "queued": false
   },
   {
-   "slice_derived": true,
-   "record_id": "90040ba4-7812-458d-9807-5aae5da0f6b2",
+   "slice_derived": false,
+   "record_id": "b9e0be31-8d8b-45aa-ba3e-4203f6412eb7",
    "account_id": "0d51b941-9c24-48cb-912b-b189805adbf8",
-   "name": "Tanner Appel",
-   "email": "tappel@lbpm.com",
+   "name": "Umang Bhakta",
+   "email": "umang@lbpm.com",
    "verification": "Verified",
    "verified_on": "2026-09-15",
-   "slice": "Ops/L3/podcast",
-   "function": "Ops",
+   "slice": "Leasing/L3/sales",
+   "function": "Leasing",
    "level": "L3",
    "persona": "Department Head",
    "employee_range": "51-250",
@@ -2929,16 +2969,43 @@
     "Commercial / Retail",
     "Residential - Single Family"
    ],
-   "lane": "podcast",
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/umangbhakta",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964400"
+   "campaign_ids": [],
+   "use_cases": [],
+   "segment_key": "Property Management / Commercial / Retail+HOA / Community Association+Residential - Multifamily+Residential - Single Family / 51-250 / VP/Director / Leasing / no-track",
+   "hold": false,
+   "queued": false
+  },
+  {
+   "slice_derived": true,
+   "record_id": "ea438b24-0bf1-4747-a108-f3f334697b86",
+   "account_id": "0d51b941-9c24-48cb-912b-b189805adbf8",
+   "name": "Adam Rubenstein",
+   "email": "arubenstein@lbpm.com",
+   "verification": "Verified",
+   "verified_on": "2026-09-15",
+   "slice": "Ops/L2/content",
+   "function": "Ops",
+   "level": "L2",
+   "persona": "Manager",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Residential - Multifamily",
+    "HOA / Community Association",
+    "Commercial / Retail",
+    "Residential - Single Family"
    ],
-   "use_cases": [
-    "podcast"
-   ],
-   "segment_key": "Property Management / Commercial / Retail+HOA / Community Association+Residential - Multifamily+Residential - Single Family / 51-250 / Manager / Operations / no-track",
-   "hold": true,
+   "lane": "content",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/adamscottrubenstein",
+   "tried_use_cases": [],
+   "campaign_ids": [],
+   "use_cases": [],
+   "segment_key": "Property Management / Commercial / Retail+HOA / Community Association+Residential - Multifamily+Residential - Single Family / 51-250 / Manager / Property Management / no-track",
+   "hold": false,
    "queued": false
   },
   {
@@ -2958,6 +3025,8 @@
     "Short-Term Rental"
    ],
    "lane": "podcast",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/alex-manville-hales",
    "tried_use_cases": [],
    "campaign_ids": [],
    "use_cases": [],
@@ -2982,6 +3051,8 @@
     "Short-Term Rental"
    ],
    "lane": "mentorship",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/jamesjenkinsyates",
    "tried_use_cases": [
     "pm company list"
    ],
@@ -3008,6 +3079,8 @@
     "Short-Term Rental"
    ],
    "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/anna-bachyla-771524228",
    "tried_use_cases": [],
    "campaign_ids": [],
    "use_cases": [],
@@ -3032,15 +3105,37 @@
     "Short-Term Rental"
    ],
    "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/margueritegertenbach",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964389",
-    "3964390"
+   "campaign_ids": [],
+   "use_cases": [],
+   "segment_key": "Property Management / Short-Term Rental / 51-250 / Owner/Founder / Executive / Owner / no-track",
+   "hold": false,
+   "queued": false
+  },
+  {
+   "slice_derived": true,
+   "record_id": "556b25ed-ab44-45f1-826a-524cc24f3881",
+   "account_id": "14e9b088-e1c3-4b95-b5a3-d99f2333d6ac",
+   "name": "Mignon S",
+   "email": "mignon@houst.com",
+   "verification": "Verified",
+   "verified_on": "2026-09-15",
+   "slice": "Ops/L2/content",
+   "function": "Ops",
+   "level": "L2",
+   "persona": "Manager",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Short-Term Rental"
    ],
-   "use_cases": [
-    "owner-reporting",
-    "triage-escalation"
-   ],
+   "lane": "content",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/mien-scan",
+   "tried_use_cases": [],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / Short-Term Rental / 51-250 / Owner/Founder / Executive / Owner / no-track",
    "hold": false,
    "queued": false
@@ -3062,13 +3157,11 @@
     "PM - General"
    ],
    "lane": "mentorship",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/zachary-pollack-70568631",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964405"
-   ],
-   "use_cases": [
-    "mentorship"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / PM - General / 11-50 / C-suite / Executive / Owner / Mentorship",
    "hold": false,
    "queued": false
@@ -3090,13 +3183,11 @@
     "PM - General"
    ],
    "lane": "podcast",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/jim-stoller-25358a3",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964398"
-   ],
-   "use_cases": [
-    "podcast"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / PM - General / 11-50 / C-suite / Executive / Owner / Podcast",
    "hold": false,
    "queued": true
@@ -3118,44 +3209,38 @@
     "PM - General"
    ],
    "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/nicholas-bruno9",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964375",
-    "3964376"
-   ],
-   "use_cases": [
-    "owner-reporting",
-    "triage-escalation"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / PM - General / 11-50 / VP/Director / Operations / no-track",
    "hold": false,
    "queued": true
   },
   {
    "slice_derived": true,
-   "record_id": "576ebbc7-96c1-437b-b17e-65fa89725380",
+   "record_id": "7598584d-e90f-4af0-9376-7391e6e8652e",
    "account_id": "1fc2994f-7872-49ec-a439-e09f03d42877",
-   "name": "Margo Smith",
-   "email": "margo@buildinggroup.com",
-   "verification": "Verified",
-   "verified_on": "2026-09-15",
-   "slice": "Ops/L3/podcast",
+   "name": "Ian Vandawalker",
+   "email": "",
+   "verification": null,
+   "verified_on": null,
+   "slice": "Ops/L2/content",
    "function": "Ops",
-   "level": "L3",
-   "persona": "Department Head",
+   "level": "L2",
+   "persona": "Manager",
    "employee_range": "11-50",
    "sub_niches": [
     "PM - General"
    ],
-   "lane": "podcast",
+   "lane": "content",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/ian-vandawalker-30422419",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964400"
-   ],
-   "use_cases": [
-    "podcast"
-   ],
-   "segment_key": "Property Management / PM - General / 11-50 / VP/Director / Executive / Owner / Podcast",
+   "campaign_ids": [],
+   "use_cases": [],
+   "segment_key": "Property Management / PM - General / 11-50 / Manager / Operations / no-track",
    "hold": false,
    "queued": false
   },
@@ -3174,13 +3259,11 @@
    "employee_range": "11-50",
    "sub_niches": [],
    "lane": "podcast",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/bruce-panczner-2849aba",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964398"
-   ],
-   "use_cases": [
-    "podcast"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / no-sub / 11-50 / Owner/Founder / Executive / Owner / Podcast",
    "hold": false,
    "queued": false
@@ -3200,17 +3283,11 @@
    "employee_range": "11-50",
    "sub_niches": [],
    "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/jeanie-karczeski-zaplitny-a277a1126",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964378",
-    "3964380",
-    "3964381"
-   ],
-   "use_cases": [
-    "applicant-screening",
-    "owner-report",
-    "speed-to-lead"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / no-sub / 11-50 / VP/Director / Leasing / no-track",
    "hold": false,
    "queued": false
@@ -3230,42 +3307,84 @@
    "employee_range": "11-50",
    "sub_niches": [],
    "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/melissa-zaleski-06535088",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964375",
-    "3964376"
-   ],
-   "use_cases": [
-    "owner-reporting",
-    "triage-escalation"
-   ],
+   "campaign_ids": [],
+   "use_cases": [],
    "segment_key": "Property Management / no-sub / 11-50 / VP/Director / Operations / no-track",
    "hold": false,
    "queued": false
   },
   {
-   "slice_derived": true,
-   "record_id": "f15cf409-d6f2-4dc7-a687-c97ebf0b3282",
+   "slice_derived": false,
+   "record_id": "07b49819-dc4e-489e-ab53-54c6cc30ac64",
    "account_id": "102fb5fe-beed-4eb3-920f-02f8f3610e4c",
-   "name": "Laci Nackord",
-   "email": "lnackord@paradisemanagement.net",
+   "name": "Jody Perlman",
+   "email": "jperlman@paradisemanagement.net",
    "verification": "Verified",
    "verified_on": "2026-09-15",
-   "slice": "Ops/L3/podcast",
+   "slice": "Ops/L2/sales",
    "function": "Ops",
-   "level": "L3",
-   "persona": "Department Head",
+   "level": "L2",
+   "persona": "Manager",
    "employee_range": "11-50",
    "sub_niches": [],
-   "lane": "podcast",
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/jody-perlman-08321936",
    "tried_use_cases": [],
-   "campaign_ids": [
-    "3964400"
-   ],
-   "use_cases": [
-    "podcast"
-   ],
-   "segment_key": "Property Management / no-sub / 11-50 / VP/Director / Operations / Podcast",
+   "campaign_ids": [],
+   "use_cases": [],
+   "segment_key": "Property Management / no-sub / 11-50 / Manager / Property Management / no-track",
+   "hold": false,
+   "queued": false
+  },
+  {
+   "slice_derived": true,
+   "record_id": "860afd2f-ff01-4205-80cc-b948954b2b24",
+   "account_id": "102fb5fe-beed-4eb3-920f-02f8f3610e4c",
+   "name": "Curt Phiel",
+   "email": "",
+   "verification": null,
+   "verified_on": null,
+   "slice": "Ops/L2/content",
+   "function": "Ops",
+   "level": "L2",
+   "persona": "Manager",
+   "employee_range": "11-50",
+   "sub_niches": [],
+   "lane": "content",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/curt-phiel-9a347a98",
+   "tried_use_cases": [],
+   "campaign_ids": [],
+   "use_cases": [],
+   "segment_key": "Property Management / no-sub / 11-50 / Manager / Property Management / no-track",
+   "hold": false,
+   "queued": false
+  },
+  {
+   "slice_derived": true,
+   "record_id": "3959ae1d-de59-4159-94d1-e4aaf25f44c6",
+   "account_id": "102fb5fe-beed-4eb3-920f-02f8f3610e4c",
+   "name": "Georgette Crawford",
+   "email": "gcrawford@paradisemanagement.net",
+   "verification": "Verified",
+   "verified_on": "2026-09-15",
+   "slice": "Ops/L1/content",
+   "function": "Ops",
+   "level": "L1",
+   "persona": null,
+   "employee_range": "11-50",
+   "sub_niches": [],
+   "lane": "content",
+   "channel": "LinkedIn",
+   "linkedin": "https://www.linkedin.com/in/georgette-crawford-79a573141",
+   "tried_use_cases": [],
+   "campaign_ids": [],
+   "use_cases": [],
+   "segment_key": "Property Management / no-sub / 11-50 / Manager / Property Management / no-track",
    "hold": false,
    "queued": false
   }

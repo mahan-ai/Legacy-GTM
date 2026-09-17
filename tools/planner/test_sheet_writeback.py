@@ -20,7 +20,7 @@ import tempfile
 from datetime import date
 
 from .models import (
-    Demand, PersonPick, active_from, parse_slice, persona_for,
+    Demand, PersonPick, active_from, lane_key, parse_slice, persona_for,
 )
 from .reasons import FILL_PRECEDENCE, FLAGS, PLANNER_STAGES, REASONS, ROUTE_PRECEDENCE
 from .sheet import (
@@ -131,12 +131,12 @@ def test_month_tab() -> None:
 
 
 def test_day_columns_hit() -> None:
-    header = _load('sheet_sep_2026.json')["'Sep 2026'!A1:BM12"][0]
+    header = _load('sheet_sep_2026.json')["'Sep 2026'!A1:BM20"][0]
     check("Sep 15 -> P=AD, E=AE", day_columns(header, _DAY), ('AD', 'AE'))
 
 
 def test_day_columns_miss() -> None:
-    header = _load('no_day/sheet_no_day.json')["'Sep 2026'!A1:BM12"][0]
+    header = _load('no_day/sheet_no_day.json')["'Sep 2026'!A1:BM20"][0]
     check("no Sep 15 cell -> None", day_columns(header, _DAY), None)
 
 
@@ -156,16 +156,70 @@ def test_read_demand_stops() -> None:
     check("mentorship planned 4", by_lane['mentorship'].planned, 4)
     check("sales planned 10", by_lane['sales'].planned, 10)
     check("no content demand made it through", 'content' in by_lane, False)
-    check("three real demands, day 15", len(demands), 3)
+    check("three real demands, day 15 (the LinkedIn block is blank on Sep 15 — "
+         "it only started 2026-09-16)", len(demands), 3)
     check("podcast P column is AD", by_lane['podcast'].p_col, 'AD')
     check("podcast E column is AE", by_lane['podcast'].e_col, 'AE')
+    check("every Sep-15 demand reads channel Email", {d.channel for d in demands}, {'Email'})
 
     stop_reasons = dict(stops)
     check("Partnerships stops lane_dropped", stop_reasons.get('Partnerships'), 'demand:lane_dropped')
     check("Content advice stops no_demand", stop_reasons.get('Content advice'), 'demand:no_demand')
     check("Webinar stops unknown_lane", stop_reasons.get('Webinar'), 'demand:unknown_lane')
+    # The four LinkedIn block rows are blank on Sep 15 too — each stops
+    # demand:no_demand exactly like the email Content advice row does.
+    for label in ('Podcast LinkedIn', 'Mentorship LinkedIn', 'Sales LinkedIn', 'Content LinkedIn'):
+        check(f"{label} stops no_demand on Sep 15", stop_reasons.get(label), 'demand:no_demand')
     check("Total never appears in stops", 'Total' in stop_reasons, False)
-    check("exactly three stops", len(stops), 3)
+    check("'LinkedIn'/'LinkedIn total'/the blank row never appear in stops either",
+         {'LinkedIn', 'LinkedIn total', ''} & set(stop_reasons), set())
+    check("exactly seven stops (3 email + 4 LinkedIn)", len(stops), 7)
+
+
+def test_read_demand_linkedin_block() -> None:
+    """The LinkedIn block (rows 12-15), read on 2026-09-16 — the day the
+    live sheet fact sheet says it actually carries demand: Podcast 20,
+    Mentorship 20, Sales 0 (amended to content, decisions.md 2026-09-16
+    18:18), Content 40."""
+    ranges = _load('sheet_sep_2026.json')
+    client = FixtureSheet(ranges)
+    day16 = date(2026, 9, 16)
+    demands, stops = read_demand(client, day16)
+
+    linkedin = {d.label: d for d in demands if d.channel == 'LinkedIn'}
+    # Sales LinkedIn's P is 0 on 2026-09-16 (the amendment moved its slots
+    # to content, decisions.md 18:18) -> demand:no_demand, no Demand row —
+    # so only THREE LinkedIn Demands survive, not four.
+    check("three LinkedIn Demands on Sep 16 (Sales LinkedIn is P=0 -> no_demand)",
+         sorted(linkedin), ['Content LinkedIn', 'Mentorship LinkedIn', 'Podcast LinkedIn'])
+    check("Podcast LinkedIn is row 12", linkedin['Podcast LinkedIn'].row, 12)
+    check("Mentorship LinkedIn is row 13", linkedin['Mentorship LinkedIn'].row, 13)
+    check("Content LinkedIn is row 15", linkedin['Content LinkedIn'].row, 15)
+    check("Podcast LinkedIn planned 20", linkedin['Podcast LinkedIn'].planned, 20)
+    check("Mentorship LinkedIn planned 20", linkedin['Mentorship LinkedIn'].planned, 20)
+    check("Content LinkedIn planned 40", linkedin['Content LinkedIn'].planned, 40)
+    check("Sales LinkedIn has planned 0 -> demand:no_demand, not a Demand",
+         'Sales LinkedIn' in linkedin, False)
+    check("Sales LinkedIn stops no_demand",
+         dict(stops).get('Sales LinkedIn'), 'demand:no_demand')
+
+    # every LinkedIn Demand's lane is the SAME lane string as its email
+    # counterpart — channel is what tells the two apart, not the lane name.
+    check("Podcast LinkedIn's lane is 'podcast', same as the email row",
+         linkedin['Podcast LinkedIn'].lane, 'podcast')
+
+    email = {d.label: d for d in demands if d.channel == 'Email'}
+    check("the email lanes stay Email on Sep 16 too",
+         {d.channel for d in email.values()}, {'Email'})
+    check("email Podcast (100) and LinkedIn Podcast (20) are TWO separate Demands",
+         (email['Podcast'].planned, linkedin['Podcast LinkedIn'].planned), (100, 20))
+
+    # 'LinkedIn' (the section label) / 'LinkedIn total' / the blank row (10)
+    # are never ledger units, on any day.
+    stop_reasons = dict(stops)
+    check("'LinkedIn'/'LinkedIn total'/blank row never appear as Demands or stops",
+         {d.label for d in demands} & {'LinkedIn', 'LinkedIn total', ''}, set())
+    check("... nor in stops", {'LinkedIn', 'LinkedIn total', ''} & set(stop_reasons), set())
 
 
 def test_read_demand_no_day_column() -> None:
@@ -190,7 +244,10 @@ def test_read_campaigns() -> None:
     # test reaching a live vendor because a key was exported).
     rows = read_campaigns(client, provider='instantly')
 
-    check("blank row and header excluded, 8 real rows", len(rows), 8)
+    # 2026-09-17: 8 original email rows + the 9-row LinkedIn block (8 real
+    # HeyReach ids + 1 deliberately pending), header and the blank trailing
+    # row still excluded.
+    check("blank row and header excluded, 17 real rows", len(rows), 17)
     by_id = {r.campaign_id: r for r in rows if r.campaign_id}
 
     ops_owner = by_id['cid-ops-owner']
@@ -203,6 +260,12 @@ def test_read_campaigns() -> None:
     check("required vars split and stripped", ops_owner.required_vars, ('firstName', 'location'))
     check("live TRUE parses to True", ops_owner.live, True)
     check("target_level from its own column", ops_owner.target_level, 'L3')
+    check("no channel column on this fixture -> defaults Email", ops_owner.channel, 'Email')
+    check("an email row's target_levels is a single-element tuple",
+          ops_owner.target_levels, ('L3',))
+    check("an email row's personas is a single-element tuple",
+          ops_owner.personas, ('Department Head',))
+    check("an email row carries no variant", ops_owner.variant, None)
 
     podcast = by_id['cid-podcast']
     check("five-token L4 podcast row has no function (wildcard, never guessed)",
@@ -224,6 +287,95 @@ def test_read_campaigns() -> None:
     check("8-cell ragged row with no required-vars column reads ()", short_row.required_vars, ())
 
 
+def _linkedin_campaigns_ranges(*, heyreach_id: str = 'hr-cid-podcast-no-note',
+                               use_case_cell: str = 'podcast') -> dict:
+    """A deep copy of `campaigns_tab.json`'s range with ONE LinkedIn row
+    appended (columns A..M) — never a change to the shared 8-row fixture
+    itself, which `test_read_campaigns` (this file) and `test_route_run.py`
+    both assert an exact row count against."""
+    doc = copy.deepcopy(_load('campaigns_tab.json'))
+    rows = doc[CAMPAIGNS_RANGE]
+    li_row = [
+        'li/podcast/L4/OwnerSynthetic/no-note',   # A name (distinct from the fixture's own li/podcast/L4/Owner/no-note)
+        '',                                # B Instantly id (never used for LinkedIn)
+        'Property Management',             # C niche
+        ' Third-party PM, Owner-operator',  # D sub-niche
+        'L3,L4',                           # E target_level (comma list)
+        'Owner',                           # F persona
+        '11-250',                          # G employee_range
+        use_case_cell,                     # H use_case (authoritative for LinkedIn)
+        'first_name, outreach_hook',       # I required vars
+        'TRUE',                            # J live
+        '',                                # K Smartlead id (unused for LinkedIn)
+        'LinkedIn',                        # L channel
+        heyreach_id,                       # M HeyReach id
+    ]
+    rows.append(li_row)
+    return doc
+
+
+def test_read_campaigns_linkedin_row() -> None:
+    """A LinkedIn row parses to approach='podcast', variant='no-note',
+    use_case='podcast' (from column H, the one place it's authoritative),
+    channel='LinkedIn', campaign_id from column M, target_levels=
+    ('L3','L4'), personas=('Owner',)."""
+    ranges = _linkedin_campaigns_ranges()
+    rows = read_campaigns(FixtureSheet(ranges), provider='instantly')
+
+    li_row = next(r for r in rows if r.name == 'li/podcast/L4/OwnerSynthetic/no-note')
+    check("channel reads LinkedIn", li_row.channel, 'LinkedIn')
+    check("campaign_id comes from column M, never B/K", li_row.campaign_id,
+          'hr-cid-podcast-no-note')
+    check("approach is the lane token after stripping the leading 'li'",
+          li_row.approach, 'podcast')
+    check("variant is the last token", li_row.variant, 'no-note')
+    check("function is always None on a LinkedIn row", li_row.function, None)
+    check("use_case comes from column H (the one place it's authoritative)",
+          li_row.use_case, 'podcast')
+    check("target_levels is the comma-split column E", li_row.target_levels, ('L3', 'L4'))
+    check("personas is the comma-split column F", li_row.personas, ('Owner',))
+    check("live TRUE parses to True", li_row.live, True)
+
+
+def test_read_campaigns_linkedin_use_case_falls_back_to_variant() -> None:
+    """When column H is blank or '-', use_case falls back to the variant
+    token — a defensive fallback; the live sheet always populates H."""
+    for blank in ('', '-'):
+        ranges = _linkedin_campaigns_ranges(use_case_cell=blank)
+        rows = read_campaigns(FixtureSheet(ranges), provider='instantly')
+        li_row = next(r for r in rows if r.name == 'li/podcast/L4/OwnerSynthetic/no-note')
+        check(f"use_case cell {blank!r} falls back to the variant token",
+              li_row.use_case, 'no-note')
+
+
+def test_read_campaigns_linkedin_id_column_ignores_provider() -> None:
+    """A LinkedIn row's id always comes from column M, regardless of
+    `SENDING_PROVIDER` — HeyReach is not selected by the email id-column
+    logic at all."""
+    ranges = _linkedin_campaigns_ranges()
+    for provider in ('instantly', 'smartlead'):
+        rows = read_campaigns(FixtureSheet(copy.deepcopy(ranges)), provider=provider)
+        li_row = next(r for r in rows if r.name == 'li/podcast/L4/OwnerSynthetic/no-note')
+        check(f"provider={provider}: LinkedIn id still from column M",
+              li_row.campaign_id, 'hr-cid-podcast-no-note')
+
+
+def test_read_campaigns_linkedin_ragged_row_blank_id() -> None:
+    """A LinkedIn row that arrives with only 12 cells (column M not yet
+    written by WPL3) reads an EMPTY campaign_id, never a crash — route then
+    stops it `route:no_campaign_id`, exactly the email-row story."""
+    doc = copy.deepcopy(_load('campaigns_tab.json'))
+    rows = doc[CAMPAIGNS_RANGE]
+    rows.append([
+        'li/content/L2/ManagerSynthetic/note', '', 'Property Management', ' Third-party PM',
+        'L2', 'Manager', '11-250', 'content', 'first_name', 'TRUE', '', 'LinkedIn',
+    ])
+    parsed = read_campaigns(FixtureSheet(doc), provider='instantly')
+    li_row = next(r for r in parsed if r.name == 'li/content/L2/ManagerSynthetic/note')
+    check("12-cell LinkedIn row reads a blank campaign_id", li_row.campaign_id, '')
+    check("channel still reads LinkedIn", li_row.channel, 'LinkedIn')
+
+
 # ------------------------------------------------ U2 · provider-selected id
 
 # Smartlead ids, one per data row of `campaigns_tab.json` in file order
@@ -236,16 +388,28 @@ _SMARTLEAD_IDS = ['sl-ops-owner', 'sl-ops-triage', 'sl-podcast', 'sl-mentorship'
 
 
 def _campaigns_ranges_with_smartlead_ids(*, sentinel_at_m: str | None = None) -> dict:
-    """Deep-copies `campaigns_tab.json`'s range and extends every data row
-    to at least 11 cells, writing one of `_SMARTLEAD_IDS` at column K
+    """Deep-copies `campaigns_tab.json`'s range and extends every EMAIL data
+    row to at least 11 cells, writing one of `_SMARTLEAD_IDS` at column K
     (index 10). `sentinel_at_m`, when given, also plants that value at
-    column M (index 12) on every row — the guard SHEET-K-3 needs against a
-    future editor reviving the design doc's stale column-M draft."""
+    column M (index 12) on every row (email AND LinkedIn) — the guard
+    SHEET-K-3 needs against a future editor reviving the design doc's stale
+    column-M draft.
+
+    LinkedIn rows (column L / index 11 == `'LinkedIn'`) are skipped
+    entirely (2026-09-17, the fixture grew the 9-row LinkedIn block): a
+    LinkedIn row never reads column K under any provider — its id always
+    comes from column M, which it carries for real already (`li-100x`) —
+    so `_SMARTLEAD_IDS` only needs one entry per EMAIL row exactly as
+    before the block landed, and the column-M sentinel this function also
+    plants is a guard against an EMAIL row reading M, not something a
+    LinkedIn row (which is SUPPOSED to read M) should ever receive."""
     doc = copy.deepcopy(_load('campaigns_tab.json'))
     rows = doc[CAMPAIGNS_RANGE]
     sl_ids = iter(_SMARTLEAD_IDS)
     for row in rows[1:]:
         if not row or not (row[0] or '').strip():
+            continue
+        if len(row) > 11 and (row[11] or '').strip() == 'LinkedIn':
             continue
         while len(row) < 11:
             row.append('')
@@ -287,10 +451,26 @@ def test_read_campaigns_smartlead_blank_id_on_short_rows() -> None:
     is what refuses a blank id, not the reader."""
     ranges = _load('campaigns_tab.json')
     rows = read_campaigns(FixtureSheet(ranges), provider='smartlead')
+    email_rows = [r for r in rows if r.channel != 'LinkedIn']
+    li_rows = [r for r in rows if r.channel == 'LinkedIn']
 
-    check("row count unchanged", len(rows), 8)
-    check("every row reads a blank smartlead id",
-          all(r.campaign_id == '' for r in rows), True)
+    # 2026-09-17: the fixture grew a 9-row LinkedIn block (8 real + 1
+    # pending-id row) alongside the original 8 email rows — 17 total.
+    check("row count includes the LinkedIn block", len(rows), 17)
+    check("email row count unchanged", len(email_rows), 8)
+    check("every email row reads a blank smartlead id (short rows, no column K)",
+          all(r.campaign_id == '' for r in email_rows), True)
+    # LinkedIn rows are UNAFFECTED by `provider='smartlead'` — they always
+    # read column M, never K — so 8 of the 9 keep their real HeyReach id and
+    # only the deliberately-pending row reads blank.
+    check("LinkedIn row count", len(li_rows), 9)
+    check("8 of 9 LinkedIn rows carry a real HeyReach id under smartlead too",
+          sorted(r.campaign_id for r in li_rows if r.campaign_id),
+          ['li-1001', 'li-1002', 'li-1003', 'li-1004', 'li-1005',
+           'li-1006', 'li-1007', 'li-1008'])
+    check("exactly one LinkedIn row (the pending one) reads blank",
+          [r.name for r in li_rows if not r.campaign_id],
+          ['li/podcast/L4/Owner/no-note-pending'])
 
 
 def test_read_campaigns_smartlead_never_column_m() -> None:
@@ -300,11 +480,12 @@ def test_read_campaigns_smartlead_never_column_m() -> None:
     stops a future editor from reviving the stale draft."""
     ranges = _campaigns_ranges_with_smartlead_ids(sentinel_at_m='SENTINEL-COLUMN-M')
     rows = read_campaigns(FixtureSheet(ranges), provider='smartlead')
+    email_rows = [r for r in rows if r.channel != 'LinkedIn']
 
-    check("no row's id is the column-M sentinel",
-          any(r.campaign_id == 'SENTINEL-COLUMN-M' for r in rows), False)
-    check("every id is one of the column-K values",
-          {r.campaign_id for r in rows}, set(_SMARTLEAD_IDS))
+    check("no EMAIL row's id is the column-M sentinel",
+          any(r.campaign_id == 'SENTINEL-COLUMN-M' for r in email_rows), False)
+    check("every EMAIL id is one of the column-K values",
+          {r.campaign_id for r in email_rows}, set(_SMARTLEAD_IDS))
 
 
 def test_read_campaigns_provider_none_resolves_from_environment() -> None:
@@ -384,17 +565,17 @@ def test_write_executed_five_outcomes() -> None:
 
     conflicting = Demand(lane='sales', label='Sales', planned=10, executed=5,
                          row=5, p_col='AD', e_col='AE')
-    r2 = write_executed(fixture, _DAY, [conflicting], {'sales': 8}, apply=False, force=False)[0]
+    r2 = write_executed(fixture, _DAY, [conflicting], {lane_key('Email', 'sales'): 8}, apply=False, force=False)[0]
     check("differing previous value, no force -> already_written", r2['stop'],
           'writeback:already_written')
 
-    r3 = write_executed(fixture, _DAY, [conflicting], {'sales': 8}, apply=False, force=True)[0]
+    r3 = write_executed(fixture, _DAY, [conflicting], {lane_key('Email', 'sales'): 8}, apply=False, force=True)[0]
     check("force clears the already_written stop", r3['stop'], None)
     check("apply=False still never writes, even forced", r3['written'], False)
 
     fresh = Demand(lane='sales', label='Sales', planned=10, executed=0,
                    row=5, p_col='AD', e_col='AE')
-    r4 = write_executed(fixture, _DAY, [fresh], {'sales': 8}, apply=False, force=False)[0]
+    r4 = write_executed(fixture, _DAY, [fresh], {lane_key('Email', 'sales'): 8}, apply=False, force=False)[0]
     check("fresh write (no prior value) has no stop", r4['stop'], None)
     check("apply=False computes but never writes", r4['written'], False)
 
@@ -408,10 +589,37 @@ def test_write_executed_five_outcomes() -> None:
             raise SheetError('boom: the sheet rejected the write')
 
     broken = _RaisingSheet({})
-    r5 = write_executed(broken, _DAY, [fresh], {'sales': 8}, apply=True, force=False)[0]
+    r5 = write_executed(broken, _DAY, [fresh], {lane_key('Email', 'sales'): 8}, apply=True, force=False)[0]
     check("SheetError -> writeback:sheet_error", r5['stop'], 'writeback:sheet_error')
     check("sheet_error never marks written", r5['written'], False)
     check("the raising client recorded no write either", broken.writes, [])
+
+
+def test_write_executed_linkedin_own_cell_never_the_email_row() -> None:
+    """`write_executed` looks up `executed` by `lane_key(d.channel, d.lane)`
+    — a LinkedIn podcast Demand (row 12) and an email Podcast Demand
+    (row 3) share the bare lane 'podcast' but must write to two entirely
+    different cells, and neither one's count leaks into the other's."""
+    fixture = FixtureSheet({})
+    email_podcast = Demand(lane='podcast', label='Podcast', planned=100, executed=0,
+                           row=3, p_col='AF', e_col='AG', channel='Email')
+    li_podcast = Demand(lane='podcast', label='Podcast LinkedIn', planned=20, executed=0,
+                        row=12, p_col='AF', e_col='AG', channel='LinkedIn')
+    executed = {lane_key('LinkedIn', 'podcast'): 7}
+
+    results = write_executed(fixture, _DAY, [email_podcast, li_podcast], executed,
+                             apply=True, force=False)
+    by_label = {r['label']: r for r in results}
+
+    check("email Podcast sees nothing executed (its own key was never in the dict)",
+          by_label['Podcast']['stop'], 'writeback:nothing_executed')
+    check("email Podcast never writes", by_label['Podcast']['written'], False)
+    check("LinkedIn Podcast writes its own count", by_label['Podcast LinkedIn']['value'], 7)
+    check("LinkedIn Podcast is marked written", by_label['Podcast LinkedIn']['written'], True)
+
+    written_cells = {a1: values[0][0] for a1, values in fixture.writes}
+    check("exactly one write happened, into row 12's own cell",
+          written_cells, {f"'{month_tab(_DAY)}'!AG12": 7})
 
 
 def test_gsheets_cli_dry_run_raises() -> None:
@@ -564,7 +772,8 @@ def test_went_ids_caps_candidate_to_dispatchs_own_count() -> None:
 def test_executed_by_lane() -> None:
     plan_doc = _plan_doc()
     went = {'person-p1', 'person-p2'}
-    check("both survivors are sales", executed_by_lane(plan_doc, went), {'sales': 2})
+    check("both survivors are sales (plan picks with no 'channel' default Email)",
+          executed_by_lane(plan_doc, went), {lane_key('Email', 'sales'): 2})
 
 
 def test_sweep_updates() -> None:
@@ -695,8 +904,9 @@ def test_writeback_three_pushed_ids_exact_e_and_sweep() -> None:
     check("balanced", report.get('balanced'), True)
     check("exactly p1, p2, p3 went", report['report']['went'],
           ['person-p1', 'person-p2', 'person-p3'])
-    check("E per lane from those 3's own lanes", report['report']['executed_by_lane'],
-          {'sales': 2, 'podcast': 1})
+    check("E per lane from those 3's own lanes (plan picks with no 'channel' default Email)",
+          report['report']['executed_by_lane'],
+          {lane_key('Email', 'sales'): 2, lane_key('Email', 'podcast'): 1})
 
     written = {a1: values[0][0] for a1, values in sheet.writes}
     check("sales E cell written to 2", any(v == 2 for v in written.values()), True)
@@ -845,14 +1055,21 @@ TESTS = (
     test_vocabulary_shape,
     test_col_letter, test_month_tab, test_day_columns_hit, test_day_columns_miss,
     test_day_columns_zero_padded_header,
-    test_read_demand_stops, test_read_demand_no_day_column, test_read_campaigns,
+    test_read_demand_stops, test_read_demand_linkedin_block,
+    test_read_demand_no_day_column, test_read_campaigns,
+    test_read_campaigns_linkedin_row,
+    test_read_campaigns_linkedin_use_case_falls_back_to_variant,
+    test_read_campaigns_linkedin_id_column_ignores_provider,
+    test_read_campaigns_linkedin_ragged_row_blank_id,
     test_read_campaigns_smartlead_column_k,
     test_read_campaigns_smartlead_blank_id_on_short_rows,
     test_read_campaigns_smartlead_never_column_m,
     test_read_campaigns_provider_none_resolves_from_environment,
     test_read_campaigns_unknown_provider_raises,
     test_writeback_went_unaffected_by_provider_label,
-    test_write_executed_five_outcomes, test_gsheets_cli_dry_run_raises,
+    test_write_executed_five_outcomes,
+    test_write_executed_linkedin_own_cell_never_the_email_row,
+    test_gsheets_cli_dry_run_raises,
     test_fixture_sheet_unknown_range_raises,
     test_went_ids_subtraction, test_went_ids_push_passed_zero_forces_empty,
     test_went_ids_push_stage_passed_zero_forces_empty,

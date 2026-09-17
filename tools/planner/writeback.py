@@ -72,7 +72,7 @@ from __future__ import annotations
 import json
 import os
 
-from .models import CampaignRow
+from .models import CampaignRow, lane_key
 
 DISPATCH_STAGE_NAMES = ('dispatch', 'route', 'preflight', 'push')
 
@@ -204,21 +204,30 @@ def went_ids(dispatch_report: dict, plan_doc: dict) -> tuple[set[str], list[str]
 
 
 def executed_by_lane(plan_doc: dict, went: set[str]) -> dict[str, int]:
-    """Lane comes from the plan's own pick records, never from the campaign
-    id — one Instantly id serves all four podcast rows and a different one
-    all four mentorship rows, and a blank-id row (the Maintenance L2
-    invoice-intake fixture, say) would be unmappable by id alone."""
+    """`models.lane_key(channel, lane) -> count`, never a bare lane —
+    keyed this way from now on so a LinkedIn podcast send and an Email
+    podcast send count into two different sheet cells (`sheet.
+    write_executed` looks this dict up by the identical key). Lane and
+    channel both come from the plan's own pick records, never from the
+    campaign id — one campaign id serves all four podcast rows and a
+    different one all four mentorship rows, and a blank-id row (the
+    Maintenance L2 invoice-intake fixture, say) would be unmappable by id
+    alone. `channel` defaults `'Email'` for an older plan doc predating
+    this field."""
     counts: dict[str, int] = {}
     for pick in plan_doc.get('picks', []):
         record_id = pick.get('record_id')
         lane = pick.get('lane')
+        channel = pick.get('channel') or 'Email'
         if record_id in went and lane:
-            counts[lane] = counts.get(lane, 0) + 1
+            key = lane_key(channel, lane)
+            counts[key] = counts.get(key, 0) + 1
     return counts
 
 
 def lane_by_campaign_id(rows: list[CampaignRow]) -> tuple[dict[str, str], list[str]]:
-    """`cid -> approach`, plus the ids whose rows disagree on approach.
+    """`cid -> models.lane_key(row.channel, row.approach)`, plus the ids
+    whose rows disagree on that lane_key.
 
     Used only as a cross-check in the report — `executed_by_lane` above is
     the source of truth for the E counts, because a blank campaign id
@@ -230,10 +239,11 @@ def lane_by_campaign_id(rows: list[CampaignRow]) -> tuple[dict[str, str], list[s
     for row in rows:
         if not row.campaign_id:
             continue
+        key = lane_key(row.channel, row.approach)
         seen = mapping.get(row.campaign_id)
         if seen is None:
-            mapping[row.campaign_id] = row.approach
-        elif seen != row.approach and row.campaign_id not in disagreeing:
+            mapping[row.campaign_id] = key
+        elif seen != key and row.campaign_id not in disagreeing:
             disagreeing.append(row.campaign_id)
     return mapping, sorted(disagreeing)
 

@@ -62,7 +62,26 @@ STATUS_LABEL = {"draft": "Draft", "active": "Active", "paused": "Paused",
                "unhealthy": "Accounts Unhealthy", "unknown": "Unknown"}
 CHECKS = ("exists", "status", "delays", "bcc", "senders", "copy")
 _VAR = re.compile(r"\{\{\s*([A-Za-z0-9_]+)")          # {{name}} and {{name|fallback}}
+# HeyReach's own Help Center confirms `{variable}`, single brace, never
+# `{{variable}}` (context/research/heyreach-api-2026-09-16.md §9 / §4b).
+# The negative lookbehind refuses to match the inner name of a genuine
+# `{{double}}` token, so a LinkedIn campaign that accidentally carries
+# old-style Email copy is never silently misread as using the hook.
+_VAR_LI = re.compile(r"(?<!\{)\{\s*([A-Za-z0-9_]+)\s*\}")
 _BAD_FIRST = set(',;:/()"')
+# decisions.md 2026-09-16: 2 people per account per 14 days on LinkedIn
+# (Email keeps `account_state.ACCOUNT_CAP`, 4). `judge_batch`'s own
+# same-run bookkeeping reads this per lead.channel; `judge_lead`'s gate
+# check against CURRENTLY ACTIVE people (account_state.AccountView) is
+# unchanged and channel-blind, per 11-linkedin-heyreach.md's own "account
+# state gates ... run unchanged" instruction.
+CHANNEL_ACCOUNT_CAP = {"Email": account_state.ACCOUNT_CAP, "LinkedIn": 2}
+# decisions.md 2026-09-16: the same 2-per-account rule is stated as "per 14
+# days" for LinkedIn (Email's own window is `account_state.REPLY_WINDOW_DAYS`
+# plus its cooldown, computed by `account_state.account_view` itself — a
+# LinkedIn enrollment has no such view yet, so `fetch_account_views`'
+# `linkedin_active_out` counts inside this fixed window directly).
+LINKEDIN_ACCOUNT_WINDOW_DAYS = 14
 
 # \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 WP6b gate
 
@@ -74,6 +93,14 @@ STALE_VERIFICATION_DAYS = 30
 # `instantly_leads_cleanup.py` already counts it (sum of `leads_count`).
 WORKSPACE_LEAD_CAP = 25_000
 HOOK_APPROVED = "approved"
+# The human-readable reason for each bare code `Lead.campaign_codes` can
+# carry — `judge_campaign`'s own docstring names the two codes; the text
+# here is what a run report actually prints for the held person.
+CAMPAIGN_CODE_REASON = {
+    "no_seat": "the campaign has no connected sender seat assigned",
+    "sequence_missing": "the campaign's sequence is shorter than a "
+                        "connection request plus one message",
+}
 # Instantly account `status`: no account in this workspace reads 1, but the
 # API defines it as healthy alongside 3 (CLAUDE.md, "Instantly account
 # status"). 2 is paused; every negative value is an error state.
@@ -155,11 +182,16 @@ def copy_texts(campaign: "Campaign | dict | None") -> list[tuple[int, int, str, 
     return out
 
 
-def copy_variables(campaign: dict) -> set[str]:
-    """Every {{variable}} the enabled copy references."""
+def copy_variables(campaign: dict, *, channel: str = "Email") -> set[str]:
+    """Every variable the enabled copy references, in the syntax `channel`
+    actually renders: Email's `{{name}}` (Smartlead's own doubled-brace
+    convention) or LinkedIn's single `{name}` (HeyReach's — see `_VAR_LI`).
+    The pattern is chosen once here so every caller (`judge_campaign`,
+    `copy_required_vars`) reads the same syntax without re-deciding it."""
+    pattern = _VAR_LI if channel == "LinkedIn" else _VAR
     found: set[str] = set()
     for _, _, _, text in copy_texts(campaign):
-        found.update(_VAR.findall(text))
+        found.update(pattern.findall(text))
     return found
 
 
@@ -168,22 +200,28 @@ def copy_variables(campaign: dict) -> set[str]:
 # sending-account signature and {{RANDOM | a | b}} is Instantly spintax —
 # both are rendered by Instantly itself, never sent by us, and neither is a
 # lead fact a Required-variables list should ever name.
-NON_LEAD_COPY_TOKENS = {"accountSignature", "RANDOM"}
+# `sender_first_name` joined 2026-09-16: HeyReach's own sender variable (the
+# approved LinkedIn copy, context/strategy/linkedin-sequences-2026-09-16.md,
+# uses it to have each of the two seats sign as themselves) — never a lead
+# fact, so without this every LinkedIn lead would be held
+# `push:missing_variable` for something dispatch never reads off the person.
+NON_LEAD_COPY_TOKENS = {"accountSignature", "RANDOM", "sender_first_name"}
 
 
-def copy_required_vars(campaign: dict) -> set[str]:
-    """The subset of `copy_variables(campaign)` that are actual LEAD
-    variables — everything the copy asks a lead's own facts to fill.
+def copy_required_vars(campaign: dict, *, channel: str = "Email") -> set[str]:
+    """The subset of `copy_variables(campaign, channel=channel)` that are
+    actual LEAD variables — everything the copy asks a lead's own facts to
+    fill.
 
-    Excludes `NON_LEAD_COPY_TOKENS` (rendered by Instantly itself) and any
-    token that itself contains `|`: `_VAR` only ever captures the leading
-    identifier up to the first non-word character, so today's regex can
-    never actually return one, but a looser extraction (or a future
-    campaign whose spintax has no `RANDOM` keyword, `{{Hi|Hey|Hello}}`)
-    must not silently turn into a Required variable named after its first
-    alternative.
+    Excludes `NON_LEAD_COPY_TOKENS` (rendered by the sending platform
+    itself, never a lead fact) and any token that itself contains `|`:
+    `_VAR` only ever captures the leading identifier up to the first
+    non-word character, so today's regex can never actually return one, but
+    a looser extraction (or a future campaign whose spintax has no `RANDOM`
+    keyword, `{{Hi|Hey|Hello}}`) must not silently turn into a Required
+    variable named after its first alternative.
     """
-    return {v for v in copy_variables(campaign)
+    return {v for v in copy_variables(campaign, channel=channel)
             if v not in NON_LEAD_COPY_TOKENS and "|" not in v}
 
 
@@ -192,7 +230,8 @@ def _blank(cid: str) -> dict:
             "token": None, "has_bcc": False, "delays": [], "senders": 0,
             "uses_hook": False, "copy_required_vars": [],
             "checks": {k: False for k in CHECKS},
-            "failures": [], "flags": [], "ok": False}
+            "failures": [], "flags": [], "ok": False,
+            "channel": "Email", "blocking_codes": []}
 
 
 def _legacy_delay_units(campaign: "Campaign") -> list[str | None]:
@@ -211,18 +250,52 @@ def _legacy_delay_units(campaign: "Campaign") -> list[str | None]:
 
 
 def judge_campaign(cid: str, campaign: "Campaign | dict | None",
-                   accounts: "dict[str, Account] | dict[str, dict] | None") -> dict:
+                   accounts: "dict[str, Account] | dict[str, dict] | None", *,
+                   channel: str = "Email") -> dict:
     """Is this campaign fit to receive anyone. `campaign` is the normalised
     `provider.Campaign` (None = not found); `accounts` is {email: Account},
     or None when they could not be fetched (sender names are then flagged as
     unchecked rather than failed). Judges the campaign in OUR OWN terms —
     this is the whole point of the provider interface: no judge here ever
-    learns which vendor is behind the campaign it is looking at."""
+    learns which vendor is behind the campaign it is looking at.
+
+    `channel` selects which checks apply (11-linkedin-heyreach.md §1). For
+    `channel == "LinkedIn"`: the bcc check, `delays_ok`, the step-1-empty-
+    subject check and the legacy delay-unit flag are all SKIPPED — HeyReach
+    messages have no subject (`Variant.subject` always reads '' for a
+    LinkedIn campaign, so the empty-subject check would fail all 8 of them),
+    HeyReach has no BCC concept, and its sequence is a branching tree judged
+    by its own [0,3,7,0] delay semantics elsewhere (WPL1), never by this
+    module's after-semantics `delays_ok`. The em-dash and `COPY PENDING`
+    copy checks, and the not-found / non-sendable-status failures, are kept
+    UNCHANGED for both channels — HeyReach's FAILED status maps to our own
+    `unhealthy` (a non-sendable status), so a FAILED campaign still fails
+    here with no new code.
+
+    Seats and sequence length are LinkedIn-only facts with nowhere to fail
+    quietly: they are recorded in `blocking_codes` (bare codes), NEVER in
+    `failures`, and never flip `ok` to False — the exact precedent
+    `preflight:draft_needs_activation` already set for Draft. Why: a
+    campaign that fails pre-flight outright is dropped from `live_plan` and
+    every person it would have held dies anonymously at the `route` stage,
+    with no row anywhere naming them. Recording `no_seat`/`sequence_missing`
+    as `blocking_codes` instead keeps the campaign routable — every one of
+    its leads still reaches `preflight`, where `Lead.campaign_codes` (the
+    caller's job to compute) turns each into its own
+    `preflight:no_seat`/`preflight:sequence_missing` row naming the actual
+    person held. Nothing is ever pushed either way; only the reason a held
+    person's row gives changes from "vanished before dispatch" to "named,
+    with a real cause."
+    """
     campaign = _as_campaign(campaign)
     accounts = _as_accounts(accounts)
     out = _blank(cid)
+    out["channel"] = channel
+    is_linkedin = channel == "LinkedIn"
+    blocking_codes: list[str] = []
     if campaign is None:
         out["failures"] = ["campaign not found in Instantly"]
+        out["blocking_codes"] = blocking_codes
         return out
 
     name = campaign.name
@@ -266,22 +339,52 @@ def judge_campaign(cid: str, campaign: "Campaign | dict | None",
 
     delays = [s.delay_after_days for s in campaign.steps]
     out["delays"] = delays
-    if not delays_ok(delays):
-        failures["delays"].append(
-            f"step delays {delays}: every step but the last needs a wait above 0, "
-            f"the last must be 0")
-    units = _legacy_delay_units(campaign)
-    for n, unit in enumerate(units[:-1], 1):
-        if unit and unit != "days":
-            flags.append(f"step {n} delay_unit is {unit}, not days")
+    if not is_linkedin:
+        if not delays_ok(delays):
+            failures["delays"].append(
+                f"step delays {delays}: every step but the last needs a wait above 0, "
+                f"the last must be 0")
+        units = _legacy_delay_units(campaign)
+        for n, unit in enumerate(units[:-1], 1):
+            if unit and unit != "days":
+                flags.append(f"step {n} delay_unit is {unit}, not days")
+    # `sequence_missing`: a connection request plus at least one message —
+    # HeyReach's own tree, flattened, must carry two steps or more.
+    if is_linkedin and len(campaign.steps) < 2:
+        blocking_codes.append("sequence_missing")
 
     out["has_bcc"] = REQUIRED_BCC in campaign.bcc
-    if not out["has_bcc"]:
+    if not is_linkedin and not out["has_bcc"]:
         failures["bcc"].append(f"bcc_list lacks {REQUIRED_BCC}")
 
     senders = list(campaign.senders)
     out["senders"] = len(senders)
-    if not senders:
+    if is_linkedin:
+        # `no_seat`: no assigned seat at all, or (when `accounts` was
+        # actually fetched AND came back non-empty) not one of the
+        # assigned seats resolves to a healthy `Account`. Neither
+        # `accounts is None` (not fetched) NOR `accounts == {}` (fetched,
+        # answered zero) fires this on its own — same "unchecked, not
+        # failed" posture the Email sender-name check already takes just
+        # below. The empty-dict case is not hypothetical: HeyReach's own
+        # `li_account/GetAll` is DOCUMENTED to answer zero seats on a day a
+        # seat is demonstrably still sending (context/research/
+        # heyreach-api-2026-09-16.md §3/§8, and `check_campaigns`'s own
+        # seat-count docstring below) — treating that empty answer as
+        # "confirmed no healthy seat" turned a known vendor read quirk into
+        # `no_seat` on every LinkedIn campaign, every run, blocking every
+        # LinkedIn push (2026-09-17 fix).
+        no_seat = not senders
+        if senders and accounts:
+            no_seat = not any(
+                (acct := accounts.get(s.lower())) is not None and acct.healthy
+                for s in senders
+            )
+        elif senders and not accounts:
+            flags.append("seat health not checked: accounts could not be fetched")
+        if no_seat:
+            blocking_codes.append("no_seat")
+    elif not senders:
         failures["senders"].append("email_list is empty: no sender accounts")
     elif accounts is None:
         flags.append("sender names not checked: accounts could not be fetched")
@@ -295,7 +398,7 @@ def judge_campaign(cid: str, campaign: "Campaign | dict | None",
                     f"sender {s} has no first_name or last_name set in Instantly")
 
     for step_no, variant_no, kind, text in copy_texts(campaign):
-        if step_no == 1 and kind == "subject" and not text.strip():
+        if not is_linkedin and step_no == 1 and kind == "subject" and not text.strip():
             failures["copy"].append(f"step 1 variant {variant_no} has an empty subject")
         if EM_DASH in text:
             failures["copy"].append(f"em dash in step {step_no} variant {variant_no} {kind}")
@@ -306,17 +409,18 @@ def judge_campaign(cid: str, campaign: "Campaign | dict | None",
             failures["copy"].append(
                 f"placeholder copy (COPY PENDING) in step {step_no} variant {variant_no} {kind}")
 
-    out["uses_hook"] = HOOK_VAR in copy_variables(campaign)
+    out["uses_hook"] = HOOK_VAR in copy_variables(campaign, channel=channel)
     # The campaign's own required-from-copy facts, computed here (the raw
     # `campaign` object is already in hand — no second Instantly fetch)
     # so `dispatch.execute` can union it against the routing table's
     # `require` without re-deriving it or re-fetching the campaign.
-    out["copy_required_vars"] = sorted(copy_required_vars(campaign))
+    out["copy_required_vars"] = sorted(copy_required_vars(campaign, channel=channel))
     for k in CHECKS:
         if k != "exists":
             out["checks"][k] = not failures[k]
     out["failures"] = [f for k in CHECKS for f in failures[k]]
     out["flags"] = flags
+    out["blocking_codes"] = blocking_codes
     out["ok"] = not out["failures"]
     return out
 
@@ -347,6 +451,17 @@ class Gates:
     # `catch_all_active_out` param off the same rows it already reads for
     # the account view itself — no extra request.
     catch_all_active: dict[str, bool] | None = None
+    # company id -> number of currently active LinkedIn people at that
+    # account, inside `LINKEDIN_ACCOUNT_WINDOW_DAYS` (decisions.md
+    # 2026-09-16: 2 per account per 14 days on LinkedIn). Same `None`
+    # convention as every other field here: not fetched, so the LinkedIn
+    # half of `judge_batch`'s per-(company, channel) cap cannot count
+    # already-active people and treats `active_here` as 0 for that lead —
+    # never a silent pass, since the batch's OWN admissions still count
+    # against `CHANNEL_ACCOUNT_CAP["LinkedIn"]`. Populated by
+    # `fetch_account_views`'s `linkedin_active_out` param off the same
+    # `enrollment_rows` that function already reads — no extra request.
+    linkedin_active: dict[str, int] | None = None
 
 
 def verification_age_days(person: dict, today: date) -> int | None:
@@ -368,6 +483,22 @@ def verification_age_days(person: dict, today: date) -> int | None:
     return (today - set_on).days
 
 
+def linkedin_key(url: str | None) -> str | None:
+    """Normalises a LinkedIn profile URL for MEMBERSHIP MATCHING ONLY — never
+    for what actually gets pushed. `profileUrl` is HeyReach's own identity
+    key and `01-crm-schema.md` requires the `www.` to survive a push
+    byte-for-byte, so this never touches the value that gets sent, only a
+    lookup key derived from it. Strip, lowercase, strip ONE trailing '/'.
+    Nothing more — no scheme rewrite, no further canonicalisation — so it
+    cannot silently fold two genuinely different profiles together."""
+    if not url:
+        return None
+    key = url.strip().lower()
+    if key.endswith("/"):
+        key = key[:-1]
+    return key or None
+
+
 @dataclass
 class Lead:
     """One person about to be pushed, with their company. `needs_hook` is
@@ -375,11 +506,22 @@ class Lead:
     set by the caller when it already knows this person will not go this run
     (`dispatch.cannot_go`: exhausted use cases, a missing Required variable);
     such a lead is judged like any other but never claims its company's
-    one-per-company slot."""
+    one-per-company slot.
+
+    `channel` (WPL2, 2026-09-16) selects which identity/verification rules
+    `judge_lead` applies — 'Email' (the default, reproducing today's
+    behaviour byte for byte) or 'LinkedIn'. `campaign_codes` are the bare
+    blocking codes EVERY campaign option this lead could route to shares
+    (the caller computes this — typically `no_seat`/`sequence_missing` from
+    `judge_campaign`'s own `blocking_codes`); `judge_lead` turns each into
+    its own failure so a person held for a campaign-level fact is named,
+    never silently dropped."""
     person: dict
     company: dict | None
     needs_hook: bool = False
     blocked: str | None = None
+    channel: str = "Email"
+    campaign_codes: tuple[str, ...] = ()
 
     @property
     def record_id(self) -> str:
@@ -389,6 +531,17 @@ class Lead:
     def email(self) -> str | None:
         e = _email(self.person)
         return e.strip().lower() if e else None
+
+    @property
+    def identity(self) -> str | None:
+        """The membership-lookup key for this lead's channel: the lowercased
+        email for Email, `linkedin_key` of the person's `linkedin` value for
+        LinkedIn. `judge_batch`'s `membership.get(lead.identity)` reads this
+        instead of `lead.email` directly, so a LinkedIn lookup can never
+        accidentally key off an email address (or the reverse)."""
+        if self.channel == "LinkedIn":
+            return linkedin_key(Attio.value(self.person, "linkedin"))
+        return self.email
 
 
 def judge_lead(lead: Lead, *, icp: dict, in_campaigns: set[str],
@@ -413,12 +566,28 @@ def judge_lead(lead: Lead, *, icp: dict, in_campaigns: set[str],
     # held here for a fact the guard thinks it has, or the reverse.
     payload = lead_payload(person, lead.company)
 
-    # The rule is dispatch's `_email_ok`, reused: it is what decides who is
-    # routable at all, so this only spells out which half failed.
-    if not _email_ok(person):
-        v = Attio.value(person, "email_verification")
-        failures.append(("email", "no email address" if not lead.email
-                         else f"email_verification is {v}, not Verified or Catch-all"))
+    # WPL2: do_not_contact runs FIRST, on BOTH channels. `screen.py` already
+    # suppresses these upstream (`screen:do_not_contact`); this is defence
+    # in depth for whatever still reaches pre-flight (a stale queue entry, a
+    # record flipped after screening ran) and it must be able to name itself
+    # rather than borrow another code's name for a person who may otherwise
+    # look perfectly sendable.
+    if Attio.value(person, "do_not_contact") is True:
+        failures.append(("do_not_contact", "person is do_not_contact"))
+
+    if lead.channel == "LinkedIn":
+        # LinkedIn's identity/verification fact is a profile URL, not an
+        # email — `_email_ok` (Instantly's Verified/Catch-all rule) never
+        # runs against a LinkedIn lead.
+        if not Attio.value(person, "linkedin"):
+            failures.append(("no_profile_url", "no linkedin value"))
+    else:
+        # The rule is dispatch's `_email_ok`, reused: it is what decides who
+        # is routable at all, so this only spells out which half failed.
+        if not _email_ok(person):
+            v = Attio.value(person, "email_verification")
+            failures.append(("email", "no email address" if not lead.email
+                             else f"email_verification is {v}, not Verified or Catch-all"))
 
     first = payload["first_name"]
     if not real_first_name(first):
@@ -428,6 +597,14 @@ def judge_lead(lead: Lead, *, icp: dict, in_campaigns: set[str],
         failures.append(("in_campaign",
                          "already in a live campaign on this provider: "
                          + ", ".join(sorted(in_campaigns))))
+
+    # Campaign-level blocking facts (`judge_campaign`'s own `blocking_codes`
+    # — a missing seat, a too-short sequence) carried onto this lead by the
+    # caller, one failure per code, so a person held for a campaign-level
+    # reason is named at `preflight` instead of dying anonymously at
+    # `route` (see `judge_campaign`'s docstring for the full rationale).
+    for code in lead.campaign_codes:
+        failures.append((code, CAMPAIGN_CODE_REASON.get(code, code)))
 
     fails, icp_flags = qualify(lead.company, person, icp)
     failures.extend(("icp", f) for f in fails)
@@ -480,7 +657,8 @@ def judge_lead(lead: Lead, *, icp: dict, in_campaigns: set[str],
                     failures.append(("account_cap",
                                      f"{len(view.active_person_ids)} already active at "
                                      f"account {company_id} (cap {account_state.ACCOUNT_CAP})"))
-                elif (gates.catch_all_active and gates.catch_all_active.get(company_id)
+                elif (lead.channel == "Email"
+                      and gates.catch_all_active and gates.catch_all_active.get(company_id)
                       and Attio.value(person, "email_verification") == "Catch-all"):
                     # Cross-run half of decisions.md's catch-all cap: a
                     # Catch-all person is ALREADY active at this account
@@ -495,8 +673,9 @@ def judge_lead(lead: Lead, *, icp: dict, in_campaigns: set[str],
 
     # ── WP6b: stale bench verification (decisions.md: re-verify >30 days) ──
     # Only a benched person can go stale this way; someone not yet benched
-    # hasn't been sitting on a verification result at all.
-    if gates and Attio.value(person, "bench") is True:
+    # hasn't been sitting on a verification result at all. Email-only
+    # (WPL2, 2026-09-16): a LinkedIn lead has no bench email to age.
+    if gates and lead.channel == "Email" and Attio.value(person, "bench") is True:
         age = verification_age_days(person, gates.today)
         if age is None:
             flags.append(("verification_age_unknown",
@@ -523,17 +702,20 @@ def judge_batch(leads: list[Lead], *, icp: dict,
                 membership: dict[str, set[str]] | None,
                 gates: Gates | None = None) -> dict:
     """Every lead judged, plus the batch-level rules: the workspace lead-cap
-    guard, one person per company, and at most one Catch-all address per
-    company. The first lead at a company that passes every other check and
-    is not `blocked` by the caller is the one that goes; each later one is
-    held. `membership` is {email: {campaign ids}} from Instantly, or None
-    when it was not fetched (no key), in which case nobody is judged
-    already-in-Instantly.
+    guard, up to `CHANNEL_ACCOUNT_CAP[channel]` people per (company,
+    channel), and at most one Catch-all address per company (Email only).
+    The first lead at a company that passes every other check and is not
+    `blocked` by the caller is the one that goes; each later one is held.
+    `membership` is {identity: {campaign ids}}, or None when it was not
+    fetched (no key), in which case nobody is judged already-in-a-campaign.
 
-    `gates.lead_cap["over"]` refuses the WHOLE batch before any per-lead
-    judging — the literal reading of decisions.md's workspace cap: a run
-    that would push the workspace over 25,000 held leads is refused outright,
-    never silently trimmed down to whatever headroom is left.
+    `gates.lead_cap["over"]` refuses EMAIL leads only, before any per-lead
+    judging for them — the literal reading of decisions.md's workspace cap,
+    which is Instantly/Smartlead's own plan ceiling. A LinkedIn lead is
+    never refused by it: HeyReach publishes no documented workspace cap
+    (context/research/heyreach-api-2026-09-16.md §9), so `lead_cap` has
+    nothing to say about it and it is judged normally, alongside whatever
+    Email leads remain under the cap.
 
     WP10 note: no `Campaign` ever reaches this function or `judge_lead` — a
     lead is judged against ICP, account state and campaign membership, never
@@ -549,26 +731,41 @@ def judge_batch(leads: list[Lead], *, icp: dict,
         cap = gates.lead_cap
         reason = (f"batch refused: {cap['held']} leads held + {cap['incoming']} incoming "
                  f"would exceed the {cap['limit']} workspace cap ({cap['free']} free)")
+        remaining: list[Lead] = []
         for lead in leads:
-            out["failures"].append({"record_id": lead.record_id, "email": lead.email,
-                                    "code": "lead_cap", "reason": reason})
-        return out
+            # `getattr(..., "Email")`, not `lead.channel`: `test_ingest.py`'s
+            # CAP-5 fixture (frozen, out of this unit's file list) judges a
+            # bare duck-typed stand-in with no `channel` attribute at all —
+            # THE NON-BREAKING RULE means it must still read as Email, byte
+            # for byte, exactly as it did before this channel ever existed.
+            if getattr(lead, "channel", "Email") == "Email":
+                out["failures"].append({"record_id": lead.record_id, "email": lead.email,
+                                        "code": "lead_cap", "reason": reason})
+            else:
+                remaining.append(lead)
+        leads = remaining
+        if not leads:
+            return out
 
-    # company id -> Leads already admitted for that company THIS batch. Not a
-    # single "first" slot any more (decisions.md 2026-09-14/2026-09-15: up to
-    # `account_state.ACCOUNT_CAP` people per account, each a distinct slice)
-    # — a company can now admit several leads in one run, so this has to
-    # remember all of them, both to count room left and to check the next
-    # arrival's slice against every one already kept.
+    # company id -> Leads already admitted for that company THIS batch,
+    # ACROSS BOTH CHANNELS (slice collision stays channel-blind: one slice
+    # per account whatever the channel — decisions.md 2026-09-16). Not a
+    # single "first" slot any more (decisions.md 2026-09-14/2026-09-15: up
+    # to `CHANNEL_ACCOUNT_CAP[channel]` people per account, each a distinct
+    # slice) — a company can now admit several leads in one run, so this has
+    # to remember all of them, both to count room left (per channel — see
+    # `same_channel_admitted` below) and to check the next arrival's slice
+    # against every one already kept, of either channel.
     kept: dict[str, list[Lead]] = {}
     # Same shape as `kept` before it grew a list: a company's Catch-all slot
     # is a different limit (decisions.md: sent, capped at one per account per
     # cycle, tracked as its own state) — a company keeping several Verified
     # leads and a Catch-all lead in the same run is the Catch-all one
-    # claiming its own slot, not the general account-cap slot.
+    # claiming its own slot, not the general account-cap slot. Email-only
+    # (WPL2): a LinkedIn lead's `email_verification` is never Catch-all.
     catch_all_kept: dict[str, Lead] = {}
     for lead in leads:
-        in_campaigns = membership.get(lead.email, set()) if membership else set()
+        in_campaigns = membership.get(lead.identity, set()) if membership else set()
         failures, flags = judge_lead(lead, icp=icp, in_campaigns=in_campaigns, gates=gates)
         if lead.company is not None:
             company_id = Attio.record_id(lead.company)
@@ -579,16 +776,26 @@ def judge_batch(leads: list[Lead], *, icp: dict,
             # blank slice (`account_state.slices_collide`'s own rule) — an
             # unclassified person is never assumed to duplicate another
             # unclassified person just because neither has a slice yet.
+            # Channel-blind on purpose: `admitted` mixes both channels.
             colliding = next(
                 (a for a in admitted
                  if account_state.slices_collide(candidate_slice, Attio.value(a.person, "slice"))),
                 None)
+            # Per-(company, channel) bookkeeping (WPL2, 2026-09-16): the CAP
+            # and the count of already-kept leads are scoped to this lead's
+            # own channel — an Email admission at this account never eats
+            # into the LinkedIn cap, or the reverse.
+            same_channel_admitted = [a for a in admitted if a.channel == lead.channel]
+            cap = CHANNEL_ACCOUNT_CAP.get(lead.channel, account_state.ACCOUNT_CAP)
             active_here = 0
-            if gates and gates.account_views is not None:
+            if lead.channel == "LinkedIn":
+                if gates and gates.linkedin_active is not None:
+                    active_here = gates.linkedin_active.get(company_id, 0)
+            elif gates and gates.account_views is not None:
                 view = gates.account_views.get(company_id)
                 if view is not None:
                     active_here = len(view.active_person_ids)
-            room = account_state.ACCOUNT_CAP - active_here - len(admitted)
+            room = cap - active_here - len(same_channel_admitted)
             if colliding is not None:
                 failures.append(("slice_collision",
                                  f"slice {candidate_slice!r} already kept at {company_name} "
@@ -600,13 +807,14 @@ def judge_batch(leads: list[Lead], *, icp: dict,
                 # question from this batch's own bookkeeping. `PREFLIGHT_CODE`
                 # maps this one to `preflight:account_cap`.
                 failures.append(("batch_account_cap",
-                                 f"{active_here} already active + {len(admitted)} kept this "
-                                 f"batch at {company_name} would exceed the account cap "
-                                 f"({account_state.ACCOUNT_CAP})"))
+                                 f"{active_here} already active + {len(same_channel_admitted)} "
+                                 f"kept this batch at {company_name} would exceed the account "
+                                 f"cap ({cap})"))
             elif not failures and not lead.blocked:
                 admitted.append(lead)
 
-            if Attio.value(lead.person, "email_verification") == "Catch-all":
+            if (lead.channel == "Email"
+                    and Attio.value(lead.person, "email_verification") == "Catch-all"):
                 ca_first = catch_all_kept.get(company_id)
                 if ca_first is not None:
                     company_name = Attio.value(lead.company, "name") or company_id
@@ -666,9 +874,25 @@ def _ref_ids(record: dict, slug: str) -> list[str]:
     return [e.get("target_record_id") for e in entries if e.get("target_record_id")]
 
 
+def _enrollment_activity(enrollment: dict) -> date | None:
+    """The most recent date this enrollment shows any life at all. Same
+    shape as `account_state._activity` — copied, not imported, same reason
+    `_ref_ids` above is: that helper is private to a module this one
+    already imports for its public API."""
+    candidates = (
+        account_state.as_date(Attio.value(enrollment, "last_contacted")),
+        account_state.as_date(Attio.value(enrollment, "first_sent")),
+        account_state.as_date(Attio.value(enrollment, "replied_date")),
+        account_state.as_date(Attio.value(enrollment, "enrolled_date")),
+    )
+    present = [d for d in candidates if d is not None]
+    return max(present) if present else None
+
+
 def fetch_account_views(attio, companies: dict[str, dict], *,
                         today: date | None = None,
-                        catch_all_active_out: dict[str, bool] | None = None) -> dict:
+                        catch_all_active_out: dict[str, bool] | None = None,
+                        linkedin_active_out: dict[str, int] | None = None) -> dict:
     """company record id -> `account_state.AccountView`, in TWO batched reads
     for the whole batch (`attio.referencing('people'|'campaign_enrollments',
     'company', ids, target_object='companies')`), then grouped by the
@@ -686,6 +910,17 @@ def fetch_account_views(attio, companies: dict[str, dict], *,
     Catch-all `email_verification` — the cross-run half of the catch-all
     cap `judge_lead` checks (see `Gates.catch_all_active`), read off the
     same `people_rows` this function already fetched, at no extra request.
+
+    `linkedin_active_out`, when given, is filled IN PLACE with company id ->
+    the count of DISTINCT people at that account holding a LinkedIn
+    enrollment whose most recent activity falls inside
+    `LINKEDIN_ACCOUNT_WINDOW_DAYS` and whose `outcome` is not
+    `account_state.NEVER_SENT_OUTCOME` (a push that died before the vendor
+    insert never sent a request; it must count for nothing here, same
+    posture `account_state.account_view` already takes for the Email side)
+    — the cross-run half of the LinkedIn account cap `judge_batch` checks
+    (see `Gates.linkedin_active`), read off the same `enrollment_rows` this
+    function already fetched, at no extra request.
     """
     today = today or date.today()
     ids = list(companies.keys())
@@ -706,6 +941,20 @@ def fetch_account_views(attio, companies: dict[str, dict], *,
             bucket = enr_by_company.get(cid)
             if bucket is not None:
                 bucket.append(e)
+    if linkedin_active_out is not None:
+        for cid in ids:
+            active_people: set[str] = set()
+            for e in enr_by_company.get(cid, []):
+                if Attio.value(e, "outcome") == account_state.NEVER_SENT_OUTCOME:
+                    continue
+                if Attio.value(e, "channel") != "LinkedIn":
+                    continue
+                act = _enrollment_activity(e)
+                if act is None or (today - act).days > LINKEDIN_ACCOUNT_WINDOW_DAYS:
+                    continue
+                active_people.update(_ref_ids(e, "person"))
+            linkedin_active_out[cid] = len(active_people)
+
     views: dict[str, "account_state.AccountView"] = {}
     for cid, company in companies.items():
         people = people_by_company.get(cid, [])
@@ -887,74 +1136,162 @@ def fleet_capacity(accounts) -> dict:
 # ─────────────────────────────────────────────────────────────────── assembly
 
 def check_campaigns(provider=None, cids: list[str] | None = None, *, strict: bool,
-                    instantly=None) -> dict[str, dict]:
-    """Judge every campaign id once. Without an API key nothing can be
-    verified: a dry run (strict=False) passes them through unverified, exactly
-    as before; an apply run (strict=True) fails them all, because writing
-    enrollment rows for a push that can never happen is the worse outcome."""
+                    instantly=None, channel: str = "Email") -> dict[str, dict]:
+    """Judge every campaign id once, for ONE provider's ids (callers judge
+    each channel's own ids through their own call — a HeyReach id and a
+    Smartlead id are never mixed in one `cids` list). Without an API key
+    nothing can be verified: a dry run (strict=False) passes them through
+    unverified, exactly as before; an apply run (strict=True) fails them
+    all, because writing enrollment rows for a push that can never happen
+    is the worse outcome."""
     provider = provider if provider is not None else instantly
     cids = list(dict.fromkeys(c for c in (cids or []) if c))
     if not provider.api_key:
         out = {}
         for cid in cids:
             j = _blank(cid)
+            j["channel"] = channel
             j["skipped"] = "INSTANTLY_API_KEY not set"
             if strict:
-                j["failures"] = ["INSTANTLY_API_KEY not set: cannot verify the campaign"]
+                j["failures"] = [
+                    f"INSTANTLY_API_KEY not set: cannot verify the {channel} campaign"]
             j["ok"] = not strict
             out[cid] = j
         return out
     raw = fetch_campaigns(provider, cids)
     accounts = fetch_accounts(provider) if any(c is not None for c in raw.values()) else None
-    return {cid: judge_campaign(cid, raw[cid], accounts) for cid in cids}
+    return {cid: judge_campaign(cid, raw[cid], accounts, channel=channel) for cid in cids}
+
+
+def seat_report(provider) -> dict:
+    """`{'checked': bool, 'seats': int, 'connected': int, 'error': str | None}`
+    from `provider.accounts()` (`Account.healthy` is the connected flag).
+    Never raises: `context/research/heyreach-api-2026-09-16.md` §3/§8 found
+    HeyReach's `li_account/GetAll` can legitimately answer zero seats on a
+    day a seat is demonstrably still sending — `checked: True, seats: 0` is
+    itself the real, reportable answer, never `checked: False` (which means
+    "the question could not even be asked"). A raised exception from the
+    provider IS "could not be asked", so that — and only that — is what
+    flips `checked` to False."""
+    try:
+        accounts = provider.accounts()
+    except Exception as e:      # noqa: BLE001 — a seat report must never crash a run
+        return {"checked": False, "seats": 0, "connected": 0, "error": str(e)}
+    accounts = _as_accounts(accounts) or {}
+    connected = sum(1 for a in accounts.values() if a.healthy)
+    return {"checked": True, "seats": len(accounts), "connected": connected, "error": None}
 
 
 def check_leads(provider=None, leads: list[Lead] | None = None, *, icp: dict,
-                gates: Gates | None = None, strict: bool = False, instantly=None) -> dict:
-    """One membership fetch for the whole batch, then the judges.
+                gates: Gates | None = None, strict: bool = False, instantly=None,
+                linkedin_provider=None) -> dict:
+    """One membership fetch per channel, merged into ONE map, then the
+    judges over the whole batch (cross-channel bookkeeping — the
+    per-account cap — must stay one pass; see `judge_batch`).
 
-    Builds a `Gates` when none is given, and fetches `lead_cap` from the
-    provider when the given (or built) `Gates` doesn't already carry one.
-    `strict` mirrors `check_campaigns`: when the cap could not be counted at
-    all (no API key), every lead fails rather than passing through
-    unweighed — writing enrollment rows for a push that cannot be verified
-    is the worse outcome, the same posture `check_campaigns(strict=True)`
-    already takes for a campaign it cannot verify.
+    Builds a `Gates` when none is given, and fetches `lead_cap` (the EMAIL
+    workspace cap; HeyReach publishes none) from `provider` when the given
+    (or built) `Gates` doesn't already carry one — `incoming` counts only
+    the batch's Email leads, since a LinkedIn lead is never weighed against
+    it. `strict` mirrors `check_campaigns`: when the cap could not be
+    counted at all (no API key), every EMAIL lead fails rather than passing
+    through unweighed — writing enrollment rows for a push that cannot be
+    verified is the worse outcome, the same posture
+    `check_campaigns(strict=True)` already takes for a campaign it cannot
+    verify. A LinkedIn lead is NEVER failed by this (2026-09-17 fix): the
+    missing key belongs to `provider`, always the Email provider, and this
+    cap has nothing to say about a channel HeyReach never publishes one
+    for — it falls through to normal judging exactly as it would with a
+    working Email key.
+
+    `linkedin_provider`, when given, is the HeyReach client: leads with
+    `channel == 'LinkedIn'` have their membership fetched from it (by
+    profile-key identity, `Lead.identity`), the Email leads from `provider`
+    exactly as today (by lowercased email). The two membership maps are
+    merged into one dict keyed by identity, normalising EVERY key — on
+    both sides — through `linkedin_key`, so it cannot matter what spelling
+    WPL1's `HeyReachProvider.campaigns_holding` happens to echo back;
+    `judge_batch`'s own `membership.get(lead.identity)` lookup already
+    normalises its half by construction (`Lead.identity`).
     """
     provider = provider if provider is not None else instantly
     leads = leads or []
     if gates is None:
         gates = Gates(today=date.today())
     if gates.lead_cap is None and provider.api_key:
+        incoming_email = sum(1 for l in leads if l.channel == "Email")
         gates = Gates(today=gates.today, account_views=gates.account_views,
-                      lead_cap=fetch_lead_cap(provider, incoming=len(leads)),
+                      lead_cap=fetch_lead_cap(provider, incoming=incoming_email),
                       stale_days=gates.stale_days,
-                      catch_all_active=gates.catch_all_active)
+                      catch_all_active=gates.catch_all_active,
+                      linkedin_active=gates.linkedin_active)
     if not leads:
         return judge_batch([], icp=icp, membership=None, gates=gates)
+    cap_failures: list[dict] = []
     if strict and gates.lead_cap is None and not provider.api_key:
+        # `provider` here is always the EMAIL provider, and this ceiling
+        # (`fetch_lead_cap`'s own docstring) is an EMAIL-workspace-specific
+        # gate — HeyReach publishes no such cap, so a missing Email API key
+        # says nothing about whether a LinkedIn lead can be pushed. Refuse
+        # only the batch's Email leads here; a LinkedIn lead falls through
+        # to normal judging below, matching `judge_batch`'s own `over`
+        # branch (`getattr(lead, "channel", "Email") == "Email"`,
+        # 2026-09-17 fix — this used to write `lead_cap` failures for the
+        # WHOLE batch, LinkedIn leads included).
         reason = "INSTANTLY_API_KEY not set: cannot count workspace leads"
-        out = {"checked": len(leads), "failures": [], "flags": [],
-              "membership_checked": False, "lead_cap": None, "gates_checked": True}
+        checked_total = len(leads)
+        remaining: list[Lead] = []
         for lead in leads:
-            out["failures"].append({"record_id": lead.record_id, "email": lead.email,
-                                    "code": "lead_cap", "reason": reason})
-        return out
-    membership = None
-    if provider.api_key:
-        membership = fetch_membership(provider, [l.email for l in leads if l.email])
-    return judge_batch(leads, icp=icp, membership=membership, gates=gates)
+            if getattr(lead, "channel", "Email") == "Email":
+                cap_failures.append({"record_id": lead.record_id, "email": lead.email,
+                                     "code": "lead_cap", "reason": reason})
+            else:
+                remaining.append(lead)
+        if not remaining:
+            return {"checked": checked_total, "failures": cap_failures, "flags": [],
+                    "membership_checked": False, "lead_cap": None, "gates_checked": True}
+        leads = remaining
+
+    email_leads = [l for l in leads if l.channel != "LinkedIn"]
+    linkedin_leads = [l for l in leads if l.channel == "LinkedIn"]
+    membership: dict[str, set[str]] = {}
+    membership_checked = False
+    if provider.api_key and email_leads:
+        for addr, cids in fetch_membership(
+                provider, [l.email for l in email_leads if l.email]).items():
+            membership[addr] = membership.get(addr, set()) | set(cids)
+        membership_checked = True
+    if linkedin_provider is not None and getattr(linkedin_provider, "api_key", None) \
+            and linkedin_leads:
+        li_keys = [l.identity for l in linkedin_leads if l.identity]
+        for addr, cids in fetch_membership(linkedin_provider, li_keys).items():
+            key = linkedin_key(addr)
+            if key:
+                membership[key] = membership.get(key, set()) | set(cids)
+        membership_checked = True
+
+    result = judge_batch(leads, icp=icp,
+                         membership=membership if membership_checked else None,
+                         gates=gates)
+    if cap_failures:
+        # The Email leads refused above (no API key to count the workspace
+        # cap against) never reached `judge_batch` at all — fold them back
+        # in so the caller sees the WHOLE batch's outcome, not just the
+        # LinkedIn remainder that got judged normally.
+        result = {**result, "checked": result["checked"] + len(cap_failures),
+                 "failures": cap_failures + result["failures"]}
+    return result
 
 
 def report(campaigns: dict[str, dict], leads: dict | None, *,
-          capacity: dict | None = None) -> dict:
+          capacity: dict | None = None, seats: dict | None = None) -> dict:
     if leads is None:
         leads = {"checked": 0, "skipped": "no routing given, lead checks skipped",
                  "failures": [], "flags": [], "membership_checked": False,
                  "lead_cap": None, "gates_checked": False}
     ok = all(c["ok"] for c in campaigns.values()) and not leads["failures"]
     return {"ok": ok, "campaigns": campaigns, "leads": leads,
-           "lead_cap": leads.get("lead_cap"), "capacity": capacity}
+           "lead_cap": leads.get("lead_cap"), "capacity": capacity, "seats": seats}
 
 
 # ──────────────────────────────────────────────────────────────────────── cli

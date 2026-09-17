@@ -11,6 +11,83 @@ selects the id column by provider), just not in this sentence. Designed in
 (both written for Instantly and not yet updated for Smartlead); decisions in
 `context/process/decisions.md`.
 
+**2026-09-16, LinkedIn/HeyReach (WPL2) — channel-aware from top to
+bottom.** A second channel, LinkedIn (through HeyReach), landed alongside
+Email — `context/process/11-linkedin-heyreach.md` is the design, the
+2026-09-16 18:16 entry (and its 18:18 amendment) in `decisions.md` is the
+grill. The load-bearing facts for anyone editing this package next:
+
+- **`models.lane_key(channel, lane) -> f'{channel}:{lane}'` is THE key** for
+  lane demand, `LaneBudget`, executed counts and the loop's KPI state, from
+  now on — a bare lane string must never be used as one of those dict keys
+  again. Email `'podcast'` and LinkedIn `'podcast'` are two different lanes
+  with two different P/E cells on the sheet (rows 3 and 12) and two
+  different budgets; folding them onto one key would let one channel
+  silently spend the other's demand or credit the other's E cell.
+  `LaneBudget.take(channel, lane)` and `.remaining()`/`.spent()` are all
+  `lane_key`-keyed; so are `writeback.executed_by_lane`'s and
+  `loop._went_by_lane`'s return dicts, and `sheet.write_executed`'s lookup
+  into `executed`.
+- **Three new reason codes**, added to the closed vocabulary in
+  `reasons.py`: `fill:no_linkedin_url` (a chosen LinkedIn pick has no
+  `linkedin` URL on record), `fill:channel_busy` (the person has an open
+  enrollment on the OTHER channel inside the 14-day window,
+  `models.CHANNEL_WINDOW_DAYS`), and `route:channel_mismatch` (a live row
+  structurally matches the slice but belongs to the other channel — never
+  the generic `route:no_live_row`, which means no row matches at all).
+  `FILL_PRECEDENCE` also moved `fill:no_slice`/`fill:lane_mismatch` ahead
+  of `fill:no_email`/`fill:not_verified`: the lane (and therefore which
+  channel's reachability rule even applies) has to be chosen before
+  reachability can be asked at all. A no-email-and-no-slice person now
+  stops `fill:no_slice`, not `fill:no_email` — a deliberate
+  reclassification, not a loosened precedence.
+- **`route.with_people(table, pick_dicts, routed)` gained a required third
+  argument** and two new RESERVED top-level keys in `routing.json`,
+  alongside `people`: `channels` (`{campaign_id: channel}`) and
+  `person_channel` (`{person record id: channel}`), built from `routed`
+  (node 5's own output) so dispatch can choose a provider per campaign row
+  without re-reading the sheet. Both are skipped for a `Routed` whose pick
+  has no `record_id` yet, same as `people`; dispatch tolerates their
+  absence, so an old routing.json with neither key still works.
+- **The channel-aware fill rule** (`fill.choose_slice`, `fill.
+  derive_slice`): for a candidate, build `[(lane, ch) for lane in
+  candidate_lanes for ch in models.CHANNELS]`, keep only pairs with BOTH
+  budget (`LaneBudget`) and a routable row (`route.routable`, which treats
+  a matching live row with a still-blank campaign id as routable — see
+  below), prefer the first survivor that doesn't collide with a slice
+  already taken at the account, fall back to the first survivor otherwise.
+  Reachability (email address + verification, or a LinkedIn URL) is
+  checked AFTER the pair is chosen, never before. This one rule is what
+  makes today's live sheet route entirely to LinkedIn with zero
+  special-casing: every email campaign row is `live=FALSE` today, so no
+  Email pair is ever routable. Per-account caps are now per CHANNEL
+  (`account_state.ACCOUNT_CAP` = 4 for Email, `models.
+  LINKEDIN_ACCOUNT_CAP` = 2 for LinkedIn); `fill.linkedin_active` and
+  `fill.other_channel_open` are the two new pure helpers behind the cap and
+  the one-channel-per-14-days rule, respectively. `fill:catch_all_cap` and
+  `fill:bench_stale` apply to Email picks only — a LinkedIn pick needs no
+  verified email at all. Distinct-slice collision (`fill:slice_taken`)
+  stays SHARED across channels: one podcast person per account, whatever
+  the channel.
+- **The gotcha: a LinkedIn row's use case comes from column H — the ONE
+  place column H is authoritative.** Every email row's use case is still
+  the LAST TOKEN of column A (the campaign name), exactly as before; only
+  a LinkedIn row (`channel == 'LinkedIn'`, or a name starting `li/`) reads
+  its use case from column H, falling back to its own variant token
+  (`'note'`/`'no-note'`) only when H is blank or `'-'`. A LinkedIn
+  campaign's id comes from column M (`HeyReach id`) regardless of
+  `SENDING_PROVIDER` — HeyReach is never selected by the email
+  id-column logic at all.
+- **Live dry-run evidence** (`tools/planner/runs/2026-09-17-wpl2-linkedin-dry.json`,
+  read against the live sheet with `--date 2026-09-16`, the pinned cohort):
+  112 people filled, every one of them on LinkedIn (as expected — every
+  email campaign row is live=FALSE today). Zero routed: 48 stop
+  `route:no_campaign_id` (a live, matching LinkedIn row whose column M is
+  still blank — WPL3 hasn't created the 8 HeyReach campaigns yet), 60 stop
+  `route:no_live_row` (mostly sales-lane picks — both LinkedIn sales rows
+  are `live=FALSE` per the 18:18 amendment), 4 stop `route:channel_mismatch`.
+  Zero routed is the CORRECT outcome of this run, not a defect.
+
 ## The nodes
 
 | # | Node | Module | Ledger unit |
@@ -44,11 +121,11 @@ python3 -m tools.planner loop --cohort tools/planner/runs/<date>-cohort.txt --la
 python3 -m tools.planner.test_planner                        # every suite, no network
 ```
 
-**Test modules** (all green as of 2026-09-16, run via `python3 -m
-tools.planner.test_planner`, no network): `test_sheet_writeback.py` 35,
-`test_accounts_fill.py` 25, `test_route_run.py` 19, `test_loop.py` 25, plus
+**Test modules** (all green as of 2026-09-17, run via `python3 -m
+tools.planner.test_planner`, no network): `test_sheet_writeback.py` 41,
+`test_accounts_fill.py` 34, `test_route_run.py` 23, `test_loop.py` 25, plus
 1 canonical-fixture route/research check in `test_planner.py` itself (the
-umbrella runner, not a separate suite). 105 checks total.
+umbrella runner, not a separate suite). 124 checks total.
 
 `plan` writes `tools/planner/runs/<date>-plan.json` and
 `tools/planner/runs/<date>-routing.json`; `writeback` reads a persisted
@@ -189,9 +266,9 @@ Gotchas that are not obvious:
 | Stage | Reasons |
 |---|---|
 | `demand` | `demand:no_demand` · `demand:lane_dropped` · `demand:unknown_lane` · `demand:no_day_column` |
-| `accounts` | `accounts:not_available` · `accounts:no_domain` · `accounts:over_batch` · `accounts:cohort_unavailable` |
-| `fill` | `fill:person_suppressed` · `fill:no_email` · `fill:not_verified` · `fill:no_slice` · `fill:lane_mismatch` · `fill:slice_taken` · `fill:account_cap` · `fill:catch_all_cap` · `fill:bench_stale` · `fill:no_lane_demand` |
-| `route` | `route:no_live_row` · `route:sub_niche_excluded` · `route:no_campaign_id` · `route:exhausted_use_cases` |
+| `accounts` | `accounts:not_available` · `accounts:no_domain` · `accounts:over_batch` · `accounts:cohort_unavailable` · `accounts:no_routable_row` |
+| `fill` | `fill:person_suppressed` · `fill:no_slice` · `fill:lane_mismatch` · `fill:no_email` · `fill:not_verified` · `fill:no_linkedin_url` · `fill:channel_busy` · `fill:slice_taken` · `fill:account_cap` · `fill:catch_all_cap` · `fill:bench_stale` · `fill:no_lane_demand` (this IS `FILL_PRECEDENCE`'s order, not an alphabetised list) |
+| `route` | `route:no_live_row` · `route:channel_mismatch` · `route:sub_niche_excluded` · `route:no_campaign_id` · `route:exhausted_use_cases` (this IS `ROUTE_PRECEDENCE`'s order) |
 | `research` | `research:hook_pending` · `research:hook_rejected` |
 | `writeback` | `writeback:no_day_column` · `writeback:no_lane_row` · `writeback:nothing_executed` · `writeback:already_written` · `writeback:ambiguous_lane` · `writeback:sheet_error` |
 | `sweep` | `sweep:not_dispatched` · `sweep:no_company` · `sweep:already_in_sequence` · `sweep:failed` |
@@ -277,6 +354,10 @@ exactly one bucket.
   `route:unrouted_segment` codes). This closes what used to be an open
   issue (`tools/ingest/CLAUDE.md`'s WP12 section once flagged `sheet.py`
   as "reads column B with no provider awareness"; it is fixed).
+  **A LinkedIn row (2026-09-16) is the one exception**: its id ALWAYS
+  comes from column M (`HeyReach id`), regardless of `SENDING_PROVIDER` —
+  HeyReach is not an email-sending provider, so the provider-selected
+  column logic above never applies to it.
 - **The sheet read is ragged — never index blind.** The Google Sheets API
   truncates trailing empty cells, so a Campaigns row can arrive with as few
   as 8 cells (no required vars, no live) and a demand row can be shorter
@@ -290,12 +371,19 @@ exactly one bucket.
   The ledger report for the `plan` command uses the default label
   `planner` (`<date>-planner.json`), keeping the run report and the plan
   doc as two separate files with two separate names.
-- **Every `live` cell on the Campaigns tab is FALSE as of 2026-09-15** (only
-  the routing test fixtures in this unit ever flip one to TRUE). A dry run
-  against the live sheet legitimately routes nobody and benches every pick
-  `route:no_live_row` — that is a correct run reporting a real gap in the
-  tab, not a broken planner. Don't "fix" it by loosening the `live = TRUE`
-  filter; fix the tab (`04-decision-layer.md`, "Fixes the tab needs").
+- **Every EMAIL `live` cell on the Campaigns tab is FALSE as of 2026-09-16**
+  (mailboxes aren't pool-ready yet — see `tools/ingest/CLAUDE.md`). Only
+  the routing test fixtures in this unit ever flip one to TRUE. This is
+  precisely why the channel-aware fill rule (above) needs no
+  special-casing to send everyone to LinkedIn today: no Email pair is ever
+  routable, so it's never a survivor. **The LinkedIn rows are a different
+  story** — 6 of 8 are live TRUE (podcast ×2, mentorship ×2, content ×2;
+  the two sales rows stay FALSE per the 18:18 amendment), so a dry run
+  against the live sheet fills real LinkedIn picks and benches them
+  `route:no_campaign_id` (column M still blank, pending WPL3) rather than
+  `route:no_live_row` — see the live dry-run evidence above. Don't "fix"
+  either gap by loosening the `live = TRUE` filter; fix the tab
+  (`04-decision-layer.md`, "Fixes the tab needs", and WPL3 for column M).
 - **The planner writes `routing.json` but does NOT put anyone in the
   Campaign queue.** `tools.ingest.dispatch.execute` pushes whoever is
   already in the queue, using the routed segment `routing.json` hands it —

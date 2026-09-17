@@ -29,7 +29,11 @@ from tools.ingest.attio import Attio
 from tools.ingest.ledger import Ledger, LedgerError
 
 from .accounts import benched_emailable, flag_unqueued, pick_accounts, pick_cohort, read_cohort
-from .fill import LaneBudget, candidates, fill, fill_account, tried_use_cases
+from .fill import (
+    LaneBudget, candidates, fill, fill_account, linkedin_active,
+    other_channel_open, tried_use_cases,
+)
+from .models import CHANNEL_WINDOW_DAYS, CampaignRow, LINKEDIN_ACCOUNT_CAP, lane_key
 from .reasons import FLAGS, REASONS
 
 FAILURES: list[str] = []
@@ -39,7 +43,15 @@ TODAY = date(2026, 9, 15)
 # Generous enough that nothing in the comprehensive run is blocked by
 # demand — `test_fill_no_lane_demand_isolated` is the dedicated test for
 # that reason instead (see its docstring for why it can't share this run).
-GENEROUS_BUDGET = {'podcast': 20, 'mentorship': 20, 'sales': 20, 'content': 50}
+# Every one of these tests predates the LinkedIn channel and is really
+# testing Email-only behaviour: keying the budget under `lane_key('Email',
+# ...)` and never giving LinkedIn a budget entry is what keeps every pick
+# on Email exactly as before — a (lane, 'LinkedIn') pair simply never has
+# budget, so it's never a survivor (`fill.choose_slice`'s own docstring).
+GENEROUS_BUDGET = {
+    lane_key('Email', 'podcast'): 20, lane_key('Email', 'mentorship'): 20,
+    lane_key('Email', 'sales'): 20, lane_key('Email', 'content'): 50,
+}
 
 
 def check(label: str, got, want) -> None:
@@ -591,14 +603,14 @@ def test_fill_no_lane_demand_isolated() -> None:
 
     ledger = Ledger('planner_test_isolated', vocabulary=REASONS, flag_vocabulary=FLAGS)
     stage = ledger.stage('fill')
-    budget = LaneBudget({'sales': 0})
+    budget = LaneBudget({lane_key('Email', 'sales'): 0})
     picks, reverify = fill_account(account, budget, stage, today=TODAY)
     stage.balance()
 
     check("no picks", picks, [])
     check("p-thin-nodemand -> no_lane_demand once sales is spent",
           stage._stopped[0].reason if stage._stopped else None, 'fill:no_lane_demand')
-    check("budget never went negative", budget.remaining()['sales'] >= 0, True)
+    check("budget never went negative", budget.remaining()[lane_key('Email', 'sales')] >= 0, True)
 
 
 def test_fill_catch_all_cap_isolated() -> None:
@@ -617,7 +629,7 @@ def test_fill_catch_all_cap_isolated() -> None:
 
     ledger = Ledger('planner_test_isolated', vocabulary=REASONS, flag_vocabulary=FLAGS)
     stage = ledger.stage('fill')
-    budget = LaneBudget({'sales': 10})
+    budget = LaneBudget({lane_key('Email', 'sales'): 10})
     picks, _ = fill_account(account, budget, stage, today=TODAY)
     stage.balance()
 
@@ -645,7 +657,7 @@ def test_fill_derives_slice_when_blank() -> None:
 
     ledger = Ledger('planner_test_isolated', vocabulary=REASONS, flag_vocabulary=FLAGS)
     stage = ledger.stage('fill')
-    budget = LaneBudget({'sales': 0, 'content': 5, 'podcast': 0, 'mentorship': 5})
+    budget = LaneBudget({lane_key('Email', 'sales'): 0, lane_key('Email', 'content'): 5, lane_key('Email', 'podcast'): 0, lane_key('Email', 'mentorship'): 5})
     picks, _ = fill_account(account, budget, stage, today=TODAY)
     stage.balance()
 
@@ -686,7 +698,7 @@ def test_fill_relanes_a_never_worked_person_with_a_baked_in_slice() -> None:
 
     ledger = Ledger('planner_test_isolated', vocabulary=REASONS, flag_vocabulary=FLAGS)
     stage = ledger.stage('fill')
-    budget = LaneBudget({'sales': 5, 'content': 5, 'podcast': 5, 'mentorship': 5})
+    budget = LaneBudget({lane_key('Email', 'sales'): 5, lane_key('Email', 'content'): 5, lane_key('Email', 'podcast'): 5, lane_key('Email', 'mentorship'): 5})
     picks, _ = fill_account(account, budget, stage, today=TODAY)
     stage.balance()
     by_id = {p.record_id: p for p in picks}
@@ -729,7 +741,7 @@ def test_derive_slice_avoids_collision_between_never_worked_siblings() -> None:
 
     ledger = Ledger('planner_test_isolated', vocabulary=REASONS, flag_vocabulary=FLAGS)
     stage = ledger.stage('fill')
-    budget = LaneBudget({'sales': 5, 'content': 5})
+    budget = LaneBudget({lane_key('Email', 'sales'): 5, lane_key('Email', 'content'): 5})
     picks, _ = fill_account(account, budget, stage, today=TODAY)
     stage.balance()
 
@@ -751,7 +763,7 @@ def test_derive_slice_gives_l3_three_distinct_lanes() -> None:
 
     ledger = Ledger('planner_test_isolated', vocabulary=REASONS, flag_vocabulary=FLAGS)
     stage = ledger.stage('fill')
-    budget = LaneBudget({'sales': 5, 'podcast': 5, 'mentorship': 5})
+    budget = LaneBudget({lane_key('Email', 'sales'): 5, lane_key('Email', 'podcast'): 5, lane_key('Email', 'mentorship'): 5})
     picks, _ = fill_account(account, budget, stage, today=TODAY)
     stage.balance()
 
@@ -775,7 +787,7 @@ def test_derive_slice_falls_back_to_slice_taken_when_every_lane_collides() -> No
 
     ledger = Ledger('planner_test_isolated', vocabulary=REASONS, flag_vocabulary=FLAGS)
     stage = ledger.stage('fill')
-    budget = LaneBudget({'sales': 5, 'content': 0})
+    budget = LaneBudget({lane_key('Email', 'sales'): 5, lane_key('Email', 'content'): 0})
     picks, _ = fill_account(account, budget, stage, today=TODAY)
     stage.balance()
 
@@ -783,6 +795,488 @@ def test_derive_slice_falls_back_to_slice_taken_when_every_lane_collides() -> No
     check("it takes Ops/L2/sales", picks[0].slice, 'Ops/L2/sales')
     check("the second stops slice_taken, not no_slice or silently dropped",
           [s.reason for s in stage._stopped], ['fill:slice_taken'])
+
+
+# ------------------------------------------------------- LinkedIn / channel
+
+
+def _channel_person(rid: str, level: str, *, role_type: str = 'Operations',
+                    email: str | None = 'x@example.com', verification: str | None = 'Verified',
+                    linkedin: str | None = None) -> dict:
+    """Like `_blank_slice_person`, but with full control over email vs
+    LinkedIn reachability — exactly what the channel tests below need to
+    isolate."""
+    values: dict = {
+        'name': [{'full_name': rid}],
+        'target_level': [{'option': {'title': level}}],
+        'role_type': [{'option': {'title': role_type}}],
+        'slice': [],
+        'do_not_contact': [], 'contact_status': [],
+    }
+    if email is not None:
+        values['email_addresses'] = [{'email_address': email}]
+    else:
+        values['email_addresses'] = []
+    if verification is not None:
+        values['email_verification'] = [{'option': {'title': verification},
+                                         'active_from': '2026-09-15T00:00:00.000000000Z'}]
+    if linkedin is not None:
+        values['linkedin'] = [{'value': linkedin}]
+    return {'id': {'record_id': rid}, 'values': values}
+
+
+def _channel_enrollment(record_id: str, person_id: str, channel: str, enrolled_date: str, *,
+                        outcome: str | None = None) -> dict:
+    values: dict = {
+        'person': [{'target_record_id': person_id}],
+        'channel': [{'option': {'title': channel}}],
+        'enrolled_date': [{'value': enrolled_date}],
+    }
+    if outcome is not None:
+        values['outcome'] = [{'value': outcome}]
+    return {'id': {'record_id': record_id}, 'values': values}
+
+
+def _isolated_account_full(record_id: str, people: list[dict], enrollments: tuple = ()):
+    """`_isolated_account`, plus real `enrollments` — the LinkedIn/channel
+    tests need `account.enrollments` populated to exercise
+    `fill.other_channel_open` / `fill.linkedin_active`."""
+    from .models import AccountPick
+    return AccountPick(
+        record_id=record_id, name=record_id, domain=None, employee_range='11-50',
+        sub_niches=(), view=_empty_account_view(), last_touch=None,
+        benched_emailable=len(people), distinct_slices=0,
+        company={'id': {'record_id': record_id}, 'values': {}},
+        people=tuple(people), enrollments=tuple(enrollments),
+    )
+
+
+_LINKEDIN_SALES_ROW = CampaignRow(
+    name='li/sales/L3/Ops/no-note', campaign_id='hr-sales', niche='Property Management',
+    sub_niches=(), target_level='L3', persona='Department Head', employee_range='11-50',
+    use_case='sales-general', required_vars=(), live=True, approach='sales', function=None,
+    row=1, channel='LinkedIn', variant='no-note', target_levels=('L3',),
+    personas=('Department Head',),
+)
+_EMAIL_SALES_ROW = CampaignRow(
+    name='sales/Ops/L3/Head/11-50/sales-general', campaign_id='cid-sales',
+    niche='Property Management', sub_niches=(), target_level='L3', persona='Department Head',
+    employee_range='11-50', use_case='sales-general', required_vars=(), live=True,
+    approach='sales', function=None, row=2, channel='Email', target_levels=('L3',),
+    personas=('Department Head',),
+)
+
+
+def test_fill_linkedin_url_no_email_fills_linkedin_lane() -> None:
+    """A person with a LinkedIn URL and no email at all, on a tab whose
+    only live row for this slice is LinkedIn, fills the LinkedIn lane —
+    the LinkedIn-block launch's core scenario (today every Email row is
+    live=FALSE, so this is the everyday case, not an edge case)."""
+    person = _channel_person('p-li-only', 'L3', email=None, verification=None,
+                             linkedin='linkedin.com/in/p-li-only')
+    account = _isolated_account_full('acct-li', [person])
+    budget = LaneBudget({lane_key('LinkedIn', 'sales'): 5})
+
+    ledger = Ledger('planner_test_isolated', vocabulary=REASONS, flag_vocabulary=FLAGS)
+    stage = ledger.stage('fill')
+    picks, _ = fill_account(account, budget, stage, today=TODAY, rows=[_LINKEDIN_SALES_ROW])
+    stage.balance()
+
+    check("the person is picked", [p.record_id for p in picks], ['p-li-only'])
+    check("channel is LinkedIn", picks[0].channel, 'LinkedIn')
+    check("lane is sales", picks[0].lane, 'sales')
+    check("the pick carries the LinkedIn URL", picks[0].linkedin, 'linkedin.com/in/p-li-only')
+    check("arrived == passed + stopped", len(stage._arrived), len(stage._passed) + len(stage._stopped_ids))
+
+
+def test_fill_no_email_on_an_email_only_tab() -> None:
+    """The SAME kind of person (no email, has a LinkedIn URL) on a tab
+    whose only live row for this slice is EMAIL: Email is the only lane
+    with budget, so it's the only survivor and the chosen channel — and a
+    person with no email address at all stops `fill:no_email`, exactly
+    today's behaviour, byte-for-byte."""
+    person = _channel_person('p-no-email-2', 'L3', email=None, verification=None,
+                             linkedin='linkedin.com/in/p-no-email-2')
+    account = _isolated_account_full('acct-email-only', [person])
+    budget = LaneBudget({lane_key('Email', 'sales'): 5})
+
+    ledger = Ledger('planner_test_isolated', vocabulary=REASONS, flag_vocabulary=FLAGS)
+    stage = ledger.stage('fill')
+    picks, _ = fill_account(account, budget, stage, today=TODAY, rows=[_EMAIL_SALES_ROW])
+    stage.balance()
+
+    check("nobody picked", picks, [])
+    check("stops fill:no_email (Email was the only channel with budget)",
+         stage._stopped[0].reason if stage._stopped else None, 'fill:no_email')
+
+
+def test_fill_no_linkedin_url_on_a_linkedin_only_tab() -> None:
+    """A person with an email but no LinkedIn URL, on a tab whose only
+    live row for this slice is LinkedIn (LinkedIn is the only lane with
+    budget): stops `fill:no_linkedin_url`, never `fill:no_email` — Email
+    reachability is never even asked because Email was never the chosen
+    channel."""
+    person = _channel_person('p-no-url', 'L3', email='p-no-url@example.com',
+                             verification='Verified', linkedin=None)
+    account = _isolated_account_full('acct-li-only', [person])
+    budget = LaneBudget({lane_key('LinkedIn', 'sales'): 5})
+
+    ledger = Ledger('planner_test_isolated', vocabulary=REASONS, flag_vocabulary=FLAGS)
+    stage = ledger.stage('fill')
+    picks, _ = fill_account(account, budget, stage, today=TODAY, rows=[_LINKEDIN_SALES_ROW])
+    stage.balance()
+
+    check("nobody picked", picks, [])
+    check("stops fill:no_linkedin_url", stage._stopped[0].reason if stage._stopped else None,
+         'fill:no_linkedin_url')
+
+
+def test_fill_channel_busy_email_open_blocks_linkedin() -> None:
+    """A person otherwise headed for LinkedIn (LinkedIn is the only lane
+    with budget, they carry a URL) but with an OPEN Email enrollment from
+    3 days ago (well inside the 14-day window, `models.CHANNEL_WINDOW_
+    DAYS`) stops `fill:channel_busy` — one channel per person per 14 days,
+    decisions.md."""
+    person = _channel_person('p-busy-1', 'L3', email='p-busy-1@example.com',
+                             verification='Verified', linkedin='linkedin.com/in/p-busy-1')
+    enrolled = (TODAY - __import__('datetime').timedelta(days=3)).isoformat()
+    enrollment = _channel_enrollment('enr-busy-1', 'p-busy-1', 'Email', enrolled)
+    account = _isolated_account_full('acct-busy-1', [person], (enrollment,))
+    budget = LaneBudget({lane_key('LinkedIn', 'sales'): 5})
+
+    ledger = Ledger('planner_test_isolated', vocabulary=REASONS, flag_vocabulary=FLAGS)
+    stage = ledger.stage('fill')
+    picks, _ = fill_account(account, budget, stage, today=TODAY, rows=[_LINKEDIN_SALES_ROW])
+    stage.balance()
+
+    check("nobody picked", picks, [])
+    check("stops fill:channel_busy", stage._stopped[0].reason if stage._stopped else None,
+         'fill:channel_busy')
+
+    # the pure helper directly, no ledger needed
+    check("other_channel_open() itself says True",
+         other_channel_open('p-busy-1', [enrollment], 'LinkedIn', TODAY), True)
+    check("...but False for the SAME channel (Email chosen, Email already open)",
+         other_channel_open('p-busy-1', [enrollment], 'Email', TODAY), False)
+
+
+def test_fill_channel_busy_mirror_linkedin_open_blocks_email() -> None:
+    """The mirror case: a person headed for Email (Email is the only lane
+    with budget) with an open LinkedIn enrollment 3 days old stops
+    `fill:channel_busy` too — the rule is symmetric."""
+    person = _channel_person('p-busy-2', 'L3', email='p-busy-2@example.com',
+                             verification='Verified', linkedin='linkedin.com/in/p-busy-2')
+    enrolled = (TODAY - __import__('datetime').timedelta(days=3)).isoformat()
+    enrollment = _channel_enrollment('enr-busy-2', 'p-busy-2', 'LinkedIn', enrolled)
+    account = _isolated_account_full('acct-busy-2', [person], (enrollment,))
+    budget = LaneBudget({lane_key('Email', 'sales'): 5})
+
+    ledger = Ledger('planner_test_isolated', vocabulary=REASONS, flag_vocabulary=FLAGS)
+    stage = ledger.stage('fill')
+    picks, _ = fill_account(account, budget, stage, today=TODAY, rows=[_EMAIL_SALES_ROW])
+    stage.balance()
+
+    check("nobody picked", picks, [])
+    check("stops fill:channel_busy (mirror case)",
+         stage._stopped[0].reason if stage._stopped else None, 'fill:channel_busy')
+
+
+def test_fill_channel_busy_older_than_window_does_not_block() -> None:
+    """An open enrollment on the other channel OLDER than the 14-day
+    window is no longer 'busy' — the person is reachable again."""
+    person = _channel_person('p-busy-3', 'L3', email='p-busy-3@example.com',
+                             verification='Verified', linkedin='linkedin.com/in/p-busy-3')
+    enrolled = (TODAY - __import__('datetime').timedelta(days=CHANNEL_WINDOW_DAYS + 1)).isoformat()
+    enrollment = _channel_enrollment('enr-busy-3', 'p-busy-3', 'Email', enrolled)
+    account = _isolated_account_full('acct-busy-3', [person], (enrollment,))
+    budget = LaneBudget({lane_key('LinkedIn', 'sales'): 5})
+
+    ledger = Ledger('planner_test_isolated', vocabulary=REASONS, flag_vocabulary=FLAGS)
+    stage = ledger.stage('fill')
+    picks, _ = fill_account(account, budget, stage, today=TODAY, rows=[_LINKEDIN_SALES_ROW])
+    stage.balance()
+
+    check("the person IS picked once the other channel's window has lapsed",
+         [p.record_id for p in picks], ['p-busy-3'])
+    check("channel is LinkedIn", picks[0].channel if picks else None, 'LinkedIn')
+
+
+def test_fill_linkedin_account_cap_email_unaffected() -> None:
+    """`models.LINKEDIN_ACCOUNT_CAP` (2) caps LinkedIn independently of the
+    Email cap (4, `account_state.ACCOUNT_CAP`): the third LinkedIn pick at
+    one account stops `fill:account_cap` while a fourth pick going to
+    Email at the SAME account still passes — two separate counters, not
+    one shared one."""
+    li_people = [
+        _channel_person('p-cap-li-1', 'L3', role_type='Operations',
+                        email=None, verification=None, linkedin='linkedin.com/in/1'),
+        _channel_person('p-cap-li-2', 'L3', role_type='Leasing',
+                        email=None, verification=None, linkedin='linkedin.com/in/2'),
+        _channel_person('p-cap-li-3', 'L3', role_type='Maintenance / Facilities',
+                        email=None, verification=None, linkedin='linkedin.com/in/3'),
+    ]
+    email_person = _channel_person('p-cap-email-4', 'L2', role_type='Operations',
+                                   email='p-cap-email-4@example.com', verification='Verified')
+    account = _isolated_account_full('acct-cap', li_people + [email_person])
+
+    li_row = _LINKEDIN_SALES_ROW
+    content_row = CampaignRow(
+        name='content/Ops/L2/Manager/11-50/content', campaign_id='cid-content',
+        niche='Property Management', sub_niches=(), target_level='L2', persona='Manager',
+        employee_range='11-50', use_case='content', required_vars=(), live=True,
+        approach='content', function=None, row=3, channel='Email', target_levels=('L2',),
+        personas=('Manager',),
+    )
+    budget = LaneBudget({
+        lane_key('LinkedIn', 'sales'): 10,
+        lane_key('Email', 'content'): 10,
+    })
+
+    ledger = Ledger('planner_test_isolated', vocabulary=REASONS, flag_vocabulary=FLAGS)
+    stage = ledger.stage('fill')
+    picks, _ = fill_account(account, budget, stage, today=TODAY, rows=[li_row, content_row])
+    stage.balance()
+
+    by_id = {p.record_id: p for p in picks}
+    check("the first two LinkedIn picks pass", {'p-cap-li-1', 'p-cap-li-2'} <= set(by_id), True)
+    check("the third LinkedIn pick stops account_cap",
+         {s.id: s.reason for s in stage._stopped}.get('p-cap-li-3'), 'fill:account_cap')
+    check("the Email pick at the SAME account still passes", 'p-cap-email-4' in by_id, True)
+    check("the Email pick's channel is Email", by_id['p-cap-email-4'].channel, 'Email')
+    check("arrived == passed + stopped",
+         len(stage._arrived), len(stage._passed) + len(stage._stopped_ids))
+
+
+def test_fill_precedence_no_slice_beats_no_email() -> None:
+    """`reasons.py`'s 2026-09-16 reorder: a person with NO slice on record
+    AND no email/LinkedIn reachability at all stops `fill:no_slice`, never
+    `fill:no_email` — the lane has to be chosen (and fail to be chosen)
+    before reachability is even asked. Underivable here because there is
+    no `role_type` and the level isn't L4 (the only level that defaults a
+    blank role_type to Ops)."""
+    person = _channel_person('p-unreachable-no-slice', 'L2', role_type='',
+                             email=None, verification=None, linkedin=None)
+    person['values']['role_type'] = []   # no role_type at all -> function stays None
+    account = _isolated_account_full('acct-unreachable', [person])
+    budget = LaneBudget({lane_key('Email', 'sales'): 5, lane_key('Email', 'content'): 5})
+
+    ledger = Ledger('planner_test_isolated', vocabulary=REASONS, flag_vocabulary=FLAGS)
+    stage = ledger.stage('fill')
+    picks, _ = fill_account(account, budget, stage, today=TODAY)
+    stage.balance()
+
+    check("nobody picked", picks, [])
+    check("stops fill:no_slice, not fill:no_email",
+         stage._stopped[0].reason if stage._stopped else None, 'fill:no_slice')
+
+
+def test_linkedin_active_and_other_channel_open_pure_helpers() -> None:
+    """Direct unit coverage of the two new pure helpers, independent of
+    `fill_account`."""
+    from .models import AccountPick
+    recent = (TODAY - __import__('datetime').timedelta(days=2)).isoformat()
+    stale = (TODAY - __import__('datetime').timedelta(days=CHANNEL_WINDOW_DAYS + 5)).isoformat()
+    never_sent = _channel_enrollment('enr-ns', 'p-x', 'LinkedIn', recent, outcome='Never sent')
+    live_one = _channel_enrollment('enr-live', 'p-y', 'LinkedIn', recent)
+    old_one = _channel_enrollment('enr-old', 'p-z', 'LinkedIn', stale)
+    email_one = _channel_enrollment('enr-email', 'p-w', 'Email', recent)
+
+    account = AccountPick(
+        record_id='acct-helper', name='acct-helper', domain=None, employee_range='11-50',
+        sub_niches=(), view=_empty_account_view(), last_touch=None, benched_emailable=0,
+        distinct_slices=0, company={'id': {'record_id': 'acct-helper'}, 'values': {}},
+        people=(), enrollments=(never_sent, live_one, old_one, email_one),
+    )
+    check("linkedin_active counts only the live, non-Never-sent, in-window LinkedIn row",
+         linkedin_active(account, TODAY), 1)
+    check("other_channel_open finds the Email row for p-w when LinkedIn is chosen",
+         other_channel_open('p-w', account.enrollments, 'LinkedIn', TODAY), True)
+    check("other_channel_open ignores the Never-sent row for p-x",
+         other_channel_open('p-x', account.enrollments, 'Email', TODAY), False)
+    check("other_channel_open ignores the stale row for p-z",
+         other_channel_open('p-z', account.enrollments, 'Email', TODAY), False)
+    check("a stranger's id gets nothing", other_channel_open('nobody', account.enrollments,
+                                                             'Email', TODAY), False)
+
+
+def _wpl2_person(rid: str) -> dict:
+    """One of the WPL2 fixture people (2026-09-17 addition) loaded straight
+    off `fixtures/attio_people.json` — never hand-built inline — so this
+    suite exercises the actual fixture data the FIXTURES REQUIRED spec
+    asked for, not a re-derived stand-in."""
+    people = _load('attio_people.json')
+    return next(p for p in people if Attio.record_id(p) == rid)
+
+
+def _wpl2_enrollments(*rids: str) -> list[dict]:
+    enrollments = _load('attio_enrollments.json')
+    by_id = {Attio.record_id(e): e for e in enrollments}
+    return [by_id[rid] for rid in rids]
+
+
+def _wpl2_account(rid: str, people: list[dict], enrollments: list[dict] = ()):
+    """An `AccountPick` over WPL2 fixture people/enrollments, with a REAL
+    `account_state.account_view()` computed from them (not the always-
+    empty stand-in `_isolated_account_full` uses) — so `taken_slices`/
+    `taken['Email']` reflect the fixture's own enrollment history exactly
+    as the real pipeline would derive them."""
+    from .models import AccountPick
+    company = {'id': {'record_id': rid}, 'values': {'name': [{'value': rid}]}}
+    view = account_view(company, people, enrollments, today=TODAY)
+    return AccountPick(
+        record_id=rid, name=rid, domain=None, employee_range='11-50',
+        sub_niches=(), view=view, last_touch=None, benched_emailable=len(people),
+        distinct_slices=0, company=company, people=tuple(people),
+        enrollments=tuple(enrollments),
+    )
+
+
+def _wpl2_fill_one(person_rid: str, *, budget_pairs: dict, enrollment_rids: tuple[str, ...] = ()):
+    """Runs `fill_account` over exactly one WPL2 fixture person, isolated
+    at their own account — the same one-person-per-call pattern
+    `test_fill_channel_busy_*` already uses, so each of the six FIXTURES
+    REQUIRED scenarios ((a)-(f)) gets its own unambiguous, deterministic
+    channel choice via the budget it's handed, with zero cross-person
+    lane-budget interference."""
+    person = _wpl2_person(person_rid)
+    enrollments = _wpl2_enrollments(*enrollment_rids)
+    account = _wpl2_account(f'acct-wpl2-{person_rid}', [person], enrollments)
+    budget = LaneBudget(budget_pairs)
+    ledger = Ledger('planner_test_wpl2', vocabulary=REASONS, flag_vocabulary=FLAGS)
+    stage = ledger.stage('fill')
+    picks, _ = fill_account(account, budget, stage, today=TODAY, rows=None)
+    stage.balance()
+    stop = stage._stopped[0].reason if stage._stopped else None
+    return picks, stop
+
+
+def test_wpl2_fixture_person_a_linkedin_url_no_email_fills() -> None:
+    """(a) linkedin URL, no email address at all — forced onto LinkedIn
+    (Email:sales has no budget) and fills cleanly, no email needed."""
+    picks, stop = _wpl2_fill_one('p-wpl2-a', budget_pairs={lane_key('LinkedIn', 'sales'): 5})
+    check("(a) picked", [p.record_id for p in picks], ['p-wpl2-a'])
+    check("(a) channel is LinkedIn", picks[0].channel if picks else None, 'LinkedIn')
+    check("(a) no stop", stop, None)
+
+
+def test_wpl2_fixture_person_b_verified_email_no_linkedin_fills() -> None:
+    """(b) verified email, no linkedin — forced onto Email and fills."""
+    picks, stop = _wpl2_fill_one('p-wpl2-b', budget_pairs={lane_key('Email', 'sales'): 5})
+    check("(b) picked", [p.record_id for p in picks], ['p-wpl2-b'])
+    check("(b) channel is Email", picks[0].channel if picks else None, 'Email')
+    check("(b) no stop", stop, None)
+
+
+def test_wpl2_fixture_person_c_both_email_and_linkedin_fills() -> None:
+    """(c) both an email and a linkedin URL — reachable on either channel;
+    with both lanes budgeted, Email wins the tie (CHANNELS' own order) and
+    the pick still succeeds."""
+    picks, stop = _wpl2_fill_one(
+        'p-wpl2-c', enrollment_rids=('enr-wpl2-legacy-li',),
+        budget_pairs={lane_key('Email', 'sales'): 5, lane_key('LinkedIn', 'sales'): 5})
+    check("(c) picked", [p.record_id for p in picks], ['p-wpl2-c'])
+    check("(c) reachable on either channel, defaults Email on the tie",
+         picks[0].channel if picks else None, 'Email')
+    check("(c) no stop", stop, None)
+
+
+def test_wpl2_fixture_person_d_email_open_blocks_linkedin() -> None:
+    """(d) both, plus an Email enrollment 3 days old (outcome Active):
+    forced onto LinkedIn (only LinkedIn:podcast has budget) and stopped
+    `fill:channel_busy` by the open Email enrollment."""
+    picks, stop = _wpl2_fill_one(
+        'p-wpl2-d', enrollment_rids=('enr-wpl2-d',),
+        budget_pairs={lane_key('LinkedIn', 'podcast'): 5})
+    check("(d) nobody picked", picks, [])
+    check("(d) stops fill:channel_busy", stop, 'fill:channel_busy')
+
+
+def test_wpl2_fixture_person_e_linkedin_open_blocks_email() -> None:
+    """(e) both, plus a LinkedIn enrollment 3 days old (outcome Active):
+    forced onto Email (only Email:podcast has budget) and stopped
+    `fill:channel_busy` by the open LinkedIn enrollment — the mirror of
+    (d)."""
+    picks, stop = _wpl2_fill_one(
+        'p-wpl2-e', enrollment_rids=('enr-wpl2-e',),
+        budget_pairs={lane_key('Email', 'podcast'): 5})
+    check("(e) nobody picked", picks, [])
+    check("(e) stops fill:channel_busy", stop, 'fill:channel_busy')
+
+
+def test_wpl2_fixture_person_f_never_sent_linkedin_is_not_channel_busy() -> None:
+    """(f) both, plus a LinkedIn enrollment 3 days old with outcome 'Never
+    sent': forced onto Email and must NOT stop `fill:channel_busy` — a
+    failed push never opened the LinkedIn channel in the first place."""
+    picks, stop = _wpl2_fill_one(
+        'p-wpl2-f', enrollment_rids=('enr-wpl2-f',),
+        budget_pairs={lane_key('Email', 'podcast'): 5})
+    check("(f) picked (Never sent doesn't count as channel_busy)",
+         [p.record_id for p in picks], ['p-wpl2-f'])
+    check("(f) channel is Email", picks[0].channel if picks else None, 'Email')
+    check("(f) no stop", stop, None)
+
+
+def test_wpl2_fixture_l1_and_maintenance_l2_personas() -> None:
+    """The L1 person and the Maintenance L2 (persona Supervisor override)
+    person both fill cleanly on the content lane — proof the content-lane
+    persona list is exercised by real fixture people, not just by
+    `route.slice_key`'s own unit test."""
+    l1_picks, l1_stop = _wpl2_fill_one(
+        'p-wpl2-l1', budget_pairs={lane_key('Email', 'content'): 5})
+    check("L1 person picked", [p.record_id for p in l1_picks], ['p-wpl2-l1'])
+    check("L1 person's persona is None (PERSONA_FOR_LEVEL['L1'])",
+         l1_picks[0].persona if l1_picks else 'missing', None)
+    check("L1 no stop", l1_stop, None)
+
+    maint_picks, maint_stop = _wpl2_fill_one(
+        'p-wpl2-maint-l2', budget_pairs={lane_key('Email', 'content'): 5,
+                                        lane_key('LinkedIn', 'content'): 5})
+    check("Maintenance L2 person picked", [p.record_id for p in maint_picks],
+         ['p-wpl2-maint-l2'])
+    check("Maintenance L2 persona is the Supervisor override",
+         maint_picks[0].persona if maint_picks else 'missing', 'Supervisor')
+    check("Maintenance L2 no stop", maint_stop, None)
+
+
+def test_wpl2_fixture_linkedin_account_cap_from_prior_enrollments() -> None:
+    """FIXTURES REQUIRED: 'At least one company must carry two people
+    already LinkedIn-active inside 14 days so a third LinkedIn pick stops
+    fill:account_cap while a fourth Email pick still passes.' Unlike
+    `test_fill_linkedin_account_cap_email_unaffected` (which reaches the
+    cap via two successful picks INSIDE the same fill call), the two
+    LinkedIn-active people here are PRIOR history — two ghost enrollment
+    rows in `fixtures/attio_enrollments.json` the account's real
+    `account_state.account_view()` already counts before this batch's own
+    candidates are ever considered."""
+    ghosts = _wpl2_enrollments('enr-wpl2-cap-ghost1', 'enr-wpl2-cap-ghost2')
+    li_candidate = _wpl2_person('p-wpl2-cap-li3')
+    email_candidate = _wpl2_person('p-wpl2-cap-email4')
+    account = _wpl2_account('acct-wpl2-li-cap', [li_candidate, email_candidate], ghosts)
+
+    check("fixture: the account already reads 2 LinkedIn-active from history",
+         linkedin_active(account, TODAY), 2)
+
+    # Deliberately DIFFERENT lanes for the two candidates (mentorship vs
+    # podcast) so each one's budget is fully decoupled from the other's —
+    # `LaneBudget` is keyed by (channel, lane) only, never by function, so
+    # sharing one lane between a LinkedIn-only and an Email-only candidate
+    # would let `choose_slice`'s own Email-first tie-break silently steer
+    # BOTH onto Email whenever both channels had budget on the same lane.
+    budget = LaneBudget({lane_key('LinkedIn', 'mentorship'): 5, lane_key('Email', 'podcast'): 5})
+    ledger = Ledger('planner_test_wpl2', vocabulary=REASONS, flag_vocabulary=FLAGS)
+    stage = ledger.stage('fill')
+    picks, _ = fill_account(account, budget, stage, today=TODAY, rows=None)
+    stage.balance()
+
+    by_id = {p.record_id: p for p in picks}
+    stopped = {s.id: s.reason for s in stage._stopped}
+    check("the 3rd LinkedIn pick stops fill:account_cap",
+         stopped.get('p-wpl2-cap-li3'), 'fill:account_cap')
+    check("the 4th Email pick at the same account still passes",
+         'p-wpl2-cap-email4' in by_id, True)
+    check("the Email pick's channel is Email",
+         by_id.get('p-wpl2-cap-email4').channel if 'p-wpl2-cap-email4' in by_id else None,
+         'Email')
 
 
 def test_pick_accounts_no_routable_row() -> None:
@@ -927,14 +1421,19 @@ def test_tried_use_cases_mixed_history_keeps_only_the_real_one() -> None:
 
 
 def test_lane_budget() -> None:
-    budget = LaneBudget({'sales': 2, 'content': 0})
-    check("first take succeeds", budget.take('sales'), True)
-    check("second take succeeds", budget.take('sales'), True)
-    check("third take fails, never goes negative", budget.take('sales'), False)
-    check("remaining never negative", budget.remaining()['sales'], 0)
-    check("a lane never in `planned` reads as exhausted, not unlimited",
-          budget.take('podcast'), False)
-    check("spent tracks what was actually taken", budget.spent(), {'sales': 2, 'content': 0})
+    sales_key = lane_key('Email', 'sales')
+    content_key = lane_key('Email', 'content')
+    budget = LaneBudget({sales_key: 2, content_key: 0})
+    check("first take succeeds", budget.take('Email', 'sales'), True)
+    check("second take succeeds", budget.take('Email', 'sales'), True)
+    check("third take fails, never goes negative", budget.take('Email', 'sales'), False)
+    check("remaining never negative", budget.remaining()[sales_key], 0)
+    check("a (channel, lane) never in `planned` reads as exhausted, not unlimited",
+          budget.take('Email', 'podcast'), False)
+    check("a lane never in `planned` under the OTHER channel is exhausted too",
+          budget.take('LinkedIn', 'sales'), False)
+    check("spent tracks what was actually taken", budget.spent(),
+          {sales_key: 2, content_key: 0})
 
 
 def test_flag_unqueued_swallows_exceptions() -> None:
@@ -1009,6 +1508,15 @@ TESTS = [
     test_derive_slice_avoids_collision_between_never_worked_siblings,
     test_derive_slice_gives_l3_three_distinct_lanes,
     test_derive_slice_falls_back_to_slice_taken_when_every_lane_collides,
+    test_fill_linkedin_url_no_email_fills_linkedin_lane,
+    test_fill_no_email_on_an_email_only_tab,
+    test_fill_no_linkedin_url_on_a_linkedin_only_tab,
+    test_fill_channel_busy_email_open_blocks_linkedin,
+    test_fill_channel_busy_mirror_linkedin_open_blocks_email,
+    test_fill_channel_busy_older_than_window_does_not_block,
+    test_fill_linkedin_account_cap_email_unaffected,
+    test_fill_precedence_no_slice_beats_no_email,
+    test_linkedin_active_and_other_channel_open_pure_helpers,
     test_pick_accounts_no_routable_row,
     test_pick_accounts_reasons_and_flags_and_ordering,
     test_pick_accounts_new_order_ranks_bench_over_recency,
@@ -1029,6 +1537,14 @@ TESTS = [
     test_flag_unqueued_swallows_exceptions,
     test_flag_unqueued_flags_missing,
     test_zero_writes,
+    test_wpl2_fixture_person_a_linkedin_url_no_email_fills,
+    test_wpl2_fixture_person_b_verified_email_no_linkedin_fills,
+    test_wpl2_fixture_person_c_both_email_and_linkedin_fills,
+    test_wpl2_fixture_person_d_email_open_blocks_linkedin,
+    test_wpl2_fixture_person_e_linkedin_open_blocks_email,
+    test_wpl2_fixture_person_f_never_sent_linkedin_is_not_channel_busy,
+    test_wpl2_fixture_l1_and_maintenance_l2_personas,
+    test_wpl2_fixture_linkedin_account_cap_from_prior_enrollments,
 ]
 
 

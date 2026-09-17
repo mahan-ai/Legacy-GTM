@@ -27,6 +27,9 @@ from datetime import date, timedelta
 from .account_state import AccountView
 from .ledger import Ledger
 from .preflight import (
+    CHANNEL_ACCOUNT_CAP,
+    COPY_PENDING,
+    EM_DASH,
     Gates,
     HEALTHY_ACCOUNT_STATUS,
     HOOK_APPROVED,
@@ -34,14 +37,20 @@ from .preflight import (
     STALE_VERIFICATION_DAYS,
     WORKSPACE_LEAD_CAP,
     check_leads,
+    copy_required_vars,
+    copy_variables,
     fetch_account_views,
     fetch_lead_cap,
     fleet_capacity,
     judge_batch,
+    judge_campaign,
     judge_lead,
+    linkedin_key,
     report as preflight_report,
+    seat_report,
     verification_age_days,
 )
+from .provider import Account as PAccount, Campaign as PCampaign, Step, Variant
 from .reasons import (
     ACCOUNT_STATE_TO_GATE_CODE,
     FLAGS,
@@ -72,7 +81,8 @@ def check(label: str, got, want) -> None:
 def _person(rid, first="Dana", last="Whitfield", email="dana@x.example", *,
            verified="Verified", verified_from=None, company=None,
            hook="saw the panel", hook_status=None, bench=None,
-           seniority="Owner/Founder", target_level="L4", slice=None) -> dict:
+           seniority="Owner/Founder", target_level="L4", slice=None,
+           linkedin=None, do_not_contact=None) -> dict:
     values: dict = {
         "name": [{"first_name": first, "last_name": last,
                   "full_name": f"{first} {last}".strip()}],
@@ -98,6 +108,10 @@ def _person(rid, first="Dana", last="Whitfield", email="dana@x.example", *,
         values["bench"] = [{"value": bench}]
     if slice is not None:
         values["slice"] = [{"value": slice}]
+    if linkedin is not None:
+        values["linkedin"] = [{"value": linkedin}]
+    if do_not_contact is not None:
+        values["do_not_contact"] = [{"value": do_not_contact}]
     return {"id": {"record_id": rid}, "values": values}
 
 
@@ -761,8 +775,11 @@ def test_reasons_code_maps_cover_every_bare_code() -> None:
     distinct slices) — `batch_account_cap` is deliberately its own bare code,
     not the pre-existing `account_cap` (which is `judge_lead`'s gate check
     against currently ACTIVE people, a different question)."""
-    check("PREFLIGHT_PRECEDENCE has exactly 16 bare codes",
-          len(PREFLIGHT_PRECEDENCE), 16)
+    # 20, not 16, since 2026-09-16 (WPL2): four LinkedIn/HeyReach codes
+    # inserted — `do_not_contact`, `no_profile_url`, `no_seat`,
+    # `sequence_missing` — the existing 16 in their original relative order.
+    check("PREFLIGHT_PRECEDENCE has exactly 20 bare codes",
+          len(PREFLIGHT_PRECEDENCE), 20)
     check("every precedence code is a PREFLIGHT_CODE key",
           set(PREFLIGHT_PRECEDENCE) <= set(PREFLIGHT_CODE), True)
     check("every PREFLIGHT_CODE value is a real preflight reasons.py code",
@@ -919,8 +936,31 @@ def _build_gate_fixture() -> tuple[Ledger, dict]:
                                       company="co-fx-slicecoll", slice="Ops/L2/sales"),
                        company=coll_co)
 
+    # WPL2 (2026-09-16): the four LinkedIn/HeyReach codes, each its own
+    # same-run-only row, gates=None (none of the four needs one).
+    # `preflight:do_not_contact` — fires on BOTH channels; an Email lead is
+    # enough to prove it (a LinkedIn-only fixture would leave the
+    # Email-side branch of `judge_lead`'s check unexercised).
+    dnc_lead = Lead(person=_person("p-fx-dnc", email="fx-dnc@x.example",
+                                   do_not_contact=True), company=None)
+    # `preflight:no_profile_url` — a LinkedIn lead with no `linkedin` value.
+    no_profile_lead = Lead(person=_person("p-fx-noprofile", email=None),
+                           company=None, channel="LinkedIn")
+    # `preflight:no_seat` / `preflight:sequence_missing` — campaign-level
+    # blocking codes carried onto an otherwise-clean LinkedIn lead via
+    # `Lead.campaign_codes`, exactly how `dispatch.py` is designed to wire
+    # `judge_campaign`'s own `blocking_codes` onto the people it held.
+    no_seat_lead = Lead(person=_person("p-fx-noseat", email=None,
+                                       linkedin="https://www.linkedin.com/in/noseat"),
+                        company=None, channel="LinkedIn", campaign_codes=("no_seat",))
+    seq_missing_lead = Lead(
+        person=_person("p-fx-seqmissing", email=None,
+                       linkedin="https://www.linkedin.com/in/seqmissing"),
+        company=None, channel="LinkedIn", campaign_codes=("sequence_missing",))
+
     batch1 = [email_lead, firstname_lead, in_instantly_lead, icp_lead, hook_lead,
-             *batchcap_leads, coll_first, coll_second]
+             *batchcap_leads, coll_first, coll_second,
+             dnc_lead, no_profile_lead, no_seat_lead, seq_missing_lead]
     stage.arrive([l.record_id for l in batch1])
     membership = {"fx-inst@x.example": {"cid-other"}}
     verdict1 = judge_batch(batch1, icp=_ICP, membership=membership, gates=None)
@@ -1208,9 +1248,15 @@ def test_dispatch_needs_activation() -> None:
     check("draft campaign passes pre-flight (routed around no longer, WP: pushed instead)",
           rep["preflight"]["campaigns"]["cid-draft"]["ok"], True)
     check("one lead actually routed", rep["routed"], 1)
+    # WPL2 (2026-09-16): dispatch.py now names WHICH provider `StartCampaign`
+    # (or Instantly/Smartlead's own activation) must run against — a bare
+    # campaign id is no longer enough once a run can carry both channels.
+    # `channel_for` defaults every id to 'Email' absent a routing `channels`
+    # map, exactly as it does here.
     check("needs_activation lists the draft campaign with its push count",
           rep["needs_activation"],
-          [{"campaign_id": "cid-draft", "name": draft_campaign["name"], "pushed": 1}])
+          [{"campaign_id": "cid-draft", "name": draft_campaign["name"], "pushed": 1,
+            "channel": "Email"}])
 
     # A Draft campaign nobody was routed into must not appear.
     attio2 = _FakeAttio([], [])
@@ -1263,6 +1309,327 @@ def test_hook_gate_shares_the_push_resolver() -> None:
           (["hook_not_approved"], "saw the panel"))
 
 
+# ============================================================ WPL2 · LinkedIn
+
+def _li_steps(body="Hi {first_name}, {outreach_hook}") -> tuple:
+    """A clean two-step HeyReach-shaped sequence: connection request (no
+    subject, no body — `Variant.subject` carries the node kind, never an
+    email subject) then one message."""
+    return (
+        Step(delay_after_days=0, variants=(Variant(subject="connection_request", body=""),)),
+        Step(delay_after_days=3, variants=(Variant(subject="message", body=body),)),
+    )
+
+
+def test_linkedin_campaign_no_seat_blocking() -> None:
+    """`no_seat` never fails the campaign — same precedent as
+    `preflight:draft_needs_activation` (blocking_codes, not failures)."""
+    camp = PCampaign(id="li-1", name="li/podcast/L4/Owner/no-note", status="active",
+                     steps=_li_steps(), senders=())
+    out = judge_campaign("li-1", camp, None, channel="LinkedIn")
+    check("no senders: ok stays True", out["ok"], True)
+    check("no senders: blocked on no_seat alone", out["blocking_codes"], ["no_seat"])
+    check("no senders never lands in failures", out["failures"], [])
+
+    seat = "seat1@heyreach.example"
+    unhealthy = {seat: PAccount(email=seat, healthy=False)}
+    camp2 = PCampaign(id="li-1b", name="li/podcast/L4/Owner/note", status="active",
+                      steps=_li_steps(), senders=(seat,))
+    out2 = judge_campaign("li-1b", camp2, unhealthy, channel="LinkedIn")
+    check("an assigned but unhealthy seat still blocks on no_seat",
+          (out2["ok"], out2["blocking_codes"]), (True, ["no_seat"]))
+
+    healthy = {seat: PAccount(email=seat, healthy=True)}
+    out3 = judge_campaign("li-1b", camp2, healthy, channel="LinkedIn")
+    check("a healthy assigned seat clears no_seat",
+          (out3["ok"], out3["blocking_codes"]), (True, []))
+
+    # accounts not fetched at all: never falsely blocks a non-empty sender
+    # list (same "unchecked, not failed" posture as the Email sender check).
+    out4 = judge_campaign("li-1b", camp2, None, channel="LinkedIn")
+    check("accounts unfetched, senders present: no_seat does not fire",
+          out4["blocking_codes"], [])
+
+
+def test_linkedin_campaign_sequence_missing() -> None:
+    seat = "seat1@heyreach.example"
+    healthy = {seat: PAccount(email=seat, healthy=True)}
+    one_step = (Step(delay_after_days=0, variants=(Variant(subject="connection_request", body=""),)),)
+    camp = PCampaign(id="li-2", name="li/mentorship/L4/Owner/note", status="active",
+                     steps=one_step, senders=(seat,))
+    out = judge_campaign("li-2", camp, healthy, channel="LinkedIn")
+    check("a 1-step sequence: ok True, blocked on sequence_missing alone",
+          (out["ok"], out["blocking_codes"]), (True, ["sequence_missing"]))
+    check("sequence_missing never lands in failures", out["failures"], [])
+
+
+def test_linkedin_campaign_skips_email_only_checks() -> None:
+    """Empty step-1 subject and no BCC are both Email-only checks —
+    HeyReach has no subject line and no BCC concept."""
+    seat = "seat1@heyreach.example"
+    healthy = {seat: PAccount(email=seat, healthy=True)}
+    steps = (
+        Step(delay_after_days=0, variants=(Variant(subject="", body=""),)),
+        Step(delay_after_days=0, variants=(Variant(subject="", body="hi there"),)),
+    )
+    camp = PCampaign(id="li-3", name="li/content/L2/Manager/no-note", status="active",
+                     steps=steps, senders=(seat,), bcc=())
+    out = judge_campaign("li-3", camp, healthy, channel="LinkedIn")
+    check("empty step-1 subject and no bcc: still ok for a LinkedIn campaign",
+          (out["ok"], out["failures"]), (True, []))
+
+
+def test_linkedin_campaign_keeps_em_dash_and_copy_pending_checks() -> None:
+    seat = "seat1@heyreach.example"
+    healthy = {seat: PAccount(email=seat, healthy=True)}
+    em_steps = (
+        Step(delay_after_days=0, variants=(Variant(subject="connection_request", body=""),)),
+        Step(delay_after_days=3, variants=(Variant(subject="message", body=f"hi {EM_DASH} there"),)),
+    )
+    camp = PCampaign(id="li-4", name="li/sales/L3/Ops/note", status="active",
+                     steps=em_steps, senders=(seat,))
+    out = judge_campaign("li-4", camp, healthy, channel="LinkedIn")
+    check("em dash still fails a LinkedIn campaign", out["ok"], False)
+    check("em dash failure names the step", any("em dash" in f for f in out["failures"]), True)
+
+    pending_steps = (
+        Step(delay_after_days=0, variants=(Variant(subject="connection_request", body=""),)),
+        Step(delay_after_days=3, variants=(Variant(subject="message", body=COPY_PENDING),)),
+    )
+    camp2 = PCampaign(id="li-5", name="li/sales/L3/Ops/no-note", status="active",
+                      steps=pending_steps, senders=(seat,))
+    out2 = judge_campaign("li-5", camp2, healthy, channel="LinkedIn")
+    check("COPY PENDING still fails a LinkedIn campaign", out2["ok"], False)
+
+
+def test_linkedin_campaign_failed_status_fails() -> None:
+    """HeyReach's FAILED status normalises to our own `unhealthy` — a
+    non-sendable status, so this campaign fails with no new code."""
+    camp = PCampaign(id="li-6", name="li/podcast/L4/Owner/no-note", status="unhealthy",
+                     steps=_li_steps(), senders=("seat@heyreach.example",))
+    out = judge_campaign("li-6", camp, None, channel="LinkedIn")
+    check("FAILED (unhealthy) LinkedIn campaign fails pre-flight", out["ok"], False)
+
+
+def test_linkedin_single_brace_variables() -> None:
+    camp = PCampaign(
+        id="li-7", name="li/mentorship/L4/Owner/note", status="active",
+        steps=(Step(delay_after_days=0, variants=(Variant(subject="connection_request", body=""),)),
+              Step(delay_after_days=3, variants=(Variant(
+                  subject="message",
+                  body="Hi {first_name}, {outreach_hook} - {sender_first_name}"),))),
+        senders=("seat@heyreach.example",))
+
+    found = copy_variables(camp, channel="LinkedIn")
+    check("single-brace variables picked up",
+          found, {"first_name", "outreach_hook", "sender_first_name"})
+
+    required = copy_required_vars(camp, channel="LinkedIn")
+    check("sender_first_name excluded — HeyReach's own sender variable",
+          "sender_first_name" in required, False)
+    check("outreach_hook is still a required lead variable",
+          "outreach_hook" in required, True)
+
+    out = judge_campaign("li-7", camp, None, channel="LinkedIn")
+    check("uses_hook true from the single-brace {outreach_hook}", out["uses_hook"], True)
+
+    # A genuine {{double}} token must never be matched by the LinkedIn
+    # pattern — guards against old-style Email copy silently reaching here.
+    double_brace = PCampaign(
+        id="li-8", status="active",
+        steps=(Step(variants=(Variant(subject="x", body="{{first_name}}"),)),))
+    check("double-brace token not matched by the LinkedIn pattern",
+          copy_variables(double_brace, channel="LinkedIn"), set())
+
+
+def test_seat_report() -> None:
+    class _Provider:
+        def __init__(self, accounts=None, raises=False):
+            self._accounts, self._raises = accounts, raises
+
+        def accounts(self):
+            if self._raises:
+                raise RuntimeError("li_account/GetAll timed out")
+            return self._accounts
+
+    connected = {"a@x.example": PAccount(email="a@x.example", healthy=True),
+                "b@x.example": PAccount(email="b@x.example", healthy=False)}
+    check("normal read: seats and connected counted",
+          seat_report(_Provider(connected)),
+          {"checked": True, "seats": 2, "connected": 1, "error": None})
+
+    # HeyReach's own documented contradiction (research §3/§8): a live read
+    # answering zero seats IS the real, reportable fact, never "unchecked."
+    check("a real zero: checked True, not False",
+          seat_report(_Provider({})),
+          {"checked": True, "seats": 0, "connected": 0, "error": None})
+
+    result = seat_report(_Provider(raises=True))
+    check("a raised call: checked False, error carries the vendor text",
+          (result["checked"], result["seats"], result["connected"],
+           "GetAll" in (result["error"] or "")),
+          (False, 0, 0, True))
+
+
+def test_linkedin_lead_no_profile_url() -> None:
+    co = _company("co-li-noprofile")
+    lead = Lead(person=_person("p-li-noprofile", email=None, company="co-li-noprofile"),
+               company=co, channel="LinkedIn")
+    f, _ = judge_lead(lead, icp=_ICP, in_campaigns=set())
+    check("a LinkedIn lead with no linkedin value fails no_profile_url",
+          [c for c, _ in f], ["no_profile_url"])
+
+    has_url = Lead(person=_person("p-li-hasurl", email=None, company="co-li-noprofile",
+                                  linkedin="https://www.linkedin.com/in/hasurl"),
+                   company=co, channel="LinkedIn")
+    check("a LinkedIn lead WITH a linkedin value: no_profile_url never fires",
+          judge_lead(has_url, icp=_ICP, in_campaigns=set()), ([], []))
+
+
+def test_do_not_contact_both_channels() -> None:
+    email_dnc = Lead(person=_person("p-dnc-email", do_not_contact=True), company=None)
+    f, _ = judge_lead(email_dnc, icp=_ICP, in_campaigns=set())
+    check("Email do_not_contact fails at pre-flight too",
+          [c for c, _ in f], ["do_not_contact"])
+
+    li_dnc = Lead(person=_person("p-dnc-li", email=None, do_not_contact=True,
+                                 linkedin="https://www.linkedin.com/in/dnc"),
+                 company=None, channel="LinkedIn")
+    f2, _ = judge_lead(li_dnc, icp=_ICP, in_campaigns=set())
+    check("LinkedIn do_not_contact fails too, same code",
+          [c for c, _ in f2], ["do_not_contact"])
+
+    clean = Lead(person=_person("p-not-dnc", do_not_contact=False), company=None)
+    check("do_not_contact=False never fires the check",
+          "do_not_contact" not in [c for c, _ in judge_lead(clean, icp=_ICP, in_campaigns=set())[0]],
+          True)
+
+
+def test_linkedin_lead_campaign_codes_precedence() -> None:
+    co = _company("co-li-codes")
+    lead = Lead(person=_person("p-li-noseat", email=None, company="co-li-codes",
+                               linkedin="https://www.linkedin.com/in/noseat"),
+               company=co, channel="LinkedIn", campaign_codes=("no_seat",))
+    f, _ = judge_lead(lead, icp=_ICP, in_campaigns=set())
+    check("campaign_codes surfaces its own bare code as a failure",
+          [c for c, _ in f], ["no_seat"])
+
+    precedence = {code: i for i, code in enumerate(PREFLIGHT_PRECEDENCE)}
+    check("no_seat sits ahead of account_cap in precedence",
+          precedence["no_seat"] < precedence["account_cap"], True)
+    check("sequence_missing sits ahead of account_cap in precedence",
+          precedence["sequence_missing"] < precedence["account_cap"], True)
+
+
+def test_linkedin_account_cap_is_two_email_stays_four() -> None:
+    """decisions.md 2026-09-16: 2 people per account per 14 days on
+    LinkedIn; Email keeps 4. Slice collision stays channel-blind, so every
+    lead here is given a distinct slice — this proves the CAP, not
+    collision."""
+    co = _company("co-mixed-cap")
+
+    def li_lead(rid, slice_):
+        person = _person(rid, email=None, company="co-mixed-cap", slice=slice_,
+                         linkedin=f"https://www.linkedin.com/in/{rid}")
+        return Lead(person=person, company=co, channel="LinkedIn")
+
+    def email_lead(rid, slice_):
+        return Lead(person=_person(rid, email=f"{rid}@x.example", company="co-mixed-cap",
+                                   slice=slice_),
+                   company=co, channel="Email")
+
+    leads = [li_lead("li-1", "Ops/L2/sales"), li_lead("li-2", "Ops/L3/sales"),
+            li_lead("li-3", "Ops/L4/sales"), email_lead("em-1", "Leasing/L2/sales")]
+    v = judge_batch(leads, icp=_ICP, membership={}, gates=None)
+    codes = {f["record_id"]: f["code"] for f in v["failures"]}
+    check("first two LinkedIn leads at the account pass",
+          ("li-1" in codes, "li-2" in codes), (False, False))
+    check("the third LinkedIn lead hits the 2-per-account LinkedIn cap",
+          codes.get("li-3"), "batch_account_cap")
+    check("the LinkedIn cap names 2, not the Email cap of 4",
+          "cap (2)" in next(f["reason"] for f in v["failures"] if f["record_id"] == "li-3"), True)
+    check("the Email lead at the same account is unaffected by the LinkedIn cap",
+          "em-1" in codes, False)
+    check("CHANNEL_ACCOUNT_CAP matches decisions.md",
+          CHANNEL_ACCOUNT_CAP, {"Email": 4, "LinkedIn": 2})
+
+
+def test_judge_batch_lead_cap_email_only() -> None:
+    over = {"held": 24_800, "incoming": 300, "limit": WORKSPACE_LEAD_CAP,
+           "free": 200, "would_be": 25_100, "over": True, "campaigns": 40}
+    gates = Gates(today=TODAY, lead_cap=over)
+
+    email_lead = Lead(person=_person("p-cap-email", email="e@x.example"), company=None)
+    li_lead = Lead(person=_person("p-cap-li", email=None,
+                                  linkedin="https://www.linkedin.com/in/cap"),
+                   company=None, channel="LinkedIn")
+
+    v = judge_batch([email_lead, li_lead], icp=_ICP, membership={}, gates=gates)
+    codes = {f["record_id"]: f["code"] for f in v["failures"]}
+    check("the Email lead is refused lead_cap", codes.get("p-cap-email"), "lead_cap")
+    check("the LinkedIn lead is judged normally, never refused lead_cap",
+          codes.get("p-cap-li") != "lead_cap", True)
+
+
+def test_linkedin_key_normalisation() -> None:
+    check("strips, lowercases, and trims one trailing slash",
+          linkedin_key(" HTTPS://WWW.LinkedIn.com/in/Jane/ "),
+          "https://www.linkedin.com/in/jane")
+    check("no trailing slash: unchanged besides strip/lowercase",
+          linkedin_key("https://www.linkedin.com/in/Jane"),
+          "https://www.linkedin.com/in/jane")
+    check("None in, None out", linkedin_key(None), None)
+    check("empty string in, None out", linkedin_key(""), None)
+    check("only ever strips ONE trailing slash", linkedin_key("https://x.example//"),
+          "https://x.example/")
+
+    person = _person("p-li-identity", email=None,
+                     linkedin="https://www.linkedin.com/in/Jane/")
+    lead = Lead(person=person, company=None, channel="LinkedIn")
+    check("Lead.identity applies the same normalisation for LinkedIn",
+          lead.identity, "https://www.linkedin.com/in/jane")
+
+    email_lead = Lead(person=_person("p-email-identity", email="Dana@X.Example"), company=None)
+    check("Lead.identity for Email is the lowercased email, untouched by linkedin_key",
+          email_lead.identity, "dana@x.example")
+
+
+class _StubLinkedInProvider:
+    """Minimal HeyReach-shaped stand-in for `check_leads`'s
+    `linkedin_provider`: just `api_key` and `campaigns_holding`. Returns its
+    membership map RAW (differently cased, trailing slash included) — the
+    point of this fixture is proving `check_leads` normalises it, not that
+    the stub already did."""
+
+    def __init__(self, *, api_key="k", membership=None):
+        self.api_key = api_key
+        self._membership = membership or {}
+
+    def campaigns_holding(self, keys):
+        return dict(self._membership)
+
+
+def test_check_leads_merges_linkedin_membership_normalised() -> None:
+    person = _person("p-li-merge", email=None,
+                     linkedin="https://www.linkedin.com/in/Jane/")
+    lead = Lead(person=person, company=None, channel="LinkedIn")
+
+    email_provider = _StubInstantly(analytics=[])
+    li_provider = _StubLinkedInProvider(
+        membership={"HTTPS://WWW.LINKEDIN.COM/IN/JANE": {"li-cid-1"}})
+
+    v = check_leads(email_provider, [lead], icp=_ICP, linkedin_provider=li_provider)
+    codes = {f["record_id"]: f["code"] for f in v["failures"]}
+    check("normalised membership match fails in_campaign despite spelling differences",
+          codes.get("p-li-merge"), "in_campaign")
+
+    # No LinkedIn provider at all: the LinkedIn lead is judged with no
+    # membership fact rather than crashing.
+    v2 = check_leads(email_provider, [lead], icp=_ICP, linkedin_provider=None)
+    check("no linkedin_provider given: LinkedIn lead judged, no in_campaign failure",
+          v2["failures"], [f for f in v2["failures"] if f["code"] != "in_campaign"])
+
+
 TESTS = (
     test_placeholder_copy_fails_the_campaign,
     test_draft_campaign_flagged_not_failed,
@@ -1287,6 +1654,20 @@ TESTS = (
     test_precedence_multi_code,
     test_hook_gate_shares_the_push_resolver,
     test_gate_fixture_all_codes_reachable,
+    test_linkedin_campaign_no_seat_blocking,
+    test_linkedin_campaign_sequence_missing,
+    test_linkedin_campaign_skips_email_only_checks,
+    test_linkedin_campaign_keeps_em_dash_and_copy_pending_checks,
+    test_linkedin_campaign_failed_status_fails,
+    test_linkedin_single_brace_variables,
+    test_seat_report,
+    test_linkedin_lead_no_profile_url,
+    test_do_not_contact_both_channels,
+    test_linkedin_lead_campaign_codes_precedence,
+    test_linkedin_account_cap_is_two_email_stays_four,
+    test_judge_batch_lead_cap_email_only,
+    test_linkedin_key_normalisation,
+    test_check_leads_merges_linkedin_membership_normalised,
 )
 
 

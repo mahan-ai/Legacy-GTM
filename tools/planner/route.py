@@ -77,11 +77,15 @@ class SliceKey:
     level: str
     persona: str | None
     size: str | None
+    channel: str = 'Email'
 
     def as_prefix(self) -> str:
-        """`'podcast/Ops/L4/Owner/11-250'` — REPORTING ONLY, never matched
-        against a campaign row's name (see the module docstring)."""
-        parts = (self.approach, self.function, self.level, self.persona, self.size)
+        """`'LinkedIn/podcast/Ops/L4/Owner/11-250'` — REPORTING ONLY, never
+        matched against a campaign row's name (see the module docstring).
+        The channel is prepended so a stop's detail reads unambiguously
+        even when the same slice exists on both channels."""
+        parts = (self.channel, self.approach, self.function, self.level,
+                self.persona, self.size)
         return '/'.join(p for p in parts if p)
 
 
@@ -98,7 +102,7 @@ def slice_key(pick: models.PersonPick) -> SliceKey:
         persona = persona_for('L2', pick.function)
     return SliceKey(
         approach=pick.lane, function=pick.function, level=level,
-        persona=persona, size=pick.employee_range,
+        persona=persona, size=pick.employee_range, channel=pick.channel,
     )
 
 
@@ -149,15 +153,27 @@ def _size_matches(row_range: str, key_size: str) -> bool:
 
 
 def _row_applies(row: models.CampaignRow, key: SliceKey) -> bool:
+    """CHANNEL-BLIND on purpose (2026-09-16) — the channel step lives in
+    `matching_rows`, one level up, so a row that matches on every other
+    field but the wrong channel still shows up in `matched` and can be
+    told apart from "no row matches at all" (`route:no_live_row` vs
+    `route:channel_mismatch`).
+
+    Level and persona now match against the row's comma-split
+    `target_levels`/`personas` (a LinkedIn row's cells may hold a list,
+    `'L3,L4'` / `'Ops,Leasing,Maintenance'`) — falling back to the single
+    `target_level`/`persona` string when the tuple is empty, so an
+    email row with a plain single value keeps matching exactly as before.
+    """
     if not row.live:
         return False
     if row.approach != key.approach:
         return False
     if not (row.function is None or row.function == key.function):
         return False
-    if row.target_level != key.level:
+    if key.level not in (row.target_levels or (row.target_level,)):
         return False
-    if not (key.persona is None or row.persona == '' or row.persona == key.persona):
+    if not (key.persona is None or not row.personas or key.persona in row.personas):
         return False
     if not (key.size is None or row.employee_range == '' or _size_matches(row.employee_range, key.size)):
         return False
@@ -256,11 +272,19 @@ def matching_rows(rows: list[models.CampaignRow], key: SliceKey,
     """(usable rows, stop code or None, extra detail or None), in
     `reasons.ROUTE_PRECEDENCE` order:
 
-      no row matched at all                                -> 'route:no_live_row'
-      matched, but every row is excluded by the two-taxonomy
-        sub-niche rule (`_sub_niche_applies`)                -> 'route:sub_niche_excluded'
+      no row matched at all (channel-blind)                -> 'route:no_live_row'
+      matched, but none share the key's CHANNEL              -> 'route:channel_mismatch'
+      on-channel, but every row is excluded by the
+        two-taxonomy sub-niche rule (`_sub_niche_applies`)   -> 'route:sub_niche_excluded'
       applicable, but every row's campaign_id is blank       -> 'route:no_campaign_id'
       else (rows, None, None)
+
+    The channel step (2026-09-16) runs BEFORE sub-niche/campaign-id, on
+    `matched` — the same rows `_row_applies` (channel-blind) already
+    found — so a pick whose slice structurally matches a live row of the
+    OTHER channel gets the specific `route:channel_mismatch` stop, never
+    the generic `route:no_live_row` that would suggest no row exists for
+    this slice at all.
 
     The extra detail (only set for `route:sub_niche_excluded`) is the
     sorted, de-duplicated union of every matched row's `failed_tokens` —
@@ -271,9 +295,13 @@ def matching_rows(rows: list[models.CampaignRow], key: SliceKey,
     if not matched:
         return [], 'route:no_live_row', None
 
+    on_channel = [r for r in matched if r.channel == key.channel]
+    if not on_channel:
+        return [], 'route:channel_mismatch', f'channel={key.channel}'
+
     applicable: list[models.CampaignRow] = []
     failed_tokens: set[str] = set()
-    for r in matched:
+    for r in on_channel:
         applies, failed = _sub_niche_applies(r, sub_niches)
         if applies:
             applicable.append(r)
@@ -287,6 +315,20 @@ def matching_rows(rows: list[models.CampaignRow], key: SliceKey,
         return [], 'route:no_campaign_id', None
 
     return usable, None, None
+
+
+def routable(rows: list[models.CampaignRow], key: SliceKey,
+            sub_niches: tuple[str, ...]) -> bool:
+    """True when `matching_rows(...)` returns a non-empty usable list, OR
+    returns only the `route:no_campaign_id` stop — a matching, live row
+    whose id cell is still blank still counts as routable, so fill can go
+    on filling a LinkedIn lane today, before WPL3 writes column M, exactly
+    as it fills an email lane whose id is present. Used by `fill.py` to
+    choose which (lane, channel) pair a candidate should be assigned to —
+    never by `route_picks` itself, which calls `matching_rows` directly and
+    needs the real stop code, not a bare bool."""
+    _usable, stop_code, _detail = matching_rows(rows, key, sub_niches)
+    return stop_code is None or stop_code == 'route:no_campaign_id'
 
 
 def route_picks(picks: list[models.PersonPick], rows: list[models.CampaignRow],
@@ -339,6 +381,7 @@ def route_picks(picks: list[models.PersonPick], rows: list[models.CampaignRow],
         routed.append(models.Routed(
             pick=pick, campaign_ids=tuple(campaign_ids),
             use_cases=tuple(use_cases), required_vars=tuple(required_vars),
+            channel=pick.channel,
         ))
 
     table = routing_table(routed, stage)
@@ -382,23 +425,31 @@ def routing_table(routed: list[models.Routed], stage) -> dict[str, dict]:
     return table
 
 
-# The reserved top-level key of a routing.json. `tools.ingest.dispatch.
-# PEOPLE_KEY` is the same string on the reading side; a real segment key is
-# always six " / "-joined parts (`ingest.segment.key_and_facts`), so the two
-# namespaces cannot collide.
+# The RESERVED top-level keys of a routing.json — never a segment key. A
+# real segment key is always six " / "-joined parts
+# (`ingest.segment.key_and_facts`), so none of these three names can ever
+# collide with one. `PEOPLE_KEY` is `tools.ingest.dispatch.PEOPLE_KEY` on
+# the reading side; `CHANNELS_KEY`/`PERSON_CHANNEL_KEY` are new
+# (2026-09-16) and dispatch tolerates their absence — an old routing.json
+# with neither key still works, exactly as one without `people` did before
+# the 25-account fix.
 PEOPLE_KEY = 'people'
+CHANNELS_KEY = 'channels'          # {campaign_id: channel}
+PERSON_CHANNEL_KEY = 'person_channel'  # {person record id: channel}
 
 
-def with_people(table: dict[str, dict], pick_dicts: list[dict]) -> dict:
-    """The routing table plus this batch's allowlist, ready to write to disk.
+def with_people(table: dict[str, dict], pick_dicts: list[dict],
+                routed: list[models.Routed]) -> dict:
+    """The routing table plus this batch's allowlist and channel maps,
+    ready to write to disk.
 
-    **Why it exists** (decisions.md 2026-09-15, "batches of 25 accounts, no
-    more"). The planner picks 25 accounts and at most 4 people each, but
-    dispatch's population is the whole Campaign queue and routing is by
-    SEGMENT — so every queued person who happened to share a segment key with
-    one of the batch's picks rode along. The first dry loop on 25 accounts
-    held 791 people. `people` bounds dispatch to exactly this batch's picks;
-    everyone else stops `dispatch:not_in_batch`.
+    **Why `people` exists** (decisions.md 2026-09-15, "batches of 25
+    accounts, no more"). The planner picks 25 accounts and at most 4 people
+    each, but dispatch's population is the whole Campaign queue and routing
+    is by SEGMENT — so every queued person who happened to share a segment
+    key with one of the batch's picks rode along. The first dry loop on 25
+    accounts held 791 people. `people` bounds dispatch to exactly this
+    batch's picks; everyone else stops `dispatch:not_in_batch`.
 
     **One source, by construction.** `pick_dicts` is the SAME list `run.plan`
     writes into plan.json's `picks` — not a re-derivation from `routed`, not a
@@ -409,8 +460,41 @@ def with_people(table: dict[str, dict], pick_dicts: list[dict]) -> dict:
 
     Sorted and de-duplicated; a pick dict with no `record_id` (a dry-run
     person with no Attio record yet) is skipped rather than written as null.
+
+    `channels` (2026-09-16, built from `routed` — the same `route_picks()`
+    output the caller already has, never re-derived) lets dispatch choose a
+    provider per CAMPAIGN row without re-reading the sheet: it maps a
+    routed campaign id to the channel it was routed on (a campaign id
+    belongs to exactly one channel by construction, so last-write-wins is
+    safe here). It is skipped entirely for a `Routed` whose pick carries no
+    `record_id` yet, same as `people`.
+
+    `person_channel` (2026-09-16; **fixed 2026-09-17** to cover every pick,
+    not just routed ones) maps EVERY pick in `pick_dicts` — the same
+    complete set `people` is built from, routed or not — to its own
+    `PersonPick.channel`, never to `routed`'s (necessarily smaller) subset.
+    `routed` only holds picks that cleared `route`; a pick the planner
+    stopped (`route:channel_mismatch`, `route:no_campaign_id`,
+    `route:sub_niche_excluded`, …) is still ON the allowlist (`people`,
+    above) but used to be ABSENT from `person_channel` — dispatch's
+    `person_channels.get(record_id, 'Email')` then defaulted a stopped
+    LinkedIn pick to Email, making them look eligible for that segment's
+    Email campaign at dispatch time even though the planner explicitly
+    refused them a channel. Reading the channel off `pick_dicts` (which
+    dispatch never sees directly — only `routing.json`'s maps) closes that
+    gap: every pick's channel is now recorded, whether it routed or not.
     """
     out = dict(table)
     out[PEOPLE_KEY] = sorted({d.get('record_id') for d in pick_dicts
                               if d.get('record_id')})
+    channels: dict[str, str] = {}
+    for r in routed:
+        for cid in r.campaign_ids:
+            channels[cid] = r.channel
+    person_channel: dict[str, str] = {
+        d['record_id']: d.get('channel', 'Email')
+        for d in pick_dicts if d.get('record_id')
+    }
+    out[CHANNELS_KEY] = channels
+    out[PERSON_CHANNEL_KEY] = person_channel
     return out

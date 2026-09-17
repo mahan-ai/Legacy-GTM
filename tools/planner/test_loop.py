@@ -30,6 +30,7 @@ import tempfile
 from datetime import date
 
 from . import loop as loop_mod, reasons, sheet as sheet_mod
+from .models import lane_key
 
 FAILURES: list[str] = []
 TODAY = date(2026, 9, 15)
@@ -706,7 +707,8 @@ def test_dispatch_stops_are_subtracted_from_e() -> None:
         _code, report, _printed = _run(tmp, planner=planner, runner=runner,
                                         lanes=[('Podcast', 10, 0)], max_batches=1)
         check('only the person who was not held counts',
-              report['report']['batches'][0]['executed_new_by_lane'], {'podcast': 1})
+              report['report']['batches'][0]['executed_new_by_lane'],
+              {lane_key('Email', 'podcast'): 1})
 
 
 def test_nobody_is_credited_when_dispatch_routed_nobody() -> None:
@@ -742,9 +744,10 @@ def test_e_is_capped_by_the_by_campaign_counts() -> None:
         _code, report, _printed = _run(tmp, planner=planner, runner=runner,
                                         lanes=[('Sales', 10, 0)], max_batches=1)
         row = report['report']['batches'][0]
-        check('capped at what dispatch routed', row['executed_new_by_lane'], {'sales': 2})
+        check('capped at what dispatch routed', row['executed_new_by_lane'],
+              {lane_key('Email', 'sales'): 2})
         check('the cross-check is recorded beside it',
-              row['executed_by_lane_cross_check'], {'sales': 2})
+              row['executed_by_lane_cross_check'], {lane_key('Email', 'sales'): 2})
         check_true('the disagreement is a note, not a silent trim',
                    any('took the smaller' in n for n in report['report']['notes']),
                    report['report']['notes'])

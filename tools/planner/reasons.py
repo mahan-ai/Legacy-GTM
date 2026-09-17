@@ -7,6 +7,30 @@ row means adding the code here first; an unknown code is a `LedgerError`
 from `tools.ingest.ledger`, not a silent bucket. This module is the list
 that ledger enforces, the same split `tools/ingest/reasons.py` and
 `tools/finder/reasons.py` use.
+
+**2026-09-16, LinkedIn/HeyReach (WPL2).** Three codes added:
+`fill:no_linkedin_url`, `fill:channel_busy` (stage `fill`), and
+`route:channel_mismatch` (stage `route`). `FILL_PRECEDENCE` also MOVED
+`fill:no_slice`/`fill:lane_mismatch` ahead of `fill:no_email`/
+`fill:not_verified`: with two channels, the lane (and therefore the
+channel a reachability check even applies to) has to be chosen before "is
+this person reachable" can be asked at all — reachability now means two
+different things depending on which channel the lane resolved to, so it
+cannot run first anymore. A no-email-and-no-slice person who used to stop
+`fill:no_email` now stops `fill:no_slice` instead; this is an intentional
+reclassification, not a loosened precedence — every existing test
+asserting the old bucket was updated to the new one, none were weakened.
+
+**2026-09-17 fix, `fill:no_route`.** `fill.choose_slice`'s "nothing
+survives" fallback used to default silently to `('<lane>', 'Email')`
+whenever candidates existed at all, trusting the row to stop honestly
+downstream. That trust was misplaced whenever the Email lane still had
+budget but no Email row was live (today's exact state): `LaneBudget.take`
+would actually succeed, spending real demand and an account-cap slot on a
+pick that could only ever die at `route:no_live_row` /
+`route:channel_mismatch`. `fill:no_route` fires instead, immediately,
+before budget or a slot is ever touched — see `models.NO_ROUTE`'s
+docstring.
 """
 
 PLANNER_STAGES = ('demand', 'accounts', 'fill', 'route', 'research', 'writeback', 'sweep',
@@ -38,11 +62,13 @@ REASONS = {
         'fill:person_suppressed', 'fill:no_email', 'fill:not_verified',
         'fill:no_slice', 'fill:lane_mismatch', 'fill:slice_taken',
         'fill:account_cap', 'fill:catch_all_cap', 'fill:bench_stale',
-        'fill:no_lane_demand',
+        'fill:no_lane_demand', 'fill:no_linkedin_url', 'fill:channel_busy',
+        'fill:no_route',
     }),
     'route': frozenset({
         'route:no_live_row', 'route:sub_niche_excluded',
         'route:no_campaign_id', 'route:exhausted_use_cases',
+        'route:channel_mismatch',
     }),
     'research': frozenset({
         'research:hook_pending', 'research:hook_rejected',
@@ -106,12 +132,14 @@ FLAGS = {
 }
 
 FILL_PRECEDENCE = (
-    'fill:person_suppressed', 'fill:no_email', 'fill:not_verified',
-    'fill:no_slice', 'fill:lane_mismatch', 'fill:slice_taken',
+    'fill:person_suppressed', 'fill:no_slice', 'fill:lane_mismatch',
+    'fill:no_route', 'fill:no_email', 'fill:not_verified',
+    'fill:no_linkedin_url', 'fill:channel_busy', 'fill:slice_taken',
     'fill:account_cap', 'fill:catch_all_cap', 'fill:bench_stale',
     'fill:no_lane_demand',
 )
 ROUTE_PRECEDENCE = (
-    'route:no_live_row', 'route:sub_niche_excluded',
-    'route:no_campaign_id', 'route:exhausted_use_cases',
+    'route:no_live_row', 'route:channel_mismatch',
+    'route:sub_niche_excluded', 'route:no_campaign_id',
+    'route:exhausted_use_cases',
 )

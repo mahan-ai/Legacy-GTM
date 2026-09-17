@@ -177,7 +177,8 @@ def _campaigns_rows() -> list[models.CampaignRow]:
 def _pick(record_id='p1', *, lane='sales', function='Ops', level='L3',
          persona='Department Head', employee_range='11-250',
          sub_niches=('Third-party PM',), tried_use_cases=frozenset(),
-         person=None, company=None, account_id='acct-1') -> models.PersonPick:
+         person=None, company=None, account_id='acct-1',
+         channel='Email') -> models.PersonPick:
     return models.PersonPick(
         record_id=record_id, account_id=account_id, name='Person ' + record_id,
         email=f'{record_id}@example.com', verification='Verified',
@@ -185,6 +186,7 @@ def _pick(record_id='p1', *, lane='sales', function='Ops', level='L3',
         level=level, persona=persona, employee_range=employee_range,
         sub_niches=sub_niches, lane=lane, tried_use_cases=tried_use_cases,
         person=person or _person(record_id), company=company or _company('c-' + record_id),
+        channel=channel,
     )
 
 
@@ -210,6 +212,90 @@ def test_route_no_live_row() -> None:
     routed, _table = route.route_picks([pick], rows, stage)
     check('no_live_row: nobody routed', len(routed), 0)
     check('no_live_row: stop reason', stage.to_dict()['stopped'][0]['reason'], 'route:no_live_row')
+
+
+_LI_PODCAST_NO_NOTE = models.CampaignRow(
+    name='li/podcast/L4/Owner/no-note', campaign_id='hr-podcast-no-note',
+    niche='Property Management', sub_niches=(), target_level='L4', persona='Owner',
+    employee_range='11-250', use_case='podcast', required_vars=(), live=True,
+    approach='podcast', function=None, row=100, channel='LinkedIn', variant='no-note',
+    target_levels=('L4',), personas=('Owner',),
+)
+_LI_PODCAST_NOTE = models.CampaignRow(
+    name='li/podcast/L4/Owner/note', campaign_id='hr-podcast-note',
+    niche='Property Management', sub_niches=(), target_level='L4', persona='Owner',
+    employee_range='11-250', use_case='podcast', required_vars=(), live=True,
+    approach='podcast', function=None, row=101, channel='LinkedIn', variant='note',
+    target_levels=('L4',), personas=('Owner',),
+)
+
+
+def test_route_channel_mismatch_never_no_live_row() -> None:
+    """An EMAIL pick against a tab whose only live rows for this exact
+    slice are LinkedIn stops `route:channel_mismatch`, never the generic
+    `route:no_live_row` — the row DID structurally match (level, persona,
+    size, approach, function all line up), it just belongs to the other
+    provider (2026-09-16)."""
+    rows = [_LI_PODCAST_NO_NOTE, _LI_PODCAST_NOTE]
+    pick = _pick('r-mismatch', lane='podcast', function='Ops', level='L4', persona='Owner',
+                sub_niches=(), channel='Email')
+    stage = Ledger('planner', reasons.REASONS, reasons.FLAGS).stage('route')
+    routed, _table = route.route_picks([pick], rows, stage)
+    check('channel_mismatch: nobody routed', len(routed), 0)
+    stop = stage.to_dict()['stopped'][0]
+    check('channel_mismatch: stop reason', stop['reason'], 'route:channel_mismatch')
+    check_in('channel_mismatch: detail names the key channel', 'channel=Email', stop['detail'])
+
+
+def test_route_no_live_row_still_wins_when_nothing_matches_at_all() -> None:
+    """A pick whose slice key matches NOTHING (wrong level entirely, not
+    just the wrong channel) still stops `route:no_live_row` — the channel
+    step only ever fires on rows that already passed the channel-blind
+    match, per `matching_rows`'s own precedence."""
+    rows = [_LI_PODCAST_NO_NOTE, _LI_PODCAST_NOTE]
+    pick = _pick('r-nothing', lane='podcast', function='Ops', level='L3', persona='Owner',
+                sub_niches=(), channel='LinkedIn')
+    stage = Ledger('planner', reasons.REASONS, reasons.FLAGS).stage('route')
+    routed, _table = route.route_picks([pick], rows, stage)
+    check('no match at all: nobody routed', len(routed), 0)
+    check('no match at all: stop reason is no_live_row, not channel_mismatch',
+         stage.to_dict()['stopped'][0]['reason'], 'route:no_live_row')
+
+
+def test_route_linkedin_pick_routes_both_variant_rows() -> None:
+    """A LinkedIn pick routes to BOTH variant rows of its lane (no-note and
+    note are the SAME use case, `podcast`) — one use case, two campaign
+    ids, no `route:multi_use_case` flag (that flag is for two DIFFERENT
+    use cases sharing a slice, not two variants of the same one)."""
+    rows = [_LI_PODCAST_NO_NOTE, _LI_PODCAST_NOTE]
+    pick = _pick('r-li-variants', lane='podcast', function='Ops', level='L4', persona='Owner',
+                sub_niches=(), channel='LinkedIn')
+    stage = Ledger('planner', reasons.REASONS, reasons.FLAGS).stage('route')
+    routed, _table = route.route_picks([pick], rows, stage)
+    check('LinkedIn pick routes', len(routed), 1)
+    check('one use case (podcast)', routed[0].use_cases, ('podcast',))
+    check('both variant campaign ids', sorted(routed[0].campaign_ids),
+         ['hr-podcast-no-note', 'hr-podcast-note'])
+    check('channel carried onto Routed', routed[0].channel, 'LinkedIn')
+    flags = [f['reason'] for f in stage.to_dict()['flags']]
+    check('no route:multi_use_case flag (one use case, two variants)',
+         'route:multi_use_case' in flags, False)
+
+
+def test_routable_true_for_a_live_row_with_a_blank_campaign_id() -> None:
+    """`route.routable()`: a matching, live row whose id cell is still
+    blank (a LinkedIn row before WPL3 writes column M) still counts as
+    routable — so fill can go on filling a LinkedIn lane today."""
+    blank_id_row = dataclasses_replace = __import__('dataclasses').replace(
+        _LI_PODCAST_NO_NOTE, campaign_id='')
+    key = route.SliceKey(approach='podcast', function='Ops', level='L4', persona='Owner',
+                         size='11-250', channel='LinkedIn')
+    check('a blank-id live row is still routable', route.routable([blank_id_row], key, ()), True)
+
+    no_match_key = route.SliceKey(approach='podcast', function='Ops', level='L3',
+                                  persona='Owner', size='11-250', channel='LinkedIn')
+    check('a row that structurally does not match at all is not routable',
+         route.routable([blank_id_row], no_match_key, ()), False)
 
 
 def test_route_sub_niche_excluded() -> None:
@@ -327,6 +413,39 @@ def test_route_no_campaign_id_and_persona_field() -> None:
     check('no_campaign_id: nobody routed', len(routed), 0)
     check('no_campaign_id: stop reason (persona field decided the match)',
          stage.to_dict()['stopped'][0]['reason'], 'route:no_campaign_id')
+
+
+def test_route_linkedin_pending_row_locks_no_campaign_id() -> None:
+    """`fixtures/campaigns_tab.json` carries a NINTH LinkedIn row
+    (`li/podcast/L4/Owner/no-note-pending`) — every field identical to the
+    real, id'd `li/podcast/L4/Owner/no-note` row except column M, left
+    blank on purpose, simulating a HeyReach campaign WPL3 has not yet
+    created. Isolated to JUST that one row (excluding its id'd siblings,
+    which would otherwise satisfy `usable` and mask the gap) it proves
+    `route:no_campaign_id` fires for a real, live, structurally-matching
+    LinkedIn row whose id cell is still empty."""
+    rows = _campaigns_rows()
+    pending = [r for r in rows if r.name == 'li/podcast/L4/Owner/no-note-pending']
+    check('fixture: exactly one pending row', len(pending), 1)
+    check('fixture: the pending row really has no campaign_id',
+         pending[0].campaign_id if pending else 'missing', '')
+
+    pick = _pick('r-li-pending', lane='podcast', function=None, level='L4',
+                persona='Owner', employee_range='11-250', sub_niches=(), channel='LinkedIn')
+    stage = Ledger('planner', reasons.REASONS, reasons.FLAGS).stage('route')
+    routed, _table = route.route_picks([pick], pending, stage)
+    check('pending-only row: nobody routed', len(routed), 0)
+    check('pending-only row: stop reason', stage.to_dict()['stopped'][0]['reason'],
+         'route:no_campaign_id')
+
+    # `route.routable` (the fill-time helper) must ALSO read this as
+    # "still routable" — a live, matching row with a blank id keeps a
+    # LinkedIn lane fillable today, exactly as an email row's blank id
+    # does (`route.py`'s own docstring).
+    key = route.SliceKey(approach='podcast', function=None, level='L4', persona='Owner',
+                         size='11-250', channel='LinkedIn')
+    check('pending-only row is still `routable` (blank id keeps fill going)',
+         route.routable(pending, key, ()), True)
 
 
 def test_route_exhausted_use_cases() -> None:
@@ -489,7 +608,7 @@ def test_routing_table_segment_merge_and_dispatch_contract() -> None:
     # backward-compatibility contract of the 25-account fix, in two lines.
     with_allow = route.with_people(table, [{'record_id': 'r-seg-b'},
                                            {'record_id': 'r-seg-a'},
-                                           {'record_id': None}])
+                                           {'record_id': None}], routed)
     check('with_people: allowlist is sorted and de-nulled',
           with_allow['people'], ['r-seg-a', 'r-seg-b'])
     check_true('with_people: segments untouched',
@@ -501,6 +620,18 @@ def test_routing_table_segment_merge_and_dispatch_contract() -> None:
           routing_people(table), None)
     check('routing_people distinguishes an EMPTY allowlist from an absent one',
           routing_people({'people': []}), set())
+
+    # The two new reserved keys (2026-09-16): both picks routed on Email
+    # (the default), so `channels`/`person_channel` map every campaign id
+    # and person id to 'Email' — and neither key is ever a segment either.
+    check('with_people: channels maps every routed campaign id to its channel',
+         with_allow[route.CHANNELS_KEY],
+         {cid: 'Email' for cid in {c for r in routed for c in r.campaign_ids}})
+    check('with_people: person_channel maps both picks to Email',
+         with_allow[route.PERSON_CHANNEL_KEY], {'r-seg-a': 'Email', 'r-seg-b': 'Email'})
+    check_true('neither reserved key is ever a segment',
+              route.CHANNELS_KEY not in normalize_routing(with_allow)
+              and route.PERSON_CHANNEL_KEY not in normalize_routing(with_allow))
 
 
 # ------------------------------------------------------------- (a) research
@@ -589,7 +720,50 @@ def _demand_tab_rows() -> list[list]:
         ['Partnerships', '5', '0'] + [''] * 58,      # demand:lane_dropped
         ['Referrals', '3', '0'] + [''] * 58,         # demand:unknown_lane
         ['Total', '', ''] + [''] * 58,
+        ['', '', ''] + [''] * 58,                    # row 10, blank separator
+        ['LinkedIn', '', ''] + [''] * 58,            # row 11, section label
+        ['Podcast LinkedIn', '', ''] + [''] * 58,    # row 12, blank -> no_demand
+        ['Mentorship LinkedIn', '', ''] + [''] * 58,  # row 13, blank -> no_demand
+        ['Sales LinkedIn', '', ''] + [''] * 58,      # row 14, blank -> no_demand
+        # LinkedIn content is the ONLY LinkedIn lane with real demand in
+        # this fixture — Email content is blank (no_demand, above) too, so
+        # a content-lane candidate at company-a1 has exactly one survivor:
+        # (content, LinkedIn). That's what makes fill:no_linkedin_url and
+        # fill:channel_busy reachable through the real pipeline.
+        ['Content LinkedIn', '5', '0'] + [''] * 58,  # row 15
+        ['LinkedIn total', '', ''] + [''] * 58,      # row 16
     ]
+
+
+def _campaigns_range_with_linkedin_content_row() -> list[list]:
+    """`campaigns_tab.json`'s range plus TWO appended rows — never a change
+    to the shared 8-row fixture file itself:
+
+    - the LinkedIn content/L2 row, matching `_build_fixture_universe`'s
+      a1-p12.
+    - a live Email `sales/Ops/L2` row (2026-09-17, the `fill:no_route` fix):
+      the shared fixture's only live Email `sales` rows are `Ops/L3` (used
+      by `a1-p08`) and `Maintenance/L2` with a blank id (used by `a1-p10`)
+      — `a1-p09` needs its OWN genuinely live, budgeted, non-colliding
+      `sales` slot to stay a real pick without reusing either of theirs
+      (reusing `a1-p08`'s exact slice would collide, `fill:slice_taken`,
+      now that `choose_slice`'s fallback no longer papers over an
+      unroutable one).
+    """
+    import copy
+    rows = copy.deepcopy(json.load(open(os.path.join(_FIXTURES, 'campaigns_tab.json')))
+                         ['Campaigns!A1:N60'])
+    rows.append([
+        'li/content/L2/Manager/no-note', '', 'Property Management', ' Third-party PM',
+        'L2', 'Manager', '11-250', 'content', 'first_name, outreach_hook', 'TRUE',
+        '', 'LinkedIn', 'hr-content-l2',
+    ])
+    rows.append([
+        'sales/Ops/L2/Manager/11-250/portfolio-review', 'cid-ops-l2', 'Property Management',
+        ' Third-party PM, Multifamily', 'L2', 'Manager', '11-250', '11-250/portfolio-review',
+        'firstName, location', 'TRUE',
+    ])
+    return rows
 
 
 def _build_fixture_universe():
@@ -659,12 +833,47 @@ def _build_fixture_universe():
                         slice_value='Ops/L4/podcast'),                           # slice_taken
         sendable_person('a1-p08', company_id='company-a1', level='L3',
                         slice_value='Ops/L3/sales'),                             # PASS -> exhausted_use_cases
+        # a1-p09 used to carry `Leasing/L2/sales` and PASS fill only to
+        # die at `route:no_live_row` (the Leasing row is `live=FALSE`) —
+        # `test_writeback` below needs it to keep existing as a genuine
+        # `sales`-lane PICK at company-a1 (it references this id directly,
+        # crediting `Email:sales`), but that unroutable combination is now
+        # exactly what `fill:no_route` catches BEFORE a pick is ever made
+        # (2026-09-17). Re-slotted onto the new `Ops/L2/sales` row
+        # (`cid-ops-l2`, `_campaigns_range_with_linkedin_content_row`) —
+        # live, budgeted, and a different slice from `a1-p08`'s `Ops/L3/
+        # sales` (reusing that exact slice would collide,
+        # `fill:slice_taken`). `a1-p13`, below, now carries the old
+        # `Leasing/L2/sales` role and proves `fill:no_route` instead.
         sendable_person('a1-p09', company_id='company-a1', level='L2',
-                        slice_value='Leasing/L2/sales'),                         # PASS -> no_live_row
+                        slice_value='Ops/L2/sales'),                             # PASS -> routes
         sendable_person('a1-p10', company_id='company-a1', level='L2',
                         slice_value='Maintenance/L2/sales'),                     # PASS -> no_campaign_id
         sendable_person('a1-p11', company_id='company-a1', level='L1',
                         slice_value='Ops/L1/content'),                           # account_cap
+        # a1-p12: LinkedIn content is the account's only survivor lane
+        # (Email content has no demand at all, and no live Email `sales`
+        # row matches Ops/L2 either) — see `_demand_tab_rows`'s comment.
+        # A baked, already-valid slice (never worked, approach fits the
+        # level) so `fill` only has to pick a CHANNEL for it, not derive
+        # the lane too. Carries no LinkedIn URL at all -> fill:no_
+        # linkedin_url. Adds NO enrollment of its own (unlike a
+        # channel-busy scenario would need to), so it doesn't touch
+        # `account_state`'s recency-based ranking that decides which 3 of
+        # company-a1/a2/a3/a4 get picked.
+        sendable_person('a1-p12', company_id='company-a1', level='L2',
+                        slice_value='Ops/L2/content'),
+        # a1-p13 (2026-09-17, replacing a1-p09's old role): `Leasing/L2/
+        # sales` has no live row on EITHER channel for this fixture's real
+        # Campaigns tab, while the Email `sales` lane still carries real
+        # budget (`_demand_tab_rows`'s Sales row, P=6) — exactly the
+        # incident `fill:no_route` exists to catch: `choose_slice` would
+        # otherwise default this candidate onto Email and let
+        # `budget.take` actually spend that demand (plus an account-cap
+        # slot) on a pick nothing could ever route. Never worked, no
+        # enrollment, so nothing else about it is special.
+        sendable_person('a1-p13', company_id='company-a1', level='L2',
+                        slice_value='Leasing/L2/sales'),                         # fill:no_route
     ]
     a1_enrollments = [
         {'id': {'record_id': 'enr-a1-1'},
@@ -699,15 +908,33 @@ def _build_fixture_universe():
                         slice_value='Ops/L4/mentorship', verification='Catch-all'),  # PASS -> mentorship
         sendable_person('a2-p02', company_id='company-a2', level='L3',
                         slice_value='Ops/L3/sales', verification='Catch-all'),   # catch_all_cap
-        sendable_person('a2-p03', company_id='company-a2', level='L2',
-                        slice_value='Leasing/L2/sales', active_from='2026-01-01'),  # bench_stale
+        # a2-p03 moved to `Ops/L3/sales` 2026-09-17, same reason as a1-p02/
+        # a1-p03 above: `Leasing/L2/sales` has no live row at all, so it
+        # would now stop `fill:no_route` before the bench-staleness check
+        # this row exists to prove ever ran.
+        sendable_person('a2-p03', company_id='company-a2', level='L3',
+                        slice_value='Ops/L3/sales', active_from='2026-01-01'),  # bench_stale
         sendable_person('a2-p04', company_id='company-a2', level='L1',
                         slice_value='Ops/L1/content'),                           # no_lane_demand
     ]
 
-    # A3: sub_niche_excluded at route (fill passes cleanly).
-    a3_people = [sendable_person('a3-p01', company_id='company-a3', level='L3',
-                                 slice_value='Ops/L3/sales')]
+    # A3: used to prove `route:sub_niche_excluded` — `Ops/L3/sales`
+    # (`Third-party PM` only) against an Owner-operator-only account,
+    # fill passing cleanly and route catching the mismatch. 2026-09-17:
+    # `fill`'s own routability pre-check now catches that exact
+    # combination FIRST (`fill:no_route`, same fix that closed
+    # `route:no_live_row`'s hole above) since it's genuinely unroutable on
+    # every channel while Email `sales` demand remains — so `route:sub_
+    # niche_excluded` moves to the dedicated `test_route_sub_niche_
+    # excluded` unit test (calls `route.matching_rows`/`route_picks`
+    # directly, the same footing `route:channel_mismatch` was already on).
+    # `a3-p01` is re-slotted onto `Ops/L4/podcast`: `cid-podcast`'s own
+    # sub-niches list includes `Owner-operator`, so this account's real
+    # PM-owner person now survives fill genuinely (not via the fallback)
+    # and still exists as a real pick for `test_writeback` below, which
+    # references this id directly.
+    a3_people = [sendable_person('a3-p01', company_id='company-a3', level='L4',
+                                 slice_value='Ops/L4/podcast')]
 
     # A6: needs one emailable person just so account_state reads it
     # Available (not Exhausted) BEFORE the domain check ever runs — the
@@ -733,9 +960,8 @@ def test_plan_full_fixture_dry_batch():
     companies, people, enrollments = _build_fixture_universe()
     attio = _FixtureAttio(companies, people, enrollments)
     fs = sheet.FixtureSheet({
-        "'Sep 2026'!A1:BM12": _demand_tab_rows(),
-        'Campaigns!A1:N60': json.load(open(os.path.join(_FIXTURES, 'campaigns_tab.json')))
-                            ['Campaigns!A1:N60'],
+        "'Sep 2026'!A1:BM20": _demand_tab_rows(),
+        'Campaigns!A1:N60': _campaigns_range_with_linkedin_content_row(),
     })
 
     with tempfile.TemporaryDirectory() as tmp:
@@ -780,17 +1006,91 @@ def test_plan_full_fixture_dry_batch():
         # through `pick_accounts` (this fixture's own path) — so it is
         # deliberately excluded from the reachable set here, not a gap in
         # `reasons.REASONS['accounts']` itself.
-        want_accounts = reasons.REASONS['accounts'] - {'accounts:cohort_unavailable'}
+        #
+        # `accounts:no_routable_row` joined the exclusion 2026-09-17, once
+        # `fixtures/campaigns_tab.json` grew the real 9-row LinkedIn block
+        # (`04-decision-layer.md`/`11-linkedin-heyreach.md`'s actual live
+        # sheet, read verbatim into the fixture): the podcast and
+        # mentorship LinkedIn rows carry a BLANK sub-niche cell (column D
+        # is `''` on the real tab, unlike every email row), so
+        # `route._sub_niche_applies` treats them as applying to every
+        # account regardless of sub-niche — `accounts._has_routable_row`
+        # (channel-blind by design) now finds at least one live, unconstrained
+        # row for ANY sub-niche combination, so no company can ever fail
+        # every live row on sub-niche grounds any more (company-a7, engineered
+        # for exactly that, now survives to `accounts:over_batch` instead —
+        # see its own comment above). This is the real system's actual
+        # behaviour today, not a fixture bug: `test_accounts_fill.py`'s
+        # dedicated `test_pick_accounts_no_routable_row` (a hand-built,
+        # single-row tab with no LinkedIn block) still proves the reason
+        # itself works.
+        want_accounts = reasons.REASONS['accounts'] - {
+            'accounts:cohort_unavailable', 'accounts:no_routable_row'}
         got_accounts = {s['reason'] for s in stages['accounts']['stopped']}
-        check_true('all 3 pick_accounts reasons fired', want_accounts <= got_accounts, got_accounts)
+        check_true('all 2 pick_accounts reasons fired (of 4; see the two exclusions above)',
+                  want_accounts <= got_accounts, got_accounts)
 
-        want_fill = reasons.REASONS['fill']
+        # `fill:channel_busy` is deliberately excluded from the reachable
+        # set here: proving it needs an enrollment carrying a real
+        # `enrolled_date`, and `account_state`'s own account-ranking
+        # (`pick_accounts`'s fillable/recency sort) reads that SAME field
+        # off EVERY enrollment to decide which of company-a1/a2/a3/a4 are
+        # among the batch's 3 picks — giving any of them a dated
+        # enrollment drops it below the other, undated ones and silently
+        # swaps who gets picked, breaking this fixture's carefully tuned
+        # account order. `test_accounts_fill.py`'s dedicated
+        # `test_fill_channel_busy_*` tests exercise it directly instead,
+        # against an isolated account with no such ranking to disturb.
+        #
+        # `fill:no_lane_demand` and `fill:account_cap` joined the exclusion
+        # 2026-09-17 for the SAME reason `accounts:no_routable_row` did:
+        # the real tab's `li/content` rows span `L1,L2` (not L2-only, the
+        # synthetic row this fixture used to append on its own), so a1-p11
+        # and a2-p04 (both engineered to fall through to Email content with
+        # zero demand and hit `account_cap`/`no_lane_demand` there) now find
+        # a routable, budgeted LinkedIn content lane instead and stop
+        # `fill:no_linkedin_url` (neither carries a `linkedin` value) —
+        # honest given today's real tab, and still exercised directly by
+        # `test_accounts_fill.py`'s `test_fill_no_lane_demand_isolated`,
+        # `test_fill_catch_all_cap_isolated` and
+        # `test_fill_linkedin_account_cap_email_unaffected`.
+        #
+        # `fill:no_route` (2026-09-17, new): `a1-p13` proves it directly
+        # (`Leasing/L2/sales`, no live row on either channel, Email `sales`
+        # still has budget) — see `models.NO_ROUTE`'s docstring for the
+        # incident this closes.
+        want_fill = reasons.REASONS['fill'] - {
+            'fill:channel_busy', 'fill:no_lane_demand', 'fill:account_cap'}
         got_fill = {s['reason'] for s in stages['fill']['stopped']}
-        check_true('all 10 fill reasons fired', want_fill <= got_fill, got_fill)
+        check_true('all 10 non-excluded fill reasons fired (of 13; see the exclusions above)',
+                  want_fill <= got_fill, got_fill)
 
-        want_route = reasons.REASONS['route']
+        # `route:channel_mismatch`, `route:no_live_row` and `route:sub_
+        # niche_excluded` are ALL deliberately excluded from the reachable
+        # set here, on the same footing as `accounts:cohort_unavailable`
+        # above: each needs a PersonPick whose channel/slice is one
+        # `fill.choose_slice` would NOT have found routable, and `fill`'s
+        # own routability pre-check (the same `route.routable` /
+        # `route.matching_rows` call `route_picks` uses) makes that
+        # structurally impossible to construct through the real pipeline
+        # as of 2026-09-17 (`fill:no_route`, above) — a pick would have to
+        # survive `budget.take()` on a (lane, channel) combo that was
+        # never a "survivor" precisely because it wasn't routable, and
+        # that combo now stops at `fill` instead. `a1-p09` and `a3-p01`
+        # used to demonstrate `route:no_live_row` and `route:sub_niche_
+        # excluded` this way; both are re-slotted onto genuinely live rows
+        # above so they still exist as real picks for `test_writeback`
+        # below, which references their ids directly. The dedicated unit
+        # tests in this file's section (a) (`test_route_no_live_row`,
+        # `test_route_channel_mismatch_*`, `test_route_sub_niche_
+        # excluded`) exercise `route.matching_rows`/`route_picks` directly
+        # instead, which is the actual contract this code needs proven,
+        # not a contrived fixture shape here.
+        want_route = reasons.REASONS['route'] - {
+            'route:channel_mismatch', 'route:no_live_row', 'route:sub_niche_excluded'}
         got_route = {s['reason'] for s in stages['route']['stopped']}
-        check_true('all 4 route reasons fired', want_route <= got_route, got_route)
+        check_true('all 2 non-excluded route reasons fired (of 5; see the exclusions above)',
+                  want_route <= got_route, got_route)
 
         no_person_twice = set()
         collision = False
@@ -827,9 +1127,16 @@ def test_plan_full_fixture_dry_batch():
         check_true('`people` is never a segment key',
                    'people' not in normalize_routing(table),
                    sorted(normalize_routing(table)))
+        check_in("routing.json also carries the 2026-09-16 `channels` reserved key",
+                'channels', table)
+        check_in("...and `person_channel`", 'person_channel', table)
+        reserved = {'people', 'channels', 'person_channel'}
         check_true('every other routing key is still a real segment key',
-                   all(' / ' in k for k in table if k != 'people'),
+                   all(' / ' in k for k in table if k not in reserved),
                    sorted(table))
+        check_true('none of the three reserved keys is ever a segment key',
+                   not (reserved & set(normalize_routing(table))),
+                   sorted(normalize_routing(table)))
 
     # separately: demand:no_day_column, reached the SAME way the documented
     # `--fixtures DIR` CLI dry batch reaches it — `sheet.FixtureSheet.
@@ -913,8 +1220,9 @@ def test_writeback():
               not any('forced empty' in n for n in went_notes), went_notes)
 
     executed = writeback_mod.executed_by_lane(plan_doc, went)
-    check('executed_by_lane(): E per lane comes from the 2 went picks\' own lane',
-         executed, {'sales': 2})
+    check('executed_by_lane(): E per lane comes from the 2 went picks\' own lane '
+         '(both Email — the fixture universe predates the LinkedIn channel)',
+         executed, {models.lane_key('Email', 'sales'): 2})
 
     sweep = writeback_mod.sweep_updates(plan_doc, went)
     by_account = {u['record_id']: u for u in sweep}
@@ -928,9 +1236,8 @@ def test_writeback():
     companies, people, enrollments = _build_fixture_universe()
     attio = _FixtureAttio(companies, people, enrollments)
     fs = sheet.FixtureSheet({
-        "'Sep 2026'!A1:BM12": _demand_tab_rows(),
-        'Campaigns!A1:N60': json.load(open(os.path.join(_FIXTURES, 'campaigns_tab.json')))
-                            ['Campaigns!A1:N60'],
+        "'Sep 2026'!A1:BM20": _demand_tab_rows(),
+        'Campaigns!A1:N60': _campaigns_range_with_linkedin_content_row(),
     })
 
     with tempfile.TemporaryDirectory() as tmp:

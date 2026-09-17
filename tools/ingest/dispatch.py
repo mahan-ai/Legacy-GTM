@@ -29,6 +29,33 @@ the person's enrollment history *is* the memory; no agent state needed.
 
 v1 is email-only: people with no verified email wait in the queue and are
 counted in the report as waiting for HeyReach.
+
+**WPL2 (2026-09-16): a second channel, LinkedIn through HeyReach, in the
+SAME run.** `context/process/11-linkedin-heyreach.md` is the design;
+`context/process/decisions.md`'s 2026-09-16 18:16 entry (and its 18:18
+amendment) is the grill. The segment key stays six parts and never learns
+about channel (`segment.py` is deliberately untouched) — one segment can
+legitimately hold both an Email person and a LinkedIn person, so channel is
+decided PER PERSON (`routing["person_channel"]`) and PER CAMPAIGN
+(`routing["channels"]`), never baked into the key. `Dispatcher.provider`
+stays the email provider throughout; `Dispatcher.linkedin_provider` is
+built lazily, only the first time a routing table actually names a
+LinkedIn campaign, so an all-email run never needs `HEYREACH_API_KEY` at
+all. Every absent lookup in either map defaults to `'Email'`, so a
+routing.json with neither key — every existing hand-written table and
+every routing.json this file wrote before 2026-09-16 — behaves byte for
+byte as it always has.
+
+PROVIDER CONTRACT for `heyreach.py` (WPL1): dispatch hands
+`HeyReachProvider.add_lead(cid, lead)` OUR vocabulary —
+`{profile_url, first_name, last_name, company_name, email,
+custom_variables: {name: value}}`, the SAME shape `add_lead` already takes
+for Email — and the provider translates it to HeyReach's
+`accountLeadPairs[].lead` shape (`profileUrl`, `firstName`, `lastName`,
+`companyName`, `emailAddress`, `customUserFields: [{name, value}]`) and
+pairs it with a seat id. The provider adapts to us, never the reverse —
+`lead_payload`'s `channel="LinkedIn"` branch below builds our vocabulary
+only; it has no idea HeyReach's field names exist.
 """
 from __future__ import annotations
 
@@ -133,11 +160,27 @@ def segment_key(person: dict | None, company: dict | None) -> tuple[str, dict]:
     return key_and_facts(person, company)
 
 
-# The one RESERVED top-level key in a routing.json: the batch allowlist the
-# planner writes (`tools.planner.route.with_people`), never a segment key. A
-# real segment key is always six " / "-joined parts (`segment.key_and_facts`),
-# so this name can never collide with one.
+# The three RESERVED top-level keys in a routing.json: the batch allowlist
+# the planner writes (`tools.planner.route.with_people`), and (WPL2,
+# 2026-09-16) the two channel maps the planner writes alongside it — none of
+# these is a segment key. A real segment key is always six " / "-joined
+# parts (`segment.key_and_facts`), so none of these three names can ever
+# collide with one.
 PEOPLE_KEY = "people"
+# {campaign_id: "Email" | "LinkedIn"} — which provider owns a given campaign
+# id THIS run. Read by `routing_channels()`; every cid absent from this map
+# defaults to "Email", so a routing.json written before WPL2 (no `channels`
+# key at all) routes every campaign through the email provider exactly as
+# it always did.
+CHANNELS_KEY = "channels"
+# {person record id: "Email" | "LinkedIn"} — which channel THIS person is
+# assigned to this run, from the planner's own per-person routing (why: one
+# segment key can legitimately hold both channels' people, since the key
+# carries no channel — `person_channel` is how dispatch tells them apart
+# without segment.py ever learning the word). Read by
+# `routing_person_channels()`; every person absent from this map defaults to
+# "Email", the same convention `CHANNELS_KEY` uses.
+PERSON_CHANNEL_KEY = "person_channel"
 
 
 def normalize_routing(routing: dict) -> dict[str, dict]:
@@ -153,11 +196,14 @@ def normalize_routing(routing: dict) -> dict[str, dict]:
     planner's batch allowlist and is NOT a segment: it is skipped here and
     read separately by `routing_people()`. Accepting a routing dict with or
     without it is the backward-compatible half of the 25-account rule — a
-    hand-written routing keeps working untouched.
+    hand-written routing keeps working untouched. `"channels"` and
+    `"person_channel"` (WPL2) are the other two reserved keys, skipped here
+    the same way and read separately by `routing_channels()` /
+    `routing_person_channels()`.
     """
     out: dict[str, dict] = {}
     for key, value in (routing or {}).items():
-        if key == PEOPLE_KEY:
+        if key in (PEOPLE_KEY, CHANNELS_KEY, PERSON_CHANNEL_KEY):
             continue
         if isinstance(value, dict):
             out[key] = {
@@ -187,6 +233,42 @@ def routing_people(routing: dict) -> set[str] | None:
     if value is None:
         return None
     return {r for r in (value or []) if isinstance(r, str) and r}
+
+
+def routing_channels(routing: dict) -> dict[str, str]:
+    """{campaign_id: "Email" | "LinkedIn"} from `routing["channels"]`, or
+    `{}` when the key is absent or not a dict. `{}` is deliberately the same
+    answer as "no `channels` key at all" — every lookup against this map
+    defaults to `'Email'` at the call site (`Dispatcher.channel_for`), so a
+    routing.json with no `channels` key routes every campaign id through the
+    email provider exactly as it did before WPL2. A value that is not
+    literally `"Email"` or `"LinkedIn"` is dropped rather than trusted —
+    this map picks a PROVIDER, and a typo silently picking a vendor nobody
+    intended is worse than falling back to the documented default."""
+    if not isinstance(routing, dict):
+        return {}
+    value = routing.get(CHANNELS_KEY)
+    if not isinstance(value, dict):
+        return {}
+    return {str(k): v for k, v in value.items() if v in ("Email", "LinkedIn")}
+
+
+def routing_person_channels(routing: dict) -> dict[str, str]:
+    """{person record id: "Email" | "LinkedIn"} from
+    `routing["person_channel"]`, or `{}` on the same terms as
+    `routing_channels()` above — absent, not-a-dict, or an invalid value all
+    fall back to `{}`/`'Email'` at the call site
+    (`person_channels.get(record_id, "Email")`), never a silent guess at a
+    channel nobody actually assigned. This is the planner's per-person
+    assignment `context/process/11-linkedin-heyreach.md` §1 describes: one
+    segment key can hold both an Email and a LinkedIn person, since the key
+    itself carries no channel (`segment.py` is deliberately unchanged)."""
+    if not isinstance(routing, dict):
+        return {}
+    value = routing.get(PERSON_CHANNEL_KEY)
+    if not isinstance(value, dict):
+        return {}
+    return {str(k): v for k, v in value.items() if v in ("Email", "LinkedIn")}
 
 
 def people_order(routing: dict) -> list[str] | None:
@@ -283,23 +365,67 @@ CUSTOM_VAR_ALIASES = {
 }
 
 
+# WPL2 (2026-09-16): the ONLY custom variables a LinkedIn payload carries
+# beyond the built-ins (see `lead_payload`'s `channel="LinkedIn"` branch).
+# `sender_first_name` is deliberately NOT in this tuple — it is HeyReach's
+# OWN sender variable, filled from the seat pairing at push time, never a
+# lead fact dispatch has any business sending (11-linkedin-heyreach.md's
+# "variables" note; `preflight.NON_LEAD_COPY_TOKENS` carries the matching
+# exclusion so the required-variable guard never demands it from a lead).
+LINKEDIN_CUSTOM_VARS = ("outreach_hook",)
+
+
 def lead_payload(person: dict, company: dict | None,
-                 variables: dict[str, str] | None = None) -> dict:
-    """The exact body `Instantly.add_lead` posts for this person.
+                 variables: dict[str, str] | None = None, *,
+                 channel: str = "Email") -> dict:
+    """The exact body the provider's `add_lead` posts for this person, in
+    OUR vocabulary (see this module's own docstring, "PROVIDER CONTRACT").
 
     Built first and judged second, so the guard can never disagree with the
-    push about what this lead carries. `variables` overrides the flattened
-    custom variables (a caller that already computed them); it is never a
-    way to send a different set than the guard read.
+    push about what this lead carries. `variables` overrides the custom
+    variables a caller would otherwise compute (a caller that already built
+    them); it is never a way to send a different set than the guard read.
+
+    `channel="Email"` (the default) reproduces today's payload byte for
+    byte: the full `flatten()` set as `custom_variables`. `channel=
+    "LinkedIn"` (WPL2) adds two things on top of the SAME built-in fields —
+    `profile_url` from `Attio.value(person, 'linkedin')`, taken VERBATIM,
+    never canonicalised (`profileUrl` is HeyReach's own identity key and a
+    `www.` prefix must survive a push byte-for-byte — canonicalising it here
+    the way `preflight.linkedin_key` does for MEMBERSHIP MATCHING would
+    silently change what actually gets sent), and `"channel": "LinkedIn"` —
+    and REPLACES the custom-variable set with a reduced one: `first_name`
+    and `company_name` read back off this payload's own built-in fields
+    (never re-derived), plus `outreach_hook` from `flatten()` when the
+    person actually has one (`LINKEDIN_CUSTOM_VARS`). HeyReach's copy
+    templating has no use for the other ~25 keys `flatten()` would otherwise
+    send, and a smaller `customUserFields` list is one less thing to drift
+    from what the approved LinkedIn copy actually references.
     """
     first, last = _names(person)
-    return {
+    company_name = (Attio.value(company, "name") if company else None) or ""
+    payload = {
         "email": _email(person) or "",
         "first_name": first,
         "last_name": last,
-        "company_name": (Attio.value(company, "name") if company else None) or "",
-        "custom_variables": flatten(person, company) if variables is None else variables,
+        "company_name": company_name,
     }
+    if channel == "LinkedIn":
+        payload["profile_url"] = Attio.value(person, "linkedin") or ""
+        payload["channel"] = "LinkedIn"
+        if variables is not None:
+            payload["custom_variables"] = variables
+        else:
+            full = flatten(person, company)
+            reduced = {"first_name": first, "company_name": company_name}
+            for name in LINKEDIN_CUSTOM_VARS:
+                value = full.get(name)
+                if value:
+                    reduced[name] = value
+            payload["custom_variables"] = reduced
+    else:
+        payload["custom_variables"] = flatten(person, company) if variables is None else variables
+    return payload
 
 
 def resolve_required(payload: dict, name: str) -> str:
@@ -345,10 +471,30 @@ def use_case_token(campaign_name: str | None) -> str | None:
     """`Ops/l3/ops-leader/11-250/triage-escalation` -> `triage-escalation`.
     Close-era names ("PM list all in one") have no slash and yield None —
     history from before the naming convention can't block anything. Legacy
-    lane names map through LEGACY_USE_CASE."""
+    lane names map through LEGACY_USE_CASE.
+
+    WPL2 (2026-09-16): a name starting with `li/` (a HeyReach campaign,
+    `campaign_reconcile`'s five-token grammar
+    `li/<approach>/<level>/<persona>/<note|no-note>`) yields the SECOND
+    token — the lane — never the last. `li/podcast/L4/Owner/no-note` and
+    `li/podcast/L4/Owner/note` both give `podcast`: the tab's column H gives
+    both the note and no-note variant of a lane the SAME use case, because
+    they are one A/B test of one offer, not two offers. Without this, a
+    person's enrollment history would record `no-note` (or `note`) as the
+    use case, and the exact same person could be pitched the SAME offer
+    twice — once by email, once again on LinkedIn — never caught by the
+    re-touch rule below. This deliberately ties LinkedIn and email variants
+    of one lane to a single use case; if Luka wants the channels'
+    re-touch memory independent instead, dropping this branch (falling
+    straight through to the generic last-token rule below, which would then
+    read `note`/`no-note` as the use case) is the one-line reversal."""
     if not campaign_name or "/" not in campaign_name:
         return None
-    token = campaign_name.rstrip("/").rsplit("/", 1)[-1].strip().lower() or None
+    parts = campaign_name.rstrip("/").split("/")
+    if parts[0].strip().lower() == "li" and len(parts) > 1:
+        token = parts[1].strip().lower() or None
+    else:
+        token = parts[-1].strip().lower() or None
     return LEGACY_USE_CASE.get(token, token) if token else None
 
 
@@ -468,7 +614,7 @@ class PushFailed(RuntimeError):
 
 class Dispatcher:
     def __init__(self, attio: Attio, provider=None, icp: dict | None = None, *,
-                 instantly=None) -> None:
+                 instantly=None, linkedin_provider=None) -> None:
         self.attio = attio
         # `provider` is the second positional slot (still a client object, as
         # every caller today passes one); `instantly=` is the deprecated
@@ -489,6 +635,21 @@ class Dispatcher:
         # at execute time (the "ICP changed" lever); tests inject their own.
         self.icp = icp
         self._list_id: str | None = None
+        # WPL2 (2026-09-16): the second provider, HeyReach, for whichever
+        # campaign ids `routing["channels"]` marks "LinkedIn". `None` until
+        # either a caller injects one (every test double below does) or
+        # `_ensure_linkedin_provider` builds one lazily — the first time
+        # `execute()` actually sees a LinkedIn campaign id in a routing
+        # table, never on construction. An all-email run's Dispatcher never
+        # touches this attribute again after `__init__`, so it never needs
+        # `HEYREACH_API_KEY` in the environment at all.
+        self.linkedin_provider = linkedin_provider
+        # `routing["channels"]` for the CURRENT `execute()` call, read by
+        # `channel_for`/`provider_for`. Set fresh at the top of every
+        # `execute()`, never carried over between calls on the same
+        # instance — `{}` (the pre-`execute()` default) means every cid
+        # answers "Email", the same default `channel_for` itself applies.
+        self._channels: dict[str, str] = {}
 
     # ---------------------------------------------------------------- reading
 
@@ -500,6 +661,40 @@ class Dispatcher:
                 self._list_id = lst["id"]["list_id"]
                 return self._list_id
         return None
+
+    # ------------------------------------------------------- WPL2: channels
+
+    def channel_for(self, cid: str) -> str:
+        """Which channel `cid` was routed under THIS run, from the routing
+        table's own `channels` map (`self._channels`, set at the top of
+        `execute` from `routing_channels(routing)`). Defaults to `'Email'`
+        — the one rule every reserved-key reader in this module shares — so
+        a routing.json with no `channels` key routes every campaign through
+        the email provider exactly as it did before WPL2."""
+        return self._channels.get(cid, "Email")
+
+    def _ensure_linkedin_provider(self):
+        """Builds `self.linkedin_provider` the first time it is actually
+        needed — the first cid `execute()` finds under `channel_for(cid) ==
+        'LinkedIn'` — never on construction. An all-email run calls this
+        zero times, so it never needs `HEYREACH_API_KEY` in the
+        environment. A caller-injected provider (every test double, and any
+        real caller that wants to reuse one across calls) is never
+        overwritten."""
+        if self.linkedin_provider is None:
+            self.linkedin_provider = sending_provider.get(
+                name="heyreach", dry_run=self.attio.dry_run)
+        return self.linkedin_provider
+
+    def provider_for(self, cid: str):
+        """The provider object that owns `cid` THIS run: the lazily-built
+        `self.linkedin_provider` for a LinkedIn-channel campaign,
+        `self.provider` (the email provider, unchanged) for anything else —
+        including every cid absent from `routing["channels"]`, per
+        `channel_for`'s own default."""
+        if self.channel_for(cid) == "LinkedIn":
+            return self._ensure_linkedin_provider()
+        return self.provider
 
     def sweep(self, progress=None, ledger=None) -> list[Queued]:
         """Everyone currently on the Campaign queue list.
@@ -575,16 +770,20 @@ class Dispatcher:
         # Filtered server-side on the person reference, batched by id, so the
         # read is sized by the routed people (not the 37k rows in the object).
         say(f"reading enrollment history for {len(wanted)} people")
-        # Provider-neutral read (WP15): only the CURRENT provider's own id
-        # column is consulted — never `instantly_campaign_id` under a
-        # Smartlead push. This is the load-bearing half of the migration:
-        # `push:already_enrolled` (which compares exact campaign ids) starts
-        # empty on Smartlead and refills naturally as real Smartlead
-        # enrollments accumulate — a self-heal, not a suppression rule
-        # (design §3.4). `use_case_token(campaign_name)` below is UNCHANGED:
-        # the re-touch rule reads the campaign NAME and is what actually
-        # carries history across the migration.
-        id_slug = enrollment_id_slug(getattr(self.provider, "name", "instantly"))
+        # Provider-neutral read (WP15), now per-ROW rather than per-run
+        # (WPL2, 2026-09-16): a single run can push through TWO providers at
+        # once, so "the current provider's own id column" is no longer one
+        # answer for the whole run — it is a fact of the enrollment ROW
+        # itself, read off the `provider` field THIS row was written with
+        # (`_enroll_and_push` always sets it). A legacy row written before
+        # that field existed carries no `provider` value at all; falling
+        # back to `self.provider`'s own name there reproduces the exact
+        # pre-WPL2 behaviour for every enrollment on record today. Only the
+        # `campaign_ids` half of this is provider-specific — `use_case_token
+        # (campaign_name)` below is UNCHANGED and provider-blind: the
+        # re-touch rule reads the campaign NAME, which is what actually
+        # carries history across a provider migration (or a channel).
+        default_provider = getattr(self.provider, "name", "instantly")
         for row in self.attio.referencing(ENROLLMENTS, "person", wanted):
             ref = (row.get("values") or {}).get("person") or []
             pid = ref[0].get("target_record_id") if ref else None
@@ -593,6 +792,16 @@ class Dispatcher:
             token = use_case_token(Attio.value(row, "campaign_name"))
             if token:
                 out[pid]["tokens"].add(token)
+            row_provider = Attio.value(row, "provider") or default_provider
+            try:
+                id_slug = enrollment_id_slug(row_provider)
+            except ValueError:
+                # An enrollment row carrying a `provider` value this map
+                # doesn't know (a future provider's history, or a typo)
+                # cannot be read for its campaign id — never a crash over
+                # one row's bookkeeping; its use-case token above is
+                # unaffected.
+                continue
             cid = Attio.value(row, id_slug)
             if cid:
                 out[pid]["campaign_ids"].add(cid)
@@ -834,6 +1043,11 @@ class Dispatcher:
                 # terminal scrollback, never survive to
                 # `tools/ingest/runs/<date>-<label>.json`.
                 "needs_activation": rep.get("needs_activation", []),
+                # WPL2 (2026-09-16): any cid the routing's `channels` map
+                # disagreed with itself about (see the field's own comment
+                # on the `report` skeleton below) — on disk for the same
+                # "must survive past scrollback" reason as `needs_activation`.
+                "campaign_channel_conflicts": rep.get("campaign_channel_conflicts", {}),
             }
             kwargs = dict(tool="ingest", label=label, ledger=led, started=started,
                          ended=ended, cost=cost, applied=not self.attio.dry_run,
@@ -863,13 +1077,61 @@ class Dispatcher:
         if allowlist is not None:
             say(f"batch allowlist: {len(allowlist)} people from the plan's picks")
 
-        # Campaign gate: every id judged against Instantly once, up front, and
-        # before any Attio read. The judge carries name/exists/token/has_bcc
-        # for the rest of execute; `ok` is the strict superset of the old
-        # exists-and-has-bcc test (status, delays, senders, copy on top).
+        # WPL2 (2026-09-16): the two channel maps for THIS run, read once,
+        # up front — `self._channels` backs `channel_for`/`provider_for` for
+        # the rest of this call. Both default to `{}` (every lookup answers
+        # 'Email') when the routing carries neither key, so a routing.json
+        # written before WPL2 behaves byte for byte as it always did.
+        self._channels = routing_channels(routing)
+        person_channels = routing_person_channels(routing)
+
+        # Campaign gate: every id judged against ITS OWN channel's provider
+        # once, up front, and before any Attio read. The judge carries
+        # name/exists/token/has_bcc for the rest of execute; `ok` is the
+        # strict superset of the old exists-and-has-bcc test (status,
+        # delays, senders, copy on top).
         cids_all = list(dict.fromkeys(c for e in plan.values() for c in e["campaigns"] if c))
-        campaigns = preflight.check_campaigns(self.provider, cids_all,
-                                              strict=not self.attio.dry_run)
+        email_cids = [c for c in cids_all if self.channel_for(c) != "LinkedIn"]
+        li_cids = [c for c in cids_all if self.channel_for(c) == "LinkedIn"]
+
+        # A cid the routing table's own `channels` map calls LinkedIn but
+        # that ALSO turns out to be a real campaign on the email provider is
+        # a tab defect (the Campaigns tab's column K/M holding the same
+        # literal id for two different rows) — never silently pushed to the
+        # wrong vendor. Checked only when there IS a LinkedIn cid to check
+        # (an all-email run never makes this call, and never builds
+        # `self.linkedin_provider`, at all) and only against the email
+        # provider (never the reverse: checking every email cid against
+        # HeyReach too would force-build the LinkedIn provider on every run,
+        # exactly what an all-email run must never do).
+        campaign_channel_conflicts: dict[str, str] = {}
+        if li_cids:
+            self._ensure_linkedin_provider()
+            if self.provider.api_key:
+                still_li = []
+                for cid in li_cids:
+                    try:
+                        conflict = self.provider.campaign(cid) is not None
+                    except Exception:
+                        conflict = False
+                    if conflict:
+                        campaign_channel_conflicts[cid] = (
+                            "routing declared this id LinkedIn, but it also exists "
+                            "as a campaign on the email provider; treated as Email")
+                        email_cids.append(cid)
+                    else:
+                        still_li.append(cid)
+                li_cids = still_li
+        email_cids = list(dict.fromkeys(email_cids))
+        used_linkedin = bool(li_cids)
+
+        campaigns = preflight.check_campaigns(self.provider, email_cids,
+                                              strict=not self.attio.dry_run,
+                                              channel="Email")
+        if used_linkedin:
+            campaigns.update(preflight.check_campaigns(
+                self.linkedin_provider, li_cids,
+                strict=not self.attio.dry_run, channel="LinkedIn"))
 
         # THE DEFECT FIX (2026-09-15, campaign-copy-review-2026-09-15.md): a
         # campaign's real Required set is its OWN routing entry's declared
@@ -914,8 +1176,19 @@ class Dispatcher:
 
         # Fleet capacity is a read, not a gate (decisions.md 2026-09-14):
         # computed once here so both the short-circuit report below and the
-        # real one further down carry the same number.
+        # real one further down carry the same number. Always the EMAIL
+        # provider's fleet — its shape is read elsewhere and must not move
+        # (11-linkedin-heyreach.md §1, "pre-flight wiring").
         capacity = preflight.fleet_capacity(preflight.fetch_accounts(self.provider))
+
+        def _preflight_report(verdict) -> dict:
+            # `seats` (WPL2) rides in only when a LinkedIn campaign is
+            # actually in play this run — an all-email run's report carries
+            # exactly the shape it always did.
+            if used_linkedin:
+                return preflight.report(campaigns, verdict, capacity=capacity,
+                                        seats=preflight.seat_report(self.linkedin_provider))
+            return preflight.report(campaigns, verdict, capacity=capacity)
 
         report = {
             "applied": not self.attio.dry_run,
@@ -937,8 +1210,15 @@ class Dispatcher:
             "batch_people": None if allowlist is None else len(allowlist),
             "not_in_batch": 0,
             "picks_not_in_queue": [],
-            "preflight": preflight.report(campaigns, None, capacity=capacity),
+            "preflight": _preflight_report(None),
             "failures": [],
+            # WPL2 (2026-09-16): any cid `routing["channels"]` called
+            # LinkedIn that also exists as a real campaign on the email
+            # provider — a Campaigns-tab defect (the same literal id used
+            # for two different rows), never silently pushed to the wrong
+            # vendor. Treated as Email for the rest of this run; see the
+            # comment above where this is computed.
+            "campaign_channel_conflicts": campaign_channel_conflicts,
             # Every Draft campaign that received (or, in a dry
             # run, would have received) at least one lead THIS run — the go
             # step's punch list for which campaigns to activate now that
@@ -1012,17 +1292,37 @@ class Dispatcher:
                 say(f"{len(report['picks_not_in_queue'])} pick(s) on the allowlist "
                     f"are not in the queue; reported, never enqueued")
 
+        # WPL2 (2026-09-16): per-person reachability is now a function of
+        # THEIR assigned channel (`person_channels`, defaulting to 'Email'
+        # exactly like `channel_for` does) — Email means `_email_ok`
+        # unchanged, LinkedIn means a non-empty `linkedin` value. Used here
+        # and again below for `segments`, so the two filters can never
+        # disagree about who is reachable this run.
+        def _reachable(person: dict, ch: str) -> bool:
+            if ch == "LinkedIn":
+                return bool(Attio.value(person, "linkedin"))
+            return _email_ok(person)
+
         # Stage 1, `dispatch`: everyone `sweep` returned already arrived and
         # had its ghosts stopped; decide the rest of the swept people here —
         # the same filter `segments` below applies, now recorded per person.
         # Batch membership is decided FIRST: it is the coarser fact (this
         # person belongs to a later batch, whatever else is true of them),
         # and it is the 25-account rule, so it owns the whole stop.
+        #
+        # `dispatch:waiting_for_heyreach` and `dispatch:no_channel` keep
+        # their EXACT pre-WPL2 meanings — a person the run cannot reach on
+        # their OWN assigned channel who nonetheless carries a `linkedin`
+        # value is still `waiting_for_heyreach` (they may simply be assigned
+        # to Email this run, or their run has no live LinkedIn campaign at
+        # all — either way, LinkedIn is a real option for them later);
+        # `no_channel` means neither reach exists at all.
         for q in queued:
+            ch = person_channels.get(q.record_id, "Email")
             if not in_batch(q):
                 report["not_in_batch"] += 1
                 _ledger_safe(dispatch_stage.stop, q.record_id, "dispatch:not_in_batch")
-            elif not _email_ok(q.person):
+            elif not _reachable(q.person, ch):
                 if Attio.value(q.person, "linkedin"):
                     _ledger_safe(dispatch_stage.stop, q.record_id,
                                 "dispatch:waiting_for_heyreach")
@@ -1035,7 +1335,8 @@ class Dispatcher:
 
         segments: dict[str, Segment] = {}
         for q in queued:
-            if not in_batch(q) or not _email_ok(q.person):
+            ch = person_channels.get(q.record_id, "Email")
+            if not in_batch(q) or not _reachable(q.person, ch):
                 continue
             key, facts = segment_key(q.person, q.company)
             segments.setdefault(key, Segment(key=key, facts=facts)).people.append(q)
@@ -1046,11 +1347,18 @@ class Dispatcher:
         _ledger_safe(route_stage.arrive,
                     [q.record_id for seg in segments.values() for q in seg.people])
 
-        # Only the people a live campaign can actually receive are looked at
-        # from here on: history and pre-flight both scale with the routing,
-        # not with the queue.
+        # Only the people a live campaign, on THEIR OWN channel, can
+        # actually receive are looked at from here on: history and
+        # pre-flight both scale with the routing, not with the queue. A
+        # segment can legitimately hold both channels' people
+        # (`segment.py`'s key carries no channel) — a person whose channel
+        # has no live cid in this segment is excluded from `batch` here and
+        # stopped at `route` below, in the SAME per-segment loop that used
+        # to only ever check "does the segment have any live cid at all".
         batch = [(key, q) for key, seg in segments.items() if live_plan.get(key)
-                 for q in seg.people]
+                 for q in seg.people
+                 if any(self.channel_for(c) == person_channels.get(q.record_id, "Email")
+                       for c in live_plan[key])]
         history = self._history({q.record_id for _, q in batch}, say)
 
         # Lead gate: one batch, one membership question to Instantly. A lead
@@ -1071,13 +1379,37 @@ class Dispatcher:
 
         leads = []
         for key, q in batch:
-            cids = live_plan[key]
+            # Per-person channel filter (WPL2, 2026-09-16): the segment's
+            # live cids narrowed to just THIS person's own channel — the
+            # whole reason `person_channel` exists (requirement #4: a
+            # segment key carries no channel, so one segment can legitimately
+            # hold both channels' people, and each must only ever be offered
+            # THEIR channel's campaigns). `batch` above already guarantees
+            # this list is non-empty for every entry here.
+            ch = person_channels.get(q.record_id, "Email")
+            cids = [cid for cid in live_plan[key] if self.channel_for(cid) == ch]
             options = [(cid, campaigns[cid]["token"]) for cid in cids]
+            req = required_by_cid_by_key[key]
+            # `Lead.campaign_codes`: the bare blocking codes EVERY live
+            # option for this lead shares — `no_seat`/`sequence_missing`
+            # from `judge_campaign`'s own `blocking_codes` — the same "only
+            # when every option would hold them" rule `cannot_go` already
+            # uses for exhausted use-cases and missing variables. A tuple,
+            # matching `Lead.campaign_codes`'s own declared type.
+            blocking_lists = [set(campaigns[c].get("blocking_codes") or []) for c in cids]
+            campaign_codes = tuple(sorted(set.intersection(*blocking_lists))) if blocking_lists else ()
             leads.append(preflight.Lead(
                 person=q.person, company=q.company,
-                needs_hook=any(campaigns[c]["uses_hook"] for c in cids),
+                # The TAB's declared requirement is the load-bearing half of
+                # the hook gate (requirement #7): true even when a copy
+                # parse misses {{outreach_hook}} but the tab still names it
+                # in `require`.
+                needs_hook=any(campaigns[c]["uses_hook"] or "outreach_hook" in req.get(c, [])
+                              for c in cids),
                 blocked=cannot_go(q.person, q.company, history[q.record_id]["tokens"],
-                                  options, required_by_cid_by_key[key])))
+                                  options, req),
+                channel=ch,
+                campaign_codes=campaign_codes))
 
         # WP6b gate context: account state (already-loaded companies, two
         # batched Attio reads — see `preflight.fetch_account_views`) and the
@@ -1094,22 +1426,37 @@ class Dispatcher:
         # "not fetched" state `Gates`/`judge_lead` already know how to treat
         # as "this check cannot run" — degrade, never crash.
         catch_all_active: dict[str, bool] = {}
+        li_active: dict[str, int] = {}
         try:
             account_views = preflight.fetch_account_views(
-                self.attio, companies_by_id, catch_all_active_out=catch_all_active)
+                self.attio, companies_by_id, catch_all_active_out=catch_all_active,
+                linkedin_active_out=li_active)
         except AttioError as e:
             say(f"account views could not be fetched, account-state gate skipped "
                 f"this run (never fatal): {e}")
             account_views = None
             catch_all_active = None
+            li_active = None
         gates = preflight.Gates(
             today=date.today(), account_views=account_views,
-            lead_cap=preflight.fetch_lead_cap(self.provider, incoming=len(leads)),
-            catch_all_active=catch_all_active)
+            # Fleet capacity above and this cap alike: computed from the
+            # EMAIL provider only, whatever else is in play this run
+            # (11-linkedin-heyreach.md §1). `incoming` must count Email
+            # leads ONLY — HeyReach publishes no workspace cap, so a
+            # LinkedIn lead is never weighed against Smartlead/Instantly's
+            # contact ceiling (`preflight.check_leads`'s own docstring).
+            # Counting the whole mixed batch here inflated the number
+            # `check_leads`' `gates.lead_cap is None` recompute never gets
+            # a chance to fix, since this is always non-None (2026-09-17
+            # fix).
+            lead_cap=preflight.fetch_lead_cap(
+                self.provider, incoming=sum(1 for l in leads if l.channel != "LinkedIn")),
+            catch_all_active=catch_all_active, linkedin_active=li_active)
         icp = self.icp if self.icp is not None else load_icp()
         verdict = preflight.check_leads(self.provider, leads, icp=icp, gates=gates,
-                                        strict=not self.attio.dry_run)
-        report["preflight"] = preflight.report(campaigns, verdict, capacity=capacity)
+                                        strict=not self.attio.dry_run,
+                                        linkedin_provider=self.linkedin_provider)
+        report["preflight"] = _preflight_report(verdict)
         # `judge_lead` emits 'in_campaign' from WP15 on; 'in_instantly' is
         # accepted here too so an old run's fixtures and any lingering
         # historical report still dequeue the same way.
@@ -1208,11 +1555,34 @@ class Dispatcher:
                         _ledger_safe(route_stage.stop, q.record_id,
                                     "route:campaign_failed_preflight", detail)
                 continue
+
+            # WPL2 (2026-09-16): the segment's live cids split by channel —
+            # one segment can hold both an Email and a LinkedIn person, and
+            # each is only ever offered THEIR OWN channel's options
+            # (requirement #4). A person whose channel has NO live cid here
+            # (the segment has live campaigns, just none for their channel)
+            # never claimed a `route` pass — `route:unrouted_segment` names
+            # them individually rather than the whole segment being counted
+            # ok because ONE channel's slice of it happened to have options.
+            email_cids_seg = [c for c in cids if self.channel_for(c) != "LinkedIn"]
+            li_cids_seg = [c for c in cids if self.channel_for(c) == "LinkedIn"]
+
+            def _cids_for(ch: str) -> list[str]:
+                return li_cids_seg if ch == "LinkedIn" else email_cids_seg
+
             for q in seg.people:
-                _ledger_safe(route_stage.pass_on, q.record_id)
+                ch = person_channels.get(q.record_id, "Email")
+                if _cids_for(ch):
+                    _ledger_safe(route_stage.pass_on, q.record_id)
+                else:
+                    report["unrouted_people"] += 1
+                    _ledger_safe(route_stage.stop, q.record_id, "route:unrouted_segment")
+
+            routed_seg_people = [q for q in seg.people
+                                 if _cids_for(person_channels.get(q.record_id, "Email"))]
 
             people = []
-            for q in seg.people:
+            for q in routed_seg_people:
                 if q.record_id in dequeue:
                     report["already_in_instantly"] += 1
                     self._remove_entry(q)
@@ -1228,6 +1598,10 @@ class Dispatcher:
             # dequeued or held), they simply don't proceed past it this run.
             # No enrollment write, no queue removal — `continue`-equivalent
             # via exclusion from `people` before `assign()` ever sees them.
+            # The cap is a property of the WHOLE run, never of a channel
+            # (decisions.md 2026-09-16 "Pilot plan" + WPL2): `capped_ids` was
+            # already ranked once above, over every channel's push
+            # candidates together.
             if capped_ids:
                 capped_here = [q for q in people if q.record_id in capped_ids]
                 if capped_here:
@@ -1236,84 +1610,107 @@ class Dispatcher:
                         report["capped"] += 1
                         _ledger_safe(push_stage.stop, q.record_id, "dispatch:pilot_cap")
 
-            options = [(cid, campaigns[cid]["token"]) for cid in cids]
-            # THIS segment's own routing row union each live campaign's copy
-            # — see `required_for`'s docstring for why this is never a
-            # global per-cid table.
-            required_by_cid = {cid: required_for(entry, cid, campaigns) for cid in cids}
-            tried = [history[q.record_id]["tokens"] for q in people]
-            picks = assign(tried, options)     # even split over who actually goes
+            # Group by channel and run `assign()` once per group, over only
+            # THAT channel's live cids (requirement #4) — a segment mixing
+            # both channels' people must never let a LinkedIn person's
+            # history collide with an Email campaign's load, or the reverse.
+            by_channel: dict[str, list[Queued]] = {}
+            for q in people:
+                by_channel.setdefault(person_channels.get(q.record_id, "Email"), []).append(q)
 
-            for q, pick in zip(people, picks):
-                if pick is None:
-                    report["exhausted_use_cases"] += 1
-                    _ledger_safe(push_stage.stop, q.record_id, "push:exhausted_use_cases")
-                    continue
-                # The missing-variable guard. A campaign's Required set is the
-                # tab's declared names UNION whatever `pick`'s own copy
-                # actually references (`required_by_cid` just above, from
-                # `preflight.copy_required_vars`) — the tab alone used to
-                # under-declare a copy that wrote {{location}} on its own. A
-                # lead short of one would receive copy with a hole in it, so
-                # it is held — counted, still queued, routed the day the fact
-                # lands. The payload is built FIRST and judged second: the
-                # names the tab and the copy use are Instantly's rendering
-                # names, not Attio slugs, so only the thing actually pushed
-                # can answer whether a variable is there (`resolve_required`).
-                payload = lead_payload(q.person, q.company)
-                missing = missing_required(payload, required_by_cid.get(pick, []))
-                if missing:
-                    report["held_missing_variables"] += 1
-                    for v in missing:
-                        report["missing_variables"][v] = \
-                            report["missing_variables"].get(v, 0) + 1
-                    _ledger_safe(push_stage.stop, q.record_id, "push:missing_variable",
-                                ", ".join(missing))
-                    continue
-                if pick in history[q.record_id]["campaign_ids"]:
-                    # Enrolled in this exact campaign already — a survivor of a
-                    # half-finished run. Finish the removal, never re-push.
-                    report["already_enrolled"] += 1
-                    self._remove_entry(q)
-                    _ledger_safe(push_stage.stop, q.record_id, "push:already_enrolled")
-                    continue
-                # Snapshot this company's sweep_state the FIRST time this
-                # run touches it, before any write of ours can have changed
-                # it — the value a failed push here would need to restore.
-                company_id = Attio.record_id(q.company) if q.company else None
-                if company_id is not None and company_id not in company_prior_state:
-                    company_prior_state[company_id] = Attio.value(q.company, "sweep_state")
-                try:
-                    self._enroll_and_push(q, pick, campaigns[pick]["name"], payload)
-                except PushFailed as e:
-                    detail = str(e.original)[:160]
-                    report["failures"].append(f"{q.record_id}: {detail}")
-                    _ledger_safe(push_stage.stop, q.record_id, "push:failed", detail)
-                    pending_rollbacks.append({
-                        "person_id": q.record_id,
-                        "enrollment_id": e.enrollment_id,
-                        "company_id": e.company_id or company_id,
-                    })
-                    continue
-                except Exception as e:
-                    detail = str(e)[:160]
-                    report["failures"].append(f"{q.record_id}: {detail}")
-                    _ledger_safe(push_stage.stop, q.record_id, "push:failed", detail)
-                    continue
-                report["routed"] += 1
-                stats = report["by_campaign"].setdefault(
-                    pick, {"name": campaigns[pick]["name"], "routed": 0})
-                stats["routed"] += 1
-                if company_id is not None:
-                    # A real push landed here this run — the account is
-                    # legitimately busy now, whatever anyone else at the
-                    # same company does; never restore it once this is true.
-                    company_succeeded.add(company_id)
-                _ledger_safe(push_stage.pass_on, q.record_id)
+            for ch, group_people in by_channel.items():
+                group_cids = _cids_for(ch)
+                options = [(cid, campaigns[cid]["token"]) for cid in group_cids]
+                # THIS segment's own routing row union each live campaign's
+                # copy — see `required_for`'s docstring for why this is
+                # never a global per-cid table.
+                required_by_cid = {cid: required_for(entry, cid, campaigns) for cid in group_cids}
+                tried = [history[q.record_id]["tokens"] for q in group_people]
+                picks = assign(tried, options)     # even split over who actually goes
+
+                for q, pick in zip(group_people, picks):
+                    if pick is None:
+                        report["exhausted_use_cases"] += 1
+                        _ledger_safe(push_stage.stop, q.record_id, "push:exhausted_use_cases")
+                        continue
+                    provider = self.provider_for(pick)
+                    # The missing-variable guard. A campaign's Required set is
+                    # the tab's declared names UNION whatever `pick`'s own copy
+                    # actually references (`required_by_cid` just above, from
+                    # `preflight.copy_required_vars`) — the tab alone used to
+                    # under-declare a copy that wrote {{location}} on its own. A
+                    # lead short of one would receive copy with a hole in it, so
+                    # it is held — counted, still queued, routed the day the fact
+                    # lands. The payload is built FIRST and judged second, on
+                    # THIS person's own channel (`lead_payload(..., channel=ch)`)
+                    # — the names the tab and the copy use are the sending
+                    # platform's rendering names, not Attio slugs, so only the
+                    # thing actually pushed can answer whether a variable is
+                    # there (`resolve_required`).
+                    payload = lead_payload(q.person, q.company, channel=ch)
+                    missing = missing_required(payload, required_by_cid.get(pick, []))
+                    if missing:
+                        report["held_missing_variables"] += 1
+                        for v in missing:
+                            report["missing_variables"][v] = \
+                                report["missing_variables"].get(v, 0) + 1
+                        _ledger_safe(push_stage.stop, q.record_id, "push:missing_variable",
+                                    ", ".join(missing))
+                        continue
+                    if pick in history[q.record_id]["campaign_ids"]:
+                        # Enrolled in this exact campaign already — a survivor of a
+                        # half-finished run. Finish the removal, never re-push.
+                        report["already_enrolled"] += 1
+                        self._remove_entry(q)
+                        _ledger_safe(push_stage.stop, q.record_id, "push:already_enrolled")
+                        continue
+                    # Snapshot this company's sweep_state the FIRST time this
+                    # run touches it, before any write of ours can have changed
+                    # it — the value a failed push here would need to restore.
+                    company_id = Attio.record_id(q.company) if q.company else None
+                    if company_id is not None and company_id not in company_prior_state:
+                        company_prior_state[company_id] = Attio.value(q.company, "sweep_state")
+                    try:
+                        self._enroll_and_push(q, pick, campaigns[pick]["name"], payload,
+                                              provider=provider, channel=ch)
+                    except PushFailed as e:
+                        detail = str(e.original)[:160]
+                        report["failures"].append(f"{q.record_id}: {detail}")
+                        _ledger_safe(push_stage.stop, q.record_id, "push:failed", detail)
+                        pending_rollbacks.append({
+                            "person_id": q.record_id,
+                            "enrollment_id": e.enrollment_id,
+                            "company_id": e.company_id or company_id,
+                        })
+                        continue
+                    except Exception as e:
+                        detail = str(e)[:160]
+                        report["failures"].append(f"{q.record_id}: {detail}")
+                        _ledger_safe(push_stage.stop, q.record_id, "push:failed", detail)
+                        continue
+                    report["routed"] += 1
+                    stats = report["by_campaign"].setdefault(
+                        pick, {"name": campaigns[pick]["name"], "routed": 0})
+                    stats["routed"] += 1
+                    if company_id is not None:
+                        # A real push landed here this run — the account is
+                        # legitimately busy now, whatever anyone else at the
+                        # same company does; never restore it once this is true.
+                        company_succeeded.add(company_id)
+                    _ledger_safe(push_stage.pass_on, q.record_id)
             say(f"routed segment: {key} ({seg.size})")
 
-        report["pushed"] = report["routed"] - self.provider.pushes_skipped \
-            if not self.provider.dry_run else 0
+        # `report["pushed"]` sums every provider ACTUALLY USED this run
+        # (WPL2, 2026-09-16) — the email provider always, the LinkedIn one
+        # too when a LinkedIn campaign was in play — rather than assuming a
+        # single provider for the whole run. Dry only when EVERY used
+        # provider is dry; otherwise `routed` minus however many of those
+        # pushes each used provider itself skipped (no api_key, say).
+        used_providers = [self.provider] + ([self.linkedin_provider] if used_linkedin else [])
+        report["pushed"] = (
+            0 if all(getattr(p, "dry_run", True) for p in used_providers)
+            else report["routed"] - sum(getattr(p, "pushes_skipped", 0) for p in used_providers)
+        )
 
         # ---- compensate every push that failed after its enrollment wrote
         # See the `PUSH_FAILED_ENROLLMENT_OUTCOME`/`PushFailed` comment
@@ -1376,17 +1773,21 @@ class Dispatcher:
 
         # A Draft campaign is never failed by pre-flight (`preflight.
         # judge_campaign`: `preflight:draft_needs_activation`), so `live_plan`
-        # can and does route leads into one — Instantly holds them but never
-        # sends until the campaign is activated, and Instantly itself
-        # refuses to activate a campaign with no leads. This is the list
-        # that closes the loop: exactly the Draft campaigns THIS run pushed
-        # at least one lead into (dry run counts too — `stats["routed"]` is
-        # every successful `_enroll_and_push` call, apply or dry), so the go
-        # step knows precisely which ids to activate next. Activation itself
-        # is never done here — see `Instantly.update_campaign`'s own
-        # never-activate guard and tools/ingest/CLAUDE.md.
+        # can and does route leads into one — the provider holds them but
+        # never sends until the campaign is activated, and refuses to
+        # activate a campaign with no leads. This is the list that closes
+        # the loop: exactly the Draft campaigns THIS run pushed at least one
+        # lead into (dry run counts too — `stats["routed"]` is every
+        # successful `_enroll_and_push` call, apply or dry), so the go step
+        # knows precisely which ids to activate next — and, since WPL2, on
+        # WHICH PROVIDER (`channel_for(cid)`: HeyReach's own `StartCampaign`
+        # for a LinkedIn draft, the email provider's activate otherwise).
+        # Activation itself is never done here — see
+        # `Instantly.update_campaign`'s own never-activate guard and
+        # tools/ingest/CLAUDE.md.
         report["needs_activation"] = [
-            {"campaign_id": cid, "name": stats["name"], "pushed": stats["routed"]}
+            {"campaign_id": cid, "name": stats["name"], "pushed": stats["routed"],
+             "channel": self.channel_for(cid)}
             for cid, stats in report["by_campaign"].items()
             if campaigns.get(cid, {}).get("status") == 'draft' and stats["routed"] > 0
         ]
@@ -1394,18 +1795,26 @@ class Dispatcher:
 
     def _enroll_and_push(self, q: Queued, campaign_id: str,
                          campaign_name: str | None,
-                         payload: dict | None = None) -> None:
+                         payload: dict | None = None, *,
+                         provider=None, channel: str = "Email") -> None:
+        # `provider` defaults to the email provider — every call site before
+        # WPL2 omitted it, and every one of those must keep behaving exactly
+        # as before. `execute`'s per-channel push loop passes the campaign's
+        # OWN provider (`self.provider_for(pick)`) and channel explicitly.
+        provider = provider if provider is not None else self.provider
         # The SAME payload the push guard judged, passed through rather than
         # rebuilt — a second build could differ from the one that was checked.
-        payload = lead_payload(q.person, q.company) if payload is None else payload
+        payload = lead_payload(q.person, q.company, channel=channel) if payload is None else payload
         first, last = payload["first_name"], payload["last_name"]
-        # Provider-neutral write (WP15): the enrollment carries the current
-        # provider's OWN id column plus a `provider` select, never
-        # `instantly_campaign_id` under any other name. Under Instantly the
-        # payload is byte-identical to before this package plus the
-        # `provider` key; under Smartlead `instantly_campaign_id` is NEVER
-        # written — Instantly history stays exactly where it is.
-        name = getattr(self.provider, "name", "instantly")
+        # Provider-neutral write (WP15/WPL2): the enrollment carries the
+        # PASSED-IN provider's OWN id column plus a `provider` select, never
+        # `instantly_campaign_id` (or `smartlead_campaign_id`) under any
+        # other name — a HeyReach push writes `heyreach_campaign_id` and
+        # `channel: "LinkedIn"`, never touching either email id column, the
+        # same way a Smartlead push never touches Instantly's. `self._history`
+        # reads this same `provider`/`channel` pair back on the next run
+        # (its own "OWN provider, not the run's default" fix).
+        name = getattr(provider, "name", "instantly")
         created = self.attio.create(ENROLLMENTS, {
             "name": f"{(first + ' ' + last).strip() or 'Unknown'} — {campaign_name or campaign_id}",
             "person": [{"target_object": "people", "target_record_id": q.record_id}],
@@ -1417,7 +1826,7 @@ class Dispatcher:
             "provider": name,
             "enrolled_date": date.today().isoformat(),
             "outcome": "Active",
-            "channel": "Email",
+            "channel": channel,
         })
         # `None` on a dry run (`attio.create` skips the write and returns
         # `None`) — there is then nothing a later `PushFailed` could point
@@ -1426,9 +1835,12 @@ class Dispatcher:
         # Every fact we hold rides along as a custom variable. Code never
         # learns which ones matter — copy references what it needs, so a new
         # personalization idea is an Attio write plus a line of copy, never a
-        # deploy. Instantly takes scalars only; `flatten` guarantees that.
+        # deploy. The email providers take scalars only (`flatten`
+        # guarantees that); the LinkedIn payload's own reduced
+        # `custom_variables` (`lead_payload`'s `channel="LinkedIn"` branch)
+        # is built the same way, just smaller.
         try:
-            self.provider.add_lead(campaign_id, payload)
+            provider.add_lead(campaign_id, payload)
         except Exception as e:
             # The enrollment row above is now the "wrote before the push"
             # exposure — raise `PushFailed` so `execute`'s rollback pass can

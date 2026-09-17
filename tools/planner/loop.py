@@ -89,6 +89,7 @@ from ..ingest import report as report_mod
 from ..ingest.report import _slugify as slugify
 
 from . import reasons, run as run_mod, sheet as sheet_mod
+from .models import lane_key
 
 # Not `from . import writeback as writeback_mod`: `tools/planner/__init__.py`
 # exposes the package-level `tools.planner.writeback` ADAPTER FUNCTION under
@@ -264,7 +265,11 @@ def _campaign_warnings(doc: dict) -> list[dict]:
 
 
 def _went_by_lane(plan_doc: dict, went: set, seen: set) -> dict[str, list[str]]:
-    """lane -> the ids that went for the FIRST time, sorted.
+    """`models.lane_key(channel, lane)` -> the ids that went for the FIRST
+    time, sorted — keyed this way (2026-09-16) so a LinkedIn send and an
+    Email send in the same lane never collapse onto one KPI counter.
+    `pick.get('channel', 'Email')` defaults an older plan doc predating
+    this field.
 
     Dedupe by person, not by batch, because in a dry loop nothing writes
     `sweep_state`, so `pick_accounts` legitimately returns the same 25
@@ -275,9 +280,10 @@ def _went_by_lane(plan_doc: dict, went: set, seen: set) -> dict[str, list[str]]:
     for pick in plan_doc.get('picks', []):
         rid = pick.get('record_id')
         lane = pick.get('lane')
+        channel = pick.get('channel', 'Email')
         if rid in went and rid not in seen and lane:
-            out.setdefault(lane, []).append(rid)
-    return {lane: sorted(ids) for lane, ids in out.items()}
+            out.setdefault(lane_key(channel, lane), []).append(rid)
+    return {key: sorted(ids) for key, ids in out.items()}
 
 
 def _by_campaign_lane(by_campaign: dict, lane_of_campaign: dict) -> dict:
@@ -329,12 +335,16 @@ def _concat_people_csvs(paths: list[str], target: str) -> tuple[int, list[str]]:
 
 @dataclass
 class LaneState:
-    """One live lane's KPI across the whole day."""
+    """One live lane's KPI across the whole day. Keyed in the `lanes` dict
+    (below) by `models.lane_key(channel, lane)`, never a bare lane —
+    2026-09-16: Email 'podcast' and LinkedIn 'podcast' are two lanes with
+    two P/E cells on the sheet, so they need two `LaneState`s."""
     lane: str
     label: str
     planned: int
     baseline: int            # E in the sheet before batch 1
     sheet: int               # E in the sheet right now
+    channel: str = 'Email'
     carried: int = 0         # people this loop sent that the sheet cannot know yet
 
     def executed(self, apply: bool) -> int:
@@ -440,13 +450,20 @@ def run_loop(*, attio, sheet, today: date, apply: bool = False,
     def refresh_lanes() -> list:
         """Re-read P and E from the sheet, in place, keeping every lane's
         carry-forward. A lane that disappears from the tab mid-day keeps its
-        last known numbers rather than vanishing from the KPI table."""
+        last known numbers rather than vanishing from the KPI table.
+
+        Keyed by `lane_key(d.channel, d.lane)` (2026-09-16) — the KPI stop
+        is per (channel, lane): the day ends only when EVERY live lane on
+        BOTH channels has E >= P, which falls out for free once each one
+        gets its own `LaneState` under its own key."""
         demands, _stops = sheet_mod.read_demand(sheet, today)
         for d in demands:
-            state = lanes.get(d.lane)
+            key = lane_key(d.channel, d.lane)
+            state = lanes.get(key)
             if state is None:
-                lanes[d.lane] = LaneState(lane=d.lane, label=d.label, planned=d.planned,
-                                           baseline=d.executed, sheet=d.executed)
+                lanes[key] = LaneState(lane=d.lane, label=d.label, planned=d.planned,
+                                       baseline=d.executed, sheet=d.executed,
+                                       channel=d.channel)
             else:
                 state.planned = d.planned
                 state.sheet = d.executed
@@ -664,8 +681,13 @@ def run_loop(*, attio, sheet, today: date, apply: bool = False,
             'dispatch_by_campaign': counts['by_campaign'],
             'executed_new_by_lane': executed_new,
             'executed_by_lane_cross_check': cross_check,
-            'lanes': {s.lane: {'planned': s.planned, 'executed': s.executed(apply),
-                                'source': s.source(apply)} for s in lanes.values()},
+            # Keyed by lane_key, not the bare `s.lane` — an Email 'podcast'
+            # and a LinkedIn 'podcast' LaneState would otherwise collide on
+            # one dict key and silently overwrite each other (2026-09-16).
+            'lanes': {lane_key(s.channel, s.lane): {
+                          'lane': s.lane, 'channel': s.channel, 'planned': s.planned,
+                          'executed': s.executed(apply), 'source': s.source(apply)}
+                      for s in lanes.values()},
             'reports': [p for p in child_reports if p],
             'stop': batch.stop,
             'detail': batch.detail,

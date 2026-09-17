@@ -17,10 +17,17 @@ import os
 import subprocess
 from datetime import date
 
-from .models import CampaignRow, Demand, IGNORED_SHEET_ROWS, SHEET_LANE_ROWS
+from . import models
+from .models import (
+    CampaignRow, Demand, IGNORED_SHEET_ROWS, SHEET_CHANNEL_ROWS, SHEET_LANE_ROWS,
+)
 
 DEFAULT_SHEET_ID = '1kQGmoW1n1RA4n_nzf9867MzVTI272-hhx_TMU48no90'
-DEMAND_RANGE_FMT = "'{tab}'!A1:BM12"
+# BM20 (2026-09-16): the LinkedIn block adds rows 10-16 (blank separator,
+# 'LinkedIn' section label, four lane rows, 'LinkedIn total') below the
+# email lanes' row 9 'Total'. Row numbering (`sheet_row = offset + 3`) is
+# unchanged and still correct for every row in the wider range.
+DEMAND_RANGE_FMT = "'{tab}'!A1:BM20"
 CAMPAIGNS_RANGE = 'Campaigns!A1:N60'
 
 
@@ -92,7 +99,7 @@ class FixtureSheet:
         that silent shadow is exactly what made
         `tools/planner/fixtures/sheet_no_day.json` unreachable through
         `--fixtures tools/planner/fixtures` while `sheet_sep_2026.json` sat
-        in the same directory naming the same `'Sep 2026'!A1:BM12` key.
+        in the same directory naming the same `'Sep 2026'!A1:BM20` key.
         Fixtures that legitimately need two versions of one range belong in
         two DIRECTORIES (`fixtures/no_day/`, say), never two files in one.
         """
@@ -177,8 +184,14 @@ def _parse_int(value) -> int | None:
 
 def read_demand(client, day: date) -> tuple[list[Demand], list[tuple[str, str]]]:
     """ONE `get()` of the month tab. Row 1 is day headers (merged, so every
-    second cell is `''`), row 2 is `'P'`/`'E'`, rows 3.. are lane labels in
-    column A, and the last real row is `'Total'`.
+    second cell is `''`), row 2 is `'P'`/`'E'`, rows 3-9 are the email lane
+    labels in column A with row 9 `'Total'`, row 10 is blank, row 11 is the
+    `'LinkedIn'` section label (column A only), rows 12-15 are the four
+    LinkedIn lane rows, and row 16 is `'LinkedIn total'`
+    (2026-09-16 — `context/process/11-linkedin-heyreach.md`). `channel`
+    comes from `SHEET_CHANNEL_ROWS` (default `'Email'`); the blank row 10
+    (label `''`) and rows 11/16 are dropped by `IGNORED_SHEET_ROWS`, never
+    ledger units, exactly like the email block's own `'Total'` row.
 
     If `day_columns()` finds nothing, the whole run has no demand: every
     non-ignored row in the tab stops `demand:no_day_column` and no `Demand`
@@ -222,8 +235,9 @@ def read_demand(client, day: date) -> tuple[list[Demand], list[tuple[str, str]]]
             continue
         e_raw = row[e_idx] if e_idx < len(row) else ''
         executed = _parse_int(e_raw) or 0
+        channel = SHEET_CHANNEL_ROWS.get(label, 'Email')
         demands.append(Demand(lane=lane, label=label, planned=planned, executed=executed,
-                              row=sheet_row, p_col=p_col, e_col=e_col))
+                              row=sheet_row, p_col=p_col, e_col=e_col, channel=channel))
     return demands, stops
 
 
@@ -235,18 +249,44 @@ def read_campaigns(client, *, provider: str | None = None) -> list[CampaignRow]:
     row shorter than 11 cells yields an EMPTY `campaign_id` rather than an
     error (route then stops those rows with its existing
     `route:no_live_row`/`route:unrouted_segment` codes — that is the
-    correct, ledgered behaviour, not a crash).
+    correct, ledgered behaviour, not a crash). A LinkedIn row is ragged
+    too (12 cells, no column M yet until WPL3 writes it) — same story,
+    `route:no_campaign_id` until then.
 
-    The id cell is PROVIDER-SELECTED: column B (`instantly_id`) under
-    `instantly`, column K (`Smartlead id`) under `smartlead`.
-    `provider=None` resolves from `SENDING_PROVIDER` in the environment,
-    same as every other caller in this repo. An unrecognised provider name
-    raises `SheetError` rather than silently reading the wrong column.
+    The EMAIL id cell is PROVIDER-SELECTED exactly as before: column B
+    (`instantly_id`) under `instantly`, column K (`Smartlead id`) under
+    `smartlead`. `provider=None` resolves from `SENDING_PROVIDER` in the
+    environment, same as every other caller in this repo. An unrecognised
+    provider name raises `SheetError` rather than silently reading the
+    wrong column. A LinkedIn row (`channel == 'LinkedIn'`) always reads its
+    id from column M regardless of `SENDING_PROVIDER` — HeyReach is not an
+    email-sending provider, so the email id-column selection never applies
+    to it.
+
+    `channel` (column L) is kept VERBATIM — `(cell(COL_CHANNEL) or 'Email'
+    ).strip() or 'Email'` — never coerced: an unrecognised spelling falls
+    through to `route:channel_mismatch` downstream, it is never silently
+    read as Email.
 
     `approach`/`use_case`/`function` are parsed off the campaign NAME
-    (column A); `target_level`/`persona`/`employee_range` come from their
-    own columns, never the name — rows 23-25/39 have `Coordinator` in the
-    name and `Supervisor` in column F, and the column wins.
+    (column A) for an EMAIL row; `target_level`/`persona`/`employee_range`
+    come from their own columns, never the name — rows 23-25/39 have
+    `Coordinator` in the name and `Supervisor` in column F, and the column
+    wins. A LinkedIn row (`channel == 'LinkedIn'`, or a name starting
+    `li/`) parses differently: strip the leading `li` token, `approach` is
+    the next token (the lane), `variant` is the last token (`'note'` /
+    `'no-note'`), `function` is always `None` (no function segment in a
+    LinkedIn campaign name), and `use_case` comes from column H — the ONE
+    place column H is authoritative — falling back to the variant token
+    only when H is blank or `'-'`. Without the `li/` branch, `li/podcast/
+    L4/Owner/no-note` would parse `approach='li'` and route to nobody.
+
+    `target_levels`/`personas` are the comma-split, stripped, non-empty
+    tokens of columns E/F — for EVERY row, not only LinkedIn ones — so a
+    row whose level or persona cell holds a list (`'L3,L4'`,
+    `'Ops,Leasing,Maintenance'`) can be matched against any member
+    (`route._row_applies`). `target_level`/`persona` keep the raw cell text
+    unchanged, for reporting.
     """
     from tools.ingest.provider import resolved_name
     from tools.ingest.campaign_reconcile import id_index
@@ -257,6 +297,13 @@ def read_campaigns(client, *, provider: str | None = None) -> list[CampaignRow]:
     except ValueError:
         raise SheetError(f"SENDING_PROVIDER={name!r} has no campaign-id column on the "
                          f"Campaigns tab") from None
+
+    # Local constants (sheet.py's own, per this package's spec — never
+    # taught to `tools.ingest.campaign_reconcile.id_index`, which is
+    # WPL3's file, not this one's).
+    COL_CHANNEL = 11       # L
+    COL_HEYREACH_ID = 12   # M
+    COL_USE_CASE = 7       # H
 
     rows = client.get(CAMPAIGNS_RANGE)
     data_rows = rows[1:] if rows else []
@@ -271,7 +318,6 @@ def read_campaigns(client, *, provider: str | None = None) -> list[CampaignRow]:
             return row[i] if i < len(row) else ''
 
         name = (cell(0) or '').strip()
-        campaign_id = (cell(id_col) or '').strip()
         niche = (cell(2) or '').strip()
         sub_niches = tuple(t.strip() for t in (cell(3) or '').split(',') if t.strip())
         target_level = (cell(4) or '').strip()
@@ -279,17 +325,36 @@ def read_campaigns(client, *, provider: str | None = None) -> list[CampaignRow]:
         employee_range = (cell(6) or '').strip()
         required_vars = tuple(t.strip() for t in (cell(8) or '').split(',') if t.strip())
         live = (cell(9) or '').strip().upper() == 'TRUE'
+        channel = (cell(COL_CHANNEL) or 'Email').strip() or 'Email'
+
+        campaign_id = ((cell(COL_HEYREACH_ID) or '').strip() if channel == 'LinkedIn'
+                       else (cell(id_col) or '').strip())
 
         tokens = name.split('/')
-        approach = tokens[0].strip().lower() if tokens and tokens[0] else ''
-        use_case = name.rstrip('/').rsplit('/', 1)[-1].strip().lower() if name else ''
-        function = tokens[1].strip() if len(tokens) == 6 else None
+        is_linkedin_row = channel == 'LinkedIn' or (tokens and tokens[0] == 'li')
+        if is_linkedin_row:
+            li_tokens = tokens[1:] if tokens and tokens[0] == 'li' else tokens
+            approach = li_tokens[0].strip().lower() if li_tokens else ''
+            variant = li_tokens[-1].strip().lower() if li_tokens else None
+            function = None
+            use_case_cell = (cell(COL_USE_CASE) or '').strip().lower()
+            use_case = use_case_cell if use_case_cell and use_case_cell != '-' else variant
+        else:
+            approach = tokens[0].strip().lower() if tokens and tokens[0] else ''
+            use_case = name.rstrip('/').rsplit('/', 1)[-1].strip().lower() if name else ''
+            function = tokens[1].strip() if len(tokens) == 6 else None
+            variant = None
+
+        target_levels = tuple(t.strip() for t in target_level.split(',') if t.strip())
+        personas = tuple(t.strip() for t in persona.split(',') if t.strip())
 
         out.append(CampaignRow(
             name=name, campaign_id=campaign_id, niche=niche, sub_niches=sub_niches,
             target_level=target_level, persona=persona, employee_range=employee_range,
             use_case=use_case, required_vars=required_vars, live=live,
             approach=approach, function=function, row=sheet_row,
+            channel=channel, variant=variant, target_levels=target_levels,
+            personas=personas,
         ))
     return out
 
@@ -305,12 +370,20 @@ def write_executed(client, day: date, demands: list[Demand], executed: dict[str,
     caller (not this function) is what turns "previous non-empty and force"
     into a `writeback:overwrote` ledger flag, since it already holds both
     `d.executed` and `force`.
+
+    `executed` is keyed by `models.lane_key(d.channel, d.lane)`, never a
+    bare lane — a LinkedIn Demand's E cell (rows 12-15) is looked up and
+    written independently of the email Demand sharing the same lane name,
+    so a LinkedIn podcast count never lands in the email Podcast row or
+    vice versa. Every other part of this function is unchanged: each
+    Demand already carries its own row/E-column, so the LinkedIn block's
+    cells write themselves once the lookup key is right.
     """
     tab = month_tab(day)
     results = []
     for d in demands:
         cell = f'{d.e_col}{d.row}'
-        value = executed.get(d.lane, 0)
+        value = executed.get(models.lane_key(d.channel, d.lane), 0)
         stop = None
         detail = None
 
