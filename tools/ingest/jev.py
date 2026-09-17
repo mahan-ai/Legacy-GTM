@@ -159,6 +159,14 @@ def parse_response(payload: dict, *, seconds: float = 0.0,
     )
 
 
+def _scrub(text: str) -> str:
+    """Never let the API key leak into a skip reason or a run report."""
+    key = os.environ.get("TYPESAFE_API_KEY") or ""
+    if key:
+        text = text.replace(key, "[redacted]")
+    return text
+
+
 def ask(state: str, questions: dict[str, dict], *, timeout: int = 60) -> Response:
     """One System One call. Empty questions or a missing key skip the
     network the same way `llm.classify_titles` does."""
@@ -179,7 +187,7 @@ def ask(state: str, questions: dict[str, dict], *, timeout: int = 60) -> Respons
         with urllib.request.urlopen(req, timeout=timeout) as r:
             body = json.load(r)
     except urllib.error.HTTPError as e:
-        detail = e.read().decode()[:300]
+        detail = _scrub(e.read().decode()[:300])
         return parse_response(
             {}, seconds=time.perf_counter() - t0,
             skipped=f"http_{e.code}: {detail}",
@@ -187,7 +195,7 @@ def ask(state: str, questions: dict[str, dict], *, timeout: int = 60) -> Respons
     except (urllib.error.URLError, OSError, TimeoutError, ValueError) as e:
         return parse_response(
             {}, seconds=time.perf_counter() - t0,
-            skipped=f"{type(e).__name__}: {e}"[:200],
+            skipped=_scrub(f"{type(e).__name__}: {e}"[:200]),
         )
     seconds = time.perf_counter() - t0
     if not isinstance(body, dict):

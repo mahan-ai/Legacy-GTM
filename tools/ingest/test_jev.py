@@ -242,6 +242,23 @@ def test_available_without_key() -> None:
             os.environ["TYPESAFE_API_KEY"] = old
 
 
+def test_scrub_redacts_key_from_skip_reasons() -> None:
+    old = os.environ.get("TYPESAFE_API_KEY")
+    fake = "apikey_TESTSECRET_DO_NOT_COMMIT"
+    os.environ["TYPESAFE_API_KEY"] = fake
+    try:
+        check("scrub replaces the key",
+              jev._scrub(f"http_401: {fake} is bad"),
+              "http_401: [redacted] is bad")
+        check("scrub is a no-op when the key is absent from the text",
+              jev._scrub("http_401: nope"), "http_401: nope")
+    finally:
+        if old is None:
+            os.environ.pop("TYPESAFE_API_KEY", None)
+        else:
+            os.environ["TYPESAFE_API_KEY"] = old
+
+
 TESTS = (
     test_parse_and_abstain,
     test_classify_titles_fake,
@@ -252,6 +269,7 @@ TESTS = (
     test_finder_sample_skips_mock_domains,
     test_min_n_pads_from_finder_dir,
     test_available_without_key,
+    test_scrub_redacts_key_from_skip_reasons,
 )
 
 
