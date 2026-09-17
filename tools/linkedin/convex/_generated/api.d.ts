@@ -8,13 +8,41 @@
  * @module
  */
 
+import type * as control from "../control.js";
+import type * as crons from "../crons.js";
+import type * as errors from "../errors.js";
+import type * as fakeUnipile from "../fakeUnipile.js";
+import type * as governor from "../governor.js";
+import type * as pacing from "../pacing.js";
+import type * as plan from "../plan.js";
+import type * as poll from "../poll.js";
+import type * as reasons from "../reasons.js";
+import type * as report from "../report.js";
+import type * as sweep from "../sweep.js";
+import type * as timezones from "../timezones.js";
+import type * as unipile from "../unipile.js";
+
 import type {
   ApiFromModules,
   FilterApi,
   FunctionReference,
 } from "convex/server";
 
-declare const fullApi: ApiFromModules<{}>;
+declare const fullApi: ApiFromModules<{
+  control: typeof control;
+  crons: typeof crons;
+  errors: typeof errors;
+  fakeUnipile: typeof fakeUnipile;
+  governor: typeof governor;
+  pacing: typeof pacing;
+  plan: typeof plan;
+  poll: typeof poll;
+  reasons: typeof reasons;
+  report: typeof report;
+  sweep: typeof sweep;
+  timezones: typeof timezones;
+  unipile: typeof unipile;
+}>;
 
 /**
  * A utility for referencing Convex functions in your app's public API.
