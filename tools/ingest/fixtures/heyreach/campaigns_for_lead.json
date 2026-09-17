@@ -1,0 +1,13 @@
+{
+  "_note": "POST /campaign/GetCampaignsForLead's response shape is not documented anywhere checked in context/research/heyreach-api-2026-09-16.md (row 4d / section 9). heyreach.py's own lenient parser (_campaign_ids_from_holding) tolerates exactly two structural axes -- an {\"items\": [...]} wrapper vs a bare list, and each row spelling its campaign id as `id` or `campaignId`, or being a bare int/str itself -- so these three shapes exercise each corner of that real leniency rather than an invented `campaigns[]`/`data[]` shape the parser was never written to read. None of the three was observed live. Each shape maps profileUrl -> that call's raw response, doubling as a per-URL router table for the test.",
+  "shape_items_id": {
+    "https://www.linkedin.com/in/dana": {"items": [{"id": 502268}, {"id": 502991}]},
+    "https://www.linkedin.com/in/nobody": {"items": []}
+  },
+  "shape_bare_campaignid": {
+    "https://www.linkedin.com/in/erin": [{"campaignId": 502991}]
+  },
+  "shape_bare_scalar": {
+    "https://www.linkedin.com/in/frank": [502268]
+  }
+}

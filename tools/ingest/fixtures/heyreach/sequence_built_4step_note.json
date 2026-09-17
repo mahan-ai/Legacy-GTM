@@ -1,0 +1,75 @@
+{
+  "nodeType": "CONNECTION_REQUEST",
+  "actionDelay": 0,
+  "actionDelayUnit": "DAY",
+  "payload": {
+    "messages": [
+      "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN"
+    ],
+    "fallbackMessage": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+    "toBeWithdrawnAfterDays": 21
+  },
+  "conditionalNode": {
+    "nodeType": "MESSAGE",
+    "actionDelay": 0,
+    "actionDelayUnit": "DAY",
+    "payload": {
+      "messages": [
+        "Message 1 body {first_name}"
+      ],
+      "fallbackMessage": "Message 1 body"
+    },
+    "conditionalNode": {
+      "nodeType": "END",
+      "actionDelay": 0,
+      "actionDelayUnit": "DAY"
+    },
+    "unconditionalNode": {
+      "nodeType": "MESSAGE",
+      "actionDelay": 3,
+      "actionDelayUnit": "DAY",
+      "payload": {
+        "messages": [
+          "Message 2 body {first_name}"
+        ],
+        "fallbackMessage": "Message 2 body"
+      },
+      "conditionalNode": {
+        "nodeType": "END",
+        "actionDelay": 0,
+        "actionDelayUnit": "DAY"
+      },
+      "unconditionalNode": {
+        "nodeType": "MESSAGE",
+        "actionDelay": 7,
+        "actionDelayUnit": "DAY",
+        "payload": {
+          "messages": [
+            "Message 3 body {first_name}"
+          ],
+          "fallbackMessage": "Message 3 body"
+        },
+        "conditionalNode": {
+          "nodeType": "END",
+          "actionDelay": 0,
+          "actionDelayUnit": "DAY"
+        },
+        "unconditionalNode": {
+          "nodeType": "END",
+          "actionDelay": 0,
+          "actionDelayUnit": "DAY"
+        }
+      }
+    }
+  },
+  "unconditionalNode": {
+    "nodeType": "VIEW_PROFILE",
+    "actionDelay": 0,
+    "actionDelayUnit": "DAY",
+    "unconditionalNode": {
+      "nodeType": "END",
+      "actionDelay": 0,
+      "actionDelayUnit": "DAY"
+    }
+  }
+}

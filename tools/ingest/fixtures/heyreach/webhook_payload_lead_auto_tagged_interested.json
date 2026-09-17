@@ -1,0 +1,32 @@
+{
+  "_note": "The REAL delivered enum spelling, confirmed live 2026-09-16 when registering this workspace's webhook (decisions.md 2026-09-16 18:26(d), tools/ingest/runs/2026-09-16-heyreach-prep.json) after the August-guessed LEAD_AUTO_TAGGED_POSITIVE/_NEGATIVE spelling in webhook_payload_lead_auto_tagged_positive.json was rejected 400 (enum-conversion error). Otherwise identical in shape to that fixture.",
+  "event_type": "LEAD_AUTO_TAGGED_INTERESTED",
+  "correlation_id": "a1b2-interested-...",
+  "timestamp": "2026-09-16T08:00:00.000Z",
+  "sender": {
+    "profile_url": "https://www.linkedin.com/in/lukaeric",
+    "full_name": "Luka Erić",
+    "email_address": "lukaericba@gmail.com"
+  },
+  "lead": {
+    "profile_url": "https://www.linkedin.com/in/lead-name",
+    "full_name": "Lead Name",
+    "email_address": "lead@company.com",
+    "company_name": "Company, Inc.",
+    "position": "Regional Manager"
+  },
+  "campaign": {
+    "id": 502991,
+    "name": "li/mentorship/L4/Owner/note"
+  },
+  "recent_messages": [
+    {
+      "message": "Yes, tell me more!",
+      "creation_time": "2026-09-16T08:00:00.000Z",
+      "is_reply": true
+    }
+  ],
+  "tags": [
+    "Interested"
+  ]
+}

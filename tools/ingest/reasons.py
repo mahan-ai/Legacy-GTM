@@ -145,6 +145,42 @@ REASONS: dict[str, frozenset[str]] = {
         # layer, over `AccountView.at_cap` / `slice_is_active`.
         'gate:account_cap',
         'gate:slice_active',
+        # WPL2 (11-linkedin-heyreach.md, decisions.md 2026-09-16 18:16): four
+        # new codes for the LinkedIn/HeyReach channel. Two are campaign-level
+        # BLOCKING facts, never a `failures` entry on `judge_campaign` itself
+        # (same precedent as `preflight:draft_needs_activation`: the
+        # campaign stays routable so its people reach `preflight` and can be
+        # named, rather than dying anonymously at `route` the moment a
+        # campaign fails) — `Lead.campaign_codes` carries them onto each
+        # person the campaign would have held, and `judge_lead` turns each
+        # into its own failure here:
+        #   `preflight:no_seat` — the LinkedIn campaign has no connected
+        #     sender seat assigned (`campaign.senders` empty, or every
+        #     assigned seat resolves to an unhealthy/missing Account).
+        #   `preflight:sequence_missing` — the LinkedIn campaign's sequence
+        #     is shorter than a connection request plus one message
+        #     (`len(campaign.steps) < 2`).
+        # The other two are ordinary per-lead failures, new because the
+        # scope's own list demands it: a new way to drop a row needs its own
+        # code, and reusing an Email-shaped code for either would print a
+        # lie in the ledger.
+        #   `preflight:no_profile_url` — a LinkedIn lead carries no
+        #     `linkedin` value at all; there is nothing to push a connection
+        #     request to. The LinkedIn-side replacement for `preflight:email`
+        #     (which stays Email-only — `judge_lead` never runs `_email_ok`
+        #     against a LinkedIn lead).
+        #   `preflight:do_not_contact` — `do_not_contact is True` on the
+        #     person, checked directly by `judge_lead` on BOTH channels.
+        #     `screen.py` already suppresses these upstream
+        #     (`screen:do_not_contact`), so this is defence in depth for
+        #     whatever reaches pre-flight anyway (a stale queue entry, a
+        #     record flipped after screening ran) — it needs to be able to
+        #     name itself rather than borrow `preflight:email`'s name for a
+        #     person who may have a perfectly fine email address.
+        'preflight:no_seat',
+        'preflight:sequence_missing',
+        'preflight:no_profile_url',
+        'preflight:do_not_contact',
     }),
     'push': frozenset({
         'push:exhausted_use_cases',
@@ -229,8 +265,17 @@ FLAGS: dict[str, frozenset[str]] = {
 # several checks at once stops under the FIRST matching code so it lands in
 # exactly one bucket; the rest of the story goes in `detail`, not in a
 # second stop.
+# WPL2 (2026-09-16): four codes inserted, the existing relative order kept
+# untouched — `do_not_contact` right after `lead_cap` (a refused person is a
+# refused person before anything else about them matters), `no_profile_url`
+# beside `email` (its LinkedIn counterpart: "nothing to send to"), and
+# `no_seat`/`sequence_missing` right after `in_campaign` (campaign-level
+# blocking facts carried onto the lead via `Lead.campaign_codes` — a person
+# already in a campaign is still a person; a person whose only route has no
+# seat or no sequence is functionally the same "nowhere to go" story).
 PREFLIGHT_PRECEDENCE = (
-    'lead_cap', 'email', 'first_name', 'in_campaign',
+    'lead_cap', 'do_not_contact', 'email', 'no_profile_url', 'first_name',
+    'in_campaign', 'no_seat', 'sequence_missing',
     'account_blocked', 'account_engaged', 'account_cooling',
     'slice_active', 'account_cap',
     'stale_verification', 'icp', 'hook', 'hook_not_approved',
@@ -259,6 +304,11 @@ PREFLIGHT_CODE = {
     'hook_not_approved': 'gate:hook_not_approved',
     'catch_all_cap': 'gate:catch_all_cap',
     'account_cap': 'gate:account_cap', 'slice_active': 'gate:slice_active',
+    # WPL2: bare -> full code for the four new LinkedIn/HeyReach codes.
+    'no_seat': 'preflight:no_seat',
+    'sequence_missing': 'preflight:sequence_missing',
+    'no_profile_url': 'preflight:no_profile_url',
+    'do_not_contact': 'preflight:do_not_contact',
 }
 PREFLIGHT_FLAG_CODE = {
     'icp': 'preflight:icp_flag',
@@ -422,7 +472,7 @@ SMOKE_FLAGS = {
 #   mailbox whose warmup was merely SWITCHED ON (`acct.warmed`) — see
 #   `fleet.cmd_warm`'s own docstring-equivalent comment for why that used
 #   to mean zero mailboxes ever received design §4.2's actual settings.
-FLEET_STAGES = ('credentials', 'connect', 'bcc', 'warm', 'oauth', 'survey')
+FLEET_STAGES = ('credentials', 'connect', 'bcc', 'warm', 'oauth', 'survey', 'seats')
 FLEET_REASONS = {
     'credentials': frozenset({
         'fleet:missing_credentials',   # a CSV row with no email or an empty required secret
@@ -449,6 +499,28 @@ FLEET_REASONS = {
     'survey': frozenset({
         'fleet:not_pool_ready',        # connected, but not admitted to the shared pool
     }),
+    # WPL4 unit B (LinkedIn seat report, `fleet.py`'s `cmd_seats`). Two
+    # different facts, kept apart on purpose:
+    #   `prep:seat_missing`    — the seat list WAS read, but fewer than
+    #                            `fleet.MIN_LINKEDIN_SEATS` usable (connected)
+    #                            seats came back. This is the quorum stop —
+    #                            "we counted and it isn't enough."
+    #   `prep:seat_unreadable` — the seat list could not be read AT ALL
+    #                            (the vendor call itself raised). This says
+    #                            nothing about how many seats exist; it says
+    #                            the question couldn't be asked. Collapsing
+    #                            these into one code would hide exactly the
+    #                            2026-09-16 contradiction research §3/§8
+    #                            found (`li_account/GetAll` returned 0 while
+    #                            a real, `authIsValid: true` seat was still
+    #                            attributed elsewhere) — a reader needs to
+    #                            know whether to distrust the read or trust
+    #                            a real zero.
+    'seats': frozenset({
+        'prep:seat_missing',       # read ok; fewer than MIN_LINKEDIN_SEATS usable seats
+        'prep:seat_disconnected',  # this one seat's own auth reads unhealthy
+        'prep:seat_unreadable',    # the seat list itself could not be read
+    }),
 }
 FLEET_FLAGS = {
     'credentials': frozenset(),
@@ -457,6 +529,14 @@ FLEET_FLAGS = {
     'warm': frozenset({'fleet:already_warm'}),     # was already switched on; config still (re)applied
     'oauth': frozenset(),
     'survey': frozenset(),
+    # Informational only — a passing seat row can still carry one of these:
+    #   `prep:seat_over_limit`      — today's sends already reached the seat's daily limit
+    #   `prep:seat_limit_assumed`   — HeyReach exposed no per-seat numeric limit;
+    #                                 LINKEDIN_DAILY_LIMIT_PER_SEAT was assumed instead
+    #   `prep:seat_stats_unavailable` — today's sends could not be read (see stats_error)
+    'seats': frozenset({
+        'prep:seat_over_limit', 'prep:seat_limit_assumed', 'prep:seat_stats_unavailable',
+    }),
 }
 
 # ---------------------------------------------------------------- sweep (WP14)
@@ -524,3 +604,41 @@ CUTOVER_REASONS = {'checklist': frozenset({
     'cutover:failing',              # the check ran and came back red
 })}
 CUTOVER_FLAGS = {'checklist': frozenset({'cutover:unverified'})}  # could not be evaluated live
+
+# ---------------------------------------------------------------- heyreach smoke (WPL1)
+# `tools.ingest.heyreach --smoke` resolves the unverified questions about
+# HeyReach's live API — the `UpdateSequence` body shape, the `StartCampaign`
+# path, and the seat/account count — against the real workspace, read-only
+# by default, and only with `--smoke-write` creates one throwaway DRAFT
+# campaign (`zz-smoke-<date>`), writes a sequence to it, reads it back, and
+# deletes it. Its own closed vocabulary, kept out of REASONS/FLAGS for the
+# same reason EVENT_REASONS, SMOKE_REASONS, FLEET_REASONS, SWEEP_REASONS and
+# CUTOVER_REASONS are: test_ledger.test_vocabulary_shape pins REASONS' keys
+# to INGEST_STAGES | DISPATCH_STAGES. A `heyreach:` prefix, never `smoke:`,
+# so a run report never leaves a reader guessing which vendor's smoke a code
+# came from — this package's smoke runs in the same repo, in the same
+# `tools/ingest/runs/`, as `tools.ingest.smartlead --smoke`'s `smoke:` codes.
+HEYREACH_SMOKE_STAGES = ('questions', 'writes')
+HEYREACH_SMOKE_REASONS = {
+    'questions': frozenset({
+        'heyreach:unresolved',      # the live API did not settle this question
+        'heyreach:api_error',       # the probe itself raised
+        'heyreach:not_attempted',   # a prerequisite failed, or a guardrail forbids the probe
+    }),
+    'writes': frozenset({
+        'heyreach:create_failed',   # the throwaway DRAFT could not be created
+        'heyreach:sequence_failed', # UpdateSequence never took, or the read-back did not match
+        'heyreach:delete_failed',   # the throwaway could not be removed
+    }),
+}
+HEYREACH_SMOKE_FLAGS = {
+    'questions': frozenset({
+        'heyreach:doc_only',          # answerable only from docs, never from an API call
+        'heyreach:guardrail_blocked', # the only probe that would answer it is forbidden (a lead push)
+    }),
+    'writes': frozenset({
+        'heyreach:leftover_campaign',     # the throwaway survived; MANUAL CLEANUP in the HeyReach UI
+        'heyreach:activate_probe_started', # StartCampaign 2xx'd on the throwaway; it was paused immediately
+        'heyreach:create_incomplete',     # create_campaign raised HeyReachCreateIncomplete; cleanup still ran
+    }),
+}

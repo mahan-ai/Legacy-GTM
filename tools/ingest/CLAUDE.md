@@ -21,13 +21,20 @@
   `sweep_completed.py` (daily completion sweep), `enrollment_repair.py`
   (one-off cohort repair, done), `cutover.py` (the go checklist, read-only),
   `dispatch.py` (`prepare` / `execute`, `--max-push N` for the pilot cap).
-- **Tests, all green:** `test_provider` 59, `test_smartlead` 38,
-  `test_copy_doc` 56, `test_fleet` 31, `test_preflight` 23, `test_schema` 36,
-  `test_ledger` 3, `test_ingest` 202, `test_account_state` 12,
-  `test_dispatch_cap` 5. Selftests: `campaign_reconcile --selftest` (223
-  checks), `instantly_setup --selftest`, `events --selftest`,
-  `sweep_completed --selftest`, `enrollment_repair --selftest` (37),
-  `cutover --selftest` (9).
+- **Tests, all green except one selftest currently in flux (LinkedIn work
+  landing — see the bullet below for why):** `test_provider` 59,
+  `test_smartlead` 38, `test_copy_doc` **84** (re-run 2026-09-17,
+  superseding the 56 below — Smartlead-doc coverage plus real LinkedIn
+  coverage, all passing), `test_fleet` 31, `test_preflight` 23,
+  `test_schema` 36, `test_ledger` 3, `test_ingest` 202, `test_account_state`
+  12, `test_dispatch_cap` 5. Selftests, all green: `instantly_setup
+  --selftest`, `events --selftest`, `sweep_completed --selftest`,
+  `enrollment_repair --selftest` (37), `cutover --selftest` (38, channel-tagged: 10
+  email/both + 5 LinkedIn items — re-run 2026-09-17, up from the 9-check WP15-only
+  count this file used to report).
+  `campaign_reconcile --selftest` (223 checks) is the one exception —
+  re-run 2026-09-17 it exits 1 on a single stale assertion, not a design
+  gap; see below.
 - **Run-report convention:** every station writes
   `tools/ingest/runs/<date>-<label>.json` (`--label`, default the input's
   basename); printing to stdout is never persisting. A run that doesn't
@@ -37,6 +44,106 @@
   the first live push, recorded in `context/process/loop-ledger.md`. See
   that file's hand-off report and `context/process/decisions.md` for the
   full decision trail.
+- **LinkedIn, the second channel, re-checked 2026-09-17: further along
+  than the 2026-09-16 snapshot below said, still not wired end to end.**
+  `context/process/11-linkedin-heyreach.md` and this file's "WPL3" section
+  below (after WP12) specify `campaign_reconcile --provider heyreach` and a
+  second `copy_doc.py` parser for
+  `context/strategy/linkedin-sequences-2026-09-16.md`. As last observed
+  (2026-09-16), `copy_doc.py`'s LinkedIn parser had landed with no
+  dedicated test coverage yet; **re-run 2026-09-17**, `python3 -m
+  tools.ingest.test_copy_doc` now reports **84** checks (56 Smartlead-doc +
+  28 LinkedIn), all passing — that half is genuinely done. `tools.ingest.
+  heyreach` (WPL1) now exists on disk too (`heyreach.py`, `test_heyreach.
+  py`, `fixtures/heyreach/`), which was not true on 2026-09-16 — and as of
+  a second re-run later on 2026-09-17, **`python3 -m tools.ingest.
+  test_heyreach` is green: 43 checks.** The `cmp-1` crash quoted above was
+  already gone by the time of this later pass (fixed upstream of this
+  note); three further bugs were found and fixed in the same pass, all
+  inside `heyreach.py` alone, no test loosened to paper over them:
+  `read_sequence_tree` built a `LinkedInSequence` without ever passing
+  `view_profile_on_no_accept` through (always read back `False` even when
+  the tree's not-accepted branch was a real `VIEW_PROFILE` node — fixed by
+  checking the root's `unconditionalNode` type); `assign_accounts` called
+  `self.accounts()` (a live `POST /li_account/GetAll`) unconditionally
+  before its own dry-run/no-key guard, so a caller passing pure numeric
+  seat ids in dry run still made a network call — fixed to skip the fleet
+  fetch entirely when every entry in `emails` is already digits; and the
+  golden fixture `sequence_built_4step.json` had gone stale — it was
+  missing the `conditionalNode: END` this module's own build_sequence_tree
+  docstring and this file's WPL1 design section both already documented
+  for every MESSAGE node, so the golden fixture disagreed with the
+  documented design rather than the code being wrong. Six more fixtures
+  named in the WPL1 spec that did not yet exist were added with covering
+  tests: `campaign_get_all.json` (the real 2-campaign list body, exercised
+  by a new `campaigns()` test, distinct from the two synthetic
+  `campaign_get_all_page{1,2}.json` pagination stubs), `sequence_built_
+  4step_note.json` (280-char note + `view_profile_on_no_accept`, doubling
+  as the regression fixture for the round-trip fix above), `add_leads_
+  request_expected.json` + `add_leads_response.json` (a 2-lead push's
+  golden request body and the documented response shape), `campaign_
+  leads_502268.json` (drives a new `pause_lead` profile-URL-resolution
+  test), and `stats_overall_502268.json` (drives a new `analytics()` test
+  against the real lifetime numbers). **Live finding, `--smoke --smoke-
+  write` run 2026-09-17, reproduced twice:** `POST /campaign/Create` now
+  400s `{"LinkedInAccountIds":["The LinkedInAccountIds field is
+  required."]}` on the empty-config throwaway `create_campaign` has always
+  sent — a field this module's own docstring says is optional
+  (`config["account_ids"]`, sent only when present). No campaign was ever
+  created (the id never comes back on a 400), so there is no leftover to
+  clean up and the ledger correctly stops the whole write phase
+  `heyreach:create_failed`, blocking q4–q7 `heyreach:not_attempted` exactly
+  as designed — but this is a genuine open question, not a bug this pass
+  fixed: whether `create_campaign` should default to sending a known seat
+  (e.g. 210622) when `config` carries none, or whether every caller must
+  now supply `account_ids` explicitly, is a design call for whoever owns
+  this module next (Luka, or WPL1's next iteration) — guessed at rather
+  than decided, it risks silently assigning the wrong seat to a real
+  campaign. Reports: `tools/ingest/runs/2026-09-17-wpl1-smoke.json`,
+  `-wpl1-smoke-write.json`. `campaign_reconcile.py` has grown real internal
+  heyreach support since 2026-09-16 — `id_column`/`id_index`/`channel_for`
+  all branch on `"heyreach"`, the 50-char `HEYREACH_NAME_MAX` guard exists
+  (`table:name_too_long`), and `VOCABULARY`/`FLAGS` already carry every
+  closed-vocabulary entry the WPL3 section below describes — but **the
+  CLI's own `--provider` flag still only accepts `instantly`/`smartlead`**
+  (`argparse` `choices=("instantly", "smartlead")`, unchanged), so
+  `campaign_reconcile --provider heyreach` cannot be invoked from the
+  command line yet even though the functions it would call already know
+  the word. `python3 -m tools.ingest.campaign_reconcile --selftest` still
+  reports the same **223** checks as 2026-09-16, but **is no longer
+  green**: re-run 2026-09-17 it exits 1 on one failure, `FAIL unknown
+  provider raises: 'no exception' != 'ValueError'` — a fixture still
+  asserts `id_column("heyreach")` raises `ValueError` (true before this
+  landing work started), and nobody updated that one assertion once
+  `id_column` grew a real `"heyreach"` branch that returns `"M"` instead of
+  raising. A one-line fix for whoever finishes wiring the CLI flag, not a
+  sign of a design gap. This is a moving, concurrently-edited target with
+  real uncommitted work sitting in the tree as of 2026-09-17 (`git status`
+  shows `campaign_reconcile.py`, `copy_doc.py`, `events.py`, `fleet.py`,
+  `cutover.py`, `provider.py`, `reasons.py`, `sweep_completed.py` and their
+  test files all modified, plus new `heyreach.py`/`test_heyreach.py`/
+  `fixtures/heyreach/` not yet committed) — treat every number in this
+  bullet as a snapshot, not a promise, and re-run the commands before
+  trusting any of them again.
+- **WPL2, the dispatch-side half of the LinkedIn channel, landed
+  2026-09-17: `dispatch.py` routes email and LinkedIn out of the SAME
+  `execute()` call.** Full design in this file's own "WPL2" section
+  (below, before WPL3). `python3 -m tools.ingest.test_ingest` (202 checks,
+  the WPL2 block included) and `python3 -m tools.ingest.test_dispatch_cap`
+  (6 checks, cross-channel `--max-push`) both green as of this write,
+  against `preflight.py`'s own concurrently-landed channel-aware API
+  (`check_campaigns(channel=)`, `check_leads(linkedin_provider=)`,
+  `fetch_account_views(linkedin_active_out=)`, `Gates.linkedin_active`,
+  `Lead.channel`/`campaign_codes`/`identity`, `seat_report`) — this was a
+  moving target while this unit worked; both sides converged to the same
+  contract with no call-site guessing needed. `heyreach.py` (WPL1) already
+  existed and needed no changes. Genuinely open, not this unit's file to
+  fix: WPL3's `campaign_reconcile --provider heyreach` (the note two
+  bullets up) is still not reachable from its own CLI, so there is no real
+  HeyReach campaign id on the tab yet for a live `dispatch execute` to
+  route to — the committed dry-run artifact
+  (`tools/ingest/runs/2026-09-16-wpl2-dispatch-dry.json`) is fixture-based
+  for exactly that reason, not a live-cohort run.
 
 Turns a scraper CSV into reviewed, deduplicated, enriched Attio records. Six
 stations, specified in `docs/ingest-flow.md`. Also home to the dispatch queue
@@ -100,12 +207,12 @@ Deploy: `./tools/ingest/deploy/deploy.sh` (idempotent; plain zip, no Docker).
 | `schema.py` | — | Attio attribute + option management. Create-only: never deletes, renames or archives. `check` reads, `apply --apply` creates, `backfill-slice` stamps the slice |
 | `smartlead.py` | — | `SmartleadProvider`, the whole `SendingProvider` surface against `https://server.smartlead.ai/api/v1`, plus the `--smoke` CLI that round-trips the open API questions. Auth is a QUERY PARAMETER |
 | `smartlead_categories.json` | — | Smartlead lead-category name → our event name. Configuration, not code |
-| `campaign_reconcile.py` | — | Make the sending provider match the Campaigns tab, and fail loudly while it doesn't. `--provider instantly\|smartlead`, `--routing-only` for the e2e check, `--variant-policy all\|first-only\|refuse` (default `all`), `--content-copy doc\|placeholder` (default `doc`), `--apply`, `--selftest` |
-| `copy_doc.py` | — | Pure parser for the campaign-copy-review doc, the verbatim source of all 35 campaigns' copy and config on Smartlead. `--validate PATH` |
-| `cutover.py` | — | The WP15 go checklist as a real, read-only tool. Ten live-evaluated items, no `--apply` anywhere. `--strict` (exit 1 while go is false), `--min-mailboxes`, `--webhook-id`, `--selftest` |
+| `campaign_reconcile.py` | — | Make the sending provider match the Campaigns tab, and fail loudly while it doesn't. `--provider instantly\|smartlead` on the CLI today — `heyreach` is real internally (`id_column`/`id_index`/`channel_for`/`HEYREACH_NAME_MAX`/`VOCABULARY`/`FLAGS` already branch on it, WPL3 below) but is not yet an accepted `--provider` value on the argparse flag itself. `--routing-only` for the e2e check, `--variant-policy all\|first-only\|refuse` (Smartlead only — a HeyReach step is designed to carry exactly one variant, never truncated), `--content-copy doc\|placeholder` (default `doc`), `--apply` (designed to refuse the whole run exit 2 on `--provider heyreach` unless every LinkedIn section is marked `Approve: yes` — no flag skips this, once that path is wired up), `--selftest` (223 checks; **not currently green** — one stale heyreach-related assertion fails, see the state block above and WPL3 below) |
+| `copy_doc.py` | — | Pure parser for the campaign-copy-review doc, the verbatim source of all 35 campaigns' copy and config on Smartlead, plus a second parser (`copy_doc.parse_linkedin*`, mirroring `parse_text`/`parse`) for the LinkedIn sequence doc (`context/strategy/linkedin-sequences-2026-09-16.md`), a different shape entirely (WPL3, below). `--validate PATH` for the Smartlead shape; `--linkedin --validate PATH` for the LinkedIn one |
+| `cutover.py` | — | The WP15+WPL4 go checklist as a real, read-only tool. Fifteen live-evaluated items, channel-tagged (`'email'`, `'linkedin'` or `'both'`) — ten original email/both items plus five LinkedIn items (`11-linkedin-heyreach.md` §4), no `--apply` anywhere. `--channel email\|linkedin\|all` (default `all`) filters which rows run; `report['go_by_channel']` reports `{'email': ..., 'linkedin': ...}` separately. `--strict` (exit 1 while go is false), `--min-mailboxes`, `--webhook-id`, `--selftest` (40 checks) |
 | `enrollment_repair.py` | — | Closes false `Active` state a failed push leaves behind. `--cohort PATH`, `--failed-run PATH`, `--since`, `--apply` (nothing in the codebase calls this for it; standing instruction is dry only), `--selftest` |
 | `events.py` | — | Webhook event ingress; Instantly and Smartlead (and HeyReach) POST here. `--report`, `--replay FILE`, `--selftest` |
-| `fleet.py` | — | Smartlead mailbox pool management. Subcommands `connect --csv PATH [--apply]`, `warm [--apply]`, `bcc [--apply]`, `report`, `oauth-status` (report/oauth-status always read-only) |
+| `fleet.py` | — | Smartlead mailbox pool management, plus (WPL4 unit B) the LinkedIn seat report. Subcommands `connect --csv PATH [--apply]`, `warm [--apply]`, `bcc [--apply]`, `report`, `oauth-status`, `seats` (report/oauth-status/seats always read-only) |
 | `sweep_completed.py` | — | Deterministic completion sweep, provider-agnostic; replaces the `campaign_completed` event Smartlead never sends. `--apply`, `--limit N`, `--provider`, `--selftest` |
 | `fix_blocked.py` | — | One-off: separates "bad email address" (`do_not_contact`) from "this person opted out" |
 | `qualify.py` | — | The ICP gate CLI. `sweep [--apply]` re-checks the Campaign queue against `icp.json` |
@@ -123,7 +230,7 @@ Deploy: `./tools/ingest/deploy/deploy.sh` (idempotent; plain zip, no Docker).
 |---|---|
 | `test_provider.py` | 59 |
 | `test_smartlead.py` | 38 |
-| `test_copy_doc.py` | 56 |
+| `test_copy_doc.py` | 84 |
 | `test_fleet.py` | 31 |
 | `test_preflight.py` | 23 |
 | `test_schema.py` | 36 |
@@ -135,7 +242,36 @@ Deploy: `./tools/ingest/deploy/deploy.sh` (idempotent; plain zip, no Docker).
 Plus the CLIs whose own fixture suites live behind `--selftest` rather than a
 sibling `test_*.py` file: `campaign_reconcile --selftest` (223 checks),
 `instantly_setup --selftest`, `events --selftest`, `sweep_completed
---selftest`, `enrollment_repair --selftest` (37), `cutover --selftest` (9).
+--selftest`, `enrollment_repair --selftest` (37), `cutover --selftest` (38,
+channel-tagged: 10 email/both + 5 LinkedIn items).
+
+**LinkedIn coverage: `test_copy_doc.py` is done, `campaign_reconcile
+--selftest` is not yet green.** WPL3 adds LinkedIn coverage to both suites
+rather than open new files, matching how Smartlead's variant and schedule
+fixtures were folded into the same two suites in WP12. **Re-observed
+2026-09-17** (both commands actually re-run at the end of this write, per
+this file's own rule to never quote an invented count): `test_copy_doc`
+reports **84** (56 Smartlead-doc + 28 LinkedIn), all passing — that half is
+done. `campaign_reconcile --selftest` still reports the same **223**
+checks it did on 2026-09-16, but the count is no longer the whole story:
+it now **fails**, exit 1, `FAIL unknown provider raises: 'no exception' !=
+'ValueError'` — a fixture still asserts `id_column("heyreach")` raises
+`ValueError` (true before this landing work started), and nobody updated
+it once `id_column`/`id_index`/`channel_for` grew real `"heyreach"`
+branches. The reconcile side has real internal heyreach support now —
+`HEYREACH_NAME_MAX`, the `VOCABULARY`/`FLAGS` entries the WPL3 section
+below documents, `build_heyreach_config`, `view_from_heyreach` — but the
+CLI's `--provider` flag itself still only accepts `instantly`/`smartlead`,
+so none of it is reachable from the command line yet, and the one failing
+assertion means `--selftest` cannot be called green even for what has
+landed. `tools.ingest.heyreach` (WPL1) also now exists on disk — as of a
+later re-run the same day, **`python3 -m tools.ingest.test_heyreach` is
+green, 43 checks** (see the WPL1 state note above and "The HeyReach
+provider (WPL1)" section below for the three bugs this pass fixed and the
+live `--smoke --smoke-write` finding it surfaced). Re-run all three
+commands before trusting any count in this section again
+— this whole package is mid-flight with real uncommitted changes in the
+working tree as of 2026-09-17.
 
 **Everything is dry-run by default.** `Attio(dry_run=True)` is the constructor
 default, so a caller who forgets gets a no-op rather than a surprise mutation.
@@ -769,6 +905,593 @@ load-bearing facts for anyone editing either module:
     second-pass note above, unchanged by this fix) is what let all 35
     sections — sales, podcast, mentorship, multi-variant included —
     survive `copy` and reach `match` in this dry run with no flag needed.
+
+## WPL2 — dispatch by channel: email and LinkedIn in one run
+
+`dispatch.py` routes both channels out of the SAME `execute()` call. Read
+`context/process/11-linkedin-heyreach.md` for the full design and
+`decisions.md`'s 2026-09-16 18:16 entry (plus its 18:18 amendment) for
+Luka's grill answers. The load-bearing facts:
+
+- **Three reserved top-level keys in a routing.json, not one.** Beside the
+  existing `"people"` (the batch allowlist): `"channels"`
+  (`{campaign_id: "Email" | "LinkedIn"}`, `dispatch.CHANNELS_KEY`) says which
+  provider owns a given campaign id THIS run; `"person_channel"`
+  (`{person record id: "Email" | "LinkedIn"}`, `dispatch.
+  PERSON_CHANNEL_KEY`) says which channel a given person is assigned to.
+  `normalize_routing` skips all three. **Every lookup against either map
+  defaults to `'Email'`** when the key is absent or the id/person is
+  missing from it — so every routing.json written before 2026-09-16, and
+  every hand-written table with no `channels`/`person_channel` key at all,
+  behaves byte for byte as it always did (regression-locked by
+  `test_wpl2_routing_reserved_keys_regression`). `segment.py` is
+  DELIBERATELY untouched: the segment key stays the same six
+  " / "-joined parts, and never learns the word "channel" — one segment
+  can (and, on a live day, will) legitimately hold both an Email person
+  and a LinkedIn person at once, since niche/sub_niche/size/seniority/
+  role/outreach_track say nothing about which platform reaches them.
+- **`Dispatcher.linkedin_provider` is lazy.** A constructor keyword,
+  `None` by default; `_ensure_linkedin_provider()` builds it via
+  `sending_provider.get(name="heyreach", dry_run=self.attio.dry_run)` the
+  FIRST time `execute()` actually finds a cid under `channel_for(cid) ==
+  "LinkedIn"` in the routing's `channels` map. An all-email run never
+  calls this and therefore never needs `HEYREACH_API_KEY` in the
+  environment at all — the same "a provider only speaks up when it's
+  actually in play" posture the whole package already holds for
+  `SENDING_PROVIDER`. `Dispatcher.channel_for(cid)` / `.provider_for(cid)`
+  are the two public lookups everything else in `execute()` (and any
+  future caller) uses instead of re-deriving the answer.
+- **The campaign gate runs twice, once per channel, then merges.**
+  `cids_all` (every campaign id any segment's routing entry names) splits
+  into `email_cids`/`li_cids` by `channel_for`; `preflight.check_campaigns`
+  is called once per non-empty list, each with its own `channel=` kwarg
+  and its own provider, and the two judged dicts merge into ONE `campaigns`
+  dict keyed by cid — everything downstream (`live_plan`, the push loop,
+  the report) reads that one merged dict and never has to know which call
+  produced which entry. **`campaign_channel_conflicts`** (a new report
+  key): if a cid the routing calls LinkedIn also resolves to a real
+  campaign on the EMAIL provider (a Campaigns-tab defect — the same
+  literal id used for two different rows, column K and column M
+  colliding), it is recorded there and treated as Email for the rest of
+  the run — never silently pushed to the vendor the tab's OTHER column
+  meant. Checked only when there IS a LinkedIn cid to check (an all-email
+  run never makes this extra read, and never force-builds the LinkedIn
+  provider to do it) and only in the email→LinkedIn direction (checking
+  every email cid against HeyReach too would force-build the LinkedIn
+  provider on every run, exactly what an all-email run must never do).
+- **Stage 1 (`dispatch`) is channel-aware, same codes, same meanings.**
+  `ch = person_channels.get(q.record_id, "Email")`; reachable is
+  `_email_ok(person)` for Email, `bool(Attio.value(person, "linkedin"))`
+  for LinkedIn. `dispatch:waiting_for_heyreach` and `dispatch:no_channel`
+  are UNCHANGED codes with their exact pre-WPL2 meanings: a person the run
+  cannot reach on their OWN assigned channel who nonetheless carries a
+  `linkedin` value is still `waiting_for_heyreach` (LinkedIn is a real
+  option for them, just not this run's assignment); neither reach existing
+  at all is `no_channel`. No new dispatch-stage code exists or is needed.
+- **A segment holding both channels' people filters per person, per
+  channel, before `assign()` ever runs.** A segment key carries no
+  channel, so its routing entry's `campaigns` list can (and often will)
+  mix Email and LinkedIn ids together. Inside the main per-segment loop:
+  the live cids split into `email_cids_seg`/`li_cids_seg`; each PERSON is
+  routed at the `route` stage against ONLY their own channel's slice
+  (`route:unrouted_segment` per person, not per segment, when their
+  channel's slice is empty even though the segment overall has live
+  campaigns); people who pass are grouped by channel and `assign()` runs
+  ONCE PER GROUP, over only that group's cids — a LinkedIn person's
+  history and load bookkeeping can never collide with an Email campaign's,
+  or the reverse. Same discipline in the `Lead`-building loop before
+  pre-flight: each lead's `cids`/`options`/`campaign_codes` are already
+  filtered to their own channel before `cannot_go`/`judge_lead` ever see
+  them.
+- **`use_case_token` reads the SECOND token of a `li/...` name, never the
+  last.** `li/podcast/L4/Owner/no-note` and `li/podcast/L4/Owner/note`
+  both yield `podcast` — the tab's column H gives both variants of a lane
+  the same use case, because they are one A/B test of one offer, not two.
+  Deliberately ties a lane's LinkedIn and email variants to ONE re-touch
+  memory: a person already pitched the podcast by email is not pitched
+  the podcast again on LinkedIn, or the reverse. One line to reverse
+  (drop the `li/` branch, falling through to the generic last-token rule)
+  if Luka ever wants the channels' history independent.
+- **The LinkedIn payload — `dispatch.lead_payload(person, company,
+  channel="LinkedIn")`.** Same top-level built-ins
+  (`first_name`/`last_name`/`company_name`/`email`) as the Email shape,
+  plus `"profile_url"`: `Attio.value(person, "linkedin")` taken VERBATIM —
+  never canonicalised, `www.` and any trailing slash survive byte for
+  byte, because `profileUrl` is HeyReach's own identity key — and
+  `"channel": "LinkedIn"`. `custom_variables` is REPLACED with a reduced
+  set (`dispatch.LINKEDIN_CUSTOM_VARS = ("outreach_hook",)`): `first_name`
+  and `company_name` read back off the payload's own built-ins, plus
+  `outreach_hook` from `flatten()` only when the person actually has one
+  — never the other ~25 keys a full `flatten()` would send. **`
+  sender_first_name` is never sent from here** — it is HeyReach's OWN
+  sender variable, filled from the seat pairing at push time
+  (`preflight.NON_LEAD_COPY_TOKENS` carries the matching exclusion so the
+  required-variable guard never demands it from a lead). `resolve_required`
+  / `missing_required` are UNCHANGED and still judge whichever payload was
+  actually built — one resolver, so a lead is never held for a fact the
+  guard thinks it has, or the reverse, on either channel.
+- **The provider contract with `heyreach.py` (WPL1), verbatim, proven
+  live by `test_heyreach.py`.** Dispatch hands `HeyReachProvider.add_lead
+  (cid, lead)` OUR vocabulary — `{profile_url, first_name, last_name,
+  company_name, email, custom_variables: {name: value}}`, the SAME shape
+  `add_lead` already takes for Email — and the provider translates it to
+  HeyReach's `accountLeadPairs[].lead` shape (`profileUrl`, `firstName`,
+  `lastName`, `companyName`, `emailAddress`, `customUserFields:
+  [{name, value}]`) and pairs it with a seat id. The provider adapts to
+  us, never the reverse; `dispatch.py` has no idea HeyReach's field names
+  exist.
+- **`_enroll_and_push(q, cid, name, payload=None, *, provider=None,
+  channel="Email")`.** `provider` defaults to `self.provider` (every
+  pre-WPL2 call site omitted it and keeps behaving identically); the
+  per-channel push loop passes `self.provider_for(pick)` and the person's
+  own channel explicitly. The enrollment row writes `provider:
+  <provider.name>`, `channel: channel`, and
+  `enrollment_id_slug(provider.name)` -> the campaign id — a HeyReach push
+  writes `heyreach_campaign_id` and NEVER touches `instantly_campaign_id`
+  or `smartlead_campaign_id`, the same discipline that already keeps a
+  Smartlead push off Instantly's own column. Write-then-push order is
+  UNCHANGED and load-bearing; `PushFailed`/the rollback pass (close the
+  dangling enrollment to `'Never sent'`, restore the company's prior
+  `sweep_state` when nobody else at that company succeeded this run) is
+  proven for a HeyReach push too by `test_wpl2_heyreach_push_failure_
+  rollback`. **`self._history` now reads each enrollment ROW's OWN
+  `provider` field** (falling back to the run's default provider only for
+  a legacy row written before that field existed) to pick which id-slug
+  column to read — the pre-WPL2 version assumed one provider for the
+  whole run, which would have silently ignored half of a mixed run's own
+  history.
+- **`report["pushed"]` sums every provider actually used this run**
+  (`sum(p.pushes_skipped for p in used)`, subtracted from `routed`; `0`
+  only when EVERY used provider is dry) — `used` is `[self.provider]` plus
+  `[self.linkedin_provider]` when a LinkedIn campaign was actually in play
+  this run. `needs_activation` entries gained a `"channel"` field so the
+  go step knows which provider's own activation call applies (HeyReach's
+  `StartCampaign` for a LinkedIn draft, the email provider's `activate()`
+  otherwise) — a draft LinkedIn campaign is pushed then activated exactly
+  like an email draft, never before.
+- **Pre-flight wiring**, all on the API `preflight.py` (U2, landed
+  2026-09-16) actually exposes: `check_campaigns(provider, cids, strict=,
+  channel=)`; `fetch_account_views(..., linkedin_active_out=)` feeds
+  `Gates(linkedin_active=)`; `check_leads(provider, leads, icp=, gates=,
+  strict=, linkedin_provider=)` fetches membership from BOTH providers
+  and merges by identity (`Lead.identity`: lowercased email for Email,
+  `preflight.linkedin_key(...)` for LinkedIn); `preflight.fetch_lead_cap`
+  keeps being computed from the EMAIL provider only — HeyReach publishes
+  no such cap, and this must never move. `preflight.seat_report(self.
+  linkedin_provider)` rides into the report's `preflight.seats` key
+  whenever a LinkedIn campaign was in play this run (never on an
+  all-email run, same "don't ask a question that wasn't in play" rule as
+  the conflict check above). `capacity` (the email fleet's own daily-send
+  read) is untouched — its shape is read elsewhere and must not move.
+- **The new pre-flight codes** (U2's `reasons.py`/`preflight.py`; read
+  them there, this file only summarises — never edit that vocabulary from
+  here): `preflight:no_seat` and `preflight:sequence_missing` are
+  CAMPAIGN-level blocking facts (`judge_campaign`'s own `blocking_codes`,
+  never a `failures` entry — the same "flag, don't fail the campaign
+  outright" precedent `preflight:draft_needs_activation` set) carried onto
+  every lead the campaign would have held via `Lead.campaign_codes` — the
+  dispatch-side half of this is the intersection computed in the
+  `leads`-building loop: the bare codes EVERY live option for that lead
+  shares, the same "only when every option would hold them" rule
+  `cannot_go` already uses. `preflight:no_profile_url` is LinkedIn's
+  counterpart to `preflight:email` — a LinkedIn lead with no `linkedin`
+  value at all. `preflight:do_not_contact` runs on BOTH channels, ahead of
+  everything else (defence in depth behind `screen.py`'s own upstream
+  suppression). `preflight.CHANNEL_ACCOUNT_CAP` (`{"Email": 4,
+  "LinkedIn": 2}`) and `LINKEDIN_ACCOUNT_WINDOW_DAYS` (14) are the
+  per-channel account-cap facts `judge_batch` now reads instead of one
+  fixed number for every channel.
+- **Tests.** `test_ingest.py`'s WPL2 block (`_FakeHeyReach`/
+  `_RejectingHeyReach` beside `_FakeInstantly`/`_RejectingInstantly`,
+  `_li_campaign()` beside `_campaign()`, `_person(..., linkedin=,
+  do_not_contact=)`): `test_wpl2_use_case_token_linkedin`,
+  `test_wpl2_linkedin_payload_shape`,
+  `test_wpl2_routing_reserved_keys_regression`,
+  `test_wpl2_mixed_channel_dispatch_one_run` (one execute() call, one
+  segment, both channels, both providers, enrollment shapes, ledger
+  balance, `waiting_for_heyreach` no longer fires for a reachable LinkedIn
+  person), `test_wpl2_segment_channel_filtering`,
+  `test_wpl2_heyreach_push_failure_rollback`,
+  `test_wpl2_preflight_codes_reachable` (the four new codes, called
+  directly against `preflight.judge_lead`/`judge_campaign`).
+  `test_dispatch_cap.py` gained `test_dispatch_max_push_cap_spans_channels`
+  — `--max-push` ranks every channel's push candidates together, in ONE
+  pass, over the whole run; the cap is a property of the run, never of a
+  channel. A dry run against fixtures (mirroring the mixed-channel test
+  byte for byte) is committed at
+  `tools/ingest/runs/2026-09-16-wpl2-dispatch-dry.json`.
+
+## WPL3 — the 8 LinkedIn campaigns in HeyReach
+
+`campaign_reconcile.py`'s `--provider heyreach` path extends the same
+name-keyed, idempotent reconciler that already does this job for Instantly
+and Smartlead; `copy_doc.py` grows a second, independent parser for the
+LinkedIn sequence doc. Read `context/process/11-linkedin-heyreach.md` for
+the full design and `context/process/decisions.md`'s 2026-09-16 18:16 entry
+(plus its 18:18 amendment) for Luka's grill answers. **Landing status
+re-observed 2026-09-17, superseding the 2026-09-16 snapshot below:**
+`copy_doc.py`'s LinkedIn parser (WPL3 Unit 1 — `parse_linkedin`/
+`parse_linkedin_text`/`parse_linkedin_lenient`/`parse_linkedin_text_lenient`,
+the `LinkedInSpec` dataclass, `--linkedin --validate`) **has landed and has
+real test coverage now**: `python3 -m tools.ingest.test_copy_doc` reports
+**84** checks, all passing (56 Smartlead-doc + 28 LinkedIn) — on 2026-09-16
+this suite still reported 56, no dedicated LinkedIn coverage yet; that gap
+is closed. `tools.ingest.heyreach` (WPL1) now exists on disk
+(`heyreach.py`, `test_heyreach.py`, `fixtures/heyreach/` — none of which
+were there on 2026-09-16), and as of a later 2026-09-17 pass its suite is
+green: `python3 -m tools.ingest.test_heyreach` reports 43 checks, all
+passing (see "The HeyReach provider (WPL1)" section below for the bugs
+fixed and the live-smoke finding). On the reconcile side, `campaign_reconcile.py`
+has grown substantial internal heyreach support since 2026-09-16 —
+`id_column`/`id_index`/`channel_for` branch on `"heyreach"`, the
+`HEYREACH_NAME_MAX` 50-char guard exists, `VOCABULARY`/`FLAGS` already
+carry every closed-vocabulary entry this section documents below,
+`build_heyreach_config`/`view_from_heyreach` exist — but **the CLI's own
+`--provider` flag still only accepts `instantly`/`smartlead`**
+(`argparse choices=("instantly", "smartlead")`, unchanged), so
+`campaign_reconcile --provider heyreach` cannot be invoked from the
+command line yet, and `python3 -m tools.ingest.campaign_reconcile
+--selftest` — still 223 checks, the same total as 2026-09-16 — now
+**fails**: `FAIL unknown provider raises: 'no exception' != 'ValueError'`,
+a fixture that predates `id_column`'s real heyreach branch and was never
+updated once that branch stopped raising. None of this is a design gap;
+it is a status snapshot of code sitting uncommitted in the working tree as
+of 2026-09-17 (`git status` shows `campaign_reconcile.py`, `copy_doc.py`,
+`events.py`, `fleet.py`, `cutover.py`, `provider.py`, `reasons.py`,
+`sweep_completed.py` and their test files modified, plus the new
+heyreach files untracked). Everything below is the design this unit was
+asked to record for whoever finishes landing WPL1 and the rest of WPL3 —
+read each bullet's own "landed" vs "designed" framing (updated where this
+re-check found it stale) rather than assuming the section is all one or
+the other, and re-run the three commands above before trusting any count
+in this write again. The load-bearing facts:
+
+- **Column L is the switch, column M is the id.** The Campaigns tab's
+  `channel` column (`Email` | `LinkedIn`, blank = `Email`) selects the
+  provider per row — the same job `SENDING_PROVIDER` does at the whole-run
+  level for Instantly/Smartlead, but per-row instead, because both channels
+  route out of the same tab at once. Column M, header `HeyReach id`, holds
+  the HeyReach campaign id for a LinkedIn row exactly as column K holds
+  Smartlead's. **Columns B (Instantly, frozen history) and K (Smartlead)
+  are never written by this path** — same posture as WP12's "column K,
+  never column M" rule, mirrored. `id_column()`/`id_index()` (this file's
+  "Column K, never column M" bullet above) grow a third branch for
+  `"heyreach"` returning column M / `COL_HEYREACH_ID`, so every caller that
+  already asks these two functions for "the provider's id column" — this
+  module's own `plan()`/`check_stage`, and `tools/planner/sheet.py`'s read
+  named there as WP15's job — answers correctly for all three providers
+  from one place, never three separate column-letter constants scattered
+  across two packages.
+- **The channel filter is symmetric, and that is what protects WP12.** A
+  smartlead or instantly run excludes every LinkedIn row; a heyreach run
+  excludes everything else. Excluded rows never arrive at a stage — the
+  same treatment a blank separator row already gets — but every excluded
+  row is still named in the run report under `excluded_rows`, so "why did
+  this row not show up" is answerable from the report alone. **Warning for
+  whoever owns `instantly_setup.py` next:** that script still reads the tab
+  through `tab_rows`, which has NOT adopted `select_channel` — its
+  signature was deliberately kept 2-tuple (`(rows, count)`, no channel
+  filter) for exactly this reason, so a smartlead-only script cannot
+  silently start iterating LinkedIn rows the day someone adds a channel
+  argument elsewhere without checking every caller first. Adopting the
+  filter there is that file's owner's job, not something this doc's design
+  did for them.
+- **The name grammar**: `li/<approach>/<level>/<persona>/<note|no-note>`,
+  a fifth token added onto the existing `Name` grammar (this file's "name
+  grammar" section, `campaign_reconcile.Name`) purely for the split test —
+  HeyReach's own campaign-name field caps at 50 characters (confirmed live,
+  `context/research/heyreach-api-2026-09-16.md` §9's `create_campaign`
+  row), well inside which every one of the 8 named campaigns in
+  `11-linkedin-heyreach.md` §2 already sits (the longest,
+  `li/content/L2/Manager/no-note`, is 30). A row whose assembled name
+  exceeds 50 stops `table:name_too_long` — a new closed reason in
+  `VOCABULARY["table"]`, alongside the existing `table:bad_name` /
+  `table:duplicate_name` — rather than being silently truncated the way
+  HeyReach itself might truncate it server-side.
+- **The copy source and the two parsers — landed.** LinkedIn's copy lives
+  in `context/strategy/linkedin-sequences-2026-09-16.md`, parsed by
+  `copy_doc.parse_linkedin`/`parse_linkedin_text` (all-or-nothing, mirroring
+  `parse`/`parse_text`'s own contract) and their lenient siblings
+  `parse_linkedin_lenient`/`parse_linkedin_text_lenient` (one malformed
+  `li/…` section never costs the other seven, matching
+  `parse_lenient`/`parse_text_lenient`'s posture) into a `LinkedInSpec`
+  dataclass (a tuple of `LinkedInMessage`, request first) — a genuinely
+  different doc shape from the Smartlead copy-review doc `copy_doc.parse`
+  already reads, not a second consumer of the same grammar, and reusing
+  only `scan_tokens` (now takes `known`/`unfillable` keyword overrides so
+  the LinkedIn path can accept `sender_first_name` without loosening what
+  the Smartlead path calls unmapped) and `CopyDocError`:
+  - `## ` section headings (the Smartlead doc uses `### `); the heading text
+    IS the tab name, same join-key discipline as WP12.
+  - `**Request**` / `**Message 1**` / `**Message 2**` / `**Message 3**`
+    labelled fenced code blocks per section, no config table at all (no
+    bcc/delay/schedule fields to parse — HeyReach's schedule and seats are
+    provider-side, not copy-side) and no variant markup (HeyReach's tree
+    carries exactly one variant per step; the split test here is *two whole
+    campaigns*, `note` vs `no-note`, not an A/B variant inside one).
+  - Tokens are **already** snake_case (`{{first_name}}`,
+    `{{company_name}}`, `{{outreach_hook}}`, `{{sender_first_name}}`) —
+    the Smartlead doc's `copy_doc.VAR_RENAMES` mechanical rewrite
+    (`{{firstName}}` → `{{first_name}}`) has nothing to do on this doc,
+    because the LinkedIn doc was written directly in the repo's own
+    vocabulary rather than cloned from Instantly-era copy.
+  - `{{sender_first_name}}` **survives untouched** — it is not the
+    signature token (`{{accountSignature}}`) `copy_doc.strip_signature`
+    strips on the Smartlead path, so that function is never called on this
+    doc's text at all. **No renames, no signature strip, no transformation
+    of any kind happens on this parse path** — the doc's text goes into
+    `LinkedInSpec`/`LinkedInMessage` byte-for-byte (double-brace tokens
+    included); the `{{token}}` → `{token}` rewrite belongs entirely to
+    `heyreach.py` (below), the same one-inversion-site discipline that
+    already protects Smartlead's delay math from a second silent copy.
+- **Delays are `[0, 3, 7, 0]` in OUR after-semantics — landed as
+  `copy_doc.LINKEDIN_DEFAULT_DELAYS = (3, 7)`.** Request = 0 (message 1
+  fires the instant the connection is accepted, not on a timer — there is
+  no "wait after the request" concept once acceptance itself is the
+  trigger); message 1 → +3 for message 2; message 2 → +7 for message 3;
+  message 3 is the last step, 0. The doc as written today carries no
+  `(+N days)` label on any `**Message N**` heading (verified: every
+  section's headings read plain `**Message 2**`, not `**Message 2 (+3
+  days)**`), so **the parser flags every one of the 8 rows'
+  `LinkedInSpec.delays_defaulted = True`** — `campaign_reconcile.copy_stage`
+  (not yet landed) is expected to surface that as `copy:delay_defaulted` on
+  every row, the default applied rather than refused, so the run report
+  says so instead of pretending the number came from the doc. Adding an
+  explicit `**Message 2 (+3 days)**` heading (the parser's `_LI_LABEL_RE`
+  already accepts this form and sets `delay_explicit = True` on that
+  message) is how a future edit makes a campaign's delay explicit instead
+  of defaulted. **The interpretation this default landed on:** "message 2
+  after 3 days → message 3 after 7 days" is read as each interval counted
+  from the message before it (day 10 from acceptance, cumulative), never
+  both counted from acceptance (which would put message 3 at day 7, before
+  message 2's own day-3 send) — the code computes exactly this
+  (`LINKEDIN_DEFAULT_DELAYS[i-1]` per gap, not per message index from zero).
+  This is a reading of decisions.md's prose, not a sentence decisions.md
+  states in black and white — worth Luka's eyes once volume makes the
+  cumulative-vs-independent distinction matter.
+- **The contract with `heyreach.py` (WPL1), verbatim.** This package speaks
+  only flat `provider.Step`/`Variant` — never a HeyReach tree — going in and
+  coming out. `Variant.subject` carries the node kind
+  (`connection_request` | `message`) rather than an email subject line,
+  since a LinkedIn step has no subject; exactly one variant per step,
+  always (HeyReach has no A/B primitive inside a single campaign's
+  sequence, per WPL1's own module doc above — "exactly one variant per
+  step"). The branching `conditionalNode`/`unconditionalNode` tree and the
+  `{{token}}` ↔ HeyReach single-brace `{token}` rewrite live **inside
+  `heyreach.py` on both write and read** — the same boundary rule that
+  keeps Smartlead's delay inversion in exactly one file (this file's "the
+  delay inversion, both directions, lives only in `smartlead.py`" bullet,
+  echoed for HeyReach in that module's own new section below).
+  `Campaign.senders` carries the assigned seats (both Luka's and Mahan's,
+  once connected); HeyReach's own status string is preserved unmangled in
+  `Campaign.raw["status"]`, and `FAILED` (the live status the one existing
+  Solar campaign carries today, §8 of the research doc) normalises to our
+  `unhealthy`, the same word `preflight.judge_campaign` already judges for
+  every other provider. **The defence against a WPL1 divergence:** the
+  check stage compares the doc's copy against the live read-back using
+  *canonicalised* tokens (both sides' `{{x}}`/`{x}` spellings folded to one
+  form before comparing) and flags `check:token_syntax_normalised` rather
+  than failing the row outright — so if `heyreach.py`'s rewrite ever drifts
+  from what this package expects, the run report says so in plain sight
+  instead of every LinkedIn row silently stopping `check:sequence_mismatch`
+  for a reason that has nothing to do with the actual copy.
+- **The apply order, and why it is idempotent.** Seats are fetched once per
+  run, up front (`provider.accounts()`); an empty result stops the whole
+  apply `apply:no_seats` — nothing is created — because a campaign with no
+  seat to send from is not a real campaign yet. **This is not a
+  hypothetical**: HeyReach's `li_account/GetAll` listed **0 seats on
+  2026-09-16** despite seat `210622` (Luka's) demonstrably still sending on
+  the live Solar campaign and visible in the inbox (research doc §3/§8) —
+  two genuinely *connected* seats (Luka's reconnected, Mahan's newly added)
+  is a go precondition stated in the design, not a number this package can
+  verify past what the API tells it. Per-campaign the order is: create
+  (DRAFT) → `set_sequence` → `assign_accounts` → read the campaign back and
+  verify name, sequence and seats all match → only then write the id to
+  column M. Writing the id last, after verification, is the same WP12
+  lesson repeated: a campaign that dies partway through (sequence written,
+  seats not yet assigned, say) is picked up and *adopted by name* on the
+  next run instead of being duplicated, because an id-less row with a
+  matching live campaign name is a re-entry point, not a fresh create.
+  **Unchanged rows are re-examined every run** (never skipped just because
+  column M is already populated) and written to only when a real diff
+  shows up against the doc — the same posture WP12's `adopt` branch already
+  holds for Smartlead. **A rename or a sequence write is refused against an
+  IN_PROGRESS campaign**, because HeyReach reverts an edited
+  SCHEDULED/active campaign back to DRAFT as a side effect of any
+  `UpdateSettings`/`UpdateSequence` call (research doc §6/§9) — the exact
+  same "any edit can un-pause or un-schedule the thing you're trying to
+  fix" hazard class as Instantly's PATCH-pauses-active bug and Smartlead's
+  ACTIVE-can't-be-edited constraint, and `heyreach.py`'s own
+  pause-edit-resume wrapper (its new section below) is where that recovery
+  lives, not here.
+- **Two verdicts for LinkedIn**, the same split WP12 introduced for
+  Smartlead and for the identical reason. **ROUTING** = the 8 LinkedIn tab
+  rows are 8 correctly named HeyReach campaigns whose flattened sequence
+  matches the doc per step and per note (connection note text, or its
+  absence, counted like any other step's copy). **CONFIGURED** additionally
+  requires at least one assigned seat — `check:not_configured` with detail
+  `no_seat_assigned` — **the only reason that can fail CONFIGURED without
+  failing ROUTING**, exactly mirroring how an empty Smartlead sender pool
+  never broke WP12's routing number. `check:campaign_failed` (the
+  provider's own status normalises to `unhealthy`) and
+  `check:sequence_mismatch` (the flattened live read disagrees with the doc
+  on any step or note) fail **both** verdicts — neither is a
+  configuration-only gap.
+- **The approval gate.** `--apply` refuses the **whole run**, exit 2,
+  unless every one of the 8 LinkedIn sections in the strategy doc carries
+  an `Approve: yes` line — decisions.md's 2026-09-16 18:16 entry makes
+  Luka's copy approval the condition for creating these 8 campaigns at all,
+  the same standing rule content-lane copy already lives under. **As
+  written today, the strategy doc records approval only in the companion
+  Google Doc** (linked from the loop ledger's 2026-09-16 18:22 entry) — the
+  markdown file itself carries the single sentence describing that
+  convention, not a single per-section `Approve: yes` line (verified by
+  reading the file directly: none of its 8 sections carries one yet). **The
+  unblock**: someone copies each campaign's verdict from the Google Doc
+  into its own `Approve: yes` line in
+  `context/strategy/linkedin-sequences-2026-09-16.md` — there is no flag,
+  env var, or CLI argument anywhere in this design that skips the gate.
+- **What this package never does.** No leads — `add_lead` is never called
+  from anywhere in this path. No `StartCampaign` — every created campaign
+  is left DRAFT, exactly like WP12 leaves Smartlead campaigns DRAFTED. No
+  activation under any flag, `--apply` included. No delete — HeyReach
+  publishes no campaign-delete endpoint at all (research doc §9), so this
+  was never an option to begin with. No write to Instantly, ever, and no
+  write to columns B, K, or J (the tab's `live` flag) — those stay exactly
+  whatever the email-side tooling and Luka's own hand last set them to.
+  Pushing leads and starting campaigns both need their own go rows in
+  `context/process/loop-ledger.md`, the same two-gos structure
+  `11-linkedin-heyreach.md` §4 lays out (pilot of 10 requests, then the
+  day's block).
+- **The closed vocabulary this package adds**, module-local in
+  `campaign_reconcile.VOCABULARY`/`FLAGS` exactly like the nine `copy:*`/
+  `apply:*`/`check:*` codes WP12 added for Smartlead — `reasons.py` is the
+  ingest/dispatch station list and is deliberately untouched by any of
+  this:
+  - `table:name_too_long` — the assembled `li/...` name exceeds HeyReach's
+    50-character cap.
+  - `copy:not_approved` — the section's `Approve: yes` line is missing or
+    reads anything else; also what fires the whole-run `--apply` refusal
+    above.
+  - `copy:note_too_long` — a connection note exceeds 300 characters, landed
+    as `copy_doc.LINKEDIN_NOTE_MAX = 300` and sourced from decisions.md's
+    2026-09-16 18:16 entry ("300-character note request"), **not** the
+    linkedin-sequences doc's own looser prose ("a note under 280
+    characters") — the two disagree by 20 characters; the code follows the
+    grill decision, and every one of today's 4 note requests is well under
+    either number (123–148 chars measured in the doc) so the gap has not
+    mattered yet.
+  - `copy:missing_message` — the doc's section is missing one of Request /
+    Message 1 / Message 2 / Message 3.
+  - `apply:no_seats` — zero connected seats at apply time; nothing created.
+  - `check:campaign_failed` — the live campaign's normalised status is
+    `unhealthy`.
+  - `check:sequence_mismatch` — the flattened live read disagrees with the
+    doc on a step or a note.
+  - Flags (informational, never change a row's fate): `copy:delay_defaulted`
+    (the `[0,3,7,0]` default was applied because the doc carries no `(+N
+    days)` label — true of all 8 rows today), `copy:no_note_request` (the
+    `no-note` variant's blank Request block is the intended shape, not a
+    missing one), `copy:approval_unmarked` (the section has no `Approve:`
+    line of either kind yet, distinct from an explicit `changes` — a
+    softer signal than the hard `copy:not_approved` stop above),
+    `check:token_syntax_normalised` (the WPL1 defence bullet above).
+- **Runbook**, in the repo's standard `set -a && . ./.env && set +a` form,
+  once WPL1/WPL2 land and the copy is approved:
+  ```
+  set -a && . ./.env && set +a && python3 -m tools.ingest.campaign_reconcile --provider heyreach --label wpl3-dry
+  set -a && . ./.env && set +a && python3 -m tools.ingest.campaign_reconcile --provider heyreach --routing-only --label wpl3-routing
+  set -a && . ./.env && set +a && python3 -m tools.ingest.campaign_reconcile --provider heyreach --apply --label wpl3-apply
+  python3 -m tools.ingest.campaign_reconcile --selftest
+  ```
+
+### 2026-09-17 (test writer pass) · fixtures rebuilt to the 17-row spec, selftest green at 347, CLI already takes `--provider heyreach`
+
+Two stale facts this file carried above, corrected on direct re-run today:
+
+- **`--provider heyreach` already works on the CLI.** `argparse`'s
+  `choices` for `--provider` is `("instantly", "smartlead", "heyreach")` —
+  this was true in the working tree before this pass started, the
+  "not yet an accepted value" language above describes an earlier snapshot
+  that had already been overtaken.
+- **`campaign_reconcile --selftest` is green, not the reported single
+  stale failure.** The `id_column("heyreach")` assertion this file
+  described as broken was already fixed by the time this pass started.
+  What this pass actually did: `fixtures/wpl3-campaigns-tab-linkedin.csv`
+  and `fixtures/wpl3-heyreach-workspace.json` were rebuilt from scratch to
+  the exact 17-row scenario spec (one row per bucket: create, unchanged/
+  full-pass, rename, adopt, `match:id_not_found`, `match:ambiguous_name`,
+  `check:sequence_mismatch`, `check:not_configured`, a blank separator,
+  `table:duplicate_name`, `table:bad_name`, `table:name_too_long`, two
+  Email-channel rows proving the channel exclusion, `copy:no_section`,
+  `copy:not_approved`) and `_wpl3_copy_doc_text()` (the selftest's own
+  inline LinkedIn copy doc) grew the one extra section (and one
+  deliberate omission) those last two rows need. The heyreach half of
+  `--selftest` was rewritten around the new fixture — one dry `reconcile()`
+  call now proves every one of those 17 rows lands in exactly the bucket
+  the spec names, plus an apply/re-apply pass proving the 6 resolvable
+  rows converge to a clean, idempotent state. Total: **347 checks, all
+  green** (`python3 -m tools.ingest.campaign_reconcile --selftest`,
+  re-run 2026-09-17). `fixtures/wpl3-linkedin-copy.md`/`-bad.md` (U1, read
+  only by `test_copy_doc.py`, never by this CLI's selftest) were also
+  rebuilt to the 8-section / 6-section shape their own spec names;
+  `test_copy_doc.py` is green at **87** checks (net +3 over the 84 this
+  file quotes above — three new assertions, nothing removed).
+- **Live dry run, real workspace** (`set -a && . ./.env && set +a &&
+  python3 -m tools.ingest.campaign_reconcile --provider heyreach --label
+  wpl3-dry`, `tools/ingest/runs/2026-09-17-campaign-reconcile-wpl3-dry-2.json`):
+  ledger balanced, exit 1 — all 8 real tab rows plan `create` and all 8
+  stop `check:missing_id` (routing 0/8, configured 0/8), because the real
+  HeyReach workspace holds none of the 8 campaigns yet. This is the
+  correct, honest state of an unreconciled tab, not a test defect — no
+  `--apply` was run (out of this pass's scope; the copy doc's `Approve:`
+  lines are Luka's gate per the design above).
+
+### 2026-09-17 (later same day) · Review fixes: 6 confirmed findings, all landed — 370 checks
+
+`python3 -m tools.ingest.campaign_reconcile --selftest`: **370** checks, all
+green (347 above + 23 new). `python3 -m tools.ingest.test_copy_doc`: **87**
+checks, all green (one constant changed, no new assertions needed there).
+Six confirmed findings from a review of this package, all fixed:
+
+- **`create_campaign` was called without `account_ids` — every one of the
+  8 creates would 400 live.** `build_heyreach_config` now takes an
+  `account_ids` param and `apply_actions` passes it the exact `seats`
+  tuple it already fetched (and already gates on being non-empty) before
+  the create call — the fix really was one dict key, per the finding.
+  `FakeHeyReach.create_campaign` now raises on a missing `account_ids`
+  too, mirroring the live 400, so a regression here fails `--selftest`
+  instead of shipping past it a second time.
+- **The `--apply` approval gate could never be satisfied from the repo
+  copy doc.** `context/strategy/linkedin-sequences-2026-09-16.md` says
+  outright that its `Approve:` line lives in "the companion Google Doc",
+  which this package has no integration to read — the gate was refusing
+  forever, not gating anything. Split into two states
+  (`linkedin_approval_gate`, now directly unit-tested): `approved is
+  False` (or no section at all) always refuses, unconditionally; `approved
+  is None` (no marker in THIS file — the expected, permanent state) is
+  what the new `--confirm-copy-approved` flag lets an operator clear,
+  after checking the real approval in the Google Doc. The flag has zero
+  effect on an actual rejection — it only covers the state this repo
+  structurally cannot have an opinion on.
+- **The note/no-note split test was never validated.** Nothing compared a
+  row's name (`li/.../note` vs `.../no-note`) to `spec.has_note` — a `/note`
+  row with a blanked Request block passed clean and was flagged with a
+  reason (`copy:no_note_request`) that named the WRONG arm. New stop
+  `copy:note_arm_mismatch` in `linkedin_copy_stage`, checked against
+  `row.parts.note` (falling back to a fresh `parse_name` for a direct/unit
+  caller that skipped `table_stage`); covers both directions (a `/note`
+  row with no note, and a `/no-note` row carrying one).
+- **`LINKEDIN_NOTE_MAX` was 300; HeyReach's own cap is 280.** A 281-300
+  char note used to clear `copy:note_too_long` clean and then die at apply
+  time as `apply:api_error` instead — decisions.md 2026-09-16 18:16 says
+  300, but `heyreach.py`'s `CONNECTION_NOTE_MAX` (enforced, never
+  truncated) and `context/process/11-linkedin-heyreach.md` §2 both say
+  280, and 280 is LinkedIn's real platform cap, so the provider that
+  actually raises on this won the tie. All four real notes in the live
+  doc are 123-148 chars, nowhere near either number, so nothing downstream
+  changes behavior — this only closes the 20-character gap for future copy.
+- **The only seat source (`li_account/GetAll`) returning 0 while a real
+  seat exists left no way to reach `--apply`'s own go step.** `apply_actions`
+  now accepts `heyreach_seat_ids`, sourced by `resolved_heyreach_seat_ids`
+  from `--heyreach-seats` (falls back to `$HEYREACH_SEAT_IDS`) and used
+  ONLY when the live fetch comes back empty. This module still picks no
+  seat id of its own — WPL1's "default to a known seat?" question
+  (`heyreach.py`'s docstring, this file's "Live finding" note above) stays
+  exactly as open as it was; this is a config path for an operator who has
+  confirmed the real connected seats in the HeyReach UI, not a guessed
+  default.
+- **The run report's `bad_rows` counted channel-excluded rows as bad.**
+  `reconcile()`'s `run.rows` is every non-blank row BEFORE the channel
+  filter; `bad_rows` was `len(run.rows) - len(run.actions)`, which folds
+  the OTHER channel's healthy rows (a heyreach run's Email rows, or vice
+  versa — already reported correctly in `extra["excluded_rows"]`) straight
+  into "bad". On the live 35-row mixed tab a `--provider heyreach` run
+  would have reported roughly 22 "bad" rows that were never bad at all.
+  Now `len(run.rows) - len(run.excluded_rows) - len(run.actions)` — on the
+  WPL3 17-row fixture this is the difference between the old formula's 5
+  and the corrected 3 (the real table-stage failures only), both now
+  pinned by `--selftest`.
 
 ## The ledger and the run report
 
@@ -2139,3 +2862,494 @@ report's top-level `go` boolean (true only when every row is literally
   this package's allowed file list was `cutover.py` alone. It exercises
   `run()`'s own plumbing (the ledger, the flag/stop split, `go`, balance)
   against fake check functions, never the ten real live checks.
+
+## The HeyReach provider (WPL1)
+
+`heyreach.py` is `HeyReachProvider`, the whole `SendingProvider` surface
+against `https://api.heyreach.io/api/public` — LinkedIn, the second channel,
+live 2026-09-16. Read `context/process/11-linkedin-heyreach.md` for the full
+design and `context/research/heyreach-api-2026-09-16.md` for the API
+research; the load-bearing facts for anyone editing this module:
+
+- **Commands**: `python3 -m tools.ingest.test_heyreach` (fixtures only, no
+  network) and `set -a && . ./.env && set +a && python3 -m
+  tools.ingest.heyreach --smoke [--smoke-write]` (live). **This module has
+  no `--apply` flag.** Its only write path is `--smoke-write`'s own
+  `zz-smoke-<date>` DRAFT campaign, created and deleted inside one run — it
+  never touches a real campaign, seat or lead.
+- **The key is the HEADER `X-API-KEY`, never a query parameter.** But every
+  webhook URL still goes through `redact()` before it is logged or put in a
+  run report — HeyReach's 9 registered webhooks all carry `?k=<WEBHOOK_SECRET>`
+  in the URL itself, so the URL is the secret here even though the API key
+  isn't.
+- **The identity key is `profileUrl`, never email, and it is NEVER
+  canonicalised.** Attio's `linkedin` field keeps `www.`; this module does
+  not strip it, lowercase it, or otherwise normalise it before comparing or
+  sending it. `campaigns_holding` therefore takes profile URLs despite the
+  Protocol's parameter being named `emails` — the Protocol's naming is
+  Instantly/Smartlead's inheritance, not a HeyReach fit, and this module
+  does not fight it by renaming the signature.
+- **The delay inversion lives only in this module.** HeyReach's
+  `actionDelay` on a node is the wait BEFORE that node runs; ours
+  (`Step.delay_after_days`) is the wait AFTER the previous step. Converting
+  between them, both directions, happens exactly here — `preflight.delays_ok`
+  is never edited and never learns HeyReach's semantics, the same posture
+  `smartlead.py`'s delay inversion holds.
+- **The sequence is a branching TREE, not a flat list.** Read: `CHECK_IS_CONNECTION`
+  → `conditionalNode` (already connected) leads straight into the MESSAGE
+  chain; `unconditionalNode` (not yet connected) leads to `CONNECTION_REQUEST`,
+  whose own `conditionalNode` (accepted) is where that same MESSAGE chain
+  actually starts, so the shape this module builds and reads is
+  CONNECTION_REQUEST → `conditionalNode` on accept → MESSAGE chain on
+  `unconditionalNode` → END. A `conditionalNode` hanging off a MESSAGE node
+  means "the lead replied, stop" — the branch is a reply-detector, not a
+  second content path. **This reading is a documented design decision, not
+  a fact HeyReach states anywhere** — it is exactly what the smoke's
+  sequence round trip exists to refute or confirm. A sub-day HOUR delay
+  already sitting in an existing HeyReach tree flattens to 0 days on read
+  and does not round-trip; that loss is accepted, not hidden.
+- **`set_sequence` always reads back what it wrote and raises
+  `HeyReachSequenceMismatch` on any disagreement.** This is design risk #1
+  for this package — a tree write that silently didn't take is the exact
+  bug class (a step edit that never actually landed) that double-sent two
+  campaigns in September. There is no "trust the 2xx" path anywhere in this
+  module.
+- **Only DRAFT/SCHEDULED/PAUSED campaigns accept edits**, and an edit on a
+  SCHEDULED campaign reverts it to DRAFT as a side effect. `_edit_and_recover`
+  pauses, edits, then resumes — exactly the shape `SmartleadProvider.activate`
+  already uses for its own pause-edit-start recovery — and counts every
+  resume in `self.reactivations`, the same counter every provider shares.
+- **`li_account/GetAll` returns 0 seats today** while seat `210622` is
+  demonstrably still attributed as the sender on the live campaign and in
+  the inbox. `accounts()` returns `{}` honestly rather than synthesising a
+  seat the list endpoint refuses to show — this module never invents data
+  to paper over a vendor gap. Because of that gap, `assign_accounts` accepts
+  raw numeric seat ids as well as emails, since an id-only seat (known from
+  the campaign or the inbox, absent from `GetAll`) still has to be
+  assignable.
+- **`Account.daily_limit` is always 0.** HeyReach exposes no per-seat limit
+  field anywhere in the API. The 40-requests-per-seat-per-day rate (Luka,
+  2026-09-16 — against HeyReach's own 200-per-seat-per-week hard cap and its
+  25-per-day warm recommendation) is the planner's business to enforce, not
+  this module's; this module has nothing to read the limit off of even if it
+  wanted to.
+- **`Campaign.bcc` is always `()` and `unsubscribe_header` is always
+  `False`** — neither concept exists on LinkedIn. WPL2's pre-flight must not
+  apply the email BCC gate to a LinkedIn row; a HeyReach campaign failing
+  that gate would be failing a check that was never meant for it.
+- **`unsubscribe_lead` always returns `False` and never calls the network.**
+  HeyReach has no workspace-wide suppression endpoint — only per-campaign
+  `StopLeadInCampaign`. Attio's `do_not_contact` is the real mechanism for
+  "never contact this person again" on LinkedIn; nothing in this module
+  pretends otherwise.
+- **`lead_cap` is always `None`.** HeyReach documents no workspace-wide lead
+  ceiling anywhere, and `preflight.fetch_lead_cap` already reads `None` as
+  "no ceiling on this plan" for exactly this reason — no special-casing
+  needed on the preflight side.
+- **`verify_webhook` is always `True`.** HeyReach signs nothing, ever — no
+  HMAC, no signature header, on any delivery. The `?k=<WEBHOOK_SECRET>`
+  token on the URL at the Vercel proxy is the only real gate; this method
+  exists to satisfy the Protocol, not to check anything.
+- **`normalise_event` is NOT the live ingress path.** The Lambda routes
+  `source=heyreach` straight to `events.handle_heyreach`, which already
+  handles all ten LinkedIn events end to end. This method only maps the
+  four of those ten that have a `SEND_EVENTS` equivalent — it exists for
+  Protocol conformance and for any caller that wants our vocabulary, not as
+  something the webhook route actually calls.
+- **A lead carrying `sender_first_name` without `sender_id` is REFUSED.**
+  Signing a message as a name with no seat behind it risks a message going
+  out signed by the wrong seat — this module would rather drop the lead than
+  guess which seat "Luka" or "Mahan" means.
+- **The rate limit is genuinely unresolved.** HeyReach's own Postman
+  collection says 60 req/min; HeyReach's own blog and third-party docs say
+  300 req/min, org-wide. Nothing live has settled it either way. The client
+  paces at the conservative 60/min, with an env override for whenever it
+  gets resolved for real.
+- **Three shapes are UNVERIFIED, and the smoke exists to settle them**: the
+  `UpdateSequence` body shape (this module's own reading is a 3-rung ladder
+  — connection request, on-accept branch, message chain — proven or
+  disproven by the round trip); the exact `StartCampaign` path; and the fact
+  that HeyReach publishes NO documented campaign-delete endpoint anywhere
+  checked, so a failed smoke delete leaves `zz-smoke-<date>` behind for
+  MANUAL CLEANUP in the HeyReach UI rather than retrying blind against an
+  endpoint that may not exist.
+
+### 2026-09-17 · Tests green (43), one live-smoke finding open for Luka
+
+- **`python3 -m tools.ingest.test_heyreach` is green: 43 checks, no network.**
+  Three bugs fixed in `heyreach.py`, none of them a loosened test: (1)
+  `read_sequence_tree` never propagated `view_profile_on_no_accept` into the
+  `LinkedInSequence` it returned (always `False` on read, even when the
+  tree's not-accepted branch really was `VIEW_PROFILE → END`) — fixed by
+  checking the root's `unconditionalNode` type. (2) `assign_accounts` called
+  `self.accounts()` (a real `POST /li_account/GetAll`) before its own
+  dry-run/no-key guard, so a caller passing pure numeric seat ids made a
+  network call even in dry run — fixed to skip the fleet fetch entirely
+  when nothing in `emails` needs resolving. (3) the golden fixture
+  `sequence_built_4step.json` was stale: missing `conditionalNode: END` on
+  every MESSAGE node, contradicting both `build_sequence_tree`'s own
+  docstring and this section's design bullets above — the fixture was
+  brought in line with the documented design, not the other way round. Six
+  more fixtures named in the WPL1 spec but missing from disk were added
+  with covering tests: `campaign_get_all.json`, `sequence_built_4step_
+  note.json`, `add_leads_request_expected.json`, `add_leads_response.json`,
+  `campaign_leads_502268.json`, `stats_overall_502268.json`.
+- **Live finding (`--smoke --smoke-write`, reproduced twice,
+  `tools/ingest/runs/2026-09-17-wpl1-smoke-write.json`): `POST
+  /campaign/Create` 400s `{"LinkedInAccountIds": ["The LinkedInAccountIds
+  field is required."]}` on an empty `config`.** This module's own
+  docstring says `accountIds` is optional, sent only when
+  `config["account_ids"]` is present — that is no longer true live. No
+  campaign is ever created on the 400 (no id comes back), so there is
+  nothing left over to clean up in the HeyReach UI, and the ledger
+  correctly stops the whole write phase `heyreach:create_failed`, blocking
+  q4–q7 `heyreach:not_attempted` exactly as designed. **Open issue for
+  Luka (not guessed at here):** should `create_campaign` default to
+  sending a known seat (e.g. 210622, the one campaign 502268 already
+  names) when `config` carries no `account_ids`, or should every caller
+  now be required to supply one explicitly? Silently picking a seat risks
+  assigning the wrong one to a real campaign, so this pass left the
+  question open rather than guess. `--smoke` (read-only, no
+  `--smoke-write`) still runs clean and balanced —
+  `tools/ingest/runs/2026-09-17-wpl1-smoke.json`.
+
+### 2026-09-17 (later same day) · Review fixes: 5 confirmed findings, all landed — 49 checks
+
+`python3 -m tools.ingest.test_heyreach` is green: **49** checks (43 above +
+6 new), no network. Five confirmed high-severity findings from a review of
+this package, all fixed inside `heyreach.py` alone:
+
+- **No `{{token}}` → `{token}` rewrite — every LinkedIn message shipped
+  literal double braces.** The WPL3 contract (this file, "the WPL1
+  contract" bullet a few sections up) always said the rewrite lives inside
+  `heyreach.py` on both write and read; nothing implemented it.
+  `to_heyreach_tokens`/`from_heyreach_tokens` (pure, each other's exact
+  inverse) are now called at the one write site
+  (`build_sequence_tree`, note and every message body) and the one read
+  site (`read_sequence_tree`, same). `CANONICAL_MESSAGES` in
+  `test_heyreach.py` moved from single-brace to our own `{{first_name}}`
+  spelling — it had been testing the tree-building mechanics with input
+  already in HeyReach's OWN syntax, which is exactly how the missing
+  rewrite went unnoticed; the golden fixtures (`sequence_built_4step*.json`)
+  needed no change since they were already the correct WIRE shape.
+  `test_read_sequence_tree_on_live_branching_tree`'s expected text is now
+  double-braced too, since a real read now performs the inverse rewrite.
+  New: `test_token_rewrite_double_to_single_and_back`.
+- **`create_campaign` sent `accountIds`; the live API's own field is
+  `LinkedInAccountIds`.** Fixed the spelling. Whether the method should
+  default to a known seat when `config` carries none, versus requiring
+  every caller to supply one, stays the OPEN ISSUE recorded in the section
+  above — not resolved by this fix, since guessing a default seat risks
+  assigning the wrong one to a real campaign. New:
+  `test_create_campaign_sends_linkedin_account_ids_under_the_apis_own_spelling`.
+- **`sender_first_name` was never filled from the paired seat — every
+  LinkedIn sign-off rendered empty.** `dispatch.py` (WPL2, this file's own
+  section above) deliberately never sends it; the contract puts the fill
+  here, at push time, from the seat actually paired with each lead. New
+  `_fill_sender_first_name` (pure) runs once per lead inside `add_leads`,
+  right after that lead's seat is chosen (round robin or explicit
+  `sender_id`), inserting the seat's own first name into
+  `customUserFields` at the position `lead_payload`'s own deterministic
+  ordering would use — never overwriting a lead that already carries its
+  own value (only possible together with an explicit `sender_id`, per the
+  existing HARD INVARIANT). `accounts()` (one live `li_account/GetAll`
+  call) is reached only when at least one lead in the batch actually needs
+  a name resolved. `test_add_leads_batches_100_and_round_robins_seats` and
+  `test_add_leads_summarizes_the_documented_response_shape` now seed
+  `_accounts_cache` directly (no network) and the former asserts
+  `sender_first_name` alternates with the round robin.
+- **`update_campaign`'s read-back compared WRITE field names against the
+  raw `GetById` body — the exact bug class `smartlead.py` spent three WP12
+  review passes on, reintroduced here.** `raw` never carries `listId`
+  (only `linkedInUserListId`) or a flat `timezone`/`days`/`start`/`end`
+  (only nested under `campaignSchedule`, with HeyReach's own alternate
+  spellings), so every routable field but `name` failed unconditionally.
+  New `_read_back_value` (pure) translates a write-side field name into
+  where its value actually lives on the raw body, mirroring
+  `assemble_campaign`'s own read of the identical nested shape;
+  `update_campaign` now compares through it. New:
+  `test_read_back_value_translates_the_nested_raw_shape`,
+  `test_update_campaign_verifies_against_the_nested_raw_read_shape`.
+- **`_edit_and_recover` only guarded the NORMALISED `active` status, so an
+  edit silently un-scheduled a SCHEDULED campaign.** `HEYREACH_STATUS`
+  maps `SCHEDULED` to our own `draft` word, so the pause/resume guard —
+  keyed on `campaign.status == "active"` — never fired for a SCHEDULED
+  campaign at all, even though this method's own docstring already said
+  "an edit on a SCHEDULED campaign reverts it to DRAFT" as a side effect
+  needing recovery. Fixed: the method now also checks the RAW status for
+  `SCHEDULED` and, on that branch, recovers with `StartCampaign` (the same
+  call `activate()` uses, and whose own docstring notes a start outside
+  the sending window legitimately reads back SCHEDULED) instead of
+  Pause/Resume — no pause is needed first, since SCHEDULED already accepts
+  the edit directly. Both branches still recover unconditionally in a
+  `finally` and re-raise the edit's own exception afterward. New:
+  `test_edit_and_recover_active_pauses_and_resumes` (regression lock for
+  the pre-existing active-campaign path, which had no direct test before
+  this pass), `test_edit_and_recover_scheduled_restarts_instead_of_pausing`
+  (including the edit-raises case).
+
+No test was loosened to land any of the five; `test_provider.py` (61
+checks, unrelated to this pass) was re-run and stays green.
+
+### 2026-09-17 (yet later) · Count correction (49 → 56), and why a live `--smoke-write` exit 1 is not a gate bug
+
+`python3 -m tools.ingest.test_heyreach` is green: **56** checks (49 above +
+7 more landed after that entry was written and never reflected here — a
+reminder that any count in this file is a snapshot the moment it's typed,
+not a promise; re-run before trusting one).
+
+Also for the record, because a live `--smoke-write` exit 1 was read as a
+regression against this file: **a non-zero exit on `--smoke-write` when a
+live write fails is the correct behaviour, not a defect in the harness or
+in this module.** This module's own docstring already says the
+sequence-tree reading is unverified against a live write and that a
+mismatch on q4/q5 is a hard smoke failure, never a soft one — the same is
+true of q4–q7 landing `heyreach:not_attempted` when the write stage that
+would answer them never ran at all. The ledger law (`tools/CLAUDE.md`:
+`arrived = passed + stopped`) means the smoke's exit code is the honest
+signal that the write path has never once succeeded live; printing green
+anyway would be the actual bug. Two independent, still-open causes were
+live on 2026-09-17, and fixing one is not enough on its own: (a) the
+HeyReach workspace subscription itself went inactive between the 08:01 and
+08:08 runs that day — `POST /campaign/Create` started 403ing "no active
+subscription" on a key that had authenticated fine minutes earlier, and
+read endpoints (`campaign/GetAll`, `webhook/GetAll`) still work today, so
+this is a plan-level block, not a bad key, and only Luka/billing can clear
+it; (b) independently of (a), `li_account/GetAll` still returns 0 seats, so
+`--smoke-write` has no seat id to hand `create_campaign` until the OPEN
+ISSUE recorded above (default to a known seat, e.g. 210622, or require
+every caller to supply one?) gets an answer — restoring the subscription
+alone would still 400 on that gap. Neither cause needed or received a
+change in `provider.py`, `test_provider.py`, or `reasons.py` (this unit's
+own three code files): both live entirely inside `heyreach.py`, outside
+this unit's file list, and are recorded here only because the doc drift
+and the exit-code question were the two parts of the previous gate failure
+this unit could actually act on.
+
+## LinkedIn through HeyReach (WPL4)
+
+Unit D's own section — the pieces units A/B/C built in this same wave
+(`events.py`, `fleet.py`, `cutover.py`) plus this unit's own
+`sweep_completed.py` horizon, documented together because they are one
+story: how a LinkedIn enrollment is born, closed, checked and pre-flighted.
+Read `context/process/11-linkedin-heyreach.md` for the design and
+`context/process/decisions.md`'s 2026-09-16 18:16 entry (plus its 18:18
+amendment) for Luka's grill answers; `context/research/heyreach-api-2026-09-16.md`
+for the API research this all cites. Re-verify every command below before
+trusting a count from it — this whole package landed with real uncommitted
+work in the tree as of 2026-09-17 (the state block at the top of this file).
+
+### (a) The event lifecycle map — `events.handle_heyreach`
+
+One webhook route, ten LinkedIn event types (`events.HEYREACH_EVENTS`), one
+ignored duplicate (`events.HEYREACH_IGNORED = ("message_reply_received",)`
+— HeyReach's first-reply-only variant of the same fact
+`every_message_reply_received` already reports; running both would double
+every reply). In the order a lead actually moves through them:
+
+- **`connection_request_sent` / `message_sent` / `inmail_sent` open the
+  lifecycle.** Whichever outbound touch fires FIRST (a lead who is already
+  a 1st-degree connection never gets a `connection_request_sent` at all)
+  writes `person.last_contacted = today`, `person.contact_status = In
+  sequence` (only when it was blank/`Not contacted` — never downgrades a
+  further-along status), and on the enrollment: `last_contacted = today`,
+  `first_sent = today` if it was still blank. **No company write happens
+  here, on purpose.** `account_state.account_view()` derives `In sequence`
+  from enrollment recency (`_activity` reads `last_contacted`/`first_sent`/
+  `replied_date`/`enrolled_date`) — writing `first_sent` on the enrollment
+  IS how the company reads `In sequence`; a `sweep_state` write in this
+  branch would fight that computed state and could stomp a human's
+  `Blocked` marker. This mirrors `apply_event`'s own `email_sent` branch
+  exactly — the two channels open a lifecycle the identical way.
+- **`connection_request_accepted` is a touch, NOT a reply.** Only
+  `enrollment.last_contacted` moves. No `last_replied`, no `replied_date`,
+  no `replies` bump, no `contact_status` change — accepting a request is
+  not the lead saying anything back.
+- **`every_message_reply_received` is the only reply event.**
+  `message_reply_received` stays in `HEYREACH_IGNORED` (research §5a — the
+  two events double-count the same first reply if both are subscribed).
+  On a real reply: `person.last_replied = today`,
+  `enrollment.replied_date = today`, `enrollment.replies` bumped. A
+  `linkedin_activities` row is created for every `_OUTBOUND`/`_INBOUND`/
+  `_ACCEPTED` touch (Attio has no write API for its native activity
+  timeline — `tools/ingest/docs/heyreach-notes.md` — so this custom object
+  is the only place a LinkedIn message/request lives). Deduped on message
+  `content` when there is one; the four no-note events (no-note
+  `connection_request_sent`, and `connection_request_accepted` on every
+  variant — neither ever carries a message) fall back to `event_type` +
+  `occurred_at` instead (`_activity_exists`) — real HeyReach deliveries
+  carry no `correlation_id`/id field at all (heyreach-notes.md), and the
+  fixed schema above has nowhere to persist one even when a fixture
+  supplies it, so `correlation_id` was never a usable dedupe key here.
+- **Both auto-tag events accept two spellings.** HeyReach's real registered
+  webhooks (ids 79925/79923) fire `LEAD_AUTO_TAGGED_INTERESTED`/`_NOT_
+  INTERESTED` — the August research doc's guessed
+  `LEAD_AUTO_TAGGED_POSITIVE`/`_NEGATIVE` is rejected by the live API
+  (400, enum-conversion error) and was never actually registered
+  (2026-09-16 18:26(b)/(d)). `events.HEYREACH_EVENT_ALIASES` normalizes
+  the real enum spelling onto the August one at the door, so both work and
+  every branch below only ever sees one name.
+- **`lead_auto_tagged_positive` -> Interested + Attio task + Slack DM.**
+  HeyReach classifies reply sentiment itself — no model layer on our side.
+  Sets `person.contact_status = Replied - positive`,
+  `enrollment.interest_status = Interested`,
+  `enrollment.outcome = Replied - positive`, then runs the same `_engage`
+  tail Instantly's positive-reply path uses (Attio task on the person, a
+  Slack DM via `events.notify_slack`) — one shared function, both
+  providers, so the two channels cannot drift on what "positive" does.
+  `lead_tag_updated` with a positive-reading tag text triggers the same
+  tail as a softer, older signal.
+- **`lead_auto_tagged_negative` -> Not interested, company untouched.**
+  Marks the person/enrollment only (`contact_status = Replied - negative`,
+  `interest_status = Not interested`, `outcome = Replied - negative`) — the
+  same posture as Instantly's `lead_not_interested`: the account keeps
+  running, only this person is marked.
+- **`campaign_completed` -> close + 14-day cooldown.** Routed through the
+  SAME shared `apply_event`/`_campaign_completed` helper the Instantly path
+  uses (`handle_heyreach`'s early return for this one event, resolving its
+  own enrollment/company off the person found by LinkedIn profile or
+  email) — HeyReach and Smartlead/Instantly can never drift on what
+  "closed" means. This is the NORMAL close for a LinkedIn row; `sweep_
+  completed.py` (part (d), below) is the straggler net for the two cases
+  this event never fires for.
+- **`source=heyreach` is token-only forever — HeyReach signs nothing.**
+  Confirmed against HeyReach's own Help Center and three independent
+  receiver integrations (research §5d): no signing header, no HMAC, on any
+  delivery, ever. The `?k=<WEBHOOK_SECRET>` URL token at the Vercel proxy
+  (`tools/web-uploader/api/webhook.ts`) is the only real gate, permanently
+  — not a stopgap waiting for HeyReach to add signing, the way Smartlead's
+  unsigned window is. `HeyReachProvider.verify_webhook` always returns
+  `True` to reflect exactly this: there is nothing for it to check.
+
+### (b) `fleet seats` — the LinkedIn seat report
+
+`python3 -m tools.ingest.fleet seats [--label NAME]` (read-only, no
+`--apply` anywhere on this subcommand). One synthetic ledger row
+(`seat_quorum`) carrying the overall go/no-go fact, then one row per seat
+the vendor returned.
+
+- **`MIN_LINKEDIN_SEATS = 2`** — Luka and Mahan, both connected, per
+  decisions.md 2026-09-16 18:16. **`LINKEDIN_DAILY_LIMIT_PER_SEAT = 40`** —
+  Luka's accepted rate against HeyReach's own 200-per-seat-per-week hard
+  cap and its 25-per-day warm recommendation (both seats are cold; the risk
+  is recorded and accepted, not re-litigated by this code). Used only when
+  HeyReach itself exposes no per-seat numeric limit on the account object
+  (the normal case today, research §2b) — a real vendor limit, when one
+  exists, always wins (`row["limit_source"] == "vendor"` vs `"ours"`).
+- **Three closed stop codes** (`reasons.FLEET_REASONS['seats']`), kept
+  deliberately apart:
+  - `prep:seat_missing` — the seat list WAS read, but fewer than
+    `MIN_LINKEDIN_SEATS` usable (connected) seats came back. The quorum
+    stop: "we counted, and it isn't enough."
+  - `prep:seat_disconnected` — this one seat's own auth reads unhealthy.
+  - `prep:seat_unreadable` — the seat list itself could not be read at all
+    (the vendor call raised). Says nothing about how many seats exist —
+    it says the question couldn't even be asked. Collapsing this into
+    `prep:seat_missing` would hide exactly the 2026-09-16 contradiction
+    below.
+- **Three informational flags** (`reasons.FLEET_FLAGS['seats']`), never
+  change a row's fate: `prep:seat_over_limit` (today's sends already hit
+  the seat's daily limit), `prep:seat_limit_assumed` (no vendor limit
+  exposed, `LINKEDIN_DAILY_LIMIT_PER_SEAT` used instead), `prep:seat_stats_unavailable`
+  (today's sends could not be read — `/stats/GetOverallStats` needs
+  `campaignIds`, so a workspace with zero HeyReach campaigns yet reports
+  this on every seat, expected before WPL3's `--apply` runs).
+- **The live 2026-09-16 gotcha, baked into `prep:seat_missing`'s own detail
+  text so it survives independent of this file:** `li_account/GetAll`
+  returned **0** seats while seat `210622` (Luka's) was demonstrably still
+  attributed as the sender on the live campaign and visible in the inbox,
+  `authIsValid: true` (research §3/§8). **Cross-check the HeyReach UI's
+  LinkedIn Accounts panel by hand before concluding the seats are actually
+  gone** — a zero count from this command may be the same API read gap,
+  not a real zero. `seat_rows`/`cmd_seats` never invent a seat to paper
+  over this; a real zero and an unreadable zero both surface honestly,
+  which is exactly why the two stop codes above stay separate.
+
+### (c) The cutover checklist's channel split
+
+`tools/ingest/cutover.py`'s `CHECKS` tuple is now channel-tagged —
+`('email', ...)`, `('linkedin', ...)`, or `('both', ...)` per row — ten
+original email/both items (`context/process/decisions.md` 2026-09-15/16)
+plus **five** LinkedIn items from `11-linkedin-heyreach.md` §4:
+
+1. LinkedIn seats connected (>= 2) — reads `fleet.cmd_seats`'s own summary.
+2. LinkedIn routing: 8/8 tab rows are one HeyReach campaign with an id in
+   column M — `campaign_reconcile --provider heyreach --routing-only`.
+3. HeyReach webhooks registered, including both auto-tag events, scoped to
+   every LinkedIn campaign id (not just the old Solar campaign 502268).
+4. Planner LinkedIn block present with today's P (the four ` LinkedIn`-
+   suffixed rows in the Outreach Planner sheet).
+5. LinkedIn go recorded in `loop-ledger.md` — a dated line containing
+   "linkedin go" and "recorded"; both the pilot row and the day's-quota row
+   match, so a single check reports every matching line, not just the
+   first.
+
+`python3 -m tools.ingest.cutover --channel linkedin` runs only the
+`linkedin`/`both` rows; `--channel email` the mirror; the default `all`
+runs every row. `report['go_by_channel']` breaks the single `go` boolean
+down to `{'email': ..., 'linkedin': ...}`, each computed only over the
+rows tagged that channel or `'both'` that actually ran this pass — a
+channel with no rows in the run reports `None`, never a false `True`. This
+is what lets the LinkedIn cutover read green while the email cutover stays
+blocked on Jay's mailboxes, and the reverse. `--selftest` (40 checks,
+re-run 2026-09-17, all passing) exercises the ledger/flag/`go_by_channel`
+plumbing against fake check functions, never the fifteen real live checks.
+Item 3's webhook-scope fixtures are now built directly off the real
+2026-09-16 post-prep webhook snapshot (`tools/ingest/runs/2026-09-16-
+heyreach-prep.json`) rather than derived from `REQUIRED_HEYREACH_WEBHOOK_
+EVENTS` itself — the old circular fixture agreed with the constant by
+construction and could never have caught either bug below.
+
+### (d) The 21-day LinkedIn sweep horizon
+
+`sweep_completed.py`'s straggler net for LinkedIn, covering only what
+`campaign_completed` (part (a), above) never fires for: a connection
+request nobody ever accepted (no acceptance, no messages, no completion —
+the lead just goes quiet) and a campaign that finishes without ever
+POSTing the event. Every OTHER LinkedIn row closes on the webhook, not
+this sweep.
+
+**Why a per-campaign duration is impossible for this channel, not just
+unbuilt.** Every email row's close depends on `sequence_duration_days`
+summing that campaign's own `Step.delay_after_days` — a 3-step podcast
+campaign is 8 days, a 1-step sales campaign is 0. HeyReach's sequence is a
+**branching tree** (`conditionalNode`/`unconditionalNode`,
+`context/research/heyreach-api-2026-09-16.md` §6: `CHECK_IS_CONNECTION` ->
+`CONNECTION_REQUEST` -> a `conditionalNode` on acceptance -> the MESSAGE
+chain), not this module's flat `Step` tuple, and a lead who never accepts
+the connection request never reaches messages 1–3 at all. There is no
+single "this campaign takes N days" number to read for a row that may
+never even enter the message chain — reading a HeyReach campaign's steps
+the way an email campaign's steps are read would answer a question that
+has no single answer for every lead.
+
+So `is_linkedin(enrollment)` (the `channel` select first, `heyreach_campaign_id`
+second — either alone is enough, so a legacy row written before the
+channel field existed is still judged as LinkedIn) branches `judge_enrollment`
+right after the `first_sent` check, BEFORE the `campaign_id`/`campaigns.get(...)`
+lookups: a LinkedIn row with no campaign id on any column still stops
+`sweep:no_campaign` (the same missing-fact reason an email row gets); a
+LinkedIn row with an id gets `duration_days = LINKEDIN_SEQUENCE_DAYS` (14)
+and `due = first_sent + LINKEDIN_HORIZON_DAYS` (21), judged against the
+same `due >= today` test every row uses. **`LINKEDIN_HORIZON_DAYS = 21`**
+is request + 3 + 7 + the 7-day reply window (`decisions.md` /
+`11-linkedin-heyreach.md` §1) — and, not by coincidence, HeyReach's own
+connection-request withdrawal window (`toBeWithdrawnAfterDays: 21`,
+research §6), so a still-pending request is never closed by this sweep
+before HeyReach itself gives up on it. A LinkedIn row can therefore never
+stop `sweep:campaign_unknown` — there is no campaign lookup on this path
+to fail.
+
+`_resolve_campaigns` skips the `heyreach_campaign_id` slug entirely (never
+added to `candidates`, so never a call, never even a dict key) — LinkedIn
+never needs a campaign read, so this sweep gains no dependency on
+`heyreach.py`'s own readiness (its test suite is not green as of
+2026-09-17) and spends zero calls resolving an id whose answer `judge_
+enrollment` would throw away regardless. `_SLUG_PROVIDER_NAME` still names
+`"heyreach"` for that slug (kept for shape — every slug this module knows
+about names a provider) and `_build_slug_providers` still tries to build
+one (successfully, now that `heyreach.py` exists and is registered in
+`provider._REGISTRY`) — but what it builds is never consulted, on purpose.
+No new reason codes: the sweep reuses the existing `sweep:*` vocabulary
+(`no_campaign`, `window_open`, `not_active`, `replied`, `not_sent`)
+unchanged — `reasons.py` is unit B's file and untouched here.

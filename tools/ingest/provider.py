@@ -182,16 +182,29 @@ def _smartlead(dry_run: bool, **kwargs) -> "SendingProvider":
     return SmartleadProvider(dry_run=dry_run, **kwargs)
 
 
+def _heyreach(dry_run: bool, **kwargs) -> "SendingProvider":
+    # Lazy import for the same reason `_instantly` and `_smartlead` are:
+    # heyreach.py imports THIS module for Account/Campaign/Event/Step/Variant.
+    from .heyreach import HeyReachProvider
+    return HeyReachProvider(dry_run=dry_run, **kwargs)
+
+
 # name -> constructor. A `{name: constructor}` registry, not a validated-
 # then-ignored name: PROVIDERS (the set of valid names) and the class each
 # one builds are the SAME mapping, so registering a provider and wiring its
 # constructor are one edit, not two that can drift apart — validating
 # `chosen` against a name list and then unconditionally building
 # `InstantlyProvider` regardless of which name passed is exactly the bug
-# this registry closes. Both "instantly" and "smartlead" build today.
+# this registry closes. "instantly", "smartlead" and "heyreach" all build
+# today.
+#
+# NOTE: `SENDING_PROVIDER` stays `smartlead`. HeyReach is never selected by
+# this env var — LinkedIn is selected PER CAMPAIGN ROW by the Campaigns
+# tab's column L `channel` (WPL2's dispatch work), not an env flip.
 _REGISTRY: dict[str, Callable[..., SendingProvider]] = {
     "instantly": _instantly,
     "smartlead": _smartlead,
+    "heyreach": _heyreach,
 }
 
 PROVIDERS = tuple(_REGISTRY)

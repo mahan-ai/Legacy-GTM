@@ -1,0 +1,34 @@
+{
+  "_note": "Synthetic. li_account/GetAll returned {\"totalCount\":0,\"items\":[]} live on 2026-09-16 (context/research/heyreach-api-2026-09-16.md sections 3 and 8) despite seat 210622 being real and authIsValid; decisions.md's 2026-09-16 18:16 entry says both Luka's and Mahan's seats are connected today for the LinkedIn go-live, so this fixture stands in for that two-seat state to exercise assemble_campaign's and accounts()'s non-empty path. Field names are verbatim from the doc's section 2b schema list (id, emailAddress, firstName, lastName, profileUrl, authIsValid, isValidNavigator, isValidRecruiter, the cooldown flags); ids/emails match the WPL4 seat-report fixture (tools/ingest/fixtures/wpl4-heyreach-seats.json) for cross-package consistency; the values themselves were not observed live.",
+  "totalCount": 2,
+  "items": [
+    {
+      "id": 210622,
+      "emailAddress": "lukaericba@gmail.com",
+      "firstName": "Luka",
+      "lastName": "Eri\u0107",
+      "profileUrl": "https://www.linkedin.com/in/lukaeric",
+      "authIsValid": true,
+      "isValidNavigator": false,
+      "isValidRecruiter": false,
+      "searchCooldown": false,
+      "connectionRequestCooldown": false,
+      "connectionNoteCooldown": false,
+      "inMailCooldown": false
+    },
+    {
+      "id": 210999,
+      "emailAddress": "mahan@naironai.com",
+      "firstName": "Mahan",
+      "lastName": "",
+      "profileUrl": "https://www.linkedin.com/in/mahan",
+      "authIsValid": true,
+      "isValidNavigator": false,
+      "isValidRecruiter": false,
+      "searchCooldown": false,
+      "connectionRequestCooldown": false,
+      "connectionNoteCooldown": false,
+      "inMailCooldown": false
+    }
+  ]
+}

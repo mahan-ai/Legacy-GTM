@@ -1,0 +1,31 @@
+{
+  "_note": "The live POST /campaign/GetAll body, research §8 (context/research/heyreach-api-2026-09-16.md), 2026-09-16 — the account's real two campaigns, not the synthetic pagination stubs (campaign_get_all_page1.json / campaign_get_all_page2.json) used only to prove the offset/limit-100 paging mechanism.",
+  "totalCount": 2,
+  "items": [
+    {
+      "id": 502268,
+      "name": "Solar Outreach | LinkedIn | MJ",
+      "status": "FAILED",
+      "campaignAccountIds": [
+        210622
+      ],
+      "linkedInUserListId": 784684,
+      "organizationUnitId": 141328,
+      "progressStats": {
+        "connectionsSent": 234,
+        "connectionsAccepted": 12,
+        "messagesSent": 21,
+        "totalReplies": 3,
+        "totalUsersFailed": 69
+      }
+    },
+    {
+      "id": 476623,
+      "name": "Luka - LinkedIn Outreach",
+      "status": "DRAFT",
+      "campaignAccountIds": [],
+      "linkedInUserListId": null,
+      "organizationUnitId": 141328
+    }
+  ]
+}

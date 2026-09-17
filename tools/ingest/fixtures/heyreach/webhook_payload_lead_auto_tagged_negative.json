@@ -1,0 +1,32 @@
+{
+  "_note": "Adapted from the same verbatim message_sent shape (section 5 of context/research/heyreach-api-2026-09-16.md) with event_type= lead_auto_tagged_negative per that section's documented event-type list and tools/ingest/docs/heyreach-notes.md's 'HeyReach auto-tags reply sentiment' finding; no verbatim example of this specific event's payload is printed in any source checked.",
+  "event_type": "lead_auto_tagged_negative",
+  "correlation_id": "a1b2-negative-...",
+  "timestamp": "2026-07-02T08:00:00.000Z",
+  "sender": {
+    "profile_url": "https://www.linkedin.com/in/lukaeric",
+    "full_name": "Luka Eri\u0107",
+    "email_address": "lukaericba@gmail.com"
+  },
+  "lead": {
+    "profile_url": "https://www.linkedin.com/in/lead-name",
+    "full_name": "Lead Name",
+    "email_address": "lead@company.com",
+    "company_name": "Company, Inc.",
+    "position": "Regional Manager"
+  },
+  "campaign": {
+    "id": 502991,
+    "name": "li/mentorship/L4/Owner/note"
+  },
+  "recent_messages": [
+    {
+      "message": "Not interested right now",
+      "creation_time": "2026-07-02T08:00:00.000Z",
+      "is_reply": true
+    }
+  ],
+  "tags": [
+    "Not interested"
+  ]
+}

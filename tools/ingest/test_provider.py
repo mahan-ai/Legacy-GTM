@@ -225,6 +225,20 @@ def test_factory_builds_smartlead():
     check("smartlead builds -> SmartleadProvider", isinstance(p, SmartleadProvider), True)
 
 
+def test_factory_builds_heyreach():
+    # The third registered provider, WPL1: it builds, it is a
+    # HeyReachProvider, and dry_run carries through exactly like every
+    # other provider name. api_key="" explicitly on every call — a fake key
+    # falling back to a real HEYREACH_API_KEY in the shell would break the
+    # no-network isolation this whole module depends on.
+    from .heyreach import HeyReachProvider
+    p = provider_get(dry_run=True, name="heyreach", api_key="")
+    check("heyreach builds -> name", p.name, "heyreach")
+    check("heyreach builds -> dry_run", p.dry_run, True)
+    check("heyreach builds -> HeyReachProvider", isinstance(p, HeyReachProvider), True)
+    check("heyreach registered in PROVIDERS", "heyreach" in PROVIDERS, True)
+
+
 def test_factory_name_beats_env(monkeypatch=None):
     import os
     from .smartlead import SmartleadProvider
@@ -682,6 +696,19 @@ def test_instantly_provider_implements_every_protocol_method():
         check(f"InstantlyProvider has attribute {attr}", hasattr(p, attr), True)
 
 
+def test_heyreach_provider_implements_every_protocol_method():
+    from .heyreach import HeyReachProvider
+    p = HeyReachProvider(api_key="", dry_run=True)
+    for method in ("campaign", "campaigns", "create_campaign", "rename_campaign",
+                  "update_campaign", "activate", "set_sequence", "accounts",
+                  "assign_accounts", "add_lead", "campaigns_holding", "pause_lead",
+                  "unsubscribe_lead", "analytics", "lead_cap", "verify_webhook",
+                  "normalise_event"):
+        check(f"HeyReachProvider has {method}()", hasattr(p, method) and callable(getattr(p, method)), True)
+    for attr in ("name", "api_key", "dry_run", "pushes_skipped", "reactivations"):
+        check(f"HeyReachProvider has attribute {attr}", hasattr(p, attr), True)
+
+
 def test_provider_module_touches_no_network():
     # Sanity check that provider.py itself has no urllib/socket import at
     # all — the module docstring's promise, made mechanically checkable.
@@ -904,12 +931,15 @@ def test_events_vocab_exact_order_and_reexport_identity():
 
 def test_factory1_selection_and_refusal():
     import os
-    # PROV-2: the registry is exactly these two names, in this order — the
+    # PROV-2: the registry is exactly these three names, in this order — the
     # same tuple every ProviderError message is built from, and the exact
-    # thing that keeps a third silently-added provider from going unnoticed
-    # by this suite.
-    check("PROV-2 PROVIDERS is exactly (instantly, smartlead)", PROVIDERS,
-          ("instantly", "smartlead"))
+    # thing that keeps a fourth silently-added provider from going unnoticed
+    # by this suite. Updated for WPL1: "heyreach" joins the registry, never
+    # selected by SENDING_PROVIDER itself (that stays "smartlead" — LinkedIn
+    # is chosen per campaign row), but present so provider.get(name="heyreach")
+    # resolves and test_factory_builds_heyreach's PROVIDERS check holds.
+    check("PROV-2 PROVIDERS is exactly (instantly, smartlead, heyreach)", PROVIDERS,
+          ("instantly", "smartlead", "heyreach"))
     saved = os.environ.get("SENDING_PROVIDER")
     had = "SENDING_PROVIDER" in os.environ
     try:
@@ -1000,6 +1030,7 @@ TESTS = (
     test_factory_reads_env_var,
     test_factory_refuses_unknown_provider,
     test_factory_builds_smartlead,
+    test_factory_builds_heyreach,
     test_factory_name_beats_env,
     test_keyless_provider_short_circuits,
     test_instantly_alias_still_works,
@@ -1036,6 +1067,7 @@ TESTS = (
     test_lead_cap_arithmetic_no_key_returns_none,
     test_lead_cap_shares_workspace_lead_cap_constant,
     test_instantly_provider_implements_every_protocol_method,
+    test_heyreach_provider_implements_every_protocol_method,
     test_provider_module_touches_no_network,
     test_camp1_recorded_campaign,
     test_camp2_live_shape_campaign,
