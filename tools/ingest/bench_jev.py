@@ -82,7 +82,10 @@ def sample_attio(attio: Attio, n: int) -> list[dict]:
     the seniority / role_type Attio already stores — the production
     regex-then-model path, not a fixture."""
     body = {"limit": min(max(n * 4, 50), 200),
-            "filter": {"job_title": {"$not_empty": True}}}
+            "filter": {"$and": [
+                {"job_title": {"$not_empty": True}},
+                {"seniority": {"$not_empty": True}},
+            ]}}
     try:
         page = attio._request("POST", "/objects/people/records/query", body)["data"]
     except AttioError:
@@ -142,16 +145,19 @@ def _agree(got, want) -> bool | None:
 
 
 def run_classify(rows: list[dict], *, use_jev: bool, use_openrouter: bool) -> dict:
-    titles = [r["job_title"] for r in rows]
+    # Existing path: regex first, model only on the tail. Sending the
+    # regex-complete titles to a model would be paying for an answer the
+    # table already has — the thing this pipeline is built not to do.
+    tail_titles = [r["job_title"] for r in rows if not r["regex_complete"]]
     existing, existing_s = {}, 0.0
-    if use_openrouter:
-        existing, existing_s = _timed(llm.classify_titles, titles)
+    if use_openrouter and tail_titles:
+        existing, existing_s = _timed(llm.classify_titles, tail_titles)
     jev_got, jev_s = {}, 0.0
     jev_skip = None
     if use_jev:
-        if jev.available():
-            jev_got, jev_s = _timed(jev.classify_titles, titles)
-        else:
+        if jev.available() and tail_titles:
+            jev_got, jev_s = _timed(jev.classify_titles, tail_titles)
+        elif not jev.available():
             jev_skip = "no_api_key: TYPESAFE_API_KEY not set"
 
     per = []
@@ -173,6 +179,8 @@ def run_classify(rows: list[dict], *, use_jev: bool, use_openrouter: bool) -> di
         "openrouter_type_error": 0,
         "compared_seniority": 0,
         "compared_role": 0,
+        "tail_compared_seniority": 0,
+        "tail_compared_role": 0,
         "openrouter_seconds": existing_s,
         "jev_seconds": jev_s,
         "jev_skipped": jev_skip,
@@ -188,40 +196,44 @@ def run_classify(rows: list[dict], *, use_jev: bool, use_openrouter: bool) -> di
             stats["regex_complete"] += 1
         else:
             stats["tail"] += 1
-        if or_c and (or_c.seniority or or_c.role_type):
-            stats["openrouter_resolved"] += 1
-        else:
-            stats["openrouter_blank"] += 1
-        if jv_c and (jv_c.seniority or jv_c.role_type):
-            stats["jev_resolved"] += 1
-        else:
-            stats["jev_blank"] += 1
-        if or_c and or_c.seniority and or_c.seniority not in SENIORITY:
-            stats["openrouter_type_error"] += 1
-        if or_c and or_c.role_type and or_c.role_type not in ROLE_TYPE:
-            stats["openrouter_type_error"] += 1
-        if jv_c and jv_c.seniority and jv_c.seniority not in SENIORITY:
-            stats["jev_type_error"] += 1
-        if jv_c and jv_c.role_type and jv_c.role_type not in ROLE_TYPE:
-            stats["jev_type_error"] += 1
+            if or_c and (or_c.seniority or or_c.role_type):
+                stats["openrouter_resolved"] += 1
+            else:
+                stats["openrouter_blank"] += 1
+            if jv_c and (jv_c.seniority or jv_c.role_type):
+                stats["jev_resolved"] += 1
+            else:
+                stats["jev_blank"] += 1
+            if or_c and or_c.seniority and or_c.seniority not in SENIORITY:
+                stats["openrouter_type_error"] += 1
+            if or_c and or_c.role_type and or_c.role_type not in ROLE_TYPE:
+                stats["openrouter_type_error"] += 1
+            if jv_c and jv_c.seniority and jv_c.seniority not in SENIORITY:
+                stats["jev_type_error"] += 1
+            if jv_c and jv_c.role_type and jv_c.role_type not in ROLE_TYPE:
+                stats["jev_type_error"] += 1
 
         want_s, want_r = row["attio_seniority"], row["attio_role_type"]
         if want_s:
             stats["compared_seniority"] += 1
             if _agree(row["regex_seniority"], want_s):
                 stats["regex_seniority_agree"] += 1
-            if or_c and _agree(or_c.seniority, want_s):
-                stats["openrouter_seniority_agree"] += 1
-            if jv_c and _agree(jv_c.seniority, want_s):
-                stats["jev_seniority_agree"] += 1
+            if not row["regex_complete"]:
+                stats["tail_compared_seniority"] += 1
+                if or_c and _agree(or_c.seniority, want_s):
+                    stats["openrouter_seniority_agree"] += 1
+                if jv_c and _agree(jv_c.seniority, want_s):
+                    stats["jev_seniority_agree"] += 1
         if want_r:
             stats["compared_role"] += 1
             if _agree(row["regex_role_type"], want_r):
                 stats["regex_role_agree"] += 1
-            if or_c and _agree(or_c.role_type, want_r):
-                stats["openrouter_role_agree"] += 1
-            if jv_c and _agree(jv_c.role_type, want_r):
-                stats["jev_role_agree"] += 1
+            if not row["regex_complete"]:
+                stats["tail_compared_role"] += 1
+                if or_c and _agree(or_c.role_type, want_r):
+                    stats["openrouter_role_agree"] += 1
+                if jv_c and _agree(jv_c.role_type, want_r):
+                    stats["jev_role_agree"] += 1
 
         per.append({
             "record_id": row["record_id"],
@@ -283,16 +295,18 @@ def run_identify(run_dir: str, *, use_jev: bool) -> dict:
         meta = got.get("_jev") or {}
         stats["jev_seconds"] += meta.get("seconds") or 0
         stats["jev_usd"] += meta.get("usd") or 0
-        if meta.get("skipped"):
+        skipped = bool(meta.get("skipped"))
+        if skipped:
             stats["jev_skipped"] += 1
-        if got.get("identity") in ("confirmed", "collision", "unknown"):
+        if got.get("identity") in ("confirmed", "collision", "unknown") and not skipped:
             stats["jev_schema_ok"] += 1
-        if got.get("identity") == truth.get("identity"):
-            stats["identity_agree"] += 1
-        if (got.get("artifact") or {}).get("kind") == (truth.get("artifact") or {}).get("kind"):
-            stats["kind_agree"] += 1
-        if got.get("title_matches") == truth.get("title_matches"):
-            stats["title_matches_agree"] += 1
+        if not skipped:
+            if got.get("identity") == truth.get("identity"):
+                stats["identity_agree"] += 1
+            if (got.get("artifact") or {}).get("kind") == (truth.get("artifact") or {}).get("kind"):
+                stats["kind_agree"] += 1
+            if got.get("title_matches") == truth.get("title_matches"):
+                stats["title_matches_agree"] += 1
         stats["rows"].append({
             "key": key,
             "truth_identity": truth.get("identity"),
@@ -359,22 +373,25 @@ def run_judge(run_dir: str, *, use_jev: bool) -> dict:
             stats["regex_clears_after_sonnet"] += 1
 
         jev_row = None
+        skipped = False
         if use_jev:
             others = [h for k2, h in zip(keys, batch_hooks) if k2 != key]
             jev_row = judge_mod.decide(key, entry, findings, batch_hooks=others)
             meta = jev_row.get("_jev") or {}
             stats["jev_seconds"] += meta.get("seconds") or 0
             stats["jev_usd"] += meta.get("usd") or 0
-            if meta.get("skipped"):
+            skipped = bool(meta.get("skipped"))
+            if skipped:
                 stats["jev_skipped"] += 1
-            if jev_row.get("verdict") in ("pass", "rewrite"):
-                stats["jev_schema_ok"] += 1
-            if jev_row.get("verdict") == "rewrite":
-                stats["jev_rewrite"] += 1
             else:
-                stats["jev_pass"] += 1
-            if jev_row.get("verdict") == truth.get("verdict"):
-                stats["verdict_agree"] += 1
+                if jev_row.get("verdict") in ("pass", "rewrite"):
+                    stats["jev_schema_ok"] += 1
+                if jev_row.get("verdict") == "rewrite":
+                    stats["jev_rewrite"] += 1
+                else:
+                    stats["jev_pass"] += 1
+                if jev_row.get("verdict") == truth.get("verdict"):
+                    stats["verdict_agree"] += 1
         stats["rows"].append({
             "key": key,
             "regex_codes": [f.code for f in findings],
@@ -395,42 +412,54 @@ def _print_classify(s: dict) -> None:
     print(f"classify  n={s['n']}  labeled={s.get('labeled', 0)}  "
           f"regex_complete={s['regex_complete']}  tail={s['tail']}")
     cs, cr = s["compared_seniority"] or 1, s["compared_role"] or 1
+    ts, tr = s.get("tail_compared_seniority") or 1, s.get("tail_compared_role") or 1
     print(f"  regex       seniority {s['regex_seniority_agree']}/{s['compared_seniority']}  "
           f"role {s['regex_role_agree']}/{s['compared_role']}")
-    print(f"  openrouter  resolved {s['openrouter_resolved']}  blank {s['openrouter_blank']}  "
-          f"type_err {s['openrouter_type_error']}  {s['openrouter_seconds']}s  "
-          f"seniority {s['openrouter_seniority_agree']}/{s['compared_seniority']}  "
-          f"role {s['openrouter_role_agree']}/{s['compared_role']}")
+    print(f"  openrouter  tail resolved {s['openrouter_resolved']}/{s['tail']}  "
+          f"blank {s['openrouter_blank']}  type_err {s['openrouter_type_error']}  "
+          f"{s['openrouter_seconds']}s  "
+          f"seniority {s['openrouter_seniority_agree']}/{s.get('tail_compared_seniority', 0)}  "
+          f"role {s['openrouter_role_agree']}/{s.get('tail_compared_role', 0)}")
     skip = f"  skipped={s['jev_skipped']}" if s["jev_skipped"] else ""
-    print(f"  jev         resolved {s['jev_resolved']}  blank {s['jev_blank']}  "
-          f"type_err {s['jev_type_error']}  {s['jev_seconds']}s{skip}  "
-          f"seniority {s['jev_seniority_agree']}/{s['compared_seniority']}  "
-          f"role {s['jev_role_agree']}/{s['compared_role']}")
-    print(f"  rates       regex sen {s['regex_seniority_agree']/cs:.0%}  "
-          f"or sen {s['openrouter_seniority_agree']/cs:.0%}  "
-          f"jev sen {s['jev_seniority_agree']/cs:.0%}")
+    print(f"  jev         tail resolved {s['jev_resolved']}/{s['tail']}  "
+          f"blank {s['jev_blank']}  type_err {s['jev_type_error']}  "
+          f"{s['jev_seconds']}s{skip}  "
+          f"seniority {s['jev_seniority_agree']}/{s.get('tail_compared_seniority', 0)}  "
+          f"role {s['jev_role_agree']}/{s.get('tail_compared_role', 0)}")
+    print(f"  rates       regex sen {s['regex_seniority_agree']/cs:.0%} role {s['regex_role_agree']/cr:.0%}  "
+          f"or tail sen {s['openrouter_seniority_agree']/ts:.0%} role {s['openrouter_role_agree']/tr:.0%}")
 
 
 def _print_identify(s: dict) -> None:
-    n = s["n"] or 1
-    print(f"identify  n={s['n']}  identity_agree={s['identity_agree']}/{s['n']}  "
-          f"kind_agree={s['kind_agree']}/{s['n']}  "
-          f"title_matches_agree={s['title_matches_agree']}/{s['n']}")
+    compared = s["n"] - s["jev_skipped"]
+    denom = compared or 1
+    print(f"identify  n={s['n']}  compared={compared}  skipped={s['jev_skipped']}  "
+          f"identity_agree={s['identity_agree']}/{compared}  "
+          f"kind_agree={s['kind_agree']}/{compared}  "
+          f"title_matches_agree={s['title_matches_agree']}/{compared}")
     print(f"  schema  sonnet {s['sonnet_schema_ok']}/{s['n']}  "
-          f"jev {s['jev_schema_ok']}/{s['n']}  skipped {s['jev_skipped']}  "
+          f"jev {s['jev_schema_ok']}/{compared}  "
           f"{s['jev_seconds']}s  ${s['jev_usd']}")
-    print(f"  rates   identity {s['identity_agree']/n:.0%}  kind {s['kind_agree']/n:.0%}")
+    if compared:
+        print(f"  rates   identity {s['identity_agree']/denom:.0%}  kind {s['kind_agree']/denom:.0%}")
+    else:
+        print("  rates   n/a (Jev skipped — TYPESAFE_API_KEY not set)")
 
 
 def _print_judge(s: dict) -> None:
-    n = s["n"] or 1
+    compared = s["n"] - s["jev_skipped"]
+    denom = compared or 1
     print(f"judge     n={s['n']}  regex_findings={s['regex_findings']}  "
           f"sonnet rewrite/pass {s['sonnet_rewrite']}/{s['sonnet_pass']}  "
           f"jev rewrite/pass {s['jev_rewrite']}/{s['jev_pass']}")
-    print(f"  verdict_agree={s['verdict_agree']}/{s['n']}  "
+    print(f"  compared={compared}  skipped={s['jev_skipped']}  "
+          f"verdict_agree={s['verdict_agree']}/{compared}  "
           f"regex_clears_after_sonnet={s['regex_clears_after_sonnet']}  "
-          f"skipped {s['jev_skipped']}  {s['jev_seconds']}s  ${s['jev_usd']}")
-    print(f"  rates   verdict {s['verdict_agree']/n:.0%}")
+          f"{s['jev_seconds']}s  ${s['jev_usd']}")
+    if compared:
+        print(f"  rates   verdict {s['verdict_agree']/denom:.0%}")
+    else:
+        print("  rates   n/a (Jev skipped — TYPESAFE_API_KEY not set)")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -456,8 +485,8 @@ def main(argv: list[str] | None = None) -> int:
         "mock": False,
         "jev_available": jev.available(),
         "openrouter_available": llm.available(),
-        "jev_model": jev.model_name() if jev.available() else None,
-        "openrouter_model": llm.model_name() if llm.available() else None,
+        "jev_model": jev.DEFAULT_MODEL if jev.available() else None,
+        "openrouter_model": "openrouter" if llm.available() else None,
     }
 
     classify_rows: list[dict] = []
