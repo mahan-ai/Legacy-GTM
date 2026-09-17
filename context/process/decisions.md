@@ -170,3 +170,14 @@ the answer as given. These override anything older in the process files.
 
 - **Scope.** Internal use only, for Luka's network building; nothing from this repo is commercialised. First seat: Mahan's throwaway account (so a canary exists after all). 80 invites per seat per week accepted; the planner adapts (15 a day per seat: podcast 8, mentorship 7, content 15 on two seats).
 - **Method.** Every component is researched independently before design (nothing believed blindly), borrowing from the prior art where its licence allows (openclaw-unipile MIT, YALC MIT, printing-press budget module Apache 2.0). PRD at `context/process/12-linkedin-engine-prd.md` once the component notes under `context/research/linkedin-engine/` exist. Governor first, poll over webhook, dry run default, canary before any daily-driver seat.
+
+### 2026-09-17 15:43 · LinkedIn engine grill, batches 1 and 2 (Luka)
+
+- **D1** All three seats (Luka, Mahan, Mahan's throwaway) are on paid LinkedIn: note campaigns may run on any seat; the canary tests both variants.
+- **D2** Unipile API v2 (signed webhooks, scoped keys, retry-after); polling stays the source of truth.
+- **D3** Daily-driver seats connect by the cookie method with the proxy pinned to the human's country; one LinkedIn-visible session.
+- **D4** Password plus 2FA secret ("infinite login") may be stored for the throwaway seat only; never for a daily-driver seat.
+- **D5** A reply stops the sequence, pings Slack, and a human answers in LinkedIn; the engine never classifies sentiment; interest status is set by hand in Attio (which creates the task).
+- **D6/D7** No new Attio outcome (withdrawn rides in `step_reached`); add `provider_event_id` (text, create-only) on `linkedin_activities` for exact event dedupe.
+- **D8** The invitation note's hook is optional per campaign: the sequence definition carries `note_requires_hook` (true → a person without an approved hook is held before the request; false → fixed note text, hook only in message 1).
+- **D9/D10** Luka reviews note plus message 1 as one block for the note campaigns (re-cut so message 1 continues the note); two pre-approved variants per slot on sales and content.
