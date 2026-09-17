@@ -16,6 +16,7 @@ not replaced. Jev answers the tail those tables leave, and only that.
 
     python3 -m tools.ingest.bench_jev   # live comparison on real Attio /
                                         # finder / research data
+    # write-up + row CSVs: context/experiments/jev/
 """
 from __future__ import annotations
 
