@@ -30,6 +30,7 @@ off in the Campaigns tab until mailboxes land. Decisions: `decisions.md`,
 `li/content/L2/Manager/no-note`, `li/content/L2/Manager/note`.
 Sequence: connection request (no text, or a ≤280-character note) → message 1 on accept → message 2 after 3 days →
 message 3 after 7 days → end. Copy: `../strategy/linkedin-sequences-2026-09-16.md`, approved per campaign by Luka in the Google Doc.
+Fixed 2026-09-17: the connection request node's own accept-check wait (a separate number from the accept→message-1 gap above) defaults to `ACCEPT_CHECK_DAYS` = 7 days, overridable 1–30 per spec via `accept_wait_days` — a 1-day wait (this module's old default) silently ends the sequence for anyone who accepts later than that.
 
 ## 3 · Work packages (one wave, parallel)
 

@@ -47,10 +47,12 @@ conditional = "is connected"; `CONNECTION_REQUEST` conditional = "accepted";
 `MESSAGE` conditional = END (replied → stop), unconditional = continue. This
 module writes and reads the tree on exactly that reading:
 
-- root `CONNECTION_REQUEST` (`actionDelay` 0) — `conditionalNode` (accepted)
-  is the first `MESSAGE`, or a terminal `END` when there are no messages;
-  `unconditionalNode` (not accepted) is a terminal `END`, or
-  `VIEW_PROFILE → END` when `view_profile_on_no_accept`.
+- root `CONNECTION_REQUEST` (`actionDelay` = `seq.accept_wait_days`,
+  `ACCEPT_CHECK_DAYS` = 7 by default — NEVER 0; see that constant's own
+  comment for the accept-check bug a 0/1-day wait here causes) —
+  `conditionalNode` (accepted) is the first `MESSAGE`, or a terminal `END`
+  when there are no messages; `unconditionalNode` (not accepted) is a
+  terminal `END`, or `VIEW_PROFILE → END` when `view_profile_on_no_accept`.
 - each `MESSAGE` — `conditionalNode` is a terminal `END` (a reply stops the
   sequence); `unconditionalNode` is the next `MESSAGE`, or a terminal `END`
   after the last one.
@@ -62,6 +64,25 @@ message, skipping `VIEW_PROFILE`/`CHECK_IS_CONNECTION` nodes it meets along
 the way, stopping at `END` or a null child. This reading is UNVERIFIED
 against a live write — `--smoke`'s q4/q5 is the thing that actually proves
 it, and a mismatch there is a hard smoke failure, not a soft one.
+
+**The accept-check delay bug, fixed 2026-09-17** (finding sourced from
+HeyReach's own help centre,
+`context/research/linkedin-outreach-alternatives-2026-09-17.md`, "Two
+design bugs to fix regardless of vendor"): the root `CONNECTION_REQUEST`
+node's `actionDelay` is not only "wait before sending the request" — it
+is also the wait HeyReach's own engine gives the conditional branch
+before it checks whether the request was accepted. This module always
+wrote `0` here (the first element `to_heyreach_delays` always produces),
+so HeyReach checked immediately and routed everyone who accepted even a
+moment later down the unconditional (not-accepted) branch, silently
+ending their sequence. `ACCEPT_CHECK_DAYS = 7` is now the default
+(HeyReach advises 7-12 days), `LinkedInSequence.accept_wait_days` is the
+per-spec override (bounded 1..30 by `_check_accept_wait`), and
+`_flatten_for_compare` reports it as its own tuple element — never folded
+into `request_delay_after_days` (the SEPARATE accept -> message-1 wait)
+or into any message's own delay — so `set_sequence`'s read-back check,
+and `_flatten_for_compare`'s own callers, can never mistake one for the
+other.
 
 ## LinkedIn has no BCC, no unsubscribe header, no per-seat numeric limit
 
@@ -135,6 +156,29 @@ HEYREACH_NAME_MAX = 50
 # instructions, the STRICTER number wins until Luka resolves the
 # discrepancy — see the module docstring's open issue.
 CONNECTION_NOTE_MAX = 280
+
+# The accept-check delay bug (HeyReach's help centre, via
+# `context/research/linkedin-outreach-alternatives-2026-09-17.md`, "Two
+# design bugs to fix regardless of vendor"): the CONNECTION_REQUEST node's
+# own `actionDelay` doubles as the wait before its conditional branch
+# checks "was this accepted?" — it is not merely "wait before sending the
+# request" the way every other node's `actionDelay` reads. Before this
+# fix `build_sequence_tree` always wrote `0` here (the first element
+# `to_heyreach_delays` always produces), so HeyReach checked acceptance
+# immediately and pushed EVERYONE who accepted even a moment later down
+# the unconditional (not-accepted) branch, ending their sequence despite
+# having said yes. HeyReach advises 7-12 days; `ACCEPT_CHECK_DAYS = 7` is
+# the default, `LinkedInSequence.accept_wait_days` the per-spec override,
+# bounded `ACCEPT_WAIT_MIN`..`ACCEPT_WAIT_MAX` by `_check_accept_wait`.
+# This is a DIFFERENT number from `request_delay_after_days` (the wait
+# between an ACCEPTED connection and message 1) — the two live on
+# different wire nodes (the root CONNECTION_REQUEST's own `actionDelay`
+# vs the first MESSAGE node's `actionDelay`) and must never be conflated,
+# on the wire or in this module's own compare helpers
+# (`_flatten_for_compare` reports them as two separate tuple elements).
+ACCEPT_CHECK_DAYS = 7
+ACCEPT_WAIT_MIN = 1
+ACCEPT_WAIT_MAX = 30
 
 # AddLeadsToCampaignV2's documented per-call cap.
 LEAD_BATCH_MAX = 100
@@ -252,10 +296,10 @@ class HeyReachError(RuntimeError):
 class HeyReachSequenceMismatch(HeyReachError):
     """`set_sequence`'s read-back compare did not match what was sent —
     design risk #1 for this package (the tree write shape is UNVERIFIED).
-    `.sent` and `.read_back` are both the flattened `(note, delay,
-    (body, delay)...)` tuples `_flatten_for_compare` produces, never the
-    raw trees, so a caller can print a meaningful diff without re-deriving
-    the flattening itself."""
+    `.sent` and `.read_back` are both the flattened `(note,
+    accept_wait_days, request_delay_after_days, (body, delay)...)` tuples
+    `_flatten_for_compare` produces, never the raw trees, so a caller can
+    print a meaningful diff without re-deriving the flattening itself."""
 
     def __init__(self, sent, read_back) -> None:
         self.sent = sent
@@ -299,6 +343,19 @@ class LinkedInSequence:
 
     `request_delay_after_days` — days between an accept and message 1.
 
+    `accept_wait_days` — days the CONNECTION_REQUEST node waits before its
+    own conditional branch checks "was this accepted?" — a DIFFERENT
+    number from `request_delay_after_days` above, which only governs the
+    accept -> message-1 gap once acceptance is already detected. Defaults
+    to `ACCEPT_CHECK_DAYS` (7); `build_sequence_tree` refuses anything
+    outside `ACCEPT_WAIT_MIN`..`ACCEPT_WAIT_MAX` (1..30) via
+    `_check_accept_wait` — see the module constant's own comment for the
+    bug this exists to prevent. Like `view_profile_on_no_accept` below,
+    this field has no representation in the flat `Step` tuple and is
+    therefore lost (reset to the `ACCEPT_CHECK_DAYS` default) on a
+    `steps_from_sequence` → `sequence_from_steps` round trip — a known,
+    documented lossy edge, not a bug.
+
     `view_profile_on_no_accept` — whether the "not accepted" branch views
     the profile before ending, instead of ending immediately. This field
     has no representation in the flat `Step` tuple and is therefore lost
@@ -309,6 +366,7 @@ class LinkedInSequence:
     note: str = ""
     messages: tuple[Step, ...] = ()
     request_delay_after_days: int = 0
+    accept_wait_days: int = ACCEPT_CHECK_DAYS
     view_profile_on_no_accept: bool = False
 
 
@@ -318,6 +376,21 @@ def _check_note(note: str) -> None:
             f"connection note is {len(note)} characters, over the "
             f"{CONNECTION_NOTE_MAX}-character cap — copy is never truncated, "
             f"only refused"
+        )
+
+
+def _check_accept_wait(days: int) -> None:
+    """`ACCEPT_WAIT_MIN`..`ACCEPT_WAIT_MAX` (1..30), refused outside that
+    range — never clamped. A delay of 1 is exactly the bug this field
+    exists to prevent (HeyReach advises 7-12); a delay past 30 is refused
+    on the same "don't guess, refuse" posture as `_check_note`, not
+    because 30 is independently documented anywhere."""
+    if not (ACCEPT_WAIT_MIN <= days <= ACCEPT_WAIT_MAX):
+        raise HeyReachError(
+            f"accept_wait_days must be between {ACCEPT_WAIT_MIN} and "
+            f"{ACCEPT_WAIT_MAX} (HeyReach advises 7-12 days; got {days}) — "
+            f"a delay of 1 pushes anyone who accepts even a moment later "
+            f"down the not-accepted branch and ends their sequence"
         )
 
 
@@ -339,9 +412,13 @@ def sequence_from_steps(steps) -> LinkedInSequence:
     `steps[0]` is ALWAYS the connection request: `variants[0].body` is the
     note text (empty string = no-note) and its `delay_after_days` becomes
     `request_delay_after_days`. `steps[1:]` are the messages, in order,
-    unchanged. An empty `steps` returns an all-default `LinkedInSequence`
-    (no note, no messages) rather than raising — `set_sequence` may
-    legitimately be asked to clear a sequence to nothing."""
+    unchanged. `accept_wait_days` has no `Step` representation and always
+    comes back at its `ACCEPT_CHECK_DAYS` default here — the same
+    documented, lossy edge `view_profile_on_no_accept` already has on this
+    bridge, not a bug. An empty `steps` returns an all-default
+    `LinkedInSequence` (no note, no messages) rather than raising —
+    `set_sequence` may legitimately be asked to clear a sequence to
+    nothing."""
     steps = list(steps)
     if not steps:
         return LinkedInSequence()
@@ -360,10 +437,12 @@ def sequence_from_steps(steps) -> LinkedInSequence:
 
 def steps_from_sequence(seq: LinkedInSequence | None) -> tuple[Step, ...]:
     """The exact inverse of `sequence_from_steps`, except for
-    `view_profile_on_no_accept` — see `LinkedInSequence`'s docstring for
-    why that one field is a documented, deliberate loss. `None` returns
-    `()`, matching `assemble_campaign`'s convention for a campaign with no
-    readable sequence."""
+    `view_profile_on_no_accept` and `accept_wait_days` — see
+    `LinkedInSequence`'s docstring for why those two fields are a
+    documented, deliberate loss on this bridge (neither has a `Step`
+    slot to survive in). `None` returns `()`, matching
+    `assemble_campaign`'s convention for a campaign with no readable
+    sequence."""
     if seq is None:
         return ()
     request = Step(delay_after_days=seq.request_delay_after_days,
@@ -505,16 +584,25 @@ def build_sequence_tree(seq: LinkedInSequence) -> dict:
     "sequence tree" section for the branching decision this encodes.
 
     Every node carries `nodeType`, `actionDelay`, `actionDelayUnit: "DAY"`.
-    The root is a `CONNECTION_REQUEST` (`actionDelay` always 0 — the first
-    element `to_heyreach_delays` always produces); its `conditionalNode`
+    The root is a `CONNECTION_REQUEST` whose `actionDelay` is
+    `seq.accept_wait_days` (`ACCEPT_CHECK_DAYS` = 7 by default) — NOT the
+    `0` the first element of `to_heyreach_delays` would otherwise produce.
+    This is the accept-check wait, not a "wait before sending" delay: per
+    the module constant's own comment, HeyReach's root node uses this
+    same `actionDelay` to decide when its conditional branch checks
+    whether the request was accepted, and a too-short wait here pushes a
+    later-accepting lead down the unconditional branch and ends their
+    sequence regardless of the real acceptance. Its `conditionalNode`
     (accepted) is the first `MESSAGE`, or a terminal `END` with no
     messages at all; its `unconditionalNode` (not accepted) is a terminal
     `END`, or `VIEW_PROFILE -> END` when `view_profile_on_no_accept`. Each
     `MESSAGE`'s `actionDelay` is its BEFORE delay (the previous step's
-    `delay_after_days`, via `to_heyreach_delays`); its `conditionalNode` is
-    always a terminal `END` (a reply stops the sequence); its
-    `unconditionalNode` is the next `MESSAGE`, or a terminal `END` after
-    the last one.
+    `delay_after_days`, via `to_heyreach_delays` — message 1's own
+    `actionDelay` is `seq.request_delay_after_days`, the accept -> message-1
+    gap, a different number from the root's own `accept_wait_days`); its
+    `conditionalNode` is always a terminal `END` (a reply stops the
+    sequence); its `unconditionalNode` is the next `MESSAGE`, or a
+    terminal `END` after the last one.
 
     Every note/message body is run through `to_heyreach_tokens` right
     before it lands in `payload.messages`; `payload.fallbackMessage` is
@@ -527,10 +615,12 @@ def build_sequence_tree(seq: LinkedInSequence) -> dict:
     `CONNECTION_NOTE_MAX` is a cap on the copy as written, not on the
     HeyReach-side template string.
 
-    Raises `HeyReachError` on a note over `CONNECTION_NOTE_MAX`, on any
+    Raises `HeyReachError` on a note over `CONNECTION_NOTE_MAX`, on an
+    `accept_wait_days` outside `ACCEPT_WAIT_MIN`..`ACCEPT_WAIT_MAX`, on any
     message step carrying more than one enabled variant, or when the last
     message's `delay_after_days` is not 0 (the sequence-model invariant)."""
     _check_note(seq.note)
+    _check_accept_wait(seq.accept_wait_days)
     for step in seq.messages:
         _check_single_variant(step, where="build_sequence_tree")
     if seq.messages and seq.messages[-1].delay_after_days != 0:
@@ -571,7 +661,11 @@ def build_sequence_tree(seq: LinkedInSequence) -> dict:
     note = to_heyreach_tokens(seq.note)
     return {
         "nodeType": "CONNECTION_REQUEST",
-        "actionDelay": before_list[0],
+        # The accept-check wait, NEVER `before_list[0]` (which
+        # `to_heyreach_delays` always produces as a bare `0`) — see this
+        # function's own docstring and the `ACCEPT_CHECK_DAYS` module
+        # constant for why `0` here is a live bug, not a harmless default.
+        "actionDelay": seq.accept_wait_days,
         "actionDelayUnit": "DAY",
         "payload": {"messages": [note], "fallbackMessage": _fallback_text(note),
                     "toBeWithdrawnAfterDays": 21},
@@ -601,6 +695,16 @@ def read_sequence_tree(tree: dict | None) -> LinkedInSequence | None:
     half of the ONLY place the `{{token}}` <-> `{token}` rewrite happens
     (module docstring, "The sequence tree" section).
 
+    `accept_wait_days` is read directly off the root `CONNECTION_REQUEST`
+    node's OWN `actionDelay` — a separate read from the `before` list
+    below, which starts at a synthetic `0` that has never represented the
+    root's real wire value (see that list's own comment) and exists only
+    to recover `request_delay_after_days`/the message delays via
+    `from_heyreach_delays`. Conflating the two would silently make a
+    HeyReach-side normalisation of the accept-check wait invisible to
+    `_flatten_for_compare`'s own read-back check — the exact class of bug
+    that motivated splitting them.
+
     Returns `None` when no `CONNECTION_REQUEST` is found anywhere in the
     tree (including a bare `None`/`{}` input)."""
     node = tree
@@ -608,6 +712,8 @@ def read_sequence_tree(tree: dict | None) -> LinkedInSequence | None:
         node = node.get("unconditionalNode")
     if not isinstance(node, dict) or node.get("nodeType") != "CONNECTION_REQUEST":
         return None
+
+    accept_wait_days = _node_delay_days(node)
 
     payload = node.get("payload") or {}
     msgs = payload.get("messages") or []
@@ -619,6 +725,11 @@ def read_sequence_tree(tree: dict | None) -> LinkedInSequence | None:
     )
 
     texts: list[str] = []
+    # A synthetic placeholder, NOT the root node's own `actionDelay` (that
+    # value is `accept_wait_days`, read separately above) — this `0` only
+    # seeds `from_heyreach_delays`'s BEFORE-list convention so
+    # `request_delay_after_days`/the message delays fall out at the right
+    # offsets; it has never stood for a real wire value on this node.
     before: list[int] = [0]
     current = node.get("conditionalNode")
     while isinstance(current, dict):
@@ -644,29 +755,42 @@ def read_sequence_tree(tree: dict | None) -> LinkedInSequence | None:
     )
     return LinkedInSequence(note=note, messages=messages,
                             request_delay_after_days=request_delay_after_days,
+                            accept_wait_days=accept_wait_days,
                             view_profile_on_no_accept=view_profile_on_no_accept)
 
 
 def _flatten_for_compare(seq: LinkedInSequence) -> tuple:
     """PURE: the shape `set_sequence`'s read-back compare and
     `HeyReachSequenceMismatch.sent`/`.read_back` both use — note,
-    `request_delay_after_days`, then each message's `(body,
-    delay_after_days)` in order.
+    `accept_wait_days`, `request_delay_after_days`, then each message's
+    `(body, delay_after_days)` in order. Four elements, not three: a
+    caller comparing `.sent`/`.read_back` (or reading this tuple directly)
+    always finds the accept-check wait at index 1, on its own, never
+    merged into the message-delay tuple at index 3 — the exact confusion
+    this function's own contract exists to rule out (WPL5: "make sure the
+    reader/flattener reports the accept wait separately from message
+    delays").
 
-    `request_delay_after_days` (the accept -> message-1 wait) is compared
-    EXPLICITLY, not folded into message 1's own tuple — a prior version of
-    this docstring claimed it was "folded in implicitly", which was false:
-    `build_sequence_tree` writes it onto message 1's node `actionDelay`
-    (a wire field distinct from `messages[0].delay_after_days`, the wait
-    AFTER message 1), and `read_sequence_tree` recovers it onto
+    `accept_wait_days` (the root `CONNECTION_REQUEST` node's own
+    `actionDelay` — see `ACCEPT_CHECK_DAYS`'s module comment) and
+    `request_delay_after_days` (the accept -> message-1 wait) are BOTH
+    compared EXPLICITLY and separately, neither folded into message 1's
+    own tuple — a prior version of this docstring claimed
+    `request_delay_after_days` was "folded in implicitly", which was
+    false: `build_sequence_tree` writes it onto message 1's node
+    `actionDelay` (a wire field distinct from
+    `messages[0].delay_after_days`, the wait AFTER message 1), and
+    `read_sequence_tree` recovers it onto
     `LinkedInSequence.request_delay_after_days`, a field this tuple used to
-    never look at. Without it here, two sequences differing only in
+    never look at. Without either explicit element here, two sequences
+    differing only in `accept_wait_days` or only in
     `request_delay_after_days` flatten identically and a HeyReach-side
-    normalisation of exactly that delay passes `set_sequence`'s read-back
-    gate unnoticed — the one write shape (design risk #1) this comparison
+    normalisation of either delay passes `set_sequence`'s read-back gate
+    unnoticed — the one write shape (design risk #1) this comparison
     exists to police."""
     return (
         seq.note,
+        seq.accept_wait_days,
         seq.request_delay_after_days,
         tuple((s.variants[0].body if s.variants else "", s.delay_after_days)
              for s in seq.messages),

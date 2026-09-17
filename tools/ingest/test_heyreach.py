@@ -306,6 +306,13 @@ def test_read_sequence_tree_on_live_branching_tree():
           seq.messages[0].delay_after_days, 1)
     check("live sequence's note is empty (CONNECTION_REQUEST payload.messages[0] == '')",
           seq.note, "")
+    # This real, historic tree's own root CONNECTION_REQUEST carries
+    # `actionDelay: 0` — i.e. this campaign is live evidence of the exact
+    # accept-check-wait bug ACCEPT_CHECK_DAYS now fixes going forward
+    # (module docstring, "The accept-check delay bug"). `read_sequence_tree`
+    # reports it honestly rather than silently defaulting it to 7.
+    check("this live tree's own accept_wait_days really is 0 — the bug, not a guess",
+          seq.accept_wait_days, 0)
 
 
 def test_to_heyreach_delays_and_back():
@@ -397,6 +404,102 @@ def test_token_rewrite_double_to_single_and_back():
           back.messages[0].variants[0].body, "Hi {{first_name}}, {{outreach_hook}}")
 
 
+# ══════════════════════════════════════════════════════ accept-check wait
+
+# HeyReach's help centre (context/research/linkedin-outreach-alternatives-
+# 2026-09-17.md, "Two design bugs to fix regardless of vendor"): the root
+# CONNECTION_REQUEST node's own `actionDelay` is also the wait before its
+# conditional branch checks "was this accepted?" — a 1-day wait here (the
+# `0` this module always wrote before this fix) pushes anyone who accepts
+# even a moment later down the unconditional (not-accepted) branch and
+# ends their sequence. These tests pin the fix: `ACCEPT_CHECK_DAYS = 7`
+# default, a per-spec `accept_wait_days` override, refusal outside
+# 1..30, and that the accept wait survives a build/read round trip
+# WITHOUT being conflated with `request_delay_after_days` or any message
+# delay.
+
+def test_accept_wait_days_default_is_seven():
+    check("ACCEPT_CHECK_DAYS is 7", heyreach.ACCEPT_CHECK_DAYS, 7)
+    seq = _canonical_sequence()
+    check("LinkedInSequence() defaults accept_wait_days to ACCEPT_CHECK_DAYS",
+          seq.accept_wait_days, 7)
+    tree = build_sequence_tree(seq)
+    check("build_sequence_tree's root CONNECTION_REQUEST actionDelay is 7 "
+          "by default, never 0",
+          (tree["nodeType"], tree["actionDelay"]), ("CONNECTION_REQUEST", 7))
+
+
+def test_accept_wait_days_override_ten():
+    seq = LinkedInSequence(note=CANONICAL_NOTE, request_delay_after_days=0,
+                           messages=CANONICAL_MESSAGES, accept_wait_days=10,
+                           view_profile_on_no_accept=False)
+    tree = build_sequence_tree(seq)
+    check("an explicit accept_wait_days=10 lands on the root's own actionDelay",
+          (tree["nodeType"], tree["actionDelay"]), ("CONNECTION_REQUEST", 10))
+    # And it must not leak onto any other node's delay.
+    first_message = tree["conditionalNode"]
+    check("message 1's own actionDelay (request_delay_after_days) is untouched by "
+          "the accept_wait_days override",
+          first_message["actionDelay"], 0)
+
+
+def test_accept_wait_days_out_of_range_refused():
+    for bad in (0, -1, 31, 100):
+        seq = LinkedInSequence(note=CANONICAL_NOTE, request_delay_after_days=0,
+                               messages=CANONICAL_MESSAGES, accept_wait_days=bad,
+                               view_profile_on_no_accept=False)
+        try:
+            build_sequence_tree(seq)
+            FAILURES.append(f"build_sequence_tree should refuse accept_wait_days={bad}")
+        except HeyReachError:
+            pass
+    # The two boundary values HeyReach's own advice brackets (1..30) must
+    # NOT raise.
+    for ok in (1, 7, 12, 30):
+        seq = LinkedInSequence(note=CANONICAL_NOTE, request_delay_after_days=0,
+                               messages=CANONICAL_MESSAGES, accept_wait_days=ok,
+                               view_profile_on_no_accept=False)
+        build_sequence_tree(seq)  # must not raise
+
+
+def test_accept_wait_days_round_trip_preserves_both_delays():
+    # accept_wait_days=10 (the root's own accept-check wait) and a
+    # request_delay_after_days=2 (a DIFFERENT accept -> message-1 wait) at
+    # once, plus the canonical [3, 7, 0] message delays — the round trip
+    # must keep all of these distinct, never conflating the accept wait
+    # with either the request delay or a message delay.
+    seq = LinkedInSequence(note=CANONICAL_NOTE, request_delay_after_days=2,
+                           messages=CANONICAL_MESSAGES, accept_wait_days=10,
+                           view_profile_on_no_accept=False)
+    tree = build_sequence_tree(seq)
+    back = read_sequence_tree(tree)
+    check("round trip recovers accept_wait_days=10 unchanged",
+          back.accept_wait_days, 10)
+    check("round trip recovers request_delay_after_days=2 unchanged, "
+          "not conflated with accept_wait_days",
+          back.request_delay_after_days, 2)
+    check("round trip recovers the message delays [3, 7, 0] unchanged",
+          [m.delay_after_days for m in back.messages], [3, 7, 0])
+    check("read_sequence_tree(build_sequence_tree(seq)) == seq, in full",
+          back, seq)
+
+
+def test_accept_wait_days_read_off_the_real_wire_field():
+    # Direct wire-level check, independent of build_sequence_tree: a
+    # hand-built tree with a non-default root actionDelay must read back
+    # as accept_wait_days, not as request_delay_after_days or a message
+    # delay.
+    tree = json.loads(json.dumps(fx("sequence_built_4step.json")))
+    tree["actionDelay"] = 12
+    seq = read_sequence_tree(tree)
+    check("read_sequence_tree recovers a hand-set root actionDelay=12 as accept_wait_days",
+          seq.accept_wait_days, 12)
+    check("request_delay_after_days is untouched by that same edit",
+          seq.request_delay_after_days, 0)
+    check("message delays are untouched by that same edit",
+          [m.delay_after_days for m in seq.messages], [3, 7, 0])
+
+
 # ══════════════════════════════════════════════════════════════ step bridge
 
 def test_step_bridge_round_trips_canonical_spec():
@@ -450,17 +553,46 @@ def test_flatten_for_compare_includes_request_delay_after_days():
     # Confirmed finding: `_flatten_for_compare` only looked at `seq.note`
     # and `seq.messages`, so two sequences differing ONLY in
     # `request_delay_after_days` used to flatten identically — the exact
-    # gap this test pins shut.
+    # gap this test pins shut. The tuple shape is now
+    # `(note, accept_wait_days, request_delay_after_days, messages)` —
+    # `request_delay_after_days` rides at index 2, `accept_wait_days` at
+    # index 1, checked separately below.
     base = _canonical_sequence()
     changed = LinkedInSequence(note=base.note, messages=base.messages,
                                request_delay_after_days=5,
+                               accept_wait_days=base.accept_wait_days,
                                view_profile_on_no_accept=base.view_profile_on_no_accept)
     check("request_delay_after_days=0 vs =5 (note and messages identical) "
           "flatten to DIFFERENT tuples",
           _flatten_for_compare(base) == _flatten_for_compare(changed), False)
-    check("request_delay_after_days rides as its own element, not folded "
-          "into the first message's tuple",
-          _flatten_for_compare(changed)[1], 5)
+    check("request_delay_after_days rides as its own element (index 2), not "
+          "folded into the first message's tuple",
+          _flatten_for_compare(changed)[2], 5)
+    check("accept_wait_days is UNCHANGED between base and changed (only "
+          "request_delay_after_days differs)",
+          _flatten_for_compare(changed)[1], _flatten_for_compare(base)[1])
+
+
+def test_flatten_for_compare_includes_accept_wait_days_separately():
+    # The accept-check-delay counterpart of the test above: two sequences
+    # differing ONLY in `accept_wait_days` must flatten to different
+    # tuples, with the accept wait riding at its own index (1), never
+    # folded into `request_delay_after_days` (index 2) or any message's
+    # own delay (index 3).
+    base = _canonical_sequence()
+    changed = LinkedInSequence(note=base.note, messages=base.messages,
+                               request_delay_after_days=base.request_delay_after_days,
+                               accept_wait_days=10,
+                               view_profile_on_no_accept=base.view_profile_on_no_accept)
+    check("accept_wait_days=7 vs =10 (everything else identical) flatten "
+          "to DIFFERENT tuples",
+          _flatten_for_compare(base) == _flatten_for_compare(changed), False)
+    check("accept_wait_days rides as its own element (index 1)",
+          _flatten_for_compare(changed)[1], 10)
+    check("request_delay_after_days (index 2) is UNCHANGED between base and changed",
+          _flatten_for_compare(changed)[2], _flatten_for_compare(base)[2])
+    check("message delays (index 3) are UNCHANGED between base and changed",
+          _flatten_for_compare(changed)[3], _flatten_for_compare(base)[3])
 
 
 def test_set_sequence_catches_a_heyreach_side_request_delay_normalisation():
@@ -492,9 +624,15 @@ def test_set_sequence_catches_a_heyreach_side_request_delay_normalisation():
         FAILURES.append("set_sequence should raise HeyReachSequenceMismatch when "
                         "HeyReach normalises request_delay_after_days away")
     except HeyReachSequenceMismatch as e:
-        check("the mismatch is on request_delay_after_days, note/messages unchanged",
-              (e.sent[0] == e.read_back[0], e.sent[2] == e.read_back[2], e.sent[1] == e.read_back[1]),
-              (True, True, False))
+        # Tuple shape: (note, accept_wait_days, request_delay_after_days,
+        # messages). Only request_delay_after_days (index 2) moved — the
+        # root's own actionDelay (accept_wait_days, index 1) was never
+        # touched by this mutation, and must not be reported as mismatched.
+        check("the mismatch is on request_delay_after_days (index 2) only — "
+              "note, accept_wait_days and messages all still match",
+              (e.sent[0] == e.read_back[0], e.sent[1] == e.read_back[1],
+               e.sent[2] == e.read_back[2], e.sent[3] == e.read_back[3]),
+              (True, True, False, True))
 
 
 def test_set_sequence_pins_shape_only_after_read_back_passes_and_falls_through_on_mismatch():
@@ -1917,9 +2055,15 @@ TESTS = (
     test_last_message_delay_always_zero_from_reader,
     test_build_sequence_tree_refuses_multi_variant_message,
     test_token_rewrite_double_to_single_and_back,
+    test_accept_wait_days_default_is_seven,
+    test_accept_wait_days_override_ten,
+    test_accept_wait_days_out_of_range_refused,
+    test_accept_wait_days_round_trip_preserves_both_delays,
+    test_accept_wait_days_read_off_the_real_wire_field,
     test_step_bridge_round_trips_canonical_spec,
     test_set_sequence_accepts_steps_or_sequence_identically,
     test_flatten_for_compare_includes_request_delay_after_days,
+    test_flatten_for_compare_includes_accept_wait_days_separately,
     test_set_sequence_catches_a_heyreach_side_request_delay_normalisation,
     test_set_sequence_pins_shape_only_after_read_back_passes_and_falls_through_on_mismatch,
     test_lead_payload_keeps_profile_url_byte_for_byte,

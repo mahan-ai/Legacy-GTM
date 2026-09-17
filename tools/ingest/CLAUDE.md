@@ -3126,6 +3126,9 @@ this unit's file list, and are recorded here only because the doc drift
 and the exit-code question were the two parts of the previous gate failure
 this unit could actually act on.
 
+**Fixed 2026-09-17 — the accept-check delay bug (HeyReach's help centre, `context/research/linkedin-outreach-alternatives-2026-09-17.md`): the root CONNECTION_REQUEST node's own `actionDelay` always wrote `0`, so HeyReach checked "accepted?" immediately and ended the sequence for anyone who accepted even a moment later; `ACCEPT_CHECK_DAYS = 7` is now the default (HeyReach advises 7-12 days), with `LinkedInSequence.accept_wait_days` a per-spec override bounded 1..30, reported as its own element in `_flatten_for_compare` — never conflated with `request_delay_after_days` or a message delay.**
+`python3 -m tools.ingest.test_heyreach` is green: 68 checks (62 + 6 new, fixtures `sequence_built_4step*.json` updated to the new default); `campaign_reconcile --selftest`'s check-stage compare (`_sequence_mismatch`, which only ever inspects `Step`-tuple delays, never the root node's own wire `actionDelay`) is untouched by this fix and stays green at 370.
+
 ## LinkedIn through HeyReach (WPL4)
 
 Unit D's own section — the pieces units A/B/C built in this same wave
