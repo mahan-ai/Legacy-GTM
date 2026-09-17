@@ -19,6 +19,8 @@ should become), because the two are easy to confuse and the gap is the work.
 | 5 | Personalize | `05-personalize.md` | built (`tools/research`); discover blocked on Exa credits (`status-board.md` §5) |
 | 6 | Instantly, the dispatch | `06-instantly-dispatch.md` | built; sending runs on Smartlead through the provider layer since 2026-09-16, Instantly kept for history only (`status-board.md` §6, `10-smartlead-migration.md`) |
 | 8 | The whole loop, run end to end | `08-whole-loop-run.md` | the WP8 chain, funnel table, the go gate |
+| 12 | LinkedIn engine PRD | `12-linkedin-engine-prd.md` | our own sequencer on Unipile: safety model, governor, architecture, build plan; canary on Mahan's throwaway |
+| 11 | LinkedIn through HeyReach | `11-linkedin-heyreach.md` | the second channel on the same machine; HeyReach until the engine's canary passes |
 | 10 | Smartlead migration | `10-smartlead-migration.md` | provider layer, the six packages WP10–WP15, cutover checklist; sending runs on Smartlead from 2026-09-16 |
 | 9 | Operating the loop as an agent | `09-agent-operator.md` | how a Claude Code swarm runs the day: `workflows/daily-loop.js`, batches of 25 until the KPI |
 | 7 | Post-reply system | later | replies to humans, bounces, unsubscribes, deals |
