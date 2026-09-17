@@ -26,6 +26,7 @@ import tempfile
 from . import fleet
 from .fleet import (
     CREDENTIAL_COLUMNS,
+    DEFAULT_WARMUP_CONFIG,
     FLEET_REASONS,
     LINKEDIN_DAILY_LIMIT_PER_SEAT,
     REQUIRED_BCC,
@@ -45,6 +46,7 @@ from .fleet import (
     row_problem,
     safe_row,
     smartlead_pool,
+    smtp_type,
     warmup_ready,
 )
 from .provider import Account, Campaign
@@ -561,7 +563,7 @@ def test_credentials_body_uses_smartleads_documented_field_names():
     check("from_email carries the row's email", body["from_email"], "new1@nairon-pm.com")
     check("user_name carries the SMTP username", body["user_name"], "new1@nairon-pm.com")
     check("password carries the SMTP password", body["password"], "REDACTED-FIXTURE")
-    check("type is sent explicitly as SMTP", body["type"], "SMTP")
+    check("type is derived as SMTP for a non-Gmail/365 host", body["type"], "SMTP")
     check("no first_name key on the wire", "first_name" in body, False)
     check("no last_name key on the wire", "last_name" in body, False)
     check("no smtp_user key on the wire", "smtp_user" in body, False)
@@ -571,6 +573,49 @@ def test_credentials_body_uses_smartleads_documented_field_names():
     check("imap_host still rides through under its own name",
           body["imap_host"], "imap.nairon-pm.com")
     check("imap_port still rides through, cast to int", body["imap_port"], 993)
+    # Fixed 2026-09-18 — see test_connect_sends_warmup_fields_on_every_create
+    # for the live-failure regression this is unit-testing at the pure-
+    # function level: the 2026-09-17 pilot 400'd every mailbox on
+    # `"warmup_enabled" is required` because these fields were absent.
+    check("warmup_enabled defaults to True", body["warmup_enabled"], True)
+    check("total_warmup_per_day defaults to 20", body["total_warmup_per_day"], 20)
+    check("daily_rampup defaults to 2", body["daily_rampup"], 2)
+    check("daily_rampup is an int, not a bool", isinstance(body["daily_rampup"], bool), False)
+    check("reply_rate_percentage defaults to 30", body["reply_rate_percentage"], 30)
+
+
+# ---------------------------------------------------------------- 7c. type derivation + warm-up on save
+
+def test_smtp_type_derives_from_host():
+    # Verified 2026-09-18 against api.smartlead.ai/api-reference/
+    # email-accounts/add-smtp's "Configuration Examples": Gmail
+    # Configuration (smtp.gmail.com -> "GMAIL"), Outlook/Office 365
+    # Configuration (smtp.office365.com -> "OUTLOOK"), Custom SMTP
+    # Configuration (any other host -> "SMTP") — also the field's own
+    # documented valid-values list: GMAIL, OUTLOOK, SMTP.
+    check("Google Workspace host -> GMAIL", smtp_type("smtp.gmail.com"), "GMAIL")
+    check("Microsoft 365 host -> OUTLOOK", smtp_type("smtp.office365.com"), "OUTLOOK")
+    check("any other host -> SMTP", smtp_type("smtp.nairon-pm.com"), "SMTP")
+    check("case/whitespace-insensitive on the host",
+          smtp_type("  SMTP.GMAIL.COM  "), "GMAIL")
+    check("blank host -> SMTP (fails closed to the generic type)", smtp_type(""), "SMTP")
+
+
+def test_credentials_body_warmup_override_and_no_warmup():
+    row = {
+        "email": "a@nairon-pm.com", "first_name": "A", "last_name": "One",
+        "smtp_host": "smtp.nairon-pm.com", "smtp_port": "587",
+        "smtp_user": "a@nairon-pm.com", "smtp_password": "x",
+        "imap_host": "imap.nairon-pm.com", "imap_port": "993",
+        "imap_user": "a@nairon-pm.com", "imap_password": "x",
+    }
+    explicit = credentials_body(row, warmup=dict(DEFAULT_WARMUP_CONFIG))
+    check("an explicitly-passed warmup config rides through unchanged",
+          explicit["daily_rampup"], 2)
+    off = credentials_body(row, warmup={"warmup_enabled": False})
+    check("--no-warmup's body carries warmup_enabled: False", off["warmup_enabled"], False)
+    check("--no-warmup omits the other three warmup fields",
+          {"total_warmup_per_day", "daily_rampup", "reply_rate_percentage"} & set(off), set())
 
 
 def test_imap_mismatch_true_only_when_imap_creds_differ():
@@ -605,6 +650,68 @@ def test_connect_stops_a_row_whose_imap_credentials_differ():
     stops = [s for stage in report["stages"] for s in stage.get("stopped", [])]
     reasons = {s["reason"] for s in stops}
     check("the row stops fleet:imap_user_differs", "fleet:imap_user_differs" in reasons, True)
+
+
+def _save_bodies(recorder: "_Recorder") -> list[dict]:
+    """The `POST /email-accounts/save` calls that CREATE a mailbox — same
+    filter `cmd_connect`'s own `bcc`-only calls need excluding by, since
+    both hit the identical path."""
+    return [c[2] for c in recorder.calls
+            if c[0] == "POST" and c[1] == "/email-accounts/save" and "from_email" in (c[2] or {})]
+
+
+def test_connect_sends_warmup_fields_on_every_create():
+    # Regression for tools/ingest/runs/2026-09-17-pilot-connect-apply.json:
+    # Smartlead 400'd 13/13 mailboxes with `"warmup_enabled" is required`
+    # because `credentials_body` used to omit warmup fields from the
+    # `save` body entirely. Passes an explicit `config` (isolated from the
+    # real, checked-in `fleet_config.json`) for the same reason
+    # `test_warm_reapplies_config_even_when_already_warm` does.
+    recorder = _Recorder([])
+    provider = _provider(recorder)
+    config = {"warmup": dict(fleet.DEFAULT_WARMUP_CONFIG), "bcc": [REQUIRED_BCC],
+              "pool": {}, "schedule": {}}
+    with tempfile.TemporaryDirectory() as tmp:
+        code, report = cmd_connect(fpath("wp13-credentials-sample.csv"), apply_=True,
+                                   provider=provider, config=config, directory=tmp)
+        _record_stops(report)
+    check("connect run exits 0", code, 0)
+    bodies = _save_bodies(recorder)
+    check("at least one mailbox was created this run", len(bodies) > 0, True)
+    for body in bodies:
+        check(f"{body['from_email']} body carries warmup_enabled: True",
+              body.get("warmup_enabled"), True)
+        check(f"{body['from_email']} body's daily_rampup is the int 2",
+              body.get("daily_rampup"), 2)
+        check(f"{body['from_email']} body carries total_warmup_per_day: 20",
+              body.get("total_warmup_per_day"), 20)
+        check(f"{body['from_email']} body carries reply_rate_percentage: 30",
+              body.get("reply_rate_percentage"), 30)
+
+
+def test_connect_no_warmup_flag_sends_warmup_enabled_false_only():
+    # A vendor mailbox that arrives pre-warmed by the vendor's own tool —
+    # `--no-warmup` sends `warmup_enabled: False` alone, never the other
+    # three fields (context/research/smartlead-mailbox-connect-2026-09-17.
+    # md §4's double-warmup warning).
+    recorder = _Recorder([])
+    provider = _provider(recorder)
+    with tempfile.TemporaryDirectory() as tmp:
+        code, report = cmd_connect(fpath("wp13-credentials-sample.csv"), apply_=True,
+                                   provider=provider, directory=tmp, no_warmup=True)
+        _record_stops(report)
+    check("connect run exits 0", code, 0)
+    bodies = _save_bodies(recorder)
+    check("at least one mailbox was created this run", len(bodies) > 0, True)
+    for body in bodies:
+        check(f"{body['from_email']} body's warmup_enabled is False",
+              body.get("warmup_enabled"), False)
+        check(f"{body['from_email']} body has no total_warmup_per_day key",
+              "total_warmup_per_day" in body, False)
+        check(f"{body['from_email']} body has no daily_rampup key",
+              "daily_rampup" in body, False)
+        check(f"{body['from_email']} body has no reply_rate_percentage key",
+              "reply_rate_percentage" in body, False)
 
 
 def test_safe_row_redacts_credentials_body_output():
@@ -746,12 +853,21 @@ def test_warm_reapplies_config_even_when_already_warm():
     which, per the package's own fixtures, was every one of them. `cmd_warm`
     must now call `set_warmup` on every healthy mailbox regardless of
     `acct.warmed`, carrying the configured values, and still flag (not
-    skip) the ones that walked in already on."""
+    skip) the ones that walked in already on.
+
+    Passes an explicit `config` (built from `DEFAULT_WARMUP_CONFIG`, not
+    `load_config()`'s real read of the repo) so this test's expectation
+    never depends on whatever the checked-in `tools/ingest/fleet_config.
+    json` happens to say — that file is Jay/Luka's own tuning surface, not
+    a test fixture, and should stay free to diverge from the code default
+    without silently breaking this assertion."""
     accounts_raw = fx("wp13-warm-accounts.json")
     recorder = _Recorder(accounts_raw)
     provider = _provider(recorder)
+    config = {"warmup": dict(fleet.DEFAULT_WARMUP_CONFIG), "bcc": [REQUIRED_BCC],
+              "pool": {}, "schedule": {}}
     with tempfile.TemporaryDirectory() as tmp:
-        _, report = cmd_warm(apply_=True, provider=provider, directory=tmp)
+        _, report = cmd_warm(apply_=True, provider=provider, config=config, directory=tmp)
         _record_stops(report)
     warm_calls = [c for c in recorder.calls if c[0] == "POST" and c[1].endswith("/203/warmup")]
     check("already-warm account still gets ONE set_warmup call", len(warm_calls), 1)
@@ -1165,8 +1281,12 @@ TESTS = (
     test_no_secret_reaches_the_report_or_stdout,
     test_daily_limit_passed_through_only_when_present,
     test_credentials_body_uses_smartleads_documented_field_names,
+    test_smtp_type_derives_from_host,
+    test_credentials_body_warmup_override_and_no_warmup,
     test_imap_mismatch_true_only_when_imap_creds_differ,
     test_connect_stops_a_row_whose_imap_credentials_differ,
+    test_connect_sends_warmup_fields_on_every_create,
+    test_connect_no_warmup_flag_sends_warmup_enabled_false_only,
     test_safe_row_redacts_credentials_body_output,
     test_bcc_set_on_every_connected_account,
     test_connect_detects_unsafe_bcc_write_and_stops_writing_it,

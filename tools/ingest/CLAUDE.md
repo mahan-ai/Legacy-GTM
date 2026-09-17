@@ -2698,10 +2698,13 @@ Fleet management for the Smartlead mailbox pool — connect, warm, BCC, shared
 pool and staggered schedules (`context/process/10-smartlead-migration.md`
 §4, design package 4).
 
-- Five commands: `python3 -m tools.ingest.fleet connect --csv <path> [--apply]`,
-  `... fleet warm [--apply]`, `... fleet bcc [--apply]`, `... fleet report`
-  and `... fleet oauth-status` (the last two are always read-only) — plus
-  the fixture suite, `python3 -m tools.ingest.test_fleet`.
+- Five commands: `python3 -m tools.ingest.fleet connect --csv <path> [--apply]
+  [--no-warmup]`, `... fleet warm [--apply]`, `... fleet bcc [--apply]`,
+  `... fleet report` and `... fleet oauth-status` (the last two are always
+  read-only) — plus the fixture suite, `python3 -m tools.ingest.test_fleet`.
+  `--no-warmup` is for a vendor mailbox already warming under the vendor's
+  own tool — it sends `warmup_enabled: False` alone on the create call,
+  never Smartlead's own warmup settings, so the two never double-send.
 - **Fixed 2026-09-17 (pre-live-run verification) — `credentials_body()`
   sent field names Smartlead's `POST /email-accounts/save` does not
   document.** It built `smtp_user`/`smtp_password`/`imap_user`/
@@ -2753,6 +2756,43 @@ pool and staggered schedules (`context/process/10-smartlead-migration.md`
   `fleet warm` design, so it was deliberately left off `credentials_body`'s
   output). See `context/research/smartlead-mailbox-connect-2026-09-17.md`
   for the fuller citation trail this fix is built on.
+- **Fixed 2026-09-18 (live pilot failure, corrects the 2026-09-17 entry
+  above) — `warmup_enabled` is REQUIRED on `POST /email-accounts/save`,
+  not optional-defaulting-to-false as readme.io implied.** The live
+  one-mailbox-then-13-mailbox pilot the 2026-09-17 fix called for
+  (`tools/ingest/runs/2026-09-17-pilot-connect-apply.json`) ran
+  `fleet connect --apply` for real and got a 400 on all 13/13: `{"error":
+  "\"warmup_enabled\" is required"}`. Confirmed against
+  api.smartlead.ai/api-reference/email-accounts/add-smtp's own worked
+  examples (fetched 2026-09-18): every one sends `warmup_enabled`,
+  `total_warmup_per_day`, `daily_rampup`, and (the quickstart example)
+  `reply_rate_percentage` on the SAME create call, never as a later,
+  separate `fleet warm` step. Fixed: `credentials_body()` now always
+  merges a warmup dict into the save body — `cmd_connect` passes
+  `config['warmup']` by default, or `{'warmup_enabled': False}` alone via
+  the new `--no-warmup` flag (for a vendor mailbox pre-warmed by the
+  vendor's own tool — never run two warmup engines on one mailbox at once,
+  per `context/research/smartlead-mailbox-connect-2026-09-17.md` §4).
+  Also fixed in the same pass: `DEFAULT_WARMUP_CONFIG['daily_rampup']`
+  was `True` (a bool) where the docs' own example sends the integer `2`
+  ("daily increase in warmup email count") — that research note (line 79)
+  had already flagged this as suspect; now `2` everywhere the constant is
+  read, `fleet warm` included. **`tools/ingest/fleet_config.json`'s own
+  checked-in `daily_rampup: true` was NOT touched — it is outside this
+  fix's file scope — so a live run today would still send the boolean via
+  that file's override unless someone corrects it there too**; every test
+  that asserts an exact warmup body now passes its own isolated `config`
+  rather than reading that file, so the test suite no longer masks this.
+  Also fixed: `type` was hardcoded `"SMTP"` on every save; it's now
+  derived per-row from `smtp_host` by the new `smtp_type()` helper —
+  `smtp.gmail.com` -> `"GMAIL"`, `smtp.office365.com` -> `"OUTLOOK"`, any
+  other host -> `"SMTP"` — matching the add-smtp doc's three named
+  "Configuration Examples" (Gmail, Outlook/Office 365, Custom SMTP) and
+  its field description's own valid-values list (`GMAIL`, `OUTLOOK`,
+  `SMTP`). `python3 -m tools.ingest.test_fleet`: 49 checks (45 + 4 new
+  tests). `python3 -m tools.ingest.test_smartlead`: 38, unchanged — this
+  fix never touched `save_smtp_account`'s pass-through body, only what
+  `fleet.py` builds before calling it.
 - **OAuth mailboxes are connected by hand in the Smartlead UI, never by this
   code.** `SmartleadProvider.save_oauth_account` exists and is deliberately
   unused; `fleet.py` only ever REPORTS how many remain. A test asserts the

@@ -71,9 +71,22 @@ REQUIRED_BCC = "crm@naironai.com"
 # layers whatever `fleet_config.json` overrides on top of these. The four
 # keys are exactly `smartlead._ALLOWED_WARMUP_FIELDS`; `set_warmup` raises
 # on anything else, so a `fleet_config.json` typo fails loudly, not silently.
+#
+# `daily_rampup: 2` — an INTEGER ("daily increase in warmup email count"),
+# not the `True` this dict carried until the 2026-09-17 pilot
+# `connect --apply` run 400'd 13/13 mailboxes on `"warmup_enabled" is
+# required` (context/research/smartlead-mailbox-connect-2026-09-17.md line
+# 79 had already flagged the boolean as suspect against the API doc's own
+# integer example). Confirmed against api.smartlead.ai/api-reference/
+# email-accounts/add-smtp's request-body reference and its own
+# `daily_rampup: 2` example on `POST /email-accounts/save` — this same
+# dict is sent on the CREATE call now (`credentials_body`), not only on
+# `fleet warm`'s `set_warmup`, because the live 400 proved Smartlead does
+# NOT default `warmup_enabled` to `false` when it's omitted from `save`,
+# despite what this file's history previously assumed from readme.io.
 DEFAULT_WARMUP_CONFIG = {
     "warmup_enabled": True,
-    "daily_rampup": True,
+    "daily_rampup": 2,
     "total_warmup_per_day": 20,
     "reply_rate_percentage": 30,
 }
@@ -172,7 +185,32 @@ def imap_mismatch(row: dict) -> bool:
             row.get("smtp_password", "") != row.get("imap_password", ""))
 
 
-def credentials_body(row: dict) -> dict:
+def smtp_type(smtp_host: str) -> str:
+    """PURE: Smartlead's documented `type` value for a `save` body,
+    derived from the SMTP host. Confirmed 2026-09-18 against
+    api.smartlead.ai/api-reference/email-accounts/add-smtp's "Configuration
+    Examples" section, which gives three worked, host-keyed examples for
+    the SAME `/email-accounts/save` endpoint `credentials_body` builds for:
+    "Gmail Configuration" (`smtp_host: "smtp.gmail.com"` -> `type:
+    "GMAIL"`), "Outlook/Office 365 Configuration" (`smtp_host:
+    "smtp.office365.com"` -> `type: "OUTLOOK"`), and "Custom SMTP
+    Configuration" (any other host -> `type: "SMTP"`, the request body's
+    own field description also lists `SMTP` as one of exactly three valid
+    values: `GMAIL`, `OUTLOOK`, `SMTP`). This is the Google-Workspace/
+    Microsoft-365-via-app-password case, not OAuth — the (unused, by this
+    module's own rule) OAuth-save method's `kind` param is the separate,
+    already-correct GMAIL/OUTLOOK choice for `/email-accounts/save-oauth`.
+    Case/whitespace-insensitive on the host
+    so a CSV cell typed `" SMTP.GMAIL.COM "` still matches."""
+    host = (smtp_host or "").strip().lower()
+    if host == "smtp.gmail.com":
+        return "GMAIL"
+    if host == "smtp.office365.com":
+        return "OUTLOOK"
+    return "SMTP"
+
+
+def credentials_body(row: dict, *, warmup: dict | None = None) -> dict:
     """PURE: one CSV row -> the `save_smtp_account` body, in SMARTLEAD's
     OWN documented field names (verified 2026-09-17 — see `imap_mismatch`'s
     docstring for the full source list). This replaces an earlier version
@@ -195,23 +233,47 @@ def credentials_body(row: dict) -> dict:
     `email` -> `from_email`; `first_name`+`last_name` -> one `from_name`;
     `smtp_user` -> `user_name`; `smtp_password` -> `password`; the two
     ports cast to `int`; `imap_host`/`imap_port` ride through under their
-    own (already-correct) names; `type: "SMTP"` is sent explicitly, matching
-    the documented "Custom SMTP Configuration" example. `max_email_per_day`
+    own (already-correct) names; `type` is derived per-row from `smtp_host`
+    by `smtp_type()` (see its docstring) rather than hardcoded — Google
+    Workspace and Microsoft 365 app-password mailboxes get `"GMAIL"`/
+    `"OUTLOOK"` respectively, matching Smartlead's own worked examples for
+    those exact hosts; anything else stays `"SMTP"`. `max_email_per_day`
     and `signature` are added only when the row's own `daily_limit`/
     `signature` cell is present and non-empty — an absent key, never a
     written-in default, is how a blank cell defers to whatever Smartlead's
-    own default is."""
+    own default is.
+
+    **Fixed 2026-09-18 (live pilot failure) — the warm-up fields are now
+    ALWAYS on this body.** The 2026-09-17 fix note below assumed
+    `warmup_enabled` defaults to `false` when omitted from `save`; the
+    live `fleet connect --apply` pilot the next day proved that wrong —
+    Smartlead 400'd all 13/13 mailboxes with `"warmup_enabled" is
+    required` (`tools/ingest/runs/2026-09-17-pilot-connect-apply.json`).
+    `warmup` is the exact dict `smartlead._ALLOWED_WARMUP_FIELDS` allows
+    (`warmup_enabled`, `total_warmup_per_day`, `daily_rampup`,
+    `reply_rate_percentage`) — same shape `set_warmup`/`fleet warm` already
+    send — merged into the body as-is. `None` (the default, e.g. a direct
+    call from a test or a script) falls back to `DEFAULT_WARMUP_CONFIG`.
+    `cmd_connect` passes `config['warmup']` on every row by default, or
+    `{'warmup_enabled': False}` alone when `--no-warmup` is given (for a
+    vendor mailbox that arrives already pre-warmed by its own tool, per
+    the double-warmup conflict `context/research/
+    smartlead-mailbox-connect-2026-09-17.md` §4 warns about) — deliberately
+    NOT the other three fields in that case, since they're meaningless
+    once warmup is off and Smartlead's own docs mark them optional."""
+    smtp_host = row.get("smtp_host", "")
     body = {
         "from_name": " ".join(x for x in (row.get("first_name"), row.get("last_name")) if x).strip(),
         "from_email": row.get("email", ""),
         "user_name": row.get("smtp_user", ""),
         "password": row.get("smtp_password", ""),
-        "smtp_host": row.get("smtp_host", ""),
+        "smtp_host": smtp_host,
         "smtp_port": int(row.get("smtp_port")),
         "imap_host": row.get("imap_host", ""),
         "imap_port": int(row.get("imap_port")),
-        "type": "SMTP",
+        "type": smtp_type(smtp_host),
     }
+    body.update(dict(DEFAULT_WARMUP_CONFIG) if warmup is None else dict(warmup))
     daily_limit = row.get("daily_limit")
     if daily_limit not in (None, ""):
         body["max_email_per_day"] = int(daily_limit)
@@ -640,14 +702,24 @@ def cmd_seats(*, label: str | None = None, provider=None,
 
 def cmd_connect(csv_path: str, *, apply_: bool = False, label: str | None = None,
                 config: dict | None = None, provider: SmartleadProvider | None = None,
-                directory: str | None = None) -> tuple[int, dict]:
+                directory: str | None = None, no_warmup: bool = False) -> tuple[int, dict]:
     """The whole `connect` command, minus argument parsing and the
     gitignore guard — `main()` runs the guard before this is ever reached,
     which is what lets tests exercise this directly against a fixture CSV
-    that (correctly) is not itself gitignored."""
+    that (correctly) is not itself gitignored.
+
+    `no_warmup=True` (the CLI's `--no-warmup`) is for a vendor mailbox that
+    arrives already pre-warmed by the vendor's own tool — every row's
+    `credentials_body` still carries `warmup_enabled`, just set to `False`,
+    never the other three warmup fields (see `credentials_body`'s
+    docstring). Default `False` sends `config['warmup']` — every field
+    `fleet warm`'s `set_warmup` would send — on the SAME create call,
+    fixing the 2026-09-17 pilot's `"warmup_enabled" is required` 400
+    (`tools/ingest/runs/2026-09-17-pilot-connect-apply.json`)."""
     started = now_iso()
     label = label or "fleet-connect"
     config = config or load_config()
+    warmup_body = {"warmup_enabled": False} if no_warmup else dict(config["warmup"])
     provider = provider or _default_provider(apply_)
     led = Ledger("fleet", vocabulary=FLEET_REASONS, flag_vocabulary=FLEET_FLAGS)
     cred_stage = led.stage("credentials")
@@ -723,7 +795,7 @@ def cmd_connect(csv_path: str, *, apply_: bool = False, label: str | None = None
     for rid, row, email in survivors:
         connect_stage.arrive(rid)
         try:
-            created = provider.save_smtp_account(credentials_body(row))
+            created = provider.save_smtp_account(credentials_body(row, warmup=warmup_body))
         except Exception as e:
             connect_stage.stop(rid, "fleet:connect_failed", detail=str(e))
             rows_out.append({"email": email, "result": "failed",
@@ -1078,6 +1150,10 @@ def main(argv: list[str] | None = None) -> int:
     p_connect.add_argument("--csv", default=DEFAULT_CSV)
     p_connect.add_argument("--apply", action="store_true")
     p_connect.add_argument("--label", default=None)
+    # For a vendor mailbox pre-warmed by the vendor's own tool — see
+    # `cmd_connect`'s docstring and `credentials_body`'s for why this sends
+    # `warmup_enabled: False` alone rather than skipping the field.
+    p_connect.add_argument("--no-warmup", action="store_true")
 
     p_warm = sub.add_parser("warm")
     p_warm.add_argument("--apply", action="store_true")
@@ -1116,7 +1192,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"refusing to read {args.csv}: it is not gitignored, "
                   f"and this file holds SMTP passwords", file=sys.stderr)
             return 2
-        code, _ = cmd_connect(args.csv, apply_=args.apply, label=args.label)
+        code, _ = cmd_connect(args.csv, apply_=args.apply, label=args.label,
+                             no_warmup=args.no_warmup)
         return code
 
     if args.command == "warm":
