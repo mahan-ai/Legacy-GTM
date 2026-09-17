@@ -55,3 +55,17 @@ Confirmed by Luka, applied as tools get built:
 - **Backend:** Convex · **Auth:** Better Auth via `@convex-dev/better-auth`
 - **Deploys:** microservices on AWS, frontends on Vercel (standing preference,
   2026-08-05). Don't reach for Railway/Fly/Render.
+
+<!-- convex-ai-start -->
+
+This project uses [Convex](https://convex.dev) as its backend.
+
+When working on Convex code, **always read
+`tools/linkedin/convex/_generated/ai/guidelines.md` first** for important guidelines on
+how to correctly use Convex APIs and patterns. The file contains rules that
+override what you may have learned about Convex from training data.
+
+Convex agent skills for common tasks can be installed by running
+`npx convex ai-files install`.
+
+<!-- convex-ai-end -->
