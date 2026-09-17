@@ -35,8 +35,16 @@ Rules:
 | WPL2 Channel-aware loop | **done** | planner 41+42+24+25, preflight 37; live dry run 09-17 07:40 filled 112 LinkedIn picks, stops honest (`route:no_campaign_id` until column M is filled) | |
 | WPL3 Reconcile --provider heyreach | **built; apply waits** | selftest 370, copy_doc 87; dry run 8 of 8 rows parsed and planned | apply after Luka approves the Doc and the plan is active |
 | WPL4 LinkedIn lifecycle | **done** | events 239, fleet 41, cutover 40, sweep 57; daily loop reads both blocks | |
+| WPU1 Governor (pure, offline) | building (wave 1, `wf_c86a829b-35f`) | PRD v1.3 §2, note 02 | |
+| WPU2 Schema, control, sweep | building (wave 1) | PRD §3.3 | |
+| WPU3 Unipile transport + fake | building (wave 1) | PRD §3.4, §5.5 | |
+| WPU3b Contract validation (throwaway seat) | **blocked on Mahan** connecting the throwaway | PRD §10, §9.5 stage 0 | wave 2 |
+| WPU6 Webhook ingress · WPU7 Seat lifecycle | queued (wave 1b, after wave 1) | | |
+| WPU4 Sequence · WPU5 Detection | queued after WPU3b (wave 3) | | |
+| WPU8 · WPU9 · WPU10 | queued sequentially (waves 4a–4c) | | |
+| WPU11 Deploy dev + smoke · WPU10b Dry day · WPU13 Restore rehearsal | queued (waves 5, 6) | | |
 
-Wave: LinkedIn through HeyReach — WPL2, WPL4 done; WPL1 and WPL3 built, live steps blocked on the HeyReach subscription and seats (Luka) and the copy approval · Last commit: see git log · Last push: 2026-09-17 09:16 · Live sends approved: none yet (go rows pending)
+Wave: LinkedIn engine build on Convex (PRD v1.3) — wave 1 running; email track runs in a separate session (mailboxes connected, rows live FALSE, no pilot) · Last push: 2026-09-18 00:17 · Live LinkedIn actions approved: none (WPU3b minimal writes only, on the throwaway)
 
 ## Log
 
@@ -235,3 +243,4 @@ Wave: LinkedIn through HeyReach — WPL2, WPL4 done; WPL1 and WPL3 built, live s
 | 2026-09-18 00:05 | Pilot · SMTP AUTH proven on both platforms | One authenticated send each from luka@getnairon.com (smtp.gmail.com, app password) and luka@naironhq.com (smtp.office365.com, app password: Microsoft SMTP AUTH is on for the pilot tenant) to luka@rhetoraai.com succeeded (`tools/ingest/runs/2026-09-18-pilot-smtp-auth.json`). Authentication-Results and folder placement read next from the receiving Gmail. | |
 | 2026-09-18 00:14 | Pilot · Smartlead connect, second pass | Google: 8 of 8 connected (SMTP and IMAP verified by Smartlead, warm-up ACTIVE, limit 10); BCC not set: the account update body lacks `from_name` (fix in flight). Microsoft: 5 of 5 refused 406 "Email account verification failed": the tenant has **IMAP basic authentication disabled** (SMTP AUTH works, direct IMAP login says "Basic authentication is disabled."). Needs IMAP enabled per mailbox in the tenant (InboxKit support or the admin console) or Smartlead's per-account OAuth connect. Report `tools/ingest/runs/2026-09-17-pilot-connect-apply-2.json`, `2026-09-18-pilot-imap-auth.json`. | |
 | 2026-09-18 00:14 | **Mailboxes landed** · fleet cycle running | Smartlead watch: 8 email accounts at 00:13 (Jay's platform). Agent running the approved fleet cycle: `fleet report` → `fleet warm --apply` → BCC → `instantly_setup --provider smartlead --apply` (pool, BCC, 35 staggered starts) → `campaign_reconcile --provider smartlead` verify → `cutover`. Email rows stay live FALSE until Luka decides the email pilot; no activation, no push. | |
+| 2026-09-18 00:17 | Goal loop 2 opened · engine build | State rows added for WPU1–WPU13. Wave 1 (`wf_c86a829b-35f`): 12 agents started, 4 done (three designs), implementers running. Wave scripts prepared for every later step (1b, 2, 3, 4a, 4b, 4c, 5, 6; WPU10b's after its spec lands). Note: commits `7172793`, `0722380`, `cef0d8f` come from Luka's separate email-pilot session; this loop does not touch email. | |
