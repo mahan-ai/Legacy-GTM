@@ -31,8 +31,12 @@ Rules:
 | WP13 Fleet | **built, waits for mailboxes** | `fleet.py` 31 tests; `2026-09-16-wp13-apply-2-apply.json` configure 35 × `setup:no_active_senders` | runs the cycle after Jay's uploads land |
 | WP14 Webhooks | **live via the Vercel proxy** | smoke 4/4 `2026-09-16-vercel-smartlead-smoke.json`; subscription 855794 repointed; token-only auth until a secret exists | real deliveries need mailboxes; Slack needs `SLACK_WEBHOOK_URL` |
 | WP15 Cutover | **code done; go blocked on Jay + Luka** | flag in `.env` + Lambda; `preflight:in_campaign`; provider fields; column K; `tools.ingest.cutover` 5 ok / 3 Jay / 2 Luka (`2026-09-15-cutover-verify.json`) | |
+| WPL1 HeyReach provider | **built; live write smoke blocked** | `heyreach.py` 62 tests, provider 61; smoke read-only ok; `POST /campaign/Create` → 403 "no active subscription" since 09-17 08:08, 0 seats | Luka: reactivate the HeyReach plan, reconnect both seats |
+| WPL2 Channel-aware loop | **done** | planner 41+42+24+25, preflight 37; live dry run 09-17 07:40 filled 112 LinkedIn picks, stops honest (`route:no_campaign_id` until column M is filled) | |
+| WPL3 Reconcile --provider heyreach | **built; apply waits** | selftest 370, copy_doc 87; dry run 8 of 8 rows parsed and planned | apply after Luka approves the Doc and the plan is active |
+| WPL4 LinkedIn lifecycle | **done** | events 239, fleet 41, cutover 40, sweep 57; daily loop reads both blocks | |
 
-Wave: Smartlead migration complete in code (WP10–WP15); production go blocked on Jay's mailboxes and Luka's go · Last commit: see git log · Last push: 2026-09-16 03:38 · Live sends approved: none yet (cutover go is Luka's)
+Wave: LinkedIn through HeyReach — WPL2, WPL4 done; WPL1 and WPL3 built, live steps blocked on the HeyReach subscription and seats (Luka) and the copy approval · Last commit: see git log · Last push: 2026-09-17 09:16 · Live sends approved: none yet (go rows pending)
 
 ## Log
 
@@ -198,3 +202,4 @@ Wave: Smartlead migration complete in code (WP10–WP15); production go blocked 
 | 2026-09-16 18:29 | Webhook scope rule | Probe done (`-heyreach-webhook-scope-probe.json`): replace-list PATCH per webhook after creation; check stage verifies every webhook scope contains each new campaign id. Webhooks back at 10, untouched. | |
 | 2026-09-16 18:29 | HeyReach variables + seat pairing | Single-brace variables, custom fields per lead, lead↔seat pairing at add time → dispatch alternates seats and sets sender_first_name per lead; provider translates the copy's double braces on write. Verified against the research doc; enforced at the post-wave check. | |
 | 2026-09-17 07:01 | Wave interrupted · resumed | `wf_cba304c6-04d` hit the weekly usage limit at ~19:00 on 09-16 (8 of 91 agents done: 4 designs, 4 implement units: registry, copy_doc LinkedIn parser, docs, seat report); limit reset 07:00 09-17; wave resumed from the cached run. Go-live slipped to 09-17 (US morning 17:00 Dubai). | |
+| 2026-09-17 09:16 | LinkedIn wave closed · blocked on the HeyReach plan | Commits `eb832ea` WPL1, `1156ef7` WPL2, `cd9fc54` WPL3, `3b128ef` WPL4; 14 suites + 6 selftests green. **Blocker:** HeyReach returns 403 "You do not have an active subscription" on every write since 09-17 08:08 (reads work) and lists 0 seats; Luka must reactivate the plan and reconnect his and Mahan's LinkedIn. Also pending on Luka: copy approvals in the Doc, `SLACK_WEBHOOK_URL`, two go rows. Planner sheet: LinkedIn block P for Sep 17 written (20/20/0/40). Next, in order, once unblocked: `heyreach --smoke --smoke-write` green → `campaign_reconcile --provider heyreach --apply` (8 campaigns, sequences, seats, ids in M) → webhook scope PATCH to the 8 ids → `cutover` LinkedIn rows ok → pilot 10 → the day. | |
