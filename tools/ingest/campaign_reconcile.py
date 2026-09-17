@@ -109,7 +109,7 @@ TOOL = "campaign_reconcile"
 
 SHEET_ID = "1kQGmoW1n1RA4n_nzf9867MzVTI272-hhx_TMU48no90"
 TAB = "Campaigns"
-TAB_RANGE = f"'{TAB}'!A1:M200"          # widened from L — column M is the HeyReach id
+TAB_RANGE = f"'{TAB}'!A1:N200"          # widened from M — column N is the seat owner
 GSHEETS = os.path.expanduser("~/bin/gsheets")
 
 # Column letters, because the write-back targets one cell by name.
@@ -126,6 +126,12 @@ HEYREACH_ID_COLUMN = "M"
 HEYREACH_ID_HEADER = "HeyReach id"
 CHANNEL_COLUMN = "L"
 CHANNEL_HEADER = "channel"
+# Decision (context/process/decisions.md, 2026-09-17 "Refinement"): LinkedIn
+# campaigns are dedicated to one seat each. Column N holds the seat owner's
+# first name (`Luka` or `Mahan`), blank for rows not live — see
+# `resolve_seat_name`/`is_row_live` below for how it's enforced.
+SEAT_COLUMN = "N"
+SEAT_HEADER = "seat"
 
 # Header order, verified live 2026-09-15. Read by position, not by header
 # text: the Sheets API truncates trailing empty cells, so a row can be 8
@@ -139,6 +145,7 @@ COL_LEVEL, COL_PERSONA, COL_SIZE, COL_USECASE = 4, 5, 6, 7
 COL_VARS, COL_LIVE = 8, 9
 COL_SMARTLEAD_ID = 10
 COL_CHANNEL, COL_HEYREACH_ID = 11, 12
+COL_SEAT = 13
 
 # The tab's channel column (L) selects the provider per row: Email routes
 # through Instantly/Smartlead, LinkedIn through HeyReach. A blank cell reads
@@ -219,7 +226,11 @@ VOCABULARY: dict[str, frozenset] = {
     # `table:name_too_long` is heyreach-only — HeyReach caps a campaign
     # name at 50 chars (research §9); the email path's names never exceed
     # it in practice, but the check is real vocabulary, not dead code.
-    "table": frozenset({"table:bad_name", "table:duplicate_name", "table:name_too_long"}),
+    # `table:seat_required` is heyreach-only too (decisions.md, 2026-09-17
+    # "Refinement"): a LIVE LinkedIn row with a blank column N never gets
+    # this far without a name for `assign_accounts` to resolve.
+    "table": frozenset({"table:bad_name", "table:duplicate_name", "table:name_too_long",
+                       "table:seat_required"}),
     # Smartlead AND heyreach — the Instantly path never creates this stage.
     # `copy:no_steps` (a `spec.steps` empty check) was removed here (WP12
     # review, 2026-09-15): `copy_doc._parse_steps` guarantees at least one
@@ -236,16 +247,33 @@ VOCABULARY: dict[str, frozenset] = {
                        "copy:required_var_dropped", "copy:not_approved",
                        "copy:note_too_long", "copy:missing_message",
                        "copy:note_arm_mismatch"}),
-    "match": frozenset({"match:id_not_found", "match:no_source", "match:ambiguous_name"}),
+    # `match:seat_ambiguous` is heyreach-only: column N names a first name
+    # two connected seats share, and the cell's own second word (if any)
+    # still doesn't pick one — a tab-authorship defect, judged the moment
+    # `accounts()` is fetched, whether or not `--apply` ever runs.
+    "match": frozenset({"match:id_not_found", "match:no_source", "match:ambiguous_name",
+                       "match:seat_ambiguous"}),
+    # `apply:seat_missing` is heyreach-only: column N names exactly one
+    # seat, but no CURRENTLY connected account carries that first name —
+    # an environment/readiness fact (the seat may reconnect), distinct
+    # from `apply:no_seats` (nothing connected at all, no name to check
+    # against either) and from `match:seat_ambiguous` (a tab defect).
     "apply": frozenset({"apply:api_error", "apply:verify_failed",
                         "apply:sheet_write_failed", "apply:incomplete_build",
-                        "apply:no_seats"}),
+                        "apply:no_seats", "apply:seat_missing"}),
+    # `check:seat_mismatch` is heyreach-only: a row that names a seat in
+    # column N is held to the dedicated-seat rule — the live campaign's
+    # assigned accounts must equal EXACTLY that one seat, nothing more,
+    # nothing less. This is a ROUTING defect (which seat sends the
+    # message is an identity/safety fact, decisions.md), never folded
+    # into `_CONFIG_ONLY_REASON` the way the older, blank-seat-cell
+    # `check:not_configured`/`no_seat_assigned` reading still is.
     "check": frozenset({"check:missing_id", "check:shared_id",
                         "check:name_mismatch", "check:incomplete_build",
                         "check:copy_pending", "check:vars_missing",
                         "check:not_configured", "check:upstream_refused",
                         "check:variants_mismatch", "check:campaign_failed",
-                        "check:sequence_mismatch"}),
+                        "check:sequence_mismatch", "check:seat_mismatch"}),
     "orphans": frozenset({"orphans:not_in_tab"}),
 }
 
@@ -314,6 +342,72 @@ def resolved_heyreach_seat_ids(cli_value: str | None) -> tuple[str, ...]:
     if not raw:
         return ()
     return tuple(s.strip() for s in raw.split(",") if s.strip())
+
+
+def is_row_live(row: "TabRow") -> bool:
+    """Column J, canonicalised the same way `tools/planner/sheet.py` reads
+    it (`(cell(9) or '').strip().upper() == 'TRUE'`) — one definition of
+    "live" for the whole tab, never re-derived differently in either
+    module."""
+    return (row.live or "").strip().upper() == "TRUE"
+
+
+def _account_first_last(acct: Account) -> tuple[str, str]:
+    """`(first, last)`, best-effort: `raw['firstName']`/`raw['lastName']`
+    when the provider carries them (HeyReach's real `li_account/GetAll`
+    shape), else split on the first whitespace of `from_name`. `("", "")`
+    when neither is available — never raises."""
+    raw = acct.raw or {}
+    first = (raw.get("firstName") or "").strip()
+    last = (raw.get("lastName") or "").strip()
+    if not first and acct.from_name:
+        parts = acct.from_name.split(None, 1)
+        first = parts[0] if parts else ""
+        last = parts[1] if len(parts) > 1 else ""
+    return first, last
+
+
+def resolve_seat_name(cell: str, accounts: dict[str, Account]) -> tuple[str | None, str]:
+    """The Campaigns tab's column N cell (a first name, e.g. `Luka`, or
+    `First Last` when a first name alone is ambiguous) resolved against
+    currently connected HeyReach seats (`HeyReachProvider.accounts()`,
+    keyed by lowercased email/profile/`heyreach:<id>` — see that method's
+    own docstring). Returns `(seat_key, problem)`:
+
+        (key, "")           exactly one connected seat matches — `key` is
+                            the same `accounts()` dict key both
+                            `assign_accounts` and `CheckView.senders`
+                            speak, so callers never have to translate it
+        (None, "missing")   no connected seat has this first name (or the
+                            cell was blank) — decisions.md's
+                            `apply:seat_missing` / `check:seat_mismatch`
+        (None, "ambiguous") two or more connected seats share the first
+                            name and the cell is one word, OR the cell's
+                            second word (a `firstName lastName` disambig-
+                            uator) still matches more than one — decisions.
+                            md's `match:seat_ambiguous`
+
+    Pure — no network, no ledger — so both `plan()` and `judge_check()`
+    call it directly against whatever `accounts()` snapshot the caller
+    already fetched."""
+    name = (cell or "").strip()
+    if not name:
+        return None, "missing"
+    tokens = name.split()
+    wanted_first = tokens[0].lower()
+    by_first = [(key, acct) for key, acct in accounts.items()
+               if _account_first_last(acct)[0].lower() == wanted_first]
+    if not by_first:
+        return None, "missing"
+    if len(by_first) == 1:
+        return by_first[0][0], ""
+    if len(tokens) >= 2:
+        wanted_last = tokens[1].lower()
+        exact = [(key, acct) for key, acct in by_first
+                if _account_first_last(acct)[1].lower() == wanted_last]
+        if len(exact) == 1:
+            return exact[0][0], ""
+    return None, "ambiguous"
 
 
 @dataclass(frozen=True)
@@ -411,6 +505,7 @@ class TabRow:
     parts: Name | None = None
     instantly_id: str = ""
     channel: str = ""    # column L, verbatim — see `row_channel` for the blank -> Email rule
+    seat: str = ""       # column N, verbatim — the seat owner's first name, heyreach only
 
     @property
     def ledger_id(self) -> str:
@@ -463,6 +558,7 @@ def tab_rows(grid: list[list[str]], *, id_index: int = COL_ID) -> tuple[list[Tab
             required_vars=_split_vars(_cell(cells, COL_VARS)),
             live=_cell(cells, COL_LIVE),
             channel=_cell(cells, COL_CHANNEL),
+            seat=_cell(cells, COL_SEAT),
         ))
     return rows, blanks
 
@@ -609,6 +705,10 @@ def table_stage(stage, rows: list[TabRow], *, provider_name: str = "instantly") 
             stage.stop(row, "table:name_too_long",
                       f"{len(row.name)} chars, HeyReach caps a campaign name at "
                       f"{HEYREACH_NAME_MAX}")
+            continue
+        if provider_name == "heyreach" and is_row_live(row) and not (row.seat or "").strip():
+            stage.stop(row, "table:seat_required",
+                      "live LinkedIn row names no seat in column N")
             continue
         earlier = first_seen.get(row.name)
         if earlier is not None:
@@ -1230,9 +1330,12 @@ def _copy_driven(provider_name: str) -> bool:
 
 
 def plan(rows: list[TabRow], by_id: dict[str, CheckView],
-         by_name: dict[str, CheckView], *, provider_name: str = "instantly") -> list[Action]:
+         by_name: dict[str, CheckView], *, provider_name: str = "instantly",
+         heyreach_accounts: dict[str, Account] | None = None) -> list[Action]:
     """One action per surviving row, in tab order. Pure — no client, no
-    sheet — so the selftest exercises the whole decision.
+    sheet — `heyreach_accounts` is an already-fetched `accounts()` snapshot
+    (never fetched here), so the selftest still exercises the whole
+    decision without a network call.
 
     Two passes, because a clone source has to be a campaign that really
     exists: pass one resolves every row that already points at a campaign,
@@ -1266,6 +1369,15 @@ def plan(rows: list[TabRow], by_id: dict[str, CheckView],
     name_counts = Counter(v.name for v in by_id.values() if v.name)
 
     for row in rows:
+        if provider_name == "heyreach" and heyreach_accounts is not None:
+            seat_cell = (row.seat or "").strip()
+            if seat_cell:
+                _, seat_problem = resolve_seat_name(seat_cell, heyreach_accounts)
+                if seat_problem == "ambiguous":
+                    actions.append(Action(
+                        row, "stopped", stop="match:seat_ambiguous",
+                        detail=f"seat {seat_cell!r} matches more than one connected seat"))
+                    continue
         cid = row.campaign_id
         if cid:
             owner = claimed.get(cid)
@@ -1553,12 +1665,19 @@ def _error_head(error: Exception) -> str:
     return str(error)[:300]
 
 
-def _heyreach_problems(name: str, expected: tuple[Step, ...], live) -> list[str]:
+def _heyreach_problems(name: str, expected: tuple[Step, ...], live, *,
+                       expected_seat: str | None = None) -> list[str]:
     """What every heyreach `apply_actions` branch checks before trusting a
     create/rename/adopt/unchanged write enough to touch column M — name,
-    sequence (via `_sequence_mismatch`), and at least one assigned seat.
-    `live` is whatever `provider.campaign(cid)` just returned (a
-    `Campaign`); `None` is its own problem, not an AttributeError."""
+    sequence (via `_sequence_mismatch`), and the seat. `live` is whatever
+    `provider.campaign(cid)` just returned (a `Campaign`); `None` is its
+    own problem, not an AttributeError.
+
+    `expected_seat`, when given (a row that names one in column N), makes
+    this an EXACT check — `live.senders` must equal exactly that one seat,
+    dedicated-seat rule, decisions.md 2026-09-17 "Refinement" — instead of
+    the older "at least one seat, whichever" reading a blank-seat-cell row
+    still gets."""
     if live is None:
         return ["campaign vanished after the write"]
     problems: list[str] = []
@@ -1567,7 +1686,12 @@ def _heyreach_problems(name: str, expected: tuple[Step, ...], live) -> list[str]
     mismatch, _ = _sequence_mismatch(expected, live.steps)
     if mismatch:
         problems.append(f"sequence mismatch: {mismatch}")
-    if len(live.senders) < 1:
+    senders = {s.strip().lower() for s in live.senders}
+    if expected_seat:
+        if senders != {expected_seat}:
+            problems.append(f"seat mismatch: expected {[expected_seat]!r}, "
+                            f"campaign has {sorted(senders)!r}")
+    elif not senders:
         problems.append("no seats assigned")
     return problems
 
@@ -1617,30 +1741,48 @@ def apply_actions(provider=None, actions: list[Action] | None = None, stage=None
     column = id_column(provider_name)
 
     seats: tuple[str, ...] = ()
+    accounts_map: dict[str, Account] = {}
+    using_override = False
     if provider_name == "heyreach":
         # Fetched ONCE, before the loop — the live workspace has reported 0
         # seats before (research §3/§8, `tools/ingest/runs/2026-09-17-wpl1-
         # smoke-write.json`, q2: `li_account/GetAll` returned 0 while
-        # campaign 502268 still names a real assigned seat), and two
-        # connected seats is a go precondition (decisions.md), not
+        # campaign 502268 still names a real assigned seat), and at least
+        # one connected seat is a go precondition (decisions.md), not
         # something this tool can wait out. `heyreach_seat_ids` is the
         # config path for exactly that gap — supplied by the caller
         # (`--heyreach-seats` / `HEYREACH_SEAT_IDS`, see `main()`), never
         # guessed at here: this module picks no seat id of its own, it
         # only accepts the ones an operator who has checked the HeyReach
-        # UI hands it. Every todo row stops here and NOTHING is created
-        # unless one source or the other produces at least one seat.
-        seats = tuple(sorted(provider.accounts()))
+        # UI hands it. `accounts_map` (the named-account snapshot) has no
+        # equivalent in override mode — raw ids carry no first name to
+        # resolve column N against, so `using_override` turns per-row
+        # named-seat resolution off and every row falls back to the
+        # blanket `seats` pool, exactly as before this feature existed.
+        accounts_map = provider.accounts()
+        seats = tuple(sorted(accounts_map))
         if not seats and heyreach_seat_ids:
             seats = tuple(sorted(heyreach_seat_ids))
+            using_override = True
             say(f"li_account/GetAll returned 0 seats; using {len(seats)} "
                 f"seat id(s) supplied via --heyreach-seats/HEYREACH_SEAT_IDS")
-        if not seats:
-            for a in todo:
-                stage.stop(a.row, "apply:no_seats", "0 connected seats; nothing created")
-            return
 
     for a in todo:
+        row_seat_id: str | None = None
+        if provider_name == "heyreach":
+            seat_cell = (a.row.seat or "").strip()
+            if seat_cell and not using_override:
+                row_seat_id, seat_problem = resolve_seat_name(seat_cell, accounts_map)
+                if seat_problem:
+                    stage.stop(a.row, "apply:seat_missing",
+                              f"seat {seat_cell!r} is {seat_problem} among currently "
+                              f"connected seats")
+                    continue
+            account_ids = [row_seat_id] if row_seat_id else list(seats)
+            if not account_ids:
+                stage.stop(a.row, "apply:no_seats", "0 connected seats; nothing to assign")
+                continue
+
         if provider_name == "heyreach" and a.action == "create":
             spec = (specs or {}).get(a.row.name)
             if spec is None:
@@ -1650,17 +1792,18 @@ def apply_actions(provider=None, actions: list[Action] | None = None, stage=None
             expected = _expected_heyreach_steps(spec)
             try:
                 campaign = provider.create_campaign(
-                    a.row.name, build_heyreach_config(spec, account_ids=seats))
+                    a.row.name, build_heyreach_config(spec, account_ids=account_ids))
                 # Always, even though `create_campaign` may already have
                 # taken `config["steps"]` itself — belt and suspenders
                 # against a create that silently didn't (WPL1 contract).
                 provider.set_sequence(campaign.id, list(expected))
-                provider.assign_accounts(campaign.id, list(seats))
+                provider.assign_accounts(campaign.id, list(account_ids))
                 live = provider.campaign(campaign.id)
             except Exception as e:
                 stage.stop(a.row, "apply:api_error", _error_head(e))
                 continue
-            problems = _heyreach_problems(a.row.name, expected, live)
+            problems = _heyreach_problems(a.row.name, expected, live,
+                                          expected_seat=row_seat_id)
             if problems:
                 cid = live.id if live is not None else campaign.id
                 # DO NOT write column M — the next run adopts this
@@ -1704,7 +1847,9 @@ def apply_actions(provider=None, actions: list[Action] | None = None, stage=None
             name_needed = (view.name or "") != a.row.name
             mismatch, _ = _sequence_mismatch(expected, view.steps)
             seq_needed = bool(mismatch)
-            seats_needed = len(view.senders) == 0
+            current_senders = {s.strip().lower() for s in view.senders}
+            seats_needed = (current_senders != {row_seat_id} if row_seat_id
+                           else not current_senders)
             if running and (name_needed or seq_needed):
                 # HeyReach reverts an edited SCHEDULED/active campaign back
                 # to DRAFT as a side effect of any settings/sequence call
@@ -1719,7 +1864,7 @@ def apply_actions(provider=None, actions: list[Action] | None = None, stage=None
                 if seq_needed:
                     provider.set_sequence(cid, list(expected))
                 if seats_needed:
-                    provider.assign_accounts(cid, list(seats))
+                    provider.assign_accounts(cid, list(account_ids))
             except Exception as e:
                 stage.stop(a.row, "apply:api_error", _error_head(e))
                 continue
@@ -1736,7 +1881,8 @@ def apply_actions(provider=None, actions: list[Action] | None = None, stage=None
             except Exception as e:
                 stage.stop(a.row, "apply:api_error", _error_head(e))
                 continue
-            problems = _heyreach_problems(a.row.name, expected, after)
+            problems = _heyreach_problems(a.row.name, expected, after,
+                                          expected_seat=row_seat_id)
             if problems:
                 stage.stop(a.row, "apply:incomplete_build", "; ".join(problems))
                 if incomplete is not None:
@@ -1985,7 +2131,8 @@ def _variants_mismatch(expected: tuple[Step, ...], actual: tuple[Step, ...]) -> 
 def judge_check(row: TabRow, cid: str, view: CheckView | None, shared_with: int | None,
                 *, provider_name: str = "instantly",
                 spec: copy_doc.CampaignSpec | None = None,
-                variant_policy: str = "all") -> tuple[str, str]:
+                variant_policy: str = "all",
+                heyreach_accounts: dict[str, Account] | None = None) -> tuple[str, str]:
     """`(reason, detail)`; `("", "")` passes. First true reason wins, in
     IDENTITY-AND-CONTENT-FIRST order (fixed 2026-09-16, the routing/
     configured split — see `routing_verdict` and CLAUDE.md's "Two
@@ -2041,9 +2188,26 @@ def judge_check(row: TabRow, cid: str, view: CheckView | None, shared_with: int 
     if missing:
         return "check:vars_missing", ",".join(missing)
     if provider_name == "heyreach":
-        # No BCC / text_only / email_list on LinkedIn — the only
-        # configuration gap that exists is a seat. Never fake the other
-        # three true; they simply never run here.
+        # No BCC / text_only / email_list on LinkedIn. A row that names a
+        # seat in column N is held to the dedicated-seat rule (decisions.
+        # md, 2026-09-17 "Refinement"): the live campaign's assigned
+        # accounts must equal EXACTLY that one resolved seat — a ROUTING
+        # defect either way (unresolvable name or wrong assignment), never
+        # `_CONFIG_ONLY_REASON`. A row with no named seat (every LinkedIn
+        # row before this column existed, or one not yet live) keeps the
+        # older readiness-only reading: "the right campaign, no seat yet".
+        seat_cell = (row.seat or "").strip()
+        if seat_cell and heyreach_accounts:
+            seat_id, seat_problem = resolve_seat_name(seat_cell, heyreach_accounts)
+            if seat_problem:
+                return ("check:seat_mismatch",
+                       f"seat {seat_cell!r} is {seat_problem} among currently "
+                       f"connected seats")
+            if set(view.senders) != {seat_id}:
+                return ("check:seat_mismatch",
+                       f"expected seat {seat_id!r}, campaign carries "
+                       f"{sorted(view.senders)!r}")
+            return "", ""
         if not view.senders:
             return "check:not_configured", "no_seat_assigned"
         return "", ""
@@ -2067,7 +2231,8 @@ def check_stage(stage, actions: list[Action], by_id: dict[str, CheckView], *,
                 provider_name: str = "instantly",
                 incomplete: list[dict] | None = None,
                 specs: dict[str, copy_doc.CampaignSpec] | None = None,
-                variant_policy: str = "all") -> list[dict]:
+                variant_policy: str = "all",
+                heyreach_accounts: dict[str, Account] | None = None) -> list[dict]:
     """The routing outcome test. Every row that got past `table` arrives —
     including the ones `match` or `copy` stopped: usually a row that never
     resolved to a campaign is exactly a row that is not one campaign, but a
@@ -2125,7 +2290,8 @@ def check_stage(stage, actions: list[Action], by_id: dict[str, CheckView], *,
             spec = (specs or {}).get(a.row.name)
             reason, detail = judge_check(a.row, cid, view, shared_with,
                                         provider_name=provider_name,
-                                        spec=spec, variant_policy=variant_policy)
+                                        spec=spec, variant_policy=variant_policy,
+                                        heyreach_accounts=heyreach_accounts)
         if reason:
             stage.stop(a.row, reason, detail)
         else:
@@ -2311,12 +2477,21 @@ def reconcile(provider, grid: list[list[str]], *, apply: bool = False,
     for v in workspace:
         by_name.setdefault(v.name or "", v)
 
-    plan_actions = plan(match_input, by_id, by_name, provider_name=provider_name)
+    # Fetched ONCE, before `plan()`, `apply_actions()` AND `check_stage()`
+    # all need it — `HeyReachProvider.accounts()` caches per instance
+    # anyway, but this keeps `plan()` a pure function over an
+    # already-fetched snapshot, same law as `by_id`/`by_name` above.
+    heyreach_accounts: dict[str, Account] | None = None
+    if provider_name == "heyreach":
+        heyreach_accounts = provider.accounts()
+
+    plan_actions = plan(match_input, by_id, by_name, provider_name=provider_name,
+                        heyreach_accounts=heyreach_accounts)
     match_stage(run.ledger.stage("match"), plan_actions)
     run.actions = plan_actions + copy_refused
 
     if provider_name == "heyreach":
-        run.seats = tuple(sorted(provider.accounts()))
+        run.seats = tuple(sorted(heyreach_accounts or {}))
 
     live_views: dict[str, CheckView] | None = None
     if apply and provider_name == "heyreach":
@@ -2362,7 +2537,8 @@ def reconcile(provider, grid: list[list[str]], *, apply: bool = False,
 
     run.checks = check_stage(run.ledger.stage("check"), run.actions, check_by_id,
                              provider_name=provider_name, incomplete=run.incomplete,
-                             specs=specs, variant_policy=variant_policy)
+                             specs=specs, variant_policy=variant_policy,
+                             heyreach_accounts=heyreach_accounts)
     tab_ids = {a.effective_id for a in run.actions if a.effective_id}
     run.orphans, run.ignored = orphans_stage(
         run.ledger.stage("orphans"), workspace, tab_ids)
@@ -2746,10 +2922,21 @@ class FakeHeyReach:
     `apply:no_seats`), `running` (a name substring whose status is
     IN_PROGRESS), `single_brace` (stores every loaded body single-braced,
     to exercise `check:token_syntax_normalised`).
-    """
+
+    `accounts()` gives each default seat a real `firstName`/`lastName`/
+    `id`/`authIsValid` (`_SEAT_DIRECTORY` below) — the WPL3 "Refinement"
+    (decisions.md, 2026-09-17) dedicated-seat rule resolves column N
+    against exactly this shape, so a fake that left `raw` empty could
+    never exercise it. Any seat email not in the directory (a caller
+    testing a THIRD, unrelated seat) still gets a usable first name,
+    derived from its local part."""
 
     name = "heyreach"
     dry_run = False
+    _SEAT_DIRECTORY: dict[str, tuple[str, str, int]] = {
+        "luka@fake.li": ("Luka", "Eric", 1001),
+        "mahan@fake.li": ("Mahan", "Khan", 1002),
+    }
 
     def __init__(self, workspace: dict, *, seats: tuple[str, ...] | None = None,
                  fail_create: str | None = None, incomplete: str | None = None,
@@ -2834,7 +3021,15 @@ class FakeHeyReach:
 
     def accounts(self) -> dict[str, Account]:
         self.calls.append(("accounts",))
-        return {s: Account(email=s) for s in self._seats}
+        out: dict[str, Account] = {}
+        for s in self._seats:
+            first, last, seat_id = self._SEAT_DIRECTORY.get(
+                s, (s.split("@", 1)[0].capitalize(), "", abs(hash(s)) % 100000))
+            out[s] = Account(email=s, from_name=(f"{first} {last}".strip() or None),
+                             healthy=True,
+                             raw={"id": seat_id, "firstName": first, "lastName": last,
+                                  "authIsValid": True})
+        return out
 
     def assign_accounts(self, cid, emails: list[str]) -> None:
         self.calls.append(("assign_accounts", str(cid), list(emails)))
@@ -4333,6 +4528,84 @@ def selftest() -> bool:
           judge_check(jc_row, "hr-x", mismatch_view, None,
                      provider_name="heyreach", spec=jc_spec)[0], "check:sequence_mismatch")
 
+    print("\nheyreach: dedicated-seat rule (decisions.md, 2026-09-17 \"Refinement\"), direct")
+    seat_accounts = {
+        "luka@fake.li": Account(email="luka@fake.li", from_name="Luka Eric",
+                                raw={"id": 1001, "firstName": "Luka", "lastName": "Eric",
+                                     "authIsValid": True}),
+        "mahan@fake.li": Account(email="mahan@fake.li", from_name="Mahan Khan",
+                                 raw={"id": 1002, "firstName": "Mahan", "lastName": "Khan",
+                                      "authIsValid": True}),
+    }
+    check("resolve_seat_name: single connected seat, single-word cell",
+          resolve_seat_name("Luka", seat_accounts), ("luka@fake.li", ""))
+    check("resolve_seat_name: case-insensitive",
+          resolve_seat_name("mahan", seat_accounts), ("mahan@fake.li", ""))
+    check("resolve_seat_name: blank cell -> missing, never a crash",
+          resolve_seat_name("", seat_accounts), (None, "missing"))
+    check("resolve_seat_name: name matches no connected seat -> missing",
+          resolve_seat_name("Robin", seat_accounts), (None, "missing"))
+    dup_first_accounts = {
+        "luka1@fake.li": Account(email="luka1@fake.li",
+                                 raw={"id": 1, "firstName": "Luka", "lastName": "A"}),
+        "luka2@fake.li": Account(email="luka2@fake.li",
+                                 raw={"id": 2, "firstName": "Luka", "lastName": "B"}),
+    }
+    check("resolve_seat_name: two seats share a first name, one-word cell -> ambiguous",
+          resolve_seat_name("Luka", dup_first_accounts), (None, "ambiguous"))
+    check("resolve_seat_name: two-word cell disambiguates by last name",
+          resolve_seat_name("Luka B", dup_first_accounts), ("luka2@fake.li", ""))
+
+    seat_row = dataclasses.replace(jc_row, live="TRUE", seat="Luka")
+    check("judge_check: seat cell names Luka, exactly Luka assigned -> passes",
+          judge_check(seat_row, "hr-x", jc_clean_view, None, provider_name="heyreach",
+                     spec=jc_spec, heyreach_accounts=seat_accounts), ("", ""))
+    both_seats_view = dataclasses.replace(jc_clean_view, senders=("luka@fake.li", "mahan@fake.li"))
+    check("judge_check: seat cell names Luka but BOTH seats assigned -> check:seat_mismatch",
+          judge_check(seat_row, "hr-x", both_seats_view, None, provider_name="heyreach",
+                     spec=jc_spec, heyreach_accounts=seat_accounts)[0], "check:seat_mismatch")
+    wrong_seat_view = dataclasses.replace(jc_clean_view, senders=("mahan@fake.li",))
+    check("judge_check: seat cell names Luka but Mahan is assigned -> check:seat_mismatch",
+          judge_check(seat_row, "hr-x", wrong_seat_view, None, provider_name="heyreach",
+                     spec=jc_spec, heyreach_accounts=seat_accounts)[0], "check:seat_mismatch")
+    unconnected_seat_row = dataclasses.replace(jc_row, live="TRUE", seat="Robin")
+    check("judge_check: seat cell names an unconnected seat -> check:seat_mismatch",
+          judge_check(unconnected_seat_row, "hr-x", jc_clean_view, None, provider_name="heyreach",
+                     spec=jc_spec, heyreach_accounts=seat_accounts)[0], "check:seat_mismatch")
+    check("judge_check: blank seat cell keeps the old readiness-only reading",
+          judge_check(jc_row, "hr-x", noseat_view, None,
+                     provider_name="heyreach", spec=jc_spec, heyreach_accounts=seat_accounts),
+          ("check:not_configured", "no_seat_assigned"))
+
+    print("\nheyreach: table_stage, a live row with a blank seat, direct")
+    live_blank_row = TabRow(row=2, name="li/podcast/L4/Owner/no-note", campaign_id="",
+                            required_vars=(), live="TRUE", channel="LinkedIn", seat="")
+    ts_ledger = Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS).stage("table")
+    ts_survivors = table_stage(ts_ledger, [live_blank_row], provider_name="heyreach")
+    check("table_stage: a live row with a blank seat stops table:seat_required",
+          ts_ledger._stopped[0].reason, "table:seat_required")
+    check("table_stage: the row does not survive", ts_survivors, [])
+    live_named_row = dataclasses.replace(live_blank_row, seat="Luka")
+    ts_ledger2 = Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS).stage("table")
+    ts_survivors2 = table_stage(ts_ledger2, [live_named_row], provider_name="heyreach")
+    check("table_stage: a live row WITH a seat survives", len(ts_survivors2), 1)
+    not_live_blank_row = dataclasses.replace(live_blank_row, live="FALSE")
+    ts_ledger3 = Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS).stage("table")
+    ts_survivors3 = table_stage(ts_ledger3, [not_live_blank_row], provider_name="heyreach")
+    check("table_stage: a NOT-live row with a blank seat is fine (not live yet)",
+          len(ts_survivors3), 1)
+
+    print("\nheyreach: plan(), an ambiguous seat cell stops the row, direct")
+    amb_row = dataclasses.replace(live_named_row, seat="Luka")
+    amb_actions = plan([amb_row], {}, {}, provider_name="heyreach",
+                       heyreach_accounts=dup_first_accounts)
+    check("plan(): a seat cell ambiguous among connected seats stops match:seat_ambiguous",
+          amb_actions[0].stop, "match:seat_ambiguous")
+    unamb_actions = plan([amb_row], {}, {}, provider_name="heyreach",
+                         heyreach_accounts=seat_accounts)
+    check("plan(): the same cell against a single-Luka fleet is NOT ambiguous",
+          unamb_actions[0].stop, None)
+
     single_brace_steps = tuple(
         Step(delay_after_days=s.delay_after_days,
             variants=(Variant(body=_to_single_brace(s.variants[0].body)),))
@@ -4519,13 +4792,62 @@ def selftest() -> bool:
                              write_cell=lambda *a, **k: None,
                              provider_name="heyreach", specs=hr_specs)
     apply_stops = hr_noseat_run.ledger._stages["apply"]._stopped
-    check("apply:no_seats: every todo row stops with it",
-          {s.reason for s in apply_stops}, {"apply:no_seats"})
-    check("apply:no_seats: all 6 create/rename/adopt/unchanged rows stopped",
+    # WPL3 "Refinement" (2026-09-17): with 0 connected seats, a row that
+    # NAMES one (the 3 live rows, column N = Luka/Luka/Mahan) stops
+    # `apply:seat_missing` — a specific, per-row fact — while a row with a
+    # blank seat cell (the 3 not-yet-live survivors) still gets the older,
+    # generic `apply:no_seats` this test used to assert for all 6.
+    check("apply:no_seats/seat_missing: reasons split by whether the row names a seat",
+          {s.reason for s in apply_stops}, {"apply:no_seats", "apply:seat_missing"})
+    check("apply:seat_missing: exactly the 3 named-seat rows",
+          {s.id for s in apply_stops if s.reason == "apply:seat_missing"},
+          {"row2:li/podcast/L4/Owner/no-note", "row4:li/mentorship/L4/Owner/no-note",
+           "row8:li/content/L2/Manager/no-note"})
+    check("apply:no_seats: exactly the 3 blank-seat-cell survivors",
+          {s.id for s in apply_stops if s.reason == "apply:no_seats"},
+          {"row3:li/podcast/L4/Owner/note", "row5:li/mentorship/L4/Owner/note",
+           "row9:li/content/L2/Manager/note"})
+    check("apply:no_seats/seat_missing: all 6 create/rename/adopt/unchanged rows stopped",
           len(apply_stops), 6)
-    check("apply:no_seats: zero create_campaign calls",
+    check("apply:no_seats/seat_missing: zero create_campaign calls",
           [c for c in hr_noseat_fake.calls if c[0] == "create_campaign"], [])
-    check("apply:no_seats: the grid is untouched", hr_noseat_grid, hr_noseat_before)
+    check("apply:no_seats/seat_missing: the grid is untouched", hr_noseat_grid, hr_noseat_before)
+
+    print("\nheyreach: apply:seat_missing — some seats connected, but not the named one")
+    hr_partial_grid = [list(row) for row in read_fixture(hr_fixture)]
+    hr_partial_fake = FakeHeyReach(hr_workspace, seats=("mahan@fake.li",))
+    hr_partial_run = reconcile(hr_partial_fake, hr_partial_grid, apply=True, sheet_id="fake",
+                              write_cell=lambda *a, **k: None,
+                              provider_name="heyreach", specs=hr_specs)
+    partial_stops = {s.id: s.reason for s in hr_partial_run.ledger._stages["apply"]._stopped}
+    check("only Mahan connected: the two Luka-named live rows refused apply:seat_missing",
+          {partial_stops.get("row2:li/podcast/L4/Owner/no-note"),
+           partial_stops.get("row4:li/mentorship/L4/Owner/no-note")},
+          {"apply:seat_missing"})
+    check("only Mahan connected: the Mahan-named live row is NOT in the stop list "
+          "(its seat IS connected)",
+          "row8:li/content/L2/Manager/no-note" in partial_stops, False)
+    check("only Mahan connected: content/no-note's campaign got exactly Mahan assigned",
+          any(c[0] == "assign_accounts" and c[1] == "hr-seq-drift"
+              and c[2] == ["mahan@fake.li"] for c in hr_partial_fake.calls), True)
+
+    print("\nheyreach: correct single-seat assignment for each of the 3 live rows "
+          "(default two-seat fake, both connected)")
+    check("podcast/no-note (create): create_campaign got exactly [Luka] as account_ids",
+          [c[2].get("account_ids") for c in hr_fake.calls
+           if c[0] == "create_campaign" and c[1] == "li/podcast/L4/Owner/no-note"],
+          [["luka@fake.li"]])
+    check("mentorship/no-note (rename hr-rename, was both seats): reassigned to exactly Luka",
+          any(c[0] == "assign_accounts" and c[1] == "hr-rename" and c[2] == ["luka@fake.li"]
+              for c in hr_fake.calls), True)
+    check("content/no-note (unchanged hr-seq-drift, was both seats): reassigned to exactly Mahan",
+          any(c[0] == "assign_accounts" and c[1] == "hr-seq-drift" and c[2] == ["mahan@fake.li"]
+              for c in hr_fake.calls), True)
+    hr_seated = {c.id: c for c in hr_fake._campaigns.values()}
+    check("hr-rename now carries exactly Luka, not Mahan too",
+          hr_seated["hr-rename"].senders, ("luka@fake.li",))
+    check("hr-seq-drift now carries exactly Mahan, not Luka too",
+          hr_seated["hr-seq-drift"].senders, ("mahan@fake.li",))
 
     print("\nheyreach: --heyreach-seats/HEYREACH_SEAT_IDS override, direct "
           "(WPL3 review fix, 2026-09-17)")

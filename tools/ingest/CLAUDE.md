@@ -1493,6 +1493,97 @@ Six confirmed findings from a review of this package, all fixed:
   and the corrected 3 (the real table-stage failures only), both now
   pinned by `--selftest`.
 
+### 2026-09-17 (later still) · Column N, the dedicated-seat rule — 397 checks
+
+Decision (`context/process/decisions.md`, 2026-09-17 "Refinement"):
+LinkedIn campaigns are dedicated to one seat each, not rotated across a
+shared pool. The Campaigns tab gained column N, header `seat`, holding the
+seat owner's first name (`Luka` or `Mahan`) for a LIVE row, blank for a row
+not live yet — the real sheet already carries `Luka`/`Luka`/`Mahan` on the
+three rows the "Refinement" decision names live
+(`li/podcast/L4/Owner/no-note`, `li/mentorship/L4/Owner/no-note`,
+`li/content/L2/Manager/no-note`), confirmed by a direct read while this
+landed. `TAB_RANGE` widened to `A1:N200`; `TabRow.seat`/`COL_SEAT` (13) read
+it; `tools/planner/sheet.py`'s own `CAMPAIGNS_RANGE` already covered N
+(`'Campaigns!A1:N60'`) before this pass, so it needed no change — the
+planner routes by name/lane, never by seat.
+
+- **`resolve_seat_name(cell, accounts)`** (pure, new) is the one place a
+  seat cell is turned into a connected-account key: exactly one connected
+  seat's first name matches → that key; two seats share the first name and
+  the cell is one word, or a two-word cell still doesn't pick one uniquely
+  → `"ambiguous"`; nothing matches → `"missing"`. `_account_first_last`
+  reads `raw['firstName']`/`raw['lastName']` (HeyReach's real
+  `li_account/GetAll` shape) or falls back to splitting `Account.from_name`.
+- **Four new closed reasons**, one per stage, none of them retrofitted onto
+  an existing code: `table:seat_required` (a LIVE LinkedIn row's seat cell
+  is blank — checked from the row alone, no network), `match:seat_ambiguous`
+  (the seat cell is ambiguous among CURRENTLY connected seats — `plan()`
+  takes an optional `heyreach_accounts` snapshot, fetched once in
+  `reconcile()` before `plan()` runs, so this stays a pure function),
+  `apply:seat_missing` (the named seat resolves to nobody connected right
+  now — a readiness fact, not a data defect, checked per row inside
+  `apply_actions` exactly where `apply:no_seats` already lived), and
+  `check:seat_mismatch` (the live campaign's assigned accounts don't equal
+  EXACTLY the one named seat — a ROUTING defect, never folded into
+  `_CONFIG_ONLY_REASON`, so it fails both the routing and configured
+  verdicts the way `check:name_mismatch`/`check:sequence_mismatch` already
+  do). A row with NO named seat (every LinkedIn row before this column
+  existed, or one genuinely not live yet) keeps the exact pre-existing
+  `check:not_configured`/`no_seat_assigned` / blanket-seats-pool behaviour
+  — this feature only tightens the rule where the tab actually names a
+  seat, it does not retroactively demand one everywhere.
+- **`apply_actions` assigns exactly one seat, per row, when the row names
+  one.** The old blanket `seats` tuple (every connected account, handed to
+  every create/rename/adopt/unchanged call) is now the FALLBACK for a
+  blank-seat-cell row only; a named-seat row gets `account_ids = [row_seat_id]`
+  everywhere the old code said `seats` — `create_campaign`, `set_sequence`'s
+  sibling `assign_accounts` call, and the rename/adopt/unchanged branch's
+  own `seats_needed` diff (`set(view.senders) != {row_seat_id}`, not merely
+  "is it empty"). `_heyreach_problems` gained an `expected_seat` param for
+  the same exact-match verification on the post-write read-back.
+  `--heyreach-seats`/`HEYREACH_SEAT_IDS` (the raw-id override for `li_account/
+  GetAll`'s own live 0-seat gap) carries no first-name data to resolve a
+  cell against, so it deliberately disables per-row resolution and falls
+  every row back to the blanket override list — unchanged behaviour for
+  that path, proven by the pre-existing override selftest still passing.
+- **`FakeHeyReach`'s two default seats now carry real `firstName`/
+  `lastName`/`id`/`authIsValid`** (`_SEAT_DIRECTORY`: `luka@fake.li` →
+  Luka Eric/1001, `mahan@fake.li` → Mahan Khan/1002; any other seat email a
+  test passes gets a derived name off its local part) — the fake was
+  keying `accounts()` by email alone before this, which cannot exercise a
+  first-name resolution rule at all.
+- **The WPL3 17-row fixture now carries three live rows.**
+  `fixtures/wpl3-campaigns-tab-linkedin.csv` gained the `seat` column and
+  flipped `live` to `TRUE` with `seat=Luka`/`Luka`/`Mahan` on exactly the
+  three rows the real sheet already has live — two of the three (rows 4
+  and 8, `hr-rename`/`hr-seq-drift`) already carried BOTH fake seats
+  assigned in `wpl3-heyreach-workspace.json`, which is what turns the
+  existing fixture into a live "check mismatch, apply reassigns to the one
+  seat" case with zero new fixture data needed. `python3 -m
+  tools.ingest.campaign_reconcile --selftest`: **397** checks, all green
+  (370 above + 27 new: `resolve_seat_name` direct, `table_stage`/`plan()`
+  direct, `judge_check` direct, the reworked `apply:no_seats`/
+  `apply:seat_missing` split, a new "only one of two seats connected"
+  scenario, and the three-live-rows single-seat-assignment proof against
+  the existing pass-1/pass-2 apply run). `test_copy_doc`/`test_ledger`
+  untouched, still green.
+- **Live dry run** (`set -a && . ./.env && set +a && python3 -m
+  tools.ingest.campaign_reconcile --provider heyreach --label
+  wpl3-dry-seats`): all 8 real LinkedIn rows still plan `create` (HeyReach
+  holds none of them yet) and stop `check:missing_id` — the seat rule
+  never gets a chance to run against a campaign that doesn't exist, so
+  this dry run looks identical to the 2026-09-17 "347 checks" entry
+  above's live dry run. **Directly confirmed, read-only
+  (`HeyReachProvider(...).accounts()`): 0 seats connected today**, same
+  live gap this file has recorded since WPL1. An `--apply` run today (not
+  run — out of this pass's scope) would create the 5 not-yet-live rows
+  normally (blanket-pool fallback, unaffected) and stop each of the 3 live
+  rows `apply:seat_missing` individually — "Luka"/"Mahan" name nobody
+  `li_account/GetAll` currently returns — never the blanket `apply:no_seats`,
+  since the pool has a real per-row name to fail against, not an empty
+  pool.
+
 ## The ledger and the run report
 
 The six stations plus dispatch account for every row through `ledger.py`:
