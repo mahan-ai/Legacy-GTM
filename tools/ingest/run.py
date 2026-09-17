@@ -246,7 +246,11 @@ def cmd_run(args) -> int:
     # model, and only if one is configured. No key = blanks for review.
     tail_sent = tail_filled = 0
     if not args.no_llm:
-        tail_sent, tail_filled = llm.fill_tail(batch)
+        classifier = None
+        if getattr(args, "classifier", "openrouter") == "jev":
+            from . import jev as ingest_jev
+            classifier = ingest_jev.classify_titles
+        tail_sent, tail_filled = llm.fill_tail(batch, classifier=classifier)
 
     # AFTER the tail fill, or `enrich:unclassified_title` would flag rows the
     # tail was about to fill.
@@ -436,6 +440,11 @@ def main(argv: list[str] | None = None) -> int:
             s.add_argument("--batch", help="source_batch label (default: the filename)")
             s.add_argument("--no-llm", dest="no_llm", action="store_true",
                            help="skip the model tail; leave unresolved titles blank")
+            s.add_argument("--classifier", dest="classifier",
+                           choices=("openrouter", "jev"), default="openrouter",
+                           help="model tail for titles the lookup table left "
+                                "blank (default: openrouter). jev needs "
+                                "TYPESAFE_API_KEY; it does not replace the table")
             # Enriching a file and queueing it for outreach are separate
             # decisions. An off-niche list is still worth cleaning up in the
             # CRM; it just shouldn't be staged for sending.

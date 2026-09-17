@@ -20,6 +20,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from ..ingest.ledger import LedgerError, Stage  # noqa: F401  (LedgerError: caller's contract)
+from ..ingest import jev
 from .state import stop_row
 
 if TYPE_CHECKING:
@@ -415,3 +416,97 @@ def ingest(run: 'RunDir', state: dict, responses: list[dict], stage: Stage) -> d
         summary['passed'] += 1
 
     return summary
+
+
+_VERDICT = ("pass", "rewrite")
+
+
+def _judge_questions(findings: list[Finding], batch_hooks: list[str] | None) -> dict[str, dict]:
+    """Typed half of the model pass. Jev does not generate a rewrite —
+    `ingest` already falls back to the original hook when `hook` is
+    empty, and `regex_judge` still gates whatever lands. The questions
+    are the three things the Sonnet prompt was asked to judge that the
+    regex cannot: specificity, voice, diversity."""
+    others = "\n".join(f"- {h}" for h in (batch_hooks or []) if h) or "(none)"
+    finding_text = (
+        "; ".join(f"{f.code}: {f.detail}" for f in findings)
+        if findings else "none"
+    )
+    return {
+        "verdict": jev.choice(
+            "pass if the hook is good as written; rewrite if it needs a "
+            f"corrected hook. Regex already flagged: {finding_text}. "
+            "Never pass a hook the regex flagged.",
+            {
+                "pass": "Specific, human voice, distinct opener, no regex findings.",
+                "rewrite": "Needs a corrected hook before it can send.",
+            },
+        ),
+        "specific": jev.noul(
+            "Is this hook about one specific public artifact, not a generic compliment?"
+        ),
+        "voice": jev.noul(
+            "Does this sound like a person wrote it, not a template or a model?"
+        ),
+        "diverse": jev.noul(
+            "Is the opener distinct from these other hooks in the same batch:\n"
+            + others
+        ),
+    }
+
+
+def decide(key: str, person: dict, findings: list[Finding], *,
+           asker=None, batch_hooks: list[str] | None = None) -> dict:
+    """One person, one System One call, one ingest-shaped verdict row.
+
+    `hook` is always empty: Jev cannot write copy. `judge.ingest` then
+    keeps the original hook, re-runs `regex_judge`, and stops the row
+    on leftover findings — the same gate a model that ignored the fix
+    list already hits. `asker` is the injection seam.
+
+    Regex findings force `rewrite` in code, even if Jev says pass —
+    the table is the better evidence, same rule as title classification.
+    """
+    asker = asker or jev.ask
+    hook = person.get("hook", "")
+    artifact = person.get("artifact") or {}
+    state = (
+        f"key: {key}\n"
+        f"tier: {person.get('tier', '')}\n"
+        f"angle: {person.get('angle', '')}\n"
+        f"theme: {artifact.get('theme', '')}\n"
+        f"hook: {hook}\n"
+        f"required fixes: "
+        + ("; ".join(f"{f.code}: {f.detail}" for f in findings) or "none")
+    )
+    resp = asker(state, _judge_questions(findings, batch_hooks))
+    verdict = resp.picked("verdict", allow=_VERDICT) or "rewrite"
+    if findings:
+        verdict = "rewrite"
+    reasons = [f.code for f in findings]
+    if verdict == "rewrite" and not findings:
+        for name, label in (
+            ("specific", "judge:not_specific"),
+            ("voice", "judge:template_voice"),
+            ("diverse", "judge:duplicate_opener"),
+        ):
+            if resp.yes(name) is False:
+                reasons.append(label)
+        if not reasons:
+            reasons.append("judge:model_reject")
+    return {
+        "key": key,
+        "verdict": verdict,
+        "reasons": reasons,
+        "hook": "",
+        "_jev": {
+            "skipped": resp.skipped,
+            "seconds": round(resp.seconds, 4),
+            "usd": resp.usd,
+            "input_tokens": resp.input_tokens,
+            "verdict_confidence": (resp.answers.get("verdict") or jev.Answer("", "")).confidence,
+            "specific": resp.noul("specific"),
+            "voice": resp.noul("voice"),
+            "diverse": resp.noul("diverse"),
+        },
+    }

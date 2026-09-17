@@ -17,6 +17,7 @@ import os
 from typing import TYPE_CHECKING
 
 from ..ingest.ledger import LedgerError, Stage  # noqa: F401  (LedgerError: caller's contract)
+from ..ingest import jev
 from .state import stop_row
 
 if TYPE_CHECKING:
@@ -237,3 +238,114 @@ def ingest(run: 'RunDir', state: dict, responses: list[dict], stage: Stage) -> d
         summary['extra_keys'] += len(set(by_key) - set(batch_keys))
 
     return summary
+
+
+# Byte-identical to the prompt schema's artifact.kind enum. A value not on
+# this list is dropped the same way enrich drops an unknown Attio option.
+ARTIFACT_KINDS = (
+    "podcast", "interview", "news", "linkedin", "award", "about", "video", "none",
+)
+_IDENTITY = ("confirmed", "collision", "unknown")
+_HIT_CHOICE_CAP = 12
+
+
+def _identify_questions(hits: list[dict]) -> dict[str, dict]:
+    """Typed half of identify. Jev cannot write `what` / `theme` /
+    `provenance` — those stay blank and a later generative pass (or a
+    human) fills them. The questions here are the ones the ingest schema
+    actually branches on."""
+    hit_criteria = {jev.UNKNOWN: "None of these hits is about this person."}
+    for i, hit in enumerate(hits[:_HIT_CHOICE_CAP]):
+        url = (hit.get("url") or "").strip() or f"hit-{i}"
+        title = (hit.get("title") or "")[:160]
+        hit_criteria[str(i)] = f"{url} | {title}"
+    return {
+        "identity": jev.choice(
+            "Do these hits describe the SAME person as the CRM row "
+            "(same company, city, or title)? confirmed = yes, one person; "
+            "collision = two different people mixed into the hits; "
+            "unknown = cannot tell.",
+            {
+                "confirmed": "The hits are about the CRM person.",
+                "collision": "The hits mix two different people.",
+                "unknown": "Not enough to tell, or no matching hits.",
+            },
+        ),
+        "company_matches": jev.noul(
+            "Do the hits name the same company or domain as the CRM row?"
+        ),
+        "city_matches": jev.noul(
+            "Do the hits place the person in the same city as the CRM row? "
+            "If the CRM city is blank, treat a matching metro as yes."
+        ),
+        "title_matches": jev.noul(
+            "Do the hits show the same (or a current equivalent) job title?"
+        ),
+        "artifact_kind": jev.choice(
+            "What kind is the single strongest artifact for an outreach hook?",
+            {k: k for k in ARTIFACT_KINDS},
+        ),
+        "artifact_hit": jev.choice(
+            "Which evidence hit is that single strongest artifact?",
+            hit_criteria,
+        ),
+    }
+
+
+def decide(key: str, entry: dict, hits: list[dict], *,
+           asker=None) -> dict:
+    """One person, one System One call, one ingest-shaped row.
+
+    `asker` is the injection seam (tests pass a fake; production is
+    `jev.ask`). A skipped / low-confidence call returns identity
+    `unknown` and artifact kind `none` — same as a worker that
+    abstained, never a crash. String fields Jev cannot generate
+    (`what`, `theme`, `provenance`) stay empty; url/title/published
+    are copied from the chosen hit so ingest still has a pointer.
+    """
+    asker = asker or jev.ask
+    hits = hits if isinstance(hits, list) else []
+    resp = asker(_person_block(key, entry, hits), _identify_questions(hits))
+    identity = resp.picked("identity", allow=_IDENTITY) or "unknown"
+    kind = resp.picked("artifact_kind", allow=ARTIFACT_KINDS) or "none"
+    hit_idx = resp.picked(
+        "artifact_hit",
+        allow=tuple(str(i) for i in range(min(len(hits), _HIT_CHOICE_CAP))),
+    )
+    chosen = hits[int(hit_idx)] if hit_idx is not None else {}
+    if identity != "confirmed":
+        kind = "none"
+        chosen = {}
+    if kind == "none":
+        chosen = {}
+    company_m = resp.yes("company_matches")
+    city_m = resp.yes("city_matches")
+    title_m = resp.yes("title_matches")
+    return {
+        "key": key,
+        "identity": identity,
+        "company_matches": True if company_m is None else company_m,
+        "city_matches": True if city_m is None else city_m,
+        "title_matches": True if title_m is None else title_m,
+        "artifact": {
+            "url": chosen.get("url") or "",
+            "kind": kind,
+            "title": chosen.get("title") or "",
+            "published": (chosen.get("publishedDate") or "")[:10],
+            "what": "",
+            "theme": "",
+            "provenance": "",
+        },
+        "notes": resp.skipped or "",
+        "_jev": {
+            "skipped": resp.skipped,
+            "seconds": round(resp.seconds, 4),
+            "usd": resp.usd,
+            "input_tokens": resp.input_tokens,
+            "identity_confidence": (resp.answers.get("identity") or jev.Answer("", "")).confidence,
+            "kind_confidence": (resp.answers.get("artifact_kind") or jev.Answer("", "")).confidence,
+            "title_noul": resp.noul("title_matches"),
+            "company_noul": resp.noul("company_matches"),
+            "city_noul": resp.noul("city_matches"),
+        },
+    }

@@ -40,6 +40,11 @@ if os.path.exists(os.path.join(os.path.dirname(__file__), 'test_preflight.py')):
 else:
     PREFLIGHT_TESTS, PREFLIGHT_FAILURES = (), []
 
+if os.path.exists(os.path.join(os.path.dirname(__file__), 'test_jev.py')):
+    from .test_jev import FAILURES as JEV_FAILURES, TESTS as JEV_TESTS
+else:
+    JEV_TESTS, JEV_FAILURES = (), []
+
 FAILURES: list[str] = []
 
 # This unit's fixture file — one `clean` reason per row (docs in the test
@@ -5163,6 +5168,8 @@ def main() -> int:
         # unit's file exists (see the import guard above).
         for fn in PREFLIGHT_TESTS:
             _run(fn)
+        for fn in JEV_TESTS:
+            _run(fn)
         # WP6b Unit 3 — events.py's own selftest, run in-process the same
         # way rather than via a separate `python3 -m` invocation, so one
         # command still covers the whole package.
@@ -5176,6 +5183,7 @@ def main() -> int:
     FAILURES.extend(LEDGER_FAILURES)
     FAILURES.extend(ACCOUNT_STATE_FAILURES)
     FAILURES.extend(PREFLIGHT_FAILURES)
+    FAILURES.extend(JEV_FAILURES)
     if FAILURES:
         print(f"{len(FAILURES)} FAILED\n")
         for f in FAILURES:

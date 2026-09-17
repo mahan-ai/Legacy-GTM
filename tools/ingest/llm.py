@@ -134,15 +134,20 @@ def classify_titles(titles: list[str]) -> dict[str, Classification]:
     return resolved
 
 
-def fill_tail(rows) -> tuple[int, int]:
+def fill_tail(rows, *, classifier=None) -> tuple[int, int]:
     """Classify rows the deterministic tier left incomplete.
 
-    Returns (rows_sent, rows_resolved).
+    Returns (rows_sent, rows_resolved). `classifier` is the same injection
+    seam `tools/finder/rank.classify_tail` uses: None means this module's
+    OpenRouter `classify_titles`; a callable (Jev, a test fake) is used
+    as-is. The lookup table is never overwritten — only blanks fill.
     """
     pending = [r for r in rows if r.job_title and not (r.seniority and r.role_type)]
     if not pending:
         return 0, 0
-    answers = classify_titles([r.job_title for r in pending])
+    if classifier is None:
+        classifier = classify_titles
+    answers = classifier([r.job_title for r in pending])
     filled = 0
     for row in pending:
         got = answers.get(row.job_title)

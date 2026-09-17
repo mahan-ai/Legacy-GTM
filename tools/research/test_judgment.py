@@ -849,8 +849,69 @@ def test_judge_ingest() -> None:
         check("JUD-21: lane fallback treats it as mentorship", s21['passed'], 1)
 
 
+def test_jev_decide() -> None:
+    """The Jev seams on identify/judge: typed answers only, regex still
+    wins, no generated copy. Offline — a fake asker, no network."""
+    from ..ingest import jev as ingest_jev
+
+    def asker(choice_map, noul_map=None, confidence=0.9):
+        def ask(state, questions, **_kw):
+            answers = {}
+            for name, q in questions.items():
+                if q.get('type') == 'choice':
+                    answers[name] = {
+                        'type': 'choice',
+                        'choice': choice_map.get(name, 'unknown'),
+                        'confidence': confidence,
+                    }
+                elif q.get('type') == 'noul':
+                    answers[name] = {
+                        'type': 'noul',
+                        'noul': (noul_map or {}).get(name, 0.9),
+                    }
+            return ingest_jev.parse_response({'answers': answers})
+        return ask
+
+    hits = [{'url': 'https://ex.com/p', 'title': 'Talk',
+             'publishedDate': '2026-04-01T00:00:00Z', 'text': 'Pat of Acme'}]
+    entry = _entry(status='researched', name='Pat', title='CEO',
+                   company='Acme Co', city='Boston', domain='acme.com')
+    row = identify.decide(
+        'pat@acme.com', entry, hits,
+        asker=asker({'identity': 'confirmed', 'artifact_kind': 'podcast',
+                     'artifact_hit': '0'}),
+    )
+    check('IDE-jev: confirmed', row['identity'], 'confirmed')
+    check('IDE-jev: kind from choice', row['artifact']['kind'], 'podcast')
+    check('IDE-jev: no generated theme', row['artifact']['theme'], '')
+
+    person = _entry(status='written', hook=(
+        'was listening to a show and your episode came up. '
+        'would love to have you on my podcast.'),
+                    company='Acme Co', domain='acme.com')
+    person['tier'] = 'podcast'
+    findings = regex_judge(person['hook'], company='Acme Co',
+                           domain='acme.com', tier='podcast')
+    verdict = judge.decide(
+        'pat@acme.com', person, findings,
+        asker=asker({'verdict': 'pass'}),
+    )
+    check('JUD-jev: clean hook may pass', verdict['verdict'], 'pass')
+    check('JUD-jev: empty rewrite', verdict['hook'], '')
+
+    dirty = 'Saw your talk at Acme — that story stayed with me.'
+    dirty_findings = regex_judge(dirty, company='Acme Co', domain='acme.com',
+                                 tier='podcast')
+    person['hook'] = dirty
+    forced = judge.decide(
+        'pat@acme.com', person, dirty_findings,
+        asker=asker({'verdict': 'pass'}),
+    )
+    check('JUD-jev: regex findings force rewrite', forced['verdict'], 'rewrite')
+
+
 TESTS = (test_angles, test_identify, test_tier, test_write,
-         test_judge_regex, test_judge_ingest)
+         test_judge_regex, test_judge_ingest, test_jev_decide)
 
 
 def main() -> int:
@@ -868,7 +929,7 @@ def main() -> int:
             print(f"  - {f}\n")
         return 1
     print("all judgment tests passed "
-          "(ANG-1..2, IDE-1..8, TIE-1..3, WRI-1..6, JUD-1..21)")
+          "(ANG-1..2, IDE-1..8, TIE-1..3, WRI-1..6, JUD-1..21, JUD-jev)")
     return 0
 
 
