@@ -2946,6 +2946,85 @@ findings, and where each landed:
   built on a new `_Recorder(bcc_overwrite_emails=...)` mode that simulates
   exactly this bug.
 
+## The InboxKit export
+
+`inboxkit_export.py` turns InboxKit's mailbox API into `fleet.py`'s own
+`fleet_credentials.csv` shape, so a pilot fleet provisioned in InboxKit
+reaches `fleet connect` without a hand-typed CSV.
+
+```bash
+python3 -m tools.ingest.test_inboxkit_export         # 12 checks, fixtures only, no network
+python3 -m tools.ingest.inboxkit_export --selftest   # same 12, via the CLI entry point
+set -a && . ./.env && set +a && python3 -m tools.ingest.inboxkit_export \
+    --workspace <uid> [--status active] [--daily-limit N] [--label X]   # dry by default
+# add --write to actually create --out (default tools/ingest/fleet_credentials.csv)
+```
+
+- **Two ledger stages, `mailboxes` then `credentials`, own vocabulary
+  (`reasons.INBOXKIT_REASONS`/`FLAGS`, an `export:` prefix — never `fleet:`,
+  since a row this module writes still has to survive `fleet connect`'s own
+  checks untouched).** `mailboxes` passes a row only when InboxKit's own
+  `status == 'active'` AND `platform` is one this module knows a documented
+  SMTP/IMAP host pair for (`export:not_active` / `export:platform_unsupported`
+  otherwise); `credentials` passes only when `show-credentials` actually
+  returned a usable secret (`export:no_credentials` / `export:api_error`
+  otherwise).
+- **Dry by default, exactly `fleet.py`'s posture: `--write` is the only
+  thing that writes.** Without it the run reports the stage table and the
+  count it would export, and touches no file. The output path also goes
+  through the same `git check-ignore` guard `fleet connect` runs on its
+  INPUT csv (`fleet._gitignore_guard`, reused, not reimplemented) — refuses
+  to write anywhere not gitignored.
+- **A credential never reaches a print, an exception message, or the run
+  report.** The report's `extra` carries counts and a path only
+  (`listed`, `mailboxes_passed`, `credentials_passed`, `written`,
+  `out_path`); the printed stage table names a `uid` and a reason, never a
+  secret; `InboxKitError` messages carry vendor text but never a
+  credential (the credentials endpoint's own body is never echoed back
+  whole).
+- **Live-verified 2026-09-17 against workspace
+  `da5d0fb6-a59d-433a-915f-28a44e56f5b6`, three findings that corrected the
+  task's own brief:**
+  - **The real `platform` enum is bigger than the docs' response-schema
+    page documents.** `docs.inboxkit.com`'s "List mailboxes" response
+    schema names only `GOOGLE`/`MICROSOFT`; a live 400 on the list call
+    itself reads `"platform must be one of [GOOGLE, MICROSOFT, AZURE,
+    SMTP]"` — confirming the task's own `AZURE`/`SMTP` example was correct
+    even though the docs page alone wouldn't have shown it.
+    `PLATFORM_HOSTS` still only maps `GOOGLE`/`MICROSOFT` (the only two
+    with a documented SMTP/IMAP host pair); `AZURE` and `SMTP` mailboxes
+    stop `export:platform_unsupported` rather than guess a host pair.
+  - **The list request's own `platform` field 400s on an empty string** —
+    it must be a valid enum value or omitted entirely, never `""`. Fixed:
+    `list_mailboxes` only sends `platform` when a caller actually filters
+    by it, the same posture `status` already had.
+  - **A bare `Python-urllib` User-Agent trips Cloudflare's bot-signature
+    check** — a 403 `"Error 1010: Access denied"` with every other header
+    correct. Fixed by sending the same `USER_AGENT = "gtm-hub-dispatch/1.0"`
+    literal `smartlead.py`/`heyreach.py` already send.
+- **A live mailbox's own JSON has no bare `email` field** — confirmed
+  against workspace `da5d0fb6-a59d-433a-915f-28a44e56f5b6`'s real response,
+  field names: `_id, createdAt, dns_propagation_status, domain_name,
+  first_name, forwarding_email, is_admin, last_name,
+  mailbox_reactivation_status, mailbox_update_status, platform,
+  prepaid_until, profile_picture, renewal_cycle, renewal_date,
+  renewal_status, sequencer_status, sequencers, status, tags, uid,
+  updatedAt, username` — `mailbox_email()` builds `username@domain_name`
+  (honouring a bare `email` key if a future response ever carries one).
+  `show-credentials` on a live `processing` mailbox 400s outright
+  (`{"error":true,"message":"Mailbox is not active yet..."}`) rather than
+  returning empty fields — never actually reached in practice, since the
+  `mailboxes` stage already gates every non-`active` row out before a
+  credentials call is ever made, but confirms `export:api_error`'s
+  exception-catching path is the right one for it, not
+  `export:no_credentials`.
+- **Live dry run, workspace `da5d0fb6-a59d-433a-915f-28a44e56f5b6`
+  (`tools/ingest/runs/2026-09-17-pilot-final.json`): 13 of 13 pilot
+  mailboxes stopped `export:not_active`** (`scheduled` / `processing` /
+  `configuring_dkim`), balanced, exit 0 — expected, since the pilot fleet
+  was still provisioning at the time of this run. Re-run once the fleet
+  reports `active` to actually reach the `credentials` stage.
+
 ## The cutover checklist (WP15)
 
 `tools/ingest/cutover.py` rebuilds the WP15 go checklist as a real,

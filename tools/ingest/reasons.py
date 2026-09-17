@@ -652,3 +652,35 @@ HEYREACH_SMOKE_FLAGS = {
         'heyreach:create_incomplete',     # create_campaign raised HeyReachCreateIncomplete; cleanup still ran
     }),
 }
+
+# ---------------------------------------------------------------- inboxkit export
+# `tools.ingest.inboxkit_export` turns InboxKit's mailbox API
+# (`POST /v1/api/mailboxes/list`, `GET /v1/api/mailboxes/show-credentials`)
+# into `fleet.py`'s own `fleet_credentials.csv` shape — two ledger stages,
+# `mailboxes` (arrived = every mailbox InboxKit listed) then `credentials`
+# (arrived = the ones `mailboxes` passed). Deliberately its own small
+# vocabulary, an `export:` prefix (never `fleet:`), because a row this
+# module writes still has to survive `fleet connect`'s OWN checks
+# (`row_problem`, `imap_mismatch`, `fleet:already_connected`, ...)
+# untouched — the two tools' reasons must never collide or be confused for
+# one another. Kept out of REASONS/FLAGS for the same reason EVENT_REASONS,
+# SMOKE_REASONS, FLEET_REASONS, SWEEP_REASONS, CUTOVER_REASONS and
+# HEYREACH_SMOKE_REASONS are: test_ledger.test_vocabulary_shape pins
+# REASONS' keys to INGEST_STAGES | DISPATCH_STAGES.
+INBOXKIT_STAGES = ('mailboxes', 'credentials')
+INBOXKIT_REASONS = {
+    'mailboxes': frozenset({
+        'export:not_active',            # InboxKit's own `status` isn't 'active'
+        'export:platform_unsupported',  # platform isn't GOOGLE or MICROSOFT — no
+                                         # documented SMTP/IMAP host pair to send (AZURE,
+                                         # a plain SMTP mailbox, or anything else undocumented)
+    }),
+    'credentials': frozenset({
+        'export:no_credentials',  # show-credentials came back with no usable password/app_password
+        'export:api_error',       # the show-credentials call itself raised, or reported error: true
+    }),
+}
+INBOXKIT_FLAGS = {
+    'mailboxes': frozenset(),
+    'credentials': frozenset(),
+}
