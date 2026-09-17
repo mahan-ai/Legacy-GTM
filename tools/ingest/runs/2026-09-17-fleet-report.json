@@ -1,0 +1,113 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-09-17-fleet-report",
+ "label": "fleet-report",
+ "started": "2026-09-17T20:15:50Z",
+ "ended": "2026-09-17T20:15:53Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "survey",
+   "arrived": 8,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "l.eric@getnairon.com",
+     "reason": "fleet:not_pool_ready",
+     "detail": "pool:warmup_incomplete: days_in_warmup None < 14"
+    },
+    {
+     "id": "luka.e@getnairon.com",
+     "reason": "fleet:not_pool_ready",
+     "detail": "pool:warmup_incomplete: days_in_warmup None < 14"
+    },
+    {
+     "id": "luka.eric@getnairon.com",
+     "reason": "fleet:not_pool_ready",
+     "detail": "pool:warmup_incomplete: days_in_warmup None < 14"
+    },
+    {
+     "id": "luka.eric@naironteam.com",
+     "reason": "fleet:not_pool_ready",
+     "detail": "pool:warmup_incomplete: days_in_warmup None < 14"
+    },
+    {
+     "id": "luka@getnairon.com",
+     "reason": "fleet:not_pool_ready",
+     "detail": "pool:warmup_incomplete: days_in_warmup None < 14"
+    },
+    {
+     "id": "luka@naironteam.com",
+     "reason": "fleet:not_pool_ready",
+     "detail": "pool:warmup_incomplete: days_in_warmup None < 14"
+    },
+    {
+     "id": "lukaeric@getnairon.com",
+     "reason": "fleet:not_pool_ready",
+     "detail": "pool:warmup_incomplete: days_in_warmup None < 14"
+    },
+    {
+     "id": "lukaeric@naironteam.com",
+     "reason": "fleet:not_pool_ready",
+     "detail": "pool:warmup_incomplete: days_in_warmup None < 14"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "survey": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "pool": [],
+  "exclusions": [
+   {
+    "email": "l.eric@getnairon.com",
+    "reason": "pool:warmup_incomplete",
+    "detail": "days_in_warmup None < 14"
+   },
+   {
+    "email": "luka.e@getnairon.com",
+    "reason": "pool:warmup_incomplete",
+    "detail": "days_in_warmup None < 14"
+   },
+   {
+    "email": "luka.eric@getnairon.com",
+    "reason": "pool:warmup_incomplete",
+    "detail": "days_in_warmup None < 14"
+   },
+   {
+    "email": "luka.eric@naironteam.com",
+    "reason": "pool:warmup_incomplete",
+    "detail": "days_in_warmup None < 14"
+   },
+   {
+    "email": "luka@getnairon.com",
+    "reason": "pool:warmup_incomplete",
+    "detail": "days_in_warmup None < 14"
+   },
+   {
+    "email": "luka@naironteam.com",
+    "reason": "pool:warmup_incomplete",
+    "detail": "days_in_warmup None < 14"
+   },
+   {
+    "email": "lukaeric@getnairon.com",
+    "reason": "pool:warmup_incomplete",
+    "detail": "days_in_warmup None < 14"
+   },
+   {
+    "email": "lukaeric@naironteam.com",
+    "reason": "pool:warmup_incomplete",
+    "detail": "days_in_warmup None < 14"
+   }
+  ]
+ }
+}

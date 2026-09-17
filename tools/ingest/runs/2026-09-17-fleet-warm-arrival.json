@@ -1,0 +1,112 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-09-17-fleet-warm-arrival",
+ "label": "fleet-warm-arrival",
+ "started": "2026-09-17T20:17:52Z",
+ "ended": "2026-09-17T20:17:59Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "warm",
+   "arrived": 8,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "l.eric@getnairon.com",
+     "reason": "fleet:warmup_failed",
+     "detail": "smartlead POST https://server.smartlead.ai/api/v1/email-accounts/23437549/warmup?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"daily_rampup\\\" must be larger than or equal to 5\",\"validation\":{\"source\":\"body\",\"keys\":[\"daily_rampup\"]}}"
+    },
+    {
+     "id": "luka.e@getnairon.com",
+     "reason": "fleet:warmup_failed",
+     "detail": "smartlead POST https://server.smartlead.ai/api/v1/email-accounts/23437550/warmup?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"daily_rampup\\\" must be larger than or equal to 5\",\"validation\":{\"source\":\"body\",\"keys\":[\"daily_rampup\"]}}"
+    },
+    {
+     "id": "luka.eric@getnairon.com",
+     "reason": "fleet:warmup_failed",
+     "detail": "smartlead POST https://server.smartlead.ai/api/v1/email-accounts/23437545/warmup?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"daily_rampup\\\" must be larger than or equal to 5\",\"validation\":{\"source\":\"body\",\"keys\":[\"daily_rampup\"]}}"
+    },
+    {
+     "id": "luka.eric@naironteam.com",
+     "reason": "fleet:warmup_failed",
+     "detail": "smartlead POST https://server.smartlead.ai/api/v1/email-accounts/23437558/warmup?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"daily_rampup\\\" must be larger than or equal to 5\",\"validation\":{\"source\":\"body\",\"keys\":[\"daily_rampup\"]}}"
+    },
+    {
+     "id": "luka@getnairon.com",
+     "reason": "fleet:warmup_failed",
+     "detail": "smartlead POST https://server.smartlead.ai/api/v1/email-accounts/23437544/warmup?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"daily_rampup\\\" must be larger than or equal to 5\",\"validation\":{\"source\":\"body\",\"keys\":[\"daily_rampup\"]}}"
+    },
+    {
+     "id": "luka@naironteam.com",
+     "reason": "fleet:warmup_failed",
+     "detail": "smartlead POST https://server.smartlead.ai/api/v1/email-accounts/23437555/warmup?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"daily_rampup\\\" must be larger than or equal to 5\",\"validation\":{\"source\":\"body\",\"keys\":[\"daily_rampup\"]}}"
+    },
+    {
+     "id": "lukaeric@getnairon.com",
+     "reason": "fleet:warmup_failed",
+     "detail": "smartlead POST https://server.smartlead.ai/api/v1/email-accounts/23437547/warmup?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"daily_rampup\\\" must be larger than or equal to 5\",\"validation\":{\"source\":\"body\",\"keys\":[\"daily_rampup\"]}}"
+    },
+    {
+     "id": "lukaeric@naironteam.com",
+     "reason": "fleet:warmup_failed",
+     "detail": "smartlead POST https://server.smartlead.ai/api/v1/email-accounts/23437559/warmup?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"daily_rampup\\\" must be larger than or equal to 5\",\"validation\":{\"source\":\"body\",\"keys\":[\"daily_rampup\"]}}"
+    }
+   ],
+   "flags": [],
+   "seconds": 3.352
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 3.352,
+  "by_stage": {
+   "warm": 3.352
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "accounts": [
+   {
+    "email": "l.eric@getnairon.com",
+    "result": "failed",
+    "vendor_message": "smartlead POST https://server.smartlead.ai/api/v1/email-accounts/23437549/warmup?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"daily_rampup\\\" must be larger than or equal to 5\",\"validation\":{\"source\":\"body\",\"keys\":[\"daily_rampup\"]}}"
+   },
+   {
+    "email": "luka.e@getnairon.com",
+    "result": "failed",
+    "vendor_message": "smartlead POST https://server.smartlead.ai/api/v1/email-accounts/23437550/warmup?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"daily_rampup\\\" must be larger than or equal to 5\",\"validation\":{\"source\":\"body\",\"keys\":[\"daily_rampup\"]}}"
+   },
+   {
+    "email": "luka.eric@getnairon.com",
+    "result": "failed",
+    "vendor_message": "smartlead POST https://server.smartlead.ai/api/v1/email-accounts/23437545/warmup?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"daily_rampup\\\" must be larger than or equal to 5\",\"validation\":{\"source\":\"body\",\"keys\":[\"daily_rampup\"]}}"
+   },
+   {
+    "email": "luka.eric@naironteam.com",
+    "result": "failed",
+    "vendor_message": "smartlead POST https://server.smartlead.ai/api/v1/email-accounts/23437558/warmup?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"daily_rampup\\\" must be larger than or equal to 5\",\"validation\":{\"source\":\"body\",\"keys\":[\"daily_rampup\"]}}"
+   },
+   {
+    "email": "luka@getnairon.com",
+    "result": "failed",
+    "vendor_message": "smartlead POST https://server.smartlead.ai/api/v1/email-accounts/23437544/warmup?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"daily_rampup\\\" must be larger than or equal to 5\",\"validation\":{\"source\":\"body\",\"keys\":[\"daily_rampup\"]}}"
+   },
+   {
+    "email": "luka@naironteam.com",
+    "result": "failed",
+    "vendor_message": "smartlead POST https://server.smartlead.ai/api/v1/email-accounts/23437555/warmup?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"daily_rampup\\\" must be larger than or equal to 5\",\"validation\":{\"source\":\"body\",\"keys\":[\"daily_rampup\"]}}"
+   },
+   {
+    "email": "lukaeric@getnairon.com",
+    "result": "failed",
+    "vendor_message": "smartlead POST https://server.smartlead.ai/api/v1/email-accounts/23437547/warmup?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"daily_rampup\\\" must be larger than or equal to 5\",\"validation\":{\"source\":\"body\",\"keys\":[\"daily_rampup\"]}}"
+   },
+   {
+    "email": "lukaeric@naironteam.com",
+    "result": "failed",
+    "vendor_message": "smartlead POST https://server.smartlead.ai/api/v1/email-accounts/23437559/warmup?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad Request\",\"message\":\"\\\"daily_rampup\\\" must be larger than or equal to 5\",\"validation\":{\"source\":\"body\",\"keys\":[\"daily_rampup\"]}}"
+   }
+  ]
+ }
+}
