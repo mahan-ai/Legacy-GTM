@@ -1,0 +1,66 @@
+{
+  "_source": "live-probe",
+  "_captured": "2026-09-18",
+  "_call": "GET /api/v1/accounts/k199MovCTDSyNl5P-wajbQ",
+  "_note": "post-write health re-check (same shape as read:account:1)",
+  "status": 200,
+  "headers": {
+    "server": "nginx/1.30.3",
+    "date": "Fri, 18 Sep 2026 10:10:42 GMT",
+    "content-type": "application/json; charset=utf-8",
+    "content-length": "654",
+    "connection": "close",
+    "x-powered-by": "Express",
+    "vary": "Origin",
+    "access-control-allow-credentials": "true",
+    "cache-control": "no-cache, no-store, must-revalidate, proxy-revalidate",
+    "pragma": "no-cache",
+    "expires": "0"
+  },
+  "body": {
+    "object": "Account",
+    "connection_params": {
+      "im": {
+        "id": "<ours:mahan-throwaway>",
+        "publicIdentifier": "<ours:mahan-throwaway>",
+        "username": "<redacted:username>",
+        "connection_method": "credentials",
+        "premiumId": null,
+        "premiumFeatures": [],
+        "premiumContractId": null,
+        "organizations": [
+          {
+            "name": "<redacted:name>",
+            "messaging_enabled": true,
+            "mailbox_urn": "<redacted:mailbox_urn>",
+            "organization_urn": "<redacted:organization_urn>"
+          }
+        ],
+        "proxy": {
+          "country": "AE"
+        }
+      }
+    },
+    "name": "<redacted:name>",
+    "type": "LINKEDIN",
+    "created_at": "2026-09-18T05:43:16.576Z",
+    "sources": [
+      {
+        "id": "k199MovCTDSyNl5P-wajbQ_MESSAGING",
+        "status": "OK"
+      }
+    ],
+    "id": "k199MovCTDSyNl5P-wajbQ",
+    "groups": []
+  },
+  "_observations": [],
+  "_redactions": [
+    "body.connection_params.im.id: provider_id_or_urn",
+    "body.connection_params.im.publicIdentifier: pii_key_own",
+    "body.connection_params.im.username: pii_key",
+    "body.connection_params.im.organizations[0].name: pii_key",
+    "body.connection_params.im.organizations[0].mailbox_urn: pii_key",
+    "body.connection_params.im.organizations[0].organization_urn: pii_key",
+    "body.name: pii_key"
+  ]
+}

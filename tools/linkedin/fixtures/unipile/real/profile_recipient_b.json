@@ -1,0 +1,71 @@
+{
+  "_source": "live-probe",
+  "_captured": "2026-09-18",
+  "_call": "GET /api/v1/users/lukaeric",
+  "_note": "provider_id, network_distance, first_name for nairon-luka (accept) -- the ONLY place a write's provider_id is ever learned",
+  "status": 200,
+  "headers": {
+    "server": "nginx/1.30.3",
+    "date": "Fri, 18 Sep 2026 10:10:30 GMT",
+    "content-type": "application/json; charset=utf-8",
+    "content-length": "1446",
+    "connection": "close",
+    "x-powered-by": "Express",
+    "vary": "Origin",
+    "access-control-allow-credentials": "true",
+    "cache-control": "no-cache, no-store, must-revalidate, proxy-revalidate",
+    "pragma": "no-cache",
+    "expires": "0"
+  },
+  "body": {
+    "object": "UserProfile",
+    "provider": "LINKEDIN",
+    "provider_id": "<ours:nairon-luka>",
+    "public_identifier": "<ours:nairon-luka>",
+    "member_urn": "<redacted:member_urn>",
+    "first_name": "<redacted:first_name>",
+    "last_name": "<redacted:last_name>",
+    "headline": "<redacted:headline>",
+    "primary_locale": {
+      "country": "US",
+      "language": "en"
+    },
+    "is_open_profile": false,
+    "is_premium": false,
+    "is_influencer": false,
+    "is_creator": true,
+    "is_relationship": false,
+    "is_verified": true,
+    "network_distance": "SECOND_DEGREE",
+    "is_self": false,
+    "websites": [],
+    "follower_count": 8296,
+    "connections_count": 6083,
+    "location": "United States",
+    "birthdate": "<redacted:birthdate>",
+    "profile_picture_url": "<redacted:profile_picture_url>",
+    "profile_picture_url_large": "<redacted:profile_picture_url_large>",
+    "background_picture_url": "<redacted:background_picture_url>",
+    "shared_connections_count": 17,
+    "hashtags": [
+      "#ai",
+      "#automation",
+      "#sales",
+      "#startups",
+      "#venturecapital"
+    ]
+  },
+  "_observations": [],
+  "_redactions": [
+    "body.provider_id: provider_id_or_urn",
+    "body.public_identifier: pii_key_own",
+    "body.member_urn: pii_key",
+    "body.first_name: pii_key",
+    "body.last_name: pii_key",
+    "body.headline: pii_key",
+    "body.birthdate: pii_key",
+    "body.profile_picture_url: pii_key",
+    "body.profile_picture_url_large: pii_key",
+    "body.background_picture_url: pii_key"
+  ]
+}

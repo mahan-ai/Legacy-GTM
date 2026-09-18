@@ -1,0 +1,348 @@
+{
+ "tool": "linkedin",
+ "run_id": "2026-09-18-wpu3b-14",
+ "label": "wpu3b",
+ "started": "2026-09-18T08:55:57Z",
+ "ended": "2026-09-18T08:55:57Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "reads",
+   "arrived": 9,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "read:accounts:1",
+     "reason": "probe:budget_exhausted",
+     "detail": "accounts_list: 1/1 already spent (prior wpu3b run reports included)"
+    },
+    {
+     "id": "read:account:1",
+     "reason": "probe:budget_exhausted",
+     "detail": "account_get: 2/2 already spent (prior wpu3b run reports included)"
+    },
+    {
+     "id": "read:relations:before",
+     "reason": "probe:budget_exhausted",
+     "detail": "relations: 2/2 already spent (prior wpu3b run reports included)"
+    },
+    {
+     "id": "read:relation_requests:before",
+     "reason": "probe:budget_exhausted",
+     "detail": "relation_requests: 3/3 already spent (prior wpu3b run reports included)"
+    },
+    {
+     "id": "read:chats:1",
+     "reason": "probe:budget_exhausted",
+     "detail": "chats: 2/2 already spent (prior wpu3b run reports included)"
+    },
+    {
+     "id": "read:chat_messages:1",
+     "reason": "probe:budget_exhausted",
+     "detail": "chat_messages: 2/2 already spent (prior wpu3b run reports included)"
+    },
+    {
+     "id": "read:webhook_conversations:1",
+     "reason": "probe:budget_exhausted",
+     "detail": "webhook_conversations: 1/1 already spent (prior wpu3b run reports included)"
+    },
+    {
+     "id": "read:relation_requests:after",
+     "reason": "probe:budget_exhausted",
+     "detail": "relation_requests: 3/3 already spent (prior wpu3b run reports included)"
+    },
+    {
+     "id": "read:account:2",
+     "reason": "probe:budget_exhausted",
+     "detail": "account_get: 2/2 already spent (prior wpu3b run reports included)"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "writes",
+   "arrived": 5,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "write:invitation:note",
+     "reason": "probe:not_allowlisted",
+     "detail": "no accept-cohort recipient named -- RECIPIENTS is empty; Luka has not named the controlled recipient accounts"
+    },
+    {
+     "id": "write:invitation:no_note",
+     "reason": "probe:not_allowlisted",
+     "detail": "no accept-cohort recipient named -- RECIPIENTS is empty; Luka has not named the controlled recipient accounts"
+    },
+    {
+     "id": "write:withdrawal:1",
+     "reason": "probe:not_allowlisted",
+     "detail": "no recipient with role='withdraw_only' is named -- withdrawing either controlled invitation costs a first accept and locks re-invitation for ~3 weeks, so this probe never substitutes an accept-cohort recipient for the withdrawal"
+    },
+    {
+     "id": "write:message:start_chat",
+     "reason": "probe:not_allowlisted",
+     "detail": "no accept-cohort recipient named, or the named recipient is not yet a 1st-degree connection"
+    },
+    {
+     "id": "write:message:send",
+     "reason": "probe:not_allowlisted",
+     "detail": "no accept-cohort recipient named -- RECIPIENTS is empty; message:send shares message:start_chat's target"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "fixtures",
+   "input": "reads/writes",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "taxonomy",
+   "input": "fixtures",
+   "arrived": 9,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "accounts_list",
+     "reason": "probe:no_real_fixture",
+     "detail": "no real fixture is pinned for 'accounts_list' this run -- nothing to diff against WPU3's inferred fixture"
+    },
+    {
+     "id": "account_get",
+     "reason": "probe:no_real_fixture",
+     "detail": "no real fixture is pinned for 'account_get' this run -- nothing to diff against WPU3's inferred fixture"
+    },
+    {
+     "id": "profile",
+     "reason": "probe:no_real_fixture",
+     "detail": "no real fixture is pinned for 'profile' this run -- nothing to diff against WPU3's inferred fixture"
+    },
+    {
+     "id": "relations",
+     "reason": "probe:no_real_fixture",
+     "detail": "no real fixture is pinned for 'relations' this run -- nothing to diff against WPU3's inferred fixture"
+    },
+    {
+     "id": "invites_sent",
+     "reason": "probe:no_real_fixture",
+     "detail": "no real fixture is pinned for 'invites_sent' this run -- nothing to diff against WPU3's inferred fixture"
+    },
+    {
+     "id": "invite_ok",
+     "reason": "probe:no_real_fixture",
+     "detail": "no real fixture is pinned for 'invite_ok' this run -- nothing to diff against WPU3's inferred fixture"
+    },
+    {
+     "id": "start_chat",
+     "reason": "probe:no_real_fixture",
+     "detail": "no real fixture is pinned for 'start_chat' this run -- nothing to diff against WPU3's inferred fixture"
+    },
+    {
+     "id": "send_message",
+     "reason": "probe:no_real_fixture",
+     "detail": "no real fixture is pinned for 'send_message' this run -- nothing to diff against WPU3's inferred fixture"
+    },
+    {
+     "id": "chat_messages",
+     "reason": "probe:no_real_fixture",
+     "detail": "no real fixture is pinned for 'chat_messages' this run -- nothing to diff against WPU3's inferred fixture"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "reads": 0.0,
+   "writes": 0.0,
+   "fixtures": 0.0,
+   "taxonomy": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "seat": {
+   "label": "mahan-throwaway",
+   "public_identifier": "mahan-javaheri-b70430173",
+   "account_id": null,
+   "sources_status": null,
+   "seat_matched": null,
+   "metadata_products_connection_status": null
+  },
+  "allowlist": [],
+  "detection_lag_gate": {
+   "controlled_recipients": 0,
+   "first_accepts_available": 0,
+   "note": "Two owned accounts supply two first accepts, not six (round two F10): one first accept per named controlled recipient. RECIPIENTS is currently empty (allowlist.py's own open issue), so this run's denominator is 0 and stage 1 cannot yet claim a single controlled accept."
+  },
+  "budgets": {
+   "cap": {
+    "accounts_list": 1,
+    "account_get": 2,
+    "profile": 6,
+    "relations": 2,
+    "relation_requests": 3,
+    "chats": 2,
+    "chat_messages": 2,
+    "webhook_conversations": 1,
+    "invitation": 2,
+    "message": 2,
+    "withdrawal": 1
+   },
+   "spent": {
+    "accounts_list": 1,
+    "account_get": 2,
+    "profile": 6,
+    "relations": 2,
+    "relation_requests": 3,
+    "chats": 2,
+    "chat_messages": 2,
+    "webhook_conversations": 1,
+    "invitation": 2,
+    "message": 2,
+    "withdrawal": 1
+   },
+   "spent_this_run": {
+    "accounts_list": 0,
+    "account_get": 0,
+    "profile": 0,
+    "relations": 0,
+    "relation_requests": 0,
+    "chats": 0,
+    "chat_messages": 0,
+    "webhook_conversations": 0,
+    "invitation": 0,
+    "message": 0,
+    "withdrawal": 0
+   },
+   "remaining": {
+    "accounts_list": 0,
+    "account_get": 0,
+    "profile": 0,
+    "relations": 0,
+    "relation_requests": 0,
+    "chats": 0,
+    "chat_messages": 0,
+    "webhook_conversations": 0,
+    "invitation": 0,
+    "message": 0,
+    "withdrawal": 0
+   }
+  },
+  "calls": [
+   {
+    "id": "read:accounts:1",
+    "outcome": "probe:budget_exhausted",
+    "detail": "accounts_list: 1/1 already spent (prior wpu3b run reports included)"
+   },
+   {
+    "id": "read:account:1",
+    "outcome": "probe:budget_exhausted",
+    "detail": "account_get: 2/2 already spent (prior wpu3b run reports included)"
+   },
+   {
+    "id": "read:relations:before",
+    "outcome": "probe:budget_exhausted",
+    "detail": "relations: 2/2 already spent (prior wpu3b run reports included)"
+   },
+   {
+    "id": "read:relation_requests:before",
+    "outcome": "probe:budget_exhausted",
+    "detail": "relation_requests: 3/3 already spent (prior wpu3b run reports included)"
+   },
+   {
+    "id": "read:chats:1",
+    "outcome": "probe:budget_exhausted",
+    "detail": "chats: 2/2 already spent (prior wpu3b run reports included)"
+   },
+   {
+    "id": "read:chat_messages:1",
+    "outcome": "probe:budget_exhausted",
+    "detail": "chat_messages: 2/2 already spent (prior wpu3b run reports included)"
+   },
+   {
+    "id": "read:webhook_conversations:1",
+    "outcome": "probe:budget_exhausted",
+    "detail": "webhook_conversations: 1/1 already spent (prior wpu3b run reports included)"
+   },
+   {
+    "id": "read:relation_requests:after",
+    "outcome": "probe:budget_exhausted",
+    "detail": "relation_requests: 3/3 already spent (prior wpu3b run reports included)"
+   },
+   {
+    "id": "read:account:2",
+    "outcome": "probe:budget_exhausted",
+    "detail": "account_get: 2/2 already spent (prior wpu3b run reports included)"
+   },
+   {
+    "id": "write:invitation:note",
+    "outcome": "probe:not_allowlisted",
+    "detail": "no accept-cohort recipient named -- RECIPIENTS is empty; Luka has not named the controlled recipient accounts"
+   },
+   {
+    "id": "write:invitation:no_note",
+    "outcome": "probe:not_allowlisted",
+    "detail": "no accept-cohort recipient named -- RECIPIENTS is empty; Luka has not named the controlled recipient accounts"
+   },
+   {
+    "id": "write:withdrawal:1",
+    "outcome": "probe:not_allowlisted",
+    "detail": "no recipient with role='withdraw_only' is named -- withdrawing either controlled invitation costs a first accept and locks re-invitation for ~3 weeks, so this probe never substitutes an accept-cohort recipient for the withdrawal"
+   },
+   {
+    "id": "write:message:start_chat",
+    "outcome": "probe:not_allowlisted",
+    "detail": "no accept-cohort recipient named, or the named recipient is not yet a 1st-degree connection"
+   },
+   {
+    "id": "write:message:send",
+    "outcome": "probe:not_allowlisted",
+    "detail": "no accept-cohort recipient named -- RECIPIENTS is empty; message:send shares message:start_chat's target"
+   }
+  ],
+  "sent_list_shows_probe_invitations": "unknown",
+  "sent_list_shows_probe_invitations_detail": "the AGAIN read (read:relation_requests:after) did not run this invocation",
+  "sent_list_fixture": "relation_requests_sent_page_after.json",
+  "contract_diffs": [],
+  "taxonomy_missing_keys": [
+   "accounts_list",
+   "account_get",
+   "profile",
+   "relations",
+   "invites_sent",
+   "invite_ok",
+   "start_chat",
+   "send_message",
+   "chat_messages"
+  ],
+  "answers": {
+   "Q5": "still open: no real invite response has been pinned yet \u2014 WPU3b's seat-dependent writes have not run against Mahan's throwaway seat.",
+   "Q7": "still open: no real sent-invitations page has been pinned yet \u2014 the vendored OpenAPI shows only `limit` and `account_id`, with no cursor field documented either way.",
+   "Q10": "still open: no pinned real response carried an `x-ratelimit-*` or `retry-after` header. Unipile publishes zero concrete numbers and points at the dashboard's Rate Limits page, which is a human step this module cannot take \u2014 stays open until a header appears or a human records the dashboard's numbers.",
+   "Q14": "still open: neither a real profile fetch nor a real relations page has been pinned yet \u2014 the v1 schema shows member_urn, the v2 reference does not surface it."
+  },
+  "re_estimate_input": {
+   "WPU4": "Contract diffs above (if any) are the sequence engine's write-ahead/verify shapes to build against; RECIPIENTS being empty means the invite/message response shapes WPU4's outbox verifier reads are still UNPINNED from a real call, so its estimate should assume the part-A prefix/pagination fixes plus whatever this run's diffs list, not more.",
+   "WPU5": "Detection lag (Q1) and the sent-list cursor (Q7) both need a real accept-cohort recipient to observe; with RECIPIENTS empty, WPU5's reconciler and high-water-mark logic can be built against this run's read-side fixtures (relations, sent-invitations, chat messages) but its own acceptance test still needs a later WPU3b write-half run.",
+   "WPU9": "The facade's suppression-freshness and campaign routes are unaffected by RECIPIENTS being empty; the account/webhook contract diffs this run recorded (if any) are what WPU9's `UnipileProvider` should build against directly."
+  },
+  "not_run": {
+   "duplicate_invitation": "This probe never sends the same invitation twice to observe Unipile's dedupe behaviour (Q3) -- that is WPU12 stage 0 (review F13); this package provokes no error and graduates no gate.",
+   "invalid_recipient": "This probe never targets an invalid or non-existent identifier to observe the error shape -- that is also WPU12 stage 0 (review F13); this package provokes no error and graduates no gate."
+  },
+  "governor_exception": "This probe runs BEFORE the governor exists, so its writes are bounded by its own hard counters and allow-list rather than by decide(). What makes that safe is the arithmetic, not the claim: 2 invitations is under half of ramp W1's 5 a day. The writes fold into the seat's rolling 7-day window at the first invitations poll as source 'human' rows with no actionKey, exactly like a hand-sent invitation. The seat's first governed week therefore starts with 0 invitation(s) of consumption already on the books from this run, visible rather than invisible. The throwaway carries humanReserve 0, which is correct because the reserve covers unobservable human use and these writes are observed.",
+  "known_issue_budget_seed": "allowlist.Budgets.from_runs(tools/linkedin/runs/) seeds from every *wpu3b*.json report on disk. Review fix 2026-09-18 (round two) taught it to read a report's own report.calls ledger as evidence: -wpu3b.json/-2/-3/-4/-5 (written under this package's own now-fixed compounding-spend bug) each prove every one of their rows stopped before budgets.charge() could ever run, so they now seed zero, not a fail-closed cap. 2026-09-18-wpu3b-part-a.json is the one exception left: a pre-Budgets-module report matching the glob by name only, with no report.calls ledger to read evidence from at all -- it is still fail-closed-charged as having spent every kind's full cap, which alone holds every kind's remaining budget at 0 until Luka decides whether to give it a compatible zero-spend budgets block, scope the glob more tightly so it no longer matches, or accept 0 as correct. This is allowlist.py's own tested, designed fail-closed behaviour for a report it has no evidence about, not a bug in this file. See this file's own module docstring."
+ }
+}

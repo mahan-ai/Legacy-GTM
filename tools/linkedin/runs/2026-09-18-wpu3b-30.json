@@ -1,0 +1,2462 @@
+{
+ "tool": "linkedin",
+ "run_id": "2026-09-18-wpu3b-30",
+ "label": "wpu3b",
+ "started": "2026-09-18T10:10:21Z",
+ "ended": "2026-09-18T10:10:42Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "reads",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 21.244
+  },
+  {
+   "name": "writes",
+   "arrived": 5,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "write:withdrawal:1",
+     "reason": "probe:not_allowlisted",
+     "detail": "no recipient with role='withdraw_only' is named -- withdrawing either controlled invitation costs a first accept and locks re-invitation for ~3 weeks, so this probe never substitutes an accept-cohort recipient for the withdrawal"
+    },
+    {
+     "id": "write:message:start_chat",
+     "reason": "probe:api_error",
+     "detail": "HTTP 422: {\"detail\": \"The recipient appears not to be first degree connection.\", \"status\": 422, \"title\": \"Recipient cannot be reached\", \"type\": \"errors/no_connection_with_recipient\"}"
+    },
+    {
+     "id": "write:message:send",
+     "reason": "probe:precondition_missing",
+     "detail": "no chat exists from write:message:start_chat this run to send into"
+    }
+   ],
+   "flags": [
+    {
+     "id": "write:invitation:note",
+     "reason": "probe:usage_percent_absent",
+     "detail": "no `usage` field on this invite response"
+    },
+    {
+     "id": "write:invitation:no_note",
+     "reason": "probe:usage_percent_absent",
+     "detail": "no `usage` field on this invite response"
+    }
+   ],
+   "seconds": 6.425
+  },
+  {
+   "name": "fixtures",
+   "input": "reads/writes",
+   "arrived": 14,
+   "passed": 14,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "read:accounts:1",
+     "reason": "probe:redacted",
+     "detail": "7 value(s) redacted in accounts_list.json"
+    },
+    {
+     "id": "read:account:1",
+     "reason": "probe:redacted",
+     "detail": "7 value(s) redacted in account_get.json"
+    },
+    {
+     "id": "read:profile:1",
+     "reason": "probe:redacted",
+     "detail": "10 value(s) redacted in profile_recipient_a.json"
+    },
+    {
+     "id": "read:profile:2",
+     "reason": "probe:redacted",
+     "detail": "10 value(s) redacted in profile_recipient_b.json"
+    },
+    {
+     "id": "read:relations:before",
+     "reason": "probe:redacted",
+     "detail": "180 value(s) redacted in relations_page.json"
+    },
+    {
+     "id": "read:relation_requests:before",
+     "reason": "probe:redacted",
+     "detail": "232 value(s) redacted in invitations_sent_page.json"
+    },
+    {
+     "id": "read:chats:1",
+     "reason": "probe:redacted",
+     "detail": "116 value(s) redacted in chats_list.json"
+    },
+    {
+     "id": "read:chat_messages:1",
+     "reason": "probe:redacted",
+     "detail": "44 value(s) redacted in chat_messages_page.json"
+    },
+    {
+     "id": "read:relation_requests:after",
+     "reason": "probe:redacted",
+     "detail": "242 value(s) redacted in invitations_sent_page_after.json"
+    },
+    {
+     "id": "read:account:2",
+     "reason": "probe:redacted",
+     "detail": "7 value(s) redacted in account_get_after.json"
+    }
+   ],
+   "seconds": 20.241
+  },
+  {
+   "name": "taxonomy",
+   "input": "fixtures",
+   "arrived": 11,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "relations",
+     "reason": "probe:shape_mismatch",
+     "detail": "1 blocker diff(s) against the inferred fixture: type@body.cursor"
+    },
+    {
+     "id": "start_chat",
+     "reason": "probe:no_real_fixture",
+     "detail": "no real fixture is pinned for 'start_chat' this run -- nothing to diff against WPU3's inferred fixture"
+    },
+    {
+     "id": "send_message",
+     "reason": "probe:no_real_fixture",
+     "detail": "no real fixture is pinned for 'send_message' this run -- nothing to diff against WPU3's inferred fixture"
+    },
+    {
+     "id": "chat_messages",
+     "reason": "probe:shape_mismatch",
+     "detail": "1 blocker diff(s) against the inferred fixture: type@body.items[].is_sender"
+    }
+   ],
+   "flags": [
+    {
+     "id": "accounts_list",
+     "reason": "probe:shape_confirmed",
+     "detail": "the real fixture matches the inferred one on every checked path"
+    },
+    {
+     "id": "account_get",
+     "reason": "probe:contract_diff",
+     "detail": "41 diff(s) recorded, see extra.contract_diffs"
+    },
+    {
+     "id": "profile",
+     "reason": "probe:contract_diff",
+     "detail": "32 diff(s) recorded, see extra.contract_diffs"
+    },
+    {
+     "id": "relations",
+     "reason": "probe:contract_diff",
+     "detail": "31 diff(s) recorded, see extra.contract_diffs"
+    },
+    {
+     "id": "invites_sent",
+     "reason": "probe:contract_diff",
+     "detail": "31 diff(s) recorded, see extra.contract_diffs"
+    },
+    {
+     "id": "invite_ok",
+     "reason": "probe:contract_diff",
+     "detail": "13 diff(s) recorded, see extra.contract_diffs"
+    },
+    {
+     "id": "chats",
+     "reason": "probe:shape_confirmed",
+     "detail": "the real fixture matches the inferred one on every checked path"
+    },
+    {
+     "id": "chat_messages",
+     "reason": "probe:contract_diff",
+     "detail": "50 diff(s) recorded, see extra.contract_diffs"
+    },
+    {
+     "id": "webhooks",
+     "reason": "probe:shape_confirmed",
+     "detail": "the real fixture matches the inferred one on every checked path"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 47.91,
+  "by_stage": {
+   "reads": 21.244,
+   "writes": 6.425,
+   "fixtures": 20.241,
+   "taxonomy": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "seat": {
+   "label": "mahan-throwaway",
+   "public_identifier": "mahan-javaheri-b70430173",
+   "account_id": "k199MovCTDSyNl5P-wajbQ",
+   "sources_status": "credentials",
+   "seat_matched": true,
+   "metadata_products_connection_status": null
+  },
+  "allowlist": [
+   {
+    "label": "nairon-iyad",
+    "public_identifier": "iyadbugaighis",
+    "owner": "Iyad (named by Luka)",
+    "role": "accept"
+   },
+   {
+    "label": "nairon-luka",
+    "public_identifier": "lukaeric",
+    "owner": "Luka Eric",
+    "role": "accept"
+   }
+  ],
+  "detection_lag_gate": {
+   "controlled_recipients": 2,
+   "first_accepts_available": 2,
+   "note": "2 named accept-cohort recipient(s) supply 2 first accept(s), not more."
+  },
+  "budgets": {
+   "cap": {
+    "accounts_list": 1,
+    "account_get": 2,
+    "profile": 6,
+    "relations": 2,
+    "relation_requests": 3,
+    "chats": 2,
+    "chat_messages": 2,
+    "webhooks": 1,
+    "invitation": 2,
+    "message": 2,
+    "withdrawal": 1
+   },
+   "spent": {
+    "accounts_list": 1,
+    "account_get": 2,
+    "profile": 2,
+    "relations": 1,
+    "relation_requests": 2,
+    "chats": 1,
+    "chat_messages": 1,
+    "webhooks": 1,
+    "invitation": 2,
+    "message": 1,
+    "withdrawal": 0
+   },
+   "spent_this_run": {
+    "accounts_list": 1,
+    "account_get": 2,
+    "profile": 2,
+    "relations": 1,
+    "relation_requests": 2,
+    "chats": 1,
+    "chat_messages": 1,
+    "webhooks": 1,
+    "invitation": 2,
+    "message": 1,
+    "withdrawal": 0
+   },
+   "remaining": {
+    "accounts_list": 0,
+    "account_get": 0,
+    "profile": 4,
+    "relations": 1,
+    "relation_requests": 1,
+    "chats": 1,
+    "chat_messages": 1,
+    "webhooks": 0,
+    "invitation": 0,
+    "message": 1,
+    "withdrawal": 1
+   }
+  },
+  "route_table": [
+   {
+    "id": "read:accounts:1",
+    "kind": "accounts_list",
+    "route": "GET /api/v1/accounts"
+   },
+   {
+    "id": "read:account:1",
+    "kind": "account_get",
+    "route": "GET /api/v1/accounts/ACCOUNT_ID"
+   },
+   {
+    "id": "read:profile:1",
+    "kind": "profile",
+    "route": "GET /api/v1/users/iyadbugaighis?account_id=ACCOUNT_ID&notify=false"
+   },
+   {
+    "id": "read:profile:2",
+    "kind": "profile",
+    "route": "GET /api/v1/users/lukaeric?account_id=ACCOUNT_ID&notify=false"
+   },
+   {
+    "id": "read:relations:before",
+    "kind": "relations",
+    "route": "GET /api/v1/users/relations?account_id=ACCOUNT_ID"
+   },
+   {
+    "id": "read:relation_requests:before",
+    "kind": "relation_requests",
+    "route": "GET /api/v1/users/invite/sent?account_id=ACCOUNT_ID"
+   },
+   {
+    "id": "read:chats:1",
+    "kind": "chats",
+    "route": "GET /api/v1/chats?account_id=ACCOUNT_ID"
+   },
+   {
+    "id": "read:chat_messages:1",
+    "kind": "chat_messages",
+    "route": "GET /api/v1/chats/CHAT_ID/messages"
+   },
+   {
+    "id": "read:webhooks:1",
+    "kind": "webhooks",
+    "route": "GET /api/v1/webhooks"
+   },
+   {
+    "id": "write:invitation:note",
+    "kind": "invitation",
+    "route": "POST /api/v1/users/invite  [json: account_id, provider_id, message]"
+   },
+   {
+    "id": "write:invitation:no_note",
+    "kind": "invitation",
+    "route": "POST /api/v1/users/invite  [json: account_id, provider_id]"
+   },
+   {
+    "id": "read:relation_requests:after",
+    "kind": "relation_requests",
+    "route": "GET /api/v1/users/invite/sent?account_id=ACCOUNT_ID"
+   },
+   {
+    "id": "write:withdrawal:1",
+    "kind": "withdrawal",
+    "route": "DELETE /api/v1/users/invite/sent/INVITATION_ID?account_id=ACCOUNT_ID"
+   },
+   {
+    "id": "write:message:start_chat",
+    "kind": "message",
+    "route": "POST /api/v1/chats  [multipart: account_id, attendees_ids, text]"
+   },
+   {
+    "id": "write:message:send",
+    "kind": "message",
+    "route": "POST /api/v1/chats/CHAT_ID/messages  [multipart: text]"
+   },
+   {
+    "id": "read:account:2",
+    "kind": "account_get",
+    "route": "GET /api/v1/accounts/ACCOUNT_ID"
+   }
+  ],
+  "route_substitutions": [
+   {
+    "planned": "GET /webhooks/conversations/",
+    "issued": "GET /api/v1/webhooks",
+    "row": "read:webhooks:1",
+    "why": "PRD \u00a710.2 WPU3b's own plan named the webhook DELIVERY LOG route, which exists only on Unipile v2 (a separate API, separate org, separate key \u2014 our key answers 401 api/invalid_credentials there). Unipile's v1 reference has no delivery-log endpoint of any kind. GET /api/v1/webhooks (https://developer.unipile.com/reference/webhookscontroller_listwebhooks.md) is the nearest real v1 route: it pins the webhook REGISTRATION shape WPU6's ingress reads. The DELIVERY-LOG shape is therefore still unpinned \u2014 WPU12 stage 0 test 11 does not get its answer from this run, and must not be read as if it did."
+   }
+  ],
+  "calls": [
+   {
+    "id": "read:accounts:1",
+    "outcome": "passed",
+    "detail": ""
+   },
+   {
+    "id": "read:account:1",
+    "outcome": "passed",
+    "detail": ""
+   },
+   {
+    "id": "read:profile:1",
+    "outcome": "passed",
+    "detail": ""
+   },
+   {
+    "id": "read:profile:2",
+    "outcome": "passed",
+    "detail": ""
+   },
+   {
+    "id": "read:relations:before",
+    "outcome": "passed",
+    "detail": ""
+   },
+   {
+    "id": "read:relation_requests:before",
+    "outcome": "passed",
+    "detail": ""
+   },
+   {
+    "id": "read:chats:1",
+    "outcome": "passed",
+    "detail": ""
+   },
+   {
+    "id": "read:chat_messages:1",
+    "outcome": "passed",
+    "detail": ""
+   },
+   {
+    "id": "read:webhooks:1",
+    "outcome": "passed",
+    "detail": ""
+   },
+   {
+    "id": "read:relation_requests:after",
+    "outcome": "passed",
+    "detail": ""
+   },
+   {
+    "id": "read:account:2",
+    "outcome": "passed",
+    "detail": ""
+   },
+   {
+    "id": "write:invitation:note",
+    "outcome": "passed",
+    "detail": ""
+   },
+   {
+    "id": "write:invitation:no_note",
+    "outcome": "passed",
+    "detail": ""
+   },
+   {
+    "id": "write:withdrawal:1",
+    "outcome": "probe:not_allowlisted",
+    "detail": "no recipient with role='withdraw_only' is named -- withdrawing either controlled invitation costs a first accept and locks re-invitation for ~3 weeks, so this probe never substitutes an accept-cohort recipient for the withdrawal"
+   },
+   {
+    "id": "write:message:start_chat",
+    "outcome": "probe:api_error",
+    "detail": "HTTP 422: {\"detail\": \"The recipient appears not to be first degree connection.\", \"status\": 422, \"title\": \"Recipient cannot be reached\", \"type\": \"errors/no_connection_with_recipient\"}"
+   },
+   {
+    "id": "write:message:send",
+    "outcome": "probe:precondition_missing",
+    "detail": "no chat exists from write:message:start_chat this run to send into"
+   }
+  ],
+  "sent_list_shows_probe_invitations": true,
+  "sent_list_shows_probe_invitations_detail": "checked ['7506655913945100288', '7506655919657693184'] against ['7506655919657693184', '7506655913945100288', '7490408182729637888', '7485325151991988224', '7445158761339482112', '7445158695010783232', '7445158591159980032', '7445158522947801088', '7445158321872883712', '7445158257217851392', '7445158145011679232', '7445158090187956224', '7445158043723476992', '7445157965646614528', '7445157908037779456', '7445157744728428545', '7445157667515359233', '7445151483395878912', '7445151411820154880', '7445150959489449984', '7445150828388241412', '7445150682715869184', '7445147352883093504', '7445147138344521728', '7445147035449683968', '7445139404773548032', '7445139354282356736', '7445139311097942016', '7445139277098926080', '7445139220161175552', '7445139121808957440', '7445139089886179328', '7445139043379585025', '7445139018708676608', '7445138968079327232', '7445138939377614848', '7445138889549451264', '7445138855617282048', '7445138777431519232', '7445138720732741632', '7445138624012103681', '7445138595704729600', '7445138549894520834', '7445138517309095936', '7445138471012245505']",
+  "sent_list_fixture": "invitations_sent_page_after.json",
+  "contract_diffs": [
+   {
+    "key": "relations",
+    "kind": "type",
+    "path": "body.cursor",
+    "inferred": "NoneType",
+    "real": "str",
+    "severity": "blocker",
+    "action": "relations: `body.cursor` is a str on the real response but the inferred fixture (and any code checked against it) assumed a NoneType \u2014 WPU4/WPU5/WPU9 must fix the read before this field is trusted.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "type",
+    "path": "body.items[].is_sender",
+    "inferred": "bool",
+    "real": "int",
+    "severity": "blocker",
+    "action": "chat_messages: `body.items[].is_sender` is a int on the real response but the inferred fixture (and any code checked against it) assumed a bool \u2014 WPU4/WPU5/WPU9 must fix the read before this field is trusted.",
+    "basis": "reference"
+   },
+   {
+    "key": "invite_ok",
+    "kind": "status",
+    "path": "status",
+    "inferred": "200",
+    "real": "201",
+    "severity": "major",
+    "action": "invite_ok: the real call answered HTTP 201 where the inferred fixture assumed 200 \u2014 WPU4/WPU5/WPU9's disposition table must be checked against the real status before this call's error handling is trusted.",
+    "basis": "reference"
+   },
+   {
+    "key": "invite_ok",
+    "kind": "missing",
+    "path": "body.usage",
+    "inferred": "n/a",
+    "real": "absent",
+    "severity": "major",
+    "action": "invite_ok: the real body never sends `body.usage`, and Unipile's v1 reference never promised it either -- this path was OUR inference (documented-but-optional, undocumented-but-seen-live, or inside a provider-specific shape), so its absence corrects the inference rather than breaking a documented contract. The engine still reads it: WPU4/WPU5/WPU9 need a guard or a default, but this is not evidence Unipile changed anything.",
+    "basis": "inferred"
+   },
+   {
+    "key": "account_get",
+    "kind": "extra",
+    "path": "body.status",
+    "inferred": "str",
+    "real": "absent",
+    "severity": "minor",
+    "action": "account_get: the inferred fixture assumed `body.status` but the real body omits it \u2014 not read by the engine today, but WPU3's fixture should stop asserting a shape reality does not have.",
+    "basis": "reference"
+   },
+   {
+    "key": "account_get",
+    "kind": "extra",
+    "path": "body.is_locked",
+    "inferred": "bool",
+    "real": "absent",
+    "severity": "minor",
+    "action": "account_get: the inferred fixture assumed `body.is_locked` but the real body omits it \u2014 not read by the engine today, but WPU3's fixture should stop asserting a shape reality does not have.",
+    "basis": "reference"
+   },
+   {
+    "key": "account_get",
+    "kind": "extra",
+    "path": "body.auto_proxy_country",
+    "inferred": "str",
+    "real": "absent",
+    "severity": "minor",
+    "action": "account_get: the inferred fixture assumed `body.auto_proxy_country` but the real body omits it \u2014 not read by the engine today, but WPU3's fixture should stop asserting a shape reality does not have.",
+    "basis": "reference"
+   },
+   {
+    "key": "account_get",
+    "kind": "extra",
+    "path": "body.metadata",
+    "inferred": "dict",
+    "real": "absent",
+    "severity": "minor",
+    "action": "account_get: the inferred fixture assumed `body.metadata` but the real body omits it \u2014 not read by the engine today, but WPU3's fixture should stop asserting a shape reality does not have.",
+    "basis": "reference"
+   },
+   {
+    "key": "account_get",
+    "kind": "extra",
+    "path": "body.metadata.products_connection_status",
+    "inferred": "dict",
+    "real": "absent",
+    "severity": "minor",
+    "action": "account_get: the inferred fixture assumed `body.metadata.products_connection_status` but the real body omits it \u2014 not read by the engine today, but WPU3's fixture should stop asserting a shape reality does not have.",
+    "basis": "reference"
+   },
+   {
+    "key": "account_get",
+    "kind": "extra",
+    "path": "body.metadata.products_connection_status.CLASSIC",
+    "inferred": "str",
+    "real": "absent",
+    "severity": "minor",
+    "action": "account_get: the inferred fixture assumed `body.metadata.products_connection_status.CLASSIC` but the real body omits it \u2014 not read by the engine today, but WPU3's fixture should stop asserting a shape reality does not have.",
+    "basis": "reference"
+   },
+   {
+    "key": "relations",
+    "kind": "extra",
+    "path": "body.items[].id",
+    "inferred": "str",
+    "real": "absent",
+    "severity": "minor",
+    "action": "relations: the inferred fixture assumed `body.items[].id` but the real body omits it \u2014 not read by the engine today, but WPU3's fixture should stop asserting a shape reality does not have.",
+    "basis": "reference"
+   },
+   {
+    "key": "relations",
+    "kind": "extra",
+    "path": "body.items[].user",
+    "inferred": "dict",
+    "real": "absent",
+    "severity": "minor",
+    "action": "relations: the inferred fixture assumed `body.items[].user` but the real body omits it \u2014 not read by the engine today, but WPU3's fixture should stop asserting a shape reality does not have.",
+    "basis": "reference"
+   },
+   {
+    "key": "relations",
+    "kind": "extra",
+    "path": "body.items[].user.object",
+    "inferred": "str",
+    "real": "absent",
+    "severity": "minor",
+    "action": "relations: the inferred fixture assumed `body.items[].user.object` but the real body omits it \u2014 not read by the engine today, but WPU3's fixture should stop asserting a shape reality does not have.",
+    "basis": "reference"
+   },
+   {
+    "key": "relations",
+    "kind": "extra",
+    "path": "body.items[].user.id",
+    "inferred": "str",
+    "real": "absent",
+    "severity": "minor",
+    "action": "relations: the inferred fixture assumed `body.items[].user.id` but the real body omits it \u2014 not read by the engine today, but WPU3's fixture should stop asserting a shape reality does not have.",
+    "basis": "reference"
+   },
+   {
+    "key": "relations",
+    "kind": "extra",
+    "path": "body.items[].user.type",
+    "inferred": "str",
+    "real": "absent",
+    "severity": "minor",
+    "action": "relations: the inferred fixture assumed `body.items[].user.type` but the real body omits it \u2014 not read by the engine today, but WPU3's fixture should stop asserting a shape reality does not have.",
+    "basis": "reference"
+   },
+   {
+    "key": "relations",
+    "kind": "extra",
+    "path": "body.items[].user.public_identifier",
+    "inferred": "str",
+    "real": "absent",
+    "severity": "minor",
+    "action": "relations: the inferred fixture assumed `body.items[].user.public_identifier` but the real body omits it \u2014 not read by the engine today, but WPU3's fixture should stop asserting a shape reality does not have.",
+    "basis": "reference"
+   },
+   {
+    "key": "relations",
+    "kind": "extra",
+    "path": "body.items[].user.display_name",
+    "inferred": "str",
+    "real": "absent",
+    "severity": "minor",
+    "action": "relations: the inferred fixture assumed `body.items[].user.display_name` but the real body omits it \u2014 not read by the engine today, but WPU3's fixture should stop asserting a shape reality does not have.",
+    "basis": "reference"
+   },
+   {
+    "key": "relations",
+    "kind": "extra",
+    "path": "body.items[].user.first_name",
+    "inferred": "str",
+    "real": "absent",
+    "severity": "minor",
+    "action": "relations: the inferred fixture assumed `body.items[].user.first_name` but the real body omits it \u2014 not read by the engine today, but WPU3's fixture should stop asserting a shape reality does not have.",
+    "basis": "reference"
+   },
+   {
+    "key": "relations",
+    "kind": "extra",
+    "path": "body.items[].user.last_name",
+    "inferred": "str",
+    "real": "absent",
+    "severity": "minor",
+    "action": "relations: the inferred fixture assumed `body.items[].user.last_name` but the real body omits it \u2014 not read by the engine today, but WPU3's fixture should stop asserting a shape reality does not have.",
+    "basis": "reference"
+   },
+   {
+    "key": "relations",
+    "kind": "extra",
+    "path": "body.items[].user.profile_url",
+    "inferred": "str",
+    "real": "absent",
+    "severity": "minor",
+    "action": "relations: the inferred fixture assumed `body.items[].user.profile_url` but the real body omits it \u2014 not read by the engine today, but WPU3's fixture should stop asserting a shape reality does not have.",
+    "basis": "reference"
+   },
+   {
+    "key": "invites_sent",
+    "kind": "extra",
+    "path": "body.items[].type",
+    "inferred": "str",
+    "real": "absent",
+    "severity": "minor",
+    "action": "invites_sent: the inferred fixture assumed `body.items[].type` but the real body omits it \u2014 not read by the engine today, but WPU3's fixture should stop asserting a shape reality does not have.",
+    "basis": "reference"
+   },
+   {
+    "key": "invites_sent",
+    "kind": "extra",
+    "path": "body.items[].created_at",
+    "inferred": "int",
+    "real": "absent",
+    "severity": "minor",
+    "action": "invites_sent: the inferred fixture assumed `body.items[].created_at` but the real body omits it \u2014 not read by the engine today, but WPU3's fixture should stop asserting a shape reality does not have.",
+    "basis": "reference"
+   },
+   {
+    "key": "invites_sent",
+    "kind": "extra",
+    "path": "body.items[].message",
+    "inferred": "NoneType",
+    "real": "absent",
+    "severity": "minor",
+    "action": "invites_sent: the inferred fixture assumed `body.items[].message` but the real body omits it \u2014 not read by the engine today, but WPU3's fixture should stop asserting a shape reality does not have.",
+    "basis": "reference"
+   },
+   {
+    "key": "invites_sent",
+    "kind": "extra",
+    "path": "body.items[].user",
+    "inferred": "dict",
+    "real": "absent",
+    "severity": "minor",
+    "action": "invites_sent: the inferred fixture assumed `body.items[].user` but the real body omits it \u2014 not read by the engine today, but WPU3's fixture should stop asserting a shape reality does not have.",
+    "basis": "reference"
+   },
+   {
+    "key": "invites_sent",
+    "kind": "extra",
+    "path": "body.items[].user.object",
+    "inferred": "str",
+    "real": "absent",
+    "severity": "minor",
+    "action": "invites_sent: the inferred fixture assumed `body.items[].user.object` but the real body omits it \u2014 not read by the engine today, but WPU3's fixture should stop asserting a shape reality does not have.",
+    "basis": "reference"
+   },
+   {
+    "key": "invites_sent",
+    "kind": "extra",
+    "path": "body.items[].user.id",
+    "inferred": "str",
+    "real": "absent",
+    "severity": "minor",
+    "action": "invites_sent: the inferred fixture assumed `body.items[].user.id` but the real body omits it \u2014 not read by the engine today, but WPU3's fixture should stop asserting a shape reality does not have.",
+    "basis": "reference"
+   },
+   {
+    "key": "invites_sent",
+    "kind": "extra",
+    "path": "body.items[].user.type",
+    "inferred": "str",
+    "real": "absent",
+    "severity": "minor",
+    "action": "invites_sent: the inferred fixture assumed `body.items[].user.type` but the real body omits it \u2014 not read by the engine today, but WPU3's fixture should stop asserting a shape reality does not have.",
+    "basis": "reference"
+   },
+   {
+    "key": "invites_sent",
+    "kind": "extra",
+    "path": "body.items[].user.public_identifier",
+    "inferred": "str",
+    "real": "absent",
+    "severity": "minor",
+    "action": "invites_sent: the inferred fixture assumed `body.items[].user.public_identifier` but the real body omits it \u2014 not read by the engine today, but WPU3's fixture should stop asserting a shape reality does not have.",
+    "basis": "reference"
+   },
+   {
+    "key": "invites_sent",
+    "kind": "extra",
+    "path": "body.items[].user.display_name",
+    "inferred": "str",
+    "real": "absent",
+    "severity": "minor",
+    "action": "invites_sent: the inferred fixture assumed `body.items[].user.display_name` but the real body omits it \u2014 not read by the engine today, but WPU3's fixture should stop asserting a shape reality does not have.",
+    "basis": "reference"
+   },
+   {
+    "key": "invites_sent",
+    "kind": "extra",
+    "path": "body.items[].user.first_name",
+    "inferred": "str",
+    "real": "absent",
+    "severity": "minor",
+    "action": "invites_sent: the inferred fixture assumed `body.items[].user.first_name` but the real body omits it \u2014 not read by the engine today, but WPU3's fixture should stop asserting a shape reality does not have.",
+    "basis": "reference"
+   },
+   {
+    "key": "invites_sent",
+    "kind": "extra",
+    "path": "body.items[].user.last_name",
+    "inferred": "str",
+    "real": "absent",
+    "severity": "minor",
+    "action": "invites_sent: the inferred fixture assumed `body.items[].user.last_name` but the real body omits it \u2014 not read by the engine today, but WPU3's fixture should stop asserting a shape reality does not have.",
+    "basis": "reference"
+   },
+   {
+    "key": "invites_sent",
+    "kind": "extra",
+    "path": "body.items[].user.profile_url",
+    "inferred": "str",
+    "real": "absent",
+    "severity": "minor",
+    "action": "invites_sent: the inferred fixture assumed `body.items[].user.profile_url` but the real body omits it \u2014 not read by the engine today, but WPU3's fixture should stop asserting a shape reality does not have.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "body.items[].sender",
+    "inferred": "dict",
+    "real": "absent",
+    "severity": "minor",
+    "action": "chat_messages: the inferred fixture assumed `body.items[].sender` but the real body omits it \u2014 not read by the engine today, but WPU3's fixture should stop asserting a shape reality does not have.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "body.items[].sender.attendee_id",
+    "inferred": "str",
+    "real": "absent",
+    "severity": "minor",
+    "action": "chat_messages: the inferred fixture assumed `body.items[].sender.attendee_id` but the real body omits it \u2014 not read by the engine today, but WPU3's fixture should stop asserting a shape reality does not have.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "body.items[].sender.attendee_provider_id",
+    "inferred": "str",
+    "real": "absent",
+    "severity": "minor",
+    "action": "chat_messages: the inferred fixture assumed `body.items[].sender.attendee_provider_id` but the real body omits it \u2014 not read by the engine today, but WPU3's fixture should stop asserting a shape reality does not have.",
+    "basis": "reference"
+   },
+   {
+    "key": "account_get",
+    "kind": "extra",
+    "path": "headers.server",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "account_get: the real body carries `headers.server` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "account_get",
+    "kind": "extra",
+    "path": "headers.date",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "account_get: the real body carries `headers.date` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "account_get",
+    "kind": "extra",
+    "path": "headers.content-type",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "account_get: the real body carries `headers.content-type` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "account_get",
+    "kind": "extra",
+    "path": "headers.content-length",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "account_get: the real body carries `headers.content-length` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "account_get",
+    "kind": "extra",
+    "path": "headers.connection",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "account_get: the real body carries `headers.connection` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "account_get",
+    "kind": "extra",
+    "path": "headers.x-powered-by",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "account_get: the real body carries `headers.x-powered-by` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "account_get",
+    "kind": "extra",
+    "path": "headers.vary",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "account_get: the real body carries `headers.vary` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "account_get",
+    "kind": "extra",
+    "path": "headers.access-control-allow-credentials",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "account_get: the real body carries `headers.access-control-allow-credentials` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "account_get",
+    "kind": "extra",
+    "path": "headers.cache-control",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "account_get: the real body carries `headers.cache-control` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "account_get",
+    "kind": "extra",
+    "path": "headers.pragma",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "account_get: the real body carries `headers.pragma` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "account_get",
+    "kind": "extra",
+    "path": "headers.expires",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "account_get: the real body carries `headers.expires` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "account_get",
+    "kind": "extra",
+    "path": "body.connection_params",
+    "inferred": "absent",
+    "real": "dict",
+    "severity": "informational",
+    "action": "account_get: the real body carries `body.connection_params` (dict), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "account_get",
+    "kind": "extra",
+    "path": "body.connection_params.im",
+    "inferred": "absent",
+    "real": "dict",
+    "severity": "informational",
+    "action": "account_get: the real body carries `body.connection_params.im` (dict), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "account_get",
+    "kind": "extra",
+    "path": "body.connection_params.im.id",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "account_get: the real body carries `body.connection_params.im.id` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "account_get",
+    "kind": "extra",
+    "path": "body.connection_params.im.publicIdentifier",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "account_get: the real body carries `body.connection_params.im.publicIdentifier` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "account_get",
+    "kind": "extra",
+    "path": "body.connection_params.im.username",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "account_get: the real body carries `body.connection_params.im.username` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "account_get",
+    "kind": "extra",
+    "path": "body.connection_params.im.connection_method",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "account_get: the real body carries `body.connection_params.im.connection_method` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "account_get",
+    "kind": "extra",
+    "path": "body.connection_params.im.premiumId",
+    "inferred": "absent",
+    "real": "NoneType",
+    "severity": "informational",
+    "action": "account_get: the real body carries `body.connection_params.im.premiumId` (NoneType), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "account_get",
+    "kind": "extra",
+    "path": "body.connection_params.im.premiumFeatures",
+    "inferred": "absent",
+    "real": "list",
+    "severity": "informational",
+    "action": "account_get: the real body carries `body.connection_params.im.premiumFeatures` (list), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "account_get",
+    "kind": "extra",
+    "path": "body.connection_params.im.premiumContractId",
+    "inferred": "absent",
+    "real": "NoneType",
+    "severity": "informational",
+    "action": "account_get: the real body carries `body.connection_params.im.premiumContractId` (NoneType), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "account_get",
+    "kind": "extra",
+    "path": "body.connection_params.im.organizations",
+    "inferred": "absent",
+    "real": "list",
+    "severity": "informational",
+    "action": "account_get: the real body carries `body.connection_params.im.organizations` (list), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "account_get",
+    "kind": "extra",
+    "path": "body.connection_params.im.organizations[]",
+    "inferred": "absent",
+    "real": "dict",
+    "severity": "informational",
+    "action": "account_get: the real body carries `body.connection_params.im.organizations[]` (dict), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "account_get",
+    "kind": "extra",
+    "path": "body.connection_params.im.organizations[].name",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "account_get: the real body carries `body.connection_params.im.organizations[].name` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "account_get",
+    "kind": "extra",
+    "path": "body.connection_params.im.organizations[].messaging_enabled",
+    "inferred": "absent",
+    "real": "bool",
+    "severity": "informational",
+    "action": "account_get: the real body carries `body.connection_params.im.organizations[].messaging_enabled` (bool), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "account_get",
+    "kind": "extra",
+    "path": "body.connection_params.im.organizations[].mailbox_urn",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "account_get: the real body carries `body.connection_params.im.organizations[].mailbox_urn` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "account_get",
+    "kind": "extra",
+    "path": "body.connection_params.im.organizations[].organization_urn",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "account_get: the real body carries `body.connection_params.im.organizations[].organization_urn` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "account_get",
+    "kind": "extra",
+    "path": "body.connection_params.im.proxy",
+    "inferred": "absent",
+    "real": "dict",
+    "severity": "informational",
+    "action": "account_get: the real body carries `body.connection_params.im.proxy` (dict), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "account_get",
+    "kind": "extra",
+    "path": "body.connection_params.im.proxy.country",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "account_get: the real body carries `body.connection_params.im.proxy.country` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "account_get",
+    "kind": "extra",
+    "path": "body.name",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "account_get: the real body carries `body.name` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "account_get",
+    "kind": "extra",
+    "path": "body.created_at",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "account_get: the real body carries `body.created_at` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "account_get",
+    "kind": "extra",
+    "path": "body.sources",
+    "inferred": "absent",
+    "real": "list",
+    "severity": "informational",
+    "action": "account_get: the real body carries `body.sources` (list), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "account_get",
+    "kind": "extra",
+    "path": "body.sources[]",
+    "inferred": "absent",
+    "real": "dict",
+    "severity": "informational",
+    "action": "account_get: the real body carries `body.sources[]` (dict), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "account_get",
+    "kind": "extra",
+    "path": "body.sources[].id",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "account_get: the real body carries `body.sources[].id` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "account_get",
+    "kind": "extra",
+    "path": "body.sources[].status",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "account_get: the real body carries `body.sources[].status` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "account_get",
+    "kind": "extra",
+    "path": "body.groups",
+    "inferred": "absent",
+    "real": "list",
+    "severity": "informational",
+    "action": "account_get: the real body carries `body.groups` (list), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "profile",
+    "kind": "extra",
+    "path": "headers.server",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "profile: the real body carries `headers.server` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "profile",
+    "kind": "extra",
+    "path": "headers.date",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "profile: the real body carries `headers.date` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "profile",
+    "kind": "extra",
+    "path": "headers.content-type",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "profile: the real body carries `headers.content-type` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "profile",
+    "kind": "extra",
+    "path": "headers.content-length",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "profile: the real body carries `headers.content-length` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "profile",
+    "kind": "extra",
+    "path": "headers.connection",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "profile: the real body carries `headers.connection` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "profile",
+    "kind": "extra",
+    "path": "headers.x-powered-by",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "profile: the real body carries `headers.x-powered-by` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "profile",
+    "kind": "extra",
+    "path": "headers.vary",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "profile: the real body carries `headers.vary` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "profile",
+    "kind": "extra",
+    "path": "headers.access-control-allow-credentials",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "profile: the real body carries `headers.access-control-allow-credentials` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "profile",
+    "kind": "extra",
+    "path": "headers.cache-control",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "profile: the real body carries `headers.cache-control` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "profile",
+    "kind": "extra",
+    "path": "headers.pragma",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "profile: the real body carries `headers.pragma` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "profile",
+    "kind": "extra",
+    "path": "headers.expires",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "profile: the real body carries `headers.expires` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "profile",
+    "kind": "extra",
+    "path": "body.provider",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "profile: the real body carries `body.provider` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "profile",
+    "kind": "extra",
+    "path": "body.headline",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "profile: the real body carries `body.headline` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "profile",
+    "kind": "extra",
+    "path": "body.primary_locale",
+    "inferred": "absent",
+    "real": "dict",
+    "severity": "informational",
+    "action": "profile: the real body carries `body.primary_locale` (dict), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "profile",
+    "kind": "extra",
+    "path": "body.primary_locale.country",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "profile: the real body carries `body.primary_locale.country` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "profile",
+    "kind": "extra",
+    "path": "body.primary_locale.language",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "profile: the real body carries `body.primary_locale.language` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "profile",
+    "kind": "extra",
+    "path": "body.is_open_profile",
+    "inferred": "absent",
+    "real": "bool",
+    "severity": "informational",
+    "action": "profile: the real body carries `body.is_open_profile` (bool), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "profile",
+    "kind": "extra",
+    "path": "body.is_premium",
+    "inferred": "absent",
+    "real": "bool",
+    "severity": "informational",
+    "action": "profile: the real body carries `body.is_premium` (bool), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "profile",
+    "kind": "extra",
+    "path": "body.is_influencer",
+    "inferred": "absent",
+    "real": "bool",
+    "severity": "informational",
+    "action": "profile: the real body carries `body.is_influencer` (bool), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "profile",
+    "kind": "extra",
+    "path": "body.is_creator",
+    "inferred": "absent",
+    "real": "bool",
+    "severity": "informational",
+    "action": "profile: the real body carries `body.is_creator` (bool), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "profile",
+    "kind": "extra",
+    "path": "body.is_verified",
+    "inferred": "absent",
+    "real": "bool",
+    "severity": "informational",
+    "action": "profile: the real body carries `body.is_verified` (bool), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "profile",
+    "kind": "extra",
+    "path": "body.is_self",
+    "inferred": "absent",
+    "real": "bool",
+    "severity": "informational",
+    "action": "profile: the real body carries `body.is_self` (bool), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "profile",
+    "kind": "extra",
+    "path": "body.websites",
+    "inferred": "absent",
+    "real": "list",
+    "severity": "informational",
+    "action": "profile: the real body carries `body.websites` (list), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "profile",
+    "kind": "extra",
+    "path": "body.websites[]",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "profile: the real body carries `body.websites[]` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "profile",
+    "kind": "extra",
+    "path": "body.follower_count",
+    "inferred": "absent",
+    "real": "int",
+    "severity": "informational",
+    "action": "profile: the real body carries `body.follower_count` (int), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "profile",
+    "kind": "extra",
+    "path": "body.connections_count",
+    "inferred": "absent",
+    "real": "int",
+    "severity": "informational",
+    "action": "profile: the real body carries `body.connections_count` (int), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "profile",
+    "kind": "extra",
+    "path": "body.location",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "profile: the real body carries `body.location` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "profile",
+    "kind": "extra",
+    "path": "body.profile_picture_url",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "profile: the real body carries `body.profile_picture_url` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "profile",
+    "kind": "extra",
+    "path": "body.profile_picture_url_large",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "profile: the real body carries `body.profile_picture_url_large` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "profile",
+    "kind": "extra",
+    "path": "body.background_picture_url",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "profile: the real body carries `body.background_picture_url` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "profile",
+    "kind": "extra",
+    "path": "body.pronoun",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "profile: the real body carries `body.pronoun` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "profile",
+    "kind": "extra",
+    "path": "body.shared_connections_count",
+    "inferred": "absent",
+    "real": "int",
+    "severity": "informational",
+    "action": "profile: the real body carries `body.shared_connections_count` (int), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "relations",
+    "kind": "extra",
+    "path": "headers.server",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "relations: the real body carries `headers.server` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "relations",
+    "kind": "extra",
+    "path": "headers.date",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "relations: the real body carries `headers.date` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "relations",
+    "kind": "extra",
+    "path": "headers.content-type",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "relations: the real body carries `headers.content-type` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "relations",
+    "kind": "extra",
+    "path": "headers.content-length",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "relations: the real body carries `headers.content-length` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "relations",
+    "kind": "extra",
+    "path": "headers.connection",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "relations: the real body carries `headers.connection` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "relations",
+    "kind": "extra",
+    "path": "headers.x-powered-by",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "relations: the real body carries `headers.x-powered-by` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "relations",
+    "kind": "extra",
+    "path": "headers.vary",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "relations: the real body carries `headers.vary` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "relations",
+    "kind": "extra",
+    "path": "headers.access-control-allow-credentials",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "relations: the real body carries `headers.access-control-allow-credentials` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "relations",
+    "kind": "extra",
+    "path": "headers.cache-control",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "relations: the real body carries `headers.cache-control` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "relations",
+    "kind": "extra",
+    "path": "headers.pragma",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "relations: the real body carries `headers.pragma` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "relations",
+    "kind": "extra",
+    "path": "headers.expires",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "relations: the real body carries `headers.expires` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "relations",
+    "kind": "extra",
+    "path": "body.items[].connection_urn",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "relations: the real body carries `body.items[].connection_urn` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "relations",
+    "kind": "extra",
+    "path": "body.items[].first_name",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "relations: the real body carries `body.items[].first_name` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "relations",
+    "kind": "extra",
+    "path": "body.items[].last_name",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "relations: the real body carries `body.items[].last_name` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "relations",
+    "kind": "extra",
+    "path": "body.items[].member_id",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "relations: the real body carries `body.items[].member_id` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "relations",
+    "kind": "extra",
+    "path": "body.items[].member_urn",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "relations: the real body carries `body.items[].member_urn` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "relations",
+    "kind": "extra",
+    "path": "body.items[].headline",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "relations: the real body carries `body.items[].headline` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "relations",
+    "kind": "extra",
+    "path": "body.items[].public_identifier",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "relations: the real body carries `body.items[].public_identifier` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "relations",
+    "kind": "extra",
+    "path": "body.items[].public_profile_url",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "relations: the real body carries `body.items[].public_profile_url` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "relations",
+    "kind": "extra",
+    "path": "body.items[].profile_picture_url",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "relations: the real body carries `body.items[].profile_picture_url` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "invites_sent",
+    "kind": "extra",
+    "path": "headers.server",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "invites_sent: the real body carries `headers.server` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "invites_sent",
+    "kind": "extra",
+    "path": "headers.date",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "invites_sent: the real body carries `headers.date` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "invites_sent",
+    "kind": "extra",
+    "path": "headers.content-type",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "invites_sent: the real body carries `headers.content-type` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "invites_sent",
+    "kind": "extra",
+    "path": "headers.content-length",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "invites_sent: the real body carries `headers.content-length` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "invites_sent",
+    "kind": "extra",
+    "path": "headers.connection",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "invites_sent: the real body carries `headers.connection` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "invites_sent",
+    "kind": "extra",
+    "path": "headers.x-powered-by",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "invites_sent: the real body carries `headers.x-powered-by` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "invites_sent",
+    "kind": "extra",
+    "path": "headers.vary",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "invites_sent: the real body carries `headers.vary` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "invites_sent",
+    "kind": "extra",
+    "path": "headers.access-control-allow-credentials",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "invites_sent: the real body carries `headers.access-control-allow-credentials` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "invites_sent",
+    "kind": "extra",
+    "path": "headers.cache-control",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "invites_sent: the real body carries `headers.cache-control` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "invites_sent",
+    "kind": "extra",
+    "path": "headers.pragma",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "invites_sent: the real body carries `headers.pragma` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "invites_sent",
+    "kind": "extra",
+    "path": "headers.expires",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "invites_sent: the real body carries `headers.expires` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "invites_sent",
+    "kind": "extra",
+    "path": "body.items[].date",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "invites_sent: the real body carries `body.items[].date` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "invites_sent",
+    "kind": "extra",
+    "path": "body.items[].parsed_datetime",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "invites_sent: the real body carries `body.items[].parsed_datetime` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "invites_sent",
+    "kind": "extra",
+    "path": "body.items[].invitation_text",
+    "inferred": "absent",
+    "real": "NoneType",
+    "severity": "informational",
+    "action": "invites_sent: the real body carries `body.items[].invitation_text` (NoneType), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "invites_sent",
+    "kind": "extra",
+    "path": "body.items[].invited_user",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "invites_sent: the real body carries `body.items[].invited_user` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "invites_sent",
+    "kind": "extra",
+    "path": "body.items[].invited_user_id",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "invites_sent: the real body carries `body.items[].invited_user_id` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "invites_sent",
+    "kind": "extra",
+    "path": "body.items[].invited_user_public_id",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "invites_sent: the real body carries `body.items[].invited_user_public_id` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "invites_sent",
+    "kind": "extra",
+    "path": "body.items[].invited_user_profile_picture_url",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "invites_sent: the real body carries `body.items[].invited_user_profile_picture_url` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "invites_sent",
+    "kind": "extra",
+    "path": "body.items[].invited_user_description",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "invites_sent: the real body carries `body.items[].invited_user_description` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "invite_ok",
+    "kind": "extra",
+    "path": "headers.server",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "invite_ok: the real body carries `headers.server` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "invite_ok",
+    "kind": "extra",
+    "path": "headers.date",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "invite_ok: the real body carries `headers.date` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "invite_ok",
+    "kind": "extra",
+    "path": "headers.content-type",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "invite_ok: the real body carries `headers.content-type` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "invite_ok",
+    "kind": "extra",
+    "path": "headers.content-length",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "invite_ok: the real body carries `headers.content-length` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "invite_ok",
+    "kind": "extra",
+    "path": "headers.connection",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "invite_ok: the real body carries `headers.connection` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "invite_ok",
+    "kind": "extra",
+    "path": "headers.x-powered-by",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "invite_ok: the real body carries `headers.x-powered-by` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "invite_ok",
+    "kind": "extra",
+    "path": "headers.vary",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "invite_ok: the real body carries `headers.vary` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "invite_ok",
+    "kind": "extra",
+    "path": "headers.access-control-allow-credentials",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "invite_ok: the real body carries `headers.access-control-allow-credentials` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "invite_ok",
+    "kind": "extra",
+    "path": "headers.cache-control",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "invite_ok: the real body carries `headers.cache-control` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "invite_ok",
+    "kind": "extra",
+    "path": "headers.pragma",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "invite_ok: the real body carries `headers.pragma` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "invite_ok",
+    "kind": "extra",
+    "path": "headers.expires",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "invite_ok: the real body carries `headers.expires` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "headers.server",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "chat_messages: the real body carries `headers.server` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "headers.date",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "chat_messages: the real body carries `headers.date` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "headers.content-type",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "chat_messages: the real body carries `headers.content-type` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "headers.content-length",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "chat_messages: the real body carries `headers.content-length` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "headers.connection",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "chat_messages: the real body carries `headers.connection` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "headers.x-powered-by",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "chat_messages: the real body carries `headers.x-powered-by` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "headers.vary",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "chat_messages: the real body carries `headers.vary` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "headers.access-control-allow-credentials",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "chat_messages: the real body carries `headers.access-control-allow-credentials` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "headers.cache-control",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "chat_messages: the real body carries `headers.cache-control` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "headers.pragma",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "chat_messages: the real body carries `headers.pragma` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "headers.expires",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "chat_messages: the real body carries `headers.expires` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "body.items[].object",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "chat_messages: the real body carries `body.items[].object` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "body.items[].seen",
+    "inferred": "absent",
+    "real": "int",
+    "severity": "informational",
+    "action": "chat_messages: the real body carries `body.items[].seen` (int), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "body.items[].edited",
+    "inferred": "absent",
+    "real": "int",
+    "severity": "informational",
+    "action": "chat_messages: the real body carries `body.items[].edited` (int), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "body.items[].hidden",
+    "inferred": "absent",
+    "real": "int",
+    "severity": "informational",
+    "action": "chat_messages: the real body carries `body.items[].hidden` (int), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "body.items[].deleted",
+    "inferred": "absent",
+    "real": "int",
+    "severity": "informational",
+    "action": "chat_messages: the real body carries `body.items[].deleted` (int), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "body.items[].seen_by",
+    "inferred": "absent",
+    "real": "dict",
+    "severity": "informational",
+    "action": "chat_messages: the real body carries `body.items[].seen_by` (dict), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "body.items[].subject",
+    "inferred": "absent",
+    "real": "NoneType",
+    "severity": "informational",
+    "action": "chat_messages: the real body carries `body.items[].subject` (NoneType), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "body.items[].behavior",
+    "inferred": "absent",
+    "real": "NoneType",
+    "severity": "informational",
+    "action": "chat_messages: the real body carries `body.items[].behavior` (NoneType), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "body.items[].is_event",
+    "inferred": "absent",
+    "real": "int",
+    "severity": "informational",
+    "action": "chat_messages: the real body carries `body.items[].is_event` (int), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "body.items[].original",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "chat_messages: the real body carries `body.items[].original` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "body.items[].reply_to",
+    "inferred": "absent",
+    "real": "dict",
+    "severity": "informational",
+    "action": "chat_messages: the real body carries `body.items[].reply_to` (dict), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "body.items[].reply_to.id",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "chat_messages: the real body carries `body.items[].reply_to.id` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "body.items[].reply_to.text",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "chat_messages: the real body carries `body.items[].reply_to.text` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "body.items[].reply_to.sender_id",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "chat_messages: the real body carries `body.items[].reply_to.sender_id` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "body.items[].reply_to.timestamp",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "chat_messages: the real body carries `body.items[].reply_to.timestamp` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "body.items[].reply_to.provider_id",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "chat_messages: the real body carries `body.items[].reply_to.provider_id` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "body.items[].reply_to.sender_attendee_id",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "chat_messages: the real body carries `body.items[].reply_to.sender_attendee_id` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "body.items[].delivered",
+    "inferred": "absent",
+    "real": "int",
+    "severity": "informational",
+    "action": "chat_messages: the real body carries `body.items[].delivered` (int), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "body.items[].reactions",
+    "inferred": "absent",
+    "real": "list",
+    "severity": "informational",
+    "action": "chat_messages: the real body carries `body.items[].reactions` (list), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "body.items[].sender_id",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "chat_messages: the real body carries `body.items[].sender_id` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "body.items[].account_id",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "chat_messages: the real body carries `body.items[].account_id` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "body.items[].attachments",
+    "inferred": "absent",
+    "real": "list",
+    "severity": "informational",
+    "action": "chat_messages: the real body carries `body.items[].attachments` (list), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "body.items[].provider_id",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "chat_messages: the real body carries `body.items[].provider_id` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "body.items[].attendee_type",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "chat_messages: the real body carries `body.items[].attendee_type` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "body.items[].chat_provider_id",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "chat_messages: the real body carries `body.items[].chat_provider_id` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "body.items[].attendee_distance",
+    "inferred": "absent",
+    "real": "int",
+    "severity": "informational",
+    "action": "chat_messages: the real body carries `body.items[].attendee_distance` (int), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "body.items[].sender_attendee_id",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "chat_messages: the real body carries `body.items[].sender_attendee_id` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "body.items[].attachments[]",
+    "inferred": "absent",
+    "real": "dict",
+    "severity": "informational",
+    "action": "chat_messages: the real body carries `body.items[].attachments[]` (dict), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "body.items[].attachments[].id",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "chat_messages: the real body carries `body.items[].attachments[].id` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "body.items[].attachments[].url",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "chat_messages: the real body carries `body.items[].attachments[].url` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "body.items[].attachments[].type",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "chat_messages: the real body carries `body.items[].attachments[].type` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "body.items[].attachments[].mimetype",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "chat_messages: the real body carries `body.items[].attachments[].mimetype` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "body.items[].attachments[].file_name",
+    "inferred": "absent",
+    "real": "str",
+    "severity": "informational",
+    "action": "chat_messages: the real body carries `body.items[].attachments[].file_name` (str), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "body.items[].attachments[].file_size",
+    "inferred": "absent",
+    "real": "int",
+    "severity": "informational",
+    "action": "chat_messages: the real body carries `body.items[].attachments[].file_size` (int), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   },
+   {
+    "key": "chat_messages",
+    "kind": "extra",
+    "path": "body.items[].attachments[].unavailable",
+    "inferred": "absent",
+    "real": "bool",
+    "severity": "informational",
+    "action": "chat_messages: the real body carries `body.items[].attachments[].unavailable` (bool), which WPU3 never modeled \u2014 nothing reads it today; worth a look for WPU4/WPU5/WPU9 in case it is useful evidence.",
+    "basis": "reference"
+   }
+  ],
+  "taxonomy_missing_keys": [
+   "start_chat",
+   "send_message"
+  ],
+  "answers": {
+   "Q5": "still open: /Users/lukaeric/.superset/projects/gtm-hub/tools/linkedin/fixtures/unipile/real/invite_ok_with_note.json carried no `usage` field on this one send. Unipile documents the field firing only at the 50/75/90/95 landings, so one absence does not settle whether it ever populates for LinkedIn \u2014 more sends are needed, not a guess.",
+   "Q7": "Yes \u2014 the real sent-invitations page carries a `cursor` field (str), so a steady-state pending count above the page limit will not go blind (evidenced by /Users/lukaeric/.superset/projects/gtm-hub/tools/linkedin/fixtures/unipile/real/invitations_sent_page.json).",
+   "Q10": "still open: no pinned real response carried an `x-ratelimit-*` or `retry-after` header. Unipile publishes zero concrete numbers and points at the dashboard's Rate Limits page, which is a human step this module cannot take \u2014 stays open until a header appears or a human records the dashboard's numbers.",
+   "Q14": "member_urn is present on the v1 profile response (evidenced by /Users/lukaeric/.superset/projects/gtm-hub/tools/linkedin/fixtures/unipile/real/profile_recipient_a.json); and present on v1 relation items (evidenced by /Users/lukaeric/.superset/projects/gtm-hub/tools/linkedin/fixtures/unipile/real/relations_page.json)."
+  },
+  "re_estimate_input": {
+   "WPU4": "Contract diffs above (if any) are the sequence engine's write-ahead/verify shapes to build against; RECIPIENTS being empty means the invite/message response shapes WPU4's outbox verifier reads are still UNPINNED from a real call, so its estimate should assume the part-A prefix/pagination fixes plus whatever this run's diffs list, not more.",
+   "WPU5": "Detection lag (Q1) and the sent-list cursor (Q7) both need a real accept-cohort recipient to observe; with RECIPIENTS empty, WPU5's reconciler and high-water-mark logic can be built against this run's read-side fixtures (relations, sent-invitations, chat messages) but its own acceptance test still needs a later WPU3b write-half run.",
+   "WPU9": "The facade's suppression-freshness and campaign routes are unaffected by RECIPIENTS being empty; the account/webhook contract diffs this run recorded (if any) are what WPU9's `UnipileProvider` should build against directly."
+  },
+  "not_run": {
+   "duplicate_invitation": "This probe never sends the same invitation twice to observe Unipile's dedupe behaviour (Q3) -- that is WPU12 stage 0 (review F13); this package provokes no error and graduates no gate.",
+   "invalid_recipient": "This probe never targets an invalid or non-existent identifier to observe the error shape -- that is also WPU12 stage 0 (review F13); this package provokes no error and graduates no gate."
+  },
+  "governor_exception": "This probe runs BEFORE the governor exists, so its writes are bounded by its own hard counters and allow-list rather than by decide(). What makes that safe is the arithmetic, not the claim: 2 invitations is under half of ramp W1's 5 a day. The writes fold into the seat's rolling 7-day window at the first invitations poll as source 'human' rows with no actionKey, exactly like a hand-sent invitation. The seat's first governed week therefore starts with 2 invitation(s) of consumption already on the books from this run, visible rather than invisible. The throwaway carries humanReserve 0, which is correct because the reserve covers unobservable human use and these writes are observed.",
+  "known_issue_budget_seed": "allowlist.Budgets.from_runs(tools/linkedin/runs/) seeds from every *wpu3b*.json report on disk. Review fix 2026-09-18 (round two) taught it to read a report's own report.calls ledger as evidence, so reports whose rows all stopped before budgets.charge() seed zero rather than a fail-closed cap. 2026-09-18-wpu3b-part-a.json (a pre-Budgets report with no report.calls ledger) was fail-closed-charged at every kind's full cap until 2026-09-18 13:30, when the operator reconciled it BY NAME in allowlist.RECONCILED_REPORTS with a hand-read spend of 0 against every kind tracked here (Part A ran before any seat existed: organisation-level reads and one hosted-auth link; no invitation, message, withdrawal or profile fetch). Any other report the seed cannot read still fails closed. See this file's own module docstring."
+ }
+}
