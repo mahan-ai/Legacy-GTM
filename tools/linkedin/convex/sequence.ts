@@ -1021,6 +1021,18 @@ export type StopRuleInput = {
   suppression: {
     hold: null | "sequence:suppression_stale" | "sequence:do_not_contact" | "sequence:unsubscribed" | "sequence:channel_window_open";
   };
+  // PRD §6.2's 5-minute per-conversation reply-state budget (review F6,
+  // gate condition 1: "beginSend authorised a follow-up on an hour-old
+  // reply observation", decisions.md 2026-09-18 18:07). Precomputed by the
+  // CALLER, exactly like `suppression.hold` above — this function only
+  // cites it, it never re-derives the freshness budget itself. A caller at
+  // SELECTION time (tick.ts) always passes `hold: null` here: nothing
+  // before a reserve ever refreshes `replyStateAsOf`, so blocking selection
+  // on staleness would make the row unreservable forever, identically to
+  // the reasoning tick.ts's own comment gives for a merely-stale
+  // suppression verdict. Only `beginSend` (send.ts), called AFTER its own
+  // inline refresh, passes a real value here.
+  replyFreshness: { hold: null | "sequence:reply_state_stale" };
   campaign: { live: boolean; window: CampaignWindow } | null;
   seatDescriptor: SeatDescriptor;
   outbox: Pick<Doc<"outbox">, "state" | "noRetry"> | null;
@@ -1105,6 +1117,12 @@ export function evaluateStopRules(i: StopRuleInput): StopRuleResult {
   });
   if (!gate.open) return fail(11, gate.reason);
 
+  // 12: reply-state freshness on this conversation (PRD §6.2). Cited
+  // verbatim from the caller's precomputed verdict — see the field comment
+  // on `replyFreshness` above for why selection time always passes null
+  // and only `beginSend`'s post-refresh re-check can fail this.
+  if (i.replyFreshness.hold !== null) return fail(12, i.replyFreshness.hold);
+
   return { pass: true };
 }
 
@@ -1172,16 +1190,36 @@ export function nextStepFor(input: {
       // intersect for "stop waiting for a reply".
       return { stepId: null, reason: null };
 
-    case "accept_window_closed":
+    case "accept_window_closed": {
       // The rule that matters (S33): an enrollment here whose
       // withdrawDueAt has passed gets stepId "withdraw" at exactly
       // withdrawDueAt, so by_seat_and_nextDueAt picks it up like any other
       // due step and note 02's "5 to 10 per session, oldest first, charged
       // to the daily action budget" falls out of the queue for free.
-      if (enrollment.withdrawDueAt !== undefined && nowMs >= enrollment.withdrawDueAt) {
-        return { stepId: "withdraw", dueAt: enrollment.withdrawDueAt };
+      if (enrollment.withdrawDueAt !== undefined) {
+        if (nowMs >= enrollment.withdrawDueAt) {
+          return { stepId: "withdraw", dueAt: enrollment.withdrawDueAt };
+        }
+        return { stepId: null, reason: null };
       }
-      return { stepId: null, reason: null };
+      // review finding "withdrawDueAt is never written by any code path":
+      // every existing writer of withdrawDueAt only ECHOES a value this
+      // branch already returned — nothing ever computed the FIRST one from
+      // `definition.accept.withdrawAfterDays`. Compute it here, the same
+      // way `connected`/`m1_sent`/`m2_sent` above compute their own first
+      // due date from the definition — business days forward from
+      // `inviteSentAt` (the same anchor `accept.windowDays`'s own
+      // acceptance countdown uses; `loadSequence`'s withdraw_before_window
+      // rule already guarantees withdrawAfterDays >= windowDays). The
+      // caller persists the result onto `enrollment.withdrawDueAt`
+      // (tick.ts's recovery-scan backfill, send.ts's "sent" transition) —
+      // this function only computes it, never writes it, and never
+      // recomputes it again once written (due is never re-anchored).
+      if (enrollment.inviteSentAt === undefined) {
+        throw new Error("nextStepFor: an accept_window_closed enrollment must carry inviteSentAt");
+      }
+      return due(enrollment.inviteSentAt, definition.accept.withdrawAfterDays, "withdraw");
+    }
 
     default:
       // invite_sending/invite_sent/invite_indeterminate/m1_sending/

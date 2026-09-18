@@ -36,6 +36,17 @@ const RECORD_REF = makeFunctionReference<"mutation", Record<string, unknown>, { 
   "send:record",
 );
 const SWEEP_REF = makeFunctionReference<"mutation", { limit?: number }, { swept: number }>("send:sweepMaybeSent");
+// tick.ts's own reserve entry point, by wire name for the same reason every
+// other reference in this file is (`_generated/api.d.ts` has no `tick` entry
+// yet). Used by the gate-condition-3 test below to prove the half that until
+// now only lived in tick.test.ts F1 — that a lane left set by an UNKNOWN
+// delivery is what refuses the NEXT reserve — driven from a real
+// `record({delivered:"unknown"})` rather than a hand-set `activeAttemptId`.
+const RUN_SLOT_REF = makeFunctionReference<
+  "mutation",
+  { slotId: Id<"slots"> },
+  { reserved: boolean; eventId: Id<"actionEvents"> | null; attemptId: string | null; stop: string | null; held: number }
+>("tick:runSlot");
 
 // ---------------------------------------------------------------------------
 // Fixtures (same house style as tick.test.ts)
@@ -121,6 +132,40 @@ function enrollmentDoc(seatId: unknown, overrides: Record<string, unknown> = {})
     campaignWindowAtOrder: { startLocal: "00:00", endLocal: "23:59", days: [0, 1, 2, 3, 4, 5, 6], source: "default" },
     attempts: {},
     verifyAttempts: 0,
+    ...overrides,
+  } as any;
+}
+
+/** The two rows `tick.runSlot` needs to be callable at all — copied from
+ * tick.test.ts's own fixtures, since the gate-condition-3 test below drives
+ * the real reserve path rather than asserting on the seat document alone. */
+function dayPlanDoc(seatId: unknown, overrides: Record<string, unknown> = {}) {
+  const now = Date.now();
+  return {
+    seatId,
+    localDate: "2026-09-18",
+    revision: 0,
+    drawnCap: 16,
+    windowOpen: "2026-09-18T00:00:00.000Z",
+    windowClose: "2026-09-18T23:59:00.000Z",
+    windowBasis: "test",
+    randomSeed: "seed-1",
+    drawnAt: now,
+    superseded: false,
+    expiresAt: now + 90 * DAY,
+    ...overrides,
+  } as any;
+}
+
+function slotDoc(planId: unknown, seatId: unknown, overrides: Record<string, unknown> = {}) {
+  const now = Date.now();
+  return {
+    planId,
+    seatId,
+    index: 0,
+    at: now,
+    state: "open",
+    expiresAt: now + 90 * DAY,
     ...overrides,
   } as any;
 }
@@ -378,6 +423,73 @@ describe("send.beginSend", () => {
     const outbox = (await t.run((ctx) => ctx.db.query("outbox").first()))!;
     expect(mayArmRetry(outbox)).toEqual({ armed: true, reason: "outbox:retry_armed" });
   });
+
+  test("review finding 'no reply-state freshness gate at send time': a due m2 with a stale (or missing) replyStateAsOf is refused with sequence:reply_state_stale", async () => {
+    const t = newT();
+    const { seatId, enrollmentId } = await seedBase(t, {
+      enrollmentOverrides: { state: "m2_sending", chatId: "chat-1", replyStateAsOf: Date.now() - 10 * 60_000 },
+    });
+    const now = Date.now();
+    const { eventId, attemptId, fence } = await reserve(t, { seatId, enrollmentId, stepId: "m2", actionType: "message", now });
+
+    const gate = await t.mutation(BEGIN_SEND_REF, { eventId, attemptId, fence });
+    expect(gate.authorized).toBe(false);
+    expect(gate.detail).toBe("sequence:reply_state_stale");
+
+    const outbox = await t.run((ctx) => ctx.db.query("outbox").first());
+    expect(outbox?.state).toBe("released");
+
+    const seat = await t.run((ctx) => ctx.db.get("seats", seatId));
+    expect(seat?.activeAttemptId).toBeUndefined();
+  });
+
+  test("review finding 'no reply-state freshness gate at send time': a due m2 with NO replyStateAsOf at all fails exactly the same way — absent is exactly as stale as too-old", async () => {
+    const t2 = newT();
+    const { seatId: seatId2, enrollmentId: enrollmentId2 } = await seedBase(t2, {
+      enrollmentOverrides: { state: "m2_sending", chatId: "chat-1", replyStateAsOf: undefined },
+    });
+    const { eventId: eventId2, attemptId: attemptId2, fence: fence2 } = await reserve(t2, {
+      seatId: seatId2,
+      enrollmentId: enrollmentId2,
+      stepId: "m2",
+      actionType: "message",
+      now: Date.now(),
+    });
+    const gate2 = await t2.mutation(BEGIN_SEND_REF, { eventId: eventId2, attemptId: attemptId2, fence: fence2 });
+    expect(gate2.detail).toBe("sequence:reply_state_stale");
+  });
+
+  test("review finding 'no reply-state freshness gate at send time': a due m2 with a FRESH replyStateAsOf passes and commits to sending", async () => {
+    const t = newT();
+    const { seatId, enrollmentId } = await seedBase(t, {
+      enrollmentOverrides: { state: "m2_sending", chatId: "chat-1", replyStateAsOf: Date.now() - 60_000 },
+    });
+    const now = Date.now();
+    const { eventId, attemptId, fence } = await reserve(t, { seatId, enrollmentId, stepId: "m2", actionType: "message", now });
+
+    const gate = await t.mutation(BEGIN_SEND_REF, { eventId, attemptId, fence });
+    expect(gate.authorized).toBe(true);
+
+    const outbox = await t.run((ctx) => ctx.db.query("outbox").first());
+    expect(outbox?.state).toBe("sending");
+  });
+
+  test("m1 has no established chat yet and is never gated on replyStateAsOf, even when absent", async () => {
+    const t = newT();
+    // The default enrollmentDoc fixture (state invite_sending) is for the
+    // invite step; drive m1 explicitly instead — "connected", no chatId, no
+    // replyStateAsOf, exactly the real shape of a row about to send its
+    // first message.
+    const { seatId, enrollmentId } = await seedBase(t, {
+      enrollmentOverrides: { state: "m1_sending", chatId: undefined, replyStateAsOf: undefined, acceptDetectedAt: Date.now() - DAY },
+    });
+    const now = Date.now();
+    const { eventId, attemptId, fence } = await reserve(t, { seatId, enrollmentId, stepId: "m1", actionType: "message", now });
+
+    const gate = await t.mutation(BEGIN_SEND_REF, { eventId, attemptId, fence });
+    expect(gate.authorized).toBe(true);
+    expect(gate.detail).not.toBe("sequence:reply_state_stale");
+  });
 });
 
 describe("send.record", () => {
@@ -492,6 +604,293 @@ describe("send.record", () => {
     const { isUnresolved } = await import("./pacing");
     expect(isUnresolved({ eventId: String(eventId), actionType: "invite", source: "machine", cost: 1, outcome: "reserved", chargeAt: event!.chargeAt, completedAt: null })).toBe(true);
   });
+
+  test("review finding \"record()'s dry_run branch resurrects a stopped enrollment\": a reply landing mid-flight is never reverted back to a live state", async () => {
+    const t = newT();
+    const { seatId, enrollmentId } = await seedBase(t);
+    const now = Date.now();
+    const { eventId, attemptId, fence } = await reserve(t, { seatId, enrollmentId, stepId: "invite", actionType: "invite", now });
+
+    // A reply ends the row strictly BETWEEN the reserve and the dry-run
+    // record — exactly the race releaseClaim's own comment describes.
+    await t.run((ctx) => ctx.db.patch("enrollments", enrollmentId, { state: "replied", replyDetectedAt: now + 1, endedAt: now + 1, stopReason: "sequence:replied" }));
+
+    const result = await t.mutation(RECORD_REF, { eventId, attemptId, fence, outcome: "dry_run" });
+    expect(result.enrollmentAdvanced).toBe(false);
+
+    const enrollment = await t.run((ctx) => ctx.db.get("enrollments", enrollmentId));
+    expect(enrollment?.state).toBe("replied"); // never reverted to "planned"
+    expect(enrollment?.endedAt).toBe(now + 1); // terminal bookkeeping intact
+  });
+
+  test("review finding \"record()'s halt_seat and needs_human branches overwrite a stopped enrollment's state unguarded\": a reply landing mid-flight survives a halt_seat disposition", async () => {
+    const t = newT();
+    const { seatId, enrollmentId } = await seedBase(t);
+    const now = Date.now();
+    const { eventId, attemptId, fence } = await reserve(t, { seatId, enrollmentId, stepId: "invite", actionType: "invite", now });
+    await t.run((ctx) => ctx.db.patch("enrollments", enrollmentId, { state: "replied", replyDetectedAt: now + 1, endedAt: now + 1, stopReason: "sequence:replied" }));
+
+    const result = await t.mutation(RECORD_REF, {
+      eventId,
+      attemptId,
+      fence,
+      outcome: "failed",
+      disposition: "halt_seat",
+      errorType: "checkpoint",
+    });
+    expect(result.enrollmentAdvanced).toBe(false);
+
+    const enrollment = await t.run((ctx) => ctx.db.get("enrollments", enrollmentId));
+    expect(enrollment?.state).toBe("replied"); // never "paused_seat_halted"
+  });
+
+  test("review finding \"record()'s halt_seat and needs_human branches overwrite a stopped enrollment's state unguarded\": a reply landing mid-flight survives a needs_human disposition", async () => {
+    const t = newT();
+    const { seatId, enrollmentId } = await seedBase(t);
+    const now = Date.now();
+    const { eventId, attemptId, fence } = await reserve(t, { seatId, enrollmentId, stepId: "invite", actionType: "invite", now });
+    await t.run((ctx) => ctx.db.patch("enrollments", enrollmentId, { state: "replied", replyDetectedAt: now + 1, endedAt: now + 1, stopReason: "sequence:replied" }));
+
+    const result = await t.mutation(RECORD_REF, {
+      eventId,
+      attemptId,
+      fence,
+      outcome: "failed",
+      disposition: "needs_human",
+      errorType: "internal_error",
+    });
+    expect(result.enrollmentAdvanced).toBe(false);
+
+    const enrollment = await t.run((ctx) => ctx.db.get("enrollments", enrollmentId));
+    expect(enrollment?.state).toBe("replied"); // never "needs_human"
+  });
+
+  test("review finding \"record() does not itself enforce 'an unknown delivery never clears the lane'\": delivered:\"unknown\" never clears the seat's lane, whatever outcome string the caller used", async () => {
+    const t = newT();
+    const { seatId, enrollmentId } = await seedBase(t);
+    const now = Date.now();
+    const { eventId, attemptId, fence } = await reserve(t, { seatId, enrollmentId, stepId: "invite", actionType: "invite", now });
+
+    const result = await t.mutation(RECORD_REF, {
+      eventId,
+      attemptId,
+      fence,
+      outcome: "failed",
+      delivered: "unknown",
+      disposition: "needs_human",
+      errorType: "internal_error",
+    });
+    expect(result.mode).toBe("current");
+    expect(result.laneCleared).toBe(false);
+
+    const seat = await t.run((ctx) => ctx.db.get("seats", seatId));
+    expect(seat?.activeAttemptId).toBe(attemptId); // NOT cleared
+    expect(seat?.activeAttemptState).toBe("uncertain");
+
+    // gate condition 3's OTHER half (decisions.md 2026-09-18 18:07): an
+    // unknown delivery does not merely decline to clear the lane, it parks
+    // the row for a human — the outbox row and the enrollment both move to
+    // the needs-human side, so nothing automatically retries an ambiguous
+    // send (PRD F3).
+    const outbox = await t.run((ctx) => ctx.db.query("outbox").first());
+    expect(outbox?.state).toBe("needs_human");
+    expect(outbox?.delivered).toBe("unknown");
+
+    const enrollment = await t.run((ctx) => ctx.db.get("enrollments", enrollmentId));
+    expect(enrollment?.state).toBe("invite_indeterminate");
+
+    // And the still-set lane is what actually refuses the NEXT reserve on
+    // this seat. tick.test.ts F1 proves that refusal from a hand-set
+    // `activeAttemptId`; this drives it from a real unknown-delivery record,
+    // which is the case the gate condition names.
+    const planId = await t.run((ctx) => ctx.db.insert("dayPlans", dayPlanDoc(seatId)));
+    const slotId: Id<"slots"> = await t.run((ctx) => ctx.db.insert("slots", slotDoc(planId, seatId)));
+    const next = await t.mutation(RUN_SLOT_REF, { slotId });
+    expect(next.reserved).toBe(false);
+    expect(next.stop).toBe("outbox:seat_attempt_in_flight");
+
+    // Nothing was handed out: the lane still belongs to the uncertain attempt.
+    const seatAfter = await t.run((ctx) => ctx.db.get("seats", seatId));
+    expect(seatAfter?.activeAttemptId).toBe(attemptId);
+    expect(seatAfter?.activeAttemptState).toBe("uncertain");
+  });
+
+  test("review finding \"an indeterminate record sets resolvedAt\": resolvedAt stays absent so the row never ages out of a rolling window", async () => {
+    const t = newT();
+    const { seatId, enrollmentId } = await seedBase(t);
+    const now = Date.now();
+    const { eventId, attemptId, fence } = await reserve(t, { seatId, enrollmentId, stepId: "invite", actionType: "invite", now });
+
+    await t.mutation(RECORD_REF, { eventId, attemptId, fence, outcome: "indeterminate", errorType: "gateway_request_timeout", delivered: "unknown" });
+
+    const event = await t.run((ctx) => ctx.db.get("actionEvents", eventId));
+    expect(event?.outcome).toBe("indeterminate");
+    expect(event?.resolvedAt).toBeUndefined();
+
+    // The same treatment applies to a "failed" outcome carrying
+    // delivered:"unknown" — it is indeterminate in every way that matters,
+    // resolvedAt included.
+    const { eventId: eventId2, attemptId: attemptId2, fence: fence2 } = await reserve(t, {
+      seatId,
+      enrollmentId,
+      stepId: "m1",
+      actionType: "message",
+      now: now + 1000,
+    });
+    await t.mutation(RECORD_REF, { eventId: eventId2, attemptId: attemptId2, fence: fence2, outcome: "failed", delivered: "unknown", disposition: "needs_human" });
+    const event2 = await t.run((ctx) => ctx.db.get("actionEvents", eventId2));
+    expect(event2?.resolvedAt).toBeUndefined();
+  });
+});
+
+// ---------------------------------------------------------------------------
+// The gate conditions Luka's review of snapshot 667fd9d made blocking —
+// context/process/decisions.md, "2026-09-18 18:07 · WPU4 send path: three
+// safety gaps are gate conditions". Condition 1 (stale reply evidence) and
+// condition 3 (an unknown delivery never clears the lane) are covered by the
+// two describes above; these are the cases those suites did not reach.
+// ---------------------------------------------------------------------------
+
+describe("send gate conditions", () => {
+  test("gate condition 2 halt_campaign: ONE halt_campaign record pauses the campaign in that same mutation, the next beginSend on that campaign refuses, and a different live campaign is untouched", async () => {
+    const t = newT();
+    const { seatId, enrollmentId } = await seedBase(t);
+
+    // B: a SECOND enrollment on the same campaign. C: a third on a
+    // DIFFERENT, still-live campaign — the control that proves the pause is
+    // campaign-scoped and not a blanket stop.
+    await seedSuppressionClear(t, "person-2");
+    await seedSuppressionClear(t, "person-3");
+    await t.run((ctx) => ctx.db.insert("campaigns", campaignDoc(seatId, { campaignId: "camp-2", name: "Campaign Two" })));
+    const enrollmentB: Id<"enrollments"> = await t.run((ctx) =>
+      ctx.db.insert(
+        "enrollments",
+        enrollmentDoc(seatId, { enrollmentId: "camp-1#person-2", orderKey: "order-2", personId: "person-2", attioRecordId: "attio-2" }),
+      ),
+    );
+    const enrollmentC: Id<"enrollments"> = await t.run((ctx) =>
+      ctx.db.insert(
+        "enrollments",
+        enrollmentDoc(seatId, {
+          enrollmentId: "camp-2#person-3",
+          orderKey: "order-3",
+          campaignId: "camp-2",
+          personId: "person-3",
+          attioRecordId: "attio-3",
+        }),
+      ),
+    );
+
+    const now = Date.now();
+    const a = await reserve(t, { seatId, enrollmentId, stepId: "invite", actionType: "invite", now });
+
+    // THE ONE MUTATION. `content_invalid` is errors.ts's own halt_campaign
+    // row (a copy/request-shape rejection: the fault is the campaign's
+    // content, not this seat and not this one lead).
+    const result = await t.mutation(RECORD_REF, {
+      eventId: a.eventId,
+      attemptId: a.attemptId,
+      fence: a.fence,
+      outcome: "failed",
+      delivered: "no",
+      disposition: "halt_campaign",
+      errorType: "content_invalid",
+      reason: "send:rejected",
+    });
+    expect(result.applied).toBe(true);
+    expect(result.mode).toBe("current");
+
+    const campaignA = await t.run((ctx) =>
+      ctx.db.query("campaigns").withIndex("by_campaignId", (q) => q.eq("campaignId", "camp-1")).unique(),
+    );
+    expect(campaignA?.live).toBe(false);
+    expect(campaignA?.updatedBy).toBe("send:halt_campaign");
+
+    // B is refused BEFORE any fetch: evaluateStopRules' rule 9, "campaign
+    // missing or not live", cited verbatim as sequence:copy_invalid.
+    // NOTE the reserve timestamps: all three are `now`, never a synthetic
+    // future instant. `reservedAt` in the future is not a state a real
+    // reserve can produce (tick.runSlot stamps it from its own single clock
+    // read) and beginSend's own `budgetTimestampInvariant` correctly refuses
+    // it — a fixture artefact, not a case under test here.
+    const b = await reserve(t, { seatId, enrollmentId: enrollmentB, stepId: "invite", actionType: "invite", now });
+    const gateB = await t.mutation(BEGIN_SEND_REF, { eventId: b.eventId, attemptId: b.attemptId, fence: b.fence });
+    expect(gateB.authorized).toBe(false);
+    expect(gateB.reason).toBe("send:begin_refused");
+    expect(gateB.detail).toBe("sequence:copy_invalid");
+    expect(fake.calls).toHaveLength(0);
+
+    // The ledger accounts for B's stop by id and reason, and balances
+    // (tools/CLAUDE.md: arrived = passed + stopped, never only a tally).
+    const runB = await t.run((ctx) =>
+      ctx.db
+        .query("runs")
+        .filter((q) => q.eq(q.field("runId"), `send:${b.eventId}:${b.attemptId}`))
+        .unique(),
+    );
+    expect(runB?.kind).toBe("send");
+    expect(runB?.applied).toBe(false);
+    expect(runB?.balanced).toBe(true);
+    expect(runB?.stages[0]?.arrived).toBe(1);
+    expect(runB?.stages[0]?.passed).toBe(0);
+    expect(runB?.stages[0]?.stops).toEqual([{ id: String(b.eventId), reason: "sequence:copy_invalid" }]);
+
+    // B's own outbox row is released cleanly, not burned.
+    const outboxB = await t.run((ctx) =>
+      ctx.db.query("outbox").withIndex("by_actionKey", (q) => q.eq("actionKey", b.actionKey)).unique(),
+    );
+    expect(outboxB?.state).toBe("released");
+    expect(outboxB?.reason).toBe("send:begin_refused");
+
+    // C: the other campaign never moved, and its next send is authorized.
+    const campaignC = await t.run((ctx) =>
+      ctx.db.query("campaigns").withIndex("by_campaignId", (q) => q.eq("campaignId", "camp-2")).unique(),
+    );
+    expect(campaignC?.live).toBe(true);
+
+    const c = await reserve(t, { seatId, enrollmentId: enrollmentC, stepId: "invite", actionType: "invite", now });
+    const gateC = await t.mutation(BEGIN_SEND_REF, { eventId: c.eventId, attemptId: c.attemptId, fence: c.fence });
+    expect(gateC.authorized).toBe(true);
+    expect(gateC.detail).toBeNull();
+  });
+
+  test("gate condition 1 thresholds: a 60-minute-old reply observation is refused as stale, and a 4-minute-old one is inside the 5-minute budget and allowed", async () => {
+    // 60 minutes — the literal case decisions.md names ("an enrollment whose
+    // last reply observation is 60 minutes old must be refused").
+    const tStale = newT();
+    const { seatId, enrollmentId } = await seedBase(tStale, {
+      enrollmentOverrides: { state: "m2_sending", chatId: "chat-1", replyStateAsOf: Date.now() - 60 * 60_000 },
+    });
+    const staleClaim = await reserve(tStale, { seatId, enrollmentId, stepId: "m2", actionType: "message", now: Date.now() });
+    const staleGate = await tStale.mutation(BEGIN_SEND_REF, {
+      eventId: staleClaim.eventId,
+      attemptId: staleClaim.attemptId,
+      fence: staleClaim.fence,
+    });
+    expect(staleGate.authorized).toBe(false);
+    expect(staleGate.detail).toBe("sequence:reply_state_stale");
+
+    // 4 minutes. The spec's other half says "5 minutes allowed" and the
+    // code's budget (reconcile.ts's FRESHNESS_REPLY_MS) IS 5 minutes, so a
+    // literal 5-minute case sits exactly on the boundary and would pass or
+    // fail on the scheduler's millisecond. 4 minutes is the same claim off
+    // the boundary: inside the budget, authorized.
+    const tFresh = newT();
+    const { seatId: freshSeatId, enrollmentId: freshEnrollmentId } = await seedBase(tFresh, {
+      enrollmentOverrides: { state: "m2_sending", chatId: "chat-1", replyStateAsOf: Date.now() - 4 * 60_000 },
+    });
+    const freshClaim = await reserve(tFresh, { seatId: freshSeatId, enrollmentId: freshEnrollmentId, stepId: "m2", actionType: "message", now: Date.now() });
+    const freshGate = await tFresh.mutation(BEGIN_SEND_REF, {
+      eventId: freshClaim.eventId,
+      attemptId: freshClaim.attemptId,
+      fence: freshClaim.fence,
+    });
+    expect(freshGate.authorized).toBe(true);
+    expect(freshGate.detail).not.toBe("sequence:reply_state_stale");
+
+    const freshOutbox = await tFresh.run((ctx) => ctx.db.query("outbox").first());
+    expect(freshOutbox?.state).toBe("sending");
+  });
 });
 
 describe("send.sweepMaybeSent", () => {
@@ -571,5 +970,61 @@ describe("send.run end to end", () => {
 
     const enrollment = await t.run((ctx) => ctx.db.get("enrollments", enrollmentId));
     expect(enrollment?.state).toBe("invite_indeterminate");
+  }, 20_000);
+
+  test("review finding 'no reply-state freshness gate at send time': a stale reply-state observation on a due m2 triggers the inline refresh, and a FAILED refresh holds the step before the send fetch ever happens", async () => {
+    const t = newT();
+    const staleAsOf = Date.now() - 10 * 60_000; // stale — budget is 5 minutes
+    const { seatId, enrollmentId } = await seedBase(t, {
+      enrollmentOverrides: { state: "m2_sending", chatId: "chat-1", replyStateAsOf: staleAsOf },
+    });
+    const now = Date.now();
+    const { eventId, attemptId, fence } = await reserve(t, { seatId, enrollmentId, stepId: "m2", actionType: "message", now });
+
+    // Only the refresh's own GET is queued — a 500, so it fails.
+    fake.enqueue("api_500_unexpected_error.json");
+
+    await t.action(RUN_REF, { eventId, attemptId, fence });
+
+    // Exactly one call happened: the refresh. beginSend refused BEFORE the
+    // send fetch, so `sendMessage` was never reached.
+    expect(fake.calls).toHaveLength(1);
+    expect(fake.calls[0]?.method).toBe("GET");
+    expect(fake.calls[0]?.url).toContain("/chats/chat-1/messages");
+
+    const outbox = await t.run((ctx) => ctx.db.query("outbox").first());
+    expect(outbox?.state).toBe("released");
+    expect(outbox?.reason).toBe("send:begin_refused");
+
+    // A failed refresh writes NOTHING (reconcile.ts's own invariant) — the
+    // stale clock is left exactly as stale as it was.
+    const enrollment = await t.run((ctx) => ctx.db.get("enrollments", enrollmentId));
+    expect(enrollment?.replyStateAsOf).toBe(staleAsOf);
+
+    const seat = await t.run((ctx) => ctx.db.get("seats", seatId));
+    expect(seat?.activeAttemptId).toBeUndefined(); // released cleanly
+  }, 20_000);
+
+  test("review finding 'no reply-state freshness gate at send time': a FRESH replyStateAsOf skips the refresh call entirely", async () => {
+    const t = newT();
+    const { seatId, enrollmentId } = await seedBase(t, {
+      enrollmentOverrides: { state: "m2_sending", chatId: "chat-1", replyStateAsOf: Date.now() - 60_000 },
+    });
+    const now = Date.now();
+    const { eventId, attemptId, fence } = await reserve(t, { seatId, enrollmentId, stepId: "m2", actionType: "message", now });
+
+    // Nothing queued for the refresh — if it tried to call out, FakeUnipile
+    // would throw "forgot to arm a route" and fail this test. It should
+    // instead skip straight to beginSend, pass, and reach the one real
+    // fetch (which itself has nothing queued and so fails as
+    // "indeterminate" — that failure is incidental to this test, which only
+    // cares that the refresh made no network call and did not block).
+    await t.action(RUN_REF, { eventId, attemptId, fence });
+
+    expect(fake.calls).toHaveLength(1); // the one send fetch, not a refresh
+    expect(fake.calls[0]?.method).toBe("POST");
+
+    const outbox = await t.run((ctx) => ctx.db.query("outbox").first());
+    expect(outbox?.state).not.toBe("released"); // never hit send:begin_refused
   }, 20_000);
 });

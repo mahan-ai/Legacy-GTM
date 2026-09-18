@@ -197,6 +197,7 @@ function stopRuleInput(overrides: Partial<StopRuleInput> = {}): StopRuleInput {
     seat: fakeSeat(),
     control: { globalPaused: false, seatPaused: false, dryRun: false, mayCause: true },
     suppression: { hold: null },
+    replyFreshness: { hold: null },
     campaign: fakeCampaign(),
     seatDescriptor: seatDescriptorFromDoc(fakeSeat()),
     outbox: { state: "claimed", noRetry: false },
@@ -1209,6 +1210,34 @@ describe("evaluateStopRules", () => {
     const impossible = stopRuleInput({ campaign: { live: true, window: { startMinute: 540, endMinute: 1020, days: [] } } });
     expect(evaluateStopRules(impossible)).toMatchObject({ reason: "govern:no_window_today" });
   });
+
+  it("PRD §6.2 / review F6: fails closed on a stale reply-state observation, cited verbatim", () => {
+    const wideWindow: CampaignWindow = { startMinute: 0, endMinute: 24 * 60 - 1, days: [0, 1, 2, 3, 4, 5, 6] };
+    const input = stopRuleInput({
+      nowMs: instantFromLocal("2026-09-21", 12 * 60, "Asia/Dubai"),
+      campaign: { live: true, window: wideWindow },
+      enrollment: fakeEnrollment({ recipientTimezone: "Asia/Dubai", state: "m1_sent" }),
+      stepId: "m2",
+      replyFreshness: { hold: "sequence:reply_state_stale" },
+    });
+    expect(evaluateStopRules(input)).toMatchObject({
+      pass: false,
+      rule: 12,
+      reason: "sequence:reply_state_stale",
+    });
+  });
+
+  it("does not fail on replyFreshness.hold: null even for a message step — the caller (beginSend, post-refresh) is the only one that ever sets a real value", () => {
+    const wideWindow: CampaignWindow = { startMinute: 0, endMinute: 24 * 60 - 1, days: [0, 1, 2, 3, 4, 5, 6] };
+    const input = stopRuleInput({
+      nowMs: instantFromLocal("2026-09-21", 12 * 60, "Asia/Dubai"),
+      campaign: { live: true, window: wideWindow },
+      enrollment: fakeEnrollment({ recipientTimezone: "Asia/Dubai", state: "m1_sent" }),
+      stepId: "m2",
+      replyFreshness: { hold: null },
+    });
+    expect(evaluateStopRules(input)).toEqual({ pass: true });
+  });
 });
 
 // ---------------------------------------------------------------------------
@@ -1271,6 +1300,38 @@ describe("nextStepFor", () => {
     const enrollment = fakeEnrollment({ state: "accept_window_closed", withdrawDueAt: now + 1000 });
     const next = nextStepFor({ enrollment, definition, nowMs: now, seat: dubaiSeat, recipientZone: "Asia/Dubai", campaignWindow: wideWindow, rng: makeRng("s") });
     expect(next).toEqual({ stepId: null, reason: null });
+  });
+
+  // review finding "withdrawDueAt is never written by any code path": every
+  // existing writer only echoes a value nextStepFor already returned — this
+  // is the FIRST computation, from definition.accept.withdrawAfterDays off
+  // inviteSentAt (S33, PRD §5.6 rule 9's sibling: withdrawal is an ordinary
+  // due step).
+  it("accept_window_closed with no withdrawDueAt yet computes one from accept.withdrawAfterDays off inviteSentAt", () => {
+    const inviteSentAt = instantFromLocal("2026-09-21", 10 * 60, "Asia/Dubai");
+    const enrollment = fakeEnrollment({ state: "accept_window_closed", inviteSentAt, withdrawDueAt: undefined });
+    const expected = dueAt({
+      anchorUtcMs: inviteSentAt,
+      businessDays: definition.accept.withdrawAfterDays,
+      seat: dubaiSeat,
+      recipientZone: "Asia/Dubai",
+      campaignWindow: wideWindow,
+      rng: makeRng("s"),
+    });
+    const next = nextStepFor({ enrollment, definition, nowMs: inviteSentAt, seat: dubaiSeat, recipientZone: "Asia/Dubai", campaignWindow: wideWindow, rng: makeRng("s") });
+    expect(next.stepId).toBe("withdraw");
+    expect(expected.at).not.toBeNull();
+    if (next.stepId === "withdraw" && expected.at !== null) {
+      expect(next.dueAt).toBe(expected.at);
+    }
+  });
+
+  it("accept_window_closed with no withdrawDueAt and no inviteSentAt is a schema violation, not a silent no-op", () => {
+    const now = Date.UTC(2026, 8, 21, 12, 0, 0);
+    const enrollment = fakeEnrollment({ state: "accept_window_closed", withdrawDueAt: undefined, inviteSentAt: undefined });
+    expect(() =>
+      nextStepFor({ enrollment, definition, nowMs: now, seat: dubaiSeat, recipientZone: "Asia/Dubai", campaignWindow: wideWindow, rng: makeRng("s") }),
+    ).toThrow(/inviteSentAt/);
   });
 });
 

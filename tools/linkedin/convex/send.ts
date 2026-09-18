@@ -1,8 +1,9 @@
 // convex/send.ts — WPU4 unit U4, half two: the six-step write path's
 // execution half (PRD §3.4; review F1/F2/F7; round two F1/F3/F4/F9).
 // `tick.runSlot` reserves and schedules `send.run`; this file does the
-// jitter, the inline suppression refresh, the conditional `beginSend`
-// re-check, the ONE fetch, and the idempotent fenced `record`.
+// jitter, the inline suppression refresh (and, for m2/m3, the inline
+// reply-state freshness refresh — PRD §6.2, review F6), the conditional
+// `beginSend` re-check, the ONE fetch, and the idempotent fenced `record`.
 //
 // Built against `./sequence` (WPU4-U1) as landed: `evaluateStopRules` there
 // is the single re-check both `tick.ts` (at select time) and `beginSend`
@@ -25,12 +26,14 @@
 //
 // OPEN ISSUES, named rather than guessed:
 //   - The full disposition table (PRD §5.5/§5.6) is wired faithfully for
-//     `retry_once`, `halt_seat` and the terminal `terminate` path; the
-//     three remaining dispositions this file's own tests do not exercise
-//     (`terminate_step`, `halt_campaign`, `defer`) fall through to
-//     `sequence.transition`'s own generic "revert to pre-send state, keep
-//     the row's place" handling, which is a safe default but has not been
-//     independently checked against every PRD §5.6 rule row by row.
+//     `retry_once`, `halt_seat`, `halt_campaign` (which additionally pauses
+//     `campaigns.live` in this same `record` mutation — gate condition 2)
+//     and the terminal `terminate` path; the two remaining dispositions
+//     this file's own tests do not exercise (`terminate_step`, `defer`)
+//     fall through to `sequence.transition`'s own generic "revert to
+//     pre-send state, keep the row's place" handling, which is a safe
+//     default but has not been independently checked against every PRD
+//     §5.6 rule row by row.
 //   - `sequence.ts`'s `TransitionResult.stepReached`/halt-resume stash
 //     convention wants a dedicated free-text field the schema does not
 //     carry (no `stepReached` column on `enrollments`); this file stores it
@@ -68,9 +71,10 @@ import {
   type EnrollmentState,
   verifyOutcome,
 } from "./sequence";
-import { isIndeterminateSend, type Disposition, type UnipileErrorCode } from "./errors";
+import { type Disposition, type UnipileErrorCode } from "./errors";
 import {
   loadConfigFromEnv,
+  listChatMessages,
   sendInvitation,
   sendMessage,
   startChat,
@@ -78,12 +82,51 @@ import {
   type UnipileResult,
 } from "./unipile";
 import { DAY_MS, DEFAULT_CAMPAIGN_WINDOW, type CampaignWindow } from "./pacing";
+// `FRESHNESS_REPLY_MS` is reconcile.ts's (WPU5) own exported constant —
+// imported by VALUE, never redeclared here, so the 5-minute PRD §6.2
+// budget this file's reply-state refresh enforces (review finding "no
+// reply-state freshness gate at send time") can never drift from the
+// budget reconcile.ts's own 30-minute poll pass already enforces on the
+// SAME field. This is a value import of an already-public export, not an
+// edit to reconcile.ts, and does not create a cycle (reconcile.ts imports
+// nothing from send.ts).
+import { FRESHNESS_REPLY_MS } from "./reconcile";
 
 export const SCHEDULE_DOWNSTREAM = true;
 
 // See the FORWARD REFERENCES note above.
 const ATTIO_MIRROR = makeFunctionReference<"action", { eventId: Id<"actionEvents"> }, null>("attio:mirror");
 const SLACK_ALERT = makeFunctionReference<"action", { eventId: Id<"actionEvents">; kind: string }, null>("alerts:slack");
+
+// SELF-REFERENCE into reconcile.ts (WPU5), same reason as ATTIO_MIRROR/
+// SLACK_ALERT above and the SELF-REFERENCE note below: reconcile.ts's own
+// `applyFreshness` mutation is the ONE writer of `enrollments.replyStateAsOf`
+// (reconcile.ts's 30-minute poll pass calls it under this exact wire name);
+// this file reuses it rather than forking a second writer of that field.
+const APPLY_FRESHNESS_REF = makeFunctionReference<
+  "mutation",
+  {
+    kind: "seat_health" | "reply_state";
+    seatId: Id<"seats">;
+    enrollmentId?: Id<"enrollments">;
+    ok: boolean;
+    asOf: number;
+    unipileStatus?: string;
+    isLocked?: boolean;
+    now: number;
+  },
+  { patched: boolean; held: boolean; stop: string | null }
+>("reconcile:applyFreshness");
+
+// The two message steps that always carry an established chatId by the
+// time they are due (successFieldsFor's "m1" case writes `chatId` onto the
+// enrollment the moment m1 sends) — the only steps PRD §6.2's reply-state
+// freshness budget can be checked against. `m1` itself fires FROM
+// "connected", before any chat exists: there is no conversation a reply
+// could have landed in yet, so it is deliberately excluded rather than
+// gated on a `chatId` that is always absent (which would block m1 forever,
+// not just when stale).
+const REPLY_FRESHNESS_STEP_IDS: ReadonlySet<StepId> = new Set(["m2", "m3"]);
 
 // SELF-REFERENCE (same reason as events.ts's PROCESS_REF, ops.ts's
 // STATE/CLAIM/RELEASE/TICK, http.ts's RECEIVE_REF): `_generated/api.d.ts` is
@@ -108,6 +151,8 @@ type Order = {
   chatId: string | null;
   invitationId: string | null;
   text: string | null;
+  enrollmentId: Id<"enrollments"> | null;
+  replyStateAsOf: number | null;
 };
 
 const LOAD_REF = makeFunctionReference<"query", { eventId: Id<"actionEvents">; now: number }, Order | null>("send:load");
@@ -225,6 +270,8 @@ const orderValidator = v.object({
   chatId: v.union(v.string(), v.null()),
   invitationId: v.union(v.string(), v.null()),
   text: v.union(v.string(), v.null()),
+  enrollmentId: v.union(v.id("enrollments"), v.null()),
+  replyStateAsOf: v.union(v.number(), v.null()),
 });
 
 export const load = internalQuery({
@@ -257,6 +304,8 @@ export const load = internalQuery({
       chatId: enrollment?.chatId ?? null,
       invitationId: enrollment?.invitationId ?? null,
       text: step?.text ?? null,
+      enrollmentId: enrollment?._id ?? null,
+      replyStateAsOf: enrollment?.replyStateAsOf ?? null,
     };
   },
 });
@@ -270,11 +319,25 @@ async function releaseClaim(
   input: { seat: Doc<"seats">; outbox: Doc<"outbox"> | null; enrollment: Doc<"enrollments"> | null; stepId: StepId | null; attemptId: string; now: number },
 ): Promise<void> {
   if (input.outbox) {
+    // review finding "a begin_refused release can never be re-claimed":
+    // nothing was ever attempted against Unipile on this path (beginSend
+    // refused BEFORE the one fetch), so — exactly like record()'s own
+    // dry-run branch below — this release must not spend the row's one
+    // real retry. `disposition: "retry_once"` + `retriesUsed: 0` is what
+    // lets `mayArmRetry` arm a re-claim the next time `evaluateStopRules`
+    // independently passes this row again; leaving `disposition: undefined`
+    // (the old behaviour) made `mayArmRetry` refuse forever, and tick.ts's
+    // step 6 treats that refusal as a SLOT-level stop rather than a
+    // continue — so the seat's oldest due row, which is exactly this one,
+    // jammed the whole seat's queue permanently on a single transient
+    // refusal (a pause, a stale suppression verdict, a seat-health blip).
     await ctx.db.patch("outbox", input.outbox._id, {
       state: "released",
       releasedAt: input.now,
       reason: "send:begin_refused",
-      disposition: undefined,
+      disposition: "retry_once",
+      retriesUsed: 0,
+      noRetry: input.outbox.noRetry,
     });
   }
   await clearActiveAttemptIf(ctx, { seatId: input.seat._id, attemptId: input.attemptId, at: input.now });
@@ -364,12 +427,31 @@ export const beginSend = internalMutation({
 
     const suppression = await readSuppressionVerdict(ctx, enrollment.personId, now);
 
+    // review finding "no reply-state freshness gate at send time" (PRD
+    // §6.2, review F6, gate condition 1). Read fresh off THIS enrollment
+    // doc, exactly the way `suppression` above is re-read fresh rather than
+    // trusted from `order` — `run()`'s inline refresh (step 3b) already ran
+    // by the time this mutation is called and, on success, patched
+    // `replyStateAsOf` through reconcile.ts's `applyFreshness`; this is the
+    // re-check that actually enforces the budget against whatever that call
+    // left behind. Only m2/m3 carry an established chatId to have a reply
+    // land in (see `REPLY_FRESHNESS_STEP_IDS`'s own comment) — every other
+    // step passes `hold: null` and is unaffected.
+    let replyFreshnessHold: null | "sequence:reply_state_stale" = null;
+    if (REPLY_FRESHNESS_STEP_IDS.has(stepId)) {
+      const asOf = enrollment.replyStateAsOf;
+      if (asOf === undefined || now - asOf > FRESHNESS_REPLY_MS) {
+        replyFreshnessHold = "sequence:reply_state_stale";
+      }
+    }
+
     const stop = evaluateStopRules({
       nowMs: now,
       enrollment,
       seat,
       control: { globalPaused: control.globalPaused, seatPaused: control.seatPaused, dryRun: control.dryRun, mayCause: control.mayCause },
       suppression: { hold: suppression.hold },
+      replyFreshness: { hold: replyFreshnessHold },
       campaign: campaign ? { live: campaign.live, window: campaignWindow } : null,
       seatDescriptor: seatDescriptorFromDoc(seat),
       outbox: outbox ? { state: outbox.state, noRetry: outbox.noRetry } : null,
@@ -446,12 +528,23 @@ async function performOneFetch(
   }
 
   const c = result.error;
-  if (isIndeterminateSend(c)) {
+  // review finding "uncertain provider outcomes are recorded as failed":
+  // certainty and disposition are two fields (round two F3) and must never
+  // collapse into one. `isIndeterminateSend` is a NARROWER, separate
+  // concept — reconcile.ts's own "does this enter the verify-before-retry
+  // polling recipe" gate — and gating THIS outcome on it let every other
+  // delivered:"unknown" code (internal_error/500, provider_server_error/
+  // 502-503, proxy_error, an unmatched 422, a dropped connection) fall
+  // through to "failed" below even though the write may already have
+  // landed. Route on `delivered` itself: "unknown" always means
+  // "indeterminate" here, so record() keeps the seat's lane blocked and
+  // keeps the attempt charged (I6/F1, F3) instead of freeing the lane and
+  // dropping the charge for a send whose outcome nobody actually knows.
+  if (c.delivered === "unknown") {
     return { outcome: "indeterminate", errorType: c.code, reason: c.reason, delivered: "unknown", disposition: c.disposition };
   }
-  // Built from sequence.verifyOutcome on the UnipileFail, per the unit
-  // brief — this is the ONE call site that decides "certainly not
-  // delivered" outside the narrow isIndeterminateSend check above.
+  // delivered === "no": certainly not delivered. Built from
+  // sequence.verifyOutcome on the UnipileFail, per the unit brief.
   const verified = verifyOutcome({ kind: "certainly_not_delivered", classification: c });
   if (verified.action === "apply_disposition") {
     return { outcome: "failed", errorType: c.code, reason: verified.reason, delivered: verified.delivered, disposition: verified.disposition };
@@ -465,6 +558,65 @@ async function performOneFetch(
 
 async function loadOrder(ctx: ActionCtx, eventId: Id<"actionEvents">, now: number) {
   return await ctx.runQuery(LOAD_REF, { eventId, now });
+}
+
+/**
+ * THE REPLY-STATE FRESHNESS REFRESH (review finding "no reply-state
+ * freshness gate at send time"; PRD §6.2, review F6, gate condition 1:
+ * "beginSend authorised a follow-up on an hour-old reply observation",
+ * decisions.md 2026-09-18 18:07). `run()` awaits this between the jitter
+ * and `beginSend`, same shape as `refreshSuppressionIfStale` immediately
+ * above it: an inline action-side helper, never a scheduled job, so it
+ * spends none of PRD §3.6's eight concurrency slots.
+ *
+ *   1. Inside budget already (`replyStateAsOf` within `FRESHNESS_REPLY_MS`
+ *      of now) skips the network call entirely — mirrors the suppression
+ *      refresh's own step 1.
+ *   2. Otherwise, ONE `listChatMessages` read (limit 1) — the same
+ *      liveness check reconcile.ts's own 30-minute freshness poll makes
+ *      for `kind: "reply_state"`. Actual reply CONTENT is the webhook/
+ *      detection path's concern (WPU5/WPU6), out of this unit's scope;
+ *      this call only proves the conversation is currently readable, which
+ *      is what "the last observation is recent" means for this budget.
+ *   3. The result — ok or not — is written through reconcile.ts's own
+ *      `applyFreshness` mutation (`kind: "reply_state"`), the SAME writer
+ *      the 30-minute poll uses, so `replyStateAsOf` never gets a second
+ *      writer. `ok:false` writes nothing (reconcile.ts's own invariant:
+ *      the stale clock is left stale on purpose) — `beginSend`'s own
+ *      re-check is what holds the step on that failure, never this helper.
+ *   4. A thrown fetch fails closed to `ok:false` — the same reasoning as
+ *      the suppression refresh's own network-error branches.
+ */
+async function refreshReplyStateIfStale(
+  ctx: ActionCtx,
+  args: {
+    enrollmentId: Id<"enrollments">;
+    seatId: Id<"seats">;
+    chatId: string;
+    unipileAccountId: string;
+    replyStateAsOf: number | null;
+    nowMs: number;
+  },
+): Promise<void> {
+  if (args.replyStateAsOf !== null && args.nowMs - args.replyStateAsOf <= FRESHNESS_REPLY_MS) {
+    return;
+  }
+  const cfg = loadConfigFromEnv(args.unipileAccountId);
+  let ok: boolean;
+  try {
+    const res = await listChatMessages(cfg, { chatId: args.chatId, limit: 1 });
+    ok = res.ok;
+  } catch {
+    ok = false;
+  }
+  await ctx.runMutation(APPLY_FRESHNESS_REF, {
+    kind: "reply_state",
+    seatId: args.seatId,
+    enrollmentId: args.enrollmentId,
+    ok,
+    asOf: args.nowMs,
+    now: args.nowMs,
+  });
 }
 
 export const run = internalAction({
@@ -493,6 +645,29 @@ export const run = internalAction({
       await refreshSuppressionIfStale(ctx, { personId: order.personId, attioRecordId: order.attioRecordId, nowMs: Date.now() });
     }
 
+    // 3b. THE REPLY-STATE FRESHNESS REFRESH — see refreshReplyStateIfStale's
+    // own doc comment. Skipped on a dry run (nothing is about to be sent),
+    // for a non-message step, and for a null chatId (m1 has none yet — see
+    // REPLY_FRESHNESS_STEP_IDS). Never branched on here either: a failed
+    // refresh writes nothing and beginSend's own re-check refuses on its
+    // own, same pattern as the suppression refresh just above.
+    if (
+      !order.dryRun &&
+      order.enrollmentId &&
+      order.chatId &&
+      order.stepId !== null &&
+      REPLY_FRESHNESS_STEP_IDS.has(order.stepId as StepId)
+    ) {
+      await refreshReplyStateIfStale(ctx, {
+        enrollmentId: order.enrollmentId,
+        seatId: order.seatId,
+        chatId: order.chatId,
+        unipileAccountId: order.unipileAccountId,
+        replyStateAsOf: order.replyStateAsOf,
+        nowMs: Date.now(),
+      });
+    }
+
     // 4. beginSend.
     const gate = await ctx.runMutation(BEGIN_SEND_REF, { eventId: args.eventId, attemptId: args.attemptId, fence: args.fence });
     if (!gate.authorized) {
@@ -517,7 +692,12 @@ export const run = internalAction({
     try {
       outcomeArgs = await performOneFetch(order);
     } catch {
-      outcomeArgs = { outcome: "failed", errorType: "connection_dropped", reason: "send:rejected", delivered: "unknown", disposition: "needs_human" };
+      // Same certainty/disposition rule as performOneFetch above: a thrown
+      // fetch is delivered:"unknown" (the write may have reached the wire
+      // before the connection died), so this is "indeterminate", never
+      // "failed" — a "failed" outcome here would free the seat's lane and
+      // drop the charge for a send whose outcome nobody actually knows.
+      outcomeArgs = { outcome: "indeterminate", errorType: "connection_dropped", reason: "send:rejected", delivered: "unknown", disposition: "needs_human" };
     }
 
     // 6. record.
@@ -595,6 +775,19 @@ export const record = internalMutation({
     const campaignWindow = context?.campaignWindow ?? DEFAULT_CAMPAIGN_WINDOW;
     const outbox = context?.outbox ?? null;
 
+    // review findings "record() does not itself enforce 'an unknown
+    // delivery never clears the lane'" and "an indeterminate record sets
+    // resolvedAt": `args.delivered === "unknown"` paired with
+    // outcome:"failed" means EXACTLY the same thing as outcome:"indeterminate"
+    // everywhere below — nobody actually knows whether the write landed,
+    // regardless of what string the caller put in `args.outcome`. The
+    // translation performOneFetch already does (delivered:"unknown" ->
+    // outcome:"indeterminate") covers the send.run path; `record` is also a
+    // public internalMutation reachable from the reconciler and from human
+    // control verbs, so the invariant belongs here too, not only in that
+    // one caller (round two F1/F3; decisions.md 2026-09-18 18:07 gate 3).
+    const isIndeterminate = args.outcome === "indeterminate" || (args.outcome === "failed" && args.delivered === "unknown");
+
     // Re-anchor chargeAt forward to the trusted send time: the provider's
     // own timestamp if given, else the commit instant beginSend already
     // anchored (chargeBasis "begin_send"), else the observation time.
@@ -617,13 +810,19 @@ export const record = internalMutation({
     if (chargeAt < event.chargeAt) chargeAt = event.chargeAt; // forward only, defensive
 
     // Always-writable facts, for BOTH "current" and "retired" (round two F9).
+    // `resolvedAt` STAYS ABSENT on an indeterminate outcome — the same
+    // invariant reconcile.ts's own sweep documents for this exact field
+    // ("the row never ages out of a window") and sweepMaybeSent below keeps
+    // — so an indeterminate row stays pinned in every rolling budget window
+    // until a human resolves it, instead of quietly aging out (review
+    // finding "an indeterminate record sets resolvedAt").
     await ctx.db.patch("actionEvents", event._id, {
       outcome: args.outcome,
       externalId: args.externalId,
       errorType: args.errorType,
       usagePct: args.usagePct,
       completedAt: now,
-      resolvedAt: now,
+      resolvedAt: isIndeterminate ? undefined : now,
       chargeAt,
       chargeBasis,
     });
@@ -665,7 +864,7 @@ export const record = internalMutation({
         const outboxState =
           args.outcome === "sent"
             ? "sent"
-            : args.outcome === "indeterminate"
+            : isIndeterminate
               ? "needs_human"
               : args.disposition === "retry_once"
                 ? "released"
@@ -711,9 +910,30 @@ export const record = internalMutation({
     if (SCHEDULE_DOWNSTREAM) {
       if (args.outcome === "sent") {
         await ctx.scheduler.runAfter(0, ATTIO_MIRROR, { eventId: event._id });
-      } else if (args.outcome === "indeterminate") {
+      } else if (isIndeterminate) {
         await ctx.scheduler.runAfter(0, SLACK_ALERT, { eventId: event._id, kind: "indeterminate" });
       }
+    }
+
+    // halt_campaign (PRD §5.5/§5.6): a hard, campaign-scoped provider
+    // rejection (bad copy, an oversized note, a malformed request) — the
+    // fault is the campaign's own content or shape, not this seat and not
+    // this one enrollment. Pause the campaign's OWN `live` flag in THIS
+    // SAME mutation (gate condition 2) rather than a second call or a
+    // control.ts route (that module owns only seat-scope halts): the very
+    // next `beginSend` for ANY other enrollment on this campaign re-runs
+    // `evaluateStopRules`' rule 9 ("campaign missing or not live") and
+    // refuses `sequence:copy_invalid` before ever reaching Unipile again.
+    // Deliberately NOT gated on `retired` — `campaigns.live` is not one of
+    // the four writes round two F9 reserves for a "current" attempt
+    // (`seats.activeAttemptId`, `enrollments.state`, `nextDueAt`, a
+    // schedule); a zombie attempt's own provider evidence about the
+    // campaign's content is exactly as real as a current one's, and
+    // withholding the pause until some later "current" attempt happens to
+    // hit the same broken campaign would keep sending broken content in
+    // the meantime.
+    if (args.outcome === "failed" && args.disposition === "halt_campaign" && campaign && campaign.live) {
+      await ctx.db.patch("campaigns", campaign._id, { live: false, updatedAt: now, updatedBy: "send:halt_campaign" });
     }
 
     if (retired) {
@@ -724,18 +944,31 @@ export const record = internalMutation({
     }
 
     // "current": the full effect.
-    if (args.outcome === "indeterminate") {
+    if (isIndeterminate) {
       // THE SEAT STAYS BLOCKED — no lane clear, no timeout releases it.
       await ctx.db.patch("seats", seat._id, { activeAttemptState: "uncertain" });
       if (enrollment && stepId) {
         const t = transition(enrollment.state, { kind: "indeterminate", stepId });
         if (t) {
+          // review finding "dead enrollments keep their nextDueAt, silting
+          // up the select scan": `t.to` here is always
+          // "invite_indeterminate" or "needs_human" — neither is a state
+          // `sequence.nextStepFor`'s switch computes anything for (its
+          // `default` case), so a nextDueAt left over from the due step
+          // that just failed would sit at the head of
+          // `by_seat_and_nextDueAt` forever, always the oldest, silting up
+          // every future tick's 50-row scan for no reason. Clear it here —
+          // a human resolving this row (needs_human) or accept detection
+          // resuming it (out of this unit's scope) is what gives it a due
+          // date again.
           await ctx.db.patch("enrollments", enrollment._id, {
             state: t.to,
             indeterminateStep: stepId,
             indeterminateSince: now,
             stopReason: t.stopReason ?? undefined,
             updatedAt: now,
+            nextStepId: undefined,
+            nextDueAt: undefined,
           });
         }
       }
@@ -756,12 +989,24 @@ export const record = internalMutation({
         // happen once dry run is off (review finding "a dry run is
         // recorded as a real send"). `nextStepId`/`nextDueAt` are left
         // untouched: this row's due-queue place was never given up.
-        await ctx.db.patch("enrollments", enrollment._id, {
-          state: PRE_SEND_STATE[stepId],
-          stateSince: now,
-          updatedAt: now,
-        });
-        enrollmentAdvanced = true;
+        //
+        // GUARDED exactly the way `releaseClaim` guards this same revert
+        // (send.ts's own comment there): only when the row is STILL in the
+        // sending state THIS attempt itself put it in. A reply (or any
+        // other terminal stop rule) can land between the reserve and this
+        // dry-run record and has already moved the enrollment on —
+        // reverting unconditionally would resurrect a sequence a reply
+        // already ended, since the reverted state is non-terminal and
+        // clears `isTerminal`'s own check on the next tick (review finding
+        // "record()'s dry_run branch resurrects a stopped enrollment").
+        if (enrollment.state === SENDING_STATE_FOR[stepId]) {
+          await ctx.db.patch("enrollments", enrollment._id, {
+            state: PRE_SEND_STATE[stepId],
+            stateSince: now,
+            updatedAt: now,
+          });
+          enrollmentAdvanced = true;
+        }
       } else if (args.outcome === "sent") {
         const t = transition(enrollment.state, { kind: "sent", stepId });
         if (t) {
@@ -818,12 +1063,51 @@ export const record = internalMutation({
         const disposition = (args.disposition ?? "needs_human") as Disposition;
         const errorCode = (args.errorType ?? "unknown_type") as UnipileErrorCode;
 
+        // GUARDED, same as `releaseClaim` and the dry-run branch above:
+        // `halt_seat`/`needs_human` bypass `sequence.transition`'s own
+        // `from !== SENDING_STATE_FOR[stepId]` check entirely (they are
+        // handled explicitly, not via `transition`), so this file must
+        // apply that same guard itself. Without it, a reply landing
+        // mid-flight (state already "replied", `endedAt`/`terminalOutcome`
+        // already set) gets silently overwritten back to a RESUMABLE state
+        // — `paused_seat_halted` is in `RESUMABLE_STATES`, so a later
+        // `seat_resumed` would put the row back into the send queue and
+        // the reply would be lost (review finding "record()'s halt_seat
+        // and needs_human branches overwrite a stopped enrollment's state
+        // unguarded").
+        const stillSending = enrollment.state === SENDING_STATE_FOR[stepId];
         if (disposition === "halt_seat") {
-          await ctx.db.patch("enrollments", enrollment._id, { state: "paused_seat_halted", lastErrorCode: errorCode, lastErrorAt: now, updatedAt: now });
-          enrollmentAdvanced = true;
+          // review finding "dead enrollments keep their nextDueAt": neither
+          // "paused_seat_halted" nor "needs_human" (below) is a state
+          // `nextStepFor`'s switch computes anything for — clear the due
+          // fields so this row drops out of `by_seat_and_nextDueAt`
+          // entirely instead of sitting as the permanent, unresolvable
+          // oldest-due row that silts up every future tick's 50-row scan.
+          // Whatever resumes this row (a seat resume, a human resolution —
+          // both out of this unit's scope) gives it a fresh due date.
+          if (stillSending) {
+            await ctx.db.patch("enrollments", enrollment._id, {
+              state: "paused_seat_halted",
+              lastErrorCode: errorCode,
+              lastErrorAt: now,
+              updatedAt: now,
+              nextStepId: undefined,
+              nextDueAt: undefined,
+            });
+            enrollmentAdvanced = true;
+          }
         } else if (disposition === "needs_human") {
-          await ctx.db.patch("enrollments", enrollment._id, { state: "needs_human", lastErrorCode: errorCode, lastErrorAt: now, updatedAt: now });
-          enrollmentAdvanced = true;
+          if (stillSending) {
+            await ctx.db.patch("enrollments", enrollment._id, {
+              state: "needs_human",
+              lastErrorCode: errorCode,
+              lastErrorAt: now,
+              updatedAt: now,
+              nextStepId: undefined,
+              nextDueAt: undefined,
+            });
+            enrollmentAdvanced = true;
+          }
         } else {
           // transition | terminate_step | terminate | halt_campaign | defer
           // | retry_once — sequence.transition's own table decides the

@@ -470,13 +470,35 @@ export const runSlot = internalMutation({
         .unique();
 
       const suppression = await readSuppressionVerdict(ctx, enrollment.personId, now);
+      // review finding "suppression freshness is enforced at select time":
+      // `suppressions` is push-only and the inline refresh (send.ts's
+      // run() step 3) only ever runs AFTER a row is reserved — it can never
+      // fire for a row this select-time check already stopped. Blocking
+      // selection on "stale" here made every row unsendable
+      // SUPPRESSION_MAX_AGE_MS after the last push, forever, since nothing
+      // downstream of a stop here ever runs the refresh that would clear
+      // it. Only a REAL verdict (do_not_contact/unsubscribed/
+      // channel_window_open) blocks selection; a merely stale verdict is
+      // let through so the row can be reserved and refreshed — beginSend's
+      // own re-check (evaluateStopRules called again AFTER the refresh, in
+      // send.ts) is what fails closed if the refresh could not resolve it.
+      const selectSuppressionHold = suppression.hold === "sequence:suppression_stale" ? null : suppression.hold;
 
       const stopResult = evaluateStopRules({
         nowMs: now,
         enrollment,
         seat,
         control: { globalPaused: control.globalPaused, seatPaused: control.seatPaused, dryRun: control.dryRun, mayCause: control.mayCause },
-        suppression: { hold: suppression.hold },
+        suppression: { hold: selectSuppressionHold },
+        // review finding "no reply-state freshness gate at send time": the
+        // same reasoning as `selectSuppressionHold` just above applies here
+        // — nothing before a reserve ever refreshes `replyStateAsOf`
+        // (send.ts's inline refresh only runs after this row is claimed),
+        // so blocking SELECTION on staleness would make every message step
+        // unreservable forever. `beginSend`'s own re-check, called AFTER
+        // its refresh, is what fails this closed (sequence.ts's
+        // `replyFreshness` field comment).
+        replyFreshness: { hold: null },
         campaign: campaign ? { live: campaign.live, window: campaignWindow } : null,
         seatDescriptor,
         outbox: outboxRow ? { state: outboxRow.state, noRetry: outboxRow.noRetry } : null,
