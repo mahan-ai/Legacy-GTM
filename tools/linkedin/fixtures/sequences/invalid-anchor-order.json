@@ -1,0 +1,15 @@
+{
+  "id": "li/test/anchor-order",
+  "channel": "linkedin",
+  "variant": "no-note",
+  "seat": "mahan-throwaway",
+  "request": { "max_chars": 300 },
+  "accept": { "window_days": 7, "withdraw_after_days": 21, "late_accept_resumes": true },
+  "steps": [
+    { "id": "m1", "anchor": "m2", "delay_business_days": 0, "body": "{{first_name}}, hello." },
+    { "id": "m2", "anchor": "m1", "delay_business_days": 3, "body": "Following up, {{first_name}}." },
+    { "id": "m3", "anchor": "m2", "delay_business_days": 7, "body": "Last note." }
+  ],
+  "end": { "no_reply_grace_days": 14 },
+  "variables": ["first_name"]
+}

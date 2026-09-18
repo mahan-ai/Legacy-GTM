@@ -1,0 +1,144 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-09-18-limits-dry-2-2",
+ "label": "limits-dry-2",
+ "started": "2026-09-18T06:54:48Z",
+ "ended": "2026-09-18T06:54:56Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "limits",
+   "arrived": 8,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "l.eric@getnairon.com",
+     "reason": "fleet:not_admitted",
+     "detail": "days_in_warmup 1 < 14 for platform 'google'"
+    },
+    {
+     "id": "luka.e@getnairon.com",
+     "reason": "fleet:not_admitted",
+     "detail": "days_in_warmup 1 < 14 for platform 'google'"
+    },
+    {
+     "id": "luka.eric@getnairon.com",
+     "reason": "fleet:not_admitted",
+     "detail": "days_in_warmup 1 < 14 for platform 'google'"
+    },
+    {
+     "id": "luka.eric@naironteam.com",
+     "reason": "fleet:not_admitted",
+     "detail": "days_in_warmup 1 < 14 for platform 'google'"
+    },
+    {
+     "id": "luka@getnairon.com",
+     "reason": "fleet:not_admitted",
+     "detail": "days_in_warmup 1 < 14 for platform 'google'"
+    },
+    {
+     "id": "luka@naironteam.com",
+     "reason": "fleet:not_admitted",
+     "detail": "days_in_warmup 1 < 14 for platform 'google'"
+    },
+    {
+     "id": "lukaeric@getnairon.com",
+     "reason": "fleet:not_admitted",
+     "detail": "days_in_warmup 1 < 14 for platform 'google'"
+    },
+    {
+     "id": "lukaeric@naironteam.com",
+     "reason": "fleet:not_admitted",
+     "detail": "days_in_warmup 1 < 14 for platform 'google'"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "limits": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "accounts": [
+   {
+    "email": "l.eric@getnairon.com",
+    "platform": "google",
+    "days_in_warmup": 1,
+    "current_limit": 10,
+    "desired_limit": 10,
+    "result": "not_admitted",
+    "vendor_message": null
+   },
+   {
+    "email": "luka.e@getnairon.com",
+    "platform": "google",
+    "days_in_warmup": 1,
+    "current_limit": 10,
+    "desired_limit": 10,
+    "result": "not_admitted",
+    "vendor_message": null
+   },
+   {
+    "email": "luka.eric@getnairon.com",
+    "platform": "google",
+    "days_in_warmup": 1,
+    "current_limit": 10,
+    "desired_limit": 10,
+    "result": "not_admitted",
+    "vendor_message": null
+   },
+   {
+    "email": "luka.eric@naironteam.com",
+    "platform": "google",
+    "days_in_warmup": 1,
+    "current_limit": 10,
+    "desired_limit": 10,
+    "result": "not_admitted",
+    "vendor_message": null
+   },
+   {
+    "email": "luka@getnairon.com",
+    "platform": "google",
+    "days_in_warmup": 1,
+    "current_limit": 10,
+    "desired_limit": 10,
+    "result": "not_admitted",
+    "vendor_message": null
+   },
+   {
+    "email": "luka@naironteam.com",
+    "platform": "google",
+    "days_in_warmup": 1,
+    "current_limit": 10,
+    "desired_limit": 10,
+    "result": "not_admitted",
+    "vendor_message": null
+   },
+   {
+    "email": "lukaeric@getnairon.com",
+    "platform": "google",
+    "days_in_warmup": 1,
+    "current_limit": 10,
+    "desired_limit": 10,
+    "result": "not_admitted",
+    "vendor_message": null
+   },
+   {
+    "email": "lukaeric@naironteam.com",
+    "platform": "google",
+    "days_in_warmup": 1,
+    "current_limit": 10,
+    "desired_limit": 10,
+    "result": "not_admitted",
+    "vendor_message": null
+   }
+  ]
+ }
+}

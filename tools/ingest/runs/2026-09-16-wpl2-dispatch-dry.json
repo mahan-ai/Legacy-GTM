@@ -1,0 +1,219 @@
+{
+ "applied": false,
+ "provider": "instantly",
+ "routed": 2,
+ "pushed": 0,
+ "exhausted_use_cases": 0,
+ "already_enrolled": 0,
+ "unrouted_people": 0,
+ "by_campaign": {
+  "cid-wpl2-dry-email": {
+   "name": "Podcast/l4/owner/11-250/podcast-invite",
+   "routed": 1
+  },
+  "cid-wpl2-dry-li": {
+   "name": "li/podcast/L4/Owner/no-note",
+   "routed": 1
+  }
+ },
+ "unrouted_segments": [],
+ "unknown_campaign_ids": [],
+ "campaigns_missing_bcc": [
+  "cid-wpl2-dry-li"
+ ],
+ "missing_variables": {},
+ "held_missing_variables": 0,
+ "held_preflight": 0,
+ "already_in_instantly": 0,
+ "batch_people": null,
+ "not_in_batch": 0,
+ "picks_not_in_queue": [],
+ "preflight": {
+  "ok": true,
+  "campaigns": {
+   "cid-wpl2-dry-email": {
+    "name": "Podcast/l4/owner/11-250/podcast-invite",
+    "exists": true,
+    "status": "active",
+    "status_name": "Active",
+    "token": "podcast",
+    "has_bcc": true,
+    "delays": [
+     3,
+     5,
+     0
+    ],
+    "senders": 2,
+    "uses_hook": true,
+    "copy_required_vars": [
+     "firstName",
+     "outreach_hook"
+    ],
+    "checks": {
+     "exists": true,
+     "status": true,
+     "delays": true,
+     "bcc": true,
+     "senders": true,
+     "copy": true
+    },
+    "failures": [],
+    "flags": [],
+    "ok": true,
+    "channel": "Email",
+    "blocking_codes": [],
+    "required_from_copy": [
+     "firstName",
+     "outreach_hook"
+    ]
+   },
+   "cid-wpl2-dry-li": {
+    "name": "li/podcast/L4/Owner/no-note",
+    "exists": true,
+    "status": "active",
+    "status_name": "Active",
+    "token": "podcast",
+    "has_bcc": false,
+    "delays": [
+     0,
+     3
+    ],
+    "senders": 1,
+    "uses_hook": true,
+    "copy_required_vars": [
+     "outreach_hook"
+    ],
+    "checks": {
+     "exists": true,
+     "status": true,
+     "delays": true,
+     "bcc": true,
+     "senders": true,
+     "copy": true
+    },
+    "failures": [],
+    "flags": [],
+    "ok": true,
+    "channel": "LinkedIn",
+    "blocking_codes": [],
+    "required_from_copy": [
+     "outreach_hook"
+    ]
+   }
+  },
+  "leads": {
+   "checked": 2,
+   "failures": [],
+   "flags": [],
+   "membership_checked": true,
+   "lead_cap": null,
+   "gates_checked": true
+  },
+  "lead_cap": null,
+  "capacity": {
+   "checked": true,
+   "inboxes": 2,
+   "healthy": 0,
+   "paused": 0,
+   "errored": 2,
+   "daily_send_capacity": 0
+  },
+  "seats": {
+   "checked": true,
+   "seats": 1,
+   "connected": 1,
+   "error": null
+  }
+ },
+ "failures": [],
+ "campaign_channel_conflicts": {},
+ "needs_activation": [],
+ "rollbacks": {
+  "enrollments_closed": 0,
+  "accounts_restored": 0,
+  "failures": []
+ },
+ "max_push": null,
+ "capped": 0,
+ "ledger": [
+  {
+   "name": "dispatch",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "route",
+   "input": "dispatch",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "preflight",
+   "input": "route",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "push",
+   "input": "preflight",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "stages": [
+  {
+   "name": "dispatch",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "route",
+   "input": "dispatch",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "preflight",
+   "input": "route",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "push",
+   "input": "preflight",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "balanced": true,
+ "unbalanced": [],
+ "ledger_rendered": "dispatch  arrived 2  passed 2  stopped 0  BALANCED\nroute  arrived 2  passed 2  stopped 0  BALANCED\npreflight  arrived 2  passed 2  stopped 0  BALANCED\npush  arrived 2  passed 2  stopped 0  BALANCED",
+ "planner_writeback": null,
+ "already_in_campaign": 0,
+ "run_report": "tools/ingest/runs/2026-09-16-wpl2-dispatch-dry.json",
+ "_note": "Fixture-based dry run (2026-09-16-wpl2-dispatch-dry.json): one routing table naming an Email and a LinkedIn campaign for the SAME segment key, one execute() call, both providers constructed dry (_FakeAttio/_FakeInstantly/_FakeHeyReach, dry_run=True throughout) \u2014 no write, no push, no campaign activation. Mirrors test_ingest.test_wpl2_mixed_channel_dispatch_one_run byte for byte."
+}

@@ -1,0 +1,23 @@
+{
+  "id": "li/podcast/L4/Owner/note",
+  "channel": "linkedin",
+  "variant": "note",
+  "seat": "mahan-throwaway",
+  "request": {
+    "note": "{{first_name}}, working on a podcast about AI in property management, would love to have you on.",
+    "max_chars": 300,
+    "requires_hook": true
+  },
+  "accept": {
+    "window_days": 7,
+    "withdraw_after_days": 21,
+    "late_accept_resumes": true
+  },
+  "steps": [
+    { "id": "m1", "anchor": "on_accept", "delay_business_days": 0, "body": "{{first_name}}, {{outreach_hook}} — appreciate you accepting." },
+    { "id": "m2", "anchor": "m1", "delay_business_days": 3, "body": "Following up, {{first_name}} — any thoughts from {{company_name}}?" },
+    { "id": "m3", "anchor": "m2", "delay_business_days": 7, "body": "Last note from {{sender_first_name}} — no worries if now isn't the time." }
+  ],
+  "end": { "no_reply_grace_days": 14 },
+  "variables": ["first_name", "company_name", "outreach_hook", "sender_first_name"]
+}

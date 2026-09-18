@@ -1,0 +1,769 @@
+// tick.test.ts — WPU4 unit U4, tick.ts's own suite. convexTest + real
+// fixtures for seats/campaigns/enrollments/dayPlans/slots; no network calls
+// (nothing here reaches send.ts's fetch). `RUN_SLOT_REF`/`PEEK_REF` are
+// self-references, same convention as events.test.ts's own
+// RECEIVE_REF/PROCESS_REF: `_generated/api.d.ts` has no `tick` entry yet.
+import { convexTest } from "convex-test";
+import { beforeEach, describe, expect, test, vi } from "vitest";
+import { makeFunctionReference } from "convex/server";
+import schema from "./schema";
+import type { Id } from "./_generated/dataModel";
+
+const modules = import.meta.glob("./**/*.*s");
+
+function newT() {
+  return convexTest(schema, modules);
+}
+type T = ReturnType<typeof newT>;
+
+const DAY = 86_400_000;
+
+const RUN_SLOT_REF = makeFunctionReference<
+  "mutation",
+  { slotId: Id<"slots"> },
+  { reserved: boolean; eventId: Id<"actionEvents"> | null; attemptId: string | null; stop: string | null; held: number }
+>("tick:runSlot");
+
+// ---------------------------------------------------------------------------
+// Fixtures
+// ---------------------------------------------------------------------------
+
+function seatDoc(overrides: Record<string, unknown> = {}) {
+  return {
+    seatId: "seat-1",
+    unipileAccountId: "acc-1",
+    owner: "test",
+    label: "Test seat",
+    unipileStatus: "running",
+    isLocked: false,
+    governState: "active",
+    rampStage: 1,
+    rampStageStartedOn: "2026-09-17",
+    timezone: "America/New_York",
+    activeDays: [0, 1, 2, 3, 4, 5, 6],
+    caps: {
+      invite: { dayMax: 16, hardStopDay: 20, weekMax: 80, hardStopWeek: 90, randomisationFloorPct: 80 },
+      message: { dayMax: 25, hardStopDay: 30, randomisationFloorPct: 80 },
+      profile_view: { dayMax: 30, hardStopDay: 50, randomisationFloorPct: 80 },
+    },
+    humanReserve: 8,
+    proxyCountry: "ae",
+    fence: 0,
+    attemptsStarted: 0,
+    attemptsResolved: 0,
+    pollState: {},
+    acceptRate30d: 0,
+    acceptDenominator30d: 0,
+    pendingInvites: 0,
+    paused: false,
+    updatedAt: Date.now(),
+    ...overrides,
+  } as any;
+}
+
+function campaignDoc(seatId: unknown, overrides: Record<string, unknown> = {}) {
+  return {
+    campaignId: "camp-1",
+    name: "Campaign One",
+    channel: "linkedin",
+    seatId,
+    live: true,
+    status: "active",
+    sendWindow: { startLocal: "00:00", endLocal: "23:59", days: [0, 1, 2, 3, 4, 5, 6], source: "tab" },
+    steps: [
+      { stepId: "m1", delayAfterDays: 3 },
+      { stepId: "m2", delayAfterDays: 3 },
+      { stepId: "m3", delayAfterDays: 4 },
+    ],
+    variant: "no-note",
+    noteRequiresHook: false,
+    updatedAt: Date.now(),
+    updatedBy: "test",
+    ...overrides,
+  } as any;
+}
+
+function enrollmentDoc(seatId: unknown, overrides: Record<string, unknown> = {}) {
+  const now = Date.now();
+  return {
+    enrollmentId: "camp-1#person-1",
+    orderKey: "order-1",
+    seatId,
+    campaignId: "camp-1",
+    personId: "person-1",
+    attioRecordId: "attio-1",
+    state: "planned",
+    stateSince: now,
+    updatedAt: now,
+    nextStepId: "invite",
+    nextDueAt: now - 1000,
+    publicIdentifier: "public-1",
+    profileUrl: "https://linkedin.com/in/person-1",
+    providerId: "provider-1",
+    steps: [{ stepId: "invite", text: "", bodyHash: "hash-invite" }],
+    noteRequiresHook: false,
+    variantIndex: 0,
+    orderImmutableHash: "sha256-1",
+    orderAcceptedAt: now - 2000,
+    recipientTimezone: "America/New_York",
+    recipientTzSource: "state",
+    campaignWindowAtOrder: { startLocal: "00:00", endLocal: "23:59", days: [0, 1, 2, 3, 4, 5, 6], source: "default" },
+    attempts: {},
+    verifyAttempts: 0,
+    ...overrides,
+  } as any;
+}
+
+function dayPlanDoc(seatId: unknown, overrides: Record<string, unknown> = {}) {
+  const now = Date.now();
+  return {
+    seatId,
+    localDate: "2026-09-18",
+    revision: 0,
+    drawnCap: 16,
+    windowOpen: "2026-09-18T00:00:00.000Z",
+    windowClose: "2026-09-18T23:59:00.000Z",
+    windowBasis: "test",
+    randomSeed: "seed-1",
+    drawnAt: now,
+    superseded: false,
+    expiresAt: now + 90 * DAY,
+    ...overrides,
+  } as any;
+}
+
+function slotDoc(planId: unknown, seatId: unknown, overrides: Record<string, unknown> = {}) {
+  const now = Date.now();
+  return {
+    planId,
+    seatId,
+    index: 0,
+    at: now,
+    state: "open",
+    expiresAt: now + 90 * DAY,
+    ...overrides,
+  } as any;
+}
+
+function controlRowDoc(overrides: Record<string, unknown> = {}) {
+  return { scope: "global", paused: false, dryRun: false, maxActionsPerTick: 1, updatedAt: Date.now(), ...overrides } as any;
+}
+
+async function seedGlobalControl(t: T, overrides: Record<string, unknown> = {}) {
+  await t.run((ctx) => ctx.db.insert("control", controlRowDoc(overrides)));
+}
+
+async function seedSuppressionClear(t: T, personId: string) {
+  await t.run((ctx) =>
+    ctx.db.insert("suppressions", {
+      personId,
+      state: "clear",
+      reasons: [],
+      observedAt: Date.now(),
+      source: "engine_refresh",
+      localHold: false,
+      updatedAt: Date.now(),
+    }),
+  );
+}
+
+async function countAll(t: T, table: "actionEvents" | "outbox" | "decisions" | "runs"): Promise<number> {
+  return await t.run(async (ctx) => (await ctx.db.query(table).collect()).length);
+}
+
+describe("tick.runSlot", () => {
+  beforeEach(() => {
+    vi.useRealTimers();
+  });
+
+  test("F1: a seat with activeAttemptId set refuses outbox:seat_attempt_in_flight and writes nothing else, whatever its age", async () => {
+    const t = newT();
+    await seedGlobalControl(t);
+    const seatId: Id<"seats"> = await t.run((ctx) =>
+      ctx.db.insert(
+        "seats",
+        seatDoc({ activeAttemptId: "some-other-attempt", activeAttemptState: "in_flight", activeAttemptStartedAt: Date.now() - 24 * 60 * 60 * 1000 }),
+      ),
+    );
+    await t.run((ctx) => ctx.db.insert("campaigns", campaignDoc(seatId)));
+    await seedSuppressionClear(t, "person-1");
+    await t.run((ctx) => ctx.db.insert("enrollments", enrollmentDoc(seatId)));
+    const planId = await t.run((ctx) => ctx.db.insert("dayPlans", dayPlanDoc(seatId)));
+    const slotId: Id<"slots"> = await t.run((ctx) => ctx.db.insert("slots", slotDoc(planId, seatId)));
+
+    const beforeEvents = await countAll(t, "actionEvents");
+    const beforeOutbox = await countAll(t, "outbox");
+    const beforeDecisions = await countAll(t, "decisions");
+
+    const result = await t.mutation(RUN_SLOT_REF, { slotId });
+
+    expect(result.stop).toBe("outbox:seat_attempt_in_flight");
+    expect(result.reserved).toBe(false);
+    expect(await countAll(t, "actionEvents")).toBe(beforeEvents);
+    expect(await countAll(t, "outbox")).toBe(beforeOutbox);
+    expect(await countAll(t, "decisions")).toBe(beforeDecisions);
+
+    const slot = await t.run((ctx) => ctx.db.get("slots", slotId));
+    expect(slot?.state).toBe("expired");
+    expect(slot?.expiredReason).toBe("outbox:seat_attempt_in_flight");
+  });
+
+  test("F1: an attempt left uncertain blocks every later reserve on that seat, 24h elapsed included", async () => {
+    const t = newT();
+    await seedGlobalControl(t);
+    const seatId: Id<"seats"> = await t.run((ctx) =>
+      ctx.db.insert("seats", seatDoc({ activeAttemptId: "stuck-attempt", activeAttemptState: "uncertain" })),
+    );
+    await t.run((ctx) => ctx.db.insert("campaigns", campaignDoc(seatId)));
+    await seedSuppressionClear(t, "person-1");
+    await t.run((ctx) => ctx.db.insert("enrollments", enrollmentDoc(seatId, { nextDueAt: Date.now() - 25 * 60 * 60 * 1000 })));
+    const planId = await t.run((ctx) => ctx.db.insert("dayPlans", dayPlanDoc(seatId)));
+    const slotId = await t.run((ctx) => ctx.db.insert("slots", slotDoc(planId, seatId)));
+
+    const result = await t.mutation(RUN_SLOT_REF, { slotId });
+    expect(result.stop).toBe("outbox:seat_attempt_in_flight");
+    expect(result.reserved).toBe(false);
+  });
+
+  test("F5: an enrollment held with govern:no_window_today never blocks the next eligible row in the same queue", async () => {
+    const t = newT();
+    await seedGlobalControl(t);
+    const seatId: Id<"seats"> = await t.run((ctx) => ctx.db.insert("seats", seatDoc()));
+    await t.run((ctx) => ctx.db.insert("campaigns", campaignDoc(seatId)));
+    await seedSuppressionClear(t, "person-blocked");
+    await seedSuppressionClear(t, "person-open");
+
+    const now = Date.now();
+    // Row A: a campaign window that can never open today (0 days active) —
+    // held, never picked.
+    await t.run((ctx) =>
+      ctx.db.insert(
+        "enrollments",
+        enrollmentDoc(seatId, {
+          enrollmentId: "camp-1#person-blocked",
+          personId: "person-blocked",
+          nextDueAt: now - 1000,
+        }),
+      ),
+    );
+    // Row B: eligible, due slightly later in insertion order so A is walked
+    // first by the by_seat_and_nextDueAt ascending scan.
+    await t.run((ctx) =>
+      ctx.db.insert(
+        "enrollments",
+        enrollmentDoc(seatId, {
+          enrollmentId: "camp-1#person-open",
+          personId: "person-open",
+          providerId: "provider-open",
+          nextDueAt: now - 500,
+        }),
+      ),
+    );
+
+    // Make row A's own campaign window closed by giving IT a private
+    // campaign with zero active days, while row B keeps the always-open one
+    // from campaignDoc().
+    const closedCampaignId = await t.run((ctx) =>
+      ctx.db.insert(
+        "campaigns",
+        campaignDoc(seatId, { campaignId: "camp-closed", sendWindow: { startLocal: "00:00", endLocal: "23:59", days: [], source: "tab" } }),
+      ),
+    );
+    await t.run(async (ctx) => {
+      const blocked = await ctx.db
+        .query("enrollments")
+        .withIndex("by_personId_and_state", (q) => q.eq("personId", "person-blocked"))
+        .unique();
+      if (blocked) await ctx.db.patch("enrollments", blocked._id, { campaignId: "camp-closed" });
+    });
+    void closedCampaignId;
+
+    const planId = await t.run((ctx) => ctx.db.insert("dayPlans", dayPlanDoc(seatId)));
+    const slotId = await t.run((ctx) => ctx.db.insert("slots", slotDoc(planId, seatId)));
+
+    const result = await t.mutation(RUN_SLOT_REF, { slotId });
+
+    expect(result.reserved).toBe(true);
+    expect(result.held).toBeGreaterThanOrEqual(1);
+
+    const openEnrollment = await t.run((ctx) =>
+      ctx.db
+        .query("enrollments")
+        .withIndex("by_personId_and_state", (q) => q.eq("personId", "person-open"))
+        .first(),
+    );
+    expect(openEnrollment?.state).toBe("invite_sending");
+
+    const blockedEnrollment = await t.run((ctx) =>
+      ctx.db
+        .query("enrollments")
+        .withIndex("by_personId_and_state", (q) => q.eq("personId", "person-blocked"))
+        .first(),
+    );
+    expect(blockedEnrollment?.state).toBe("planned");
+  });
+
+  test("select:nothing_due when the scan finds no eligible row, and every held row is reported", async () => {
+    const t = newT();
+    await seedGlobalControl(t);
+    const seatId: Id<"seats"> = await t.run((ctx) => ctx.db.insert("seats", seatDoc()));
+    await t.run((ctx) =>
+      ctx.db.insert("campaigns", campaignDoc(seatId, { campaignId: "camp-closed", sendWindow: { startLocal: "00:00", endLocal: "23:59", days: [], source: "tab" } })),
+    );
+    await seedSuppressionClear(t, "person-1");
+    await t.run((ctx) => ctx.db.insert("enrollments", enrollmentDoc(seatId, { campaignId: "camp-closed" })));
+    const planId = await t.run((ctx) => ctx.db.insert("dayPlans", dayPlanDoc(seatId)));
+    const slotId = await t.run((ctx) => ctx.db.insert("slots", slotDoc(planId, seatId)));
+
+    const result = await t.mutation(RUN_SLOT_REF, { slotId });
+    expect(result.stop).toBe("select:nothing_due");
+    expect(result.reserved).toBe(false);
+    expect(result.held).toBe(1);
+
+    const slot = await t.run((ctx) => ctx.db.get("slots", slotId));
+    expect(slot?.state).toBe("expired");
+  });
+
+  test("F3/round two F3: a released retry_once outbox row re-claims under a NEW attemptId with attemptHistory appended, and a second retry is refused", async () => {
+    const t = newT();
+    await seedGlobalControl(t);
+    const seatId: Id<"seats"> = await t.run((ctx) => ctx.db.insert("seats", seatDoc()));
+    await t.run((ctx) => ctx.db.insert("campaigns", campaignDoc(seatId)));
+    await seedSuppressionClear(t, "person-1");
+    const now = Date.now();
+    await t.run((ctx) => ctx.db.insert("enrollments", enrollmentDoc(seatId, { nextDueAt: now - 1000 })));
+
+    // A prior attempt on this exact actionKey failed with a positively
+    // classified pre-request non-delivery (connection_failed) and record()
+    // released the claim with disposition retry_once — the released-to-
+    // claimed transition of round two F3.
+    const actionKey = "camp-1#person-1#invite";
+    const oldAttemptId = "camp-1#person-1#invite#1#1000";
+    await t.run((ctx) =>
+      ctx.db.insert("outbox", {
+        actionKey,
+        seatId,
+        actionType: "invite",
+        stepId: "invite",
+        state: "released",
+        attemptId: oldAttemptId,
+        fence: 1,
+        claimedAt: now - 5000,
+        releasedAt: now - 4000,
+        disposition: "retry_once",
+        errorType: "connection_failed",
+        reason: "send:rejected",
+        retriesUsed: 0,
+        noRetry: false,
+        attemptHistory: [],
+        bodyHash: "hash-invite",
+      }),
+    );
+
+    const planId = await t.run((ctx) => ctx.db.insert("dayPlans", dayPlanDoc(seatId)));
+    const slotId = await t.run((ctx) => ctx.db.insert("slots", slotDoc(planId, seatId)));
+
+    const result = await t.mutation(RUN_SLOT_REF, { slotId });
+    expect(result.reserved).toBe(true);
+    expect(result.attemptId).not.toBe(oldAttemptId);
+
+    const outboxRows = await t.run((ctx) => ctx.db.query("outbox").collect());
+    expect(outboxRows).toHaveLength(1); // re-claimed IN PLACE, never a second row
+    const row = outboxRows[0];
+    expect(row.state).toBe("claimed");
+    expect(row.attemptId).toBe(result.attemptId);
+    expect(row.retriesUsed).toBe(1);
+    expect(row.attemptHistory).toHaveLength(1);
+    expect(row.attemptHistory[0]).toMatchObject({ attemptId: oldAttemptId, endState: "released" });
+
+    // A second retry on this same actionKey (now retriesUsed: 1) is refused:
+    // release it again and confirm the NEXT tick stops outbox:already_claimed
+    // rather than arming a third attempt.
+    await t.run((ctx) =>
+      ctx.db.patch("outbox", row._id, { state: "released", releasedAt: now, disposition: "retry_once" }),
+    );
+    await t.run((ctx) => ctx.db.patch("seats", seatId, { activeAttemptId: undefined }));
+    const enrollmentRow = await t.run((ctx) => ctx.db.query("enrollments").first());
+    await t.run((ctx) => ctx.db.patch("enrollments", enrollmentRow!._id, { state: "planned" }));
+    const planId2 = await t.run((ctx) => ctx.db.insert("dayPlans", dayPlanDoc(seatId, { revision: 1 })));
+    const slotId2 = await t.run((ctx) => ctx.db.insert("slots", slotDoc(planId2, seatId)));
+    const second = await t.mutation(RUN_SLOT_REF, { slotId: slotId2 });
+    expect(second.reserved).toBe(false);
+    expect(second.stop).toBe("outbox:already_claimed");
+  });
+
+  test("withdrawal is an ordinary due step: an accept_window_closed row past withdrawDueAt is picked exactly like a message", async () => {
+    const t = newT();
+    await seedGlobalControl(t);
+    const seatId: Id<"seats"> = await t.run((ctx) => ctx.db.insert("seats", seatDoc()));
+    await t.run((ctx) => ctx.db.insert("campaigns", campaignDoc(seatId)));
+    await seedSuppressionClear(t, "person-1");
+    const now = Date.now();
+    await t.run((ctx) =>
+      ctx.db.insert(
+        "enrollments",
+        enrollmentDoc(seatId, {
+          state: "accept_window_closed",
+          nextStepId: "withdraw",
+          nextDueAt: now - 1000,
+          withdrawDueAt: now - 1000,
+          invitationId: "inv-1",
+          steps: [{ stepId: "invite", text: "", bodyHash: "hash-invite" }],
+        }),
+      ),
+    );
+    const planId = await t.run((ctx) => ctx.db.insert("dayPlans", dayPlanDoc(seatId)));
+    const slotId = await t.run((ctx) => ctx.db.insert("slots", slotDoc(planId, seatId)));
+
+    const result = await t.mutation(RUN_SLOT_REF, { slotId });
+    expect(result.reserved).toBe(true);
+
+    const outbox = await t.run((ctx) => ctx.db.query("outbox").collect());
+    expect(outbox).toHaveLength(1);
+    expect(outbox[0].stepId).toBe("withdraw");
+    expect(outbox[0].actionType).toBe("withdraw");
+
+    const enrollment = await t.run((ctx) => ctx.db.query("enrollments").first());
+    // withdraw carries no *_sending state of its own — the row simply stays
+    // accept_window_closed across the attempt.
+    expect(enrollment?.state).toBe("accept_window_closed");
+  });
+
+  test("recovery scan: a connected row given no nextDueAt (e.g. an accept detected without recomputing the due queue) is still found and m1 is reserved, backfilling nextDueAt", async () => {
+    const t = newT();
+    await seedGlobalControl(t);
+    const seatId: Id<"seats"> = await t.run((ctx) => ctx.db.insert("seats", seatDoc()));
+    await t.run((ctx) => ctx.db.insert("campaigns", campaignDoc(seatId)));
+    await seedSuppressionClear(t, "person-1");
+    const now = Date.now();
+    const base = enrollmentDoc(seatId, {
+      state: "connected",
+      acceptDetectedAt: now - 10 * DAY,
+      invitationId: "inv-1",
+    });
+    delete base.nextStepId;
+    delete base.nextDueAt;
+    const enrollmentId: Id<"enrollments"> = await t.run((ctx) => ctx.db.insert("enrollments", base));
+    const planId = await t.run((ctx) => ctx.db.insert("dayPlans", dayPlanDoc(seatId)));
+    const slotId = await t.run((ctx) => ctx.db.insert("slots", slotDoc(planId, seatId)));
+
+    const before = await t.run((ctx) => ctx.db.get("enrollments", enrollmentId));
+    expect(before?.nextDueAt).toBeUndefined();
+
+    const result = await t.mutation(RUN_SLOT_REF, { slotId });
+    expect(result.reserved).toBe(true);
+
+    const outbox = await t.run((ctx) => ctx.db.query("outbox").collect());
+    expect(outbox).toHaveLength(1);
+    expect(outbox[0].stepId).toBe("m1");
+
+    const enrollment = await t.run((ctx) => ctx.db.get("enrollments", enrollmentId));
+    expect(enrollment?.nextStepId).toBe("m1");
+    expect(enrollment?.nextDueAt).toBeDefined();
+    expect(enrollment?.state).toBe("m1_sending");
+  });
+
+  test("recovery scan: a connected row's own delay is respected — a due date backfilled into the FUTURE holds with select:not_due instead of firing early", async () => {
+    const t = newT();
+    await seedGlobalControl(t);
+    const seatId: Id<"seats"> = await t.run((ctx) => ctx.db.insert("seats", seatDoc()));
+    await t.run((ctx) => ctx.db.insert("campaigns", campaignDoc(seatId)));
+    await seedSuppressionClear(t, "person-1");
+    const now = Date.now();
+    // acceptDetectedAt just now: m1's own 3-business-day delay (campaignDoc's
+    // default) puts its due date days in the future, not now.
+    const base = enrollmentDoc(seatId, { state: "connected", acceptDetectedAt: now, invitationId: "inv-1" });
+    delete base.nextStepId;
+    delete base.nextDueAt;
+    const enrollmentId: Id<"enrollments"> = await t.run((ctx) => ctx.db.insert("enrollments", base));
+    const planId = await t.run((ctx) => ctx.db.insert("dayPlans", dayPlanDoc(seatId)));
+    const slotId = await t.run((ctx) => ctx.db.insert("slots", slotDoc(planId, seatId)));
+
+    const result = await t.mutation(RUN_SLOT_REF, { slotId });
+    expect(result.reserved).toBe(false);
+    expect(result.stop).toBe("select:nothing_due");
+    expect(result.held).toBeGreaterThanOrEqual(1);
+
+    // Never fired early, but no longer invisible either: nextDueAt is now
+    // backfilled to the real future due date instead of staying unset.
+    const enrollment = await t.run((ctx) => ctx.db.get("enrollments", enrollmentId));
+    expect(enrollment?.state).toBe("connected");
+    expect(enrollment?.nextStepId).toBe("m1");
+    expect(enrollment?.nextDueAt).toBeGreaterThan(now);
+
+    const outbox = await t.run((ctx) => ctx.db.query("outbox").collect());
+    expect(outbox).toHaveLength(0);
+  });
+
+  test("dry run no longer blocks the reserve at select time — a dry-run seat still reserves, schedules send.run, and writes a full run report (PRD §3.4 puts the dry-run gate in beginSend)", async () => {
+    const t = newT();
+    await seedGlobalControl(t, { dryRun: true });
+    const seatId: Id<"seats"> = await t.run((ctx) => ctx.db.insert("seats", seatDoc()));
+    await t.run((ctx) => ctx.db.insert("campaigns", campaignDoc(seatId)));
+    await seedSuppressionClear(t, "person-1");
+    await t.run((ctx) => ctx.db.insert("enrollments", enrollmentDoc(seatId)));
+    const planId = await t.run((ctx) => ctx.db.insert("dayPlans", dayPlanDoc(seatId)));
+    const slotId = await t.run((ctx) => ctx.db.insert("slots", slotDoc(planId, seatId)));
+
+    const result = await t.mutation(RUN_SLOT_REF, { slotId });
+    expect(result.stop).toBeNull();
+    expect(result.reserved).toBe(true);
+
+    const decisions = await t.run((ctx) => ctx.db.query("decisions").collect());
+    expect(decisions).toHaveLength(1);
+    expect(decisions[0].verdict).toBe("allow");
+
+    const events = await t.run((ctx) => ctx.db.query("actionEvents").collect());
+    expect(events).toHaveLength(1);
+    expect(events[0].outcome).toBe("reserved");
+
+    const runs = await t.run((ctx) => ctx.db.query("runs").collect());
+    expect(runs.some((r) => r.applied === true)).toBe(true);
+
+    const slot = await t.run((ctx) => ctx.db.get("slots", slotId));
+    expect(slot?.state).toBe("consumed");
+  });
+
+  test("govern:window_unreadable fails the whole slot closed when a window read comes back at WINDOW_ROW_CAP", async () => {
+    const t = newT();
+    await seedGlobalControl(t);
+    const seatId: Id<"seats"> = await t.run((ctx) => ctx.db.insert("seats", seatDoc()));
+    await t.run((ctx) => ctx.db.insert("campaigns", campaignDoc(seatId)));
+    await seedSuppressionClear(t, "person-1");
+    const now = Date.now();
+    await t.run((ctx) => ctx.db.insert("enrollments", enrollmentDoc(seatId, { nextDueAt: now - 1000 })));
+    const planId = await t.run((ctx) => ctx.db.insert("dayPlans", dayPlanDoc(seatId)));
+    const slotId = await t.run((ctx) => ctx.db.insert("slots", slotDoc(planId, seatId)));
+
+    // Import WINDOW_ROW_CAP's value (2000) indirectly via the module — kept
+    // as a literal here since importing tick.ts's own export would pull the
+    // whole module graph into the fixture-generation loop below, which is
+    // fine, but the literal is what the assertion is actually about.
+    const CAP = 2000;
+    await t.run(async (ctx) => {
+      for (let i = 0; i < CAP; i++) {
+        await ctx.db.insert("actionEvents", {
+          seatId,
+          actionType: "invite",
+          reservedAt: now - i,
+          chargeAt: now - i,
+          chargeBasis: "reserved",
+          source: "machine",
+          cost: 1,
+          outcome: "sent",
+          fence: 0,
+          resolvedAt: now - i,
+          completedAt: now - i,
+        });
+      }
+    });
+
+    const result = await t.mutation(RUN_SLOT_REF, { slotId });
+    expect(result.stop).toBe("govern:window_unreadable");
+  }, 30_000);
+
+  test("F5 named fixture: a narrow-window li/content/L2/Manager/no-note row for a Pacific recipient holds with govern:no_window_today on mahan-throwaway (Dubai) and never blocks a sendable li/podcast/L4/Owner/note row for an Eastern recipient in the same queue", async () => {
+    vi.useFakeTimers();
+    try {
+      // A fixed Monday, fully owned by the test (no wall-clock dependency):
+      // 14:00 UTC = 18:00 Asia/Dubai (inside the 07:00-23:00 sanity range,
+      // an active weekday) = 10:00 America/New_York (inside its 09:00-17:00
+      // recipient-local window) = 07:00 America/Los_Angeles.
+      const NOW = Date.UTC(2026, 8, 21, 14, 0, 0);
+      vi.setSystemTime(NOW);
+
+      const t = newT();
+      await seedGlobalControl(t);
+      const seatId: Id<"seats"> = await t.run((ctx) =>
+        ctx.db.insert(
+          "seats",
+          seatDoc({
+            seatId: "mahan-throwaway",
+            owner: "mahan",
+            label: "Mahan throwaway",
+            timezone: "Asia/Dubai",
+            activeDays: [1, 2, 3, 4, 5],
+          }),
+        ),
+      );
+
+      // li/podcast/L4/Owner/note — the default recipient-local 09:00-17:00
+      // window, which comfortably intersects Dubai's sanity range for an
+      // Eastern recipient (PRD §2.3/§7.5 default).
+      const podcastCampaignId = await t.run((ctx) =>
+        ctx.db.insert(
+          "campaigns",
+          campaignDoc(seatId, {
+            campaignId: "li/podcast/L4/Owner/note",
+            variant: "note",
+            noteRequiresHook: true,
+            sendWindow: { startLocal: "09:00", endLocal: "17:00", days: [1, 2, 3, 4, 5], source: "default" },
+          }),
+        ),
+      );
+      // li/content/L2/Manager/no-note — a deliberately narrow 12:00-13:00
+      // recipient-local window (source "tab") that this file's own probe
+      // proved has ZERO intersection with a Dubai seat's sanity range for
+      // an America/Los_Angeles recipient on this date.
+      const contentCampaignId = await t.run((ctx) =>
+        ctx.db.insert(
+          "campaigns",
+          campaignDoc(seatId, {
+            campaignId: "li/content/L2/Manager/no-note",
+            variant: "no-note",
+            noteRequiresHook: false,
+            sendWindow: { startLocal: "12:00", endLocal: "13:00", days: [1, 2, 3, 4, 5], source: "tab" },
+          }),
+        ),
+      );
+      void podcastCampaignId;
+      void contentCampaignId;
+
+      await seedSuppressionClear(t, "person-eastern-sendable");
+      await seedSuppressionClear(t, "person-pacific-held");
+
+      const anchor = NOW - 60 * 60 * 1000; // one hour before "now", same day
+
+      // The held row: America/Los_Angeles recipient on the narrow campaign.
+      // Inserted FIRST so it sorts before the sendable row on
+      // by_seat_and_nextDueAt and would block a naive implementation.
+      await t.run((ctx) =>
+        ctx.db.insert(
+          "enrollments",
+          enrollmentDoc(seatId, {
+            enrollmentId: "li/content/L2/Manager/no-note#person-pacific-held",
+            campaignId: "li/content/L2/Manager/no-note",
+            personId: "person-pacific-held",
+            providerId: "provider-pacific",
+            state: "planned",
+            nextStepId: "invite",
+            nextDueAt: NOW - 2000,
+            orderAcceptedAt: anchor,
+            recipientTimezone: "America/Los_Angeles",
+            recipientTzSource: "state",
+            steps: [],
+          }),
+        ),
+      );
+
+      // The sendable row: America/New_York recipient on the default-window
+      // campaign, due slightly later so the scan visits the held row first.
+      await t.run((ctx) =>
+        ctx.db.insert(
+          "enrollments",
+          enrollmentDoc(seatId, {
+            enrollmentId: "li/podcast/L4/Owner/note#person-eastern-sendable",
+            campaignId: "li/podcast/L4/Owner/note",
+            personId: "person-eastern-sendable",
+            providerId: "provider-eastern",
+            state: "planned",
+            nextStepId: "invite",
+            nextDueAt: NOW - 1000,
+            orderAcceptedAt: anchor,
+            recipientTimezone: "America/New_York",
+            recipientTzSource: "state",
+            steps: [],
+          }),
+        ),
+      );
+
+      const planId = await t.run((ctx) => ctx.db.insert("dayPlans", dayPlanDoc(seatId)));
+      const slotId = await t.run((ctx) => ctx.db.insert("slots", slotDoc(planId, seatId)));
+
+      const result = await t.mutation(RUN_SLOT_REF, { slotId });
+
+      // The held Pacific row never blocks the sendable Eastern row: the
+      // slot still reserves, on the other enrollment.
+      expect(result.reserved).toBe(true);
+      expect(result.held).toBeGreaterThanOrEqual(1);
+
+      const eastern = await t.run((ctx) =>
+        ctx.db
+          .query("enrollments")
+          .withIndex("by_personId_and_state", (q) => q.eq("personId", "person-eastern-sendable"))
+          .first(),
+      );
+      expect(eastern?.state).toBe("invite_sending");
+
+      const pacific = await t.run((ctx) =>
+        ctx.db
+          .query("enrollments")
+          .withIndex("by_personId_and_state", (q) => q.eq("personId", "person-pacific-held"))
+          .first(),
+      );
+      // Held, not advanced, and not consumed by the slot that went to the
+      // other row.
+      expect(pacific?.state).toBe("planned");
+
+      const outbox = await t.run((ctx) => ctx.db.query("outbox").collect());
+      expect(outbox).toHaveLength(1);
+      expect(outbox[0].actionKey).toContain("person-eastern-sendable");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  test("govern FLAGS are a separate array from stops: a near-day-limit reserve still ALLOWS and counts as passed, and the flag never touches arrived = passed + stopped", async () => {
+    const t = newT();
+    await seedGlobalControl(t);
+    const seatId: Id<"seats"> = await t.run((ctx) => ctx.db.insert("seats", seatDoc()));
+    await t.run((ctx) => ctx.db.insert("campaigns", campaignDoc(seatId)));
+    await seedSuppressionClear(t, "person-1");
+    const now = Date.now();
+    await t.run((ctx) => ctx.db.insert("enrollments", enrollmentDoc(seatId, { nextDueAt: now - 1000 })));
+    // dayPlans.drawnCap is 16 (this file's own dayPlanDoc default), and the
+    // seat is `governState: "active"`, so effectiveDayCap === drawnCap
+    // (pacing.ts). 15 already-resolved invite sends inside the last 24h,
+    // plus this reservation's own cost of 1, hits 16 exactly:
+    // `dayUsedRaw + cost >= dayCap` fires govern:near_day_limit — but 16 is
+    // still under the seat's hardStopDay of 20, so the verdict stays
+    // "allow", never a stop.
+    // Spaced 5 minutes apart (well past pacing.ts's 90-second min-gap
+    // floor) so the ONLY flag this reservation trips is near_day_limit,
+    // never govern:min_gap.
+    await t.run(async (ctx) => {
+      for (let i = 1; i <= 15; i++) {
+        await ctx.db.insert("actionEvents", {
+          seatId,
+          actionType: "invite",
+          reservedAt: now - i * 5 * 60_000,
+          chargeAt: now - i * 5 * 60_000,
+          chargeBasis: "reserved",
+          source: "machine",
+          cost: 1,
+          outcome: "sent",
+          fence: 0,
+          resolvedAt: now - i * 5 * 60_000,
+          completedAt: now - i * 5 * 60_000,
+        });
+      }
+    });
+    const planId = await t.run((ctx) => ctx.db.insert("dayPlans", dayPlanDoc(seatId)));
+    const slotId = await t.run((ctx) => ctx.db.insert("slots", slotDoc(planId, seatId)));
+
+    const result = await t.mutation(RUN_SLOT_REF, { slotId });
+    expect(result.stop).toBeNull();
+    expect(result.reserved).toBe(true);
+
+    const decisions = await t.run((ctx) => ctx.db.query("decisions").collect());
+    expect(decisions).toHaveLength(1);
+    expect(decisions[0].verdict).toBe("allow");
+    expect(decisions[0].reason).toBeFalsy(); // an "allow" carries no stop reason
+
+    const runs = await t.run((ctx) => ctx.db.query("runs").collect());
+    expect(runs).toHaveLength(1);
+    const govern = runs[0].stages.find((s) => s.name === "govern");
+    expect(govern).toBeDefined();
+    if (!govern) return;
+    // The flag lives on `flags`, never on `stops` — a flag is informational
+    // and must never be countable as a stop.
+    expect(govern.stops).toHaveLength(0);
+    expect(govern.flags.some((f) => f.reason === "govern:near_day_limit")).toBe(true);
+    // The ledger law itself: arrived = passed + stopped (stops.length), and
+    // a non-empty flags array changes neither side of that equation.
+    expect(govern.arrived).toBe(govern.passed + govern.stops.length);
+    expect(govern.passed).toBe(1);
+  });
+});
+
+

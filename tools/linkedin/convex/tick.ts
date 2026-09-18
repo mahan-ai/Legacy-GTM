@@ -1,0 +1,760 @@
+// convex/tick.ts — WPU4 unit U4, half one: the reserve half of the six-step
+// write path (PRD §3.4, §10.2 WPU4; review F1/F5; round two F4). `runSlot`
+// is the ONE internalMutation a slot's `ctx.scheduler.runAt` job calls; it
+// either reserves exactly one due step onto exactly one seat and schedules
+// `send.run`, or expires the slot with a reason and writes nothing else.
+//
+// Built against `./sequence` (WPU4-U1) as landed — `evaluateStopRules` there
+// is the ONE function that answers "control paused/dry-run, seat health,
+// enrollment terminal, suppression hold, quarantine, outbox.noRetry,
+// campaign live, providerId present, both windows open" all at once; this
+// file's own job is to gather the inputs that function needs, walk the due
+// queue in order, and do the atomic write once a row passes.
+//
+// Order inside `runSlot` is load-bearing, numbered to match the unit brief:
+//   1. one `Date.now()` read
+//   2. control, read first
+//   3. the slot itself must be `open`
+//   4. the seat's one-write-in-flight lane
+//   5. the oldest ELIGIBLE enrollment off `by_seat_and_nextDueAt`, walked
+//      through `sequence.nextStepFor` (which step is due) and
+//      `sequence.evaluateStopRules` (may it go)
+//   6. the actionKey / outbox claim-or-retry-arm
+//   7. the fail-closed rolling-window read
+//   8. `governor.decide` in reserve mode, one `decisions` row for every answer
+//   9. the atomic reserve (actionEvents + outbox + seat + slot + enrollment
+//      + `ctx.scheduler.runAfter(0, send.run, …)`), all one transaction
+//  10. one `runs` row, `select` and `govern` stages, kept even unbalanced
+//
+// OPEN ISSUES, named rather than guessed:
+//   - `totals` (the all-write-types rolling window governor.ts needs for
+//     the total-actions cap and the 90s spacing floor) has no single index
+//     to read it from — `actionEvents` only indexes `(seatId, actionType,
+//     chargeAt)`, never a bare `(seatId, chargeAt)`. This file reads each
+//     of the four write action types separately (bounded, `.take()`, never
+//     `.collect()`) and unions them; schema.ts is outside this unit's
+//     file list, so adding a dedicated index is a follow-up, not this pass.
+//   - `sequence.nextStepFor` needs a `SequenceDefinition` (the loaded
+//     campaign copy's step delays) for the `connected`/`m1_sent`/`m2_sent`
+//     cases. `campaigns.steps` on the schema carries only `{stepId,
+//     delayAfterDays}`, not the richer wire shape `loadSequence` parses —
+//     `definitionFromCampaign` below builds the minimal synthetic
+//     `SequenceDefinition` `nextStepFor` actually reads (`steps[].id`/
+//     `delayBusinessDays`); the copy-validation half of `loadSequence`
+//     (note length, variable binding, …) is WPU8/WPU9's ingestion path, not
+//     this unit's.
+//   - `health.invitations` (the accept-rate cohort) is left empty here —
+//     wiring it from `observedInvitations` needs its own bounded query and
+//     was left for the unit that owns accept-rate reporting end to end;
+//     with an empty cohort `acceptRate()`'s denominator floor (30) simply
+//     never clears, so the accept-rate gates are inert rather than wrong.
+//   - `health.checkpointCooldownUntil`/`pollCooldownUntil`: no field on
+//     `seats` carries either yet, so both are passed `null`.
+//   - the seat's holiday calendar (`seat.holidayCalendarId`) is not
+//     resolved to a list of dates anywhere in this package yet; every
+//     `SeatDescriptor.holidays` this file builds is `[]`.
+//   - RESOLVED — dry run blocks only the fetch, never the reserve:
+//     `evaluateStopRules` no longer checks `control.dryRun` at all (see its
+//     own comment on rule 1); the dry-run gate lives solely in
+//     `send.beginSend`, immediately before the fetch, per PRD §3.4. A
+//     dry-run seat's candidates are now reserved, governed and scheduled to
+//     `send.run` exactly like a live one — `send.beginSend`'s own dry-run
+//     branch is what stops the network write, and `send.record` reverts the
+//     outbox/enrollment to their pre-send state on that outcome rather than
+//     marking the step permanently sent (review findings "dry run refuses
+//     at select time" and "a dry run is recorded as a real send").
+//   - `dayPlans`/`slots` are read exactly as `plan.ts` (WPU4-U3, a stub as
+//     of this writing) is specified to write them; this file never imports
+//     `plan.ts` (data only, per the unit brief), so its own tests build
+//     `dayPlans`/`slots` fixtures directly.
+
+import { v } from "convex/values";
+import { internalMutation, internalQuery } from "./_generated/server";
+import type { MutationCtx, QueryCtx } from "./_generated/server";
+import type { Doc, Id } from "./_generated/dataModel";
+import { makeFunctionReference } from "convex/server";
+import { readControl, readSuppressionVerdict } from "./control";
+import { bumpFence } from "./seats";
+import {
+  SENDING_STATE_FOR,
+  actionKeyOf,
+  actionRowFromDoc,
+  actionTypeForStep,
+  attemptIdOf,
+  campaignWindowFromDoc,
+  evaluateStopRules,
+  mayArmRetry,
+  nextStepFor,
+  seatDescriptorFromDoc,
+  type EnrollmentState,
+  type SequenceDefinition,
+  type StepId,
+} from "./sequence";
+import { decide, peek as governorPeek, type ControlFlags, type Decision, type GovernorInput } from "./governor";
+import {
+  DAY_MS,
+  DEFAULT_CAMPAIGN_WINDOW,
+  WINDOW_ROW_CAP as PACING_WINDOW_ROW_CAP,
+  isReadAction,
+  type ActionType,
+  type CampaignWindow,
+  type DayPlan,
+  type Slot as PacingSlot,
+  type WindowRows,
+} from "./pacing";
+
+// SELF-REFERENCE, same reason as send.ts's own LOAD_REF/BEGIN_SEND_REF/
+// RECORD_REF: `_generated/api.d.ts` has no `send` entry yet and this unit
+// may not regenerate it. Same wire name as `internal.send.run`.
+const SEND_RUN_REF = makeFunctionReference<"action", { eventId: Id<"actionEvents">; attemptId: string; fence: number }, null>("send:run");
+
+export const SELECT_SCAN_CAP = 50;
+export const WINDOW_ROW_CAP = PACING_WINDOW_ROW_CAP; // pacing.WINDOW_ROW_CAP
+export const PINNED_ROW_CAP = 200;
+
+// RECOVERY SCAN (review finding "nothing schedules m1 after an accept").
+// `by_seat_and_nextDueAt` is invisible to a row whose `nextDueAt` was never
+// set — which is exactly what an enrollment looks like the moment it lands
+// in one of these states from OUTSIDE this package's own write path (e.g.
+// WPU5's accept detection setting `state:"connected"`/`acceptDetectedAt`
+// without also recomputing the due queue; `send.record` already does that
+// recompute for every transition it drives itself, so these are the only
+// states a row can be stuck in with no writer left to unstick it). Every
+// tick, in addition to the primary due-queue scan, this seat's rows in
+// these states are read via `by_state_and_nextDueAt` (unbounded by
+// nextDueAt, exactly the idiom `detect.ts`'s own `scanAwaitingEnrollments`
+// already uses to read a state regardless of that field), filtered in JS to
+// this seat and to `nextDueAt === undefined`, and — the moment
+// `sequence.nextStepFor` can compute a real due step from the row's own
+// timestamps — the result is backfilled onto the enrollment so it never
+// needs this recovery path again. This SETS `nextDueAt` for the first
+// time; it never moves one already set (due is never re-anchored).
+const RECOVERY_SCAN_CAP = 25;
+const RECOVERY_STATES: readonly EnrollmentState[] = ["connected", "m1_sent", "m2_sent", "accept_window_closed"];
+
+const NINETY_DAYS_MS = 90 * DAY_MS;
+const SEVEN_DAYS_MS = 7 * DAY_MS;
+const WRITE_ACTION_TYPES: readonly ActionType[] = ["invite", "message", "profile_view", "withdraw"];
+
+/** The minimal synthetic `SequenceDefinition` `sequence.nextStepFor` reads —
+ * see the OPEN ISSUES note above. `id`/`seat`/`request`/`accept`/`end`/
+ * `variables` are never read by `nextStepFor`'s `connected`/`m1_sent`/
+ * `m2_sent` branches (the only ones that touch `definition` at all), so
+ * they carry placeholder values here rather than a second copy-loading
+ * pass this unit does not own. */
+function definitionFromCampaign(campaign: Doc<"campaigns">): SequenceDefinition {
+  return {
+    id: campaign.campaignId,
+    channel: "linkedin",
+    variant: campaign.variant,
+    seat: campaign.seatId as unknown as string,
+    request: { maxChars: 300 },
+    accept: { windowDays: 4, withdrawAfterDays: 21, lateAcceptResumes: false },
+    steps: campaign.steps
+      .filter((s): s is { stepId: "m1" | "m2" | "m3"; delayAfterDays: number } => s.stepId === "m1" || s.stepId === "m2" || s.stepId === "m3")
+      .map((s) => ({ id: s.stepId, anchor: "on_accept" as const, delayBusinessDays: s.delayAfterDays, body: "" })),
+    end: { noReplyGraceDays: 14 },
+    variables: [],
+  };
+}
+
+async function loadCampaignByCampaignId(ctx: MutationCtx | QueryCtx, campaignId: string): Promise<Doc<"campaigns"> | null> {
+  return await ctx.db
+    .query("campaigns")
+    .withIndex("by_campaignId", (q) => q.eq("campaignId", campaignId))
+    .unique();
+}
+
+// ---------------------------------------------------------------------------
+// The returns validator for `peek`, field-for-field with governor.ts's
+// `Decision` type and schema.ts's `decisions.snapshot`.
+// ---------------------------------------------------------------------------
+
+const snapshotValidator = v.object({
+  dayUsed: v.number(),
+  dayCap: v.number(),
+  weekUsed: v.number(),
+  weekCeiling: v.number(),
+  humanWeekUsed: v.number(),
+  totalUsed: v.number(),
+  totalCap: v.number(),
+  pendingInvites: v.number(),
+  acceptRate: v.union(v.number(), v.null()),
+  acceptDenominator: v.number(),
+  windowsAsOf: v.number(),
+  rowsCounted: v.number(),
+  seed: v.union(v.string(), v.null()),
+  recipientTzSource: v.union(v.literal("state"), v.literal("default"), v.null()),
+  dryRun: v.boolean(),
+});
+
+const decisionValidator = v.object({
+  decisionId: v.string(),
+  at: v.number(),
+  seatId: v.string(),
+  actionType: v.string(),
+  ourActionId: v.union(v.string(), v.null()),
+  mode: v.union(v.literal("peek"), v.literal("reserve")),
+  verdict: v.union(v.literal("allow"), v.literal("defer"), v.literal("halt")),
+  reason: v.union(v.string(), v.null()),
+  nextEligibleAt: v.union(v.number(), v.null()),
+  flags: v.array(v.string()),
+  slotIndex: v.union(v.number(), v.null()),
+  cost: v.number(),
+  snapshot: snapshotValidator,
+});
+
+/** Read-only planning/dashboard entry point. Only meaningful for the three
+ * read action types today — a write-type peek needs an enrollment/campaign
+ * context this query does not build. */
+export const peek = internalQuery({
+  args: { seatId: v.id("seats"), actionType: v.string(), now: v.number() },
+  returns: decisionValidator,
+  handler: async (ctx, args) => {
+    const seat = await ctx.db.get("seats", args.seatId);
+    if (!seat) throw new Error(`tick.peek: unknown seat ${args.seatId}`);
+    const control = await readControl(ctx, args.seatId);
+    const actionType = args.actionType as ActionType;
+    if (!isReadAction(actionType)) {
+      throw new Error(
+        `tick.peek: "${actionType}" is a write action and needs a plan/recipient context this query does not build; call runSlot instead`,
+      );
+    }
+    const input: Omit<GovernorInput, "mode"> = {
+      seat: seatDescriptorFromDoc(seat),
+      actionType,
+      now: args.now,
+      control: controlFlagsOf(control),
+      cost: 1,
+      plan: null,
+      windows: emptyWindowRows(args.now),
+      totals: emptyWindowRows(args.now),
+      recipient: null,
+      health: { pendingInvites: seat.pendingInvites, invitations: [], checkpointCooldownUntil: null, pollCooldownUntil: null },
+      seatAttemptInFlight: seat.activeAttemptId !== undefined,
+    };
+    const decision = governorPeek(input);
+    return { ...decision, flags: [...decision.flags] };
+  },
+});
+
+function controlFlagsOf(control: Awaited<ReturnType<typeof readControl>>): ControlFlags {
+  return { globalPaused: control.globalPaused, seatPaused: control.seatPaused, dryRun: control.dryRun };
+}
+
+function emptyWindowRows(now: number): WindowRows {
+  return { rows: [], atCap: false, asOf: now };
+}
+
+/** Reconstructs the governor's `DayPlan` shape from the persisted
+ * `dayPlans` row and its sibling `slots` rows. `windows`/`pushedByMinGap`/
+ * `droppedPastClose` are not columns on `dayPlans`, and governor.ts never
+ * reads the first of those three at all — only `drawnCap`, `seed` and
+ * `slots` are load-bearing for a reserve decision. */
+async function loadDayPlan(ctx: MutationCtx | QueryCtx, planDoc: Doc<"dayPlans">, seatBusinessId: string): Promise<DayPlan> {
+  const slotDocs = await ctx.db
+    .query("slots")
+    .withIndex("by_plan_and_index", (q) => q.eq("planId", planDoc._id))
+    .take(500);
+  const slots: PacingSlot[] = slotDocs.map((s) => ({
+    index: s.index,
+    atMs: s.at,
+    state: s.state,
+    consumedByEventId: s.consumedBy ?? null,
+  }));
+  return {
+    seatId: seatBusinessId,
+    localDate: planDoc.localDate,
+    drawnCap: planDoc.drawnCap,
+    seed: planDoc.randomSeed,
+    drawnAt: planDoc.drawnAt,
+    windows: [],
+    slots,
+    pushedByMinGap: 0,
+    droppedPastClose: 0,
+  };
+}
+
+type LedgerStop = { id: string; reason: string; detail?: string };
+
+async function writeSlotRun(
+  ctx: MutationCtx,
+  input: {
+    slotId: Id<"slots">;
+    seatId: Id<"seats"> | null;
+    attemptId: string | null;
+    now: number;
+    selectArrived: number;
+    selectPassed: number;
+    selectStops: LedgerStop[];
+    governArrived: number;
+    governPassed: number;
+    governStops: LedgerStop[];
+    governFlags: LedgerStop[];
+    applied: boolean;
+  },
+): Promise<void> {
+  const stages = [
+    { name: "select", arrived: input.selectArrived, passed: input.selectPassed, stops: input.selectStops, flags: [], seconds: 0 },
+    { name: "govern", arrived: input.governArrived, passed: input.governPassed, stops: input.governStops, flags: input.governFlags, seconds: 0 },
+  ];
+  const balanced = stages.every((s) => s.arrived === s.passed + s.stops.length);
+  await ctx.db.insert("runs", {
+    runId: `slot:${input.slotId}:${input.attemptId ?? "-"}`,
+    kind: "slot",
+    seatId: input.seatId ?? undefined,
+    startedAt: input.now,
+    endedAt: input.now,
+    stages,
+    applied: input.applied,
+    balanced,
+    expiresAt: input.now + NINETY_DAYS_MS,
+  });
+}
+
+export const runSlot = internalMutation({
+  args: { slotId: v.id("slots") },
+  returns: v.object({
+    reserved: v.boolean(),
+    eventId: v.union(v.id("actionEvents"), v.null()),
+    attemptId: v.union(v.string(), v.null()),
+    stop: v.union(v.string(), v.null()),
+    held: v.number(),
+  }),
+  handler: async (ctx, args) => {
+    // 1. one clock read.
+    const now = Date.now();
+
+    const slot = await ctx.db.get("slots", args.slotId);
+    if (!slot) {
+      return { reserved: false, eventId: null, attemptId: null, stop: "select:nothing_due", held: 0 };
+    }
+
+    // 2. control, read first.
+    const control = await readControl(ctx, slot.seatId);
+    if (!control.mayCause) {
+      // Per the unit brief: BOTH a pause and a `maxActionsPerTick !== 1`
+      // invariant breach expire the slot under the SAME literal code,
+      // "control:paused".
+      if (slot.state === "open") {
+        await ctx.db.patch("slots", slot._id, { state: "expired", expiredReason: "control:paused" });
+      }
+      await writeSlotRun(ctx, {
+        slotId: slot._id,
+        seatId: slot.seatId,
+        attemptId: null,
+        now,
+        selectArrived: 1,
+        selectPassed: 0,
+        selectStops: [{ id: String(slot._id), reason: "control:paused" }],
+        governArrived: 0,
+        governPassed: 0,
+        governStops: [],
+        governFlags: [],
+        applied: false,
+      });
+      return { reserved: false, eventId: null, attemptId: null, stop: "control:paused", held: 0 };
+    }
+
+    // 3. the slot must still be open — cancelled, consumed or superseded by
+    // a re-draw are all legal, quiet no-ops.
+    if (slot.state !== "open") {
+      return { reserved: false, eventId: null, attemptId: null, stop: null, held: 0 };
+    }
+
+    const seat = await ctx.db.get("seats", slot.seatId);
+    if (!seat) throw new Error(`tick.runSlot: slot ${slot._id} names unknown seat ${slot.seatId}`);
+
+    // 4. one write in flight per seat, whatever its age (review F1).
+    if (seat.activeAttemptId !== undefined) {
+      await ctx.db.patch("slots", slot._id, { state: "expired", expiredReason: "outbox:seat_attempt_in_flight" });
+      await writeSlotRun(ctx, {
+        slotId: slot._id,
+        seatId: seat._id,
+        attemptId: null,
+        now,
+        selectArrived: 1,
+        selectPassed: 0,
+        selectStops: [{ id: String(seat._id), reason: "outbox:seat_attempt_in_flight" }],
+        governArrived: 0,
+        governPassed: 0,
+        governStops: [],
+        governFlags: [],
+        applied: false,
+      });
+      return { reserved: false, eventId: null, attemptId: null, stop: "outbox:seat_attempt_in_flight", held: 0 };
+    }
+
+    const seatDescriptor = seatDescriptorFromDoc(seat);
+
+    // 5. the oldest ELIGIBLE enrollment.
+    const dueCandidates = await ctx.db
+      .query("enrollments")
+      .withIndex("by_seat_and_nextDueAt", (q) => q.eq("seatId", seat._id).gte("nextDueAt", 1).lte("nextDueAt", now))
+      .take(SELECT_SCAN_CAP);
+
+    // The recovery scan (see the constant's own comment): rows in a
+    // schedulable state that no writer ever gave a `nextDueAt`, so
+    // `by_seat_and_nextDueAt` alone would never surface them.
+    const recoveredCandidates: Doc<"enrollments">[] = [];
+    for (const state of RECOVERY_STATES) {
+      const rows = await ctx.db
+        .query("enrollments")
+        .withIndex("by_state_and_nextDueAt", (q) => q.eq("state", state))
+        .take(RECOVERY_SCAN_CAP);
+      for (const row of rows) {
+        if (row.seatId === seat._id && row.nextDueAt === undefined) recoveredCandidates.push(row);
+      }
+    }
+    const candidates = [...dueCandidates, ...recoveredCandidates];
+
+    let chosen: Doc<"enrollments"> | null = null;
+    let chosenStepId: StepId | null = null;
+    let chosenCampaign: Doc<"campaigns"> | null = null;
+    let chosenOutbox: Doc<"outbox"> | null = null;
+    let evaluated = 0;
+    const heldRows: LedgerStop[] = [];
+
+    for (const enrollment of candidates) {
+      evaluated++;
+      const campaign = await loadCampaignByCampaignId(ctx, enrollment.campaignId);
+      const campaignWindow: CampaignWindow = campaign ? campaignWindowFromDoc(campaign) : DEFAULT_CAMPAIGN_WINDOW;
+      const definition = campaign ? definitionFromCampaign(campaign) : null;
+
+      const stepResult = definition
+        ? nextStepFor({
+            enrollment,
+            definition,
+            nowMs: now,
+            seat: seatDescriptor,
+            recipientZone: enrollment.recipientTimezone,
+            campaignWindow,
+            rng: Math.random,
+          })
+        : { stepId: null, reason: "sequence:copy_invalid" as const };
+
+      if (stepResult.stepId === null) {
+        heldRows.push({ id: String(enrollment._id), reason: stepResult.reason ?? "select:not_due" });
+        continue;
+      }
+
+      // Backfill: this row reached us with no `nextDueAt` (the recovery
+      // scan above) but `nextStepFor` could still compute a real due step
+      // from its own timestamps — persist it now so every later tick finds
+      // this row through the normal `by_seat_and_nextDueAt` index instead
+      // of the recovery scan. Persisted UNCONDITIONALLY (even when the
+      // computed step turns out not due yet, below) — this row otherwise
+      // has no `nextDueAt` a future tick could ever schedule against.
+      if (enrollment.nextDueAt === undefined) {
+        const backfill: Record<string, unknown> = { nextStepId: stepResult.stepId, nextDueAt: stepResult.dueAt };
+        if (stepResult.stepId === "withdraw") backfill.withdrawDueAt = stepResult.dueAt;
+        await ctx.db.patch("enrollments", enrollment._id, backfill);
+
+        // A recovered row's computed due step can land in the FUTURE (e.g.
+        // m1 is due business days after the accept that was just detected)
+        // — unlike a primary `by_seat_and_nextDueAt` candidate, which is
+        // only ever read when its stored `nextDueAt` is already `<= now`.
+        // Without this check every recovered row would fire the moment it
+        // is first seen, ignoring its own delay entirely.
+        if (stepResult.dueAt > now) {
+          heldRows.push({ id: String(enrollment._id), reason: "select:not_due" });
+          continue;
+        }
+      }
+
+      const stepId = stepResult.stepId;
+      const actionKey = actionKeyOf(enrollment.campaignId, enrollment.personId, stepId);
+      const outboxRow = await ctx.db
+        .query("outbox")
+        .withIndex("by_actionKey", (q) => q.eq("actionKey", actionKey))
+        .unique();
+
+      const suppression = await readSuppressionVerdict(ctx, enrollment.personId, now);
+
+      const stopResult = evaluateStopRules({
+        nowMs: now,
+        enrollment,
+        seat,
+        control: { globalPaused: control.globalPaused, seatPaused: control.seatPaused, dryRun: control.dryRun, mayCause: control.mayCause },
+        suppression: { hold: suppression.hold },
+        campaign: campaign ? { live: campaign.live, window: campaignWindow } : null,
+        seatDescriptor,
+        outbox: outboxRow ? { state: outboxRow.state, noRetry: outboxRow.noRetry } : null,
+        stepId,
+      });
+
+      if (!stopResult.pass) {
+        heldRows.push({ id: String(enrollment._id), reason: stopResult.reason });
+        continue;
+      }
+
+      chosen = enrollment;
+      chosenStepId = stepId;
+      chosenCampaign = campaign;
+      chosenOutbox = outboxRow;
+      break;
+    }
+
+    if (!chosen || !chosenStepId) {
+      await ctx.db.patch("slots", slot._id, { state: "expired", expiredReason: "select:nothing_due" });
+      await writeSlotRun(ctx, {
+        slotId: slot._id,
+        seatId: seat._id,
+        attemptId: null,
+        now,
+        selectArrived: evaluated,
+        selectPassed: 0,
+        selectStops: heldRows,
+        governArrived: 0,
+        governPassed: 0,
+        governStops: [],
+        governFlags: [],
+        applied: false,
+      });
+      return { reserved: false, eventId: null, attemptId: null, stop: "select:nothing_due", held: heldRows.length };
+    }
+
+    const enrollment = chosen;
+    const stepId = chosenStepId;
+    const actionKey = actionKeyOf(enrollment.campaignId, enrollment.personId, stepId);
+
+    // 6. the outbox claim-or-retry-arm — a SLOT-level stop, not a
+    // continue-the-scan hold: evaluateStopRules already proved this row is
+    // otherwise eligible, so an already-claimed outbox row here means the
+    // slot itself stops rather than the walk moving to the next candidate.
+    let retryArmed = false;
+    if (chosenOutbox) {
+      const arm = mayArmRetry(chosenOutbox);
+      if (!arm.armed) {
+        await ctx.db.patch("slots", slot._id, { state: "expired", expiredReason: "outbox:already_claimed" });
+        await writeSlotRun(ctx, {
+          slotId: slot._id,
+          seatId: seat._id,
+          attemptId: null,
+          now,
+          selectArrived: evaluated,
+          selectPassed: 1,
+          selectStops: heldRows,
+          governArrived: 1,
+          governPassed: 0,
+          governStops: [{ id: String(enrollment._id), reason: "outbox:already_claimed" }],
+          governFlags: [],
+          applied: false,
+        });
+        return { reserved: false, eventId: null, attemptId: null, stop: "outbox:already_claimed", held: heldRows.length };
+      }
+      retryArmed = true;
+    }
+
+    // 7. the window read, fail-closed.
+    const sevenDaysAgo = now - SEVEN_DAYS_MS;
+    const perType: Partial<Record<ActionType, Doc<"actionEvents">[]>> = {};
+    let atCap = false;
+    for (const t of WRITE_ACTION_TYPES) {
+      const rows = await ctx.db
+        .query("actionEvents")
+        .withIndex("by_seat_and_actionType_and_chargeAt", (q) => q.eq("seatId", seat._id).eq("actionType", t).gte("chargeAt", sevenDaysAgo))
+        .take(WINDOW_ROW_CAP);
+      perType[t] = rows;
+      if (rows.length >= WINDOW_ROW_CAP) atCap = true;
+    }
+    const pinnedReserved = await ctx.db
+      .query("actionEvents")
+      .withIndex("by_outcome_and_chargeAt", (q) => q.eq("outcome", "reserved").lt("chargeAt", sevenDaysAgo))
+      .take(PINNED_ROW_CAP);
+    const pinnedIndeterminate = await ctx.db
+      .query("actionEvents")
+      .withIndex("by_outcome_and_chargeAt", (q) => q.eq("outcome", "indeterminate").lt("chargeAt", sevenDaysAgo))
+      .take(PINNED_ROW_CAP);
+    if (pinnedReserved.length >= PINNED_ROW_CAP || pinnedIndeterminate.length >= PINNED_ROW_CAP) atCap = true;
+    const pinnedForSeat = [...pinnedReserved, ...pinnedIndeterminate].filter((r) => r.seatId === seat._id);
+
+    if (atCap) {
+      await ctx.db.patch("slots", slot._id, { state: "expired", expiredReason: "govern:window_unreadable" });
+      await writeSlotRun(ctx, {
+        slotId: slot._id,
+        seatId: seat._id,
+        attemptId: null,
+        now,
+        selectArrived: evaluated,
+        selectPassed: 1,
+        selectStops: heldRows,
+        governArrived: 1,
+        governPassed: 0,
+        governStops: [{ id: String(enrollment._id), reason: "govern:window_unreadable" }],
+        governFlags: [],
+        applied: false,
+      });
+      return { reserved: false, eventId: null, attemptId: null, stop: "govern:window_unreadable", held: heldRows.length };
+    }
+
+    const actionType = actionTypeForStep(stepId);
+    const windowById = new Map<string, Doc<"actionEvents">>();
+    for (const r of perType[actionType] ?? []) windowById.set(String(r._id), r);
+    for (const r of pinnedForSeat) if (r.actionType === actionType) windowById.set(String(r._id), r);
+    const windows: WindowRows = { rows: Array.from(windowById.values()).map(actionRowFromDoc), atCap: false, asOf: now };
+
+    const totalsById = new Map<string, Doc<"actionEvents">>();
+    for (const t of WRITE_ACTION_TYPES) for (const r of perType[t] ?? []) totalsById.set(String(r._id), r);
+    for (const r of pinnedForSeat) totalsById.set(String(r._id), r);
+    const totals: WindowRows = { rows: Array.from(totalsById.values()).map(actionRowFromDoc), atCap: false, asOf: now };
+
+    // 8. governor.decide, reserve mode.
+    const campaignWindow: CampaignWindow = chosenCampaign ? campaignWindowFromDoc(chosenCampaign) : DEFAULT_CAMPAIGN_WINDOW;
+    let plan: DayPlan | null = null;
+    const planDoc = await ctx.db.get("dayPlans", slot.planId);
+    if (planDoc) plan = await loadDayPlan(ctx, planDoc, seat.seatId);
+
+    const decision = decide({
+      seat: seatDescriptor,
+      actionType,
+      now,
+      control: controlFlagsOf(control),
+      mode: "reserve",
+      cost: 1,
+      plan,
+      windows,
+      totals,
+      recipient: { zone: enrollment.recipientTimezone, tzSource: enrollment.recipientTzSource, campaignWindow },
+      health: { pendingInvites: seat.pendingInvites, invitations: [], checkpointCooldownUntil: null, pollCooldownUntil: null },
+      seatAttemptInFlight: false,
+    });
+
+    await ctx.db.insert("decisions", {
+      seatId: seat._id,
+      at: now,
+      actionType,
+      actionKey,
+      verdict: decision.verdict,
+      reason: decision.reason ?? undefined,
+      nextEligibleAt: decision.nextEligibleAt ?? undefined,
+      snapshot: decision.snapshot,
+      expiresAt: now + NINETY_DAYS_MS,
+    });
+
+    if (decision.verdict !== "allow") {
+      await ctx.db.patch("slots", slot._id, { state: "expired", expiredReason: decision.reason ?? "govern:no_window_today" });
+      await writeSlotRun(ctx, {
+        slotId: slot._id,
+        seatId: seat._id,
+        attemptId: null,
+        now,
+        selectArrived: evaluated,
+        selectPassed: 1,
+        selectStops: heldRows,
+        governArrived: 1,
+        governPassed: 0,
+        governStops: [{ id: String(enrollment._id), reason: decision.reason ?? "govern:no_window_today" }],
+        governFlags: decision.flags.map((f) => ({ id: String(enrollment._id), reason: f })),
+        applied: false,
+      });
+      return { reserved: false, eventId: null, attemptId: null, stop: decision.reason, held: heldRows.length };
+    }
+
+    // 9. the atomic reserve.
+    const nextFence = await bumpFence(ctx, seat._id, now);
+    const attemptId = attemptIdOf(actionKey, nextFence, now);
+
+    const eventId = await ctx.db.insert("actionEvents", {
+      seatId: seat._id,
+      actionType,
+      reservedAt: now,
+      chargeAt: now,
+      chargeBasis: "reserved",
+      attemptId,
+      source: "machine",
+      cost: decision.cost,
+      outcome: "reserved",
+      actionKey,
+      fence: nextFence,
+      targetProviderId: enrollment.providerId,
+    });
+
+    const stepBody = enrollment.steps.find((s) => s.stepId === stepId);
+    const outboxBodyHash = stepBody?.bodyHash ?? `${stepId}:no-body`;
+
+    let outboxId: Id<"outbox">;
+    if (chosenOutbox && retryArmed) {
+      const priorAttempt = {
+        attemptId: chosenOutbox.attemptId,
+        claimedAt: chosenOutbox.claimedAt,
+        endedAt: now,
+        endState: chosenOutbox.state,
+        errorType: chosenOutbox.errorType,
+        reason: chosenOutbox.reason,
+        fence: chosenOutbox.fence,
+      };
+      await ctx.db.patch("outbox", chosenOutbox._id, {
+        state: "claimed",
+        attemptId,
+        fence: nextFence,
+        claimedAt: now,
+        sendingAt: undefined,
+        sentAt: undefined,
+        releasedAt: undefined,
+        disposition: undefined,
+        delivered: undefined,
+        providerId: undefined,
+        errorType: undefined,
+        reason: undefined,
+        retriesUsed: chosenOutbox.retriesUsed + 1,
+        attemptHistory: [...chosenOutbox.attemptHistory, priorAttempt],
+      });
+      outboxId = chosenOutbox._id;
+    } else {
+      outboxId = await ctx.db.insert("outbox", {
+        actionKey,
+        seatId: seat._id,
+        actionType,
+        stepId,
+        state: "claimed",
+        attemptId,
+        fence: nextFence,
+        claimedAt: now,
+        retriesUsed: 0,
+        noRetry: false,
+        attemptHistory: [],
+        bodyHash: outboxBodyHash,
+      });
+    }
+
+    await ctx.db.patch("seats", seat._id, {
+      activeAttemptId: attemptId,
+      activeAttemptEventId: eventId,
+      activeAttemptOutboxId: outboxId,
+      activeAttemptActionKey: actionKey,
+      activeAttemptStartedAt: now,
+      activeAttemptState: "in_flight",
+      attemptsStarted: seat.attemptsStarted + 1,
+      lastReserveAt: now,
+      updatedAt: now,
+    });
+
+    await ctx.db.patch("slots", slot._id, { state: "consumed", consumedBy: eventId, consumedAt: now });
+
+    await ctx.db.patch("enrollments", enrollment._id, {
+      state: SENDING_STATE_FOR[stepId],
+      stateSince: now,
+      updatedAt: now,
+    });
+
+    await ctx.scheduler.runAfter(0, SEND_RUN_REF, { eventId, attemptId, fence: nextFence });
+
+    await writeSlotRun(ctx, {
+      slotId: slot._id,
+      seatId: seat._id,
+      attemptId,
+      now,
+      selectArrived: evaluated,
+      selectPassed: 1,
+      selectStops: heldRows,
+      governArrived: 1,
+      governPassed: 1,
+      governStops: [],
+      governFlags: decision.flags.map((f) => ({ id: String(enrollment._id), reason: f })),
+      applied: true,
+    });
+
+    return { reserved: true, eventId, attemptId, stop: null, held: heldRows.length };
+  },
+});

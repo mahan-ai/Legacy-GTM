@@ -1,0 +1,1010 @@
+// detect.test.ts — WPU5 unit U1. Proves the accept-source ranking, the
+// join by providerId, and the F4 attribution conclusion. Ground truth: PRD
+// §6.1, §6.4, §6.5, §6.7; review F4; research note 05 §5.1, §5.4, §5.6.
+//
+// Drives the mutations/query DIRECTLY via manually built function
+// references (events.test.ts's own precedent: `_generated/api.d.ts` does
+// not yet contain a `detect` module, since this file ships before the
+// orchestrator regenerates it). No network, no fixture files — this unit
+// makes no provider calls at all.
+/// <reference types="vite/client" />
+import { convexTest } from "convex-test";
+import { beforeEach, afterEach, describe, expect, test, vi } from "vitest";
+import { makeFunctionReference } from "convex/server";
+import schema from "./schema";
+import type { Id } from "./_generated/dataModel";
+// Raw source text, for the "registered internal, not public" assertion
+// below — convex-test resolves a function reference purely by module path
+// and export name (dist/index.js's `exportName`/`udfType` check), with no
+// runtime distinction between `api.x` and `internal.x` (both come from the
+// same `anyApi` proxy in `_generated/api.js` pre-codegen), so the only
+// place "is this internal" is actually checkable is the source's own
+// registration call.
+import DETECT_SOURCE from "./detect.ts?raw";
+import {
+  ACCEPT_AWAITING_STATES,
+  ACCEPT_SOURCE_RANK,
+  ATTEMPT_WINDOW_SLACK_MS,
+  UNRESOLVED_OUTBOX_STATES,
+  classifyObservedInvitation,
+  classifyOutbound,
+  enrollmentIdFromActionKey,
+  insideAttemptWindow,
+  isConfirmingAcceptSource,
+  matchesOurBody,
+  normaliseBody,
+  personIdFromActionKey,
+  stepIdFromActionKey,
+  strongerAcceptSource,
+  type OurAttempt,
+} from "./detect";
+
+const modules = import.meta.glob("./**/*.*s");
+
+const FIXED_NOW = 1_760_000_000_000;
+
+function newT() {
+  return convexTest(schema, modules);
+}
+type T = ReturnType<typeof newT>;
+
+beforeEach(() => {
+  vi.useFakeTimers();
+  vi.setSystemTime(FIXED_NOW);
+});
+
+afterEach(() => {
+  vi.useRealTimers();
+});
+
+// ---------------------------------------------------------------------------
+// Manual function references — see the file header.
+// ---------------------------------------------------------------------------
+
+type JoinArgs = { seatId: Id<"seats">; providerId: string };
+type JoinResult = {
+  enrollmentId: Id<"enrollments"> | null;
+  enrollmentKey: string | null;
+  observedInvitationId: Id<"observedInvitations"> | null;
+  via: "observed_invitation" | "enrollment_scan" | "none";
+};
+const JOIN_REF = makeFunctionReference<"query", JoinArgs, JoinResult>("detect:joinByProviderId");
+
+type ResolveAcceptArgs = {
+  seatId: Id<"seats">;
+  providerId: string;
+  source: string;
+  observedAt: number;
+  relationCreatedAt?: number;
+  now: number;
+};
+type ResolveAcceptResult = {
+  wrote: boolean;
+  upgradedSource: boolean;
+  needsConfirmation: boolean;
+  acceptDetectedAt: number | null;
+  acceptSource: string | null;
+  enrollmentId: Id<"enrollments"> | null;
+  observedInvitationId: Id<"observedInvitations"> | null;
+};
+const RESOLVE_ACCEPT_REF = makeFunctionReference<"mutation", ResolveAcceptArgs, ResolveAcceptResult>(
+  "detect:resolveAccept",
+);
+
+type AttributeMessageArgs = {
+  messageId: string;
+  verdict: "ours" | "human" | "unresolved";
+  matchedStepId?: string;
+  now: number;
+  detail?: string;
+};
+type AttributeMessageResult = {
+  patched: boolean;
+  enrollmentId: Id<"enrollments"> | null;
+  holdSet: boolean;
+  holdCleared: boolean;
+  stop: string | null;
+};
+const ATTRIBUTE_MESSAGE_REF = makeFunctionReference<
+  "mutation",
+  AttributeMessageArgs,
+  AttributeMessageResult
+>("detect:attributeMessage");
+
+// ---------------------------------------------------------------------------
+// Fixture builders — smallest valid value for every field not under test
+// (house style, events.test.ts).
+// ---------------------------------------------------------------------------
+
+function seatDoc(overrides: Record<string, unknown> = {}) {
+  return {
+    seatId: "seat-1",
+    unipileAccountId: "acc-1",
+    owner: "test",
+    label: "Test seat",
+    unipileStatus: "running",
+    isLocked: false,
+    governState: "active",
+    rampStage: 1,
+    rampStageStartedOn: "2026-09-17",
+    timezone: "Asia/Dubai",
+    activeDays: [1, 2, 3, 4, 5],
+    caps: {},
+    humanReserve: 8,
+    proxyCountry: "ae",
+    fence: 0,
+    attemptsStarted: 0,
+    attemptsResolved: 0,
+    pollState: {},
+    acceptRate30d: 0,
+    acceptDenominator30d: 0,
+    pendingInvites: 0,
+    paused: false,
+    updatedAt: FIXED_NOW,
+    ...overrides,
+  } as any;
+}
+
+async function seedSeat(t: T, overrides: Record<string, unknown> = {}): Promise<Id<"seats">> {
+  return await t.run((ctx) => ctx.db.insert("seats", seatDoc(overrides)));
+}
+
+let enrollmentCounter = 0;
+
+function enrollmentDoc(seatId: Id<"seats">, overrides: Record<string, unknown> = {}) {
+  enrollmentCounter += 1;
+  const personId = (overrides.personId as string) ?? `person-${enrollmentCounter}`;
+  const campaignId = (overrides.campaignId as string) ?? "camp-1";
+  return {
+    enrollmentId: `${campaignId}#${personId}`,
+    orderKey: `order-${enrollmentCounter}`,
+    seatId,
+    campaignId,
+    personId,
+    attioRecordId: `attio-${enrollmentCounter}`,
+    state: "invite_sent",
+    stateSince: FIXED_NOW,
+    updatedAt: FIXED_NOW,
+    publicIdentifier: personId,
+    profileUrl: `https://www.linkedin.com/in/${personId}/`,
+    steps: [],
+    noteRequiresHook: false,
+    variantIndex: 0,
+    orderImmutableHash: `hash-${enrollmentCounter}`,
+    orderAcceptedAt: FIXED_NOW,
+    recipientTimezone: "America/New_York",
+    recipientTzSource: "default",
+    campaignWindowAtOrder: {
+      startLocal: "09:00",
+      endLocal: "17:00",
+      days: [1, 2, 3, 4, 5],
+      source: "default",
+    },
+    attempts: {},
+    verifyAttempts: 0,
+    ...overrides,
+  } as any;
+}
+
+async function seedEnrollment(
+  t: T,
+  seatId: Id<"seats">,
+  overrides: Record<string, unknown> = {},
+): Promise<Id<"enrollments">> {
+  return await t.run((ctx) => ctx.db.insert("enrollments", enrollmentDoc(seatId, overrides)));
+}
+
+function observedInvitationDoc(seatId: Id<"seats">, overrides: Record<string, unknown> = {}) {
+  return {
+    seatId,
+    invitedUserId: "provider-1",
+    firstSeenAt: FIXED_NOW - 10_000,
+    sentAt: FIXED_NOW - 10_000,
+    lastSeenPendingAt: FIXED_NOW - 5_000,
+    coverageAtLastSeen: "full",
+    ...overrides,
+  } as any;
+}
+
+async function seedObservedInvitation(
+  t: T,
+  seatId: Id<"seats">,
+  overrides: Record<string, unknown> = {},
+): Promise<Id<"observedInvitations">> {
+  return await t.run((ctx) => ctx.db.insert("observedInvitations", observedInvitationDoc(seatId, overrides)));
+}
+
+function messageDoc(seatId: Id<"seats">, overrides: Record<string, unknown> = {}) {
+  return {
+    seatId,
+    chatId: "chat-1",
+    messageId: "msg-1",
+    isSender: true,
+    messageType: "MESSAGE",
+    text: "hello",
+    sentAt: FIXED_NOW - 1000,
+    source: "unresolved",
+    expiresAt: FIXED_NOW + 365 * 24 * 60 * 60 * 1000,
+    ...overrides,
+  } as any;
+}
+
+async function seedMessage(
+  t: T,
+  seatId: Id<"seats">,
+  overrides: Record<string, unknown> = {},
+): Promise<Id<"messages">> {
+  return await t.run((ctx) => ctx.db.insert("messages", messageDoc(seatId, overrides)));
+}
+
+function attempt(overrides: Partial<OurAttempt> = {}): OurAttempt {
+  return {
+    attemptId: "attempt-1",
+    stepId: "m1",
+    outboxState: "sending",
+    claimedAt: FIXED_NOW - 1000,
+    endedAt: null,
+    body: "",
+    ...overrides,
+  };
+}
+
+// ===========================================================================
+// PURE — the accept-source ranking
+// ===========================================================================
+
+describe("ACCEPT_SOURCE_RANK / isConfirmingAcceptSource / strongerAcceptSource", () => {
+  test("PRD §6.1's table, verbatim: already_connected 1, relations_poll 2, webhook 3, invitations_diff 4, chat_inferred 5", () => {
+    expect(ACCEPT_SOURCE_RANK).toEqual({
+      already_connected: 1,
+      relations_poll: 2,
+      webhook: 3,
+      invitations_diff: 4,
+      chat_inferred: 5,
+    });
+  });
+
+  test("only already_connected and relations_poll are confirming sources", () => {
+    expect(isConfirmingAcceptSource("already_connected")).toBe(true);
+    expect(isConfirmingAcceptSource("relations_poll")).toBe(true);
+    expect(isConfirmingAcceptSource("webhook")).toBe(false);
+    expect(isConfirmingAcceptSource("invitations_diff")).toBe(false);
+    expect(isConfirmingAcceptSource("chat_inferred")).toBe(false);
+  });
+
+  test("strongerAcceptSource returns the lower-rank source, and null current returns incoming", () => {
+    expect(strongerAcceptSource(null, "webhook")).toBe("webhook");
+    expect(strongerAcceptSource("webhook", "already_connected")).toBe("already_connected");
+    expect(strongerAcceptSource("already_connected", "webhook")).toBe("already_connected");
+  });
+
+  test("strongerAcceptSource ties return current", () => {
+    expect(strongerAcceptSource("relations_poll", "relations_poll")).toBe("relations_poll");
+  });
+});
+
+// ===========================================================================
+// PURE — normaliseBody / matchesOurBody
+// ===========================================================================
+
+describe("normaliseBody / matchesOurBody", () => {
+  test("folds NFKC, strips zero-width characters, collapses whitespace runs, trims, lowercases", () => {
+    const withZeroWidth = "Hello​‌‍﻿   World\n\n";
+    expect(normaliseBody(withZeroWidth)).toBe("hello world");
+
+    // NFKC: fullwidth Latin letters fold to their ASCII form.
+    const fullwidth = "Ｈｅｌｌｏ"; // "Hello" in fullwidth forms
+    expect(normaliseBody(fullwidth)).toBe("hello");
+
+    expect(normaliseBody(undefined)).toBe("");
+    expect(normaliseBody(null)).toBe("");
+    expect(normaliseBody("  ALREADY fine  ")).toBe("already fine");
+  });
+
+  test("matchesOurBody is normaliseBody equality, and false when the observed text is empty", () => {
+    expect(matchesOurBody("  Hello   There  ", "hello there")).toBe(true);
+    expect(matchesOurBody(undefined, "hello there")).toBe(false);
+    expect(matchesOurBody("", "")).toBe(false); // both normalise to "" — still false
+    expect(matchesOurBody("hello there", "goodbye")).toBe(false);
+  });
+});
+
+// ===========================================================================
+// PURE — insideAttemptWindow
+// ===========================================================================
+
+describe("insideAttemptWindow", () => {
+  const claimedAt = FIXED_NOW;
+  const endedAt = FIXED_NOW + 10_000;
+
+  test("inside the [claimedAt - slack, endedAt + slack] window", () => {
+    expect(insideAttemptWindow(claimedAt, claimedAt, endedAt)).toBe(true);
+    expect(insideAttemptWindow(endedAt, claimedAt, endedAt)).toBe(true);
+    expect(insideAttemptWindow(claimedAt - ATTEMPT_WINDOW_SLACK_MS, claimedAt, endedAt)).toBe(true);
+    expect(insideAttemptWindow(endedAt + ATTEMPT_WINDOW_SLACK_MS, claimedAt, endedAt)).toBe(true);
+  });
+
+  test("outside the window on either edge", () => {
+    expect(insideAttemptWindow(claimedAt - ATTEMPT_WINDOW_SLACK_MS - 1, claimedAt, endedAt)).toBe(false);
+    expect(insideAttemptWindow(endedAt + ATTEMPT_WINDOW_SLACK_MS + 1, claimedAt, endedAt)).toBe(false);
+  });
+
+  test("a null endedAt (still open) has no upper bound", () => {
+    expect(insideAttemptWindow(claimedAt + 1_000_000, claimedAt, null)).toBe(true);
+  });
+});
+
+// ===========================================================================
+// PURE — actionKey decomposition
+// ===========================================================================
+
+describe("actionKey decomposition", () => {
+  test("exactly three non-empty segments splits cleanly", () => {
+    expect(enrollmentIdFromActionKey("camp-1#person-1#m1")).toBe("camp-1#person-1");
+    expect(personIdFromActionKey("camp-1#person-1#m1")).toBe("person-1");
+    expect(stepIdFromActionKey("camp-1#person-1#m1")).toBe("m1");
+  });
+
+  test("anything other than exactly three non-empty segments is null", () => {
+    for (const bad of ["camp-1#person-1", "camp-1#person-1#m1#extra", "camp-1##m1", "", "no-hashes"]) {
+      expect(enrollmentIdFromActionKey(bad)).toBeNull();
+      expect(personIdFromActionKey(bad)).toBeNull();
+      expect(stepIdFromActionKey(bad)).toBeNull();
+    }
+  });
+});
+
+// ===========================================================================
+// PURE — classifyOutbound (mandatory proof 4) and classifyObservedInvitation
+// ===========================================================================
+
+describe("classifyOutbound — the F4 rule, order load-bearing", () => {
+  test("throws when isSender is false: the caller must not route inbound messages here", () => {
+    expect(() =>
+      classifyOutbound({
+        isSender: false,
+        messageType: "MESSAGE",
+        messageId: "m-1",
+        sentAt: FIXED_NOW,
+        text: "hi",
+        ourMessageIds: [],
+        attempts: [],
+      }),
+    ).toThrow();
+  });
+
+  test("MANDATORY NEGATIVE: our own note echoed into the new chat is 'ours', never a reply", () => {
+    const result = classifyOutbound({
+      isSender: true,
+      messageType: "INVITATION",
+      messageId: "unrelated-id-not-in-our-log",
+      sentAt: FIXED_NOW,
+      text: "some invitation note",
+      ourMessageIds: [], // deliberately NOT containing messageId
+      attempts: [], // deliberately no attempt in flight either
+    });
+    expect(result).toEqual({ verdict: "ours", matchedStepId: null, basis: "invitation_echo" });
+  });
+
+  test("a known messageId in our outbox log is 'ours' by exact join", () => {
+    const result = classifyOutbound({
+      isSender: true,
+      messageType: "MESSAGE",
+      messageId: "m-known",
+      sentAt: FIXED_NOW,
+      text: "hi",
+      ourMessageIds: ["m-known"],
+      attempts: [],
+    });
+    expect(result).toEqual({ verdict: "ours", matchedStepId: null, basis: "outbox_id" });
+  });
+
+  for (const outboxState of UNRESOLVED_OUTBOX_STATES) {
+    test(`an unmatched message with a '${outboxState}' attempt in flight is unresolved, not human`, () => {
+      const result = classifyOutbound({
+        isSender: true,
+        messageType: "MESSAGE",
+        messageId: "m-unknown",
+        sentAt: FIXED_NOW,
+        text: "a human just typed this",
+        ourMessageIds: [],
+        attempts: [attempt({ outboxState, body: "" })], // poll/webhook callers pass body ""
+      });
+      expect(result).toEqual({ verdict: "unresolved", matchedStepId: null, basis: "attempt_in_flight" });
+    });
+  }
+
+  test("an unmatched message with NO attempt in flight is human", () => {
+    const result = classifyOutbound({
+      isSender: true,
+      messageType: "MESSAGE",
+      messageId: "m-unknown",
+      sentAt: FIXED_NOW,
+      text: "a human just typed this",
+      ourMessageIds: [],
+      attempts: [attempt({ outboxState: "sent" }), attempt({ outboxState: "released" })],
+    });
+    expect(result).toEqual({ verdict: "human", matchedStepId: null, basis: "no_attempt_in_flight" });
+  });
+
+  test("DELIVERY-THEN-CRASH: normalised text matches inside the window resolves to 'ours', never human", () => {
+    const claimedAt = FIXED_NOW - 60_000;
+    const result = classifyOutbound({
+      isSender: true,
+      messageType: "MESSAGE",
+      messageId: "m-not-yet-recorded", // the record() write never completed
+      sentAt: FIXED_NOW,
+      text: "Hi   Jordan,​  great to connect!",
+      ourMessageIds: [], // outbox row was never patched with the id
+      attempts: [
+        attempt({
+          stepId: "m1",
+          outboxState: "sending",
+          claimedAt,
+          endedAt: null,
+          body: "hi jordan, great to connect!",
+        }),
+      ],
+    });
+    expect(result).toEqual({ verdict: "ours", matchedStepId: "m1", basis: "body_and_window" });
+  });
+
+  test("two in-flight attempts both matching body+window is still unresolved (no unique winner)", () => {
+    const claimedAt = FIXED_NOW - 1000;
+    const result = classifyOutbound({
+      isSender: true,
+      messageType: "MESSAGE",
+      messageId: "m-ambiguous",
+      sentAt: FIXED_NOW,
+      text: "same text",
+      ourMessageIds: [],
+      attempts: [
+        attempt({ attemptId: "a1", stepId: "m1", claimedAt, body: "same text" }),
+        attempt({ attemptId: "a2", stepId: "m2", claimedAt, body: "same text" }),
+      ],
+    });
+    expect(result.verdict).toBe("unresolved");
+  });
+
+  test("an in-flight attempt whose body does not match, and no window match, stays unresolved (no time-based escape)", () => {
+    const claimedAt = FIXED_NOW - 10 * 24 * 60 * 60 * 1000; // 10 days ago — no clock lets this resolve
+    const result = classifyOutbound({
+      isSender: true,
+      messageType: "MESSAGE",
+      messageId: "m-stale",
+      sentAt: FIXED_NOW,
+      text: "unrelated text",
+      ourMessageIds: [],
+      attempts: [attempt({ claimedAt, endedAt: null, body: "totally different body" })],
+    });
+    expect(result).toEqual({ verdict: "unresolved", matchedStepId: null, basis: "attempt_in_flight" });
+  });
+});
+
+describe("classifyObservedInvitation — the mirror image, an exact join never a timing heuristic", () => {
+  test("a matched actionKey is always ours", () => {
+    expect(
+      classifyObservedInvitation({
+        invitedUserId: "provider-1",
+        matchedActionKey: "camp-1#person-1#invite",
+        ourInviteAttempts: [attempt({ outboxState: "sent" })],
+      }),
+    ).toEqual({ source: "ours" });
+  });
+
+  test("no matched actionKey with an unresolved-state attempt of ours is unresolved", () => {
+    expect(
+      classifyObservedInvitation({
+        invitedUserId: "provider-1",
+        matchedActionKey: null,
+        ourInviteAttempts: [attempt({ outboxState: "claimed" })],
+      }),
+    ).toEqual({ source: "unresolved" });
+  });
+
+  test("no matched actionKey and no unresolved attempt is human", () => {
+    expect(
+      classifyObservedInvitation({
+        invitedUserId: "provider-1",
+        matchedActionKey: null,
+        ourInviteAttempts: [],
+      }),
+    ).toEqual({ source: "human" });
+  });
+});
+
+// ===========================================================================
+// CONVEX — joinByProviderId (mandatory proof 3)
+// ===========================================================================
+
+describe("joinByProviderId — the join by provider_id (PRD §6.4)", () => {
+  test("resolves via observed_invitation: the actionKey joins to the enrollment on this seat", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    const personId = "person-obs";
+    const enrollmentId = await seedEnrollment(t, seatId, { personId, campaignId: "camp-1" });
+    const observedInvitationId = await seedObservedInvitation(t, seatId, {
+      invitedUserId: "provider-obs",
+      actionKey: `camp-1#${personId}#invite`,
+    });
+
+    const result = await t.query(JOIN_REF, { seatId, providerId: "provider-obs" });
+    expect(result).toEqual({
+      enrollmentId,
+      enrollmentKey: `camp-1#${personId}`,
+      observedInvitationId,
+      via: "observed_invitation",
+    });
+  });
+
+  test("falls back to enrollment_scan when step 1 finds nothing joinable (no observedInvitations row at all)", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    const enrollmentId = await seedEnrollment(t, seatId, {
+      providerId: "provider-scan",
+      state: "invite_indeterminate",
+    });
+
+    const result = await t.query(JOIN_REF, { seatId, providerId: "provider-scan" });
+    expect(result.via).toBe("enrollment_scan");
+    expect(result.enrollmentId).toEqual(enrollmentId);
+    expect(result.observedInvitationId).toBeNull();
+  });
+
+  test("falls back to enrollment_scan when the observedInvitations row exists but carries no actionKey", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    const enrollmentId = await seedEnrollment(t, seatId, {
+      providerId: "provider-human",
+      state: "invite_sent",
+    });
+    const observedInvitationId = await seedObservedInvitation(t, seatId, {
+      invitedUserId: "provider-human",
+      // no actionKey — a human's own hand-sent invitation
+    });
+
+    const result = await t.query(JOIN_REF, { seatId, providerId: "provider-human" });
+    expect(result.via).toBe("enrollment_scan");
+    expect(result.enrollmentId).toEqual(enrollmentId);
+    // The observed invitation is still surfaced even though it did not
+    // supply the join — resolveAccept needs it either way.
+    expect(result.observedInvitationId).toEqual(observedInvitationId);
+  });
+
+  test("returns via:'none' with no throw when nothing joins at all", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    const result = await t.query(JOIN_REF, { seatId, providerId: "provider-nowhere" });
+    expect(result).toEqual({
+      enrollmentId: null,
+      enrollmentKey: null,
+      observedInvitationId: null,
+      via: "none",
+    });
+  });
+});
+
+// ===========================================================================
+// CONVEX — resolveAccept (mandatory proofs 1, 2, 7)
+// ===========================================================================
+
+describe("resolveAccept — one write, ranked sources, never resurrecting an ended enrollment", () => {
+  test("MANDATORY: webhook, then relations_poll, then already_connected — exactly one acceptDetectedAt at the relations_poll's observedAt, source upgraded, timestamp unmoved", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    // Seeded WITH an observedInvitations actionKey row (the real shape:
+    // our own dispatch always upserts one), so the join keeps resolving
+    // via observed_invitation across all three calls even after the
+    // enrollment's own state moves past invite_sent (the enrollment_scan
+    // fallback only ever scans ACCEPT_AWAITING_STATES).
+    await seedEnrollment(t, seatId, {
+      providerId: "provider-rank",
+      personId: "person-rank",
+      campaignId: "camp-rank",
+      state: "invite_sent",
+    });
+    await seedObservedInvitation(t, seatId, {
+      invitedUserId: "provider-rank",
+      actionKey: "camp-rank#person-rank#invite",
+    });
+
+    // 1. webhook alone: not confirming, writes nothing.
+    const r1 = await t.mutation(RESOLVE_ACCEPT_REF, {
+      seatId,
+      providerId: "provider-rank",
+      source: "webhook",
+      observedAt: FIXED_NOW,
+      now: FIXED_NOW,
+    });
+    expect(r1.wrote).toBe(false);
+    expect(r1.needsConfirmation).toBe(true);
+    expect(r1.acceptDetectedAt).toBeNull();
+
+    // 2. relations_poll: confirming, sets acceptDetectedAt for the first time.
+    const relationsObservedAt = FIXED_NOW + 1000;
+    const r2 = await t.mutation(RESOLVE_ACCEPT_REF, {
+      seatId,
+      providerId: "provider-rank",
+      source: "relations_poll",
+      observedAt: relationsObservedAt,
+      now: FIXED_NOW + 1000,
+    });
+    expect(r2.wrote).toBe(true);
+    expect(r2.acceptDetectedAt).toBe(relationsObservedAt);
+    expect(r2.acceptSource).toBe("relations_poll");
+
+    // 3. already_connected: stronger source, later observedAt — upgrades
+    //    acceptSource, but acceptDetectedAt must NOT move.
+    const r3 = await t.mutation(RESOLVE_ACCEPT_REF, {
+      seatId,
+      providerId: "provider-rank",
+      source: "already_connected",
+      observedAt: FIXED_NOW + 999_999, // deliberately much later
+      now: FIXED_NOW + 2000,
+    });
+    expect(r3.wrote).toBe(false);
+    expect(r3.upgradedSource).toBe(true);
+    expect(r3.acceptSource).toBe("already_connected");
+    expect(r3.acceptDetectedAt).toBe(relationsObservedAt); // UNMOVED
+
+    const enrollments = await t.run((ctx) => ctx.db.query("enrollments").collect());
+    const row = enrollments.find((e) => (e as any).providerId === "provider-rank")!;
+    expect((row as any).acceptDetectedAt).toBe(relationsObservedAt);
+    expect((row as any).acceptSource).toBe("already_connected");
+    expect((row as any).state).toBe("connected");
+  });
+
+  test("MANDATORY: webhook alone writes no accept state and returns needsConfirmation:true", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    const enrollmentId = await seedEnrollment(t, seatId, { providerId: "provider-webhook-only", state: "invite_sent" });
+
+    const result = await t.mutation(RESOLVE_ACCEPT_REF, {
+      seatId,
+      providerId: "provider-webhook-only",
+      source: "webhook",
+      observedAt: FIXED_NOW,
+      now: FIXED_NOW,
+    });
+    expect(result.wrote).toBe(false);
+    expect(result.needsConfirmation).toBe(true);
+
+    const enrollment = await t.run((ctx) => ctx.db.get("enrollments", enrollmentId));
+    expect(enrollment!.acceptDetectedAt).toBeUndefined();
+    expect(enrollment!.state).toBe("invite_sent");
+  });
+
+  test("MANDATORY: invitations_diff alone writes no accept state and returns needsConfirmation:true", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    const enrollmentId = await seedEnrollment(t, seatId, { providerId: "provider-diff-only", state: "invite_sent" });
+
+    const result = await t.mutation(RESOLVE_ACCEPT_REF, {
+      seatId,
+      providerId: "provider-diff-only",
+      source: "invitations_diff",
+      observedAt: FIXED_NOW,
+      now: FIXED_NOW,
+    });
+    expect(result.wrote).toBe(false);
+    expect(result.needsConfirmation).toBe(true);
+
+    const enrollment = await t.run((ctx) => ctx.db.get("enrollments", enrollmentId));
+    expect(enrollment!.acceptDetectedAt).toBeUndefined();
+  });
+
+  test("MANDATORY: an ended enrollment is never resurrected by a late confirming accept", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    const enrollmentId = await seedEnrollment(t, seatId, {
+      providerId: "provider-ended",
+      state: "unsubscribed",
+      endedAt: FIXED_NOW - 5000,
+      stopReason: "sequence:unsubscribed",
+      terminalOutcome: "unsubscribed",
+    });
+    const observedInvitationId = await seedObservedInvitation(t, seatId, {
+      invitedUserId: "provider-ended",
+    });
+
+    const result = await t.mutation(RESOLVE_ACCEPT_REF, {
+      seatId,
+      providerId: "provider-ended",
+      source: "already_connected",
+      observedAt: FIXED_NOW,
+      now: FIXED_NOW,
+    });
+    expect(result.wrote).toBe(false);
+    expect(result.upgradedSource).toBe(false);
+    expect(result.acceptDetectedAt).toBeNull();
+
+    const enrollment = await t.run((ctx) => ctx.db.get("enrollments", enrollmentId));
+    expect(enrollment!.acceptDetectedAt).toBeUndefined();
+    expect(enrollment!.state).toBe("unsubscribed"); // untouched
+
+    // The observedInvitations write still happens — positive evidence is
+    // positive whatever happened to the enrollment.
+    const observedInvitation = await t.run((ctx) => ctx.db.get("observedInvitations", observedInvitationId));
+    expect(observedInvitation!.acceptConfirmedAt).toBe(FIXED_NOW);
+    expect(observedInvitation!.resolution).toBe("accepted");
+  });
+
+  test("observedInvitations.acceptConfirmedAt is set once and never moved on a later confirming call", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    await seedEnrollment(t, seatId, { providerId: "provider-obs-fix", state: "invite_sent" });
+    const observedInvitationId = await seedObservedInvitation(t, seatId, {
+      invitedUserId: "provider-obs-fix",
+    });
+
+    await t.mutation(RESOLVE_ACCEPT_REF, {
+      seatId,
+      providerId: "provider-obs-fix",
+      source: "relations_poll",
+      observedAt: FIXED_NOW,
+      now: FIXED_NOW,
+    });
+    let row = await t.run((ctx) => ctx.db.get("observedInvitations", observedInvitationId));
+    expect(row!.acceptConfirmedAt).toBe(FIXED_NOW);
+    expect(row!.firstSeenAt).toBe(FIXED_NOW - 10_000); // untouched (I11)
+
+    await t.mutation(RESOLVE_ACCEPT_REF, {
+      seatId,
+      providerId: "provider-obs-fix",
+      source: "already_connected",
+      observedAt: FIXED_NOW + 50_000,
+      now: FIXED_NOW + 50_000,
+    });
+    row = await t.run((ctx) => ctx.db.get("observedInvitations", observedInvitationId));
+    expect(row!.acceptConfirmedAt).toBe(FIXED_NOW); // unmoved
+    expect(row!.resolutionSource).toBe("already_connected"); // resolution metadata still updates
+    expect(row!.firstSeenAt).toBe(FIXED_NOW - 10_000);
+  });
+
+  test("promotes only the two accept-awaiting states to connected; a non-awaiting state's own state is left alone", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    // Joined via observed_invitation (the enrollment_scan fallback only
+    // ever scans ACCEPT_AWAITING_STATES, so an enrollment already past
+    // invite_* must be found through its actionKey, exactly as it would
+    // be in the real system).
+    await seedEnrollment(t, seatId, {
+      providerId: "provider-non-awaiting",
+      personId: "person-non-awaiting",
+      campaignId: "camp-non-awaiting",
+      state: "m1_sent",
+    });
+    await seedObservedInvitation(t, seatId, {
+      invitedUserId: "provider-non-awaiting",
+      actionKey: "camp-non-awaiting#person-non-awaiting#invite",
+    });
+
+    const result = await t.mutation(RESOLVE_ACCEPT_REF, {
+      seatId,
+      providerId: "provider-non-awaiting",
+      source: "relations_poll",
+      observedAt: FIXED_NOW,
+      now: FIXED_NOW,
+    });
+    expect(result.wrote).toBe(true);
+
+    const enrollment = await t.run((ctx) => ctx.db.get("enrollments", result.enrollmentId!));
+    expect(enrollment!.state).toBe("m1_sent"); // untouched — was already past invite_*
+    expect(enrollment!.acceptDetectedAt).toBe(FIXED_NOW);
+  });
+
+  for (const state of ACCEPT_AWAITING_STATES) {
+    test(`promotes '${state}' to 'connected' with stateSince = now on first confirmation`, async () => {
+      const t = newT();
+      const seatId = await seedSeat(t);
+      await seedEnrollment(t, seatId, { providerId: `provider-${state}`, state });
+
+      const now = FIXED_NOW + 12_345;
+      const result = await t.mutation(RESOLVE_ACCEPT_REF, {
+        seatId,
+        providerId: `provider-${state}`,
+        source: "already_connected",
+        observedAt: FIXED_NOW,
+        now,
+      });
+      const enrollment = await t.run((ctx) => ctx.db.get("enrollments", result.enrollmentId!));
+      expect(enrollment!.state).toBe("connected");
+      expect(enrollment!.stateSince).toBe(now);
+    });
+  }
+
+  test("relationCreatedAt is written only when given, alongside the first acceptDetectedAt write", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    await seedEnrollment(t, seatId, { providerId: "provider-relation", state: "invite_sent" });
+
+    const relationCreatedAt = FIXED_NOW - 3_600_000;
+    const result = await t.mutation(RESOLVE_ACCEPT_REF, {
+      seatId,
+      providerId: "provider-relation",
+      source: "relations_poll",
+      observedAt: FIXED_NOW,
+      relationCreatedAt,
+      now: FIXED_NOW,
+    });
+    const enrollment = await t.run((ctx) => ctx.db.get("enrollments", result.enrollmentId!));
+    expect(enrollment!.relationCreatedAt).toBe(relationCreatedAt);
+  });
+
+  test("no enrollment and no observedInvitations row: via 'none', nothing thrown, nothing written", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    const result = await t.mutation(RESOLVE_ACCEPT_REF, {
+      seatId,
+      providerId: "provider-ghost",
+      source: "relations_poll",
+      observedAt: FIXED_NOW,
+      now: FIXED_NOW,
+    });
+    expect(result.wrote).toBe(false);
+    expect(result.enrollmentId).toBeNull();
+    expect(result.observedInvitationId).toBeNull();
+  });
+});
+
+// ===========================================================================
+// CONVEX — attributeMessage (mandatory proofs 4 (partial), 6, 7 (partial))
+// ===========================================================================
+
+describe("attributeMessage — the F4 conclusion, and the mirror of a reply", () => {
+  test("MANDATORY: a 'human' verdict ends the enrollment as replied and clears nextDueAt", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    const enrollmentId = await seedEnrollment(t, seatId, {
+      providerId: "provider-human-takeover",
+      state: "m1_sent",
+      nextStepId: "m2",
+      nextDueAt: FIXED_NOW + 100_000,
+    });
+    const messageId = "msg-human";
+    await seedMessage(t, seatId, { messageId, enrollmentId, isSender: true, messageType: "MESSAGE" });
+
+    const now = FIXED_NOW + 500;
+    const result = await t.mutation(ATTRIBUTE_MESSAGE_REF, {
+      messageId,
+      verdict: "human",
+      now,
+    });
+    expect(result.patched).toBe(true);
+    expect(result.enrollmentId).toEqual(enrollmentId);
+    expect(result.stop).toBe("sequence:replied");
+
+    const enrollment = await t.run((ctx) => ctx.db.get("enrollments", enrollmentId));
+    expect(enrollment!.state).toBe("replied");
+    expect(enrollment!.nextDueAt).toBeUndefined();
+    expect(enrollment!.nextStepId).toBeUndefined();
+    expect(enrollment!.endedAt).toBe(now);
+    expect(enrollment!.stopReason).toBe("sequence:replied");
+    expect(enrollment!.terminalOutcome).toBe("replied");
+
+    const message = await t.run((ctx) =>
+      ctx.db.query("messages").withIndex("by_messageId", (q) => q.eq("messageId", messageId)).unique(),
+    );
+    expect(message!.source).toBe("human");
+    expect(message!.attributionResolvedAt).toBe(now);
+  });
+
+  test("MANDATORY: an ended enrollment is never resurrected — 'human' patches the message only", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    const enrollmentId = await seedEnrollment(t, seatId, {
+      providerId: "provider-already-ended",
+      state: "completed_no_reply",
+      endedAt: FIXED_NOW - 1000,
+      stopReason: "sequence:accept_window_expired",
+      terminalOutcome: "completed_no_reply",
+    });
+    const messageId = "msg-late";
+    await seedMessage(t, seatId, { messageId, enrollmentId });
+
+    const result = await t.mutation(ATTRIBUTE_MESSAGE_REF, {
+      messageId,
+      verdict: "human",
+      now: FIXED_NOW,
+    });
+    expect(result.patched).toBe(true);
+    expect(result.holdSet).toBe(false);
+    expect(result.holdCleared).toBe(false);
+    expect(result.stop).toBeNull();
+
+    const enrollment = await t.run((ctx) => ctx.db.get("enrollments", enrollmentId));
+    expect(enrollment!.state).toBe("completed_no_reply"); // untouched
+    expect(enrollment!.stopReason).toBe("sequence:accept_window_expired"); // untouched
+  });
+
+  test("verdict 'unresolved' sets attributionHold naming this messageId", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    const enrollmentId = await seedEnrollment(t, seatId, { providerId: "provider-hold", state: "m1_sent" });
+    const messageId = "msg-unresolved";
+    await seedMessage(t, seatId, { messageId, enrollmentId });
+
+    const now = FIXED_NOW + 1;
+    const result = await t.mutation(ATTRIBUTE_MESSAGE_REF, { messageId, verdict: "unresolved", now });
+    expect(result.holdSet).toBe(true);
+    expect(result.stop).toBe("sequence:indeterminate");
+
+    const enrollment = await t.run((ctx) => ctx.db.get("enrollments", enrollmentId));
+    expect(enrollment!.attributionHold).toEqual({
+      since: now,
+      reason: "sequence:indeterminate",
+      messageId,
+    });
+    expect(enrollment!.state).toBe("m1_sent"); // sequence not advanced or ended
+  });
+
+  test("verdict 'ours' clears attributionHold only when it names this messageId", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    const enrollmentId = await seedEnrollment(t, seatId, {
+      providerId: "provider-ours-clear",
+      state: "m1_sent",
+      attributionHold: { since: FIXED_NOW - 100, reason: "sequence:indeterminate", messageId: "other-msg" },
+    });
+    const messageId = "msg-ours";
+    await seedMessage(t, seatId, { messageId, enrollmentId });
+
+    // Different messageId named in the hold: nothing is cleared.
+    const r1 = await t.mutation(ATTRIBUTE_MESSAGE_REF, { messageId, verdict: "ours", now: FIXED_NOW });
+    expect(r1.holdCleared).toBe(false);
+    expect(r1.stop).toBeNull();
+    let enrollment = await t.run((ctx) => ctx.db.get("enrollments", enrollmentId));
+    expect(enrollment!.attributionHold).toBeDefined();
+
+    // Now name that same messageId in the hold and resolve it as ours.
+    await t.run((ctx) =>
+      ctx.db.patch("enrollments", enrollmentId, {
+        attributionHold: { since: FIXED_NOW - 100, reason: "sequence:indeterminate", messageId },
+      }),
+    );
+    const r2 = await t.mutation(ATTRIBUTE_MESSAGE_REF, { messageId, verdict: "ours", now: FIXED_NOW });
+    expect(r2.holdCleared).toBe(true);
+    enrollment = await t.run((ctx) => ctx.db.get("enrollments", enrollmentId));
+    expect(enrollment!.attributionHold).toBeUndefined();
+  });
+
+  test("throws when the message row does not exist", async () => {
+    const t = newT();
+    await expect(
+      t.mutation(ATTRIBUTE_MESSAGE_REF, { messageId: "no-such-message", verdict: "ours", now: FIXED_NOW }),
+    ).rejects.toThrow();
+  });
+
+  test("a message with no enrollmentId is patched but touches no enrollment", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    const messageId = "msg-no-enrollment";
+    await seedMessage(t, seatId, { messageId }); // no enrollmentId field
+
+    const result = await t.mutation(ATTRIBUTE_MESSAGE_REF, { messageId, verdict: "human", now: FIXED_NOW });
+    expect(result.patched).toBe(true);
+    expect(result.enrollmentId).toBeNull();
+    expect(result.stop).toBeNull();
+  });
+});
+
+// ===========================================================================
+// Mandatory proof 8 — every exported Convex function is internal
+// ===========================================================================
+
+test("MANDATORY: joinByProviderId, resolveAccept and attributeMessage are internal — none is registered public, so none appears on `api`", () => {
+  for (const name of ["joinByProviderId", "resolveAccept", "attributeMessage"]) {
+    const registeredInternal = new RegExp(
+      `export const ${name} = (internalQuery|internalMutation)\\(`,
+    );
+    expect(DETECT_SOURCE).toMatch(registeredInternal);
+  }
+  // Never registered as a bare public `query`/`mutation` — that
+  // registration is exactly what would put a name on `api` rather than
+  // `internal` on a real deploy (convex-test itself resolves a reference
+  // by module path and export name only, with no public/internal check —
+  // dist/index.js's `exportName`/`udfType` handling — so the source
+  // registration call is the only place this is actually verifiable).
+  expect(DETECT_SOURCE).not.toMatch(/export const \w+ = query\(/);
+  expect(DETECT_SOURCE).not.toMatch(/export const \w+ = mutation\(/);
+});

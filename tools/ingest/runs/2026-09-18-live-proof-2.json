@@ -1,0 +1,67 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-09-18-live-proof-2",
+ "label": "live-proof-2",
+ "started": "2026-09-18T06:30:14Z",
+ "ended": "2026-09-18T06:30:16Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "check",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "google.com",
+     "reason": "order:not_registrable",
+     "detail": "domain_unavailable"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "check": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "batch": "fleet-order-check-proof",
+  "stages_run": [
+   "check"
+  ],
+  "rows": {
+   "nairon-fleet-order-check-2026.com": {
+    "domain": "nairon-fleet-order-check-2026.com",
+    "platform": "google",
+    "registrable": true,
+    "registered": null,
+    "zone": null,
+    "redirect": null,
+    "token": null,
+    "connected": null,
+    "bought": null,
+    "active": null,
+    "dmarc": null
+   },
+   "google.com": {
+    "domain": "google.com",
+    "platform": "google",
+    "registrable": "false (domain_unavailable)",
+    "registered": null,
+    "zone": null,
+    "redirect": null,
+    "token": null,
+    "connected": null,
+    "bought": null,
+    "active": null,
+    "dmarc": null
+   }
+  }
+ }
+}
