@@ -268,3 +268,4 @@ Wave: LinkedIn engine build on Convex (PRD v1.3) — wave 1 running; email track
 
 **Open for Luka:** the three WPU7 deviations (decisions, 2026-09-18 05:56); the WPU3b calendar dependency on Mahan; the HeyReach interim question (moot if the engine's canary starts next week).
 | 2026-09-18 06:31 | Transport fixed to the live contract | Commit `05d66af`: /api/v1 prefix, {items, cursor} pagination, DSN normaliser, createHostedAuthLink (proxy country), /chats presence pitfall; vitest 525/525, tsc clean. WPU3b part B and every later package wait for Mahan's seat (watch armed). | |
+| 2026-09-18 08:44 | Hosted-auth link re-minted | The first link reported "no longer active" when opened; a second was created (UAE proxy, `mahan-throwaway-2`, expires 2026-09-20 04:44 UTC) and stored only in `.env`. Lesson for WPU3b: hosted-auth links look single-use or short-lived; mint one per attempt right before handing it over, never store one long. | |
