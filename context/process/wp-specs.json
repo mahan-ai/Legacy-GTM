@@ -1516,7 +1516,7 @@
         "WPU4i",
         "WPU8"
       ],
-      "scope": "Ground truth: decisions.md 2026-09-18 (the wave 4a answers naming this package), PRD §5.5 (late evidence), §12 F3, tools/CLAUDE.md (the ledger law), and WPU4i's sendpath.test.ts findings. Four changes, no redesign: (1) send.record writes its own balanced `runs` row (arrived 1 = passed + stops) using the closed reasons in reasons.ts (send:rejected, record:maybe_sent, the halt/needs_human stops) so post-fetch stops are no longer reported as passed; (2) reconcile.selectAttempts also selects outbox rows in needs_human/indeterminate with an unresolved attempt (activeAttemptState uncertain) and reconcilePass resolves them from the sent-invitations page: evidence of delivery promotes the row and clears the lane, evidence of non-delivery releases it, no evidence leaves it held for a human, never a retry; (3) detect.ts schedules attio:mirrorEvent (WPU8's declared signature) on Accepted, Replied and Withdrawn transitions, idempotent on provider_event_id; (4) WPU4i scenarios (d) and (f) in sendpath.test.ts turn green with their assertions unchanged (only fixture plumbing may change). Every changed module keeps its suite green; add tests for each change.",
+      "scope": "Ground truth: decisions.md 2026-09-18 (wave 4a answers naming this package), PRD §5.5 (late evidence), §12 F3, tools/CLAUDE.md (the ledger law), reasons.ts (closed vocabularies per stage), and WPU4i's committed sendpath.test.ts (68de1c1): 11 scenarios, 4 green, 7 red, each red a filed finding. Fix the modules so the 7 reds turn green WITHOUT editing any assertion in sendpath.test.ts (fixture plumbing only). Root causes, from the WPU4i gate: (1) send.ts writeSendRun files sequence:reply_state_stale, sequence:suppression_stale and sequence:copy_invalid under the `send` stage, whose closed list does not carry them — file each stop under the stage whose closed list owns it (or add the reasons to the right list in reasons.ts, never both); (2) reconcile.selectAttempts selects only outbox `sending` rows and `reserved` action events, so a row send.record already moved to needs_human/indeterminate is never reconciled — also select rows with an unresolved attempt (activeAttemptState uncertain) and resolve them from the sent-invitations page: delivery evidence promotes and clears the lane, non-delivery evidence releases, no evidence leaves it held for a human, never a retry; (3) send.record writes no record-stage `runs` row — write one, balanced (arrived 1 = passed + stops), with the closed record:*/send:* reasons; (4) tick.writeSlotRun files outbox:seat_attempt_in_flight under stage `select` keyed by seat id — file it under the outbox/reserve stage keyed by the enrollment/outbox row, per the ledger law; (5) detect.ts schedules attio:mirrorEvent (WPU8's declared signature, attio.ts) on Accepted, Replied and Withdrawn transitions, idempotent on provider_event_id. Every changed module keeps its own suite green and gains a test per change; the whole project suite must be green at the end (no red left in sendpath.test.ts).",
       "files_allowed": [
         "tools/linkedin/convex/send.ts",
         "tools/linkedin/convex/send.test.ts",
@@ -1524,12 +1524,16 @@
         "tools/linkedin/convex/reconcile.test.ts",
         "tools/linkedin/convex/detect.ts",
         "tools/linkedin/convex/detect.test.ts",
-        "tools/linkedin/convex/sendpath.test.ts"
+        "tools/linkedin/convex/sendpath.test.ts",
+        "tools/linkedin/convex/tick.ts",
+        "tools/linkedin/convex/tick.test.ts",
+        "tools/linkedin/convex/reasons.ts"
       ],
       "acceptance": [
         "npx vitest run --config tools/linkedin/vitest.config.ts send",
         "npx vitest run --config tools/linkedin/vitest.config.ts reconcile",
         "npx vitest run --config tools/linkedin/vitest.config.ts detect",
+        "npx vitest run --config tools/linkedin/vitest.config.ts tick",
         "npx vitest run --config tools/linkedin/vitest.config.ts sendpath",
         "cd /Users/lukaeric/.superset/projects/gtm-hub && npx vitest run --config tools/linkedin/vitest.config.ts",
         "cd /Users/lukaeric/.superset/projects/gtm-hub && npx tsc --noEmit -p tools/linkedin/convex/tsconfig.json"

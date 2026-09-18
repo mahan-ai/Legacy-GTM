@@ -127,8 +127,9 @@ of any kind goes there again (`decisions.md`, rule 12).
 | Transport re-cut to v1, ingress shared-secret header | Built | WPU3c, 186 tests; project 570 |
 | Detection (accept join, reconcile, polls) | Built | WPU5, 97 tests |
 | Sequence engine | Built | WPU4, 178 tests incl. the three send-path gate conditions |
-| Send-path integration test, one owner | Building | WPU4i, wave 4a; gate for WPU9 |
-| Rendering and Attio mirror | Building | WPU8, wave 4a |
+| Send-path integration test, one owner | Built | WPU4i; 7 module findings → WPU4f |
+| Send-path follow-up (ledger rows, reconcile of indeterminate rows, detection mirror) | Building | WPU4f; gate for WPU9 |
+| Rendering and Attio mirror | Built | WPU8, 165 tests |
 | Facade and dispatch wiring, roll-up and Slack | Designed | WPU9, WPU10; waves 4b, 4c |
 | Deploy tooling (deploy.sh, smoke skeleton, race probes) | Built | WPU11a, 29 assertions; nothing deployed yet |
 | Deploy to dev, whole-loop dry day, restore rehearsal, canary | Designed | WPU11, WPU10b, WPU13, WPU12 |
