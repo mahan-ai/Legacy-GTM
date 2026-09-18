@@ -1,7 +1,8 @@
 // U3 (WPU6): proves http.ts's `/unipile` route and its ten guarded facade
 // stubs against the lettered test list in the unit spec (A-H). Ground truth:
 // PRD §3.2, §3.5, §6.3, §6.5, §6.7 (F4), §10.2 WPU6; research note 05 §3,
-// §5.3, §5.4; note 08 §3, §9.3; review F9.
+// §5.3, §5.4; note 08 §3, §9.3; review F9; re-cut to Unipile v1's
+// shared-secret header by WPU3c U4 (decisions.md 2026-09-18 14:20).
 //
 // OWNS: this file and the whole tools/linkedin/fixtures/unipile/webhooks/
 // directory. NEVER edits http.ts, events.ts or events.test.ts — those are
@@ -10,10 +11,13 @@
 //
 // Every fixture's bytes are the wire body (see the directory's own README).
 // They are imported with vite's `?raw` suffix — no JSON.parse, no
-// re-serialisation — and signed and posted as that exact string. The one
-// place this file deliberately breaks that rule is the "re-serialised body"
-// test, which signs `JSON.stringify(JSON.parse(raw))` and posts the
-// original `raw`: that mismatch is the whole point of the test.
+// re-serialisation — and posted as that exact string with the
+// `x-nairon-webhook-secret` header set. v1 deliveries carry no signature to
+// compute, so this file no longer reimplements a signing recipe: the header
+// literal it posts (a plain string comparison target) is constructed
+// independently of `http.ts`'s own `constantTimeEqual`, so the test remains
+// a genuine check of production behavior rather than a tautology against
+// its own implementation.
 /// <reference types="vite/client" />
 import { convexTest } from "convex-test";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
@@ -23,9 +27,8 @@ import http, {
   ENGINE_KEY_HEADER,
   FACADE_ROUTES,
   MAX_RAW_BYTES,
-  SIGNATURE_HEADER,
-  SIGNATURE_MAX_AGE_SECONDS,
   WEBHOOK_PATH,
+  WEBHOOK_SECRET_HEADER,
 } from "./http";
 import { EVENTS_STOPS } from "./reasons";
 
@@ -55,11 +58,9 @@ function newT() {
 }
 type T = ReturnType<typeof newT>;
 
-// Frozen for the whole file so a signature's age is deterministic (the
-// harness spec's own requirement) and every seeded `updatedAt`/`sentAt`
-// lines up with "now" without a race against real wall-clock drift.
+// Frozen for the whole file so every seeded `updatedAt`/`sentAt` lines up
+// with "now" without a race against real wall-clock drift.
 const FIXED_NOW = Date.UTC(2026, 8, 17, 12, 0, 0); // 2026-09-17T12:00:00.000Z
-const T_SECONDS = Math.floor(FIXED_NOW / 1000);
 const DAY = 86_400_000;
 
 const SECRET = "test-unipile-webhook-secret";
@@ -80,48 +81,30 @@ afterEach(() => {
 });
 
 // ---------------------------------------------------------------------------
-// Signing. Deliberately reimplemented here, independently of http.ts's own
-// `hmacSha256Hex` — importing that would make this a tautology against the
-// very implementation under test.
+// Delivery helpers. No signing: v1 carries no HMAC, so authentication is a
+// plain header comparison, not a computed value — there is nothing to
+// "reimplement independently" here the way a signature recipe would need.
 // ---------------------------------------------------------------------------
 
-async function hmacHex(secret: string, message: string): Promise<string> {
-  const key = await crypto.subtle.importKey(
-    "raw",
-    new TextEncoder().encode(secret),
-    { name: "HMAC", hash: "SHA-256" },
-    false,
-    ["sign"],
-  );
-  const signature = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(message));
-  return Array.from(new Uint8Array(signature))
-    .map((byte) => byte.toString(16).padStart(2, "0"))
-    .join("");
-}
-
-async function sign(raw: string, secret: string, tSeconds: number): Promise<string> {
-  const v0 = await hmacHex(secret, `${tSeconds}.${raw}`);
-  return `t=${tSeconds},v0=${v0}`;
-}
-
 /** Posts `raw` to `/unipile` with `headerValue` as the literal
- * `unipile-signature` header. `undefined` omits the header entirely — the
+ * `x-nairon-webhook-secret` header, or under `headerName` when given (for
+ * the wrong-header-name test). `undefined` omits the header entirely — the
  * "missing header" case is not the same as an empty string. */
-async function deliverRaw(t: T, raw: string, headerValue: string | undefined): Promise<Response> {
+async function deliverRaw(
+  t: T,
+  raw: string,
+  headerValue: string | undefined,
+  headerName: string = WEBHOOK_SECRET_HEADER,
+): Promise<Response> {
   const headers: Record<string, string> = {};
-  if (headerValue !== undefined) headers[SIGNATURE_HEADER] = headerValue;
+  if (headerValue !== undefined) headers[headerName] = headerValue;
   return t.fetch(WEBHOOK_PATH, { method: "POST", headers, body: raw });
 }
 
-/** Posts `raw`, correctly signed with `secret`/`tSeconds` (defaulting to the
- * frozen clock and the stubbed secret — the "everything is fine" case). */
-async function deliverSigned(
-  t: T,
-  raw: string,
-  secret: string = SECRET,
-  tSeconds: number = T_SECONDS,
-): Promise<Response> {
-  return deliverRaw(t, raw, await sign(raw, secret, tSeconds));
+/** Posts `raw` with the correct shared-secret header (defaulting to the
+ * stubbed secret — the "everything is fine" case). */
+async function deliverAuthed(t: T, raw: string, secret: string = SECRET): Promise<Response> {
+  return deliverRaw(t, raw, secret);
 }
 
 // ---------------------------------------------------------------------------
@@ -288,11 +271,11 @@ async function seedSeat(t: T, overrides: Record<string, unknown> = {}): Promise<
 // ===========================================================================
 
 describe("A. transport", () => {
-  test("a correctly signed relation_new.json fixture returns 202 and inserts exactly one receipt", async () => {
+  test("a correctly authenticated relation_new.json fixture returns 202 and inserts exactly one receipt", async () => {
     const t = newT();
     await seedSeat(t);
 
-    const res = await deliverSigned(t, relationNew);
+    const res = await deliverAuthed(t, relationNew);
     expect(res.status).toBe(202);
 
     const receipts = await t.run((ctx) => ctx.db.query("webhookReceipts").collect());
@@ -302,13 +285,26 @@ describe("A. transport", () => {
     expect(receipts[0].accountId).toBe("acc-1");
   });
 
+  test("a duplicate delivery of the same fixture, correctly authenticated, is 200 not 202", async () => {
+    const t = newT();
+    await seedSeat(t);
+
+    const res1 = await deliverAuthed(t, relationNew);
+    const res2 = await deliverAuthed(t, relationNew);
+    expect(res1.status).toBe(202);
+    expect(res2.status).toBe(200);
+
+    const receipts = await t.run((ctx) => ctx.db.query("webhookReceipts").collect());
+    expect(receipts).toHaveLength(1);
+  });
+
   test("GET /unipile is 404", async () => {
     const t = newT();
     const res = await t.fetch(WEBHOOK_PATH, { method: "GET" });
     expect(res.status).toBe(404);
   });
 
-  test("missing unipile-signature header returns 401 and writes nothing", async () => {
+  test("a MISSING x-nairon-webhook-secret header returns 401 and writes nothing", async () => {
     const t = newT();
     const seatId = await seedSeat(t);
     const seatBefore = await t.run((ctx) => ctx.db.get("seats", seatId));
@@ -318,71 +314,62 @@ describe("A. transport", () => {
     await expectNoWebhookState(t, seatId, seatBefore);
   });
 
-  const V0_ZEROS = "0".repeat(64);
-  const MALFORMED_HEADERS: Array<[string, string]> = [
-    ["one part (no v0)", `t=${T_SECONDS}`],
-    ["wrong keys", `sig=deadbeef,ts=${T_SECONDS}`],
-    ["non-digit t", `t=notanumber,v0=${V0_ZEROS}`],
-    ["non-hex v0 (correct length)", `t=${T_SECONDS},v0=${"g".repeat(64)}`],
-    ["wrong-length v0 (valid hex, too short)", `t=${T_SECONDS},v0=abcd`],
-  ];
-
-  describe.each(MALFORMED_HEADERS)("a malformed unipile-signature header: %s", (_name, header) => {
-    test("returns 401 and writes nothing", async () => {
-      const t = newT();
-      const seatId = await seedSeat(t);
-      const seatBefore = await t.run((ctx) => ctx.db.get("seats", seatId));
-
-      const res = await deliverRaw(t, relationNew, header);
-      expect(res.status).toBe(401);
-      await expectNoWebhookState(t, seatId, seatBefore);
-    });
-  });
-
-  test("a signature over the re-serialised body returns 401 when the original bytes are posted", async () => {
+  test("a WRONG x-nairon-webhook-secret header returns 401 and writes nothing", async () => {
     const t = newT();
     const seatId = await seedSeat(t);
     const seatBefore = await t.run((ctx) => ctx.db.get("seats", seatId));
 
-    const reserialised = JSON.stringify(JSON.parse(relationNew));
-    // The fixture is pretty-printed with a trailing newline; canonical
-    // JSON.stringify output is neither — if this ever failed, the whole
-    // premise of the test (the two byte-strings must actually differ)
-    // would be silently void.
-    expect(reserialised).not.toBe(relationNew);
-    const header = await sign(reserialised, SECRET, T_SECONDS);
-
-    const res = await deliverRaw(t, relationNew, header); // POST the ORIGINAL bytes
+    const res = await deliverAuthed(t, relationNew, "a-completely-different-secret");
     expect(res.status).toBe(401);
     await expectNoWebhookState(t, seatId, seatBefore);
   });
 
-  test("a signature made with a different secret returns 401", async () => {
+  test("a header that is a PREFIX of the secret returns 401 (guards a length short-circuit)", async () => {
     const t = newT();
     const seatId = await seedSeat(t);
     const seatBefore = await t.run((ctx) => ctx.db.get("seats", seatId));
 
-    const header = await sign(relationNew, "a-completely-different-secret", T_SECONDS);
-    const res = await deliverRaw(t, relationNew, header);
+    // If constantTimeEqual's length check ever became the WHOLE comparison
+    // (rather than just an early-out before a real compare), a same-length
+    // prefix-padded value could slip through. This proves it does not: a
+    // strict prefix is a different length and still 401s.
+    const res = await deliverAuthed(t, relationNew, SECRET.slice(0, SECRET.length - 1));
     expect(res.status).toBe(401);
     await expectNoWebhookState(t, seatId, seatBefore);
   });
 
-  const TIMESTAMP_OFFSETS: Array<[string, number]> = [
-    [`${SIGNATURE_MAX_AGE_SECONDS + 1} seconds old`, -(SIGNATURE_MAX_AGE_SECONDS + 1)],
-    [`${SIGNATURE_MAX_AGE_SECONDS + 1} seconds in the future`, SIGNATURE_MAX_AGE_SECONDS + 1],
-  ];
+  test("a header differing from the secret by exactly one byte returns 401", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    const seatBefore = await t.run((ctx) => ctx.db.get("seats", seatId));
 
-  describe.each(TIMESTAMP_OFFSETS)("a timestamp %s", (_name, offsetSeconds) => {
-    test("returns 401 and writes nothing", async () => {
-      const t = newT();
-      const seatId = await seedSeat(t);
-      const seatBefore = await t.run((ctx) => ctx.db.get("seats", seatId));
+    const flipped = SECRET.slice(0, -1) + (SECRET.at(-1) === "x" ? "y" : "x");
+    expect(flipped.length).toBe(SECRET.length);
+    expect(flipped).not.toBe(SECRET);
 
-      const res = await deliverSigned(t, relationNew, SECRET, T_SECONDS + offsetSeconds);
-      expect(res.status).toBe(401);
-      await expectNoWebhookState(t, seatId, seatBefore);
-    });
+    const res = await deliverAuthed(t, relationNew, flipped);
+    expect(res.status).toBe(401);
+    await expectNoWebhookState(t, seatId, seatBefore);
+  });
+
+  test("an EMPTY-STRING header returns 401 and writes nothing", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    const seatBefore = await t.run((ctx) => ctx.db.get("seats", seatId));
+
+    const res = await deliverRaw(t, relationNew, "");
+    expect(res.status).toBe(401);
+    await expectNoWebhookState(t, seatId, seatBefore);
+  });
+
+  test("the correct secret under the WRONG HEADER NAME returns 401 and writes nothing", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    const seatBefore = await t.run((ctx) => ctx.db.get("seats", seatId));
+
+    const res = await deliverRaw(t, relationNew, SECRET, "x-not-the-right-header");
+    expect(res.status).toBe(401);
+    await expectNoWebhookState(t, seatId, seatBefore);
   });
 
   test("a body over MAX_RAW_BYTES returns 400 and writes nothing", async () => {
@@ -390,22 +377,22 @@ describe("A. transport", () => {
     const seatId = await seedSeat(t);
     const seatBefore = await t.run((ctx) => ctx.db.get("seats", seatId));
 
-    // The size gate runs before signature parsing (http.ts step 3), so no
+    // The size gate runs before the header check (http.ts step 3), so no
     // header is needed to isolate this path from the transport's other
-    // checks — an oversized body is refused before any crypto runs.
+    // checks — an oversized body is refused before anything else runs.
     const oversized = "x".repeat(MAX_RAW_BYTES + 1);
     const res = await t.fetch(WEBHOOK_PATH, { method: "POST", body: oversized });
     expect(res.status).toBe(400);
     await expectNoWebhookState(t, seatId, seatBefore);
   });
 
-  test("a non-JSON body, correctly signed, returns 400 and writes nothing", async () => {
+  test("a non-JSON body, correctly authenticated, returns 400 and writes nothing", async () => {
     const t = newT();
     const seatId = await seedSeat(t);
     const seatBefore = await t.run((ctx) => ctx.db.get("seats", seatId));
 
     const raw = "not json at all {{{";
-    const res = await deliverSigned(t, raw);
+    const res = await deliverAuthed(t, raw);
     expect(res.status).toBe(400);
     await expectNoWebhookState(t, seatId, seatBefore);
   });
@@ -420,7 +407,7 @@ describe("A. transport", () => {
       delete mutated[field];
       const raw = JSON.stringify(mutated);
 
-      const res = await deliverSigned(t, raw);
+      const res = await deliverAuthed(t, raw);
       expect(res.status).toBe(400);
       await expectNoWebhookState(t, seatId, seatBefore);
     });
@@ -432,13 +419,13 @@ describe("A. transport", () => {
 // ===========================================================================
 
 describe("B. dedupe and deferral", () => {
-  test("the same signed fixture delivered three times: 202, 200, 200; one receipt; one events:process; one state change; two events:duplicate runs", async () => {
+  test("the same authenticated fixture delivered three times: 202, 200, 200; one receipt; one events:process; one state change; two events:duplicate runs", async () => {
     const t = newT();
     await seedSeat(t);
 
-    const res1 = await deliverSigned(t, relationNew);
-    const res2 = await deliverSigned(t, relationNew);
-    const res3 = await deliverSigned(t, relationNew);
+    const res1 = await deliverAuthed(t, relationNew);
+    const res2 = await deliverAuthed(t, relationNew);
+    const res3 = await deliverAuthed(t, relationNew);
     expect([res1.status, res2.status, res3.status]).toEqual([202, 200, 200]);
 
     await t.finishAllScheduledFunctions(vi.runAllTimers);
@@ -471,8 +458,8 @@ describe("C. no re-trigger", () => {
     const t = newT();
     await seedSeat(t);
 
-    await deliverSigned(t, relationNew);
-    await deliverSigned(t, relationNew);
+    await deliverAuthed(t, relationNew);
+    await deliverAuthed(t, relationNew);
     await t.finishAllScheduledFunctions(vi.runAllTimers);
 
     const scheduled = await t.run((ctx) => ctx.db.system.query("_scheduled_functions").take(50));
@@ -484,10 +471,10 @@ describe("C. no re-trigger", () => {
 });
 
 // ===========================================================================
-// D. Exception past the signature check still 2xx
+// D. Exception past the auth check still 2xx
 // ===========================================================================
 
-describe("D. exception past the signature check still 2xx", () => {
+describe("D. exception past the auth check still 2xx", () => {
   test("two webhookReceipts rows sharing one eventId make .unique() throw; the response is still 2xx; no partial state", async () => {
     const t = newT();
     await seedSeat(t);
@@ -498,7 +485,7 @@ describe("D. exception past the signature check still 2xx", () => {
       await ctx.db.insert("webhookReceipts", webhookReceiptDoc({ eventId, receivedAt: FIXED_NOW - 500 }));
     });
 
-    const res = await deliverSigned(t, relationNew);
+    const res = await deliverAuthed(t, relationNew);
     expect(res.status).toBe(202);
 
     const receipts = await t.run((ctx) => ctx.db.query("webhookReceipts").collect());
@@ -532,7 +519,7 @@ describe("E. F4 ordering, both directions, driven through t.fetch", () => {
     await t.run((ctx) => ctx.db.insert("messages", priorMessageDoc(seatId, CHAT_ID, enrollmentId)));
     const enrollmentBefore = await t.run((ctx) => ctx.db.get("enrollments", enrollmentId));
 
-    const res = await deliverSigned(t, messageNewOutboundUnmatched);
+    const res = await deliverAuthed(t, messageNewOutboundUnmatched);
     expect(res.status).toBe(202);
     await t.finishAllScheduledFunctions(vi.runAllTimers);
 
@@ -572,7 +559,7 @@ describe("E. F4 ordering, both directions, driven through t.fetch", () => {
     );
     await t.run((ctx) => ctx.db.insert("messages", priorMessageDoc(seatId, CHAT_ID, enrollmentId)));
 
-    const res = await deliverSigned(t, messageNewOutboundUnmatched);
+    const res = await deliverAuthed(t, messageNewOutboundUnmatched);
     expect(res.status).toBe(202);
     await t.finishAllScheduledFunctions(vi.runAllTimers);
 
@@ -608,7 +595,7 @@ describe("F. the invitation echo", () => {
       ctx.db.insert("messages", priorMessageDoc(seatId, chatId, enrollmentId, { messageId: "msg-prior-invite-0001" })),
     );
 
-    const res = await deliverSigned(t, messageNewInvitationEcho);
+    const res = await deliverAuthed(t, messageNewInvitationEcho);
     expect(res.status).toBe(202);
     await t.finishAllScheduledFunctions(vi.runAllTimers);
 
@@ -712,10 +699,10 @@ describe("G. the router shape and the F9 guard", () => {
     expect(res.status).toBe(404);
   });
 
-  test("POST /unipile with a valid signature and NO x-engine-key -> 202 (the webhook holds no secret of ours)", async () => {
+  test("POST /unipile with a valid shared secret and NO x-engine-key -> 202 (the webhook holds no facade secret)", async () => {
     const t = newT();
     await seedSeat(t);
-    const res = await deliverSigned(t, relationNew); // no x-engine-key header set at all
+    const res = await deliverAuthed(t, relationNew); // no x-engine-key header set at all
     expect(res.status).toBe(202);
   });
 });
@@ -725,12 +712,12 @@ describe("G. the router shape and the F9 guard", () => {
 // ===========================================================================
 
 describe("H. envelope-alias pin", () => {
-  test("envelope_alias_event_id.json (event_id/event instead of id/type), correctly signed, returns 400", async () => {
+  test("envelope_alias_event_id.json (event_id/event instead of id/type), correctly authenticated, returns 400", async () => {
     const t = newT();
     const seatId = await seedSeat(t);
     const seatBefore = await t.run((ctx) => ctx.db.get("seats", seatId));
 
-    const res = await deliverSigned(t, envelopeAliasEventId);
+    const res = await deliverAuthed(t, envelopeAliasEventId);
     expect(res.status).toBe(400);
     await expectNoWebhookState(t, seatId, seatBefore);
   });
@@ -747,7 +734,7 @@ describe("I. inbound reply: source inbound, and the three-delivery dedupe", () =
     const t = newT();
     await seedSeat(t);
 
-    const res = await deliverSigned(t, messageNewInboundReply);
+    const res = await deliverAuthed(t, messageNewInboundReply);
     expect(res.status).toBe(202);
     await t.finishAllScheduledFunctions(vi.runAllTimers);
 
@@ -764,13 +751,13 @@ describe("I. inbound reply: source inbound, and the three-delivery dedupe", () =
     expect(messages[0].providerId).toBe("ACoAAA-provider-1"); // the join key
   });
 
-  test("the same signed message.new fixture delivered three times: 202, 200, 200; one messages row; two events:duplicate runs", async () => {
+  test("the same authenticated message.new fixture delivered three times: 202, 200, 200; one messages row; two events:duplicate runs", async () => {
     const t = newT();
     await seedSeat(t);
 
-    const res1 = await deliverSigned(t, messageNewInboundReply);
-    const res2 = await deliverSigned(t, messageNewInboundReply);
-    const res3 = await deliverSigned(t, messageNewInboundReply);
+    const res1 = await deliverAuthed(t, messageNewInboundReply);
+    const res2 = await deliverAuthed(t, messageNewInboundReply);
+    const res3 = await deliverAuthed(t, messageNewInboundReply);
     expect([res1.status, res2.status, res3.status]).toEqual([202, 200, 200]);
     await t.finishAllScheduledFunctions(vi.runAllTimers);
 
@@ -819,7 +806,7 @@ describe("J. record-before-webhook against a dedicated 'ours' fixture", () => {
     );
     await t.run((ctx) => ctx.db.insert("messages", priorMessageDoc(seatId, chatId, enrollmentId)));
 
-    const res = await deliverSigned(t, messageNewOutboundOurs);
+    const res = await deliverAuthed(t, messageNewOutboundOurs);
     expect(res.status).toBe(202);
     await t.finishAllScheduledFunctions(vi.runAllTimers);
 
@@ -849,7 +836,7 @@ describe("K. v1 alias narrowing and the is_sender fallback", () => {
     const t = newT();
     await seedSeat(t);
 
-    const res = await deliverSigned(t, messageNewV1Aliases);
+    const res = await deliverAuthed(t, messageNewV1Aliases);
     expect(res.status).toBe(202);
     await t.finishAllScheduledFunctions(vi.runAllTimers);
 
@@ -890,7 +877,7 @@ describe("L. a v2 Message with no message_type field", () => {
     const t = newT();
     await seedSeat(t);
 
-    const res = await deliverSigned(t, messageNewNoMessageType);
+    const res = await deliverAuthed(t, messageNewNoMessageType);
     expect(res.status).toBe(202);
     await t.finishAllScheduledFunctions(vi.runAllTimers);
 
@@ -921,7 +908,7 @@ describe("M. account.status.disconnected halts the seat", () => {
     const t = newT();
     const seatId = await seedSeat(t, { unipileStatus: "running", governState: "active", paused: false });
 
-    const res = await deliverSigned(t, accountStatusDisconnected);
+    const res = await deliverAuthed(t, accountStatusDisconnected);
     expect(res.status).toBe(202);
     await t.finishAllScheduledFunctions(vi.runAllTimers);
 
@@ -955,7 +942,7 @@ describe("N. account.status.errored (proxy) engine-pauses the seat and preserves
     const t = newT();
     const seatId = await seedSeat(t, { unipileStatus: "running", governState: "active", paused: false });
 
-    const res = await deliverSigned(t, accountStatusErroredProxy);
+    const res = await deliverAuthed(t, accountStatusErroredProxy);
     expect(res.status).toBe(202);
     await t.finishAllScheduledFunctions(vi.runAllTimers);
 
@@ -999,7 +986,7 @@ describe("O. account.status.running auto-recovers an engine pause but never a ki
       paused: false,
     });
 
-    const res = await deliverSigned(t, accountStatusRunning);
+    const res = await deliverAuthed(t, accountStatusRunning);
     expect(res.status).toBe(202);
     await t.finishAllScheduledFunctions(vi.runAllTimers);
 
@@ -1030,7 +1017,7 @@ describe("O. account.status.running auto-recovers an engine pause but never a ki
       }),
     );
 
-    const res = await deliverSigned(t, accountStatusRunning);
+    const res = await deliverAuthed(t, accountStatusRunning);
     expect(res.status).toBe(202);
     await t.finishAllScheduledFunctions(vi.runAllTimers);
 
@@ -1064,7 +1051,7 @@ describe("O2. a stale out-of-order account.status delivery does not clobber a fr
 
     // "running" lands first (its own created_at is LATER than
     // disconnected's, matching what the fixtures encode).
-    const runningRes = await deliverSigned(t, accountStatusRunning);
+    const runningRes = await deliverAuthed(t, accountStatusRunning);
     expect(runningRes.status).toBe(202);
     await t.finishAllScheduledFunctions(vi.runAllTimers);
 
@@ -1073,7 +1060,7 @@ describe("O2. a stale out-of-order account.status delivery does not clobber a fr
     expect(afterRunning?.healthCheckedAt).toBeDefined();
 
     // The delayed retry of an EARLIER "disconnected" now arrives.
-    const disconnectedRes = await deliverSigned(t, accountStatusDisconnected);
+    const disconnectedRes = await deliverAuthed(t, accountStatusDisconnected);
     expect(disconnectedRes.status).toBe(202);
     await t.finishAllScheduledFunctions(vi.runAllTimers);
 
@@ -1101,7 +1088,7 @@ describe("P. account.locked sets isLocked with no pause", () => {
     const t = newT();
     const seatId = await seedSeat(t, { isLocked: false, paused: false });
 
-    const res = await deliverSigned(t, accountLocked);
+    const res = await deliverAuthed(t, accountLocked);
     expect(res.status).toBe(202);
     await t.finishAllScheduledFunctions(vi.runAllTimers);
 
@@ -1124,7 +1111,7 @@ describe("Q. account.unlocked is not a kill-switch clear", () => {
     const t = newT();
     const seatId = await seedSeat(t, { isLocked: true, paused: true, pauseReason: "human:kill_switch" });
 
-    const res = await deliverSigned(t, accountUnlocked);
+    const res = await deliverAuthed(t, accountUnlocked);
     expect(res.status).toBe(202);
     await t.finishAllScheduledFunctions(vi.runAllTimers);
 
@@ -1146,7 +1133,7 @@ describe("R. an account_id matching no seat", () => {
     const seatId = await seedSeat(t); // seeded seat is "acc-1", the fixture is "acc-nobody"
     const seatBefore = await t.run((ctx) => ctx.db.get("seats", seatId));
 
-    const res = await deliverSigned(t, unknownAccount);
+    const res = await deliverAuthed(t, unknownAccount);
     expect(res.status).toBe(202); // still 2xx: a redelivery must still dedupe
     await t.finishAllScheduledFunctions(vi.runAllTimers);
 
@@ -1179,7 +1166,7 @@ describe("S. an unhandled but valid v2 event type", () => {
     const t = newT();
     await seedSeat(t);
 
-    const res = await deliverSigned(t, unhandledType);
+    const res = await deliverAuthed(t, unhandledType);
     expect(res.status).toBe(202);
     await t.finishAllScheduledFunctions(vi.runAllTimers);
 
@@ -1209,7 +1196,7 @@ describe("T. a valid-JSON envelope missing id", () => {
     const seatId = await seedSeat(t);
     const seatBefore = await t.run((ctx) => ctx.db.get("seats", seatId));
 
-    const res = await deliverSigned(t, malformedEnvelope);
+    const res = await deliverAuthed(t, malformedEnvelope);
     expect(res.status).toBe(400);
     await expectNoWebhookState(t, seatId, seatBefore);
   });
@@ -1220,12 +1207,12 @@ describe("T. a valid-JSON envelope missing id", () => {
 // ===========================================================================
 
 describe("U. a plain-text, non-JSON body", () => {
-  test("correctly signed over its own bytes, returns 400 and writes nothing", async () => {
+  test("correctly authenticated, returns 400 and writes nothing", async () => {
     const t = newT();
     const seatId = await seedSeat(t);
     const seatBefore = await t.run((ctx) => ctx.db.get("seats", seatId));
 
-    const res = await deliverSigned(t, notJsonTxt);
+    const res = await deliverAuthed(t, notJsonTxt);
     expect(res.status).toBe(400);
     await expectNoWebhookState(t, seatId, seatBefore);
   });
@@ -1233,7 +1220,7 @@ describe("U. a plain-text, non-JSON body", () => {
 
 // ===========================================================================
 // V. oversize_body.json — a body over MAX_RAW_BYTES. The pre-crypto 400: no
-// signature is needed to reach it, because the size gate runs first.
+// header is needed to reach it, because the size gate runs first.
 // ===========================================================================
 
 describe("V. a body over MAX_RAW_BYTES", () => {

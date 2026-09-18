@@ -1,0 +1,34 @@
+{
+  "_source": "inferred",
+  "_captured": "2026-09-18",
+  "_reference": "https://developer.unipile.com/reference/webhookscontroller_listwebhooks.md",
+  "_note": "webhooks_list.json (real) is an empty registration list -- the workspace had zero webhooks registered when WPU3b ran. WPU3c's ingress needs a populated GET /webhooks response to test that listWebhooks() (or whatever U2 names it) parses a real registration, including the 'headers' array (custom HTTP headers on the registration -- the field the shared-secret verification design reads) confirmed present on POST /webhooks's own schema (webhookscontroller_createwebhook.md, fetched live 2026-09-18): request_url, source, name, format, account_ids, enabled, headers ({key, value} pairs), events, data. Every field here is named by that reference; the specific values (id, url, secret header name) are invented, never a real registration.",
+  "status": 200,
+  "headers": {},
+  "body": {
+    "object": "WebhookList",
+    "items": [
+      {
+        "object": "Webhook",
+        "id": "<inferred:webhook-id>",
+        "name": "nairon-gtm-hub",
+        "request_url": "<inferred:https://example.invalid/unipile-webhook>",
+        "source": "messaging",
+        "format": "json",
+        "enabled": true,
+        "account_ids": [],
+        "headers": [
+          {
+            "key": "X-Nairon-Webhook-Secret",
+            "value": "<redacted>"
+          }
+        ],
+        "events": [
+          "message_received"
+        ],
+        "data": []
+      }
+    ],
+    "cursor": null
+  }
+}

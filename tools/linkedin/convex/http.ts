@@ -1,13 +1,15 @@
 // convex/http.ts — the webhook ingress and the ten guarded facade stubs
 // (WPU6, PRD §3.5 "The webhook path", §3.2 "Components and the Python/Convex
-// boundary", note 08 §3.1-3.9 & §9.3, review F9).
+// boundary", note 08 §3.1-3.9 & §9.3, review F9; re-cut to Unipile v1 by
+// WPU3c U4, decisions.md 2026-09-18 14:20 "Wire contract is Unipile v1").
 //
 // TWO THINGS LIVE IN THIS FILE AND NOTHING ELSE.
 //
-// 1. `POST /unipile` — Unipile's own webhook, verified on raw bytes against
-//    UNIPILE_WEBHOOK_SECRET's HMAC. It carries NO `x-engine-key`: Unipile
-//    signs its own deliveries and this route holds no secret of ours (PRD
-//    §3.2, "A refinement of note 08 §9.6, flagged" — note 08 counted
+// 1. `POST /unipile` — Unipile's own webhook, authenticated by a
+//    shared-secret header WE set on the registration, because v1 deliveries
+//    are unsigned. It carries NO `x-engine-key`: this route holds no secret
+//    of ours in that sense — the secret it does hold is `WEBHOOK_SECRET_HEADER`
+//    (PRD §3.2, "A refinement of note 08 §9.6, flagged" — note 08 counted
 //    `/unipile` among the five facade routes; this PRD separates them).
 // 2. Ten guarded 501 stubs, one per PRD §3.2's method-to-endpoint contract
 //    row, so the router's shape exists and is assertable before WPU9 fills
@@ -22,6 +24,28 @@
 // ever added to this file may reach a control verb, a seat pause, a halt,
 // a release or a deploy. A future package that wants to expose one of those
 // through `x-engine-key` is wrong, not this comment.
+//
+// WHY NO HMAC. Unipile v1 webhook deliveries carry no signature and no
+// secret field anywhere in the wire format (the v1 webhook reference
+// documents none). What v1 does offer is `headers`, an optional array of
+// `{key, value}` pairs on `POST /webhooks` that Unipile attaches to every
+// delivery it makes. `createWebhook` (U2's, unipile.ts) is BUILT to carry
+// one such header, named by `WEBHOOK_SECRET_HEADER` below, in its
+// `headers` arg — but nothing in this codebase calls it yet: grep finds no
+// production call site anywhere outside `unipile.test.ts`. That
+// registration call is a gap outside this file's scope (no file that could
+// hold a one-time setup/deploy call site is in this unit's allowed list),
+// tracked here so a later reader does not assume the header is actually
+// arriving: until something calls `createWebhook` against the real
+// tenant, no Unipile subscription carries this header and every real
+// delivery 401s below. This route verifies the header, once registration
+// exists, constant-time against `env.UNIPILE_WEBHOOK_SECRET`. There is
+// no per-delivery timestamp in v1, so there is nothing to bind a replay
+// window to — and none is needed: dedupe on `webhookReceipts.eventId`
+// already makes a replayed delivery a no-op, and the poll-first rule
+// (invariant I16) means a webhook can only ever accelerate state the poll
+// would reach anyway. The former HMAC path (a v2 assumption) is REMOVED,
+// not left dead — there is no signature to verify against v1's wire format.
 //
 // WHAT THIS FILE IS NOT. No `"use node"`: Web Crypto and `fetch` are both in
 // the default Convex runtime (note 08 §3.9, §4.3), and an httpAction may not
@@ -39,38 +63,25 @@ import { httpAction, env } from "./_generated/server";
 // ---------------------------------------------------------------------------
 
 export const WEBHOOK_PATH = "/unipile";
-export const SIGNATURE_HEADER = "unipile-signature";
-export const SIGNATURE_MAX_AGE_SECONDS = 300;
+
+/**
+ * The header name our own webhook registration sets, and the one this route
+ * verifies. Lowercase, chosen by us — v1 lets the registrant pick the header
+ * name freely via `createWebhook`'s `headers: [{key, value}]` array (U2's
+ * registration method). The two are a matched pair: this constant here and
+ * the header set at registration time must always agree. Change one without
+ * the other and every delivery starts 401-ing.
+ */
+export const WEBHOOK_SECRET_HEADER = "x-nairon-webhook-secret";
+
 // A Unipile event is kilobytes (note 08 §3.3); a larger body is refused
 // before any crypto runs.
 export const MAX_RAW_BYTES = 128 * 1024;
 export const ENGINE_KEY_HEADER = "x-engine-key";
 
 // ---------------------------------------------------------------------------
-// Signature parsing, constant-time compare, and the HMAC itself.
+// Constant-time compare.
 // ---------------------------------------------------------------------------
-
-/**
- * Parses `unipile-signature: t=<unix>,v0=<hex>`. Anything that does not
- * match exactly returns null: two comma-separated parts, keys `t` then `v0`
- * in that order, `t` a 1-19 digit decimal string, `v0` a 64-character hex
- * string. `t` is kept as the literal string it arrived as — it is what the
- * HMAC message is built from, and re-formatting it through a number would
- * risk disagreeing with the bytes Unipile signed. `v0` is lowercased.
- */
-export function parseUnipileSignature(header: string | null): { t: string; v0: string } | null {
-  if (header === null) return null;
-  const parts = header.split(",");
-  if (parts.length !== 2) return null;
-  const tMatch = parts[0].match(/^t=(.+)$/);
-  const v0Match = parts[1].match(/^v0=(.+)$/);
-  if (!tMatch || !v0Match) return null;
-  const t = tMatch[1];
-  const v0 = v0Match[1];
-  if (!/^\d{1,19}$/.test(t)) return null;
-  if (!/^[0-9a-fA-F]{64}$/.test(v0)) return null;
-  return { t, v0: v0.toLowerCase() };
-}
 
 /**
  * Hand-written because `node:crypto`'s `timingSafeEqual` is not in the
@@ -87,21 +98,6 @@ export function constantTimeEqual(a: string, b: string): boolean {
     diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
   }
   return diff === 0;
-}
-
-/** `crypto.subtle` HMAC-SHA256 over `message`, hex-encoded lowercase. */
-export async function hmacSha256Hex(secret: string, message: string): Promise<string> {
-  const key = await crypto.subtle.importKey(
-    "raw",
-    new TextEncoder().encode(secret),
-    { name: "HMAC", hash: "SHA-256" },
-    false,
-    ["sign"],
-  );
-  const signature = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(message));
-  return Array.from(new Uint8Array(signature))
-    .map((byte) => byte.toString(16).padStart(2, "0"))
-    .join("");
 }
 
 // ---------------------------------------------------------------------------
@@ -155,11 +151,12 @@ http.route({
     const receivedAt = Date.now();
 
     // Step 2. Raw bytes first, always. `request.json()` must never appear
-    // in this file: with `raw` feeding both the HMAC and the parser there
-    // is no second serialisation to disagree with the bytes Unipile signed.
+    // in this file: with `raw` feeding both the auth check and the parser
+    // there is no second serialisation to disagree with the bytes Unipile
+    // sent.
     const raw = await request.text();
 
-    // Step 3. The size gate runs before any crypto.
+    // Step 3. The size gate runs before anything else.
     if (new TextEncoder().encode(raw).byteLength > MAX_RAW_BYTES) {
       logDelivery({
         reason: "envelope_rejected",
@@ -172,9 +169,15 @@ http.route({
       return new Response("too_large", { status: 400 });
     }
 
-    // Step 4. Parse the signature header.
-    const sig = parseUnipileSignature(request.headers.get(SIGNATURE_HEADER));
-    if (!sig) {
+    // Step 4. Read the shared-secret header. A missing, empty, or
+    // non-matching value is a 401 and NOTHING is written. `events:bad_signature`
+    // is reused verbatim here (not renamed to something like
+    // `events:bad_secret`): reasons.ts is the closed source-of-truth mirror
+    // shared with the Python side and is not in this unit's allowed file
+    // list, so the existing code stands in for "the shared-secret compare
+    // failed" exactly as it used to stand in for "the HMAC compare failed".
+    const header = request.headers.get(WEBHOOK_SECRET_HEADER);
+    if (!header) {
       logDelivery({
         reason: "events:bad_signature",
         outcome: "rejected",
@@ -186,22 +189,10 @@ http.route({
       return new Response("unauthorized", { status: 401 });
     }
 
-    // Step 5. Absolute value, so a future-dated timestamp is refused too.
-    if (Math.abs(Math.floor(receivedAt / 1000) - Number(sig.t)) > SIGNATURE_MAX_AGE_SECONDS) {
-      logDelivery({
-        reason: "events:bad_signature",
-        outcome: "rejected",
-        eventId: null,
-        type: null,
-        accountId: null,
-        latencyMs: Date.now() - receivedAt,
-      });
-      return new Response("stale", { status: 401 });
-    }
-
-    // Step 6. A bad signature is a 401 and NOTHING is written.
-    const expected = await hmacSha256Hex(env.UNIPILE_WEBHOOK_SECRET, `${sig.t}.${raw}`);
-    if (!constantTimeEqual(expected, sig.v0)) {
+    // Step 5. Constant-time compare — never `===`, and the length check
+    // inside `constantTimeEqual` never short-circuits before comparing at
+    // least one full equal-length pair when lengths do match.
+    if (!constantTimeEqual(header, env.UNIPILE_WEBHOOK_SECRET)) {
       logDelivery({
         reason: "events:bad_signature",
         outcome: "rejected",
@@ -213,7 +204,7 @@ http.route({
       return new Response("invalid", { status: 401 });
     }
 
-    // Step 7. Parse and narrow. Anything that fails is a 400 and nothing is
+    // Step 6. Parse and narrow. Anything that fails is a 400 and nothing is
     // written.
     let parsed: unknown;
     try {
@@ -242,9 +233,9 @@ http.route({
       return new Response("invalid", { status: 400 });
     }
 
-    // Step 8. The one write. A handler exception past the signature check
-    // still returns 2xx: a retry cannot help, and invariant I16 makes a
-    // lost event safe because the poll is the source of truth.
+    // Step 7. The one write. A handler exception past the auth check still
+    // returns 2xx: a retry cannot help, and invariant I16 makes a lost
+    // event safe because the poll is the source of truth.
     try {
       const r = await ctx.runMutation(RECEIVE_REF, {
         eventId: envelope.eventId,

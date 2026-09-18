@@ -2,7 +2,7 @@
   "_source": "live",
   "_captured": "2026-09-18",
   "_call": "GET /api/v2/accounts",
-  "_note": "Probe of the codebase's assumed API_PREFIX ('/api/v2', see convex/unipile.ts). Sanitised: nothing to strip, this is a generic Nest.js 404, not an RFC7807 body.",
+  "_note": "Probe of the codebase's assumed API_PREFIX ('/api/v2', see convex/unipile.ts). Sanitised: nothing to strip, this is a generic Nest.js 404, not an RFC7807 body. HISTORICAL EVIDENCE for the abandoned /api/v2 prefix hypothesis (decisions.md 2026-09-18 14:20, 'Wire contract is Unipile v1'): the tenant is v1-only, /api/v2 is a separate beta API our key cannot reach at all, and this fixture is referenced by no test. Kept in place, not deleted, because it is the pinned evidence that closed the v2 question — WPU3c does not copy it into fake/.",
   "status": 404,
   "headers": {},
   "body": {

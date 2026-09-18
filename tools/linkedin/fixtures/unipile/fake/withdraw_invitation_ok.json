@@ -1,0 +1,11 @@
+{
+  "_source": "inferred",
+  "_captured": "2026-09-18",
+  "_reference": "https://developer.unipile.com/reference/userscontroller_cancelinvitation.md",
+  "_note": "DELETE /users/invite/sent/{id} was never exercised live: decisions.md 2026-09-18 13:15 records 'withdraw-only target: none' and the WPU3b probe's withdrawal row stayed probe:not_allowlisted both runs (no colleague account named to withdraw from). The reference documents the response as {\"object\": \"InvitationCanceled\"} with no id of its own; this is that exact documented shape, never observed live.",
+  "status": 200,
+  "headers": {},
+  "body": {
+    "object": "InvitationCanceled"
+  }
+}

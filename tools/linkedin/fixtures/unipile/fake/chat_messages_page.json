@@ -1,0 +1,60 @@
+{
+  "_source": "live-probe",
+  "_captured": "2026-09-18",
+  "_call": "GET /api/v1/chats/XQloSh8rVhGK2A7q8aKbbQ/messages",
+  "_note": "messages of the first chat, if one exists (no account_id on this route)",
+  "status": 200,
+  "headers": {
+    "server": "nginx/1.30.3",
+    "date": "Fri, 18 Sep 2026 10:20:50 GMT",
+    "content-type": "application/json; charset=utf-8",
+    "content-length": "808",
+    "connection": "close",
+    "x-powered-by": "Express",
+    "vary": "Origin",
+    "access-control-allow-credentials": "true",
+    "cache-control": "no-cache, no-store, must-revalidate, proxy-revalidate",
+    "pragma": "no-cache",
+    "expires": "0"
+  },
+  "body": {
+    "object": "MessageList",
+    "items": [
+      {
+        "object": "Message",
+        "seen": 0,
+        "text": "Contract validation probe for our own tooling. Ignore.",
+        "edited": 0,
+        "hidden": 0,
+        "chat_id": "XQloSh8rVhGK2A7q8aKbbQ",
+        "deleted": 0,
+        "seen_by": {},
+        "subject": null,
+        "behavior": null,
+        "is_event": 0,
+        "original": "<redacted:text>",
+        "delivered": 1,
+        "is_sender": 1,
+        "reactions": [],
+        "sender_id": "<ours:mahan-throwaway>",
+        "timestamp": "2026-09-18T10:15:09.489Z",
+        "account_id": "k199MovCTDSyNl5P-wajbQ",
+        "attachments": [],
+        "provider_id": "2-MTc4OTcyNjUwOTQ4OWI1OTY0MC0xMDAmN2IyYjA0YTUtOGYzYS00YWViLWI3ZmMtZTNjOWZhZDY2OTViXzEwMA==",
+        "message_type": "MESSAGE",
+        "attendee_type": "MEMBER",
+        "chat_provider_id": "2-N2IyYjA0YTUtOGYzYS00YWViLWI3ZmMtZTNjOWZhZDY2OTViXzEwMA==",
+        "attendee_distance": 2,
+        "sender_attendee_id": "<redacted:sender_attendee_id>",
+        "id": "_GJYTs-4XCqN_Fukt3SRAA"
+      }
+    ],
+    "cursor": null
+  },
+  "_observations": [],
+  "_redactions": [
+    "body.items[0].original: free_text",
+    "body.items[0].sender_id: pii_key_own",
+    "body.items[0].sender_attendee_id: pii_key"
+  ]
+}

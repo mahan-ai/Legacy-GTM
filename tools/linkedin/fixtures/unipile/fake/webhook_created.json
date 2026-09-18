@@ -1,0 +1,12 @@
+{
+  "_source": "inferred",
+  "_captured": "2026-09-18",
+  "_reference": "https://developer.unipile.com/reference/webhookscontroller_createwebhook.md",
+  "_note": "POST /webhooks was never exercised live (no webhook exists on the workspace as of WPU3b run 32 -- webhooks_list.json real fixture is empty). Response schema fetched live from the reference page 2026-09-18: 201, {object: 'WebhookCreated', webhook_id}. The reference also confirms the request-side custom-header field is named 'headers' (array of {key, value}) -- the field WPU3c's ingress design (shared-secret header, decisions.md 2026-09-18 14:20) sets on registration, recorded here for whoever wires http.ts's webhook-registration call.",
+  "status": 201,
+  "headers": {},
+  "body": {
+    "object": "WebhookCreated",
+    "webhook_id": "<inferred:webhook-id>"
+  }
+}

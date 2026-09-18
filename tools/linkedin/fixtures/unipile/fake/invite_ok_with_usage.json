@@ -1,0 +1,13 @@
+{
+  "_source": "inferred",
+  "_captured": "2026-09-18",
+  "_reference": "https://developer.unipile.com/reference/userscontroller_adduserbyidentifier.md",
+  "_note": "PRD Q5 (left open by WPU3b run 30/32): does UserInvitationSent ever carry 'usage'? The two real invite_ok_*.json fixtures both omit it (first-send case, per the reference's own note that Unipile only emits usage when a new landing -- 50/75/90/95 -- is crossed). This fixture is the documented OPTIONAL field present, at the 90% landing, so unipile.ts's usage-logging branch (invite.usage, PRD line ~549) has something to run against; it is an invented number, not an observed one, and stays open until a real send crosses a landing.",
+  "status": 201,
+  "headers": {},
+  "body": {
+    "object": "UserInvitationSent",
+    "invitation_id": "<inferred:invitation-id>",
+    "usage": 90
+  }
+}

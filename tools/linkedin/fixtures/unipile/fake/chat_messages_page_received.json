@@ -1,0 +1,23 @@
+{
+  "_source": "inferred",
+  "_captured": "2026-09-18",
+  "_reference": "https://developer.unipile.com/reference/chatscontroller_listchatmessages.md",
+  "_note": "The one real chat_messages_page.json item is is_sender=1 (a message WE sent, run 32's 'MessageSent' to Iyad) -- nothing in fake/ pins the inbound (is_sender=0) shape a real reply would carry. is_sender is documented as an int on v1 (not a bool; live-confirmed per tools/linkedin/CLAUDE.md), so this keeps that type. Field set copied from chat_messages_page.json; the specific id/timestamp/chat_id values and is_sender=0 are invented, not observed -- no real inbound reply exists yet on the throwaway seat.",
+  "status": 200,
+  "headers": {},
+  "body": {
+    "object": "MessageList",
+    "items": [
+      {
+        "object": "Message",
+        "id": "<inferred:message-id-inbound>",
+        "chat_id": "<inferred:chat-id>",
+        "timestamp": "2026-09-18T12:00:00.000Z",
+        "is_sender": 0,
+        "message_type": "MESSAGE",
+        "text": "<inferred:inbound-reply-text>"
+      }
+    ],
+    "cursor": null
+  }
+}

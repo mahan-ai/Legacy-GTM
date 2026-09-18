@@ -1,30 +1,66 @@
 # Unipile webhook fixture corpus
 
 Ground truth: `context/process/12-linkedin-engine-prd.md` §3.5, §6.3, §6.5, §10.2 WPU6;
-`context/research/linkedin-engine/05-accept-and-reply-detection.md` §3, §5.3, §5.4, §6.5;
-`context/research/linkedin-engine/08-convex-runtime.md` §3, §9.3.
+`context/research/linkedin-engine/05-accept-and-reply-detection.md` §2.1-2.3, §3, §5.3, §5.4, §6.5;
+`context/research/linkedin-engine/08-convex-runtime.md` §3, §9.3;
+`context/process/decisions.md` 2026-09-18 14:20 "Wire contract is Unipile v1" (WPU3c U4).
 
 ## The rule the whole directory exists to enforce
 
 **Each `.json` file's bytes are the wire body.** `http.test.ts` imports every fixture with
 vite's `?raw` suffix (`import relationNew from "./relation_new.json?raw"`), which reads the
 file's own source as a string with no parsing — no `JSON.parse`, no re-serialisation. That
-string is signed and posted exactly as written: two-space indent, trailing newline, byte for
-byte. This is deliberate, not incidental formatting. Unipile's v2 signature is computed over
-the *raw request body*, and `JSON.parse` followed by `JSON.stringify` does not reproduce the
-original bytes (whitespace and key order are not preserved). A fixture that got minified or
-re-saved by a formatter would silently stop matching any signature computed over it, and the
-one test that exists specifically to catch that failure mode (`http.test.ts`'s
-"re-serialised body returns 401") works by deliberately constructing the mismatch: sign
-`JSON.stringify(JSON.parse(raw))` and POST the original `raw`. **Never run a formatter,
-linter, or "clean up JSON" pass over this directory** — it will not change what the file
-means, but it can silently make a fixture stop matching the signature a test computed over
-its previous bytes.
+string is posted exactly as written: two-space indent, trailing newline, byte for byte.
 
-## The v2 Event Object envelope
+This is no longer about matching a signature over raw bytes — v1 deliveries carry none (see
+"The authentication recipe" below). It is about two other things that still depend on the
+bytes staying stable: (1) `id` is the dedupe key `webhookReceipts.eventId` is keyed on, and
+(2) the stored `raw` column must stay byte-stable across reruns so a re-delivered fixture
+actually dedupes against itself instead of silently minting a second receipt because the
+bytes drifted. **Never run a formatter, linter, or "clean up JSON" pass over this
+directory** — it will not change what the file means, but it can silently make a fixture's
+bytes stop matching a previous run's stored `raw`.
 
-Every event type shares one envelope, confirmed live against `developer.unipile.com` on
-2026-09-17 (note 05 §3):
+## UNPINNED: the v1 delivery envelope
+
+Every fixture in this directory is **inferred**, not pinned. Unipile's v1 reference
+documents the `POST /webhooks` *registration* request (`createWebhook`, including the
+`headers: [{key, value}]` array our auth relies on) in full, but it documents **no delivery
+body for any v1 event, anywhere** — there is no page describing what actually arrives on the
+wire. Independently, WPU3b's live run 30 found **zero registered webhooks** on our tenant
+(`tools/linkedin/fixtures/unipile/real/webhooks_list.json`, `items: []`): nothing has ever
+been observed. So every fixture here is built from the v2 Event Object (note 05 §3) as the
+closest documented analogue, not from a real v1 delivery.
+
+This package (WPU3c) deliberately does **not** re-cut the envelope parser or the event-type
+switch in `http.ts`/`events.ts` on a guess. `parseEnvelope` has **no** v1-alias fallbacks —
+it requires exactly `body.id`/`body.type`/`body.account_id` and returns `null` for anything
+else, including v1's own `event_id`/`event` spelling — and the event-type strings matched in
+`events.ts` are left exactly as they were, unrecut. The gap
+is recorded as this package's own stop, `wpu3c:unpinned_shape` — refusing to infer, not
+covering the gap with an inference. **The first real v1 delivery must be pinned into
+`fixtures/unipile/real/` and the envelope/vocabulary re-cut against it before any fixture in
+this directory is trusted as more than inferred.**
+
+## The v1 source/events table (assumed shape, not confirmed live)
+
+The table below is the **v1** analogue of what the fixtures in this directory assume — kept
+as the *assumed* shape per the previous section, not a confirmed live read. Source: note 05
+§2.1-2.3, §3 (the v1 webhook guide, `docs/webhooks-2` and its siblings).
+
+| v1 source (webhook type) | v1 event name(s) | v2 spelling these fixtures use instead |
+|---|---|---|
+| `users` | `new_relation` | `relation.new` |
+| `messaging` | `message_received` (also `message_reaction`, `message_read`, `message_edited`, …) | `message.new` |
+| `account_status` | `ok`, `error`, `credentials`, `stopped`, `connecting`, `permissions`, `reconnected`, `deleted`, `creation_success`, `creation_fail`, `sync_success` | `account.status.*` |
+
+None of `events.ts`'s matched strings (`relation.new`, `message.new`, `account.status.*`,
+`account.locked`/`account.unlocked`) are v1 spellings — every one of them is v2. A v1
+delivery may use none of them. This table exists so a later reader does not assume otherwise;
+it does not change what `http.ts` or `events.ts` do (see "UNPINNED" above).
+
+The *assumed* per-event envelope these fixtures encode, carried over unchanged from the v2
+Event Object (note 05 §3) since no v1 delivery body exists to re-cut it against:
 
 | Field | Type | Notes |
 |---|---|---|
@@ -38,26 +74,40 @@ Every event type shares one envelope, confirmed live against `developer.unipile.
 | `type` | string | The event type, e.g. `"relation.new"`, `"message.new"`. **Not** `event` — see the pin below |
 | `payload` | object | Shape depends on `type`. For `relation.new`, a `UserRelation`. For `message.new`, a `Message` |
 
-## The signing recipe
+## The authentication recipe
 
-Header: `unipile-signature: t=<unix>,v0=<hex>`
+Header: `x-nairon-webhook-secret: <UNIPILE_WEBHOOK_SECRET>`
 
-- `t` — the sender's unix-seconds timestamp, as a decimal string.
-- `v0` — lowercase hex HMAC-SHA256, computed over the string `` `${t}.${rawBytes}` `` (the
-  literal timestamp string, a literal `.`, then the exact request body bytes — not a
-  re-parsed or re-serialised form of it), keyed with the per-endpoint webhook secret.
-- **Age window: 300 seconds**, checked both directions (a timestamp more than 300 seconds in
-  the past *or* the future is rejected). Verification must run against the raw bytes *before*
-  `JSON.parse` — Unipile's own warning: whitespace changes, key reordering, or
-  re-serialising before verifying will break the signature.
+- v1 deliveries carry no HMAC signature and no per-delivery timestamp anywhere in the wire
+  format — the v1 webhook reference documents no signature or secret field on a delivery at
+  all. What v1 does offer is `headers`, an optional array of `{key, value}` pairs on
+  `POST /webhooks` that Unipile attaches to every delivery it makes to an endpoint.
+- `createWebhook` is BUILT to set exactly one such header when called:
+  `headers: [{key: "x-nairon-webhook-secret", value: <UNIPILE_WEBHOOK_SECRET>}]`. `http.ts`
+  reads that same header name (`WEBHOOK_SECRET_HEADER`) off every delivery and compares it,
+  constant-time, against `env.UNIPILE_WEBHOOK_SECRET`. The header name and the registered
+  value are a matched pair — change one without the other and every delivery starts
+  401-ing. **Nothing calls `createWebhook` in production yet** — grep finds no call site
+  outside `unipile.test.ts`. No file that could hold a one-time registration/deploy call is
+  in this unit's allowed file list, so this is recorded as an open gap, not fixed here: until
+  something registers the webhook against the real tenant, no subscription carries this
+  header and every real delivery 401s at `http.ts`.
+- **No timestamp, no HMAC, no age window.** There is nothing to bind a replay window to (no
+  per-delivery timestamp exists in v1), and none is needed: dedupe on
+  `webhookReceipts.eventId` already makes a replayed delivery a no-op, and the poll-first
+  rule (invariant I16) means a webhook can only ever accelerate state the poll would reach
+  anyway.
+- A missing, empty, or non-matching header is a 401 and nothing is written.
 
-`http.test.ts` reimplements this recipe independently (its own `sign()` helper, built on
-`crypto.subtle`, not a call into `http.ts`'s `hmacSha256Hex`) so the test is a genuine check
-of the production code's behavior rather than a tautology against its own implementation.
+`http.test.ts` posts every fixture in this directory with a header set independently of
+`http.ts`'s own comparison (a literal expected string, not a call into `constantTimeEqual`),
+so the test is a genuine check of the production code's behavior rather than a tautology
+against its own implementation.
 
 ## The four subscribed event families
 
-Per PRD §3.5 and §10.2 WPU6, the engine subscribes to exactly these families:
+Per PRD §3.5 and §10.2 WPU6, the engine subscribes to exactly these families (spelled here in
+the v2 form the fixtures use — see "UNPINNED" above for why):
 
 1. **`relation.new`** — exemplified by `relation_new.json`. Treated as an accelerator only:
    receiving it schedules the profile-fetch confirmation (today, `poll.run`; PRD §6.3), and
@@ -88,7 +138,9 @@ Source: `event-types-1` / `createWebhookEndpoint`'s request schema (note 08 §3)
 values**, and the reference page says outright that the list is **explicitly versioned and
 growing** (*"We may add more types at any time"*). **Re-read `event-types-1` and
 `createWebhookEndpoint` before the real subscription is actually created** — do not wire a
-`POST /webhooks` call against the list frozen here without checking it is still current.
+`POST /webhooks` call against the list frozen here without checking it is still current. This
+enum is itself v2 — see "UNPINNED" above; the v1 catalogue (note 05 §3) is a different,
+smaller list documented on the v1 webhook guide.
 
 ## The fixtures
 
@@ -110,7 +162,7 @@ growing** (*"We may add more types at any time"*). **Re-read `event-types-1` and
 | `unknown_account.json` | `relation.new` | `events:unknown_account`, receipt kept, nothing else written (R) | `account_id: "acc-nobody"`, matching no seeded seat — otherwise a fully valid, signable envelope |
 | `unhandled_type.json` | `message.reaction.new` | `outcome: "ignored_unhandled_type"`, counted PASSED, no stop, no write (S) | A real member of the 39-value v2 enum this engine does not subscribe to |
 | `malformed_envelope.json` | `relation.new` | The 400 with nothing written (T) | Valid JSON, a valid object, but no `id` field at all |
-| `not_json.txt` | n/a | The 400 from the `JSON.parse` catch (U) | Plain text, not JSON, signed over its own bytes exactly like every other fixture |
+| `not_json.txt` | n/a | The 400 from the `JSON.parse` catch (U) | Plain text, not JSON |
 | `oversize_body.json` | n/a | The pre-crypto 400 (V) | A body over `MAX_RAW_BYTES` (128 KiB); the size gate runs before any crypto, so this fixture is never actually parsed |
 
 Every fixture's `account_id` is `"acc-1"` (except `unknown_account.json`, which is `"acc-nobody"`

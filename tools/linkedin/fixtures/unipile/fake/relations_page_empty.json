@@ -1,0 +1,13 @@
+{
+  "_source": "inferred",
+  "_captured": "2026-09-18",
+  "_reference": "https://developer.unipile.com/reference/userscontroller_getrelations.md",
+  "_note": "A brand-new seat with zero accepted connections: relations_page.json (the real fixture) has 20 items and a cursor. The reference marks 'object' and 'items' as the only required UserRelationsList fields; a genuinely empty final page (items: [], cursor: null) is never evidenced live because the throwaway seat already had connections by the time the probe ran, so this is inferred from the documented list-envelope shape, not observed.",
+  "status": 200,
+  "headers": {},
+  "body": {
+    "object": "UserRelationsList",
+    "items": [],
+    "cursor": null
+  }
+}

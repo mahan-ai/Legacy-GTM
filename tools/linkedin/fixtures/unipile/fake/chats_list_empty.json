@@ -1,0 +1,13 @@
+{
+  "_source": "inferred",
+  "_captured": "2026-09-18",
+  "_reference": "https://developer.unipile.com/reference/chatscontroller_listallchats.md",
+  "_note": "A seat with zero conversations: chats_list.json (real) is a large, populated page from the throwaway seat's actual chat history. The empty case matters specifically because of the pitfall documented in tools/linkedin/CLAUDE.md -- '/chats does not validate account_id ... an empty listChats page is not evidence a seat has zero conversations' -- so a test needs this exact shape to prove the caller does NOT treat it as a presence signal. Envelope copied from chats_list.json's own object/items/cursor; the empty-items case itself is inferred, not observed.",
+  "status": 200,
+  "headers": {},
+  "body": {
+    "object": "ChatList",
+    "items": [],
+    "cursor": null
+  }
+}

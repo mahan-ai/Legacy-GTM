@@ -1,0 +1,14 @@
+{
+  "_source": "inferred",
+  "_captured": "2026-09-18",
+  "_reference": "https://developer.unipile.com/reference/userscontroller_adduserbyidentifier.md",
+  "_note": "504 errors/request_timeout, from the v1 reference's documented 504 bucket (fetched live 2026-09-18). MATCHES errors.ts's key \"errors/request_timeout\" exactly on the type string; errors.ts documents this row's httpStatus as null while the real reference places it under 504 -- a status-field mismatch only. This is also the fixture that exercises errors.ts's isIndeterminateSend() '|| c.httpStatus === 504' branch (round-two review finding) on a write category.",
+  "status": 504,
+  "headers": {},
+  "body": {
+    "status": 504,
+    "type": "errors/request_timeout",
+    "title": "Gateway Timeout",
+    "detail": "The upstream provider did not respond in time."
+  }
+}

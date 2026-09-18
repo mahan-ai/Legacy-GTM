@@ -1,0 +1,14 @@
+{
+  "_source": "inferred",
+  "_captured": "2026-09-18",
+  "_reference": "https://developer.unipile.com/reference/userscontroller_adduserbyidentifier.md",
+  "_note": "401 errors/checkpoint_error, from the v1 reference's documented 401 bucket (fetched live 2026-09-18). MATCHES errors.ts's key \"errors/checkpoint_error\" exactly on the type string; errors.ts documents this row's httpStatus as null (\"no fixed status documented\" at the time it was written) while the real reference places it under 401 -- a status-field mismatch only, not a type mismatch, worth folding into errors.ts's httpStatus once this fixture lands.",
+  "status": 401,
+  "headers": {},
+  "body": {
+    "status": 401,
+    "type": "errors/checkpoint_error",
+    "title": "Unauthorized",
+    "detail": "A checkpoint (2FA/captcha) must be resolved before continuing."
+  }
+}

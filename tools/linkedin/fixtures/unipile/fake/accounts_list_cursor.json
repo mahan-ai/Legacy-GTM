@@ -1,0 +1,61 @@
+{
+  "_source": "inferred",
+  "_captured": "2026-09-18",
+  "_reference": "https://developer.unipile.com/reference/accountscontroller_listaccounts.md",
+  "_note": "AccountList with a non-null cursor and a second page pending: the pinned real fixture (accounts_list.json) has exactly one account and a null cursor, so nothing in fake/ exercises the 'more pages remain' branch of listAccounts()'s pagination. Shape (object/items/cursor/total_count/status_counts) copied field-for-field from accounts_list.json; the second item and the cursor string are invented placeholders, never a real account.",
+  "status": 200,
+  "headers": {},
+  "body": {
+    "object": "AccountList",
+    "items": [
+      {
+        "object": "Account",
+        "connection_params": {
+          "im": {
+            "id": "<inferred:account-1>",
+            "publicIdentifier": "<inferred:account-1>"
+          }
+        },
+        "created_at": "2026-01-01T00:00:00.000Z",
+        "groups": [],
+        "id": "<inferred:account-1>",
+        "name": "<inferred:account-1>",
+        "sources": [
+          {
+            "id": "<inferred:account-1>_MESSAGING",
+            "status": "OK"
+          }
+        ],
+        "type": "LINKEDIN"
+      },
+      {
+        "object": "Account",
+        "connection_params": {
+          "im": {
+            "id": "<inferred:account-2>",
+            "publicIdentifier": "<inferred:account-2>"
+          }
+        },
+        "created_at": "2026-01-02T00:00:00.000Z",
+        "groups": [],
+        "id": "<inferred:account-2>",
+        "name": "<inferred:account-2>",
+        "sources": [
+          {
+            "id": "<inferred:account-2>_MESSAGING",
+            "status": "OK"
+          }
+        ],
+        "type": "LINKEDIN"
+      }
+    ],
+    "cursor": "<inferred:opaque-cursor-page-2>",
+    "total_count": 5,
+    "status_counts": {
+      "OK": 5,
+      "CONNECTING": 0,
+      "CREDENTIALS": 0,
+      "STOPPED": 0
+    }
+  }
+}

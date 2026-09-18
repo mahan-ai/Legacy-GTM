@@ -610,6 +610,62 @@ describe("process: the four message attribution rules", () => {
     void seatId;
   });
 
+  // v1's own `is_sender` is an int `0 | 1`, not a boolean (unipile.ts's
+  // `Message` type / `isFromUs`, tools/linkedin/CLAUDE.md's live-contract
+  // note). A real v1 delivery carrying the int must resolve identically to
+  // the v2 boolean spelling above — never fall through to "unresolved" via
+  // a bare `typeof isSenderRaw === "boolean"` miss.
+  test("rule 1 (v1 int spelling) — is_sender: 0 is inbound, same as boolean false", async () => {
+    const t = newT();
+    await seedSeat(t);
+    const receiptId = await seedReceipt(t, {
+      eventId: "evt-inbound-int",
+      type: "message.new",
+      payload: messagePayload({ id: "msg-inbound-int", chat_id: "chat-a-int", is_sender: 0 }),
+    });
+
+    await t.mutation(PROCESS_REF, { receiptId });
+
+    const msg = await t.run((ctx) =>
+      ctx.db
+        .query("messages")
+        .withIndex("by_messageId", (q) => q.eq("messageId", "msg-inbound-int"))
+        .unique(),
+    );
+    expect(msg?.source).toBe("inbound");
+    expect(msg?.isSender).toBe(false);
+    expect(msg?.attributionResolvedAt).toBe(FIXED_NOW);
+    expect(msg?.providerId).toBe("provider-999");
+  });
+
+  test("rule 1 (v1 int spelling) — is_sender: 1 resolves to sender true, not 'unresolved'", async () => {
+    const t = newT();
+    await seedSeat(t);
+    const receiptId = await seedReceipt(t, {
+      eventId: "evt-outbound-int",
+      type: "message.new",
+      payload: messagePayload({
+        id: "msg-outbound-int",
+        chat_id: "chat-b-int",
+        is_sender: 1,
+        message_type: "INVITATION",
+      }),
+    });
+
+    await t.mutation(PROCESS_REF, { receiptId });
+
+    const msg = await t.run((ctx) =>
+      ctx.db
+        .query("messages")
+        .withIndex("by_messageId", (q) => q.eq("messageId", "msg-outbound-int"))
+        .unique(),
+    );
+    expect(msg?.isSender).toBe(true);
+    // Resolved (not undefined) is_sender plus an INVITATION echo is "ours",
+    // the same branch the boolean-true rule 2 test below exercises.
+    expect(msg?.source).toBe("ours");
+  });
+
   test("rule 2 — an INVITATION echo of our own is 'ours', asserted as the negative: not a reply", async () => {
     const t = newT();
     await seedSeat(t);

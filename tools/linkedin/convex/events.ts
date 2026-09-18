@@ -44,6 +44,41 @@
 // `ctx.runMutation` both accept a FunctionReference typed "public"
 // (convex/dist server/scheduler.d.ts line 10, registration.d.ts line 112),
 // so this typechecks today and needs no edit when `_generated/` catches up.
+//
+// WPU3c U4 amendment (decisions.md 2026-09-18 14:20, "Wire contract is
+// Unipile v1"): http.ts's auth check changed (HMAC removed, a shared-secret
+// header verified instead) but nothing in THIS file's logic did. Two facts
+// worth recording here so a later reader does not silently assume v2
+// spellings:
+//
+// 1. THE V1 EVENT VOCABULARY IS NOT THE V2 ONE. Every string this file
+//    matches on below (`relation.new`, `message.new`, `account.status.*`,
+//    `account.locked`/`account.unlocked`) is a v2 spelling. A v1 delivery
+//    may not use them at all: v1's own names are `users` → `new_relation`
+//    (delivered on the `USERS` webhook type); `messaging` →
+//    `message_received` and its siblings (`message_reaction`, `message_read`,
+//    `message_edited`, …); `account_status` →
+//    `ok|error|credentials|stopped|connecting|permissions|reconnected|deleted|
+//    creation_success|creation_fail|sync_success` (note 05 §2.1-2.3, §3).
+//    This switch statement is NOT re-cut to those v1 strings by this unit —
+//    see point 2.
+//
+// 2. THE V1 DELIVERY ENVELOPE ITSELF IS UNPINNED. Unipile's v1 reference
+//    documents the `POST /webhooks` *registration* request in full but no
+//    *delivery* body for any v1 event, anywhere; and WPU3b's run 30 found
+//    zero registered webhooks on our tenant (`fixtures/unipile/real/
+//    webhooks_list.json`, `items: []`) — nothing has ever actually been
+//    observed on the wire. So there is no evidence to re-cut this parser
+//    against, only a guess, and this package refuses to ship a guess in
+//    place of a pin. The envelope parsing in http.ts (`{id, type,
+//    account_id}`, with NO v1-alias fallbacks — it accepts only that one
+//    v2-shaped spelling and returns null for anything else, including
+//    v1's own `event_id`/`event`) and this file's event-type switch are
+//    left exactly as they were, unrecut. The gap is
+//    recorded as this package's stop: `wpu3c:unpinned_shape`. The first
+//    real v1 delivery must be pinned into `fixtures/unipile/real/` and the
+//    envelope/vocabulary re-cut against it before any of the webhooks/
+//    fixtures here are trusted as more than `inferred`.
 
 import { v } from "convex/values";
 import { internalMutation } from "./_generated/server";
@@ -215,12 +250,23 @@ async function handleMessageNew(
   // and a thin `message.new` is a live possibility, not a malformed one —
   // but the guess must never be the destructive answer, so "can't tell"
   // resolves to the attribution rules' "unresolved", not to "inbound".
+  //
+  // v1's own `is_sender` is an int `0 | 1`, not a boolean (unipile.ts's
+  // `Message` type and `isFromUs` — the file header's renamed-field table).
+  // This payload is untyped JSON off the wire, not a parsed `Message`, so
+  // the same `=== 1`/`=== 0` comparison `isFromUs` uses is duplicated here
+  // rather than imported. Only the two int spellings are trusted as
+  // resolved values; anything else (a string "0"/"1", any other number)
+  // falls through to the id comparison exactly like a missing field would
+  // — never guessed toward a boolean via truthiness.
   const isSender: boolean | undefined =
     typeof isSenderRaw === "boolean"
       ? isSenderRaw
-      : accountUserId !== undefined && senderId !== undefined
-        ? accountUserId === senderId
-        : undefined;
+      : isSenderRaw === 1 || isSenderRaw === 0
+        ? isSenderRaw === 1
+        : accountUserId !== undefined && senderId !== undefined
+          ? accountUserId === senderId
+          : undefined;
 
   // note 05 §2.2: message_type is NOT among the v2 Message object's required
   // fields (open issue). "UNKNOWN" must never be treated as an invitation

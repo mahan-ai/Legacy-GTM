@@ -1,0 +1,14 @@
+{
+  "_source": "inferred",
+  "_captured": "2026-09-18",
+  "_reference": "https://developer.unipile.com/reference/userscontroller_adduserbyidentifier.md",
+  "_note": "422 errors/unprocessable_entity, the v1 reference's own DOCUMENTED generic-wrapper type (fetched live 2026-09-18) -- MISMATCH: convex/errors.ts's resolve422() treats \"provider/unprocessable_entity\" as this exact generic fallback and the 422 sub-type table has no \"errors/unprocessable_entity\" key at all, so classifyResponse on this real-shaped body falls through resolve422's step 3 to the SAME generic row today only by coincidence of both being the fallback path, not because the type string matches -- worth a direct assertion in errors.test.ts. OPEN ISSUE, see this unit's result: errors.ts's \"provider/*\" and \"api/*\" namespaces do not appear anywhere in the real v1 reference; every documented v1 error type is under \"errors/*\".",
+  "status": 422,
+  "headers": {},
+  "body": {
+    "status": 422,
+    "type": "errors/unprocessable_entity",
+    "title": "Unprocessable Entity",
+    "detail": "The request could not be processed."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "_source": "inferred",
+  "_captured": "2026-09-18",
+  "_reference": "https://developer.unipile.com/reference/userscontroller_adduserbyidentifier.md",
+  "_note": "429 errors/too_many_requests -- the v1 reference documents exactly ONE 429 type (fetched live 2026-09-18), not the api/provider SPLIT convex/errors.ts's UNIPILE_TYPE_TABLE carries as two separate keys (\"api/too_many_requests\", \"provider/too_many_requests\"). MISMATCH: neither of those two keys is \"errors/too_many_requests\", so this real-shaped body falls through to UNKNOWN_TYPE_ROW today (needs_human) instead of the intended defer/send:api_429 or defer/send:provider_429 rows. retry-after header included per PRD's retryAfterSeconds parsing. OPEN ISSUE, see this unit's result.",
+  "status": 429,
+  "headers": {
+    "retry-after": "30"
+  },
+  "body": {
+    "status": 429,
+    "type": "errors/too_many_requests",
+    "title": "Too Many Requests",
+    "detail": "Rate limit exceeded."
+  }
+}

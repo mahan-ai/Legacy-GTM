@@ -1,0 +1,79 @@
+{
+  "_source": "live-probe",
+  "_captured": "2026-09-18",
+  "_call": "GET /api/v1/accounts",
+  "_note": "GET /accounts -> assert_seat() resolves the pinned throwaway's account id",
+  "status": 200,
+  "headers": {
+    "server": "nginx/1.30.3",
+    "date": "Fri, 18 Sep 2026 10:20:39 GMT",
+    "content-type": "application/json; charset=utf-8",
+    "content-length": "787",
+    "connection": "close",
+    "x-powered-by": "Express",
+    "vary": "Origin",
+    "access-control-allow-credentials": "true",
+    "cache-control": "no-cache, no-store, must-revalidate, proxy-revalidate",
+    "pragma": "no-cache",
+    "expires": "0"
+  },
+  "body": {
+    "object": "AccountList",
+    "items": [
+      {
+        "object": "Account",
+        "connection_params": {
+          "im": {
+            "id": "<ours:mahan-throwaway>",
+            "publicIdentifier": "<ours:mahan-throwaway>",
+            "username": "<redacted:username>",
+            "connection_method": "credentials",
+            "premiumId": null,
+            "premiumFeatures": [],
+            "premiumContractId": null,
+            "organizations": [
+              {
+                "name": "<redacted:name>",
+                "messaging_enabled": true,
+                "mailbox_urn": "<redacted:mailbox_urn>",
+                "organization_urn": "<redacted:organization_urn>"
+              }
+            ],
+            "proxy": {
+              "country": "AE"
+            }
+          }
+        },
+        "name": "<redacted:name>",
+        "type": "LINKEDIN",
+        "created_at": "2026-09-18T05:43:16.576Z",
+        "sources": [
+          {
+            "id": "k199MovCTDSyNl5P-wajbQ_MESSAGING",
+            "status": "OK"
+          }
+        ],
+        "id": "k199MovCTDSyNl5P-wajbQ",
+        "groups": []
+      }
+    ],
+    "cursor": null,
+    "total_count": 1,
+    "status_counts": {
+      "OK": 1,
+      "CONNECTING": 0,
+      "CREDENTIALS": 0,
+      "STOPPED": 0
+    }
+  },
+  "_observations": [],
+  "_redactions": [
+    "body.items[0].connection_params.im.id: provider_id_or_urn",
+    "body.items[0].connection_params.im.publicIdentifier: pii_key_own",
+    "body.items[0].connection_params.im.username: pii_key",
+    "body.items[0].connection_params.im.organizations[0].name: pii_key",
+    "body.items[0].connection_params.im.organizations[0].mailbox_urn: pii_key",
+    "body.items[0].connection_params.im.organizations[0].organization_urn: pii_key",
+    "body.items[0].name: pii_key"
+  ]
+}
