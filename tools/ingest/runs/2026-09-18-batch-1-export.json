@@ -1,0 +1,46 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-09-18-batch-1-export",
+ "label": "batch-1-export",
+ "started": "2026-09-18T07:34:42Z",
+ "ended": "2026-09-18T07:35:33Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "mailboxes",
+   "arrived": 43,
+   "passed": 43,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "credentials",
+   "input": "mailboxes",
+   "arrived": 43,
+   "passed": 43,
+   "stopped": [],
+   "flags": [],
+   "seconds": 49.642
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 49.642,
+  "by_stage": {
+   "mailboxes": 0.0,
+   "credentials": 49.642
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "workspace_status_filter": "active",
+  "listed": 43,
+  "mailboxes_passed": 43,
+  "credentials_passed": 43,
+  "written": 43,
+  "out_path": "tools/ingest/fleet_credentials.csv",
+  "dry_run": false
+ }
+}

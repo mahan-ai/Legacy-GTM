@@ -1,0 +1,152 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-09-18-batch-1-dmarc",
+ "label": "batch-1-dmarc",
+ "started": "2026-09-18T07:34:28Z",
+ "ended": "2026-09-18T07:34:42Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "dmarc",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 14.279
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 14.279,
+  "by_stage": {
+   "dmarc": 14.279
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "batch": "batch-1-2026-09-18",
+  "stages_run": [
+   "dmarc"
+  ],
+  "rows": {
+   "naironhub.com": {
+    "domain": "naironhub.com",
+    "platform": "google",
+    "registrable": null,
+    "registered": null,
+    "zone": null,
+    "redirect": null,
+    "token": null,
+    "connected": null,
+    "bought": null,
+    "active": null,
+    "dmarc": "set p=none"
+   },
+   "naironapp.com": {
+    "domain": "naironapp.com",
+    "platform": "google",
+    "registrable": null,
+    "registered": null,
+    "zone": null,
+    "redirect": null,
+    "token": null,
+    "connected": null,
+    "bought": null,
+    "active": null,
+    "dmarc": "set p=none"
+   },
+   "nairongroup.com": {
+    "domain": "nairongroup.com",
+    "platform": "google",
+    "registrable": null,
+    "registered": null,
+    "zone": null,
+    "redirect": null,
+    "token": null,
+    "connected": null,
+    "bought": null,
+    "active": null,
+    "dmarc": "set p=none"
+   },
+   "naironco.com": {
+    "domain": "naironco.com",
+    "platform": "google",
+    "registrable": null,
+    "registered": null,
+    "zone": null,
+    "redirect": null,
+    "token": null,
+    "connected": null,
+    "bought": null,
+    "active": null,
+    "dmarc": "set p=none"
+   },
+   "naironinc.com": {
+    "domain": "naironinc.com",
+    "platform": "google",
+    "registrable": null,
+    "registered": null,
+    "zone": null,
+    "redirect": null,
+    "token": null,
+    "connected": null,
+    "bought": null,
+    "active": null,
+    "dmarc": "set p=none"
+   },
+   "naironpartners.com": {
+    "domain": "naironpartners.com",
+    "platform": "google",
+    "registrable": null,
+    "registered": null,
+    "zone": null,
+    "redirect": null,
+    "token": null,
+    "connected": null,
+    "bought": null,
+    "active": null,
+    "dmarc": "set p=none"
+   },
+   "naironconnect.com": {
+    "domain": "naironconnect.com",
+    "platform": "microsoft",
+    "registrable": null,
+    "registered": null,
+    "zone": null,
+    "redirect": null,
+    "token": null,
+    "connected": null,
+    "bought": null,
+    "active": null,
+    "dmarc": "set p=none"
+   },
+   "naironworks.com": {
+    "domain": "naironworks.com",
+    "platform": "microsoft",
+    "registrable": null,
+    "registered": null,
+    "zone": null,
+    "redirect": null,
+    "token": null,
+    "connected": null,
+    "bought": null,
+    "active": null,
+    "dmarc": "set p=none"
+   },
+   "naironcrew.com": {
+    "domain": "naironcrew.com",
+    "platform": "microsoft",
+    "registrable": null,
+    "registered": null,
+    "zone": null,
+    "redirect": null,
+    "token": null,
+    "connected": null,
+    "bought": null,
+    "active": null,
+    "dmarc": "set p=none"
+   }
+  }
+ }
+}

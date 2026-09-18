@@ -1,0 +1,365 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-09-18-batch-1-connect-dry",
+ "label": "batch-1-connect-dry",
+ "started": "2026-09-18T07:35:33Z",
+ "ended": "2026-09-18T07:35:34Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "credentials",
+   "arrived": 43,
+   "passed": 30,
+   "stopped": [
+    {
+     "id": "luka@getnairon.com",
+     "reason": "fleet:already_connected",
+     "detail": ""
+    },
+    {
+     "id": "luka.eric@getnairon.com",
+     "reason": "fleet:already_connected",
+     "detail": ""
+    },
+    {
+     "id": "lukaeric@getnairon.com",
+     "reason": "fleet:already_connected",
+     "detail": ""
+    },
+    {
+     "id": "l.eric@getnairon.com",
+     "reason": "fleet:already_connected",
+     "detail": ""
+    },
+    {
+     "id": "luka.e@getnairon.com",
+     "reason": "fleet:already_connected",
+     "detail": ""
+    },
+    {
+     "id": "luka@naironhq.com",
+     "reason": "fleet:already_connected",
+     "detail": ""
+    },
+    {
+     "id": "luka.eric@naironhq.com",
+     "reason": "fleet:already_connected",
+     "detail": ""
+    },
+    {
+     "id": "lukaeric@naironhq.com",
+     "reason": "fleet:already_connected",
+     "detail": ""
+    },
+    {
+     "id": "l.eric@naironhq.com",
+     "reason": "fleet:already_connected",
+     "detail": ""
+    },
+    {
+     "id": "luka.e@naironhq.com",
+     "reason": "fleet:already_connected",
+     "detail": ""
+    },
+    {
+     "id": "luka@naironteam.com",
+     "reason": "fleet:already_connected",
+     "detail": ""
+    },
+    {
+     "id": "luka.eric@naironteam.com",
+     "reason": "fleet:already_connected",
+     "detail": ""
+    },
+    {
+     "id": "lukaeric@naironteam.com",
+     "reason": "fleet:already_connected",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "connect",
+   "input": "credentials",
+   "arrived": 30,
+   "passed": 30,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "credentials": 0.0,
+   "connect": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "accounts": [
+   {
+    "email": "luka@getnairon.com",
+    "result": "skipped",
+    "vendor_message": null,
+    "bcc_set": true
+   },
+   {
+    "email": "luka.eric@getnairon.com",
+    "result": "skipped",
+    "vendor_message": null,
+    "bcc_set": true
+   },
+   {
+    "email": "lukaeric@getnairon.com",
+    "result": "skipped",
+    "vendor_message": null,
+    "bcc_set": true
+   },
+   {
+    "email": "l.eric@getnairon.com",
+    "result": "skipped",
+    "vendor_message": null,
+    "bcc_set": true
+   },
+   {
+    "email": "luka.e@getnairon.com",
+    "result": "skipped",
+    "vendor_message": null,
+    "bcc_set": true
+   },
+   {
+    "email": "luka@naironhq.com",
+    "result": "skipped",
+    "vendor_message": null,
+    "bcc_set": true
+   },
+   {
+    "email": "luka.eric@naironhq.com",
+    "result": "skipped",
+    "vendor_message": null,
+    "bcc_set": true
+   },
+   {
+    "email": "lukaeric@naironhq.com",
+    "result": "skipped",
+    "vendor_message": null,
+    "bcc_set": true
+   },
+   {
+    "email": "l.eric@naironhq.com",
+    "result": "skipped",
+    "vendor_message": null,
+    "bcc_set": true
+   },
+   {
+    "email": "luka.e@naironhq.com",
+    "result": "skipped",
+    "vendor_message": null,
+    "bcc_set": true
+   },
+   {
+    "email": "luka@naironteam.com",
+    "result": "skipped",
+    "vendor_message": null,
+    "bcc_set": true
+   },
+   {
+    "email": "luka.eric@naironteam.com",
+    "result": "skipped",
+    "vendor_message": null,
+    "bcc_set": true
+   },
+   {
+    "email": "lukaeric@naironteam.com",
+    "result": "skipped",
+    "vendor_message": null,
+    "bcc_set": true
+   },
+   {
+    "email": "luka@naironapp.com",
+    "result": "connected",
+    "vendor_message": null,
+    "bcc_set": true
+   },
+   {
+    "email": "luka.eric@naironapp.com",
+    "result": "connected",
+    "vendor_message": null,
+    "bcc_set": true
+   },
+   {
+    "email": "lukaeric@naironapp.com",
+    "result": "connected",
+    "vendor_message": null,
+    "bcc_set": true
+   },
+   {
+    "email": "l.eric@naironapp.com",
+    "result": "connected",
+    "vendor_message": null,
+    "bcc_set": true
+   },
+   {
+    "email": "luka.e@naironapp.com",
+    "result": "connected",
+    "vendor_message": null,
+    "bcc_set": true
+   },
+   {
+    "email": "luka@naironco.com",
+    "result": "connected",
+    "vendor_message": null,
+    "bcc_set": true
+   },
+   {
+    "email": "luka.eric@naironco.com",
+    "result": "connected",
+    "vendor_message": null,
+    "bcc_set": true
+   },
+   {
+    "email": "lukaeric@naironco.com",
+    "result": "connected",
+    "vendor_message": null,
+    "bcc_set": true
+   },
+   {
+    "email": "l.eric@naironco.com",
+    "result": "connected",
+    "vendor_message": null,
+    "bcc_set": true
+   },
+   {
+    "email": "luka.e@naironco.com",
+    "result": "connected",
+    "vendor_message": null,
+    "bcc_set": true
+   },
+   {
+    "email": "luka@nairongroup.com",
+    "result": "connected",
+    "vendor_message": null,
+    "bcc_set": true
+   },
+   {
+    "email": "luka.eric@nairongroup.com",
+    "result": "connected",
+    "vendor_message": null,
+    "bcc_set": true
+   },
+   {
+    "email": "lukaeric@nairongroup.com",
+    "result": "connected",
+    "vendor_message": null,
+    "bcc_set": true
+   },
+   {
+    "email": "l.eric@nairongroup.com",
+    "result": "connected",
+    "vendor_message": null,
+    "bcc_set": true
+   },
+   {
+    "email": "luka.e@nairongroup.com",
+    "result": "connected",
+    "vendor_message": null,
+    "bcc_set": true
+   },
+   {
+    "email": "luka@naironhub.com",
+    "result": "connected",
+    "vendor_message": null,
+    "bcc_set": true
+   },
+   {
+    "email": "luka.eric@naironhub.com",
+    "result": "connected",
+    "vendor_message": null,
+    "bcc_set": true
+   },
+   {
+    "email": "lukaeric@naironhub.com",
+    "result": "connected",
+    "vendor_message": null,
+    "bcc_set": true
+   },
+   {
+    "email": "l.eric@naironhub.com",
+    "result": "connected",
+    "vendor_message": null,
+    "bcc_set": true
+   },
+   {
+    "email": "luka.e@naironhub.com",
+    "result": "connected",
+    "vendor_message": null,
+    "bcc_set": true
+   },
+   {
+    "email": "luka@naironinc.com",
+    "result": "connected",
+    "vendor_message": null,
+    "bcc_set": true
+   },
+   {
+    "email": "luka.eric@naironinc.com",
+    "result": "connected",
+    "vendor_message": null,
+    "bcc_set": true
+   },
+   {
+    "email": "lukaeric@naironinc.com",
+    "result": "connected",
+    "vendor_message": null,
+    "bcc_set": true
+   },
+   {
+    "email": "l.eric@naironinc.com",
+    "result": "connected",
+    "vendor_message": null,
+    "bcc_set": true
+   },
+   {
+    "email": "luka.e@naironinc.com",
+    "result": "connected",
+    "vendor_message": null,
+    "bcc_set": true
+   },
+   {
+    "email": "luka@naironpartners.com",
+    "result": "connected",
+    "vendor_message": null,
+    "bcc_set": true
+   },
+   {
+    "email": "luka.eric@naironpartners.com",
+    "result": "connected",
+    "vendor_message": null,
+    "bcc_set": true
+   },
+   {
+    "email": "lukaeric@naironpartners.com",
+    "result": "connected",
+    "vendor_message": null,
+    "bcc_set": true
+   },
+   {
+    "email": "l.eric@naironpartners.com",
+    "result": "connected",
+    "vendor_message": null,
+    "bcc_set": true
+   },
+   {
+    "email": "luka.e@naironpartners.com",
+    "result": "connected",
+    "vendor_message": null,
+    "bcc_set": true
+   }
+  ]
+ }
+}
