@@ -281,3 +281,11 @@ the answer as given. These override anything older in the process files.
 
 - **Fact (Luka).** The connected Unipile account named "Mahan Javaheri" with public identifier `mahan-javaheri-b70430173` (member id `ACoAACktGYQBv2UDdpsD4LlQpcBat1A9joeG9MY`, organisation "Corazon Media House", a test organisation that is not real) is the throwaway. Mahan's real profile shows him as Nairon's CMO and is off limits during the dev period.
 - **Rule.** Every engine seat record carries the LinkedIn public identifier; WPU3b, the canary and every later stage refuse any account whose identifier differs from the pinned one until Luka records a new seat in this log. Volume this week stays under 50 invitations in total.
+
+### 2026-09-18 10:20 · The 8 Inbox Insiders domains: 3 reusable after a test, 5 blocklisted
+
+- **Names** (from the Instantly fleet record): thenaironai.com, naironaihub.com, joinnaironai.com (the 49-mailbox-per-domain Microsoft trio), mynaironai.com, gonaironai.com, trynaironai.com, naironaiapp.com, naironaihq.com (the Google five, dead since July). All at Dynadot, registered 2026-07-13 / 07-21, expire July 2027, RDAP status `active` (no transfer lock shown), Cloudflare shows no transfer-in yet.
+- **Reputation (2026-09-18, DNS blocklists with control queries validated):** Spamhaus DBL clean on all 8. **SURBL ABUSE lists 5 of 8:** mynaironai, gonaironai, trynaironai, naironaiapp, naironaihq. The Microsoft trio is clean on both. URIBL answers 127.0.0.1 to every query (public-resolver refusal), ignored.
+- **Decision.** The 5 SURBL-listed domains do not send: request SURBL delisting (free form), keep them as redirects, re-check in 30 days. The clean trio is worth $0 to bring over and gets a 5-mailbox Google test slice in batch 2 only after a placement probe from one mailbox; a 49-mailbox history is not an asset.
+- **Transfer is not needed.** InboxKit only needs the zone on Cloudflare, so the fast path is: Jay pushes the domains to Luka's Dynadot account → add the zones to Cloudflare → change nameservers at Dynadot (active within hours). A registrar transfer to Cloudflare can follow later (one-year renewal at cost, 5–7 days, blocked for 60 days after any registrant change). Waiting on Luka: which Dynadot account holds them now.
+- **Effect on the 1,000/day plan:** at most 3 domains fewer to buy (~$31); mailbox cost unchanged.
