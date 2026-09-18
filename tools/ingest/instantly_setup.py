@@ -270,6 +270,7 @@ def active_pool(accounts, *, provider_name: str = "instantly",
             good_reputation=tuple(pool_cfg.get("good_reputation", ("good", "excellent"))),
             min_reputation_percent=float(pool_cfg.get("min_reputation_percent", 90)),
             required_bcc=REQUIRED_BCC,
+            platforms=(config or {}).get("platforms", {}),
         )
 
     emails: list[str] = []

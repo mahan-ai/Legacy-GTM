@@ -115,18 +115,23 @@ def _resolve(path: str) -> str:
 
 def load_config(path: str | None = None) -> dict:
     """`{"warmup": {...four fields...}, "bcc": [...], "pool": {...},
-    "schedule": {...}}` — `bcc` is a LIST, the exact shape
-    `set_account_bcc(email, bcc)` wants, so callers never re-wrap it. A
+    "schedule": {...}, "platforms": {...}}` — `bcc` is a LIST, the exact
+    shape `set_account_bcc(email, bcc)` wants, so callers never re-wrap it. A
     missing file (Jay hasn't handed over a tuned one, or none is checked in
     yet) is not an error — it's the expected state today — and falls back
     whole to DEFAULT_WARMUP_CONFIG / `[REQUIRED_BCC]` / empty `pool`/
-    `schedule` dicts (their own callers, `instantly_setup.active_pool` and
-    `desired_schedule_smartlead`, already default every field they read off
-    an empty dict). A present file only OVERRIDES the keys it names; it
-    never has to repeat every default. `pool` and `schedule` are passed
-    through VERBATIM, unlike `warmup` — this function has no opinion on
-    their shape, it only carries whatever `fleet_config.json` says to
-    whichever caller reads `config['pool']`/`config['schedule']`."""
+    `schedule`/`platforms` dicts (their own callers, `instantly_setup.
+    active_pool` and `desired_schedule_smartlead`, already default every
+    field they read off an empty dict). A present file only OVERRIDES the
+    keys it names; it never has to repeat every default. `pool`,
+    `schedule` and `platforms` are passed through VERBATIM, unlike
+    `warmup` — this function has no opinion on their shape, it only
+    carries whatever `fleet_config.json` says to whichever caller reads
+    `config['pool']`/`config['schedule']`/`config['platforms']`.
+    `platforms` is the per-platform (`google`/`microsoft`) pool-admission
+    threshold and daily-limit ramp curve — `platform_of`/`smartlead_pool`/
+    `ramp_limit`/`cmd_limits` all read it; a platform absent from this
+    dict (today, `other`) has no ramp curve at all."""
     path = _resolve(path or DEFAULT_CONFIG)
     data: dict = {}
     if os.path.exists(path):
@@ -141,7 +146,10 @@ def load_config(path: str | None = None) -> dict:
         bcc = [REQUIRED_BCC]
     pool = dict(data.get("pool") or {})
     schedule = dict(data.get("schedule") or {})
-    return {"warmup": warmup, "bcc": bcc, "pool": pool, "schedule": schedule}
+    platforms = {k: dict(v) for k, v in (data.get("platforms") or {}).items()
+                if k != "_comment" and isinstance(v, dict)}
+    return {"warmup": warmup, "bcc": bcc, "pool": pool, "schedule": schedule,
+           "platforms": platforms}
 
 
 def read_credentials(path: str) -> tuple[list[dict], list[str]]:
@@ -208,6 +216,54 @@ def smtp_type(smtp_host: str) -> str:
     if host == "smtp.office365.com":
         return "OUTLOOK"
     return "SMTP"
+
+
+def platform_of(raw_account: dict) -> str:
+    """PURE: `'google' | 'microsoft' | 'other'` — the platform family a
+    CONNECTED Smartlead mailbox belongs to, for the platform-specific pool
+    threshold and daily-limit ramp (`fleet_config.json`'s `platforms`
+    block). Reuses `smtp_type`'s own host match rather than re-deriving
+    it — a mailbox with `smtp_host: 'smtp.gmail.com'` asks "is this a
+    Gmail host" exactly once in this module, here and inside
+    `credentials_body`. `smtp_type` is only consulted when a host is
+    actually present, since `smtp_type("")` returns the catch-all `"SMTP"`
+    which carries no platform signal of its own.
+
+    Smartlead's own `type` field (`GMAIL`/`OUTLOOK`/`SMTP`, the same three
+    values `smtp_type` derives) is checked too, independently of the host
+    — an OAuth-connected mailbox (never touched by `credentials_body`, so
+    it has no `smtp_host` this module ever wrote) or a GET row that simply
+    doesn't carry `smtp_host` still resolves off `type` alone. Either
+    signal being a match is enough (`raw_account`'s `smtp_host`/`type` are
+    never expected to disagree in practice)."""
+    host = (raw_account.get("smtp_host") or "").strip()
+    acct_type = (raw_account.get("type") or "").strip().upper()
+    derived = smtp_type(host) if host else ""
+    if derived == "GMAIL" or acct_type == "GMAIL":
+        return "google"
+    if derived == "OUTLOOK" or acct_type == "OUTLOOK":
+        return "microsoft"
+    return "other"
+
+
+def ramp_limit(days_in_warmup: int, platform_cfg: dict) -> int:
+    """PURE: the daily send-limit ramp formula (adopted plan, design
+    §4.2's platform split) — `min(target_limit, entry_limit + ramp_step *
+    floor(max(0, days_in_warmup - min_days_in_warmup) / ramp_every_days))`.
+    Every key is read with a permissive default so a caller can hand this
+    a bare `{}` (no ramp curve configured) and get `entry_limit` (0) back
+    rather than raising — `cmd_limits` itself never calls this for a
+    platform with no config entry at all (see `fleet:no_platform_config`),
+    this is just the pure arithmetic staying total. `ramp_every_days`
+    floors to 1 rather than 0 to avoid a divide-by-zero on a malformed
+    config entry."""
+    min_days = platform_cfg.get("min_days_in_warmup", 0)
+    entry_limit = platform_cfg.get("entry_limit", 0)
+    ramp_step = platform_cfg.get("ramp_step", 0)
+    ramp_every_days = platform_cfg.get("ramp_every_days") or 1
+    target_limit = platform_cfg.get("target_limit", entry_limit)
+    ramps = max(0, days_in_warmup - min_days) // ramp_every_days
+    return min(target_limit, entry_limit + ramp_step * ramps)
 
 
 def credentials_body(row: dict, *, warmup: dict | None = None, bcc: list[str] | None = None) -> dict:
@@ -378,12 +434,20 @@ def reputation_ok(value, *, good: tuple[str, ...], min_percent: float) -> bool:
 
 
 def warmup_ready(stats: dict | None, *, min_days: int, good: tuple[str, ...],
-                 min_percent: float) -> tuple[bool, str]:
+                 min_percent: float, platform: str | None = None) -> tuple[bool, str]:
     """PURE: `(ready, detail)`. Not ready when `stats` is `None`/empty,
     carries an `error` key (`accounts()` stores `{'error': ...}` for a
     failed per-account stats fetch rather than raising), `days_in_warmup` is
     under `min_days`, or `reputation_ok` fails. `detail` names which,
-    verbatim enough to land straight in a ledger row."""
+    verbatim enough to land straight in a ledger row.
+
+    `platform` is optional and purely cosmetic — every existing caller that
+    never passes it gets the exact detail string it always has. When a
+    caller DOES pass it (`smartlead_pool`, now that `min_days` itself is
+    platform-specific), the "too young" detail names both the platform and
+    the threshold it was measured against, so a report row reads as "this
+    account, on THIS platform, needed THIS many days" rather than a bare
+    number with no context for why it differs mailbox to mailbox."""
     if not stats:
         return False, "no warmup stats available"
     if "error" in stats:
@@ -394,7 +458,8 @@ def warmup_ready(stats: dict | None, *, min_days: int, good: tuple[str, ...],
     except (TypeError, ValueError):
         days_val = None
     if days_val is None or days_val < min_days:
-        return False, f"days_in_warmup {days!r} < {min_days}"
+        platform_note = f" for platform {platform!r} (needs {min_days}+ days)" if platform else ""
+        return False, f"days_in_warmup {days!r} < {min_days}{platform_note}"
     reputation = stats.get("warmup_reputation")
     if not reputation_ok(reputation, good=good, min_percent=min_percent):
         return False, f"warmup_reputation {reputation!r} below {min_percent}%"
@@ -406,6 +471,7 @@ def smartlead_pool(accounts: dict[str, "Account"], warmup: dict[str, dict], *,
                    good_reputation: tuple[str, ...] = ("good", "excellent"),
                    min_reputation_percent: float = 90.0,
                    required_bcc: str = REQUIRED_BCC,
+                   platforms: dict[str, dict] | None = None,
                    ) -> tuple[list[str], list[dict]]:
     """PURE, no network. `(sorted unique pool emails, exclusions)` — the
     exact return shape `instantly_setup.active_pool` already has, so its
@@ -427,7 +493,19 @@ def smartlead_pool(accounts: dict[str, "Account"], warmup: dict[str, dict], *,
     (WP12 notes, `context/process/10-smartlead-migration.md` row 23) —
     without this check a mailbox with no sign-off joins the pool exactly
     like one that does, and nothing anywhere would ever say so.
+
+    **Platform-specific admission (adopted plan).** `min_days` is now only
+    the fallback for a mailbox `platform_of` calls `'other'` (or any
+    platform absent from `platforms`) — Google and Microsoft each get
+    their own threshold from `platforms['google'/'microsoft']
+    ['min_days_in_warmup']` (`fleet_config.json`, never hardcoded here).
+    Google warms faster and starts earlier (14 days); Microsoft's own
+    reputation signal takes longer to trust (21) — this is exactly why the
+    rule moved off one flat number. The stop reason for "too young" stays
+    `pool:warmup_incomplete` either way; only the threshold used, and the
+    detail naming it, changes per mailbox.
     """
+    platforms = platforms or {}
     pool: list[str] = []
     exclusions: list[dict] = []
     for email in sorted(accounts):
@@ -436,8 +514,11 @@ def smartlead_pool(accounts: dict[str, "Account"], warmup: dict[str, dict], *,
             exclusions.append({"email": email, "reason": "pool:connection_error",
                                 "detail": "account is not healthy (suspended or unreachable)"})
             continue
-        ready, detail = warmup_ready(warmup.get(email), min_days=min_days,
-                                     good=good_reputation, min_percent=min_reputation_percent)
+        platform = platform_of(acct.raw)
+        acct_min_days = platforms.get(platform, {}).get("min_days_in_warmup", min_days)
+        ready, detail = warmup_ready(warmup.get(email), min_days=acct_min_days,
+                                     good=good_reputation, min_percent=min_reputation_percent,
+                                     platform=platform)
         if not ready:
             exclusions.append({"email": email, "reason": "pool:warmup_incomplete", "detail": detail})
             continue
@@ -1050,6 +1131,7 @@ def cmd_report(*, label: str | None = None, config: dict | None = None,
         good_reputation=tuple(pool_cfg.get("good_reputation", ("good", "excellent"))),
         min_reputation_percent=float(pool_cfg.get("min_reputation_percent", 90)),
         required_bcc=REQUIRED_BCC,
+        platforms=config.get("platforms") or {},
     )
     pool_set = set(pool_emails)
     excl_by_email = {e["email"]: e for e in exclusions}
@@ -1081,6 +1163,106 @@ def cmd_report(*, label: str | None = None, config: dict | None = None,
     _, report = write_report(tool=TOOL, label=label, ledger=led, started=started,
                              ended=ended, applied=False,
                              extra={"pool": pool_emails, "exclusions": exclusions},
+                             directory=directory)
+    if not report.get("balanced", True):
+        print(led.render(), file=sys.stderr)
+        return 1, report
+    return 0, report
+
+
+def cmd_limits(*, apply_: bool = False, label: str | None = None, config: dict | None = None,
+              provider: SmartleadProvider | None = None, directory: str | None = None) -> tuple[int, dict]:
+    """`fleet limits` — sets each connected account's daily send limit
+    (`message_per_day`, the field name design/§4.2's adopted plan gives
+    `SmartleadProvider.set_daily_limit`, the SAME update route
+    `set_account_bcc` now uses — `POST /email-accounts/{id}`) along its
+    platform's ramp curve (`fleet_config.json`'s `platforms` block,
+    `ramp_limit`). Dry run by default, exactly `connect`/`warm`/`bcc`'s own
+    posture — `--apply` is the only thing that writes.
+
+    An account younger than its platform's `min_days_in_warmup` is not in
+    the pool yet (the same threshold `smartlead_pool` gates admission on)
+    — its current limit is left exactly alone and it is reported
+    `fleet:not_admitted`, never ramped. An account whose platform has no
+    `platforms` entry at all (today, `other`) has no ramp curve to compute
+    a desired limit from — passed and flagged `fleet:no_platform_config`
+    rather than stopped, since this is a config gap, not a per-account
+    problem. Idempotent: a desired limit equal to the account's current one
+    is passed and flagged `fleet:limit_already_set`, no write issued."""
+    started = now_iso()
+    label = label or "fleet-limits"
+    config = config or load_config()
+    provider = provider or _default_provider(apply_)
+    led = Ledger("fleet", vocabulary=FLEET_REASONS, flag_vocabulary=FLEET_FLAGS)
+    stage = led.stage("limits")
+    accounts = provider.accounts(warmup_stats=True)
+    platforms_cfg = config.get("platforms") or {}
+    pool_cfg = config.get("pool") or {}
+    fallback_min_days = pool_cfg.get("min_days_in_warmup", 14)
+    rows_out: list[dict] = []
+
+    for email, acct in sorted(accounts.items()):
+        stage.arrive(email)
+        platform = platform_of(acct.raw)
+        plat_cfg = platforms_cfg.get(platform)
+        stats = acct.raw.get("warmup_stats") or {}
+        days = stats.get("days_in_warmup")
+        try:
+            days_val = int(days)
+        except (TypeError, ValueError):
+            days_val = None
+
+        if plat_cfg is None:
+            stage.pass_on(email)
+            stage.flag(email, "fleet:no_platform_config")
+            rows_out.append({"email": email, "platform": platform, "days_in_warmup": days,
+                            "current_limit": acct.daily_limit, "desired_limit": acct.daily_limit,
+                            "result": "no_platform_config", "vendor_message": None})
+            continue
+
+        min_days = plat_cfg.get("min_days_in_warmup", fallback_min_days)
+        if days_val is None or days_val < min_days:
+            stage.stop(email, "fleet:not_admitted",
+                      detail=f"days_in_warmup {days!r} < {min_days} for platform {platform!r}")
+            rows_out.append({"email": email, "platform": platform, "days_in_warmup": days,
+                            "current_limit": acct.daily_limit, "desired_limit": acct.daily_limit,
+                            "result": "not_admitted", "vendor_message": None})
+            continue
+
+        desired = ramp_limit(days_val, plat_cfg)
+        if desired == acct.daily_limit:
+            stage.pass_on(email)
+            stage.flag(email, "fleet:limit_already_set")
+            rows_out.append({"email": email, "platform": platform, "days_in_warmup": days_val,
+                            "current_limit": acct.daily_limit, "desired_limit": desired,
+                            "result": "already_set", "vendor_message": None})
+            continue
+
+        if apply_:
+            try:
+                provider.set_daily_limit(email, desired)
+            except Exception as e:
+                stage.stop(email, "fleet:limits_failed", detail=str(e))
+                rows_out.append({"email": email, "platform": platform, "days_in_warmup": days_val,
+                                "current_limit": acct.daily_limit, "desired_limit": desired,
+                                "result": "failed", "vendor_message": str(e)})
+                continue
+        stage.pass_on(email)
+        rows_out.append({"email": email, "platform": platform, "days_in_warmup": days_val,
+                        "current_limit": acct.daily_limit, "desired_limit": desired,
+                        "result": "set" if apply_ else "would_set", "vendor_message": None})
+
+    for row in rows_out:
+        line = (f"{row['email']}  platform={row['platform']}  days={row['days_in_warmup']}  "
+               f"current={row['current_limit']}  desired={row['desired_limit']}  "
+               f"result={row['result']}")
+        if row["vendor_message"]:
+            line += f"  {row['vendor_message']}"
+        print(line)
+
+    ended = now_iso()
+    _, report = write_report(tool=TOOL, label=label, ledger=led, started=started,
+                             ended=ended, applied=apply_, extra={"accounts": rows_out},
                              directory=directory)
     if not report.get("balanced", True):
         print(led.render(), file=sys.stderr)
@@ -1186,6 +1368,10 @@ def main(argv: list[str] | None = None) -> int:
     p_bcc.add_argument("--apply", action="store_true")
     p_bcc.add_argument("--label", default=None)
 
+    p_limits = sub.add_parser("limits")
+    p_limits.add_argument("--apply", action="store_true")
+    p_limits.add_argument("--label", default=None)
+
     sub.add_parser("report")
     sub.add_parser("oauth-status")
     sub.add_parser("seats")
@@ -1225,6 +1411,10 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "bcc":
         code, _ = cmd_bcc(apply_=args.apply, label=args.label)
+        return code
+
+    if args.command == "limits":
+        code, _ = cmd_limits(apply_=args.apply, label=args.label)
         return code
 
     if args.command == "report":

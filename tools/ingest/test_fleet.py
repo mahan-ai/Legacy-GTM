@@ -33,6 +33,7 @@ from .fleet import (
     SECRET_COLUMNS,
     cmd_bcc,
     cmd_connect,
+    cmd_limits,
     cmd_oauth_status,
     cmd_report,
     cmd_seats,
@@ -41,6 +42,8 @@ from .fleet import (
     imap_mismatch,
     load_config,
     oauth_diff,
+    platform_of,
+    ramp_limit,
     read_credentials,
     reputation_ok,
     row_problem,
@@ -126,13 +129,19 @@ class _Recorder:
     def __init__(self, accounts_raw: list[dict], warmup: dict[str, dict] | None = None,
                 fail_emails: tuple[str, ...] = (), fail_message: str | None = None,
                 bcc_fail_emails: tuple[str, ...] = (), warmup_fail_ids: tuple[int, ...] = (),
-                bcc_overwrite_emails: tuple[str, ...] = ()):
+                bcc_overwrite_emails: tuple[str, ...] = (),
+                limits_fail_emails: tuple[str, ...] = ()):
         self.accounts_raw = [dict(a) for a in accounts_raw]
         self.warmup = dict(warmup or {})
         self.fail_emails = set(fail_emails)
         self.fail_message = fail_message or "smartlead 500: mailbox rejected, DNS not verified"
         self.bcc_fail_emails = set(bcc_fail_emails)
         self.warmup_fail_ids = set(warmup_fail_ids)
+        # `set_daily_limit`'s own update-route failure, kept distinct from
+        # `bcc_fail_emails` even though both hit the same route — a test
+        # reading this recorder's constructor should see which write it's
+        # simulating failing, not guess from an unrelated bcc-named flag.
+        self.limits_fail_emails = set(limits_fail_emails)
         # Simulates `/email-accounts/save` being a full-object UPSERT rather
         # than a merge — the exact live-semantics question the WP13 review
         # flagged as unproven. Every OTHER account in this recorder keeps
@@ -197,6 +206,8 @@ class _Recorder:
             email = acct.get("from_email")
             if email in self.bcc_fail_emails:
                 raise SmartleadError(f"smartlead: bcc write refused for {email}, mailbox locked")
+            if email in self.limits_fail_emails and "message_per_day" in body:
+                raise SmartleadError(f"smartlead: daily limit write refused for {email}, mailbox locked")
             if email in self.bcc_overwrite_emails:
                 # The bug under test: the route replaces the WHOLE stored
                 # object with the posted body, blanking every field the
@@ -211,6 +222,18 @@ class _Recorder:
                 self.accounts_raw[idx] = {**body, "id": acct_id, "from_email": email}
                 return {"ok": True}
             acct.update(body)
+            # Every fixture account in this module carries its daily cap
+            # under `max_email_per_day` (the field every real GET row in
+            # this repo has ever shown) — `to_account.daily_limit` checks
+            # that key FIRST, so a bare `acct.update({"message_per_day":
+            # N})` alone would leave `daily_limit` reading the OLD value on
+            # the next `accounts()` call even though the write landed,
+            # breaking `fleet limits`' own idempotency check. Mirroring it
+            # here simulates Smartlead's real GET actually reflecting the
+            # write, exactly like `set_daily_limit`'s own dual-key
+            # read-back already tolerates either spelling landing.
+            if "message_per_day" in body:
+                acct["max_email_per_day"] = body["message_per_day"]
             return {"ok": True}
 
         m = re.match(r"^/email-accounts/(\d+)/warmup$", path)
@@ -611,7 +634,7 @@ def test_credentials_body_uses_smartleads_documented_field_names():
     # `"warmup_enabled" is required` because these fields were absent.
     check("warmup_enabled defaults to True", body["warmup_enabled"], True)
     check("total_warmup_per_day defaults to 20", body["total_warmup_per_day"], 20)
-    check("daily_rampup defaults to 2", body["daily_rampup"], 2)
+    check("daily_rampup defaults to 5", body["daily_rampup"], 5)
     check("daily_rampup is an int, not a bool", isinstance(body["daily_rampup"], bool), False)
     check("reply_rate_percentage defaults to 30", body["reply_rate_percentage"], 30)
 
@@ -643,7 +666,7 @@ def test_credentials_body_warmup_override_and_no_warmup():
     }
     explicit = credentials_body(row, warmup=dict(DEFAULT_WARMUP_CONFIG))
     check("an explicitly-passed warmup config rides through unchanged",
-          explicit["daily_rampup"], 2)
+          explicit["daily_rampup"], 5)
     off = credentials_body(row, warmup={"warmup_enabled": False})
     check("--no-warmup's body carries warmup_enabled: False", off["warmup_enabled"], False)
     check("--no-warmup omits the other three warmup fields",
@@ -713,8 +736,8 @@ def test_connect_sends_warmup_fields_on_every_create():
     for body in bodies:
         check(f"{body['from_email']} body carries warmup_enabled: True",
               body.get("warmup_enabled"), True)
-        check(f"{body['from_email']} body's daily_rampup is the int 2",
-              body.get("daily_rampup"), 2)
+        check(f"{body['from_email']} body's daily_rampup is the int 5",
+              body.get("daily_rampup"), 5)
         check(f"{body['from_email']} body carries total_warmup_per_day: 20",
               body.get("total_warmup_per_day"), 20)
         check(f"{body['from_email']} body carries reply_rate_percentage: 30",
@@ -1166,6 +1189,92 @@ def test_missing_or_errored_warmup_stats_never_admits_to_pool():
           warmup_ready({}, min_days=14, good=("good", "excellent"), min_percent=90.0)[0], False)
 
 
+# ---------------------------------------------------------------- platform_of / ramp_limit
+
+def test_platform_of_derives_from_host_or_type():
+    check("smtp.gmail.com -> google", platform_of({"smtp_host": "smtp.gmail.com"}), "google")
+    check("SMTP.GMAIL.COM (case/space) -> google",
+          platform_of({"smtp_host": " SMTP.GMAIL.COM "}), "google")
+    check("smtp.office365.com -> microsoft",
+          platform_of({"smtp_host": "smtp.office365.com"}), "microsoft")
+    check("a custom SMTP host -> other",
+          platform_of({"smtp_host": "smtp.nairon-pm.com"}), "other")
+    check("no smtp_host, type GMAIL -> google (OAuth mailbox)",
+          platform_of({"type": "GMAIL"}), "google")
+    check("no smtp_host, type OUTLOOK -> microsoft (OAuth mailbox)",
+          platform_of({"type": "OUTLOOK"}), "microsoft")
+    check("neither signal present -> other", platform_of({}), "other")
+    check("type lowercase still matches", platform_of({"type": "gmail"}), "google")
+
+
+def test_ramp_limit_table_google():
+    google_cfg = {"min_days_in_warmup": 14, "entry_limit": 5, "ramp_step": 2,
+                 "ramp_every_days": 3, "target_limit": 10}
+    table = [
+        (14, 5), (16, 5), (17, 7), (19, 7), (20, 9), (22, 9), (23, 10), (100, 10),
+    ]
+    for days, want in table:
+        check(f"google day {days} -> limit {want}", ramp_limit(days, google_cfg), want)
+
+
+def test_ramp_limit_table_microsoft():
+    microsoft_cfg = {"min_days_in_warmup": 21, "entry_limit": 2, "ramp_step": 1,
+                     "ramp_every_days": 3, "target_limit": 5}
+    table = [
+        (21, 2), (23, 2), (24, 3), (26, 3), (27, 4), (30, 5), (100, 5),
+    ]
+    for days, want in table:
+        check(f"microsoft day {days} -> limit {want}", ramp_limit(days, microsoft_cfg), want)
+
+
+def test_ramp_limit_bare_config_falls_back_to_entry_limit():
+    check("empty platform config -> 0 (every field defaults to 0)", ramp_limit(50, {}), 0)
+
+
+def test_pool_admission_uses_platform_specific_threshold():
+    """google admits at 14 days, microsoft needs 21 — the flat `pool.
+    min_days_in_warmup` (14) would have wrongly admitted the young
+    Microsoft account below if platform-specific thresholds weren't
+    actually wired through `smartlead_pool`."""
+    platforms = {"google": {"min_days_in_warmup": 14},
+                "microsoft": {"min_days_in_warmup": 21}}
+    common = {"is_suspended": False, "first_name": "A", "last_name": "B",
+             "bcc": "crm@naironai.com", "signature": "sig"}
+    accounts_raw = [
+        {**common, "id": 1, "from_email": "g-young@nairon-pm.com", "smtp_host": "smtp.gmail.com"},
+        {**common, "id": 2, "from_email": "g-ready@nairon-pm.com", "smtp_host": "smtp.gmail.com"},
+        {**common, "id": 3, "from_email": "ms-young@nairon-pm.com", "smtp_host": "smtp.office365.com"},
+        {**common, "id": 4, "from_email": "ms-ready@nairon-pm.com", "smtp_host": "smtp.office365.com"},
+        {**common, "id": 5, "from_email": "other-young@nairon-pm.com"},
+    ]
+    warmup = {
+        "g-young@nairon-pm.com": {"warmup_reputation": "95%", "days_in_warmup": 10},
+        "g-ready@nairon-pm.com": {"warmup_reputation": "95%", "days_in_warmup": 20},
+        # 15 days clears the flat old default (14) but not Microsoft's real
+        # threshold (21) — this is the exact case a flat number gets wrong.
+        "ms-young@nairon-pm.com": {"warmup_reputation": "95%", "days_in_warmup": 15},
+        "ms-ready@nairon-pm.com": {"warmup_reputation": "95%", "days_in_warmup": 25},
+        "other-young@nairon-pm.com": {"warmup_reputation": "95%", "days_in_warmup": 10},
+    }
+    accounts = _accounts_from_raw(accounts_raw, warmup)
+    pool, exclusions = smartlead_pool(accounts, warmup, platforms=platforms)
+    check("both -ready accounts admitted", pool,
+          ["g-ready@nairon-pm.com", "ms-ready@nairon-pm.com"])
+    by_email = {e["email"]: e for e in exclusions}
+    check("google-young excluded, warmup_incomplete",
+          by_email["g-young@nairon-pm.com"]["reason"], "pool:warmup_incomplete")
+    check("google-young detail names the platform and its threshold",
+          "'google'" in by_email["g-young@nairon-pm.com"]["detail"] and
+          "14" in by_email["g-young@nairon-pm.com"]["detail"], True)
+    check("microsoft-young (15d) excluded even though 15 >= the old flat 14",
+          by_email["ms-young@nairon-pm.com"]["reason"], "pool:warmup_incomplete")
+    check("microsoft-young detail names the platform and its threshold",
+          "'microsoft'" in by_email["ms-young@nairon-pm.com"]["detail"] and
+          "21" in by_email["ms-young@nairon-pm.com"]["detail"], True)
+    check("other-platform account still uses the flat pool.min_days_in_warmup fallback (14)",
+          by_email["other-young@nairon-pm.com"]["reason"], "pool:warmup_incomplete")
+
+
 # ---------------------------------------------------------------- 16. oauth-status
 
 def test_oauth_status_counts_and_lists_the_remaining():
@@ -1327,6 +1436,170 @@ def test_run_report_persisted_and_balanced():
     check("report says balanced", report["balanced"], True)
 
 
+# ---------------------------------------------------------------- fleet limits
+
+_LIMITS_PLATFORMS = {
+    "google": {"min_days_in_warmup": 14, "entry_limit": 5, "ramp_step": 2,
+              "ramp_every_days": 3, "target_limit": 10},
+    "microsoft": {"min_days_in_warmup": 21, "entry_limit": 2, "ramp_step": 1,
+                 "ramp_every_days": 3, "target_limit": 5},
+}
+
+
+def _limits_config(**overrides) -> dict:
+    cfg = {"warmup": dict(DEFAULT_WARMUP_CONFIG), "bcc": [REQUIRED_BCC],
+          "pool": {"min_days_in_warmup": 14}, "platforms": _LIMITS_PLATFORMS,
+          "schedule": {}}
+    cfg.update(overrides)
+    return cfg
+
+
+def _limits_accounts_raw() -> list[dict]:
+    common = {"is_suspended": False, "first_name": "A", "last_name": "B",
+             "bcc": "crm@naironai.com"}
+    return [
+        # google, 17 days in warmup -> ramp_limit(17, google_cfg) = 7,
+        # current is 5 -> a real write is due.
+        {**common, "id": 301, "from_email": "g-ramp@nairon-pm.com",
+         "smtp_host": "smtp.gmail.com", "max_email_per_day": 5},
+        # google, 17 days -> desired 7, current already 7 -> idempotent.
+        {**common, "id": 302, "from_email": "g-set@nairon-pm.com",
+         "smtp_host": "smtp.gmail.com", "max_email_per_day": 7},
+        # microsoft, 10 days -> below its own 21-day threshold -> not_admitted.
+        {**common, "id": 303, "from_email": "ms-young@nairon-pm.com",
+         "smtp_host": "smtp.office365.com", "max_email_per_day": 2},
+        # no smtp_host/type at all -> platform 'other', no platforms entry.
+        {**common, "id": 304, "from_email": "other@nairon-pm.com",
+         "max_email_per_day": 12},
+        # google, 17 days -> desired 7, but the write itself fails.
+        {**common, "id": 305, "from_email": "g-fail@nairon-pm.com",
+         "smtp_host": "smtp.gmail.com", "max_email_per_day": 5},
+    ]
+
+
+def _limits_warmup() -> dict:
+    return {
+        "g-ramp@nairon-pm.com": {"warmup_reputation": "95%", "days_in_warmup": 17},
+        "g-set@nairon-pm.com": {"warmup_reputation": "95%", "days_in_warmup": 17},
+        "ms-young@nairon-pm.com": {"warmup_reputation": "95%", "days_in_warmup": 10},
+        "other@nairon-pm.com": {"warmup_reputation": "95%", "days_in_warmup": 30},
+        "g-fail@nairon-pm.com": {"warmup_reputation": "95%", "days_in_warmup": 17},
+    }
+
+
+def test_limits_dry_run_computes_desired_and_writes_nothing():
+    recorder = _Recorder(_limits_accounts_raw(), warmup=_limits_warmup())
+    provider = _provider(recorder)
+    with tempfile.TemporaryDirectory() as tmp:
+        code, report = cmd_limits(apply_=False, config=_limits_config(),
+                                  provider=provider, directory=tmp)
+        _record_stops(report)
+    check("dry run exits 0", code, 0)
+    check("dry run issues zero writes to the update route",
+          [c for c in recorder.calls if c[0] == "POST" and c[2] and "message_per_day" in c[2]],
+          [])
+    by_email = {r["email"]: r for r in report["report"]["accounts"]}
+    check("g-ramp would_set at the ramp-formula value (7)",
+          (by_email["g-ramp@nairon-pm.com"]["result"], by_email["g-ramp@nairon-pm.com"]["desired_limit"]),
+          ("would_set", 7))
+    check("g-set is already at its desired value -> already_set, not would_set",
+          by_email["g-set@nairon-pm.com"]["result"], "already_set")
+    check("ms-young (too young for its platform) -> not_admitted, current limit unchanged",
+          (by_email["ms-young@nairon-pm.com"]["result"], by_email["ms-young@nairon-pm.com"]["desired_limit"]),
+          ("not_admitted", 2))
+    check("other (no platform config) -> no_platform_config, current limit unchanged",
+          (by_email["other@nairon-pm.com"]["result"], by_email["other@nairon-pm.com"]["desired_limit"]),
+          ("no_platform_config", 12))
+
+
+def test_limits_apply_writes_message_per_day_and_is_idempotent_on_rerun():
+    recorder = _Recorder(_limits_accounts_raw(), warmup=_limits_warmup())
+    provider = _provider(recorder)
+    with tempfile.TemporaryDirectory() as tmp:
+        code, report = cmd_limits(apply_=True, config=_limits_config(),
+                                  provider=provider, directory=tmp)
+        _record_stops(report)
+    check("apply exits 0", code, 0)
+    limit_calls = sorted(
+        (int(re.match(r"^/email-accounts/(\d+)$", c[1]).group(1)), c[2])
+        for c in recorder.calls
+        if c[0] == "POST" and re.match(r"^/email-accounts/(\d+)$", c[1])
+        and c[2] and "message_per_day" in c[2])
+    check("writes go to exactly the two accounts whose desired limit differs "
+          "from current (g-ramp/301, g-fail/305) — g-set already matched, "
+          "ms-young/other were never eligible",
+          limit_calls, [(301, {"message_per_day": 7}), (305, {"message_per_day": 7})])
+    by_email = {r["email"]: r for r in report["report"]["accounts"]}
+    check("g-ramp result is 'set' under --apply", by_email["g-ramp@nairon-pm.com"]["result"], "set")
+
+    # Re-run against the SAME (now-mutated) recorder: g-ramp's account row
+    # was updated by the first apply, so a second pass must see it as
+    # already_set and issue no further write — idempotency, not just a
+    # correct first write.
+    with tempfile.TemporaryDirectory() as tmp2:
+        code2, report2 = cmd_limits(apply_=True, config=_limits_config(),
+                                    provider=provider, directory=tmp2)
+        _record_stops(report2)
+    by_email2 = {r["email"]: r for r in report2["report"]["accounts"]}
+    check("second pass: g-ramp now reads already_set, not set again",
+          by_email2["g-ramp@nairon-pm.com"]["result"], "already_set")
+    # Only the FIRST apply's call to account 301 should exist across BOTH
+    # passes — the recorder is the same mutable object both calls share.
+    calls_to_301 = [c for c in recorder.calls
+                    if c[0] == "POST" and c[1] == "/email-accounts/301"
+                    and c[2] and "message_per_day" in c[2]]
+    check("account 301 was written to exactly once across both runs (idempotent)",
+          len(calls_to_301), 1)
+
+
+def test_limits_write_failure_stops_limits_failed_verbatim():
+    recorder = _Recorder(_limits_accounts_raw(), warmup=_limits_warmup(),
+                         limits_fail_emails=("g-fail@nairon-pm.com",))
+    provider = _provider(recorder)
+    with tempfile.TemporaryDirectory() as tmp:
+        code, report = cmd_limits(apply_=True, config=_limits_config(),
+                                  provider=provider, directory=tmp)
+        _record_stops(report)
+    by_email = {r["email"]: r for r in report["report"]["accounts"]}
+    check("g-fail's vendor message is verbatim",
+          by_email["g-fail@nairon-pm.com"]["vendor_message"],
+          "smartlead: daily limit write refused for g-fail@nairon-pm.com, mailbox locked")
+    limits_stage = next(s for s in report["stages"] if s["name"] == "limits")
+    check("g-fail stops fleet:limits_failed",
+          next(s["reason"] for s in limits_stage["stopped"] if s["id"] == "g-fail@nairon-pm.com"),
+          "fleet:limits_failed")
+    check("limits stage balances (one real stop, everything else accounted for)",
+          report["balanced"], True)
+    check("cmd_limits still exits 0 (a stopped row doesn't unbalance the ledger)", code, 0)
+
+
+def test_limits_flags_already_set_and_no_platform_config():
+    recorder = _Recorder(_limits_accounts_raw(), warmup=_limits_warmup())
+    provider = _provider(recorder)
+    with tempfile.TemporaryDirectory() as tmp:
+        code, report = cmd_limits(apply_=True, config=_limits_config(),
+                                  provider=provider, directory=tmp)
+        _record_stops(report)
+    limits_stage = next(s for s in report["stages"] if s["name"] == "limits")
+    flags = {(f["id"], f["reason"]) for f in limits_stage["flags"]}
+    check("g-set flagged fleet:limit_already_set",
+          ("g-set@nairon-pm.com", "fleet:limit_already_set") in flags, True)
+    check("other flagged fleet:no_platform_config",
+          ("other@nairon-pm.com", "fleet:no_platform_config") in flags, True)
+    check("cmd_limits exits 0", code, 0)
+
+
+def test_limits_has_apply_flag():
+    # Unlike report/oauth-status/seats, `limits` DOES write (under --apply)
+    # — a structural check that its subparser really registers `--apply`.
+    with open(fleet.__file__) as f:
+        src = f.read()
+    idx = src.index('sub.add_parser("limits")')
+    snippet = src[idx:idx + 300]
+    check("the limits subparser registers --apply", '"--apply"' in snippet, True)
+    check("the limits subparser registers --label", '"--label"' in snippet, True)
+
+
 # ---------------------------------------------------------------- 22. every code reachable
 
 def test_every_fleet_reason_code_is_reachable():
@@ -1372,6 +1645,12 @@ TESTS = (
     test_smartlead_pool_one_row_per_exclusion_reason,
     test_reputation_ok_percent_word_and_unparseable,
     test_missing_or_errored_warmup_stats_never_admits_to_pool,
+    # platform-specific pool admission + daily-limit ramp (adopted plan)
+    test_platform_of_derives_from_host_or_type,
+    test_ramp_limit_table_google,
+    test_ramp_limit_table_microsoft,
+    test_ramp_limit_bare_config_falls_back_to_entry_limit,
+    test_pool_admission_uses_platform_specific_threshold,
     test_oauth_status_counts_and_lists_the_remaining,
     test_oauth_status_survives_a_duplicate_and_two_blank_rows,
     test_fleet_py_never_mentions_save_oauth_account,
@@ -1381,6 +1660,12 @@ TESTS = (
     test_gitignore_guard_refuses_an_unignored_path,
     test_missing_csv_at_an_unignored_path_still_reaches_zero,
     test_run_report_persisted_and_balanced,
+    # fleet limits (adopted platform-ramp plan)
+    test_limits_dry_run_computes_desired_and_writes_nothing,
+    test_limits_apply_writes_message_per_day_and_is_idempotent_on_rerun,
+    test_limits_write_failure_stops_limits_failed_verbatim,
+    test_limits_flags_already_set_and_no_platform_config,
+    test_limits_has_apply_flag,
     # WPL4 unit B: LinkedIn seat report
     test_seats_two_of_three_connected_ready,
     test_seats_one_connected_stops_missing,

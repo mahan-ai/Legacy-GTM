@@ -1318,6 +1318,79 @@ def test_set_account_bcc_still_raises_when_the_value_does_not_land():
         pass
 
 
+# ------------------------------------------------------------------ 19c. set_daily_limit
+
+def test_set_daily_limit_uses_the_dedicated_update_route_with_message_per_day():
+    """`fleet limits`'s write — the SAME dedicated update route
+    `set_account_bcc` uses, field `message_per_day` per the adopted
+    platform-ramp plan."""
+    calls = []
+    reads = {"n": 0}
+
+    def _accounts(**k):
+        reads["n"] += 1
+        limit = 7 if reads["n"] > 1 else 5
+        return {"a@x.com": Account(email="a@x.com", daily_limit=limit,
+                                   raw={"id": 42, "max_email_per_day": limit})}
+
+    def _request(method, path, body=None, params=None):
+        calls.append((method, path, body))
+        return {"ok": True}
+
+    p = SmartleadProvider(api_key="test-key", dry_run=False)
+    p.accounts = _accounts
+    p._request = _request
+
+    p.set_daily_limit("a@x.com", 7)
+
+    check("exactly one write call", len(calls), 1)
+    method, path, body = calls[0]
+    check("the write is a POST", method, "POST")
+    check("the write hits the dedicated update route, by id, never /save",
+          path, "/email-accounts/42")
+    check("the write body carries ONLY message_per_day — no other field, no id",
+          body, {"message_per_day": 7})
+
+
+def test_set_daily_limit_accepts_either_read_back_field_spelling():
+    """The read-back tolerates the value landing under EITHER
+    `Account.daily_limit` (`max_email_per_day`, `to_account`'s own
+    precedence) or a bare `message_per_day` key — the same
+    write-vs-read-name uncertainty `set_account_bcc`'s own bcc/bcc_email
+    split already established for this API."""
+    def _accounts(**k):
+        # daily_limit stays 5 (max_email_per_day never moved) but the raw
+        # row now carries message_per_day=7 — the OTHER possible real shape.
+        return {"a@x.com": Account(email="a@x.com", daily_limit=5,
+                                   raw={"id": 42, "max_email_per_day": 5, "message_per_day": 7})}
+
+    p = SmartleadProvider(api_key="test-key", dry_run=False)
+    p.accounts = _accounts
+    p._request = lambda *a, **k: {"ok": True}
+
+    try:
+        p.set_daily_limit("a@x.com", 7)
+    except SmartleadError:
+        FAILURES.append("set_daily_limit should accept message_per_day landing "
+                        "even when daily_limit itself didn't move")
+
+
+def test_set_daily_limit_still_raises_when_neither_field_landed():
+    def _accounts(**k):
+        return {"a@x.com": Account(email="a@x.com", daily_limit=5,
+                                   raw={"id": 42, "max_email_per_day": 5})}
+
+    p = SmartleadProvider(api_key="test-key", dry_run=False)
+    p.accounts = _accounts
+    p._request = lambda *a, **k: {"ok": True}
+
+    try:
+        p.set_daily_limit("a@x.com", 7)
+        FAILURES.append("set_daily_limit should raise when the read-back limit never changed")
+    except SmartleadError:
+        pass
+
+
 # ------------------------------------------------------------------ 20. campaigns_holding
 
 def test_campaigns_holding_parses_a_membership_list():
@@ -1425,7 +1498,25 @@ def test_backoff_on_429():
 
 # ---------------------------------------------------------------- run all
 
+def test_enrich_warmup():
+    """Live warmup-stats body has no days/reputation; they come from the account row."""
+    from datetime import date
+    live = json.load(open(os.path.join(FIXTURES_DIR, "warmup_stats_live.json")))
+    raw = {"id": 23437544, "warmup_details": {"warmup_created_at": "2026-09-17T20:11:30.666Z", "warmup_reputation": "0%"}}
+    out = smartlead.enrich_warmup(raw, live, today=date(2026, 10, 2))
+    check("days_in_warmup derived from warmup_created_at", out["days_in_warmup"], 15)
+    check("warmup_reputation copied from warmup_details", out["warmup_reputation"], "0%")
+    check("stats counts untouched", out["sent_count"], "0")
+    kept = smartlead.enrich_warmup(raw, {"days_in_warmup": 21, "warmup_reputation": "95%"}, today=date(2026, 10, 2))
+    check("explicit days never overridden", kept["days_in_warmup"], 21)
+    check("explicit reputation never overridden", kept["warmup_reputation"], "95%")
+    check("error bodies pass through", smartlead.enrich_warmup(raw, {"error": "x"}), {"error": "x"})
+    check("None passes through", smartlead.enrich_warmup(raw, None), None)
+    check("no created_at -> no days", "days_in_warmup" in (smartlead.enrich_warmup({"id": 1}, dict(live)) or {}), False)
+
+
 TESTS = (
+    test_enrich_warmup,
     test_no_network_guard,
     test_module_never_logs_a_built_url,
     test_smoke_has_no_apply_flag,
@@ -1463,6 +1554,9 @@ TESTS = (
     test_assign_accounts_verifies_and_refuses_unknown_emails,
     test_set_account_bcc_uses_the_dedicated_update_route_not_save,
     test_set_account_bcc_still_raises_when_the_value_does_not_land,
+    test_set_daily_limit_uses_the_dedicated_update_route_with_message_per_day,
+    test_set_daily_limit_accepts_either_read_back_field_spelling,
+    test_set_daily_limit_still_raises_when_neither_field_landed,
     test_campaigns_holding_parses_a_membership_list,
     test_implements_every_protocol_method,
     test_backoff_on_429,

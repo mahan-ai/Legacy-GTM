@@ -1571,6 +1571,19 @@ def build_smartlead_config(spec: copy_doc.CampaignSpec, *,
         "settings": {
             "send_as_plain_text": True,
             "track_settings": ["DONT_EMAIL_OPEN", "DONT_LINK_CLICK"],
+            # Adopted mailbox-fleet plan: Smartlead's own ESP matching is a
+            # PREFERENCE, not a hard filter — a surplus of non-matching
+            # senders still sends once matched leads run out (this file's
+            # own gotcha in CLAUDE.md's fleet section). `enable_ai_esp_
+            # matching` is already a real `smartlead.SETTINGS_FIELDS`
+            # member, so this rides through the exact same generic write/
+            # verify path `send_as_plain_text` already does — the create
+            # path's `settings_cfg` GET-back-and-`_write_verified` loop
+            # (`smartlead.py`, `create_campaign`) and the adopt path's own
+            # per-field diff (`apply_actions`'s `for field_name, desired in
+            # config["settings"].items()`) both pick it up with no further
+            # code change. `--apply` was never run for this change.
+            "enable_ai_esp_matching": True,
         },
         "schedule": {
             "timezone": spec.timezone,
@@ -3711,9 +3724,11 @@ def selftest() -> bool:
           [s.delay_after_days for s in cfg["steps"]], list(clean_spec.delays))
     check("no senders key", "senders" in cfg, False)
     check("no status key", "status" in cfg, False)
-    check("settings forces plain text and the confirmed tracking spelling",
+    check("settings forces plain text, the confirmed tracking spelling, and ESP matching on "
+          "(adopted mailbox-fleet plan)",
           cfg["settings"], {"send_as_plain_text": True,
-                            "track_settings": ["DONT_EMAIL_OPEN", "DONT_LINK_CLICK"]})
+                            "track_settings": ["DONT_EMAIL_OPEN", "DONT_LINK_CLICK"],
+                            "enable_ai_esp_matching": True})
     check("schedule carries the doc's window plus the resolved Monday-Friday "
           "days_of_the_week (§7 Q5 resolved 2026-09-16, the incident fix)",
           cfg["schedule"], {"timezone": clean_spec.timezone,
@@ -3831,6 +3846,11 @@ def selftest() -> bool:
           len(adopt_update_calls) >= 1, True)
     check("the schedule write includes days_of_the_week (the incident's fix)",
           all("days_of_the_week" in c[2] for c in adopt_update_calls), True)
+    check("adopt's read-back diff (config['settings'].items() vs live_raw.get(field)) "
+          "patches enable_ai_esp_matching on since the live campaign lacked it "
+          "(adopted mailbox-fleet plan — Smartlead's ESP matching is a preference, "
+          "not a hard filter, so this must actually turn on)",
+          any(c[2].get("enable_ai_esp_matching") is True for c in adopt_update_calls), True)
     check("no create_campaign call was ever made for the adopted row",
           any(c[0] == "create_campaign" and c[1] == "sl-adopt" for c in fsl.calls), False)
     check("no set_sequence call: row 4's live sequence already matches the copy doc",

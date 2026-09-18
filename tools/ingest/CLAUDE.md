@@ -2698,10 +2698,11 @@ Fleet management for the Smartlead mailbox pool — connect, warm, BCC, shared
 pool and staggered schedules (`context/process/10-smartlead-migration.md`
 §4, design package 4).
 
-- Five commands: `python3 -m tools.ingest.fleet connect --csv <path> [--apply]
+- Six commands: `python3 -m tools.ingest.fleet connect --csv <path> [--apply]
   [--no-warmup]`, `... fleet warm [--apply]`, `... fleet bcc [--apply]`,
-  `... fleet report` and `... fleet oauth-status` (the last two are always
-  read-only) — plus the fixture suite, `python3 -m tools.ingest.test_fleet`.
+  `... fleet limits [--apply]`, `... fleet report` and `... fleet
+  oauth-status` (the last two are always read-only) — plus the fixture
+  suite, `python3 -m tools.ingest.test_fleet`.
   `--no-warmup` is for a vendor mailbox already warming under the vendor's
   own tool — it sends `warmup_enabled: False` alone on the create call,
   never Smartlead's own warmup settings, so the two never double-send.
@@ -3034,6 +3035,96 @@ findings, and where each landed:
   corruption-detector regression tests meaningful against the route that's
   actually used now.
 
+**Adopted 2026-09-18 — the fleet is now provider-platform-specific, not one
+flat number.** Config, never code constants: `fleet_config.json` gains a
+`platforms` block (`google`/`microsoft`, each with `min_days_in_warmup`,
+`entry_limit`, `ramp_step`, `ramp_every_days`, `target_limit`); `pool.
+min_days_in_warmup` stays as the fallback threshold for `other` (a mailbox
+neither Google nor Microsoft) and for any platform absent from `platforms`.
+
+- **`fleet.platform_of(raw_account)`** (pure) is the one place a connected
+  account's platform is decided: `smtp_host == 'smtp.gmail.com'` OR
+  Smartlead's own `type == 'GMAIL'` -> `'google'`; `smtp_host ==
+  'smtp.office365.com'` OR `type == 'OUTLOOK'` -> `'microsoft'`; else
+  `'other'`. Reuses `smtp_type`'s own host match rather than a second
+  literal comparison — `smtp_type` is only consulted when a host is
+  actually present, since `smtp_type("")`'s catch-all `"SMTP"` carries no
+  platform signal on its own. The `type` check exists independently of the
+  host so an OAuth-connected mailbox (no `smtp_host` this module ever
+  wrote) still resolves.
+- **Pool admission is now per-platform.** `fleet.smartlead_pool` takes a
+  `platforms` dict; each account's own `min_days_in_warmup` comes from its
+  platform's entry (Google 14 days, Microsoft 21 — Microsoft's own
+  reputation signal takes longer to trust, which is why the flat number
+  moved), falling back to the `min_days` param (`pool.min_days_in_warmup`)
+  for `other`. The stop reason is still `pool:warmup_incomplete` — only
+  the threshold and the detail change; `warmup_ready` gained an optional
+  `platform` kwarg purely to name the platform and its threshold in that
+  detail (`"days_in_warmup 15 < 21 for platform 'microsoft' (needs 21+
+  days)"`), with every pre-existing caller that never passes it getting
+  the exact same string it always has. `fleet.cmd_report` and
+  `instantly_setup.active_pool`'s smartlead branch both thread
+  `config['platforms']` through — the pool rule still lives in exactly one
+  function.
+- **`fleet limits [--apply]`** — a new subcommand, dry run by default like
+  every other write-capable one in this file. For each connected,
+  platform-admitted account it computes `fleet.ramp_limit(days_in_warmup,
+  platform_cfg)` = `min(target_limit, entry_limit + ramp_step *
+  floor(max(0, days_in_warmup - min_days_in_warmup) / ramp_every_days))`
+  and, under `--apply`, writes it via the new
+  `SmartleadProvider.set_daily_limit(email, limit)` — the SAME dedicated
+  update route `set_account_bcc` uses (`POST /email-accounts/{id}`), field
+  `message_per_day`. An account younger than its platform's
+  `min_days_in_warmup` is not admitted to the pool yet — its current limit
+  is left alone and it stops `fleet:not_admitted` (new code). An account
+  on a platform with NO `platforms` entry (today, `other`) has no ramp
+  curve to compute from — passed and flagged `fleet:no_platform_config`
+  (new flag), not stopped, since this is a config gap, not a per-account
+  problem. A desired limit equal to the current one is passed and flagged
+  `fleet:limit_already_set` (new flag), no write issued — idempotent by
+  construction, proven by a same-recorder two-pass test
+  (`test_limits_apply_writes_message_per_day_and_is_idempotent_on_rerun`).
+  A failed write stops `fleet:limits_failed` (new code), vendor text kept
+  verbatim, same posture as every other write-failure code in this file.
+  Ledgered, run-reported, and prints a table: `email  platform=…  days=…
+  current=…  desired=…  result=…`.
+- **`set_daily_limit`'s read-back tolerates either field spelling landing.**
+  `smartlead.py`'s own precedent (the `bcc`/`bcc_email` read/write split
+  documented above) means a write-side field name is not guaranteed to be
+  the read-side one — `set_daily_limit` writes `message_per_day` and
+  accepts the value landing under EITHER `Account.daily_limit`
+  (`max_email_per_day`, checked first by `to_account`) or a raw
+  `message_per_day` key, rather than assuming which one a live GET
+  actually echoes back. Unconfirmed against the real API — no live
+  `fleet limits --apply` has run yet.
+- **`inboxkit_export.py` gains `--daily-limit-google`/`--daily-limit-
+  microsoft`**, overriding the uniform `--daily-limit` for a mailbox on
+  that platform only, keyed off the InboxKit mailbox's own `platform`
+  field (`GOOGLE`/`MICROSOFT`, the same field `PLATFORM_HOSTS` already
+  keys off). Neither flag given keeps the exact pre-existing uniform
+  behaviour — this is opt-in, never a new default, so existing invocations
+  never change output. Intended invocation once the fleet's platform mix
+  is known: `python3 -m tools.ingest.inboxkit_export --workspace <uid>
+  --daily-limit-google 10 --daily-limit-microsoft 5` (dry by default,
+  `--write` to actually export).
+- **`campaign_reconcile.build_smartlead_config`'s desired settings now
+  include `enable_ai_esp_matching: True`.** `--provider smartlead --apply`
+  will turn it on for every campaign (create AND adopt); `enable_ai_esp_
+  matching` was already a real `smartlead.SETTINGS_FIELDS` member, so this
+  rides the existing generic write/verify plumbing with no other code
+  change — the create path's `settings_cfg` GET-back-and-`_write_verified`
+  loop, and the adopt path's own per-field diff against the live GET's
+  raw body, both pick it up automatically. **Gotcha this unlocks:**
+  Smartlead's ESP matching is a PREFERENCE, not a hard filter — once
+  matched leads run out, surplus non-matching mailboxes still send. This
+  means Microsoft sender capacity must stay BELOW the Microsoft-hosted
+  lead inflow (the ramp curve's lower `entry_limit`/`target_limit` above
+  is part of why), or the "preference" quietly stops mattering and every
+  mailbox sends regardless of ESP match. `--apply` was never run for this
+  change; the selftest's adopt scenario proves the read-back diff patches
+  the field on for a live campaign that predates it
+  (`campaign_reconcile --selftest`, 398 checks).
+
 ## The InboxKit export
 
 `inboxkit_export.py` turns InboxKit's mailbox API into `fleet.py`'s own
@@ -3041,12 +3132,24 @@ findings, and where each landed:
 reaches `fleet connect` without a hand-typed CSV.
 
 ```bash
-python3 -m tools.ingest.test_inboxkit_export         # 12 checks, fixtures only, no network
-python3 -m tools.ingest.inboxkit_export --selftest   # same 12, via the CLI entry point
+python3 -m tools.ingest.test_inboxkit_export         # 16 checks (12 + 4 platform-override), fixtures only, no network
+python3 -m tools.ingest.inboxkit_export --selftest   # same 16, via the CLI entry point
 set -a && . ./.env && set +a && python3 -m tools.ingest.inboxkit_export \
-    --workspace <uid> [--status active] [--daily-limit N] [--label X]   # dry by default
+    --workspace <uid> [--status active] [--daily-limit N] \
+    [--daily-limit-google N] [--daily-limit-microsoft N] [--label X]   # dry by default
 # add --write to actually create --out (default tools/ingest/fleet_credentials.csv)
 ```
+
+**`--daily-limit-google`/`--daily-limit-microsoft` (adopted mailbox-fleet
+plan, 2026-09-18)** override `--daily-limit` for a mailbox on that platform
+only — `build_row` picks the override by the InboxKit mailbox's own
+`platform` field (`GOOGLE`/`MICROSOFT`), never a second lookup. Neither
+flag given is BYTE-IDENTICAL to the pre-existing uniform behaviour — this
+was a deliberate choice over defaulting to google=10/microsoft=5
+automatically, to avoid surprising an existing invocation that only ever
+passed `--daily-limit`. Once the fleet's platform split is known, the
+intended invocation carries both: `--daily-limit-google 10
+--daily-limit-microsoft 5`.
 
 - **Two ledger stages, `mailboxes` then `credentials`, own vocabulary
   (`reasons.INBOXKIT_REASONS`/`FLAGS`, an `export:` prefix — never `fleet:`,

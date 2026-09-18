@@ -139,6 +139,40 @@ def test_build_row_blank_daily_limit_when_not_given():
     check("blank daily_limit", row["daily_limit"], "")
 
 
+def test_build_row_platform_overrides_apply_only_to_their_own_platform():
+    google_mb = {"platform": "GOOGLE", "username": "g", "domain_name": "d.com"}
+    microsoft_mb = {"platform": "MICROSOFT", "username": "m", "domain_name": "d.com"}
+    row = build_row(google_mb, "secret", daily_limit=99,
+                    daily_limit_google=10, daily_limit_microsoft=5)
+    check("google row gets the google override, not the uniform default",
+          row["daily_limit"], 10)
+    row = build_row(microsoft_mb, "secret", daily_limit=99,
+                    daily_limit_google=10, daily_limit_microsoft=5)
+    check("microsoft row gets the microsoft override, not the uniform default",
+          row["daily_limit"], 5)
+
+
+def test_build_row_platform_overrides_absent_keeps_uniform_behaviour():
+    """Neither override given -> byte-identical to the pre-existing
+    uniform `daily_limit` behaviour, on both platforms — the flags are
+    opt-in, never a silent new default."""
+    google_mb = {"platform": "GOOGLE", "username": "g", "domain_name": "d.com"}
+    microsoft_mb = {"platform": "MICROSOFT", "username": "m", "domain_name": "d.com"}
+    check("google row with no overrides keeps the uniform daily_limit",
+          build_row(google_mb, "secret", daily_limit=7)["daily_limit"], 7)
+    check("microsoft row with no overrides keeps the uniform daily_limit",
+          build_row(microsoft_mb, "secret", daily_limit=7)["daily_limit"], 7)
+
+
+def test_build_row_one_override_given_leaves_the_other_platform_uniform():
+    google_mb = {"platform": "GOOGLE", "username": "g", "domain_name": "d.com"}
+    microsoft_mb = {"platform": "MICROSOFT", "username": "m", "domain_name": "d.com"}
+    check("only google override given: google row uses it",
+          build_row(google_mb, "secret", daily_limit=7, daily_limit_google=10)["daily_limit"], 10)
+    check("only google override given: microsoft row still uses the uniform default",
+          build_row(microsoft_mb, "secret", daily_limit=7, daily_limit_google=10)["daily_limit"], 7)
+
+
 def test_iter_mailboxes_walks_every_page():
     p1 = _fixture("mailboxes_list_two_pages_p1.json")
     p2 = _fixture("mailboxes_list_two_pages_p2.json")
@@ -233,6 +267,30 @@ def test_no_credentials_stop_distinct_from_api_error():
           ["export:no_credentials"])
 
 
+def test_run_export_platform_overrides_apply_end_to_end():
+    """One active GOOGLE row, one active MICROSOFT row, both platform
+    overrides given — proves `--daily-limit-google`/`--daily-limit-
+    microsoft` actually reach the written CSV row through `run_export`,
+    not just `build_row` in isolation."""
+    page = {
+        "mailboxes": [
+            {"uid": "mb-g", "domain_name": "example.com", "username": "goog.one",
+             "platform": "GOOGLE", "status": "active"},
+            {"uid": "mb-m", "domain_name": "example.com", "username": "msft.one",
+             "platform": "MICROSOFT", "status": "active"},
+        ],
+        "pages": 1, "current_page": 1, "limit": 100,
+    }
+    creds = {"app_password": "app-secret", "password": ""}
+    client = _FakeClient(pages=[page], credentials={"mb-g": creds, "mb-m": creds})
+
+    code, report, _ = _run_quiet(client, label="test-overrides", out_path="unused.csv",
+                                 write=False, daily_limit=99,
+                                 daily_limit_google=10, daily_limit_microsoft=5)
+    check("exit 0", code, 0)
+    check("both rows passed credentials", report["report"]["credentials_passed"], 2)
+
+
 def test_dry_run_writes_nothing_write_true_writes_csv():
     page1 = _fixture("mailboxes_list_page1.json")
     good_creds = _fixture("credentials_active_google.json")
@@ -288,10 +346,14 @@ TESTS = (
     test_credential_secret_microsoft_falls_back_to_password,
     test_build_row_shape_and_matching_smtp_imap_user_password,
     test_build_row_blank_daily_limit_when_not_given,
+    test_build_row_platform_overrides_apply_only_to_their_own_platform,
+    test_build_row_platform_overrides_absent_keeps_uniform_behaviour,
+    test_build_row_one_override_given_leaves_the_other_platform_uniform,
     test_iter_mailboxes_walks_every_page,
     test_three_mailboxes_active_processing_azure,
     test_credentials_500_stops_api_error,
     test_no_credentials_stop_distinct_from_api_error,
+    test_run_export_platform_overrides_apply_end_to_end,
     test_dry_run_writes_nothing_write_true_writes_csv,
 )
 

@@ -50,7 +50,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import date
+from datetime import date, datetime, timezone
 from typing import Callable, Literal
 
 from .provider import Account, Campaign, Event, Schedule, Step, Variant
@@ -362,6 +362,34 @@ def assemble_campaign(camp: dict, sequences: list[dict], assigned: list[dict]) -
         schedule=schedule,
         raw={**camp, "sequences": sequences, "email_accounts": assigned},
     )
+
+
+def enrich_warmup(raw: dict, warmup: dict | None, *, today: "date | None" = None) -> dict | None:
+    """PURE. The live `GET /email-accounts/{id}/warmup-stats` body carries
+    counts and `stats_by_date` only — no `days_in_warmup`, no
+    `warmup_reputation` (verified 2026-09-18 on the pilot mailboxes: every
+    account read `days=None` and the pool would never have admitted anyone).
+    Both live on the account row instead, under `warmup_details`:
+    `warmup_created_at` (when Smartlead switched warm-up on) and
+    `warmup_reputation` ('0%' at first). Fill them in when the stats body
+    lacks them so `fleet.warmup_ready` measures real days. Never overrides a
+    value the stats body already carries; leaves `{'error': ...}` alone."""
+    if warmup is None or "error" in (warmup or {}):
+        return warmup
+    out = dict(warmup)
+    details = (raw or {}).get("warmup_details") or {}
+    if out.get("days_in_warmup") in (None, ""):
+        created = details.get("warmup_created_at") or (raw or {}).get("created_at")
+        if created:
+            try:
+                start = datetime.fromisoformat(str(created).replace("Z", "+00:00")).date()
+                ref = today or datetime.now(timezone.utc).date()
+                out["days_in_warmup"] = max(0, (ref - start).days)
+            except ValueError:
+                pass
+    if out.get("warmup_reputation") in (None, "") and details.get("warmup_reputation") not in (None, ""):
+        out["warmup_reputation"] = details["warmup_reputation"]
+    return out
 
 
 def to_account(raw: dict, warmup: dict | None = None) -> Account:
@@ -1305,7 +1333,7 @@ class SmartleadProvider:
                         warmup = self._request("GET", f"/email-accounts/{raw.get('id')}/warmup-stats")
                     except SmartleadError as e:
                         warmup = {"error": str(e)}
-                account = to_account(raw, warmup)
+                account = to_account(raw, enrich_warmup(raw, warmup))
                 if account.email:
                     out[account.email] = account
             if not rows or len(rows) < limit:
@@ -1549,6 +1577,31 @@ class SmartleadProvider:
         wanted = {b.strip() for b in bcc if b.strip()}
         if updated is None or set(updated.bcc) != wanted:
             raise SmartleadError(f"set_account_bcc: value did not land for {email!r}")
+
+    def set_daily_limit(self, email: str, limit: int) -> None:
+        """`fleet limits`'s write — the SAME dedicated update route
+        `set_account_bcc` above uses (`POST /email-accounts/{id}`), for the
+        daily send cap instead of the BCC field. Sent as `message_per_day`
+        per the adopted platform-ramp plan; `to_account`'s own read
+        (`daily_limit`) checks `max_email_per_day` FIRST and
+        `message_per_day` second (its docstring's precedent: a Smartlead
+        write-side and read-side field name are not always the same
+        spelling — see `to_account`'s `bcc`/`bcc_email` split above), so
+        the read-back below accepts EITHER key landing the value rather
+        than assuming which one a live GET actually echoes back."""
+        if self.dry_run or not self.api_key:
+            return
+        acct = self.accounts(warmup_stats=False).get(email.strip().lower())
+        if acct is None:
+            raise ValueError(f"set_daily_limit: no such mailbox {email!r}")
+        self._request("POST", f"/email-accounts/{acct.raw.get('id')}",
+                      {"message_per_day": limit})
+        self._accounts_cache.clear()
+        updated = self.accounts(warmup_stats=False).get(email.strip().lower())
+        landed = updated is not None and (
+            updated.daily_limit == limit or updated.raw.get("message_per_day") == limit)
+        if not landed:
+            raise SmartleadError(f"set_daily_limit: value did not land for {email!r}")
 
 
 # ══════════════════════════════════════════════════════════════════ --smoke CLI

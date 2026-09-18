@@ -203,16 +203,31 @@ def credential_secret(platform: str, creds: dict) -> str:
     return app_password or password
 
 
-def build_row(mb: dict, secret: str, *, daily_limit: int | None) -> dict:
+def build_row(mb: dict, secret: str, *, daily_limit: int | None,
+             daily_limit_google: int | None = None,
+             daily_limit_microsoft: int | None = None) -> dict:
     """PURE: one InboxKit mailbox + its resolved secret -> one
     `fleet.CREDENTIAL_COLUMNS`-shaped row, plus `daily_limit`.
     `smtp_user`/`imap_user` are the same address and
     `smtp_password`/`imap_password` are the same secret ON PURPOSE — this is
     exactly the shape `fleet.imap_mismatch` requires to avoid
-    `fleet:imap_user_differs` once this CSV reaches `fleet connect`."""
+    `fleet:imap_user_differs` once this CSV reaches `fleet connect`.
+
+    `daily_limit_google`/`daily_limit_microsoft` (adopted platform-ramp
+    plan) override the uniform `daily_limit` for a mailbox on that
+    platform, WHEN GIVEN — the row's own `mb['platform']` (already the
+    same `GOOGLE`/`MICROSOFT` this function keys `PLATFORM_HOSTS` off of)
+    decides which override applies, never a second lookup. Passing
+    neither leaves every existing invocation's uniform behaviour byte for
+    byte unchanged — this is an opt-in, not a new default."""
     platform = (mb.get("platform") or "").upper()
     hosts = PLATFORM_HOSTS[platform]
     email = mailbox_email(mb)
+    effective_limit = daily_limit
+    if platform == "GOOGLE" and daily_limit_google is not None:
+        effective_limit = daily_limit_google
+    elif platform == "MICROSOFT" and daily_limit_microsoft is not None:
+        effective_limit = daily_limit_microsoft
     return {
         "email": email,
         "first_name": mb.get("first_name", "") or "",
@@ -225,7 +240,7 @@ def build_row(mb: dict, secret: str, *, daily_limit: int | None) -> dict:
         "imap_port": hosts["imap_port"],
         "imap_user": email,
         "imap_password": secret,
-        "daily_limit": daily_limit if daily_limit is not None else "",
+        "daily_limit": effective_limit if effective_limit is not None else "",
     }
 
 
@@ -240,7 +255,10 @@ def write_csv(rows: list[dict], path: str) -> None:
 
 
 def run_export(client, *, status_filter: str | None = None,
-               daily_limit: int | None = None, label: str | None = None,
+               daily_limit: int | None = None,
+               daily_limit_google: int | None = None,
+               daily_limit_microsoft: int | None = None,
+               label: str | None = None,
                out_path: str = DEFAULT_OUT, write: bool = False,
                directory: str | None = None) -> tuple[int, dict]:
     """The whole export, minus argument parsing and the gitignore guard on
@@ -296,7 +314,9 @@ def run_export(client, *, status_filter: str | None = None,
             continue
         cred_stage.pass_on(uid)
         cred_rows.append({"uid": uid, "result": "passed", "reason": None})
-        csv_rows.append(build_row(mb, secret, daily_limit=daily_limit))
+        csv_rows.append(build_row(mb, secret, daily_limit=daily_limit,
+                                  daily_limit_google=daily_limit_google,
+                                  daily_limit_microsoft=daily_limit_microsoft))
 
     wrote_path = None
     if write and csv_rows:
@@ -359,7 +379,16 @@ def main(argv: list[str] | None = None) -> int:
                              "(e.g. active); this module only ever PASSES 'active' "
                              "rows regardless of this filter")
     parser.add_argument("--out", default=DEFAULT_OUT)
-    parser.add_argument("--daily-limit", type=int, default=None)
+    parser.add_argument("--daily-limit", type=int, default=None,
+                        help="uniform daily_limit for every exported row; unchanged "
+                             "default behaviour whenever neither --daily-limit-google "
+                             "nor --daily-limit-microsoft is given")
+    parser.add_argument("--daily-limit-google", type=int, default=None,
+                        help="overrides --daily-limit for GOOGLE-platform mailboxes only "
+                             "(adopted plan default: 10)")
+    parser.add_argument("--daily-limit-microsoft", type=int, default=None,
+                        help="overrides --daily-limit for MICROSOFT-platform mailboxes only "
+                             "(adopted plan default: 5)")
     parser.add_argument("--label", default=None)
     parser.add_argument("--write", action="store_true",
                         help="actually write the CSV; without this the run reports "
@@ -376,6 +405,8 @@ def main(argv: list[str] | None = None) -> int:
     # path THIS module writes) — nothing else to check before it runs.
     client = InboxKitClient(api_key=api_key, workspace=args.workspace)
     code, _ = run_export(client, status_filter=args.status, daily_limit=args.daily_limit,
+                         daily_limit_google=args.daily_limit_google,
+                         daily_limit_microsoft=args.daily_limit_microsoft,
                          label=args.label, out_path=args.out, write=args.write)
     return code
 

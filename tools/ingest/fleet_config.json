@@ -14,6 +14,23 @@
     ],
     "min_reputation_percent": 90
   },
+  "platforms": {
+    "_comment": "Per-platform pool admission threshold and daily-limit ramp curve. 'other' (any mailbox that is neither Google nor Microsoft by fleet.platform_of) has no entry here on purpose - it falls back to pool.min_days_in_warmup for admission and is reported fleet:no_platform_config (no ramp curve exists to compute a limit) by `fleet limits`.",
+    "google": {
+      "min_days_in_warmup": 14,
+      "entry_limit": 5,
+      "ramp_step": 2,
+      "ramp_every_days": 3,
+      "target_limit": 10
+    },
+    "microsoft": {
+      "min_days_in_warmup": 21,
+      "entry_limit": 2,
+      "ramp_step": 1,
+      "ramp_every_days": 3,
+      "target_limit": 5
+    }
+  },
   "bcc": [
     "crm@naironai.com"
   ],
