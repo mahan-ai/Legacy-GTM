@@ -257,3 +257,7 @@ the answer as given. These override anything older in the process files.
   Recommendation: try 2 now (it costs one copied URL and doubles as the wave test); fall back to 1 for the pilot.
 - **Unresolved.** Sends from getnairon.com to luka@naironai.com and luka@rhetoraai.com do not appear in the naironai Gmail connector although Google accepted them and Google→Google inside the fleet works. Luka: Workspace Admin console → Reporting → Email log search for "pilot delivery check" (quarantine or a routing rule would show there).
 
+
+### 2026-09-18 05:56 · Wave 1b accepted with three flagged deviations (Luka to confirm)
+
+- WPU6 webhook ingress and WPU7 seat lifecycle are green and committed. Three WPU7 deviations from the PRD's literal text are accepted provisionally and need Luka's sign-off: (1) four extra govern transitions so a halted or engine-paused seat can be reconnected through `beginConnect` and rolled back (`provisioning→halted`, `ramping/active/paused→provisioning`, `halted→provisioning`); (2) an eleventh connect refusal `seat:not_provisioning` so completing a connect never silently lifts a halt; (3) Unipile status `paused` (lapsed subscription) treated as non-halting per the round-two error taxonomy, against §4.3's literal wording. Recommendation: accept all three; they are safety-conservative.
