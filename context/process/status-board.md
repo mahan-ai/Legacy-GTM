@@ -126,8 +126,9 @@ of any kind goes there again (`decisions.md`, rule 12).
 | Contract validation on the throwaway seat | Built | WPU3b; live run 30: reads 11/11, 2 invitations sent, 14 real fixtures; Unipile v1 is the wire contract |
 | Transport re-cut to v1, ingress shared-secret header | Built | WPU3c, 186 tests; project 570 |
 | Detection (accept join, reconcile, polls) | Built | WPU5, 97 tests |
-| Sequence engine | Building | WPU4 round 2; three send-path gate conditions from Luka's review |
-| Send-path integration test, one owner | Designed | WPU4i, wave 4a; gate for WPU9 |
-| Rendering and Attio mirror, facade, roll-up | Designed | WPU8, WPU9, WPU10; after wave 3 |
+| Sequence engine | Built | WPU4, 178 tests incl. the three send-path gate conditions |
+| Send-path integration test, one owner | Building | WPU4i, wave 4a; gate for WPU9 |
+| Rendering and Attio mirror | Building | WPU8, wave 4a |
+| Facade and dispatch wiring, roll-up and Slack | Designed | WPU9, WPU10; waves 4b, 4c |
 | Deploy tooling (deploy.sh, smoke skeleton, race probes) | Built | WPU11a, 29 assertions; nothing deployed yet |
 | Deploy to dev, whole-loop dry day, restore rehearsal, canary | Designed | WPU11, WPU10b, WPU13, WPU12 |
