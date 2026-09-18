@@ -1,6 +1,6 @@
 # tools/linkedin — Nairon's LinkedIn engine on Unipile (Convex runtime)
 
-Status 2026-09-18: WPU1 governor, WPU2 schema/control/sweep, WPU3 transport, WPU6 webhook ingress, WPU7 seat lifecycle, WPU11a deploy tooling (`deploy/`, `convex/ops.ts` race probes) built and green (541 tests, tsc clean); WPU3b contract validation running on Mahan's throwaway seat; nothing deployed to the dev deployment yet beyond the schema bindings (WPU11). Design: `context/process/12-linkedin-engine-prd.md`
+Status 2026-09-18 15:20: WPU1 governor, WPU2 schema/control/sweep, WPU3 transport, WPU6 webhook ingress, WPU7 seat lifecycle, WPU11a deploy tooling, WPU3b live contract validation (run 30 on the throwaway: 2 invitations sent, 21 real fixtures, 144 probe checks) built and green (541 vitest, tsc clean); WPU3c is re-cutting the transport to Unipile v1 on the real fixtures; nothing deployed to the dev deployment yet beyond the schema bindings (WPU11).
 (Convex addendum pending note 08), setup: `context/process/13-linkedin-engine-setup.md`.
 
 ## Layout
@@ -39,14 +39,41 @@ and `convex.json` live — never from inside `tools/linkedin/`.
 - `convex/timezones.ts` — mirror of `timezones.py`: the state-to-IANA lookup and the timezone feasibility check
 - `convex/reasons.ts` — mirror of `reasons.py`: the closed reason and flag vocabulary every ledger stop cites
 
-## Live contract facts (WPU3b, run 2026-09-18)
+## Live contract facts (WPU3b, runs 2026-09-18: part A, 23 and 30)
 
-Settled against the live DSN (`tools/linkedin/runs/2026-09-18-wpu3b-part-a.json`),
-applied to `convex/unipile.ts`:
+Settled against the live DSN with the throwaway seat connected
+(`tools/linkedin/runs/2026-09-18-wpu3b-30.json` is the authority; the 21
+sanitised responses live in `fixtures/unipile/real/`). Applied to the probe
+(`probe/http.py`); being applied to `convex/unipile.ts` by WPU3c:
 
-- **Prefix is `/api/v1`, not `/api/v2`.** Unipile's "v2" is a docs label for the
-  newer object shapes, not a URL segment — `/api/v2/*` 404s on the live DSN.
-  Single source of truth: `API_PREFIX` in `unipile.ts`.
+- **We are a Unipile v1 tenant. v2 is a different API we cannot reach.** v1:
+  base `UNIPILE_DSN + /api/v1`, header `X-API-KEY`, and the account is chosen
+  with `account_id` as a QUERY param on GET/DELETE and a BODY field on POST.
+  v2: base `https://api.unipile.com/v2/{account_id}/…`, its own organisation
+  and key, beta; our key gets `401 api/invalid_credentials` there. Any
+  account-in-path route on our DSN (`/api/v1/{account_id}/users/…`) 404s with
+  a bare Nest "Cannot GET" (run 23). The earlier note that "v2 is only a docs
+  label" was wrong: it was inferred from `/accounts`, `/webhooks` and `/chats`,
+  which exist in both versions. Decision: `context/process/decisions.md`
+  2026-09-18 14:20.
+- **v1 route table** (each verified against developer.unipile.com/reference,
+  all answered live in run 30): `GET /users/{identifier}?account_id` (profile,
+  carries `provider_id` and `member_urn`), `GET /users/relations?account_id&limit&cursor`
+  (the `cursor` is a string), `GET /users/invite/sent?account_id&limit&cursor`
+  (v1 flat `InvitationSent` items: `id`, `invited_user_id`, `invited_user_public_id`,
+  `parsed_datetime`; the page carries a `cursor`, PRD Q7 = yes), `POST /users/invite`
+  JSON `{account_id, provider_id, message?}` → **HTTP 201** `UserInvitationSent`
+  with no `usage` field on a first send (Q5 open), `DELETE /users/invite/sent/{id}?account_id`,
+  `GET /chats?account_id`, `GET /chats/{chat_id}/messages` (`is_sender` is an
+  int, not a bool), `POST /chats` multipart `{account_id, attendees_ids, text}`
+  (422 `Recipient cannot be reached` until the recipient is first degree),
+  `POST /chats/{chat_id}/messages` multipart `{text}`, `GET /accounts`,
+  `GET /accounts/{id}` (no `status`, `is_locked`, `auto_proxy_country` or
+  `metadata` on the live body), `GET /webhooks`, `POST /hosted/accounts/link`.
+  There is no v1 webhook delivery log (`/webhooks/conversations/` is v2 only).
+- **v1 webhooks are not HMAC-signed.** Ingress verifies a shared-secret header
+  we set on the webhook registration (WPU3c); polling stays the source of truth.
+- **Prefix is `/api/v1`.** Single source of truth: `API_PREFIX` in `unipile.ts`.
 - **The DSN already carries its scheme.** `UNIPILE_DSN` in `.env` is
   `https://host:port`, not bare `host:port` — build the base URL through
   `normalizeBaseUrl()`, never by prepending `https://` yourself, or you get

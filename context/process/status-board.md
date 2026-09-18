@@ -123,7 +123,8 @@ of any kind goes there again (`decisions.md`, rule 12).
 | Unipile transport, error taxonomy, fake and fixtures | Built | WPU3, 45 tests |
 | Webhook ingress (HMAC, dedupe, deferral) | Built | WPU6, 101 tests |
 | Seat lifecycle and control verbs | Built | WPU7, 132 tests; three deviations flagged |
-| Contract validation on the throwaway seat | Building | WPU3b; throwaway seat connected 2026-09-18 09:49, part A done, part B running |
+| Contract validation on the throwaway seat | Built | WPU3b; live run 30: reads 11/11, 2 invitations sent, 14 real fixtures; Unipile v1 is the wire contract |
+| Transport re-cut to v1, ingress shared-secret header | Building | WPU3c, on the real fixtures |
 | Sequence engine, detection, rendering and Attio mirror, facade, roll-up | Designed | WPU4, WPU5, WPU8, WPU9, WPU10; after WPU3b |
 | Deploy tooling (deploy.sh, smoke skeleton, race probes) | Built | WPU11a, 29 assertions; nothing deployed yet |
 | Deploy to dev, whole-loop dry day, restore rehearsal, canary | Designed | WPU11, WPU10b, WPU13, WPU12 |
