@@ -261,3 +261,8 @@ the answer as given. These override anything older in the process files.
 ### 2026-09-18 05:56 · Wave 1b accepted with three flagged deviations (Luka to confirm)
 
 - WPU6 webhook ingress and WPU7 seat lifecycle are green and committed. Three WPU7 deviations from the PRD's literal text are accepted provisionally and need Luka's sign-off: (1) four extra govern transitions so a halted or engine-paused seat can be reconnected through `beginConnect` and rolled back (`provisioning→halted`, `ramping/active/paused→provisioning`, `halted→provisioning`); (2) an eleventh connect refusal `seat:not_provisioning` so completing a connect never silently lifts a halt; (3) Unipile status `paused` (lapsed subscription) treated as non-halting per the round-two error taxonomy, against §4.3's literal wording. Recommendation: accept all three; they are safety-conservative.
+
+### 2026-09-18 05:57 · Engine build loop parked: every remaining package is blocked on WPU3b, which is blocked on Mahan
+
+- **Fact.** Unipile holds 0 connected accounts; WPU3b (contract validation) needs Mahan's throwaway seat. By the dependency order the two review rounds fixed (F15, PRD §10.1) and the goal's own ordering rule, WPU4, WPU5, WPU8, WPU9, WPU10, WPU11, WPU10b and WPU13 may not start before WPU3b; WPU6 and WPU7 were the only packages allowed ahead of it and are done.
+- **Decision.** The loop stops here with the hand-off in the ledger; it resumes the moment the seat exists (`wave-linkedin-engine-2.js`). No package is built against unvalidated provider contracts to fill the wait.
