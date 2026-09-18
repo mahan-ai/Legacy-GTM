@@ -1147,7 +1147,11 @@
         "tools/linkedin/convex/alerts.test.ts",
         "tools/linkedin/daily.py",
         "tools/linkedin/test_daily.py",
-        "tools/linkedin/runs/"
+        "tools/linkedin/runs/",
+        "tools/linkedin/convex/poll.ts",
+        "tools/linkedin/convex/poll.test.ts",
+        "tools/linkedin/convex/attio.ts",
+        "tools/linkedin/convex/attio.test.ts"
       ],
       "acceptance": [
         "cd /Users/lukaeric/.superset/projects/gtm-hub && npx vitest run --config tools/linkedin/vitest.config.ts report",
@@ -1172,7 +1176,8 @@
         "There is no Slack retry and no alert repair sweep: one attempt, alertedAt on the row, and the daily report names every alert with no alertedAt (second-pass S31)",
         "The runs document has a stages array, never a single stage string, or the roll-up into build_report cannot be written (second-pass S25)",
         "Withdrawals are a reported line, never a denominator adjustment; the acceptance cohort prints matured invitations, confirmed accepts and withdrawals side by side (round two F6)",
-        "Rolling budget figures are summed off chargeAt; unresolved charges are listed separately with their reservedAt (round two F4)"
+        "Rolling budget figures are summed off chargeAt; unresolved charges are listed separately with their reservedAt (round two F4)",
+        "Withdrawn mirror wiring (WPU4f open issue, 2026-09-19): poll.ts's withdrawn branch (resolution 'withdrawn') schedules attio:mirrorEvent/mirrorWithdrawn with the enrollmentId, and attio.ts's transitionFor maps 'withdrawn' (§8.1) so the job no longer logs no_transition; tests for both"
       ],
       "apply_allowed": false,
       "estimate_days": 1.0

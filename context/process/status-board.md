@@ -128,8 +128,9 @@ of any kind goes there again (`decisions.md`, rule 12).
 | Detection (accept join, reconcile, polls) | Built | WPU5, 97 tests |
 | Sequence engine | Built | WPU4, 178 tests incl. the three send-path gate conditions |
 | Send-path integration test, one owner | Built | WPU4i; 7 module findings → WPU4f |
-| Send-path follow-up (ledger rows, reconcile of indeterminate rows, detection mirror) | Building | WPU4f; gate for WPU9 |
+| Send-path follow-up (ledger rows, reconcile of indeterminate rows, detection mirror) | Built | WPU4f; 11/11 integration scenarios green |
 | Rendering and Attio mirror | Built | WPU8, 165 tests |
-| Facade and dispatch wiring, roll-up and Slack | Designed | WPU9, WPU10; waves 4b, 4c |
+| Facade and dispatch wiring | Building | WPU9, wave 4b |
+| Roll-up and Slack, withdrawn mirror wiring | Designed | WPU10, wave 4c |
 | Deploy tooling (deploy.sh, smoke skeleton, race probes) | Built | WPU11a, 29 assertions; nothing deployed yet |
 | Deploy to dev, whole-loop dry day, restore rehearsal, canary | Designed | WPU11, WPU10b, WPU13, WPU12 |
