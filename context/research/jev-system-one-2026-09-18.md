@@ -192,6 +192,143 @@ the case — park it.
 
 ---
 
+---
+
+## 3b · Pushing it harder — where the economics change what is possible
+
+§3 is conservative: it makes existing judgements better. This section is the
+other question — what becomes *possible* at $0.042/M and 100 ms that was not
+possible at all. Three of these are dead ends already written into our own
+research docs. Confidence is lower here than in §2; these are proposals, sized.
+
+### C1 · Re-open the registry lane — the only source orthogonal to LinkedIn
+
+`account-gap-strategy.md` is blunt: **only two things in the whole field are
+genuinely orthogonal to the LinkedIn graph** — property listings (who manages
+this building) and registries (who is legally licensed to do this). Everything
+else, Apollo included, resolves back to the same well.
+
+And `account-mapping.md` Round 9 closes that lane with a specific reason: *"the
+Socrata registry frontier is effectively tapped at 640 firms"* — 403 TX, 215 NY,
+22 CT. **The frontier is not tapped because the data does not exist. It is tapped
+because only five states publish a machine-readable dataset.** The other ~45
+state real-estate licence registries are public search forms: type a licence
+type, page the results, read the table. No API, which is why the lane stopped.
+
+That is exactly the shape the `browser-use/jev-ultrafast` project solved: render
+the page as a numbered element table, one Jev Choice picks the operation and its
+target, a small LLM types free text only when needed. Published: a real Google
+Flights booking in **7.1 seconds for $0.0039**, page loads included.
+
+Weigh the counter-evidence honestly: rtrvr's published run went **38–51% more
+expensive** with Jev, because Scoring huge pages (591 actions on an Amazon search
+results page) ate the saving. A state licence search form is a handful of fields
+and a paginated table — the low end of that cost curve, not the high end. Still
+worth a single-state pilot before believing it.
+
+**Why this is the biggest item in this document:** we hold **1% of Texas's
+licensed PM firms** (`account-mapping.md` Round 7), and the gap is ~6,121
+accounts. A viable registry harvester is the only lane that does not re-draw from
+the well we already drank from.
+
+### C2 · Kill the expensive half of domain resolution
+
+The same Round 9 test: resolving 120 registry firms to their own domain took
+**four parallel Claude agents and 11 minutes wall-clock**, and got 68%. The
+expensive part is not the Exa search — it is the *verification*: "is this page
+the same firm, same state, same city, not a lookalike?" That is a Noul, at about
+$0.0002 a firm, against an agent turn.
+
+Same shape recurs in `convention.py` (which email pattern did we learn), in
+`resolve.py`'s fuzzy tier, and in `identify.py` (batch 3 **missed two stale
+titles** and they reached Luka's review). **Search-then-verify is our most common
+expensive pattern, and the verify half is always Jev-shaped.**
+
+### C3 · Mine `intel/` — 51 transcripts, 444,595 words, for about 3 cents
+
+`context/intel/pm/` holds 51 podcast transcripts (~8,700 words each, so each one
+fits inside a single 32k request). Today they are prose that a human or an agent
+reads. Fan out 30 questions over each — which PM software do they name, do they
+complain about maintenance coordination, do they mention door count or RPU, what
+do they say pricing is, which vendor names recur, what is the stated pain — and
+the whole library becomes **a structured table of what this industry actually
+says about itself**, for roughly **$0.03 total**.
+
+That table feeds copy angles, the 8 use cases in `strategy/pm-use-cases`, and the
+ICP. The rule in `context/README.md` is that when the niche changes, `intel/` for
+the old niche gets deleted — which means today we throw away the only primary
+evidence we own, unextracted. This makes extraction cheap enough to always do
+first.
+
+### C4 · A forecast funnel, not just a measured one
+
+Calibrated probabilities **add up**. If Jev says 200 leads have a mean reply
+probability of 4%, the expected reply count is 8 — and calibration is the
+property that makes that sum meaningful, which an LLM's self-reported confidence
+never is. The planner already tracks **P (planned) vs E (executed)** per lane per
+day (`04-decision-layer.md` node 1). This adds a third column: **expected
+replies, before the batch sends.** Then the loop ledger measures forecast against
+outcome, which is also the calibration check — the eval and the feature are the
+same artifact.
+
+**Caveat, and it is a real one:** calibration is claimed, not proven on our data,
+and it would be claimed over a population (PM decision-makers) nothing was tuned
+on. Treat the first month's forecast as an experiment, not a number to plan with.
+
+### C5 · Mechanical guardrails on our own swarm
+
+We run **140 `agent()` calls across 22 workflow scripts** (80 sonnet, 60 opus)
+with Attio write access and, soon, send access. The guardrails are real and
+serious — `goal-prompt-linkedin-engine-2026-09-18.md` lists them: no LinkedIn
+action outside WPU3b's budgeted writes, no production Convex deployment, no
+Instantly writes ever (rule 12), no lead push. **Today every one of those is
+enforced by prompt discipline and human review.** Nothing checks mechanically.
+
+Vercel published exactly this swap: their `fx` safety reviewer moved from GPT
+Luna to Jev and got **up to 18× faster at p95 and more accurate**. A Noul before
+each write — "does this action fall outside the stated guardrails?" — at ~100 ms
+is affordable on every single call in a way an Opus review pass is not.
+
+Related, and cheaper to try first: **trace auditing.** MindStudio's test had Jev
+catch an agent claiming a save succeeded when the tool result said permission
+denied, at 0.93. Our ledger law already requires every run report to balance;
+this checks the *narrative* against the tool results, which nothing does.
+
+### C6 · Screen scraped text before it reaches the swarm
+
+We feed scraped LinkedIn bios, company sites and Exa page fetches into prompts
+that autonomous Claude Code sessions with Attio write access then process. That
+is a prompt-injection surface and we have no control on it. TypeSafe's own
+cookbook covers scoring retrieved passages for hidden injections before the
+answering model sees them; MindStudio's injection test held (one test, not
+proof). At this price it runs on every fetched page.
+
+### C7 · Classify against the 29 canonical roles directly
+
+A structural note rather than a new capability. `rank.py` asks the model for one
+of 5 seniority values, then bridges to L1–L4 via `SENIORITY_TO_LEVEL`, because
+*"asking a model to disagree with our own rule is how a taxonomy rots"*
+(`tools/finder/CLAUDE.md`). Right instinct, wrong layer: **the 29 roles in
+`target-roles.md` *are* the rule.** A Choice over those 29 canonical roles plus
+`other` matches a title to the taxonomy we actually maintain, and role → level
+stays a pure lookup. Choice supports 255 options, so 30 is nothing. The model
+never gets to invent a band; it only gets to say which of our own rows this is.
+
+### Sizing, all of it
+
+| | Volume | Cost |
+|---|---|---|
+| Whole CRM re-classified | 21,568 people × ~300 tok | **~$0.27** |
+| Whole `intel/` library, 30 questions each | 51 × ~13k tok | **~$0.03** |
+| Registry domain verification | 640 firms | **~$0.15** |
+| Guardrail Noul on every swarm call | 140 calls × ~2k tok | **~$0.01 per wave** |
+| One registry state, browser-harvested | ~200 searches × $0.004 | **~$0.80** |
+
+The entire section costs less than one finder batch. **What it spends is
+engineering time and review attention, and that is the only budget that is
+actually scarce** — which is why §7's plan still starts with 300 labels, and why
+C1 is a one-state pilot before it is a lane.
+
 ## 4 · What this must not break
 
 Our invariants survive Jev cleanly, and one of them tells us exactly how to
@@ -288,6 +425,12 @@ Shadow mode, two classifiers, two weeks, no send-path exposure.
 
 **Not in scope:** the send path, suppression, pre-flight, the ICP gate,
 routing, and D5 (LinkedIn sentiment). B5 and B6 are proposals for Luka, not work.
+
+**Running in parallel, because it does not depend on the labels:** the C1
+one-state registry pilot (§3b). It touches no existing code, no CRM write and no
+send path — it is a scraper pointed at a public licence search form, and its
+whole question is "does a Jev browser loop beat 45 states of nobody harvesting
+them." If it works it is worth more than everything else in this document.
 
 ---
 
