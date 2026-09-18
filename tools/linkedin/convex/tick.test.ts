@@ -8,6 +8,7 @@ import { beforeEach, describe, expect, test, vi } from "vitest";
 import { makeFunctionReference } from "convex/server";
 import schema from "./schema";
 import type { Id } from "./_generated/dataModel";
+import { REASONS } from "./reasons";
 
 const modules = import.meta.glob("./**/*.*s");
 
@@ -176,7 +177,7 @@ describe("tick.runSlot", () => {
     vi.useRealTimers();
   });
 
-  test("F1: a seat with activeAttemptId set refuses outbox:seat_attempt_in_flight and writes nothing else, whatever its age", async () => {
+  test("F1: a seat with activeAttemptId set refuses govern:seat_locked and writes nothing else, whatever its age", async () => {
     const t = newT();
     await seedGlobalControl(t);
     const seatId: Id<"seats"> = await t.run((ctx) =>
@@ -197,7 +198,7 @@ describe("tick.runSlot", () => {
 
     const result = await t.mutation(RUN_SLOT_REF, { slotId });
 
-    expect(result.stop).toBe("outbox:seat_attempt_in_flight");
+    expect(result.stop).toBe("govern:seat_locked");
     expect(result.reserved).toBe(false);
     expect(await countAll(t, "actionEvents")).toBe(beforeEvents);
     expect(await countAll(t, "outbox")).toBe(beforeOutbox);
@@ -205,7 +206,151 @@ describe("tick.runSlot", () => {
 
     const slot = await t.run((ctx) => ctx.db.get("slots", slotId));
     expect(slot?.state).toBe("expired");
-    expect(slot?.expiredReason).toBe("outbox:seat_attempt_in_flight");
+    expect(slot?.expiredReason).toBe("govern:seat_locked");
+  });
+
+  test("U4: the seat-lane refusal files a balanced govern-stage run, {arrived:1, passed:0}, with a stop id keyed by the seat and a reason that is a lawful GOVERN_STOPS member", async () => {
+    const t = newT();
+    await seedGlobalControl(t);
+    const seatId: Id<"seats"> = await t.run((ctx) =>
+      ctx.db.insert(
+        "seats",
+        seatDoc({ activeAttemptId: "some-other-attempt", activeAttemptState: "in_flight", activeAttemptStartedAt: Date.now() }),
+      ),
+    );
+    await t.run((ctx) => ctx.db.insert("campaigns", campaignDoc(seatId)));
+    await seedSuppressionClear(t, "person-1");
+    await t.run((ctx) => ctx.db.insert("enrollments", enrollmentDoc(seatId)));
+    const planId = await t.run((ctx) => ctx.db.insert("dayPlans", dayPlanDoc(seatId)));
+    const slotId: Id<"slots"> = await t.run((ctx) => ctx.db.insert("slots", slotDoc(planId, seatId)));
+
+    const result = await t.mutation(RUN_SLOT_REF, { slotId });
+    expect(result.stop).toBe("govern:seat_locked");
+
+    const run = await t.run((ctx) => ctx.db.query("runs").filter((q) => q.eq(q.field("runId"), `slot:${slotId}:-`)).unique());
+    expect(run).not.toBeNull();
+    const governStage = run!.stages.find((s) => s.name === "govern");
+    expect(governStage).toEqual(
+      expect.objectContaining({
+        name: "govern",
+        arrived: 1,
+        passed: 0,
+        stops: [{ id: String(seatId), reason: "govern:seat_locked" }],
+      }),
+    );
+    // The reason is a lawful member of the closed govern-stage vocabulary —
+    // asserted by membership against the imported list, never a
+    // hard-coded set, so this test tracks reasons.ts rather than
+    // duplicating it.
+    expect(REASONS.govern as readonly string[]).toContain(governStage!.stops[0].reason);
+    expect(run!.balanced).toBe(true);
+    // Exactly one "select" and one "govern" entry — the review finding
+    // this reason-vocabulary fix travels with (WPU4f follow-up: a held
+    // govern-reasoned row could otherwise land as a SECOND "govern" entry
+    // in the same run).
+    expect(run!.stages.filter((s) => s.name === "govern")).toHaveLength(1);
+  });
+
+  test("U4: two refusals on two different open slots of the same seat file two distinct runIds, both lawful under REASONS.govern", async () => {
+    const t = newT();
+    await seedGlobalControl(t);
+    const seatId: Id<"seats"> = await t.run((ctx) =>
+      ctx.db.insert(
+        "seats",
+        seatDoc({ activeAttemptId: "some-other-attempt", activeAttemptState: "in_flight", activeAttemptStartedAt: Date.now() }),
+      ),
+    );
+    await t.run((ctx) => ctx.db.insert("campaigns", campaignDoc(seatId)));
+    await seedSuppressionClear(t, "person-1");
+    await t.run((ctx) => ctx.db.insert("enrollments", enrollmentDoc(seatId)));
+    const planId = await t.run((ctx) => ctx.db.insert("dayPlans", dayPlanDoc(seatId)));
+    const slotIdA: Id<"slots"> = await t.run((ctx) => ctx.db.insert("slots", slotDoc(planId, seatId)));
+    const slotIdB: Id<"slots"> = await t.run((ctx) => ctx.db.insert("slots", slotDoc(planId, seatId, { index: 1 })));
+
+    const resultA = await t.mutation(RUN_SLOT_REF, { slotId: slotIdA });
+    const resultB = await t.mutation(RUN_SLOT_REF, { slotId: slotIdB });
+    expect(resultA.stop).toBe("govern:seat_locked");
+    expect(resultB.stop).toBe("govern:seat_locked");
+
+    const runs = await t.run((ctx) => ctx.db.query("runs").collect());
+    const runA = runs.find((r) => r.runId === `slot:${slotIdA}:-`);
+    const runB = runs.find((r) => r.runId === `slot:${slotIdB}:-`);
+    expect(runA).not.toBeUndefined();
+    expect(runB).not.toBeUndefined();
+    expect(runA!.runId).not.toBe(runB!.runId);
+
+    const stopA = runA!.stages.find((s) => s.name === "govern")!.stops[0];
+    const stopB = runB!.stages.find((s) => s.name === "govern")!.stops[0];
+    expect(REASONS.govern as readonly string[]).toContain(stopA.reason);
+    expect(REASONS.govern as readonly string[]).toContain(stopB.reason);
+    // Both refusals are on the SAME seat lane, so they file the identical
+    // id — the collision named in the F1 finding, proven rather than
+    // asserted away.
+    expect(stopA.id).toBe(String(seatId));
+    expect(stopB.id).toBe(String(seatId));
+  });
+
+  test("WPU4f (root cause 6): a held candidate's own SEQUENCE_STOPS reason is filed on the sequence stage, never leaked onto the select stage of the run that reserves someone else", async () => {
+    const t = newT();
+    await seedGlobalControl(t);
+    const seatId: Id<"seats"> = await t.run((ctx) => ctx.db.insert("seats", seatDoc()));
+    await t.run((ctx) => ctx.db.insert("campaigns", campaignDoc(seatId, { campaignId: "camp-a", live: false })));
+    await t.run((ctx) => ctx.db.insert("campaigns", campaignDoc(seatId, { campaignId: "camp-b", live: true })));
+    await seedSuppressionClear(t, "person-a");
+    await seedSuppressionClear(t, "person-b");
+    // Inserted FIRST so the due-queue walk evaluates (and holds) it before
+    // ever reaching the eligible candidate below — same ordering as
+    // sendpath.test.ts's own (c) scenario, which is where this defect was
+    // first found (a held OTHER enrollment's reason leaking onto the
+    // successful run's "select" stage).
+    await t.run((ctx) =>
+      ctx.db.insert(
+        "enrollments",
+        enrollmentDoc(seatId, { enrollmentId: "camp-a#person-a", campaignId: "camp-a", personId: "person-a", orderKey: "order-a" }),
+      ),
+    );
+    await t.run((ctx) =>
+      ctx.db.insert(
+        "enrollments",
+        enrollmentDoc(seatId, { enrollmentId: "camp-b#person-b", campaignId: "camp-b", personId: "person-b", orderKey: "order-b" }),
+      ),
+    );
+    const planId = await t.run((ctx) => ctx.db.insert("dayPlans", dayPlanDoc(seatId)));
+    const slotId: Id<"slots"> = await t.run((ctx) => ctx.db.insert("slots", slotDoc(planId, seatId)));
+
+    const result = await t.mutation(RUN_SLOT_REF, { slotId });
+    expect(result.reserved).toBe(true);
+    expect(result.held).toBeGreaterThanOrEqual(1);
+
+    const run = await t.run((ctx) => ctx.db.query("runs").filter((q) => q.eq(q.field("runId"), `slot:${slotId}:${result.attemptId}`)).unique());
+    expect(run).not.toBeNull();
+
+    const selectStage = run!.stages.find((s) => s.name === "select")!;
+    // The held candidate's "sequence:copy_invalid" (rule 9, campaign not
+    // live) never appears here — every remaining select-stage stop, if
+    // any, is genuine SELECT_STOPS vocabulary.
+    for (const stop of selectStage.stops) {
+      expect(REASONS.select as readonly string[]).toContain(stop.reason);
+    }
+    expect(selectStage.stops.some((s) => s.reason === "sequence:copy_invalid")).toBe(false);
+
+    // The held candidate's own reason lands on its OWN closed list's
+    // stage instead, as a separate stage entry in the SAME run — balanced
+    // on its own terms (arrived === passed(0) + stops.length).
+    const sequenceStage = run!.stages.find((s) => s.name === "sequence");
+    expect(sequenceStage).toBeDefined();
+    expect(sequenceStage!.passed).toBe(0);
+    expect(sequenceStage!.arrived).toBe(sequenceStage!.stops.length);
+    expect(sequenceStage!.stops).toEqual([{ id: expect.any(String), reason: "sequence:copy_invalid" }]);
+
+    // Every stage on this run obeys the per-stage law, not just the two
+    // this test names directly.
+    for (const stage of run!.stages) {
+      expect(stage.arrived).toBe(stage.passed + stage.stops.length);
+      for (const stop of stage.stops) {
+        expect((REASONS as Record<string, readonly string[]>)[stage.name] ?? []).toContain(stop.reason);
+      }
+    }
   });
 
   test("F1: an attempt left uncertain blocks every later reserve on that seat, 24h elapsed included", async () => {
@@ -221,7 +366,7 @@ describe("tick.runSlot", () => {
     const slotId = await t.run((ctx) => ctx.db.insert("slots", slotDoc(planId, seatId)));
 
     const result = await t.mutation(RUN_SLOT_REF, { slotId });
-    expect(result.stop).toBe("outbox:seat_attempt_in_flight");
+    expect(result.stop).toBe("govern:seat_locked");
     expect(result.reserved).toBe(false);
   });
 
@@ -301,6 +446,24 @@ describe("tick.runSlot", () => {
         .first(),
     );
     expect(blockedEnrollment?.state).toBe("planned");
+
+    // Review finding (WPU4f follow-up): the RESERVED candidate (row B)
+    // writes its own fixed "govern" stage entry (the governor's `decide`
+    // call that let it through), while the HELD candidate (row A) carries
+    // `govern:no_window_today` — a GOVERN_STOPS reason — re-homed by
+    // `bucketHeldRows` onto a stage also named "govern". Before the fix
+    // those were two SEPARATE entries named "govern" in the same `runs`
+    // document; `tools/ingest/ledger.py` keys stages by name in a dict, so
+    // the second would have silently clobbered/merged with the first.
+    const run = await t.run((ctx) => ctx.db.query("runs").filter((q) => q.eq(q.field("runId"), `slot:${slotId}:${result.attemptId}`)).unique());
+    expect(run).not.toBeNull();
+    const governStages = run!.stages.filter((s) => s.name === "govern");
+    expect(governStages).toHaveLength(1); // never two entries for the same stage name
+    const governStage = governStages[0];
+    expect(governStage.arrived).toBe(governStage.passed + governStage.stops.length);
+    expect(governStage.passed).toBe(1); // row B's own reservation
+    expect(governStage.stops).toEqual([{ id: String(blockedEnrollment!._id), reason: "govern:no_window_today" }]);
+    expect(run!.balanced).toBe(true);
   });
 
   test("select:nothing_due when the scan finds no eligible row, and every held row is reported", async () => {

@@ -45,17 +45,23 @@
 //     on `sequence:suppression_stale` (gate condition 1's suppression
 //     half, exercised here for the first time)    — UNOWNED, same gap
 //   - (d)/second test, "…SELECT-stage row carries…" tick.ts: `writeSlotRun`
-//     files a seat-in-flight refusal under stage "select" with SEND_STOPS
-//     vocabulary (`outbox:seat_attempt_in_flight`), keyed by the SEAT id
-//     rather than the slot/enrollment actually refused — UNOWNED; tick.ts
-//     is not in WPU4f's declared file list (decisions.md 2026-09-18 19:53)
-//     at all
-// So WPU4f landing exactly as specified leaves FIVE reds, not zero — three
-// instances of one send.ts defect (`writeSendRun`'s stage labelling) plus
-// one tick.ts defect (`writeSlotRun`'s stage+id), neither currently
-// assigned to any work package. This is a scope gap in decisions.md
-// 2026-09-18 19:53 itself (out of this file's reach — this unit owns only
-// sendpath.test.ts), reported here as an open issue rather than guessed at.
+//     used to file a seat-in-flight refusal under stage "select" with
+//     SEND_STOPS vocabulary (`outbox:seat_attempt_in_flight`) — FIXED by a
+//     WPU4f follow-up (review finding "closed-vocabulary drift... the
+//     mirror gate test fails"): the check now cites `govern:seat_locked`
+//     under the `govern` stage, a code both `reasons.py` and `reasons.ts`
+//     already carried for exactly this fact, so no vocabulary edit was
+//     needed on either side. Still keyed by the SEAT id, not the
+//     slot/enrollment actually refused — tick.ts's own comment there
+//     explains why (no enrollment is in scope yet at this point in
+//     `runSlot`); that part of the original finding is a design question,
+//     not touched by this fix.
+// So WPU4f landing exactly as specified leaves FOUR reds, not zero — three
+// instances of one send.ts defect (`writeSendRun`'s stage labelling,
+// UNOWNED) plus the tick.ts closed-vocabulary defect just above (now
+// fixed). This is a scope gap in decisions.md 2026-09-18 19:53 itself (out
+// of this file's reach — this unit owns only sendpath.test.ts), reported
+// here as an open issue rather than guessed at.
 import { convexTest } from "convex-test";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { makeFunctionReference } from "convex/server";
@@ -1138,7 +1144,7 @@ describe("sendpath (c) halt_campaign (gate condition 2)", () => {
 // ===========================================================================
 
 describe("sendpath (d) unknown delivery (gate condition 3)", () => {
-  test("a request timeout keeps the lane held, parks needs_human, refuses the next reserve, and reconcile is EXPECTED TO STAY BLOCKED on the committed code", async () => {
+  test("a request timeout keeps the lane held, parks needs_human, refuses the next reserve, and reconcile resolves it once past the horizon (WPU4f item 2's third leg)", async () => {
     const t = newT();
     await seedControl(t);
     const { seatId, slotIds } = await seedSeat(t, { slots: 2 });
@@ -1170,29 +1176,27 @@ describe("sendpath (d) unknown delivery (gate condition 3)", () => {
     // A REAL follow-on reserve on a second open slot of the same seat.
     const r2 = await reserveOne(t, slotIds[1]);
     expect(r2.reserved).toBe(false);
-    expect(r2.stop).toBe("outbox:seat_attempt_in_flight");
+    expect(r2.stop).toBe("govern:seat_locked");
 
     const seatAfterSecondReserve = await t.run((ctx) => ctx.db.get("seats", seatId));
     expect(seatAfterSecondReserve?.activeAttemptId).toBe(r.attemptId);
     expect(seatAfterSecondReserve?.activeAttemptState).toBe("uncertain");
 
-    // driveReconcile — EXPECTED TO FAIL on the committed code (decisions.md
-    // 2026-09-18 18:07's U2 pre-audit), for TWO independent reasons, not
-    // one: (1) reconcile.selectAttempts only selects outbox rows in state
-    // "sending" or actionEvents with outcome "reserved"; send.record has
-    // already moved this row to needs_human/indeterminate, so reconcilePass
-    // never sees it by STATE (decisions.md 2026-09-18 19:53 WPU4f item 2 —
-    // the one named finding). (2) independently of state, selectAttempts
-    // (reconcile.ts:382, 388-395) requires `sendingAt`/`chargeAt` older than
+    // driveReconcile — WAS EXPECTED TO FAIL on the pre-WPU4f-item-2 code
+    // (decisions.md 2026-09-18 18:07's U2 pre-audit), for TWO independent
+    // reasons: (1) reconcile.selectAttempts only selected outbox rows in
+    // state "sending" or actionEvents with outcome "reserved"; send.record
+    // had already moved this row to needs_human/indeterminate, so
+    // reconcilePass never saw it by STATE. (2) independently of state,
+    // selectAttempts requires `sendingAt`/`chargeAt` older than
     // `now - horizonMs`; `driveReconcile` here passes the real 30-minute
-    // horizon, and this row is only a couple of seconds old, so it is ALSO
+    // horizon, and this row is only a couple of seconds old, so it was ALSO
     // excluded by AGE. The clock advance immediately below clears (2) on
-    // purpose, so this scenario is left probing (1) alone, exactly the
-    // named finding decisions.md's WPU4f item 2 promises will "flip green
-    // without edits to their assertions" once it lands — a promise that
-    // could never be kept if this scenario's clock stayed unadvanced, since
-    // (2) would still block it after (1) is fixed. Written as specified and
-    // left red, reported as a finding — never patched here.
+    // purpose, so this scenario probes (1) alone. WPU4f item 2 landed
+    // selectAttempts' third leg (an unresolved `indeterminate` actionEvent
+    // past the horizon, joined back to its outbox row) exactly for this
+    // case — this scenario is now GREEN without any edit to the
+    // assertions below, the promise decisions.md's WPU4f item 2 made.
     await vi.advanceTimersByTimeAsync(31 * MIN);
     const report = await driveReconcile(t);
     expect(report.attempts.arrived).toBeGreaterThanOrEqual(1);
@@ -1209,24 +1213,31 @@ describe("sendpath (d) unknown delivery (gate condition 3)", () => {
     noNetworkLeaked();
   }, 20_000);
 
-  // FINDING (reported, not fixed): a SEPARATE test, deliberately not folded
+  // FIXED (WPU4f follow-up, review finding "closed-vocabulary drift:
+  // reasons.ts adds a select stop that reasons.py does not have, and the
+  // mirror gate test fails"): a SEPARATE test, deliberately not folded
   // into the scenario above, so this row gets checked on its own rather
   // than riding along behind — and getting masked by — that scenario's own
   // finding-2 reconcile assertions (both fail the moment either check
   // throws; vitest never runs the code after a failed `expect`).
   //
-  // tick.ts's `writeSlotRun` (tick.ts:369-385) files the seat-in-flight
-  // refusal as a SELECT-stage stop reading `{id: String(seat._id), reason:
-  // "outbox:seat_attempt_in_flight"}`. "outbox:seat_attempt_in_flight" is
-  // SEND_STOPS vocabulary (reasons.ts:63-72) — SELECT_STOPS (reasons.ts:
-  // 28-32) admits no `outbox:*` code at all — the same per-stage
-  // mislabelling this unit's findings report against send.ts's beginSend
-  // refusals (see (b1)'s and (c)'s own comments), now confirmed in tick.ts
-  // too. The row's `id` compounds it: it is the SEAT id, never the slot or
-  // enrollment actually refused, so two independent refusals on the same
-  // seat in one day file the IDENTICAL id under the IDENTICAL stage —
-  // proven directly below, not merely asserted.
-  test("a second AND third refused reserve on the same held seat both write a slot run row this suite never checked before (FINDING: SELECT-stage row carries outbox:seat_attempt_in_flight, keyed by seat id) — EXPECTED TO FAIL assertLedgerBalanced", async () => {
+  // tick.ts's `writeSlotRun` used to file the seat-in-flight refusal as a
+  // SELECT-stage stop reading `{id: String(seat._id), reason:
+  // "outbox:seat_attempt_in_flight"}` — SEND_STOPS vocabulary
+  // (reasons.ts), which SELECT_STOPS never admitted; `reasons.ts` had
+  // papered over the gap with a TS-only addition `reasons.py` (the
+  // source of truth) never carried, and `tools.linkedin.test_reasons`
+  // failed on the divergence. The check now cites `govern:seat_locked`
+  // under the `govern` stage — a code both sides already declared for
+  // exactly this fact — so this row is a genuine GOVERN_STOPS member on
+  // both sides of the Python/TypeScript mirror. The row's `id` is still
+  // the SEAT id, never the slot or enrollment actually refused, so two
+  // independent refusals on the same seat in one day still file the
+  // IDENTICAL id under the IDENTICAL stage — that part is unchanged
+  // (tick.ts's own comment explains why: no enrollment is in scope yet
+  // at this point in `runSlot`) and proven directly below, not merely
+  // asserted.
+  test("a second AND third refused reserve on the same held seat both write a slot run row this suite never checked before (govern-stage row carries govern:seat_locked, keyed by seat id)", async () => {
     const t = newT();
     await seedControl(t);
     const { seatId, slotIds } = await seedSeat(t, { slots: 3 });
@@ -1245,21 +1256,21 @@ describe("sendpath (d) unknown delivery (gate condition 3)", () => {
 
     const r2 = await reserveOne(t, slotIds[1]);
     expect(r2.reserved).toBe(false);
-    expect(r2.stop).toBe("outbox:seat_attempt_in_flight");
+    expect(r2.stop).toBe("govern:seat_locked");
     const r3 = await reserveOne(t, slotIds[2]);
     expect(r3.reserved).toBe(false);
-    expect(r3.stop).toBe("outbox:seat_attempt_in_flight");
+    expect(r3.stop).toBe("govern:seat_locked");
 
     const allRuns = await t.run((ctx) => ctx.db.query("runs").collect());
     const r2Run = allRuns.find((run) => run.runId === `slot:${slotIds[1]}:-`);
     const r3Run = allRuns.find((run) => run.runId === `slot:${slotIds[2]}:-`);
-    const r2Stop = r2Run?.stages.find((s) => s.name === "select")?.stops[0];
-    const r3Stop = r3Run?.stages.find((s) => s.name === "select")?.stops[0];
+    const r2Stop = r2Run?.stages.find((s) => s.name === "govern")?.stops[0];
+    const r3Stop = r3Run?.stages.find((s) => s.name === "govern")?.stops[0];
 
-    // The row exists, on the SELECT stage, reading exactly the shape named
+    // The row exists, on the GOVERN stage, reading exactly the shape named
     // above.
     expect(r2Run?.kind).toBe("slot");
-    expect(r2Stop).toEqual({ id: String(seatId), reason: "outbox:seat_attempt_in_flight" });
+    expect(r2Stop).toEqual({ id: String(seatId), reason: "govern:seat_locked" });
 
     // Two DIFFERENT refused slots (different runId, different attempt),
     // filed under the SAME id — the collision named in the finding, proven
@@ -1269,9 +1280,8 @@ describe("sendpath (d) unknown delivery (gate condition 3)", () => {
 
     noNetworkLeaked();
 
-    // EXPECTED TO FAIL on the committed code: "outbox:seat_attempt_in_flight"
-    // is not a member of SELECT_STOPS, so this per-stage check correctly
-    // rejects both rows — the defect this unit reports, not works around.
+    // Now genuinely balanced and lawful under the closed vocabulary — the
+    // fix, not a workaround.
     assertLedgerBalanced(allRuns);
   }, 20_000);
 });
@@ -1342,7 +1352,7 @@ describe("sendpath (e) fence mismatch", () => {
 // ===========================================================================
 
 describe("sendpath (f) maybe-sent — the fetch threw after the request was written", () => {
-  test("send.run's outer catch records an indeterminate maybe-sent, a second runSend is a no-op, and reconcile's resolution leg is EXPECTED TO STAY BLOCKED", async () => {
+  test("send.run's outer catch records an indeterminate maybe-sent, a second runSend is a no-op, and reconcile's resolution leg resolves it once past the horizon (WPU4f item 2's third leg)", async () => {
     const t = newT();
     await seedControl(t);
     const { seatId, slotIds } = await seedSeat(t);
@@ -1393,14 +1403,12 @@ describe("sendpath (f) maybe-sent — the fetch threw after the request was writ
 
     noNetworkLeaked();
 
-    // driveReconcile — same TWO independent blockers as (d), see that
+    // driveReconcile — same TWO independent facts as (d), see that
     // scenario's own comment for the full account: send.record has already
-    // moved this row out of "sending"/"reserved" before reconcile.
-    // selectAttempts' STATE filter ever runs (the one named finding), and
-    // separately the row is still well inside the 30-minute horizon by AGE.
-    // The clock advance isolates this scenario to the named state-filter
-    // defect alone, same as (d). Written as specified and left red,
-    // reported as a finding.
+    // moved this row out of "sending"/"reserved" (selectAttempts' third
+    // leg, WPU4f item 2, is what still finds it), and separately the row
+    // is still well inside the 30-minute horizon by AGE until the clock
+    // advance below. Now green for the same reason as (d).
     await vi.advanceTimersByTimeAsync(31 * MIN);
     const report = await driveReconcile(t);
     expect(report.attempts.arrived).toBeGreaterThanOrEqual(1);

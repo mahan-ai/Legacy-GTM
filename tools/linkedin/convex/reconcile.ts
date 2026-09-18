@@ -113,6 +113,21 @@ export const RECONCILE_ATTEMPT_CAP = 25;
 export const RECONCILE_ORPHAN_POLL_CAP = 25;
 export const RECONCILE_QUARANTINE_CAP = 25;
 export const RECONCILE_FRESHNESS_CAP = 50;
+// Review finding ("indeterminate attempts are re-verified every 30 minutes
+// forever, with unbudgeted profile views and no backoff"): the
+// `indeterminate` leg of `selectAttempts` is the only one whose rows can
+// verify FOREVER without ever earning a `resolvedAt` (a missing
+// `providerId`, or a recipient who never appears in relations, is a fact
+// no amount of re-checking changes) — the other two legs' rows always
+// resolve to something terminal within a pass or two. A separate, smaller
+// cap keeps a growing backlog of such permanently-stuck rows from being
+// able to consume the WHOLE per-pass budget of `verifyInvite`'s
+// `getProfile` calls (governor.ts caps profile views at 50/day). See the
+// leg's own comment in `selectAttempts` for the ordering half of this
+// fix — true per-row backoff needs a persisted last-verified field
+// (schema.ts) and governor-side charging (governor.ts), both outside this
+// package's file list; flagged as an open issue rather than guessed at.
+export const RECONCILE_INDETERMINATE_LEG_CAP = 10;
 // AT MOST ONE scheduled job per pass — the poll's total scheduled-job
 // budget is 2 (its own continuation + this one).
 export const RECONCILE_MIRROR_CAP = 1;
@@ -271,7 +286,7 @@ const attemptRowValidator = v.object({
   stepText: v.union(v.string(), v.null()),
   isSeatActiveAttempt: v.boolean(),
 });
-type AttemptRow = {
+export type AttemptRow = {
   outboxId: Id<"outbox">;
   actionKey: string;
   seatId: Id<"seats">;
@@ -372,8 +387,26 @@ export const resolveOrphanedPollReservation = internalMutation({
  * Selection, index-only and bounded (PRD §5.5's crash-recovery sweep plus
  * round-two F4's stuck-reservation case): every outbox row still `sending`
  * older than the horizon, UNION every `actionEvents` row still `reserved`
- * older than the horizon, mapped back to its outbox row through
- * `outbox.by_actionKey`. `now` is an argument — no `Date.now()` in here.
+ * older than the horizon, UNION every `actionEvents` row still
+ * `indeterminate` (unresolved) older than the horizon, each mapped back to
+ * its outbox row through `outbox.by_actionKey`. The third leg is WPU4f: it
+ * is what lets an attempt `send.record` already moved to `needs_human` /
+ * `indeterminate` before this query ever ran get reconciled at all — see
+ * the leg's own inline comment for why it is guarded on `resolvedAt` and
+ * outbox state rather than selecting `needs_human` outright. `now` is an
+ * argument — no `Date.now()` in here.
+ *
+ * Review finding ("selectAttempts can return up to 3x the attempt cap"):
+ * each leg used to do its own independent `.take(args.cap)`, so three
+ * disjoint leg results could return up to `3 * args.cap` rows total —
+ * `reconcilePass` then ran the full `verifyAttempt` waterfall (up to
+ * several Unipile calls each) on every one of them, well past the budget
+ * the cap exists to bound. Fixed by capping the FINAL union to `args.cap`,
+ * oldest-overdue-first, after building it — not per leg — with one
+ * exception: the `indeterminate` leg reserves its own small, separate
+ * capacity (see that leg's own comment) so a large backlog from the other
+ * two legs can never crowd it out entirely; the two together still never
+ * exceed `args.cap` rows total.
  */
 export const selectAttempts = internalQuery({
   args: { now: v.number(), horizonMs: v.number(), cap: v.number() },
@@ -381,13 +414,20 @@ export const selectAttempts = internalQuery({
   handler: async (ctx, args) => {
     const threshold = args.now - args.horizonMs;
 
-    const byOutboxId = new Map<Id<"outbox">, Doc<"outbox">>();
+    // `sending`/`reserved` candidates, oldest-overdue-first, with the
+    // timestamp that decides ordering carried alongside each row (a row
+    // seen by both legs keeps its OLDER — more overdue — timestamp).
+    const primary = new Map<Id<"outbox">, { row: Doc<"outbox">; at: number }>();
+    const notePrimary = (row: Doc<"outbox">, at: number) => {
+      const existing = primary.get(row._id);
+      primary.set(row._id, { row, at: existing === undefined ? at : Math.min(existing.at, at) });
+    };
 
     const sendingRows = await ctx.db
       .query("outbox")
       .withIndex("by_state_and_sendingAt", (q) => q.eq("state", "sending").lt("sendingAt", threshold))
       .take(args.cap);
-    for (const row of sendingRows) byOutboxId.set(row._id, row);
+    for (const row of sendingRows) notePrimary(row, row.sendingAt ?? row.claimedAt);
 
     const reservedEvents = await ctx.db
       .query("actionEvents")
@@ -400,8 +440,75 @@ export const selectAttempts = internalQuery({
         .query("outbox")
         .withIndex("by_actionKey", (q) => q.eq("actionKey", event.actionKey as string))
         .unique();
-      if (outboxRow) byOutboxId.set(outboxRow._id, outboxRow);
+      if (outboxRow) notePrimary(outboxRow, event.chargeAt);
     }
+
+    // A THIRD leg (WPU4f): `send.record`'s "unresolved" branch already
+    // moved an ambiguous send to outbox `needs_human` and actionEvent
+    // `outcome: "indeterminate"` BEFORE this query ever runs — it never
+    // passes through `sending` or `reserved` again, so without this leg
+    // the row is invisible to the reconciler forever (sendpath (d)/(f)).
+    // Select the ATTEMPT being unresolved, never the outbox state alone:
+    // a `resolvedAt` already set, or an outbox row already moved past
+    // `needs_human` by a human or an earlier pass, means someone already
+    // settled this attempt and it must never be dragged back through the
+    // verifier — that is what keeps a definitively-failed row (also
+    // `needs_human`, but `outcome: "failed"` with `resolvedAt` set) out.
+    //
+    // Review finding ("indeterminate attempts are re-verified every 30
+    // minutes forever, with unbudgeted profile views and no backoff"): a
+    // row this leg can never resolve automatically (e.g.
+    // `invite:missing_provider_id` — that fact never changes) has the
+    // OLDEST `chargeAt` among indeterminate rows and, ordered
+    // oldest-first like the other two legs, would permanently fill this
+    // leg's own capped window — a genuinely fresh indeterminate attempt,
+    // the one most likely to still resolve, would never be selected at
+    // all once a backlog of such rows built up. Ordered NEWEST-first
+    // instead, with its own small `RECONCILE_INDETERMINATE_LEG_CAP`
+    // (independent of `args.cap`, and never allowed to push the total
+    // union above `args.cap` — see below): a growing backlog of
+    // permanently-stuck rows ages out of this leg's own window rather
+    // than blocking it forever. This bounds the leg's own worst case
+    // (each row can cost up to 3 Unipile pages plus one `getProfile`
+    // call) but is not full backoff — a row can still be re-verified on
+    // every pass until it ages out of the newest-`RECONCILE_INDETERMINATE_
+    // LEG_CAP` window; true per-row backoff needs a persisted last-verified
+    // field (schema.ts) and governor-side `getProfile` charging
+    // (governor.ts), both outside this package's file list.
+    const indeterminate = new Map<Id<"outbox">, { row: Doc<"outbox">; at: number }>();
+    const indeterminateEvents = await ctx.db
+      .query("actionEvents")
+      .withIndex("by_outcome_and_chargeAt", (q) => q.eq("outcome", "indeterminate").lt("chargeAt", threshold))
+      .order("desc")
+      .take(RECONCILE_INDETERMINATE_LEG_CAP);
+    for (const event of indeterminateEvents) {
+      // A human-sourced event carries no actionKey — not ours to verify.
+      if (event.actionKey === undefined) continue;
+      // Already settled by an earlier pass or a human — never reopen it.
+      if (event.resolvedAt !== undefined) continue;
+      const outboxRow = await ctx.db
+        .query("outbox")
+        .withIndex("by_actionKey", (q) => q.eq("actionKey", event.actionKey as string))
+        .unique();
+      if (!outboxRow) continue;
+      if (outboxRow.state === "sent" || outboxRow.state === "released") continue;
+      indeterminate.set(outboxRow._id, { row: outboxRow, at: event.chargeAt });
+    }
+
+    // The final union: the indeterminate leg's own rows are guaranteed a
+    // place (up to its own cap), and the primary legs fill whatever of
+    // `args.cap` remains, oldest-overdue-first — the total never exceeds
+    // `args.cap`, the fix for "selectAttempts can return up to 3x the
+    // attempt cap".
+    const remainingCap = Math.max(0, args.cap - indeterminate.size);
+    const primaryCapped = Array.from(primary.values())
+      .filter((entry) => !indeterminate.has(entry.row._id))
+      .sort((a, b) => a.at - b.at)
+      .slice(0, remainingCap);
+
+    const byOutboxId = new Map<Id<"outbox">, Doc<"outbox">>();
+    for (const { row } of indeterminate.values()) byOutboxId.set(row._id, row);
+    for (const { row } of primaryCapped) byOutboxId.set(row._id, row);
 
     const out: AttemptRow[] = [];
     for (const outbox of byOutboxId.values()) {

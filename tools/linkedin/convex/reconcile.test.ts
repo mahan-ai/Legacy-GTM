@@ -25,7 +25,15 @@ import schema from "./schema";
 import type { Id } from "./_generated/dataModel";
 import { FakeUnipile } from "./fakeUnipile";
 import { rollingCost, type ActionRow } from "./pacing";
-import { reconcilePass, RECONCILE_MIRROR_CAP, type Instrumentation, type ReconcileReport } from "./reconcile";
+import {
+  reconcilePass,
+  RECONCILE_MIRROR_CAP,
+  RECONCILE_ATTEMPT_CAP,
+  RECONCILE_INDETERMINATE_LEG_CAP,
+  type Instrumentation,
+  type ReconcileReport,
+  type AttemptRow,
+} from "./reconcile";
 
 const modules = import.meta.glob("./**/*.*s");
 
@@ -94,6 +102,10 @@ const APPLY_ATTEMPT_RESOLUTION_REF = makeFunctionReference<
     stop: string | null;
   }
 >("reconcile:applyAttemptResolution");
+
+const SELECT_ATTEMPTS_REF = makeFunctionReference<"query", { now: number; horizonMs: number; cap: number }, AttemptRow[]>(
+  "reconcile:selectAttempts",
+);
 
 const SELECT_QUARANTINED_REF = makeFunctionReference<
   "query",
@@ -560,6 +572,247 @@ describe("1. maybe-sent attempts (F1, F3, round two F4)", () => {
 });
 
 // ===========================================================================
+// 1a · WPU4f: `send.record` ALREADY parked the row (PRD §5.5 late evidence)
+// ===========================================================================
+//
+// `send.record`'s own "unresolved" branch moves an ambiguous send straight to
+// outbox `needs_human` / actionEvent `outcome: "indeterminate"` before
+// `reconcilePass` ever runs — the row never passes through `sending` or
+// `reserved` again. `selectAttempts`'s third leg is what makes that row
+// reachable at all (sendpath.test.ts (d)/(f)); these tests drive that leg
+// directly through `reconcilePass`, exactly like section 1 above.
+
+// A synthetic mirror of `fixtures/unipile/real/invitations_sent_page_after.json`
+// (this package owns no fixtures directory) — same envelope, same redacted
+// `invited_user_id` placeholder and the same real invitation id it captured.
+const OURS_LUKA_PROVIDER_ID = "<ours:nairon-luka>";
+const OBSERVED_INVITATION_ID = "7506655919657693184";
+
+function invitationsSentPageAfterFixture(matches: boolean) {
+  return {
+    "invitations_sent_page_after.json": {
+      status: 200,
+      headers: {},
+      body: page(
+        matches
+          ? [
+              {
+                object: "InvitationSent",
+                id: OBSERVED_INVITATION_ID,
+                date: "Sent today",
+                parsed_datetime: iso(FIXED_NOW - 35 * MIN),
+                invitation_text: null,
+                invited_user: "<redacted:invited_user>",
+                invited_user_id: OURS_LUKA_PROVIDER_ID,
+                invited_user_public_id: OURS_LUKA_PROVIDER_ID,
+              },
+            ]
+          : [],
+      ),
+      _source: "synthetic",
+    },
+  };
+}
+
+describe("1a. WPU4f: an unresolved attempt send.record already parked is selected and resolved (PRD §5.5)", () => {
+  test("THE FIX: a needs_human/indeterminate row past the horizon is picked up and resolved from the sent-invitations page", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t, { activeAttemptId: "A", activeAttemptState: "uncertain" });
+    const enrollmentId = await seedEnrollment(t, seatId, {
+      state: "invite_indeterminate",
+      providerId: OURS_LUKA_PROVIDER_ID,
+    });
+    const outboxId = await seedOutbox(t, seatId, {
+      state: "needs_human",
+      attemptId: "A",
+      stepId: "invite",
+      sendingAt: FIXED_NOW - 40 * MIN,
+    });
+    const eventId = await seedActionEvent(t, seatId, {
+      outcome: "indeterminate",
+      attemptId: "A",
+      chargeAt: FIXED_NOW - 40 * MIN,
+    });
+
+    const fake = new FakeUnipile(invitationsSentPageAfterFixture(true));
+    fake.on("GET", "/users/invite/sent", "invitations_sent_page_after.json");
+    vi.stubGlobal("fetch", fake.fetch);
+
+    const report = await driveReconcile(t); // the real 30-minute horizon (HORIZON, default arg)
+
+    expect(report.attempts.arrived).toBe(1);
+    expect(report.attempts.passed).toBe(1);
+    expect(report.attempts.stops).toEqual([]);
+
+    const outbox = await getOutbox(t, outboxId);
+    expect(outbox?.state).toBe("sent");
+    expect(outbox?.providerId).toBe(OBSERVED_INVITATION_ID);
+
+    const event = await getActionEvent(t, eventId);
+    expect(event?.outcome).toBe("sent");
+    expect(event?.chargeBasis).toBe("observed");
+    expect(event?.resolvedAt).toBeDefined();
+
+    const enrollment = await getEnrollment(t, enrollmentId);
+    expect(enrollment?.state).toBe("invite_sent");
+
+    const seat = await getSeat(t, seatId);
+    expect(seat?.activeAttemptId).toBeUndefined();
+  });
+
+  test("NO EVIDENCE LEAVES IT HELD: no matching invitation, relation or profile still parks the row and never retries", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t, { activeAttemptId: "A", activeAttemptState: "uncertain" });
+    const enrollmentId = await seedEnrollment(t, seatId, {
+      state: "invite_indeterminate",
+      providerId: OURS_LUKA_PROVIDER_ID,
+    });
+    const outboxId = await seedOutbox(t, seatId, {
+      state: "needs_human",
+      attemptId: "A",
+      stepId: "invite",
+      sendingAt: FIXED_NOW - 40 * MIN,
+    });
+    const eventId = await seedActionEvent(t, seatId, {
+      outcome: "indeterminate",
+      attemptId: "A",
+      chargeAt: FIXED_NOW - 40 * MIN,
+    });
+
+    const fake = new FakeUnipile({
+      ...invitationsSentPageAfterFixture(false),
+      "empty.json": { status: 200, headers: {}, body: page([]), _source: "synthetic" },
+      "profile_second_degree.json": {
+        status: 200,
+        headers: {},
+        body: {
+          object: "UserProfile",
+          provider: "LINKEDIN",
+          provider_id: OURS_LUKA_PROVIDER_ID,
+          public_identifier: OURS_LUKA_PROVIDER_ID,
+          member_urn: "urn:1",
+          first_name: "A",
+          last_name: "B",
+          network_distance: "SECOND_DEGREE",
+          is_relationship: false,
+          is_self: false,
+        },
+        _source: "synthetic",
+      },
+    });
+    fake.on("GET", "/users/invite/sent", "invitations_sent_page_after.json");
+    fake.on("GET", "/users/relations", "empty.json");
+    fake.on("GET", encodeURIComponent(OURS_LUKA_PROVIDER_ID), "profile_second_degree.json");
+    vi.stubGlobal("fetch", fake.fetch);
+
+    const report = await driveReconcile(t);
+
+    expect(report.attempts.arrived).toBe(1);
+    expect(report.attempts.passed).toBe(0);
+    expect(report.attempts.stops).toEqual([{ id: outboxId, reason: "record:maybe_sent", detail: expect.any(String) }]);
+
+    const outbox = await getOutbox(t, outboxId);
+    expect(outbox?.state).toBe("needs_human");
+
+    const event = await getActionEvent(t, eventId);
+    expect(event?.resolvedAt).toBeUndefined();
+
+    const seat = await getSeat(t, seatId);
+    expect(seat?.activeAttemptId).toBe("A"); // unchanged
+
+    const enrollment = await getEnrollment(t, enrollmentId);
+    void enrollment;
+
+    expect(fake.calls.every((c) => c.method === "GET")).toBe(true); // no retry — never a POST
+  });
+
+  test("A DEFINITE FAILURE IS NOT REOPENED: outbox needs_human/halt_campaign with a resolved failed event is never selected", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t, { activeAttemptId: "A" });
+    await seedEnrollment(t, seatId, { state: "needs_human", providerId: OURS_LUKA_PROVIDER_ID });
+    await seedOutbox(t, seatId, {
+      state: "needs_human",
+      attemptId: "A",
+      stepId: "invite",
+      sendingAt: FIXED_NOW - 40 * MIN,
+      disposition: "halt_campaign",
+    });
+    await seedActionEvent(t, seatId, {
+      outcome: "failed",
+      attemptId: "A",
+      chargeAt: FIXED_NOW - 40 * MIN,
+      resolvedAt: FIXED_NOW - 39 * MIN,
+    });
+
+    // No route armed at all — a definite failure must never be selected in
+    // the first place, so no fetch of any kind should be attempted.
+    const fake = new FakeUnipile({});
+    vi.stubGlobal("fetch", fake.fetch);
+
+    const report = await driveReconcile(t);
+
+    expect(report.attempts.arrived).toBe(0);
+    expect(fake.calls).toEqual([]);
+  });
+
+  test("AN ALREADY-RESOLVED OUTBOX IS NOT REOPENED: outcome indeterminate but the outbox row already moved to sent", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t, { activeAttemptId: "A" });
+    await seedEnrollment(t, seatId, { state: "invite_sent", providerId: OURS_LUKA_PROVIDER_ID });
+    await seedOutbox(t, seatId, {
+      state: "sent",
+      attemptId: "A",
+      stepId: "invite",
+      sendingAt: FIXED_NOW - 40 * MIN,
+      sentAt: FIXED_NOW - 39 * MIN,
+      providerId: OBSERVED_INVITATION_ID,
+    });
+    await seedActionEvent(t, seatId, {
+      outcome: "indeterminate", // a stale actionEvent write an earlier pass never got to
+      attemptId: "A",
+      chargeAt: FIXED_NOW - 40 * MIN,
+    });
+
+    const fake = new FakeUnipile({});
+    vi.stubGlobal("fetch", fake.fetch);
+
+    const report = await driveReconcile(t);
+
+    expect(report.attempts.arrived).toBe(0);
+    expect(fake.calls).toEqual([]);
+  });
+
+  test("HORIZON STILL APPLIES: the same fixture as THE FIX, but chargeAt is only 5 minutes old", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t, { activeAttemptId: "A", activeAttemptState: "uncertain" });
+    await seedEnrollment(t, seatId, {
+      state: "invite_indeterminate",
+      providerId: OURS_LUKA_PROVIDER_ID,
+    });
+    await seedOutbox(t, seatId, {
+      state: "needs_human",
+      attemptId: "A",
+      stepId: "invite",
+      sendingAt: FIXED_NOW - 5 * MIN,
+    });
+    await seedActionEvent(t, seatId, {
+      outcome: "indeterminate",
+      attemptId: "A",
+      chargeAt: FIXED_NOW - 5 * MIN,
+    });
+
+    const fake = new FakeUnipile(invitationsSentPageAfterFixture(true));
+    fake.on("GET", "/users/invite/sent", "invitations_sent_page_after.json");
+    vi.stubGlobal("fetch", fake.fetch);
+
+    const report = await driveReconcile(t);
+
+    expect(report.attempts.arrived).toBe(0);
+    expect(fake.calls).toEqual([]); // not even inside the horizon — never verified
+  });
+});
+
+// ===========================================================================
 // 1b · THE RECONCILER RUNS UNDER AN EXPLICIT PAUSE (PRD §2.4)
 // ===========================================================================
 
@@ -729,6 +982,93 @@ describe("1c. orphaned poll reservations (review finding: leaked forever, starve
     const event = await getActionEvent(t, eventId);
     expect(event?.outcome).toBe("sent"); // untouched
     expect(event?.resolvedAt).toBe(FIXED_NOW - MIN);
+  });
+});
+
+// ===========================================================================
+// 1d · selectAttempts CAPS AND ORDERING (review findings: "selectAttempts
+// can return up to 3x the attempt cap"; "indeterminate attempts are
+// re-verified every 30 minutes forever... a newly indeterminate attempt is
+// never selected"). Driven directly against the query — no FakeUnipile
+// needed, `selectAttempts` makes no network call.
+// ===========================================================================
+
+describe("1d. selectAttempts caps and ordering (review findings)", () => {
+  test("the union across legs never exceeds `cap`, and the survivors are the OLDEST-overdue rows across ALL legs combined (fix for 'selectAttempts can return up to 3x the attempt cap')", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    const cap = 5;
+
+    // Leg 1 ("sending"): 5 rows, the OLDEST candidates of the whole set.
+    for (let i = 0; i < 5; i++) {
+      await seedOutbox(t, seatId, {
+        actionKey: `sending#${i}`,
+        attemptId: `sending-attempt-${i}`,
+        state: "sending",
+        sendingAt: FIXED_NOW - (200 + i) * MIN,
+      });
+    }
+    // Leg 2 ("reserved" actionEvents, each with its own outbox row): 5
+    // rows, all NEWER than every leg-1 row above but still past the
+    // horizon.
+    for (let i = 0; i < 5; i++) {
+      const actionKey = `reserved#${i}`;
+      await seedOutbox(t, seatId, { actionKey, attemptId: `reserved-attempt-${i}`, state: "claimed" });
+      await seedActionEvent(t, seatId, {
+        actionKey,
+        attemptId: `reserved-attempt-${i}`,
+        outcome: "reserved",
+        chargeAt: FIXED_NOW - (50 + i) * MIN,
+      });
+    }
+
+    const rows = await t.query(SELECT_ATTEMPTS_REF, { now: FIXED_NOW, horizonMs: HORIZON, cap });
+
+    // Never more than `cap`, however many candidates exist across legs —
+    // 10 real candidates here, `cap` is 5.
+    expect(rows.length).toBe(cap);
+    // Every survivor is one of the 5 leg-1 rows (the OLDEST-overdue), none
+    // of the newer leg-2 rows made the cut.
+    expect(rows.every((r) => r.actionKey.startsWith("sending#"))).toBe(true);
+  });
+
+  test("a growing backlog of permanently-stuck indeterminate rows never starves a freshly-indeterminate one out of selection (fix for 'a newly indeterminate attempt is never selected')", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+
+    // A backlog bigger than RECONCILE_INDETERMINATE_LEG_CAP, all far older
+    // than the fresh row below — under the OLD ascending/oldest-first
+    // selection these alone would fill the leg's own capped window every
+    // single pass.
+    const backlogSize = RECONCILE_INDETERMINATE_LEG_CAP + 5;
+    for (let i = 0; i < backlogSize; i++) {
+      const actionKey = `stuck#${i}`;
+      await seedOutbox(t, seatId, { actionKey, attemptId: `stuck-attempt-${i}`, state: "needs_human" });
+      await seedActionEvent(t, seatId, {
+        actionKey,
+        attemptId: `stuck-attempt-${i}`,
+        outcome: "indeterminate",
+        chargeAt: FIXED_NOW - (365 * 24 * 60 + i) * MIN, // ~a year old, staggered
+      });
+    }
+    // The fresh row: indeterminate, past the horizon, but far more recent
+    // than every backlog row above.
+    await seedOutbox(t, seatId, { actionKey: "fresh#0", attemptId: "fresh-attempt-0", state: "needs_human" });
+    await seedActionEvent(t, seatId, {
+      actionKey: "fresh#0",
+      attemptId: "fresh-attempt-0",
+      outcome: "indeterminate",
+      chargeAt: FIXED_NOW - HORIZON - MIN,
+    });
+
+    const rows = await t.query(SELECT_ATTEMPTS_REF, { now: FIXED_NOW, horizonMs: HORIZON, cap: RECONCILE_ATTEMPT_CAP });
+
+    expect(rows.length).toBe(RECONCILE_INDETERMINATE_LEG_CAP); // the leg's own cap, not the whole backlog
+    expect(rows.some((r) => r.actionKey === "fresh#0")).toBe(true); // never starved out
+    // At least one ancient backlog row was left behind THIS pass — the
+    // backlog is bigger than the leg's cap, so it cannot all fit.
+    expect(rows.some((r) => r.actionKey.startsWith("stuck#"))).toBe(true);
+    expect(rows.length).toBeLessThan(backlogSize + 1);
   });
 });
 

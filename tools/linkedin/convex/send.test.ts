@@ -14,15 +14,40 @@ import type { Id } from "./_generated/dataModel";
 import { FakeUnipile, type FixtureTable } from "./fakeUnipile";
 import { env } from "./_generated/server";
 import { mayArmRetry } from "./sequence";
+import { stageForReason } from "./send";
+import { REASONS } from "./reasons";
 
 const RAW_FIXTURES = import.meta.glob("../fixtures/unipile/fake/*.json", { eager: true }) as unknown as FixtureTable;
 
 const modules = import.meta.glob("./**/*.*s");
 
-function newT() {
+// Every `newT()` instance is tracked so `afterEach` (below) can drain its
+// scheduled functions before the next test's `beforeEach` reassigns the
+// global `fetch` stub. WPU4f CHANGE 3 (`record` writing its own
+// record-stage row) added one more `await` after `record`'s existing
+// `ctx.scheduler.runAfter(0, ATTIO_MIRROR, …)` call — enough extra latency,
+// observed directly (not guessed), for a PRIOR test's own real-timer-fired
+// `attio:mirror` job to land during THIS test's window instead of its own:
+// `fake.fetch` records every call unconditionally regardless of host
+// (fakeUnipile.ts's own `this.calls.push` runs before any queue/route
+// check) and its FIFO queue is shared across every URL, so a leaked
+// `attio:mirror` call silently consumes the fixture a later test enqueued
+// for its own Unipile call. Draining here, before the next test's
+// `beforeEach` runs, is the fix — never letting a scheduled job survive
+// past the test that scheduled it, rather than reordering CHANGE 3's own
+// mandated placement (immediately before `record`'s three exit points) to
+// dodge a race that was already latent.
+function makeT() {
   return convexTest(schema, modules);
 }
-type T = ReturnType<typeof newT>;
+type T = ReturnType<typeof makeT>;
+
+const activeTs: T[] = [];
+function newT(): T {
+  const t = makeT();
+  activeTs.push(t);
+  return t;
+}
 
 const DAY = 86_400_000;
 
@@ -270,7 +295,26 @@ beforeEach(() => {
   vi.stubGlobal("fetch", fake.fetch);
 });
 
-afterEach(() => {
+afterEach(async () => {
+  // Drain every `t` this test created BEFORE unstubbing `fetch` — see
+  // `activeTs`'s own comment above for why a job left running would
+  // otherwise fire during the NEXT test, against ITS fetch stub. A no-op
+  // "advance timers" callback is correct for the common (real-timer) case;
+  // `finishAllScheduledFunctions` falls back to yielding through real
+  // timers on its own. `vi.runAllTimers` throws when fake timers were never
+  // installed (G10 is the one test in this file that installs them), so it
+  // is used only when `vi.isFakeTimers()` says they are active.
+  const advanceTimers = vi.isFakeTimers() ? vi.runAllTimers : () => {};
+  for (const t of activeTs) {
+    try {
+      await t.finishAllScheduledFunctions(advanceTimers);
+    } catch {
+      // Best-effort: a scheduled function whose own module doesn't exist
+      // yet (alerts.ts, WPU10) already logs and is tolerated everywhere
+      // else in this suite — never let draining itself fail a test.
+    }
+  }
+  activeTs.length = 0;
   vi.useRealTimers();
   vi.unstubAllGlobals();
 });
@@ -490,6 +534,30 @@ describe("send.beginSend", () => {
     expect(gate.authorized).toBe(true);
     expect(gate.detail).not.toBe("sequence:reply_state_stale");
   });
+
+  test("WPU4f CHANGE 2: an attempt/fence mismatch is a lane-ownership fact, not a SEQUENCE_STOPS reason — its run's stage stays \"send\"", async () => {
+    const t = newT();
+    const { seatId, enrollmentId } = await seedBase(t);
+    const now = Date.now();
+    const { eventId, attemptId, fence } = await reserve(t, { seatId, enrollmentId, stepId: "invite", actionType: "invite", now });
+
+    const gate = await t.mutation(BEGIN_SEND_REF, { eventId, attemptId, fence: fence + 1 });
+    expect(gate.authorized).toBe(false);
+    expect(gate.reason).toBe("send:begin_refused");
+    expect(gate.detail).toBe("attempt_or_fence_mismatch");
+
+    const run = await t.run((ctx) =>
+      ctx.db
+        .query("runs")
+        .filter((q) => q.eq(q.field("runId"), `send:${eventId}:${attemptId}`))
+        .unique(),
+    );
+    expect(run?.kind).toBe("send");
+    expect(run?.stages[0]?.name).toBe("send");
+    expect(run?.stages[0]?.arrived).toBe(1);
+    expect(run?.stages[0]?.passed).toBe(0);
+    expect(run?.stages[0]?.stops).toEqual([{ id: String(eventId), reason: "send:begin_refused" }]);
+  });
 });
 
 describe("send.record", () => {
@@ -707,7 +775,7 @@ describe("send.record", () => {
     const slotId: Id<"slots"> = await t.run((ctx) => ctx.db.insert("slots", slotDoc(planId, seatId)));
     const next = await t.mutation(RUN_SLOT_REF, { slotId });
     expect(next.reserved).toBe(false);
-    expect(next.stop).toBe("outbox:seat_attempt_in_flight");
+    expect(next.stop).toBe("govern:seat_locked");
 
     // Nothing was handed out: the lane still belongs to the uncertain attempt.
     const seatAfter = await t.run((ctx) => ctx.db.get("seats", seatId));
@@ -740,6 +808,112 @@ describe("send.record", () => {
     await t.mutation(RECORD_REF, { eventId: eventId2, attemptId: attemptId2, fence: fence2, outcome: "failed", delivered: "unknown", disposition: "needs_human" });
     const event2 = await t.run((ctx) => ctx.db.get("actionEvents", eventId2));
     expect(event2?.resolvedAt).toBeUndefined();
+  });
+
+  // -------------------------------------------------------------------------
+  // WPU4f CHANGE 3: `record` writes its own record-stage ledger row on every
+  // applied path — the under-report decisions.md 2026-09-18 19:53 names
+  // ("send.record writes no runs row, so post-fetch stops appear as
+  // passed"). tools/CLAUDE.md: arrived = passed + stopped, keep the row.
+  // -------------------------------------------------------------------------
+
+  test("WPU4f CHANGE 3: a sent outcome writes exactly one record-stage run, passed, balanced, applied", async () => {
+    const t = newT();
+    const { seatId, enrollmentId } = await seedBase(t);
+    const now = Date.now();
+    const { eventId, attemptId, fence } = await reserve(t, { seatId, enrollmentId, stepId: "invite", actionType: "invite", now });
+
+    await t.mutation(RECORD_REF, { eventId, attemptId, fence, outcome: "sent", externalId: "inv-record-stage" });
+
+    const runs = await t.run((ctx) => ctx.db.query("runs").collect());
+    const recordRuns = runs.filter((r) => r.kind === "record");
+    expect(recordRuns).toHaveLength(1);
+    expect(recordRuns[0]?.runId).toBe(`record:${eventId}:${attemptId}`);
+    expect(recordRuns[0]?.applied).toBe(true);
+    expect(recordRuns[0]?.balanced).toBe(true);
+    expect(recordRuns[0]?.stages[0]).toMatchObject({ name: "record", arrived: 1, passed: 1, stops: [] });
+  });
+
+  test("WPU4f CHANGE 3: an indeterminate record:maybe_sent outcome writes a record-stage stop on the record stage", async () => {
+    const t = newT();
+    const { seatId, enrollmentId } = await seedBase(t);
+    const now = Date.now();
+    const { eventId, attemptId, fence } = await reserve(t, { seatId, enrollmentId, stepId: "invite", actionType: "invite", now });
+
+    await t.mutation(RECORD_REF, {
+      eventId,
+      attemptId,
+      fence,
+      outcome: "indeterminate",
+      delivered: "unknown",
+      reason: "record:maybe_sent",
+    });
+
+    const runs = await t.run((ctx) => ctx.db.query("runs").collect());
+    const recordRun = runs.find((r) => r.kind === "record");
+    expect(recordRun?.applied).toBe(false);
+    expect(recordRun?.stages[0]?.name).toBe("record");
+    expect(recordRun?.stages[0]?.arrived).toBe(1);
+    expect(recordRun?.stages[0]?.passed).toBe(0);
+    expect(recordRun?.stages[0]?.stops).toEqual([{ id: String(eventId), reason: "record:maybe_sent" }]);
+  });
+
+  test("WPU4f CHANGE 3: a failed halt_campaign record carrying send:rejected files its record-stage row under stage \"send\"", async () => {
+    const t = newT();
+    const { seatId, enrollmentId } = await seedBase(t);
+    const now = Date.now();
+    const { eventId, attemptId, fence } = await reserve(t, { seatId, enrollmentId, stepId: "invite", actionType: "invite", now });
+
+    await t.mutation(RECORD_REF, {
+      eventId,
+      attemptId,
+      fence,
+      outcome: "failed",
+      delivered: "no",
+      disposition: "halt_campaign",
+      errorType: "content_invalid",
+      reason: "send:rejected",
+    });
+
+    const runs = await t.run((ctx) => ctx.db.query("runs").collect());
+    const recordRun = runs.find((r) => r.kind === "record");
+    expect(recordRun?.stages[0]?.name).toBe("send");
+    expect(recordRun?.stages[0]?.stops).toEqual([{ id: String(eventId), reason: "send:rejected" }]);
+  });
+
+  test("WPU4f CHANGE 1: a synthetic non-delivery code (outbox:claim_never_sent) is filed as send:rejected with the original code preserved in detail", async () => {
+    const t = newT();
+    const { seatId, enrollmentId } = await seedBase(t);
+    const now = Date.now();
+    const { eventId, attemptId, fence } = await reserve(t, { seatId, enrollmentId, stepId: "invite", actionType: "invite", now });
+
+    await t.mutation(RECORD_REF, {
+      eventId,
+      attemptId,
+      fence,
+      outcome: "failed",
+      delivered: "no",
+      disposition: "retry_once",
+      reason: "outbox:claim_never_sent",
+    });
+
+    const runs = await t.run((ctx) => ctx.db.query("runs").collect());
+    const recordRun = runs.find((r) => r.kind === "record");
+    expect(recordRun?.stages[0]?.name).toBe("send");
+    expect(recordRun?.stages[0]?.stops).toEqual([{ id: String(eventId), reason: "send:rejected", detail: "outbox:claim_never_sent" }]);
+  });
+
+  test("WPU4f CHANGE 3: a wrong-fence (noop) record writes no record-stage run at all", async () => {
+    const t = newT();
+    const { seatId, enrollmentId } = await seedBase(t);
+    const now = Date.now();
+    const { eventId, attemptId, fence } = await reserve(t, { seatId, enrollmentId, stepId: "invite", actionType: "invite", now });
+
+    const result = await t.mutation(RECORD_REF, { eventId, attemptId, fence: fence + 1, outcome: "sent" });
+    expect(result.mode).toBe("noop");
+
+    const recordRuns = await t.run((ctx) => ctx.db.query("runs").collect());
+    expect(recordRuns.some((r) => r.runId.startsWith(`record:${eventId}`))).toBe(false);
   });
 });
 
@@ -834,6 +1008,11 @@ describe("send gate conditions", () => {
     expect(runB?.stages[0]?.arrived).toBe(1);
     expect(runB?.stages[0]?.passed).toBe(0);
     expect(runB?.stages[0]?.stops).toEqual([{ id: String(b.eventId), reason: "sequence:copy_invalid" }]);
+    // WPU4f CHANGE 2: "sequence:copy_invalid" is SEQUENCE_STOPS vocabulary,
+    // so the stage NAME is "sequence" (tools/CLAUDE.md's per-stage law) —
+    // `kind` stays "send" (that names the run, not the stage) per the
+    // assertion just above.
+    expect(runB?.stages[0]?.name).toBe("sequence");
 
     // B's own outbox row is released cleanly, not burned.
     const outboxB = await t.run((ctx) =>
@@ -869,6 +1048,23 @@ describe("send gate conditions", () => {
     });
     expect(staleGate.authorized).toBe(false);
     expect(staleGate.detail).toBe("sequence:reply_state_stale");
+
+    // WPU4f CHANGE 2: the beginSend refusal's own ledger row is filed under
+    // the stage that owns its reason — "sequence:reply_state_stale" is
+    // SEQUENCE_STOPS vocabulary, not SEND_STOPS, so the row's stage NAME is
+    // "sequence", never "send" (tools/CLAUDE.md's per-stage law; `kind`
+    // stays "send" regardless — that names the RUN, not the stage).
+    const staleSendRun = await tStale.run((ctx) =>
+      ctx.db
+        .query("runs")
+        .filter((q) => q.eq(q.field("runId"), `send:${staleClaim.eventId}:${staleClaim.attemptId}`))
+        .unique(),
+    );
+    expect(staleSendRun?.kind).toBe("send");
+    expect(staleSendRun?.stages[0]?.name).toBe("sequence");
+    expect(staleSendRun?.stages[0]?.arrived).toBe(1);
+    expect(staleSendRun?.stages[0]?.passed).toBe(0);
+    expect(staleSendRun?.stages[0]?.stops).toEqual([{ id: String(staleClaim.eventId), reason: "sequence:reply_state_stale" }]);
 
     // 4 minutes. The spec's other half says "5 minutes allowed" and the
     // code's budget (reconcile.ts's FRESHNESS_REPLY_MS) IS 5 minutes, so a
@@ -1027,4 +1223,36 @@ describe("send.run end to end", () => {
     const outbox = await t.run((ctx) => ctx.db.query("outbox").first());
     expect(outbox?.state).not.toBe("released"); // never hit send:begin_refused
   }, 20_000);
+});
+
+// ---------------------------------------------------------------------------
+// WPU4f CHANGE 1: stageForReason — a pure function, no ctx/db, tested
+// directly rather than through a mutation.
+// ---------------------------------------------------------------------------
+
+describe("send.stageForReason", () => {
+  test("every reason in every one of reasons.ts's own closed lists resolves to a stage whose list contains it", () => {
+    for (const [, list] of Object.entries(REASONS)) {
+      for (const reason of list) {
+        const resolved = stageForReason(reason);
+        const closed = REASONS[resolved.stage as keyof typeof REASONS] as readonly string[] | undefined;
+        expect(closed?.includes(resolved.reason), `${reason} resolved to stage "${resolved.stage}", whose closed list does not contain "${resolved.reason}"`).toBe(true);
+      }
+    }
+  });
+
+  test("an unrecognised reason maps to the closed send:rejected fallback, original string preserved in detail", () => {
+    expect(stageForReason("outbox:claim_never_sent")).toMatchObject({ stage: "send", reason: "send:rejected" });
+    expect(stageForReason("outbox:claim_never_sent").detail).toBe("outbox:claim_never_sent");
+
+    expect(stageForReason("send:not_dispatched")).toMatchObject({ stage: "send", reason: "send:rejected" });
+    expect(stageForReason("send:not_dispatched").detail).toBe("send:not_dispatched");
+
+    expect(stageForReason("nonsense:not_a_real_reason")).toMatchObject({ stage: "send", reason: "send:rejected" });
+  });
+
+  test("never throws, whatever string it is handed", () => {
+    expect(() => stageForReason("")).not.toThrow();
+    expect(() => stageForReason("send")).not.toThrow();
+  });
 });

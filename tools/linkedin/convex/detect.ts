@@ -59,6 +59,31 @@
 //    of `enrollments.attributionHold`, and it is the mirror of a reply:
 //    a "human" verdict ends the enrollment exactly as §6.7 says a reply
 //    does.
+//
+// WPU4f (decisions.md 2026-09-18 19:53) ADDS a fourth thing this file
+// owns: SCHEDULING attio.ts's `attio:mirrorEvent` action (WPU8's declared
+// signature, attio.ts:1027 — `makeFunctionReference` by wire name, the
+// same precedent as `reconcile.ts`'s `ATTIO_MIRROR_REF` and `send.ts`'s
+// `ATTIO_MIRROR`, never `internal.attio.*`, since `_generated/api.d.ts`
+// predates attio.ts). `resolveAccept` and `resolveReply` each schedule
+// the mirror ONLY on the branch that actually writes a first accept /
+// first reply — never on a source-upgrade, never on an ended enrollment,
+// never on a non-confirming source, never on a repeat call — which is
+// what makes scheduling at-most-once per enrollment. The idempotency key
+// is `providerEventId` when the caller supplies one, else a deterministic
+// fallback built from fields that never move once the write happens
+// (`acceptDetectedAt`/`replyDetectedAt` are each written exactly once),
+// so a re-run of the same write produces the same key and attio.ts's own
+// receipt check absorbs the duplicate.
+//
+// THE WITHDRAWN SEAM. This file has no withdrawn writer today — the
+// provider-side withdrawal fact is `poll.ts`'s (`resolution: "withdrawn"`
+// at poll.ts:680), and poll.ts is outside this unit's allowed files, so
+// this file does not add a second writer of that fact. `mirrorWithdrawn`
+// below is a declared seam in exactly the sense attio.ts itself documents
+// `mirrorEvent` as a seam: it does the scheduling, but its caller (the
+// withdrawn branch of poll.ts) belongs to another package and does not
+// exist yet. See the two open issues at the bottom of this file.
 
 // ===========================================================================
 // PURE — no Convex imports, no `ctx`, no `Date.now()`. poll.ts and
@@ -303,9 +328,18 @@ export function stepIdFromActionKey(k: string): string | null {
 // ===========================================================================
 
 import { v } from "convex/values";
+import { makeFunctionReference } from "convex/server";
 import { internalMutation, internalQuery } from "./_generated/server";
 import type { MutationCtx, QueryCtx } from "./_generated/server";
 import type { Doc, Id } from "./_generated/dataModel";
+
+// WPU8's declared signature, copied verbatim from attio.ts:1027. Wire name,
+// not `internal.attio.*` — see the header comment above for why.
+const ATTIO_MIRROR_EVENT_REF = makeFunctionReference<
+  "action",
+  { providerEventId: string; enrollmentId: Id<"enrollments">; transition: string; occurredAt: number; content?: string },
+  null
+>("attio:mirrorEvent");
 
 export const acceptSourceValidator = v.union(
   v.literal("webhook"),
@@ -455,6 +489,11 @@ export const resolveAccept = internalMutation({
     observedAt: v.number(),
     relationCreatedAt: v.optional(v.number()),
     now: v.number(),
+    // OPTIONAL (WPU4f) so poll.ts's existing call site keeps compiling
+    // untouched. When supplied, it is the Attio mirror's idempotency key;
+    // when absent, a deterministic fallback is built from the enrollment
+    // id and this call's own `observedAt` (see the schedule below).
+    providerEventId: v.optional(v.string()),
   },
   returns: v.object({
     wrote: v.boolean(),
@@ -510,6 +549,19 @@ export const resolveAccept = internalMutation({
         wrote = true;
         acceptDetectedAt = args.observedAt;
         acceptSource = args.source;
+
+        // WPU4f: at-most-once scheduling of the Attio mirror — only on
+        // the branch that actually writes a FIRST accept, only on an
+        // enrollment that was open (the outer `endedAt === undefined`
+        // guard above already ensures that), never on the upgrade branch
+        // below. `acceptDetectedAt` never moves once set, so the
+        // deterministic fallback key is stable across any re-run.
+        await ctx.scheduler.runAfter(0, ATTIO_MIRROR_EVENT_REF, {
+          providerEventId: args.providerEventId ?? `accept:${enrollment._id}:${args.observedAt}`,
+          enrollmentId: enrollment._id,
+          transition: "accepted",
+          occurredAt: args.observedAt,
+        });
       } else {
         // acceptDetectedAt NEVER moves. acceptSource may only strengthen.
         const existing = enrollment.acceptSource as AcceptSource;
@@ -577,6 +629,8 @@ export const resolveReply = internalMutation({
     chatId: v.string(),
     observedAt: v.number(),
     now: v.number(),
+    // OPTIONAL (WPU4f), same reasoning as resolveAccept's own arg above.
+    providerEventId: v.optional(v.string()),
   },
   returns: v.object({
     wrote: v.boolean(),
@@ -607,6 +661,18 @@ export const resolveReply = internalMutation({
       nextDueAt: undefined,
       stopReason: "sequence:replied",
       terminalOutcome: "replied",
+    });
+
+    // WPU4f: at-most-once scheduling — this branch is the only one that
+    // writes a first `replyDetectedAt` (the two early returns above both
+    // hand back `wrote: false` without reaching here). The fallback key
+    // is the provider's own `messageId`, which is unique and never
+    // reused, so a re-run is idempotent without a fallback formula.
+    await ctx.scheduler.runAfter(0, ATTIO_MIRROR_EVENT_REF, {
+      providerEventId: args.providerEventId ?? args.messageId,
+      enrollmentId: args.enrollmentId,
+      transition: "replied",
+      occurredAt: args.observedAt,
     });
 
     return { wrote: true, stop: "sequence:replied" };
@@ -719,3 +785,62 @@ export const attributeMessage = internalMutation({
     };
   },
 });
+
+// mirrorWithdrawn — WPU4f's declared seam (see the header comment's
+// "THE WITHDRAWN SEAM" section). This file writes NO withdrawn fact of its
+// own; poll.ts's withdrawn branch (poll.ts:680, `resolution: "withdrawn"`)
+// is this mutation's only intended caller, and poll.ts belongs to another
+// unit. `mirrorWithdrawn` exists so that caller has something to call once
+// it is wired: it reads the enrollment, does nothing when it is missing,
+// and otherwise schedules the same `attio:mirrorEvent` action the accept
+// and reply paths above use, on a deterministic fallback key when the
+// caller supplies none. At-most-once is the caller's job here (unlike
+// resolveAccept/resolveReply, this mutation has no "did we already write
+// this fact" state of its own to gate on — poll.ts's withdrawn branch is
+// itself gated by `observedInvitations.resolution` already being
+// `"unknown"`, per poll.ts:674-682, so it already calls this at most once
+// per invitation).
+export const mirrorWithdrawn = internalMutation({
+  args: {
+    enrollmentId: v.id("enrollments"),
+    invitationId: v.string(),
+    occurredAt: v.number(),
+    providerEventId: v.optional(v.string()),
+  },
+  returns: v.object({ scheduled: v.boolean() }),
+  handler: async (ctx, args) => {
+    const enrollment = await ctx.db.get("enrollments", args.enrollmentId);
+    if (!enrollment) {
+      return { scheduled: false };
+    }
+
+    await ctx.scheduler.runAfter(0, ATTIO_MIRROR_EVENT_REF, {
+      providerEventId: args.providerEventId ?? `withdraw:${args.enrollmentId}:${args.invitationId}`,
+      enrollmentId: args.enrollmentId,
+      transition: "withdrawn",
+      occurredAt: args.occurredAt,
+    });
+
+    return { scheduled: true };
+  },
+});
+
+// ===========================================================================
+// OPEN ISSUES (WPU4f) — for Luka, or for whoever owns poll.ts/attio.ts next.
+// Neither is fixed here: both are outside this unit's allowed files.
+//
+// (a) poll.ts does not call `mirrorWithdrawn` yet. Its withdrawn branch
+//     (poll.ts:680) writes `observedInvitations.resolution: "withdrawn"`
+//     but has no `enrollmentId` wired through to this mutation today. That
+//     wiring is poll.ts's own unit's work, not this file's.
+//
+// (b) Even once (a) is wired, attio.ts's `mirrorEvent` handler
+//     (attio.ts ~1027) maps only "accepted" / "replied" / "completed"
+//     (`transitionFor` has no `input.detected === "withdrawn"` branch,
+//     and "withdrawn" never satisfies its `outcome === "sent"` branch
+//     either) — so a `transition: "withdrawn"` job lands, runs, and logs
+//     a `no_transition` skip today. Do NOT fix that here: attio.ts is not
+//     this unit's file. `mirrorWithdrawn` schedules the job it was told
+//     to schedule; whether attio.ts's handler recognises the transition is
+//     that file's own contract to extend.
+// ===========================================================================

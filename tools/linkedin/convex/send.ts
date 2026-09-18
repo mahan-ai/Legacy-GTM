@@ -91,6 +91,7 @@ import { DAY_MS, DEFAULT_CAMPAIGN_WINDOW, type CampaignWindow } from "./pacing";
 // edit to reconcile.ts, and does not create a cycle (reconcile.ts imports
 // nothing from send.ts).
 import { FRESHNESS_REPLY_MS } from "./reconcile";
+import { REASONS } from "./reasons";
 
 export const SCHEDULE_DOWNSTREAM = true;
 
@@ -368,20 +369,85 @@ const PRE_SEND_STATE: Record<StepId, EnrollmentState> = {
   withdraw: "accept_window_closed",
 };
 
+// Deterministic precedence for a reason that appears in more than one
+// stage's closed list (today only outbox:seat_attempt_in_flight, which U4
+// adds to SELECT_STOPS while ops.ts keeps it in SEND_STOPS — see
+// reasons.ts's own comment at SELECT_STOPS for why that is not drift).
+const STAGE_PRECEDENCE: readonly (keyof typeof REASONS)[] = ["record", "send", "sequence", "events", "govern", "select"];
+
+/**
+ * Files a ledger stop reason under the stage whose closed list actually
+ * owns it (tools/CLAUDE.md's per-stage law), rather than under whichever
+ * stage happened to write the row. When no stage's closed list contains
+ * the reason — today exactly the two synthetic non-deliveries documented
+ * in errors.ts:219-235 (`outbox:claim_never_sent` from
+ * `classifyClaimNeverSent`, `send:not_dispatched` from
+ * `UNIPILE_NETWORK_TABLE.connection_failed`) — the vocabulary stays closed
+ * by filing it as `send:rejected` with the original string preserved in
+ * `detail` (schema.ts's stop shape allows free-text `detail`). Never
+ * throws: `record` writing down a fact must not be able to crash on a
+ * reason string it doesn't recognise.
+ */
+export function stageForReason(reason: string): { stage: string; reason: string; detail?: string } {
+  for (const stage of STAGE_PRECEDENCE) {
+    const closedList = REASONS[stage] as readonly string[];
+    if (closedList.includes(reason)) return { stage, reason };
+  }
+  return { stage: "send", reason: "send:rejected", detail: reason };
+}
+
+type LedgerStop = { id: string; reason: string; detail?: string };
+
+function stopsForRun(eventId: Id<"actionEvents">, stop: string | null, defaultStage: string): { stageName: string; stops: LedgerStop[] } {
+  if (stop === null) return { stageName: defaultStage, stops: [] };
+  const mapped = stageForReason(stop);
+  const entry: LedgerStop = mapped.detail !== undefined ? { id: String(eventId), reason: mapped.reason, detail: mapped.detail } : { id: String(eventId), reason: mapped.reason };
+  return { stageName: mapped.stage, stops: [entry] };
+}
+
 async function writeSendRun(
   ctx: MutationCtx,
   input: { eventId: Id<"actionEvents">; seatId: Id<"seats">; attemptId: string; now: number; stop: string | null },
 ): Promise<void> {
   const passed = input.stop === null ? 1 : 0;
-  const stops = input.stop === null ? [] : [{ id: String(input.eventId), reason: input.stop }];
+  const { stageName, stops } = stopsForRun(input.eventId, input.stop, "send");
   await ctx.db.insert("runs", {
     runId: `send:${input.eventId}:${input.attemptId}`,
     kind: "send",
     seatId: input.seatId,
     startedAt: input.now,
     endedAt: input.now,
-    stages: [{ name: "send", arrived: 1, passed, stops, flags: [], seconds: 0 }],
+    stages: [{ name: stageName, arrived: 1, passed, stops, flags: [], seconds: 0 }],
     applied: passed === 1,
+    balanced: true,
+    expiresAt: input.now + NINETY_DAYS_MS,
+  });
+}
+
+/**
+ * `record`'s own balanced ledger row (WPU4f item 1/CHANGE 3) — modelled on
+ * `writeSendRun` but with `kind: "record"` (NEVER "send": sendpath.test.ts
+ * (a) finds the beginSend row by `kind === "send"` and (e) asserts exactly
+ * two such rows; a "record" kind here would corrupt both). `applied`
+ * reflects whether THIS record call actually delivered (`outcome ===
+ * "sent"`), independent of `record`'s own return value of the same name
+ * (mode "current"/"retired" both "apply" the fact in that sense; this
+ * field answers a narrower question — did the send happen).
+ */
+async function writeRecordRun(
+  ctx: MutationCtx,
+  input: { eventId: Id<"actionEvents">; seatId: Id<"seats">; attemptId: string; now: number; stop: string | null; applied: boolean },
+): Promise<void> {
+  const passed = input.stop === null ? 1 : 0;
+  const { stageName, stops } = stopsForRun(input.eventId, input.stop, "record");
+  await ctx.db.insert("runs", {
+    runId: `record:${input.eventId}:${input.attemptId}`,
+    kind: "record",
+    seatId: input.seatId,
+    startedAt: input.now,
+    endedAt: input.now,
+    stages: [{ name: stageName, arrived: 1, passed, stops, flags: [], seconds: 0 }],
+    applied: input.applied,
     balanced: true,
     expiresAt: input.now + NINETY_DAYS_MS,
   });
@@ -788,6 +854,13 @@ export const record = internalMutation({
     // one caller (round two F1/F3; decisions.md 2026-09-18 18:07 gate 3).
     const isIndeterminate = args.outcome === "indeterminate" || (args.outcome === "failed" && args.delivered === "unknown");
 
+    // The record-stage ledger row's own stop (WPU4f item 1/CHANGE 3): the
+    // caller's own free-text reason, or null when this record call carries
+    // none (a dry_run with no reason, or a plain "sent" outcome). Computed
+    // once, used at every applied exit below — never on the three noop
+    // early-returns above, which arrived nowhere near the record stage.
+    const recordStop = args.reason ?? null;
+
     // Re-anchor chargeAt forward to the trusted send time: the provider's
     // own timestamp if given, else the commit instant beginSend already
     // anchored (chargeBasis "begin_send"), else the observation time.
@@ -939,7 +1012,9 @@ export const record = internalMutation({
     if (retired) {
       // A retired attempt may write the FACT above; it may NEVER clear the
       // lane, advance the enrollment, patch nextDueAt or schedule a
-      // follow-up transition (round two F9).
+      // follow-up transition (round two F9). It still gets its own
+      // record-stage ledger row — the fact WAS written down.
+      await writeRecordRun(ctx, { eventId: event._id, seatId: event.seatId, attemptId: args.attemptId, now, stop: recordStop, applied: args.outcome === "sent" });
       return { applied: true, mode: "retired" as const, laneCleared: false, enrollmentAdvanced: false, stop: null };
     }
 
@@ -972,6 +1047,7 @@ export const record = internalMutation({
           });
         }
       }
+      await writeRecordRun(ctx, { eventId: event._id, seatId: event.seatId, attemptId: args.attemptId, now, stop: recordStop, applied: args.outcome === "sent" });
       return { applied: true, mode: "current" as const, laneCleared: false, enrollmentAdvanced: true, stop: null };
     }
 
@@ -1139,6 +1215,7 @@ export const record = internalMutation({
       }
     }
 
+    await writeRecordRun(ctx, { eventId: event._id, seatId: event.seatId, attemptId: args.attemptId, now, stop: recordStop, applied: args.outcome === "sent" });
     return { applied: true, mode: "current" as const, laneCleared: cleared.cleared, enrollmentAdvanced, stop: null };
   },
 });

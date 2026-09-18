@@ -77,6 +77,7 @@ type ResolveAcceptArgs = {
   observedAt: number;
   relationCreatedAt?: number;
   now: number;
+  providerEventId?: string;
 };
 type ResolveAcceptResult = {
   wrote: boolean;
@@ -105,6 +106,34 @@ type AttributeMessageResult = {
   holdCleared: boolean;
   stop: string | null;
 };
+// WPU4f — resolveReply, and the new mirrorWithdrawn seam.
+type ResolveReplyArgs = {
+  enrollmentId: Id<"enrollments">;
+  messageId: string;
+  chatId: string;
+  observedAt: number;
+  now: number;
+  providerEventId?: string;
+};
+type ResolveReplyResult = {
+  wrote: boolean;
+  stop: string | null;
+};
+const RESOLVE_REPLY_REF = makeFunctionReference<"mutation", ResolveReplyArgs, ResolveReplyResult>(
+  "detect:resolveReply",
+);
+
+type MirrorWithdrawnArgs = {
+  enrollmentId: Id<"enrollments">;
+  invitationId: string;
+  occurredAt: number;
+  providerEventId?: string;
+};
+type MirrorWithdrawnResult = { scheduled: boolean };
+const MIRROR_WITHDRAWN_REF = makeFunctionReference<"mutation", MirrorWithdrawnArgs, MirrorWithdrawnResult>(
+  "detect:mirrorWithdrawn",
+);
+
 const ATTRIBUTE_MESSAGE_REF = makeFunctionReference<
   "mutation",
   AttributeMessageArgs,
@@ -844,6 +873,263 @@ describe("resolveAccept — one write, ranked sources, never resurrecting an end
     expect(result.wrote).toBe(false);
     expect(result.enrollmentId).toBeNull();
     expect(result.observedInvitationId).toBeNull();
+  });
+});
+
+// ===========================================================================
+// CONVEX — WPU4f: resolveAccept/resolveReply schedule attio:mirrorEvent;
+// the new mirrorWithdrawn seam. No network in this suite — every assertion
+// reads `_scheduled_functions` directly, and every test cancels what it
+// finds so nothing leaks into a later test (sendpath.test.ts's
+// `driveAttioMirror` documents exactly this hazard for the integration
+// suite; this file has no fake clock advance and no `finishAllScheduled
+// Functions` call anywhere, so an uncancelled job would otherwise sit
+// pending across tests within the same file).
+// ===========================================================================
+
+async function scheduledMirrorEventJobs(t: T) {
+  const rows = await t.run((ctx) => ctx.db.system.query("_scheduled_functions").collect());
+  // Cancelling a job (below) marks it "canceled" but the row still exists,
+  // so a "how many are still scheduled" check must filter to pending/
+  // inProgress — poll.test.ts's own precedent for this exact check.
+  return rows.filter(
+    (r) => r.name === "attio:mirrorEvent" && (r.state.kind === "pending" || r.state.kind === "inProgress"),
+  );
+}
+
+async function cancelAll(t: T, jobs: Awaited<ReturnType<typeof scheduledMirrorEventJobs>>) {
+  for (const job of jobs) {
+    await t.run((ctx) => ctx.scheduler.cancel(job._id));
+  }
+}
+
+describe("resolveAccept schedules attio:mirrorEvent — at-most-once, idempotent key (WPU4f)", () => {
+  test("a confirming source on invite_sent schedules exactly ONE attio:mirrorEvent job, args match, providerEventId non-empty", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    const enrollmentId = await seedEnrollment(t, seatId, {
+      providerId: "provider-mirror-1",
+      state: "invite_sent",
+    });
+
+    const result = await t.mutation(RESOLVE_ACCEPT_REF, {
+      seatId,
+      providerId: "provider-mirror-1",
+      source: "relations_poll",
+      observedAt: FIXED_NOW,
+      now: FIXED_NOW,
+    });
+    expect(result.wrote).toBe(true);
+
+    const jobs = await scheduledMirrorEventJobs(t);
+    expect(jobs).toHaveLength(1);
+    const args = jobs[0].args[0] as Record<string, unknown>;
+    expect(args.enrollmentId).toBe(enrollmentId);
+    expect(args.transition).toBe("accepted");
+    expect(args.occurredAt).toBe(FIXED_NOW);
+    expect(typeof args.providerEventId).toBe("string");
+    expect((args.providerEventId as string).length).toBeGreaterThan(0);
+
+    await cancelAll(t, jobs); // no background job leaks into a later test
+  });
+
+  test("calling resolveAccept twice with the same confirming source still schedules only ONE job total", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    await seedEnrollment(t, seatId, { providerId: "provider-mirror-2", state: "invite_sent" });
+
+    await t.mutation(RESOLVE_ACCEPT_REF, {
+      seatId,
+      providerId: "provider-mirror-2",
+      source: "relations_poll",
+      observedAt: FIXED_NOW,
+      now: FIXED_NOW,
+    });
+    // Second call: same confirming source, later timestamps — resolves to
+    // the "already set, no upgrade" path (relations_poll can't strengthen
+    // itself), so `wrote` is false and nothing new is scheduled.
+    const result2 = await t.mutation(RESOLVE_ACCEPT_REF, {
+      seatId,
+      providerId: "provider-mirror-2",
+      source: "relations_poll",
+      observedAt: FIXED_NOW + 1000,
+      now: FIXED_NOW + 1000,
+    });
+    expect(result2.wrote).toBe(false);
+
+    const jobs = await scheduledMirrorEventJobs(t);
+    expect(jobs).toHaveLength(1);
+    await cancelAll(t, jobs);
+  });
+
+  test("an enrollment with endedAt set schedules ZERO jobs", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    await seedEnrollment(t, seatId, {
+      providerId: "provider-mirror-ended",
+      state: "unsubscribed",
+      endedAt: FIXED_NOW - 5000,
+      stopReason: "sequence:unsubscribed",
+      terminalOutcome: "unsubscribed",
+    });
+
+    const result = await t.mutation(RESOLVE_ACCEPT_REF, {
+      seatId,
+      providerId: "provider-mirror-ended",
+      source: "already_connected",
+      observedAt: FIXED_NOW,
+      now: FIXED_NOW,
+    });
+    expect(result.wrote).toBe(false);
+
+    const jobs = await scheduledMirrorEventJobs(t);
+    expect(jobs).toHaveLength(0);
+  });
+
+  test("an explicit providerEventId is carried onto the scheduled job verbatim", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    await seedEnrollment(t, seatId, { providerId: "provider-mirror-explicit", state: "invite_sent" });
+
+    await t.mutation(RESOLVE_ACCEPT_REF, {
+      seatId,
+      providerId: "provider-mirror-explicit",
+      source: "already_connected",
+      observedAt: FIXED_NOW,
+      now: FIXED_NOW,
+      providerEventId: "unipile:explicit-event-id-1",
+    });
+
+    const jobs = await scheduledMirrorEventJobs(t);
+    expect(jobs).toHaveLength(1);
+    const args = jobs[0].args[0] as Record<string, unknown>;
+    expect(args.providerEventId).toBe("unipile:explicit-event-id-1");
+    await cancelAll(t, jobs);
+  });
+});
+
+describe("resolveReply schedules attio:mirrorEvent — first call only, providerEventId defaults to messageId (WPU4f)", () => {
+  test("first call schedules ONE job, transition 'replied', providerEventId === messageId; second call schedules no more", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    const enrollmentId = await seedEnrollment(t, seatId, { providerId: "provider-reply-1", state: "m1_sent" });
+
+    const r1 = await t.mutation(RESOLVE_REPLY_REF, {
+      enrollmentId,
+      messageId: "msg-reply-1",
+      chatId: "chat-reply-1",
+      observedAt: FIXED_NOW,
+      now: FIXED_NOW,
+    });
+    expect(r1.wrote).toBe(true);
+
+    let jobs = await scheduledMirrorEventJobs(t);
+    expect(jobs).toHaveLength(1);
+    const args = jobs[0].args[0] as Record<string, unknown>;
+    expect(args.enrollmentId).toBe(enrollmentId);
+    expect(args.transition).toBe("replied");
+    expect(args.occurredAt).toBe(FIXED_NOW);
+    expect(args.providerEventId).toBe("msg-reply-1");
+
+    // Second call: replyDetectedAt already set -> early no-write return.
+    // Total scheduled jobs stays at ONE — the second call adds none.
+    const r2 = await t.mutation(RESOLVE_REPLY_REF, {
+      enrollmentId,
+      messageId: "msg-reply-2",
+      chatId: "chat-reply-1",
+      observedAt: FIXED_NOW + 1000,
+      now: FIXED_NOW + 1000,
+    });
+    expect(r2.wrote).toBe(false);
+
+    jobs = await scheduledMirrorEventJobs(t);
+    expect(jobs).toHaveLength(1);
+    await cancelAll(t, jobs);
+  });
+
+  test("an explicit providerEventId overrides the messageId fallback", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    const enrollmentId = await seedEnrollment(t, seatId, { providerId: "provider-reply-2", state: "m1_sent" });
+
+    await t.mutation(RESOLVE_REPLY_REF, {
+      enrollmentId,
+      messageId: "msg-reply-3",
+      chatId: "chat-reply-2",
+      observedAt: FIXED_NOW,
+      now: FIXED_NOW,
+      providerEventId: "unipile:explicit-reply-event",
+    });
+
+    const jobs = await scheduledMirrorEventJobs(t);
+    expect(jobs).toHaveLength(1);
+    expect((jobs[0].args[0] as Record<string, unknown>).providerEventId).toBe("unipile:explicit-reply-event");
+    await cancelAll(t, jobs);
+  });
+
+  test("an already-ended enrollment schedules zero jobs (the early endedAt return)", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    const enrollmentId = await seedEnrollment(t, seatId, {
+      providerId: "provider-reply-ended",
+      state: "unsubscribed",
+      endedAt: FIXED_NOW - 5000,
+      stopReason: "sequence:unsubscribed",
+      terminalOutcome: "unsubscribed",
+    });
+
+    const result = await t.mutation(RESOLVE_REPLY_REF, {
+      enrollmentId,
+      messageId: "msg-reply-ended",
+      chatId: "chat-reply-ended",
+      observedAt: FIXED_NOW,
+      now: FIXED_NOW,
+    });
+    expect(result.wrote).toBe(false);
+
+    const jobs = await scheduledMirrorEventJobs(t);
+    expect(jobs).toHaveLength(0);
+  });
+});
+
+describe("mirrorWithdrawn — the declared seam poll.ts's withdrawn branch will call (WPU4f)", () => {
+  test("schedules ONE job, transition 'withdrawn', deterministic fallback key", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    const enrollmentId = await seedEnrollment(t, seatId, { providerId: "provider-withdraw-1", state: "invite_sent" });
+
+    const result = await t.mutation(MIRROR_WITHDRAWN_REF, {
+      enrollmentId,
+      invitationId: "invite-withdraw-1",
+      occurredAt: FIXED_NOW,
+    });
+    expect(result.scheduled).toBe(true);
+
+    const jobs = await scheduledMirrorEventJobs(t);
+    expect(jobs).toHaveLength(1);
+    const args = jobs[0].args[0] as Record<string, unknown>;
+    expect(args.enrollmentId).toBe(enrollmentId);
+    expect(args.transition).toBe("withdrawn");
+    expect(args.occurredAt).toBe(FIXED_NOW);
+    expect(args.providerEventId).toBe(`withdraw:${enrollmentId}:invite-withdraw-1`);
+    await cancelAll(t, jobs);
+  });
+
+  test("an unknown enrollment returns scheduled:false and schedules zero jobs", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    const ghostEnrollmentId = await seedEnrollment(t, seatId, { providerId: "provider-ghost-withdraw" });
+    await t.run((ctx) => ctx.db.delete("enrollments", ghostEnrollmentId));
+
+    const result = await t.mutation(MIRROR_WITHDRAWN_REF, {
+      enrollmentId: ghostEnrollmentId,
+      invitationId: "invite-ghost",
+      occurredAt: FIXED_NOW,
+    });
+    expect(result.scheduled).toBe(false);
+
+    const jobs = await scheduledMirrorEventJobs(t);
+    expect(jobs).toHaveLength(0);
   });
 });
 

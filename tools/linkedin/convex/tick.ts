@@ -91,6 +91,10 @@ import {
   type StepId,
 } from "./sequence";
 import { decide, peek as governorPeek, type ControlFlags, type Decision, type GovernorInput } from "./governor";
+// `stageForReason` (send.ts) — no cycle: send.ts never imports tick.ts, it
+// only reaches `send:run` through `makeFunctionReference` by wire name,
+// same as this file does for `SEND_RUN_REF` below.
+import { stageForReason } from "./send";
 import {
   DAY_MS,
   DEFAULT_CAMPAIGN_WINDOW,
@@ -277,6 +281,72 @@ async function loadDayPlan(ctx: MutationCtx | QueryCtx, planDoc: Doc<"dayPlans">
 
 type LedgerStop = { id: string; reason: string; detail?: string };
 
+/**
+ * WPU4f (the sixth root cause, found by sendpath.test.ts scenario (c) once
+ * items 1-5 stopped masking it): the due-queue walk (step 5 below) can hold
+ * MORE THAN ONE enrollment before it reserves a different one on the same
+ * seat — a held enrollment's own outbox row can still be `due` on a LATER
+ * tick (its state never advanced, only released), so a run that
+ * successfully reserves enrollment B can carry, in the very same
+ * `heldRows`, a skip for enrollment A evaluated earlier in the same walk.
+ * `nextStepFor`/`evaluateStopRules`'s own return type
+ * (`SequenceStop | SendStop | GovernStop | SelectStop`) makes that skip's
+ * reason ANY stage's vocabulary, not just SELECT_STOPS's four codes — a
+ * campaign-not-live skip is `sequence:copy_invalid`, for instance. Filing
+ * every held row under stage "select" regardless of which closed list
+ * actually owns its reason is exactly the per-stage-law violation
+ * `assertLedgerBalanced` (sendpath.test.ts) exists to catch: it is not a
+ * new defect at that reason's origin (`nextStepFor`/`evaluateStopRules`
+ * are outside this file's allowed list and correctly return the reason
+ * that describes what happened), it is this file mis-shelving it on write.
+ *
+ * The fix reuses `send.ts`'s own `stageForReason` — the SAME mechanism
+ * WPU4f item 1 already established for the identical problem in
+ * `writeSendRun` — to re-home each held row onto the stage whose closed
+ * list contains its reason, as an ADDITIONAL stage in the same `runs`
+ * document (never mutating `select`/`govern`, which keep exactly their
+ * own vocabulary). `select` keeps only the rows that are genuinely
+ * SELECT_STOPS (today, only "select:not_due" — a row recovered with a due
+ * date still in the future). Every other reason gets its own stage entry,
+ * `arrived === stops.length` and `passed === 0`, since none of those
+ * candidates were reserved by THIS run.
+ *
+ * NOT applied to the two single-reason call sites below that pass a
+ * literal, already-correct stage tag directly (step 2's "control:paused",
+ * step 4's "govern:seat_locked"): both are keyed by the SEAT before any
+ * enrollment is even in scope, a genuinely different fact from a held
+ * CANDIDATE's own per-enrollment reason, and both cite a reason that
+ * belongs to exactly one stage's closed list — no `stageForReason` lookup
+ * needed.
+ *
+ * Review finding (WPU4f follow-up): step 4 used to file its stop as
+ * `{stage: "select", reason: "outbox:seat_attempt_in_flight"}`, a reason
+ * `reasons.py`'s `select` stage never carried (only `send` does) — a
+ * TS-only addition to `reasons.ts`'s `SELECT_STOPS` had papered over the
+ * mismatch, which `tools.linkedin.test_reasons` (`reasons.py` is the
+ * source, `reasons.ts` the mirror — tools/CLAUDE.md) failed on in both
+ * directions. Step 4 now cites `reasons.py`'s own `govern:seat_locked`
+ * ("a seat blocked on an in-flight or unresolved attempt (I6)") under the
+ * `govern` stage instead — the exact fact this check observes — so no
+ * vocabulary change was needed on either side.
+ */
+function bucketHeldRows(rows: readonly LedgerStop[]): { selectStops: LedgerStop[]; extraStages: { name: string; stops: LedgerStop[] }[] } {
+  const selectStops: LedgerStop[] = [];
+  const extra = new Map<string, LedgerStop[]>();
+  for (const row of rows) {
+    const mapped = stageForReason(row.reason);
+    const entry: LedgerStop = mapped.detail !== undefined ? { id: row.id, reason: mapped.reason, detail: mapped.detail } : { id: row.id, reason: mapped.reason };
+    if (mapped.stage === "select") {
+      selectStops.push(entry);
+    } else {
+      const list = extra.get(mapped.stage) ?? [];
+      list.push(entry);
+      extra.set(mapped.stage, list);
+    }
+  }
+  return { selectStops, extraStages: Array.from(extra, ([name, stops]) => ({ name, stops })) };
+}
+
 async function writeSlotRun(
   ctx: MutationCtx,
   input: {
@@ -292,12 +362,39 @@ async function writeSlotRun(
     governStops: LedgerStop[];
     governFlags: LedgerStop[];
     applied: boolean;
+    extraStages?: { name: string; stops: LedgerStop[] }[];
   },
 ): Promise<void> {
-  const stages = [
+  type RunStage = { name: string; arrived: number; passed: number; stops: LedgerStop[]; flags: LedgerStop[]; seconds: number };
+  const fixedStages: RunStage[] = [
     { name: "select", arrived: input.selectArrived, passed: input.selectPassed, stops: input.selectStops, flags: [], seconds: 0 },
     { name: "govern", arrived: input.governArrived, passed: input.governPassed, stops: input.governStops, flags: input.governFlags, seconds: 0 },
   ];
+  // Review finding (WPU4f follow-up): `bucketHeldRows` re-homes a held
+  // candidate's reason onto the stage that actually owns it, and a held
+  // candidate's reason is routinely a GOVERN code (`govern:no_window_today`
+  // is the common case — both `sequence.nextStepFor`'s `due()` and
+  // `evaluateStopRules` rule 11 return it). Appending `extraStages` as
+  // brand-new entries produced a SECOND "govern" entry alongside the fixed
+  // one above whenever that happened — two documents named the same stage
+  // in one `runs` row, which schema.ts's own comment ("ONE document per
+  // run, one entry per stage") and `tools/ingest/ledger.py`'s
+  // name-keyed dict (`self._stages[name]`) both assume can never occur.
+  // Fixed by merging into the SAME-NAMED entry (by count and by
+  // concatenating stops) whenever `extraStages` names a stage that
+  // already exists — "select" included, in case a future caller ever
+  // passes one — rather than blindly appending every extra stage.
+  const byName = new Map<string, RunStage>(fixedStages.map((s) => [s.name, s]));
+  for (const extra of input.extraStages ?? []) {
+    const existing = byName.get(extra.name);
+    if (existing) {
+      existing.arrived += extra.stops.length;
+      existing.stops = [...existing.stops, ...extra.stops];
+    } else {
+      byName.set(extra.name, { name: extra.name, arrived: extra.stops.length, passed: 0, stops: extra.stops, flags: [], seconds: 0 });
+    }
+  }
+  const stages = Array.from(byName.values());
   const balanced = stages.every((s) => s.arrived === s.passed + s.stops.length);
   await ctx.db.insert("runs", {
     runId: `slot:${input.slotId}:${input.attemptId ?? "-"}`,
@@ -366,23 +463,40 @@ export const runSlot = internalMutation({
     if (!seat) throw new Error(`tick.runSlot: slot ${slot._id} names unknown seat ${slot.seatId}`);
 
     // 4. one write in flight per seat, whatever its age (review F1).
+    //
+    // This stop is keyed by the SEAT id, not re-filed under an
+    // outbox/reserve stage keyed by the enrollment or outbox row: the lane
+    // itself is a seat-scoped fact (one active attempt per seat), and at
+    // this point in runSlot no enrollment has been selected yet — step 5
+    // (the due-queue walk) hasn't run, so there is no enrollment/outbox row
+    // in scope to key by.
+    //
+    // Filed on the `govern` stage as `govern:seat_locked` — reasons.py's
+    // own code for exactly this fact ("a seat blocked on an in-flight or
+    // unresolved attempt (I6)"). A prior revision filed this as
+    // `{stage: "select", reason: "outbox:seat_attempt_in_flight"}` and
+    // patched `reasons.ts` alone to admit it into `SELECT_STOPS`; that was
+    // a TS-only vocabulary change against `tools.linkedin.reasons.py` (the
+    // source of truth — tools/CLAUDE.md), and `tools.linkedin.test_reasons`
+    // failed on the divergence. `govern:seat_locked` already exists on
+    // both sides, so this needs no vocabulary edit at all.
     if (seat.activeAttemptId !== undefined) {
-      await ctx.db.patch("slots", slot._id, { state: "expired", expiredReason: "outbox:seat_attempt_in_flight" });
+      await ctx.db.patch("slots", slot._id, { state: "expired", expiredReason: "govern:seat_locked" });
       await writeSlotRun(ctx, {
         slotId: slot._id,
         seatId: seat._id,
         attemptId: null,
         now,
-        selectArrived: 1,
+        selectArrived: 0,
         selectPassed: 0,
-        selectStops: [{ id: String(seat._id), reason: "outbox:seat_attempt_in_flight" }],
-        governArrived: 0,
+        selectStops: [],
+        governArrived: 1,
         governPassed: 0,
-        governStops: [],
+        governStops: [{ id: String(seat._id), reason: "govern:seat_locked" }],
         governFlags: [],
         applied: false,
       });
-      return { reserved: false, eventId: null, attemptId: null, stop: "outbox:seat_attempt_in_flight", held: 0 };
+      return { reserved: false, eventId: null, attemptId: null, stop: "govern:seat_locked", held: 0 };
     }
 
     const seatDescriptor = seatDescriptorFromDoc(seat);
@@ -412,11 +526,9 @@ export const runSlot = internalMutation({
     let chosenStepId: StepId | null = null;
     let chosenCampaign: Doc<"campaigns"> | null = null;
     let chosenOutbox: Doc<"outbox"> | null = null;
-    let evaluated = 0;
     const heldRows: LedgerStop[] = [];
 
     for (const enrollment of candidates) {
-      evaluated++;
       const campaign = await loadCampaignByCampaignId(ctx, enrollment.campaignId);
       const campaignWindow: CampaignWindow = campaign ? campaignWindowFromDoc(campaign) : DEFAULT_CAMPAIGN_WINDOW;
       const definition = campaign ? definitionFromCampaign(campaign) : null;
@@ -517,6 +629,12 @@ export const runSlot = internalMutation({
       break;
     }
 
+    // WPU4f: re-home every held candidate's own reason onto the stage
+    // whose closed list actually owns it (see `bucketHeldRows`'s own
+    // comment). Computed once, reused by every writeSlotRun call below the
+    // walk — the SAME held rows, whatever this slot's ultimate outcome.
+    const { selectStops: bucketedSelectStops, extraStages } = bucketHeldRows(heldRows);
+
     if (!chosen || !chosenStepId) {
       await ctx.db.patch("slots", slot._id, { state: "expired", expiredReason: "select:nothing_due" });
       await writeSlotRun(ctx, {
@@ -524,14 +642,15 @@ export const runSlot = internalMutation({
         seatId: seat._id,
         attemptId: null,
         now,
-        selectArrived: evaluated,
+        selectArrived: bucketedSelectStops.length,
         selectPassed: 0,
-        selectStops: heldRows,
+        selectStops: bucketedSelectStops,
         governArrived: 0,
         governPassed: 0,
         governStops: [],
         governFlags: [],
         applied: false,
+        extraStages,
       });
       return { reserved: false, eventId: null, attemptId: null, stop: "select:nothing_due", held: heldRows.length };
     }
@@ -554,14 +673,15 @@ export const runSlot = internalMutation({
           seatId: seat._id,
           attemptId: null,
           now,
-          selectArrived: evaluated,
+          selectArrived: 1 + bucketedSelectStops.length,
           selectPassed: 1,
-          selectStops: heldRows,
+          selectStops: bucketedSelectStops,
           governArrived: 1,
           governPassed: 0,
           governStops: [{ id: String(enrollment._id), reason: "outbox:already_claimed" }],
           governFlags: [],
           applied: false,
+          extraStages,
         });
         return { reserved: false, eventId: null, attemptId: null, stop: "outbox:already_claimed", held: heldRows.length };
       }
@@ -598,14 +718,15 @@ export const runSlot = internalMutation({
         seatId: seat._id,
         attemptId: null,
         now,
-        selectArrived: evaluated,
+        selectArrived: 1 + bucketedSelectStops.length,
         selectPassed: 1,
-        selectStops: heldRows,
+        selectStops: bucketedSelectStops,
         governArrived: 1,
         governPassed: 0,
         governStops: [{ id: String(enrollment._id), reason: "govern:window_unreadable" }],
         governFlags: [],
         applied: false,
+        extraStages,
       });
       return { reserved: false, eventId: null, attemptId: null, stop: "govern:window_unreadable", held: heldRows.length };
     }
@@ -661,14 +782,15 @@ export const runSlot = internalMutation({
         seatId: seat._id,
         attemptId: null,
         now,
-        selectArrived: evaluated,
+        selectArrived: 1 + bucketedSelectStops.length,
         selectPassed: 1,
-        selectStops: heldRows,
+        selectStops: bucketedSelectStops,
         governArrived: 1,
         governPassed: 0,
         governStops: [{ id: String(enrollment._id), reason: decision.reason ?? "govern:no_window_today" }],
         governFlags: decision.flags.map((f) => ({ id: String(enrollment._id), reason: f })),
         applied: false,
+        extraStages,
       });
       return { reserved: false, eventId: null, attemptId: null, stop: decision.reason, held: heldRows.length };
     }
@@ -767,14 +889,15 @@ export const runSlot = internalMutation({
       seatId: seat._id,
       attemptId,
       now,
-      selectArrived: evaluated,
+      selectArrived: 1 + bucketedSelectStops.length,
       selectPassed: 1,
-      selectStops: heldRows,
+      selectStops: bucketedSelectStops,
       governArrived: 1,
       governPassed: 1,
       governStops: [],
       governFlags: decision.flags.map((f) => ({ id: String(enrollment._id), reason: f })),
       applied: true,
+      extraStages,
     });
 
     return { reserved: true, eventId, attemptId, stop: null, held: heldRows.length };
