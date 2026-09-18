@@ -38,7 +38,7 @@ Rules:
 | WPU1 Governor (pure, offline) | **done** | 153 TS tests + 2 Python suites, 12 invariants, week replay deterministic | |
 | WPU2 Schema, control, sweep | **done** | 15 tables, 31 indexes, 110 tests, tsc clean after codegen | |
 | WPU3 Unipile transport + fake | **done** | 45 tests; FakeUnipile over fixtures | |
-| WPU3b Contract validation (throwaway seat) | **blocked on Mahan** connecting the throwaway | PRD §10, §9.5 stage 0 | wave 2 |
+| WPU3b Contract validation (throwaway seat) | building (wave 2) · part A done `eff542f` | PRD §10, §9.5 stage 0 | seat connected 08:50 |
 | WPU6 Webhook ingress · WPU7 Seat lifecycle | **done** | 101 + 132 tests; project 514/514, tsc clean | three WPU7 deviations flagged in decisions |
 | WPU4 Sequence · WPU5 Detection | queued after WPU3b (wave 3) | | |
 | WPU8 · WPU9 · WPU10 | queued sequentially (waves 4a–4c) | | |
@@ -269,3 +269,4 @@ Wave: LinkedIn engine build on Convex (PRD v1.3) — wave 1 running; email track
 **Open for Luka:** the three WPU7 deviations (decisions, 2026-09-18 05:56); the WPU3b calendar dependency on Mahan; the HeyReach interim question (moot if the engine's canary starts next week).
 | 2026-09-18 06:31 | Transport fixed to the live contract | Commit `05d66af`: /api/v1 prefix, {items, cursor} pagination, DSN normaliser, createHostedAuthLink (proxy country), /chats presence pitfall; vitest 525/525, tsc clean. WPU3b part B and every later package wait for Mahan's seat (watch armed). | |
 | 2026-09-18 08:44 | Hosted-auth link re-minted | The first link reported "no longer active" when opened; a second was created (UAE proxy, `mahan-throwaway-2`, expires 2026-09-20 04:44 UTC) and stored only in `.env`. Lesson for WPU3b: hosted-auth links look single-use or short-lived; mint one per attempt right before handing it over, never store one long. | |
+| 2026-09-18 08:51 | **Seat connected** · WPU3b launched | Unipile shows 1 LinkedIn account (Mahan Javaheri, throwaway, status OK) at 08:50. Wave 2 (`wave-linkedin-engine-2.js`, WPU3b part B: account-dependent reads first, then the budgeted minimal writes under the governor, sanitised responses pinned as fixtures) launched. Then waves 3 → 4a → 4b → 4c → 5 → 5b, 6 back to back. | |
