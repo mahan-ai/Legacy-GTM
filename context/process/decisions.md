@@ -266,3 +266,18 @@ the answer as given. These override anything older in the process files.
 
 - **Fact.** Unipile holds 0 connected accounts; WPU3b (contract validation) needs Mahan's throwaway seat. By the dependency order the two review rounds fixed (F15, PRD §10.1) and the goal's own ordering rule, WPU4, WPU5, WPU8, WPU9, WPU10, WPU11, WPU10b and WPU13 may not start before WPU3b; WPU6 and WPU7 were the only packages allowed ahead of it and are done.
 - **Decision.** The loop stops here with the hand-off in the ledger; it resumes the moment the seat exists (`wave-linkedin-engine-2.js`). No package is built against unvalidated provider contracts to fill the wait.
+
+### 2026-09-18 01:30 · Provider-specific fleet rules (from the research note)
+
+- **Source.** `context/research/provider-fleet-design-2026-09-18.md` + `context/research/prospect-esp-mix-2026-09-18.md` (our leads: 42% Microsoft-hosted, 35% Google, 12% gateway-filtered).
+- **Adopted rules.** 5 mailboxes/domain both platforms (InboxKit's cap; single-platform domains are the vendor's rule, not ours). Campaign sends: Google 10/mailbox/day, Microsoft 5. Warm-up before pool admission: Google 14 days, Microsoft 21. Entry ramp: Google 5/day +2 every 3 days to 10; Microsoft 2/day +1 every 3 days to 5. The 2,000/day Microsoft external-recipient limit is removed — Microsoft cancelled it 2026-01-06, it was never live.
+- **Batch 1 (already placed, 2026-09-18):** 6 Google domains + 3 Microsoft domains = 45 mailboxes, ~$229.
+- **Batch 2 gate (~2026-10-03, ~$250):** held until the 2×2 sender-platform × recipient-platform placement test reports (research note §6.4). Grow Microsoft (5→4 domains, rate 5→7) if M→M365 is within 10 points of G→M365 and M→Gmail recovers; hold at 3 Microsoft domains if M→M365 is fine but M→Gmail stays spam; drop Microsoft to 0 new domains if M→M365 is also weak and the region can't be fixed.
+- **ESP-matching stance.** Smartlead's ESP matching is a preference, not a rule — surplus mailboxes get used on mismatched leads once the matched queue runs dry. The hard "Microsoft only writes to Microsoft-hosted recipients" rule is ours to enforce: capacity sizing plus a weekly per-account stats check, not a Smartlead setting.
+- **Open vendor questions.** Is our Microsoft tenant region movable off South India to a US region (InboxKit markets US infrastructure and publishes a 12-18% penalty for Asian IPs)? Is each domain its own isolated tenant? Are these paid, non-trial tenants?
+- **Luka to confirm:** batch-1 go, wallet top-up $135, the 15 Microsoft OAuth logins (or the InboxKit consent-URL route).
+
+### 2026-09-18 09:49 · The throwaway seat is pinned by profile identifier
+
+- **Fact (Luka).** The connected Unipile account named "Mahan Javaheri" with public identifier `mahan-javaheri-b70430173` (member id `ACoAACktGYQBv2UDdpsD4LlQpcBat1A9joeG9MY`, organisation "Corazon Media House", a test organisation that is not real) is the throwaway. Mahan's real profile shows him as Nairon's CMO and is off limits during the dev period.
+- **Rule.** Every engine seat record carries the LinkedIn public identifier; WPU3b, the canary and every later stage refuse any account whose identifier differs from the pinned one until Luka records a new seat in this log. Volume this week stays under 50 invitations in total.
