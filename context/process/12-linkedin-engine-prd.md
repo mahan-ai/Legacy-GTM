@@ -3125,18 +3125,24 @@ That is the same rule the wave scripts already enforce at unit level, applied at
 | **WPU8** | Rendering in Python, the no-brace gate, variants, the Attio mirror in TypeScript | WPU4 | 4 | **no** | 1.5 |
 | **WPU9** | `UnipileProvider` facade over the ten HTTP routes, dispatch and pre-flight wiring | **WPU3b**, WPU4, WPU5, WPU8 | 4 | **no** | 2.0 |
 | **WPU10** | Ledger roll-up route, the committed daily report, Slack alerts | WPU4, WPU9 | 4 | **no** | 1.0 |
-| **WPU11** | Deploy: env into the deployment, `npx convex deploy`, `--smoke`, the two race probes, the restore rehearsal | WPU1 to WPU10 | 5 | **yes**, the dev deployment only | 1.0 |
+| **WPU11a** | **Deploy tooling, offline**: `deploy.sh`, the `--smoke` driver's skeleton, the two race-probe functions in `ops.ts`, all written and unit-tested against a fake or an in-memory backend | WPU2, WPU7 | **4c, parallel with WPU10** | **no** | 0.5 |
+| **WPU11** | Deploy: env into the deployment, `npx convex deploy`, `--smoke`, the two race probes | WPU1 to WPU10, **WPU11a** | 5 | **yes**, the dev deployment only | 1.0 |
 | **WPU10b** | The whole-loop dry day on LinkedIn: one full chain run on the pinned cohort, dev deployment, FakeUnipile transport, before stage 0 opens | WPU9, WPU10, WPU11 | 5b, after WPU11 and before WPU12 | **yes**, the dev deployment only, FakeUnipile (no LinkedIn or Unipile call) | 1.0 |
 | **WPU12** | Canary operations on the throwaway seat, stage 0 and the clean observation period | WPU11 | 6 | **yes**, Unipile | 2.0 build, then calendar |
 | **WPU13** | **The backup restore rehearsal**, on a deployment of its own, and the export retention job | WPU11 | 7, **gated on §9.5 stage 3** | **yes**, an isolated deployment only | 1.5 |
-| | **Total, as an engineering budget** | | | | **25.5** |
+| | **Total, as an engineering budget** | | | | **26.0** |
 
-**The number is a budget, not a forecast** (F15). 25.5 is the coding allocation the packages sum
+**The number is a budget, not a forecast** (F15). 26.0 is the coding allocation the packages sum
 to. **It moved from 22.0 to 23.0 in the second pass** by exactly one day, and not because anything
 grew: WPU11 was carrying a full restore rehearsal inside a one-day budget alongside the deploy
 script, the environment push, the smoke run and two race probes, so the rehearsal was never costed at
 all. It is now WPU13, gated on §9.5 stage 3 rather than on wave 5 (S32). **WPU11 stays at 1.0**,
-which is credible for what is left in it and was not credible for what was in it before.
+which is credible for what is left in it and was not credible for what was in it before. **It moved
+again from 25.5 to 26.0 when WPU11a split off**: the deploy script, the smoke skeleton and the two
+race-probe functions are now written and unit-tested offline, in wave 4c, parallel with WPU10, so
+wave 5 no longer waits alone on all ten prior packages to run its own authoring work — only the
+actual run against the dev deployment. The extra half day is the cost of testing that tooling twice,
+once offline against a fake and once for real, rather than once.
 
 **Round two moved it from 23.0 to 25.5, across five packages, and the two and a half days are real
 work rather than a buffer**: WPU2 gains two tables and about thirty fields (+0.5), WPU4 gains the inline
@@ -3899,34 +3905,86 @@ WPU10
 ```
 
 ```
+WPU11a
+  title:  Deploy tooling, offline: deploy.sh, the smoke skeleton, the two race-probe functions
+  depends_on: ["WPU2", "WPU7"]
+  wave:   4c, parallel with WPU10
+  scope:  Split out of WPU11 because everything in this package is written and proven offline, so
+          it can run beside WPU10 in wave 4c instead of waiting alone in wave 5 for nine other
+          packages to finish; WPU11 depends on this package and does the one thing that still needs
+          the real dev deployment, which is actually running what gets built here. Implement
+          tools/linkedin/deploy/deploy.sh: read .env and assert the six PRD 3.7 variables are
+          non-empty; read the target deployment name from CONVEX_DEPLOYMENT in .env.local; refuse
+          and exit non-zero on any --prod flag before reading anything else, because the production
+          deploy key never enters this repo's tooling (G13). With no --deploy flag, the default,
+          print the plan (the six variable names, the target deployment, the commands that would
+          run) and make no npx call at all. With --deploy, push each variable with its own
+          `npx convex env set NAME VALUE` call, never --from-file, then run `npx convex deploy`,
+          which fails rather than ships if convex.config.ts declares a variable the deployment does
+          not hold; print the webhook URL to register in the Unipile dashboard on success. Implement
+          tools/linkedin/deploy/smoke.py as the --smoke driver's skeleton: in --plan mode it prints
+          the two calls a real smoke run makes (`npx convex run control:status`, then a dry-run
+          two-person slot through WPU9's facade once WPU9 exists) and the balanced-report assertion
+          it will apply, opening no socket. Implement the two race-probe functions in
+          tools/linkedin/convex/ops.ts exactly as WPU11 will invoke them, both internalActions,
+          argument-validated, never exported to a route, a slot or a cron, and both refusing to run
+          unless the control document's dryRun flag already reads true. raceProbe fires two
+          concurrent reservations on one seat and asserts exactly one allow and one refusal by
+          activeAttemptId, and carries the review's F1 case as a required branch: hold the first
+          reservation's send deliberately suspended after its reserve commits, fire a second
+          reservation on the same seat, and assert it is refused with outbox:seat_attempt_in_flight
+          and writes nothing (review F1). latenessProbe schedules N runAt slots and returns the
+          shape the lateness distribution will fill once real jobs have fired; it justifies no
+          cross-seat coordination, because none is being added (review F14). Both are exercised here
+          only through convex-test, which does not simulate the OCC retry path (note 08 §6.5): this
+          package proves the guard, the validators and the outcome-counting offline; it cannot prove
+          the concurrency claim itself, which is exactly why WPU11 repeats both calls for real.
+  files_allowed: ["tools/linkedin/deploy/", "tools/linkedin/convex/ops.ts",
+          "tools/linkedin/convex/ops.test.ts"]
+  acceptance:
+    - "cd <repo> && bash -n tools/linkedin/deploy/deploy.sh"
+    - "cd <repo> && ./tools/linkedin/deploy/test_deploy.sh"
+    - "cd <repo> && python3 tools/linkedin/deploy/smoke.py --plan"
+    - "cd <repo> && npx vitest run --config tools/linkedin/vitest.config.ts ops"
+    - "cd <repo> && npx tsc --noEmit -p tools/linkedin/convex/tsconfig.json"
+  constraints:
+    - "No network and no deployment of any kind: the default deploy.sh mode and smoke.py's --plan mode make no npx call and open no socket"
+    - "deploy.sh refuses any --prod flag, in any spelling, before reading .env (G13)"
+    - "deploy.sh pushes each declared variable with its own npx convex env set call, never --from-file"
+    - "convex/ops.ts exists for these two probes only; it is never called by a cron, a slot or a route, and both refuse to run unless dryRun already reads true"
+    - "The race probe's second-reservation-while-suspended case is required, not optional (review F1)"
+    - "No cross-seat de-collision is measured or added (review F14)"
+  apply_allowed: false
+  estimate_days: 0.5
+```
+
+```
 WPU11
-  title:  Deploy: environment into the deployment, npx convex deploy, --smoke, the two race probes
-  depends_on: ["WPU1", "WPU2", "WPU3", "WPU3b", "WPU4", "WPU5", "WPU6", "WPU7", "WPU8", "WPU9", "WPU10"]
+  title:  Deploy: run the deployment, npx convex deploy, --smoke, the two race probes
+  depends_on: ["WPU1", "WPU2", "WPU3", "WPU3b", "WPU4", "WPU5", "WPU6", "WPU7", "WPU8", "WPU9", "WPU10", "WPU11a"]
   wave:   5
-  scope:  Implement tools/linkedin/deploy/deploy.sh to PRD section 3.7, modelled on
-          tools/ingest/deploy/deploy.sh for its posture (idempotent, exits non-zero on a missing
-          secret, prints nothing sensitive) and on nothing else, because there is no zip, no IAM,
-          no table creation and no scheduler to create. Steps: read .env and assert the six
-          required variables non-empty; push them with `npx convex env set --from-file` into the
-          target deployment, dev and production held separately; run `npx convex deploy` from the
-          REPO ROOT (or `npx convex dev --once` for the dev deployment fine-ladybug-452), which
-          fails rather than ships if convex.config.ts declares a variable the deployment does not
-          hold; then --smoke: `npx convex run control:status`, then a dry-run slot on a two-person
-          cohort, failing non-zero if the returned report is unbalanced, if applied is not false,
-          or if any declared variable reads back empty. Print the exact webhook URL to register in
-          the Unipile dashboard: https://<deployment>.convex.site/unipile. Add a weekly `npx convex
-          export` step writing OUTSIDE git to a restricted path with 8 weekly snapshots retained
-          (F10). The REHEARSED RESTORE moved out of this package in the second pass and is WPU13,
-          gated on PRD 9.5 stage 3 (S32). Round two corrected the rationale rather than the split:
-          stage 1 contacts real prospects, so "only canary data is at risk" was never true, and the
-          rule that covers the gap is that UNTIL WPU13 PASSES A RESTORED SEAT DOES NOT RESUME
-          SENDING (PRD 3.7, round two F7). The export runs from day one either way. Finally, settle the two
-          questions convex-test cannot answer, on the DEV deployment only, and commit the evidence
+  scope:  WPU11a authored deploy.sh, smoke.py and ops.ts's two race-probe functions, all offline;
+          this package depends on it and runs them for real against the dev deployment
+          fine-ladybug-452. Run `./tools/linkedin/deploy/deploy.sh --deploy` from the REPO ROOT
+          against the deployment named by CONVEX_DEPLOYMENT in .env.local, dev and production held
+          separately; it fails rather than ships if convex.config.ts declares a variable the
+          deployment does not hold. Then --smoke: `npx convex run control:status`, then smoke.py's
+          dry-run slot on a two-person cohort through WPU9's facade, failing non-zero if the
+          returned report is unbalanced, if applied is not false, or if any declared variable reads
+          back empty. Print the exact webhook URL to register in the Unipile dashboard:
+          https://<deployment>.convex.site/unipile. Confirm the weekly `npx convex export` step
+          writes OUTSIDE git to a restricted path with 8 weekly snapshots retained (F10). The
+          REHEARSED RESTORE moved out of this package in the second pass and is WPU13, gated on PRD
+          9.5 stage 3 (S32). Round two corrected the rationale rather than the split: stage 1
+          contacts real prospects, so "only canary data is at risk" was never true, and the rule
+          that covers the gap is that UNTIL WPU13 PASSES A RESTORED SEAT DOES NOT RESUME SENDING
+          (PRD 3.7, round two F7). The export runs from day one either way. Finally, invoke the two
+          race-probe functions WPU11a wrote, on the DEV deployment only, and commit the evidence
           under tools/linkedin/runs/: (Q19) fire two drawDay mutations for the same seat-day inside
           one action with Promise.all and assert exactly one plan, and two runSlots on one seat and
-          assert exactly one reserved event; (Q20) schedule 100 jobs across an hour, read
-          scheduledTime versus actual start from the _scheduled_functions system table, and publish
-          the lateness distribution.
+          assert exactly one reserved event, including the F1 suspended-attempt branch; (Q20)
+          schedule 100 jobs across an hour, read scheduledTime versus actual start from the
+          _scheduled_functions system table, and publish the lateness distribution.
   files_allowed: ["tools/linkedin/deploy/", "tools/linkedin/convex/ops.ts",
           "tools/linkedin/runs/", "tools/linkedin/CLAUDE.md", "tools/README.md"]
   acceptance:
