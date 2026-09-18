@@ -1,0 +1,142 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-09-18-pilot-ms-warm-2",
+ "label": "pilot-ms-warm-2",
+ "started": "2026-09-18T07:10:47Z",
+ "ended": "2026-09-18T07:11:13Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "warm",
+   "arrived": 13,
+   "passed": 13,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "l.eric@getnairon.com",
+     "reason": "fleet:already_warm",
+     "detail": ""
+    },
+    {
+     "id": "luka.e@getnairon.com",
+     "reason": "fleet:already_warm",
+     "detail": ""
+    },
+    {
+     "id": "luka.eric@getnairon.com",
+     "reason": "fleet:already_warm",
+     "detail": ""
+    },
+    {
+     "id": "luka.eric@naironteam.com",
+     "reason": "fleet:already_warm",
+     "detail": ""
+    },
+    {
+     "id": "luka@getnairon.com",
+     "reason": "fleet:already_warm",
+     "detail": ""
+    },
+    {
+     "id": "luka@naironhq.com",
+     "reason": "fleet:already_warm",
+     "detail": ""
+    },
+    {
+     "id": "luka@naironteam.com",
+     "reason": "fleet:already_warm",
+     "detail": ""
+    },
+    {
+     "id": "lukaeric@getnairon.com",
+     "reason": "fleet:already_warm",
+     "detail": ""
+    },
+    {
+     "id": "lukaeric@naironteam.com",
+     "reason": "fleet:already_warm",
+     "detail": ""
+    }
+   ],
+   "seconds": 12.418
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 12.418,
+  "by_stage": {
+   "warm": 12.418
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "accounts": [
+   {
+    "email": "l.eric@getnairon.com",
+    "result": "reconfigured",
+    "vendor_message": null
+   },
+   {
+    "email": "l.eric@naironhq.com",
+    "result": "warming",
+    "vendor_message": null
+   },
+   {
+    "email": "luka.e@getnairon.com",
+    "result": "reconfigured",
+    "vendor_message": null
+   },
+   {
+    "email": "luka.e@naironhq.com",
+    "result": "warming",
+    "vendor_message": null
+   },
+   {
+    "email": "luka.eric@getnairon.com",
+    "result": "reconfigured",
+    "vendor_message": null
+   },
+   {
+    "email": "luka.eric@naironhq.com",
+    "result": "warming",
+    "vendor_message": null
+   },
+   {
+    "email": "luka.eric@naironteam.com",
+    "result": "reconfigured",
+    "vendor_message": null
+   },
+   {
+    "email": "luka@getnairon.com",
+    "result": "reconfigured",
+    "vendor_message": null
+   },
+   {
+    "email": "luka@naironhq.com",
+    "result": "reconfigured",
+    "vendor_message": null
+   },
+   {
+    "email": "luka@naironteam.com",
+    "result": "reconfigured",
+    "vendor_message": null
+   },
+   {
+    "email": "lukaeric@getnairon.com",
+    "result": "reconfigured",
+    "vendor_message": null
+   },
+   {
+    "email": "lukaeric@naironhq.com",
+    "result": "warming",
+    "vendor_message": null
+   },
+   {
+    "email": "lukaeric@naironteam.com",
+    "result": "reconfigured",
+    "vendor_message": null
+   }
+  ]
+ }
+}

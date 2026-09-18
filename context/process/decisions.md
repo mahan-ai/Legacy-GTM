@@ -289,3 +289,9 @@ the answer as given. These override anything older in the process files.
 - **Decision.** The 5 SURBL-listed domains do not send: request SURBL delisting (free form), keep them as redirects, re-check in 30 days. The clean trio is worth $0 to bring over and gets a 5-mailbox Google test slice in batch 2 only after a placement probe from one mailbox; a 49-mailbox history is not an asset.
 - **Transfer is not needed.** InboxKit only needs the zone on Cloudflare, so the fast path is: Jay pushes the domains to Luka's Dynadot account → add the zones to Cloudflare → change nameservers at Dynadot (active within hours). A registrar transfer to Cloudflare can follow later (one-year renewal at cost, 5–7 days, blocked for 60 days after any registrant change). Waiting on Luka: which Dynadot account holds them now.
 - **Effect on the 1,000/day plan:** at most 3 domains fewer to buy (~$31); mailbox cost unchanged.
+
+### 2026-09-18 11:15 · Microsoft mailboxes connect through InboxKit's consent worker
+
+- **Fact.** Smartlead's Outlook OAuth URL (client 5913b6f2-…, redirect server.smartlead.ai/api/email-account/microsoft/callback, scopes Mail.ReadWrite Mail.Send User.Read offline_access) carries `state={"user_id":651020,"redirect_origin":"https://app.smartlead.ai"}` and no nonce, so one copied URL serves every mailbox. InboxKit `POST /v1/api/mailboxes/consent-request/initiate` (username+domain+consent_url) completes the Microsoft sign-in and consent as the mailbox; 5 of 5 completed in ≤4 minutes.
+- **Decision.** This is the standard Microsoft connect path (no per-mailbox clicking, no vendor access to Smartlead). The URL is stored in `.env` as `SMARTLEAD_OUTLOOK_OAUTH_URL` (it is user-scoped, not a secret, but lives with the other Smartlead config). Re-copy it if Smartlead rotates its client id.
+- **Google stays on app passwords** via `fleet connect` (proven twice).
