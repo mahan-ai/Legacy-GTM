@@ -59,6 +59,45 @@ the existing logic in charge until the disagreement log says otherwise.
 
 ---
 
+---
+
+## 0b · Which of these actually books meetings
+
+Asked by Luka, and it is the right filter. A meeting only ever comes from six
+multipliers, and every item in this document has to name the one it moves:
+
+```
+meetings = accounts reachable
+         x emailable people per account      (~2.6 measured)
+         x sends that land                   (deliverability)
+         x reply rate
+         x share of replies that are positive
+         x share of positives that become a meeting
+```
+
+**The honest starting point: we have sent nothing.** Zero meetings measured, no
+email reply rate at all. The only reply evidence in the repo is **2 on 29 leads**
+from the hand-built podcast batches, and **one of those two asked what the
+company does rather than about the podcast** (`05-personalize.md`) — a frame
+problem, not a targeting one. So everything below names a *lever*, not a
+forecast. The pilot produces the first denominator; nothing here should be
+prioritised on a predicted multiplier until it does.
+
+| Lever | Items | Honest size of the effect |
+|---|---|---|
+| **Accounts reachable** | **C1** registry harvest, **C2** domain resolution | **The only item that can change the answer by a multiple.** We hold 1% of Texas's licensed firms and 9% of the national denominator. Every other lever is a percentage on a base this one sets |
+| **Emailable people per account** | **B1**/**C7** classification, **B8** silent routing no-ops | Moves ~2.6 toward the ~4 the account cap allows. Bounded, but it compounds against C1 |
+| **Reply rate** | **B6** fit-ranked accounts, **C3** intel mining, **B3** judge at full coverage, **B4** identity | The only lever on *quality*, and the one where the 2-on-29 evidence says we have a real problem to fix |
+| **Positive share → meeting** | **B5** one reply classifier across three channels | Does not create replies. Stops us losing the ones we already earned — which, at 2 replies total, is currently the most expensive possible failure |
+| **Nothing — they are instrumentation** | **C4** forecast funnel | Tells us which lever to pull next. Books zero meetings itself |
+| **Nothing — they are insurance** | **C5** swarm guardrails, **C6** injection screening, **B7** dedupe | Protect against the one incident that costs every meeting at once: a mis-sent batch, a burned domain, an agent write nobody authorised |
+
+**The prioritisation that falls out, and it is not the order of this document.**
+C1 is the only multiple. B5 is the cheapest insurance on the scarcest asset we
+have (a reply). B1 and C3 are the compounding percentages. C4, C5 and C6 are
+real work that should never be justified by a meetings number — justify them as
+what they are.
+
 ## 1 · What Jev actually is
 
 Not a small LLM. It does not generate text at all. You send **state** (string,
