@@ -113,3 +113,16 @@ of any kind goes there again (`decisions.md`, rule 12).
 | 8 campaigns in HeyReach (`campaign_reconcile --provider heyreach`) | Built, apply waits | WPL3; needs the plan active, both seats, copy approved; then webhook scope PATCH to the 8 ids |
 | LinkedIn lifecycle (events, seat report, cutover rows, sweep horizon, daily loop) | Built | WPL4; 10 webhooks on the Vercel proxy incl. the two auto-tag events |
 | First LinkedIn day (pilot 10, then 80) | Blocked | Luka: HeyReach plan, seats, copy approval, `SLACK_WEBHOOK_URL`, go rows |
+
+## 9 · Nairon's own LinkedIn engine on Unipile and Convex (`12-linkedin-engine-prd.md`, 2026-09-18)
+
+| Node | Status | Note |
+|---|---|---|
+| Governor (pure TypeScript, 12 invariants, week simulation) | Built | WPU1, 153 tests |
+| Schema, control table, kill switch, TTL sweep, crons | Built | WPU2, 15 tables, 110 tests |
+| Unipile transport, error taxonomy, fake and fixtures | Built | WPU3, 45 tests |
+| Webhook ingress (HMAC, dedupe, deferral) | Built | WPU6, 101 tests |
+| Seat lifecycle and control verbs | Built | WPU7, 132 tests; three deviations flagged |
+| Contract validation on the throwaway seat | Blocked | WPU3b; needs Mahan's seat connected in Unipile |
+| Sequence engine, detection, rendering and Attio mirror, facade, roll-up | Designed | WPU4, WPU5, WPU8, WPU9, WPU10; after WPU3b |
+| Deploy to dev, whole-loop dry day, restore rehearsal, canary | Designed | WPU11, WPU10b, WPU13, WPU12 |

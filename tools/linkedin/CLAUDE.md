@@ -1,6 +1,6 @@
 # tools/linkedin — Nairon's LinkedIn engine on Unipile (Convex runtime)
 
-Status 2026-09-17: scaffold only. Design: `context/process/12-linkedin-engine-prd.md`
+Status 2026-09-18: WPU1 governor, WPU2 schema/control/sweep, WPU3 transport, WPU6 webhook ingress, WPU7 seat lifecycle built and green (514 tests, tsc clean); WPU3b contract validation waits for Mahan's throwaway seat; nothing deployed to the dev deployment yet beyond the schema bindings (WPU11). Design: `context/process/12-linkedin-engine-prd.md`
 (Convex addendum pending note 08), setup: `context/process/13-linkedin-engine-setup.md`.
 
 ## Layout

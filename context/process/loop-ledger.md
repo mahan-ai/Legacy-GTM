@@ -252,3 +252,18 @@ Wave: LinkedIn engine build on Convex (PRD v1.3) — wave 1 running; email track
 | 2026-09-18 00:50 | Pilot · DMARC gate passed | One hour after our write all three zones still answer `p=none` with InboxKit's rua/ruf intact: their DNS automation does not overwrite the policy. Quarantine after two clean warm-up weeks, per the playbook. | |
 | 2026-09-18 02:25 | **Wave 1 green** · WPU1, WPU2, WPU3 committed | `wf_c86a829b-35f`: 224 agents, 4h16m; gates green (WPU1 round 1, WPU2 round 2 after `_generated` was regenerated with `npx convex codegen` against the dev deployment, WPU3 green). Verified by the orchestrator: tsc 0 errors, vitest 308/308 across 8 files, Python test_reasons and test_timezones pass. Note: one WPU2 unit ran codegen itself (a push of empty functions to the dev deployment, no harm) and reported it; the dev deployment now holds the schema. Wave 1b (WPU6 webhook ingress, WPU7 seat lifecycle) launched. WPU3b stays parked on Mahan's throwaway seat. | |
 | 2026-09-18 05:56 | **Wave 1b green** · WPU6, WPU7 committed · loop parked at WPU3b | `wf_ad34eb3d-2d2`: 143 agents, 3h30m. Orchestrator verification: tsc 0, vitest 514/514 across 11 files, Python suites pass. **Every remaining package depends on WPU3b**, which needs Mahan's throwaway seat connected in Unipile (0 accounts at 2026-09-18 05:56); parked per the goal's rule. To resume: Mahan connects the throwaway in the Unipile dashboard (hosted auth, proxy country AE, paid LinkedIn plan), then `wave-linkedin-engine-2.js` (WPU3b), then waves 3, 4a–4c, 5, 5b, 6. | |
+
+## Hand-off report, LinkedIn engine build night (2026-09-18 05:56 Dubai)
+
+| Outcome (goal of 2026-09-18) | State | Proof |
+|---|---|---|
+| (1) Wave 1 green and committed | **true** | `8ede6bd` WPU1, `9ea45fd` WPU2, `fd8b290` WPU3; tsc 0, vitest 308 then 514 |
+| (2) WPU3b done or parked with the missing seat named | **parked**: Unipile holds 0 accounts; Mahan's throwaway not connected | this ledger |
+| (3) Remaining packages in dependency order | WPU6 `688723f`, WPU7 `30159b8` green; WPU4, 5, 8, 9, 10 wait on WPU3b | |
+| (4) Dev deployment, dry day, restore rehearsal | not started; all behind WPU3b | |
+| (5) Suites green, reports balanced, files in scope | **true** for everything built: vitest 514/514 across 11 files, tsc clean, Python suites pass, 0 files outside allowed lists | |
+| (6) Record current | **true** | status board §9, decisions, tools/linkedin/CLAUDE.md, this ledger |
+
+**Resume steps, in order, no design needed:** (1) Mahan connects the throwaway in Unipile's dashboard: hosted auth, proxy country `ae`, the account on a paid LinkedIn plan; "infinite login" allowed for this seat only. (2) `Workflow wave-linkedin-engine-2.js` (WPU3b: reads plus budgeted minimal writes under the governor, sanitised responses pinned as fixtures). (3) Waves 3 (WPU4, WPU5), 4a (WPU8), 4b (WPU9), 4c (WPU10), 5 (WPU11 dev deploy + smoke + race probes), 5b (WPU10b dry day with the funnel table), 6 (WPU13). (4) Stage 0 controlled experiments, then stage 1 on Luka's go row.
+
+**Open for Luka:** the three WPU7 deviations (decisions, 2026-09-18 05:56); the WPU3b calendar dependency on Mahan; the HeyReach interim question (moot if the engine's canary starts next week).
