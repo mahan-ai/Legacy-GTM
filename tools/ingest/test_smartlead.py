@@ -1320,9 +1320,9 @@ def test_set_account_bcc_still_raises_when_the_value_does_not_land():
 
 # ------------------------------------------------------------------ 19c. set_daily_limit
 
-def test_set_daily_limit_uses_the_dedicated_update_route_with_message_per_day():
+def test_set_daily_limit_uses_the_dedicated_update_route_with_max_email_per_day():
     """`fleet limits`'s write — the SAME dedicated update route
-    `set_account_bcc` uses, field `message_per_day` per the adopted
+    `set_account_bcc` uses, field `max_email_per_day` per the adopted
     platform-ramp plan."""
     calls = []
     reads = {"n": 0}
@@ -1348,8 +1348,8 @@ def test_set_daily_limit_uses_the_dedicated_update_route_with_message_per_day():
     check("the write is a POST", method, "POST")
     check("the write hits the dedicated update route, by id, never /save",
           path, "/email-accounts/42")
-    check("the write body carries ONLY message_per_day — no other field, no id",
-          body, {"message_per_day": 7})
+    check("the write body carries ONLY max_email_per_day — no other field, no id",
+          body, {"max_email_per_day": 7})
 
 
 def test_set_daily_limit_accepts_either_read_back_field_spelling():
@@ -1554,7 +1554,7 @@ TESTS = (
     test_assign_accounts_verifies_and_refuses_unknown_emails,
     test_set_account_bcc_uses_the_dedicated_update_route_not_save,
     test_set_account_bcc_still_raises_when_the_value_does_not_land,
-    test_set_daily_limit_uses_the_dedicated_update_route_with_message_per_day,
+    test_set_daily_limit_uses_the_dedicated_update_route_with_max_email_per_day,
     test_set_daily_limit_accepts_either_read_back_field_spelling,
     test_set_daily_limit_still_raises_when_neither_field_landed,
     test_campaigns_holding_parses_a_membership_list,
