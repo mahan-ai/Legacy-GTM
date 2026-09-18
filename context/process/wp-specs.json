@@ -1261,7 +1261,7 @@
         "Every npx command runs from the repo root, where package.json and convex.json live; convex.json points at tools/linkedin/convex/",
         "The DEV deployment fine-ladybug-452 only. Never --prod, never a production deploy key, never npx convex deploy without --dev in this package",
         "No Unipile call of any kind in this package; the smoke runs with dryRun engaged on the control document",
-        "The Unipile key is a v2 SCOPED key used by nothing else and is never printed",
+        "The Unipile key is our v1 tenant key (one key per DSN; v1 has no scoped keys), used by nothing else and never printed",
         "Removing one required env var must make the deploy fail, not the next slot run",
         "Commit the raceProbe and latenessProbe results under tools/linkedin/runs/ and write the answers into PRD section 11.2 (Q19, Q20, Q22)",
         "convex/ops.ts exists for these probes only; it is never called by a cron, a slot or a route",

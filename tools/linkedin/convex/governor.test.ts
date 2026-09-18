@@ -767,7 +767,7 @@ describe("whole-week frozen-clock simulation", () => {
     // Different seed is allowed to diverge (the day plans differ); this
     // just proves the harness isn't accidentally seed-invariant.
     expect(JSON.stringify(differentSeed.decisions) === JSON.stringify(decisions)).toBe(false);
-  });
+  }, 180_000); // 10,000 decisions; under a loaded machine (two suites in parallel) it has passed 60 s once, 2026-09-18 — the invariant matters, the wall-clock does not
 });
 
 // ===========================================================================
