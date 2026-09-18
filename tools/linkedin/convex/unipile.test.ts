@@ -12,6 +12,7 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import {
   API_PREFIX,
+  createHostedAuthLink,
   getAccount,
   getProfile,
   listAccounts,
@@ -19,6 +20,7 @@ import {
   listChats,
   listRelations,
   listSentInvitations,
+  normalizeBaseUrl,
   sendInvitation,
   sendMessage,
   startChatFromInbox,
@@ -42,8 +44,13 @@ function basenameOf(rawPath: string): string {
 
 const GLOBBED_BASENAMES = Object.keys(RAW_FIXTURES).map(basenameOf).sort();
 
+// Derived from a bare DSN through the normaliser, not hardcoded with the scheme
+// already spliced on — this is what "dsn_double_scheme" round-two review test
+// coverage below is guarding, and a hardcoded `https://…` baseUrl here would
+// make that bug invisible to the whole suite (round-two review finding, WPU3b
+// run 2026-09-18's contract_diffs).
 const cfg: UnipileConfig = {
-  baseUrl: "https://api64.unipile.com:19404",
+  baseUrl: normalizeBaseUrl("api64.unipile.com:19404"),
   apiKey: "test-secret-do-not-log-me",
   accountId: "acct-1",
 };
@@ -72,6 +79,31 @@ test("the fixture glob loads all 36 fixtures", () => {
   // A bad glob path resolves to tools/ and returns {} silently. This is the loud
   // failure that catches it before any other test runs.
   expect(Object.keys(RAW_FIXTURES)).toHaveLength(36);
+});
+
+describe("normalizeBaseUrl never doubles the scheme", () => {
+  // WPU3b run 2026-09-18's contract_diffs ("dsn_double_scheme"): the real .env
+  // value of UNIPILE_DSN already carries "https://", and the prior
+  // `` `https://${env.UNIPILE_DSN}` `` build produced `https://https://...`
+  // against that real value. Both accepted DSN shapes must resolve to the
+  // exact same baseUrl, and neither may ever gain a second scheme.
+  test("a bare host:port gets https:// prepended", () => {
+    expect(normalizeBaseUrl("api64.unipile.com:19404")).toBe("https://api64.unipile.com:19404");
+  });
+
+  test("a DSN that already carries a scheme is left alone, not doubled", () => {
+    expect(normalizeBaseUrl("https://api64.unipile.com:19404")).toBe("https://api64.unipile.com:19404");
+  });
+
+  test("an http:// scheme is also recognised and left alone", () => {
+    expect(normalizeBaseUrl("http://localhost:4000")).toBe("http://localhost:4000");
+  });
+
+  test("both accepted DSN shapes resolve to the same baseUrl", () => {
+    expect(normalizeBaseUrl("api64.unipile.com:19404")).toBe(
+      normalizeBaseUrl("https://api64.unipile.com:19404"),
+    );
+  });
 });
 
 describe("path and header shape", () => {
@@ -113,6 +145,16 @@ describe("path and header shape", () => {
     fake.enqueue("account_running.json");
     await listAccounts(cfg, {});
 
+    // Response shape doesn't matter for this test (it only asserts on the
+    // outgoing call), so a real fixture stands in rather than a one-off
+    // synthetic table just for the path/header check.
+    fake.enqueue("invite_ok.json");
+    await createHostedAuthLink(cfg, {
+      providers: ["LINKEDIN"],
+      expiresOn: "2026-09-25T00:00:00.000Z",
+      successRedirectUrl: "https://gtm-ingest.vercel.app/",
+    });
+
     const expectedUrls = [
       `${cfg.baseUrl}${API_PREFIX}/${cfg.accountId}/users/${encodeURIComponent(identifier)}`,
       `${cfg.baseUrl}${API_PREFIX}/${cfg.accountId}/users/me/relation-requests`,
@@ -125,6 +167,7 @@ describe("path and header shape", () => {
       `${cfg.baseUrl}${API_PREFIX}/${cfg.accountId}/chats/${chatId}/messages`,
       `${cfg.baseUrl}${API_PREFIX}/accounts/${cfg.accountId}`,
       `${cfg.baseUrl}${API_PREFIX}/accounts`,
+      `${cfg.baseUrl}${API_PREFIX}/hosted/accounts/link`,
     ];
 
     expect(fake.calls).toHaveLength(expectedUrls.length);
@@ -376,14 +419,14 @@ describe("a 2xx with a missing or malformed body never throws", () => {
 
 describe("a malformed or wrongly-shaped list page is an error, never a silent empty page", () => {
   // Round-one review finding: requestPage did `result.data?.data ?? []`, so an
-  // unreadable body (null), a non-JSON body (raw string), or a v1-shaped
-  // `{ items, cursor }` envelope (v2 uses `data`/`next_cursor`) ALL came back
-  // `ok: true` with zero items and a null cursor — indistinguishable from a
-  // genuinely empty final page. PRD §5.5 treats absence from
-  // `relation-requests?type=sent` as evidence an invitation was sent and
-  // accepted; a malformed page silently reading as "everything resolved" would
-  // clear the withdrawal sweep's targets right along with it (review F6:
-  // "incomplete invitation snapshots are unknown, not disappearance").
+  // unreadable body (null), a non-JSON body (raw string), or a wrongly-shaped
+  // envelope ALL came back `ok: true` with zero items and a null cursor —
+  // indistinguishable from a genuinely empty final page. PRD §5.5 treats
+  // absence from `relation-requests?type=sent` as evidence an invitation was
+  // sent and accepted; a malformed page silently reading as "everything
+  // resolved" would clear the withdrawal sweep's targets right along with it
+  // (review F6: "incomplete invitation snapshots are unknown, not
+  // disappearance").
   //
   // List routes are all READ categories, so the read-collapse rule turns the
   // underlying `needs_human` into `defer` — the point of this test is that the
@@ -407,22 +450,29 @@ describe("a malformed or wrongly-shaped list page is an error, never a silent em
     }
   });
 
-  test("the v1 items/cursor envelope on a v2 deployment fails instead of paging as empty", async () => {
-    const v1ShapedTable: FixtureTable = {
+  // WPU3b's live probe (run 2026-09-18) settled the wire shape as
+  // `{object, items, cursor}` — see `requestPage`'s doc comment. The
+  // `data`/`next_cursor` shape this file used to assume was NEVER confirmed
+  // against a live call, and no test proves a live deployment ever sends it,
+  // so `requestPage` carries no legacy branch for it: this shape is now the
+  // thing that must fail as malformed rather than page as empty, the exact
+  // inverse of what this test asserted before the live probe.
+  test("the legacy data/next_cursor envelope fails instead of paging as empty", async () => {
+    const legacyShapedTable: FixtureTable = {
       ...RAW_FIXTURES,
-      "synthetic/v1_shaped_page.json": {
+      "synthetic/legacy_shaped_page.json": {
         status: 200,
         headers: {},
-        // The v1 envelope (note 03 lines 377-378) — no `data` array at all, so
-        // the old `result.data?.data ?? []` read this as a genuinely empty page.
-        body: { items: [{ id: "should-not-be-silently-dropped" }], cursor: null },
+        // No `items` array at all, so the old `result.data?.data ?? []` read
+        // this as a genuinely empty page.
+        body: { data: [{ id: "should-not-be-silently-dropped" }], next_cursor: null },
         _source: "test-only",
       },
     };
-    const v1Fake = new FakeUnipile(v1ShapedTable);
-    vi.stubGlobal("fetch", v1Fake.fetch);
+    const legacyFake = new FakeUnipile(legacyShapedTable);
+    vi.stubGlobal("fetch", legacyFake.fetch);
 
-    v1Fake.enqueue("v1_shaped_page.json");
+    legacyFake.enqueue("legacy_shaped_page.json");
     const page = await listRelations(cfg, {});
     expect(page.ok).toBe(false);
     if (!page.ok) {
@@ -430,13 +480,13 @@ describe("a malformed or wrongly-shaped list page is an error, never a silent em
     }
   });
 
-  test("a genuinely empty final page (data: [], next_cursor: null) still succeeds", async () => {
+  test("a genuinely empty final page (items: [], cursor: null) still succeeds", async () => {
     const emptyPageTable: FixtureTable = {
       ...RAW_FIXTURES,
       "synthetic/empty_final_page.json": {
         status: 200,
         headers: {},
-        body: { data: [], next_cursor: null },
+        body: { object: "RelationRequestsList", items: [], cursor: null },
         _source: "test-only",
       },
     };
@@ -449,6 +499,61 @@ describe("a malformed or wrongly-shaped list page is an error, never a silent em
     if (page.ok) {
       expect(page.data.items).toEqual([]);
       expect(page.data.cursor).toBeNull();
+    }
+  });
+});
+
+describe("/accounts models total_count and status_counts; other list routes don't", () => {
+  // WPU3b live probe (run 2026-09-18): GET /accounts is the one list route
+  // evidenced to carry `total_count` and a per-status `status_counts` object
+  // alongside `items`/`cursor` (fixtures/unipile/live/accounts_list_empty.json).
+  // `listAccounts` surfaces both; every other list route's `Page<T>` contract
+  // stays exactly `{items, cursor}` because nothing evidences the extra
+  // fields existing anywhere else.
+  test("listAccounts surfaces totalCount and statusCounts when the wire body carries them", async () => {
+    const accountsWithCountsTable: FixtureTable = {
+      ...RAW_FIXTURES,
+      "synthetic/accounts_list_page.json": {
+        status: 200,
+        headers: {},
+        body: {
+          object: "AccountList",
+          items: [
+            {
+              object: "Account",
+              id: "acc_test_seat",
+              type: "LINKEDIN",
+              status: "running",
+              is_locked: false,
+            },
+          ],
+          cursor: null,
+          total_count: 1,
+          status_counts: { OK: 1, CONNECTING: 0, CREDENTIALS: 0, STOPPED: 0 },
+        },
+        _source: "test-only",
+      },
+    };
+    const accountsFake = new FakeUnipile(accountsWithCountsTable);
+    vi.stubGlobal("fetch", accountsFake.fetch);
+
+    accountsFake.enqueue("accounts_list_page.json");
+    const page = await listAccounts(cfg, {});
+    expect(page.ok).toBe(true);
+    if (page.ok) {
+      expect(page.data.items).toHaveLength(1);
+      expect(page.data.totalCount).toBe(1);
+      expect(page.data.statusCounts).toEqual({ OK: 1, CONNECTING: 0, CREDENTIALS: 0, STOPPED: 0 });
+    }
+  });
+
+  test("a list route with no total_count/status_counts fields comes back null, not thrown", async () => {
+    fake.enqueue("relations_page.json");
+    const page = await listRelations(cfg, {});
+    expect(page.ok).toBe(true);
+    if (page.ok) {
+      expect(page.data.totalCount).toBeNull();
+      expect(page.data.statusCounts).toBeNull();
     }
   });
 });
@@ -623,6 +728,175 @@ describe("secrets never appear in logs", () => {
     logSpy.mockRestore();
     warnSpy.mockRestore();
     errorSpy.mockRestore();
+  });
+});
+
+describe("createHostedAuthLink", () => {
+  // Pinned wire shape from the one live call WPU3b's probe made (run
+  // 2026-09-18, fixtures/unipile/live/hosted_accounts_link_created.json,
+  // sanitised). Kept inline as a synthetic fixture rather than a new file
+  // under fixtures/unipile/ so the 36-fixture count (asserted by this file
+  // AND by errors.test.ts, which this task may not edit) never has to move.
+  const hostedAuthTable: FixtureTable = {
+    ...RAW_FIXTURES,
+    "synthetic/hosted_accounts_link_created.json": {
+      status: 201,
+      headers: {},
+      body: { object: "HostedAuthUrl", url: "https://account.unipile.com/test-bearer-token-do-not-log" },
+      _source: "test-only",
+    },
+  };
+
+  test("posts the documented body shape and returns the pinned response shape", async () => {
+    const hostedFake = new FakeUnipile(hostedAuthTable);
+    vi.stubGlobal("fetch", hostedFake.fetch);
+
+    hostedFake.enqueue("hosted_accounts_link_created.json");
+    const result = await createHostedAuthLink(cfg, {
+      providers: ["LINKEDIN"],
+      expiresOn: "2026-09-25T00:00:00.000Z",
+      successRedirectUrl: "https://gtm-ingest.vercel.app/",
+      proxyCountry: "ae",
+    });
+
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(result.data.object).toBe("HostedAuthUrl");
+      expect(result.data.url).toBe("https://account.unipile.com/test-bearer-token-do-not-log");
+    }
+
+    expect(hostedFake.calls).toHaveLength(1);
+    const call = hostedFake.calls[0];
+    expect(call.url).toBe(`${cfg.baseUrl}${API_PREFIX}/hosted/accounts/link`);
+    expect(call.method).toBe("POST");
+    expect(call.body).toMatchObject({
+      type: "create",
+      providers: ["LINKEDIN"],
+      api_url: cfg.baseUrl,
+      expiresOn: "2026-09-25T00:00:00.000Z",
+      success_redirect_url: "https://gtm-ingest.vercel.app/",
+      config: { linkedin: { auto_proxy_config: { country: "ae" } } },
+    });
+  });
+
+  test("omits config entirely when no proxyCountry is given", async () => {
+    const hostedFake = new FakeUnipile(hostedAuthTable);
+    vi.stubGlobal("fetch", hostedFake.fetch);
+
+    hostedFake.enqueue("hosted_accounts_link_created.json");
+    await createHostedAuthLink(cfg, {
+      providers: ["LINKEDIN"],
+      expiresOn: "2026-09-25T00:00:00.000Z",
+      successRedirectUrl: "https://gtm-ingest.vercel.app/",
+    });
+
+    expect(hostedFake.calls[0].body).not.toHaveProperty("config");
+  });
+
+  test("the returned url is never logged", async () => {
+    const hostedFake = new FakeUnipile(hostedAuthTable);
+    vi.stubGlobal("fetch", hostedFake.fetch);
+    const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    hostedFake.enqueue("hosted_accounts_link_created.json");
+    const result = await createHostedAuthLink(cfg, {
+      providers: ["LINKEDIN"],
+      expiresOn: "2026-09-25T00:00:00.000Z",
+      successRedirectUrl: "https://gtm-ingest.vercel.app/",
+    });
+    expect(result.ok).toBe(true);
+    const secretUrl = result.ok ? result.data.url : "";
+    expect(secretUrl).toBeTruthy();
+
+    for (const spy of [logSpy, warnSpy, errorSpy]) {
+      for (const call of spy.mock.calls) {
+        for (const arg of call) {
+          expect(String(arg)).not.toContain(secretUrl);
+        }
+      }
+    }
+
+    logSpy.mockRestore();
+    warnSpy.mockRestore();
+    errorSpy.mockRestore();
+  });
+
+  test("a malformed 2xx body (missing url) fails instead of throwing", async () => {
+    const malformedHostedTable: FixtureTable = {
+      ...RAW_FIXTURES,
+      "synthetic/hosted_link_missing_url.json": {
+        status: 201,
+        headers: {},
+        body: { object: "HostedAuthUrl" },
+        _source: "test-only",
+      },
+    };
+    const hostedFake = new FakeUnipile(malformedHostedTable);
+    vi.stubGlobal("fetch", hostedFake.fetch);
+
+    hostedFake.enqueue("hosted_link_missing_url.json");
+    const result = await createHostedAuthLink(cfg, {
+      providers: ["LINKEDIN"],
+      expiresOn: "2026-09-25T00:00:00.000Z",
+      successRedirectUrl: "https://gtm-ingest.vercel.app/",
+    });
+    expect(result.ok).toBe(false);
+  });
+});
+
+describe("/chats never validates account_id; /accounts/{id} does (the reconciler pitfall)", () => {
+  // WPU3b live probe (run 2026-09-18): a bogus account_id on GET /chats still
+  // resolves 200 with an ordinary empty page — no validation error — while the
+  // exact same bogus id on GET /accounts/{id} 404s with a proper RFC 7807 body.
+  // This is the pitfall documented on `listChats` itself: an empty chats page
+  // is NOT proof a seat has zero conversations, because it is indistinguishable
+  // from "this account_id was never real to begin with". Presence has to come
+  // from `getAccount`, never be inferred from `listChats` alone.
+  const pitfallTable: FixtureTable = {
+    ...RAW_FIXTURES,
+    "synthetic/chats_empty_unknown_account.json": {
+      status: 200,
+      headers: {},
+      body: { object: "ChatList", items: [], cursor: null },
+      _source: "test-only",
+    },
+    "synthetic/account_not_found.json": {
+      status: 404,
+      headers: {},
+      body: {
+        status: 404,
+        type: "errors/resource_not_found",
+        title: "Resource not found.",
+        detail: "The requested resource were not found.\nAccount not found",
+      },
+      _source: "test-only",
+    },
+  };
+
+  test("listChats resolves 200/empty for a nonexistent account_id; getAccount 404s for the same id", async () => {
+    const pitfallFake = new FakeUnipile(pitfallTable);
+    vi.stubGlobal("fetch", pitfallFake.fetch);
+    const bogusCfg: UnipileConfig = { ...cfg, accountId: "bogus_id" };
+
+    pitfallFake.enqueue("chats_empty_unknown_account.json");
+    const chats = await listChats(bogusCfg, {});
+    expect(chats.ok).toBe(true);
+    if (chats.ok) {
+      expect(chats.data.items).toEqual([]);
+    }
+
+    pitfallFake.enqueue("account_not_found.json");
+    const account = await getAccount(bogusCfg, { accountId: "bogus_id" });
+    expect(account.ok).toBe(false);
+    if (!account.ok) {
+      // errors/resource_not_found -> terminate/sequence:unreachable
+      // (UNIPILE_TYPE_TABLE); account_read is a READ category, and the
+      // read-collapse rule only touches needs_human/retry_once, so
+      // "terminate" passes through unchanged here too.
+      expect(account.error.disposition).toBe("terminate");
+    }
   });
 });
 

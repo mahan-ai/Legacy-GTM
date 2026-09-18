@@ -1,4 +1,4 @@
-// convex/unipile.ts — the eleven-method transport (WPU3-U3, PRD §3.2 "Transport").
+// convex/unipile.ts — the twelve-method transport (WPU3-U3, PRD §3.2 "Transport").
 //
 // WHAT THIS FILE IS. A thin `fetch` wrapper over Unipile v2, in the DEFAULT Convex
 // runtime. It exports PLAIN async module functions — it registers NO Convex function
@@ -63,17 +63,32 @@ export type UnipileFail = {
 
 export type UnipileResult<T> = UnipileOk<T> | UnipileFail;
 
-export type Page<T> = { items: T[]; cursor: string | null };
+export type Page<T> = {
+  items: T[];
+  cursor: string | null;
+  // `/accounts` is the one list route evidenced to carry these (WPU3b live
+  // probe, run 2026-09-18: fixtures/unipile/live/accounts_list_empty.json,
+  // `total_count` and a per-status `status_counts` object). Modeled on every
+  // `Page<T>` rather than a second parallel type — `requestPage()` computes
+  // them uniformly for every list route anyway — and simply `null` on any
+  // route besides `/accounts`, since nothing evidences these fields existing
+  // anywhere else.
+  totalCount: number | null;
+  statusCounts: Record<string, number> | null;
+};
 
-// PRD §7.1 writes the v2 routes as `/v2/{account_id}/…` while the DSN is a host:port
-// (`api64.unipile.com:19404`), and whether the live prefix is `/v2` or `/api/v2` is
-// not settled in the bundle — WPU3b's live probe settles it with a one-line change
-// here. Every URL in this file is built from this constant, and every test asserts
-// against the same constant, so the fix is one line and no test hardcodes it.
-export const API_PREFIX = "/api/v2";
+// RESOLVED by WPU3b's live probe (run 2026-09-18, tools/linkedin/runs/2026-09-18-wpu3b-part-a.json):
+// the live DSN answers 200 under "/api/v1" for every route this file calls and 404s
+// (a generic Nest "Cannot GET …" body, not an RFC 7807 error) under "/api/v2" for the
+// same routes. "v2" in Unipile's own docs is a label for the newer object shapes, not
+// a literal URL path segment — the wire prefix is "/api/v1" regardless of which object
+// vocabulary a given route returns. Every URL in this file is built from this constant,
+// and every test asserts against the same constant, so a future prefix change is still
+// a one-line fix and no test hardcodes it.
+export const API_PREFIX = "/api/v1";
 
 // ---------------------------------------------------------------------------
-// Domain types returned by the eleven methods. Field names are Unipile's own
+// Domain types returned by the twelve methods. Field names are Unipile's own
 // snake_case on every read; the four write methods below translate Unipile's raw
 // response into the small camelCase shape this file documents, because that shape
 // (not Unipile's) is the transport's public contract.
@@ -120,10 +135,11 @@ export type UnipileRelationUser = {
  * `message` (the note text, if any) and the nested `user` above — NOT the v1
  * `InvitationSent` object's flat `invited_user_id`/`invited_user_public_id`/
  * `date`/`parsed_datetime` (round-two review finding: those v1 fields do not
- * exist on a v2 response and this file's own `requestPage` doc comment
- * already insists the v1 `items`/`cursor` envelope is "NEVER what a v2
- * deployment sends" — the items inside a v2 envelope must not be v1-shaped
- * either). `created_at` is a NUMBER on every v2 list item this file reads
+ * exist on a v2 response — the item SHAPE inside the page is still v2's
+ * `RelationRequest`, independent of the `items`/`cursor` PAGE ENVELOPE
+ * `requestPage`'s own doc comment covers; the two are different layers and a
+ * fix to one is not evidence about the other). `created_at` is a NUMBER on
+ * every v2 list item this file reads
  * (unit instructions, note 03 §(b.2)) — never a string, never re-parsed here.
  */
 export type SentInvitation = {
@@ -193,12 +209,31 @@ export type UnipileAccount = {
 // the environment.
 // ---------------------------------------------------------------------------
 
+/**
+ * Accepts a DSN as either a bare `host:port` ("api64.unipile.com:19404") or a
+ * value that already carries a scheme ("https://api64.unipile.com:19404"), and
+ * never doubles the scheme either way.
+ *
+ * WPU3b's live probe (run 2026-09-18) found the real `.env` value of
+ * `UNIPILE_DSN` already includes "https://" — the probe's own curl calls used
+ * the DSN verbatim, no scheme prepended. The prior version of this file
+ * unconditionally prepended "https://" in `loadConfigFromEnv`, which against
+ * that real value built `https://https://api64...` and failed every call
+ * outright. This is the one place that ambiguity is resolved, and it resolves
+ * it defensively rather than by picking one convention and trusting the env
+ * value to match it.
+ */
+export function normalizeBaseUrl(dsn: string): string {
+  const trimmed = dsn.trim();
+  return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+}
+
 export function loadConfigFromEnv(
   accountId: string,
   overrides?: Partial<UnipileConfig>,
 ): UnipileConfig {
   return {
-    baseUrl: overrides?.baseUrl ?? `https://${env.UNIPILE_DSN}`,
+    baseUrl: overrides?.baseUrl ?? normalizeBaseUrl(env.UNIPILE_DSN),
     apiKey: overrides?.apiKey ?? env.UNIPILE_API_KEY,
     accountId: overrides?.accountId ?? accountId,
     timeoutMs: overrides?.timeoutMs,
@@ -330,41 +365,59 @@ async function request<T>(cfg: UnipileConfig, args: RequestArgs): Promise<Unipil
 }
 
 /**
- * Wraps `request` for the five list routes, normalising the page envelope. Unipile
- * v2's own wire shape is `data[]` / `next_cursor` (research note 05 §1.1: "Response
- * `data[]` is a `UserRelation`" / §1.2: "Response `data[]` is a `RelationRequest`",
- * both instructing "Use `next_cursor` from the previous page") — `items`/`cursor` is
- * the v1 envelope (note 03 lines 377-378) and is NEVER what a v2 deployment sends.
- * `Page<T>.items`/`.cursor` stays the transport's own internal field naming for every
- * caller of this file; only the wire parsing below needs to match v2.
+ * Wraps `request` for every list route, normalising the page envelope. RESOLVED by
+ * WPU3b's live probe (run 2026-09-18): `GET /accounts`, `GET /webhooks` and
+ * `GET /chats` all came back `{object: <TypeList discriminator>, items: [...],
+ * cursor: <string|null>}` — field names `items`/`cursor`, never `data`/`next_cursor`.
+ * The prior version of this file assumed the reverse (a `data[]`/`next_cursor` wire
+ * shape sourced from the research bundle, not from a live call) and read `items`/
+ * `cursor` as the thing to guard AGAINST; that assumption is now inverted by direct
+ * evidence and this function reads the wire shape the live DSN actually sends.
+ * `Page<T>.items`/`.cursor` was already this transport's own internal field naming
+ * for every caller, so no caller-facing type changes — only the wire parsing below.
+ *
+ * There is no legacy `data`/`next_cursor` branch: nothing in this file's test suite
+ * proves a live deployment ever sends that shape, and keeping a dead branch around
+ * would just be an unverified guess wearing the same clothes as the last one. A body
+ * shaped that way (or shaped in any other way this function does not recognise) falls
+ * through the `Array.isArray(items)` check below and is treated as malformed, not
+ * silently paged as empty.
  *
  * A body that could not be read (`request()`'s `parsedBody` is `null`), that read as
- * non-JSON text, or that arrived in the v1 `items`/`cursor` envelope instead of v2's
- * `data`/`next_cursor` ALL lack a `data` array on the parsed object — indistinguishable
- * from `?? []` unless checked explicitly. PRD §5.5 makes absence from a list (e.g.
- * `relation-requests?type=sent`) load-bearing evidence that an invitation was sent and
- * accepted; treating an unreadable page as an empty one would read as "every pending
- * invitation resolved" and clear the withdrawal sweep's targets right along with it
- * (round-one review F6: "incomplete invitation snapshots are unknown, not
- * disappearance"). So this checks for a real `data` array before trusting it, the same
- * way the write methods already guard a malformed 2xx via `malformedOkBody` below — a
- * genuinely empty final page (`{ data: [], next_cursor: null }`) still passes, since
- * `Array.isArray([])` is true.
+ * non-JSON text, or that arrived in any other envelope ALL lack an `items` array on
+ * the parsed object — indistinguishable from `?? []` unless checked explicitly. PRD
+ * §5.5 makes absence from a list (e.g. `relation-requests?type=sent`) load-bearing
+ * evidence that an invitation was sent and accepted; treating an unreadable page as an
+ * empty one would read as "every pending invitation resolved" and clear the
+ * withdrawal sweep's targets right along with it (round-one review F6: "incomplete
+ * invitation snapshots are unknown, not disappearance"). So this checks for a real
+ * `items` array before trusting it, the same way the write methods already guard a
+ * malformed 2xx via `malformedOkBody` below — a genuinely empty final page
+ * (`{ items: [], cursor: null }`) still passes, since `Array.isArray([])` is true.
+ *
+ * `total_count` and `status_counts` are read opportunistically here for every list
+ * route (see `Page<T>`'s own doc comment) and simply come back `null` on any route
+ * that doesn't send them — `/accounts` is the only one that does.
  */
 async function requestPage<T>(cfg: UnipileConfig, args: RequestArgs): Promise<UnipileResult<Page<T>>> {
-  const result = await request<{ data?: T[]; next_cursor?: string | null }>(cfg, args);
+  const result = await request<Record<string, unknown>>(cfg, args);
   if (!result.ok) return result;
 
   const body = result.data;
-  const items =
-    body !== null && typeof body === "object" ? (body as Record<string, unknown>).data : undefined;
+  const items = body !== null && typeof body === "object" ? (body as Record<string, unknown>).items : undefined;
   if (!Array.isArray(items)) {
     return malformedOkBody(result.status, args.category, body);
   }
-  const cursorField = (body as Record<string, unknown>).next_cursor;
+  const cursorField = (body as Record<string, unknown>).cursor;
   const cursor = typeof cursorField === "string" ? cursorField : null;
 
-  return { ...result, data: { items: items as T[], cursor } };
+  const totalCountField = (body as Record<string, unknown>).total_count;
+  const totalCount = typeof totalCountField === "number" ? totalCountField : null;
+
+  const statusCountsField = (body as Record<string, unknown>).status_counts;
+  const statusCounts = isUsableObject(statusCountsField) ? (statusCountsField as Record<string, number>) : null;
+
+  return { ...result, data: { items: items as T[], cursor, totalCount, statusCounts } };
 }
 
 /**
@@ -427,7 +480,7 @@ function looksLikeUrlOrSlug(value: string): boolean {
 }
 
 // ---------------------------------------------------------------------------
-// The eleven methods.
+// The twelve methods.
 // ---------------------------------------------------------------------------
 
 /**
@@ -617,6 +670,19 @@ export async function sendMessage(
   return { ...result, data: { messageId } };
 }
 
+/**
+ * PITFALL (WPU3b live probe, run 2026-09-18): `/chats` does NOT validate
+ * `account_id`. A bogus or nonexistent account_id (as a path segment or as a
+ * query param) still comes back 200 with an ordinary empty page, not a 404 —
+ * unlike `GET /accounts/{id}` and `GET /users/me?account_id=...`, which both
+ * 404 with a proper RFC 7807 body on the same bad id. An empty result from
+ * this method is therefore NOT evidence a seat has zero conversations; it is
+ * equally consistent with the caller having passed a dead or mistyped
+ * account_id. WPU5's reconciler must never infer seat presence (or absence)
+ * from an empty `listChats` page alone — presence has to be established
+ * through `getAccount`/`GET /accounts/{id}`, which does fail loudly on a bad
+ * id, before an empty chat list is trusted to mean anything.
+ */
 export async function listChats(
   cfg: UnipileConfig,
   args: { after?: string; limit?: number; cursor?: string },
@@ -679,4 +745,73 @@ export async function listAccounts(
     query: { limit: args.limit, cursor: args.cursor },
     category: "account_read",
   });
+}
+
+// The pinned wire shape from the one live call this run made (WPU3b run
+// 2026-09-18, fixtures/unipile/live/hosted_accounts_link_created.json,
+// sanitised): `{object: "HostedAuthUrl", url: <bearer-token link>}`. No id, no
+// echoed expiry, no confirmation the proxy/country config was accepted — the
+// only way to confirm that later is `getAccount` once the account exists.
+export type HostedAuthUrl = { object: "HostedAuthUrl"; url: string };
+
+export type HostedAuthLinkArgs = {
+  providers: string[];
+  expiresOn: string;
+  successRedirectUrl: string;
+  proxyCountry?: string;
+};
+
+/**
+ * Creates a one-time hosted-auth link Unipile serves for a human to complete a
+ * LinkedIn login/checkpoint outside our own UI (WPU7, seat lifecycle) — this
+ * is how a brand-new seat gets created in the first place. Account-INDEPENDENT:
+ * unlike every other method in this file, there is no `cfg.accountId` to scope
+ * the path with (none exists yet), so the request goes to the bare
+ * `/hosted/accounts/link` route. `api_url` in the body is `cfg.baseUrl` itself
+ * (note 01 §2.1's documented field) — confirmed 201 on the first live attempt
+ * with no retries needed. `proxyCountry`, when given, nests under
+ * `config.linkedin.auto_proxy_config.country`, the exact field path the live
+ * probe posted and got a 201 back for (WPU3b run 2026-09-18); omitted entirely
+ * when absent rather than sent as `null`/empty, same convention as
+ * `sendInvitation`'s optional `message`.
+ *
+ * THE RETURNED `url` IS A BEARER-TOKEN SECRET, on the same footing as
+ * `cfg.apiKey`: anyone holding it can complete the seat's login. This
+ * function NEVER logs it (there is no log line in this method at all), and
+ * any caller building a run report from this result MUST redact `data.url`
+ * before writing it anywhere — the live probe that pinned this fixture wrote
+ * the real URL only to `.env` and reproduced it nowhere else, including its
+ * own run report.
+ */
+export async function createHostedAuthLink(
+  cfg: UnipileConfig,
+  args: HostedAuthLinkArgs,
+): Promise<UnipileResult<HostedAuthUrl>> {
+  const body: Record<string, unknown> = {
+    type: "create",
+    providers: args.providers,
+    api_url: cfg.baseUrl,
+    expiresOn: args.expiresOn,
+    success_redirect_url: args.successRedirectUrl,
+  };
+  if (args.proxyCountry) {
+    body.config = { linkedin: { auto_proxy_config: { country: args.proxyCountry } } };
+  }
+
+  const result = await request<HostedAuthUrl>(cfg, {
+    method: "POST",
+    path: `${API_PREFIX}/hosted/accounts/link`,
+    body,
+    category: "account_write",
+  });
+  if (!result.ok) return result;
+
+  if (
+    !isUsableObject(result.data) ||
+    (result.data as Record<string, unknown>).object !== "HostedAuthUrl" ||
+    typeof (result.data as Record<string, unknown>).url !== "string"
+  ) {
+    return malformedOkBody(result.status, "account_write", result.data);
+  }
+  return result;
 }

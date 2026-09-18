@@ -40,12 +40,19 @@ export type CallCategory =
   | "account_read"
   | "invitation_write"
   | "message_write"
-  | "withdraw_write";
+  | "withdraw_write"
+  // Hosted-auth link creation (WPU3b): a write against Unipile's gateway
+  // that provisions a NEW seat, not a LinkedIn-facing send — but it is still
+  // a write (a 504 here means "maybe created, maybe not", never a free
+  // retry), so it belongs on the write side of the read-collapse rule below,
+  // same as the five sends above.
+  | "account_write";
 
 export const WRITE_CATEGORIES: readonly CallCategory[] = [
   "invitation_write",
   "message_write",
   "withdraw_write",
+  "account_write",
 ];
 
 export const READ_CATEGORIES: readonly CallCategory[] = [
