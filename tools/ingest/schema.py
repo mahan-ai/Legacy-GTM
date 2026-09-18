@@ -144,6 +144,20 @@ DESIRED: dict[str, list[dict]] = {
             "description": "Which sending provider this enrollment lives on, written by dispatch.",
         },
     ],
+    # One create-only attribute for the LinkedIn engine (D6/D7,
+    # decisions.md 2026-09-17): the mirror's durable receipt key for exact
+    # dedupe of a mirrored event, so a retried sweep never double-writes the
+    # same provider event as a second `linkedin_activities` row. Everything
+    # else on this object predates this module and stays untouched.
+    "linkedin_activities": [
+        {
+            "api_slug": "provider_event_id",
+            "title": "Provider event id",
+            "type": "text",
+            "options": [],
+            "description": "Unipile/provider event id for exact dedupe of mirrored LinkedIn activities (D6/D7).",
+        },
+    ],
 }
 
 # Options added to attributes that already exist. Existing options are never

@@ -97,7 +97,7 @@ internal event name (`lead_interested` / `lead_not_interested` /
 |---|---|---|---|
 | Deals (`deals`) | opportunities | stage (status): Interested/Replied, Discovery Call, Audit Call, Close Call, Won 🎉, Lost · deal_source: Cold outreach, Inbound, Referral, Partner · lost_reason · next_step, next_step_date, opened_date | exists; not auto-created on positive reply yet |
 | Signals (`signals`) | buying signals per person or company | signal_type (Hiring - PM / Leasing / Maintenance / Sales, New funding, Expansion, Portfolio, Other), strength, source, details, level (Company / Contact), signal_date | schema exists, nothing writes it |
-| LinkedIn Activities (`linkedin_activities`) | HeyReach events | event_type, direction, content, occurred_at, heyreach_campaign, linkedin_url, lead | written by HeyReach webhooks |
+| LinkedIn Activities (`linkedin_activities`) | HeyReach events | event_type, direction, content, occurred_at, heyreach_campaign, linkedin_url, lead, **provider_event_id** | written by HeyReach webhooks; **provider_event_id** (text, create-only, D6/D7 2026-09-17) is the mirror's dedupe key, created by `tools.ingest.schema apply --apply` 2026-09-18 |
 | Users, Workspaces | Attio system objects | | not ours |
 | **Campaign queue** (list `campaign_queue` on people) | who is eligible to dispatch | entry per person, no entry fields | written by ingest, drained by dispatch, swept by the ICP gate (`qualify sweep`) |
 
