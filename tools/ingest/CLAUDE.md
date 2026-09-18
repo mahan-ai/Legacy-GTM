@@ -3113,6 +3113,86 @@ set -a && . ./.env && set +a && python3 -m tools.ingest.inboxkit_export \
   was still provisioning at the time of this run. Re-run once the fleet
   reports `active` to actually reach the `credentials` stage.
 
+## Fleet order — Cloudflare + InboxKit domain/mailbox ordering (2026-09-18)
+
+`fleet_order.py` turns the manual 2026-09-17 pilot steps (buy a domain on
+Cloudflare Registrar, point it at a placeholder + 301 redirect, extend the
+InboxKit-scoped DNS token, connect it in `user_cloudflare` mode, buy its
+mailboxes, wait for them to go `active`, soften DMARC to `p=none`) into one
+ledgered, dry-run-by-default command. Sits downstream of nothing and
+upstream of `inboxkit_export.py` — this module stops once mailboxes exist
+and DMARC is softened; turning a bought fleet into `fleet.py`'s own
+credentials CSV is still `inboxkit_export.py`'s job.
+
+```bash
+python3 -m tools.ingest.test_fleet_order              # 52 checks, fixtures only, no network
+python3 -m tools.ingest.fleet_order --selftest        # same, via the CLI entry point
+set -a && . ./.env && set +a && python3 -m tools.ingest.fleet_order check --plan p.json
+# every stage name is its own subcommand (check/register/zone/token/connect/
+# buy/await/dmarc) — sugar for `run --only <stage>`. `run` also takes
+# `--only <stage>` and `--from <stage>` to resume a partially completed
+# batch. Every stage but `check` is a no-op without --apply and prints what
+# it would do; `check` always runs live (read-only, free).
+```
+
+- **HARD RULE for any agent working in this module: never run it with
+  `--apply`.** A Cloudflare registration is $10.46 and non-refundable; an
+  InboxKit mailbox purchase spends real wallet credits. `check` is the only
+  stage safe to run live unconditionally (read-only, free) — it was proven
+  against the real API 2026-09-18 (see below).
+- **One ledger row per DOMAIN at every stage** (`reasons.ORDER_STAGES` /
+  `ORDER_REASONS` / `ORDER_FLAGS`, an `order:` prefix, kept out of the main
+  `REASONS`/`FLAGS` dicts for the same reason `INBOXKIT_REASONS` etc. are —
+  `test_ledger.test_vocabulary_shape` pins those keys to
+  `INGEST_STAGES | DISPATCH_STAGES`). A domain's mailboxes ride inside its
+  own `buy`/`await` calls rather than getting their own row — InboxKit's own
+  `mailboxes/buy` and `mailboxes/list` are already domain-batched.
+- **Every stage past `check` is idempotent by design, checked with a live
+  READ before any write is even considered under `--apply`:** a domain whose
+  zone already exists is never re-registered (`order:already_registered`);
+  DNS records/redirect rules already present are skipped
+  (`order:zone_already_ready`); a token already covering every needed zone
+  is left alone (`order:token_already_covers`); a domain InboxKit already
+  lists as connected is skipped (`order:already_connected`); mailboxes that
+  already exist are never re-bought (`order:already_bought`); a DMARC record
+  already at `p=none` is left alone (`order:already_p_none`).
+- **`buy` checks the wallet balance ONCE, before any purchase call, and
+  stops the WHOLE stage `order:insufficient_credits`** if
+  `credits_remaining < 3 * mailboxes_needed` — never places a partial order
+  and runs the wallet dry mid-batch. `3` credits/mailbox came off the
+  pilot's own account response
+  (`tools/ingest/runs/2026-09-17-inboxkit-pilot-order.json`:
+  `credits_per_google_mailbox` and `credits_per_ms_outlook_mailbox` were
+  both `3`).
+- **`rewrite_dmarc_policy` reproduces the pilot's own recorded before/after
+  strings byte-for-byte** (`tools/ingest/runs/2026-09-18-pilot-dmarc-none.json`)
+  — splits on `;`, rewrites only the tag named exactly `p` (never `sp`),
+  every other tag (rua, ruf, pct, ...) passes through untouched.
+- **Live-verified 2026-09-18 against the real Cloudflare API, `check` stage
+  only** (`tools/ingest/runs/2026-09-18-fleet-order-check-proof.json`):
+
+  ```
+  domain  platform  registrable  registered  zone  redirect  token  connected  bought  active  dmarc
+  google.com  google  false (domain_unavailable)  None  None  None  None  None  None  None  None
+  nairon-fleet-order-check-2026.com  google  True  None  None  None  None  None  None  None  None
+  ```
+
+  Confirms `POST /accounts/{id}/registrar/domain-check`'s request/response
+  shape and the `reason` enum on `registrable: false` live, exit 0,
+  balanced. Every other vendor call this module makes (register, zone/DNS/
+  ruleset, token, InboxKit connect/buy/wallet/await, DMARC rewrite) is
+  confirmed only against developers.cloudflare.com / docs.inboxkit.com
+  (fetched 2026-09-18) and the pilot's own recorded run reports — NEVER
+  against a live call, per the hard rule above. See `fleet_order.py`'s own
+  module docstring for the full certain-vs-assumed table; the one real
+  unknown is the redirect ruleset's exact request body (the pilot's own
+  recorded run,
+  `tools/ingest/runs/2026-09-17-cloudflare-pilot-redirects.json`, holds only
+  booleans — apex/www A records and "redirect_rule" existed afterward —
+  never the request actually sent) and the permission-group ids a fresh
+  token mint would need (`_dns_policy_for_zones` ships a placeholder;
+  a real mint needs `GET /accounts/{id}/tokens/permission_groups` first).
+
 ## The cutover checklist (WP15)
 
 `tools/ingest/cutover.py` rebuilds the WP15 go checklist as a real,

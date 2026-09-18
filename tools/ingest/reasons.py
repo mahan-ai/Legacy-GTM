@@ -472,7 +472,20 @@ SMOKE_FLAGS = {
 #   mailbox whose warmup was merely SWITCHED ON (`acct.warmed`) — see
 #   `fleet.cmd_warm`'s own docstring-equivalent comment for why that used
 #   to mean zero mailboxes ever received design §4.2's actual settings.
-FLEET_STAGES = ('credentials', 'connect', 'bcc', 'warm', 'oauth', 'survey', 'seats')
+#
+# `limits` (adopted platform-ramp plan) — `fleet limits` sets each
+# connected, platform-admitted account's daily send limit along its
+# platform's ramp curve (`fleet_config.json`'s `platforms` block,
+# `fleet.ramp_limit`). `fleet:not_admitted` is deliberately NOT the pool's
+# own `pool:warmup_incomplete` — a mailbox too young for the LIMITS ramp is
+# the same fact `smartlead_pool` already gates on, but this is a different
+# stage with its own arrival set (every connected account, not just the
+# ones a `report` run happens to be surveying) and its own vocabulary, per
+# the same "each stage owns its own closed list" rule every other FLEET_
+# REASONS entry already follows. `fleet:limits_failed` is `set_daily_limit`
+# raising — vendor text kept verbatim, same posture as `fleet:bcc_failed`/
+# `fleet:warmup_failed`.
+FLEET_STAGES = ('credentials', 'connect', 'bcc', 'warm', 'oauth', 'survey', 'seats', 'limits')
 FLEET_REASONS = {
     'credentials': frozenset({
         'fleet:missing_credentials',   # a CSV row with no email or an empty required secret
@@ -531,6 +544,10 @@ FLEET_REASONS = {
         'prep:seat_disconnected',  # this one seat's own auth reads unhealthy
         'prep:seat_unreadable',    # the seat list itself could not be read
     }),
+    'limits': frozenset({
+        'fleet:not_admitted',    # younger than its platform's min_days_in_warmup; current limit left alone
+        'fleet:limits_failed',   # set_daily_limit raised; vendor text kept verbatim
+    }),
 }
 FLEET_FLAGS = {
     'credentials': frozenset(),
@@ -547,6 +564,14 @@ FLEET_FLAGS = {
     'seats': frozenset({
         'prep:seat_over_limit', 'prep:seat_limit_assumed', 'prep:seat_stats_unavailable',
     }),
+    # `fleet:limit_already_set` — desired ramp limit equals the account's
+    # current one; idempotent, nothing written. `fleet:no_platform_config`
+    # — the account's platform (today, only 'other') has no `platforms`
+    # entry in fleet_config.json at all, so there is no ramp curve to
+    # compute a desired limit from; passed and flagged rather than stopped,
+    # since this is not a per-account problem, it's an unconfigured
+    # platform.
+    'limits': frozenset({'fleet:limit_already_set', 'fleet:no_platform_config'}),
 }
 
 # ---------------------------------------------------------------- sweep (WP14)
@@ -683,4 +708,113 @@ INBOXKIT_REASONS = {
 INBOXKIT_FLAGS = {
     'mailboxes': frozenset(),
     'credentials': frozenset(),
+}
+
+# ---------------------------------------------------------------- fleet order (2026-09-18)
+# `tools.ingest.fleet_order` turns the manual 2026-09-17 pilot steps (buy a
+# domain on Cloudflare Registrar, point it at a placeholder + redirect,
+# extend InboxKit's scoped DNS token to it, connect it in `user_cloudflare`
+# mode, buy its mailboxes, wait for them to go active, then soften DMARC to
+# `p=none`) into one ledgered, dry-run-by-default command. Its own closed
+# vocabulary, an `order:` prefix, kept out of REASONS/FLAGS for the same
+# reason EVENT_REASONS, SMOKE_REASONS, FLEET_REASONS, SWEEP_REASONS,
+# CUTOVER_REASONS, HEYREACH_SMOKE_REASONS and INBOXKIT_REASONS are:
+# test_ledger.test_vocabulary_shape pins REASONS' keys to INGEST_STAGES |
+# DISPATCH_STAGES. One ledger row per DOMAIN at every stage (mailboxes ride
+# along inside a domain's own `buy`/`await` call rather than getting their
+# own row, since InboxKit's own `mailboxes/buy` and `mailboxes/list` are
+# already domain-batched calls).
+ORDER_STAGES = ('check', 'register', 'zone', 'token', 'connect', 'buy', 'await', 'dmarc')
+ORDER_REASONS = {
+    'check': frozenset({
+        # Cloudflare's own `domain-check` result: `registrable: false`,
+        # whatever the `reason` field named (domain_unavailable,
+        # extension_not_supported[_via_api], extension_disallows_registration,
+        # domain_premium) — kept as ONE code with the vendor's own reason in
+        # `detail` rather than five codes, since none of the five change what
+        # this tool does next (the domain simply never reaches `register`).
+        'order:not_registrable',
+    }),
+    'register': frozenset({
+        # `POST .../registrar/registrations` either raised, or 2xx'd with
+        # `result.state != 'succeeded'` (the pilot's own first attempt did
+        # exactly this — `state: 'failed'`, `error.code: 'billing_quote_failed'`
+        # — see tools/ingest/runs/2026-09-17-cloudflare-pilot-domains.json).
+        # Vendor message kept verbatim in `detail`, never paraphrased.
+        'order:register_failed',
+    }),
+    'zone': frozenset({
+        # A registered domain's zone never reached `status: active` within
+        # this run's poll budget — not named by the task brief, added here
+        # because the ledger law forbids a stop without a code and "the zone
+        # never came up" is a real way this stage can fail.
+        'order:zone_not_active',
+    }),
+    'token': frozenset({
+        # Neither extending the existing scoped token (`PUT
+        # .../tokens/{id}`) nor minting a replacement (`POST .../tokens`)
+        # succeeded for this domain's zone.
+        'order:token_extend_failed',
+    }),
+    'connect': frozenset({
+        # InboxKit's `POST /v1/api/cloudflare-domains/connect` either raised,
+        # or came back with this domain absent from both `domains` and
+        # `skipped` (a real per-zone failure inside `results`).
+        'order:connect_failed',
+    }),
+    'buy': frozenset({
+        # Stage-level stop: `wallet.credits_remaining` (`GET
+        # /v1/api/billing/wallet`) came back under `3 * mailboxes` for the
+        # whole pending batch, checked ONCE before any `mailboxes/buy` call —
+        # every domain still queued for `buy` this run stops here rather than
+        # placing a partial order and running the wallet dry mid-batch (the
+        # 2026-09-17 pilot's own `"Not enough mailbox slots available"` 400 on
+        # its first `buy` call is exactly this failure mode, just caught
+        # after the fact instead of before).
+        'order:insufficient_credits',
+        # `POST /v1/api/mailboxes/buy` itself raised or came back
+        # `error: true` for this domain. Vendor message verbatim.
+        'order:buy_failed',
+    }),
+    'await': frozenset({
+        # `--wait-minutes` (or its one-shot default check) elapsed with at
+        # least one of this domain's mailboxes still short of
+        # `status: 'active'` on `mailboxes/list`.
+        'order:not_active_yet',
+    }),
+    'dmarc': frozenset({
+        # No `_dmarc.<domain>` TXT record yet — InboxKit writes this as part
+        # of mailbox provisioning; a domain reaching this stage before that
+        # finishes has nothing to soften yet.
+        'order:dmarc_missing',
+    }),
+}
+ORDER_FLAGS = {
+    'check': frozenset(),
+    'register': frozenset({
+        'order:already_registered',  # a zone already exists for this domain — never re-register (non-refundable)
+        'order:dry_run',             # --apply not passed; nothing was sent, this is a preview
+    }),
+    'zone': frozenset({
+        'order:zone_already_ready',  # apex/www A records and the redirect rule already existed
+        'order:dry_run',
+    }),
+    'token': frozenset({
+        'order:token_already_covers',  # the scoped token's policy already names this zone
+        'order:token_minted_new',      # the PUT-update path was skipped/failed; a fresh token was minted instead
+        'order:dry_run',
+    }),
+    'connect': frozenset({
+        'order:already_connected',   # InboxKit already lists this domain as a connected Cloudflare domain
+        'order:dry_run',
+    }),
+    'buy': frozenset({
+        'order:already_bought',      # `mailboxes/list` for this domain already carries every planned mailbox
+        'order:dry_run',
+    }),
+    'await': frozenset({'order:dry_run'}),
+    'dmarc': frozenset({
+        'order:already_p_none',      # the TXT record already carries p=none — nothing to rewrite
+        'order:dry_run',
+    }),
 }
