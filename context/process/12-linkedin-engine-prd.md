@@ -1,8 +1,8 @@
 # 12 · The LinkedIn engine on Unipile (PRD)
 
-**Version:** v1.3, second external review applied (2026-09-17). Section 14 lists what that
-round changed. Section 13 lists the second pass and what is still open for Luka. **Version 1.1**
-applied the first architect review (section 12).
+**Version:** v1.4, Unipile v1 wire-contract pass applied (2026-09-18, section 15). **Version
+1.3** was the second external review (2026-09-17, section 14). Section 13 lists the second pass
+and what is still open for Luka. **Version 1.1** applied the first architect review (section 12).
 
 **Status:** design, nothing built. **Scope:** internal only, Nairon's own seats, for Luka's
 network building. Nothing here is commercialised (`decisions.md`, 2026-09-17 13:58).
@@ -13,6 +13,7 @@ network building. Nothing here is commercialised (`decisions.md`, 2026-09-17 13:
 note `08-convex-runtime.md`. Sections 3 and 10 are written against it; note 04's Lambda and
 DynamoDB recommendation is superseded and section 3.4 maps every mechanism across.
 **Integration contract:** unchanged from `11-linkedin-heyreach.md`. Only the provider changes.
+**Wire contract:** Unipile **v1** (§15) — v2 is a separate beta API our key cannot reach.
 
 Every table row below cites the note it comes from. Where two notes disagree, the row says
 which one this PRD followed and why.
@@ -318,7 +319,7 @@ recorded reason, and the seat comes back at ramp W1, never at its pre-incident v
 | **Timezone** | Missing or invalid seat timezone | **Raise at seat creation**, never fall back to host time | openclaw falls back with a warning, which is right for a plugin and wrong for a governor: a silent fallback to the server's zone is how a seat sends at 03:00 its owner's time | note 02 §(f.3) |
 | **Window arithmetic** | Overnight windows, holidays, DST | **Walk one minute at a time over an eight-day horizon** and return null (which raises) if nothing opens | Closed-form arithmetic is ugly and wrong for these cases; 11,520 iterations of a pure function is the right trade | note 02 §(e.5); openclaw `pacing.ts:176-179` |
 | **Seat health unknown** | Account status not readable | **Treat as not `running`: no writes** | A seat whose health we cannot read is a seat we cannot pace | note 01 §3.3; note 02 §(e.1) trigger 1 |
-| **Webhook** | Endpoint down, signature wrong, event lost | **Nothing breaks, because no state is written only by a webhook.** Bad signature is a 401 and nothing is written; a lost event is picked up by the next poll | v2 retries only twice at 2s and 12s with no dead-letter queue and **no resend endpoint**, so a lost event is permanently lost from Unipile's side. The poll is the recovery path by design | note 04 §3.5; note 05 §3, §6.1 |
+| **Webhook** | Endpoint down, shared secret wrong, event lost | **Nothing breaks, because no state is written only by a webhook.** A bad shared-secret header is a 401 and nothing is written; a lost event is picked up by the next poll | v1 has no dead-letter queue, **no resend endpoint, and no delivery log at all** (`/webhooks/conversations/` is v2-only, unreachable with our key), so a lost event is permanently lost from Unipile's side. The poll is the recovery path by design | note 04 §3.5; note 05 §3, §6.1; decisions.md 2026-09-18 13:43 |
 | **Duplicate webhook** | Same event delivered twice | **Dedupe on the Event Object `id` in front of any side-effecting logic**, not just in front of a database insert | A duplicate `relation.new` that slips past a naive INSERT guard can still re-trigger a "send message 1" action if the dedupe check is in the wrong layer | note 05 §6.5 |
 | **Copy** | An unrendered `{{variable}}`, a missing hook, an over-length note | **Refuse the send and raise.** A missing hook on a hook lane excludes the person entirely | Unipile performs no substitution: whatever string we pass is what a real prospect reads | note 06 §3 |
 | **Two workers** | Overlapping slot runs, a deploy mid-flight | **The mutation is the critical section, and the fence token rejects a zombie action's late write** | Serializable mutations mean the second reserve conflicts and is re-run, and the fence means an action that wakes after its event moved on writes nothing. A bare TTL lock closed neither | note 02 §(e.6); note 08 §1.9, §9.1 |
@@ -408,7 +409,7 @@ Convex decides *whether, when and how* the action happens and performs it.
 | **Slot planner** | `plan.ts` | `drawDay` (insert-if-absent per seat-local date), `drawAllSeats` (the 30-minute safety cron), `cancelOpenSlots`, re-draw with a new `revision` | Never sends | note 08 §9.2 |
 | **Tick** | `tick.ts` | `runSlot`: one slot run is one `internalMutation` that reads control, picks the due enrollment, calls `decide`, inserts the `reserved` event, consumes the slot, bumps the fence, schedules the send | Never `fetch`es | note 08 §9.1 |
 | **Send** | `send.ts` | The one `internalAction` on the write path: per-call jitter, one `fetch`, then `record` | Never decides pacing, never writes directly | note 08 §9.1 |
-| **Transport** | `unipile.ts` | A thin `fetch` wrapper over Unipile v2 and `errors.ts`, the closed error taxonomy with its four control-flow classes | No retries of its own, no policy | note 01 §3.1; note 03 §(a.3) |
+| **Transport** | `unipile.ts` | A thin `fetch` wrapper over Unipile **v1** (`UNIPILE_DSN + /api/v1`, `X-API-KEY` header, `account_id` as a query param on GET/DELETE and a body field on POST) and `errors.ts`, the closed error taxonomy with its four control-flow classes | No retries of its own, no policy | note 01 §3.1; note 03 §(a.3); decisions.md 2026-09-18 13:43 |
 | **Sequence** | `sequence.ts` | The per-lead state machine, due-step computation, the write-ahead outbox claim, the verifier, the nine stop rules | Never decides pacing; asks the governor | note 03 §(c) |
 | **Poll and reconciler** | `poll.ts`, `detect.ts`, `reconcile.ts` | `poll.ts` pages the three polls seat by seat inside one action and **calls the reconciler on the same pass**, which is the only thing that runs it: there is no reconciler cron and no process start-up on Convex (G9). `detect.ts` is the join by `providerId` and the accept-source ranking; `reconcile.ts` is the maybe-sent resolver, the high-water-mark fold, the seat-health refresh, the Attio mirror repair and the lag and loss instrumentation | Never sends | note 05 §5; second pass G9 |
 | **Webhook** | `http.ts`, `events.ts` | The `httpAction` that verifies on raw bytes and the receipt mutation that dedupes and defers | Never branches a sequence inline | note 08 §9.3 |
@@ -463,7 +464,7 @@ is the column the previous draft did not have.
 | `pause_lead` / `unsubscribe_lead` / (abandon an uncertain submission) | `POST /orders/cancel` | `orderKey` or `enrollmentId`, plus a code from the closed list | the enrollment's terminal state, or `tombstoned` when no enrollment exists yet | Idempotent on `(orderKey, code)`: a cancel delivered twice is one cancellation. **A cancel for an `orderKey` with no enrollment writes a cancellation tombstone rather than 404-ing**, and the create mutation reads that tombstone in the same transaction it would create the enrollment, so a create that lands after the cancel is refused with `sequence:order_cancelled` instead of resurrecting the order (round two F5). **Late positive delivery evidence for a cancelled sequence is recorded as a fact and never restarts it** (F3) |
 | suppression push | `POST /suppression` | every `do_not_contact`, unsubscribe, cross-channel email reply and open email-channel window Python knows about, each as an **explicit per-person `clear` or `suppressed` verdict** with the `asOf` of the Attio read behind it | `{ accepted, applied, rejectedAsStale, asOf }` | **Direction reversed by the second pass** (G14), **and given a liveness path by round two** (F1). Python pushes suppression on every dispatch and every event-ingress write, and the engine stores each verdict with its `observedAt`; an update carrying an older `observedAt` than the stored one is **rejected, not applied**. Because a push-only interface goes stale during an ordinary quiet hour, **the send action refreshes a stale person itself, from Attio, immediately before `beginSend`** (§3.4 step 3): an action may `fetch`, which is what made `GET /suppression` unimplementable inside the mutation. `beginSend` then reads the stored verdict and **fails closed** on anything that is not an explicit `clear` inside the §6.2 budget, stopping the row with `sequence:suppression_stale` (invariant I15). **Absence of a row is `unknown`, never `clear`.** **The payload also carries the person's open email-channel window**, which is the only way the engine can see the one-channel-per-person-per-14-days rule at all (G6) |
 | `analytics` | `GET /report/daily` | a date | yesterday's ledger: per seat `arrived = passed + stopped`, every stop id and reason, budget consumption, maybe-sent rows, seat health, accept lag, webhook loss | A read |
-| the webhook | `POST /unipile` | Unipile's signed body | 202 fresh, 200 duplicate | Unipile's HMAC, no secret of ours (3.5) |
+| the webhook | `POST /unipile` | Unipile's v1 body, no HMAC signature | 202 fresh, 200 duplicate | v1 does not sign deliveries. Ingress verifies a shared-secret header we set on registration, constant-time, instead (decisions.md 2026-09-18 13:43; §3.5) |
 
 **Three rules on `orderKey`, all enforced server side** (F8, round two F5).
 
@@ -643,9 +644,14 @@ seats: defineTable({
 }).index("by_seatId", ["seatId"]),
 ```
 
-`unipileStatus` follows note 01 §1.5, the v2 vocabulary; note 04 §7's `credentials` is the v1 name
-for `disconnected`. `isLocked`, `governState` and the halt fields are ours, not Unipile's, and
-`governState: "halted"` can be true while Unipile still says `running`.
+`unipileStatus` follows note 01 §1.5's vocabulary, which was written against v2's `Account.status`
+and `is_locked` fields; note 04 §7's `credentials` is the v1 name for `disconnected`.
+**v1 has neither field** — `GET /accounts/{id}` carries no top-level `status` and no `is_locked`,
+only `sources[].status` (OK / STOPPED / ERROR / CREDENTIALS / PERMISSIONS / CONNECTING). The
+mapping from `sources[].status` onto this table's vocabulary is WPU7's seat-health poll, a
+follow-up amendment (decisions.md 2026-09-18 14:23), not redesigned here. `isLocked`,
+`governState` and the halt fields are ours, not Unipile's, and `governState: "halted"` can be
+true while every `source` still reads `OK`.
 
 **`activeAttemptId` is the mutual exclusion, and the fence is now only the zombie guard** (F1,
 invariant I6). The reserve mutation refuses when `activeAttemptId` is set, and sets it in the same
@@ -1044,8 +1050,8 @@ webhookReceipts: defineTable({
 ```
 
 `webhookSeenAt` is recorded even when the poll got there first, purely for the lag measurement
-(note 05 §5.5). Retention is 30 days rather than the 14-second v2 retry ladder, so a redelivery
-after our own downtime is still caught.
+(note 05 §5.5). Retention is 30 days rather than whatever the retry ladder turns out to be, so a
+redelivery after our own downtime is still caught.
 
 #### `decisions`: the governor's audit record, 90-day expiry
 
@@ -1318,7 +1324,8 @@ that would ship without one fails instead (note 08 §4.8):
 // convex/convex.config.ts
 export default defineApp({
   env: {
-    UNIPILE_API_KEY: v.string(),        // a v2 SCOPED key used by nothing else
+    UNIPILE_API_KEY: v.string(),        // the one v1 key; v1 has no key scoping, so this is
+                                         // unscoped, internal use only, on a rotation list
     UNIPILE_DSN: v.string(),
     UNIPILE_WEBHOOK_SECRET: v.string(),
     ENGINE_FACADE_KEY: v.string(),      // the x-engine-key the Python facade sends
@@ -1391,7 +1398,7 @@ The procedure is therefore a **quarantine and reconcile**, not a copy, and it ru
 | 1 | **`control:pause` globally on the live deployment**, then confirm two things, not one: zero open slot jobs **and** zero seats carrying an `activeAttemptId` | An open slot is a send that has not started; a set attempt lane is a send that may be running right now. Only the second tells you whether a request is in flight |
 | 2 | **Restore into a deployment of its own, with outbound provider access disabled**: the target holds no `UNIPILE_API_KEY`, and `control:pause` plus `dryRun` are set **by hand after the restore**, never trusted from the snapshot | The restore overwrites `control`, so a pause that came back from a backup is a pause from whenever the backup was taken. And an isolated deployment is also what keeps the one-provider-session-per-account rule true while two copies of the engine exist |
 | 3 | **Quarantine every step that could have been delivered in the gap, including the ones with no surviving row.** Every enrollment whose state or `nextDueAt` falls inside the snapshot-to-now window is marked `quarantineState: "quarantined"`, and every outbox row in it is `quarantined` with `noRetry` until cleared. **The quarantine is built from the enrollment and the calendar, not from the attempt rows**, which is the whole point: the attempts are what the restore deleted | This is the round-two fix. A step whose outbox row vanished looks, to the ordinary reconciler, exactly like a step that was never attempted, and the ordinary reconciler would happily send it again |
-| 4 | **Reconcile the quarantined set against provider history *and* the records that live outside the snapshot**: Unipile's sent invitations, relations, chats, messages and `GET /v2/webhooks/conversations/`, plus the committed daily ledger files under `tools/linkedin/runs/`, the dispatch reports under `tools/ingest/runs/`, and the `linkedin_activities` rows in Attio. Delivered means the step is recorded `sent` with **no second send**; provably absent means the quarantine is cleared; anything else stays quarantined as `needs_human` | The snapshot is not the only record of what happened, and the three that survive it are the only reason step 3 is recoverable rather than merely safe. **The reconciler is §5.5's existing code path, never a one-off script** |
+| 4 | **Reconcile the quarantined set against provider history *and* the records that live outside the snapshot**: Unipile's sent invitations, relations, chats and messages (v1 has no webhook delivery log to reconcile against -- `/webhooks/conversations/` is v2-only, unreachable with our key), plus the committed daily ledger files under `tools/linkedin/runs/`, the dispatch reports under `tools/ingest/runs/`, and the `linkedin_activities` rows in Attio. Delivered means the step is recorded `sent` with **no second send**; provably absent means the quarantine is cleared; anything else stays quarantined as `needs_human` | The snapshot is not the only record of what happened, and the three that survive it are the only reason step 3 is recoverable rather than merely safe. **The reconciler is §5.5's existing code path, never a one-off script** |
 | 5 | **Do not resume unresolved work.** A quarantined step is never released by a clock, only by step 4's evidence or by `control:resolveAttempt` | A restore that resumes on a timer is a restore that double-sends on a timer |
 | 6 | Regenerate only *future* eligible work: re-draw today's day plans from scratch, never replay the snapshot's slots | Slot jobs were never in the backup, and a replayed slot is a send with no fresh eligibility check |
 | 7 | Release the pause at `maxActionsPerTick = 1` and read the first daily report before restoring normal caps | The same posture as the first real run |
@@ -1697,7 +1704,8 @@ Rather than add a seventh state to either union, a seat that is connecting is `g
 and the two tracking rows get a home.
 
 **Two axes, not one, and conflating them is a real bug.** Note 01 describes the seat's
-*connection* state in Unipile's own v2 vocabulary plus one state of ours. Note 02 §(e.1) describes
+*connection* state in Unipile's vocabulary (written against v2's `Account.status`; v1 carries the
+same concepts through `sources[].status` instead, see §4.6) plus one state of ours. Note 02 §(e.1) describes
 the seat's *governor* lifecycle, which is what decides whether writes are allowed. They are stored
 as two fields (`unipile_status` and `govern_state`, section 3.3) because a seat can be `running`
 on Unipile and `halted` for us at the same time, which is exactly what note 01's
@@ -1818,25 +1826,25 @@ human (note 01 §3.3; prior-art §(e) checkpoint row).
 
 All read-only, none of them costs a write (note 01 §5).
 
-| Signal | Endpoint | What it returns | Source |
+| Signal | Endpoint (v1) | What it returns | Source |
 |---|---|---|---|
-| Connection health | `GET /v2/accounts/{account_id}` | `status`, `is_locked`, `metadata.products_connection_status`, `metadata.auto_proxy_country` | note 01 §5 |
-| Bulk health across seats | `GET /v2/accounts/` | Same fields for every account, filterable by `status` or `provider` | note 01 §5 |
-| Pending invitation count | `GET /v2/{account_id}/users/me/relation-requests?type=sent` | Paginated pending list; `total_count` where the provider supports it. **This is the field to alarm on** | note 01 §5 |
-| Connection count | `GET /v2/{account_id}/users/me/relations` | `total_count` gives the seat's total relations | note 01 §5 |
-| SSI | **No dedicated endpoint.** Only the raw escape hatch, `POST /v2/{account_id}/linkedin/` with `request_url: .../sales-api/salesApiSsi` and `force_api: true` | Unparsed LinkedIn internal response. **Not a stable documented field**; it could change without a Unipile changelog entry | note 01 §5, open question 5 |
-| Restriction, pushed | `account.locked` / `account.unlocked` webhooks | The closest thing to a push-based restriction signal | note 01 §5 |
-| Restriction, pulled | `is_locked` on the Account object | Boolean only. **No reason code on this field** | note 01 §5 |
+| Connection health | `GET /api/v1/accounts/{id}` | `object: "Account"`: `id`, `name`, `type`, `created_at`, `connection_params`, `groups`, `sources[]` (each `{id, status}`, status OK/STOPPED/ERROR/CREDENTIALS/PERMISSIONS/CONNECTING). **No top-level `status` and no `is_locked`** on the live body | note 01 §5; fixtures `account_get.json`, `account_get_after.json` |
+| Bulk health across seats | `GET /api/v1/accounts?limit&cursor` | `{object: "AccountList", items, cursor}`, plus live-observed `total_count` and `status_counts`, filterable by `status` or `provider` | note 01 §5; fixture `accounts_list.json` |
+| Pending invitation count | `GET /api/v1/users/invite/sent?account_id&limit&cursor` | `{object: "InvitationList", items: [InvitationSent], cursor}` (flat items, not nested); no documented `total_count` on this route -- alarm on page count against the withdrawal thresholds instead | note 01 §5; fixture `invitations_sent_page.json` |
+| Connection count | `GET /api/v1/users/relations?account_id&limit&cursor` | `{object: "UserRelationsList", items: [UserRelation], cursor}` (flat items); no documented `total_count` here either | note 01 §5; fixture `relations_page.json` |
+| SSI | **No dedicated endpoint on v1 either.** Only the raw escape hatch (see note 01 §5's worked example) | Unparsed LinkedIn internal response. **Not a stable documented field**; it could change without a Unipile changelog entry | note 01 §5, open question 5 |
+| Restriction, pushed | `account.locked` / `account.unlocked` webhooks | The closest thing to a push-based restriction signal; delivered without an HMAC signature on v1 (decisions.md 2026-09-18 13:43) | note 01 §5 |
+| Restriction, pulled | **No `is_locked` field on v1.** Read `sources[].status`: `CREDENTIALS` and `PERMISSIONS` map to disconnected/needs_human, `ERROR`/`STOPPED` to errored (decisions.md 2026-09-18 14:23) | No boolean, no reason code either way | note 01 §5 |
 
 **Not documented anywhere:** any endpoint reporting LinkedIn's own internal restriction
-level, warning count or trust score. Unipile's account object carries no "pending restriction"
-field short of it actually flipping to `disconnected`, `errored` or `is_locked` (note 01 §5).
+level, warning count or trust score. Unipile's v1 account object carries no "pending restriction"
+field short of `sources[].status` actually flipping away from `OK` (note 01 §5).
 
 ### 4.7 Alerts
 
 | Signal | Alert | Latency target | Source |
 |---|---|---|---|
-| `account.status.disconnected` webhook | Page the seat owner with a reconnect link. **Do not rely on the webhook alone: poll account status hourly as a backstop**, because v2 retries only twice | Within minutes | note 01 §"Alerts" |
+| `account.status.disconnected` webhook | Page the seat owner with a reconnect link. **Do not rely on the webhook alone: poll account status hourly as a backstop** -- v1 webhooks carry no delivery guarantee stronger than the retry ladder note 05 §3 records, and polling is the source of truth regardless (decisions.md 2026-09-18 13:43) | Within minutes | note 01 §"Alerts" |
 | `account.status.errored`, `reason: proxy` | Notify on-call, no page | Same business day | note 01 §"Alerts" |
 | `is_locked: true` / `api/account_restricted` | Page immediately, hard stop | Immediate | note 01 §"Alerts" |
 | Any checkpoint beyond 2FA/OTP appearing outside the initial connect flow | Page immediately | Immediate, 5-minute clock | note 01 §"Alerts" |
@@ -2208,7 +2216,7 @@ send is an unwanted send with no record of it. Recording while paused writes the
 | 5 | **`do_not_contact`** | the Attio checkbox, checked at fill and again at tick | never send; `Never sent` if no touch yet |
 | 6 | **Bounce equivalents** | `errors/resource_not_found` / 404 on the profile, `errors/blocked_recipient`, `errors/user_unreachable`, `errors/invalid_recipient`, `errors/resource_access_restricted`, `errors/cannot_invite_attendee`, and `errors/no_connection_with_recipient` **after** a claimed accept | terminate the lead, never retry. `no_connection_with_recipient` additionally means the accept detection was wrong: revert to `invite_sent` once, then terminate |
 | 7 | **Copy failure** | `400 errors/too_many_characters`, `422 errors/invalid_message` | halt the **campaign**, not the lead. Every lead would hit it |
-| 8 | **Seat halt** | `checkpoint`, `account_restricted`, `account_disconnected`, the v2 `account.status.disconnected`/`.errored` webhook, or repeated 429 | halt that seat's lane, page a human, **no automatic retry ever**. Non-terminal leads to `paused_seat_halted` / Attio `Paused`, `next_due_at` **frozen** |
+| 8 | **Seat halt** | `checkpoint`, `account_restricted`, `account_disconnected`, the `account.status.disconnected`/`.errored` webhook (v1, unsigned -- shared-secret header verified instead), or repeated 429 | halt that seat's lane, page a human, **no automatic retry ever**. Non-terminal leads to `paused_seat_halted` / Attio `Paused`, `next_due_at` **frozen** |
 | 9 | **Quota** | `errors/limit_exceeded`, or the invite response's `usage >= 90` | stop the seat's invitations for the rest of the rolling window. A calendar event, not a retry |
 
 **A correction this PRD carries forward.** The prior-art governor table reads
@@ -2294,9 +2302,9 @@ All of this section is note 05 unless stated otherwise.
 
 | Rank | Source | Strength | Weakness |
 |---|---|---|---|
-| 1 | **`network_distance == FIRST_DEGREE` from a direct profile fetch** (`GET /v2/{account_id}/users/{user_id}`) | LinkedIn's own relationship state, read live, not a diff against a cached list. The strongest single-call confirmation | Costs a profile fetch from the metered pool. Use `notify: false` so it is not spent as a second visible profile view |
-| 2 | **The relations list diffed against our own sent-invitation record** (`GET /v2/{account_id}/users/me/relations`) | The standard method, and what the most-starred public Unipile campaign engine actually ships | Cursor-only pagination, and **the endpoint Unipile attaches a disconnection warning to** |
-| 3 | **`relation.new` webhook** | Free, no call | **An accelerator, never a replacement.** It is Unipile's own background poll re-surfaced to us, with a documented ceiling of up to 8 hours on v1 and an undocumented interval on v2 |
+| 1 | **`network_distance == FIRST_DEGREE` from a direct profile fetch** (`GET /api/v1/users/{identifier}?account_id`) | LinkedIn's own relationship state, read live, not a diff against a cached list. The strongest single-call confirmation | Costs a profile fetch from the metered pool. Use `notify: false` so it is not spent as a second visible profile view |
+| 2 | **The relations list diffed against our own sent-invitation record** (`GET /api/v1/users/relations?account_id&limit&cursor`) | The standard method, and what the most-starred public Unipile campaign engine actually ships | Cursor-only pagination (confirmed live, run 30: `body.cursor` is a string), and **the endpoint Unipile attaches a disconnection warning to** |
+| 3 | **`relation.new` webhook** | Free, no call | **An accelerator, never a replacement.** It is Unipile's own background poll re-surfaced to us, with a documented ceiling of up to 8 hours on v1, which is the version we run |
 | 4 | **Disappearance from the sent-invitations list** | Cheap | **Weakest alone.** Disappearance does not distinguish accept from reject from expiry from withdrawal. Use it only as a trigger to run source 1 or 2 on that person |
 | 5 | **`message.new` on a note-carrying invitation** | Real-time and free | Only covers the four `note` campaigns, and **a recipient can reply to the note without accepting**, so a chat existing is not proof of a connection. Confirm with source 1 before branching |
 
@@ -2309,19 +2317,20 @@ real-time, as LinkedIn does not support real-time events for this action. We pol
 list at random intervals... the webhook event may be triggered up to 8 hours after the connection
 is accepted."* We pay for Unipile's polling latency either way (note 05 §1.4).
 
-**And one that should stop anyone designing around the webhook on v2:** the v2 accept-detection
-guide **silently drops the 8-hour claim and drops the webhook method entirely**, listing only two
-methods, while `relation.new` is still a live v2 event type. Both read 2026-09-17 (note 05 §1.4;
-note 03 §(a) finding 3).
+**Superseded evidence, kept for the record:** the v2 accept-detection guide silently drops the
+8-hour claim and the webhook method entirely, listing only two methods, while `relation.new` is
+still a live v2 event type. This was part of the evaluation before the v1 decision (v2 (not ours),
+decisions.md 2026-09-18 13:43) and does not describe our design: we run v1, where the 8-hour
+ceiling and the webhook method both stand (note 05 §1.4; note 03 §(a) finding 3).
 
 ### 6.2 Poll cadences, under Unipile's limits
 
 | Poll | Cadence | The constraint it respects | Source |
 |---|---|---|---|
-| **Relations** | **Every 4 hours per seat, at a randomised offset, first page only unless the cursor moved** | v2: relations come *"in batches of 500, with a limit on the number of calls per hour, for example, a maximum of 4 calls per hour, depending on the account. **This may result in disconnection for some accounts**"*. v1, as a behavioural rule: *"we do not recommend polling every hour or at fixed times, such as 8:00 AM daily"*. Unipile's account-lifecycle page lists non-randomised relation polling as a **documented cause of disconnection** | note 05 §1.1, §5.2; note 02 §(d) |
+| **Relations** | **Every 4 hours per seat, at a randomised offset, first page only unless the cursor moved** | The "batches of 500, max 4 calls per hour" number is documented on Unipile's v2 page (not ours; directional evidence only). The behavioural rule that binds us, v1: *"we do not recommend polling every hour or at fixed times, such as 8:00 AM daily"*. Unipile's account-lifecycle page lists non-randomised relation polling as a **documented cause of disconnection** on either version | note 05 §1.1, §5.2; note 02 §(d) |
 | **Sent invitations** | **Hourly at a randomised offset** | **Neither Unipile warning names this endpoint.** Unlisted routes fall under the v1 catch-all of 100 per day per account, so 24 calls is 24% of that budget. **This is a deliberate divergence from note 05 §5.2**, which puts it on the same 4-hour cadence as relations; **followed note 02 §(c.3)**, because the hourly poll is what shrinks the human blind window from four hours to one, and it is a different endpoint from the one carrying the disconnection warning | note 02 §(c.3) over note 05 §5.2 |
 | **Chats and messages** | **Hourly, with `after: <last-seen-timestamp>` rather than paging the whole inbox, plus the per-conversation 5-minute refresh before any follow-up** (the freshness table below: the hourly cadence keeps the picture, it does not authorise a send) | Messaging has its own separate rate budget. **Note 05 §5.2 recommends every 15 to 30 minutes; followed note 02 §(d)'s hourly**, because the message poll now also carries the human-accounting job and shares the governor's poll budget, and `message.new` is the accelerator that makes an hour acceptable | note 02 §(d) over note 05 §5.2 |
-| **Account health** | On the 4-hour poll, plus **hourly as a backstop for `disconnected`**, because v2 webhooks retry only twice | note 01 §"Alerts" | note 01 |
+| **Account health** | On the 4-hour poll, plus **hourly as a backstop for `disconnected`**, because polling -- not the webhook -- is the source of truth on v1 (decisions.md 2026-09-18 13:43) | note 01 §"Alerts" | note 01 |
 
 **First page only, and what that rule is allowed to conclude** (F6). If the first page of relations
 returns nothing new since the last poll, stop paging. **That is a cost decision, not a proof**:
@@ -2351,7 +2360,7 @@ holds the write**.
 |---|---|---|---|
 | **Reply on this conversation** | **5 minutes**, before any message step | `GET /chats/{chat_id}/messages?after=<last seen>` for that one conversation, never the whole inbox | **Hold the step**, `sequence:reply_state_stale`. Late, never skipped |
 | **Suppression** (`do_not_contact`, unsubscribe, cross-channel reply, open email-channel window) | **15 minutes**, before any write to that person | **Two paths, and the engine owns the second one** (round two F1). Python pushes verdicts to `POST /suppression` (§3.2) on every dispatch and every event-ingress write, which keeps the whole list warm cheaply. And **`send.run` refreshes the one person it is about to write to**, from Attio, in step 3 of §3.4, whenever the stored verdict is not an explicit `clear` inside the budget. An action may `fetch`; the mutation that reads the result may not, which is the whole reason the check and the refresh are two steps | **Fail closed**, stop the row, `sequence:suppression_stale` (invariant I15). The failure is now per person and per attempt rather than per seat: one unreachable Attio read holds one row, and a sustained Attio or Python outage holds all of them, which is still the correct direction |
-| **Seat health** | **60 minutes**, before any write on that seat | `GET /v2/accounts/{id}` | Treat as not `running`: no writes (§2.5) |
+| **Seat health** | **60 minutes**, before any write on that seat | `GET /api/v1/accounts/{id}`, read `sources[].status` | Treat as not `running` unless every source reads `OK`: no writes (§2.5) |
 | **Accept state**, before message 1 | the accept must be confirmed by source 1 or 2 of §6.1, **at any age**. A `relation.new` alone never starts a sequence | profile fetch, `network_distance` | Hold m1 |
 | **Invitation high-water mark** | **60 minutes**, before a new invitation reserve | the hourly invitations poll | Refuse the reserve. A budget count we cannot refresh is a budget count we do not have (§2.5) |
 | **Pending-invitation count** | **4 hours**, before a reserve | the relations and invitations polls | Refuse the reserve |
@@ -2390,26 +2399,27 @@ account product, it does not assume one style (note 05 §1.1, §1.2, §2.1).
 | `account.status.*` | Write the seat status; on `disconnected` or `errored`, pause every enrollment on that seat and alert. `account.status.errored` carries a `reason` of `unipile` / `proxy` / `provider` | Unipile's own instruction: *"pause workflows that depend on an unavailable account"* | note 05 §3, §6.2 |
 | any | **Every write path, webhook-triggered or poll-triggered, converges on the same idempotent write**, so it does not matter which gets there first | | note 05 §5.3 |
 
-**Transport facts, and the one that is contested.** v2 signs with
-`unipile-signature: t=<unix_ts>,v0=<hex_hmac_sha256>` over `${timestamp}.${raw_body}`, verified
-with a constant-time compare **against the raw bytes before JSON parsing** (whitespace changes,
-key reordering or re-serialising break it), with a 300-second timestamp-age window in Unipile's
-own sample. v1 is a plain shared-secret header, no signature (note 05 §3; note 04 §3.5).
+**Transport facts, settled on v1** (decisions.md 2026-09-18 13:43). **v1 deliveries are not
+HMAC-signed.** The v2 page describes `unipile-signature: t=<unix_ts>,v0=<hex_hmac_sha256>` over
+`${timestamp}.${raw_body}`, verified with a constant-time compare against the raw bytes before
+JSON parsing -- that is v2 (not ours). On v1, ingress instead verifies a **shared-secret header
+we set at webhook registration**, constant-time, in place of a signature (WPU3c's amendment to
+WPU6). This gives up nothing invariant I16 needs, because no state is written only by a webhook
+path either way.
 
-The ack budget and retry ladder are **contested between three Unipile surfaces**: the reliability
-file records 5 seconds and two retries at 2s and 12s; a direct re-read of the same page on
-2026-09-17 shows only *"quickly return a successful status code (2xx) prior to any complex
-logic"* with no numbers; the v1 page says 30 seconds and five retries; the marketing page claims
-five with exponential backoff and a 30-day replayable log. **Assume the strictest (5 seconds, two
-retries) and then make the system not care**, which invariant I16 already does. Settle it by
-sending a test event to a deliberately slow endpoint and reading the dashboard's delivery log:
-a 20-minute experiment on day one (note 04 §3.5, §12; note 05 §3).
+The ack budget and retry ladder are **still contested among Unipile's own surfaces**, and none of
+the three real deliveries pinned so far carried a ratelimit or retry-after header to settle it:
+the reliability file records 5 seconds and two retries (that is the v2 number); the v1 reference
+page says 30 seconds and five retries; the marketing page claims five with exponential backoff.
+**Assume the strictest reading and then make the system not care**, which invariant I16 already
+does. Settle it by sending a test event to a deliberately slow endpoint and timing the redelivery
+live: a 20-minute experiment on day one (note 04 §3.5, §12; note 05 §3).
 
-**There is no resend or replay action.** `GET /v2/webhooks/conversations/` is real and readable
-(filterable by `endpoint_id`, and by `event_id`, returning `http_status`, `response_body`,
-`first_attempt`, `created_at`, `event_type` per attempt), which is enough to **measure** webhook
-loss. But no endpoint to re-trigger a past delivery was found anywhere in the reference or
-guides. **A missed event is recovered by our own poll or not at all** (note 05 §3, §6.1).
+**There is no resend, replay, or delivery-log endpoint on v1 at all.** `GET
+/webhooks/conversations/` is a v2-only route (confirmed 404 on our DSN, `webhook_conversations_404.json`);
+Unipile's v1 reference has no webhook delivery-log endpoint of any kind, so even measuring loss
+after the fact -- let alone replaying a missed delivery -- is unavailable to us. **A missed event
+is recovered by our own poll or not at all**, which was already the design (note 05 §3, §6.1).
 
 ### 6.4 The join, by `provider_id`
 
@@ -2417,7 +2427,7 @@ guides. **A missed event is recovered by our own poll or not at all** (note 05 �
 |---|---|---|---|
 | **Provider internal id** (`provider_id`, `sender_id`, `attendee_provider_id`, relation `user.id`, `invited_user_id`) | LinkedIn's own internal member id, `ACoAAA...` (Classic) or `ADoAAA...` (newer) | `UserProfile.provider_id`, `Message.sender_id`, `Chat.attendee_provider_id`, `RelationRequest.user.id`, `UserRelation.user.id` | **Yes, within one LinkedIn product. This is the join key** |
 | **Public identifier** | the vanity slug, e.g. `satyanadella` | `UserProfile.public_identifier`, `RelationRequest.user.public_identifier` | **No.** Stable only while the person keeps that URL, and users can change it |
-| **Member URN** | a legacy numeric id | `UserProfile.member_urn`, confirmed on v1, **not confirmed on v2** | Not confirmed present on every object |
+| **Member URN** | a legacy numeric id | `UserProfile.member_urn`, confirmed present on the real v1 profile response and on v1 relation items (run 2026-09-18-wpu3b-30, `profile_recipient_a.json`, `relations_page.json`) | Not confirmed present on every object |
 | **Attendee id** | a **chat-scoped** identifier | webhook `sender.attendee_id`, chat objects | **No.** openclaw's own warning: it is not a provider id, never pass it to an invite or a profile fetch |
 | **Per-product provider ids** | *"Each user has a multiple fixed provider ID for Classic, Recruiter and Sales Navigator"* | n/a | **Not stable across products.** A Sales Navigator `ACw...` id will not work on a classic send |
 
@@ -2445,12 +2455,12 @@ matches nothing. Verify against a live response (note 03 §(a.4)).
 |---|---|---|---|
 | **Webhook delivery** | the Event Object's `id` | **In front of any side-effecting logic**, not just in front of a database insert. A duplicate `relation.new` that slips past a naive INSERT guard could still re-trigger "send message 1" | note 05 §5.4, §6.5 |
 | **Accept** | the person's `provider_id`, unique in the enrollment table | A `relation.new`, a relations-list diff and a profile-fetch confirmation for the same person must resolve to **one** `accept_detected_at` write, not three | note 05 §5.4 |
-| **Message received** | `Message.id` (v2) / `message_id` (v1) | Not the `(chat_id, timestamp)` pair: two messages can share a timestamp at second-level ISO precision. Unipile's own words: the message id *"can be used to prevent duplicate entries"* | note 05 §5.4; note 03 §(b.5) |
+| **Message received** | `message_id` (v1) | Not the `(chat_id, timestamp)` pair: two messages can share a timestamp at second-level ISO precision. Unipile's own words: the message id *"can be used to prevent duplicate entries"* | note 05 §5.4; note 03 §(b.5) |
 | **Our own sent message** | **none provided by Unipile.** The outbox pattern is the whole guarantee | See section 5.5 | note 05 §5.4 |
 | **Attio activity row** | **`provider_event_id`** (**D7, closed**). The content and `event_type`-plus-`occurred_at` keys are the fallback for rows written before D7 only | §3.8 is the rule; this row cited an open D8 and was two decisions out of date (S11) | note 03 §(c.3); §3.8 |
 
-**Retention:** keep seen event ids for at least a day, not just the 14-second v2 retry ladder, so
-a redelivery after our own downtime is still caught (note 05 §5.4).
+**Retention:** keep seen event ids for at least a day, well past any retry ladder Unipile turns
+out to run, so a redelivery after our own downtime is still caught (note 05 §5.4).
 
 ### 6.6 Measuring lag and loss, from day one
 
@@ -2462,7 +2472,7 @@ prior-art §(g)4; note 02 §(g)1).
 |---|---|---|
 | **Accept lag** | Log **both** `webhook_seen_at` and `poll_confirmed_at` per accept, even when they agree. `accept_lag = min(the two) - invite_sent_at`. Store `relation_created_at` (the relation's own `created_at`, a number) alongside, so the true accept time survives an 8-hour delay | note 05 §5.5; note 03 §(b.2) |
 | **Webhook loss rate** | `(accepts confirmed only by poll) / (all accepts confirmed)`, where "only by poll" means no `relation.new` arrived within 24 hours of the poll's confirmation | note 05 §5.5 |
-| **Loss versus our own failure** | Cross-check against `GET /v2/webhooks/conversations/?event_id=...`, which distinguishes *"Unipile never sent it"* from *"Unipile sent it and our endpoint failed to ack"* (the latter shows a non-2xx `http_status`) | note 05 §5.5 |
+| **Loss versus our own failure** | **Cannot be cross-checked on v1** -- `/webhooks/conversations/` is v2-only and 404s on our DSN. Without a delivery log, "Unipile never sent it" and "Unipile sent it and our endpoint failed to ack" are indistinguishable from our side; the poll being the source of truth (invariant I16) is what makes that gap survivable rather than a blind spot | note 05 §5.5; decisions.md 2026-09-18 13:43 |
 | **Ack headroom** | Log every webhook delivery we receive, successful or not, with its `event.id`, `type`, `account_id`, our processing outcome, and processing latency. **This is the dataset that answers "is the 5-second ack window actually enough for us" before it becomes an outage** | note 05 §5.5 |
 | **Publish it** | In the daily report and then in this file, **as observed counts with their denominators visible, never as a promised sample size** (F12). **Until it exists, no due-step computation may depend on the webhook** | note 03 §(e)1; review F12 |
 
@@ -2605,12 +2615,12 @@ All of this section is note 06 unless stated otherwise.
 
 ### 7.1 Send operations
 
-| Step | Call | Body | Note |
+| Step | Call (v1) | Body | Note |
 |---|---|---|---|
-| **Invitation** | `POST /v2/{account_id}/users/me/relation-requests` | `user_id` = the `ACo...`/`ADo...` provider id from the preceding profile fetch, **never a public identifier or a profile URL**; `message` omitted entirely for `no-note` variants, present and rendered for `note` variants | **Omitting the field is not the same as sending an empty string.** There is no separate "send blank" flag |
-| **Message 1** (new chat) | `POST /v2/{account_id}/inboxes/{inbox_id}/chats/send`, `inbox_id` e.g. `CLASSIC_PRIMARY` | `users_ids` = the same provider id, `text` = rendered message 1 | **LinkedIn needs the inbox-aware endpoint, not the generic Start a Chat.** Both take nearly identical bodies and both appear in the docs' general messaging guide before the LinkedIn-specific page clarifies the split. This is a real implementation trap |
-| **Messages 2 and 3** | `POST /v2/{account_id}/chats/{chat_id}/messages/send` | `text` = rendered message, no `quote_id`, no attachments | Unipile's own advice: *"If you have the choice, always prefer the usage of `chat_id`"* |
-| **Withdraw** | `POST /v2/{account_id}/users/me/relation-requests/{request_id}/cancel` (v1: `DELETE /api/v1/users/invite/sent/{invitation_id}`) | the id from the send response, or `items[].id` from the pending list | note 03 §(b.6) |
+| **Invitation** | `POST /api/v1/users/invite`, JSON | `{account_id, provider_id, message?}` -- `provider_id` from the preceding profile fetch, **never a public identifier or a profile URL**; `message` omitted entirely for `no-note` variants, present and rendered for `note` variants. Answers HTTP 201 `UserInvitationSent {invitation_id}` (no `usage` field observed on a first send, Q5 open) | **Omitting the field is not the same as sending an empty string.** There is no separate "send blank" flag. There is no v2-style `inbox_id`/`user_id` renaming on v1 |
+| **Message 1** (new chat) | `POST /api/v1/chats`, multipart/form-data | `{account_id, attendees_ids: [provider_id], text}` -- repeated `attendees_ids` parts, confirmed live (run 30/32). Answers 201 `ChatStarted {chat_id, message_id}`; 422 "Recipient cannot be reached" until first degree | **v1 has no inbox-aware route at all** -- there is one Start a Chat endpoint, not the v2 `inboxes/{inbox_id}/chats/send` split, so the v2 "wrong endpoint" trap does not exist on v1 |
+| **Messages 2 and 3** | `POST /api/v1/chats/{chat_id}/messages`, multipart/form-data | `{text}` only -- no `account_id` needed, the `chat_id` already names it. Answers 201 `MessageSent {message_id}` | Unipile's own advice: *"If you have the choice, always prefer the usage of `chat_id`"* |
+| **Withdraw** | `DELETE /api/v1/users/invite/sent/{invitation_id}?account_id` | the id from the send response, or `items[].id` from the pending list. Answers `{object: "InvitationCanceled"}` | note 03 §(b.6) |
 
 **On the `note` campaigns, message 1 is a send into an existing chat, not a start-chat.** An
 accepted note invitation creates a chat that already contains our note, and LinkedIn allows only
@@ -2636,11 +2646,12 @@ which we do not run.
 | Weekly and daily invitation volume | The governor, section 2.3 | Yes, and it is the binding one | note 02 §(d) |
 | Gap between messages in a conversation | Unipile: *"ensure intervals of at least 10-20 seconds between messages"* | Subsumed by the 90-second floor | note 03 §(b.4) |
 
-**Two Unipile pages disagree with each other on the free-account note limit** (the v2
-manage-invitations page says about 150/week and 5 custom-message invites a month; the v2
-provider-limits page says about 15 a week with a 200-character note, or 150 without). Our seats
-should be paid so neither binds, but it is a clean example of why **no governor number should
-ever come from a single Unipile page** (note 03 §(b.1), open question 3).
+**Two Unipile pages disagree with each other on the free-account note limit** -- both read on
+v2's docs (the manage-invitations page says about 150/week and 5 custom-message invites a month;
+the provider-limits page says about 15 a week with a 200-character note, or 150 without). Neither
+was re-read against the v1 equivalent page, so treat this as directional only. Our seats should
+be paid so neither binds, but it is a clean example of why **no governor number should ever come
+from a single Unipile page** (note 03 §(b.1), open question 3).
 
 ### 7.3 Rendering, and the no-brace gate
 
@@ -3358,7 +3369,7 @@ WPU3
   title:  Unipile transport as actions, FakeUnipile, the fixture set, the error taxonomy
   depends_on: []
   wave:   1
-  scope:  Implement convex/unipile.ts as a thin fetch wrapper over Unipile v2 in the DEFAULT
+  scope:  Implement convex/unipile.ts as a thin fetch wrapper over Unipile v1 in the DEFAULT
           Convex runtime, never "use node": getProfile, sendInvitation, withdrawInvitation,
           listSentInvitations, listRelations, startChatFromInbox, sendMessage, listChats,
           listChatMessages, getAccount, listAccounts. Every call takes its base URL and key from
@@ -3417,17 +3428,19 @@ WPU3b
   wave:   2 (alone)
   scope:  The one package in this plan that talks to Unipile before the engine exists, and it is
           deliberately tiny (F15). Implement tools/linkedin/probe/contract.py: a standard-library
-          urllib probe, dry run by default, that exercises the Unipile v2 surface WPU4, WPU5 and
+          urllib probe, dry run by default, that exercises the Unipile v1 surface WPU4, WPU5 and
           WPU9 are about to be written against, and pins every response as a SANITISED fixture
           under tools/linkedin/fixtures/unipile/real/. READS, all of them budgeted and none of them
-          repeated more than the budget allows: GET /accounts and GET /accounts/{id} (the status
-          and is_locked field shapes, metadata.products_connection_status, auto_proxy_country); GET
-          /users/{public_identifier} (provider_id shape, network_distance, first name presence);
-          GET /users/me/relations and GET /users/me/relation-requests?type=sent (Q7: does the sent
-          list carry a cursor; Q14: is member_urn present on v2; which style of pagination each
-          route uses); GET /chats and GET /chats/{id}/messages (is_sender, message_type,
-          Message.id); GET /webhooks/conversations/ (the delivery-log shape the loss measurement
-          reads). WRITES, a minimal and explicitly budgeted set, every one of them to an account we
+          repeated more than the budget allows: GET /accounts and GET /accounts/{id} (the
+          `sources[].status` shape -- v1 has no top-level status or is_locked -- plus
+          connection_params); GET /users/{identifier}?account_id (provider_id shape,
+          network_distance, member_urn presence); GET /users/relations?account_id&limit&cursor and
+          GET /users/invite/sent?account_id&limit&cursor (Q7: does the sent list carry a cursor
+          [yes, confirmed live]; Q14: is member_urn present [yes, confirmed live]; each route's
+          pagination style); GET /chats and GET /chats/{id}/messages (is_sender, message_type,
+          Message.id); GET /webhooks (v1 has no delivery-log route -- `/webhooks/conversations/` is
+          v2-only -- so this pins the registration shape instead, not the loss-measurement shape).
+          WRITES, a minimal and explicitly budgeted set, every one of them to an account we
           own: at most 2 invitations (one note, one no-note, to capture the RelationRequest shape
           and whether the response carries the usage percentage, Q5), at most 2 messages (one
           start-chat from the inbox route, one into an existing chat), at most 1 withdrawal, and at
@@ -3996,7 +4009,7 @@ WPU11
   constraints:
     - "The DEV deployment fine-ladybug-452 only. Never --prod, never a production deploy key"
     - "No Unipile call of any kind in this package; the smoke runs with dryRun engaged"
-    - "The Unipile key is a v2 SCOPED key used by nothing else and is never printed"
+    - "The Unipile key is the one v1 key (unscoped -- v1 has no key scoping), used by nothing else and never printed"
     - "Removing one required env var must make the deploy fail, not the next slot run"
     - "Every npx command runs from the repo root, where convex.json lives"
     - "Commit the raceProbe and latenessProbe results under tools/linkedin/runs/ and write the answers into PRD section 11.2"
@@ -4229,7 +4242,7 @@ note 02's two measurement questions.
 | # | Test | What it settles | Source |
 |---|---|---|---|
 | 1 | Connect the seat via Hosted Auth. Record which checkpoint types actually appear versus what the docs describe, and time the whole flow against the 5-minute intent window | The real connect experience, and whether CAPTCHA is reachable at all | note 01 test 1 |
-| 2 | `GET /v2/accounts/{id}` immediately after connect | Confirms `running` without waiting for a webhook | note 01 test 2 |
+| 2 | `GET /api/v1/accounts/{id}` immediately after connect | Confirms the seat is up (`sources[].status: "OK"`) without waiting for a webhook | note 01 test 2 |
 | 3 | Set the proxy country to `ae` explicitly and confirm the assigned proxy matches via the dashboard or an IP lookup | Whether pinning works, not just whether the field exists. Every seat egresses from the UAE (decisions.md 2026-09-17 18:35, batch 4) | note 01 test 3 |
 | 4 | Read pending invitations and relations; confirm `total_count` is present and sensible | Whether the pending-count alarm has a number to read | note 01 test 4 |
 | 5 | **Read the dashboard's Rate Limits page and record the actual per-method numbers** | Unipile publishes zero concrete numbers anywhere else. **This is the only way to know our real ceilings** | note 01 test 6, §4.5 |
@@ -4238,8 +4251,8 @@ note 02's two measurement questions.
 | 8 | Send a **no-note** invitation to a second account we control. Accept it at a logged wall-clock time | **Starts the detection-lag measurement** on a controlled recipient, which is the only way to measure detection delay without the recipient's own response time inside it (§6.6, F12). The single most-cited missing number in the corpus | note 05 day 1; review F12 |
 | 9 | Send a **note-carrying** invitation to a third controlled account. Accept it; separately have a recipient reply to the note **without** accepting | Whether `message.new` really fires immediately on accept, and reproduces Unipile's own documented trap | note 05 day 1 |
 | 10 | Send the identical relation request twice in immediate succession with the same `user_id` | **Whether Unipile silently dedupes or actually sends two invitations.** No idempotency key is documented either way | note 05 day 2 |
-| 11 | Point the webhook at `https://<deployment>.convex.site/unipile`, subscribe to `relation.new` and `message.new`, then return 500 for 60 seconds before recovering. Then query `GET /v2/webhooks/conversations/` | **Settles the contested ack budget and retry ladder with wall-clock evidence**, and confirms the delivery log reflects failed attempts. **The Vercel hop is gone, so this now measures our own endpoint and nothing else** | note 04 §12; note 05 day 3 |
-| 12 | Call the v1 and v2 relations endpoints for the same account and diff the fields | Whether `member_urn` is present on v2 | note 05 day 1 |
+| 11 | Point the webhook at `https://<deployment>.convex.site/unipile`, subscribe to `relation.new` and `message.new`, then return 500 for 60 seconds before recovering, timing the redelivery by wall clock | **Settles the contested ack budget and retry ladder with wall-clock evidence.** v1 has no delivery log to cross-check against (`/webhooks/conversations/` is v2-only), so this test own timing is the only evidence we get. **The Vercel hop is gone, so this now measures our own endpoint and nothing else** | note 04 §12; note 05 §3 |
+| 12 | ~~Call the v1 and v2 relations endpoints for the same account and diff the fields~~ **Answered (run 2026-09-18-wpu3b-30):** `member_urn` is present on the v1 profile and v1 relation items; v2 is unreachable with our key (401), so no v2 diff is possible or needed | Settled: v1 confirmed, v2 moot | note 05 day 1; decisions.md 2026-09-18 13:43 |
 | 13 | Have a human send a connection request manually from the LinkedIn app while the API is live on the same account | **Confirms the human-attribution join works**: the manual invite appears in the same list and our "not in our outbox" detection flags it | note 05 day 4; note 02 §(f.6) |
 | 14 | Send a message from the API, reply from the other controlled account, check `is_sender`, `is_seen`, `is_delivered`, and the read receipt | Confirms the reply-detection fields behave as documented, end to end | note 05 day 4 |
 | 15 | Attempt a send against a provider id that is not a 1st-degree relation. **Capture the actual status and error type** | Unipile documents no error type for this case. Pin the real one in a fixture | note 06 §7 test 7 |
@@ -4278,7 +4291,7 @@ already law in sections 2 to 10 of this file. In one line each, so nobody re-ope
 | Was | Answer | Where it now lives |
 |---|---|---|
 | D1 paid LinkedIn on every seat | Yes, all three seats. Note campaigns may run anywhere; the canary tests both variants | §7.2 |
-| D2 API version | v2: signed webhooks, scoped keys, `retry-after`. Polling stays the source of truth | §6, invariant I16 |
+| D2 API version | **Superseded 2026-09-18 (was: v2, signed webhooks, scoped keys, `retry-after`).** We are a v1 tenant; v2 is a separate beta API our key cannot reach (401). v1 has no HMAC signature (a shared-secret header on ingress instead), no scoped keys (one v1 key, rotation list), and no observed `retry-after` header. Polling stays the source of truth regardless | §6, invariant I16; §15; decisions.md 2026-09-18 13:43 |
 | D3 daily-driver connection method | Cookie method, proxy pinned to the human's country, one LinkedIn-visible session | §4.1 |
 | D4 infinite login | Password plus 2FA secret on the **throwaway seat only**, never a daily driver | §4.1, WPU7 constraint |
 | D5 reply handling | A reply stops the sequence, pings Slack, a human answers in LinkedIn. The engine never classifies sentiment | §5.6 rule 1, §9.4 |
@@ -4318,18 +4331,18 @@ them and because waves 1 to 3 are offline by constraint.
 | **Q1** | **What is the real detection lag, p50 and p95?** | v1 states an 8-hour ceiling with no observed p50 behind it. **The v2 guide silently drops the number while keeping the event.** Nobody in the public record has ever measured it | Tests 8 and 9, run once per named controlled recipient across different times of day and **at least two days**, for **one first accept per recipient, n and the recipient count printed**, then whatever the canary's own organic accepts add in their own block, **reported as observed counts with denominators printed and never as a promised sample size**. **"200 accepts across the canary" was removed by F12 and by S5; "6 controlled accepts" was removed by round two F10**, which found that two owned recipient accounts can supply two first accepts and not six. It remains the largest single unknown in the build | note 02 §(g)1; note 03 §(e)1; note 05 open question 1; note 07 open question 2; review F12 |
 | **Q2** | **Which 422 type comes back when the weekly invitation ceiling is reached?** | The prior-art table reads `cannot_resend_yet` as the weekly signal; openclaw's production telemetry reads it as a per-target duplicate refusal and puts the quota on `errors/limit_exceeded`. **Unipile documents neither.** One halts a lead, the other halts a seat's week | Capture the first real 422 from a live seat and pin it in a fixture before either reading is trusted | note 03 §(a.3), open question 4 |
 | **Q3** | **Does sending the same relation request twice produce two invitations, or does Unipile dedupe?** | No idempotency key or dedupe behaviour is documented on `createRelationRequest` in either version | Test 10: send it twice in immediate succession and look | note 05 open question 3 |
-| **Q4** | **Is the v2 webhook ack budget really 5 seconds with two retries?** | Three Unipile surfaces disagree: 5s/two retries (recorded), no numbers at all (a re-read of the same page today), 30s/five retries (v1), and five with exponential backoff plus a replayable log (marketing) | Test 11: return 500 from a deliberately slow endpoint for 60 seconds and read the delivery log. **A 20-minute experiment.** The design is correct under all four readings because the poll is the source of truth, but the number decides how much headroom a first-party `.convex.site` route actually has. **The Vercel hop it used to be measured against no longer exists** | note 04 §3.5, §12; note 05 §3; note 08's "Ack window" paragraph (S17) |
-| **Q5** | **Does the invite response's `usage` percentage actually populate for LinkedIn?** | Documented as firing at 50, 75, 90 and 95, but Unipile does not say which providers emit it. **If it does populate it is a first-party quota signal that beats every vendor-consensus number in the governor table** **Answer (WPU3b, run 2026-09-18-wpu3b-14): still open** — reconfirmed on U4's own live `--apply --reads-only` run (probe/test_probe.py 118 checks green first): `write:invitation:note` never reached Unipile, because `read:accounts:1` still stops `probe:budget_exhausted` — `allowlist.Budgets.from_runs` fail-closed-charges the pre-existing `2026-09-18-wpu3b-part-a.json` (a report that predates the `Budgets` module and matches the `*wpu3b*.json` glob by name only) as having spent every kind's full cap, before this run issued a single call. Separately, and independently, `allowlist.RECIPIENTS` is still empty — Luka has not named the controlled accept-cohort accounts — so even a rerun with budget available would still have no target to send the invite to. This run confirms the block is unchanged since `wpu3b-8`: the budget-seed conflict is permanent, not transient, because `from_runs` re-reads `2026-09-18-wpu3b-part-a.json` from disk on every invocation and it never proves zero spend. Settles once both are resolved: the budget-seed conflict (Luka's call; two options recorded in the run report's `known_issue_budget_seed`) and the recipient allow-list | Log it unconditionally from the first send and look after 20 invitations | note 03 §(a) finding 1, open question 5 |
+| **Q4** | **What is our v1 webhook ack budget and retry count?** | Unipile's own surfaces disagree even within v1: the v1 reference page says 30s/five retries; the reliability file's 5s/two-retries number and the marketing page's five-with-backoff number are both v2 (not ours). No pinned real delivery has timed a retry yet | Test 11: return 500 from a deliberately slow endpoint for 60 seconds and time the redelivery by wall clock. **A 20-minute experiment.** The design is correct under any reading because the poll is the source of truth, but the number decides how much headroom a first-party `.convex.site` route actually has | note 04 §3.5, §12; note 05 §3; note 08's "Ack window" paragraph (S17) |
+| **Q5** | **Does the invite response's `usage` percentage actually populate for LinkedIn?** | Documented as firing at 50, 75, 90 and 95, but Unipile does not say which providers emit it. **If it does populate it is a first-party quota signal that beats every vendor-consensus number in the governor table** **Answer (run 2026-09-18-wpu3b-30): still open.** A real invite response is now pinned (fixture `invite_ok_with_note.json`) and it carries no `usage` field on this first send. One absence does not settle whether the field ever populates for LinkedIn -- more sends are needed, not a guess | Log it unconditionally from every send and look after 20 invitations | note 03 §(a) finding 1, open question 5 |
 | **Q6** | **Can a `provider_id` be cached from the finder stage, or must it be re-resolved shortly before dispatch?** | Unipile's outreach guide says to resolve it *"shortly before dispatch, throughout the day"* precisely because the fetch is itself a metered, visible action | Test 18. **If it can be cached the invite becomes a one-call action and the profile-view budget stops being a constraint at all, halving the seat's action footprint** | note 02 open question 5 |
-| **Q7** | **Is there a pagination cursor on `/users/invite/sent`?** | The vendored OpenAPI shows only `limit` (1 to 250) and `account_id`. At a steady-state pending count near 170 we are fine; at 250 we would be blind to the overflow and would not know it **Answer (WPU3b, run 2026-09-18-wpu3b-14): still open** — reconfirmed unchanged. `read:relation_requests:before` still stops `probe:budget_exhausted` for the same reason as Q5 (the pre-existing `2026-09-18-wpu3b-part-a.json` report fail-closes this package's whole budget before any call, permanently, since `from_runs` re-reads it from disk every invocation). This one does not need `RECIPIENTS` populated — settles as soon as the budget-seed conflict is resolved and a rerun's `GET /users/me/relation-requests?type=sent` actually executes | Test 6: check the actual response for a cursor field on the first real call | note 02 open question 6 |
+| **Q7** | **Is there a pagination cursor on `/users/invite/sent`?** | **Answer (run 2026-09-18-wpu3b-30): yes.** The real `GET /api/v1/users/invite/sent` response carries a `cursor` field (a string) -- see fixture `invitations_sent_page.json`. A steady-state pending count above the page limit will not go blind | Settled: confirmed live | note 02 open question 6 |
 | **Q8** | **Is the weekly window rolling, or does it reset Monday 02:00 Pacific?** | **The two vendors who enforce disagree with each other.** HeyReach says fixed, lemlist says rolling, LinkedIn says nothing. We build rolling, which is safe under both, but if it is a Monday reset we leave roughly a day of throughput on the table every week | Twelve weeks of our own data, not a test. Compare the observed restriction and warning pattern against both models | note 02 open question 2; prior-art §(g)14; note 07 open question 6 |
 | **Q9** | **How big is the human blind window really?** | Section 6.7 reserves 8 of 80 for invitations sent and accepted inside the same poll hour. **That reserve is a guess** | After four weeks of canary data, compare our high-water-mark count against a full manual audit of the LinkedIn UI's own sent-invitations view and size the real gap | note 02 open question 4 |
-| **Q10** | **What are our actual per-method rate limits?** | Unipile describes the mechanism in full (three levels, rolling windows, header-driven backoff) and publishes **zero concrete numbers**, pointing instead at the dashboard **Answer (WPU3b, run 2026-09-18-wpu3b-14): still open** — reconfirmed unchanged: no pinned real response carried an `x-ratelimit-*` or `retry-after` header, because no real response was pinned at all this run either (every read stopped `probe:budget_exhausted`; see Q5/Q7). This question needs no named recipient, only ANY real call to get through — settles the moment the budget-seed conflict is resolved and a rerun's headers are inspected, or a human records the dashboard's own numbers | Test 5: read the dashboard's Rate Limits page and record them here | note 01 §4.5, test 6 |
+| **Q10** | **What are our actual per-method rate limits?** | Unipile describes the mechanism in full (three levels, rolling windows, header-driven backoff) and publishes **zero concrete numbers**, pointing instead at the dashboard **Answer (run 2026-09-18-wpu3b-30/32): still open.** None of the 25 real responses now pinned carried an `x-ratelimit-*` or `retry-after` header. Stays open until a header appears live or a human records the dashboard's own numbers | Test 5: read the dashboard's Rate Limits page and record them here | note 01 §4.5, test 6 |
 | **Q11** | **What error fires when messaging a non-connection without InMail?** | Not found in Unipile's documentation in either version | Test 15, then pin the real status and type in a fixture | note 06 fact 19, open question 2 |
 | **Q12** | **Is cookie-based auth genuinely invisible on LinkedIn's "Where you're signed in" page?** | Corroborated only by analogy to a different vendor with the same architecture. **Unipile never confirms it** | Check directly, and **only on a throwaway seat**, before the shared-seat pattern is used on a real profile. D3 depends on it | note 01 open question 2 |
 | **Q13** | **Does a 429 forced by over-polling relations really produce a disconnection warning?** | Unipile says it *"may result in disconnection for some accounts"* and names non-randomised relation polling as a disconnection cause | **Deliberately not run in the canary's week 1** (see the note at the end of section 10.4). Run it on a second throwaway seat, or at the end of the canary, never on the seat carrying the lag measurement | note 05 day 2; this PRD's divergence |
-| **Q14** | **Is `member_urn` on the v2 relations response, or is it v1-only?** | The v1 schema shows it; the v2 reference did not surface it **Answer (WPU3b, run 2026-09-18-wpu3b-14): still open** — reconfirmed unchanged: neither a real profile fetch nor a real relations page has been pinned yet. The relations half still stops `probe:budget_exhausted` (same root cause as Q5/Q7/Q10); the profile half never had a row to attempt at all this run because `allowlist.RECIPIENTS` is empty (build_plan sizes profile reads to the named-recipient count, which is zero). Settles once BOTH are resolved: the budget-seed conflict for the relations half, and a named recipient for the profile half | Test 12: call both for the same account and diff the fields | note 05 open question 2 |
-| **Q15** | **Is there really no resend or replay for a missed webhook delivery?** | `GET /v2/webhooks/conversations/` exists and is documented; no corresponding resend endpoint was found. **If one exists, section 6.3's recovery story changes materially** | Ask Unipile support once, during the trial. A one-line answer | note 05 open question 5 |
+| **Q14** | **Is `member_urn` present on v1?** | Moot on v2 -- our key gets 401 there, so v2 was never in scope to test **Answer (run 2026-09-18-wpu3b-30): yes.** `member_urn` is present on the real v1 profile response (`profile_recipient_a.json`) and on real v1 relation items (`relations_page.json`) | Settled: confirmed live | note 05 open question 2 |
+| **Q15** | **Is there really no resend or replay for a missed webhook delivery?** | v1 has no delivery-log route at all (`GET /webhooks/conversations/` is v2-only, confirmed 404 on our DSN) and no resend endpoint was found in either version. **If one exists, section 6.3's recovery story changes materially** | Ask Unipile support once, during the trial. A one-line answer | note 05 open question 5; decisions.md 2026-09-18 13:43 |
 | **Q16** | **Which HeyReach number is real, 200 actions a day or 40?** | **Both are live in HeyReach's own help centre today.** Our incumbent's published guidance is the benchmark our numbers get compared against internally, and right now it is not a benchmark | One support email. Worth sending regardless of the migration | note 02 open question 3 |
 | **Q17** | **Is withdrawal a recovery lever, or only hygiene?** | Expandi's Director of Sales: *"We had clients get back from a throttled weekly limit inside two weeks just by clearing the backlog."* LinkedIn's own page says withdrawing does **not** lift an active restriction. Those can both be true and mean different things | Measure it if we ever hit a throttle. **Do not test it deliberately** | note 02 open question 9; note 07 §2.2 |
 | **Q18** | **How many incidents actually trigger LinkedIn's permanent restriction?** | Not documented anywhere, including by LinkedIn. The repeated "three strikes" figure has no primary source | **Unanswerable, and deliberately so.** Our stop posture is stricter than waiting to find out: the second incident is already where LinkedIn's own word "repeated" starts to apply | note 07 open question 1 |
@@ -4338,7 +4351,7 @@ them and because waves 1 to 3 are offline by constraint.
 | **Q21** | **How long do `decisions` rows live?** | Invariant I2 says every decision is recorded; nothing says forever. At roughly 100 a day it is 36k documents a year, small but the fastest-growing table, and there is no native TTL so the answer is a number in our own sweep | **Proposal, shipped in WPU2: 90 days**, swept by the daily cron, with the daily report keeping the aggregate. Revisit if an incident ever needs a timeline older than a quarter | note 08 §5.5, open question 11.5 |
 | **Q22** | **Can a Convex deploy key be scoped to "run these internal functions only", with no data read or write?** | It decides whether the Python facade stays a set of HTTP routes behind a shared secret (section 3.2) or becomes the `convex` package plus a scoped key. Today a deploy key is a full-access admin credential, which is why the facade exists | Read `docs.convex.dev/cli/deploy-key-types` in full and try `npx convex deployment token create` with a minimal scope on the dev deployment, during WPU11. **If it cannot be scoped, nothing changes and this closes permanently** | note 08 §6.12, §9.6, open question 11.3 |
 
-**Addendum, 2026-09-18 — the WPU3b `real/` fixtures were quarantined, not collected.** A review found `tools/linkedin/fixtures/unipile/real/relations_page.json`, `relation_requests_sent_page.json` (both pages), `chats_list.json`, `webhook_conversations_404.json`, and `accounts_list_500.json` on disk with no backing `tools/linkedin/runs/*.json` report, every `_call` built against the empty-account-id placeholder (`GET /api/v1//chats`, never a resolved account id), and every `headers` block empty (`{}`) — none of it a real Unipile response. Root cause: `contract.py`'s seat gate only blocked WRITES when `read:accounts:1` failed to resolve the seat, not reads, and (per `tools/linkedin/CLAUDE.md`'s own "live contract facts") `/chats` does not validate `account_id` at all, so a read against the unresolved placeholder could reach Unipile for real and get pinned. Both the gate and the taxonomy differ's separate empty-page-as-evidence bug (Q7/Q14 both drew a false negative off `{"items": []}`) are now fixed and regression-locked (`tools/linkedin/probe/test_probe.py`, `tools/linkedin/probe/test_taxonomy.py`). The six tainted files were deleted rather than left as false evidence; Q5, Q7, Q10 and Q14 above are unaffected — their `still open` answers were already derived from the legitimate `2026-09-18-wpu3b-14` dry run, never from the tainted files. **WPU3b's real-fixture evidence still does not exist.** It cannot be collected until Mahan's throwaway seat is connected (a calendar dependency, §10.1) AND the budget-seed conflict Q5 names is resolved (Luka's call, `allowlist.Budgets.from_runs` fail-closing `2026-09-18-wpu3b-part-a.json`'s full cap) — both open before this run.
+**Addendum, 2026-09-18 — the WPU3b `real/` fixtures were quarantined, not collected.** A review found `tools/linkedin/fixtures/unipile/real/relations_page.json`, `relation_requests_sent_page.json` (both pages), `chats_list.json`, `webhook_conversations_404.json`, and `accounts_list_500.json` on disk with no backing `tools/linkedin/runs/*.json` report, every `_call` built against the empty-account-id placeholder (`GET /api/v1//chats`, never a resolved account id), and every `headers` block empty (`{}`) — none of it a real Unipile response. Root cause: `contract.py`'s seat gate only blocked WRITES when `read:accounts:1` failed to resolve the seat, not reads, and (per `tools/linkedin/CLAUDE.md`'s own "live contract facts") `/chats` does not validate `account_id` at all, so a read against the unresolved placeholder could reach Unipile for real and get pinned. Both the gate and the taxonomy differ's separate empty-page-as-evidence bug (Q7/Q14 both drew a false negative off `{"items": []}`) are now fixed and regression-locked (`tools/linkedin/probe/test_probe.py`, `tools/linkedin/probe/test_taxonomy.py`). The six tainted files were deleted rather than left as false evidence; Q5, Q7, Q10 and Q14 above are unaffected by the taint — their answers (now updated in this section to runs 30/32, the seat's first legitimate real-fixture pass) were never derived from the tainted files. **WPU3b's real-fixture evidence still does not exist.** It cannot be collected until Mahan's throwaway seat is connected (a calendar dependency, §10.1) AND the budget-seed conflict Q5 names is resolved (Luka's call, `allowlist.Budgets.from_runs` fail-closing `2026-09-18-wpu3b-part-a.json`'s full cap) — both open before this run.
 
 ### 11.3 What would make us stop, or switch
 
@@ -4349,7 +4362,7 @@ them and because waves 1 to 3 are offline by constraint.
 | The canary cannot hold zero checkpoints at 5 a day for a week | Stop. The problem is not the pacing, and 80 a week is not reachable on this stack | note 07 §4 |
 | A LinkedIn inbox UI becomes necessary for two senders | **Not a rewrite, and now not even a mirror.** A TanStack Start frontend reads the engine's own Convex deployment directly; the engine stays as it is | note 04 §11; decisions.md 2026-09-17 18:35 |
 | This ever becomes a product for customers | The engine is already on the standard stack, so what changes is scope, tenancy and the safety model, not the runtime. **Nothing here is commercialised today** (§1.3) | note 04 §11; decisions.md 2026-09-17 13:58 |
-| Unipile's v2 webhooks turn out worse than documented | **No change.** The 4-hour poll is the source of truth by design. It would justify moving only the *ingress* to a first-party endpoint | note 04 §11 |
+| Unipile's v1 webhooks turn out worse than documented | **No change.** The 4-hour poll is the source of truth by design. It would justify moving only the *ingress* to a first-party endpoint | note 04 §11 |
 | The serializability we are relying on is not what the docs claim | **No change to the recommendation**, but it is exactly why WPU11's two race probes (Q19) are mandatory rather than optional, and why the fence token stays even though the lease is gone | note 04 §11; note 08 §1 closing note |
 
 ---
@@ -4544,6 +4557,37 @@ WPU13, and §10.1 says which half-day is which.
 once §3.3's missing fields are written, which this version does; **WPU1** last of the three, because
 the acceptance-rate cohort and the delayed-send accounting are what round two changed underneath it.
 §10.1 carries the same order.
+
+---
+
+## 15 · Unipile v1 wire contract (2026-09-18)
+
+**What changed.** Every route, path, parameter and response-field reference in this PRD assumed
+Unipile **v2** (`https://api.unipile.com/v2/{account_id}/...`, HMAC-signed webhooks, scoped keys).
+Live probes against our own tenant (WPU3b, runs 30 and 32) proved that assumption wrong: our key
+gets `401 api/invalid_credentials` on v2, and every v2-shaped route glued onto our v1 base 404s.
+We are, and always were, a **Unipile v1 tenant** — base `UNIPILE_DSN + /api/v1`, header
+`X-API-KEY`, `account_id` as a query param on GET/DELETE and a body field on POST, never a path
+segment. Sections 2 through 11 above have been rewritten against v1's real routes and the 25
+sanitised fixtures in `tools/linkedin/fixtures/unipile/real/`.
+
+**Why it was wrong, and why it does not change the design.** The earlier drafts inferred v2 from
+Unipile's own docs, which present v2 as the current version without stating plainly that it is a
+separate, beta, differently-organised API. Nothing about the *safety model* moves: v1 lacks a
+webhook signature, a `retry-after` header and a scoped key, and the design already treated the
+webhook as an accelerator and polling as the source of truth (invariant I16), so those gaps are
+covered by design already in place rather than by a new mechanism. What v1 does add is one
+concrete amendment: ingress verifies a shared-secret header we set at webhook registration,
+constant-time, in place of an HMAC signature.
+
+**What WPU3c re-cuts.** WPU3 and its probe (`tools/linkedin/probe/http.py`) already moved to v1.
+WPU3c is the follow-up package that re-cuts `convex/unipile.ts`, `fakeUnipile.ts` and the fixture
+set the transport tests run against onto these same v1 shapes, before WPU4 and WPU5 build
+anything on top of it (decisions.md 2026-09-18 13:43, 14:23). **Field names in code follow the
+renamed-field header of `tools/linkedin/convex/unipile.ts` (WPU3c).**
+
+**Full record:** `context/process/decisions.md`, the entries stamped 2026-09-18 13:43 ("Wire
+contract is Unipile v1") and 14:23 ("WPU3c design questions, answered").
 
 ---
 

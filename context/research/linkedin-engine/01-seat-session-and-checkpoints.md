@@ -22,7 +22,7 @@ vendor or LinkedIn statement, and are labelled as such every time.
 | Method | What it stores | LinkedIn-side session it creates | Source |
 |---|---|---|---|
 | **Hosted Auth** | Unipile hosts the login page; Nairon's backend never sees a password. Unipile stores the resulting session token/cookie internally, keyed to the returned `account_id`. Credentials never transit our servers | Same as whichever underlying method the user picks inside the wizard (credentials or cookie) | developer.unipile.com/docs/hosted-auth, developer.unipile.com/developer-auth-on-behalf/, read 2026-09-17 |
-| **Custom Auth, credentials** | We POST `username` + `password` directly to `/api/v1/accounts` (v1) or the equivalent v2 route; Unipile authenticates and keeps the session server-side | **Creates a new LinkedIn session**, distinct from any browser session, and appears in LinkedIn's own "Active sessions" list. The user can end it there at any time, which flips Unipile's account to `disconnected` | developer.unipile.com/v2.0/docs/linkedin-link-accounts, read 2026-09-17 |
+| **Custom Auth, credentials** | We POST `username` + `password` directly to `/api/v1/accounts` (our version) -- v2 (not ours) has the equivalent route under its own base; Unipile authenticates and keeps the session server-side | **Creates a new LinkedIn session**, distinct from any browser session, and appears in LinkedIn's own "Active sessions" list. The user can end it there at any time, which flips Unipile's account to `disconnected` | developer.unipile.com/v2.0/docs/linkedin-link-accounts, read 2026-09-17 |
 | **Custom Auth, cookies** | We POST `access_token` (`li_at`, and `li_a` for premium products) plus `user_agent` (and, per the docs, the IP the cookie was collected from). Unipile explicitly recommends sending the real `user_agent` "to prevent account disconnection" | **Does not create a new session.** It rides on the exact browser session that produced the cookie. If that browser logs out, Unipile's account disconnects at the same moment | developer.unipile.com/docs/linkedin, developer.unipile.com/v2.0/docs/linkedin-link-accounts, read 2026-09-17 |
 
 Unipile's own recommendation, stated plainly: *"If you want to use Recruiter features, it's recommended to
@@ -104,17 +104,25 @@ API access to the account, independent of the LinkedIn-side status.
 | `paused` | Org's Unipile subscription is inactive; **403 `api/inactive_subscription`** | Fix billing |
 | `degraded` / `partial` | Mixed status across LinkedIn products on one account | Inspect `metadata.products_connection_status` per product |
 
-**v1 webhook `message` field** (older vocabulary, still live on v1): **OK, ERROR/STOPPED, CREDENTIALS,
-CONNECTING, DELETED, CREATION_SUCCESS, RECONNECTED, SYNC_SUCCESS.** `CREDENTIALS` is the v1 name for what v2
-calls `disconnected`. (developer.unipile.com/docs/account-lifecycle, read 2026-09-17.) If we build on v2 we
-should not need this table, but any v1 sample code or the older SDK will speak it.
+**v1 webhook `message` field** (this is the vocabulary we build on -- **v2 is not ours**): **OK,
+ERROR/STOPPED, CREDENTIALS, CONNECTING, DELETED, CREATION_SUCCESS, RECONNECTED, SYNC_SUCCESS.**
+`CREDENTIALS` is the v1 name for what v2 calls `disconnected`. (developer.unipile.com/docs/account-lifecycle,
+read 2026-09-17.)
 
-**Where disconnection is reported:** the `account.status.*` webhook family (v2) or the equivalent
-`AccountStatus` webhook payload (v1), both already covered in the reliability file section 4.5. New here:
-`account.add` is the "ready" signal for a brand-new account, fired once with the running account already in
-the payload, and `account.status.running` should be read only as a **recovery** signal for an account that
-was previously `errored`, `paused` or `disconnected`, not as the initial-connect signal
-(developer.unipile.com/v2.0/docs/status-lifecycle, read 2026-09-17).
+**Confirmed live, v1 (2026-09-18, decisions.md 14:23).** `GET /api/v1/accounts/{id}` has **no top-level
+`status` and no `is_locked`** -- the v2 table above does not describe our account object at all. The real
+health signal is `sources[].status`, one entry per connected product, values `OK` / `STOPPED` / `ERROR` /
+`CREDENTIALS` / `PERMISSIONS` / `CONNECTING` (`account_get.json`, `account_get_after.json`). `CREDENTIALS`
+and `PERMISSIONS` map to disconnected/needs_human, `ERROR`/`STOPPED` to errored, `CONNECTING` to degraded
+(no sends) -- this mapping is the governor's `seats.isLocked` writer and stays a follow-up amendment for
+WPU7's seat-health poll, not redesigned in this file.
+
+**Where disconnection is reported:** the `account.status.*` webhook family (v2, not ours) or the equivalent
+`AccountStatus` webhook payload (v1, ours -- and unsigned, a shared-secret header instead of HMAC), both
+already covered in the reliability file section 4.5. New here: `account.add` is the "ready" signal for a
+brand-new account, fired once with the running account already in the payload, and
+`account.status.running`/a `sources[].status: "OK"` read should be read only as a **recovery** signal for an
+account that was previously `errored`, `paused` or `disconnected`, not as the initial-connect signal.
 
 ### 1.6 Reconnecting after expiry
 
@@ -416,11 +424,11 @@ reference pages, read 2026-09-17.
 
 | Signal | Endpoint | What it returns |
 |---|---|---|
-| **Connection/account health** | `GET /v2/accounts/{account_id}` (Retrieve an account) | `status` (`running`/`errored`/`disconnected`/`degraded`/`partial`), `is_locked`, `metadata.products_connection_status` per product, `metadata.auto_proxy_country` |
-| **Bulk health check across seats** | `GET /v2/accounts/` (List all Accounts) | Same fields as above for every account under the Application, filterable by `status` or `provider` |
-| **Pending invitation count** | `GET /v2/{account_id}/users/me/relation-requests?type=sent` (List all pending Relation/Follow requests) | Paginated list of pending sent invitations; the response carries `total_count` when the provider supports it, which is the field to alarm on against the withdrawal thresholds in the prior-art governor table |
-| **Connection/relations count** | `GET /v2/{account_id}/users/{user_id}/relations` with `user_id: me` (List Relations of a User) | Paginated list of the seat's own relations; `total_count` gives the seat's total connection count. Note: the same endpoint, called on a target user's `user_id`, also returns that person's `relations_count`, `followers_count` and `shared_relations_count` as profile fields, useful for lead qualification, not seat health |
-| **SSI (Social Selling Index)** | **No dedicated endpoint.** Reachable only via the generic raw-data escape hatch, `POST /v2/{account_id}/linkedin/` (Perform a Request to any LinkedIn API Endpoint) with `request_url: "https://www.linkedin.com/sales-api/salesApiSsi"` and `force_api: true` | Whatever LinkedIn's own internal SSI endpoint returns, unparsed. Confirmed present in Unipile's own worked example (developer.unipile.com/docs/get-raw-data-example) and listed among the "Get raw data" capabilities on unipile.com's own LinkedIn feature pages. **Not a first-class, documented, stable field**, it is a pass-through to a LinkedIn-internal API that could change without notice |
+| **Connection/account health (v1, ours)** | `GET /api/v1/accounts/{id}` | `sources[].status` (`OK`/`STOPPED`/`ERROR`/`CREDENTIALS`/`PERMISSIONS`/`CONNECTING`) per connected product, `connection_params`. **No top-level `status` and no `is_locked`** -- confirmed live, `account_get.json`; the v2 fields in this row's original v2 route (`status`, `is_locked`, `metadata.*`) do not exist on our object |
+| **Bulk health check across seats (v1, ours)** | `GET /api/v1/accounts?limit&cursor` | Same `sources[]` shape for every account, plus live-observed `total_count` and `status_counts`, filterable by `status` or `provider` |
+| **Pending invitation count (v1, ours)** | `GET /api/v1/users/invite/sent?account_id&limit&cursor` | Paginated list of pending sent invitations, flat `InvitationSent` items (confirmed live, `invitations_sent_page.json`); no documented `total_count` on this route -- alarm on page count instead |
+| **Connection/relations count (v1, ours)** | `GET /api/v1/users/relations?account_id&limit&cursor` | Paginated list of the seat's own relations, flat `UserRelation` items (confirmed live, `relations_page.json`); no documented `total_count` here either |
+| **SSI (Social Selling Index)** | **No dedicated endpoint on either version.** Reachable only via the generic raw-data escape hatch | Whatever LinkedIn's own internal SSI endpoint returns, unparsed. Confirmed present in Unipile's own worked example (developer.unipile.com/docs/get-raw-data-example) and listed among the "Get raw data" capabilities on unipile.com's own LinkedIn feature pages. **Not a first-class, documented, stable field**, it is a pass-through to a LinkedIn-internal API that could change without notice |
 | **Restriction flag, pushed** | `account.locked` / `account.unlocked` webhook events (already named in the reliability file section 2.2's event catalogue) | The closest thing to a push-based restriction signal, complementing the pull-based `is_locked` field above |
 | **Restriction flag, pulled** | `is_locked` on the Account object (section above) | Boolean only; **no reason code is exposed on this field**. The reason, when Unipile itself imposed the lock, arrives separately as `detail` on an `api/account_restricted` error at link time (section 3.1) |
 
@@ -472,7 +480,7 @@ For the PRD. States are Unipile's own vocabulary (section 1.5) plus one state th
 
 | Signal | Alert | Latency target |
 |---|---|---|
-| `account.status.disconnected` / `CREDENTIALS` webhook | Page the seat owner with a reconnect link | Within minutes of the webhook, since v2 webhook retries are only 2 attempts at 2s/12s (already in the reliability file section (a)); do not rely on the webhook alone, poll account status hourly as a backstop |
+| `account.status.disconnected` / `CREDENTIALS` webhook | Page the seat owner with a reconnect link | Within minutes of the webhook -- v1 webhooks are unsigned (shared-secret header, decisions.md 2026-09-18 13:43) and carry no delivery guarantee we should lean on; do not rely on the webhook alone, poll account status hourly as a backstop |
 | `account.status.errored`, `reason: proxy` | Notify on-call, no page | Same business day |
 | `is_locked: true` / `api/account_restricted` | Page immediately, hard stop | Immediate |
 | Any checkpoint beyond 2FA/OTP appearing outside the initial connect flow | Page immediately | Immediate, 5-minute clock |
@@ -497,13 +505,14 @@ questions actually require, scoped to reads plus exactly one connect, no message
 
 1. **Connect the throwaway seat via Hosted Auth.** Record which checkpoint types actually appear (2FA, OTP,
    CAPTCHA, etc.) versus what the docs describe, and time the whole flow against the 5-minute intent window.
-2. **Read `GET /v2/accounts/{account_id}` immediately after connect.** Confirm the `status` is `running`
+2. **Read `GET /api/v1/accounts/{id}` immediately after connect.** Confirm every `sources[].status` reads `OK`
    without waiting for a webhook, per section 1.5's note that a new account is immediately operational.
 3. **Set the proxy country explicitly to `ae`** (or whatever country the throwaway seat's operator is
    actually in) and confirm via the dashboard or an IP-lookup tool that the assigned proxy matches.
-4. **Read pending invitations** (`GET .../users/me/relation-requests?type=sent`) and **relations**
-   (`GET .../users/me/relations`) on a freshly connected seat to confirm `total_count` is present and
-   sensible (should be near zero and the seat's real connection count respectively).
+4. **Read pending invitations** (`GET /api/v1/users/invite/sent?account_id`) and **relations**
+   (`GET /api/v1/users/relations?account_id`) on a freshly connected seat -- confirmed live (run 30) neither
+   route carries a documented `total_count`; confirm the page itself looks sensible (near zero pending, the
+   seat's real connection count in relations) instead.
 5. **Attempt the SSI raw-data call** (section 5) and confirm it returns data, confirming the escape hatch
    actually works rather than just being present in the docs.
 6. **Read the dashboard's Rate Limits page** and record the actual per-method numbers for LinkedIn, since

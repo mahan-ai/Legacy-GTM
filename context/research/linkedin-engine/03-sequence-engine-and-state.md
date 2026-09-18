@@ -308,8 +308,9 @@ matching nothing. Confirm against a live response before copying the join.
 ## (b) Unipile, step by step, with sources
 
 All URLs read **2026-09-17**. `updatedAt` is quoted where ReadMe exposes it. v1 paths are prefixed
-`/api/v1`; v2 paths are `/v2/{account_id}/...` and are listed where they differ, because the choice
-of version changes the design (see open question 2).
+`/api/v1`; v2 paths are `/v2/{account_id}/...` and are listed where they differ. **Settled 2026-09-18
+(decisions.md 13:43): we are a v1 tenant, v2 is a separate beta API our key cannot reach (401).** v2
+rows below are kept for comparison only, marked **(v2 - not ours)**.
 
 ### (b.1) Send the invitation, with and without a note
 
@@ -318,15 +319,15 @@ of version changes the design (see open question 2).
 | Endpoint (v1) | `POST /api/v1/users/invite`, body `{ account_id, provider_id, message?, user_email? }` | `developer.unipile.com/docs/invite-users.md`; `reference/userscontroller_adduserbyidentifier.md`, updatedAt 2026-04-28 |
 | Note length limit | **`message` maxLength 300**, described "An optional message to go with the invitation (max 300 chars)" | same OpenAPI |
 | No-note variant | **omit `message` entirely.** The SDK sample sends only `account_id` and `provider_id` | same |
-| Success response | `200 { object: "UserInvitationSent", invitation_id, usage? }` | same |
+| Success response | **Confirmed live (run 2026-09-18-wpu3b-30): HTTP 201**, not 200, `{ object: "UserInvitationSent", invitation_id }` -- no `usage` field on this first send (`invite_ok_with_note.json`) | same; contract diff, run 30 |
 | **`usage`** | "A percentage of query usage based on the limit set by the provider. **Triggers only on passing a new landing (50, 75, 90, 95)**." | same. **New to our files** |
 | Over-length note | `400 errors/too_many_characters`, "The provided content exceeds the character limit" | same |
 | Already connected | `422 errors/already_connected` | same, plus openclaw `errors.ts` |
 | Already invited | `422 errors/cannot_resend_yet` (a pending invite exists), and/or `errors/already_invited_recently`, `errors/cannot_resend_within_24hrs` | same |
 | Weekly ceiling reached | **Not documented which type.** `errors/limit_exceeded` is the quota type in the same enum and is what openclaw maps to "usually daily/weekly quota, back off and retry tomorrow" | OpenAPI enum + openclaw `errors.ts` |
 | "Email required" case | v1 has `user_email`, "The email address of the user when it's required (Linkedin specific)". **The error returned when it is required and absent is not documented.** The route's own enum makes `errors/cannot_invite_attendee` the likeliest candidate | same OpenAPI; `withone.ai` mirror of the same schema shows a worked "LinkedIn invite where email is required" curl |
-| Endpoint (v2) | `POST /v2/{account_id}/users/me/relation-requests`, body `{ user_id, message? }`. `provider_id` renamed `user_id`; **`user_email` removed "as it is not applicable in all cases"** | `developer.unipile.com/v2.0/docs/migration-users-api.md` |
-| Vendor limit prose (v2 guide) | "For a Basic free account, you should be able to send approximately 150 invitations per week... only 5 invitations with custom messages are allowed per month. For a Premium paid account, you should be able to send from 200 to 250 invitations per week, without any limitations on custom messages." | `v2.0/docs/linkedin-manage-invitations.md` |
+| Endpoint (v2, not ours) | `POST /v2/{account_id}/users/me/relation-requests`, body `{ user_id, message? }`. `provider_id` renamed `user_id`; **`user_email` removed "as it is not applicable in all cases"** | `developer.unipile.com/v2.0/docs/migration-users-api.md` |
+| Vendor limit prose (v2 guide, not ours; directional only) | "For a Basic free account, you should be able to send approximately 150 invitations per week... only 5 invitations with custom messages are allowed per month. For a Premium paid account, you should be able to send from 200 to 250 invitations per week, without any limitations on custom messages." | `v2.0/docs/linkedin-manage-invitations.md` |
 
 Our longest note is 148 characters (`li/mentorship/L4/Owner/note`), so the 300 cap is not binding and
 the copy doc's own 280 rule is stricter than the platform. **The `user_email` removal in v2 is a real
@@ -419,7 +420,7 @@ or list of relations every day at same hour...)" as a documented **cause of Link
 | Behaviour | "If the chat does not exist, it will be created, synced, and returned. If the user was not an attendee yet, it will be synced" | `docs/send-messages.md` |
 | Precondition | "With Linkedin, unless InMail, **you can start new chats only with your Relations**" | same |
 | Send in an existing chat (v1) | `POST /api/v1/chats/{chat_id}/messages`, field `text` | same. "If you have the choice, **always prefer the usage of `chat_id`**" |
-| v2 | start: `POST /v2/{account_id}/inboxes/{inbox_id}/chats` with `inbox_id: "CLASSIC_PRIMARY"`, body `{ users_ids: [...], text }`. Send: `POST /v2/{account_id}/chats/{chat_id}/messages/send` | `v2.0/docs/linkedin-send-messages.md` |
+| v2 (not ours) | start: `POST /v2/{account_id}/inboxes/{inbox_id}/chats` with `inbox_id: "CLASSIC_PRIMARY"`, body `{ users_ids: [...], text }`. Send: `POST /v2/{account_id}/chats/{chat_id}/messages/send` | `v2.0/docs/linkedin-send-messages.md` |
 | **One chat per person** | "LinkedIn generally allows only one individual chat per user... **starting a chat with a user who already has an existing conversation will add a new message to that ongoing chat, rather than creating a new conversation**" | same v2 page |
 | Message length | **Not documented.** Unipile publishes no character number for LinkedIn messages; the failure modes are `400 errors/too_many_characters` and `422 errors/invalid_message`. openclaw's schema caps at 8000 and notes "InMail bodies are further capped at ~2000 chars by LinkedIn", which is third-party | OpenAPI enums; openclaw `src/tools/messaging.ts` |
 | Pacing | "ensure intervals of **at least 10-20 seconds** between messages to align with natural conversation patterns" | `v2.0/docs/linkedin-send-messages.md` |
@@ -440,7 +441,7 @@ no length rule binds.
 | Our own sends come back too | "Sent messages are included in message_received, they can be sent by the connected user from another device or from API. **You can compare `account_info.user_id` with `sender.attendee_provider_id` to know if linked Unipile account is the sender or not**" | same |
 | Payload | `account_id`, `account_info{type, feature, user_id}`, `event`, `chat_id`, `timestamp`, `message_id`, `message`, `sender{attendee_id, attendee_name, attendee_provider_id, attendee_profile_url}`, `attendees[]`, `attachments[]` | same |
 | Gap behaviour | "You will not receive webhooks for old messages upon account connection. However, in the case of reconnection, you will receive messages that arrived during the disconnection period" | same |
-| v2 | event **`message.new`**, "Occurs when a new message is upserted (received or sent) in a chat. Payload is a Message object" | `v2.0/reference/event-types-1.md` |
+| v2 (not ours) | event **`message.new`**, "Occurs when a new message is upserted (received or sent) in a chat. Payload is a Message object" | `v2.0/reference/event-types-1.md` |
 | Poll by cursor | `GET /api/v1/messages?account_id=&after=<ISO8601 UTC>&sender_id=&limit=&cursor=`. `after` is documented "A filter to target items created after the datetime (exclusive). Must be an ISO 8601 UTC datetime (YYYY-MM-DDTHH:MM:SS.sssZ)" | `reference/messagescontroller_listallmessages.md` |
 | Poll chats | `GET /api/v1/chats?account_id=&after=&unread=&limit=` (limit 1 to 250) | `reference/chatscontroller_listallchats.md` |
 | **Theirs vs ours** | Message object field **`is_sender`**: "Boolean telling if the message sender is the account's user or someone else" | `docs/message-payload.md` |
@@ -459,7 +460,7 @@ the equivalent is `account_info.user_id !== sender.attendee_provider_id`.
 | Fact | Value | Source |
 |---|---|---|
 | v1 | `DELETE /api/v1/users/invite/sent/{invitation_id}`; SDK `users.cancelInvitationSent({account_id, invitation_id})` | `reference/userscontroller_cancelinvitation.md`; `v2.0/docs/migration-users-api.md` names the v1 path |
-| v2 | `POST /v2/{account_id}/users/me/relation-requests/{request_id}/cancel` | `v2.0/docs/linkedin-manage-invitations.md` |
+| v2 (not ours) | `POST /v2/{account_id}/users/me/relation-requests/{request_id}/cancel` | `v2.0/docs/linkedin-manage-invitations.md` |
 | Input | the `invitation_id` from the send response, or `items[].id` from `invite/sent` | as above |
 | Policy | **None published, by anyone.** Prior-art open question 7: every open-source withdrawal project found is a browser DOM clicker that withdraws everything with no age rule | `../unipile-prior-art-2026-09-17.md` §(g) |
 | The cost | LinkedIn's own rule: after withdrawing you cannot re-invite that person for up to three weeks, and withdrawing does not lift an existing restriction | LinkedIn help, via the prior-art governor table |
@@ -715,7 +716,7 @@ the seconds between.
 | 5 | **`do_not_contact`** | the Attio checkbox, checked at fill and again at tick | never send; `Never sent` if no touch has happened |
 | 6 | **Bounce equivalents** | `errors/resource_not_found` / 404 on the profile, `errors/blocked_recipient`, `errors/user_unreachable`, `errors/invalid_recipient`, `errors/resource_access_restricted`, `errors/cannot_invite_attendee`, and `errors/no_connection_with_recipient` **after** a claimed accept | terminate the lead, never retry. `no_connection_with_recipient` additionally means the accept detection was wrong: revert to `invite_sent` once, then terminate |
 | 7 | **Copy failure** | `400 errors/too_many_characters`, `422 errors/invalid_message` | halt the **campaign**, not the lead. Every lead would hit it |
-| 8 | **Seat halt** | `checkpoint`, `account_restricted`, `account_disconnected`, the v2 `account.status.disconnected` / `.errored` webhook, or repeated 429 | halt that seat's lane, page a human, **no automatic retry ever**. Non-terminal leads to `paused_seat_halted` / Attio `Paused`, `next_due_at` frozen |
+| 8 | **Seat halt** | `checkpoint`, `account_restricted`, `account_disconnected`, the `account.status.disconnected` / `.errored` webhook (v1, unsigned), or repeated 429 | halt that seat's lane, page a human, **no automatic retry ever**. Non-terminal leads to `paused_seat_halted` / Attio `Paused`, `next_due_at` frozen |
 | 9 | **Quota** | `errors/limit_exceeded`, or `usage >= 90` on an invite response | stop the seat's invitations for the rest of the rolling window. A calendar event, not a retry, per Unipile's own outreach guide |
 
 ### (c.7) Exclusivity, which is already law in the planner
@@ -841,12 +842,13 @@ do not accumulate"), and nothing retries.
    stated ceiling with no observed p50 behind it. Instrument it from day one: store
    `relation_created_at` alongside `accept_detected_at` for the first 200 accepts and publish the
    distribution. Until then no due-step computation may depend on the webhook.
-2. **v1 or v2?** v1 has `user_email` on the invite and `GET /users/invite/sent`. v2 removes both,
-   renames `provider_id` to `user_id`, moves `account_id` into the path, replaces `InvitationSent`
-   with `RelationRequest`, switches that listing's pagination to `offset`, and **drops the webhook
-   method from its own accept-detection guide** while keeping `relation.new` in the event reference.
-   Decide before the adapter is written; the state machine is identical either way but the reconciler
-   is not.
+2. ~~v1 or v2?~~ **Answered (decisions.md 2026-09-18 13:43): v1.** Live probes (WPU3b) proved v2
+   unreachable with our key (401 `api/invalid_credentials`); every account-in-path route on our DSN
+   404s. We keep `user_email` on the invite (though its error path stays undocumented) and
+   `GET /users/invite/sent`, `provider_id`, `account_id` as a query/body param never a path segment,
+   `InvitationSent` not `RelationRequest`, cursor pagination on that listing (confirmed live, a string
+   cursor), and the webhook method the v1 guide still documents. The state machine this section built
+   is unaffected either way; only the transport and reconciler needed the rewrite (WPU3c).
 3. **Unipile's pages disagree with each other on free-account invitation limits** (v2 manage-invitations
    vs v2 provider-limits, both read 2026-09-17). Our seats are paid so nothing binds, but it argues
    against ever sourcing a governor number from one page.

@@ -13,11 +13,30 @@ cooldown and the "poll, do not trust the webhook" consensus). This file does not
 adds the endpoint-level detail neither file went into: exact parameters, exact payload shapes, and the join
 keys that connect an invitation to a relation to a chat.
 
+**Superseded, 2026-09-18 (`context/process/decisions.md` 13:43, 14:23).** This file was written against
+Unipile v2. Live probes (WPU3b, runs 2026-09-18-wpu3b-30 and -32) proved we cannot reach v2 at all — our
+key gets `401 api/invalid_credentials` there — and are, and always were, a **v1 tenant**
+(`UNIPILE_DSN + /api/v1`, `X-API-KEY` header, `account_id` as a query param on GET/DELETE and a body field
+on POST). Each `§1.x`/`§2.x` heading below is marked **(v2 — not ours)** where it described the
+unreachable API; a **"Confirmed live, v1"** callout immediately under it gives the real v1 shape, sourced
+from the 25 sanitised fixtures in `tools/linkedin/fixtures/unipile/real/`. The v1 items in every list below
+are **flat** — there is no nested `user` object on a v1 `UserRelation`, `InvitationSent` or webhook payload,
+unlike the v2 shapes this file originally documented. The poll-cadence and detection-lag analysis (§5, §6)
+was written from the vendor-documented behavioural rules, which apply to v1 as stated, and stands unchanged.
+
 ---
 
 ## 1. Accept detection: every endpoint and webhook
 
-### 1.1 List relations - `GET /v2/{account_id}/users/{user_id}/relations`
+### 1.1 List relations - `GET /v2/{account_id}/users/{user_id}/relations` (v2 - not ours)
+
+**Confirmed live, v1 (2026-09-18, run 30, fixture `relations_page.json`):**
+`GET /api/v1/users/relations?account_id&limit&cursor` answers `{object: "UserRelationsList", items,
+cursor}`. Every item is a **flat** `UserRelation` -- `connection_urn`, `created_at` (a number),
+`first_name`, `last_name`, `member_id`, `member_urn`, `headline`, `public_identifier`,
+`public_profile_url`, `profile_picture_url` -- there is no nested `user` object. `member_urn` is
+present (Q14 answered). `cursor` is a non-null string on this page (contract diff against WPU3's
+inferred fixture, run 30: blocker, `body.cursor` was assumed `NoneType`).
 
 Source: https://developer.unipile.com/v2.0/reference/getuserrelations,
 https://developer.unipile.com/v2.0/docs/linkedin-fetch-users-profiles. Read 2026-09-17.
@@ -33,8 +52,9 @@ https://developer.unipile.com/v2.0/docs/linkedin-fetch-users-profiles. Read 2026
   returns the same shape under `UserRelationsList` / `UserRelation`, and additionally exposes `member_id`,
   `member_urn`, `connection_urn` and `profile_picture_url` on each item (per the schema fragment surfaced at
   `cdn.jsdelivr.net/npm/relay-code-pi@0.6.0/skills/unipile-api/users/list-all-relations.md`, mirroring the v1
-  reference page). v2's `UserRelation` does not expose `member_urn` in the reference response shown; **not
-  confirmed whether v2 still returns it** - treat as not documented until read live in section 6.
+  reference page). v2's `UserRelation` does not expose `member_urn` in the reference response shown, but
+  this is now moot: v2 is unreachable with our key, and the "Confirmed live, v1" callout above already
+  settles Q14 on the version we actually run -- `member_urn` is present.
 - **Rate advice, "4 calls per hour":** https://developer.unipile.com/v2.0/docs/provider-limits-and-restrictions
   (updatedAt 2026-08-05): *"batches of 500, with a limit on the number of calls per hour, for example, a
   maximum of 4 calls per hour, depending on the account. This may result in disconnection for some
@@ -44,7 +64,16 @@ https://developer.unipile.com/v2.0/docs/linkedin-fetch-users-profiles. Read 2026
 - **No `status` field on the response.** A `UserRelation` is a confirmed, bidirectional connection. There is
   no partial or pending state here - pending sits only in the relation-requests list (1.2).
 
-### 1.2 List sent invitations - `GET /v2/{account_id}/users/me/relation-requests?type=sent`
+### 1.2 List sent invitations - `GET /v2/{account_id}/users/me/relation-requests?type=sent` (v2 - not ours)
+
+**Confirmed live, v1 (2026-09-18, run 30, fixture `invitations_sent_page.json`):**
+`GET /api/v1/users/invite/sent?account_id&limit&cursor` answers `{object: "InvitationList", items,
+cursor}`. Every item is a **flat** `InvitationSent` -- `id`, `date`, `parsed_datetime`,
+`invitation_text`, `invited_user`, `invited_user_id`, `invited_user_public_id`,
+`invited_user_profile_picture_url`, `invited_user_description` -- no nested `user` object, and no
+status field, matching the "pending only" behaviour this section already documents. The page
+**does carry a `cursor`** (a base64 string, e.g. `eyJsaW1pdCI6MTAwLCJjdXJzb3IiOjQzfQ==`) --
+PRD Q7 answered yes.
 
 Source: https://developer.unipile.com/v2.0/reference/getrelationrequestslist,
 https://developer.unipile.com/v2.0/docs/linkedin-manage-invitations. Read 2026-09-17.
@@ -66,8 +95,9 @@ https://developer.unipile.com/v2.0/docs/linkedin-manage-invitations. Read 2026-0
   accept from reject from withdrawal from expiry. Unipile's own guide names this limitation directly (see
   1.4). Confirming *acceptance* specifically requires either a `relation.new` webhook/list-relations diff, or
   a profile fetch showing `network_distance: FIRST_DEGREE` (1.3).
-- **`POST /v2/{account_id}/users/me/relation-requests`** (`createRelationRequest`, same reference page) is
-  the send call: body `user_id` (provider-internal id, required). **No idempotency key or field is
+- **`POST /v2/{account_id}/users/me/relation-requests`** (v2, not ours; `createRelationRequest`, same
+  reference page) is the send call: body `user_id` (provider-internal id, required). Our v1 send is
+  `POST /api/v1/users/invite`, section 1.2's callout. **No idempotency key or field is
   documented anywhere on this endpoint or its v1 equivalent** - confirmed by re-reading the full request and
   response schema; nothing resembling `Idempotency-Key` appears. Sending the same request twice is not
   documented to be deduplicated by Unipile. Not documented, would need live verification (see section 6,
@@ -75,13 +105,22 @@ https://developer.unipile.com/v2.0/docs/linkedin-manage-invitations. Read 2026-0
 
 ### 1.3 Get a user profile - the `network_distance` field
 
+**Confirmed live, v1 (2026-09-18, run 30, fixture `profile_recipient_a.json`):**
+`GET /api/v1/users/{identifier}?account_id&notify` answers a `UserProfile` matching the worked
+example below field-for-field, plus live-only fields `primary_locale`, `is_open_profile`,
+`is_premium`, `is_influencer`, `is_creator`, `is_verified`, `websites`, `location`,
+`contact_info`, `connected_at`, `profile_picture_url(_large)`, `background_picture_url`,
+`pronoun`, `shared_connections_count` (41 contract diffs recorded against WPU3's inferred
+fixture, run 30 -- all additive, none a blocker). `member_urn` is present (Q14 answered) and
+`network_distance` reads `FIRST_DEGREE` once connected, as documented below.
+
 Source: https://developer.unipile.com/docs/retrieving-users, https://developer.unipile.com/docs/invite-users,
 https://developer.unipile.com/reference/userscontroller_getprofilebyidentifier,
 https://developer.unipile.com/v2.0/reference/getuserprofile. Read 2026-09-17.
 
-- `GET /v1/users/{identifier}` (v1) or `GET /v2/{account_id}/users/{user_id}` (v2). `identifier`/`user_id`
-  can be **either** the provider's internal id (`ACoAAA...`) or the provider's public id (the LinkedIn URL
-  slug, e.g. `satyanadella`).
+- `GET /v1/users/{identifier}` (v1, ours) or `GET /v2/{account_id}/users/{user_id}` (v2, not ours).
+  `identifier`/`user_id` can be **either** the provider's internal id (`ACoAAA...`) or the provider's public
+  id (the LinkedIn URL slug, e.g. `satyanadella`).
 - Worked example straight from the docs (`retrieving-users`, `invite-users`):
 
   ```json
@@ -116,7 +155,7 @@ https://developer.unipile.com/v2.0/reference/getuserprofile. Read 2026-09-17.
   relation request), and it is the same endpoint a reconciler would call to confirm a specific person's
   status when the relations list and the webhook disagree.
 
-### 1.4 The `relation.new` webhook
+### 1.4 The `relation.new` webhook (v2 event name - not ours; v1 name below)
 
 Source: https://developer.unipile.com/v2.0/reference/event-types-1,
 https://developer.unipile.com/docs/detecting-accepted-invitations,
@@ -174,7 +213,12 @@ https://developer.unipile.com/v2.0/reference/createwebhookendpoint. Read 2026-09
 
 ## 2. Reply detection: every endpoint and webhook
 
-### 2.1 List chats - `GET /v2/{account_id}/chats` (v2) / `GET /v1/chats` (v1)
+### 2.1 List chats - `GET /api/v1/chats?account_id&limit&cursor&after` (v1; v2 path not ours)
+
+**Confirmed live, v1 (2026-09-18, run 30, fixture `chats_list.json`):** matches the inferred shape
+on every checked path (`probe:shape_confirmed`). Note (`tools/linkedin/CLAUDE.md`): **`/chats`
+does not validate `account_id`** -- an unknown id still 200s with an empty list, so seat presence
+must be confirmed via `GET /accounts/{id}`, never inferred from an empty chats page.
 
 Source: https://developer.unipile.com/reference/chatscontroller_listallchats,
 https://developer.unipile.com/v2.0/docs/retrieve-chats-messages,
@@ -193,7 +237,14 @@ https://developer.unipile.com/v2.0/docs/linkedin-retrieve-chats-messages. Read 2
   is a real trap if a seat is ever moved onto Recruiter or Sales Navigator - the pacer's polling loop has to
   branch on account product, not assume one pagination style.
 
-### 2.2 List messages in a chat - `GET /v2/{account_id}/chats/{chat_id}/messages`
+### 2.2 List messages in a chat - `GET /api/v1/chats/{chat_id}/messages?limit&cursor` (v1; v2 path not ours)
+
+**Confirmed live, v1 (2026-09-18, run 30, fixture `chat_messages_page.json`):** `is_sender` is an
+**int** (`0`/`1`), not a boolean (contract diff, run 30: blocker, `body.items[].is_sender` assumed
+`bool`, real `int`). Items also carry `seen`, `delivered`, `edited`, `hidden`, `deleted`, `is_event`
+as the same 0/1 int convention, `sender_id`, `attendee_distance`, `chat_provider_id`,
+`sender_attendee_id`, `provider_id`, `message_type`, `attendee_type`, `id`, `timestamp`, `text`,
+`original`, `reactions`, `attachments` -- flat, no nested objects beyond `seen_by`.
 
 Source: https://developer.unipile.com/v2.0/reference/getmessageslist,
 https://developer.unipile.com/reference/messagescontroller_listallmessages,
@@ -204,10 +255,12 @@ https://developer.unipile.com/v2.0/docs/retrieve-chats-messages. Read 2026-09-17
   or filter with `after: <last-seen-timestamp>` for a lighter poll that does not need cursor state at all.
 - **Messages are returned most-recent-first**, per the endpoint description - reconciliation code that wants
   chronological order has to reverse the page or paginate deliberately.
-- Response `Message` object, required fields per the v2 schema: `object: "Message"`, `id`, `text`,
+- Response `Message` object, fields per the v2 schema: `object: "Message"`, `id`, `text`,
   `sender_id`, `chat_id`, `timestamp` (ISO 8601 UTC), `is_sender` (bool - **is the account owner the sender of
   this message**), `is_hidden`, `is_seen`, `is_delivered`, `is_deleted`, `is_edited`, `is_pinned`, `is_event`,
-  `is_mentionned`, `reactions_counter`, `provider`, `attachments`, `hyperlinks`.
+  `is_mentionned`, `reactions_counter`, `provider`, `attachments`, `hyperlinks`. **On the v1 route we
+  actually run, `is_sender` (and `seen`/`delivered`/`edited`/`hidden`/`deleted`/`is_event`) come back as an
+  int (`0`/`1`), not a bool** -- confirmed live, see the 2.2 callout above.
 - **`sender_id` is the provider-internal id**, per `docs/users-overview`: *"A Provider internal ID, which is
   the ID used internally by the provider to identify the user and used in Unipile to reference attendees of
   resources. For exemple in Message object."* This means `Message.sender_id` and `Chat.attendee_provider_id`
@@ -217,7 +270,7 @@ https://developer.unipile.com/v2.0/docs/retrieve-chats-messages. Read 2026-09-17
   `MessageList`/`Message` shape with `message_id`, `provider_id`, `sender_id`, `text`, `attachments`; filters
   by `sender_id` and `account_id`; same cursor/before/after/limit parameters.
 
-### 2.3 The `message.new` / `message_received` webhook
+### 2.3 The `message.new` (v2, not ours) / `message_received` (v1) webhook
 
 Source: https://developer.unipile.com/docs/new-messages-webhook,
 https://developer.unipile.com/v2.0/reference/event-types-1,
@@ -271,7 +324,7 @@ https://developer.unipile.com/v2.0/docs/retrieve-chats-messages. Read 2026-09-17
   (v1) and `chat_id`/`text` (v2, on the Message object). No follow-up call is required just to read what was
   said.
 
-### 2.4 Read receipts
+### 2.4 Read receipts (v2 event names below; not confirmed on v1, see open question)
 
 Source: https://developer.unipile.com/v2.0/reference/event-types-1,
 https://developer.unipile.com/v2.0/docs/mark-as-read,
@@ -284,8 +337,9 @@ https://developer.unipile.com/docs/message-payload. Read 2026-09-17.
 - v1 also exposes a `seen_by` field directly on the message payload (`docs/message-payload`): *"List of
   message read receipts. The key is the provider's user id, and the value can be a boolean telling if the
   message has been seen/read by this user, or a timestamp telling when it was seen/read."*
-- **Marking messages read is a separate write call**, `POST /v2/{account_id}/chats/{chat_id}/messages/{message_id}/read`
-  (`readMessage`). It does not happen automatically when we read a message via the API - Unipile's own
+- **Marking messages read is a separate write call (v2, not ours)**, `POST /v2/{account_id}/chats/{chat_id}/messages/{message_id}/read`
+  (`readMessage`). Not re-verified on v1 -- see open question in section 2.4's heading. It
+  does not happen automatically when we read a message via the API - Unipile's own
   recommendation: *"When marking a chat as read, also mark all unread messages within it as read to maintain
   consistent, expected behavior... It's not automatically done."* Chat-level read state is a separate
   `PATCH` (Update a Chat, `read_status: true`), and it drives `unread_count`/`is_unread` on the Chat object.
@@ -323,6 +377,9 @@ https://developer.unipile.com/docs/message-payload. Read 2026-09-17.
 
 ## 3. The webhook transport: ack, retries, signature, and the delivery log
 
+**We run v1.** Everything under "v1" below is our transport; "v2" rows are kept only because they
+were read as comparison points before the tenant was confirmed (decisions.md 2026-09-18 13:43).
+
 Source: https://developer.unipile.com/docs/webhooks-2 (v1, "Updated about 1 year ago" per page footer, read
 2026-09-17), https://developer.unipile.com/v2.0/docs/configure-a-webhook (re-fetched live 2026-09-17),
 https://developer.unipile.com/v2.0/reference/listwebhookconversations,
@@ -346,14 +403,14 @@ https://developer.unipile.com/v2.0/reference/createwebhookendpoint. Read 2026-09
   `created_at`, `account_id`, `account_provider`, `account_name`, `application_id`,
   `application_production`, `type`, `payload`. **`id` is the field to dedupe on** for duplicate deliveries
   (section 5.4).
-- **Webhook Conversations are programmatically readable, not only dashboard-visible.** This refines what
-  `unipile-reliability-2026-09-17.md` said (dashboard-only). There is a real v2 endpoint,
-  `GET /v2/webhooks/conversations/` (`listWebhookConversations`), filterable by `endpoint_id` (required) and
+- **Webhook Conversations is a v2-only endpoint, confirmed unreachable.** `GET /v2/webhooks/conversations/`
+  (`listWebhookConversations`) is real and documented -- filterable by `endpoint_id` (required) and
   `event_id`, returning `http_status`, `response_body`, `first_attempt` (bool), `created_at`, `event_type`
-  per delivery attempt. **What it does not have is a resend/replay action** - no endpoint to re-trigger a
-  past delivery was found anywhere in the reference or guides. So we can query "did event X reach us and
-  with what status," which is enough to measure webhook loss (section 5.3), but we cannot ask Unipile to
-  redeliver a missed event; a missed event has to be recovered by our own poll.
+  per delivery attempt -- but it lives on the API we cannot reach. Confirmed live: `GET /webhooks` (the
+  nearest v1 route) 404s when asked for `/webhooks/conversations/` on our DSN (fixture
+  `webhook_conversations_404.json`). **v1 has no webhook delivery-log endpoint of any kind**, with or
+  without a resend/replay action, so we cannot query "did event X reach us and with what status" at all; a
+  missed event is recovered by our own poll or not at all (invariant I16).
 - **v2's full `trigger_events` enum** (from `createWebhookEndpoint`'s request schema, 39 values): the account
   lifecycle (`account.status.disconnected/running/errored/degraded/partial`, `account.locked/unlocked`,
   `account.add/reconnect/remove`, `account.initial_sync.running/failed/completed`), messaging
@@ -378,7 +435,7 @@ https://developer.unipile.com/docs/retrieving-users. Read 2026-09-17.
 |---|---|---|---|
 | **Provider internal id** (`provider_id`, `sender_id`, `attendee_provider_id`, relation `user.id`) | LinkedIn's own internal id for the member, format `ACoAAA...` (Classic) or `ADoAAA...` (newer). *"the ID used internally by the provider to identify the user and used in Unipile to reference attendees of resources"* | `UserProfile.provider_id`, `Message.sender_id`, `Chat.attendee_provider_id`, `RelationRequest.user.id`, `UserRelation.user.id` | **Yes, within one LinkedIn product.** This is the join key. |
 | **Provider public id** (`public_identifier`) | The vanity URL slug, e.g. `satyanadella` from `linkedin.com/in/satyanadella` | `UserProfile.public_identifier`, `RelationRequest.user.public_identifier` | Stable while the person keeps that vanity URL, but LinkedIn users can change it. Not safe as a long-term key. |
-| **Member URN** (`member_urn`) | A legacy numeric LinkedIn member id, e.g. `19186432` | `UserProfile.member_urn` (v1 confirmed; v2 not confirmed, see 1.1) | Numeric, provider-wide, not confirmed present on every object. |
+| **Member URN** (`member_urn`) | A legacy numeric LinkedIn member id, e.g. `19186432` | `UserProfile.member_urn` and `UserRelation.member_urn` -- **confirmed present live on v1** (run 2026-09-18-wpu3b-30, `profile_recipient_a.json`, `relations_page.json`); v2 was never confirmed and is now moot (unreachable, 401) | Numeric, provider-wide, not confirmed present on every object. |
 | **Unipile id** | A separate internal Unipile id used to reference "attendees of resources" per `users-overview` | Not directly observed on the objects pulled in this research; documented as existing but not surfaced on `Message`/`Chat` in the schemas read | Not confirmed where this appears distinct from the provider id in practice. |
 | **Per-product provider ids** | `users-overview`: *"Each user has a multiple fixed provider ID for Classic, Recruiter and Sales Navigator, they start differently and you need to convert it with get profile route using the right `api` parameter"* | n/a | **Not stable across products.** A seat on Classic and a seat on Recruiter see different ids for the same human. Irrelevant to us unless we ever run Recruiter/Sales Navigator. |
 
@@ -479,13 +536,13 @@ https://developer.unipile.com/docs/retrieving-users. Read 2026-09-17.
   published (open question, both prior files).
 - **Webhook loss rate = (accepts confirmed only by poll) / (all accepts confirmed).** An accept that the poll
   finds but no `relation.new` ever arrived for, within a generous window (say, 24 hours past the poll's own
-  confirmation), is a lost or absent webhook. Cross-check the count against
-  `GET /v2/webhooks/conversations/?event_id=...` (section 3) when available, to distinguish "Unipile never
-  sent it" from "Unipile sent it and our endpoint failed to ack it" (the latter shows up as a non-2xx
-  `http_status` in that list).
+  confirmation), is a lost or absent webhook. **Cannot be cross-checked against a delivery log on v1** --
+  `GET /webhooks/conversations/?event_id=...` is v2-only and confirmed 404 on our DSN (section 3) -- so
+  "Unipile never sent it" and "Unipile sent it and our endpoint failed to ack it" are indistinguishable from
+  our side; the poll being the source of truth (invariant I16) is what makes that gap survivable.
 - **Log every webhook delivery attempt we receive, successful or not**, with its `event.id`, `type`,
-  `account_id`, our own processing outcome, and processing latency. This is the dataset that answers "is the
-  ack window (5s on v2) actually enough for us" before it becomes an outage.
+  `account_id`, our own processing outcome, and processing latency. This is the dataset that answers "is our
+  v1 ack window actually enough for us" before it becomes an outage.
 
 ### 5.6 Webhook before the poll, or after
 
@@ -587,11 +644,11 @@ hard rules apply: a throwaway account only, no real prospect ever receives a mes
 | 1 | Send a **no-note** invitation from the throwaway seat to a second account we control. Accept it at a logged wall-clock time. | Baseline `relation.new` lag measurement starts (open question: is v2's lag anywhere near v1's documented 8-hour ceiling). |
 | 1 | Send a **note-carrying** invitation to a third controlled account. Accept it, and separately have the recipient reply to the note **without** accepting. | Confirms whether `message.new` really fires immediately on accept, and reproduces Unipile's own documented trap (a reply-without-accept still creates a chat). |
 | 1-7 | Repeat the no-note accept test at three different times of day, three different days. | Builds a real p50/p95 for `relation.new` lag - the single most-cited missing number in both prior files. |
-| 1 | Call `GET /v2/{account_id}/users/{user_id}/relations` and separately `GET /v1/users/relations` for the same account. Diff the fields returned. | Settles whether `member_urn` is actually present on the v2 response (section 1.1's open item). |
+| 1 | ~~Call the v2 and v1 relations endpoints and diff the fields.~~ | **Answered (run 2026-09-18-wpu3b-30):** `member_urn` is present on the real v1 response; v2 is unreachable with our key (401), so no diff is possible or needed (section 1.1's callout). |
 | 2 | Send the identical relation request twice in immediate succession with the same `user_id`. | Settles whether Unipile silently dedupes at-most-once or actually sends two invitations (section 1.2, no idempotency key documented). |
 | 2 | Force a `429`/`too_many_requests` by polling relations faster than 4/hour for one seat, deliberately, on the throwaway account only. | Confirms the real threshold and whether it produces a disconnection warning, as the docs claim it can. |
-| 3 | Register a webhook endpoint, subscribe to `relation.new` and `message.new`, then return `500` from the endpoint for 60 seconds before recovering. | Re-confirms the 2-retry / 2s+12s ladder live (already reconfirmed via docs today, but a live test is the only way to see actual wall-clock retry timing, not just documented intent). |
-| 3 | Query `GET /v2/webhooks/conversations/?endpoint_id=...` after the above test. | Confirms the delivery log actually reflects the failed attempts with their `http_status`, and that filtering by `event_id` works as documented. |
+| 3 | Register a v1 webhook endpoint, subscribe to `relation.new` and `message.new`, then return `500` from the endpoint for 60 seconds before recovering. | Times our actual v1 retry ladder live (the v1 reference page says 30s ack / 5 retries; the 2-retry/2s+12s number is v2, not ours) -- still not run, no webhook is registered yet (WPU3c/WPU11). |
+| 3 | ~~Query `GET /v2/webhooks/conversations/?endpoint_id=...` after the above test.~~ | **Not possible on v1** -- confirmed 404 (fixture `webhook_conversations_404.json`); v1 has no delivery-log endpoint, so wall-clock timing from the test above is the only evidence we get. |
 | 4 | Have the human (Luka or Mahan, on a **non-production, throwaway** seat only) send a connection request manually from the LinkedIn app while the API is also live on the same account. | Confirms the 6.3 mitigation actually works: the manually-sent invite/message shows up in the same lists/webhooks, and our "not in our outbox" detection correctly flags it. |
 | 4 | Send a message from the API, then reply from the *other* controlled account, and check `is_sender`, `is_seen`, `is_delivered` at each step, plus a `message.receipt.read` event after opening it. | Confirms the reply-detection fields behave as documented, end to end. |
 | 5 | Withdraw a pending invitation, then immediately re-invite the same person. | Not covered by any endpoint here - checks the "3-week re-invite lockout" claim from the prior-art governor table against this specific detection surface (does the relation-request list, or a subsequent invite attempt, surface any error naming the lockout). |
@@ -602,12 +659,12 @@ hard rules apply: a throwaway account only, no real prospect ever receives a mes
 
 ## Open questions
 
-1. **What is v2's actual `relation.new` polling interval, and does the 8-hour ceiling still apply?** The v1
-   guide states it explicitly; the v2 guide silently omits it while keeping the event type. Not documented
-   anywhere found. Settled only by test day 1-7 above.
-2. **Is `member_urn` present on the v2 relations/profile response, or a v1-only field?** The v1 schema
-   fragment showed it; the v2 reference schema for `UserRelation` did not surface it in what was read. Needs
-   a live diff (test, day 1).
+1. **Does the 8-hour `relation.new` ceiling documented on v1 hold in practice?** v2's guide silently omits the
+   number while keeping the event type, but that is not our version. Not confirmed by a live measurement yet.
+   Settled only by test day 1-7 above.
+2. ~~Is `member_urn` present on the v2 relations/profile response, or a v1-only field?~~ **Answered (run
+   2026-09-18-wpu3b-30):** present on both the real v1 profile response and real v1 relation items (section
+   1.1's, 1.3's callouts). v2 was never confirmed and is now moot -- unreachable with our key.
 3. **Does sending the same relation request twice produce a documented conflict, or two invitations?** No
    idempotency key or documented dedupe behaviour was found on `createRelationRequest` in either version.
    Settled only by test day 2.
@@ -615,11 +672,13 @@ hard rules apply: a throwaway account only, no real prospect ever receives a mes
    from the provider internal id and the provider public id? It was never observed directly on a `Message`,
    `Chat`, or `UserRelation` object in any schema pulled for this file. Possibly an internal-only concept not
    exposed on these particular resources, but not confirmed either way.
-5. **Is there really no resend/replay action for a missed webhook delivery?** `GET /v2/webhooks/conversations/`
-   exists and is documented; no corresponding `POST .../resend` or similar was found in the reference
-   surface searched. If one exists but wasn't surfaced by this pass, it would materially change the section
-   6.1 recovery story (a replay call would recover exact lost events instead of relying purely on the next
-   poll cycle).
+5. **Is there really no resend/replay action for a missed webhook delivery?** No corresponding `POST
+   .../resend` or similar was found in the reference surface searched, on either version. On v1, the
+   question is moot beyond that: there is no delivery-log endpoint at all (confirmed 404,
+   `webhook_conversations_404.json`), so even measuring a loss is unavailable, let alone replaying one. If a
+   resend action exists but wasn't surfaced by this pass, it would materially change the section 6.1
+   recovery story (a replay call would recover exact lost events instead of relying purely on the next poll
+   cycle).
 6. **What happens to the sent-invitations list entry when an invitation is withdrawn by us, versus rejected
    by the recipient, versus simply expiring?** All three, per the documented behaviour, just make the entry
    disappear from the "pending" list identically. Whether any of the three states is distinguishable via a
