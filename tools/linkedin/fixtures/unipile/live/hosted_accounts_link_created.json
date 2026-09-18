@@ -1,0 +1,18 @@
+{
+  "_source": "live",
+  "_captured": "2026-09-18",
+  "_call": "POST /api/v1/hosted/accounts/link",
+  "_note": "SANITISED. The real 'url' field is a bearer-token link (Mahan's one-time hosted-auth session) and has been stripped and replaced with a placeholder of the same shape. The real value is stored only in .env as UNIPILE_HOSTED_AUTH_LINK_MAHAN and was never logged elsewhere. Request body sent: {type: \"create\", providers: [\"LINKEDIN\"], api_url: \"<UNIPILE_DSN>\", expiresOn: \"<ISO-8601, ~7 days out>\", success_redirect_url: \"https://gtm-ingest.vercel.app/\", name: \"mahan-throwaway\", config: {linkedin: {auto_proxy_config: {country: \"ae\"}}}}.",
+  "status": 201,
+  "headers": {},
+  "body": {
+    "object": "HostedAuthUrl",
+    "url": "https://account.unipile.com/<redacted-hosted-auth-token>"
+  },
+  "_observations": [
+    "Response carries only {object, url} -- no id, no expiry echo, no confirmation the proxy/country option was accepted or the account_id it will create.",
+    "No field in the response lets the caller correlate this link back to a request without storing it themselves.",
+    "The 'ae' proxy country was sent under config.linkedin.auto_proxy_config.country per note 01 section 2.1's documented field path; the API returned 201 (accepted the shape) but nothing in the response confirms the country was actually applied -- that can only be checked later via GET /api/v1/accounts/{id}.metadata.auto_proxy_country once the account exists.",
+    "expiresOn was sent as an ISO-8601 UTC string 7 days out; accepted with no validation error."
+  ]
+}

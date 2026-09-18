@@ -1,0 +1,113 @@
+{
+  "run": "2026-09-18-wpu3b-part-a",
+  "package": "WPU3b (seat-independent half only, \"Part A\")",
+  "scope_note": "No LinkedIn account exists in the workspace yet. This run covers only calls that need no connected account: the reads Unipile serves at the organisation level, and the single write that CREATES the throwaway seat (a Hosted Auth link for Mahan). Nothing here touches LinkedIn, sends an invitation, a message, or reads a real profile/relation/chat -- those require an account and are WPU3b's remaining scope once Mahan has connected.",
+  "base_url": "UNIPILE_DSN (from .env, not repeated here)",
+  "stages": {
+    "reads": {
+      "budget": "unbudgeted exploratory reads; none repeated beyond what answering the assigned questions required",
+      "calls": [
+        {"method": "GET", "path": "/api/v1/accounts", "status": 200, "closed": "probe:ok",
+         "note": "AccountList envelope, items: [] (0 accounts). Fixture: fixtures/unipile/live/accounts_list_empty.json"},
+        {"method": "GET", "path": "/api/v2/accounts", "status": 404, "closed": "probe:not_found",
+         "note": "Prefix check against the codebase's API_PREFIX constant ('/api/v2' in convex/unipile.ts). Generic Nest 404, route does not exist. Fixture: fixtures/unipile/live/accounts_prefix_v2_404.json"},
+        {"method": "GET", "path": "/api/v1/webhooks", "status": 200, "closed": "probe:ok",
+         "note": "WebhookList envelope, items: [] (0 webhooks -- none were created by this run, per instructions). Fixture: fixtures/unipile/live/webhooks_list_empty.json"},
+        {"method": "GET", "path": "/api/v2/webhooks", "status": 404, "closed": "probe:not_found",
+         "note": "Same v2-prefix check as accounts, same result."},
+        {"method": "GET", "path": "/api/v1/webhooks/conversations/", "status": 404, "closed": "probe:not_found",
+         "note": "note 05's delivery-log endpoint. No endpoint_id (no webhook exists yet) and no trailing/non-trailing slash variant resolved -- 404 either way. Inconclusive: cannot tell from this alone whether the route needs an endpoint_id to resolve at all, or whether v1 exposes it under a different path than the v2 docs page names."},
+        {"method": "GET", "path": "/api/v1/webhooks/conversations", "status": 404, "closed": "probe:not_found",
+         "note": "Same as above, without the trailing slash."},
+        {"method": "GET", "path": "/api/v1/users/me/relations", "status": 404, "closed": "probe:not_found",
+         "note": "No account context at all -- route not found. Confirms this route needs an account somehow (not simply omittable)."},
+        {"method": "GET", "path": "/api/v1/users/me/relations?account_id=bogus", "status": 404, "closed": "probe:not_found",
+         "note": "account_id as a query param does not resolve this route either -- 404, not 400/401. Suggests either the route path shape differs from what was tried, or this route only responds once an account_id is valid."},
+        {"method": "GET", "path": "/api/v1/{account_id}/users/me/relations", "status": 404, "closed": "probe:not_found",
+         "note": "account_id as a path segment (matching note 05's documented v2 shape) also 404s with a placeholder id -- cannot distinguish 'wrong account' from 'wrong route shape' without a real account_id, which does not exist yet."},
+        {"method": "GET", "path": "/api/v1/{account_id}/users/me/relation-requests?type=sent", "status": 404, "closed": "probe:not_found",
+         "note": "Same placeholder-account-id ambiguity as above."},
+        {"method": "GET", "path": "/api/v1/{account_id}/chats", "status": 404, "closed": "probe:not_found",
+         "note": "account_id as a path segment does not work for /chats."},
+        {"method": "GET", "path": "/api/v1/chats", "status": 200, "closed": "probe:ok",
+         "note": "Resolves with NO account context at all: ChatList envelope, items: []. Works without an account_id."},
+        {"method": "GET", "path": "/api/v1/chats?account_id=bogus", "status": 200, "closed": "probe:ok",
+         "note": "Also resolves with a nonsense account_id as a query param -- 200, empty list, no validation error. See contract_diffs: this route does not appear to validate account_id at all, unlike /users/me and /accounts/{id}."},
+        {"method": "GET", "path": "/api/v1/users/me?account_id=bogus", "status": 404, "closed": "probe:api_error",
+         "note": "RFC 7807 body: {status, type: 'errors/resource_not_found', title, detail: '...Account not found'}. Confirms account_id as a query param IS the right shape for this route, and that it DOES validate -- unlike /chats. Fixture: fixtures/unipile/live/account_not_found_404.json"},
+        {"method": "GET", "path": "/api/v1/accounts/bogus_id", "status": 404, "closed": "probe:api_error",
+         "note": "Same RFC 7807 shape as above, for the admin-style GET /accounts/{id} route. Confirms the errors.ts RFC 7807 assumption is correct for at least this one case."}
+      ],
+      "passed": 15,
+      "stopped": 0,
+      "arrived": 15
+    },
+    "hosted_link": {
+      "budget": "exactly 1, per instructions",
+      "calls": [
+        {"method": "POST", "path": "/api/v1/hosted/accounts/link", "status": 201, "closed": "link:created",
+         "request_body_shape": {
+           "type": "create",
+           "providers": ["LINKEDIN"],
+           "api_url": "<UNIPILE_DSN>",
+           "expiresOn": "<ISO-8601 UTC, ~7 days out>",
+           "success_redirect_url": "https://gtm-ingest.vercel.app/",
+           "name": "mahan-throwaway",
+           "config": {"linkedin": {"auto_proxy_config": {"country": "ae"}}}
+         },
+         "response_shape": {"object": "HostedAuthUrl", "url": "<bearer-token link, stripped>"},
+         "note": "Accepted the whole body on the first attempt, no retries needed. The URL was written ONLY to .env as UNIPILE_HOSTED_AUTH_LINK_MAHAN and is not reproduced anywhere in this report or in the fixture. Fixture (sanitised): fixtures/unipile/live/hosted_accounts_link_created.json"}
+      ],
+      "passed": 1,
+      "stopped": 0,
+      "arrived": 1
+    }
+  },
+  "totals": {"passed": 16, "stopped": 0, "arrived": 16},
+  "contract_diffs": [
+    {
+      "id": "prefix",
+      "severity": "blocker",
+      "finding": "convex/unipile.ts defines API_PREFIX = \"/api/v2\". Every live call under that prefix (accounts, webhooks) 404s with a generic Nest 'Cannot GET ...' body. Every equivalent call under \"/api/v1\" succeeds. Unipile's docs use 'v2' as a documentation/version label for the newer object shapes, not as a literal URL path segment -- the live URL prefix is /api/v1 regardless.",
+      "action_for_wpu4_wpu5_wpu9": "Change API_PREFIX to \"/api/v1\" before any of those packages start; this is the one-line fix the comment in unipile.ts already anticipated."
+    },
+    {
+      "id": "pagination_envelope",
+      "severity": "blocker",
+      "finding": "convex/unipile.ts's requestPage() reads body.data (array) and body.next_cursor (string) off every list response. Live GET /accounts, GET /webhooks and GET /chats all return {object: <TypeList discriminator>, items: [...], cursor: <string|null>} -- field names 'items' and 'cursor', not 'data' and 'next_cursor'. GET /accounts additionally carries total_count and a per-status status_counts object that appears nowhere in the fake or the Page<T> type.",
+      "action_for_wpu4_wpu5_wpu9": "Fix requestPage() to read items/cursor. Decide whether total_count and status_counts are worth modelling (useful for WPU7's bulk seat-health poll) or intentionally dropped."
+    },
+    {
+      "id": "hosted_auth_missing_entirely",
+      "severity": "major",
+      "finding": "There is no transport method for POST /hosted/accounts/link anywhere in convex/unipile.ts, no route in convex/fakeUnipile.ts, and no fixture under fixtures/unipile/ for it. This run's fixture (hosted_accounts_link_created.json) is the first pinned example of the shape: response is just {object: 'HostedAuthUrl', url}. No id, no echoed expiry, no confirmation the proxy/country config was accepted -- the only way to confirm the country actually applied is a later GET /accounts/{id} once the account exists (WPU7).",
+      "action_for_wpu4_wpu5_wpu9": "Not these three packages' problem directly -- this is WPU7's (seat lifecycle) gap. Flagging here because WPU7 depends on WPU3's transport file and should add createHostedAuthLink alongside the other methods, following the same discriminated-result contract."
+    },
+    {
+      "id": "dsn_double_scheme",
+      "severity": "blocker (config, not a live-call diff)",
+      "finding": "convex/unipile.ts builds baseUrl as `https://${env.UNIPILE_DSN}`. The .env value of UNIPILE_DSN already includes the scheme (\"https://api64.unipile.com:19404\"), and this run's own curl calls used the DSN verbatim with no scheme prepended. If unipile.ts's loadConfigFromEnv path is used as-is against this .env value, every Convex-side call becomes https://https://api64..., which fails outright.",
+      "action_for_wpu4_wpu5_wpu9": "Either strip a leading scheme in loadConfigFromEnv before prepending https://, or store UNIPILE_DSN in .env / the Convex deployment env without a scheme and let unipile.ts add it -- pick one convention and assert it in a test. unipile.test.ts currently hardcodes baseUrl with the scheme included as a direct override, so this bug is invisible to the existing test suite."
+    },
+    {
+      "id": "inconsistent_account_id_validation",
+      "severity": "minor",
+      "finding": "GET /accounts/{id} and GET /users/me?account_id=... both 404 with a proper RFC 7807 body on a bogus account id. GET /chats and GET /chats?account_id=bogus both return 200 with an empty list -- no validation error for a nonexistent or malformed account_id.",
+      "action_for_wpu4_wpu5_wpu9": "WPU5's reconciler should not treat an empty /chats response as proof the seat has zero conversations without separately confirming account_id validity via an accounts or users/me call -- a wrong account_id and 'no chats yet' are indistinguishable from /chats alone."
+    },
+    {
+      "id": "rfc7807_confirmed",
+      "severity": "informational",
+      "finding": "The one live error shape captured ({status, type: 'errors/resource_not_found', title, detail}) matches errors.ts's general RFC 7807 assumption. Not a diff -- recorded as the one piece of positive confirmation this run produced for WPU3's error taxonomy.",
+      "action_for_wpu4_wpu5_wpu9": "None; this is confirmatory, not corrective."
+    }
+  ],
+  "open_questions_not_answered_by_this_run": {
+    "Q5": "Whether the invite response carries a usage percentage -- requires actually sending an invitation, which requires a connected account. Deferred to WPU3b's remaining (seat-dependent) scope after Mahan connects.",
+    "Q7": "Whether the sent-invitations list carries a cursor -- requires a connected account with at least one sent invitation. Deferred.",
+    "Q10": "Not in this run's endpoint set (no account-dependent call was made). Deferred.",
+    "Q14": "Whether member_urn is present on v2 relation objects -- requires a connected account with at least one relation. Deferred."
+  },
+  "exception_g15": "Not applicable to this run: no invitation, message, withdrawal or profile fetch was made, so nothing was charged against the governor's rolling windows and the seat's first governed week starts clean. G15's two-invitations-already-on-the-books exception applies only once WPU3b's seat-dependent writes happen.",
+  "next_step_for_mahan": "Open the hosted-auth link stored in .env as UNIPILE_HOSTED_AUTH_LINK_MAHAN (read it from .env directly -- it is not printed anywhere else) on a phone or laptop, log in to the throwaway LinkedIn account, and complete any checkpoint (2FA/OTP/IN_APP_VALIDATION) Unipile presents. The link expires 2026-09-25 (about 7 days from creation). Once the account shows up under GET /api/v1/accounts, WPU3b's remaining seat-dependent reads and its small budgeted write set (2 invitations, 2 messages, 1 withdrawal, 6 profile fetches, all to owned accounts on an allow-list) can run."
+}
