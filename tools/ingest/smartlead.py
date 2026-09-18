@@ -1581,8 +1581,8 @@ class SmartleadProvider:
     def set_daily_limit(self, email: str, limit: int) -> None:
         """`fleet limits`'s write — the SAME dedicated update route
         `set_account_bcc` above uses (`POST /email-accounts/{id}`), for the
-        daily send cap instead of the BCC field. Sent as `message_per_day`
-        per the adopted platform-ramp plan; `to_account`'s own read
+        daily send cap instead of the BCC field. Sent as `max_email_per_day`
+        (the only spelling the route accepts); `to_account`'s own read
         (`daily_limit`) checks `max_email_per_day` FIRST and
         `message_per_day` second (its docstring's precedent: a Smartlead
         write-side and read-side field name are not always the same
@@ -1594,8 +1594,12 @@ class SmartleadProvider:
         acct = self.accounts(warmup_stats=False).get(email.strip().lower())
         if acct is None:
             raise ValueError(f"set_daily_limit: no such mailbox {email!r}")
+        # Live 2026-09-18: the update route REJECTS `message_per_day`
+        # (400 '"message_per_day" is not allowed') and accepts
+        # `max_email_per_day`, which the account list then echoes back as
+        # `message_per_day`. Write-side and read-side spellings differ.
         self._request("POST", f"/email-accounts/{acct.raw.get('id')}",
-                      {"message_per_day": limit})
+                      {"max_email_per_day": limit})
         self._accounts_cache.clear()
         updated = self.accounts(warmup_stats=False).get(email.strip().lower())
         landed = updated is not None and (
