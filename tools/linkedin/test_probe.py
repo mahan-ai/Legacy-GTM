@@ -159,6 +159,24 @@ def _base_routes() -> dict[tuple[str, str], http.Response]:
     }
 
 
+_REAL_RUNS_DIR = contract.RUNS_DIR
+_REAL_FIXTURES_DIR = contract.FIXTURES_DIR
+
+
+def _real_fixture_digest() -> dict:
+    """sha256 of every file under the real fixtures/unipile/real/ directory --
+    compared before and after the whole suite so no check can silently
+    rewrite WPU3b's pinned evidence again."""
+    import hashlib
+    out = {}
+    real = _REAL_FIXTURES_DIR / "real"
+    if real.is_dir():
+        for f in sorted(real.iterdir()):
+            if f.is_file():
+                out[f.name] = hashlib.sha256(f.read_bytes()).hexdigest()
+    return out
+
+
 @contextlib.contextmanager
 def _isolated_dirs():
     with tempfile.TemporaryDirectory() as runs_dir, tempfile.TemporaryDirectory() as fixtures_dir:
@@ -373,6 +391,13 @@ def _run_and_capture_ledger(*, apply: bool, reads_only: bool, seat, transport_ro
     Kept simple: re-imports `contract.run`'s own `Ledger` by patching
     `contract.Ledger` to capture the instance it builds.
     """
+    # Evidence guard (2026-09-19 00:22: a check without `_isolated_dirs()` ran
+    # the real contract.run and overwrote five WPU3b fixtures under
+    # fixtures/unipile/real/ with fake test bodies; restored from git). No
+    # check may drive the run against the real runs/ or fixtures/ dirs.
+    assert contract.RUNS_DIR != _REAL_RUNS_DIR and contract.FIXTURES_DIR != _REAL_FIXTURES_DIR, (
+        "_run_and_capture_ledger must be called inside _isolated_dirs(): "
+        "the real runs/ and fixtures/ directories are WPU3b evidence")
     captured: dict = {}
     original_ledger_cls = contract.Ledger
 
@@ -664,7 +689,7 @@ def check_start_chat_stops_when_no_accept_recipient_is_first_degree(passed: list
                                  distances={"pid-a": "SECOND_DEGREE", "pid-b": "OUT_OF_NETWORK"})
     routes[("POST", "/api/v1/users/invite")] = _resp(
         201, {"object": "UserInvitationSent", "invitation_id": "inv-1"})
-    with _fake_env(recipients=(a, b), transport_routes=routes) as fake:
+    with _isolated_dirs(), _fake_env(recipients=(a, b), transport_routes=routes) as fake:
         ledger = _run_and_capture_ledger(apply=True, reads_only=False, seat=al.SEAT_LABEL,
                                          transport_routes=routes, recipients=(a, b))
     stopped = {s.id: s for s in ledger._stages["writes"]._stopped}
@@ -1201,6 +1226,7 @@ def check_no_secret_ever_reaches_a_pinned_fixture(passed: list[str]) -> None:
 
 def run() -> list[str]:
     passed: list[str] = []
+    _before = _real_fixture_digest()
 
     # Every sibling unit's own suite, re-run here so one command proves the
     # whole package. Each raises AssertionError on its own first failure,
@@ -1268,6 +1294,8 @@ def run() -> list[str]:
     check_no_secret_ever_reaches_a_pinned_fixture(passed)
     check_start_chat_stops_when_no_accept_recipient_is_first_degree(passed)
     check_start_chat_retargets_to_the_accept_recipient_who_is_first_degree(passed)
+    assert _real_fixture_digest() == _before, "a check modified fixtures/unipile/real/ -- WPU3b evidence must never be rewritten by tests"
+    passed.append("PASS: fixtures/unipile/real/ is byte-identical before and after the whole suite")
     return passed
 
 
