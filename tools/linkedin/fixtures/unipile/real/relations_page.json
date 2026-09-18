@@ -6,9 +6,9 @@
   "status": 200,
   "headers": {
     "server": "nginx/1.30.3",
-    "date": "Fri, 18 Sep 2026 10:10:31 GMT",
+    "date": "Fri, 18 Sep 2026 10:20:47 GMT",
     "content-type": "application/json; charset=utf-8",
-    "content-length": "15896",
+    "content-length": "15884",
     "connection": "close",
     "x-powered-by": "Express",
     "vary": "Origin",
@@ -20,6 +20,19 @@
   "body": {
     "object": "UserRelationsList",
     "items": [
+      {
+        "object": "UserRelation",
+        "connection_urn": "<redacted:connection_urn>",
+        "created_at": 1789726509000,
+        "first_name": "<redacted:first_name>",
+        "last_name": "<redacted:last_name>",
+        "member_id": "<ours:nairon-iyad>",
+        "member_urn": "<redacted:member_urn>",
+        "headline": "<redacted:headline>",
+        "public_identifier": "<ours:nairon-iyad>",
+        "public_profile_url": "<redacted:public_profile_url>",
+        "profile_picture_url": "<redacted:profile_picture_url>"
+      },
       {
         "object": "UserRelation",
         "connection_urn": "<redacted:connection_urn>",
@@ -266,19 +279,6 @@
         "public_identifier": "<redacted:public_identifier>",
         "public_profile_url": "<redacted:public_profile_url>",
         "profile_picture_url": "<redacted:profile_picture_url>"
-      },
-      {
-        "object": "UserRelation",
-        "connection_urn": "<redacted:connection_urn>",
-        "created_at": 1789144701000,
-        "first_name": "<redacted:first_name>",
-        "last_name": "<redacted:last_name>",
-        "member_id": "<redacted:member_id>",
-        "member_urn": "<redacted:member_urn>",
-        "headline": "<redacted:headline>",
-        "public_identifier": "<redacted:public_identifier>",
-        "public_profile_url": "<redacted:public_profile_url>",
-        "profile_picture_url": "<redacted:profile_picture_url>"
       }
     ],
     "cursor": "eyJsaW1pdCI6MjAsInN0YXJ0SW5kZXgiOjIwfQ=="
@@ -288,10 +288,10 @@
     "body.items[0].connection_urn: pii_key",
     "body.items[0].first_name: pii_key",
     "body.items[0].last_name: pii_key",
-    "body.items[0].member_id: pii_key",
+    "body.items[0].member_id: pii_key_own",
     "body.items[0].member_urn: pii_key",
     "body.items[0].headline: pii_key",
-    "body.items[0].public_identifier: pii_key",
+    "body.items[0].public_identifier: pii_key_own",
     "body.items[0].public_profile_url: pii_key",
     "body.items[0].profile_picture_url: pii_key",
     "body.items[1].connection_urn: pii_key",

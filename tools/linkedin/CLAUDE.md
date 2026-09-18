@@ -1,6 +1,6 @@
 # tools/linkedin — Nairon's LinkedIn engine on Unipile (Convex runtime)
 
-Status 2026-09-18 15:20: WPU1 governor, WPU2 schema/control/sweep, WPU3 transport, WPU6 webhook ingress, WPU7 seat lifecycle, WPU11a deploy tooling, WPU3b live contract validation (run 30 on the throwaway: 2 invitations sent, 21 real fixtures, 144 probe checks) built and green (541 vitest, tsc clean); WPU3c is re-cutting the transport to Unipile v1 on the real fixtures; nothing deployed to the dev deployment yet beyond the schema bindings (WPU11).
+Status 2026-09-18 14:12: WPU1 governor, WPU2 schema/control/sweep, WPU3 transport, WPU6 webhook ingress, WPU7 seat lifecycle, WPU11a deploy tooling, WPU3b live contract validation (run 30 on the throwaway: 2 invitations sent, 21 real fixtures, 144 probe checks) built and green (541 vitest, tsc clean); WPU3c is re-cutting the transport to Unipile v1 on the real fixtures; nothing deployed to the dev deployment yet beyond the schema bindings (WPU11).
 (Convex addendum pending note 08), setup: `context/process/13-linkedin-engine-setup.md`.
 
 ## Layout
@@ -55,7 +55,7 @@ sanitised responses live in `fixtures/unipile/real/`). Applied to the probe
   a bare Nest "Cannot GET" (run 23). The earlier note that "v2 is only a docs
   label" was wrong: it was inferred from `/accounts`, `/webhooks` and `/chats`,
   which exist in both versions. Decision: `context/process/decisions.md`
-  2026-09-18 14:20.
+  2026-09-18 13:43.
 - **v1 route table** (each verified against developer.unipile.com/reference,
   all answered live in run 30): `GET /users/{identifier}?account_id` (profile,
   carries `provider_id` and `member_urn`), `GET /users/relations?account_id&limit&cursor`

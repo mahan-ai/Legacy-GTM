@@ -96,7 +96,8 @@ _WRONG_SEAT_ACCOUNT_BODY = {
 }
 
 
-def _add_profile_routes(routes: dict, account_id: str, recipients: tuple) -> dict:
+def _add_profile_routes(routes: dict, account_id: str, recipients: tuple,
+                        distances: dict | None = None) -> dict:
     """A caller that passes non-empty `recipients` into `_run_and_capture_ledger`
     also gets a `read:profile:i` row per recipient (build_plan sizes profile
     reads to the recipient count) -- every such test must give the fake
@@ -112,7 +113,11 @@ def _add_profile_routes(routes: dict, account_id: str, recipients: tuple) -> dic
     for r in recipients:
         routes[("GET", f"/api/v1/users/{r.public_identifier}")] = _resp(
             200, {"object": "UserProfile", "provider_id": f"provider-{r.label}",
-                  "public_identifier": r.public_identifier, "network_distance": "OUT_OF_NETWORK",
+                  "public_identifier": r.public_identifier,
+                  # Default FIRST_DEGREE: the happy path is "the recipient accepted",
+                  # which is what lets the message step write at all (run 30's
+                  # 422 taught the probe to check). Pass `distances` to override.
+                  "network_distance": (distances or {}).get(r.public_identifier, "FIRST_DEGREE"),
                   "first_name": "Test", "last_name": "Recipient", "headline": "Testing"}
         )
     return routes
@@ -646,6 +651,53 @@ def check_invitation_and_start_chat_send_the_resolved_provider_id_not_public_ide
     assert start_chat_bodies[0].fields["account_id"] == _ACCOUNT_ID
     passed.append("PASS: invitation and start-chat writes carry the profile-resolved provider_id "
                    "in the request body, never the recipient's public_identifier")
+
+
+def check_start_chat_stops_when_no_accept_recipient_is_first_degree(passed: list[str]) -> None:
+    """Run 30: `POST /chats` to a 2nd-degree recipient is a refused 422. When
+    this run's profile reads show no accept-cohort recipient at FIRST_DEGREE,
+    start-chat stops `probe:precondition_missing` naming the distances and no
+    POST /chats body ever leaves."""
+    a = al.Recipient(label="recipient-a", public_identifier="pid-a", owner="luka", role="accept")
+    b = al.Recipient(label="recipient-b", public_identifier="pid-b", owner="luka", role="accept")
+    routes = _add_profile_routes(dict(_base_routes()), _ACCOUNT_ID, (a, b),
+                                 distances={"pid-a": "SECOND_DEGREE", "pid-b": "OUT_OF_NETWORK"})
+    routes[("POST", "/api/v1/users/invite")] = _resp(
+        201, {"object": "UserInvitationSent", "invitation_id": "inv-1"})
+    with _fake_env(recipients=(a, b), transport_routes=routes) as fake:
+        ledger = _run_and_capture_ledger(apply=True, reads_only=False, seat=al.SEAT_LABEL,
+                                         transport_routes=routes, recipients=(a, b))
+    stopped = {s.id: s for s in ledger._stages["writes"]._stopped}
+    assert stopped["write:message:start_chat"].reason == "probe:precondition_missing", stopped
+    assert "first degree" in stopped["write:message:start_chat"].detail
+    assert "pid-a=SECOND_DEGREE" in stopped["write:message:start_chat"].detail
+    assert not [1 for (m, path, _) in fake.bodies if m == "POST" and path == "/api/v1/chats"], \
+        "no start-chat may be issued to a non-first-degree recipient"
+    passed.append("PASS: with no accept recipient at FIRST_DEGREE, start-chat stops precondition_missing "
+                  "naming the distances and nothing is posted to /chats")
+
+
+def check_start_chat_retargets_to_the_accept_recipient_who_is_first_degree(passed: list[str]) -> None:
+    """The plan names accept[0] before anything is known; the accepts land in
+    any order. When accept[0] is still 2nd degree and accept[1] is first
+    degree, start-chat writes to accept[1]'s resolved provider id."""
+    a = al.Recipient(label="recipient-a", public_identifier="pid-a", owner="luka", role="accept")
+    b = al.Recipient(label="recipient-b", public_identifier="pid-b", owner="luka", role="accept")
+    routes = _add_profile_routes(dict(_base_routes()), _ACCOUNT_ID, (a, b),
+                                 distances={"pid-a": "SECOND_DEGREE", "pid-b": "FIRST_DEGREE"})
+    routes[("POST", "/api/v1/users/invite")] = _resp(
+        201, {"object": "UserInvitationSent", "invitation_id": "inv-1"})
+    with _isolated_dirs():
+        with _fake_env(recipients=(a, b), transport_routes=routes) as fake:
+            rc = contract.run(apply=True, reads_only=False, seat=al.SEAT_LABEL,
+                               label="test-retarget", write_report_flag=False)
+    assert rc == 0
+    start_chat_bodies = [body for (m, path, body) in fake.bodies
+                         if m == "POST" and path == "/api/v1/chats"]
+    assert len(start_chat_bodies) == 1, start_chat_bodies
+    assert start_chat_bodies[0].fields["attendees_ids"] == ["provider-recipient-b"], \
+        start_chat_bodies[0].fields
+    passed.append("PASS: start-chat retargets to the accept recipient whose profile read is FIRST_DEGREE")
 
 
 def check_invitation_stops_precondition_missing_when_profile_never_resolved_provider_id(
@@ -1214,6 +1266,8 @@ def run() -> list[str]:
     check_report_records_the_route_table_and_the_webhook_substitution(passed)
     check_ledger_law_arrived_equals_passed_plus_stopped(passed)
     check_no_secret_ever_reaches_a_pinned_fixture(passed)
+    check_start_chat_stops_when_no_accept_recipient_is_first_degree(passed)
+    check_start_chat_retargets_to_the_accept_recipient_who_is_first_degree(passed)
     return passed
 
 

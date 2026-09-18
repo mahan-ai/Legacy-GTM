@@ -179,6 +179,7 @@ def plan_routes(plan: list["PlannedCall"]) -> dict[str, tuple]:
     client = transport.ProbeClient("https://DSN", "", account_id=PLAN_ACCOUNT_ID,
                                     transport=_refuse_transport)
     context = {
+        "plan": True,  # plan mode: routes are printed for the planned target, nothing is issued
         "account_id": PLAN_ACCOUNT_ID,
         "first_chat_id": PLAN_CHAT_ID,
         "message_chat_id": PLAN_CHAT_ID,
@@ -579,9 +580,10 @@ def _route_for(client: transport.ProbeClient, call: PlannedCall,
         invitation_id = context.get("withdrawable_invitation_id")
         return client.route_withdraw_invitation(invitation_id) if invitation_id else None
     if call.id == "write:message:start_chat":
-        if not call.target:
+        target = _message_target(context, call)
+        if not target:
             return None
-        provider_id = _provider_id_for(context, call.target)
+        provider_id = _provider_id_for(context, target)
         if not provider_id:
             return None
         return client.route_start_chat(provider_id, allowlist.PROBE_MESSAGE_TEXT)
@@ -603,6 +605,34 @@ def _provider_id_for(context: dict, public_identifier: str) -> str | None:
     identifier.
     """
     return context.get("provider_ids", {}).get(public_identifier)
+
+
+FIRST_DEGREE = "FIRST_DEGREE"
+
+
+def _message_target(context: dict, call: PlannedCall) -> str | None:
+    """The recipient the message step actually writes to: the planned target
+    if this run's profile fetch showed it first degree, else the first
+    accept-cohort recipient that is, else None (→ `probe:precondition_missing`).
+    The plan names `accept[0]` before anything is known; the accepts land in
+    whatever order Luka and Iyad click, and a start-chat to a 2nd-degree
+    recipient is a refused 422 that spends a message slot for nothing
+    (run 30). Only recipients on the allow-list with role "accept" are ever
+    considered, and only when THIS run's profile read said first degree --
+    never a remembered or assumed relationship."""
+    if context.get("plan"):
+        return call.target  # plan mode prints the planned target's route; no distance is known yet
+    distances = context.get("network_distance", {})
+    candidates = []
+    if call.target:
+        candidates.append(call.target)
+    candidates += [r.public_identifier for r in allowlist.accept_cohort()
+                   if r.public_identifier not in candidates]
+    for ident in candidates:
+        if distances.get(ident) == FIRST_DEGREE and _provider_id_for(context, ident):
+            context.setdefault("message_target", {})[call.id] = ident
+            return ident
+    return None
 
 
 def _precondition_detail(call: PlannedCall, context: dict) -> str:
@@ -639,6 +669,13 @@ def _precondition_detail(call: PlannedCall, context: dict) -> str:
     if call.id == "write:message:start_chat":
         if not call.target:
             return "no accept-cohort recipient named, or the named recipient is not yet a 1st-degree connection"
+        distances = context.get("network_distance", {})
+        if distances and not any(distances.get(r.public_identifier) == FIRST_DEGREE
+                                 for r in allowlist.accept_cohort()):
+            shown = ", ".join(f"{k}={v}" for k, v in sorted(distances.items()))
+            return (f"no accept-cohort recipient is first degree yet on this run's profile reads "
+                    f"({shown}) -- the accepts have not landed; start-chat to a 2nd-degree "
+                    f"recipient is a refused 422 (run 30), so nothing is sent")
         return (
             f"{call.target} is named but no provider_id was resolved for it yet -- "
             "its read:profile:* row has not passed this run, and Unipile's write routes "
@@ -943,7 +980,7 @@ def run(*, apply: bool, reads_only: bool, seat: str | None, label: str,
     return _finish(ledger, budgets, present=present, invite_ids=invite_ids,
                    sent_after_ids=sent_after_ids, started=started, label=label,
                    write_report_flag=write_report_flag, apply=True,
-                   account_body=account_body, seat_ok=seat_ok, routes=routes)
+                   account_body=account_body, seat_ok=seat_ok, routes=routes, context=context)
 
 
 # One real fixture per taxonomy Expectation.key this probe can pin -- kept
@@ -981,6 +1018,11 @@ def _capture_runtime_state(call: PlannedCall, resp: transport.Response,
         # written onto `allowlist.Recipient` itself: that dataclass is
         # frozen and `RECIPIENTS` is a shared module constant, so mutating
         # it would leak one run's resolved id into every later run.
+        # Also keep the distance LinkedIn reports for this recipient, so the
+        # message step can pick a recipient who is ALREADY first degree
+        # (run 30: `POST /chats` to a 2nd-degree recipient is a 422, and the
+        # accepts arrive at their own pace). Keyed the same way.
+        context.setdefault("network_distance", {})[call.target] = body.get("network_distance")
         provider_id = body.get("provider_id")
         if provider_id:
             context.setdefault("provider_ids", {})[call.target] = provider_id
@@ -1102,7 +1144,8 @@ def _record_taxonomy_ledger(ledger: Ledger, diffs: list, missing_keys: list[str]
 
 def _finish(ledger: Ledger, budgets: allowlist.Budgets, *, present: dict, invite_ids: dict,
             sent_after_ids, started: str, label: str, write_report_flag: bool, apply: bool,
-            account_body: dict, seat_ok: bool | None, routes: dict | None = None) -> int:
+            account_body: dict, seat_ok: bool | None, routes: dict | None = None,
+            context: dict | None = None) -> int:
     # The rows this invocation enumerated, in plan order -- rebuilt here from
     # the same `build_plan` the caller used rather than threaded through, so
     # `route_table` can never list a row the plan does not contain.
@@ -1146,6 +1189,8 @@ def _finish(ledger: Ledger, budgets: allowlist.Budgets, *, present: dict, invite
              "owner": r.owner, "role": r.role}
             for r in allowlist.RECIPIENTS
         ],
+        "message_target": (context or {}).get("message_target", {}),
+        "network_distance": (context or {}).get("network_distance", {}),
         "detection_lag_gate": {
             "controlled_recipients": len(accept_cohort),
             "first_accepts_available": len(accept_cohort),

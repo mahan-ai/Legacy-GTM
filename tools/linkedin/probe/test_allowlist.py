@@ -593,7 +593,31 @@ def run() -> list[str]:
     check_find_seat_account_scans_the_whole_page_not_just_items_0(passed)
     check_pinned_seat_constants(passed)
     check_probe_text_constants_kept_verbatim(passed)
+    check_refused_4xx_write_is_refunded_but_ambiguous_write_is_not(passed)
     return passed
+
+
+def check_refused_4xx_write_is_refunded_but_ambiguous_write_is_not(passed: list[str]) -> None:
+    """A write row Unipile refused with a 4xx (run 30's 422 on POST /chats)
+    delivered nothing, so the seed refunds it; a 5xx or an indeterminate write
+    stays charged (fail closed). Reads with api_error are never refunded here."""
+    import json, tempfile
+    from pathlib import Path
+    with tempfile.TemporaryDirectory() as d:
+        runs = Path(d)
+        (runs / "2026-09-18-wpu3b-x.json").write_text(json.dumps({"report": {
+            "budgets": {"spent_this_run": {"message": 2, "invitation": 1, "profile": 1}},
+            "calls": [
+                {"id": "write:message:start_chat", "outcome": "probe:api_error", "detail": "HTTP 422: refused"},
+                {"id": "write:message:send", "outcome": "probe:api_error", "detail": "HTTP 502: bad gateway"},
+                {"id": "write:invitation:note", "outcome": "probe:indeterminate", "detail": "timeout"},
+                {"id": "read:profile:1", "outcome": "probe:api_error", "detail": "HTTP 404: gone"},
+            ]}}))
+        b = al.Budgets.from_runs(runs)
+    assert b.spent.get("message", 0) == 1, b.spent      # 2 charged, the 422 refunded, the 502 kept
+    assert b.spent.get("invitation", 0) == 1, b.spent   # indeterminate stays charged
+    assert b.spent.get("profile", 0) == 1, b.spent      # a read's 4xx is not a write refund
+    passed.append("PASS: a 4xx-refused write is refunded by the seed; 5xx, indeterminate and read errors stay charged")
 
 
 def main() -> int:

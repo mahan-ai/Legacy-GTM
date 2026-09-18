@@ -6,9 +6,9 @@
   "status": 200,
   "headers": {
     "server": "nginx/1.30.3",
-    "date": "Fri, 18 Sep 2026 10:10:27 GMT",
+    "date": "Fri, 18 Sep 2026 10:20:43 GMT",
     "content-type": "application/json; charset=utf-8",
-    "content-length": "1414",
+    "content-length": "1497",
     "connection": "close",
     "x-powered-by": "Express",
     "vary": "Origin",
@@ -34,21 +34,23 @@
     "is_premium": true,
     "is_influencer": false,
     "is_creator": false,
-    "is_relationship": false,
+    "is_relationship": true,
     "is_verified": true,
-    "network_distance": "SECOND_DEGREE",
+    "network_distance": "FIRST_DEGREE",
     "is_self": false,
     "websites": [
       "https://iyadbugaighis.vercel.app"
     ],
-    "follower_count": 1370,
-    "connections_count": 1351,
+    "follower_count": 1371,
+    "connections_count": 1352,
     "location": "Dubai, United Arab Emirates",
+    "contact_info": "<redacted:contact_info>",
+    "connected_at": 1789726509000,
     "profile_picture_url": "<redacted:profile_picture_url>",
     "profile_picture_url_large": "<redacted:profile_picture_url_large>",
     "background_picture_url": "<redacted:background_picture_url>",
     "pronoun": "<redacted:pronoun>",
-    "shared_connections_count": 4
+    "shared_connections_count": 6
   },
   "_observations": [],
   "_redactions": [
@@ -58,6 +60,7 @@
     "body.first_name: pii_key",
     "body.last_name: pii_key",
     "body.headline: pii_key",
+    "body.contact_info: pii_key",
     "body.profile_picture_url: pii_key",
     "body.profile_picture_url_large: pii_key",
     "body.background_picture_url: pii_key",

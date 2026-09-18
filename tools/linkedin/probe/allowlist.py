@@ -260,12 +260,24 @@ def _route_not_found_refunds(data: dict) -> dict[str, int]:
     for row in calls:
         if not isinstance(row, dict):
             continue
-        if row.get("outcome") != "probe:route_not_found":
-            continue
+        outcome = row.get("outcome")
         kind = kind_for_call_id(str(row.get("id", "")))
         if kind is None:
             continue
-        refunds[kind] = refunds.get(kind, 0) + 1
+        if outcome == "probe:route_not_found":
+            refunds[kind] = refunds.get(kind, 0) + 1
+            continue
+        # A WRITE that Unipile refused with a 4xx (run 30: `POST /chats` →
+        # 422 "recipient appears not to be first degree connection") delivered
+        # nothing to LinkedIn: the caps on invitation, message and withdrawal
+        # count things DONE to an account, and a refused write did nothing.
+        # Evidence-only: the row must be a write kind, carry `probe:api_error`
+        # and a detail that starts "HTTP 4". Anything ambiguous (a 5xx, a
+        # timeout, `probe:indeterminate`) stays charged, fail closed.
+        # Operator decision 2026-09-18 15:40 (loop-ledger.md).
+        if (kind in WRITE_BUDGET and outcome == "probe:api_error"
+                and str(row.get("detail", "")).startswith("HTTP 4")):
+            refunds[kind] = refunds.get(kind, 0) + 1
     return refunds
 
 
