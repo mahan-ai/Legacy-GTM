@@ -23,6 +23,7 @@ from .copy_doc import (
     LINKEDIN_COPY_DOC,
     LINKEDIN_DEFAULT_DELAYS,
     LINKEDIN_KNOWN_TOKENS,
+    LINKEDIN_MAX_VARIANTS,
     LINKEDIN_MESSAGE,
     LINKEDIN_NOTE_MAX,
     LINKEDIN_REQUEST,
@@ -60,6 +61,8 @@ _GOOD_FIXTURE = os.path.join(_FIXTURES, "wp12-copy-doc.md")
 _BAD_FIXTURE = os.path.join(_FIXTURES, "wp12-copy-doc-bad.md")
 _LI_GOOD_FIXTURE = os.path.join(_FIXTURES, "wpl3-linkedin-copy.md")
 _LI_BAD_FIXTURE = os.path.join(_FIXTURES, "wpl3-linkedin-copy-bad.md")
+_WPU8_GOOD_FIXTURE = os.path.join(_FIXTURES, "wpu8-linkedin-copy-variants.md")
+_WPU8_BAD_FIXTURE = os.path.join(_FIXTURES, "wpu8-linkedin-copy-variants-bad.md")
 
 
 def check(label: str, got, want) -> None:
@@ -926,6 +929,175 @@ def test_linkedin_parse_lenient_reads_the_good_fixture_with_no_errors():
     check("lenient matches strict on a clean doc", specs, parse_linkedin(_LI_GOOD_FIXTURE))
 
 
+# ---------------------------------------------------------------- WPU8 U1: LinkedIn copy variants
+
+def test_wpu8_max_variants_constant_is_3():
+    check("LINKEDIN_MAX_VARIANTS", LINKEDIN_MAX_VARIANTS, 3)
+
+
+def test_wpu8_real_linkedin_doc_variant_counts_all_1_and_descriptor_line_ignored():
+    # Every real section carries the standing `**Variant:** L4 Owner, ...`
+    # per-campaign descriptor line (a colon, no digit) — it must never be
+    # mistaken for a `**Variant 2**` label, so every real message's
+    # `bodies` tuple stays length 1 until Luka actually approves variant
+    # copy for one of these 8 campaigns.
+    specs = parse_linkedin()
+    check("8 sections", len(specs), 8)
+    for name, spec in specs.items():
+        check(f"{name}: variant_counts is all 1s",
+              spec.variant_counts, tuple(1 for _ in spec.messages))
+        for m in spec.messages:
+            check(f"{name} {m.kind}{m.index}: bodies is (body,)", m.bodies, (m.body,))
+
+
+def test_wpu8_good_fixture_variant_counts_per_section():
+    specs = parse_linkedin(_WPU8_GOOD_FIXTURE)
+    check("3 sections in the good fixture", set(specs.keys()), {
+        "li/podcast/L4/Owner/no-note",
+        "li/sales/L3/Ops/note",
+        "li/content/L2/Manager/no-note",
+    })
+    check("podcast/no-note: zero variant labels anywhere -> all single-body",
+          specs["li/podcast/L4/Owner/no-note"].variant_counts, (1, 1, 1, 1))
+    check("sales/note: request=2 message1=2 message2=3 message3=1",
+          specs["li/sales/L3/Ops/note"].variant_counts, (2, 2, 3, 1))
+    check("content/no-note: request=1 message1=2 message2=1 message3=1",
+          specs["li/content/L2/Manager/no-note"].variant_counts, (1, 2, 1, 1))
+
+
+def test_wpu8_bodies_0_is_body_identity_across_both_fixtures_and_the_real_doc():
+    good_specs = parse_linkedin(_WPU8_GOOD_FIXTURE)
+    bad_specs, bad_errors = parse_linkedin_lenient(_WPU8_BAD_FIXTURE)
+    check("exactly the keeper survives the bad fixture", set(bad_specs.keys()),
+          {"li/good/keeper"})
+    real_specs = parse_linkedin()
+    for specs in (good_specs, bad_specs, real_specs):
+        for name, spec in specs.items():
+            for m in spec.messages:
+                check(f"{name} {m.kind}{m.index}: bodies[0] is body",
+                      m.bodies[0] is m.body, True)
+
+
+def test_wpu8_good_fixture_variants_carry_the_same_token_set_as_variant_1():
+    spec = parse_linkedin(_WPU8_GOOD_FIXTURE)["li/sales/L3/Ops/note"]
+    msg2 = spec.messages[2]
+    check("message 2 has 3 bodies", len(msg2.bodies), 3)
+    known0, unmapped0, unfillable0 = scan_tokens(msg2.bodies[0], known=LINKEDIN_KNOWN_TOKENS)
+    base = frozenset(known0) | frozenset(unmapped0) | frozenset(unfillable0)
+    for body in msg2.bodies[1:]:
+        k, u, f = scan_tokens(body, known=LINKEDIN_KNOWN_TOKENS)
+        check("variant token set matches variant 1's",
+              frozenset(k) | frozenset(u) | frozenset(f), base)
+
+
+def test_wpu8_good_fixture_token_accumulated_once_though_every_variant_carries_it():
+    # `{{personalization}}` appears in ALL THREE bodies of the sales
+    # section's message 2 (keeping their token sets equal, as the parser
+    # requires) — proving `_accumulate` runs over every body in the slot
+    # while still de-duplicating in the spec's own known/unfillable tuples.
+    spec = parse_linkedin(_WPU8_GOOD_FIXTURE)["li/sales/L3/Ops/note"]
+    msg2 = spec.messages[2]
+    check("personalization actually appears in every one of message 2's bodies",
+          all("{{personalization}}" in b for b in msg2.bodies), True)
+    check("personalization appears exactly once in unfillable_tokens",
+          spec.unfillable_tokens.count("personalization"), 1)
+    check("company_name (also in every body) appears exactly once in known_tokens",
+          spec.known_tokens.count("company_name"), 1)
+
+
+def test_wpu8_good_fixture_collision_variant_colon_descriptor_never_becomes_a_variant():
+    spec = parse_linkedin(_WPU8_GOOD_FIXTURE)["li/content/L2/Manager/no-note"]
+    check("request stays single-body despite the '**Variant:**' descriptor line",
+          spec.messages[0].bodies, ("",))
+    check("content section variant_counts unaffected by the descriptor line",
+          spec.variant_counts, (1, 2, 1, 1))
+
+
+def test_wpu8_linkedin_validate_lines_carries_the_variants_term_after_delays():
+    specs = parse_linkedin(_WPU8_GOOD_FIXTURE)
+    lines = linkedin_validate_lines(specs)
+    check("one line per campaign", len(lines), len(specs))
+    for line in lines:
+        check(f"variants= present: {line!r}", "· variants=" in line, True)
+        delays_pos = line.index("· delays=")
+        variants_pos = line.index("· variants=")
+        check(f"variants comes after delays, nothing reordered: {line!r}",
+              variants_pos > delays_pos, True)
+
+
+def test_wpu8_bad_fixture_strict_parse_raises():
+    _expect_raises("strict parse_linkedin raises on the WPU8 bad fixture",
+                    parse_linkedin, _WPU8_BAD_FIXTURE)
+
+
+def test_wpu8_bad_lenient_isolates_all_seven_and_keeps_the_keeper():
+    specs, errors = parse_linkedin_lenient(_WPU8_BAD_FIXTURE)
+    check("only the keeper survives", set(specs.keys()), {"li/good/keeper"})
+    check("seven bad sections recorded by name", set(errors.keys()), {
+        "li/bad/noncontiguous",
+        "li/bad/too-many",
+        "li/bad/duplicate-number",
+        "li/bad/no-fence",
+        "li/bad/variant-on-blank",
+        "li/bad/token-drift",
+        "li/bad/identical",
+    })
+    check("every error names its own section",
+          all(errors[name].startswith(name + ":") for name in errors), True)
+    check("noncontiguous message names 'not contiguous from 2'",
+          "not contiguous from 2" in errors["li/bad/noncontiguous"], True)
+    check("too-many message names LINKEDIN_MAX_VARIANTS",
+          "LINKEDIN_MAX_VARIANTS" in errors["li/bad/too-many"], True)
+    check("duplicate-number message names the repeated label",
+          "two **Variant 2** labels" in errors["li/bad/duplicate-number"], True)
+    check("no-fence message names the missing fence",
+          "has no fenced body" in errors["li/bad/no-fence"], True)
+    check("variant-on-blank message names the blank slot",
+          "blank but carries a variant" in errors["li/bad/variant-on-blank"], True)
+    check("token-drift message names the token-set mismatch",
+          "token set differs" in errors["li/bad/token-drift"], True)
+    check("identical message names the duplicate body",
+          "byte-identical" in errors["li/bad/identical"], True)
+
+
+def test_wpu8_bad_keeper_section_parses_with_a_real_variant():
+    specs, _ = parse_linkedin_lenient(_WPU8_BAD_FIXTURE)
+    spec = specs["li/good/keeper"]
+    check("keeper's message 1 carries 2 bodies", len(spec.messages[1].bodies), 2)
+    check("keeper's variant_counts", spec.variant_counts, (1, 2, 1))
+
+
+def test_wpu8_variant_more_than_max_raises_with_the_constant_named():
+    text = (
+        "# t\n\n## li/only/one\n\n"
+        "**Request**\n```\n(blank — no note, plain connection request)\n```\n\n"
+        "**Message 1**\n```\nPrimary.\n\n- {{sender_first_name}}\n```\n"
+        "**Variant 2**\n```\nTwo.\n\n- {{sender_first_name}}\n```\n"
+        "**Variant 3**\n```\nThree.\n\n- {{sender_first_name}}\n```\n"
+        "**Variant 4**\n```\nFour.\n\n- {{sender_first_name}}\n```\n"
+    )
+    _expect_raises("more than LINKEDIN_MAX_VARIANTS bodies raises",
+                    parse_linkedin_text, text)
+
+
+def test_wpu8_module_still_has_no_forbidden_imports_after_the_variants_extension():
+    # The two existing guard tests already scan the WHOLE file for
+    # forbidden imports, so they cover this unit's new code automatically
+    # without needing to be edited — this test just pins that the module
+    # still compiles clean and still exposes the pure functions this unit
+    # added, as a direct regression lock for the extension itself.
+    src = open(os.path.join(os.path.dirname(__file__), "copy_doc.py"),
+               encoding="utf-8").read()
+    for forbidden in ("smartlead", "campaign_reconcile", "dispatch", "provider",
+                       "urllib", "socket", "http", "subprocess"):
+        check(f"copy_doc.py (post-WPU8) never imports {forbidden}",
+              (f"import {forbidden}" in src) or (f"from {forbidden}" in src)
+              or (f"from .{forbidden}" in src) or (f"from tools.ingest.{forbidden}" in src),
+              False)
+    check("_li_variant_bodies exists", hasattr(cd, "_li_variant_bodies"), True)
+    check("_li_collect_bodies exists", hasattr(cd, "_li_collect_bodies"), True)
+
+
 # ---------------------------------------------------------------- module hygiene
 
 def test_module_imports_stdlib_and_dataclasses_only():
@@ -1050,6 +1222,19 @@ TESTS = (
     test_real_linkedin_doc_has_no_unmapped_tokens_anywhere,
     test_real_linkedin_doc_approved_is_none_or_true_for_all_8,
     test_linkedin_parse_lenient_reads_the_good_fixture_with_no_errors,
+    test_wpu8_max_variants_constant_is_3,
+    test_wpu8_real_linkedin_doc_variant_counts_all_1_and_descriptor_line_ignored,
+    test_wpu8_good_fixture_variant_counts_per_section,
+    test_wpu8_bodies_0_is_body_identity_across_both_fixtures_and_the_real_doc,
+    test_wpu8_good_fixture_variants_carry_the_same_token_set_as_variant_1,
+    test_wpu8_good_fixture_token_accumulated_once_though_every_variant_carries_it,
+    test_wpu8_good_fixture_collision_variant_colon_descriptor_never_becomes_a_variant,
+    test_wpu8_linkedin_validate_lines_carries_the_variants_term_after_delays,
+    test_wpu8_bad_fixture_strict_parse_raises,
+    test_wpu8_bad_lenient_isolates_all_seven_and_keeps_the_keeper,
+    test_wpu8_bad_keeper_section_parses_with_a_real_variant,
+    test_wpu8_variant_more_than_max_raises_with_the_constant_named,
+    test_wpu8_module_still_has_no_forbidden_imports_after_the_variants_extension,
     test_module_imports_stdlib_and_dataclasses_only,
     test_module_makes_no_network_calls_by_construction,
     test_dataclasses_are_frozen,

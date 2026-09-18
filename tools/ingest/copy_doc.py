@@ -534,6 +534,14 @@ LINKEDIN_DEFAULT_DELAYS: tuple[int, ...] = (3, 7)   # days AFTER the previous me
 LINKEDIN_REQUEST = "request"
 LINKEDIN_MESSAGE = "message"
 
+# WPU8 U1 — a slot may carry this many total bodies (variant 1, the
+# existing primary fenced block, plus up to two more pre-approved
+# alternatives). See the module docstring addendum below this banner's
+# sibling section for the full design; this constant is the one machine
+# limit on "how many," everything else about a variant's CONTENT is a
+# copy-review rule enforced by Luka in the Google Doc, never by this parser.
+LINKEDIN_MAX_VARIANTS = 3
+
 # Split on `## ` (two hashes). This doc never uses `### `, so there is no
 # ambiguity with the Smartlead doc's `_SECTION_SPLIT_RE` above.
 _LI_SECTION_SPLIT_RE = re.compile(r"(?m)^## ")
@@ -547,6 +555,13 @@ _LI_LABEL_RE = re.compile(
 # The first fenced block after a label. Content is everything between the
 # opening fence's newline and the closing fence, verbatim.
 _LI_FENCE_RE = re.compile(r"```[^\n]*\n(.*?)```", re.DOTALL)
+
+# A variant sub-label INSIDE a slot's own segment: `**Variant 2**`, on its
+# own line, nothing else. Deliberately requires whitespace then a digit
+# right after "Variant" — the real doc's per-campaign descriptor line
+# (`**Variant:** L3 Ops, sales-general, no-note`) has a colon there
+# instead, and a colon is not `\s+\d+`, so it can never match this regex.
+_LI_VARIANT_LABEL_RE = re.compile(r"(?m)^\*\*Variant\s+(\d+)\*\*\s*$")
 
 # Today's doc literally: "(blank — no note, plain connection request)".
 _LI_BLANK_RE = re.compile(r"^\(\s*blank\b.*\)$", re.IGNORECASE | re.DOTALL)
@@ -566,6 +581,16 @@ class LinkedInMessage:
     body: str                # verbatim, {{token}} spelling, "" for a no-note request
     delay_after_days: int    # OUR after-semantics: days to wait AFTER this step; last step 0
     delay_explicit: bool     # True when the heading carried "(+N days)"
+    bodies: tuple[str, ...] = ()  # WPU8 U1: (body, *variants) — bodies[0] IS body, always;
+                              # a slot with no `**Variant N**` label is (body,), unchanged
+                              # from every doc written before this field existed. Defaults
+                              # to () so a hand-built caller that only cares about `body`
+                              # keeps working; __post_init__ below resolves the empty
+                              # default to (body,) so bodies[0] == body always holds.
+
+    def __post_init__(self) -> None:
+        if not self.bodies:
+            object.__setattr__(self, "bodies", (self.body,))
 
 
 @dataclass(frozen=True)
@@ -574,13 +599,27 @@ class LinkedInSpec:
     approved: bool | None            # True = "yes"; False = an explicit non-yes; None = no marker
     approval_note: str               # the marker's verbatim value, "" when absent
     messages: tuple[LinkedInMessage, ...]   # request first, then message 1..n
-    note_chars: int                  # len(messages[0].body)
-    has_note: bool                   # bool(messages[0].body.strip())
+    note_chars: int                  # max(len(b) for b in messages[0].bodies) — the
+                                       # longest variant, so the load-time length gate
+                                       # (campaign_reconcile.py) catches an over-long
+                                       # request variant, not just bodies[0]
+    has_note: bool                   # any(b.strip() for b in messages[0].bodies)
     copy_pending: bool
     known_tokens: tuple[str, ...]
     unmapped_tokens: tuple[str, ...]
     unfillable_tokens: tuple[str, ...]
     delays_defaulted: bool           # any message delay came from LINKEDIN_DEFAULT_DELAYS
+    variant_counts: tuple[int, ...] = ()  # WPU8 U1: len(m.bodies) per message, request
+                                       # first — parallel to `messages`. Defaults to () so
+                                       # a hand-built spec (real parser output always fills
+                                       # it) keeps working; __post_init__ derives it from
+                                       # `messages` when left empty.
+
+    def __post_init__(self) -> None:
+        if not self.variant_counts and self.messages:
+            object.__setattr__(
+                self, "variant_counts", tuple(len(m.bodies) for m in self.messages)
+            )
 
 
 def _li_fence_body(segment: str) -> str | None:
@@ -622,6 +661,117 @@ def _li_extract_body(name: str, label: re.Match, label_repr: str, *,
     return raw
 
 
+def _li_variant_bodies(name: str, label_repr: str, segment: str) -> tuple[str, ...]:
+    """WPU8 U1. Every `**Variant N**` body in `segment`, N ascending from 2
+    — a slot's OWN alternative bodies, never including the primary (variant
+    1, already read elsewhere as the segment's first fence, before any
+    `**Variant**` label ever appears). Each variant's body is the first
+    fenced block after its own label and before the next `**Variant**`
+    label, or the end of `segment` — `segment` is already bounded to the
+    next top-level `**Request**`/`**Message N**` label by
+    `_li_segment_after`, so a missing fence here can never accidentally
+    read the NEXT slot's own body instead.
+
+    Raises the three closed defects that are shape-only, checkable from
+    this slot's labels and fences alone (the two that need to compare a
+    variant's CONTENT against the primary body live in
+    `_li_collect_bodies`, below, since this function never sees the
+    primary): a repeated `N`, a label with no fence after it, more than
+    `LINKEDIN_MAX_VARIANTS` bodies total (the primary counted in), or
+    numbers not contiguous starting at 2. Returns `()` for a slot with no
+    `**Variant**` label at all — the backward-compatible, single-body
+    case every doc written before this unit existed still parses as."""
+    matches = list(_LI_VARIANT_LABEL_RE.finditer(segment))
+    if not matches:
+        return ()
+
+    bodies_by_num: dict[int, str] = {}
+    for i, vm in enumerate(matches):
+        num = int(vm.group(1))
+        if num in bodies_by_num:
+            raise CopyDocError(
+                f"{name}: {label_repr} has two **Variant {num}** labels"
+            )
+        start = vm.end()
+        end = matches[i + 1].start() if i + 1 < len(matches) else len(segment)
+        body = _li_fence_body(segment[start:end])
+        if body is None:
+            raise CopyDocError(
+                f"{name}: {label_repr} **Variant {num}** has no fenced body"
+            )
+        bodies_by_num[num] = body
+
+    total = 1 + len(bodies_by_num)  # the primary (variant 1) plus these
+    if total > LINKEDIN_MAX_VARIANTS:
+        raise CopyDocError(
+            f"{name}: {label_repr} carries {total} bodies, more than "
+            f"LINKEDIN_MAX_VARIANTS ({LINKEDIN_MAX_VARIANTS})"
+        )
+
+    nums = sorted(bodies_by_num)
+    if nums != list(range(2, 2 + len(nums))):
+        raise CopyDocError(
+            f"{name}: {label_repr} variant numbers not contiguous from 2: {nums}"
+        )
+
+    return tuple(bodies_by_num[num] for num in nums)
+
+
+def _li_collect_bodies(name: str, label_repr: str, primary_body: str,
+                        segment: str) -> tuple[str, ...]:
+    """WPU8 U1. The slot's full `bodies` tuple: `(primary_body, *variants)`
+    when `segment` carries `**Variant N**` labels, or just `(primary_body,)`
+    when it carries none — `bodies[0] == primary_body` always, matching
+    `LinkedInMessage.body`'s own invariant, and for the no-variant case this
+    is a bare 1-tuple wrap that changes nothing about any doc written
+    before this unit existed.
+
+    Applies the two closed defects `_li_variant_bodies` cannot check, since
+    they compare a variant against the PRIMARY body (or against each
+    other) rather than being visible from the labels and fences alone: a
+    variant is refused outright on a blank (no-note) slot — there is
+    nothing for "meaning-preserving alternative" to mean when the primary
+    is empty — a variant whose known-token set (via `scan_tokens`,
+    `LINKEDIN_KNOWN_TOKENS`) disagrees with variant 1's, which is the one
+    machine check standing in for "the variants stay meaning-preserving in
+    the way that matters downstream" (the PRD's own phrase: it guarantees
+    `render_linkedin`'s exclusion gates reach the same verdict whichever
+    variant a person draws), and a variant byte-identical to another body
+    already in the slot, which is never a real alternative."""
+    variants = _li_variant_bodies(name, label_repr, segment)
+    if not variants:
+        return (primary_body,)
+
+    if primary_body == "":
+        raise CopyDocError(
+            f"{name}: {label_repr} is blank but carries a variant"
+        )
+
+    bodies = (primary_body,) + variants
+    seen: list[str] = []
+    for i, body in enumerate(bodies, start=1):
+        if body in seen:
+            raise CopyDocError(
+                f"{name}: {label_repr} variant {i} is byte-identical to "
+                f"another body in the same slot"
+            )
+        seen.append(body)
+
+    base_known, base_unmapped, base_unfillable = scan_tokens(
+        primary_body, known=LINKEDIN_KNOWN_TOKENS)
+    base_set = frozenset(base_known) | frozenset(base_unmapped) | frozenset(base_unfillable)
+    for i, body in enumerate(bodies[1:], start=2):
+        known, unmapped, unfillable = scan_tokens(body, known=LINKEDIN_KNOWN_TOKENS)
+        variant_set = frozenset(known) | frozenset(unmapped) | frozenset(unfillable)
+        if variant_set != base_set:
+            raise CopyDocError(
+                f"{name}: {label_repr} variant {i}'s token set differs "
+                f"from variant 1's"
+            )
+
+    return bodies
+
+
 def _parse_linkedin_section(name: str, chunk: str) -> LinkedInSpec:
     labels = list(_LI_LABEL_RE.finditer(chunk))
     request_matches = [m for m in labels if m.group(1) == "Request"]
@@ -649,16 +799,23 @@ def _parse_linkedin_section(name: str, chunk: str) -> LinkedInSpec:
     request_body = _li_extract_body(
         name, req_m, "Request", is_request=True, all_labels=labels, chunk=chunk
     )
+    request_segment = _li_segment_after(req_m, labels, chunk)
+    request_bodies = _li_collect_bodies(name, "Request", request_body, request_segment)
 
     message_matches_sorted = sorted(message_matches, key=lambda m: int(m.group(2)))
     message_bodies: dict[int, str] = {}
+    message_bodies_full: dict[int, tuple[str, ...]] = {}
     message_explicit_days: dict[int, int | None] = {}
     for m in message_matches_sorted:
         num = int(m.group(2))
         body = _li_extract_body(
             name, m, f"Message {num}", is_request=False, all_labels=labels, chunk=chunk
         )
+        segment = _li_segment_after(m, labels, chunk)
         message_bodies[num] = body
+        message_bodies_full[num] = _li_collect_bodies(
+            name, f"Message {num}", body, segment
+        )
         message_explicit_days[num] = int(m.group(3)) if m.group(3) else None
 
     n = len(message_bodies)
@@ -667,7 +824,7 @@ def _parse_linkedin_section(name: str, chunk: str) -> LinkedInSpec:
     unmapped_acc: list[str] = []
     unfillable_acc: list[str] = []
     seen_tok: set[str] = set()
-    copy_pending = COPY_PENDING in request_body
+    copy_pending = False
 
     def _accumulate(body: str) -> None:
         nonlocal copy_pending
@@ -687,13 +844,20 @@ def _parse_linkedin_section(name: str, chunk: str) -> LinkedInSpec:
                 seen_tok.add(tok)
                 unfillable_acc.append(tok)
 
-    _accumulate(request_body)
+    # WPU8 U1: every body in every slot, not just bodies[0] — a token that
+    # only shows up in variant 2 or 3 must still surface in the spec's own
+    # accumulated tokens, and copy_pending must still fire off a variant
+    # that carries COPY PENDING even when variant 1 does not.
+    for body in request_bodies:
+        _accumulate(body)
     for num in range(1, n + 1):
-        _accumulate(message_bodies[num])
+        for body in message_bodies_full[num]:
+            _accumulate(body)
 
     messages: list[LinkedInMessage] = [
         LinkedInMessage(kind=LINKEDIN_REQUEST, index=0, body=request_body,
-                         delay_after_days=0, delay_explicit=False)
+                         delay_after_days=0, delay_explicit=False,
+                         bodies=request_bodies)
     ]
     delays_defaulted = False
     for i in range(1, n + 1):
@@ -712,6 +876,7 @@ def _parse_linkedin_section(name: str, chunk: str) -> LinkedInSpec:
         messages.append(LinkedInMessage(
             kind=LINKEDIN_MESSAGE, index=i, body=message_bodies[i],
             delay_after_days=delay, delay_explicit=explicit,
+            bodies=message_bodies_full[i],
         ))
 
     approved: bool | None = None
@@ -726,13 +891,14 @@ def _parse_linkedin_section(name: str, chunk: str) -> LinkedInSpec:
         approved=approved,
         approval_note=approval_note,
         messages=tuple(messages),
-        note_chars=len(messages[0].body),
-        has_note=bool(messages[0].body.strip()),
+        note_chars=max(len(b) for b in messages[0].bodies),
+        has_note=any(b.strip() for b in messages[0].bodies),
         copy_pending=copy_pending,
         known_tokens=tuple(known_acc),
         unmapped_tokens=tuple(unmapped_acc),
         unfillable_tokens=tuple(unfillable_acc),
         delays_defaulted=delays_defaulted,
+        variant_counts=tuple(len(m.bodies) for m in messages),
     )
 
 
@@ -793,6 +959,7 @@ def linkedin_validate_lines(specs: dict[str, LinkedInSpec]) -> list[str]:
     lines: list[str] = []
     for name, spec in specs.items():
         delays = [m.delay_after_days for m in spec.messages]
+        variants = list(spec.variant_counts)
         approved_str = ("unmarked" if spec.approved is None
                          else "yes" if spec.approved else "no")
         unmapped = ", ".join(spec.unmapped_tokens) if spec.unmapped_tokens else "-"
@@ -801,6 +968,7 @@ def linkedin_validate_lines(specs: dict[str, LinkedInSpec]) -> list[str]:
             f"{name} · steps={len(spec.messages)} "
             f"· note={'y' if spec.has_note else 'n'}({spec.note_chars}) "
             f"· approved={approved_str} · delays={delays} "
+            f"· variants={variants} "
             f"· unmapped={unmapped} · unfillable={unfillable}"
         )
     return lines
