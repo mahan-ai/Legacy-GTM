@@ -226,7 +226,7 @@ When: **before order** · **at provisioning** · **before first send** · **week
 | 47 | Out-of-office: set Intelligent AI Lead Categorisation to ignore OOO, and enable re-activate after a delay. Otherwise OOO counts as a reply and stops the sequence | SL / US | before first send | helpcenter.smartlead.ai/en/articles/103 and /99 |
 | 48 | Stop-on-reply only. Never stop on open or click | SL | before first send | helpcenter.smartlead.ai/en/articles/34 |
 | 49 | Schedule: weekdays only, 08:00 to 11:00 in the **recipient's** timezone, randomised gaps | SL / US | before first send | section 6.5 |
-| 50 | ESP matching on, so Gmail leads get Google mailboxes and Outlook leads get Microsoft ones | SL | before first send | helpcenter.smartlead.ai/en/articles/34 |
+| 50 | ESP matching on, but as a **preference only** — once the matched queue runs dry, Smartlead sends surplus non-matching mailboxes to the remaining leads anyway. The hard rule (Microsoft mailboxes write only to Microsoft-hosted recipients) is enforced by keeping Microsoft sender capacity below Microsoft-hosted lead inflow, checked weekly in per-account stats | SL / US | before first send, weekly | helpcenter.smartlead.ai/en/articles/72; corrected 2026-09-18, see Addendum |
 | 51 | Warm-up stays on permanently at a low daily count. Never run InboxKit's paid warm-up alongside it | SL / US | always | api.smartlead.ai/guides/email-warmup |
 | 52 | Verify every address before it enters a campaign | SL / US | weekly | helpcenter.smartlead.ai/en/articles/196 |
 
@@ -2058,12 +2058,15 @@ about 27x.** TERRL does not constrain this plan at all, and the per-domain tenan
 what makes that true. It would constrain a design that pooled all 52 Microsoft mailboxes
 into one tenant far less comfortably, and it flatly forbids a trial tenant.
 
-**One newer limit to know.** *"beginning in April 2026, Exchange Online will begin enforcing
-an external recipient rate limit of 2,000 recipients in 24 hours"* per mailbox, applying to
-*"all cloud-hosted mailboxes of tenants created after that date"*
-(https://techcommunity.microsoft.com/blog/exchange/exchange-online-to-introduce-external-recipient-rate-limit/4114733,
-fetched 2026-09-17). Any tenant created now falls under it. At 10 a day we use 0.5 percent
-of it.
+**Correction, 2026-09-18: the limit below never took effect.** ~~*"beginning in April 2026,
+Exchange Online will begin enforcing an external recipient rate limit of 2,000 recipients in 24
+hours"* per mailbox, applying to *"all cloud-hosted mailboxes of tenants created after that
+date"*~~ (https://techcommunity.microsoft.com/blog/exchange/exchange-online-to-introduce-external-recipient-rate-limit/4114733).
+Microsoft's originating post is now marked **CANCELLED**, and a follow-up post confirms it is
+*"being canceled indefinitely at this time"*
+(https://techcommunity.microsoft.com/.../4483498, 2026-01-06). **There is no per-mailbox
+external-recipient cap of this kind in effect.** See the Addendum and
+`../research/provider-fleet-design-2026-09-18.md` (change 4).
 
 **Bottom line: published provider limits are not our constraint. Reputation is.**
 
@@ -2166,10 +2169,13 @@ features of it are worth the evidence:
   created in one window is precisely the pattern in the documented Workspace suspension
   reports, and it is the shape Spamhaus calls snowshoe. Staging costs a week and removes a
   correlated failure mode.
-- **Microsoft first.** Every M365 tenant must exist with our admin access before the end of
-  December 2026, when SMTP AUTH basic authentication is disabled by default for existing
-  tenants and unavailable by default for new ones. That deadline is the most time-sensitive
-  constraint in the whole programme.
+- **Microsoft first, though the deadline is softer than it first reads (corrected 2026-09-18).**
+  Every M365 tenant should still exist with our admin access well before end of December 2026,
+  when SMTP AUTH basic authentication flips **off by default for existing tenants** — but an
+  admin can re-enable it, and Microsoft has not set a final removal date (announcement expected
+  H2 2027). New tenants created after December 2026 get it off by default with no override. The
+  real dependency is holding tenant admin (InboxKit's) so it can be flipped back on if needed,
+  not a hard cutoff (techcommunity.microsoft.com/.../4489835, 2026-01-27; see Addendum).
 
 ### 6.6 Time of day, timezone, weekdays
 
@@ -2752,8 +2758,20 @@ Ordered so that a "no" on the first four changes the plan.
 4. **Microsoft SMTP AUTH, today and after December 2026.** Confirm Authenticated SMTP and
    IMAP are enabled per mailbox, that security defaults are **off** in each tenant (security
    defaults disable SMTP AUTH outright), and that we hold tenant admin so we can re-enable
-   basic auth after Microsoft disables it by default at the end of December 2026. You ship
-   MFA enabled by default; how do the two coexist?
+   basic auth after Microsoft disables it by default at the end of December 2026 (final removal
+   is a separate, still-unannounced date, expected H2 2027). You ship MFA enabled by default;
+   how do the two coexist?
+4a. **Tenant region (added 2026-09-18).** Our pilot Microsoft tenant is provisioned in South
+    India (`PROD.OUTLOOK.COM INDP287`, outbound `2a01:111:f403:c409::2`), while you market
+    *"Microsoft 365 accounts... similarly provisioned on US/North American infrastructure"* and
+    publish a 12-18 percent placement penalty for Asian-region IPs, worst at Outlook
+    (inboxkit.com/learn/us-ip-benefits-guide). Can our tenant(s) be reprovisioned to a US
+    region? This is the most plausible single cause of the pilot's Microsoft → Gmail spam
+    result (`../research/provider-fleet-design-2026-09-18.md` §2.7).
+4b. **Tenant isolation and trial status (added 2026-09-18).** Is each Microsoft 365 domain its
+    own isolated tenant, so one restriction doesn't cascade across domains? And are these paid,
+    non-trial tenants? Neither is documented anywhere in your material, and both change how much
+    a `550 5.7.233`/`5.7.705` block would cost us.
 
 **DNS and authentication**
 
@@ -2834,3 +2852,35 @@ Ordered so that a "no" on the first four changes the plan.
     `spf=pass`, `dkim=pass` and `dmarc=pass` with the sending domain in `d=`.
 26. The Google Admin console billing page on one Workspace domain, to confirm who the
     reseller of record is.
+
+---
+
+## Addendum 2026-09-18
+
+Corrections below came out of `context/research/provider-fleet-design-2026-09-18.md`, which
+went looking for provider-specific fleet rules and found three places this playbook was wrong or
+overstated. Fixed in place above; listed here so the change isn't silent.
+
+1. **Checklist item 50 (ESP matching).** Was: "so Gmail leads get Google mailboxes and Outlook
+   leads get Microsoft ones" — stated as a rule. It is a **preference**: Smartlead's own docs say
+   surplus non-matching mailboxes get used once the matched queue runs dry
+   (helpcenter.smartlead.ai/en/articles/72). The real hard rule — Microsoft mailboxes only ever
+   write to Microsoft-hosted recipients — now lives in capacity sizing (keep Microsoft sender
+   capacity below Microsoft-hosted lead inflow) plus a weekly per-account stats check, not in a
+   Smartlead setting.
+2. **§6.2, the 2,000/day external-recipient limit.** Was cited as a limit taking effect "beginning
+   in April 2026." Microsoft cancelled that proposal on 2026-01-06 before it shipped
+   (techcommunity.microsoft.com/.../4483498) — the originating post is marked CANCELLED. There is
+   no such per-mailbox cap in effect; do not plan around it.
+3. **§6.5, the SMTP AUTH deadline.** Was framed as a hard cutoff. End of December 2026 is
+   **off-by-default for existing tenants, with admin re-enable** — not a removal. Final removal
+   gets its own announcement, expected H2 2027 (techcommunity.microsoft.com/.../4489835,
+   2026-01-27).
+4. **Two new blocking questions for InboxKit (4a, 4b).** Our pilot Microsoft tenant is South
+   India while InboxKit markets US-provisioned M365 infrastructure — the most plausible cause of
+   the pilot's Microsoft → Gmail spam result. Added: can the tenant region be changed, is each
+   domain its own isolated tenant, and are these paid non-trial tenants.
+
+Full evidence, confidence ratings, and the fleet-sizing numbers these corrections feed into:
+`context/research/provider-fleet-design-2026-09-18.md`. Sizing itself lives in
+`../process/13-email-capacity-ramp.md`, not here.
