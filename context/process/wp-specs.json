@@ -828,7 +828,8 @@
         "cd /Users/lukaeric/.superset/projects/gtm-hub && npx vitest run --config tools/linkedin/vitest.config.ts send",
         "cd /Users/lukaeric/.superset/projects/gtm-hub && npx vitest run --config tools/linkedin/vitest.config.ts plan",
         "cd /Users/lukaeric/.superset/projects/gtm-hub && npx vitest run --config tools/linkedin/vitest.config.ts suppression",
-        "cd /Users/lukaeric/.superset/projects/gtm-hub && npx tsc --noEmit -p tools/linkedin/convex/tsconfig.json"
+        "cd /Users/lukaeric/.superset/projects/gtm-hub && npx tsc --noEmit -p tools/linkedin/convex/tsconfig.json",
+        "npx vitest run --config tools/linkedin/vitest.config.ts send -t \"stale|halt_campaign|unknown\""
       ],
       "constraints": [
         "Follow tools/linkedin/convex/_generated/ai/guidelines.md in every file: argument validators on every function, internalQuery/internalMutation/internalAction for anything the public internet must not call, withIndex instead of filter, bounded reads instead of .collect(), no wall-clock read inside a query, crons.interval and crons.cron only, and the two-argument ctx.db.get(table, id) and ctx.db.delete(table, id) forms",
@@ -852,7 +853,8 @@
         "The write path is SIX steps: reserve, jitter, the inline suppression refresh, conditional beginSend, the one fetch, fenced record. The refresh is a helper the action calls, never a scheduled job (round two F1)",
         "The budget timestamp is chargeAt and never reservedAt; it moves forward only, an unresolved row never ages out of a window, and spacing reads completion (round two F4)",
         "Certainty and disposition are two fields: only two classifications may carry retry_once, and a released row re-claims under a NEW attemptId with attemptHistory appended (round two F3)",
-        "A record from a retired attempt writes the fact and never the lane, the enrollment or a schedule (round two F9)"
+        "A record from a retired attempt writes the fact and never the lane, the enrollment or a schedule (round two F9)",
+        "GATE CONDITIONS (Luka, 2026-09-18 18:10, decisions.md): (1) beginSend refuses on stale reply/suppression evidence (older than the freshness window) with a regression test at 60 min refused / 5 min allowed; (2) record with disposition halt_campaign pauses the campaign in the same mutation and later beginSend calls for that campaign refuse, with a test; (3) record with delivered 'unknown' never clears seat.activeAttemptId, moves the row to needs_human, and a following beginSend on that seat refuses outbox:seat_attempt_in_flight, with a test. Each test must fail on the pre-fix code."
       ],
       "apply_allowed": false,
       "estimate_days": 3.5
@@ -1068,7 +1070,8 @@
         "WPU4",
         "WPU5",
         "WPU8",
-        "WPU3c"
+        "WPU3c",
+        "WPU4i"
       ],
       "scope": "Ground truth: PRD sections 3.2, 8.3 and 10.2 (WPU9), tools/ingest/provider.py (the Protocol), context/process/11-linkedin-heyreach.md section 1 (the integration contract, unchanged), research note 08 sections 6 and 9.6, and tools/linkedin/convex/_generated/ai/guidelines.md. Implement tools/linkedin/engine_client.py: urllib over the TEN facade routes of PRD section 3.2's method-to-endpoint contract as the second pass revised them (GET /campaigns, GET /campaigns/{campaignId}, PUT /campaigns/{campaignId}, POST /campaigns/{campaignId}/activate, POST /orders, GET /orders/{orderKey}, GET /orders/holding, POST /orders/cancel, POST /suppression, GET /report/daily; S30, G14) with the x-engine-key header from ENGINE_FACADE_KEY, a 20-second timeout, no SDK and no Convex deploy key, because a deploy key is a full-access admin credential and the facade exists precisely to keep it off the Python runtime. A 20-second timeout is an UNKNOWN outcome and never a rejection (review F8): the HTTP response can be lost after Convex has committed the enrollment, and rolling the Python and Attio side back to Never sent would then leave an active engine order represented as never enrolled and could release cross-channel exclusion. So the client distinguishes a DEFINITE rejection (a 4xx carrying a code from the closed list, which may roll back) from an UNKNOWN outcome (a timeout, a 5xx, a dropped connection, which is HELD), and resolves an unknown by retrying the same deterministic orderKey or reading GET /orders/{orderKey} until a definite answer exists. A 404 FROM THAT LOOKUP MEANS NOT PRESENT YET AND NEVER NEVER-ACCEPTED (round two F5): the original POST can still be executing while the lookup runs, so a read showing absence does not stop a concurrent, already-issued create from committing a second later, and treating 404 as proof would reintroduce through the read path exactly the race F8 closed on the write path. So a 404 keeps the submission HELD and the only resolution is retrying the same immutable order under the same key. To abandon an uncertain submission instead, POST /orders/cancel with that orderKey writes a CANCELLATION TOMBSTONE which orders.create reads in the SAME TRANSACTION it would insert the enrollment, including when no enrollment exists yet, refusing the late create with sequence:order_cancelled. Implement tools/ingest/unipile_provider.py satisfying the SendingProvider Protocol in tools/ingest/provider.py VERBATIM and register it in _REGISTRY as 'unipile'. The facade adapts the engine to OUR vocabulary, never the other way round: Campaign.status is our normalised STATUSES, Step.delay_after_days is ALWAYS days to wait AFTER a step with the last step 0. Because Unipile has no campaign object, campaign() and campaigns() are served from the engine's own campaigns table (WPU2) over GET /campaigns and GET /campaigns/{campaignId}, and activate() flips our own live flag over POST /campaigns/{campaignId}/activate, which is idempotent by content and whose unknown outcome is resolved by re-reading the campaign rather than by flipping again (review F9). The Campaigns tab's send-window columns are read through the planner's sheet reader and written onto the campaign record, blank meaning recipient-local 09:00 to 17:00 on weekdays with source default, and every enrollment order carries the RECIPIENT TIMEZONE derived once from the account's US state together with recipientTzSource; a missing or unmappable state is the FLAGGED AND COUNTED America/Los_Angeles default with recipientTzSource 'default', which is provably inside every continental-US recipient's own 09:00 to 17:00 window from a Dubai seat, and never a silent fallback to the seat's zone; a non-US or unknown country is still a pre-flight refusal (review F5, second-pass G1). add_lead and add_leads post fully rendered orders to POST /orders, idempotent on a DETERMINISTIC orderKey computed by Python as sha256 of campaignId, personId, seatId and the rendered body hashes, so a retry after an unknown outcome reproduces it exactly with no stored state, while reuse of an orderKey with different immutable content is a 409 and never an overwrite (review F8); suppression goes ONE WAY, as the POST /suppression push described below, and there is no GET /suppression anywhere in this contract; campaigns_holding answers from GET /orders/holding; pause_lead and unsubscribe_lead post to POST /orders/cancel with a code from the closed list; analytics reads GET /report/daily. normalise_event maps Unipile events onto the eight-name SEND_EVENTS tuple. On the Convex side, extend convex/http.ts (created by WPU6) by replacing ALL TEN 501 stubs with real handlers behind a constant-time x-engine-key check (second-pass S16: WPU6 said ten and WPU9 said five), and implement convex/orders.ts with the idempotent upsert on the deterministic orderKey (a repeat returns the existing enrollment with created false), the GET /orders/{orderKey} lookup that turns an unknown outcome into a definite answer, the 409 on key reuse with different immutable content, and the cancel mutation, which is idempotent on (orderKey, code) and which records late positive delivery evidence as a fact without restarting a cancelled sequence (review F3, F8). Tests must prove: a lost response followed by a retry on the same orderKey creates exactly one enrollment and returns created false the second time; an unknown outcome leaves the Python side HELD and never rolled back to Never sent, while a definite rejection does roll back; an orderKey reused with a different orderImmutableHash is refused 409; a campaign row with a blank window serves 09:00 to 17:00 weekdays with source default; an order missing a mappable recipient state is ACCEPTED with recipientTzSource 'default' and counted, while a non-US recipient is refused at pre-flight; a GET /orders/{orderKey} that returns 404 while the original POST is still in flight leaves the Python side HELD and the later commit still produces exactly one enrollment; and a cancel followed by that late commit produces NO enrollment and sequence:order_cancelled (round two F5). The /report/daily handler delegates to internal.report.daily, which WPU2 stubbed and WPU10 fills in. Wire channel-aware dispatch and pre-flight so a LinkedIn row routes to this provider from the Campaigns tab's column L, never from SENDING_PROVIDER, and so pre-flight adds the no-brace gate, the note-length gate and a governor peek that refuses a push the seat cannot possibly pace today. Three things the second pass added to this package. ORDER-TIME DEDUPE (G6): POST /orders refuses, in the same mutation that would create the enrollment, an order for a person who already holds a non-terminal LinkedIn enrollment on ANY seat, on by_personId_and_state, with sequence:duplicate_profile, and refuses the second of two orders for one person inside one dispatch batch, which orderKey idempotency does not cover because two campaigns give one person two keys. THE SUPPRESSION PUSH (G14, round two F1): Python posts do_not_contact, unsubscribes, cross-channel email replies and the end of any open email-channel window to POST /suppression on every dispatch and every event-ingress write, as an EXPLICIT PER-PERSON clear or suppressed VERDICT carrying the asOf of the Attio read behind it, because a list of suppressed people cannot distinguish a checked-and-clear person from one that was never checked; the engine stores it under a MONOTONIC observedAt rule that rejects an older update rather than applying it, and beginSend fails closed on anything that is not an explicit clear inside the 15-minute budget of PRD 6.2. The push keeps the picture warm and cannot keep it FRESH, so the engine additionally refreshes the one person it is about to contact inside the send action (WPU4, PRD 3.4 step 3); Python's side of that is only that the push payload carries verdicts and asOf values the engine can compare. This is the ONLY way the engine can see the one-channel-per-person-per-14-days rule, because email enrollments live in Attio and never reach Convex. EMAIL-TO-PERSON TRANSLATION (G6): the Protocol's campaigns_holding(emails), pause_lead(cid, email) and unsubscribe_lead(email) take emails and the engine holds none, so the Python facade resolves email to personId against Attio BEFORE the call and the engine's routes are personId-keyed.",
       "files_allowed": [
@@ -1457,6 +1460,41 @@
       ],
       "apply_allowed": false,
       "estimate_days": 1.5
+    },
+    "WPU4i": {
+      "wp": "WPU4i",
+      "title": "Send-path integration test: reserve → beginSend → fetch → record → reconcile, one owner",
+      "process_files": [
+        "context/process/12-linkedin-engine-prd.md",
+        "context/process/decisions.md",
+        "tools/linkedin/convex/_generated/ai/guidelines.md",
+        "tools/linkedin/convex/send.ts",
+        "tools/linkedin/convex/tick.ts",
+        "tools/linkedin/convex/reconcile.ts",
+        "tools/linkedin/convex/fakeUnipile.ts"
+      ],
+      "depends_on": [
+        "WPU4",
+        "WPU5",
+        "WPU3c"
+      ],
+      "scope": "Ground truth: decisions.md 2026-09-18 18:10 (the three send-path gaps and the integration-owner rule), PRD §5 (send path), §12 F1/F3, and the WPU4/WPU5 code as committed. Write tools/linkedin/convex/sendpath.test.ts on convex-test with FakeUnipile (fixtures/unipile/fake/) driving the COMPLETE path end to end through the real modules, never mocks of them: tick reserves under the governor → jitter (clock-controlled) → beginSend re-checks control, pause, health, suppression freshness and windows → the one transport call → record (fenced) → WPU5 reconcilePass. Scenarios, each asserting the seat lane, the enrollment state, the outbox row, the actionEvents row and the ledger row together: (a) happy invite; (b) stale reply evidence at 60 min refused, 5 min allowed; (c) halt_campaign pauses the campaign and the next enrollment in it is refused at beginSend while another campaign proceeds; (d) delivered unknown keeps activeAttemptId, row needs_human, next beginSend refuses outbox:seat_attempt_in_flight, reconcilePass then resolves it from the sent-invitations page; (e) fence mismatch refuses and writes nothing; (f) maybe-sent (fetch threw after the request was written) resolves through reconcile, never by retry. One owner, one file; findings about the modules under test are reported, not fixed here.",
+      "files_allowed": [
+        "tools/linkedin/convex/sendpath.test.ts"
+      ],
+      "acceptance": [
+        "cd /Users/lukaeric/.superset/projects/gtm-hub && npx vitest run --config tools/linkedin/vitest.config.ts sendpath",
+        "cd /Users/lukaeric/.superset/projects/gtm-hub && npx tsc --noEmit -p tools/linkedin/convex/tsconfig.json"
+      ],
+      "constraints": [
+        "One file, one owner; nothing outside tools/linkedin/convex/sendpath.test.ts is edited",
+        "Real modules under test; only the transport is the FakeUnipile and only the clock is controlled",
+        "A scenario that cannot pass because of a defect in send.ts/tick.ts/reconcile.ts is reported as a finding with the failing assertion, not worked around",
+        "No network, no deployment",
+        "Follow tools/linkedin/convex/_generated/ai/guidelines.md"
+      ],
+      "apply_allowed": false,
+      "estimate_days": 0.5
     }
   },
   "notes_for_next_specs": {
