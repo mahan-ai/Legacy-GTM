@@ -22,15 +22,22 @@ Evidence tags: **VERIFIED** = we or a named third party ran it ·
 named places, in shadow mode, and do not touch the send path.** Three reasons,
 in order of weight.
 
-**(1) The thing the tweet demonstrates is the thing we already do worst.**
+**(1) The thing the tweet demonstrates is the thing we already do blind.**
 "N companies × one profile → ranked fit + calibrated confidence + mismatch
 detection" is node 2 of Find People (`02-find-people.md`) and node 4 of the
-decision layer, and today it is a regex table with a cheap-model tail that
-leaves **31% of roster titles unmapped** (`02-find-people.md`, measured
-2026-09-10) and carries **no confidence signal at all**. `tools/ingest/llm.py`
-returns a value or a `null`; there is no number to threshold on, so there is no
-automatable middle between "trust it" and "a human looks". Jev's whole product
-is that middle.
+decision layer. **Coverage is not the problem** — that is the correction to make
+first, because the "31% unmapped titles" figure in `02-find-people.md` is a
+**2026-09-10 pre-tool measurement and is now stale**: `enrich.target_level` runs
+at 99.4% coverage, the model tail resolves 12 of 12 titles per account for
+**$0.0003**, and the per-account `unclassified_title` cut fell from 6.8 people to
+1.8 (`tools/finder/CLAUDE.md`). **The problem is that none of it is measured and
+none of it is gateable.** `tools/ingest/llm.py` returns a value or a `null`;
+there is no accuracy check against ground truth after the bake-off, and no number
+to threshold on, so there is no automatable middle between "trust it" and "a
+human looks". Jev's whole product is that middle — and we already believe in it:
+`tools/ingest/bench_models.py:8-12` scores candidate models on **over-confidence**
+because "a model that is confidently wrong is worse than one that abstains."
+That sentence is the Jev thesis, already written into our own bench harness.
 
 **(2) Our real constraint is the usage window, not dollars.** The weekly Claude
 Code usage limit killed a build wave at 8 of 91 agents on 09-16 and slipped
@@ -131,12 +138,14 @@ call either model."
 
 | # | Decision | Today | Jev shape | Why it wins |
 |---|---|---|---|---|
-| **B1** | **Title → seniority + role_type** (the slice) | `tools/ingest/enrich.py:24-25` regex table, then `tools/ingest/llm.py` → OpenRouter `qwen/qwen3.7-flash`, JSONL prompt, temp 0, batches of 60. **Shared by `tools/finder/rank.py:174`**, so one change fixes ingest *and* roster ranking | one Choice over `SENIORITY` (5), one Choice over `ROLE_TYPE` (9), plus Nouls for the `target-roles.md` gate rules, all in one call per person | **31% of roster titles unmapped today.** And the gates in `target-roles.md` are semantic, not lexical: "Community Manager only at MF/HOA PM co", "Office Manager at ≤20-emp firms = L2–L3 ops lead", "reject CFA/AUM/fund profiles", "bare Service Manager = IT noise", "VP Real Estate = bank noise", "Managing Broker at sales brokerage = drop". A regex cannot read those; a Choice with the company record in `state` can. `enrich.py`'s own comments record the cost of trying: `c[eftoi]o` matched the "coo" in "coordinator" and **routed every Leasing Coordinator into executive campaigns** |
+| **B1** | **Title → seniority + role_type** (the slice) | `tools/ingest/enrich.py:24-25` regex table, then `tools/ingest/llm.py` → OpenRouter `qwen/qwen3.7-flash`, JSONL prompt, temp 0, batches of 60. **Shared by `tools/finder/rank.py:174`**, so one change fixes ingest *and* roster ranking | one Choice over `SENIORITY` (5), one Choice over `ROLE_TYPE` (9), plus Nouls for the `target-roles.md` gate rules, all in one call per person | **Not coverage — calibration.** The tail resolves ~100% of what it is sent at $0.0003/account, but nothing measures whether it is *right*, and `rank.py:326-334` is reduced to a **binary** confidence proxy: it sorts `regex`-classified people ahead of `model`-classified ones for the same slot. That is a one-bit confidence signal already driving pick order — a calibrated probability is a drop-in upgrade to a mechanism that exists. And the gates in `target-roles.md` are semantic, not lexical: "Community Manager only at MF/HOA PM co", "Office Manager at ≤20-emp firms = L2–L3 ops lead", "reject CFA/AUM/fund profiles", "bare Service Manager = IT noise", "VP Real Estate = bank noise", "Managing Broker at sales brokerage = drop". A regex cannot read those; a Choice with the company record in `state` can. `enrich.py`'s own comments record the cost of trying: `c[eftoi]o` matched the "coo" in "coordinator" and **routed every Leasing Coordinator into executive campaigns** |
 | **B2** | **Company → niche / sub_niche (multi-value)** | deliberately **not** automated. `llm.py`'s docstring: qwen3.7-flash 79%, qwen3-30b 64%, gemma-3-12b 33% against 8,386 Sonnet-classified companies, "all failing the same way — picking one value where two apply" | **not** a Choice. **One Noul per niche value**, fanned out in a single call: "does this company manage property for other owners?", "…operate as a real estate brokerage?", "…franchise?" | This is the highest-value finding in the audit. The measured failure is single-select collapse, and independent Nouls **structurally cannot** collapse two true values into one — each is its own probability. `kw.com` returns high on both franchise and brokerage instead of picking. It also fixes the `account-gap-strategy.md` denominator problem: 55 blank sub-niches, 238 ambiguous dual-niche firms, 254 blank `employee_range` |
-| **B3** | **Hook judge** | `tools/research/judge.py`: regex for em dashes / banned tells / company names, then **one Sonnet pass per ten** for specificity, voice, angle diversity, hook×body coherence — and the same call also **rewrites** | Score per dimension + Noul per rule, per hook; **only failures go to Sonnet to rewrite** | The judge is two jobs welded together. Judging is bounded (Jev-shaped); rewriting is generation (LLM-shaped). Split them and every hook gets judged for ~$0.0001 while only the ~15% that fail cost a Sonnet call. Batch 4's judge **died at the session limit** — this is throughput, not just cost |
+| **B3** | **Hook judge** | `tools/research/judge.py`: regex for em dashes / banned tells / company names, then **one model pass per ten** — and in `context/process/workflows/daily-loop.js` the judge runs on **opus/high** for specificity, voice, angle diversity, hook×body coherence — and the same call also **rewrites** | Score per dimension + Noul per rule, per hook; **only failures go to Sonnet to rewrite** | The judge is two jobs welded together. Judging is bounded (Jev-shaped); rewriting is generation (LLM-shaped). Split them and every hook gets judged for ~$0.0001 while only the ~15% that fail cost a Sonnet call. Batch 4's judge **died at the session limit** — this is throughput, not just cost |
 | **B4** | **Identity match** in personalization | `tools/research/identify.py` — writes a prompt file, a Claude Code session answers with Haiku, ten people per call: "same company, city or title?" | three Nouls per person, one call | Batch 3 **missed two stale titles** and they reached Luka's review. "Does this hit describe the same person as this record?" is the textbook Noul. It is also gateable: below threshold → the evidence pack goes to the digger tail instead of producing a hook |
 | **B5** | **Reply sentiment**, all channels | **three different answers today.** Email: we consume *the provider's* sentiment off the webhook payload (`tools/ingest/events.py` §2 — `reply_received` "whose payload carries a positive sentiment"), a black box that differs between Instantly, Smartlead and HeyReach. LinkedIn: **nothing classifies it** — D5, closed: a human classifies, in LinkedIn (`12-linkedin-engine-prd.md:2805`) | one Choice (interested / not now / referral / unsubscribe / auto-reply / other) + Nouls (meeting requested, asked what we do) + Score (warmth), on our side of the wire | One classifier all three channels share, that we own, that returns a number. D5 was closed *because* a sentiment guess with no confidence is worse than a human — a calibrated probability with a high bar plus escalate-below-threshold is a materially different proposition, and worth reopening as a **question for Luka**, not a change I would make |
 | **B6** | **Account ranking** — the tweet's exact shape | does not exist. `tools/planner/accounts.py` picks by state and oldest-last-touch | Score per account against the ICP rubric, fanned out; rank by score × confidence | 1,934 accounts, 21,568 people. Ranking the batch of 25 by *fit* instead of *staleness* is new capability, not a replacement (§3) |
+| **B7** | **Fuzzy person match** | `resolve._person_by_name_domain` — the fuzzy tier **never auto-merges**, by design | one Noul: "are these two records the same person?" | A conservative tier that refuses to decide is the definition of a gap a calibrated probability can close *at a high threshold only*. Invariant 5 ("match before create") stays; this only moves the auto-merge bar from "never" to "never below 0.98" |
+| **B8** | **Sub-niche applicability** | `route._sub_niche_applies` — a 12-token hardcoded taxonomy; **unrecognised tokens silently contribute nothing** | one Noul per campaign row: "does this company's sub-niche fit this use case?" | Silent no-ops in a routing table are the worst failure shape we have: nothing errors, leads just quietly do not route. Note this is the one Bucket-B item that touches routing, so it would be **advisory only** — a flag on the run report, never a write |
 
 ### Bucket C — where it does not fit
 
@@ -163,11 +172,12 @@ asking.
    queue rather than silent noise. This is the tweet, pointed at our 1,934
    accounts instead of 400 companies.
 2. **Slice backfill, at last.** 0 of 2,174 people carried a slice on 09-15 and
-   the dry backfill would only set **3,960 of 21,568** (`status-board.md` §1),
-   because the regex tier cannot answer for the rest and `fill.py` "fills nothing
-   until the slice backfill runs". A one-off Jev pass over the 17,608 unclassified
-   people is a sub-dollar job that unblocks a node that is currently blocking the
-   whole loop.
+   the dry backfill would set only **3,960 of 21,568** (`status-board.md` §1),
+   while `fill.py` "fills nothing until the slice backfill runs". Part of that
+   shortfall is a decision Luka owes (the approach for L4), not a classification
+   gap — so Jev does not unblock it on its own. But a one-off pass over the
+   remaining 17,608 costs well under a dollar, and it is the difference between
+   a backfill that covers a fifth of the CRM and one that covers most of it.
 3. **Pre-send coherence check on every lead, not a sample.** Today Luka reviews
    "a random 15 per 100" (`05-personalize.md` node 8). A Noul per lead — "does
    this hook's theme actually connect to this campaign's body?", "does this hook
@@ -211,7 +221,7 @@ store its output:
 | Path | How | Fit |
 |---|---|---|
 | **Vercel AI Gateway** (recommended) | `experimental_evaluate` from `ai` (AI SDK **7.0.105+**), `model: 'typesafe-ai/jev'`, auth by `AI_GATEWAY_API_KEY` | **No waitlist.** Frontends already deploy on Vercel (`CLAUDE.md` standard stack), and `gtm-ingest.vercel.app` is already our webhook hop. Supports `providerOptions: { gateway: { zeroDataRetention: true } }` — **the only path advertising ZDR + no-training for non-enterprise**, which matters because our state is third-party personal data (names, titles, employers). TypeSafe direct advertises ZDR to enterprise only |
-| **TypeSafe Python SDK** | `uv add typesafe-sdk`; `TypeSafeClient().system_one(state=…, questions={…})` | The natural fit for `tools/ingest`, `tools/finder`, `tools/planner` (all Python), but needs the waitlist **and** `api.typesafe.ai` unblocked — see below |
+| **A ~30-line `urllib` client** (Python side) | one `POST https://api.typesafe.ai/v1/systemone` with a JSON body, exactly as `tools/ingest/llm.py:45` already does for OpenRouter | **Not** `uv add typesafe-sdk`. `tools/ingest/CLAUDE.md` is explicit: "No dependencies outside the standard library — `urllib`, `csv`, `dataclasses`." The Jev API is a single POST; the official SDK buys us typed helpers we would pay for with the first third-party dependency in the pipeline. Needs the waitlist **and** `api.typesafe.ai` unblocked — see below |
 | **Cloudflare Workers AI** | `env.AI.run('typesafe/jev', {state, questions})` | Not our stack. Ignore |
 
 **Two things that change the risk calculation:**
@@ -257,11 +267,15 @@ Shadow mode, two classifiers, two weeks, no send-path exposure.
 1. **Unblock.** Waitlist signup + either allowlist `api.typesafe.ai` in the web
    environment or set `AI_GATEWAY_API_KEY` and use the Gateway. Nothing else can
    start until this is done.
-2. **Label a ground truth set.** ~300 titles drawn from the roster tail that
-   `rank.py` stopped with `unclassified_title` / `unmapped_function`, plus ~200
-   companies from the 8,386 already Sonnet-classified for niche. We already own
-   both — `context/research/data/` and the existing Attio values. This is the
-   step that makes every number afterwards real rather than vendor homework.
+2. **Label a ground truth set** — and label the right thing. Not just the
+   `rank:unclassified_title` / `unmapped_function` stops (those are down to ~1.8
+   people per account), but **~300 titles the qwen tail already answered**, with
+   `title_source='model'`, checked by hand. That is the population nobody has
+   ever measured: it resolves at ~100% and its accuracy is unknown. Plus ~200
+   companies from the 8,386 already Sonnet-classified for niche. We own both
+   already. This is the step that makes every number afterwards ours rather than
+   TypeSafe's — and it has standalone value: it makes the *current* tail
+   measurable for the first time, whatever we decide about Jev.
 3. **Write the question sets**, not the integration: B1 (slice) and B2 (niche
    multi-Noul), as typed question sets behind one thin client that honours the
    `llm.py` optional-by-construction contract.
@@ -279,11 +293,13 @@ routing, and D5 (LinkedIn sentiment). B5 and B6 are proposals for Luka, not work
 
 ## 8 · First step this week
 
-One thing: **request Gateway access and label the 300-title ground truth set from
-the `rank:unclassified_title` stops we have already logged.** The labels are the
-asset — they outlive Jev, they make the qwen tail measurable for the first time,
-and they are the only way any of the numbers above become ours rather than
-TypeSafe's. Do not write a client until the labels exist.
+One thing: **hand-label 300 titles the qwen tail already answered.** Not the
+stops — the answers. Nothing has checked them since `bench_models.py` chose the
+model against Sonnet labels for *niche*, and seniority/role_type has never been
+scored at all. The labels are the asset: they outlive Jev, they make the current
+tail measurable for the first time, and they are the only way any number above
+becomes ours rather than TypeSafe's. Request Gateway access in parallel. **Do not
+write a client until the labels exist.**
 
 And do it **after** the pilot. The machine is 10 leads and one go-line away from
 sending (`status.md` §4); none of this is on that critical path and none of it
