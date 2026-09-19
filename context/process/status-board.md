@@ -130,7 +130,7 @@ of any kind goes there again (`decisions.md`, rule 12).
 | Send-path integration test, one owner | Built | WPU4i; 7 module findings → WPU4f |
 | Send-path follow-up (ledger rows, reconcile of indeterminate rows, detection mirror) | Built | WPU4f; 11/11 integration scenarios green |
 | Rendering and Attio mirror | Built | WPU8, 165 tests |
-| Facade and dispatch wiring | Building | WPU9, wave 4b |
-| Roll-up and Slack, withdrawn mirror wiring | Designed | WPU10, wave 4c |
+| Facade and dispatch wiring (UnipileProvider, engine client, ten routes) | Built | WPU9 |
+| Roll-up and Slack, withdrawn mirror wiring | Building | WPU10, wave 4c |
 | Deploy tooling (deploy.sh, smoke skeleton, race probes) | Built | WPU11a, 29 assertions; nothing deployed yet |
 | Deploy to dev, whole-loop dry day, restore rehearsal, canary | Designed | WPU11, WPU10b, WPU13, WPU12 |
