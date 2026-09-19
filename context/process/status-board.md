@@ -131,6 +131,7 @@ of any kind goes there again (`decisions.md`, rule 12).
 | Send-path follow-up (ledger rows, reconcile of indeterminate rows, detection mirror) | Built | WPU4f; 11/11 integration scenarios green |
 | Rendering and Attio mirror | Built | WPU8, 165 tests |
 | Facade and dispatch wiring (UnipileProvider, engine client, ten routes) | Built | WPU9 |
-| Roll-up and Slack, withdrawn mirror wiring | Building | WPU10, wave 4c |
+| Roll-up and Slack, daily artefact, withdrawn mirror | Built | WPU10, 150 tests |
 | Deploy tooling (deploy.sh, smoke skeleton, race probes) | Built | WPU11a, 29 assertions; nothing deployed yet |
-| Deploy to dev, whole-loop dry day, restore rehearsal, canary | Designed | WPU11, WPU10b, WPU13, WPU12 |
+| Deploy to dev with smoke, race probes, webhook, alert cron | Building | WPU11, wave 5 |
+| Whole-loop dry day, restore rehearsal, canary | Designed | WPU10b, WPU13, WPU12 |

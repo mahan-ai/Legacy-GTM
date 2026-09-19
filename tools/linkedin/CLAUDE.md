@@ -1,6 +1,6 @@
 # tools/linkedin — Nairon's LinkedIn engine on Unipile (Convex runtime)
 
-Status 2026-09-18 19:29: WPU1 governor, WPU2 schema/control/sweep, WPU3 transport, WPU3b live contract validation (runs 30 and 32 on the throwaway; 25 real fixtures; 147 probe checks), WPU3c transport on Unipile v1 + shared-secret webhook auth, WPU4 sequence engine (with the three send-path gate conditions), WPU5 detection, WPU6 webhook ingress, WPU7 seat lifecycle, WPU11a deploy tooling built and green (845 vitest across 20 files, tsc clean); WPU8 rendering + Attio mirror and WPU4i send-path integration building; nothing deployed to the dev deployment yet beyond the schema bindings (WPU11).
+Status 2026-09-19 05:09: every offline package is built and green (WPU1–WPU10 incl. 3b live contract validation, 3c v1 transport, 4i/4f send-path integration, 11a deploy tooling; 1042 vitest across 25 files, tsc clean, Python suites green); WPU11 is deploying to the dev deployment (smoke, race probes, webhook, alert cron); WPU10b dry day and WPU13 restore rehearsal follow. Nothing is on production.
 (Convex addendum pending note 08), setup: `context/process/13-linkedin-engine-setup.md`.
 
 ## Layout
