@@ -16,10 +16,12 @@ sys.path.insert(0, REPO_ROOT)
 
 import contextlib
 import io
+import json
 import shutil
 import socket
 import subprocess
 import tempfile
+import urllib.parse
 
 from tools.linkedin.deploy import smoke
 
@@ -169,6 +171,26 @@ def check_deployment_pin_keeps_prefix(failures: list[str]) -> None:
         )
 
 
+def check_deployment_pin_flag_carries_real_prefix(failures: list[str]) -> None:
+    """Case 8b (review finding — `deploy.sh` strips the real `dev:`/`local:`
+    prefix before ever handing smoke.py a `--deployment` value, so a
+    `local:` deployment used to be silently re-pinned to a DIFFERENT
+    `dev:` one in every real npx subprocess): `--deployment-pin` lets a
+    caller state the exact prefixed value directly, bypassing the
+    dev:-assuming guess entirely — this is what `deploy.sh`'s own
+    `run_smoke()` now passes through as `$RAW_VALUE`."""
+    args = smoke.build_arg_parser().parse_args(
+        ["--run", "--deployment", "my-backend", "--deployment-pin", "local:my-backend"]
+    )
+    if args.deployment_pin != "local:my-backend":
+        failures.append(f"--deployment-pin did not parse through: {args.deployment_pin!r}")
+    # And omitting it entirely still falls back to the old dev:-assuming
+    # guess, for a direct caller that never had a real prefix to carry.
+    args_default = smoke.build_arg_parser().parse_args(["--run", "--deployment", "my-backend"])
+    if args_default.deployment_pin is not None:
+        failures.append(f"--deployment-pin default should be None, got {args_default.deployment_pin!r}")
+
+
 def check_ledger_from_facade_report_reflects_a_real_failure(failures: list[str]) -> None:
     """Case 9: `_ledger_from_facade_report` (review finding — the persisted
     smoke report used to be built from the `--plan` fixture, so a failed
@@ -221,7 +243,13 @@ def check_write_failure_report_persists_a_file(failures: list[str]) -> None:
     """Case 10: `_write_failure_report` (review finding — a failed smoke used
     to write no run report at all) actually writes a file, with the failure
     reason recorded in it — into a throwaway directory, never
-    `tools/linkedin/runs/`, so this test leaves nothing behind."""
+    `tools/linkedin/runs/`, so this test leaves nothing behind.
+
+    Also (review finding, second pass): the persisted shape must NOT be
+    identical to a pass. An empty ledger has no stages, so `balanced` would
+    read `true` by construction unless `_write_failure_report` folds the
+    failure itself in as a `ledger_errors` entry — the same shape A1/A2
+    define as PASS, on a run that never even reached the ledger."""
     tmp_dir = tempfile.mkdtemp(prefix="smoke-failure-report-test-")
     try:
         started = "2026-01-01T00:00:00Z"
@@ -235,12 +263,346 @@ def check_write_failure_report_persists_a_file(failures: list[str]) -> None:
             written = f.read()
         if '"reason": "call1_could_not_run"' not in written:
             failures.append("_write_failure_report's persisted file is missing the failure reason")
-        if '"balanced": true' not in written:
+        if '"balanced": false' not in written:
             failures.append(
-                "_write_failure_report's empty ledger should still balance vacuously (no stage ran)"
+                "_write_failure_report's persisted report reads 'balanced': true — "
+                "identical in shape to a pass, which is the review finding this case guards"
             )
     finally:
         shutil.rmtree(tmp_dir, ignore_errors=True)
+
+
+# ------------------------------------------------- run_two_person_dry_slot,
+# and run_smoke's real (--run) path, all with a stubbed opener/subprocess
+# and zero network.
+
+def _fake_orders_and_daily_opener():
+    """A FakeOpener-shaped callable (`EngineClient`'s injected `Opener`):
+    every POST /orders is accepted (201, echoing the posted orderKey), and
+    GET /report/daily answers a balanced fixture. No network, no retries
+    needed — the first attempt always resolves definitely."""
+
+    def opener(request, timeout):
+        method = request.get_method()
+        path = urllib.parse.urlsplit(request.full_url).path
+        if method == "POST" and path == "/orders":
+            body = json.loads(request.data.decode("utf-8"))
+            payload = {
+                "orderKey": body["orderKey"],
+                "enrollmentId": f"{body['campaignId']}#{body['personId']}",
+                "created": True,
+                "state": "planned",
+            }
+            return 201, json.dumps(payload).encode("utf-8")
+        if method == "GET" and path == "/report/daily":
+            payload = {"balanced": True, "date": "2026-09-19", "seats": []}
+            return 200, json.dumps(payload).encode("utf-8")
+        raise AssertionError(f"test opener: unexpected request {method} {path}")
+
+    return opener
+
+
+class _FakeCompletedProcess:
+    """The two attributes `run_smoke` reads off a real `subprocess.run`
+    result — `returncode` and `stdout` (and `stderr`, read on failure)."""
+
+    def __init__(self, returncode: int = 0, stdout: str = "", stderr: str = "") -> None:
+        self.returncode = returncode
+        self.stdout = stdout
+        self.stderr = stderr
+
+
+def _fake_subprocess_run(dry_run_value: bool):
+    """Answers `run_smoke`'s two subprocess shapes: `control:status` (call
+    1, `global.dryRun` set to `dry_run_value`) and `env get NAME` (A4,
+    always a non-empty fake value — never the point of these two tests, so
+    always made to pass). Anything else is a bug in the test, not a real
+    failure to swallow."""
+
+    def fake_run(cmd, **kwargs):
+        if "control:status" in cmd:
+            payload = json.dumps({"now": 0, "global": {"dryRun": dry_run_value}})
+            return _FakeCompletedProcess(returncode=0, stdout=payload)
+        if "env" in cmd and "get" in cmd:
+            return _FakeCompletedProcess(returncode=0, stdout="fake-value-not-real\n")
+        raise AssertionError(f"test fake_run: unexpected command {cmd}")
+
+    return fake_run
+
+
+@contextlib.contextmanager
+def _patched_subprocess_run(fake_run):
+    original = smoke.subprocess.run
+    smoke.subprocess.run = fake_run
+    try:
+        yield
+    finally:
+        smoke.subprocess.run = original
+
+
+@contextlib.contextmanager
+def _patched_run_two_person_dry_slot(fake_fn):
+    original = smoke.run_two_person_dry_slot
+    smoke.run_two_person_dry_slot = fake_fn
+    try:
+        yield
+    finally:
+        smoke.run_two_person_dry_slot = original
+
+
+def _run_smoke_quietly(tmp_dir: str) -> int:
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
+        return smoke.run_smoke(DEPLOYMENT, f"dev:{DEPLOYMENT}", as_json=False, directory=tmp_dir)
+
+
+def check_run_two_person_dry_slot_success(failures: list[str]) -> None:
+    """Case 11: a fake opener returning two accepted orders and a balanced
+    daily report — zero network — proves `run_two_person_dry_slot` itself,
+    called directly, not through `run_smoke`: balanced True, applied
+    False, select arrives 2 / passes 0 / stops 2, every stop
+    `control:dry_run` (no new reason code, per the unit brief)."""
+    from tools.linkedin import engine_client
+
+    client = engine_client.EngineClient(
+        base_url="https://fake.engine.test", api_key="test-facade-key",
+        dry_run=False, opener=_fake_orders_and_daily_opener(),
+    )
+    report = smoke.run_two_person_dry_slot(client, now_ms=1_700_000_000_000)
+    if report.get("balanced") is not True:
+        failures.append(f"run_two_person_dry_slot()['balanced'] == {report.get('balanced')!r}, expected True")
+    if report.get("applied") is not False:
+        failures.append(f"run_two_person_dry_slot()['applied'] == {report.get('applied')!r}, expected False")
+    stages = {s["name"]: s for s in report.get("stages", [])}
+    select = stages.get("select")
+    if select is None:
+        failures.append("run_two_person_dry_slot() report has no 'select' stage")
+        return
+    if select["arrived"] != 2:
+        failures.append(f"select arrived {select['arrived']!r}, expected 2")
+    if select["passed"] != 0:
+        failures.append(f"select passed {select['passed']!r}, expected 0")
+    if len(select["stopped"]) != 2:
+        failures.append(f"select stopped {len(select['stopped'])!r} rows, expected 2")
+    for stop in select["stopped"]:
+        if stop["reason"] != "control:dry_run":
+            failures.append(f"select stop {stop['id']!r} has reason {stop['reason']!r}, expected control:dry_run")
+    order_outcomes = report.get("report", {}).get("order_outcomes", [])
+    if len(order_outcomes) != 2:
+        failures.append(f"order_outcomes has {len(order_outcomes)!r} entries, expected 2")
+    elif not all(o.get("pipe_ok") is True for o in order_outcomes):
+        failures.append(f"a real 201 create should be pipe_ok, got {order_outcomes!r}")
+
+
+def _order_status_opener(status: int, body: dict):
+    """A FakeOpener answering POST /orders with a fixed `status`/`body` and
+    GET /report/daily with a balanced fixture — used to prove
+    `run_two_person_dry_slot`'s order-outcome classification (review
+    finding: nothing used to read the order outcome at all)."""
+
+    def opener(request, timeout):
+        method = request.get_method()
+        path = urllib.parse.urlsplit(request.full_url).path
+        if method == "POST" and path == "/orders":
+            return status, json.dumps(body).encode("utf-8")
+        if method == "GET" and path == "/report/daily":
+            payload = {"balanced": True, "date": "2026-09-19", "seats": []}
+            return 200, json.dumps(payload).encode("utf-8")
+        raise AssertionError(f"test opener: unexpected request {method} {path}")
+
+    return opener
+
+
+def check_order_malformed_is_pipe_ok(failures: list[str]) -> None:
+    """Case 11b (review finding): `order:malformed` (the fixture campaign/
+    seat not existing on the target deployment — this module's own
+    documented, expected shape, since nothing creates them) is a DEFINITE,
+    well-formed answer and must be recorded pipe_ok — the pipe reached the
+    facade, authenticated, and got a structural answer back."""
+    from tools.linkedin import engine_client
+
+    client = engine_client.EngineClient(
+        base_url="https://fake.engine.test", api_key="test-facade-key", dry_run=False,
+        opener=_order_status_opener(
+            400, {"outcome": "refused", "code": "order:malformed", "detail": "unknown seat"}
+        ),
+    )
+    report = smoke.run_two_person_dry_slot(client, now_ms=1_700_000_000_000)
+    order_outcomes = report.get("report", {}).get("order_outcomes", [])
+    if len(order_outcomes) != 2:
+        failures.append(f"order_outcomes has {len(order_outcomes)!r} entries, expected 2")
+        return
+    if not all(o.get("pipe_ok") is True for o in order_outcomes):
+        failures.append(f"order:malformed should be pipe_ok, got {order_outcomes!r}")
+
+
+def check_engine_unauthorized_is_not_pipe_ok(failures: list[str]) -> None:
+    """Case 11c (review finding's own concrete failure example): a 401 —
+    `engine:unauthorized`, the exact shape a wrong `ENGINE_FACADE_KEY`
+    produces — must NOT be recorded pipe_ok. Before this fix it was
+    indistinguishable from `order:malformed` because nothing read the
+    outcome at all."""
+    from tools.linkedin import engine_client
+
+    client = engine_client.EngineClient(
+        base_url="https://fake.engine.test", api_key="wrong-key", dry_run=False,
+        opener=_order_status_opener(401, {}),
+    )
+    report = smoke.run_two_person_dry_slot(client, now_ms=1_700_000_000_000)
+    order_outcomes = report.get("report", {}).get("order_outcomes", [])
+    if len(order_outcomes) != 2:
+        failures.append(f"order_outcomes has {len(order_outcomes)!r} entries, expected 2")
+        return
+    if any(o.get("pipe_ok") for o in order_outcomes):
+        failures.append(f"engine:unauthorized must never be pipe_ok, got {order_outcomes!r}")
+
+
+def _build_facade_report_with_order_outcomes(pipe_ok_values: list[bool]) -> dict:
+    """Assembles a `run_two_person_dry_slot()`-shaped report by hand — real
+    ledger, real `build_report` — with `order_outcomes` set directly, so
+    `run_smoke`'s A5 gating can be tested without a real HTTP round trip."""
+    led = smoke.Ledger("linkedin", smoke.REASONS, smoke.FLAGS)
+    stg = led.stage("select")
+    stg.arrive(smoke.FIXTURE_PERSON_IDS)
+    for person_id in smoke.FIXTURE_PERSON_IDS:
+        stg.stop(person_id, "control:dry_run", "test")
+    return smoke.build_report(
+        tool="linkedin", label="wpu11-two-person-dry-slot", ledger=led,
+        started="2026-01-01T00:00:00Z", ended="2026-01-01T00:00:01Z", applied=False,
+        extra={"order_outcomes": [
+            {"person_id": pid, "pipe_ok": ok, "outcome": "x", "detail": ""}
+            for pid, ok in zip(smoke.FIXTURE_PERSON_IDS, pipe_ok_values)
+        ]},
+    )
+
+
+def check_run_smoke_a5_fails_on_bad_order_outcome(failures: list[str]) -> None:
+    """Case 11d (review finding — nothing read the order outcome, so
+    passed=True by construction regardless): A5 must fail the whole smoke
+    when one fixture person's order outcome was NOT pipe_ok, even when
+    A1-A4 all read clean."""
+    bad_report = _build_facade_report_with_order_outcomes([True, False])
+    tmp_dir = tempfile.mkdtemp(prefix="smoke-a5-fail-test-")
+    try:
+        with _patched_subprocess_run(_fake_subprocess_run(True)), \
+             _patched_run_two_person_dry_slot(lambda client, *, now_ms: dict(bad_report)):
+            rc = _run_smoke_quietly(tmp_dir)
+        if rc != 1:
+            failures.append(f"run_smoke returned {rc} with a non-pipe_ok order outcome, expected 1 (A5)")
+        written = sorted(name for name in os.listdir(tmp_dir) if name.endswith(".json"))
+        if not written:
+            failures.append("run_smoke wrote no report for the A5-failure case")
+        else:
+            with open(os.path.join(tmp_dir, written[0])) as f:
+                content = f.read()
+            if '"A5": false' not in content:
+                failures.append("persisted report does not record A5 as false")
+    finally:
+        shutil.rmtree(tmp_dir, ignore_errors=True)
+
+
+def check_run_smoke_passes_when_order_outcomes_all_pipe_ok(failures: list[str]) -> None:
+    """Case 11e — the mirror of 11d: all-pipe_ok order outcomes (e.g. both
+    fixture people hit the expected order:malformed) must not sink an
+    otherwise-clean smoke."""
+    good_report = _build_facade_report_with_order_outcomes([True, True])
+    tmp_dir = tempfile.mkdtemp(prefix="smoke-a5-pass-test-")
+    try:
+        with _patched_subprocess_run(_fake_subprocess_run(True)), \
+             _patched_run_two_person_dry_slot(lambda client, *, now_ms: dict(good_report)):
+            rc = _run_smoke_quietly(tmp_dir)
+        if rc != 0:
+            failures.append(f"run_smoke returned {rc} with all-pipe_ok order outcomes, expected 0")
+    finally:
+        shutil.rmtree(tmp_dir, ignore_errors=True)
+
+
+def check_run_smoke_refuses_when_server_dry_run_not_engaged(failures: list[str]) -> None:
+    """Case 12: `control:status` returning `global.dryRun = false` must
+    make `run_smoke` exit 1 AND persist a report — before anything is
+    posted, since the facade's shared secret cannot read the control
+    document itself and `run_smoke` is the only place this can be
+    checked (PRD §3.2)."""
+    tmp_dir = tempfile.mkdtemp(prefix="smoke-refusal-report-test-")
+    try:
+        with _patched_subprocess_run(_fake_subprocess_run(False)):
+            rc = _run_smoke_quietly(tmp_dir)
+        if rc != 1:
+            failures.append(f"run_smoke returned {rc} when server dryRun is false, expected 1")
+        written = sorted(name for name in os.listdir(tmp_dir) if name.endswith(".json"))
+        if not written:
+            failures.append(f"run_smoke wrote no report file when refusing (tmp dir has {os.listdir(tmp_dir)})")
+            return
+        with open(os.path.join(tmp_dir, written[0])) as f:
+            content = f.read()
+        if '"reason": "control_dry_run_not_engaged"' not in content:
+            failures.append("persisted refusal report is missing reason control_dry_run_not_engaged")
+    finally:
+        shutil.rmtree(tmp_dir, ignore_errors=True)
+
+
+def check_run_smoke_unbalanced_facade_report_persists_a_real_ledger(failures: list[str]) -> None:
+    """Case 13: a facade report claiming `arrived: 3` with only 2 accounted
+    rows must fail A3, exit 1, still persist a report, and the persisted
+    ledger must show a REAL unbalanced stage — the `-unaccounted-` row
+    `_ledger_from_facade_report` adds when it re-verifies the facade's own
+    (here, falsely optimistic) `balanced: true` claim — never a
+    balanced-by-construction one. `run_two_person_dry_slot` itself always
+    arrives exactly `len(FIXTURE_PERSON_IDS)`, so this shape is only
+    reachable by monkeypatching it, standing in for a genuinely broken
+    facade run."""
+    broken_report = {
+        "tool": "linkedin",
+        "applied": False,
+        "stages": [
+            {
+                "name": "select",
+                "arrived": 3,
+                "passed": 0,
+                "stopped": [
+                    {"id": "real-person-1", "reason": "control:dry_run", "detail": ""},
+                    {"id": "real-person-2", "reason": "control:dry_run", "detail": ""},
+                ],
+            }
+        ],
+        "balanced": True,  # the facade's own false claim — never trusted blind
+    }
+    tmp_dir = tempfile.mkdtemp(prefix="smoke-unbalanced-report-test-")
+    try:
+        with _patched_subprocess_run(_fake_subprocess_run(True)), \
+             _patched_run_two_person_dry_slot(lambda client, *, now_ms: dict(broken_report)):
+            rc = _run_smoke_quietly(tmp_dir)
+        if rc != 1:
+            failures.append(f"run_smoke returned {rc} for an unbalanced facade report, expected 1")
+        written = sorted(name for name in os.listdir(tmp_dir) if name.endswith(".json"))
+        if not written:
+            failures.append(f"run_smoke wrote no report file for the unbalanced case (tmp dir has {os.listdir(tmp_dir)})")
+            return
+        with open(os.path.join(tmp_dir, written[0])) as f:
+            content = f.read()
+        if '"balanced": false' not in content:
+            failures.append(
+                "persisted unbalanced-case report claims balanced overall — "
+                "the real ledger re-verify (_ledger_from_facade_report) was bypassed"
+            )
+        if "-unaccounted-" not in content:
+            failures.append(
+                "persisted unbalanced-case report has no -unaccounted- row — "
+                "looks balanced by construction, not a real re-verify"
+            )
+    finally:
+        shutil.rmtree(tmp_dir, ignore_errors=True)
+
+
+def check_no_dry_run_two_person_slot_reference(failures: list[str]) -> None:
+    """Case 14: AttributeError regression guard — `engine_client.py` has no
+    module-level `dry_run_two_person_slot`, and never should be called as
+    if it did."""
+    smoke_path = os.path.join(REPO_ROOT, "tools", "linkedin", "deploy", "smoke.py")
+    with open(smoke_path) as f:
+        source = f.read()
+    if "dry_run_two_person_slot" in source:
+        failures.append("smoke.py still references dry_run_two_person_slot (the bug this unit fixes)")
 
 
 CHECKS = (
@@ -252,8 +614,17 @@ CHECKS = (
     check_plan_writes_nothing,
     check_env_local_parser,
     check_deployment_pin_keeps_prefix,
+    check_deployment_pin_flag_carries_real_prefix,
     check_ledger_from_facade_report_reflects_a_real_failure,
     check_write_failure_report_persists_a_file,
+    check_run_two_person_dry_slot_success,
+    check_order_malformed_is_pipe_ok,
+    check_engine_unauthorized_is_not_pipe_ok,
+    check_run_smoke_a5_fails_on_bad_order_outcome,
+    check_run_smoke_passes_when_order_outcomes_all_pipe_ok,
+    check_run_smoke_refuses_when_server_dry_run_not_engaged,
+    check_run_smoke_unbalanced_facade_report_persists_a_real_ledger,
+    check_no_dry_run_two_person_slot_reference,
 )
 
 

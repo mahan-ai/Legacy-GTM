@@ -1,7 +1,180 @@
 # tools/linkedin — Nairon's LinkedIn engine on Unipile (Convex runtime)
 
-Status 2026-09-19 05:09: every offline package is built and green (WPU1–WPU10 incl. 3b live contract validation, 3c v1 transport, 4i/4f send-path integration, 11a deploy tooling; 1042 vitest across 25 files, tsc clean, Python suites green); WPU11 is deploying to the dev deployment (smoke, race probes, webhook, alert cron); WPU10b dry day and WPU13 restore rehearsal follow. Nothing is on production.
+**Third review-fixes pass (2026-09-19), deploy env wiring + slot-mode race
+release + bash 3.2:** five confirmed findings fixed. `smoke.py`: (1, high)
+`--smoke`'s `EngineClient` was built with no `base_url`, so it fell back to
+the unset `ENGINE_URL` env var — not one of PRD §3.7's six declared
+variables, never exported by `deploy.sh` — and `_do_request` then built a
+relative `urllib.request.Request("/orders", ...)`, raising `ValueError:
+unknown url type` before a single HTTP call, so call 2 could never reach
+the facade even once the three missing secrets land. Fixed by deriving
+`https://<deployment>.convex.site` from the already-resolved `deployment`
+(http.ts's `FACADE_ROUTES` mount at that host's root — `/orders`,
+`/report/daily`, never `/unipile`, the separate webhook ingress route) and
+passing it as `base_url` explicitly — never a new env var. (3, medium)
+`run_two_person_dry_slot` caught only `EngineRejected`/`EngineUnknown` per
+person, contradicting its own docstring's "one fixture person's outcome
+never stops the other's ... never raised past this function" — any other
+exception (this same `ValueError`, a `json` error, a bad response shape)
+escaped the loop, skipped person 2, and left `run_smoke`'s report with no
+`order_outcomes` for the exact failure class A5 exists to catch. Now a
+catch-all records a `pipe_ok: false, outcome: "error"` row and the loop
+continues. `deploy.sh`: (4, medium) `${arg,,}`/`${prefix,,}` are bash 4+
+case-conversion expansions; the shebang resolves to Homebrew bash 5.3 here
+but to `/bin/bash` 3.2.57 (the macOS system bash, verified live on this
+machine) elsewhere, where they are a syntax error — the production-refusal
+scan silently never ran, `--PROD` exiting 1 with "bad substitution" instead
+of exit 2 with the G13 refusal message. Replaced with a portable `to_lower()`
+(`tr '[:upper:]' '[:lower:]'`) at both sites; `/bin/bash tools/linkedin/
+deploy/deploy.sh --PROD` now exits 2 with the refusal text, verified live
+under the real system bash. `ops.ts`: (2, high) `raceProbe` mode `slot`
+used to force-release a winning round's lane via `clearActiveAttemptIf`
+immediately, while `tick:runSlot`'s own scheduled `send:run` was still
+asleep in its 400-1500ms jitter — when it woke, `beginSend`'s identity/
+fence check ran before the dryRun branch, found the lane already cleared,
+and returned `attempt_or_fence_mismatch`; `record` then filed the row
+`needs_human`, `noRetry: true`, on a real enrollment for every win raced.
+Fixed by waiting (bounded, 8s budget, well past the jitter ceiling) for
+`send:run` to release the lane naturally through its own dryRun branch,
+falling back to a force release — recorded as a `roundErrors` entry — only
+if it never lands. (5, medium) `raceProbe`'s `refuse()` closure hardcoded
+`laneCleanOnExit: true` on every refusal, including `probe:seat_lane_
+occupied` — raised precisely because the lane is NOT clean — so a refused
+run's own evidence JSON claimed the opposite of its own reason. Now read
+from the real `activeAttemptId` on the already-fetched seat state. `npx tsc
+--noEmit -p tools/linkedin/convex/tsconfig.json` clean; `npx vitest run
+--config tools/linkedin/vitest.config.ts crons ops alerts` — 3 files, 61
+tests passed (2 new: `laneCleanOnExit` asserted both false on `probe:seat_
+lane_occupied` and true on `probe:bad_bounds`); `python3 tools/linkedin/
+deploy/test_smoke.py` 19/19; `bash tools/linkedin/deploy/test_deploy.sh`
+19/19. `send.test.ts` (9 failing) and `tick.test.ts` (8 failing) are
+unchanged, pre-existing regressions from the parallel package's work on
+`send.ts`/`tick.ts` in this same tree — confirmed via `git stash` that both
+fail identically without this pass's changes applied; neither file is in
+this package's `files_allowed`. The mode "slot" winning-round race itself
+still cannot be proven by `convex-test` (RACE_NOTES' own caveat: no OCC/
+scheduler simulation) — this fix is evidence-backed by reading `beginSend`/
+`record`'s real source, not run live, because the three missing PRD §3.7
+secrets (`UNIPILE_WEBHOOK_SECRET`, `ENGINE_FACADE_KEY`, `SLACK_WEBHOOK_URL`)
+are still absent from `.env` as of this pass. **Open issue for Luka:**
+supplying those three secrets is the only way to actually re-run `--smoke`
+and `ops:raceProbe {mode:"slot"}` live against `fine-ladybug-452` and prove
+both fixes against the real scheduler/jitter, not just against source.
+
+**Rerun 2026-09-19 (WPU11, session 3, test-writer-and-runner pass):** same
+blocker, now confirmed literal. All FIXTURES REQUIRED for this pass were
+already present (test_smoke.py's `FIXTURE_PERSON_IDS`/success/refusal/
+unbalanced fixtures, test_deploy.sh cases 10-12, ops.ts's `mode:"draw"`
+today+365-day fixture, and the crons.test.ts case 6/7 functional-sweep
+coverage — which already lives in `alerts.test.ts`'s own
+`sweepStandingAlerts — end-to-end wiring` block); nothing was added or
+edited in this pass. The brief's own re-ask to wire a fifth cron for the
+standing-alert sweep was declined again — that cron was a confirmed defect
+removed earlier today (see this file's next section) and re-adding it would
+reintroduce double-firing. `npx tsc` clean; `test_smoke.py` 19/19;
+`test_deploy.sh` 19/19; `crons`/`ops`/`alerts` vitest suites green, but
+**`send.test.ts` now fails 9 tests + 1 unhandled `convexTest` rejection**
+(outside this package's file list — a regression from the parallel package
+in the same tree, flagged for whoever owns `send.ts`). Live: `control:status`,
+`ops:raceProbe` and `ops:latenessProbe` all return the identical real
+server error `Could not find function for '<name>'. ... No functions
+found.` against `fine-ladybug-452` — the deployment has zero code pushed,
+not merely a gated `--deploy`. Q19/Q20 stay INCONCLUSIVE; no attempt was
+made to guess the three missing secrets or bypass `deploy.sh`'s gate.
+`python3 -m tools.linkedin.test_daily` passes (10 checks, offline). Full
+account: `tools/linkedin/runs/2026-09-19-wpu11-rerun-2.md`.
+
+Status 2026-09-19 (WPU11 U4): **blocked before any real deploy.** Pre-flight
+found 3 of the 6 PRD §3.7 variables absent from `.env`
+(`UNIPILE_WEBHOOK_SECRET`, `ENGINE_FACADE_KEY`, `SLACK_WEBHOOK_URL`), so per
+the unit's own instruction the run stopped and executed only the steps that
+do not need a deploy: `deploy.sh` plan mode and its `--deploy` refusal (both
+confirmed pre-npx-call, `npx convex env list` reads empty on
+`fine-ladybug-452`, `_generated/` untouched, and plan mode now shows the
+correct `npx convex dev --once` push — U1 landed the target-bug fix mid-run),
+the real (failing) `--smoke` run, real (failing) `ops:raceProbe`/
+`ops:latenessProbe` calls, a real `npx convex deployment token create`/
+`delete` round-trip that settles Q22 independent of the blocker, and — also
+independent of the blocker — a real `deploy.sh --backup` (snapshot landed
+outside git, mode 600/700, retained 1) and `deploy.sh --release-pause`
+(correctly printed the manual resume command rather than running it, no
+restore marker set). **Q19 and Q20 are INCONCLUSIVE, not answered — nothing
+was deployed to race or measure against.** Reports:
+`tools/linkedin/runs/2026-09-19-wpu11-{deploy,smoke,q19-race,q20-lateness}.json`,
+`…-q22-deploy-key.md`. WPU1–WPU10 remain built and green offline (incl. 3b
+live contract validation, 3c v1 transport, 4i/4f send-path integration, 11a
+deploy tooling). Nothing is on production. Resume order: Luka supplies the
+three missing variables, then re-run Steps 1, 2, 3, 4, 5 for real (6 and 7
+are done).
+
+**Same run, review-fixes pass** (`2026-09-19-wpu11-review-fixes-patch.md`):
+a review found `crons.ts` had briefly grown a fifth (10-minute) cron that
+double-fired the standing-alert sweep against `poll.ts`'s pre-existing
+inline call to it — fixed by removing the fifth cron and its wrapper, back
+to the original four (`crons.test.ts` pins the count); and `ops.ts`'s
+`raceProbe` had three bugs — mode `slot` ignored `repeats` and raced n=1,
+mode `slot` hardcoded `laneCleanOnExit: true` without actually releasing the
+lane it took, and mode `draw` misread an ineligible seat's legitimate
+zero-plan no-op as an atomicity violation — all three fixed (`slotPairs`
+array + `probe:slot_pairs_mismatch`, real `probeRelease` after each round,
+`probe:seat_not_eligible` pre-check). `npx tsc --noEmit -p
+tools/linkedin/convex/tsconfig.json` clean; `npx vitest run --config
+tools/linkedin/vitest.config.ts crons ops alerts send` — 5 files, 104 tests
+passed (one pre-existing, unrelated `convexTest` scheduled-function warning
+in `sendpath.test.ts`, not caused by this pass) — both re-verified again in
+this later pass. The PRD-patch note's §3.6 text is corrected to match: PRD
+stays "four crons," no edit needed there. Open issue for whoever owns
+`decisions.md`: its 2026-09-19 04:22 entry authorized the fifth cron on the
+now-disproven premise that the sweep "has no caller."
 (Convex addendum pending note 08), setup: `context/process/13-linkedin-engine-setup.md`.
+
+**Second review-fixes pass (2026-09-19), smoke.py + ops.ts race probes:**
+six confirmed findings fixed. `smoke.py`: (1, high) `run_two_person_dry_slot`
+used to fold every `submit_order` outcome into a free-text ledger `detail`
+and always stop `control:dry_run` regardless — nothing read the outcome, so
+A1-A3 were true by construction and `--run` could never fail even on a real
+`engine:unauthorized` (wrong `ENGINE_FACADE_KEY`). Now each order's outcome
+is recorded structurally (`order_outcomes`, `pipe_ok`) and a new A5 gates
+`passed` on it — pipe-ok means a real success or the one expected rejection
+(`order:malformed`, this smoke's own fixture campaign/seat never being
+created on the target deployment); anything else (auth error, conflict,
+unresolved/unknown) fails the run. (4, medium) `deploy.sh` stripped the
+real `dev:`/`local:` prefix before calling `smoke.py --deployment`, so
+`resolve_deployment_pin` always guessed `dev:` — a declared `local:`
+deployment was silently re-pinned to a different one in every real `npx`
+subprocess. Fixed with a new `--deployment-pin` flag `run_smoke()` now
+passes `$RAW_VALUE` through explicitly. (6, medium) `_write_failure_report`
+built an early-failure report from an empty `Ledger`, so `balanced: true`
+looked identical to a pass; now folds the failure in via `ledger_errors` so
+`balanced: false` on every early-exit path. `ops.ts`: (2, high) `raceProbe`
+mode `draw` shared one try/catch across the draw and its teardown, so an
+OCC conflict (or any throw) skipped `probeResetDay` and left a real plan
+behind — every following round then read that leftover as `plans: 0` and
+recorded up to `repeats - 1` spurious atomicity violations. The draw and
+its teardown are now separate try/catches, teardown runs unconditionally,
+and a teardown that itself fails stops the loop rather than racing a
+contaminated seat-day further. (3, medium) mode `slot` had no structured
+violation channel — a double reserve (`reservedCount === 2`, the exact
+failure this probe exists to catch) only ever showed up as a free-text
+`roundErrors` string while `slotConclusive` could still read `true`; added
+a structured `slotViolations` array and `slotConclusive` now requires it
+empty. (5, medium) mode `slot` never checked a supplied slot's own `seatId`
+against the probe's resolved seat before racing it — `tick:runSlot`
+resolves its seat from the slot itself, so a mismatched pair would reserve
+on a DIFFERENT seat while this probe's release/teardown targets only its
+own. New `probeSlotSeats` query + `probe:slot_seat_mismatch` refusal, added
+to `PROBE_REFUSALS`, checked before anything races. `npx tsc --noEmit -p
+tools/linkedin/convex/tsconfig.json` clean; `npx vitest run --config
+tools/linkedin/vitest.config.ts crons ops alerts send` — 5 files, 107 tests
+passed (three new: `probe:slot_seat_mismatch`, `probe:seat_not_eligible` on
+mode `draw`, a clean multi-round `draw` teardown proof; same one
+pre-existing `sendpath.test.ts` warning, unrelated); `python3
+tools/linkedin/deploy/test_smoke.py` 19/19 and `bash
+tools/linkedin/deploy/test_deploy.sh` 19/19, both up from their prior
+counts with new cases for A5, `--deployment-pin`, and the failure-report
+shape. The four already-committed `2026-09-19-wpu11-smoke*.json` reports
+were left as-is — they are the honest record of what the OLD code actually
+produced at the time, not rewritten to match the fix.
 
 ## Layout
 
@@ -31,6 +204,12 @@ and `convex.json` live — never from inside `tools/linkedin/`.
 - `npx tsc --noEmit -p tools/linkedin/convex/tsconfig.json` — typecheck every Convex function under `convex/`
 - `python3 -m tools.linkedin.test_reasons` — mirror test, `reasons.py` against `convex/reasons.ts`
 - `python3 -m tools.linkedin.test_timezones` — mirror test, `timezones.py` against `convex/timezones.ts`
+- `./tools/linkedin/deploy/deploy.sh` — plan only (default), prints the six declared variables' presence and the target deployment, no `npx` call
+- `./tools/linkedin/deploy/deploy.sh --deploy` — pushes the six declared variables and runs the dev push against `fine-ladybug-452`; refuses before any `npx` call if any variable is missing
+- `./tools/linkedin/deploy/deploy.sh --dev --smoke` (or `--smoke` alone) — `npx convex run control:status` plus a dry-run two-person slot through the facade; writes `tools/linkedin/runs/<date>-wpu11-smoke.json` whether it passes or fails
+- `./tools/linkedin/deploy/deploy.sh --backup` — weekly `npx convex export`, written to `$HOME/backups/linkedin-engine/` (mode 600 in a 700 dir), 8 snapshots retained, oldest deleted on write; never touches git
+- `./tools/linkedin/deploy/deploy.sh --release-pause` — guard only, never an operator: refuses (exit 3) while `ENGINE_RESTORED_FROM_SNAPSHOT` is set, otherwise prints (never runs) the manual `control:resume` command
+- `./tools/linkedin/deploy/deploy.sh --mark-restored` — stamps the restore marker; only WPU13's rehearsal calls this
 
 ## Module map
 
@@ -97,3 +276,22 @@ sanitised responses live in `fixtures/unipile/real/`). Applied to the probe
 - There are no day buckets and no midnight reset — the 24-hour and 7-day windows are true rolling sums off `chargeAt`, and an unresolved row never ages out.
 - There is no cross-seat slot de-collision and adding one is a defect (review F14).
 - The governor is deliberately not `@convex-dev/rate-limiter`, and PRD §3.4 records why.
+- **`npx convex deploy` targets PRODUCTION.** The dev push against
+  `fine-ladybug-452` is `npx convex dev --once` (there is no
+  `CONVEX_DEPLOY_KEY` in `.env` for it to authenticate as anything else —
+  G13). Never run a bare `npx convex deploy` from this repo's tooling.
+- **`_generated/api.d.ts` is stale** — it lists only the modules that
+  existed when it was last regenerated (which needs a real deploy). A new
+  module is reached with `makeFunctionReference("module:function")` by
+  name string, never `internal.<module>.<function>`, until the next real
+  deploy regenerates it (see `ops.ts`'s own header for the pattern:
+  `http.ts`'s `RECEIVE_REF`, `events.ts`'s `PROCESS_REF`).
+- **`crons.ts` must never contain the substring `"ops"`** — `ops.test.ts`
+  asserts this, because `ops.ts`'s two probes are test/ops-only surface and
+  must never become reachable from a cron, a slot, or a route.
+- **`deploy.sh` and `test_deploy.sh` changed mid-run on 2026-09-19** (this
+  package's own U1 landing the `npx convex dev --once` target-bug fix and
+  the `--backup`/`--mark-restored`/`--release-pause` flags) — a live
+  reminder that another unit in the same package can publish under you;
+  re-read before trusting anything you captured about either file earlier
+  in a session.

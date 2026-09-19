@@ -49,7 +49,7 @@ type RaceProbeResult = {
   probe: "raceProbe";
   refused: boolean;
   reason: string | null;
-  mode: "lane" | "slot";
+  mode: "lane" | "slot" | "draw";
   seatId: Id<"seats"> | null;
   repeats: number;
   concurrent: {
@@ -66,6 +66,16 @@ type RaceProbeResult = {
     secondWroteNothing: boolean;
     laneFreedExactlyOnce: boolean;
     attemptsResolvedDelta: number;
+  };
+  slotStops: Record<string, number>;
+  slotConclusive: boolean;
+  slotViolations: { round: number; reserved: number; detail: string }[];
+  draw: {
+    ran: boolean;
+    rounds: number;
+    plansCreated: number;
+    roundsWithExactlyOnePlan: number;
+    violations: { round: number; plans: number }[];
   };
   roundErrors: { round: number; message: string }[];
   laneCleanOnExit: boolean;
@@ -98,7 +108,12 @@ type LatenessProbeResult = {
 
 const RACE = makeFunctionReference<
   "action",
-  { repeats: number; seatId?: Id<"seats">; mode?: "lane" | "slot" },
+  {
+    repeats: number;
+    seatId?: Id<"seats">;
+    mode?: "lane" | "slot" | "draw";
+    slotPairs?: { slotIdA: Id<"slots">; slotIdB: Id<"slots"> }[];
+  },
   RaceProbeResult
 >("ops:raceProbe");
 
@@ -168,6 +183,50 @@ function seatDoc(overrides: Record<string, unknown> = {}) {
 
 async function seedSeat(t: T, overrides: Record<string, unknown> = {}): Promise<Id<"seats">> {
   return await t.run((ctx) => ctx.db.insert("seats", seatDoc(overrides)));
+}
+
+// dayPlanDoc/slotDoc — deliberately duplicated from tick.test.ts's own
+// fixtures (house style, see header), minimal fields only: mode "slot"'s
+// new probe:slot_seat_mismatch guard (review finding) never races these
+// slots, so nothing beyond a real seatId/planId pairing is needed.
+const DAY_MS = 86_400_000;
+
+function dayPlanDoc(seatId: unknown, overrides: Record<string, unknown> = {}) {
+  const now = Date.now();
+  return {
+    seatId,
+    localDate: "2026-09-18",
+    revision: 0,
+    drawnCap: 16,
+    windowOpen: "2026-09-18T00:00:00.000Z",
+    windowClose: "2026-09-18T23:59:00.000Z",
+    windowBasis: "test",
+    randomSeed: "seed-1",
+    drawnAt: now,
+    superseded: false,
+    expiresAt: now + 90 * DAY_MS,
+    ...overrides,
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  } as any;
+}
+
+function slotDoc(planId: unknown, seatId: unknown, overrides: Record<string, unknown> = {}) {
+  const now = Date.now();
+  return {
+    planId,
+    seatId,
+    index: 0,
+    at: now,
+    state: "open",
+    expiresAt: now + 90 * DAY_MS,
+    ...overrides,
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  } as any;
+}
+
+async function seedOpenSlot(t: T, seatId: Id<"seats">): Promise<Id<"slots">> {
+  const planId = await t.run((ctx) => ctx.db.insert("dayPlans", dayPlanDoc(seatId)));
+  return await t.run((ctx) => ctx.db.insert("slots", slotDoc(planId, seatId)));
 }
 
 const ALL_TABLES = [
@@ -325,6 +384,12 @@ test("raceProbe refuses probe:seat_lane_occupied when the seat already holds an 
 
   expect(result.refused).toBe(true);
   expect(result.reason).toBe("probe:seat_lane_occupied");
+  // REVIEW FIX (2026-09-19, WPU11 confirmed finding, medium severity):
+  // `refuse()` used to hardcode `laneCleanOnExit: true` on every refusal,
+  // including this one — raised precisely BECAUSE the lane is occupied.
+  // A reader of the committed evidence JSON must never see "clean" next
+  // to the one reason that means "not clean".
+  expect(result.laneCleanOnExit).toBe(false);
 
   const after = await t.run((ctx) => ctx.db.get("seats", seatId));
   expect(after).toEqual(before);
@@ -342,6 +407,11 @@ test("raceProbe refuses probe:bad_bounds for repeats: 0 and repeats: 1000", asyn
   const zero = await t.action(RACE, { repeats: 0, seatId });
   expect(zero.refused).toBe(true);
   expect(zero.reason).toBe("probe:bad_bounds");
+  // The lane genuinely was never touched here, unlike probe:seat_lane_
+  // occupied above — the honest laneCleanOnExit reads true for THIS
+  // refusal, not because it is hardcoded, but because the seat really is
+  // clean.
+  expect(zero.laneCleanOnExit).toBe(true);
 
   const thousand = await t.action(RACE, { repeats: 1000, seatId });
   expect(thousand.refused).toBe(true);
@@ -371,6 +441,113 @@ test('raceProbe { mode: "slot" } refuses probe:reserve_fn_missing, names tick:ru
 
   const after = await t.run((ctx) => ctx.db.get("seats", seatId));
   expect(after).toEqual(before);
+});
+
+// ---------------------------------------------------------------------------
+// 8b. REVIEW FIX (2026-09-19, WPU11 confirmed finding, medium severity):
+//     mode "slot" refuses probe:slot_seat_mismatch, before racing
+//     anything, when a supplied slot does not belong to the probe's own
+//     seat — tick:runSlot resolves its seat from the slot itself, so an
+//     unvalidated cross-seat pair would reserve on the WRONG seat while
+//     this probe's release/teardown targets only its own.
+// ---------------------------------------------------------------------------
+
+test('raceProbe { mode: "slot" } refuses probe:slot_seat_mismatch when a slot belongs to a DIFFERENT seat, touching neither seat', async () => {
+  const t = newT();
+  await t.run((ctx) => ctx.db.insert("control", controlDoc({ dryRun: true })));
+  const seatId = await seedSeat(t);
+  const otherSeatId = await seedSeat(t);
+  const ownSlot = await seedOpenSlot(t, seatId);
+  const otherSeatSlot = await seedOpenSlot(t, otherSeatId);
+
+  const beforeOwn = await t.run((ctx) => ctx.db.get("seats", seatId));
+  const beforeOther = await t.run((ctx) => ctx.db.get("seats", otherSeatId));
+
+  const result = await t.action(RACE, {
+    repeats: 1,
+    seatId,
+    mode: "slot",
+    slotPairs: [{ slotIdA: ownSlot, slotIdB: otherSeatSlot }],
+  });
+
+  expect(result.refused).toBe(true);
+  expect(result.reason).toBe("probe:slot_seat_mismatch");
+  expect(result.slotViolations).toEqual([]);
+
+  // Neither seat was touched — the whole point of refusing BEFORE racing.
+  const afterOwn = await t.run((ctx) => ctx.db.get("seats", seatId));
+  const afterOther = await t.run((ctx) => ctx.db.get("seats", otherSeatId));
+  expect(afterOwn).toEqual(beforeOwn);
+  expect(afterOther).toEqual(beforeOther);
+
+  // Neither slot's own state changed either (still "open", not consumed).
+  const ownSlotAfter = await t.run((ctx) => ctx.db.get("slots", ownSlot));
+  const otherSlotAfter = await t.run((ctx) => ctx.db.get("slots", otherSeatSlot));
+  expect(ownSlotAfter?.state).toBe("open");
+  expect(otherSlotAfter?.state).toBe("open");
+});
+
+// ---------------------------------------------------------------------------
+// 8c. mode "draw" — Q19 half one, previously untested in this suite.
+//     probe:seat_not_eligible refuses up front on a seat drawDayForSeat
+//     itself would draw nothing for, and a clean multi-round run tears
+//     every dayPlans/slots row down completely (review finding — a round
+//     that threw used to skip teardown, leaving a real plan behind for
+//     the next round to collide with; genuinely forcing that OCC-conflict
+//     window is only provable on the real dev deployment, same
+//     limitation the module header already documents for mode "lane"'s
+//     `concurrent` counts — this proves the refactored loop still tears
+//     down completely on every normal round).
+// ---------------------------------------------------------------------------
+
+test('raceProbe { mode: "draw" } refuses probe:seat_not_eligible on a paused seat, touching no dayPlans', async () => {
+  const t = newT();
+  await t.run((ctx) => ctx.db.insert("control", controlDoc({ dryRun: true })));
+  const seatId = await seedSeat(t, { paused: true });
+
+  const result = await t.action(RACE, { repeats: 3, seatId, mode: "draw" });
+
+  expect(result.refused).toBe(true);
+  expect(result.reason).toBe("probe:seat_not_eligible");
+  expect(result.draw.ran).toBe(false);
+  const plans = await t.run((ctx) => ctx.db.query("dayPlans").collect());
+  expect(plans.length).toBe(0);
+});
+
+test('raceProbe { mode: "draw" } repeats:3 on an eligible seat tears every dayPlans/slots row down after every round', async () => {
+  const t = newT();
+  await t.run((ctx) => ctx.db.insert("control", controlDoc({ dryRun: true })));
+  // caps.invite is required by sequence.ts's seatDescriptorFromDoc, which
+  // drawDayForSeat calls — the shared seatDoc() fixture above (lane-mode's
+  // own, caps: {}) never needed it since lane mode never reaches plan.ts.
+  const seatId = await seedSeat(t, {
+    caps: {
+      invite: { dayMax: 16, hardStopDay: 20, weekMax: 80, hardStopWeek: 90, randomisationFloorPct: 80 },
+      message: { dayMax: 25, hardStopDay: 30, randomisationFloorPct: 80 },
+      profile_view: { dayMax: 30, hardStopDay: 50, randomisationFloorPct: 80 },
+    },
+  });
+
+  const result = await t.action(RACE, { repeats: 3, seatId, mode: "draw" });
+
+  expect(result.refused).toBe(false);
+  expect(result.draw.ran).toBe(true);
+  expect(result.draw.rounds).toBe(3);
+  expect(result.roundErrors).toEqual([]);
+  // Insert-if-absent: exactly one of the two racing drawDay calls wins
+  // every round on a correctly-behaving deployment (convex-test does not
+  // simulate the OCC retry window a real double-insert would need — see
+  // the module header), so every round is exactly-one and there are no
+  // violations to report here.
+  expect(result.draw.roundsWithExactlyOnePlan).toBe(3);
+  expect(result.draw.violations).toEqual([]);
+  // Every round's teardown ran — no leftover dayPlans/slots row survives
+  // into the next round or past the loop's end (review finding: this used
+  // to only happen on the happy path, never after a round that threw).
+  const plans = await t.run((ctx) => ctx.db.query("dayPlans").collect());
+  const slots = await t.run((ctx) => ctx.db.query("slots").collect());
+  expect(plans.length).toBe(0);
+  expect(slots.length).toBe(0);
 });
 
 // ---------------------------------------------------------------------------

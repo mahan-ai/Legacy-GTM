@@ -1,0 +1,51 @@
+{
+ "tool": "linkedin",
+ "run_id": "2026-09-19-wpu11-q20-lateness",
+ "label": "wpu11-q20-lateness",
+ "started": "2026-09-19T01:20:00Z",
+ "ended": "2026-09-19T01:30:00Z",
+ "applied": false,
+ "stages": [],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0,
+  "by_stage": {}
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "deployment": "fine-ladybug-452",
+  "pre_flight": {
+   "blocker": "pre-flight, PRD 3.7: 3 of 6 declared variables absent from .env (UNIPILE_WEBHOOK_SECRET, ENGINE_FACADE_KEY, SLACK_WEBHOOK_URL). SLACK_WEBHOOK_URL is Luka's own setup step (13-linkedin-engine-setup.md section 4); the other two have no source named anywhere in the read set. .env is not a file this unit may write, and convex.config.ts's env block is not to be edited to work around a missing value. STOPPED per unit instruction: ran only the steps that do not need a deploy.",
+   "present": [
+    "UNIPILE_API_KEY",
+    "UNIPILE_DSN",
+    "ATTIO_API_KEY"
+   ],
+   "missing": [
+    "UNIPILE_WEBHOOK_SECRET",
+    "ENGINE_FACADE_KEY",
+    "SLACK_WEBHOOK_URL"
+   ],
+   "open_issue": "Luka must supply UNIPILE_WEBHOOK_SECRET, ENGINE_FACADE_KEY and SLACK_WEBHOOK_URL in .env before WPU11 can push env or deploy. None was invented; none was commented out of convex.config.ts."
+  },
+  "verdict": "INCONCLUSIVE \u2014 blocked before any job could be scheduled. Same root cause as Q19: no functions are deployed on fine-ladybug-452.",
+  "command": {
+   "label": "Q20 \u2014 schedule 100 jobs across 60 minutes",
+   "command": [
+    "npx",
+    "convex",
+    "run",
+    "ops:latenessProbe",
+    "{\"jobs\":100,\"spanMinutes\":60}"
+   ],
+   "exit_code": 1,
+   "stderr": "\u2716 Failed to run function \"ops:latenessProbe\":\nError: Server Error\nCould not find function for 'ops:latenessProbe'. Did you forget to run `npx convex dev`?\n\nNo functions found.",
+   "plain_english": "Not run. The deployment has no functions on it at all."
+  },
+  "measurement_definition_for_the_record": "When this probe does run: the measured quantity from ops:latenessMeasure is completedTime minus scheduledTime \u2014 that is start lateness PLUS a no-op mutation's own execution time, not a pure start delay (note 08 \u00a72.2). No bucket counts, percentiles, sample count or pending count exist yet because no jobs were scheduled.",
+  "what_else_runs_on_the_deployment": "Not observed \u2014 no deploy has happened, so the four crons (draw day plans / poll unipile / sweep expired / daily report; a briefly-added fifth cron was reverted this same run \u2014 see 2026-09-19-wpu11-review-fixes-patch.md) are not running on fine-ladybug-452 at all yet.",
+  "cross_seat_de_collision": "Not measured and not added (review F14) \u2014 moot here since no measurement of any kind happened. This distribution, once real, is the only thing that would ever justify adding any.",
+  "next_step": "Re-run once tools/linkedin/runs/2026-09-19-wpu11-deploy.json's blocker clears and Step 1 actually deploys."
+ }
+}

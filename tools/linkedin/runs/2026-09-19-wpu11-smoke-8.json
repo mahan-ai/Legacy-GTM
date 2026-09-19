@@ -1,0 +1,25 @@
+{
+ "tool": "linkedin",
+ "run_id": "2026-09-19-wpu11-smoke-8",
+ "label": "wpu11-smoke",
+ "started": "2026-09-19T03:06:00Z",
+ "ended": "2026-09-19T03:06:03Z",
+ "applied": false,
+ "stages": [],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0,
+  "by_stage": {}
+ },
+ "balanced": false,
+ "unbalanced": [
+  "smoke failed before any ledger stage ran: call1_failed"
+ ],
+ "report": {
+  "deployment": "fine-ladybug-452",
+  "failure": {
+   "reason": "call1_failed",
+   "detail": "\u2716 Failed to run function \"control:status\":\nError: [Request ID: 2891bcb072e8e8d0] Server Error\nCould not find function for 'control:status'. Did you forget to run `npx convex dev`?\n\nNo functions found."
+  }
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "tool": "linkedin",
+ "run_id": "2026-09-19-wpu11-deploy",
+ "label": "wpu11-deploy",
+ "started": "2026-09-19T01:20:00Z",
+ "ended": "2026-09-19T01:30:00Z",
+ "applied": false,
+ "stages": [],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0,
+  "by_stage": {}
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "deployment": "fine-ladybug-452",
+  "pre_flight": {
+   "blocker": "pre-flight, PRD 3.7: 3 of 6 declared variables absent from .env (UNIPILE_WEBHOOK_SECRET, ENGINE_FACADE_KEY, SLACK_WEBHOOK_URL). SLACK_WEBHOOK_URL is Luka's own setup step (13-linkedin-engine-setup.md section 4); the other two have no source named anywhere in the read set. .env is not a file this unit may write, and convex.config.ts's env block is not to be edited to work around a missing value. STOPPED per unit instruction: ran only the steps that do not need a deploy.",
+   "present": [
+    "UNIPILE_API_KEY",
+    "UNIPILE_DSN",
+    "ATTIO_API_KEY"
+   ],
+   "missing": [
+    "UNIPILE_WEBHOOK_SECRET",
+    "ENGINE_FACADE_KEY",
+    "SLACK_WEBHOOK_URL"
+   ],
+   "open_issue": "Luka must supply UNIPILE_WEBHOOK_SECRET, ENGINE_FACADE_KEY and SLACK_WEBHOOK_URL in .env before WPU11 can push env or deploy. None was invented; none was commented out of convex.config.ts."
+  },
+  "concurrent_landing_note": "tools/linkedin/deploy/deploy.sh and test_deploy.sh changed on disk mid-session (this WPU11 package's own U1 landing the target-bug fix and the --backup/--mark-restored/--release-pause flags). Every command below was run against the CURRENT (post-landing) deploy.sh, re-confirmed after the change \u2014 nothing here is evidence from the stale pre-landing version.",
+  "step1_plan_mode": {
+   "command": [
+    "./tools/linkedin/deploy/deploy.sh"
+   ],
+   "exit_code": 0,
+   "stdout": "linkedin engine deploy \u00b7 PLAN ONLY (no --deploy, no npx call made)\nrepo root: /Users/lukaeric/.superset/projects/gtm-hub\ntarget deployment: fine-ladybug-452 (CONVEX_DEPLOYMENT in .env.local, prefix dev)\ndeclared variables (convex/convex.config.ts, PRD 3.7) \u2014 values are never printed:\n  UNIPILE_API_KEY          present\n  UNIPILE_DSN              present\n  UNIPILE_WEBHOOK_SECRET   MISSING\n  ENGINE_FACADE_KEY        MISSING\n  SLACK_WEBHOOK_URL        MISSING\n  ATTIO_API_KEY            present\ncommands --deploy would run, in order:\n  npx convex env set UNIPILE_API_KEY <value from .env, not shown> --deployment fine-ladybug-452\n  npx convex env set UNIPILE_DSN <value from .env, not shown> --deployment fine-ladybug-452\n  npx convex env set UNIPILE_WEBHOOK_SECRET <value from .env, not shown> --deployment fine-ladybug-452\n  npx convex env set ENGINE_FACADE_KEY <value from .env, not shown> --deployment fine-ladybug-452\n  npx convex env set SLACK_WEBHOOK_URL <value from .env, not shown> --deployment fine-ladybug-452\n  npx convex env set ATTIO_API_KEY <value from .env, not shown> --deployment fine-ladybug-452\n  CONVEX_DEPLOYMENT=dev:fine-ladybug-452 npx convex dev --once --typecheck enable --codegen disable\nwebhook URL to register in the Unipile dashboard after a successful deploy:\n  https://fine-ladybug-452.convex.site/unipile\nplan only: nothing was pushed and nothing was deployed.",
+   "note": "CONVEX_DEPLOYMENT resolved to fine-ladybug-452, confirmed here and independently by `npx convex env list` below. The push command is `npx convex dev --once`, NOT `npx convex deploy`, exactly as the unit instruction required."
+  },
+  "step1_deploy_attempt": {
+   "command": [
+    "./tools/linkedin/deploy/deploy.sh",
+    "--deploy"
+   ],
+   "exit_code": 1,
+   "stdout": "",
+   "stderr": "missing required variable(s), before any npx call:\n  UNIPILE_WEBHOOK_SECRET\n  ENGINE_FACADE_KEY\n  SLACK_WEBHOOK_URL",
+   "verdict": "Refused correctly, before any npx call. Confirmed by two independent checks below: `npx convex env list` still reads empty and `git status` on tools/linkedin/convex/_generated/ is unchanged."
+  },
+  "post_attempt_checks": {
+   "npx_convex_env_list": "No environment variables set (on dev deployment fine-ladybug-452)",
+   "git_status_generated_dir": "clean (no output from `git status --porcelain` on tools/linkedin/convex/_generated/), both before and after the --deploy attempt"
+  },
+  "webhook_url": {
+   "value": "https://fine-ladybug-452.convex.site/unipile",
+   "source": "computed and printed by deploy.sh's own plan mode from the resolved deployment name \u2014 matches PRD 3.7 exactly. NOT confirmed by a successful deploy (none happened) and NOT registered with Unipile (out of scope for this package \u2014 WPU12's dashboard step)."
+  },
+  "step2_removal_proof": {
+   "status": "not run \u2014 blocked",
+   "reason": "The proof requires a variable already set on the deployment to remove. `npx convex env list` confirms zero variables are set on fine-ladybug-452 (nothing has ever been pushed to it). Running `npx convex env remove SLACK_WEBHOOK_URL` against an empty deployment would prove nothing about the removal invariant \u2014 there is nothing to remove. Re-run after Step 1 succeeds for real."
+  },
+  "step7_backup": {
+   "status": "RUN \u2014 real, for real, independent of the pre-flight blocker",
+   "command": [
+    "./tools/linkedin/deploy/deploy.sh",
+    "--backup"
+   ],
+   "exit_code": 0,
+   "stdout": "- Creating snapshot export\n\u2714 Created snapshot export at timestamp 1789781306496734353\n\u2714 Export is available at https://dashboard.convex.dev/d/fine-ladybug-452/settings/snapshots\n- Downloading snapshot export to /Users/lukaeric/backups/linkedin-engine/2026-09-19-fine-ladybug-452.zip\n\u2714 Downloaded snapshot export to /Users/lukaeric/backups/linkedin-engine/2026-09-19-fine-ladybug-452.zip\nsnapshot: /Users/lukaeric/backups/linkedin-engine/2026-09-19-fine-ladybug-452.zip\nretained: 1\nreason: no point-in-time recovery on this plan; Convex's own manual backups keep 7 days and 2 snapshots; a full export carries every message body so it never enters git (review F10)",
+   "verified": {
+    "path": "/Users/lukaeric/backups/linkedin-engine/2026-09-19-fine-ladybug-452.zip \u2014 outside the repo (`$HOME/backups/linkedin-engine/`, not under $ROOT)",
+    "file_mode": "600",
+    "dir_mode": "700",
+    "size_bytes": 7059,
+    "retention_count": 1,
+    "git_status": "no new/changed paths reported by `git status` matching 'backup' \u2014 the export never touched the repo",
+    "message_bodies": "confirmed absent: unzip -l shows every table's documents.jsonl at 0 bytes except `_tables/documents.jsonl` (schema metadata, 490 bytes) \u2014 the deployment holds no data yet (nothing has been deployed), so this run cannot by itself prove the F10 exclusion on a populated `messages` table, only that the plumbing (path, mode, retention, git-exclusion) is correct. Re-verify the exclusion once real messages exist."
+   }
+  },
+  "step7_release_pause": {
+   "status": "RUN \u2014 real, for real",
+   "command": [
+    "./tools/linkedin/deploy/deploy.sh",
+    "--release-pause"
+   ],
+   "exit_code": 0,
+   "stdout": "not marked restored. To resume manually (this script never runs this):\n  npx convex run control:resume '{...}' --deployment fine-ladybug-452",
+   "plain_english": "No restore marker exists on fine-ladybug-452 (never restored), so the guard printed the manual resume command and exited 0 without running anything \u2014 exactly its documented behaviour for the 'not marked restored' branch. Confirms in writing: until WPU13 passes, a seat restored from a snapshot is reconciled and does NOT resume sending \u2014 this guard is what enforces that (round two F7), and it never calls control:resume itself in either branch."
+  },
+  "step6_q22": "run for real, independent of this blocker \u2014 see tools/linkedin/runs/2026-09-19-wpu11-q22-deploy-key.md"
+ }
+}

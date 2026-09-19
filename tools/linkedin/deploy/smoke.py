@@ -1,13 +1,16 @@
 """
-The `--smoke` driver's skeleton (WPU11a U2; PRD §3.7 step 3, note 08 §4.6,
-§4.8, §6.5, §6.7, §6.8, §6.10).
+The `--smoke` driver (WPU11 U2, building on WPU11a's skeleton; PRD §3.7 step 3,
+§3.10 rehearsal level 3, note 08 §4.6, §4.8, §6.5, §6.7, §6.8, §6.10).
 
-Two calls make up a real smoke: `npx convex run control:status`, then a
-dry-run two-person slot through WPU9's facade (`tools/linkedin/engine_client.py`,
-not built yet). `--plan` is the only mode this package's own acceptance
-exercises — it prints both calls and the assertions a real `--run` applies,
-without opening a socket or importing anything networked, which is what lets
-this file's own tests run with zero deployment credentials.
+Two calls make up a real smoke: `npx convex run control:status`, then
+`run_two_person_dry_slot()` posting a two-person dry-run cohort through
+WPU9's facade (`tools/linkedin/engine_client.py`, now built — this file
+never hand-rolls a route, an `orderKey` or a hash; it calls the facade's own
+`EngineClient`, `order_key()` and `order_immutable_hash()`). `--plan` is the
+only mode this package's own acceptance exercises — it prints both calls and
+the assertions a real `--run` applies, without opening a socket or importing
+anything networked, which is what lets this file's own tests run with zero
+deployment credentials.
 
 The trick that makes A1-A3 provable offline: the two-person dry run's
 expected ledger (two rows arrive at `select`, both stop `control:dry_run` —
@@ -57,6 +60,32 @@ ENV_LOCAL_PATH = os.path.join(REPO_ROOT, ".env.local")
 # real people — a ledger only needs a stable identity per row (ledger.py's
 # `row_id`), and a bare string is its own id.
 FIXTURE_PERSON_IDS: tuple[str, ...] = ("wpu11-smoke-person-1", "wpu11-smoke-person-2")
+
+# The campaign and seat business ids `--run` posts the fixture cohort's real
+# orders against, and the note text each order's single step hashes. Fixed,
+# not read from any tab or config — this whole path never touches a real
+# campaign or a real recipient. Whether a seat/campaign of these names
+# exists on the dev deployment decides only whether `create` answers
+# `created` or `order:malformed` (unknown seat/campaign); either way the
+# ledger this file persists stops both rows `control:dry_run` (below),
+# because that is what the rehearsal switch means regardless of which
+# definite answer the create call itself returned.
+SMOKE_CAMPAIGN_ID = "wpu11-smoke-campaign"
+SMOKE_SEAT_ID = "wpu11-smoke-seat"
+SMOKE_STEP_TEXT = "wpu11 smoke test note — dry run only, never delivered."
+
+# REVIEW FIX (2026-09-19, WPU11 confirmed finding, high severity): the ONE
+# `EngineRejected` code this smoke's own fixture campaign/seat are EXPECTED
+# to produce on a real deployment where they were never created — a
+# DEFINITE, well-formed 400 answer (`orders.ts`'s `refused(..., "order:
+# malformed", "unknown seat"/"unknown campaign")`) that still proves the
+# pipe connects: the facade received the order, authenticated it, looked
+# the ids up, and answered structurally. Any OTHER `EngineRejected` code —
+# most of all `engine:unauthorized`, the exact shape a wrong
+# `ENGINE_FACADE_KEY` produces — is NOT expected here and must fail A5
+# below, never look identical to the missing-fixture case it used to be
+# indistinguishable from.
+EXPECTED_REJECTION_CODE = "order:malformed"
 
 _DEPLOYMENT_LINE_RE = re.compile(r"^\s*CONVEX_DEPLOYMENT\s*=")
 
@@ -181,9 +210,11 @@ def _plan_text(deployment: str, now_ms: int, report: dict) -> str:
         f"target deployment: {deployment}",
         f"call 1 · npx convex run control:status '{call1_args}'",
         "         assert: the call returns, global is not null, global.dryRun is read and reported",
-        "call 2 · DEPENDENCY NOT YET BUILT — WPU9's facade, tools/linkedin/engine_client.py",
-        "         will be: a dry-run two-person slot posted through the facade, then the returned report",
-        "         named as a dependency here, never guessed at: WPU9 owns the route, the payload and the report shape",
+        "         refuse control_dry_run_not_engaged (exit 1, report persisted) unless global.dryRun is True",
+        "call 2 · run_two_person_dry_slot(client, now_ms) — WPU9's facade, tools/linkedin/engine_client.py",
+        "         builds two orders for FIXTURE_PERSON_IDS (order_key/order_immutable_hash from the facade's",
+        "         own helpers), posts each with client.submit_order(order), calls client.report_daily(),",
+        "         and returns build_report()'s own shape: tool, applied, stages, balanced",
         "assertions --run applies:",
         "  A1 the returned report is balanced          report[\"balanced\"] is True",
         "  A2 applied is false                         report[\"applied\"] is False",
@@ -191,6 +222,10 @@ def _plan_text(deployment: str, now_ms: int, report: dict) -> str:
         "  A4 every declared variable reads back non-empty, via one `npx convex env get <NAME>` per variable,",
         "     the value captured and length-checked, NEVER printed:",
         "     " + ", ".join(DECLARED_VARS),
+        "  A5 every fixture person's submit_order outcome is pipe-ok       a real success, or the one",
+        f"     expected rejection code {EXPECTED_REJECTION_CODE!r} (fixture campaign/seat not created on the",
+        "     target deployment) — any other rejection (e.g. engine:unauthorized) or an unresolved/unknown",
+        "     outcome fails A5",
         "expected ledger of the two-person dry run:",
         "  stage select: arrived 2 = passed 0 + stopped 2, every stop control:dry_run",
         json.dumps(report, indent=1),
@@ -206,15 +241,19 @@ def _plan_json_payload(deployment: str, now_ms: int, report: dict) -> dict:
         "calls": [
             {
                 "call": 1,
-                "cmd": ["npx", "convex", "run", "control:status", json.dumps({"now": now_ms})],
+                "cmd": ["npx", "convex", "run", "--deployment", deployment, "control:status", json.dumps({"now": now_ms})],
                 "assert": "the call returns, global is not null, global.dryRun is read and reported",
+                "refuses": "control_dry_run_not_engaged, unless global.dryRun is True",
             },
             {
                 "call": 2,
-                "status": "dependency not yet built",
+                "fn": "run_two_person_dry_slot(client, now_ms)",
                 "dependency": "tools/linkedin/engine_client.py (WPU9's facade)",
-                "will_be": "a dry-run two-person slot posted through the facade, then the returned report",
-                "note": "named as a dependency here, never guessed at: WPU9 owns the route, the payload and the report shape",
+                "does": (
+                    "builds two orders for FIXTURE_PERSON_IDS via the facade's own order_key()/"
+                    "order_immutable_hash(), posts each with client.submit_order(order), then "
+                    "client.report_daily(); returns build_report()'s own shape"
+                ),
             },
         ],
         "assertions": [
@@ -229,6 +268,15 @@ def _plan_json_payload(deployment: str, now_ms: int, report: dict) -> dict:
                     "and length-checked, NEVER printed"
                 ),
                 "variables": list(DECLARED_VARS),
+            },
+            {
+                "id": "A5",
+                "desc": (
+                    "every fixture person's submit_order outcome is pipe-ok: a real success, "
+                    f"or the one expected rejection code {EXPECTED_REJECTION_CODE!r} (the fixture "
+                    "campaign/seat not created on the target deployment) — any other rejection "
+                    "(e.g. engine:unauthorized) or an unresolved/unknown outcome fails this"
+                ),
             },
         ],
         "expected_report": report,
@@ -303,7 +351,17 @@ def _write_failure_report(
     evidence instead of terminal scrollback that dies with the process.
     `directory` is test-only — `report.write_report`'s own override,
     passed through so `test_smoke.py` can prove this writes a real file
-    without littering `tools/linkedin/runs/`; real callers never pass it."""
+    without littering `tools/linkedin/runs/`; real callers never pass it.
+
+    REVIEW FIX (2026-09-19, WPU11 confirmed finding, medium severity): an
+    empty `Ledger` has no stages, so `build_report` computed `balanced:
+    true` here — the exact top-level shape A1/A2 define as a PASS
+    (`balanced: true, applied: false`), on every one of these early-exit
+    failure paths. A `ledger_errors` entry (report.py's own sanctioned
+    path for folding a real problem into `unbalanced` without a fake
+    stage) forces `balanced: false`, so a reader of the persisted JSON
+    alone — not only the process exit code — can tell a failed smoke from
+    a passing one."""
     ended = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     path, _persisted = write_report(
         tool="linkedin",
@@ -312,20 +370,168 @@ def _write_failure_report(
         started=started,
         ended=ended,
         applied=False,
+        ledger_errors=[LedgerError(f"smoke failed before any ledger stage ran: {reason}")],
         extra={"deployment": deployment, "failure": {"reason": reason, "detail": detail}},
         directory=directory,
     )
     return path
 
 
-def run_smoke(deployment: str, deployment_pin: str, as_json: bool) -> int:
+def run_two_person_dry_slot(client, *, now_ms: int) -> dict:
+    """Call 2 of a real smoke, for real: posts a two-person dry-run cohort
+    through WPU9's facade and returns `build_report()`'s own shape.
+
+    `client` is an `EngineClient` constructed with `dry_run=False` —
+    client-side dry run would skip the POST entirely and prove nothing
+    about the deployment. The rehearsal that matters is the SERVER's: the
+    control document's `dryRun` flag, which `run_smoke`'s call 1
+    (`control:status`) already reads back and refuses on before this
+    function is ever invoked (`control_dry_run_not_engaged`, a persisted
+    failure report, exit 1) — the facade's shared secret cannot read the
+    control document itself (PRD §3.2, "What the facade credential can and
+    cannot do"), so this function's only path to that fact is through the
+    caller that already has it, never a second guess of its own.
+
+    Two orders, one per `FIXTURE_PERSON_IDS`, built from the facade's own
+    `order_key()`/`order_immutable_hash()` — never hand-rolled — and posted
+    with `client.submit_order()`, the resolver that retries a single
+    deterministic `orderKey` rather than a raw `create_order()` single
+    attempt. `EngineRejected`/`EngineUnknown` are caught PER PERSON: one
+    fixture person's outcome never stops the other's, and the real outcome
+    (created, existing, rejected, or unresolved) is recorded as ledger
+    `detail`, never raised past this function.
+
+    NO NEW ENGINE REASON CODE: both rows stop at stage `select` with the
+    existing closed-vocabulary code `control:dry_run` regardless of the
+    real outcome above — the same code `--plan`'s fixture ledger already
+    asserts (PRD §2.4 layer 3: "every step runs, only the network write is
+    skipped"). That network write is the sequencer's later send, not this
+    order-acceptance call, so this smoke proves the pipe connects — control
+    document read, order posted, daily report read — not a full send-path
+    rehearsal, which is WPU12's canary, not this package's job.
+
+    `client.report_daily()` runs last, for the run report; a raise there is
+    left to `run_smoke`'s own try/except, which still persists a report on
+    every exit path (`tools/CLAUDE.md`: "printing is not persisting")."""
+    from tools.linkedin import engine_client  # WPU9, lazy — only reached from --run
+
+    started = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    step_hash = engine_client.body_hash(SMOKE_STEP_TEXT)
+    body_hashes = (step_hash,)
+
+    led = Ledger("linkedin", REASONS, FLAGS)
+    stg = led.stage("select")
+    stg.arrive(FIXTURE_PERSON_IDS)
+    # REVIEW FIX (2026-09-19, WPU11 confirmed finding, high severity): the
+    # ledger stop code stays `control:dry_run` no matter what — that is
+    # PRD §2.4 layer 3's own rule, not a place to invent a new reason code
+    # — but the REAL outcome is now also captured, structurally, in
+    # `order_outcomes` below, which is what lets `run_smoke`'s A5 actually
+    # read whether the pipe connected instead of only folding the outcome
+    # into a free-text ledger `detail` that no assertion ever looked at.
+    order_outcomes: list[dict] = []
+    for person_id in FIXTURE_PERSON_IDS:
+        order_key = engine_client.order_key(SMOKE_CAMPAIGN_ID, person_id, SMOKE_SEAT_ID, body_hashes)
+        immutable_hash = engine_client.order_immutable_hash(
+            SMOKE_CAMPAIGN_ID, person_id, SMOKE_SEAT_ID, body_hashes
+        )
+        order = {
+            "orderKey": order_key,
+            "orderImmutableHash": immutable_hash,
+            "campaignId": SMOKE_CAMPAIGN_ID,
+            "personId": person_id,
+            "seatId": SMOKE_SEAT_ID,
+            "attioRecordId": f"{person_id}-attio",
+            "publicIdentifier": f"{person_id}-public",
+            "profileUrl": f"https://www.linkedin.com/in/{person_id}",
+            "steps": [{"stepId": "smoke-step-1", "text": SMOKE_STEP_TEXT, "bodyHash": step_hash}],
+            "noteRequiresHook": False,
+            "variantIndex": 0,
+            "recipientTimezone": "Etc/UTC",
+            "recipientTzSource": "default",
+            "campaignWindow": {"startLocal": "09:00", "endLocal": "17:00", "days": [1, 2, 3, 4, 5], "source": "default"},
+            "orderedAt": now_ms,
+        }
+        try:
+            result = client.submit_order(order)
+            detail = (
+                f"submit_order: created={result.get('created')!r} "
+                f"state={result.get('state')!r} resolvedBy={result.get('resolvedBy')!r}"
+            )
+            # A DEFINITE, successful answer (created or a repeat "exists")
+            # always proves the pipe connects.
+            order_outcomes.append({
+                "person_id": person_id, "pipe_ok": True,
+                "outcome": "created" if result.get("created") else "exists", "detail": detail,
+            })
+        except engine_client.EngineRejected as exc:
+            detail = f"submit_order rejected: code={exc.code!r} status={exc.status!r}"
+            # Only the one code this smoke's own fixture is documented to
+            # produce when it doesn't exist on the target deployment
+            # counts as pipe-ok — see EXPECTED_REJECTION_CODE's own
+            # comment. Every other rejection code (engine:unauthorized on
+            # a wrong facade key, order:key_conflict, sequence:duplicate_
+            # profile, sequence:order_cancelled) is unexpected here and
+            # must fail A5.
+            order_outcomes.append({
+                "person_id": person_id, "pipe_ok": exc.code == EXPECTED_REJECTION_CODE,
+                "outcome": f"rejected:{exc.code}", "detail": detail,
+            })
+        except engine_client.EngineUnknown as exc:
+            detail = f"submit_order unknown: status={exc.status!r} attempts={exc.attempts!r}"
+            # An UNKNOWN outcome (timeout, 5xx, unresolved after retries)
+            # never proves the pipe connects — it proves the opposite.
+            order_outcomes.append({
+                "person_id": person_id, "pipe_ok": False, "outcome": "unknown", "detail": detail,
+            })
+        except Exception as exc:  # noqa: BLE001 — REVIEW FIX (2026-09-19, WPU11
+            # confirmed finding, medium severity): this docstring promises
+            # "PER PERSON: one fixture person's outcome never stops the
+            # other's ... never raised past this function", but only
+            # EngineRejected/EngineUnknown were caught — any other
+            # exception (a ValueError from a bad base_url, a json error, a
+            # TypeError from an unexpected response shape) used to escape
+            # this loop, skip person 2 entirely, and skip `stg.stop` for
+            # the person(s) that never got their outcome recorded, leaving
+            # the ledger stage unbalanced AND `run_smoke`'s own broad
+            # `except Exception` writing a `two_person_dry_slot_raised`
+            # report with no `order_outcomes` at all — A5's own evidence
+            # channel empty for the exact failure class it exists to catch.
+            # Recorded as a non-pipe-ok error outcome instead, so A5 fails
+            # loudly with real evidence and person 2 still gets a chance.
+            detail = f"submit_order raised {exc.__class__.__name__}: {exc}"
+            order_outcomes.append({
+                "person_id": person_id, "pipe_ok": False, "outcome": "error", "detail": detail,
+            })
+        stg.stop(person_id, "control:dry_run", detail)
+
+    daily = client.report_daily()
+    ended = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    return build_report(
+        tool="linkedin",
+        label="wpu11-two-person-dry-slot",
+        ledger=led,
+        started=started,
+        ended=ended,
+        applied=False,
+        extra={"report_daily": daily, "order_outcomes": order_outcomes},
+    )
+
+
+def run_smoke(deployment: str, deployment_pin: str, as_json: bool, *, directory: str | None = None) -> int:
     """The real smoke — exercised by WPU11 only, never by this package's
-    acceptance. Call 1 over `npx convex run`; call 2 through the lazily
-    imported facade (never at module import time, so plan mode and every
-    other package's tests never pay for it); A1-A4; then a persisted report,
-    written whether or not the run passed (report.py's own rule — the CLI
-    decides the exit code, not the write) — INCLUDING every early failure
-    path below, per `tools/CLAUDE.md`'s "printing is not persisting".
+    acceptance. Call 1 over `npx convex run`; the rehearsal gate on
+    `global.dryRun`; call 2 through the lazily imported facade (never at
+    module import time, so plan mode and every other package's tests never
+    pay for it); A1-A4; then a persisted report, written whether or not the
+    run passed (report.py's own rule — the CLI decides the exit code, not
+    the write) — INCLUDING every early failure path below, per
+    `tools/CLAUDE.md`'s "printing is not persisting".
+
+    `directory` is test-only — threaded to every `_write_failure_report`
+    call and the final `write_report` call below, so `test_smoke.py` can
+    prove every one of run_smoke's exit paths writes a real file without
+    littering `tools/linkedin/runs/`; real callers never pass it.
 
     `deployment_pin` is forced into every real subprocess call's own
     environment as `CONVEX_DEPLOYMENT`, so the deployment this function
@@ -341,18 +547,18 @@ def run_smoke(deployment: str, deployment_pin: str, as_json: bool) -> int:
 
     try:
         call1 = subprocess.run(
-            ["npx", "convex", "run", "control:status", json.dumps({"now": now_ms})],
+            ["npx", "convex", "run", "--deployment", deployment, "control:status", json.dumps({"now": now_ms})],
             cwd=REPO_ROOT, capture_output=True, text=True, timeout=120, env=call_env,
         )
     except (OSError, subprocess.SubprocessError) as exc:
         print(f"smoke: call 1 (control:status) could not run — {exc}", file=sys.stderr)
-        path = _write_failure_report(deployment, started, reason="call1_could_not_run", detail=str(exc))
+        path = _write_failure_report(deployment, started, reason="call1_could_not_run", detail=str(exc), directory=directory)
         print(f"smoke: report written to {path}", file=sys.stderr)
         return 1
     if call1.returncode != 0:
         detail = call1.stderr.strip()
         print(f"smoke: call 1 (control:status) failed:\n{detail}", file=sys.stderr)
-        path = _write_failure_report(deployment, started, reason="call1_failed", detail=detail)
+        path = _write_failure_report(deployment, started, reason="call1_failed", detail=detail, directory=directory)
         print(f"smoke: report written to {path}", file=sys.stderr)
         return 1
     try:
@@ -360,38 +566,78 @@ def run_smoke(deployment: str, deployment_pin: str, as_json: bool) -> int:
     except json.JSONDecodeError:
         print("smoke: call 1 (control:status) did not return JSON", file=sys.stderr)
         path = _write_failure_report(
-            deployment, started, reason="call1_not_json", detail=call1.stdout.strip()[:500]
+            deployment, started, reason="call1_not_json", detail=call1.stdout.strip()[:500],
+            directory=directory,
         )
         print(f"smoke: report written to {path}", file=sys.stderr)
         return 1
     glob = status.get("global") if isinstance(status, dict) else None
     if glob is None:
         print("smoke: call 1 — global is null", file=sys.stderr)
-        path = _write_failure_report(deployment, started, reason="call1_global_null", detail="")
+        path = _write_failure_report(deployment, started, reason="call1_global_null", detail="", directory=directory)
         print(f"smoke: report written to {path}", file=sys.stderr)
         return 1
     print(f"call 1 · control:status returned · global.dryRun = {glob.get('dryRun')!r}")
+
+    # The rehearsal gate, right here, before anything is posted (PRD §3.10
+    # rehearsal level 3: "dry run, ledger must balance"). The facade's
+    # shared secret cannot read the control document itself (§3.2), so
+    # `run_smoke` — the only caller with `glob` in hand — is the one place
+    # this can be checked at all; `run_two_person_dry_slot` is never
+    # invoked unless this already reads True.
+    if glob.get("dryRun") is not True:
+        print(
+            f"smoke: refusing — control document dryRun is not engaged (dryRun={glob.get('dryRun')!r})",
+            file=sys.stderr,
+        )
+        path = _write_failure_report(
+            deployment, started, reason="control_dry_run_not_engaged",
+            detail=f"global.dryRun={glob.get('dryRun')!r}", directory=directory,
+        )
+        print(f"smoke: report written to {path}", file=sys.stderr)
+        return 1
 
     try:
         from tools.linkedin import engine_client  # WPU9, lazy on purpose
     except ImportError as exc:
         print(
-            "smoke: call 2 unavailable — WPU9 (tools/linkedin/engine_client.py) is not built yet",
+            f"smoke: call 2 unavailable — could not import tools.linkedin.engine_client (WPU9's facade): {exc}",
             file=sys.stderr,
         )
         path = _write_failure_report(
-            deployment, started, reason="facade_missing", detail=str(exc)
+            deployment, started, reason="facade_missing", detail=str(exc), directory=directory,
         )
         print(f"smoke: report written to {path}", file=sys.stderr)
         return 1
 
-    # WPU9 owns the route, the payload and the report shape (see the
-    # --plan text): this call posts a dry-run two-person slot and returns a
-    # report already shaped like build_report()'s output — tool, applied,
-    # stages, balanced — which is what lets A1-A3 below read it exactly the
-    # way every other tool's report is read.
-    facade_report = engine_client.dry_run_two_person_slot()
+    # REVIEW FIX (2026-09-19, WPU11 confirmed finding, high severity): the
+    # facade base URL is `https://<deployment>.convex.site` (the resolved
+    # bare deployment name, http.ts's FACADE_ROUTES mounted at that host's
+    # root — `/orders`, `/report/daily`, never `/unipile`, which is the
+    # webhook ingress route, a different mount entirely). `ENGINE_URL` is
+    # not one of PRD §3.7's six declared variables and is never exported by
+    # deploy.sh, so leaving `base_url` unset let `EngineClient` fall back to
+    # `os.environ.get("ENGINE_URL")` — empty — and `_do_request` then built
+    # a relative `urllib.request.Request("/orders", ...)`, which raises
+    # `ValueError: unknown url type` before a single HTTP request is made.
+    # Derived here, from the same `deployment` this function already
+    # resolved and reports on, never from a new env var.
+    facade_base_url = f"https://{deployment}.convex.site"
+    client = engine_client.EngineClient(base_url=facade_base_url, dry_run=False)
+    try:
+        facade_report = run_two_person_dry_slot(client, now_ms=now_ms)
+    except Exception as exc:  # noqa: BLE001 — never lose the evidence to an unhandled raise
+        print(f"smoke: call 2 (run_two_person_dry_slot) raised — {exc}", file=sys.stderr)
+        path = _write_failure_report(
+            deployment, started, reason="two_person_dry_slot_raised", detail=str(exc), directory=directory,
+        )
+        print(f"smoke: report written to {path}", file=sys.stderr)
+        return 1
 
+    # `run_two_person_dry_slot` already returns a report shaped like
+    # `build_report()`'s own output — tool, applied, stages, balanced —
+    # which is what lets A1-A3 below read it exactly the way every other
+    # tool's report is read.
     a1 = facade_report.get("balanced") is True
     a2 = facade_report.get("applied") is False
     a3 = all(
@@ -399,11 +645,24 @@ def run_smoke(deployment: str, deployment_pin: str, as_json: bool) -> int:
         for stage in facade_report.get("stages", [])
     )
 
+    # A5 (review finding — nothing read the order outcome, so A1-A3 were
+    # true by construction and `passed` could never fail): every fixture
+    # person's `submit_order` outcome must be pipe-ok — a real success, or
+    # the one EXPECTED rejection code the module docstring documents
+    # (order:malformed, the fixture campaign/seat not existing on the
+    # target deployment). An empty or short list (a facade report that
+    # never reached `run_two_person_dry_slot`'s own order loop at all)
+    # fails closed, not vacuously true.
+    order_outcomes = facade_report.get("report", {}).get("order_outcomes", [])
+    a5 = len(order_outcomes) == len(FIXTURE_PERSON_IDS) and all(
+        o.get("pipe_ok") is True for o in order_outcomes
+    )
+
     a4 = True
     for name in DECLARED_VARS:
         try:
             env_get = subprocess.run(
-                ["npx", "convex", "env", "get", name],
+                ["npx", "convex", "env", "get", "--deployment", deployment, name],
                 cwd=REPO_ROOT, capture_output=True, text=True, timeout=60, env=call_env,
             )
         except (OSError, subprocess.SubprocessError):
@@ -417,19 +676,25 @@ def run_smoke(deployment: str, deployment_pin: str, as_json: bool) -> int:
             print(f"smoke: A4 — {name} did not read back non-empty", file=sys.stderr)
             a4 = False
 
+    if not a5:
+        print(
+            f"smoke: A5 — an order outcome did not prove the pipe connects: {order_outcomes!r}",
+            file=sys.stderr,
+        )
+
     ended = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-    passed = a1 and a2 and a3 and a4
+    passed = a1 and a2 and a3 and a4 and a5
     # The persisted ledger is built from the REAL facade report (above),
     # never from the `--plan`-only fixture — a failed run's ledger no
     # longer reads "balanced: true" over two invented people just because
-    # `_two_person_dry_run_ledger()` always balances by construction. WPU9
-    # (`engine_client.py`) does not exist yet, so its stage names/reasons
-    # are not guessable here — if a future facade ever emits a stage or
-    # reason outside this package's own closed vocabulary, that is folded
-    # in as a `ledger_errors` entry (report.py's own sanctioned path for
-    # exactly this) rather than crashing the run before ANY report is
-    # written, which would reopen the same "evidence dies with the
-    # process" gap this fix exists to close.
+    # `_two_person_dry_run_ledger()` always balances by construction. Even
+    # though `run_two_person_dry_slot` only ever emits this package's own
+    # closed vocabulary today, a future change to it is not trusted blind:
+    # a stage or reason outside `reasons.py` is folded in as a
+    # `ledger_errors` entry (report.py's own sanctioned path for exactly
+    # this) rather than crashing the run before ANY report is written,
+    # which would reopen the same "evidence dies with the process" gap
+    # this fix exists to close.
     try:
         report_ledger = _ledger_from_facade_report(facade_report)
         ledger_errors = None
@@ -444,10 +709,11 @@ def run_smoke(deployment: str, deployment_pin: str, as_json: bool) -> int:
         ended=ended,
         applied=facade_report.get("applied", False),
         ledger_errors=ledger_errors,
+        directory=directory,
         extra={
             "deployment": deployment,
             "facade_report": facade_report,
-            "assertions": {"A1": a1, "A2": a2, "A3": a3, "A4": a4},
+            "assertions": {"A1": a1, "A2": a2, "A3": a3, "A4": a4, "A5": a5},
         },
     )
 
@@ -467,7 +733,17 @@ def build_arg_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--plan", action="store_true", help="print the plan only (default)")
     parser.add_argument("--run", action="store_true", help="run the real smoke (WPU11 only)")
-    parser.add_argument("--deployment", default=None, help="override the target deployment name")
+    parser.add_argument("--deployment", default=None, help="override the target deployment name (bare, no prefix)")
+    parser.add_argument(
+        "--deployment-pin", default=None,
+        help=(
+            "the exact prefixed CONVEX_DEPLOYMENT value (e.g. 'dev:foo' or 'local:foo') to force into "
+            "every real npx subprocess — deploy.sh passes this through from .env.local's own RAW_VALUE "
+            "so a 'local:' deployment is never silently re-pinned to 'dev:' (review finding). When "
+            "omitted, resolve_deployment_pin's own dev:-assuming guess applies, for direct callers that "
+            "never had a real prefix to carry"
+        ),
+    )
     parser.add_argument("--json", action="store_true", help="print one JSON object instead of text")
     return parser
 
@@ -476,7 +752,7 @@ def main(argv: list[str] | None = None) -> int:
     args = build_arg_parser().parse_args(argv)
     deployment = resolve_deployment(args.deployment)
     if args.run:
-        deployment_pin = resolve_deployment_pin(args.deployment)
+        deployment_pin = args.deployment_pin or resolve_deployment_pin(args.deployment)
         return run_smoke(deployment, deployment_pin, as_json=args.json)
     return run_plan(deployment, as_json=args.json)
 

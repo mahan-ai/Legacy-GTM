@@ -1,10 +1,13 @@
 #!/usr/bin/env bash
 #
-# Proves deploy.sh offline (WPU11a U1): a syntax check, a dry plan that
-# makes no npx call, five spellings of the production refusal, two
-# structural greps, and an unknown-flag rejection. Plain bash, no
-# framework — own pass/fail counters, one line per case, exit 1 if any
-# failed. Run from the repo root: ./tools/linkedin/deploy/test_deploy.sh
+# Proves deploy.sh offline (WPU11 U1): a syntax check, a dry plan that makes
+# no npx call, five spellings of the production refusal, structural greps
+# for the target-bug fix and the --deployment pinning, an unknown-flag
+# rejection, the CONVEX_DEPLOY_KEY-in-a-file refusal, and functional checks
+# of --backup's F10 refusal, its retention arithmetic, and --release-pause's
+# guard. Plain bash, no framework — own pass/fail counters, one line per
+# case, exit 1 if any failed. Run from the repo root:
+# ./tools/linkedin/deploy/test_deploy.sh
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
@@ -19,7 +22,8 @@ pass() { PASS=$((PASS + 1)); echo "PASS - $1"; }
 fail() { FAIL=$((FAIL + 1)); echo "FAIL - $1"; }
 
 TMP="$(mktemp -d)"
-trap 'rm -rf "$TMP"' EXIT
+MINI="$(mktemp -d)"
+trap 'rm -rf "$TMP" "$MINI"' EXIT
 
 VAR_NAMES=(UNIPILE_API_KEY UNIPILE_DSN UNIPILE_WEBHOOK_SECRET ENGINE_FACADE_KEY SLACK_WEBHOOK_URL ATTIO_API_KEY)
 
@@ -65,15 +69,19 @@ if [[ "$PLAN_OUT" != *"target deployment:"* ]]; then
   fail "dry plan output missing 'target deployment:'"
   case2_ok=0
 fi
-if [[ "$PLAN_OUT" != *"npx convex deploy"* ]]; then
-  fail "dry plan output missing planned 'npx convex deploy' line"
+if [[ "$PLAN_OUT" != *"convex dev --once"* ]]; then
+  fail "dry plan output missing planned 'convex dev --once' line"
+  case2_ok=0
+fi
+if [[ "$PLAN_OUT" == *"convex deploy"* ]]; then
+  fail "dry plan output still mentions 'convex deploy' (the target bug)"
   case2_ok=0
 fi
 if [[ "$PLAN_OUT" != *"PLAN ONLY"* ]]; then
   fail "dry plan output missing 'PLAN ONLY'"
   case2_ok=0
 fi
-[ "$case2_ok" -eq 1 ] && pass "dry plan: exit 0, no npx call, all six vars + target deployment + npx convex deploy + PLAN ONLY present"
+[ "$case2_ok" -eq 1 ] && pass "dry plan: exit 0, no npx call, all six vars + target deployment + convex dev --once + PLAN ONLY present, no 'convex deploy'"
 
 # ── case 3: prod refusal, five spellings ────────────────────────────────────
 for flag in --prod --PROD --production -prod --prod=1; do
@@ -134,8 +142,6 @@ fi
 #    "prod", so a project key sitting in .env reached every real npx call
 #    while this refusal saw nothing wrong). Run against a throwaway mini
 #    repo, never this real repo's own .env/.env.local.
-MINI="$(mktemp -d)"
-trap 'rm -rf "$TMP" "$MINI"' EXIT
 mkdir -p "$MINI/tools/linkedin/deploy"
 cp "$DEPLOY_SH" "$MINI/tools/linkedin/deploy/deploy.sh"
 echo '{}' > "$MINI/package.json"
@@ -167,7 +173,8 @@ run_mini_refusal_case "a project: CONVEX_DEPLOY_KEY in .env" "" "CONVEX_DEPLOY_K
 run_mini_refusal_case "a prod: CONVEX_DEPLOY_KEY in .env.local" 'CONVEX_DEPLOY_KEY="prod:something|xyz"' ""
 
 # And the safe case still plans clean: a bare dev-shaped .env/.env.local
-# with no CONVEX_DEPLOY_KEY line at all.
+# with no CONVEX_DEPLOY_KEY line at all. This leaves $MINI in the "safe"
+# state that later cases (10, 12) reuse.
 echo "CONVEX_DEPLOYMENT=dev:fine-ladybug-452 # team: nairon, project: gtm-hub" > "$MINI/.env.local"
 echo "UNIPILE_API_KEY=x" > "$MINI/.env"
 set +e
@@ -179,6 +186,181 @@ if [ "$RC" -eq 0 ] && [[ "$OUT" == *"PLAN ONLY"* ]]; then
 else
   fail "no CONVEX_DEPLOY_KEY line anywhere: exit $RC, output: $OUT"
 fi
+
+# ── case 8: structural — the target-bug fix itself. The script must
+#    contain `convex dev --once` and must NOT contain `convex deploy`
+#    outside a comment line (comment lines, prose explaining the bug this
+#    pass fixed, are fine — a real invocation line is not).
+NON_COMMENT="$(grep -v '^[[:space:]]*#' "$DEPLOY_SH")"
+case8_ok=1
+if [[ "$(cat "$DEPLOY_SH")" != *"convex dev --once"* ]]; then
+  fail "deploy.sh does not contain 'convex dev --once'"
+  case8_ok=0
+fi
+if echo "$NON_COMMENT" | grep -q 'convex deploy'; then
+  fail "deploy.sh contains 'convex deploy' outside a comment line"
+  case8_ok=0
+fi
+[ "$case8_ok" -eq 1 ] && pass "deploy.sh runs 'convex dev --once' and never 'convex deploy' outside a comment"
+
+# ── case 9: structural — every real `npx convex env`/`npx convex export`
+#    line carries --deployment (comment lines stripped, same as case 8).
+case9_ok=1
+BAD_LINES="$(echo "$NON_COMMENT" | grep -E 'npx convex (env|export)' | grep -v -- '--deployment' || true)"
+if [ -n "$BAD_LINES" ]; then
+  fail "line(s) invoke npx convex env/export without --deployment: $BAD_LINES"
+  case9_ok=0
+fi
+if ! echo "$NON_COMMENT" | grep -q 'npx convex env'; then
+  fail "no 'npx convex env' invocation found at all — case 9 would pass vacuously"
+  case9_ok=0
+fi
+if ! echo "$NON_COMMENT" | grep -q 'npx convex export'; then
+  fail "no 'npx convex export' invocation found at all — case 9 would pass vacuously"
+  case9_ok=0
+fi
+[ "$case9_ok" -eq 1 ] && pass "every npx convex env/export line carries --deployment"
+
+# ── case 10: functional — --backup with LINKEDIN_BACKUP_DIR pointed INSIDE
+#    the repo (the mini repo built for case 7) exits 3 and makes no npx call.
+cat > "$TMP/bin/npx" <<'STUB'
+#!/usr/bin/env bash
+touch "$TMP_MARKER"
+exit 1
+STUB
+chmod 755 "$TMP/bin/npx"
+BACKUP_MARKER="$TMP/npx-was-called-backup"
+INSIDE_DIR="$MINI/backups-inside-repo"
+
+set +e
+BACKUP_OUT="$(LINKEDIN_BACKUP_DIR="$INSIDE_DIR" PATH="$TMP/bin:$PATH" TMP_MARKER="$BACKUP_MARKER" bash "$MINI/tools/linkedin/deploy/deploy.sh" --backup 2>&1)"
+BACKUP_RC=$?
+set -e
+
+case10_ok=1
+if [ "$BACKUP_RC" -ne 3 ]; then
+  fail "--backup with an in-repo LINKEDIN_BACKUP_DIR exited $BACKUP_RC, expected 3"
+  case10_ok=0
+fi
+if [ -e "$BACKUP_MARKER" ]; then
+  fail "--backup with an in-repo LINKEDIN_BACKUP_DIR invoked npx (marker file exists)"
+  case10_ok=0
+fi
+if [[ "$BACKUP_OUT" != *"F10"* ]]; then
+  fail "--backup in-repo refusal output does not name F10: $BACKUP_OUT"
+  case10_ok=0
+fi
+[ "$case10_ok" -eq 1 ] && pass "--backup refuses (exit 3, names F10, no npx call) when LINKEDIN_BACKUP_DIR is inside the repo"
+
+# ── case 11: functional — retention arithmetic. Pre-create 10 fake .zip
+#    files with dated names, source deploy.sh (sourcing must NOT run main —
+#    the bottom guard is what this also proves) and call prune_backups
+#    directly, then assert exactly 8 remain and the 2 oldest by name are
+#    gone.
+RETAIN_DIR="$TMP/retention"
+mkdir -p "$RETAIN_DIR"
+for i in 01 02 03 04 05 06 07 08 09 10; do
+  touch "$RETAIN_DIR/2026-09-$i-fine-ladybug-452.zip"
+done
+
+PRUNE_OUT="$(bash -c 'source "$1"; prune_backups "$2"' -- "$ROOT/$DEPLOY_SH" "$RETAIN_DIR" 2>&1)"
+REMAINING=$(ls -1 "$RETAIN_DIR"/*.zip 2>/dev/null | wc -l | tr -d ' ')
+
+case11_ok=1
+if [ "$REMAINING" -ne 8 ]; then
+  fail "prune_backups left $REMAINING files, expected 8"
+  case11_ok=0
+fi
+if [ -e "$RETAIN_DIR/2026-09-01-fine-ladybug-452.zip" ] || [ -e "$RETAIN_DIR/2026-09-02-fine-ladybug-452.zip" ]; then
+  fail "prune_backups did not delete the 2 oldest-named files"
+  case11_ok=0
+fi
+if [ ! -e "$RETAIN_DIR/2026-09-10-fine-ladybug-452.zip" ]; then
+  fail "prune_backups deleted a file it should have kept"
+  case11_ok=0
+fi
+if [[ "$PRUNE_OUT" != *"deleting old backup"* ]]; then
+  fail "prune_backups printed no deletion line: $PRUNE_OUT"
+  case11_ok=0
+fi
+[ "$case11_ok" -eq 1 ] && pass "prune_backups (sourced, no export): 10 files in -> 8 remain, the 2 oldest by name gone"
+
+# ── case 12: functional — --release-pause. `npx` is PATH-shimmed to stub
+#    `env get ENGINE_RESTORED_FROM_SNAPSHOT` and log every invocation, so
+#    the test can also assert control:resume is never run.
+cat > "$TMP/bin/npx" <<'STUB'
+#!/usr/bin/env bash
+echo "$*" >> "$NPX_LOG"
+if [[ "$*" == *"env get ENGINE_RESTORED_FROM_SNAPSHOT"* ]]; then
+  printf '%s' "$NPX_ENV_GET_OUTPUT"
+  exit 0
+fi
+echo "unexpected real npx call in case 12: $*" >&2
+exit 1
+STUB
+chmod 755 "$TMP/bin/npx"
+
+NPX_LOG="$TMP/case12-npx.log"
+: > "$NPX_LOG"
+set +e
+NONEMPTY_OUT="$(PATH="$TMP/bin:$PATH" NPX_LOG="$NPX_LOG" NPX_ENV_GET_OUTPUT="2026-09-01T00:00:00Z" bash "$MINI/tools/linkedin/deploy/deploy.sh" --release-pause 2>&1)"
+NONEMPTY_RC=$?
+set -e
+
+case12_ok=1
+if [ "$NONEMPTY_RC" -ne 3 ]; then
+  fail "--release-pause with a non-empty marker exited $NONEMPTY_RC, expected 3"
+  case12_ok=0
+fi
+if [[ "$NONEMPTY_OUT" != *"until WPU13 passes"* ]]; then
+  fail "--release-pause with a non-empty marker did not print the F7 text: $NONEMPTY_OUT"
+  case12_ok=0
+fi
+if grep -q 'run control:resume' "$NPX_LOG"; then
+  fail "--release-pause with a non-empty marker ran control:resume"
+  case12_ok=0
+fi
+
+: > "$NPX_LOG"
+set +e
+EMPTY_OUT="$(PATH="$TMP/bin:$PATH" NPX_LOG="$NPX_LOG" NPX_ENV_GET_OUTPUT="" bash "$MINI/tools/linkedin/deploy/deploy.sh" --release-pause 2>&1)"
+EMPTY_RC=$?
+set -e
+
+if [ "$EMPTY_RC" -ne 0 ]; then
+  fail "--release-pause with an empty marker exited $EMPTY_RC, expected 0"
+  case12_ok=0
+fi
+if [[ "$EMPTY_OUT" != *"control:resume"* ]]; then
+  fail "--release-pause with an empty marker did not print the resume command: $EMPTY_OUT"
+  case12_ok=0
+fi
+if grep -q 'run control:resume' "$NPX_LOG"; then
+  fail "--release-pause with an empty marker ran control:resume instead of only printing it"
+  case12_ok=0
+fi
+[ "$case12_ok" -eq 1 ] && pass "--release-pause: exit 3 + F7 text on a marker, exit 0 + printed-not-run resume command when empty"
+
+# ── case 13: structural — run_smoke passes the REAL prefixed deployment
+#    (review finding: `$DEPLOYMENT` has already had its `dev:`/`local:`
+#    prefix stripped by step 4, and smoke.py's own `resolve_deployment_pin`
+#    cannot recover a stripped `local:` — it assumes `dev:` for any bare
+#    `--deployment` value, so a declared `local:` deployment used to be
+#    silently re-pinned to a DIFFERENT `dev:` one in every real npx
+#    subprocess). `run_smoke()`'s body must forward `$RAW_VALUE` (the
+#    value with its real prefix intact, never stripped) via
+#    `--deployment-pin`, not just the bare `$DEPLOYMENT` via `--deployment`.
+RUN_SMOKE_BODY="$(sed -n '/^run_smoke() {/,/^}/p' "$DEPLOY_SH")"
+case13_ok=1
+if [[ "$RUN_SMOKE_BODY" != *'--deployment "$DEPLOYMENT"'* ]]; then
+  fail "run_smoke() no longer passes --deployment \"\$DEPLOYMENT\""
+  case13_ok=0
+fi
+if [[ "$RUN_SMOKE_BODY" != *'--deployment-pin "$RAW_VALUE"'* ]]; then
+  fail "run_smoke() does not pass --deployment-pin \"\$RAW_VALUE\" — a local:/dev: prefix can be lost (review finding)"
+  case13_ok=0
+fi
+[ "$case13_ok" -eq 1 ] && pass "run_smoke() carries the real prefixed deployment through via --deployment-pin \"\$RAW_VALUE\""
 
 echo
 echo "$PASS passed, $FAIL failed"

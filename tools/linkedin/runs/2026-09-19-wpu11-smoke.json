@@ -1,0 +1,23 @@
+{
+ "tool": "linkedin",
+ "run_id": "2026-09-19-wpu11-smoke",
+ "label": "wpu11-smoke",
+ "started": "2026-09-19T01:24:37Z",
+ "ended": "2026-09-19T01:24:39Z",
+ "applied": false,
+ "stages": [],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0,
+  "by_stage": {}
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "deployment": "fine-ladybug-452",
+  "failure": {
+   "reason": "call1_failed",
+   "detail": "\u2716 Failed to run function \"control:status\":\nError: [Request ID: a01b951f684c6a00] Server Error\nCould not find function for 'control:status'. Did you forget to run `npx convex dev`?\n\nNo functions found."
+  }
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "tool": "linkedin",
+ "run_id": "2026-09-19-wpu11-q19-race",
+ "label": "wpu11-q19-race",
+ "started": "2026-09-19T01:20:00Z",
+ "ended": "2026-09-19T01:30:00Z",
+ "applied": false,
+ "stages": [],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0,
+  "by_stage": {}
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "deployment": "fine-ladybug-452",
+  "pre_flight": {
+   "blocker": "pre-flight, PRD 3.7: 3 of 6 declared variables absent from .env (UNIPILE_WEBHOOK_SECRET, ENGINE_FACADE_KEY, SLACK_WEBHOOK_URL). SLACK_WEBHOOK_URL is Luka's own setup step (13-linkedin-engine-setup.md section 4); the other two have no source named anywhere in the read set. .env is not a file this unit may write, and convex.config.ts's env block is not to be edited to work around a missing value. STOPPED per unit instruction: ran only the steps that do not need a deploy.",
+   "present": [
+    "UNIPILE_API_KEY",
+    "UNIPILE_DSN",
+    "ATTIO_API_KEY"
+   ],
+   "missing": [
+    "UNIPILE_WEBHOOK_SECRET",
+    "ENGINE_FACADE_KEY",
+    "SLACK_WEBHOOK_URL"
+   ],
+   "open_issue": "Luka must supply UNIPILE_WEBHOOK_SECRET, ENGINE_FACADE_KEY and SLACK_WEBHOOK_URL in .env before WPU11 can push env or deploy. None was invented; none was commented out of convex.config.ts."
+  },
+  "verdict": "INCONCLUSIVE \u2014 blocked before any race could be attempted. No code is deployed to fine-ladybug-452 (Step 1 refused before pushing env or running `npx convex deploy`; `npx convex env list` reads empty), so `ops.ts` does not exist on the deployment and every one of the three commands below returns a clean, expected CLI failure rather than any signal about the atomicity question itself. Q19 is NOT settled either way by this run \u2014 it stays open until Step 1 deploys for real.",
+  "commands": [
+   {
+    "label": "Q19a \u2014 insert-if-absent (draw mode)",
+    "command": [
+     "npx",
+     "convex",
+     "run",
+     "ops:raceProbe",
+     "{\"repeats\":50,\"mode\":\"draw\"}"
+    ],
+    "exit_code": 1,
+    "stderr": "\u2716 Failed to run function \"ops:raceProbe\":\nError: Server Error\nCould not find function for 'ops:raceProbe'. Did you forget to run `npx convex dev`?\n\nNo functions found.",
+    "plain_english": "Not run. The deployment has no functions on it at all."
+   },
+   {
+    "label": "Q19b \u2014 lane mode (F1 suspended-attempt branch)",
+    "command": [
+     "npx",
+     "convex",
+     "run",
+     "ops:raceProbe",
+     "{\"repeats\":50}"
+    ],
+    "exit_code": 1,
+    "stderr": "\u2716 Failed to run function \"ops:raceProbe\":\nError: Server Error\nCould not find function for 'ops:raceProbe'. Did you forget to run `npx convex dev`?\n\nNo functions found.",
+    "plain_english": "Not run. Same cause as Q19a."
+   },
+   {
+    "label": "Q19c \u2014 slot mode (tick:runSlot race)",
+    "command": null,
+    "status": "not attempted",
+    "plain_english": "Not attempted \u2014 requires a seat and two open slots from a real cohort (the smoke's cohort), which in turn requires a real deploy and a real smoke run, neither of which happened. Also gated by WPU10b's dry day per the unit's own instruction for a slotConclusive:false outcome; here it never got as far as slotConclusive at all."
+   }
+  ],
+  "never_written": "No 'exactly one reserved, proven' claim is made anywhere in this file \u2014 nothing reserved because nothing ran.",
+  "next_step": "Re-run all three once tools/linkedin/runs/2026-09-19-wpu11-deploy.json's blocker clears and Step 1 actually deploys."
+ }
+}
