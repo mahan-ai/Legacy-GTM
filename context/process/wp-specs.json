@@ -1265,7 +1265,7 @@
       ],
       "acceptance": [
         "cd /Users/lukaeric/.superset/projects/gtm-hub && ./tools/linkedin/deploy/deploy.sh --dev --smoke",
-        "cd /Users/lukaeric/.superset/projects/gtm-hub && npx convex run control:status",
+        "cd /Users/lukaeric/.superset/projects/gtm-hub && npx convex run control:status '{\"now\": 0}'",
         "cd /Users/lukaeric/.superset/projects/gtm-hub && npx convex run ops:raceProbe '{\"repeats\":50}'",
         "cd /Users/lukaeric/.superset/projects/gtm-hub && npx convex run ops:latenessProbe '{\"jobs\":100,\"spanMinutes\":60}'",
         "cd /Users/lukaeric/.superset/projects/gtm-hub && python3 -m tools.linkedin.test_daily"

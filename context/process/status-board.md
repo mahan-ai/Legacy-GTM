@@ -133,5 +133,5 @@ of any kind goes there again (`decisions.md`, rule 12).
 | Facade and dispatch wiring (UnipileProvider, engine client, ten routes) | Built | WPU9 |
 | Roll-up and Slack, daily artefact, withdrawn mirror | Built | WPU10, 150 tests |
 | Deploy tooling (deploy.sh, smoke skeleton, race probes) | Built | WPU11a, 29 assertions; nothing deployed yet |
-| Deploy to dev with smoke, race probes, webhook, alert cron | Building | WPU11, wave 5 |
+| Deployed to the dev deployment with smoke, race and lateness probes, one webhook | Built | WPU11; 105 functions; webhook envelope still unpinned |
 | Whole-loop dry day, restore rehearsal, canary | Designed | WPU10b, WPU13, WPU12 |
