@@ -29,18 +29,25 @@ from __future__ import annotations
 import json
 import re
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date, datetime
 
 from . import account_state
 from . import instantly as instantly_mod
 from . import provider as sending_provider
+from . import render_linkedin
 from .attio import Attio, AttioError
 from .dispatch import (REQUIRED_BCC, Instantly, _email, _email_ok, lead_payload,
                        resolve_required, use_case_token)
 from .provider import Account, Campaign, Step, Variant
 from .qualify import load_icp, qualify
 from .reasons import ACCOUNT_STATE_TO_GATE_CODE
+
+# tools.linkedin is a sibling top-level package (tools/linkedin/), not a
+# submodule of tools.ingest — an ABSOLUTE import, never a relative `.`. No
+# cycle risk: timezones.py is pure data plus two small functions with zero
+# imports from tools.ingest.
+from tools.linkedin import timezones as li_timezones
 
 EM_DASH = "\u2014"          # written as the escape so this file never contains one
 HOOK_VAR = "outreach_hook"
@@ -100,6 +107,15 @@ CAMPAIGN_CODE_REASON = {
     "no_seat": "the campaign has no connected sender seat assigned",
     "sequence_missing": "the campaign's sequence is shorter than a "
                         "connection request plus one message",
+    # WPU9: the governor's own peek (raw['seatCapacity']['canPace']) found
+    # the seat structurally unable to send another order today. The
+    # dynamic vendor reason (whatever `seatCapacity['reason']` actually
+    # says) rides in the campaign's own judged dict (`out['flags']`,
+    # `out['seat_capacity']`) for reporting — this fixed sentence is what a
+    # held PERSON's row reports, mirroring `no_seat`/`sequence_missing`'s
+    # own fixed-text precedent exactly.
+    "seat_cannot_pace": "the seat cannot possibly pace another send today "
+                       "(governor peek: seatCapacity.canPace is false)",
 }
 # Instantly account `status`: no account in this workspace reads 1, but the
 # API defines it as healthy alongside 3 (CLAUDE.md, "Instantly account
@@ -231,7 +247,14 @@ def _blank(cid: str) -> dict:
             "uses_hook": False, "copy_required_vars": [],
             "checks": {k: False for k in CHECKS},
             "failures": [], "flags": [], "ok": False,
-            "channel": "Email", "blocking_codes": []}
+            "channel": "Email", "blocking_codes": [],
+            # WPU9: JSON-safe facts a LinkedIn campaign carries for the
+            # Unipile engine order — never the raw dataclass (this dict
+            # rides straight into `report.preflight.campaigns`, which
+            # `json.dumps` would choke on). See `judge_campaign`'s own
+            # comment where these are set.
+            "sender_ids": [], "sender_first_name": None,
+            "steps": [], "seat_capacity": None, "schedule": None}
 
 
 def _legacy_delay_units(campaign: "Campaign") -> list[str | None]:
@@ -397,6 +420,60 @@ def judge_campaign(cid: str, campaign: "Campaign | dict | None",
                 failures["senders"].append(
                     f"sender {s} has no first_name or last_name set in Instantly")
 
+    # WPU9: JSON-safe campaign facts for the Unipile engine order — the
+    # sender pool's own ids/first-name and the flattened step/variant
+    # bodies, all straight off the already-fetched `campaign` object, so
+    # `dispatch.py` never needs a second live fetch to build an order.
+    out["sender_ids"] = list(senders)
+    if campaign.schedule is not None:
+        # `days`/`source` joined `start`/`end`/`timezone` here (WPU9 review
+        # fix) — `dispatch.engine_order_facts` builds the Unipile order's
+        # `campaignWindow` straight off this dict, and `orderValidator`/
+        # `parseCampaignWindow` (tools/linkedin/convex/http.ts, orders.ts)
+        # require ALL FOUR of `startLocal`/`endLocal`/`days`/`source`, never
+        # just the two this dict used to carry. `campaign.schedule.raw` is
+        # the engine's own untouched `sendWindow` (`to_campaign`'s own
+        # docstring: the engine always resolves a blank window before this
+        # function ever sees it, PRD F5/G1), so `days`/`source` are read off
+        # it rather than invented here.
+        out["schedule"] = {"start": campaign.schedule.start, "end": campaign.schedule.end,
+                           "timezone": campaign.schedule.timezone,
+                           "days": list(campaign.schedule.days),
+                           "source": (campaign.schedule.raw or {}).get("source")}
+    if is_linkedin and senders and accounts:
+        for s in senders:
+            acct = accounts.get(s.lower())
+            if acct is not None and acct.healthy and acct.from_name:
+                out["sender_first_name"] = acct.from_name.strip().split()[0]
+                break
+    out["steps"] = [
+        {"delay_after_days": s.delay_after_days,
+         "variants": [{"subject": v.subject, "body": v.body, "disabled": v.disabled}
+                      for v in s.variants]}
+        for s in campaign.steps
+    ]
+
+    # `preflight:seat_cannot_pace` (WPU9, PRD §10.2 WPU9): a CAMPAIGN-level
+    # blocking fact, the exact precedent `no_seat`/`sequence_missing`
+    # already set two sections up — the governor's own peek
+    # (`raw['seatCapacity']['canPace']`) said this seat cannot possibly
+    # pace another send today. `blocking_codes`, never `failures`: the
+    # campaign stays routable so its people still reach `preflight` and
+    # can be named (`judge_campaign`'s own docstring, above, explains the
+    # full "no_seat" precedent this mirrors). The vendor's own reason text
+    # rides in `out['flags']`/`out['seat_capacity']` for the report; the
+    # FIXED sentence a held person's row actually gets is
+    # `CAMPAIGN_CODE_REASON['seat_cannot_pace']`, same posture as the two
+    # codes it mirrors.
+    if is_linkedin:
+        raw = campaign.raw if isinstance(campaign.raw, dict) else {}
+        seat_capacity = raw.get("seatCapacity")
+        if isinstance(seat_capacity, dict):
+            out["seat_capacity"] = seat_capacity
+            if seat_capacity.get("canPace") is False:
+                blocking_codes.append("seat_cannot_pace")
+                flags.append(f"seat_cannot_pace: {seat_capacity.get('reason') or 'seat cannot pace today'}")
+
     for step_no, variant_no, kind, text in copy_texts(campaign):
         if not is_linkedin and step_no == 1 and kind == "subject" and not text.strip():
             failures["copy"].append(f"step 1 variant {variant_no} has an empty subject")
@@ -462,6 +539,16 @@ class Gates:
     # `fetch_account_views`'s `linkedin_active_out` param off the same
     # `enrollment_rows` that function already reads — no extra request.
     linkedin_active: dict[str, int] | None = None
+    # WPU9 — which LinkedIn provider THIS run is routing through
+    # (`dispatch.routing_linkedin_provider`'s resolved answer, or the
+    # Dispatcher's own constructor override), defaulting to `'heyreach'`
+    # on the exact same terms every other reserved routing lookup in this
+    # package defaults: absent, unrecognised, or simply never set all mean
+    # "behave exactly as before this field existed." The three new WPU9
+    # `judge_lead` gates (country, no-brace, note-length) run ONLY when
+    # this reads `'unipile'` — HeyReach's own, already-shipped LinkedIn
+    # path has no governor and no Unipile order to feed any of this to.
+    linkedin_provider_name: str = "heyreach"
 
 
 def verification_age_days(person: dict, today: date) -> int | None:
@@ -499,6 +586,94 @@ def linkedin_key(url: str | None) -> str | None:
     return key or None
 
 
+def _recipient_state_country(person: dict, company: dict | None) -> tuple[str | None, str | None]:
+    """The recipient's US state and country for the LinkedIn timezone gate
+    (PRD §2.3/§7.5), read off `primary_location` — the person's own record
+    first, then their company's, mirroring `segment.location`'s identical
+    person-first-else-company order (a regional rep is where THEY are, not
+    where the head office is). Reads the `region`/`country_code` fields
+    straight off the raw location entry — copied, not imported, the same
+    "small private helper, never a cross-module import for one field"
+    posture `dispatch.py`'s and `events.py`'s own private `_ref_ids`
+    helpers already take.
+
+    `country` defaults to `'US'` when the field is simply ABSENT — the
+    overwhelmingly common case for a PM record enriched before this gate
+    ever existed, and the same default `timezones.zone_for_state`'s own
+    signature carries. This system's whole ICP is US property management;
+    treating "nobody ever populated a country field" as "unknown, therefore
+    refuse" would refuse nearly every LinkedIn lead in the CRM for a fact
+    that was never the ICP gate's business to populate. A genuinely
+    non-US `country_code` on file still refuses, exactly as designed.
+    """
+    state = country = None
+    for record in (person, company):
+        if not record:
+            continue
+        for entry in (record.get("values") or {}).get("primary_location") or []:
+            if state is None:
+                region = entry.get("region")
+                if isinstance(region, str) and region.strip():
+                    state = region.strip()
+            if country is None:
+                raw_country = entry.get("country_code") or entry.get("country")
+                if isinstance(raw_country, str) and raw_country.strip():
+                    country = raw_country.strip()
+        if state is not None and country is not None:
+            break
+    return state, (country or "US")
+
+
+@dataclass(frozen=True)
+class _RenderMsg:
+    """Duck-typed to `render_linkedin.render_campaign`'s own reading of a
+    spec's messages (`msg.index`, `msg.body`, `getattr(msg, "bodies", ())`)
+    — never `copy_doc.LinkedInSpec`'s shape, which this module has no
+    business importing (WPL3's HeyReach path owns that parser and stays
+    untouched by any of this)."""
+    index: int
+    body: str
+    bodies: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class _RenderSpec:
+    messages: tuple[_RenderMsg, ...]
+    approved: bool = True
+    approval_note: str | None = None
+
+
+def spec_from_campaign_steps(steps: list[dict] | None) -> "_RenderSpec | None":
+    """Adapts a judged LinkedIn campaign's own `steps`
+    (`judge_campaign`'s JSON-safe output, above — delay/variant facts read
+    straight off the engine's own campaign object) into the tiny shape
+    `render_linkedin.render_campaign` actually reads: `.messages` (each
+    carrying `.index`/`.body`/`.bodies`) plus `.approved`/`.approval_note`.
+
+    `approved` is always `True`: by the time a campaign exists on the
+    engine at all, its copy already cleared whatever approval gate put it
+    there (the same posture `campaign_reconcile.py`'s `--confirm-copy-
+    approved` flag already encodes for HeyReach) — this module never
+    re-litigates that decision, it only renders words that are already
+    live.
+
+    Returns `None` for no steps at all — nothing to render, so the gate
+    this feeds (`judge_lead`) simply does not run rather than crashing on
+    a spec that was never built.
+    """
+    if not steps:
+        return None
+    messages = tuple(
+        _RenderMsg(
+            index=i,
+            body=(step.get("variants") or [{}])[0].get("body", ""),
+            bodies=tuple(v.get("body", "") for v in (step.get("variants") or [])),
+        )
+        for i, step in enumerate(steps)
+    )
+    return _RenderSpec(messages=messages)
+
+
 @dataclass
 class Lead:
     """One person about to be pushed, with their company. `needs_hook` is
@@ -522,6 +697,46 @@ class Lead:
     blocked: str | None = None
     channel: str = "Email"
     campaign_codes: tuple[str, ...] = ()
+    # WPU9 — populated by the CALLER (`dispatch.py`'s leads-building loop)
+    # before `judge_lead` runs, ONLY for a lead this run is routing through
+    # the Unipile provider (`gates.linkedin_provider_name == 'unipile'`;
+    # HeyReach's own already-shipped path never touches these).
+    # `render_candidates` is a tuple of `(cid, render_spec, campaign_name,
+    # sender_first_name)` — ONE ENTRY PER LIVE CAMPAIGN this lead's own
+    # channel could route to for THIS segment (`dispatch.py`'s `cids`,
+    # never assumed to be a single id: a segment's routing row can legally
+    # name more than one live LinkedIn campaign at once — different lanes,
+    # or a note/no-note split — and the push loop's own `assign()` is what
+    # actually picks one, per person, for load balancing, AFTER pre-flight
+    # has already run). Review fix (WPU9): the previous single-candidate
+    # fields (`render_spec`/`render_campaign_name`/`render_sender_first_
+    # name`) rendered ONLY the first live cid and stored the result under
+    # one unqualified `rendered_steps`, so a lead whose push-time `pick`
+    # (assign()'s eventual choice) landed on a DIFFERENT cid than the one
+    # pre-flight rendered would ship that other campaign's seat name and
+    # invitation copy under its own `campaignId`/`seatId`. `judge_lead`
+    # below renders EVERY candidate and keeps a result per cid
+    # (`rendered_steps_by_cid`) so the push loop can pull the one that
+    # matches whatever `pick` actually is — mirroring the exact "only when
+    # EVERY option would hold them" rule `dispatch.cannot_go` already uses
+    # for the generic missing-variable case.
+    render_candidates: tuple = ()
+    # WPU9 — populated BY `judge_lead` itself (the country gate, and the
+    # no-brace/note-length gate), for `execute`'s push loop to carry
+    # straight onto the Unipile order without re-deriving any of it
+    # (PRD §2.3: "derived once, at pre-flight").
+    recipient_timezone: str | None = None
+    recipient_tz_source: str | None = None
+    recipient_state: str | None = None
+    # `rendered_steps` is a convenience default — the FIRST candidate that
+    # rendered clean — kept for any single-candidate caller that never
+    # looks at `rendered_steps_by_cid` (the whole pre-WPU9-fix surface, and
+    # every fixture with exactly one live cid, where the two can never
+    # disagree). The push loop, which knows the real `pick`, reads
+    # `rendered_steps_by_cid[pick]` instead whenever more than one
+    # candidate exists.
+    rendered_steps: tuple = ()
+    rendered_steps_by_cid: dict = field(default_factory=dict)
 
     @property
     def record_id(self) -> str:
@@ -581,6 +796,130 @@ def judge_lead(lead: Lead, *, icp: dict, in_campaigns: set[str],
         # runs against a LinkedIn lead.
         if not Attio.value(person, "linkedin"):
             failures.append(("no_profile_url", "no linkedin value"))
+
+        # WPU9's three new gates run ONLY for a lead this run is routing
+        # through the Unipile provider — see `Gates.linkedin_provider_name`'s
+        # own comment for why. `gates is None` reproduces pre-WPU9 behaviour
+        # exactly (THE NON-BREAKING RULE, this module's own standing rule).
+        li_provider = gates.linkedin_provider_name if gates else "heyreach"
+        if li_provider == "unipile":
+            # a. THE COUNTRY GATE (PRD §2.3/§7.5). Derived ONCE, here, at
+            # pre-flight — never re-derived at dispatch or send time.
+            # Carried onto the lead so `execute`'s push loop can hand it
+            # straight to the engine order.
+            state, country = _recipient_state_country(person, lead.company)
+            try:
+                zone, tz_source = li_timezones.zone_for_state(state, country)
+            except li_timezones.TimezoneRefused as e:
+                failures.append(("recipient_country", str(e)))
+            else:
+                lead.recipient_timezone = zone
+                lead.recipient_tz_source = tz_source
+                lead.recipient_state = li_timezones.normalize_state(state)
+                if tz_source == "default":
+                    flags.append((
+                        "recipient_tz_default",
+                        f"no mappable US state on file (raw={state!r}); "
+                        f"defaulted to {zone}",
+                    ))
+
+            # b. THE NO-BRACE GATE and THE NOTE-LENGTH GATE.
+            # render_linkedin already owns both (rules 3 and 6 of its own
+            # docstring) — this is only the wiring the five folded codes
+            # exist for, never a re-implementation. `lead.render_candidates`
+            # is empty when the caller has no campaign steps to render
+            # against yet (an as-yet-unrouted lead); nothing to render, so
+            # this simply does not run rather than crashing on a spec that
+            # was never built.
+            #
+            # Review fix (WPU9): this used to render ONLY
+            # `lead.render_spec` — the first live cid the caller happened
+            # to pass — and store the one result on an unqualified
+            # `lead.rendered_steps`. When a segment's routing row names
+            # more than one live campaign for this channel (the whole
+            # reason `dispatch.assign()`/`_cids_for()` return LISTS), the
+            # push loop's own `assign()` can land on a DIFFERENT cid than
+            # the one rendered here, shipping that other campaign's seat
+            # name and copy under this pick's `campaignId`/`seatId`. Every
+            # candidate is rendered now; a lead is held here only when
+            # EVERY candidate fails — the same "only when every option
+            # would hold them" rule `dispatch.cannot_go` already uses for
+            # the plain missing-variable case — and every candidate that
+            # renders clean is kept, keyed by its own cid, so the push loop
+            # can pull whichever one `assign()` actually picked.
+            if lead.render_candidates:
+                first_failure: tuple[str, str] | None = None
+                successes: dict[str, tuple] = {}
+                success_flags: list[tuple[str, str]] = []
+                for cid, render_spec, campaign_name, sender_first_name in lead.render_candidates:
+                    render_input = render_linkedin.RenderInput(
+                        person_id=lead.record_id,
+                        campaign_name=campaign_name or "",
+                        first_name=payload.get("first_name"),
+                        company_name=payload.get("company_name"),
+                        sender_first_name=sender_first_name,
+                        outreach_hook=resolve_required(payload, HOOK_VAR) or None,
+                    )
+                    try:
+                        render_result = render_linkedin.render_campaign(
+                            render_spec, render_input, at="preflight")
+                    except Exception as e:      # noqa: BLE001 — a render bug
+                        # holds this ONE candidate; it must never crash the
+                        # batch, and a sibling candidate may still succeed.
+                        if first_failure is None:
+                            first_failure = (
+                                "unrendered_variable", f"render_campaign raised: {e}")
+                        continue
+                    if not render_result.ok:
+                        if first_failure is None:
+                            stop = render_result.stop_reason or "preflight:unrendered_variable"
+                            bare = stop.split(":", 1)[-1]
+                            first_failure = (bare, render_result.stop_detail)
+                        continue
+                    # A message step (m1/m2/m3) is never legitimately
+                    # blank the way the invite's own no-note variant
+                    # (index 0, PRD §7.1) is — an empty body here means
+                    # the copy doc has no entry for this campaign at
+                    # all (`unipile_provider._attach_copy` degrades to
+                    # `()` variants when `_linkedin_copy_specs()`
+                    # itself came back empty) or no entry for this
+                    # step. `render_linkedin.render_text("")` raises
+                    # nothing and returns `""` unchanged — no brace to
+                    # trip the hard gate, nothing to capitalise — so
+                    # `render_campaign` reports `ok=True` here with an
+                    # empty message body and nothing to show for it.
+                    # Caught here rather than inside `render_linkedin`
+                    # itself (out of this unit's file list) by scanning
+                    # the already-rendered steps for exactly that shape
+                    # before they are ever carried onto the lead
+                    # (review finding, WPU9: an order used to ship
+                    # four steps, one or more with an empty message
+                    # body, through a pre-flight that reported no stop
+                    # and no flag).
+                    blank_step = next(
+                        (s for s in render_result.steps
+                         if s.step_id != "invite" and not (s.text or "").strip()),
+                        None,
+                    )
+                    if blank_step is not None:
+                        if first_failure is None:
+                            first_failure = (
+                                "missing_variable",
+                                f"{blank_step.step_id} message body is empty "
+                                "(no matched copy)",
+                            )
+                        continue
+                    successes[cid] = render_result.steps
+                    if not success_flags:
+                        for code, detail in render_result.flags:
+                            bare_flag = code.split(":", 1)[-1] if ":" in code else code
+                            success_flags.append((bare_flag, detail))
+                if successes:
+                    lead.rendered_steps_by_cid = successes
+                    lead.rendered_steps = next(iter(successes.values()))
+                    flags.extend(success_flags)
+                elif first_failure is not None:
+                    failures.append(first_failure)
     else:
         # The rule is dispatch's `_email_ok`, reused: it is what decides who
         # is routable at all, so this only spells out which half failed.

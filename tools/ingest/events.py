@@ -418,6 +418,246 @@ def slack_dm_text(person: dict, company_id: str | None, event: str, enrollment: 
     return f"{name} just {event_text}{campaign_part}{company_part} — check Attio and reply."
 
 
+# ───────────────────────────────────────────────────────────── suppression
+#
+# WPU9 (PRD §3.2 suppression push, G14, round two F1/F2). The engine has NO
+# `GET /suppression` — Convex's own `beginSend` is a mutation, and a
+# mutation cannot fetch (PRD §3.2's own line: "which is what made
+# `GET /suppression` unimplementable inside the mutation"). So Python's
+# whole job is to keep the engine's picture WARM by pushing an EXPLICIT
+# per-person verdict on every dispatch and every event-ingress write that
+# changes a suppression-relevant fact; the engine itself refreshes the ONE
+# person it is about to contact, from Attio, inside `beginSend` — this
+# module's push can never keep that picture FRESH, only warm.
+#
+# A list of suppressed people cannot distinguish "checked, and clear" from
+# "never checked" — that is the entire reason `suppression_verdicts` never
+# invents a 'clear' verdict for a person its own read could not cover
+# (OMITTED, not defaulted); on the engine side, absence is 'unknown', and
+# `beginSend` fails closed on anything that isn't an explicit 'clear'.
+
+# The closed set of reasons a verdict's `reasons` list may cite — identical,
+# on purpose, to `tools.linkedin.engine_client.SUPPRESSION_REASONS`: this
+# module is copied, never imported, from that one (events.py must stay
+# importable, and correct, whether or not `tools/linkedin` happens to be on
+# this run's path) — but the two lists must never drift, since a reason
+# outside the engine's own closed set would refuse the whole push.
+SUPPRESSION_REASONS: tuple[str, ...] = (
+    "do_not_contact", "unsubscribed", "cross_channel_reply", "email_window_open",
+)
+
+# decisions.md 2026-09-16: "a person is in one channel at a time (14 days)"
+# — the ONE way the engine can see the one-channel-per-person-per-14-days
+# rule at all, because email enrollments live in Attio and never reach
+# Convex. Aliased off `account_state.COOLDOWN_DAYS` (already the source of
+# truth for the identical 14-day figure everywhere else in this codebase)
+# rather than a second hardcoded 14, so the two can never drift apart.
+SUPPRESSION_WINDOW_DAYS = account_state.COOLDOWN_DAYS
+
+# Installed by the caller (the Lambda, or an orchestrating script) exactly
+# like `SLACK_NOTIFIER` above: `(person_id: str) -> dict | None`. `None`
+# here (the default, and the state every existing caller of this module
+# already runs in) means "not installed" — every call site below becomes a
+# silent no-op, never a crash, so a repo with no LinkedIn engine wired up
+# yet behaves exactly as it always has. Kept as an injectable HOOK, not a
+# provider object handed to `apply_event`/`handle_heyreach` directly,
+# because those two functions take NO provider argument BY DESIGN (see
+# `apply_event`'s own docstring: an irreversible vendor action must be
+# structurally unreachable from webhook handling) — a push to the engine
+# is not irreversible, but the same discipline that keeps a credential out
+# of this call graph is worth keeping here too.
+SUPPRESSION_PUSHER = None
+
+
+def _push_suppression_for_person(person_id: str | None) -> dict | None:
+    """Calls the installed `SUPPRESSION_PUSHER` for one person, swallowing
+    any exception (a suppression push is a keep-it-warm best effort, never
+    a reason a webhook should 500 or an ingest row should stop) and doing
+    nothing at all when no pusher is installed."""
+    if not person_id or SUPPRESSION_PUSHER is None:
+        return None
+    try:
+        return SUPPRESSION_PUSHER(person_id)
+    except Exception:
+        return None
+
+
+def _enrollment_activity_date(enrollment: dict) -> date | None:
+    """The most recent date this enrollment shows any life at all. Same
+    shape as `account_state._activity` / `dispatch._enrollment_activity` —
+    copied, not imported, the same "small private helper, never a
+    cross-module import for one field" posture this file's own `_ref_ids`
+    already takes for a different private helper."""
+    candidates = (
+        account_state.as_date(Attio.value(enrollment, "last_contacted")),
+        account_state.as_date(Attio.value(enrollment, "first_sent")),
+        account_state.as_date(Attio.value(enrollment, "replied_date")),
+        account_state.as_date(Attio.value(enrollment, "enrolled_date")),
+    )
+    present = [d for d in candidates if d is not None]
+    return max(present) if present else None
+
+
+def suppression_verdicts(attio: Attio, person_ids: list[str], *,
+                         as_of: int | None = None) -> list[dict]:
+    """One EXPLICIT verdict per person in `person_ids` — NEVER a list of
+    only the suppressed ones. `{'personId', 'state': 'clear'|'suppressed',
+    'reasons': [...], 'emailWindowOpenUntil': ms|None, 'observedAt': <the
+    asOf of the Attio read behind THIS verdict>, 'source': 'push'}`.
+
+    A person the read could not cover at all (the batch `by_ids` call
+    itself raised) is OMITTED from the result — inventing a 'clear' for an
+    unchecked person is the exact failure this shape exists to prevent;
+    absence reads as 'unknown' on the engine side, and 'unknown' holds the
+    write (`beginSend` fails closed on anything that isn't an explicit
+    'clear').
+
+    `emailWindowOpenUntil` carries the person's open EMAIL-channel window
+    (ms epoch, or `None`) — the only way the engine can see the
+    one-channel-per-person-per-14-days rule at all, because email
+    enrollments live in Attio and never reach Convex. Computed from the
+    most recent non-LinkedIn enrollment's own activity date
+    (`_enrollment_activity_date`) plus `SUPPRESSION_WINDOW_DAYS`; a window
+    still open as of `as_of` also lands `'email_window_open'` in `reasons`
+    and flips `state` to `'suppressed'` — the window IS a suppression fact
+    for the LinkedIn channel, not merely informational.
+
+    `as_of`, when given, is the caller's OWN read timestamp (ms epoch) —
+    the caller already read Attio once (dispatch's batch, say) and this
+    reuses that moment rather than a second, slightly-later clock read.
+    Defaults to "now" when omitted (an event-ingress caller pushing for
+    one just-written person has no earlier read to reuse).
+    """
+    wanted = [p for p in dict.fromkeys(person_ids) if p]
+    if not wanted:
+        return []
+    observed_at = as_of if as_of is not None else int(
+        datetime.now(timezone.utc).timestamp() * 1000)
+    # "still open AS OF `as_of`" (this function's own docstring) means the
+    # window comparison must use `as_of`'s own date, not a second, later
+    # wall-clock read — a caller pushing a batch's suppression facts hours
+    # after the Attio read that fed them must get the SAME verdict a push
+    # made in the same instant as that read would have gotten, or a slow
+    # dispatch run could silently reopen a window Attio itself, at the
+    # actual moment of the read, already reported closed (or the reverse).
+    today = datetime.fromtimestamp(observed_at / 1000, tz=timezone.utc).date()
+
+    try:
+        people = attio.by_ids(PEOPLE, wanted)
+    except Exception:
+        # The whole batch's read failed: NOBODY here can be reported as
+        # 'clear' or 'suppressed' — the entire point of "omit, never
+        # guess" is that a read failure looks identical to "not checked",
+        # not to "checked and fine".
+        return []
+
+    try:
+        enrollment_rows = attio.referencing(ENROLLMENTS, "person", wanted)
+    except Exception:
+        # A partial degrade, not a full one: a person record we DID read
+        # can still carry a real `do_not_contact`/`contact_status` verdict
+        # on its own; only the enrollment-derived facts (cross_channel_
+        # reply, email_window_open) are unavailable this call.
+        enrollment_rows = []
+
+    enr_by_person: dict[str, list[dict]] = {pid: [] for pid in wanted}
+    for row in enrollment_rows:
+        for pid in _ref_ids(row, "person"):
+            if pid in enr_by_person:
+                enr_by_person[pid].append(row)
+
+    verdicts: list[dict] = []
+    for pid in wanted:
+        person = people.get(pid)
+        if person is None:
+            continue  # could not be read: OMITTED, never a guessed 'clear'
+
+        reasons: list[str] = []
+        if Attio.value(person, "do_not_contact") is True:
+            reasons.append("do_not_contact")
+
+        enr_rows = enr_by_person.get(pid, [])
+        if Attio.value(person, "contact_status") == "Unsubscribed" or any(
+                Attio.value(r, "outcome") == "Unsubscribed" for r in enr_rows):
+            reasons.append("unsubscribed")
+
+        if any(Attio.value(r, "channel") != "LinkedIn" and Attio.value(r, "replied_date")
+               for r in enr_rows):
+            reasons.append("cross_channel_reply")
+
+        window_until_ms: int | None = None
+        for r in enr_rows:
+            if Attio.value(r, "channel") == "LinkedIn":
+                continue
+            activity = _enrollment_activity_date(r)
+            if activity is None:
+                continue
+            window_end = activity + timedelta(days=SUPPRESSION_WINDOW_DAYS)
+            if window_end < today:
+                continue
+            until_ms = int(datetime(window_end.year, window_end.month, window_end.day,
+                                    tzinfo=timezone.utc).timestamp() * 1000)
+            if window_until_ms is None or until_ms > window_until_ms:
+                window_until_ms = until_ms
+        if window_until_ms is not None:
+            reasons.append("email_window_open")
+
+        order = {r: i for i, r in enumerate(SUPPRESSION_REASONS)}
+        verdicts.append({
+            "personId": pid,
+            "state": "suppressed" if reasons else "clear",
+            "reasons": sorted(dict.fromkeys(reasons), key=lambda r: order.get(r, len(order))),
+            "emailWindowOpenUntil": window_until_ms,
+            "observedAt": observed_at,
+            "source": "push",
+        })
+    return verdicts
+
+
+def push_suppression(provider, attio: Attio, person_ids: list[str], *,
+                     as_of: int | None = None) -> dict:
+    """Builds the verdicts and posts them through
+    `provider.push_suppression(verdicts, as_of=...)`, chunked at 200 (the
+    engine's own per-request cap — `engine_client.EngineClient.
+    push_suppression` refuses a larger single call outright). A no-op
+    returning `{'accepted': 0, ...}` when `provider` has no
+    `push_suppression` attribute at all — every EMAIL provider (Instantly,
+    Smartlead) and HeyReach's own `HeyReachProvider` — so calling this
+    unconditionally, on any provider, is always safe.
+
+    There is NO `GET /suppression` anywhere in this contract (see this
+    section's own module comment): this function's entire job is that the
+    payload carries verdicts and `asOf` values the engine can compare
+    against its own MONOTONIC `observedAt` rule — it never reads anything
+    back to confirm freshness, because freshness is the engine's own job,
+    inside `beginSend`, not this push's.
+    """
+    push_fn = getattr(provider, "push_suppression", None)
+    if push_fn is None:
+        return {"accepted": 0, "applied": 0, "rejectedAsStale": 0, "chunks": 0,
+                "skipped": f"{getattr(provider, 'name', provider)!r} has no push_suppression"}
+
+    wanted = [p for p in dict.fromkeys(person_ids) if p]
+    observed_at = as_of if as_of is not None else int(
+        datetime.now(timezone.utc).timestamp() * 1000)
+    if not wanted:
+        return {"accepted": 0, "applied": 0, "rejectedAsStale": 0, "chunks": 0,
+                "asOf": observed_at}
+
+    verdicts = suppression_verdicts(attio, wanted, as_of=observed_at)
+    accepted = applied = rejected_stale = 0
+    chunks = 0
+    for start in range(0, len(verdicts), 200):
+        chunk = verdicts[start:start + 200]
+        chunks += 1
+        result = push_fn(chunk, as_of=observed_at) or {}
+        accepted += result.get("accepted", len(chunk))
+        applied += result.get("applied", 0)
+        rejected_stale += result.get("rejectedAsStale", 0)
+    return {"accepted": accepted, "applied": applied, "rejectedAsStale": rejected_stale,
+           "chunks": chunks, "asOf": observed_at, "verdicts_built": len(verdicts)}
+
+
 # ───────────────────────────────────────────────────────────────── shared
 
 def _campaign_completed(sink: EventSink, enrollment: dict | None, company_id: str | None,
@@ -774,6 +1014,18 @@ def apply_event(sink: EventSink, stage, rid: str, *, name: str,
 
     sink.touch_person(person, person_values)
     sink.touch_enrollment(enrollment, enroll_values)
+
+    # WPU9 suppression push (G14): immediately after the write, for the ONE
+    # person this event is about, on every event that changes a
+    # suppression-relevant fact — an unsubscribe (do_not_contact flips
+    # True), a reply (a possible cross_channel_reply), an email-channel
+    # window OPENING (`email_sent`, the first touch of a sequence) or
+    # CLOSING (`campaign_completed`, `email_bounced`). A no-op when no
+    # `SUPPRESSION_PUSHER` is installed — see that name's own comment.
+    if event in ("lead_unsubscribed", "reply_received", "email_sent",
+                "campaign_completed", "email_bounced"):
+        extra["suppression_push"] = _push_suppression_for_person(pid)
+
     stage.pass_on(rid)
     return {"ok": True, "event": event, "person": pid,
             "enrollment": Attio.record_id(enrollment) if enrollment else None,
@@ -988,6 +1240,15 @@ def handle_heyreach(sink: EventSink, stage, rid: str, payload: dict) -> dict:
 
     sink.touch_person(person, person_values)
     sink.touch_enrollment(enrollment, enroll_values)
+
+    # WPU9 suppression push (G14) — a LinkedIn-side reply or auto-tag is a
+    # potential cross_channel_reply fact for this person's EMAIL channel
+    # suppression, and the connection lifecycle's first outbound touch is
+    # itself worth a fresh push. See `apply_event`'s matching comment.
+    if event in _INBOUND or event in ("lead_auto_tagged_positive", "lead_auto_tagged_negative",
+                                      "lead_tag_updated") or event in _OUTBOUND:
+        extra["suppression_push"] = _push_suppression_for_person(pid)
+
     stage.pass_on(rid)
     return {"ok": True, "event": event, "person": pid, "activity": activity_id,
             "enrollment": Attio.record_id(enrollment) if enrollment else None,
@@ -1414,6 +1675,15 @@ def verify_webhook_request(source: str, headers: dict, raw: bytes) -> bool:
     exactly as before (Smartlead treats 4xx as a permanent failure with no
     retry, correct for a request that failed to prove who sent it).
     """
+    if source == "unipile":
+        # WPU9 (PRD §3.2 the webhook route, decisions.md 2026-09-18 13:43).
+        # The engine's own Convex HTTP route (`convex/http.ts`) is Unipile's
+        # real webhook ingress — no Unipile payload is EVER routed to Attio
+        # through this module, unconditionally, unlike every other
+        # non-Smartlead source (which reads True below on the `?k=` URL
+        # token alone). A stray `source=unipile` delivery reaching this
+        # Lambda is a routing mistake, never a payload to accept.
+        return False
     if source not in VERIFIED_SOURCES:
         return True
     secret = os.environ.get("SMARTLEAD_WEBHOOK_SECRET")

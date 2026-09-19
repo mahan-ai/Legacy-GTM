@@ -1,0 +1,50 @@
+{
+  "created": {
+    "status": 201,
+    "body": {"orderKey": "order-fixture-key", "enrollmentId": "enr-fixture-1", "created": true, "state": "planned"}
+  },
+  "existing": {
+    "status": 200,
+    "body": {"orderKey": "order-fixture-key", "enrollmentId": "enr-fixture-1", "created": false, "state": "invite_sent"}
+  },
+  "key_conflict": {
+    "status": 409,
+    "body": {"code": "order:key_conflict", "orderKey": "order-fixture-key"}
+  },
+  "duplicate_profile": {
+    "status": 422,
+    "body": {
+      "code": "sequence:duplicate_profile",
+      "orderKey": "order-fixture-key",
+      "detail": "person holds a non-terminal enrollment on seat mahan-throwaway"
+    }
+  },
+  "order_cancelled": {
+    "status": 422,
+    "body": {"code": "sequence:order_cancelled", "orderKey": "order-fixture-key"}
+  },
+  "malformed": {
+    "status": 400,
+    "body": {"code": "order:malformed", "detail": "unknown seat"}
+  },
+  "unauthorized": {
+    "status": 401,
+    "body": {}
+  },
+  "server_error": {
+    "status": 500,
+    "body": {}
+  },
+  "lookup_404": {
+    "status": 404,
+    "body": {"error": "not_present_yet"}
+  },
+  "lookup_found": {
+    "status": 200,
+    "body": {"orderKey": "order-fixture-key", "enrollmentId": "enr-fixture-1", "state": "invite_sent"}
+  },
+  "unknown_code": {
+    "status": 422,
+    "body": {"code": "sequence:not_a_real_code"}
+  }
+}

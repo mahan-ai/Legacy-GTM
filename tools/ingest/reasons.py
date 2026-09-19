@@ -181,6 +181,40 @@ REASONS: dict[str, frozenset[str]] = {
         'preflight:sequence_missing',
         'preflight:no_profile_url',
         'preflight:do_not_contact',
+        # WPU9 (context/process/12-linkedin-engine-prd.md §7.3/§7.5, WPU8's
+        # own render_linkedin.py). The first three are WPU8's RENDER_STOPS,
+        # folded in verbatim before render_linkedin.render_batch/render_campaign
+        # is ever driven through a Stage built from this vocabulary — see
+        # render_linkedin.py's own module-comment for why this fold has to
+        # happen here, in this package's reasons.py, and not there.
+        #   'preflight:missing_variable'     — a blank company_name or
+        #     sender_first_name (render_linkedin rule 2/4).
+        #   'preflight:unrendered_variable'  — the no-brace gate: a `{{` or
+        #     `}}` survived rendering (render_linkedin rule 3).
+        #   'preflight:note_too_long'        — the rendered invitation note
+        #     exceeds NOTE_MAX_OURS (280) at pre-flight (render_linkedin
+        #     rule 6, the binding half of the two-point length check).
+        # The last two are this package's own new codes:
+        #   'preflight:recipient_country'    — a non-US or unknown-country
+        #     recipient. The ONLY timezone refusal (PRD §2.3/§7.5): a
+        #     missing or unmappable US STATE defaults and passes (see
+        #     FLAGS['preflight']['preflight:recipient_tz_default'] below),
+        #     but a non-US or unresolved COUNTRY has no default the
+        #     feasibility proof covers, so it refuses outright.
+        #   'preflight:seat_cannot_pace'     — a CAMPAIGN-level blocking
+        #     fact, the same precedent 'preflight:no_seat' and
+        #     'preflight:sequence_missing' already set: the governor's own
+        #     peek says the seat cannot possibly pace another send today.
+        #     Carried onto every lead the campaign would have held via
+        #     Lead.campaign_codes, never a `failures` entry on the campaign
+        #     itself — the campaign stays routable so its people reach
+        #     pre-flight and are named, rather than dying anonymously at
+        #     `route`.
+        'preflight:missing_variable',
+        'preflight:unrendered_variable',
+        'preflight:note_too_long',
+        'preflight:recipient_country',
+        'preflight:seat_cannot_pace',
     }),
     'push': frozenset({
         'push:exhausted_use_cases',
@@ -197,6 +231,19 @@ REASONS: dict[str, frozenset[str]] = {
         # stopped here, before `_enroll_and_push`, so their queue entry and
         # their place in line survive untouched for the next run.
         'dispatch:pilot_cap',
+        # WPU9 (review F8, round two F5): the engine client distinguishes a
+        # DEFINITE rejection from an UNKNOWN submission outcome (a timeout,
+        # a 5xx, a dropped connection — the HTTP response can be lost after
+        # Convex has already committed the enrollment). An UNKNOWN outcome
+        # stops the row here, HELD, and — the whole point of this code
+        # existing separately from 'push:failed' — the enrollment is NEVER
+        # rolled back to 'Never sent': a lost response after a committed
+        # enrollment would otherwise leave an active engine order
+        # represented as never enrolled, which could release cross-channel
+        # exclusion for that person. Resolved later by retrying the same
+        # deterministic orderKey or reading GET /orders/{orderKey} — never
+        # by this package guessing an outcome.
+        'push:held_unknown',
     }),
 }
 
@@ -240,6 +287,25 @@ FLAGS: dict[str, frozenset[str]] = {
         # code lives in the same closed vocabulary as every other pre-flight
         # signal instead of floating outside it.
         'preflight:draft_needs_activation',
+        # WPU9: WPU8's RENDER_FLAGS, folded in verbatim (see the matching
+        # REASONS['preflight'] fold above for why this happens here).
+        #   'preflight:first_name_dropped' — a step dropped the leading
+        #     `{{first_name}}, ` clause because the person has no first
+        #     name (render_linkedin rule 2). Informational, never a stop.
+        #   'preflight:copy_unapproved'    — the campaign's copy is not
+        #     marked approved. Never a stop: the Doc approval is Luka's
+        #     gate, out of band, and this module must not silently refuse
+        #     copy he approved elsewhere.
+        # This package's own new flag:
+        #   'preflight:recipient_tz_default' — the recipient's timezone
+        #     came from the DEFAULT (America/Los_Angeles) rather than a
+        #     real US state, for a missing or unmappable state. FLAGGED
+        #     and COUNTED (PRD §7.5: "we are under-serving the west coast"
+        #     as a number, not a suspicion) — never a refusal, and never a
+        #     silent fallback to the seat's own Dubai zone.
+        'preflight:first_name_dropped',
+        'preflight:copy_unapproved',
+        'preflight:recipient_tz_default',
     }),
     # 2026-09-15/16 fix: `dispatch._enroll_and_push` writes the enrollment
     # row BEFORE the provider push (load-bearing order, never to change —
@@ -255,6 +321,10 @@ FLAGS: dict[str, frozenset[str]] = {
     'push': frozenset({
         'push:rolled_back',        # the enrollment close and/or account restore succeeded
         'push:rollback_failed',    # the compensating write itself raised; vendor/Attio text in detail
+        # WPU9: rides on the SAME row's 'push:held_unknown' stop, saying in
+        # the report that the enrollment was DELIBERATELY left alone —
+        # never a compensating action, and never `pending_rollbacks`.
+        'push:held_no_rollback',
     }),
 }
 
@@ -273,12 +343,25 @@ FLAGS: dict[str, frozenset[str]] = {
 # blocking facts carried onto the lead via `Lead.campaign_codes` — a person
 # already in a campaign is still a person; a person whose only route has no
 # seat or no sequence is functionally the same "nowhere to go" story).
+#
+# WPU9 (2026-09-19): three more codes inserted, every existing relative
+# order kept untouched — `recipient_country` right after `no_profile_url`
+# (nothing to send to / nowhere we may send: both say "this lead has no
+# reachable destination"), `seat_cannot_pace` right after `no_seat` (both
+# CAMPAIGN-level blocking facts carried onto the lead the same way), and
+# `missing_variable`/`unrendered_variable`/`note_too_long` right after
+# `hook` (all four are render-time facts from the SAME
+# `render_linkedin.render_campaign` call, `hook` already being the
+# pre-existing one of the four).
 PREFLIGHT_PRECEDENCE = (
-    'lead_cap', 'do_not_contact', 'email', 'no_profile_url', 'first_name',
-    'in_campaign', 'no_seat', 'sequence_missing',
+    'lead_cap', 'do_not_contact', 'email', 'no_profile_url', 'recipient_country',
+    'first_name',
+    'in_campaign', 'no_seat', 'seat_cannot_pace', 'sequence_missing',
     'account_blocked', 'account_engaged', 'account_cooling',
     'slice_active', 'account_cap',
-    'stale_verification', 'icp', 'hook', 'hook_not_approved',
+    'stale_verification', 'icp', 'hook',
+    'missing_variable', 'unrendered_variable', 'note_too_long',
+    'hook_not_approved',
     'catch_all_cap', 'slice_collision', 'batch_account_cap',
 )
 
@@ -309,11 +392,29 @@ PREFLIGHT_CODE = {
     'sequence_missing': 'preflight:sequence_missing',
     'no_profile_url': 'preflight:no_profile_url',
     'do_not_contact': 'preflight:do_not_contact',
+    # WPU9: bare -> full code for the five new codes. Added even where the
+    # old `f"preflight:{code}"` fallback would already produce the right
+    # string (every one of these does), so this map reads complete rather
+    # than leaving a reader to wonder whether a bare code was missed.
+    'recipient_country': 'preflight:recipient_country',
+    'seat_cannot_pace': 'preflight:seat_cannot_pace',
+    'missing_variable': 'preflight:missing_variable',
+    'unrendered_variable': 'preflight:unrendered_variable',
+    'note_too_long': 'preflight:note_too_long',
 }
 PREFLIGHT_FLAG_CODE = {
     'icp': 'preflight:icp_flag',
     'verification_age_unknown': 'preflight:verification_age_unknown',
     'account_unknown': 'preflight:account_unknown',
+    # WPU9: bare -> full flag code for the render-time flags folded from
+    # render_linkedin.RENDER_FLAGS, and this package's own recipient-tz
+    # default flag. `judge_lead` appends these under their BARE spelling
+    # (stripping render_linkedin's own `preflight:` prefix) so every
+    # dispatch-side flag lookup — `PREFLIGHT_FLAG_CODE.get(bare_code, ...)`
+    # — goes through this one table exactly like every other preflight flag.
+    'first_name_dropped': 'preflight:first_name_dropped',
+    'copy_unapproved': 'preflight:copy_unapproved',
+    'recipient_tz_default': 'preflight:recipient_tz_default',
 }
 # account_state.AccountView.state -> the BARE gate code preflight.judge_lead
 # refuses a lead with. Deliberately only the three states decisions.md calls

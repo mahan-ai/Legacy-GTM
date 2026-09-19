@@ -48,6 +48,7 @@ from .preflight import (
     linkedin_key,
     report as preflight_report,
     seat_report,
+    spec_from_campaign_steps,
     verification_age_days,
 )
 from .provider import Account as PAccount, Campaign as PCampaign, Step, Variant
@@ -60,6 +61,7 @@ from .reasons import (
     REASONS,
 )
 from .report import now_iso, write_report
+from .test_run_isolation import isolated_runs, real_runs_snapshot
 
 FAILURES: list[str] = []
 
@@ -82,7 +84,7 @@ def _person(rid, first="Dana", last="Whitfield", email="dana@x.example", *,
            verified="Verified", verified_from=None, company=None,
            hook="saw the panel", hook_status=None, bench=None,
            seniority="Owner/Founder", target_level="L4", slice=None,
-           linkedin=None, do_not_contact=None) -> dict:
+           linkedin=None, do_not_contact=None, location=None) -> dict:
     values: dict = {
         "name": [{"first_name": first, "last_name": last,
                   "full_name": f"{first} {last}".strip()}],
@@ -112,6 +114,20 @@ def _person(rid, first="Dana", last="Whitfield", email="dana@x.example", *,
         values["linkedin"] = [{"value": linkedin}]
     if do_not_contact is not None:
         values["do_not_contact"] = [{"value": do_not_contact}]
+    if location is not None:
+        # WPU9: the raw `primary_location` shape `preflight._recipient_state_
+        # country` reads for the LinkedIn timezone gate — `(region,
+        # country_code)`, either half allowed to be None, exactly as an
+        # under-enriched Attio record presents it. An ABSENT
+        # `primary_location` (the default) is the common case and means
+        # "no state, country defaults to US", which passes.
+        region, country_code = location
+        loc_entry: dict = {}
+        if region:
+            loc_entry["region"] = region
+        if country_code:
+            loc_entry["country_code"] = country_code
+        values["primary_location"] = [loc_entry]
     return {"id": {"record_id": rid}, "values": values}
 
 
@@ -778,14 +794,65 @@ def test_reasons_code_maps_cover_every_bare_code() -> None:
     # 20, not 16, since 2026-09-16 (WPL2): four LinkedIn/HeyReach codes
     # inserted — `do_not_contact`, `no_profile_url`, `no_seat`,
     # `sequence_missing` — the existing 16 in their original relative order.
-    check("PREFLIGHT_PRECEDENCE has exactly 20 bare codes",
-          len(PREFLIGHT_PRECEDENCE), 20)
+    # 25, not 20, since 2026-09-19 (WPU9): five more — `recipient_country`
+    # and `seat_cannot_pace` (this package's own) plus the three render
+    # stops folded from `render_linkedin.RENDER_STOPS`
+    # (`missing_variable`, `unrendered_variable`, `note_too_long`), again
+    # with every pre-existing relative order untouched.
+    #
+    # THE BARE NUMBER IS DELIBERATELY GONE. A hard-coded count is what
+    # broke this test on both folds while saying nothing about WHICH code
+    # drifted, and it could never catch the real failure mode — a code
+    # added to `REASONS['preflight']` with no precedence slot at all, which
+    # `_resolve`/`dispatch.execute` then sort to the very END of the list
+    # (`precedence.get(code, len(PREFLIGHT_PRECEDENCE))`) and silently let
+    # every other failure outrank. What is locked down instead is the
+    # BIJECTION between the closed vocabulary and the precedence list, in
+    # both directions, so the next fold either lands in both files or the
+    # failure names exactly what it missed.
+    #
+    # The ONE documented asymmetry: `preflight:in_instantly` is retained in
+    # the closed vocabulary only so historical run reports (written before
+    # WP15's provider-neutral rename) still parse, and nothing emits it any
+    # more — so it has no bare code and no precedence slot, by design. Same
+    # carve-out `test_gate_fixture_all_codes_reachable` makes for its lack
+    # of a fixture row.
+    legacy_unemitted = {"preflight:in_instantly"}
+    resolved = [PREFLIGHT_CODE.get(bare) or f"preflight:{bare}"
+                for bare in PREFLIGHT_PRECEDENCE]
+    check("no bare code appears twice in PREFLIGHT_PRECEDENCE",
+          len(set(PREFLIGHT_PRECEDENCE)), len(PREFLIGHT_PRECEDENCE))
+    check("no two precedence slots resolve to the same ledger code",
+          len(set(resolved)), len(resolved))
+    check("every precedence code resolves to a code in REASONS['preflight']",
+          sorted(set(resolved) - REASONS["preflight"]), [])
+    check("every closed preflight code has a precedence slot, except the "
+          "legacy never-emitted preflight:in_instantly",
+          sorted(REASONS["preflight"] - set(resolved)), sorted(legacy_unemitted))
+    # The count, derived rather than typed: one slot per emittable code,
+    # no more and no fewer. Self-updating on the next fold precisely
+    # because it is not a magic number.
+    check("PREFLIGHT_PRECEDENCE has exactly one slot per emittable code",
+          len(PREFLIGHT_PRECEDENCE),
+          len(REASONS["preflight"]) - len(legacy_unemitted))
     check("every precedence code is a PREFLIGHT_CODE key",
           set(PREFLIGHT_PRECEDENCE) <= set(PREFLIGHT_CODE), True)
     check("every PREFLIGHT_CODE value is a real preflight reasons.py code",
           set(PREFLIGHT_CODE.values()) <= REASONS["preflight"], True)
     check("every PREFLIGHT_FLAG_CODE value is a real preflight flag code",
           set(PREFLIGHT_FLAG_CODE.values()) <= FLAGS["preflight"], True)
+    # The reverse containment, same reasoning as the stop codes above: a
+    # flag added to `FLAGS['preflight']` with no bare-code route into it is
+    # a flag `judge_lead` can never raise. `preflight:draft_needs_
+    # activation` is the one deliberate exception — `judge_campaign` writes
+    # it directly as a FULL code onto a campaign's own `flags`, never
+    # through `judge_lead`'s bare-code path (see
+    # `test_draft_campaign_flagged_not_failed`).
+    campaign_only_flags = {"preflight:draft_needs_activation"}
+    check("every preflight flag is reachable through PREFLIGHT_FLAG_CODE, "
+          "except the campaign-level draft flag",
+          sorted(FLAGS["preflight"] - set(PREFLIGHT_FLAG_CODE.values())),
+          sorted(campaign_only_flags))
     check("every ACCOUNT_STATE_TO_GATE_CODE value is a PREFLIGHT_CODE key",
           set(ACCOUNT_STATE_TO_GATE_CODE.values()) <= set(PREFLIGHT_CODE), True)
     # Deliberately only the three freezing states — In sequence, Exhausted
@@ -872,19 +939,39 @@ def _resolve(stage, rid: str, verdict: dict) -> None:
     stage.stop(rid, code, detail)
 
 
+def _render_spec(*bodies: str):
+    """A render spec for `judge_lead`'s WPU9 render gate, built exactly the
+    way `dispatch.py`'s own leads loop builds one — `preflight.spec_from_
+    campaign_steps` over a judged campaign's `steps` — rather than a
+    hand-rolled stand-in, so a fixture row proves the real production
+    adapter reaches `render_linkedin.render_campaign`.
+
+    Body 0 is the invitation note (the only step with a length gate);
+    bodies 1..n are the m1/m2/m3 messages.
+    """
+    return spec_from_campaign_steps([{"variants": [{"body": b}]} for b in bodies])
+
+
 def _build_gate_fixture() -> tuple[Ledger, dict]:
-    """One `preflight` ledger stage producing every one of the sixteen
-    closed `preflight`/`gate:*` codes at least once — the WP6b half of
+    """One `preflight` ledger stage producing every EMITTABLE closed
+    `preflight`/`gate:*` code at least once (sixteen at WP6b, twenty at
+    WPL2, twenty-five since WPU9 — the count is never typed here, it is
+    whatever `REASONS['preflight']` holds minus the one legacy code
+    `preflight:in_instantly`, which nothing emits) — the WP6b half of
     `test_ledger_dispatch_stations`'s "every reachable reason has a
     fixture" walk, done here with hand-built `Lead`s and `Gates` so it
     needs no Dispatcher, no fake Instantly/Attio HTTP surface.
 
-    Three separate `judge_batch` calls feed the one ledger stage, because
+    FOUR separate `judge_batch` calls feed the one ledger stage, because
     the workspace lead-cap guard refuses a WHOLE batch — it cannot share a
-    call with rows meant to pass or fail some other way — and the account
+    call with rows meant to pass or fail some other way — the account
     state / stale verification / hook approval / catch-all rows need their
     own `Gates` (account_views, bench dates) that would be noise on the
-    same-run-only codes' rows.
+    same-run-only codes' rows, and WPU9's five codes need a fourth `Gates`
+    again, carrying `linkedin_provider_name="unipile"` (the flag that arms
+    the country / no-brace / note-length gates) with `account_views` left
+    unfetched so no account-state code can outrank the one code each of
+    those rows exists to prove.
 
     Returns (ledger, notes) — `notes` documents the one code
     (`catch_all_cap`) that fires correctly but never wins ledger precedence
@@ -1044,6 +1131,95 @@ def _build_gate_fixture() -> tuple[Ledger, dict]:
     verdict3 = judge_batch([cap_lead], icp=_ICP, membership=None, gates=gates3)
     _resolve(stage, cap_lead.record_id, verdict3)
 
+    # ---- batch 4 (WPU9): the five codes folded in on 2026-09-19 ----
+    # Every row here is a LinkedIn lead on the UNIPILE provider — that is
+    # what `Gates.linkedin_provider_name="unipile"` below arms, and without
+    # it `judge_lead` reproduces pre-WPU9 behaviour exactly (THE
+    # NON-BREAKING RULE) and none of these three gates would run at all.
+    # `account_views` is deliberately left unfetched (None) so no
+    # account-state code can outrank the one code a row is built to prove,
+    # and every lead sits at its OWN company so `judge_batch`'s
+    # per-(company, channel) cap never fires either.
+    #
+    # Each of the five is the row's ONLY failure, on purpose: that is what
+    # makes `test_gate_fixture_all_codes_reachable`'s "lands exactly once"
+    # assertion proof that the code both FIRES and WINS precedence, rather
+    # than merely existing in the closed list.
+    li_url = "https://www.linkedin.com/in/fx"
+    co_missingvar = _company("co-fx-missingvar")
+    co_unrendered = _company("co-fx-unrendered")
+    co_notelong = _company("co-fx-notelong")
+    co_country = _company("co-fx-country")
+    co_seatpace = _company("co-fx-seatpace")
+
+    # `preflight:missing_variable` — render_linkedin rule 2/4: the campaign
+    # carries no `sender_first_name`, so every message's sign-off has
+    # nothing to fill. The lead itself is otherwise perfectly sendable;
+    # the template variable is what is missing.
+    missingvar_lead = Lead(
+        person=_person("p-fx-missingvar", email=None, company="co-fx-missingvar",
+                       linkedin=li_url),
+        company=co_missingvar, channel="LinkedIn",
+        render_candidates=(("cid-missingvar",
+                            _render_spec("hi {{first_name}}, quick one",
+                                         "more soon\n\n- {{sender_first_name}}"),
+                            "li/sales/L3/Ops/note", None),))
+    # `preflight:unrendered_variable` — render_linkedin rule 3, the
+    # no-brace gate: a token the render values have no entry for, so
+    # `render_text` refuses rather than shipping a literal `{{...}}` into
+    # someone's LinkedIn inbox.
+    unrendered_lead = Lead(
+        person=_person("p-fx-unrendered", email=None, company="co-fx-unrendered",
+                       linkedin=li_url),
+        company=co_unrendered, channel="LinkedIn",
+        render_candidates=(("cid-unrendered",
+                            _render_spec("hi {{first_name}}, saw {{mystery_token}}"
+                                         "\n\n- {{sender_first_name}}"),
+                            "li/sales/L3/Ops/note", "Luka"),))
+    # `preflight:note_too_long` — render_linkedin rule 6, the PRE-FLIGHT
+    # half of the two-point length check (`NOTE_MAX_OURS`, 280, the binding
+    # gate). Only the invitation note (step index 0) is measured; the
+    # message bodies below it are not.
+    notelong_lead = Lead(
+        person=_person("p-fx-notelong", email=None, company="co-fx-notelong",
+                       linkedin=li_url),
+        company=co_notelong, channel="LinkedIn",
+        render_candidates=(("cid-notelong",
+                            _render_spec("hi {{first_name}}, " + ("context " * 40)
+                                         + "- {{sender_first_name}}"),
+                            "li/sales/L3/Ops/note", "Luka"),))
+    # `preflight:recipient_country` — PRD §2.3/§7.5, the ONLY timezone
+    # refusal. A missing or unmappable US STATE defaults and passes (the
+    # `preflight:recipient_tz_default` flag, which every other row in this
+    # batch raises); a non-US COUNTRY on file has no default the
+    # feasibility proof covers, so it refuses outright.
+    country_lead = Lead(
+        person=_person("p-fx-country", email=None, company="co-fx-country",
+                       linkedin=li_url, location=("Ontario", "CA")),
+        company=co_country, channel="LinkedIn",
+        render_candidates=(("cid-country",
+                            _render_spec("hi {{first_name}}, quick one"
+                                         "\n\n- {{sender_first_name}}"),
+                            "li/sales/L3/Ops/note", "Luka"),))
+    # `preflight:seat_cannot_pace` — a CAMPAIGN-level blocking fact carried
+    # onto the lead via `Lead.campaign_codes`, exactly as `no_seat` and
+    # `sequence_missing` already are (batch 1): the governor's own peek
+    # says the seat cannot possibly pace another send today, so the person
+    # is NAMED here instead of dying anonymously at `route`.
+    seatpace_lead = Lead(
+        person=_person("p-fx-seatpace", email=None, company="co-fx-seatpace",
+                       linkedin=li_url),
+        company=co_seatpace, channel="LinkedIn",
+        campaign_codes=("seat_cannot_pace",))
+
+    batch4 = [missingvar_lead, unrendered_lead, notelong_lead, country_lead,
+              seatpace_lead]
+    stage.arrive([l.record_id for l in batch4])
+    gates4 = Gates(today=TODAY, linkedin_provider_name="unipile")
+    verdict4 = judge_batch(batch4, icp=_ICP, membership=None, gates=gates4)
+    for lead in batch4:
+        _resolve(stage, lead.record_id, verdict4)
+
     notes = {
         "catch_all_cap": (
             "gate:catch_all_cap now has a row (WP6b review fix): "
@@ -1072,6 +1248,38 @@ def _build_gate_fixture() -> tuple[Ledger, dict]:
             "gate:slice_active (review fix, 2026-09-15): p-fx-slice's own "
             "slice collides with the one active person already at "
             "co-fx-slice."
+        ),
+        "preflight:missing_variable": (
+            "WPU9 (2026-09-19), folded from render_linkedin.RENDER_STOPS: "
+            "p-fx-missingvar's campaign carries no sender_first_name, so "
+            "render_campaign's rule-2/4 gate excludes the person before "
+            "enrollment. Batch 4 — Unipile provider only."
+        ),
+        "preflight:unrendered_variable": (
+            "WPU9: the no-brace gate (render_linkedin rule 3). "
+            "p-fx-unrendered's copy references {{mystery_token}}, which no "
+            "render value fills, so render_text refuses rather than ship a "
+            "literal brace into a LinkedIn inbox."
+        ),
+        "preflight:note_too_long": (
+            "WPU9: render_linkedin rule 6, the pre-flight half of the "
+            "two-point length check (NOTE_MAX_OURS 280, the binding one). "
+            "p-fx-notelong's invitation note renders past it; message "
+            "bodies are never length-gated."
+        ),
+        "preflight:recipient_country": (
+            "WPU9 (PRD §2.3/§7.5): the ONLY timezone refusal. "
+            "p-fx-country's primary_location carries country_code CA, "
+            "which has no default the feasibility proof covers. A missing "
+            "or unmappable US STATE defaults and passes instead — the "
+            "preflight:recipient_tz_default flag every other batch-4 row "
+            "raises."
+        ),
+        "preflight:seat_cannot_pace": (
+            "WPU9: a CAMPAIGN-level blocking fact carried onto the lead via "
+            "Lead.campaign_codes, same precedent as no_seat and "
+            "sequence_missing — p-fx-seatpace is named at preflight rather "
+            "than dying anonymously at route."
         ),
     }
     return led, notes
@@ -1676,8 +1884,23 @@ def main(argv: list[str] | None = None) -> int:
     if argv is None:
         report_flag = "--report" in sys.argv[1:]
 
-    for fn in TESTS:
-        fn()
+    # Several tests above call `Dispatcher.execute()` with its default
+    # `write_run_report=True` and no `report_dir` (they predate that flag
+    # and are testing pre-flight's own judgments, not dispatch's report
+    # plumbing) — left alone, each one writes a real
+    # `tools/ingest/runs/<date>-dispatch[-N].json` file every time this
+    # module is run directly (`python3 -m tools.ingest.test_preflight`,
+    # not through test_ingest.py's own `_no_real_run_reports()` wrapper).
+    # `isolated_runs()` redirects every one of those writes into a tempdir
+    # for the duration of the suite; the `--report` evidence write below
+    # runs OUTSIDE this block on purpose, so `wp6b-gate-fixture.json` still
+    # lands in the real, committed `tools/ingest/runs/` exactly as before.
+    _before_runs = real_runs_snapshot()
+    with isolated_runs():
+        for fn in TESTS:
+            fn()
+    check("no test in this suite wrote to the real tools/ingest/runs/ directory",
+          sorted(real_runs_snapshot() - _before_runs), [])
 
     if FAILURES:
         print(f"{len(FAILURES)} FAILED\n")

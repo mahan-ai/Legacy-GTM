@@ -1,0 +1,140 @@
+{
+  "asOf": 1758240000000,
+  "campaigns": [
+    {
+      "campaignId": "camp-podcast-1",
+      "name": "li/podcast/L4/Owner/note",
+      "live": true,
+      "status": "active",
+      "seatId": "mahan-throwaway",
+      "sendWindow": {
+        "startLocal": "08:00",
+        "endLocal": "16:00",
+        "days": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "source": "tab"
+      },
+      "steps": [
+        {
+          "stepId": "invite",
+          "delayAfterDays": 3
+        },
+        {
+          "stepId": "m1",
+          "delayAfterDays": 5
+        },
+        {
+          "stepId": "m2",
+          "delayAfterDays": 7
+        },
+        {
+          "stepId": "m3",
+          "delayAfterDays": 0
+        }
+      ],
+      "variant": "note",
+      "noteRequiresHook": true,
+      "seatCapacity": {
+        "canPace": true,
+        "reason": null,
+        "drawnCapToday": 8,
+        "slotsOpenToday": 5,
+        "pendingInvites": 12
+      },
+      "channel": "linkedin",
+      "updatedBy": "dispatch"
+    },
+    {
+      "campaignId": "camp-sales-1",
+      "name": "li/sales/L3/Ops/no-note",
+      "live": true,
+      "status": "active",
+      "seatId": "mahan-throwaway",
+      "sendWindow": {
+        "startLocal": "09:00",
+        "endLocal": "17:00",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "source": "default"
+      },
+      "steps": [
+        {
+          "stepId": "invite",
+          "delayAfterDays": 2
+        },
+        {
+          "stepId": "m1",
+          "delayAfterDays": 4
+        },
+        {
+          "stepId": "m2",
+          "delayAfterDays": 6
+        },
+        {
+          "stepId": "m3",
+          "delayAfterDays": 0
+        }
+      ],
+      "variant": "no-note",
+      "noteRequiresHook": false,
+      "seatCapacity": {
+        "canPace": true,
+        "reason": null,
+        "drawnCapToday": 2,
+        "slotsOpenToday": 10,
+        "pendingInvites": 3
+      },
+      "channel": "linkedin",
+      "updatedBy": "dispatch"
+    },
+    {
+      "campaignId": "camp-content-1",
+      "name": "li/content/L2/Manager/note",
+      "live": false,
+      "status": "draft",
+      "seatId": "luka-daily-driver",
+      "sendWindow": {
+        "startLocal": "09:00",
+        "endLocal": "17:00",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "source": "default"
+      },
+      "steps": [
+        {
+          "stepId": "invite",
+          "delayAfterDays": 4
+        },
+        {
+          "stepId": "m1",
+          "delayAfterDays": 0
+        }
+      ],
+      "variant": "note",
+      "noteRequiresHook": true,
+      "seatCapacity": {
+        "canPace": false,
+        "reason": "govern:seat_halted",
+        "drawnCapToday": 0,
+        "slotsOpenToday": 0,
+        "pendingInvites": 0
+      },
+      "channel": "linkedin",
+      "updatedBy": "dispatch"
+    }
+  ]
+}

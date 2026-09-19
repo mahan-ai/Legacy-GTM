@@ -1,0 +1,44 @@
+{
+  "date": "2026-09-19",
+  "enrollments_created": 12,
+  "invitations_sent": 5,
+  "rows": [
+    {
+      "campaignId": "camp-podcast-1",
+      "name": "li/podcast/L4/Owner/note",
+      "status": "active",
+      "enrollmentsCreated": 8,
+      "invitationsSent": 3
+    },
+    {
+      "campaignId": "camp-sales-1",
+      "name": "li/sales/L3/Ops/no-note",
+      "status": "active",
+      "enrollmentsCreated": 4,
+      "invitationsSent": 2
+    }
+  ],
+  "stages": [
+    {
+      "seatId": "mahan-throwaway",
+      "name": "send",
+      "arrived": 8,
+      "passed": 6,
+      "stopped": [
+        {"id": "enr-fixture-mahan-1", "reason": "send:rejected", "detail": "invalid_recipient"},
+        {"id": "enr-fixture-mahan-2", "reason": "sequence:suppression_stale", "detail": "suppression evidence older than the freshness window"}
+      ],
+      "flags": []
+    },
+    {
+      "seatId": "luka-daily-driver",
+      "name": "send",
+      "arrived": 4,
+      "passed": 3,
+      "stopped": [
+        {"id": "enr-fixture-luka-1", "reason": "govern:seat_halted", "detail": "seat governState is halted"}
+      ],
+      "flags": []
+    }
+  ]
+}

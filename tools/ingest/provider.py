@@ -189,6 +189,17 @@ def _heyreach(dry_run: bool, **kwargs) -> "SendingProvider":
     return HeyReachProvider(dry_run=dry_run, **kwargs)
 
 
+def _unipile(dry_run: bool, **kwargs) -> "SendingProvider":
+    # Lazy import for the same reason `_instantly`/`_smartlead`/`_heyreach`
+    # are: unipile_provider.py imports THIS module for Account/Campaign/
+    # Event/Step/Schedule/CampaignConfig/ProviderError. WPU9: LinkedIn's
+    # own sequencer on Unipile, chosen per campaign row from the Campaigns
+    # tab's column L (channel), never by `SENDING_PROVIDER` — see the
+    # registry comment below.
+    from .unipile_provider import UnipileProvider
+    return UnipileProvider(dry_run=dry_run, **kwargs)
+
+
 # name -> constructor. A `{name: constructor}` registry, not a validated-
 # then-ignored name: PROVIDERS (the set of valid names) and the class each
 # one builds are the SAME mapping, so registering a provider and wiring its
@@ -205,6 +216,7 @@ _REGISTRY: dict[str, Callable[..., SendingProvider]] = {
     "instantly": _instantly,
     "smartlead": _smartlead,
     "heyreach": _heyreach,
+    "unipile": _unipile,
 }
 
 PROVIDERS = tuple(_REGISTRY)

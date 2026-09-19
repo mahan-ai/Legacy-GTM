@@ -1,5 +1,5 @@
 // U3 (WPU6): proves http.ts's `/unipile` route and its ten guarded facade
-// stubs against the lettered test list in the unit spec (A-H). Ground truth:
+// routes against the lettered test list in the unit spec (A-H). Ground truth:
 // PRD §3.2, §3.5, §6.3, §6.5, §6.7 (F4), §10.2 WPU6; research note 05 §3,
 // §5.3, §5.4; note 08 §3, §9.3; review F9; re-cut to Unipile v1's
 // shared-secret header by WPU3c U4 (decisions.md 2026-09-18 14:20).
@@ -663,12 +663,128 @@ describe("G. the router shape and the F9 guard", () => {
     }
     // A concrete suffix per prefix route. "activate" is suffix-scoped by
     // http.ts's own guard and must end in literally "/activate"; the other
-    // prefix routes accept any suffix at this stage (WPU9 fills them in).
+    // prefix routes accept any suffix — WPU9's handlers resolve it against
+    // the database (or 404 when it does not resolve), never a stub.
     const suffix = route.name === "activate" ? "c1/activate" : "c1";
     return { name: route.name, method: route.method, url: `${route.pathPrefix}${suffix}` };
   });
 
-  describe.each(FACADE_REQUESTS)("guard: $method $url ($name)", ({ method, url }) => {
+  // ---------------------------------------------------------------------------
+  // The real behaviour of each route on an EMPTY database, given a
+  // well-formed request. This is WPU9's territory (orders.ts) — this section
+  // only proves the router/guard/status-mapping shell around it, so each
+  // body below is the smallest one that passes http.ts's own narrowing
+  // (mirroring orders.test.ts's own fixtures) and every assertion is the
+  // real, non-guessed outcome orders.ts produces when nothing has been
+  // seeded: an unknown seat/campaign/orderKey, or a genuinely empty
+  // collection. One test per route, not a duplicate of orders.test.ts's
+  // deeper route proofs.
+  // ---------------------------------------------------------------------------
+
+  const EMPTY_ORDER_BODY = {
+    orderKey: "order-empty-db",
+    orderImmutableHash: "hash-empty-db",
+    campaignId: "camp-does-not-exist",
+    personId: "person-empty-db",
+    seatId: "seat-does-not-exist",
+    attioRecordId: "attio-empty-db",
+    publicIdentifier: "person-empty-db-public",
+    profileUrl: "https://linkedin.com/in/person-empty-db",
+    steps: [{ stepId: "invite", text: "hi", bodyHash: "body-hash-1" }],
+    noteRequiresHook: false,
+    variantIndex: 0,
+    recipientTimezone: "America/New_York",
+    recipientTzSource: "default",
+    campaignWindow: { startLocal: "09:00", endLocal: "17:00", days: [1, 2, 3, 4, 5], source: "default" },
+    orderedAt: FIXED_NOW,
+  };
+
+  const FACADE_EMPTY_DB_CASES: Readonly<
+    Record<string, { body?: unknown; expectedStatus: number; assertBody: (body: any) => void }>
+  > = {
+    campaigns: {
+      expectedStatus: 200,
+      assertBody: (body) => {
+        expect(Array.isArray(body.campaigns)).toBe(true);
+        expect(body.campaigns).toHaveLength(0);
+        expect(typeof body.asOf).toBe("number");
+      },
+    },
+    campaign: {
+      // Unknown campaign id "c1".
+      expectedStatus: 404,
+      assertBody: (body) => expect(body).toEqual({ error: "not_found" }),
+    },
+    campaign_upsert: {
+      // A body that passes parseCampaignUpsertBody's narrowing but names a
+      // seat that does not exist in the (empty) database — campaignUpsert
+      // refuses "unknown seat", which http.ts maps to 400 order:malformed.
+      body: {
+        name: "Test campaign",
+        channel: "linkedin",
+        seatId: "seat-does-not-exist",
+        live: false,
+        steps: [{ stepId: "invite", delayAfterDays: 0 }],
+        variant: "no-note",
+        noteRequiresHook: false,
+        updatedBy: "test",
+      },
+      expectedStatus: 400,
+      assertBody: (body) => expect(body).toMatchObject({ error: "order:malformed", detail: "unknown seat" }),
+    },
+    activate: {
+      // Unknown campaign id "c1" — campaignActivate refuses "unknown
+      // campaign", which http.ts maps to 404.
+      body: { live: true, by: "test" },
+      expectedStatus: 404,
+      assertBody: (body) => expect(body).toEqual({ error: "not_found" }),
+    },
+    orders_create: {
+      // A well-formed order naming a seat that does not exist — orders.create
+      // refuses order:malformed "unknown seat", which statusForCreateResult
+      // maps to 400.
+      body: EMPTY_ORDER_BODY,
+      expectedStatus: 400,
+      assertBody: (body) => expect(body).toMatchObject({ outcome: "refused", code: "order:malformed" }),
+    },
+    orders_holding: {
+      // No personId query params on this URL -> an empty request -> the
+      // real "no ids" answer, {}.
+      expectedStatus: 200,
+      assertBody: (body) => expect(body).toEqual({}),
+    },
+    order_lookup: {
+      // Unknown orderKey "c1".
+      expectedStatus: 404,
+      assertBody: (body) => expect(body).toEqual({ error: "not_present_yet" }),
+    },
+    orders_cancel: {
+      // No enrollment for this orderKey exists -> orders.cancel writes (and
+      // reports) a fresh cancellation tombstone.
+      body: { orderKey: "order-empty-db-cancel", code: "sequence:order_cancelled", by: "test" },
+      expectedStatus: 200,
+      assertBody: (body) => expect(body).toMatchObject({ tombstoned: true, changed: true, enrollmentId: null }),
+    },
+    suppression_push: {
+      // A single fresh verdict for a person with no prior suppressions row
+      // -> applied, nothing stale.
+      body: {
+        verdicts: [
+          { personId: "person-empty-db", state: "clear", reasons: [], emailWindowOpenUntil: null, observedAt: FIXED_NOW },
+        ],
+      },
+      expectedStatus: 200,
+      assertBody: (body) => expect(body).toMatchObject({ accepted: 1, applied: 1, rejectedAsStale: 0 }),
+    },
+    report_daily: {
+      // report.daily (WPU10's stub) always answers this shape, even over an
+      // empty runs table.
+      expectedStatus: 200,
+      assertBody: (body) => expect(body).toMatchObject({ tool: "linkedin", applied: false, balanced: true }),
+    },
+  };
+
+  describe.each(FACADE_REQUESTS)("guard: $method $url ($name)", ({ method, url, name }) => {
     test("no x-engine-key -> 401", async () => {
       const t = newT();
       const res = await t.fetch(url, { method });
@@ -681,12 +797,20 @@ describe("G. the router shape and the F9 guard", () => {
       expect(res.status).toBe(401);
     });
 
-    test("the correct x-engine-key -> 501 not_implemented/WPU9", async () => {
+    test("the correct x-engine-key -> the route's real status and shape on an empty database", async () => {
       const t = newT();
-      const res = await t.fetch(url, { method, headers: { [ENGINE_KEY_HEADER]: ENGINE_KEY } });
-      expect(res.status).toBe(501);
+      const testCase = FACADE_EMPTY_DB_CASES[name];
+      const headers: Record<string, string> = { [ENGINE_KEY_HEADER]: ENGINE_KEY };
+      const init: { method: string; headers: Record<string, string>; body?: string } = { method, headers };
+      if (testCase.body !== undefined) {
+        headers["content-type"] = "application/json";
+        init.body = JSON.stringify(testCase.body);
+      }
+      const res = await t.fetch(url, init);
+      expect(res.status).toBe(testCase.expectedStatus);
+      expect(res.headers.get("content-type")).toContain("application/json");
       const body = await res.json();
-      expect(body).toMatchObject({ error: "not_implemented", owner: "WPU9" });
+      testCase.assertBody(body);
     });
   });
 
