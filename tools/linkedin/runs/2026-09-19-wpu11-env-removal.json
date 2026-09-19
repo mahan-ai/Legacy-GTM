@@ -1,0 +1,74 @@
+{
+ "tool": "linkedin",
+ "run_id": "2026-09-19-wpu11-env-removal",
+ "label": "wpu11-env-removal",
+ "started": "2026-09-19T03:46:00Z",
+ "ended": "2026-09-19T03:51:00Z",
+ "applied": false,
+ "stages": [],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0,
+  "by_stage": {}
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "step": "WPU11 step 2 \u2014 the env-removal proof the blocked run never reached",
+  "deployment": "fine-ladybug-452",
+  "claim_under_test": "wp-specs WPU11 constraint: 'Removing one required env var must make the deploy fail, not the next slot run.'",
+  "values_printed_anywhere": false,
+  "half_a_deployment_side": {
+   "command": "npx convex env remove ATTIO_API_KEY --deployment fine-ladybug-452",
+   "exit": 1,
+   "server_response": "400 Bad Request: RequiredEnvironmentVariable: Cannot delete required environment variables: ATTIO_API_KEY. These are declared as required in the app definition.",
+   "finding": "STRONGER THAN THE SPEC ASKS. A variable declared in convex.config.ts cannot be removed from the deployment at all \u2014 the platform refuses the delete outright, so the deployment can never reach the state where a slot run would discover the gap. 'Restore it' was a no-op because it never left: `npx convex env list` read the same six names before and after.",
+   "env_names_before": [
+    "ATTIO_API_KEY",
+    "ENGINE_FACADE_KEY",
+    "SLACK_WEBHOOK_URL",
+    "UNIPILE_API_KEY",
+    "UNIPILE_DSN",
+    "UNIPILE_WEBHOOK_SECRET"
+   ],
+   "env_names_after": [
+    "ATTIO_API_KEY",
+    "ENGINE_FACADE_KEY",
+    "SLACK_WEBHOOK_URL",
+    "UNIPILE_API_KEY",
+    "UNIPILE_DSN",
+    "UNIPILE_WEBHOOK_SECRET"
+   ]
+  },
+  "half_a_control": {
+   "why": "a blanket 'no variable may ever be removed' would prove nothing about the declaration. So an UNDECLARED variable was set and removed on the same deployment, in the same session.",
+   "commands": [
+    "npx convex env set WPU11_ENV_REMOVAL_CONTROL <non-secret placeholder> --deployment fine-ladybug-452 -> exit 0, 7 names",
+    "npx convex env remove WPU11_ENV_REMOVAL_CONTROL --deployment fine-ladybug-452 -> exit 0, back to 6 names"
+   ],
+   "finding": "The refusal is specific to the six declared variables, not a blanket ban. The deployment was left with exactly the six."
+  },
+  "half_b_push_side": {
+   "why": "half A proves a declared variable cannot LEAVE the deployment. The other half of the constraint is that a push whose app definition declares a variable the deployment does NOT hold must fail rather than ship. That state cannot be reached by removal (half A), so it was reached from the other direction: a seventh declaration was added to convex.config.ts for a variable that was never set anywhere.",
+   "method": [
+    "1. Added `WPU11_PROOF_ONLY_MISSING_VAR: v.string()` to tools/linkedin/convex/convex.config.ts (a temporary local edit, restored byte-for-byte at the end; `git diff` on that file is empty).",
+    "2. Ran the exact push deploy.sh runs: `CONVEX_DEPLOYMENT=dev:fine-ladybug-452 npx convex dev --once --typecheck enable --codegen disable`.",
+    "3. Restored convex.config.ts and re-ran `./tools/linkedin/deploy/deploy.sh --deploy`."
+   ],
+   "push_with_missing_variable": {
+    "exit": 1,
+    "server_response": "400 Bad Request: MissingEnvironmentVariables: Hit an error while pushing: Required environment variables are not set: WPU11_PROOF_ONLY_MISSING_VAR. Set them in the Convex dashboard or CLI before pushing.",
+    "shipped": false
+   },
+   "push_after_restore": {
+    "exit": 0,
+    "functions": 105,
+    "env_names": 6
+   },
+   "finding": "The deploy FAILS at push time, before anything ships. The constraint holds in both directions: a declared variable cannot be removed from the deployment, and a declaration the deployment cannot satisfy stops the push. Neither failure mode is deferred to a slot run."
+  },
+  "file_scope_note": "convex.config.ts is not in WPU11's files_allowed. It was edited only as the instrument of this proof and restored in the same step; the final tree has no change to it. Flagged here rather than left silent.",
+  "ledger_note": "stages: [] \u2014 no engine rows move in an env-removal proof.",
+  "verdict": "PASSED, both halves, CONCLUSIVE."
+ }
+}

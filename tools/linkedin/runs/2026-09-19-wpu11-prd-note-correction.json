@@ -1,0 +1,37 @@
+{
+ "tool": "linkedin",
+ "run_id": "2026-09-19-wpu11-prd-note-correction",
+ "label": "wpu11-prd-note-correction",
+ "started": "2026-09-19T04:00:00Z",
+ "ended": "2026-09-19T04:02:00Z",
+ "applied": false,
+ "stages": [],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0,
+  "by_stage": {}
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "step": "WPU11 step 7 \u2014 correct the stale cron-count note",
+  "file_corrected": "tools/linkedin/runs/2026-09-19-wpu11-prd-11.2-patch.md",
+  "prd_edited": false,
+  "prd_note": "context/process/12-linkedin-engine-prd.md was NOT touched \u2014 it is outside WPU11's files_allowed and it already reads 'four crons'.",
+  "what_was_stale": [
+   "the note's \u00a73.6 argued for four crons but left an open item asking whoever owns decisions.md to correct the 04:22 entry",
+   "the note's open issue 1 still said UNIPILE_WEBHOOK_SECRET, ENGINE_FACADE_KEY and SLACK_WEBHOOK_URL were absent from .env",
+   "the Q19/Q20 cells it drafts for PRD \u00a711.2 still read INCONCLUSIVE"
+  ],
+  "correction_added": "A dated 'Correction, 2026-09-19 (WPU11 execution pass)' block at the top of the note: four crons stand, ratified by decisions.md 2026-09-19 07:40 ('WPU11 unblocked: two secrets minted, Slack placeholder for dev, four crons stand') \u2014 which records that the 04:22 premise was wrong, that WPU10 had already wired runStandingAlertsSweep inline into the 30-minute poll pass, and that the PRD stays at four. The same entry closes open issue 1 (all three variables are in .env as of 07:40) and the block points the superseded Q19/Q20 cells at this run's live reports.",
+  "crons_on_the_deployment": 4,
+  "cron_names": [
+   "draw day plans",
+   "poll unipile",
+   "sweep expired",
+   "daily report"
+  ],
+  "ledger_note": "stages: [] \u2014 a documentation correction moves no rows.",
+  "verdict": "PASSED."
+ }
+}

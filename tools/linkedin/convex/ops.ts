@@ -1209,6 +1209,7 @@ const LATENESS_BUCKET_EDGES_MS = [0, 1000, 5000, 15000, 60000, 300000];
 
 const LATENESS_NOTES: string[] = [
   "measures nothing that would justify cross-seat coordination, because none is being added (review F14); WPU11 fills lateness.counts by reading _scheduled_functions once real jobs have fired.",
+  "MEASURED ARTIFACT, WPU11 execution pass 2026-09-19: on this deployment `_scheduled_functions.completedTime` does NOT carry the job's real wall-clock completion instant. It lags, converging to exactly the timestamp of the PREVIOUS job in the series, so `completedTime - scheduledTime` converges to MINUS ONE inter-job interval. Reproduced at two intervals in the same session: -36000 ms at a 36 s spacing (jobs 100, spanMinutes 60) and -9000 ms at a 9 s spacing (jobs 20, spanMinutes 3). Adding one interval back recovers a median that matches an independent source to within 2 ms, but its TAIL is contaminated whenever unrelated traffic commits between two jobs, so the correction is good for a median and not for a p90/p99. THE TRUSTWORTHY SOURCE IS THE DEPLOYMENT'S OWN FUNCTION LOG: `npx convex logs --history <n> --success --jsonl --deployment <name>`, filtered to `identifier: \"ops:probeTick\"`, `kind: \"Completion\"`, whose `timestamp` is real. Measured that way: p50 18 ms, p90 45 ms, p99 52 ms, max 52 ms over 20 jobs. See tools/linkedin/runs/2026-09-19-wpu11-q20-lateness-live.json.",
 ];
 
 export const latenessProbe = internalAction({
@@ -1358,6 +1359,15 @@ export const probeLateness = internalQuery({
 //
 // NAME THE QUANTITY HONESTLY: `completedTime - scheduledTime` is START
 // LATENESS PLUS THE JOB'S OWN EXECUTION TIME, not a pure start delay.
+//
+// AND READ LATENESS_NOTES BEFORE TRUSTING THE NUMBER AT ALL. WPU11's live
+// run found that `completedTime` on this deployment lags by exactly one
+// inter-job interval, which makes this difference NEGATIVE and useless as
+// published. This function is left as it is — it reports what the system
+// table actually says, and rewriting it to "correct" the artifact would
+// bake a guess into the measurement — but nothing may quote its
+// percentiles as a scheduler lateness figure without the function-log
+// cross-check LATENESS_NOTES names.
 // `probeTick` is a no-op mutation, so the execution term is near zero here
 // — but this number must never be reported as a pure start delay, in this
 // file's own `notes` or in anything WPU11 writes from it.

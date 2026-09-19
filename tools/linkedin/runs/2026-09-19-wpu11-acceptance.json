@@ -1,0 +1,85 @@
+{
+ "tool": "linkedin",
+ "run_id": "2026-09-19-wpu11-acceptance",
+ "label": "wpu11-acceptance",
+ "started": "2026-09-19T05:11:00Z",
+ "ended": "2026-09-19T05:25:00Z",
+ "applied": false,
+ "stages": [],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0,
+  "by_stage": {}
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "step": "WPU11 step 8 \u2014 the wp-spec's five acceptance commands, run exactly as listed, plus the closing typecheck and test suites",
+  "deployment": "fine-ladybug-452",
+  "commands": [
+   {
+    "n": 1,
+    "command": "./tools/linkedin/deploy/deploy.sh --dev --smoke",
+    "exit": 0,
+    "summary": "smoke PASSED \u00b7 report written to tools/linkedin/runs/2026-09-19-wpu11-smoke-11.json",
+    "detail": "call 1 control:status returned, global.dryRun = True; A1 balanced True, A2 applied False, A3 arrived==passed+stopped, A4 all six declared variables read back non-empty, A5 both fixture orders pipe-ok (rejected order:malformed \u2014 the expected answer for a campaign/seat that was never created). select stage: arrived 2 = passed 0 + stopped 2 (control:dry_run)."
+   },
+   {
+    "n": 2,
+    "command": "npx convex run control:status",
+    "exit": 1,
+    "summary": "FAILS AS LISTED. ArgumentValidationError: Object is missing the required field `now`.",
+    "detail": "control:status takes a required `now: v.float64()` on purpose \u2014 a Convex query must not read the wall clock, so the caller supplies it (control.ts: 'A query must not read the wall clock; now is the caller's clock, echoed back'). The acceptance line in wp-specs.json is stale, not the function: smoke.py already calls it correctly and passes. The earlier blocked run could not have caught this because the deployment had no functions to answer.",
+    "working_form_run_instead": "npx convex run control:status '{\"now\":<epoch ms>}' -> exit 0; global.dryRun true, global.paused true, seats 1, blockedSeats 0, heldEnrollments [], reservedOlderThanHorizon.total 0, and one alert on the synthetic seat: alert:seat_disconnected (correct \u2014 it was never connected to Unipile).",
+    "recommended_spec_fix": "wp-specs.json WPU11 acceptance[1] should read: npx convex run control:status '{\"now\":<epoch ms>}'"
+   },
+   {
+    "n": 3,
+    "command": "npx convex run ops:raceProbe '{\"repeats\":50}'",
+    "exit": 0,
+    "summary": "rounds 50, allowed 50, refused 50 (all outbox:seat_attempt_in_flight), violations 0, roundErrors 0, laneCleanOnExit true; F1 branch: secondRefused true, secondWroteNothing true, laneFreedExactlyOnce true, attemptsResolvedDelta 1",
+    "detail": {
+     "allowed": 50,
+     "refused": 50,
+     "refusedByReason": {
+      "outbox:seat_attempt_in_flight": 50
+     },
+     "rounds": 50,
+     "violations": []
+    },
+    "note": "this is the SECOND live run of the same command, on the re-seeded (provisioning) seat, and it reproduces the first run's result exactly \u2014 see 2026-09-19-wpu11-q19-race-live.json."
+   },
+   {
+    "n": 4,
+    "command": "npx convex run ops:latenessProbe '{\"jobs\":100,\"spanMinutes\":60}'",
+    "exit": 0,
+    "summary": "refused false, 100 jobs scheduled across 60 minutes, 100 scheduled rows returned",
+    "detail": "this acceptance invocation's own 100 jobs are left to run out unmeasured \u2014 the Q20 answer comes from the identical invocation made at 03:48:49Z, whose jobs had completed by 04:48:52Z. See 2026-09-19-wpu11-q20-lateness-live.json, including the defect found in the published metric."
+   },
+   {
+    "n": 5,
+    "command": "python3 -m tools.linkedin.test_daily",
+    "exit": 0,
+    "summary": "PASS: 10 check(s) OK (tools/linkedin/daily.py)"
+   }
+  ],
+  "closing_suites": {
+   "npx tsc --noEmit -p tools/linkedin/convex/tsconfig.json": "exit 0, clean",
+   "npx vitest run --config tools/linkedin/vitest.config.ts": "exit 1 \u2014 Test Files 2 failed | 24 passed (26); Tests 17 failed | 1032 passed (1049)",
+   "bash tools/linkedin/deploy/test_deploy.sh": "20 passed, 0 failed (was 19; case 14 is new this pass)",
+   "python3 tools/linkedin/deploy/test_smoke.py": "PASS \u2014 19 checks ok",
+   "python3 -m tools.linkedin.test_reasons": "PASS: reasons.py <-> reasons.ts mirror OK",
+   "python3 -m tools.linkedin.test_timezones": "PASS: timezones.py <-> timezones.ts mirror OK"
+  },
+  "the_17_vitest_failures": {
+   "files": "convex/send.test.ts (9) and convex/tick.test.ts (8) \u2014 neither is in WPU11's files_allowed.",
+   "pre_existing": true,
+   "proof_run_this_pass": "the only change this pass made that TypeScript can see is the regenerated _generated/api.d.ts. It was reverted with `git checkout` and `npx vitest run --config tools/linkedin/vitest.config.ts send tick` re-run: IDENTICAL 17 failures, 44 passed. The change was then restored. The failures are not caused by this package.",
+   "also_recorded_before_this_pass": "tools/linkedin/CLAUDE.md already documents the same 9+8 split as 'pre-existing regressions from the parallel package's work on send.ts/tick.ts in this same tree', confirmed then via git stash.",
+   "shape": "assertion failures on stop codes and outcomes \u2014 e.g. 'expected govern:no_window_today to be sequence:reply_state_stale', 'expected failed to be indeterminate'. Business-logic drift between send.ts/tick.ts and their tests, not a type or wiring error.",
+   "owner": "whoever owns send.ts/tick.ts next. Flagged, not touched."
+  },
+  "ledger_note": "stages: [] here; the acceptance smoke's own stage lives in 2026-09-19-wpu11-smoke-11.json and balances (select: arrived 2 = passed 0 + stopped 2).",
+  "verdict": "4 of 5 acceptance commands pass as written. The fifth (`npx convex run control:status`) cannot pass as written because the spec line omits the required `now` argument; the function is correct and its working form passes."
+ }
+}

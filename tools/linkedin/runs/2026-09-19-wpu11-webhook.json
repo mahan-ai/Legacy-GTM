@@ -1,0 +1,101 @@
+{
+ "tool": "linkedin",
+ "run_id": "2026-09-19-wpu11-webhook",
+ "label": "wpu11-webhook",
+ "started": "2026-09-19T03:55:00Z",
+ "ended": "2026-09-19T04:00:00Z",
+ "applied": false,
+ "stages": [],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0,
+  "by_stage": {}
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "step": "WPU11 step 5 \u2014 register ONE Unipile v1 webhook against the dev deployment's ingress and prove the route",
+  "deployment": "fine-ladybug-452",
+  "authorised_by": "decisions.md 2026-09-18 14:23 \u2014 registering one Unipile webhook is a Unipile write, not a LinkedIn action. The wp-spec's blanket 'no Unipile call of any kind' is overridden for this one registration and the two GETs that verify it, and for nothing else.",
+  "pre_state": {
+   "GET /api/v1/webhooks": "200, items: 0 \u2014 the tenant had never had a webhook registered (matches WPU3b run 30's fixtures/unipile/real/webhooks_list.json)",
+   "GET /api/v1/accounts": "200, total_count 1 \u2014 one LINKEDIN account, the Mahan throwaway seat, sources[].status OK"
+  },
+  "registration": {
+   "call": "POST /api/v1/webhooks",
+   "http_status": 201,
+   "webhook_id_last4": "Ms7g",
+   "source": "messaging",
+   "name": "nairon-gtm-hub-dev-ingress",
+   "format": "json",
+   "enabled": true,
+   "request_url": "https://fine-ladybug-452.convex.site/unipile",
+   "scoped": "account_ids carries exactly the throwaway seat's account id \u2014 the API DOES scope a v1 webhook to one account, so the workspace-wide fallback was not needed",
+   "secret_header": "x-nairon-webhook-secret (http.ts's WEBHOOK_SECRET_HEADER), value = UNIPILE_WEBHOOK_SECRET read from .env and never printed, logged or written to this report",
+   "why_messaging": "only one webhook was authorised and `source` takes one value. 'messaging' is the source with any realistic chance of a spontaneous delivery on a dormant seat (any inbound LinkedIn message fires it) and is the one the ingress exists for. 'users' (new_relation) needs an invitation to be accepted and 'account_status' needs an account state change \u2014 neither can be caused without either a LinkedIn action or a human.",
+   "createWebhook_note": "unipile.ts's createWebhook builds exactly this body (request_url, source, name, format, enabled, account_ids, headers) but has no production call site anywhere in the codebase \u2014 http.ts's own header flags that gap. This registration was therefore made directly against the v1 API with the same field names createWebhook uses, so a later call site will produce an identical registration."
+  },
+  "verification": {
+   "call": "GET /api/v1/webhooks",
+   "http_status": 200,
+   "items": 1,
+   "id_last4": "Ms7g",
+   "read_back": "source messaging, enabled true, format json, request_url as registered, account_ids scoped to 1 account, headers array present (values not read back or printed)"
+  },
+  "delivery": {
+   "real_delivery_received": false,
+   "envelope_pinned": false,
+   "fixture_path_left_empty": "tools/linkedin/fixtures/unipile/real/webhook_delivery_<event>.json \u2014 NOT created; there is nothing real to pin.",
+   "status": "AWAITING FIRST DELIVERY",
+   "why_no_trigger": "Unipile v1 offers no test-fire endpoint (there is no v1 webhook delivery log either \u2014 /webhooks/conversations/ is v2 only). Every event this subscription can emit requires an inbound LinkedIn message to the throwaway seat. Causing one would mean a LinkedIn action, which this run is forbidden to take, so none was taken and the envelope stays unpinned.",
+   "webhookReceipts_on_deployment": "1 row, and it is the synthetic probe below \u2014 clearly labelled 'wpu11-synthetic-ingress-1', not mistakable for a real delivery."
+  },
+  "ingress_route_proof_no_unipile_no_linkedin": {
+   "why": "the registration alone proves nothing about whether OUR side works. Five POSTs were made to https://fine-ladybug-452.convex.site/unipile directly \u2014 synthetic bodies, no Unipile involved, no LinkedIn action \u2014 to prove the route, the shared-secret check and the parser end to end.",
+   "results": [
+    {
+     "label": "no secret header",
+     "status": 401,
+     "body": "unauthorized"
+    },
+    {
+     "label": "wrong secret",
+     "status": 401,
+     "body": "invalid"
+    },
+    {
+     "label": "correct secret, v2-shaped envelope {id,type,account_id}",
+     "status": 202,
+     "body": ""
+    },
+    {
+     "label": "correct secret, same event again (dedupe)",
+     "status": 200,
+     "body": ""
+    },
+    {
+     "label": "correct secret, v1-spelled envelope {event_id,event,account_id}",
+     "status": 400,
+     "body": "invalid"
+    }
+   ],
+   "reading": [
+    "no secret header -> 401 'unauthorized' (nothing written)",
+    "wrong secret of the same length -> 401 'invalid' (the constant-time compare rejects; nothing written)",
+    "correct secret + the envelope http.ts expects {id,type,account_id} -> 202, one webhookReceipts row written, outcome 'unknown_account' (the synthetic account matches no seat), httpStatus 202",
+    "the same event id again -> 200, deduped on webhookReceipts.eventId, no second row",
+    "correct secret + the envelope Unipile v1 ACTUALLY DOCUMENTS {event_id,event,account_id} -> 400 'invalid', nothing written"
+   ],
+   "secret_wiring_conclusion": "UNIPILE_WEBHOOK_SECRET in .env, the value pushed to the deployment, and the value set on the Unipile registration's header are the same value: a POST carrying it is accepted and a POST carrying a same-length wrong value is rejected 401, live."
+  },
+  "wpu3c_unpinned_shape_finding": {
+   "flag": "wpu3c:unpinned_shape",
+   "parse_result_measured_live": "http.ts's parseEnvelope accepts ONLY the v2-shaped {id, type, account_id} and returns null \u2014 400, nothing written \u2014 for v1's own documented {event_id, event, account_id} spelling.",
+   "consequence": "IF Unipile v1 delivers with its own spelling, every real delivery will 401-pass the secret check and then 400 on the envelope, and no receipt will be written. This is a real, now-measured risk rather than an inferred one.",
+   "why_it_is_survivable": "invariant I16 \u2014 polling is the source of truth and a webhook can only ever accelerate state the 30-minute poll would reach anyway. A lost delivery costs latency, not correctness.",
+   "action": "NOT fixed here. http.ts is not in WPU11's files_allowed and, more importantly, there is still no real v1 delivery to re-cut the parser against \u2014 pinning a guess is exactly what WPU3c refused to do. The first real delivery must be captured and pinned before http.ts is touched."
+  },
+  "ledger_note": "stages: [] \u2014 the ingress's own ledger row is the webhookReceipts document, written by events:receive on the deployment, not by this driver.",
+  "verdict": "PASSED with one open item: webhook Ms7g is registered, scoped, enabled and verified, and the ingress route + shared secret are proven live end to end. The first real delivery is still awaited, so no envelope is pinned and wpu3c:unpinned_shape stays open \u2014 now with a measured 400 rather than a suspicion."
+ }
+}

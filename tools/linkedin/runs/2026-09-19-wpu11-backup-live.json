@@ -1,0 +1,75 @@
+{
+ "tool": "linkedin",
+ "run_id": "2026-09-19-wpu11-backup-live",
+ "label": "wpu11-backup-live",
+ "started": "2026-09-19T03:56:00Z",
+ "ended": "2026-09-19T03:58:00Z",
+ "applied": false,
+ "stages": [],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0,
+  "by_stage": {}
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "step": "WPU11 step 6 \u2014 the backup exclusion proof, on a now-populated deployment (review F10)",
+  "deployment": "fine-ladybug-452",
+  "command": "./tools/linkedin/deploy/deploy.sh --backup",
+  "exit": 0,
+  "snapshot": {
+   "path": "/Users/lukaeric/backups/linkedin-engine/2026-09-19-fine-ladybug-452.zip",
+   "bytes": 8564,
+   "file_mode": "600",
+   "dir_mode": "700 (/Users/lukaeric/backups/linkedin-engine)",
+   "retained": 1,
+   "retention_cap": 8,
+   "include_file_storage": false
+  },
+  "outside_git_proof": [
+   "the path is not under the repo root /Users/lukaeric/.superset/projects/gtm-hub",
+   "`git check-ignore` on the snapshot returns fatal: '... is outside repository at /Users/lukaeric/.superset/projects/gtm-hub' \u2014 git cannot even reason about the path, let alone stage it",
+   "`git ls-files | grep backups/linkedin-engine` -> 0 matches",
+   "`find <repo> -name '*.zip' -not -path '*/node_modules/*'` -> no results: there is no export artefact anywhere inside the repo",
+   "deploy.sh refuses with exit 3 and names F10 before any npx call if LINKEDIN_BACKUP_DIR ever resolves to the repo root or a path under it (test_deploy.sh case 10 pins it)"
+  ],
+  "messages_table": {
+   "rows_in_export": 0,
+   "bytes_in_export": 0,
+   "plainly": "THE messages TABLE IS EMPTY. No message body text exists on this deployment at all, so none is inside the export and none could be inside the repo. This proof establishes the mechanism (outside git, 600/700, bounded retention) but NOT that a body-carrying export is correctly excluded, because there is no body to carry yet. That half re-proves itself the first time a real message is stored."
+  },
+  "export_contents": {
+   "tables": 15,
+   "non_empty": {
+    "seats": 1,
+    "control": 1,
+    "webhookReceipts": 1,
+    "runs": 3
+   },
+   "empty": [
+    "actionEvents",
+    "campaigns",
+    "suppressions",
+    "slots",
+    "observedInvitations",
+    "enrollments",
+    "decisions",
+    "orderTombstones",
+    "messages",
+    "outbox",
+    "dayPlans"
+   ],
+   "note": "dayPlans and slots reading 0 is itself evidence: mode 'draw' created 50 day plans during the race probe and tore every one of them down between rounds."
+  },
+  "defect_found_and_fixed": {
+   "severity": "medium, found live on the first populated export",
+   "symptom": "`./tools/linkedin/deploy/deploy.sh --backup` exited 1 with 'Error: Path /Users/lukaeric/backups/linkedin-engine/2026-09-19-fine-ladybug-452.zip already exists.' \u2014 an earlier same-day run (05:28 local, against the then-EMPTY deployment) had left a snapshot at the target name, and `npx convex export --path` refuses an existing path.",
+   "why_it_matters": "the server-side snapshot is taken BEFORE the download fails, so the operator burns a real export and gets no file. Any same-day re-run \u2014 a retry after a network failure, or exactly this case, re-exporting once the deployment has data \u2014 silently produced nothing.",
+   "fix": "run_backup now stages the export in a hidden sibling directory ($dir/.staging-$$) and moves it into place. The YYYY-MM-DD-<deployment>.zip name prune_backups sorts on is unchanged, the staging directory holds no *.zip at rest so prune_backups' glob never counts it, and a half-finished download can no longer leave a truncated file at the real path. A failed export exits 4 and leaves any existing snapshot untouched.",
+   "test": "test_deploy.sh gains case 14 \u2014 two --backup runs on the same UTC day against a stub npx that reproduces the real CLI's refusal-on-existing-path. Both must exit 0, exactly one .zip must remain, and no .staging-* directory may be left behind. 20 passed, 0 failed."
+  },
+  "ledger_note": "stages: [] \u2014 an export moves no engine rows.",
+  "verdict": "PASSED. Snapshot lands outside git at mode 600 in a 700 directory, retention honoured (1 of 8), no export artefact anywhere in the repo, and the messages table is empty so no body text exists to leak. One medium defect in --backup found and fixed with a regression test."
+ }
+}

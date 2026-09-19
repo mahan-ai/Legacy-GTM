@@ -186,8 +186,37 @@ run_backup() {
   mkdir -p "$dir" && chmod 700 "$dir"
 
   local snapshot="$dir/$(date -u +%Y-%m-%d)-$DEPLOYMENT.zip"
+
+  # REVIEW FIX (2026-09-19, WPU11 execution pass, found live on the first
+  # real populated export): `npx convex export --path` REFUSES a path that
+  # already exists — "Error: Path <path> already exists." — and exits
+  # non-zero AFTER the snapshot has already been taken server-side. So a
+  # second --backup on the same UTC day produced no file at all: the
+  # re-export of a populated deployment died because an earlier, empty
+  # same-day snapshot was sitting at the target name. The export is now
+  # staged in a hidden sibling directory and MOVED into place. Three
+  # properties are preserved deliberately: the `YYYY-MM-DD-<deployment>.zip`
+  # name prune_backups sorts on is unchanged; the staging directory is
+  # hidden and holds no `*.zip` at rest, so prune_backups' own glob never
+  # counts it; and a download that dies half-way can no longer leave a
+  # truncated file at the real path, because nothing reaches that path
+  # until the export has already succeeded.
+  local stage="$dir/.staging-$$"
+  rm -rf "$stage"
+  mkdir -p "$stage" && chmod 700 "$stage"
+  local staged="$stage/$(date -u +%Y-%m-%d)-$DEPLOYMENT.zip"
   # No --include-file-storage: PRD 3.7 step 4 is a data-only export.
-  npx convex export --deployment "$DEPLOYMENT" --path "$snapshot"
+  if ! npx convex export --deployment "$DEPLOYMENT" --path "$staged"; then
+    rm -rf "$stage"
+    # Wording note: this message deliberately does NOT spell the export
+    # invocation out, because test_deploy.sh case 9 scans every line
+    # carrying that literal for a --deployment flag and an echo is not an
+    # invocation.
+    echo "REFUSED: the snapshot export failed; no snapshot was written and any existing $snapshot was left untouched." >&2
+    exit 4
+  fi
+  mv -f "$staged" "$snapshot"
+  rm -rf "$stage"
   chmod 600 "$snapshot"
 
   prune_backups "$dir"

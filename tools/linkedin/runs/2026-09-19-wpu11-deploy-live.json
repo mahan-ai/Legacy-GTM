@@ -1,0 +1,135 @@
+{
+ "tool": "linkedin",
+ "run_id": "2026-09-19-wpu11-deploy-live",
+ "label": "wpu11-deploy-live",
+ "started": "2026-09-19T03:43:00Z",
+ "ended": "2026-09-19T03:52:00Z",
+ "applied": false,
+ "stages": [],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0,
+  "by_stage": {}
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "step": "WPU11 step 1 \u2014 push the six declared variables and deploy the functions to the DEV deployment",
+  "deployment": "fine-ladybug-452",
+  "target_discipline": {
+   "prefix_in_env_local": "dev:",
+   "prod_flag_passed": false,
+   "convex_deploy_key_present_anywhere": false,
+   "note": "CONVEX_DEPLOY_KEY is absent from the ambient shell, .env and .env.local; deploy.sh greps both files for it and refuses on a prod:/preview:/project: prefix before reading anything else. It was left absent, per G13."
+  },
+  "commands": [
+   {
+    "cmd": "./tools/linkedin/deploy/deploy.sh",
+    "mode": "plan only",
+    "exit": 0,
+    "result": "all six PRD 3.7 variables read `present` from .env; no npx call made"
+   },
+   {
+    "cmd": "./tools/linkedin/deploy/deploy.sh --deploy",
+    "exit": 0,
+    "result": "six `npx convex env set <NAME> --deployment fine-ladybug-452` calls succeeded, then `CONVEX_DEPLOYMENT=dev:fine-ladybug-452 npx convex dev --once --typecheck enable --codegen disable` reported 'Convex functions ready!'"
+   },
+   {
+    "cmd": "npx convex env list --deployment fine-ladybug-452",
+    "exit": 0,
+    "result": "six names present (values never read or printed)"
+   },
+   {
+    "cmd": "npx convex function-spec --deployment fine-ladybug-452",
+    "exit": 0,
+    "result": "105 functions"
+   },
+   {
+    "cmd": "npx convex codegen",
+    "exit": 0,
+    "result": "regenerated tools/linkedin/convex/_generated/api.d.ts (+26 lines, purely additive: 14 modules that the stale file did not list, ops.js among them). deploy.sh itself runs `--codegen disable` on purpose (api.d.ts is committed and outside WPU11a's allowed files), so codegen was run separately, as this unit's brief instructs. `npx tsc --noEmit -p tools/linkedin/convex/tsconfig.json` is clean after it."
+   }
+  ],
+  "env_names_on_deployment": [
+   "ATTIO_API_KEY",
+   "ENGINE_FACADE_KEY",
+   "SLACK_WEBHOOK_URL",
+   "UNIPILE_API_KEY",
+   "UNIPILE_DSN",
+   "UNIPILE_WEBHOOK_SECRET"
+  ],
+  "env_values_printed_anywhere": false,
+  "functions_deployed": {
+   "total": 105,
+   "http_routes": 11,
+   "http_paths": [
+    "/campaigns",
+    "/campaigns/*",
+    "/orders",
+    "/orders/*",
+    "/orders/cancel",
+    "/orders/holding",
+    "/report/daily",
+    "/suppression",
+    "/unipile"
+   ],
+   "non_http": 94,
+   "modules": 15,
+   "by_module": {
+    "alerts": 7,
+    "attio": 4,
+    "control": 25,
+    "detect": 5,
+    "events": 2,
+    "ops": 11,
+    "orders": 8,
+    "plan": 3,
+    "poll": 9,
+    "reconcile": 10,
+    "report": 1,
+    "send": 5,
+    "suppression": 1,
+    "sweep": 1,
+    "tick": 2
+   },
+   "ops_probe_surface": [
+    "ops.js:latenessMeasure",
+    "ops.js:latenessProbe",
+    "ops.js:probeClaim",
+    "ops.js:probeDayPlanState",
+    "ops.js:probeLateness",
+    "ops.js:probeRelease",
+    "ops.js:probeResetDay",
+    "ops.js:probeSeatState",
+    "ops.js:probeSlotSeats",
+    "ops.js:probeTick",
+    "ops.js:raceProbe"
+   ]
+  },
+  "crons_registered": {
+   "count": 4,
+   "names": [
+    "draw day plans (30 min)",
+    "poll unipile (30 min)",
+    "sweep expired (03:17 UTC)",
+    "daily report (04:05 UTC)"
+   ],
+   "why_four": "decisions.md 2026-09-19 07:40 \u2014 the standing-alert sweep runs inline in the 30-minute poll pass; a fifth cron double-fires it."
+  },
+  "control_document": {
+   "created_by": "npx convex run control:setDryRun '{\"dryRun\":true,...}'",
+   "dryRun": true,
+   "paused": true,
+   "why_paused": "upsertControlRow inserts a brand-new control row paused:true by design, and it was deliberately LEFT paused for this whole run: the governor halts on govern:kill_switch_global before poll.ts makes any Unipile call, which is how the wp-spec constraint 'no Unipile call of any kind in this package' was held while the 30-minute poll cron was live."
+  },
+  "seeded_rows": {
+   "seats": 1,
+   "how": "npx convex import --table seats --append (one document, schema-validated)",
+   "seatId": "wpu11-probe-seat",
+   "unipileAccountId": "SYNTHETIC-NOT-A-REAL-UNIPILE-ACCOUNT",
+   "why": "no shipped function inserts a seats row anywhere in the codebase (grep: zero `db.insert(\"seats\"` outside tests), and ops:raceProbe resolves its seat from the seats table. One synthetic seat is the minimum that lets the probes exercise a real reservation lane. It is never connected to Unipile and can never send: control.dryRun is true and the global kill switch is engaged."
+  },
+  "ledger_note": "stages: [] is correct and not an omission \u2014 step 1 moves no engine rows. The one report in this package that carries a real stage is the smoke (2026-09-19-wpu11-smoke-10.json: select, arrived 2 = passed 0 + stopped 2 control:dry_run).",
+  "verdict": "PASSED. The LinkedIn engine's functions are deployed for the first time, to the dev deployment fine-ladybug-452 only."
+ }
+}

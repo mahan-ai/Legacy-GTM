@@ -362,6 +362,67 @@ if [[ "$RUN_SMOKE_BODY" != *'--deployment-pin "$RAW_VALUE"'* ]]; then
 fi
 [ "$case13_ok" -eq 1 ] && pass "run_smoke() carries the real prefixed deployment through via --deployment-pin \"\$RAW_VALUE\""
 
+
+# ── case 14: functional — --backup is re-runnable on the SAME UTC day.
+#    Found live on 2026-09-19: the real `npx convex export --path` REFUSES
+#    a path that already exists and exits non-zero, so a second --backup on
+#    a day that already has a snapshot produced NO file at all (the
+#    populated re-export died on an earlier empty one sitting at the target
+#    name). The stub below reproduces that CLI behaviour exactly — it
+#    refuses an existing --path — so this case fails against the old
+#    straight-to-target export and passes only against the staged
+#    export-then-move. Both runs must exit 0 and exactly one dated .zip
+#    must remain, mode 600, in a 700 directory, OUTSIDE the repo.
+cat > "$TMP/bin/npx" <<'STUB'
+#!/usr/bin/env bash
+# minimal `npx convex export --deployment X --path Y` stand-in
+path=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --path) path="$2"; shift 2 ;;
+    *) shift ;;
+  esac
+done
+if [ -z "$path" ]; then echo "stub npx: no --path" >&2; exit 1; fi
+if [ -e "$path" ]; then echo "Error: Path $path already exists." >&2; exit 1; fi
+printf 'fake-snapshot-bytes' > "$path"
+STUB
+chmod 755 "$TMP/bin/npx"
+
+RERUN_DIR="$TMP/backup-rerun"
+rm -rf "$RERUN_DIR"
+
+set +e
+RERUN_OUT1="$(LINKEDIN_BACKUP_DIR="$RERUN_DIR" PATH="$TMP/bin:$PATH" bash "$MINI/tools/linkedin/deploy/deploy.sh" --backup 2>&1)"
+RERUN_RC1=$?
+RERUN_OUT2="$(LINKEDIN_BACKUP_DIR="$RERUN_DIR" PATH="$TMP/bin:$PATH" bash "$MINI/tools/linkedin/deploy/deploy.sh" --backup 2>&1)"
+RERUN_RC2=$?
+set -e
+
+case14_ok=1
+if [ "$RERUN_RC1" -ne 0 ]; then
+  fail "first --backup exited $RERUN_RC1, expected 0: $RERUN_OUT1"
+  case14_ok=0
+fi
+if [ "$RERUN_RC2" -ne 0 ]; then
+  fail "second same-day --backup exited $RERUN_RC2, expected 0 (export must stage-and-move, not write straight to an existing path): $RERUN_OUT2"
+  case14_ok=0
+fi
+RERUN_COUNT=$(ls -1 "$RERUN_DIR"/*.zip 2>/dev/null | wc -l | tr -d ' ')
+if [ "$RERUN_COUNT" -ne 1 ]; then
+  fail "expected exactly 1 snapshot after two same-day --backup runs, found $RERUN_COUNT"
+  case14_ok=0
+fi
+if [ -n "$(ls -A "$RERUN_DIR" 2>/dev/null | grep '^\.staging-' || true)" ]; then
+  fail "--backup left a .staging-* directory behind in $RERUN_DIR"
+  case14_ok=0
+fi
+if [[ "$RERUN_OUT2" != *"retained: 1"* ]]; then
+  fail "second --backup did not report 'retained: 1': $RERUN_OUT2"
+  case14_ok=0
+fi
+[ "$case14_ok" -eq 1 ] && pass "--backup is re-runnable on the same UTC day (staged export, moved into place; one snapshot, no staging dir left)"
+
 echo
 echo "$PASS passed, $FAIL failed"
 [ "$FAIL" -eq 0 ]

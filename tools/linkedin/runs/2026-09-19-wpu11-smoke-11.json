@@ -1,0 +1,322 @@
+{
+ "tool": "linkedin",
+ "run_id": "2026-09-19-wpu11-smoke-11",
+ "label": "wpu11-smoke",
+ "started": "2026-09-19T04:57:48Z",
+ "ended": "2026-09-19T04:58:02Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "select",
+   "arrived": 2,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "wpu11-smoke-person-1",
+     "reason": "control:dry_run",
+     "detail": "submit_order rejected: code='order:malformed' status=400"
+    },
+    {
+     "id": "wpu11-smoke-person-2",
+     "reason": "control:dry_run",
+     "detail": "submit_order rejected: code='order:malformed' status=400"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "select": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "deployment": "fine-ladybug-452",
+  "facade_report": {
+   "tool": "linkedin",
+   "run_id": "2026-09-19-wpu11-two-person-dry-slot",
+   "label": "wpu11-two-person-dry-slot",
+   "started": "2026-09-19T04:57:49Z",
+   "ended": "2026-09-19T04:57:51Z",
+   "applied": false,
+   "stages": [
+    {
+     "name": "select",
+     "arrived": 2,
+     "passed": 0,
+     "stopped": [
+      {
+       "id": "wpu11-smoke-person-1",
+       "reason": "control:dry_run",
+       "detail": "submit_order rejected: code='order:malformed' status=400"
+      },
+      {
+       "id": "wpu11-smoke-person-2",
+       "reason": "control:dry_run",
+       "detail": "submit_order rejected: code='order:malformed' status=400"
+      }
+     ],
+     "flags": [],
+     "seconds": 0.911
+    }
+   ],
+   "cost": {},
+   "timings": {
+    "total_seconds": 0.911,
+    "by_stage": {
+     "select": 0.911
+    }
+   },
+   "balanced": true,
+   "unbalanced": [],
+   "report": {
+    "report_daily": {
+     "applied": false,
+     "balanced": true,
+     "cost": {},
+     "ended": "2026-09-19T00:00:00Z",
+     "label": "daily",
+     "report": {
+      "alerts": {
+       "raised": [],
+       "undelivered": []
+      },
+      "budget": {
+       "unresolvedCharges": []
+      },
+      "date": "2026-09-18",
+      "heartbeat": {
+       "dayEndMs": 1789776000000,
+       "dayStartMs": 1789689600000,
+       "generatedAt": "2026-09-19T04:57:51Z",
+       "generatedAtMs": 1789793871107
+      },
+      "holds": {
+       "byReason": [],
+       "noWindowToday": {
+        "byCohort": [],
+        "unresolved": 0
+       },
+       "recipientTzSourceDefault": 0
+      },
+      "maybeSent": [],
+      "measurement": {
+       "acceptanceCohort": {
+        "confirmedAccepts": 0,
+        "immatureExcluded": 0,
+        "maturedInvitations": 0,
+        "printed": "0 of 0",
+        "withdrawals": 0
+       },
+       "controlledDetectionLag": {
+        "n": 0,
+        "p50Ms": null,
+        "p95Ms": null,
+        "printed": "0 of 0",
+        "recipients": 0,
+        "source": "controlled_only"
+       },
+       "humanInvitations": {
+        "observed": 0,
+        "resolutionUnknown": 0
+       },
+       "organicInviteToAccept": {
+        "n": 0,
+        "p50Ms": null,
+        "p95Ms": null,
+        "printed": "0 of 0"
+       },
+       "webhookLoss": {
+        "denominator": 0,
+        "numerator": 0,
+        "printed": "0 of 0"
+       }
+      },
+      "notes": [
+       "unobserved human activity is not measurable; the human reserve is a policy allowance against it, not a guarantee (PRD \u00a72.2 I1, review F7)",
+       "unavailable:no_time_index"
+      ],
+      "otherStages": [],
+      "quarantine": {
+       "oldestAgeHours": null,
+       "rows": []
+      },
+      "runs": {
+       "byKind": {},
+       "total": 0,
+       "truncated": false,
+       "unbalancedRunIds": []
+      },
+      "seats": [
+       {
+        "blockedOnUncertainAttempt": null,
+        "budget": {
+         "drawnCap": 0,
+         "humanReserve": 8,
+         "knownConsumption": {
+          "day": 0,
+          "week": 0
+         },
+         "residualRisk": "unobserved human activity is not measurable; the human reserve is a policy allowance against it, not a guarantee (PRD \u00a72.2 I1, review F7)",
+         "rollingBasis": "chargeAt"
+        },
+        "daysSinceLastWrite": null,
+        "enrollments": {
+         "due": 0,
+         "held": [],
+         "late": 0,
+         "oldestLatenessHours": null,
+         "sent": 0
+        },
+        "enrollmentsCreated": {
+         "count": 0,
+         "scanTruncated": false
+        },
+        "health": {
+         "acceptDenominator30d": 0,
+         "acceptRate30d": 0,
+         "governState": "provisioning",
+         "haltedReason": null,
+         "healthCheckedAt": null,
+         "isLocked": false,
+         "paused": false,
+         "pendingInvites": 0,
+         "rampStage": 4,
+         "unipileStatus": "disconnected"
+        },
+        "invitationsSent": 0,
+        "label": "WPU11 probe seat - synthetic, never connected to Unipile; governState provisioning so the poll cron makes NO Unipile call for it (governor group 1 halts govern:seat_not_live before the read branch)",
+        "needsHuman": {
+         "enrollments": [],
+         "outbox": []
+        },
+        "owner": "wpu11-execution-run",
+        "seatId": "wpu11-probe-seat",
+        "stages": [
+         {
+          "arrived": 0,
+          "flags": [],
+          "name": "select",
+          "passed": 0,
+          "seconds": 0,
+          "stopped": []
+         },
+         {
+          "arrived": 0,
+          "flags": [],
+          "name": "govern",
+          "passed": 0,
+          "seconds": 0,
+          "stopped": []
+         },
+         {
+          "arrived": 0,
+          "flags": [],
+          "name": "send",
+          "passed": 0,
+          "seconds": 0,
+          "stopped": []
+         },
+         {
+          "arrived": 0,
+          "flags": [],
+          "name": "record",
+          "passed": 0,
+          "seconds": 0,
+          "stopped": []
+         }
+        ]
+       }
+      ],
+      "source": "engine",
+      "suppression": {
+       "failed": null,
+       "refreshAttempted": null,
+       "refreshed": null,
+       "rejectedStale": null,
+       "rowsHeldSuppressionStale": {
+        "count": 0,
+        "ids": []
+       },
+       "unavailable": "unavailable:no_time_index"
+      },
+      "truncation": []
+     },
+     "run_id": "2026-09-18-daily",
+     "stages": [
+      {
+       "arrived": 0,
+       "flags": [],
+       "name": "select",
+       "passed": 0,
+       "seconds": 0,
+       "stopped": []
+      },
+      {
+       "arrived": 0,
+       "flags": [],
+       "name": "govern",
+       "passed": 0,
+       "seconds": 0,
+       "stopped": []
+      },
+      {
+       "arrived": 0,
+       "flags": [],
+       "name": "send",
+       "passed": 0,
+       "seconds": 0,
+       "stopped": []
+      },
+      {
+       "arrived": 0,
+       "flags": [],
+       "name": "record",
+       "passed": 0,
+       "seconds": 0,
+       "stopped": []
+      }
+     ],
+     "started": "2026-09-18T00:00:00Z",
+     "timings": {
+      "by_stage": {
+       "govern": 0,
+       "record": 0,
+       "select": 0,
+       "send": 0
+      },
+      "total_seconds": 0
+     },
+     "tool": "linkedin",
+     "unbalanced": []
+    },
+    "order_outcomes": [
+     {
+      "person_id": "wpu11-smoke-person-1",
+      "pipe_ok": true,
+      "outcome": "rejected:order:malformed",
+      "detail": "submit_order rejected: code='order:malformed' status=400"
+     },
+     {
+      "person_id": "wpu11-smoke-person-2",
+      "pipe_ok": true,
+      "outcome": "rejected:order:malformed",
+      "detail": "submit_order rejected: code='order:malformed' status=400"
+     }
+    ]
+   }
+  },
+  "assertions": {
+   "A1": true,
+   "A2": true,
+   "A3": true,
+   "A4": true,
+   "A5": true
+  }
+ }
+}

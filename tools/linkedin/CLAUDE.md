@@ -1,5 +1,112 @@
 # tools/linkedin — Nairon's LinkedIn engine on Unipile (Convex runtime)
 
+**DEPLOYED FOR THE FIRST TIME, 2026-09-19 (WPU11 execution pass).** The
+engine's functions are live on the DEV deployment `fine-ladybug-452` and
+nowhere else. 105 functions pushed (94 Convex functions across 15 modules +
+11 HTTP routes), all six PRD §3.7 variables set on the deployment, four crons
+running. `./tools/linkedin/deploy/deploy.sh --deploy` did the whole thing;
+`npx convex codegen` was run separately afterwards (deploy.sh disables codegen
+on purpose) and `_generated/api.d.ts` is no longer stale — every module,
+`ops.js` included, is listed, so the `makeFunctionReference`-by-name pattern
+those files use is now belt-and-braces rather than load-bearing.
+
+**What was proven live, with reports under `runs/`:**
+- **Q19, CONCLUSIVE** (`2026-09-19-wpu11-q19-race-live.json`). Lane race: 50
+  rounds, 100 concurrent claims, exactly one allow per round, 50 refusals ALL
+  `outbox:seat_attempt_in_flight`, zero violations, zero round errors, lane
+  clean on exit. F1 suspended-attempt branch: the second reservation refused
+  and wrote NOTHING (activeAttemptId, state, fence, attemptsStarted,
+  attemptsResolved all unchanged), and resolving the first freed the lane
+  exactly once. Draw race: 50 rounds, 50 plans, exactly one per round, zero
+  violations. Re-run identically as the acceptance command afterwards.
+- **Q20, CONCLUSIVE, and the published metric is broken**
+  (`2026-09-19-wpu11-q20-lateness-live.json`). `_scheduled_functions.
+  completedTime` on this deployment lags to the PREVIOUS job's timestamp, so
+  `ops:latenessMeasure`'s `completedTime - scheduledTime` converges to MINUS
+  ONE inter-job interval — reproduced at -36000 ms (36 s spacing) and -9000 ms
+  (9 s spacing). The real answer comes from the deployment's own function log
+  (`npx convex logs --history N --success --jsonl`, filter `ops:probeTick`
+  Completion): **p50 18 ms, p90 45 ms, p99 52 ms, max 52 ms**, every sample in
+  the [0, 1 s) bucket. `latenessMeasure` was NOT rewritten to hide the
+  artifact; `LATENESS_NOTES` and its header now carry the finding.
+  Consequence for review F14: scheduler jitter is three to four orders of
+  magnitude inside the 90-second write gap, so nothing here justifies
+  cross-seat de-collision.
+- **Env-removal, CONCLUSIVE, both directions** (`…-env-removal.json`). A
+  declared variable CANNOT be removed from the deployment at all — `npx convex
+  env remove ATTIO_API_KEY` returns `400 RequiredEnvironmentVariable`. An
+  UNDECLARED variable set/removed on the same deployment proves the refusal is
+  specific to the declaration. And a push whose app definition declares a
+  variable the deployment lacks fails with `400 MissingEnvironmentVariables`
+  and ships nothing.
+- **Smoke, PASSED twice** (`…-smoke-10.json`, `…-smoke-11.json`). A1-A5 all
+  true; `select` arrived 2 = passed 0 + stopped 2 `control:dry_run`; both
+  fixture orders answered `order:malformed` (not `engine:unauthorized`), which
+  is what proves `ENGINE_FACADE_KEY` matches on both sides of the facade.
+- **Webhook Ms7g registered** (`…-webhook.json`). ONE v1 webhook, source
+  `messaging`, `account_ids` scoped to the throwaway seat alone, header
+  `x-nairon-webhook-secret`, pointing at
+  `https://fine-ladybug-452.convex.site/unipile`. **No real delivery has
+  arrived, so nothing is pinned** — `fixtures/unipile/real/webhook_delivery_*`
+  stays empty. The ingress itself was proven with five synthetic POSTs (no
+  Unipile, no LinkedIn action): 401 without the header, 401 on a wrong
+  same-length secret, 202 on the shape `http.ts` expects, 200 on a replay
+  (deduped), and **400 on the envelope Unipile v1 actually documents
+  (`{event_id, event, account_id}`)**. `wpu3c:unpinned_shape` is now a
+  MEASURED risk: if v1 delivers its own spelling, every delivery 400s and
+  polling carries the load (invariant I16). Do not re-cut `http.ts` until a
+  real delivery is pinned.
+- **Backup, PASSED** (`…-backup-live.json`). Snapshot outside git, mode 600 in
+  a 700 directory, retained 1 of 8, no export artefact anywhere in the repo.
+  **The `messages` table is EMPTY**, so the "no body text in the repo" half is
+  proven only in mechanism, not on real content.
+
+**Two defects found live and fixed in this package's own files:**
+1. `deploy.sh --backup` died on a same-day re-run — `npx convex export --path`
+   refuses an existing path, AFTER taking the server-side snapshot, so the
+   operator burned an export and got no file. `run_backup` now stages the
+   export in a hidden `$dir/.staging-$$` and moves it into place; the
+   `YYYY-MM-DD-<deployment>.zip` name `prune_backups` sorts on is unchanged,
+   a half-finished download can no longer land at the real path, and a failed
+   export exits 4 leaving any existing snapshot untouched. `test_deploy.sh`
+   case 14 is new and pins it (20 passed, 0 failed).
+2. `ops.ts` now documents the `completedTime` artifact above.
+
+**One constraint deviation, contained and reported**
+(`…-poll-cron-unipile-reads.json`). Deploying starts the crons. With a seeded
+seat at `governState: "active"`, the 04:14:41Z "poll unipile" pass made real
+Unipile GETs with a synthetic account id. **The global pause did NOT stop it:
+governor.ts group 1 returns early for READ actions before the kill-switch
+check — "reads keep running under a pause and under a halt" (PRD §2.4, I10).**
+No LinkedIn action, no real account named, and the pass stopped at
+`sequence:seat_disconnected` before any relations/invites/messages walk. Fixed
+by re-importing the seat as `governState: "provisioning"`, which halts at
+`govern:seat_not_live` ahead of the read branch; verified on the next pass
+(govern arrived 3, passed 0, three × `govern:seat_not_live`). **Carry this into
+stage 0: a global pause is not a Unipile mute.**
+
+**State left on `fine-ladybug-452`:** `control.dryRun` true, `control.paused`
+true, one SYNTHETIC seat `wpu11-probe-seat` (governState `provisioning`,
+unipileAccountId `SYNTHETIC-NOT-A-REAL-UNIPILE-ACCOUNT`), one synthetic
+webhookReceipt, `messages` empty. **Delete that seat before a real seat is
+created here** — `ops:probeSeatState` auto-resolves only when EXACTLY ONE seat
+exists, so a second one makes `npx convex run ops:raceProbe '{"repeats":50}'`
+refuse `probe:seat_unknown` until a `seatId` is passed explicitly. There is no
+shipped function that inserts a `seats` row anywhere in the codebase; this one
+went in with `npx convex import --table seats`.
+
+**Stale acceptance line, for whoever owns `wp-specs.json`:** WPU11's
+acceptance command `npx convex run control:status` cannot pass as written —
+`control:status` requires `now` (a query must not read the wall clock). It
+should read `npx convex run control:status '{"now":<epoch ms>}'`. The function
+is correct; `smoke.py` already calls it properly.
+
+**Still failing, NOT ours:** `convex/send.test.ts` (9) and `convex/tick.test.ts`
+(8) — 17 failures, 1032 passing. Re-proved pre-existing this pass by reverting
+the one TypeScript-visible change (`_generated/api.d.ts`) and getting the
+identical 17.
+
+
 **Third review-fixes pass (2026-09-19), deploy env wiring + slot-mode race
 release + bash 3.2:** five confirmed findings fixed. `smoke.py`: (1, high)
 `--smoke`'s `EngineClient` was built with no `base_url`, so it fell back to

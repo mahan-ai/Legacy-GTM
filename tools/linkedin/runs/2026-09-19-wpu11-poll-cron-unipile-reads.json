@@ -1,0 +1,47 @@
+{
+ "tool": "linkedin",
+ "run_id": "2026-09-19-wpu11-poll-cron-unipile-reads",
+ "label": "wpu11-poll-cron-unipile-reads",
+ "started": "2026-09-19T04:14:41Z",
+ "ended": "2026-09-19T04:20:00Z",
+ "applied": false,
+ "stages": [],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0,
+  "by_stage": {}
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "step": "WPU11 \u2014 constraint deviation, found live, contained. Reported, not buried.",
+  "deployment": "fine-ladybug-452",
+  "constraint": "wp-specs WPU11: 'No Unipile call of any kind in this package; the smoke runs with dryRun engaged on the control document.' The only authorised exception was ONE webhook registration (decisions.md 2026-09-18 14:23).",
+  "what_happened": "Deploying the functions also starts the four crons, one of which is 'poll unipile' every 30 minutes. With one seeded seat present and governState 'active', the 04:14:41Z poll pass made real Unipile GETs for that seat. Three read actions were governed and all three were ALLOWED.",
+  "why_the_precaution_did_not_hold": {
+   "precaution_taken": "the global control document was deliberately left paused:true (its own insert-time default) on the belief that govern:kill_switch_global would halt the poll before any Unipile call.",
+   "why_it_was_wrong": "governor.ts group 1 returns early for read actions BEFORE the kill-switch check: 'Reads keep running under a pause and under a halt (PRD 2.4)' \u2014 invariant I10. A global pause stops writes, never reads. This is correct, designed behaviour; the precaution was simply aimed at the wrong gate.",
+   "the_gate_that_does_stop_it": "governor.ts group 1's FIRST clause: seat.state 'retired' or 'provisioning' halts govern:seat_not_live, ahead of the read branch."
+  },
+  "blast_radius": {
+   "linkedin_actions": "NONE. No invitation, no message, no profile view, no withdrawal. Reads only, and the write path was blocked twice over (control.dryRun true AND control.paused true).",
+   "real_seat_touched": "NO. Every call carried account_id 'SYNTHETIC-NOT-A-REAL-UNIPILE-ACCOUNT'. The real Mahan throwaway account was never named in any of them.",
+   "calls_made": "one poll pass. Its own run row (runs/poll-1789791281359) reads govern arrived 3 / passed 3, record arrived 0 / passed 0, sequence arrived 1 / stopped 1 sequence:seat_disconnected \u2014 i.e. the seat-health read came back not-found and the pass stopped there, before any relations/invites/messages walk. record arrived 0 is the evidence that the heavier reads never ran.",
+   "earlier_pass": "the 03:44:41Z poll pass ran with ZERO seats (govern arrived 0) and made no Unipile call at all.",
+   "cost": "a handful of 4xx GETs against our own tenant. No quota of consequence, no rate-limit signal, nothing written to Unipile."
+  },
+  "containment": {
+   "action": "the synthetic seat was re-imported with governState 'provisioning' and unipileStatus 'disconnected' \u2014 which is also the honest description of a seat that has never been connected.",
+   "effect": "the governor now halts at govern:seat_not_live before the read branch, so the poll cron makes no Unipile call for this seat; plan.drawDayForSeat also returns null for a provisioning seat, so the draw cron creates nothing.",
+   "cost_of_containment": "ops:raceProbe mode 'draw' now refuses probe:seat_not_eligible on this seat. That half of Q19 was already run and answered (50/50 exactly one plan) BEFORE the seat was changed; mode 'lane' \u2014 the wp-spec's own acceptance command \u2014 is unaffected, because it gates on dryRun and the lane, never on governState.",
+   "verified_after": "seat re-read live: governState provisioning, lane free, fence 0, attemptsStarted 0."
+  },
+  "hand_off_warnings": [
+   "The synthetic seat 'wpu11-probe-seat' is LEFT on fine-ladybug-452 so the probes stay re-runnable. It must be deleted before the real throwaway seat is created there: ops:probeSeatState auto-resolves a seat only when exactly ONE exists, so a second seat makes `npx convex run ops:raceProbe '{\"repeats\":50}'` refuse probe:seat_unknown until a seatId is passed explicitly.",
+   "Never set this seat back to governState 'active' on a deployment where the poll cron is live unless a real Unipile account id is attached to it.",
+   "The general lesson, worth carrying into stage 0: a global pause is NOT a Unipile mute. Reads run under pause and under halt by design. The only switches that silence a seat's reads are its own governState (provisioning/retired) and deleting it."
+  ],
+  "ledger_note": "stages: [] here; the deviation's own ledger row is the poll run document on the deployment, which balances (govern 3 = 3 + 0, record 0 = 0 + 0, sequence 1 = 0 + 1).",
+  "verdict": "DEVIATION, CONTAINED, NO LINKEDIN ACTION AND NO REAL ACCOUNT TOUCHED. Recorded here rather than left out of the ledger."
+ }
+}
