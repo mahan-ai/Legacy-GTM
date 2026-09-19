@@ -1315,6 +1315,33 @@ class _RejectingInstantly(_FakeInstantly):
         return super().add_lead(cid, lead)
 
 
+class _UnknownOutcomeInstantly(_FakeInstantly):
+    """Like `_RejectingInstantly`, but for `push:held_unknown` (WPU9, review
+    F8, round two F5): `add_lead` raises `tools.linkedin.engine_client.
+    EngineUnknown` for chosen emails, regardless of `dry_run` — the exact
+    type `dispatch._enroll_and_push` checks for to tell an UNKNOWN
+    submission outcome apart from a definite rejection. The `isinstance`
+    check in `_enroll_and_push` names no vendor, so any provider's
+    `add_lead` raising this type takes the same path — the plain Email
+    fake is the simplest fixture for it, no LinkedIn/Unipile wiring needed
+    to prove the ledger code exists and wins precedence. Raising ahead of
+    the dry-run short-circuit mirrors `_RejectingInstantly` for the same
+    reason: the held-not-rolled-back behaviour must be provable in a dry
+    run too."""
+
+    def __init__(self, *a, hold_unknown=(), **kw):
+        super().__init__(*a, **kw)
+        self.hold_unknown = set(hold_unknown)
+
+    def add_lead(self, cid, lead):
+        if lead["email"] in self.hold_unknown:
+            from tools.linkedin import engine_client
+            raise engine_client.EngineUnknown(
+                "simulated unknown submission outcome (timeout/5xx)",
+                order_key="ok-fx-heldunknown")
+        return super().add_lead(cid, lead)
+
+
 # WPL2 (2026-09-16): the LinkedIn/HeyReach test double, alongside
 # `_FakeInstantly` — same shape, different identity key. HeyReach's own
 # membership check is by PROFILE URL, never email (`campaigns_holding`),
@@ -1376,6 +1403,47 @@ class _RejectingHeyReach(_FakeHeyReach):
             self.add_lead_payloads.append((cid, dict(lead)))
             raise RuntimeError("HeyReach 403: simulated push rejection")
         return super().add_lead(cid, lead)
+
+
+# WPU9: the Unipile test double, alongside `_FakeHeyReach` — same shape,
+# `.name` is `'unipile'` (the exact string `Gates.linkedin_provider_name`/
+# `dispatch.py`'s `getattr(provider, "name", None) == "unipile"` checks
+# look for), so a fixture built with this double actually exercises the
+# WPU9 render-gate wiring (`dispatch.py`'s render_candidates only get
+# built when `self._routing_linkedin_provider == "unipile"`) rather than
+# silently reproducing HeyReach's pre-WPU9 path. `seats` keys are matched
+# against `campaign.senders` verbatim, exactly like `_FakeHeyReach`'s own
+# `_seats`.
+class _FakeUnipile:
+    def __init__(self, campaigns, *, membership=None, api_key="k", dry_run=True,
+                log=None, seats=None):
+        self.name = "unipile"
+        self.api_key, self.dry_run, self.pushes_skipped = api_key, dry_run, 0
+        self.log = log if log is not None else []
+        self._campaigns = campaigns
+        self._membership = membership or {}          # {profile_url: {campaign ids}}
+        self.add_lead_payloads: list[tuple[str, dict]] = []
+        from .provider import Account
+        self._seats = seats if seats is not None else {
+            "seat-1": Account(email="seat-1", from_name="Seat One", healthy=True)}
+
+    def campaign(self, cid):
+        return self._campaigns.get(cid)
+
+    def accounts(self):
+        return dict(self._seats)
+
+    def campaigns_holding(self, profile_urls):
+        wanted = set(profile_urls or [])
+        return {u: set(v) for u, v in self._membership.items() if u in wanted}
+
+    def add_lead(self, cid, lead):
+        self.add_lead_payloads.append((cid, dict(lead)))
+        if self.dry_run or not self.api_key:
+            self.pushes_skipped += 1
+            return True
+        self.log.append(("add_lead_li", lead.get("profile_url")))
+        return True
 
 
 @contextlib.contextmanager
@@ -3523,8 +3591,23 @@ def test_ledger_dispatch_stations() -> None:
     """One `execute()` run that produces every dispatch/route/preflight/push
     code at once (`preflight:email` excluded — it cannot fire on this path,
     see `test_ledger_preflight_email_code`), asserting the ledger's view
-    against the same legacy counters the pre-retrofit code produced."""
-    from .dispatch import Dispatcher, segment_key
+    against the same legacy counters the pre-retrofit code produced.
+
+    WPU9 (2026-09-19, commit a1ede33) folded six more closed reasons in:
+    `preflight:missing_variable`, `preflight:unrendered_variable`,
+    `preflight:note_too_long`, `preflight:recipient_country`,
+    `preflight:seat_cannot_pace` (all five reachable only through a
+    LinkedIn lead this run routes through the Unipile provider — see
+    `test_preflight._build_gate_fixture`'s own batch 4, whose approach
+    this reuses: a dedicated company+campaign per code, `account_views`
+    left to resolve to 'Available' so no account-state code can outrank
+    the one code each row exists to prove) and `push:held_unknown` (any
+    provider's `add_lead` raising `engine_client.EngineUnknown` takes this
+    path — proven here on the plain Email fake, no LinkedIn wiring needed
+    for that one)."""
+    from .dispatch import CHANNELS_KEY, Dispatcher, LINKEDIN_PROVIDER_KEY, \
+        PERSON_CHANNEL_KEY, segment_key
+    from .provider import Account, Campaign, Step, Variant
     from .reasons import REASONS
 
     def campaign(cid, token, **overrides):
@@ -3548,6 +3631,18 @@ def test_ledger_dispatch_stations() -> None:
         _company("co-cooling"),
         _company("co-stale"),
         _company("co-hooknotapproved"),
+        # WPU9: a seventh SK_LIVE company for `push:held_unknown` — default
+        # shaped (same niche/size/seniority as co-live-1..6), so its person
+        # joins SK_LIVE and routes to `cid-a` with no new routing entry,
+        # exactly like the six gate:* companies just above.
+        _company("co-live-7"),
+        # WPU9: five more, one per new LinkedIn/Unipile preflight code,
+        # each its own company (default-shaped — in-ICP niche/size — the
+        # only thing that gives each its own segment is the person's own
+        # `seniority`, below).
+        _company("co-li-missingvar"), _company("co-li-unrendered"),
+        _company("co-li-notelong"), _company("co-li-country"),
+        _company("co-li-seatpace"),
     ]
     by_id = {c["id"]["record_id"]: c for c in companies}
 
@@ -3589,6 +3684,14 @@ def test_ledger_dispatch_stations() -> None:
                       verification_active_from=(date.today() - timedelta(days=45)).isoformat())
     p_hooknotapproved = _person("p-hooknotapproved", "Hank", "Draft", "hna@x18.example",
                                 company="co-hooknotapproved", hook_status="draft")
+    # WPU9: `push:held_unknown`, an eighth SK_LIVE person (default shaped,
+    # otherwise clean) — reaches push exactly like every other clean SK_LIVE
+    # row, then the EMAIL provider's own `add_lead` raises
+    # `engine_client.EngineUnknown` for this one email (see
+    # `_UnknownOutcomeInstantly` below), holding the row without rolling
+    # the enrollment back.
+    p_heldunknown = _person("p-heldunknown", "Holly", "Dune", "held@x19.example",
+                            company="co-live-7")
     # gate:catch_all_cap is NOT fixtured here on purpose — not because it
     # can't fire any more (WP6b review fix: `dispatch._email_ok` now
     # accepts Catch-all, matching `write.SENDABLE_VERIFICATION`, so it IS
@@ -3610,6 +3713,40 @@ def test_ledger_dispatch_stations() -> None:
     p_missingvar = _person("p-missingvar", "Miss", "Ing", "mv@x11.example",
                            company="co-missingvar", seniority="VP")
 
+    # WPU9: the five new LinkedIn/Unipile preflight codes, each its own
+    # LinkedIn lead on its own segment (a distinct `seniority`, matching
+    # `p_unrouted`/`p_dead`/`p_missingvar`'s own trick just above), routed
+    # to its own dedicated Unipile campaign below. `verified=None` (no
+    # email at all) mirrors `p_linkedin`'s own LinkedIn-only shape —
+    # identity here is the profile URL, never an email address.
+    p_li_missingvar = _person(
+        "p-li-missingvar", "Mia", "Vance", None, verified=None,
+        company="co-li-missingvar", seniority="LI-MissingVar",
+        linkedin="https://www.linkedin.com/in/li-missingvar")
+    p_li_unrendered = _person(
+        "p-li-unrendered", "Uma", "Reyes", None, verified=None,
+        company="co-li-unrendered", seniority="LI-Unrendered",
+        linkedin="https://www.linkedin.com/in/li-unrendered")
+    p_li_notelong = _person(
+        "p-li-notelong", "Nola", "Long", None, verified=None,
+        company="co-li-notelong", seniority="LI-NoteLong",
+        linkedin="https://www.linkedin.com/in/li-notelong")
+    p_li_country = _person(
+        "p-li-country", "Cora", "North", None, verified=None,
+        company="co-li-country", seniority="LI-Country",
+        linkedin="https://www.linkedin.com/in/li-country")
+    # `preflight:recipient_country` (PRD §2.3/§7.5): a non-US country on
+    # file, the ONLY timezone refusal — a missing/unmappable US state
+    # defaults and passes instead. Set directly on `values`, the same way
+    # `p_linkedin` above sets `linkedin` directly: `_person` has no
+    # `location=` kwarg.
+    p_li_country["values"]["primary_location"] = [
+        {"region": "Ontario", "country_code": "CA"}]
+    p_li_seatpace = _person(
+        "p-li-seatpace", "Seth", "Pace", None, verified=None,
+        company="co-li-seatpace", seniority="LI-SeatPace",
+        linkedin="https://www.linkedin.com/in/li-seatpace")
+
     # Stage-1-only: never reach a segment at all.
     p_nolinkedin = _person("p-nolinkedin", "No", "Link", "nl@x12.example", verified=None)
     p_linkedin = _person("p-linkedin", "Link", "Person", "lp@x13.example", verified=None)
@@ -3618,7 +3755,9 @@ def test_ledger_dispatch_stations() -> None:
     people = [p_onepercompanyA, p_onepercompanyB, p_exhausted, p_failed,
              p_alreadyenrolled, p_ininstantly, p_firstname, p_hook, p_icp,
              p_unrouted, p_dead, p_missingvar, p_nolinkedin, p_linkedin,
-             p_blocked, p_engaged, p_cooling, p_stale, p_hooknotapproved]
+             p_blocked, p_engaged, p_cooling, p_stale, p_hooknotapproved,
+             p_heldunknown, p_li_missingvar, p_li_unrendered, p_li_notelong,
+             p_li_country, p_li_seatpace]
 
     enr_exhausted = {"id": {"record_id": "enr-ex"}, "values": {
         "person": [{"target_record_id": "p-exhausted"}],
@@ -3650,15 +3789,98 @@ def test_ledger_dispatch_stations() -> None:
 
     attio = _RaisingAttio(people, companies, [enr_exhausted, enr_alreadyenrolled, enr_cooling],
                           dry_run=True, ghost_entries=["p-ghost"], fail_person="p-failed")
-    inst = _FakeInstantly({"cid-a": campaign("cid-a", "podcast-invite"),
-                           "cid-dead": campaign("cid-dead", "completed-campaign", status=3)},
-                          membership={"in@x5.example": {"cid-other"}}, dry_run=True)
+    inst = _UnknownOutcomeInstantly(
+        {"cid-a": campaign("cid-a", "podcast-invite"),
+         "cid-dead": campaign("cid-dead", "completed-campaign", status=3)},
+        membership={"in@x5.example": {"cid-other"}}, dry_run=True,
+        hold_unknown={"held@x19.example"},
+        # WPU9: without a real `lead_cap`, `preflight.fetch_lead_cap`
+        # returns None (this fake has no `campaign_analytics`/`analytics`
+        # otherwise), and `preflight.check_leads` REBUILDS its own `Gates`
+        # whenever `gates.lead_cap is None` — a rebuild that does not carry
+        # `linkedin_provider_name` across, silently resetting it to the
+        # dataclass default `'heyreach'` and disarming every WPU9 gate this
+        # fixture exists to prove. `analytics=[]` gives `fetch_lead_cap` a
+        # real (non-None) answer up front, in `execute()`'s own `Gates(...)`
+        # construction, so `check_leads` never rebuilds it at all — the
+        # `linkedin_provider_name="unipile"` this run was given rides
+        # through untouched. Held is 0, so this changes nothing about
+        # `gate:lead_cap` (still unreachable on this shared fixture, as
+        # documented below).
+        analytics=[])
+
+    # WPU9: the five new LinkedIn/Unipile campaigns, one per new preflight
+    # code, all `li/sales/...` (never a hook lane) so `preflight:hook`
+    # never cross-fires. Bodies use `{{double-brace}}` tokens throughout —
+    # Unipile's own render pipeline (`render_linkedin.py`), never HeyReach's
+    # single-brace syntax `_li_campaign` builds for its own fixtures.
+    li_missingvar_campaign = Campaign(
+        id="cid-li-missingvar", name="li/sales/L3/Ops/note-mv", status="active",
+        steps=(Step(delay_after_days=0,
+                    variants=(Variant(subject="", body="hi {{first_name}}, quick one"),)),
+               Step(delay_after_days=3,
+                    variants=(Variant(subject="", body="more soon\n\n- {{sender_first_name}}"),))),
+        # A healthy seat with NO first name: `no_seat` looks only at
+        # `.healthy` (stays False), but `judge_campaign` never sets
+        # `sender_first_name` without a truthy `from_name` — so this is the
+        # ONLY thing wrong with this campaign, exactly what render rule
+        # 2/4 (blank `sender_first_name`) needs to fire alone.
+        senders=("seat-noname",), bcc=(), text_only=True)
+    li_unrendered_campaign = Campaign(
+        id="cid-li-unrendered", name="li/sales/L3/Ops/note-ur", status="active",
+        steps=(Step(delay_after_days=0,
+                    variants=(Variant(subject="", body="hi {{first_name}}, saw {{mystery_token}}"),)),
+               Step(delay_after_days=3,
+                    variants=(Variant(subject="", body="more soon\n\n- {{sender_first_name}}"),))),
+        senders=("seat-ok",), bcc=(), text_only=True)
+    li_notelong_campaign = Campaign(
+        id="cid-li-notelong", name="li/sales/L3/Ops/note-nl", status="active",
+        steps=(Step(delay_after_days=0,
+                    variants=(Variant(subject="", body="hi {{first_name}}, " + ("context " * 40)
+                                      + "- {{sender_first_name}}"),)),
+               Step(delay_after_days=3,
+                    variants=(Variant(subject="", body="more soon\n\n- {{sender_first_name}}"),))),
+        senders=("seat-ok",), bcc=(), text_only=True)
+    li_country_campaign = Campaign(
+        id="cid-li-country", name="li/sales/L3/Ops/note-co", status="active",
+        steps=(Step(delay_after_days=0,
+                    variants=(Variant(subject="", body="hi {{first_name}}, quick one"),)),
+               Step(delay_after_days=3,
+                    variants=(Variant(subject="", body="more soon\n\n- {{sender_first_name}}"),))),
+        senders=("seat-ok",), bcc=(), text_only=True)
+    li_seatpace_campaign = Campaign(
+        id="cid-li-seatpace", name="li/sales/L3/Ops/note-sp", status="active",
+        steps=(Step(delay_after_days=0,
+                    variants=(Variant(subject="", body="hi {{first_name}}, quick one"),)),
+               Step(delay_after_days=3,
+                    variants=(Variant(subject="", body="more soon\n\n- {{sender_first_name}}"),))),
+        senders=("seat-ok",), bcc=(), text_only=True,
+        # `preflight:seat_cannot_pace`: the governor's own peek said this
+        # seat cannot pace another send today — a CAMPAIGN-level blocking
+        # fact (`blocking_codes`), never a `failures` entry, so the render
+        # gate above still runs clean and only this one code fires.
+        raw={"seatCapacity": {"canPace": False, "reason": "seat cooling down"}})
+
+    li_provider = _FakeUnipile(
+        {"cid-li-missingvar": li_missingvar_campaign,
+         "cid-li-unrendered": li_unrendered_campaign,
+         "cid-li-notelong": li_notelong_campaign,
+         "cid-li-country": li_country_campaign,
+         "cid-li-seatpace": li_seatpace_campaign},
+        membership={}, dry_run=True,
+        seats={"seat-ok": Account(email="seat-ok", from_name="Luka", healthy=True),
+              "seat-noname": Account(email="seat-noname", from_name="", healthy=True)})
 
     sk_live = segment_key(p_onepercompanyA, by_id["co-live-1"])[0]
     sk_icp = segment_key(p_icp, by_id["co-icp"])[0]
     sk_unrouted = segment_key(p_unrouted, by_id["co-unrouted"])[0]
     sk_dead = segment_key(p_dead, by_id["co-dead"])[0]
     sk_missingvar = segment_key(p_missingvar, by_id["co-missingvar"])[0]
+    sk_li_missingvar = segment_key(p_li_missingvar, by_id["co-li-missingvar"])[0]
+    sk_li_unrendered = segment_key(p_li_unrendered, by_id["co-li-unrendered"])[0]
+    sk_li_notelong = segment_key(p_li_notelong, by_id["co-li-notelong"])[0]
+    sk_li_country = segment_key(p_li_country, by_id["co-li-country"])[0]
+    sk_li_seatpace = segment_key(p_li_seatpace, by_id["co-li-seatpace"])[0]
 
     routing = {
         sk_live: ["cid-a"],
@@ -3673,9 +3895,25 @@ def test_ledger_dispatch_stations() -> None:
         sk_dead: ["cid-dead"],
         sk_missingvar: {"campaigns": ["cid-a"], "require": ["custom_missing_field"]},
         # sk_unrouted intentionally absent -> route:unrouted_segment
+        sk_li_missingvar: ["cid-li-missingvar"],
+        sk_li_unrendered: ["cid-li-unrendered"],
+        sk_li_notelong: ["cid-li-notelong"],
+        sk_li_country: ["cid-li-country"],
+        sk_li_seatpace: ["cid-li-seatpace"],
+        CHANNELS_KEY: {
+            "cid-li-missingvar": "LinkedIn", "cid-li-unrendered": "LinkedIn",
+            "cid-li-notelong": "LinkedIn", "cid-li-country": "LinkedIn",
+            "cid-li-seatpace": "LinkedIn",
+        },
+        PERSON_CHANNEL_KEY: {
+            "p-li-missingvar": "LinkedIn", "p-li-unrendered": "LinkedIn",
+            "p-li-notelong": "LinkedIn", "p-li-country": "LinkedIn",
+            "p-li-seatpace": "LinkedIn",
+        },
+        LINKEDIN_PROVIDER_KEY: "unipile",
     }
 
-    d = Dispatcher(attio, inst, icp=_ICP)
+    d = Dispatcher(attio, inst, icp=_ICP, linkedin_provider=li_provider)
     report = d.execute(routing, write_run_report=False)
 
     check("dispatch run: never writes a report file", report["run_report"], None)
@@ -3702,16 +3940,21 @@ def test_ledger_dispatch_stations() -> None:
     check("dispatch: every reachable reason has a fixture", set(dr), expected_dispatch)
     for reason, ids in dr.items():
         check(f"dispatch: {reason} lands once", len(ids), 1)
-    check("dispatch: arrived", dispatch_stage["arrived"], 20)      # 14 real + 1 ghost + 5 new gate people
-    check("dispatch: passed", dispatch_stage["passed"], 17)
+    # 14 real + 1 ghost + 5 WP6b gate people + 6 WPU9 rows (p-heldunknown,
+    # the five p-li-* leads) = 26.
+    check("dispatch: arrived", dispatch_stage["arrived"], 26)
+    check("dispatch: passed", dispatch_stage["passed"], 23)
 
     route_stage = find_stage("route")
     rr = stopped_reasons(route_stage)
     check("route: every reason has a fixture", set(rr), set(REASONS["route"]))
     for reason, ids in rr.items():
         check(f"route: {reason} lands once", len(ids), 1)
-    check("route: arrived", route_stage["arrived"], 17)
-    check("route: passed", route_stage["passed"], 15)
+    check("route: arrived", route_stage["arrived"], 23)
+    # All 6 new WPU9 rows have a live, `ok` campaign for their own segment
+    # and channel, so all 6 pass route — the only two stops (p-unrouted,
+    # p-dead) are unchanged from before WPU9.
+    check("route: passed", route_stage["passed"], 21)
 
     preflight_stage = find_stage("preflight")
     pr = stopped_reasons(preflight_stage)
@@ -3755,9 +3998,19 @@ def test_ledger_dispatch_stations() -> None:
     # against it), and `preflight:do_not_contact` (channel-blind, but a
     # dedicated do_not_contact person is fixture weight this all-Email path
     # doesn't carry for anything else either) — need a routed LinkedIn
-    # channel to reach at all, which this shared, Email-only fixture never
-    # exercises. Their dedicated fixture is
+    # channel to reach at all. Their dedicated fixture is
     # `test_wpl2_preflight_codes_reachable`.
+    # WPU9 (2026-09-19): the other five LinkedIn/Unipile codes DO now reach
+    # through this path — `p-li-missingvar/-unrendered/-notelong/-country/
+    # -seatpace`, each its own segment routed to its own Unipile campaign
+    # (`li_provider`, `LINKEDIN_PROVIDER_KEY: "unipile"` in `routing`) —
+    # unlike the four WPL2 codes just above, which need no_seat/no-profile-
+    # url/do_not_contact facts this shared fixture carries no other weight
+    # for. `account_views` IS fetched on this path (unlike `test_preflight.
+    # _build_gate_fixture`'s batch 4, which leaves it `None` on purpose) —
+    # each new company is otherwise untouched by any enrollment, so
+    # `fetch_account_views` resolves it 'Available' and no account-state
+    # code outranks the one code each row exists to prove.
     expected_preflight = (set(REASONS["preflight"])
                           - {"preflight:email", "gate:lead_cap", "gate:catch_all_cap",
                              "gate:account_cap", "gate:slice_active", "preflight:account_cap",
@@ -3767,8 +4020,11 @@ def test_ledger_dispatch_stations() -> None:
     check("preflight: every reachable reason has a fixture", set(pr), expected_preflight)
     for reason, ids in pr.items():
         check(f"preflight: {reason} lands once", len(ids), 1)
-    check("preflight: arrived", preflight_stage["arrived"], 15)
-    check("preflight: passed", preflight_stage["passed"], 5)
+    # 15 original + 6 WPU9 rows (p-heldunknown passes preflight clean, the
+    # five p-li-* leads each stop under their own new code) = 21 arrived;
+    # only p-heldunknown of the six clears preflight, so passed grows by 1.
+    check("preflight: arrived", preflight_stage["arrived"], 21)
+    check("preflight: passed", preflight_stage["passed"], 6)
 
     push_stage = find_stage("push")
     pu = stopped_reasons(push_stage)
@@ -3779,7 +4035,9 @@ def test_ledger_dispatch_stations() -> None:
           set(REASONS["push"]) - {"dispatch:pilot_cap"})
     for reason, ids in pu.items():
         check(f"push: {reason} lands once", len(ids), 1)
-    check("push: arrived", push_stage["arrived"], 5)
+    # 5 original + 1 WPU9 row (p-heldunknown, the only one of the six new
+    # WPU9 rows to clear preflight and reach push) = 6.
+    check("push: arrived", push_stage["arrived"], 6)
     check("push: passed (the one clean route)", push_stage["passed"], 1)
 
     # The ledger is a second, itemised view of the exact same decisions —
@@ -3789,7 +4047,9 @@ def test_ledger_dispatch_stations() -> None:
            report["already_in_instantly"], report["exhausted_use_cases"],
            report["held_missing_variables"], report["already_enrolled"],
            report["routed"]),
-          (2, 9, 1, 1, 1, 1, 1))          # held_preflight: 4 original + 5 new gate:* codes
+          # held_preflight: 4 original + 5 WP6b gate:* codes + 5 WPU9
+          # LinkedIn/Unipile codes.
+          (2, 14, 1, 1, 1, 1, 1))
 
 
 def test_dispatch_required_variables() -> None:
