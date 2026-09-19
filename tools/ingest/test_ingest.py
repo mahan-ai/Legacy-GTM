@@ -40,6 +40,8 @@ if os.path.exists(os.path.join(os.path.dirname(__file__), 'test_preflight.py')):
 else:
     PREFLIGHT_TESTS, PREFLIGHT_FAILURES = (), []
 
+from .test_run_isolation import real_runs_snapshot
+
 FAILURES: list[str] = []
 
 # This unit's fixture file — one `clean` reason per row (docs in the test
@@ -5105,6 +5107,14 @@ def _run(fn) -> None:
 
 
 def main() -> int:
+    # Evidence guard: `_no_real_run_reports()` already redirects every
+    # `Dispatcher.execute()` report write below (including PREFLIGHT_TESTS'
+    # own, merged in here) into a tempdir. This is the belt-and-suspenders
+    # check that it actually worked — a future test added inside the block
+    # that bypasses the patched `write_report` (an explicit `directory=`
+    # pointed at the real path, say) fails loudly here instead of leaking a
+    # file next to committed run-report evidence (tools/CLAUDE.md).
+    _before_runs = real_runs_snapshot()
     with _no_real_run_reports():
         for fn in (test_linkedin, test_email, test_domain, test_name, test_enrich,
                    test_normalize, test_dispatch_assign, test_variables_and_segments,
@@ -5176,6 +5186,11 @@ def main() -> int:
     FAILURES.extend(LEDGER_FAILURES)
     FAILURES.extend(ACCOUNT_STATE_FAILURES)
     FAILURES.extend(PREFLIGHT_FAILURES)
+    _leaked = sorted(real_runs_snapshot() - _before_runs)
+    if _leaked:
+        FAILURES.append(
+            "a test in this suite wrote to the real tools/ingest/runs/ directory: "
+            f"{_leaked}")
     if FAILURES:
         print(f"{len(FAILURES)} FAILED\n")
         for f in FAILURES:

@@ -54,6 +54,7 @@ from .fleet import (
 )
 from .provider import Account, Campaign
 from .smartlead import SmartleadError, SmartleadProvider, to_account
+from .test_run_isolation import isolated_runs, real_runs_snapshot
 
 FAILURES: list[str] = []
 _REACHED_CODES: set[str] = set()
@@ -1683,8 +1684,19 @@ TESTS = (
 
 
 def main(argv: list[str] | None = None) -> int:
-    for fn in TESTS:
-        fn()
+    # Every writing test above already passes its own `directory=tmp`
+    # (`tempfile.TemporaryDirectory()`), so this suite writes nothing to
+    # the real `tools/ingest/runs/` today. `isolated_runs()` plus the guard
+    # below are defense-in-depth against a future case that forgets to.
+    _before_runs = real_runs_snapshot()
+    with isolated_runs():
+        for fn in TESTS:
+            fn()
+    _leaked = sorted(real_runs_snapshot() - _before_runs)
+    if _leaked:
+        FAILURES.append(
+            "a test in this suite wrote to the real tools/ingest/runs/ directory: "
+            f"{_leaked}")
 
     if FAILURES:
         print(f"{len(FAILURES)} FAILED\n")

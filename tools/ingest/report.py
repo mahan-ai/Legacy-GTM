@@ -73,9 +73,24 @@ def build_report(*, tool, label, ledger: Ledger, started: str, ended: str,
     }
 
 
+# Test seam, resolved at CALL time by `runs_dir()` below, never at import
+# time: `None` (every real CLI's actual state) reproduces the exact
+# `<repo>/tools/<tool>/runs` path computed from this file's own location.
+# A test suite swaps this module attribute to redirect EVERY report write —
+# in this process, across every caller, since it's one shared attribute —
+# into a throwaway tempdir for the duration of a `with` block (see
+# `test_run_isolation.isolated_runs()`), the same seam shape as
+# `tools/linkedin/test_probe.py`'s `contract.RUNS_DIR`. Nothing here changes
+# what gets written or its filename — only where.
+RUNS_DIR: str | None = None
+
+
 def runs_dir(tool: str) -> str:
-    """`<repo>/tools/<tool>/runs`. Never a scratchpad, never /tmp — run
-    reports are committed to the repo (decisions.md)."""
+    """`<repo>/tools/<tool>/runs` — or `<RUNS_DIR>/<tool>` when the `RUNS_DIR`
+    seam above has been set (tests only). Never a scratchpad, never /tmp —
+    real run reports are committed to the repo (decisions.md)."""
+    if RUNS_DIR is not None:
+        return os.path.join(RUNS_DIR, tool)
     repo_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     return os.path.join(repo_root, 'tools', tool, 'runs')
 

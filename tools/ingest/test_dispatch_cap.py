@@ -18,6 +18,7 @@ import sys
 from .dispatch import CHANNELS_KEY, PEOPLE_KEY, PERSON_CHANNEL_KEY, Dispatcher, segment_key
 from .test_ingest import (_ICP, _FakeAttio, _FakeHeyReach, _FakeInstantly, _campaign,
                           _company, _li_campaign, _person)
+from .test_run_isolation import isolated_runs, real_runs_snapshot
 
 FAILURES: list[str] = []
 
@@ -330,11 +331,23 @@ TESTS = (
 
 
 def main() -> int:
-    for fn in TESTS:
-        try:
-            fn()
-        except Exception as e:  # noqa: BLE001 - a raise here must still show as one failure
-            FAILURES.append(f"{fn.__name__} raised {e.__class__.__name__}: {e}")
+    # Every `execute()` call above already passes `write_run_report=False`,
+    # so this suite writes nothing today — `isolated_runs()` plus the guard
+    # below are defense-in-depth, so a future case added to this file
+    # without that flag fails loud here instead of leaking a real
+    # `tools/ingest/runs/<date>-dispatch[-N].json` file.
+    _before_runs = real_runs_snapshot()
+    with isolated_runs():
+        for fn in TESTS:
+            try:
+                fn()
+            except Exception as e:  # noqa: BLE001 - a raise here must still show as one failure
+                FAILURES.append(f"{fn.__name__} raised {e.__class__.__name__}: {e}")
+    _leaked = sorted(real_runs_snapshot() - _before_runs)
+    if _leaked:
+        FAILURES.append(
+            "a test in this suite wrote to the real tools/ingest/runs/ directory: "
+            f"{_leaked}")
     if FAILURES:
         print(f"{len(FAILURES)} FAILED\n")
         for f in FAILURES:
