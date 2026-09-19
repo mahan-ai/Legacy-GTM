@@ -1258,7 +1258,9 @@
         "tools/linkedin/convex/ops.ts",
         "tools/linkedin/runs/",
         "tools/linkedin/CLAUDE.md",
-        "tools/README.md"
+        "tools/README.md",
+        "tools/linkedin/convex/crons.ts",
+        "tools/linkedin/convex/crons.test.ts"
       ],
       "acceptance": [
         "cd /Users/lukaeric/.superset/projects/gtm-hub && ./tools/linkedin/deploy/deploy.sh --dev --smoke",
@@ -1283,7 +1285,8 @@
         "No cross-seat de-collision is measured or re-added; the Q20 lateness distribution is what would justify any coordination at all (review F14)",
         "The PRODUCTION deploy key never enters the .env this repo's tooling reads: it is a full-access admin credential that can read every message body and push code, so it lives in Luka's own shell or in CI, and packages use npx convex dev --once against fine-ladybug-452 (second-pass G13)",
         "Rotating ENGINE_FACADE_KEY is control:pause, set both sides, resume: the key is read per request, so a hot swap 401s every in-flight order and a 401 is on none of PRD 5.5's positively-classified non-delivery lists (second-pass G13)",
-        "Until WPU13 passes, a restored seat is reconciled and does NOT resume sending; the deploy script's restore helper refuses to release a pause on a restored deployment (round two F7)"
+        "Until WPU13 passes, a restored seat is reconciled and does NOT resume sending; the deploy script's restore helper refuses to release a pause on a restored deployment (round two F7)",
+        "Wire the standing-alert sweep (decisions 2026-09-19, WPU10 answers): a fifth cron in crons.ts every 10 minutes calling alerts.sweepStandingAlerts, inside the 8-job concurrency budget, with a test; the PRD's cron count is updated in the same package"
       ],
       "apply_allowed": "the dev deployment fine-ladybug-452 only",
       "estimate_days": 1.0
@@ -1548,6 +1551,44 @@
         "An ambiguous send is never retried automatically; the lane clears only on evidence (PRD F3)",
         "Every runs row balances: arrived = passed + stops.length; reasons come from the closed vocabularies in reasons.ts",
         "No network, no deployment; FakeUnipile only",
+        "Follow tools/linkedin/convex/_generated/ai/guidelines.md"
+      ],
+      "apply_allowed": false,
+      "estimate_days": 1.0
+    },
+    "WPU14": {
+      "wp": "WPU14",
+      "title": "Schema follow-ups deferred from WPU8/WPU10 (alertedAt, mirroredAt, mirror failure counter, suppression refresh counter, controlled accepts table)",
+      "process_files": [
+        "context/process/12-linkedin-engine-prd.md",
+        "context/process/decisions.md",
+        "tools/linkedin/convex/_generated/ai/guidelines.md"
+      ],
+      "depends_on": [
+        "WPU11",
+        "WPU13"
+      ],
+      "scope": "Backlog, outside the 2026-09-18 goal loop. Ground truth: decisions.md 2026-09-18 (wave 4a answers) and 2026-09-19 (WPU10 answers). Add to schema.ts, with codegen and tests: alertedAt on the rows alerts.ts raises from; mirroredAt written by attio.mirror on success and read by reconcile.repairMirrors' window select; a per-row mirror failure counter so five consecutive failures raise one Slack line and stop the row retrying; a time-indexed record (or counter) of suppression refreshes so the four F1 counters are computable; a controlledAccepts table replacing the committed JSON. Each change is a migration-safe additive field; no behaviour change outside the named readers.",
+      "files_allowed": [
+        "tools/linkedin/convex/schema.ts",
+        "tools/linkedin/convex/alerts.ts",
+        "tools/linkedin/convex/alerts.test.ts",
+        "tools/linkedin/convex/attio.ts",
+        "tools/linkedin/convex/attio.test.ts",
+        "tools/linkedin/convex/reconcile.ts",
+        "tools/linkedin/convex/reconcile.test.ts",
+        "tools/linkedin/convex/report.ts",
+        "tools/linkedin/convex/report.test.ts",
+        "tools/linkedin/convex/suppression.ts",
+        "tools/linkedin/convex/suppression.test.ts",
+        "tools/linkedin/convex/_generated/"
+      ],
+      "acceptance": [
+        "npx vitest run --config tools/linkedin/vitest.config.ts",
+        "cd /Users/lukaeric/.superset/projects/gtm-hub && npx tsc --noEmit -p tools/linkedin/convex/tsconfig.json"
+      ],
+      "constraints": [
+        "Additive fields only; schema validation stays on; codegen against the dev deployment only",
         "Follow tools/linkedin/convex/_generated/ai/guidelines.md"
       ],
       "apply_allowed": false,
