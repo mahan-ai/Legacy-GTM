@@ -4,7 +4,7 @@
 // self-references, same convention as events.test.ts's own
 // RECEIVE_REF/PROCESS_REF: `_generated/api.d.ts` has no `tick` entry yet.
 import { convexTest } from "convex-test";
-import { beforeEach, describe, expect, test, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { makeFunctionReference } from "convex/server";
 import schema from "./schema";
 import type { Id } from "./_generated/dataModel";
@@ -18,6 +18,21 @@ function newT() {
 type T = ReturnType<typeof newT>;
 
 const DAY = 86_400_000;
+
+// `runSlot` reads `Date.now()` once (tick.ts's own numbered step 1) and every
+// default fixture's seat/recipient run on America/New_York (`seatDoc`/
+// `enrollmentDoc` below). `sequence.sendableNow` intersects that instant
+// against SEAT_SANITY (timezones.ts: 07:00-23:00 SEAT-local), which is
+// narrower than the fixtures' own wide 00:00-23:59 campaign window — a real
+// run at, say, 09:00 Asia/Dubai lands at 01:00 America/New_York, outside
+// that range, and flips these tests to govern:no_window_today/
+// select:nothing_due/govern:window_unreadable depending only on the
+// machine's wall-clock time of day. Freeze to a fixed instant inside every
+// fixture's window instead: Tuesday 15:00 America/New_York (EDT). Only
+// `Date` is faked, never real timers — nothing in this file schedules
+// anything off a real `setTimeout` the way send.test.ts's jitter does, but
+// there is no reason to touch that surface either.
+const FIXED_NOW = Date.parse("2026-09-15T19:00:00.000Z"); // Tue 15:00 America/New_York
 
 const RUN_SLOT_REF = makeFunctionReference<
   "mutation",
@@ -174,6 +189,19 @@ async function countAll(t: T, table: "actionEvents" | "outbox" | "decisions" | "
 
 describe("tick.runSlot", () => {
   beforeEach(() => {
+    // Reset first (a prior test's own try/finally may have already done
+    // this, but never rely on that), then fake only `Date` at a fixed
+    // in-window instant — see FIXED_NOW's own comment above. Individual
+    // tests (e.g. "F5 named fixture") that need a DIFFERENT fixed instant
+    // still call `vi.useFakeTimers()`/`vi.setSystemTime()` themselves and
+    // restore with their own `finally { vi.useRealTimers(); }`, which simply
+    // overrides this default for the duration of that one test.
+    vi.useRealTimers();
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(FIXED_NOW);
+  });
+
+  afterEach(() => {
     vi.useRealTimers();
   });
 

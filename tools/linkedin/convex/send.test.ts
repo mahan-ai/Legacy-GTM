@@ -51,6 +51,26 @@ function newT(): T {
 
 const DAY = 86_400_000;
 
+// Every default fixture's seat AND recipient run on America/New_York
+// (`seatDoc`/`enrollmentDoc` below), and `beginSend`/`send.run` read
+// `Date.now()` directly (send.ts) rather than taking `now` as an argument.
+// `sequence.sendableNow` intersects that instant against SEAT_SANITY
+// (timezones.ts: 07:00-23:00 SEAT-local, not the wide 00:00-23:59 campaign
+// window the fixtures set) — so a real run at, say, 09:00 Asia/Dubai lands
+// at 01:00 America/New_York, outside that range, and flips these tests to
+// govern:no_window_today/select:nothing_due depending only on the machine's
+// wall-clock time of day. Freeze to a fixed instant inside every fixture's
+// window instead: Tuesday 15:00 America/New_York (EDT). Only `Date` is
+// faked — `setTimeout` stays real so the genuine 400-1500ms send jitter
+// (G10's own comment above) still ticks on the real clock. Also chosen
+// comfortably (5 days) BEFORE G10's own local `T` ("2026-09-21T00:05:00Z"):
+// G10's `seedBase` seeds suppression's `observedAt` off THIS instant before
+// G10 sets its own later system time, and control.ts's SUPPRESSION_MAX_AGE_MS
+// (15 min) needs that seed to read as stale once G10 checks it again at
+// T+20min — otherwise rule 11 (the window check) is reached with G10's own
+// `recipientTimezone: "UTC"`, which is not a valid IANA zone and throws.
+const FIXED_NOW = Date.parse("2026-09-15T19:00:00.000Z"); // Tue 15:00 America/New_York
+
 const RUN_REF = makeFunctionReference<"action", { eventId: Id<"actionEvents">; attemptId: string; fence: number }, null>("send:run");
 const BEGIN_SEND_REF = makeFunctionReference<
   "mutation",
@@ -287,6 +307,13 @@ async function seedBase(
 let fake: FakeUnipile;
 
 beforeEach(() => {
+  // Freeze the clock BEFORE anything else runs — every fixture builder
+  // below (`seatDoc`, `enrollmentDoc`, `dayPlanDoc`, …) calls `Date.now()`
+  // at seed time. `toFake: ["Date"]` only replaces `Date`; real timers
+  // (`setTimeout`) are untouched, so G10's own fake-timer upgrade and every
+  // test's real send jitter keep working exactly as before.
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(FIXED_NOW);
   // `env` is `process.env` under `_generated/server.ts` (typed readonly);
   // `Object.assign` sets it at runtime without fighting that typing or
   // needing `@types/node` in this package's tsconfig.
@@ -301,9 +328,13 @@ afterEach(async () => {
   // otherwise fire during the NEXT test, against ITS fetch stub. A no-op
   // "advance timers" callback is correct for the common (real-timer) case;
   // `finishAllScheduledFunctions` falls back to yielding through real
-  // timers on its own. `vi.runAllTimers` throws when fake timers were never
-  // installed (G10 is the one test in this file that installs them), so it
-  // is used only when `vi.isFakeTimers()` says they are active.
+  // timers on its own. Every test in this file now has SOME fake timer
+  // installed (this file's own `beforeEach` fakes `Date`; G10 upgrades to
+  // faking everything), so `vi.isFakeTimers()` is always true here —
+  // `vi.runAllTimers()` is still safe to call when only `Date` is faked: its
+  // own fake-timer queue is empty (real `setTimeout` was never hooked), so
+  // it no-ops instead of throwing, identical in effect to the old `() => {}`
+  // branch.
   const advanceTimers = vi.isFakeTimers() ? vi.runAllTimers : () => {};
   for (const t of activeTs) {
     try {
