@@ -29,7 +29,7 @@ from __future__ import annotations
 import json
 import re
 import sys
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date, datetime
 
 from . import account_state
@@ -1558,12 +1558,17 @@ def check_leads(provider=None, leads: list[Lead] | None = None, *, icp: dict,
     if gates is None:
         gates = Gates(today=date.today())
     if gates.lead_cap is None and provider.api_key:
+        # `dataclasses.replace`, never a bare `Gates(...)`: a fresh
+        # constructor call here would have to name every field by hand,
+        # and the one it forgot (`linkedin_provider_name`) silently reset
+        # to the dataclass default `'heyreach'` — disarming every WPU9
+        # LinkedIn gate for the rest of this call even when the caller's
+        # own `Gates` said `'unipile'` (found 2026-09-19; see
+        # test_check_leads_rebuild_preserves_linkedin_provider_name).
+        # `replace` carries every field the caller set forward untouched
+        # and changes only the one field this branch exists to fill in.
         incoming_email = sum(1 for l in leads if l.channel == "Email")
-        gates = Gates(today=gates.today, account_views=gates.account_views,
-                      lead_cap=fetch_lead_cap(provider, incoming=incoming_email),
-                      stale_days=gates.stale_days,
-                      catch_all_active=gates.catch_all_active,
-                      linkedin_active=gates.linkedin_active)
+        gates = replace(gates, lead_cap=fetch_lead_cap(provider, incoming=incoming_email))
     if not leads:
         return judge_batch([], icp=icp, membership=None, gates=gates)
     cap_failures: list[dict] = []

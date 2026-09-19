@@ -3793,21 +3793,7 @@ def test_ledger_dispatch_stations() -> None:
         {"cid-a": campaign("cid-a", "podcast-invite"),
          "cid-dead": campaign("cid-dead", "completed-campaign", status=3)},
         membership={"in@x5.example": {"cid-other"}}, dry_run=True,
-        hold_unknown={"held@x19.example"},
-        # WPU9: without a real `lead_cap`, `preflight.fetch_lead_cap`
-        # returns None (this fake has no `campaign_analytics`/`analytics`
-        # otherwise), and `preflight.check_leads` REBUILDS its own `Gates`
-        # whenever `gates.lead_cap is None` — a rebuild that does not carry
-        # `linkedin_provider_name` across, silently resetting it to the
-        # dataclass default `'heyreach'` and disarming every WPU9 gate this
-        # fixture exists to prove. `analytics=[]` gives `fetch_lead_cap` a
-        # real (non-None) answer up front, in `execute()`'s own `Gates(...)`
-        # construction, so `check_leads` never rebuilds it at all — the
-        # `linkedin_provider_name="unipile"` this run was given rides
-        # through untouched. Held is 0, so this changes nothing about
-        # `gate:lead_cap` (still unreachable on this shared fixture, as
-        # documented below).
-        analytics=[])
+        hold_unknown={"held@x19.example"})
 
     # WPU9: the five new LinkedIn/Unipile campaigns, one per new preflight
     # code, all `li/sales/...` (never a hook lane) so `preflight:hook`

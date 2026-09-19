@@ -690,6 +690,51 @@ def test_check_leads_strict_no_key_fails_all() -> None:
           [f for f in v2["failures"] if f["code"] == "lead_cap"], [])
 
 
+def test_check_leads_rebuild_preserves_linkedin_provider_name() -> None:
+    """Latent defect found 2026-09-19: whenever the caller's `Gates` arrives
+    with `lead_cap=None` (dispatch's own normal shape any time
+    `fetch_lead_cap` could not verify a real ceiling up front — no
+    analytics, no key, a transient read failure), `check_leads` used to
+    REBUILD its own bare `Gates(today=..., account_views=..., lead_cap=...,
+    stale_days=..., catch_all_active=..., linkedin_active=...)` rather than
+    carrying every caller-supplied field forward. That constructor call
+    named six of `Gates`' fields and left `linkedin_provider_name`
+    unmentioned, so the rebuilt `Gates` silently fell back to the dataclass
+    default `'heyreach'` — even though THIS gates object was built with
+    `linkedin_provider_name='unipile'`. Every WPU9 Unipile-only gate
+    (`judge_lead`'s country/no-brace/note-length checks) is wired to run
+    `if li_provider == 'unipile'` — so the reset disarmed all three for
+    every run that reached this rebuild path while actually routing through
+    Unipile, which is dispatch.execute()'s own everyday shape whenever
+    `fetch_lead_cap` cannot verify a real cap (see the workaround comment
+    this exact bug forced into test_ingest.py's `_UnknownOutcomeInstantly`
+    fixture, `analytics=[]`).
+
+    Proof: a LinkedIn lead with a non-US location (Ontario, CA) must be
+    refused `recipient_country` (PRD §2.3/§7.5, the ONLY timezone refusal) when
+    the run is routing through Unipile — REGARDLESS of whether `check_leads`
+    had to fetch `lead_cap` itself. On the broken rebuild this lead passes
+    clean, because the rebuilt `Gates` reads `linkedin_provider_name ==
+    'heyreach'` and `judge_lead` never even looks at the country."""
+    inst = _StubInstantly(analytics=[{"leads_count": 1}])
+    co = _company("co-fx-provider-reset")
+    lead = Lead(
+        person=_person("p-fx-provider-reset", email=None, company="co-fx-provider-reset",
+                       linkedin="https://www.linkedin.com/in/fx-reset",
+                       location=("Ontario", "CA")),
+        company=co, channel="LinkedIn")
+    # `lead_cap=None`: the exact shape `check_leads`' own `gates.lead_cap is
+    # None and provider.api_key` rebuild branch fires on.
+    gates = Gates(today=TODAY, linkedin_provider_name="unipile", lead_cap=None)
+    v = check_leads(inst, [lead], icp=_ICP, gates=gates)
+    codes = {f["code"] for f in v["failures"] if f["record_id"] == "p-fx-provider-reset"}
+    check("check_leads had to fetch lead_cap itself (proves the rebuild path ran)",
+          v["lead_cap"] is not None, True)
+    check("a CA-located LinkedIn lead must still be refused recipient_country "
+          "after check_leads rebuilds Gates internally",
+          "recipient_country" in codes, True)
+
+
 # ----------------------------------------------------------------- fetchers
 
 def test_fetch_account_views() -> None:
@@ -1854,6 +1899,7 @@ TESTS = (
     test_judge_batch_catch_all_cap,
     test_check_leads_builds_gates_and_fetches_cap,
     test_check_leads_strict_no_key_fails_all,
+    test_check_leads_rebuild_preserves_linkedin_provider_name,
     test_fetch_account_views,
     test_fetch_lead_cap,
     test_fleet_capacity,
