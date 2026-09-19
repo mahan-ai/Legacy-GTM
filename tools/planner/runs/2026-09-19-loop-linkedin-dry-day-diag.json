@@ -1,0 +1,320 @@
+{
+ "tool": "planner",
+ "run_id": "2026-09-19-loop-linkedin-dry-day-diag",
+ "label": "loop-linkedin-dry-day-diag",
+ "started": "2026-09-19T05:07:08Z",
+ "ended": "2026-09-19T05:13:07Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "batches",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "batch:1",
+     "reason": "loop:refill_incomplete",
+     "detail": "0/3 targeted account(s) reached 4 benched-emailable slices"
+    }
+   ],
+   "seconds": 357.085
+  },
+  {
+   "name": "lanes",
+   "arrived": 7,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "lane:Podcast",
+     "reason": "loop:cohort_done",
+     "detail": "0/100"
+    },
+    {
+     "id": "lane:Mentorship",
+     "reason": "loop:cohort_done",
+     "detail": "0/100"
+    },
+    {
+     "id": "lane:Sales",
+     "reason": "loop:cohort_done",
+     "detail": "0/250"
+    },
+    {
+     "id": "lane:Content advice",
+     "reason": "loop:cohort_done",
+     "detail": "0/50"
+    },
+    {
+     "id": "lane:Podcast LinkedIn",
+     "reason": "loop:cohort_done",
+     "detail": "0/8"
+    },
+    {
+     "id": "lane:Mentorship LinkedIn",
+     "reason": "loop:cohort_done",
+     "detail": "0/7"
+    },
+    {
+     "id": "lane:Content LinkedIn",
+     "reason": "loop:cohort_done",
+     "detail": "0/15"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 357.085,
+  "by_stage": {
+   "batches": 357.085,
+   "lanes": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "batches": [
+   {
+    "batch": 1,
+    "accounts_picked": 25,
+    "filled": 30,
+    "routed": 0,
+    "routed_new_people": 0,
+    "refill": {
+     "ran": true,
+     "accounts": [
+      "grandwelcome.com",
+      "tamresidential.com",
+      "specializedpropertymanagementdallas.com"
+     ],
+     "cost_usd": 0.0,
+     "people_rows": 0,
+     "ingested": null,
+     "notes": [
+      "dry run: refill capped at 5 of 3 domains \u2014 the finder bills the vendors even without --apply",
+      "missing: /Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-17-loop-linkedin-dry-day-diag-1-grandwelcome-com-people.csv",
+      "missing: /Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-17-loop-linkedin-dry-day-diag-1-tamresidential-com-people.csv",
+      "missing: /Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-17-loop-linkedin-dry-day-diag-1-specializedpropertymanagementdallas-com-people.csv",
+      "no finder CSV had a header; nothing concatenated",
+      "the finder found nobody new; skipping ingest"
+     ],
+     "targeted_accounts": 3,
+     "benched_before": {
+      "8f83c7be-cd13-4de8-afe4-6b561c0023f8": {
+       "name": "Grand Welcome",
+       "domain": "grandwelcome.com",
+       "benched_emailable": 13,
+       "distinct_slices": 0
+      },
+      "241294fd-cef8-4610-9765-c8a88af0687a": {
+       "name": "tamresidential.com",
+       "domain": "tamresidential.com",
+       "benched_emailable": 9,
+       "distinct_slices": 0
+      },
+      "25a6cc8b-a33d-43cd-b253-d6f7ca116644": {
+       "name": "Specialized Property Management Dallas",
+       "domain": "specializedpropertymanagementdallas.com",
+       "benched_emailable": 6,
+       "distinct_slices": 0
+      }
+     },
+     "benched_before_sum": 28,
+     "benched_after": {
+      "8f83c7be-cd13-4de8-afe4-6b561c0023f8": {
+       "name": "Grand Welcome",
+       "domain": "grandwelcome.com",
+       "benched_emailable": 13,
+       "distinct_slices": 0,
+       "found_in_replan": true
+      },
+      "241294fd-cef8-4610-9765-c8a88af0687a": {
+       "name": "tamresidential.com",
+       "domain": "tamresidential.com",
+       "benched_emailable": 9,
+       "distinct_slices": 0,
+       "found_in_replan": true
+      },
+      "25a6cc8b-a33d-43cd-b253-d6f7ca116644": {
+       "name": "Specialized Property Management Dallas",
+       "domain": "specializedpropertymanagementdallas.com",
+       "benched_emailable": 6,
+       "distinct_slices": 0,
+       "found_in_replan": true
+      }
+     },
+     "benched_after_sum": 28,
+     "reached_4": 0,
+     "csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-09-17-loop-linkedin-dry-day-diag-1-people.csv"
+    },
+    "dispatch": {
+     "routed": 0,
+     "pushed": 0,
+     "held_preflight": 0,
+     "held_missing_variables": 0,
+     "already_in_instantly": 0,
+     "failed": 0
+    },
+    "dispatch_by_campaign": {},
+    "executed_new_by_lane": {},
+    "executed_by_lane_cross_check": {},
+    "lanes": {
+     "Email:podcast": {
+      "lane": "podcast",
+      "channel": "Email",
+      "planned": 100,
+      "executed": 0,
+      "source": "sheet+carry"
+     },
+     "Email:mentorship": {
+      "lane": "mentorship",
+      "channel": "Email",
+      "planned": 100,
+      "executed": 0,
+      "source": "sheet+carry"
+     },
+     "Email:sales": {
+      "lane": "sales",
+      "channel": "Email",
+      "planned": 250,
+      "executed": 0,
+      "source": "sheet+carry"
+     },
+     "Email:content": {
+      "lane": "content",
+      "channel": "Email",
+      "planned": 50,
+      "executed": 0,
+      "source": "sheet+carry"
+     },
+     "LinkedIn:podcast": {
+      "lane": "podcast",
+      "channel": "LinkedIn",
+      "planned": 8,
+      "executed": 0,
+      "source": "sheet+carry"
+     },
+     "LinkedIn:mentorship": {
+      "lane": "mentorship",
+      "channel": "LinkedIn",
+      "planned": 7,
+      "executed": 0,
+      "source": "sheet+carry"
+     },
+     "LinkedIn:content": {
+      "lane": "content",
+      "channel": "LinkedIn",
+      "planned": 15,
+      "executed": 0,
+      "source": "sheet+carry"
+     }
+    },
+    "reports": [
+     "/Users/lukaeric/.superset/projects/gtm-hub/tools/planner/runs/2026-09-17-loop-linkedin-dry-day-diag/batch-1/dry/2026-09-19-loop-linkedin-dry-day-diag-1-dry.json",
+     "/Users/lukaeric/.superset/projects/gtm-hub/tools/planner/runs/2026-09-17-loop-linkedin-dry-day-diag/batch-1/refilled/2026-09-19-loop-linkedin-dry-day-diag-1-refilled.json",
+     "/Users/lukaeric/.superset/projects/gtm-hub/tools/ingest/runs/2026-09-19-loop-linkedin-dry-day-diag-1.json"
+    ],
+    "stop": null,
+    "detail": "",
+    "warnings": []
+   }
+  ],
+  "batches_run": 1,
+  "max_batches": 1,
+  "cohort_path": "tools/planner/runs/2026-09-15-cohort.txt",
+  "stop_cause": "cohort_done",
+  "stop_detail": "",
+  "kpi": [
+   {
+    "lane": "podcast",
+    "label": "Podcast",
+    "planned": 100,
+    "executed": 0,
+    "source": "sheet+carry",
+    "met": false
+   },
+   {
+    "lane": "mentorship",
+    "label": "Mentorship",
+    "planned": 100,
+    "executed": 0,
+    "source": "sheet+carry",
+    "met": false
+   },
+   {
+    "lane": "sales",
+    "label": "Sales",
+    "planned": 250,
+    "executed": 0,
+    "source": "sheet+carry",
+    "met": false
+   },
+   {
+    "lane": "content",
+    "label": "Content advice",
+    "planned": 50,
+    "executed": 0,
+    "source": "sheet+carry",
+    "met": false
+   },
+   {
+    "lane": "podcast",
+    "label": "Podcast LinkedIn",
+    "planned": 8,
+    "executed": 0,
+    "source": "sheet+carry",
+    "met": false
+   },
+   {
+    "lane": "mentorship",
+    "label": "Mentorship LinkedIn",
+    "planned": 7,
+    "executed": 0,
+    "source": "sheet+carry",
+    "met": false
+   },
+   {
+    "lane": "content",
+    "label": "Content LinkedIn",
+    "planned": 15,
+    "executed": 0,
+    "source": "sheet+carry",
+    "met": false
+   }
+  ],
+  "notes": [
+   "batch 1: 038430df-6138-4265-af43-0c3fcf27135b",
+   "batch 1: 09df60bc-3589-4cb1-b0a8-e4a11c54527a",
+   "batch 1: 0aaa1f46-4dd4-4708-9db9-00447f34966f",
+   "batch 1: 0f3e5bd9-3ae3-4263-a8d7-cda2703e44ac",
+   "batch 1: 11e0ec13-8534-4ff3-a3f2-7574c9194928",
+   "batch 1: 1b2c8b6b-a9de-42fe-9cae-271fb8779d03",
+   "batch 1: 2269cadf-db9d-4e20-9c0b-3d1c3a1cde88",
+   "batch 1: 279c9875-2501-41bd-938e-2fec8a1b4b7f",
+   "batch 1: 2b90ff1f-b34a-4323-b9cb-dbf1247d6e43",
+   "batch 1: 2d65fcf5-21d6-438c-8d39-9e33ad244d43",
+   "batch 1: 30383069-f3f8-4c03-8004-1a376190c224",
+   "batch 1: 3e384226-ba72-4c59-9152-8aaf6009819a",
+   "batch 1: 463b5281-7512-4d59-afe4-993c2c5726c2",
+   "batch 1: 52f2ea71-901f-4aa3-b753-cfd92e305ab0",
+   "batch 1: 54d85bf2-b666-428a-9170-3b335b98125c",
+   "batch 1: 55083bc0-a739-478a-af0f-a12b70ca61a4",
+   "batch 1: 62743e76-a9d3-48e6-bac7-dfd930df83c3",
+   "batch 1: 7250cb75-0f79-42e9-b7a7-022146f7183a",
+   "batch 1: 726ca8f6-5e06-4fb0-bdd6-488b317bbf95",
+   "batch 1: 7905f326-0025-4344-bd0d-57a3f306f3ec",
+   "batch 1: 7e1864df-fb5f-4b99-b2b6-01f3d0d7f973",
+   "batch 1: 7e7c6130-0dec-4ce8-940d-0f98aee8cd02",
+   "batch 1: 8fae2a3a-bf39-4f70-b514-b0d71be8928a",
+   "batch 1: ae81a59d-6c22-40d0-a58a-02fd595c3bc2",
+   "batch 1: b5e9efb2-baa1-4a05-85c2-9a5b40f48e88",
+   "batch 1: cded0328-19d8-4a90-af6d-b7f14c817d12",
+   "batch 1: d3460f74-cbaf-4149-9c9a-b8839e3f7812",
+   "batch 1: e7894459-bbab-4d52-b685-c044b18a0c0f"
+  ],
+  "artifacts_dir": "/Users/lukaeric/.superset/projects/gtm-hub/tools/planner/runs/2026-09-17-loop-linkedin-dry-day-diag"
+ }
+}

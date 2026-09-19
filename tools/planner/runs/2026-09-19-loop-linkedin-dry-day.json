@@ -1,0 +1,49 @@
+{
+ "tool": "planner",
+ "run_id": "2026-09-19-loop-linkedin-dry-day",
+ "label": "loop-linkedin-dry-day",
+ "started": "2026-09-19T05:05:33Z",
+ "ended": "2026-09-19T05:05:44Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "batches",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "lanes",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "batches": 0.0,
+   "lanes": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "batches": [],
+  "batches_run": 0,
+  "max_batches": 1,
+  "cohort_path": "tools/planner/runs/2026-09-15-cohort.txt",
+  "stop_cause": "no_demand",
+  "stop_detail": "",
+  "kpi": [],
+  "notes": [
+   "no lane has demand today: nothing to run"
+  ],
+  "artifacts_dir": "/Users/lukaeric/.superset/projects/gtm-hub/tools/planner/runs/2026-09-19-loop-linkedin-dry-day"
+ }
+}

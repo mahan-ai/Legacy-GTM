@@ -191,7 +191,7 @@ made to guess the three missing secrets or bypass `deploy.sh`'s gate.
 `python3 -m tools.linkedin.test_daily` passes (10 checks, offline). Full
 account: `tools/linkedin/runs/2026-09-19-wpu11-rerun-2.md`.
 
-Status 2026-09-19 (WPU11 U4): **blocked before any real deploy.** Pre-flight
+Status 2026-09-19 09:17: built and green through WPU11 (1049 vitest across 26 files, tsc clean, Python suites green); running on the dev deployment fine-ladybug-452 (105 functions, four crons, smoke and probes green, one webhook registered, envelope still unpinned); WPU10b dry day parked on setup items, WPU13 restore rehearsal parked on the usage budget; nothing on production; stage 0 not started. Hand-off: context/process/loop-ledger.md 2026-09-19.
 found 3 of the 6 PRD §3.7 variables absent from `.env`
 (`UNIPILE_WEBHOOK_SECRET`, `ENGINE_FACADE_KEY`, `SLACK_WEBHOOK_URL`), so per
 the unit's own instruction the run stopped and executed only the steps that

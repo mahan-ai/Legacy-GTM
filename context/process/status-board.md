@@ -134,4 +134,6 @@ of any kind goes there again (`decisions.md`, rule 12).
 | Roll-up and Slack, daily artefact, withdrawn mirror | Built | WPU10, 150 tests |
 | Deploy tooling (deploy.sh, smoke skeleton, race probes) | Built | WPU11a, 29 assertions; nothing deployed yet |
 | Deployed to the dev deployment with smoke, race and lateness probes, one webhook | Built | WPU11; 105 functions; webhook envelope still unpinned |
-| Whole-loop dry day, restore rehearsal, canary | Designed | WPU10b, WPU13, WPU12 |
+| Whole-loop dry day | Parked | WPU10b: mechanics proven dry; sheet demand, campaign ids and test_dry_day.py outstanding |
+| Restore rehearsal | Parked | WPU13, usage budget |
+| Canary (stage 0 then stage 1) | Designed | WPU12; after WPU10b resume and Luka's go |

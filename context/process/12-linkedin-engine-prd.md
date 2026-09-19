@@ -4,7 +4,7 @@
 1.3** was the second external review (2026-09-17, section 14). Section 13 lists the second pass
 and what is still open for Luka. **Version 1.1** applied the first architect review (section 12).
 
-**Status:** design, nothing built. **Scope:** internal only, Nairon's own seats, for Luka's
+**Status (2026-09-19 09:17):** built through WPU11 and running on the dev deployment fine-ladybug-452 (105 functions, four crons, smoke and race probes green, 1049 vitest, Python suites green); live contract validated on the throwaway seat (WPU3b runs 30 and 32); WPU10b dry day partially executed and parked on setup items; WPU13 restore rehearsal parked on the usage budget; stage 0 not started. Record: `context/process/loop-ledger.md` hand-off of 2026-09-19. **Scope:** internal only, Nairon's own seats, for Luka's
 network building. Nothing here is commercialised (`decisions.md`, 2026-09-17 13:58).
 **Provider today:** HeyReach stays in production until the canary passes (same entry).
 **Component research:** `context/research/linkedin-engine/01` to `08`, plus
