@@ -1260,7 +1260,8 @@
         "tools/linkedin/CLAUDE.md",
         "tools/README.md",
         "tools/linkedin/convex/crons.ts",
-        "tools/linkedin/convex/crons.test.ts"
+        "tools/linkedin/convex/crons.test.ts",
+        "tools/linkedin/convex/ops.test.ts"
       ],
       "acceptance": [
         "cd /Users/lukaeric/.superset/projects/gtm-hub && ./tools/linkedin/deploy/deploy.sh --dev --smoke",
@@ -1286,7 +1287,7 @@
         "The PRODUCTION deploy key never enters the .env this repo's tooling reads: it is a full-access admin credential that can read every message body and push code, so it lives in Luka's own shell or in CI, and packages use npx convex dev --once against fine-ladybug-452 (second-pass G13)",
         "Rotating ENGINE_FACADE_KEY is control:pause, set both sides, resume: the key is read per request, so a hot swap 401s every in-flight order and a 401 is on none of PRD 5.5's positively-classified non-delivery lists (second-pass G13)",
         "Until WPU13 passes, a restored seat is reconciled and does NOT resume sending; the deploy script's restore helper refuses to release a pause on a restored deployment (round two F7)",
-        "Wire the standing-alert sweep (decisions 2026-09-19, WPU10 answers): a fifth cron in crons.ts every 10 minutes calling alerts.sweepStandingAlerts, inside the 8-job concurrency budget, with a test; the PRD's cron count is updated in the same package"
+        "Four crons stand (decisions 2026-09-19 07:4x): the standing-alert sweep runs inline in the 30-minute poll pass; no fifth cron"
       ],
       "apply_allowed": "the dev deployment fine-ladybug-452 only",
       "estimate_days": 1.0
