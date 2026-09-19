@@ -353,6 +353,13 @@ describe("transitionFor", () => {
     expect(transitionFor({ detected: "accepted" })).toBe("accepted");
     expect(transitionFor({ detected: "replied" })).toBe("replied");
   });
+  // WPU10 U4 (2026-09-19): closes the WPU4f open issue — poll.ts's
+  // machine-withdrawn disappearance branch schedules `mirrorEvent` with
+  // `transition: "withdrawn"`, and this detection-side check is what makes
+  // that job resolve to a real transition instead of falling through.
+  test("detected withdrawn -> withdrawn", () => {
+    expect(transitionFor({ detected: "withdrawn" })).toBe("withdrawn");
+  });
   test("endedAt + completed_no_reply -> completed", () => {
     expect(transitionFor({ endedAt: FIXED_NOW, terminalOutcome: "completed_no_reply" })).toBe("completed");
   });
@@ -687,6 +694,55 @@ describe("mirrorEvent — detection-path transitions", () => {
     const enrollPut = puts.find((r) => r.path === "/objects/campaign_enrollments/records/enr-attio-1");
     expect(enrollPut?.body.data.values.last_contacted).toBe(todayIso(FIXED_NOW));
     void personId;
+  });
+
+  // WPU10 U4 (2026-09-19): closes the WPU4f open issue recorded in this
+  // file's own header — poll.ts's machine-withdrawn branch now schedules
+  // this action with `transition: "withdrawn"`; before this unit, that job
+  // fell through `transitionFor` to `null` and logged `no_transition`.
+  test("withdrawn: runs the §8.1 mirror plan and never logs no_transition", async () => {
+    const t = newT();
+    const { enrollmentId, campaignId } = await seedBase(t);
+    const fake = makeFakeAttio({
+      campaign_enrollments: [enrollmentRow("enr-attio-1", { campaign_name: campaignId })],
+      people: [attioRow("attio-person-1", {})],
+    });
+    install(fake);
+    const logSpy = vi.spyOn(console, "log");
+
+    await t.action(MIRROR_EVENT_REF, {
+      providerEventId: "unipile-invited-user-1",
+      enrollmentId,
+      transition: "withdrawn",
+      occurredAt: FIXED_NOW,
+    });
+
+    // Never the no_transition skip line this job used to log before U4.
+    const noTransitionLines = logSpy.mock.calls
+      .map((args) => String(args[0]))
+      .filter((line) => line.includes("no_transition"));
+    expect(noTransitionLines).toHaveLength(0);
+
+    // §8.1's withdrawn row, produced end to end: D6's rule (withdrawal
+    // rides in step_reached; there is no "Withdrawn" outcome value) and the
+    // activity type/direction §8.1 names for it — nothing else.
+    const creates = fake.requests.filter((r) => r.method === "POST" && /\/records$/.test(r.path));
+    expect(creates).toHaveLength(1);
+    expect(creates[0].body.data.values.event_type).toBe("connection_request_withdrawn");
+    expect(creates[0].body.data.values.direction).toBe("Outbound");
+    expect(creates[0].body.data.values.provider_event_id).toBe("unipile-invited-user-1");
+
+    const enrollPut = fake.requests.find(
+      (r) => r.method === "PUT" && r.path === "/objects/campaign_enrollments/records/enr-attio-1",
+    );
+    expect(enrollPut?.body.data.values).toEqual({
+      outcome: "Completed - no reply",
+      step_reached: "invite_withdrawn",
+    });
+    // person/company: {} by design (see attioWrites's own "withdrawn" case)
+    // — no PUT to either object.
+    expect(fake.requests.some((r) => r.method === "PUT" && r.path.startsWith("/objects/people/"))).toBe(false);
+    expect(fake.requests.some((r) => r.method === "PUT" && r.path.startsWith("/objects/companies/"))).toBe(false);
   });
 
   test("replied: replies increments off the CURRENT Attio value, only every_message_reply_received", async () => {

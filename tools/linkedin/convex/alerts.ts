@@ -1,0 +1,719 @@
+// convex/alerts.ts — WPU10 unit U2: one-attempt Slack alerts, recorded as an
+// alert run.
+//
+// Ground truth: PRD §3.8's Slack row and its "Why the Slack alert's repair
+// sweep is gone (S31)" paragraph; PRD §9.4 (the five incident texts); PRD
+// §4.7 (the seven seat alerts, reused via seats.ts's `evaluateSeatAlerts`
+// rather than re-derived here); research note 08 §7.3/§7.5 (Convex has no
+// native alerting; log streaming and Sentry are Professional-plan features
+// we are not buying); `tools/CLAUDE.md`'s ledger law (a run is a `runs`
+// document, never a log line).
+//
+// ===========================================================================
+// A. THE TWO ENTRY POINTS, and why `slack`'s signature is frozen.
+// ===========================================================================
+// `send.ts` (line 100) and `attio.ts` (line ~175-179) ALREADY declare and
+// schedule:
+//
+//   makeFunctionReference<"action", { eventId: Id<"actionEvents">; kind: string }, null>("alerts:slack")
+//
+// Neither file is in this package's allowed list, so `slack` below is
+// EXACTLY that shape, name and module path — renaming or reshaping it
+// breaks two live call sites (send.ts's penalty/indeterminate branches,
+// attio.ts's mirror-failure branch). `slack` loads the actionEvent through
+// an internalQuery IN THIS FILE (`loadEventFacts`) because an action has no
+// `ctx.db`, builds the render facts, and delegates to the shared
+// render/post/record body every entry point shares.
+//
+// `raise` is the general entry point: an unbalanced ledger, a stuck row and
+// a two-seat incident have no `actionEvents._id` to attach — this is
+// exactly attio.ts's own open issue 2, and `raise` is its answer. U1's
+// `report.ts` schedules `alerts:raise` by wire name with
+// `{kind: "ledger_unbalanced", at, detail}`.
+//
+// `_generated/api.d.ts` is committed and lists no `alerts` module yet (this
+// file is brand new) — exactly like attio.ts's own SLACK_ALERT and
+// LOAD_TRANSITION_REF, every call into this file's own internalQuery/
+// internalMutation below goes through a local `makeFunctionReference` by
+// wire name, never `internal.alerts.*`.
+//
+// ===========================================================================
+// B. THE CLOSED ALERT VOCABULARY — module-local, NOT a ledger reason list.
+// ===========================================================================
+// Nothing here goes into `reasons.ts`: that file is the closed STAGE stop/
+// flag vocabulary for the `select`/`govern`/`send`/`record` ledger, and an
+// alert is not a stage (see E below). `penalty`, `indeterminate` and
+// `attio_mirror_failed` are in ALERT_KINDS because send.ts and attio.ts
+// ALREADY pass exactly those strings today — dropping one makes a live call
+// site throw at `recordAlert`'s validator (it wouldn't; but it would defeat
+// the point of a closed vocabulary if a live literal weren't a member of
+// it). An unknown kind is NOT an error: `renderAlert` renders a generic
+// line for it and `slack`/`raise` record it — an alert that refuses to fire
+// is worse than an ugly one.
+//
+// ===========================================================================
+// E. THE DURABLE OUTCOME RECORD, and the design call this file must not
+//    re-litigate.
+// ===========================================================================
+// Second-pass S31 says the outcome is recorded as `alertedAt` on the row
+// that raised it. THE SCHEMA HAS NO `alertedAt` FIELD on `seats`, `outbox`,
+// `enrollments` or `actionEvents` — schema validation is on, and schema.ts
+// is NOT in this package's allowed file list. So this file does not patch a
+// field that does not exist and does not invent one. Instead every attempt
+// is recorded as ONE `runs` document — the ledger law's own answer ("the
+// per-run ledger is a runs document, never a log line", tools/CLAUDE.md).
+// `applied === false` on that document is what U1's daily roll-up surfaces
+// as "alerts raised with no alertedAt" (S31). `stages: []` is deliberate:
+// an alert is not a ledger stage, and inventing one would smuggle a name
+// outside reasons.ts's closed stage vocabulary into the runs table; an
+// empty array folds to nothing in the roll-up and is vacuously balanced.
+//
+// ===========================================================================
+// OPEN ISSUES, named rather than guessed (attio.ts's own header does the
+// same):
+// ===========================================================================
+//   1. ADDING A REAL `alertedAt` FIELD is a schema.ts change outside this
+//      package's allowed files (see E above). The `runs` document is the
+//      full, load-bearing substitute, not a stopgap.
+//   2. RESOLVED (2026-09-19, review fix): nothing scheduled the standing
+//      conditions and crons.ts is fixed by WPU2 at four crons, outside this
+//      package's allowed list. Folded into the existing "poll unipile"
+//      cron instead of widening the file list: `runStandingAlertsSweep` is
+//      now a plain exported function (F below) that poll.ts's `run` action
+//      calls directly, inline, once per full poll cycle — no new scheduled
+//      job, no crons.ts change. `sweepStandingAlerts` itself stays an
+//      addressable action for a future fifth cron.
+//   3. `raise`'s ARGS SHAPE IS FIXED BY THE UNIT SPEC (kind, at, seatId?,
+//      outboxId?, enrollmentId?, actionEventId?, runId?, detail?) and
+//      cannot carry the richer named facts four of §9.4's five texts need
+//      (checkpoint_type, code, pct, n, signal, seat_a, seat_b, step,
+//      next_n). `raise` therefore renders best-effort from seatId/time
+//      alone; a kind that needs those richer facts renders with
+//      `renderAlert`'s "unknown" fallback for the missing fields rather
+//      than crashing. Today's only `raise` caller (U1's `report.ts`, kind
+//      `ledger_unbalanced`) uses the generic template and is unaffected.
+//      `slack` and `sweepStandingAlerts` build richer facts because they
+//      load real rows through their own internalQueries.
+//   4. `recordAlert`'s inserted document needs `seatId` "when known" (E's
+//      own wording) but the unit spec's literal args list for it is
+//      `{kind, at, rowId, delivered, detail}` — no `seatId`. There is no
+//      other way for the caller to supply it, so `seatId` is added as an
+//      additional OPTIONAL arg. `detail` is accepted but deliberately never
+//      written into the `runs` document (the schema has no field for it,
+//      and it is exactly the field a caller might carry a webhook URL or a
+//      credential in — the simplest guarantee against ever persisting one
+//      is to never persist `detail` at all, for any kind).
+//   5. `sweepStandingAlerts`' day-cap-hit detection reads `dayPlans` and
+//      `slots` (owned by WPU1/WPU4, not this unit) read-only: a seat's cap
+//      is "hit" when its latest non-superseded day plan for today has zero
+//      `open` slots left, and `capHitAt` is the latest `consumedAt` among
+//      them. If either table's shape drifts under this file, the read
+//      degrades to "no day-cap conditions found" rather than throwing —
+//      documented here, not silently assumed correct.
+
+import { v } from "convex/values";
+import { makeFunctionReference } from "convex/server";
+import { internalAction, internalMutation, internalQuery, env } from "./_generated/server";
+import type { ActionCtx, QueryCtx } from "./_generated/server";
+import type { Doc, Id } from "./_generated/dataModel";
+import schema from "./schema";
+import { localDateKey, zonedFields } from "./timezones";
+import { SENDING_SWEEP_AGE_MS } from "./sequence";
+import { evaluateSeatAlerts } from "./seats";
+
+// ---------------------------------------------------------------------------
+// Bounded-read caps (guidelines.md: withIndex + .take(CAP), never .collect()).
+// ---------------------------------------------------------------------------
+export const ALERTS_SEAT_SCAN_CAP = 50;
+export const ALERTS_OUTBOX_SCAN_CAP = 200;
+export const ALERTS_ENROLLMENT_SCAN_CAP = 200;
+export const ALERTS_DAY_PLAN_SCAN_CAP = 5;
+export const ALERTS_SLOT_SCAN_CAP = 50;
+
+// ===========================================================================
+// B. THE CLOSED ALERT VOCABULARY
+// ===========================================================================
+
+export const ALERT_KINDS = [
+  "accept_rate_collapse",
+  "attio_mirror_failed",
+  "checkpoint_or_rate_signal",
+  "day_cap_early",
+  "indeterminate",
+  "ledger_unbalanced",
+  "penalty",
+  "ramp_step_passed",
+  "row_needs_human",
+  "row_stuck_sending",
+  "run_raised",
+  "seat_blocked_uncertain",
+  "seat_disconnected",
+  "seat_errored",
+  "two_seat_incident",
+] as const;
+
+export type AlertKind = (typeof ALERT_KINDS)[number];
+
+// Aligned with seats.ts's own ALERT_META where the two vocabularies
+// overlap (seat_disconnected/seat_errored/checkpoint_or_rate_signal/
+// accept_rate_collapse); the rest have no seats.ts counterpart (they are
+// row- or run-level, not seat-level) and are assigned from PRD §3.8/§4.7's
+// own urgency language.
+export const ALERT_SEVERITY: Record<AlertKind, "page" | "notify" | "escalate"> = {
+  accept_rate_collapse: "notify", // seats.ts ALERT_META["alert:accept_rate_floor"] = notify
+  attio_mirror_failed: "notify", // PRD §3.8: five consecutive failures raise one line; not a page
+  checkpoint_or_rate_signal: "page", // seats.ts ALERT_META["alert:checkpoint_outside_connect"] = page
+  day_cap_early: "notify", // an anomaly worth same-day attention, not a halt
+  indeterminate: "page", // a charged, uncertain send blocks the seat's one write lane
+  ledger_unbalanced: "escalate", // a ledger-law violation surfaced by the daily report, not a live hazard
+  penalty: "notify", // informational: a penalty charge already happened
+  ramp_step_passed: "notify", // a deliberate positive signal, not an incident
+  row_needs_human: "notify", // a specific stuck row, same-day review
+  row_stuck_sending: "page", // a crashed in-flight send, same urgency as a checkpoint
+  run_raised: "notify", // the generic bucket for a raise() with no more specific kind
+  seat_blocked_uncertain: "page", // the seat's one write lane is stuck until reconciled
+  seat_disconnected: "page", // seats.ts ALERT_META["alert:seat_disconnected"] = page
+  seat_errored: "notify", // seats.ts ALERT_META["alert:seat_errored_proxy"] = notify
+  two_seat_incident: "page", // §9.5's all-seats halt: the highest urgency in the vocabulary
+};
+
+// ===========================================================================
+// C. renderAlert — PURE. No ctx, no clock, no fetch.
+// ===========================================================================
+
+export type AlertFacts = {
+  rowId?: string;
+  seatName?: string;
+  checkpointType?: string;
+  code?: string;
+  time?: string;
+  pct?: number;
+  n?: number;
+  signal?: string;
+  seatA?: string;
+  seatB?: string;
+  step?: string;
+  nextN?: number;
+  status?: "disconnected" | "errored" | "degraded";
+  owner?: "Luka" | "Mahan";
+  // Free text a caller (raise()'s own `detail` argument, in particular) may
+  // carry. renderAlert NEVER reads this field, for ANY kind, including the
+  // "unknown kind" fallback below — it is exactly the field that might
+  // carry a URL, a hosted-auth link, a webhook URL or an API key, and the
+  // simplest guarantee against ever rendering one into a Slack message is
+  // that this function never looks at it at all.
+  detail?: string;
+};
+
+function f(value: string | number | undefined, fallback = "unknown"): string {
+  return value === undefined ? fallback : String(value);
+}
+
+/** PRD §9.4's five texts, verbatim, with placeholders filled from `facts`.
+ * Every other kind — closed-vocabulary or not — renders a generic line
+ * rather than throwing (unit instruction B: an alert that refuses to fire
+ * is worse than an ugly one). */
+export function renderAlert(kind: string, facts: AlertFacts): string {
+  switch (kind) {
+    case "checkpoint_or_rate_signal":
+      return (
+        `:rotating_light: LinkedIn engine, seat \`${f(facts.seatName)}\` hit a checkpoint ` +
+        `(\`${f(facts.checkpointType)}\`) / rate signal (\`${f(facts.code)}\`) at \`${f(facts.time)}\`. ` +
+        `Sending on this seat is halted automatically, no retry attempted. <@Luka> / <@Mahan>: open ` +
+        `LinkedIn directly on this account, screenshot whatever it shows, and reply here with what you ` +
+        `see. Do not reconnect the seat in Unipile until this thread is closed.`
+      );
+
+    // §9.4's "Account disconnected or errored" text covers BOTH cases —
+    // these are that one text's two cases, not two separate texts (unit
+    // instruction C).
+    case "seat_disconnected":
+    case "seat_errored": {
+      const status = facts.status ?? (kind === "seat_disconnected" ? "disconnected" : "errored");
+      return (
+        `:warning: LinkedIn engine, seat \`${f(facts.seatName)}\` status flipped to \`${status}\` at ` +
+        `\`${f(facts.time)}\`. Halted automatically. This can be a checkpoint gone unanswered, a proxy ` +
+        `failure, or LinkedIn revoking the session. <@${facts.owner ?? "Luka"}>: check the LinkedIn app ` +
+        `for a banner before doing anything else.`
+      );
+    }
+
+    case "accept_rate_collapse":
+      // The PRD text itself reuses `<n>` for both the invitation
+      // denominator and the halved daily cap — rendered verbatim, so both
+      // spots read from the same `facts.n`.
+      return (
+        `:chart_with_downwards_trend: LinkedIn engine, seat \`${f(facts.seatName)}\`'s rolling 30-day ` +
+        `accept rate is \`${f(facts.pct)}\`% over \`${f(facts.n)}\` invitations, under the 20% floor. ` +
+        `Ramp frozen and tomorrow's drawn cap halved to \`${f(facts.n)}\`/day until it recovers (§2.3). ` +
+        `This does not halt sending by itself, but two consecutive weeks under 20% escalates, and under ` +
+        `15% the seat halts automatically.`
+      );
+
+    case "two_seat_incident":
+      return (
+        `:sos: LinkedIn engine, the same signal (\`${f(facts.signal)}\`) fired on two seats within 24h: ` +
+        `\`${f(facts.seatA)}\`, \`${f(facts.seatB)}\`. All LinkedIn seats halted automatically pending a ` +
+        `shared-cause check (Unipile status, proxy, webhook delivery). <@Luka>: this needs a human call ` +
+        `before anything resumes.`
+      );
+
+    case "ramp_step_passed":
+      return (
+        `:white_check_mark: LinkedIn engine, seat \`${f(facts.seatName)}\` cleared ramp step ` +
+        `\`${f(facts.step)}\` (\`${f(facts.n)}\`/day, accept rate \`${f(facts.pct)}\`%, zero checkpoints ` +
+        `in 7 days). Cap raised to \`${f(facts.nextN)}\`/day starting tomorrow.`
+      );
+
+    default:
+      // row_needs_human, row_stuck_sending, seat_blocked_uncertain,
+      // ledger_unbalanced, run_raised, penalty, indeterminate,
+      // attio_mirror_failed, day_cap_early, and any string a future caller
+      // passes that this vocabulary has never heard of. NEVER reads
+      // facts.detail — see the AlertFacts.detail comment.
+      return (
+        `:grey_question: LinkedIn engine, alert \`${kind}\` on row \`${f(facts.rowId)}\`` +
+        `${facts.seatName !== undefined ? ` (seat \`${facts.seatName}\`)` : ""} at \`${f(facts.time)}\`. ` +
+        `See the next daily report for detail.`
+      );
+  }
+}
+
+// ===========================================================================
+// D. postSlack — ONE attempt, no retry, no backoff, no re-schedule.
+// ===========================================================================
+
+/** PRD §3.8: "an alert is one attempt". A thrown network error, a timeout,
+ * or a non-2xx response are all a Slack outage from this function's point
+ * of view — return `{ok:false}`, never throw, because a Slack outage must
+ * never fail the caller (the safety action is always the halt, never the
+ * alert). `url` is NEVER logged, NEVER put in the returned value, NEVER
+ * written anywhere by this function. */
+export async function postSlack(
+  url: string,
+  text: string,
+  fetchImpl: typeof fetch = globalThis.fetch,
+): Promise<{ ok: boolean; status: number | null }> {
+  try {
+    const res = await fetchImpl(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text }),
+      signal: AbortSignal.timeout(8000),
+    });
+    return { ok: res.ok, status: res.status };
+  } catch {
+    return { ok: false, status: null };
+  }
+}
+
+// ===========================================================================
+// E. THE DURABLE OUTCOME RECORD (see file header).
+// ===========================================================================
+
+export const ALERT_RUN_KIND = "alert";
+
+export const recordAlert = internalMutation({
+  args: {
+    kind: v.string(),
+    at: v.number(),
+    rowId: v.string(),
+    delivered: v.boolean(),
+    // See OPEN ISSUE 4: not in the unit spec's literal args list, added
+    // because the inserted document needs it "when known" and no other
+    // argument supplies it.
+    seatId: v.optional(v.id("seats")),
+    // Accepted, never persisted (OPEN ISSUE 4).
+    detail: v.optional(v.string()),
+  },
+  returns: v.null(),
+  handler: async (ctx, args) => {
+    await ctx.db.insert("runs", {
+      runId: `alert:${args.kind}:${args.rowId}:${args.at}`,
+      kind: ALERT_RUN_KIND,
+      seatId: args.seatId,
+      startedAt: args.at,
+      endedAt: Date.now(),
+      // Deliberate: an alert is not a ledger stage, and inventing one would
+      // put a name outside reasons.ts's closed stage vocabulary into the
+      // runs table. An empty array folds to nothing in the daily roll-up
+      // and is vacuously balanced (arrived 0 == passed 0 + stopped 0).
+      stages: [],
+      applied: args.delivered,
+      balanced: true,
+      expiresAt: args.at + 90 * 864e5,
+    });
+    return null;
+  },
+});
+
+const RECORD_ALERT_REF = makeFunctionReference<
+  "mutation",
+  { kind: string; at: number; rowId: string; delivered: boolean; seatId?: Id<"seats">; detail?: string },
+  null
+>("alerts:recordAlert");
+
+// ===========================================================================
+// A. THE TWO ENTRY POINTS
+// ===========================================================================
+
+type EventFacts = {
+  seatId: Id<"seats">;
+  seatName: string;
+  time: string;
+  status?: "disconnected" | "errored" | "degraded";
+};
+
+function statusForSlack(status: Doc<"seats">["unipileStatus"]): "disconnected" | "errored" | "degraded" | undefined {
+  return status === "disconnected" || status === "errored" || status === "degraded" ? status : undefined;
+}
+
+/** Loads the actionEvent + its seat's display facts. An action has no
+ * `ctx.db` — this is the internalQuery `slack` reads through. */
+export const loadEventFacts = internalQuery({
+  args: { eventId: v.id("actionEvents") },
+  returns: v.union(
+    v.object({
+      seatId: v.id("seats"),
+      seatName: v.string(),
+      time: v.string(),
+      status: v.optional(v.union(v.literal("disconnected"), v.literal("errored"), v.literal("degraded"))),
+    }),
+    v.null(),
+  ),
+  handler: async (ctx, args): Promise<EventFacts | null> => {
+    const event = await ctx.db.get("actionEvents", args.eventId);
+    if (event === null) return null;
+    const seat = await ctx.db.get("seats", event.seatId);
+    return {
+      seatId: event.seatId,
+      seatName: seat?.label ?? seat?.seatId ?? String(event.seatId),
+      time: new Date(event.chargeAt).toISOString(),
+      status: seat === undefined || seat === null ? undefined : statusForSlack(seat.unipileStatus),
+    };
+  },
+});
+
+const LOAD_EVENT_FACTS_REF = makeFunctionReference<"query", { eventId: Id<"actionEvents"> }, EventFacts | null>(
+  "alerts:loadEventFacts",
+);
+
+/** `send.ts` and `attio.ts` ALREADY declare and schedule this exact shape —
+ * see the file header. Renaming or reshaping it breaks two live call
+ * sites. */
+export const slack = internalAction({
+  args: { eventId: v.id("actionEvents"), kind: v.string() },
+  returns: v.null(),
+  handler: async (ctx, args) => {
+    const facts = await ctx.runQuery(LOAD_EVENT_FACTS_REF, { eventId: args.eventId });
+    const at = Date.now();
+    const text = renderAlert(
+      args.kind,
+      facts === null
+        ? { rowId: String(args.eventId), time: new Date(at).toISOString() }
+        : { rowId: String(args.eventId), seatName: facts.seatName, time: facts.time, status: facts.status },
+    );
+    const { ok } = await postSlack(env.SLACK_WEBHOOK_URL, text);
+    await ctx.runMutation(RECORD_ALERT_REF, {
+      kind: args.kind,
+      at,
+      rowId: String(args.eventId),
+      delivered: ok,
+      seatId: facts?.seatId,
+    });
+    return null;
+  },
+});
+
+export const loadSeatName = internalQuery({
+  args: { seatId: v.id("seats") },
+  returns: v.union(v.string(), v.null()),
+  handler: async (ctx, args) => {
+    const seat = await ctx.db.get("seats", args.seatId);
+    return seat === null ? null : (seat.label ?? seat.seatId);
+  },
+});
+
+const LOAD_SEAT_NAME_REF = makeFunctionReference<"query", { seatId: Id<"seats"> }, string | null>(
+  "alerts:loadSeatName",
+);
+
+/** The general entry point (see file header, and OPEN ISSUE 3): an
+ * unbalanced ledger, a stuck row and a two-seat incident have no
+ * `actionEvents._id` to attach. */
+export type AlertRaiseArgs = {
+  kind: string;
+  at: number;
+  seatId?: Id<"seats">;
+  outboxId?: Id<"outbox">;
+  enrollmentId?: Id<"enrollments">;
+  actionEventId?: Id<"actionEvents">;
+  runId?: string;
+  detail?: string;
+};
+
+export const raise = internalAction({
+  args: {
+    kind: v.string(),
+    at: v.number(),
+    seatId: v.optional(v.id("seats")),
+    outboxId: v.optional(v.id("outbox")),
+    enrollmentId: v.optional(v.id("enrollments")),
+    actionEventId: v.optional(v.id("actionEvents")),
+    runId: v.optional(v.string()),
+    detail: v.optional(v.string()),
+  },
+  returns: v.null(),
+  handler: async (ctx, rawArgs) => {
+    const args: AlertRaiseArgs = rawArgs;
+    const rowId =
+      args.outboxId !== undefined
+        ? String(args.outboxId)
+        : args.enrollmentId !== undefined
+          ? String(args.enrollmentId)
+          : args.actionEventId !== undefined
+            ? String(args.actionEventId)
+            : args.seatId !== undefined
+              ? String(args.seatId)
+              : (args.runId ?? `raise:${args.kind}:${args.at}`);
+
+    const seatName =
+      args.seatId !== undefined ? ((await ctx.runQuery(LOAD_SEAT_NAME_REF, { seatId: args.seatId })) ?? undefined) : undefined;
+
+    const text = renderAlert(args.kind, {
+      rowId,
+      seatName,
+      time: new Date(args.at).toISOString(),
+    });
+    const { ok } = await postSlack(env.SLACK_WEBHOOK_URL, text);
+    await ctx.runMutation(RECORD_ALERT_REF, {
+      kind: args.kind,
+      at: args.at,
+      rowId,
+      delivered: ok,
+      seatId: args.seatId,
+      detail: args.detail,
+    });
+    return null;
+  },
+});
+
+// ===========================================================================
+// F. STANDING CONDITIONS
+// ===========================================================================
+
+export const MID_AFTERNOON_HOUR = 15;
+
+export type SeatDayCapFact = { seatId: string; timezone: string; capHitAt: number };
+export type StuckSendingFact = { id: string; seatId?: Id<"seats">; sendingAt: number };
+export type NeedsHumanFact = { id: string; table: "outbox" | "enrollments" };
+
+export type StandingFacts = {
+  now: number;
+  seats: Doc<"seats">[];
+  dayCapHits: SeatDayCapFact[];
+  stuckSendingOutbox: StuckSendingFact[];
+  needsHumanRows: NeedsHumanFact[];
+};
+
+export type StandingCondition = { kind: AlertKind; rowId: string; detail: string };
+
+/** PURE. Evaluates the five standing conditions from already-fetched facts
+ * — no ctx, no clock, no fetch (unit instruction F). */
+export function standingAlerts(facts: StandingFacts): StandingCondition[] {
+  const out: StandingCondition[] = [];
+
+  // Seat-side: disconnected/errored (REUSE evaluateSeatAlerts rather than
+  // re-deriving §4.7's seven alerts, unit instruction F) plus the
+  // uncertain-attempt condition, which is a plain field read.
+  for (const seat of facts.seats) {
+    for (const a of evaluateSeatAlerts(seat, facts.now)) {
+      if (a.id === "alert:seat_disconnected") {
+        out.push({ kind: "seat_disconnected", rowId: seat.seatId, detail: a.detail });
+      } else if (a.id === "alert:seat_errored_proxy") {
+        out.push({ kind: "seat_errored", rowId: seat.seatId, detail: a.detail });
+      }
+    }
+    if (seat.activeAttemptState === "uncertain") {
+      out.push({
+        kind: "seat_blocked_uncertain",
+        rowId: seat.seatId,
+        detail: `activeAttemptId=${seat.activeAttemptId ?? "unknown"}`,
+      });
+    }
+  }
+
+  // A day cap hit before mid-afternoon, in the SEAT'S OWN ZONE — never UTC.
+  for (const hit of facts.dayCapHits) {
+    const hour = zonedFields(hit.capHitAt, hit.timezone).hour;
+    if (hour < MID_AFTERNOON_HOUR) {
+      const dateKey = localDateKey(hit.capHitAt, hit.timezone);
+      out.push({
+        kind: "day_cap_early",
+        rowId: `${hit.seatId}:${dateKey}`,
+        detail: `capHitAt=${new Date(hit.capHitAt).toISOString()} localHour=${hour}`,
+      });
+    }
+  }
+
+  // Any outbox row still `sending` past SENDING_SWEEP_AGE_MS — imported
+  // from sequence.ts, never redeclared (unit instruction F).
+  for (const row of facts.stuckSendingOutbox) {
+    if (facts.now - row.sendingAt > SENDING_SWEEP_AGE_MS) {
+      out.push({
+        kind: "row_stuck_sending",
+        rowId: row.id,
+        detail: `sendingAt=${new Date(row.sendingAt).toISOString()}`,
+      });
+    }
+  }
+
+  // Any row in needs_human, outbox or enrollments alike.
+  for (const row of facts.needsHumanRows) {
+    out.push({ kind: "row_needs_human", rowId: row.id, detail: `table=${row.table}` });
+  }
+
+  return out;
+}
+
+/** A seat's cap is "hit" when its latest non-superseded day plan for
+ * TODAY (in the seat's own zone) has zero `open` slots left; `capHitAt` is
+ * the latest `consumedAt` among them. Read-only, best-effort — see OPEN
+ * ISSUE 5. */
+async function dayCapHitForSeat(ctx: QueryCtx, seat: Doc<"seats">, now: number): Promise<SeatDayCapFact | null> {
+  const dateKey = localDateKey(now, seat.timezone);
+  const plans = await ctx.db
+    .query("dayPlans")
+    .withIndex("by_seat_and_localDate_and_revision", (q) => q.eq("seatId", seat._id).eq("localDate", dateKey))
+    .take(ALERTS_DAY_PLAN_SCAN_CAP);
+  const active = plans.filter((p) => !p.superseded);
+  if (active.length === 0) return null;
+  const plan = active.reduce((a, b) => (b.revision > a.revision ? b : a));
+
+  const slots = await ctx.db
+    .query("slots")
+    .withIndex("by_plan_and_index", (q) => q.eq("planId", plan._id))
+    .take(ALERTS_SLOT_SCAN_CAP);
+  if (slots.length === 0) return null;
+  if (slots.some((s) => s.state === "open")) return null; // cap not fully drawn down yet
+
+  const capHitAt = slots.reduce((max, s) => (s.consumedAt !== undefined && s.consumedAt > max ? s.consumedAt : max), 0);
+  if (capHitAt === 0) return null; // nothing was ever consumed (e.g. an all-expired plan)
+  return { seatId: seat.seatId, timezone: seat.timezone, capHitAt };
+}
+
+const stuckSendingReturns = v.object({ id: v.string(), seatId: v.optional(v.id("seats")), sendingAt: v.number() });
+const needsHumanReturns = v.object({ id: v.string(), table: v.union(v.literal("outbox"), v.literal("enrollments")) });
+const dayCapHitReturns = v.object({ seatId: v.string(), timezone: v.string(), capHitAt: v.number() });
+
+export const loadStandingFacts = internalQuery({
+  args: { now: v.number() },
+  returns: v.object({
+    seats: v.array(schema.doc("seats")),
+    dayCapHits: v.array(dayCapHitReturns),
+    stuckSendingOutbox: v.array(stuckSendingReturns),
+    needsHumanRows: v.array(needsHumanReturns),
+  }),
+  handler: async (ctx, args) => {
+    const seats = await ctx.db.query("seats").withIndex("by_seatId").take(ALERTS_SEAT_SCAN_CAP);
+
+    const dayCapHits: SeatDayCapFact[] = [];
+    for (const seat of seats) {
+      const hit = await dayCapHitForSeat(ctx, seat, args.now);
+      if (hit !== null) dayCapHits.push(hit);
+    }
+
+    const cutoff = args.now - SENDING_SWEEP_AGE_MS;
+    const stuckOutbox = await ctx.db
+      .query("outbox")
+      .withIndex("by_state_and_sendingAt", (q) => q.eq("state", "sending").lt("sendingAt", cutoff))
+      .take(ALERTS_OUTBOX_SCAN_CAP);
+    const stuckSendingOutbox: StuckSendingFact[] = stuckOutbox
+      .filter((r) => r.sendingAt !== undefined)
+      .map((r) => ({ id: String(r._id), seatId: r.seatId, sendingAt: r.sendingAt as number }));
+
+    const needsHumanOutbox = await ctx.db
+      .query("outbox")
+      .withIndex("by_state_and_sendingAt", (q) => q.eq("state", "needs_human"))
+      .take(ALERTS_OUTBOX_SCAN_CAP);
+    const needsHumanEnrollments = await ctx.db
+      .query("enrollments")
+      .withIndex("by_state_and_nextDueAt", (q) => q.eq("state", "needs_human"))
+      .take(ALERTS_ENROLLMENT_SCAN_CAP);
+    const needsHumanRows: NeedsHumanFact[] = [
+      ...needsHumanOutbox.map((r) => ({ id: String(r._id), table: "outbox" as const })),
+      ...needsHumanEnrollments.map((r) => ({ id: String(r._id), table: "enrollments" as const })),
+    ];
+
+    return { seats, dayCapHits, stuckSendingOutbox, needsHumanRows };
+  },
+});
+
+const LOAD_STANDING_FACTS_REF = makeFunctionReference<
+  "query",
+  { now: number },
+  { seats: Doc<"seats">[]; dayCapHits: SeatDayCapFact[]; stuckSendingOutbox: StuckSendingFact[]; needsHumanRows: NeedsHumanFact[] }
+>("alerts:loadStandingFacts");
+
+/** Reads through loadStandingFacts, renders, posts once per condition, and
+ * records each.
+ *
+ * REVIEW FIX (2026-09-19, OPEN ISSUE 2's own resolution): this used to be
+ * reachable only through the `sweepStandingAlerts` action below, and
+ * NOTHING called that action — no cron (crons.ts's four are fixed by WPU2
+ * and not in this package's allowed list), no scheduler call, no test. Four
+ * of WPU10's five specified alert conditions (seat disconnected/errored, a
+ * day cap hit before mid-afternoon, a row stuck sending, a needs_human row)
+ * never fired; a disconnected seat surfaced only in next morning's report,
+ * up to ~19 hours later. Rather than widen this package's file list to add
+ * a fifth cron (crons.ts) or raise poll.ts's own documented "at most one
+ * continuation slot plus one reconciler mirror job" scheduled-job budget
+ * (adding a THIRD scheduled job there would violate that invariant AND the
+ * note 08 §7.6 concurrency ceiling it exists to protect), this is exported
+ * as a plain async function so poll.ts's already-cron-scheduled `run`
+ * action (crons.ts: "poll unipile", every 30 minutes) can call it DIRECTLY,
+ * inline, the same zero-scheduled-job-cost way poll.ts already calls
+ * reconcile.ts's `reconcilePass` — see the Convex guidelines: "pull out the
+ * shared code into a helper async function and call that directly instead"
+ * of chaining actions. `sweepStandingAlerts` below is kept as a real,
+ * directly-invocable action (in case a fifth cron is ever wired to it
+ * instead) and is now a thin wrapper over this. */
+export async function runStandingAlertsSweep(ctx: ActionCtx, now: number): Promise<void> {
+  const facts = await ctx.runQuery(LOAD_STANDING_FACTS_REF, { now });
+  const conditions = standingAlerts({ now, ...facts });
+  const seatsBySeatId = new Map(facts.seats.map((s) => [s.seatId, s] as const));
+
+  for (const c of conditions) {
+    const seatKey = c.rowId.includes(":") ? c.rowId.slice(0, c.rowId.indexOf(":")) : c.rowId;
+    const seat = seatsBySeatId.get(seatKey);
+    const text = renderAlert(c.kind, {
+      rowId: c.rowId,
+      seatName: seat?.label ?? seat?.seatId,
+      time: new Date(now).toISOString(),
+    });
+    const { ok } = await postSlack(env.SLACK_WEBHOOK_URL, text);
+    await ctx.runMutation(RECORD_ALERT_REF, {
+      kind: c.kind,
+      at: now,
+      rowId: c.rowId,
+      delivered: ok,
+      seatId: seat?._id,
+    });
+  }
+}
+
+export const sweepStandingAlerts = internalAction({
+  args: { now: v.number() },
+  returns: v.null(),
+  handler: async (ctx, args) => {
+    await runStandingAlertsSweep(ctx, args.now);
+    return null;
+  },
+});
+
+// Referenced only to keep `ActionCtx` used in the type-only import above
+// meaningful to readers scanning for it — every handler here is declared
+// inline with an inferred ctx type, but the type alias documents the
+// contract (an action, never a mutation or query) the two frozen entry
+// points and the sweep action share.
+export type { ActionCtx as _AlertsActionCtx };

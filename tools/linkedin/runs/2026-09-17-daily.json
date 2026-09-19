@@ -1,0 +1,191 @@
+{
+ "tool": "linkedin",
+ "run_id": "2026-09-17-daily-rollup",
+ "label": "daily-rollup",
+ "started": "2026-09-17T00:00:00Z",
+ "ended": "2026-09-17T23:59:59Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "select",
+   "arrived": 12,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "enr_fake_001",
+     "reason": "select:not_due",
+     "detail": ""
+    },
+    {
+     "id": "enr_fake_002",
+     "reason": "select:not_due",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "govern",
+   "arrived": 10,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "enr_fake_003",
+     "reason": "govern:no_window_today",
+     "detail": "nextEligibleAt=2026-09-18T14:00:00Z"
+    },
+    {
+     "id": "enr_fake_004",
+     "reason": "govern:seat_halted",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "send",
+   "arrived": 8,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "enr_fake_005",
+     "reason": "send:begin_refused",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "record",
+   "arrived": 7,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "enr_fake_006",
+     "reason": "record:maybe_sent",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "usd": 0.0
+ },
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "select": 0.0,
+   "govern": 0.0,
+   "send": 0.0,
+   "record": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "date": "2026-09-17",
+  "source": "fake_facade",
+  "heartbeat": {
+   "generatedAt": "2026-09-19T01:09:50Z",
+   "generatedAtMs": 1789780190750,
+   "dayStartMs": 1789603200000,
+   "dayEndMs": 1789689600000
+  },
+  "runs": 4,
+  "seats": [
+   {
+    "seatId": "seat_fake_1",
+    "label": "Fake Seat",
+    "health": "ok",
+    "daysSinceLastWrite": 0,
+    "enrollmentsDue": 12,
+    "enrollmentsCreated": 12,
+    "invitationsSent": 7,
+    "heldByReason": {
+     "govern:no_window_today": 1,
+     "govern:seat_halted": 1
+    },
+    "oldestLateHours": 3.5,
+    "needsHuman": [],
+    "blockedOnUncertain": []
+   }
+  ],
+  "budget": {
+   "drawnCap": 25,
+   "rollingWeek": {
+    "consumedByChargeAt": 40,
+    "cap": 175
+   },
+   "known": 7,
+   "humanReserve": 2,
+   "unobservedResidual": 1,
+   "unresolvedCharges": [
+    {
+     "id": "charge_fake_1",
+     "reservedAt": "2026-09-19T08:00:00Z"
+    }
+   ]
+  },
+  "holds": {
+   "govern:no_window_today": {
+    "by_cohort": {
+     "pm_general": 1
+    }
+   }
+  },
+  "maybeSent": [],
+  "quarantine": {
+   "rows": [],
+   "oldestAgeHours": 0
+  },
+  "suppression": {
+   "attempted": 10,
+   "refreshed": 9,
+   "rejectedStale": 1,
+   "failed": 0,
+   "heldBySuppressionStale": 0
+  },
+  "measurement": {
+   "controlledDetectionLag": {
+    "p50": null,
+    "p95": null,
+    "n": 0
+   },
+   "organicInviteToAccept": {
+    "p50": null,
+    "p95": null,
+    "n": 0
+   },
+   "webhookLoss": {
+    "lost": 0,
+    "total": 0
+   },
+   "acceptanceCohort": {
+    "matured": 0,
+    "confirmedAccepts": 0,
+    "withdrawals": 0
+   },
+   "humanInvitations": {
+    "observed": 0,
+    "resolutionUnknown": 0
+   }
+  },
+  "alerts": {
+   "raised": 0,
+   "undelivered": []
+  },
+  "otherStages": [],
+  "truncation": {
+   "truncated": false,
+   "notes": []
+  },
+  "notes": [
+   "fake_facade report: no network, no credential, deterministic"
+  ]
+ }
+}

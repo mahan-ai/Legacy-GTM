@@ -90,12 +90,20 @@
 //
 // OPEN ISSUES (named, not guessed):
 //
-//   1. NOTHING CALLS `mirrorEvent` YET. WPU5's owner (`detect.ts`'s
-//      `resolveAccept`/`resolveReply`, and `poll.ts`) must schedule it on
-//      a confirmed accept/reply, and a future completion-writer (wherever
-//      `endedAt`/`terminalOutcome = "completed_no_reply"` gets set) must
-//      schedule it for `completed`. Until then `mirrorEvent` is reachable
-//      only by a direct call, exactly as this unit's own tests do.
+//   1. WPU10 U4 (2026-09-19) wired poll.ts's machine-withdrawn disappearance
+//      branch to schedule `mirrorEvent` with `transition: "withdrawn"`
+//      directly (poll.ts's own `applyInvitations`, by wire name — see
+//      poll.ts's header). `transitionFor`/`mirrorEvent` here now recognise
+//      that transition. Still nothing schedules it for a confirmed
+//      accept/reply or for `completed` — WPU5's owner (`detect.ts`'s
+//      `resolveAccept`/`resolveReply`) and a future completion-writer
+//      (wherever `endedAt`/`terminalOutcome = "completed_no_reply"` gets
+//      set) still owe that wiring. Note also: `detect.ts` independently
+//      grew its own `mirrorWithdrawn` mutation (WPU4f) that schedules this
+//      same action on the same transition — poll.ts's U4 unit brief called
+//      for scheduling `attio:mirrorEvent` directly rather than through that
+//      mutation, so `detect.ts::mirrorWithdrawn` is now unused. Not this
+//      unit's file to fix; flagged for whoever reconciles the two.
 //
 //   2. THE SHARED `alerts:slack` FORWARD REFERENCE IS TYPED
 //      `{ eventId: Id<"actionEvents">; kind: string }` — the same shape
@@ -385,7 +393,7 @@ export type TransitionInput = {
   /** actionEvents.outcome. Only "sent" ever maps to a transition. */
   outcome?: string | null;
   /** Set by the detection path (`mirrorEvent`) only. */
-  detected?: "accepted" | "replied" | null;
+  detected?: "accepted" | "replied" | "withdrawn" | null;
   terminalOutcome?: string | null;
   endedAt?: number | null;
 };
@@ -394,13 +402,15 @@ export type TransitionInput = {
  * Map, verbatim from the unit spec: `actionType "invite"` + outcome
  * `"sent"` -> `invited`; `"message"` + `"sent"` -> `message_sent`;
  * `"withdraw"` + `"sent"` -> `withdrawn`; detection-side `"accepted"` /
- * `"replied"`; an enrollment with `endedAt` set and
+ * `"replied"` / `"withdrawn"` (the poll.ts machine-withdrawal branch); an
+ * enrollment with `endedAt` set and
  * `terminalOutcome === "completed_no_reply"` -> `completed`. Anything
  * else -> `null` (an `"enrolled"`-shaped input, a `"stopped"`-shaped
  * input, or genuinely nothing recognisable): write nothing, return, log
  * one line — the caller's job, not this pure function's.
  */
 export function transitionFor(input: TransitionInput): Transition | null {
+  if (input.detected === "withdrawn") return "withdrawn";
   if (input.detected === "accepted") return "accepted";
   if (input.detected === "replied") return "replied";
   if (input.outcome === "sent") {
@@ -1043,6 +1053,7 @@ export const mirrorEvent = internalAction({
     const input: TransitionInput = {};
     if (args.transition === "accepted") input.detected = "accepted";
     else if (args.transition === "replied") input.detected = "replied";
+    else if (args.transition === "withdrawn") input.detected = "withdrawn";
     else if (args.transition === "completed") {
       input.endedAt = args.occurredAt;
       input.terminalOutcome = "completed_no_reply";

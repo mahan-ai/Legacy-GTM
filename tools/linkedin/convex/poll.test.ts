@@ -198,6 +198,23 @@ function countRows<Table extends "observedInvitations" | "messages" | "decisions
   return t.run((ctx) => ctx.db.query(table).collect());
 }
 
+// WPU10 U4: same `_scheduled_functions` inspection idiom as attio.test.ts's
+// own `scheduledSlackAlerts` — reads back what applyInvitations's
+// disappearance pass scheduled, without any network call. `scheduledTime`
+// is surfaced too (review fix: overflow mirrors are staggered, not dropped,
+// so a test needs to tell an immediate batch from a later one apart).
+async function scheduledMirrorEvents(t: T): Promise<Array<{ args: Record<string, unknown>; scheduledTime: number }>> {
+  return await t.run(async (ctx) => {
+    const rows = await ctx.db.system.query("_scheduled_functions").collect();
+    return rows
+      .filter((r) => r.name === "attio:mirrorEvent")
+      .map((r) => ({
+        args: (Array.isArray(r.args) ? (r.args[0] as Record<string, unknown>) : {}) ?? {},
+        scheduledTime: r.scheduledTime,
+      }));
+  });
+}
+
 // ===========================================================================
 // 0 · Pure helpers
 // ===========================================================================
@@ -589,6 +606,191 @@ describe("2. applyInvitations", () => {
     const row = rows.find((r) => r.invitedUserId === "member-9");
     expect(row?.resolution).toBe("withdrawn");
     expect(row?.withdrawnBy).toBe("machine");
+  });
+
+  // WPU10 U4 (2026-09-19): closes the WPU4f open issue — a machine
+  // withdrawal now schedules the Attio mirror it needs to write §8.1's
+  // "withdrawn" row, instead of leaving the fact stranded in `resolution`.
+  test("a machine-withdrawn invitation whose enrollment resolves schedules exactly one attio:mirrorEvent", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    await seedOutbox(t, seatId, { actionKey: "camp-1#person-9#invite", stepId: "invite", state: "sent" });
+    await seedOutbox(t, seatId, { actionKey: "camp-1#person-9#withdraw", stepId: "withdraw", state: "sent" });
+    await seedObservedInvitation(t, seatId, {
+      invitedUserId: "member-9",
+      actionKey: "camp-1#person-9#invite",
+    });
+    const enrollmentId = await seedEnrollment(t, seatId, {
+      enrollmentId: "camp-1#person-9",
+      personId: "person-9",
+    });
+
+    const eventId = await decideAndGetEventId(t, seatId, FIXED_NOW);
+    await t.mutation(internal.poll.applyInvitations, {
+      seatId,
+      eventId,
+      items: [],
+      cursor: null,
+      coverage: "full",
+      now: FIXED_NOW,
+    });
+
+    const scheduled = await scheduledMirrorEvents(t);
+    expect(scheduled).toHaveLength(1);
+    expect(scheduled[0].args.transition).toBe("withdrawn");
+    expect(scheduled[0].args.enrollmentId).toBe(enrollmentId);
+    // The invitation's own natural key (schema.ts's `by_seat_and_invitedUserId`
+    // index), never a synthesized id — review F11: dedupe is on
+    // provider_event_id, not content.
+    expect(scheduled[0].args.providerEventId).toBe("member-9");
+    expect(scheduled[0].args.occurredAt).toBe(FIXED_NOW);
+  });
+
+  test("a resolution: 'unknown' disappearance (no machine withdraw outbox row) schedules no mirror", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    await seedOutbox(t, seatId, { actionKey: "camp-1#person-10#invite", stepId: "invite", state: "sent" });
+    // Deliberately no "#withdraw" outbox row — withdrawnByMachine is false.
+    await seedObservedInvitation(t, seatId, {
+      invitedUserId: "member-10",
+      actionKey: "camp-1#person-10#invite",
+    });
+    await seedEnrollment(t, seatId, { enrollmentId: "camp-1#person-10", personId: "person-10" });
+
+    const eventId = await decideAndGetEventId(t, seatId, FIXED_NOW);
+    await t.mutation(internal.poll.applyInvitations, {
+      seatId,
+      eventId,
+      items: [],
+      cursor: null,
+      coverage: "full",
+      now: FIXED_NOW,
+    });
+
+    const rows = await countRows(t, "observedInvitations");
+    const row = rows.find((r) => r.invitedUserId === "member-10");
+    expect(row?.resolution).toBe("unknown");
+    expect(row?.withdrawnBy).toBeUndefined();
+
+    expect(await scheduledMirrorEvents(t)).toHaveLength(0);
+  });
+
+  test("a machine-withdrawn row whose actionKey resolves to no enrollment schedules nothing and does not throw", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    await seedOutbox(t, seatId, { actionKey: "camp-1#person-11#invite", stepId: "invite", state: "sent" });
+    await seedOutbox(t, seatId, { actionKey: "camp-1#person-11#withdraw", stepId: "withdraw", state: "sent" });
+    await seedObservedInvitation(t, seatId, {
+      invitedUserId: "member-11",
+      actionKey: "camp-1#person-11#invite",
+    });
+    // Deliberately no enrollments row for person-11 at all: a machine
+    // withdrawal with no enrollment behind it is a shape that must never
+    // fabricate an id or throw — only log and move on.
+
+    const eventId = await decideAndGetEventId(t, seatId, FIXED_NOW);
+    const result = await t.mutation(internal.poll.applyInvitations, {
+      seatId,
+      eventId,
+      items: [],
+      cursor: null,
+      coverage: "full",
+      now: FIXED_NOW,
+    });
+    expect(result.resolvedUnknown).toBe(1); // still resolved as a fact...
+
+    const rows = await countRows(t, "observedInvitations");
+    const row = rows.find((r) => r.invitedUserId === "member-11");
+    expect(row?.resolution).toBe("withdrawn");
+    expect(row?.withdrawnBy).toBe("machine");
+
+    expect(await scheduledMirrorEvents(t)).toHaveLength(0); // ...but nothing to mirror
+  });
+
+  test("eleven machine-withdrawn rows in one pass schedule all eleven mirrors, staggered past MIRROR_SCHEDULE_CAP", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    for (let i = 0; i < 11; i++) {
+      const personId = `person-cap-${i}`;
+      await seedOutbox(t, seatId, { actionKey: `camp-1#${personId}#invite`, stepId: "invite", state: "sent" });
+      await seedOutbox(t, seatId, { actionKey: `camp-1#${personId}#withdraw`, stepId: "withdraw", state: "sent" });
+      await seedObservedInvitation(t, seatId, {
+        invitedUserId: `member-cap-${i}`,
+        actionKey: `camp-1#${personId}#invite`,
+        sentAt: FIXED_NOW - DAY + i * MIN,
+      });
+      await seedEnrollment(t, seatId, { enrollmentId: `camp-1#${personId}`, personId });
+    }
+
+    const eventId = await decideAndGetEventId(t, seatId, FIXED_NOW);
+    // `scheduler.runAfter`'s delay is measured off REAL wall-clock time
+    // (never `args.now`, which is only ever a data timestamp), so the
+    // staggered-batch assertion below brackets real `Date.now()` around the
+    // call rather than comparing against FIXED_NOW.
+    const before = Date.now();
+    const result = await t.mutation(internal.poll.applyInvitations, {
+      seatId,
+      eventId,
+      items: [],
+      cursor: null,
+      coverage: "full",
+      now: FIXED_NOW,
+    });
+    const after = Date.now();
+
+    // Every one of the 11 is still resolved — staggering bounds SCHEDULING
+    // only, never the resolution write itself.
+    expect(result.resolvedUnknown).toBe(11);
+    const rows = await countRows(t, "observedInvitations");
+    const capRows = rows.filter((r) => r.invitedUserId.startsWith("member-cap-"));
+    expect(capRows.every((r) => r.resolution === "withdrawn" && r.withdrawnBy === "machine")).toBe(true);
+
+    // Review fix: nothing is dropped any more — every one of the 11 gets a
+    // mirror scheduled, the first 10 (MIRROR_SCHEDULE_CAP) immediately and
+    // the 11th one MIRROR_SCHEDULE_STAGGER_MS (2 minutes) later — never all
+    // 11 at the same instant, never lost.
+    const scheduled = await scheduledMirrorEvents(t);
+    expect(scheduled).toHaveLength(11);
+    const immediate = scheduled.filter((s) => s.scheduledTime <= after);
+    const staggered = scheduled.filter((s) => s.scheduledTime > after);
+    expect(immediate).toHaveLength(10);
+    expect(staggered).toHaveLength(1);
+    expect(staggered[0].scheduledTime).toBeGreaterThanOrEqual(before + 2 * 60_000);
+  });
+
+  test("a withdrawn mirror scheduled from run() is a side effect and never changes the run's own ledger balance", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    await seedOutbox(t, seatId, { actionKey: "camp-1#person-20#invite", stepId: "invite", state: "sent" });
+    await seedOutbox(t, seatId, { actionKey: "camp-1#person-20#withdraw", stepId: "withdraw", state: "sent" });
+    await seedObservedInvitation(t, seatId, {
+      invitedUserId: "member-20",
+      actionKey: "camp-1#person-20#invite",
+    });
+    await seedEnrollment(t, seatId, { enrollmentId: "camp-1#person-20", personId: "person-20" });
+
+    const fake = new FakeUnipile({
+      "invites_empty.json": { status: 200, headers: {}, body: page([]), _source: "synthetic" },
+      "relations_empty.json": { status: 200, headers: {}, body: page([]), _source: "synthetic" },
+      "chats_empty.json": { status: 200, headers: {}, body: page([]), _source: "synthetic" },
+    });
+    fake.on("GET", "/users/invite/sent", "invites_empty.json");
+    fake.on("GET", "/users/relations", "relations_empty.json");
+    fake.on("GET", "/chats?", "chats_empty.json");
+    vi.stubGlobal("fetch", fake.fetch);
+
+    await t.action(internal.poll.run, { now: FIXED_NOW, skipReconcile: true });
+
+    const runs = await t.run((ctx) => ctx.db.query("runs").collect());
+    expect(runs).toHaveLength(1);
+    expect(runs[0].balanced).toBe(true);
+    for (const stage of runs[0].stages) {
+      expect(stage.passed + stage.stops.length).toBe(stage.arrived);
+    }
+
+    const scheduled = await scheduledMirrorEvents(t);
+    expect(scheduled).toHaveLength(1);
+    expect(scheduled[0].args.transition).toBe("withdrawn");
   });
 
   test("a hand-sent invitation (no outbox match, no attempt in flight) charges the seat's budget as source 'human'", async () => {
@@ -1215,6 +1417,43 @@ describe("3. run()", () => {
         .then((rows) => rows.filter((r) => r.state.kind === "pending" || r.state.kind === "inProgress")),
     );
     expect(scheduled.length).toBeLessThanOrEqual(2);
+  });
+
+  // WPU10 review fix: alerts.ts's standing-conditions sweep was previously
+  // dead code (nothing scheduled it). `run()` now calls it inline, once per
+  // full poll cycle — a disconnected seat must produce a delivered
+  // seat_disconnected alert `runs` doc on the SAME poll pass that finds it,
+  // with zero new entries in `_scheduled_functions` (it's a direct call,
+  // never a schedule) so the "at most two concurrent jobs" budget above is
+  // unaffected.
+  test("run() sweeps standing alerts inline: a disconnected seat raises seat_disconnected on the same pass", async () => {
+    const t = newT();
+    await seedSeat(t); // a healthy, pollable seat so the ordinary poll path still runs cleanly
+    await seedSeat(t, { seatId: "seat-down", unipileStatus: "disconnected" });
+    vi.stubEnv("SLACK_WEBHOOK_URL", "https://hooks.slack.test/services/T00/B00/testtoken");
+
+    const fake = new FakeUnipile({
+      "invites_empty.json": { status: 200, headers: {}, body: page([]), _source: "synthetic" },
+      "relations_empty.json": { status: 200, headers: {}, body: page([]), _source: "synthetic" },
+      "chats_empty.json": { status: 200, headers: {}, body: page([]), _source: "synthetic" },
+      "slack_ok.json": { status: 200, headers: {}, body: { ok: true }, _source: "synthetic" },
+    });
+    fake.on("GET", "/users/invite/sent", "invites_empty.json");
+    fake.on("GET", "/users/relations", "relations_empty.json");
+    fake.on("GET", "/chats?", "chats_empty.json");
+    fake.on("POST", "hooks.slack.test", "slack_ok.json"); // the standing-alerts sweep's own Slack POST
+    vi.stubGlobal("fetch", fake.fetch);
+
+    await t.action(internal.poll.run, { now: FIXED_NOW, skipReconcile: true });
+
+    const runs = await t.run((ctx) => ctx.db.query("runs").collect());
+    const alertRuns = runs.filter((r) => r.kind === "alert");
+    expect(alertRuns).toHaveLength(1);
+    expect(alertRuns[0].runId.startsWith("alert:seat_disconnected:seat-down:")).toBe(true);
+    expect(alertRuns[0].applied).toBe(true); // delivered — the stubbed Slack route 200s
+
+    const scheduled = await t.run((ctx) => ctx.db.system.query("_scheduled_functions").collect());
+    expect(scheduled.filter((r) => r.name === "alerts:sweepStandingAlerts")).toHaveLength(0);
   });
 
   test("the run report balances on every stage", async () => {

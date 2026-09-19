@@ -90,7 +90,7 @@
 
 import { v } from "convex/values";
 import { internalAction, internalMutation, internalQuery } from "./_generated/server";
-import type { ActionCtx } from "./_generated/server";
+import type { ActionCtx, MutationCtx } from "./_generated/server";
 import { internal } from "./_generated/api";
 import { makeFunctionReference } from "convex/server";
 import type { Doc, Id } from "./_generated/dataModel";
@@ -101,11 +101,21 @@ import type { SeatDescriptor } from "./pacing";
 import { readControl, SEAT_SCAN_CAP, RECONCILE_HORIZON_MS } from "./control";
 import { recordPendingInvites } from "./seats";
 import * as unipile from "./unipile";
-import { classifyObservedInvitation, classifyOutbound, enrollmentIdFromActionKey } from "./detect";
+import {
+  classifyObservedInvitation,
+  classifyOutbound,
+  enrollmentIdFromActionKey,
+  personIdFromActionKey,
+} from "./detect";
 import type { OurAttempt } from "./detect";
 // eslint-disable-next-line import/no-unresolved -- U2, building in the same
 // wave; see the header's "CROSS-UNIT CONTRACT" note.
 import { reconcilePass } from "./reconcile";
+// WPU10 review fix: same plain-import, zero-scheduled-job-cost shape as
+// reconcilePass above — see alerts.ts's own `runStandingAlertsSweep` header
+// comment (OPEN ISSUE 2's resolution) for why this is called directly here
+// instead of through a fifth cron or a `ctx.scheduler` call.
+import { runStandingAlertsSweep } from "./alerts";
 
 // Manual function references into ./detect's two writer mutations — see the
 // header's "CROSS-UNIT CONTRACT" note. Kept in exact sync with
@@ -168,6 +178,24 @@ const RESOLVE_REPLY_REF = makeFunctionReference<"mutation", ResolveReplyArgs, Re
   "detect:resolveReply",
 );
 
+// WPU10 U4 (2026-09-19), closing the WPU4f open issue recorded in attio.ts's
+// own header ("NOTHING CALLS mirrorEvent YET"): the disappearance pass below
+// schedules the detection-path Attio mirror directly, by wire name — never
+// `internal.attio.*` (`_generated/api.d.ts` lists neither `attio` nor
+// `reconcile`), the same idiom send.ts, attio.ts and this file's own
+// RESOLVE_ACCEPT_REF/ATTRIBUTE_MESSAGE_REF/RESOLVE_REPLY_REF above already
+// use.
+type AttioMirrorEventArgs = {
+  providerEventId: string;
+  enrollmentId: Id<"enrollments">;
+  transition: string;
+  occurredAt: number;
+  content?: string;
+};
+const ATTIO_MIRROR_EVENT_REF = makeFunctionReference<"action", AttioMirrorEventArgs, null>(
+  "attio:mirrorEvent",
+);
+
 // ---------------------------------------------------------------------------
 // Constants (ground truth: the unit brief's own table, restating PRD §2.3's
 // poll cadence row and note 08's action-time-limit numbers).
@@ -224,6 +252,42 @@ const MESSAGES_CHAT_WALK_PAGE_CAP = 10;
 const PENDING_SCAN_CAP = 1000;
 const OUTBOX_JOIN_SCAN_CAP = 500;
 const ENROLLMENT_SCAN_CAP = 500;
+
+// The house prefix-query idiom for "find the enrollment behind an
+// actionKey" (reconcile.ts::findEnrollmentByActionKey, copied in shape
+// below): a person holds at most a handful of active slices at once, so 8
+// is generous headroom for the `by_personId_and_state` prefix scan. Matches
+// detect.ts's own private `ENROLLMENT_BY_PERSON_SCAN_CAP` (not exported, so
+// redeclared here rather than imported — same reasoning as attio.ts's own
+// `ENROLLMENT_SCAN_CAP` comment).
+const ENROLLMENT_BY_PERSON_SCAN_CAP = 8;
+
+// WPU10 U4 (review fix, 2026-09-19): how many machine-withdrawn mirrors one
+// disappearance pass schedules AT THE SAME INSTANT. The pass itself walks up
+// to PENDING_SCAN_CAP observedInvitations rows; without staggering, a seat
+// with an unusually large batch of same-cycle withdrawals could schedule far
+// more concurrent actions than note 08 §7.6's 8-concurrent-scheduled-job
+// ceiling on this deployment class was ever meant to absorb in one instant.
+// PREVIOUSLY this cap dropped every row past the 10th — the mirror was never
+// scheduled, and because the row above already patched `resolution` to a
+// defined value, the pass's own `if (row.resolution !== undefined) continue`
+// guard made that row invisible to every future pass too: a permanent loss,
+// not a delay (confirmed by review: a 25-invitation batch mirrored 10 and
+// lost 15 forever). FIXED by staggering instead of dropping: every row still
+// gets its mirror scheduled, just `Math.floor(index / MIRROR_SCHEDULE_CAP)`
+// batches later, `MIRROR_SCHEDULE_STAGGER_MS` apart, so no more than
+// MIRROR_SCHEDULE_CAP ever fire in the same instant and nothing is lost.
+// `mirrorEvent` -> `runMirror`'s own receipt check (attio.ts step (e),
+// `activityExists` on `providerEventId`) makes a mirror idempotent, so
+// staggering rather than deduplicating costs nothing extra on a retry.
+const MIRROR_SCHEDULE_CAP = 10;
+
+// Gap between stagger batches. 30 minutes is this file's own poll cadence
+// (crons.ts: "poll unipile" every 30 minutes) — 2 minutes keeps every batch
+// of a same-cycle overflow, however large, comfortably inside the window
+// before the NEXT poll invocation starts its own disappearance pass, so
+// batches from consecutive cycles are never running at the same instant.
+const MIRROR_SCHEDULE_STAGGER_MS = 2 * 60_000;
 
 const NINETY_DAYS_MS = 90 * 24 * 60 * 60 * 1000;
 const TWELVE_MONTHS_MS = 365 * 24 * 60 * 60 * 1000;
@@ -492,6 +556,34 @@ type DecidePollResult = {
   lastSeenAt: number | null;
 };
 
+// WPU10 U4: resolve a machine-withdrawn observedInvitations row's
+// enrollment, so its Attio mirror can be scheduled. `enrollments` has NO
+// index on its own string `enrollmentId` field, so this is the house
+// prefix-query idiom — exactly reconcile.ts::findEnrollmentByActionKey,
+// copied in shape: split the actionKey with detect.ts's own
+// `personIdFromActionKey`/`enrollmentIdFromActionKey`, query
+// `by_personId_and_state` on personId alone (a legal prefix of that
+// two-field index), then match the enrollment's own `enrollmentId` string
+// field in JS over the small bounded result. Bounded read, never
+// `.collect()`, never `.filter()`.
+async function findEnrollmentByActionKeyForMirror(
+  ctx: MutationCtx,
+  actionKey: string,
+): Promise<Doc<"enrollments"> | null> {
+  const personId = personIdFromActionKey(actionKey);
+  const enrollmentKey = enrollmentIdFromActionKey(actionKey);
+  if (personId === null || enrollmentKey === null) return null;
+  const rows = await ctx.db
+    .query("enrollments")
+    .withIndex("by_personId_and_state", (q) => q.eq("personId", personId))
+    .take(ENROLLMENT_BY_PERSON_SCAN_CAP);
+  return rows.find((row) => row.enrollmentId === enrollmentKey) ?? null;
+}
+
+function logMirrorSkip(fields: Record<string, unknown>): void {
+  console.log(JSON.stringify({ at: "poll.withdrawn_mirror", outcome: "skipped", ...fields }));
+}
+
 // ---------------------------------------------------------------------------
 // applyInvitations — the high-water-mark fold (note 02 §(c.2), invariant I11).
 // ---------------------------------------------------------------------------
@@ -667,6 +759,11 @@ export const applyInvitations = internalMutation({
         .withIndex("by_seat_and_sentAt", (q) => q.eq("seatId", args.seatId))
         .order("desc")
         .take(PENDING_SCAN_CAP);
+      // WPU10 U4 (review fix): counts every machine-withdrawn mirror this
+      // pass schedules, so far — see MIRROR_SCHEDULE_CAP's own comment.
+      // Every one gets scheduled; this index only decides how many
+      // MIRROR_SCHEDULE_STAGGER_MS batches out it lands.
+      let mirrorsScheduled = 0;
       for (const row of priorRows) {
         if (row.resolution !== undefined) continue;
         if (row.lastSeenPendingAt >= args.now) continue; // touched this cycle
@@ -682,6 +779,38 @@ export const applyInvitations = internalMutation({
           withdrawnBy: withdrawnByMachine ? "machine" : undefined,
         });
         resolvedUnknown += 1;
+
+        // Schedule the Attio mirror for a MACHINE withdrawal only — a human
+        // withdrawal (`withdrawnBy` left undefined above) has no enrollment
+        // behind it to prove it, and nothing to mirror (see this file's own
+        // header note on WPU10 U4). `providerEventId` is the invitation's
+        // own `invitedUserId` (review F11: dedupe is on provider_event_id,
+        // not content) — the stable natural key this table is already keyed
+        // by (schema.ts's `by_seat_and_invitedUserId` index), never a
+        // synthesized id.
+        if (withdrawnByMachine) {
+          const enrollment =
+            row.actionKey !== undefined ? await findEnrollmentByActionKeyForMirror(ctx, row.actionKey) : null;
+          if (!enrollment) {
+            // A withdrawal with no enrollment behind it: never fabricate an
+            // id, just log and move on — the patch above already recorded
+            // the resolution.
+            logMirrorSkip({ seatId: args.seatId, invitedUserId: row.invitedUserId, reason: "no_enrollment" });
+            continue;
+          }
+          // Stagger, never drop (review fix, see MIRROR_SCHEDULE_CAP's own
+          // comment): the first MIRROR_SCHEDULE_CAP mirrors of this pass go
+          // out immediately, the next MIRROR_SCHEDULE_CAP one stagger step
+          // later, and so on — every row still gets its mirror scheduled.
+          const delayMs = Math.floor(mirrorsScheduled / MIRROR_SCHEDULE_CAP) * MIRROR_SCHEDULE_STAGGER_MS;
+          await ctx.scheduler.runAfter(delayMs, ATTIO_MIRROR_EVENT_REF, {
+            providerEventId: row.invitedUserId,
+            enrollmentId: enrollment._id,
+            transition: "withdrawn",
+            occurredAt: args.now,
+          });
+          mirrorsScheduled += 1;
+        }
       }
     }
 
@@ -1470,6 +1599,26 @@ export const run = internalAction({
         passed: result.freshness.passed + result.quarantine.passed,
         stops: [...result.freshness.stops, ...result.quarantine.stops],
       };
+    }
+
+    // WPU10 review fix (alerts.ts OPEN ISSUE 2): the standing-conditions
+    // sweep (seat disconnected/errored, day cap hit before mid-afternoon, a
+    // row stuck sending, a needs_human row) folded into this already-cron-
+    // scheduled pass rather than a fifth cron — see `runStandingAlertsSweep`'s
+    // own header comment. Same plain-call, zero-scheduled-job-slot shape as
+    // `reconcilePass` above; carries no ledger stage of its own (an alert is
+    // not a ledger stage — alerts.ts's own file header) and is never allowed
+    // to fail this run's own ledger write, so best-effort only.
+    try {
+      await runStandingAlertsSweep(ctx, now);
+    } catch (err) {
+      console.log(
+        JSON.stringify({
+          at: "poll.standing_alerts_sweep",
+          outcome: "failed",
+          error: err instanceof Error ? err.message : "unknown",
+        }),
+      );
     }
 
     await ctx.runMutation(internal.poll.recordPollRun, {
