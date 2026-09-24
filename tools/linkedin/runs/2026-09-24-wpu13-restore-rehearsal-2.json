@@ -1,0 +1,300 @@
+{
+ "tool": "linkedin",
+ "run_id": "2026-09-24-wpu13-restore-rehearsal-2",
+ "label": "wpu13-restore-rehearsal",
+ "started": "2026-09-24T15:11:21Z",
+ "ended": "2026-09-24T15:12:04Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "restore_steps",
+   "arrived": 9,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "step-7",
+     "reason": "restore:step7_not_run_by_rule",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 36.287
+  },
+  {
+   "name": "quarantine",
+   "arrived": 6,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "li-content-l2-manager-no-note#wpu13-rehearsal-person-r5",
+     "reason": "quarantine:terminal_state",
+     "detail": ""
+    },
+    {
+     "id": "li-content-l2-manager-no-note#wpu13-rehearsal-person-r6",
+     "reason": "quarantine:not_due_before_restore",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "li-content-l2-manager-no-note#wpu13-rehearsal-person-r1",
+     "reason": "quarantine:no_surviving_outbox_row",
+     "detail": ""
+    },
+    {
+     "id": "li-content-l2-manager-no-note#wpu13-rehearsal-person-r2",
+     "reason": "quarantine:outbox_row_quarantined",
+     "detail": ""
+    },
+    {
+     "id": "li-content-l2-manager-no-note#wpu13-rehearsal-person-r3",
+     "reason": "quarantine:no_surviving_outbox_row",
+     "detail": ""
+    },
+    {
+     "id": "li-content-l2-manager-no-note#wpu13-rehearsal-person-r4",
+     "reason": "quarantine:no_surviving_outbox_row",
+     "detail": ""
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "reconcile",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li-content-l2-manager-no-note#wpu13-rehearsal-person-r2#m1",
+     "reason": "restore:held_needs_human",
+     "detail": "{\"priorState\": \"m1_sending\", \"nextStepId\": \"m1\", \"basis\": \"in_flight_at_snapshot\"}"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li-content-l2-manager-no-note#wpu13-rehearsal-person-r1#invite",
+     "reason": "reconcile:delivered_provider_read",
+     "detail": ""
+    },
+    {
+     "id": "li-content-l2-manager-no-note#wpu13-rehearsal-person-r3#m1",
+     "reason": "reconcile:delivered_attio_activity",
+     "detail": ""
+    },
+    {
+     "id": "li-content-l2-manager-no-note#wpu13-rehearsal-person-r4#invite",
+     "reason": "reconcile:absent_due_after_pause",
+     "detail": ""
+    }
+   ],
+   "seconds": 2.267
+  },
+  {
+   "name": "gap_orders",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "regenerate",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 38.554,
+  "by_stage": {
+   "restore_steps": 36.287,
+   "quarantine": 0.0,
+   "reconcile": 2.267,
+   "gap_orders": 0.0,
+   "regenerate": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "verdict": "passed",
+  "target": "wpu13-restore-20260924",
+  "targetExpiresAt": null,
+  "live": "local-standin",
+  "snapshotId": "snap-c25c3632fca0",
+  "snapshotExportStartedAt": "2026-09-24T14:40:49Z",
+  "livePausedAt": 1790262691484,
+  "restoreStartedAt": "2026-09-24T15:11:21Z",
+  "importDoneAt": 1790262706884,
+  "gapHours": 0.51,
+  "controlInSnapshot": {
+   "paused": true,
+   "dryRun": true,
+   "engagedAt": 1789789698762.0
+  },
+  "controlAfterReapply": {
+   "dryRun": true,
+   "engagedAt": 1790262708460,
+   "engagedBy": "luka",
+   "maxActionsPerTick": 1,
+   "paused": true,
+   "reason": "restore: re-applied by hand after import (PRD 3.7 step 2)",
+   "updatedAt": 1790262708460
+  },
+  "proofs": {
+   "control_reapplied": {
+    "ok": true,
+    "detail": "paused + dryRun re-applied by luka after the import; UNIPILE_API_KEY on the target is this run's placeholder"
+   },
+   "quarantine_landed": {
+    "ok": true,
+    "detail": "4 quarantined enrollment(s) and 1 outbox row(s) landed quarantined; 2 exempt"
+   },
+   "no_snapshot_slot_replayed": {
+    "ok": true,
+    "detail": "1 snapshot-open slot(s) in today's plan read expired, never consumed; no slot consumed after the import"
+   },
+   "future_work_regenerated": {
+    "ok": true,
+    "detail": "{\"kh7aecsagdw6d24st135941rvd8eqe37\": \"drawn\"}"
+   },
+   "no_second_send": {
+    "ok": true,
+    "detail": "2 delivered step(s), each with exactly one sent outbox row; no machine send reserved or claimed after the import"
+   },
+   "born_paused": {
+    "ok": true,
+    "detail": "40 function executions on the target, none before control was armed paused + dryRun"
+   }
+  },
+  "rtoSeconds": 25.88,
+  "rtoMeasures": "wall clock from the driver's start to the end of step 6, including step 0 (starting the isolated target); excludes the live stand-in's setup and teardown",
+  "totalSeconds": 43.747,
+  "rehearsalSetupSeconds": 10.407,
+  "stepSeconds": {
+   "live-standin": 10.407,
+   "step-0": 1.532,
+   "step-1": 0.704,
+   "step-2": 16.733,
+   "step-3": 0.675,
+   "step-4": 3.503,
+   "step-5": 1.047,
+   "step-6": 1.686,
+   "step-7": 0.0
+  },
+  "rows": [
+   {
+    "key": "li-content-l2-manager-no-note#wpu13-rehearsal-person-r1#invite",
+    "basis": "due_in_gap",
+    "outcome": "sent",
+    "evidenceKind": "provider_read",
+    "evidenceSource": "unipile:fake_fixture"
+   },
+   {
+    "key": "li-content-l2-manager-no-note#wpu13-rehearsal-person-r2#m1",
+    "basis": "in_flight_at_snapshot",
+    "outcome": "held",
+    "priorState": "m1_sending",
+    "nextStepId": "m1",
+    "evidenceKind": null,
+    "evidenceSource": "restore:no_evidence"
+   },
+   {
+    "key": "li-content-l2-manager-no-note#wpu13-rehearsal-person-r3#m1",
+    "basis": "due_in_gap",
+    "outcome": "sent",
+    "evidenceKind": "attio_activity",
+    "evidenceSource": "attio:linkedin_activities:wpu13-rehearsal-activity-R3"
+   },
+   {
+    "key": "li-content-l2-manager-no-note#wpu13-rehearsal-person-r4#invite",
+    "basis": "due_in_gap",
+    "outcome": "absent",
+    "evidenceKind": "due_after_pause",
+    "evidenceSource": "calendar:live_paused_at"
+   }
+  ],
+  "gapOrders": [],
+  "teardown": "2 local backend(s) stopped; their databases, workspaces and logs were deleted with the workdir",
+  "gapCohort": [
+   {
+    "key": "R1",
+    "enrollmentKey": "li-content-l2-manager-no-note#wpu13-rehearsal-person-r1",
+    "state": "planned",
+    "nextStepId": "invite",
+    "expect": "quarantined (due in the gap, no surviving outbox row); FakeUnipile shows the invitation went out in the gap -> recorded sent, no second send"
+   },
+   {
+    "key": "R2",
+    "enrollmentKey": "li-content-l2-manager-no-note#wpu13-rehearsal-person-r2",
+    "state": "m1_sending",
+    "nextStepId": "m1",
+    "expect": "quarantined (in flight at the snapshot, its outbox row survives and is quarantined too); no evidence either way -> held needs_human"
+   },
+   {
+    "key": "R3",
+    "enrollmentKey": "li-content-l2-manager-no-note#wpu13-rehearsal-person-r3",
+    "state": "connected",
+    "nextStepId": "m1",
+    "expect": "quarantined (due in the gap); an Attio linkedin_activities row with the same text -> recorded sent, no second send"
+   },
+   {
+    "key": "R4",
+    "enrollmentKey": "li-content-l2-manager-no-note#wpu13-rehearsal-person-r4",
+    "state": "planned",
+    "nextStepId": "invite",
+    "expect": "quarantined (due in the gap); it fell due only after live was paused -> provably absent, quarantine cleared"
+   },
+   {
+    "key": "R5",
+    "enrollmentKey": "li-content-l2-manager-no-note#wpu13-rehearsal-person-r5",
+    "state": "withdrawn",
+    "nextStepId": null,
+    "expect": "exempt: already terminal at the snapshot"
+   },
+   {
+    "key": "R6",
+    "enrollmentKey": "li-content-l2-manager-no-note#wpu13-rehearsal-person-r6",
+    "state": "planned",
+    "nextStepId": "invite",
+    "expect": "exempt: not due before the restore"
+   }
+  ],
+  "targetEvidence": {
+   "functionExecutions": 40,
+   "byFunction": {
+    "alerts:loadStandingFacts": 2,
+    "alerts:recordAlert": 1,
+    "control:pause": 1,
+    "control:setDryRun": 1,
+    "control:status": 3,
+    "plan:drawAllSeats": 1,
+    "plan:redrawDay": 1,
+    "poll:applyInvitations": 1,
+    "poll:applyRelations": 1,
+    "poll:decidePoll": 3,
+    "poll:failPoll": 1,
+    "poll:listSeatsForPoll": 2,
+    "poll:recordPollRun": 2,
+    "poll:run": 2,
+    "reconcile:applyFreshness": 1,
+    "reconcile:applyQuarantineResolution": 4,
+    "reconcile:instrumentation": 2,
+    "reconcile:repairMirrors": 2,
+    "reconcile:selectAttempts": 2,
+    "reconcile:selectOrphanedPollReservations": 2,
+    "reconcile:selectQuarantined": 3,
+    "reconcile:selectStaleObservations": 2
+   },
+   "sendFunctionsRun": [],
+   "functionsDigest": "e81e0f212263c55c806d7cd739cb5243d20e1204165ac45af51e38496deefb94"
+  },
+  "openIssues": [
+   "OI-4"
+  ]
+ }
+}

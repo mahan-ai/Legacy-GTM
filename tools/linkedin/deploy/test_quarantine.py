@@ -190,6 +190,9 @@ def check_write_quarantined_snapshot(failures: list[str]) -> None:
                         _fail(failures, f"write_quarantined_snapshot: {key} quarantineReason wrong")
                     if after.get("quarantinedAt") != RESTORE_AT_MS:
                         _fail(failures, f"write_quarantined_snapshot: {key} quarantinedAt wrong")
+                    if not isinstance(after.get("quarantinedAt"), float):
+                        # a bare JSON integer imports as int64 and fails v.number()
+                        _fail(failures, f"write_quarantined_snapshot: {key} quarantinedAt not a float")
                     if after.get("_id") != before.get("_id") or after.get("_creationTime") != before.get("_creationTime"):
                         _fail(failures, f"write_quarantined_snapshot: {key} _id/_creationTime not preserved")
                 else:

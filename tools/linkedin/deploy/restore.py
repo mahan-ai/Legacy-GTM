@@ -23,11 +23,23 @@ never from attempt rows, precisely because the attempts are what the
 restore deletes.
 
 **The isolated target is a local Convex backend, never a cloud deployment**
-(decisions.md 2026-09-24 17:14, answered by Luka): `--target` names it
-outright and `write_target_env` always writes `CONVEX_DEPLOYMENT=local:
-<target>`. Fallback, not this file's concern to guess at further: a Convex
-preview deployment with a deploy key Luka creates by hand, only if a local
-backend cannot run the six steps.
+(decisions.md 2026-09-24 17:14, answered by Luka). `--create-target` starts
+one (`localtarget.LocalBackend`: the CLI's own `convex-local-backend`
+binary, bound to 127.0.0.1, inside this run's workdir) and every call
+against it is addressed as a self-hosted deployment
+(`CONVEX_SELF_HOSTED_URL` + `CONVEX_SELF_HOSTED_ADMIN_KEY`, written by
+`write_target_env`). The first live run proved `CONVEX_DEPLOYMENT=local:
+<target>` unusable: the CLI treats a `local:` deployment as part of the
+linked cloud project and failed step 0 asking the control plane about it.
+Fallback, not this file's concern to guess at further: a Convex preview
+deployment with a deploy key Luka creates by hand, only if a local backend
+cannot run the six steps.
+
+**The rehearsal never points at fine-ladybug-452** beyond the backup's own
+read-only export. `--live local-standin` stands up a second local backend,
+restored verbatim from the same snapshot and paused by hand with
+`control:pause`, as the live deployment step 1 reads. A real restore passes
+the real live deployment instead.
 
 **The rehearsal makes NO LinkedIn action, real or read** (decisions.md,
 same entry, OI-1/OI-3): the target never holds the real Unipile key, and
@@ -72,6 +84,8 @@ from tools.linkedin.deploy import backup  # noqa: E402
 from tools.linkedin.deploy import quarantine  # noqa: E402
 from tools.linkedin.deploy import evidence  # noqa: E402
 from tools.linkedin.deploy import proofs  # noqa: E402
+from tools.linkedin.deploy import gapseed  # noqa: E402
+from tools.linkedin.deploy import localtarget  # noqa: E402
 from tools.linkedin.deploy.reasons import RESTORE_REASONS, RESTORE_FLAGS  # noqa: E402
 from tools.linkedin.deploy.smoke import parse_deployment  # noqa: E402
 
@@ -98,21 +112,55 @@ DEV_DEPLOYMENT = "fine-ladybug-452"
 # is always this constant (review finding: `--local --deployment <target>`
 # on `convex dev`, and every later plain `--deployment <target>` on `env`/
 # `run`/`import`/`export`, were both wrong for the same underlying reason).
+#
+# 2026-09-24 live run: `--deployment local` is wrong on the wire too (the
+# CLI resolves it against the linked cloud project). The literal stays this
+# driver's own vocabulary for "the isolated target" -- every argv below
+# carries it, and the tests route on it -- and `Runner` realises it: a call
+# carrying `--deployment local` runs against the local backend step 0
+# registered, with the pair dropped and the self-hosted URL/admin key in
+# that one call's environment. `LIVE_STANDIN` works the same way for the
+# rehearsal's live stand-in.
 TARGET_DEPLOYMENT_SELECTOR = "local"
+LIVE_STANDIN = "local-standin"
+FUNCTIONS_DIR = os.path.join(REPO_ROOT, "tools", "linkedin", "convex")
+CONVEX_CONFIG_PATH = os.path.join(FUNCTIONS_DIR, "convex.config.ts")
 
 AGENT_NAMES = frozenset({"agent", "engine", "swarm", "system"})
 ENV_LOCAL_PATH = os.path.join(REPO_ROOT, ".env.local")
 ENV_PATH = os.path.join(REPO_ROOT, ".env")
 
-# The six declared variables (PRD 3.7). Never printed.
+# The seven declared variables (PRD 3.7; WPU16 replaced SLACK_WEBHOOK_URL
+# with SLACK_BOT_TOKEN + SLACK_ALERTS_CHANNEL). A push fails with
+# MissingEnvironmentVariables unless every one exists on the target, so each
+# gets a placeholder there; `test_restore` pins this list against
+# `convex.config.ts`. Never printed.
 _ENGINE_ENV_VARS = (
     "UNIPILE_API_KEY",
     "UNIPILE_DSN",
     "UNIPILE_WEBHOOK_SECRET",
     "ENGINE_FACADE_KEY",
-    "SLACK_WEBHOOK_URL",
+    "SLACK_BOT_TOKEN",
+    "SLACK_ALERTS_CHANNEL",
     "ATTIO_API_KEY",
 )
+
+# Never the real DSN: a provider base URL on the discard port of the
+# target's own machine, so even a stray call fails locally.
+PLACEHOLDER_DSN = "http://127.0.0.1:9/restore-disabled"
+
+
+def placeholder_env() -> dict[str, str]:
+    """Placeholder values for every declared variable; none is real."""
+    return {
+        "UNIPILE_API_KEY": "restore-disabled-" + secrets.token_hex(32),
+        "UNIPILE_DSN": PLACEHOLDER_DSN,
+        "UNIPILE_WEBHOOK_SECRET": secrets.token_hex(32),
+        "ENGINE_FACADE_KEY": secrets.token_hex(32),
+        "SLACK_BOT_TOKEN": "restore-disabled-" + secrets.token_hex(24),
+        "SLACK_ALERTS_CHANNEL": "restore-disabled",
+        "ATTIO_API_KEY": "restore-disabled-" + secrets.token_hex(32),
+    }
 
 # Same scan deploy.sh/backup.py run before any npx call.
 _PROD_KEY_RE = re.compile(r"^(prod|production|project):", re.IGNORECASE)
@@ -151,9 +199,40 @@ class Runner:
     than trusted from the ambient shell, the same rule deploy.sh follows.
     stdout/stderr are captured, never echoed, so a secret that leaks into a
     command's own output never reaches a terminal or a log.
+
+    A call aimed at a registered LOCAL backend (`--deployment local` or
+    `--deployment local-standin`, or `--env-file` naming that backend's own
+    env file) runs from the backend's isolated workspace, with the selector
+    pair dropped and the self-hosted URL and admin key in its environment;
+    ambient `CONVEX_*` selectors are scrubbed so nothing else can win. A
+    local selector with no backend registered never reaches `npx` at all:
+    it fails closed here.
     """
 
+    def __init__(self) -> None:
+        self.backends: dict[str, "localtarget.LocalBackend"] = {}
+
+    def register(self, selector: str, backend: "localtarget.LocalBackend") -> None:
+        self.backends[selector] = backend
+
     def run(self, argv: list[str], *, env_file: str | None = None) -> subprocess.CompletedProcess:
+        argv = list(argv)
+        backend = None
+        if "--deployment" in argv:
+            i = argv.index("--deployment")
+            selector = argv[i + 1] if i + 1 < len(argv) else ""
+            if selector in (TARGET_DEPLOYMENT_SELECTOR, LIVE_STANDIN):
+                backend = self.backends.get(selector)
+                if backend is None:
+                    return subprocess.CompletedProcess(
+                        ["npx", *argv], 2, "", f"no local backend registered for {selector}")
+                del argv[i:i + 2]
+        elif "--env-file" in argv:
+            path = argv[argv.index("--env-file") + 1]
+            backend = next((b for b in self.backends.values() if b.env_file == path), None)
+        if backend is not None:
+            return subprocess.run(["npx", *argv], cwd=backend.workspace, capture_output=True,
+                                  text=True, env=backend.call_env())
         env = os.environ.copy()
         if env_file:
             env.update(load_env_file(env_file))
@@ -163,6 +242,8 @@ class Runner:
 
 
 RUNNER_FACTORY = Runner
+# Test seam, like RUNNER_FACTORY: how step 0 brings a local backend up.
+BACKEND_FACTORY = localtarget.LocalBackend.start
 
 
 def load_env_file(path: str) -> dict[str, str]:
@@ -244,6 +325,7 @@ class Args:
     plan: bool
     create_target: bool
     reconcile_key: bool
+    gap_fixture: str | None = None
 
 
 def parse_args(argv: list[str]) -> Args:
@@ -257,12 +339,14 @@ def parse_args(argv: list[str]) -> Args:
     mode.add_argument("--run", action="store_true")
     parser.add_argument("--create-target", action="store_true", dest="create_target")
     parser.add_argument("--reconcile-key", action="store_true", dest="reconcile_key")
+    parser.add_argument("--gap-fixture", dest="gap_fixture", default=None)
     try:
         ns = parser.parse_args(argv)
     except (argparse.ArgumentError, SystemExit) as exc:
         raise RestoreRefusal("usage", str(exc), exit_code=64) from None
     return Args(target=ns.target, live=ns.live, snapshot_id=ns.snapshot_id, by=ns.by,
-                plan=not ns.run, create_target=ns.create_target, reconcile_key=ns.reconcile_key)
+                plan=not ns.run, create_target=ns.create_target, reconcile_key=ns.reconcile_key,
+                gap_fixture=ns.gap_fixture)
 
 
 # ----------------------------------------------------------- run-level refusals
@@ -335,20 +419,14 @@ def make_workdir(backup_dir: str) -> Workdir:
     )
 
 
-def write_target_env(workdir: Workdir, target: str) -> None:
-    """`local:` (decisions.md 2026-09-24 17:14): the isolated target is a
-    LOCAL Convex backend, never a cloud deployment named alongside
-    `fine-ladybug-452` -- no deploy key, no cost, no network for the
-    rehearsal's own six-step restore. `parse_deployment_value` (smoke.py)
-    already strips a `local:` prefix exactly like a `dev:` one, so nothing
-    downstream that reads `CONVEX_DEPLOYMENT` needs to change. (Fallback:
-    if a local backend cannot run the six steps, decisions.md's own
-    fallback is a Convex PREVIEW deployment with a deploy key Luka creates
-    by hand -- that path is not this function's concern; it still only
-    ever writes what `--target` was given.)"""
-    with open(workdir.target_env, "w") as f:
-        f.write(f"CONVEX_DEPLOYMENT=local:{target}\n")
-    os.chmod(workdir.target_env, 0o600)
+def write_target_env(workdir: Workdir, backend: "localtarget.LocalBackend") -> None:
+    """The env file every target call and the code push select the
+    isolated target with: the local backend's self-hosted URL (always
+    127.0.0.1) and its admin key, mode 0600 inside the workdir, never
+    printed. Never `CONVEX_DEPLOYMENT`: `local:<name>` is a cloud-project
+    form (the 2026-09-24 step-0 failure) and would also collide with the
+    repo's own `.env.local`."""
+    localtarget.write_env_file(workdir.target_env, backend.url, backend.admin_key)
 
 
 def teardown_workdir(workdir: Workdir | None) -> None:
@@ -376,7 +454,8 @@ def assert_env_local_unchanged(baseline: str) -> None:
 # ------------------------------------------------------------------------ plan
 
 PLAN_STEPS = [
-    "step-0 (optional): start the isolated local Convex backend named by --target",
+    "step-0 (with --live local-standin): restore the snapshot into a second local backend and pause it by hand, as the live deployment",
+    "step-0 (with --create-target): start the isolated local backend (127.0.0.1, self-hosted admin key), mark it, arm control paused + dryRun before any code",
     "step-1: read live control:status, require paused + no open slots + no active attempts",
     "step-2: mint placeholder secrets, push code, import the snapshot, re-apply pause + dryRun by hand",
     "step-3: verification export of the target, confirm the quarantine landed",
@@ -446,6 +525,12 @@ class RunState:
     target_seats: list[dict] = field(default_factory=list)
     env_local_baseline: str = ""
     env_dict: dict = field(default_factory=dict)
+    backends: list = field(default_factory=list)
+    armed_at_ms: int | None = None
+    gap: "gapseed.SeededGap | None" = None
+    restore_source_zip: str | None = None
+    target_evidence: dict = field(default_factory=dict)
+    recovered_monotonic: float | None = None
     # OI-1, OI-2, OI-3 answered by Luka 2026-09-24 17:14 (decisions.md): no
     # LinkedIn action ever, dev untouched, no real Unipile key on the
     # target. OI-4 (an Attio order present in the gap with no matching
@@ -468,50 +553,129 @@ def _step_timer(state: RunState, name: str):
 
 # ---------------------------------------------------------------------- step 0
 
+def _backend_name(label: str) -> str:
+    cleaned = re.sub(r"[^a-z0-9-]+", "-", label.lower()).strip("-")
+    return (cleaned or "target")[:48]
+
+
+def _arm_control_row(state: RunState, now_ms: int) -> dict:
+    """The target's `control` row before any code exists: the snapshot's own
+    global row (so it satisfies the schema the push will check it against)
+    with `paused` and `dryRun` forced on and this operator's name on it."""
+    rows = quarantine.read_snapshot_tables(state.snapshot.zip_path, ("control",))["control"]
+    base = next((r for r in rows if r.get("scope") == "global"), None) or {"scope": "global"}
+    row = {k: v for k, v in base.items() if not k.startswith("_")}
+    row.update({
+        "scope": "global", "paused": True, "dryRun": True, "maxActionsPerTick": 1,
+        "engagedBy": state.args.by, "engagedAt": now_ms, "updatedAt": now_ms,
+        "reason": "restore: target armed paused + dryRun before any code exists (PRD 3.7 step 2)",
+    })
+    return gapseed.as_convex_numbers(row)
+
+
+def _set_placeholders(state: RunState, selector: str) -> dict[str, str]:
+    placeholders = placeholder_env()
+    for name in _ENGINE_ENV_VARS:
+        run_npx(state.runner, ["convex", "env", "set", name, placeholders[name],
+                                "--deployment", selector])
+        assert_env_local_unchanged(state.env_local_baseline)
+    return placeholders
+
+
+def _start_backend(state: RunState, subdir: str, name: str, env_file: str | None = None):
+    backend = BACKEND_FACTORY(os.path.join(state.workdir.path, subdir), name,
+                              functions_src=FUNCTIONS_DIR, repo_root=REPO_ROOT, env_file=env_file)
+    state.backends.append(backend)
+    return backend
+
+
+def step0_live_standin(state: RunState) -> None:
+    """Rehearsal only (`--live local-standin`): the live deployment step 1
+    reads, without touching fine-ladybug-452. A second local backend,
+    restored VERBATIM from the same snapshot -- dev exactly as it stood at
+    the snapshot instant -- with the engine's code pushed, and then paused
+    by hand with the engine's own `control:pause` (OI-2: a human pauses
+    live before a restore; on the stand-in this run does it, by `--by`).
+    Timed as `live-standin` and kept out of `rtoSeconds`: a real restore
+    has a live deployment already."""
+    stage = state.ledger.stage("restore_steps")
+    stage.arrive("step-0-live-standin")
+    with _step_timer(state, "live-standin"):
+        try:
+            backend = _start_backend(state, "live-standin", "wpu13-live-standin")
+        except (localtarget.LocalTargetError, OSError) as exc:
+            stage.stop("step-0-live-standin", "restore:target_not_started", type(exc).__name__)
+            raise RestoreFailure("restore:target_not_started", "the live stand-in did not start") from None
+        state.runner.register(LIVE_STANDIN, backend)
+        _set_placeholders(state, LIVE_STANDIN)
+        results = [
+            run_npx(state.runner, ["convex", "dev", "--once", "--typecheck", "disable",
+                                    "--codegen", "disable", "--env-file", backend.env_file]),
+            run_npx(state.runner, ["convex", "import", "--deployment", LIVE_STANDIN,
+                                    "--replace-all", "-y", state.snapshot.zip_path]),
+            run_npx(state.runner, ["convex", "run", "control:pause", json.dumps({
+                "by": state.args.by,
+                "reason": "rehearsal: OI-2 human pause of the live stand-in before the restore"}),
+                "--deployment", LIVE_STANDIN]),
+        ]
+        assert_env_local_unchanged(state.env_local_baseline)
+        if any(r.returncode != 0 for r in results):
+            stage.stop("step-0-live-standin", "restore:target_not_started")
+            raise RestoreFailure("restore:target_not_started", "the live stand-in could not be restored and paused")
+    stage.pass_on("step-0-live-standin")
+
+
 def step0_create_target(state: RunState) -> str:
     """decisions.md 2026-09-24 17:14: the isolated target is a LOCAL Convex
-    backend -- no deploy key, no cost, and no cloud deployment minted
-    alongside `fine-ladybug-452`. Brought up the same way `step2_restore`'s
-    own code push already does (review finding: `--local --deployment
-    <target>` is not that way -- `convex dev` rejects `--deployment`
-    outright ("can't be used with `npx convex dev`") and `--local` is
-    deprecated, confirmed against this repo's installed CLI, so this call
-    always raised `restore:import_failed` before anything else in this
-    driver ran, and never left a ledger row explaining why): `--env-file`
-    pointing at the SAME `target.env` `write_target_env` writes, whose
-    `CONVEX_DEPLOYMENT=local:<target>` line is what actually selects
-    Convex's own local dev backend (a real deployment name, `dev`/`prod`,
-    or the literal word `local` are the only other forms `--deployment`
-    itself accepts -- `TARGET_DEPLOYMENT_SELECTOR`'s own comment has the
-    full citation). Unlike a cloud `deployment create`, a local backend
-    has no opaque server-assigned name to react to, so `main()` now writes
-    `target.env` BEFORE this function runs rather than after.
+    backend -- no deploy key, no cost, no cloud deployment minted alongside
+    `fine-ladybug-452`, no cloud project involved at all.
 
-    Fallback (decisions.md's own words, not this function's concern): "a
-    Convex preview deployment only if a local import cannot run the six
-    steps" -- that path needs a deploy key Luka creates by hand in the
-    Convex dashboard, and parks the package with its own ledger line;
-    nothing here guesses at that. **Open issue for Luka:** Convex's own
-    local dev backend is ONE per project (team+project, not per `--target`
-    name) -- every rehearsal with `--create-target` brings up or reuses
-    that SAME backend, never a fresh one distinguished by `--target`'s own
-    string. `isolation_check` (step 2) still refuses to proceed if that
-    backend already holds a seat, so a populated backend is never silently
-    reused -- but a truly separate deployment per run, if that is what
-    "gets a deployment of its own" is meant to guarantee, needs the
-    Fallback path above instead; not guessed at here."""
+    What failed live (2026-09-24 14:41Z): this step ran `npx convex dev
+    --once --env-file` with `CONVEX_DEPLOYMENT=local:<target>`, and Convex
+    CLI 1.46 treats a `local:` deployment as part of the linked cloud
+    project -- it asked the control plane about `<target>` ("You don't have
+    access to the selected project") and then tried to prompt. Now:
+    `localtarget.LocalBackend` starts the CLI's own `convex-local-backend`
+    binary inside this run's workdir (127.0.0.1 only, telemetry off, every
+    action `fetch` pointed at a dead local proxy, a function log kept), and
+    `write_target_env` records its self-hosted URL and admin key, the form
+    every CLI command accepts non-interactively. One backend per run, named
+    after `--target`, deleted with the workdir.
+
+    Born paused: before any code exists the target gets its isolation
+    marker and a `control` row with `paused` and `dryRun` on, so the crons
+    a code push starts (interval crons fire immediately on push -- seen on
+    the first local run) never see an unpaused engine. Step 2 still
+    re-applies both by hand after the import; this only closes the window
+    before it."""
     stage = state.ledger.stage("restore_steps")
     stage.arrive("step-0")
-    argv = ["convex", "dev", "--once", "--env-file", state.workdir.target_env]
     with _step_timer(state, "step-0"):
-        result = run_npx(state.runner, argv)
-        if result.returncode != 0:
-            stage.stop("step-0", "restore:import_failed")
-            raise RestoreFailure("restore:import_failed", "local backend did not start")
-        run_npx(state.runner, ["convex", "env", "set", "ENGINE_RESTORE_TARGET", "wpu13",
-                                "--deployment", TARGET_DEPLOYMENT_SELECTOR])
+        try:
+            backend = _start_backend(state, "target", _backend_name(state.args.target),
+                                     env_file=state.workdir.target_env)
+        except (localtarget.LocalTargetError, OSError) as exc:
+            stage.stop("step-0", "restore:target_not_started", type(exc).__name__)
+            raise RestoreFailure("restore:target_not_started", "local backend did not start") from None
+        state.runner.register(TARGET_DEPLOYMENT_SELECTOR, backend)
+        write_target_env(state.workdir, backend)
+
+        marker = run_npx(state.runner, ["convex", "env", "set", "ENGINE_RESTORE_TARGET", "wpu13",
+                                         "--deployment", TARGET_DEPLOYMENT_SELECTOR])
+        arm_path = os.path.join(state.workdir.path, "arm-control.jsonl")
+        with open(arm_path, "w") as f:
+            f.write(json.dumps(_arm_control_row(state, _now_ms())) + "\n")
+        os.chmod(arm_path, 0o600)
+        arm = run_npx(state.runner, ["convex", "import", "--table", "control", "--replace", "-y",
+                                      arm_path, "--deployment", TARGET_DEPLOYMENT_SELECTOR])
+        state.armed_at_ms = _now_ms()
+        assert_env_local_unchanged(state.env_local_baseline)
+        if marker.returncode != 0 or arm.returncode != 0:
+            stage.stop("step-0", "restore:target_not_started")
+            raise RestoreFailure("restore:target_not_started",
+                                  "the local backend did not take its marker and paused control row")
     stage.pass_on("step-0")
-    print(f"local backend up: {state.args.target} (no expiration; stop it and clear its data when done)")
+    print(f"local backend up: {state.args.target} (127.0.0.1 only; stopped and deleted at the end of this run)")
     return state.args.target
 
 
@@ -575,18 +739,7 @@ def step2_restore(state: RunState) -> None:
             stage.stop("step-2", "restore:target_not_isolated")
             raise
 
-        placeholders = {
-            "UNIPILE_API_KEY": "restore-disabled-" + secrets.token_hex(32),
-            "UNIPILE_WEBHOOK_SECRET": secrets.token_hex(32),
-            "ENGINE_FACADE_KEY": secrets.token_hex(32),
-            "SLACK_WEBHOOK_URL": "https://hooks.slack.com/services/restore/disabled/" + secrets.token_hex(16),
-            "ATTIO_API_KEY": "restore-disabled-" + secrets.token_hex(32),
-            "UNIPILE_DSN": state.env_dict.get("UNIPILE_DSN", ""),
-        }
-        for name in _ENGINE_ENV_VARS:
-            run_npx(state.runner, ["convex", "env", "set", name, placeholders[name],
-                                    "--deployment", TARGET_DEPLOYMENT_SELECTOR])
-            assert_env_local_unchanged(state.env_local_baseline)
+        placeholders = _set_placeholders(state, TARGET_DEPLOYMENT_SELECTOR)
 
         push_result = run_npx(state.runner, ["convex", "dev", "--once", "--typecheck", "enable",
                                 "--codegen", "disable", "--env-file", state.workdir.target_env])
@@ -595,8 +748,23 @@ def step2_restore(state: RunState) -> None:
             stage.stop("step-2", "restore:import_failed")
             raise RestoreFailure("restore:import_failed", "code push to the target deployment failed")
 
+        # The simulated gap (OI-1, rehearsal only): the cohort is layered
+        # into this run's own copy of the snapshot, as the engine would have
+        # held it at the snapshot instant, BEFORE the quarantine is computed
+        # -- so step 3 decides its quarantine exactly as it would for real
+        # rows.
+        state.restore_source_zip = state.snapshot.zip_path
+        if state.args.gap_fixture:
+            seeded_zip = os.path.join(state.workdir.path, "seeded.zip")
+            state.gap = gapseed.write_seeded_snapshot(
+                state.snapshot.zip_path, seeded_zip, gapseed.load_cohort(state.args.gap_fixture),
+                anchors={"snapshot": state.snapshot_export_started_at_ms or 0,
+                         "livePaused": state.live_paused_at_ms or 0,
+                         "restore": state.now_ms})
+            state.restore_source_zip = seeded_zip
+
         transform = quarantine.write_quarantined_snapshot(
-            state.snapshot.zip_path, state.workdir.restore_zip, restore_at_ms=state.now_ms)
+            state.restore_source_zip, state.workdir.restore_zip, restore_at_ms=state.now_ms)
         state.transform = transform
 
         result = run_npx(state.runner, ["convex", "import", "--deployment", TARGET_DEPLOYMENT_SELECTOR,
@@ -638,7 +806,11 @@ def step2_restore(state: RunState) -> None:
 
         violations = proofs.control_reapplied((status.get("global") or {}), by=state.args.by,
                                                import_done_ms=state.import_done_ms)
-        state.proofs["control_reapplied"] = {"ok": not violations, "detail": "; ".join(violations)}
+        state.proofs["control_reapplied"] = {
+            "ok": not violations,
+            "detail": "; ".join(violations) or (
+                f"paused + dryRun re-applied by {state.args.by} after the import; "
+                f"UNIPILE_API_KEY on the target is this run's placeholder")}
 
         key_get = run_npx(state.runner, ["convex", "env", "get", "UNIPILE_API_KEY",
                                           "--deployment", TARGET_DEPLOYMENT_SELECTOR])
@@ -667,7 +839,12 @@ def step3_verify_quarantine(state: RunState) -> None:
         after = quarantine.read_snapshot_tables(state.workdir.verify1_zip, _SNAPSHOT_TABLES)
         transform = state.transform
         violations = proofs.quarantine_landed(after, transform.quarantined)
-        state.proofs["quarantine_landed"] = {"ok": not violations, "detail": "; ".join(violations)}
+        state.proofs["quarantine_landed"] = {
+            "ok": not violations,
+            "detail": "; ".join(violations) or (
+                f"{len(transform.quarantined)} quarantined enrollment(s) and "
+                f"{len(transform.outbox_quarantined)} outbox row(s) landed quarantined; "
+                f"{len(transform.exempt)} exempt")}
 
         for row in transform.quarantined:
             q_stage.arrive(row.ledger_id)
@@ -814,7 +991,7 @@ def step4_reconcile(state: RunState, attio: "Attio | None") -> None:
         run_npx(state.runner, ["convex", "run", "poll:run",
                                 json.dumps({"now": state.now_ms, "scheduleMirrors": False}),
                                 "--deployment", TARGET_DEPLOYMENT_SELECTOR])
-        fake_deliveries = _load_fake_unipile_deliveries()
+        fake_deliveries = _load_fake_unipile_deliveries() + (state.gap.deliveries if state.gap else [])
 
         # `reconcile:selectQuarantined` returns a BARE ARRAY (its own
         # `returns: v.array(quarantineRowValidator)`), never a `{"rows":
@@ -978,7 +1155,8 @@ def step4_reconcile(state: RunState, attio: "Attio | None") -> None:
                 attio_enrollments = []
         else:
             attio_enrollments = []
-        snapshot_tables = quarantine.read_snapshot_tables(state.snapshot.zip_path, ("enrollments",))
+        snapshot_tables = quarantine.read_snapshot_tables(
+            state.restore_source_zip or state.snapshot.zip_path, ("enrollments",))
         missing, _present = evidence.gap_orders(
             attio_enrollments, snapshot_tables["enrollments"], window_start_ms=window_start_ms)
         # `gap_orders` matches by person id alone (evidence.py's own
@@ -1044,6 +1222,15 @@ def step6_regenerate(state: RunState) -> None:
     regen_stage = state.ledger.stage("regenerate")
     transform = state.transform
     with _step_timer(state, "step-6"):
+        # Eligibility is read at redraw time, not trusted from step 2's
+        # read: step 4's `poll:run` runs in between and may move a seat
+        # (with only placeholder credentials on the target, its provider
+        # reads fail), and `drawDayForSeat` decides on the seat as it is now.
+        fresh = _parse_json_stdout(run_npx(state.runner, [
+            "convex", "run", "control:status", f'{{"now":{_now_ms()}}}',
+            "--deployment", TARGET_DEPLOYMENT_SELECTOR]).stdout).get("seats")
+        if isinstance(fresh, list) and fresh:
+            state.target_seats = fresh
         # `plan:redrawDay`'s `seatId` is `v.id("seats")` -- the Convex DOC
         # id (`control:status`'s own `_id`), never the human `seatId`
         # string (`statusSeatValidator.seatId: v.string()`) -- and
@@ -1093,7 +1280,7 @@ def step6_regenerate(state: RunState) -> None:
         # proof to exactly the slots whose SNAPSHOT plan matches the
         # seat's CURRENT `localDate` -- the plan actually being redrawn.
         snapshot_slots_and_plans = quarantine.read_snapshot_tables(
-            state.snapshot.zip_path, ("slots", "dayPlans"))
+            state.restore_source_zip or state.snapshot.zip_path, ("slots", "dayPlans"))
         snapshot_plan_local_date = {p["_id"]: p.get("localDate")
                                      for p in snapshot_slots_and_plans["dayPlans"]}
         must_expire_slot_ids = {
@@ -1112,12 +1299,19 @@ def step6_regenerate(state: RunState) -> None:
         send_violations = proofs.no_second_send(
             after, state.delivered_keys, import_done_ms=state.import_done_ms)
 
-        state.proofs["no_snapshot_slot_replayed"] = {"ok": not replay_violations,
-                                                       "detail": "; ".join(replay_violations)}
+        state.proofs["no_snapshot_slot_replayed"] = {
+            "ok": not replay_violations,
+            "detail": "; ".join(replay_violations) or (
+                f"{len(must_expire_slot_ids)} snapshot-open slot(s) in today's plan read expired, never "
+                f"consumed; no slot consumed after the import")}
         state.proofs["future_work_regenerated"] = {"ok": all(v == "drawn" or v == "ineligible"
                                                                for v in draw_result.values()),
                                                      "detail": json.dumps(draw_result)}
-        state.proofs["no_second_send"] = {"ok": not send_violations, "detail": "; ".join(send_violations)}
+        state.proofs["no_second_send"] = {
+            "ok": not send_violations,
+            "detail": "; ".join(send_violations) or (
+                f"{len(state.delivered_keys)} delivered step(s), each with exactly one sent outbox row; "
+                f"no machine send reserved or claimed after the import")}
 
         for seat_id in seat_ids:
             regen_stage.arrive(seat_id)
@@ -1150,6 +1344,55 @@ def step7_never_run(state: RunState) -> None:
     state.step_seconds["step-7"] = 0.0
 
 
+# ------------------------------------------------------------ target evidence
+
+def _record_target_evidence(state: RunState) -> None:
+    """What the target's own function log says ran, from the local
+    backend's log sink: every function execution by name, and the
+    `born_paused` proof -- nothing executed before step 0 armed `control`
+    paused + dryRun."""
+    target = state.runner.backends.get(TARGET_DEPLOYMENT_SELECTOR) \
+        if hasattr(state.runner, "backends") else None
+    if target is None:
+        return
+    executions = target.function_executions()
+    by_path: dict[str, int] = {}
+    for e in executions:
+        by_path[e["path"]] = by_path.get(e["path"], 0) + 1
+    early = [e for e in executions if state.armed_at_ms is None or (e["at"] or 0) < state.armed_at_ms]
+    state.proofs["born_paused"] = {
+        "ok": not early,
+        "detail": (f"{len(executions)} function executions on the target, none before control was "
+                   f"armed paused + dryRun" if not early else
+                   f"{len(early)} executions before control was armed: "
+                   + ", ".join(sorted({e['path'] for e in early}))),
+    }
+    state.target_evidence = {
+        "functionExecutions": len(executions),
+        "byFunction": dict(sorted(by_path.items())),
+        "sendFunctionsRun": sorted(p for p in by_path if p and p.startswith("send:")),
+        "functionsDigest": localtarget.functions_digest(os.path.join(target.workspace, "convex")),
+    }
+
+
+def _stop_backends(state: RunState) -> str:
+    backends = list(state.backends)
+    if not backends:
+        return "no local backend was started"
+    for backend in backends:
+        try:
+            if backend.is_running():
+                backend.settle_log()
+            backend.stop()
+        except Exception:  # noqa: BLE001 -- teardown must reach every backend
+            pass
+    alive = [b.name for b in backends if b.is_running()]
+    if alive:
+        return f"STILL RUNNING: {', '.join(alive)} -- stop them by hand"
+    return (f"{len(backends)} local backend(s) stopped; their databases, workspaces and logs were "
+            f"deleted with the workdir")
+
+
 # ------------------------------------------------------------------------ main
 
 def _verdict(state: RunState, ledger_errors: list[LedgerError]) -> str:
@@ -1172,6 +1415,25 @@ def _verdict(state: RunState, ledger_errors: list[LedgerError]) -> str:
     if "step-4" in stopped and not partial_ok:
         return "failed"
     return "partial" if "step-4" in stopped else "passed"
+
+
+class _FixtureAttio:
+    """The gap fixture's `linkedin_activities` rows, served in `Attio.query`'s
+    own shape. With `--gap-fixture` the rehearsal never calls Attio at all:
+    the synthetic people exist nowhere else, and the run makes no network
+    call."""
+
+    def __init__(self, activities: list[dict]):
+        self._activities = activities
+
+    def query(self, obj: str, filter: dict | None = None, limit: int = 500) -> list[dict]:
+        return list(self._activities) if obj == "linkedin_activities" else []
+
+
+def _attio_for(state: "RunState") -> "Attio | _FixtureAttio | None":
+    if state.args.gap_fixture:
+        return _FixtureAttio(state.gap.attio_activities if state.gap else [])
+    return _make_attio(state.env_dict)
 
 
 def _make_attio(env_dict: dict[str, str]) -> "Attio | None":
@@ -1227,14 +1489,11 @@ def main(argv: list[str] | None = None) -> int:
         state.snapshot_export_started_at_ms = snapshot.meta.get("exportStartedAtMs")
         state.workdir = make_workdir(backup_dir)
 
-        # Written BEFORE step 0 now (review finding fix): a LOCAL backend
-        # has no server-assigned name to react to (unlike a cloud
-        # `deployment create`), so there is no "wrong deployment" for an
-        # early write to name -- step 0 itself now brings the backend up
-        # through this same file via `--env-file`, and step 2's code push
-        # needs it to already exist either way.
-        write_target_env(state.workdir, state.args.target)
-
+        # `target.env` is written by step 0 once the local backend is up
+        # (`write_target_env`); without `--create-target` no backend is
+        # registered and every target call fails closed in `Runner`.
+        if args.live == LIVE_STANDIN:
+            step0_live_standin(state)
         if args.create_target:
             step0_create_target(state)
 
@@ -1244,9 +1503,10 @@ def main(argv: list[str] | None = None) -> int:
         step1_live_status(state)
         step2_restore(state)
         step3_verify_quarantine(state)
-        step4_reconcile(state, _make_attio(state.env_dict))
+        step4_reconcile(state, _attio_for(state))
         step5_no_resume(state)
         step6_regenerate(state)
+        state.recovered_monotonic = time.monotonic()
         step7_never_run(state)
 
         verdict = _verdict(state, ledger_errors)
@@ -1280,10 +1540,22 @@ def main(argv: list[str] | None = None) -> int:
         exit_code = 1
         verdict = "failed"
     finally:
+        # Stop first, then read the target's function log: the backend
+        # writes its log sink lazily, and a read while it runs misses the
+        # last calls.
+        teardown = _stop_backends(state)
+        _record_target_evidence(state)
         teardown_workdir(state.workdir)
 
     ended_iso = now_iso()
-    rto_seconds = round(time.monotonic() - state.started_monotonic, 3)
+    total_seconds = round(time.monotonic() - state.started_monotonic, 3)
+    # Recovery ends when step 6 has regenerated future work; teardown is not
+    # recovery. The live stand-in is rehearsal scaffolding (a real restore
+    # already has a live deployment), so its setup is not recovery time
+    # either.
+    recovered_at = state.recovered_monotonic or time.monotonic()
+    rehearsal_setup_seconds = state.step_seconds.get("live-standin", 0.0)
+    rto_seconds = round(recovered_at - state.started_monotonic - rehearsal_setup_seconds, 3)
     extra = {
         "verdict": verdict,
         "target": args.target,
@@ -1305,14 +1577,16 @@ def main(argv: list[str] | None = None) -> int:
         "controlAfterReapply": state.control_after_reapply,
         "proofs": state.proofs,
         "rtoSeconds": rto_seconds,
+        "rtoMeasures": ("wall clock from the driver's start to the end of step 6, including step 0 "
+                        "(starting the isolated target); excludes the live stand-in's setup and teardown"),
+        "totalSeconds": total_seconds,
+        "rehearsalSetupSeconds": rehearsal_setup_seconds,
         "stepSeconds": state.step_seconds,
         "rows": state.rows,
         "gapOrders": state.gap_orders,
-        "teardown": (
-            f"deployment expires at {state.target_expires_at}; delete it in the dashboard if needed"
-            if state.target_expires_at
-            else "local backend target; stop it and clear its data directory when done"
-        ),
+        "teardown": teardown,
+        "gapCohort": state.gap.cohort if state.gap else [],
+        "targetEvidence": state.target_evidence,
         "openIssues": state.open_issues,
     }
 

@@ -7,23 +7,28 @@
 # same posture deploy.sh takes before its own first npx call.
 #
 #   ./tools/linkedin/deploy/restore-rehearsal.sh --plan \
-#       --target wpu13-restore-20260924 --live fine-ladybug-452 \
-#       --snapshot-id snap-000000000000 --by luka
+#       --target wpu13-restore-20260924 --live local-standin \
+#       --snapshot-id snap-c25c3632fca0 --by luka --create-target --reconcile-key \
+#       --gap-fixture tools/linkedin/deploy/fixtures/restore/gap_cohort.json
 #
-#   ./tools/linkedin/deploy/restore-rehearsal.sh --run \
-#       --target wpu13-restore-20260924 --live fine-ladybug-452 \
-#       --snapshot-id snap-000000000000 --by luka --create-target
+#   ./tools/linkedin/deploy/restore-rehearsal.sh --run  (same arguments)
+#
+# The WPU13 rehearsal form (run live 2026-09-24): --create-target starts an
+# isolated LOCAL Convex backend inside the run's workdir (127.0.0.1 only,
+# addressed as self-hosted, deleted at the end); --live local-standin
+# restores the same snapshot into a second local backend and pauses it by
+# hand, as the live deployment step 1 reads, so fine-ladybug-452 is never
+# touched beyond the backup's own read-only export; --gap-fixture layers
+# the synthetic gap cohort into the run's copy of the snapshot and serves
+# the FakeUnipile and Attio evidence from the fixture (no network call).
 #
 # OI-1, OI-2, OI-3 answered by Luka 2026-09-24 17:14 (decisions.md): the
-# rehearsal makes NO LinkedIn action (the gap is simulated from a
-# FakeUnipile fixture), fine-ladybug-452 stays untouched (this driver only
-# ever READS its control:status), and the target never holds the real
-# Unipile key. OI-4 (an Attio order present in the gap with no matching
-# snapshot enrollment) is a documented, by-design limitation: `gap_orders`
-# reports it and writes nothing, on purpose -- not a blocker. A real
-# end-to-end --run against a live isolated deployment has not yet been
-# exercised (see context/process/loop-ledger.md); rehearse with --plan
-# first, and see this file's own test suite for everything --run does.
+# rehearsal makes NO LinkedIn action, fine-ladybug-452 stays untouched,
+# and the target never holds a real key (placeholders for all seven
+# declared variables, the provider DSN on a dead local port, every action
+# fetch through a dead proxy). OI-4 (an Attio order present in the gap
+# with no matching snapshot enrollment) is a documented, by-design
+# limitation: `gap_orders` reports it and writes nothing, on purpose.
 set -euo pipefail
 
 refuse_prod() {

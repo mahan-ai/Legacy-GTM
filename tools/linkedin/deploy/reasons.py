@@ -19,7 +19,7 @@ BACKUP_REASONS = {"export": frozenset({"backup:export_failed"}), "retention": fr
 BACKUP_FLAGS = {}
 
 RESTORE_REASONS = {
-    "restore_steps": frozenset({"restore:live_not_paused", "restore:live_attempt_in_flight", "restore:target_not_isolated", "restore:env_local_changed", "restore:import_failed", "restore:control_not_reapplied", "restore:quarantine_mismatch", "restore:provider_reads_skipped", "restore:gap_had_no_sends", "restore:second_send_detected", "restore:snapshot_slot_replayed", "restore:redraw_failed", "restore:step7_not_run_by_rule", "restore:resumed_before_review", "restore:verify_export_failed"}),
+    "restore_steps": frozenset({"restore:live_not_paused", "restore:live_attempt_in_flight", "restore:target_not_isolated", "restore:env_local_changed", "restore:import_failed", "restore:control_not_reapplied", "restore:quarantine_mismatch", "restore:provider_reads_skipped", "restore:gap_had_no_sends", "restore:second_send_detected", "restore:snapshot_slot_replayed", "restore:redraw_failed", "restore:step7_not_run_by_rule", "restore:resumed_before_review", "restore:verify_export_failed", "restore:target_not_started"}),
     "quarantine": frozenset({"quarantine:terminal_state", "quarantine:not_due_before_restore", "quarantine:no_step_possible"}),
     "reconcile": frozenset({"restore:held_needs_human"}),
     "gap_orders": frozenset({"restore:order_missing_from_snapshot"}),

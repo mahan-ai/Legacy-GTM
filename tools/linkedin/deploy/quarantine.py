@@ -312,7 +312,11 @@ def write_quarantined_snapshot(
         patched = dict(obj)
         patched["quarantineState"] = "quarantined"
         patched["quarantineReason"] = "sequence:restore_quarantine"
-        patched["quarantinedAt"] = restore_at_ms
+        # A float, never a bare JSON integer: Convex's snapshot import reads
+        # an integer as int64 and `quarantinedAt: v.optional(v.number())`
+        # rejects it -- found by the first live rehearsal (2026-09-24),
+        # where it failed the import of every quarantined row.
+        patched["quarantinedAt"] = float(restore_at_ms)
         patched.pop("quarantineClearedAt", None)
         patched.pop("quarantineClearedBy", None)
         return patched

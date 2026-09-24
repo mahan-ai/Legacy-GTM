@@ -1,0 +1,67 @@
+{
+  "_source": "synthetic. WPU13 restore rehearsal gap cohort (decisions.md 2026-09-24 17:14, OI-1: the gap is simulated, no LinkedIn action). No real person, no real account, no real message.",
+  "_anchors": "Every instant is [anchor, offsetMs]. snapshot = the export's own start; livePaused = the pause instant step 1 reads from live; restore = the instant the quarantine is computed at; pauseToRestore = halfway between livePaused and restore.",
+  "_read_by": "tools/linkedin/deploy/gapseed.py via restore.py --gap-fixture",
+  "recipientTimezone": "Pacific/Honolulu",
+  "seatPatch": {"governState": "ramping"},
+  "openSlotToday": {"drawnAt": ["snapshot", -3600000], "at": ["restore", 7200000]},
+  "enrollments": [
+    {
+      "key": "R1",
+      "personId": "wpu13-rehearsal-person-r1",
+      "state": "planned",
+      "nextStepId": "invite",
+      "nextDueAt": ["snapshot", 60000],
+      "expect": "quarantined (due in the gap, no surviving outbox row); FakeUnipile shows the invitation went out in the gap -> recorded sent, no second send"
+    },
+    {
+      "key": "R2",
+      "personId": "wpu13-rehearsal-person-r2",
+      "state": "m1_sending",
+      "nextStepId": "m1",
+      "nextDueAt": ["snapshot", -3600000],
+      "instants": {"inviteSentAt": ["snapshot", -432000000], "acceptDetectedAt": ["snapshot", -172800000]},
+      "outbox": {"state": "sending", "claimedAt": ["snapshot", -600000]},
+      "expect": "quarantined (in flight at the snapshot, its outbox row survives and is quarantined too); no evidence either way -> held needs_human"
+    },
+    {
+      "key": "R3",
+      "personId": "wpu13-rehearsal-person-r3",
+      "state": "connected",
+      "nextStepId": "m1",
+      "nextDueAt": ["snapshot", 120000],
+      "instants": {"inviteSentAt": ["snapshot", -345600000], "acceptDetectedAt": ["snapshot", -86400000]},
+      "expect": "quarantined (due in the gap); an Attio linkedin_activities row with the same text -> recorded sent, no second send"
+    },
+    {
+      "key": "R4",
+      "personId": "wpu13-rehearsal-person-r4",
+      "state": "planned",
+      "nextStepId": "invite",
+      "nextDueAt": ["pauseToRestore", 0],
+      "expect": "quarantined (due in the gap); it fell due only after live was paused -> provably absent, quarantine cleared"
+    },
+    {
+      "key": "R5",
+      "personId": "wpu13-rehearsal-person-r5",
+      "state": "withdrawn",
+      "instants": {"withdrawnAt": ["snapshot", -86400000], "endedAt": ["snapshot", -86400000]},
+      "fields": {"terminalOutcome": "withdrawn"},
+      "expect": "exempt: already terminal at the snapshot"
+    },
+    {
+      "key": "R6",
+      "personId": "wpu13-rehearsal-person-r6",
+      "state": "planned",
+      "nextStepId": "invite",
+      "nextDueAt": ["restore", 86400000],
+      "expect": "exempt: not due before the restore"
+    }
+  ],
+  "fakeUnipile": [
+    {"key": "R1", "stepId": "invite", "externalId": "fake-invitation-r1", "observedAt": ["snapshot", 90000]}
+  ],
+  "attioActivities": [
+    {"key": "R3", "stepId": "m1", "eventType": "message_sent", "occurredAt": ["snapshot", 150000], "providerEventId": "fake-message-r3"}
+  ]
+}

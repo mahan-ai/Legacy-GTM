@@ -17,6 +17,7 @@ import hashlib
 import io
 import json
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -178,6 +179,42 @@ TARGET_STATUS_REAPPLIED_WITH_SEAT = json.dumps({
 })
 
 
+SENTINEL_ADMIN_KEY = "SENTINEL-LOCAL-ADMIN-KEY-DO-NOT-LEAK"
+
+
+class FakeBackend:
+    """Stand-in for `localtarget.LocalBackend`: no process, no port. Writes
+    the same self-hosted env file the real one does, so a test can read
+    exactly what the code push would select."""
+
+    def __init__(self, root: str, name: str, env_file: str | None = None):
+        os.makedirs(root, mode=0o700)
+        self.name = name
+        self.root = root
+        self.workspace = os.path.join(root, "workspace")
+        self.url = "http://127.0.0.1:65001"
+        self.admin_key = f"{name}|{SENTINEL_ADMIN_KEY}"
+        self.env_file = env_file or os.path.join(root, "target.env")
+        restore.localtarget.write_env_file(self.env_file, self.url, self.admin_key)
+        self.running = True
+
+    def call_env(self, base=None):
+        return restore.localtarget.scrubbed_env(os.environ if base is None else base, {
+            "CONVEX_SELF_HOSTED_URL": self.url, "CONVEX_SELF_HOSTED_ADMIN_KEY": self.admin_key})
+
+    def stop(self):
+        self.running = False
+
+    def is_running(self):
+        return self.running
+
+    def settle_log(self):
+        pass
+
+    def function_executions(self):
+        return []
+
+
 class ScriptedRunner:
     """Fake `Runner`. `on()` rules are matched in registration order by argv
     prefix and (optionally) the `--deployment` value; `export` calls
@@ -188,6 +225,10 @@ class ScriptedRunner:
         self.calls: list[tuple[list[str], str | None]] = []
         self._rules: list[tuple[tuple, str | None, object]] = []
         self.export_tables: dict[str, dict] = {}
+        self.backends: dict[str, object] = {}
+
+    def register(self, selector, backend):
+        self.backends[selector] = backend
 
     def on(self, prefix: tuple[str, ...], *, deployment: str | None = None,
            stdout: str = "", returncode: int = 0):
@@ -246,7 +287,7 @@ class RestoreTestCase(unittest.TestCase):
         with open(dotenv, "w") as f:
             f.write(f"UNIPILE_DSN=https://example.unipile.test\n"
                      f"UNIPILE_API_KEY={SENTINEL_UNIPILE}\n"
-                     f"SLACK_WEBHOOK_URL={SENTINEL_SLACK}\n"
+                     f"SLACK_BOT_TOKEN={SENTINEL_SLACK}\n"
                      f"ATTIO_API_KEY={SENTINEL_ATTIO}\n")
         self._dotenv_path = dotenv
         self._env_local_path = env_local
@@ -281,6 +322,18 @@ class RestoreTestCase(unittest.TestCase):
         self._orig_factory = restore.RUNNER_FACTORY
         restore.RUNNER_FACTORY = lambda: self.runner
         self.addCleanup(setattr, restore, "RUNNER_FACTORY", self._orig_factory)
+
+        # No test ever starts a real local backend: step 0 gets FakeBackend.
+        self.backends_started: list[FakeBackend] = []
+        self._orig_backend_factory = restore.BACKEND_FACTORY
+
+        def fake_backend_factory(root, name, **kwargs):
+            backend = FakeBackend(root, name, env_file=kwargs.get("env_file"))
+            self.backends_started.append(backend)
+            return backend
+
+        restore.BACKEND_FACTORY = fake_backend_factory
+        self.addCleanup(setattr, restore, "BACKEND_FACTORY", self._orig_backend_factory)
 
         self._orig_attio_cls = restore.Attio
         restore.Attio = FakeAttio
@@ -601,62 +654,177 @@ class Isolation(RestoreTestCase):
 
 class CreateTarget(RestoreTestCase):
     """decisions.md 2026-09-24 17:14: the isolated target is a LOCAL Convex
-    backend, named outright by `--target` -- unlike a cloud
-    `deployment create`, there is no server-minted name to swap in, and
-    `write_target_env` always names the same deployment `step0_create_target`
-    just started."""
+    backend. The first live rehearsal (2026-09-24 14:41Z) proved the old
+    form, `CONVEX_DEPLOYMENT=local:<target>`, unusable: Convex CLI 1.46
+    treats a `local:` deployment as part of the linked cloud project and
+    stopped step 0 asking the control plane about it. These two tests used
+    to pin that form; they now pin the one that ran end to end: a local
+    backend started by the driver and addressed as self-hosted."""
 
     def test_create_target_starts_local_backend_before_isolation_check(self):
         _patch_unipile_echo(self.runner)
 
-        captured: dict[str, str | None] = {}
+        captured: dict[str, dict] = {}
         original_run = self.runner.run
 
         def run(argv, *, env_file=None):
             if argv[:2] == ["convex", "dev"] and "--env-file" in argv:
                 path = argv[argv.index("--env-file") + 1]
-                captured["deployment"] = restore.load_env_file(path).get("CONVEX_DEPLOYMENT")
+                captured["env"] = restore.load_env_file(path)
             return original_run(argv, env_file=env_file)
 
         self.runner.run = run
         code, out, err = self.run_main(["--run", "--create-target"])
         self.assertEqual(code, 0, err)
-        # the code push always targets `local:<--target>` -- step 0 never
-        # mints a different name to swap in.
-        self.assertEqual(captured.get("deployment"), f"local:{self.TARGET}")
+        # the code push selects the local backend by its self-hosted URL
+        # (loopback only) and admin key -- never a CONVEX_DEPLOYMENT value.
+        env = captured["env"]
+        self.assertNotIn("CONVEX_DEPLOYMENT", env)
+        self.assertTrue(env["CONVEX_SELF_HOSTED_URL"].startswith("http://127.0.0.1:"))
+        self.assertEqual(env["CONVEX_SELF_HOSTED_ADMIN_KEY"], self.backends_started[0].admin_key)
 
         argvs = [a for a, _ in self.runner.calls]
 
         def first_index(pred):
             return next((i for i, a in enumerate(argvs) if pred(a)), None)
 
-        local_backend_idx = first_index(lambda a: a[:3] == ["convex", "dev", "--once"]
-                                         and "--env-file" in a)
+        marker_set_idx = first_index(lambda a: a[:4] == ["convex", "env", "set", "ENGINE_RESTORE_TARGET"])
+        arm_idx = first_index(lambda a: a[:4] == ["convex", "import", "--table", "control"])
         isolation_marker_idx = first_index(
             lambda a: a[:2] == ["convex", "env"] and a[2] == "get"
             and a[3] == "ENGINE_RESTORE_TARGET")
-        self.assertIsNotNone(local_backend_idx)
-        self.assertLess(local_backend_idx, isolation_marker_idx)
-        # no expiration concept for a local backend, and no dashboard to
-        # delete anything in.
+        push_idx = first_index(lambda a: a[:3] == ["convex", "dev", "--once"])
+        self.assertIsNotNone(marker_set_idx)
+        self.assertIsNotNone(arm_idx)
+        # born paused: marker and a paused + dryRun control row land before
+        # the isolation check and before any code is pushed.
+        self.assertLess(marker_set_idx, isolation_marker_idx)
+        self.assertLess(arm_idx, push_idx)
+        self.assertIn("--deployment", argvs[arm_idx])
+        # the backend is stopped at the end of the run, and its admin key
+        # appears nowhere a human or git would see it.
+        self.assertFalse(self.backends_started[0].is_running())
         report = self._report()
         self.assertIsNone(report["report"]["targetExpiresAt"])
-        self.assertIn("local backend", report["report"]["teardown"])
+        self.assertIn("stopped", report["report"]["teardown"])
+        self.assertNotIn(SENTINEL_ADMIN_KEY, out + err + json.dumps(report))
 
     def test_local_backend_start_failure_is_ledgered_not_just_raised(self):
         # Regression lock for the review finding: a step-0 failure used to
         # raise before any `restore_steps` row for it ever existed, so the
         # committed report showed no stopped row and no reason for why the
-        # run died. `step0_create_target` now arrives/stops "step-0" like
-        # every other step.
-        self.runner.on(("convex", "dev", "--once"), returncode=1)
+        # run died. `step0_create_target` arrives/stops "step-0" like every
+        # other step; the backend not starting is its own reason now.
+        def failing_factory(root, name, **kwargs):
+            raise restore.localtarget.LocalTargetError("no cached convex-local-backend binary found")
+
+        restore.BACKEND_FACTORY = failing_factory
         code, out, err = self.run_main(["--run", "--create-target"])
         self.assertEqual(code, 1)
-        self.assertIn("restore:import_failed", err)
+        self.assertIn("restore:target_not_started", err)
         report = self._report()
         self.assertEqual(self._stopped(report, "restore_steps").get("step-0"),
-                          "restore:import_failed")
+                          "restore:target_not_started")
         self.assertEqual(report["report"]["verdict"], "failed")
+        self.assertEqual(self.runner.calls, [])
+
+
+class LocalTargetForm(RestoreTestCase):
+    """The new target form, on the real `Runner` (only `subprocess.run` is
+    faked): a `--deployment local` call runs against the registered local
+    backend -- from its isolated workspace, selector pair dropped,
+    self-hosted URL and admin key in that call's own environment, ambient
+    CONVEX_* selectors scrubbed -- and with no backend registered it never
+    reaches npx at all."""
+
+    def setUp(self):
+        super().setUp()
+        self.subprocess_calls: list[dict] = []
+        orig = restore.subprocess.run
+
+        def fake_run(cmd, **kwargs):
+            self.subprocess_calls.append({"cmd": cmd, **kwargs})
+            return types.SimpleNamespace(stdout="", stderr="", returncode=0)
+
+        restore.subprocess.run = fake_run
+        self.addCleanup(setattr, restore.subprocess, "run", orig)
+
+    def test_local_selector_is_realised_against_the_registered_backend(self):
+        runner = restore.Runner()
+        backend = FakeBackend(os.path.join(self.tmp, "b"), "wpu13-target")
+        runner.register(restore.TARGET_DEPLOYMENT_SELECTOR, backend)
+        os.environ["CONVEX_DEPLOYMENT"] = "dev:fine-ladybug-452"
+        self.addCleanup(os.environ.pop, "CONVEX_DEPLOYMENT", None)
+
+        runner.run(["convex", "env", "get", "ENGINE_RESTORE_TARGET", "--deployment", "local"])
+        call = self.subprocess_calls[-1]
+        self.assertEqual(call["cmd"], ["npx", "convex", "env", "get", "ENGINE_RESTORE_TARGET"])
+        self.assertEqual(call["cwd"], backend.workspace)
+        self.assertEqual(call["env"]["CONVEX_SELF_HOSTED_URL"], backend.url)
+        self.assertEqual(call["env"]["CONVEX_SELF_HOSTED_ADMIN_KEY"], backend.admin_key)
+        self.assertNotIn("CONVEX_DEPLOYMENT", call["env"])
+
+        # the code push names the backend by its env file: same workspace.
+        runner.run(["convex", "dev", "--once", "--env-file", backend.env_file])
+        self.assertEqual(self.subprocess_calls[-1]["cwd"], backend.workspace)
+
+        # any other deployment passes through untouched, from the repo root.
+        runner.run(["convex", "run", "control:status", "{}", "--deployment", "some-cloud-dep"])
+        self.assertEqual(self.subprocess_calls[-1]["cwd"], restore.REPO_ROOT)
+        self.assertIn("some-cloud-dep", self.subprocess_calls[-1]["cmd"])
+
+    def test_local_selector_without_a_backend_fails_closed(self):
+        runner = restore.Runner()
+        result = runner.run(["convex", "import", "--deployment", "local", "--replace-all", "-y", "x.zip"])
+        self.assertEqual(result.returncode, 2)
+        self.assertEqual(self.subprocess_calls, [])
+
+    def test_declared_variables_match_convex_config(self):
+        # Every variable convex.config.ts declares gets a placeholder on the
+        # target, or the push fails MissingEnvironmentVariables (WPU16 moved
+        # Slack to SLACK_BOT_TOKEN + SLACK_ALERTS_CHANNEL).
+        with open(restore.CONVEX_CONFIG_PATH) as f:
+            text = f.read()
+        block = text[text.index("env: {"):]
+        block = block[:block.index("}")]
+        declared = set(re.findall(r"([A-Z][A-Z0-9_]+):\s*v\.", block))
+        self.assertEqual(declared, set(restore._ENGINE_ENV_VARS))
+        self.assertEqual(set(restore.placeholder_env()), set(restore._ENGINE_ENV_VARS))
+        self.assertEqual(restore.placeholder_env()["UNIPILE_DSN"], restore.PLACEHOLDER_DSN)
+
+
+class LiveStandin(RestoreTestCase):
+    """`--live local-standin`: step 1 reads a second local backend restored
+    verbatim from the same snapshot and paused by hand, never
+    fine-ladybug-452; its setup is kept out of rtoSeconds."""
+
+    def test_standin_is_restored_and_paused_before_step_1_reads_it(self):
+        _patch_unipile_echo(self.runner)
+        self.runner.on(("convex", "run", "control:status"), deployment=restore.LIVE_STANDIN,
+                        stdout=LIVE_STATUS_PAUSED)
+        code, out, err = self.run_main(["--run", "--create-target"], live=restore.LIVE_STANDIN)
+        self.assertEqual(code, 0, err)
+        argvs = [a for a, _ in self.runner.calls]
+
+        def first_index(pred):
+            return next((i for i, a in enumerate(argvs) if pred(a)), None)
+
+        standin_import = first_index(lambda a: a[:2] == ["convex", "import"] and restore.LIVE_STANDIN in a)
+        standin_pause = first_index(lambda a: a[:3] == ["convex", "run", "control:pause"]
+                                    and restore.LIVE_STANDIN in a)
+        live_read = first_index(lambda a: a[:3] == ["convex", "run", "control:status"]
+                                and restore.LIVE_STANDIN in a)
+        self.assertLess(standin_import, standin_pause)
+        self.assertLess(standin_pause, live_read)
+        self.assertFalse(any(restore.DEV_DEPLOYMENT in a for a in argvs))
+        self.assertEqual(len(self.backends_started), 2)
+        self.assertFalse(any(b.is_running() for b in self.backends_started))
+        report = self._report()["report"]
+        self.assertIn("live-standin", report["stepSeconds"])
+        # recovery time excludes the stand-in's setup (and teardown).
+        self.assertGreater(report["rtoSeconds"], 0)
+        self.assertLessEqual(report["rtoSeconds"] + report["rehearsalSetupSeconds"],
+                             report["totalSeconds"] + 0.01)
 
 
 # ----------------------------------------------------------------- call order
@@ -670,12 +838,16 @@ class CallOrder(RestoreTestCase):
         def first_index(pred):
             return next((i for i, a in enumerate(argvs) if pred(a)), None)
 
+        # WPU16: SLACK_WEBHOOK_URL became SLACK_BOT_TOKEN + SLACK_ALERTS_CHANNEL.
         env_set_idxs = [i for i, a in enumerate(argvs) if a[:3] == ["convex", "env", "set"]
                          and a[3] in ("UNIPILE_API_KEY", "UNIPILE_WEBHOOK_SECRET",
-                                      "ENGINE_FACADE_KEY", "SLACK_WEBHOOK_URL",
-                                      "ATTIO_API_KEY", "UNIPILE_DSN")
+                                      "ENGINE_FACADE_KEY", "SLACK_BOT_TOKEN",
+                                      "SLACK_ALERTS_CHANNEL", "ATTIO_API_KEY", "UNIPILE_DSN")
                          and self.TARGET_DEPLOYMENT in a]
-        self.assertEqual(len(env_set_idxs), 6)
+        self.assertEqual(len(env_set_idxs), 7)
+        self.assertFalse(any(a[:4] == ["convex", "env", "set", "SLACK_WEBHOOK_URL"] for a in argvs))
+        dsn = next(a[4] for a in argvs if a[:4] == ["convex", "env", "set", "UNIPILE_DSN"])
+        self.assertTrue(dsn.startswith("http://127.0.0.1:9"), "the target never gets the real DSN")
         dev_once_idx = first_index(lambda a: a[:2] == ["convex", "dev"])
         import_idx = first_index(lambda a: a[:2] == ["convex", "import"])
         pause_idx = first_index(lambda a: a[:3] == ["convex", "run", "control:pause"])

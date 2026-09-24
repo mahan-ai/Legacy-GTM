@@ -1402,7 +1402,7 @@
       "acceptance": [
         "cd /Users/lukaeric/.superset/projects/gtm-hub && ./tools/linkedin/deploy/backup.sh --dry-run  # prints the plan and the retention arithmetic, writes nothing",
         "cd /Users/lukaeric/.superset/projects/gtm-hub && ./tools/linkedin/deploy/backup.sh --apply  # one snapshot written outside git, 8-snapshot retention enforced",
-        "cd /Users/lukaeric/.superset/projects/gtm-hub && ./tools/linkedin/deploy/restore-rehearsal.sh --target <isolated deployment>  # PRD 3.7's six steps, report committed",
+        "cd /Users/lukaeric/.superset/projects/gtm-hub && ./tools/linkedin/deploy/restore-rehearsal.sh --run --target wpu13-restore-20260924 --live local-standin --snapshot-id snap-c25c3632fca0 --by luka --create-target --reconcile-key --gap-fixture tools/linkedin/deploy/fixtures/restore/gap_cohort.json  # PRD 3.7's six steps on an isolated local backend (self-hosted, 127.0.0.1) with a live stand-in and the synthetic gap cohort; use the latest snapshot id backup.sh printed; report under tools/linkedin/runs/",
         "cd /Users/lukaeric/.superset/projects/gtm-hub && python3 -m tools.linkedin.test_backup  # retention arithmetic, the refusal to write inside the repo, no path printed"
       ],
       "constraints": [
