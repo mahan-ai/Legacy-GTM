@@ -1219,14 +1219,13 @@
         "No LinkedIn or Unipile network call of any kind; every outbound call this run makes is answered from convex/fakeUnipile.ts's fixture table",
         "No Attio write of any kind; the Attio mirror runs dry and logs a would-write instead",
         "The cohort is tools/planner/runs/2026-09-15-cohort.txt and nothing else; this is one batch by definition",
-        "Never activate, pause, or edit a real Smartlead or HeyReach campaign",
+        "Never activate, pause, or edit a real Smartlead campaign",
         "Any reason code carrying an api-error shape is a forbidden stop for this run's own acceptance, not an allowed variance",
         "Any unbalanced stage anywhere under tools/*/runs/ for that date fails this package's acceptance, independent of what the stage's own report claims",
         "Secrets come from .env and are never printed",
         "Commit the funnel table into context/process/loop-ledger.md as one entry; do not commit anything else from this package",
         "Bands for 2026-09-24 (decisions 2026-09-24): accounts picked 25 (the pinned cohort); orders that would be placed = sum of P over LinkedIn lanes whose Campaigns-tab row is live (8 if all four are live); every stage balanced; hook-lane leads held gate:hook_not_approved is a correct dry outcome",
-        "Dry means dry: no --apply anywhere; if any order does reach the dev engine, it is cancelled (POST /orders/cancel, tombstoned) before the package ends, so no dry-day enrollment can ever send when dryRun is later lifted",
-        "The Campaigns tab is Luka's sheet: before writing any engine campaign id into it, read which column the router takes a LinkedIn campaign id from and whether a HeyReach id lives there; if a HeyReach id would be overwritten, stop and report instead of writing"
+        "Dry means dry: no --apply anywhere; if any order does reach the dev engine, it is cancelled (POST /orders/cancel, tombstoned) before the package ends, so no dry-day enrollment can ever send when dryRun is later lifted"
       ],
       "apply_allowed": "the dev deployment fine-ladybug-452 only; every other surface stays dry (apply: false throughout; no Unipile network write; no Attio write; no Smartlead or HeyReach write)",
       "estimate_days": 1.0
@@ -1373,10 +1372,10 @@
         "Every call in every stage is budgeted through the governor; stage 0's ceiling is 10 invitations, 10 messages and 30 profile fetches over 48 hours (review F13)",
         "Detection lag is measured on controlled recipients with logged acceptance times only, and is never reported as, or averaged with, invite-to-accept time (review F12)",
         "Every published rate carries its denominator; no sample-size gate that the 5/8/12 ramp cannot reach appears anywhere (review F12)",
-        "A real seat's migration is a sequential provider handoff and its second step is DISCONNECTING THE OLD PROVIDER'S ACCOUNT, not just pausing its campaigns, with what that did to the vendor's session recorded in writing; HeyReach's campaigns and subscription stay configured for rollback until the engine has run cleanly for at least 2 weeks (review F13, round two F8)",
         "Every call in every stage is budgeted through the governor, with ONE stated exception: WPU3b ran before the governor existed and its 2 invitations reach the rolling window later, through the invitations poll, as source 'human' (second-pass G15)",
         "Mahan is paged for the throwaway seat and Luka escalates at 24 hours; Hosted Auth reconnect is human-only with no automatic retry, so a night-time disconnect is a seat down until morning (second-pass G3)",
-        "No gate names a controlled-accept count the named recipient cohort cannot produce; naming more consenting recipients is the only thing that raises it (round two F10)"
+        "No gate names a controlled-accept count the named recipient cohort cannot produce; naming more consenting recipients is the only thing that raises it (round two F10)",
+        "HeyReach is retired (decisions 2026-09-24): rollback is the engine's own kill switch and seat pause; a real seat must be disconnected from HeyReach before the engine connects it"
       ],
       "apply_allowed": "the throwaway seat only, at 5 invitations a day",
       "estimate_days": 2.0
