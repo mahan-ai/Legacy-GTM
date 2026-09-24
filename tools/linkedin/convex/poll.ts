@@ -996,6 +996,10 @@ export const applyMessages = internalMutation({
   returns: v.object({
     inserted: v.number(),
     skipped: v.number(),
+    // Already stored (by the webhook, or by a pass that died before its
+    // detect call) but not yet settled by detection: handed to the action
+    // in `outbound`/`replies` exactly like a fresh insert (WPU15b).
+    redriven: v.number(),
     outbound: v.array(outboundResultValidator),
     replies: v.array(replyResultValidator),
   }),
@@ -1054,6 +1058,7 @@ export const applyMessages = internalMutation({
 
     let inserted = 0;
     let skipped = 0;
+    let redriven = 0;
     const outbound: Array<{ messageId: string; verdict: "ours" | "human" | "unresolved"; matchedStepId: string | null }> = [];
     const replies: Array<{ enrollmentId: Id<"enrollments">; messageId: string; chatId: string; sentAt: number }> = [];
 
@@ -1063,7 +1068,78 @@ export const applyMessages = internalMutation({
         .withIndex("by_messageId", (q) => q.eq("messageId", item.id))
         .unique();
       if (existing) {
-        skipped += 1;
+        // WPU15b. A stored row is NOT proof the message went through
+        // detection. The webhook stores v1 message_received first with no
+        // message_type, so a prospect's reply lands "unresolved" and
+        // events.ts never writes enrollments; an earlier pass of this poll
+        // can also die between this mutation and its detect call. The poll
+        // is the source of truth (invariant I16), so a row detection has
+        // not settled goes through the SAME path a poll-first message takes
+        // below, whoever stored it. Settled rows stay skipped, and both
+        // detect mutations are idempotent (resolveReply writes the stop and
+        // schedules the Attio mirror only on a first reply), so this never
+        // double-stops or double-mirrors.
+        //
+        // The poll's own chat join first, exactly as a fresh insert uses it;
+        // the webhook's join (from earlier rows in the chat) otherwise.
+        const rowEnrollmentId = enrollment?._id ?? existing.enrollmentId;
+        if (!item.isSender) {
+          // Settled = stored exactly as a poll-first insert would store it.
+          const rowSettled =
+            existing.isSender === false && existing.source === "inbound" && existing.attributionResolvedAt !== undefined;
+          // Settled = the enrollment already carries a reply or an end,
+          // resolveReply's own two no-op guards.
+          const replyTarget = enrollment ?? (existing.enrollmentId ? await ctx.db.get("enrollments", existing.enrollmentId) : null);
+          const replyPending =
+            replyTarget !== null && replyTarget.replyDetectedAt === undefined && replyTarget.endedAt === undefined;
+          if (rowSettled && !replyPending) {
+            skipped += 1;
+            continue;
+          }
+          if (!rowSettled) {
+            await ctx.db.patch("messages", existing._id, {
+              isSender: false,
+              messageType: item.messageType,
+              enrollmentId: rowEnrollmentId,
+              source: "inbound",
+              attributionResolvedAt: args.now,
+            });
+          }
+          if (replyPending) {
+            replies.push({ enrollmentId: replyTarget._id, messageId: item.id, chatId: args.chatId, sentAt: item.sentAt });
+          }
+        } else {
+          // attributionResolvedAt on an outbound row is a final verdict:
+          // attributeMessage ran, or the webhook proved it ours (an
+          // INVITATION echo or an m1/m2/m3 id match). An "unresolved" hold
+          // attributeMessage set is the reconciler's to clear, not ours.
+          if (existing.isSender === true && existing.attributionResolvedAt !== undefined) {
+            skipped += 1;
+            continue;
+          }
+          const classification = classifyOutbound({
+            isSender: true,
+            messageType: item.messageType,
+            messageId: item.id,
+            sentAt: item.sentAt,
+            text: item.text,
+            ourMessageIds,
+            attempts,
+          });
+          // attributeMessage reads enrollmentId off this row, so the join
+          // must be on the row before the action calls it.
+          await ctx.db.patch("messages", existing._id, {
+            isSender: true,
+            messageType: item.messageType,
+            enrollmentId: rowEnrollmentId,
+          });
+          outbound.push({
+            messageId: item.id,
+            verdict: classification.verdict,
+            matchedStepId: classification.matchedStepId,
+          });
+        }
+        redriven += 1;
         continue;
       }
 
@@ -1118,7 +1194,7 @@ export const applyMessages = internalMutation({
       inserted += 1;
     }
 
-    return { inserted, skipped, outbound, replies };
+    return { inserted, skipped, redriven, outbound, replies };
   },
 });
 

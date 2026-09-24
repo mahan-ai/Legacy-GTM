@@ -54,8 +54,19 @@ those files use is now belt-and-braces rather than load-bearing.
   (deduped), and **400 on the envelope Unipile v1 actually documents
   (`{event_id, event, account_id}`)**. `wpu3c:unpinned_shape` is now a
   MEASURED risk: if v1 delivers its own spelling, every delivery 400s and
-  polling carries the load (invariant I16). Do not re-cut `http.ts` until a
-  real delivery is pinned.
+  polling carries the load (invariant I16).
+  **Superseded by WPU15 (commit 88f52e6, NOT DEPLOYED):** `http.ts` now
+  parses the flat v1 delivery Unipile's v1 pages document (`event`,
+  `account_id`, fields at the top level, dedupe key
+  `<event>:<account_id>:<natural id>`), and answers 200 for every
+  authenticated delivery with the outcome in the body (only a bad secret
+  is 401). The envelope is parsed but still **unpinned**: no real delivery
+  has arrived yet, so the first one goes under
+  `fixtures/unipile/real/webhook_delivery_*` and gets checked against the
+  parser before anyone trusts it. v1 `message_received` carries no
+  `message_type`, so the webhook stores a prospect's reply `unresolved`;
+  since WPU15b the messages poll resolves any stored row detection has not
+  settled (`poll.ts` `applyMessages`), whoever stored it first.
 - **Backup, PASSED** (`…-backup-live.json`). Snapshot outside git, mode 600 in
   a 700 directory, retained 1 of 8, no export artefact anywhere in the repo.
   **The `messages` table is EMPTY**, so the "no body text in the repo" half is
@@ -191,7 +202,7 @@ made to guess the three missing secrets or bypass `deploy.sh`'s gate.
 `python3 -m tools.linkedin.test_daily` passes (10 checks, offline). Full
 account: `tools/linkedin/runs/2026-09-19-wpu11-rerun-2.md`.
 
-Status 2026-09-19 09:17: built and green through WPU11 (1049 vitest across 26 files, tsc clean, Python suites green); running on the dev deployment fine-ladybug-452 (105 functions, four crons, smoke and probes green, one webhook registered, envelope still unpinned); WPU10b dry day parked on setup items, WPU13 restore rehearsal parked on the usage budget; nothing on production; stage 0 not started. Hand-off: context/process/loop-ledger.md 2026-09-19.
+Status 2026-09-19 09:17: built and green through WPU11 (1049 vitest across 26 files, tsc clean, Python suites green); running on the dev deployment fine-ladybug-452 (105 functions, four crons, smoke and probes green, one webhook registered, envelope still unpinned; WPU15 since parses the v1 envelope, still awaiting a first real delivery to pin); WPU10b dry day parked on setup items, WPU13 restore rehearsal parked on the usage budget; nothing on production; stage 0 not started. Hand-off: context/process/loop-ledger.md 2026-09-19.
 found 3 of the 6 PRD §3.7 variables absent from `.env`
 (`UNIPILE_WEBHOOK_SECRET`, `ENGINE_FACADE_KEY`, `SLACK_WEBHOOK_URL`), so per
 the unit's own instruction the run stopped and executed only the steps that

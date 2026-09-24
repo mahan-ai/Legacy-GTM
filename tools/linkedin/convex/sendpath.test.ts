@@ -1469,3 +1469,152 @@ describe("sendpath (f) maybe-sent — the fetch threw after the request was writ
     noNetworkLeaked();
   }, 20_000);
 });
+
+// ===========================================================================
+// (g) A REPLY THAT ARRIVES BY WEBHOOK BETWEEN STEP 1 AND STEP 2 (WPU15b)
+// ===========================================================================
+//
+// m1 is sent; the m2 claim is reserved by the real tick.runSlot; the
+// prospect's reply lands by webhook (v1 message_received: no message_type,
+// so events.ts can only store it "unresolved"), and the next messages poll
+// reads the same message. The poll is the source of truth (invariant I16):
+// it must stop the enrollment even though the webhook stored the row first,
+// so the real send.run's beginSend re-check (PRD §5.6) refuses m2 on the
+// reply stop and nothing is POSTed. Before WPU15b the poll skipped the
+// already-stored message, the enrollment stayed in its sending state, and
+// m2 went out to someone who had already replied.
+
+const RECEIVE_REF = makeFunctionReference<
+  "mutation",
+  { eventId: string; type: string; accountId: string; raw: string; receivedAt: number },
+  { fresh: boolean; receiptId: Id<"webhookReceipts"> | null }
+>("events:receive");
+const PROCESS_REF = makeFunctionReference<"mutation", { receiptId: Id<"webhookReceipts"> }, { outcome: string; stop: string | null }>(
+  "events:process",
+);
+const POLL_RUN_REF = makeFunctionReference<"action", { now?: number; skipReconcile?: boolean }, null>("poll:run");
+
+describe("sendpath (g) a reply by webhook between step 1 and step 2 (WPU15b)", () => {
+  test("the webhook stores the reply first, the next poll stops the enrollment, and the reserved m2 is refused at beginSend", async () => {
+    const t = newT();
+    await seedControl(t);
+    const { seatId, slotIds } = await seedSeat(t, { unipileAccountId: "acc-g" });
+    await seedCampaign(t, seatId, "camp-1");
+    await seedSuppressionClear(t, "person-1");
+    const enrollmentId = await seedEnrollment(t, seatId, {
+      campaignId: "camp-1",
+      personId: "person-1",
+      providerId: "ACoAAprovider1",
+      overrides: {
+        state: "m1_sent",
+        m1SentAt: T0 - 10 * DAY,
+        chatId: "chat-1",
+        nextStepId: undefined,
+        nextDueAt: T0 - 1000,
+        replyStateAsOf: T0 - 4 * MIN, // inside the 5-minute budget: send.run makes no refresh GET
+        steps: [
+          { stepId: "invite", text: "", bodyHash: "hash-invite" },
+          { stepId: "m1", text: "thanks for connecting", bodyHash: "hash-m1" },
+          { stepId: "m2", text: "Following up on this", bodyHash: "hash-m2" },
+        ],
+      },
+    });
+    const actionKey = await actionKeyOf(t, enrollmentId, "m2");
+
+    // Step 2 is claimed.
+    const r = await reserveOne(t, slotIds[0]);
+    expect(r.reserved).toBe(true);
+
+    // The reply lands by webhook, through the real receive -> process pair
+    // (the scheduled process copy is cancelled and driven here, once, the
+    // same way reserveOne owns the scheduled send:run).
+    const replyAt = T0 - MIN;
+    const body = {
+      event: "message_received",
+      account_id: "acc-g",
+      account_type: "LINKEDIN",
+      account_info: { type: "LINKEDIN", feature: "classic", user_id: "ACoAAseat-g" },
+      chat_id: "chat-1",
+      timestamp: new Date(replyAt).toISOString(),
+      webhook_name: "test-ingress",
+      message_id: "msg-g-reply",
+      message: "not interested, thanks",
+      sender: { attendee_id: "att-prospect", attendee_provider_id: "ACoAAprovider1" },
+      attendees: [],
+      attachments: [],
+    };
+    const receipt = await t.mutation(RECEIVE_REF, {
+      eventId: `message_received:acc-g:msg-g-reply`,
+      type: "message.new",
+      accountId: "acc-g",
+      raw: JSON.stringify(body),
+      receivedAt: T0,
+    });
+    expect(receipt.fresh).toBe(true);
+    await t.run(async (ctx) => {
+      for (const job of await ctx.db.system.query("_scheduled_functions").collect()) {
+        if (job.name === "events:process" && job.state.kind === "pending") await ctx.scheduler.cancel(job._id);
+      }
+    });
+    expect((await t.mutation(PROCESS_REF, { receiptId: receipt.receiptId! })).outcome).toBe("processed");
+
+    // The next messages poll reads the same message, against its own
+    // synthetic transport (one chat, one inbound message).
+    const pollFake = new FakeUnipile({
+      "g_invites_empty.json": { status: 200, headers: {}, body: { object: "InvitationList", items: [], cursor: null }, _source: "synthetic" },
+      "g_relations_empty.json": { status: 200, headers: {}, body: { object: "UserRelationsList", items: [], cursor: null }, _source: "synthetic" },
+      "g_chats_one.json": {
+        status: 200,
+        headers: {},
+        body: { object: "ChatList", items: [{ object: "Chat", id: "chat-1", account_id: "acc-g", attendee_provider_id: "ACoAAprovider1", timestamp: new Date(replyAt).toISOString() }], cursor: null },
+        _source: "synthetic",
+      },
+      "g_chat1_reply.json": {
+        status: 200,
+        headers: {},
+        body: {
+          object: "MessageList",
+          items: [{ object: "Message", id: "msg-g-reply", chat_id: "chat-1", is_sender: 0, message_type: "MESSAGE", text: "not interested, thanks", timestamp: new Date(replyAt).toISOString() }],
+          cursor: null,
+        },
+        _source: "synthetic",
+      },
+    } as FixtureTable);
+    pollFake.on("GET", /\/api\/v1\/chats\/chat-1\/messages/, "g_chat1_reply.json");
+    pollFake.on("GET", "/api/v1/chats", "g_chats_one.json");
+    pollFake.on("GET", "/api/v1/users/invite/sent", "g_invites_empty.json");
+    pollFake.on("GET", "/api/v1/users/relations", "g_relations_empty.json");
+    installFetchStub(pollFake);
+    await t.action(POLL_RUN_REF, { now: Date.now(), skipReconcile: true });
+    installFetchStub(fake);
+
+    const afterPoll = await snapshot(t, { seatId, enrollmentId, actionKey, eventId: r.eventId! });
+    expect(afterPoll.enrollment?.state).toBe("replied");
+    expect(afterPoll.enrollment?.stopReason).toBe("sequence:replied");
+    expect(afterPoll.enrollment?.replyMessageId).toBe("msg-g-reply");
+    const mirrorJobs = await t.run(async (ctx) =>
+      (await ctx.db.system.query("_scheduled_functions").collect()).filter((s) => s.name === "attio:mirrorEvent" && s.state.kind === "pending"),
+    );
+    expect(mirrorJobs).toHaveLength(1); // one reply, one mirror
+    // Owned here, like reserveOne's send:run, so it never fires into runSend's timer advance.
+    await t.run(async (ctx) => {
+      for (const job of mirrorJobs) await ctx.scheduler.cancel(job._id);
+    });
+
+    // Step 2 runs: beginSend re-checks the stop rules and refuses.
+    await runSend(t, { eventId: r.eventId!, attemptId: r.attemptId!, fence: r.fence! });
+
+    const postMessages = fake.calls.filter((c) => c.method === "POST" && /\/chats\/[^/]+\/messages/.test(c.url));
+    expect(postMessages).toHaveLength(0);
+    noNetworkLeaked();
+
+    const snap = await snapshot(t, { seatId, enrollmentId, actionKey, eventId: r.eventId! });
+    expect(snap.outbox?.state).toBe("released");
+    expect(snap.outbox?.reason).toBe("send:begin_refused");
+    expect(snap.enrollment?.state).toBe("replied"); // the release never resurrects the sequence
+    expect(snap.seat.activeAttemptId).toBeUndefined();
+    const sendRun = snap.runs.find((run) => run.kind === "send");
+    expect(sendRun?.stages[0]?.stops).toEqual([{ id: String(r.eventId), reason: "sequence:replied" }]);
+    assertLedgerBalanced(snap.runs);
+  }, 20_000);
+});

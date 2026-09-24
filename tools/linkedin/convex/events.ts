@@ -79,7 +79,10 @@
 //    below. `message_type` is absent, so it is stored "UNKNOWN" and a
 //    prospect's message arriving by webhook is recorded "unresolved", never
 //    "inbound" (PRD §6.7's reply predicate needs the type). Classifying it
-//    is the poll's job (invariant I16).
+//    is the poll's job (invariant I16): poll.ts's `applyMessages` re-drives
+//    any stored row detection has not settled through the same reply and
+//    attribution path a poll-first message takes (WPU15b), so storing it
+//    here first never hides it from the reply stop.
 //
 // Every fixture under fixtures/unipile/webhooks/v1_*.json is still
 // INFERRED from those pages (each names its URL); the first real delivery

@@ -27,6 +27,7 @@ import {
   parseCursor,
   formatCursor,
 } from "./poll";
+import { dedupeKey } from "./http";
 
 const modules = import.meta.glob("./**/*.*s");
 
@@ -1620,5 +1621,314 @@ describe("3. run()", () => {
     // The high-water mark does NOT advance — the next cycle re-reads the
     // same range instead of silently skipping whatever page 2 held.
     expect(seat?.pollState.poll_messages?.lastCompletedAt).toBe(FIXED_NOW - 10 * HOUR);
+  });
+});
+
+// ===========================================================================
+// 4 · WPU15b — a message the webhook stored first still goes through
+//     detection. v1 message_received carries no message_type, so
+//     events.ts stores a prospect's reply as "unresolved" (it may not call
+//     a reply without the type, and it never writes enrollments). The poll
+//     is the source of truth (invariant I16, PRD §6.1/§6.3): when it reads
+//     that same message it must resolve it exactly as it would a message
+//     it saw first. Before WPU15b, applyMessages skipped any messageId
+//     already stored, so the reply never reached detect.resolveReply and
+//     the sequence kept going. sendpath.test.ts (g) drives the same race
+//     through the real reserve and beginSend.
+// ===========================================================================
+
+describe("4. webhook-first messages (WPU15b)", () => {
+  const SEAT_PROVIDER_ID = "ACoAAA-seat-1";
+  const PROSPECT_PROVIDER_ID = "ACoAAA-prospect-1";
+  const MSG_AT = FIXED_NOW - 5 * MIN;
+
+  // The flat v1 message_received body http.ts stores (WPU15): no is_sender,
+  // no message_type. Sender identity resolves from account_info.user_id vs
+  // sender.attendee_provider_id, as events.ts documents.
+  function v1Delivery(messageId: string, fromUs: boolean, text: string) {
+    return {
+      event: "message_received",
+      account_id: "acc-1",
+      account_type: "LINKEDIN",
+      account_info: { type: "LINKEDIN", feature: "classic", user_id: SEAT_PROVIDER_ID },
+      chat_id: "chat-1",
+      timestamp: iso(MSG_AT),
+      webhook_name: "test-ingress",
+      message_id: messageId,
+      message: text,
+      sender: {
+        attendee_id: fromUs ? "att-seat" : "att-prospect",
+        attendee_provider_id: fromUs ? SEAT_PROVIDER_ID : PROSPECT_PROVIDER_ID,
+      },
+      attendees: [],
+      attachments: [],
+    };
+  }
+
+  // The real write path behind http.ts: events:receive (the dedupe gate),
+  // then events:process. receive schedules process on convex-test's
+  // fake-timer-aware setTimeout, which never fires here (no test in this
+  // file advances timers), so the scheduled copy is cancelled and process
+  // runs once, directly.
+  async function deliverWebhook(t: T, body: ReturnType<typeof v1Delivery>): Promise<{ fresh: boolean; outcome: string | null }> {
+    const receipt = await t.mutation(internal.events.receive, {
+      eventId: dedupeKey(body.event, body.account_id, body.message_id),
+      type: "message.new",
+      accountId: body.account_id,
+      raw: JSON.stringify(body),
+      receivedAt: FIXED_NOW,
+    });
+    if (!receipt.fresh || receipt.receiptId === null) return { fresh: false, outcome: null };
+    await t.run(async (ctx) => {
+      for (const job of await ctx.db.system.query("_scheduled_functions").collect()) {
+        if (job.name === "events:process" && job.state.kind === "pending") await ctx.scheduler.cancel(job._id);
+      }
+    });
+    const processed = await t.mutation(internal.events.process, { receiptId: receipt.receiptId });
+    return { fresh: true, outcome: processed.outcome };
+  }
+
+  // One chat (chat-1) whose message page is exactly `items`, plus empty
+  // invitation and relation pages. Routes are unlimited, so a second
+  // poll.run in the same test reads the same page again.
+  function armPoll(items: Array<{ id: string; isSender: 0 | 1; text: string }>): FakeUnipile {
+    const fake = new FakeUnipile({
+      "invites_empty.json": { status: 200, headers: {}, body: page([]), _source: "synthetic" },
+      "relations_empty.json": { status: 200, headers: {}, body: page([]), _source: "synthetic" },
+      "chats_one.json": {
+        status: 200,
+        headers: {},
+        body: page([{ object: "Chat", id: "chat-1", account_id: "acc-1", account_type: "LINKEDIN", provider_id: "p", attendee_provider_id: PROSPECT_PROVIDER_ID, timestamp: iso(FIXED_NOW), type: 0, folder: [], name: null, muted_until: null, unread: 0, unread_count: 0, archived: 0, read_only: 0, pinned: 0 }]),
+        _source: "synthetic",
+      },
+      "messages_chat1.json": {
+        status: 200,
+        headers: {},
+        body: page(
+          items.map((m) => ({
+            object: "Message",
+            id: m.id,
+            chat_id: "chat-1",
+            account_id: "acc-1",
+            is_sender: m.isSender,
+            message_type: "MESSAGE",
+            text: m.text,
+            timestamp: iso(MSG_AT),
+            seen: 0,
+            delivered: 1,
+            hidden: 0,
+            deleted: 0,
+            edited: 0,
+            is_event: 0,
+          })),
+        ),
+        _source: "synthetic",
+      },
+    });
+    fake.on("GET", "/users/invite/sent", "invites_empty.json");
+    fake.on("GET", "/users/relations", "relations_empty.json");
+    fake.on("GET", "/chats?", "chats_one.json");
+    fake.on("GET", "/chats/chat-1/messages", "messages_chat1.json");
+    vi.stubGlobal("fetch", fake.fetch);
+    return fake;
+  }
+
+  async function messageById(t: T, messageId: string) {
+    return await t.run((ctx) =>
+      ctx.db
+        .query("messages")
+        .withIndex("by_messageId", (q) => q.eq("messageId", messageId))
+        .unique(),
+    );
+  }
+
+  async function seedM1SentEnrollment(t: T, seatId: Id<"seats">) {
+    return await seedEnrollment(t, seatId, {
+      state: "m1_sent",
+      chatId: "chat-1",
+      providerId: PROSPECT_PROVIDER_ID,
+      nextStepId: "m2",
+      nextDueAt: FIXED_NOW + DAY,
+    });
+  }
+
+  // A later cycle that re-reads the same range: the messages high-water
+  // mark held back, exactly as a partial-coverage cycle leaves it.
+  async function rewindPollState(t: T, seatId: Id<"seats">) {
+    await t.run((ctx) => ctx.db.patch("seats", seatId, { pollState: {} }));
+  }
+
+  test("(1) a prospect's reply the webhook stored first is resolved by the poll: the enrollment stops as replied, once", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    const enrollmentId = await seedM1SentEnrollment(t, seatId);
+    armPoll([{ id: "msg-reply-wh", isSender: 0, text: "yes, let's talk" }]);
+
+    const delivered = await deliverWebhook(t, v1Delivery("msg-reply-wh", false, "yes, let's talk"));
+    expect(delivered.outcome).toBe("processed");
+    // All the webhook alone can know: stored, not resolved, enrollment untouched.
+    const stored = await messageById(t, "msg-reply-wh");
+    expect(stored?.source).toBe("unresolved");
+    expect(stored?.attributionResolvedAt).toBeUndefined();
+    expect((await getEnrollment(t, enrollmentId))?.state).toBe("m1_sent");
+
+    await t.action(internal.poll.run, { now: FIXED_NOW, skipReconcile: true });
+
+    const enrollment = await getEnrollment(t, enrollmentId);
+    expect(enrollment?.state).toBe("replied");
+    expect(enrollment?.stopReason).toBe("sequence:replied");
+    expect(enrollment?.terminalOutcome).toBe("replied");
+    expect(enrollment?.replyMessageId).toBe("msg-reply-wh");
+    expect(enrollment?.replyChatId).toBe("chat-1");
+    expect(enrollment?.replyDetectedAt).toBe(MSG_AT);
+    expect(enrollment?.endedAt).toBe(FIXED_NOW);
+    expect(enrollment?.nextStepId).toBeUndefined(); // m2/m3 never dispatch on top of the reply
+    expect(enrollment?.nextDueAt).toBeUndefined();
+
+    const rows = await countRows(t, "messages");
+    expect(rows).toHaveLength(1); // resolved in place, never a second row
+    expect(rows[0]).toMatchObject({
+      source: "inbound",
+      isSender: false,
+      messageType: "MESSAGE",
+      attributionResolvedAt: FIXED_NOW,
+      enrollmentId,
+      providerId: PROSPECT_PROVIDER_ID,
+    });
+
+    const mirrors = await scheduledMirrorEvents(t);
+    expect(mirrors).toHaveLength(1);
+    expect(mirrors[0].args).toMatchObject({ providerEventId: "msg-reply-wh", enrollmentId, transition: "replied" });
+  });
+
+  test("(2) our own message the webhook stored first is attributed 'ours' by the poll: no stop, no hold", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    await seedOutbox(t, seatId, {
+      actionKey: "camp-1#person-1#m1",
+      actionType: "message",
+      stepId: "m1",
+      state: "sent",
+      sentAt: MSG_AT,
+      providerId: "msg-ours-wh",
+    });
+    const enrollmentId = await seedM1SentEnrollment(t, seatId);
+    armPoll([{ id: "msg-ours-wh", isSender: 1, text: "thanks for connecting" }]);
+
+    await deliverWebhook(t, v1Delivery("msg-ours-wh", true, "thanks for connecting"));
+    // No earlier row in chat-1, so the webhook cannot join the enrollment
+    // and cannot prove the message ours: stored unresolved.
+    const stored = await messageById(t, "msg-ours-wh");
+    expect(stored?.isSender).toBe(true);
+    expect(stored?.source).toBe("unresolved");
+    expect(stored?.attributionResolvedAt).toBeUndefined();
+
+    await t.action(internal.poll.run, { now: FIXED_NOW, skipReconcile: true });
+
+    expect(await messageById(t, "msg-ours-wh")).toMatchObject({
+      source: "ours",
+      isSender: true,
+      messageType: "MESSAGE",
+      attributionResolvedAt: FIXED_NOW,
+      enrollmentId,
+    });
+    const enrollment = await getEnrollment(t, enrollmentId);
+    expect(enrollment?.state).toBe("m1_sent");
+    expect(enrollment?.endedAt).toBeUndefined();
+    expect(enrollment?.replyDetectedAt).toBeUndefined();
+    expect(enrollment?.attributionHold).toBeUndefined();
+    expect(await scheduledMirrorEvents(t)).toHaveLength(0);
+  });
+
+  test("(3) poll first, webhook second: the webhook dedupes and a later re-read changes nothing (one stop, one mirror)", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    const enrollmentId = await seedM1SentEnrollment(t, seatId);
+    armPoll([{ id: "msg-reply-pf", isSender: 0, text: "yes" }]);
+
+    await t.action(internal.poll.run, { now: FIXED_NOW, skipReconcile: true });
+    const enrollmentAfterPoll = await getEnrollment(t, enrollmentId);
+    const rowAfterPoll = await messageById(t, "msg-reply-pf");
+    expect(enrollmentAfterPoll?.state).toBe("replied");
+    expect(rowAfterPoll?.source).toBe("inbound");
+
+    const delivered = await deliverWebhook(t, v1Delivery("msg-reply-pf", false, "yes"));
+    expect(delivered.outcome).toBe("duplicate_message");
+
+    await rewindPollState(t, seatId);
+    await t.action(internal.poll.run, { now: FIXED_NOW + HOUR, skipReconcile: true });
+
+    expect(await getEnrollment(t, enrollmentId)).toEqual(enrollmentAfterPoll);
+    expect(await messageById(t, "msg-reply-pf")).toEqual(rowAfterPoll);
+    expect(await countRows(t, "messages")).toHaveLength(1);
+    expect(await scheduledMirrorEvents(t)).toHaveLength(1);
+  });
+
+  test("(4) a redelivered webhook after the poll resolved the message changes nothing", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    const enrollmentId = await seedM1SentEnrollment(t, seatId);
+    armPoll([{ id: "msg-reply-rd", isSender: 0, text: "sounds good" }]);
+    const body = v1Delivery("msg-reply-rd", false, "sounds good");
+
+    await deliverWebhook(t, body);
+    await t.action(internal.poll.run, { now: FIXED_NOW, skipReconcile: true });
+    const enrollmentResolved = await getEnrollment(t, enrollmentId);
+    const rowResolved = await messageById(t, "msg-reply-rd");
+    expect(enrollmentResolved?.state).toBe("replied");
+    expect(rowResolved?.source).toBe("inbound");
+
+    // Unipile's retry ladder inside the receipt TTL: deduped at the gate.
+    expect((await deliverWebhook(t, body)).fresh).toBe(false);
+
+    // After the 30-day receipt sweep the same key is fresh again, and
+    // process meets the stored row.
+    await t.run(async (ctx) => {
+      for (const receipt of await ctx.db.query("webhookReceipts").collect()) {
+        await ctx.db.delete("webhookReceipts", receipt._id);
+      }
+    });
+    expect((await deliverWebhook(t, body)).outcome).toBe("duplicate_message");
+
+    // And a poll that re-reads it.
+    await rewindPollState(t, seatId);
+    await t.action(internal.poll.run, { now: FIXED_NOW + HOUR, skipReconcile: true });
+
+    expect(await getEnrollment(t, enrollmentId)).toEqual(enrollmentResolved);
+    expect(await messageById(t, "msg-reply-rd")).toEqual(rowResolved);
+    expect(await countRows(t, "messages")).toHaveLength(1);
+    expect(await scheduledMirrorEvents(t)).toHaveLength(1);
+  });
+
+  test("a reply row a poll stored but never handed to resolveReply (the action died between its two mutations) is re-driven on the next pass", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    const enrollmentId = await seedM1SentEnrollment(t, seatId);
+    // Exactly what applyMessages leaves behind on its own.
+    await t.run((ctx) =>
+      ctx.db.insert("messages", {
+        seatId,
+        chatId: "chat-1",
+        messageId: "msg-reply-crash",
+        enrollmentId,
+        isSender: false,
+        messageType: "MESSAGE",
+        text: "yes",
+        sentAt: MSG_AT,
+        source: "inbound",
+        attributionResolvedAt: FIXED_NOW - HOUR,
+        expiresAt: MSG_AT + 365 * DAY,
+      }),
+    );
+    armPoll([{ id: "msg-reply-crash", isSender: 0, text: "yes" }]);
+
+    await t.action(internal.poll.run, { now: FIXED_NOW, skipReconcile: true });
+
+    const enrollment = await getEnrollment(t, enrollmentId);
+    expect(enrollment?.state).toBe("replied");
+    expect(enrollment?.replyMessageId).toBe("msg-reply-crash");
+    // The row was already settled; only the missing reply stop is re-driven.
+    expect((await messageById(t, "msg-reply-crash"))?.attributionResolvedAt).toBe(FIXED_NOW - HOUR);
+    expect(await scheduledMirrorEvents(t)).toHaveLength(1);
   });
 });
