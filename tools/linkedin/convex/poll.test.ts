@@ -1431,7 +1431,9 @@ describe("3. run()", () => {
     const t = newT();
     await seedSeat(t); // a healthy, pollable seat so the ordinary poll path still runs cleanly
     await seedSeat(t, { seatId: "seat-down", unipileStatus: "disconnected" });
-    vi.stubEnv("SLACK_WEBHOOK_URL", "https://hooks.slack.test/services/T00/B00/testtoken");
+    // WPU16: alerts post through the Nairon Slack app (chat.postMessage).
+    vi.stubEnv("SLACK_BOT_TOKEN", "xoxb-test-poll-fixturetoken");
+    vi.stubEnv("SLACK_ALERTS_CHANNEL", "C0TESTALERTS");
 
     const fake = new FakeUnipile({
       "invites_empty.json": { status: 200, headers: {}, body: page([]), _source: "synthetic" },
@@ -1442,7 +1444,7 @@ describe("3. run()", () => {
     fake.on("GET", "/users/invite/sent", "invites_empty.json");
     fake.on("GET", "/users/relations", "relations_empty.json");
     fake.on("GET", "/chats?", "chats_empty.json");
-    fake.on("POST", "hooks.slack.test", "slack_ok.json"); // the standing-alerts sweep's own Slack POST
+    fake.on("POST", "slack.com/api/chat.postMessage", "slack_ok.json"); // the standing-alerts sweep's own Slack POST
     vi.stubGlobal("fetch", fake.fetch);
 
     await t.action(internal.poll.run, { now: FIXED_NOW, skipReconcile: true });
@@ -1451,7 +1453,9 @@ describe("3. run()", () => {
     const alertRuns = runs.filter((r) => r.kind === "alert");
     expect(alertRuns).toHaveLength(1);
     expect(alertRuns[0].runId.startsWith("alert:seat_disconnected:seat-down:")).toBe(true);
-    expect(alertRuns[0].applied).toBe(true); // delivered — the stubbed Slack route 200s
+    expect(alertRuns[0].applied).toBe(true); // delivered — the stubbed Slack route answers 200 {ok:true}
+    const slackPosts = fake.calls.filter((c) => c.method === "POST" && c.url === "https://slack.com/api/chat.postMessage");
+    expect(slackPosts).toHaveLength(1);
 
     const scheduled = await t.run((ctx) => ctx.db.system.query("_scheduled_functions").collect());
     expect(scheduled.filter((r) => r.name === "alerts:sweepStandingAlerts")).toHaveLength(0);

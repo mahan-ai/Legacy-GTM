@@ -11,6 +11,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { makeFunctionReference } from "convex/server";
 import schema from "./schema";
 import type { Id } from "./_generated/dataModel";
+import { internal } from "./_generated/api";
 import { env } from "./_generated/server";
 import { SENDING_SWEEP_AGE_MS } from "./sequence";
 import {
@@ -18,8 +19,11 @@ import {
   ALERT_RUN_KIND,
   ALERT_SEVERITY,
   MID_AFTERNOON_HOUR,
+  SLACK_POST_MESSAGE_URL,
+  alertRunId,
   postSlack,
   renderAlert,
+  slackErrorCode,
   standingAlerts,
   type AlertFacts,
   type AlertKind,
@@ -36,10 +40,17 @@ type T = ReturnType<typeof newT>;
 const DAY_MS = 86_400_000;
 const FIXED_NOW = 1_760_000_000_000; // 2025-10-09T13:46:40.000Z, arbitrary but fixed
 
+// WPU16: the Nairon Slack app's bot token and the alerts channel. Fixture
+// values only; the token must never surface anywhere but the Authorization
+// header of the one fetch.
+const TEST_BOT_TOKEN = "xoxb-test-000000000000-fixturetokennevershown";
+const TEST_CHANNEL = "C0TESTALERTS";
+const TEST_SLACK = { token: TEST_BOT_TOKEN, channel: TEST_CHANNEL };
+
 beforeEach(() => {
   vi.useFakeTimers();
   vi.setSystemTime(FIXED_NOW);
-  Object.assign(env, { SLACK_WEBHOOK_URL: "https://hooks.slack.com/services/T00/B00/testtoken" });
+  Object.assign(env, { SLACK_BOT_TOKEN: TEST_BOT_TOKEN, SLACK_ALERTS_CHANNEL: TEST_CHANNEL });
 });
 
 afterEach(() => {
@@ -101,12 +112,24 @@ function actionEventDoc(seatId: unknown, overrides: Record<string, unknown> = {}
 }
 
 // ---------------------------------------------------------------------------
-// A stub fetchImpl that records every call, never touches the network.
+// A stub fetchImpl that records every call, never touches the network, and
+// answers with a real `Response` so postSlack reads a real body and real
+// headers, exactly as it would from slack.com.
 // ---------------------------------------------------------------------------
 
-function fetchStub(
-  responses: Array<{ ok: boolean; status: number } | Error>,
-): { calls: Array<{ url: string; init: RequestInit | undefined }>; fn: typeof fetch } {
+type StubReply = { status: number; body?: unknown; rawBody?: string; headers?: Record<string, string> } | Error;
+
+// chat.postMessage's own shapes: 200 + ok:true delivered; 200 + ok:false
+// with an error string; 429 with Retry-After.
+const SLACK_OK: StubReply = { status: 200, body: { ok: true, channel: TEST_CHANNEL, ts: "1760000000.000100" } };
+const slackError = (error: string): StubReply => ({ status: 200, body: { ok: false, error } });
+const SLACK_429: StubReply = { status: 429, body: { ok: false, error: "ratelimited" }, headers: { "Retry-After": "30" } };
+const SLACK_500_HTML: StubReply = { status: 500, rawBody: "<html>upstream error</html>", headers: { "content-type": "text/html" } };
+
+function fetchStub(responses: StubReply[]): {
+  calls: Array<{ url: string; init: RequestInit | undefined }>;
+  fn: typeof fetch;
+} {
   const calls: Array<{ url: string; init: RequestInit | undefined }> = [];
   let i = 0;
   const fn = (async (url: string, init?: RequestInit) => {
@@ -114,9 +137,18 @@ function fetchStub(
     const r = responses[Math.min(i, responses.length - 1)];
     i += 1;
     if (r instanceof Error) throw r;
-    return { ok: r.ok, status: r.status } as Response;
+    return new Response(r.rawBody ?? JSON.stringify(r.body ?? {}), {
+      status: r.status,
+      headers: { "content-type": "application/json", ...(r.headers ?? {}) },
+    });
   }) as unknown as typeof fetch;
   return { calls, fn };
+}
+
+function headerOf(init: RequestInit | undefined, name: string): string | undefined {
+  const headers = (init?.headers ?? {}) as Record<string, string>;
+  const key = Object.keys(headers).find((k) => k.toLowerCase() === name.toLowerCase());
+  return key === undefined ? undefined : headers[key];
 }
 
 // ===========================================================================
@@ -140,7 +172,7 @@ describe("slack entry point — frozen shape", () => {
     const seatId = await t.run((ctx) => ctx.db.insert("seats", seatDoc()));
     const eventId = await t.run((ctx) => ctx.db.insert("actionEvents", actionEventDoc(seatId)));
 
-    const { fn } = fetchStub([{ ok: true, status: 200 }]);
+    const { fn } = fetchStub([SLACK_OK]);
     vi.stubGlobal("fetch", fn);
 
     // penalty and indeterminate are send.ts's own two live kinds;
@@ -287,48 +319,130 @@ describe("renderAlert never leaks facts.detail", () => {
 });
 
 // ===========================================================================
-// 4. postSlack — one attempt, no retry, no throw.
+// 4. postSlack — chat.postMessage through the Nairon Slack app (WPU16).
+//    One attempt, no retry, no throw; delivery is the BODY's `ok`.
 // ===========================================================================
 
 describe("postSlack", () => {
-  test("exactly one fetch call on a 500, returns {ok:false}", async () => {
-    const { calls, fn } = fetchStub([{ ok: false, status: 500 }]);
-    const result = await postSlack("https://hooks.slack.com/services/x", "hello", fn);
+  test("POSTs {channel, text} to chat.postMessage with the bot token as a Bearer header", async () => {
+    const { calls, fn } = fetchStub([SLACK_OK]);
+    const result = await postSlack(TEST_SLACK, "hello world", fn);
+    expect(result).toEqual({ ok: true, status: 200, error: null, retryAfterSec: null });
     expect(calls).toHaveLength(1);
-    expect(result).toEqual({ ok: false, status: 500 });
+    expect(calls[0].url).toBe(SLACK_POST_MESSAGE_URL);
+    expect(SLACK_POST_MESSAGE_URL).toBe("https://slack.com/api/chat.postMessage");
+    expect(calls[0].init?.method).toBe("POST");
+    expect(headerOf(calls[0].init, "Authorization")).toBe(`Bearer ${TEST_BOT_TOKEN}`);
+    expect(headerOf(calls[0].init, "Content-Type")).toContain("application/json");
+    expect(JSON.parse(String(calls[0].init?.body))).toEqual({ channel: TEST_CHANNEL, text: "hello world" });
+    // The token rides in the header only, never in the body.
+    expect(String(calls[0].init?.body)).not.toContain(TEST_BOT_TOKEN);
+  });
+
+  test("HTTP 200 with ok:false is NOT delivered, and carries Slack's error string", async () => {
+    for (const code of ["not_in_channel", "channel_not_found", "invalid_auth", "ratelimited"]) {
+      const { calls, fn } = fetchStub([slackError(code)]);
+      const result = await postSlack(TEST_SLACK, "hello", fn);
+      expect(result).toEqual({ ok: false, status: 200, error: code, retryAfterSec: null });
+      expect(calls).toHaveLength(1);
+    }
+  });
+
+  test("a 429 is undelivered with its Retry-After, exactly one call, no retry", async () => {
+    const { calls, fn } = fetchStub([SLACK_429, SLACK_OK]);
+    const result = await postSlack(TEST_SLACK, "hello", fn);
+    expect(result).toEqual({ ok: false, status: 429, error: "ratelimited", retryAfterSec: 30 });
+    expect(calls).toHaveLength(1);
+  });
+
+  test("a 500 with an HTML body is undelivered (unreadable_body), exactly one call", async () => {
+    const { calls, fn } = fetchStub([SLACK_500_HTML]);
+    const result = await postSlack(TEST_SLACK, "hello", fn);
+    expect(calls).toHaveLength(1);
+    expect(result).toEqual({ ok: false, status: 500, error: "unreadable_body", retryAfterSec: null });
+  });
+
+  test("HTTP 200 whose body is not Slack's shape is undelivered — the placeholder-URL defect (27 false 'delivered')", async () => {
+    for (const reply of [
+      { status: 200, rawBody: "ok" }, // what an incoming-webhook-shaped endpoint answers
+      { status: 200, rawBody: "<html>hello</html>" },
+      { status: 200, body: { status: "fine" } }, // JSON, but no boolean `ok`
+      { status: 200, body: { ok: "true" } }, // a string is not Slack's boolean
+    ] as StubReply[]) {
+      const { fn } = fetchStub([reply]);
+      const result = await postSlack(TEST_SLACK, "hello", fn);
+      expect(result.ok).toBe(false);
+      expect(result.error).toBe("unreadable_body");
+    }
   });
 
   test("exactly one fetch call on a thrown network error, never throws", async () => {
     const { calls, fn } = fetchStub([new Error("ECONNRESET")]);
-    await expect(postSlack("https://hooks.slack.com/services/x", "hello", fn)).resolves.toEqual({
+    await expect(postSlack(TEST_SLACK, "hello", fn)).resolves.toEqual({
       ok: false,
       status: null,
+      error: "network_error",
+      retryAfterSec: null,
     });
     expect(calls).toHaveLength(1);
   });
 
-  test("a 200 returns {ok:true}, one call, no retry attempted even if it later fails", async () => {
-    const { calls, fn } = fetchStub([{ ok: true, status: 200 }, { ok: false, status: 500 }]);
-    const result = await postSlack("https://hooks.slack.com/services/x", "hello", fn);
-    expect(result).toEqual({ ok: true, status: 200 });
-    expect(calls).toHaveLength(1); // postSlack never calls fetch a second time itself
+  test("a missing token or channel makes no call at all and answers not_configured", async () => {
+    for (const config of [
+      { token: "", channel: TEST_CHANNEL },
+      { token: TEST_BOT_TOKEN, channel: "" },
+    ]) {
+      const { calls, fn } = fetchStub([SLACK_OK]);
+      const result = await postSlack(config, "hello", fn);
+      expect(calls).toHaveLength(0);
+      expect(result).toEqual({ ok: false, status: null, error: "not_configured", retryAfterSec: null });
+    }
   });
 
-  test("POSTs {\"text\": text} as JSON and never logs the url", async () => {
-    const { calls, fn } = fetchStub([{ ok: true, status: 200 }]);
-    const spy = vi.spyOn(console, "log").mockImplementation(() => {});
-    const spyErr = vi.spyOn(console, "error").mockImplementation(() => {});
-    const url = "https://hooks.slack.com/services/SUPER/SECRET/TOKEN";
-    await postSlack(url, "hello world", fn);
-    expect(calls[0].url).toBe(url);
-    expect(JSON.parse(String(calls[0].init?.body))).toEqual({ text: "hello world" });
-    for (const call of [...spy.mock.calls, ...spyErr.mock.calls]) {
-      for (const arg of call) {
-        expect(String(arg)).not.toContain(url);
-      }
+  test("a delivered post is one call; postSlack never calls fetch a second time itself", async () => {
+    const { calls, fn } = fetchStub([SLACK_OK, SLACK_500_HTML]);
+    const result = await postSlack(TEST_SLACK, "hello", fn);
+    expect(result.ok).toBe(true);
+    expect(calls).toHaveLength(1);
+  });
+
+  test("the token never reaches console or the returned value, on any outcome", async () => {
+    const spies = [
+      vi.spyOn(console, "log").mockImplementation(() => {}),
+      vi.spyOn(console, "error").mockImplementation(() => {}),
+      vi.spyOn(console, "warn").mockImplementation(() => {}),
+    ];
+    for (const reply of [SLACK_OK, slackError("invalid_auth"), SLACK_429, SLACK_500_HTML, new Error("boom")]) {
+      const { fn } = fetchStub([reply]);
+      const result = await postSlack(TEST_SLACK, "hello", fn);
+      expect(JSON.stringify(result)).not.toContain(TEST_BOT_TOKEN);
     }
-    spy.mockRestore();
-    spyErr.mockRestore();
+    for (const spy of spies) {
+      for (const call of spy.mock.calls) {
+        for (const arg of call) expect(String(arg)).not.toContain(TEST_BOT_TOKEN);
+      }
+      spy.mockRestore();
+    }
+  });
+
+  test("slackErrorCode keeps Slack's snake_case codes and cuts anything else down", () => {
+    expect(slackErrorCode("not_in_channel")).toBe("not_in_channel");
+    expect(slackErrorCode("bad: <x> https://evil")).toBe("badxhttpsevil");
+    expect(slackErrorCode("a".repeat(200))).toHaveLength(64);
+    expect(slackErrorCode(undefined)).toBe("slack_error_unspecified");
+    expect(slackErrorCode(42)).toBe("slack_error_unspecified");
+  });
+
+  test("alertRunId: delivered is unchanged; undelivered appends the error with no colon", () => {
+    expect(alertRunId("penalty", "row-1", 5, { delivered: true })).toBe("alert:penalty:row-1:5");
+    expect(alertRunId("penalty", "row-1", 5, { delivered: false, error: "not_in_channel" })).toBe(
+      "alert:penalty:row-1:5#not_in_channel",
+    );
+    expect(alertRunId("penalty", "row-1", 5, { delivered: false, error: "ratelimited", retryAfterSec: 30 })).toBe(
+      "alert:penalty:row-1:5#ratelimited;retry_after=30s",
+    );
+    const id = alertRunId("day_cap_early", "seat-1:2026-09-19", 5, { delivered: false, error: "a:b:c" });
+    expect(id.split(":").slice(2, -1).join(":")).toBe("seat-1:2026-09-19");
   });
 });
 
@@ -350,7 +464,7 @@ describe("the durable outcome record (recordAlert, via slack/raise)", () => {
     const t = newT();
     const seatId = await t.run((ctx) => ctx.db.insert("seats", seatDoc()));
     const eventId = await t.run((ctx) => ctx.db.insert("actionEvents", actionEventDoc(seatId)));
-    const { fn } = fetchStub([{ ok: true, status: 200 }]);
+    const { fn } = fetchStub([SLACK_OK]);
     vi.stubGlobal("fetch", fn);
 
     await t.action(SLACK_REF, { eventId, kind: "penalty" });
@@ -368,7 +482,7 @@ describe("the durable outcome record (recordAlert, via slack/raise)", () => {
     const t = newT();
     const seatId = await t.run((ctx) => ctx.db.insert("seats", seatDoc()));
     const eventId = await t.run((ctx) => ctx.db.insert("actionEvents", actionEventDoc(seatId)));
-    const { fn } = fetchStub([{ ok: false, status: 500 }]);
+    const { fn } = fetchStub([SLACK_500_HTML]);
     vi.stubGlobal("fetch", fn);
 
     await expect(t.action(SLACK_REF, { eventId, kind: "indeterminate" })).resolves.toBeNull();
@@ -378,12 +492,101 @@ describe("the durable outcome record (recordAlert, via slack/raise)", () => {
     expect(runs[0].applied).toBe(false);
     expect(runs[0].kind).toBe(ALERT_RUN_KIND);
     expect(runs[0].stages).toEqual([]);
+    expect(runs[0].runId).toBe(`alert:indeterminate:${eventId}:${FIXED_NOW}#unreadable_body`);
+  });
+
+  // WPU16, the 2026-09-24 finding: Slack answers HTTP 200 with ok:false on
+  // not_in_channel/channel_not_found/invalid_auth. That is NOT delivered.
+  test("HTTP 200 with ok:false (not_in_channel) is recorded UNDELIVERED, with Slack's error string", async () => {
+    const t = newT();
+    const seatId = await t.run((ctx) => ctx.db.insert("seats", seatDoc()));
+    const eventId = await t.run((ctx) => ctx.db.insert("actionEvents", actionEventDoc(seatId)));
+    const { fn, calls } = fetchStub([slackError("not_in_channel")]);
+    vi.stubGlobal("fetch", fn);
+
+    await expect(t.action(SLACK_REF, { eventId, kind: "penalty" })).resolves.toBeNull();
+
+    expect(calls).toHaveLength(1);
+    const runs = await t.run((ctx) => ctx.db.query("runs").collect());
+    expect(runs).toHaveLength(1);
+    expect(runs[0].applied).toBe(false);
+    expect(runs[0].runId).toBe(`alert:penalty:${eventId}:${FIXED_NOW}#not_in_channel`);
+    expect(runs[0].seatId).toEqual(seatId);
+  });
+
+  test("raise(): HTTP 200 ok:false invalid_auth is undelivered too", async () => {
+    const t = newT();
+    const { fn } = fetchStub([slackError("invalid_auth")]);
+    vi.stubGlobal("fetch", fn);
+
+    await t.action(RAISE_REF, { kind: "ledger_unbalanced", at: FIXED_NOW });
+
+    const runs = await t.run((ctx) => ctx.db.query("runs").collect());
+    expect(runs).toHaveLength(1);
+    expect(runs[0].applied).toBe(false);
+    expect(runs[0].runId.endsWith("#invalid_auth")).toBe(true);
+  });
+
+  test("a 429 is recorded undelivered with its Retry-After, one fetch, never retried", async () => {
+    const t = newT();
+    const seatId = await t.run((ctx) => ctx.db.insert("seats", seatDoc()));
+    const eventId = await t.run((ctx) => ctx.db.insert("actionEvents", actionEventDoc(seatId)));
+    const { fn, calls } = fetchStub([SLACK_429, SLACK_OK]);
+    vi.stubGlobal("fetch", fn);
+
+    await t.action(SLACK_REF, { eventId, kind: "penalty" });
+
+    expect(calls).toHaveLength(1);
+    const runs = await t.run((ctx) => ctx.db.query("runs").collect());
+    expect(runs).toHaveLength(1);
+    expect(runs[0].applied).toBe(false);
+    expect(runs[0].runId).toBe(`alert:penalty:${eventId}:${FIXED_NOW}#ratelimited;retry_after=30s`);
+  });
+
+  test("no bot token set: no fetch, recorded undelivered not_configured", async () => {
+    Object.assign(env, { SLACK_BOT_TOKEN: "" });
+    const t = newT();
+    const { fn, calls } = fetchStub([SLACK_OK]);
+    vi.stubGlobal("fetch", fn);
+
+    await t.action(RAISE_REF, { kind: "ledger_unbalanced", at: FIXED_NOW });
+
+    expect(calls).toHaveLength(0);
+    const runs = await t.run((ctx) => ctx.db.query("runs").collect());
+    expect(runs).toHaveLength(1);
+    expect(runs[0].applied).toBe(false);
+    expect(runs[0].runId.endsWith("#not_configured")).toBe(true);
+  });
+
+  test("the real report:daily names an undelivered alert with the right kind and rowId despite the error suffix", async () => {
+    const t = newT();
+    const seatId = await t.run((ctx) => ctx.db.insert("seats", seatDoc()));
+    const eventId = await t.run((ctx) => ctx.db.insert("actionEvents", actionEventDoc(seatId)));
+    const { fn } = fetchStub([slackError("not_in_channel"), SLACK_OK]);
+    vi.stubGlobal("fetch", fn);
+
+    await t.action(SLACK_REF, { eventId, kind: "penalty" });
+    await t.action(SLACK_REF, { eventId, kind: "indeterminate" });
+
+    const date = new Date(FIXED_NOW).toISOString().slice(0, 10);
+    const result = await t.mutation(internal.report.daily, { date });
+    const alerts = result.report.alerts as {
+      raised: { kind: string; rowId: string; delivered: boolean }[];
+      undelivered: { kind: string; rowId: string; delivered: boolean }[];
+    };
+    expect(alerts.raised).toHaveLength(2);
+    expect(alerts.undelivered).toEqual([
+      expect.objectContaining({ kind: "penalty", rowId: String(eventId), delivered: false }),
+    ]);
+    expect(alerts.raised).toContainEqual(
+      expect.objectContaining({ kind: "indeterminate", rowId: String(eventId), delivered: true }),
+    );
   });
 
   test("a missing actionEvent still records an attempt rather than throwing", async () => {
     const t = newT();
     const fakeEventId = "actionEvents-nonexistent" as unknown as Id<"actionEvents">;
-    const { fn } = fetchStub([{ ok: true, status: 200 }]);
+    const { fn } = fetchStub([SLACK_OK]);
     vi.stubGlobal("fetch", fn);
     // Convex refuses a made-up id string outright in convex-test, so this
     // exercises loadEventFacts's null branch via a real, then-deleted id.
@@ -402,7 +605,7 @@ describe("the durable outcome record (recordAlert, via slack/raise)", () => {
 
   test("raise() with report.ts's own call shape ({kind, at, detail}) records an alert run", async () => {
     const t = newT();
-    const { fn } = fetchStub([{ ok: true, status: 200 }]);
+    const { fn } = fetchStub([SLACK_OK]);
     vi.stubGlobal("fetch", fn);
 
     await t.action(RAISE_REF, { kind: "ledger_unbalanced", at: FIXED_NOW, detail: "select arrived 5 != passed 3 + stopped 1" });
@@ -421,7 +624,7 @@ describe("the durable outcome record (recordAlert, via slack/raise)", () => {
   // rendered text, the inserted runs document, or any console argument.
   test("a detail carrying a fake webhook URL and a fake API key never survives into text, the runs document, or console", async () => {
     const t = newT();
-    const { fn } = fetchStub([{ ok: true, status: 200 }]);
+    const { fn } = fetchStub([SLACK_OK]);
     vi.stubGlobal("fetch", fn);
     const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
     const errSpy = vi.spyOn(console, "error").mockImplementation(() => {});
@@ -462,40 +665,43 @@ describe("the durable outcome record (recordAlert, via slack/raise)", () => {
 });
 
 // ===========================================================================
-// 7. SLACK_WEBHOOK_URL never appears in any inserted document, any thrown
-//    message, or any console argument.
+// 7. SLACK_BOT_TOKEN never appears in any inserted document, any thrown
+//    message, or any console argument (WPU16; was SLACK_WEBHOOK_URL).
 // ===========================================================================
 
-describe("SLACK_WEBHOOK_URL never leaks", () => {
+describe("SLACK_BOT_TOKEN never leaks", () => {
   const SLACK_REF = makeFunctionReference<"action", { eventId: Id<"actionEvents">; kind: string }, null>(
     "alerts:slack",
   );
 
-  test("across a delivered call, an undelivered call, and a thrown-network call", async () => {
-    const url = "https://hooks.slack.com/services/T00/B00/verysecrettoken";
-    Object.assign(env, { SLACK_WEBHOOK_URL: url });
+  test("across delivered, ok:false, 429, 500 and thrown-network calls", async () => {
+    const token = "xoxb-999999999999-verysecrettokenvalue";
+    Object.assign(env, { SLACK_BOT_TOKEN: token });
     const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
     const errSpy = vi.spyOn(console, "error").mockImplementation(() => {});
     const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
 
-    for (const responses of [[{ ok: true, status: 200 }], [{ ok: false, status: 500 }], [new Error("boom")]] as const) {
+    for (const reply of [SLACK_OK, slackError("invalid_auth"), SLACK_429, SLACK_500_HTML, new Error("boom")]) {
       const t = newT();
       const seatId = await t.run((ctx) => ctx.db.insert("seats", seatDoc()));
       const eventId = await t.run((ctx) => ctx.db.insert("actionEvents", actionEventDoc(seatId)));
-      const { fn } = fetchStub([...responses]);
+      const { fn, calls } = fetchStub([reply]);
       vi.stubGlobal("fetch", fn);
 
       await t.action(SLACK_REF, { eventId, kind: "penalty" });
 
+      // The one place the token belongs: the Authorization header.
+      expect(headerOf(calls[0].init, "Authorization")).toBe(`Bearer ${token}`);
       const runs = await t.run((ctx) => ctx.db.query("runs").collect());
+      expect(runs).toHaveLength(1);
       for (const r of runs) {
-        expect(JSON.stringify(r)).not.toContain(url);
+        expect(JSON.stringify(r)).not.toContain(token);
       }
     }
 
     for (const call of [...logSpy.mock.calls, ...errSpy.mock.calls, ...warnSpy.mock.calls]) {
       for (const arg of call) {
-        expect(String(arg)).not.toContain(url);
+        expect(String(arg)).not.toContain(token);
       }
     }
     logSpy.mockRestore();
@@ -655,7 +861,7 @@ describe("sweepStandingAlerts — the end-to-end wiring loadStandingFacts -> sta
   test("a disconnected seat produces one delivered seat_disconnected alert run", async () => {
     const t = newT();
     await t.run((ctx) => ctx.db.insert("seats", seatDoc({ unipileStatus: "disconnected" })));
-    const { fn, calls } = fetchStub([{ ok: true, status: 200 }]);
+    const { fn, calls } = fetchStub([SLACK_OK]);
     vi.stubGlobal("fetch", fn);
 
     await t.action(SWEEP_REF, { now: FIXED_NOW });
@@ -669,10 +875,52 @@ describe("sweepStandingAlerts — the end-to-end wiring loadStandingFacts -> sta
     expect(runs[0].runId.startsWith("alert:seat_disconnected:seat-1:")).toBe(true);
   });
 
+  // The 2026-09-24 finding, reproduced at the sweep: 27 seat_disconnected
+  // alerts were recorded delivered against a URL that never reached Slack.
+  test("a disconnected seat whose post answers 200 ok:false (channel_not_found) is recorded undelivered", async () => {
+    const t = newT();
+    await t.run((ctx) => ctx.db.insert("seats", seatDoc({ unipileStatus: "disconnected" })));
+    const { fn, calls } = fetchStub([slackError("channel_not_found")]);
+    vi.stubGlobal("fetch", fn);
+
+    await t.action(SWEEP_REF, { now: FIXED_NOW });
+
+    expect(calls).toHaveLength(1);
+    const runs = await t.run((ctx) => ctx.db.query("runs").collect());
+    expect(runs).toHaveLength(1);
+    expect(runs[0].applied).toBe(false);
+    expect(runs[0].runId).toBe(`alert:seat_disconnected:seat-1:${FIXED_NOW}#channel_not_found`);
+  });
+
+  test("a 429 mid-sweep: the rest of the sweep is not posted, every condition is recorded undelivered with the Retry-After", async () => {
+    const t = newT();
+    await t.run((ctx) => ctx.db.insert("seats", seatDoc({ seatId: "seat-a", unipileStatus: "disconnected" })));
+    await t.run((ctx) => ctx.db.insert("seats", seatDoc({ seatId: "seat-b", unipileStatus: "disconnected" })));
+    await t.run((ctx) => ctx.db.insert("seats", seatDoc({ seatId: "seat-c", unipileStatus: "disconnected" })));
+    const { fn, calls } = fetchStub([SLACK_OK, SLACK_429, SLACK_OK]);
+    vi.stubGlobal("fetch", fn);
+
+    await t.action(SWEEP_REF, { now: FIXED_NOW });
+
+    expect(calls).toHaveLength(2); // delivered, then 429; the third is never attempted
+    const runs = await t.run((ctx) => ctx.db.query("runs").collect());
+    expect(runs).toHaveLength(3);
+    const byId = runs.map((r) => ({ runId: r.runId, applied: r.applied }));
+    expect(byId).toContainEqual({ runId: `alert:seat_disconnected:seat-a:${FIXED_NOW}`, applied: true });
+    expect(byId).toContainEqual({
+      runId: `alert:seat_disconnected:seat-b:${FIXED_NOW}#ratelimited;retry_after=30s`,
+      applied: false,
+    });
+    expect(byId).toContainEqual({
+      runId: `alert:seat_disconnected:seat-c:${FIXED_NOW}#ratelimited;retry_after=30s`,
+      applied: false,
+    });
+  });
+
   test("a healthy fleet with no standing conditions posts nothing and records nothing", async () => {
     const t = newT();
     await t.run((ctx) => ctx.db.insert("seats", seatDoc({ unipileStatus: "running" })));
-    const { fn, calls } = fetchStub([{ ok: true, status: 200 }]);
+    const { fn, calls } = fetchStub([SLACK_OK]);
     vi.stubGlobal("fetch", fn);
 
     await t.action(SWEEP_REF, { now: FIXED_NOW });
@@ -702,7 +950,7 @@ describe("sweepStandingAlerts — the end-to-end wiring loadStandingFacts -> sta
         bodyHash: "hash-invite",
       } as any),
     );
-    const { fn, calls } = fetchStub([{ ok: true, status: 200 }]);
+    const { fn, calls } = fetchStub([SLACK_OK]);
     vi.stubGlobal("fetch", fn);
 
     await t.action(SWEEP_REF, { now: FIXED_NOW });

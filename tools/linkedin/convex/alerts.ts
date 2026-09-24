@@ -69,6 +69,24 @@
 // empty array folds to nothing in the roll-up and is vacuously balanced.
 //
 // ===========================================================================
+// D. THE TRANSPORT (WPU16, decisions.md 2026-09-24 "Slack goes through a
+//    Nairon Slack app").
+// ===========================================================================
+// No incoming webhook. Every alert posts through the Nairon Slack app:
+// `POST https://slack.com/api/chat.postMessage`, `Authorization: Bearer
+// SLACK_BOT_TOKEN`, JSON `{channel: SLACK_ALERTS_CHANNEL, text}`. Slack
+// answers HTTP 200 with `{ok:false, error}` on not_in_channel,
+// channel_not_found, invalid_auth and friends, so DELIVERY IS THE BODY'S
+// `ok`, never the HTTP status: 27 `seat_disconnected` alerts were recorded
+// delivered on 2026-09-24 against a placeholder webhook URL precisely
+// because the old code trusted `res.ok`. A 429 is recorded undelivered with
+// its Retry-After and never retried inside the action; within one standing
+// sweep, the posts after a 429 are not attempted at all (recorded
+// undelivered, same Retry-After). The bot token is never logged, never
+// returned, never written to a run document; the only place it appears is
+// the Authorization header of the one fetch.
+//
+// ===========================================================================
 // OPEN ISSUES, named rather than guessed (attio.ts's own header does the
 // same):
 // ===========================================================================
@@ -110,6 +128,24 @@
 //      them. If either table's shape drifts under this file, the read
 //      degrades to "no day-cap conditions found" rather than throwing —
 //      documented here, not silently assumed correct.
+//   6. WHERE THE SLACK ERROR STRING LIVES (WPU16). The `runs` schema has no
+//      free-text field and schema.ts is outside WPU16's files, so an
+//      undelivered alert carries Slack's error code (and a 429's
+//      Retry-After) as a suffix on the LAST segment of its runId:
+//      `alert:<kind>:<rowId>:<at>#<error>[;retry_after=<n>s]`. report.ts's
+//      `parseAlertRunId` takes kind from parts[1] and rowId from
+//      parts[2..-1], ignoring the last segment, so the daily report still
+//      names the alert correctly (alerts.test.ts pins this against the real
+//      report:daily). A delivered alert's runId is unchanged. The proper
+//      home is an `error` field on `runs` plus report.ts surfacing it in
+//      `alerts.undelivered` — a schema.ts + report.ts change for a later
+//      package.
+//   7. `_generated/server.d.ts` is outside WPU16's files and is regenerated
+//      only by `npx convex codegen` (deploy.sh pushes with `--codegen
+//      disable`), so until that runs after the next deploy the typed `env`
+//      still lists SLACK_WEBHOOK_URL and not the two new variables.
+//      `slackConfigFromEnv` reads them through `env` widened to a string
+//      record, which compiles before and after the regeneration.
 
 import { v } from "convex/values";
 import { makeFunctionReference } from "convex/server";
@@ -283,28 +319,89 @@ export function renderAlert(kind: string, facts: AlertFacts): string {
 // D. postSlack — ONE attempt, no retry, no backoff, no re-schedule.
 // ===========================================================================
 
-/** PRD §3.8: "an alert is one attempt". A thrown network error, a timeout,
- * or a non-2xx response are all a Slack outage from this function's point
- * of view — return `{ok:false}`, never throw, because a Slack outage must
- * never fail the caller (the safety action is always the halt, never the
- * alert). `url` is NEVER logged, NEVER put in the returned value, NEVER
- * written anywhere by this function. */
+export const SLACK_POST_MESSAGE_URL = "https://slack.com/api/chat.postMessage";
+
+/** The Nairon Slack app's bot token and the alerts channel id. */
+export type SlackConfig = { token: string; channel: string };
+
+/** `ok` is Slack's own body `ok` and nothing else. `error` is Slack's error
+ * code (not_in_channel, invalid_auth, ratelimited, ...) or a local one
+ * (not_configured, network_error, unreadable_body); null when delivered.
+ * `retryAfterSec` is set only on a 429. Never carries the token. */
+export type SlackPostResult = {
+  ok: boolean;
+  status: number | null;
+  error: string | null;
+  retryAfterSec: number | null;
+};
+
+/** Reads the two variables through `env` widened to a string record (see
+ * OPEN ISSUE 7). A missing one comes back "" and postSlack answers
+ * `not_configured` without a fetch. */
+export function slackConfigFromEnv(): SlackConfig {
+  const vars: Readonly<Record<string, string | undefined>> = env;
+  return { token: vars.SLACK_BOT_TOKEN ?? "", channel: vars.SLACK_ALERTS_CHANNEL ?? "" };
+}
+
+/** Slack's error codes are short snake_case strings. Anything else a body
+ * carries is cut to that alphabet and 64 characters before it can reach a
+ * run document. */
+export function slackErrorCode(raw: unknown): string {
+  const code = typeof raw === "string" ? raw.replace(/[^A-Za-z0-9_]/g, "").slice(0, 64) : "";
+  return code === "" ? "slack_error_unspecified" : code;
+}
+
+function retryAfterSeconds(header: string | null): number | null {
+  if (header === null || header.trim() === "") return null;
+  const n = Number(header.trim());
+  return Number.isFinite(n) && n >= 0 ? Math.round(n) : null;
+}
+
+/** PRD §3.8: "an alert is one attempt". ONE fetch at most, never a retry,
+ * never a throw: a Slack outage must never fail the caller (the safety
+ * action is always the halt, never the alert). Delivery is the response
+ * BODY's `ok` (Slack answers 200 with ok:false on errors); a 429 is
+ * undelivered with its Retry-After. The token rides only in the
+ * Authorization header — never logged, never returned. */
 export async function postSlack(
-  url: string,
+  config: SlackConfig,
   text: string,
   fetchImpl: typeof fetch = globalThis.fetch,
-): Promise<{ ok: boolean; status: number | null }> {
+): Promise<SlackPostResult> {
+  if (config.token === "" || config.channel === "") {
+    return { ok: false, status: null, error: "not_configured", retryAfterSec: null };
+  }
+  let res: Response;
   try {
-    const res = await fetchImpl(url, {
+    res = await fetchImpl(SLACK_POST_MESSAGE_URL, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text }),
+      headers: {
+        "Content-Type": "application/json; charset=utf-8",
+        Authorization: `Bearer ${config.token}`,
+      },
+      body: JSON.stringify({ channel: config.channel, text }),
       signal: AbortSignal.timeout(8000),
     });
-    return { ok: res.ok, status: res.status };
   } catch {
-    return { ok: false, status: null };
+    return { ok: false, status: null, error: "network_error", retryAfterSec: null };
   }
+  if (res.status === 429) {
+    return { ok: false, status: 429, error: "ratelimited", retryAfterSec: retryAfterSeconds(res.headers.get("retry-after")) };
+  }
+  let body: unknown = null;
+  try {
+    body = await res.json();
+  } catch {
+    body = null;
+  }
+  const parsed = typeof body === "object" && body !== null ? (body as { ok?: unknown; error?: unknown }) : null;
+  if (parsed === null || typeof parsed.ok !== "boolean") {
+    return { ok: false, status: res.status, error: "unreadable_body", retryAfterSec: null };
+  }
+  if (parsed.ok) {
+    return { ok: true, status: res.status, error: null, retryAfterSec: null };
+  }
+  return { ok: false, status: res.status, error: slackErrorCode(parsed.error), retryAfterSec: null };
 }
 
 // ===========================================================================
@@ -312,6 +409,22 @@ export async function postSlack(
 // ===========================================================================
 
 export const ALERT_RUN_KIND = "alert";
+
+/** `alert:<kind>:<rowId>:<at>` for a delivered alert (unchanged since
+ * WPU10); an undelivered one appends `#<error>[;retry_after=<n>s]` to the
+ * last segment (OPEN ISSUE 6). The suffix never contains a colon, so
+ * report.ts's parseAlertRunId still reads kind and rowId correctly. */
+export function alertRunId(
+  kind: string,
+  rowId: string,
+  at: number,
+  outcome: { delivered: boolean; error?: string; retryAfterSec?: number },
+): string {
+  const base = `alert:${kind}:${rowId}:${at}`;
+  if (outcome.delivered) return base;
+  const retry = outcome.retryAfterSec !== undefined ? `;retry_after=${Math.round(outcome.retryAfterSec)}s` : "";
+  return `${base}#${slackErrorCode(outcome.error ?? "undelivered")}${retry}`;
+}
 
 export const recordAlert = internalMutation({
   args: {
@@ -325,11 +438,19 @@ export const recordAlert = internalMutation({
     seatId: v.optional(v.id("seats")),
     // Accepted, never persisted (OPEN ISSUE 4).
     detail: v.optional(v.string()),
+    // WPU16: Slack's error code and a 429's Retry-After, persisted in the
+    // runId suffix of an undelivered alert (OPEN ISSUE 6).
+    error: v.optional(v.string()),
+    retryAfterSec: v.optional(v.number()),
   },
   returns: v.null(),
   handler: async (ctx, args) => {
     await ctx.db.insert("runs", {
-      runId: `alert:${args.kind}:${args.rowId}:${args.at}`,
+      runId: alertRunId(args.kind, args.rowId, args.at, {
+        delivered: args.delivered,
+        error: args.error,
+        retryAfterSec: args.retryAfterSec,
+      }),
       kind: ALERT_RUN_KIND,
       seatId: args.seatId,
       startedAt: args.at,
@@ -347,11 +468,38 @@ export const recordAlert = internalMutation({
   },
 });
 
-const RECORD_ALERT_REF = makeFunctionReference<
-  "mutation",
-  { kind: string; at: number; rowId: string; delivered: boolean; seatId?: Id<"seats">; detail?: string },
-  null
->("alerts:recordAlert");
+type RecordAlertArgs = {
+  kind: string;
+  at: number;
+  rowId: string;
+  delivered: boolean;
+  seatId?: Id<"seats">;
+  detail?: string;
+  error?: string;
+  retryAfterSec?: number;
+};
+
+const RECORD_ALERT_REF = makeFunctionReference<"mutation", RecordAlertArgs, null>("alerts:recordAlert");
+
+type AlertRecordFacts = Omit<RecordAlertArgs, "delivered" | "error" | "retryAfterSec">;
+
+/** Records one attempt's outcome: applied = Slack's body `ok`, plus the
+ * error code and Retry-After when it was not delivered. */
+async function recordOutcome(ctx: ActionCtx, facts: AlertRecordFacts, result: SlackPostResult): Promise<void> {
+  await ctx.runMutation(RECORD_ALERT_REF, {
+    ...facts,
+    delivered: result.ok,
+    error: result.ok ? undefined : (result.error ?? undefined),
+    retryAfterSec: result.retryAfterSec ?? undefined,
+  });
+}
+
+/** The one path every entry point shares: post once, record once. */
+async function postAndRecord(ctx: ActionCtx, text: string, facts: AlertRecordFacts): Promise<SlackPostResult> {
+  const result = await postSlack(slackConfigFromEnv(), text);
+  await recordOutcome(ctx, facts, result);
+  return result;
+}
 
 // ===========================================================================
 // A. THE TWO ENTRY POINTS
@@ -413,12 +561,10 @@ export const slack = internalAction({
         ? { rowId: String(args.eventId), time: new Date(at).toISOString() }
         : { rowId: String(args.eventId), seatName: facts.seatName, time: facts.time, status: facts.status },
     );
-    const { ok } = await postSlack(env.SLACK_WEBHOOK_URL, text);
-    await ctx.runMutation(RECORD_ALERT_REF, {
+    await postAndRecord(ctx, text, {
       kind: args.kind,
       at,
       rowId: String(args.eventId),
-      delivered: ok,
       seatId: facts?.seatId,
     });
     return null;
@@ -485,12 +631,10 @@ export const raise = internalAction({
       seatName,
       time: new Date(args.at).toISOString(),
     });
-    const { ok } = await postSlack(env.SLACK_WEBHOOK_URL, text);
-    await ctx.runMutation(RECORD_ALERT_REF, {
+    await postAndRecord(ctx, text, {
       kind: args.kind,
       at: args.at,
       rowId,
-      delivered: ok,
       seatId: args.seatId,
       detail: args.detail,
     });
@@ -683,22 +827,26 @@ export async function runStandingAlertsSweep(ctx: ActionCtx, now: number): Promi
   const conditions = standingAlerts({ now, ...facts });
   const seatsBySeatId = new Map(facts.seats.map((s) => [s.seatId, s] as const));
 
+  // WPU16: after a 429 the rest of this sweep is not posted (Retry-After
+  // has not elapsed a few milliseconds later); each remaining condition is
+  // recorded undelivered with the same Retry-After. Never a retry.
+  let rateLimited: SlackPostResult | null = null;
+
   for (const c of conditions) {
     const seatKey = c.rowId.includes(":") ? c.rowId.slice(0, c.rowId.indexOf(":")) : c.rowId;
     const seat = seatsBySeatId.get(seatKey);
+    const record: AlertRecordFacts = { kind: c.kind, at: now, rowId: c.rowId, seatId: seat?._id };
+    if (rateLimited !== null) {
+      await recordOutcome(ctx, record, rateLimited);
+      continue;
+    }
     const text = renderAlert(c.kind, {
       rowId: c.rowId,
       seatName: seat?.label ?? seat?.seatId,
       time: new Date(now).toISOString(),
     });
-    const { ok } = await postSlack(env.SLACK_WEBHOOK_URL, text);
-    await ctx.runMutation(RECORD_ALERT_REF, {
-      kind: c.kind,
-      at: now,
-      rowId: c.rowId,
-      delivered: ok,
-      seatId: seat?._id,
-    });
+    const result = await postAndRecord(ctx, text, record);
+    if (result.status === 429) rateLimited = result;
   }
 }
 

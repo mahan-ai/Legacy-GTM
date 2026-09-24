@@ -315,6 +315,7 @@ produced at the time, not rewritten to match the fix.
 - Dry run is the default; no LinkedIn action without the governor's decision record.
 - Secrets only in `.env` / `.env.local` and the Convex deployment's environment variables.
 - Reports under `runs/`, committed; every run balances under the ledger law (`tools/CLAUDE.md`).
+- **Slack alerts go through the Nairon Slack app (WPU16, decisions.md 2026-09-24), never an incoming webhook.** Two declared variables: `SLACK_BOT_TOKEN` (the app's bot token, a secret: never logged, printed, returned or written to a run document; it rides only in the `Authorization: Bearer` header) and `SLACK_ALERTS_CHANNEL` (the `#alerts` channel id). `alerts.ts` `postSlack` and `daily.py` `notify_slack` both `POST https://slack.com/api/chat.postMessage` with `{channel, text}`. Delivery is the response BODY's `ok` (Slack answers HTTP 200 with `ok:false` on `not_in_channel`, `channel_not_found`, `invalid_auth`), never the HTTP status; a 429 is recorded undelivered with its Retry-After and never retried inside the action. An undelivered alert's runId carries the error: `alert:<kind>:<rowId>:<at>#<error>[;retry_after=<n>s]` (no schema field for it yet), and `report:daily` lists it under `alerts.undelivered`. The bot must be invited to the channel or every post answers `not_in_channel`. Switching a deployment: set the two new variables, deploy, then `npx convex env remove SLACK_WEBHOOK_URL --deployment <name>` (it cannot be removed while live code still declares it), then `npx convex codegen` so `_generated/server.d.ts` lists the new pair.
 
 ## Commands
 
@@ -327,8 +328,8 @@ and `convex.json` live — never from inside `tools/linkedin/`.
 - `npx tsc --noEmit -p tools/linkedin/convex/tsconfig.json` — typecheck every Convex function under `convex/`
 - `python3 -m tools.linkedin.test_reasons` — mirror test, `reasons.py` against `convex/reasons.ts`
 - `python3 -m tools.linkedin.test_timezones` — mirror test, `timezones.py` against `convex/timezones.ts`
-- `./tools/linkedin/deploy/deploy.sh` — plan only (default), prints the six declared variables' presence and the target deployment, no `npx` call
-- `./tools/linkedin/deploy/deploy.sh --deploy` — pushes the six declared variables and runs the dev push against `fine-ladybug-452`; refuses before any `npx` call if any variable is missing
+- `./tools/linkedin/deploy/deploy.sh` — plan only (default), prints the seven declared variables' presence (WPU16: `SLACK_BOT_TOKEN` and `SLACK_ALERTS_CHANNEL` replace `SLACK_WEBHOOK_URL`), the target deployment and the manual removal command for the retired `SLACK_WEBHOOK_URL`, no `npx` call
+- `./tools/linkedin/deploy/deploy.sh --deploy` — pushes the seven declared variables and runs the dev push against `fine-ladybug-452`; refuses before any `npx` call if any variable is missing
 - `./tools/linkedin/deploy/deploy.sh --dev --smoke` (or `--smoke` alone) — `npx convex run control:status` plus a dry-run two-person slot through the facade; writes `tools/linkedin/runs/<date>-wpu11-smoke.json` whether it passes or fails
 - `./tools/linkedin/deploy/deploy.sh --backup` — weekly `npx convex export`, written to `$HOME/backups/linkedin-engine/` (mode 600 in a 700 dir), 8 snapshots retained, oldest deleted on write; never touches git
 - `./tools/linkedin/deploy/deploy.sh --release-pause` — guard only, never an operator: refuses (exit 3) while `ENGINE_RESTORED_FROM_SNAPSHOT` is set, otherwise prints (never runs) the manual `control:resume` command

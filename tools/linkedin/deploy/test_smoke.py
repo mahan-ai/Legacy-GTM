@@ -39,7 +39,7 @@ def _capture_plan(as_json: bool = False) -> str:
 
 
 def check_plan_text_content(failures: list[str]) -> None:
-    """Case 1: all six variable names, both call lines, the ledger line."""
+    """Case 1: all seven variable names, both call lines, the ledger line."""
     output = _capture_plan()
     for var in smoke.DECLARED_VARS:
         if var not in output:
@@ -605,6 +605,34 @@ def check_no_dry_run_two_person_slot_reference(failures: list[str]) -> None:
         failures.append("smoke.py still references dry_run_two_person_slot (the bug this unit fixes)")
 
 
+def check_declared_vars_match_convex_config(failures: list[str]) -> None:
+    """WPU16: A4 reads back exactly what `convex/convex.config.ts` declares
+    — the Nairon Slack app's SLACK_BOT_TOKEN and SLACK_ALERTS_CHANNEL, never
+    the retired SLACK_WEBHOOK_URL. Parsed from the config file's own env
+    block, so the two lists cannot drift apart silently."""
+    import re
+
+    config_path = os.path.join(REPO_ROOT, "tools", "linkedin", "convex", "convex.config.ts")
+    with open(config_path) as f:
+        source = f.read()
+    block = re.search(r"env:\s*\{(.*?)\}", source, re.DOTALL)
+    if block is None:
+        failures.append("convex.config.ts: no env block found")
+        return
+    declared = set(re.findall(r"^\s*([A-Z_]+)\s*:", block.group(1), re.MULTILINE))
+    if declared != set(smoke.DECLARED_VARS):
+        failures.append(
+            f"smoke.DECLARED_VARS {sorted(smoke.DECLARED_VARS)} != convex.config.ts env {sorted(declared)}"
+        )
+    for name in ("SLACK_BOT_TOKEN", "SLACK_ALERTS_CHANNEL"):
+        if name not in smoke.DECLARED_VARS:
+            failures.append(f"smoke.DECLARED_VARS is missing {name}")
+    if "SLACK_WEBHOOK_URL" in smoke.DECLARED_VARS or "SLACK_WEBHOOK_URL" in declared:
+        failures.append("SLACK_WEBHOOK_URL is still declared (retired by WPU16)")
+    if len(smoke.DECLARED_VARS) != len(set(smoke.DECLARED_VARS)):
+        failures.append("smoke.DECLARED_VARS carries a duplicate name")
+
+
 CHECKS = (
     check_plan_text_content,
     check_no_credential_printed,
@@ -625,6 +653,7 @@ CHECKS = (
     check_run_smoke_refuses_when_server_dry_run_not_engaged,
     check_run_smoke_unbalanced_facade_report_persists_a_real_ledger,
     check_no_dry_run_two_person_slot_reference,
+    check_declared_vars_match_convex_config,
 )
 
 

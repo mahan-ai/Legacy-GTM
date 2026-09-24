@@ -42,13 +42,17 @@ from tools.ingest.ledger import Ledger, LedgerError
 from tools.ingest.report import build_report, write_report
 from tools.linkedin.reasons import REASONS, FLAGS
 
-# PRD §3.7's six declared variables, in the order the plan prints them.
+# PRD §3.7's seven declared variables, in the order the plan prints them.
+# WPU16 (decisions.md 2026-09-24): the Nairon Slack app's SLACK_BOT_TOKEN and
+# SLACK_ALERTS_CHANNEL replace SLACK_WEBHOOK_URL. Must equal
+# convex/convex.config.ts's env block (test_smoke.py pins it).
 DECLARED_VARS: tuple[str, ...] = (
     "UNIPILE_API_KEY",
     "UNIPILE_DSN",
     "UNIPILE_WEBHOOK_SECRET",
     "ENGINE_FACADE_KEY",
-    "SLACK_WEBHOOK_URL",
+    "SLACK_BOT_TOKEN",
+    "SLACK_ALERTS_CHANNEL",
     "ATTIO_API_KEY",
 )
 
@@ -615,7 +619,7 @@ def run_smoke(deployment: str, deployment_pin: str, as_json: bool, *, directory:
     # bare deployment name, http.ts's FACADE_ROUTES mounted at that host's
     # root — `/orders`, `/report/daily`, never `/unipile`, which is the
     # webhook ingress route, a different mount entirely). `ENGINE_URL` is
-    # not one of PRD §3.7's six declared variables and is never exported by
+    # not one of PRD §3.7's seven declared variables and is never exported by
     # deploy.sh, so leaving `base_url` unset let `EngineClient` fall back to
     # `os.environ.get("ENGINE_URL")` — empty — and `_do_request` then built
     # a relative `urllib.request.Request("/orders", ...)`, which raises

@@ -36,7 +36,12 @@ one check runs here, in Python, on the operator's machine: `GET
 /report/daily` that is unreachable, or whose heartbeat is older than
 `HEARTBEAT_MAX_AGE_HOURS`, is one Slack line, no retry, no repair sweep —
 matching S31's "an alert is one attempt" for the Convex-side alerts this
-module does not own. No new observability platform is bought or built
+module does not own. WPU16 (decisions.md 2026-09-24): the line posts
+through the Nairon Slack app — `chat.postMessage`, `Authorization: Bearer
+SLACK_BOT_TOKEN`, `{channel: SLACK_ALERTS_CHANNEL, text}` — and counts as
+delivered only when the response BODY says `ok: true` (Slack answers 200
+with `ok: false` on not_in_channel, invalid_auth, ...). An undelivered
+line is named on stderr with Slack's error code; the token never is. No new observability platform is bought or built
 here (G3, PRD §3.8): nothing schedules `daily.py` itself — it is step 0 of
 the operator's daily loop (`context/process/09-agent-operator.md`), and
 its own absence is noticed because the loop did not run, not because a
@@ -59,7 +64,9 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
+import urllib.error
 import urllib.request
 from collections.abc import Callable
 from datetime import datetime, timedelta, timezone
@@ -224,43 +231,110 @@ CLIENT_FACTORY: Callable[[], object] = _default_client
 
 # ─────────────────────────────────────────────────────────── slack watchdog
 
-def notify_slack(text: str, *, url: str | None = None, opener=None) -> None:
-    """POSTs `{"text": text}` to `SLACK_WEBHOOK_URL` (or `url`, for tests).
-    5-second timeout, ONE attempt, no retry. NEVER raises — a bad response,
-    a missing var, or a network hiccup all fall through silently, because
-    the safety action here is the print/exit code, never the Slack line
-    (S31: "an alert is one attempt"). NEVER logs or returns the webhook
-    URL — it is a bearer credential. `opener(request, timeout)` is the
-    same injection shape as `engine_client.Opener`; tests pass one instead
-    of touching the network."""
-    webhook_url = url if url is not None else os.environ.get("SLACK_WEBHOOK_URL", "")
-    if not webhook_url:
-        return
+# The Nairon Slack app's Web API route (WPU16). A constant, never read from
+# the environment: only the token and the channel are configuration.
+SLACK_POST_MESSAGE_URL = "https://slack.com/api/chat.postMessage"
+
+
+def _default_slack_opener(request: urllib.request.Request, timeout: int) -> tuple[int, bytes, dict]:
+    """`urlopen`, returning `(status, body, headers)`; an HTTP error
+    response (a 429, a 5xx) is still a definite answer and comes back the
+    same way. A transport failure raises and `notify_slack` records it as
+    `network_error`."""
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            return response.getcode(), response.read(), dict(response.headers.items())
+    except urllib.error.HTTPError as exc:
+        headers = dict(exc.headers.items()) if exc.headers is not None else {}
+        return exc.code, exc.read(), headers
+
+
+def _slack_error_code(raw) -> str:
+    """Slack's error codes are short snake_case strings; anything else is
+    cut to that alphabet and 64 characters."""
+    code = re.sub(r"[^A-Za-z0-9_]", "", raw)[:64] if isinstance(raw, str) else ""
+    return code or "slack_error_unspecified"
+
+
+def _retry_after_seconds(headers: dict) -> int | None:
+    for key, value in headers.items():
+        if key.lower() == "retry-after":
+            try:
+                seconds = float(str(value).strip())
+            except ValueError:
+                return None
+            return round(seconds) if seconds >= 0 else None
+    return None
+
+
+def notify_slack(text: str, *, token: str | None = None, channel: str | None = None,
+                 opener=None) -> dict:
+    """POSTs `{"channel": channel, "text": text}` to Slack's
+    `chat.postMessage` with `Authorization: Bearer <SLACK_BOT_TOKEN>`
+    (`token`/`channel` override the env, for tests). 5-second timeout, ONE
+    attempt, no retry. NEVER raises: the safety action here is the
+    print/exit code, never the Slack line (S31: "an alert is one attempt").
+
+    Returns `{"ok", "status", "error", "retry_after"}`. `ok` is the response
+    BODY's `ok` and nothing else — Slack answers HTTP 200 with `ok: false`
+    on not_in_channel, channel_not_found, invalid_auth. A 429 is
+    `ok: False, error: "ratelimited"` with its Retry-After, never retried.
+    The token is never logged, printed or returned. `opener(request,
+    timeout) -> (status, body, headers)` is the test seam; tests pass one
+    instead of touching the network."""
+    token = token if token is not None else os.environ.get("SLACK_BOT_TOKEN", "")
+    channel = channel if channel is not None else os.environ.get("SLACK_ALERTS_CHANNEL", "")
+    result = {"ok": False, "status": None, "error": None, "retry_after": None}
+    if not token or not channel:
+        result["error"] = "not_configured"
+        return result
     request = urllib.request.Request(
-        webhook_url,
-        data=json.dumps({"text": text}).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
+        SLACK_POST_MESSAGE_URL,
+        data=json.dumps({"channel": channel, "text": text}).encode("utf-8"),
+        headers={
+            "Content-Type": "application/json; charset=utf-8",
+            "Authorization": f"Bearer {token}",
+        },
         method="POST",
     )
     try:
-        if opener is not None:
-            opener(request, 5)
-        else:
-            with urllib.request.urlopen(request, timeout=5) as resp:
-                resp.read()
+        status, raw, headers = (opener or _default_slack_opener)(request, 5)
     except Exception:
-        pass
+        result["error"] = "network_error"
+        return result
+    result["status"] = status
+    if status == 429:
+        result["error"] = "ratelimited"
+        result["retry_after"] = _retry_after_seconds(headers or {})
+        return result
+    try:
+        body = json.loads(raw)
+    except (TypeError, ValueError):
+        body = None
+    if not isinstance(body, dict) or not isinstance(body.get("ok"), bool):
+        result["error"] = "unreadable_body"
+        return result
+    if body["ok"]:
+        result["ok"] = True
+        return result
+    result["error"] = _slack_error_code(body.get("error"))
+    return result
 
 
 def _alert(text: str, *, dry_run: bool, opener=None) -> None:
     """Every Slack line in this module goes through here: under
     `--dry-run` (the default) it's printed instead of posted, in every
     path that would otherwise post — the missing-route line and the
-    stale-heartbeat line alike."""
+    stale-heartbeat line alike. A line Slack did not accept is named on
+    stderr with Slack's error code (never the token); the exit code is
+    already non-zero on every path that posts."""
     if dry_run:
         print(text)
-    else:
-        notify_slack(text, opener=opener)
+        return
+    outcome = notify_slack(text, opener=opener)
+    if not outcome["ok"]:
+        retry = f", retry after {outcome['retry_after']}s" if outcome["retry_after"] is not None else ""
+        print(f"slack: heartbeat line NOT delivered ({outcome['error']}{retry}); no retry", file=sys.stderr)
 
 
 # ─────────────────────────────────────────────────────────────── the ledger

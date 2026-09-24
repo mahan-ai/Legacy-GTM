@@ -29,7 +29,9 @@ TMP="$(mktemp -d)"
 MINI="$(mktemp -d)"
 trap 'rm -rf "$TMP" "$MINI"' EXIT
 
-VAR_NAMES=(UNIPILE_API_KEY UNIPILE_DSN UNIPILE_WEBHOOK_SECRET ENGINE_FACADE_KEY SLACK_WEBHOOK_URL ATTIO_API_KEY)
+# WPU16: the Nairon Slack app's SLACK_BOT_TOKEN + SLACK_ALERTS_CHANNEL
+# replace SLACK_WEBHOOK_URL (decisions.md 2026-09-24).
+VAR_NAMES=(UNIPILE_API_KEY UNIPILE_DSN UNIPILE_WEBHOOK_SECRET ENGINE_FACADE_KEY SLACK_BOT_TOKEN SLACK_ALERTS_CHANNEL ATTIO_API_KEY)
 
 # ── case 1: bash -n exits 0 ──────────────────────────────────────────────────
 if bash -n "$DEPLOY_SH"; then
@@ -85,7 +87,7 @@ if [[ "$PLAN_OUT" != *"PLAN ONLY"* ]]; then
   fail "dry plan output missing 'PLAN ONLY'"
   case2_ok=0
 fi
-[ "$case2_ok" -eq 1 ] && pass "dry plan: exit 0, no npx call, all six vars + target deployment + convex dev --once + PLAN ONLY present, no 'convex deploy'"
+[ "$case2_ok" -eq 1 ] && pass "dry plan: exit 0, no npx call, all seven vars + target deployment + convex dev --once + PLAN ONLY present, no 'convex deploy'"
 
 # ── case 3: prod refusal, five spellings ────────────────────────────────────
 for flag in --prod --PROD --production -prod --prod=1; do
@@ -123,7 +125,7 @@ else
 fi
 
 # ── case 5: structural — no echo/printf of a declared variable's value ──────
-if ! grep -nE '(echo|printf)[^#]*\$\{?(UNIPILE_API_KEY|UNIPILE_DSN|UNIPILE_WEBHOOK_SECRET|ENGINE_FACADE_KEY|SLACK_WEBHOOK_URL|ATTIO_API_KEY)' "$DEPLOY_SH"; then
+if ! grep -nE '(echo|printf)[^#]*\$\{?(UNIPILE_API_KEY|UNIPILE_DSN|UNIPILE_WEBHOOK_SECRET|ENGINE_FACADE_KEY|SLACK_BOT_TOKEN|SLACK_ALERTS_CHANNEL|SLACK_WEBHOOK_URL|ATTIO_API_KEY)' "$DEPLOY_SH"; then
   pass "no echo/printf interpolates a declared variable's value"
 else
   fail "an echo/printf line interpolates a declared variable's value"
@@ -324,6 +326,43 @@ if [[ "$RUN_SMOKE_BODY" != *'--deployment-pin "$RAW_VALUE"'* ]]; then
   case13_ok=0
 fi
 [ "$case13_ok" -eq 1 ] && pass "run_smoke() carries the real prefixed deployment through via --deployment-pin \"\$RAW_VALUE\""
+
+# ── case 14: WPU16 — the declared variables are the Slack app's two, and
+#    deploy.sh's VARS equals convex/convex.config.ts's env block exactly
+#    (the two lists drifting apart is a push that fails with
+#    MissingEnvironmentVariables, or a variable pushed that nothing
+#    declares). SLACK_WEBHOOK_URL is retired: never in VARS, never `env
+#    set`, listed in the plan only as the manual removal command.
+CONFIG_TS="tools/linkedin/convex/convex.config.ts"
+CONFIG_VARS="$(sed -n '/env: {/,/}/p' "$CONFIG_TS" | grep -oE '^[[:space:]]+[A-Z_]+:' | tr -d ' :' | sort | tr '\n' ' ')"
+DEPLOY_VARS="$(grep -m1 -E '^[[:space:]]*VARS=\(' "$DEPLOY_SH" | sed -E 's/^[^(]*\(//; s/\).*$//' | tr ' ' '\n' | grep -v '^$' | sort | tr '\n' ' ')"
+EXPECTED_VARS="$(printf '%s\n' "${VAR_NAMES[@]}" | sort | tr '\n' ' ')"
+case14_ok=1
+if [ "$CONFIG_VARS" != "$DEPLOY_VARS" ]; then
+  fail "deploy.sh VARS ($DEPLOY_VARS) != convex.config.ts env ($CONFIG_VARS)"
+  case14_ok=0
+fi
+if [ "$DEPLOY_VARS" != "$EXPECTED_VARS" ]; then
+  fail "deploy.sh VARS ($DEPLOY_VARS) != the seven WPU16 names ($EXPECTED_VARS)"
+  case14_ok=0
+fi
+if [[ " $CONFIG_VARS " == *" SLACK_WEBHOOK_URL "* ]]; then
+  fail "convex.config.ts still declares SLACK_WEBHOOK_URL"
+  case14_ok=0
+fi
+if echo "$PLAN_OUT" | grep -qE '^  SLACK_WEBHOOK_URL[[:space:]]+(present|MISSING)$'; then
+  fail "dry plan still lists SLACK_WEBHOOK_URL as a declared variable"
+  case14_ok=0
+fi
+if echo "$PLAN_OUT" | grep -q 'env set SLACK_WEBHOOK_URL'; then
+  fail "dry plan would still push SLACK_WEBHOOK_URL"
+  case14_ok=0
+fi
+if [[ "$PLAN_OUT" != *"npx convex env remove SLACK_WEBHOOK_URL --deployment"* ]]; then
+  fail "dry plan does not print the manual removal command for the retired SLACK_WEBHOOK_URL"
+  case14_ok=0
+fi
+[ "$case14_ok" -eq 1 ] && pass "declared variables are the Slack app's two: deploy.sh VARS == convex.config.ts env, SLACK_WEBHOOK_URL retired (removal printed, never pushed)"
 
 echo
 echo "$PASS passed, $FAIL failed"

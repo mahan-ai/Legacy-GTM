@@ -32,13 +32,20 @@
 # .env.local (dev today: fine-ladybug-452). Any `--prod`-shaped flag, in any
 # spelling, is refused before a single file is read.
 #
-# PRINTING RULES. The six declared variables (PRD §3.7) are read from .env
-# and pushed to Convex, but a value is NEVER printed, echoed or interpolated
-# into a message — only presence/absence and the variable's own name. The
-# one URL this script does print is the public Unipile webhook endpoint
-# (https://<deployment>.convex.site/unipile) — that is a route, not a
-# secret. SLACK_WEBHOOK_URL and UNIPILE_WEBHOOK_SECRET are values, and
-# values are never printed; do not confuse the two.
+# PRINTING RULES. The seven declared variables (PRD §3.7, WPU16) are read
+# from .env and pushed to Convex, but a value is NEVER printed, echoed or
+# interpolated into a message — only presence/absence and the variable's
+# own name. The one URL this script does print is the public Unipile
+# webhook endpoint (https://<deployment>.convex.site/unipile) — that is a
+# route, not a secret. SLACK_BOT_TOKEN (the Nairon Slack app's bot token)
+# and UNIPILE_WEBHOOK_SECRET are values, and values are never printed; do
+# not confuse the two.
+#
+# WPU16 (decisions.md 2026-09-24): SLACK_WEBHOOK_URL is retired in favour of
+# SLACK_BOT_TOKEN + SLACK_ALERTS_CHANNEL. A declared variable cannot be
+# removed from a deployment while its live code declares it, so the order
+# is: set the new two (this script's --deploy does it), push, then remove
+# the old one by hand — both the plan and --deploy print that command.
 set -euo pipefail
 
 # ── pure helpers — safe to `source` this file and call these directly, ─────
@@ -113,9 +120,20 @@ print_plan() {
     echo "  npx convex env set $name <value from .env, not shown> --deployment $DEPLOYMENT"
   done
   echo "  CONVEX_DEPLOYMENT=$RAW_VALUE npx convex dev --once --typecheck enable --codegen disable"
+  print_retired_vars
   echo "webhook URL to register in the Unipile dashboard after a successful deploy:"
   echo "  $WEBHOOK_URL"
   echo "plan only: nothing was pushed and nothing was deployed."
+}
+
+# WPU16: variables the code no longer declares. Never set, never pushed;
+# only the manual removal command is printed, once the new code is live.
+print_retired_vars() {
+  local name
+  for name in "${RETIRED_VARS[@]}"; do
+    echo "retired variable $name: after a successful push, remove it from the deployment by hand:"
+    echo "  npx convex env remove $name --deployment $DEPLOYMENT"
+  done
 }
 
 run_smoke() {
@@ -234,7 +252,7 @@ main() {
 usage: deploy.sh [--dev] [--deploy] [--smoke] [--backup] [--mark-restored] [--release-pause] [-h|--help]
 
   --dev             no-op affirmation (target always comes from CONVEX_DEPLOYMENT in .env.local)
-  --deploy          push the six declared variables, then push code with `convex dev --once`
+  --deploy          push the seven declared variables, then push code with `convex dev --once`
   --smoke           after any successful --deploy (or standing alone), run the smoke driver
   --backup          delegates to backup.sh --apply: weekly data export, outside git, 8 snapshots retained (PRD 3.7 step 4)
   --mark-restored   stamp the restore marker on the deployment (WPU13's verb; nothing else calls it)
@@ -242,7 +260,7 @@ usage: deploy.sh [--dev] [--deploy] [--smoke] [--backup] [--mark-restored] [--re
                     the manual resume command
   -h,--help         print this message
 
-With no --deploy, the default is PLAN ONLY: prints the six variable names,
+With no --deploy, the default is PLAN ONLY: prints the seven variable names,
 the target deployment and the commands --deploy would run, and makes no
 npx call. Never targets production — any --prod-shaped flag is refused
 before anything is read (PRD 3.7, review G13).
@@ -313,8 +331,11 @@ USAGE
   . ./.env
   set +a
 
-  # ── step 6: the six declared variables, PRD §3.7 order ───────────────────
-  VARS=(UNIPILE_API_KEY UNIPILE_DSN UNIPILE_WEBHOOK_SECRET ENGINE_FACADE_KEY SLACK_WEBHOOK_URL ATTIO_API_KEY)
+  # ── step 6: the seven declared variables, PRD §3.7 order (WPU16: the
+  #    Slack app's bot token and alerts channel replace SLACK_WEBHOOK_URL).
+  #    Must equal convex/convex.config.ts's env block (test_deploy.sh case 14).
+  VARS=(UNIPILE_API_KEY UNIPILE_DSN UNIPILE_WEBHOOK_SECRET ENGINE_FACADE_KEY SLACK_BOT_TOKEN SLACK_ALERTS_CHANNEL ATTIO_API_KEY)
+  RETIRED_VARS=(SLACK_WEBHOOK_URL)
 
   WEBHOOK_URL="https://${DEPLOYMENT}.convex.site/unipile"
 
@@ -369,6 +390,7 @@ USAGE
   # ambient shell for exactly this value is the bug this pass fixes.
   CONVEX_DEPLOYMENT="$RAW_VALUE" npx convex dev --once --typecheck enable --codegen disable
 
+  print_retired_vars
   echo "webhook URL to register in the Unipile dashboard:"
   echo "  $WEBHOOK_URL"
 
