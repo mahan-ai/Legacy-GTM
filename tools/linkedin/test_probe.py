@@ -1149,6 +1149,7 @@ def check_plan_names_the_v1_routes_the_live_run_will_actually_issue(passed: list
         "read:account:2": ("GET", f"/api/v1/accounts/{contract.PLAN_ACCOUNT_ID}"),
         "read:profile:1": ("GET", "/api/v1/users/iyadbugaighis"),
         "read:profile:2": ("GET", "/api/v1/users/lukaeric"),
+        "read:profile:3": ("GET", "/api/v1/users/filip-kocanovic"),
         "read:relations:before": ("GET", "/api/v1/users/relations"),
         "read:relation_requests:before": ("GET", "/api/v1/users/invite/sent"),
         "read:relation_requests:after": ("GET", "/api/v1/users/invite/sent"),
