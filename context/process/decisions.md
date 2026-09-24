@@ -374,3 +374,13 @@ Luka reproduced three gaps offline against `tools/linkedin/convex/send.ts` (arou
 - **Verdict.** The loop's mechanics work end to end in dry mode; the funnel is red on setup, not on engine code. WPU10b is **parked**, not green.
 - **Resume, in order (about an hour of agent time once the budget resets):** (1) register the four LinkedIn campaigns on the dev deployment through the facade (`PUT /campaigns/{id}` via `tools.linkedin.engine_client`) and write their ids into Campaigns-tab column L; (2) put today's P into the planner sheet's current-date LinkedIn block; (3) build `tools/linkedin/test_dry_day.py` (the band checks and the ledger check WPU10b's acceptance names) and, if the day run needs it, the `control:setDryRun` + fake-transport switch on the deployment; (4) run daily-loop.js as the spec says, apply false, max_batches 1; (5) post the funnel table in the ledger.
 - **WPU13** stays parked (decision 09:04 earlier today).
+
+### 2026-09-24 15:27 · Resume after the pause (Luka)
+
+- **Environment.** The engine stays on the dev deployment fine-ladybug-452 (Luka: "leave in dev"). No production Convex deployment until stage 3.
+- **Budget.** Luka's weekly usage has reset; WPU10b and WPU13 resume.
+- **Slack.** No standalone webhook URL: Nairon will create one Slack app for all automations. The engine needs nothing new in code if that app has **Incoming Webhooks** enabled: its per-channel webhook URL goes into `SLACK_WEBHOOK_URL` on the deployment (`deploy.sh --env`). If the app is bot-token only, `alerts.ts` moves to `chat.postMessage` with the bot token (small change). Until then dev keeps the placeholder and alerts are recorded, not delivered.
+- **Planner.** Luka sets today's LinkedIn targets in the planner sheet; WPU10b's run waits for his word that they are in.
+- **Correction to the 09-19 hand-off.** "The governor lets read polls past a global pause" is not a defect: reads under a pause are by design (PRD §2.4, invariant I10) so reconciliation can resolve in-flight sends, and `governor.ts` halts every read for a seat in `provisioning` or `retired` before that branch (`govern:seat_not_live`). WPU11's stray reads came from its synthetic seat being seeded live; seeding it `provisioning` stopped them. Dropped from the fix list.
+- **Webhook envelope (real defect).** Ingress answers 400 to the v1 delivery shape. Fixed now as **WPU15** (below), before stage 0.
+- **Withdrawal probe.** Pending Luka's answer on an owned account (see ledger); recommendation: validate withdrawal on the first real 21-day withdrawal in stage 1 instead.

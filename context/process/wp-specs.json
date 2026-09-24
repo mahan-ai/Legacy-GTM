@@ -1594,6 +1594,42 @@
       ],
       "apply_allowed": false,
       "estimate_days": 1.0
+    },
+    "WPU15": {
+      "wp": "WPU15",
+      "title": "Webhook ingress parses the Unipile v1 delivery envelope",
+      "process_files": [
+        "context/process/decisions.md",
+        "context/process/12-linkedin-engine-prd.md",
+        "tools/linkedin/convex/_generated/ai/guidelines.md",
+        "tools/linkedin/CLAUDE.md",
+        "tools/linkedin/runs/2026-09-19-wpu11-webhook.json"
+      ],
+      "depends_on": [
+        "WPU11"
+      ],
+      "scope": "Ground truth, in order: decisions.md 2026-09-24 (WPU15), the WPU11 webhook report (tools/linkedin/runs/2026-09-19-wpu11-webhook.json: ingress answered 400 to the v1 envelope), Unipile's v1 webhook reference (https://developer.unipile.com/llms.txt; the messaging and users/relations webhook payload pages; append .md to a page URL for markdown), and http.ts/events.ts as they stand (parseEnvelope expects a v2-shaped {id, type, account_id}; flagged wpu3c:unpinned_shape). Re-cut parseEnvelope to the v1 delivery shapes the reference documents for the sources we register (messaging: message_received and related events; users: new_relation), keyed on the fields v1 actually carries (event, account_id, and the per-event ids such as message_id, chat_id, user_provider_id). v1 deliveries carry no event_id: derive the dedupe key deterministically from the event name plus its natural id (e.g. message_received:<message_id>, new_relation:<user_provider_id>) and document it. Keep the shared-secret header check, the 401-and-write-nothing rule, dedupe and deferral, and the poll-first rule (a webhook is an accelerator; an unknown event is accepted and ignored with a closed reason, never a 400 that makes Unipile retry). Add inferred fixtures under fixtures/unipile/webhooks/ marked with their reference URL; real/ stays untouched until a real delivery arrives.",
+      "files_allowed": [
+        "tools/linkedin/convex/http.ts",
+        "tools/linkedin/convex/http.test.ts",
+        "tools/linkedin/convex/events.ts",
+        "tools/linkedin/convex/events.test.ts",
+        "tools/linkedin/fixtures/unipile/webhooks/"
+      ],
+      "acceptance": [
+        "npx vitest run --config tools/linkedin/vitest.config.ts http",
+        "npx vitest run --config tools/linkedin/vitest.config.ts events",
+        "npx vitest run --config tools/linkedin/vitest.config.ts",
+        "npx tsc --noEmit -p tools/linkedin/convex/tsconfig.json"
+      ],
+      "constraints": [
+        "No network except reading the Unipile reference; no deployment in this package",
+        "tools/linkedin/fixtures/unipile/real/ is never written",
+        "A delivery with the right secret and an unknown or unparseable body is 2xx with a closed ignored reason, never 400; a missing or wrong secret stays 401 and writes nothing",
+        "Follow tools/linkedin/convex/_generated/ai/guidelines.md"
+      ],
+      "apply_allowed": false,
+      "estimate_days": 0.5
     }
   },
   "notes_for_next_specs": {
