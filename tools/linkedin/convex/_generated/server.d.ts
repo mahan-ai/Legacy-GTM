@@ -32,7 +32,8 @@ type Env = {
   readonly CONVEX_SITE_URL: string;
   readonly ATTIO_API_KEY: string;
   readonly ENGINE_FACADE_KEY: string;
-  readonly SLACK_WEBHOOK_URL: string;
+  readonly SLACK_ALERTS_CHANNEL: string;
+  readonly SLACK_BOT_TOKEN: string;
   readonly UNIPILE_API_KEY: string;
   readonly UNIPILE_DSN: string;
   readonly UNIPILE_WEBHOOK_SECRET: string;
