@@ -11,7 +11,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { makeFunctionReference } from "convex/server";
 import schema from "./schema";
 import type { Id } from "./_generated/dataModel";
-import { FakeUnipile, type FixtureTable } from "./fakeUnipile";
+import { FakeUnipile, type FixtureFile, type FixtureTable } from "./fakeUnipile";
 import { env } from "./_generated/server";
 import { mayArmRetry } from "./sequence";
 import { stageForReason } from "./send";
@@ -1253,6 +1253,273 @@ describe("send.run end to end", () => {
 
     const outbox = await t.run((ctx) => ctx.db.query("outbox").first());
     expect(outbox?.state).not.toBe("released"); // never hit send:begin_refused
+  }, 20_000);
+});
+
+// ---------------------------------------------------------------------------
+// WPU15c: the pre-send reply refresh READS the conversation. Before this
+// package it made one `listChatMessages` call (limit 1), kept only `res.ok`
+// and stamped `replyStateAsOf` fresh, so a prospect's reply sitting in the
+// chat was caught only by the next hourly poll. Every scenario below is an
+// m2 due on a stale observation (the last poll an hour ago), reserved by
+// hand, and run through the real `send.run`.
+// ---------------------------------------------------------------------------
+
+describe("WPU15c: the pre-send reply refresh resolves what it reads", () => {
+  const M1_ID = "msg-m1-ours";
+  const REPLY_ID = "msg-prospect-reply";
+  const HOUR = 3_600_000;
+
+  function wireMessage(id: string, isSender: 0 | 1, atMs: number, text: string) {
+    return {
+      object: "Message",
+      id,
+      chat_id: "chat-1",
+      account_id: "acc-1",
+      is_sender: isSender,
+      message_type: "MESSAGE",
+      text,
+      timestamp: new Date(atMs).toISOString(),
+      seen: 0,
+      delivered: 1,
+      hidden: 0,
+      deleted: 0,
+      edited: 0,
+      is_event: 0,
+    };
+  }
+
+  function messagesPage(items: unknown[], cursor: string | null = null): FixtureFile {
+    return { status: 200, headers: {}, body: { object: "MessageList", items, cursor }, _source: "wpu15c-synthetic" };
+  }
+
+  // No POST /chats/{id}/messages success exists under fixtures/unipile/fake/
+  // (sendpath.test.ts's SYNTHETIC note), so m2's own send gets one inline.
+  const SEND_OK: FixtureFile = {
+    status: 201,
+    headers: { "content-type": "application/json" },
+    body: { object: "MessageSent", message_id: "msg-m2-sent" },
+    _source: "wpu15c-synthetic",
+  };
+
+  /** A fresh transport serving `pages` on the chat's messages route (the
+   * first key on the plain route, any `cursor=<k>` key on its own page) and
+   * a success on m2's POST. Standing routes, never `enqueue`: a scheduled
+   * `attio:*` job that fires on convex-test's real timer must not be able to
+   * eat a queued Unipile response. */
+  function installTransport(pages: Record<string, FixtureFile>): FakeUnipile {
+    const table: FixtureTable = { ...RAW_FIXTURES, "wpu15c_send_ok.json": SEND_OK };
+    const local = new FakeUnipile({ ...table, ...Object.fromEntries(Object.entries(pages).map(([k, f]) => [`wpu15c_${k}.json`, f])) });
+    for (const key of Object.keys(pages)) {
+      if (key === "first") continue;
+      local.on("GET", new RegExp(`/chats/chat-1/messages\\?.*cursor=${key}`), `wpu15c_${key}.json`);
+    }
+    local.on("GET", "/chats/chat-1/messages", "wpu15c_first.json");
+    local.on("POST", "/chats/chat-1/messages", "wpu15c_send_ok.json");
+    vi.stubGlobal("fetch", local.fetch);
+    return local;
+  }
+
+  const unipileCalls = (f: FakeUnipile, method: string) =>
+    f.calls.filter((c) => c.method === method && c.url.includes("/api/v1/chats/chat-1/messages"));
+
+  async function scheduledNamed(t: T, name: string) {
+    return await t.run(async (ctx) => (await ctx.db.system.query("_scheduled_functions").collect()).filter((s) => s.name === name));
+  }
+
+  /** m1 went out three days ago (its outbox row carries the provider's own
+   * message id, the join `classifyOutbound` uses to call it ours), m2 is due
+   * and reserved, and the last reply observation is an hour old. */
+  async function seedDueM2(t: T) {
+    const now = Date.now();
+    const { seatId, enrollmentId } = await seedBase(t, {
+      enrollmentOverrides: {
+        state: "m2_sending",
+        chatId: "chat-1",
+        replyStateAsOf: now - HOUR,
+        orderAcceptedAt: now - 10 * DAY,
+        acceptDetectedAt: now - 6 * DAY,
+        m1SentAt: now - 3 * DAY,
+        m1MessageId: M1_ID,
+        nextStepId: "m2",
+        nextDueAt: now - 1000,
+        steps: [
+          { stepId: "invite", text: "", bodyHash: "hash-invite" },
+          { stepId: "m1", text: "thanks for connecting", bodyHash: "hash-m1" },
+          { stepId: "m2", text: "following up on this", bodyHash: "hash-m2" },
+        ],
+      },
+    });
+    await t.run((ctx) =>
+      ctx.db.insert("outbox", {
+        actionKey: "camp-1#person-1#m1",
+        seatId,
+        actionType: "message",
+        stepId: "m1",
+        state: "sent",
+        attemptId: "camp-1#person-1#m1#1#0",
+        fence: 0,
+        claimedAt: now - 3 * DAY,
+        sentAt: now - 3 * DAY,
+        providerId: M1_ID,
+        retriesUsed: 0,
+        noRetry: false,
+        attemptHistory: [],
+        bodyHash: "hash-m1",
+      }),
+    );
+    const reserved = await reserve(t, { seatId, enrollmentId, stepId: "m2", actionType: "message", now });
+    return { seatId, enrollmentId, now, ...reserved };
+  }
+
+  test("(1) a prospect's reply sitting in the chat, never stored: the refresh stops the enrollment, beginSend refuses sequence:replied, zero sends", async () => {
+    const t = newT();
+    const { seatId, enrollmentId, eventId, attemptId, fence, now } = await seedDueM2(t);
+    const local = installTransport({
+      first: messagesPage([wireMessage(REPLY_ID, 0, now - 10 * 60_000, "not interested, thanks"), wireMessage(M1_ID, 1, now - 3 * DAY, "thanks for connecting")]),
+    });
+
+    await t.action(RUN_REF, { eventId, attemptId, fence });
+
+    expect(unipileCalls(local, "GET")).toHaveLength(1);
+    expect(unipileCalls(local, "POST")).toHaveLength(0); // nothing sent
+
+    const enrollment = await t.run((ctx) => ctx.db.get("enrollments", enrollmentId));
+    expect(enrollment?.state).toBe("replied");
+    expect(enrollment?.stopReason).toBe("sequence:replied");
+    expect(enrollment?.replyMessageId).toBe(REPLY_ID);
+    expect(enrollment?.replyChatId).toBe("chat-1");
+
+    const outbox = await t.run((ctx) => ctx.db.query("outbox").withIndex("by_actionKey", (q) => q.eq("actionKey", "camp-1#person-1#m2")).unique());
+    expect(outbox?.state).toBe("released");
+    expect(outbox?.reason).toBe("send:begin_refused");
+    const seat = await t.run((ctx) => ctx.db.get("seats", seatId));
+    expect(seat?.activeAttemptId).toBeUndefined();
+
+    const sendRun = await t.run((ctx) => ctx.db.query("runs").filter((q) => q.eq(q.field("kind"), "send")).first());
+    expect(sendRun?.stages[0]?.stops).toEqual([{ id: String(eventId), reason: "sequence:replied" }]);
+
+    const reply = await t.run((ctx) => ctx.db.query("messages").withIndex("by_messageId", (q) => q.eq("messageId", REPLY_ID)).unique());
+    expect(reply?.source).toBe("inbound");
+    expect(reply?.enrollmentId).toBe(enrollmentId);
+    expect(await scheduledNamed(t, "attio:mirrorEvent")).toHaveLength(1); // one reply, one mirror
+  }, 20_000);
+
+  test("(2) the newest message is our own m1: attributed ours, nothing stops, the observation is stamped and m2 is sent", async () => {
+    const t = newT();
+    const { enrollmentId, eventId, attemptId, fence, now } = await seedDueM2(t);
+    const local = installTransport({ first: messagesPage([wireMessage(M1_ID, 1, now - 3 * DAY, "thanks for connecting")]) });
+
+    await t.action(RUN_REF, { eventId, attemptId, fence });
+
+    const m1 = await t.run((ctx) => ctx.db.query("messages").withIndex("by_messageId", (q) => q.eq("messageId", M1_ID)).unique());
+    expect(m1?.source).toBe("ours");
+    expect(m1?.attributionResolvedAt).toBeDefined();
+
+    const enrollment = await t.run((ctx) => ctx.db.get("enrollments", enrollmentId));
+    expect(enrollment?.replyDetectedAt).toBeUndefined();
+    expect(enrollment?.replyStateAsOf).toBeGreaterThanOrEqual(now); // stamped by THIS read
+    expect(enrollment?.state).toBe("m2_sent");
+    expect(unipileCalls(local, "POST")).toHaveLength(1);
+    expect(await scheduledNamed(t, "attio:mirrorEvent")).toHaveLength(0);
+  }, 20_000);
+
+  test("(3) a read that cannot reach the last known message holds the step: page one full and still newer, page two fails — not stamped, not sent", async () => {
+    const t = newT();
+    const { enrollmentId, eventId, attemptId, fence, now } = await seedDueM2(t);
+    // Twenty messages of ours the engine already stored and settled, all
+    // newer than the enrollment's start: a full page that has not yet
+    // reached what the engine knows.
+    const ours = Array.from({ length: 20 }, (_, i) => ({ id: `msg-ours-${i}`, at: now - (i + 1) * 60_000 }));
+    await t.run(async (ctx) => {
+      for (const m of ours) {
+        await ctx.db.insert("messages", {
+          seatId: (await ctx.db.get("enrollments", enrollmentId))!.seatId,
+          chatId: "chat-1",
+          messageId: m.id,
+          enrollmentId,
+          isSender: true,
+          messageType: "MESSAGE",
+          text: "ours",
+          sentAt: m.at,
+          source: "ours",
+          attributionResolvedAt: now - 1,
+          expiresAt: m.at + 365 * DAY,
+        });
+      }
+    });
+    const local = installTransport({
+      first: messagesPage(ours.map((m) => wireMessage(m.id, 1, m.at, "ours")), "c2"),
+      c2: { status: 500, headers: {}, body: { status: 500, type: "errors/unexpected_error", title: "Unexpected error" }, _source: "wpu15c-synthetic" },
+    });
+
+    await t.action(RUN_REF, { eventId, attemptId, fence });
+
+    const gets = unipileCalls(local, "GET");
+    expect(gets).toHaveLength(2);
+    expect(gets[1]?.url).toContain("cursor=c2");
+    expect(unipileCalls(local, "POST")).toHaveLength(0);
+
+    const enrollment = await t.run((ctx) => ctx.db.get("enrollments", enrollmentId));
+    expect(enrollment?.replyStateAsOf).toBe(now - HOUR); // never stamped on an incomplete read
+    expect(enrollment?.state).toBe("m1_sent"); // released back, late, never skipped
+    const sendRun = await t.run((ctx) => ctx.db.query("runs").filter((q) => q.eq(q.field("kind"), "send")).first());
+    expect(sendRun?.stages[0]?.stops).toEqual([{ id: String(eventId), reason: "sequence:reply_state_stale" }]);
+  }, 20_000);
+
+  test("(4) a reply already resolved: the refresh re-reads it without a second stop or a second mirror, and m2 is still refused", async () => {
+    const t = newT();
+    const { enrollmentId, eventId, attemptId, fence, now } = await seedDueM2(t);
+    // The reply was stored and resolved moments ago (the poll's own result:
+    // settled inbound row, enrollment stopped), after m2 was reserved.
+    const repliedAt = now - 5 * 60_000;
+    await t.run(async (ctx) => {
+      const e = (await ctx.db.get("enrollments", enrollmentId))!;
+      await ctx.db.insert("messages", {
+        seatId: e.seatId,
+        chatId: "chat-1",
+        messageId: REPLY_ID,
+        enrollmentId,
+        isSender: false,
+        messageType: "MESSAGE",
+        text: "not interested, thanks",
+        sentAt: repliedAt,
+        source: "inbound",
+        attributionResolvedAt: repliedAt,
+        expiresAt: repliedAt + 365 * DAY,
+      });
+      await ctx.db.patch("enrollments", enrollmentId, {
+        state: "replied",
+        stateSince: repliedAt,
+        updatedAt: repliedAt,
+        endedAt: repliedAt,
+        replyDetectedAt: repliedAt,
+        replyMessageId: REPLY_ID,
+        replyChatId: "chat-1",
+        stopReason: "sequence:replied",
+        terminalOutcome: "replied",
+        nextStepId: undefined,
+        nextDueAt: undefined,
+      });
+    });
+    const local = installTransport({
+      first: messagesPage([wireMessage(REPLY_ID, 0, repliedAt, "not interested, thanks"), wireMessage(M1_ID, 1, now - 3 * DAY, "thanks for connecting")]),
+    });
+
+    await t.action(RUN_REF, { eventId, attemptId, fence });
+
+    expect(unipileCalls(local, "POST")).toHaveLength(0);
+    const enrollment = await t.run((ctx) => ctx.db.get("enrollments", enrollmentId));
+    expect(enrollment?.state).toBe("replied");
+    expect(enrollment?.replyDetectedAt).toBe(repliedAt);
+    expect(enrollment?.endedAt).toBe(repliedAt);
+    expect(enrollment?.stateSince).toBe(repliedAt);
+    expect(enrollment?.updatedAt).toBe(repliedAt);
+    expect(await scheduledNamed(t, "attio:mirrorEvent")).toHaveLength(0); // no second mirror
+    const replies = await t.run((ctx) => ctx.db.query("messages").withIndex("by_messageId", (q) => q.eq("messageId", REPLY_ID)).collect());
+    expect(replies).toHaveLength(1);
+    const sendRun = await t.run((ctx) => ctx.db.query("runs").filter((q) => q.eq(q.field("kind"), "send")).first());
+    expect(sendRun?.stages[0]?.stops).toEqual([{ id: String(eventId), reason: "sequence:replied" }]);
   }, 20_000);
 });
 

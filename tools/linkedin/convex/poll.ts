@@ -992,6 +992,10 @@ export const applyMessages = internalMutation({
       }),
     ),
     now: v.number(),
+    // WPU15c: the chat's enrollment when the caller already holds it
+    // (send.ts's pre-send refresh). Trusted only if it really owns this
+    // chat on this seat; otherwise the scan below joins exactly as before.
+    enrollmentId: v.optional(v.id("enrollments")),
   },
   returns: v.object({
     inserted: v.number(),
@@ -1007,11 +1011,18 @@ export const applyMessages = internalMutation({
     const seat = await ctx.db.get("seats", args.seatId);
     if (!seat) throw new Error(`applyMessages: no seat ${args.seatId}`);
 
-    const candidateEnrollments = await ctx.db
-      .query("enrollments")
-      .withIndex("by_seat_and_nextDueAt", (q) => q.eq("seatId", args.seatId))
-      .take(ENROLLMENT_SCAN_CAP);
-    const enrollment = candidateEnrollments.find((e) => e.chatId === args.chatId) ?? null;
+    let enrollment: Doc<"enrollments"> | null = null;
+    if (args.enrollmentId !== undefined) {
+      const known = await ctx.db.get("enrollments", args.enrollmentId);
+      if (known !== null && known.seatId === args.seatId && known.chatId === args.chatId) enrollment = known;
+    }
+    if (enrollment === null) {
+      const candidateEnrollments = await ctx.db
+        .query("enrollments")
+        .withIndex("by_seat_and_nextDueAt", (q) => q.eq("seatId", args.seatId))
+        .take(ENROLLMENT_SCAN_CAP);
+      enrollment = candidateEnrollments.find((e) => e.chatId === args.chatId) ?? null;
+    }
 
     // The one-write-in-flight rule (seats.activeAttemptId) means there is at
     // most one outbox row `claimed`/`sending`/`needs_human` for this seat at
@@ -1509,55 +1520,77 @@ async function runMessagesPoll(
       coverage = "partial";
       continue;
     }
-
-    const items = msgPage.data.items
-      .filter((m) => m.timestamp !== undefined && Date.parse(m.timestamp) > cutoff)
-      .map((m) => ({
-        id: m.id,
-        isSender: unipile.isFromUs(m),
-        messageType: m.message_type ?? "MESSAGE",
-        text: m.text ?? "",
-        sentAt: m.timestamp ? Date.parse(m.timestamp) : now,
-      }));
-    if (items.length === 0) continue;
-
-    const applied = await ctx.runMutation(internal.poll.applyMessages, {
-      seatId,
-      eventId,
-      chatId: chat.id,
-      items,
-      now,
-    });
-
-    // detect.ts's attributeMessage (the only writer of messages.source's
-    // final resolution and of enrollments.attributionHold) is a sibling
-    // mutation, not a pure function — called here, per outbound message,
-    // from the action. It re-reads the row `applyMessages` just inserted
-    // by messageId, so ordering (insert, then attribute) is load-bearing.
-    for (const item of applied.outbound) {
-      await ctx.runMutation(ATTRIBUTE_MESSAGE_REF, {
-        messageId: item.messageId,
-        verdict: item.verdict,
-        matchedStepId: item.matchedStepId ?? undefined,
-        now,
-      });
-    }
-
-    // detect.ts's resolveReply (stop rule 1, §6.7 case 1: a prospect's own
-    // reply ends the sequence) — same sibling-mutation-from-the-action
-    // shape as attributeMessage above, and for the same reason.
-    for (const item of applied.replies) {
-      await ctx.runMutation(RESOLVE_REPLY_REF, {
-        enrollmentId: item.enrollmentId,
-        messageId: item.messageId,
-        chatId: item.chatId,
-        observedAt: item.sentAt,
-        now,
-      });
-    }
+    await foldChatMessages(ctx, { seatId, eventId, chatId: chat.id, messages: msgPage.data.items, cutoff, now });
   }
 
   await ctx.runMutation(internal.poll.completeMessagesPoll, { seatId, eventId, now, coverage });
+}
+
+/**
+ * One chat's messages through detection, action side (WPU15c). Shared by
+ * the hourly messages poll above and send.ts's pre-follow-up reply refresh,
+ * so a message is resolved by ONE code path whoever read it. Every message
+ * newer than `cutoff` goes through `applyMessages` (stored once per
+ * messageId; a stored row detection has not settled is re-driven, WPU15b),
+ * then detect.ts's `attributeMessage` per outbound message and
+ * `resolveReply` per inbound one (stop rule 1, §6.7 case 1). Both are
+ * sibling mutations a mutation cannot call, and both re-read the rows
+ * `applyMessages` just wrote, so the order (store, then detect) is
+ * load-bearing. Both are idempotent, so a message folded twice never stops
+ * or mirrors twice. `enrollmentId` is the join when the caller already holds
+ * it (send.ts); the poll omits it and `applyMessages` joins on the chat.
+ */
+export async function foldChatMessages(
+  ctx: ActionCtx,
+  input: {
+    seatId: Id<"seats">;
+    eventId: Id<"actionEvents">;
+    chatId: string;
+    messages: readonly unipile.Message[];
+    cutoff: number;
+    now: number;
+    enrollmentId?: Id<"enrollments">;
+  },
+): Promise<void> {
+  const { now } = input;
+  const items = input.messages
+    .filter((m) => m.timestamp !== undefined && Date.parse(m.timestamp) > input.cutoff)
+    .map((m) => ({
+      id: m.id,
+      isSender: unipile.isFromUs(m),
+      messageType: m.message_type ?? "MESSAGE",
+      text: m.text ?? "",
+      sentAt: m.timestamp ? Date.parse(m.timestamp) : now,
+    }));
+  if (items.length === 0) return;
+
+  const applied = await ctx.runMutation(internal.poll.applyMessages, {
+    seatId: input.seatId,
+    eventId: input.eventId,
+    chatId: input.chatId,
+    items,
+    now,
+    ...(input.enrollmentId !== undefined ? { enrollmentId: input.enrollmentId } : {}),
+  });
+
+  for (const item of applied.outbound) {
+    await ctx.runMutation(ATTRIBUTE_MESSAGE_REF, {
+      messageId: item.messageId,
+      verdict: item.verdict,
+      matchedStepId: item.matchedStepId ?? undefined,
+      now,
+    });
+  }
+
+  for (const item of applied.replies) {
+    await ctx.runMutation(RESOLVE_REPLY_REF, {
+      enrollmentId: item.enrollmentId,
+      messageId: item.messageId,
+      chatId: item.chatId,
+      observedAt: item.sentAt,
+      now,
+    });
+  }
 }
 
 export const run = internalAction({

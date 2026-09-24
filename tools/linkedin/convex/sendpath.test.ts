@@ -1618,3 +1618,95 @@ describe("sendpath (g) a reply by webhook between step 1 and step 2 (WPU15b)", (
     assertLedgerBalanced(snap.runs);
   }, 20_000);
 });
+
+// ===========================================================================
+// (h) A REPLY IN THE CHAT, NOT BY WEBHOOK AND NOT YET POLLED (WPU15c)
+// ===========================================================================
+//
+// The webhook never delivered it and the hourly poll has not run since. The
+// only thing between the prospect's reply and m2 is send.run's own pre-send
+// refresh, which must read the conversation and resolve what it finds, not
+// just prove the chat is reachable.
+
+describe("sendpath (h) a reply lands in the chat between m2's reservation and its send (WPU15c)", () => {
+  test("the pre-send refresh reads the reply, the enrollment stops, and beginSend refuses sequence:replied with zero sends", async () => {
+    const t = newT();
+    await seedControl(t);
+    const { seatId, slotIds } = await seedSeat(t, { unipileAccountId: "acc-h" });
+    await seedCampaign(t, seatId, "camp-1");
+    await seedSuppressionClear(t, "person-1");
+    const enrollmentId = await seedEnrollment(t, seatId, {
+      campaignId: "camp-1",
+      personId: "person-1",
+      providerId: "ACoAAprovider1",
+      overrides: {
+        state: "m1_sent",
+        orderAcceptedAt: T0 - 10 * DAY,
+        m1SentAt: T0 - 3 * DAY,
+        chatId: "chat-1",
+        nextStepId: undefined,
+        nextDueAt: T0 - 1000,
+        replyStateAsOf: T0 - 60 * MIN, // the last poll, an hour ago: outside the 5-minute budget
+        steps: [
+          { stepId: "invite", text: "", bodyHash: "hash-invite" },
+          { stepId: "m1", text: "thanks for connecting", bodyHash: "hash-m1" },
+          { stepId: "m2", text: "Following up on this", bodyHash: "hash-m2" },
+        ],
+      },
+    });
+    const actionKey = await actionKeyOf(t, enrollmentId, "m2");
+
+    // Step 2 is claimed.
+    const r = await reserveOne(t, slotIds[0]);
+    expect(r.reserved).toBe(true);
+
+    // Then the prospect replies. Nothing stores it: no webhook, no poll. It
+    // exists only in the conversation Unipile serves.
+    const replyAt = T0 + 100;
+    const chatFake = new FakeUnipile({
+      ...RAW_FIXTURES,
+      ...SYNTHETIC,
+      "h_chat1_reply.json": {
+        status: 200,
+        headers: {},
+        body: {
+          object: "MessageList",
+          items: [{ object: "Message", id: "msg-h-reply", chat_id: "chat-1", is_sender: 0, message_type: "MESSAGE", text: "not interested, thanks", timestamp: new Date(replyAt).toISOString() }],
+          cursor: null,
+        },
+        _source: "synthetic",
+      },
+    } as FixtureTable);
+    chatFake.on("GET", /\/api\/v1\/chats\/chat-1\/messages/, "h_chat1_reply.json");
+    armBaseRoutes(chatFake);
+    installFetchStub(chatFake);
+
+    await runSend(t, { eventId: r.eventId!, attemptId: r.attemptId!, fence: r.fence! });
+
+    const getMessages = chatFake.calls.filter((c) => c.method === "GET" && /\/chats\/[^/]+\/messages/.test(c.url));
+    const postMessages = chatFake.calls.filter((c) => c.method === "POST" && /\/chats\/[^/]+\/messages/.test(c.url));
+    expect(getMessages).toHaveLength(1); // the refresh read the conversation
+    expect(postMessages).toHaveLength(0); // and m2 never went out
+    noNetworkLeaked();
+
+    const snap = await snapshot(t, { seatId, enrollmentId, actionKey, eventId: r.eventId! });
+    expect(snap.enrollment?.state).toBe("replied");
+    expect(snap.enrollment?.stopReason).toBe("sequence:replied");
+    expect(snap.enrollment?.replyMessageId).toBe("msg-h-reply");
+    expect(snap.outbox?.state).toBe("released");
+    expect(snap.outbox?.reason).toBe("send:begin_refused");
+    expect(snap.seat.activeAttemptId).toBeUndefined();
+    expect(snap.event?.outcome).toBe("failed");
+    const sendRun = snap.runs.find((run) => run.kind === "send");
+    expect(sendRun?.stages[0]?.stops).toEqual([{ id: String(r.eventId), reason: "sequence:replied" }]);
+    assertLedgerBalanced(snap.runs);
+
+    const mirrorJobs = await t.run(async (ctx) =>
+      (await ctx.db.system.query("_scheduled_functions").collect()).filter((s) => s.name === "attio:mirrorEvent"),
+    );
+    expect(mirrorJobs).toHaveLength(1); // one reply, one mirror
+    await t.run(async (ctx) => {
+      for (const job of mirrorJobs) if (job.state.kind === "pending") await ctx.scheduler.cancel(job._id);
+    });
+  }, 20_000);
+});

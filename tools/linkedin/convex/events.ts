@@ -181,7 +181,9 @@ export const receive = internalMutation({
       accountId: args.accountId,
       raw: args.raw,
       receivedAt: args.receivedAt,
-      httpStatus: 202,
+      // What ingress answered: 200 for every authenticated delivery since
+      // WPU15 (http.ts step 7), never 202.
+      httpStatus: 200,
       webhookSeenAt: args.type === "relation.new" ? args.receivedAt : undefined,
       expiresAt: args.receivedAt + RECEIPT_TTL_MS,
       // processedAt and outcome are left absent: an absent processedAt is

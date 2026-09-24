@@ -79,8 +79,13 @@ import {
   sendMessage,
   startChat,
   withdrawInvitation,
+  type Message,
+  type UnipileConfig,
   type UnipileResult,
 } from "./unipile";
+// WPU15c: the messages poll's own fold, so the pre-send refresh resolves a
+// reply through the SAME store + detect path the hourly poll uses.
+import { foldChatMessages } from "./poll";
 import { DAY_MS, DEFAULT_CAMPAIGN_WINDOW, type CampaignWindow } from "./pacing";
 // `FRESHNESS_REPLY_MS` is reconcile.ts's (WPU5) own exported constant —
 // imported by VALUE, never redeclared here, so the 5-minute PRD §6.2
@@ -154,6 +159,7 @@ type Order = {
   text: string | null;
   enrollmentId: Id<"enrollments"> | null;
   replyStateAsOf: number | null;
+  orderAcceptedAt: number | null;
 };
 
 const LOAD_REF = makeFunctionReference<"query", { eventId: Id<"actionEvents">; now: number }, Order | null>("send:load");
@@ -273,6 +279,7 @@ const orderValidator = v.object({
   text: v.union(v.string(), v.null()),
   enrollmentId: v.union(v.id("enrollments"), v.null()),
   replyStateAsOf: v.union(v.number(), v.null()),
+  orderAcceptedAt: v.union(v.number(), v.null()),
 });
 
 export const load = internalQuery({
@@ -307,6 +314,7 @@ export const load = internalQuery({
       text: step?.text ?? null,
       enrollmentId: enrollment?._id ?? null,
       replyStateAsOf: enrollment?.replyStateAsOf ?? null,
+      orderAcceptedAt: enrollment?.orderAcceptedAt ?? null,
     };
   },
 });
@@ -626,41 +634,71 @@ async function loadOrder(ctx: ActionCtx, eventId: Id<"actionEvents">, now: numbe
   return await ctx.runQuery(LOAD_REF, { eventId, now });
 }
 
+/** WPU15c: the pre-send conversation read. A page of 20 covers any real
+ * sequence conversation (m1, a reply or two); the cap bounds a runaway
+ * chat, and running out of pages before reaching the known point holds. */
+const REPLY_REFRESH_PAGE_LIMIT = 20;
+const REPLY_REFRESH_PAGE_CAP = 5;
+
 /**
- * THE REPLY-STATE FRESHNESS REFRESH (review finding "no reply-state
- * freshness gate at send time"; PRD §6.2, review F6, gate condition 1:
+ * Reads one conversation newest page first (the order reconcile.ts's
+ * `findOutboundMatchInChat` already relies on), paging only while a page is
+ * full and every message on it is still newer than `sinceMs`. Returns every
+ * message read, or `null` when a page failed or the cap ran out before the
+ * read reached `sinceMs` or the start of the chat: an incomplete read is not
+ * an observation (PRD §6.2, "an incomplete snapshot is unknown").
+ */
+async function readConversationSince(cfg: UnipileConfig, chatId: string, sinceMs: number): Promise<Message[] | null> {
+  const messages: Message[] = [];
+  let cursor: string | undefined;
+  for (let page = 0; page < REPLY_REFRESH_PAGE_CAP; page++) {
+    const res = await listChatMessages(cfg, { chatId, limit: REPLY_REFRESH_PAGE_LIMIT, cursor });
+    if (!res.ok) return null;
+    messages.push(...res.data.items);
+    const reachedKnown = res.data.items.some((m) => m.timestamp !== undefined && Date.parse(m.timestamp) <= sinceMs);
+    if (reachedKnown || res.data.items.length < REPLY_REFRESH_PAGE_LIMIT || res.data.cursor === null) return messages;
+    cursor = res.data.cursor;
+  }
+  return null;
+}
+
+/**
+ * THE REPLY-STATE FRESHNESS REFRESH (PRD §6.2, review F6, gate condition 1:
  * "beginSend authorised a follow-up on an hour-old reply observation",
  * decisions.md 2026-09-18 18:07). `run()` awaits this between the jitter
- * and `beginSend`, same shape as `refreshSuppressionIfStale` immediately
- * above it: an inline action-side helper, never a scheduled job, so it
- * spends none of PRD §3.6's eight concurrency slots.
+ * and `beginSend`, same shape as `refreshSuppressionIfStale`: an inline
+ * action-side helper, never a scheduled job, so it spends none of PRD
+ * §3.6's eight concurrency slots.
  *
  *   1. Inside budget already (`replyStateAsOf` within `FRESHNESS_REPLY_MS`
- *      of now) skips the network call entirely — mirrors the suppression
- *      refresh's own step 1.
- *   2. Otherwise, ONE `listChatMessages` read (limit 1) — the same
- *      liveness check reconcile.ts's own 30-minute freshness poll makes
- *      for `kind: "reply_state"`. Actual reply CONTENT is the webhook/
- *      detection path's concern (WPU5/WPU6), out of this unit's scope;
- *      this call only proves the conversation is currently readable, which
- *      is what "the last observation is recent" means for this budget.
- *   3. The result — ok or not — is written through reconcile.ts's own
- *      `applyFreshness` mutation (`kind: "reply_state"`), the SAME writer
- *      the 30-minute poll uses, so `replyStateAsOf` never gets a second
- *      writer. `ok:false` writes nothing (reconcile.ts's own invariant:
- *      the stale clock is left stale on purpose) — `beginSend`'s own
- *      re-check is what holds the step on that failure, never this helper.
- *   4. A thrown fetch fails closed to `ok:false` — the same reasoning as
- *      the suppression refresh's own network-error branches.
+ *      of now) skips the network call entirely.
+ *   2. Otherwise it READS the conversation back to the enrollment's start
+ *      (`knownSince`, its `orderAcceptedAt`: nothing older can be a reply to
+ *      this sequence) and folds every message it read through poll.ts's
+ *      `foldChatMessages`, the hourly poll's own store + detect path
+ *      (WPU15c). A prospect's reply is stored and `resolveReply` stops the
+ *      enrollment right here, so `beginSend` refuses `sequence:replied`;
+ *      our own messages are attributed ours and stop nothing; what is
+ *      already stored and settled is skipped (idempotent, no double stop or
+ *      mirror). Before WPU15c this made one limit-1 read, kept only
+ *      `res.ok` and stamped fresh, so a reply waited for the hourly poll.
+ *   3. ONLY a complete read that folded cleanly is `ok`. The result goes
+ *      through reconcile.ts's `applyFreshness` (`kind: "reply_state"`), the
+ *      one writer of `replyStateAsOf`; `ok:false` writes nothing, so the
+ *      clock stays stale and `beginSend` holds the step
+ *      (`sequence:reply_state_stale`), late, never sent on unfresh evidence.
+ *   4. A thrown read or fold fails closed to `ok:false`.
  */
 async function refreshReplyStateIfStale(
   ctx: ActionCtx,
   args: {
     enrollmentId: Id<"enrollments">;
     seatId: Id<"seats">;
+    eventId: Id<"actionEvents">;
     chatId: string;
     unipileAccountId: string;
     replyStateAsOf: number | null;
+    knownSince: number;
     nowMs: number;
   },
 ): Promise<void> {
@@ -668,10 +706,23 @@ async function refreshReplyStateIfStale(
     return;
   }
   const cfg = loadConfigFromEnv(args.unipileAccountId);
-  let ok: boolean;
+  let ok = false;
   try {
-    const res = await listChatMessages(cfg, { chatId: args.chatId, limit: 1 });
-    ok = res.ok;
+    const messages = await readConversationSince(cfg, args.chatId, args.knownSince);
+    if (messages !== null) {
+      // `eventId` is the send attempt this read belongs to; applyMessages
+      // takes the governing event but writes nothing to it.
+      await foldChatMessages(ctx, {
+        seatId: args.seatId,
+        eventId: args.eventId,
+        chatId: args.chatId,
+        messages,
+        cutoff: args.knownSince,
+        now: args.nowMs,
+        enrollmentId: args.enrollmentId,
+      });
+      ok = true;
+    }
   } catch {
     ok = false;
   }
@@ -721,15 +772,18 @@ export const run = internalAction({
       !order.dryRun &&
       order.enrollmentId &&
       order.chatId &&
+      order.orderAcceptedAt !== null &&
       order.stepId !== null &&
       REPLY_FRESHNESS_STEP_IDS.has(order.stepId as StepId)
     ) {
       await refreshReplyStateIfStale(ctx, {
         enrollmentId: order.enrollmentId,
         seatId: order.seatId,
+        eventId: args.eventId,
         chatId: order.chatId,
         unipileAccountId: order.unipileAccountId,
         replyStateAsOf: order.replyStateAsOf,
+        knownSince: order.orderAcceptedAt,
         nowMs: Date.now(),
       });
     }

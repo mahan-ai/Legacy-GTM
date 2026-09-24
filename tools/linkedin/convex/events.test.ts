@@ -276,6 +276,9 @@ test("receive: a fresh event inserts one receipt with a 30-day expiry and schedu
   expect(receipts.length).toBe(1);
   expect(receipts[0].expiresAt).toBe(FIXED_NOW + RECEIPT_TTL_MS);
   expect(receipts[0].processedAt).toBeUndefined();
+  // WPU15c: the receipt records what ingress actually answered. Since WPU15
+  // every authenticated delivery is 200 (http.ts step 7), never 202.
+  expect(receipts[0].httpStatus).toBe(200);
 
   expect(await scheduledCountByName(t, "events:process")).toBe(1);
 });
