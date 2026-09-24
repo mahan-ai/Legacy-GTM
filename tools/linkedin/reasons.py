@@ -33,10 +33,17 @@ Ledger stages, per §3.8: `select`, `govern`, `send`, `record`, `events`,
 `sequence`. Note 04's `lease` stage is dropped (no lease) and its `budget`
 stage is folded into `govern` (the budget gate is one of six gate groups
 inside the governor, not a stage of its own).
+
+WPU17 adds a seventh stage, `seat`: the operator's seat-onboarding verbs
+(`control:registerSeat`, `control:removeSyntheticSeat`,
+`control:rebindCampaigns`). Each step of those verbs is one `runs` document
+with one `seat` stage row; a refused live verification writes nothing and
+returns its code to the operator instead, which is why the verification
+codes live here too.
 """
 from __future__ import annotations
 
-LINKEDIN_STAGES = ("select", "govern", "send", "record", "events", "sequence")
+LINKEDIN_STAGES = ("select", "govern", "send", "record", "events", "sequence", "seat")
 
 # Per-stage closed set of reasons a stop() may cite, keyed by ledger stage.
 # `arrived == passed + stopped` at every stage (PRD §2.2 I3; tools/CLAUDE.md);
@@ -170,6 +177,47 @@ REASONS: dict[str, frozenset[str]] = {
         # the enrollment (§6.7).
         "sequence:attribution_hold",
     }),
+    "seat": frozenset({
+        # registerSeat's live verification (GET /accounts/{id}). A refusal
+        # here writes nothing; the code is returned to the operator.
+        # the publicIdentifier argument is not one decisions.md pinned
+        # (2026-09-18 09:49); refused before any network call.
+        "seat:identifier_not_pinned",
+        # Unipile answered 404 for the account id.
+        "seat:account_not_found",
+        # any other failed or malformed read: presence cannot be proven.
+        "seat:account_unreadable",
+        # sources[].status is not OK on every source.
+        "seat:account_not_running",
+        # connection_params.im.publicIdentifier differs from the pinned one.
+        "seat:identifier_mismatch",
+        # registerSeat's create step: a seat already holds this Unipile
+        # account (the idempotent re-register).
+        "seat:already_registered",
+        # the seatId business key is held by a different account.
+        "seat:seat_id_taken",
+        # registerSeat's connect step (seats.ts completeConnect, the WPU7
+        # provisioning -> ramping transition) refused.
+        "seat:not_provisioning",
+        "seat:locked",
+        "seat:first_read_failed",
+        "seat:proxy_country_mismatch",
+        # removeSyntheticSeat, all refused before any write.
+        "seat:unknown",
+        # the account id carries no synthetic marker.
+        "seat:not_synthetic",
+        # Unipile holds the account: it is real, never removed by this verb.
+        "seat:real_account",
+        # campaigns still reference the seat: re-bind them first.
+        "seat:campaigns_bound",
+        # a halted seat has no edge to retired; a named human releases it first.
+        "seat:not_retirable",
+        # rebindCampaigns, one row per campaign considered.
+        "seat:campaign_already_bound",
+        "seat:campaign_not_on_seat",
+        # the target seat is retired.
+        "seat:seat_retired",
+    }),
 }
 
 # Informational markers on the `govern` stage only. A flag never changes a
@@ -187,13 +235,14 @@ FLAGS: dict[str, frozenset[str]] = {
 
 # Per-stage tuples in sorted order — the mirror test (test_reasons.py) and
 # the TypeScript mirror (convex/reasons.ts) both compare these lists name by
-# name, so they must stay exactly these nine names.
+# name, so they must stay exactly these ten names.
 SELECT_STOPS: tuple[str, ...] = tuple(sorted(REASONS["select"]))
 GOVERN_STOPS: tuple[str, ...] = tuple(sorted(REASONS["govern"]))
 SEND_STOPS: tuple[str, ...] = tuple(sorted(REASONS["send"]))
 RECORD_STOPS: tuple[str, ...] = tuple(sorted(REASONS["record"]))
 EVENTS_STOPS: tuple[str, ...] = tuple(sorted(REASONS["events"]))
 SEQUENCE_STOPS: tuple[str, ...] = tuple(sorted(REASONS["sequence"]))
+SEAT_STOPS: tuple[str, ...] = tuple(sorted(REASONS["seat"]))
 GOVERN_FLAGS: tuple[str, ...] = tuple(sorted(FLAGS["govern"]))
 
 # Invariant I4 (PRD §2.2, second-pass S15): a `defer` always names a time,

@@ -396,6 +396,42 @@ test("raceProbe refuses probe:seat_lane_occupied when the seat already holds an 
 });
 
 // ---------------------------------------------------------------------------
+// 6b. WPU17: raceProbe never races a seat bound to a real Unipile account.
+//     Once the synthetic probe seat is removed, the real throwaway is the
+//     only seat on the dev deployment and the no-seatId auto-resolution
+//     would pick it; the probe refuses before any claim instead.
+// ---------------------------------------------------------------------------
+
+test("raceProbe refuses probe:seat_not_synthetic on a real-account seat, auto-resolved or named; the seat row is identical afterwards", async () => {
+  const t = newT();
+  await t.run((ctx) => ctx.db.insert("control", controlDoc({ dryRun: true })));
+  const seatId = await seedSeat(t, { unipileAccountId: "k199MovCTDSyNl5P-wajbQ", governState: "ramping" });
+  const before = await t.run((ctx) => ctx.db.get("seats", seatId));
+
+  const auto = await t.action(RACE, { repeats: 5 });
+  const named = await t.action(RACE, { repeats: 5, seatId, mode: "draw" });
+
+  for (const result of [auto, named]) {
+    expect(result.refused).toBe(true);
+    expect(result.reason).toBe("probe:seat_not_synthetic");
+    expect(result.concurrent.rounds).toBe(0);
+  }
+  const after = await t.run((ctx) => ctx.db.get("seats", seatId));
+  expect(after).toEqual(before);
+});
+
+test("raceProbe still races a synthetic-marked seat (the WPU11 probe seat's own account id)", async () => {
+  const t = newT();
+  await t.run((ctx) => ctx.db.insert("control", controlDoc({ dryRun: true })));
+  const seatId = await seedSeat(t, { unipileAccountId: "SYNTHETIC-NOT-A-REAL-UNIPILE-ACCOUNT" });
+
+  const result = await t.action(RACE, { repeats: 2, seatId });
+
+  expect(result.refused).toBe(false);
+  expect(result.concurrent.rounds).toBe(2);
+});
+
+// ---------------------------------------------------------------------------
 // 7. raceProbe refuses probe:bad_bounds outside 1..200.
 // ---------------------------------------------------------------------------
 

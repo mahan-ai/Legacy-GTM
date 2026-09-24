@@ -104,7 +104,12 @@ created here** — `ops:probeSeatState` auto-resolves only when EXACTLY ONE seat
 exists, so a second one makes `npx convex run ops:raceProbe '{"repeats":50}'`
 refuse `probe:seat_unknown` until a `seatId` is passed explicitly. There is no
 shipped function that inserts a `seats` row anywhere in the codebase; this one
-went in with `npx convex import --table seats`.
+went in with `npx convex import --table seats`. **Superseded by WPU17 (not
+deployed yet):** `control:registerSeat` now inserts a seat, and the order is
+register the throwaway, re-bind the campaigns, then remove the probe seat
+(see "Seat onboarding (WPU17)" below). `ops:raceProbe` now refuses any seat
+bound to a real Unipile account (`probe:seat_not_synthetic`), so once the probe
+seat is gone it can no longer auto-resolve onto the throwaway.
 
 **Stale acceptance line, for whoever owns `wp-specs.json`:** WPU11's
 acceptance command `npx convex run control:status` cannot pass as written —
@@ -328,6 +333,75 @@ and `convex.json` live — never from inside `tools/linkedin/`.
 - `./tools/linkedin/deploy/deploy.sh --backup` — weekly `npx convex export`, written to `$HOME/backups/linkedin-engine/` (mode 600 in a 700 dir), 8 snapshots retained, oldest deleted on write; never touches git
 - `./tools/linkedin/deploy/deploy.sh --release-pause` — guard only, never an operator: refuses (exit 3) while `ENGINE_RESTORED_FROM_SNAPSHOT` is set, otherwise prints (never runs) the manual `control:resume` command
 - `./tools/linkedin/deploy/deploy.sh --mark-restored` — stamps the restore marker; only WPU13's rehearsal calls this
+
+## Seat onboarding (WPU17)
+
+Three operator verbs in `convex/control.ts`, internal only (the facade can
+never create a seat, PRD §4 F9). Run from the repo root against the dev
+deployment `.env.local` names, after the deploy that ships them. `by` must name
+the human whose decision authorises the act (`requireNamedHuman` refuses
+`agent`, `engine`, `swarm`, `system` and empty); for tonight that is Luka's go
+of 2026-09-24 17:53. **Run them in this order**: the removal refuses while any
+campaign still points at the probe seat.
+
+1. **Register the throwaway.** Reads `GET /accounts/{id}` live first: the
+   account must exist, every `sources[].status` must be `OK`, and
+   `connection_params.im.publicIdentifier` must equal the pinned identifier
+   (`seats.ts` `PINNED_PUBLIC_IDENTIFIERS`, the code copy of decisions.md
+   2026-09-18 09:49). Any failure returns its code and writes nothing. Then it
+   inserts the seat in `provisioning` and moves it through `completeConnect`
+   to `ramping` stage 1, the state the governor lets act. Caps default to PRD
+   §2.3 (invites 16/day, 80/week; messages 25; profile views 30), human
+   reserve 0, Mon to Fri. Idempotent on the Unipile account id: a re-run
+   answers `registered: true, reason: "seat:already_registered"` and changes
+   nothing.
+
+   ```
+   npx convex run control:registerSeat '{"unipileAccountId":"k199MovCTDSyNl5P-wajbQ","publicIdentifier":"mahan-javaheri-b70430173","seatId":"mahan-throwaway","owner":"mahan","timezone":"Asia/Dubai","by":"luka"}'
+   ```
+
+   Expect `registered: true`, `reason: null`, steps `verify`, `create`,
+   `connect` all passed, `seat.governState: "ramping"`, `rampStage: 1`,
+   `verification.proxyCountry: "ae"`. Orders for this seat carry
+   `seatId: "mahan-throwaway"`. From here the poll cron reads the account
+   (allowed by Luka's 17:53 go) and webhook Ms7g's deliveries match a seat.
+2. **Re-bind the four draft campaigns.** Moves every campaign bound to the
+   probe seat; only `seatId`, `updatedAt` and `updatedBy` change, the
+   campaign ids stay. Enrollments keep their own seat. A re-run stops each
+   campaign `seat:campaign_already_bound` and changes nothing.
+
+   ```
+   npx convex run control:rebindCampaigns '{"fromSeatId":"wpu11-probe-seat","toSeatId":"mahan-throwaway","by":"luka"}'
+   ```
+
+   Expect `rebound` to list `li-podcast-l4-owner-no-note`,
+   `li-mentorship-l4-owner-no-note`, `li-sales-l3-ops-no-note`,
+   `li-content-l2-manager-no-note`. The facade's `PUT /campaigns/{id}` also
+   moves a binding (same id, `orders:campaignUpsert` patches `seatId`), so any
+   later PUT of these rows must carry `seatId: "mahan-throwaway"`, or it
+   re-binds them to the probe seat (or answers 400 once that seat is gone).
+3. **Remove the synthetic probe seat.** Refuses unless the seat's account id
+   carries the `SYNTHETIC-` marker, no campaign points at it, it is not
+   halted, and Unipile answers **404** for its account (a 200 is
+   `seat:real_account`, anything else `seat:account_unreadable`; nothing is
+   written on any refusal). Then it retires the seat, deletes every row keyed
+   to it (slots, cancelling any pending slot job, day plans, decisions,
+   outbox, action events, observed invitations, enrollments, messages, its
+   control rows) and the seat itself. `runs` rows stay: they are the ledger
+   (90-day expiry). A run that stops half way leaves the seat `retired`;
+   re-running continues.
+
+   ```
+   npx convex run control:removeSyntheticSeat '{"seatId":"wpu11-probe-seat","by":"luka"}'
+   ```
+
+   Expect `removed: true`, steps `verify`, `retire`, `purge`, `delete`, and
+   `purged` counting what went (mostly `decisions` from the poll passes).
+
+Every step that writes is one `runs` document, kind `seat`, with one balanced
+`seat` stage row; its stop codes are `SEAT_STOPS` in `reasons.py` (source)
+and `convex/reasons.ts` (mirror). Only a pinned throwaway is adopted this way:
+a daily driver goes through `control:connectSeat` and its handoff gate.
 
 ## Module map
 

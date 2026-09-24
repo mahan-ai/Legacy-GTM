@@ -34,6 +34,7 @@ CHECKED_LISTS: dict[str, tuple[str, ...]] = {
     "RECORD_STOPS": py.RECORD_STOPS,
     "EVENTS_STOPS": py.EVENTS_STOPS,
     "SEQUENCE_STOPS": py.SEQUENCE_STOPS,
+    "SEAT_STOPS": py.SEAT_STOPS,
     "GOVERN_FLAGS": py.GOVERN_FLAGS,
     "GOVERN_DEFERS_WITHOUT_TIME": py.GOVERN_DEFERS_WITHOUT_TIME,
 }
@@ -48,6 +49,7 @@ STAGE_STOPS: dict[str, tuple[str, ...]] = {
     "record": py.RECORD_STOPS,
     "events": py.EVENTS_STOPS,
     "sequence": py.SEQUENCE_STOPS,
+    "seat": py.SEAT_STOPS,
 }
 STAGE_CONST_NAME: dict[str, str] = {
     "select": "SELECT_STOPS",
@@ -56,6 +58,7 @@ STAGE_CONST_NAME: dict[str, str] = {
     "record": "RECORD_STOPS",
     "events": "EVENTS_STOPS",
     "sequence": "SEQUENCE_STOPS",
+    "seat": "SEAT_STOPS",
 }
 
 
@@ -154,6 +157,16 @@ def main() -> int:
     # reads "twenty-four" until the PRD owner applies the same edit.
     if len(py.SEQUENCE_STOPS) != 25:
         failures.append(f"sequence stop count is {len(py.SEQUENCE_STOPS)}, expected 25 (PRD §3.8's 24 + WPU15d)")
+    # WPU17's seat stage: 19 codes (5 verification, 2 create, 4 connect,
+    # 5 removal, 3 rebind). Not in PRD §3.8 yet; pinned here so a code
+    # added without this line changing is noticed.
+    if len(py.SEAT_STOPS) != 19:
+        failures.append(f"seat stop count is {len(py.SEAT_STOPS)}, expected 19 (WPU17)")
+    # Every seat-stage code carries the `seat:` concept, so it can never be
+    # mistaken for a stage-crossing code.
+    for code in py.SEAT_STOPS:
+        if not code.startswith("seat:"):
+            failures.append(f"seat stage code '{code}' does not start with 'seat:'")
 
     if failures:
         print(f"FAIL: {len(failures)} mismatch(es) between reasons.py and reasons.ts", file=sys.stderr)

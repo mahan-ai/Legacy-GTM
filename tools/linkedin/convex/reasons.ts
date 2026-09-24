@@ -22,6 +22,7 @@ export const LINKEDIN_STAGES = [
   "record",
   "events",
   "sequence",
+  "seat",
 ] as const;
 export type LinkedInStage = (typeof LINKEDIN_STAGES)[number];
 
@@ -113,6 +114,33 @@ export const SEQUENCE_STOPS = [
 ] as const;
 export type SequenceStop = (typeof SEQUENCE_STOPS)[number];
 
+// WPU17: the operator's seat-onboarding verbs (control.ts registerSeat,
+// removeSyntheticSeat, rebindCampaigns). One runs document per step, one
+// "seat" stage row each; a refused live verification writes nothing and
+// returns its code instead.
+export const SEAT_STOPS = [
+  "seat:account_not_found",
+  "seat:account_not_running",
+  "seat:account_unreadable",
+  "seat:already_registered",
+  "seat:campaign_already_bound",
+  "seat:campaign_not_on_seat",
+  "seat:campaigns_bound",
+  "seat:first_read_failed",
+  "seat:identifier_mismatch",
+  "seat:identifier_not_pinned",
+  "seat:locked",
+  "seat:not_provisioning",
+  "seat:not_retirable",
+  "seat:not_synthetic",
+  "seat:proxy_country_mismatch",
+  "seat:real_account",
+  "seat:seat_id_taken",
+  "seat:seat_retired",
+  "seat:unknown",
+] as const;
+export type SeatStop = (typeof SEAT_STOPS)[number];
+
 // Informational markers on the `govern` stage only. A flag never changes a
 // row's fate and never enters balance().
 export const GOVERN_FLAGS = [
@@ -145,6 +173,7 @@ export const REASONS = {
   record: RECORD_STOPS,
   events: EVENTS_STOPS,
   sequence: SEQUENCE_STOPS,
+  seat: SEAT_STOPS,
 } as const;
 
 export const FLAGS = {

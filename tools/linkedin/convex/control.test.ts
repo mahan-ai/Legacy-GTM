@@ -32,6 +32,15 @@ import { localDateKey } from "./timezones";
 // sweep.test.ts's precedent — no Node `fs` module needed under the
 // edge-runtime test environment.
 import CONTROL_SOURCE from "./control.ts?raw";
+// WPU17 (seat onboarding, at the end of this file).
+import { makeFunctionReference } from "convex/server";
+import type { Doc } from "./_generated/dataModel";
+import { FakeUnipile } from "./fakeUnipile";
+import { SEAT_STOPS } from "./reasons";
+import { PURGE_BATCH } from "./control";
+import { decide } from "./governor";
+import { DEFAULT_CAMPAIGN_WINDOW } from "./pacing";
+import { seatDescriptorFromDoc } from "./sequence";
 
 const modules = import.meta.glob("./**/*.*s");
 
@@ -2243,3 +2252,730 @@ describe("the remaining operator-door verbs are reachable end-to-end", () => {
   });
 });
 
+
+// ===========================================================================
+// WPU17 — seat onboarding: registerSeat, rebindCampaigns, removeSyntheticSeat.
+// Ground truth: decisions.md 2026-09-24 17:53 and 2026-09-18 09:49; PRD
+// §4.3's axis-2 table; wp-specs.json WPU17. The Unipile account read is
+// served by FakeUnipile (no network); the account body below is shaped on
+// the live capture fixtures/unipile/fake/account_get.json (2026-09-18),
+// with the pinned identifier in place of its redaction marker.
+// ===========================================================================
+
+const THROWAWAY_ACCOUNT_ID = "k199MovCTDSyNl5P-wajbQ";
+const PINNED_IDENTIFIER = "mahan-javaheri-b70430173";
+const PROBE_ACCOUNT_ID = "SYNTHETIC-NOT-A-REAL-UNIPILE-ACCOUNT";
+
+const REGISTER = makeFunctionReference<"action", Record<string, unknown>, any>("control:registerSeat");
+const REMOVE = makeFunctionReference<"action", { seatId: string; by: string }, any>("control:removeSyntheticSeat");
+
+function accountBody(overrides: { id?: string; sources?: unknown[]; publicIdentifier?: string; country?: string } = {}) {
+  return {
+    object: "Account",
+    id: overrides.id ?? THROWAWAY_ACCOUNT_ID,
+    name: "<redacted:name>",
+    type: "LINKEDIN",
+    created_at: "2026-09-18T05:43:16.576Z",
+    sources: overrides.sources ?? [{ id: `${overrides.id ?? THROWAWAY_ACCOUNT_ID}_MESSAGING`, status: "OK" }],
+    groups: [],
+    connection_params: {
+      im: {
+        id: "<redacted:provider_id>",
+        publicIdentifier: overrides.publicIdentifier ?? PINNED_IDENTIFIER,
+        username: "<redacted:username>",
+        connection_method: "credentials",
+        premiumFeatures: [],
+        organizations: [],
+        proxy: { country: overrides.country ?? "AE" },
+      },
+    },
+  };
+}
+
+const NOT_FOUND_BODY = {
+  status: 404,
+  type: "errors/resource_not_found",
+  title: "Resource not found.",
+  detail: "The requested resource were not found.\nAccount not found",
+};
+const UNEXPECTED_500_BODY = {
+  status: 500,
+  type: "errors/unexpected_error",
+  title: "Internal Server Error",
+  detail: "An unexpected error occurred.",
+};
+
+/** Arms GET /accounts/{accountId} with one response and installs the fake. */
+function stubAccountRead(accountId: string, status: number, body: unknown): FakeUnipile {
+  const fake = new FakeUnipile({ "account.json": { status, headers: {}, body, _source: "synthetic" } });
+  fake.on("GET", `/api/v1/accounts/${accountId}`, "account.json");
+  vi.stubGlobal("fetch", fake.fetch);
+  return fake;
+}
+
+function registerArgs(overrides: Record<string, unknown> = {}) {
+  return {
+    unipileAccountId: THROWAWAY_ACCOUNT_ID,
+    publicIdentifier: PINNED_IDENTIFIER,
+    by: "luka",
+    owner: "mahan",
+    timezone: "Asia/Dubai",
+    seatId: "mahan-throwaway",
+    ...overrides,
+  };
+}
+
+async function countAll(t: T) {
+  return await t.run(async (ctx) => ({
+    seats: (await ctx.db.query("seats").collect()).length,
+    runs: (await ctx.db.query("runs").collect()).length,
+    control: (await ctx.db.query("control").collect()).length,
+    campaigns: (await ctx.db.query("campaigns").collect()).length,
+  }));
+}
+
+async function seatRuns(t: T) {
+  return await t.run(async (ctx) => (await ctx.db.query("runs").collect()).filter((r) => r.kind === "seat"));
+}
+
+function expectBalancedSeatRuns(runs: Doc<"runs">[]) {
+  for (const run of runs) {
+    expect(run.balanced).toBe(true);
+    expect(run.stages).toHaveLength(1);
+    expect(run.stages[0].name).toBe("seat");
+    expect(run.stages[0].arrived).toBe(run.stages[0].passed + run.stages[0].stops.length);
+    for (const stop of run.stages[0].stops) expect(SEAT_STOPS as readonly string[]).toContain(stop.reason);
+  }
+}
+
+function campaignDoc(seatId: Id<"seats">, overrides: Record<string, unknown> = {}) {
+  return {
+    campaignId: "li-podcast-l4-owner-no-note",
+    name: "Podcast L4 owner",
+    channel: "linkedin",
+    seatId,
+    live: false,
+    status: "draft",
+    sendWindow: { startLocal: "09:00", endLocal: "17:00", days: [1, 2, 3, 4, 5], source: "default" },
+    steps: [{ stepId: "invite", delayAfterDays: 0 }],
+    variant: "no-note",
+    noteRequiresHook: false,
+    updatedAt: 1,
+    updatedBy: "wpu10b-prep",
+    ...overrides,
+  } as any;
+}
+
+describe("WPU17 registerSeat: adopt an already-connected Unipile account", () => {
+  beforeEach(() => {
+    vi.stubEnv("UNIPILE_DSN", "https://api.unipile.test:1234");
+    vi.stubEnv("UNIPILE_API_KEY", "test-key");
+  });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+  });
+
+  test("verifies live, creates the seat in provisioning, and moves it through completeConnect to ramping stage 1", async () => {
+    const t = newT();
+    const fake = stubAccountRead(THROWAWAY_ACCOUNT_ID, 200, accountBody());
+
+    const result = await t.action(REGISTER, registerArgs());
+
+    expect(fake.calls).toHaveLength(1);
+    expect(fake.calls[0].method).toBe("GET");
+    expect(fake.calls[0].url).toContain(`/api/v1/accounts/${THROWAWAY_ACCOUNT_ID}`);
+    expect(result.registered).toBe(true);
+    expect(result.reason).toBeNull();
+    expect(result.steps.map((s: { step: string; passed: boolean }) => [s.step, s.passed])).toEqual([
+      ["verify", true],
+      ["create", true],
+      ["connect", true],
+    ]);
+    expect(result.verification).toEqual({ presence: "running", proxyCountry: "ae", sourceStatuses: ["OK"] });
+
+    const seats = await t.run((ctx) => ctx.db.query("seats").collect());
+    expect(seats).toHaveLength(1);
+    const seat = seats[0];
+    expect(seat.seatId).toBe("mahan-throwaway");
+    expect(seat.unipileAccountId).toBe(THROWAWAY_ACCOUNT_ID);
+    expect(seat.governState).toBe("ramping");
+    expect(seat.rampStage).toBe(1);
+    expect(seat.rampStageStartedOn).toBe(localDateKey(seat.updatedAt, "Asia/Dubai"));
+    expect(seat.unipileStatus).toBe("running");
+    expect(seat.isLocked).toBe(false);
+    expect(seat.proxyCountry).toBe("ae");
+    expect(seat.humanReserve).toBe(0);
+    expect(seat.activeDays).toEqual([1, 2, 3, 4, 5]);
+    expect(seat.caps).toEqual({
+      invite: { dayMax: 16, hardStopDay: 20, weekMax: 80, hardStopWeek: 90, randomisationFloorPct: 80 },
+      message: { dayMax: 25, hardStopDay: 30, randomisationFloorPct: 80 },
+      profile_view: { dayMax: 30, hardStopDay: 50, randomisationFloorPct: 80 },
+    });
+    expect(result.seat).toMatchObject({ _id: seat._id, seatId: "mahan-throwaway", governState: "ramping", rampStage: 1 });
+
+    const runs = await seatRuns(t);
+    expect(runs.map((r) => r.runId.split(":")[2])).toEqual(["verify", "create", "connect"]);
+    expect(runs.every((r) => r.stages[0].passed === 1 && r.stages[0].stops.length === 0)).toBe(true);
+    expectBalancedSeatRuns(runs);
+  });
+
+  test("the registered seat is one the governor lets act: provisioning halts seat_not_live, ramping passes group 1", async () => {
+    const t = newT();
+    stubAccountRead(THROWAWAY_ACCOUNT_ID, 200, accountBody());
+    await t.action(REGISTER, registerArgs());
+    const seat = (await t.run((ctx) => ctx.db.query("seats").collect()))[0];
+    const now = Date.now();
+    const input = (descriptor: ReturnType<typeof seatDescriptorFromDoc>, actionType: "poll_relations" | "invite") => ({
+      seat: descriptor,
+      actionType,
+      now,
+      control: { globalPaused: true, seatPaused: false, dryRun: true },
+      mode: "peek" as const,
+      plan: { seatId: seat.seatId, localDate: "2026-09-24", drawnCap: 5, seed: "s", drawnAt: now, windows: [], slots: [], pushedByMinGap: 0, droppedPastClose: 0 },
+      windows: { rows: [], atCap: false, asOf: now },
+      totals: { rows: [], atCap: false, asOf: now },
+      recipient: { zone: "America/New_York", tzSource: "state" as const, campaignWindow: DEFAULT_CAMPAIGN_WINDOW },
+      health: { pendingInvites: 0, invitations: [], checkpointCooldownUntil: null, pollCooldownUntil: null },
+      seatAttemptInFlight: false,
+    });
+
+    const ramping = seatDescriptorFromDoc(seat);
+    expect(decide(input(ramping, "poll_relations")).verdict).toBe("allow");
+    // A write on the registered seat is now stopped only by the kill
+    // switch (the dev deployment's global pause), not by the seat's state.
+    expect(decide(input(ramping, "invite")).reason).toBe("govern:kill_switch_global");
+
+    const provisioning = seatDescriptorFromDoc({ ...seat, governState: "provisioning" });
+    expect(decide(input(provisioning, "invite")).reason).toBe("govern:seat_not_live");
+  });
+
+  test("idempotent re-register: one seat, unchanged, and a balanced create row stopped seat:already_registered", async () => {
+    const t = newT();
+    stubAccountRead(THROWAWAY_ACCOUNT_ID, 200, accountBody());
+    await t.action(REGISTER, registerArgs());
+    const before = (await t.run((ctx) => ctx.db.query("seats").collect()))[0];
+
+    const again = await t.action(REGISTER, registerArgs());
+
+    expect(again.registered).toBe(true);
+    expect(again.reason).toBe("seat:already_registered");
+    expect(again.seat._id).toBe(before._id);
+    const seats = await t.run((ctx) => ctx.db.query("seats").collect());
+    expect(seats).toHaveLength(1);
+    expect(seats[0]).toEqual(before);
+
+    const runs = await seatRuns(t);
+    expect(runs).toHaveLength(5); // 3 from the first call, verify + create from the second
+    const secondCreate = runs[4];
+    expect(secondCreate.runId).toContain(":create:");
+    expect(secondCreate.stages[0].stops).toEqual([
+      { id: THROWAWAY_ACCOUNT_ID, reason: "seat:already_registered", detail: "seatId=mahan-throwaway governState=ramping" },
+    ]);
+    expectBalancedSeatRuns(runs);
+  });
+
+  test("idempotency is keyed on the Unipile account id, not on the seatId argument", async () => {
+    const t = newT();
+    stubAccountRead(THROWAWAY_ACCOUNT_ID, 200, accountBody());
+    await t.action(REGISTER, registerArgs());
+    const again = await t.action(REGISTER, registerArgs({ seatId: "some-other-key" }));
+    expect(again.reason).toBe("seat:already_registered");
+    expect(again.seat.seatId).toBe("mahan-throwaway");
+    expect((await countAll(t)).seats).toBe(1);
+  });
+
+  test("a seat already holding the account in provisioning is carried on to ramping (no second insert)", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t, {
+      seatId: "mahan-throwaway",
+      unipileAccountId: THROWAWAY_ACCOUNT_ID,
+      governState: "provisioning",
+      caps: {
+        invite: { dayMax: 16, hardStopDay: 20, weekMax: 80, hardStopWeek: 90, randomisationFloorPct: 80 },
+        message: { dayMax: 25, hardStopDay: 30, randomisationFloorPct: 80 },
+        profile_view: { dayMax: 30, hardStopDay: 50, randomisationFloorPct: 80 },
+      },
+    });
+    stubAccountRead(THROWAWAY_ACCOUNT_ID, 200, accountBody());
+
+    const result = await t.action(REGISTER, registerArgs());
+
+    expect(result.registered).toBe(true);
+    expect(result.reason).toBeNull();
+    expect(result.steps.map((s: { step: string; reason: string | null }) => [s.step, s.reason])).toEqual([
+      ["verify", null],
+      ["create", "seat:already_registered"],
+      ["connect", null],
+    ]);
+    const seats = await t.run((ctx) => ctx.db.query("seats").collect());
+    expect(seats).toHaveLength(1);
+    expect(seats[0]._id).toBe(seatId);
+    expect(seats[0].governState).toBe("ramping");
+    expectBalancedSeatRuns(await seatRuns(t));
+  });
+
+  test("a halted seat holding the account is never un-halted by registering: connect stops seat:not_provisioning", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t, {
+      seatId: "mahan-throwaway",
+      unipileAccountId: THROWAWAY_ACCOUNT_ID,
+      governState: "halted",
+      haltedAt: Date.now() - 1000,
+      haltedReason: "halt:checkpoint",
+    });
+    stubAccountRead(THROWAWAY_ACCOUNT_ID, 200, accountBody());
+
+    const result = await t.action(REGISTER, registerArgs());
+
+    expect(result.registered).toBe(false);
+    expect(result.reason).toBe("seat:not_provisioning");
+    const seat = await t.run((ctx) => ctx.db.get("seats", seatId));
+    expect(seat?.governState).toBe("halted");
+    expect(seat?.haltedReason).toBe("halt:checkpoint");
+    expectBalancedSeatRuns(await seatRuns(t));
+  });
+
+  test("a proxy egress outside the pinned country: the seat stays in provisioning and connect stops seat:proxy_country_mismatch", async () => {
+    const t = newT();
+    stubAccountRead(THROWAWAY_ACCOUNT_ID, 200, accountBody({ country: "US" }));
+
+    const result = await t.action(REGISTER, registerArgs());
+
+    expect(result.registered).toBe(false);
+    expect(result.reason).toBe("seat:proxy_country_mismatch");
+    const seats = await t.run((ctx) => ctx.db.query("seats").collect());
+    expect(seats).toHaveLength(1);
+    expect(seats[0].governState).toBe("provisioning");
+    const runs = await seatRuns(t);
+    expect(runs[2].stages[0].stops[0].reason).toBe("seat:proxy_country_mismatch");
+    expectBalancedSeatRuns(runs);
+  });
+
+  test("a seatId key held by a different account stops the create step and inserts nothing", async () => {
+    const t = newT();
+    await seedSeat(t, { seatId: "mahan-throwaway", unipileAccountId: "some-other-account" });
+    stubAccountRead(THROWAWAY_ACCOUNT_ID, 200, accountBody());
+
+    const result = await t.action(REGISTER, registerArgs());
+
+    expect(result.registered).toBe(false);
+    expect(result.reason).toBe("seat:seat_id_taken");
+    expect((await countAll(t)).seats).toBe(1);
+    const runs = await seatRuns(t);
+    expect(runs.map((r) => r.stages[0].stops.map((s) => s.reason))).toEqual([[], ["seat:seat_id_taken"]]);
+    expectBalancedSeatRuns(runs);
+  });
+
+  describe("verification failure writes nothing", () => {
+    const cases: { name: string; status: number; body: unknown; args?: Record<string, unknown>; reason: string }[] = [
+      { name: "Unipile answers 404", status: 404, body: NOT_FOUND_BODY, reason: "seat:account_not_found" },
+      { name: "Unipile answers 500", status: 500, body: UNEXPECTED_500_BODY, reason: "seat:account_unreadable" },
+      {
+        name: "a source is not OK",
+        status: 200,
+        body: accountBody({ sources: [{ id: "x_MESSAGING", status: "CREDENTIALS" }] }),
+        reason: "seat:account_not_running",
+      },
+      {
+        name: "the live publicIdentifier differs from the pinned one",
+        status: 200,
+        body: accountBody({ publicIdentifier: "mahan-javaheri-real-profile" }),
+        reason: "seat:identifier_mismatch",
+      },
+      {
+        name: "the body read back carries a different account id",
+        status: 200,
+        body: accountBody({ id: "some-other-account" }),
+        reason: "seat:account_unreadable",
+      },
+    ];
+    for (const c of cases) {
+      test(`${c.name} -> ${c.reason}, and no document is written anywhere`, async () => {
+        const t = newT();
+        const before = await countAll(t);
+        stubAccountRead(THROWAWAY_ACCOUNT_ID, c.status, c.body);
+
+        const result = await t.action(REGISTER, registerArgs(c.args));
+
+        expect(result.registered).toBe(false);
+        expect(result.reason).toBe(c.reason);
+        expect(result.seat).toBeNull();
+        expect(await countAll(t)).toEqual(before);
+      });
+    }
+
+    test("an identifier Luka has not pinned is refused before any network call, and nothing is written", async () => {
+      const t = newT();
+      const fake = stubAccountRead(THROWAWAY_ACCOUNT_ID, 200, accountBody({ publicIdentifier: "someone-else" }));
+
+      const result = await t.action(REGISTER, registerArgs({ publicIdentifier: "someone-else" }));
+
+      expect(result.reason).toBe("seat:identifier_not_pinned");
+      expect(fake.calls).toHaveLength(0);
+      expect(await countAll(t)).toEqual({ seats: 0, runs: 0, control: 0, campaigns: 0 });
+    });
+
+    test("a forbidden actor, a bad timezone, a colon or 'global' seat key, or a synthetic account id throws before any call", async () => {
+      const t = newT();
+      const fake = stubAccountRead(THROWAWAY_ACCOUNT_ID, 200, accountBody());
+      for (const bad of [
+        { by: "agent" },
+        { timezone: "UTC+2" },
+        { seatId: "handoff:x" },
+        { seatId: "global" },
+        { unipileAccountId: PROBE_ACCOUNT_ID },
+        { activeDays: [1, 9] },
+      ]) {
+        await expect(t.action(REGISTER, registerArgs(bad))).rejects.toThrow();
+      }
+      expect(fake.calls).toHaveLength(0);
+      expect(await countAll(t)).toEqual({ seats: 0, runs: 0, control: 0, campaigns: 0 });
+    });
+  });
+});
+
+describe("WPU17 rebindCampaigns: campaigns keep their ids and move their binding", () => {
+  test("moves every campaign bound to the probe seat, touching only the binding, in one balanced run", async () => {
+    const t = newT();
+    const probe = await seedSeat(t, { seatId: "wpu11-probe-seat", unipileAccountId: PROBE_ACCOUNT_ID, governState: "provisioning" });
+    const throwaway = await seedSeat(t, { seatId: "mahan-throwaway", unipileAccountId: THROWAWAY_ACCOUNT_ID, governState: "ramping" });
+    const other = await seedSeat(t, { seatId: "someone-else", unipileAccountId: "acc-other" });
+    const ids = ["li-podcast-l4-owner-no-note", "li-mentorship-l4-owner-no-note", "li-sales-l3-ops-no-note", "li-content-l2-manager-no-note"];
+    const docIds = await t.run(async (ctx) => {
+      const out = [];
+      for (const campaignId of ids) out.push(await ctx.db.insert("campaigns", campaignDoc(probe, { campaignId })));
+      await ctx.db.insert("campaigns", campaignDoc(other, { campaignId: "not-ours" }));
+      return out;
+    });
+    const before = await t.run(async (ctx) => Promise.all(docIds.map((id) => ctx.db.get("campaigns", id))));
+
+    const result = await t.mutation(internal.control.rebindCampaigns, {
+      fromSeatId: "wpu11-probe-seat",
+      toSeatId: "mahan-throwaway",
+      by: "luka",
+    });
+
+    expect(result.refused).toBeNull();
+    expect([...result.rebound].sort()).toEqual([...ids].sort());
+    expect(result.stops).toEqual([]);
+    const after = await t.run(async (ctx) => Promise.all(docIds.map((id) => ctx.db.get("campaigns", id))));
+    for (let i = 0; i < after.length; i++) {
+      const b = before[i]!;
+      const a = after[i]!;
+      expect(a._id).toBe(b._id);
+      expect(a.campaignId).toBe(b.campaignId);
+      expect(a.seatId).toBe(throwaway);
+      expect(a.updatedBy).toBe("luka");
+      const { seatId: _bs, updatedAt: _bu, updatedBy: _bb, ...restBefore } = b;
+      const { seatId: _as, updatedAt: _au, updatedBy: _ab, ...restAfter } = a;
+      expect(restAfter).toEqual(restBefore);
+    }
+    const untouched = await t.run((ctx) =>
+      ctx.db.query("campaigns").withIndex("by_campaignId", (q) => q.eq("campaignId", "not-ours")).unique(),
+    );
+    expect(untouched?.seatId).toBe(other);
+
+    const runs = await seatRuns(t);
+    expect(runs).toHaveLength(1);
+    expect(runs[0].seatId).toBe(throwaway);
+    expect(runs[0].stages[0]).toMatchObject({ name: "seat", arrived: 4, passed: 4, stops: [] });
+    expectBalancedSeatRuns(runs);
+  });
+
+  test("a re-run is a no-op: named campaigns already on the target stop seat:campaign_already_bound; unknown or foreign ones stop seat:campaign_not_on_seat", async () => {
+    const t = newT();
+    const probe = await seedSeat(t, { seatId: "wpu11-probe-seat", unipileAccountId: PROBE_ACCOUNT_ID, governState: "provisioning" });
+    const throwaway = await seedSeat(t, { seatId: "mahan-throwaway", unipileAccountId: THROWAWAY_ACCOUNT_ID, governState: "ramping" });
+    const other = await seedSeat(t, { seatId: "someone-else", unipileAccountId: "acc-other" });
+    void probe;
+    await t.run(async (ctx) => {
+      await ctx.db.insert("campaigns", campaignDoc(throwaway, { campaignId: "already-moved" }));
+      await ctx.db.insert("campaigns", campaignDoc(other, { campaignId: "foreign" }));
+    });
+
+    const result = await t.mutation(internal.control.rebindCampaigns, {
+      fromSeatId: "wpu11-probe-seat",
+      toSeatId: "mahan-throwaway",
+      by: "luka",
+      campaignIds: ["already-moved", "foreign", "never-existed"],
+    });
+
+    expect(result.rebound).toEqual([]);
+    expect(result.stops.map((s: { id: string; reason: string }) => [s.id, s.reason])).toEqual([
+      ["already-moved", "seat:campaign_already_bound"],
+      ["foreign", "seat:campaign_not_on_seat"],
+      ["never-existed", "seat:campaign_not_on_seat"],
+    ]);
+    const foreign = await t.run((ctx) =>
+      ctx.db.query("campaigns").withIndex("by_campaignId", (q) => q.eq("campaignId", "foreign")).unique(),
+    );
+    expect(foreign?.seatId).toBe(other);
+    const runs = await seatRuns(t);
+    expect(runs[0].stages[0]).toMatchObject({ arrived: 3, passed: 0 });
+    expectBalancedSeatRuns(runs);
+  });
+
+  test("an unknown seat or a retired target refuses and writes nothing", async () => {
+    const t = newT();
+    const probe = await seedSeat(t, { seatId: "wpu11-probe-seat", unipileAccountId: PROBE_ACCOUNT_ID, governState: "provisioning" });
+    await seedSeat(t, { seatId: "retired-seat", unipileAccountId: "acc-r", governState: "retired" });
+    await t.run((ctx) => ctx.db.insert("campaigns", campaignDoc(probe)));
+    const before = await countAll(t);
+
+    const unknown = await t.mutation(internal.control.rebindCampaigns, { fromSeatId: "wpu11-probe-seat", toSeatId: "nope", by: "luka" });
+    const retired = await t.mutation(internal.control.rebindCampaigns, { fromSeatId: "wpu11-probe-seat", toSeatId: "retired-seat", by: "luka" });
+
+    expect(unknown.refused).toBe("seat:unknown");
+    expect(retired.refused).toBe("seat:seat_retired");
+    expect(await countAll(t)).toEqual(before);
+    const campaign = (await t.run((ctx) => ctx.db.query("campaigns").collect()))[0];
+    expect(campaign.seatId).toBe(probe);
+    await expect(
+      t.mutation(internal.control.rebindCampaigns, { fromSeatId: "wpu11-probe-seat", toSeatId: "retired-seat", by: "engine" }),
+    ).rejects.toThrow(/named human/);
+  });
+});
+
+describe("WPU17 removeSyntheticSeat: retire and delete a synthetic seat and everything keyed to it", () => {
+  beforeEach(() => {
+    vi.stubEnv("UNIPILE_DSN", "https://api.unipile.test:1234");
+    vi.stubEnv("UNIPILE_API_KEY", "test-key");
+  });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+  });
+
+  /** One row in every table keyed to `seatId`, plus its control rows. */
+  async function seedDependents(t: T, seatId: Id<"seats">, seatKey: string, tag: string) {
+    return await t.run(async (ctx) => {
+      const now = Date.now();
+      const planId = await ctx.db.insert("dayPlans", dayPlanDoc(seatId));
+      const jobId = await ctx.scheduler.runAt(now + 3_600_000, internal.plan.drawAllSeats, {});
+      const slotId = await ctx.db.insert("slots", slotDoc(planId, seatId, { jobId, at: now + 3_600_000 }));
+      const eventId = await ctx.db.insert("actionEvents", actionEventDoc(seatId, { actionKey: `${tag}#invite` }));
+      await ctx.db.insert("decisions", {
+        seatId,
+        at: now,
+        actionType: "poll_relations",
+        verdict: "halt",
+        reason: "govern:seat_not_live",
+        snapshot: {
+          dayUsed: 0, dayCap: 0, weekUsed: 0, weekCeiling: 0, humanWeekUsed: 0, totalUsed: 0, totalCap: 0,
+          pendingInvites: 0, acceptRate: null, acceptDenominator: 0, windowsAsOf: now, rowsCounted: 0,
+          seed: null, recipientTzSource: null, dryRun: true,
+        },
+        expiresAt: now + 90 * DAY,
+      });
+      await ctx.db.insert("outbox", outboxDoc(seatId, { actionKey: `${tag}#invite`, state: "released" }));
+      await ctx.db.insert("observedInvitations", {
+        seatId,
+        invitedUserId: `${tag}-member`,
+        firstSeenAt: now,
+        sentAt: now,
+        lastSeenPendingAt: now,
+        coverageAtLastSeen: "full",
+      });
+      await ctx.db.insert("enrollments", enrollmentDoc(seatId, { enrollmentId: `${tag}#person`, orderKey: `${tag}-order` }));
+      await ctx.db.insert("messages", {
+        seatId,
+        chatId: `${tag}-chat`,
+        messageId: `${tag}-msg`,
+        isSender: false,
+        messageType: "MESSAGE",
+        text: "hello",
+        sentAt: now,
+        source: "inbound",
+        expiresAt: now + 365 * DAY,
+      });
+      await ctx.db.insert("control", controlDoc({ scope: seatKey, paused: true }));
+      await ctx.db.insert("control", controlDoc({ scope: `${HANDOFF_SCOPE_PREFIX}${seatKey}` }));
+      return { planId, slotId, jobId, eventId };
+    });
+  }
+
+  async function rowsFor(t: T, seatId: Id<"seats">) {
+    return await t.run(async (ctx) => {
+      const count = async (table: "slots" | "dayPlans" | "decisions" | "outbox" | "actionEvents" | "observedInvitations" | "enrollments" | "messages") =>
+        (await ctx.db.query(table).collect()).filter((r) => (r as { seatId: Id<"seats"> }).seatId === seatId).length;
+      return {
+        slots: await count("slots"),
+        dayPlans: await count("dayPlans"),
+        decisions: await count("decisions"),
+        outbox: await count("outbox"),
+        actionEvents: await count("actionEvents"),
+        observedInvitations: await count("observedInvitations"),
+        enrollments: await count("enrollments"),
+        messages: await count("messages"),
+      };
+    });
+  }
+
+  test("proves the account absent (404), retires, purges every keyed row, cancels its slot job, deletes it; another seat is untouched", async () => {
+    const t = newT();
+    const probe = await seedSeat(t, {
+      seatId: "wpu11-probe-seat",
+      unipileAccountId: PROBE_ACCOUNT_ID,
+      governState: "provisioning",
+      unipileStatus: "disconnected",
+    });
+    const keep = await seedSeat(t, { seatId: "mahan-throwaway", unipileAccountId: THROWAWAY_ACCOUNT_ID, governState: "ramping" });
+    const probeRows = await seedDependents(t, probe, "wpu11-probe-seat", "probe");
+    await seedDependents(t, keep, "mahan-throwaway", "keep");
+    const fake = stubAccountRead(PROBE_ACCOUNT_ID, 404, NOT_FOUND_BODY);
+
+    const result = await t.action(REMOVE, { seatId: "wpu11-probe-seat", by: "luka" });
+
+    expect(fake.calls).toHaveLength(1);
+    expect(fake.calls[0].url).toContain(`/api/v1/accounts/${PROBE_ACCOUNT_ID}`);
+    expect(result.removed).toBe(true);
+    expect(result.reason).toBeNull();
+    expect(result.purged).toEqual({
+      slots: 1, dayPlans: 1, decisions: 1, outbox: 1, actionEvents: 1, observedInvitations: 1, enrollments: 1, messages: 1, control: 2,
+    });
+    expect(result.steps.map((s: { step: string }) => s.step)).toEqual(["verify", "retire", "purge", "delete"]);
+
+    expect(await t.run((ctx) => ctx.db.get("seats", probe))).toBeNull();
+    expect(await rowsFor(t, probe)).toEqual({
+      slots: 0, dayPlans: 0, decisions: 0, outbox: 0, actionEvents: 0, observedInvitations: 0, enrollments: 0, messages: 0,
+    });
+    const job = await t.run((ctx) => ctx.db.system.get("_scheduled_functions", probeRows.jobId));
+    expect(job?.state.kind).toBe("canceled");
+    const probeControl = await t.run(async (ctx) =>
+      (await ctx.db.query("control").collect()).filter((r) => r.scope.includes("wpu11-probe-seat")),
+    );
+    expect(probeControl).toEqual([]);
+
+    // The real seat and everything keyed to it are untouched.
+    expect((await t.run((ctx) => ctx.db.get("seats", keep)))?.governState).toBe("ramping");
+    expect(await rowsFor(t, keep)).toEqual({
+      slots: 1, dayPlans: 1, decisions: 1, outbox: 1, actionEvents: 1, observedInvitations: 1, enrollments: 1, messages: 1,
+    });
+    const keepControl = await t.run(async (ctx) =>
+      (await ctx.db.query("control").collect()).filter((r) => r.scope.includes("mahan-throwaway")),
+    );
+    expect(keepControl).toHaveLength(2);
+
+    const runs = await seatRuns(t);
+    expect(runs.map((r) => r.runId.split(":")[2])).toEqual(["verify", "retire", "purge", "delete"]);
+    expect(runs[2].stages[0]).toMatchObject({ arrived: 10, passed: 10 });
+    expectBalancedSeatRuns(runs);
+  });
+
+  test("purges past one batch (more than PURGE_BATCH rows in one table)", async () => {
+    const t = newT();
+    const probe = await seedSeat(t, { seatId: "wpu11-probe-seat", unipileAccountId: PROBE_ACCOUNT_ID, governState: "provisioning" });
+    const n = PURGE_BATCH + 44;
+    await t.run(async (ctx) => {
+      for (let i = 0; i < n; i++) await ctx.db.insert("actionEvents", actionEventDoc(probe, { actionKey: `k#${i}` }));
+    });
+    stubAccountRead(PROBE_ACCOUNT_ID, 404, NOT_FOUND_BODY);
+
+    const result = await t.action(REMOVE, { seatId: "wpu11-probe-seat", by: "luka" });
+
+    expect(result.removed).toBe(true);
+    expect(result.purged).toEqual({ actionEvents: n });
+    expect((await rowsFor(t, probe)).actionEvents).toBe(0);
+  });
+
+  test("refuses a seat bound to a real account id (no synthetic marker) before any network call; nothing written", async () => {
+    const t = newT();
+    const real = await seedSeat(t, { seatId: "mahan-throwaway", unipileAccountId: THROWAWAY_ACCOUNT_ID, governState: "ramping" });
+    await seedDependents(t, real, "mahan-throwaway", "keep");
+    const fake = stubAccountRead(THROWAWAY_ACCOUNT_ID, 200, accountBody());
+    const before = await countAll(t);
+
+    const result = await t.action(REMOVE, { seatId: "mahan-throwaway", by: "luka" });
+
+    expect(result.removed).toBe(false);
+    expect(result.reason).toBe("seat:not_synthetic");
+    expect(fake.calls).toHaveLength(0);
+    expect(await countAll(t)).toEqual(before);
+    expect((await t.run((ctx) => ctx.db.get("seats", real)))?.governState).toBe("ramping");
+  });
+
+  test("refuses a synthetic-marked seat whose account Unipile answers for (a real connected account); nothing written", async () => {
+    const t = newT();
+    const seat = await seedSeat(t, { seatId: "wpu11-probe-seat", unipileAccountId: PROBE_ACCOUNT_ID, governState: "provisioning" });
+    stubAccountRead(PROBE_ACCOUNT_ID, 200, accountBody({ id: PROBE_ACCOUNT_ID }));
+    const before = await countAll(t);
+
+    const result = await t.action(REMOVE, { seatId: "wpu11-probe-seat", by: "luka" });
+
+    expect(result.reason).toBe("seat:real_account");
+    expect(await countAll(t)).toEqual(before);
+    expect((await t.run((ctx) => ctx.db.get("seats", seat)))?.governState).toBe("provisioning");
+  });
+
+  test("an unreadable account (500) proves nothing and refuses; nothing written", async () => {
+    const t = newT();
+    await seedSeat(t, { seatId: "wpu11-probe-seat", unipileAccountId: PROBE_ACCOUNT_ID, governState: "provisioning" });
+    stubAccountRead(PROBE_ACCOUNT_ID, 500, UNEXPECTED_500_BODY);
+    const before = await countAll(t);
+
+    const result = await t.action(REMOVE, { seatId: "wpu11-probe-seat", by: "luka" });
+
+    expect(result.reason).toBe("seat:account_unreadable");
+    expect(await countAll(t)).toEqual(before);
+  });
+
+  test("refuses while campaigns are still bound, on a halted seat, and on an unknown key; nothing written, no call made", async () => {
+    const t = newT();
+    const probe = await seedSeat(t, { seatId: "wpu11-probe-seat", unipileAccountId: PROBE_ACCOUNT_ID, governState: "provisioning" });
+    await seedSeat(t, { seatId: "halted-probe", unipileAccountId: `${PROBE_ACCOUNT_ID}-2`, governState: "halted", haltedAt: 1, haltedReason: "halt:checkpoint" });
+    await t.run((ctx) => ctx.db.insert("campaigns", campaignDoc(probe)));
+    const fake = stubAccountRead(PROBE_ACCOUNT_ID, 404, NOT_FOUND_BODY);
+    const before = await countAll(t);
+
+    expect((await t.action(REMOVE, { seatId: "wpu11-probe-seat", by: "luka" })).reason).toBe("seat:campaigns_bound");
+    expect((await t.action(REMOVE, { seatId: "halted-probe", by: "luka" })).reason).toBe("seat:not_retirable");
+    expect((await t.action(REMOVE, { seatId: "no-such-seat", by: "luka" })).reason).toBe("seat:unknown");
+    await expect(t.action(REMOVE, { seatId: "wpu11-probe-seat", by: "swarm" })).rejects.toThrow(/named human/);
+
+    expect(fake.calls).toHaveLength(0);
+    expect(await countAll(t)).toEqual(before);
+  });
+
+  test("the full order on a deployment: register the throwaway, re-bind the drafts, then remove the probe seat", async () => {
+    const t = newT();
+    const probe = await seedSeat(t, { seatId: "wpu11-probe-seat", unipileAccountId: PROBE_ACCOUNT_ID, governState: "provisioning" });
+    const campaignDocId = await t.run((ctx) => ctx.db.insert("campaigns", campaignDoc(probe)));
+    const fake = new FakeUnipile({
+      "throwaway.json": { status: 200, headers: {}, body: accountBody(), _source: "synthetic" },
+      "probe_404.json": { status: 404, headers: {}, body: NOT_FOUND_BODY, _source: "synthetic" },
+    });
+    fake.on("GET", `/api/v1/accounts/${THROWAWAY_ACCOUNT_ID}`, "throwaway.json");
+    fake.on("GET", `/api/v1/accounts/${PROBE_ACCOUNT_ID}`, "probe_404.json");
+    vi.stubGlobal("fetch", fake.fetch);
+
+    const registered = await t.action(REGISTER, registerArgs());
+    const rebound = await t.mutation(internal.control.rebindCampaigns, { fromSeatId: "wpu11-probe-seat", toSeatId: "mahan-throwaway", by: "luka" });
+    const removed = await t.action(REMOVE, { seatId: "wpu11-probe-seat", by: "luka" });
+
+    expect(registered.registered).toBe(true);
+    expect(rebound.rebound).toEqual(["li-podcast-l4-owner-no-note"]);
+    expect(removed.removed).toBe(true);
+    const seats = await t.run((ctx) => ctx.db.query("seats").collect());
+    expect(seats.map((s) => s.seatId)).toEqual(["mahan-throwaway"]);
+    const campaign = await t.run((ctx) => ctx.db.get("campaigns", campaignDocId));
+    expect(campaign?.campaignId).toBe("li-podcast-l4-owner-no-note");
+    expect(campaign?.seatId).toBe(seats[0]._id);
+    expectBalancedSeatRuns(await seatRuns(t));
+  });
+
+  test("the purge and delete helpers refuse any seat that is not a retired synthetic seat, whoever calls them", async () => {
+    const t = newT();
+    const real = await seedSeat(t, { seatId: "mahan-throwaway", unipileAccountId: THROWAWAY_ACCOUNT_ID, governState: "retired" });
+    const live = await seedSeat(t, { seatId: "wpu11-probe-seat", unipileAccountId: PROBE_ACCOUNT_ID, governState: "provisioning" });
+    for (const seatDocId of [real, live]) {
+      await expect(t.mutation(internal.control.purgeRetiredSeatBatch, { seatDocId, messagesCursor: null })).rejects.toThrow(
+        /not a retired synthetic seat/,
+      );
+      await expect(t.mutation(internal.control.deleteRetiredSeat, { seatDocId, by: "luka", purged: {} })).rejects.toThrow(
+        /not a retired synthetic seat/,
+      );
+    }
+    expect((await countAll(t)).seats).toBe(2);
+  });
+});

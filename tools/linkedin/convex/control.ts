@@ -71,11 +71,13 @@
  * seats.ts never imports this file (a one-way dependency, checked by
  * `tsc` alone: a cycle would fail to compile).
  *
- * Every verb below is an `internalMutation` or `internalQuery` — never
- * `mutation` or `query` — with a full argument validator and a full
- * `returns` validator, so nothing here is reachable from the public
- * internet, exactly like the kill switch. The operator surface is stated
- * once, here, because every verb in this file obeys it:
+ * Every verb below is an `internalMutation`, `internalQuery` or (WPU17's
+ * two verbs that must read Unipile live, `registerSeat` and
+ * `removeSyntheticSeat`) `internalAction` — never `mutation`, `query` or
+ * `action` — with a full argument validator and a full `returns`
+ * validator, so nothing here is reachable from the public internet,
+ * exactly like the kill switch. The operator surface is stated once, here,
+ * because every verb in this file obeys it:
  *
  *   npx convex run control:<verb> '<json>'
  *
@@ -93,9 +95,14 @@
  */
 import { v } from "convex/values";
 import { internal } from "./_generated/api";
-import { internalMutation, internalQuery, MutationCtx, QueryCtx } from "./_generated/server";
+import { internalAction, internalMutation, internalQuery, MutationCtx, QueryCtx } from "./_generated/server";
 import { Id, Doc } from "./_generated/dataModel";
 import { localDateKey } from "./timezones";
+import { getAccount, loadConfigFromEnv } from "./unipile";
+import { validateSeat } from "./pacing";
+import { seatDescriptorFromDoc } from "./sequence";
+import { SEAT_STOPS } from "./reasons";
+import type { SeatStop } from "./reasons";
 import {
   PROXY_COUNTRY,
   HALT_REASONS,
@@ -141,6 +148,13 @@ import {
   // same as everything else in this block, rather than a second copy of the
   // error-code-to-halt-reason mapping living in this file.
   haltReasonForErrorCode,
+  // WPU17 seat onboarding (section at the end of this file).
+  PINNED_PUBLIC_IDENTIFIERS,
+  isSyntheticAccountId,
+  DEFAULT_SEAT_CAPS,
+  THROWAWAY_HUMAN_RESERVE,
+  DEFAULT_ACTIVE_DAYS,
+  verifyAdoptableAccount,
 } from "./seats";
 import type {
   GovernState,
@@ -2553,3 +2567,904 @@ export async function readOrderTombstone(
   if (!row) return null;
   return { orderKey: row.orderKey, by: row.by, reason: row.reason, at: row.at };
 }
+
+// ===========================================================================
+// WPU17 — seat onboarding (decisions.md 2026-09-24 17:53 and 2026-09-18
+// 09:49; PRD §4.3's axis-2 table, §4 F9).
+//
+// Three operator verbs, each run by a named human through the Convex CLI
+// and never reachable from the facade (F9: the facade credential can never
+// create a seat or release control):
+//
+//   registerSeat          adopt an already-connected Unipile account as a
+//                         seat. Verifies it live (GET /accounts/{id}) before
+//                         any write; a refused verification writes nothing.
+//                         Then: insert in `provisioning` (the lifecycle's
+//                         entry state), leave it through seats.ts's
+//                         `completeConnect` into `ramping` stage 1, the
+//                         state the governor lets write (group 1 stops only
+//                         provisioning, halted, paused and retired).
+//                         Idempotent on the Unipile account id.
+//   rebindCampaigns       move campaigns from one seat to another, keeping
+//                         every campaign id. Enrollments keep their own
+//                         seat (a lead never changes seat mid-sequence).
+//   removeSyntheticSeat   retire and delete a hand-seeded probe seat and
+//                         everything keyed to it. Refuses any seat whose
+//                         account is not synthetic-marked, or that Unipile
+//                         answers for (a real account), or that campaigns
+//                         still reference (re-bind first).
+//
+// Order on a deployment: registerSeat -> rebindCampaigns -> removeSyntheticSeat.
+//
+// Ledger: every step that writes is one `runs` document, kind "seat", with
+// one balanced "seat" stage row whose stop codes come from reasons.ts's
+// closed SEAT_STOPS (reasons.py is the source). A refusal decided before any
+// write (a failed live verification, a precondition) writes nothing and
+// returns its code to the operator instead.
+//
+// What removal deliberately leaves: `runs` rows (the ledger, 90-day
+// expiry, and the record of this very removal; a dangling `seatId` on them
+// is never dereferenced) and `webhookReceipts` (keyed by an account id
+// string, not by the seat document, 30-day expiry).
+// ===========================================================================
+
+const SEAT_RUN_TTL_MS = 90 * 24 * 60 * 60 * 1000;
+
+/** The campaigns table mirrors the Campaigns tab (tens of rows). A scan that
+ * comes back full is refused rather than decided on a truncated read. */
+export const CAMPAIGN_SCAN_CAP = 500;
+
+/** Documents deleted per purge transaction (removeSyntheticSeat). */
+export const PURGE_BATCH = 256;
+
+/** Upper bound on purge transactions per removeSyntheticSeat call. A call
+ * that hits it throws; re-running the verb continues where it stopped. */
+export const PURGE_MAX_CALLS = 1000;
+
+/** The seat-keyed tables removeSyntheticSeat empties through their seat
+ * index, in this order (slots before the day plans they point at).
+ * `messages` has no seat index and is scanned last, page by page. */
+export const PURGE_TABLES = [
+  "slots",
+  "dayPlans",
+  "decisions",
+  "outbox",
+  "actionEvents",
+  "observedInvitations",
+  "enrollments",
+] as const;
+type PurgeTable = (typeof PURGE_TABLES)[number];
+
+type SeatVerb = "register" | "remove" | "rebind";
+type SeatStep = { step: string; passed: boolean; reason: string | null; detail: string | null };
+type SeatStopRow = { id: string; reason: SeatStop; detail?: string };
+
+const seatStepValidator = v.object({
+  step: v.string(),
+  passed: v.boolean(),
+  reason: v.union(v.string(), v.null()),
+  detail: v.union(v.string(), v.null()),
+});
+
+/** Fails closed on a code reasons.ts does not carry (the ledger law: an
+ * unknown code raises). completeConnect's return type is wider than the
+ * four codes it can actually hand back here, so its refusal goes through
+ * this before it reaches a runs row. */
+function asSeatStop(code: string): SeatStop {
+  if (!(SEAT_STOPS as readonly string[]).includes(code)) {
+    throw new Error(`asSeatStop: "${code}" is not in reasons.ts SEAT_STOPS (add it to reasons.py first)`);
+  }
+  return code as SeatStop;
+}
+
+function sanitizeRunIdPart(s: string): string {
+  return s.replace(/[:\s]/g, "_");
+}
+
+/** One runs document per step, one "seat" stage row, balanced by
+ * construction (arrived = passed + stops) and computed honestly anyway. */
+async function writeSeatRun(
+  ctx: MutationCtx,
+  run: {
+    verb: SeatVerb;
+    step: string;
+    subject: string;
+    by: string;
+    at: number;
+    seatId?: Id<"seats">;
+    arrived: number;
+    passed: number;
+    stops: SeatStopRow[];
+  },
+): Promise<Id<"runs">> {
+  const stops = run.stops.map((s) => (s.detail === undefined ? { id: s.id, reason: s.reason } : { id: s.id, reason: s.reason, detail: s.detail }));
+  return await ctx.db.insert("runs", {
+    runId: `seat:${run.verb}:${run.step}:${sanitizeRunIdPart(run.subject)}:by=${sanitizeRunIdPart(run.by)}:${run.at}`,
+    kind: "seat",
+    seatId: run.seatId,
+    startedAt: run.at,
+    endedAt: run.at,
+    stages: [{ name: "seat", arrived: run.arrived, passed: run.passed, stops, flags: [], seconds: 0 }],
+    applied: run.passed > 0,
+    balanced: run.arrived === run.passed + stops.length,
+    expiresAt: run.at + SEAT_RUN_TTL_MS,
+  });
+}
+
+function passedStep(step: string, detail: string | null = null): SeatStep {
+  return { step, passed: true, reason: null, detail };
+}
+
+function stoppedStep(step: string, reason: SeatStop, detail: string | null = null): SeatStep {
+  return { step, passed: false, reason, detail };
+}
+
+/** seats.seatId is a business key the index does not enforce as unique;
+ * two rows answering one key is a data fault, never guessed past. */
+async function seatByKey(ctx: MutationCtx | QueryCtx, seatKey: string): Promise<Doc<"seats"> | null> {
+  const rows = await ctx.db
+    .query("seats")
+    .withIndex("by_seatId", (q) => q.eq("seatId", seatKey))
+    .take(2);
+  if (rows.length > 1) throw new Error(`seat key "${seatKey}" is held by more than one seat document`);
+  return rows[0] ?? null;
+}
+
+async function campaignsBoundTo(ctx: MutationCtx | QueryCtx, seatId: Id<"seats">): Promise<Doc<"campaigns">[]> {
+  const rows = await ctx.db.query("campaigns").withIndex("by_campaignId").take(CAMPAIGN_SCAN_CAP);
+  if (rows.length === CAMPAIGN_SCAN_CAP) {
+    throw new Error(`campaigns table reached CAMPAIGN_SCAN_CAP (${CAMPAIGN_SCAN_CAP}); refusing to decide on a truncated scan`);
+  }
+  return rows.filter((c) => c.seatId === seatId);
+}
+
+// ---------------------------------------------------------------------------
+// registerSeat / applySeatRegistration
+// ---------------------------------------------------------------------------
+
+const registeredSeatValidator = v.union(
+  v.object({
+    _id: v.id("seats"),
+    seatId: v.string(),
+    unipileAccountId: v.string(),
+    governState: v.string(),
+    rampStage: v.number(),
+    rampStageStartedOn: v.string(),
+  }),
+  v.null(),
+);
+
+const registrationResultValidator = v.object({
+  /** The seat now sits in a state the governor lets write (ramping/active). */
+  registered: v.boolean(),
+  /** null when this call itself made the seat sendable; otherwise the
+   * deciding stop code (seat:already_registered on the idempotent re-run). */
+  reason: v.union(v.string(), v.null()),
+  seat: registeredSeatValidator,
+  steps: v.array(seatStepValidator),
+});
+
+type RegisteredSeat = { _id: Id<"seats">; seatId: string; unipileAccountId: string; governState: string; rampStage: number; rampStageStartedOn: string };
+type RegistrationResult = { registered: boolean; reason: string | null; seat: RegisteredSeat | null; steps: SeatStep[] };
+type RegisterSeatResult = RegistrationResult & {
+  verification: { presence: string; proxyCountry: string | null; sourceStatuses: string[] } | null;
+};
+
+function summarizeSeat(seat: Doc<"seats">): RegisteredSeat {
+  return {
+    _id: seat._id,
+    seatId: seat.seatId,
+    unipileAccountId: seat.unipileAccountId,
+    governState: seat.governState,
+    rampStage: seat.rampStage,
+    rampStageStartedOn: seat.rampStageStartedOn,
+  };
+}
+
+function isSendable(state: GovernState): boolean {
+  return state === "ramping" || state === "active";
+}
+
+type SeatCaps = Doc<"seats">["caps"];
+
+type RegistrationConfig = {
+  seatId: string;
+  owner: string;
+  label: string;
+  timezone: string;
+  activeDays: number[];
+  caps: SeatCaps;
+  humanReserve: number;
+};
+
+/** Argument validation, before any network call or write. Throws on a
+ * malformed call (an operator typo, not a governed outcome). The caps and
+ * timezone are checked by the SAME adapter and validator the governor runs
+ * on every decision (sequence.ts `seatDescriptorFromDoc`, pacing.ts
+ * `validateSeat`), so a seat that registers is a seat the governor accepts;
+ * an invalid IANA zone raises here, at seat creation (PRD §2.3). */
+function resolveRegistrationConfig(args: {
+  unipileAccountId: string;
+  publicIdentifier: string;
+  owner: string;
+  timezone: string;
+  seatId?: string;
+  label?: string;
+  activeDays?: number[];
+  caps?: SeatCaps;
+  humanReserve?: number;
+}): RegistrationConfig {
+  if (args.unipileAccountId.trim() === "" || args.unipileAccountId !== args.unipileAccountId.trim()) {
+    throw new Error("registerSeat: unipileAccountId must be a non-empty id with no surrounding whitespace");
+  }
+  if (isSyntheticAccountId(args.unipileAccountId)) {
+    throw new Error("registerSeat: a synthetic-marked account id is never registered as a real seat");
+  }
+  const seatId = args.seatId ?? args.publicIdentifier;
+  // "global" is the control table's deployment-wide scope, and a colon is
+  // the handoff scope namespace's separator (seats.ts HANDOFF_SCOPE_PREFIX):
+  // a seat key may collide with neither.
+  if (seatId.trim() === "" || seatId.includes(":") || seatId === "global") {
+    throw new Error(`registerSeat: seatId ${JSON.stringify(seatId)} must be non-empty, contain no ":" and not be "global"`);
+  }
+  if (args.owner.trim() === "") throw new Error("registerSeat: owner is required");
+  const activeDays = args.activeDays ?? [...DEFAULT_ACTIVE_DAYS];
+  if (
+    activeDays.length === 0 ||
+    new Set(activeDays).size !== activeDays.length ||
+    activeDays.some((d) => !Number.isInteger(d) || d < 0 || d > 6)
+  ) {
+    throw new Error(`registerSeat: activeDays must be distinct weekdays 0..6, got ${JSON.stringify(activeDays)}`);
+  }
+  const caps: SeatCaps = args.caps ?? {
+    invite: { ...DEFAULT_SEAT_CAPS.invite },
+    message: { ...DEFAULT_SEAT_CAPS.message },
+    profile_view: { ...DEFAULT_SEAT_CAPS.profile_view },
+  };
+  const humanReserve = args.humanReserve ?? THROWAWAY_HUMAN_RESERVE;
+  const config: RegistrationConfig = {
+    seatId,
+    owner: args.owner,
+    label: args.label ?? seatId,
+    timezone: args.timezone,
+    activeDays,
+    caps,
+    humanReserve,
+  };
+  const provisional = {
+    seatId,
+    timezone: config.timezone,
+    governState: "provisioning",
+    rampStage: 1,
+    caps,
+    humanReserve,
+    activeDays,
+  } as unknown as Doc<"seats">;
+  validateSeat(seatDescriptorFromDoc(provisional));
+  return config;
+}
+
+export const registerSeat = internalAction({
+  args: {
+    unipileAccountId: v.string(),
+    publicIdentifier: v.string(),
+    by: v.string(),
+    owner: v.string(),
+    timezone: v.string(),
+    seatId: v.optional(v.string()),
+    label: v.optional(v.string()),
+    activeDays: v.optional(v.array(v.number())),
+    caps: v.optional(capsValidator),
+    humanReserve: v.optional(v.number()),
+  },
+  returns: v.object({
+    registered: v.boolean(),
+    reason: v.union(v.string(), v.null()),
+    seat: registeredSeatValidator,
+    steps: v.array(seatStepValidator),
+    verification: v.union(
+      v.object({ presence: v.string(), proxyCountry: v.union(v.string(), v.null()), sourceStatuses: v.array(v.string()) }),
+      v.null(),
+    ),
+  }),
+  handler: async (ctx, args): Promise<RegisterSeatResult> => {
+    requireNamedHuman(args.by, "registerSeat");
+    const config = resolveRegistrationConfig(args);
+
+    const refused = (reason: SeatStop, detail: string): RegisterSeatResult => ({
+      registered: false,
+      reason,
+      seat: null,
+      steps: [stoppedStep("verify", reason, detail)],
+      verification: null,
+    });
+
+    // decisions.md 2026-09-18 09:49: refuse any identifier Luka has not
+    // pinned, before the account is even read.
+    if (!PINNED_PUBLIC_IDENTIFIERS.includes(args.publicIdentifier)) {
+      return refused("seat:identifier_not_pinned", "publicIdentifier is not in seats.ts PINNED_PUBLIC_IDENTIFIERS");
+    }
+
+    // The live verification. Nothing has been written yet, and a refusal
+    // below returns without writing anything.
+    const result = await getAccount(loadConfigFromEnv(args.unipileAccountId), { accountId: args.unipileAccountId });
+    const verdict = verifyAdoptableAccount({
+      accountId: args.unipileAccountId,
+      publicIdentifier: args.publicIdentifier,
+      result,
+    });
+    if (!verdict.ok) return refused(verdict.reason, verdict.detail);
+
+    const applied: RegistrationResult = await ctx.runMutation(internal.control.applySeatRegistration, {
+      unipileAccountId: args.unipileAccountId,
+      publicIdentifier: args.publicIdentifier,
+      by: args.by,
+      ...config,
+      autoProxyCountry: verdict.proxyCountry,
+    });
+    return {
+      ...applied,
+      verification: { presence: verdict.presence, proxyCountry: verdict.proxyCountry, sourceStatuses: verdict.sourceStatuses },
+    };
+  },
+});
+
+/** registerSeat's write half. Called only by registerSeat, AFTER its live
+ * verification passed: never run it by hand, it cannot re-read Unipile. */
+export const applySeatRegistration = internalMutation({
+  args: {
+    unipileAccountId: v.string(),
+    publicIdentifier: v.string(),
+    by: v.string(),
+    seatId: v.string(),
+    owner: v.string(),
+    label: v.string(),
+    timezone: v.string(),
+    activeDays: v.array(v.number()),
+    caps: capsValidator,
+    humanReserve: v.number(),
+    autoProxyCountry: v.union(v.string(), v.null()),
+  },
+  returns: registrationResultValidator,
+  handler: async (ctx, args): Promise<RegistrationResult> => {
+    requireNamedHuman(args.by, "applySeatRegistration");
+    if (!PINNED_PUBLIC_IDENTIFIERS.includes(args.publicIdentifier)) {
+      throw new Error("applySeatRegistration: publicIdentifier is not pinned");
+    }
+    const now = Date.now();
+    const steps: SeatStep[] = [];
+    const base = { verb: "register" as const, subject: args.unipileAccountId, by: args.by, at: now };
+
+    // Two to five seat documents (schema.ts); a full scan page means the
+    // idempotency lookup below could miss a duplicate, so refuse.
+    const seatDocs = await ctx.db.query("seats").withIndex("by_seatId").take(SEAT_SCAN_CAP);
+    if (seatDocs.length === SEAT_SCAN_CAP) {
+      throw new Error(`applySeatRegistration: seats table reached SEAT_SCAN_CAP (${SEAT_SCAN_CAP}); refusing an idempotency check on a truncated scan`);
+    }
+    let seat = seatDocs.find((s) => s.unipileAccountId === args.unipileAccountId) ?? null;
+
+    // Step 1, verify: the live read registerSeat already passed.
+    await writeSeatRun(ctx, { ...base, step: "verify", seatId: seat?._id, arrived: 1, passed: 1, stops: [] });
+    steps.push(passedStep("verify"));
+
+    // Step 2, create: enter `provisioning`, unless this account already
+    // has a seat (idempotent on unipileAccountId).
+    if (seat !== null) {
+      const detail = `seatId=${seat.seatId} governState=${seat.governState}`;
+      await writeSeatRun(ctx, {
+        ...base,
+        step: "create",
+        seatId: seat._id,
+        arrived: 1,
+        passed: 0,
+        stops: [{ id: args.unipileAccountId, reason: "seat:already_registered", detail }],
+      });
+      steps.push(stoppedStep("create", "seat:already_registered", detail));
+    } else {
+      if (seatDocs.some((s) => s.seatId === args.seatId)) {
+        const detail = `seatId=${args.seatId} is held by another account`;
+        await writeSeatRun(ctx, {
+          ...base,
+          step: "create",
+          arrived: 1,
+          passed: 0,
+          stops: [{ id: args.unipileAccountId, reason: "seat:seat_id_taken", detail }],
+        });
+        steps.push(stoppedStep("create", "seat:seat_id_taken", detail));
+        return { registered: false, reason: "seat:seat_id_taken", seat: null, steps };
+      }
+      const id = await ctx.db.insert("seats", {
+        seatId: args.seatId,
+        unipileAccountId: args.unipileAccountId,
+        owner: args.owner,
+        label: args.label,
+        unipileStatus: "running",
+        isLocked: false,
+        governState: "provisioning",
+        rampStage: 1,
+        rampStageStartedOn: localDateKey(now, args.timezone),
+        timezone: args.timezone,
+        activeDays: args.activeDays,
+        caps: args.caps,
+        humanReserve: args.humanReserve,
+        proxyCountry: PROXY_COUNTRY,
+        fence: 0,
+        attemptsStarted: 0,
+        attemptsResolved: 0,
+        healthCheckedAt: now,
+        pollState: {},
+        acceptRate30d: 0,
+        acceptDenominator30d: 0,
+        pendingInvites: 0,
+        paused: false,
+        updatedAt: now,
+      });
+      await writeSeatRun(ctx, { ...base, step: "create", seatId: id, arrived: 1, passed: 1, stops: [] });
+      steps.push(passedStep("create", `seatId=${args.seatId} governState=provisioning`));
+      seat = await ctx.db.get("seats", id);
+      if (!seat) throw new Error("applySeatRegistration: the inserted seat vanished mid-transaction");
+    }
+
+    if (isSendable(seat.governState)) {
+      return { registered: true, reason: "seat:already_registered", seat: summarizeSeat(seat), steps };
+    }
+
+    // Step 3, connect: the WPU7 transition out of `provisioning`. The live
+    // 200 is the first successful read, `sources` all OK is Unipile's
+    // `running`, and v1 carries no lock signal (unipile.ts seatPresenceOf).
+    // A halted, paused or retired seat is refused here (seat:not_provisioning):
+    // registering never clears a halt; `release` does, by a named human.
+    const connect = await completeConnect(ctx, {
+      seatId: seat._id,
+      unipileAccountId: args.unipileAccountId,
+      unipileStatus: "running",
+      isLocked: false,
+      autoProxyCountry: args.autoProxyCountry,
+      firstReadOk: true,
+      at: now,
+    });
+    if (connect.connected) {
+      await writeSeatRun(ctx, { ...base, step: "connect", seatId: seat._id, arrived: 1, passed: 1, stops: [] });
+      steps.push(passedStep("connect", `provisioning -> ${connect.governState}`));
+    } else {
+      const reason = asSeatStop(connect.refused ?? "seat:not_provisioning");
+      const detail = `governState=${connect.governState}`;
+      await writeSeatRun(ctx, {
+        ...base,
+        step: "connect",
+        seatId: seat._id,
+        arrived: 1,
+        passed: 0,
+        stops: [{ id: args.unipileAccountId, reason, detail }],
+      });
+      steps.push(stoppedStep("connect", reason, detail));
+    }
+
+    const finalSeat = await ctx.db.get("seats", seat._id);
+    if (!finalSeat) throw new Error("applySeatRegistration: the seat vanished mid-transaction");
+    const sendable = isSendable(finalSeat.governState);
+    const lastStop = steps[steps.length - 1];
+    return {
+      registered: sendable,
+      reason: connect.connected ? null : lastStop.reason,
+      seat: summarizeSeat(finalSeat),
+      steps,
+    };
+  },
+});
+
+// ---------------------------------------------------------------------------
+// rebindCampaigns
+// ---------------------------------------------------------------------------
+
+export const rebindCampaigns = internalMutation({
+  args: {
+    fromSeatId: v.string(), // business keys, e.g. "wpu11-probe-seat"
+    toSeatId: v.string(),
+    by: v.string(),
+    /** Omitted: every campaign bound to fromSeatId. */
+    campaignIds: v.optional(v.array(v.string())),
+  },
+  returns: v.object({
+    refused: v.union(v.string(), v.null()),
+    rebound: v.array(v.string()),
+    stops: v.array(v.object({ id: v.string(), reason: v.string(), detail: v.union(v.string(), v.null()) })),
+  }),
+  handler: async (ctx, args) => {
+    requireNamedHuman(args.by, "rebindCampaigns");
+    const from = await seatByKey(ctx, args.fromSeatId);
+    const to = await seatByKey(ctx, args.toSeatId);
+    if (!from || !to) return { refused: "seat:unknown", rebound: [], stops: [] };
+    if (to.governState === "retired") return { refused: "seat:seat_retired", rebound: [], stops: [] };
+
+    const now = Date.now();
+    let candidates: { id: string; doc: Doc<"campaigns"> | null }[];
+    if (args.campaignIds !== undefined) {
+      candidates = [];
+      for (const campaignId of args.campaignIds) {
+        const rows = await ctx.db
+          .query("campaigns")
+          .withIndex("by_campaignId", (q) => q.eq("campaignId", campaignId))
+          .take(2);
+        if (rows.length > 1) throw new Error(`rebindCampaigns: campaign "${campaignId}" is held by more than one document`);
+        candidates.push({ id: campaignId, doc: rows[0] ?? null });
+      }
+    } else {
+      candidates = (await campaignsBoundTo(ctx, from._id)).map((doc) => ({ id: doc.campaignId, doc }));
+    }
+
+    const rebound: string[] = [];
+    const stops: SeatStopRow[] = [];
+    for (const { id, doc } of candidates) {
+      if (doc !== null && doc.seatId === to._id) {
+        stops.push({ id, reason: "seat:campaign_already_bound", detail: `bound to ${to.seatId}` });
+        continue;
+      }
+      if (doc === null || doc.seatId !== from._id) {
+        stops.push({ id, reason: "seat:campaign_not_on_seat", detail: doc === null ? "unknown campaign" : `not bound to ${from.seatId}` });
+        continue;
+      }
+      // Only the binding moves: the campaign id, its copy, window, steps,
+      // live flag and status are untouched.
+      await ctx.db.patch("campaigns", doc._id, { seatId: to._id, updatedAt: now, updatedBy: args.by });
+      rebound.push(id);
+    }
+
+    await writeSeatRun(ctx, {
+      verb: "rebind",
+      step: "rebind",
+      subject: `${from.seatId}->${to.seatId}`,
+      by: args.by,
+      at: now,
+      seatId: to._id,
+      arrived: candidates.length,
+      passed: rebound.length,
+      stops,
+    });
+    return {
+      refused: null,
+      rebound,
+      stops: stops.map((s) => ({ id: s.id, reason: s.reason, detail: s.detail ?? null })),
+    };
+  },
+});
+
+// ---------------------------------------------------------------------------
+// removeSyntheticSeat / syntheticSeatState / retireSyntheticSeat /
+// purgeRetiredSeatBatch / deleteRetiredSeat
+// ---------------------------------------------------------------------------
+
+/** The preconditions, shared by the read-only pre-check and the retire
+ * transaction that re-checks them. First refusal wins. `retired` is
+ * accepted: a removal that stopped half way resumes. */
+async function removalRefusal(ctx: MutationCtx | QueryCtx, seat: Doc<"seats"> | null): Promise<SeatStop | null> {
+  if (!seat) return "seat:unknown";
+  if (!isSyntheticAccountId(seat.unipileAccountId)) return "seat:not_synthetic";
+  if ((await campaignsBoundTo(ctx, seat._id)).length > 0) return "seat:campaigns_bound";
+  // GOVERN_TRANSITIONS.halted has no edge to retired: a named human
+  // releases the halt first (`control:release`), never this verb.
+  if (seat.governState === "halted") return "seat:not_retirable";
+  return null;
+}
+
+/** Throws unless the seat exists, is retired and is synthetic-marked: the
+ * purge and delete helpers never touch a live or real seat, whoever calls
+ * them. */
+async function requireRetiredSyntheticSeat(ctx: MutationCtx, seatDocId: Id<"seats">, verb: string): Promise<Doc<"seats">> {
+  const seat = await ctx.db.get("seats", seatDocId);
+  if (!seat) throw new Error(`${verb}: unknown seat ${seatDocId}`);
+  if (seat.governState !== "retired" || !isSyntheticAccountId(seat.unipileAccountId)) {
+    throw new Error(`${verb}: seat ${seat.seatId} is not a retired synthetic seat (governState=${seat.governState})`);
+  }
+  return seat;
+}
+
+export const syntheticSeatState = internalQuery({
+  args: { seatId: v.string() },
+  returns: v.object({
+    refusal: v.union(v.string(), v.null()),
+    seatDocId: v.union(v.id("seats"), v.null()),
+    unipileAccountId: v.union(v.string(), v.null()),
+    governState: v.union(v.string(), v.null()),
+  }),
+  handler: async (ctx, args) => {
+    const seat = await seatByKey(ctx, args.seatId);
+    return {
+      refusal: await removalRefusal(ctx, seat),
+      seatDocId: seat?._id ?? null,
+      unipileAccountId: seat?.unipileAccountId ?? null,
+      governState: seat?.governState ?? null,
+    };
+  },
+});
+
+type SyntheticSeatState = {
+  refusal: string | null;
+  seatDocId: Id<"seats"> | null;
+  unipileAccountId: string | null;
+  governState: string | null;
+};
+
+type RetireResult = { refusal: string | null; steps: SeatStep[] };
+
+export const retireSyntheticSeat = internalMutation({
+  args: { seatDocId: v.id("seats"), by: v.string() },
+  returns: v.object({ refusal: v.union(v.string(), v.null()), steps: v.array(seatStepValidator) }),
+  handler: async (ctx, args): Promise<RetireResult> => {
+    requireNamedHuman(args.by, "retireSyntheticSeat");
+    const seat = await ctx.db.get("seats", args.seatDocId);
+    const refusal = await removalRefusal(ctx, seat);
+    if (refusal !== null || !seat) return { refusal: refusal ?? "seat:unknown", steps: [] };
+
+    const now = Date.now();
+    const base = { verb: "remove" as const, subject: seat.seatId, by: args.by, at: now };
+    // Step 1, verify: removeSyntheticSeat's live GET answered 404.
+    await writeSeatRun(ctx, { ...base, step: "verify", arrived: 1, passed: 1, stops: [] });
+    // Step 2, retire: PRD §4.3 "an operator retires the seat". Governor
+    // group 1 stops a retired seat's reads and writes alike, so nothing
+    // polls or plans it while its rows are purged.
+    const from = seat.governState;
+    await setGovernState(ctx, seat, "retired", now);
+    await writeSeatRun(ctx, { ...base, step: "retire", arrived: 1, passed: 1, stops: [] });
+    return {
+      refusal: null,
+      steps: [passedStep("verify", "GET /accounts/{id} answered 404"), passedStep("retire", `${from} -> retired`)],
+    };
+  },
+});
+
+type PurgeBatchResult = { table: string | null; deleted: number; done: boolean; messagesCursor: string | null };
+
+async function purgeTableBatch(ctx: MutationCtx, table: PurgeTable, seatId: Id<"seats">): Promise<number> {
+  switch (table) {
+    case "slots": {
+      const rows = await ctx.db
+        .query("slots")
+        .withIndex("by_seat_and_state_and_at", (q) => q.eq("seatId", seatId))
+        .take(PURGE_BATCH);
+      for (const row of rows) {
+        // A deleted slot must never fire: cancel a still-pending job first
+        // (cancelling a completed one throws, so read its state).
+        if (row.jobId) {
+          const job = await ctx.db.system.get("_scheduled_functions", row.jobId);
+          if (job && job.state.kind === "pending") await ctx.scheduler.cancel(row.jobId);
+        }
+        await ctx.db.delete("slots", row._id);
+      }
+      return rows.length;
+    }
+    case "dayPlans": {
+      const rows = await ctx.db
+        .query("dayPlans")
+        .withIndex("by_seat_and_localDate_and_revision", (q) => q.eq("seatId", seatId))
+        .take(PURGE_BATCH);
+      for (const row of rows) await ctx.db.delete("dayPlans", row._id);
+      return rows.length;
+    }
+    case "decisions": {
+      const rows = await ctx.db
+        .query("decisions")
+        .withIndex("by_seat_and_at", (q) => q.eq("seatId", seatId))
+        .take(PURGE_BATCH);
+      for (const row of rows) await ctx.db.delete("decisions", row._id);
+      return rows.length;
+    }
+    case "outbox": {
+      const rows = await ctx.db
+        .query("outbox")
+        .withIndex("by_seat_and_sentAt", (q) => q.eq("seatId", seatId))
+        .take(PURGE_BATCH);
+      for (const row of rows) await ctx.db.delete("outbox", row._id);
+      return rows.length;
+    }
+    case "actionEvents": {
+      const rows = await ctx.db
+        .query("actionEvents")
+        .withIndex("by_seat_and_actionType_and_chargeAt", (q) => q.eq("seatId", seatId))
+        .take(PURGE_BATCH);
+      for (const row of rows) await ctx.db.delete("actionEvents", row._id);
+      return rows.length;
+    }
+    case "observedInvitations": {
+      const rows = await ctx.db
+        .query("observedInvitations")
+        .withIndex("by_seat_and_invitedUserId", (q) => q.eq("seatId", seatId))
+        .take(PURGE_BATCH);
+      for (const row of rows) await ctx.db.delete("observedInvitations", row._id);
+      return rows.length;
+    }
+    case "enrollments": {
+      const rows = await ctx.db
+        .query("enrollments")
+        .withIndex("by_seat_and_nextDueAt", (q) => q.eq("seatId", seatId))
+        .take(PURGE_BATCH);
+      for (const row of rows) await ctx.db.delete("enrollments", row._id);
+      return rows.length;
+    }
+    default: {
+      const exhaustive: never = table;
+      throw new Error(`purgeTableBatch: unknown table ${String(exhaustive)}`);
+    }
+  }
+}
+
+/** One bounded batch per call: the first seat-indexed table that still has
+ * rows, else one page of the `messages` scan (no seat index there). */
+export const purgeRetiredSeatBatch = internalMutation({
+  args: { seatDocId: v.id("seats"), messagesCursor: v.union(v.string(), v.null()) },
+  returns: v.object({
+    table: v.union(v.string(), v.null()),
+    deleted: v.number(),
+    done: v.boolean(),
+    messagesCursor: v.union(v.string(), v.null()),
+  }),
+  handler: async (ctx, args): Promise<PurgeBatchResult> => {
+    const seat = await requireRetiredSyntheticSeat(ctx, args.seatDocId, "purgeRetiredSeatBatch");
+    for (const table of PURGE_TABLES) {
+      const deleted = await purgeTableBatch(ctx, table, seat._id);
+      if (deleted > 0) return { table, deleted, done: false, messagesCursor: args.messagesCursor };
+    }
+    const page = await ctx.db
+      .query("messages")
+      .withIndex("by_expiresAt")
+      .paginate({ numItems: PURGE_BATCH, cursor: args.messagesCursor });
+    let deleted = 0;
+    for (const row of page.page) {
+      if (row.seatId === seat._id) {
+        await ctx.db.delete("messages", row._id);
+        deleted += 1;
+      }
+    }
+    return {
+      table: "messages",
+      deleted,
+      done: page.isDone,
+      messagesCursor: page.isDone ? null : page.continueCursor,
+    };
+  },
+});
+
+type DeleteResult = { steps: SeatStep[]; controlRowsDeleted: number };
+
+export const deleteRetiredSeat = internalMutation({
+  args: { seatDocId: v.id("seats"), by: v.string(), purged: v.record(v.string(), v.number()) },
+  returns: v.object({ steps: v.array(seatStepValidator), controlRowsDeleted: v.number() }),
+  handler: async (ctx, args): Promise<DeleteResult> => {
+    requireNamedHuman(args.by, "deleteRetiredSeat");
+    const seat = await requireRetiredSyntheticSeat(ctx, args.seatDocId, "deleteRetiredSeat");
+    if ((await campaignsBoundTo(ctx, seat._id)).length > 0) {
+      throw new Error(`deleteRetiredSeat: campaigns still reference ${seat.seatId}; re-bind them first`);
+    }
+    for (const table of PURGE_TABLES) {
+      if ((await purgeTableProbe(ctx, table, seat._id)) > 0) {
+        throw new Error(`deleteRetiredSeat: ${table} still holds rows for ${seat.seatId}; the purge is incomplete`);
+      }
+    }
+
+    // The seat's own control rows: its kill-switch scope and the two
+    // handoff scopes seats.ts owns.
+    let controlRowsDeleted = 0;
+    for (const scope of [seat.seatId, `${HANDOFF_SCOPE_PREFIX}${seat.seatId}`, `${HANDOFF_SCOPE_PREFIX}${seat.seatId}:rollback`]) {
+      const rows = await ctx.db
+        .query("control")
+        .withIndex("by_scope", (q) => q.eq("scope", scope))
+        .take(10);
+      for (const row of rows) {
+        await ctx.db.delete("control", row._id);
+        controlRowsDeleted += 1;
+      }
+    }
+    await ctx.db.delete("seats", seat._id);
+
+    const now = Date.now();
+    const base = { verb: "remove" as const, subject: seat.seatId, by: args.by, at: now };
+    const purgedTotal = Object.values(args.purged).reduce((a, b) => a + b, 0) + controlRowsDeleted;
+    // Step 3, purge: every row keyed to the seat, one ledger row each.
+    await writeSeatRun(ctx, { ...base, step: "purge", arrived: purgedTotal, passed: purgedTotal, stops: [] });
+    // Step 4, delete: the seat document itself.
+    await writeSeatRun(ctx, { ...base, step: "delete", arrived: 1, passed: 1, stops: [] });
+    const counts = Object.entries({ ...args.purged, control: controlRowsDeleted })
+      .filter(([, n]) => n > 0)
+      .map(([t, n]) => `${t}=${n}`)
+      .join(" ");
+    return {
+      steps: [passedStep("purge", counts === "" ? "nothing keyed to the seat" : counts), passedStep("delete", `seat ${seat.seatId} deleted`)],
+      controlRowsDeleted,
+    };
+  },
+});
+
+/** Whether a seat-indexed table still holds any row for the seat. */
+async function purgeTableProbe(ctx: MutationCtx, table: PurgeTable, seatId: Id<"seats">): Promise<number> {
+  switch (table) {
+    case "slots":
+      return (await ctx.db.query("slots").withIndex("by_seat_and_state_and_at", (q) => q.eq("seatId", seatId)).first()) ? 1 : 0;
+    case "dayPlans":
+      return (await ctx.db.query("dayPlans").withIndex("by_seat_and_localDate_and_revision", (q) => q.eq("seatId", seatId)).first()) ? 1 : 0;
+    case "decisions":
+      return (await ctx.db.query("decisions").withIndex("by_seat_and_at", (q) => q.eq("seatId", seatId)).first()) ? 1 : 0;
+    case "outbox":
+      return (await ctx.db.query("outbox").withIndex("by_seat_and_sentAt", (q) => q.eq("seatId", seatId)).first()) ? 1 : 0;
+    case "actionEvents":
+      return (await ctx.db.query("actionEvents").withIndex("by_seat_and_actionType_and_chargeAt", (q) => q.eq("seatId", seatId)).first()) ? 1 : 0;
+    case "observedInvitations":
+      return (await ctx.db.query("observedInvitations").withIndex("by_seat_and_invitedUserId", (q) => q.eq("seatId", seatId)).first()) ? 1 : 0;
+    case "enrollments":
+      return (await ctx.db.query("enrollments").withIndex("by_seat_and_nextDueAt", (q) => q.eq("seatId", seatId)).first()) ? 1 : 0;
+    default: {
+      const exhaustive: never = table;
+      throw new Error(`purgeTableProbe: unknown table ${String(exhaustive)}`);
+    }
+  }
+}
+
+type RemovalResult = {
+  removed: boolean;
+  reason: string | null;
+  seatId: string;
+  purged: Record<string, number>;
+  steps: SeatStep[];
+};
+
+export const removeSyntheticSeat = internalAction({
+  args: { seatId: v.string(), by: v.string() },
+  returns: v.object({
+    removed: v.boolean(),
+    reason: v.union(v.string(), v.null()),
+    seatId: v.string(),
+    purged: v.record(v.string(), v.number()),
+    steps: v.array(seatStepValidator),
+  }),
+  handler: async (ctx, args): Promise<RemovalResult> => {
+    requireNamedHuman(args.by, "removeSyntheticSeat");
+    const refused = (reason: string, detail: string | null): RemovalResult => ({
+      removed: false,
+      reason,
+      seatId: args.seatId,
+      purged: {},
+      steps: [{ step: "verify", passed: false, reason, detail }],
+    });
+
+    const state: SyntheticSeatState = await ctx.runQuery(internal.control.syntheticSeatState, { seatId: args.seatId });
+    if (state.refusal !== null || state.seatDocId === null || state.unipileAccountId === null) {
+      return refused(state.refusal ?? "seat:unknown", state.governState === null ? null : `governState=${state.governState}`);
+    }
+
+    // The live proof that the account is not real: Unipile must answer 404.
+    // A 200 means the account exists, whatever its id looks like; any other
+    // failure proves nothing either way. Nothing is written on either.
+    const accountId = state.unipileAccountId;
+    const result = await getAccount(loadConfigFromEnv(accountId), { accountId });
+    if (result.ok) return refused("seat:real_account", "GET /accounts/{id} answered 200: the account exists in Unipile");
+    if (result.status !== 404) {
+      return refused("seat:account_unreadable", `GET /accounts/{id} failed: status=${String(result.status)} code=${result.error.code}`);
+    }
+
+    const retire: RetireResult = await ctx.runMutation(internal.control.retireSyntheticSeat, { seatDocId: state.seatDocId, by: args.by });
+    if (retire.refusal !== null) return refused(retire.refusal, "the seat changed between the pre-check and the retire");
+
+    const purged: Record<string, number> = {};
+    let messagesCursor: string | null = null;
+    let done = false;
+    for (let call = 0; call < PURGE_MAX_CALLS && !done; call++) {
+      const batch: PurgeBatchResult = await ctx.runMutation(internal.control.purgeRetiredSeatBatch, {
+        seatDocId: state.seatDocId,
+        messagesCursor,
+      });
+      if (batch.table !== null && batch.deleted > 0) purged[batch.table] = (purged[batch.table] ?? 0) + batch.deleted;
+      messagesCursor = batch.messagesCursor;
+      done = batch.done;
+    }
+    if (!done) {
+      throw new Error(`removeSyntheticSeat: the purge did not finish within ${PURGE_MAX_CALLS} batches; the seat is retired, re-run to continue`);
+    }
+
+    const deleted: DeleteResult = await ctx.runMutation(internal.control.deleteRetiredSeat, {
+      seatDocId: state.seatDocId,
+      by: args.by,
+      purged,
+    });
+    if (deleted.controlRowsDeleted > 0) purged.control = deleted.controlRowsDeleted;
+    return { removed: true, reason: null, seatId: args.seatId, purged, steps: [...retire.steps, ...deleted.steps] };
+  },
+});

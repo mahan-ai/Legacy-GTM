@@ -133,6 +133,9 @@ import type { Doc, Id } from "./_generated/dataModel";
 import { localDateKey, assertIanaZone } from "./timezones";
 import { PENDING_ALARM, PENDING_STOP } from "./pacing";
 import type { UnipileErrorCode } from "./errors";
+import { seatPresenceOf } from "./unipile";
+import type { SeatPresence, UnipileAccount, UnipileResult } from "./unipile";
+import type { SeatStop } from "./reasons";
 
 // Referenced only for documentation: the governor's own hard stop (350,
 // distinct from this file's 250 alarm) lives entirely in governor.ts /
@@ -1448,4 +1451,112 @@ export async function writeHandoffRecord(ctx: MutationCtx, rec: HandoffRecord): 
     return existing._id;
   }
   return await ctx.db.insert("control", patch);
+}
+
+// ---------------------------------------------------------------------------
+// E. Adopting an already-connected Unipile account (WPU17).
+//
+// Hosted Auth (beginConnect/completeConnect) is the path for a seat the
+// engine connects itself. The throwaway was connected in Unipile on
+// 2026-09-18, before any seat row existed, so control.ts's `registerSeat`
+// adopts it instead: verify the live account (this section, pure), insert
+// the seat in `provisioning` (the lifecycle's entry state), then leave
+// `provisioning` through `completeConnect` exactly as a Hosted Auth connect
+// would. Nothing here reads a clock or makes a call; control.ts passes the
+// `getAccount` result in.
+// ---------------------------------------------------------------------------
+
+/** decisions.md 2026-09-18 09:49: the throwaway is pinned by its LinkedIn
+ * public identifier, and every stage refuses any other identifier "until
+ * Luka records a new seat in this log". This list IS that log's code-side
+ * copy: add an identifier only after the decisions.md entry exists. Every
+ * identifier here is a throwaway (humanReserve 0); a daily driver never
+ * joins this list, it goes through `control:connectSeat`'s handoff gate. */
+export const PINNED_PUBLIC_IDENTIFIERS: readonly string[] = ["mahan-javaheri-b70430173"];
+
+/** The marker on a hand-seeded probe seat's Unipile account id (WPU11's
+ * `wpu11-probe-seat` carries `SYNTHETIC-NOT-A-REAL-UNIPILE-ACCOUNT`, put in
+ * with `npx convex import`). No Unipile-issued id carries it. */
+export const SYNTHETIC_ACCOUNT_PREFIX = "SYNTHETIC-";
+
+export function isSyntheticAccountId(unipileAccountId: string): boolean {
+  return unipileAccountId.startsWith(SYNTHETIC_ACCOUNT_PREFIX);
+}
+
+/** PRD §2.3's numbers table, the ship values the governor is tuned for:
+ * invites 16/day (hard stop 20) and 80/week (hard stop 90), messages 25/day
+ * (hard stop 30), profile views 30/day (hard stop 50), each drawn from 80%
+ * to 100% of the day max. The all-types total (100/150) is an engine
+ * constant in sequence.ts, not a per-seat cap. */
+export const DEFAULT_SEAT_CAPS = {
+  invite: { dayMax: 16, hardStopDay: 20, weekMax: 80, hardStopWeek: 90, randomisationFloorPct: 80 },
+  message: { dayMax: 25, hardStopDay: 30, randomisationFloorPct: 80 },
+  profile_view: { dayMax: 30, hardStopDay: 50, randomisationFloorPct: 80 },
+} as const;
+
+/** decisions.md batch 4: no human reserve on the throwaway (8 of 80 is the
+ * daily driver's number, and a daily driver is never adopted this way). */
+export const THROWAWAY_HUMAN_RESERVE = 0;
+
+/** schema.ts's own default for `seats.activeDays`: Monday to Friday. */
+export const DEFAULT_ACTIVE_DAYS: readonly number[] = [1, 2, 3, 4, 5];
+
+export type AdoptionRefusal = Extract<
+  SeatStop,
+  "seat:account_not_found" | "seat:account_unreadable" | "seat:account_not_running" | "seat:identifier_mismatch"
+>;
+
+export type AdoptionVerdict =
+  | { ok: true; presence: SeatPresence; proxyCountry: string | null; sourceStatuses: string[] }
+  | { ok: false; reason: AdoptionRefusal; detail: string };
+
+/** The three live checks WPU17 names, first failure wins: the account
+ * exists (a 404 is `account_not_found`, any other failure is
+ * `account_unreadable`, because presence cannot be proven either way),
+ * every `sources[].status` is OK (`seatPresenceOf` is the one place that
+ * collapse lives), and `connection_params.im.publicIdentifier` equals the
+ * pinned identifier. The live identifier is never echoed into `detail`: on
+ * a mismatch it belongs to somebody else. `proxyCountry` is lower-cased
+ * (the live body says "AE", `PROXY_COUNTRY` is "ae") so completeConnect's
+ * own proxy gate compares like with like. */
+export function verifyAdoptableAccount(input: {
+  accountId: string;
+  publicIdentifier: string;
+  result: UnipileResult<UnipileAccount>;
+}): AdoptionVerdict {
+  const { accountId, publicIdentifier, result } = input;
+  if (!result.ok) {
+    if (result.status === 404) {
+      return { ok: false, reason: "seat:account_not_found", detail: `GET /accounts/${accountId} answered 404` };
+    }
+    return {
+      ok: false,
+      reason: "seat:account_unreadable",
+      detail: `GET /accounts/${accountId} failed: status=${String(result.status)} code=${result.error.code}`,
+    };
+  }
+  const account = result.data;
+  if (account.id !== accountId) {
+    return { ok: false, reason: "seat:account_unreadable", detail: "the account read back carries a different id" };
+  }
+  const presence = seatPresenceOf(account);
+  const sourceStatuses = account.sources.map((s) => String(s?.status));
+  if (presence !== "running") {
+    return {
+      ok: false,
+      reason: "seat:account_not_running",
+      detail: `presence=${presence} sources=${sourceStatuses.join(",") || "none"}`,
+    };
+  }
+  const liveIdentifier = account.connection_params?.im?.publicIdentifier;
+  if (liveIdentifier !== publicIdentifier) {
+    return { ok: false, reason: "seat:identifier_mismatch", detail: "connection_params.im.publicIdentifier differs from the pinned identifier" };
+  }
+  const country = account.connection_params?.im?.proxy?.country;
+  return {
+    ok: true,
+    presence,
+    proxyCountry: typeof country === "string" && country !== "" ? country.toLowerCase() : null,
+    sourceStatuses,
+  };
 }

@@ -56,6 +56,20 @@ import {
   writeHandoffRecord,
 } from "./seats";
 import type { GovernState, HandoffAttestation, HandoffRecord } from "./seats";
+// WPU17 section E.
+import {
+  PINNED_PUBLIC_IDENTIFIERS,
+  isSyntheticAccountId,
+  DEFAULT_SEAT_CAPS,
+  THROWAWAY_HUMAN_RESERVE,
+  DEFAULT_ACTIVE_DAYS,
+  verifyAdoptableAccount,
+} from "./seats";
+import type { UnipileAccount, UnipileResult } from "./unipile";
+import type { UnipileClassification } from "./errors";
+import { seatDescriptorFromDoc } from "./sequence";
+import { validateSeat } from "./pacing";
+import { SEAT_STOPS } from "./reasons";
 
 const modules = import.meta.glob("./**/*.*s");
 
@@ -1724,5 +1738,91 @@ describe("16. rollbackHandoff and beginConnect on a live seat", () => {
     expect(seat?.releasedBy).toBe("mahan");
     expect(seat?.releasedAt).toBe(NOW + 1_000);
     expect(seat?.releaseNote).toBe("re-auth after errored status");
+  });
+});
+
+// ===========================================================================
+// WPU17: adopting an already-connected Unipile account (section E).
+// ===========================================================================
+
+describe("WPU17 section E: pinned identifiers, synthetic marker, default caps, live verification", () => {
+  const ACCOUNT_ID = "k199MovCTDSyNl5P-wajbQ";
+  const PINNED = "mahan-javaheri-b70430173";
+
+  function ok(body: Record<string, unknown>): UnipileResult<UnipileAccount> {
+    return { ok: true, status: 200, data: body as unknown as UnipileAccount, usagePercent: null, requestId: null };
+  }
+  function fail(status: number | null, code: string): UnipileResult<UnipileAccount> {
+    return { ok: false, status, error: { code } as unknown as UnipileClassification, body: null };
+  }
+  function account(overrides: { sources?: unknown[]; publicIdentifier?: string | undefined; country?: string | null; id?: string } = {}) {
+    const im: Record<string, unknown> = { publicIdentifier: "publicIdentifier" in overrides ? overrides.publicIdentifier : PINNED };
+    if (overrides.country !== null) im.proxy = { country: overrides.country ?? "AE" };
+    return {
+      object: "Account",
+      id: overrides.id ?? ACCOUNT_ID,
+      name: "x",
+      type: "LINKEDIN",
+      created_at: "2026-09-18T05:43:16.576Z",
+      sources: overrides.sources ?? [{ id: `${ACCOUNT_ID}_MESSAGING`, status: "OK" }],
+      groups: [],
+      connection_params: { im },
+    };
+  }
+  const verify = (result: UnipileResult<UnipileAccount>) => verifyAdoptableAccount({ accountId: ACCOUNT_ID, publicIdentifier: PINNED, result });
+
+  test("the pinned list is exactly decisions.md 2026-09-18 09:49's one identifier", () => {
+    expect([...PINNED_PUBLIC_IDENTIFIERS]).toEqual([PINNED]);
+  });
+
+  test("the synthetic marker matches the WPU11 probe seat's account id and no Unipile-issued id", () => {
+    expect(isSyntheticAccountId("SYNTHETIC-NOT-A-REAL-UNIPILE-ACCOUNT")).toBe(true);
+    expect(isSyntheticAccountId(ACCOUNT_ID)).toBe(false);
+    expect(isSyntheticAccountId("")).toBe(false);
+    expect(isSyntheticAccountId("synthetic-lowercase")).toBe(false);
+  });
+
+  test("DEFAULT_SEAT_CAPS pass the governor's own adapter and validator, at PRD §2.3's numbers", () => {
+    const seat = seatDoc({ caps: DEFAULT_SEAT_CAPS, humanReserve: THROWAWAY_HUMAN_RESERVE, activeDays: [...DEFAULT_ACTIVE_DAYS] });
+    const descriptor = seatDescriptorFromDoc(seat);
+    expect(() => validateSeat(descriptor)).not.toThrow();
+    expect(descriptor.caps.invite).toEqual({ dayMax: 16, hardStopDay: 20, weekMax: 80, hardStopWeek: 90 });
+    expect(descriptor.caps.message).toEqual({ dayMax: 25, hardStopDay: 30 });
+    expect(descriptor.caps.profile_view).toEqual({ dayMax: 30, hardStopDay: 50 });
+    expect(descriptor.humanReserve).toBe(0);
+  });
+
+  test("a healthy pinned account verifies, with the proxy country lower-cased for completeConnect's gate", () => {
+    expect(verify(ok(account()))).toEqual({ ok: true, presence: "running", proxyCountry: "ae", sourceStatuses: ["OK"] });
+    const noProxy = verify(ok(account({ country: null })));
+    expect(noProxy.ok && noProxy.proxyCountry).toBeNull();
+  });
+
+  test("404 is account_not_found; every other failure is account_unreadable", () => {
+    expect(verify(fail(404, "unipile_not_found"))).toMatchObject({ ok: false, reason: "seat:account_not_found" });
+    expect(verify(fail(500, "unexpected_error"))).toMatchObject({ ok: false, reason: "seat:account_unreadable" });
+    expect(verify(fail(null, "network_error"))).toMatchObject({ ok: false, reason: "seat:account_unreadable" });
+    expect(verify(ok(account({ id: "another-account" })))).toMatchObject({ ok: false, reason: "seat:account_unreadable" });
+  });
+
+  test("any source that is not OK refuses account_not_running, and an empty sources list is not running either", () => {
+    for (const status of ["ERROR", "CREDENTIALS", "PERMISSIONS", "STOPPED", "CONNECTING"]) {
+      const v = verify(ok(account({ sources: [{ id: "a", status: "OK" }, { id: "b", status }] })));
+      expect(v).toMatchObject({ ok: false, reason: "seat:account_not_running" });
+    }
+    expect(verify(ok(account({ sources: [] })))).toMatchObject({ ok: false, reason: "seat:account_not_running" });
+  });
+
+  test("a missing or different publicIdentifier refuses identifier_mismatch without echoing the live value", () => {
+    const other = verify(ok(account({ publicIdentifier: "someone-else-123" })));
+    expect(other).toMatchObject({ ok: false, reason: "seat:identifier_mismatch" });
+    expect(JSON.stringify(other)).not.toContain("someone-else-123");
+    expect(verify(ok(account({ publicIdentifier: undefined })))).toMatchObject({ ok: false, reason: "seat:identifier_mismatch" });
+  });
+
+  test("every refusal code is a real seat-stage code in reasons.ts", () => {
+    for (const code of ["seat:account_not_found", "seat:account_unreadable", "seat:account_not_running", "seat:identifier_mismatch"]) {
+      expect(SEAT_STOPS as readonly string[]).toContain(code);
+    }
   });
 });

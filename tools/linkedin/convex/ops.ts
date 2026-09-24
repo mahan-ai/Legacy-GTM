@@ -39,6 +39,7 @@ export const PROBE_REFUSALS = [
   "probe:reserve_fn_missing",
   "probe:seat_lane_occupied",
   "probe:seat_not_eligible",
+  "probe:seat_not_synthetic",
   "probe:seat_unknown",
   "probe:slot_pairs_mismatch",
   "probe:slot_seat_mismatch",
@@ -52,7 +53,7 @@ import type { ActionCtx } from "./_generated/server";
 import { makeFunctionReference } from "convex/server";
 import type { Id, Doc } from "./_generated/dataModel";
 import { readControl } from "./control";
-import { bumpFence, clearActiveAttemptIf } from "./seats";
+import { bumpFence, clearActiveAttemptIf, isSyntheticAccountId } from "./seats";
 import { SEND_STOPS } from "./reasons";
 
 // The one ENGINE code the claim path cites. Typed against `SEND_STOPS`'s
@@ -89,6 +90,13 @@ type ProbeSeatState = {
   seatGovernState: string | null;
   seatPaused: boolean | null;
   seatIsLocked: boolean | null;
+  // WPU17: true when the seat is bound to no real Unipile account (an
+  // empty account id, or one carrying seats.ts's synthetic marker). Once
+  // the synthetic `wpu11-probe-seat` is removed, the only seat left on the
+  // dev deployment is the real throwaway, and the auto-resolution below
+  // ("exactly one seat") would pick it. raceProbe refuses any seat for
+  // which this is false: a probe never races a real seat's lane or plans.
+  seatSynthetic: boolean | null;
 };
 
 type ProbeClaimReason = "outbox:seat_attempt_in_flight" | "probe:dry_run_not_engaged" | "probe:seat_unknown" | null;
@@ -232,6 +240,7 @@ export const probeSeatState = internalQuery({
     seatGovernState: v.union(v.string(), v.null()),
     seatPaused: v.union(v.boolean(), v.null()),
     seatIsLocked: v.union(v.boolean(), v.null()),
+    seatSynthetic: v.union(v.boolean(), v.null()),
   }),
   handler: async (ctx, args) => {
     let seat: Doc<"seats"> | null = null;
@@ -269,6 +278,7 @@ export const probeSeatState = internalQuery({
       seatGovernState: seat ? seat.governState : null,
       seatPaused: seat ? seat.paused : null,
       seatIsLocked: seat ? seat.isLocked : null,
+      seatSynthetic: seat ? seat.unipileAccountId === "" || isSyntheticAccountId(seat.unipileAccountId) : null,
     };
   },
 });
@@ -547,6 +557,13 @@ export const raceProbe = internalAction({
       return refuse("probe:seat_unknown", null);
     }
     const seatId = state0.seatId;
+
+    // (3b) WPU17: never race a seat bound to a real Unipile account (see
+    // ProbeSeatState.seatSynthetic). Refused before any claim, so nothing
+    // on that seat is touched.
+    if (state0.seatSynthetic !== true) {
+      return refuse("probe:seat_not_synthetic", seatId);
+    }
 
     // (4) never stomp a real in-flight attempt.
     if (state0.activeAttemptId !== null) {
