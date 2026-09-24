@@ -397,3 +397,8 @@ Luka reproduced three gaps offline against `tools/linkedin/convex/send.ts` (arou
 - **OI-3, the Unipile key on the isolated target: no.** The target never holds the real Unipile key, Attio key, Slack token or facade key; it gets placeholder values (the six declared variables must exist) and the fake transport.
 - **The isolated target.** Preferred: a local Convex backend (`npx convex dev --local` style, no deploy key, no cost, no network). Fall back to a Convex preview deployment only if a local import cannot run the six steps; a preview deploy key would then be Luka's to create (Convex dashboard), and the package parks with that ledger line. The acceptance command names the target explicitly.
 - **Snapshots.** The two dev snapshots written by `--apply` (12:13Z build, gate re-run) are the intended backup step; they live outside git under `~/backups/linkedin-engine/`. Accepted.
+
+### 2026-09-24 17:26 · HeyReach is retired (Luka)
+
+- **Fact (Luka, 2026-09-24):** "we dont use heyreach anymore! we built out our own linkedin dm infra." The Unipile engine on Convex is Nairon's only LinkedIn sending path.
+- **Consequences.** HeyReach campaign ids in the Campaigns tab are overwritten by engine campaign ids (the old values recorded in the WPU10b report); the LinkedIn provider is unipile everywhere the router reads it; the rollout's "HeyReach kept for rollback" (PRD §9.5 stages 3–5, decisions 2026-09-17 F13) no longer applies: rollback is the engine's own kill switch and seat pause. The PRD and 09-agent-operator.md lines that name HeyReach are corrected in the next doc pass; `tools/ingest`'s HeyReach provider code stays in the repo, unused, until the email session removes it.
