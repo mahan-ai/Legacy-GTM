@@ -108,10 +108,11 @@ ENROLLMENTS = "campaign_enrollments"
 # module or in a caller.
 NEVER_SENT_OUTCOME = "Never sent"
 
-# Every provider's own campaign-id column, in the same order
-# `sweep_completed._CAMPAIGN_ID_SLUGS` already uses — a row can carry at
-# most one of these under WP15's provider-neutral write.
-PROVIDER_ID_SLUGS = ("instantly_campaign_id", "smartlead_campaign_id", "heyreach_campaign_id")
+# Every email provider's own campaign-id column — a row can carry at most
+# one of these under WP15's provider-neutral write. The repair this module
+# does is for a failed email push (the 2026-09-15 Instantly cohort); a
+# LinkedIn engine enrollment writes no provider-id column at all.
+PROVIDER_ID_SLUGS = ("instantly_campaign_id", "smartlead_campaign_id")
 
 STAGES = ("enrollments", "accounts", "people")
 

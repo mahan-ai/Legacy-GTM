@@ -215,14 +215,14 @@ def test_route_no_live_row() -> None:
 
 
 _LI_PODCAST_NO_NOTE = models.CampaignRow(
-    name='li/podcast/L4/Owner/no-note', campaign_id='hr-podcast-no-note',
+    name='li/podcast/L4/Owner/no-note', campaign_id='li-podcast-no-note',
     niche='Property Management', sub_niches=(), target_level='L4', persona='Owner',
     employee_range='11-250', use_case='podcast', required_vars=(), live=True,
     approach='podcast', function=None, row=100, channel='LinkedIn', variant='no-note',
     target_levels=('L4',), personas=('Owner',),
 )
 _LI_PODCAST_NOTE = models.CampaignRow(
-    name='li/podcast/L4/Owner/note', campaign_id='hr-podcast-note',
+    name='li/podcast/L4/Owner/note', campaign_id='li-podcast-note',
     niche='Property Management', sub_niches=(), target_level='L4', persona='Owner',
     employee_range='11-250', use_case='podcast', required_vars=(), live=True,
     approach='podcast', function=None, row=101, channel='LinkedIn', variant='note',
@@ -235,7 +235,7 @@ def test_route_channel_mismatch_never_no_live_row() -> None:
     slice are LinkedIn stops `route:channel_mismatch`, never the generic
     `route:no_live_row` — the row DID structurally match (level, persona,
     size, approach, function all line up), it just belongs to the other
-    provider (2026-09-16)."""
+    channel (2026-09-16)."""
     rows = [_LI_PODCAST_NO_NOTE, _LI_PODCAST_NOTE]
     pick = _pick('r-mismatch', lane='podcast', function='Ops', level='L4', persona='Owner',
                 sub_niches=(), channel='Email')
@@ -275,7 +275,7 @@ def test_route_linkedin_pick_routes_both_variant_rows() -> None:
     check('LinkedIn pick routes', len(routed), 1)
     check('one use case (podcast)', routed[0].use_cases, ('podcast',))
     check('both variant campaign ids', sorted(routed[0].campaign_ids),
-         ['hr-podcast-no-note', 'hr-podcast-note'])
+         ['li-podcast-no-note', 'li-podcast-note'])
     check('channel carried onto Routed', routed[0].channel, 'LinkedIn')
     flags = [f['reason'] for f in stage.to_dict()['flags']]
     check('no route:multi_use_case flag (one use case, two variants)',
@@ -284,8 +284,9 @@ def test_route_linkedin_pick_routes_both_variant_rows() -> None:
 
 def test_routable_true_for_a_live_row_with_a_blank_campaign_id() -> None:
     """`route.routable()`: a matching, live row whose id cell is still
-    blank (a LinkedIn row before WPL3 writes column M) still counts as
-    routable — so fill can go on filling a LinkedIn lane today."""
+    blank (a LinkedIn row before its campaign id is written to column M)
+    still counts as routable — so fill can go on filling a LinkedIn lane
+    today."""
     blank_id_row = dataclasses_replace = __import__('dataclasses').replace(
         _LI_PODCAST_NO_NOTE, campaign_id='')
     key = route.SliceKey(approach='podcast', function='Ops', level='L4', persona='Owner',
@@ -419,11 +420,11 @@ def test_route_linkedin_pending_row_locks_no_campaign_id() -> None:
     """`fixtures/campaigns_tab.json` carries a NINTH LinkedIn row
     (`li/podcast/L4/Owner/no-note-pending`) — every field identical to the
     real, id'd `li/podcast/L4/Owner/no-note` row except column M, left
-    blank on purpose, simulating a HeyReach campaign WPL3 has not yet
-    created. Isolated to JUST that one row (excluding its id'd siblings,
-    which would otherwise satisfy `usable` and mask the gap) it proves
-    `route:no_campaign_id` fires for a real, live, structurally-matching
-    LinkedIn row whose id cell is still empty."""
+    blank on purpose, simulating a LinkedIn campaign whose id has not been
+    written to column M yet. Isolated to JUST that one row (excluding its
+    id'd siblings, which would otherwise satisfy `usable` and mask the gap)
+    it proves `route:no_campaign_id` fires for a real, live,
+    structurally-matching LinkedIn row whose id cell is still empty."""
     rows = _campaigns_rows()
     pending = [r for r in rows if r.name == 'li/podcast/L4/Owner/no-note-pending']
     check('fixture: exactly one pending row', len(pending), 1)
@@ -756,7 +757,7 @@ def _campaigns_range_with_linkedin_content_row() -> list[list]:
     rows.append([
         'li/content/L2/Manager/no-note', '', 'Property Management', ' Third-party PM',
         'L2', 'Manager', '11-250', 'content', 'first_name, outreach_hook', 'TRUE',
-        '', 'LinkedIn', 'hr-content-l2',
+        '', 'LinkedIn', 'li-content-l2',
     ])
     rows.append([
         'sales/Ops/L2/Manager/11-250/portfolio-review', 'cid-ops-l2', 'Property Management',

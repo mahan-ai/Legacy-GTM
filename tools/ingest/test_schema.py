@@ -714,9 +714,10 @@ def test_campaign_enrollments_desired_shape() -> None:
     check("smartlead_lead_id is text with no options",
           (fields["smartlead_lead_id"]["type"], fields["smartlead_lead_id"]["options"]),
           ("text", []))
-    check("provider is select with exactly the three design-doc options, in order",
+    check("provider is select with exactly the three declared options, in order "
+          "(unipile = the LinkedIn engine, 2026-09-24)",
           (fields["provider"]["type"], fields["provider"]["options"]),
-          ("select", ["instantly", "smartlead", "heyreach"]))
+          ("select", ["instantly", "smartlead", "unipile"]))
     # instantly_campaign_id / instantly_lead_id are pre-existing attributes on
     # campaign_enrollments this module has never created — WP11 adds new
     # fields beside them and must never rename or adopt them into DESIRED.
@@ -739,7 +740,7 @@ def test_campaign_enrollments_check_reports_all_three_missing() -> None:
     check("check reports all three provider options missing",
           missing_opts, {"campaign_enrollments.provider:instantly",
                         "campaign_enrollments.provider:smartlead",
-                        "campaign_enrollments.provider:heyreach"})
+                        "campaign_enrollments.provider:unipile"})
     check("check balances", schema.balance(report), True)
 
 
@@ -752,7 +753,7 @@ def test_campaign_enrollments_apply_creates_attributes_then_options() -> None:
     created_opts = {c[3] for c in fake.log
                     if c[0] == "create_option" and c[1:3] == ("campaign_enrollments", "provider")}
     check("apply creates all three provider options",
-          created_opts, {"instantly", "smartlead", "heyreach"})
+          created_opts, {"instantly", "smartlead", "unipile"})
     check("apply balances", schema.balance(report), True)
 
 
@@ -773,10 +774,58 @@ def test_campaign_enrollments_apply_is_idempotent() -> None:
     check("a second apply stops all three provider options as already_exists",
           ce_opt_stops, {"campaign_enrollments.provider:instantly": "schema:already_exists",
                         "campaign_enrollments.provider:smartlead": "schema:already_exists",
-                        "campaign_enrollments.provider:heyreach": "schema:already_exists"})
+                        "campaign_enrollments.provider:unipile": "schema:already_exists"})
     check("nothing written on the idempotent pass",
           [c for c in fake.log if c[1] == "campaign_enrollments"], [])
     check("apply balances", schema.balance(report), True)
+
+
+# The provider option already live in Attio for the retired LinkedIn vendor
+# (HeyReach retired 2026-09-24, decisions.md 2026-09-24 17:26). DESIRED no
+# longer declares it; the live workspace still carries it, and create-only
+# means it must survive every apply untouched.
+_PROVIDER_LIVE_OPTIONS = ["instantly", "smartlead", "heyreach"]
+
+
+def _live_provider_workspace():
+    """Today's real shape: every DESIRED attribute and option present,
+    except that `campaign_enrollments.provider` carries the three options it
+    was created with, not the three DESIRED now declares."""
+    options = _desired_options()
+    options[("campaign_enrollments", "provider")] = {
+        t: {"title": t, "is_archived": False} for t in _PROVIDER_LIVE_OPTIONS
+    }
+    return _desired_attributes(), options
+
+
+def test_campaign_enrollments_provider_adds_unipile_and_keeps_the_retired_option() -> None:
+    attrs, options = _live_provider_workspace()
+
+    check_report = schema.check(_FakeAttio(attrs, options))
+    provider_gaps = [s for s in check_report["stages"][1]["stopped"]
+                     if s["id"].startswith("campaign_enrollments.provider:")]
+    check("check on the live shape reports exactly one provider gap: unipile missing",
+          provider_gaps, [{"id": "campaign_enrollments.provider:unipile", "reason": "schema:missing"}])
+    check("check does not report the retired live option as a gap — extra is not missing",
+          "campaign_enrollments.provider:heyreach" in check_report["items"]["options"], False)
+    check("check balances", schema.balance(check_report), True)
+
+    fake = _FakeAttio(attrs, options, dry_run=False)
+    report = schema.apply_schema(fake, apply=True)
+    provider_creates = [c for c in fake.log
+                        if c[0] == "create_option" and c[1:3] == ("campaign_enrollments", "provider")]
+    check("apply creates exactly one provider option, unipile",
+          provider_creates, [("create_option", "campaign_enrollments", "provider", "unipile")])
+    check("apply writes nothing else on the live shape",
+          [c for c in fake.log if c not in provider_creates], [])
+    surviving = fake.attribute_options("campaign_enrollments", "provider")
+    for title in _PROVIDER_LIVE_OPTIONS:
+        check(f"provider option {title!r} still present after apply", title in surviving, True)
+        check(f"provider option {title!r} still unarchived after apply",
+              surviving[title]["is_archived"], False)
+    check("apply balances", schema.balance(report), True)
+    # The fake raises on any DELETE/PATCH/archive (see _FakeAttio._request) —
+    # reaching this line at all is already proof none was attempted.
 
 
 def main() -> int:
@@ -817,6 +866,7 @@ def main() -> int:
         test_campaign_enrollments_check_reports_all_three_missing,
         test_campaign_enrollments_apply_creates_attributes_then_options,
         test_campaign_enrollments_apply_is_idempotent,
+        test_campaign_enrollments_provider_adds_unipile_and_keeps_the_retired_option,
     ):
         fn()
     if FAILURES:

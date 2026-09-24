@@ -617,8 +617,8 @@ def to_event(payload: dict, headers: dict | None = None,
         # NEVER produced as an event because EMAIL_SENT and
         # FIRST_EMAIL_SENT both fire on step 1 and would double-count
         # `emails_sent` — the refusal is enforced HERE in code, not only in
-        # whatever webhook subscription WP14 sets up, exactly like the
-        # existing `events.HEYREACH_IGNORED` pattern. EMAIL_OPEN /
+        # whatever webhook subscription WP14 sets up, because a dashboard
+        # lets anyone re-add a subscription in two clicks. EMAIL_OPEN /
         # EMAIL_LINK_CLICK are ignored because tracking is off by policy;
         # CAMPAIGN_STATUS_CHANGED only ever refreshes a cached campaign
         # status elsewhere and never closes an enrollment; UNTRACKED_REPLIES

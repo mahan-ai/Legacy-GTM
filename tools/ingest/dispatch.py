@@ -27,35 +27,41 @@ they have already been through.** The campaign name's last token is the use
 case (`Ops/l3/ops-leader/11-250/triage-escalation` -> `triage-escalation`), so
 the person's enrollment history *is* the memory; no agent state needed.
 
-v1 is email-only: people with no verified email wait in the queue and are
-counted in the report as waiting for HeyReach.
+`prepare()` counts people with no verified email but a `linkedin` value as
+waiting for LinkedIn (`waiting_for_linkedin`); `execute()` routes them when
+the planner assigns them the LinkedIn channel.
 
-**WPL2 (2026-09-16): a second channel, LinkedIn through HeyReach, in the
-SAME run.** `context/process/11-linkedin-heyreach.md` is the design;
-`context/process/decisions.md`'s 2026-09-16 18:16 entry (and its 18:18
-amendment) is the grill. The segment key stays six parts and never learns
-about channel (`segment.py` is deliberately untouched) — one segment can
-legitimately hold both an Email person and a LinkedIn person, so channel is
-decided PER PERSON (`routing["person_channel"]`) and PER CAMPAIGN
-(`routing["channels"]`), never baked into the key. `Dispatcher.provider`
-stays the email provider throughout; `Dispatcher.linkedin_provider` is
-built lazily, only the first time a routing table actually names a
-LinkedIn campaign, so an all-email run never needs `HEYREACH_API_KEY` at
-all. Every absent lookup in either map defaults to `'Email'`, so a
-routing.json with neither key — every existing hand-written table and
-every routing.json this file wrote before 2026-09-16 — behaves byte for
-byte as it always has.
+**WPL2 (2026-09-16): a second channel, LinkedIn, in the SAME run.**
+`context/process/11-linkedin-heyreach.md` holds the still-live channel
+rules; `context/process/decisions.md`'s 2026-09-16 18:16 entry (and its
+18:18 amendment) is the grill. The segment key stays six parts and never
+learns about channel (`segment.py` is deliberately untouched) — one segment
+can legitimately hold both an Email person and a LinkedIn person, so
+channel is decided PER PERSON (`routing["person_channel"]`) and PER
+CAMPAIGN (`routing["channels"]`), never baked into the key.
+`Dispatcher.provider` stays the email provider throughout;
+`Dispatcher.linkedin_provider` is built lazily, only the first time a
+routing table actually names a LinkedIn campaign, so an all-email run never
+needs the LinkedIn engine's configuration at all. Every absent lookup in
+either map defaults to `'Email'`, so a routing.json with neither key —
+every existing hand-written table and every routing.json this file wrote
+before 2026-09-16 — behaves byte for byte as it always has.
 
-PROVIDER CONTRACT for `heyreach.py` (WPL1): dispatch hands
-`HeyReachProvider.add_lead(cid, lead)` OUR vocabulary —
+The LinkedIn provider is always `LINKEDIN_PROVIDER` ("unipile"): the
+LinkedIn engine (Unipile + Convex, tools/linkedin/, provider unipile,
+`unipile_provider.py` over `tools/linkedin/engine_client`). HeyReach retired
+2026-09-24 (decisions.md 2026-09-24 17:26); no configuration selects any
+other LinkedIn provider.
+
+PROVIDER CONTRACT for `unipile_provider.py`: dispatch hands
+`UnipileProvider.add_lead(cid, lead)` OUR vocabulary —
 `{profile_url, first_name, last_name, company_name, email,
-custom_variables: {name: value}}`, the SAME shape `add_lead` already takes
-for Email — and the provider translates it to HeyReach's
-`accountLeadPairs[].lead` shape (`profileUrl`, `firstName`, `lastName`,
-`companyName`, `emailAddress`, `customUserFields: [{name, value}]`) and
-pairs it with a seat id. The provider adapts to us, never the reverse —
-`lead_payload`'s `channel="LinkedIn"` branch below builds our vocabulary
-only; it has no idea HeyReach's field names exist.
+custom_variables: {name: value}, engine: {...}}`, the SAME shape `add_lead`
+already takes for Email plus the one nested `engine` key
+(`engine_order_facts`) — and the provider builds the engine order from it
+(context/process/12-linkedin-engine-prd.md §3.2/§3.3). The provider adapts
+to us, never the reverse — `lead_payload`'s `channel="LinkedIn"` branch
+below builds our vocabulary only.
 """
 from __future__ import annotations
 
@@ -79,24 +85,30 @@ PEOPLE = "people"
 ENROLLMENTS = "campaign_enrollments"
 
 # Provider name -> the `campaign_enrollments` text attribute that carries
-# THAT provider's campaign id, mirroring `sweep_completed.ENROLLMENT_
-# CAMPAIGN_SLUGS`'s own map (that module reads across every provider column
-# to find whichever one is set; this one picks the single column the CURRENT
-# provider writes). `instantly_campaign_id` is Instantly's, created long
-# before this map existed; `smartlead_campaign_id` and `heyreach_campaign_id`
-# are the create-only Attio attributes WP15's schema apply added.
-ENROLLMENT_ID_SLUG: dict[str, str] = {
+# THAT provider's campaign id, mirroring `sweep_completed`'s own slug map
+# (that module reads across every provider column to find whichever one is
+# set; this one picks the single column the CURRENT provider writes).
+# `instantly_campaign_id` is Instantly's, created long before this map
+# existed; `smartlead_campaign_id` is the create-only Attio attribute WP15's
+# schema apply added. `unipile` maps to None: a LinkedIn engine enrollment
+# writes NO provider-id column — its `campaign_name` is its identity
+# (context/process/12-linkedin-engine-prd.md §5.3 row 1: person, company,
+# campaign_name, enrolled_date, channel=LinkedIn, provider=unipile,
+# outcome=Active), and the engine's own Attio mirror
+# (tools/linkedin/convex/attio.ts) matches on campaign_name.
+ENROLLMENT_ID_SLUG: dict[str, str | None] = {
     "instantly": "instantly_campaign_id",
     "smartlead": "smartlead_campaign_id",
-    "heyreach":  "heyreach_campaign_id",
+    "unipile": None,
 }
 
 
-def enrollment_id_slug(provider_name: str) -> str:
+def enrollment_id_slug(provider_name: str) -> str | None:
     """The `campaign_enrollments` attribute a given provider's campaign id
-    lives under. Raises ValueError (never the bare KeyError) on a provider
-    this map doesn't know, so the error names the actual unknown value
-    rather than a raw dict lookup traceback."""
+    lives under, or None for a provider that writes no provider-id column
+    (`unipile` — see `ENROLLMENT_ID_SLUG`). Raises ValueError (never the
+    bare KeyError) on a provider this map doesn't know, so the error names
+    the actual unknown value rather than a raw dict lookup traceback."""
     try:
         return ENROLLMENT_ID_SLUG[provider_name]
     except KeyError:
@@ -182,15 +194,19 @@ CHANNELS_KEY = "channels"
 # `routing_person_channels()`; every person absent from this map defaults to
 # "Email", the same convention `CHANNELS_KEY` uses.
 PERSON_CHANNEL_KEY = "person_channel"
-# WPU9: a plain string, "heyreach" or "unipile" — which LinkedIn PROVIDER
-# this whole run sends through, decided ONCE per run (never per campaign,
-# unlike `CHANNELS_KEY`): `Dispatcher._ensure_linkedin_provider` reads it
-# via `routing_linkedin_provider()` below. Read separately, the same
-# reserved-key discipline every other top-level routing key here follows —
-# `normalize_routing` skips it, and a real segment key (always six
-# " / "-joined parts) can never collide with it.
+# A RESERVED routing key whose value is ignored. Routing files written
+# before 2026-09-24 may carry `"linkedin_provider": ...` (it once picked the
+# run's LinkedIn provider); `normalize_routing` still skips it so such a
+# file never reads it as a segment key, and nothing reads its value — the
+# LinkedIn provider is always `LINKEDIN_PROVIDER` below. A real segment key
+# (always six " / "-joined parts) can never collide with it.
 LINKEDIN_PROVIDER_KEY = "linkedin_provider"
-LINKEDIN_PROVIDERS = ("heyreach", "unipile")
+# The one LinkedIn provider: the LinkedIn engine (Unipile + Convex,
+# tools/linkedin/, provider unipile). Every campaign the routing's
+# `channels` map marks "LinkedIn" goes here; no configuration can select
+# any other LinkedIn provider. HeyReach retired 2026-09-24 (decisions.md
+# 2026-09-24 17:26).
+LINKEDIN_PROVIDER = "unipile"
 
 
 def normalize_routing(routing: dict) -> dict[str, dict]:
@@ -207,9 +223,10 @@ def normalize_routing(routing: dict) -> dict[str, dict]:
     read separately by `routing_people()`. Accepting a routing dict with or
     without it is the backward-compatible half of the 25-account rule — a
     hand-written routing keeps working untouched. `"channels"` and
-    `"person_channel"` (WPL2) are the other two reserved keys, skipped here
-    the same way and read separately by `routing_channels()` /
-    `routing_person_channels()`.
+    `"person_channel"` (WPL2) are two more reserved keys, skipped here the
+    same way and read separately by `routing_channels()` /
+    `routing_person_channels()`. `"linkedin_provider"`
+    (`LINKEDIN_PROVIDER_KEY`) is skipped too, and its value is ignored.
     """
     out: dict[str, dict] = {}
     for key, value in (routing or {}).items():
@@ -279,25 +296,6 @@ def routing_person_channels(routing: dict) -> dict[str, str]:
     if not isinstance(value, dict):
         return {}
     return {str(k): v for k, v in value.items() if v in ("Email", "LinkedIn")}
-
-
-def routing_linkedin_provider(routing: dict) -> str:
-    """Which LinkedIn PROVIDER this whole run sends through —
-    `routing["linkedin_provider"]`, or `"heyreach"` on the exact same terms
-    every other reserved-key reader in this module already uses: `routing`
-    absent/not-a-dict, the key itself missing, or a value outside
-    `LINKEDIN_PROVIDERS` all mean the default. So every existing
-    routing.json — every one written before this key existed — resolves to
-    `"heyreach"` and behaves byte for byte as it always has.
-
-    Unlike `routing_channels()` (a per-campaign-id map), this is ONE value
-    for the WHOLE run: `Dispatcher._ensure_linkedin_provider` builds a
-    single LinkedIn provider per `execute()` call, never one per campaign.
-    """
-    if not isinstance(routing, dict):
-        return "heyreach"
-    value = routing.get(LINKEDIN_PROVIDER_KEY)
-    return value if value in LINKEDIN_PROVIDERS else "heyreach"
 
 
 def people_order(routing: dict) -> list[str] | None:
@@ -396,11 +394,12 @@ CUSTOM_VAR_ALIASES = {
 
 # WPL2 (2026-09-16): the ONLY custom variables a LinkedIn payload carries
 # beyond the built-ins (see `lead_payload`'s `channel="LinkedIn"` branch).
-# `sender_first_name` is deliberately NOT in this tuple — it is HeyReach's
-# OWN sender variable, filled from the seat pairing at push time, never a
-# lead fact dispatch has any business sending (11-linkedin-heyreach.md's
-# "variables" note; `preflight.NON_LEAD_COPY_TOKENS` carries the matching
-# exclusion so the required-variable guard never demands it from a lead).
+# `sender_first_name` is deliberately NOT in this tuple — it is the SEAT's
+# first name, taken from the campaign's assigned seat
+# (`preflight.judge_campaign`'s `sender_first_name`, rendered into the
+# order at pre-flight), never a lead fact dispatch has any business sending
+# (`preflight.NON_LEAD_COPY_TOKENS` carries the matching exclusion so the
+# required-variable guard never demands it from a lead).
 LINKEDIN_CUSTOM_VARS = ("outreach_hook",)
 
 
@@ -419,27 +418,27 @@ def lead_payload(person: dict, company: dict | None,
     byte: the full `flatten()` set as `custom_variables`. `channel=
     "LinkedIn"` (WPL2) adds two things on top of the SAME built-in fields —
     `profile_url` from `Attio.value(person, 'linkedin')`, taken VERBATIM,
-    never canonicalised (`profileUrl` is HeyReach's own identity key and a
-    `www.` prefix must survive a push byte-for-byte — canonicalising it here
-    the way `preflight.linkedin_key` does for MEMBERSHIP MATCHING would
-    silently change what actually gets sent), and `"channel": "LinkedIn"` —
-    and REPLACES the custom-variable set with a reduced one: `first_name`
-    and `company_name` read back off this payload's own built-in fields
-    (never re-derived), plus `outreach_hook` from `flatten()` when the
-    person actually has one (`LINKEDIN_CUSTOM_VARS`). HeyReach's copy
-    templating has no use for the other ~25 keys `flatten()` would otherwise
-    send, and a smaller `customUserFields` list is one less thing to drift
-    from what the approved LinkedIn copy actually references.
+    never canonicalised (a `www.` prefix must survive a push byte-for-byte —
+    `01-crm-schema.md` — and canonicalising it here the way
+    `preflight.linkedin_key` does for MEMBERSHIP MATCHING would silently
+    change what actually gets sent), and `"channel": "LinkedIn"` — and
+    REPLACES the custom-variable set with a reduced one: `first_name` and
+    `company_name` read back off this payload's own built-in fields (never
+    re-derived), plus `outreach_hook` from `flatten()` when the person
+    actually has one (`LINKEDIN_CUSTOM_VARS`). The LinkedIn copy has no use
+    for the other ~25 keys `flatten()` would otherwise send, and a smaller
+    set is one less thing to drift from what the approved LinkedIn copy
+    actually references.
 
     `engine` (WPU9): ONE additive nested key, `payload['engine']`, set
     verbatim to whatever dict the caller hands in — never built here. The
-    caller (`Dispatcher.execute`'s push loop) only ever passes one when
-    `channel == "LinkedIn"` AND this person's campaign is on the Unipile
-    provider; every existing Email and HeyReach call site never passes it
-    at all, so `payload['engine']` simply does not exist on their output
-    (the existing payload-shape assertions in `test_dispatch_cap.py` never
-    move). This function has no opinion on what the dict contains — that
-    is `Dispatcher`'s own order-build, using the facts `preflight.judge_lead`
+    caller (`Dispatcher.execute`'s push loop) passes one for every
+    LinkedIn-channel push (the LinkedIn engine's order facts); every Email
+    call site never passes it at all, so `payload['engine']` simply does
+    not exist on their output (the existing payload-shape assertions in
+    `test_dispatch_cap.py` never move). This function has no opinion on
+    what the dict contains — that is `Dispatcher`'s own order-build, using
+    the facts `preflight.judge_lead`
     already carried onto the `Lead` (recipient timezone/state, the
     rendered steps) plus what the judged campaign dict itself carries
     (sender ids, sender first name).
@@ -601,7 +600,7 @@ def use_case_token(campaign_name: str | None) -> str | None:
     history from before the naming convention can't block anything. Legacy
     lane names map through LEGACY_USE_CASE.
 
-    WPL2 (2026-09-16): a name starting with `li/` (a HeyReach campaign,
+    WPL2 (2026-09-16): a name starting with `li/` (a LinkedIn campaign,
     `campaign_reconcile`'s five-token grammar
     `li/<approach>/<level>/<persona>/<note|no-note>`) yields the SECOND
     token — the lane — never the last. `li/podcast/L4/Owner/no-note` and
@@ -769,8 +768,7 @@ class PushHeld(RuntimeError):
 
 class Dispatcher:
     def __init__(self, attio: Attio, provider=None, icp: dict | None = None, *,
-                 instantly=None, linkedin_provider=None,
-                 linkedin_provider_name: str | None = None) -> None:
+                 instantly=None, linkedin_provider=None) -> None:
         self.attio = attio
         # `provider` is the second positional slot (still a client object, as
         # every caller today passes one); `instantly=` is the deprecated
@@ -791,34 +789,17 @@ class Dispatcher:
         # at execute time (the "ICP changed" lever); tests inject their own.
         self.icp = icp
         self._list_id: str | None = None
-        # WPL2 (2026-09-16): the second provider, HeyReach, for whichever
-        # campaign ids `routing["channels"]` marks "LinkedIn". `None` until
-        # either a caller injects one (every test double below does) or
-        # `_ensure_linkedin_provider` builds one lazily — the first time
-        # `execute()` actually sees a LinkedIn campaign id in a routing
-        # table, never on construction. An all-email run's Dispatcher never
-        # touches this attribute again after `__init__`, so it never needs
-        # `HEYREACH_API_KEY` in the environment at all.
+        # WPL2 (2026-09-16): the second provider, the LinkedIn engine
+        # (`LINKEDIN_PROVIDER`, "unipile"), for whichever campaign ids
+        # `routing["channels"]` marks "LinkedIn". `None` until either a
+        # caller injects one (every test double does, and an injected
+        # provider is never overwritten) or `_ensure_linkedin_provider`
+        # builds one lazily — the first time `execute()` actually sees a
+        # LinkedIn campaign id in a routing table, never on construction.
+        # An all-email run's Dispatcher never touches this attribute again
+        # after `__init__`, so it never needs the engine's configuration in
+        # the environment at all.
         self.linkedin_provider = linkedin_provider
-        # WPU9: an explicit override of WHICH LinkedIn provider
-        # `_ensure_linkedin_provider` builds — `None` (the default, and
-        # every existing caller's behaviour) means "ask the routing table
-        # instead" (`routing_linkedin_provider(routing)`, read once at the
-        # top of `execute()` into `self._routing_linkedin_provider`), which
-        # itself defaults to `'heyreach'`. A caller that sets this always
-        # wins over whatever a routing.json says — the same "constructor
-        # override beats the routing file" precedent nothing else in this
-        # class currently needs, because every other per-run fact really is
-        # per-run; which LinkedIn VENDOR a whole Dispatcher instance talks
-        # to is closer to a deployment fact.
-        self.linkedin_provider_name = linkedin_provider_name
-        # Set fresh at the top of every `execute()` call from the routing
-        # table; `_ensure_linkedin_provider` falls back to `'heyreach'`
-        # when neither this nor `linkedin_provider_name` is set (a caller
-        # that builds a Dispatcher and calls `_ensure_linkedin_provider()`
-        # directly, without ever calling `execute()` — no test in this repo
-        # does, but the default must still be safe).
-        self._routing_linkedin_provider: str = "heyreach"
         # `routing["channels"]` for the CURRENT `execute()` call, read by
         # `channel_for`/`provider_for`. Set fresh at the top of every
         # `execute()`, never carried over between calls on the same
@@ -826,10 +807,10 @@ class Dispatcher:
         # answers "Email", the same default `channel_for` itself applies.
         self._channels: dict[str, str] = {}
         # Lazily loaded, once, the first time `_ensure_linkedin_provider`
-        # actually builds a Unipile provider — never on construction, and
-        # never for a `heyreach` run (`heyreach.py` gets its own copy
-        # straight from the vendor, unlike Unipile's engine, which stores
-        # none — see `unipile_provider._attach_copy`'s docstring).
+        # actually builds the LinkedIn provider — never on construction.
+        # The engine stores no copy text of its own (see
+        # `unipile_provider._attach_copy`'s docstring), so this parsed copy
+        # doc is where its step bodies come from.
         self._li_copy_specs: dict | None = None
 
     # ---------------------------------------------------------------- reading
@@ -858,36 +839,25 @@ class Dispatcher:
         """Builds `self.linkedin_provider` the first time it is actually
         needed — the first cid `execute()` finds under `channel_for(cid) ==
         'LinkedIn'` — never on construction. An all-email run calls this
-        zero times, so it never needs `HEYREACH_API_KEY`/`ENGINE_URL` in
-        the environment. A caller-injected provider (every test double, and
-        any real caller that wants to reuse one across calls) is never
-        overwritten.
+        zero times, so it never needs `ENGINE_URL` or any other engine
+        setting in the environment. A caller-injected provider (every test
+        double, and any real caller that wants to reuse one across calls)
+        is never overwritten.
 
-        WPU9: the provider NAME is no longer hard-coded to `'heyreach'` —
-        `self.linkedin_provider_name` (a constructor override) wins when
-        set; otherwise `self._routing_linkedin_provider` (this run's
-        routing-table answer, `routing_linkedin_provider(routing)`, set at
-        the top of `execute()`) decides, defaulting to `'heyreach'` on the
-        exact same terms that function already documents. `SENDING_PROVIDER`
-        is NEVER consulted here — that env var selects the EMAIL provider
-        only; LinkedIn is selected per-run by this name alone.
+        Always `LINKEDIN_PROVIDER` ("unipile", the LinkedIn engine), built
+        with the parsed LinkedIn copy doc (`linkedin_copy=`).
+        `SENDING_PROVIDER` is NEVER consulted here — that env var selects
+        the EMAIL provider only.
         """
         if self.linkedin_provider is None:
-            name = self.linkedin_provider_name or self._routing_linkedin_provider
-            kwargs: dict = {}
-            if name == "unipile":
-                # `HeyReachProvider.__init__` takes no `**kwargs` catch-all
-                # (nor does `InstantlyProvider`/`SmartleadProvider`), so
-                # this extra keyword is only ever passed for the one
-                # provider that declares it.
-                kwargs["linkedin_copy"] = self._linkedin_copy_specs()
             self.linkedin_provider = sending_provider.get(
-                name=name, dry_run=self.attio.dry_run, **kwargs)
+                name=LINKEDIN_PROVIDER, dry_run=self.attio.dry_run,
+                linkedin_copy=self._linkedin_copy_specs())
         return self.linkedin_provider
 
     def _linkedin_copy_specs(self) -> dict:
         """The approved LinkedIn copy doc, parsed once per `Dispatcher` and
-        cached — the Unipile engine's own campaign doc stores no body text
+        cached — the LinkedIn engine's own campaign doc stores no body text
         at all (`unipile_provider._attach_copy`'s docstring), so this is
         the ONLY source `UnipileProvider.campaigns()`/`campaign()` have for
         a step's rendered words (review finding, WPU9: before this wiring
@@ -1020,10 +990,16 @@ class Dispatcher:
                 id_slug = enrollment_id_slug(row_provider)
             except ValueError:
                 # An enrollment row carrying a `provider` value this map
-                # doesn't know (a future provider's history, or a typo)
-                # cannot be read for its campaign id — never a crash over
-                # one row's bookkeeping; its use-case token above is
-                # unaffected.
+                # doesn't know (a retired provider's history, a future
+                # provider, or a typo) cannot be read for its
+                # campaign id — never a crash over one row's bookkeeping;
+                # its use-case token above is unaffected.
+                continue
+            if id_slug is None:
+                # A provider that writes no provider-id column (`unipile`:
+                # the enrollment's campaign_name is its identity) has no
+                # campaign id to record; its use-case token above still
+                # counts.
                 continue
             cid = Attio.value(row, id_slug)
             if cid:
@@ -1042,9 +1018,10 @@ class Dispatcher:
 
         for q in queued:
             if not _email_ok(q.person):
-                # v1 is email-only. LinkedIn-only people are not failures —
-                # they wait for the HeyReach channel and are counted so the
-                # report shows what that channel would unlock.
+                # The segment cards are email-routable people only.
+                # LinkedIn-only people are not failures — they wait for the
+                # LinkedIn channel and are counted so the report shows what
+                # that channel would unlock.
                 if Attio.value(q.person, "linkedin"):
                     waiting_linkedin += 1
                 else:
@@ -1061,7 +1038,7 @@ class Dispatcher:
             "queue_list": LIST_NAME,
             "queued": len(queued),
             "routable_email": sum(s.size for s in segments),
-            "waiting_for_heyreach": waiting_linkedin,
+            "waiting_for_linkedin": waiting_linkedin,
             "unreachable_no_channel": unreachable,
             "segments": [
                 {"key": s.key, "count": s.size, **s.facts,
@@ -1317,11 +1294,6 @@ class Dispatcher:
         # written before WPL2 behaves byte for byte as it always did.
         self._channels = routing_channels(routing)
         person_channels = routing_person_channels(routing)
-        # WPU9: this run's LinkedIn provider name, read once, from the
-        # routing table — `_ensure_linkedin_provider` reads it (falling
-        # back to the constructor override, then 'heyreach') the first time
-        # a LinkedIn cid is actually in play this run.
-        self._routing_linkedin_provider = routing_linkedin_provider(routing)
 
         # Campaign gate: every id judged against ITS OWN channel's provider
         # once, up front, and before any Attio read. The judge carries
@@ -1340,8 +1312,8 @@ class Dispatcher:
         # (an all-email run never makes this call, and never builds
         # `self.linkedin_provider`, at all) and only against the email
         # provider (never the reverse: checking every email cid against
-        # HeyReach too would force-build the LinkedIn provider on every run,
-        # exactly what an all-email run must never do).
+        # the LinkedIn engine too would force-build the LinkedIn provider on
+        # every run, exactly what an all-email run must never do).
         campaign_channel_conflicts: dict[str, str] = {}
         if li_cids:
             self._ensure_linkedin_provider()
@@ -1561,11 +1533,11 @@ class Dispatcher:
         # person belongs to a later batch, whatever else is true of them),
         # and it is the 25-account rule, so it owns the whole stop.
         #
-        # `dispatch:waiting_for_heyreach` and `dispatch:no_channel` keep
+        # `dispatch:waiting_for_linkedin` and `dispatch:no_channel` keep
         # their EXACT pre-WPL2 meanings — a person the run cannot reach on
         # their OWN assigned channel who nonetheless carries a `linkedin`
-        # value is still `waiting_for_heyreach` (they may simply be assigned
-        # to Email this run, or their run has no live LinkedIn campaign at
+        # value is `waiting_for_linkedin` (they may simply be assigned to
+        # Email this run, or their run has no live LinkedIn campaign at
         # all — either way, LinkedIn is a real option for them later);
         # `no_channel` means neither reach exists at all.
         for q in queued:
@@ -1576,7 +1548,7 @@ class Dispatcher:
             elif not _reachable(q.person, ch):
                 if Attio.value(q.person, "linkedin"):
                     _ledger_safe(dispatch_stage.stop, q.record_id,
-                                "dispatch:waiting_for_heyreach")
+                                "dispatch:waiting_for_linkedin")
                 else:
                     _ledger_safe(dispatch_stage.stop, q.record_id, "dispatch:no_channel")
             else:
@@ -1650,8 +1622,8 @@ class Dispatcher:
             blocking_lists = [set(campaigns[c].get("blocking_codes") or []) for c in cids]
             campaign_codes = tuple(sorted(set.intersection(*blocking_lists))) if blocking_lists else ()
 
-            # WPU9: the render-gate facts, ONLY for a LinkedIn lead this
-            # run is routing through the Unipile provider. Review fix: a
+            # WPU9: the render-gate facts, for every LinkedIn lead (the
+            # LinkedIn engine is the only LinkedIn provider). Review fix: a
             # segment's routing row CAN legally name more than one live
             # LinkedIn campaign for one channel (different lanes, or a
             # note/no-note split — the whole reason `assign()`/`_cids_for()`
@@ -1667,7 +1639,7 @@ class Dispatcher:
             # not run, per `preflight.judge_lead`'s own `render_candidates`
             # empty-tuple short-circuit.
             render_candidates = ()
-            if ch == "LinkedIn" and self._routing_linkedin_provider == "unipile" and cids:
+            if ch == "LinkedIn" and cids:
                 candidates = []
                 for c in cids:
                     spec = preflight.spec_from_campaign_steps(campaigns[c].get("steps"))
@@ -1730,7 +1702,8 @@ class Dispatcher:
             # Fleet capacity above and this cap alike: computed from the
             # EMAIL provider only, whatever else is in play this run
             # (11-linkedin-heyreach.md §1). `incoming` must count Email
-            # leads ONLY — HeyReach publishes no workspace cap, so a
+            # leads ONLY — the LinkedIn engine has no workspace lead cap
+            # (`UnipileProvider.lead_cap` is always None), so a
             # LinkedIn lead is never weighed against Smartlead/Instantly's
             # contact ceiling (`preflight.check_leads`'s own docstring).
             # Counting the whole mixed batch here inflated the number
@@ -1739,11 +1712,7 @@ class Dispatcher:
             # fix).
             lead_cap=preflight.fetch_lead_cap(
                 self.provider, incoming=sum(1 for l in leads if l.channel != "LinkedIn")),
-            catch_all_active=catch_all_active, linkedin_active=li_active,
-            # WPU9: which LinkedIn provider this run is routing through —
-            # `judge_lead`'s three new gates (country, no-brace,
-            # note-length) run only when this reads 'unipile'.
-            linkedin_provider_name=self._routing_linkedin_provider)
+            catch_all_active=catch_all_active, linkedin_active=li_active)
         icp = self.icp if self.icp is not None else load_icp()
         verdict = preflight.check_leads(self.provider, leads, icp=icp, gates=gates,
                                         strict=not self.attio.dry_run,
@@ -1825,10 +1794,10 @@ class Dispatcher:
         # LinkedIn push of this run — every person this run is about to
         # push on the LinkedIn channel, in one shot, rather than per
         # person. A no-op when `linkedin_provider` exposes no
-        # `push_suppression` (every Email provider, and HeyReach — see
+        # `push_suppression` (an injected test double, say — see
         # `events.push_suppression`'s own docstring), so calling this
         # unconditionally whenever a LinkedIn push is in play is always
-        # safe, HeyReach included.
+        # safe.
         if used_linkedin:
             li_person_ids = sorted({
                 q.record_id for _, q in batch
@@ -1957,15 +1926,15 @@ class Dispatcher:
                     # platform's rendering names, not Attio slugs, so only the
                     # thing actually pushed can answer whether a variable is
                     # there (`resolve_required`).
-                    # WPU9: the Unipile order's own nested key, built ONLY
-                    # when this person's channel is LinkedIn and THIS
-                    # pick's provider is actually the Unipile one — every
-                    # Email and HeyReach push never computes or passes
-                    # `engine` at all, so their payload shape is exactly
-                    # what it always was (test_dispatch_cap.py's existing
-                    # assertions never move).
+                    # WPU9: the LinkedIn engine order's own nested key,
+                    # built for every LinkedIn-channel push (the engine is
+                    # the only LinkedIn provider) — an Email push never
+                    # computes or passes `engine` at all, so its payload
+                    # shape is exactly what it always was
+                    # (test_dispatch_cap.py's existing assertions never
+                    # move).
                     engine = None
-                    if ch == "LinkedIn" and getattr(provider, "name", None) == "unipile":
+                    if ch == "LinkedIn":
                         engine_lead = leads_by_id.get(q.record_id)
                         if engine_lead is not None:
                             # Review fix (WPU9): `pick` is `assign()`'s own
@@ -2179,8 +2148,8 @@ class Dispatcher:
         # lead into (dry run counts too — `stats["routed"]` is every
         # successful `_enroll_and_push` call, apply or dry), so the go step
         # knows precisely which ids to activate next — and, since WPL2, on
-        # WHICH PROVIDER (`channel_for(cid)`: HeyReach's own `StartCampaign`
-        # for a LinkedIn draft, the email provider's activate otherwise).
+        # WHICH PROVIDER (`channel_for(cid)`: the LinkedIn engine for a
+        # LinkedIn draft, the email provider's activate otherwise).
         # Activation itself is never done here — see
         # `Instantly.update_campaign`'s own never-activate guard and
         # tools/ingest/CLAUDE.md.
@@ -2208,12 +2177,17 @@ class Dispatcher:
         # Provider-neutral write (WP15/WPL2): the enrollment carries the
         # PASSED-IN provider's OWN id column plus a `provider` select, never
         # `instantly_campaign_id` (or `smartlead_campaign_id`) under any
-        # other name — a HeyReach push writes `heyreach_campaign_id` and
-        # `channel: "LinkedIn"`, never touching either email id column, the
-        # same way a Smartlead push never touches Instantly's. `self._history`
-        # reads this same `provider`/`channel` pair back on the next run
-        # (its own "OWN provider, not the run's default" fix).
+        # other name — a Smartlead push never touches Instantly's column.
+        # A LinkedIn engine push (`unipile`) writes NO provider-id column at
+        # all (`enrollment_id_slug` answers None): `provider: "unipile"`,
+        # `channel: "LinkedIn"`, and its `campaign_name` is its identity
+        # (context/process/12-linkedin-engine-prd.md §5.3 row 1).
+        # `self._history` reads this same `provider`/`channel` pair back on
+        # the next run (its own "OWN provider, not the run's default" fix).
+        # An unknown provider name raises ValueError here, before the push,
+        # exactly as it always has.
         name = getattr(provider, "name", "instantly")
+        id_slug = enrollment_id_slug(name)
         created = self.attio.create(ENROLLMENTS, {
             "name": f"{(first + ' ' + last).strip() or 'Unknown'} — {campaign_name or campaign_id}",
             "person": [{"target_object": "people", "target_record_id": q.record_id}],
@@ -2221,7 +2195,7 @@ class Dispatcher:
                              "target_record_id": Attio.record_id(q.company)}]}
                if q.company else {}),
             "campaign_name": campaign_name or campaign_id,
-            enrollment_id_slug(name): campaign_id,
+            **({id_slug: campaign_id} if id_slug is not None else {}),
             "provider": name,
             "enrolled_date": date.today().isoformat(),
             "outcome": "Active",

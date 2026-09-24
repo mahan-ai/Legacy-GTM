@@ -1,8 +1,10 @@
 """
 Event ingress — what happens to a person after we contact them.
 
-Instantly and HeyReach POST here; every event lands on the Attio record. This
-is the half of the system that **closes** what dispatch opens. Without it the
+Instantly and Smartlead POST here; every event lands on the Attio record.
+LinkedIn activity never arrives here: it reaches Attio only through the
+LinkedIn engine's own mirror (tools/linkedin/convex/attio.ts). This is the
+half of the system that **closes** what dispatch opens. Without it the
 enrollment rows written at dispatch stay `Active` forever, screening loses its
 only reliable signal, and we rebuild the 10,118-stuck-row problem at speed —
 that is exactly how the first one happened: nothing was ever subscribed to
@@ -19,16 +21,14 @@ that is exactly how the first one happened: nothing was ever subscribed to
    stale — `COOLDOWN_DAYS` is aliased straight off `account_state.py` (14)
    so the two modules can never disagree.
 2. **Engagement.** A positive signal — `lead_interested`,
-   `lead_meeting_booked`, a `reply_received` whose payload carries a
-   positive sentiment, or HeyReach's own `lead_auto_tagged_positive` / a
-   positive `lead_tag_updated` — freezes the account at
+   `lead_meeting_booked`, or a `reply_received` whose payload carries a
+   positive sentiment — freezes the account at
    `sweep_state = "Engaged"` (never `next_sweep`; a human decides when this
    resumes, not a timer), puts one idempotent Attio task on the person, and
    DMs Luka on Slack or, failing that, records a durable follow-up. One
    shared helper (`_engage`) so this cannot drift between events or
-   providers either. `lead_not_interested` (and HeyReach's
-   `lead_auto_tagged_negative`) stay exactly what they were: the person and
-   the enrollment only, never the company.
+   providers either. `lead_not_interested` stays exactly what it was: the
+   person and the enrollment only, never the company.
 3. **The ledger.** Every event is now a row in a `Ledger` — it arrives, then
    passes or stops with a code from `reasons.EVENT_REASONS`
    (context/process/e2e-tests.md). `handle()` is the single-event path a
@@ -41,13 +41,14 @@ request. The bulk path preloads; the event path never does.
 
 **Idempotent by construction.** Providers retry, and both send duplicates in
 normal operation. Every handler either sets a field to a fixed value (setting
-`last_replied` twice is harmless), dedupes on what a retry actually keeps
-identical (message `content` for HeyReach, or `event_type` + `occurred_at`
-for its four no-note events that never carry a message — real deliveries
-carry no `correlation_id` at all, and `linkedin_activities`' fixed schema has
-no field to persist one even when a fixture supplies it), or reads before
-writing (`create_task`'s open-task check). Counters are read-then-write for
-the same reason.
+`last_replied` twice is harmless), dedupes on the delivery id (the ledger
+row, plus the durable `seen_store` — see `handle`), or reads before writing
+(`create_task`'s open-task check). Counters are read-then-write for the same
+reason.
+
+**HeyReach retired 2026-09-24** (decisions.md 2026-09-24 17:26). A delivery
+with any source other than instantly or smartlead — HeyReach included —
+stops `events:unknown_source`, ledger balanced.
 
 **A bounce blocks the channel, not the human.** `email_bounced` sets
 `email_verification = Invalid`, never `do_not_contact`. Someone with a dead
@@ -78,7 +79,6 @@ from .reasons import EVENT_FLAGS, EVENT_REASONS
 
 PEOPLE = "people"
 ENROLLMENTS = "campaign_enrollments"
-ACTIVITIES = "linkedin_activities"
 COMPANIES = "companies"
 
 # Batch size for `EventSink.preload_sweep_states` — matches `attio._OR_BATCH`
@@ -170,16 +170,6 @@ class EventSink:
             return None
         return self.attio.resolve_by(PEOPLE, "email_addresses", email.strip().lower())
 
-    def person_by_linkedin(self, url: str | None) -> dict | None:
-        """LinkedIn lookups must keep `www.` — every one of the 277 URLs sampled
-        from Attio is stored `https://www.linkedin.com/...`, so canonicalising
-        to a bare host silently misses every time."""
-        if not url:
-            return None
-        from .normalize import clean_linkedin
-        cleaned = clean_linkedin(url)
-        return self.attio.resolve_by(PEOPLE, "linkedin", cleaned) if cleaned else None
-
     def open_enrollment(self, person_id: str, campaign_id: str | None) -> dict | None:
         """The enrollment this event belongs to: same campaign if we can tell,
         otherwise the person's most recent open one."""
@@ -193,7 +183,6 @@ class EventSink:
         if campaign_id:
             exact = [r for r in rows
                      if Attio.value(r, "instantly_campaign_id") == campaign_id
-                     or Attio.value(r, "heyreach_campaign_id") == campaign_id
                      or Attio.value(r, "smartlead_campaign_id") == campaign_id]
             if exact:
                 return exact[0]
@@ -460,8 +449,8 @@ SUPPRESSION_WINDOW_DAYS = account_state.COOLDOWN_DAYS
 # already runs in) means "not installed" — every call site below becomes a
 # silent no-op, never a crash, so a repo with no LinkedIn engine wired up
 # yet behaves exactly as it always has. Kept as an injectable HOOK, not a
-# provider object handed to `apply_event`/`handle_heyreach` directly,
-# because those two functions take NO provider argument BY DESIGN (see
+# provider object handed to `apply_event` directly, because that function
+# takes NO provider argument BY DESIGN (see
 # `apply_event`'s own docstring: an irreversible vendor action must be
 # structurally unreachable from webhook handling) — a push to the engine
 # is not irreversible, but the same discipline that keeps a credential out
@@ -622,7 +611,7 @@ def push_suppression(provider, attio: Attio, person_ids: list[str], *,
     push_suppression` refuses a larger single call outright). A no-op
     returning `{'accepted': 0, ...}` when `provider` has no
     `push_suppression` attribute at all — every EMAIL provider (Instantly,
-    Smartlead) and HeyReach's own `HeyReachProvider` — so calling this
+    Smartlead), or an injected test double — so calling this
     unconditionally, on any provider, is always safe.
 
     There is NO `GET /suppression` anywhere in this contract (see this
@@ -662,9 +651,10 @@ def push_suppression(provider, attio: Attio, person_ids: list[str], *,
 
 def _campaign_completed(sink: EventSink, enrollment: dict | None, company_id: str | None,
                          *, ended_date: date | None = None) -> dict:
-    """Shared by the Instantly and HeyReach `campaign_completed` branches so
-    "close the enrollment, start the cooldown" cannot drift between the two
-    providers. Idempotent by construction: every value is fixed, so a
+    """Shared by the webhook `campaign_completed` branch (`apply_event`) and
+    the completion sweep (`sweep_completed.run`) so "close the enrollment,
+    start the cooldown" cannot drift between the two paths. Idempotent by
+    construction: every value is fixed, so a
     retried webhook re-applies harmlessly and calling this twice for the
     same account produces the identical result both times.
 
@@ -768,9 +758,9 @@ def _campaign_completed(sink: EventSink, enrollment: dict | None, company_id: st
 def _engage(sink: EventSink, person: dict, company_id: str | None,
             enrollment: dict | None, event: str, payload: dict) -> dict:
     """Shared by every branch, on either provider, where a human is now
-    engaged: Instantly's `lead_interested`, `lead_meeting_booked` and a
-    positive `reply_received`; HeyReach's `lead_auto_tagged_positive` and a
-    positive `lead_tag_updated`. One shared helper so the three things a
+    engaged: `lead_interested`, `lead_meeting_booked` and a positive
+    `reply_received` (Instantly's own events, and Smartlead's normalised
+    into the same names). One shared helper so the three things a
     positive reply always does cannot drift between events or providers:
 
       1. freeze the company at Engaged — never `next_sweep`, a human
@@ -899,9 +889,8 @@ def apply_event(sink: EventSink, stage, rid: str, *, name: str,
     written to Attio — it is the ledger's row id upstream of this call, not
     a CRM fact.
 
-    `person` lets a caller that already resolved the record by a non-email
-    key (HeyReach's LinkedIn lookup) skip the email lookup here; every other
-    caller passes `email` and this resolves it.
+    `person` lets a caller that already resolved the record skip the email
+    lookup here; every caller today passes `email` and this resolves it.
     """
     event = name
     payload = raw
@@ -1047,241 +1036,6 @@ def handle_instantly(sink: EventSink, stage, rid: str, payload: dict) -> dict:
                        campaign_id=campaign_id, raw=payload)
 
 
-# ───────────────────────────────────────────────────────────────── heyreach
-
-# `every_message_reply_received` is the reply event we handle. HeyReach also
-# emits `message_reply_received` for the FIRST reply in a thread, so a
-# subscription to both writes the same message twice.
-#
-# Enforced HERE rather than by only registering one webhook: their dashboard
-# lets anyone re-add the other in two clicks, and their API rejects deleting a
-# webhook without a deactivate step whose shape isn't in the public docs. Code
-# is the layer that cannot drift.
-HEYREACH_IGNORED = ("message_reply_received",)
-
-HEYREACH_EVENTS = (
-    "connection_request_sent", "connection_request_accepted", "message_sent",
-    "every_message_reply_received", "inmail_sent", "inmail_reply_received",
-    "campaign_completed", "lead_auto_tagged_positive",
-    "lead_auto_tagged_negative", "lead_tag_updated",
-)
-
-_OUTBOUND = {"connection_request_sent", "message_sent", "inmail_sent"}
-_INBOUND = {"every_message_reply_received", "inmail_reply_received"}
-# An acceptance is a touch, not a reply — the lead said nothing. It used to
-# sit in _INBOUND, which inflated `replies` and stamped `last_replied` on
-# someone who hasn't spoken. It still writes the activity row (direction
-# 'Inbound', since they acted) but carries none of _INBOUND's reply
-# semantics — see the branch below.
-_ACCEPTED = {"connection_request_accepted"}
-
-# The August research doc guessed `lead_auto_tagged_positive`/`_negative` as
-# the auto-tag event names; live-probing HeyReach's CreateWebhook on
-# 2026-09-16 (`tools/ingest/runs/2026-09-16-heyreach-prep.json`) found those
-# two enum strings REJECTED (400, enum-conversion error) and registered the
-# real ones instead — `LEAD_AUTO_TAGGED_INTERESTED` / `_NOT_INTERESTED`
-# (webhook ids 79925/79923, both live) — which is what actually arrives on
-# every delivery now. decisions.md 2026-09-16 18:26(d) is explicit that
-# events.py must accept BOTH spellings, so a delivery is never dropped
-# whichever name HeyReach (or an old fixture) sends. Normalized onto the
-# August spelling at the door, right alongside the UPPERCASE/lowercase
-# normalization above, so every branch below (HEYREACH_EVENTS membership,
-# the elif chain, the `_engage` trigger) only ever sees one name and cannot
-# drift between the two.
-HEYREACH_EVENT_ALIASES = {
-    "lead_auto_tagged_interested": "lead_auto_tagged_positive",
-    "lead_auto_tagged_not_interested": "lead_auto_tagged_negative",
-}
-
-
-def handle_heyreach(sink: EventSink, stage, rid: str, payload: dict) -> dict:
-    # Registered UPPERCASE, documented lowercase — normalize at the door.
-    event = str(_dig(payload, "event_type", "event", "type", default="")).strip().lower()
-    event = HEYREACH_EVENT_ALIASES.get(event, event)
-    if event in HEYREACH_IGNORED:
-        stage.stop(rid, "events:ignored_event",
-                   detail="duplicate of every_message_reply_received")
-        return {"ok": True, "ignored": event, "reason": "duplicate of every_message_reply_received"}
-    if event not in HEYREACH_EVENTS:
-        stage.stop(rid, "events:ignored_event", detail=event or "(blank)")
-        return {"ok": True, "ignored": event}
-
-    profile = _dig(payload, "lead.profile_url", "lead.linkedin_url", "lead.profileUrl")
-    email = _dig(payload, "lead.email_address", "lead.email")
-    campaign_id = str(_dig(payload, "campaign.id", "campaign_id", default="") or "")
-
-    person = sink.person_by_linkedin(profile) or sink.person_by_email(email)
-    if person is None:
-        stage.stop(rid, "events:unknown_person", detail=str(profile or email))
-        return {"ok": True, "unknown_person": profile or email, "event": event}
-
-    if event == "campaign_completed":
-        # design §1.8 row 55: the branch bodies (person values, enrollment
-        # values, engagement, Slack, the Attio task) moved into the shared
-        # apply_event and neither provider owns a copy any more — apply_event
-        # resolves its own enrollment/company off the PERSON we already
-        # found by LinkedIn (or email), does its own touches, and owns the
-        # trailing engagement tail for this path. HeyReach's LinkedIn-shaped
-        # branches below (_OUTBOUND/_INBOUND activity writes, lead_tag_updated,
-        # lead_auto_tagged_positive/negative) were never shared with
-        # Instantly and stay exactly where they are — reaching into them
-        # would be the one way this "pure refactor" could change behaviour.
-        return apply_event(sink, stage, rid, person=person, name="campaign_completed",
-                           email=email, campaign_id=campaign_id or None, raw=payload)
-
-    pid = Attio.record_id(person)
-    enrollment = sink.open_enrollment(pid, campaign_id or None)
-    company_id = sink.company_id(person, enrollment)
-    person_values: dict = {}
-    enroll_values: dict = {}
-    extra: dict = {}
-    activity_id = None
-    positive_tag = False
-
-    if event in _OUTBOUND or event in _INBOUND or event in _ACCEPTED:
-        # Attio has no write API for its native activity timeline, which is
-        # why linkedin_activities exists as a plain object.
-        message = _dig(payload, "recent_messages.0.message", "message", default="")
-        occurred = _dig(payload, "timestamp", "recent_messages.0.creation_time")
-        activity = {
-            "name": f"{event} — {Attio.value(person, 'name') or pid}",
-            "event_type": event,
-            "direction": "Outbound" if event in _OUTBOUND else "Inbound",
-            "content": str(message)[:2000],
-            "linkedin_url": profile or "",
-            "heyreach_campaign": campaign_id,
-            "lead": [{"target_object": PEOPLE, "target_record_id": pid}],
-        }
-        if occurred:
-            activity["occurred_at"] = str(occurred)
-        # A retried webhook must not double-write the same touch. HeyReach's
-        # own `correlation_id` would be the natural dedupe key, but real
-        # deliveries carry no such field (heyreach-notes.md) and
-        # `linkedin_activities`' fixed schema (01-crm-schema.md) has nowhere
-        # to persist one even when a fixture supplies it — so this compares
-        # against what IS persisted and what a byte-identical retry keeps
-        # identical: `content` for a message-bearing event, or
-        # `event_type` + `occurred_at` for the four no-note events
-        # (no-note `connection_request_sent`, and `connection_request_
-        # accepted` on every variant) that never carry a message at all.
-        if not _activity_exists(sink, pid, event, occurred, message):
-            created = sink.attio.create(ACTIVITIES, activity)
-            activity_id = Attio.record_id(created["data"]) if created else None
-
-        if event in _OUTBOUND:
-            # The lifecycle OPENS on the first outbound touch, whichever one
-            # fires first — a lead who is already a 1st-degree connection
-            # never gets a connection_request_sent at all, so this can't
-            # live on that one event alone. Same two facts apply_event's
-            # own email_sent branch writes.
-            person_values["last_contacted"] = _today()
-            if Attio.value(person, "contact_status") in (None, "Not contacted"):
-                person_values["contact_status"] = "In sequence"
-            if enrollment:
-                enroll_values["last_contacted"] = _today()
-                if not Attio.value(enrollment, "first_sent"):
-                    enroll_values["first_sent"] = _today()
-                # No company write here, on purpose: account_state.account_
-                # view() derives 'In sequence' from enrollment recency
-                # (_activity reads last_contacted/first_sent/replied_date/
-                # enrolled_date), so writing first_sent IS how the company
-                # becomes In sequence — a sweep_state write here would fight
-                # the computed state and could overwrite a human's Blocked
-                # marker.
-        elif event in _ACCEPTED:
-            # A touch, not a reply: only recency moves. No last_replied, no
-            # replied_date, no replies bump, no contact_status change — see
-            # _ACCEPTED's own comment above for why.
-            if enrollment:
-                enroll_values["last_contacted"] = _today()
-        else:
-            person_values["last_replied"] = _today()
-            if enrollment:
-                enroll_values["replied_date"] = _today()
-                enroll_values["replies"] = sink._bump(enrollment, "replies")
-
-    elif event == "lead_tag_updated":
-        # The auto-tag arrives as a tag change; the sentiment is in the tag
-        # text. HeyReach classifies reply sentiment itself, so no model here.
-        tags = str(_dig(payload, "tags", "auto_tag", "lead.tags", default="")).lower()
-        positive_tag = "positive" in tags or ("interested" in tags and "not" not in tags)
-        negative_tag = "negative" in tags or "not interested" in tags
-        if positive_tag:
-            person_values["contact_status"] = "Replied - positive"
-            enroll_values["interest_status"] = "Interested"
-        elif negative_tag:
-            person_values["contact_status"] = "Replied - negative"
-            enroll_values["interest_status"] = "Not interested"
-
-    elif event == "lead_auto_tagged_positive":
-        # HeyReach classifies reply sentiment itself — no model needed here.
-        person_values["contact_status"] = "Replied - positive"
-        enroll_values["interest_status"] = "Interested"
-        enroll_values["outcome"] = "Replied - positive"
-
-    elif event == "lead_auto_tagged_negative":
-        # Marks the person/enrollment only — same rule as Instantly's
-        # lead_not_interested; the company is never touched.
-        person_values["contact_status"] = "Replied - negative"
-        enroll_values["interest_status"] = "Not interested"
-        enroll_values["outcome"] = "Replied - negative"
-
-    # campaign_completed is handled by the early return above, via the
-    # shared apply_event — it never reaches this elif chain.
-
-    if event == "lead_auto_tagged_positive" or (event == "lead_tag_updated" and positive_tag):
-        engage = _engage(sink, person, company_id, enrollment, event, payload)
-        extra["engage"] = engage
-        if engage.get("task_skipped_duplicate"):
-            stage.flag(rid, "events:task_not_created", detail="duplicate open task")
-        if not engage.get("slack_sent"):
-            stage.flag(rid, "events:slack_unreachable", detail="notify_slack unreachable or absent")
-            extra["follow_up"] = engage.get("follow_up")
-
-    sink.touch_person(person, person_values)
-    sink.touch_enrollment(enrollment, enroll_values)
-
-    # WPU9 suppression push (G14) — a LinkedIn-side reply or auto-tag is a
-    # potential cross_channel_reply fact for this person's EMAIL channel
-    # suppression, and the connection lifecycle's first outbound touch is
-    # itself worth a fresh push. See `apply_event`'s matching comment.
-    if event in _INBOUND or event in ("lead_auto_tagged_positive", "lead_auto_tagged_negative",
-                                      "lead_tag_updated") or event in _OUTBOUND:
-        extra["suppression_push"] = _push_suppression_for_person(pid)
-
-    stage.pass_on(rid)
-    return {"ok": True, "event": event, "person": pid, "activity": activity_id,
-            "enrollment": Attio.record_id(enrollment) if enrollment else None,
-            "person_values": person_values, "enrollment_values": enroll_values, **extra}
-
-
-def _activity_exists(sink: EventSink, person_id: str, event: str, occurred_at, message) -> bool:
-    """Cheap duplicate check on the last few activities for this person.
-    HeyReach resends on retry and on its own schedule.
-
-    Content is the dedupe key for a message-bearing event. Four of the
-    eight LinkedIn campaigns are the no-note variant (`11-linkedin-
-    heyreach.md` §2), whose `connection_request_sent` carries no message
-    at all, and `connection_request_accepted` never carries one on ANY
-    variant — for those, `message` is always blank, so `event_type` +
-    `occurred_at` is the fallback key: the one pair a byte-identical retry
-    of the same webhook still keeps identical. Bails to `False` (never a
-    false positive) only when NEITHER key is available at all."""
-    message = str(message or "")
-    occurred_at = str(occurred_at or "")
-    if not message and not occurred_at:
-        return False
-    try:
-        rows = sink.attio.query(ACTIVITIES,
-                                {"lead": {"target_record_id": person_id}}, limit=25)
-    except Exception:
-        return False
-    if message:
-        return any(Attio.value(r, "content") == message[:2000] for r in rows)
-    return any(Attio.value(r, "event_type") == event and Attio.value(r, "occurred_at") == occurred_at
-              for r in rows)
-
-
 # ───────────────────────────────────────────────────────────────── smartlead
 
 # FIRST_EMAIL_SENT is never subscribed and never produces an event — it and
@@ -1289,9 +1043,9 @@ def _activity_exists(sink: EventSink, person_id: str, event: str, occurred_at, m
 # `smartlead.py`'s own `SMARTLEAD_IGNORED` already refuses it (WP11), but
 # this tuple and the check below RE-VERIFY the refusal independently, rather
 # than trusting that a sibling module edited by a different package in this
-# same parallel run keeps refusing it correctly — the same defensive posture
-# as `HEYREACH_IGNORED` above, which exists precisely because a dashboard
-# can silently re-subscribe an ignored event in two clicks.
+# same parallel run keeps refusing it correctly — a dashboard can silently
+# re-subscribe an ignored event in two clicks, so code is the layer that
+# cannot drift.
 SMARTLEAD_NEVER = ("FIRST_EMAIL_SENT",)
 
 
@@ -1367,8 +1121,8 @@ def handle(source: str, payload: dict, attio: Attio, *, ledger: Ledger | None = 
     payload).
 
     `event_id` and `headers` are for Smartlead: `X-Request-Id` is a real
-    delivery id and is strictly better than hashing the payload, the way the
-    other two sources still have to. Precedence: an explicit `event_id`
+    delivery id and is strictly better than hashing the payload, the way
+    Instantly still has to. Precedence: an explicit `event_id`
     wins outright; failing that, `X-Request-Id` off `headers` (matched
     case-insensitively); failing that, the original id/timestamp/hash chain
     below runs exactly as it always has — untouched, for every source that
@@ -1493,8 +1247,6 @@ def handle(source: str, payload: dict, attio: Attio, *, ledger: Ledger | None = 
         result = {"ok": True, "duplicate": True, "note": note}
     elif source == "instantly":
         result = handle_instantly(EventSink(attio), stage, rid, payload)
-    elif source == "heyreach":
-        result = handle_heyreach(EventSink(attio), stage, rid, payload)
     elif source == "smartlead":
         result = handle_smartlead(EventSink(attio), stage, rid, payload, headers)
     else:
@@ -1618,10 +1370,11 @@ def _smartlead_signature_present(headers: dict) -> bool:
 
 
 def verify_webhook_request(source: str, headers: dict, raw: bytes) -> bool:
-    """The Lambda's one-line signature gate. Instantly and HeyReach are
-    unchanged and unverified today — gated by the `?k=` shared secret only —
-    so any source outside `VERIFIED_SOURCES` reads True here without
-    touching a vendor module at all.
+    """The Lambda's one-line signature gate. Instantly is unverified today —
+    gated by the `?k=` shared secret only — so any source outside
+    `VERIFIED_SOURCES` (and other than `unipile`, below) reads True here
+    without touching a vendor module at all; an unknown source then stops
+    `events:unknown_source` inside `handle`, never a 401.
 
     For `"smartlead"`: `api_key=""` is deliberate. It defeats
     `SmartleadProvider`'s own `os.environ.get("SMARTLEAD_API_KEY")` fallback
@@ -1778,9 +1531,6 @@ class _FakeEventsAttio:
                           for e in (p.get("values") or {}).get("email_addresses", [])]
                 if value in emails:
                     return p
-            elif attribute == "linkedin":
-                if Attio.value(p, "linkedin") == value:
-                    return p
         return None
 
     def query(self, obj, filter=None, limit=500):
@@ -1791,26 +1541,6 @@ class _FakeEventsAttio:
             cid = ((filter or {}).get("record_id") or {}).get("$eq")
             company = self._companies.get(cid)
             return [company] if company else []
-        if obj == ACTIVITIES:
-            # `_activity_exists`'s real duplicate check: read back whatever
-            # this same fake already recorded via `create()`, reshaped into
-            # Attio's read envelope so `Attio.value(row, 'content'/'event_
-            # type'/'occurred_at')` all work — the no-note fallback key
-            # needs the latter two, not just `content`. Without this every
-            # retry looked like a first delivery — the fake never actually
-            # proved the dedupe it exists to test.
-            pid = ((filter or {}).get("lead") or {}).get("target_record_id")
-            out = []
-            for created_obj, values in self.created:
-                if created_obj != ACTIVITIES:
-                    continue
-                if any(l.get("target_record_id") == pid for l in values.get("lead") or []):
-                    out.append({"values": {
-                        "content": [{"value": values.get("content")}],
-                        "event_type": [{"value": values.get("event_type")}],
-                        "occurred_at": [{"value": values.get("occurred_at")}],
-                    }})
-            return out[:limit]
         return []
 
     def merge(self, obj, rid, values):
@@ -1883,29 +1613,6 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
     enr_b_nocompany = {"id": {"record_id": "enr-b"}, "values": {
         "outcome": [{"value": "Active"}],
     }}
-
-    # WPL4a: the HeyReach LinkedIn lifecycle fixtures (evt-21..29, below).
-    # NOTE: keep the `www.` — `person_by_linkedin` runs `normalize.
-    # clean_linkedin`, and every sampled Attio LinkedIn URL is stored
-    # `https://www.` (see that function's own docstring). Verified this
-    # exact URL round-trips: `clean_linkedin(LI_PROFILE) == LI_PROFILE`.
-    LI_PROFILE = "https://www.linkedin.com/in/li-lead"
-    person_li = {"id": {"record_id": "person-li"}, "values": {
-        "linkedin": [{"value": LI_PROFILE}],
-        "name": [{"full_name": "Li Lead"}],
-        "company": [{"target_record_id": "co-li"}],
-    }}
-    enr_li = {"id": {"record_id": "enr-li"}, "values": {
-        "outcome": [{"value": "Active"}],
-        "company": [{"target_record_id": "co-enr-li"}],
-        "campaign_name": [{"value": "li/podcast/L4/Owner/no-note"}],
-        "heyreach_campaign_id": [{"value": "900001"}],
-        "channel": [{"value": "LinkedIn"}],
-        # deliberately NO first_sent — the lifecycle hasn't opened yet.
-    }}
-    _check("LI_PROFILE fixture actually resolves via person_by_linkedin (keeps the `www.`)",
-           EventSink(_FakeEventsAttio(people=[person_li])).person_by_linkedin(LI_PROFILE)
-           is person_li, failures)
 
     # ---- company_id: enrollment first, then person, else None (A2) ----
     print("company_id")
@@ -2226,9 +1933,8 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
     print("ledgered integration (handle, one shared ledger)")
     fake = _FakeEventsAttio(
         dry_run=False,
-        people=[person_a, person_b, person_c, person_li],
-        enrollments_by_person={"person-a": [enr_a], "person-b": [enr_b_nocompany], "person-c": [],
-                               "person-li": [enr_li]},
+        people=[person_a, person_b, person_c],
+        enrollments_by_person={"person-a": [enr_a], "person-b": [enr_b_nocompany], "person-c": []},
         existing_tasks={"person-c": [
             {"content": "lead_meeting_booked: Cy Fox — review and reply", "is_completed": False}]},
     )
@@ -2244,11 +1950,7 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
 
     run("carrier-pigeon", {"id": "evt-1"})
     run("instantly", {"id": "evt-2", "event_type": "some_bogus_event", "lead_email": "a@x.com"})
-    run("heyreach", {"id": "evt-3", "event_type": "message_reply_received"})
-    run("heyreach", {"id": "evt-3b", "event_type": "some_other_bogus"})
     run("instantly", {"id": "evt-4", "event_type": "email_sent", "lead_email": "ghost@nowhere.com"})
-    run("heyreach", {"id": "evt-5", "event_type": "message_sent",
-                     "lead": {"profile_url": "https://www.linkedin.com/in/ghost"}})
     r_sent = run("instantly", {"id": "evt-6", "event_type": "email_sent",
                                "lead_email": "a@x.com", "campaign_id": "camp-1"})
     run("instantly", {"id": "evt-7", "event_type": "email_bounced", "lead_email": "a@x.com"})
@@ -2279,263 +1981,26 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
                       "lead_email": "a@x.com", "campaign_id": "camp-1"})
     cooling_merges_1 = [m for m in fake.merged if m[0] == "companies" and m[1] == "co-enr-a"
                         and m[2].get("sweep_state") == "Cooling"]
-    run("heyreach", {"id": "evt-14", "event_type": "campaign_completed",
-                     "lead": {"email_address": "a@x.com"}})
-    cooling_merges_2 = [m for m in fake.merged if m[0] == "companies" and m[1] == "co-enr-a"
-                        and m[2].get("sweep_state") == "Cooling"]
     _check("campaign_completed set the account Cooling with next_sweep = today + 14",
            len(cooling_merges_1) == 1
            and cooling_merges_1[0][2] == {"sweep_state": "Cooling", "next_sweep": expected_next_sweep},
            failures)
-    _check("Instantly and HeyReach campaign_completed cannot drift: identical values both times",
-           len(cooling_merges_2) == 2 and cooling_merges_2[0][2] == cooling_merges_2[1][2], failures)
 
     run("instantly", {"id": "evt-15", "event_type": "campaign_completed", "lead_email": "b@x.com"})
 
-    company_merges_before_hr_positive = company_merge_count()
-    run("heyreach", {"id": "evt-16", "event_type": "lead_auto_tagged_positive",
-                     "lead": {"email_address": "a@x.com"}})
-    _check("HeyReach lead_auto_tagged_positive is an engagement (company merged)",
-           company_merge_count() > company_merges_before_hr_positive, failures)
-    run("heyreach", {"id": "evt-17", "event_type": "lead_tag_updated",
-                     "lead": {"email_address": "a@x.com"}, "tags": "Interested"})
-
-    company_merges_before_hr_negative = company_merge_count()
-    run("heyreach", {"id": "evt-18", "event_type": "lead_tag_updated",
-                     "lead": {"email_address": "a@x.com"}, "tags": "Not Interested"})
-    run("heyreach", {"id": "evt-19", "event_type": "lead_auto_tagged_negative",
-                     "lead": {"email_address": "a@x.com"}})
-    _check("negative HeyReach tags never touch the company",
-           company_merge_count() == company_merges_before_hr_negative, failures)
-
-    run("heyreach", {"id": "evt-20", "event_type": "connection_request_sent",
-                     "lead": {"email_address": "a@x.com"}, "message": "hi"})
-
-    # ---- WPL4a: the HeyReach LinkedIn lifecycle (evt-21..29) ----
-    # Same shared `fake`/`led` as evt-1..20 above — one continuous ledger,
-    # person-li/enr-li registered in `fake`'s construction.
-    print("HeyReach LinkedIn lifecycle: connection_request_sent/accepted, message_sent, "
-          "every_message_reply_received, auto-tags, campaign_completed")
-
-    def li_activities():
-        return [c for c in fake.created if c[0] == ACTIVITIES]
-
-    def co_enr_li_merges():
-        return [m for m in fake.merged if m[0] == "companies" and m[1] == "co-enr-li"]
-
-    # evt-21: connection_request_sent OPENS the lifecycle — enr_li was built
-    # with no first_sent at all.
-    co_enr_li_merges_before_21 = len(co_enr_li_merges())
-    r21 = run("heyreach", {"id": "evt-21", "event_type": "connection_request_sent",
-                           "correlation_id": "cor-21", "timestamp": "2026-09-16T10:00:00Z",
-                           "lead": {"profile_url": LI_PROFILE}, "campaign": {"id": 900001},
-                           "message": "Hi Li, let's connect!",
-                           "recent_messages": [{"message": "Hi Li, let's connect!",
-                                                "creation_time": "2026-09-16T10:00:00Z",
-                                                "is_reply": False}]})
-    _check("evt-21: connection_request_sent sets enrollment.first_sent",
-           r21["enrollment_values"].get("first_sent") == _today(), failures)
-    _check("evt-21: connection_request_sent sets enrollment.last_contacted",
-           r21["enrollment_values"].get("last_contacted") == _today(), failures)
-    _check("evt-21: person.contact_status -> In sequence",
-           r21["person_values"].get("contact_status") == "In sequence", failures)
-    outbound_900001 = [c for c in li_activities()
-                       if c[1].get("direction") == "Outbound" and c[1].get("heyreach_campaign")
-                       == "900001"]
-    _check("evt-21: exactly one Outbound linkedin_activities row created for campaign 900001",
-           len(outbound_900001) == 1, failures)
-    _check("evt-21: zero company merges for co-enr-li on this row",
-           len(co_enr_li_merges()) == co_enr_li_merges_before_21, failures)
-
-    # evt-22: a byte-identical retry of evt-21 — only the ledger row id
-    # differs, proving `_activity_exists`' content dedupe rather than the
-    # ledger's own duplicate-id guard (which never even sees this row as a
-    # retry, since its id is different).
-    activities_after_21 = len(li_activities())
-    r22 = run("heyreach", {"id": "evt-22", "event_type": "connection_request_sent",
-                           "correlation_id": "cor-21", "timestamp": "2026-09-16T10:00:00Z",
-                           "lead": {"profile_url": LI_PROFILE}, "campaign": {"id": 900001},
-                           "message": "Hi Li, let's connect!",
-                           "recent_messages": [{"message": "Hi Li, let's connect!",
-                                                "creation_time": "2026-09-16T10:00:00Z",
-                                                "is_reply": False}]})
-    _check("evt-22: a byte-identical retry creates no second linkedin_activities row "
-           "(correlation/content dedupe)",
-           len(li_activities()) == activities_after_21, failures)
-
-    # The `if not Attio.value(enrollment, 'first_sent')` guard itself can't be
-    # proven against this SAME fake enrollment: `_FakeEventsAttio.merge()`
-    # records the write but never mutates `enr_li`, so a second call against
-    # it always reads no first_sent regardless of the guard actually firing.
-    # Simulate the "already sent" state for real: a fresh enrollment fixture
-    # that already carries first_sent, through its own fake and ledger.
-    enr_li_sent = {"id": {"record_id": "enr-li"}, "values": dict(
-        enr_li["values"], first_sent=[{"value": "2026-09-01"}])}
-    fake_li_sent = _FakeEventsAttio(dry_run=False, people=[person_li],
-                                    enrollments_by_person={"person-li": [enr_li_sent]})
-    r22_guard = handle(
-        "heyreach",
-        {"id": "evt-22-guard", "event_type": "connection_request_sent",
-         "correlation_id": "cor-22-guard", "timestamp": "2026-09-16T10:01:00Z",
-         "lead": {"profile_url": LI_PROFILE}, "campaign": {"id": 900001},
-         "message": "a second, different note",
-         "recent_messages": [{"message": "a second, different note",
-                              "creation_time": "2026-09-16T10:01:00Z"}]},
-        fake_li_sent,
-        ledger=Ledger("ingest", vocabulary=EVENT_REASONS, flag_vocabulary=EVENT_FLAGS))
-    _check("evt-22: first_sent is never written a second time once already set "
-           "(the `if not Attio.value(...)` guard)",
-           "first_sent" not in r22_guard["enrollment_values"], failures)
-
-    # evt-23: connection_request_accepted is a touch, not a reply.
-    inbound_before_23 = len([c for c in li_activities() if c[1].get("direction") == "Inbound"])
-    r23 = run("heyreach", {"id": "evt-23", "event_type": "connection_request_accepted",
-                           "correlation_id": "cor-23", "timestamp": "2026-09-16T10:10:00Z",
-                           "lead": {"profile_url": LI_PROFILE}, "campaign": {"id": 900001},
-                           "recent_messages": [{"message": "",
-                                                "creation_time": "2026-09-16T10:10:00Z"}]})
-    _check("evt-23: connection_request_accepted writes one Inbound activity row",
-           len([c for c in li_activities() if c[1].get("direction") == "Inbound"])
-           == inbound_before_23 + 1, failures)
-    _check("evt-23: enrollment.last_contacted set",
-           r23["enrollment_values"].get("last_contacted") == _today(), failures)
-    _check("evt-23: an acceptance never sets person.last_replied",
-           "last_replied" not in r23["person_values"], failures)
-    _check("evt-23: an acceptance never bumps enrollment.replies",
-           "replies" not in r23["enrollment_values"], failures)
-    _check("evt-23: an acceptance never sets enrollment.replied_date",
-           "replied_date" not in r23["enrollment_values"], failures)
-
-    # evt-24: message_sent against a person whose enrollment has no
-    # first_sent — the already-connected path opens the lifecycle too.
-    r24 = run("heyreach", {"id": "evt-24", "event_type": "message_sent",
-                           "correlation_id": "cor-24", "timestamp": "2026-09-16T10:15:00Z",
-                           "lead": {"profile_url": LI_PROFILE}, "campaign": {"id": 900001},
-                           "message": "Thanks for connecting! Quick question about your properties.",
-                           "recent_messages": [
-                               {"message": "Thanks for connecting! Quick question about your "
-                                           "properties.",
-                                "creation_time": "2026-09-16T10:15:00Z"}]})
-    _check("evt-24: message_sent opens the lifecycle too (the already-connected path)",
-           r24["enrollment_values"].get("first_sent") == _today(), failures)
-
-    # evt-25: every_message_reply_received is a genuine reply.
-    r25 = run("heyreach", {"id": "evt-25", "event_type": "every_message_reply_received",
-                           "correlation_id": "cor-25", "timestamp": "2026-09-16T10:20:00Z",
-                           "lead": {"profile_url": LI_PROFILE}, "campaign": {"id": 900001},
-                           "message": "Sure, happy to chat next week!",
-                           "recent_messages": [{"message": "Sure, happy to chat next week!",
-                                                "creation_time": "2026-09-16T10:20:00Z",
-                                                "is_reply": True}]})
-    _check("evt-25: every_message_reply_received writes one Inbound activity row",
-           any(c[1].get("direction") == "Inbound"
-               and c[1].get("content") == "Sure, happy to chat next week!"
-               for c in li_activities()), failures)
-    _check("evt-25: person.last_replied set",
-           r25["person_values"].get("last_replied") == _today(), failures)
-    _check("evt-25: enrollment.replied_date set",
-           r25["enrollment_values"].get("replied_date") == _today(), failures)
-    _check("evt-25: enrollment.replies bumped to 1",
-           r25["enrollment_values"].get("replies") == 1, failures)
-
-    # evt-26: lead_auto_tagged_positive — already-correct branch, new fixture.
-    tasks_before_26 = len([r for r in fake.requests if r[0] == "POST" and r[1] == "/tasks"])
-    follow_ups_before_26 = len(follow_ups)
-    run("heyreach", {"id": "evt-26", "event_type": "lead_auto_tagged_positive",
-                     "correlation_id": "cor-26", "timestamp": "2026-09-16T10:25:00Z",
-                     "lead": {"profile_url": LI_PROFILE}, "campaign": {"id": 900001}})
-    _check("evt-26: lead_auto_tagged_positive merges co-enr-li to Engaged",
-           any(m[2] == {"sweep_state": "Engaged"} for m in co_enr_li_merges()), failures)
-    _check("evt-26: one POST /tasks created",
-           len([r for r in fake.requests if r[0] == "POST" and r[1] == "/tasks"])
-           == tasks_before_26 + 1, failures)
-    _check("evt-26: a follow_up was recorded for the unreachable Slack DM",
-           len(follow_ups) > follow_ups_before_26, failures)
-
-    # evt-27: lead_auto_tagged_negative — person/enrollment only.
-    co_enr_li_merges_before_27 = len(co_enr_li_merges())
-    r27 = run("heyreach", {"id": "evt-27", "event_type": "lead_auto_tagged_negative",
-                           "correlation_id": "cor-27", "timestamp": "2026-09-16T10:30:00Z",
-                           "lead": {"profile_url": LI_PROFILE}, "campaign": {"id": 900001}})
-    _check("evt-27: lead_auto_tagged_negative sets interest_status Not interested",
-           r27["enrollment_values"].get("interest_status") == "Not interested", failures)
-    _check("evt-27: zero further company merges",
-           len(co_enr_li_merges()) == co_enr_li_merges_before_27, failures)
-
-    # evt-28: campaign_completed — close + 14-day cooldown, shared helper.
-    r28 = run("heyreach", {"id": "evt-28", "event_type": "campaign_completed",
-                           "correlation_id": "cor-28", "timestamp": "2026-09-16T10:35:00Z",
-                           "lead": {"profile_url": LI_PROFILE}, "campaign": {"id": 900001}})
-    _check("evt-28: campaign_completed closes the enrollment",
-           r28["enrollment_values"] == {"outcome": "Completed - no reply", "ended_date": _today()},
-           failures)
-    _check("evt-28: campaign_completed merges co-enr-li to Cooling with the 14-day next_sweep",
-           any(m[2] == {"sweep_state": "Cooling", "next_sweep": expected_next_sweep}
-               for m in co_enr_li_merges()), failures)
-
-    # evt-29: a real HeyReach event this repo does not handle.
-    run("heyreach", {"id": "evt-29", "event_type": "follow_sent"})
-
-    # evt-30/31: a NO-NOTE connection_request_sent retried byte-for-byte.
-    # Four of the eight LinkedIn campaigns are the no-note variant
-    # (11-linkedin-heyreach.md §2) — its connection_request_sent carries no
-    # message at all, so `_activity_exists`'s content match can never see
-    # it; this is the case evt-21/22's message-bearing retry never proved.
-    def outbound_for(cid: str):
-        return [c for c in li_activities()
-                if c[1].get("direction") == "Outbound" and c[1].get("heyreach_campaign") == cid]
-
-    run("heyreach", {"id": "evt-30", "event_type": "connection_request_sent",
-                     "correlation_id": "cor-30", "timestamp": "2026-09-16T11:00:00Z",
-                     "lead": {"profile_url": LI_PROFILE}, "campaign": {"id": 900002}})
-    _check("evt-30: no-note connection_request_sent still writes one Outbound row",
-           len(outbound_for("900002")) == 1, failures)
-    run("heyreach", {"id": "evt-31", "event_type": "connection_request_sent",
-                     "correlation_id": "cor-31", "timestamp": "2026-09-16T11:00:00Z",
-                     "lead": {"profile_url": LI_PROFILE}, "campaign": {"id": 900002}})
-    _check("evt-31: a byte-identical no-note retry creates no second row "
-           "(event_type+occurred_at dedupe, since content dedupe cannot see a blank message)",
-           len(outbound_for("900002")) == 1, failures)
-
-    # evt-32/33: connection_request_accepted NEVER carries a message, on any
-    # variant — same fallback key, a fresh campaign id to isolate the count
-    # from evt-23's own acceptance.
-    def inbound_for(cid: str):
-        return [c for c in li_activities()
-                if c[1].get("direction") == "Inbound" and c[1].get("heyreach_campaign") == cid]
-
-    run("heyreach", {"id": "evt-32", "event_type": "connection_request_accepted",
-                     "correlation_id": "cor-32", "timestamp": "2026-09-16T11:10:00Z",
-                     "lead": {"profile_url": LI_PROFILE}, "campaign": {"id": 900003}})
-    _check("evt-32: connection_request_accepted writes one Inbound row",
-           len(inbound_for("900003")) == 1, failures)
-    run("heyreach", {"id": "evt-33", "event_type": "connection_request_accepted",
-                     "correlation_id": "cor-33", "timestamp": "2026-09-16T11:10:00Z",
-                     "lead": {"profile_url": LI_PROFILE}, "campaign": {"id": 900003}})
-    _check("evt-33: a byte-identical acceptance retry creates no second row",
-           len(inbound_for("900003")) == 1, failures)
-
-    # evt-34/35: HeyReach's REAL registered enum names (webhook ids
-    # 79925/79923, tools/ingest/runs/2026-09-16-heyreach-prep.json) — not
-    # the August-guessed lead_auto_tagged_positive/negative spelling —
-    # must land on the exact same branch.
-    company_merges_before_34 = company_merge_count()
-    r34 = run("heyreach", {"id": "evt-34", "event_type": "LEAD_AUTO_TAGGED_INTERESTED",
-                          "lead": {"email_address": "a@x.com"}})
-    _check("evt-34: the real 'LEAD_AUTO_TAGGED_INTERESTED' enum name is accepted, "
-           "not dropped as events:ignored_event",
-           "ignored" not in r34 and r34.get("event") == "lead_auto_tagged_positive", failures)
-    _check("evt-34: LEAD_AUTO_TAGGED_INTERESTED is an engagement (company merged), "
-           "same as lead_auto_tagged_positive",
-           company_merge_count() > company_merges_before_34, failures)
-
-    company_merges_before_35 = company_merge_count()
-    r35 = run("heyreach", {"id": "evt-35", "event_type": "LEAD_AUTO_TAGGED_NOT_INTERESTED",
-                           "lead": {"email_address": "a@x.com"}})
-    _check("evt-35: the real 'LEAD_AUTO_TAGGED_NOT_INTERESTED' enum name is accepted",
-           r35["enrollment_values"].get("interest_status") == "Not interested", failures)
-    _check("evt-35: negative auto-tag never touches the company",
-           company_merge_count() == company_merges_before_35, failures)
+    # HeyReach retired 2026-09-24 (decisions.md 2026-09-24 17:26): a delivery
+    # with source 'heyreach' is now an unknown source like any other — it
+    # arrives, stops `events:unknown_source`, writes nothing, and the ledger
+    # still balances (checked below, with every other row of this run).
+    merges_before_retired = len(fake.merged)
+    created_before_retired = len(fake.created)
+    r_retired = run("heyreach", {"id": "evt-retired-heyreach", "event_type": "message_sent",
+                                 "lead": {"email_address": "a@x.com"}})
+    _check("source 'heyreach' is no longer handled: ok False, names the unknown source",
+           r_retired.get("ok") is False and "heyreach" in (r_retired.get("error") or ""), failures)
+    _check("source 'heyreach' writes nothing to Attio",
+           len(fake.merged) == merges_before_retired
+           and len(fake.created) == created_before_retired, failures)
 
     _check("the events stage balances across the whole fixture run", led.balanced(), failures)
     events_stage = led.to_dict()[0]
@@ -2546,14 +2011,12 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
 
     _check("unknown source -> events:unknown_source",
            reasons_by_id.get("evt-1") == "events:unknown_source", failures)
+    _check("retired source 'heyreach' -> events:unknown_source",
+           reasons_by_id.get("evt-retired-heyreach") == "events:unknown_source", failures)
     _check("unrecognised Instantly event -> events:ignored_event",
            reasons_by_id.get("evt-2") == "events:ignored_event", failures)
-    _check("HeyReach's duplicate reply event -> events:ignored_event",
-           reasons_by_id.get("evt-3") == "events:ignored_event", failures)
     _check("unknown Instantly person -> events:unknown_person",
            reasons_by_id.get("evt-4") == "events:unknown_person", failures)
-    _check("unknown HeyReach person -> events:unknown_person",
-           reasons_by_id.get("evt-5") == "events:unknown_person", failures)
     _check("email_sent passes", "evt-6" not in reasons_by_id, failures)
     _check("email_sent last_contacted set",
            r_sent["person_values"].get("last_contacted") == _today(), failures)
@@ -2565,18 +2028,15 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
            "events:slack_unreachable" in flags_by_id.get("evt-9", []), failures)
     _check("a follow_up was recorded for the unreachable Slack DM",
            len(follow_ups) > 0, failures)
-    _check("evt-26: flagged events:slack_unreachable (no Slack notifier installed)",
-           "events:slack_unreachable" in flags_by_id.get("evt-26", []), failures)
-    _check("evt-29 (follow_sent, a real HeyReach event we don't handle) -> events:ignored_event",
-           reasons_by_id.get("evt-29") == "events:ignored_event", failures)
 
-    # ---- verify_webhook_request / webhook_auth_flag: HeyReach is never a
-    # verified source, outside the ledgered run above ----
-    print("verify_webhook_request / webhook_auth_flag: heyreach is token-only, always")
-    _check("a stray Smartlead-shaped signature header never turns HeyReach into a verified source",
-           verify_webhook_request("heyreach", {"x-smartlead-signature": "sha256=deadbeef"}, b"{}")
-           is True, failures)
-    _check("heyreach never gets an auth-mode flag — it's not in VERIFIED_SOURCES",
+    # ---- a retired source at the Lambda's gate: /webhook/heyreach passes the
+    # signature gate (not a verified source) and so answers 200 with
+    # events:unknown_source from `handle` above — never a 401 ----
+    print("verify_webhook_request / webhook_auth_flag: retired source heyreach")
+    _check("source 'heyreach' passes the signature gate, so the Lambda reaches handle() "
+           "(200, events:unknown_source) rather than a 401",
+           verify_webhook_request("heyreach", {}, b"{}") is True, failures)
+    _check("source 'heyreach' gets no auth-mode flag — it's not in VERIFIED_SOURCES",
            webhook_auth_flag("heyreach", {}) is None, failures)
 
     # ---- handle_batch: one ledger, one report, follow_ups aggregated ----
@@ -3004,7 +2464,7 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
     for banned in _forbidden_calls:
         _check(f"events.py's own source never calls {banned}", banned not in own_source, failures)
 
-    # ---- 18. every pre-existing Instantly/HeyReach check stays green ----
+    # ---- 18. every pre-existing Instantly check stays green ----
     # Proven by this same selftest() run re-executing every check above this
     # WP14 section, unchanged — the refactor's own regression lock.
 

@@ -9,7 +9,7 @@ address, not a wish expressed by a human. They also carry
 The distinction matters operationally, not just semantically:
 
   * A bounce should block the **email channel**, not the person. 150 of the 164
-    blocked have LinkedIn URLs and are reachable on HeyReach today.
+    blocked have LinkedIn URLs and are reachable on LinkedIn.
   * If a verifiable address turns up later, the person should become contactable
     again automatically. A `do_not_contact` flag would have to be cleared by
     hand, and nobody would ever know to do it.

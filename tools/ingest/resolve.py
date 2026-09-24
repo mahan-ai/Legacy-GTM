@@ -2,7 +2,7 @@
 Station 2 — Match.
 
 One resolver, two callers: the bulk CSV path and the event path (Instantly and
-HeyReach webhooks). If these ever diverge into two implementations they will
+Smartlead webhooks). If these ever diverge into two implementations they will
 drift, and the drift shows up as duplicate people nobody notices for months.
 
 **People resolve in cascade order, first hit wins:**

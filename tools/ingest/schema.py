@@ -107,7 +107,9 @@ DESIRED: dict[str, list[dict]] = {
     # pre-existing `campaign_name`, `instantly_campaign_id`, `instantly_lead_id`,
     # `sending_inbox` and `heyreach_campaign_id` attributes on this object are
     # deliberately absent from DESIRED and stay exactly as they are; Instantly
-    # history keeps reading from them untouched.
+    # history keeps reading from them untouched. `heyreach_campaign_id` is a
+    # legacy column: HeyReach retired 2026-09-24 (decisions.md 2026-09-24
+    # 17:26), nothing writes it, and only `sweep_completed.py` still reads it.
     "campaign_enrollments": [
         {
             "api_slug": "smartlead_campaign_id",
@@ -137,10 +139,18 @@ DESIRED: dict[str, list[dict]] = {
             "description": "Sequence lifecycle outcome for this enrollment.",
         },
         {
+            # Existing attribute, same create-only posture as `outcome` above:
+            # apply only adds an option that is missing. `unipile` is the
+            # LinkedIn engine (Unipile + Convex, tools/linkedin/, provider
+            # unipile), declared 2026-09-24; dispatch writes it on every
+            # LinkedIn enrollment (12-linkedin-engine-prd.md §5.3). The
+            # retired LinkedIn vendor's option (see the comment above this
+            # object) is no longer declared, and is never deleted or
+            # archived — rows already carrying it keep it.
             "api_slug": "provider",
             "title": "Provider",
             "type": "select",
-            "options": ["instantly", "smartlead", "heyreach"],  # lowercase on purpose, per the design doc
+            "options": ["instantly", "smartlead", "unipile"],  # lowercase on purpose, per the design doc
             "description": "Which sending provider this enrollment lives on, written by dispatch.",
         },
     ],

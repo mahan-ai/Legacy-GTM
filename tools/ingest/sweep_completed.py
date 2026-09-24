@@ -23,13 +23,8 @@ SendingProvider" is now ONE PER ERA, never one shared client for every id.
 A Smartlead numeric id and an Instantly hash id are never valid keys into
 the other vendor's API — `_build_slug_providers`/`_resolve_campaigns` route
 each id to the client for the column it actually came from
-(`_SLUG_PROVIDER_NAME`). This was written when HeyReach had no
-`SendingProvider` at all, so its column honestly stopped every row at
-`sweep:campaign_unknown`. WPL4 unit D (below) replaces that with something
-stronger for LinkedIn specifically: not "no client yet", but "no client
-EVER, by design" — a LinkedIn row's close never depends on resolving a
-campaign, whether or not `heyreach.py`'s `HeyReachProvider` exists or is
-ready.
+(`_SLUG_PROVIDER_NAME`). Only the two email columns have a client; a
+LinkedIn row's close never depends on resolving a campaign at all (below).
 
 Never invent a default sequence duration. A campaign we cannot read stops
 its rows at `sweep:campaign_unknown` — it does not fall back to the day-8
@@ -37,23 +32,27 @@ figure the podcast/mentorship lanes happen to use; a 1-step sales campaign
 (duration 0) and a 3-step podcast campaign (duration 8) must both close on
 their own numbers.
 
-WPL4 unit D: LinkedIn stragglers, a fixed 21-day horizon, no campaign read.
-A LinkedIn enrollment normally closes on HeyReach's own `campaign_completed`
-webhook (`events.handle_heyreach` -> `apply_event` -> `_campaign_completed`),
-which is why a row the event already closed stops here at `sweep:not_active`
-— this sweep never re-closes it. This sweep is the straggler net for the two
-cases the event never fires for: a connection request that was never
-accepted (no acceptance, no messages, no completion — the lead just goes
-quiet) and a campaign that finishes without ever POSTing the event. Unlike
-every email row, a LinkedIn row's duration is NOT its campaign's own step
-delays: HeyReach's sequence is a branching tree (`conditionalNode`/
-`unconditionalNode`, `context/research/heyreach-api-2026-09-16.md` §6), not
-this module's flat `Step` tuple, and a lead who never accepts the request
-never reaches messages 1–3 at all — there is no single "this campaign takes
-N days" number to read. So a LinkedIn row's close is judged on a fixed
-21-day horizon from `first_sent` alone (`LINKEDIN_HORIZON_DAYS`), never on a
-resolved campaign's steps, and `_resolve_campaigns` never spends a call
-reading one.
+LinkedIn stragglers: a fixed 21-day horizon, no campaign read. The LinkedIn
+path is the LinkedIn engine (Unipile + Convex, `tools/linkedin/`, provider
+`unipile`), and an engine enrollment normally closes through the engine's
+own Attio mirror, which writes `outcome = Completed - no reply` itself
+(`context/process/12-linkedin-engine-prd.md` §5.3). A row that mirror
+already closed stops here at `sweep:not_active` — this sweep never
+re-closes it. This sweep is only the straggler net for a LinkedIn row still
+`Active` past the horizon. A LinkedIn row's duration is NOT a campaign's own
+step delays: the connection request's acceptance gates every message after
+it, and a lead who never accepts never reaches them, so there is no single
+"this campaign takes N days" number to read. A LinkedIn row's close is
+therefore judged on a fixed 21-day horizon from `first_sent` alone
+(`LINKEDIN_HORIZON_DAYS`), never on a resolved campaign's steps, and
+`_resolve_campaigns` never spends a call reading one.
+
+HeyReach retired 2026-09-24 (decisions.md 2026-09-24 17:26). Its
+`heyreach_campaign_id` column is still READ here as a legacy marker, and
+only here: historical LinkedIn rows written before the `channel` field
+existed carry that column and no channel value, and they must still close
+on the horizon (`is_linkedin`). No provider exists for that column and none
+is ever built or asked (`_SLUG_PROVIDER_NAME`, `_resolve_campaigns`).
 """
 from __future__ import annotations
 
@@ -78,32 +77,40 @@ from .reasons import SWEEP_FLAGS, SWEEP_REASONS
 # window, then a 14-day cooldown").
 REPLY_WINDOW_DAYS = account_state.REPLY_WINDOW_DAYS
 
-# WPL4 unit D. LinkedIn has no per-campaign duration to read (module
-# docstring, above) — every LinkedIn row closes on the SAME fixed horizon
-# from `first_sent`, never on a resolved campaign's own steps.
+# LinkedIn has no per-campaign duration to read (module docstring, above) —
+# every LinkedIn row closes on the SAME fixed horizon from `first_sent`,
+# never on a resolved campaign's own steps.
 LINKEDIN_CHANNEL = "LinkedIn"
-LINKEDIN_HORIZON_DAYS = 21   # decisions.md / 11-linkedin-heyreach.md §1: request + 3 + 7 +
-                             # the 7-day reply window. Also HeyReach's own connection-request
-                             # withdrawal window (research §6, `toBeWithdrawnAfterDays: 21`),
-                             # so a still-pending request is never closed before HeyReach
-                             # itself gives up on it.
+LINKEDIN_HORIZON_DAYS = 21   # The engine's own withdrawal age for an unaccepted invitation
+                             # (`withdraw_after_days: 21`, 12-linkedin-engine-prd.md §5.1),
+                             # so a still-pending invitation is never closed here before the
+                             # engine itself withdraws it.
 LINKEDIN_SEQUENCE_DAYS = LINKEDIN_HORIZON_DAYS - REPLY_WINDOW_DAYS  # 14, reported as
                              # `duration_days` so the fact stays consistent with the email
                              # formula (due = first_sent + duration_days + REPLY_WINDOW_DAYS).
 
+# LEGACY, read-only. HeyReach retired 2026-09-24 (decisions.md 2026-09-24
+# 17:26), and nothing writes this column any more — the LinkedIn engine's
+# enrollments carry `channel = LinkedIn` and no provider-id column at all.
+# The pre-existing Attio attribute stays, and historical LinkedIn rows that
+# carry it but no `channel` value are still recognised as LinkedIn here, so
+# they close on the horizon instead of sitting Active forever. This is the
+# only module that still reads it.
+_LEGACY_LINKEDIN_ID_SLUG = "heyreach_campaign_id"
+
 
 def is_linkedin(enrollment: dict) -> bool:
     """The `channel` select first (dispatch writes it, `01-crm-schema.md`),
-    the `heyreach_campaign_id` column second. Either alone is enough, so a
-    legacy row written before the channel field existed is still judged as
-    LinkedIn."""
+    the legacy `heyreach_campaign_id` column second. Either alone is enough,
+    so a historical row written before the channel field existed is still
+    judged as LinkedIn."""
     return (Attio.value(enrollment, "channel") == LINKEDIN_CHANNEL
-            or bool(Attio.value(enrollment, "heyreach_campaign_id")))
+            or bool(Attio.value(enrollment, _LEGACY_LINKEDIN_ID_SLUG)))
 
-# The Smartlead-first, Instantly-second, HeyReach-third order — the sweep
-# closes rows from every era, not just the current provider.
+# The Smartlead-first, Instantly-second, legacy-LinkedIn-third order — the
+# sweep closes rows from every era, not just the current provider.
 _CAMPAIGN_ID_SLUGS = (
-    "smartlead_campaign_id", "instantly_campaign_id", "heyreach_campaign_id",
+    "smartlead_campaign_id", "instantly_campaign_id", _LEGACY_LINKEDIN_ID_SLUG,
 )
 
 # Review fix (2026-09-15, medium): which SendingProvider (by the same names
@@ -113,21 +120,12 @@ _CAMPAIGN_ID_SLUGS = (
 # how every pre-migration row died at `sweep:campaign_unknown` no matter
 # which `SENDING_PROVIDER` the sweep ran under.
 #
-# WPL4 unit D: `heyreach_campaign_id` stays in this map for shape (every
-# slug this module knows about names a provider), but `_resolve_campaigns`
-# below never asks it for anything — a LinkedIn row's close is judged on a
-# fixed 21-day horizon, never a resolved campaign's steps (module
-# docstring), so there is nothing for a HeyReach client to answer here even
-# now that `heyreach.py`/`HeyReachProvider` exist as a sibling package's
-# file. Skipping the slug entirely, rather than building the client and
-# never calling it, is what keeps this sweep from gaining a dependency on
-# that client's readiness (its own test suite is not green yet as of
-# 2026-09-17) and from spending a single call resolving an id whose answer
-# `judge_enrollment` would throw away regardless.
+# The legacy LinkedIn column has no entry: no provider exists for it, and a
+# LinkedIn row's close never needs a campaign read (module docstring), so
+# nothing is ever built for it.
 _SLUG_PROVIDER_NAME = {
     "smartlead_campaign_id": "smartlead",
     "instantly_campaign_id": "instantly",
-    "heyreach_campaign_id": "heyreach",
 }
 
 
@@ -145,8 +143,8 @@ def _ref_id(record: dict, slug: str) -> str | None:
 
 
 def _campaign_id_of(enrollment: dict) -> str | None:
-    """Smartlead's column first, then Instantly's, then HeyReach's, so the
-    sweep closes both the current era and the legacy one."""
+    """Smartlead's column first, then Instantly's, then the legacy LinkedIn
+    column, so the sweep closes both the current era and the legacy ones."""
     for slug in _CAMPAIGN_ID_SLUGS:
         value = Attio.value(enrollment, slug)
         if value:
@@ -181,7 +179,7 @@ def judge_enrollment(enrollment: dict, campaigns: dict[str, Campaign | None],
     `sweep:no_campaign`; that id not resolvable -> `sweep:campaign_unknown`;
     the reply window still open -> `sweep:window_open`; otherwise completed.
 
-    WPL4 unit D: a LinkedIn row (`is_linkedin`) branches right after the
+    LinkedIn: a LinkedIn row (`is_linkedin`) branches right after the
     `first_sent` check, before the `campaign_id`/`campaigns.get(...)` lookups
     below even run — see the module docstring for why a per-campaign
     duration is impossible for this channel. A LinkedIn row with no campaign
@@ -244,7 +242,7 @@ def judge_enrollment(enrollment: dict, campaigns: dict[str, Campaign | None],
     facts["first_sent"] = first_sent
 
     if linkedin:
-        # WPL4 unit D: no campaign id -> the exact same missing-fact reason
+        # No campaign id -> the exact same missing-fact reason
         # an email row gets; otherwise a fixed horizon, never a campaign
         # read (module docstring).
         if not campaign_id:
@@ -313,13 +311,8 @@ def _build_slug_providers(*, dry_run: bool) -> dict[str, object | None]:
     `None` provider as "every id on this column resolves to
     `sweep:campaign_unknown`" for the columns it actually reads.
 
-    WPL4 unit D: whatever this returns for `heyreach_campaign_id` — a real
-    `HeyReachProvider`, or `None` if one couldn't be built — is moot.
-    `_resolve_campaigns` skips that slug before it ever looks at
-    `slug_providers`, so building (or failing to build) a HeyReach client
-    here has zero effect on any LinkedIn row's outcome; this function keeps
-    trying anyway only because iterating `_SLUG_PROVIDER_NAME` uniformly is
-    simpler than special-casing one key out of a three-entry dict."""
+    Only the email columns are built; the legacy LinkedIn column is absent
+    from `_SLUG_PROVIDER_NAME`, so no client is ever built for it."""
     out: dict[str, object | None] = {}
     for slug, name in _SLUG_PROVIDER_NAME.items():
         try:
@@ -338,26 +331,24 @@ def _resolve_campaigns(enrollments: list[dict],
     provider whose OWN column it came from (`slug_providers[slug]`), never
     against whichever single provider the sweep happens to be configured
     for. Before this fix, every id was asked of one shared provider client,
-    so a Smartlead-configured sweep could never resolve an Instantly or
-    HeyReach id (and vice versa) — exactly the legacy rows this module's
-    docstring claims to close across every era. A column whose provider is
-    `None` (no `SendingProvider` built for it) resolves every one of its
-    ids to `None` without a call. A read that raises is caught per id and
-    stored as `None`, same as before: `judge_enrollment` already treats
-    that identically to "not found" (`sweep:campaign_unknown`), never a
-    crashed run.
+    so a Smartlead-configured sweep could never resolve an Instantly id
+    (and vice versa) — exactly the legacy rows this module's docstring
+    claims to close across every era. A column whose provider is `None` (no
+    `SendingProvider` built for it) resolves every one of its ids to `None`
+    without a call. A read that raises is caught per id and stored as
+    `None`, same as before: `judge_enrollment` already treats that
+    identically to "not found" (`sweep:campaign_unknown`), never a crashed
+    run.
 
-    WPL4 unit D: `heyreach_campaign_id` is skipped here entirely, never
-    added to `candidates` — LinkedIn never needs a campaign read (module
-    docstring, `is_linkedin`'s branch in `judge_enrollment`), so this
-    function spends no call resolving one and gains no dependency on
-    whatever HeyReach client `slug_providers` happens to hold at run time
-    (built or not, healthy or not — WPL1's own client is a sibling
-    package's file and this sweep never waits on its readiness)."""
+    The legacy LinkedIn column is skipped here entirely, never added to
+    `candidates` — LinkedIn never needs a campaign read (module docstring,
+    `is_linkedin`'s branch in `judge_enrollment`), so this function spends
+    no call on it and asks no provider for it, even one a caller planted
+    under that key in `slug_providers`."""
     candidates: dict[str, set[str]] = {slug: set() for slug in _CAMPAIGN_ID_SLUGS}
     for enrollment in enrollments:
         for slug in _CAMPAIGN_ID_SLUGS:
-            if slug == "heyreach_campaign_id":
+            if slug == _LEGACY_LINKEDIN_ID_SLUG:
                 continue  # LinkedIn never needs a campaign read — see above
             value = Attio.value(enrollment, slug)
             if value:
@@ -495,10 +486,12 @@ def _load_fixture_enrollments() -> list[dict]:
 
 
 def _load_fixture_linkedin_enrollments() -> list[dict]:
-    """WPL4 unit D's own fixture — deliberately NOT under `fixtures/smartlead/`
-    (that directory is WP14's, untouched by this unit): one file at
+    """The LinkedIn rows' own fixture — deliberately NOT under
+    `fixtures/smartlead/` (that directory is WP14's): one file at
     `fixtures/wpl4-sweep-linkedin-enrollments.json`, loaded alongside the
-    smartlead fixture in `selftest()`, never merged into it on disk."""
+    smartlead fixture in `selftest()`, never merged into it on disk. Its
+    rows carry the legacy `heyreach_campaign_id` column, which is exactly
+    the historical shape the legacy read exists for."""
     path = os.path.join(os.path.dirname(__file__), "fixtures",
                          "wpl4-sweep-linkedin-enrollments.json")
     with open(path) as f:
@@ -559,21 +552,20 @@ EXPECTED_STOPS = {
     "enr-bounced": "sweep:not_active",
     "enr-no-campaign": "sweep:no_campaign",
     "enr-unknown-camp": "sweep:campaign_unknown",
-    # WPL4 unit D: the LinkedIn horizon, `fixtures/wpl4-sweep-linkedin-
-    # enrollments.json`. A LinkedIn row can never stop `sweep:campaign_
-    # unknown` (no campaign lookup on this path) — that reason has no
-    # LinkedIn row here on purpose.
+    # The LinkedIn horizon, `fixtures/wpl4-sweep-linkedin-enrollments.json`.
+    # A LinkedIn row can never stop `sweep:campaign_unknown` (no campaign
+    # lookup on this path) — that reason has no LinkedIn row here on purpose.
     "enr-li-open": "sweep:window_open",       # 10 days back, horizon is 21 not 7
     "enr-li-boundary": "sweep:window_open",   # due == today, the existing due >= today strictness
     "enr-li-channel-only": "sweep:no_campaign",       # channel says LinkedIn, no id on any column
-    "enr-li-closed-by-event": "sweep:not_active",     # the webhook already closed it
+    "enr-li-closed-by-event": "sweep:not_active",     # something else already closed it
     "enr-li-interested": "sweep:replied",             # a genuinely ENGAGED interest_status
 }
 EXPECTED_COMPLETED = {"enr-3step-due", "enr-1step-due", "enr-legacy-inst", "enr-no-company",
                        "enr-replied-date", "enr-replies-count",
-                       # WPL4 unit D: completed on the id column alone (enr-li-no-channel-field
-                       # carries no `channel` value at all) and on the fixed 21-day horizon
-                       # (enr-li-due, 26 days back).
+                       # LinkedIn: completed on the legacy id column alone
+                       # (enr-li-no-channel-field carries no `channel` value at all) and on
+                       # the fixed 21-day horizon (enr-li-due, 26 days back).
                        "enr-li-due", "enr-li-no-channel-field"}
 
 
@@ -582,7 +574,7 @@ def selftest() -> list[str]:
     `fixtures/smartlead/wp14-sweep-enrollments.json` against the 3
     campaigns in `wp14-sweep-campaigns.json`, one row per known stop
     reason plus the four completions design section 2.6 asks for, PLUS
-    (WPL4 unit D) the 7 LinkedIn rows in
+    the 7 LinkedIn rows in
     `fixtures/wpl4-sweep-linkedin-enrollments.json`, loaded alongside — a
     separate file, never merged into WP14's fixture on disk — judged
     against the same `today`, exercising the fixed 21-day horizon rather
@@ -617,23 +609,27 @@ def selftest() -> list[str]:
                             steps=(Step(delay_after_days=0),))
     inst_campaign = Campaign(id="i-4003", name="inst-only", status="active",
                               steps=(Step(delay_after_days=0),))
-    hr_campaign = Campaign(id="hr-1", name="hr-only", status="active",
-                            steps=(Step(delay_after_days=0),))
+    legacy_li_campaign = Campaign(id="li-legacy-1", name="legacy-li-only", status="active",
+                                   steps=(Step(delay_after_days=0),))
     fake_sl_provider = _FakeSlugProvider({"4001": sl_campaign})
     fake_inst_provider = _FakeSlugProvider({"i-4003": inst_campaign})
-    fake_hr_provider = _FakeSlugProvider({"hr-1": hr_campaign})
+    # Planted under the legacy LinkedIn column on purpose, with a KNOWN
+    # answer: the real `_build_slug_providers` never builds one there, so
+    # this stand-in exists only to prove the skip below is a genuine
+    # short-circuit, not an accident of a missing provider.
+    planted_legacy_provider = _FakeSlugProvider({"li-legacy-1": legacy_li_campaign})
     fake_slug_providers = {
         "smartlead_campaign_id": fake_sl_provider,
         "instantly_campaign_id": fake_inst_provider,
-        "heyreach_campaign_id": fake_hr_provider,
+        _LEGACY_LINKEDIN_ID_SLUG: planted_legacy_provider,
     }
     mixed_era_enrollments = [
         {"id": {"record_id": "e-sl"},
          "values": {"smartlead_campaign_id": [{"value": "4001"}]}},
         {"id": {"record_id": "e-inst"},
          "values": {"instantly_campaign_id": [{"value": "i-4003"}]}},
-        {"id": {"record_id": "e-hr"},
-         "values": {"heyreach_campaign_id": [{"value": "hr-1"}]}},
+        {"id": {"record_id": "e-legacy-li"},
+         "values": {_LEGACY_LINKEDIN_ID_SLUG: [{"value": "li-legacy-1"}]}},
     ]
     mixed_resolved = _resolve_campaigns(mixed_era_enrollments, fake_slug_providers)
     _check("the Smartlead id resolves via the Smartlead provider",
@@ -645,18 +641,17 @@ def selftest() -> list[str]:
            "i-4003" not in fake_sl_provider.asked, failures)
     _check("the Instantly provider is never asked for the Smartlead id",
            "4001" not in fake_inst_provider.asked, failures)
-    # WPL4 unit D: `heyreach_campaign_id` never even reaches `candidates` —
-    # a HeyReach provider given a KNOWN answer for "hr-1" is still never
-    # asked, proving the skip is a genuine short-circuit and not an
-    # accident of a `None` provider. LinkedIn never needs a campaign read.
-    _check("a HeyReach id never resolves through this function at all",
-           "hr-1" not in mixed_resolved, failures)
-    _check("the HeyReach provider is never asked for its own id either — "
+    # The legacy LinkedIn column never even reaches `candidates` — a provider
+    # planted there with a KNOWN answer for "li-legacy-1" is still never
+    # asked. LinkedIn never needs a campaign read.
+    _check("a legacy LinkedIn id never resolves through this function at all",
+           "li-legacy-1" not in mixed_resolved, failures)
+    _check("a provider planted under the legacy LinkedIn column is never asked — "
            "the slug is skipped before any provider is consulted",
-           fake_hr_provider.asked == [], failures)
+           planted_legacy_provider.asked == [], failures)
 
-    print("_build_slug_providers: real clients per column, including HeyReach's own "
-          "(unused by _resolve_campaigns, which skips the slug regardless)")
+    print("_build_slug_providers: one real client per email column, none for the legacy "
+          "LinkedIn column")
     real_slug_providers = _build_slug_providers(dry_run=True)
     _check("smartlead_campaign_id gets a SmartleadProvider",
            getattr(real_slug_providers.get("smartlead_campaign_id"), "name", None) == "smartlead",
@@ -664,10 +659,9 @@ def selftest() -> list[str]:
     _check("instantly_campaign_id gets an InstantlyProvider",
            getattr(real_slug_providers.get("instantly_campaign_id"), "name", None) == "instantly",
            failures)
-    _check("heyreach_campaign_id builds fine (or maps to None if it can't) — either way "
-           "irrelevant, since _resolve_campaigns never looks at it",
-           real_slug_providers.get("heyreach_campaign_id") is None
-           or getattr(real_slug_providers.get("heyreach_campaign_id"), "name", None) == "heyreach",
+    _check("no provider is built for the legacy LinkedIn column — exactly the two "
+           "email columns get a client",
+           set(real_slug_providers) == {"smartlead_campaign_id", "instantly_campaign_id"},
            failures)
 
     print("judge_enrollment, per row")
@@ -714,8 +708,8 @@ def selftest() -> list[str]:
     _check("enr-li-due: facts['channel'] == 'LinkedIn'",
            facts_li_due["channel"] == LINKEDIN_CHANNEL, failures)
     _, _, facts_li_nc = judge_enrollment(li_by_id["enr-li-no-channel-field"], campaigns, today)
-    _check("enr-li-no-channel-field: completed on the heyreach_campaign_id column alone, "
-           "with no channel value at all — is_linkedin() still says yes",
+    _check("enr-li-no-channel-field: completed on the legacy heyreach_campaign_id column "
+           "alone, with no channel value at all — is_linkedin() still says yes",
            facts_li_nc["channel"] == LINKEDIN_CHANNEL, failures)
     _, _, facts_li_boundary = judge_enrollment(li_by_id["enr-li-boundary"], campaigns, today)
     _check("enr-li-boundary: due == today (2026-09-15) itself",
@@ -730,18 +724,19 @@ def selftest() -> list[str]:
     li_slug_providers = {
         "smartlead_campaign_id": _FakeSlugProvider({}),
         "instantly_campaign_id": _FakeSlugProvider({}),
-        "heyreach_campaign_id": _FakeSlugProvider({"900001": li_fixture_campaign}),
+        # Planted, as above: proves the skip, never built by the real sweep.
+        _LEGACY_LINKEDIN_ID_SLUG: _FakeSlugProvider({"900001": li_fixture_campaign}),
     }
     li_resolved = _resolve_campaigns(enrollments, li_slug_providers)
-    heyreach_ids_in_fixture = {Attio.value(e, "heyreach_campaign_id") for e in enrollments
-                                if Attio.value(e, "heyreach_campaign_id")}
-    _check("the fixture actually carries HeyReach ids to test against",
-           heyreach_ids_in_fixture == {"900001", "900002"}, failures)
+    legacy_ids_in_fixture = {Attio.value(e, _LEGACY_LINKEDIN_ID_SLUG) for e in enrollments
+                              if Attio.value(e, _LEGACY_LINKEDIN_ID_SLUG)}
+    _check("the fixture actually carries legacy LinkedIn ids to test against",
+           legacy_ids_in_fixture == {"900001", "900002"}, failures)
     _check("none of those ids ever became a key in the resolved campaigns dict",
-           not (heyreach_ids_in_fixture & li_resolved.keys()), failures)
-    _check("the HeyReach slug provider (which COULD have answered '900001') "
-           "was never asked, over the full 21-row fixture set",
-           li_slug_providers["heyreach_campaign_id"].asked == [], failures)
+           not (legacy_ids_in_fixture & li_resolved.keys()), failures)
+    _check("a provider planted under the legacy column (which COULD have answered "
+           "'900001') was never asked, over the full 21-row fixture set",
+           li_slug_providers[_LEGACY_LINKEDIN_ID_SLUG].asked == [], failures)
 
     print("an Engaged row is never even reached for a downgrade")
     for rid in ("enr-interested", "enr-meeting"):

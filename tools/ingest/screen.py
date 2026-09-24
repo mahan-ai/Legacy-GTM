@@ -44,15 +44,18 @@ IN_PLAY_INTEREST = {"Interested", "Meeting booked", "Meeting completed", "Won"}
 
 DEFAULT_STALE_DAYS = 3
 
-# Review fix (2026-09-16): mirrors `sweep_completed._CAMPAIGN_ID_SLUGS` —
-# WP15 made dispatch's write provider-selected (`dispatch.ENROLLMENT_ID_SLUG`),
-# so a live Smartlead enrollment carries `smartlead_campaign_id` and never
-# `instantly_campaign_id`. This is the SECOND reader of the same rows
-# (`sweep_completed` is the first) and was left checking only the two old
-# columns — a person actively enrolled in a running Smartlead campaign read
-# as unenrolled here and could be re-benched and re-queued into it.
+# Review fix (2026-09-16): the email columns `sweep_completed._CAMPAIGN_ID_SLUGS`
+# also reads — WP15 made dispatch's write provider-selected
+# (`dispatch.ENROLLMENT_ID_SLUG`), so a live Smartlead enrollment carries
+# `smartlead_campaign_id` and never `instantly_campaign_id`. This is the
+# SECOND reader of the same rows (`sweep_completed` is the first) and was
+# left checking only the two old columns — a person actively enrolled in a
+# running Smartlead campaign read as unenrolled here and could be re-benched
+# and re-queued into it. The id read here is only ever compared against a
+# running-campaign-id set of the email provider, so only the email columns
+# belong here.
 CAMPAIGN_ID_SLUGS = (
-    "smartlead_campaign_id", "instantly_campaign_id", "heyreach_campaign_id",
+    "smartlead_campaign_id", "instantly_campaign_id",
 )
 
 

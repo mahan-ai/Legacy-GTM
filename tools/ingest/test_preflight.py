@@ -690,32 +690,24 @@ def test_check_leads_strict_no_key_fails_all() -> None:
           [f for f in v2["failures"] if f["code"] == "lead_cap"], [])
 
 
-def test_check_leads_rebuild_preserves_linkedin_provider_name() -> None:
+def test_check_leads_rebuild_preserves_caller_gates() -> None:
     """Latent defect found 2026-09-19: whenever the caller's `Gates` arrives
     with `lead_cap=None` (dispatch's own normal shape any time
     `fetch_lead_cap` could not verify a real ceiling up front — no
     analytics, no key, a transient read failure), `check_leads` used to
-    REBUILD its own bare `Gates(today=..., account_views=..., lead_cap=...,
-    stale_days=..., catch_all_active=..., linkedin_active=...)` rather than
-    carrying every caller-supplied field forward. That constructor call
-    named six of `Gates`' fields and left `linkedin_provider_name`
-    unmentioned, so the rebuilt `Gates` silently fell back to the dataclass
-    default `'heyreach'` — even though THIS gates object was built with
-    `linkedin_provider_name='unipile'`. Every WPU9 Unipile-only gate
-    (`judge_lead`'s country/no-brace/note-length checks) is wired to run
-    `if li_provider == 'unipile'` — so the reset disarmed all three for
-    every run that reached this rebuild path while actually routing through
-    Unipile, which is dispatch.execute()'s own everyday shape whenever
-    `fetch_lead_cap` cannot verify a real cap (see the workaround comment
-    this exact bug forced into test_ingest.py's `_UnknownOutcomeInstantly`
-    fixture, `analytics=[]`).
+    REBUILD its own bare `Gates(...)` naming only some of the fields, so
+    any field it forgot silently reset to its dataclass default and
+    disarmed the gate that field feeds. It now uses `dataclasses.replace`,
+    which carries every caller-supplied field forward and fills in only
+    `lead_cap`.
 
-    Proof: a LinkedIn lead with a non-US location (Ontario, CA) must be
-    refused `recipient_country` (PRD §2.3/§7.5, the ONLY timezone refusal) when
-    the run is routing through Unipile — REGARDLESS of whether `check_leads`
-    had to fetch `lead_cap` itself. On the broken rebuild this lead passes
-    clean, because the rebuilt `Gates` reads `linkedin_provider_name ==
-    'heyreach'` and `judge_lead` never even looks at the country."""
+    Proof: a LinkedIn lead with a non-US location (Ontario, CA) at an
+    account the CALLER's `account_views` marks Blocked must be refused
+    BOTH `recipient_country` (PRD §2.3/§7.5, the ONLY timezone refusal; a
+    WPU9 gate that runs for every LinkedIn lead whenever `gates` is given)
+    AND `account_blocked` (which can only fire if the caller's
+    `account_views` survived the rebuild) — even though `check_leads` had
+    to fetch `lead_cap` itself."""
     inst = _StubInstantly(analytics=[{"leads_count": 1}])
     co = _company("co-fx-provider-reset")
     lead = Lead(
@@ -725,7 +717,8 @@ def test_check_leads_rebuild_preserves_linkedin_provider_name() -> None:
         company=co, channel="LinkedIn")
     # `lead_cap=None`: the exact shape `check_leads`' own `gates.lead_cap is
     # None and provider.api_key` rebuild branch fires on.
-    gates = Gates(today=TODAY, linkedin_provider_name="unipile", lead_cap=None)
+    gates = Gates(today=TODAY, lead_cap=None, account_views={
+        "co-fx-provider-reset": _account_view("Blocked", reason="account_status=Do Not Contact")})
     v = check_leads(inst, [lead], icp=_ICP, gates=gates)
     codes = {f["code"] for f in v["failures"] if f["record_id"] == "p-fx-provider-reset"}
     check("check_leads had to fetch lead_cap itself (proves the rebuild path ran)",
@@ -733,6 +726,9 @@ def test_check_leads_rebuild_preserves_linkedin_provider_name() -> None:
     check("a CA-located LinkedIn lead must still be refused recipient_country "
           "after check_leads rebuilds Gates internally",
           "recipient_country" in codes, True)
+    check("the caller's account_views survived the rebuild (the Blocked account "
+          "still refuses the lead account_blocked)",
+          "account_blocked" in codes, True)
 
 
 # ----------------------------------------------------------------- fetchers
@@ -836,7 +832,7 @@ def test_reasons_code_maps_cover_every_bare_code() -> None:
     distinct slices) — `batch_account_cap` is deliberately its own bare code,
     not the pre-existing `account_cap` (which is `judge_lead`'s gate check
     against currently ACTIVE people, a different question)."""
-    # 20, not 16, since 2026-09-16 (WPL2): four LinkedIn/HeyReach codes
+    # 20, not 16, since 2026-09-16 (WPL2): four LinkedIn codes
     # inserted — `do_not_contact`, `no_profile_url`, `no_seat`,
     # `sequence_missing` — the existing 16 in their original relative order.
     # 25, not 20, since 2026-09-19 (WPU9): five more — `recipient_country`
@@ -1013,10 +1009,10 @@ def _build_gate_fixture() -> tuple[Ledger, dict]:
     state / stale verification / hook approval / catch-all rows need their
     own `Gates` (account_views, bench dates) that would be noise on the
     same-run-only codes' rows, and WPU9's five codes need a fourth `Gates`
-    again, carrying `linkedin_provider_name="unipile"` (the flag that arms
-    the country / no-brace / note-length gates) with `account_views` left
-    unfetched so no account-state code can outrank the one code each of
-    those rows exists to prove.
+    again (any `Gates` given arms the country / no-brace / note-length
+    gates for a LinkedIn lead) with `account_views` left unfetched so no
+    account-state code can outrank the one code each of those rows exists
+    to prove.
 
     Returns (ledger, notes) — `notes` documents the one code
     (`catch_all_cap`) that fires correctly but never wins ledger precedence
@@ -1068,7 +1064,7 @@ def _build_gate_fixture() -> tuple[Ledger, dict]:
                                       company="co-fx-slicecoll", slice="Ops/L2/sales"),
                        company=coll_co)
 
-    # WPL2 (2026-09-16): the four LinkedIn/HeyReach codes, each its own
+    # WPL2 (2026-09-16): the four LinkedIn codes, each its own
     # same-run-only row, gates=None (none of the four needs one).
     # `preflight:do_not_contact` — fires on BOTH channels; an Email lead is
     # enough to prove it (a LinkedIn-only fixture would leave the
@@ -1177,9 +1173,9 @@ def _build_gate_fixture() -> tuple[Ledger, dict]:
     _resolve(stage, cap_lead.record_id, verdict3)
 
     # ---- batch 4 (WPU9): the five codes folded in on 2026-09-19 ----
-    # Every row here is a LinkedIn lead on the UNIPILE provider — that is
-    # what `Gates.linkedin_provider_name="unipile"` below arms, and without
-    # it `judge_lead` reproduces pre-WPU9 behaviour exactly (THE
+    # Every row here is a LinkedIn lead judged WITH a `Gates` (below) —
+    # that is what arms the country / no-brace / note-length gates; with
+    # `gates=None` `judge_lead` reproduces pre-WPU9 behaviour exactly (THE
     # NON-BREAKING RULE) and none of these three gates would run at all.
     # `account_views` is deliberately left unfetched (None) so no
     # account-state code can outrank the one code a row is built to prove,
@@ -1260,7 +1256,7 @@ def _build_gate_fixture() -> tuple[Ledger, dict]:
     batch4 = [missingvar_lead, unrendered_lead, notelong_lead, country_lead,
               seatpace_lead]
     stage.arrive([l.record_id for l in batch4])
-    gates4 = Gates(today=TODAY, linkedin_provider_name="unipile")
+    gates4 = Gates(today=TODAY)
     verdict4 = judge_batch(batch4, icp=_ICP, membership=None, gates=gates4)
     for lead in batch4:
         _resolve(stage, lead.record_id, verdict4)
@@ -1298,7 +1294,7 @@ def _build_gate_fixture() -> tuple[Ledger, dict]:
             "WPU9 (2026-09-19), folded from render_linkedin.RENDER_STOPS: "
             "p-fx-missingvar's campaign carries no sender_first_name, so "
             "render_campaign's rule-2/4 gate excludes the person before "
-            "enrollment. Batch 4 — Unipile provider only."
+            "enrollment. Batch 4 — LinkedIn leads judged with a Gates."
         ),
         "preflight:unrendered_variable": (
             "WPU9: the no-brace gate (render_linkedin rule 3). "
@@ -1564,10 +1560,11 @@ def test_hook_gate_shares_the_push_resolver() -> None:
 
 # ============================================================ WPL2 · LinkedIn
 
-def _li_steps(body="Hi {first_name}, {outreach_hook}") -> tuple:
-    """A clean two-step HeyReach-shaped sequence: connection request (no
-    subject, no body — `Variant.subject` carries the node kind, never an
-    email subject) then one message."""
+def _li_steps(body="Hi {{first_name}}, {{outreach_hook}}") -> tuple:
+    """A clean two-step LinkedIn sequence: connection request (no subject,
+    no body — `Variant.subject` carries the node kind, never an email
+    subject) then one message, in the `{{token}}` syntax of the LinkedIn
+    engine's copy doc."""
     return (
         Step(delay_after_days=0, variants=(Variant(subject="connection_request", body=""),)),
         Step(delay_after_days=3, variants=(Variant(subject="message", body=body),)),
@@ -1584,7 +1581,7 @@ def test_linkedin_campaign_no_seat_blocking() -> None:
     check("no senders: blocked on no_seat alone", out["blocking_codes"], ["no_seat"])
     check("no senders never lands in failures", out["failures"], [])
 
-    seat = "seat1@heyreach.example"
+    seat = "seat-1"
     unhealthy = {seat: PAccount(email=seat, healthy=False)}
     camp2 = PCampaign(id="li-1b", name="li/podcast/L4/Owner/note", status="active",
                       steps=_li_steps(), senders=(seat,))
@@ -1605,7 +1602,7 @@ def test_linkedin_campaign_no_seat_blocking() -> None:
 
 
 def test_linkedin_campaign_sequence_missing() -> None:
-    seat = "seat1@heyreach.example"
+    seat = "seat-1"
     healthy = {seat: PAccount(email=seat, healthy=True)}
     one_step = (Step(delay_after_days=0, variants=(Variant(subject="connection_request", body=""),)),)
     camp = PCampaign(id="li-2", name="li/mentorship/L4/Owner/note", status="active",
@@ -1617,9 +1614,9 @@ def test_linkedin_campaign_sequence_missing() -> None:
 
 
 def test_linkedin_campaign_skips_email_only_checks() -> None:
-    """Empty step-1 subject and no BCC are both Email-only checks —
-    HeyReach has no subject line and no BCC concept."""
-    seat = "seat1@heyreach.example"
+    """Empty step-1 subject and no BCC are both Email-only checks — a
+    LinkedIn message has no subject line and LinkedIn has no BCC concept."""
+    seat = "seat-1"
     healthy = {seat: PAccount(email=seat, healthy=True)}
     steps = (
         Step(delay_after_days=0, variants=(Variant(subject="", body=""),)),
@@ -1633,7 +1630,7 @@ def test_linkedin_campaign_skips_email_only_checks() -> None:
 
 
 def test_linkedin_campaign_keeps_em_dash_and_copy_pending_checks() -> None:
-    seat = "seat1@heyreach.example"
+    seat = "seat-1"
     healthy = {seat: PAccount(email=seat, healthy=True)}
     em_steps = (
         Step(delay_after_days=0, variants=(Variant(subject="connection_request", body=""),)),
@@ -1655,44 +1652,57 @@ def test_linkedin_campaign_keeps_em_dash_and_copy_pending_checks() -> None:
     check("COPY PENDING still fails a LinkedIn campaign", out2["ok"], False)
 
 
-def test_linkedin_campaign_failed_status_fails() -> None:
-    """HeyReach's FAILED status normalises to our own `unhealthy` — a
-    non-sendable status, so this campaign fails with no new code."""
+def test_linkedin_campaign_unhealthy_status_fails() -> None:
+    """A LinkedIn campaign whose normalised status is `unhealthy` — a
+    non-sendable status — fails pre-flight with no new code, exactly like
+    an Email campaign would."""
     camp = PCampaign(id="li-6", name="li/podcast/L4/Owner/no-note", status="unhealthy",
-                     steps=_li_steps(), senders=("seat@heyreach.example",))
+                     steps=_li_steps(), senders=("seat-1",))
     out = judge_campaign("li-6", camp, None, channel="LinkedIn")
-    check("FAILED (unhealthy) LinkedIn campaign fails pre-flight", out["ok"], False)
+    check("an unhealthy LinkedIn campaign fails pre-flight", out["ok"], False)
 
 
-def test_linkedin_single_brace_variables() -> None:
+def test_linkedin_double_brace_variables() -> None:
+    """LinkedIn copy is written in `{{token}}` syntax — the LinkedIn
+    engine's copy doc (context/strategy/linkedin-sequences-2026-09-16.md),
+    rendered by `render_linkedin` — the same syntax as Email copy, so one
+    pattern reads both channels. `channel=` is kept on `copy_variables`/
+    `copy_required_vars` for signature stability only."""
     camp = PCampaign(
         id="li-7", name="li/mentorship/L4/Owner/note", status="active",
         steps=(Step(delay_after_days=0, variants=(Variant(subject="connection_request", body=""),)),
               Step(delay_after_days=3, variants=(Variant(
                   subject="message",
-                  body="Hi {first_name}, {outreach_hook} - {sender_first_name}"),))),
-        senders=("seat@heyreach.example",))
+                  body="Hi {{first_name}}, {{outreach_hook}} - {{sender_first_name}}"),))),
+        senders=("seat-1",))
 
     found = copy_variables(camp, channel="LinkedIn")
-    check("single-brace variables picked up",
+    check("double-brace variables picked up on a LinkedIn campaign",
           found, {"first_name", "outreach_hook", "sender_first_name"})
+    check("the channel never changes what is read: Email reads the same set",
+          copy_variables(camp, channel="Email"), found)
 
     required = copy_required_vars(camp, channel="LinkedIn")
-    check("sender_first_name excluded — HeyReach's own sender variable",
+    check("sender_first_name excluded — the seat's own sender variable, never a lead fact",
           "sender_first_name" in required, False)
     check("outreach_hook is still a required lead variable",
           "outreach_hook" in required, True)
 
     out = judge_campaign("li-7", camp, None, channel="LinkedIn")
-    check("uses_hook true from the single-brace {outreach_hook}", out["uses_hook"], True)
+    check("uses_hook true from the double-brace {{outreach_hook}}", out["uses_hook"], True)
+    check("copy_required_vars reported from the real LinkedIn copy",
+          out["copy_required_vars"], ["first_name", "outreach_hook"])
 
-    # A genuine {{double}} token must never be matched by the LinkedIn
-    # pattern — guards against old-style Email copy silently reaching here.
-    double_brace = PCampaign(
+    # A single-brace `{token}` is not a variable in any channel's copy, so
+    # a LinkedIn campaign carrying that retired syntax never reads as using
+    # the hook.
+    single_brace = PCampaign(
         id="li-8", status="active",
-        steps=(Step(variants=(Variant(subject="x", body="{{first_name}}"),)),))
-    check("double-brace token not matched by the LinkedIn pattern",
-          copy_variables(double_brace, channel="LinkedIn"), set())
+        steps=(Step(variants=(Variant(subject="x", body="Hi {first_name}, {outreach_hook}"),)),))
+    check("single-brace text is not read as a variable on LinkedIn",
+          copy_variables(single_brace, channel="LinkedIn"), set())
+    check("single-brace text never sets uses_hook on a LinkedIn campaign",
+          judge_campaign("li-8", single_brace, None, channel="LinkedIn")["uses_hook"], False)
 
 
 def test_seat_report() -> None:
@@ -1702,7 +1712,7 @@ def test_seat_report() -> None:
 
         def accounts(self):
             if self._raises:
-                raise RuntimeError("li_account/GetAll timed out")
+                raise RuntimeError("seat read timed out")
             return self._accounts
 
     connected = {"a@x.example": PAccount(email="a@x.example", healthy=True),
@@ -1711,8 +1721,8 @@ def test_seat_report() -> None:
           seat_report(_Provider(connected)),
           {"checked": True, "seats": 2, "connected": 1, "error": None})
 
-    # HeyReach's own documented contradiction (research §3/§8): a live read
-    # answering zero seats IS the real, reportable fact, never "unchecked."
+    # A live read answering zero seats IS the real, reportable fact, never
+    # "unchecked."
     check("a real zero: checked True, not False",
           seat_report(_Provider({})),
           {"checked": True, "seats": 0, "connected": 0, "error": None})
@@ -1720,7 +1730,7 @@ def test_seat_report() -> None:
     result = seat_report(_Provider(raises=True))
     check("a raised call: checked False, error carries the vendor text",
           (result["checked"], result["seats"], result["connected"],
-           "GetAll" in (result["error"] or "")),
+           "timed out" in (result["error"] or "")),
           (False, 0, 0, True))
 
 
@@ -1848,7 +1858,7 @@ def test_linkedin_key_normalisation() -> None:
 
 
 class _StubLinkedInProvider:
-    """Minimal HeyReach-shaped stand-in for `check_leads`'s
+    """Minimal LinkedIn-provider stand-in for `check_leads`'s
     `linkedin_provider`: just `api_key` and `campaigns_holding`. Returns its
     membership map RAW (differently cased, trailing slash included) — the
     point of this fixture is proving `check_leads` normalises it, not that
@@ -1899,7 +1909,7 @@ TESTS = (
     test_judge_batch_catch_all_cap,
     test_check_leads_builds_gates_and_fetches_cap,
     test_check_leads_strict_no_key_fails_all,
-    test_check_leads_rebuild_preserves_linkedin_provider_name,
+    test_check_leads_rebuild_preserves_caller_gates,
     test_fetch_account_views,
     test_fetch_lead_cap,
     test_fleet_capacity,
@@ -1912,8 +1922,8 @@ TESTS = (
     test_linkedin_campaign_sequence_missing,
     test_linkedin_campaign_skips_email_only_checks,
     test_linkedin_campaign_keeps_em_dash_and_copy_pending_checks,
-    test_linkedin_campaign_failed_status_fails,
-    test_linkedin_single_brace_variables,
+    test_linkedin_campaign_unhealthy_status_fails,
+    test_linkedin_double_brace_variables,
     test_seat_report,
     test_linkedin_lead_no_profile_url,
     test_do_not_contact_both_channels,

@@ -25,7 +25,7 @@ from tools.ingest.attio import Attio
 
 LANES = ('podcast', 'mentorship', 'sales', 'content')
 
-# The two providers a lane can send through (11-linkedin-heyreach.md,
+# The two channels a lane can send through (11-linkedin-heyreach.md,
 # decisions.md 2026-09-16 18:16). `Email` stays the default everywhere a
 # channel isn't recorded yet (an old plan doc, a fixture predating this
 # package) — never guessed as `LinkedIn`.
@@ -275,7 +275,7 @@ class PersonPick:
         """JSON-safe primitives only — never the raw `person`/`company`
         objects, which is what `<date>-plan.json` actually serialises.
         `channel` is read by dispatch out of the plan doc via routing.json;
-        `linkedin` lets a downstream reader see the URL a HeyReach lead
+        `linkedin` lets a downstream reader see the URL a LinkedIn lead
         needs without re-fetching the person record."""
         return {
             'slice_derived': self.slice_derived,

@@ -80,6 +80,15 @@ REASONS: dict[str, frozenset[str]] = {
     }) | SCREEN_SUPPRESSION,
     'dispatch': frozenset({
         'dispatch:ghost_entry',
+        # The person cannot be reached on their assigned channel this run,
+        # but holds a `linkedin` value — LinkedIn is a real option for them
+        # later. The code `dispatch.execute` emits.
+        'dispatch:waiting_for_linkedin',
+        # Retired 2026-09-24 (HeyReach retired, decisions.md 2026-09-24
+        # 17:26): the old spelling of `dispatch:waiting_for_linkedin`.
+        # Emitted by nothing; kept ONLY so the 5 committed run reports that
+        # carry it still parse against this closed vocabulary — the same
+        # posture as `preflight:in_instantly` below.
         'dispatch:waiting_for_heyreach',
         'dispatch:no_channel',
         # decisions.md 2026-09-15: "batches of 25 accounts, no more." The
@@ -146,7 +155,7 @@ REASONS: dict[str, frozenset[str]] = {
         'gate:account_cap',
         'gate:slice_active',
         # WPL2 (11-linkedin-heyreach.md, decisions.md 2026-09-16 18:16): four
-        # new codes for the LinkedIn/HeyReach channel. Two are campaign-level
+        # new codes for the LinkedIn channel. Two are campaign-level
         # BLOCKING facts, never a `failures` entry on `judge_campaign` itself
         # (same precedent as `preflight:draft_needs_activation`: the
         # campaign stays routable so its people reach `preflight` and can be
@@ -387,7 +396,7 @@ PREFLIGHT_CODE = {
     'hook_not_approved': 'gate:hook_not_approved',
     'catch_all_cap': 'gate:catch_all_cap',
     'account_cap': 'gate:account_cap', 'slice_active': 'gate:slice_active',
-    # WPL2: bare -> full code for the four new LinkedIn/HeyReach codes.
+    # WPL2: bare -> full code for the four new LinkedIn codes.
     'no_seat': 'preflight:no_seat',
     'sequence_missing': 'preflight:sequence_missing',
     'no_profile_url': 'preflight:no_profile_url',
@@ -623,27 +632,13 @@ FLEET_REASONS = {
     'survey': frozenset({
         'fleet:not_pool_ready',        # connected, but not admitted to the shared pool
     }),
-    # WPL4 unit B (LinkedIn seat report, `fleet.py`'s `cmd_seats`). Two
-    # different facts, kept apart on purpose:
-    #   `prep:seat_missing`    — the seat list WAS read, but fewer than
-    #                            `fleet.MIN_LINKEDIN_SEATS` usable (connected)
-    #                            seats came back. This is the quorum stop —
-    #                            "we counted and it isn't enough."
-    #   `prep:seat_unreadable` — the seat list could not be read AT ALL
-    #                            (the vendor call itself raised). This says
-    #                            nothing about how many seats exist; it says
-    #                            the question couldn't be asked. Collapsing
-    #                            these into one code would hide exactly the
-    #                            2026-09-16 contradiction research §3/§8
-    #                            found (`li_account/GetAll` returned 0 while
-    #                            a real, `authIsValid: true` seat was still
-    #                            attributed elsewhere) — a reader needs to
-    #                            know whether to distrust the read or trust
-    #                            a real zero.
+    # `seats` — retired 2026-09-24 (HeyReach retired, decisions.md
+    # 2026-09-24 17:26): `fleet seats` was the HeyReach seat report and is
+    # gone. The stage stays declared and `prep:seat_missing` stays in it
+    # ONLY so the 4 committed run reports that carry it still parse. Nothing
+    # emits it.
     'seats': frozenset({
-        'prep:seat_missing',       # read ok; fewer than MIN_LINKEDIN_SEATS usable seats
-        'prep:seat_disconnected',  # this one seat's own auth reads unhealthy
-        'prep:seat_unreadable',    # the seat list itself could not be read
+        'prep:seat_missing',       # retired: fewer than the required connected seats
     }),
     'limits': frozenset({
         'fleet:not_admitted',    # younger than its platform's min_days_in_warmup; current limit left alone
@@ -657,14 +652,9 @@ FLEET_FLAGS = {
     'warm': frozenset({'fleet:already_warm'}),     # was already switched on; config still (re)applied
     'oauth': frozenset(),
     'survey': frozenset(),
-    # Informational only — a passing seat row can still carry one of these:
-    #   `prep:seat_over_limit`      — today's sends already reached the seat's daily limit
-    #   `prep:seat_limit_assumed`   — HeyReach exposed no per-seat numeric limit;
-    #                                 LINKEDIN_DAILY_LIMIT_PER_SEAT was assumed instead
-    #   `prep:seat_stats_unavailable` — today's sends could not be read (see stats_error)
-    'seats': frozenset({
-        'prep:seat_over_limit', 'prep:seat_limit_assumed', 'prep:seat_stats_unavailable',
-    }),
+    # `seats` — retired 2026-09-24 with the stage's only command; no flag
+    # of its is in any committed report, so none is kept.
+    'seats': frozenset(),
     # `fleet:limit_already_set` — desired ramp limit equals the account's
     # current one; idempotent, nothing written. `fleet:no_platform_config`
     # — the account's platform (today, only 'other') has no `platforms`
@@ -741,44 +731,6 @@ CUTOVER_REASONS = {'checklist': frozenset({
 })}
 CUTOVER_FLAGS = {'checklist': frozenset({'cutover:unverified'})}  # could not be evaluated live
 
-# ---------------------------------------------------------------- heyreach smoke (WPL1)
-# `tools.ingest.heyreach --smoke` resolves the unverified questions about
-# HeyReach's live API — the `UpdateSequence` body shape, the `StartCampaign`
-# path, and the seat/account count — against the real workspace, read-only
-# by default, and only with `--smoke-write` creates one throwaway DRAFT
-# campaign (`zz-smoke-<date>`), writes a sequence to it, reads it back, and
-# deletes it. Its own closed vocabulary, kept out of REASONS/FLAGS for the
-# same reason EVENT_REASONS, SMOKE_REASONS, FLEET_REASONS, SWEEP_REASONS and
-# CUTOVER_REASONS are: test_ledger.test_vocabulary_shape pins REASONS' keys
-# to INGEST_STAGES | DISPATCH_STAGES. A `heyreach:` prefix, never `smoke:`,
-# so a run report never leaves a reader guessing which vendor's smoke a code
-# came from — this package's smoke runs in the same repo, in the same
-# `tools/ingest/runs/`, as `tools.ingest.smartlead --smoke`'s `smoke:` codes.
-HEYREACH_SMOKE_STAGES = ('questions', 'writes')
-HEYREACH_SMOKE_REASONS = {
-    'questions': frozenset({
-        'heyreach:unresolved',      # the live API did not settle this question
-        'heyreach:api_error',       # the probe itself raised
-        'heyreach:not_attempted',   # a prerequisite failed, or a guardrail forbids the probe
-    }),
-    'writes': frozenset({
-        'heyreach:create_failed',   # the throwaway DRAFT could not be created
-        'heyreach:sequence_failed', # UpdateSequence never took, or the read-back did not match
-        'heyreach:delete_failed',   # the throwaway could not be removed
-    }),
-}
-HEYREACH_SMOKE_FLAGS = {
-    'questions': frozenset({
-        'heyreach:doc_only',          # answerable only from docs, never from an API call
-        'heyreach:guardrail_blocked', # the only probe that would answer it is forbidden (a lead push)
-    }),
-    'writes': frozenset({
-        'heyreach:leftover_campaign',     # the throwaway survived; MANUAL CLEANUP in the HeyReach UI
-        'heyreach:activate_probe_started', # StartCampaign 2xx'd on the throwaway; it was paused immediately
-        'heyreach:create_incomplete',     # create_campaign raised HeyReachCreateIncomplete; cleanup still ran
-    }),
-}
-
 # ---------------------------------------------------------------- inboxkit export
 # `tools.ingest.inboxkit_export` turns InboxKit's mailbox API
 # (`POST /v1/api/mailboxes/list`, `GET /v1/api/mailboxes/show-credentials`)
@@ -790,9 +742,9 @@ HEYREACH_SMOKE_FLAGS = {
 # (`row_problem`, `imap_mismatch`, `fleet:already_connected`, ...)
 # untouched — the two tools' reasons must never collide or be confused for
 # one another. Kept out of REASONS/FLAGS for the same reason EVENT_REASONS,
-# SMOKE_REASONS, FLEET_REASONS, SWEEP_REASONS, CUTOVER_REASONS and
-# HEYREACH_SMOKE_REASONS are: test_ledger.test_vocabulary_shape pins
-# REASONS' keys to INGEST_STAGES | DISPATCH_STAGES.
+# SMOKE_REASONS, FLEET_REASONS, SWEEP_REASONS and CUTOVER_REASONS are:
+# test_ledger.test_vocabulary_shape pins REASONS' keys to INGEST_STAGES |
+# DISPATCH_STAGES.
 INBOXKIT_STAGES = ('mailboxes', 'credentials')
 INBOXKIT_REASONS = {
     'mailboxes': frozenset({
@@ -819,7 +771,7 @@ INBOXKIT_FLAGS = {
 # `p=none`) into one ledgered, dry-run-by-default command. Its own closed
 # vocabulary, an `order:` prefix, kept out of REASONS/FLAGS for the same
 # reason EVENT_REASONS, SMOKE_REASONS, FLEET_REASONS, SWEEP_REASONS,
-# CUTOVER_REASONS, HEYREACH_SMOKE_REASONS and INBOXKIT_REASONS are:
+# CUTOVER_REASONS and INBOXKIT_REASONS are:
 # test_ledger.test_vocabulary_shape pins REASONS' keys to INGEST_STAGES |
 # DISPATCH_STAGES. One ledger row per DOMAIN at every stage (mailboxes ride
 # along inside a domain's own `buy`/`await` call rather than getting their
@@ -918,4 +870,36 @@ ORDER_FLAGS = {
         'order:already_p_none',      # the TXT record already carries p=none — nothing to rewrite
         'order:dry_run',
     }),
+}
+
+
+# ---------------------------------------------------------------- retired vocabularies (history only)
+# Vocabularies whose tool no longer exists. Each is kept, trimmed to exactly
+# the codes committed run reports under tools/ingest/runs/ carry, ONLY so
+# those reports still parse against a closed vocabulary (tools/CLAUDE.md,
+# the ledger law). Nothing in the codebase emits any of these. Never add a
+# code here; delete a set only once no committed report carries it.
+#
+# `tools.ingest.heyreach --smoke` — the HeyReach API smoke. HeyReach retired
+# 2026-09-24 (decisions.md 2026-09-24 17:26); the LinkedIn engine
+# (Unipile + Convex, tools/linkedin/, provider unipile) is the only LinkedIn
+# path. Kept apart from REASONS/FLAGS for the same reason every other
+# per-tool vocabulary above is: test_ledger.test_vocabulary_shape pins
+# REASONS' keys to INGEST_STAGES | DISPATCH_STAGES.
+HEYREACH_SMOKE_STAGES = ('questions', 'writes')
+HEYREACH_SMOKE_REASONS = {
+    'questions': frozenset({
+        'heyreach:unresolved',      # the live API did not settle this question
+        'heyreach:not_attempted',   # a prerequisite failed, or a guardrail forbade the probe
+    }),
+    'writes': frozenset({
+        'heyreach:create_failed',   # the throwaway DRAFT could not be created
+    }),
+}
+HEYREACH_SMOKE_FLAGS = {
+    'questions': frozenset({
+        'heyreach:doc_only',          # answerable only from docs, never from an API call
+        'heyreach:guardrail_blocked', # the only probe that would answer it was forbidden
+    }),
+    'writes': frozenset(),
 }

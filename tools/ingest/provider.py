@@ -182,18 +182,12 @@ def _smartlead(dry_run: bool, **kwargs) -> "SendingProvider":
     return SmartleadProvider(dry_run=dry_run, **kwargs)
 
 
-def _heyreach(dry_run: bool, **kwargs) -> "SendingProvider":
-    # Lazy import for the same reason `_instantly` and `_smartlead` are:
-    # heyreach.py imports THIS module for Account/Campaign/Event/Step/Variant.
-    from .heyreach import HeyReachProvider
-    return HeyReachProvider(dry_run=dry_run, **kwargs)
-
-
 def _unipile(dry_run: bool, **kwargs) -> "SendingProvider":
-    # Lazy import for the same reason `_instantly`/`_smartlead`/`_heyreach`
-    # are: unipile_provider.py imports THIS module for Account/Campaign/
-    # Event/Step/Schedule/CampaignConfig/ProviderError. WPU9: LinkedIn's
-    # own sequencer on Unipile, chosen per campaign row from the Campaigns
+    # Lazy import for the same reason `_instantly`/`_smartlead` are:
+    # unipile_provider.py imports THIS module for Account/Campaign/
+    # Event/Step/Schedule/CampaignConfig/ProviderError. The LinkedIn engine
+    # (Unipile + Convex, tools/linkedin/, provider unipile) — the only
+    # LinkedIn sending path, chosen per campaign row from the Campaigns
     # tab's column L (channel), never by `SENDING_PROVIDER` — see the
     # registry comment below.
     from .unipile_provider import UnipileProvider
@@ -206,16 +200,18 @@ def _unipile(dry_run: bool, **kwargs) -> "SendingProvider":
 # constructor are one edit, not two that can drift apart — validating
 # `chosen` against a name list and then unconditionally building
 # `InstantlyProvider` regardless of which name passed is exactly the bug
-# this registry closes. "instantly", "smartlead" and "heyreach" all build
+# this registry closes. "instantly", "smartlead" and "unipile" all build
 # today.
 #
-# NOTE: `SENDING_PROVIDER` stays `smartlead`. HeyReach is never selected by
-# this env var — LinkedIn is selected PER CAMPAIGN ROW by the Campaigns
-# tab's column L `channel` (WPL2's dispatch work), not an env flip.
+# NOTE: `SENDING_PROVIDER` picks the EMAIL provider only, and `smartlead` is
+# production. LinkedIn is never selected by this env var: a campaign row
+# whose Campaigns-tab column L `channel` reads `LinkedIn` always goes to
+# "unipile", the LinkedIn engine (Unipile + Convex, tools/linkedin/) —
+# `dispatch.LINKEDIN_PROVIDER`. HeyReach retired 2026-09-24 (decisions.md
+# 2026-09-24 17:26); any other name raises ProviderError below.
 _REGISTRY: dict[str, Callable[..., SendingProvider]] = {
     "instantly": _instantly,
     "smartlead": _smartlead,
-    "heyreach": _heyreach,
     "unipile": _unipile,
 }
 

@@ -103,16 +103,13 @@ of any kind goes there again (`decisions.md`, rule 12).
 | Webhooks: Lambda route, verification, dedupe, normaliser, completion sweep | **Live** | WP14, 2026-09-16: Vercel proxy → Lambda, smoke 4/4, subscription 855794 on gtm-ingest.vercel.app; token-only auth until Smartlead exposes a secret; Slack ping needs `SLACK_WEBHOOK_URL`; real deliveries need mailboxes |
 | Cutover: `SENDING_PROVIDER=smartlead`, Attio fields, docs, whole-loop dry run, go checklist | **Code done; go blocked on mailboxes and Luka** | WP15, 2026-09-16: flag in `.env` and the Lambda; registry has smartlead; `preflight:in_campaign`; enrollment provider fields; planner reads column K; `tools.ingest.cutover` prints the go checklist (5 ok, 3 Jay, 2 Luka); cohort dry run 25 accounts → 100 filled → 82 routed → pre-flight stops on empty sender lists |
 
-## 8 · Second channel: LinkedIn through HeyReach (`11-linkedin-heyreach.md`, 2026-09-17)
+## 8 · Second channel: LinkedIn (HeyReach retired 2026-09-24; see §9)
 
 | Node | Status | Note |
 |---|---|---|
-| Campaigns tab: channel + HeyReach id columns, 8 `li/` rows (sales pair not live), email rows live FALSE | Built | 2026-09-16; planner sheet LinkedIn block rows 11–16 with P per day |
-| HeyReach provider (`heyreach.py`) | Built, live write unproven | WPL1; 62 tests; HeyReach answers 403 "no active subscription" on writes since 09-17 08:08 and lists 0 seats |
-| Channel-aware planner, dispatch by campaign channel, LinkedIn pre-flight | Built | WPL2; live dry run filled 112 LinkedIn picks |
-| 8 campaigns in HeyReach (`campaign_reconcile --provider heyreach`) | Built, apply waits | WPL3; needs the plan active, both seats, copy approved; then webhook scope PATCH to the 8 ids |
-| LinkedIn lifecycle (events, seat report, cutover rows, sweep horizon, daily loop) | Built | WPL4; 10 webhooks on the Vercel proxy incl. the two auto-tag events |
-| First LinkedIn day (pilot 10, then 80) | Blocked | Luka: HeyReach plan, seats, copy approval, `SLACK_WEBHOOK_URL`, go rows |
+| Campaigns tab: channel column L, LinkedIn campaign id column M, 8 `li/` rows (sales pair not live), email rows live FALSE | Built | 2026-09-16; column M holds the LinkedIn engine's campaign ids (decisions.md 2026-09-24 17:26), read by position; planner sheet LinkedIn block rows 11–16 with P per day |
+| Channel-aware planner, dispatch by campaign channel, LinkedIn pre-flight | Built | WPL2; live dry run filled 112 LinkedIn picks; now serving the LinkedIn engine (Unipile + Convex, `tools/linkedin/`, provider `unipile`) |
+| HeyReach provider, HeyReach campaign reconcile, HeyReach lifecycle (webhooks, seat report, seat and webhook cutover rows), first HeyReach day | Retired | HeyReach retired 2026-09-24 (decisions.md 2026-09-24 17:26) and its code removed; LinkedIn now runs only through the engine, see §9. The 21-day LinkedIn sweep horizon (`sweep_completed.py`) and the daily loop's LinkedIn steps stay, channel-level |
 
 ## 9 · Nairon's own LinkedIn engine on Unipile and Convex (`12-linkedin-engine-prd.md`, 2026-09-18)
 

@@ -11,11 +11,18 @@ selects the id column by provider), just not in this sentence. Designed in
 (both written for Instantly and not yet updated for Smartlead); decisions in
 `context/process/decisions.md`.
 
-**2026-09-16, LinkedIn/HeyReach (WPL2) — channel-aware from top to
-bottom.** A second channel, LinkedIn (through HeyReach), landed alongside
-Email — `context/process/11-linkedin-heyreach.md` is the design, the
-2026-09-16 18:16 entry (and its 18:18 amendment) in `decisions.md` is the
-grill. The load-bearing facts for anyone editing this package next:
+**2026-09-16, LinkedIn (WPL2) — channel-aware from top to bottom.** A
+second channel, LinkedIn, landed alongside Email —
+`context/process/11-linkedin-heyreach.md` is the original (since
+superseded) channel design, the 2026-09-16 18:16 entry (and its 18:18
+amendment) in `decisions.md` is the grill. LinkedIn now sends only
+through the LinkedIn engine (Unipile + Convex, `tools/linkedin/`, provider
+`unipile`), designed in `context/process/12-linkedin-engine-prd.md`;
+HeyReach retired 2026-09-24 (decisions.md 2026-09-24 17:26). The planner
+never names a LinkedIn provider: it fills and routes by the Campaigns
+tab's column L channel, and dispatch sends every LinkedIn row to the one
+LinkedIn provider. The load-bearing facts for anyone editing this package
+next:
 
 - **`models.lane_key(channel, lane) -> f'{channel}:{lane}'` is THE key** for
   lane demand, `LaneBudget`, executed counts and the loop's KPI state, from
@@ -75,15 +82,16 @@ grill. The load-bearing facts for anyone editing this package next:
   a LinkedIn row (`channel == 'LinkedIn'`, or a name starting `li/`) reads
   its use case from column H, falling back to its own variant token
   (`'note'`/`'no-note'`) only when H is blank or `'-'`. A LinkedIn
-  campaign's id comes from column M (`HeyReach id`) regardless of
-  `SENDING_PROVIDER` — HeyReach is never selected by the email
-  id-column logic at all.
+  campaign's id comes from column M (the LinkedIn engine's campaign id,
+  `COL_LINKEDIN_ID` in `sheet.read_campaigns`) regardless of
+  `SENDING_PROVIDER`, which selects the EMAIL provider only. Column M is
+  read by position; its header text is never read.
 - **Live dry-run evidence** (`tools/planner/runs/2026-09-17-wpl2-linkedin-dry.json`,
   read against the live sheet with `--date 2026-09-16`, the pinned cohort):
   112 people filled, every one of them on LinkedIn (as expected — every
   email campaign row is live=FALSE today). Zero routed: 48 stop
-  `route:no_campaign_id` (a live, matching LinkedIn row whose column M is
-  still blank — WPL3 hasn't created the 8 HeyReach campaigns yet), 60 stop
+  `route:no_campaign_id` (a live, matching LinkedIn row whose column M was
+  still blank on that date), 60 stop
   `route:no_live_row` (mostly sales-lane picks — both LinkedIn sales rows
   are `live=FALSE` per the 18:18 amendment), 4 stop `route:channel_mismatch`.
   Zero routed is the CORRECT outcome of this run, not a defect.
@@ -355,9 +363,12 @@ exactly one bucket.
   issue (`tools/ingest/CLAUDE.md`'s WP12 section once flagged `sheet.py`
   as "reads column B with no provider awareness"; it is fixed).
   **A LinkedIn row (2026-09-16) is the one exception**: its id ALWAYS
-  comes from column M (`HeyReach id`), regardless of `SENDING_PROVIDER` —
-  HeyReach is not an email-sending provider, so the provider-selected
-  column logic above never applies to it.
+  comes from column M (the LinkedIn campaign id; the LinkedIn engine's
+  campaign ids since 2026-09-24), regardless of `SENDING_PROVIDER`. That
+  variable selects the EMAIL provider only; LinkedIn rows belong to the
+  LinkedIn engine (provider `unipile`), so the provider-selected column
+  logic above never applies to them. Column M is read by position and its
+  header text is never read.
 - **The sheet read is ragged — never index blind.** The Google Sheets API
   truncates trailing empty cells, so a Campaigns row can arrive with as few
   as 8 cells (no required vars, no live) and a demand row can be shorter
@@ -379,11 +390,12 @@ exactly one bucket.
   routable, so it's never a survivor. **The LinkedIn rows are a different
   story** — 6 of 8 are live TRUE (podcast ×2, mentorship ×2, content ×2;
   the two sales rows stay FALSE per the 18:18 amendment), so a dry run
-  against the live sheet fills real LinkedIn picks and benches them
-  `route:no_campaign_id` (column M still blank, pending WPL3) rather than
+  against the live sheet fills real LinkedIn picks, and any whose live
+  row still has a blank column M bench `route:no_campaign_id` rather than
   `route:no_live_row` — see the live dry-run evidence above. Don't "fix"
   either gap by loosening the `live = TRUE` filter; fix the tab
-  (`04-decision-layer.md`, "Fixes the tab needs", and WPL3 for column M).
+  (`04-decision-layer.md`, "Fixes the tab needs", and the LinkedIn
+  engine's campaign id in column M).
 - **The planner writes `routing.json` but does NOT put anyone in the
   Campaign queue.** `tools.ingest.dispatch.execute` pushes whoever is
   already in the queue, using the routed segment `routing.json` hands it —

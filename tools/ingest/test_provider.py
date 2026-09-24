@@ -228,22 +228,20 @@ def test_factory_builds_smartlead():
     check("smartlead builds -> SmartleadProvider", isinstance(p, SmartleadProvider), True)
 
 
-def test_factory_builds_heyreach():
-    # The third registered provider, WPL1: it builds, it is a
-    # HeyReachProvider, and dry_run carries through exactly like every
-    # other provider name. api_key="" explicitly on every call — a fake key
-    # falling back to a real HEYREACH_API_KEY in the shell would break the
-    # no-network isolation this whole module depends on.
-    from .heyreach import HeyReachProvider
-    p = provider_get(dry_run=True, name="heyreach", api_key="")
-    check("heyreach builds -> name", p.name, "heyreach")
-    check("heyreach builds -> dry_run", p.dry_run, True)
-    check("heyreach builds -> HeyReachProvider", isinstance(p, HeyReachProvider), True)
-    check("heyreach registered in PROVIDERS", "heyreach" in PROVIDERS, True)
+def test_factory_refuses_retired_heyreach():
+    # HeyReach retired 2026-09-24 (decisions.md 2026-09-24 17:26): the name
+    # is no longer registered, so it raises ProviderError exactly like any
+    # other unknown name — never a silent fallback to some other provider.
+    check("heyreach not in PROVIDERS", "heyreach" in PROVIDERS, False)
+    try:
+        provider_get(dry_run=True, name="heyreach", api_key="")
+        FAILURES.append("factory should have refused the retired name 'heyreach'")
+    except ProviderError as e:
+        check("retired heyreach error names the refused value", "heyreach" in str(e), True)
 
 
 def test_factory_builds_unipile():
-    # The fourth registered provider, WPU9: it builds, it is a
+    # The third registered provider, WPU9: it builds, it is a
     # UnipileProvider, and dry_run carries through exactly like every
     # other provider name. A fake `client=` is injected here the same way
     # every other WPU9 test does — see the FakeEngineClient section below
@@ -713,19 +711,6 @@ def test_instantly_provider_implements_every_protocol_method():
         check(f"InstantlyProvider has attribute {attr}", hasattr(p, attr), True)
 
 
-def test_heyreach_provider_implements_every_protocol_method():
-    from .heyreach import HeyReachProvider
-    p = HeyReachProvider(api_key="", dry_run=True)
-    for method in ("campaign", "campaigns", "create_campaign", "rename_campaign",
-                  "update_campaign", "activate", "set_sequence", "accounts",
-                  "assign_accounts", "add_lead", "campaigns_holding", "pause_lead",
-                  "unsubscribe_lead", "analytics", "lead_cap", "verify_webhook",
-                  "normalise_event"):
-        check(f"HeyReachProvider has {method}()", hasattr(p, method) and callable(getattr(p, method)), True)
-    for attr in ("name", "api_key", "dry_run", "pushes_skipped", "reactivations"):
-        check(f"HeyReachProvider has attribute {attr}", hasattr(p, attr), True)
-
-
 def test_provider_module_touches_no_network():
     # Sanity check that provider.py itself has no urllib/socket import at
     # all — the module docstring's promise, made mechanically checkable.
@@ -948,16 +933,17 @@ def test_events_vocab_exact_order_and_reexport_identity():
 
 def test_factory1_selection_and_refusal():
     import os
-    # PROV-2: the registry is exactly these four names, in this order — the
+    # PROV-2: the registry is exactly these three names, in this order — the
     # same tuple every ProviderError message is built from, and the exact
-    # thing that keeps a fifth silently-added provider from going unnoticed
-    # by this suite. Updated for WPU9: "unipile" joins the registry LAST,
-    # never selected by SENDING_PROVIDER itself (that stays "smartlead" —
-    # LinkedIn is chosen per campaign row, from the Campaigns tab's column
-    # L), but present so provider.get(name="unipile") resolves and
-    # test_factory_builds_unipile's PROVIDERS check holds.
-    check("PROV-2 PROVIDERS is exactly (instantly, smartlead, heyreach, unipile)", PROVIDERS,
-          ("instantly", "smartlead", "heyreach", "unipile"))
+    # thing that keeps a fourth silently-added provider from going unnoticed
+    # by this suite. "unipile" (the LinkedIn engine) is never selected by
+    # SENDING_PROVIDER itself (that picks the EMAIL provider — LinkedIn is
+    # chosen per campaign row, from the Campaigns tab's column L), but is
+    # present so provider.get(name="unipile") resolves and
+    # test_factory_builds_unipile's PROVIDERS check holds. HeyReach retired
+    # 2026-09-24 and is no longer registered.
+    check("PROV-2 PROVIDERS is exactly (instantly, smartlead, unipile)", PROVIDERS,
+          ("instantly", "smartlead", "unipile"))
     saved = os.environ.get("SENDING_PROVIDER")
     had = "SENDING_PROVIDER" in os.environ
     try:
@@ -1960,8 +1946,8 @@ TESTS_UNIPILE = (
 # assertions live here, in unit 3's file). Every test below calls the REAL
 # function unit 4 wrote — never a re-implementation — over the fixtures
 # this unit owns (`fixtures/unipile/campaigns.json`,
-# `fixtures/unipile/linkedin_people.csv`), proving: channel-aware routing
-# to 'unipile' (`dispatch.routing_linkedin_provider`), the governor-peek-
+# `fixtures/unipile/linkedin_people.csv`), proving: the LinkedIn provider
+# is always 'unipile' (`dispatch.LINKEDIN_PROVIDER`), the governor-peek-
 # refuses-an-unpaceable-push gate (`preflight.judge_campaign`'s
 # `seat_cannot_pace` blocking code, wired off `campaigns.json`'s own
 # `seatCapacity` block), and the no-brace/note-length/missing-variable/
@@ -2041,33 +2027,58 @@ def _wiring_lead(row: dict, *, person: dict, company: dict | None):
     )
 
 
-def test_unipile_wiring_routing_linkedin_provider_defaults_and_selects():
+def test_unipile_wiring_linkedin_provider_is_always_unipile():
+    # The LinkedIn provider is a constant, not a routing choice: no routing
+    # key, env var or constructor argument can select any other one.
+    # `LINKEDIN_PROVIDER_KEY` stays a RESERVED routing key (old routing
+    # files may carry it) that `normalize_routing` skips; its value is
+    # ignored. The per-run selector and the name tuple it validated against
+    # are gone.
     from . import dispatch
-    check("WIRING-ROUTE no routing key -> heyreach default",
-          dispatch.routing_linkedin_provider({}), "heyreach")
-    check("WIRING-ROUTE not a dict -> heyreach default",
-          dispatch.routing_linkedin_provider(None), "heyreach")
-    check("WIRING-ROUTE unrecognised value -> heyreach default",
-          dispatch.routing_linkedin_provider({"linkedin_provider": "bogus"}), "heyreach")
-    check("WIRING-ROUTE explicit 'unipile' selects unipile",
-          dispatch.routing_linkedin_provider({"linkedin_provider": "unipile"}), "unipile")
+    check("WIRING-ROUTE LINKEDIN_PROVIDER is 'unipile'", dispatch.LINKEDIN_PROVIDER, "unipile")
+    check("WIRING-ROUTE LINKEDIN_PROVIDER is a registered provider name",
+          dispatch.LINKEDIN_PROVIDER in PROVIDERS, True)
+    check("WIRING-ROUTE LINKEDIN_PROVIDER_KEY is still the reserved key 'linkedin_provider'",
+          dispatch.LINKEDIN_PROVIDER_KEY, "linkedin_provider")
+    check("WIRING-ROUTE normalize_routing skips a legacy linkedin_provider key, whatever its value",
+          dispatch.normalize_routing({"seg": ["c1"], "linkedin_provider": "heyreach"}),
+          {"seg": {"campaigns": ["c1"], "require": []}})
+    check("WIRING-ROUTE the per-run LinkedIn provider selector no longer exists",
+          hasattr(dispatch, "routing_linkedin_provider"), False)
+    check("WIRING-ROUTE the LinkedIn provider name tuple no longer exists",
+          hasattr(dispatch, "LINKEDIN_PROVIDERS"), False)
 
 
-def test_unipile_wiring_dispatcher_builds_real_unipile_provider_when_routed():
-    # A real `Dispatcher`, never a re-implementation, actually builds a
-    # `UnipileProvider` instance the moment its own routing-derived name
-    # reads 'unipile' — `_ensure_linkedin_provider` is unit 4's code,
-    # called here exactly as `execute()` calls it.
+def test_unipile_wiring_dispatcher_builds_real_unipile_provider():
+    # A real `Dispatcher`, never a re-implementation, builds a
+    # `UnipileProvider` instance with nothing set at all — no routing read,
+    # no constructor override — carrying the parsed LinkedIn copy doc.
+    # `_ensure_linkedin_provider` is unit 4's code, called here exactly as
+    # `execute()` calls it. The old `linkedin_provider_name=` constructor
+    # keyword is gone.
     from .dispatch import Dispatcher
     from .unipile_provider import UnipileProvider
     fake_attio = type("FakeAttioDryRun", (), {"dry_run": True})()
     d = Dispatcher(attio=fake_attio, provider=object())
-    d._routing_linkedin_provider = "unipile"
     li_provider = d._ensure_linkedin_provider()
     check("WIRING-DISPATCH builds a real UnipileProvider, not a re-implementation",
           isinstance(li_provider, UnipileProvider), True)
+    check("WIRING-DISPATCH the built provider is named 'unipile'", li_provider.name, "unipile")
+    check("WIRING-DISPATCH the built provider carries the Dispatcher's parsed copy doc",
+          li_provider.linkedin_copy, d._linkedin_copy_specs() or {})
+    check("WIRING-DISPATCH a second call reuses the same provider, never rebuilds",
+          d._ensure_linkedin_provider() is li_provider, True)
     check("WIRING-DISPATCH provider_for a LinkedIn cid returns it",
           d.provider_for("any-cid") is li_provider, False)  # channel_for defaults 'Email' with no routing set
+    try:
+        Dispatcher(attio=fake_attio, provider=object(), linkedin_provider_name="unipile")
+        FAILURES.append("WIRING-DISPATCH linkedin_provider_name= should no longer be accepted")
+    except TypeError:
+        pass
+    injected = object()
+    d2 = Dispatcher(attio=fake_attio, provider=object(), linkedin_provider=injected)
+    check("WIRING-DISPATCH an injected linkedin_provider is honoured, never overwritten",
+          d2._ensure_linkedin_provider() is injected, True)
 
 
 def test_unipile_wiring_governor_peek_blocks_seat_cannot_pace():
@@ -2100,15 +2111,16 @@ def test_unipile_wiring_governor_peek_blocks_seat_cannot_pace():
 
 def test_unipile_wiring_linkedin_people_csv_six_timezone_branches():
     # linkedin_people.csv's six FIXTURES REQUIRED rows, each through the
-    # REAL `preflight.judge_lead`, `gates.linkedin_provider_name='unipile'`
-    # so the three WPU9 gates (country, no-brace, note-length) actually
-    # run. Each row lands in exactly one bucket.
+    # REAL `preflight.judge_lead` with a `Gates` given, so the three WPU9
+    # gates (country, no-brace, note-length) actually run — they run for
+    # every LinkedIn lead whenever `gates` is not None. Each row lands in
+    # exactly one bucket.
     from . import preflight as pf
     from tools.linkedin import timezones as li_timezones
 
     rows = {r["person_id"]: r for r in _unipile_people_rows()}
     check("WIRING-CSV six rows present", len(rows), 6)
-    gates = pf.Gates(today=_date(2026, 9, 19), linkedin_provider_name="unipile")
+    gates = pf.Gates(today=_date(2026, 9, 19))
     icp = {"require_target_level": False}
 
     # p_ca: California -> America/Los_Angeles, source 'state'. Clean pass.
@@ -2212,7 +2224,7 @@ def test_unipile_wiring_blank_message_step_stops_missing_variable():
                 render_candidates=(
                     ("camp-podcast-1", spec, "li/podcast/L4/Owner/note", "Mahan"),
                 ))
-    gates = pf.Gates(today=_date(2026, 9, 19), linkedin_provider_name="unipile")
+    gates = pf.Gates(today=_date(2026, 9, 19))
     icp = {"require_target_level": False}
     failures, flags = pf.judge_lead(lead, icp=icp, in_campaigns=set(), gates=gates)
     check("WIRING-BLANK-M1 stopped missing_variable, and only that",
@@ -2224,8 +2236,8 @@ def test_unipile_wiring_blank_message_step_stops_missing_variable():
 
 
 TESTS_UNIPILE_WIRING = (
-    test_unipile_wiring_routing_linkedin_provider_defaults_and_selects,
-    test_unipile_wiring_dispatcher_builds_real_unipile_provider_when_routed,
+    test_unipile_wiring_linkedin_provider_is_always_unipile,
+    test_unipile_wiring_dispatcher_builds_real_unipile_provider,
     test_unipile_wiring_governor_peek_blocks_seat_cannot_pace,
     test_unipile_wiring_linkedin_people_csv_six_timezone_branches,
     test_unipile_wiring_blank_message_step_stops_missing_variable,
@@ -2328,7 +2340,7 @@ TESTS = (
     test_factory_reads_env_var,
     test_factory_refuses_unknown_provider,
     test_factory_builds_smartlead,
-    test_factory_builds_heyreach,
+    test_factory_refuses_retired_heyreach,
     test_factory_builds_unipile,
     test_factory_name_beats_env,
     test_keyless_provider_short_circuits,
@@ -2366,7 +2378,6 @@ TESTS = (
     test_lead_cap_arithmetic_no_key_returns_none,
     test_lead_cap_shares_workspace_lead_cap_constant,
     test_instantly_provider_implements_every_protocol_method,
-    test_heyreach_provider_implements_every_protocol_method,
     test_provider_module_touches_no_network,
     test_camp1_recorded_campaign,
     test_camp2_live_shape_campaign,

@@ -141,7 +141,7 @@ CF_BASE = "https://api.cloudflare.com/client/v4"
 IK_BASE = "https://api.inboxkit.com"
 REDIRECT_PHASE = "http_request_dynamic_redirect"
 DEFAULT_WORKSPACE = "da5d0fb6-a59d-433a-915f-28a44e56f5b6"
-USER_AGENT = "gtm-hub-dispatch/1.0"  # same literal smartlead.py/heyreach.py/inboxkit_export.py send
+USER_AGENT = "gtm-hub-dispatch/1.0"  # same literal smartlead.py/inboxkit_export.py send
 
 PLACEHOLDER_IP = "192.0.2.1"
 REGISTER_COST_USD = 10.46

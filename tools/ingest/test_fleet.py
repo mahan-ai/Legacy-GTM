@@ -28,7 +28,6 @@ from .fleet import (
     CREDENTIAL_COLUMNS,
     DEFAULT_WARMUP_CONFIG,
     FLEET_REASONS,
-    LINKEDIN_DAILY_LIMIT_PER_SEAT,
     REQUIRED_BCC,
     SECRET_COLUMNS,
     cmd_bcc,
@@ -36,7 +35,6 @@ from .fleet import (
     cmd_limits,
     cmd_oauth_status,
     cmd_report,
-    cmd_seats,
     cmd_warm,
     credentials_body,
     imap_mismatch,
@@ -52,7 +50,7 @@ from .fleet import (
     smtp_type,
     warmup_ready,
 )
-from .provider import Account, Campaign
+from .provider import Account
 from .smartlead import SmartleadError, SmartleadProvider, to_account
 from .test_run_isolation import isolated_runs, real_runs_snapshot
 
@@ -272,221 +270,6 @@ def _bcc_calls(calls) -> list[tuple[int, dict]]:
         if m:
             out.append((int(m.group(1)), body))
     return out
-
-
-# ---------------------------------------------------------------- WPL4 unit B: LinkedIn seats
-
-class _FakeHeyReach:
-    """Duck-typed on exactly the three methods `fleet.seat_rows`/`cmd_seats`
-    call — `.accounts()`, `.campaigns()`, `._request(method, path,
-    body=None, params=None)` — driven by the two `wpl4-heyreach-*` fixture
-    files by default. Never reaches the network. `self.calls` records every
-    call as `('accounts',)` / `('campaigns',)` / `('_request', method,
-    path)` so a test can assert the only reads made were the three allowed
-    ones (`li_account/GetAll`, `campaign/GetAll`, `stats/GetOverallStats`,
-    represented here by the Protocol methods plus the one raw path)."""
-
-    def __init__(self, *, seats: dict | None = None, stats: dict | None = None,
-                campaign_ids: tuple[str, ...] = ("502268",),
-                accounts_error: str | None = None,
-                campaigns_error: str | None = None,
-                stats_error: str | None = None):
-        self._seats = seats if seats is not None else fx("wpl4-heyreach-seats.json")
-        self._stats = stats if stats is not None else fx("wpl4-heyreach-stats.json")
-        self._campaign_ids = list(campaign_ids)
-        self._accounts_error = accounts_error
-        self._campaigns_error = campaigns_error
-        self._stats_error = stats_error
-        self.calls: list[tuple] = []
-
-    def accounts(self) -> dict[str, Account]:
-        self.calls.append(("accounts",))
-        if self._accounts_error is not None:
-            raise RuntimeError(self._accounts_error)
-        out: dict[str, Account] = {}
-        for item in self._seats.get("items", []):
-            email = (item.get("emailAddress") or "").strip().lower()
-            out[email] = Account(
-                email=email,
-                from_name=f"{item.get('firstName', '')} {item.get('lastName', '')}".strip(),
-                healthy=bool(item.get("authIsValid")),
-                daily_limit=0,
-                warmed=False,
-                bcc=(),
-                raw=dict(item),
-            )
-        return out
-
-    def campaigns(self) -> list[Campaign]:
-        self.calls.append(("campaigns",))
-        if self._campaigns_error is not None:
-            raise RuntimeError(self._campaigns_error)
-        return [Campaign(id=cid) for cid in self._campaign_ids]
-
-    def _request(self, method, path, body=None, params=None):
-        self.calls.append(("_request", method, path))
-        if self._stats_error is not None:
-            raise RuntimeError(self._stats_error)
-        if method == "POST" and path == "/stats/GetOverallStats":
-            account_ids = (body or {}).get("accountIds") or []
-            seat_id = str(account_ids[0]) if account_ids else None
-            return self._stats.get(
-                seat_id, {"overallStats": {"connectionsSent": 0, "messagesSent": 0}})
-        raise AssertionError(f"_FakeHeyReach: no route mapped for {method} {path}")
-
-
-def test_seats_two_of_three_connected_ready():
-    fake = _FakeHeyReach()
-    with tempfile.TemporaryDirectory() as tmp:
-        code, report = cmd_seats(provider=fake, directory=tmp)
-        _record_stops(report)
-    summary = report["report"]["summary"]
-    check("summary reads ready=True (2 of 3 connected)", summary["ready"], True)
-    check("summary connected count is 2", summary["connected"], 2)
-    seats_stage = next(s for s in report["stages"] if s["name"] == "seats")
-    check("4 rows arrived (quorum + 3 seats)", seats_stage["arrived"], 4)
-    check("3 rows pass (quorum + 2 connected seats)", seats_stage["passed"], 3)
-    check("1 row stops (the unhealthy seat)", len(seats_stage["stopped"]), 1)
-    check("the stopped row is the stale/unhealthy seat, prep:seat_disconnected",
-          next(s["reason"] for s in seats_stage["stopped"]
-               if s["id"] == "stale@naironai.com"),
-          "prep:seat_disconnected")
-    check("cmd_seats exits 0", code, 0)
-    check("report balanced", report["balanced"], True)
-
-
-def test_seats_one_connected_stops_missing():
-    seats = {"totalCount": 1, "items": [{
-        "id": 210622, "emailAddress": "lukaericba@gmail.com", "firstName": "Luka",
-        "lastName": "Erić", "profileUrl": "https://www.linkedin.com/in/lukaeric",
-        "authIsValid": True,
-    }]}
-    fake = _FakeHeyReach(seats=seats)
-    with tempfile.TemporaryDirectory() as tmp:
-        code, report = cmd_seats(provider=fake, directory=tmp)
-        _record_stops(report)
-    check("ready is False with only 1 connected seat", report["report"]["summary"]["ready"], False)
-    seats_stage = next(s for s in report["stages"] if s["name"] == "seats")
-    check("quorum row stops prep:seat_missing",
-          next(s["reason"] for s in seats_stage["stopped"] if s["id"] == "seat_quorum"),
-          "prep:seat_missing")
-    check("cmd_seats still exits 0 (a legitimate stop, not a bug)", code, 0)
-    check("report balanced", report["balanced"], True)
-
-
-def test_seats_empty_list_stops_missing_and_names_the_ui_crosscheck():
-    fake = _FakeHeyReach(seats={"totalCount": 0, "items": []})
-    with tempfile.TemporaryDirectory() as tmp:
-        code, report = cmd_seats(provider=fake, directory=tmp)
-        _record_stops(report)
-    seats_stage = next(s for s in report["stages"] if s["name"] == "seats")
-    check("exactly 1 row arrives (the quorum row alone)", seats_stage["arrived"], 1)
-    quorum_stop = next(s for s in seats_stage["stopped"] if s["id"] == "seat_quorum")
-    check("quorum stops prep:seat_missing", quorum_stop["reason"], "prep:seat_missing")
-    check("the detail mentions the HeyReach UI cross-check",
-          "HeyReach UI" in quorum_stop["detail"], True)
-    check("the detail names the 2026-09-16 contradiction (seat 210622)",
-          "210622" in quorum_stop["detail"], True)
-    check("cmd_seats exits 0", code, 0)
-
-
-def test_seats_unreadable_accounts_carries_vendor_text_verbatim():
-    vendor_text = "HeyReach 503: li_account/GetAll temporarily unavailable"
-    fake = _FakeHeyReach(accounts_error=vendor_text)
-    with tempfile.TemporaryDirectory() as tmp:
-        code, report = cmd_seats(provider=fake, directory=tmp)
-        _record_stops(report)
-    seats_stage = next(s for s in report["stages"] if s["name"] == "seats")
-    check("exactly 1 row arrives (accounts() never got far enough to list seats)",
-          seats_stage["arrived"], 1)
-    quorum_stop = next(s for s in seats_stage["stopped"] if s["id"] == "seat_quorum")
-    check("quorum stops prep:seat_unreadable, not prep:seat_missing",
-          quorum_stop["reason"], "prep:seat_unreadable")
-    check("the vendor text appears verbatim in the detail",
-          quorum_stop["detail"], vendor_text)
-    check("cmd_seats exits 0 (an honest, balanced report)", code, 0)
-
-
-def test_seats_seat_at_limit_is_flagged_over_limit():
-    fake = _FakeHeyReach()  # 210999 sends 40, assumed daily_limit 40
-    with tempfile.TemporaryDirectory() as tmp:
-        _, report = cmd_seats(provider=fake, directory=tmp)
-        _record_stops(report)
-    seats_stage = next(s for s in report["stages"] if s["name"] == "seats")
-    check("210999's row is flagged prep:seat_over_limit",
-          any(f["id"] == "mahan@naironai.com" and f["reason"] == "prep:seat_over_limit"
-              for f in seats_stage["flags"]), True)
-
-
-def test_seats_vendor_limit_absent_falls_back_to_ours():
-    fake = _FakeHeyReach()
-    with tempfile.TemporaryDirectory() as tmp:
-        _, report = cmd_seats(provider=fake, directory=tmp)
-        _record_stops(report)
-    rows = {r["email"]: r for r in report["report"]["seats"]}
-    row = rows["lukaericba@gmail.com"]
-    check("daily_limit falls back to LINKEDIN_DAILY_LIMIT_PER_SEAT",
-          row["daily_limit"], LINKEDIN_DAILY_LIMIT_PER_SEAT)
-    check("limit_source reads 'ours'", row["limit_source"], "ours")
-    seats_stage = next(s for s in report["stages"] if s["name"] == "seats")
-    check("the row is flagged prep:seat_limit_assumed",
-          any(f["id"] == "lukaericba@gmail.com" and f["reason"] == "prep:seat_limit_assumed"
-              for f in seats_stage["flags"]), True)
-
-
-def test_seats_no_campaigns_means_no_stats_call_and_stats_unavailable_flag():
-    fake = _FakeHeyReach(campaign_ids=())
-    with tempfile.TemporaryDirectory() as tmp:
-        _, report = cmd_seats(provider=fake, directory=tmp)
-        _record_stops(report)
-    rows = {r["email"]: r for r in report["report"]["seats"]}
-    row = rows["lukaericba@gmail.com"]
-    check("sends_today is None when there are no campaigns to scope stats to",
-          row["sends_today"], None)
-    seats_stage = next(s for s in report["stages"] if s["name"] == "seats")
-    check("the row is flagged prep:seat_stats_unavailable",
-          any(f["id"] == "lukaericba@gmail.com" and f["reason"] == "prep:seat_stats_unavailable"
-              for f in seats_stage["flags"]), True)
-    stats_calls = [c for c in fake.calls if c[0] == "_request" and c[2] == "/stats/GetOverallStats"]
-    check("no /stats/GetOverallStats call was made", stats_calls, [])
-
-
-def test_seats_only_touches_the_three_allowed_reads():
-    fake = _FakeHeyReach()
-    with tempfile.TemporaryDirectory() as tmp:
-        code, report = cmd_seats(provider=fake, directory=tmp)
-        _record_stops(report)
-    check("cmd_seats exits 0", code, 0)
-    check("accounts() was called", ("accounts",) in fake.calls, True)
-    check("campaigns() was called", ("campaigns",) in fake.calls, True)
-    for call in fake.calls:
-        if call[0] == "_request":
-            check("every _request call is POST /stats/GetOverallStats",
-                  (call[1], call[2]), ("POST", "/stats/GetOverallStats"))
-        else:
-            check("every non-_request call is accounts or campaigns",
-                  call[0] in ("accounts", "campaigns"), True)
-
-
-def test_seats_has_no_apply_flag():
-    # Same structural check as test_report_has_no_apply_flag, extended to
-    # the sibling "seats" command: a one-line registration, no --apply ever
-    # added to it.
-    with open(fleet.__file__) as f:
-        lines = f.read().splitlines()
-    idx = next(i for i, l in enumerate(lines) if 'sub.add_parser("seats")' in l)
-    check('the seats subparser is a one-line registration (no --apply added)',
-          lines[idx].strip(), 'sub.add_parser("seats")')
-
-
-def test_seats_report_persisted_and_balanced():
-    fake = _FakeHeyReach()
-    with tempfile.TemporaryDirectory() as tmp:
-        _, report = cmd_seats(provider=fake, directory=tmp)
-        _record_stops(report)
-        files = os.listdir(tmp)
-    check("exactly one report file written", len(files), 1)
-    check("report says balanced", report["balanced"], True)
 
 
 # ---------------------------------------------------------------- 1-2. read_credentials
@@ -1591,7 +1374,7 @@ def test_limits_flags_already_set_and_no_platform_config():
 
 
 def test_limits_has_apply_flag():
-    # Unlike report/oauth-status/seats, `limits` DOES write (under --apply)
+    # Unlike report/oauth-status, `limits` DOES write (under --apply)
     # — a structural check that its subparser really registers `--apply`.
     with open(fleet.__file__) as f:
         src = f.read()
@@ -1603,9 +1386,18 @@ def test_limits_has_apply_flag():
 
 # ---------------------------------------------------------------- 22. every code reachable
 
+# The `seats` stage is retired: `fleet seats` was the HeyReach seat report,
+# and HeyReach retired 2026-09-24 (decisions.md 2026-09-24 17:26). Its code
+# stays declared in `reasons.FLEET_REASONS['seats']` only so committed run
+# reports still parse (ledger law, tools/CLAUDE.md); nothing emits it now.
+RETIRED_FLEET_STAGES = ("seats",)
+
+
 def test_every_fleet_reason_code_is_reachable():
     all_codes: set[str] = set()
-    for codes in FLEET_REASONS.values():
+    for stage, codes in FLEET_REASONS.items():
+        if stage in RETIRED_FLEET_STAGES:
+            continue
         all_codes |= set(codes)
     missing = all_codes - _REACHED_CODES
     check(f"every FLEET_REASONS stop code was reached by some earlier test "
@@ -1667,17 +1459,6 @@ TESTS = (
     test_limits_write_failure_stops_limits_failed_verbatim,
     test_limits_flags_already_set_and_no_platform_config,
     test_limits_has_apply_flag,
-    # WPL4 unit B: LinkedIn seat report
-    test_seats_two_of_three_connected_ready,
-    test_seats_one_connected_stops_missing,
-    test_seats_empty_list_stops_missing_and_names_the_ui_crosscheck,
-    test_seats_unreadable_accounts_carries_vendor_text_verbatim,
-    test_seats_seat_at_limit_is_flagged_over_limit,
-    test_seats_vendor_limit_absent_falls_back_to_ours,
-    test_seats_no_campaigns_means_no_stats_call_and_stats_unavailable_flag,
-    test_seats_only_touches_the_three_allowed_reads,
-    test_seats_has_no_apply_flag,
-    test_seats_report_persisted_and_balanced,
     # must run last — it reads what every earlier test folded into _REACHED_CODES
     test_every_fleet_reason_code_is_reachable,
 )

@@ -22,7 +22,7 @@ should become), because the two are easy to confuse and the gap is the work.
 | 14 | LinkedIn engine review pack | `14-linkedin-engine-review-pack.md` | brief, reading order, critique questions and open items for Luka's architect |
 | 13 | LinkedIn engine setup | `13-linkedin-engine-setup.md` | the accounts Luka creates: Convex deployment, Unipile workspace, the throwaway seat, Slack |
 | 12 | LinkedIn engine PRD | `12-linkedin-engine-prd.md` | our own sequencer on Unipile: safety model, governor, architecture, build plan; canary on Mahan's throwaway |
-| 11 | LinkedIn through HeyReach | `11-linkedin-heyreach.md` | the second channel on the same machine; HeyReach until the engine's canary passes |
+| 11 | LinkedIn channel contract (HeyReach-era design, superseded 2026-09-24) | `11-linkedin-heyreach.md` | §1 still describes how the LinkedIn lane plugs into planner, route, dispatch and pre-flight; HeyReach retired 2026-09-24 (decisions.md 2026-09-24 17:26), and the LinkedIn engine (row 12) is the only LinkedIn path |
 | 10 | Smartlead migration | `10-smartlead-migration.md` | provider layer, the six packages WP10–WP15, cutover checklist; sending runs on Smartlead from 2026-09-16 |
 | 9 | Operating the loop as an agent | `09-agent-operator.md` | how a Claude Code swarm runs the day: `workflows/daily-loop.js`, batches of 25 until the KPI |
 | 7 | Post-reply system | later | replies to humans, bounces, unsubscribes, deals |

@@ -48,7 +48,7 @@ The agent needs exactly three tools. That is this spec.
   UI, not code. The agent runbook lives in
   `gtm-hub/tools/ingest/docs/hive-dispatch-agent.md` §5.
 - Any Composio-side registration (see §5 — decision record).
-- HeyReach/LinkedIn dispatch (gtm-hub v1 is email-only).
+- LinkedIn dispatch (gtm-hub v1 is email-only).
 
 ## 3 · The API surface being wrapped
 
@@ -73,7 +73,7 @@ a forgotten flag is a dry run, never a send.
   "queue_list": "Campaign queue",
   "queued": 1930,
   "routable_email": 1650,          // v1 is email-only
-  "waiting_for_heyreach": 240,
+  "waiting_for_linkedin": 240,     // LinkedIn-only people, reachable through the LinkedIn engine
   "unreachable_no_channel": 40,
   "segments": [
     {

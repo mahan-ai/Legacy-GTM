@@ -16,7 +16,7 @@ from __future__ import annotations
 import sys
 
 from .dispatch import CHANNELS_KEY, PEOPLE_KEY, PERSON_CHANNEL_KEY, Dispatcher, segment_key
-from .test_ingest import (_ICP, _FakeAttio, _FakeHeyReach, _FakeInstantly, _campaign,
+from .test_ingest import (_ICP, _FakeAttio, _FakeInstantly, _FakeUnipile, _campaign,
                           _company, _li_campaign, _person)
 from .test_run_isolation import isolated_runs, real_runs_snapshot
 
@@ -265,7 +265,9 @@ def test_dispatch_max_push_second_run_picks_up_capped() -> None:
 # (cid-a) and one LinkedIn (cid-b), ranked together by the routing file's
 # own `people` order (5 Email people, then 5 LinkedIn people). A cap of 6
 # must let all 5 Email people through AND the first LinkedIn person, never
-# stopping at the channel boundary.
+# stopping at the channel boundary. The LinkedIn side runs through the
+# LinkedIn engine provider (`_FakeUnipile`), so every LinkedIn person also
+# clears the render and country gates on the way (a US state on file).
 
 def test_dispatch_max_push_cap_spans_channels() -> None:
     companies: list[dict] = []
@@ -281,7 +283,8 @@ def test_dispatch_max_push_cap_spans_channels() -> None:
         companies.append(co)
         people_li.append(_person(f"p-cap-b{i}", "B", str(i), f"p-cap-b{i}@x.example",
                                  company=f"co-cap-b{i}", seniority="VP",
-                                 linkedin=f"https://www.linkedin.com/in/cap-b{i}"))
+                                 linkedin=f"https://www.linkedin.com/in/cap-b{i}",
+                                 location=("WA", "US")))
 
     key_email = segment_key(people_email[0], companies[0])[0]
     key_li = segment_key(people_li[0], companies[5])[0]
@@ -301,7 +304,7 @@ def test_dispatch_max_push_cap_spans_channels() -> None:
     }
     attio = _FakeAttio(people_email + people_li, companies, [], dry_run=False)
     email_provider = _FakeInstantly({"cid-cap-a": email_campaign}, membership={}, dry_run=False)
-    li_provider = _FakeHeyReach({"cid-cap-b": li_campaign}, membership={}, dry_run=False)
+    li_provider = _FakeUnipile({"cid-cap-b": li_campaign}, membership={}, dry_run=False)
     report = Dispatcher(attio, email_provider, icp=_ICP, linkedin_provider=li_provider).execute(
         routing, write_run_report=False, max_push=6)
 

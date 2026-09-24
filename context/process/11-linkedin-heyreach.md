@@ -1,5 +1,13 @@
 # 11 · LinkedIn through HeyReach: the second channel, live on 2026-09-16
 
+> **Superseded 2026-09-24. HeyReach retired (decisions.md 2026-09-24 17:26).**
+> The LinkedIn engine (Unipile + Convex, `tools/linkedin/`, provider `unipile`,
+> `12-linkedin-engine-prd.md`) is the only LinkedIn path. §1's channel contract
+> (the Campaigns tab channel column, and how the LinkedIn lane plugs into the
+> planner, route, dispatch and pre-flight) still applies. Every HeyReach-specific
+> statement below is history. This file keeps its path because the PRD and the
+> history cite it.
+
 Why: mailboxes for Smartlead may take two weeks; Luka: "we MUST go live today".
 LinkedIn runs through HeyReach on the same machine, with the email rows switched
 off in the Campaigns tab until mailboxes land. Decisions: `decisions.md`,

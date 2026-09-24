@@ -26,11 +26,14 @@ Launch `context/process/workflows/daily-loop.js` with the Workflow tool:
     args: { repo: <abs path>, date: <YYYY-MM-DD>, apply: <true only with a
             recorded go>, max_batches: 20, label: <short label> }
 
-Before any LinkedIn push: `python3 -m tools.ingest.fleet seats` must show
->= 2 connected LinkedIn seats, and `python3 -m tools.ingest.cutover
---channel linkedin` must show the LinkedIn rows ok. Both are read-only
-checks the agent runs itself, on top of `daily-loop.js`'s own steps, not
-something the workflow enforces for you.
+Before any LinkedIn push: `python3 -m tools.ingest.cutover --channel linkedin`
+must show the LinkedIn rows ok (the planner's LinkedIn block and the go). It
+is a read-only check the agent runs itself, on top of `daily-loop.js`'s own
+steps, not something the workflow enforces for you. LinkedIn sends only
+through the LinkedIn engine (Unipile + Convex, `tools/linkedin/`, provider
+`unipile`); its seats and pacing are the engine's own
+(`12-linkedin-engine-prd.md` §2.3 and §4). `fleet seats` was HeyReach-only
+and went with it (HeyReach retired 2026-09-24, decisions.md 2026-09-24 17:26).
 
 Per batch it does, through the tools' CLIs and nothing else:
 
@@ -66,8 +69,8 @@ because the hook step needs subagents.
 - LinkedIn's go is recorded as two rows in `loop-ledger.md`, canonical
   format, one for the pilot and one for the day's quota:
 
-      | <date> | linkedin go recorded | pilot, 10 connection requests, HeyReach | Luka |
-      | <date> | linkedin go recorded | day's quota, <N> connection requests, HeyReach | Luka |
+      | <date> | linkedin go recorded | pilot, 10 connection requests, Unipile engine | Luka |
+      | <date> | linkedin go recorded | day's quota, <N> connection requests, Unipile engine | Luka |
 
   Two gos, two rows — the pilot's go never covers the rest of the day.
 - Vendor spend is reported per run; soft cap $0.10 per dispatched person.

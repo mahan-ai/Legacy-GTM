@@ -506,7 +506,7 @@ def validate_lines(specs: dict[str, CampaignSpec]) -> list[str]:
 
 
 # =================================================================== WPL3 U1
-# The LinkedIn/HeyReach copy doc — a SIBLING parser, not a reuse of
+# The LinkedIn copy doc — a SIBLING parser, not a reuse of
 # `_parse_section`. See the module docstring for why: no config table, no
 # `Subject:` lines, no A/B variants, `## ` (not `### `) headings, fenced
 # blocks labelled `**Request**`/`**Message N**`, already-snake_case tokens.
@@ -519,17 +519,13 @@ LINKEDIN_COPY_DOC = "context/strategy/linkedin-sequences-2026-09-16.md"
 # "known" everywhere.
 LINKEDIN_KNOWN_TOKENS: frozenset[str] = KNOWN_TOKENS | {"sender_first_name"}
 
-LINKEDIN_NOTE_MAX = 280        # LinkedIn's REAL connection-note cap. This used to read
-                                # 300, matching decisions.md 2026-09-16 18:16's own
-                                # "300-character note request" line — but heyreach.py's
-                                # CONNECTION_NOTE_MAX (`_check_note`, enforced, never
-                                # truncated) and context/process/11-linkedin-heyreach.md §2
-                                # both say 280, and 280 is LinkedIn's actual platform cap;
-                                # decisions.md's 300 was wrong. Left at 300 here, a
-                                # 281-300 char note used to clear this stage's
-                                # `copy:note_too_long` gate cleanly and then die at apply
-                                # time as an `apply:api_error` instead — the stop reason
-                                # that exists to catch exactly this, off by 20 characters.
+LINKEDIN_NOTE_MAX = 280        # Our own connection-note rule, the same 280 the LinkedIn
+                                # engine enforces at pre-flight (render_linkedin.NOTE_MAX_OURS,
+                                # 12-linkedin-engine-prd.md §7.3 rule 6), stricter than the
+                                # platform's 300 checked at load. This used to read 300,
+                                # matching decisions.md 2026-09-16 18:16's "300-character
+                                # note request" line. The parser never enforces it — it
+                                # reports `LinkedInSpec.note_chars` and a caller compares.
 LINKEDIN_DEFAULT_DELAYS: tuple[int, ...] = (3, 7)   # days AFTER the previous message
 LINKEDIN_REQUEST = "request"
 LINKEDIN_MESSAGE = "message"
@@ -978,14 +974,14 @@ def main(argv: list[str] | None = None) -> int:
     """`--validate <path>`: parse PATH and print one line per campaign, a
     human sanity check with zero writes and zero network. Exits 0 only when
     nothing raised and no unmapped token was found anywhere. `--linkedin`
-    switches the whole command to the LinkedIn/HeyReach doc and parser;
+    switches the whole command to the LinkedIn doc and parser;
     without it, behaviour is byte-identical to before this flag existed."""
     ap = argparse.ArgumentParser(prog="copy_doc")
     ap.add_argument("--validate", metavar="PATH", default=None,
                      help=f"doc to parse (default: {COPY_DOC}, or "
                           f"{LINKEDIN_COPY_DOC} with --linkedin)")
     ap.add_argument("--linkedin", action="store_true",
-                     help="parse the LinkedIn/HeyReach sequence doc instead")
+                     help="parse the LinkedIn sequence doc instead")
     args = ap.parse_args(argv)
 
     if args.linkedin:

@@ -10,15 +10,17 @@ whose rows are CHANNEL-TAGGED (`'email'`, `'linkedin'` or `'both'`) so the
 LinkedIn cutover can read green while the email cutover is still blocked on
 Jay's mailboxes, and the reverse. The ten original rows are the go items
 from `context/process/10-smartlead-migration.md` §6 and
-`context/process/decisions.md` (2026-09-15/16); five LinkedIn rows
-(`context/process/11-linkedin-heyreach.md` §4, decisions.md 2026-09-16
+`context/process/decisions.md` (2026-09-15/16); two vendor-neutral LinkedIn
+rows (`context/process/11-linkedin-heyreach.md` §4, decisions.md 2026-09-16
 18:16) sit alongside them:
 
-    LinkedIn seats connected (>= 2)
-    LinkedIn routing: 8/8 tab rows are one HeyReach campaign with an id in column M
-    HeyReach webhooks registered (incl. both auto-tag events)
     Planner LinkedIn block present with today's P
     LinkedIn go recorded in loop-ledger.md
+
+The LinkedIn channel is the LinkedIn engine (Unipile + Convex,
+`tools/linkedin/`, provider `unipile`). HeyReach retired 2026-09-24
+(decisions.md 2026-09-24 17:26), and its three rows (seats, routing,
+webhooks) went with it.
 
 Every item is evaluated LIVE — no cached answer, no assumption — and every
 row that isn't `ok` carries a closed reason naming who owns the fix (the
@@ -26,7 +28,7 @@ four owner codes are the same for every row, whichever channel it belongs
 to):
 
     cutover:blocked_jay          needs mailboxes/credentials from Jay's platform
-    cutover:blocked_luka         needs Luka: a go, a URL, connecting his own LinkedIn seat
+    cutover:blocked_luka         needs Luka: a go, a URL, an .env edit
     cutover:blocked_orchestrator something the operator can still do itself
     cutover:failing              a check that ran and came back red
 
@@ -91,29 +93,6 @@ EXPECTED_CAMPAIGN_COUNT = 35
 REQUIRED_WEBHOOK_EVENTS = frozenset({
     "EMAIL_REPLY", "EMAIL_BOUNCE", "LEAD_UNSUBSCRIBED", "LEAD_CATEGORY_UPDATED",
 })
-
-# LinkedIn/HeyReach (11-linkedin-heyreach.md §2, §4)
-EXPECTED_LINKEDIN_CAMPAIGN_COUNT = 8
-# `LEAD_AUTO_TAGGED_POSITIVE`/`_NEGATIVE` were the August research doc's
-# guess — live-probed CreateWebhook on 2026-09-16 found the API rejects both
-# (400, enum-conversion error) and registered the real ones instead:
-# `LEAD_AUTO_TAGGED_INTERESTED` / `_NOT_INTERESTED` (webhook ids 79925/79923,
-# tools/ingest/runs/2026-09-16-heyreach-prep.json; decisions.md 2026-09-16
-# 18:26(b)). No webhook with either guessed eventType can ever exist in the
-# workspace, so the old strings here made this check permanently
-# unsatisfiable.
-REQUIRED_HEYREACH_WEBHOOK_EVENTS = frozenset({
-    "CONNECTION_REQUEST_SENT", "CONNECTION_REQUEST_ACCEPTED", "MESSAGE_SENT",
-    "EVERY_MESSAGE_REPLY_RECEIVED", "CAMPAIGN_COMPLETED", "LEAD_TAG_UPDATED",
-    "LEAD_AUTO_TAGGED_INTERESTED", "LEAD_AUTO_TAGGED_NOT_INTERESTED",
-})
-# The legacy Solar campaign every one of the 10 webhooks is scoped to today
-# (decisions.md 2026-09-16 18:29's "webhook scope" probe). The apply rule:
-# once the 8 LinkedIn campaigns exist, every webhook's `campaignIds` is
-# updated to `[LEGACY_HEYREACH_CAMPAIGN_ID] + the 8 new ids` — a webhook is
-# NEVER meant to go account-wide (empty `campaignIds`); that state is only
-# stored today because delivery semantics for an empty scope are unproven.
-LEGACY_HEYREACH_CAMPAIGN_ID = 502268
 
 
 def _repo_root() -> str:
@@ -209,7 +188,6 @@ class _Ctx:
         self.today = today
         self._lambda_env: tuple[dict | None, str] | None = None
         self._fleet: tuple[dict | None, dict | None, str] | None = None
-        self._linkedin_campaign_reconcile: tuple[dict | None, str] | None = None
 
     def lambda_env(self) -> tuple[dict | None, str]:
         if self._lambda_env is None:
@@ -220,11 +198,6 @@ class _Ctx:
         if self._fleet is None:
             self._fleet = _fetch_fleet(self.region)
         return self._fleet
-
-    def linkedin_campaign_reconcile(self) -> tuple[dict | None, str]:
-        if self._linkedin_campaign_reconcile is None:
-            self._linkedin_campaign_reconcile = _run_linkedin_campaign_reconcile()
-        return self._linkedin_campaign_reconcile
 
     def recent_deliveries(self) -> tuple[int | None, str]:
         return _recent_deliveries(self.region)
@@ -518,219 +491,8 @@ def check_mailbox_warmup(ctx: _Ctx) -> tuple[str, str]:
 
 # ─────────────────────────────────────────────────────────── LinkedIn items
 
-def check_linkedin_seats(ctx: _Ctx) -> tuple[str, str]:
-    """LinkedIn item 1: at least two HeyReach seats connected (Luka's and
-    Mahan's — decisions.md 2026-09-16 18:16). Only Luka and Mahan can
-    connect their own LinkedIn accounts inside HeyReach, so anything short
-    of `ready` is `blocked_luka`, never the orchestrator's to fix."""
-    from . import fleet
-
-    try:
-        provider = fleet.heyreach_provider(dry_run=True)
-    except fleet.SeatProviderUnavailable as e:
-        return "unverified", str(e)
-
-    rows, summary = fleet.seat_rows(provider)
-
-    if summary.get("error"):
-        return "unverified", f"could not read the HeyReach seat list: {summary['error']}"
-
-    if summary.get("ready"):
-        # `fleet.seat_rows` emits `sends_today`, never `sent_today` — the
-        # old key here always read None, so the 'ok' detail line never
-        # actually named a real send count.
-        seat_lines = "; ".join(
-            f"{row.get('email')}  {row.get('sends_today')}/{row.get('daily_limit')}" for row in rows
-        )
-        detail = f"{summary['connected']} of {summary['required']} LinkedIn seats connected"
-        if seat_lines:
-            detail += " — " + seat_lines
-        return "ok", detail
-
-    detail = (f"{summary.get('connected', 0)} of {summary.get('required', '?')} LinkedIn seats "
-              f"connected — only Luka and Mahan can connect their own LinkedIn accounts in HeyReach")
-    if summary.get("total") == 0:
-        detail += (". li_account/GetAll read 0 on 2026-09-16 while seat 210622 was still "
-                   "attributed on the campaign and in the inbox with authIsValid: true, so a "
-                   "zero here is cross-checked by hand in the HeyReach UI before it is believed.")
-    return "blocked_luka", detail
-
-
-def _run_linkedin_campaign_reconcile() -> tuple[dict | None, str]:
-    """Runs `campaign_reconcile --provider heyreach --routing-only` exactly
-    once and returns `(report, error)` — `report is None` on any failure,
-    with `error` naming it. Pulled out of `check_linkedin_routing` so
-    `check_heyreach_webhooks` can read the SAME live campaign ids off the
-    SAME run (via `_Ctx.linkedin_campaign_reconcile`'s memoization) rather
-    than each independently deriving them and risking the two checks
-    disagreeing."""
-    from . import campaign_reconcile
-
-    argv = ["--provider", "heyreach", "--routing-only", "--label", "cutover-linkedin-routing"]
-    out, err = io.StringIO(), io.StringIO()
-    exc: BaseException | None = None
-    try:
-        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
-            campaign_reconcile.main(argv)
-    except (Exception, SystemExit) as e:
-        # `campaign_reconcile`'s own argparse calls `sys.exit(2)` on an
-        # unrecognised `--provider` choice — exactly what happens today,
-        # since heyreach support there is a sibling package's job, not yet
-        # landed. `SystemExit` is not an `Exception`, so it must be caught
-        # explicitly or it kills this whole process instead of falling
-        # through to the subprocess retry below.
-        exc = e
-    combined = out.getvalue() + err.getvalue()
-
-    if exc is not None:
-        ok, sub_out, sub_err = _run_subprocess(
-            [sys.executable, "-m", "tools.ingest.campaign_reconcile", *argv], timeout=180)
-        combined = sub_out + sub_err
-        if not ok:
-            return (None,
-                    f"campaign_reconcile has no heyreach support yet, or failed ({exc}); "
-                    f"subprocess: {sub_err.strip()[:300]}")
-
-    match = re.search(r"wrote (\S+\.json)", combined)
-    if not match:
-        return None, "campaign_reconcile ran but printed no report path to parse"
-    try:
-        with open(match.group(1)) as f:
-            cr_report = json.load(f)
-    except (OSError, json.JSONDecodeError) as e:
-        return None, f"could not read {match.group(1)}: {e}"
-    return cr_report, ""
-
-
-def _linkedin_campaign_ids(cr_report: dict) -> set[int]:
-    """The live ids of the 8 `li/...` campaigns, read off the plan a
-    routing-only `campaign_reconcile` run already resolved (`resolved_id`
-    when the row IS one, or `tab_id` for whatever the column-M id already
-    reads) — the tab is the routing authority (decisions.md 2026-09-15), so
-    this reuses its own resolution rather than re-deriving ids a second
-    way. Empty before the 8 campaigns exist, which is expected, not an
-    error: nothing here NEEDS an id yet."""
-    ids: set[int] = set()
-    for row in (cr_report.get("report", {}) or {}).get("plan", []):
-        cid = row.get("resolved_id") or row.get("tab_id")
-        if cid:
-            try:
-                ids.add(int(cid))
-            except (TypeError, ValueError):
-                pass
-    return ids
-
-
-def check_linkedin_routing(ctx: _Ctx) -> tuple[str, str]:
-    """LinkedIn item 2: `campaign_reconcile --provider heyreach --routing-only`
-    — exact same mechanics as `check_routing`, over the 8 `li/...` campaigns
-    instead of the 35 email ones. ROUTING is the ok/not-ok bar; CONFIGURED
-    is recorded in the detail only — the 8 campaigns are created Draft and
-    activated only on Luka's go, so a Draft campaign here is the expected
-    state, never a defect on its own."""
-    cr_report, err = ctx.linkedin_campaign_reconcile()
-    if cr_report is None:
-        return "unverified", err
-    try:
-        routing = cr_report["report"]["routing"]
-        configured = cr_report["report"]["configured"]
-    except KeyError as e:
-        return "unverified", f"malformed campaign_reconcile report: missing {e}"
-
-    detail = (f"routing {routing['passed']}/{routing['total']}; "
-              f"configured {configured['passed']}/{configured['total']}")
-    if configured.get("reasons"):
-        detail += " (" + ", ".join(f"{k} x{v}" for k, v in sorted(configured["reasons"].items())) + ")"
-
-    if routing["total"] != EXPECTED_LINKEDIN_CAMPAIGN_COUNT or routing["passed"] != routing["total"]:
-        return "failing", detail
-    return "ok", detail
-
-
-def check_heyreach_webhooks(ctx: _Ctx) -> tuple[str, str]:
-    """LinkedIn item 3: every required HeyReach webhook event is registered,
-    scoped to every LinkedIn campaign id (never account-wide — decisions.md
-    2026-09-16 18:29's webhook-scope probe found `campaignIds: []`'s
-    delivery semantics unproven and ruled it out; the apply rule is every
-    webhook's `campaignIds` becomes `[LEGACY_HEYREACH_CAMPAIGN_ID] + the 8
-    new li ids`), pointed at this repo's own Vercel ingress. Any gap is the
-    orchestrator's own job to close (11-linkedin-heyreach.md §3 assigns
-    webhook registration to the agent, never to Luka or Jay).
-
-    The 8 new ids come from `check_linkedin_routing`'s own campaign_reconcile
-    run (`ctx.linkedin_campaign_reconcile`, memoized so both checks read the
-    SAME live resolution) — before those 8 campaigns exist, `_linkedin_
-    campaign_ids` is legitimately empty, so this only demands the legacy id
-    for now and grows the requirement exactly as the campaigns get created,
-    never inventing ids ahead of what routing has actually resolved."""
-    from . import fleet
-
-    try:
-        provider = fleet.heyreach_provider(dry_run=True)
-    except fleet.SeatProviderUnavailable as e:
-        return "unverified", str(e)
-    if not hasattr(provider, "_request"):
-        return "unverified", "the HeyReach client has no _request method"
-    try:
-        resp = provider._request("POST", "/webhooks/GetAllWebhooks", {"offset": 0, "limit": 100})
-    except Exception as e:
-        return "unverified", f"could not read HeyReach webhooks: {e}"
-
-    rows = resp.get("items") if isinstance(resp, dict) else resp
-    rows = [r for r in (rows or []) if isinstance(r, dict)]
-
-    by_event: dict[str, list[dict]] = {}
-    for row in rows:
-        by_event.setdefault(row.get("eventType"), []).append(row)
-
-    cr_report, cr_err = ctx.linkedin_campaign_reconcile()
-    li_ids = _linkedin_campaign_ids(cr_report) if cr_report is not None else set()
-    expected_ids = {LEGACY_HEYREACH_CAMPAIGN_ID} | li_ids
-
-    problems: list[str] = []
-    missing = sorted(e for e in REQUIRED_HEYREACH_WEBHOOK_EVENTS if e not in by_event)
-    if missing:
-        problems.append(f"missing required event(s): {', '.join(missing)}")
-
-    unscoped: list[str] = []
-    for event in sorted(REQUIRED_HEYREACH_WEBHOOK_EVENTS):
-        for row in by_event.get(event, []):
-            url = row.get("webhookUrl") or ""
-            parsed = urllib.parse.urlparse(url)
-            host = parsed.hostname or ""
-            source = urllib.parse.parse_qs(parsed.query).get("source", [""])[0]
-            if host != "gtm-ingest.vercel.app" or source != "heyreach":
-                problems.append(
-                    f"{event} url is {_redact_k(url)!r}, want host gtm-ingest.vercel.app "
-                    f"with source=heyreach")
-            campaign_ids = set(row.get("campaignIds") or [])
-            missing_ids = sorted(expected_ids - campaign_ids)
-            if missing_ids:
-                unscoped.append(f"{event} scope {sorted(campaign_ids)} is missing {missing_ids}")
-    if unscoped:
-        problems.append("webhook scope missing required campaign id(s): " + "; ".join(unscoped))
-
-    if problems:
-        detail = "; ".join(problems)
-    else:
-        detail = (f"all {len(REQUIRED_HEYREACH_WEBHOOK_EVENTS)} required events registered, "
-                  f"scoped to {sorted(expected_ids)}, on gtm-ingest.vercel.app")
-        if not li_ids:
-            detail += (f" (only the legacy campaign — {cr_err or 'the 8 li campaigns do not '
-                       'resolve yet'}, so nothing further is required of scope YET)")
-
-    if "MESSAGE_REPLY_RECEIVED" in by_event:
-        detail += ("; MESSAGE_REPLY_RECEIVED is still registered — it is the first-reply-only "
-                   "duplicate events.HEYREACH_IGNORED discards, and it should be removed in the "
-                   "HeyReach UI")
-
-    if problems:
-        return "blocked_orchestrator", detail
-    return "ok", detail
-
-
 def check_linkedin_plan_block(ctx: _Ctx) -> tuple[str, str]:
-    """LinkedIn item 4: the planner's LinkedIn demand block (the four rows
+    """LinkedIn item 1: the planner's LinkedIn demand block (the four rows
     whose label ends in ' LinkedIn' — Podcast/Mentorship/Sales/Content) is
     present in today's month tab with at least one live P. Read through the
     planner's OWN sheet client (`tools.planner.sheet`) so no credential
@@ -782,10 +544,10 @@ def check_linkedin_plan_block(ctx: _Ctx) -> tuple[str, str]:
 
 
 def check_linkedin_go(ctx: _Ctx) -> tuple[str, str]:
-    """LinkedIn item 5: only Luka can record the LinkedIn go; this only
-    ever reads for it. Two gos are expected today — the 10-request pilot
-    and the day's quota (decisions.md 2026-09-16 18:16, "Go") — so every
-    matching line is returned, not just the first."""
+    """LinkedIn item 2: only Luka can record the LinkedIn go; this only
+    ever reads for it. Two gos are expected on a go day — the pilot and the
+    day's quota (decisions.md 2026-09-16 18:16, "Go") — so every matching
+    line is returned, not just the first."""
     path = os.path.join(_repo_root(), "context", "process", "loop-ledger.md")
     try:
         with open(path) as f:
@@ -798,7 +560,8 @@ def check_linkedin_go(ctx: _Ctx) -> tuple[str, str]:
         return "ok", "; ".join(matches)
     return ("blocked_luka",
             f"no loop-ledger.md line dated {ctx.today} recording the LinkedIn go — canonical row: "
-            f"| {ctx.today} | linkedin go recorded | pilot, 10 connection requests, HeyReach | Luka |")
+            f"| {ctx.today} | linkedin go recorded | <scope>, <N> connection requests, "
+            f"Unipile engine | Luka |")
 
 
 CHECKS: tuple[tuple[str, str, Callable[[_Ctx], tuple[str, str]]], ...] = (
@@ -813,10 +576,6 @@ CHECKS: tuple[tuple[str, str, Callable[[_Ctx], tuple[str, str]]], ...] = (
     ("email", "SLACK_WEBHOOK_URL set (.env and the Lambda)", check_slack),
     ("email", "Cutover go recorded in loop-ledger.md", check_cutover_go),
     ("email", f"Mailbox warmup age (>= {MIN_WARMUP_DAYS} days)", check_mailbox_warmup),
-    ("linkedin", "LinkedIn seats connected (>= 2)", check_linkedin_seats),
-    ("linkedin", "LinkedIn routing: 8/8 tab rows are one HeyReach campaign with an id in column M",
-     check_linkedin_routing),
-    ("linkedin", "HeyReach webhooks registered (incl. both auto-tag events)", check_heyreach_webhooks),
     ("linkedin", "Planner LinkedIn block present with today's P", check_linkedin_plan_block),
     ("linkedin", "LinkedIn go recorded in loop-ledger.md", check_linkedin_go),
 )
@@ -830,7 +589,7 @@ def run(*, label: str | None, min_mailboxes: int = DEFAULT_MIN_MAILBOXES,
         checks: tuple[tuple[str, str, Callable[[_Ctx], tuple[str, str]]], ...] | None = None,
         directory: str | None = None) -> dict:
     """One checklist pass. Every item is evaluated live; nothing here writes
-    to Attio, Smartlead, HeyReach, the sheet or `.env`. `channel` filters
+    to Attio, Smartlead, the sheet or `.env`. `channel` filters
     `items` to rows tagged `'both'` or the requested channel — `'all'`
     (the default) runs every row. Returns the persisted report dict (with
     `run_path`, `go` and `go_by_channel` attached)."""
@@ -907,26 +666,11 @@ def _selftest_ctx(today: str = "2026-09-16") -> _Ctx:
     return _Ctx(min_mailboxes=1, webhook_id="x", region="us-east-1", today=today)
 
 
-def _patched_fleet(**overrides):
-    """Stacks `unittest.mock.patch.object(fleet, name, value, create=True)`
-    for each override and returns the `contextlib.ExitStack` — `create=True`
-    because `heyreach_provider` / `seat_rows` / `SeatProviderUnavailable`
-    may not exist on `fleet` yet (a sibling unit's file, never edited here);
-    the patch still restores cleanly (removing the attribute again) whether
-    or not it existed before."""
-    from . import fleet as fleet_mod
-    stack = contextlib.ExitStack()
-    for name, value in overrides.items():
-        stack.enter_context(mock.patch.object(fleet_mod, name, value, create=True))
-    return stack
-
-
 def selftest() -> int:
     """Fixtures only, no network, no live vendor call: fake items exercise
     `run()`'s own plumbing (the ledger, the flag/stop split, `go`,
-    `go_by_channel`, `--channel` filtering, balance); `check_linkedin_seats`
-    and `check_heyreach_webhooks` run against monkeypatched `fleet` stubs;
-    `check_linkedin_go` runs against a temp `loop-ledger.md`."""
+    `go_by_channel`, `--channel` filtering, balance); `check_linkedin_go`
+    runs against a temp `loop-ledger.md`."""
     failures: list[str] = []
 
     def _check(label: str, condition: bool) -> None:
@@ -938,6 +682,12 @@ def selftest() -> int:
         def _fn(ctx: _Ctx) -> tuple[str, str]:
             return "ok", f"fake ok {i}"
         return _fn
+
+    print("CHECKS: the LinkedIn rows are the two vendor-neutral items")
+    _check("CHECKS carries exactly check_linkedin_plan_block and check_linkedin_go "
+           "as its linkedin rows",
+           [fn for ch, _item, fn in CHECKS if ch == "linkedin"]
+           == [check_linkedin_plan_block, check_linkedin_go])
 
     with tempfile.TemporaryDirectory() as d:
         print("all-ok checklist, one row per channel")
@@ -1014,182 +764,6 @@ def selftest() -> int:
         _check("go_by_channel linkedin is also None (nothing ran)",
                rep5["go_by_channel"]["linkedin"] is None)
 
-        print("check_linkedin_seats: ready / not ready (incl. total=0 warning) / error / no provider")
-
-        class _NoOpProvider:
-            pass
-
-        with _patched_fleet(
-            heyreach_provider=lambda dry_run=True: _NoOpProvider(),
-            # `sends_today` — the real key `fleet.seat_rows` emits
-            # (fleet.py). A stub using the WRONG key (`sent_today`, the old
-            # bug) would make this assertion pass for the wrong reason: the
-            # detail would always read 'None/40' and the test would never
-            # notice, exactly the failure mode that let the bug ship.
-            seat_rows=lambda provider: (
-                [{"email": "luka@nairon.ai", "sends_today": 5, "daily_limit": 40},
-                 {"email": "mahan@nairon.ai", "sends_today": 2, "daily_limit": 40}],
-                {"connected": 2, "required": 2, "ready": True, "total": 2, "error": None},
-            ),
-        ):
-            status, detail = check_linkedin_seats(_selftest_ctx())
-            _check("ready seats -> ok", status == "ok")
-            _check("ready detail names both seats' real send count, not None",
-                   "luka@nairon.ai" in detail and "5/40" in detail and "None" not in detail)
-
-        with _patched_fleet(
-            heyreach_provider=lambda dry_run=True: _NoOpProvider(),
-            seat_rows=lambda provider: (
-                [{"email": "luka@nairon.ai", "sends_today": 0, "daily_limit": 40}],
-                {"connected": 1, "required": 2, "ready": False, "total": 1, "error": None},
-            ),
-        ):
-            status, detail = check_linkedin_seats(_selftest_ctx())
-            _check("not-ready seats -> blocked_luka", status == "blocked_luka")
-
-        with _patched_fleet(
-            heyreach_provider=lambda dry_run=True: _NoOpProvider(),
-            seat_rows=lambda provider: (
-                [], {"connected": 0, "required": 2, "ready": False, "total": 0, "error": None},
-            ),
-        ):
-            status, detail = check_linkedin_seats(_selftest_ctx())
-            _check("zero total -> blocked_luka", status == "blocked_luka")
-            _check("zero total carries the research §3 cross-check warning",
-                   "authIsValid" in detail and "210622" in detail)
-
-        with _patched_fleet(
-            heyreach_provider=lambda dry_run=True: _NoOpProvider(),
-            seat_rows=lambda provider: (
-                [], {"connected": 0, "required": 2, "ready": False, "total": 0,
-                     "error": "HeyReach 500"},
-            ),
-        ):
-            status, detail = check_linkedin_seats(_selftest_ctx())
-            _check("seat_rows error -> unverified", status == "unverified" and "HeyReach 500" in detail)
-
-        class _Unavailable(Exception):
-            pass
-
-        with _patched_fleet(SeatProviderUnavailable=_Unavailable,
-                            heyreach_provider=mock.Mock(side_effect=_Unavailable("no HEYREACH_API_KEY"))):
-            status, detail = check_linkedin_seats(_selftest_ctx())
-            _check("SeatProviderUnavailable -> unverified", status == "unverified")
-
-        print("check_heyreach_webhooks: the REAL 2026-09-16 post-prep snapshot, "
-              "before/after the 8 li campaigns exist")
-
-        def _webhook_row(event: str, webhook_id: int, campaign_ids=(502268,)) -> dict:
-            return {
-                "id": webhook_id, "eventType": event,
-                "webhookUrl": "https://gtm-ingest.vercel.app/api/webhook?source=heyreach&k=SECRET",
-                "campaignIds": list(campaign_ids),
-            }
-
-        class _FakeHeyReachClient:
-            def __init__(self, rows: list[dict]) -> None:
-                self._rows = rows
-
-            def _request(self, method, path, body=None):
-                return {"totalCount": len(self._rows), "items": self._rows}
-
-        # The real 10 webhooks left standing after the 2026-09-16 prep run
-        # (tools/ingest/runs/2026-09-16-heyreach-prep.json's
-        # `webhooks_audit_existing` + `webhooks_register_autotag` +
-        # `webhooks_remove_duplicate` stages) — built from those recorded
-        # ids/eventTypes directly, NOT derived from
-        # `REQUIRED_HEYREACH_WEBHOOK_EVENTS` itself, so this fixture can
-        # actually disagree with the constant the way live HeyReach did.
-        # Every one is still scoped to just the legacy campaign; the 8 new
-        # li campaigns don't exist yet.
-        real_2026_09_16 = [
-            _webhook_row("CONNECTION_REQUEST_SENT", 68153),
-            _webhook_row("CONNECTION_REQUEST_ACCEPTED", 68154),
-            _webhook_row("MESSAGE_SENT", 68155),
-            _webhook_row("EVERY_MESSAGE_REPLY_RECEIVED", 68156),
-            _webhook_row("INMAIL_SENT", 68158),
-            _webhook_row("INMAIL_REPLY_RECEIVED", 68159),
-            _webhook_row("CAMPAIGN_COMPLETED", 68160),
-            _webhook_row("LEAD_TAG_UPDATED", 68161),
-            _webhook_row("LEAD_AUTO_TAGGED_INTERESTED", 79925),
-            _webhook_row("LEAD_AUTO_TAGGED_NOT_INTERESTED", 79923),
-        ]
-
-        def _cr_report(resolved_ids: list[int] | None) -> dict:
-            """A minimal routing-only campaign_reconcile report: 8 li rows,
-            `resolved_id` set once the campaign exists, `None` (still
-            `action: create`) before it does."""
-            ids = resolved_ids or [None] * 8
-            return {"report": {"plan": [
-                {"row": i + 2, "name": f"li/campaign-{i}", "action": "unchanged" if rid else "create",
-                 "resolved_id": rid, "tab_id": rid}
-                for i, rid in enumerate(ids)
-            ]}}
-
-        li_not_created = _cr_report(None)
-        li_created = _cr_report([900001, 900002, 900003, 900004, 900005, 900006, 900007, 900008])
-
-        with _patched_fleet(heyreach_provider=lambda dry_run=True: _FakeHeyReachClient(real_2026_09_16)):
-            ctx = _selftest_ctx()
-            ctx._linkedin_campaign_reconcile = (li_not_created, "")
-            status, detail = check_heyreach_webhooks(ctx)
-            _check("real snapshot, li campaigns not created yet, both real enum names "
-                   "present -> ok (the bug: the OLD guessed enum names made this "
-                   "permanently unsatisfiable)", status == "ok")
-            _check("no missing-event complaint (both real auto-tag events are registered)",
-                   "missing required event" not in detail)
-
-        with _patched_fleet(heyreach_provider=lambda dry_run=True: _FakeHeyReachClient(real_2026_09_16)):
-            ctx = _selftest_ctx()
-            ctx._linkedin_campaign_reconcile = (li_created, "")
-            status, detail = check_heyreach_webhooks(ctx)
-            _check("li campaigns now created but webhook scope still only [502268] "
-                   "-> blocked_orchestrator (scope was never extended)",
-                   status == "blocked_orchestrator")
-            _check("all 8 new li ids are named as missing from scope",
-                   all(str(cid) in detail for cid in range(900001, 900009)))
-
-        extended = [_webhook_row(r["eventType"], r["id"],
-                                 campaign_ids=[502268, *range(900001, 900009)])
-                   for r in real_2026_09_16]
-        with _patched_fleet(heyreach_provider=lambda dry_run=True: _FakeHeyReachClient(extended)):
-            ctx = _selftest_ctx()
-            ctx._linkedin_campaign_reconcile = (li_created, "")
-            status, detail = check_heyreach_webhooks(ctx)
-            _check("scope extended to legacy + all 8 new ids -> ok", status == "ok")
-
-        account_wide = [_webhook_row(r["eventType"], r["id"], campaign_ids=())
-                        for r in real_2026_09_16]
-        with _patched_fleet(heyreach_provider=lambda dry_run=True: _FakeHeyReachClient(account_wide)):
-            ctx = _selftest_ctx()
-            ctx._linkedin_campaign_reconcile = (li_not_created, "")
-            status, detail = check_heyreach_webhooks(ctx)
-            _check("account-wide (empty campaignIds) is NOT treated as correct — decisions.md "
-                   "2026-09-16 18:29 ruled that state out, unproven delivery semantics",
-                   status == "blocked_orchestrator")
-
-        with _patched_fleet(heyreach_provider=lambda dry_run=True: _FakeHeyReachClient(
-            [r for r in real_2026_09_16
-             if r["eventType"] not in ("LEAD_AUTO_TAGGED_INTERESTED", "LEAD_AUTO_TAGGED_NOT_INTERESTED")]
-        )):
-            ctx = _selftest_ctx()
-            ctx._linkedin_campaign_reconcile = (li_not_created, "")
-            status, detail = check_heyreach_webhooks(ctx)
-            _check("both real auto-tag events actually missing -> blocked_orchestrator, "
-                   "named by their real enum spelling",
-                   status == "blocked_orchestrator"
-                   and "LEAD_AUTO_TAGGED_INTERESTED" in detail
-                   and "LEAD_AUTO_TAGGED_NOT_INTERESTED" in detail)
-
-        with_dup = real_2026_09_16 + [_webhook_row("MESSAGE_REPLY_RECEIVED", 68157)]
-        with _patched_fleet(heyreach_provider=lambda dry_run=True: _FakeHeyReachClient(with_dup)):
-            ctx = _selftest_ctx()
-            ctx._linkedin_campaign_reconcile = (li_not_created, "")
-            status, detail = check_heyreach_webhooks(ctx)
-            _check("the duplicate never changes the verdict", status == "ok")
-            _check("the duplicate is still named in the detail",
-                   "MESSAGE_REPLY_RECEIVED" in detail and "HEYREACH_IGNORED" in detail)
-
         print("check_linkedin_go: with and without a dated 'linkedin go recorded' line")
         this_module = sys.modules[__name__]
         proc_dir = os.path.join(d, "context", "process")
@@ -1203,6 +777,8 @@ def selftest() -> int:
             _check("no dated line -> blocked_luka", status == "blocked_luka")
             _check("blocked_luka detail carries the canonical row format",
                    "linkedin go recorded" in detail and "| Luka |" in detail)
+            _check("the canonical row names the Unipile engine",
+                   "connection requests, Unipile engine | Luka |" in detail)
 
             with open(ledger_path, "a") as f:
                 f.write("| 2026-09-16 08:00 | go | LinkedIn go recorded: pilot, 10 connection "

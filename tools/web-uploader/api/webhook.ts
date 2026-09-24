@@ -2,19 +2,20 @@ import { InvokeCommand, LambdaClient } from '@aws-sdk/client-lambda'
 import { callLambda, type Req, type Res } from './_lambda.js'
 
 /**
- * Event ingress from Instantly, HeyReach and Smartlead.
+ * Event ingress from Instantly and Smartlead. LinkedIn activity never
+ * comes through here: it reaches Attio through the LinkedIn engine's own
+ * mirror (tools/linkedin/convex/attio.ts).
  *
- * Deliberately NOT behind `guard()` — none of the three can send a custom
+ * Deliberately NOT behind `guard()` — neither vendor can send a custom
  * header for this app's own auth, so they authenticate with
  * `?k=<WEBHOOK_SECRET>` in the URL instead. That secret is separate from
  * APP_PASSWORD because a webhook URL is pasted into third-party dashboards
  * and shows up in their logs; leaking it must not expose the dispatch API.
  *
  *   POST /api/webhook?source=instantly&k=…
- *   POST /api/webhook?source=heyreach&k=…
  *   POST /api/webhook?source=smartlead&k=…
  *
- * instantly/heyreach keep today's always-200 posture, unchanged: parse the
+ * instantly keeps today's always-200 posture, unchanged: parse the
  * body, call the Lambda, answer 200 no matter what comes back — a 5xx would
  * make the provider retry forever on something we will never parse.
  *
@@ -42,7 +43,7 @@ import { callLambda, type Req, type Res } from './_lambda.js'
  * without replaying it, `readRawBody` would see zero bytes and this code
  * would treat a REAL, non-empty delivery as if it were legitimately empty
  * — silently 401-ing smartlead forever (an empty-body HMAC essentially
- * never matches) and silently forwarding `{}` for instantly/heyreach with
+ * never matches) and silently forwarding `{}` for instantly with
  * a 200 that hides the loss completely. `declaredBodyLength` below is the
  * actual guard: `Content-Length` comes off the wire, independent of
  * whatever `@vercel/node` did or didn't do to the stream, so a real,
@@ -100,8 +101,8 @@ function declaredBodyLength(req: Req): number | null {
 export default async function handler(req: Req, res: Res) {
   const q = (req.query ?? {}) as Record<string, string | undefined>
   const source = q.source
-  if (source !== 'instantly' && source !== 'heyreach' && source !== 'smartlead') {
-    res.status(400).json({ error: 'source must be instantly, heyreach or smartlead' })
+  if (source !== 'instantly' && source !== 'smartlead') {
+    res.status(400).json({ error: 'source must be instantly or smartlead' })
     return
   }
   const secret = process.env.WEBHOOK_SECRET
@@ -137,7 +138,7 @@ export default async function handler(req: Req, res: Res) {
   // function exists to catch; treat it exactly like the null case above
   // rather than silently proceeding with an empty buffer (a smartlead HMAC
   // over `b""` that permanently 401s, or a silent `{}` forwarded to
-  // instantly/heyreach behind a 200 that hides the loss).
+  // instantly behind a 200 that hides the loss).
   const declaredLength = declaredBodyLength(req)
   if (raw.length === 0 && declaredLength !== null && declaredLength > 0) {
     console.error(
@@ -212,8 +213,8 @@ export default async function handler(req: Req, res: Res) {
     return
   }
 
-  // instantly / heyreach: unverified sources by design (neither vendor
-  // signs), unchanged behaviour. bodyParser is off now, so parse the raw
+  // instantly: unverified source by design (the vendor does not sign),
+  // unchanged behaviour. bodyParser is off now, so parse the raw
   // buffer ourselves — same as `JSON.parse(req.body || '{}')` did before,
   // malformed JSON included — and keep calling callLambda with the parsed
   // object, so this stays byte-for-byte what it already is.

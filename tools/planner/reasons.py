@@ -8,7 +8,7 @@ from `tools.ingest.ledger`, not a silent bucket. This module is the list
 that ledger enforces, the same split `tools/ingest/reasons.py` and
 `tools/finder/reasons.py` use.
 
-**2026-09-16, LinkedIn/HeyReach (WPL2).** Three codes added:
+**2026-09-16, LinkedIn (WPL2).** Three codes added:
 `fill:no_linkedin_url`, `fill:channel_busy` (stage `fill`), and
 `route:channel_mismatch` (stage `route`). `FILL_PRECEDENCE` also MOVED
 `fill:no_slice`/`fill:lane_mismatch` ahead of `fill:no_email`/

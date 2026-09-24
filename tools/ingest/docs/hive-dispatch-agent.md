@@ -81,7 +81,7 @@ delete `baseUrl`/`auth` — the action map doesn't change.
   "queue_list": "Campaign queue",
   "queued": 1930,                    // everyone on the Attio list
   "routable_email": 1650,            // verified email — v1 is email-only
-  "waiting_for_heyreach": 240,       // LinkedIn only; unlocked when that channel ships
+  "waiting_for_linkedin": 240,       // LinkedIn-only people, reachable through the LinkedIn engine
   "unreachable_no_channel": 40,
   "segments": [                      // ~2,000 people collapse to a few dozen of these
     {

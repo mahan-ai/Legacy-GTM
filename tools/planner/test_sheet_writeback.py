@@ -245,7 +245,7 @@ def test_read_campaigns() -> None:
     rows = read_campaigns(client, provider='instantly')
 
     # 2026-09-17: 8 original email rows + the 9-row LinkedIn block (8 real
-    # HeyReach ids + 1 deliberately pending), header and the blank trailing
+    # LinkedIn campaign ids + 1 deliberately pending), header and the blank trailing
     # row still excluded.
     check("blank row and header excluded, 17 real rows", len(rows), 17)
     by_id = {r.campaign_id: r for r in rows if r.campaign_id}
@@ -287,7 +287,7 @@ def test_read_campaigns() -> None:
     check("8-cell ragged row with no required-vars column reads ()", short_row.required_vars, ())
 
 
-def _linkedin_campaigns_ranges(*, heyreach_id: str = 'hr-cid-podcast-no-note',
+def _linkedin_campaigns_ranges(*, linkedin_id: str = 'li-cid-podcast-no-note',
                                use_case_cell: str = 'podcast') -> dict:
     """A deep copy of `campaigns_tab.json`'s range with ONE LinkedIn row
     appended (columns A..M) — never a change to the shared 8-row fixture
@@ -308,7 +308,7 @@ def _linkedin_campaigns_ranges(*, heyreach_id: str = 'hr-cid-podcast-no-note',
         'TRUE',                            # J live
         '',                                # K Smartlead id (unused for LinkedIn)
         'LinkedIn',                        # L channel
-        heyreach_id,                       # M HeyReach id
+        linkedin_id,                       # M LinkedIn campaign id
     ]
     rows.append(li_row)
     return doc
@@ -325,7 +325,7 @@ def test_read_campaigns_linkedin_row() -> None:
     li_row = next(r for r in rows if r.name == 'li/podcast/L4/OwnerSynthetic/no-note')
     check("channel reads LinkedIn", li_row.channel, 'LinkedIn')
     check("campaign_id comes from column M, never B/K", li_row.campaign_id,
-          'hr-cid-podcast-no-note')
+          'li-cid-podcast-no-note')
     check("approach is the lane token after stripping the leading 'li'",
           li_row.approach, 'podcast')
     check("variant is the last token", li_row.variant, 'no-note')
@@ -350,19 +350,20 @@ def test_read_campaigns_linkedin_use_case_falls_back_to_variant() -> None:
 
 def test_read_campaigns_linkedin_id_column_ignores_provider() -> None:
     """A LinkedIn row's id always comes from column M, regardless of
-    `SENDING_PROVIDER` — HeyReach is not selected by the email id-column
-    logic at all."""
+    `SENDING_PROVIDER` — that selects the EMAIL provider only; LinkedIn
+    rows belong to the LinkedIn engine (provider unipile) and never go
+    through the email id-column logic at all."""
     ranges = _linkedin_campaigns_ranges()
     for provider in ('instantly', 'smartlead'):
         rows = read_campaigns(FixtureSheet(copy.deepcopy(ranges)), provider=provider)
         li_row = next(r for r in rows if r.name == 'li/podcast/L4/OwnerSynthetic/no-note')
         check(f"provider={provider}: LinkedIn id still from column M",
-              li_row.campaign_id, 'hr-cid-podcast-no-note')
+              li_row.campaign_id, 'li-cid-podcast-no-note')
 
 
 def test_read_campaigns_linkedin_ragged_row_blank_id() -> None:
     """A LinkedIn row that arrives with only 12 cells (column M not yet
-    written by WPL3) reads an EMPTY campaign_id, never a crash — route then
+    written) reads an EMPTY campaign_id, never a crash — route then
     stops it `route:no_campaign_id`, exactly the email-row story."""
     doc = copy.deepcopy(_load('campaigns_tab.json'))
     rows = doc[CAMPAIGNS_RANGE]
@@ -461,10 +462,10 @@ def test_read_campaigns_smartlead_blank_id_on_short_rows() -> None:
     check("every email row reads a blank smartlead id (short rows, no column K)",
           all(r.campaign_id == '' for r in email_rows), True)
     # LinkedIn rows are UNAFFECTED by `provider='smartlead'` — they always
-    # read column M, never K — so 8 of the 9 keep their real HeyReach id and
+    # read column M, never K — so 8 of the 9 keep their real LinkedIn id and
     # only the deliberately-pending row reads blank.
     check("LinkedIn row count", len(li_rows), 9)
-    check("8 of 9 LinkedIn rows carry a real HeyReach id under smartlead too",
+    check("8 of 9 LinkedIn rows carry a real LinkedIn id under smartlead too",
           sorted(r.campaign_id for r in li_rows if r.campaign_id),
           ['li-1001', 'li-1002', 'li-1003', 'li-1004', 'li-1005',
            'li-1006', 'li-1007', 'li-1008'])

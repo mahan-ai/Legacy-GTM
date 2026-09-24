@@ -250,18 +250,20 @@ def read_campaigns(client, *, provider: str | None = None) -> list[CampaignRow]:
     error (route then stops those rows with its existing
     `route:no_live_row`/`route:unrouted_segment` codes — that is the
     correct, ledgered behaviour, not a crash). A LinkedIn row is ragged
-    too (12 cells, no column M yet until WPL3 writes it) — same story,
-    `route:no_campaign_id` until then.
+    too (12 cells when column M is still blank) — same story,
+    `route:no_campaign_id` until its campaign id is written there.
 
     The EMAIL id cell is PROVIDER-SELECTED exactly as before: column B
     (`instantly_id`) under `instantly`, column K (`Smartlead id`) under
     `smartlead`. `provider=None` resolves from `SENDING_PROVIDER` in the
     environment, same as every other caller in this repo. An unrecognised
     provider name raises `SheetError` rather than silently reading the
-    wrong column. A LinkedIn row (`channel == 'LinkedIn'`) always reads its
-    id from column M regardless of `SENDING_PROVIDER` — HeyReach is not an
-    email-sending provider, so the email id-column selection never applies
-    to it.
+    wrong column. `SENDING_PROVIDER` selects the EMAIL provider only. A
+    LinkedIn row (`channel == 'LinkedIn'`) belongs to the LinkedIn engine
+    (Unipile + Convex, tools/linkedin/, provider unipile) and always reads
+    its id from column M (the LinkedIn engine's campaign id) regardless of
+    `SENDING_PROVIDER`, so the email id-column selection never applies to
+    it. Column M is read by position only; its header text is never read.
 
     `channel` (column L) is kept VERBATIM — `(cell(COL_CHANNEL) or 'Email'
     ).strip() or 'Email'` — never coerced: an unrecognised spelling falls
@@ -299,10 +301,10 @@ def read_campaigns(client, *, provider: str | None = None) -> list[CampaignRow]:
                          f"Campaigns tab") from None
 
     # Local constants (sheet.py's own, per this package's spec — never
-    # taught to `tools.ingest.campaign_reconcile.id_index`, which is
-    # WPL3's file, not this one's).
+    # taught to `tools.ingest.campaign_reconcile.id_index`, which is the
+    # ingest tool's file and selects EMAIL id columns only).
     COL_CHANNEL = 11       # L
-    COL_HEYREACH_ID = 12   # M
+    COL_LINKEDIN_ID = 12   # M, the LinkedIn engine's campaign id
     COL_USE_CASE = 7       # H
 
     rows = client.get(CAMPAIGNS_RANGE)
@@ -327,7 +329,7 @@ def read_campaigns(client, *, provider: str | None = None) -> list[CampaignRow]:
         live = (cell(9) or '').strip().upper() == 'TRUE'
         channel = (cell(COL_CHANNEL) or 'Email').strip() or 'Email'
 
-        campaign_id = ((cell(COL_HEYREACH_ID) or '').strip() if channel == 'LinkedIn'
+        campaign_id = ((cell(COL_LINKEDIN_ID) or '').strip() if channel == 'LinkedIn'
                        else (cell(id_col) or '').strip())
 
         tokens = name.split('/')

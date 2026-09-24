@@ -24,7 +24,7 @@ it with `python3 -m http.server 8787 --directory docs`.
         ▼
   DISPATCH  ───────────────────────   route → nominate → push
         │   ├─ email lane    segment level, autonomous  → sending provider
-        │   └─ LinkedIn lane person level, you approve  → HeyReach   (designed)
+        │   └─ LinkedIn lane person level, you approve  → LinkedIn engine (Unipile + Convex)
         ▼
   EXECUTION  ──────────────────────   webhooks land, Attio updates, enrollments close
         │                             built, live, both providers
@@ -215,7 +215,7 @@ Given a segment card, it reads Notion — campaigns, their ICP (Role, Level, Siz
 tiers, Segment), their use case (Pain, ROI Logic) — and answers four questions
 per campaign:
 
-1. Status live, and does it have an Instantly/HeyReach link?
+1. Status live, and does it have an Instantly/Smartlead link?
 2. Does the niche match? *Never stretch; unsure is a no.*
 3. Is the size bucket inside the ICP's Size tiers?
 4. **Is this the same human?** The card says `C-suite / Operations`, the ICP
@@ -310,7 +310,7 @@ for a different persona, and the same person can be in both at once. Only
 | Selection | everything eligible | agent nominates, **you approve** |
 | Autonomy | autonomous after trial | gate is permanent |
 | Target | all six personas | CEO/COO of large PM firms |
-| Pacing | Smartlead (Instantly historically) | HeyReach |
+| Pacing | Smartlead (Instantly historically) | the LinkedIn engine's governor (`process/12-linkedin-engine-prd.md` §2.3) |
 
 The campaign's **Channel** field in Notion picks which API gets the push.
 Nothing else in code needs to know.
@@ -332,13 +332,16 @@ quarter.
 
 ## 8 · Execution — what comes back
 
-`tools/ingest/events.py`; flowchart tab 10. **Built and live for all three providers.**
+`tools/ingest/events.py`; flowchart tab 10. **Built and live for both email providers.**
 
 ```
 POST /api/webhook?source=instantly&k=<secret>
-POST /api/webhook?source=heyreach&k=<secret>
 POST /api/webhook?source=smartlead&k=<secret>
 ```
+
+LinkedIn events never come through this ingress: Unipile webhooks go to the
+LinkedIn engine on Convex (`tools/linkedin/`), not to the Lambda. HeyReach
+retired 2026-09-24 (decisions.md 2026-09-24 17:26).
 
 **2026-09-16.** Smartlead deliveries are the live path (Instantly gets no
 further traffic). Ingress is the Vercel proxy shown above
@@ -357,8 +360,7 @@ retries. One event is a handful of Attio calls with no preload, ~1.5s.
 | `lead_unsubscribed` | `do_not_contact` |
 | `lead_interested` / `not_interested` / `meeting_booked` | interest status + outcome |
 | **`campaign_completed`** | **closes an Active enrollment** |
-| HeyReach sends/replies | `linkedin_activities` row + touch dates |
-| HeyReach auto-tags | interest status — they classify sentiment themselves |
+| LinkedIn engine sends/accepts/replies | `linkedin_activities` row + touch dates, written by the engine's Attio mirror (`tools/linkedin/convex/attio.ts`), not by `events.py`; the per-transition writes are `process/12-linkedin-engine-prd.md` §8.1 |
 
 ### Three rules
 
@@ -463,11 +465,10 @@ A caller who forgets gets a no-op, not a surprise mutation of 20,000 records.
 | Campaign queue | **Live** |
 | Dispatch — prepare/execute | **Built · deployed · verified end to end** |
 | Variables + missing-variable guard | **Built · deployed** |
-| Event ingress — Instantly + HeyReach + Smartlead (2026-09-16, live path) | **Built · deployed · webhooks registered** |
+| Event ingress — Instantly + Smartlead (2026-09-16, live path) | **Built · deployed · webhooks registered** |
 | Queue refill | Designed (tab 11) |
 | LinkedIn VIP lane | Designed (tab 8) |
 | Deal auto-create on positive reply | Not started |
-| HeyReach historical backfill | Not started |
 
 ### To actually run it
 
@@ -493,6 +494,5 @@ A caller who forgets gets a no-op, not a surprise mutation of 20,000 records.
 | `tools/ingest/docs/ingest-flow.md` | Ingest spec: every decision rule, field-conflict policy, decisions log |
 | `tools/ingest/docs/hive-dispatch-agent.md` | The contract with the Hive agent + the agent's runbook |
 | `tools/ingest/docs/hive-gtm-hub-spec.md` | Handoff spec for the hive repo |
-| `tools/ingest/docs/heyreach-notes.md` | Verified HeyReach findings — events, payloads, API limits |
 | `context/history/build-log.md` | What was built, when, and what it cost to learn |
 | `CLAUDE.md` | Commands, module map, and the traps that will bite again |

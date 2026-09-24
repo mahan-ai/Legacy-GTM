@@ -56,7 +56,7 @@ from .report import now_iso, write_report
 TOOL = "ingest"
 BASE_URL = "https://api.inboxkit.com"
 DEFAULT_OUT = "tools/ingest/fleet_credentials.csv"
-# Same literal `smartlead.py`/`heyreach.py` already send — the bare
+# Same literal `smartlead.py` already sends — the bare
 # `Python-urllib/3.x` default UA trips Cloudflare's bot-signature check
 # (live-confirmed 2026-09-17: a 403 "Error 1010: Access denied" from
 # `POST /v1/api/mailboxes/list` with no other header changed).
@@ -92,7 +92,7 @@ class InboxKitError(RuntimeError):
 
 class InboxKitClient:
     """Thin REST client. `_request` is the one seam a fake HTTP layer
-    replaces for `--selftest` — mirrors `smartlead.py`/`heyreach.py`'s own
+    replaces for `--selftest` — mirrors `smartlead.py`'s own
     posture of a single overridable method rather than a mock per call."""
 
     def __init__(self, api_key: str, workspace: str, base_url: str = BASE_URL):

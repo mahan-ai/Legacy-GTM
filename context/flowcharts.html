@@ -362,7 +362,7 @@ id:"system", tab:"1 · Whole system",
     T8V["<b>TAB 8</b><br/>LinkedIn VIP — <i>person level</i><br/>agent nominates, you approve"]
     T9V["<b>TAB 9</b><br/>variables — every Attio fact<br/>rides as {{var}}"]
     SENDE(["→ <b>provider.get()</b> → Smartlead<br/><i>segment level</i><br/>autonomous after pilot<br/><i>InstantlyProvider kept for<br/>history — no writes</i>"])
-    SENDL(["→ HeyReach · <i>approved only</i>"])
+    SENDL(["→ LinkedIn engine · <i>approved only</i><br/><i>Unipile + Convex</i>"])
   end
 
   MBX{{"fleet: mailboxes ready<br/>warmup · BCC crm@naironai.com ·<br/>shared pool · staggered starts<br/><b>blocked — waiting on Jay</b>"}}
@@ -379,7 +379,7 @@ id:"system", tab:"1 · Whole system",
 
   subgraph EXE["EXECUTION — built + live"]
     direction LR
-    T10["<b>TAB 10</b><br/>event ingress<br/>Smartlead + HeyReach webhooks<br/>via the Vercel proxy"]
+    T10["<b>TAB 10</b><br/>event ingress<br/>Smartlead webhooks via the Vercel proxy ·<br/>LinkedIn via the engine's Attio mirror"]
     RC["Attio recomputes<br/>Last Touched -> Next Eligible +90d"]
   end
 
@@ -555,7 +555,7 @@ id:"dispatch", tab:"7 · Dispatch",
 
   QQ --> SWEEP["<b>daily-loop.js — per batch</b><br/>the operator runs dispatch prepare/execute through the CLI<br/><i>ledgered run report every step</i>"]
   SWEEP --> RECHK{"still sendable?"}
-  RECHK -->|"opted out since queueing ·<br/>no verified email<br/><i>LinkedIn-only wait for HeyReach</i>"| HOLD(["held"])
+  RECHK -->|"opted out since queueing ·<br/>no verified email<br/><i>LinkedIn-only wait for the LinkedIn engine</i>"| HOLD(["held"])
   RECHK -->|"yes"| SEG["group into segments<br/><b>facts only, no judgement</b><br/>niche · sub_niche · employee_range<br/>seniority · role_type · signals · tier<br/>+ variable coverage counts"]
 
   SEG --> D2["planner route matches segment to campaign<br/><b>reads the Campaigns tab (sub-niche, level, persona, use case)</b>"]
@@ -605,7 +605,7 @@ id:"vip", tab:"8 · Dispatch · LinkedIn VIP nomination",
 
   NOM --> PROP(["proposal: name · company ·<br/>campaign · one-line why"])
   PROP --> APPR{"<b>you approve</b><br/>in #gtm"}
-  APPR -->|"go"| PUSH(["push → HeyReach"])
+  APPR -->|"go"| PUSH(["push → LinkedIn engine"])
   APPR -->|"not this one"| BACK(["stays queued —<br/>can be nominated again later"])
   PUSH --> EV(["to event ingress — tab 10"])
 
@@ -655,7 +655,7 @@ id:"variables", tab:"9 · Dispatch · variables",
 id:"events", tab:"10 · Event ingress",
   ai:[],
   src:`flowchart LR
-  S(["a send goes out<br/>Smartlead or HeyReach"]) --> Q{"what does this<br/>event need to be?"}
+  S(["a send goes out<br/>Smartlead or the LinkedIn engine"]) --> Q{"what does this<br/>event need to be?"}
 
   Q -->|"READABLE<br/>a human opens the record"| M1["BCC every send to<br/>crm@naironai.com"]
   M1 --> M2["Attio syncs that one mailbox"]
@@ -673,7 +673,7 @@ id:"events", tab:"10 · Event ingress",
   R --> E3["reply_received<br/>-> last_replied + contact_status"]
   R --> E4["lead_interested<br/>-> create Deal + Attio task<br/><i>+ Slack DM when SLACK_WEBHOOK_URL is set</i>"]
   R --> E5["campaign_completed<br/>-> derived by the daily sweep — tab 11<br/><i>Smartlead publishes no such event</i>"]
-  R --> E6["HeyReach reply<br/>-> linkedin_activities row<br/><i>same Vercel proxy, source=heyreach</i>"]
+  R --> E6["LinkedIn engine reply<br/>-> linkedin_activities row<br/><i>written by the engine's Attio mirror<br/>on Convex, not this proxy</i>"]
 
   E5 -.- FIX["Instantly-era gap: nothing was<br/>subscribed to this event, which is<br/>why 10,118 enrollments never closed.<br/>Smartlead has no equivalent event at all —<br/>closed by deriving it, not by subscribing."]
 
@@ -708,14 +708,14 @@ id:"sweep", tab:"11 · Queue refill",
   AGENT --> LANEL["<b>LINKEDIN lane</b> — person level<br/>agent nominates VIPs, you approve<br/><b>see tab 8</b>"]
 
   LANEE --> PUSHE(["push via <b>provider.get()</b><br/>→ Smartlead · <i>Smartlead paces</i>"])
-  LANEL --> PUSHL(["push → HeyReach<br/><i>HeyReach paces</i>"])
+  LANEL --> PUSHL(["push → LinkedIn engine<br/><i>the engine's governor paces</i>"])
 
   PUSHE --> EV(["to event ingress — tab 10"])
   PUSHL --> EV
 
   AGENT -.- BOTH["<b>parallel, not a fallback</b><br/>a person can be in an email campaign and a<br/>LinkedIn campaign at the same time. LinkedIn is<br/>not 'what you use when email is dead' — it is a<br/>separate motion for a different persona.<br/>Only <code>do_not_contact</code> crosses channels."]
 
-  LANEL -.- NOQUOTA["<b>no quota maths here</b><br/>HeyReach paces like Smartlead does. The 800/month<br/>plan limit is theirs to enforce, not ours to model.<br/>Criteria this strict make supply and demand meet<br/>on their own; if a backlog ever builds inside<br/>HeyReach, pause a campaign in Notion."]
+  LANEL -.- NOQUOTA["<b>no quota maths here</b><br/>the engine's governor paces, like Smartlead does.<br/>Per-seat caps are the governor's to enforce<br/>(PRD §2.3), not dispatch's to model.<br/>Criteria this strict make supply and demand meet<br/>on their own; if a backlog ever builds inside<br/>the engine, pause a campaign in Notion."]
 
   click AGENT call goTab(6) "open tab 7"
   click EV call goTab(9) "open tab 11"

@@ -68,13 +68,11 @@ STATUS_LABEL = {"draft": "Draft", "active": "Active", "paused": "Paused",
                "completed": "Completed", "stopped": "Stopped",
                "unhealthy": "Accounts Unhealthy", "unknown": "Unknown"}
 CHECKS = ("exists", "status", "delays", "bcc", "senders", "copy")
-_VAR = re.compile(r"\{\{\s*([A-Za-z0-9_]+)")          # {{name}} and {{name|fallback}}
-# HeyReach's own Help Center confirms `{variable}`, single brace, never
-# `{{variable}}` (context/research/heyreach-api-2026-09-16.md §9 / §4b).
-# The negative lookbehind refuses to match the inner name of a genuine
-# `{{double}}` token, so a LinkedIn campaign that accidentally carries
-# old-style Email copy is never silently misread as using the hook.
-_VAR_LI = re.compile(r"(?<!\{)\{\s*([A-Za-z0-9_]+)\s*\}")
+# {{name}} and {{name|fallback}} — the syntax of every channel's copy: the
+# email copy, and the LinkedIn engine's copy doc
+# (context/strategy/linkedin-sequences-2026-09-16.md, rendered by
+# `render_linkedin._VAR_RE`).
+_VAR = re.compile(r"\{\{\s*([A-Za-z0-9_]+)")
 _BAD_FIRST = set(',;:/()"')
 # decisions.md 2026-09-16: 2 people per account per 14 days on LinkedIn
 # (Email keeps `account_state.ACCOUNT_CAP`, 4). `judge_batch`'s own
@@ -199,15 +197,15 @@ def copy_texts(campaign: "Campaign | dict | None") -> list[tuple[int, int, str, 
 
 
 def copy_variables(campaign: dict, *, channel: str = "Email") -> set[str]:
-    """Every variable the enabled copy references, in the syntax `channel`
-    actually renders: Email's `{{name}}` (Smartlead's own doubled-brace
-    convention) or LinkedIn's single `{name}` (HeyReach's — see `_VAR_LI`).
-    The pattern is chosen once here so every caller (`judge_campaign`,
-    `copy_required_vars`) reads the same syntax without re-deciding it."""
-    pattern = _VAR_LI if channel == "LinkedIn" else _VAR
+    """Every variable the enabled copy references, in `{{name}}` syntax —
+    the one syntax every channel's copy is written in (Smartlead's
+    doubled-brace convention, and the LinkedIn engine's copy doc, rendered
+    by `render_linkedin`). `channel` is kept for signature stability; it no
+    longer changes the pattern. Every caller (`judge_campaign`,
+    `copy_required_vars`) reads the same syntax through here."""
     found: set[str] = set()
     for _, _, _, text in copy_texts(campaign):
-        found.update(pattern.findall(text))
+        found.update(_VAR.findall(text))
     return found
 
 
@@ -216,10 +214,11 @@ def copy_variables(campaign: dict, *, channel: str = "Email") -> set[str]:
 # sending-account signature and {{RANDOM | a | b}} is Instantly spintax —
 # both are rendered by Instantly itself, never sent by us, and neither is a
 # lead fact a Required-variables list should ever name.
-# `sender_first_name` joined 2026-09-16: HeyReach's own sender variable (the
-# approved LinkedIn copy, context/strategy/linkedin-sequences-2026-09-16.md,
-# uses it to have each of the two seats sign as themselves) — never a lead
-# fact, so without this every LinkedIn lead would be held
+# `sender_first_name` joined 2026-09-16: the LinkedIn copy's sender variable
+# (the approved LinkedIn copy, context/strategy/linkedin-sequences-2026-09-16.md,
+# uses it to have each seat sign as itself; the engine order renders it from
+# the campaign's assigned seat, `judge_campaign`'s `sender_first_name`) —
+# never a lead fact, so without this every LinkedIn lead would be held
 # `push:missing_variable` for something dispatch never reads off the person.
 NON_LEAD_COPY_TOKENS = {"accountSignature", "RANDOM", "sender_first_name"}
 
@@ -284,16 +283,14 @@ def judge_campaign(cid: str, campaign: "Campaign | dict | None",
 
     `channel` selects which checks apply (11-linkedin-heyreach.md §1). For
     `channel == "LinkedIn"`: the bcc check, `delays_ok`, the step-1-empty-
-    subject check and the legacy delay-unit flag are all SKIPPED — HeyReach
-    messages have no subject (`Variant.subject` always reads '' for a
-    LinkedIn campaign, so the empty-subject check would fail all 8 of them),
-    HeyReach has no BCC concept, and its sequence is a branching tree judged
-    by its own [0,3,7,0] delay semantics elsewhere (WPL1), never by this
-    module's after-semantics `delays_ok`. The em-dash and `COPY PENDING`
-    copy checks, and the not-found / non-sendable-status failures, are kept
-    UNCHANGED for both channels — HeyReach's FAILED status maps to our own
-    `unhealthy` (a non-sendable status), so a FAILED campaign still fails
-    here with no new code.
+    subject check and the legacy delay-unit flag are all SKIPPED — a
+    LinkedIn message has no subject (`Variant.subject` always reads '' for
+    a LinkedIn campaign, so the empty-subject check would fail every one of
+    them), LinkedIn has no BCC concept, and the step cadence belongs to the
+    LinkedIn engine (context/process/12-linkedin-engine-prd.md), never to
+    this module's after-semantics `delays_ok`. The em-dash and
+    `COPY PENDING` copy checks, and the not-found / non-sendable-status
+    failures, are kept UNCHANGED for both channels.
 
     Seats and sequence length are LinkedIn-only facts with nowhere to fail
     quietly: they are recorded in `blocking_codes` (bare codes), NEVER in
@@ -372,7 +369,7 @@ def judge_campaign(cid: str, campaign: "Campaign | dict | None",
             if unit and unit != "days":
                 flags.append(f"step {n} delay_unit is {unit}, not days")
     # `sequence_missing`: a connection request plus at least one message —
-    # HeyReach's own tree, flattened, must carry two steps or more.
+    # the LinkedIn campaign's steps must number two or more.
     if is_linkedin and len(campaign.steps) < 2:
         blocking_codes.append("sequence_missing")
 
@@ -389,12 +386,8 @@ def judge_campaign(cid: str, campaign: "Campaign | dict | None",
         # `accounts is None` (not fetched) NOR `accounts == {}` (fetched,
         # answered zero) fires this on its own — same "unchecked, not
         # failed" posture the Email sender-name check already takes just
-        # below. The empty-dict case is not hypothetical: HeyReach's own
-        # `li_account/GetAll` is DOCUMENTED to answer zero seats on a day a
-        # seat is demonstrably still sending (context/research/
-        # heyreach-api-2026-09-16.md §3/§8, and `check_campaigns`'s own
-        # seat-count docstring below) — treating that empty answer as
-        # "confirmed no healthy seat" turned a known vendor read quirk into
+        # below. An empty seat read is never treated as "confirmed no
+        # healthy seat" — doing so once turned a vendor read quirk into
         # `no_seat` on every LinkedIn campaign, every run, blocking every
         # LinkedIn push (2026-09-17 fix).
         no_seat = not senders
@@ -539,16 +532,6 @@ class Gates:
     # `fetch_account_views`'s `linkedin_active_out` param off the same
     # `enrollment_rows` that function already reads — no extra request.
     linkedin_active: dict[str, int] | None = None
-    # WPU9 — which LinkedIn provider THIS run is routing through
-    # (`dispatch.routing_linkedin_provider`'s resolved answer, or the
-    # Dispatcher's own constructor override), defaulting to `'heyreach'`
-    # on the exact same terms every other reserved routing lookup in this
-    # package defaults: absent, unrecognised, or simply never set all mean
-    # "behave exactly as before this field existed." The three new WPU9
-    # `judge_lead` gates (country, no-brace, note-length) run ONLY when
-    # this reads `'unipile'` — HeyReach's own, already-shipped LinkedIn
-    # path has no governor and no Unipile order to feed any of this to.
-    linkedin_provider_name: str = "heyreach"
 
 
 def verification_age_days(person: dict, today: date) -> int | None:
@@ -572,10 +555,9 @@ def verification_age_days(person: dict, today: date) -> int | None:
 
 def linkedin_key(url: str | None) -> str | None:
     """Normalises a LinkedIn profile URL for MEMBERSHIP MATCHING ONLY — never
-    for what actually gets pushed. `profileUrl` is HeyReach's own identity
-    key and `01-crm-schema.md` requires the `www.` to survive a push
-    byte-for-byte, so this never touches the value that gets sent, only a
-    lookup key derived from it. Strip, lowercase, strip ONE trailing '/'.
+    for what actually gets pushed. `01-crm-schema.md` requires the `www.` to
+    survive a push byte-for-byte, so this never touches the value that gets
+    sent, only a lookup key derived from it. Strip, lowercase, strip ONE trailing '/'.
     Nothing more — no scheme rewrite, no further canonicalisation — so it
     cannot silently fold two genuinely different profiles together."""
     if not url:
@@ -629,8 +611,8 @@ class _RenderMsg:
     """Duck-typed to `render_linkedin.render_campaign`'s own reading of a
     spec's messages (`msg.index`, `msg.body`, `getattr(msg, "bodies", ())`)
     — never `copy_doc.LinkedInSpec`'s shape, which this module has no
-    business importing (WPL3's HeyReach path owns that parser and stays
-    untouched by any of this)."""
+    business importing (`copy_doc` owns that parser and stays untouched by
+    any of this)."""
     index: int
     body: str
     bodies: tuple[str, ...] = ()
@@ -652,10 +634,8 @@ def spec_from_campaign_steps(steps: list[dict] | None) -> "_RenderSpec | None":
 
     `approved` is always `True`: by the time a campaign exists on the
     engine at all, its copy already cleared whatever approval gate put it
-    there (the same posture `campaign_reconcile.py`'s `--confirm-copy-
-    approved` flag already encodes for HeyReach) — this module never
-    re-litigates that decision, it only renders words that are already
-    live.
+    there — this module never re-litigates that decision, it only renders
+    words that are already live.
 
     Returns `None` for no steps at all — nothing to render, so the gate
     this feeds (`judge_lead`) simply does not run rather than crashing on
@@ -698,9 +678,8 @@ class Lead:
     channel: str = "Email"
     campaign_codes: tuple[str, ...] = ()
     # WPU9 — populated by the CALLER (`dispatch.py`'s leads-building loop)
-    # before `judge_lead` runs, ONLY for a lead this run is routing through
-    # the Unipile provider (`gates.linkedin_provider_name == 'unipile'`;
-    # HeyReach's own already-shipped path never touches these).
+    # before `judge_lead` runs, for every LinkedIn lead (the LinkedIn
+    # engine is the only LinkedIn provider).
     # `render_candidates` is a tuple of `(cid, render_spec, campaign_name,
     # sender_first_name)` — ONE ENTRY PER LIVE CAMPAIGN this lead's own
     # channel could route to for THIS segment (`dispatch.py`'s `cids`,
@@ -723,7 +702,7 @@ class Lead:
     render_candidates: tuple = ()
     # WPU9 — populated BY `judge_lead` itself (the country gate, and the
     # no-brace/note-length gate), for `execute`'s push loop to carry
-    # straight onto the Unipile order without re-deriving any of it
+    # straight onto the LinkedIn engine order without re-deriving any of it
     # (PRD §2.3: "derived once, at pre-flight").
     recipient_timezone: str | None = None
     recipient_tz_source: str | None = None
@@ -797,12 +776,13 @@ def judge_lead(lead: Lead, *, icp: dict, in_campaigns: set[str],
         if not Attio.value(person, "linkedin"):
             failures.append(("no_profile_url", "no linkedin value"))
 
-        # WPU9's three new gates run ONLY for a lead this run is routing
-        # through the Unipile provider — see `Gates.linkedin_provider_name`'s
-        # own comment for why. `gates is None` reproduces pre-WPU9 behaviour
-        # exactly (THE NON-BREAKING RULE, this module's own standing rule).
-        li_provider = gates.linkedin_provider_name if gates else "heyreach"
-        if li_provider == "unipile":
+        # WPU9's three gates (country, no-brace, note-length) run for every
+        # LinkedIn lead whenever `gates` is given — the LinkedIn engine is
+        # the only LinkedIn provider, and `dispatch.execute` always passes
+        # `gates`. `gates is None` reproduces pre-WPU9 behaviour exactly
+        # (THE NON-BREAKING RULE, this module's own standing rule): none of
+        # these gates run.
+        if gates is not None:
             # a. THE COUNTRY GATE (PRD §2.3/§7.5). Derived ONCE, here, at
             # pre-flight — never re-derived at dispatch or send time.
             # Carried onto the lead so `execute`'s push loop can hand it
@@ -1051,10 +1031,10 @@ def judge_batch(leads: list[Lead], *, icp: dict,
     `gates.lead_cap["over"]` refuses EMAIL leads only, before any per-lead
     judging for them — the literal reading of decisions.md's workspace cap,
     which is Instantly/Smartlead's own plan ceiling. A LinkedIn lead is
-    never refused by it: HeyReach publishes no documented workspace cap
-    (context/research/heyreach-api-2026-09-16.md §9), so `lead_cap` has
-    nothing to say about it and it is judged normally, alongside whatever
-    Email leads remain under the cap.
+    never refused by it: the LinkedIn engine has no workspace lead cap
+    (`UnipileProvider.lead_cap` is always None), so `lead_cap` has nothing
+    to say about it and it is judged normally, alongside whatever Email
+    leads remain under the cap.
 
     WP10 note: no `Campaign` ever reaches this function or `judge_lead` — a
     lead is judged against ICP, account state and campaign membership, never
@@ -1477,8 +1457,8 @@ def fleet_capacity(accounts) -> dict:
 def check_campaigns(provider=None, cids: list[str] | None = None, *, strict: bool,
                     instantly=None, channel: str = "Email") -> dict[str, dict]:
     """Judge every campaign id once, for ONE provider's ids (callers judge
-    each channel's own ids through their own call — a HeyReach id and a
-    Smartlead id are never mixed in one `cids` list). Without an API key
+    each channel's own ids through their own call — a LinkedIn engine id
+    and a Smartlead id are never mixed in one `cids` list). Without an API key
     nothing can be verified: a dry run (strict=False) passes them through
     unverified, exactly as before; an apply run (strict=True) fails them
     all, because writing enrollment rows for a push that can never happen
@@ -1505,11 +1485,10 @@ def check_campaigns(provider=None, cids: list[str] | None = None, *, strict: boo
 def seat_report(provider) -> dict:
     """`{'checked': bool, 'seats': int, 'connected': int, 'error': str | None}`
     from `provider.accounts()` (`Account.healthy` is the connected flag).
-    Never raises: `context/research/heyreach-api-2026-09-16.md` §3/§8 found
-    HeyReach's `li_account/GetAll` can legitimately answer zero seats on a
-    day a seat is demonstrably still sending — `checked: True, seats: 0` is
-    itself the real, reportable answer, never `checked: False` (which means
-    "the question could not even be asked"). A raised exception from the
+    Vendor-neutral: it reads whatever LinkedIn provider it is handed. Never
+    raises: a seat read that answers zero is `checked: True, seats: 0`, the
+    real, reportable answer, never `checked: False` (which means "the
+    question could not even be asked"). A raised exception from the
     provider IS "could not be asked", so that — and only that — is what
     flips `checked` to False."""
     try:
@@ -1529,7 +1508,7 @@ def check_leads(provider=None, leads: list[Lead] | None = None, *, icp: dict,
     per-account cap — must stay one pass; see `judge_batch`).
 
     Builds a `Gates` when none is given, and fetches `lead_cap` (the EMAIL
-    workspace cap; HeyReach publishes none) from `provider` when the given
+    workspace cap; the LinkedIn engine has none) from `provider` when the given
     (or built) `Gates` doesn't already carry one — `incoming` counts only
     the batch's Email leads, since a LinkedIn lead is never weighed against
     it. `strict` mirrors `check_campaigns`: when the cap could not be
@@ -1539,19 +1518,20 @@ def check_leads(provider=None, leads: list[Lead] | None = None, *, icp: dict,
     `check_campaigns(strict=True)` already takes for a campaign it cannot
     verify. A LinkedIn lead is NEVER failed by this (2026-09-17 fix): the
     missing key belongs to `provider`, always the Email provider, and this
-    cap has nothing to say about a channel HeyReach never publishes one
-    for — it falls through to normal judging exactly as it would with a
-    working Email key.
+    cap has nothing to say about the LinkedIn channel, which has none — it
+    falls through to normal judging exactly as it would with a working
+    Email key.
 
-    `linkedin_provider`, when given, is the HeyReach client: leads with
-    `channel == 'LinkedIn'` have their membership fetched from it (by
-    profile-key identity, `Lead.identity`), the Email leads from `provider`
-    exactly as today (by lowercased email). The two membership maps are
-    merged into one dict keyed by identity, normalising EVERY key — on
-    both sides — through `linkedin_key`, so it cannot matter what spelling
-    WPL1's `HeyReachProvider.campaigns_holding` happens to echo back;
-    `judge_batch`'s own `membership.get(lead.identity)` lookup already
-    normalises its half by construction (`Lead.identity`).
+    `linkedin_provider`, when given, is the LinkedIn engine client
+    (`UnipileProvider`): leads with `channel == 'LinkedIn'` have their
+    membership fetched from it (by profile-key identity, `Lead.identity`),
+    the Email leads from `provider` exactly as today (by lowercased email).
+    The two membership maps are merged into one dict keyed by identity,
+    normalising EVERY key — on both sides — through `linkedin_key`, so it
+    cannot matter what spelling the LinkedIn provider's
+    `campaigns_holding` happens to echo back; `judge_batch`'s own
+    `membership.get(lead.identity)` lookup already normalises its half by
+    construction (`Lead.identity`).
     """
     provider = provider if provider is not None else instantly
     leads = leads or []
@@ -1560,11 +1540,10 @@ def check_leads(provider=None, leads: list[Lead] | None = None, *, icp: dict,
     if gates.lead_cap is None and provider.api_key:
         # `dataclasses.replace`, never a bare `Gates(...)`: a fresh
         # constructor call here would have to name every field by hand,
-        # and the one it forgot (`linkedin_provider_name`) silently reset
-        # to the dataclass default `'heyreach'` — disarming every WPU9
-        # LinkedIn gate for the rest of this call even when the caller's
-        # own `Gates` said `'unipile'` (found 2026-09-19; see
-        # test_check_leads_rebuild_preserves_linkedin_provider_name).
+        # and any field it forgot would silently reset to its dataclass
+        # default (found 2026-09-19, when a forgotten field disarmed every
+        # WPU9 LinkedIn gate for the rest of the call; see
+        # test_check_leads_rebuild_preserves_caller_gates).
         # `replace` carries every field the caller set forward untouched
         # and changes only the one field this branch exists to fill in.
         incoming_email = sum(1 for l in leads if l.channel == "Email")
@@ -1575,7 +1554,7 @@ def check_leads(provider=None, leads: list[Lead] | None = None, *, icp: dict,
     if strict and gates.lead_cap is None and not provider.api_key:
         # `provider` here is always the EMAIL provider, and this ceiling
         # (`fetch_lead_cap`'s own docstring) is an EMAIL-workspace-specific
-        # gate — HeyReach publishes no such cap, so a missing Email API key
+        # gate — the LinkedIn engine has no such cap, so a missing Email API key
         # says nothing about whether a LinkedIn lead can be pushed. Refuse
         # only the batch's Email leads here; a LinkedIn lead falls through
         # to normal judging below, matching `judge_batch`'s own `over`

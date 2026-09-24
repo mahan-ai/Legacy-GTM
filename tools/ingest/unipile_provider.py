@@ -62,8 +62,8 @@ not guessed:
 
 `__init__` still imports this module LAZILY, inside its own build step
 (never at this file's top level) — the exact cycle-avoidance shape
-`provider.py`'s `_instantly`/`_smartlead`/`_heyreach`/`_unipile` factory
-functions already use for their own sibling provider modules — so this
+`provider.py`'s `_instantly`/`_smartlead`/`_unipile` factory functions
+already use for their own sibling provider modules — so this
 file stays importable, and every test that injects a fake `client=` never
 triggers the import at all, whether or not `tools/linkedin/engine_client`
 happens to be present in a given checkout. `_engine_client_module()` below
@@ -695,8 +695,7 @@ class UnipileProvider:
     def accounts(self) -> dict[str, Account]:
         """One `Account` per distinct seat across `campaigns()`, keyed by
         the LOWERCASED seat id — the Protocol's key slot carries the seat
-        id on LinkedIn, exactly as HeyReach's provider already does for
-        its own seats (`heyreach.py`'s `accounts()`). `from_name` comes
+        id on LinkedIn, never an email address. `from_name` comes
         from `_seat_first_name` (the seat id's own slug — see that
         function's docstring for why there is nothing else on the wire to
         read it from) so `preflight.judge_campaign`'s `sender_first_name`

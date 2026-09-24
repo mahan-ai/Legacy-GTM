@@ -495,27 +495,23 @@ def test_variables_and_segments() -> None:
 def test_events() -> None:
     """Event ingress, with a fake Attio so no network is needed.
 
-    WP6b gave `handle_instantly`/`handle_heyreach` a `stage, rid` pair (the
-    ledgering — context/process/e2e-tests.md) ahead of `payload`, and
-    `events.py` now owns a much larger fixture of its own (`events.selftest`,
-    run from this file's `main()`) covering the ledger, the cooldown, the
-    Engaged freeze, and task/Slack safety — WPL4a's HeyReach LinkedIn
-    lifecycle rows (connection_request_sent opening the enrollment,
-    connection_request_accepted as a touch not a reply, message_sent,
-    every_message_reply_received, the auto-tag branches, campaign_completed)
-    live there too now, not in this file. This function keeps its original
-    job — the pre-WP6b regression locks for bounce/unsubscribe/completed/
-    counters/unknown-person/dedupe/case-normalization — routed through the
-    public `handle()` entry point instead of calling the two provider
-    handlers directly, so it exercises the real ledgered path rather than a
-    signature this file would otherwise have to fake."""
+    WP6b gave `handle_instantly` a `stage, rid` pair (the ledgering —
+    context/process/e2e-tests.md) ahead of `payload`, and `events.py` now
+    owns a much larger fixture of its own (`events.selftest`, run from this
+    file's `main()`) covering the ledger, the cooldown, the Engaged freeze,
+    task/Slack safety, and the retired `heyreach` source stopping
+    `events:unknown_source`. This function keeps its original job — the
+    pre-WP6b regression locks for bounce/unsubscribe/completed/counters/
+    unknown-person/case-normalization — routed through the public `handle()`
+    entry point instead of calling the provider handler directly, so it
+    exercises the real ledgered path rather than a signature this file
+    would otherwise have to fake. LinkedIn activity never arrives through
+    events.py: it reaches Attio through the LinkedIn engine's own mirror
+    (tools/linkedin/convex/attio.ts)."""
     from .events import EventSink, handle, _dig
 
     def handle_instantly(sink_unused, payload):
         return handle("instantly", payload, sink_unused.attio)
-
-    def handle_heyreach(sink_unused, payload):
-        return handle("heyreach", payload, sink_unused.attio)
 
     class FakeAttio:
         """Records writes instead of making them."""
@@ -591,43 +587,8 @@ def test_events() -> None:
           handle_instantly(EventSink(fake), {"event_type": "email_opened"})["ignored"],
           "email_opened")
 
-    # HeyReach: Attio has no write API for its native activity timeline, so a
-    # LinkedIn touch becomes a linkedin_activities row.
-    fake = FakeAttio(person(linkedin="https://www.linkedin.com/in/x"), enrollment())
-    r = handle_heyreach(EventSink(fake), {
-        "event_type": "message_sent",
-        "lead": {"profile_url": "https://www.linkedin.com/in/x"},
-        "recent_messages": [{"message": "hello"}], "campaign": {"id": 7}})
-    check("outbound writes an activity", fake.created[0][0], "linkedin_activities")
-    check("outbound direction", fake.created[0][1]["direction"], "Outbound")
-    check("outbound touches last_contacted", "last_contacted" in r["person_values"], True)
-
-    # HeyReach classifies reply sentiment itself — no model needed on our side.
-    fake = FakeAttio(person(linkedin="https://www.linkedin.com/in/x"), enrollment())
-    r = handle_heyreach(EventSink(fake), {
-        "event_type": "lead_auto_tagged_negative",
-        "lead": {"profile_url": "https://www.linkedin.com/in/x"}})
-    check("auto-tag sets interest", r["enrollment_values"]["interest_status"], "Not interested")
-
-    # THE BUG THIS PREVENTS: subscribing to both reply events writes every
-    # first reply TWICE. Their dashboard can re-add the webhook in two clicks,
-    # so the guard has to live here, not in remote config.
-    fake = FakeAttio(person(linkedin="https://www.linkedin.com/in/x"), enrollment())
-    r = handle_heyreach(EventSink(fake), {
-        "event_type": "message_reply_received",
-        "lead": {"profile_url": "https://www.linkedin.com/in/x"},
-        "recent_messages": [{"message": "dupe"}]})
-    check("first-reply variant ignored", r["ignored"], "message_reply_received")
-    check("ignored event writes nothing", fake.created, [])
-
-    # Registered UPPERCASE with HeyReach, documented lowercase. Both must work
-    # or every LinkedIn event silently falls through as unrecognised.
-    fake = FakeAttio(person(linkedin="https://www.linkedin.com/in/x"), enrollment())
-    r = handle_heyreach(EventSink(fake), {
-        "event_type": "MESSAGE_SENT",
-        "lead": {"profile_url": "https://www.linkedin.com/in/x"},
-        "recent_messages": [{"message": "hi"}]})
-    check("uppercase event still handled", "last_contacted" in r["person_values"], True)
+    # Registered UPPERCASE, documented lowercase. Both must work or every
+    # event silently falls through as unrecognised.
     fake = FakeAttio(person(), enrollment("Active"))
     r = handle_instantly(EventSink(fake), {"event_type": "EMAIL_BOUNCED", "lead_email": "a@b.c"})
     check("uppercase instantly event handled",
@@ -726,17 +687,20 @@ def _campaign(**overrides) -> dict:
 def _li_campaign(cid: str, name: str, *, status: str = "active",
                  senders=("seat-1",), uses_hook: bool = True,
                  steps: int = 2):
-    """A clean `provider.Campaign` for a LinkedIn/HeyReach fixture (WPL2,
+    """A clean `provider.Campaign` for a LinkedIn fixture (WPL2,
     2026-09-16) — a real `Campaign` dataclass, not a raw dict, matching
-    what `HeyReachProvider.campaign()` actually returns (`preflight.
+    what `UnipileProvider.campaign()` actually returns (`preflight.
     _as_campaign` passes a `Campaign` instance straight through). Two
     steps by default (a connection request, no hook, then a message that
-    references `{outreach_hook}` — HeyReach's single-brace syntax) so
+    references `{{outreach_hook}}` — the `{{token}}` syntax of the LinkedIn
+    engine's copy doc, rendered by `render_linkedin`) so
     `preflight:sequence_missing` never fires unless a case asks for
     `steps=1`; `uses_hook=False` drops the hook reference from the second
-    step for a case that wants a hookless LinkedIn campaign instead."""
+    step for a case that wants a hookless LinkedIn campaign instead. The
+    default `senders=("seat-1",)` matches `_FakeUnipile`'s default healthy
+    seat ("Seat One"), so the render gate always has a sender first name."""
     from .provider import Campaign, Step, Variant
-    message_body = "{outreach_hook}" if uses_hook else "just checking in"
+    message_body = "{{outreach_hook}}" if uses_hook else "just checking in"
     step_list = [Step(delay_after_days=0, variants=(Variant(subject="", body="connect"),))]
     if steps > 1:
         step_list.append(Step(delay_after_days=3,
@@ -750,7 +714,7 @@ def _li_campaign(cid: str, name: str, *, status: str = "active",
 def _person(rid, first, last, email, *, verified="Verified", company=None,
             hook="saw your talk", level="L4", seniority="Owner/Founder",
             hook_status="approved", bench=None, verification_active_from=None,
-            slice=None, linkedin=None, do_not_contact=None) -> dict:
+            slice=None, linkedin=None, do_not_contact=None, location=None) -> dict:
     """`hook_status` defaults to `"approved"` (WP6b, 2026-09-15): every
     fixture built before `gate:hook_not_approved` existed already meant "this
     lead's hook is fine to send" whenever it set a `hook`, and `judge_batch`/
@@ -761,7 +725,11 @@ def _person(rid, first, last, email, *, verified="Verified", company=None,
     Pass `hook_status=None` (or "draft"/"rejected"/"none") to exercise the
     gate itself. `bench` defaults to unset (no field at all) so
     `verification_age_days`/the stale-verification gate stay untouched
-    unless a fixture explicitly opts in."""
+    unless a fixture explicitly opts in. `location=(region, country_code)`
+    writes the raw `primary_location` entry `preflight._recipient_state_
+    country` reads for the LinkedIn timezone gate (a LinkedIn fixture
+    passes a US state so the gate resolves a real zone, never the flagged
+    default)."""
     values = {
         "name": [{"first_name": first, "last_name": last,
                   "full_name": f"{first} {last}".strip()}],
@@ -791,6 +759,14 @@ def _person(rid, first, last, email, *, verified="Verified", company=None,
         values["linkedin"] = [{"value": linkedin}]
     if do_not_contact is not None:
         values["do_not_contact"] = [{"value": do_not_contact}]
+    if location is not None:
+        region, country_code = location
+        loc_entry: dict = {}
+        if region:
+            loc_entry["region"] = region
+        if country_code:
+            loc_entry["country_code"] = country_code
+        values["primary_location"] = [loc_entry]
     return {"id": {"record_id": rid}, "values": values}
 
 
@@ -1342,78 +1318,17 @@ class _UnknownOutcomeInstantly(_FakeInstantly):
         return super().add_lead(cid, lead)
 
 
-# WPL2 (2026-09-16): the LinkedIn/HeyReach test double, alongside
-# `_FakeInstantly` — same shape, different identity key. HeyReach's own
-# membership check is by PROFILE URL, never email (`campaigns_holding`),
-# and its `accounts()` returns connected SEATS rather than mailboxes.
-class _FakeHeyReach:
-    """`name` is `'heyreach'` (every WPL2 fixture that reads `.name` off the
-    LinkedIn provider — enrollment writes, `_history`, `report["provider"]`
-    equivalents — needs this to be real, not a duck-typed guess). `seats`
-    defaults to one healthy seat so a campaign with `senders=("seat-1",)`
-    clears `preflight:no_seat` by default; pass `seats={}` for a no-seat
-    fixture. `add_lead_payloads` records the EXACT dict `dispatch.py` handed
-    over, in OUR vocabulary — the assertion WPL2's payload-shape tests need."""
-
-    def __init__(self, campaigns, *, membership=None, api_key="k", dry_run=True,
-                log=None, seats=None):
-        self.name = "heyreach"
-        self.api_key, self.dry_run, self.pushes_skipped = api_key, dry_run, 0
-        self.log = log if log is not None else []
-        self._campaigns = campaigns
-        self._membership = membership or {}          # {profile_url: {campaign ids}}
-        self.add_lead_payloads: list[tuple[str, dict]] = []
-        from .provider import Account
-        self._seats = seats if seats is not None else {
-            "seat-1": Account(email="seat-1", from_name="Seat One", healthy=True)}
-
-    def campaign(self, cid):
-        return self._campaigns.get(cid)
-
-    def accounts(self):
-        return dict(self._seats)
-
-    def campaigns_holding(self, profile_urls):
-        wanted = set(profile_urls or [])
-        return {u: set(v) for u, v in self._membership.items() if u in wanted}
-
-    def add_lead(self, cid, lead):
-        self.add_lead_payloads.append((cid, dict(lead)))
-        if self.dry_run or not self.api_key:
-            self.pushes_skipped += 1
-            return True
-        self.log.append(("add_lead_li", lead.get("profile_url")))
-        return True
-
-
-class _RejectingHeyReach(_FakeHeyReach):
-    """Like `_RejectingInstantly`, for HeyReach: `add_lead` raises for
-    chosen profile URLs regardless of `dry_run` — the fixture for a
-    LinkedIn `PushFailed` (requirement #3: a failed HeyReach push rolls the
-    enrollment back to 'Never sent' and restores the company's prior
-    sweep_state, exactly like a failed Instantly/Smartlead push already
-    does)."""
-
-    def __init__(self, *a, reject=(), **kw):
-        super().__init__(*a, **kw)
-        self.reject = set(reject)
-
-    def add_lead(self, cid, lead):
-        if lead.get("profile_url") in self.reject:
-            self.add_lead_payloads.append((cid, dict(lead)))
-            raise RuntimeError("HeyReach 403: simulated push rejection")
-        return super().add_lead(cid, lead)
-
-
-# WPU9: the Unipile test double, alongside `_FakeHeyReach` — same shape,
-# `.name` is `'unipile'` (the exact string `Gates.linkedin_provider_name`/
-# `dispatch.py`'s `getattr(provider, "name", None) == "unipile"` checks
-# look for), so a fixture built with this double actually exercises the
-# WPU9 render-gate wiring (`dispatch.py`'s render_candidates only get
-# built when `self._routing_linkedin_provider == "unipile"`) rather than
-# silently reproducing HeyReach's pre-WPU9 path. `seats` keys are matched
-# against `campaign.senders` verbatim, exactly like `_FakeHeyReach`'s own
-# `_seats`.
+# WPL2/WPU9: the LinkedIn test double, alongside `_FakeInstantly` — same
+# shape, different identity key. The LinkedIn provider's membership check
+# is by PROFILE URL, never email (`campaigns_holding`), and its
+# `accounts()` returns connected SEATS rather than mailboxes. `.name` is
+# `'unipile'` — the LinkedIn engine, the only LinkedIn provider — so the
+# enrollment write (`provider='unipile'`, no provider-id column) and every
+# other name read are the real ones. `seats` keys are matched against
+# `campaign.senders` verbatim; the default healthy seat ("seat-1", from
+# name "Seat One") gives the render gate a sender first name. Pass
+# `seats={}` for a no-seat fixture. `add_lead_payloads` records the EXACT
+# dict `dispatch.py` handed over, in OUR vocabulary.
 class _FakeUnipile:
     def __init__(self, campaigns, *, membership=None, api_key="k", dry_run=True,
                 log=None, seats=None):
@@ -1444,6 +1359,26 @@ class _FakeUnipile:
             return True
         self.log.append(("add_lead_li", lead.get("profile_url")))
         return True
+
+
+class _RejectingUnipile(_FakeUnipile):
+    """Like `_RejectingInstantly`, for the LinkedIn provider: `add_lead`
+    raises a plain error (a definite rejection, never
+    `engine_client.EngineUnknown`) for chosen profile URLs regardless of
+    `dry_run` — the fixture for a LinkedIn `PushFailed`: a failed LinkedIn
+    push rolls the enrollment back to 'Never sent' and restores the
+    company's prior sweep_state, exactly like a failed Instantly/Smartlead
+    push already does."""
+
+    def __init__(self, *a, reject=(), **kw):
+        super().__init__(*a, **kw)
+        self.reject = set(reject)
+
+    def add_lead(self, cid, lead):
+        if lead.get("profile_url") in self.reject:
+            self.add_lead_payloads.append((cid, dict(lead)))
+            raise RuntimeError("LinkedIn engine 409: simulated push rejection")
+        return super().add_lead(cid, lead)
 
 
 @contextlib.contextmanager
@@ -2086,6 +2021,87 @@ def test_enr2_smartlead_enrollment_writes_smartlead_slug_never_instantly() -> No
     check("ENR-2 provider", body.get("provider"), "smartlead")
     check("ENR-2 no instantly_campaign_id (Instantly history never touched)",
           "instantly_campaign_id" in body, False)
+
+
+def test_enr3_unipile_enrollment_writes_no_provider_id_column() -> None:
+    """ENR-3: a LinkedIn engine push (`unipile`) writes NO provider-id
+    column at all — its `campaign_name` is its identity
+    (context/process/12-linkedin-engine-prd.md §5.3 row 1: person, company,
+    campaign_name, enrolled_date, channel=LinkedIn, provider=unipile,
+    outcome=Active). `enrollment_id_slug('unipile')` used to raise
+    ValueError inside the enrollment write, before the push, so every
+    LinkedIn push stopped `push:failed`; it now answers None. Every other
+    unknown name — the retired `heyreach` included (HeyReach retired
+    2026-09-24) — still raises ValueError."""
+    from .dispatch import Dispatcher, ENROLLMENTS, Queued, enrollment_id_slug
+
+    check("ENR-3 instantly slug unchanged", enrollment_id_slug("instantly"),
+          "instantly_campaign_id")
+    check("ENR-3 smartlead slug unchanged", enrollment_id_slug("smartlead"),
+          "smartlead_campaign_id")
+    check("ENR-3 unipile writes no provider-id column", enrollment_id_slug("unipile"), None)
+    for retired in ("heyreach", "bogus"):
+        try:
+            enrollment_id_slug(retired)
+            FAILURES.append(f"ENR-3 enrollment_id_slug({retired!r}) should raise ValueError")
+        except ValueError as e:
+            check(f"ENR-3 {retired!r} raises ValueError naming it", retired in str(e), True)
+
+    attio = _CapturingEnrollmentAttio()
+    li = _NamedProvider("unipile")
+    pushed: list = []
+    li.add_lead = lambda cid, lead: pushed.append((cid, lead)) or True
+    d = Dispatcher(attio, _NamedProvider("smartlead"), icp=_ICP, linkedin_provider=li)
+    person = _person("p-enr3", "Liam", "Reach", "liam@enr3.example", company="co-enr3",
+                     linkedin="https://www.linkedin.com/in/liam-enr3")
+    company = _company("co-enr3")
+    d._enroll_and_push(Queued(person=person, company=company, entry_id=None),
+                       "camp-li-enr3", "li/podcast/L4/Owner/no-note",
+                       provider=li, channel="LinkedIn")
+
+    check("ENR-3 exactly one enrollment created", len(attio.created), 1)
+    obj, body = attio.created[0] if attio.created else (None, {})
+    check("ENR-3 object", obj, ENROLLMENTS)
+    check("ENR-3 provider/channel/outcome",
+          (body.get("provider"), body.get("channel"), body.get("outcome")),
+          ("unipile", "LinkedIn", "Active"))
+    check("ENR-3 campaign_name is the identity", body.get("campaign_name"),
+          "li/podcast/L4/Owner/no-note")
+    check("ENR-3 NO provider-id column of any kind",
+          sorted(k for k in body if k.endswith("_campaign_id")), [])
+    check("ENR-3 the push itself went ahead, after the write",
+          [cid for cid, _ in pushed], ["camp-li-enr3"])
+
+
+def test_hist3_history_skips_campaign_ids_for_unipile_and_retired_rows() -> None:
+    """HIST-3: `_history` reads each row's OWN `provider`. A `unipile` row
+    (no provider-id column by design) and a retired-provider row (a
+    `heyreach` history row, whose provider this map no longer knows) both
+    still record their use-case token — the re-touch memory — but contribute
+    no campaign id; an Instantly row's id is read exactly as before."""
+    from .dispatch import Dispatcher
+
+    rows = [
+        {"id": {"record_id": "enr-h3-unipile"}, "values": {
+            "person": [{"target_record_id": "p-h3"}],
+            "provider": [{"option": {"title": "unipile"}}],
+            "campaign_name": [{"value": "li/podcast/L4/Owner/no-note"}]}},
+        {"id": {"record_id": "enr-h3-retired"}, "values": {
+            "person": [{"target_record_id": "p-h3"}],
+            "provider": [{"option": {"title": "heyreach"}}],
+            "campaign_name": [{"value": "li/mentorship/L4/Owner/note"}],
+            "heyreach_campaign_id": [{"value": "900001"}]}},
+        {"id": {"record_id": "enr-h3-instantly"}, "values": {
+            "person": [{"target_record_id": "p-h3"}],
+            "campaign_name": [{"value": "Ops/l3/ops-leader/11-250/triage-escalation"}],
+            "instantly_campaign_id": [{"value": "cid-h3"}]}},
+    ]
+    attio = _FakeAttio([], [], rows, dry_run=True)
+    h = Dispatcher(attio, _FakeInstantly({}), icp=_ICP)._history({"p-h3"})
+    check("HIST-3 every row's use-case token recorded",
+          h["p-h3"]["tokens"], {"podcast", "mentorship", "triage-escalation"})
+    check("HIST-3 only the Instantly row contributes a campaign id",
+          h["p-h3"]["campaign_ids"], {"cid-h3"})
 
 
 def test_hist1_and_hist2_history_reads_only_the_current_providers_column() -> None:
@@ -3597,7 +3613,7 @@ def test_ledger_dispatch_stations() -> None:
     `preflight:missing_variable`, `preflight:unrendered_variable`,
     `preflight:note_too_long`, `preflight:recipient_country`,
     `preflight:seat_cannot_pace` (all five reachable only through a
-    LinkedIn lead this run routes through the Unipile provider — see
+    LinkedIn lead, routed to the LinkedIn engine provider — see
     `test_preflight._build_gate_fixture`'s own batch 4, whose approach
     this reuses: a dedicated company+campaign per code, `account_views`
     left to resolve to 'Available' so no account-state code can outrank
@@ -3605,8 +3621,7 @@ def test_ledger_dispatch_stations() -> None:
     provider's `add_lead` raising `engine_client.EngineUnknown` takes this
     path — proven here on the plain Email fake, no LinkedIn wiring needed
     for that one)."""
-    from .dispatch import CHANNELS_KEY, Dispatcher, LINKEDIN_PROVIDER_KEY, \
-        PERSON_CHANNEL_KEY, segment_key
+    from .dispatch import CHANNELS_KEY, Dispatcher, PERSON_CHANNEL_KEY, segment_key
     from .provider import Account, Campaign, Step, Variant
     from .reasons import REASONS
 
@@ -3795,11 +3810,10 @@ def test_ledger_dispatch_stations() -> None:
         membership={"in@x5.example": {"cid-other"}}, dry_run=True,
         hold_unknown={"held@x19.example"})
 
-    # WPU9: the five new LinkedIn/Unipile campaigns, one per new preflight
-    # code, all `li/sales/...` (never a hook lane) so `preflight:hook`
-    # never cross-fires. Bodies use `{{double-brace}}` tokens throughout —
-    # Unipile's own render pipeline (`render_linkedin.py`), never HeyReach's
-    # single-brace syntax `_li_campaign` builds for its own fixtures.
+    # WPU9: the five new LinkedIn campaigns, one per new preflight code,
+    # all `li/sales/...` (never a hook lane) so `preflight:hook` never
+    # cross-fires. Bodies use `{{double-brace}}` tokens throughout — the
+    # LinkedIn engine's own render pipeline (`render_linkedin.py`).
     li_missingvar_campaign = Campaign(
         id="cid-li-missingvar", name="li/sales/L3/Ops/note-mv", status="active",
         steps=(Step(delay_after_days=0,
@@ -3896,7 +3910,6 @@ def test_ledger_dispatch_stations() -> None:
             "p-li-notelong": "LinkedIn", "p-li-country": "LinkedIn",
             "p-li-seatpace": "LinkedIn",
         },
-        LINKEDIN_PROVIDER_KEY: "unipile",
     }
 
     d = Dispatcher(attio, inst, icp=_ICP, linkedin_provider=li_provider)
@@ -3922,7 +3935,13 @@ def test_ledger_dispatch_stations() -> None:
     # path, which is exactly what this fixture is). Its own fixture — both
     # the bounded and the unbounded halves of the same 6-entry queue — is
     # `test_dispatch_batch_allowlist`.
-    expected_dispatch = set(REASONS["dispatch"]) - {"dispatch:not_in_batch"}
+    # `dispatch:waiting_for_heyreach` is retained in the closed vocabulary
+    # only so committed run reports written before HeyReach retired
+    # (2026-09-24) still parse — the same posture as `preflight:in_instantly`
+    # below; `execute` emits `dispatch:waiting_for_linkedin` instead, so no
+    # fixture here or anywhere else reaches the retired spelling.
+    expected_dispatch = set(REASONS["dispatch"]) - {"dispatch:not_in_batch",
+                                                    "dispatch:waiting_for_heyreach"}
     check("dispatch: every reachable reason has a fixture", set(dr), expected_dispatch)
     for reason, ids in dr.items():
         check(f"dispatch: {reason} lands once", len(ids), 1)
@@ -3977,7 +3996,7 @@ def test_ledger_dispatch_stations() -> None:
     # historical reports (written before the WP15 in_campaign rename) still
     # parse; `judge_lead` deliberately never emits it any more, so no
     # fixture here or anywhere else reaches it.
-    # WPL2 (2026-09-16): the four LinkedIn/HeyReach codes — `preflight:
+    # WPL2 (2026-09-16): the four LinkedIn codes — `preflight:
     # no_seat`, `preflight:sequence_missing` (campaign-level facts, only
     # reachable through a LinkedIn-channel campaign), `preflight:
     # no_profile_url` (LinkedIn-only — an Email lead is never judged
@@ -3986,10 +4005,11 @@ def test_ledger_dispatch_stations() -> None:
     # doesn't carry for anything else either) — need a routed LinkedIn
     # channel to reach at all. Their dedicated fixture is
     # `test_wpl2_preflight_codes_reachable`.
-    # WPU9 (2026-09-19): the other five LinkedIn/Unipile codes DO now reach
+    # WPU9 (2026-09-19): the other five LinkedIn codes DO now reach
     # through this path — `p-li-missingvar/-unrendered/-notelong/-country/
-    # -seatpace`, each its own segment routed to its own Unipile campaign
-    # (`li_provider`, `LINKEDIN_PROVIDER_KEY: "unipile"` in `routing`) —
+    # -seatpace`, each its own segment routed to its own LinkedIn campaign
+    # (`li_provider`, a `_FakeUnipile`; every LinkedIn lead gets the render
+    # and country gates, the LinkedIn engine being the only provider) —
     # unlike the four WPL2 codes just above, which need no_seat/no-profile-
     # url/do_not_contact facts this shared fixture carries no other weight
     # for. `account_views` IS fetched on this path (unlike `test_preflight.
@@ -4617,7 +4637,8 @@ def test_screen_running_campaign_second_variant() -> None:
 
 def test_screen_running_campaign_smartlead_variant() -> None:
     """Review fix (2026-09-16): `_blocking_enrollment` used to read only
-    `instantly_campaign_id`/`heyreach_campaign_id` — a live Smartlead
+    `instantly_campaign_id` (and a since-retired LinkedIn vendor's id
+    column) — a live Smartlead
     enrollment (WP15's `dispatch.ENROLLMENT_ID_SLUG` writes
     `smartlead_campaign_id` and never touches the Instantly column) fell
     through to `campaign_id = None` and never blocked, even against the
@@ -4796,9 +4817,11 @@ class _UnbalancedDispatcher:
 
 
 # ═══════════════════════════════════════════════════════════════════ WPL2
-# LinkedIn through HeyReach, the second channel, in the SAME run
-# (`context/process/11-linkedin-heyreach.md`; decisions.md's 2026-09-16
-# 18:16 entry and its 18:18 amendment).
+# LinkedIn, the second channel, in the SAME run — through the LinkedIn
+# engine (Unipile + Convex, tools/linkedin/, provider unipile), the only
+# LinkedIn provider since HeyReach retired 2026-09-24 (decisions.md
+# 2026-09-24 17:26). Channel rules: `context/process/11-linkedin-heyreach.md`;
+# decisions.md's 2026-09-16 18:16 entry and its 18:18 amendment.
 
 def test_wpl2_use_case_token_linkedin() -> None:
     """Requirement #5: `use_case_token` reads the SECOND token of a `li/...`
@@ -4827,7 +4850,7 @@ def test_wpl2_linkedin_payload_shape() -> None:
     """Requirement #6: the LinkedIn payload carries `profile_url` VERBATIM
     (the `www.` must survive), `channel: 'LinkedIn'`, and exactly the three
     custom variables `first_name`/`company_name`/`outreach_hook` (never
-    `sender_first_name`, HeyReach's own sender variable) — `resolve_required`/
+    `sender_first_name`, the seat's own sender variable) — `resolve_required`/
     `missing_required` still judge the payload that is actually pushed."""
     from .dispatch import lead_payload, missing_required, resolve_required
 
@@ -4872,13 +4895,15 @@ def test_wpl2_linkedin_payload_shape() -> None:
 
 
 def test_wpl2_routing_reserved_keys_regression() -> None:
-    """Requirement #1/#3: `normalize_routing` skips all three reserved keys,
-    and `routing_channels`/`routing_person_channels` both default to `{}`
+    """Requirement #1/#3: `normalize_routing` skips every reserved key, and
+    `routing_channels`/`routing_person_channels` both default to `{}`
     (every lookup answers 'Email') when the keys are absent — the regression
     lock for "a routing.json with no channels/person_channel keys behaves
-    exactly as today"."""
-    from .dispatch import (CHANNELS_KEY, PEOPLE_KEY, PERSON_CHANNEL_KEY,
-                           normalize_routing, routing_channels, routing_person_channels)
+    exactly as today". `LINKEDIN_PROVIDER_KEY` stays reserved (routing files
+    written before 2026-09-24 may carry it) and its value is ignored."""
+    from .dispatch import (CHANNELS_KEY, LINKEDIN_PROVIDER_KEY, PEOPLE_KEY,
+                           PERSON_CHANNEL_KEY, normalize_routing, routing_channels,
+                           routing_person_channels)
 
     plain = {"seg-a / x / y / z / w / v": ["cid-1", "cid-2"]}
     check("no reserved keys at all: routing_channels is {}", routing_channels(plain), {})
@@ -4893,8 +4918,9 @@ def test_wpl2_routing_reserved_keys_regression() -> None:
         PEOPLE_KEY: ["p-1", "p-2"],
         CHANNELS_KEY: {"cid-1": "Email", "cid-2": "LinkedIn", "cid-bad": "Slack"},
         PERSON_CHANNEL_KEY: {"p-1": "Email", "p-2": "LinkedIn", "p-bad": "Carrier Pigeon"},
+        LINKEDIN_PROVIDER_KEY: "some-legacy-value",
     }
-    check("all three reserved keys skipped by normalize_routing",
+    check("every reserved key skipped by normalize_routing",
           normalize_routing(full), {"seg-a / x / y / z / w / v":
                                     {"campaigns": ["cid-1", "cid-2"], "require": []}})
     check("routing_channels reads the map, dropping an invalid value",
@@ -4912,19 +4938,25 @@ def test_wpl2_mixed_channel_dispatch_one_run() -> None:
     and a LinkedIn campaign for the SAME segment key (`segment.py`'s key
     carries no channel, so this is the ordinary case, not an edge case)
     pushes the Email person through the email provider and the LinkedIn
-    person through HeyReach, in one `execute()` call. Proves: each person is
-    only ever offered THEIR OWN channel's campaign (requirement #4); the
-    enrollment shape is provider/channel-correct for both (requirement #2);
-    a LinkedIn person with a `linkedin` value is no longer stopped
-    `dispatch:waiting_for_heyreach` (requirement #... the dispatch-stage
-    rule); and every ledger stage balances (requirement #9)."""
-    from .dispatch import CHANNELS_KEY, ENROLLMENTS, PERSON_CHANNEL_KEY, Dispatcher, segment_key
+    person through the LinkedIn engine provider (`unipile`), in one
+    `execute()` call. Proves: each person is only ever offered THEIR OWN
+    channel's campaign (requirement #4); the enrollment shape is
+    provider/channel-correct for both (requirement #2) — the LinkedIn row
+    is `provider='unipile'`, `channel='LinkedIn'`, and carries NO
+    provider-id column at all (its campaign_name is its identity,
+    context/process/12-linkedin-engine-prd.md §5.3 row 1); the LinkedIn
+    push carries the engine order's `engine` block; a LinkedIn person with
+    a `linkedin` value is never stopped `dispatch:waiting_for_linkedin` or
+    `dispatch:no_channel`; and every ledger stage balances (requirement
+    #9)."""
+    from datetime import date
+    from .dispatch import CHANNELS_KEY, PERSON_CHANNEL_KEY, Dispatcher, segment_key
 
     co_email = _company("co-wpl2-email")
     co_li = _company("co-wpl2-li")
     p_email = _person("p-wpl2-email", "Erin", "Mail", "erin@wpl2.example", company="co-wpl2-email")
     p_li = _person("p-wpl2-li", "Liam", "Reach", "liam@wpl2.example", company="co-wpl2-li",
-                   linkedin="https://www.linkedin.com/in/liam-reach")
+                   linkedin="https://www.linkedin.com/in/liam-reach", location=("CA", "US"))
     key_email, _ = segment_key(p_email, co_email)
     key_li, _ = segment_key(p_li, co_li)
     check("fixture: both people share one segment key (no channel in the key)",
@@ -4938,7 +4970,7 @@ def test_wpl2_mixed_channel_dispatch_one_run() -> None:
     attio = _FakeAttio([p_email, p_li], [co_email, co_li], [], dry_run=False, log=log)
     email_provider = _FakeInstantly({"cid-email": email_campaign}, membership={},
                                     dry_run=False, log=log)
-    li_provider = _FakeHeyReach({"cid-li": li_campaign}, membership={}, dry_run=False, log=log)
+    li_provider = _FakeUnipile({"cid-li": li_campaign}, membership={}, dry_run=False, log=log)
 
     routing = {
         key: ["cid-email", "cid-li"],
@@ -4950,30 +4982,48 @@ def test_wpl2_mixed_channel_dispatch_one_run() -> None:
 
     check("mixed channel: balanced", r["balanced"], True)
     check("mixed channel: nothing unbalanced", r["unbalanced"], [])
+    check("mixed channel: no push failures", r["failures"], [])
     check("mixed channel: both routed", r["routed"], 2)
     check("mixed channel: both pushed (neither provider dry)", r["pushed"], 2)
     check("mixed channel: the LinkedIn campaign is judged too, on the LinkedIn channel",
           r["preflight"]["campaigns"]["cid-li"]["channel"], "LinkedIn")
+    check("mixed channel: the LinkedIn campaign's copy variables are read from its "
+          "real {{}} copy",
+          (r["preflight"]["campaigns"]["cid-li"]["uses_hook"],
+           r["preflight"]["campaigns"]["cid-li"]["copy_required_vars"]),
+          (True, ["outreach_hook"]))
     check("mixed channel: a seats block rides in because LinkedIn was in play",
           r["preflight"]["seats"] is not None, True)
     check("mixed channel: no channel conflict on this clean fixture",
           r["campaign_channel_conflicts"], {})
 
     dispatch_stage = next(s for s in r["stages"] if s["name"] == "dispatch")
-    check("mixed channel: neither person stopped dispatch:waiting_for_heyreach "
+    check("mixed channel: neither person stopped dispatch:waiting_for_linkedin "
           "or dispatch:no_channel — both are reachable on their own channel",
           [s for s in dispatch_stage["stopped"]
-           if s["reason"] in ("dispatch:waiting_for_heyreach", "dispatch:no_channel")], [])
+           if s["reason"] in ("dispatch:waiting_for_linkedin", "dispatch:no_channel")], [])
 
     check("mixed channel: the email person pushed through the email provider",
           ("add_lead", "erin@wpl2.example") in log, True)
     check("mixed channel: nothing pushed to the email provider for the LinkedIn person",
           any(e == ("add_lead", "liam@wpl2.example") for e in log), False)
-    check("mixed channel: the LinkedIn person pushed through HeyReach, profile_url verbatim",
+    check("mixed channel: the LinkedIn person pushed through the LinkedIn engine, "
+          "profile_url verbatim",
           [p["profile_url"] for _, p in li_provider.add_lead_payloads],
           ["https://www.linkedin.com/in/liam-reach"])
-    check("mixed channel: HeyReach never saw the email person",
+    check("mixed channel: the LinkedIn provider never saw the email person",
           len(li_provider.add_lead_payloads), 1)
+    li_payload = li_provider.add_lead_payloads[0][1] if li_provider.add_lead_payloads else {}
+    engine = li_payload.get("engine") or {}
+    check("mixed channel: the LinkedIn push carries the engine order block",
+          (engine.get("person_id"), engine.get("seat_id"), engine.get("recipient_timezone"),
+           engine.get("recipient_tz_source"), engine.get("recipient_state")),
+          ("p-wpl2-li", "seat-1", "America/Los_Angeles", "state", "CA"))
+    check("mixed channel: the engine order carries the pre-flight-rendered steps "
+          "({{outreach_hook}} filled from the person's own hook)",
+          engine.get("steps"),
+          [{"step_id": "invite", "text": "connect"},
+           {"step_id": "m1", "text": "saw your talk"}])
 
     email_row = attio.created["p-wpl2-email"]
     li_row = attio.created["p-wpl2-li"]
@@ -4981,16 +5031,15 @@ def test_wpl2_mixed_channel_dispatch_one_run() -> None:
           (email_row.get("provider"), email_row.get("channel")), ("instantly", "Email"))
     check("mixed channel: the email enrollment's id lives under instantly_campaign_id",
           email_row.get("instantly_campaign_id"), "cid-email")
-    check("mixed channel: the email enrollment never carries a heyreach id",
-          "heyreach_campaign_id" in email_row, False)
-    check("mixed channel: the LinkedIn enrollment carries provider=heyreach, channel=LinkedIn",
-          (li_row.get("provider"), li_row.get("channel")), ("heyreach", "LinkedIn"))
-    check("mixed channel: the LinkedIn enrollment's id lives under heyreach_campaign_id",
-          li_row.get("heyreach_campaign_id"), "cid-li")
-    check("mixed channel: the LinkedIn enrollment NEVER carries instantly_campaign_id",
-          "instantly_campaign_id" in li_row, False)
-    check("mixed channel: the LinkedIn enrollment NEVER carries smartlead_campaign_id",
-          "smartlead_campaign_id" in li_row, False)
+    check("mixed channel: the LinkedIn enrollment carries provider=unipile, channel=LinkedIn",
+          (li_row.get("provider"), li_row.get("channel")), ("unipile", "LinkedIn"))
+    check("mixed channel: the LinkedIn enrollment's identity is its campaign_name",
+          li_row.get("campaign_name"), "li/podcast/L4/Owner/no-note")
+    check("mixed channel: the LinkedIn enrollment carries NO provider-id column at all",
+          sorted(k for k in li_row if k.endswith("_campaign_id")), [])
+    check("mixed channel: the LinkedIn enrollment is Active from today",
+          (li_row.get("outcome"), li_row.get("enrolled_date")),
+          ("Active", date.today().isoformat()))
 
 
 def test_wpl2_segment_channel_filtering() -> None:
@@ -5007,7 +5056,7 @@ def test_wpl2_segment_channel_filtering() -> None:
     co_li = _company("co-seg-li")
     p_email = _person("p-seg-email", "Erin", "Mail", "erin@seg.example", company="co-seg-email")
     p_li = _person("p-seg-li", "Liam", "Reach", "liam@seg.example", company="co-seg-li",
-                   linkedin="https://www.linkedin.com/in/liam-seg")
+                   linkedin="https://www.linkedin.com/in/liam-seg", location=("NY", "US"))
     key = segment_key(p_email, co_email)[0]
     check("fixture: shared segment key", segment_key(p_li, co_li)[0], key)
 
@@ -5015,8 +5064,8 @@ def test_wpl2_segment_channel_filtering() -> None:
     email_provider = _FakeInstantly(
         {"cid-email": _campaign(id="cid-email", name="Podcast/l4/owner/11-250/podcast-invite")},
         membership={}, dry_run=False)
-    li_provider = _FakeHeyReach({"cid-li": _li_campaign("cid-li", "li/podcast/L4/Owner/note")},
-                                membership={}, dry_run=False)
+    li_provider = _FakeUnipile({"cid-li": _li_campaign("cid-li", "li/podcast/L4/Owner/note")},
+                               membership={}, dry_run=False)
     routing = {
         key: ["cid-email", "cid-li"],
         CHANNELS_KEY: {"cid-email": "Email", "cid-li": "LinkedIn"},
@@ -5033,21 +5082,24 @@ def test_wpl2_segment_channel_filtering() -> None:
           "cid-email" in r["by_campaign"] and r["by_campaign"]["cid-email"]["routed"], 1)
 
 
-def test_wpl2_heyreach_push_failure_rollback() -> None:
-    """Requirement #9/#3: a failed HeyReach push rolls the enrollment back
-    to 'Never sent' and restores the company's prior `sweep_state` — proof
-    that the write-then-push rollback pass (`PushFailed`/`pending_rollbacks`)
-    works for HeyReach exactly as it already does for Instantly/Smartlead."""
+def test_wpl2_linkedin_push_failure_rollback() -> None:
+    """Requirement #9/#3: a failed LinkedIn engine push (a definite
+    rejection) rolls the enrollment back to 'Never sent' and restores the
+    company's prior `sweep_state` — proof that the write-then-push rollback
+    pass (`PushFailed`/`pending_rollbacks`) works for the LinkedIn provider
+    exactly as it already does for Instantly/Smartlead. The enrollment the
+    rollback closes is the unipile-shaped one (no provider-id column), so
+    this also proves that write no longer raises before the push."""
     from .dispatch import Dispatcher, PUSH_FAILED_ENROLLMENT_OUTCOME, segment_key
 
     co = _company("co-li-rollback", sweep_state="Available")
     p = _person("p-li-rollback", "Fay", "Fail", "fay@x.example", company="co-li-rollback",
-               linkedin="https://www.linkedin.com/in/fay-fail")
+               linkedin="https://www.linkedin.com/in/fay-fail", location=("TX", "US"))
     key = segment_key(p, co)[0]
     campaign = _li_campaign("cid-li-rb", "li/podcast/L4/Owner/no-note")
 
     attio = _FakeAttio([p], [co], [], dry_run=False)
-    li_provider = _RejectingHeyReach(
+    li_provider = _RejectingUnipile(
         {"cid-li-rb": campaign}, membership={}, dry_run=False,
         reject={"https://www.linkedin.com/in/fay-fail"})
     email_provider = _FakeInstantly({}, membership={}, dry_run=False)
@@ -5056,16 +5108,24 @@ def test_wpl2_heyreach_push_failure_rollback() -> None:
     r = Dispatcher(attio, email_provider, icp=_ICP,
                    linkedin_provider=li_provider).execute(routing, write_run_report=False)
 
-    check("HeyReach rollback: balanced", r["balanced"], True)
-    check("HeyReach rollback: one push failure", len(r["failures"]), 1)
-    check("HeyReach rollback: one enrollment closed", r["rollbacks"]["enrollments_closed"], 1)
-    check("HeyReach rollback: the company's sweep_state was restored",
+    check("LinkedIn rollback: balanced", r["balanced"], True)
+    check("LinkedIn rollback: one push failure", len(r["failures"]), 1)
+    check("LinkedIn rollback: the push was actually attempted (the enrollment write "
+          "did not raise first)",
+          [pl["profile_url"] for _, pl in li_provider.add_lead_payloads],
+          ["https://www.linkedin.com/in/fay-fail"])
+    check("LinkedIn rollback: the failure is the provider's rejection, not an "
+          "enrollment-write error",
+          "simulated push rejection" in (r["failures"][0] if r["failures"] else ""), True)
+    check("LinkedIn rollback: one enrollment closed", r["rollbacks"]["enrollments_closed"], 1)
+    check("LinkedIn rollback: the company's sweep_state was restored",
           r["rollbacks"]["accounts_restored"], 1)
-    check("HeyReach rollback: the enrollment was actually written before the push "
-          "(load-bearing order) and then closed as Never sent",
-          [v for (o, rid, v) in attio.merges if o == "campaign_enrollments"],
-          [{"outcome": PUSH_FAILED_ENROLLMENT_OUTCOME}])
-    check("HeyReach rollback: the company's sweep_state merge restored 'Available'",
+    check("LinkedIn rollback: the enrollment was actually written before the push "
+          "(load-bearing order), unipile-shaped, then closed as Never sent",
+          ((attio.created.get("p-li-rollback") or {}).get("provider"),
+           [v for (o, rid, v) in attio.merges if o == "campaign_enrollments"]),
+          ("unipile", [{"outcome": PUSH_FAILED_ENROLLMENT_OUTCOME}]))
+    check("LinkedIn rollback: the company's sweep_state merge restored 'Available'",
           [(o, rid, v) for (o, rid, v) in attio.merges if o == "companies"],
           [("companies", "co-li-rollback", {"sweep_state": "Available"})])
 
@@ -5388,6 +5448,8 @@ def main() -> int:
                    # WP15 U1 — provider-neutral enrollment writes and reads.
                    test_enr1_instantly_enrollment_writes_instantly_slug,
                    test_enr2_smartlead_enrollment_writes_smartlead_slug_never_instantly,
+                   test_enr3_unipile_enrollment_writes_no_provider_id_column,
+                   test_hist3_history_skips_campaign_ids_for_unipile_and_retired_rows,
                    test_hist1_and_hist2_history_reads_only_the_current_providers_column,
                    test_mem1_membership_prefers_campaigns_holding,
                    test_mem2_membership_falls_back_to_leads_by_email,
@@ -5396,13 +5458,13 @@ def main() -> int:
                    test_cap3_lead_cap_none_from_provider_means_uncapped_not_analytics_fallback,
                    test_cap4_lead_cap_runtime_error_still_falls_back_to_analytics,
                    test_cap5_lead_cap_normalises_a_legacy_provider_shape,
-                   # WPL2 — LinkedIn through HeyReach, the second channel.
+                   # WPL2 — LinkedIn, the second channel.
                    test_wpl2_use_case_token_linkedin,
                    test_wpl2_linkedin_payload_shape,
                    test_wpl2_routing_reserved_keys_regression,
                    test_wpl2_mixed_channel_dispatch_one_run,
                    test_wpl2_segment_channel_filtering,
-                   test_wpl2_heyreach_push_failure_rollback,
+                   test_wpl2_linkedin_push_failure_rollback,
                    test_wpl2_preflight_codes_reachable):
             _run(fn)
         # test_ledger.py and test_account_state.py are separate files (no

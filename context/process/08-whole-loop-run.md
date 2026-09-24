@@ -117,24 +117,8 @@ Runs once, at the US morning (09:00 America/Detroit = 17:00 Dubai), after Luka h
 
 Warmup note: Smartlead recommends two to three weeks of warmup before volume; a 10-lead pilot on fresh mailboxes is a deliverability risk Luka accepts knowingly, or the pilot waits for pre-warmed mailboxes.
 
-## Pilot: the first 10 connection requests through HeyReach (2026-09-16 plan)
+## Pilot: the first 10 connection requests through HeyReach (2026-09-16 plan) — superseded 2026-09-24
 
-Mirrors the Smartlead pilot above, one channel over. Runs once, at the US
-morning (09:00 America/Detroit = 17:00 Dubai), once both seats (Luka,
-Mahan) are connected and the 8 LinkedIn campaigns are created with copy
-approved. Two gos: one for the 10, one for the day's block P.
+HeyReach retired 2026-09-24 (decisions.md 2026-09-24 17:26); LinkedIn's first live day is the LinkedIn engine's stage 0 (Unipile + Convex, `tools/linkedin/`, provider `unipile`), per `12-linkedin-engine-prd.md` §9.5.
 
-| # | Step | Command / evidence | Who |
-|---|---|---|---|
-| 1 | Seats and campaigns ready | `python3 -m tools.ingest.fleet seats` shows >= 2 connected LinkedIn seats; `campaign_reconcile --provider heyreach --routing-only` shows 8/8 configured, ids in column M | operator |
-| 2 | Go checklist | `python3 -m tools.ingest.cutover --channel linkedin --label pilot` → LinkedIn rows ok (seats, routing, webhooks, planner block, go) | operator |
-| 3 | Go line | Luka appends the go row to `loop-ledger.md` (canonical format, `09-agent-operator.md`), scoped "pilot, 10 connection requests, HeyReach" | Luka |
-| 4 | Pilot run | `daily-loop.js` with `apply: true, max_batches: 1, max_push: 10, label: pilot` → sweep, plan (reads the LinkedIn block too), dispatch pushes the first 10 routable people onto their HeyReach campaigns, activates only the campaigns that received them, writes E back to the LinkedIn block | operator |
-| 5 | Proof | HeyReach: 10 connection requests sent across the named campaigns, those campaigns ACTIVE; the first `connection_request_sent` deliveries reach Attio through the webhook (person.last_contacted, contact_status = In sequence, enrollment.first_sent); funnel table posted in the ledger | operator |
-| 6 | Second go | Luka records the go for the day's block P (80 today: podcast 20, mentorship 20, sales 0 — `live = FALSE`, content 40 per the 18:18 amendment); same run without `max_push` | Luka, then operator |
-
-Cold-seat note: both seats are cold today (Luka's call, decisions.md
-2026-09-16 18:16) — the accepted rate is 40 requests per seat per day
-against HeyReach's own 200-per-seat-per-week hard cap and its 25-per-day
-warm recommendation; the risk is recorded and accepted, not a blocker for
-the pilot.
+`fleet seats` and `campaign_reconcile --provider heyreach` no longer exist.

@@ -315,11 +315,18 @@ def http(event: dict) -> dict:
 
     query = event.get("queryStringParameters") or {}
 
-    # Event ingress — instantly, heyreach and smartlead. Sits ahead of the
-    # x-auth gate because none of the three carries this app's own auth
-    # header; all three authenticate with the shared `?k=` secret in the
-    # URL instead. Handled INLINE, not as a job: a webhook wants a fast 200
-    # (or, for smartlead, a fast 401 on a bad signature) or it retries.
+    # Event ingress — instantly and smartlead, on the generic
+    # POST /webhook/<source> route. Sits ahead of the x-auth gate because
+    # neither carries this app's own auth header; both authenticate with
+    # the shared `?k=` secret in the URL instead. Handled INLINE, not as a
+    # job: a webhook wants a fast 200 (or, for smartlead, a fast 401 on a
+    # bad signature) or it retries. Any other source except `unipile`
+    # (refused outright, see `events.verify_webhook_request`) — HeyReach
+    # included, retired 2026-09-24 (decisions.md 2026-09-24 17:26) — passes
+    # the signature gate and answers 200 with `events:unknown_source` from
+    # `events.handle`. LinkedIn activity reaches Attio only through the
+    # LinkedIn engine's own mirror (tools/linkedin/convex/attio.ts), never
+    # through here.
     #
     # Order below is the design (context/process/10-smartlead-migration.md
     # §2.7) and it is load-bearing:
@@ -331,10 +338,10 @@ def http(event: dict) -> dict:
     #      `json.dumps(json.loads(body))` on this path, for any source:
     #      re-serialising changes the exact bytes a signature was computed
     #      over.
-    #   4. `events.verify_webhook_request` — per-source. instantly and
-    #      heyreach are UNVERIFIED SOURCES BY DESIGN (neither vendor signs
-    #      its webhooks); it returns True for them unchanged and they reach
-    #      step 5 exactly as before. smartlead is the one source that
+    #   4. `events.verify_webhook_request` — per-source. instantly is an
+    #      UNVERIFIED SOURCE BY DESIGN (the vendor signs nothing); it
+    #      returns True for it unchanged and it reaches step 5 exactly as
+    #      before. smartlead is the one source that
     #      actually checks a signature. Decision (2026-09-15 23:51,
     #      context/process/decisions.md): this now returns a plain bool,
     #      never None — a missing SMARTLEAD_WEBHOOK_SECRET is a SUPPORTED

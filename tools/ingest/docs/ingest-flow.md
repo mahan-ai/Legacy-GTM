@@ -3,8 +3,7 @@
 **Updated:** 2026-08-05 · Kept current as we build. Every decision we settle lands here.
 
 **This is the source of truth for ingest.** Visual view: `context/flowcharts.html`
-(serve with `python3 -m http.server 8787 --directory docs`). HeyReach research:
-`tools/ingest/docs/heyreach-notes.md`.
+(serve with `python3 -m http.server 8787 --directory docs`).
 
 **Legend:** ✅ built · 🔨 building · 📋 designed, not built · ⏸ blocked
 
@@ -94,7 +93,7 @@ flowchart TD
     S6 -->|"eligible"| S6b["Add to 'Campaign queue' list<br/>Luka eyeballs before send"]
 
     S6b --> AGENT["🤖 Agent picks campaign<br/>(segment level, never row level)"]
-    AGENT --> ENROLL["Write enrollment row FIRST<br/>then call Instantly / HeyReach"]
+    AGENT --> ENROLL["Write enrollment row FIRST<br/>then call the provider (Smartlead, or the LinkedIn engine)"]
     ENROLL --> EMPTY["Queue empties"]
 
     SUPP -.->|"Next Eligible passes<br/>→ auto re-enters pool"| S4
@@ -366,8 +365,7 @@ there's nothing for the row to be stopped from.
 were *paused, not completed*, so `campaign_completed` never fired. Under a naive
 "active enrollment blocks" rule those 10k people were suppressed forever.
 
-Neither tool sends a per-lead completion webhook. Both expose per-lead status via API
-(HeyReach: `leadCampaignStatus` = Pending / InSequence / Finished / Paused / Failed).
+Instantly sends no per-lead completion webhook; it exposes per-lead status via API.
 
 | Trigger | Enrollment becomes |
 |---|---|
