@@ -1,12 +1,16 @@
 #!/usr/bin/env bash
 #
-# Proves deploy.sh offline (WPU11 U1): a syntax check, a dry plan that makes
-# no npx call, five spellings of the production refusal, structural greps
-# for the target-bug fix and the --deployment pinning, an unknown-flag
-# rejection, the CONVEX_DEPLOY_KEY-in-a-file refusal, and functional checks
-# of --backup's F10 refusal, its retention arithmetic, and --release-pause's
-# guard. Plain bash, no framework — own pass/fail counters, one line per
-# case, exit 1 if any failed. Run from the repo root:
+# Proves deploy.sh offline (WPU11 U1, updated WPU13 U1): a syntax check, a
+# dry plan that makes no npx call, five spellings of the production
+# refusal, structural greps for the target-bug fix, the --deployment
+# pinning, and the --backup delegation, an unknown-flag rejection, the
+# CONVEX_DEPLOY_KEY-in-a-file refusal, and a functional check of
+# --release-pause's guard. --backup's own functional behavior (the F10
+# refusal, retention arithmetic, same-week re-run) moved to
+# tools/linkedin/test_backup.py, which drives the real backup.sh directly —
+# deploy.sh's own --backup branch is now proven only structurally, as a
+# delegation. Plain bash, no framework — own pass/fail counters, one line
+# per case, exit 1 if any failed. Run from the repo root:
 # ./tools/linkedin/deploy/test_deploy.sh
 set -euo pipefail
 
@@ -203,87 +207,46 @@ if echo "$NON_COMMENT" | grep -q 'convex deploy'; then
 fi
 [ "$case8_ok" -eq 1 ] && pass "deploy.sh runs 'convex dev --once' and never 'convex deploy' outside a comment"
 
-# ── case 9: structural — every real `npx convex env`/`npx convex export`
-#    line carries --deployment (comment lines stripped, same as case 8).
+# ── case 9: structural — every real `npx convex env` line carries
+#    --deployment (comment lines stripped, same as case 8), and deploy.sh
+#    itself no longer contains any `npx convex export` invocation at all
+#    (WPU13 U1: the export moved to backup.py, which deploy.sh only ever
+#    reaches through backup.sh --apply — a subprocess exec, never an npx
+#    call deploy.sh makes itself).
 case9_ok=1
-BAD_LINES="$(echo "$NON_COMMENT" | grep -E 'npx convex (env|export)' | grep -v -- '--deployment' || true)"
+BAD_LINES="$(echo "$NON_COMMENT" | grep -E 'npx convex env' | grep -v -- '--deployment' || true)"
 if [ -n "$BAD_LINES" ]; then
-  fail "line(s) invoke npx convex env/export without --deployment: $BAD_LINES"
+  fail "line(s) invoke npx convex env without --deployment: $BAD_LINES"
   case9_ok=0
 fi
 if ! echo "$NON_COMMENT" | grep -q 'npx convex env'; then
   fail "no 'npx convex env' invocation found at all — case 9 would pass vacuously"
   case9_ok=0
 fi
-if ! echo "$NON_COMMENT" | grep -q 'npx convex export'; then
-  fail "no 'npx convex export' invocation found at all — case 9 would pass vacuously"
+if echo "$NON_COMMENT" | grep -q 'npx convex export'; then
+  fail "deploy.sh still contains 'npx convex export' outside a comment (the export moved to backup.py)"
   case9_ok=0
 fi
-[ "$case9_ok" -eq 1 ] && pass "every npx convex env/export line carries --deployment"
+[ "$case9_ok" -eq 1 ] && pass "every npx convex env line carries --deployment, and deploy.sh contains no npx convex export"
 
-# ── case 10: functional — --backup with LINKEDIN_BACKUP_DIR pointed INSIDE
-#    the repo (the mini repo built for case 7) exits 3 and makes no npx call.
-cat > "$TMP/bin/npx" <<'STUB'
-#!/usr/bin/env bash
-touch "$TMP_MARKER"
-exit 1
-STUB
-chmod 755 "$TMP/bin/npx"
-BACKUP_MARKER="$TMP/npx-was-called-backup"
-INSIDE_DIR="$MINI/backups-inside-repo"
-
-set +e
-BACKUP_OUT="$(LINKEDIN_BACKUP_DIR="$INSIDE_DIR" PATH="$TMP/bin:$PATH" TMP_MARKER="$BACKUP_MARKER" bash "$MINI/tools/linkedin/deploy/deploy.sh" --backup 2>&1)"
-BACKUP_RC=$?
-set -e
-
+# ── case 10: structural — the --backup branch execs backup.sh --apply
+#    (WPU13 U1: --backup is now a pure delegation; its own functional
+#    behavior — the F10 dir refusal, retention arithmetic, same-week
+#    re-run — is proven against the real backup.sh in test_backup.py, not
+#    here). The exec line must appear before .env is sourced, i.e. before
+#    the `. ./.env` line in the same file.
 case10_ok=1
-if [ "$BACKUP_RC" -ne 3 ]; then
-  fail "--backup with an in-repo LINKEDIN_BACKUP_DIR exited $BACKUP_RC, expected 3"
+if ! grep -q 'exec "\$ROOT/tools/linkedin/deploy/backup.sh" --apply' "$DEPLOY_SH"; then
+  fail "the --backup branch does not exec backup.sh --apply"
   case10_ok=0
 fi
-if [ -e "$BACKUP_MARKER" ]; then
-  fail "--backup with an in-repo LINKEDIN_BACKUP_DIR invoked npx (marker file exists)"
+EXEC_LINE_NO="$(grep -n 'exec "\$ROOT/tools/linkedin/deploy/backup.sh" --apply' "$DEPLOY_SH" | head -1 | cut -d: -f1 || true)"
+SOURCE_ENV_LINE_NO="$(grep -n '^\s*\. \./\.env' "$DEPLOY_SH" | head -1 | cut -d: -f1 || true)"
+if [ -n "$EXEC_LINE_NO" ] && [ -n "$SOURCE_ENV_LINE_NO" ] && [ "$EXEC_LINE_NO" -ge "$SOURCE_ENV_LINE_NO" ]; then
+  fail "the --backup delegation happens after .env is sourced (line $EXEC_LINE_NO >= $SOURCE_ENV_LINE_NO)"
   case10_ok=0
 fi
-if [[ "$BACKUP_OUT" != *"F10"* ]]; then
-  fail "--backup in-repo refusal output does not name F10: $BACKUP_OUT"
-  case10_ok=0
-fi
-[ "$case10_ok" -eq 1 ] && pass "--backup refuses (exit 3, names F10, no npx call) when LINKEDIN_BACKUP_DIR is inside the repo"
-
-# ── case 11: functional — retention arithmetic. Pre-create 10 fake .zip
-#    files with dated names, source deploy.sh (sourcing must NOT run main —
-#    the bottom guard is what this also proves) and call prune_backups
-#    directly, then assert exactly 8 remain and the 2 oldest by name are
-#    gone.
-RETAIN_DIR="$TMP/retention"
-mkdir -p "$RETAIN_DIR"
-for i in 01 02 03 04 05 06 07 08 09 10; do
-  touch "$RETAIN_DIR/2026-09-$i-fine-ladybug-452.zip"
-done
-
-PRUNE_OUT="$(bash -c 'source "$1"; prune_backups "$2"' -- "$ROOT/$DEPLOY_SH" "$RETAIN_DIR" 2>&1)"
-REMAINING=$(ls -1 "$RETAIN_DIR"/*.zip 2>/dev/null | wc -l | tr -d ' ')
-
-case11_ok=1
-if [ "$REMAINING" -ne 8 ]; then
-  fail "prune_backups left $REMAINING files, expected 8"
-  case11_ok=0
-fi
-if [ -e "$RETAIN_DIR/2026-09-01-fine-ladybug-452.zip" ] || [ -e "$RETAIN_DIR/2026-09-02-fine-ladybug-452.zip" ]; then
-  fail "prune_backups did not delete the 2 oldest-named files"
-  case11_ok=0
-fi
-if [ ! -e "$RETAIN_DIR/2026-09-10-fine-ladybug-452.zip" ]; then
-  fail "prune_backups deleted a file it should have kept"
-  case11_ok=0
-fi
-if [[ "$PRUNE_OUT" != *"deleting old backup"* ]]; then
-  fail "prune_backups printed no deletion line: $PRUNE_OUT"
-  case11_ok=0
-fi
-[ "$case11_ok" -eq 1 ] && pass "prune_backups (sourced, no export): 10 files in -> 8 remain, the 2 oldest by name gone"
+[ "$case10_ok" -eq 1 ] && pass "the --backup branch execs backup.sh --apply, before .env is sourced"
 
 # ── case 12: functional — --release-pause. `npx` is PATH-shimmed to stub
 #    `env get ENGINE_RESTORED_FROM_SNAPSHOT` and log every invocation, so
@@ -361,67 +324,6 @@ if [[ "$RUN_SMOKE_BODY" != *'--deployment-pin "$RAW_VALUE"'* ]]; then
   case13_ok=0
 fi
 [ "$case13_ok" -eq 1 ] && pass "run_smoke() carries the real prefixed deployment through via --deployment-pin \"\$RAW_VALUE\""
-
-
-# ── case 14: functional — --backup is re-runnable on the SAME UTC day.
-#    Found live on 2026-09-19: the real `npx convex export --path` REFUSES
-#    a path that already exists and exits non-zero, so a second --backup on
-#    a day that already has a snapshot produced NO file at all (the
-#    populated re-export died on an earlier empty one sitting at the target
-#    name). The stub below reproduces that CLI behaviour exactly — it
-#    refuses an existing --path — so this case fails against the old
-#    straight-to-target export and passes only against the staged
-#    export-then-move. Both runs must exit 0 and exactly one dated .zip
-#    must remain, mode 600, in a 700 directory, OUTSIDE the repo.
-cat > "$TMP/bin/npx" <<'STUB'
-#!/usr/bin/env bash
-# minimal `npx convex export --deployment X --path Y` stand-in
-path=""
-while [ $# -gt 0 ]; do
-  case "$1" in
-    --path) path="$2"; shift 2 ;;
-    *) shift ;;
-  esac
-done
-if [ -z "$path" ]; then echo "stub npx: no --path" >&2; exit 1; fi
-if [ -e "$path" ]; then echo "Error: Path $path already exists." >&2; exit 1; fi
-printf 'fake-snapshot-bytes' > "$path"
-STUB
-chmod 755 "$TMP/bin/npx"
-
-RERUN_DIR="$TMP/backup-rerun"
-rm -rf "$RERUN_DIR"
-
-set +e
-RERUN_OUT1="$(LINKEDIN_BACKUP_DIR="$RERUN_DIR" PATH="$TMP/bin:$PATH" bash "$MINI/tools/linkedin/deploy/deploy.sh" --backup 2>&1)"
-RERUN_RC1=$?
-RERUN_OUT2="$(LINKEDIN_BACKUP_DIR="$RERUN_DIR" PATH="$TMP/bin:$PATH" bash "$MINI/tools/linkedin/deploy/deploy.sh" --backup 2>&1)"
-RERUN_RC2=$?
-set -e
-
-case14_ok=1
-if [ "$RERUN_RC1" -ne 0 ]; then
-  fail "first --backup exited $RERUN_RC1, expected 0: $RERUN_OUT1"
-  case14_ok=0
-fi
-if [ "$RERUN_RC2" -ne 0 ]; then
-  fail "second same-day --backup exited $RERUN_RC2, expected 0 (export must stage-and-move, not write straight to an existing path): $RERUN_OUT2"
-  case14_ok=0
-fi
-RERUN_COUNT=$(ls -1 "$RERUN_DIR"/*.zip 2>/dev/null | wc -l | tr -d ' ')
-if [ "$RERUN_COUNT" -ne 1 ]; then
-  fail "expected exactly 1 snapshot after two same-day --backup runs, found $RERUN_COUNT"
-  case14_ok=0
-fi
-if [ -n "$(ls -A "$RERUN_DIR" 2>/dev/null | grep '^\.staging-' || true)" ]; then
-  fail "--backup left a .staging-* directory behind in $RERUN_DIR"
-  case14_ok=0
-fi
-if [[ "$RERUN_OUT2" != *"retained: 1"* ]]; then
-  fail "second --backup did not report 'retained: 1': $RERUN_OUT2"
-  case14_ok=0
-fi
-[ "$case14_ok" -eq 1 ] && pass "--backup is re-runnable on the same UTC day (staged export, moved into place; one snapshot, no staging dir left)"
 
 echo
 echo "$PASS passed, $FAIL failed"

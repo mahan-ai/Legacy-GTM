@@ -1,0 +1,53 @@
+{
+  "_comment": "A1..A4, Attio linkedin_activities RAW records (Attio.query()'s own shape) for evidence.classify_step's D2 rule. WINDOW_START_MS=1700000000000. `lead` is a reference (target_record_id == the engine's personId, per convex/attio.ts); event_type is a select (option.title); occurred_at is an ISO string, not epoch ms; content/provider_event_id are text. A4 is dated before window_start_ms and must be ignored (a real Attio row for campA#p3's person, predating this restore's own gap).",
+  "activities": [
+    {
+      "_fixture_id": "A1",
+      "_comment": "matches campA#p2's quarantined invite step exactly: right person, right event_type, occurred after the window opened. No content to compare (invite has no note text in this scenario).",
+      "id": {"workspace_id": "ws1", "object_id": "obj-linkedin-activities", "record_id": "rec1"},
+      "values": {
+        "lead": [{"target_object": "people", "target_record_id": "p2"}],
+        "event_type": [{"option": {"id": "opt1", "title": "connection_request_sent"}}],
+        "occurred_at": [{"value": "2023-11-14T22:15:23.456Z"}],
+        "content": [],
+        "provider_event_id": [{"value": "aeid-1"}]
+      }
+    },
+    {
+      "_fixture_id": "A2",
+      "_comment": "a decoy for campA#p4's m1 step: right person and event_type, but the content does NOT match step_text even after whitespace normalisation -- must never fire D2.",
+      "id": {"workspace_id": "ws1", "object_id": "obj-linkedin-activities", "record_id": "rec2"},
+      "values": {
+        "lead": [{"target_object": "people", "target_record_id": "p4"}],
+        "event_type": [{"option": {"id": "opt2", "title": "message_sent"}}],
+        "occurred_at": [{"value": "2023-11-14T22:15:50.000Z"}],
+        "content": [{"value": "Completely different text than what we actually sent"}],
+        "provider_event_id": [{"value": "aeid-2"}]
+      }
+    },
+    {
+      "_fixture_id": "A3",
+      "_comment": "matches campA#p4's m1 step: content differs from step_text only in whitespace, so whitespace-normalised equality must still fire D2.",
+      "id": {"workspace_id": "ws1", "object_id": "obj-linkedin-activities", "record_id": "rec3"},
+      "values": {
+        "lead": [{"target_object": "people", "target_record_id": "p4"}],
+        "event_type": [{"option": {"id": "opt2", "title": "message_sent"}}],
+        "occurred_at": [{"value": "2023-11-14T22:16:40.000Z"}],
+        "content": [{"value": "Hi   there,\n how are  you?"}],
+        "provider_event_id": [{"value": "aeid-3"}]
+      }
+    },
+    {
+      "_fixture_id": "A4",
+      "_comment": "for campA#p3 (quarantined due_in_gap, no surviving outbox row): right person and right event_type for the invite step, but occurred_at is BEFORE window_start_ms (exportStartedAt) -- must be ignored by classify_step's D2 rule, never counted as delivery evidence for a step this restore's own gap covers.",
+      "id": {"workspace_id": "ws1", "object_id": "obj-linkedin-activities", "record_id": "rec4"},
+      "values": {
+        "lead": [{"target_object": "people", "target_record_id": "p3"}],
+        "event_type": [{"option": {"id": "opt1", "title": "connection_request_sent"}}],
+        "occurred_at": [{"value": "2023-11-14T13:33:19.999Z"}],
+        "content": [],
+        "provider_event_id": [{"value": "aeid-4-before-window"}]
+      }
+    }
+  ]
+}

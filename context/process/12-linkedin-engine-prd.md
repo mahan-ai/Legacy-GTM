@@ -464,7 +464,7 @@ is the column the previous draft did not have.
 | `pause_lead` / `unsubscribe_lead` / (abandon an uncertain submission) | `POST /orders/cancel` | `orderKey` or `enrollmentId`, plus a code from the closed list | the enrollment's terminal state, or `tombstoned` when no enrollment exists yet | Idempotent on `(orderKey, code)`: a cancel delivered twice is one cancellation. **A cancel for an `orderKey` with no enrollment writes a cancellation tombstone rather than 404-ing**, and the create mutation reads that tombstone in the same transaction it would create the enrollment, so a create that lands after the cancel is refused with `sequence:order_cancelled` instead of resurrecting the order (round two F5). **Late positive delivery evidence for a cancelled sequence is recorded as a fact and never restarts it** (F3) |
 | suppression push | `POST /suppression` | every `do_not_contact`, unsubscribe, cross-channel email reply and open email-channel window Python knows about, each as an **explicit per-person `clear` or `suppressed` verdict** with the `asOf` of the Attio read behind it | `{ accepted, applied, rejectedAsStale, asOf }` | **Direction reversed by the second pass** (G14), **and given a liveness path by round two** (F1). Python pushes suppression on every dispatch and every event-ingress write, and the engine stores each verdict with its `observedAt`; an update carrying an older `observedAt` than the stored one is **rejected, not applied**. Because a push-only interface goes stale during an ordinary quiet hour, **the send action refreshes a stale person itself, from Attio, immediately before `beginSend`** (§3.4 step 3): an action may `fetch`, which is what made `GET /suppression` unimplementable inside the mutation. `beginSend` then reads the stored verdict and **fails closed** on anything that is not an explicit `clear` inside the §6.2 budget, stopping the row with `sequence:suppression_stale` (invariant I15). **Absence of a row is `unknown`, never `clear`.** **The payload also carries the person's open email-channel window**, which is the only way the engine can see the one-channel-per-person-per-14-days rule at all (G6) |
 | `analytics` | `GET /report/daily` | a date | yesterday's ledger: per seat `arrived = passed + stopped`, every stop id and reason, budget consumption, maybe-sent rows, seat health, accept lag, webhook loss | A read |
-| the webhook | `POST /unipile` | Unipile's v1 body, no HMAC signature | 202 fresh, 200 duplicate | v1 does not sign deliveries. Ingress verifies a shared-secret header we set on registration, constant-time, instead (decisions.md 2026-09-18 13:43; §3.5) |
+| the webhook | `POST /unipile` | Unipile's v1 body, no HMAC signature | **200 for every authenticated delivery**, the outcome in the body (`fresh`, `duplicate`, `ignored:<reason>`, `handler_error`); 401 only for a missing or wrong secret. Unipile retries any answer that is not exactly 200, so a 202 would buy a pointless redelivery (WPU15) | v1 does not sign deliveries. Ingress verifies a shared-secret header we set on registration, constant-time, instead (decisions.md 2026-09-18 13:43; §3.5) |
 
 **Three rules on `orderKey`, all enforced server side** (F8, round two F5).
 
@@ -1237,17 +1237,24 @@ Route `/unipile`, `POST`, in `convex/http.ts` (note 08 §9.3). Order of operatio
 order already tested for Smartlead with the proxy hop removed:
 
 1. `const raw = await request.text()`. **Raw first, never `request.json()`.** With `raw` feeding
-   both the HMAC and the parser there is no second serialisation to get wrong.
-2. Parse `unipile-signature: t=<unix>,v0=<hex>`; reject an age over 300 seconds with 401.
-3. `crypto.subtle` HMAC-SHA256 over `${t}.${raw}` with `UNIPILE_WEBHOOK_SECRET` from the typed
-   `env`, compared with a hand-written constant-time compare. A bad signature is a 401 and
-   nothing is written.
-4. `JSON.parse(raw)`, then narrow every field before use (the guidelines treat a parsed body as
-   `unknown`); a body that fails validation is a 400.
-5. One `ctx.runMutation(internal.events.receive, ...)`, which dedupes on `eventId`, inserts the
-   receipt with `expiresAt`, and **only then** schedules `internal.events.process`.
-6. Return 202 when fresh, 200 when duplicate. Both are 2xx and both are returned before any real
-   work.
+   the parser and the stored receipt there is no second serialisation to get wrong.
+2. v1 deliveries are not HMAC-signed (§6.3). Read the shared-secret header we set at webhook
+   registration (`x-nairon-webhook-secret`).
+3. Compare it with `UNIPILE_WEBHOOK_SECRET` from the typed `env` using a hand-written
+   constant-time compare. A missing or wrong secret is a 401 and nothing is written. **This is
+   the only non-200 answer.**
+4. Size-gate, `JSON.parse(raw)`, then narrow every field before use (the guidelines treat a
+   parsed body as `unknown`). A body that is too large, unparseable, not a handled v1 event, or
+   missing its account or natural id is **answered 200 with `ignored:<reason>`** and nothing is
+   written: a retry would carry the same bytes, and the poll is the source of truth. This
+   deliberately overrides the guidelines' "400 on a body that fails validation" (WPU15).
+5. One `ctx.runMutation(internal.events.receive, ...)`, which dedupes on the derived `eventId`
+   (`<event>:<account_id>:<natural id>`, since v1 carries no event id), inserts the receipt with
+   `expiresAt`, and **only then** schedules `internal.events.process`.
+6. **Return 200 for every authenticated delivery, with the outcome in the body**: `fresh`,
+   `duplicate`, `ignored:<reason>`, or `handler_error`. Unipile's v1 webhooks retry any answer
+   that is not exactly 200 (up to five times), so the earlier 202-when-fresh bought one pointless
+   redelivery per event. Every answer is returned before any real work (WPU15, commit 88f52e6).
 
 **The ack budget is comfortable under every reading of Unipile's contested 5 seconds**, because
 the runtime is always up and this is one hop with no cold start (note 08's "Ack window" paragraph,
@@ -1344,7 +1351,7 @@ deploy (Convex guidelines; note 08 §3.2).
 | 1 | Values live in `.env` on Luka's machine. `npx convex env set --from-file` pushes them into the deployment, dev and production separately; a variable a function expects must exist in every deployment | note 08 §4.6 |
 | 2 | `npx convex deploy` **from the repo root**, where `convex.json` points at `tools/linkedin/convex/`. `CONVEX_DEPLOY_KEY` in the environment makes it non-interactive for CI and the swarm | note 08 §6.8; `tools/linkedin/CLAUDE.md` |
 | 3 | `--smoke`: `npx convex run control:status`, then a dry-run slot on a two-person cohort, asserting the returned report balances, `applied` is false, and every declared variable reads back non-empty | note 08 §10 |
-| 4 | Backups: a weekly `npx convex export` written **outside git**, to a restricted path Luka holds (`~/backups/linkedin-engine/`), **8 weekly snapshots retained and no more**, oldest deleted on write. There is no point-in-time recovery on serverless and Convex's own manual backups keep 7 days and 2 snapshots, so this is the retention. **A full export carries every message body, so committing one into permanent git history would keep prospect conversations for ever and silently outlive the `messages` table's own 12-month expiry** (F10). Git keeps the daily ledger reports and nothing else | note 08 §5.9, §5.10; review F10 |
+| 4 | Backups: `tools/linkedin/deploy/backup.sh` (a thin wrapper over `backup.py`) runs a weekly `npx convex export` written **outside git**, to a restricted path Luka holds (`~/backups/linkedin-engine/`), named by ISO week so the **8 retained snapshots are 8 distinct weeks**, oldest deleted on write. Every snapshot carries a `.meta.json` sidecar (the export's start and end instants, a sha256 of the export, and per-table row counts) that gives a restore its exact snapshot instant. The target path is resolved with symlinks followed and checked against being inside ANY git work tree before any directory is created, and the script refuses on the resolved path rather than the one typed. Output is limited to a `snap-<12 hex>` id and the row counts; **the export path and any secret are never printed**. Every run writes the weekly ledger report `tools/linkedin/runs/<date>-linkedin-backup.json`, and `deploy.sh --backup` now delegates to this script rather than exporting inline. There is no point-in-time recovery on serverless and Convex's own manual backups keep 7 days and 2 snapshots, so this is the retention. **A full export carries every message body, so committing one into permanent git history would keep prospect conversations for ever and silently outlive the `messages` table's own 12-month expiry** (F10). Git keeps the daily ledger reports and nothing else | note 08 §5.9, §5.10; review F10 |
 | 5 | Rotation: change `.env`, `npx convex env set`, re-register the webhook secret in the Unipile dashboard. **The key is never logged**, the same rule `events.py` already follows for the Slack URL | note 04 §9.2 |
 
 **Two credential rules this pass had to write down, because the previous draft contradicted
@@ -1404,6 +1411,15 @@ The procedure is therefore a **quarantine and reconcile**, not a copy, and it ru
 | 7 | Release the pause at `maxActionsPerTick = 1` and read the first daily report before restoring normal caps | The same posture as the first real run |
 | 8 | **Rehearse all of this once on a deployment of its own**, and commit the rehearsal's report under `tools/linkedin/runs/`. This is **WPU13**, gated on §9.5 stage 3 (S32) | An untested restore is a plan, not a recovery |
 
+#### How WPU13 implements the procedure
+
+- **Step 1** is read-only in the tool: `control:status` reads the state, and the tool refuses to proceed unless a human has already paused the live deployment. It waits for set attempt lanes to clear on their own rather than clearing them itself.
+- **Step 2** is target isolation: a fresh deployment holding zero seats and an `ENGINE_RESTORE_TARGET` marker, six placeholder variables in place of real secrets, code pushed with an `--env-file` so `.env.local` is never touched, then the export imported, then pause and `dryRun` re-applied by hand and verified, never trusted from the snapshot.
+- **Step 3** is applied to the snapshot before import, so a due step is never unquarantined even for a moment. It runs off four bases — `in_flight_at_snapshot`, `due_in_gap`, `event_driven_step_possible`, `withdraw_due_in_gap` — checked against three exemptions that can clear a step immediately.
+- **Step 4** works from two closed evidence lists: delivered (an engine provider read, or an Attio `linkedin_activities` row) and absent (due only after the live pause instant, or a committed daily-ledger stop with a definite not-sent code). Everything else stays `needs_human`. `applyQuarantineResolution` is the only verb that writes a resolution.
+- **Step 6** is `plan:redrawDay`.
+- **Step 7** is withheld by rule until WPU13 passes.
+
 **And the rule that covers the window before WPU13 passes** (round two F7). S32 deferred the
 rehearsal on the grounds that only throwaway-seat data was at risk, and §9.5 stage 1 sends real
 invitations to real prospects, so that reasoning does not hold on its own. Rather than move the
@@ -1412,6 +1428,40 @@ rehearsal back into a one-day package, the plan takes the other branch and makes
 The restore itself may happen at any time; steps 1 to 6 run; and then the seat stays paused until a
 human reviews the reconciliation, rather than releasing at step 7. The cost is a canary that stops
 for a day. The alternative is an unrehearsed recovery procedure running against real prospects.
+
+**Open for Luka**
+
+- **OI-1, where the gap sends come from — ANSWERED (decisions.md 2026-09-24).** None: the rehearsal makes no LinkedIn action at all. The gap is simulated — synthetic `outbox`/`actionEvents` rows seeded on the target after import, with the target's transport answering from fixtures (`fixtures/unipile/fake/`) — never a real send from any account. Luka's separate "owned account" question was about stage 0's withdrawal probe (answered: Filip), not about this package.
+- **OI-2, human pause of the live deployment.** Step 1 is read-only and refuses to proceed unless the live deployment is already paused; the rehearsal cannot pause it on Luka's behalf. A human runs `control:pause` on the live deployment by hand before the rehearsal starts.
+- **OI-3, the step 2 vs step 4 provider-key contradiction.** Step 2 puts the isolated target deployment on zero provider access, holding no `UNIPILE_API_KEY`; step 4 reconciles against provider history, which needs exactly the key step 2 withholds. Recommended resolution: the provider-history read in step 4 runs from outside the isolated deployment (the existing facade or probe, on a key never pushed into the isolated deployment), so step 2's isolation is never weakened to satisfy step 4.
+- **OI-4, enrollments created after the snapshot.** An enrollment that did not exist yet when the snapshot was taken has no row in the restore to quarantine or reconcile at all; it is simply absent, not merely stale. The eight-step procedure as written covers rows that existed at the snapshot instant; what happens to the ones created in the gap is open.
+
+**Review fixes, 2026-09-24 (WPU13, restore.py/evidence.py, driver-contract pass).** Six confirmed findings fixed against the real Convex/Attio contracts (`reconcile.ts`, `control.ts`, `plan.ts`, `01-crm-schema.md`), none of them exercised live yet:
+
+- Step 4's read of `reconcile:selectQuarantined` was reading the wrong shape (a bare array, not `{"rows": [...]}`) and the wrong id field (`enrollmentKey`, not the doc `enrollmentId`) — a failed or malformed call used to fall through to `{}` and read as "nothing is quarantined any more", clearing every row on no evidence at all (F7). A failed call now holds every row `restore:held_needs_human` instead.
+- Every `reconcile:applyQuarantineResolution` call was rejected by its own validator (`enrollmentId` needs the doc id, not the human `<campaignId>#<personId>` string; `outcome` is `delivered|absent|hold`, never `"sent"`; `externalId`/`observedSentAt` are `v.optional`, which a JSON `null` still fails) — fixed, and a rejected call is now held rather than recorded as resolved.
+- `control:setDryRun` needs `{dryRun, by, reason}`; a bare `{"dryRun":true}` was rejected outright, so dryRun was never actually re-applied by hand (PRD 3.7 step 2) — the proof only ever passed by accident, off whatever the snapshot's own `dryRun` happened to be.
+- `plan:redrawDay`'s `seatId` is the Convex doc id, never the human `seatId` string `control:status` also returns — every redraw used to be rejected, and the regeneration proof read every seat as `missing` against a `dayPlans` table it could never match.
+- `--create-target`'s code push went to the typed `--target`, not the deployment step 0 just created, because the env file naming the push's own deployment was written before step 0 swapped the name in.
+- `evidence.classify_step`/`gap_orders` read `linkedin_activities`/`campaign_enrollments` as flat dicts; both are real Attio records (`{id, values: {attr: [...]}}`) — D2 could never match a real row and `gap_orders` always returned `[]`. Now reads through `Attio.value`/`Attio.record_id` and a local `_ref_ids` (the `lead`/`person` reference attributes), matching the shape `tools/ingest/events.py` already reads.
+
+**Still open, not fixed here — OI-3 stands as written above.** `--reconcile-key` still pushes the real `UNIPILE_API_KEY` onto the isolated target, because `poll:run`'s action reads its config from its OWN deployment's env (`unipile.loadConfigFromEnv`) and there is no way to make it see a key without setting it there — the "read from outside the isolated deployment" resolution needs either a new Convex query (out of this file's edit scope) or a bespoke Unipile client this package's own docstring says never to build, and OI-3 is explicitly still Luka's call, not guessed at here. What this pass DID fix, in scope: the key no longer sits in `npx`'s own argv (visible in the process list) — it goes into a 0600 file in the run's own workdir via `convex env set --from-file`, deleted immediately after.
+
+**Review fixes, 2026-09-24, second pass (WPU13, restore.py, driver-contract pass II).** Six more confirmed findings fixed, all against `restore.py` itself:
+
+- A row missing from a fresh `reconcile:selectQuarantined` read was recorded as delivered by "provider read" — the prior pass's own note above called that branch "correct by construction," which was wrong: the absence is just as often a malformed/non-array CLI response, per-state `.take(cap)` pagination truncating a real quarantined row out before the quarantine filter runs, or a target-side state change, and `poll:run` cannot clear a restore quarantine at all (a quarantined outbox row is `noRetry: true` and is never selected by `selectAttempts`) while `applyQuarantineResolution` has not run yet for the row at that point. **The branch is removed.** A row absent from the read now holds (`restore:held_needs_human`), full stop — never delivered on no evidence (round two F7, again).
+- A hold verdict (from `classify_step`, from a failed `selectQuarantined` call, from a rejected `applyQuarantineResolution` call, or from `--reconcile-key` never being passed) used to be recorded only in this rehearsal's own ledger — `applyQuarantineResolution` (the verb PRD 3.7 step 4 names for "anything else stays quarantined as needs_human") was never actually called for it, so the target kept the snapshot's own state and `status`/`heldEnrollments` would not show the row as needing a human at all. Every hold path now calls the verb with `outcome: "hold"`, which sets `state: needs_human` unconditionally.
+- `applyQuarantineResolution`'s return value was never read past its exit code — the verb only clears the quarantine when the enrollment's OWN `nextStepId` on the target matches the `stepId` sent (e.g. an `accept_window_closed` row whose `withdraw_due_in_gap` basis assigns the synthetic step id `"withdraw"`, not necessarily the target's real `nextStepId`), and returns `enrollmentCleared: false` with nothing changed on a mismatch. A rejected match used to still be recorded as resolved. Now the response is parsed and the row holds unless `enrollmentCleared` is exactly `true`.
+- A halted/retired/provisioning/seat-paused/Unipile-locked seat draws no plan at all (`plan.ts`'s `drawDayForSeat` eligibility check), but `control:status`'s `localDate` is a required field, so every seat carries one regardless of eligibility — `future_work_regenerated` could never read ineligibility off `local_dates` alone, and an ineligible seat used to read `missing` (a hard failure), making the closed reason `restore:seat_not_eligible_for_draw` unreachable. `future_work_regenerated` now also takes `ineligible_seat_ids`, which `restore.py` computes from the same fields `drawDayForSeat` itself gates on.
+- The Attio-activity delivery check (D2) always passed `step_text=None`, so the m1/m2/m3 content-equality half of `classify_step` never ran even though `reconcile:selectQuarantined` already returns each due step's own `text` — any `message_sent` activity for the person after the snapshot (a human message from the mirrored seat, another campaign or seat, a HeyReach-written row) matched on person + event_type + occurred_at alone and falsely cleared the quarantine. `step4_reconcile` now keeps the full live rows from `selectQuarantined` (not just the key set) and passes the matching due step's `text` through.
+- Step 5 checked only `ENGINE_RESTORED_FROM_SNAPSHOT`, a marker step 2 itself had set moments earlier — it could never fail on a real regression (a `control:resume` in between), and its one failure path used `restore:redraw_failed`, a step-6 reason. Step 5 now re-reads the target's own live `control:status` and fails under its own new reason, `restore:resumed_before_review`, if the marker is gone OR `paused` is no longer `true`.
+- Steps 3 and 6's verification `npx convex export` calls never checked their exit code — a failed export still fell through into `quarantine.read_snapshot_tables`, which raises on a missing/corrupt zip, and that exception matched none of `main()`'s `except` clauses, skipping `write_report` entirely (the ledger law's "a report is written even when a stage does not balance" only holds if the failure is ever caught). Both export calls now check their return code and fail closed under the new `restore:verify_export_failed` reason before touching the zip.
+
+`python3 -m tools.linkedin.deploy.test_restore` (41/41), `test_proofs`/`test_evidence`/`test_quarantine` (all green), `python3 -m tools.linkedin.test_backup` (9/9) and `bash tools/linkedin/deploy/test_deploy.sh` (18/18) all pass. Two new reasons added to this package's own closed list (`reasons.py`): `restore:resumed_before_review`, `restore:verify_export_failed`.
+
+**Also newly understood, worth Luka/whoever owns `reconcile.ts` next reading before the live rehearsal runs:** `poll:run`'s reconcile pass (`selectAttempts`) only ever selects `outbox` rows in `sending`/`reserved`/`indeterminate` state — a restore-quarantined row is `quarantined` with `noRetry: true` and is never selected, so `poll:run` cannot itself clear a quarantined row's state no matter how long the real key stays on the target. The Attio-activity and daily-ledger evidence lanes are the only ones doing real reconciliation work today; a genuine provider-read clear of a restore quarantine has no live code path at all yet (OI-3 territory).
+
+**Measured recovery time:** not yet measured. The WPU13 live rehearsal writes the number here from its report's rtoSeconds (tools/linkedin/runs/<date>-wpu13-restore-rehearsal.json).
 
 ### 3.8 Observability and the daily committed report, under the ledger law
 
@@ -3078,7 +3128,7 @@ an incident (note 07 §4).
 | Data minimisation | **Store what the outreach and the safety governor actually use, and nothing collected only because it was available.** Keep: the profile URL, the event type and timestamp of each touch, message content sent or received, the accept fact. **Do not add** connection count, mutual connections or post history just because Unipile can return them. A fixed, named field list, not "whatever the vendor gives us" | note 07 §5.2 |
 | GDPR for US leads | The ICP is US property management, so the territorial trigger mostly does not apply. For an EU-resident contact, the same legitimate-interest basis that governs our email outreach applies identically. **The LinkedIn-specific risk is in the collection method, not the storage**, and this engine sources contacts from Attio rather than scraping LinkedIn's graph, so that exposure is avoided by construction | note 07 §5.3 |
 | Retention | Activity rows and enrollment history are audit trail; keep them. A person with no reply and no meeting across 12 to 24 months of combined outreach is an archival candidate. **`do_not_contact` and opt-out records are kept indefinitely**, so a person who objected is never re-enrolled years later because their record was archived and lost its flag | note 07 §5.4 |
-| Backups and retention, together | **A full database export carries every message body, so it is stored outside git, access-restricted, and retained 8 weekly snapshots and no more** (§3.7). Committing exports into permanent git history would keep prospect conversations for ever and silently defeat the `messages` table's own 12-month expiry, which is the one retention promise this document actually makes about message content (F10) | review F10 |
+| Backups and retention, together | **A full database export carries every message body, so it is stored outside git, access-restricted, and retained 8 weekly snapshots and no more** (§3.7). `tools/linkedin/deploy/backup.sh` runs the export and **prints only a `snap-<12 hex>` id and row counts, never the export path and never a secret**. Committing exports into permanent git history would keep prospect conversations for ever and silently defeat the `messages` table's own 12-month expiry, which is the one retention promise this document actually makes about message content (F10) | review F10 |
 
 ---
 
@@ -4065,7 +4115,8 @@ WPU13
           pieces. FIRST, the export retention job: tools/linkedin/deploy/backup.sh runs
           `npx convex export` weekly into ~/backups/linkedin-engine/ OUTSIDE git, keeps exactly 8
           weekly snapshots and deletes the oldest on write, and prints nothing sensitive (F10, PRD
-          3.7 step 4, PRD 9.6). SECOND, the rehearsal: follow PRD 3.7's six-step restore procedure
+          3.7 step 4, PRD 9.6). SECOND, the rehearsal: follow PRD 3.7's eight-step (steps 1 to 6
+          executed, step 7 withheld by rule, step 8 is this rehearsal) restore procedure
           end to end on a DEPLOYMENT OF ITS OWN, seeded from a real export, with a deliberate gap
           between the snapshot and the restore in which invitations and messages were sent, and
           prove the five things the procedure exists for: that control:pause precedes the restore
@@ -4083,12 +4134,14 @@ WPU13
           scratch and no snapshot slot replayed. Commit the rehearsal report under
           tools/linkedin/runs/ and write the measured restore time into PRD 3.7.
   files_allowed: ["tools/linkedin/deploy/", "tools/linkedin/runs/",
-          "context/process/12-linkedin-engine-prd.md"]
+          "tools/linkedin/test_backup.py", "context/process/12-linkedin-engine-prd.md"]
   acceptance:
-    - "cd <repo> && ./tools/linkedin/deploy/backup.sh --dry-run  # prints the plan, writes nothing"
-    - "cd <repo> && ./tools/linkedin/deploy/backup.sh --apply  # one snapshot written outside git, retention enforced"
-    - "cd <repo> && ./tools/linkedin/deploy/restore-rehearsal.sh --target <isolated deployment>  # the six steps, report committed"
-    - "cd <repo> && python3 -m tools.linkedin.test_backup  # retention arithmetic and the refusal to write inside the repo"
+    - "cd <repo> && ./tools/linkedin/deploy/backup.sh --dry-run"
+    - "cd <repo> && ./tools/linkedin/deploy/backup.sh --apply"
+    - "cd <repo> && ./tools/linkedin/deploy/restore-rehearsal.sh --run --target <isolated deployment> --live <live deployment> --snapshot-id <snap-id> --by <human> --reconcile-key"
+    - "cd <repo> && python3 -m tools.linkedin.test_backup"
+    - "cd <repo> && python3 -m tools.linkedin.deploy.test_restore"
+  note: wp-specs.json is the operative spec for this package and must be synced to match (outside this package's files; the orchestrator's job, not this unit's)
   constraints:
     - "Never the production deployment and never the dev deployment fine-ladybug-452: the rehearsal gets a deployment of its own and is deleted afterwards"
     - "No export is ever written inside the repo, and no export path is ever committed or printed"

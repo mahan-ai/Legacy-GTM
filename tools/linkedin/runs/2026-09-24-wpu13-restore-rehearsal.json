@@ -1,0 +1,58 @@
+{
+ "tool": "linkedin",
+ "run_id": "2026-09-24-wpu13-restore-rehearsal",
+ "label": "wpu13-restore-rehearsal",
+ "started": "2026-09-24T14:41:39Z",
+ "ended": "2026-09-24T14:41:42Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "restore_steps",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "step-0",
+     "reason": "restore:import_failed",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 3.368
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 3.368,
+  "by_stage": {
+   "restore_steps": 3.368
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "verdict": "failed",
+  "target": "wpu13-restore-20260924",
+  "targetExpiresAt": null,
+  "live": "fine-ladybug-452",
+  "snapshotId": "snap-c25c3632fca0",
+  "snapshotExportStartedAt": "2026-09-24T14:40:49Z",
+  "livePausedAt": null,
+  "restoreStartedAt": "2026-09-24T14:41:39Z",
+  "importDoneAt": null,
+  "gapHours": null,
+  "controlInSnapshot": null,
+  "controlAfterReapply": null,
+  "proofs": {},
+  "rtoSeconds": 3.37,
+  "stepSeconds": {
+   "step-0": 3.368
+  },
+  "rows": [],
+  "gapOrders": [],
+  "teardown": "local backend target; stop it and clear its data directory when done",
+  "openIssues": [
+   "OI-4"
+  ]
+ }
+}

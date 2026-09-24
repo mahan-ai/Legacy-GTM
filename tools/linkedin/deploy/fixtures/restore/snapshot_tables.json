@@ -1,0 +1,38 @@
+{
+  "_comment": "The WPU13 U2 fixture snapshot. Table -> rows, exactly the shape read_snapshot_tables() returns off a real Convex export zip's <table>/documents.jsonl files. Timestamps: WINDOW_START_MS=1700000000000 (2023-11-14T22:13:20Z, the snapshot instant), RESTORE_AT_MS=1700003600000 (one hour later, the gap), LIVE_PAUSED_AT_MS=1700003500000 (just before the restore). E1..E9 name the enrollment rows, O1..O2 the outbox rows, C1 the control row, S1..S3 the slots, P1 the day plan, matching test_quarantine.py's own naming in comments.",
+
+  "enrollments": [
+    {"_id": "enr_e1", "_creationTime": 1, "enrollmentId": "campA#p1", "seatId": "seat1", "personId": "p1", "campaignId": "campA", "state": "completed_no_reply", "nextStepId": null, "nextDueAt": null, "withdrawDueAt": null},
+    {"_id": "enr_e2", "_creationTime": 2, "enrollmentId": "campA#p2", "seatId": "seat1", "personId": "p2", "campaignId": "campA", "state": "invite_sending", "nextStepId": "invite", "nextDueAt": null, "withdrawDueAt": null},
+    {"_id": "enr_e3", "_creationTime": 3, "enrollmentId": "campA#p3", "seatId": "seat1", "personId": "p3", "campaignId": "campA", "state": "planned", "nextStepId": "invite", "nextDueAt": 1700003599000, "withdrawDueAt": null},
+    {"_id": "enr_e4", "_creationTime": 4, "enrollmentId": "campA#p4", "seatId": "seat1", "personId": "p4", "campaignId": "campA", "state": "connected", "nextStepId": "m1", "nextDueAt": 1700500000000, "withdrawDueAt": null},
+    {"_id": "enr_e5", "_creationTime": 5, "enrollmentId": "campA#p5", "seatId": "seat1", "personId": "p5", "campaignId": "campA", "state": "invite_sent", "nextStepId": null, "nextDueAt": null, "withdrawDueAt": 1700003598000},
+    {"_id": "enr_e6", "_creationTime": 6, "enrollmentId": "campA#p6", "seatId": "seat1", "personId": "p6", "campaignId": "campA", "state": "replied", "nextStepId": null, "nextDueAt": null, "withdrawDueAt": null},
+    {"_id": "enr_e7", "_creationTime": 7, "enrollmentId": "campA#p7", "seatId": "seat1", "personId": "p7", "campaignId": "campA", "state": "planned", "nextStepId": "invite", "nextDueAt": 1700100000000, "withdrawDueAt": null},
+    {"_id": "enr_e8", "_creationTime": 8, "enrollmentId": "campB#p8", "seatId": "seat1", "personId": "p8", "campaignId": "campB", "state": "m1_sent", "nextStepId": "m2", "nextDueAt": 1700900000000, "withdrawDueAt": null},
+    {"_id": "enr_e9", "_creationTime": 9, "enrollmentId": "campB#p9", "seatId": "seat1", "personId": "p9", "campaignId": "campB", "state": "unreachable", "nextStepId": null, "nextDueAt": null, "withdrawDueAt": null}
+  ],
+
+  "outbox": [
+    {"_id": "obx_o1", "_creationTime": 10, "actionKey": "campA#p2#invite", "seatId": "seat1", "actionType": "invite", "stepId": "invite", "state": "claimed", "attemptId": "att-e2-1", "claimedAt": 1700000000100, "fence": 1},
+    {"_id": "obx_o2", "_creationTime": 11, "actionKey": "campA#p5#withdraw", "seatId": "seat1", "actionType": "withdraw", "stepId": "withdraw", "state": "claimed", "attemptId": "att-e5-1", "claimedAt": 1700000000200, "fence": 1}
+  ],
+
+  "control": [
+    {"_id": "ctl_c1", "_creationTime": 12, "scope": "global", "paused": false, "dryRun": false, "maxActionsPerTick": 1, "engagedBy": "luka", "engagedAt": 1700000000000, "updatedAt": 1700000000000}
+  ],
+
+  "slots": [
+    {"_id": "slot_s1", "_creationTime": 13, "planId": "plan_p1", "seatId": "seat1", "index": 0, "at": 1700000000500, "state": "open"},
+    {"_id": "slot_s2", "_creationTime": 14, "planId": "plan_p1", "seatId": "seat1", "index": 1, "at": 1700000000600, "state": "consumed", "consumedBy": "obx_o1", "consumedAt": 1700000000600},
+    {"_id": "slot_s3", "_creationTime": 15, "planId": "plan_p1", "seatId": "seat1", "index": 2, "at": 1700000000700, "state": "open"}
+  ],
+
+  "dayPlans": [
+    {"_id": "plan_p1", "_creationTime": 16, "seatId": "seat1", "localDate": "2023-11-14", "revision": 1, "drawnAt": 1700000000000, "superseded": false}
+  ],
+
+  "seats": [
+    {"_id": "seat1", "_creationTime": 17, "seatId": "seat1", "unipileAccountId": "acct-1", "owner": "mahan"}
+  ]
+}

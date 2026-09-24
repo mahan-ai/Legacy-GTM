@@ -1,0 +1,30 @@
+{
+  "_fixture_id": "L1",
+  "_comment": "A committed daily report (tools/linkedin/runs/<date>-daily*.json shape) for evidence.classify_step's A2 rule. Stop id shape matches the real engine (tick.ts's select stage stops under `String(enrollment._id)`, never the human `<campaignId>#<personId>` key or a step suffix) -- `doc-campA#p6` is this fixture's row's `enrollment_doc_id` (see test_evidence.py's `_row` helper). classify_step must read this as absent for that enrollment and nothing else.",
+  "tool": "linkedin",
+  "run_id": "2023-11-14-daily",
+  "label": "daily",
+  "date": "2023-11-14",
+  "started": "2023-11-14T23:50:00Z",
+  "ended": "2023-11-14T23:50:05Z",
+  "applied": true,
+  "balanced": true,
+  "stages": [
+    {
+      "name": "select",
+      "arrived": 2,
+      "passed": 1,
+      "stopped": [
+        {"id": "doc-campA#p6", "reason": "sequence:unreachable", "detail": "profile private"}
+      ],
+      "flags": []
+    },
+    {
+      "name": "govern",
+      "arrived": 1,
+      "passed": 1,
+      "stopped": [],
+      "flags": []
+    }
+  ]
+}

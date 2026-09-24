@@ -1,0 +1,32 @@
+{
+  "_comment": "Post-restore-and-reconcile tables with one planted violation per proofs.py function. IMPORT_DONE_MS=1700003700000.",
+
+  "enrollments": [
+    {"_id": "enr_e1", "_creationTime": 1, "enrollmentId": "campA#p1", "state": "completed_no_reply"},
+    {"_id": "enr_e2", "_creationTime": 2, "enrollmentId": "campA#p2", "state": "invite_sent", "quarantineState": "quarantined", "quarantineReason": "sequence:restore_quarantine", "quarantinedAt": 1700003600000},
+    {"_id": "enr_e3", "_creationTime": 3, "enrollmentId": "campA#p3", "state": "planned", "quarantineState": "cleared", "quarantineReason": "sequence:restore_quarantine", "quarantinedAt": 1700003600000},
+    {"_id": "enr_e4", "_creationTime": 4, "enrollmentId": "campA#p4", "state": "connected", "quarantineState": "quarantined", "quarantineReason": "sequence:restore_quarantine", "quarantinedAt": 1700003600000},
+    {"_id": "enr_e5", "_creationTime": 5, "enrollmentId": "campA#p5", "state": "invite_sent", "quarantineState": "quarantined", "quarantineReason": "sequence:restore_quarantine", "quarantinedAt": 1700003600000},
+    {"_id": "enr_e8", "_creationTime": 8, "enrollmentId": "campB#p8", "state": "m1_sent", "quarantineState": "quarantined", "quarantineReason": "sequence:restore_quarantine", "quarantinedAt": 1700003600000}
+  ],
+
+  "outbox": [
+    {"_id": "obx_bad1", "actionKey": "campA#p2#invite", "state": "sent", "claimedAt": 1700003650000, "attemptId": "restore-reconcile-1", "sentAt": 1700003655000},
+    {"_id": "obx_bad2", "actionKey": "campA#p2#invite", "state": "sent", "claimedAt": 1700003660000, "attemptId": "restore-reconcile-2", "sentAt": 1700003665000},
+    {"_id": "obx_bad3", "actionKey": "campA#p4#m1", "state": "claimed", "claimedAt": 1700003750000, "attemptId": "att-live-123"}
+  ],
+
+  "actionEvents": [
+    {"_id": "ae_bad1", "source": "machine", "actionType": "invite", "reservedAt": 1700003750000}
+  ],
+
+  "slots": [
+    {"_id": "slot_s1", "state": "open", "consumedAt": null},
+    {"_id": "slot_s2", "state": "consumed", "consumedAt": 1700000000600},
+    {"_id": "slot_s3", "state": "expired", "consumedAt": 1700003800000}
+  ],
+
+  "dayPlans": [
+    {"_id": "plan_p1", "seatId": "seat1", "localDate": "2023-11-14", "drawnAt": 1700000000000, "superseded": false}
+  ]
+}

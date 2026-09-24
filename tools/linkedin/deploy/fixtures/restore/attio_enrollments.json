@@ -1,0 +1,49 @@
+{
+  "_comment": "Attio campaign_enrollments RAW records (Attio.query()'s own shape) for evidence.gap_orders. WINDOW_START_MS=1700000000000, window-start UTC date 2023-11-14. G1 is the one row this function must find (LinkedIn channel, enrolled on/after the window date, person absent from the snapshot); the other three rows each fail exactly one of gap_orders's own filters, to prove it finds G1 and only G1. `channel` is a select, `enrolled_date` a date, `person` a reference (target_record_id == the engine's personId); there is no `campaign_id` attribute on this object, only `campaign_name` (text).",
+  "rows": [
+    {
+      "_fixture_id": "G1",
+      "_comment": "channel LinkedIn, enrolled inside the gap, person p_gap1 is NOT in snapshot_tables.json's enrollments -- must be reported missing.",
+      "id": {"workspace_id": "ws1", "object_id": "obj-campaign-enrollments", "record_id": "ce1"},
+      "values": {
+        "person": [{"target_object": "people", "target_record_id": "p_gap1"}],
+        "campaign_name": [{"value": "campC"}],
+        "channel": [{"option": {"id": "copt1", "title": "LinkedIn"}}],
+        "enrolled_date": [{"value": "2023-11-14"}]
+      }
+    },
+    {
+      "_fixture_id": "present",
+      "_comment": "channel LinkedIn, enrolled inside the gap, but person p2 IS in the snapshot (enr_e2) -- present, not missing.",
+      "id": {"workspace_id": "ws1", "object_id": "obj-campaign-enrollments", "record_id": "ce2"},
+      "values": {
+        "person": [{"target_object": "people", "target_record_id": "p2"}],
+        "campaign_name": [{"value": "campA"}],
+        "channel": [{"option": {"id": "copt1", "title": "LinkedIn"}}],
+        "enrolled_date": [{"value": "2023-11-14"}]
+      }
+    },
+    {
+      "_fixture_id": "wrong_channel",
+      "_comment": "email channel, not LinkedIn -- excluded before the snapshot check ever runs.",
+      "id": {"workspace_id": "ws1", "object_id": "obj-campaign-enrollments", "record_id": "ce3"},
+      "values": {
+        "person": [{"target_object": "people", "target_record_id": "p_gap2"}],
+        "campaign_name": [{"value": "campD"}],
+        "channel": [{"option": {"id": "copt2", "title": "Email"}}],
+        "enrolled_date": [{"value": "2023-11-14"}]
+      }
+    },
+    {
+      "_fixture_id": "before_window",
+      "_comment": "LinkedIn channel, but enrolled BEFORE the window-start date -- excluded, not part of the gap this rehearsal covers.",
+      "id": {"workspace_id": "ws1", "object_id": "obj-campaign-enrollments", "record_id": "ce4"},
+      "values": {
+        "person": [{"target_object": "people", "target_record_id": "p_gap3"}],
+        "campaign_name": [{"value": "campC"}],
+        "channel": [{"option": {"id": "copt1", "title": "LinkedIn"}}],
+        "enrolled_date": [{"value": "2023-11-10"}]
+      }
+    }
+  ]
+}

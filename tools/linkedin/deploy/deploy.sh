@@ -10,7 +10,7 @@
 #   ./tools/linkedin/deploy/deploy.sh --deploy         # push env vars, push code
 #   ./tools/linkedin/deploy/deploy.sh --dev --smoke    # --dev is a no-op affirmation;
 #                                                       # the target always comes from .env.local
-#   ./tools/linkedin/deploy/deploy.sh --backup         # weekly export, outside git, 8 kept
+#   ./tools/linkedin/deploy/deploy.sh --backup         # delegates to backup.sh --apply (weekly export, outside git, 8 kept)
 #   ./tools/linkedin/deploy/deploy.sh --mark-restored  # stamp the restore marker (WPU13's verb)
 #   ./tools/linkedin/deploy/deploy.sh --release-pause  # guard: refuses, or prints the resume command
 #
@@ -96,37 +96,6 @@ is_present() {
   [ -n "${!name:-}" ]
 }
 
-# Deletes all but the newest 8 `*.zip` files in `dir` (PRD 3.7 step 4).
-# Sorted by NAME, not mtime — the `YYYY-MM-DD-<deployment>.zip` naming
-# scheme makes name order the same as time order, and name order survives a
-# `cp -p`/`rsync` that would scramble mtimes. Prints one line per deletion,
-# as the spec asks, and does nothing at all when 8 or fewer files exist.
-#
-# A standalone function on purpose (review F10, WPU11 U1 case 11): the
-# retention arithmetic is the one piece of --backup worth testing without
-# also driving a real `npx convex export`, so a test can `source` this file
-# and call `prune_backups` directly. It touches nothing but the filesystem —
-# no ROOT, no DEPLOYMENT, no npx — which is what makes that safe.
-prune_backups() {
-  local dir="$1"
-  local files=()
-  local f
-  for f in "$dir"/*.zip; do
-    [ -e "$f" ] || continue
-    files+=("$f")
-  done
-  local sorted
-  IFS=$'\n' sorted=($(printf '%s\n' "${files[@]}" | sort)); unset IFS
-  local count=${#sorted[@]}
-  [ "$count" -le 8 ] && return 0
-  local to_delete=$((count - 8))
-  local i
-  for ((i = 0; i < to_delete; i++)); do
-    echo "deleting old backup: ${sorted[$i]}"
-    rm -f "${sorted[$i]}"
-  done
-}
-
 print_plan() {
   echo "linkedin engine deploy · PLAN ONLY (no --deploy, no npx call made)"
   echo "repo root: $ROOT"
@@ -161,72 +130,12 @@ run_smoke() {
 }
 
 # ── --backup (PRD 3.7 step 4, review F10) ───────────────────────────────────
-# Writes a weekly export OUTSIDE git, with bounded retention, because there
-# is no point-in-time recovery on this plan, Convex's own manual backups
-# keep only 7 days and 2 snapshots, and a full export carries every message
-# body — committing one into permanent git history would keep prospect
-# conversations forever and silently outlive the `messages` table's own
-# 12-month expiry (F10).
-run_backup() {
-  local dir="${LINKEDIN_BACKUP_DIR:-$HOME/backups/linkedin-engine}"
-
-  # Resolve the absolute path FIRST (mkdir -p so `cd` has somewhere to land,
-  # then `pwd` for the canonical form) and refuse before anything else
-  # happens if it is $ROOT itself or lives under it. This is the F10
-  # guarantee enforced, not merely documented in a comment: no export can
-  # land where `git add` could ever reach it.
-  mkdir -p "$dir"
-  local resolved
-  resolved="$(cd "$dir" && pwd)"
-  if [ "$resolved" = "$ROOT" ] || [[ "$resolved" == "$ROOT"/* ]]; then
-    echo "REFUSED (review F10): LINKEDIN_BACKUP_DIR resolves to $resolved, which is the repo root or a path under it. A full export carries every message body and must never be reachable by 'git add'. Point LINKEDIN_BACKUP_DIR outside $ROOT." >&2
-    exit 3
-  fi
-
-  mkdir -p "$dir" && chmod 700 "$dir"
-
-  local snapshot="$dir/$(date -u +%Y-%m-%d)-$DEPLOYMENT.zip"
-
-  # REVIEW FIX (2026-09-19, WPU11 execution pass, found live on the first
-  # real populated export): `npx convex export --path` REFUSES a path that
-  # already exists — "Error: Path <path> already exists." — and exits
-  # non-zero AFTER the snapshot has already been taken server-side. So a
-  # second --backup on the same UTC day produced no file at all: the
-  # re-export of a populated deployment died because an earlier, empty
-  # same-day snapshot was sitting at the target name. The export is now
-  # staged in a hidden sibling directory and MOVED into place. Three
-  # properties are preserved deliberately: the `YYYY-MM-DD-<deployment>.zip`
-  # name prune_backups sorts on is unchanged; the staging directory is
-  # hidden and holds no `*.zip` at rest, so prune_backups' own glob never
-  # counts it; and a download that dies half-way can no longer leave a
-  # truncated file at the real path, because nothing reaches that path
-  # until the export has already succeeded.
-  local stage="$dir/.staging-$$"
-  rm -rf "$stage"
-  mkdir -p "$stage" && chmod 700 "$stage"
-  local staged="$stage/$(date -u +%Y-%m-%d)-$DEPLOYMENT.zip"
-  # No --include-file-storage: PRD 3.7 step 4 is a data-only export.
-  if ! npx convex export --deployment "$DEPLOYMENT" --path "$staged"; then
-    rm -rf "$stage"
-    # Wording note: this message deliberately does NOT spell the export
-    # invocation out, because test_deploy.sh case 9 scans every line
-    # carrying that literal for a --deployment flag and an echo is not an
-    # invocation.
-    echo "REFUSED: the snapshot export failed; no snapshot was written and any existing $snapshot was left untouched." >&2
-    exit 4
-  fi
-  mv -f "$staged" "$snapshot"
-  rm -rf "$stage"
-  chmod 600 "$snapshot"
-
-  prune_backups "$dir"
-
-  local retained
-  retained="$(ls -1 "$dir"/*.zip 2>/dev/null | wc -l | tr -d ' ')"
-  echo "snapshot: $snapshot"
-  echo "retained: $retained"
-  echo "reason: no point-in-time recovery on this plan; Convex's own manual backups keep 7 days and 2 snapshots; a full export carries every message body so it never enters git (review F10)"
-}
+# `--backup` is a pure delegation (WPU13 U1): all of the real work — ISO-week
+# naming, sha256/tableCounts metadata, bounded retention and a ledger-backed
+# report — moved to `backup.py`, reached through the portable bash 3.2
+# front door `backup.sh`. The exec happens in `main()`, before `.env` is
+# ever sourced (backup.py needs no secret at all — it only greps for a
+# dangerous `CONVEX_DEPLOY_KEY` line, never sources the file).
 
 # ── --mark-restored (round two F7) ──────────────────────────────────────────
 # Stamps an UNDECLARED deployment env var, ENGINE_RESTORED_FROM_SNAPSHOT —
@@ -327,7 +236,7 @@ usage: deploy.sh [--dev] [--deploy] [--smoke] [--backup] [--mark-restored] [--re
   --dev             no-op affirmation (target always comes from CONVEX_DEPLOYMENT in .env.local)
   --deploy          push the six declared variables, then push code with `convex dev --once`
   --smoke           after any successful --deploy (or standing alone), run the smoke driver
-  --backup          weekly data export, written outside git, 8 snapshots retained (PRD 3.7 step 4)
+  --backup          delegates to backup.sh --apply: weekly data export, outside git, 8 snapshots retained (PRD 3.7 step 4)
   --mark-restored   stamp the restore marker on the deployment (WPU13's verb; nothing else calls it)
   --release-pause   guard only: refuses while the restore marker is set, else prints (never runs)
                     the manual resume command
@@ -346,6 +255,15 @@ USAGE
         ;;
     esac
   done
+
+  # --backup delegates immediately (WPU13 U1): before `.env.local` is even
+  # read for a target deployment and before `.env` is ever sourced.
+  # `backup.sh --apply` resolves its OWN target deployment from
+  # `.env.local` and never sources `.env` at all — it needs no secret,
+  # only a `CONVEX_DEPLOY_KEY` line, grepped, never loaded.
+  if [ "$DO_BACKUP" -eq 1 ]; then
+    exec "$ROOT/tools/linkedin/deploy/backup.sh" --apply
+  fi
 
   # ── step 4: resolve target deployment from .env.local, without sourcing it
   local ENV_LOCAL="$ROOT/.env.local"
@@ -400,12 +318,8 @@ USAGE
 
   WEBHOOK_URL="https://${DEPLOYMENT}.convex.site/unipile"
 
-  # ── the three standalone subcommands, each exits on its own ───────────────
-  if [ "$DO_BACKUP" -eq 1 ]; then
-    run_backup
-    exit 0
-  fi
-
+  # ── the two remaining standalone subcommands, each exits on its own ──────
+  # (--backup already exec'd out above, before .env was ever sourced)
   if [ "$DO_MARK_RESTORED" -eq 1 ]; then
     run_mark_restored
     exit 0
@@ -465,8 +379,8 @@ USAGE
 }
 
 # Only run main() when this file is EXECUTED, not when it is `source`d. A
-# test can `source` this file to call `prune_backups` (or any other pure
-# helper above) directly, without triggering the repo-root resolution,
+# test can `source` this file to call `to_lower`/`refuse_prod` (or any other
+# pure helper above) directly, without triggering the repo-root resolution,
 # production-refusal scan, or any npx call that main() would otherwise make.
 if [[ "${BASH_SOURCE[0]}" == "${0}" ]]; then
   main "$@"

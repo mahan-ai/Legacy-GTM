@@ -1,0 +1,62 @@
+{
+ "tool": "linkedin",
+ "run_id": "2026-09-24-linkedin-backup",
+ "label": "linkedin-backup",
+ "started": "2026-09-24T12:13:51Z",
+ "ended": "2026-09-24T12:13:55Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "export",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 4.11
+  },
+  {
+   "name": "retention",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 4.11,
+  "by_stage": {
+   "export": 4.11,
+   "retention": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "deployment": "fine-ladybug-452",
+  "snapshotId": "snap-f5bb555c6afc",
+  "exportSeconds": 4.11,
+  "retained": 2,
+  "retentionCap": 8,
+  "pruned": [],
+  "tableCounts": {
+   "_tables": 15,
+   "campaigns": 0,
+   "suppressions": 0,
+   "slots": 0,
+   "observedInvitations": 0,
+   "enrollments": 0,
+   "orderTombstones": 0,
+   "messages": 0,
+   "outbox": 0,
+   "control": 1,
+   "dayPlans": 1,
+   "webhookReceipts": 1,
+   "actionEvents": 3,
+   "seats": 1,
+   "runs": 519,
+   "decisions": 768
+  }
+ }
+}
