@@ -1679,6 +1679,47 @@
       ],
       "apply_allowed": false,
       "estimate_days": 0.5
+    },
+    "WPU17": {
+      "wp": "WPU17",
+      "title": "Seat onboarding: register an existing Unipile account as a seat; remove the synthetic probe seat; re-bind campaigns",
+      "process_files": [
+        "context/process/decisions.md",
+        "context/process/12-linkedin-engine-prd.md",
+        "tools/linkedin/CLAUDE.md",
+        "tools/linkedin/convex/_generated/ai/guidelines.md"
+      ],
+      "depends_on": [
+        "WPU7",
+        "WPU11"
+      ],
+      "scope": "Ground truth: decisions.md 2026-09-24 (dev pause lifted with dryRun on; WPU17), decisions 2026-09-18 09:49 (the throwaway pinned by publicIdentifier mahan-javaheri-b70430173, Unipile account k199MovC…), PRD §4 (seat lifecycle, control verbs, F9: the facade credential can never release control or create seats; control verbs run by a named operator through the Convex CLI). Add: (1) a control verb (internal mutation/action pair callable by `npx convex run`) that registers an existing connected Unipile account as a seat: args unipileAccountId, publicIdentifier, operator name, seat timezone, weekly/day caps per the governor defaults; it verifies the account through unipile.getAccount (exists, sources[].status OK, connection_params.im.publicIdentifier equals the pinned identifier) before writing, creates the seat in the lifecycle's entry state and moves it through the existing WPU7 transitions to the state the governor treats as sendable, idempotent on unipileAccountId, every step a balanced runs row with closed reasons; (2) a control verb that retires and deletes a synthetic seat and everything keyed to it (for wpu11-probe-seat; refuses any seat whose account is a real connected Unipile account); (3) a re-bind of existing campaigns to a new seat (or document that PUT /campaigns/{id} through the facade does it, and test that path). Tests for each: verification failure writes nothing; idempotent re-register; probe-seat removal refuses a real seat; campaigns re-bound keep their ids. No deployment and no network in this package; the orchestrator runs the verbs on dev after the deploy.",
+      "files_allowed": [
+        "tools/linkedin/convex/seats.ts",
+        "tools/linkedin/convex/seats.test.ts",
+        "tools/linkedin/convex/control.ts",
+        "tools/linkedin/convex/control.test.ts",
+        "tools/linkedin/convex/ops.ts",
+        "tools/linkedin/convex/ops.test.ts",
+        "tools/linkedin/convex/reasons.ts",
+        "tools/linkedin/reasons.py",
+        "tools/linkedin/test_reasons.py",
+        "tools/linkedin/CLAUDE.md"
+      ],
+      "acceptance": [
+        "npx vitest run --config tools/linkedin/vitest.config.ts seats control ops",
+        "npx vitest run --config tools/linkedin/vitest.config.ts",
+        "npx tsc --noEmit -p tools/linkedin/convex/tsconfig.json",
+        "python3 -m tools.linkedin.test_reasons"
+      ],
+      "constraints": [
+        "No network and no deployment in this package",
+        "The seat verb verifies the account live before any write; a mismatch on the pinned public identifier refuses",
+        "Never delete or retire a seat whose Unipile account is real and connected through the synthetic-seat verb",
+        "Follow tools/linkedin/convex/_generated/ai/guidelines.md"
+      ],
+      "apply_allowed": false,
+      "estimate_days": 0.5
     }
   },
   "notes_for_next_specs": {
