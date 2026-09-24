@@ -25,12 +25,12 @@ def check_recipients_are_the_two_named_accept_accounts(passed: list[str]) -> Non
     two accept-cohort accounts, no withdraw-only target. Every entry is one we
     own, carries an owner, and starts with provider_id unresolved."""
     idents = tuple(r.public_identifier for r in al.RECIPIENTS)
-    assert idents == ("iyadbugaighis", "lukaeric"), idents
+    assert idents == ("iyadbugaighis", "lukaeric", "filip-kocanovic"), idents
     assert len(al.accept_cohort()) == 2
     assert all(r.role in ("accept", "withdraw_only") and r.owner and r.provider_id is None
                for r in al.RECIPIENTS)
-    assert not any(r.role == "withdraw_only" for r in al.RECIPIENTS)
-    passed.append("PASS: RECIPIENTS holds exactly the two named accept accounts, no withdraw-only target, provider_id unresolved")
+    assert [r.public_identifier for r in al.RECIPIENTS if r.role == "withdraw_only"] == ["filip-kocanovic"]
+    passed.append("PASS: RECIPIENTS holds the two named accept accounts and one named withdraw-only account, provider_id unresolved")
 
 
 def check_is_allowed_recipient_refuses_everything_when_empty(passed: list[str]) -> None:

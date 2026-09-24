@@ -1630,6 +1630,50 @@
       ],
       "apply_allowed": false,
       "estimate_days": 0.5
+    },
+    "WPU16": {
+      "wp": "WPU16",
+      "title": "Engine alerts post through the Nairon Slack app (bot token, chat.postMessage)",
+      "process_files": [
+        "context/process/decisions.md",
+        "tools/linkedin/CLAUDE.md",
+        "tools/linkedin/convex/_generated/ai/guidelines.md"
+      ],
+      "depends_on": [
+        "WPU10",
+        "WPU11",
+        "WPU13"
+      ],
+      "scope": "Ground truth: decisions.md 2026-09-24 (Slack via the Nairon app). Replace the incoming-webhook transport with Slack's Web API: postSlack becomes POST https://slack.com/api/chat.postMessage with Authorization: Bearer SLACK_BOT_TOKEN and JSON {channel: SLACK_ALERTS_CHANNEL, text}; delivery is `ok: true` in the response BODY (Slack answers HTTP 200 with ok:false and an error string such as not_in_channel, channel_not_found, invalid_auth, ratelimited), so the alert run document records applied=body.ok and the error string, never the HTTP status alone; honour Retry-After on 429 by recording undelivered, never by retrying inside the action. convex.config.ts declares SLACK_BOT_TOKEN and SLACK_ALERTS_CHANNEL instead of SLACK_WEBHOOK_URL; deploy.sh's VARS list, its tests, smoke.py and daily.py (the external heartbeat) follow; tools/linkedin/CLAUDE.md documents the two variables and that the token is never logged. No deployment in this package: the env switch on the dev deployment is an operator step once Luka hands over the token (set the two new variables, deploy, then unset SLACK_WEBHOOK_URL).",
+      "files_allowed": [
+        "tools/linkedin/convex/alerts.ts",
+        "tools/linkedin/convex/alerts.test.ts",
+        "tools/linkedin/convex/convex.config.ts",
+        "tools/linkedin/convex/poll.test.ts",
+        "tools/linkedin/deploy/deploy.sh",
+        "tools/linkedin/deploy/test_deploy.sh",
+        "tools/linkedin/deploy/smoke.py",
+        "tools/linkedin/deploy/test_smoke.py",
+        "tools/linkedin/daily.py",
+        "tools/linkedin/test_daily.py",
+        "tools/linkedin/CLAUDE.md"
+      ],
+      "acceptance": [
+        "npx vitest run --config tools/linkedin/vitest.config.ts alerts",
+        "npx vitest run --config tools/linkedin/vitest.config.ts",
+        "npx tsc --noEmit -p tools/linkedin/convex/tsconfig.json",
+        "bash tools/linkedin/deploy/test_deploy.sh",
+        "python3 -m tools.linkedin.test_daily"
+      ],
+      "constraints": [
+        "The bot token is never logged, printed, or written to a run report",
+        "Delivery is read from the response body ok field, not the HTTP status",
+        "No retry inside the action; an undelivered alert is recorded and named in the next daily report",
+        "No deployment and no network in this package",
+        "Follow tools/linkedin/convex/_generated/ai/guidelines.md"
+      ],
+      "apply_allowed": false,
+      "estimate_days": 0.5
     }
   },
   "notes_for_next_specs": {

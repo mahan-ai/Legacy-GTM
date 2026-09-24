@@ -82,6 +82,10 @@ RECIPIENTS: tuple[Recipient, ...] = (
               owner="Iyad (named by Luka)", role="accept"),
     Recipient(label="nairon-luka", public_identifier="lukaeric",
               owner="Luka Eric", role="accept"),
+    # Named by Luka, 2026-09-24 (decisions.md): the one owned account for the
+    # withdrawal probe. Invited then withdrawn in stage 0; he ignores the invite.
+    Recipient(label="nairon-filip", public_identifier="filip-kocanovic",
+              owner="Filip (named by Luka)", role="withdraw_only"),
 )
 
 
