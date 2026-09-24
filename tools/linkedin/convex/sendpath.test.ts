@@ -89,6 +89,16 @@ import "./tick";
 // guessed, as the mirror's own console.log line landing during a LATER
 // test's window instead of the one that called it.
 import "./attio";
+// Same reason again (WPU15d). send.ts used to import poll.ts, which pulled
+// poll.ts and alerts.ts into this file's module graph for free; since the
+// shared read-and-fold moved to reconcile.ts/detect.ts it no longer does.
+// Without these, the `alerts:slack` job attio:mirror schedules on failure
+// (driveAttioMirror cancels it) starts, marks itself in progress, then
+// stalls on the lazy module load past the cancel, and convex-test raises
+// "Unexpected scheduled function state after it finished running:
+// canceled" into a later test. Observed directly, not guessed.
+import "./poll";
+import "./alerts";
 
 const RAW_FIXTURES = import.meta.glob("../fixtures/unipile/fake/*.json", { eager: true }) as unknown as FixtureTable;
 const modules = import.meta.glob("./**/*.*s");
@@ -1708,5 +1718,137 @@ describe("sendpath (h) a reply lands in the chat between m2's reservation and it
     await t.run(async (ctx) => {
       for (const job of mirrorJobs) if (job.state.kind === "pending") await ctx.scheduler.cancel(job._id);
     });
+  }, 20_000);
+});
+
+// ===========================================================================
+// (i) LUKA TYPES A MESSAGE BY HAND BETWEEN m1 AND m2 (WPU15d)
+// ===========================================================================
+//
+// Unipile cannot tell our API send from Luka typing in the LinkedIn app
+// (PRD §6.7): both are is_sender 1. The only test is a negative match
+// against our own outbox, and while our m2 claim is in flight the answer is
+// "unresolved", not yet human (F4). So the enrollment is held, beginSend
+// refuses, and the next reconcile pass, with nothing of ours in flight,
+// classifies the message as Luka's and ends the sequence. m2 never goes out
+// over a conversation a human has taken over.
+
+describe("sendpath (i) Luka types a manual message between m1 and m2 (WPU15d)", () => {
+  test("the pre-send read holds the enrollment on the unmatched message, beginSend refuses, the next reconcile pass classifies it human, and m2 is never sent", async () => {
+    const t = newT();
+    await seedControl(t);
+    const { seatId, slotIds } = await seedSeat(t, { unipileAccountId: "acc-i", slots: 2 });
+    await seedCampaign(t, seatId, "camp-1");
+    await seedSuppressionClear(t, "person-1");
+    const M1_ID = "msg-i-m1";
+    const LUKA_ID = "msg-i-typed-by-luka";
+    const enrollmentId = await seedEnrollment(t, seatId, {
+      campaignId: "camp-1",
+      personId: "person-1",
+      providerId: "ACoAAprovider1",
+      overrides: {
+        state: "m1_sent",
+        orderAcceptedAt: T0 - 10 * DAY,
+        acceptDetectedAt: T0 - 6 * DAY,
+        m1SentAt: T0 - 3 * DAY,
+        m1MessageId: M1_ID,
+        chatId: "chat-1",
+        nextStepId: undefined,
+        nextDueAt: T0 - 1000,
+        replyStateAsOf: T0 - 60 * MIN, // the last poll, an hour ago
+        steps: [
+          { stepId: "invite", text: "", bodyHash: "hash-invite" },
+          { stepId: "m1", text: "thanks for connecting", bodyHash: "hash-m1" },
+          { stepId: "m2", text: "Following up on this", bodyHash: "hash-m2" },
+        ],
+      },
+    });
+    // m1's outbox row, exactly as record left it: the provider's own id.
+    await t.run((ctx) =>
+      ctx.db.insert("outbox", {
+        actionKey: "camp-1#person-1#m1",
+        seatId,
+        actionType: "message",
+        stepId: "m1",
+        state: "sent",
+        attemptId: "camp-1#person-1#m1#1#0",
+        fence: 0,
+        claimedAt: T0 - 3 * DAY,
+        sentAt: T0 - 3 * DAY,
+        providerId: M1_ID,
+        retriesUsed: 0,
+        noRetry: false,
+        attemptHistory: [],
+        bodyHash: "hash-m1",
+      }),
+    );
+    const actionKey = await actionKeyOf(t, enrollmentId, "m2");
+
+    // Luka typed this in the LinkedIn app half an hour ago. No webhook, no
+    // poll has stored it: it exists only in the conversation Unipile serves.
+    const wire = (id: string, atMs: number, text: string) => ({
+      object: "Message",
+      id,
+      chat_id: "chat-1",
+      is_sender: 1,
+      message_type: "MESSAGE",
+      text,
+      timestamp: new Date(atMs).toISOString(),
+    });
+    const chatFake = new FakeUnipile({
+      ...RAW_FIXTURES,
+      ...SYNTHETIC,
+      "i_chat1.json": {
+        status: 200,
+        headers: {},
+        body: {
+          object: "MessageList",
+          items: [wire(LUKA_ID, T0 - 30 * MIN, "saw your post on turnover, free for a quick call this week?"), wire(M1_ID, T0 - 3 * DAY, "thanks for connecting")],
+          cursor: null,
+        },
+        _source: "synthetic",
+      },
+    } as FixtureTable);
+    chatFake.on("GET", /\/api\/v1\/chats\/chat-1\/messages/, "i_chat1.json");
+    armBaseRoutes(chatFake);
+    installFetchStub(chatFake);
+    const postMessages = () => chatFake.calls.filter((c) => c.method === "POST" && /\/chats\/[^/]+\/messages/.test(c.url));
+
+    // m2's slot: the real reserve, then the real send action.
+    const r = await reserveOne(t, slotIds[0]);
+    expect(r.reserved).toBe(true);
+    await runSend(t, { eventId: r.eventId!, attemptId: r.attemptId!, fence: r.fence! });
+
+    expect(postMessages()).toHaveLength(0); // m2 never went out
+    const held = await snapshot(t, { seatId, enrollmentId, actionKey, eventId: r.eventId! });
+    expect(held.enrollment?.attributionHold?.messageId).toBe(LUKA_ID);
+    expect(held.enrollment?.state).toBe("m1_sent"); // released back, held
+    expect(held.outbox?.state).toBe("released");
+    expect(held.outbox?.reason).toBe("send:begin_refused");
+    expect(held.seat.activeAttemptId).toBeUndefined();
+    const sendRun = held.runs.find((run) => run.kind === "send");
+    expect(sendRun?.stages[0]?.stops).toEqual([{ id: String(r.eventId), reason: "sequence:attribution_hold" }]);
+    assertLedgerBalanced(held.runs);
+
+    // The next reconcile pass, past the 5-minute budget. Nothing of ours is
+    // in flight on this enrollment any more, so the message is Luka's.
+    vi.setSystemTime(T0 + 10 * MIN);
+    const report = await driveReconcile(t);
+    expect(report.freshness.stops).toEqual([]);
+
+    const after = await snapshot(t, { seatId, enrollmentId, actionKey, eventId: r.eventId! });
+    expect(after.enrollment?.state).toBe("replied"); // human takeover, treated exactly like a reply
+    expect(after.enrollment?.stopReason).toBe("sequence:replied");
+    expect(after.enrollment?.attributionHold).toBeUndefined();
+    expect(after.enrollment?.nextDueAt).toBeUndefined();
+    const luka = await t.run((ctx) => ctx.db.query("messages").withIndex("by_messageId", (q) => q.eq("messageId", LUKA_ID)).unique());
+    expect(luka?.source).toBe("human");
+
+    // The next slot finds nothing to send.
+    const again = await reserveOne(t, slotIds[1]);
+    expect(again.reserved).toBe(false);
+    expect(postMessages()).toHaveLength(0);
+    noNetworkLeaked();
+    assertLedgerBalanced(after.runs);
   }, 20_000);
 });

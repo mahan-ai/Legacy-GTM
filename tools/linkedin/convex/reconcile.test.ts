@@ -1130,6 +1130,120 @@ describe("2. freshness (F6, round two F1)", () => {
 });
 
 // ===========================================================================
+// 2b · WPU15d: THE ATTRIBUTION HOLD IS RECONCILED
+// ===========================================================================
+//
+// Luka typed a message by hand between m1 and m2. The pre-send read saw it
+// while our own m2 claim was in flight, so it was "unresolved" (F4), the
+// enrollment was held and beginSend refused m2 (send.test.ts WPU15d (a)).
+// The next pass must finish the job: with no attempt of ours left in flight
+// the message is a human's, and the enrollment ends.
+
+describe("2b. WPU15d: the attribution hold is reconciled (PRD §6.7, F4)", () => {
+  const LUKA_ID = "msg-typed-by-luka";
+  const M1_ID = "msg-m1-ours";
+
+  function wireMessage(id: string, isSender: 0 | 1, atMs: number, text: string) {
+    return { object: "Message", id, chat_id: "chat-1", account_id: "acc-1", is_sender: isSender, message_type: "MESSAGE", text, timestamp: iso(atMs) };
+  }
+
+  /** m1 sent three days ago, m2 due and held on Luka's message; m2's own
+   * outbox row released (beginSend refused it on the hold). */
+  async function seedHeld(t: T) {
+    const seatId = await seedSeat(t);
+    const enrollmentId = await seedEnrollment(t, seatId, {
+      state: "m1_sent",
+      chatId: "chat-1",
+      nextStepId: "m2",
+      nextDueAt: FIXED_NOW - 1000,
+      replyStateAsOf: FIXED_NOW - 10 * MIN,
+      orderAcceptedAt: FIXED_NOW - 10 * DAY,
+      acceptDetectedAt: FIXED_NOW - 6 * DAY,
+      m1SentAt: FIXED_NOW - 3 * DAY,
+      m1MessageId: M1_ID,
+      attributionHold: { since: FIXED_NOW - 20 * MIN, reason: "sequence:indeterminate", messageId: LUKA_ID },
+      steps: [
+        { stepId: "invite", text: "", bodyHash: "h0" },
+        { stepId: "m1", text: "thanks for connecting", bodyHash: "h1" },
+        { stepId: "m2", text: "following up on this", bodyHash: "h2" },
+      ],
+    });
+    await seedOutbox(t, seatId, {
+      actionKey: "camp-1#person-1#m1",
+      actionType: "message",
+      stepId: "m1",
+      state: "sent",
+      attemptId: "attempt-m1",
+      claimedAt: FIXED_NOW - 3 * DAY,
+      sendingAt: FIXED_NOW - 3 * DAY,
+      sentAt: FIXED_NOW - 3 * DAY,
+      providerId: M1_ID,
+      bodyHash: "h1",
+    });
+    await seedOutbox(t, seatId, {
+      actionKey: "camp-1#person-1#m2",
+      actionType: "message",
+      stepId: "m2",
+      state: "released",
+      attemptId: "attempt-m2",
+      claimedAt: FIXED_NOW - 20 * MIN,
+      sendingAt: undefined,
+      bodyHash: "h2",
+    });
+    await t.run((ctx) =>
+      ctx.db.insert("messages", {
+        seatId,
+        chatId: "chat-1",
+        messageId: LUKA_ID,
+        enrollmentId,
+        isSender: true,
+        messageType: "MESSAGE",
+        text: "saw your post on turnover, free for a quick call?",
+        sentAt: FIXED_NOW - 25 * MIN,
+        source: "unresolved",
+        attributionResolvedAt: FIXED_NOW - 20 * MIN,
+        expiresAt: FIXED_NOW + 365 * DAY,
+      }),
+    );
+    const fake = new FakeUnipile({
+      "chat.json": {
+        status: 200,
+        headers: {},
+        body: page([
+          wireMessage(LUKA_ID, 1, FIXED_NOW - 25 * MIN, "saw your post on turnover, free for a quick call?"),
+          wireMessage(M1_ID, 1, FIXED_NOW - 3 * DAY, "thanks for connecting"),
+        ]),
+        _source: "synthetic",
+      },
+    });
+    fake.on("GET", "/chats/chat-1/messages", "chat.json");
+    vi.stubGlobal("fetch", fake.fetch);
+    return { seatId, enrollmentId, fake };
+  }
+
+  test("(c) no attempt of ours left in flight: the held message is a human's, the enrollment ends in human takeover, no further steps", async () => {
+    const t = newT();
+    const { enrollmentId, fake } = await seedHeld(t);
+
+    const report = await driveReconcile(t);
+
+    expect(fake.calls.filter((c) => c.method === "GET")).toHaveLength(1);
+    expect(fake.calls.filter((c) => c.method === "POST")).toHaveLength(0);
+    expect(report.freshness.passed).toBe(1);
+
+    const enrollment = await getEnrollment(t, enrollmentId);
+    expect(enrollment?.attributionHold).toBeUndefined();
+    expect(enrollment?.state).toBe("replied"); // PRD §6.7: treated exactly like a reply
+    expect(enrollment?.stopReason).toBe("sequence:replied");
+    expect(enrollment?.endedAt).toBe(FIXED_NOW);
+    expect(enrollment?.nextStepId).toBeUndefined(); // nothing left for the tick to pick
+    expect(enrollment?.nextDueAt).toBeUndefined();
+    const luka = await t.run((ctx) => ctx.db.query("messages").withIndex("by_messageId", (q) => q.eq("messageId", LUKA_ID)).unique());
+    expect(luka?.source).toBe("human");
+  });
+});
+
+// ===========================================================================
 // 3 · THE RESTORE QUARANTINE
 // ===========================================================================
 

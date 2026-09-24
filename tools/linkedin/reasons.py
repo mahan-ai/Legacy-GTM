@@ -163,6 +163,12 @@ REASONS: dict[str, frozenset[str]] = {
         "sequence:order_cancelled",
         "sequence:abandoned_uncertain",
         "sequence:restore_quarantine",
+        # added by WPU15d: an outbound message on this conversation that we
+        # could not match to our own send is still unresolved (F4,
+        # `enrollments.attributionHold`). Every step holds until the
+        # reconciler classifies it: ours clears the hold, a human's ends
+        # the enrollment (§6.7).
+        "sequence:attribution_hold",
     }),
 }
 

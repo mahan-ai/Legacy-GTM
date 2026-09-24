@@ -150,8 +150,10 @@ def main() -> int:
     # without a PRD update breaks this test.
     if len(py.GOVERN_STOPS) != 23:
         failures.append(f"govern stop count is {len(py.GOVERN_STOPS)}, PRD §3.8 states 23")
-    if len(py.SEQUENCE_STOPS) != 24:
-        failures.append(f"sequence stop count is {len(py.SEQUENCE_STOPS)}, PRD §3.8 states 24")
+    # 25 since WPU15d added `sequence:attribution_hold`; PRD §3.8 still
+    # reads "twenty-four" until the PRD owner applies the same edit.
+    if len(py.SEQUENCE_STOPS) != 25:
+        failures.append(f"sequence stop count is {len(py.SEQUENCE_STOPS)}, expected 25 (PRD §3.8's 24 + WPU15d)")
 
     if failures:
         print(f"FAIL: {len(failures)} mismatch(es) between reasons.py and reasons.ts", file=sys.stderr)

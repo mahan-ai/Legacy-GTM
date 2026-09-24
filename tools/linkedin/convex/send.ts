@@ -74,28 +74,25 @@ import {
 import { type Disposition, type UnipileErrorCode } from "./errors";
 import {
   loadConfigFromEnv,
-  listChatMessages,
   sendInvitation,
   sendMessage,
   startChat,
   withdrawInvitation,
-  type Message,
-  type UnipileConfig,
   type UnipileResult,
 } from "./unipile";
-// WPU15c: the messages poll's own fold, so the pre-send refresh resolves a
-// reply through the SAME store + detect path the hourly poll uses.
-import { foldChatMessages } from "./poll";
 import { DAY_MS, DEFAULT_CAMPAIGN_WINDOW, type CampaignWindow } from "./pacing";
 // `FRESHNESS_REPLY_MS` is reconcile.ts's (WPU5) own exported constant —
 // imported by VALUE, never redeclared here, so the 5-minute PRD §6.2
 // budget this file's reply-state refresh enforces (review finding "no
 // reply-state freshness gate at send time") can never drift from the
 // budget reconcile.ts's own 30-minute poll pass already enforces on the
-// SAME field. This is a value import of an already-public export, not an
-// edit to reconcile.ts, and does not create a cycle (reconcile.ts imports
-// nothing from send.ts).
-import { FRESHNESS_REPLY_MS } from "./reconcile";
+// SAME field. No cycle: reconcile.ts imports nothing from send.ts.
+//
+// `refreshReplyState` (WPU15d) is the ONE read-and-fold that may stamp
+// `replyStateAsOf`, shared with reconcile.ts's own freshness pass — before
+// WPU15d that pass stamped on a limit-1 read while this file trusted the
+// stamp for five minutes.
+import { FRESHNESS_REPLY_MS, refreshReplyState } from "./reconcile";
 import { REASONS } from "./reasons";
 
 export const SCHEDULE_DOWNSTREAM = true;
@@ -103,26 +100,6 @@ export const SCHEDULE_DOWNSTREAM = true;
 // See the FORWARD REFERENCES note above.
 const ATTIO_MIRROR = makeFunctionReference<"action", { eventId: Id<"actionEvents"> }, null>("attio:mirror");
 const SLACK_ALERT = makeFunctionReference<"action", { eventId: Id<"actionEvents">; kind: string }, null>("alerts:slack");
-
-// SELF-REFERENCE into reconcile.ts (WPU5), same reason as ATTIO_MIRROR/
-// SLACK_ALERT above and the SELF-REFERENCE note below: reconcile.ts's own
-// `applyFreshness` mutation is the ONE writer of `enrollments.replyStateAsOf`
-// (reconcile.ts's 30-minute poll pass calls it under this exact wire name);
-// this file reuses it rather than forking a second writer of that field.
-const APPLY_FRESHNESS_REF = makeFunctionReference<
-  "mutation",
-  {
-    kind: "seat_health" | "reply_state";
-    seatId: Id<"seats">;
-    enrollmentId?: Id<"enrollments">;
-    ok: boolean;
-    asOf: number;
-    unipileStatus?: string;
-    isLocked?: boolean;
-    now: number;
-  },
-  { patched: boolean; held: boolean; stop: string | null }
->("reconcile:applyFreshness");
 
 // The two message steps that always carry an established chatId by the
 // time they are due (successFieldsFor's "m1" case writes `chatId` onto the
@@ -506,7 +483,7 @@ export const beginSend = internalMutation({
     // doc, exactly the way `suppression` above is re-read fresh rather than
     // trusted from `order` — `run()`'s inline refresh (step 3b) already ran
     // by the time this mutation is called and, on success, patched
-    // `replyStateAsOf` through reconcile.ts's `applyFreshness`; this is the
+    // `replyStateAsOf` through reconcile.ts's `refreshReplyState`; this is the
     // re-check that actually enforces the budget against whatever that call
     // left behind. Only m2/m3 carry an established chatId to have a reply
     // land in (see `REPLY_FRESHNESS_STEP_IDS`'s own comment) — every other
@@ -634,34 +611,6 @@ async function loadOrder(ctx: ActionCtx, eventId: Id<"actionEvents">, now: numbe
   return await ctx.runQuery(LOAD_REF, { eventId, now });
 }
 
-/** WPU15c: the pre-send conversation read. A page of 20 covers any real
- * sequence conversation (m1, a reply or two); the cap bounds a runaway
- * chat, and running out of pages before reaching the known point holds. */
-const REPLY_REFRESH_PAGE_LIMIT = 20;
-const REPLY_REFRESH_PAGE_CAP = 5;
-
-/**
- * Reads one conversation newest page first (the order reconcile.ts's
- * `findOutboundMatchInChat` already relies on), paging only while a page is
- * full and every message on it is still newer than `sinceMs`. Returns every
- * message read, or `null` when a page failed or the cap ran out before the
- * read reached `sinceMs` or the start of the chat: an incomplete read is not
- * an observation (PRD §6.2, "an incomplete snapshot is unknown").
- */
-async function readConversationSince(cfg: UnipileConfig, chatId: string, sinceMs: number): Promise<Message[] | null> {
-  const messages: Message[] = [];
-  let cursor: string | undefined;
-  for (let page = 0; page < REPLY_REFRESH_PAGE_CAP; page++) {
-    const res = await listChatMessages(cfg, { chatId, limit: REPLY_REFRESH_PAGE_LIMIT, cursor });
-    if (!res.ok) return null;
-    messages.push(...res.data.items);
-    const reachedKnown = res.data.items.some((m) => m.timestamp !== undefined && Date.parse(m.timestamp) <= sinceMs);
-    if (reachedKnown || res.data.items.length < REPLY_REFRESH_PAGE_LIMIT || res.data.cursor === null) return messages;
-    cursor = res.data.cursor;
-  }
-  return null;
-}
-
 /**
  * THE REPLY-STATE FRESHNESS REFRESH (PRD §6.2, review F6, gate condition 1:
  * "beginSend authorised a follow-up on an hour-old reply observation",
@@ -671,23 +620,19 @@ async function readConversationSince(cfg: UnipileConfig, chatId: string, sinceMs
  * §3.6's eight concurrency slots.
  *
  *   1. Inside budget already (`replyStateAsOf` within `FRESHNESS_REPLY_MS`
- *      of now) skips the network call entirely.
- *   2. Otherwise it READS the conversation back to the enrollment's start
- *      (`knownSince`, its `orderAcceptedAt`: nothing older can be a reply to
- *      this sequence) and folds every message it read through poll.ts's
- *      `foldChatMessages`, the hourly poll's own store + detect path
- *      (WPU15c). A prospect's reply is stored and `resolveReply` stops the
- *      enrollment right here, so `beginSend` refuses `sequence:replied`;
- *      our own messages are attributed ours and stop nothing; what is
- *      already stored and settled is skipped (idempotent, no double stop or
- *      mirror). Before WPU15c this made one limit-1 read, kept only
- *      `res.ok` and stamped fresh, so a reply waited for the hourly poll.
- *   3. ONLY a complete read that folded cleanly is `ok`. The result goes
- *      through reconcile.ts's `applyFreshness` (`kind: "reply_state"`), the
- *      one writer of `replyStateAsOf`; `ok:false` writes nothing, so the
- *      clock stays stale and `beginSend` holds the step
+ *      of now) skips the network call entirely. Safe because the only
+ *      writer of that clock is `refreshReplyState` itself (WPU15d): every
+ *      stamp, whoever made it, stands for a complete read that was folded.
+ *   2. Otherwise it runs reconcile.ts's `refreshReplyState`: the
+ *      conversation is read back to the enrollment's start (`knownSince`,
+ *      its `orderAcceptedAt`) and every message goes through detection
+ *      (WPU15c). A prospect's reply stops the enrollment, so `beginSend`
+ *      refuses `sequence:replied`; a message we cannot match to our own
+ *      send holds it, so `beginSend` refuses `sequence:attribution_hold`
+ *      (WPU15d); our own messages stop nothing.
+ *   3. Only a complete read that folded cleanly stamps the clock. A failed
+ *      read writes nothing, and `beginSend` holds the step
  *      (`sequence:reply_state_stale`), late, never sent on unfresh evidence.
- *   4. A thrown read or fold fails closed to `ok:false`.
  */
 async function refreshReplyStateIfStale(
   ctx: ActionCtx,
@@ -705,34 +650,14 @@ async function refreshReplyStateIfStale(
   if (args.replyStateAsOf !== null && args.nowMs - args.replyStateAsOf <= FRESHNESS_REPLY_MS) {
     return;
   }
-  const cfg = loadConfigFromEnv(args.unipileAccountId);
-  let ok = false;
-  try {
-    const messages = await readConversationSince(cfg, args.chatId, args.knownSince);
-    if (messages !== null) {
-      // `eventId` is the send attempt this read belongs to; applyMessages
-      // takes the governing event but writes nothing to it.
-      await foldChatMessages(ctx, {
-        seatId: args.seatId,
-        eventId: args.eventId,
-        chatId: args.chatId,
-        messages,
-        cutoff: args.knownSince,
-        now: args.nowMs,
-        enrollmentId: args.enrollmentId,
-      });
-      ok = true;
-    }
-  } catch {
-    ok = false;
-  }
-  await ctx.runMutation(APPLY_FRESHNESS_REF, {
-    kind: "reply_state",
+  await refreshReplyState(ctx, {
+    cfg: loadConfigFromEnv(args.unipileAccountId),
     seatId: args.seatId,
     enrollmentId: args.enrollmentId,
-    ok,
-    asOf: args.nowMs,
+    chatId: args.chatId,
+    knownSince: args.knownSince,
     now: args.nowMs,
+    eventId: args.eventId,
   });
 }
 

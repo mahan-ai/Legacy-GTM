@@ -1049,8 +1049,9 @@ const KNOWN_SUPPRESSION_HOLDS: ReadonlySet<string> = new Set([
 ]);
 
 /**
- * Order and codes, all from the existing closed lists — introduces NO new
- * code. Rules 6 (bounce equivalents), 7 (copy failure) and 9 (quota) act on
+ * Order and codes, all from the closed lists (rule 13's
+ * `sequence:attribution_hold` was added to them by WPU15d). Rules 6 (bounce
+ * equivalents), 7 (copy failure) and 9 (quota) act on
  * ERROR CLASSIFICATION and therefore live in `verifyOutcome` above, not
  * here — see the module comment's full nine-rule cross-reference.
  */
@@ -1122,6 +1123,15 @@ export function evaluateStopRules(i: StopRuleInput): StopRuleResult {
   // on `replyFreshness` above for why selection time always passes null
   // and only `beginSend`'s post-refresh re-check can fail this.
   if (i.replyFreshness.hold !== null) return fail(12, i.replyFreshness.hold);
+
+  // 13: an unresolved attribution hold (PRD §6.7, review F4). An outbound
+  // message on this conversation that we could not match to our own send
+  // (Luka typing in the LinkedIn app, or our own send whose record has not
+  // landed yet) sets `attributionHold`; every step waits until the
+  // reconciler classifies it (detect.ts `reattributeHeld`): ours clears the
+  // hold, a human's ends the enrollment. Checked at selection and again in
+  // beginSend, so a held row is never reserved and never sent.
+  if (i.enrollment.attributionHold !== undefined) return fail(13, "sequence:attribution_hold");
 
   return { pass: true };
 }

@@ -76,6 +76,18 @@
 // so a re-run of the same write produces the same key and attio.ts's own
 // receipt check absorbs the duplicate.
 //
+// WPU15d ADDS two more, both on the "never message someone a human is
+// handling" path. `foldChatMessages` (moved here from poll.ts, unchanged)
+// is the ONE action-side path a conversation's messages take through
+// detection; it lives here, at the root of the DAG, so poll.ts, send.ts
+// and reconcile.ts can all share it without an import cycle (poll.ts
+// already imports reconcile.ts). And `reattributeHeld` is the
+// reconciliation step F4 promised and nothing ran: it re-classifies the
+// unmatched outbound messages behind an `attributionHold` once our own
+// attempts on that enrollment have resolved — ours clears the hold, a
+// human's ends the enrollment (human takeover, §6.7), still in flight
+// keeps holding.
+//
 // THE WITHDRAWN SEAM. This file has no withdrawn writer today — the
 // provider-side withdrawal fact is `poll.ts`'s (`resolution: "withdrawn"`
 // at poll.ts:680), and poll.ts is outside this unit's allowed files, so
@@ -330,8 +342,10 @@ export function stepIdFromActionKey(k: string): string | null {
 import { v } from "convex/values";
 import { makeFunctionReference } from "convex/server";
 import { internalMutation, internalQuery } from "./_generated/server";
-import type { MutationCtx, QueryCtx } from "./_generated/server";
+import type { ActionCtx, MutationCtx, QueryCtx } from "./_generated/server";
 import type { Doc, Id } from "./_generated/dataModel";
+import { internal } from "./_generated/api";
+import { isFromUs, type Message } from "./unipile";
 
 // WPU8's declared signature, copied verbatim from attio.ts:1027. Wire name,
 // not `internal.attio.*` — see the header comment above for why.
@@ -765,17 +779,7 @@ export const attributeMessage = internalMutation({
 
     // args.verdict === "human" -> treat exactly like a reply (PRD §6.7).
     const hadHold = enrollment.attributionHold !== undefined;
-    await ctx.db.patch("enrollments", enrollment._id, {
-      attributionHold: undefined,
-      state: "replied",
-      stateSince: args.now,
-      updatedAt: args.now,
-      endedAt: args.now,
-      nextStepId: undefined,
-      nextDueAt: undefined,
-      stopReason: "sequence:replied",
-      terminalOutcome: "replied",
-    });
+    await ctx.db.patch("enrollments", enrollment._id, humanTakeoverPatch(args.now));
     return {
       patched: true,
       enrollmentId: enrollment._id,
@@ -785,6 +789,223 @@ export const attributeMessage = internalMutation({
     };
   },
 });
+
+// THE HUMAN TAKEOVER (PRD §6.7: "treat exactly like a reply: cancel every
+// remaining scheduled step"). The schema has no dedicated state for it, so
+// it is the reply's own terminal write; `messages.source: "human"` is what
+// tells the two apart. Shared by attributeMessage and reattributeHeld so the
+// two can never drift.
+function humanTakeoverPatch(now: number) {
+  return {
+    attributionHold: undefined,
+    state: "replied" as const,
+    stateSince: now,
+    updatedAt: now,
+    endedAt: now,
+    nextStepId: undefined,
+    nextDueAt: undefined,
+    stopReason: "sequence:replied",
+    terminalOutcome: "replied",
+  };
+}
+
+// Bounded read of one conversation's stored messages when re-attributing a
+// hold: a sequence conversation carries a handful of messages.
+const HELD_CHAT_SCAN_CAP = 200;
+const MESSAGE_STEP_IDS = ["m1", "m2", "m3"] as const;
+
+/**
+ * reattributeHeld — the reconciliation step behind `attributionHold` (PRD
+ * §6.7 rules 2-3, review F4: "unresolved, not human ... classified only
+ * after reconciliation"). An unmatched outbound message seen while one of
+ * our attempts was in flight holds every step (sequence.ts rule 13); this
+ * re-asks the same F4 question (`classifyOutbound`) against THIS
+ * enrollment's own message attempts, now:
+ *
+ *   - every held message is in our outbox log (the attempt resolved to that
+ *     id: webhook-before-record, delivery-then-crash) -> ours, hold cleared;
+ *   - an attempt of ours on this enrollment is still claimed, sending,
+ *     needs_human or quarantined -> still unresolved, nothing written;
+ *   - otherwise -> a human wrote it: human takeover, the enrollment ends.
+ *
+ * It reads every unresolved outbound message on the enrollment's chat, not
+ * only the one the hold names: the hold has room for one id, and clearing
+ * it on our own message must never bury a human's sitting beside it.
+ * Idempotent; a no-op without a hold or on an ended enrollment. A hold
+ * whose message row is missing keeps holding (nothing to prove it with).
+ */
+export const reattributeHeld = internalMutation({
+  args: { enrollmentId: v.id("enrollments"), now: v.number() },
+  returns: v.object({
+    verdict: v.union(v.literal("ours"), v.literal("human"), v.literal("unresolved"), v.null()),
+    holdCleared: v.boolean(),
+    stop: v.union(v.string(), v.null()),
+  }),
+  handler: async (ctx, args) => {
+    const enrollment = await ctx.db.get("enrollments", args.enrollmentId);
+    if (!enrollment || enrollment.endedAt !== undefined || enrollment.attributionHold === undefined) {
+      return { verdict: null, holdCleared: false, stop: null };
+    }
+    const hold = enrollment.attributionHold;
+    const stillHeld = { verdict: "unresolved" as const, holdCleared: false, stop: "sequence:attribution_hold" };
+
+    const isOpenOutbound = (row: Doc<"messages">) => row.isSender && row.source === "unresolved";
+    const pending: Doc<"messages">[] = [];
+    if (hold.messageId !== undefined) {
+      const heldRow = await ctx.db
+        .query("messages")
+        .withIndex("by_messageId", (q) => q.eq("messageId", hold.messageId!))
+        .unique();
+      if (heldRow === null) return stillHeld;
+      if (isOpenOutbound(heldRow)) pending.push(heldRow);
+    }
+    if (enrollment.chatId !== undefined) {
+      const chatRows = await ctx.db
+        .query("messages")
+        .withIndex("by_chatId_and_sentAt", (q) => q.eq("chatId", enrollment.chatId!))
+        .order("desc")
+        .take(HELD_CHAT_SCAN_CAP);
+      for (const row of chatRows) {
+        if (row.enrollmentId !== enrollment._id || !isOpenOutbound(row)) continue;
+        if (!pending.some((p) => p._id === row._id)) pending.push(row);
+      }
+    }
+
+    // THIS enrollment's own message attempts: the id log, and which are
+    // still unproven. Another enrollment's attempt cannot have written on
+    // this conversation, so it never holds this one (§6.7: "an attempt on
+    // that conversation").
+    const ourMessageIds: string[] = [];
+    for (const id of [enrollment.m1MessageId, enrollment.m2MessageId, enrollment.m3MessageId]) {
+      if (id !== undefined) ourMessageIds.push(id);
+    }
+    const attempts: OurAttempt[] = [];
+    for (const stepId of MESSAGE_STEP_IDS) {
+      const row = await ctx.db
+        .query("outbox")
+        .withIndex("by_actionKey", (q) => q.eq("actionKey", `${enrollment.campaignId}#${enrollment.personId}#${stepId}`))
+        .unique();
+      if (!row) continue;
+      if (row.providerId !== undefined) ourMessageIds.push(row.providerId);
+      attempts.push({
+        attemptId: row.attemptId,
+        stepId,
+        outboxState: row.state,
+        claimedAt: row.claimedAt,
+        endedAt: null,
+        body: "",
+      });
+    }
+
+    const verdicts = pending.map(
+      (row) =>
+        classifyOutbound({
+          isSender: true,
+          messageType: row.messageType,
+          messageId: row.messageId,
+          sentAt: row.sentAt,
+          text: row.text,
+          ourMessageIds,
+          attempts,
+        }).verdict,
+    );
+    if (verdicts.includes("unresolved")) return stillHeld;
+
+    for (let i = 0; i < pending.length; i++) {
+      await ctx.db.patch("messages", pending[i]._id, { source: verdicts[i], attributionResolvedAt: args.now });
+    }
+    if (verdicts.includes("human")) {
+      await ctx.db.patch("enrollments", enrollment._id, humanTakeoverPatch(args.now));
+      return { verdict: "human" as const, holdCleared: true, stop: "sequence:replied" };
+    }
+    await ctx.db.patch("enrollments", enrollment._id, { attributionHold: undefined, updatedAt: args.now });
+    return { verdict: "ours" as const, holdCleared: true, stop: null };
+  },
+});
+
+// Wire names for this file's own two writers, called from the action-side
+// fold below (a same-file `internal.detect.*` reference would make these
+// exports' types depend on themselves).
+const ATTRIBUTE_MESSAGE_REF = makeFunctionReference<
+  "mutation",
+  { messageId: string; verdict: "ours" | "human" | "unresolved"; matchedStepId?: string; now: number; detail?: string },
+  { patched: boolean; enrollmentId: Id<"enrollments"> | null; holdSet: boolean; holdCleared: boolean; stop: string | null }
+>("detect:attributeMessage");
+const RESOLVE_REPLY_REF = makeFunctionReference<
+  "mutation",
+  { enrollmentId: Id<"enrollments">; messageId: string; chatId: string; observedAt: number; now: number },
+  { wrote: boolean; stop: string | null }
+>("detect:resolveReply");
+
+/**
+ * One chat's messages through detection, action side (WPU15c; moved here
+ * from poll.ts by WPU15d). Shared by the hourly messages poll, send.ts's
+ * pre-follow-up reply refresh and reconcile.ts's freshness pass (both
+ * through reconcile.ts's `refreshReplyState`), so a message is resolved by
+ * ONE code path whoever read it. Every message newer than `cutoff` goes
+ * through poll.ts's `applyMessages` (stored once per messageId; a stored row
+ * detection has not settled is re-driven, WPU15b), then `attributeMessage`
+ * per outbound message and `resolveReply` per inbound one (stop rule 1,
+ * §6.7 case 1). Both are sibling mutations a mutation cannot call, and both
+ * re-read the rows `applyMessages` just wrote, so the order (store, then
+ * detect) is load-bearing. Both are idempotent, so a message folded twice
+ * never stops or mirrors twice. `enrollmentId` is the join when the caller
+ * already holds it; the poll omits it and `applyMessages` joins on the
+ * chat. `eventId` is the governing actionEvent when there is one (the poll,
+ * a send attempt); the reconciler's read has none.
+ */
+export async function foldChatMessages(
+  ctx: ActionCtx,
+  input: {
+    seatId: Id<"seats">;
+    eventId?: Id<"actionEvents">;
+    chatId: string;
+    messages: readonly Message[];
+    cutoff: number;
+    now: number;
+    enrollmentId?: Id<"enrollments">;
+  },
+): Promise<void> {
+  const { now } = input;
+  const items = input.messages
+    .filter((m) => m.timestamp !== undefined && Date.parse(m.timestamp) > input.cutoff)
+    .map((m) => ({
+      id: m.id,
+      isSender: isFromUs(m),
+      messageType: m.message_type ?? "MESSAGE",
+      text: m.text ?? "",
+      sentAt: m.timestamp ? Date.parse(m.timestamp) : now,
+    }));
+  if (items.length === 0) return;
+
+  const applied = await ctx.runMutation(internal.poll.applyMessages, {
+    seatId: input.seatId,
+    chatId: input.chatId,
+    items,
+    now,
+    ...(input.eventId !== undefined ? { eventId: input.eventId } : {}),
+    ...(input.enrollmentId !== undefined ? { enrollmentId: input.enrollmentId } : {}),
+  });
+
+  for (const item of applied.outbound) {
+    await ctx.runMutation(ATTRIBUTE_MESSAGE_REF, {
+      messageId: item.messageId,
+      verdict: item.verdict,
+      matchedStepId: item.matchedStepId ?? undefined,
+      now,
+    });
+  }
+
+  for (const item of applied.replies) {
+    await ctx.runMutation(RESOLVE_REPLY_REF, {
+      enrollmentId: item.enrollmentId,
+      messageId: item.messageId,
+      chatId: item.chatId,
+      observedAt: item.sentAt,
+      now,
+    });
+  }
+}
 
 // mirrorWithdrawn — WPU4f's declared seam (see the header comment's
 // "THE WITHDRAWN SEAM" section). This file writes NO withdrawn fact of its

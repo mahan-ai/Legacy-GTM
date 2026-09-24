@@ -88,6 +88,7 @@ export const SEQUENCE_STOPS = [
   "sequence:abandoned_uncertain",
   "sequence:accept_window_expired",
   "sequence:already_connected",
+  "sequence:attribution_hold",
   "sequence:budget_exhausted",
   "sequence:channel_window_open",
   "sequence:copy_invalid",

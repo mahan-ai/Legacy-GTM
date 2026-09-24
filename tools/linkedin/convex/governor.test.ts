@@ -643,7 +643,7 @@ describe("runaway", () => {
     expect(decisionCount).toBe(10000);
     expect(allowCount).toBe(16);
     expect(otherReasons.size).toBeGreaterThan(0);
-  }, 60000);
+  }, 180_000); // 10,000 decisions; timed out at 60 s under full-suite load (2026-09-18, 2026-09-24) — the invariant matters, the wall clock does not
 });
 
 // ===========================================================================
@@ -767,7 +767,7 @@ describe("whole-week frozen-clock simulation", () => {
     // Different seed is allowed to diverge (the day plans differ); this
     // just proves the harness isn't accidentally seed-invariant.
     expect(JSON.stringify(differentSeed.decisions) === JSON.stringify(decisions)).toBe(false);
-  }, 180_000); // 10,000 decisions; under a loaded machine (two suites in parallel) it has passed 60 s once, 2026-09-18 — the invariant matters, the wall-clock does not
+  }, 180_000); // the whole-week replay; generous for the same reason as the runaway test
 });
 
 // ===========================================================================

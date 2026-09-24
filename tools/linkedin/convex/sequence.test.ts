@@ -1227,6 +1227,26 @@ describe("evaluateStopRules", () => {
     });
   });
 
+  it("WPU15d rule 13: an attribution hold (an unmatched outbound message still unresolved) refuses the step, cited sequence:attribution_hold", () => {
+    const wideWindow: CampaignWindow = { startMinute: 0, endMinute: 24 * 60 - 1, days: [0, 1, 2, 3, 4, 5, 6] };
+    const clean = stopRuleInput({
+      nowMs: instantFromLocal("2026-09-21", 12 * 60, "Asia/Dubai"),
+      campaign: { live: true, window: wideWindow },
+      enrollment: fakeEnrollment({ recipientTimezone: "Asia/Dubai", state: "m1_sent" }),
+      stepId: "m2",
+    });
+    expect(evaluateStopRules(clean)).toEqual({ pass: true });
+    const held = stopRuleInput({
+      ...clean,
+      enrollment: fakeEnrollment({
+        recipientTimezone: "Asia/Dubai",
+        state: "m1_sent",
+        attributionHold: { since: 1, reason: "sequence:indeterminate", messageId: "msg-typed-by-hand" },
+      }),
+    });
+    expect(evaluateStopRules(held)).toEqual({ pass: false, rule: 13, reason: "sequence:attribution_hold" });
+  });
+
   it("does not fail on replyFreshness.hold: null even for a message step — the caller (beginSend, post-refresh) is the only one that ever sets a real value", () => {
     const wideWindow: CampaignWindow = { startMinute: 0, endMinute: 24 * 60 - 1, days: [0, 1, 2, 3, 4, 5, 6] };
     const input = stopRuleInput({
@@ -1428,6 +1448,11 @@ describe("closed-vocabulary guard", () => {
       stopRuleInput({ campaign: null }),
       stopRuleInput({ enrollment: fakeEnrollment({ providerId: undefined }) }),
       stopRuleInput({ campaign: { live: true, window: { startMinute: 540, endMinute: 1020, days: [] } } }),
+      stopRuleInput({
+        nowMs: instantFromLocal("2026-09-21", 12 * 60, "Asia/Dubai"),
+        campaign: { live: true, window: { startMinute: 0, endMinute: 24 * 60 - 1, days: [0, 1, 2, 3, 4, 5, 6] } },
+        enrollment: fakeEnrollment({ recipientTimezone: "Asia/Dubai", attributionHold: { since: 1, reason: "sequence:indeterminate" } }),
+      }),
     ];
     for (const c of cases) {
       const r = evaluateStopRules(c);

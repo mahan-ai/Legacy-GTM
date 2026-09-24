@@ -86,7 +86,7 @@ import { internalQuery, internalMutation } from "./_generated/server";
 import type { ActionCtx, MutationCtx, QueryCtx } from "./_generated/server";
 import type { Doc, Id } from "./_generated/dataModel";
 
-import { enrollmentIdFromActionKey, personIdFromActionKey, matchesOurBody } from "./detect";
+import { enrollmentIdFromActionKey, personIdFromActionKey, matchesOurBody, foldChatMessages } from "./detect";
 import { RECONCILE_HORIZON_MS, readControl } from "./control";
 import { clearActiveAttemptIf, applyUnipileStatus, TERMINAL_ENROLLMENT_OUTCOMES } from "./seats";
 import { acceptRate, type InvitationRow, ACCEPT_MATURITY_DAYS, ACCEPT_WINDOW_DAYS } from "./pacing";
@@ -99,6 +99,7 @@ import {
   getAccount,
   seatPresenceOf,
   isFromUs,
+  type Message,
   type UnipileConfig,
   type SentInvitation,
   type UserRelation,
@@ -822,6 +823,9 @@ const staleObservationValidator = v.object({
   unipileAccountId: v.string(),
   enrollmentId: v.union(v.id("enrollments"), v.null()),
   chatId: v.union(v.string(), v.null()),
+  // reply_state only: the enrollment's `orderAcceptedAt`, how far back the
+  // refresh reads (nothing older can be a reply to this sequence).
+  knownSince: v.union(v.number(), v.null()),
   asOf: v.union(v.number(), v.null()),
   ageMs: v.union(v.number(), v.null()),
 });
@@ -831,6 +835,7 @@ type StaleObservationRow = {
   unipileAccountId: string;
   enrollmentId: Id<"enrollments"> | null;
   chatId: string | null;
+  knownSince: number | null;
   asOf: number | null;
   ageMs: number | null;
 };
@@ -865,6 +870,7 @@ export const selectStaleObservations = internalQuery({
         unipileAccountId: seat.unipileAccountId,
         enrollmentId: null,
         chatId: null,
+        knownSince: null,
         asOf,
         ageMs,
       });
@@ -890,6 +896,7 @@ export const selectStaleObservations = internalQuery({
           unipileAccountId: "",
           enrollmentId: row._id,
           chatId: row.chatId ?? null,
+          knownSince: row.orderAcceptedAt,
           asOf,
           ageMs,
         });
@@ -929,6 +936,12 @@ type FreshnessResult = { patched: boolean; held: boolean; stop: string | null };
  * NOTHING AT ALL — the stale clock is left stale on purpose, so the next
  * write path still sees it stale and holds (fail closed, never on the
  * stale read).
+ *
+ * `kind: "reply_state"` has exactly ONE caller, `refreshReplyState` below,
+ * and it passes `ok: true` only after a complete read of the conversation
+ * was folded through detection (WPU15d). Never stamp `replyStateAsOf` from
+ * anywhere else: send.ts skips its own pre-send read for 5 minutes on the
+ * strength of this clock.
  */
 export const applyFreshness = internalMutation({
   args: {
@@ -1850,6 +1863,101 @@ async function verifyQuarantinedStep(
 }
 
 // ===========================================================================
+// THE REPLY-STATE REFRESH — one read-and-fold, shared by send.ts and the
+// freshness step below (WPU15d)
+// ===========================================================================
+
+/** A page of 20 covers any real sequence conversation (m1, a reply or two);
+ * the cap bounds a runaway chat, and running out of pages before reaching
+ * the known point holds. */
+const REPLY_REFRESH_PAGE_LIMIT = 20;
+const REPLY_REFRESH_PAGE_CAP = 5;
+
+const REATTRIBUTE_HELD_REF = makeFunctionReference<
+  "mutation",
+  { enrollmentId: Id<"enrollments">; now: number },
+  { verdict: "ours" | "human" | "unresolved" | null; holdCleared: boolean; stop: string | null }
+>("detect:reattributeHeld");
+
+/**
+ * Reads one conversation newest page first (the order
+ * `findOutboundMatchInChat` above already relies on), paging only while a
+ * page is full and every message on it is still newer than `sinceMs`.
+ * Returns every message read, or `null` when a page failed or the cap ran
+ * out before the read reached `sinceMs` or the start of the chat: an
+ * incomplete read is not an observation (PRD §6.2, "an incomplete snapshot
+ * is unknown").
+ */
+async function readConversationSince(cfg: UnipileConfig, chatId: string, sinceMs: number): Promise<Message[] | null> {
+  const messages: Message[] = [];
+  let cursor: string | undefined;
+  for (let page = 0; page < REPLY_REFRESH_PAGE_CAP; page++) {
+    const res = await listChatMessages(cfg, { chatId, limit: REPLY_REFRESH_PAGE_LIMIT, cursor });
+    if (!res.ok) return null;
+    messages.push(...res.data.items);
+    const reachedKnown = res.data.items.some((m) => m.timestamp !== undefined && Date.parse(m.timestamp) <= sinceMs);
+    if (reachedKnown || res.data.items.length < REPLY_REFRESH_PAGE_LIMIT || res.data.cursor === null) return messages;
+    cursor = res.data.cursor;
+  }
+  return null;
+}
+
+/**
+ * THE ONLY WAY `enrollments.replyStateAsOf` IS STAMPED (PRD §6.2, review F6;
+ * WPU15c for send.ts, WPU15d for this file). Reads the conversation back to
+ * `knownSince`, folds every message through detect.ts's `foldChatMessages`
+ * (a prospect's reply stops the enrollment right here; our own messages are
+ * attributed ours; a message we cannot match holds it), then re-asks any
+ * attribution hold now that our own attempts may have resolved
+ * (`reattributeHeld`: ours clears it, a human's ends the enrollment). ONLY a
+ * complete read that folded cleanly is `ok`, and only `ok` writes the clock
+ * (`applyFreshness`); a failed page, a page cap reached, or a thrown fold
+ * writes nothing, so the clock stays stale and the next send holds
+ * `sequence:reply_state_stale`. Callers: send.ts's pre-send refresh (with
+ * the attempt's `eventId`) and the freshness step of `reconcilePass`.
+ */
+export async function refreshReplyState(
+  ctx: ActionCtx,
+  args: {
+    cfg: UnipileConfig;
+    seatId: Id<"seats">;
+    enrollmentId: Id<"enrollments">;
+    chatId: string;
+    knownSince: number;
+    now: number;
+    eventId?: Id<"actionEvents">;
+  },
+): Promise<FreshnessResult> {
+  let ok = false;
+  try {
+    const messages = await readConversationSince(args.cfg, args.chatId, args.knownSince);
+    if (messages !== null) {
+      await foldChatMessages(ctx, {
+        seatId: args.seatId,
+        eventId: args.eventId,
+        chatId: args.chatId,
+        messages,
+        cutoff: args.knownSince,
+        now: args.now,
+        enrollmentId: args.enrollmentId,
+      });
+      await ctx.runMutation(REATTRIBUTE_HELD_REF, { enrollmentId: args.enrollmentId, now: args.now });
+      ok = true;
+    }
+  } catch {
+    ok = false;
+  }
+  return await ctx.runMutation(APPLY_FRESHNESS_REF, {
+    kind: "reply_state",
+    seatId: args.seatId,
+    enrollmentId: args.enrollmentId,
+    ok,
+    asOf: args.now,
+    now: args.now,
+  });
+}
+
+// ===========================================================================
 // THE ACTION-SIDE ENTRY POINT (what poll.ts calls)
 // ===========================================================================
 
@@ -1945,33 +2053,40 @@ export async function reconcilePass(
       accountId: row.unipileAccountId,
       timeoutMs: args.unipile.timeoutMs,
     };
-    let ok: boolean;
-    let unipileStatus: string | undefined;
-    let isLocked: boolean | undefined;
+    let applied: FreshnessResult;
     if (row.kind === "seat_health") {
       const res = await getAccount(cfg, { accountId: row.unipileAccountId });
       // §6.2: "Treat as not running unless every source reads OK: no
       // writes." A successful call whose presence is anything other than
       // "running" is therefore just as much a failed refresh as a network
       // error — both hold the write.
-      ok = res.ok && seatPresenceOf(res.data) === "running";
-      unipileStatus = ok ? "running" : undefined;
-      isLocked = ok ? false : undefined;
+      const ok = res.ok && seatPresenceOf(res.data) === "running";
+      applied = await ctx.runMutation(APPLY_FRESHNESS_REF, {
+        kind: "seat_health",
+        seatId: row.seatId,
+        ok,
+        asOf: args.now,
+        unipileStatus: ok ? "running" : undefined,
+        isLocked: ok ? false : undefined,
+        now: args.now,
+      });
+    } else if (row.enrollmentId !== null && row.chatId !== null && row.knownSince !== null) {
+      // WPU15d: the SAME read-and-fold send.ts runs before a follow-up.
+      // This pass used to make a limit-1 read, keep only `res.ok` and stamp
+      // the clock fresh, so a reply sitting in the chat stayed unread while
+      // send.ts skipped its own read for five minutes on that stamp.
+      applied = await refreshReplyState(ctx, {
+        cfg,
+        seatId: row.seatId,
+        enrollmentId: row.enrollmentId,
+        chatId: row.chatId,
+        knownSince: row.knownSince,
+        now: args.now,
+      });
     } else {
-      const res = await listChatMessages(cfg, { chatId: row.chatId ?? "", limit: 1 });
-      ok = row.chatId !== null && res.ok;
+      // No conversation to read (m1 has none yet): nothing can be stamped.
+      applied = { patched: false, held: true, stop: "sequence:reply_state_stale" };
     }
-
-    const applied = await ctx.runMutation(APPLY_FRESHNESS_REF, {
-      kind: row.kind,
-      seatId: row.seatId,
-      enrollmentId: row.enrollmentId ?? undefined,
-      ok,
-      asOf: args.now,
-      unipileStatus,
-      isLocked,
-      now: args.now,
-    });
     if (applied.held) {
       freshnessStops.push({ id: `${row.kind}:${row.enrollmentId ?? row.seatId}`, reason: applied.stop ?? "sequence:reply_state_stale" });
     } else {

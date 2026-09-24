@@ -1275,11 +1275,109 @@ describe("attributeMessage — the F4 conclusion, and the mirror of a reply", ()
 });
 
 // ===========================================================================
+// WPU15d — reattributeHeld, the reconciliation behind attributionHold
+// ===========================================================================
+
+const REATTRIBUTE_HELD_REF = makeFunctionReference<
+  "mutation",
+  { enrollmentId: Id<"enrollments">; now: number },
+  { verdict: "ours" | "human" | "unresolved" | null; holdCleared: boolean; stop: string | null }
+>("detect:reattributeHeld");
+
+describe("reattributeHeld — WPU15d, the hold is classified only after reconciliation (F4)", () => {
+  const OURS_ID = "msg-m1-ours";
+  const HAND_ID = "msg-typed-by-hand";
+
+  /** m1 sent (its outbox row carries OURS_ID), m2's own outbox row in
+   * `m2State`, and the enrollment held on `holdOn`. */
+  async function seedHeld(t: T, opts: { m2State: string; holdOn: string; stored: string[] }) {
+    const seatId = await seedSeat(t);
+    const enrollmentId = await seedEnrollment(t, seatId, {
+      personId: "person-held",
+      state: "m1_sent",
+      chatId: "chat-1",
+      nextStepId: "m2",
+      nextDueAt: FIXED_NOW - 1000,
+      attributionHold: { since: FIXED_NOW - 5000, reason: "sequence:indeterminate", messageId: opts.holdOn },
+    });
+    const outbox = (stepId: string, state: string, providerId?: string) =>
+      t.run((ctx) =>
+        ctx.db.insert("outbox", {
+          actionKey: `camp-1#person-held#${stepId}`,
+          seatId,
+          actionType: "message",
+          stepId,
+          state,
+          attemptId: `attempt-${stepId}`,
+          fence: 0,
+          claimedAt: FIXED_NOW - 10_000,
+          ...(providerId ? { providerId, sentAt: FIXED_NOW - 10_000 } : {}),
+          retriesUsed: 0,
+          noRetry: false,
+          attemptHistory: [],
+          bodyHash: `hash-${stepId}`,
+        } as any),
+      );
+    await outbox("m1", "sent", OURS_ID);
+    await outbox("m2", opts.m2State);
+    for (const messageId of opts.stored) {
+      await seedMessage(t, seatId, { messageId, enrollmentId, attributionResolvedAt: FIXED_NOW - 5000 });
+    }
+    return { enrollmentId };
+  }
+
+  test("an attempt of ours on this enrollment still in flight keeps the hold and classifies nothing", async () => {
+    for (const m2State of ["claimed", "sending", "needs_human"]) {
+      const t = newT();
+      const { enrollmentId } = await seedHeld(t, { m2State, holdOn: HAND_ID, stored: [HAND_ID] });
+
+      const result = await t.mutation(REATTRIBUTE_HELD_REF, { enrollmentId, now: FIXED_NOW });
+      expect(result).toEqual({ verdict: "unresolved", holdCleared: false, stop: "sequence:attribution_hold" });
+
+      const enrollment = await t.run((ctx) => ctx.db.get("enrollments", enrollmentId));
+      expect(enrollment!.attributionHold?.messageId).toBe(HAND_ID);
+      expect(enrollment!.endedAt).toBeUndefined();
+    }
+  });
+
+  test("a held message now in our outbox log is ours: the hold clears and the sequence carries on", async () => {
+    const t = newT();
+    const { enrollmentId } = await seedHeld(t, { m2State: "released", holdOn: OURS_ID, stored: [OURS_ID] });
+
+    const result = await t.mutation(REATTRIBUTE_HELD_REF, { enrollmentId, now: FIXED_NOW });
+    expect(result).toEqual({ verdict: "ours", holdCleared: true, stop: null });
+
+    const enrollment = await t.run((ctx) => ctx.db.get("enrollments", enrollmentId));
+    expect(enrollment!.attributionHold).toBeUndefined();
+    expect(enrollment!.state).toBe("m1_sent");
+    expect(enrollment!.nextDueAt).toBe(FIXED_NOW - 1000);
+  });
+
+  test("clearing the hold on our own message never buries a human's beside it: one unmatched sibling is a human takeover", async () => {
+    const t = newT();
+    const { enrollmentId } = await seedHeld(t, { m2State: "released", holdOn: OURS_ID, stored: [OURS_ID, HAND_ID] });
+
+    const result = await t.mutation(REATTRIBUTE_HELD_REF, { enrollmentId, now: FIXED_NOW });
+    expect(result).toEqual({ verdict: "human", holdCleared: true, stop: "sequence:replied" });
+
+    const enrollment = await t.run((ctx) => ctx.db.get("enrollments", enrollmentId));
+    expect(enrollment!.state).toBe("replied");
+    expect(enrollment!.endedAt).toBe(FIXED_NOW);
+    expect(enrollment!.nextDueAt).toBeUndefined();
+    expect(enrollment!.attributionHold).toBeUndefined();
+    const sources = await t.run(async (ctx) =>
+      Promise.all([OURS_ID, HAND_ID].map(async (id) => (await ctx.db.query("messages").withIndex("by_messageId", (q) => q.eq("messageId", id)).unique())?.source)),
+    );
+    expect(sources).toEqual(["ours", "human"]);
+  });
+});
+
+// ===========================================================================
 // Mandatory proof 8 — every exported Convex function is internal
 // ===========================================================================
 
-test("MANDATORY: joinByProviderId, resolveAccept and attributeMessage are internal — none is registered public, so none appears on `api`", () => {
-  for (const name of ["joinByProviderId", "resolveAccept", "attributeMessage"]) {
+test("MANDATORY: joinByProviderId, resolveAccept, attributeMessage and reattributeHeld are internal — none is registered public, so none appears on `api`", () => {
+  for (const name of ["joinByProviderId", "resolveAccept", "attributeMessage", "reattributeHeld"]) {
     const registeredInternal = new RegExp(
       `export const ${name} = (internalQuery|internalMutation)\\(`,
     );

@@ -16,6 +16,7 @@ import { env } from "./_generated/server";
 import { mayArmRetry } from "./sequence";
 import { stageForReason } from "./send";
 import { REASONS } from "./reasons";
+import { reconcilePass } from "./reconcile";
 
 const RAW_FIXTURES = import.meta.glob("../fixtures/unipile/fake/*.json", { eager: true }) as unknown as FixtureTable;
 
@@ -263,7 +264,7 @@ async function reserve(
       fence,
       targetProviderId: enrollment.providerId,
     });
-    await ctx.db.insert("outbox", {
+    const outboxId = await ctx.db.insert("outbox", {
       actionKey,
       seatId: input.seatId,
       actionType: input.actionType,
@@ -279,6 +280,7 @@ async function reserve(
     });
     await ctx.db.patch("seats", input.seatId, {
       activeAttemptId: attemptId,
+      activeAttemptOutboxId: outboxId,
       activeAttemptEventId: eventId,
       activeAttemptActionKey: actionKey,
       activeAttemptStartedAt: input.now,
@@ -1350,6 +1352,13 @@ describe("WPU15c: the pre-send reply refresh resolves what it reads", () => {
         ],
       },
     });
+    await seedM1Sent(t, seatId, now);
+    const reserved = await reserve(t, { seatId, enrollmentId, stepId: "m2", actionType: "message", now });
+    return { seatId, enrollmentId, now, ...reserved };
+  }
+
+  /** m1's own outbox row, carrying the provider's message id. */
+  async function seedM1Sent(t: T, seatId: Id<"seats">, now: number) {
     await t.run((ctx) =>
       ctx.db.insert("outbox", {
         actionKey: "camp-1#person-1#m1",
@@ -1368,8 +1377,6 @@ describe("WPU15c: the pre-send reply refresh resolves what it reads", () => {
         bodyHash: "hash-m1",
       }),
     );
-    const reserved = await reserve(t, { seatId, enrollmentId, stepId: "m2", actionType: "message", now });
-    return { seatId, enrollmentId, now, ...reserved };
   }
 
   test("(1) a prospect's reply sitting in the chat, never stored: the refresh stops the enrollment, beginSend refuses sequence:replied, zero sends", async () => {
@@ -1520,6 +1527,139 @@ describe("WPU15c: the pre-send reply refresh resolves what it reads", () => {
     expect(replies).toHaveLength(1);
     const sendRun = await t.run((ctx) => ctx.db.query("runs").filter((q) => q.eq(q.field("kind"), "send")).first());
     expect(sendRun?.stages[0]?.stops).toEqual([{ id: String(eventId), reason: "sequence:replied" }]);
+  }, 20_000);
+
+  // -------------------------------------------------------------------------
+  // WPU15d: the two remaining holes on the same path.
+  // -------------------------------------------------------------------------
+
+  const LUKA_ID = "msg-typed-by-luka";
+
+  test("WPU15d (a) Luka typed a message by hand before m2: the unmatched message holds the enrollment, beginSend refuses sequence:attribution_hold, zero sends", async () => {
+    const t = newT();
+    const { seatId, enrollmentId, eventId, attemptId, fence, now } = await seedDueM2(t);
+    const local = installTransport({
+      first: messagesPage([
+        wireMessage(LUKA_ID, 1, now - 30 * 60_000, "saw your post on turnover, free for a quick call?"),
+        wireMessage(M1_ID, 1, now - 3 * DAY, "thanks for connecting"),
+      ]),
+    });
+
+    await t.action(RUN_REF, { eventId, attemptId, fence });
+
+    expect(unipileCalls(local, "GET")).toHaveLength(1);
+    expect(unipileCalls(local, "POST")).toHaveLength(0); // m2 never went out
+
+    // Our own m2 claim was in flight when the message was read, so it is
+    // unresolved, not yet a human takeover (F4): held, released, not ended.
+    const enrollment = await t.run((ctx) => ctx.db.get("enrollments", enrollmentId));
+    expect(enrollment?.attributionHold?.messageId).toBe(LUKA_ID);
+    expect(enrollment?.state).toBe("m1_sent");
+    expect(enrollment?.endedAt).toBeUndefined();
+    const luka = await t.run((ctx) => ctx.db.query("messages").withIndex("by_messageId", (q) => q.eq("messageId", LUKA_ID)).unique());
+    expect(luka?.source).toBe("unresolved");
+
+    const outbox = await t.run((ctx) => ctx.db.query("outbox").withIndex("by_actionKey", (q) => q.eq("actionKey", "camp-1#person-1#m2")).unique());
+    expect(outbox?.state).toBe("released");
+    expect(outbox?.reason).toBe("send:begin_refused");
+    const seat = await t.run((ctx) => ctx.db.get("seats", seatId));
+    expect(seat?.activeAttemptId).toBeUndefined();
+    const sendRun = await t.run((ctx) => ctx.db.query("runs").filter((q) => q.eq(q.field("kind"), "send")).first());
+    expect(sendRun?.stages[0]?.name).toBe("sequence");
+    expect(sendRun?.stages[0]?.stops).toEqual([{ id: String(eventId), reason: "sequence:attribution_hold" }]);
+  }, 20_000);
+
+  test("WPU15d (b) the held message turns out to be ours (its attempt resolved to that id): the refresh clears the hold and m2 proceeds", async () => {
+    const t = newT();
+    const { enrollmentId, eventId, attemptId, fence, now } = await seedDueM2(t);
+    // The end state of webhook-before-record: the message was stored and
+    // attributed "unresolved" while our attempt was in flight, and that
+    // attempt has since resolved with this id (m1's outbox row carries it).
+    await t.run(async (ctx) => {
+      const e = (await ctx.db.get("enrollments", enrollmentId))!;
+      await ctx.db.insert("messages", {
+        seatId: e.seatId,
+        chatId: "chat-1",
+        messageId: M1_ID,
+        enrollmentId,
+        isSender: true,
+        messageType: "MESSAGE",
+        text: "thanks for connecting",
+        sentAt: now - 3 * DAY,
+        source: "unresolved",
+        attributionResolvedAt: now - 3 * DAY,
+        expiresAt: now + 365 * DAY,
+      });
+      await ctx.db.patch("enrollments", enrollmentId, {
+        attributionHold: { since: now - 3 * DAY, reason: "sequence:indeterminate", messageId: M1_ID },
+      });
+    });
+    const local = installTransport({ first: messagesPage([wireMessage(M1_ID, 1, now - 3 * DAY, "thanks for connecting")]) });
+
+    await t.action(RUN_REF, { eventId, attemptId, fence });
+
+    const enrollment = await t.run((ctx) => ctx.db.get("enrollments", enrollmentId));
+    expect(enrollment?.attributionHold).toBeUndefined(); // reconciled: ours
+    const m1 = await t.run((ctx) => ctx.db.query("messages").withIndex("by_messageId", (q) => q.eq("messageId", M1_ID)).unique());
+    expect(m1?.source).toBe("ours");
+    expect(unipileCalls(local, "POST")).toHaveLength(1);
+    expect(enrollment?.state).toBe("m2_sent");
+  }, 20_000);
+
+  test("WPU15d fix 1: a reconcile pass minutes before m2's slot folds the reply it reads, so the stamp it leaves is honest — m2 is refused sequence:replied, zero sends", async () => {
+    const t = newT();
+    const now = Date.now();
+    const { seatId, enrollmentId } = await seedBase(t, {
+      seatOverrides: { healthCheckedAt: now },
+      enrollmentOverrides: {
+        state: "m1_sent",
+        chatId: "chat-1",
+        replyStateAsOf: now - HOUR, // the last poll, an hour ago
+        orderAcceptedAt: now - 10 * DAY,
+        acceptDetectedAt: now - 6 * DAY,
+        m1SentAt: now - 3 * DAY,
+        m1MessageId: M1_ID,
+        nextStepId: "m2",
+        nextDueAt: now + 2 * 60_000, // m2's slot, two minutes out
+        steps: [
+          { stepId: "invite", text: "", bodyHash: "hash-invite" },
+          { stepId: "m1", text: "thanks for connecting", bodyHash: "hash-m1" },
+          { stepId: "m2", text: "following up on this", bodyHash: "hash-m2" },
+        ],
+      },
+    });
+    await seedM1Sent(t, seatId, now);
+    // The prospect replied ten minutes ago; no webhook, no poll has stored it.
+    const local = installTransport({
+      first: messagesPage([wireMessage(REPLY_ID, 0, now - 10 * 60_000, "not interested, thanks"), wireMessage(M1_ID, 1, now - 3 * DAY, "thanks for connecting")]),
+    });
+
+    // The reconciler's freshness pass picks the row up (a message step due
+    // within 15 minutes, a stale clock) and stamps it.
+    await t.action((ctx) =>
+      reconcilePass(ctx, { now, horizonMs: 30 * 60_000, unipile: { baseUrl: "https://fake.unipile.test", apiKey: "test-key" }, scheduleMirrors: false }),
+    );
+
+    // m2's slot fires two minutes later, inside the 5-minute budget that
+    // stamp opened, so send.run trusts it and makes no read of its own.
+    vi.setSystemTime(now + 2 * 60_000);
+    await t.run(async (ctx) => {
+      // tick.runSlot's write-ahead, on a row it still sees as m1_sent.
+      const e = (await ctx.db.get("enrollments", enrollmentId))!;
+      if (e.state === "m1_sent") await ctx.db.patch("enrollments", enrollmentId, { state: "m2_sending" });
+    });
+    const r = await reserve(t, { seatId, enrollmentId, stepId: "m2", actionType: "message", now: Date.now() });
+    await t.action(RUN_REF, { eventId: r.eventId, attemptId: r.attemptId, fence: r.fence });
+
+    expect(unipileCalls(local, "GET")).toHaveLength(1); // the pass's read; send.run trusted its stamp
+    expect(unipileCalls(local, "POST")).toHaveLength(0); // nothing sent
+
+    const enrollment = await t.run((ctx) => ctx.db.get("enrollments", enrollmentId));
+    expect(enrollment?.state).toBe("replied");
+    expect(enrollment?.replyMessageId).toBe(REPLY_ID);
+    expect(enrollment?.replyStateAsOf).toBe(now);
+    const sendRun = await t.run((ctx) => ctx.db.query("runs").filter((q) => q.eq(q.field("kind"), "send")).first());
+    expect(sendRun?.stages[0]?.stops).toEqual([{ id: String(r.eventId), reason: "sequence:replied" }]);
   }, 20_000);
 });
 

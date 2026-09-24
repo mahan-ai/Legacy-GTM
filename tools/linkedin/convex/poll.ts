@@ -105,6 +105,7 @@ import {
   classifyObservedInvitation,
   classifyOutbound,
   enrollmentIdFromActionKey,
+  foldChatMessages,
   personIdFromActionKey,
 } from "./detect";
 import type { OurAttempt } from "./detect";
@@ -143,40 +144,9 @@ const RESOLVE_ACCEPT_REF = makeFunctionReference<"mutation", ResolveAcceptArgs, 
   "detect:resolveAccept",
 );
 
-type AttributeMessageArgs = {
-  messageId: string;
-  verdict: "ours" | "human" | "unresolved";
-  matchedStepId?: string;
-  now: number;
-  detail?: string;
-};
-type AttributeMessageResult = {
-  patched: boolean;
-  enrollmentId: Id<"enrollments"> | null;
-  holdSet: boolean;
-  holdCleared: boolean;
-  stop: string | null;
-};
-const ATTRIBUTE_MESSAGE_REF = makeFunctionReference<
-  "mutation",
-  AttributeMessageArgs,
-  AttributeMessageResult
->("detect:attributeMessage");
-
-type ResolveReplyArgs = {
-  enrollmentId: Id<"enrollments">;
-  messageId: string;
-  chatId: string;
-  observedAt: number;
-  now: number;
-};
-type ResolveReplyResult = {
-  wrote: boolean;
-  stop: string | null;
-};
-const RESOLVE_REPLY_REF = makeFunctionReference<"mutation", ResolveReplyArgs, ResolveReplyResult>(
-  "detect:resolveReply",
-);
+// WPU15d: `attributeMessage`/`resolveReply` are called from
+// `foldChatMessages`, which now lives in ./detect beside them (imported
+// above; see that function's own comment).
 
 // WPU10 U4 (2026-09-19), closing the WPU4f open issue recorded in attio.ts's
 // own header ("NOTHING CALLS mirrorEvent YET"): the disappearance pass below
@@ -980,7 +950,9 @@ const replyResultValidator = v.object({
 export const applyMessages = internalMutation({
   args: {
     seatId: v.id("seats"),
-    eventId: v.id("actionEvents"),
+    // The governing actionEvent, when there is one; nothing here writes it.
+    // Optional since WPU15d: reconcile.ts's freshness read has none.
+    eventId: v.optional(v.id("actionEvents")),
     chatId: v.string(),
     items: v.array(
       v.object({
@@ -1526,72 +1498,9 @@ async function runMessagesPoll(
   await ctx.runMutation(internal.poll.completeMessagesPoll, { seatId, eventId, now, coverage });
 }
 
-/**
- * One chat's messages through detection, action side (WPU15c). Shared by
- * the hourly messages poll above and send.ts's pre-follow-up reply refresh,
- * so a message is resolved by ONE code path whoever read it. Every message
- * newer than `cutoff` goes through `applyMessages` (stored once per
- * messageId; a stored row detection has not settled is re-driven, WPU15b),
- * then detect.ts's `attributeMessage` per outbound message and
- * `resolveReply` per inbound one (stop rule 1, §6.7 case 1). Both are
- * sibling mutations a mutation cannot call, and both re-read the rows
- * `applyMessages` just wrote, so the order (store, then detect) is
- * load-bearing. Both are idempotent, so a message folded twice never stops
- * or mirrors twice. `enrollmentId` is the join when the caller already holds
- * it (send.ts); the poll omits it and `applyMessages` joins on the chat.
- */
-export async function foldChatMessages(
-  ctx: ActionCtx,
-  input: {
-    seatId: Id<"seats">;
-    eventId: Id<"actionEvents">;
-    chatId: string;
-    messages: readonly unipile.Message[];
-    cutoff: number;
-    now: number;
-    enrollmentId?: Id<"enrollments">;
-  },
-): Promise<void> {
-  const { now } = input;
-  const items = input.messages
-    .filter((m) => m.timestamp !== undefined && Date.parse(m.timestamp) > input.cutoff)
-    .map((m) => ({
-      id: m.id,
-      isSender: unipile.isFromUs(m),
-      messageType: m.message_type ?? "MESSAGE",
-      text: m.text ?? "",
-      sentAt: m.timestamp ? Date.parse(m.timestamp) : now,
-    }));
-  if (items.length === 0) return;
-
-  const applied = await ctx.runMutation(internal.poll.applyMessages, {
-    seatId: input.seatId,
-    eventId: input.eventId,
-    chatId: input.chatId,
-    items,
-    now,
-    ...(input.enrollmentId !== undefined ? { enrollmentId: input.enrollmentId } : {}),
-  });
-
-  for (const item of applied.outbound) {
-    await ctx.runMutation(ATTRIBUTE_MESSAGE_REF, {
-      messageId: item.messageId,
-      verdict: item.verdict,
-      matchedStepId: item.matchedStepId ?? undefined,
-      now,
-    });
-  }
-
-  for (const item of applied.replies) {
-    await ctx.runMutation(RESOLVE_REPLY_REF, {
-      enrollmentId: item.enrollmentId,
-      messageId: item.messageId,
-      chatId: item.chatId,
-      observedAt: item.sentAt,
-      now,
-    });
-  }
-}
+// `foldChatMessages` (store, then detect, for one chat) moved to ./detect in
+// WPU15d so reconcile.ts's freshness pass can share it with this poll and
+// send.ts without an import cycle (this file imports reconcile.ts).
 
 export const run = internalAction({
   args: {
