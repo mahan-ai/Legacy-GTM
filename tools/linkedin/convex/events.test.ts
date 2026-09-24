@@ -9,6 +9,12 @@
 //
 // Drives the mutations DIRECTLY (t.mutation / t.run) — this file imports
 // neither http.ts nor any fixture file, so it is green on its own.
+//
+// WPU15: every seeded receipt's `raw` is now the FLAT v1 delivery (see
+// `rawFor`), and 7b drives the documented v1 message_received body. The
+// older tests below still pass v2-era fields (id, text, sender_id,
+// is_sender, message_type) through that flat body: they pin the tolerant
+// fallbacks handleMessageNew keeps, not a shape v1 sends.
 /// <reference types="vite/client" />
 import { convexTest } from "convex-test";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
@@ -183,10 +189,21 @@ async function seedOutbox(
   return await t.run((ctx) => ctx.db.insert("outbox", outboxDoc(seatId, overrides)));
 }
 
-// Builds the receipt's `raw` field as the webhook envelope http.ts would
-// have stored (only `payload` is ever read back out of it by process()).
+// Builds the receipt's `raw` field as the FLAT v1 delivery http.ts stores
+// (WPU15): `event` carries the v1 wire name, and the payload's fields sit
+// at the top level beside `event` and `account_id` — there is no `payload`
+// wrapper on v1. `type` is the receipt's internal vocabulary; the two
+// handled ones map back to their v1 wire names, anything else (the
+// account.status.* branches, which no v1 delivery reaches today) is
+// passed through as-is.
+const V1_WIRE_NAME: Record<string, string> = {
+  "message.new": "message_received",
+  "relation.new": "new_relation",
+};
+
 function rawFor(type: string, accountId: string, payload: unknown): string {
-  return JSON.stringify({ event: type, account_id: accountId, payload });
+  const fields = typeof payload === "object" && payload !== null ? (payload as Record<string, unknown>) : {};
+  return JSON.stringify({ event: V1_WIRE_NAME[type] ?? type, account_id: accountId, ...fields });
 }
 
 async function seedReceipt(
@@ -548,10 +565,10 @@ test("receive+process: relation.new writes no state and schedules exactly one po
   const t = newT();
   await seedSeat(t);
   const args = {
-    eventId: "evt-relation",
+    eventId: "new_relation:acc-1:ACoAA-rel-1",
     type: "relation.new",
     accountId: "acc-1",
-    raw: rawFor("relation.new", "acc-1", { id: "rel-1" }),
+    raw: rawFor("relation.new", "acc-1", { account_type: "LINKEDIN", user_provider_id: "ACoAA-rel-1" }),
     receivedAt: FIXED_NOW,
   };
 
@@ -565,7 +582,7 @@ test("receive+process: relation.new writes no state and schedules exactly one po
   const receipt = await t.run((ctx) =>
     ctx.db
       .query("webhookReceipts")
-      .withIndex("by_eventId", (q) => q.eq("eventId", "evt-relation"))
+      .withIndex("by_eventId", (q) => q.eq("eventId", "new_relation:acc-1:ACoAA-rel-1"))
       .unique(),
   );
   expect(receipt?.outcome).toBe("processed");
@@ -852,6 +869,134 @@ describe("process: the four message attribution rules", () => {
     expect(msg?.messageType).toBe("UNKNOWN");
     expect(msg?.source).toBe("unresolved");
     expect(msg?.source).not.toBe("inbound");
+  });
+});
+
+// ---------------------------------------------------------------------------
+// 7b. WPU15 — the documented v1 message_received body, exactly as it
+//    arrives (https://developer.unipile.com/docs/new-messages-webhook):
+//    flat, no is_sender, no message_type, the text in `message`, the sender
+//    in `sender.attendee_provider_id`, the seat in `account_info.user_id`.
+// ---------------------------------------------------------------------------
+
+describe("process: the v1 message_received body (WPU15)", () => {
+  const SEAT_PROVIDER_ID = "ACoAAA-seat-1";
+
+  function v1MessageReceived(overrides: Record<string, unknown> = {}) {
+    return {
+      account_type: "LINKEDIN",
+      account_info: { type: "LINKEDIN", feature: "classic", user_id: SEAT_PROVIDER_ID },
+      chat_id: "chat-v1",
+      timestamp: "2026-09-17T14:05:00.000Z",
+      webhook_name: "nairon-gtm-hub-dev-ingress",
+      message_id: "msg-v1-1",
+      message: "sure, happy to chat",
+      sender: {
+        attendee_id: "att-prospect-1",
+        attendee_name: "Jane Prospect",
+        attendee_provider_id: "ACoAAA-prospect-1",
+        attendee_profile_url: "https://www.linkedin.com/in/ACoAAA-prospect-1/",
+      },
+      attendees: [],
+      attachments: [],
+      ...overrides,
+    };
+  }
+
+  async function messageById(t: T, messageId: string) {
+    return await t.run((ctx) =>
+      ctx.db
+        .query("messages")
+        .withIndex("by_messageId", (q) => q.eq("messageId", messageId))
+        .unique(),
+    );
+  }
+
+  test("a prospect's message: is_sender resolves false from account_info vs sender, stored unresolved (no message_type on v1), providerId is the prospect", async () => {
+    const t = newT();
+    await seedSeat(t);
+    const receiptId = await seedReceipt(t, {
+      eventId: "message_received:acc-1:msg-v1-1",
+      type: "message.new",
+      payload: v1MessageReceived(),
+    });
+
+    const result = await t.mutation(PROCESS_REF, { receiptId });
+    expect(result).toEqual({ outcome: "processed", stop: null });
+
+    const msg = await messageById(t, "msg-v1-1");
+    expect(msg?.chatId).toBe("chat-v1");
+    expect(msg?.text).toBe("sure, happy to chat");
+    expect(msg?.sentAt).toBe(Date.parse("2026-09-17T14:05:00.000Z"));
+    expect(msg?.isSender).toBe(false);
+    expect(msg?.messageType).toBe("UNKNOWN");
+    // PRD §6.7's reply predicate needs message_type, which v1 never sends:
+    // the webhook cannot call this a reply. The poll classifies it (I16).
+    expect(msg?.source).toBe("unresolved");
+    expect(msg?.attributionResolvedAt).toBeUndefined();
+    expect(msg?.providerId).toBe("ACoAAA-prospect-1");
+  });
+
+  test("our own message (sender === account_info.user_id) matching the enrollment's m1MessageId is 'ours', providerId absent", async () => {
+    const t = newT();
+    const seatId = await seedSeat(t);
+    const enrollmentId = await seedEnrollment(t, seatId, { m1MessageId: "msg-v1-ours" });
+    await seedMessage(t, seatId, { chatId: "chat-v1-ours", messageId: "prior-v1-ours", enrollmentId });
+    const receiptId = await seedReceipt(t, {
+      eventId: "message_received:acc-1:msg-v1-ours",
+      type: "message.new",
+      payload: v1MessageReceived({
+        chat_id: "chat-v1-ours",
+        message_id: "msg-v1-ours",
+        message: "Thanks for connecting!",
+        sender: { attendee_id: "att-seat-1", attendee_provider_id: SEAT_PROVIDER_ID },
+      }),
+    });
+
+    await t.mutation(PROCESS_REF, { receiptId });
+
+    const msg = await messageById(t, "msg-v1-ours");
+    expect(msg?.isSender).toBe(true);
+    expect(msg?.source).toBe("ours");
+    expect(msg?.enrollmentId).toEqual(enrollmentId);
+    expect(msg?.providerId).toBeUndefined(); // the seat's own id is never the join key
+  });
+
+  test("a v1 field outranks a v2 alias when both are present (message_id over id, message over text, sender.attendee_provider_id over sender_id)", async () => {
+    const t = newT();
+    await seedSeat(t);
+    const receiptId = await seedReceipt(t, {
+      eventId: "message_received:acc-1:msg-v1-precedence",
+      type: "message.new",
+      payload: v1MessageReceived({
+        message_id: "msg-v1-precedence",
+        id: "decoy-id",
+        message: "the v1 text",
+        text: "decoy text",
+        sender_id: "decoy-sender",
+      }),
+    });
+
+    await t.mutation(PROCESS_REF, { receiptId });
+
+    expect(await messageById(t, "decoy-id")).toBeNull();
+    const msg = await messageById(t, "msg-v1-precedence");
+    expect(msg?.text).toBe("the v1 text");
+    expect(msg?.providerId).toBe("ACoAAA-prospect-1");
+  });
+
+  test("the stored raw is flat: a body with no message_id (and no id alias) throws and leaves the receipt unfinished", async () => {
+    const t = newT();
+    await seedSeat(t);
+    const body = v1MessageReceived();
+    delete (body as Record<string, unknown>).message_id;
+    const receiptId = await seedReceipt(t, { eventId: "message_received:acc-1:gone", type: "message.new", payload: body });
+
+    await expect(t.mutation(PROCESS_REF, { receiptId })).rejects.toThrow(/missing message_id/);
+
+    const receipt = await t.run((ctx) => ctx.db.get("webhookReceipts", receiptId));
+    expect(receipt?.processedAt).toBeUndefined(); // the durable "unfinished" signal
+    expect(await t.run((ctx) => ctx.db.query("runs").collect())).toHaveLength(0);
   });
 });
 

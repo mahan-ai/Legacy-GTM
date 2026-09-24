@@ -3,7 +3,9 @@
 // replaces every stub with a real handler — PRD §3.5 "The webhook path",
 // §3.2 "Components and the Python/Convex boundary", note 08 §3.1-3.9 &
 // §9.3, review F8/F9; re-cut to Unipile v1 by WPU3c U4, decisions.md
-// 2026-09-18 14:20 "Wire contract is Unipile v1").
+// 2026-09-18 14:20 "Wire contract is Unipile v1"; the webhook ENVELOPE
+// re-cut to the documented v1 delivery by WPU15, decisions.md 2026-09-24
+// "Resume after the pause" — see the block above `V1_HANDLED_EVENTS`).
 //
 // TWO THINGS LIVE IN THIS FILE AND NOTHING ELSE.
 //
@@ -43,18 +45,15 @@
 // `{key, value}` pairs on `POST /webhooks` that Unipile attaches to every
 // delivery it makes. `createWebhook` (U2's, unipile.ts) is BUILT to carry
 // one such header, named by `WEBHOOK_SECRET_HEADER` below, in its
-// `headers` arg — but nothing in this codebase calls it yet: grep finds no
-// production call site anywhere outside `unipile.test.ts`. That
-// registration call is a gap outside this file's scope (no file that could
-// hold a one-time setup/deploy call site is in this unit's allowed list),
-// tracked here so a later reader does not assume the header is actually
-// arriving: until something calls `createWebhook` against the real
-// tenant, no Unipile subscription carries this header and every real
-// delivery 401s below. This route verifies the header, once registration
-// exists, constant-time against `env.UNIPILE_WEBHOOK_SECRET`. There is
+// `headers` arg. It still has no production call site; the one live
+// registration (WPU11, webhook Ms7g, source `messaging`, dev deployment)
+// was made directly against the v1 API with the same field names and this
+// header (runs/2026-09-19-wpu11-webhook.json). This route verifies the
+// header constant-time against `env.UNIPILE_WEBHOOK_SECRET`. There is
 // no per-delivery timestamp in v1, so there is nothing to bind a replay
-// window to — and none is needed: dedupe on `webhookReceipts.eventId`
-// already makes a replayed delivery a no-op, and the poll-first rule
+// window to — and none is needed: dedupe on `webhookReceipts.eventId` (a
+// key derived from the delivery's own fields, since v1 carries no event
+// id) already makes a replayed delivery a no-op, and the poll-first rule
 // (invariant I16) means a webhook can only ever accelerate state the poll
 // would reach anyway. The former HMAC path (a v2 assumption) is REMOVED,
 // not left dead — there is no signature to verify against v1's wire format.
@@ -89,8 +88,8 @@ export const WEBHOOK_PATH = "/unipile";
  */
 export const WEBHOOK_SECRET_HEADER = "x-nairon-webhook-secret";
 
-// A Unipile event is kilobytes (note 08 §3.3); a larger body is refused
-// before any crypto runs.
+// A Unipile event is kilobytes (note 08 §3.3); an authenticated larger body
+// is acknowledged and ignored (`ignored:too_large`) before it is parsed.
 export const MAX_RAW_BYTES = 128 * 1024;
 export const ENGINE_KEY_HEADER = "x-engine-key";
 
@@ -116,26 +115,145 @@ export function constantTimeEqual(a: string, b: string): boolean {
 }
 
 // ---------------------------------------------------------------------------
-// The Event Object envelope, narrowed from `unknown` per the guidelines.
-// Ground truth is note 05 §3, the live doc read: `id`, `type`, `account_id`
-// on every event type. Note 08 §9.3's sketch reads `event_id`/`event`
-// instead — that disagreement is pinned here as an open issue (below), not
-// guessed away.
+// The Unipile v1 delivery, narrowed from `unknown` per the guidelines
+// (WPU15, decisions.md 2026-09-24 "Resume after the pause").
+//
+// WHAT v1 ACTUALLY SENDS. A v1 delivery is ONE FLAT JSON object: no `id`,
+// no `event_id`, no `type`, no `payload` wrapper. The event name is `event`,
+// the seat is `account_id`, and every other field sits at the top level
+// beside them. Read from Unipile's own v1 pages on 2026-09-24:
+//
+//   source `messaging` (https://developer.unipile.com/docs/new-messages-webhook):
+//     events message_received, message_reaction, message_read,
+//     message_edited, message_deleted, message_delivered. Body: account_id,
+//     account_type, account_info {type, feature, user_id}, event, chat_id,
+//     timestamp, webhook_name, message_id, message, sender {attendee_id,
+//     attendee_name, attendee_provider_id, attendee_profile_url},
+//     attendees[], attachments[], reaction, reaction_sender. No is_sender,
+//     no message_type. "Sent messages are included in message_received."
+//   source `users` (https://developer.unipile.com/docs/detecting-accepted-invitations):
+//     event new_relation. Body: event, account_id, account_type,
+//     webhook_name, user_full_name, user_provider_id,
+//     user_public_identifier, user_profile_url, user_picture_url. "May be
+//     triggered up to 8 hours after the connection is accepted."
+//   source `account_status` (https://developer.unipile.com/docs/account-lifecycle):
+//     `{"AccountStatus": {account_id, account_type, message}}` — a
+//     different shape again, with no `event` at all. We do not register
+//     this source (WPU11 registered `messaging` only), so it is not mapped
+//     here: it lands in `unrecognised_envelope` below, a 200, never a 400.
+//
+// THE DEDUPE KEY. v1 carries no event id, so we derive one, deterministic
+// in the delivery's own fields and nothing else (no clock, no hash of the
+// raw bytes — a redelivery Unipile re-serialises must still collide):
+//
+//     `<event>:<account_id>:<natural id>`
+//     message_received  -> message_received:<account_id>:<message_id>
+//     new_relation      -> new_relation:<account_id>:<user_provider_id>
+//
+// The account id is in the key because the natural ids are only unique
+// per seat: the same person accepting two of our seats sends two
+// new_relation events with one user_provider_id, and each seat must get
+// its own receipt. A repeat of the same key inside the receipt TTL (30
+// days) is a no-op by design (a reconnection inside a month is the poll's
+// to see, invariant I16); after the sweep deletes the receipt the key is
+// fresh again.
+//
+// THE STORED `type`. `webhookReceipts.type` holds the engine's INTERNAL
+// event vocabulary, not the wire name: message_received -> "message.new",
+// new_relation -> "relation.new". events.ts's switch and reconcile.ts's
+// webhook-loss join (`receipt.type === "relation.new"`) both read that
+// vocabulary, so the ingress translates once here and neither has to
+// change. The wire name survives in the dedupe key's prefix and in `raw`.
+//
+// EVERYTHING ELSE IS IGNORED, NEVER 400. Unipile retries any answer that
+// is not exactly 200 (https://developer.unipile.com/docs/webhooks-2: "a
+// Webhook makes five retry attempts when the HTTP response code is not
+// equal to 200 in less than 30sec"). A body we cannot or will not process
+// is therefore answered 200 with `ignored:<reason>` from the closed list
+// below and writes nothing: a retry would carry the same bytes and fail
+// the same way, and the poll is the source of truth (invariant I16). The
+// Convex guidelines' "return a 400 for bodies that fail validation" is
+// overridden here, on purpose, by that retry contract; every field is
+// still narrowed from `unknown` before use.
 // ---------------------------------------------------------------------------
 
-type UnipileEnvelope = { eventId: string; type: string; accountId: string };
+/** The v1 events this ingress processes, the internal `type` each is stored
+ * under, and the field that is its natural id. Everything not listed is
+ * `ignored:unhandled_event`. */
+export const V1_HANDLED_EVENTS = {
+  message_received: { type: "message.new", naturalIdField: "message_id" },
+  new_relation: { type: "relation.new", naturalIdField: "user_provider_id" },
+} as const satisfies Record<string, { type: string; naturalIdField: string }>;
+
+type V1HandledEvent = keyof typeof V1_HANDLED_EVENTS;
+
+/** The closed set of reasons an AUTHENTICATED delivery is acknowledged
+ * (200) without being processed. The response body is `ignored:<reason>`;
+ * the log line carries the same reason. Nothing is written for any of
+ * them. Not a ledger vocabulary (no receipt, so no `runs` row) — the same
+ * standing as a 401, which also only logs. */
+export const IGNORED_REASONS = [
+  "too_large", // over MAX_RAW_BYTES
+  "unparseable", // not JSON, or JSON that is not an object
+  "unrecognised_envelope", // an object with no string `event` (a v2 Event Object, an AccountStatus body)
+  "unhandled_event", // a v1 event this engine does not process (message_read, message_reaction, ...)
+  "missing_fields", // a handled event without a usable account_id or natural id
+] as const;
+export type IgnoredReason = (typeof IGNORED_REASONS)[number];
+
+type UnipileEnvelope = { eventId: string; event: V1HandledEvent; type: string; accountId: string };
+type ParseResult = { ok: true; envelope: UnipileEnvelope } | { ok: false; reason: IgnoredReason; event: string | null };
+
+// Bounds: the dedupe key is `<event>:<account_id>:<natural id>`, so each
+// part is capped well inside what an index key and a log line comfortably
+// carry. Real Unipile ids are tens of characters.
+const MAX_EVENT_LENGTH = 128;
+const MAX_ACCOUNT_ID_LENGTH = 128;
+const MAX_NATURAL_ID_LENGTH = 256;
 
 function isNonEmptyStringWithin(value: unknown, maxLength: number): value is string {
   return typeof value === "string" && value.length > 0 && value.length <= maxLength;
 }
 
-function parseEnvelope(parsed: unknown): UnipileEnvelope | null {
-  if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) return null;
+function isHandledEvent(event: string): event is V1HandledEvent {
+  return Object.prototype.hasOwnProperty.call(V1_HANDLED_EVENTS, event);
+}
+
+/** The dedupe key for a v1 delivery (see the block comment above). Pure
+ * and exported so the test can pin the rule, not just its output. */
+export function dedupeKey(event: string, accountId: string, naturalId: string): string {
+  return `${event}:${accountId}:${naturalId}`;
+}
+
+/** Narrows an already-`JSON.parse`d v1 delivery. Never throws: every
+ * failure is a closed `IgnoredReason`. */
+export function parseEnvelope(parsed: unknown): ParseResult {
+  if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
+    return { ok: false, reason: "unparseable", event: null };
+  }
   const body = parsed as Record<string, unknown>;
-  if (!isNonEmptyStringWithin(body.id, 256)) return null;
-  if (!isNonEmptyStringWithin(body.type, 128)) return null;
-  if (!isNonEmptyStringWithin(body.account_id, 128)) return null;
-  return { eventId: body.id, type: body.type, accountId: body.account_id };
+  if (!isNonEmptyStringWithin(body.event, MAX_EVENT_LENGTH)) {
+    return { ok: false, reason: "unrecognised_envelope", event: null };
+  }
+  const event = body.event;
+  if (!isHandledEvent(event)) return { ok: false, reason: "unhandled_event", event };
+  if (!isNonEmptyStringWithin(body.account_id, MAX_ACCOUNT_ID_LENGTH)) {
+    return { ok: false, reason: "missing_fields", event };
+  }
+  const spec = V1_HANDLED_EVENTS[event];
+  const naturalId = body[spec.naturalIdField];
+  if (!isNonEmptyStringWithin(naturalId, MAX_NATURAL_ID_LENGTH)) {
+    return { ok: false, reason: "missing_fields", event };
+  }
+  return {
+    ok: true,
+    envelope: {
+      eventId: dedupeKey(event, body.account_id, naturalId),
+      event,
+      type: spec.type,
+      accountId: body.account_id,
+    },
+  };
 }
 
 // ---------------------------------------------------------------------------
@@ -156,6 +274,22 @@ function logDelivery(fields: Record<string, unknown>): void {
   console.log(JSON.stringify({ at: "http.unipile", ...fields }));
 }
 
+/** The one exit for an authenticated delivery we acknowledge without
+ * processing: 200 (the only status Unipile does not retry), the closed
+ * reason in the body and the log, nothing written. */
+function ignoreDelivery(reason: IgnoredReason, event: string | null, receivedAt: number): Response {
+  logDelivery({
+    reason,
+    outcome: "ignored",
+    event: event === null ? null : event.slice(0, MAX_EVENT_LENGTH),
+    eventId: null,
+    type: null,
+    accountId: null,
+    latencyMs: Date.now() - receivedAt,
+  });
+  return new Response(`ignored:${reason}`, { status: 200 });
+}
+
 const http = httpRouter();
 
 http.route({
@@ -166,25 +300,15 @@ http.route({
     const receivedAt = Date.now();
 
     // Step 2. Raw bytes first, always. `request.json()` must never appear
-    // in this file: with `raw` feeding both the auth check and the parser
-    // there is no second serialisation to disagree with the bytes Unipile
-    // sent.
+    // in this file: with `raw` feeding the parser there is no second
+    // serialisation to disagree with the bytes Unipile sent.
     const raw = await request.text();
 
-    // Step 3. The size gate runs before anything else.
-    if (new TextEncoder().encode(raw).byteLength > MAX_RAW_BYTES) {
-      logDelivery({
-        reason: "envelope_rejected",
-        outcome: "rejected",
-        eventId: null,
-        type: null,
-        accountId: null,
-        latencyMs: Date.now() - receivedAt,
-      });
-      return new Response("too_large", { status: 400 });
-    }
-
-    // Step 4. Read the shared-secret header. A missing, empty, or
+    // Step 3 (was step 4 before WPU15). Read the shared-secret header. It
+    // runs BEFORE the size gate now: the compare costs the same whatever
+    // the body's size (there is no HMAC over the body any more), and an
+    // unauthenticated caller must get a 401, never the 200 an
+    // authenticated oversize delivery gets below. A missing, empty, or
     // non-matching value is a 401 and NOTHING is written. `events:bad_signature`
     // is reused verbatim here (not renamed to something like
     // `events:bad_secret`): reasons.ts is the closed source-of-truth mirror
@@ -204,7 +328,7 @@ http.route({
       return new Response("unauthorized", { status: 401 });
     }
 
-    // Step 5. Constant-time compare — never `===`, and the length check
+    // Step 4. Constant-time compare — never `===`, and the length check
     // inside `constantTimeEqual` never short-circuits before comparing at
     // least one full equal-length pair when lengths do match.
     if (!constantTimeEqual(header, env.UNIPILE_WEBHOOK_SECRET)) {
@@ -219,38 +343,35 @@ http.route({
       return new Response("invalid", { status: 401 });
     }
 
-    // Step 6. Parse and narrow. Anything that fails is a 400 and nothing is
+    // Everything past this line is an AUTHENTICATED delivery, and every
+    // answer below is 200 — the only status Unipile's v1 retry ladder
+    // treats as delivered (see the block comment on `IGNORED_REASONS`).
+
+    // Step 5. The size gate. A Unipile event is kilobytes (note 08 §3.3).
+    if (new TextEncoder().encode(raw).byteLength > MAX_RAW_BYTES) {
+      return ignoreDelivery("too_large", null, receivedAt);
+    }
+
+    // Step 6. Parse and narrow to a v1 delivery. Anything that fails is
+    // acknowledged and ignored, with its closed reason, and nothing is
     // written.
     let parsed: unknown;
     try {
       parsed = JSON.parse(raw);
     } catch {
-      logDelivery({
-        reason: "envelope_rejected",
-        outcome: "rejected",
-        eventId: null,
-        type: null,
-        accountId: null,
-        latencyMs: Date.now() - receivedAt,
-      });
-      return new Response("malformed", { status: 400 });
+      return ignoreDelivery("unparseable", null, receivedAt);
     }
-    const envelope = parseEnvelope(parsed);
-    if (!envelope) {
-      logDelivery({
-        reason: "envelope_rejected",
-        outcome: "rejected",
-        eventId: null,
-        type: null,
-        accountId: null,
-        latencyMs: Date.now() - receivedAt,
-      });
-      return new Response("invalid", { status: 400 });
-    }
+    const result = parseEnvelope(parsed);
+    if (!result.ok) return ignoreDelivery(result.reason, result.event, receivedAt);
+    const envelope = result.envelope;
 
-    // Step 7. The one write. A handler exception past the auth check still
-    // returns 2xx: a retry cannot help, and invariant I16 makes a lost
-    // event safe because the poll is the source of truth.
+    // Step 7. The one write: `events:receive` dedupes on the derived key
+    // and only a fresh receipt schedules `events:process` (the deferral).
+    // Fresh and duplicate are both 200 — a 202 is "not equal to 200" to
+    // Unipile and would buy one pointless redelivery per event; the body
+    // tells them apart. A handler exception past the auth check is 200 as
+    // well: a retry cannot help, and invariant I16 makes a lost event safe
+    // because the poll is the source of truth.
     try {
       const r = await ctx.runMutation(RECEIVE_REF, {
         eventId: envelope.eventId,
@@ -261,15 +382,16 @@ http.route({
       });
       logDelivery({
         outcome: r.fresh ? "fresh" : "duplicate",
+        event: envelope.event,
         eventId: envelope.eventId,
         type: envelope.type,
         accountId: envelope.accountId,
         latencyMs: Date.now() - receivedAt,
       });
-      return new Response(null, { status: r.fresh ? 202 : 200 });
+      return new Response(r.fresh ? "fresh" : "duplicate", { status: 200 });
     } catch (e) {
       console.error(JSON.stringify({ at: "http.unipile", outcome: "handler_error", message: String(e) }));
-      return new Response(null, { status: 202 });
+      return new Response("handler_error", { status: 200 });
     }
   }),
 });

@@ -45,40 +45,45 @@
 // (convex/dist server/scheduler.d.ts line 10, registration.d.ts line 112),
 // so this typechecks today and needs no edit when `_generated/` catches up.
 //
-// WPU3c U4 amendment (decisions.md 2026-09-18 14:20, "Wire contract is
-// Unipile v1"): http.ts's auth check changed (HMAC removed, a shared-secret
-// header verified instead) but nothing in THIS file's logic did. Two facts
-// worth recording here so a later reader does not silently assume v2
-// spellings:
+// WPU15 (decisions.md 2026-09-24 "Resume after the pause"): the v1
+// delivery envelope, as Unipile's own v1 pages document it (http.ts's
+// block above `V1_HANDLED_EVENTS` quotes them and names the URLs). What
+// that means for THIS file:
 //
-// 1. THE V1 EVENT VOCABULARY IS NOT THE V2 ONE. Every string this file
-//    matches on below (`relation.new`, `message.new`, `account.status.*`,
-//    `account.locked`/`account.unlocked`) is a v2 spelling. A v1 delivery
-//    may not use them at all: v1's own names are `users` → `new_relation`
-//    (delivered on the `USERS` webhook type); `messaging` →
-//    `message_received` and its siblings (`message_reaction`, `message_read`,
-//    `message_edited`, …); `account_status` →
-//    `ok|error|credentials|stopped|connecting|permissions|reconnected|deleted|
-//    creation_success|creation_fail|sync_success` (note 05 §2.1-2.3, §3).
-//    This switch statement is NOT re-cut to those v1 strings by this unit —
-//    see point 2.
+// 1. THE RECEIPT'S `type` IS OUR INTERNAL VOCABULARY, NOT THE WIRE NAME.
+//    http.ts translates once at the ingress: v1 `message_received` ->
+//    "message.new", v1 `new_relation` -> "relation.new". So the switch
+//    below keeps matching those two strings, and reconcile.ts's webhook-
+//    loss join (`receipt.type === "relation.new"`) keeps working
+//    unchanged. The `account.status.*` / `account.locked|unlocked`
+//    branches are NOT reachable from the wire today: v1's account_status
+//    source sends a different body (`{"AccountStatus": {...}}`, no
+//    `event`), we do not register that source, and http.ts ignores it with
+//    `ignored:unrecognised_envelope`. The branches stay, tested directly,
+//    for the package that maps AccountStatus onto them.
 //
-// 2. THE V1 DELIVERY ENVELOPE ITSELF IS UNPINNED. Unipile's v1 reference
-//    documents the `POST /webhooks` *registration* request in full but no
-//    *delivery* body for any v1 event, anywhere; and WPU3b's run 30 found
-//    zero registered webhooks on our tenant (`fixtures/unipile/real/
-//    webhooks_list.json`, `items: []`) — nothing has ever actually been
-//    observed on the wire. So there is no evidence to re-cut this parser
-//    against, only a guess, and this package refuses to ship a guess in
-//    place of a pin. The envelope parsing in http.ts (`{id, type,
-//    account_id}`, with NO v1-alias fallbacks — it accepts only that one
-//    v2-shaped spelling and returns null for anything else, including
-//    v1's own `event_id`/`event`) and this file's event-type switch are
-//    left exactly as they were, unrecut. The gap is
-//    recorded as this package's stop: `wpu3c:unpinned_shape`. The first
-//    real v1 delivery must be pinned into `fixtures/unipile/real/` and the
-//    envelope/vocabulary re-cut against it before any of the webhooks/
-//    fixtures here are trusted as more than `inferred`.
+// 2. THE RECEIPT'S `raw` IS THE FLAT v1 BODY. There is no `payload`
+//    wrapper on v1: `message_id`, `chat_id`, `message`, `timestamp`,
+//    `sender`, `account_info`, `user_provider_id` all sit at the top level
+//    beside `event` and `account_id`, so `process` hands the whole parsed
+//    body to its handler.
+//
+// 3. `eventId` IS A DERIVED KEY. v1 carries no event id; http.ts's
+//    `dedupeKey` builds `<event>:<account_id>:<natural id>` (message_id for
+//    message_received, user_provider_id for new_relation). The dedupe in
+//    `receive` is unchanged — it simply keys on that string.
+//
+// 4. v1 message_received CARRIES NO `is_sender` AND NO `message_type`.
+//    `is_sender` falls back to Unipile's own documented comparison
+//    (`account_info.user_id === sender.attendee_provider_id`), already
+//    below. `message_type` is absent, so it is stored "UNKNOWN" and a
+//    prospect's message arriving by webhook is recorded "unresolved", never
+//    "inbound" (PRD §6.7's reply predicate needs the type). Classifying it
+//    is the poll's job (invariant I16).
+//
+// Every fixture under fixtures/unipile/webhooks/v1_*.json is still
+// INFERRED from those pages (each names its URL); the first real delivery
+// is still to be pinned under fixtures/unipile/real/.
 
 import { v } from "convex/values";
 import { internalMutation } from "./_generated/server";
@@ -225,17 +230,21 @@ async function handleMessageNew(
   const p = asRecord(payload);
   if (!p) throw new Error("events.process: message.new payload is not an object");
 
-  // v2 primary spellings, v1 aliases accepted (decisions.md 2026-09-16 18:26(d)).
-  const messageId = asNonEmptyString(p.id) ?? asNonEmptyString(p.message_id);
-  if (!messageId) throw new Error("events.process: message.new payload missing id/message_id");
+  // v1 spellings first — they are what the wire carries (WPU15, the flat
+  // message_received body: message_id, message, sender.attendee_provider_id).
+  // The older v2 spellings (id, text, sender_id) stay as tolerated
+  // fallbacks (decisions.md 2026-09-16 18:26(d)); they never outrank a v1
+  // field that is present.
+  const senderRecord = asRecord(p.sender);
+  const messageId = asNonEmptyString(p.message_id) ?? asNonEmptyString(p.id);
+  if (!messageId) throw new Error("events.process: message.new payload missing message_id/id");
   const chatId = asNonEmptyString(p.chat_id);
   if (!chatId) throw new Error("events.process: message.new payload missing chat_id");
-  const text = asNonEmptyString(p.text) ?? asNonEmptyString(p.message) ?? "";
+  const text = asNonEmptyString(p.message) ?? asNonEmptyString(p.text) ?? "";
 
-  const senderRecord = asRecord(p.sender);
   const senderId =
-    asNonEmptyString(p.sender_id) ??
-    (senderRecord ? asNonEmptyString(senderRecord.attendee_provider_id) : undefined);
+    (senderRecord ? asNonEmptyString(senderRecord.attendee_provider_id) : undefined) ??
+    asNonEmptyString(p.sender_id);
 
   const accountInfo = asRecord(p.account_info);
   const accountUserId = accountInfo ? asNonEmptyString(accountInfo.user_id) : undefined;
@@ -427,18 +436,20 @@ export const process = internalMutation({
       outcome = "unknown_account";
       stop = "events:unknown_account";
     } else {
-      // Re-parse the stored raw (http.ts already proved it parses) and
-      // treat the result as unknown; every field is narrowed with `typeof`
-      // before use. The envelope's own `created_at` (Unix seconds, every
-      // fixture carries it) rides along in the same parse — no schema
-      // change needed, since `raw` already holds the whole envelope, not
-      // just `payload`.
-      const envelope = JSON.parse(receipt.raw) as { payload?: unknown; created_at?: unknown };
-      const payload = envelope.payload;
-      const envelopeCreatedAtRaw = envelope.created_at;
-      // Falls back to arrival time when absent (test fixtures' `rawFor`
-      // omits it) or malformed — never throws: a missing `created_at`
-      // degrades to arrival-order, it does not invalidate the delivery.
+      // Re-parse the stored raw (http.ts already proved it parses to an
+      // object) and treat the result as unknown; every field is narrowed
+      // with `typeof` before use. A v1 delivery is flat (point 2 of the
+      // header), so the whole body IS the payload each handler reads.
+      const body = asRecord(JSON.parse(receipt.raw) as unknown);
+      if (!body) throw new Error("events.process: stored raw is not a JSON object");
+      const payload: unknown = body;
+      // `created_at` (Unix seconds) orders the account.status branches
+      // against a stale redelivery. v1's message/relation bodies carry
+      // none, and those branches are not reached from the wire today
+      // (header point 1), so this falls back to arrival time when absent
+      // or malformed — never throws: a missing `created_at` degrades to
+      // arrival-order, it does not invalidate the delivery.
+      const envelopeCreatedAtRaw = body.created_at;
       const envelopeCreatedAt =
         typeof envelopeCreatedAtRaw === "number" && Number.isFinite(envelopeCreatedAtRaw)
           ? envelopeCreatedAtRaw * 1000

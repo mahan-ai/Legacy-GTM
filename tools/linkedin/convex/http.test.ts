@@ -1,23 +1,35 @@
 // U3 (WPU6): proves http.ts's `/unipile` route and its ten guarded facade
-// routes against the lettered test list in the unit spec (A-H). Ground truth:
-// PRD §3.2, §3.5, §6.3, §6.5, §6.7 (F4), §10.2 WPU6; research note 05 §3,
-// §5.3, §5.4; note 08 §3, §9.3; review F9; re-cut to Unipile v1's
-// shared-secret header by WPU3c U4 (decisions.md 2026-09-18 14:20).
+// routes. Ground truth: PRD §3.2, §3.5, §6.3, §6.5, §6.7 (F4), §10.2 WPU6;
+// research note 05 §3, §5.3, §5.4; note 08 §3, §9.3; review F9; re-cut to
+// Unipile v1's shared-secret header by WPU3c U4 (decisions.md 2026-09-18
+// 14:20); re-cut to the documented v1 DELIVERY by WPU15 (decisions.md
+// 2026-09-24 "Resume after the pause").
 //
 // OWNS: this file and the whole tools/linkedin/fixtures/unipile/webhooks/
-// directory. NEVER edits http.ts, events.ts or events.test.ts — those are
-// U1's and U2's files. Every request goes through `t.fetch`, never a global
-// fetch stub, and no test makes a network call.
+// directory. Every request goes through `t.fetch`, never a global fetch
+// stub, and no test makes a network call.
+//
+// WHAT WPU15 CHANGED HERE. A v1 delivery is one flat object keyed on
+// `event` and `account_id`, with no event id; http.ts derives the dedupe key
+// `<event>:<account_id>:<natural id>` and stores the receipt under the
+// engine's internal type ("message.new" / "relation.new"). Every
+// AUTHENTICATED delivery is answered 200 — Unipile's v1 retry ladder
+// retries anything "not equal to 200"
+// (https://developer.unipile.com/docs/webhooks-2) — with the body `fresh`,
+// `duplicate`, or `ignored:<reason>` from http.ts's closed IGNORED_REASONS.
+// A missing or wrong secret is still 401 and writes nothing. The old
+// v2-shaped fixtures (`{id, type, account_id, payload}`) are kept as a
+// regression corpus: each must now be ignored, never 400, never written.
+// The account.status.* branches they used to drive are unreachable from
+// the wire (v1 account_status sends `{"AccountStatus": {...}}`, which we do
+// not register) and stay proven directly in events.test.ts.
 //
 // Every fixture's bytes are the wire body (see the directory's own README).
 // They are imported with vite's `?raw` suffix — no JSON.parse, no
 // re-serialisation — and posted as that exact string with the
-// `x-nairon-webhook-secret` header set. v1 deliveries carry no signature to
-// compute, so this file no longer reimplements a signing recipe: the header
-// literal it posts (a plain string comparison target) is constructed
+// `x-nairon-webhook-secret` header set. The header literal is constructed
 // independently of `http.ts`'s own `constantTimeEqual`, so the test remains
-// a genuine check of production behavior rather than a tautology against
-// its own implementation.
+// a genuine check of production behavior rather than a tautology.
 /// <reference types="vite/client" />
 import { convexTest } from "convex-test";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
@@ -26,12 +38,28 @@ import type { Id } from "./_generated/dataModel";
 import http, {
   ENGINE_KEY_HEADER,
   FACADE_ROUTES,
+  IGNORED_REASONS,
   MAX_RAW_BYTES,
+  V1_HANDLED_EVENTS,
   WEBHOOK_PATH,
   WEBHOOK_SECRET_HEADER,
+  dedupeKey,
+  parseEnvelope,
 } from "./http";
+import type { IgnoredReason } from "./http";
 import { EVENTS_STOPS } from "./reasons";
 
+// v1 deliveries (WPU15) — inferred from Unipile's v1 pages; each file names
+// its reference URL in `_inferred_from`.
+import v1MessageReceivedInbound from "../fixtures/unipile/webhooks/v1_message_received_inbound.json?raw";
+import v1MessageReceivedOutbound from "../fixtures/unipile/webhooks/v1_message_received_outbound.json?raw";
+import v1MessageReaction from "../fixtures/unipile/webhooks/v1_message_reaction.json?raw";
+import v1NewRelation from "../fixtures/unipile/webhooks/v1_new_relation.json?raw";
+import v1NewRelationUnknownAccount from "../fixtures/unipile/webhooks/v1_new_relation_unknown_account.json?raw";
+import v1AccountStatusCredentials from "../fixtures/unipile/webhooks/v1_account_status_credentials.json?raw";
+
+// Legacy v2-shaped Event Objects (WPU6) — now a regression corpus: each is
+// ignored at the ingress.
 import relationNew from "../fixtures/unipile/webhooks/relation_new.json?raw";
 import messageNewOutboundUnmatched from "../fixtures/unipile/webhooks/message_new_outbound_unmatched.json?raw";
 import messageNewInvitationEcho from "../fixtures/unipile/webhooks/message_new_invitation_echo.json?raw";
@@ -66,6 +94,12 @@ const DAY = 86_400_000;
 const SECRET = "test-unipile-webhook-secret";
 const ENGINE_KEY = "test-engine-facade-key-0123456789";
 
+// The derived keys of the v1 fixtures, spelled out literally (not through
+// `dedupeKey`) so the rule is checked, not echoed.
+const NEW_RELATION_KEY = "new_relation:acc-1:ACoAAtestRelation0001";
+const INBOUND_KEY = "message_received:acc-1:msg-v1-inbound-0001";
+const OUTBOUND_KEY = "message_received:acc-1:msg-v1-outbound-0001";
+
 beforeEach(() => {
   vi.useFakeTimers();
   vi.setSystemTime(FIXED_NOW);
@@ -82,8 +116,7 @@ afterEach(() => {
 
 // ---------------------------------------------------------------------------
 // Delivery helpers. No signing: v1 carries no HMAC, so authentication is a
-// plain header comparison, not a computed value — there is nothing to
-// "reimplement independently" here the way a signature recipe would need.
+// plain header comparison, not a computed value.
 // ---------------------------------------------------------------------------
 
 /** Posts `raw` to `/unipile` with `headerValue` as the literal
@@ -105,6 +138,23 @@ async function deliverRaw(
  * stubbed secret — the "everything is fine" case). */
 async function deliverAuthed(t: T, raw: string, secret: string = SECRET): Promise<Response> {
   return deliverRaw(t, raw, secret);
+}
+
+/** The ack every authenticated delivery gets: 200, with the outcome in the
+ * body. */
+async function expectAck(res: Response, body: "fresh" | "duplicate" | "handler_error" | `ignored:${IgnoredReason}`) {
+  expect(res.status).toBe(200);
+  expect(await res.text()).toBe(body);
+}
+
+/** A copy of a fixture with one top-level field replaced or (value
+ * `undefined`) deleted. Re-serialised on purpose — only for boundary probes,
+ * never saved as a fixture (see the directory README). */
+function mutate(raw: string, field: string, value: unknown): string {
+  const body = JSON.parse(raw) as Record<string, unknown>;
+  if (value === undefined) delete body[field];
+  else body[field] = value;
+  return JSON.stringify(body);
 }
 
 // ---------------------------------------------------------------------------
@@ -148,7 +198,7 @@ function webhookReceiptDoc(overrides: Record<string, unknown> = {}) {
     eventId: "evt-placeholder",
     type: "relation.new",
     accountId: "acc-1",
-    raw: relationNew,
+    raw: v1NewRelation,
     receivedAt: FIXED_NOW,
     expiresAt: FIXED_NOW + 30 * DAY,
     ...overrides,
@@ -234,14 +284,15 @@ function priorMessageDoc(
   } as any;
 }
 
-/** Asserts the three webhook-writable tables are empty and the seat is
- * byte-for-byte unchanged — the shared assertion behind every negative
- * transport test in section A. */
+/** Asserts the three webhook-writable tables are empty, nothing was
+ * scheduled, and the seat is byte-for-byte unchanged — the shared assertion
+ * behind every 401 and every `ignored:*` test. */
 async function expectNoWebhookState(t: T, seatId: Id<"seats">, seatBefore: unknown) {
   await t.run(async (ctx) => {
     expect(await ctx.db.query("webhookReceipts").collect()).toHaveLength(0);
     expect(await ctx.db.query("messages").collect()).toHaveLength(0);
     expect(await ctx.db.query("runs").collect()).toHaveLength(0);
+    expect(await ctx.db.system.query("_scheduled_functions").take(10)).toHaveLength(0);
     expect(await ctx.db.get("seats", seatId)).toEqual(seatBefore);
   });
 }
@@ -266,33 +317,39 @@ async function seedSeat(t: T, overrides: Record<string, unknown> = {}): Promise<
   return await t.run((ctx) => ctx.db.insert("seats", seatDoc(overrides)));
 }
 
+async function seedSeatWithSnapshot(t: T) {
+  const seatId = await seedSeat(t);
+  const seatBefore = await t.run((ctx) => ctx.db.get("seats", seatId));
+  return { seatId, seatBefore };
+}
+
 // ===========================================================================
 // A. Transport
 // ===========================================================================
 
 describe("A. transport", () => {
-  test("a correctly authenticated relation_new.json fixture returns 202 and inserts exactly one receipt", async () => {
+  test("a correctly authenticated v1 new_relation is 200 fresh and inserts exactly one receipt under the derived key", async () => {
     const t = newT();
     await seedSeat(t);
 
-    const res = await deliverAuthed(t, relationNew);
-    expect(res.status).toBe(202);
+    const res = await deliverAuthed(t, v1NewRelation);
+    await expectAck(res, "fresh");
 
     const receipts = await t.run((ctx) => ctx.db.query("webhookReceipts").collect());
     expect(receipts).toHaveLength(1);
-    expect(receipts[0].eventId).toBe((JSON.parse(relationNew) as { id: string }).id);
-    expect(receipts[0].type).toBe("relation.new");
+    expect(receipts[0].eventId).toBe(NEW_RELATION_KEY);
+    expect(receipts[0].type).toBe("relation.new"); // the internal vocabulary, not the wire name
     expect(receipts[0].accountId).toBe("acc-1");
+    expect(receipts[0].raw).toBe(v1NewRelation); // the exact bytes Unipile sent
+    expect(receipts[0].webhookSeenAt).toBe(FIXED_NOW); // the accept-lag stamp still lands
   });
 
-  test("a duplicate delivery of the same fixture, correctly authenticated, is 200 not 202", async () => {
+  test("a duplicate delivery of the same fixture is 200 duplicate, still one receipt", async () => {
     const t = newT();
     await seedSeat(t);
 
-    const res1 = await deliverAuthed(t, relationNew);
-    const res2 = await deliverAuthed(t, relationNew);
-    expect(res1.status).toBe(202);
-    expect(res2.status).toBe(200);
+    await expectAck(await deliverAuthed(t, v1NewRelation), "fresh");
+    await expectAck(await deliverAuthed(t, v1NewRelation), "duplicate");
 
     const receipts = await t.run((ctx) => ctx.db.query("webhookReceipts").collect());
     expect(receipts).toHaveLength(1);
@@ -304,111 +361,115 @@ describe("A. transport", () => {
     expect(res.status).toBe(404);
   });
 
-  test("a MISSING x-nairon-webhook-secret header returns 401 and writes nothing", async () => {
-    const t = newT();
-    const seatId = await seedSeat(t);
-    const seatBefore = await t.run((ctx) => ctx.db.get("seats", seatId));
+  describe.each([
+    ["v1 new_relation", v1NewRelation],
+    ["v1 message_received", v1MessageReceivedInbound],
+  ])("bad secret on a %s delivery", (_label, fixture) => {
+    test("a MISSING x-nairon-webhook-secret header returns 401 and writes nothing", async () => {
+      const t = newT();
+      const { seatId, seatBefore } = await seedSeatWithSnapshot(t);
+      const res = await deliverRaw(t, fixture, undefined);
+      expect(res.status).toBe(401);
+      await expectNoWebhookState(t, seatId, seatBefore);
+    });
 
-    const res = await deliverRaw(t, relationNew, undefined);
-    expect(res.status).toBe(401);
-    await expectNoWebhookState(t, seatId, seatBefore);
-  });
-
-  test("a WRONG x-nairon-webhook-secret header returns 401 and writes nothing", async () => {
-    const t = newT();
-    const seatId = await seedSeat(t);
-    const seatBefore = await t.run((ctx) => ctx.db.get("seats", seatId));
-
-    const res = await deliverAuthed(t, relationNew, "a-completely-different-secret");
-    expect(res.status).toBe(401);
-    await expectNoWebhookState(t, seatId, seatBefore);
+    test("a WRONG x-nairon-webhook-secret header returns 401 and writes nothing", async () => {
+      const t = newT();
+      const { seatId, seatBefore } = await seedSeatWithSnapshot(t);
+      const res = await deliverAuthed(t, fixture, "a-completely-different-secret");
+      expect(res.status).toBe(401);
+      await expectNoWebhookState(t, seatId, seatBefore);
+    });
   });
 
   test("a header that is a PREFIX of the secret returns 401 (guards a length short-circuit)", async () => {
     const t = newT();
-    const seatId = await seedSeat(t);
-    const seatBefore = await t.run((ctx) => ctx.db.get("seats", seatId));
+    const { seatId, seatBefore } = await seedSeatWithSnapshot(t);
 
     // If constantTimeEqual's length check ever became the WHOLE comparison
     // (rather than just an early-out before a real compare), a same-length
     // prefix-padded value could slip through. This proves it does not: a
     // strict prefix is a different length and still 401s.
-    const res = await deliverAuthed(t, relationNew, SECRET.slice(0, SECRET.length - 1));
+    const res = await deliverAuthed(t, v1NewRelation, SECRET.slice(0, SECRET.length - 1));
     expect(res.status).toBe(401);
     await expectNoWebhookState(t, seatId, seatBefore);
   });
 
   test("a header differing from the secret by exactly one byte returns 401", async () => {
     const t = newT();
-    const seatId = await seedSeat(t);
-    const seatBefore = await t.run((ctx) => ctx.db.get("seats", seatId));
+    const { seatId, seatBefore } = await seedSeatWithSnapshot(t);
 
     const flipped = SECRET.slice(0, -1) + (SECRET.at(-1) === "x" ? "y" : "x");
     expect(flipped.length).toBe(SECRET.length);
     expect(flipped).not.toBe(SECRET);
 
-    const res = await deliverAuthed(t, relationNew, flipped);
+    const res = await deliverAuthed(t, v1NewRelation, flipped);
     expect(res.status).toBe(401);
     await expectNoWebhookState(t, seatId, seatBefore);
   });
 
   test("an EMPTY-STRING header returns 401 and writes nothing", async () => {
     const t = newT();
-    const seatId = await seedSeat(t);
-    const seatBefore = await t.run((ctx) => ctx.db.get("seats", seatId));
-
-    const res = await deliverRaw(t, relationNew, "");
+    const { seatId, seatBefore } = await seedSeatWithSnapshot(t);
+    const res = await deliverRaw(t, v1NewRelation, "");
     expect(res.status).toBe(401);
     await expectNoWebhookState(t, seatId, seatBefore);
   });
 
   test("the correct secret under the WRONG HEADER NAME returns 401 and writes nothing", async () => {
     const t = newT();
-    const seatId = await seedSeat(t);
-    const seatBefore = await t.run((ctx) => ctx.db.get("seats", seatId));
-
-    const res = await deliverRaw(t, relationNew, SECRET, "x-not-the-right-header");
+    const { seatId, seatBefore } = await seedSeatWithSnapshot(t);
+    const res = await deliverRaw(t, v1NewRelation, SECRET, "x-not-the-right-header");
     expect(res.status).toBe(401);
     await expectNoWebhookState(t, seatId, seatBefore);
   });
 
-  test("a body over MAX_RAW_BYTES returns 400 and writes nothing", async () => {
+  test("a body over MAX_RAW_BYTES with NO secret is 401 — the secret check now runs before the size gate", async () => {
     const t = newT();
-    const seatId = await seedSeat(t);
-    const seatBefore = await t.run((ctx) => ctx.db.get("seats", seatId));
-
-    // The size gate runs before the header check (http.ts step 3), so no
-    // header is needed to isolate this path from the transport's other
-    // checks — an oversized body is refused before anything else runs.
+    const { seatId, seatBefore } = await seedSeatWithSnapshot(t);
     const oversized = "x".repeat(MAX_RAW_BYTES + 1);
     const res = await t.fetch(WEBHOOK_PATH, { method: "POST", body: oversized });
-    expect(res.status).toBe(400);
+    expect(res.status).toBe(401);
     await expectNoWebhookState(t, seatId, seatBefore);
   });
 
-  test("a non-JSON body, correctly authenticated, returns 400 and writes nothing", async () => {
+  test("a body over MAX_RAW_BYTES WITH the secret is 200 ignored:too_large and writes nothing", async () => {
     const t = newT();
-    const seatId = await seedSeat(t);
-    const seatBefore = await t.run((ctx) => ctx.db.get("seats", seatId));
-
-    const raw = "not json at all {{{";
-    const res = await deliverAuthed(t, raw);
-    expect(res.status).toBe(400);
+    const { seatId, seatBefore } = await seedSeatWithSnapshot(t);
+    const res = await deliverAuthed(t, "x".repeat(MAX_RAW_BYTES + 1));
+    await expectAck(res, "ignored:too_large");
     await expectNoWebhookState(t, seatId, seatBefore);
   });
 
-  describe.each(["id", "type", "account_id"] as const)("an envelope missing %s", (field) => {
-    test("returns 400 and writes nothing", async () => {
+  test("a non-JSON body, correctly authenticated, is 200 ignored:unparseable and writes nothing", async () => {
+    const t = newT();
+    const { seatId, seatBefore } = await seedSeatWithSnapshot(t);
+    await expectAck(await deliverAuthed(t, "not json at all {{{"), "ignored:unparseable");
+    await expectNoWebhookState(t, seatId, seatBefore);
+  });
+
+  test("a JSON array, correctly authenticated, is 200 ignored:unparseable and writes nothing", async () => {
+    const t = newT();
+    const { seatId, seatBefore } = await seedSeatWithSnapshot(t);
+    await expectAck(await deliverAuthed(t, `[${v1NewRelation}]`), "ignored:unparseable");
+    await expectNoWebhookState(t, seatId, seatBefore);
+  });
+
+  describe.each([
+    ["new_relation without event", v1NewRelation, "event", undefined, "unrecognised_envelope"],
+    ["new_relation with a non-string event", v1NewRelation, "event", 7, "unrecognised_envelope"],
+    ["new_relation without account_id", v1NewRelation, "account_id", undefined, "missing_fields"],
+    ["new_relation without user_provider_id", v1NewRelation, "user_provider_id", undefined, "missing_fields"],
+    ["new_relation with an empty user_provider_id", v1NewRelation, "user_provider_id", "", "missing_fields"],
+    ["message_received without account_id", v1MessageReceivedInbound, "account_id", undefined, "missing_fields"],
+    ["message_received without message_id", v1MessageReceivedInbound, "message_id", undefined, "missing_fields"],
+    ["message_received with a numeric message_id", v1MessageReceivedInbound, "message_id", 12345, "missing_fields"],
+    ["message_received with an over-long message_id", v1MessageReceivedInbound, "message_id", "m".repeat(257), "missing_fields"],
+  ] as const)("%s", (_label, fixture, field, value, reason) => {
+    test(`is 200 ignored:${reason} and writes nothing (never a 400 Unipile would retry)`, async () => {
       const t = newT();
-      const seatId = await seedSeat(t);
-      const seatBefore = await t.run((ctx) => ctx.db.get("seats", seatId));
-
-      const mutated = JSON.parse(relationNew) as Record<string, unknown>;
-      delete mutated[field];
-      const raw = JSON.stringify(mutated);
-
-      const res = await deliverAuthed(t, raw);
-      expect(res.status).toBe(400);
+      const { seatId, seatBefore } = await seedSeatWithSnapshot(t);
+      await expectAck(await deliverAuthed(t, mutate(fixture, field, value)), `ignored:${reason}` as const);
       await expectNoWebhookState(t, seatId, seatBefore);
     });
   });
@@ -419,19 +480,19 @@ describe("A. transport", () => {
 // ===========================================================================
 
 describe("B. dedupe and deferral", () => {
-  test("the same authenticated fixture delivered three times: 202, 200, 200; one receipt; one events:process; one state change; two events:duplicate runs", async () => {
+  test("the same v1 new_relation delivered three times: fresh, duplicate, duplicate; one receipt; one events:process; one poll:run; two events:duplicate runs", async () => {
     const t = newT();
     await seedSeat(t);
 
-    const res1 = await deliverAuthed(t, relationNew);
-    const res2 = await deliverAuthed(t, relationNew);
-    const res3 = await deliverAuthed(t, relationNew);
-    expect([res1.status, res2.status, res3.status]).toEqual([202, 200, 200]);
+    await expectAck(await deliverAuthed(t, v1NewRelation), "fresh");
+    await expectAck(await deliverAuthed(t, v1NewRelation), "duplicate");
+    await expectAck(await deliverAuthed(t, v1NewRelation), "duplicate");
 
     await t.finishAllScheduledFunctions(vi.runAllTimers);
 
     const receipts = await t.run((ctx) => ctx.db.query("webhookReceipts").collect());
     expect(receipts).toHaveLength(1);
+    expect(receipts[0].outcome).toBe("processed");
 
     const scheduled = await t.run((ctx) => ctx.db.system.query("_scheduled_functions").take(50));
     expect(scheduled.filter((job) => job.name === "events:process")).toHaveLength(1);
@@ -454,12 +515,12 @@ describe("B. dedupe and deferral", () => {
 // ===========================================================================
 
 describe("C. no re-trigger", () => {
-  test("relation_new.json delivered twice schedules poll:run exactly once and writes zero enrollments", async () => {
+  test("v1 new_relation delivered twice schedules poll:run exactly once and writes zero enrollments", async () => {
     const t = newT();
     await seedSeat(t);
 
-    await deliverAuthed(t, relationNew);
-    await deliverAuthed(t, relationNew);
+    await deliverAuthed(t, v1NewRelation);
+    await deliverAuthed(t, v1NewRelation);
     await t.finishAllScheduledFunctions(vi.runAllTimers);
 
     const scheduled = await t.run((ctx) => ctx.db.system.query("_scheduled_functions").take(50));
@@ -471,22 +532,20 @@ describe("C. no re-trigger", () => {
 });
 
 // ===========================================================================
-// D. Exception past the auth check still 2xx
+// D. Exception past the auth check still 200
 // ===========================================================================
 
-describe("D. exception past the auth check still 2xx", () => {
-  test("two webhookReceipts rows sharing one eventId make .unique() throw; the response is still 2xx; no partial state", async () => {
+describe("D. exception past the auth check still 200", () => {
+  test("two webhookReceipts rows sharing the derived key make .unique() throw; the response is 200 handler_error; no partial state", async () => {
     const t = newT();
     await seedSeat(t);
 
-    const eventId = (JSON.parse(relationNew) as { id: string }).id;
     await t.run(async (ctx) => {
-      await ctx.db.insert("webhookReceipts", webhookReceiptDoc({ eventId, receivedAt: FIXED_NOW - 1000 }));
-      await ctx.db.insert("webhookReceipts", webhookReceiptDoc({ eventId, receivedAt: FIXED_NOW - 500 }));
+      await ctx.db.insert("webhookReceipts", webhookReceiptDoc({ eventId: NEW_RELATION_KEY, receivedAt: FIXED_NOW - 1000 }));
+      await ctx.db.insert("webhookReceipts", webhookReceiptDoc({ eventId: NEW_RELATION_KEY, receivedAt: FIXED_NOW - 500 }));
     });
 
-    const res = await deliverAuthed(t, relationNew);
-    expect(res.status).toBe(202);
+    await expectAck(await deliverAuthed(t, v1NewRelation), "handler_error");
 
     const receipts = await t.run((ctx) => ctx.db.query("webhookReceipts").collect());
     expect(receipts).toHaveLength(2); // unchanged: the throwing mutation rolled back entirely
@@ -502,12 +561,14 @@ describe("D. exception past the auth check still 2xx", () => {
 });
 
 // ===========================================================================
-// E. F4 ordering, both directions
+// E. F4 ordering, both directions, on the v1 message_received body. v1
+//    carries no is_sender: "ours" is resolved from account_info.user_id ===
+//    sender.attendee_provider_id, Unipile's own documented comparison.
 // ===========================================================================
 
 describe("E. F4 ordering, both directions, driven through t.fetch", () => {
   const CHAT_ID = "chat-webhook-race-0001";
-  const MESSAGE_ID = "msg-out-unmatched-0001";
+  const MESSAGE_ID = "msg-v1-outbound-0001";
 
   test("webhook-before-record: outbox sending, step unrecorded -> ONE unresolved message row; enrollment untouched; sequence not cancelled", async () => {
     const t = newT();
@@ -519,8 +580,7 @@ describe("E. F4 ordering, both directions, driven through t.fetch", () => {
     await t.run((ctx) => ctx.db.insert("messages", priorMessageDoc(seatId, CHAT_ID, enrollmentId)));
     const enrollmentBefore = await t.run((ctx) => ctx.db.get("enrollments", enrollmentId));
 
-    const res = await deliverAuthed(t, messageNewOutboundUnmatched);
-    expect(res.status).toBe(202);
+    await expectAck(await deliverAuthed(t, v1MessageReceivedOutbound), "fresh");
     await t.finishAllScheduledFunctions(vi.runAllTimers);
 
     const messages = await t.run((ctx) =>
@@ -530,8 +590,10 @@ describe("E. F4 ordering, both directions, driven through t.fetch", () => {
         .collect(),
     );
     expect(messages).toHaveLength(1);
+    expect(messages[0].isSender).toBe(true); // from account_info.user_id === sender.attendee_provider_id
     expect(messages[0].source).toBe("unresolved");
     expect(messages[0].attributionResolvedAt).toBeUndefined();
+    expect(messages[0].providerId).toBeUndefined(); // the seat's own id is never the join key
 
     // The sequence is not cancelled: the seeded enrollment deep-equals its
     // pre-delivery value (this unit never writes to `enrollments`, and a
@@ -542,7 +604,7 @@ describe("E. F4 ordering, both directions, driven through t.fetch", () => {
     expect(enrollmentAfter?.stopReason).toBeUndefined();
   });
 
-  test("record-before-webhook: enrollment.m1MessageId matches the fixture's message id -> ONE message row, source ours; sequence not cancelled", async () => {
+  test("record-before-webhook: enrollment.m1MessageId matches the delivery's message_id -> ONE message row, source ours; sequence not cancelled", async () => {
     const t = newT();
     const seatId = await seedSeat(t);
     const enrollmentId = await t.run((ctx) =>
@@ -559,8 +621,7 @@ describe("E. F4 ordering, both directions, driven through t.fetch", () => {
     );
     await t.run((ctx) => ctx.db.insert("messages", priorMessageDoc(seatId, CHAT_ID, enrollmentId)));
 
-    const res = await deliverAuthed(t, messageNewOutboundUnmatched);
-    expect(res.status).toBe(202);
+    await expectAck(await deliverAuthed(t, v1MessageReceivedOutbound), "fresh");
     await t.finishAllScheduledFunctions(vi.runAllTimers);
 
     const messages = await t.run((ctx) =>
@@ -580,46 +641,67 @@ describe("E. F4 ordering, both directions, driven through t.fetch", () => {
 });
 
 // ===========================================================================
-// F. The invitation echo
+// F. A prospect's v1 message_received — stored, attributed honestly, and
+//    deduped on the derived key across three deliveries.
 // ===========================================================================
 
-describe("F. the invitation echo", () => {
-  test("message_new_invitation_echo.json (is_sender true, INVITATION) -> source ours, explicitly not a reply", async () => {
+describe("F. a prospect's v1 message_received", () => {
+  test("one delivery writes one messages row: is_sender false, the prospect's providerId, unresolved (v1 sends no message_type)", async () => {
     const t = newT();
-    const seatId = await seedSeat(t);
-    const chatId = "chat-invitation-echo-0001";
-    const enrollmentId = await t.run((ctx) =>
-      ctx.db.insert("enrollments", enrollmentDoc(seatId, { chatId, state: "invite_sent" })),
-    );
-    await t.run((ctx) =>
-      ctx.db.insert("messages", priorMessageDoc(seatId, chatId, enrollmentId, { messageId: "msg-prior-invite-0001" })),
-    );
+    await seedSeat(t);
 
-    const res = await deliverAuthed(t, messageNewInvitationEcho);
-    expect(res.status).toBe(202);
+    await expectAck(await deliverAuthed(t, v1MessageReceivedInbound), "fresh");
     await t.finishAllScheduledFunctions(vi.runAllTimers);
+
+    const receipts = await t.run((ctx) => ctx.db.query("webhookReceipts").collect());
+    expect(receipts).toHaveLength(1);
+    expect(receipts[0].eventId).toBe(INBOUND_KEY);
+    expect(receipts[0].type).toBe("message.new");
+    expect(receipts[0].webhookSeenAt).toBeUndefined(); // the accept-lag stamp is relation.new's only
 
     const messages = await t.run((ctx) =>
       ctx.db
         .query("messages")
-        .withIndex("by_messageId", (q) => q.eq("messageId", "msg-invitation-echo-0001"))
+        .withIndex("by_messageId", (q) => q.eq("messageId", "msg-v1-inbound-0001"))
         .collect(),
     );
     expect(messages).toHaveLength(1);
     const message = messages[0];
-    expect(message.source).toBe("ours");
-    expect(message.isSender).toBe(true);
-    expect(message.messageType).toBe("INVITATION");
+    expect(message.chatId).toBe("chat-1");
+    expect(message.text).toBe("sure, happy to chat");
+    expect(message.sentAt).toBe(Date.parse("2026-09-17T14:05:00.000Z"));
+    expect(message.isSender).toBe(false);
+    expect(message.providerId).toBe("ACoAAA-provider-1"); // the join key: the prospect, never the seat
+    // PRD §6.7's reply predicate needs message_type; v1 never sends one, so
+    // the webhook cannot call this a reply. The poll classifies it (I16).
+    expect(message.messageType).toBe("UNKNOWN");
+    expect(message.source).toBe("unresolved");
+  });
 
-    // PRD §6.7's mandatory negative, asserted explicitly: an is_sender:true,
-    // message_type:INVITATION message must NEVER satisfy the reply
-    // predicate (is_sender:false and message_type in {MESSAGE, INMAIL_REPLY}).
-    const looksLikeAReply = message.isSender === false && ["MESSAGE", "INMAIL_REPLY"].includes(message.messageType);
-    expect(looksLikeAReply).toBe(false);
+  test("the same delivery three times: fresh, duplicate, duplicate; one receipt; one messages row; two events:duplicate runs", async () => {
+    const t = newT();
+    await seedSeat(t);
 
-    const enrollmentAfter = await t.run((ctx) => ctx.db.get("enrollments", enrollmentId));
-    expect(enrollmentAfter?.state).toBe("invite_sent"); // no reply-triggered transition
-    expect(enrollmentAfter?.replyDetectedAt).toBeUndefined();
+    await expectAck(await deliverAuthed(t, v1MessageReceivedInbound), "fresh");
+    await expectAck(await deliverAuthed(t, v1MessageReceivedInbound), "duplicate");
+    await expectAck(await deliverAuthed(t, v1MessageReceivedInbound), "duplicate");
+    await t.finishAllScheduledFunctions(vi.runAllTimers);
+
+    const receipts = await t.run((ctx) => ctx.db.query("webhookReceipts").collect());
+    expect(receipts).toHaveLength(1);
+
+    const messages = await t.run((ctx) =>
+      ctx.db
+        .query("messages")
+        .withIndex("by_messageId", (q) => q.eq("messageId", "msg-v1-inbound-0001"))
+        .collect(),
+    );
+    expect(messages).toHaveLength(1); // one state change, not three
+
+    const runs = await t.run((ctx) => ctx.db.query("runs").collect());
+    const duplicateRuns = runs.filter((run) => run.stages[0]?.stops[0]?.reason === "events:duplicate");
+    expect(duplicateRuns).toHaveLength(2);
+    assertLedgerLaw(runs);
   });
 });
 
@@ -823,446 +905,45 @@ describe("G. the router shape and the F9 guard", () => {
     expect(res.status).toBe(404);
   });
 
-  test("POST /unipile with a valid shared secret and NO x-engine-key -> 202 (the webhook holds no facade secret)", async () => {
+  test("POST /unipile with a valid shared secret and NO x-engine-key -> 200 fresh (the webhook holds no facade secret)", async () => {
     const t = newT();
     await seedSeat(t);
-    const res = await deliverAuthed(t, relationNew); // no x-engine-key header set at all
-    expect(res.status).toBe(202);
+    const res = await deliverAuthed(t, v1NewRelation); // no x-engine-key header set at all
+    expect(res.status).toBe(200);
+    expect(await res.text()).toBe("fresh");
   });
 });
 
 // ===========================================================================
-// H. Envelope-alias pin
+// H. The shape WPU11 measured 400 on live — `{event_id, event, account_id}`
+//    with a v2 event name — is now acknowledged and ignored (WPU15).
 // ===========================================================================
 
-describe("H. envelope-alias pin", () => {
-  test("envelope_alias_event_id.json (event_id/event instead of id/type), correctly authenticated, returns 400", async () => {
+describe("H. the WPU11 live-probe envelope", () => {
+  test("envelope_alias_event_id.json (event: relation.new, a v2 name) is 200 ignored:unhandled_event, never 400, nothing written", async () => {
     const t = newT();
-    const seatId = await seedSeat(t);
-    const seatBefore = await t.run((ctx) => ctx.db.get("seats", seatId));
-
-    const res = await deliverAuthed(t, envelopeAliasEventId);
-    expect(res.status).toBe(400);
+    const { seatId, seatBefore } = await seedSeatWithSnapshot(t);
+    await expectAck(await deliverAuthed(t, envelopeAliasEventId), "ignored:unhandled_event");
     await expectNoWebhookState(t, seatId, seatBefore);
   });
 });
 
 // ===========================================================================
-// I. message_new_inbound_reply.json — source inbound, and the three-delivery
-//    dedupe test on a message.new event (B covers relation.new; this proves
-//    the same dedupe law holds on the other subscribed family).
-// ===========================================================================
-
-describe("I. inbound reply: source inbound, and the three-delivery dedupe", () => {
-  test("a single delivery writes one messages row with source inbound", async () => {
-    const t = newT();
-    await seedSeat(t);
-
-    const res = await deliverAuthed(t, messageNewInboundReply);
-    expect(res.status).toBe(202);
-    await t.finishAllScheduledFunctions(vi.runAllTimers);
-
-    const messages = await t.run((ctx) =>
-      ctx.db
-        .query("messages")
-        .withIndex("by_messageId", (q) => q.eq("messageId", "msg-inbound-1"))
-        .collect(),
-    );
-    expect(messages).toHaveLength(1);
-    expect(messages[0].source).toBe("inbound");
-    expect(messages[0].isSender).toBe(false);
-    expect(messages[0].text).toBe("sure, happy to chat");
-    expect(messages[0].providerId).toBe("ACoAAA-provider-1"); // the join key
-  });
-
-  test("the same authenticated message.new fixture delivered three times: 202, 200, 200; one messages row; two events:duplicate runs", async () => {
-    const t = newT();
-    await seedSeat(t);
-
-    const res1 = await deliverAuthed(t, messageNewInboundReply);
-    const res2 = await deliverAuthed(t, messageNewInboundReply);
-    const res3 = await deliverAuthed(t, messageNewInboundReply);
-    expect([res1.status, res2.status, res3.status]).toEqual([202, 200, 200]);
-    await t.finishAllScheduledFunctions(vi.runAllTimers);
-
-    const receipts = await t.run((ctx) => ctx.db.query("webhookReceipts").collect());
-    expect(receipts).toHaveLength(1);
-
-    const messages = await t.run((ctx) =>
-      ctx.db
-        .query("messages")
-        .withIndex("by_messageId", (q) => q.eq("messageId", "msg-inbound-1"))
-        .collect(),
-    );
-    expect(messages).toHaveLength(1); // one state change, not three
-
-    const runs = await t.run((ctx) => ctx.db.query("runs").collect());
-    const duplicateRuns = runs.filter((run) => run.stages[0]?.stops[0]?.reason === "events:duplicate");
-    expect(duplicateRuns).toHaveLength(2);
-    assertLedgerLaw(runs);
-  });
-});
-
-// ===========================================================================
-// J. message_new_outbound_ours.json — record-before-webhook resolves "ours"
-//    against a dedicated fixture (E already proves the same law by reseeding
-//    message_new_outbound_unmatched's state; this is the fixture the unit
-//    spec names for it, with the enrollment's m1MessageId matching by
-//    construction rather than by reuse).
-// ===========================================================================
-
-describe("J. record-before-webhook against a dedicated 'ours' fixture", () => {
-  test("enrollment seeded with m1MessageId === 'msg-m1-ours' -> source ours", async () => {
-    const t = newT();
-    const seatId = await seedSeat(t);
-    const chatId = "chat-1";
-    const enrollmentId = await t.run((ctx) =>
-      ctx.db.insert(
-        "enrollments",
-        enrollmentDoc(seatId, { chatId, state: "m1_sent", m1MessageId: "msg-m1-ours" }),
-      ),
-    );
-    await t.run((ctx) =>
-      ctx.db.insert(
-        "outbox",
-        outboxDoc(seatId, { state: "sent", sendingAt: FIXED_NOW - 30_000, sentAt: FIXED_NOW - 20_000, providerId: "msg-m1-ours" }),
-      ),
-    );
-    await t.run((ctx) => ctx.db.insert("messages", priorMessageDoc(seatId, chatId, enrollmentId)));
-
-    const res = await deliverAuthed(t, messageNewOutboundOurs);
-    expect(res.status).toBe(202);
-    await t.finishAllScheduledFunctions(vi.runAllTimers);
-
-    const messages = await t.run((ctx) =>
-      ctx.db
-        .query("messages")
-        .withIndex("by_messageId", (q) => q.eq("messageId", "msg-m1-ours"))
-        .collect(),
-    );
-    expect(messages).toHaveLength(1);
-    expect(messages[0].source).toBe("ours");
-
-    const enrollmentAfter = await t.run((ctx) => ctx.db.get("enrollments", enrollmentId));
-    expect(enrollmentAfter?.state).toBe("m1_sent");
-    expect(enrollmentAfter?.terminalOutcome).toBeUndefined();
-    expect(enrollmentAfter?.stopReason).toBeUndefined();
-  });
-});
-
-// ===========================================================================
-// K. message_new_v1_aliases.json — the v1 spelling and the is_sender
-//    fallback (account_info.user_id vs sender.attendee_provider_id).
-// ===========================================================================
-
-describe("K. v1 alias narrowing and the is_sender fallback", () => {
-  test("message_id/chat_id/message/sender.attendee_provider_id/account_info.user_id all narrow correctly", async () => {
-    const t = newT();
-    await seedSeat(t);
-
-    const res = await deliverAuthed(t, messageNewV1Aliases);
-    expect(res.status).toBe(202);
-    await t.finishAllScheduledFunctions(vi.runAllTimers);
-
-    const messages = await t.run((ctx) =>
-      ctx.db
-        .query("messages")
-        .withIndex("by_messageId", (q) => q.eq("messageId", "msg-v1-alias-0001"))
-        .collect(),
-    );
-    expect(messages).toHaveLength(1);
-    const message = messages[0];
-    expect(message.chatId).toBe("chat-v1-alias-0001");
-    expect(message.text).toBe("v1-spelling body text");
-    // account_info.user_id === sender.attendee_provider_id in this fixture:
-    // the documented v1 fallback must compute is_sender true from that
-    // comparison alone, since the payload carries no boolean is_sender.
-    expect(message.isSender).toBe(true);
-    // No message_type in the v1 payload -> "UNKNOWN", which is why this
-    // does not fall into the INVITATION-echo branch despite is_sender true.
-    expect(message.messageType).toBe("UNKNOWN");
-    expect(message.source).toBe("unresolved");
-    // This IS the concrete failure case from the providerId finding:
-    // account_info.user_id === sender.attendee_provider_id === the SEAT's
-    // own id, so isSender resolves true — providerId must be absent, never
-    // the seat's own id (which would join to, and poison detection for,
-    // every enrollment on this seat).
-    expect(message.providerId).toBeUndefined();
-  });
-});
-
-// ===========================================================================
-// L. message_new_no_message_type.json — messageType stored as "UNKNOWN" and
-//    NOT treated as an invitation echo.
-// ===========================================================================
-
-describe("L. a v2 Message with no message_type field", () => {
-  test("messageType stored as UNKNOWN; is_sender true does not make it an invitation echo", async () => {
-    const t = newT();
-    await seedSeat(t);
-
-    const res = await deliverAuthed(t, messageNewNoMessageType);
-    expect(res.status).toBe(202);
-    await t.finishAllScheduledFunctions(vi.runAllTimers);
-
-    const messages = await t.run((ctx) =>
-      ctx.db
-        .query("messages")
-        .withIndex("by_messageId", (q) => q.eq("messageId", "msg-no-message-type-0001"))
-        .collect(),
-    );
-    expect(messages).toHaveLength(1);
-    expect(messages[0].messageType).toBe("UNKNOWN");
-    // Not the INVITATION-echo branch: "ours" here would only be earned by
-    // matching an enrollment's m1/m2/m3 message id, which none does.
-    expect(messages[0].source).not.toBe("ours");
-    expect(messages[0].source).toBe("unresolved");
-    expect(messages[0].providerId).toBeUndefined(); // is_sender true — never the join key
-  });
-});
-
-// ===========================================================================
-// M. account_status_disconnected.json — the STICKY halt (never a
-//    reversible control.seatPause; the seat's own governState/haltedAt/
-//    haltedReason are the durable record, not a control-table pause).
-// ===========================================================================
-
-describe("M. account.status.disconnected halts the seat", () => {
-  test("unipileStatus -> disconnected, governState -> halted, no control row, seats.paused untouched", async () => {
-    const t = newT();
-    const seatId = await seedSeat(t, { unipileStatus: "running", governState: "active", paused: false });
-
-    const res = await deliverAuthed(t, accountStatusDisconnected);
-    expect(res.status).toBe(202);
-    await t.finishAllScheduledFunctions(vi.runAllTimers);
-
-    const seat = await t.run((ctx) => ctx.db.get("seats", seatId));
-    expect(seat?.unipileStatus).toBe("disconnected");
-    expect(seat?.governState).toBe("halted");
-    expect(seat?.haltedReason).toBe("halt:unipile_status");
-    expect(seat?.haltedAt).toBeDefined();
-    // The operator/kill-switch axis is a different mechanism this webhook
-    // must never touch.
-    expect(seat?.paused).toBe(false);
-
-    const controlRow = await t.run((ctx) =>
-      ctx.db
-        .query("control")
-        .withIndex("by_scope", (q) => q.eq("scope", "seat-1"))
-        .unique(),
-    );
-    expect(controlRow).toBeNull(); // this file never calls control.seatPause
-  });
-});
-
-// ===========================================================================
-// N. account_status_errored_proxy.json — an ENGINE pause (governState
-//    "paused", pauseReason "unipile:errored") — auto-recoverable, and the
-//    errored reason preserved in the receipt's raw.
-// ===========================================================================
-
-describe("N. account.status.errored (proxy) engine-pauses the seat and preserves the reason", () => {
-  test("unipileStatus -> errored, governState -> paused with an auto-recoverable reason, no control row", async () => {
-    const t = newT();
-    const seatId = await seedSeat(t, { unipileStatus: "running", governState: "active", paused: false });
-
-    const res = await deliverAuthed(t, accountStatusErroredProxy);
-    expect(res.status).toBe(202);
-    await t.finishAllScheduledFunctions(vi.runAllTimers);
-
-    const seat = await t.run((ctx) => ctx.db.get("seats", seatId));
-    expect(seat?.unipileStatus).toBe("errored");
-    expect(seat?.governState).toBe("paused");
-    expect(seat?.pauseReason).toBe("unipile:errored");
-    expect(seat?.paused).toBe(false); // the kill switch, untouched
-
-    const controlRow = await t.run((ctx) =>
-      ctx.db
-        .query("control")
-        .withIndex("by_scope", (q) => q.eq("scope", "seat-1"))
-        .unique(),
-    );
-    expect(controlRow).toBeNull(); // this file never calls control.seatPause
-
-    const receipt = await t.run((ctx) =>
-      ctx.db
-        .query("webhookReceipts")
-        .withIndex("by_eventId", (q) => q.eq("eventId", "evt-account-status-errored-0001"))
-        .unique(),
-    );
-    const storedPayload = (JSON.parse(receipt!.raw) as { payload: { reason: string } }).payload;
-    expect(storedPayload.reason).toBe("proxy");
-  });
-});
-
-// ===========================================================================
-// O. account_status_running.json — auto-recovers an ENGINE pause, but
-//    never an operator/control kill-switch pause (seats.paused).
-// ===========================================================================
-
-describe("O. account.status.running auto-recovers an engine pause but never a kill switch", () => {
-  test("a prior ENGINE pause (unipile:errored, seats.paused false) is auto-recovered", async () => {
-    const t = newT();
-    const seatId = await seedSeat(t, {
-      unipileStatus: "errored",
-      governState: "paused",
-      pauseReason: "unipile:errored",
-      paused: false,
-    });
-
-    const res = await deliverAuthed(t, accountStatusRunning);
-    expect(res.status).toBe(202);
-    await t.finishAllScheduledFunctions(vi.runAllTimers);
-
-    const seat = await t.run((ctx) => ctx.db.get("seats", seatId));
-    expect(seat?.unipileStatus).toBe("running");
-    expect(seat?.governState).toBe("ramping"); // recovered
-    expect(seat?.pauseReason).toBeUndefined();
-  });
-
-  test("a prior OPERATOR kill-switch pause (control.seatPause) survives untouched", async () => {
-    const t = newT();
-    const seatId = await seedSeat(t, {
-      unipileStatus: "errored",
-      governState: "active",
-      paused: true,
-      pauseReason: "webhook:account.status.errored",
-    });
-    await t.run((ctx) =>
-      ctx.db.insert("control", {
-        scope: "seat-1",
-        paused: true,
-        dryRun: false,
-        maxActionsPerTick: 1,
-        engagedBy: "webhook",
-        engagedAt: FIXED_NOW - 60_000,
-        reason: "webhook:account.status.errored",
-        updatedAt: FIXED_NOW - 60_000,
-      }),
-    );
-
-    const res = await deliverAuthed(t, accountStatusRunning);
-    expect(res.status).toBe(202);
-    await t.finishAllScheduledFunctions(vi.runAllTimers);
-
-    const seat = await t.run((ctx) => ctx.db.get("seats", seatId));
-    expect(seat?.unipileStatus).toBe("running");
-    expect(seat?.paused).toBe(true); // still paused — never the engine's to clear
-    expect(seat?.pauseReason).toBe("webhook:account.status.errored");
-
-    const controlRow = await t.run((ctx) =>
-      ctx.db
-        .query("control")
-        .withIndex("by_scope", (q) => q.eq("scope", "seat-1"))
-        .unique(),
-    );
-    expect(controlRow?.paused).toBe(true); // untouched by this webhook
-  });
-});
-
-// ===========================================================================
-// O2. Out-of-order delivery through the real HTTP path (finding: the
-//    envelope's own created_at, discarded by parseEnvelope, must gate a
-//    stale account.status.* write). A delayed "disconnected" retry
-//    (Unipile retries a failed delivery at +2s/+12s) arriving AFTER a
-//    "running" that already cleared it must not resurrect the halt.
-// ===========================================================================
-
-describe("O2. a stale out-of-order account.status delivery does not clobber a fresher one", () => {
-  test("disconnected (created_at earlier) delivered after running is a no-op", async () => {
-    const t = newT();
-    const seatId = await seedSeat(t, { unipileStatus: "errored", governState: "active", paused: false });
-
-    // "running" lands first (its own created_at is LATER than
-    // disconnected's, matching what the fixtures encode).
-    const runningRes = await deliverAuthed(t, accountStatusRunning);
-    expect(runningRes.status).toBe(202);
-    await t.finishAllScheduledFunctions(vi.runAllTimers);
-
-    const afterRunning = await t.run((ctx) => ctx.db.get("seats", seatId));
-    expect(afterRunning?.unipileStatus).toBe("running");
-    expect(afterRunning?.healthCheckedAt).toBeDefined();
-
-    // The delayed retry of an EARLIER "disconnected" now arrives.
-    const disconnectedRes = await deliverAuthed(t, accountStatusDisconnected);
-    expect(disconnectedRes.status).toBe(202);
-    await t.finishAllScheduledFunctions(vi.runAllTimers);
-
-    const receipt = await t.run((ctx) =>
-      ctx.db
-        .query("webhookReceipts")
-        .withIndex("by_eventId", (q) => q.eq("eventId", "evt-account-status-disconnected-0001"))
-        .unique(),
-    );
-    expect(receipt?.outcome).toBe("stale_status");
-
-    const finalSeat = await t.run((ctx) => ctx.db.get("seats", seatId));
-    expect(finalSeat?.unipileStatus).toBe("running"); // the stale retry never applied
-    expect(finalSeat?.governState).toBe("active"); // never halted by the stale retry
-  });
-});
-
-// ===========================================================================
-// P. account_locked.json — isLocked = true with no pause (the governor's
-//    govern:seat_locked is the stop, not a webhook-driven pause).
-// ===========================================================================
-
-describe("P. account.locked sets isLocked with no pause", () => {
-  test("isLocked -> true; no control row written; paused untouched", async () => {
-    const t = newT();
-    const seatId = await seedSeat(t, { isLocked: false, paused: false });
-
-    const res = await deliverAuthed(t, accountLocked);
-    expect(res.status).toBe(202);
-    await t.finishAllScheduledFunctions(vi.runAllTimers);
-
-    const seat = await t.run((ctx) => ctx.db.get("seats", seatId));
-    expect(seat?.isLocked).toBe(true);
-    expect(seat?.paused).toBe(false);
-
-    const controlRows = await t.run((ctx) => ctx.db.query("control").collect());
-    expect(controlRows).toHaveLength(0);
-  });
-});
-
-// ===========================================================================
-// Q. account_unlocked.json — isLocked = false, asserted NOT to be a
-//    kill-switch clear (a prior seatPause survives).
-// ===========================================================================
-
-describe("Q. account.unlocked is not a kill-switch clear", () => {
-  test("isLocked -> false, but a prior pause (a human kill switch) survives", async () => {
-    const t = newT();
-    const seatId = await seedSeat(t, { isLocked: true, paused: true, pauseReason: "human:kill_switch" });
-
-    const res = await deliverAuthed(t, accountUnlocked);
-    expect(res.status).toBe(202);
-    await t.finishAllScheduledFunctions(vi.runAllTimers);
-
-    const seat = await t.run((ctx) => ctx.db.get("seats", seatId));
-    expect(seat?.isLocked).toBe(false);
-    expect(seat?.paused).toBe(true); // NOT cleared by this event
-    expect(seat?.pauseReason).toBe("human:kill_switch");
-  });
-});
-
-// ===========================================================================
-// R. unknown_account.json — events:unknown_account, receipt kept, nothing
-//    else written.
+// R. v1_new_relation_unknown_account.json — events:unknown_account, receipt
+//    kept, nothing else written.
 // ===========================================================================
 
 describe("R. an account_id matching no seat", () => {
   test("stops events:unknown_account; the receipt is kept; no seat, no message is written", async () => {
     const t = newT();
-    const seatId = await seedSeat(t); // seeded seat is "acc-1", the fixture is "acc-nobody"
-    const seatBefore = await t.run((ctx) => ctx.db.get("seats", seatId));
+    const { seatId, seatBefore } = await seedSeatWithSnapshot(t); // seeded seat is "acc-1", the fixture is "acc-nobody"
 
-    const res = await deliverAuthed(t, unknownAccount);
-    expect(res.status).toBe(202); // still 2xx: a redelivery must still dedupe
+    await expectAck(await deliverAuthed(t, v1NewRelationUnknownAccount), "fresh"); // a redelivery must still dedupe
     await t.finishAllScheduledFunctions(vi.runAllTimers);
 
     const receipts = await t.run((ctx) => ctx.db.query("webhookReceipts").collect());
     expect(receipts).toHaveLength(1);
+    expect(receipts[0].eventId).toBe("new_relation:acc-nobody:ACoAAtestUnknownAccount01");
     expect(receipts[0].outcome).toBe("unknown_account");
     expect(receipts[0].processedAt).toBeDefined(); // kept, so a redelivery still dedupes
 
@@ -1280,82 +961,205 @@ describe("R. an account_id matching no seat", () => {
 });
 
 // ===========================================================================
-// S. unhandled_type.json — a real member of the 39-value v2 enum we do not
-//    subscribe to. outcome "ignored_unhandled_type", counted as PASSED, no
-//    stop, no write.
+// W. WPU15 — the v1 envelope: the parser, the derived dedupe key, and the
+//    closed "ignored" outcomes.
 // ===========================================================================
 
-describe("S. an unhandled but valid v2 event type", () => {
-  test("message.reaction.new: outcome ignored_unhandled_type, PASSED (no stop), nothing written", async () => {
+describe("W. the v1 envelope (WPU15)", () => {
+  // -------------------------------------------------------------------------
+  // The rule, pinned as a pure function (no database).
+  // -------------------------------------------------------------------------
+
+  test("the handled events and the closed ignored reasons are exactly these", () => {
+    expect(Object.keys(V1_HANDLED_EVENTS).sort()).toEqual(["message_received", "new_relation"]);
+    expect(V1_HANDLED_EVENTS.message_received).toEqual({ type: "message.new", naturalIdField: "message_id" });
+    expect(V1_HANDLED_EVENTS.new_relation).toEqual({ type: "relation.new", naturalIdField: "user_provider_id" });
+    expect([...IGNORED_REASONS]).toEqual([
+      "too_large",
+      "unparseable",
+      "unrecognised_envelope",
+      "unhandled_event",
+      "missing_fields",
+    ]);
+  });
+
+  test("dedupeKey is <event>:<account_id>:<natural id>, and deterministic", () => {
+    expect(dedupeKey("new_relation", "acc-1", "ACoAAtestRelation0001")).toBe(NEW_RELATION_KEY);
+    expect(dedupeKey("message_received", "acc-1", "msg-v1-inbound-0001")).toBe(INBOUND_KEY);
+    expect(dedupeKey("message_received", "acc-1", "x")).toBe(dedupeKey("message_received", "acc-1", "x"));
+    // The account is part of the key: one person, two seats, two keys.
+    expect(dedupeKey("new_relation", "acc-1", "p")).not.toBe(dedupeKey("new_relation", "acc-2", "p"));
+    // The event name is part of the key: one message id, two events, two keys.
+    expect(dedupeKey("message_received", "acc-1", "m")).not.toBe(dedupeKey("message_reaction", "acc-1", "m"));
+  });
+
+  test.each([
+    ["v1_message_received_inbound", v1MessageReceivedInbound, INBOUND_KEY, "message.new"],
+    ["v1_message_received_outbound", v1MessageReceivedOutbound, OUTBOUND_KEY, "message.new"],
+    ["v1_new_relation", v1NewRelation, NEW_RELATION_KEY, "relation.new"],
+  ])("parseEnvelope(%s) -> the derived key and the internal type", (_label, fixture, key, type) => {
+    const result = parseEnvelope(JSON.parse(fixture));
+    expect(result).toEqual({
+      ok: true,
+      envelope: { eventId: key, event: key.split(":")[0], type, accountId: "acc-1" },
+    });
+  });
+
+  test.each([
+    ["null", null, "unparseable", null],
+    ["an array", [1, 2], "unparseable", null],
+    ["a string", "message_received", "unparseable", null],
+    ["an empty object", {}, "unrecognised_envelope", null],
+    ["a v1 AccountStatus body", { AccountStatus: { account_id: "acc-1", message: "OK" } }, "unrecognised_envelope", null],
+    ["an empty event", { event: "", account_id: "acc-1" }, "unrecognised_envelope", null],
+    ["a documented but unhandled v1 event", { event: "message_read", account_id: "acc-1", message_id: "m" }, "unhandled_event", "message_read"],
+    ["an undocumented event", { event: "some_future_event", account_id: "acc-1" }, "unhandled_event", "some_future_event"],
+    ["an inherited property name as event", { event: "toString", account_id: "acc-1" }, "unhandled_event", "toString"],
+    ["new_relation with a numeric account_id", { event: "new_relation", account_id: 1, user_provider_id: "p" }, "missing_fields", "new_relation"],
+    ["message_received with no message_id", { event: "message_received", account_id: "acc-1" }, "missing_fields", "message_received"],
+  ] as const)("parseEnvelope(%s) -> ignored:%s", (_label, input, reason, event) => {
+    expect(parseEnvelope(input)).toEqual({ ok: false, reason, event });
+  });
+
+  test("every v1 fixture names the Unipile v1 page it was inferred from", () => {
+    const v1Fixtures = [
+      v1MessageReceivedInbound,
+      v1MessageReceivedOutbound,
+      v1MessageReaction,
+      v1NewRelation,
+      v1NewRelationUnknownAccount,
+      v1AccountStatusCredentials,
+    ];
+    for (const fixture of v1Fixtures) {
+      const body = JSON.parse(fixture) as { _inferred_from?: unknown };
+      expect(typeof body._inferred_from).toBe("string");
+      expect(body._inferred_from as string).toMatch(/^https:\/\/developer\.unipile\.com\/docs\//);
+    }
+  });
+
+  // -------------------------------------------------------------------------
+  // The dedupe key holds across a real redelivery.
+  // -------------------------------------------------------------------------
+
+  test.each([
+    ["new_relation", v1NewRelation, NEW_RELATION_KEY],
+    ["message_received", v1MessageReceivedInbound, INBOUND_KEY],
+  ])("a %s redelivered with different bytes (re-serialised, keys reordered) still dedupes on the derived key", async (_label, fixture, key) => {
     const t = newT();
     await seedSeat(t);
 
-    const res = await deliverAuthed(t, unhandledType);
-    expect(res.status).toBe(202);
-    await t.finishAllScheduledFunctions(vi.runAllTimers);
+    await expectAck(await deliverAuthed(t, fixture), "fresh");
+
+    // Same event, different bytes: compact, keys in reverse order. A key
+    // derived from a hash of the raw bytes would mint a second receipt here.
+    const body = JSON.parse(fixture) as Record<string, unknown>;
+    const reordered = JSON.stringify(Object.fromEntries(Object.entries(body).reverse()));
+    expect(reordered).not.toBe(fixture);
+    await expectAck(await deliverAuthed(t, reordered), "duplicate");
 
     const receipts = await t.run((ctx) => ctx.db.query("webhookReceipts").collect());
     expect(receipts).toHaveLength(1);
-    expect(receipts[0].outcome).toBe("ignored_unhandled_type");
-
-    const messages = await t.run((ctx) => ctx.db.query("messages").collect());
-    expect(messages).toHaveLength(0);
-
-    const runs = await t.run((ctx) => ctx.db.query("runs").collect());
-    expect(runs).toHaveLength(1);
-    expect(runs[0].stages[0]?.passed).toBe(1);
-    expect(runs[0].stages[0]?.stops).toHaveLength(0); // PASSED, not stopped
-    assertLedgerLaw(runs);
+    expect(receipts[0].eventId).toBe(key);
+    expect(receipts[0].raw).toBe(fixture); // the first delivery's bytes, never overwritten
   });
-});
 
-// ===========================================================================
-// T. malformed_envelope.json — valid JSON, an object, but no `id`. 400 and
-//    nothing written.
-// ===========================================================================
-
-describe("T. a valid-JSON envelope missing id", () => {
-  test("returns 400 and writes nothing", async () => {
+  test("the same person accepting two seats is two receipts, not a false duplicate", async () => {
     const t = newT();
-    const seatId = await seedSeat(t);
-    const seatBefore = await t.run((ctx) => ctx.db.get("seats", seatId));
+    await seedSeat(t);
+    await seedSeat(t, { seatId: "seat-2", unipileAccountId: "acc-2" });
 
-    const res = await deliverAuthed(t, malformedEnvelope);
-    expect(res.status).toBe(400);
+    await expectAck(await deliverAuthed(t, v1NewRelation), "fresh");
+    await expectAck(await deliverAuthed(t, mutate(v1NewRelation, "account_id", "acc-2")), "fresh");
+
+    const receipts = await t.run((ctx) => ctx.db.query("webhookReceipts").collect());
+    expect(receipts.map((r) => r.eventId).sort()).toEqual([
+      NEW_RELATION_KEY,
+      "new_relation:acc-2:ACoAAtestRelation0001",
+    ]);
+  });
+
+  // -------------------------------------------------------------------------
+  // Authenticated, but not ours to process: 200 with a closed reason, never
+  // 400, nothing written.
+  // -------------------------------------------------------------------------
+
+  test("an undocumented event name is 200 ignored:unhandled_event and writes nothing", async () => {
+    const t = newT();
+    const { seatId, seatBefore } = await seedSeatWithSnapshot(t);
+    const raw = mutate(v1MessageReceivedInbound, "event", "some_future_event");
+    await expectAck(await deliverAuthed(t, raw), "ignored:unhandled_event");
     await expectNoWebhookState(t, seatId, seatBefore);
   });
+
+  test("a documented v1 messaging event we do not process (message_reaction) is 200 ignored:unhandled_event and writes nothing", async () => {
+    const t = newT();
+    const { seatId, seatBefore } = await seedSeatWithSnapshot(t);
+    await expectAck(await deliverAuthed(t, v1MessageReaction), "ignored:unhandled_event");
+    await expectNoWebhookState(t, seatId, seatBefore);
+  });
+
+  test("a v1 account_status body ({AccountStatus: ...}, a source we do not register) is 200 ignored:unrecognised_envelope and writes nothing", async () => {
+    const t = newT();
+    const { seatId, seatBefore } = await seedSeatWithSnapshot(t);
+    await expectAck(await deliverAuthed(t, v1AccountStatusCredentials), "ignored:unrecognised_envelope");
+    await expectNoWebhookState(t, seatId, seatBefore);
+  });
+
+  // The pre-WPU15 corpus: every v2-shaped Event Object the old parser
+  // accepted. None carries `event`, so each is now ignored — the proof that
+  // the v2 shape no longer reaches events:process at all.
+  describe.each([
+    ["relation_new.json", relationNew],
+    ["message_new_outbound_unmatched.json", messageNewOutboundUnmatched],
+    ["message_new_invitation_echo.json", messageNewInvitationEcho],
+    ["message_new_inbound_reply.json", messageNewInboundReply],
+    ["message_new_outbound_ours.json", messageNewOutboundOurs],
+    ["message_new_v1_aliases.json", messageNewV1Aliases],
+    ["message_new_no_message_type.json", messageNewNoMessageType],
+    ["account_status_disconnected.json", accountStatusDisconnected],
+    ["account_status_errored_proxy.json", accountStatusErroredProxy],
+    ["account_status_running.json", accountStatusRunning],
+    ["account_locked.json", accountLocked],
+    ["account_unlocked.json", accountUnlocked],
+    ["unknown_account.json", unknownAccount],
+    ["unhandled_type.json", unhandledType],
+    ["malformed_envelope.json", malformedEnvelope],
+  ])("legacy v2 Event Object %s", (_label, fixture) => {
+    test("is 200 ignored:unrecognised_envelope and writes nothing", async () => {
+      const t = newT();
+      const { seatId, seatBefore } = await seedSeatWithSnapshot(t);
+      await expectAck(await deliverAuthed(t, fixture), "ignored:unrecognised_envelope");
+      await expectNoWebhookState(t, seatId, seatBefore);
+    });
+  });
 });
 
 // ===========================================================================
-// U. not_json.txt — plain text, not JSON. The 400 from the JSON.parse catch.
+// U. not_json.txt — plain text, not JSON.
 // ===========================================================================
 
 describe("U. a plain-text, non-JSON body", () => {
-  test("correctly authenticated, returns 400 and writes nothing", async () => {
+  test("correctly authenticated, is 200 ignored:unparseable and writes nothing", async () => {
     const t = newT();
-    const seatId = await seedSeat(t);
-    const seatBefore = await t.run((ctx) => ctx.db.get("seats", seatId));
-
-    const res = await deliverAuthed(t, notJsonTxt);
-    expect(res.status).toBe(400);
+    const { seatId, seatBefore } = await seedSeatWithSnapshot(t);
+    await expectAck(await deliverAuthed(t, notJsonTxt), "ignored:unparseable");
     await expectNoWebhookState(t, seatId, seatBefore);
   });
 });
 
 // ===========================================================================
-// V. oversize_body.json — a body over MAX_RAW_BYTES. The pre-crypto 400: no
-// header is needed to reach it, because the size gate runs first.
+// V. oversize_body.json — a body over MAX_RAW_BYTES.
 // ===========================================================================
 
 describe("V. a body over MAX_RAW_BYTES", () => {
-  test("returns 400 before any crypto runs, and writes nothing", async () => {
+  test("without the secret it is 401; with it, 200 ignored:too_large; nothing written either way", async () => {
     const t = newT();
-    const seatId = await seedSeat(t);
-    const seatBefore = await t.run((ctx) => ctx.db.get("seats", seatId));
+    const { seatId, seatBefore } = await seedSeatWithSnapshot(t);
 
     expect(new TextEncoder().encode(oversizeBody).byteLength).toBeGreaterThan(MAX_RAW_BYTES);
-    const res = await t.fetch(WEBHOOK_PATH, { method: "POST", body: oversizeBody });
-    expect(res.status).toBe(400);
+    const unauthenticated = await t.fetch(WEBHOOK_PATH, { method: "POST", body: oversizeBody });
+    expect(unauthenticated.status).toBe(401);
+    await expectAck(await deliverAuthed(t, oversizeBody), "ignored:too_large");
     await expectNoWebhookState(t, seatId, seatBefore);
   });
 });
