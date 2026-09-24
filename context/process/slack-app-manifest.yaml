@@ -1,0 +1,20 @@
+display_information:
+  name: Nairon AI Agent
+  description: Nairon internal automations (alerts, reports, CRM pings)
+features:
+  bot_user:
+    display_name: Nairon AI Agent
+    always_online: true
+oauth_config:
+  scopes:
+    bot:
+      - chat:write
+      - chat:write.public
+      - im:write
+      - users:read
+      - users:read.email
+      - channels:read
+      - files:write
+settings:
+  socket_mode_enabled: false
+  token_rotation_enabled: false
