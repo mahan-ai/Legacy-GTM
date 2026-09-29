@@ -1,0 +1,118 @@
+{
+ "queries": {
+  "dbltest.com.dbl.spamhaus.org A": {
+   "ok": true,
+   "lines": [
+    "127.0.1.2"
+   ]
+  },
+  "test.surbl.org.multi.surbl.org A": {
+   "ok": true,
+   "lines": [
+    "127.0.0.254"
+   ]
+  },
+  "naironalpha.com MX": {
+   "ok": true,
+   "lines": [
+    "1 smtp.google.com."
+   ]
+  },
+  "naironalpha.com TXT": {
+   "ok": true,
+   "lines": [
+    "\"google-site-verification=abc\"",
+    "\"v=spf1 include:_spf.google.com ~all\""
+   ]
+  },
+  "google._domainkey.naironalpha.com TXT": {
+   "ok": true,
+   "lines": [
+    "\"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApPeUDndDIwJ+3pf+z8856qa3of/aopLjvGO4rW9cOlNYglklXcsj1uqhdYN+XujooTe/lKF5gmyytkKbm+t8iBGlGt7fH34CHoVFrHuaGi4m06UQufU4Zza+bG+qKxhNOqJ8pf+OOWivHOupbvN6A2lFHImq+eZEZuFWl+LFgiSEKcnmqGJpLWUyyntgPcEPS\" \"eB0DAXi778u+VeuNtWMs72mlDpZtGPFJuyxbNH2TxE9jAHUSHIinOhaKOW+92F4xH8DkGN/Oppt4qmQLjt+kmn6LVsX7c8N4XEOfdE9EWkfdYZfeabhpGePbMCG93N23pf4cwAHym3RQZwkzpwM2wIDAQAB\""
+   ]
+  },
+  "_dmarc.naironalpha.com TXT": {
+   "ok": true,
+   "lines": [
+    "\"v=DMARC1; p=none; rua=mailto:dmarcrua@naironalpha.com\""
+   ]
+  },
+  "naironalpha.com NS": {
+   "ok": true,
+   "lines": [
+    "langston.ns.cloudflare.com.",
+    "carlane.ns.cloudflare.com."
+   ]
+  },
+  "naironbeta.com MX": {
+   "ok": true,
+   "lines": [
+    "0 naironbeta-com.mail.protection.outlook.com."
+   ]
+  },
+  "naironbeta.com TXT": {
+   "ok": true,
+   "lines": [
+    "\"MS=ms14698610\"",
+    "\"v=spf1 include:spf.protection.outlook.com -all\""
+   ]
+  },
+  "selector1._domainkey.naironbeta.com CNAME": {
+   "ok": true,
+   "lines": [
+    "selector1-naironbeta-com._domainkey.tenant.n-v1.dkim.mail.microsoft."
+   ]
+  },
+  "selector2._domainkey.naironbeta.com CNAME": {
+   "ok": true,
+   "lines": [
+    "selector2-naironbeta-com._domainkey.tenant.n-v1.dkim.mail.microsoft."
+   ]
+  },
+  "_dmarc.naironbeta.com TXT": {
+   "ok": true,
+   "lines": [
+    "\"v=DMARC1; p=none; pct=100; rua=mailto:dmarcrua@naironbeta.com; aspf=s; adkim=s\""
+   ]
+  },
+  "naironbeta.com NS": {
+   "ok": true,
+   "lines": [
+    "langston.ns.cloudflare.com.",
+    "carlane.ns.cloudflare.com."
+   ]
+  },
+  "naironai.com MX": {
+   "ok": true,
+   "lines": [
+    "1 aspmx.l.google.com.",
+    "5 alt1.aspmx.l.google.com."
+   ]
+  },
+  "naironai.com TXT": {
+   "ok": true,
+   "lines": [
+    "\"google-site-verification=xyz\"",
+    "\"v=spf1 include:_spf.google.com ~all\""
+   ]
+  },
+  "_dmarc.naironai.com TXT": {
+   "ok": true,
+   "lines": [
+    "\"v=DMARC1; p=none; rua=mailto:crm@naironai.com; fo=1\""
+   ]
+  }
+ },
+ "https": {
+  "naironalpha.com": {
+   "ok": true,
+   "status": 301,
+   "location": "https://naironai.com/"
+  },
+  "naironbeta.com": {
+   "ok": true,
+   "status": 301,
+   "location": "https://naironai.com/"
+  }
+ }
+}

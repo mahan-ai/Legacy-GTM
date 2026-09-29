@@ -1,0 +1,862 @@
+{
+ "list_inboxes": {
+  "1": {
+   "error": false,
+   "message": "Inboxes retrieved successfully",
+   "data": {
+    "inboxes": [
+     {
+      "mailbox_uid": "uid-g1",
+      "name": "Luka Eric",
+      "email_address": "luka@naironalpha.com",
+      "platform": "GOOGLE",
+      "tags": []
+     },
+     {
+      "mailbox_uid": "uid-g2",
+      "name": "Luka Eric",
+      "email_address": "eric@naironalpha.com",
+      "platform": "GOOGLE",
+      "tags": []
+     }
+    ],
+    "pagination": {
+     "page": 1,
+     "limit": 50,
+     "total": 4,
+     "pages": 2
+    }
+   }
+  },
+  "2": {
+   "error": false,
+   "message": "Inboxes retrieved successfully",
+   "data": {
+    "inboxes": [
+     {
+      "mailbox_uid": "uid-m1",
+      "name": "Luka Eric",
+      "email_address": "luka@naironbeta.com",
+      "platform": "MICROSOFT",
+      "tags": []
+     },
+     {
+      "mailbox_uid": "uid-m2",
+      "name": "Luka Eric",
+      "email_address": "eric@naironbeta.com",
+      "platform": "MICROSOFT",
+      "tags": []
+     }
+    ],
+    "pagination": {
+     "page": 2,
+     "limit": 50,
+     "total": 4,
+     "pages": 2
+    }
+   }
+  }
+ },
+ "get_mailboxes_health": {
+  "1": {
+   "success": true,
+   "data": [
+    {
+     "mailbox_id": "uid-g1",
+     "status": "healthy",
+     "total_7d": 200,
+     "sent_7d": 140,
+     "received_7d": 50,
+     "reply_7d": 20,
+     "bounce_7d": 7,
+     "reply_rate_percent": 14.2,
+     "bounce_rate_percent": 5.0,
+     "last_event_at": "2026-09-29T07:18:32Z",
+     "sent_non_warmup_7d": 0
+    },
+    {
+     "mailbox_id": "uid-g2",
+     "status": "healthy",
+     "total_7d": 200,
+     "sent_7d": 140,
+     "received_7d": 50,
+     "reply_7d": 20,
+     "bounce_7d": 14,
+     "reply_rate_percent": 14.2,
+     "bounce_rate_percent": 10.0,
+     "last_event_at": "2026-09-29T07:18:32Z",
+     "sent_non_warmup_7d": 0
+    },
+    {
+     "mailbox_id": "uid-m1",
+     "status": "healthy",
+     "total_7d": 200,
+     "sent_7d": 140,
+     "received_7d": 50,
+     "reply_7d": 20,
+     "bounce_7d": 1,
+     "reply_rate_percent": 14.2,
+     "bounce_rate_percent": 0.7,
+     "last_event_at": "2026-09-29T07:18:32Z",
+     "sent_non_warmup_7d": 0
+    },
+    {
+     "mailbox_id": "uid-m2",
+     "status": "warning",
+     "total_7d": 200,
+     "sent_7d": 140,
+     "received_7d": 50,
+     "reply_7d": 20,
+     "bounce_7d": 1,
+     "reply_rate_percent": 14.2,
+     "bounce_rate_percent": 0.7,
+     "last_event_at": "2026-09-29T07:18:32Z",
+     "sent_non_warmup_7d": 0
+    }
+   ]
+  }
+ },
+ "trends": {
+  "uid-g1": {
+   "success": true,
+   "data": [
+    {
+     "bucket": "2026-09-21",
+     "total": 0,
+     "sent": 0,
+     "received": 0,
+     "reply": 0,
+     "auto_reply": 0,
+     "bounce_hard": 40,
+     "bounce_soft": 0,
+     "warmup_sent": 20,
+     "warmup_received": 8
+    },
+    {
+     "bucket": "2026-09-22",
+     "total": 0,
+     "sent": 0,
+     "received": 0,
+     "reply": 0,
+     "auto_reply": 0,
+     "bounce_hard": 1,
+     "bounce_soft": 0,
+     "warmup_sent": 20,
+     "warmup_received": 8
+    },
+    {
+     "bucket": "2026-09-23",
+     "total": 0,
+     "sent": 0,
+     "received": 0,
+     "reply": 0,
+     "auto_reply": 0,
+     "bounce_hard": 1,
+     "bounce_soft": 0,
+     "warmup_sent": 20,
+     "warmup_received": 8
+    },
+    {
+     "bucket": "2026-09-24",
+     "total": 0,
+     "sent": 0,
+     "received": 0,
+     "reply": 0,
+     "auto_reply": 0,
+     "bounce_hard": 1,
+     "bounce_soft": 0,
+     "warmup_sent": 20,
+     "warmup_received": 8
+    },
+    {
+     "bucket": "2026-09-25",
+     "total": 0,
+     "sent": 0,
+     "received": 0,
+     "reply": 0,
+     "auto_reply": 0,
+     "bounce_hard": 1,
+     "bounce_soft": 0,
+     "warmup_sent": 20,
+     "warmup_received": 8
+    },
+    {
+     "bucket": "2026-09-26",
+     "total": 0,
+     "sent": 0,
+     "received": 0,
+     "reply": 0,
+     "auto_reply": 0,
+     "bounce_hard": 1,
+     "bounce_soft": 0,
+     "warmup_sent": 20,
+     "warmup_received": 8
+    },
+    {
+     "bucket": "2026-09-27",
+     "total": 0,
+     "sent": 0,
+     "received": 0,
+     "reply": 0,
+     "auto_reply": 0,
+     "bounce_hard": 1,
+     "bounce_soft": 0,
+     "warmup_sent": 20,
+     "warmup_received": 8
+    },
+    {
+     "bucket": "2026-09-28",
+     "total": 0,
+     "sent": 0,
+     "received": 0,
+     "reply": 0,
+     "auto_reply": 0,
+     "bounce_hard": 1,
+     "bounce_soft": 0,
+     "warmup_sent": 20,
+     "warmup_received": 8
+    },
+    {
+     "bucket": "2026-09-29",
+     "total": 0,
+     "sent": 0,
+     "received": 0,
+     "reply": 0,
+     "auto_reply": 0,
+     "bounce_hard": 3,
+     "bounce_soft": 0,
+     "warmup_sent": 20,
+     "warmup_received": 8
+    }
+   ]
+  },
+  "uid-g2": {
+   "success": true,
+   "data": [
+    {
+     "bucket": "2026-09-21",
+     "total": 0,
+     "sent": 0,
+     "received": 0,
+     "reply": 0,
+     "auto_reply": 0,
+     "bounce_hard": 40,
+     "bounce_soft": 1,
+     "warmup_sent": 20,
+     "warmup_received": 8
+    },
+    {
+     "bucket": "2026-09-22",
+     "total": 0,
+     "sent": 0,
+     "received": 0,
+     "reply": 0,
+     "auto_reply": 0,
+     "bounce_hard": 2,
+     "bounce_soft": 1,
+     "warmup_sent": 20,
+     "warmup_received": 8
+    },
+    {
+     "bucket": "2026-09-23",
+     "total": 0,
+     "sent": 0,
+     "received": 0,
+     "reply": 0,
+     "auto_reply": 0,
+     "bounce_hard": 2,
+     "bounce_soft": 1,
+     "warmup_sent": 20,
+     "warmup_received": 8
+    },
+    {
+     "bucket": "2026-09-24",
+     "total": 0,
+     "sent": 0,
+     "received": 0,
+     "reply": 0,
+     "auto_reply": 0,
+     "bounce_hard": 2,
+     "bounce_soft": 1,
+     "warmup_sent": 20,
+     "warmup_received": 8
+    },
+    {
+     "bucket": "2026-09-25",
+     "total": 0,
+     "sent": 0,
+     "received": 0,
+     "reply": 0,
+     "auto_reply": 0,
+     "bounce_hard": 2,
+     "bounce_soft": 1,
+     "warmup_sent": 20,
+     "warmup_received": 8
+    },
+    {
+     "bucket": "2026-09-26",
+     "total": 0,
+     "sent": 0,
+     "received": 0,
+     "reply": 0,
+     "auto_reply": 0,
+     "bounce_hard": 2,
+     "bounce_soft": 1,
+     "warmup_sent": 20,
+     "warmup_received": 8
+    },
+    {
+     "bucket": "2026-09-27",
+     "total": 0,
+     "sent": 0,
+     "received": 0,
+     "reply": 0,
+     "auto_reply": 0,
+     "bounce_hard": 2,
+     "bounce_soft": 1,
+     "warmup_sent": 20,
+     "warmup_received": 8
+    },
+    {
+     "bucket": "2026-09-28",
+     "total": 0,
+     "sent": 0,
+     "received": 0,
+     "reply": 0,
+     "auto_reply": 0,
+     "bounce_hard": 2,
+     "bounce_soft": 1,
+     "warmup_sent": 20,
+     "warmup_received": 8
+    },
+    {
+     "bucket": "2026-09-29",
+     "total": 0,
+     "sent": 0,
+     "received": 0,
+     "reply": 0,
+     "auto_reply": 0,
+     "bounce_hard": 3,
+     "bounce_soft": 1,
+     "warmup_sent": 20,
+     "warmup_received": 8
+    }
+   ]
+  },
+  "uid-m1": {
+   "success": true,
+   "data": [
+    {
+     "bucket": "2026-09-21",
+     "total": 0,
+     "sent": 0,
+     "received": 0,
+     "reply": 0,
+     "auto_reply": 0,
+     "bounce_hard": 40,
+     "bounce_soft": 0,
+     "warmup_sent": 20,
+     "warmup_received": 8
+    },
+    {
+     "bucket": "2026-09-22",
+     "total": 0,
+     "sent": 0,
+     "received": 0,
+     "reply": 0,
+     "auto_reply": 0,
+     "bounce_hard": 0,
+     "bounce_soft": 0,
+     "warmup_sent": 20,
+     "warmup_received": 8
+    },
+    {
+     "bucket": "2026-09-23",
+     "total": 0,
+     "sent": 0,
+     "received": 0,
+     "reply": 0,
+     "auto_reply": 0,
+     "bounce_hard": 0,
+     "bounce_soft": 0,
+     "warmup_sent": 20,
+     "warmup_received": 8
+    },
+    {
+     "bucket": "2026-09-24",
+     "total": 0,
+     "sent": 0,
+     "received": 0,
+     "reply": 0,
+     "auto_reply": 0,
+     "bounce_hard": 1,
+     "bounce_soft": 0,
+     "warmup_sent": 20,
+     "warmup_received": 8
+    },
+    {
+     "bucket": "2026-09-25",
+     "total": 0,
+     "sent": 0,
+     "received": 0,
+     "reply": 0,
+     "auto_reply": 0,
+     "bounce_hard": 0,
+     "bounce_soft": 0,
+     "warmup_sent": 20,
+     "warmup_received": 8
+    },
+    {
+     "bucket": "2026-09-26",
+     "total": 0,
+     "sent": 0,
+     "received": 0,
+     "reply": 0,
+     "auto_reply": 0,
+     "bounce_hard": 1,
+     "bounce_soft": 0,
+     "warmup_sent": 20,
+     "warmup_received": 8
+    },
+    {
+     "bucket": "2026-09-27",
+     "total": 0,
+     "sent": 0,
+     "received": 0,
+     "reply": 0,
+     "auto_reply": 0,
+     "bounce_hard": 0,
+     "bounce_soft": 0,
+     "warmup_sent": 20,
+     "warmup_received": 8
+    },
+    {
+     "bucket": "2026-09-28",
+     "total": 0,
+     "sent": 0,
+     "received": 0,
+     "reply": 0,
+     "auto_reply": 0,
+     "bounce_hard": 0,
+     "bounce_soft": 0,
+     "warmup_sent": 20,
+     "warmup_received": 8
+    },
+    {
+     "bucket": "2026-09-29",
+     "total": 0,
+     "sent": 0,
+     "received": 0,
+     "reply": 0,
+     "auto_reply": 0,
+     "bounce_hard": 3,
+     "bounce_soft": 0,
+     "warmup_sent": 20,
+     "warmup_received": 8
+    }
+   ]
+  },
+  "uid-m2": {
+   "success": true,
+   "data": [
+    {
+     "bucket": "2026-09-21",
+     "total": 0,
+     "sent": 0,
+     "received": 0,
+     "reply": 0,
+     "auto_reply": 0,
+     "bounce_hard": 40,
+     "bounce_soft": 0,
+     "warmup_sent": 20,
+     "warmup_received": 8
+    },
+    {
+     "bucket": "2026-09-22",
+     "total": 0,
+     "sent": 0,
+     "received": 0,
+     "reply": 0,
+     "auto_reply": 0,
+     "bounce_hard": 0,
+     "bounce_soft": 0,
+     "warmup_sent": 20,
+     "warmup_received": 8
+    },
+    {
+     "bucket": "2026-09-23",
+     "total": 0,
+     "sent": 0,
+     "received": 0,
+     "reply": 0,
+     "auto_reply": 0,
+     "bounce_hard": 0,
+     "bounce_soft": 0,
+     "warmup_sent": 20,
+     "warmup_received": 8
+    },
+    {
+     "bucket": "2026-09-24",
+     "total": 0,
+     "sent": 0,
+     "received": 0,
+     "reply": 0,
+     "auto_reply": 0,
+     "bounce_hard": 0,
+     "bounce_soft": 0,
+     "warmup_sent": 20,
+     "warmup_received": 8
+    },
+    {
+     "bucket": "2026-09-25",
+     "total": 0,
+     "sent": 0,
+     "received": 0,
+     "reply": 0,
+     "auto_reply": 0,
+     "bounce_hard": 1,
+     "bounce_soft": 0,
+     "warmup_sent": 20,
+     "warmup_received": 8
+    },
+    {
+     "bucket": "2026-09-26",
+     "total": 0,
+     "sent": 0,
+     "received": 0,
+     "reply": 0,
+     "auto_reply": 0,
+     "bounce_hard": 0,
+     "bounce_soft": 0,
+     "warmup_sent": 20,
+     "warmup_received": 8
+    },
+    {
+     "bucket": "2026-09-27",
+     "total": 0,
+     "sent": 0,
+     "received": 0,
+     "reply": 0,
+     "auto_reply": 0,
+     "bounce_hard": 1,
+     "bounce_soft": 0,
+     "warmup_sent": 20,
+     "warmup_received": 8
+    },
+    {
+     "bucket": "2026-09-28",
+     "total": 0,
+     "sent": 0,
+     "received": 0,
+     "reply": 0,
+     "auto_reply": 0,
+     "bounce_hard": 0,
+     "bounce_soft": 0,
+     "warmup_sent": 20,
+     "warmup_received": 8
+    },
+    {
+     "bucket": "2026-09-29",
+     "total": 0,
+     "sent": 0,
+     "received": 0,
+     "reply": 0,
+     "auto_reply": 0,
+     "bounce_hard": 3,
+     "bounce_soft": 0,
+     "warmup_sent": 20,
+     "warmup_received": 8
+    }
+   ]
+  }
+ },
+ "bounce-events": {
+  "uid-g1": {
+   "success": true,
+   "data": {
+    "events": [
+     {
+      "message_id": "<g1-1@mx.google.com>",
+      "subject": "Delivery Status Notification (Failure)",
+      "from": "mailer-daemon@googlemail.com",
+      "to": "linda-wup@pool-one.example",
+      "failed_recipients": [
+       "linda-wup@pool-one.example"
+      ],
+      "received_at": "2026-09-23T06:22:55Z",
+      "event_type": "bounce_hard",
+      "bounce_cause": "user_unknown",
+      "bounce_smtp_code": 550,
+      "bounce_enhanced_code": "5.1.1",
+      "bounce_reporting_mta": "googlemail.com",
+      "snippet": "Delivery Status Notification (Failure)",
+      "body_text": "NDR body omitted in fixture"
+     },
+     {
+      "message_id": "<g1-2@mx.google.com>",
+      "subject": "Delivery Status Notification (Failure)",
+      "from": "mailer-daemon@googlemail.com",
+      "to": "ann@realco.example",
+      "failed_recipients": [
+       "ann@realco.example"
+      ],
+      "received_at": "2026-09-25T06:22:55Z",
+      "event_type": "bounce_hard",
+      "bounce_cause": "user_unknown",
+      "bounce_smtp_code": 550,
+      "bounce_enhanced_code": "5.1.2",
+      "bounce_reporting_mta": "googlemail.com",
+      "snippet": "Delivery Status Notification (Failure)",
+      "body_text": "NDR body omitted in fixture"
+     }
+    ],
+    "total": 2,
+    "limit": 50,
+    "offset": 0
+   }
+  },
+  "uid-g2": {
+   "success": true,
+   "data": {
+    "events": [
+     {
+      "message_id": "<g2-1@mx.google.com>",
+      "subject": "Delivery Status Notification (Failure)",
+      "from": "mailer-daemon@googlemail.com",
+      "to": "linda-wup@pool-one.example",
+      "failed_recipients": [
+       "linda-wup@pool-one.example"
+      ],
+      "received_at": "2026-09-22T06:22:55Z",
+      "event_type": "bounce_hard",
+      "bounce_cause": "user_unknown",
+      "bounce_smtp_code": 550,
+      "bounce_enhanced_code": "5.1.1",
+      "bounce_reporting_mta": "googlemail.com",
+      "snippet": "Delivery Status Notification (Failure)",
+      "body_text": "NDR body omitted in fixture"
+     },
+     {
+      "message_id": "<g2-1@mx.google.com>",
+      "subject": "Delivery Status Notification (Failure)",
+      "from": "mailer-daemon@googlemail.com",
+      "to": "linda-wup@pool-one.example",
+      "failed_recipients": [
+       "linda-wup@pool-one.example"
+      ],
+      "received_at": "2026-09-22T06:22:55Z",
+      "event_type": "bounce_hard",
+      "bounce_cause": "user_unknown",
+      "bounce_smtp_code": 550,
+      "bounce_enhanced_code": "5.1.1",
+      "bounce_reporting_mta": "googlemail.com",
+      "snippet": "Delivery Status Notification (Failure)",
+      "body_text": "NDR body omitted in fixture"
+     },
+     {
+      "message_id": "<g2-2@mx.google.com>",
+      "subject": "Delivery Status Notification (Failure)",
+      "from": "mailer-daemon@googlemail.com",
+      "to": "linda-wup@pool-one.example",
+      "failed_recipients": [
+       "linda-wup@pool-one.example"
+      ],
+      "received_at": "2026-09-24T06:22:55Z",
+      "event_type": "bounce_hard",
+      "bounce_cause": "user_unknown",
+      "bounce_smtp_code": 550,
+      "bounce_enhanced_code": "5.1.1",
+      "bounce_reporting_mta": "googlemail.com",
+      "snippet": "Delivery Status Notification (Failure)",
+      "body_text": "NDR body omitted in fixture"
+     },
+     {
+      "message_id": "<g2-3@mx.google.com>",
+      "subject": "Delivery Status Notification (Failure)",
+      "from": "mailer-daemon@googlemail.com",
+      "to": "mark-wup@pool-two.example",
+      "failed_recipients": [
+       "mark-wup@pool-two.example"
+      ],
+      "received_at": "2026-09-26T06:22:55Z",
+      "event_type": "bounce_hard",
+      "bounce_cause": "user_unknown",
+      "bounce_smtp_code": 550,
+      "bounce_enhanced_code": "5.1.1",
+      "bounce_reporting_mta": "googlemail.com",
+      "snippet": "Delivery Status Notification (Failure)",
+      "body_text": "NDR body omitted in fixture"
+     },
+     {
+      "message_id": "<g2-4@mx.google.com>",
+      "subject": "Delivery Status Notification (Failure)",
+      "from": "mailer-daemon@googlemail.com",
+      "to": "bob@dead-domain.example",
+      "failed_recipients": [
+       "bob@dead-domain.example"
+      ],
+      "received_at": "2026-09-27T06:22:55Z",
+      "event_type": "bounce_soft",
+      "bounce_cause": "dns_failure",
+      "bounce_smtp_code": 451,
+      "bounce_enhanced_code": "4.4.3",
+      "bounce_reporting_mta": "googlemail.com",
+      "snippet": "Delivery Status Notification (Failure)",
+      "body_text": "NDR body omitted in fixture"
+     },
+     {
+      "message_id": "<g2-5@mx.google.com>",
+      "subject": "Delivery Status Notification (Failure)",
+      "from": "mailer-daemon@googlemail.com",
+      "to": "old-wup@pool-one.example",
+      "failed_recipients": [
+       "old-wup@pool-one.example"
+      ],
+      "received_at": "2026-09-20T06:22:55Z",
+      "event_type": "bounce_hard",
+      "bounce_cause": "user_unknown",
+      "bounce_smtp_code": 550,
+      "bounce_enhanced_code": "5.1.1",
+      "bounce_reporting_mta": "googlemail.com",
+      "snippet": "Delivery Status Notification (Failure)",
+      "body_text": "NDR body omitted in fixture"
+     }
+    ],
+    "total": 6,
+    "limit": 50,
+    "offset": 0
+   }
+  },
+  "uid-m1": {
+   "success": true,
+   "data": {
+    "events": [
+     {
+      "message_id": "<m1-1@INDPRD01.PROD.OUTLOOK.COM>",
+      "subject": "Delivery Status Notification (Failure)",
+      "from": "microsoftexchange@tenant.onmicrosoft.com",
+      "to": "helen-wup@pool-three.example",
+      "failed_recipients": [
+       "helen-wup@pool-three.example"
+      ],
+      "received_at": "2026-09-19T06:22:55Z",
+      "event_type": "bounce_hard",
+      "bounce_cause": "policy",
+      "bounce_smtp_code": 550,
+      "bounce_enhanced_code": "5.7.708",
+      "bounce_reporting_mta": "pn2pr01mb8781.indprd01.prod.outlook.com",
+      "snippet": "Delivery Status Notification (Failure)",
+      "body_text": "Your message to helen-wup@pool-three.example couldn't be delivered.\r\n\r\nDiagnostic information for administrators:\r\n\r\nGenerating server: PN2PR01MB8781.INDPRD01.PROD.OUTLOOK.COM\r\n\r\nhelen-wup@pool-three.example\r\nRemote server returned '550 5.7.708 Service unavailable. Access denied, traffic not accepted from this IP. AS(7910)'\r\n\r\nOriginal message headers:\r\n\r\nReceived: from MA0PR01MB9611.INDPRD01.PROD.OUTLOOK.COM (2603:1096:a01:c3::13)\r\n by PN2PR01MB8781.INDPRD01.PROD.OUTLOOK.COM (2603:1096:c01:118::6) with\r\n Microsoft SMTP Server (version=TLS1_2) id 15.20.9160.8; Sat, 19 Sep 2026\r\n 14:36:27 +0000\r\nReceived: from MA0PR01MB9611.INDPRD01.PROD.OUTLOOK.COM\r\n ([fe80::4109:8757:ca0e:3fc]) by MA0PR01MB9611.INDPRD01.PROD.OUTLOOK.COM\r\n ([fe80::4109:8757:ca0e:3fc%5]) with mapi id 15.20.9160.008; Sat, 19 Sep 2026\r\n 14:36:26 +0000\r\nFrom: Luka Eric <sender@naironbeta.com>\r\nTo: helen-wup@pool-three.example\r\nSubject: RE: Project Handover Documentation\r\n"
+     },
+     {
+      "message_id": "<m1-2@INDPRD01.PROD.OUTLOOK.COM>",
+      "subject": "Delivery Status Notification (Failure)",
+      "from": "microsoftexchange@tenant.onmicrosoft.com",
+      "to": "helen-wup@pool-three.example",
+      "failed_recipients": [
+       "helen-wup@pool-three.example"
+      ],
+      "received_at": "2026-09-19T06:22:55Z",
+      "event_type": "bounce_hard",
+      "bounce_cause": "policy",
+      "bounce_smtp_code": 550,
+      "bounce_enhanced_code": "5.7.708",
+      "bounce_reporting_mta": "pn2pr01mb8781.indprd01.prod.outlook.com",
+      "snippet": "Delivery Status Notification (Failure)",
+      "body_text": "Your message to helen-wup@pool-three.example couldn't be delivered.\r\n\r\nDiagnostic information for administrators:\r\n\r\nGenerating server: PN2PR01MB8781.INDPRD01.PROD.OUTLOOK.COM\r\n\r\nhelen-wup@pool-three.example\r\nRemote server returned '550 5.7.708 Service unavailable. Access denied, traffic not accepted from this IP. AS(7910)'\r\n\r\nOriginal message headers:\r\n\r\nReceived: from MA0PR01MB9611.INDPRD01.PROD.OUTLOOK.COM (2603:1096:a01:c3::13)\r\n by PN2PR01MB8781.INDPRD01.PROD.OUTLOOK.COM (2603:1096:c01:118::6) with\r\n Microsoft SMTP Server (version=TLS1_2) id 15.20.9160.8; Sat, 19 Sep 2026\r\n 14:36:27 +0000\r\nReceived: from MA0PR01MB9611.INDPRD01.PROD.OUTLOOK.COM\r\n ([fe80::4109:8757:ca0e:3fc]) by MA0PR01MB9611.INDPRD01.PROD.OUTLOOK.COM\r\n ([fe80::4109:8757:ca0e:3fc%5]) with mapi id 15.20.9160.008; Sat, 19 Sep 2026\r\n 14:36:26 +0000\r\nFrom: Luka Eric <sender@naironbeta.com>\r\nTo: helen-wup@pool-three.example\r\nSubject: RE: Project Handover Documentation\r\n"
+     },
+     {
+      "message_id": "<m1-3@INDPRD01.PROD.OUTLOOK.COM>",
+      "subject": "Delivery Status Notification (Failure)",
+      "from": "microsoftexchange@tenant.onmicrosoft.com",
+      "to": "joan@prospect.example",
+      "failed_recipients": [
+       "joan@prospect.example"
+      ],
+      "received_at": "2026-09-24T06:22:55Z",
+      "event_type": "bounce_hard",
+      "bounce_cause": "policy",
+      "bounce_smtp_code": 550,
+      "bounce_enhanced_code": "5.7.705",
+      "bounce_reporting_mta": "pn2pr01mb8781.indprd01.prod.outlook.com",
+      "snippet": "Delivery Status Notification (Failure)",
+      "body_text": "Your message to joan@prospect.example couldn't be delivered.\r\n\r\nDiagnostic information for administrators:\r\n\r\nGenerating server: PN2PR01MB8781.INDPRD01.PROD.OUTLOOK.COM\r\n\r\njoan@prospect.example\r\nRemote server returned '550 5.7.705 Service unavailable, tenant has exceeded threshold. AS(4200)'\r\n\r\nOriginal message headers:\r\n\r\nReceived: from MA0PR01MB9611.INDPRD01.PROD.OUTLOOK.COM (2603:1096:a01:c3::13)\r\n by PN2PR01MB8781.INDPRD01.PROD.OUTLOOK.COM (2603:1096:c01:118::6) with\r\n Microsoft SMTP Server (version=TLS1_2) id 15.20.9160.8; Sat, 19 Sep 2026\r\n 14:36:27 +0000\r\nReceived: from MA0PR01MB9611.INDPRD01.PROD.OUTLOOK.COM\r\n ([fe80::4109:8757:ca0e:3fc]) by MA0PR01MB9611.INDPRD01.PROD.OUTLOOK.COM\r\n ([fe80::4109:8757:ca0e:3fc%5]) with mapi id 15.20.9160.008; Sat, 19 Sep 2026\r\n 14:36:26 +0000\r\nFrom: Luka Eric <sender@naironbeta.com>\r\nTo: joan@prospect.example\r\nSubject: RE: Project Handover Documentation\r\n"
+     },
+     {
+      "message_id": "<m1-4@INDPRD01.PROD.OUTLOOK.COM>",
+      "subject": "Delivery Status Notification (Failure)",
+      "from": "microsoftexchange@tenant.onmicrosoft.com",
+      "to": "karl-wup@pool-three.example",
+      "failed_recipients": [
+       "karl-wup@pool-three.example"
+      ],
+      "received_at": "2026-09-26T06:22:55Z",
+      "event_type": "bounce_hard",
+      "bounce_cause": "user_unknown",
+      "bounce_smtp_code": 550,
+      "bounce_enhanced_code": "5.1.2",
+      "bounce_reporting_mta": "pn2pr01mb8781.indprd01.prod.outlook.com",
+      "snippet": "Delivery Status Notification (Failure)",
+      "body_text": "Your message to karl-wup@pool-three.example couldn't be delivered.\r\n\r\nDiagnostic information for administrators:\r\n\r\nGenerating server: PN2PR01MB8781.INDPRD01.PROD.OUTLOOK.COM\r\n\r\nkarl-wup@pool-three.example\r\nRemote server returned '550 5.1.2 Mailbox does not exist.'\r\n\r\nOriginal message headers:\r\n\r\nReceived: from MA0PR01MB9611.INDPRD01.PROD.OUTLOOK.COM (2603:1096:a01:c3::13)\r\n by PN2PR01MB8781.INDPRD01.PROD.OUTLOOK.COM (2603:1096:c01:118::6) with\r\n Microsoft SMTP Server (version=TLS1_2) id 15.20.9160.8; Sat, 19 Sep 2026\r\n 14:36:27 +0000\r\nReceived: from MA0PR01MB9611.INDPRD01.PROD.OUTLOOK.COM\r\n ([fe80::4109:8757:ca0e:3fc]) by MA0PR01MB9611.INDPRD01.PROD.OUTLOOK.COM\r\n ([fe80::4109:8757:ca0e:3fc%5]) with mapi id 15.20.9160.008; Sat, 19 Sep 2026\r\n 14:36:26 +0000\r\nFrom: Luka Eric <sender@naironbeta.com>\r\nTo: karl-wup@pool-three.example\r\nSubject: RE: Project Handover Documentation\r\n"
+     }
+    ],
+    "total": 4,
+    "limit": 50,
+    "offset": 0
+   }
+  },
+  "uid-m2": {
+   "success": true,
+   "data": {
+    "events": [
+     {
+      "message_id": "<m2-1@INDPRD01.PROD.OUTLOOK.COM>",
+      "subject": "Delivery Status Notification (Failure)",
+      "from": "microsoftexchange@tenant.onmicrosoft.com",
+      "to": "karl-wup@pool-three.example",
+      "failed_recipients": [
+       "karl-wup@pool-three.example"
+      ],
+      "received_at": "2026-09-25T06:22:55Z",
+      "event_type": "bounce_hard",
+      "bounce_cause": "timeout",
+      "bounce_smtp_code": 550,
+      "bounce_enhanced_code": "5.4.300",
+      "bounce_reporting_mta": "pn2pr01mb8781.indprd01.prod.outlook.com",
+      "snippet": "Delivery Status Notification (Failure)",
+      "body_text": "Your message to karl-wup@pool-three.example couldn't be delivered.\r\n\r\nDiagnostic information for administrators:\r\n\r\nGenerating server: PN2PR01MB8781.INDPRD01.PROD.OUTLOOK.COM\r\n\r\nkarl-wup@pool-three.example\r\nRemote server returned '550 5.4.300 Message expired'\r\n\r\nOriginal message headers:\r\n\r\nReceived: from MA0PR01MB9611.INDPRD01.PROD.OUTLOOK.COM (2603:1096:a01:c3::13)\r\n by PN2PR01MB8781.INDPRD01.PROD.OUTLOOK.COM (2603:1096:c01:118::6) with\r\n Microsoft SMTP Server (version=TLS1_2) id 15.20.9160.8; Sat, 19 Sep 2026\r\n 14:36:27 +0000\r\nReceived: from MA0PR01MB9611.INDPRD01.PROD.OUTLOOK.COM\r\n ([fe80::4109:8757:ca0e:3fc]) by MA0PR01MB9611.INDPRD01.PROD.OUTLOOK.COM\r\n ([fe80::4109:8757:ca0e:3fc%5]) with mapi id 15.20.9160.008; Sat, 19 Sep 2026\r\n 14:36:26 +0000\r\nFrom: Luka Eric <sender@naironbeta.com>\r\nTo: karl-wup@pool-three.example\r\nSubject: RE: Project Handover Documentation\r\n"
+     },
+     {
+      "message_id": "<m2-2@CHLP298.PROD.OUTLOOK.COM>",
+      "subject": "Delivery Status Notification (Failure)",
+      "from": "microsoftexchange@tenant.onmicrosoft.com",
+      "to": "joan@remote-prospect.example",
+      "failed_recipients": [
+       "joan@remote-prospect.example"
+      ],
+      "received_at": "2026-09-27T06:22:55Z",
+      "event_type": "bounce_hard",
+      "bounce_cause": "policy",
+      "bounce_smtp_code": 550,
+      "bounce_enhanced_code": "5.7.708",
+      "bounce_reporting_mta": "scvp298mb0031.chlp298.prod.outlook.com",
+      "snippet": "Delivery Status Notification (Failure)",
+      "body_text": "Your message to joan@remote-prospect.example couldn't be delivered.\r\n\r\nDiagnostic information for administrators:\r\n\r\nGenerating server: SCVP298MB0031.CHLP298.PROD.OUTLOOK.COM\r\n\r\njoan@remote-prospect.example\r\nRemote server returned '550 5.7.708 Service unavailable. Access denied, traffic not accepted from this IP. AS(7910)'\r\n\r\nOriginal message headers:\r\n\r\nReceived: from SCXP298CA0163.CHLP298.PROD.OUTLOOK.COM (2603:10d6:300:14d::10)\r\n by SCVP298MB0031.CHLP298.PROD.OUTLOOK.COM (2603:10d6:300:150::14) with\r\n Microsoft SMTP Server (version=TLS1_2) id 15.20.9160.8; Sun, 27 Sep 2026\r\n 15:36:40 +0000\r\nReceived: from SC2PEPF00000041.CHLP298.PROD.OUTLOOK.COM\r\n (2603:10d6:300:14d:cafe::1) by SCXP298CA0163.outlook.office365.com\r\nReceived: from PNZPR01CU001.outbound.protection.outlook.com (52.101.1.1) by\r\n SC2PEPF00000041.mail.protection.outlook.com (10.167.242.1) with Microsoft SMTP\r\nReceived: from MA0PR01MB9611.INDPRD01.PROD.OUTLOOK.COM (2603:1096:a01:13d::19)\r\n by PNVPR01MB6074.INDPRD01.PROD.OUTLOOK.COM (2603:1096:c01:348::17) with\r\n Microsoft SMTP Server (version=TLS1_2) id 15.20.9160.8\r\nReceived: from MA0PR01MB9611.INDPRD01.PROD.OUTLOOK.COM\r\n ([fe80::ca2d:8693:2fe7:8ac0]) by MA0PR01MB9611.INDPRD01.PROD.OUTLOOK.COM\r\n ([fe80::ca2d:8693:2fe7:8ac0%5]) with mapi id 15.20.9160.008; Sun, 27 Sep 2026\r\n 15:36:38 +0000\r\nFrom: Luka Eric <sender@naironbeta.com>\r\nTo: joan@remote-prospect.example\r\nSubject: RE: Project Handover Documentation\r\n"
+     }
+    ],
+    "total": 2,
+    "limit": 50,
+    "offset": 0
+   }
+  }
+ },
+ "get_inbox_placement_tests": {
+  "success": true,
+  "tests": [],
+  "pagination": {
+   "page": 1,
+   "limit": 50,
+   "total": 0
+  }
+ }
+}

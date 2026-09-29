@@ -1,0 +1,58 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-09-22-deliverability",
+ "label": "deliverability",
+ "started": "2026-09-22T06:00:00Z",
+ "ended": "2026-09-22T06:00:00Z",
+ "applied": false,
+ "stages": [],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0,
+  "by_stage": {}
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "snapshot": {
+   "today": "2026-09-22",
+   "window": {
+    "start": "2026-09-15",
+    "end": "2026-09-21",
+    "days": 7
+   },
+   "platform_summary": {
+    "google": {
+     "mailboxes": 2,
+     "red": 1,
+     "amber": 0,
+     "green": 1,
+     "hard_pct": 9.0,
+     "spam_save_pct": 0.0,
+     "min_reputation": 100.0
+    },
+    "microsoft": {
+     "mailboxes": 3,
+     "red": 0,
+     "amber": 1,
+     "green": 2,
+     "hard_pct": 1.2,
+     "spam_save_pct": 0.5,
+     "min_reputation": 98.0
+    }
+   },
+   "campaigns": {
+    "3964402": {
+     "name": "sales/Leasing/L3/Director/11-250/triage",
+     "status": "ACTIVE",
+     "lifetime": {
+      "sent": 100,
+      "replies": 4,
+      "bounces": 2,
+      "unsubscribes": 1
+     }
+    }
+   }
+  }
+ }
+}

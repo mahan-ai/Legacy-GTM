@@ -40,5 +40,61 @@
     "offset_minutes": 5,
     "slots": 36,
     "timezone": "America/Detroit"
+  },
+  "deliverability": {
+    "_comment": "Weekly deliverability collector (tools/ingest/deliverability.py). Bands: a percentage ABOVE red is a stop and ABOVE amber a flag; a reputation BELOW red is a stop and BELOW amber a flag. Change thresholds here, never in code. Emergency codes in emergency_remote_classifiable_codes are OWN-SIDE (a stop) when the NDR's generating-server region equals the sending mailbox's own region or the mailbox hit the code at >= emergency_own_side_min_domains recipient domains that UTC day, REMOTE (the amber flag deliv:remote_ip_refused) otherwise, and OWN-SIDE 'unclassified' when neither can be told; every other emergency code is always OWN-SIDE.",
+    "window_days": 7,
+    "brand_domains": [
+      "naironai.com"
+    ],
+    "exclude_domains": [
+      "naironai.com"
+    ],
+    "redirect_to": "https://naironai.com/",
+    "expected_dmarc_policy": "none",
+    "mailbox_hard_bounce_pct": {
+      "amber": 3,
+      "red": 8
+    },
+    "spam_save_pct": {
+      "amber": 1,
+      "red": 2
+    },
+    "warmup_reputation_min": {
+      "amber": 97,
+      "red": 95
+    },
+    "campaign_bounce_pct": {
+      "amber": 2,
+      "red": 3
+    },
+    "campaign_unsubscribe_pct": {
+      "amber": 1,
+      "red": 2
+    },
+    "emergency_codes": [
+      "5.7.705",
+      "5.7.708",
+      "5.7.750",
+      "5.7.703",
+      "5.1.8",
+      "4.7.28",
+      "5.7.28",
+      "5.7.26"
+    ],
+    "emergency_remote_classifiable_codes": [
+      "5.7.708",
+      "5.7.750",
+      "5.7.703"
+    ],
+    "emergency_own_side_min_domains": 3,
+    "expected_campaign_settings": {
+      "send_as_plain_text": true,
+      "enable_ai_esp_matching": true,
+      "track_settings": [
+        "DONT_EMAIL_OPEN",
+        "DONT_LINK_CLICK"
+      ]
+    }
   }
 }

@@ -113,6 +113,7 @@ Deploy: `./tools/ingest/deploy/deploy.sh` (idempotent; plain zip, no Docker).
 | `cutover.py` | — | The WP15 go checklist as a real, read-only tool. Live-evaluated items, channel-tagged (`'email'`, `'linkedin'` or `'both'`): the ten original email/both items plus two LinkedIn items (planner LinkedIn block, LinkedIn go), no `--apply` anywhere. `--channel email\|linkedin\|all` (default `all`) filters which rows run; `report['go_by_channel']` reports `{'email': ..., 'linkedin': ...}` separately. `--strict` (exit 1 while go is false), `--min-mailboxes`, `--webhook-id`, `--label`, `--selftest` |
 | `enrollment_repair.py` | — | Closes false `Active` state a failed push leaves behind. `--cohort PATH`, `--failed-run PATH`, `--since`, `--apply` (nothing in the codebase calls this for it; standing instruction is dry only), `--selftest` |
 | `events.py` | — | Webhook event ingress; Instantly and Smartlead POST here. LinkedIn activity reaches Attio through the engine's own mirror, never here. `--report`, `--replay FILE`, `--label`, `--selftest` |
+| `deliverability.py` | — | The weekly READ-ONLY deliverability collector: DNS + blocklists per domain, Smartlead warm-up + InboxKit bounces per mailbox, Smartlead campaign analytics + settings. Writes `runs/<date>-<label>.json` (ledger + `snapshot`) and a `.md` of data tables. See "The weekly deliverability collector" below |
 | `fleet.py` | — | Smartlead mailbox pool management. Subcommands `connect --csv PATH [--apply]`, `warm [--apply]`, `bcc [--apply]`, `limits [--apply]`, `report`, `oauth-status` (report/oauth-status always read-only) |
 | `sweep_completed.py` | — | Deterministic completion sweep, provider-agnostic; replaces the `campaign_completed` event Smartlead never sends. LinkedIn rows close on a fixed 21-day horizon, never a campaign read, and this is the only reader of the legacy `heyreach_campaign_id` column (see "LinkedIn: the engine"). `--apply`, `--limit N`, `--provider`, `--report-dir`, `--label`, `--selftest` |
 | `fix_blocked.py` | — | One-off: separates "bad email address" (`do_not_contact`) from "this person opted out" |
@@ -128,7 +129,8 @@ Deploy: `./tools/ingest/deploy/deploy.sh` (idempotent; plain zip, no Docker).
 **Test modules** (no network; run each with `python3 -m tools.ingest.<name>`,
 or the pytest-collectable ones with `pytest tools/ingest -q`):
 `test_provider`, `test_smartlead`, `test_copy_doc`, `test_render_linkedin`,
-`test_fleet`, `test_fleet_order`, `test_inboxkit_export`, `test_preflight`,
+`test_fleet`, `test_fleet_order`, `test_inboxkit_export`, `test_deliverability`,
+`test_preflight`,
 `test_schema`, `test_ledger`, `test_ingest`, `test_account_state`,
 `test_dispatch_cap`.
 
@@ -2853,3 +2855,112 @@ report's top-level `go` boolean (true only when every row is literally
   this package's allowed file list was `cutover.py` alone. It exercises
   `run()`'s own plumbing (the ledger, the flag/stop split, `go`, balance)
   against fake check functions, never the real live checks.
+
+## The weekly deliverability collector (2026-09-29)
+
+`deliverability.py` re-measures, the same way every week, everything the
+hand audit `context/research/deliverability-audit-2026-09-28.md` measured.
+The `deliverability-report` skill (`.claude/skills/deliverability-report/`)
+runs it, drills into every red and amber, and writes the verdict.
+
+```bash
+python3 -m tools.ingest.test_deliverability          # fixtures only, no network
+python3 -m tools.ingest.deliverability --selftest    # same suite via the CLI
+set -a && . ./.env && set +a && python3 -m tools.ingest.deliverability \
+    [--days 7] [--label deliverability] [--skip-inboxkit] [--skip-dns] \
+    [--bounce-sample 50] [--workspace <InboxKit workspace id>]
+```
+
+Writes `runs/<UTC date>-<label>.json` (ledger + `report.snapshot`, every raw
+metric so next week can diff) and `runs/<same stem>.md` (data tables:
+summary, domains, platform daily trend, worst 10 by hard % and spam-save %,
+bounce anatomy, campaigns, placement tests, week-over-week, findings by
+reason). Exit 0 when every stage balances, red findings included; 1 when a
+stage does not balance; 2 when a key is missing or the Smartlead read fails.
+
+- **Read-only, enforced in code.** Smartlead: `accounts()`, `campaigns()`,
+  `analytics()` only (a test asserts no write method name appears in the
+  file). InboxKit: `InboxKitMCP.call` refuses any tool outside
+  `READ_ONLY_TOOLS` (`list_inboxes`, `get_mailbox_insights`,
+  `get_mailboxes_health`, `get_inbox_placement_tests`) and any `confirm`
+  argument, so the paid `run_inbox_placement_test` cannot be reached.
+- **Four stages, `reasons.DELIV_*` (`deliv:` prefix).** `controls` (the two
+  blocklist control queries), `domains` (fleet sending domains from the
+  Smartlead accounts minus `exclude_domains`, plus `brand_domains`),
+  `mailboxes` (every fleet mailbox in Smartlead), `campaigns` (every
+  campaign not DRAFTED or with lifetime sends). Red = stop, amber = flag. A
+  row with several red findings stops on the first by the module's
+  `*_PRECEDENCE` tuple; the rest ride in `detail` and in the row's own
+  `stops` list in the snapshot. `deliv:dns_lookup_failed` and
+  `deliv:warmup_stats_failed` were added beyond the brief because the
+  ledger law forbids a stop without a code.
+- **Thresholds live only in `fleet_config.json` → `deliverability`.**
+  `load_config` raises if the block or a key is missing; nothing defaults in
+  code. Bands: a percentage ABOVE red is red, ABOVE amber is amber (so 3.0 %
+  hard bounce on a 3/8 band is green); a reputation BELOW red is red.
+- **The window is the last N COMPLETE UTC dates; today is excluded** (on
+  2026-09-29 with 7 days: 09-22..09-28). InboxKit `trends` is asked for
+  `period = days`, bounce events for `days + 1` (its "last N days" counts
+  from now), then both are cut to the window dates. Smartlead's
+  `stats_by_date` is cut the same way.
+- **The system resolver drops queries.** Tailscale MagicDNS
+  (100.100.100.100) timed out on roughly half of a burst of `dig` calls on
+  2026-09-29, then answered on retry. `DigResolver` retries 3 times and a
+  lookup that never answers is `ok: False` → `deliv:dns_lookup_failed` (or
+  "unverified" for a blocklist), never an empty answer read as "record
+  missing" or "not listed". Do not point it at 1.1.1.1/8.8.8.8: Spamhaus
+  answers public resolvers with 127.255.255.254 and SURBL with 127.0.0.1,
+  which this module reads as unverified.
+- **Blocklist interpretation.** DBL: 127.0.1.x listed, 127.255.255.x
+  refused (unverified). SURBL multi: 127.0.0.x listed except .1, which
+  means the resolver is blocked (unverified). Each list's control is judged
+  separately; a failed control turns that list's clean answers into
+  "unverified" for every domain (a real 127.0.1.x listing still stops).
+- **InboxKit is spoken to over its MCP endpoint by plain HTTP**
+  (`https://mcp.inboxkit.com/mcp`): `initialize` (protocol 2025-03-26), the
+  `mcp-session-id` response header, `notifications/initialized`, then
+  `tools/call`; responses are SSE. `User-Agent: Mozilla/5.0` is required
+  (403 without). Four workers, 4 attempts with 1/2/4 s backoff; a call that
+  still fails is counted in `report.inboxkit.failures`, never raised.
+  `health` rows are keyed by `mailbox_id`, which is the same id as
+  `list_inboxes`' `mailbox_uid`. Bounce events are deduplicated by
+  `message_id`; the NDR `body_text` is dropped before anything is stored.
+- **Bounce events are sampled**: every mailbox amber/red on hard bounces (or
+  InboxKit health warning/critical), plus the `--bounce-sample` mailboxes
+  per platform with the most window bounces. Emergency codes
+  (`emergency_codes`, matched on `bounce_enhanced_code`) are therefore only
+  seen on sampled mailboxes; a blocked tenant bounces enough to be sampled.
+- **An emergency code is OWN-SIDE (stop `deliv:emergency_code`) or REMOTE
+  (amber flag `deliv:remote_ip_refused`)** — coordinator's rule,
+  2026-09-29, after three isolated 5.7.708s on 09-27/28 turned out to be
+  single recipients' tenants (Chile CHLP298, Spain ESPP292) refusing our IP,
+  not the 09-18..20 block of our own tenant. Only
+  `emergency_remote_classifiable_codes` (5.7.708, 5.7.750, 5.7.703) can be
+  remote; 5.1.8, 5.7.705 and the Google codes are always own-side. A
+  classifiable hit is own-side when the same mailbox logged that code to
+  >= `emergency_own_side_min_domains` (3) recipient domains that UTC day;
+  otherwise own-side when the NDR's generating region equals the mailbox's
+  own region, remote when they differ, and own-side "unclassified" (fail
+  safe) when either region can't be read. `ndr_regions` reads the
+  generating region from `bounce_reporting_mta` (else the body's
+  "Generating server:" line) and the sender region from the LAST
+  `Received:` header of the original headers (chronologically the first
+  hop, the MAPI submission). **Not the first `Received:` line**: in a
+  remote NDR that hop is inside the recipient's forest and would read as
+  "same region". Region tokens differ per tenant, never assume one for the
+  fleet: naironwave sends from INDPRD01, naironhq from INDP287. A mailbox's
+  own region is also learned from its other NDRs (`learn_own_region`) for
+  a body without original headers. The anatomy table shows own-side and
+  remote counts per emergency-class code.
+- **Campaign counts are lifetime on Smartlead**, strings on the wire
+  (`"0"`). The week delta subtracts the previous snapshot's lifetime counts
+  for the same campaign; with no previous snapshot (or a campaign new since
+  then) the basis is `lifetime` and the table says so. The previous
+  snapshot is the newest `runs/*-deliverability*.json` carrying
+  `report.snapshot` whose run started on an EARLIER UTC date (a same-day
+  re-run is not last week). Settings drift is computed for every campaign,
+  DRAFTED ones included (shown in the markdown); it is a ledger stop only
+  for campaigns that arrived.
+- **Secrets.** A Smartlead account row carries `password` and
+  `imap_password`; `smartlead_facts` copies named fields only, and a test
+  asserts neither key nor the InboxKit key reaches the JSON.

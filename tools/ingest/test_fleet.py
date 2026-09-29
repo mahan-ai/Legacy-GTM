@@ -205,7 +205,7 @@ class _Recorder:
             email = acct.get("from_email")
             if email in self.bcc_fail_emails:
                 raise SmartleadError(f"smartlead: bcc write refused for {email}, mailbox locked")
-            if email in self.limits_fail_emails and "message_per_day" in body:
+            if email in self.limits_fail_emails and "max_email_per_day" in body:
                 raise SmartleadError(f"smartlead: daily limit write refused for {email}, mailbox locked")
             if email in self.bcc_overwrite_emails:
                 # The bug under test: the route replaces the WHOLE stored
@@ -231,8 +231,10 @@ class _Recorder:
             # here simulates Smartlead's real GET actually reflecting the
             # write, exactly like `set_daily_limit`'s own dual-key
             # read-back already tolerates either spelling landing.
-            if "message_per_day" in body:
-                acct["max_email_per_day"] = body["message_per_day"]
+            if "max_email_per_day" in body:
+                # live 2026-09-18: the update route accepts only
+                # `max_email_per_day`; the list GET echoes it as `message_per_day`
+                acct["max_email_per_day"] = body["max_email_per_day"]
             return {"ok": True}
 
         m = re.match(r"^/email-accounts/(\d+)/warmup$", path)
@@ -1280,7 +1282,7 @@ def test_limits_dry_run_computes_desired_and_writes_nothing():
         _record_stops(report)
     check("dry run exits 0", code, 0)
     check("dry run issues zero writes to the update route",
-          [c for c in recorder.calls if c[0] == "POST" and c[2] and "message_per_day" in c[2]],
+          [c for c in recorder.calls if c[0] == "POST" and c[2] and "max_email_per_day" in c[2]],
           [])
     by_email = {r["email"]: r for r in report["report"]["accounts"]}
     check("g-ramp would_set at the ramp-formula value (7)",
@@ -1296,7 +1298,7 @@ def test_limits_dry_run_computes_desired_and_writes_nothing():
           ("no_platform_config", 12))
 
 
-def test_limits_apply_writes_message_per_day_and_is_idempotent_on_rerun():
+def test_limits_apply_writes_max_email_per_day_and_is_idempotent_on_rerun():
     recorder = _Recorder(_limits_accounts_raw(), warmup=_limits_warmup())
     provider = _provider(recorder)
     with tempfile.TemporaryDirectory() as tmp:
@@ -1308,11 +1310,11 @@ def test_limits_apply_writes_message_per_day_and_is_idempotent_on_rerun():
         (int(re.match(r"^/email-accounts/(\d+)$", c[1]).group(1)), c[2])
         for c in recorder.calls
         if c[0] == "POST" and re.match(r"^/email-accounts/(\d+)$", c[1])
-        and c[2] and "message_per_day" in c[2])
+        and c[2] and "max_email_per_day" in c[2])
     check("writes go to exactly the two accounts whose desired limit differs "
           "from current (g-ramp/301, g-fail/305) — g-set already matched, "
           "ms-young/other were never eligible",
-          limit_calls, [(301, {"message_per_day": 7}), (305, {"message_per_day": 7})])
+          limit_calls, [(301, {"max_email_per_day": 7}), (305, {"max_email_per_day": 7})])
     by_email = {r["email"]: r for r in report["report"]["accounts"]}
     check("g-ramp result is 'set' under --apply", by_email["g-ramp@nairon-pm.com"]["result"], "set")
 
@@ -1331,7 +1333,7 @@ def test_limits_apply_writes_message_per_day_and_is_idempotent_on_rerun():
     # passes — the recorder is the same mutable object both calls share.
     calls_to_301 = [c for c in recorder.calls
                     if c[0] == "POST" and c[1] == "/email-accounts/301"
-                    and c[2] and "message_per_day" in c[2]]
+                    and c[2] and "max_email_per_day" in c[2]]
     check("account 301 was written to exactly once across both runs (idempotent)",
           len(calls_to_301), 1)
 
@@ -1455,7 +1457,7 @@ TESTS = (
     test_run_report_persisted_and_balanced,
     # fleet limits (adopted platform-ramp plan)
     test_limits_dry_run_computes_desired_and_writes_nothing,
-    test_limits_apply_writes_message_per_day_and_is_idempotent_on_rerun,
+    test_limits_apply_writes_max_email_per_day_and_is_idempotent_on_rerun,
     test_limits_write_failure_stops_limits_failed_verbatim,
     test_limits_flags_already_set_and_no_platform_config,
     test_limits_has_apply_flag,
