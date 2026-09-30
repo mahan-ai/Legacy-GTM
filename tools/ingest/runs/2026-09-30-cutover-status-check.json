@@ -1,0 +1,150 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-09-30-cutover-status-check",
+ "label": "cutover-status-check",
+ "started": "2026-09-30T17:19:41Z",
+ "ended": "2026-09-30T17:23:04Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "checklist",
+   "arrived": 12,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "Routing: every Live email tab row is one correctly named, configured campaign",
+     "reason": "cutover:blocked_luka",
+     "detail": "0 Live email rows on the Campaigns tab: the email go needs at least one row's Status set to Live (a human decision) | Live: routing 0/0; configured 0/0 | Planning: routing 0/10; configured 0/10 (check:missing_id x10) | Archived: 35 skipped"
+    },
+    {
+     "id": "Fleet: mailboxes pool-ready with BCC",
+     "reason": "cutover:blocked_jay",
+     "detail": "0 of 143 mailboxes pool-ready with BCC (need >= 10)"
+    },
+    {
+     "id": "SLACK_WEBHOOK_URL set (.env and the Lambda)",
+     "reason": "cutover:blocked_orchestrator",
+     "detail": "SLACK_WEBHOOK_URL is in .env but not in the Lambda \u2014 redeploy"
+    },
+    {
+     "id": "Cutover go recorded in loop-ledger.md",
+     "reason": "cutover:blocked_luka",
+     "detail": "no loop-ledger.md line dated 2026-09-30 recording the cutover go"
+    },
+    {
+     "id": "Mailbox warmup age (>= 14 days)",
+     "reason": "cutover:blocked_jay",
+     "detail": "0 of 143 mailboxes have >= 14 days warmup (need >= 10); newest mailbox is at 12d, 2d remaining"
+    },
+    {
+     "id": "Planner LinkedIn block present with today's P",
+     "reason": "cutover:blocked_orchestrator",
+     "detail": "all 4 LinkedIn rows present but none has P > 0 today: Podcast LinkedIn -> 0, Mentorship LinkedIn -> 0, Sales LinkedIn -> 0, Content LinkedIn -> 0"
+    },
+    {
+     "id": "LinkedIn go recorded in loop-ledger.md",
+     "reason": "cutover:blocked_luka",
+     "detail": "no loop-ledger.md line dated 2026-09-30 recording the LinkedIn go \u2014 canonical row: | 2026-09-30 | linkedin go recorded | <scope>, <N> connection requests, Unipile engine | Luka |"
+    }
+   ],
+   "flags": [
+    {
+     "id": "Webhook subscription live with real deliveries",
+     "reason": "cutover:unverified",
+     "detail": "webhook 855794 configured correctly (url https://gtm-ingest.vercel.app/api/webhook?source=smartlead&k=***) but 0 deliveries in the last 24h \u2014 no traffic yet"
+    }
+   ],
+   "seconds": 203.622
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 203.622,
+  "by_stage": {
+   "checklist": 203.622
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "checklist": [
+   {
+    "item": "SENDING_PROVIDER=smartlead in .env and the Lambda",
+    "channel": "email",
+    "status": "ok",
+    "detail": "SENDING_PROVIDER=smartlead in both .env and the Lambda"
+   },
+   {
+    "item": "Attio schema: 0 missing",
+    "channel": "both",
+    "status": "ok",
+    "detail": "13 attributes, 26 options present, 0 missing"
+   },
+   {
+    "item": "Routing: every Live email tab row is one correctly named, configured campaign",
+    "channel": "email",
+    "status": "blocked_luka",
+    "detail": "0 Live email rows on the Campaigns tab: the email go needs at least one row's Status set to Live (a human decision) | Live: routing 0/0; configured 0/0 | Planning: routing 0/10; configured 0/10 (check:missing_id x10) | Archived: 35 skipped"
+   },
+   {
+    "item": "Fleet: mailboxes pool-ready with BCC",
+    "channel": "email",
+    "status": "blocked_jay",
+    "detail": "0 of 143 mailboxes pool-ready with BCC (need >= 10)"
+   },
+   {
+    "item": "Webhook subscription live with real deliveries",
+    "channel": "email",
+    "status": "unverified",
+    "detail": "webhook 855794 configured correctly (url https://gtm-ingest.vercel.app/api/webhook?source=smartlead&k=***) but 0 deliveries in the last 24h \u2014 no traffic yet"
+   },
+   {
+    "item": "sweep_completed scheduled",
+    "channel": "both",
+    "status": "ok",
+    "detail": "daily-loop step 0"
+   },
+   {
+    "item": "Instantly export archived",
+    "channel": "email",
+    "status": "ok",
+    "detail": "14 files archived in /Users/lukaeric/.superset/projects/gtm-hub/context/research/data/instantly-exports/_manifest.json"
+   },
+   {
+    "item": "SLACK_WEBHOOK_URL set (.env and the Lambda)",
+    "channel": "email",
+    "status": "blocked_orchestrator",
+    "detail": "SLACK_WEBHOOK_URL is in .env but not in the Lambda \u2014 redeploy"
+   },
+   {
+    "item": "Cutover go recorded in loop-ledger.md",
+    "channel": "email",
+    "status": "blocked_luka",
+    "detail": "no loop-ledger.md line dated 2026-09-30 recording the cutover go"
+   },
+   {
+    "item": "Mailbox warmup age (>= 14 days)",
+    "channel": "email",
+    "status": "blocked_jay",
+    "detail": "0 of 143 mailboxes have >= 14 days warmup (need >= 10); newest mailbox is at 12d, 2d remaining"
+   },
+   {
+    "item": "Planner LinkedIn block present with today's P",
+    "channel": "linkedin",
+    "status": "blocked_orchestrator",
+    "detail": "all 4 LinkedIn rows present but none has P > 0 today: Podcast LinkedIn -> 0, Mentorship LinkedIn -> 0, Sales LinkedIn -> 0, Content LinkedIn -> 0"
+   },
+   {
+    "item": "LinkedIn go recorded in loop-ledger.md",
+    "channel": "linkedin",
+    "status": "blocked_luka",
+    "detail": "no loop-ledger.md line dated 2026-09-30 recording the LinkedIn go \u2014 canonical row: | 2026-09-30 | linkedin go recorded | <scope>, <N> connection requests, Unipile engine | Luka |"
+   }
+  ]
+ },
+ "go": false,
+ "go_by_channel": {
+  "email": false,
+  "linkedin": false
+ }
+}

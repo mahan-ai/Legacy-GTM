@@ -17,10 +17,10 @@ off in the Campaigns tab until mailboxes land. Decisions: `decisions.md`,
 
 | Stack point | Email today | LinkedIn (this package) |
 |---|---|---|
-| Campaigns tab | 35 rows, ids in B (Instantly, history) and K (Smartlead) | column L `channel` (Email / LinkedIn), column M `HeyReach id`; 8 `li/...` rows; level and persona cells may be comma lists; email rows `live = FALSE` today |
+| Campaigns tab | 35 rows, ids in C (Instantly, history) and K (Smartlead) | column L `channel` (Email / LinkedIn), column M `HeyReach id`; 8 `li/...` rows; level and persona cells may be comma lists; email rows Status ≠ Live today |
 | Planner demand | P/E per lane, 'Sep 2026' rows 3–8 | a LinkedIn block below (rows 12–16: Podcast/Mentorship/Sales/Content LinkedIn, total); own P and E; today 20/20/0/40 |
 | Planner pick + fill | Available accounts; 4 emailable people per account; distinct slices | same accounts; person needs a `linkedin` URL (95 of the cohort's 100 picks have one); 2 people per account per 14 days; one channel per person per 14 days; round-robin between a lane's two variant rows |
-| Route | rows by niche, sub-niche, level, persona, use case | same, plus channel = lane channel; live FALSE rows never route |
+| Route | rows by niche, sub-niche, level, persona, use case | same, plus channel = lane channel; rows with Status not Live never route |
 | Hooks | Sonnet writes, Opus judges, Luka sees the first two batches | identical; message 1 opens `{{first_name}}, {{outreach_hook}}` on podcast and mentorship |
 | Dispatch | provider from `SENDING_PROVIDER` | provider per campaign row from its channel; HeyReach leads keyed by profile URL with custom fields; enrollments carry provider, channel, `heyreach_campaign_id`; failed push rolls back |
 | Pre-flight | campaign live, senders, BCC, vars, account cap, slice, hook gate | campaign not FAILED, sequence present, seat assigned, profile URL, not already in a HeyReach campaign, hook gate; Draft → push then StartCampaign |

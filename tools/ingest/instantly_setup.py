@@ -146,6 +146,9 @@ VOCABULARY: dict[str, frozenset] = {
         # raised an uncaught `LedgerError` on the repeat (two arrivals of
         # the same id) before this fix.
         "setup:shared_smartlead_id",
+        # Smartlead-only (2026-09-30): the row's Status is Archived. It is
+        # never configured (no pool assignment, no schedule write).
+        "setup:archived",
     }),
     "configure": frozenset({
         "setup:not_found", "setup:patch_failed", "setup:no_active_senders",
@@ -185,48 +188,76 @@ PM_PREFIXES = ("Ops/", "Leasing/", "Maintenance/", "PM/",
 
 def pm_campaigns() -> dict[str, str]:
     """`{id: name}` of every campaign this script owns. Since 2026-09-15 the
-    Campaigns tab is the authority (35 rows = 35 campaigns, ids in column
-    B); the hardcoded PM_CAMPAIGNS dict is the offline fallback, kept so
-    `--selftest` and a sheet outage never leave this script with nothing to
-    act on. Which source answered is printed, so a run report never hides a
-    fallback."""
+    Campaigns tab is the authority (ids in the `Instantly id` column, found
+    by header text through `campaign_reconcile.tab_rows`); only Live and
+    Planning rows count, an Archived row is skipped (2026-09-30). The
+    hardcoded PM_CAMPAIGNS dict is the offline fallback, used only when the
+    tab cannot be read (or reads back empty), so `--selftest` and a sheet
+    outage never leave this script with nothing to act on. A tab that reads
+    fine but whose rows are all Archived configures nothing: falling back
+    there would configure the very campaigns Luka archived. Which source
+    answered is printed, so a run report never hides a fallback."""
     try:
-        from .campaign_reconcile import read_tab, tab_rows, tab_campaign_ids  # noqa: PLC0415
+        from .campaign_reconcile import (  # noqa: PLC0415
+            STATUS_ARCHIVED, read_tab, tab_campaign_ids, tab_rows)
         rows, _blank = tab_rows(read_tab())
-        ids = tab_campaign_ids(rows)
-    except Exception as e:  # sheet unreachable, helper missing, parse error
-        print(f"pm_campaigns: Campaigns tab unavailable ({type(e).__name__}); "
+    except Exception as e:  # sheet unreachable, helper missing, header missing
+        print(f"pm_campaigns: Campaigns tab unavailable ({type(e).__name__}: {e}); "
               f"falling back to the hardcoded {len(PM_CAMPAIGNS)}", file=sys.stderr)
         return dict(PM_CAMPAIGNS)
-    if not ids:
-        print("pm_campaigns: Campaigns tab carried no ids; falling back to the hardcoded dict",
+    if not rows:
+        print("pm_campaigns: Campaigns tab carried no rows; falling back to the hardcoded dict",
               file=sys.stderr)
         return dict(PM_CAMPAIGNS)
-    print(f"pm_campaigns: {len(ids)} campaigns from the Campaigns tab")
+    active = [r for r in rows if r.status != STATUS_ARCHIVED]
+    ids = tab_campaign_ids(active)
+    print(f"pm_campaigns: {len(ids)} campaigns from the Campaigns tab "
+          f"({len(rows) - len(active)} Archived rows skipped)")
     return ids
 
-# ────────────────────────────────────────────────────────── the tab, col K
+# ────────────────────────────────────────────────── the tab, the Smartlead id
 
-# Column K (0-based 10) is the Smartlead campaign id, written by WP12's
-# reconciler. Column B stays Instantly's. NEVER column M.
+# Where the `Smartlead id` column sat in the WP13 fixture layout (K, 0-based
+# 10; the live tab has it in L since the 2026-09-30 Approach column). Reads
+# never use this: `smartlead_tab_split` finds the column by its header text.
+# Kept only for the selftest's grid builders, whose headers put it at 10.
 SMARTLEAD_ID_COL = 10
 
+# What the Smartlead path needs from the header row.
+SMARTLEAD_TAB_FIELDS = ("name", "status", "smartlead_id")
 
-def smartlead_tab_ids(grid: list[list[str]]) -> list[tuple[int, str, str]]:
-    """[(row_number, tab name, smartlead id)] in tab order, header skipped,
-    entirely-blank rows skipped (they are the tab's lane separators and are
-    not rows). A short row is a normal row - the Sheets API truncates
-    trailing empty cells - so index defensively, never `cells[10]`."""
-    out: list[tuple[int, str, str]] = []
+
+def smartlead_tab_split(grid: list[list[str]]
+                        ) -> tuple[list[tuple[int, str, str]], list[tuple[int, str, str]]]:
+    """`(active, archived)`, each `[(row_number, tab name, smartlead id)]` in
+    tab order. Columns come from the header row by text
+    (`campaign_reconcile.resolve_layout`: name, Status, Smartlead id — a
+    missing one raises `TabHeaderError`), never by position. `active` is
+    every Live or Planning row (a blank or unknown Status reads Planning);
+    `archived` is every Archived row, which this tool never configures.
+    Lane separators (nothing but, at most, a Status value) are skipped: they
+    are not rows. A short row is a normal row — the Sheets API truncates
+    trailing empty cells."""
+    from .campaign_reconcile import (  # noqa: PLC0415 - circular at import time
+        STATUS_ARCHIVED, is_blank_row, normalise_status, resolve_layout)
+    layout = resolve_layout(grid[0] if grid else [], required=SMARTLEAD_TAB_FIELDS)
+    active: list[tuple[int, str, str]] = []
+    archived: list[tuple[int, str, str]] = []
     for index, cells in enumerate(grid, start=1):
         if index == 1:
             continue  # the header
-        if not any((c or "").strip() for c in cells):
-            continue  # a blank lane-separator row: never arrives anywhere
-        name = cells[0].strip() if len(cells) > 0 else ""
-        smartlead_id = cells[SMARTLEAD_ID_COL].strip() if len(cells) > SMARTLEAD_ID_COL else ""
-        out.append((index, name, smartlead_id))
-    return out
+        if is_blank_row(cells, layout):
+            continue  # a lane-separator row: never arrives anywhere
+        entry = (index, layout.cell(cells, "name"), layout.cell(cells, "smartlead_id"))
+        status, _known = normalise_status(layout.cell(cells, "status"))
+        (archived if status == STATUS_ARCHIVED else active).append(entry)
+    return active, archived
+
+
+def smartlead_tab_ids(grid: list[list[str]]) -> list[tuple[int, str, str]]:
+    """The Live and Planning rows of `smartlead_tab_split`: the campaigns
+    this tool configures. Archived rows are left out."""
+    return smartlead_tab_split(grid)[0]
 
 
 DESIRED_SCALARS = {
@@ -592,7 +623,9 @@ def configure(provider: InstantlyProvider, pm_campaigns: dict[str, str], by_id: 
 # ────────────────────────────────────────────────────────── smartlead: discover
 
 def _smartlead_discover_ids(stage, tab_ids: list[tuple[int, str, str]],
-                            live_ids: set[str]) -> list[tuple[int, str, str]]:
+                            live_ids: set[str], *,
+                            archived: list[tuple[int, str, str]] = ()
+                            ) -> list[tuple[int, str, str]]:
     """The `discover` half of `smartlead_run`, split out so it can be tested
     with no `SmartleadProvider` and no pool at all: every non-blank tab row
     arrives as `row<n>:<name>`. A blank column K stops `setup:no_smartlead_id`.
@@ -607,8 +640,16 @@ def _smartlead_discover_ids(stage, tab_ids: list[tuple[int, str, str]],
     that killed the whole run before any report was written; it also meant
     `campaigns_report[sid]` would have silently overwritten the first row's
     entry with the second's. Returns the surviving `(row, name, id)`
-    triples, in tab order, each with a DISTINCT id."""
+    triples, in tab order, each with a DISTINCT id.
+
+    `archived` (`smartlead_tab_split`'s second list) arrives too and every
+    one stops `setup:archived`, before and apart from the id checks: an
+    Archived row is never configured, and its id is never claimed."""
     stage.arrive([f"row{row}:{name}" for row, name, _sid in tab_ids])
+    stage.arrive([f"row{row}:{name}" for row, name, _sid in archived])
+    for row, name, sid in archived:
+        stage.stop(f"row{row}:{name}", "setup:archived",
+                   detail=f"campaign {sid} left untouched" if sid else "")
     surviving: list[tuple[int, str, str]] = []
     claimed: dict[str, int] = {}
     for row, name, sid in tab_ids:
@@ -636,8 +677,10 @@ def smartlead_run(provider, ledger, tab_grid: list[list[str]], *,
     """The Smartlead sibling of the Instantly `main()` body — same three
     stage names (`pool`, `discover`, `configure`) so the report shape is
     unchanged, built on top of `provider.assign_accounts`/`update_campaign`
-    (`smartlead.py`) instead of raw-dict PATCHes, and column K
-    (`smartlead_tab_ids`) instead of `PM_CAMPAIGNS`.
+    (`smartlead.py`) instead of raw-dict PATCHes, and the tab's
+    `Smartlead id` column (`smartlead_tab_split`, found by header text)
+    instead of `PM_CAMPAIGNS`. Only Live and Planning rows are configured;
+    Archived rows stop `setup:archived` at `discover`.
 
     `provider` is a `SmartleadProvider` (or a stand-in exposing the same
     surface — every selftest here uses one). Never calls `provider.activate()`
@@ -659,10 +702,12 @@ def smartlead_run(provider, ledger, tab_grid: list[list[str]], *,
         reason = excluded_by_email.get(email)
         pool_stg.stop(email, reason) if reason else pool_stg.pass_on(email)
 
-    # ---- discover: every non-blank tab row -> one of Smartlead's own ids
-    tab_ids = smartlead_tab_ids(tab_grid)
+    # ---- discover: every non-blank tab row -> one of Smartlead's own ids.
+    # Archived rows arrive and stop `setup:archived`; only Live and
+    # Planning rows can survive to `configure`.
+    tab_ids, archived = smartlead_tab_split(tab_grid)
     live_ids = {str(c.id) for c in provider.campaigns()}
-    surviving = _smartlead_discover_ids(discover_stg, tab_ids, live_ids)
+    surviving = _smartlead_discover_ids(discover_stg, tab_ids, live_ids, archived=archived)
 
     # ---- configure: the empty-pool hard guard comes first and is absolute.
     # Zero writes of ANY kind when the pool itself is empty — no pool
@@ -1501,12 +1546,12 @@ def selftest() -> bool:
         # already landed. `campaigns_report[sid]` would also have silently
         # overwritten the first row's entry with the second's had the crash
         # not happened first.
-        dup_header = ["name", "Instantly id", "niche", "sub-niche", "target_level",
+        dup_header = ["name", "Status", "Instantly id", "niche", "sub-niche", "target_level",
                       "persona", "Employee_range", "use-case", "required vars",
-                      "live", "Smartlead id"]
+                      "Smartlead id"]
         dup_rows = [
-            ["sales/dup-a"] + [""] * 9 + ["4001"],
-            ["sales/dup-b"] + [""] * 9 + ["4001"],  # same id as the row above
+            ["sales/dup-a", "Planning"] + [""] * 8 + ["4001"],
+            ["sales/dup-b", "Planning"] + [""] * 8 + ["4001"],  # same id as the row above
         ]
         dup_grid = [dup_header] + dup_rows
         dup_provider = _FakeSmartlead(happy_accounts_with_warmup, {"4001": {}})
@@ -1579,8 +1624,8 @@ def selftest() -> bool:
         # consecutive sheet rows. Keying the stagger on the raw row number
         # (the pre-fix behaviour) wraps `% 36` and collides; keying on
         # position among survivors (the fix) never does, for any row span.
-        sparse_header = ["name", "niche", "sub-niche", "target_level", "persona",
-                         "Employee_range", "use-case", "required vars", "live",
+        sparse_header = ["name", "Status", "niche", "sub-niche", "target_level", "persona",
+                         "Employee_range", "use-case", "required vars",
                          "note", "smartlead_id"]
         blank_rows = {26, 31, 36}
         sparse_ids = iter(range(7001, 7036))
@@ -1588,12 +1633,15 @@ def selftest() -> bool:
         sparse_live_ids = set()
         for r in range(2, 40):  # rows 2..39: 38 rows, 3 blank -> 35 campaigns
             if r in blank_rows:
-                sparse_data_rows.append([""] * 11)
+                blank_row = [""] * 11
+                blank_row[1] = "Archieved"   # the live tab's separators carry a Status
+                sparse_data_rows.append(blank_row)
             else:
                 cid = str(next(sparse_ids))
                 sparse_live_ids.add(cid)
                 row = [""] * 11
                 row[0] = f"row{r}"
+                row[1] = "Planning"
                 row[SMARTLEAD_ID_COL] = cid
                 sparse_data_rows.append(row)
         sparse_grid = [sparse_header] + sparse_data_rows
@@ -1613,6 +1661,94 @@ def selftest() -> bool:
               "(no two campaigns share a start time on the shared pool)",
               len(set(sparse_starts)), 35)
 
+        print("\nStatus (2026-09-30): Archived rows are never configured")
+        from .campaign_reconcile import CURRENT_HEADER, resolve_layout  # noqa: PLC0415
+        status_header = list(CURRENT_HEADER)
+        st_layout = resolve_layout(status_header)
+        st_name, st_status, st_sid = (st_layout.col("name"), st_layout.col("status"),
+                                      st_layout.col("smartlead_id"))
+
+        def _st_row(name, status, sid):
+            cells = [""] * len(status_header)
+            cells[st_name], cells[st_status], cells[st_sid] = name, status, sid
+            return cells
+
+        separator = [""] * len(status_header)
+        separator[st_status] = "Archieved"
+        status_grid = [
+            status_header,
+            _st_row("sales/old-a", "Archieved", "5001"),     # 2
+            _st_row("sales/old-b", "archived", "5002"),      # 3
+            separator,                                        # 4: lane separator
+            _st_row("sales/live-a", "Live", "5003"),          # 5
+            _st_row("sales/plan-a", "Planning", "5004"),      # 6
+            _st_row("sales/blank-status", "", "5005"),        # 7: reads Planning
+            _st_row("sales/plan-no-id", "Planning", ""),      # 8
+            _st_row("li/podcast/L4/Owner/no-note", "Archieved", ""),   # 9
+        ]
+        active, archived_rows = smartlead_tab_split(status_grid)
+        check("smartlead_tab_split: Live, Planning and blank-status rows are active",
+              [(r, sid) for r, _n, sid in active],
+              [(5, "5003"), (6, "5004"), (7, "5005"), (8, "")])
+        check("smartlead_tab_split: 'Archieved'/'archived' rows are archived; the "
+              "Status-only separator is not a row",
+              [(r, sid) for r, _n, sid in archived_rows], [(2, "5001"), (3, "5002"), (9, "")])
+        check("smartlead_tab_ids is the active list only",
+              smartlead_tab_ids(status_grid), active)
+
+        status_provider = _FakeSmartlead(
+            happy_accounts_with_warmup, {cid: {} for cid in ("5001", "5002", "5003", "5004",
+                                                             "5005")})
+        status_ledger = Ledger("selftest-smartlead-status", vocabulary=VOCABULARY)
+        status_result = smartlead_run(status_provider, status_ledger, status_grid,
+                                      config={}, apply=False)
+        status_discover = status_ledger.stage("discover").to_dict()
+        check("discover stops every Archived row setup:archived",
+              sorted(s["id"] for s in status_discover["stopped"]
+                     if s["reason"] == "setup:archived"),
+              ["row2:sales/old-a", "row3:sales/old-b", "row9:li/podcast/L4/Owner/no-note"])
+        check("no pool assignment or schedule write ever names an archived campaign",
+              [c for c in status_provider.calls
+               if c[0] in ("assign_accounts", "update_campaign") and c[1] in ("5001", "5002")],
+              [])
+        check("Live and Planning campaigns (5003/5004/5005) are configured",
+              sorted(status_result["campaigns"]), ["5003", "5004", "5005"])
+        check("status run balances", status_ledger.balanced(), True)
+
+        reordered = [list(reversed(r + [""] * (len(status_header) - len(r))))
+                     for r in status_grid]
+        check("a reversed-column grid splits identically (columns by header text)",
+              smartlead_tab_split(reordered), (active, archived_rows))
+        try:
+            smartlead_tab_split([[h for h in status_header if h != "Status"]])
+            check("a grid with no Status header raises", "no exception", "TabHeaderError")
+        except ValueError as e:
+            check("a grid with no Status header raises, naming it", "'Status'" in str(e), True)
+
+        print("\nStatus: pm_campaigns (Instantly path) skips Archived rows and never "
+              "falls back to the hardcoded dict because every row is archived")
+        from unittest import mock  # noqa: PLC0415
+        from . import campaign_reconcile as _cr  # noqa: PLC0415
+        inst_grid = [status_header]
+        for name, status, inst_id in (("sales/Ops/L3/Head/11-250/a", "Archieved", "i-arch"),
+                                      ("sales/Ops/L3/Head/11-250/b", "Live", "i-live"),
+                                      ("sales/Ops/L3/Head/11-250/c", "Planning", "i-plan")):
+            cells = [""] * len(status_header)
+            cells[st_name], cells[st_status] = name, status
+            cells[st_layout.col("instantly_id")] = inst_id
+            cells[st_layout.col("channel")] = "Email"
+            inst_grid.append(cells)
+        with mock.patch.object(_cr, "read_tab", lambda *a, **k: inst_grid):
+            got = pm_campaigns()
+        check("pm_campaigns: the Live and Planning Instantly ids only",
+              got, {"i-live": "sales/Ops/L3/Head/11-250/b",
+                    "i-plan": "sales/Ops/L3/Head/11-250/c"})
+        all_archived = [inst_grid[0], inst_grid[1]]
+        with mock.patch.object(_cr, "read_tab", lambda *a, **k: all_archived):
+            got_none = pm_campaigns()
+        check("pm_campaigns: an all-Archived tab configures nothing (no fallback)",
+              got_none, {})
+
     return ok
 
 
@@ -1621,7 +1757,8 @@ def selftest() -> bool:
 def _main_smartlead(args) -> int:
     """The Smartlead branch of `main()`. Constructs `SmartleadProvider`
     directly from `.smartlead` (`provider._REGISTRY` gains its 'smartlead'
-    entry in WP15), reads column K off the live Campaigns tab, and delegates
+    entry in WP15), reads the `Smartlead id` column (by header text) off the
+    live Campaigns tab, and delegates
     the whole run to `smartlead_run`."""
     from .smartlead import SmartleadProvider  # noqa: PLC0415
 
@@ -1654,8 +1791,16 @@ def _main_smartlead(args) -> int:
     started = datetime.now(timezone.utc).isoformat()
     ledger = Ledger("instantly_setup", vocabulary=VOCABULARY)
 
-    tab_ids = smartlead_tab_ids(tab_grid)
+    try:
+        # Columns by header text; a missing name/Status/Smartlead id header
+        # refuses the run before any pool or schedule write.
+        tab_ids, archived = smartlead_tab_split(tab_grid)
+    except ValueError as e:
+        print(f"smartlead: refusing to run: {e}", file=sys.stderr)
+        return 2
     zero_ids = not any(sid for _row, _name, sid in tab_ids)
+    print(f"smartlead: {len(tab_ids)} Live/Planning rows, {len(archived)} Archived rows "
+          f"skipped")
 
     result = smartlead_run(sl_provider, ledger, tab_grid, config=config, apply=args.apply)
 
@@ -1675,8 +1820,8 @@ def _main_smartlead(args) -> int:
     }
 
     if zero_ids:
-        print("smartlead: column K carried 0 campaign ids - WP12 has not written them yet; "
-              "zero campaigns configured")
+        print("smartlead: no Live or Planning row carries a Smartlead id yet - "
+              "campaign_reconcile has not written them; zero campaigns configured")
 
     _print_report(report)
 

@@ -89,7 +89,6 @@ AWS_REGION_DEFAULT = "us-east-1"
 DEFAULT_WEBHOOK_ID = "855794"
 DEFAULT_MIN_MAILBOXES = 10
 MIN_WARMUP_DAYS = 14
-EXPECTED_CAMPAIGN_COUNT = 35
 REQUIRED_WEBHOOK_EVENTS = frozenset({
     "EMAIL_REPLY", "EMAIL_BOUNCE", "LEAD_UNSUBSCRIBED", "LEAD_CATEGORY_UPDATED",
 })
@@ -247,18 +246,61 @@ def check_attio_schema(ctx: _Ctx) -> tuple[str, str]:
             f"{len(gaps)} gap(s): {', '.join(gaps)} — run schema apply --apply")
 
 
+def _verdict_text(v: dict | None) -> str:
+    if not v:
+        return "0 rows"
+    routing, configured = v["routing"], v["configured"]
+    text = (f"routing {routing['passed']}/{routing['total']}; "
+            f"configured {configured['passed']}/{configured['total']}")
+    if configured["reasons"]:
+        text += " (" + ", ".join(f"{k} x{n}"
+                                 for k, n in sorted(configured["reasons"].items())) + ")"
+    return text
+
+
+def judge_routing(cr: dict) -> tuple[str, str]:
+    """The go verdict over one `campaign_reconcile` report body
+    (`report["report"]`). Only Live rows route leads (Status column,
+    2026-09-30), so the go condition is the LIVE email rows alone
+    (`by_status["Live"]`); Planning rows are reported beside them and never
+    decide the go, and Archived rows are only counted.
+
+        no Live email row          blocked_luka   flipping a row to Live is his call
+        a Live row fails ROUTING   failing        not one correctly named campaign
+        every Live row CONFIGURED  ok
+        short only on not_configured  blocked_jay  no senders/BCC yet (the fleet)
+        anything else              failing
+    """
+    by_status = cr.get("by_status")
+    if not isinstance(by_status, dict) or "Live" not in by_status:
+        return ("unverified",
+                "campaign_reconcile report carries no by_status verdict (pre-Status report?)")
+    live, planning = by_status.get("Live"), by_status.get("Planning")
+    counts = cr.get("status_counts") or {}
+    detail = (f"Live: {_verdict_text(live)} | Planning: {_verdict_text(planning)} | "
+              f"Archived: {counts.get('Archived', 0)} skipped")
+    live_routing, live_configured = live["routing"], live["configured"]
+    if live_routing["total"] == 0:
+        return ("blocked_luka",
+                "0 Live email rows on the Campaigns tab: the email go needs at least one "
+                "row's Status set to Live (a human decision) | " + detail)
+    if live_routing["passed"] != live_routing["total"]:
+        return "failing", detail
+    if live_configured["passed"] == live_configured["total"]:
+        return "ok", detail
+    if set(live_configured["reasons"]) <= {"check:not_configured"}:
+        return "blocked_jay", detail
+    return "failing", detail
+
+
 def check_routing(ctx: _Ctx) -> tuple[str, str]:
-    """Item 3: `campaign_reconcile --provider smartlead --routing-only`.
-    ROUTING (is every tab row one correctly named campaign with matching
-    copy) is the ok/not-ok bar. CONFIGURED (can it also currently send —
-    senders, BCC, schedule) is recorded as detail only, because a routing-
-    correct-but-not-yet-sendable tab is exactly WP12's documented, expected
-    state while WP13's fleet is empty — see `routing_verdict`'s docstring.
-    When routing itself is short of 35/35, that is a real defect
-    (`cutover:failing`); when routing is clean but configured is short
-    PURELY on `check:not_configured` (no senders/BCC yet), that is the fleet
-    gap, `cutover:blocked_jay`; any other configured shortfall is a genuine
-    defect, `cutover:failing`."""
+    """Item 3: `campaign_reconcile --provider smartlead --routing-only`, read
+    back from its report and judged by `judge_routing`: the go condition is
+    every LIVE email row being one correctly named, configured campaign;
+    Planning rows are reported separately; zero Live rows blocks the email
+    go on Luka. CONFIGURED short purely on `check:not_configured` (no
+    senders/BCC yet) is the fleet gap, `cutover:blocked_jay`, exactly as
+    before the Status column — see `routing_verdict`'s docstring."""
     from . import campaign_reconcile
 
     argv = ["--provider", "smartlead", "--routing-only", "--label", "cutover-routing"]
@@ -282,27 +324,16 @@ def check_routing(ctx: _Ctx) -> tuple[str, str]:
 
     match = re.search(r"wrote (\S+\.json)", combined)
     if not match:
-        return "unverified", "campaign_reconcile ran but printed no report path to parse"
+        tail = combined.strip().splitlines()[-1:] or [""]
+        return ("unverified",
+                f"campaign_reconcile ran but printed no report path to parse: {tail[0][:300]}")
     try:
         with open(match.group(1)) as f:
             cr_report = json.load(f)
-        routing = cr_report["report"]["routing"]
-        configured = cr_report["report"]["configured"]
+        body = cr_report["report"]
     except (OSError, KeyError, json.JSONDecodeError) as e:
         return "unverified", f"could not read {match.group(1)}: {e}"
-
-    detail = (f"routing {routing['passed']}/{routing['total']}; "
-              f"configured {configured['passed']}/{configured['total']}")
-    if configured["reasons"]:
-        detail += " (" + ", ".join(f"{k} x{v}" for k, v in sorted(configured["reasons"].items())) + ")"
-
-    if routing["total"] != EXPECTED_CAMPAIGN_COUNT or routing["passed"] != routing["total"]:
-        return "failing", detail
-    if configured["passed"] == configured["total"]:
-        return "ok", detail
-    if set(configured["reasons"]) <= {"check:not_configured"}:
-        return "blocked_jay", detail
-    return "failing", detail
+    return judge_routing(body)
 
 
 def check_fleet(ctx: _Ctx) -> tuple[str, str]:
@@ -567,8 +598,8 @@ def check_linkedin_go(ctx: _Ctx) -> tuple[str, str]:
 CHECKS: tuple[tuple[str, str, Callable[[_Ctx], tuple[str, str]]], ...] = (
     ("email", "SENDING_PROVIDER=smartlead in .env and the Lambda", check_sending_provider),
     ("both", "Attio schema: 0 missing", check_attio_schema),
-    ("email", f"Routing: {EXPECTED_CAMPAIGN_COUNT}/{EXPECTED_CAMPAIGN_COUNT} tab rows are one "
-     f"correctly named campaign", check_routing),
+    ("email", "Routing: every Live email tab row is one correctly named, configured campaign",
+     check_routing),
     ("email", "Fleet: mailboxes pool-ready with BCC", check_fleet),
     ("email", "Webhook subscription live with real deliveries", check_webhook),
     ("both", "sweep_completed scheduled", check_sweep_scheduled),
@@ -787,6 +818,62 @@ def selftest() -> int:
             status, detail = check_linkedin_go(ctx)
             _check("two dated lines (pilot + day's quota) -> ok", status == "ok")
             _check("both matching lines land in the detail", detail.count("2026-09-16") == 2)
+
+        print("judge_routing: Live email rows are the go condition, Planning is reported apart")
+
+        def _v(rp, rt, cp, ct, reasons=None, rreasons=None):
+            return {"routing": {"passed": rp, "total": rt, "reasons": rreasons or {}},
+                    "configured": {"passed": cp, "total": ct, "reasons": reasons or {}}}
+
+        def _body(live, planning, archived=45):
+            return {"by_status": {"Live": live, "Planning": planning},
+                    "status_counts": {"Live": live["routing"]["total"],
+                                      "Planning": planning["routing"]["total"],
+                                      "Archived": archived}}
+
+        today = _body(_v(0, 0, 0, 0), _v(0, 10, 0, 10, {"check:missing_id": 10},
+                                         {"check:missing_id": 10}))
+        status, detail = judge_routing(today)
+        _check("zero Live email rows -> blocked_luka (the 2026-09-30 tab)", status == "blocked_luka")
+        _check("...with a clear detail naming the Live requirement",
+               "0 Live email rows" in detail and "Status set to Live" in detail)
+        _check("...and Planning plus Archived still reported",
+               "Planning: routing 0/10" in detail and "Archived: 45 skipped" in detail)
+        planning_broken = _body(_v(2, 2, 2, 2), _v(0, 10, 0, 10, {"check:missing_id": 10},
+                                                   {"check:missing_id": 10}))
+        _check("Live all green -> ok even while every Planning row fails (Planning never "
+               "decides the go)", judge_routing(planning_broken)[0] == "ok")
+        _check("Live short only on not_configured -> blocked_jay",
+               judge_routing(_body(_v(3, 3, 0, 3, {"check:not_configured": 3}),
+                                   _v(0, 0, 0, 0)))[0] == "blocked_jay")
+        _check("a Live row failing routing -> failing",
+               judge_routing(_body(_v(2, 3, 2, 3, {"check:name_mismatch": 1},
+                                      {"check:name_mismatch": 1}), _v(0, 0, 0, 0)))[0]
+               == "failing")
+        _check("a Live configured shortfall that isn't not_configured -> failing",
+               judge_routing(_body(_v(3, 3, 2, 3, {"check:vars_missing": 1}),
+                                   _v(0, 0, 0, 0)))[0] == "failing")
+        _check("a pre-Status report (no by_status) -> unverified, never a guess",
+               judge_routing({"routing": {"passed": 35, "total": 35, "reasons": {}}})[0]
+               == "unverified")
+
+        print("check_routing reads the reconcile report it just wrote")
+        from . import campaign_reconcile as _cr
+        fake_report_path = os.path.join(d, "fake-reconcile.json")
+        with open(fake_report_path, "w") as f:
+            json.dump({"report": today}, f)
+
+        def _fake_main(argv):
+            print(f"wrote {fake_report_path}", file=sys.stderr)
+            return 1
+
+        with mock.patch.object(_cr, "main", _fake_main):
+            status, detail = check_routing(_selftest_ctx())
+        _check("check_routing -> blocked_luka on the zero-Live report",
+               status == "blocked_luka" and "Planning: routing 0/10" in detail)
+        _check("the routing row's label no longer promises a fixed 35",
+               any(fn is check_routing and "Live" in item and "35" not in item
+                   for _ch, item, fn in CHECKS))
 
     print(f"\n{len(failures)} failing check(s)" if failures else "\nall cutover selftest checks passed")
     return 0 if not failures else 1

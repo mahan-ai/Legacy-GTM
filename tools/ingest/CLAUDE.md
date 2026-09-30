@@ -7,7 +7,14 @@
   not a future step. Instantly gets no writes ever again. Its history
   stays readable through `InstantlyProvider`, but nothing pushes leads or
   edits campaigns there anymore.
-- **Live:** all 35 campaigns exist in Smartlead with tab ids in column K
+- **The Campaigns tab (2026-09-30):** a `Status` column (Live / Planning /
+  Archived) replaced the TRUE/FALSE `live` column, and every tool in this
+  package finds its columns by header text, never by position (see "The
+  Campaigns tab: Status and header-resolved columns" below). The 35
+  original email campaigns are Archived on the tab and in Smartlead; the
+  new email rows are Planning.
+- **Live:** the 35 original campaigns exist in Smartlead (archived
+  2026-09-30) with tab ids in the `Smartlead id` column
   (`campaign_reconcile --provider smartlead`); webhook ingress is the
   Vercel proxy (`POST /api/webhook?source=smartlead&k=...`) because the
   Lambda's own Function URL is blocked account-wide; the completion sweep
@@ -37,7 +44,7 @@
   (Unipile + Convex, `tools/linkedin/`, provider `unipile`). HeyReach
   retired 2026-09-24 (decisions.md 2026-09-24 17:26); nothing from it is
   pending in this package. `dispatch.py` routes email and LinkedIn out
-  of the SAME `execute()` call: each Campaigns-tab row's channel (column L)
+  of the SAME `execute()` call: each Campaigns-tab row's `channel` column
   decides, Email rows go to `SENDING_PROVIDER` and every LinkedIn row goes
   to `unipile`. The design is in this file's "WPL2" section; what the
   retirement changed, and the external steps it leaves, are in "LinkedIn:
@@ -108,9 +115,9 @@ Deploy: `./tools/ingest/deploy/deploy.sh` (idempotent; plain zip, no Docker).
 | `smartlead_categories.json` | — | Smartlead lead-category name → our event name. Configuration, not code |
 | `unipile_provider.py` | — | `UnipileProvider`, the `SendingProvider` surface against the LinkedIn engine (Unipile + Convex, `tools/linkedin/`, provider `unipile`), reached only through `tools/linkedin/engine_client.py`. The only LinkedIn provider; see "LinkedIn: the engine" below |
 | `render_linkedin.py` | — | Pure LinkedIn copy rendering (PRD §7.3): the rendering rules, the post-render no-brace gate, the note-length check and deterministic variant assignment. The engine sends what it renders verbatim |
-| `campaign_reconcile.py` | — | Make the email provider match the Campaigns tab, and fail loudly while it doesn't. `--provider instantly\|smartlead`; LinkedIn rows are never reconciled here (an Email run excludes them by channel and lists them under `excluded_rows`). `--routing-only` for the e2e check, `--variant-policy all\|first-only\|refuse` (Smartlead only), `--content-copy doc\|placeholder` (default `doc`), `--rename-b-header`, `--apply`, `--selftest` |
+| `campaign_reconcile.py` | — | Make the email provider match the Campaigns tab, and fail loudly while it doesn't. `--provider instantly\|smartlead`; LinkedIn rows are never reconciled here (an Email run excludes them by channel and lists them under `excluded_rows`). `--routing-only` for the e2e check, `--variant-policy all\|first-only\|refuse` (Smartlead only), `--content-copy doc\|placeholder` (default `doc`), `--rename-b-header` (renames the header-resolved Instantly id column's header), `--apply`, `--selftest`. Columns by header text; Archived rows stop `table:archived` and are never written, checked or reported as orphans |
 | `copy_doc.py` | — | Pure parser for the campaign-copy-review doc, the verbatim source of all 35 campaigns' copy and config on Smartlead, plus a second parser (`copy_doc.parse_linkedin*`, mirroring `parse_text`/`parse`) for the LinkedIn sequence doc (`copy_doc.LINKEDIN_COPY_DOC`, `context/strategy/linkedin-sequences-2026-09-16.md`), a different shape entirely, whose `{{token}}` copy dispatch hands the LinkedIn engine. `--validate PATH` for the Smartlead shape; `--linkedin --validate PATH` for the LinkedIn one |
-| `cutover.py` | — | The WP15 go checklist as a real, read-only tool. Live-evaluated items, channel-tagged (`'email'`, `'linkedin'` or `'both'`): the ten original email/both items plus two LinkedIn items (planner LinkedIn block, LinkedIn go), no `--apply` anywhere. `--channel email\|linkedin\|all` (default `all`) filters which rows run; `report['go_by_channel']` reports `{'email': ..., 'linkedin': ...}` separately. `--strict` (exit 1 while go is false), `--min-mailboxes`, `--webhook-id`, `--label`, `--selftest` |
+| `cutover.py` | — | The WP15 go checklist as a real, read-only tool. Live-evaluated items, channel-tagged (`'email'`, `'linkedin'` or `'both'`): the ten original email/both items plus two LinkedIn items (planner LinkedIn block, LinkedIn go), no `--apply` anywhere. `--channel email\|linkedin\|all` (default `all`) filters which rows run; `report['go_by_channel']` reports `{'email': ..., 'linkedin': ...}` separately. The routing row's go condition is the Live email rows (`judge_routing`); zero Live rows blocks the email go on Luka. `--strict` (exit 1 while go is false), `--min-mailboxes`, `--webhook-id`, `--label`, `--selftest` |
 | `enrollment_repair.py` | — | Closes false `Active` state a failed push leaves behind. `--cohort PATH`, `--failed-run PATH`, `--since`, `--apply` (nothing in the codebase calls this for it; standing instruction is dry only), `--selftest` |
 | `events.py` | — | Webhook event ingress; Instantly and Smartlead POST here. LinkedIn activity reaches Attio through the engine's own mirror, never here. `--report`, `--replay FILE`, `--label`, `--selftest` |
 | `deliverability.py` | — | The weekly READ-ONLY deliverability collector: DNS + blocklists per domain, Smartlead warm-up + InboxKit bounces per mailbox, Smartlead campaign analytics + settings. Writes `runs/<date>-<label>.json` (ledger + `snapshot`) and a `.md` of data tables. See "The weekly deliverability collector" below |
@@ -147,6 +154,43 @@ LinkedIn changes and has nothing to do with LinkedIn.
 
 **Everything is dry-run by default.** `Attio(dry_run=True)` is the constructor
 default, so a caller who forgets gets a no-op rather than a surprise mutation.
+
+## The Campaigns tab: Status and header-resolved columns
+
+Luka replaced the TRUE/FALSE `live` column with `Status` on 2026-09-30
+(decisions.md, "Campaigns tab"). The load-bearing facts for this package:
+
+- **Columns are found by header text, never by position.**
+  `campaign_reconcile.resolve_layout` matches the header row after
+  lowercasing, trimming and treating spaces, underscores and hyphens as
+  equal (`Smartlead id` = `smartlead_id`). A missing required header (for
+  reconcile: `name`, `Status`, `required vars`, `channel`, and the run's id
+  column) raises `TabHeaderError` before any row is read; a known header
+  appearing twice raises too. The id write-back letter comes from the same
+  header, so no write can land in Status because a column moved. The tab
+  moved twice on 2026-09-30 alone (`Status` at B, then `Approach` at C);
+  the live layout is `campaign_reconcile.CURRENT_HEADER`, used only as the
+  default for `id_index`/`id_column` callers with no header in hand.
+- **Status values.** `normalise_status`: trimmed, case-insensitive; `live`
+  is Live, anything starting `archiv` or `archiev` is Archived (the tab
+  says "Archieved"), `planning` is Planning, and blank or anything else
+  reads Planning with a `table:status_defaulted` flag carrying the raw
+  value.
+- **Live and Planning rows reconcile alike** (created, configured, checked
+  as drafts), so flipping a row to Live needs no further setup. Only Live
+  rows route leads.
+- **Archived rows are never written.** `campaign_reconcile` stops them
+  `table:archived` before copy/match/apply/check; their campaign ids are
+  never adopted (`plan`'s `archived_ids`; a Live/Planning row carrying one
+  stops `match:archived_id`), never fetched or checked, and never reported
+  as orphans. `instantly_setup` stops them `setup:archived` at `discover`
+  (no pool assignment, no schedule write), and `pm_campaigns()` skips them
+  without falling back to the hardcoded dict. A lane-separator row holding
+  only a Status value is a blank, not a row.
+- **Reports carry `status`, not `live`:** each `plan` and `check` entry,
+  `excluded_rows`, plus `status_counts`, `archived_rows`,
+  `archived_campaigns` and `by_status` (the routing/configured verdicts per
+  Status) at the report's top level.
 
 ## The sending provider
 
@@ -405,19 +449,18 @@ name-keyed, idempotent reconciler that already does this job for Instantly;
 `context/process/10-smartlead-migration.md` §3.2 for the full design; the
 load-bearing facts for anyone editing either module:
 
-- **Column K, never column M.** The design (§3.1) proposed the Smartlead id
-  at column M; the standing instruction (2026-09-16) moved it to **K**,
-  header `Smartlead id`, immediately after J (`live`) rather than skipping
-  two columns. `campaign_reconcile.id_column()` selects it from the provider
-  name exactly as `provider.resolved_name()`/`SENDING_PROVIDER` already
-  selects the client. **WP15's equivalent read in `tools/planner/sheet.py`
-  (design §1.9 row 67) must use K too** — this note exists so WP15 does not
-  re-derive M from the design doc.
-- **Column B (`instantly_id`) is frozen and is NEVER written by the
-  smartlead path** — not a data cell, not the header. The B1 header rename
-  is behind `--rename-b-header`, default off; every run prints B1's current
-  value instead. History stays readable and a rollback stays a one-line env
-  change.
+- **The Smartlead id lives in the column headed `Smartlead id`** (L on the
+  live tab since the 2026-09-30 `Status` and `Approach` inserts; it was K
+  from 2026-09-16, and the design's §3.1 proposed M). Every reader finds it
+  by header text; `campaign_reconcile.id_column()`/`id_index()` select it
+  from the provider name exactly as `provider.resolved_name()`/
+  `SENDING_PROVIDER` already selects the client.
+- **The `Instantly id` column is frozen and is NEVER written by the
+  smartlead path** — not a data cell, not the header. Its header rename to
+  `instantly_id` is behind `--rename-b-header` (historical name; it targets
+  whichever column the header resolves to), default off; every run prints
+  the current header instead. History stays readable and a rollback stays
+  a one-line env change.
 - **The copy source on Smartlead is
   `context/strategy/campaign-copy-review-2026-09-15.md`, parsed by
   `copy_doc.py`.** There is no sibling campaign to clone from on an empty
@@ -436,8 +479,8 @@ load-bearing facts for anyone editing either module:
 - **The tab's `required vars` are renamed at CHECK time**
   (`campaign_reconcile.expected_vars`), because the tab says `firstName` and
   the migrated copy says `{{first_name}}`. Without this every one of the 35
-  rows fails `check:vars_missing`. The tab's column I is never written by
-  this tool.
+  rows fails `check:vars_missing`. The tab's `required vars` column is
+  never written by this tool.
 - **Sequencing dependency on WP13, expected and not a bug:**
   `check:not_configured` will stop every row on `bcc_list` and `email_list`
   until WP13 sets `bcc = crm@naironai.com` on every mailbox and assigns the
@@ -1001,20 +1044,19 @@ only LinkedIn sending path. Its design and state live in
 `context/process/12-linkedin-engine-prd.md` and `tools/linkedin/CLAUDE.md`;
 this section covers only what `tools/ingest` does for the channel.
 
-- **Routing.** Column L of the Campaigns tab (`channel`: `Email` |
+- **Routing.** The Campaigns tab's `channel` column (`Email` |
   `LinkedIn`, blank = `Email`) picks the channel per row. Every LinkedIn
   row goes to `unipile` (`unipile_provider.py` over
   `tools/linkedin/engine_client.py`); `SENDING_PROVIDER` picks only the
   email provider. `provider.PROVIDERS` is `instantly`, `smartlead`,
   `unipile`, and any other name raises `ProviderError`. Design: the WPL2
   section above.
-- **Column M is the LinkedIn campaign id** (engine campaign ids, per
-  decisions.md 2026-09-24). Code reads it by position
-  (`campaign_reconcile.COL_LINKEDIN_ID`, index 12, and the same index in
-  `tools/planner/sheet.py`) and never requires its header text.
-  `campaign_reconcile` does not manage LinkedIn campaigns: an Email run
-  leaves LinkedIn rows out by channel and lists them under
-  `excluded_rows`.
+- **The `LinkedIn id` column is the LinkedIn campaign id** (engine
+  campaign ids, per decisions.md 2026-09-24; N on the live tab since
+  2026-09-30). `tools/planner/sheet.py` is its reader.
+  `campaign_reconcile` never reads it and does not manage LinkedIn
+  campaigns: an Email run leaves LinkedIn rows out by channel and lists
+  them under `excluded_rows` (with each row's Status).
 - **Enrollment rows.** A LinkedIn push writes `provider = unipile`,
   `channel = LinkedIn` and no provider-id column
   (`enrollment_id_slug('unipile')` is `None`). `campaign_name` is the
@@ -1067,7 +1109,7 @@ this section covers only what `tools/ingest` does for the channel.
   then `schema check`, and cutover's "Attio schema" row, report it
   missing; the old option stays in Attio, create-only); redeploys of the
   `gtm-ingest` Lambda and the Vercel proxy, which keep the old HeyReach
-  handling until then; renaming the live M1 header to `LinkedIn id`; and
+  handling until then; and
   removing the `HEYREACH_*` lines from `.env` by hand (no code reads them).
 
 ## The ledger and the run report
@@ -2827,14 +2869,16 @@ row that couldn't be evaluated live still passes the ledger, but the
 report's top-level `go` boolean (true only when every row is literally
 `ok`) still counts it as not ready.
 
-- **Routing (item 3) keys its ok/not-ok on ROUTING, not CONFIGURED** —
-  `campaign_reconcile --routing-only`'s own distinction
-  (`routing_verdict`'s docstring): a routing-correct, not-yet-sendable tab
-  (every row failing only `check:not_configured`, i.e. no senders yet) is
-  `cutover:blocked_jay`, not `cutover:failing` — that is WP12's documented,
-  expected state while WP13's fleet is empty, and conflating it with a real
-  routing defect (a bad name, a missing id, mismatched copy) would hide the
-  actual bug class this item exists to catch.
+- **Routing (item 3) judges the LIVE email rows only** (`judge_routing`
+  over the reconcile report's `by_status["Live"]`; Status column,
+  2026-09-30). Only Live rows route leads, so Planning rows are reported in
+  the detail beside them and never decide the go, and Archived rows are
+  only counted. Zero Live email rows is `cutover:blocked_luka` (flipping a
+  row to Live is his call). A Live row failing ROUTING is
+  `cutover:failing`; Live rows short only on `check:not_configured` (no
+  senders yet) are `cutover:blocked_jay`, the fleet gap, not a routing
+  defect (`routing_verdict`'s docstring). A pre-Status reconcile report
+  (no `by_status`) reads `unverified`, never a guess.
 - **The webhook read (item 5) is wrapped and undocumented, live-confirmed
   2026-09-16 against subscription 855794.** `GET /webhook/{id}` returns
   `{"ok": true, "data": {...}}`, not the fields at top level; `event_type_map`

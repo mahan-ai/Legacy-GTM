@@ -408,7 +408,11 @@ failure mode that left `campaign_completed` unsubscribed for months.
 ### 3.1 · The Campaigns tab gets a second id column, not a provider column
 
 Header today, verified live 2026-09-15: `A name · B id · C niche · D sub-niche ·
-E level · F persona · G size · H use-case · I vars · J live`.
+E level · F persona · G size · H use-case · I vars · J live`. (Superseded
+2026-09-30: Luka deleted column J `live` and inserted column B `Status`
+(Live / Planning / Archived), shifting B–I right by one; see
+`status-board.md` and `04-decision-layer.md` for the layout as it stands
+today.)
 
 | Change | Why |
 |---|---|
@@ -421,8 +425,10 @@ E level · F persona · G size · H use-case · I vars · J live`.
 cross-lane exclusion silently unable to see across the split. One switch for
 the whole system is simpler, and the thing we actually want.
 
-Column **J (`live`)** is still never written by any tool. Flipping a row live
-stays a human act after `preflight.py` passes.
+Column **J (`live`)** was never written by any tool; flipping a row live
+stayed a human act after `preflight.py` passes. As of 2026-09-30 that boolean
+is gone — column B is `Status` (Live / Planning / Archived) and setting a row
+to Live is still a human act, still gated on pre-flight passing.
 
 ### 3.2 · The 35 campaigns, recreated by an extended `campaign_reconcile`
 

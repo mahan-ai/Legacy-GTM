@@ -37,7 +37,7 @@ it with `python3 -m http.server 8787 --directory docs`.
 > decisions, a Hive agent routes segments at run time) was the August design.
 > The September design in `process/` replaces it: demand comes from the
 > Outreach Planner sheet, routing is a lookup from its Campaigns tab
-> (`live = TRUE`), the only run-time judgment is the L3/L4 hook, and every
+> (Status = Live), the only run-time judgment is the L3/L4 hook, and every
 > tool obeys the ledger law in `process/e2e-tests.md`. Read `process/README.md`
 > first; this file still describes the built plumbing accurately.
 

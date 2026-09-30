@@ -13,16 +13,18 @@ sent.
 **State, 2026-09-16: built.** `tools/planner` implements Read demand, Pick
 accounts, Fill, Route and Research trigger (WP5); routing is generated from
 the Campaigns tab, not hand-written, and reads the sending provider's id from
-column K (Smartlead) with Instantly's id kept in column B as history
+column K (Smartlead) with Instantly's id kept in column C as history
 (`status-board.md` §4). The paragraphs and tables below describe the design
-as written on 2026-09-14 and are otherwise still accurate.
+as written on 2026-09-14 and are otherwise still accurate. Since 2026-09-30
+the tab has a Status column (B: Live / Planning / Archived) in place of the
+old TRUE/FALSE `live` column; only Status = Live rows route.
 
 ## Inputs and outputs
 
 | In | Out |
 |---|---|
 | Planner sheet, tab for the month: P per lane per day (Podcast, Mentorship, Sales, Partnerships, Content advice) | enrollment rows in Attio, written before the push |
-| Campaigns tab: campaign name, Instantly id (column B, history), Smartlead id (column K, live routing key), niche, sub-niche, level, persona, size, use case, required vars, live | leads in the sending provider with every Attio fact as a variable |
+| Campaigns tab: campaign name, Status (column B: Live / Planning / Archived), Instantly id (column C, history), Smartlead id (column K, routing key when Status = Live), niche, sub-niche, level, persona, size, use case, required vars | leads in the sending provider with every Attio fact as a variable |
 | Attio: accounts with state, people with slice, email state, enrollment history | E per lane per day written back to the planner |
 | The two lane skills for L3/L4 hooks (see `05-personalize.md`) | held and refused people, with the reason, in the run report |
 
@@ -34,7 +36,7 @@ as written on 2026-09-14 and are otherwise still accurate.
 | 2 | Pick accounts | only **Available** accounts (state table below); batches of 25; oldest last-touch first | chosen in a session | a query over Attio facts, no new object |
 | 3 | Refill trigger | an account with fewer than 4 benched emailable people in distinct slices goes to Find People first | by hand | automatic, per account |
 | 4 | Fill per account | up to 4 people, one per **slice** (function × seniority × approach), verified email only, in lane-demand order: L4 owners to podcast or mentorship, L3 ops to Ops campaigns, L2 leasing and maintenance managers to their use-case campaigns, L1 to content | by hand | deterministic selector; "two leasing managers at one firm" is impossible by construction |
-| 5 | Route | slice × lane → sending-provider campaign id (Smartlead's, column K; Instantly's, column B, kept as history), from the Campaigns tab where `live = TRUE` | hand-written `routing.json` per run | generated from the sheet; routing is a lookup, not a judgment |
+| 5 | Route | slice × lane → sending-provider campaign id (Smartlead's, column K; Instantly's, column C, kept as history), from the Campaigns tab where Status = Live | hand-written `routing.json` per run | generated from the sheet; routing is a lookup, not a judgment |
 | 6 | Research trigger | people routed to podcast or mentorship go to Personalize and come back with an approved hook; everyone else proceeds | by hand | a status on the person: hook draft / approved / rejected |
 | 7 | Pre-flight | campaign: exists, Active or Paused, delays `[3, 5, 0]`, `bcc_list` crm@, senders, copy present. Lead: verified email, single first name, one per company per run, **not already in a live campaign** (`preflight:in_campaign`, provider-neutral since 2026-09-16), ICP, hook present when the copy needs it | **built**, per target refusal, exits 1 | add: account not Engaged or Cooling; hook status approved; slice not already active at that account |
 | 8 | Enroll, push, dequeue | enrollment row first, then the sending-provider insert (Instantly historically, Smartlead today), then queue removal; a killed run leaves no partial state | **built**, 10 pushed in 116 s | unchanged |
@@ -61,10 +63,11 @@ first send (8-day sequence, 7-day window, 14-day cooldown).
 ## Routing: the Campaigns tab is the routing table and the slice definition
 
 The planner's `Campaigns` tab (sheet `1kQGmoW1n1RA4n_nzf9867MzVTI272-hhx_TMU48no90`)
-lists every destination as one row. **Only rows with `live = TRUE` exist to the
-router.** A slice whose rows are all FALSE has nowhere to go, so its people
-stay benched and the lane's demand cannot be filled through it. On
-2026-09-14 every row is FALSE, so the router would dispatch nobody.
+lists every destination as one row. **Only rows with Status = Live exist to the
+router.** A slice whose rows are all Planning or Archived has nowhere to go, so
+its people stay benched and the lane's demand cannot be filled through it. On
+2026-09-14 every row was FALSE under the old `live` boolean (the tab's
+present-day equivalent: not Live), so the router would dispatch nobody.
 
 The campaign name is the slice key, read left to right:
 
@@ -83,8 +86,8 @@ content  / Maintenance / L2 / Coordinator / 11-250
 | size | company `employee_range` | 11-250 today; the gate already enforces 11-50 and 51-250 |
 | use-case | re-entry key | the last token of the campaign name blocks a person re-entering the same use case; sales rows have one, personalised lanes carry `-` |
 | niche, sub-niche | company `niche`, `sub_niche` | copy applicability: owner-facing use cases exclude Owner-operator |
-| Instantly id (column B) | destination, history | blank rows cannot be live |
-| Smartlead id (column K, 2026-09-16) | destination, live | the routing key today; all 35 rows populated |
+| Instantly id (column C) | destination, history | blank rows cannot be Live |
+| Smartlead id (column K, 2026-09-16) | destination, routing key | the routing key today when Status = Live; all 35 rows populated |
 | required vars | pre-flight | `firstName, location`; podcast and mentorship rows need `outreach_hook` |
 
 **Node 5 in one sentence:** for a picked person, build the key from their
@@ -99,7 +102,7 @@ a use case the person has already been through is skipped.
 3. Add `outreach_hook` to required vars on every podcast and mentorship row.
 4. Persona at L2 maintenance: rows 23 to 25 say Coordinator, row 39 says Supervisor; in `target-roles.md` Maintenance Supervisor is L2 and Coordinator is L1. Pick one.
 5. Spelling: `Maintence` on rows 30, 35, 39.
-6. Flip `live` to TRUE only for campaigns that pass pre-flight's campaign checks; today the 8 sales campaigns are drafts with no mailboxes.
+6. Flip Status to Live only for campaigns that pass pre-flight's campaign checks; today the 8 sales campaigns are drafts with no mailboxes.
 
 ## Lanes, as the tab lays them out
 

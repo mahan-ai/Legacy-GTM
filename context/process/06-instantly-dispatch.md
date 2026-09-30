@@ -34,7 +34,7 @@ where it is; the consolidation only assigns each rule one owner. (Luka,
 | In | Out |
 |---|---|
 | routed people from the decision layer: person id, campaign ids, variables | enrollment row in Attio, created before the push |
-| Campaigns tab rows with `live = TRUE` | a lead in Instantly with `firstName`, `lastName`, `companyName` and ~25 custom variables |
+| Campaigns tab rows with Status = Live | a lead in Instantly with `firstName`, `lastName`, `companyName` and ~25 custom variables |
 | Instantly fleet state: inboxes, daily limits, workspace lead count | webhook events into `events.py`, then Attio person and enrollment fields |
 
 **`routing.json` carries the batch, not just the segments** (2026-09-15):
@@ -50,7 +50,7 @@ more". A routing with no `people` key sweeps the queue exactly as before.
 
 | # | Node | Module | What happens | Current | Designed |
 |---|---|---|---|---|---|
-| 1 | Campaign readiness | `preflight.py` campaign checks | exists; status Active or Paused; step delays `[3, 5, 0]`; `bcc_list` contains crm@; named senders assigned; copy present with resolvable variables | **built**, refusal per campaign | a row on the Campaigns tab may only be flipped `live = TRUE` after this passes; `python3 -m tools.ingest.preflight CAMPAIGN_ID` is the button |
+| 1 | Campaign readiness | `preflight.py` campaign checks | exists; status Active or Paused; step delays `[3, 5, 0]`; `bcc_list` contains crm@; named senders assigned; copy present with resolvable variables | **built**, refusal per campaign | a row on the Campaigns tab may only be flipped to Status = Live after this passes; `python3 -m tools.ingest.preflight CAMPAIGN_ID` is the button |
 | 2 | Seed test | | dropped by decision 2026-09-14; pre-flight's campaign checks carry the delay and BCC invariants | | |
 | 3 | Capacity | none | fleet capacity is **reported, never enforced**: Instantly schedules and rolls over, overfilling beats underfilling (decided 09-14). The workspace lead cap is a guard: refuse a batch that would exceed it | **not built** | lead-cap guard in pre-flight; cleanup of old-niche leads in WP6 |
 | 4 | Lead readiness | `preflight.py` lead checks | verified email; single-token first name; one person per company per run; **not already in any Instantly campaign**; ICP; hook approved when the copy needs it | **built**, 10 of 10 passed on batch 4 | add account state and slice checks from the decision layer |
@@ -104,7 +104,9 @@ since every address passed a third-party verifier.
 (`PM/2026-09/podcast-invite` → `podcast/L4/Owner/11-250/podcast`,
 `PM/2026-09/advisor-invite` → `mentorship/L4/Owner/11-250/mentorship`, the
 eight `Ops/…`, `Leasing/…`, `Maintenance/…` drafts → `sales/…`), 25 created
-as clones of a sibling's sending configuration, ids written back to column B.
+as clones of a sibling's sending configuration, ids written back to column B
+(that run predates the 2026-09-30 Status-column insert; Instantly id is
+column C today).
 The three content campaigns carry a `COPY PENDING` placeholder step until the
 content copy is approved; the routing check refuses them until then. Its dry
 run is the routing e2e test (`e2e-tests.md`). Gotcha recorded there: any

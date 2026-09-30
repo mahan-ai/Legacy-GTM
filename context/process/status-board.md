@@ -48,7 +48,7 @@ is complete.
 | Demand (read P per lane from the planner) | Built | WP5: `tools/planner` demand stage; Sep 15 P set (100/100/200/100) |
 | Pick accounts (Available state, batch of 25, refill trigger) | Built | WP5: `accounts.py`; live: 1,934 → 25 picked, refill list per account |
 | Fill (4 per account, distinct slices, verified, lane order) | Built | WP5: `fill.py`; fills nothing until the slice backfill runs (0 of 2,174 people carried a slice on 09-15) |
-| Route (Campaigns tab, `live = TRUE`, even split, use-case re-entry) | Built | WP5: `route.py` writes dispatch's routing.json from the tab; 35 rows live since 09-15 |
+| Route (Campaigns tab, Status = Live, even split, use-case re-entry) | Built | WP5: `route.py` writes dispatch's routing.json from the tab; 35 rows live since 09-15; the tab's `live` boolean was replaced by a Status column (Live / Planning / Archived) 2026-09-30 |
 | Research trigger (hook_status) | Built | WP5: `research.py`; dispatch holds hook campaigns until approved (WP6b gate:hook_not_approved) |
 | Partnerships lane audience | Decided: dropped for now | see `decisions.md` |
 | Mentorship definition | Decided: equal split of the L3/L4 pool with podcast | see `decisions.md` |
@@ -107,7 +107,7 @@ of any kind goes there again (`decisions.md`, rule 12).
 
 | Node | Status | Note |
 |---|---|---|
-| Campaigns tab: channel column L, LinkedIn campaign id column M, 8 `li/` rows (sales pair not live), email rows live FALSE | Built | 2026-09-16; column M holds the LinkedIn engine's campaign ids (decisions.md 2026-09-24 17:26), read by position; planner sheet LinkedIn block rows 11–16 with P per day |
+| Campaigns tab: channel column L, LinkedIn campaign id column M, 8 `li/` rows (sales pair Status not Live), email rows Status not Live | Built | 2026-09-16; column M holds the LinkedIn engine's campaign ids (decisions.md 2026-09-24 17:26), read by position; planner sheet LinkedIn block rows 11–16 with P per day. The tab's `live` boolean (old column J) was replaced by a Status column (B: Live / Planning / Archived) 2026-09-30 |
 | Channel-aware planner, dispatch by campaign channel, LinkedIn pre-flight | Built | WPL2; live dry run filled 112 LinkedIn picks; now serving the LinkedIn engine (Unipile + Convex, `tools/linkedin/`, provider `unipile`) |
 | HeyReach provider, HeyReach campaign reconcile, HeyReach lifecycle (webhooks, seat report, seat and webhook cutover rows), first HeyReach day | Retired | HeyReach retired 2026-09-24 (decisions.md 2026-09-24 17:26) and its code removed; LinkedIn now runs only through the engine, see §9. The 21-day LinkedIn sweep horizon (`sweep_completed.py`) and the daily loop's LinkedIn steps stay, channel-level |
 

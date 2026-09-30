@@ -48,17 +48,26 @@ the client, not here. On Smartlead, a rename Smartlead cannot actually apply
 (§7 Q1 of the migration design) degrades to a `create` and the old campaign
 is left to the `orphans` report.
 
-**Provider-aware id column** (WP12): `ID_COLUMN` ("B") stays the module
-default so nothing that already reads it drifts; `id_column`/`id_index`
-pick the right column and the right grid index for whichever provider is
-running. Column B is the Instantly id, frozen, and is NEVER written by the
-Smartlead path — its header is renamed to `instantly_id` only behind the
-explicit, off-by-default `--rename-b-header` flag; every run prints the
-current header instead so a human can do it by hand. Smartlead's id lives in
-a brand-new column placed immediately after `live` (column J) — closer than
-the design doc originally proposed, same purpose, never overlapping B.
+**Columns are found by header text, never by position** (2026-09-30, the
+Status change): every read resolves each column from the tab's header row
+(`resolve_layout`: lowercase, trimmed, spaces/underscores/hyphens equal),
+and a missing required header raises `TabHeaderError` before anything is
+read or written. The id write-back letter is computed from the same header,
+so a human moving a column can never point a write at the wrong one. The
+layout on 2026-09-30 is `CURRENT_HEADER`: A name, B Status, C Instantly id,
+... J required vars, K Smartlead id, L channel, M LinkedIn id.
+`id_column`/`id_index` pick the provider's id column (Instantly id on
+`instantly`, Smartlead id on `smartlead`), from a given header or from
+`CURRENT_HEADER`. The Instantly id column is frozen and NEVER written by the
+Smartlead path.
 
-Column J (`live`) is still never written by any tool. Flipping a row live
+**Status** (column `Status`: Live / Planning / Archived, `normalise_status`)
+is a human decision and no tool writes it. Live and Planning rows are
+reconciled alike (so flipping a row to Live needs no further setup); an
+Archived row stops at `table` (`table:archived`) before any stage that can
+write, is never created, adopted, renamed, configured or checked, and its
+campaign id is never reported as an orphan. A blank or unknown status reads
+as Planning and is flagged `table:status_defaulted`. Flipping a row to Live
 stays a human act after `preflight.py` passes (`06-instantly-dispatch.md`,
 node 1).
 
@@ -116,36 +125,160 @@ TOOL = "campaign_reconcile"
 
 SHEET_ID = "1kQGmoW1n1RA4n_nzf9867MzVTI272-hhx_TMU48no90"
 TAB = "Campaigns"
-TAB_RANGE = f"'{TAB}'!A1:N200"          # the tab's full width; this module reads A-L
+TAB_RANGE = f"'{TAB}'!A1:Z200"          # generous width: columns are found by header
 GSHEETS = os.path.expanduser("~/bin/gsheets")
 
-# Column letters, because the write-back targets one cell by name.
-# `ID_COLUMN` stays the module default (Instantly, column B) so nothing that
-# already imports it drifts — `id_column()`/`id_index()` below are the
-# provider-aware readers everything new goes through. J (`live`) is a human
-# decision and no write in this module can ever reach it: every write is a
-# single-cell range.
-ID_COLUMN = "B"
-SMARTLEAD_ID_COLUMN = "K"
-SMARTLEAD_ID_HEADER = "Smartlead id"
-INSTANTLY_ID_HEADER = "instantly_id"
-CHANNEL_COLUMN = "L"
-CHANNEL_HEADER = "channel"
+# The header row as read live on 2026-09-30 evening: Luka replaced the
+# TRUE/FALSE `live` column J with `Status` at B, then an `Approach` column
+# went in at C the same day, so the Instantly id sits in D and the Smartlead
+# id in L. Columns move; that is why nothing reads a cell by these
+# positions: every read resolves its columns from the tab's OWN header row
+# (`resolve_layout`). This tuple only supplies the defaults for callers
+# that ask for a column without a header in hand (`id_index`/`id_column`
+# with no `header=`), and the layout the selftest builds its grids in.
+CURRENT_HEADER = ("name", "Status", "Approach", "Instantly id", "niche", "sub-niche",
+                  "target_level", "persona", "Employee_range", "use-case", "required vars",
+                  "Smartlead id", "channel", "LinkedIn id", "seat")
 
-# Header order, verified live 2026-09-15. Read by position, not by header
-# text: the Sheets API truncates trailing empty cells, so a row can be 8
-# cells long and still be complete. Column K is the Smartlead id, added
-# immediately after J (`live`) — the design doc's own draft proposed a column
-# two further over; this package's standing instruction is the closer one,
-# same purpose. Columns L (channel) and M (the LinkedIn campaign id) were
-# added 2026-09-16 — see the channel rule below. Column M is read by
-# position, never by header text, and never by this module:
-# `tools/planner/sheet.py` is its reader.
-COL_NAME, COL_ID, COL_NICHE, COL_SUBNICHE = 0, 1, 2, 3
-COL_LEVEL, COL_PERSONA, COL_SIZE, COL_USECASE = 4, 5, 6, 7
-COL_VARS, COL_LIVE = 8, 9
-COL_SMARTLEAD_ID = 10
-COL_CHANNEL, COL_LINKEDIN_ID = 11, 12
+# field -> the header text that names it (compared after `norm_header`).
+# Only the fields this package reads; every other column is ignored.
+FIELD_HEADERS: dict[str, str] = {
+    "name": "name",
+    "status": "Status",
+    "instantly_id": "Instantly id",
+    "required_vars": "required vars",
+    "smartlead_id": "Smartlead id",
+    "channel": "channel",
+    "linkedin_id": "LinkedIn id",
+}
+SMARTLEAD_ID_HEADER = FIELD_HEADERS["smartlead_id"]
+INSTANTLY_ID_HEADER = "instantly_id"   # what `--rename-b-header` writes (same field, normalised)
+CHANNEL_HEADER = FIELD_HEADERS["channel"]
+
+# The id field each provider routes on.
+PROVIDER_ID_FIELD = {"instantly": "instantly_id", "smartlead": "smartlead_id"}
+
+# The Status column's three values. `normalise_status` is the only reader.
+STATUS_LIVE, STATUS_PLANNING, STATUS_ARCHIVED = "Live", "Planning", "Archived"
+STATUSES = (STATUS_LIVE, STATUS_PLANNING, STATUS_ARCHIVED)
+
+
+class TabHeaderError(ValueError):
+    """The header row is missing a column this run needs, or names one
+    twice. Raised before any row is read, so nothing is ever read from (or
+    written to) a guessed column."""
+
+
+def norm_header(text: str) -> str:
+    """`"Smartlead id"`, `"smartlead_id"`, `" Smartlead-ID "` -> `"smartlead id"`:
+    lowercase, trimmed, and spaces, underscores and hyphens all equal."""
+    return " ".join(re.sub(r"[\s_\-]+", " ", (text or "").strip().lower()).split())
+
+
+def column_letter(index: int) -> str:
+    """0 -> A, 25 -> Z, 26 -> AA."""
+    letters = ""
+    n = index + 1
+    while n:
+        n, rem = divmod(n - 1, 26)
+        letters = chr(ord("A") + rem) + letters
+    return letters
+
+
+@dataclass(frozen=True)
+class TabLayout:
+    """Where each field sits in THIS grid, resolved from its header row.
+    `index` holds only the fields whose header was found."""
+    index: dict[str, int]
+    header: tuple[str, ...] = ()
+
+    def has(self, field_name: str) -> bool:
+        return field_name in self.index
+
+    def col(self, field_name: str) -> int:
+        if field_name not in self.index:
+            raise TabHeaderError(f"Campaigns tab has no {FIELD_HEADERS[field_name]!r} column")
+        return self.index[field_name]
+
+    def letter(self, field_name: str) -> str:
+        return column_letter(self.col(field_name))
+
+    def cell(self, cells: list[str], field_name: str) -> str:
+        """`""` when the field has no column or the row is short (the Sheets
+        API truncates trailing empty cells, so a short row is normal)."""
+        i = self.index.get(field_name)
+        if i is None or i >= len(cells):
+            return ""
+        return (cells[i] or "").strip()
+
+
+def resolve_layout(header: list[str] | tuple[str, ...], *,
+                   required: tuple[str, ...] = ()) -> TabLayout:
+    """Every known field's column, by header text. Raises `TabHeaderError`
+    when a `required` field has no column, or when one known field's header
+    appears in two columns (a write aimed at "the" Smartlead id column must
+    never have two candidates)."""
+    wanted = {norm_header(text): field_name for field_name, text in FIELD_HEADERS.items()}
+    index: dict[str, int] = {}
+    for i, text in enumerate(header or ()):
+        field_name = wanted.get(norm_header(text))
+        if field_name is None:
+            continue
+        if field_name in index:
+            raise TabHeaderError(
+                f"Campaigns tab header {FIELD_HEADERS[field_name]!r} appears twice, in "
+                f"columns {column_letter(index[field_name])} and {column_letter(i)}; "
+                f"refusing to guess which one is real")
+        index[field_name] = i
+    missing = [f for f in required if f not in index]
+    if missing:
+        names = ", ".join(repr(FIELD_HEADERS[f]) for f in missing)
+        raise TabHeaderError(
+            f"Campaigns tab header row has no {names} column (headers read: "
+            f"{[h for h in (header or ()) if (h or '').strip()]})")
+    return TabLayout(index=index, header=tuple(header or ()))
+
+
+def required_fields(provider_name: str) -> tuple[str, ...]:
+    """What a reconcile run for this provider cannot run without. `channel`
+    is required because without it every LinkedIn row would read as Email
+    and be reconciled into the email provider."""
+    if provider_name not in PROVIDER_ID_FIELD:
+        raise ValueError(f"unknown provider {provider_name!r}")
+    return ("name", "status", "required_vars", "channel", PROVIDER_ID_FIELD[provider_name])
+
+
+def normalise_status(raw: str) -> tuple[str, bool]:
+    """`(status, recognised)`. Trimmed, case-insensitive: `live` -> Live;
+    anything starting `archiv` or `archiev` -> Archived (the live tab says
+    "Archieved"); `planning` -> Planning. Blank or anything else reads as
+    Planning with `recognised=False`, so the caller can flag the raw value
+    rather than silently guess."""
+    text = (raw or "").strip().lower()
+    if text == "live":
+        return STATUS_LIVE, True
+    if text.startswith("archiv") or text.startswith("archiev"):
+        return STATUS_ARCHIVED, True
+    if text == "planning":
+        return STATUS_PLANNING, True
+    return STATUS_PLANNING, False
+
+
+_CURRENT_LAYOUT = resolve_layout(CURRENT_HEADER)
+
+# Where the columns sit today, from `CURRENT_HEADER`. Nothing reads a cell by
+# these; they are the defaults `id_index`/`id_column` hand a caller with no
+# header, and the positions the selftest builds grids with.
+COL_NAME = _CURRENT_LAYOUT.col("name")
+COL_STATUS = _CURRENT_LAYOUT.col("status")
+COL_ID = _CURRENT_LAYOUT.col("instantly_id")
+COL_VARS = _CURRENT_LAYOUT.col("required_vars")
+COL_SMARTLEAD_ID = _CURRENT_LAYOUT.col("smartlead_id")
+COL_CHANNEL = _CURRENT_LAYOUT.col("channel")
+COL_LINKEDIN_ID = _CURRENT_LAYOUT.col("linkedin_id")
+ID_COLUMN = _CURRENT_LAYOUT.letter("instantly_id")            # "D"
+SMARTLEAD_ID_COLUMN = _CURRENT_LAYOUT.letter("smartlead_id")  # "L"
+CHANNEL_COLUMN = _CURRENT_LAYOUT.letter("channel")            # "M"
 
 # The tab's channel column (L) selects the provider per row: Email routes
 # through Instantly/Smartlead, LinkedIn through the LinkedIn engine (Unipile
@@ -159,22 +292,31 @@ PROVIDER_CHANNEL = {"instantly": CHANNEL_EMAIL, "smartlead": CHANNEL_EMAIL}
 _PROVIDER_LABEL = {"instantly": "Instantly", "smartlead": "Smartlead"}
 
 
-def id_column(provider_name: str) -> str:
-    """The tab column letter holding this provider's authoritative id."""
-    if provider_name == "instantly":
-        return ID_COLUMN
-    if provider_name == "smartlead":
-        return SMARTLEAD_ID_COLUMN
-    raise ValueError(f"unknown provider {provider_name!r}")
+def _id_field(provider_name: str) -> str:
+    field_name = PROVIDER_ID_FIELD.get(provider_name)
+    if field_name is None:
+        raise ValueError(f"unknown provider {provider_name!r}")
+    return field_name
 
 
-def id_index(provider_name: str) -> int:
-    """The same column, as a 0-indexed grid position."""
-    if provider_name == "instantly":
-        return COL_ID
-    if provider_name == "smartlead":
-        return COL_SMARTLEAD_ID
-    raise ValueError(f"unknown provider {provider_name!r}")
+def id_column(provider_name: str, header: list[str] | tuple[str, ...] | None = None) -> str:
+    """The tab column letter holding this provider's authoritative id,
+    resolved from `header` (or `CURRENT_HEADER`): D on instantly, L on
+    smartlead on the live tab as of 2026-09-30 evening. Raises `ValueError`
+    for any other provider
+    (`TabHeaderError`, also a `ValueError`, when `header` lacks the column)."""
+    field_name = _id_field(provider_name)
+    layout = _CURRENT_LAYOUT if header is None else resolve_layout(header, required=(field_name,))
+    return layout.letter(field_name)
+
+
+def id_index(provider_name: str, header: list[str] | tuple[str, ...] | None = None) -> int:
+    """The same column, as a 0-indexed grid position (3 on instantly, 11 on
+    smartlead from `CURRENT_HEADER`). `tools/planner/sheet.py` imports this;
+    pass `header=` whenever a header row is in hand."""
+    field_name = _id_field(provider_name)
+    layout = _CURRENT_LAYOUT if header is None else resolve_layout(header, required=(field_name,))
+    return layout.col(field_name)
 
 
 def channel_for(provider_name: str) -> str:
@@ -210,7 +352,8 @@ def select_channel(rows: list["TabRow"], channel: str) -> tuple[list["TabRow"], 
         if rc == channel:
             kept.append(row)
         else:
-            excluded.append({"row": row.row, "name": row.name, "channel": rc})
+            excluded.append({"row": row.row, "name": row.name, "channel": rc,
+                             "status": row.status})
     return kept, excluded
 
 
@@ -219,7 +362,10 @@ def select_channel(rows: list["TabRow"], channel: str) -> tuple[list["TabRow"], 
 # Closed, per-stage, and local to this module: `reasons.py` is the
 # ingest/dispatch station vocabulary — different stages, different tool.
 VOCABULARY: dict[str, frozenset] = {
-    "table": frozenset({"table:bad_name", "table:duplicate_name"}),
+    # `table:archived`: the row's Status is Archived (2026-09-30). It stops
+    # here, before any stage that can write, so its campaign is never
+    # created, adopted, renamed, configured or checked.
+    "table": frozenset({"table:bad_name", "table:duplicate_name", "table:archived"}),
     # Smartlead only — the Instantly path never creates this stage.
     # `copy:no_steps` (a `spec.steps` empty check) was removed here (WP12
     # review, 2026-09-15): `copy_doc._parse_steps` guarantees at least one
@@ -229,7 +375,11 @@ VOCABULARY: dict[str, frozenset] = {
     "copy": frozenset({"copy:no_section", "copy:malformed_section", "copy:copy_pending",
                        "copy:unmapped_variable", "copy:multi_variant_unsupported",
                        "copy:required_var_dropped"}),
-    "match": frozenset({"match:id_not_found", "match:no_source", "match:ambiguous_name"}),
+    # `match:archived_id`: a Live/Planning row carries the same campaign id
+    # as an Archived row. Nothing may write to an Archived row's campaign,
+    # so the row stops rather than renaming or configuring it.
+    "match": frozenset({"match:id_not_found", "match:no_source", "match:ambiguous_name",
+                        "match:archived_id"}),
     "apply": frozenset({"apply:api_error", "apply:verify_failed",
                         "apply:sheet_write_failed", "apply:incomplete_build"}),
     "check": frozenset({"check:missing_id", "check:shared_id",
@@ -264,6 +414,9 @@ FLAGS: dict[str, frozenset] = {
     # necessary by the 2026-09-15 Smartlead apply that created 35 campaigns
     # and stopped on every schedule write before an id was ever written back).
     "match": frozenset({"match:adopted_by_name"}),
+    # A blank or unrecognised Status cell reads as Planning (reconciled,
+    # never routed); the flag carries the raw value so a typo is visible.
+    "table": frozenset({"table:status_defaulted"}),
 }
 
 
@@ -364,18 +517,25 @@ class TabRow:
     cell an adopted or created id is written back into.
 
     `campaign_id` always holds the AUTHORITATIVE id for the provider THIS RUN
-    is reconciling — column B on Instantly, column K on Smartlead.
-    `instantly_id` is always column B regardless of provider, READ ONLY,
-    reporting only — it is never the field routing or matching reads.
+    is reconciling — the `Instantly id` column on Instantly, `Smartlead id`
+    on Smartlead. `instantly_id` is always the `Instantly id` column
+    regardless of provider, READ ONLY, reporting only — it is never the
+    field routing or matching reads.
+
+    `status` is the canonical Live / Planning / Archived (`normalise_status`);
+    `status_raw` is the cell verbatim; `status_known` is False when a blank
+    or unrecognised cell was read as Planning.
     """
     row: int
     name: str
     campaign_id: str
     required_vars: tuple[str, ...]
-    live: str
+    status: str
     parts: Name | None = None
     instantly_id: str = ""
-    channel: str = ""    # column L, verbatim — see `row_channel` for the blank -> Email rule
+    channel: str = ""    # the channel column, verbatim — see `row_channel` for blank -> Email
+    status_raw: str = ""
+    status_known: bool = True
 
     @property
     def ledger_id(self) -> str:
@@ -402,32 +562,52 @@ def _split_vars(raw: str) -> tuple[str, ...]:
     return tuple(out)
 
 
-def tab_rows(grid: list[list[str]], *, id_index: int = COL_ID) -> tuple[list[TabRow], int]:
+def is_blank_row(cells: list[str], layout: TabLayout) -> bool:
+    """A lane separator: nothing in any cell except, possibly, Status. The
+    live tab's separator rows (26, 31, 36 on 2026-09-30) carry a Status
+    value and nothing else; a row with a name missing but anything else
+    filled in is NOT blank, and stops `table:bad_name` as before."""
+    status_col = layout.index.get("status")
+    return not any((c or "").strip() for i, c in enumerate(cells) if i != status_col)
+
+
+def tab_rows(grid: list[list[str]], *, provider_name: str = "instantly",
+             layout: TabLayout | None = None) -> tuple[list[TabRow], int]:
     """`(rows, blank_row_count)` from a raw cell grid whose first row is the
     header. Blank rows are the tab's lane separators and are not rows — they
     never arrive anywhere, so they can never go missing either.
 
-    `id_index` selects which column is THIS run's authoritative id (column B
-    by default, matching every existing caller); column B is always ALSO
-    captured into `TabRow.instantly_id` regardless, since that column never
-    stops being readable history.
+    Every column is resolved from the grid's own header row (`layout`, or
+    `resolve_layout(grid[0], required=required_fields(provider_name))`), so
+    a missing required header raises `TabHeaderError` here. `provider_name`
+    selects which column is THIS run's authoritative id; the `Instantly id`
+    column is ALSO captured into `TabRow.instantly_id` whenever it exists,
+    since that column never stops being readable history.
     """
+    if layout is None:
+        layout = resolve_layout(grid[0] if grid else [],
+                                required=required_fields(provider_name))
+    id_field = _id_field(provider_name)
     rows: list[TabRow] = []
     blanks = 0
     for index, cells in enumerate(grid, start=1):
         if index == 1:
             continue  # the header
-        if not any((c or "").strip() for c in cells):
+        if is_blank_row(cells, layout):
             blanks += 1
             continue
+        status_raw = layout.cell(cells, "status")
+        status, known = normalise_status(status_raw)
         rows.append(TabRow(
             row=index,
-            name=_cell(cells, COL_NAME),
-            campaign_id=_cell(cells, id_index),
-            instantly_id=_cell(cells, COL_ID),
-            required_vars=_split_vars(_cell(cells, COL_VARS)),
-            live=_cell(cells, COL_LIVE),
-            channel=_cell(cells, COL_CHANNEL),
+            name=layout.cell(cells, "name"),
+            campaign_id=layout.cell(cells, id_field),
+            instantly_id=layout.cell(cells, "instantly_id"),
+            required_vars=_split_vars(layout.cell(cells, "required_vars")),
+            status=status,
+            status_raw=status_raw,
+            status_known=known,
+            channel=layout.cell(cells, "channel"),
         ))
     return rows, blanks
 
@@ -478,13 +658,14 @@ def read_fixture(path: str | Path) -> list[list[str]]:
         return [list(row) for row in csv.reader(f)]
 
 
-def write_id_cell(sheet_id: str, row_number: int, value: str, *,
-                  column: str = ID_COLUMN) -> None:
+def write_id_cell(sheet_id: str, row_number: int, value: str, *, column: str) -> None:
     """Write one value into one cell of one row. A single-cell range on
-    purpose: `live` cannot be inside it whatever `column` is, so no write
-    here can ever flip a campaign live by accident. Used for both a row's id
-    cell and (rarely, and only with a human's explicit opt-in) a header
-    cell — `main()` is the only caller that ever passes `row_number=1`."""
+    purpose, and `column` has no default: every caller passes the letter it
+    resolved from the tab's own header row, so a write can never land in
+    Status (or any other human column) because a column moved. Used for
+    both a row's id cell and (rarely, and only with a human's explicit
+    opt-in) a header cell — `main()` is the only caller that ever passes
+    `row_number=1`."""
     rng = f"'{TAB}'!{column}{row_number}"
     _run([GSHEETS, "update", sheet_id, rng, json.dumps([[value]])])
 
@@ -494,9 +675,10 @@ def refuse_unknown_header(current: str, expected: str, column: str) -> str | Non
     `--apply`: `None` means it is blank or already says `expected` (safe to
     (re)write); a string is the refusal message and the run must stop, exit
     2 — never overwrite a column a human is using for something else.
-    `refuse_unknown_k1` is a thin wrapper over this for its own column,
-    kept as a named function since existing tests and `main()` already call
-    it by name."""
+    `refuse_unknown_k1` is a thin wrapper over this for its own column.
+    Since 2026-09-30 `main()` no longer writes a missing K1 header: columns
+    are found by header text, so a tab without a `Smartlead id` header
+    refuses to run (`TabHeaderError`) instead. Kept for its callers."""
     if current and current != expected:
         return (f"column {column}1 already holds {current!r}, not "
                 f"{expected!r} — refusing to overwrite an unknown column")
@@ -511,11 +693,26 @@ def refuse_unknown_k1(current: str) -> str | None:
 
 def table_stage(stage, rows: list[TabRow]) -> list[TabRow]:
     """Every non-blank row arrives; a row survives with a parsed name and a
-    name no earlier row already used."""
+    name no earlier row already used.
+
+    An Archived row stops `table:archived` first, before its name is even
+    parsed: it never reaches `copy`, `match`, `apply` or `check`, and it
+    never claims a name (a Planning row reusing an archived row's name is
+    not a duplicate). A Live or Planning row whose Status cell was blank or
+    unrecognised is flagged `table:status_defaulted` with the raw value."""
     stage.arrive(rows)
     survivors: list[TabRow] = []
     first_seen: dict[str, int] = {}
     for row in rows:
+        if row.status == STATUS_ARCHIVED:
+            detail = f"status {row.status_raw!r}"
+            if row.campaign_id:
+                detail += f"; campaign {row.campaign_id} left untouched"
+            stage.stop(row, "table:archived", detail)
+            continue
+        if not row.status_known:
+            stage.flag(row, "table:status_defaulted",
+                       f"status {row.status_raw!r} read as {STATUS_PLANNING}")
         parts, why = parse_name(row.name)
         if parts is None:
             stage.stop(row, "table:bad_name", why)
@@ -866,7 +1063,8 @@ def _copy_driven(provider_name: str) -> bool:
 
 
 def plan(rows: list[TabRow], by_id: dict[str, CheckView],
-         by_name: dict[str, CheckView], *, provider_name: str = "instantly") -> list[Action]:
+         by_name: dict[str, CheckView], *, provider_name: str = "instantly",
+         archived_ids: set[str] | frozenset[str] = frozenset()) -> list[Action]:
     """One action per surviving row, in tab order. Pure — no client, no
     sheet — so the selftest exercises the whole decision without a network
     call.
@@ -896,14 +1094,25 @@ def plan(rows: list[TabRow], by_id: dict[str, CheckView],
     branch runs only on the Smartlead path — Instantly's identical-looking
     generic adopt below is untouched, so its own tested behaviour cannot
     drift from this fix.
+
+    `archived_ids` are the campaign ids Archived rows carry (they never
+    reach this function themselves — `table_stage` stops them). They count
+    as declared, so no adopt branch can ever take one, and a Live/Planning
+    row naming one in its own id cell stops `match:archived_id` rather than
+    being renamed or configured: nothing may write to an Archived row's
+    campaign.
     """
     actions: list[Action] = []
     claimed: dict[str, TabRow] = {}
-    declared = {row.campaign_id for row in rows if row.campaign_id}
+    declared = {row.campaign_id for row in rows if row.campaign_id} | set(archived_ids)
     name_counts = Counter(v.name for v in by_id.values() if v.name)
 
     for row in rows:
         cid = row.campaign_id
+        if cid and cid in archived_ids:
+            actions.append(Action(row, "stopped", stop="match:archived_id",
+                                  detail=f"{cid} is an Archived row's campaign"))
+            continue
         if cid:
             owner = claimed.get(cid)
             if owner is not None:
@@ -1208,9 +1417,15 @@ def apply_actions(provider=None, actions: list[Action] | None = None, stage=None
                   log=None, client=None, provider_name: str = "instantly",
                   specs: dict | None = None,
                   variant_policy: str = "all",
-                  incomplete: list[dict] | None = None) -> None:
+                  incomplete: list[dict] | None = None,
+                  id_letter: str | None = None) -> None:
     """The only thing that writes. Rows that need no write (`unchanged`)
     never arrive — this stage's population is exactly the work.
+
+    `id_letter` is the provider's id column as resolved from THIS tab's
+    header row (`reconcile` passes it); without it the letter comes from
+    `CURRENT_HEADER` via `id_column`. Either way it is the id column, never
+    Status.
 
     Order for a create is POST, verify, then the sheet write-back. If the
     write-back fails the campaign exists but the tab doesn't know it: the
@@ -1232,7 +1447,7 @@ def apply_actions(provider=None, actions: list[Action] | None = None, stage=None
     todo = [a for a in actions if a.action in ("rename", "adopt", "create")]
     stage.arrive([a.row for a in todo])
     say = log or (lambda *_: None)
-    column = id_column(provider_name)
+    column = id_letter or id_column(provider_name)
 
     for a in todo:
         if a.action == "rename":
@@ -1471,7 +1686,8 @@ def _variants_mismatch(expected: tuple[Step, ...], actual: tuple[Step, ...]) -> 
 def judge_check(row: TabRow, cid: str, view: CheckView | None, shared_with: int | None,
                 *, provider_name: str = "instantly",
                 spec: copy_doc.CampaignSpec | None = None,
-                variant_policy: str = "all") -> tuple[str, str]:
+                variant_policy: str = "all",
+                id_letter: str | None = None) -> tuple[str, str]:
     """`(reason, detail)`; `("", "")` passes. First true reason wins, in
     IDENTITY-AND-CONTENT-FIRST order (fixed 2026-09-16, the routing/
     configured split — see `routing_verdict` and CLAUDE.md's "Two
@@ -1496,7 +1712,8 @@ def judge_check(row: TabRow, cid: str, view: CheckView | None, shared_with: int 
     defect, and should be diagnosed first."""
     label = _PROVIDER_LABEL.get(provider_name, provider_name)
     if not cid:
-        return "check:missing_id", f"no {label} id in column {id_column(provider_name)}"
+        return ("check:missing_id",
+                f"no {label} id in column {id_letter or id_column(provider_name)}")
     if shared_with is not None:
         return "check:shared_id", f"{cid} also on row {shared_with}"
     if view is None:
@@ -1538,7 +1755,8 @@ def check_stage(stage, actions: list[Action], by_id: dict[str, CheckView], *,
                 provider_name: str = "instantly",
                 incomplete: list[dict] | None = None,
                 specs: dict[str, copy_doc.CampaignSpec] | None = None,
-                variant_policy: str = "all") -> list[dict]:
+                variant_policy: str = "all",
+                id_letter: str | None = None) -> list[dict]:
     """The routing outcome test. Every row that got past `table` arrives —
     including the ones `match` or `copy` stopped: usually a row that never
     resolved to a campaign is exactly a row that is not one campaign, but a
@@ -1567,7 +1785,13 @@ def check_stage(stage, actions: list[Action], by_id: dict[str, CheckView], *,
             first = owner.setdefault(cid, a.row.row)
             if first != a.row.row:
                 shared_with = first
-        if cid and a.stop and a.stop.startswith("copy:"):
+        if cid and a.stop == "match:archived_id":
+            # The row's id is an Archived row's campaign. Never judged
+            # against it: a pass here would call a row routable into a
+            # campaign nothing may touch.
+            reason = "check:upstream_refused"
+            detail = f"refused at match this run ({a.stop}): {a.detail}".strip()
+        elif cid and a.stop and a.stop.startswith("copy:"):
             # This run's `copy` stage already refused this row (Smartlead
             # only — COPY PENDING, an unmapped variable, an unsupported
             # multi-variant step) yet the tab's id column still holds an id
@@ -1596,13 +1820,14 @@ def check_stage(stage, actions: list[Action], by_id: dict[str, CheckView], *,
             spec = (specs or {}).get(a.row.name)
             reason, detail = judge_check(a.row, cid, view, shared_with,
                                         provider_name=provider_name,
-                                        spec=spec, variant_policy=variant_policy)
+                                        spec=spec, variant_policy=variant_policy,
+                                        id_letter=id_letter)
         if reason:
             stage.stop(a.row, reason, detail)
         else:
             stage.pass_on(a.row)
         results.append({"row": a.row.row, "name": a.row.name, "id": cid,
-                        "reason": reason, "detail": detail})
+                        "status": a.row.status, "reason": reason, "detail": detail})
     return results
 
 
@@ -1649,6 +1874,16 @@ def routing_verdict(checks: list[dict]) -> dict[str, dict]:
     }
 
 
+def verdict_by_status(checks: list[dict]) -> dict[str, dict]:
+    """`routing_verdict` split by row Status: `{"Live": {...}, "Planning":
+    {...}}`, both always present (a status with no rows reads 0 of 0).
+    Only Live rows route leads, so the go checklist (`cutover.py`) reads
+    Live as its go condition and reports Planning beside it. Archived rows
+    never reach `check`, so they have no verdict here."""
+    return {status: routing_verdict([c for c in checks if c.get("status") == status])
+            for status in (STATUS_LIVE, STATUS_PLANNING)}
+
+
 def verdict_exit_code(verdict: dict[str, dict], *, routing_only: bool,
                       balanced: bool = True) -> int:
     """0 only when the chosen verdict fully passed AND the ledger balanced
@@ -1682,6 +1917,10 @@ def orphans_stage(stage, campaigns: list[CheckView], tab_ids: set[str]) -> tuple
 
     Names without a `/` are the old niche lists (`Dental list`, `3PL list`).
     Not this tool's business; they pass as ignored.
+
+    `tab_ids` includes every Archived row's id (`reconcile` adds them), so
+    an archived campaign passes here: the tab still knows it, it is just
+    not in use.
     """
     rows = [f"{c.id}:{c.name}" for c in campaigns]
     stage.arrive(rows)
@@ -1715,10 +1954,21 @@ class Run:
     workspace: list[CheckView] = field(default_factory=list)
     incomplete: list[dict] = field(default_factory=list)
     excluded_rows: list[dict] = field(default_factory=list)   # select_channel's other pile
+    archived_rows: list[dict] = field(default_factory=list)   # this channel's table:archived stops
+    archived_ids: set[str] = field(default_factory=set)       # every Archived row's id, any channel
+    archived_campaigns: int = 0      # workspace campaigns kept out of orphans by archived_ids
+    id_letter: str = ""              # the id column THIS tab's header resolved to
 
     @property
     def failed_checks(self) -> list[dict]:
         return [c for c in self.checks if c["reason"]]
+
+    def status_counts(self) -> dict[str, int]:
+        """Rows of THIS run's channel by Status (Archived included; the
+        other channel's rows are in `excluded_rows`)."""
+        counts = Counter(r.status for r in self.rows if r.row not in
+                         {e["row"] for e in self.excluded_rows})
+        return {s: counts.get(s, 0) for s in STATUSES}
 
 
 def reconcile(provider, grid: list[list[str]], *, apply: bool = False,
@@ -1740,10 +1990,23 @@ def reconcile(provider, grid: list[list[str]], *, apply: bool = False,
     `check` runs last so that a dry run judges CURRENT provider state (what
     an apply would fix) and an apply judges the state it just produced (the
     verdict).
+
+    Columns come from the grid's own header row (`resolve_layout`); a
+    missing required header raises `TabHeaderError` before any stage runs.
+    Archived rows stop at `table`; every Archived row's id (either channel)
+    is protected from adoption (`plan`'s `archived_ids`) and kept out of
+    `orphans`.
     """
     run = Run(ledger=Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS))
-    run.rows, run.blanks = tab_rows(grid, id_index=id_index(provider_name))
+    layout = resolve_layout(grid[0] if grid else [], required=required_fields(provider_name))
+    run.id_letter = layout.letter(_id_field(provider_name))
+    run.rows, run.blanks = tab_rows(grid, provider_name=provider_name, layout=layout)
+    run.archived_ids = {r.campaign_id for r in run.rows
+                        if r.status == STATUS_ARCHIVED and r.campaign_id}
     channel_rows, run.excluded_rows = select_channel(run.rows, channel_for(provider_name))
+    run.archived_rows = [{"row": r.row, "name": r.name, "id": r.campaign_id or None,
+                          "status_raw": r.status_raw}
+                         for r in channel_rows if r.status == STATUS_ARCHIVED]
     table_survivors = table_stage(run.ledger.stage("table"), channel_rows)
 
     if provider_name == "smartlead":
@@ -1760,7 +2023,8 @@ def reconcile(provider, grid: list[list[str]], *, apply: bool = False,
     for v in workspace:
         by_name.setdefault(v.name or "", v)
 
-    plan_actions = plan(match_input, by_id, by_name, provider_name=provider_name)
+    plan_actions = plan(match_input, by_id, by_name, provider_name=provider_name,
+                        archived_ids=run.archived_ids)
     match_stage(run.ledger.stage("match"), plan_actions)
     run.actions = plan_actions + copy_refused
 
@@ -1769,18 +2033,19 @@ def reconcile(provider, grid: list[list[str]], *, apply: bool = False,
                       run.ledger.stage("apply"), sheet_id=sheet_id,
                       write_cell=write_cell, log=log, provider_name=provider_name,
                       specs=specs, variant_policy=variant_policy,
-                      incomplete=run.incomplete)
+                      incomplete=run.incomplete, id_letter=run.id_letter)
         workspace = workspace_views(provider, provider_name)
         by_id = {v.id: v for v in workspace if v.id}
 
     if provider_name == "smartlead":
         # Per-row fetch only for the ids rows actually resolve to — a
         # Smartlead campaign read is four requests and the cheap list call
-        # above carries no sequence/sender detail to judge from.
+        # above carries no sequence/sender detail to judge from. An Archived
+        # row's campaign is never fetched (`check_stage` never judges it).
         check_by_id: dict[str, CheckView] = {}
         for a in run.actions:
             cid = a.effective_id
-            if not cid or cid in check_by_id:
+            if not cid or cid in check_by_id or cid in run.archived_ids:
                 continue
             full = provider.campaign(cid)
             if full is not None:
@@ -1790,10 +2055,12 @@ def reconcile(provider, grid: list[list[str]], *, apply: bool = False,
 
     run.checks = check_stage(run.ledger.stage("check"), run.actions, check_by_id,
                              provider_name=provider_name, incomplete=run.incomplete,
-                             specs=specs, variant_policy=variant_policy)
-    tab_ids = {a.effective_id for a in run.actions if a.effective_id}
+                             specs=specs, variant_policy=variant_policy,
+                             id_letter=run.id_letter)
+    tab_ids = {a.effective_id for a in run.actions if a.effective_id} | run.archived_ids
     run.orphans, run.ignored = orphans_stage(
         run.ledger.stage("orphans"), workspace, tab_ids)
+    run.archived_campaigns = sum(1 for v in workspace if v.id in run.archived_ids)
     run.workspace = workspace
     return run
 
@@ -1834,8 +2101,12 @@ def plan_table(actions: list[Action]) -> str:
 
 
 def _print_run(actions: list[Action], checks: list[dict], orphans: list[dict],
-               ignored: int) -> None:
+               ignored: int, *, archived_rows: list[dict] | None = None,
+               archived_campaigns: int = 0) -> None:
     print(plan_table(actions))
+    if archived_rows:
+        print(f"\narchived: {len(archived_rows)} rows skipped at table (table:archived), "
+              f"{archived_campaigns} of their campaigns kept out of orphans")
 
     counts: dict[str, int] = {}
     for a in actions:
@@ -2248,8 +2519,17 @@ def selftest() -> bool:
         check(f"bad name rejected: {bad!r}", parse_name(bad)[0], None)
 
     print("\nid column")
-    check("instantly column", id_column("instantly"), "B")
-    check("smartlead column", id_column("smartlead"), "K")
+    check("instantly column defaults to the live tab's D (B is Status, C Approach)",
+          id_column("instantly"), "D")
+    check("smartlead column defaults to the live tab's L", id_column("smartlead"), "L")
+    check("instantly index (tools/planner/sheet.py's import) is 3", id_index("instantly"), 3)
+    check("smartlead index (tools/planner/sheet.py's import) is 11", id_index("smartlead"), 11)
+    check("given the fixtures' header (no Approach column), the letters are C and K",
+          (id_column("instantly", read_fixture(Path(__file__).resolve().parent / "fixtures"
+                                               / "campaigns_tab.csv")[0]),
+           id_column("smartlead", read_fixture(Path(__file__).resolve().parent / "fixtures"
+                                               / "wp12-campaigns-tab-smartlead.csv")[0])),
+          ("C", "K"))
     check("instantly index", id_index("instantly"), COL_ID)
     check("smartlead index", id_index("smartlead"), COL_SMARTLEAD_ID)
     try:
@@ -2277,7 +2557,8 @@ def selftest() -> bool:
     check("row numbers are sheet row numbers (header is row 1)",
           [r.row for r in rows][:3], [2, 3, 4])
     check("short rows are normal rows",
-          tab_rows([["name", "Instantly id"], ["podcast/L4/Owner/11-250/podcast", "x"]])[0][0].required_vars,
+          tab_rows([list(CURRENT_HEADER), ["podcast/L4/Owner/11-250/podcast", "Planning", "x"]]
+                   )[0][0].required_vars,
           ())
     check("required vars split, '-' means none",
           (_split_vars("firstName, outreach_hook"), _split_vars("-"), _split_vars("")),
@@ -2288,11 +2569,11 @@ def selftest() -> bool:
           rows[0].instantly_id, rows[0].campaign_id)
 
     sl_fixture = Path(__file__).resolve().parent / "fixtures" / "wp12-campaigns-tab-smartlead.csv"
-    sl_rows, sl_blanks = tab_rows(read_fixture(sl_fixture), id_index=COL_SMARTLEAD_ID)
+    sl_rows, sl_blanks = tab_rows(read_fixture(sl_fixture), provider_name="smartlead")
     check("smartlead tab: 11 rows, no blanks", (len(sl_rows), sl_blanks), (11, 0))
     check("smartlead tab: campaign_id reads column K",
           sl_rows[0].campaign_id, "sl-unchanged")
-    check("smartlead tab: instantly_id still reads column B (blank here)",
+    check("smartlead tab: instantly_id still reads the Instantly id column (blank here)",
           sl_rows[0].instantly_id, "")
 
     print("\nstage: table")
@@ -2345,7 +2626,7 @@ def selftest() -> bool:
           match.to_dict()["passed"] + len(match._stopped))
 
     def _row(n: int, name: str, cid: str = "", vars_: tuple = ()) -> TabRow:
-        return TabRow(n, name, cid, vars_, "", parse_name(name)[0])
+        return TabRow(n, name, cid, vars_, STATUS_PLANNING, parse_name(name)[0])
 
     claimed_twice = plan(
         [_row(2, "sales/Ops/L3/Head/11-250/owner-reporting", "c-unchanged"),
@@ -2384,7 +2665,8 @@ def selftest() -> bool:
     check("check balances", checks.to_dict()["arrived"],
           checks.to_dict()["passed"] + len(checks._stopped))
 
-    row = TabRow(2, "sales/Ops/L3/Head/11-250/owner-reporting", "c1", ("firstName",), "")
+    row = TabRow(2, "sales/Ops/L3/Head/11-250/owner-reporting", "c1", ("firstName",),
+                 STATUS_PLANNING)
     check("not_configured: text_only false",
           judge_check(row, "c1", view_from_instantly(
               _fixture_campaign("c1", row.name, text_only=False)), None),
@@ -2454,7 +2736,8 @@ def selftest() -> bool:
     fake_by_id, fake_by_name = _views(fake.campaigns_raw())
     live_actions = [a for a in plan(survivors, fake_by_id, fake_by_name) if not a.stop]
     apply_actions(fake, live_actions, apply_stage, sheet_id="fake",
-                  write_cell=lambda s, r, v, column=ID_COLUMN: written.append((r, v, column)))
+                  write_cell=lambda s, r, v, column=ID_COLUMN: written.append((r, v, column)),
+                  id_letter=id_column("instantly", read_fixture(fixture)[0]))
     check("apply balances", apply_stage.to_dict()["arrived"],
           apply_stage.to_dict()["passed"] + len(apply_stage._stopped))
     check("apply stopped nothing", [s.reason for s in apply_stage._stopped], [])
@@ -2466,8 +2749,8 @@ def selftest() -> bool:
           {tuple(c[2]) for c in patches}, {("name",)})
     check("no write ever carries a status key",
           [c for c in fake.calls if "status" in (c[2] or {})], [])
-    check("ids are written back into column B (the instantly default)",
-          [(r, col) for r, _, col in written], [(4, "B"), (5, "B"), (6, "B"), (8, "B"), (9, "B")])
+    check("ids are written back into the fixture's Instantly id column C (B is Status)",
+          [(r, col) for r, _, col in written], [(4, "C"), (5, "C"), (6, "C"), (8, "C"), (9, "C")])
     check("every row of the tab now resolves",
           all(a.effective_id for a in live_actions), True)
 
@@ -2563,15 +2846,16 @@ def selftest() -> bool:
           specs["sales/Maintenance/L2/Coordinator/11-250/unmapped-sl"].unmapped_tokens,
           ("someUnknownThing",))
     check("expected_vars renames through copy_doc.VAR_RENAMES",
-          expected_vars(TabRow(2, "x", "id", ("firstName", "location"), ""), "smartlead"),
+          expected_vars(TabRow(2, "x", "id", ("firstName", "location"), STATUS_PLANNING),
+                        "smartlead"),
           ("first_name", "location"))
     check("expected_vars is a no-op on instantly",
-          expected_vars(TabRow(2, "x", "id", ("firstName",), ""), "instantly"),
+          expected_vars(TabRow(2, "x", "id", ("firstName",), STATUS_PLANNING), "instantly"),
           ("firstName",))
 
     print("\nstage: copy — variant_policy=all (default)")
     sl_grid = read_fixture(sl_fixture)
-    sl_all_rows, _ = tab_rows(sl_grid, id_index=COL_SMARTLEAD_ID)
+    sl_all_rows, _ = tab_rows(sl_grid, provider_name="smartlead")
     sl_survivors = table_stage(Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS)
                                .stage("table"), sl_all_rows)
     copy_ledger = Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS)
@@ -2662,9 +2946,9 @@ def selftest() -> bool:
 
     rvd_rows = [
         TabRow(row=13, name=drop_loc_name, campaign_id="",
-              required_vars=("firstName", "location"), live="FALSE"),
+              required_vars=("firstName", "location"), status=STATUS_PLANNING),
         TabRow(row=14, name=malformed_name, campaign_id="",
-              required_vars=("firstName",), live="FALSE"),
+              required_vars=("firstName",), status=STATUS_PLANNING),
     ]
     for r in rvd_rows:
         r.parts, _ = parse_name(r.name)
@@ -2766,7 +3050,7 @@ def selftest() -> bool:
           "name; by_name alone (setdefault, first wins) can't see the second one, "
           "so plan() must count off by_id instead")
     dup_name = "sales/Ops/L2/Manager/11-250/dup-name-sl"
-    dup_row = TabRow(60, dup_name, "", ("firstName",), "FALSE")
+    dup_row = TabRow(60, dup_name, "", ("firstName",), STATUS_PLANNING)
     dup_row.parts, _ = parse_name(dup_name)
     dup_view_a = view_from_smartlead(Campaign(id="dup-a", name=dup_name, status="draft"))
     dup_view_b = view_from_smartlead(Campaign(id="dup-b", name=dup_name, status="draft"))
@@ -2779,7 +3063,7 @@ def selftest() -> bool:
 
     print("\nmatch:adopted_by_name — a genuinely unique name still adopts clean")
     uniq_name = "sales/Ops/L2/Manager/11-250/single-name-sl"
-    uniq_row = TabRow(61, uniq_name, "", ("firstName",), "FALSE")
+    uniq_row = TabRow(61, uniq_name, "", ("firstName",), STATUS_PLANNING)
     uniq_row.parts, _ = parse_name(uniq_name)
     uniq_view = view_from_smartlead(Campaign(id="uniq-a", name=uniq_name, status="draft"))
     uniq_actions = plan([uniq_row], {"uniq-a": uniq_view}, {uniq_name: uniq_view},
@@ -2795,12 +3079,13 @@ def selftest() -> bool:
     creates_and_more = [a for a in sl_actions_all if a.action in ("rename", "adopt", "create")]
     apply_actions(fsl, creates_and_more, sl_apply_stage, sheet_id="fake",
                   write_cell=lambda s, r, v, column=ID_COLUMN: sl_written.append((r, v, column)),
-                  provider_name="smartlead", specs=specs)
+                  provider_name="smartlead", specs=specs,
+                  id_letter=id_column("smartlead", sl_grid[0]))
     check("apply balances", sl_apply_stage.to_dict()["arrived"],
           sl_apply_stage.to_dict()["passed"] + len(sl_apply_stage._stopped))
     check("apply stopped nothing on the clean rows",
           [s.reason for s in sl_apply_stage._stopped], [])
-    check("every write lands in column K",
+    check("every write lands in the fixture's Smartlead id column K",
           all(col == "K" for _, _, col in sl_written), True)
     check("no code path called activate/add_lead/assign_accounts/_set_status",
           [c for c in fsl.calls if c[0] in
@@ -2925,8 +3210,8 @@ def selftest() -> bool:
           "shape end to end (build_smartlead_config -> FakeSmartlead.create_"
           "campaign -> view_from_smartlead)",
           [len(s.variants) for s in row8_view.steps], [3, 2, 2])
-    check("no write in this whole run ever touched column B",
-          all(col != "B" for _, _, col in sl_cells), True)
+    check("no write in this whole run ever touched column B (Status) or C (Instantly id)",
+          all(col not in ("B", "C") for _, _, col in sl_cells), True)
     check("every id write landed in column K",
           all(col == "K" for _, _, col in sl_cells), True)
 
@@ -2949,12 +3234,12 @@ def selftest() -> bool:
     incident_specs = copy_doc.parse_text(incident_doc)
     check("35 incident sections parsed", len(incident_specs), 35)
 
-    incident_header = ["name", "instantly_id", "niche", "sub-niche", "target_level",
+    incident_header = ["name", "Status", "instantly_id", "niche", "sub-niche", "target_level",
                        "persona", "Employee_range", "use-case", "required vars",
-                       "live", "Smartlead id"]
+                       "Smartlead id", "channel"]
     incident_grid = [incident_header] + [
-        [_incident_name(i), "", "Property Management", "Third-party PM", "L2",
-         "Manager", "11-250", f"incident-{i:02d}-sl", "firstName", "FALSE", ""]
+        [_incident_name(i), "Planning", "", "Property Management", "Third-party PM", "L2",
+         "Manager", "11-250", f"incident-{i:02d}-sl", "firstName", "", "Email"]
         for i in range(1, 36)
     ]
 
@@ -2980,8 +3265,10 @@ def selftest() -> bool:
     ]}
     incident_fake = FakeSmartlead(incident_workspace)
 
+    incident_sl_col = id_index("smartlead", incident_header)
+
     def _incident_write(sheet_id, row_number, value, column=ID_COLUMN):
-        incident_grid[row_number - 1][COL_SMARTLEAD_ID] = value
+        incident_grid[row_number - 1][incident_sl_col] = value
 
     incident_pass1 = reconcile(incident_fake, incident_grid, apply=True, sheet_id="fake",
                               write_cell=_incident_write, provider_name="smartlead",
@@ -3002,7 +3289,7 @@ def selftest() -> bool:
               for i in range(1, 36)),
           True)
     check("pass 1: every id landed in column K on the grid itself",
-          [incident_grid[i][COL_SMARTLEAD_ID] for i in range(1, 36)],
+          [incident_grid[i][incident_sl_col] for i in range(1, 36)],
           [f"incident-{i:02d}" for i in range(1, 36)])
     check("pass 1: orphans stage lists none of the 35 adopted campaigns",
           [o["id"] for o in incident_pass1.orphans], [])
@@ -3054,7 +3341,7 @@ def selftest() -> bool:
     v_specs[content_311_name] = content_311_spec
 
     def _v_row(n: int, name: str, vars_: tuple) -> TabRow:
-        r = TabRow(n, name, "", vars_, "FALSE")
+        r = TabRow(n, name, "", vars_, STATUS_PLANNING)
         r.parts, _ = parse_name(name)
         return r
 
@@ -3128,7 +3415,7 @@ def selftest() -> bool:
           "for everything that was ever actually creatable")
     sl_dry_grid = [list(r) for r in sl_grid]
     for r, v, _col in sl_cells:
-        sl_dry_grid[r - 1][COL_SMARTLEAD_ID] = v
+        sl_dry_grid[r - 1][id_index("smartlead", sl_grid[0])] = v
     sl_dry_run = reconcile(sl_converged, sl_dry_grid, apply=False, sheet_id="fake",
                            provider_name="smartlead", specs=specs)
     dry_after = {c["row"]: c["reason"] for c in sl_dry_run.checks}
@@ -3144,7 +3431,7 @@ def selftest() -> bool:
         return f"sales/Ops/L2/Manager/11-250/routing-{i:02d}-sl"
 
     def _rt_row(n: int, name: str, cid: str, vars_: tuple) -> TabRow:
-        r = TabRow(n, name, cid, vars_, "FALSE")
+        r = TabRow(n, name, cid, vars_, STATUS_PLANNING)
         r.parts, _ = parse_name(name)
         return r
 
@@ -3231,7 +3518,7 @@ def selftest() -> bool:
           CHANNEL_LINKEDIN in PROVIDER_CHANNEL.values(), False)
     li_fixture = Path(__file__).resolve().parent / "fixtures" / "wpl3-campaigns-tab-linkedin.csv"
     li_grid = read_fixture(li_fixture)
-    li_rows, li_blanks = tab_rows(li_grid, id_index=COL_SMARTLEAD_ID)
+    li_rows, li_blanks = tab_rows(li_grid, provider_name="smartlead")
     check("linkedin tab fixture: 15 data rows, 1 blank separator (row 10)",
           (len(li_rows), li_blanks), (15, 1))
     li_by_name = {r.name: r for r in li_rows}
@@ -3239,9 +3526,9 @@ def selftest() -> bool:
           li_by_name["li/mentorship/L4/Owner/no-note"].channel, "LinkedIn")
     check("a blank-channel email row reads as Email via row_channel",
           row_channel(li_by_name["content/Ops/L2/Manager/11-250/content"]), CHANNEL_EMAIL)
-    check("column M (the LinkedIn campaign id) sits at its position and is "
+    check("the LinkedIn id column (M in this fixture, found by header) is "
           "never read as an email id",
-          (_cell(li_grid[3], COL_LINKEDIN_ID),
+          (_cell(li_grid[3], resolve_layout(li_grid[0]).col("linkedin_id")),
            li_by_name["li/mentorship/L4/Owner/no-note"].campaign_id),
           ("li-row4", ""))
 
@@ -3249,8 +3536,8 @@ def selftest() -> bool:
     check("channel filter, Email: keeps exactly the 2 Email rows (14, 15)",
           sorted(r.row for r in email_kept), [14, 15])
     check("channel filter, Email: excludes the 13 LinkedIn rows", len(email_excluded), 13)
-    check("excluded entries carry row/name/channel, never only a tally",
-          set(email_excluded[0].keys()), {"row", "name", "channel"})
+    check("excluded entries carry row/name/channel/status, never only a tally",
+          set(email_excluded[0].keys()), {"row", "name", "channel", "status"})
     for email_provider in ("instantly", "smartlead"):
         kept, _ = select_channel(li_rows, channel_for(email_provider))
         check(f"{email_provider} channel selection over the linkedin fixture: "
@@ -3279,7 +3566,256 @@ def selftest() -> bool:
     check("a stray li/ campaign not in the tab is reported as an orphan",
           [o["id"] for o in li_orphans], ["stray-1"])
 
+    ok = _selftest_status_and_headers(check) and ok
     return ok
+
+
+def _status_grid() -> list[list[str]]:
+    """The Status-layout fixture for `_selftest_status_and_headers`, in
+    `CURRENT_HEADER` order. Every Archived row is built so that, were the
+    Status filter missing, it WOULD reach a write: row 2 would be renamed,
+    row 3 adopted by name, row 4 created, row 12 kept. Row 5 is a lane
+    separator carrying only a Status value (the live tab's rows 26/31/36)."""
+    def row(name, status, k="", vars_="firstName", channel="Email", inst=""):
+        cells = [""] * len(CURRENT_HEADER)
+        cells[COL_NAME], cells[COL_STATUS], cells[COL_ID] = name, status, inst
+        cells[COL_VARS], cells[COL_SMARTLEAD_ID], cells[COL_CHANNEL] = vars_, k, channel
+        return cells
+
+    blank = [""] * len(CURRENT_HEADER)
+    blank[COL_STATUS] = "Archieved"
+    return [
+        list(CURRENT_HEADER),
+        row("sales/Ops/L3/Head/11-250/arch-rename", "Archieved", k="sl-arch-1"),      # 2
+        row("sales/Ops/L3/Head/11-250/arch-adopt", "archived"),                        # 3
+        row("sales/Ops/L3/Head/11-250/arch-create", " ARCHIVED "),                     # 4
+        blank,                                                                           # 5
+        row("sales/Leasing/L2/Manager/11-250/plan-new", "Planning"),                   # 6
+        row("sales/Leasing/L3/Head/11-250/live-kept", "Live", k="sl-live-1"),          # 7
+        row("sales/Leasing/L1/Agent/11-250/blank-status", ""),                         # 8
+        row("sales/Leasing/L1/Agent/11-250/typo-status", "Paused"),                    # 9
+        row("sales/Leasing/L2/Manager/11-250/steals-archived-id", "planning",
+            k="sl-arch-1"),                                                              # 10
+        row("sales/Ops/L3/Head/11-250/arch-three", "Planning"),                        # 11
+        row("sales/Ops/L3/Head/11-250/arch-three", "Archieved", k="sl-arch-3"),        # 12
+        row("li/podcast/L4/Owner/no-note", "Archieved", channel="LinkedIn"),           # 13
+    ]
+
+
+def _status_workspace() -> dict:
+    def triple(cid, name, *, configured):
+        campaign = {"id": cid, "name": name, "status": "DRAFTED"}
+        accounts = []
+        if configured:
+            campaign.update({"send_as_plain_text": True,
+                             "track_settings": ["DONT_EMAIL_OPEN", "DONT_LINK_CLICK"]})
+            accounts = [{"id": "acct-1", "from_email": "rep1@nairon.example",
+                         "bcc": [REQUIRED_BCC]}]
+        return {"campaign": campaign,
+                "sequences": [{"seq_number": 1, "seq_delay_details": {"delay_in_days": 0},
+                               "sequence_variants": [{"subject": "Hi {{first_name}}",
+                                                      "email_body": "Body {{first_name}}"}]}],
+                "email_accounts": accounts}
+    return {"campaigns": [
+        triple("sl-arch-1", "sales/Ops/L3/Head/11-250/arch-old-name", configured=False),
+        triple("sl-arch-2", "sales/Ops/L3/Head/11-250/arch-adopt", configured=False),
+        triple("sl-arch-3", "sales/Ops/L3/Head/11-250/arch-three", configured=False),
+        triple("sl-live-1", "sales/Leasing/L3/Head/11-250/live-kept", configured=True),
+    ]}
+
+
+def _status_specs() -> dict:
+    names = [r[COL_NAME] for r in _status_grid()[1:] if r[COL_NAME]
+             and not r[COL_NAME].startswith("li/")]
+    text = "\n".join(
+        _copy_doc_section(n, tab_row=100 + i, vars_="firstName",
+                          steps=[[("Hi {{firstName}}", "Body {{firstName}}")]])
+        for i, n in enumerate(dict.fromkeys(names)))
+    return copy_doc.parse_text(text)
+
+
+def _selftest_status_and_headers(check) -> bool:
+    """The 2026-09-30 Status column and header-resolved columns: Archived
+    rows never reach a write stage and are never orphans; Live and Planning
+    rows reconcile alike; a blank or unknown status reads Planning with a
+    flag; a reordered header still resolves; the Instantly id write-back
+    lands in the `Instantly id` column, never Status. `check` is the
+    selftest's own recorder; returns True (failures are recorded there)."""
+    print("\nStatus: normalise_status")
+    for raw, want in (("Live", (STATUS_LIVE, True)), (" live ", (STATUS_LIVE, True)),
+                      ("Planning", (STATUS_PLANNING, True)), ("PLANNING", (STATUS_PLANNING, True)),
+                      ("Archived", (STATUS_ARCHIVED, True)), ("Archieved", (STATUS_ARCHIVED, True)),
+                      ("archiv", (STATUS_ARCHIVED, True)), (" ARCHIEVED ", (STATUS_ARCHIVED, True)),
+                      ("", (STATUS_PLANNING, False)), ("Paused", (STATUS_PLANNING, False)),
+                      ("TRUE", (STATUS_PLANNING, False))):
+        check(f"normalise_status({raw!r})", normalise_status(raw), want)
+
+    print("\nheaders: resolved by text, never by position")
+    check("norm_header: case, trim, space/underscore/hyphen all equal",
+          {norm_header(h) for h in ("Smartlead id", "smartlead_id", " Smartlead-ID ",
+                                    "SMARTLEAD  ID")}, {"smartlead id"})
+    check("the live 2026-09-30 header (Status B, Approach C) resolves every field",
+          resolve_layout(CURRENT_HEADER).index,
+          {"name": 0, "status": 1, "instantly_id": 3, "required_vars": 10,
+           "smartlead_id": 11, "channel": 12, "linkedin_id": 13})
+    check("column_letter", [column_letter(i) for i in (0, 1, 2, 10, 25, 26, 27)],
+          ["A", "B", "C", "K", "Z", "AA", "AB"])
+    try:
+        resolve_layout([h for h in CURRENT_HEADER if h != "Status"],
+                       required=required_fields("smartlead"))
+        check("a missing Status header raises", "no exception", "TabHeaderError")
+    except TabHeaderError as e:
+        check("a missing Status header raises TabHeaderError naming it", "'Status'" in str(e), True)
+    try:
+        resolve_layout(list(CURRENT_HEADER) + ["smartlead_id"])
+        check("a duplicated known header raises", "no exception", "TabHeaderError")
+    except TabHeaderError as e:
+        check("a duplicated known header raises TabHeaderError naming both columns",
+              "columns L and P" in str(e), True)
+    try:
+        reconcile(FakeSmartlead({"campaigns": []}),
+                  [[h for h in CURRENT_HEADER if h != "channel"]], provider_name="smartlead",
+                  specs={})
+        check("reconcile refuses a tab with no channel header", "no exception", "TabHeaderError")
+    except TabHeaderError:
+        check("reconcile refuses a tab with no channel header (LinkedIn rows would read "
+              "as Email)", True, True)
+    moved = list(CURRENT_HEADER)
+    moved[COL_ID], moved[0] = moved[0], moved[COL_ID]   # Instantly id <-> name
+    check("id_column/id_index follow a given header",
+          (id_column("smartlead", CURRENT_HEADER), id_index("instantly", moved),
+           id_column("instantly", moved)), ("L", 0, "A"))
+    layout = resolve_layout(CURRENT_HEADER)
+    check("a separator row with only a Status value is blank",
+          is_blank_row(["", "Archieved"], layout), True)
+    check("a row with no name but other cells filled is NOT blank (stops bad_name)",
+          is_blank_row(["", "Planning", "", "Property Management"], layout), False)
+
+    print("\nStatus: a smartlead apply against the fake — archived rows never reach "
+          "a write stage")
+    grid = _status_grid()
+    specs = _status_specs()
+    fake = FakeSmartlead(_status_workspace())
+    cells: list[tuple] = []
+    run = reconcile(fake, [list(r) for r in grid], apply=True, sheet_id="fake",
+                    write_cell=lambda s, r, v, column: cells.append((r, v, column)),
+                    provider_name="smartlead", specs=specs)
+    check("every stage balances", run.ledger.balanced(), True)
+    table = run.ledger._stages["table"]
+    table_stops = {s.id.split(":", 1)[0]: s.reason for s in table._stopped}
+    check("rows 2/3/4/12 ('Archieved', 'archived', ' ARCHIVED ') stop table:archived",
+          sorted(k for k, v in table_stops.items() if v == "table:archived"),
+          ["row12", "row2", "row3", "row4"])
+    check("the separator row 5 (Status only) is a blank, not a row", run.blanks, 1)
+    check("the archived LinkedIn row 13 is excluded by channel, with its status",
+          run.excluded_rows, [{"row": 13, "name": "li/podcast/L4/Owner/no-note",
+                               "channel": "LinkedIn", "status": STATUS_ARCHIVED}])
+    flags = {f.id.split(":", 1)[0]: f.detail for f in table._flags
+             if f.reason == "table:status_defaulted"}
+    check("blank and unknown statuses are flagged table:status_defaulted with the raw value",
+          flags, {"row8": "status '' read as Planning",
+                  "row9": "status 'Paused' read as Planning"})
+    status_by_row = {r.row: r.status for r in run.rows}
+    check("...and read as Planning", (status_by_row[8], status_by_row[9]),
+          (STATUS_PLANNING, STATUS_PLANNING))
+    archived_ids = ("sl-arch-1", "sl-arch-2", "sl-arch-3")
+    write_calls = [c for c in fake.calls
+                   if c[0] in ("create_campaign", "rename_campaign", "update_campaign",
+                               "set_sequence")]
+    check("no write call of any kind names an archived campaign",
+          [c for c in write_calls if c[1] in archived_ids], [])
+    check("no per-id read of an archived campaign either (never checked)",
+          [c for c in fake.calls if c[0] == "campaign" and c[1] in archived_ids], [])
+    check("the archived rows' names were never created",
+          [c[1] for c in write_calls if c[0] == "create_campaign" and "/arch-" in c[1]
+           and not c[1].endswith("arch-three")], [])
+    check("no sheet write for an archived row, and every write lands in K",
+          (sorted(r for r, _v, _c in cells), {c for _r, _v, c in cells}),
+          ([6, 8, 9, 11], {SMARTLEAD_ID_COLUMN}))
+    check("Live and Planning rows reconcile alike: 6/8/9/11 created, 7 (Live) unchanged",
+          {a.row.row: a.action for a in run.actions},
+          {6: "create", 7: "unchanged", 8: "create", 9: "create", 10: "stopped",
+           11: "create"})
+    row10 = next(a for a in run.actions if a.row.row == 10)
+    check("a Planning row carrying an Archived row's id stops match:archived_id",
+          row10.stop, "match:archived_id")
+    row11 = next(a for a in run.actions if a.row.row == 11)
+    check("a Planning row reusing an archived campaign's name creates fresh, never adopts it",
+          (row11.action, row11.applied_id not in archived_ids), ("create", True))
+    checks = {c["row"]: c for c in run.checks}
+    check("check never arrives an archived row", sorted(checks), [6, 7, 8, 9, 10, 11])
+    check("the Live row passes check; row 10 is upstream_refused, not judged",
+          (checks[7]["reason"], checks[10]["reason"]), ("", "check:upstream_refused"))
+    check("check results carry status", (checks[7]["status"], checks[6]["status"]),
+          (STATUS_LIVE, STATUS_PLANNING))
+    check("orphans exclude every campaign an Archived row declares (sl-arch-1, sl-arch-3); "
+          "a same-named campaign an archived row never declared (sl-arch-2) is still reported",
+          [o["id"] for o in run.orphans], ["sl-arch-2"])
+    check("run.archived_campaigns counts the two kept out of orphans", run.archived_campaigns, 2)
+    check("status_counts over the email channel",
+          run.status_counts(), {STATUS_LIVE: 1, STATUS_PLANNING: 5, STATUS_ARCHIVED: 4})
+    by_status = verdict_by_status(run.checks)
+    check("verdict_by_status: Live 1/1 routing and configured",
+          (by_status[STATUS_LIVE]["routing"], by_status[STATUS_LIVE]["configured"]["passed"]),
+          ({"passed": 1, "total": 1, "reasons": {}}, 1))
+    check("verdict_by_status: Planning 5 rows, row 10's refusal counted against routing",
+          (by_status[STATUS_PLANNING]["routing"]["total"],
+           by_status[STATUS_PLANNING]["routing"]["reasons"]),
+          (5, {"check:upstream_refused": 1}))
+    check("verdict_by_status with no rows reads 0 of 0",
+          verdict_by_status([])[STATUS_LIVE]["routing"], {"passed": 0, "total": 0, "reasons": {}})
+
+    print("\nheaders: a reordered grid reconciles exactly like the canonical one")
+    width = len(CURRENT_HEADER)
+    order = list(reversed(range(width)))
+    reordered = [[(r + [""] * width)[i] for i in order] for r in grid]
+    dry_a = reconcile(FakeSmartlead(_status_workspace()), [list(r) for r in grid],
+                      provider_name="smartlead", specs=specs)
+    dry_b = reconcile(FakeSmartlead(_status_workspace()), reordered,
+                      provider_name="smartlead", specs=specs)
+    check("same actions row by row",
+          {a.row.row: (a.action, a.stop, a.campaign_id) for a in dry_b.actions},
+          {a.row.row: (a.action, a.stop, a.campaign_id) for a in dry_a.actions})
+    check("same check verdicts", [(c["row"], c["reason"]) for c in dry_b.checks],
+          [(c["row"], c["reason"]) for c in dry_a.checks])
+    check("same table stops and flags",
+          ([(s.id, s.reason) for s in dry_b.ledger._stages["table"]._stopped],
+           [(f.id, f.reason) for f in dry_b.ledger._stages["table"]._flags]),
+          ([(s.id, s.reason) for s in dry_a.ledger._stages["table"]._stopped],
+           [(f.id, f.reason) for f in dry_a.ledger._stages["table"]._flags]))
+    check("the id letter follows the header when the columns are reversed",
+          (dry_a.id_letter, dry_b.id_letter),
+          (SMARTLEAD_ID_COLUMN, column_letter(width - 1 - COL_SMARTLEAD_ID)))
+
+    print("\nheaders: the Instantly id write-back targets the 'Instantly id' column, "
+          "never Status")
+    inst_name = "sales/Leasing/L2/Manager/11-250/speed-to-lead"
+    inst_row = [""] * len(CURRENT_HEADER)
+    inst_row[COL_NAME], inst_row[COL_STATUS] = inst_name, "Planning"
+    inst_row[COL_VARS], inst_row[COL_CHANNEL] = "firstName", "Email"
+    inst_grid = [list(CURRENT_HEADER), inst_row]
+    inst_cells: list[tuple] = []
+    inst_run = reconcile(FakeInstantly([_fixture_campaign("c-adopt", inst_name)]),
+                         [list(r) for r in inst_grid], apply=True, sheet_id="fake",
+                         write_cell=lambda s, r, v, column: inst_cells.append((r, v, column)),
+                         provider_name="instantly")
+    check("instantly adopt writes the id into D (the Instantly id header), not B (Status)",
+          inst_cells, [(2, "c-adopt", "D")])
+    check("...and the resolved letter is reported", inst_run.id_letter, "D")
+    swapped_header = list(CURRENT_HEADER)
+    swapped_header[COL_ID], swapped_header[5] = swapped_header[5], swapped_header[COL_ID]
+    swapped_row = list(inst_grid[1])
+    swapped_row[COL_ID], swapped_row[5] = swapped_row[5], swapped_row[COL_ID]
+    swapped_cells: list[tuple] = []
+    reconcile(FakeInstantly([_fixture_campaign("c-adopt", inst_name)]),
+              [swapped_header, swapped_row], apply=True, sheet_id="fake",
+              write_cell=lambda s, r, v, column: swapped_cells.append((r, v, column)),
+              provider_name="instantly")
+    check("with 'Instantly id' swapped into F, the write-back follows it to F",
+          swapped_cells, [(2, "c-adopt", "F")])
+    check("no write in either run ever targeted the Status column",
+          [c for c in inst_cells + swapped_cells if c[2] == "B"], [])
+    return True
 
 
 # ───────────────────────────────────────────────────────────────────── cli
@@ -3307,8 +3843,9 @@ def main(argv: list[str] | None = None) -> int:
                    help="smartlead only: use the doc's content-lane copy as written "
                         "(default), or force the COPY PENDING placeholder regardless")
     p.add_argument("--rename-b-header", action="store_true",
-                   help="with --apply on smartlead: rename column B1 to 'instantly_id' "
-                        "(default: off; every run prints the current header instead)")
+                   help="with --apply: rename the Instantly id column's header (found by "
+                        "header text, D1 on 2026-09-30) to 'instantly_id' (default: off; "
+                        "every run prints the current header instead)")
     p.add_argument("--routing-only", action="store_true",
                    help="exit code reflects only the ROUTING verdict (35 tab rows = "
                         "35 correctly named campaigns with matching copy) — a bare "
@@ -3364,23 +3901,32 @@ def main(argv: list[str] | None = None) -> int:
         print(f"could not read the Campaigns tab: {e}", file=sys.stderr)
         return 2
 
-    b1 = grid[0][COL_ID] if len(grid[0]) > COL_ID else ""
-    print(f"column B1 (instantly id header) is currently {b1!r}", file=sys.stderr)
-    if args.rename_b_header and args.apply and b1 != INSTANTLY_ID_HEADER:
-        write_id_cell(args.sheet, 1, INSTANTLY_ID_HEADER, column=ID_COLUMN)
-        print(f"renamed column B1 to {INSTANTLY_ID_HEADER!r}", file=sys.stderr)
+    # Every column from the header row; a missing required header stops the
+    # run here, before any read of a row or any write (2026-09-30).
+    try:
+        layout = resolve_layout(grid[0] if grid else [],
+                                required=required_fields(provider_name))
+    except TabHeaderError as e:
+        print(f"refusing to run: {e}", file=sys.stderr)
+        return 2
+    print(f"columns resolved from the header: {provider_name} id = "
+          f"{layout.letter(_id_field(provider_name))}, Status = {layout.letter('status')}, "
+          f"channel = {layout.letter('channel')}", file=sys.stderr)
 
-    if provider_name == "smartlead":
-        k1 = grid[0][COL_SMARTLEAD_ID] if len(grid[0]) > COL_SMARTLEAD_ID else ""
-        if args.apply:
-            refusal = refuse_unknown_k1(k1)
-            if refusal:
-                print(refusal, file=sys.stderr)
-                return 2
-            if k1 != SMARTLEAD_ID_HEADER:
-                write_id_cell(args.sheet, 1, SMARTLEAD_ID_HEADER, column=SMARTLEAD_ID_COLUMN)
-                print(f"wrote {SMARTLEAD_ID_HEADER!r} into column {SMARTLEAD_ID_COLUMN}1",
-                      file=sys.stderr)
+    if layout.has("instantly_id"):
+        inst_letter = layout.letter("instantly_id")
+        inst_header = grid[0][layout.col("instantly_id")]
+        print(f"column {inst_letter}1 (instantly id header) is currently {inst_header!r}",
+              file=sys.stderr)
+        # `--rename-b-header` keeps its historical name; it targets whichever
+        # column the header says holds the Instantly id (D on 2026-09-30),
+        # never a fixed letter.
+        if args.rename_b_header and args.apply and inst_header != INSTANTLY_ID_HEADER:
+            write_id_cell(args.sheet, 1, INSTANTLY_ID_HEADER, column=inst_letter)
+            print(f"renamed column {inst_letter}1 to {INSTANTLY_ID_HEADER!r}", file=sys.stderr)
+    elif args.rename_b_header:
+        print("--rename-b-header: the tab has no Instantly id column; nothing renamed",
+              file=sys.stderr)
 
     run = reconcile(provider, grid, apply=args.apply, sheet_id=args.sheet,
                     log=lambda m: print(m, file=sys.stderr),
@@ -3388,13 +3934,15 @@ def main(argv: list[str] | None = None) -> int:
                     variant_policy=args.variant_policy, content_copy=args.content_copy,
                     copy_doc_errors=copy_doc_errors)
 
-    _print_run(run.actions, run.checks, run.orphans, run.ignored)
+    _print_run(run.actions, run.checks, run.orphans, run.ignored,
+               archived_rows=run.archived_rows, archived_campaigns=run.archived_campaigns)
     print("\n" + run.ledger.render())
 
     verdict = routing_verdict(run.checks)
+    by_status = verdict_by_status(run.checks)
     extra = {
         "provider": provider_name,
-        "id_column": id_column(provider_name),
+        "id_column": run.id_letter,
         "sheet": {"id": args.sheet, "tab": TAB, "rows": len(run.rows),
                   "blank_rows": run.blanks,
                   # `run.rows` is every non-blank row BEFORE the channel
@@ -3403,8 +3951,12 @@ def main(argv: list[str] | None = None) -> int:
                   # LinkedIn rows). Subtracting it keeps a healthy row of
                   # the other channel from counting as "bad" (WPL3 review
                   # fix, 2026-09-17) — those rows are reported, correctly,
-                  # in `extra["excluded_rows"]` below.
-                  "bad_rows": len(run.rows) - len(run.excluded_rows) - len(run.actions)},
+                  # in `extra["excluded_rows"]` below. Archived rows are
+                  # likewise not bad: they stop `table:archived` on purpose
+                  # and are listed in `extra["archived_rows"]`.
+                  "bad_rows": (len(run.rows) - len(run.excluded_rows) - len(run.actions)
+                               - len(run.archived_rows))},
+        "status_counts": run.status_counts(),
         # `tab_id` is what the id column holds (after an apply, what it now
         # holds); `resolved_id` is the campaign this row already IS — null on
         # a create, even when the tab still carries a shared id it is losing.
@@ -3413,8 +3965,10 @@ def main(argv: list[str] | None = None) -> int:
                   "current_name": a.current_name, "instantly_id": a.row.instantly_id,
                   "source_row": a.source_row, "source_id": a.source_id,
                   "source_why": a.source_why, "stop": a.stop, "detail": a.detail,
-                  "live": a.row.live, "required_vars": list(a.row.required_vars)}
+                  "status": a.row.status, "required_vars": list(a.row.required_vars)}
                  for a in run.actions],
+        "archived_rows": run.archived_rows,
+        "archived_campaigns": run.archived_campaigns,
         "copy": [{"row": a.row.row, "name": a.row.name, "stop": a.stop, "detail": a.detail}
                  for a in run.actions if a.stop and a.stop.startswith("copy:")],
         "incomplete": run.incomplete,
@@ -3430,6 +3984,10 @@ def main(argv: list[str] | None = None) -> int:
         # `run.failed_checks` always used.
         "routing": verdict["routing"],
         "configured": verdict["configured"],
+        # The same two verdicts per Status. Only Live rows route leads, so
+        # `cutover.py` reads `by_status["Live"]` as the email go condition
+        # and reports Planning beside it.
+        "by_status": by_status,
     }
     path, report = write_report(tool=TOOL, label=run_label(args.label, args.apply),
                                 ledger=run.ledger, started=started, ended=now_iso(),
@@ -3449,6 +4007,13 @@ def main(argv: list[str] | None = None) -> int:
     configured_reasons = ", ".join(f"{r} ({n})" for r, n in sorted(configured["reasons"].items()))
     print(f"configured: {configured['passed']} of {configured['total']} rows"
           + (f" ({configured_reasons})" if configured_reasons else ""), file=sys.stderr)
+    counts = extra["status_counts"]
+    print("by status: " + "; ".join(
+        f"{s} {counts[s]} (routing {by_status[s]['routing']['passed']}/"
+        f"{by_status[s]['routing']['total']}, configured "
+        f"{by_status[s]['configured']['passed']}/{by_status[s]['configured']['total']})"
+        for s in (STATUS_LIVE, STATUS_PLANNING))
+        + f"; {STATUS_ARCHIVED} {counts[STATUS_ARCHIVED]} skipped", file=sys.stderr)
     if not report["balanced"]:
         print("\nLEDGER DID NOT BALANCE", file=sys.stderr)
     return verdict_exit_code(verdict, routing_only=args.routing_only,

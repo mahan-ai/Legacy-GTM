@@ -2895,7 +2895,7 @@ Unchanged from `11-linkedin-heyreach.md` §1:
 | Campaigns tab | column L `channel` (Email / LinkedIn), column M the provider campaign id, 8 `li/...` rows. **Column M now carries a Unipile-side campaign identity that is ours, not a vendor's**, because Unipile has no campaign object |
 | Planner demand | a LinkedIn block below the email rows, its own P and E per lane |
 | Pick and fill | same accounts; the person needs a `linkedin` URL; 2 people per account per 14 days; one channel per person per 14 days; round-robin between a lane's two variant rows |
-| Route | rows by niche, sub-niche, level, persona, use case, plus channel. Live-FALSE rows never route |
+| Route | rows by niche, sub-niche, level, persona, use case, plus channel. Rows with Status not Live never route |
 | Hooks | identical: Sonnet writes, Opus judges, Luka sees the first two batches. Message 1 opens `{{first_name}}, {{outreach_hook}}` on podcast and mentorship |
 | Dispatch | provider **per campaign row from its channel**, never from `SENDING_PROVIDER`. Enrollments carry provider, channel and the campaign id; a failed push rolls back |
 | Pre-flight | campaign live, seat assigned, profile URL, not already enrolled, hook gate. **Plus, new on Unipile: the no-brace gate, the note-length gate, and a governor `peek` that refuses a push the seat cannot possibly pace today** |
