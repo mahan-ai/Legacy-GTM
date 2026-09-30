@@ -70,10 +70,12 @@ def _fixture_sheet(lanes: list[tuple[str, int, int]]) -> sheet_mod.FixtureSheet:
     rows = [['Lane', 'Sep 15', ''], ['', 'P', 'E']]
     rows += [[label, planned, executed] for label, planned, executed in lanes]
     rows.append(['Total', '', ''])
-    campaigns = [['name', 'id', 'niche', 'sub', 'level', 'persona', 'size', 'h', 'vars', 'live']]
+    campaigns = [['name', 'Status', 'Instantly id', 'niche', 'sub-niche', 'target_level',
+                  'persona', 'Employee_range', 'use-case', 'required vars', 'Smartlead id',
+                  'channel', 'LinkedIn id']]
     for lane, cid in CAMPAIGN_IDS.items():
-        campaigns.append([f'{lane}/Ops/L3/Manager/11-250/{lane}-uc', cid, 'PM', '', 'L3',
-                          'Manager', '11-250', '', '', 'TRUE'])
+        campaigns.append([f'{lane}/Ops/L3/Manager/11-250/{lane}-uc', 'Live', cid, 'PM', '',
+                          'L3', 'Manager', '11-250'])
     return sheet_mod.FixtureSheet({
         sheet_mod.DEMAND_RANGE_FMT.format(tab='Sep 2026'): rows,
         sheet_mod.CAMPAIGNS_RANGE: campaigns,
@@ -227,7 +229,7 @@ def _run(tmp: str, *, planner, runner, lanes, apply=False, max_batches=20,
          label='test', cohort_path=None) -> tuple[int, dict, list[str]]:
     # `run_loop`'s own `executed_by_lane_cross_check` reads the Campaigns
     # tab through `sheet.read_campaigns()` with no explicit provider —
-    # `_fixture_sheet()`'s ids live in column B (Instantly) only, so the
+    # `_fixture_sheet()`'s ids live in the `Instantly id` column only, so the
     # provider is pinned for the duration rather than inherited from the
     # shell. Same class of environment leak WP10's ledger records (a test
     # reaching a live vendor because a key was exported).

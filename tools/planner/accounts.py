@@ -225,7 +225,8 @@ def _fillable_bench(view, company: dict) -> int:
 
 def _has_routable_row(sub_niches: tuple[str, ...],
                       rows: list[models.CampaignRow] | None) -> bool:
-    """True when at least one LIVE Campaigns-tab row's sub-niche cell can
+    """True when at least one Campaigns-tab row with Status Live (`row.live`;
+    Planning and Archived rows never count) has a sub-niche cell that can
     match this account, by the exact two-taxonomy rule node 5 routes with
     (`route._sub_niche_applies`). An account whose sub-niche values route to
     no live row at all can only ever reach `route:sub_niche_excluded`

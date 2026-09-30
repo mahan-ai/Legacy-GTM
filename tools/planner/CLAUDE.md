@@ -20,7 +20,7 @@ through the LinkedIn engine (Unipile + Convex, `tools/linkedin/`, provider
 `unipile`), designed in `context/process/12-linkedin-engine-prd.md`;
 HeyReach retired 2026-09-24 (decisions.md 2026-09-24 17:26). The planner
 never names a LinkedIn provider: it fills and routes by the Campaigns
-tab's column L channel, and dispatch sends every LinkedIn row to the one
+tab's `channel` column, and dispatch sends every LinkedIn row to the one
 LinkedIn provider. The load-bearing facts for anyone editing this package
 next:
 
@@ -65,9 +65,9 @@ next:
   already taken at the account, fall back to the first survivor otherwise.
   Reachability (email address + verification, or a LinkedIn URL) is
   checked AFTER the pair is chosen, never before. This one rule is what
-  makes today's live sheet route entirely to LinkedIn with zero
-  special-casing: every email campaign row is `live=FALSE` today, so no
-  Email pair is ever routable. Per-account caps are now per CHANNEL
+  lets the tab switch a whole channel off with zero special-casing: when
+  no row on a channel has Status `Live`, no pair on that channel is ever
+  routable. Per-account caps are now per CHANNEL
   (`account_state.ACCOUNT_CAP` = 4 for Email, `models.
   LINKEDIN_ACCOUNT_CAP` = 2 for LinkedIn); `fill.linkedin_active` and
   `fill.other_channel_open` are the two new pure helpers behind the cap and
@@ -76,20 +76,20 @@ next:
   verified email at all. Distinct-slice collision (`fill:slice_taken`)
   stays SHARED across channels: one podcast person per account, whatever
   the channel.
-- **The gotcha: a LinkedIn row's use case comes from column H — the ONE
-  place column H is authoritative.** Every email row's use case is still
-  the LAST TOKEN of column A (the campaign name), exactly as before; only
-  a LinkedIn row (`channel == 'LinkedIn'`, or a name starting `li/`) reads
-  its use case from column H, falling back to its own variant token
-  (`'note'`/`'no-note'`) only when H is blank or `'-'`. A LinkedIn
-  campaign's id comes from column M (the LinkedIn engine's campaign id,
-  `COL_LINKEDIN_ID` in `sheet.read_campaigns`) regardless of
-  `SENDING_PROVIDER`, which selects the EMAIL provider only. Column M is
-  read by position; its header text is never read.
+- **The gotcha: a LinkedIn row's use case comes from the `use-case`
+  column — the ONE place that column is authoritative.** Every email
+  row's use case is still the LAST TOKEN of the campaign name, exactly as
+  before; only a LinkedIn row (`channel == 'LinkedIn'`, or a name starting
+  `li/`) reads its use case from `use-case`, falling back to its own
+  variant token (`'note'`/`'no-note'`) only when that cell is blank or
+  `'-'`. A LinkedIn campaign's id comes from the `LinkedIn id` column (the
+  LinkedIn engine's campaign id) regardless of `SENDING_PROVIDER`, which
+  selects the EMAIL provider only.
 - **Live dry-run evidence** (`tools/planner/runs/2026-09-17-wpl2-linkedin-dry.json`,
   read against the live sheet with `--date 2026-09-16`, the pinned cohort):
   112 people filled, every one of them on LinkedIn (as expected — every
-  email campaign row is live=FALSE today). Zero routed: 48 stop
+  email campaign row was `live=FALSE` then, under the old TRUE/FALSE
+  column the `Status` column has since replaced). Zero routed: 48 stop
   `route:no_campaign_id` (a live, matching LinkedIn row whose column M was
   still blank on that date), 60 stop
   `route:no_live_row` (mostly sales-lane picks — both LinkedIn sales rows
@@ -129,11 +129,11 @@ python3 -m tools.planner loop --cohort tools/planner/runs/<date>-cohort.txt --la
 python3 -m tools.planner.test_planner                        # every suite, no network
 ```
 
-**Test modules** (all green as of 2026-09-17, run via `python3 -m
-tools.planner.test_planner`, no network): `test_sheet_writeback.py` 41,
-`test_accounts_fill.py` 34, `test_route_run.py` 23, `test_loop.py` 25, plus
+**Test modules** (all green as of 2026-09-30, run via `python3 -m
+tools.planner.test_planner`, no network): `test_sheet_writeback.py` 44,
+`test_accounts_fill.py` 42, `test_route_run.py` 25, `test_loop.py` 25, plus
 1 canonical-fixture route/research check in `test_planner.py` itself (the
-umbrella runner, not a separate suite). 124 checks total.
+umbrella runner, not a separate suite). 137 test functions total.
 
 `plan` writes `tools/planner/runs/<date>-plan.json` and
 `tools/planner/runs/<date>-routing.json`; `writeback` reads a persisted
@@ -332,9 +332,9 @@ exactly one bucket.
   the router, never "unknown." Routing matches on the person's FIELDS
   (level, persona, size, approach), not on a string prefix, precisely so a
   function-less row can still match every function.
-- **Use-case is the LAST TOKEN of column A (the campaign name), never
-  column H.** Column H reads `11-250/owner-reporting` for sales rows and
-  `-` for the personalised lanes — neither is what
+- **Use-case is the LAST TOKEN of the campaign name, never the `use-case`
+  column** (email rows). That column reads `11-250/owner-reporting` on the
+  old sales rows and `-` for the personalised lanes — neither is what
   `tools.ingest.dispatch.use_case_token()` produces from an enrollment's
   `campaign_name`, which is the only thing the re-entry check can compare
   against.
@@ -345,34 +345,37 @@ exactly one bucket.
   lead must not count as "already tried this use case", the exact
   cohort-repair incident from 2026-09-15/16 (55 dead Instantly
   enrollments). Every OTHER enrollment, including `Paused`, still counts.
-- **Persona comes from column F, which disagrees with the name on the
-  Maintenance L2 rows.** The name says `Coordinator`; column F says
-  `Supervisor`. The column always wins — `read_campaigns` never parses
-  persona out of the name.
-- **The campaign-id column is provider-selected, resolved 2026-09-16.**
-  `sheet.read_campaigns` reads column B (`instantly_id`) under
-  `SENDING_PROVIDER=instantly` and column K (`Smartlead id`) under
-  `smartlead`, choosing the column from `tools.ingest.campaign_reconcile.
-  id_index(provider)`; `provider=None` (the default) resolves from
-  `SENDING_PROVIDER` in the environment, same as every other caller in
-  this repo. Column B is frozen and never written on the Smartlead path,
-  so old Instantly ids stay readable there for history; a row shorter
-  than 11 cells under `smartlead` yields an empty `campaign_id`, never a
-  crash (route stops it with the existing `route:no_live_row`/
-  `route:unrouted_segment` codes). This closes what used to be an open
-  issue (`tools/ingest/CLAUDE.md`'s WP12 section once flagged `sheet.py`
-  as "reads column B with no provider awareness"; it is fixed).
-  **A LinkedIn row (2026-09-16) is the one exception**: its id ALWAYS
-  comes from column M (the LinkedIn campaign id; the LinkedIn engine's
-  campaign ids since 2026-09-24), regardless of `SENDING_PROVIDER`. That
-  variable selects the EMAIL provider only; LinkedIn rows belong to the
-  LinkedIn engine (provider `unipile`), so the provider-selected column
-  logic above never applies to them. Column M is read by position and its
-  header text is never read.
+- **Persona comes from the `persona` column, which disagrees with the name
+  on the Maintenance L2 rows.** The name says `Coordinator`; the column
+  says `Supervisor` (and `C-suite` vs `Owner` on the 2026-09-30 L4 rows).
+  The column always wins — `read_campaigns` never parses persona out of
+  the name.
+- **Every Campaigns-tab column is found by HEADER, never by position**
+  (2026-09-30, after Luka inserted `Status` at column B and every column
+  from B to J shifted right). `sheet.campaign_columns` matches the header
+  row case-insensitively, trimmed, with spaces/underscores/hyphens read as
+  equal, against `sheet.CAMPAIGN_HEADERS` plus the provider's id header;
+  a required header that is missing or repeated raises `SheetError`
+  naming it. So the next human column move either keeps working or stops
+  the run loudly — it can never silently route off the wrong column.
+  `CAMPAIGNS_RANGE` is `Campaigns!A1:Z500` (57 rows x 14 columns today).
+- **The campaign-id column is provider-selected.** `sheet.read_campaigns`
+  reads `Instantly id` under `SENDING_PROVIDER=instantly` and `Smartlead
+  id` under `smartlead` (`sheet.EMAIL_ID_HEADERS`); `provider=None` (the
+  default) resolves from `SENDING_PROVIDER` in the environment, same as
+  every other caller in this repo, and an unknown provider raises
+  `SheetError`. `Instantly id` is frozen and never written on the
+  Smartlead path, so old Instantly ids stay readable there for history; a
+  row whose id cell is blank or absent yields an empty `campaign_id`,
+  never a crash (route stops it `route:no_campaign_id`). **A LinkedIn row
+  is the one exception**: its id ALWAYS comes from `LinkedIn id` (the
+  LinkedIn engine's campaign ids since 2026-09-24), regardless of
+  `SENDING_PROVIDER`, which selects the EMAIL provider only.
 - **The sheet read is ragged — never index blind.** The Google Sheets API
-  truncates trailing empty cells, so a Campaigns row can arrive with as few
-  as 8 cells (no required vars, no live) and a demand row can be shorter
-  than the header. Every column read in `sheet.py` is bounds-checked.
+  truncates trailing empty cells, so a Campaigns row can arrive with only
+  its first dozen cells (no `LinkedIn id`, no `seat`) and a demand row can
+  be shorter than the header. Every column read in `sheet.py` is
+  bounds-checked.
 - **The bench-age clock is the `active_from` on the person's
   `email_verification` value entry** (`models.active_from`), because Attio
   has no dedicated verification-date attribute — every value entry on every
@@ -382,20 +385,19 @@ exactly one bucket.
   The ledger report for the `plan` command uses the default label
   `planner` (`<date>-planner.json`), keeping the run report and the plan
   doc as two separate files with two separate names.
-- **Every EMAIL `live` cell on the Campaigns tab is FALSE as of 2026-09-16**
-  (mailboxes aren't pool-ready yet — see `tools/ingest/CLAUDE.md`). Only
-  the routing test fixtures in this unit ever flip one to TRUE. This is
-  precisely why the channel-aware fill rule (above) needs no
-  special-casing to send everyone to LinkedIn today: no Email pair is ever
-  routable, so it's never a survivor. **The LinkedIn rows are a different
-  story** — 6 of 8 are live TRUE (podcast ×2, mentorship ×2, content ×2;
-  the two sales rows stay FALSE per the 18:18 amendment), so a dry run
-  against the live sheet fills real LinkedIn picks, and any whose live
-  row still has a blank column M bench `route:no_campaign_id` rather than
-  `route:no_live_row` — see the live dry-run evidence above. Don't "fix"
-  either gap by loosening the `live = TRUE` filter; fix the tab
-  (`04-decision-layer.md`, "Fixes the tab needs", and the LinkedIn
-  engine's campaign id in column M).
+- **Only a row with Status `Live` routes** (Luka, 2026-09-30 — the
+  `Status` column replaced the old TRUE/FALSE `live` column). The cell is
+  normalised by `models.parse_status`: trimmed and case-insensitive,
+  `live` -> Live, anything starting `archiv`/`archiev` -> Archived (the
+  tab literally says `Archieved`), `planning`, blank or anything else ->
+  Planning. Planning and Archived never route. `CampaignRow.status` holds
+  the normalised value, `status_raw` the cell as typed (so a report can
+  show an unrecognised value), and `CampaignRow.live` is derived from
+  `status` — every existing `row.live` caller kept working. **As of
+  2026-09-30 no row is Live**: all 37 old email rows and all 8 LinkedIn
+  rows are Archived, and the 10 new email rows (sheet rows 48-57) are
+  Planning, so nothing routes until someone flips a row to `Live`. Don't
+  "fix" that by loosening the filter; fix the tab.
 - **The planner writes `routing.json` but does NOT put anyone in the
   Campaign queue.** `tools.ingest.dispatch.execute` pushes whoever is
   already in the queue, using the routed segment `routing.json` hands it —

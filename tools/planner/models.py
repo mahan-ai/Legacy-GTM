@@ -88,6 +88,28 @@ SHEET_CHANNEL_ROWS = {
 # as label `''` and was covered already.
 IGNORED_SHEET_ROWS = ('Total', '', 'LinkedIn', 'LinkedIn total')
 
+# The Campaigns tab's `Status` column (Luka, 2026-09-30) — it replaced the
+# old TRUE/FALSE `live` column. Only a Live row ever routes; Planning and
+# Archived never do.
+STATUS_LIVE = 'Live'
+STATUS_PLANNING = 'Planning'
+STATUS_ARCHIVED = 'Archived'
+
+
+def parse_status(raw) -> str:
+    """Normalise one `Status` cell: trimmed, case-insensitive. `'live'` ->
+    Live; anything starting `archiv` or `archiev` -> Archived (the live tab
+    literally says `'Archieved'`); `'planning'`, blank, or anything else ->
+    Planning, so an unrecognised value can never route. The raw cell text
+    is kept on the row (`CampaignRow.status_raw`) so a report can show it."""
+    text = str(raw or '').strip().lower()
+    if text == 'live':
+        return STATUS_LIVE
+    if text.startswith(('archiv', 'archiev')):
+        return STATUS_ARCHIVED
+    return STATUS_PLANNING
+
+
 SENDABLE_VERIFICATION = ('Verified', 'Catch-all')   # decisions.md: catch-all is sendable
 BENCH_MAX_AGE_DAYS = 30                              # decisions.md: re-verify anything older
 CATCH_ALL_PER_ACCOUNT = 1                            # decisions.md: one per account per cycle
@@ -182,14 +204,21 @@ class CampaignRow:
     employee_range: str
     use_case: str
     required_vars: tuple[str, ...]
-    live: bool
+    status: str                                   # 'Live' / 'Planning' / 'Archived' (parse_status)
     approach: str
     function: str | None
     row: int
-    channel: str = 'Email'                       # column L, verbatim
+    channel: str = 'Email'                       # `channel` column, verbatim
     variant: str | None = None                    # 'note' / 'no-note', LinkedIn rows only
-    target_levels: tuple[str, ...] = ()           # column E, comma-split
-    personas: tuple[str, ...] = ()                # column F, comma-split
+    target_levels: tuple[str, ...] = ()           # `target_level` column, comma-split
+    personas: tuple[str, ...] = ()                # `persona` column, comma-split
+    status_raw: str = ''                          # the `Status` cell as typed, for reports
+
+    @property
+    def live(self) -> bool:
+        """Routable. Derived from `status`, never stored — only a Live row
+        routes; Planning and Archived never do."""
+        return self.status == STATUS_LIVE
 
     @property
     def ledger_id(self) -> str:

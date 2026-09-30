@@ -854,14 +854,14 @@ def _isolated_account_full(record_id: str, people: list[dict], enrollments: tupl
 _LINKEDIN_SALES_ROW = CampaignRow(
     name='li/sales/L3/Ops/no-note', campaign_id='hr-sales', niche='Property Management',
     sub_niches=(), target_level='L3', persona='Department Head', employee_range='11-50',
-    use_case='sales-general', required_vars=(), live=True, approach='sales', function=None,
+    use_case='sales-general', required_vars=(), status='Live', approach='sales', function=None,
     row=1, channel='LinkedIn', variant='no-note', target_levels=('L3',),
     personas=('Department Head',),
 )
 _EMAIL_SALES_ROW = CampaignRow(
     name='sales/Ops/L3/Head/11-50/sales-general', campaign_id='cid-sales',
     niche='Property Management', sub_niches=(), target_level='L3', persona='Department Head',
-    employee_range='11-50', use_case='sales-general', required_vars=(), live=True,
+    employee_range='11-50', use_case='sales-general', required_vars=(), status='Live',
     approach='sales', function=None, row=2, channel='Email', target_levels=('L3',),
     personas=('Department Head',),
 )
@@ -871,7 +871,7 @@ def test_fill_linkedin_url_no_email_fills_linkedin_lane() -> None:
     """A person with a LinkedIn URL and no email at all, on a tab whose
     only live row for this slice is LinkedIn, fills the LinkedIn lane —
     the LinkedIn-block launch's core scenario (today every Email row is
-    live=FALSE, so this is the everyday case, not an edge case)."""
+    not Live, so this is the everyday case, not an edge case)."""
     person = _channel_person('p-li-only', 'L3', email=None, verification=None,
                              linkedin='linkedin.com/in/p-li-only')
     account = _isolated_account_full('acct-li', [person])
@@ -1023,7 +1023,7 @@ def test_fill_linkedin_account_cap_email_unaffected() -> None:
     content_row = CampaignRow(
         name='content/Ops/L2/Manager/11-50/content', campaign_id='cid-content',
         niche='Property Management', sub_niches=(), target_level='L2', persona='Manager',
-        employee_range='11-50', use_case='content', required_vars=(), live=True,
+        employee_range='11-50', use_case='content', required_vars=(), status='Live',
         approach='content', function=None, row=3, channel='Email', target_levels=('L2',),
         personas=('Manager',),
     )
@@ -1311,7 +1311,7 @@ def test_pick_accounts_no_routable_row() -> None:
         name='sales/Ops/L2/Manager/11-50/test', campaign_id='cid-test',
         niche='Property Management', sub_niches=('Multifamily',), target_level='L2',
         persona='Manager', employee_range='11-50', use_case='test',
-        required_vars=(), live=True, approach='sales', function='Ops', row=1,
+        required_vars=(), status='Live', approach='sales', function='Ops', row=1,
     )
 
     ledger = Ledger('planner_test_routable', vocabulary=REASONS, flag_vocabulary=FLAGS)

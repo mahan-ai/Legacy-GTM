@@ -2,8 +2,9 @@
 Node 5 (context/process/04-decision-layer.md): a filled person's slice and
 lane become a Campaigns-tab lookup, never a judgment. The tab is read once by
 `sheet.read_campaigns` (node 5's own read, before this module runs) and every
-row already carries `live` as a real bool and `approach`/`function`/
-`use_case` already parsed off the campaign name (`sheet.py`).
+row already carries its `status` (Live / Planning / Archived — only Live
+routes, via `CampaignRow.live`) and `approach`/`function`/`use_case`
+already parsed off the campaign name (`sheet.py`).
 
 **Match on fields, never on a string prefix.** The four podcast-L4 and four
 mentorship-L4 rows on the live tab are named with FIVE tokens
@@ -164,6 +165,9 @@ def _row_applies(row: models.CampaignRow, key: SliceKey) -> bool:
     `'L3,L4'` / `'Ops,Leasing,Maintenance'`) — falling back to the single
     `target_level`/`persona` string when the tuple is empty, so an
     email row with a plain single value keeps matching exactly as before.
+
+    Only a Live row applies (`row.live`, derived from the `Status` column):
+    Planning and Archived rows never route.
     """
     if not row.live:
         return False

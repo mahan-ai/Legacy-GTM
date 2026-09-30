@@ -106,7 +106,7 @@ def check_in(label: str, needle, haystack) -> None:
 def _campaign_rows() -> list:
     with open(os.path.join(_FIXTURES, 'campaigns_tab.json')) as f:
         ranges = json.load(f)
-    # The fixture's ids live in column B (Instantly); pin the provider
+    # The fixture's ids live in the `Instantly id` column; pin the provider
     # explicitly rather than letting it inherit SENDING_PROVIDER from the
     # shell — the same class of environment leak WP10's ledger records (a
     # test reaching a live vendor because a key was exported).
@@ -166,7 +166,7 @@ def test_canonical_fixtures_reach_route_and_research() -> None:
     check("p-oo-content -> route:sub_niche_excluded (the content row lists "
           "only Third-party PM; the account is Owner-operator)",
           route_stopped.get('p-oo-content'), 'route:sub_niche_excluded')
-    check("p-thin-leasing -> route:no_live_row (Leasing/L2 sales row is live FALSE)",
+    check("p-thin-leasing -> route:no_live_row (Leasing/L2 sales row is Planning, not Live)",
           route_stopped.get('p-thin-leasing'), 'route:no_live_row')
     check("p-l2-catch -> route:no_live_row (same Leasing/L2 row, same reason)",
           route_stopped.get('p-l2-catch'), 'route:no_live_row')

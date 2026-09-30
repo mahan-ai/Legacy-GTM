@@ -1,7 +1,8 @@
 {
-    "Campaigns!A1:N60": [
+    "Campaigns!A1:Z500": [
         [
             "name",
+            "Status",
             "Instantly id",
             "niche",
             "sub-niche",
@@ -10,10 +11,14 @@
             "Employee_range",
             "use-case",
             "required vars",
-            "live"
+            "Smartlead id",
+            "channel",
+            "LinkedIn id",
+            "seat"
         ],
         [
             "sales/Ops/L3/Head/11-250/owner-reporting",
+            "Live",
             "cid-ops-owner",
             "Property Management",
             " Third-party PM, Multifamily",
@@ -21,11 +26,11 @@
             "Department Head",
             "11-250",
             "11-250/owner-reporting",
-            "firstName, location",
-            "TRUE"
+            "firstName, location"
         ],
         [
             "sales/Ops/L3/Head/11-250/triage-escalation",
+            "Live",
             "cid-ops-triage",
             "Property Management",
             " Third-party PM, Multifamily",
@@ -33,11 +38,11 @@
             "Department Head",
             "11-250",
             "11-250/triage-escalation",
-            "firstName, location",
-            "TRUE"
+            "firstName, location"
         ],
         [
             "podcast/L4/Owner/11-250/podcast",
+            "Live",
             "cid-podcast",
             "Property Management",
             " Third-party PM, Owner-operator, Multifamily",
@@ -45,11 +50,11 @@
             "Owner",
             "11-250",
             "-",
-            "firstName, outreach_hook",
-            "TRUE"
+            "firstName, outreach_hook"
         ],
         [
             "mentorship/L4/Owner/11-250/mentorship",
+            "Live",
             "cid-mentorship",
             "Property Management",
             " Third-party PM, Owner-operator, Multifamily",
@@ -57,11 +62,11 @@
             "Owner",
             "11-250",
             "-",
-            "firstName, outreach_hook",
-            "TRUE"
+            "firstName, outreach_hook"
         ],
         [
             "sales/Leasing/L2/Manager/11-250/speed-to-lead",
+            "Planning",
             "cid-leasing",
             "Property Management",
             " Third-party PM, Owner-operator, Multifamily",
@@ -69,11 +74,11 @@
             "Manager",
             "11-250",
             "11-250/speed-to-lead",
-            "firstName, location",
-            "FALSE"
+            "firstName, location"
         ],
         [
             "sales/Maintenance/L2/Coordinator/11-250/invoice-intake",
+            "Live",
             "",
             "Property Management",
             " Third-party PM, Owner-operator, Multifamily",
@@ -81,11 +86,11 @@
             "Supervisor",
             "11-250",
             "11-250/invoice-intake",
-            "firstName, location",
-            "TRUE"
+            "firstName, location"
         ],
         [
             "content/Ops/L2/Manager/11-250/content",
+            "Live",
             "cid-content",
             "Property Management",
             " Third-party PM",
@@ -93,11 +98,11 @@
             "Manager",
             "11-250",
             "-",
-            "",
-            "TRUE"
+            ""
         ],
         [
             "sales/Ops/L4/Owner/11-250/owner-reporting",
+            "",
             "",
             "Property Management",
             " Third-party PM, Multifamily",
@@ -108,6 +113,7 @@
         ],
         [
             "li/podcast/L4/Owner/no-note",
+            "Live",
             "",
             "Property Management",
             "",
@@ -116,13 +122,13 @@
             "11-250",
             "podcast",
             "first_name, outreach_hook",
-            "TRUE",
             "",
             "LinkedIn",
             "li-1001"
         ],
         [
             "li/podcast/L4/Owner/note",
+            "Live",
             "",
             "Property Management",
             "",
@@ -131,13 +137,13 @@
             "11-250",
             "podcast",
             "first_name, outreach_hook",
-            "TRUE",
             "",
             "LinkedIn",
             "li-1002"
         ],
         [
             "li/mentorship/L4/Owner/no-note",
+            "Live",
             "",
             "Property Management",
             "",
@@ -146,13 +152,13 @@
             "11-250",
             "mentorship",
             "first_name, outreach_hook",
-            "TRUE",
             "",
             "LinkedIn",
             "li-1003"
         ],
         [
             "li/mentorship/L4/Owner/note",
+            "Live",
             "",
             "Property Management",
             "",
@@ -161,13 +167,13 @@
             "11-250",
             "mentorship",
             "first_name, outreach_hook",
-            "TRUE",
             "",
             "LinkedIn",
             "li-1004"
         ],
         [
             "li/sales/L3/Ops/no-note",
+            "Archieved",
             "",
             "Property Management",
             "",
@@ -176,13 +182,13 @@
             "11-250",
             "sales-general",
             "",
-            "FALSE",
             "",
             "LinkedIn",
             "li-1005"
         ],
         [
             "li/sales/L3/Ops/note",
+            "Archived",
             "",
             "Property Management",
             "",
@@ -191,13 +197,13 @@
             "11-250",
             "sales-general",
             "",
-            "FALSE",
             "",
             "LinkedIn",
             "li-1006"
         ],
         [
             "li/content/L2/Manager/no-note",
+            "Live",
             "",
             "Property Management",
             "",
@@ -206,13 +212,13 @@
             "11-250",
             "content",
             "first_name",
-            "TRUE",
             "",
             "LinkedIn",
             "li-1007"
         ],
         [
             "li/content/L2/Manager/note",
+            "Live",
             "",
             "Property Management",
             "",
@@ -221,13 +227,13 @@
             "11-250",
             "content",
             "first_name",
-            "TRUE",
             "",
             "LinkedIn",
             "li-1008"
         ],
         [
             "li/podcast/L4/Owner/no-note-pending",
+            "Live",
             "",
             "Property Management",
             "",
@@ -236,11 +242,13 @@
             "11-250",
             "podcast",
             "first_name, outreach_hook",
-            "TRUE",
             "",
             "LinkedIn",
             ""
         ],
-        []
+        [
+            "",
+            "Archieved"
+        ]
     ]
 }

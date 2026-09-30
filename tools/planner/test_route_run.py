@@ -167,7 +167,7 @@ def _campaigns_rows() -> list[models.CampaignRow]:
     with open(os.path.join(_FIXTURES, 'campaigns_tab.json')) as f:
         ranges = json.load(f)
     fs = sheet.FixtureSheet(ranges)
-    # The fixture's ids live in column B (Instantly); pin the provider
+    # The fixture's ids live in the `Instantly id` column; pin the provider
     # explicitly rather than letting it inherit SENDING_PROVIDER from the
     # shell — the same class of environment leak WP10's ledger records (a
     # test reaching a live vendor because a key was exported).
@@ -214,17 +214,69 @@ def test_route_no_live_row() -> None:
     check('no_live_row: stop reason', stage.to_dict()['stopped'][0]['reason'], 'route:no_live_row')
 
 
+_STATUS_TAB_HEADER = ['name', 'Status', 'Instantly id', 'niche', 'sub-niche', 'target_level',
+                      'persona', 'Employee_range', 'use-case', 'required vars', 'Smartlead id',
+                      'channel', 'LinkedIn id', 'seat']
+
+
+def _status_tab_rows(statuses: list[str]) -> list[models.CampaignRow]:
+    """One Email `sales/Ops/L3` row per Status cell, each with its own
+    Smartlead id (`sl-<n>`), read through the real `sheet.read_campaigns`
+    in the 2026-09-30 layout — so the test covers the cell-to-routing path
+    end to end, not a hand-built `CampaignRow`."""
+    rows = [_STATUS_TAB_HEADER]
+    for n, status in enumerate(statuses):
+        rows.append([f'sales/Ops/L3/Head/11-250/uc-{n}', status, '', 'Property Management',
+                     '', 'L3', 'Department Head', '11-250', f'uc-{n}', 'firstName',
+                     f'sl-{n}', 'Email'])
+    fs = sheet.FixtureSheet({sheet.CAMPAIGNS_RANGE: rows})
+    return sheet.read_campaigns(fs, provider='smartlead')
+
+
+def test_route_only_live_status_routes() -> None:
+    """ROUTING (Luka, 2026-09-30): only a Live row routes. Planning,
+    Archived, the live tab's own `'Archieved'` typo, a blank Status, and any
+    unknown value (including the old `'TRUE'`) never route — alone they stop
+    `route:no_live_row` and are not `routable`; mixed in with one Live row,
+    only the Live row's campaign id is used."""
+    key = route.SliceKey(approach='sales', function='Ops', level='L3',
+                         persona='Department Head', size='11-250', channel='Email')
+
+    def route_one(rows):
+        stage = Ledger('planner', reasons.REASONS, reasons.FLAGS).stage('route')
+        routed, _table = route.route_picks([_pick('r-status', sub_niches=())], rows, stage)
+        return routed, stage.to_dict()
+
+    rows = _status_tab_rows(['Live'])
+    routed, _ = route_one(rows)
+    check("Status 'Live' routes", [r.campaign_ids for r in routed], [('sl-0',)])
+    check("Status 'Live' is routable", route.routable(rows, key, ()), True)
+
+    for status in ('Planning', 'Archived', 'Archieved', '', 'TRUE', 'On hold'):
+        rows = _status_tab_rows([status])
+        routed, stage = route_one(rows)
+        check(f"Status {status!r}: nobody routed", len(routed), 0)
+        check(f"Status {status!r}: stops route:no_live_row",
+              [s['reason'] for s in stage['stopped']], ['route:no_live_row'])
+        check(f"Status {status!r}: not routable", route.routable(rows, key, ()), False)
+
+    mixed = _status_tab_rows(['Planning', 'Archieved', 'Live', 'Archived', ''])
+    routed, _ = route_one(mixed)
+    check("mixed tab: only the Live row's id is routed",
+          [r.campaign_ids for r in routed], [('sl-2',)])
+
+
 _LI_PODCAST_NO_NOTE = models.CampaignRow(
     name='li/podcast/L4/Owner/no-note', campaign_id='li-podcast-no-note',
     niche='Property Management', sub_niches=(), target_level='L4', persona='Owner',
-    employee_range='11-250', use_case='podcast', required_vars=(), live=True,
+    employee_range='11-250', use_case='podcast', required_vars=(), status='Live',
     approach='podcast', function=None, row=100, channel='LinkedIn', variant='no-note',
     target_levels=('L4',), personas=('Owner',),
 )
 _LI_PODCAST_NOTE = models.CampaignRow(
     name='li/podcast/L4/Owner/note', campaign_id='li-podcast-note',
     niche='Property Management', sub_niches=(), target_level='L4', persona='Owner',
-    employee_range='11-250', use_case='podcast', required_vars=(), live=True,
+    employee_range='11-250', use_case='podcast', required_vars=(), status='Live',
     approach='podcast', function=None, row=101, channel='LinkedIn', variant='note',
     target_levels=('L4',), personas=('Owner',),
 )
@@ -319,7 +371,7 @@ def _sub_niche_row(sub_niches: tuple[str, ...]) -> models.CampaignRow:
         name='sales/Ops/L3/Head/11-250/test', campaign_id='cid-test',
         niche='Property Management', sub_niches=sub_niches, target_level='L3',
         persona='Department Head', employee_range='11-250', use_case='test',
-        required_vars=(), live=True, approach='sales', function='Ops', row=999,
+        required_vars=(), status='Live', approach='sales', function='Ops', row=999,
     )
 
 
@@ -753,16 +805,16 @@ def _campaigns_range_with_linkedin_content_row() -> list[list]:
     """
     import copy
     rows = copy.deepcopy(json.load(open(os.path.join(_FIXTURES, 'campaigns_tab.json')))
-                         ['Campaigns!A1:N60'])
+                         [sheet.CAMPAIGNS_RANGE])
     rows.append([
-        'li/content/L2/Manager/no-note', '', 'Property Management', ' Third-party PM',
-        'L2', 'Manager', '11-250', 'content', 'first_name, outreach_hook', 'TRUE',
+        'li/content/L2/Manager/no-note', 'Live', '', 'Property Management', ' Third-party PM',
+        'L2', 'Manager', '11-250', 'content', 'first_name, outreach_hook',
         '', 'LinkedIn', 'li-content-l2',
     ])
     rows.append([
-        'sales/Ops/L2/Manager/11-250/portfolio-review', 'cid-ops-l2', 'Property Management',
-        ' Third-party PM, Multifamily', 'L2', 'Manager', '11-250', '11-250/portfolio-review',
-        'firstName, location', 'TRUE',
+        'sales/Ops/L2/Manager/11-250/portfolio-review', 'Live', 'cid-ops-l2',
+        'Property Management', ' Third-party PM, Multifamily', 'L2', 'Manager', '11-250',
+        '11-250/portfolio-review', 'firstName, location',
     ])
     return rows
 
@@ -835,7 +887,7 @@ def _build_fixture_universe():
         sendable_person('a1-p08', company_id='company-a1', level='L3',
                         slice_value='Ops/L3/sales'),                             # PASS -> exhausted_use_cases
         # a1-p09 used to carry `Leasing/L2/sales` and PASS fill only to
-        # die at `route:no_live_row` (the Leasing row is `live=FALSE`) —
+        # die at `route:no_live_row` (the Leasing row is Planning, not Live) —
         # `test_writeback` below needs it to keep existing as a genuine
         # `sales`-lane PICK at company-a1 (it references this id directly,
         # crediting `Email:sales`), but that unroutable combination is now
@@ -962,13 +1014,13 @@ def test_plan_full_fixture_dry_batch():
     attio = _FixtureAttio(companies, people, enrollments)
     fs = sheet.FixtureSheet({
         "'Sep 2026'!A1:BM20": _demand_tab_rows(),
-        'Campaigns!A1:N60': _campaigns_range_with_linkedin_content_row(),
+        sheet.CAMPAIGNS_RANGE: _campaigns_range_with_linkedin_content_row(),
     })
 
     with tempfile.TemporaryDirectory() as tmp:
         # `run.plan()` reaches `route.py`, which reads the Campaigns tab
         # through `sheet.read_campaigns()` with no explicit provider —
-        # this fixture's ids live in column B (Instantly) only, so the
+        # this fixture's ids live in the `Instantly id` column only, so the
         # provider is pinned for the duration rather than inherited from
         # the shell. Same class of environment leak WP10's ledger records
         # (a test reaching a live vendor because a key was exported).
@@ -1238,7 +1290,7 @@ def test_writeback():
     attio = _FixtureAttio(companies, people, enrollments)
     fs = sheet.FixtureSheet({
         "'Sep 2026'!A1:BM20": _demand_tab_rows(),
-        'Campaigns!A1:N60': _campaigns_range_with_linkedin_content_row(),
+        sheet.CAMPAIGNS_RANGE: _campaigns_range_with_linkedin_content_row(),
     })
 
     with tempfile.TemporaryDirectory() as tmp:

@@ -125,9 +125,10 @@ def choose_slice(function: str | None, level: str | None, budget, taken_slices,
     `accounts._has_routable_row`'s own convention. Prefer, among the
     survivors, the first that does not collide with `taken_slices` (a
     LANE property, channel-independent); fall back to the first survivor
-    when every one collides. This single rule is what makes today's live
-    sheet work with zero special-casing: every email row is `live=FALSE`,
-    so no Email pair is ever routable and every pick lands on LinkedIn.
+    when every one collides. This single rule is what lets the sheet switch
+    a whole channel off with zero special-casing: when no row of a channel
+    has Status Live (Planning or Archived never route), no pair on that
+    channel is ever routable and every pick lands on the other one.
 
     When NOTHING survives (no (lane, channel) pair has both budget and a
     routable row), the two ways that can happen are NOT the same and must
@@ -137,9 +138,9 @@ def choose_slice(function: str | None, level: str | None, budget, taken_slices,
       take` can only fail), so fall back to the first candidate lane with
       the default channel (`CHANNELS[0]`, Email) and let the row stop
       HONESTLY downstream as `fill:no_lane_demand`.
-    - At least one pair still has budget (today's live-sheet reality: every
-      Email row is `live=FALSE`, so Email is never routable, but the Email
-      lane still carries P on the sheet): falling through here would let
+    - At least one pair still has budget (e.g. no Email row is Live, so
+      Email is never routable, but the Email lane still carries P on the
+      sheet): falling through here would let
       `budget.take` actually SUCCEED and spend that demand — and an
       account-cap slot — on a pick nothing can ever route. Return
       `models.NO_ROUTE` as the channel instead, so `fill_account` reads it

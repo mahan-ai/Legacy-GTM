@@ -20,7 +20,7 @@ import tempfile
 from datetime import date
 
 from .models import (
-    Demand, PersonPick, active_from, lane_key, parse_slice, persona_for,
+    Demand, PersonPick, active_from, lane_key, parse_slice, parse_status, persona_for,
 )
 from .reasons import FILL_PRECEDENCE, FLAGS, PLANNER_STAGES, REASONS, ROUTE_PRECEDENCE
 from .sheet import (
@@ -238,7 +238,7 @@ def test_read_demand_no_day_column() -> None:
 def test_read_campaigns() -> None:
     ranges = _load('campaigns_tab.json')
     client = FixtureSheet(ranges)
-    # The fixture's ids live in column B (Instantly); pin the provider
+    # The fixture's ids live in the `Instantly id` column; pin the provider
     # explicitly rather than letting it inherit SENDING_PROVIDER from the
     # shell — the same class of environment leak WP10's ledger records (a
     # test reaching a live vendor because a key was exported).
@@ -253,14 +253,15 @@ def test_read_campaigns() -> None:
     ops_owner = by_id['cid-ops-owner']
     check("approach parsed off the name", ops_owner.approach, 'sales')
     check("function parsed off the name (6 tokens)", ops_owner.function, 'Ops')
-    check("use_case is the LAST token of the name, not column H",
+    check("use_case is the LAST token of the name, not the use-case column",
           ops_owner.use_case, 'owner-reporting')
     check("leading spaces stripped off every sub-niche token", ops_owner.sub_niches,
           ('Third-party PM', 'Multifamily'))
     check("required vars split and stripped", ops_owner.required_vars, ('firstName', 'location'))
-    check("live TRUE parses to True", ops_owner.live, True)
+    check("Status 'Live' parses to Live, and live", (ops_owner.status, ops_owner.live),
+          ('Live', True))
     check("target_level from its own column", ops_owner.target_level, 'L3')
-    check("no channel column on this fixture -> defaults Email", ops_owner.channel, 'Email')
+    check("blank channel cell (ragged email row) defaults Email", ops_owner.channel, 'Email')
     check("an email row's target_levels is a single-element tuple",
           ops_owner.target_levels, ('L3',))
     check("an email row's personas is a single-element tuple",
@@ -275,7 +276,8 @@ def test_read_campaigns() -> None:
           ('firstName', 'outreach_hook'))
 
     leasing = by_id['cid-leasing']
-    check("live FALSE parses to False", leasing.live, False)
+    check("Status 'Planning' parses to Planning, not live", (leasing.status, leasing.live),
+          ('Planning', False))
 
     maintenance = next(r for r in rows if 'invoice-intake' in r.name and not r.campaign_id)
     check("blank Instantly id reads as ''", maintenance.campaign_id, '')
@@ -283,8 +285,19 @@ def test_read_campaigns() -> None:
     check("target_level still L2", maintenance.target_level, 'L2')
 
     short_row = next(r for r in rows if r.name == 'sales/Ops/L4/Owner/11-250/owner-reporting')
-    check("8-cell ragged row with no live column reads live=False", short_row.live, False)
-    check("8-cell ragged row with no required-vars column reads ()", short_row.required_vars, ())
+    check("blank Status reads Planning, never live", (short_row.status, short_row.live),
+          ('Planning', False))
+    check("blank Status keeps its raw cell for reports", short_row.status_raw, '')
+    check("ragged row with no required-vars cell reads ()", short_row.required_vars, ())
+
+    li_sales = {r.name: r for r in rows if r.name.startswith('li/sales/')}
+    check("'Archieved' (the live tab's typo) reads Archived",
+          li_sales['li/sales/L3/Ops/no-note'].status, 'Archived')
+    check("... and keeps the typo as status_raw",
+          li_sales['li/sales/L3/Ops/no-note'].status_raw, 'Archieved')
+    check("'Archived' reads Archived", li_sales['li/sales/L3/Ops/note'].status, 'Archived')
+    check("the blank-name row carrying only a Status is skipped",
+          any(r.status_raw == 'Archieved' and not r.name for r in rows), False)
 
 
 def _linkedin_campaigns_ranges(*, linkedin_id: str = 'li-cid-podcast-no-note',
@@ -296,19 +309,19 @@ def _linkedin_campaigns_ranges(*, linkedin_id: str = 'li-cid-podcast-no-note',
     doc = copy.deepcopy(_load('campaigns_tab.json'))
     rows = doc[CAMPAIGNS_RANGE]
     li_row = [
-        'li/podcast/L4/OwnerSynthetic/no-note',   # A name (distinct from the fixture's own li/podcast/L4/Owner/no-note)
-        '',                                # B Instantly id (never used for LinkedIn)
-        'Property Management',             # C niche
-        ' Third-party PM, Owner-operator',  # D sub-niche
-        'L3,L4',                           # E target_level (comma list)
-        'Owner',                           # F persona
-        '11-250',                          # G employee_range
-        use_case_cell,                     # H use_case (authoritative for LinkedIn)
-        'first_name, outreach_hook',       # I required vars
-        'TRUE',                            # J live
-        '',                                # K Smartlead id (unused for LinkedIn)
-        'LinkedIn',                        # L channel
-        linkedin_id,                       # M LinkedIn campaign id
+        'li/podcast/L4/OwnerSynthetic/no-note',   # name (distinct from the fixture's own li/podcast/L4/Owner/no-note)
+        'Live',                            # Status
+        '',                                # Instantly id (never used for LinkedIn)
+        'Property Management',             # niche
+        ' Third-party PM, Owner-operator',  # sub-niche
+        'L3,L4',                           # target_level (comma list)
+        'Owner',                           # persona
+        '11-250',                          # Employee_range
+        use_case_cell,                     # use-case (authoritative for LinkedIn)
+        'first_name, outreach_hook',       # required vars
+        '',                                # Smartlead id (unused for LinkedIn)
+        'LinkedIn',                        # channel
+        linkedin_id,                       # LinkedIn id
     ]
     rows.append(li_row)
     return doc
@@ -316,7 +329,7 @@ def _linkedin_campaigns_ranges(*, linkedin_id: str = 'li-cid-podcast-no-note',
 
 def test_read_campaigns_linkedin_row() -> None:
     """A LinkedIn row parses to approach='podcast', variant='no-note',
-    use_case='podcast' (from column H, the one place it's authoritative),
+    use_case='podcast' (from the use-case column, the one place it's authoritative),
     channel='LinkedIn', campaign_id from column M, target_levels=
     ('L3','L4'), personas=('Owner',)."""
     ranges = _linkedin_campaigns_ranges()
@@ -324,21 +337,21 @@ def test_read_campaigns_linkedin_row() -> None:
 
     li_row = next(r for r in rows if r.name == 'li/podcast/L4/OwnerSynthetic/no-note')
     check("channel reads LinkedIn", li_row.channel, 'LinkedIn')
-    check("campaign_id comes from column M, never B/K", li_row.campaign_id,
+    check("campaign_id comes from LinkedIn id (M), never Instantly/Smartlead id", li_row.campaign_id,
           'li-cid-podcast-no-note')
     check("approach is the lane token after stripping the leading 'li'",
           li_row.approach, 'podcast')
     check("variant is the last token", li_row.variant, 'no-note')
     check("function is always None on a LinkedIn row", li_row.function, None)
-    check("use_case comes from column H (the one place it's authoritative)",
+    check("use_case comes from the use-case column (the one place it's authoritative)",
           li_row.use_case, 'podcast')
-    check("target_levels is the comma-split column E", li_row.target_levels, ('L3', 'L4'))
-    check("personas is the comma-split column F", li_row.personas, ('Owner',))
-    check("live TRUE parses to True", li_row.live, True)
+    check("target_levels is the comma-split target_level column", li_row.target_levels, ('L3', 'L4'))
+    check("personas is the comma-split persona column", li_row.personas, ('Owner',))
+    check("Status Live parses to live", li_row.live, True)
 
 
 def test_read_campaigns_linkedin_use_case_falls_back_to_variant() -> None:
-    """When column H is blank or '-', use_case falls back to the variant
+    """When the use-case cell is blank or '-', use_case falls back to the variant
     token — a defensive fallback; the live sheet always populates H."""
     for blank in ('', '-'):
         ranges = _linkedin_campaigns_ranges(use_case_cell=blank)
@@ -368,8 +381,8 @@ def test_read_campaigns_linkedin_ragged_row_blank_id() -> None:
     doc = copy.deepcopy(_load('campaigns_tab.json'))
     rows = doc[CAMPAIGNS_RANGE]
     rows.append([
-        'li/content/L2/ManagerSynthetic/note', '', 'Property Management', ' Third-party PM',
-        'L2', 'Manager', '11-250', 'content', 'first_name', 'TRUE', '', 'LinkedIn',
+        'li/content/L2/ManagerSynthetic/note', 'Live', '', 'Property Management',
+        ' Third-party PM', 'L2', 'Manager', '11-250', 'content', 'first_name', '', 'LinkedIn',
     ])
     parsed = read_campaigns(FixtureSheet(doc), provider='instantly')
     li_row = next(r for r in parsed if r.name == 'li/content/L2/ManagerSynthetic/note')
@@ -424,7 +437,7 @@ def _campaigns_ranges_with_smartlead_ids(*, sentinel_at_m: str | None = None) ->
 
 def test_read_campaigns_smartlead_column_k() -> None:
     """SHEET-K-1: the id cell is provider-selected — column K under
-    smartlead, column B under instantly, on the SAME rows — and nothing
+    smartlead, `Instantly id` (column C) under instantly, on the SAME rows — and nothing
     else about a row changes with the provider."""
     ranges = _campaigns_ranges_with_smartlead_ids()
     sl_rows = read_campaigns(FixtureSheet(copy.deepcopy(ranges)), provider='smartlead')
@@ -436,7 +449,7 @@ def test_read_campaigns_smartlead_column_k() -> None:
     sl_by_name = {r.name: r for r in sl_rows}
     in_by_name = {r.name: r for r in in_rows}
     check("smartlead reads column K", sl_by_name[ops_owner_name].campaign_id, 'sl-ops-owner')
-    check("instantly reads column B, unaffected", in_by_name[ops_owner_name].campaign_id,
+    check("instantly reads the Instantly id column, unaffected", in_by_name[ops_owner_name].campaign_id,
           'cid-ops-owner')
 
     for name, sl_row in sl_by_name.items():
@@ -523,6 +536,92 @@ def test_read_campaigns_unknown_provider_raises() -> None:
     check_true("SheetError raised for an unknown provider", raised is not None, raised)
     check_true("... names SENDING_PROVIDER", 'SENDING_PROVIDER' in (raised or ''), raised)
     check_true("... names the bad value", 'bogus' in (raised or ''), raised)
+
+
+def test_parse_status() -> None:
+    """The `Status` column's three values (Luka, 2026-09-30), normalised:
+    trimmed, case-insensitive, the live tab's `'Archieved'` typo reads
+    Archived, and blank or anything unknown reads Planning — never Live."""
+    cases = {
+        'Live': 'Live', ' live ': 'Live', 'LIVE': 'Live',
+        'Archived': 'Archived', 'Archieved': 'Archived', ' archived ': 'Archived',
+        'ARCHIEVED': 'Archived', 'Archive': 'Archived',
+        'Planning': 'Planning', ' planning': 'Planning',
+        '': 'Planning', None: 'Planning', 'TRUE': 'Planning', 'On hold': 'Planning',
+        'Lives': 'Planning',
+    }
+    for raw, want in cases.items():
+        check(f"parse_status({raw!r})", parse_status(raw), want)
+
+
+def _padded_campaigns_tab() -> list[list]:
+    """`campaigns_tab.json`'s range with every row padded to the header's
+    width, so its columns can be permuted cell for cell."""
+    rows = copy.deepcopy(_load('campaigns_tab.json')[CAMPAIGNS_RANGE])
+    width = len(rows[0])
+    return [row + [''] * (width - len(row)) for row in rows]
+
+
+def test_read_campaigns_columns_found_by_header_when_reordered() -> None:
+    """Every column is found by its HEADER text, never by position: the same
+    tab with its columns reversed (and its headers re-spelled with other
+    case, spaces, underscores and hyphens) reads to the exact same rows
+    under either provider — a human moving a column cannot move routing."""
+    original = _padded_campaigns_tab()
+    order = list(reversed(range(len(original[0]))))
+    reordered = [[row[i] for i in order] for row in original]
+    respell = {'sub-niche': 'Sub_Niche', 'target_level': 'Target Level',
+               'Employee_range': 'employee-range', 'use-case': 'USE CASE',
+               'required vars': 'required_vars', 'LinkedIn id': ' linkedin-id ',
+               'Status': 'STATUS'}
+    reordered[0] = [respell.get(h, h) for h in reordered[0]]
+    check_true("the reorder really moved the name column off column A",
+               reordered[0][0] != 'name', reordered[0])
+
+    for provider in ('instantly', 'smartlead'):
+        want = read_campaigns(FixtureSheet({CAMPAIGNS_RANGE: original}), provider=provider)
+        got = read_campaigns(FixtureSheet({CAMPAIGNS_RANGE: reordered}), provider=provider)
+        check(f"provider={provider}: reordered tab reads the same rows", got, want)
+    by_name = {r.name: r for r in read_campaigns(FixtureSheet({CAMPAIGNS_RANGE: reordered}),
+                                                 provider='instantly')}
+    ops_owner = by_name['sales/Ops/L3/Head/11-250/owner-reporting']
+    check("reordered: Instantly id still read", ops_owner.campaign_id, 'cid-ops-owner')
+    check("reordered: Status still read", ops_owner.status, 'Live')
+    check("reordered: LinkedIn id still read",
+          by_name['li/podcast/L4/Owner/no-note'].campaign_id, 'li-1001')
+
+
+def test_read_campaigns_missing_or_repeated_header_raises() -> None:
+    """A required header that is gone raises `SheetError` NAMING it — never a
+    silent read of the wrong column. The provider's own id header is
+    required; the other provider's is not. A repeated header is ambiguous
+    and raises too."""
+    def raised_for(rows: list[list], provider: str = 'instantly') -> str | None:
+        try:
+            read_campaigns(FixtureSheet({CAMPAIGNS_RANGE: rows}), provider=provider)
+        except SheetError as e:
+            return str(e)
+        return None
+
+    for header in ('Status', 'LinkedIn id', 'channel', 'persona', 'name'):
+        rows = _padded_campaigns_tab()
+        rows[0] = ['' if h == header else h for h in rows[0]]
+        err = raised_for(rows)
+        check_true(f"missing {header!r} raises", err is not None, err)
+        check_true(f"... and names {header!r}", header in (err or ''), err)
+
+    rows = _padded_campaigns_tab()
+    rows[0] = ['' if h == 'Smartlead id' else h for h in rows[0]]
+    err = raised_for(rows, 'smartlead')
+    check_true("missing 'Smartlead id' raises under smartlead", 'Smartlead id' in (err or ''), err)
+    check("... but not under instantly (not its column)", raised_for(rows, 'instantly'), None)
+
+    rows = _padded_campaigns_tab()
+    rows[0][-1] = 'status'   # the `seat` header renamed into a second Status
+    err = raised_for(rows)
+    check_true("a repeated 'Status' header raises", 'Status' in (err or ''), err)
+
+    check_true("an empty tab (no header row) raises", raised_for([]) is not None)
 
 
 def test_writeback_went_unaffected_by_provider_label() -> None:
@@ -1067,6 +1166,9 @@ TESTS = (
     test_read_campaigns_smartlead_never_column_m,
     test_read_campaigns_provider_none_resolves_from_environment,
     test_read_campaigns_unknown_provider_raises,
+    test_parse_status,
+    test_read_campaigns_columns_found_by_header_when_reordered,
+    test_read_campaigns_missing_or_repeated_header_raises,
     test_writeback_went_unaffected_by_provider_label,
     test_write_executed_five_outcomes,
     test_write_executed_linkedin_own_cell_never_the_email_row,

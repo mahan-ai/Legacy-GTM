@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 from datetime import date
 
@@ -28,7 +29,10 @@ DEFAULT_SHEET_ID = '1kQGmoW1n1RA4n_nzf9867MzVTI272-hhx_TMU48no90'
 # email lanes' row 9 'Total'. Row numbering (`sheet_row = offset + 3`) is
 # unchanged and still correct for every row in the wider range.
 DEMAND_RANGE_FMT = "'{tab}'!A1:BM20"
-CAMPAIGNS_RANGE = 'Campaigns!A1:N60'
+# Wide on purpose: columns are resolved by header (`campaign_columns`), so
+# the range only has to be big enough to hold the tab — 57 rows x 14 columns
+# on 2026-09-30.
+CAMPAIGNS_RANGE = 'Campaigns!A1:Z500'
 
 
 class SheetError(RuntimeError):
@@ -241,109 +245,152 @@ def read_demand(client, day: date) -> tuple[list[Demand], list[tuple[str, str]]]
     return demands, stops
 
 
+# Every Campaigns-tab column `read_campaigns` reads, by its header text as it
+# reads on the live tab (2026-09-30). Columns are found by HEADER, never by
+# position, so a human moving or inserting a column cannot silently break
+# routing — a header that goes missing raises `SheetError` naming it.
+CAMPAIGN_HEADERS = {
+    'name': 'name',
+    'status': 'Status',
+    'niche': 'niche',
+    'sub_niche': 'sub-niche',
+    'target_level': 'target_level',
+    'persona': 'persona',
+    'employee_range': 'Employee_range',
+    'use_case': 'use-case',
+    'required_vars': 'required vars',
+    'channel': 'channel',
+    'linkedin_id': 'LinkedIn id',
+}
+# The EMAIL campaign-id column, selected by `SENDING_PROVIDER`.
+EMAIL_ID_HEADERS = {'instantly': 'Instantly id', 'smartlead': 'Smartlead id'}
+
+
+def _norm_header(text) -> str:
+    """Lowercase, trimmed, and spaces/underscores/hyphens all read the same:
+    `'Employee_range'`, `'employee range'` and `'employee-range'` match."""
+    return re.sub(r'[\s_\-]+', ' ', str(text or '').strip().lower()).strip()
+
+
+def campaign_columns(header: list, provider: str) -> dict[str, int]:
+    """`{field: 0-based column index}` for every `CAMPAIGN_HEADERS` field plus
+    `'email_id'` (the provider's id column), resolved off the header row.
+    Raises `SheetError` naming every required header that is missing, or
+    that appears more than once (ambiguous — never guess which one)."""
+    positions: dict[str, list[int]] = {}
+    for i, cell in enumerate(header or []):
+        key = _norm_header(cell)
+        if key:
+            positions.setdefault(key, []).append(i)
+
+    wanted = dict(CAMPAIGN_HEADERS, email_id=EMAIL_ID_HEADERS[provider])
+    columns: dict[str, int] = {}
+    missing: list[str] = []
+    repeated: list[str] = []
+    for field, text in wanted.items():
+        hits = positions.get(_norm_header(text), [])
+        if not hits:
+            missing.append(text)
+        elif len(hits) > 1:
+            repeated.append(text)
+        else:
+            columns[field] = hits[0]
+    if missing:
+        raise SheetError(f'Campaigns tab header is missing required column(s): {missing}')
+    if repeated:
+        raise SheetError(f'Campaigns tab header repeats column(s): {repeated}')
+    return columns
+
+
 def read_campaigns(client, *, provider: str | None = None) -> list[CampaignRow]:
-    """ONE `get()` of the Campaigns tab. Row 1 is the header; skip it and
-    any row whose first cell is blank (rows 26/31/36 come back as `[]` —
-    verified live). Rows are RAGGED: some carry only 8 cells (no required
-    vars, no live) — never index blind, and under `provider='smartlead'` a
-    row shorter than 11 cells yields an EMPTY `campaign_id` rather than an
-    error (route then stops those rows with its existing
-    `route:no_live_row`/`route:unrouted_segment` codes — that is the
-    correct, ledgered behaviour, not a crash). A LinkedIn row is ragged
-    too (12 cells when column M is still blank) — same story,
-    `route:no_campaign_id` until its campaign id is written there.
+    """ONE `get()` of the Campaigns tab. Row 1 is the header; every column is
+    found by its header text (`campaign_columns`), never by position. Skip
+    any data row whose `name` is blank (rows 26/31/36 carry only a Status
+    — verified live). Rows are RAGGED — the Sheets API drops trailing empty
+    cells — so every cell read is bounds-checked: a missing cell reads
+    `''`, never a crash (a row with no id cell yet reads an EMPTY
+    `campaign_id`, which route stops `route:no_campaign_id`).
 
-    The EMAIL id cell is PROVIDER-SELECTED exactly as before: column B
-    (`instantly_id`) under `instantly`, column K (`Smartlead id`) under
-    `smartlead`. `provider=None` resolves from `SENDING_PROVIDER` in the
-    environment, same as every other caller in this repo. An unrecognised
-    provider name raises `SheetError` rather than silently reading the
-    wrong column. `SENDING_PROVIDER` selects the EMAIL provider only. A
-    LinkedIn row (`channel == 'LinkedIn'`) belongs to the LinkedIn engine
-    (Unipile + Convex, tools/linkedin/, provider unipile) and always reads
-    its id from column M (the LinkedIn engine's campaign id) regardless of
-    `SENDING_PROVIDER`, so the email id-column selection never applies to
-    it. Column M is read by position only; its header text is never read.
+    `status` comes from the `Status` column through `models.parse_status`
+    (Live / Planning / Archived; blank or unknown reads Planning), and the
+    typed cell is kept as `status_raw`. Only a Live row routes
+    (`CampaignRow.live`).
 
-    `channel` (column L) is kept VERBATIM — `(cell(COL_CHANNEL) or 'Email'
-    ).strip() or 'Email'` — never coerced: an unrecognised spelling falls
-    through to `route:channel_mismatch` downstream, it is never silently
-    read as Email.
+    The EMAIL id cell is PROVIDER-SELECTED: the `Instantly id` column under
+    `instantly`, `Smartlead id` under `smartlead`. `provider=None` resolves
+    from `SENDING_PROVIDER` in the environment, same as every other caller
+    in this repo; an unrecognised provider raises `SheetError` rather than
+    silently reading the wrong column. `SENDING_PROVIDER` selects the EMAIL
+    provider only: a LinkedIn row (`channel == 'LinkedIn'`) always reads
+    its id from the `LinkedIn id` column (the LinkedIn engine's campaign
+    id, Unipile + Convex, tools/linkedin/).
 
-    `approach`/`use_case`/`function` are parsed off the campaign NAME
-    (column A) for an EMAIL row; `target_level`/`persona`/`employee_range`
-    come from their own columns, never the name — rows 23-25/39 have
-    `Coordinator` in the name and `Supervisor` in column F, and the column
-    wins. A LinkedIn row (`channel == 'LinkedIn'`, or a name starting
-    `li/`) parses differently: strip the leading `li` token, `approach` is
-    the next token (the lane), `variant` is the last token (`'note'` /
-    `'no-note'`), `function` is always `None` (no function segment in a
-    LinkedIn campaign name), and `use_case` comes from column H — the ONE
-    place column H is authoritative — falling back to the variant token
-    only when H is blank or `'-'`. Without the `li/` branch, `li/podcast/
-    L4/Owner/no-note` would parse `approach='li'` and route to nobody.
+    `channel` is kept VERBATIM (`cell or 'Email'`, stripped) — never
+    coerced: an unrecognised spelling falls through to
+    `route:channel_mismatch` downstream, it is never silently read as Email.
+
+    `approach`/`use_case`/`function` are parsed off the campaign NAME for an
+    EMAIL row; `target_level`/`persona`/`employee_range` come from their own
+    columns, never the name — the Maintenance L2 rows have `Coordinator` in
+    the name and `Supervisor` in `persona`, and the column wins. A LinkedIn
+    row (`channel == 'LinkedIn'`, or a name starting `li/`) parses
+    differently: strip the leading `li` token, `approach` is the next token
+    (the lane), `variant` is the last token (`'note'` / `'no-note'`),
+    `function` is always `None`, and `use_case` comes from the `use-case`
+    column — the ONE place that column is authoritative — falling back to
+    the variant token only when it is blank or `'-'`. Without the `li/`
+    branch, `li/podcast/L4/Owner/no-note` would parse `approach='li'` and
+    route to nobody.
 
     `target_levels`/`personas` are the comma-split, stripped, non-empty
-    tokens of columns E/F — for EVERY row, not only LinkedIn ones — so a
-    row whose level or persona cell holds a list (`'L3,L4'`,
-    `'Ops,Leasing,Maintenance'`) can be matched against any member
-    (`route._row_applies`). `target_level`/`persona` keep the raw cell text
-    unchanged, for reporting.
+    tokens of `target_level`/`persona` — for EVERY row — so a cell holding a
+    list (`'L3,L4'`, `'Ops,Leasing,Maintenance'`) can be matched against any
+    member (`route._row_applies`). `target_level`/`persona` keep the raw
+    cell text unchanged, for reporting.
     """
     from tools.ingest.provider import resolved_name
-    from tools.ingest.campaign_reconcile import id_index
 
-    name = provider or resolved_name()
-    try:
-        id_col = id_index(name)
-    except ValueError:
-        raise SheetError(f"SENDING_PROVIDER={name!r} has no campaign-id column on the "
-                         f"Campaigns tab") from None
-
-    # Local constants (sheet.py's own, per this package's spec — never
-    # taught to `tools.ingest.campaign_reconcile.id_index`, which is the
-    # ingest tool's file and selects EMAIL id columns only).
-    COL_CHANNEL = 11       # L
-    COL_LINKEDIN_ID = 12   # M, the LinkedIn engine's campaign id
-    COL_USE_CASE = 7       # H
+    provider_name = provider or resolved_name()
+    if provider_name not in EMAIL_ID_HEADERS:
+        raise SheetError(f"SENDING_PROVIDER={provider_name!r} has no campaign-id column on "
+                         f"the Campaigns tab")
 
     rows = client.get(CAMPAIGNS_RANGE)
+    col = campaign_columns(rows[0] if rows else [], provider_name)
     data_rows = rows[1:] if rows else []
 
     out: list[CampaignRow] = []
     for offset, row in enumerate(data_rows):
         sheet_row = offset + 2  # row 1 is the header
-        if not row or not (row[0] or '').strip():
+
+        def cell(field: str) -> str:
+            i = col[field]
+            return str(row[i] or '').strip() if i < len(row) else ''
+
+        name = cell('name')
+        if not name:
             continue
+        sub_niches = tuple(t.strip() for t in cell('sub_niche').split(',') if t.strip())
+        target_level = cell('target_level')
+        persona = cell('persona')
+        required_vars = tuple(t.strip() for t in cell('required_vars').split(',') if t.strip())
+        status_raw = cell('status')
+        channel = cell('channel') or 'Email'
 
-        def cell(i: int) -> str:
-            return row[i] if i < len(row) else ''
-
-        name = (cell(0) or '').strip()
-        niche = (cell(2) or '').strip()
-        sub_niches = tuple(t.strip() for t in (cell(3) or '').split(',') if t.strip())
-        target_level = (cell(4) or '').strip()
-        persona = (cell(5) or '').strip()
-        employee_range = (cell(6) or '').strip()
-        required_vars = tuple(t.strip() for t in (cell(8) or '').split(',') if t.strip())
-        live = (cell(9) or '').strip().upper() == 'TRUE'
-        channel = (cell(COL_CHANNEL) or 'Email').strip() or 'Email'
-
-        campaign_id = ((cell(COL_LINKEDIN_ID) or '').strip() if channel == 'LinkedIn'
-                       else (cell(id_col) or '').strip())
+        campaign_id = cell('linkedin_id') if channel == 'LinkedIn' else cell('email_id')
 
         tokens = name.split('/')
-        is_linkedin_row = channel == 'LinkedIn' or (tokens and tokens[0] == 'li')
+        is_linkedin_row = channel == 'LinkedIn' or tokens[0] == 'li'
         if is_linkedin_row:
-            li_tokens = tokens[1:] if tokens and tokens[0] == 'li' else tokens
+            li_tokens = tokens[1:] if tokens[0] == 'li' else tokens
             approach = li_tokens[0].strip().lower() if li_tokens else ''
             variant = li_tokens[-1].strip().lower() if li_tokens else None
             function = None
-            use_case_cell = (cell(COL_USE_CASE) or '').strip().lower()
+            use_case_cell = cell('use_case').lower()
             use_case = use_case_cell if use_case_cell and use_case_cell != '-' else variant
         else:
-            approach = tokens[0].strip().lower() if tokens and tokens[0] else ''
-            use_case = name.rstrip('/').rsplit('/', 1)[-1].strip().lower() if name else ''
+            approach = tokens[0].strip().lower()
+            use_case = name.rstrip('/').rsplit('/', 1)[-1].strip().lower()
             function = tokens[1].strip() if len(tokens) == 6 else None
             variant = None
 
@@ -351,9 +398,10 @@ def read_campaigns(client, *, provider: str | None = None) -> list[CampaignRow]:
         personas = tuple(t.strip() for t in persona.split(',') if t.strip())
 
         out.append(CampaignRow(
-            name=name, campaign_id=campaign_id, niche=niche, sub_niches=sub_niches,
-            target_level=target_level, persona=persona, employee_range=employee_range,
-            use_case=use_case, required_vars=required_vars, live=live,
+            name=name, campaign_id=campaign_id, niche=cell('niche'), sub_niches=sub_niches,
+            target_level=target_level, persona=persona, employee_range=cell('employee_range'),
+            use_case=use_case, required_vars=required_vars,
+            status=models.parse_status(status_raw), status_raw=status_raw,
             approach=approach, function=function, row=sheet_row,
             channel=channel, variant=variant, target_levels=target_levels,
             personas=personas,
