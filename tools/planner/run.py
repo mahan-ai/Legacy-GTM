@@ -159,6 +159,10 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
         # visible in the report even on a short run.
         say(f'{len(demands)} lane(s) with demand; reading the Campaigns tab')
         rows = sheet_mod.read_campaigns(sheet)
+        for r in rows:
+            if r.name_mismatch:
+                say(f'route:row_name_mismatch — row {r.row} {r.name} ({r.status}): '
+                    f'{r.name_mismatch}; it routes nobody until the name and columns agree')
 
         if cohort_ids is not None:
             say(f'node 2/3: picking the {len(cohort_ids)}-account cohort ({cohort_path})')
@@ -298,6 +302,14 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
         'person_list': len(person_list),
         'stamps': stamp_results,
         'flag_unqueued_notes': flag_unqueued_notes,
+        # Every Live/Planning email row whose name disagrees with its
+        # Approach/copy-angle columns — listed even when no pick reached it
+        # (a Planning row would otherwise stay invisible until flipped Live).
+        'campaign_rows_name_mismatch': [
+            {'row': r.row, 'name': r.name, 'status': r.status,
+             'reason': 'route:row_name_mismatch', 'detail': r.name_mismatch}
+            for r in rows if r.name_mismatch
+        ],
     }
     if note:
         extra['note'] = note

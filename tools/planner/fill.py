@@ -96,7 +96,8 @@ def tried_use_cases(person_id: str, enrollments: list[dict]) -> frozenset[str]:
 
 def candidates(account) -> list[dict]:
     """The account's person records in deterministic fill order: highest
-    level first (L4 to podcast/mentorship, then L3, then L2, then L1),
+    level first (L4, then L3, then L2, then L1 — each level's lanes are
+    `LANE_FOR_LEVEL`),
     Verified before Catch-all, freshest verification first, record id as
     the final tie-break so the order never depends on Attio's own paging."""
     def key(person: dict):
@@ -160,15 +161,9 @@ def choose_slice(function: str | None, level: str | None, budget, taken_slices,
     def is_routable(lane: str, ch: str) -> bool:
         if not rows:
             return True
-        # Deliberately NOT the L1-content-folds-to-L2 rule
-        # `route.slice_key` applies to a real pick at route time: today's
-        # LinkedIn content row is L2-only by design (11-linkedin-heyreach.
-        # md's 8 campaigns), and folding here would make an L1 candidate
-        # read as routable on LinkedIn before that's actually a real
-        # campaign for them — conservative (an L1 candidate might fall
-        # back to Email content or stop honestly instead of finding a
-        # LinkedIn slot that doesn't really exist for their level yet),
-        # never permissive.
+        # The exact key `route.slice_key` builds for the pick at route time
+        # (no level folding since 2026-10-04), so "routable here" and
+        # "routes there" can never disagree.
         key = route.SliceKey(approach=lane, function=function, level=level,
                              persona=persona_for(level, function), size=size, channel=ch)
         return route.routable(rows, key, sub_niches)

@@ -55,7 +55,8 @@ def check_in(label: str, needle, haystack) -> None:
 # ------------------------------------------------------------------- fakes
 
 # One Campaigns row per lane, enough for `writeback.lane_by_campaign_id`
-# (which reads only the id and the approach token off the name) to fold a
+# (which reads only the id and the row's approach — here the name's first
+# token, since these ragged rows leave the Approach cell blank) to fold a
 # dispatch report's `by_campaign` counts back into lanes.
 CAMPAIGN_IDS = {'podcast': 'c-pod', 'mentorship': 'c-men',
                 'sales': 'c-sales', 'content': 'c-content'}
@@ -71,8 +72,8 @@ def _fixture_sheet(lanes: list[tuple[str, int, int]]) -> sheet_mod.FixtureSheet:
     rows += [[label, planned, executed] for label, planned, executed in lanes]
     rows.append(['Total', '', ''])
     campaigns = [['name', 'Status', 'Instantly id', 'niche', 'sub-niche', 'target_level',
-                  'persona', 'Employee_range', 'use-case', 'required vars', 'Smartlead id',
-                  'channel', 'LinkedIn id']]
+                  'persona', 'Employee_range', 'copy-angle', 'required vars', 'Smartlead id',
+                  'channel', 'LinkedIn id', 'Approach', 'Department']]
     for lane, cid in CAMPAIGN_IDS.items():
         campaigns.append([f'{lane}/Ops/L3/Manager/11-250/{lane}-uc', 'Live', cid, 'PM', '',
                           'L3', 'Manager', '11-250'])

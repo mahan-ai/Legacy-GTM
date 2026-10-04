@@ -252,10 +252,10 @@ def test_read_campaigns() -> None:
     by_id = {r.campaign_id: r for r in rows if r.campaign_id}
 
     ops_owner = by_id['cid-ops-owner']
-    check("approach parsed off the name", ops_owner.approach, 'sales')
-    check("function parsed off the name (6 tokens)", ops_owner.function, 'Ops')
-    check("use_case is the LAST token of the name, not the use-case column",
-          ops_owner.use_case, 'owner-reporting')
+    check("approach read from the Approach column", ops_owner.approach, 'sales')
+    check("function read from the Department column", ops_owner.function, 'Ops')
+    check("use_case read from the copy-angle column", ops_owner.use_case, 'owner-reporting')
+    check("name agrees with its columns: no name_mismatch", ops_owner.name_mismatch, '')
     check("leading spaces stripped off every sub-niche token", ops_owner.sub_niches,
           ('Third-party PM', 'Multifamily'))
     check("required vars split and stripped", ops_owner.required_vars, ('firstName', 'location'))
@@ -270,9 +270,9 @@ def test_read_campaigns() -> None:
     check("an email row carries no variant", ops_owner.variant, None)
 
     podcast = by_id['cid-podcast']
-    check("five-token L4 podcast row has no function (wildcard, never guessed)",
+    check("blank Department + five-token name: no function (wildcard, never guessed)",
           podcast.function, None)
-    check("podcast use_case is still the last name token", podcast.use_case, 'podcast')
+    check("copy-angle '-' falls back to the name's last token", podcast.use_case, 'podcast')
     check("podcast required vars include outreach_hook", podcast.required_vars,
           ('firstName', 'outreach_hook'))
 
@@ -290,6 +290,8 @@ def test_read_campaigns() -> None:
           ('Planning', False))
     check("blank Status keeps its raw cell for reports", short_row.status_raw, '')
     check("ragged row with no required-vars cell reads ()", short_row.required_vars, ())
+    check("ragged row with no Approach/Department cells falls back to the name",
+          (short_row.approach, short_row.function), ('sales', 'Ops'))
 
     li_sales = {r.name: r for r in rows if r.name.startswith('li/sales/')}
     check("'Archieved' (the live tab's typo) reads Archived",
@@ -318,7 +320,7 @@ def _linkedin_campaigns_ranges(*, linkedin_id: str = 'li-cid-podcast-no-note',
         'L3,L4',                           # target_level (comma list)
         'Owner',                           # persona
         '11-250',                          # Employee_range
-        use_case_cell,                     # use-case (authoritative for LinkedIn)
+        use_case_cell,                     # copy-angle
         'first_name, outreach_hook',       # required vars
         '',                                # Smartlead id (unused for LinkedIn)
         'LinkedIn',                        # channel
@@ -330,7 +332,7 @@ def _linkedin_campaigns_ranges(*, linkedin_id: str = 'li-cid-podcast-no-note',
 
 def test_read_campaigns_linkedin_row() -> None:
     """A LinkedIn row parses to approach='podcast', variant='no-note',
-    use_case='podcast' (from the use-case column, the one place it's authoritative),
+    use_case='podcast' (from the copy-angle column),
     channel='LinkedIn', campaign_id from column M, target_levels=
     ('L3','L4'), personas=('Owner',)."""
     ranges = _linkedin_campaigns_ranges()
@@ -344,7 +346,7 @@ def test_read_campaigns_linkedin_row() -> None:
           li_row.approach, 'podcast')
     check("variant is the last token", li_row.variant, 'no-note')
     check("function is always None on a LinkedIn row", li_row.function, None)
-    check("use_case comes from the use-case column (the one place it's authoritative)",
+    check("use_case comes from the copy-angle column",
           li_row.use_case, 'podcast')
     check("target_levels is the comma-split target_level column", li_row.target_levels, ('L3', 'L4'))
     check("personas is the comma-split persona column", li_row.personas, ('Owner',))
@@ -352,7 +354,7 @@ def test_read_campaigns_linkedin_row() -> None:
 
 
 def test_read_campaigns_linkedin_use_case_falls_back_to_variant() -> None:
-    """When the use-case cell is blank or '-', use_case falls back to the variant
+    """When the copy-angle cell is blank or '-', use_case falls back to the variant
     token — a defensive fallback; the live sheet always populates H."""
     for blank in ('', '-'):
         ranges = _linkedin_campaigns_ranges(use_case_cell=blank)
@@ -572,7 +574,8 @@ def test_read_campaigns_columns_found_by_header_when_reordered() -> None:
     order = list(reversed(range(len(original[0]))))
     reordered = [[row[i] for i in order] for row in original]
     respell = {'sub-niche': 'Sub_Niche', 'target_level': 'Target Level',
-               'Employee_range': 'employee-range', 'use-case': 'USE CASE',
+               'Employee_range': 'employee-range', 'copy-angle': 'COPY ANGLE',
+               'Approach': ' approach ', 'Department': 'DEPARTMENT',
                'required vars': 'required_vars', 'LinkedIn id': ' linkedin-id ',
                'Status': 'STATUS'}
     reordered[0] = [respell.get(h, h) for h in reordered[0]]
@@ -604,7 +607,8 @@ def test_read_campaigns_missing_or_repeated_header_raises() -> None:
             return str(e)
         return None
 
-    for header in ('Status', 'LinkedIn id', 'channel', 'persona', 'name'):
+    for header in ('Status', 'LinkedIn id', 'channel', 'persona', 'name',
+                   'Approach', 'copy-angle', 'Department'):
         rows = _padded_campaigns_tab()
         rows[0] = ['' if h == header else h for h in rows[0]]
         err = raised_for(rows)
@@ -618,7 +622,7 @@ def test_read_campaigns_missing_or_repeated_header_raises() -> None:
     check("... but not under instantly (not its column)", raised_for(rows, 'instantly'), None)
 
     rows = _padded_campaigns_tab()
-    rows[0][-1] = 'status'   # the `seat` header renamed into a second Status
+    rows[0][rows[0].index('seat')] = 'status'   # `seat` renamed into a second Status
     err = raised_for(rows)
     check_true("a repeated 'Status' header raises", 'Status' in (err or ''), err)
 

@@ -30,8 +30,8 @@ DEFAULT_SHEET_ID = '1kQGmoW1n1RA4n_nzf9867MzVTI272-hhx_TMU48no90'
 # unchanged and still correct for every row in the wider range.
 DEMAND_RANGE_FMT = "'{tab}'!A1:BM20"
 # Wide on purpose: columns are resolved by header (`campaign_columns`), so
-# the range only has to be big enough to hold the tab — 57 rows x 14 columns
-# on 2026-09-30.
+# the range only has to be big enough to hold the tab — 54 rows x 17 columns
+# on 2026-10-04.
 CAMPAIGNS_RANGE = 'Campaigns!A1:Z500'
 
 
@@ -261,18 +261,22 @@ def read_demand(client, day: date) -> tuple[list[Demand], list[tuple[str, str]]]
 
 
 # Every Campaigns-tab column `read_campaigns` reads, by its header text as it
-# reads on the live tab (2026-09-30). Columns are found by HEADER, never by
-# position, so a human moving or inserting a column cannot silently break
-# routing — a header that goes missing raises `SheetError` naming it.
+# reads on the live tab (2026-10-04: Luka added `Approach`, `Offer` and
+# `Department` and renamed `use-case` to `copy-angle`). Columns are found by
+# HEADER, never by position, so a human moving or inserting a column cannot
+# silently break routing — a header that goes missing raises `SheetError`
+# naming it. `Offer` and `seat` exist on the tab but are not read.
 CAMPAIGN_HEADERS = {
     'name': 'name',
     'status': 'Status',
+    'approach': 'Approach',
+    'use_case': 'copy-angle',
+    'department': 'Department',
     'niche': 'niche',
     'sub_niche': 'sub-niche',
     'target_level': 'target_level',
     'persona': 'persona',
     'employee_range': 'Employee_range',
-    'use_case': 'use-case',
     'required_vars': 'required vars',
     'channel': 'channel',
     'linkedin_id': 'LinkedIn id',
@@ -344,24 +348,39 @@ def read_campaigns(client, *, provider: str | None = None) -> list[CampaignRow]:
     coerced: an unrecognised spelling falls through to
     `route:channel_mismatch` downstream, it is never silently read as Email.
 
-    `approach`/`use_case`/`function` are parsed off the campaign NAME for an
-    EMAIL row; `target_level`/`persona`/`employee_range` come from their own
-    columns, never the name — the Maintenance L2 rows have `Coordinator` in
-    the name and `Supervisor` in `persona`, and the column wins. A LinkedIn
-    row (`channel == 'LinkedIn'`, or a name starting `li/`) parses
-    differently: strip the leading `li` token, `approach` is the next token
-    (the lane), `variant` is the last token (`'note'` / `'no-note'`),
-    `function` is always `None`, and `use_case` comes from the `use-case`
-    column — the ONE place that column is authoritative — falling back to
-    the variant token only when it is blank or `'-'`. Without the `li/`
-    branch, `li/podcast/L4/Owner/no-note` would parse `approach='li'` and
-    route to nobody.
+    **The columns are the source of truth, the name is a label**
+    (2026-10-04). An EMAIL row's `approach` is the `Approach` column, its
+    `use_case` the `copy-angle` column and its `function` the `Department`
+    column; a blank (or `'-'`) cell falls back to the name — first token,
+    last token, and the function segment of a six-token name (a five-token
+    name has none, `None` = any function). The name must still AGREE with
+    the columns, because dispatch's re-touch memory
+    (`dispatch.use_case_token`, the name's last token) and the copy doc
+    join on it: a Live or Planning email row whose `Approach` differs from
+    the name's first token, or whose `copy-angle` differs from its last,
+    carries `name_mismatch` (why, in words) and routes nobody
+    (`route:row_name_mismatch`). Archived rows are exempt — they never
+    route, and the old ones carry `copy-angle` values like
+    `11-250/owner-reporting`.
+
+    `target_level`/`persona`/`employee_range` come from their own columns,
+    never the name. `persona` is description only — routing never compares
+    it (`route._row_applies`).
+
+    A LinkedIn row (`channel == 'LinkedIn'`, or a name starting `li/`) keeps
+    its own grammar: strip the leading `li` token, the next token is the
+    lane, `variant` is the last token (`'note'` / `'no-note'`), `use_case`
+    falls back to the variant when `copy-angle` is blank or `'-'`. The
+    columns win when filled — `Approach` only when it names a real lane
+    (`models.LANES`; the live tab's archived LinkedIn rows say `li` there),
+    `Department` when present (else `None`). No name check: a LinkedIn
+    name's use-case token is its lane, by `use_case_token`'s own rule.
 
     `target_levels`/`personas` are the comma-split, stripped, non-empty
     tokens of `target_level`/`persona` — for EVERY row — so a cell holding a
-    list (`'L3,L4'`, `'Ops,Leasing,Maintenance'`) can be matched against any
-    member (`route._row_applies`). `target_level`/`persona` keep the raw
-    cell text unchanged, for reporting.
+    list (`'L3,L4'`) can be matched against any member
+    (`route._row_applies`). `target_level`/`persona` keep the raw cell text
+    unchanged, for reporting.
     """
     from tools.ingest.provider import resolved_name
 
@@ -394,20 +413,37 @@ def read_campaigns(client, *, provider: str | None = None) -> list[CampaignRow]:
 
         campaign_id = cell('linkedin_id') if channel == 'LinkedIn' else cell('email_id')
 
+        status = models.parse_status(status_raw)
+        approach_cell = _filled(cell('approach')).lower()
+        copy_angle = _filled(cell('use_case')).lower()
+        department = _filled(cell('department')) or None
+
         tokens = name.split('/')
         is_linkedin_row = channel == 'LinkedIn' or tokens[0] == 'li'
+        name_mismatch = ''
         if is_linkedin_row:
             li_tokens = tokens[1:] if tokens[0] == 'li' else tokens
-            approach = li_tokens[0].strip().lower() if li_tokens else ''
+            name_lane = li_tokens[0].strip().lower() if li_tokens else ''
             variant = li_tokens[-1].strip().lower() if li_tokens else None
-            function = None
-            use_case_cell = cell('use_case').lower()
-            use_case = use_case_cell if use_case_cell and use_case_cell != '-' else variant
+            approach = approach_cell if approach_cell in models.LANES else name_lane
+            function = department
+            use_case = copy_angle or variant
         else:
-            approach = tokens[0].strip().lower()
-            use_case = name.rstrip('/').rsplit('/', 1)[-1].strip().lower()
-            function = tokens[1].strip() if len(tokens) == 6 else None
+            name_approach = tokens[0].strip().lower()
+            name_use_case = name.rstrip('/').rsplit('/', 1)[-1].strip().lower()
+            approach = approach_cell or name_approach
+            use_case = copy_angle or name_use_case
+            function = department or (tokens[1].strip() if len(tokens) == 6 else None)
             variant = None
+            if status != models.STATUS_ARCHIVED:
+                problems = []
+                if approach != name_approach:
+                    problems.append(f'Approach {approach!r} != name first token '
+                                    f'{name_approach!r}')
+                if use_case != name_use_case:
+                    problems.append(f'copy-angle {use_case!r} != name last token '
+                                    f'{name_use_case!r}')
+                name_mismatch = '; '.join(problems)
 
         target_levels = tuple(t.strip() for t in target_level.split(',') if t.strip())
         personas = tuple(t.strip() for t in persona.split(',') if t.strip())
@@ -416,12 +452,19 @@ def read_campaigns(client, *, provider: str | None = None) -> list[CampaignRow]:
             name=name, campaign_id=campaign_id, niche=cell('niche'), sub_niches=sub_niches,
             target_level=target_level, persona=persona, employee_range=cell('employee_range'),
             use_case=use_case, required_vars=required_vars,
-            status=models.parse_status(status_raw), status_raw=status_raw,
+            status=status, status_raw=status_raw,
             approach=approach, function=function, row=sheet_row,
             channel=channel, variant=variant, target_levels=target_levels,
-            personas=personas,
+            personas=personas, name_mismatch=name_mismatch,
         ))
     return out
+
+
+def _filled(text: str) -> str:
+    """A cell's value, or `''` when it is blank or the tab's `'-'`
+    placeholder — the one test for "this column says something"."""
+    text = (text or '').strip()
+    return '' if text == '-' else text
 
 
 # -------------------------------------------------------------------- writer

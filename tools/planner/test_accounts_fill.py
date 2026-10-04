@@ -537,7 +537,7 @@ def test_fill_comprehensive_run() -> None:
         'p-no-email': 'fill:no_email',
         'p-invalid': 'fill:not_verified',
         'p-no-slice': 'fill:no_slice',
-        'p-wrong-lane': 'fill:lane_mismatch',
+        'p-wrong-lane': 'fill:lane_mismatch',   # worked L3 on mentorship, an L4-only lane since 2026-10-04
         'p-l3-dupe': 'fill:slice_taken',
         'p-l1-over': 'fill:account_cap',
         'p-stale': 'fill:bench_stale',
@@ -675,9 +675,12 @@ def test_fill_derives_slice_when_blank() -> None:
 
 def test_fill_relanes_a_never_worked_person_with_a_baked_in_slice() -> None:
     """The finder/ingest of 2026-09-15 wrote `.../sales` on everyone. For a
-    person with no enrollment history the lane is the plan's decision:
-    an L4 with `Ops/L4/sales` goes to the L4 lane with demand; an L1 with
-    `Ops/L1/sales` goes to content; a worked person keeps their slice."""
+    person with no enrollment history the lane is the plan's decision ONLY
+    when the baked approach is not valid for their level. Since 2026-10-04
+    `sales` is a lane at every level (`LANE_FOR_LEVEL`), so a baked
+    `Ops/L4/sales` or `Ops/L1/sales` simply stands; a never-worked L3
+    carrying `mentorship` (no longer an L3 lane) is re-laned; a worked
+    person keeps their slice."""
     import copy
     attio = _build_attio()
     base = next(p for p in attio.query('people') if Attio.record_id(p) == 'p-no-slice')
@@ -690,10 +693,11 @@ def test_fill_relanes_a_never_worked_person_with_a_baked_in_slice() -> None:
     owner = person('p-baked-l4', 'L4', 'Ops/L4/sales')
     ic = person('p-baked-l1', 'L1', 'Ops/L1/sales')
     worked = person('p-worked-l3', 'L3', 'Ops/L3/sales')
+    stale_lane = person('p-x-baked-l3', 'L3', 'Ops/L3/mentorship')  # sorts after p-worked-l3
     enrollment = {'id': {'record_id': 'enr-w'}, 'values': {
         'person': [{'target_object': 'people', 'target_record_id': 'p-worked-l3'}],
         'campaign_name': [{'value': 'sales/Ops/L3/Head/11-250/owner-reporting'}]}}
-    account = _isolated_account('acct-baked', [owner, ic, worked])
+    account = _isolated_account('acct-baked', [owner, ic, worked, stale_lane])
     account = type(account)(**{**account.__dict__, 'enrollments': (enrollment,)})
 
     ledger = Ledger('planner_test_isolated', vocabulary=REASONS, flag_vocabulary=FLAGS)
@@ -702,15 +706,16 @@ def test_fill_relanes_a_never_worked_person_with_a_baked_in_slice() -> None:
     picks, _ = fill_account(account, budget, stage, today=TODAY)
     stage.balance()
     by_id = {p.record_id: p for p in picks}
-    check("never-worked L4 with a baked sales slice is re-laned to podcast",
-          by_id['p-baked-l4'].slice if 'p-baked-l4' in by_id else None, 'Ops/L4/podcast')
-    check("never-worked L1 with a baked sales slice is re-laned to content",
-          by_id['p-baked-l1'].slice if 'p-baked-l1' in by_id else None, 'Ops/L1/content')
+    check("never-worked L4 with a baked sales slice keeps it (sales is an L4 lane)",
+          by_id['p-baked-l4'].slice if 'p-baked-l4' in by_id else None, 'Ops/L4/sales')
+    check("never-worked L1 with a baked sales slice keeps it (sales is an L1 lane)",
+          by_id['p-baked-l1'].slice if 'p-baked-l1' in by_id else None, 'Ops/L1/sales')
     check("a worked L3 keeps the sales slice",
           by_id['p-worked-l3'].slice if 'p-worked-l3' in by_id else None, 'Ops/L3/sales')
-    check("re-laned picks carry slice_derived; the worked one does not",
-          (by_id['p-baked-l4'].slice_derived, by_id['p-worked-l3'].slice_derived)
-          if {'p-baked-l4', 'p-worked-l3'} <= set(by_id) else None, (True, False))
+    check("never-worked L3 baked on mentorship is re-laned to the free L3 lane, podcast",
+          by_id['p-x-baked-l3'].slice if 'p-x-baked-l3' in by_id else None, 'Ops/L3/podcast')
+    check("only the re-laned pick carries slice_derived",
+          sorted(rid for rid, p in by_id.items() if p.slice_derived), ['p-x-baked-l3'])
 
 
 def _blank_slice_person(rid: str, level: str, role_type: str = 'Operations') -> dict:
@@ -754,25 +759,50 @@ def test_derive_slice_avoids_collision_between_never_worked_siblings() -> None:
     check("no stops at all — both cleared distinct slices", stage._stopped, [])
 
 
-def test_derive_slice_gives_l3_three_distinct_lanes() -> None:
-    """Three never-worked Ops/L3 people, demand open in sales, podcast and
-    mentorship (`LANE_FOR_LEVEL['L3']`'s full order): each must land on a
-    different one of the three, in that order."""
+def test_derive_slice_gives_l3_two_distinct_lanes() -> None:
+    """Three never-worked Ops/L3 people, demand open in every lane: L3 has
+    exactly two lanes since 2026-10-04 (`LANE_FOR_LEVEL['L3']` = sales,
+    podcast — mentorship is C-suite only now), so the first two land on
+    sales and podcast in that order and the third, with no free L3 lane
+    left, stops honestly `fill:slice_taken`."""
     people = [_blank_slice_person(f'p-l3-{i}', 'L3') for i in range(3)]
     account = _isolated_account('acct-l3-triple', people)
 
     ledger = Ledger('planner_test_isolated', vocabulary=REASONS, flag_vocabulary=FLAGS)
     stage = ledger.stage('fill')
-    budget = LaneBudget({lane_key('Email', 'sales'): 5, lane_key('Email', 'podcast'): 5, lane_key('Email', 'mentorship'): 5})
+    budget = LaneBudget({lane_key('Email', lane): 5
+                         for lane in ('sales', 'podcast', 'mentorship', 'content')})
     picks, _ = fill_account(account, budget, stage, today=TODAY)
     stage.balance()
 
-    by_id = {p.record_id: p for p in picks}
-    check("all three L3 siblings picked", len(by_id), 3)
-    check("three distinct slices, one per lane",
-          sorted(p.slice for p in picks),
-          ['Ops/L3/mentorship', 'Ops/L3/podcast', 'Ops/L3/sales'])
-    check("no stops — every lane found a home", stage._stopped, [])
+    check("two distinct slices, sales then podcast",
+          [p.slice for p in picks], ['Ops/L3/sales', 'Ops/L3/podcast'])
+    check("the third L3 stops slice_taken (no mentorship/content lane at L3)",
+          [(s.id, s.reason) for s in stage._stopped], [('p-l3-2', 'fill:slice_taken')])
+
+
+def test_lanes_per_level() -> None:
+    """Luka's 2026-09-30 plan, as `LANE_FOR_LEVEL` encodes it (fill order =
+    tuple order): L4 sales, podcast, mentorship, content; L3 sales, podcast;
+    L2 sales, content; L1 sales, content. Proven through `fill_account`:
+    never-worked siblings at one account, demand open in all four lanes,
+    land on exactly their level's lanes, in order, and nobody beyond."""
+    from .models import LANE_FOR_LEVEL
+    want = {'L4': ['sales', 'podcast', 'mentorship', 'content'], 'L3': ['sales', 'podcast'],
+            'L2': ['sales', 'content'], 'L1': ['sales', 'content']}
+    check("LANE_FOR_LEVEL is the plan", {k: list(v) for k, v in LANE_FOR_LEVEL.items()}, want)
+
+    for level, lanes in want.items():
+        people = [_blank_slice_person(f'p-{level.lower()}-{i}', level) for i in range(5)]
+        account = _isolated_account(f'acct-lanes-{level}', people)
+        ledger = Ledger('planner_test_isolated', vocabulary=REASONS, flag_vocabulary=FLAGS)
+        stage = ledger.stage('fill')
+        budget = LaneBudget({lane_key('Email', lane): 5
+                             for lane in ('sales', 'podcast', 'mentorship', 'content')})
+        picks, _ = fill_account(account, budget, stage, today=TODAY)
+        stage.balance()
+        check(f"{level}: siblings land on exactly {lanes}, in order",
+              [p.lane for p in picks], lanes[:4])
 
 
 def test_derive_slice_falls_back_to_slice_taken_when_every_lane_collides() -> None:
@@ -1256,13 +1286,15 @@ def test_wpl2_fixture_linkedin_account_cap_from_prior_enrollments() -> None:
     check("fixture: the account already reads 2 LinkedIn-active from history",
          linkedin_active(account, TODAY), 2)
 
-    # Deliberately DIFFERENT lanes for the two candidates (mentorship vs
-    # podcast) so each one's budget is fully decoupled from the other's —
+    # Deliberately DIFFERENT lanes for the two candidates (sales vs
+    # podcast — the only two L3 lanes since 2026-10-04; this was mentorship
+    # vs podcast before) so each one's budget is fully decoupled from the
+    # other's —
     # `LaneBudget` is keyed by (channel, lane) only, never by function, so
     # sharing one lane between a LinkedIn-only and an Email-only candidate
     # would let `choose_slice`'s own Email-first tie-break silently steer
     # BOTH onto Email whenever both channels had budget on the same lane.
-    budget = LaneBudget({lane_key('LinkedIn', 'mentorship'): 5, lane_key('Email', 'podcast'): 5})
+    budget = LaneBudget({lane_key('LinkedIn', 'sales'): 5, lane_key('Email', 'podcast'): 5})
     ledger = Ledger('planner_test_wpl2', vocabulary=REASONS, flag_vocabulary=FLAGS)
     stage = ledger.stage('fill')
     picks, _ = fill_account(account, budget, stage, today=TODAY, rows=None)
@@ -1506,7 +1538,8 @@ TESTS = [
     test_fill_relanes_a_never_worked_person_with_a_baked_in_slice,
     test_fill_derives_slice_when_blank,
     test_derive_slice_avoids_collision_between_never_worked_siblings,
-    test_derive_slice_gives_l3_three_distinct_lanes,
+    test_derive_slice_gives_l3_two_distinct_lanes,
+    test_lanes_per_level,
     test_derive_slice_falls_back_to_slice_taken_when_every_lane_collides,
     test_fill_linkedin_url_no_email_fills_linkedin_lane,
     test_fill_no_email_on_an_email_only_tab,

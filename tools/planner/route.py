@@ -4,15 +4,15 @@ lane become a Campaigns-tab lookup, never a judgment. The tab is read once by
 `sheet.read_campaigns` (node 5's own read, before this module runs) and every
 row already carries its `status` (Live / Planning / Archived — only Live
 routes, via `CampaignRow.live`) and `approach`/`function`/`use_case`
-already parsed off the campaign name (`sheet.py`).
+already read from its `Approach`/`Department`/`copy-angle` columns
+(`sheet.py`, 2026-10-04 — the name is a label that must agree with them).
 
-**Match on fields, never on a string prefix.** The four podcast-L4 and four
-mentorship-L4 rows on the live tab are named with FIVE tokens
-(`podcast/L4/Owner/11-250/podcast`) — no function segment — so a literal
-`name.startswith(...)` misses the entire L4 personalised lane, which is the
-highest-value half of the batch. `SliceKey.as_prefix()` exists only to put a
-readable key in the report and in a stop's `detail`; it is never compared
-against a row's name.
+**Match on fields, never on a string prefix.** Routing compares the
+person's level, function, lane and size (and the account's sub-niche)
+against the row's columns; it never matches a name prefix, and never the
+persona column, which is description only. `SliceKey.as_prefix()` exists
+only to put a readable key in the report and in a stop's `detail`; it is
+never compared against a row's name.
 **Size is a band containment check, never a string equality.** The Campaigns
 tab's `employee_range` column holds a coarser, human-written band —
 `"11-250"` today — that is not itself a legal Attio `employee_range` option
@@ -68,7 +68,6 @@ from dataclasses import dataclass
 
 from ..ingest.segment import key_and_facts
 from . import models
-from .models import persona_for
 
 
 @dataclass(frozen=True)
@@ -91,19 +90,12 @@ class SliceKey:
 
 
 def slice_key(pick: models.PersonPick) -> SliceKey:
-    """The tab key a pick routes by. One fold: the content lane's copy is
-    written for "Manager and IC segments" (content-campaign-copy-draft.md)
-    and the tab carries content rows at L2 only, so an L1 content pick
-    routes as L2 with L2's persona. Everything else is the pick as is;
-    without the fold the first live plan (2026-09-15) benched 19 of 25
-    picks as route:no_live_row while all 35 rows were live."""
-    level, persona = pick.level, pick.persona
-    if pick.lane == 'content' and level == 'L1':
-        level = 'L2'
-        persona = persona_for('L2', pick.function)
+    """The tab key a pick routes by: the pick as is. (Until 2026-10-04 an
+    L1 content pick folded to L2, because the tab had content rows at L2
+    only; the tab now has a real L1 content row, so the fold is gone.)"""
     return SliceKey(
-        approach=pick.lane, function=pick.function, level=level,
-        persona=persona, size=pick.employee_range, channel=pick.channel,
+        approach=pick.lane, function=pick.function, level=pick.level,
+        persona=pick.persona, size=pick.employee_range, channel=pick.channel,
     )
 
 
@@ -160,24 +152,35 @@ def _row_applies(row: models.CampaignRow, key: SliceKey) -> bool:
     told apart from "no row matches at all" (`route:no_live_row` vs
     `route:channel_mismatch`).
 
-    Level and persona now match against the row's comma-split
-    `target_levels`/`personas` (a LinkedIn row's cells may hold a list,
-    `'L3,L4'` / `'Ops,Leasing,Maintenance'`) — falling back to the single
-    `target_level`/`persona` string when the tuple is empty, so an
-    email row with a plain single value keeps matching exactly as before.
+    The filters (2026-10-04): Status Live, approach, level, function, size.
+    Level matches against the row's comma-split `target_levels` (a cell
+    may hold a list, `'L3,L4'`), falling back to the single `target_level`
+    string when the tuple is empty.
+
+    Function: the row's `Department` (`row.function`), compared
+    case-insensitively; `None` (no Department, five-token name) is a
+    wildcard. A person at an `ANY_FUNCTION_LEVELS` level (L4) is never
+    filtered on function — C-suite rows reach executives in any department
+    (our data files them under Ops), and an L4 row's Department says what
+    the campaign is about, not who receives it.
+
+    Persona is NOT a filter: the persona column is a human description
+    ("Owner, CEO, COO, CFO, President", "Leasing Manager") and never
+    compared against the pick.
 
     Only a Live row applies (`row.live`, derived from the `Status` column):
-    Planning and Archived rows never route.
+    Planning and Archived rows never route. A Live row with a
+    `name_mismatch` still applies here — `matching_rows` turns it into the
+    declared `route:row_name_mismatch` stop rather than letting it vanish.
     """
     if not row.live:
         return False
     if row.approach != key.approach:
         return False
-    if not (row.function is None or row.function == key.function):
-        return False
     if key.level not in (row.target_levels or (row.target_level,)):
         return False
-    if not (key.persona is None or not row.personas or key.persona in row.personas):
+    if (key.level not in models.ANY_FUNCTION_LEVELS and row.function is not None
+            and (row.function or '').lower() != (key.function or '').lower()):
         return False
     if not (key.size is None or row.employee_range == '' or _size_matches(row.employee_range, key.size)):
         return False
@@ -278,10 +281,16 @@ def matching_rows(rows: list[models.CampaignRow], key: SliceKey,
 
       no row matched at all (channel-blind)                -> 'route:no_live_row'
       matched, but none share the key's CHANNEL              -> 'route:channel_mismatch'
-      on-channel, but every row is excluded by the
+      on-channel, but every row's name disagrees with its
+        Approach/copy-angle columns (`row.name_mismatch`)    -> 'route:row_name_mismatch'
+      consistent, but every row is excluded by the
         two-taxonomy sub-niche rule (`_sub_niche_applies`)   -> 'route:sub_niche_excluded'
       applicable, but every row's campaign_id is blank       -> 'route:no_campaign_id'
       else (rows, None, None)
+
+    A name-mismatched row is dropped from the usable set even when another
+    row survives; only when it was the ONLY on-channel match does the pick
+    stop on it, with the row number(s) and the mismatch in the detail.
 
     The channel step (2026-09-16) runs BEFORE sub-niche/campaign-id, on
     `matched` — the same rows `_row_applies` (channel-blind) already
@@ -303,9 +312,14 @@ def matching_rows(rows: list[models.CampaignRow], key: SliceKey,
     if not on_channel:
         return [], 'route:channel_mismatch', f'channel={key.channel}'
 
+    consistent = [r for r in on_channel if not r.name_mismatch]
+    if not consistent:
+        detail = ' | '.join(f'row {r.row} {r.name}: {r.name_mismatch}' for r in on_channel)
+        return [], 'route:row_name_mismatch', detail
+
     applicable: list[models.CampaignRow] = []
     failed_tokens: set[str] = set()
-    for r in on_channel:
+    for r in consistent:
         applies, failed = _sub_niche_applies(r, sub_niches)
         if applies:
             applicable.append(r)
@@ -324,15 +338,17 @@ def matching_rows(rows: list[models.CampaignRow], key: SliceKey,
 def routable(rows: list[models.CampaignRow], key: SliceKey,
             sub_niches: tuple[str, ...]) -> bool:
     """True when `matching_rows(...)` returns a non-empty usable list, OR
-    returns only the `route:no_campaign_id` stop — a matching, live row
-    whose id cell is still blank still counts as routable, so fill can go
-    on filling a LinkedIn lane today, before WPL3 writes column M, exactly
-    as it fills an email lane whose id is present. Used by `fill.py` to
-    choose which (lane, channel) pair a candidate should be assigned to —
-    never by `route_picks` itself, which calls `matching_rows` directly and
-    needs the real stop code, not a bare bool."""
+    stops only on a fixable defect of a Live row that otherwise fits the
+    person: `route:no_campaign_id` (the id cell is still blank) or
+    `route:row_name_mismatch` (the name disagrees with its columns). Fill
+    still assigns the person to that lane, so route stops them with the
+    declared reason naming the row — loud, never a silent `fill:no_route`.
+    Used by `fill.py` to choose which (lane, channel) pair a candidate
+    should be assigned to — never by `route_picks` itself, which calls
+    `matching_rows` directly and needs the real stop code, not a bare
+    bool."""
     _usable, stop_code, _detail = matching_rows(rows, key, sub_niches)
-    return stop_code is None or stop_code == 'route:no_campaign_id'
+    return stop_code in (None, 'route:no_campaign_id', 'route:row_name_mismatch')
 
 
 def route_picks(picks: list[models.PersonPick], rows: list[models.CampaignRow],
@@ -363,8 +379,10 @@ def route_picks(picks: list[models.PersonPick], rows: list[models.CampaignRow],
         usable, stop_code, extra_detail = matching_rows(rows, key, pick.sub_niches)
         if stop_code:
             detail = key.as_prefix()
-            if extra_detail:
+            if stop_code == 'route:sub_niche_excluded' and extra_detail:
                 detail = f'{detail} sub_niche_failed={extra_detail}'
+            elif extra_detail:
+                detail = f'{detail} {extra_detail}'
             stage.stop(pick, stop_code, detail=detail)
             continue
 

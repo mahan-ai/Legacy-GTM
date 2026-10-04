@@ -31,6 +31,18 @@ pick that could only ever die at `route:no_live_row` /
 `route:channel_mismatch`. `fill:no_route` fires instead, immediately,
 before budget or a slot is ever touched — see `models.NO_ROUTE`'s
 docstring.
+
+**2026-10-04, `route:row_name_mismatch`.** The Campaigns tab's `Approach`
+and `copy-angle` columns are the source of truth for a row's lane and use
+case, but dispatch's re-touch memory (`dispatch.use_case_token`, the
+name's last token) and the copy doc still join on the campaign NAME. A
+Live/Planning email row whose `Approach` differs from the name's first
+token, or whose `copy-angle` differs from its last, would route people
+under one use case while dispatch records another — so such a row routes
+nobody, and a pick whose only matching rows are like that stops here,
+with the row(s) named in the detail. Precedence: right after
+`route:channel_mismatch` (it is a defect of the matched row itself, before
+any account fact like sub-niche is asked).
 """
 
 PLANNER_STAGES = ('demand', 'accounts', 'fill', 'route', 'research', 'writeback', 'sweep',
@@ -68,7 +80,7 @@ REASONS = {
     'route': frozenset({
         'route:no_live_row', 'route:sub_niche_excluded',
         'route:no_campaign_id', 'route:exhausted_use_cases',
-        'route:channel_mismatch',
+        'route:channel_mismatch', 'route:row_name_mismatch',
     }),
     'research': frozenset({
         'research:hook_pending', 'research:hook_rejected',
@@ -139,7 +151,7 @@ FILL_PRECEDENCE = (
     'fill:no_lane_demand',
 )
 ROUTE_PRECEDENCE = (
-    'route:no_live_row', 'route:channel_mismatch',
+    'route:no_live_row', 'route:channel_mismatch', 'route:row_name_mismatch',
     'route:sub_niche_excluded', 'route:no_campaign_id',
     'route:exhausted_use_cases',
 )

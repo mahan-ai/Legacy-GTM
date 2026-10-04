@@ -190,16 +190,15 @@ def _pick(record_id='p1', *, lane='sales', function='Ops', level='L3',
     )
 
 
-def test_route_l1_content_folds_to_l2() -> None:
-    """The tab carries content rows at L2 only and the content copy is
-    written for managers and ICs alike, so an L1 content pick routes by
-    the L2 key with L2's persona (Maintenance → Supervisor)."""
+def test_route_l1_content_no_fold() -> None:
+    """2026-10-04: the tab has a real L1 content row
+    (`content/Leasing/L1/Agent/11-250/leasing-time`), so an L1 content pick
+    routes by its own L1 key — the old "L1 content folds to L2" rule is
+    gone, and the pick's own persona rides along for reporting only."""
     from .route import slice_key
     ops = slice_key(_pick('p-l1-ops', lane='content', function='Ops', level='L1', persona=None))
-    check("L1 content: level folds to L2", ops.level, 'L2')
-    check("L1 content: persona is L2's", ops.persona, 'Manager')
-    mnt = slice_key(_pick('p-l1-mnt', lane='content', function='Maintenance', level='L1', persona=None))
-    check("L1 content Maintenance: persona is Supervisor", mnt.persona, 'Supervisor')
+    check("L1 content: level stays L1 (no fold)", ops.level, 'L1')
+    check("L1 content: persona is the pick's own", ops.persona, None)
     sales = slice_key(_pick('p-l2-sales', lane='sales', function='Ops', level='L2', persona='Manager'))
     check("a non-content pick is untouched", (sales.level, sales.persona), ('L2', 'Manager'))
 
@@ -215,8 +214,8 @@ def test_route_no_live_row() -> None:
 
 
 _STATUS_TAB_HEADER = ['name', 'Status', 'Instantly id', 'niche', 'sub-niche', 'target_level',
-                      'persona', 'Employee_range', 'use-case', 'required vars', 'Smartlead id',
-                      'channel', 'LinkedIn id', 'seat']
+                      'persona', 'Employee_range', 'copy-angle', 'required vars', 'Smartlead id',
+                      'channel', 'LinkedIn id', 'seat', 'Approach', 'Department']
 
 
 def _status_tab_rows(statuses: list[str]) -> list[models.CampaignRow]:
@@ -451,11 +450,10 @@ def test_route_sub_niche_asset_class_alias() -> None:
 def test_route_no_campaign_id_and_persona_field() -> None:
     """Row 6 (`sales/Maintenance/L2/Coordinator/11-250/invoice-intake`) has a
     BLANK campaign id, and its NAME says Coordinator while its persona
-    COLUMN says Supervisor. A pick built with persona='Supervisor' (what
-    `models.persona_for('L2', 'Maintenance')` actually returns) must reach
-    'route:no_campaign_id' — proof the match used the persona field, not the
-    misleading name, because a name-based bug would have produced
-    'route:no_live_row' instead (no row would appear to match at all)."""
+    COLUMN says Supervisor. A Maintenance/L2 sales pick reaches
+    'route:no_campaign_id' — the row matched on Department, level, lane and
+    size (persona is description only since 2026-10-04, never compared), so
+    the stop is the blank id, never 'route:no_live_row'."""
     rows = _campaigns_rows()
     persona = models.persona_for('L2', 'Maintenance')
     check('persona_for L2 Maintenance override', persona, 'Supervisor')
@@ -464,7 +462,7 @@ def test_route_no_campaign_id_and_persona_field() -> None:
     stage = Ledger('planner', reasons.REASONS, reasons.FLAGS).stage('route')
     routed, _table = route.route_picks([pick], rows, stage)
     check('no_campaign_id: nobody routed', len(routed), 0)
-    check('no_campaign_id: stop reason (persona field decided the match)',
+    check('no_campaign_id: stop reason (the row matched; only its id is blank)',
          stage.to_dict()['stopped'][0]['reason'], 'route:no_campaign_id')
 
 
@@ -802,6 +800,12 @@ def _campaigns_range_with_linkedin_content_row() -> list[list]:
       (reusing `a1-p08`'s exact slice would collide, `fill:slice_taken`,
       now that `choose_slice`'s fallback no longer papers over an
       unroutable one).
+
+    Plus one deliberately BROKEN Live row (2026-10-04): an Email
+    `podcast/Ops/L3` row whose `copy-angle` (`podcast-invite`) disagrees
+    with its name's last token (`guest-invite`) — `a3-p02` fits it, fill
+    assigns them (a name mismatch is a fixable tab defect, `route.routable`
+    reads it as routable), and route stops them `route:row_name_mismatch`.
     """
     import copy
     rows = copy.deepcopy(json.load(open(os.path.join(_FIXTURES, 'campaigns_tab.json')))
@@ -814,7 +818,13 @@ def _campaigns_range_with_linkedin_content_row() -> list[list]:
     rows.append([
         'sales/Ops/L2/Manager/11-250/portfolio-review', 'Live', 'cid-ops-l2',
         'Property Management', ' Third-party PM, Multifamily', 'L2', 'Manager', '11-250',
-        '11-250/portfolio-review', 'firstName, location',
+        'portfolio-review', 'firstName, location',
+    ])
+    rows.append([
+        'podcast/Ops/L3/Head/11-250/guest-invite', 'Live', 'cid-mismatch',
+        'Property Management', ' Third-party PM, Owner-operator', 'L3', 'Department Head',
+        '11-250', 'podcast-invite', 'firstName, outreach_hook', '', 'Email', '', '',
+        'podcast', 'Ops',
     ])
     return rows
 
@@ -878,8 +888,8 @@ def _build_fixture_universe():
         sendable_person('a1-p03', company_id='company-a1', level='L2', slice_value='Ops/L2/sales',
                         verification='Unverified'),                              # not_verified
         sendable_person('a1-p04', company_id='company-a1', level='L2', slice_value=None),  # no_slice
-        sendable_person('a1-p05', company_id='company-a1', level='L4',
-                        slice_value='Ops/L4/sales'),                             # lane_mismatch
+        sendable_person('a1-p05', company_id='company-a1', level='L3',
+                        slice_value='Ops/L3/mentorship'),                        # lane_mismatch
         sendable_person('a1-p06', company_id='company-a1', level='L4',
                         slice_value='Ops/L4/podcast'),                           # PASS -> podcast
         sendable_person('a1-p07', company_id='company-a1', level='L4',
@@ -937,8 +947,10 @@ def _build_fixture_universe():
          'values': {'person': [{'target_record_id': 'a1-p08'}],
                    'company': [{'target_record_id': 'company-a1'}],
                    'campaign_name': [{'value': 'sales/Ops/L3/Head/11-250/triage-escalation'}]}},
-        # a1-p05's baked Ops/L4/sales slice is invalid for L4 (fill:lane_
-        # mismatch is the point of this row) — but fill only honours a
+        # a1-p05's Ops/L3/mentorship slice is invalid for L3 since
+        # 2026-10-04 (mentorship is an L4-only lane now; until then this row
+        # was Ops/L4/sales, which became valid) — fill:lane_mismatch is the
+        # point of this row. But fill only honours a
         # stored, invalid approach for someone already WORKED; a never-
         # worked person with an invalid approach gets re-laned instead
         # (`fill.fill_account`'s re-lane block). One prior enrollment
@@ -986,8 +998,14 @@ def _build_fixture_universe():
     # PM-owner person now survives fill genuinely (not via the fallback)
     # and still exists as a real pick for `test_writeback` below, which
     # references this id directly.
+    # `a3-p02` (2026-10-04): an L3 podcast person whose only matching Live
+    # row is the deliberately name-mismatched `podcast/Ops/L3/.../guest-
+    # invite` row (`_campaigns_range_with_linkedin_content_row`) ->
+    # `route:row_name_mismatch`, through the real pipeline.
     a3_people = [sendable_person('a3-p01', company_id='company-a3', level='L4',
-                                 slice_value='Ops/L4/podcast')]
+                                 slice_value='Ops/L4/podcast'),
+                 sendable_person('a3-p02', company_id='company-a3', level='L3',
+                                 slice_value='Ops/L3/podcast')]
 
     # A6: needs one emailable person just so account_state reads it
     # Available (not Exhausted) BEFORE the domain check ever runs — the
@@ -1142,8 +1160,18 @@ def test_plan_full_fixture_dry_batch():
         want_route = reasons.REASONS['route'] - {
             'route:channel_mismatch', 'route:no_live_row', 'route:sub_niche_excluded'}
         got_route = {s['reason'] for s in stages['route']['stopped']}
-        check_true('all 2 non-excluded route reasons fired (of 5; see the exclusions above)',
+        check_true('all 3 non-excluded route reasons fired (of 6; see the exclusions above)',
                   want_route <= got_route, got_route)
+        mismatch_stop = next((st for st in stages['route']['stopped']
+                              if st['id'] == 'a3-p02'), None)
+        check('a3-p02 (fits only the name-mismatched row) stops route:row_name_mismatch',
+              (mismatch_stop or {}).get('reason'), 'route:row_name_mismatch')
+        check_in('... and the stop detail names the row',
+                 'podcast/Ops/L3/Head/11-250/guest-invite', (mismatch_stop or {}).get('detail', ''))
+        check('the run report lists the mismatched row by name, with the declared reason',
+              [(m['name'], m['reason']) for m in
+               report['report'].get('campaign_rows_name_mismatch', [])],
+              [('podcast/Ops/L3/Head/11-250/guest-invite', 'route:row_name_mismatch')])
 
         no_person_twice = set()
         collision = False
@@ -1354,6 +1382,226 @@ def test_cli_refuses_a_cohort_over_batch_cap() -> None:
         parser = cli.build_parser()
         args = parser.parse_args(['plan', '--cohort', ok_path])
         check('a 25-account cohort parses with no error', args.cohort, ok_path)
+
+
+
+# ------------------------------------------- (e) the 2026-10-04 Campaigns tab
+
+_OCT_TAB = os.path.join(_FIXTURES, 'campaigns_oct_2026', 'campaigns_tab.json')
+
+
+def _oct_grid(*, flip_planning_live: bool = True) -> list[list]:
+    """The live Campaigns tab exactly as read (read-only) on 2026-10-04 —
+    Luka's redesign: `Approach`, `copy-angle` (was `use-case`), `Offer`,
+    `Department`; 10 Planning rows, 35 archived email rows, 8 archived
+    LinkedIn rows. `flip_planning_live` turns the 10 Planning rows Live and
+    gives each a placeholder Smartlead id IN THE GRID (so the cell-to-route
+    path is exercised end to end); the file on disk is never changed."""
+    import copy
+    with open(_OCT_TAB) as f:
+        grid = copy.deepcopy(json.load(f)[sheet.CAMPAIGNS_RANGE])
+    header = grid[0]
+    status_i, id_i = header.index('Status'), header.index('Smartlead id')
+    if flip_planning_live:
+        for n, row in enumerate(grid[1:], start=2):
+            if len(row) > status_i and row[status_i] == 'Planning':
+                while len(row) <= id_i:
+                    row.append('')
+                row[status_i] = 'Live'
+                row[id_i] = f'sl-row-{n}'
+    return grid
+
+
+def _oct_rows(grid: list[list] | None = None) -> list[models.CampaignRow]:
+    grid = grid if grid is not None else _oct_grid()
+    return sheet.read_campaigns(sheet.FixtureSheet({sheet.CAMPAIGNS_RANGE: grid}),
+                                provider='smartlead')
+
+
+def _oct_route(pick) -> tuple[list, dict]:
+    stage = Ledger('planner', reasons.REASONS, reasons.FLAGS).stage('route')
+    routed, _table = route.route_picks([pick], _oct_rows(), stage)
+    return routed, stage.to_dict()
+
+
+def _oct_id(name: str) -> str:
+    return next(r.campaign_id for r in _oct_rows() if r.name == name)
+
+
+def test_oct_tab_parses_ten_rows_from_the_new_columns() -> None:
+    """The live 2026-10-04 header parses (the old reader raised SheetError
+    on the missing `use-case` header); the 10 go-live rows take approach,
+    function and use case from Approach / Department / copy-angle; every
+    archived row (old `11-250/...` and `-` copy-angles, LinkedIn rows whose
+    Approach cell says `li`) still parses; `Offer` and `seat` are ignored."""
+    rows = _oct_rows(_oct_grid(flip_planning_live=False))
+    by_status: dict[tuple[str, str], int] = {}
+    for r in rows:
+        by_status[(r.channel, r.status)] = by_status.get((r.channel, r.status), 0) + 1
+    check('counts by (channel, status)', by_status,
+          {('Email', 'Planning'): 10, ('Email', 'Archived'): 35, ('LinkedIn', 'Archived'): 8})
+
+    planning = [r for r in rows if r.status == 'Planning']
+    got = [(r.approach, r.function, r.target_levels, r.use_case, r.required_vars)
+           for r in planning]
+    want = [
+        ('sales', 'Leasing', ('L4',), 'leasing-service', ('firstName', 'outreach_hook')),
+        ('podcast', 'Leasing', ('L4',), 'guest-invite', ('firstName', 'outreach_hook')),
+        ('mentorship', 'Leasing', ('L4',), 'advice', ('firstName', 'outreach_hook')),
+        ('content', 'Leasing', ('L4',), 'leasing-time', ('firstName',)),
+        ('sales', 'Leasing', ('L3',), 'slow-listing', ('firstName', 'listing_name')),
+        ('podcast', 'Leasing', ('L3',), 'guest-invite', ('firstName', 'outreach_hook')),
+        ('sales', 'Leasing', ('L2',), 'slow-listing', ('firstName', 'listing_name')),
+        ('content', 'Leasing', ('L2',), 'leasing-time', ('firstName',)),
+        ('sales', 'Leasing', ('L1',), 'follow-up-intro', ('firstName',)),
+        ('content', 'Leasing', ('L1',), 'leasing-time', ('firstName',)),
+    ]
+    check('the 10 Planning rows read from the new columns', got, want)
+    check('every Planning row agrees with its name (no name_mismatch)',
+          [r.name for r in planning if r.name_mismatch], [])
+    check('use_case equals the name last token (dispatch.use_case_token) on every Planning row',
+          all(r.use_case == r.name.rsplit('/', 1)[-1] for r in planning), True)
+    check('archived rows are exempt from the name check',
+          [r.name for r in rows if r.status == 'Archived' and r.name_mismatch], [])
+    li = next(r for r in rows if r.name == 'li/podcast/L4/Owner/no-note')
+    check("LinkedIn row whose Approach cell says 'li' keeps the name's lane",
+          (li.approach, li.use_case, li.campaign_id),
+          ('podcast', 'podcast', 'li-podcast-l4-owner-no-note'))
+
+
+def test_oct_tab_reordered_columns_still_parse() -> None:
+    """Columns are found by header: the live layout with its columns
+    reversed and its headers re-spelled reads to the same rows."""
+    grid = _oct_grid()
+    width = max(len(r) for r in grid)
+    padded = [r + [''] * (width - len(r)) for r in grid]
+    order = list(reversed(range(width)))
+    reordered = [[row[i] for i in order] for row in padded]
+    respell = {'copy-angle': 'Copy Angle', 'Approach': 'APPROACH', 'Department': ' department ',
+               'Smartlead id': 'smartlead_id', 'Employee_range': 'employee range'}
+    reordered[0] = [respell.get(h, h) for h in reordered[0]]
+    check_true('the reorder moved name off column A', reordered[0][0] != 'name')
+    check('reordered live layout reads the same rows', _oct_rows(reordered), _oct_rows(padded))
+
+
+def test_oct_tab_ops_l4_routes_to_every_l4_row() -> None:
+    """C-suite rows say Department Leasing, but all 38 L4 people in the test
+    accounts are filed under function Ops: an L4 row never filters on the
+    person's function (`models.ANY_FUNCTION_LEVELS`), so an Ops/L4 pick —
+    or any other department's L4 — routes to each of the four L4 rows."""
+    names = {'sales': 'sales/Leasing/L4/C-suite/11-250/leasing-service',
+             'podcast': 'podcast/Leasing/L4/C-suite/11-250/guest-invite',
+             'mentorship': 'mentorship/Leasing/L4/C-suite/11-250/advice',
+             'content': 'content/Leasing/L4/C-suite/11-250/leasing-time'}
+    for function in ('Ops', 'Maintenance'):
+        for lane, name in names.items():
+            pick = _pick(f'p-{function}-l4-{lane}', lane=lane, function=function, level='L4',
+                         persona='Owner', employee_range='11-50',
+                         sub_niches=('Third-party PM', 'Residential - Multifamily'))
+            routed, _stage = _oct_route(pick)
+            check(f'{function}/L4 {lane} routes to {name}',
+                  [r.campaign_ids for r in routed], [(_oct_id(name),)])
+    routed, _ = _oct_route(_pick('p-l4-sales-req', lane='sales', function='Ops', level='L4',
+                                 persona='Owner', employee_range='51-250', sub_niches=()))
+    check('the C-suite sales route requires outreach_hook (the existing hook gate holds it)',
+          routed[0].required_vars if routed else None, ('firstName', 'outreach_hook'))
+
+
+def test_oct_tab_persona_text_never_filters() -> None:
+    """The L2 rows' persona cell reads 'Leasing Manager'; the system's L2
+    persona token is 'Manager'. Persona is description only, so a
+    Leasing/L2 'Manager' pick routes to both L2 rows."""
+    for lane, name in (('sales', 'sales/Leasing/L2/Manager/11-250/slow-listing'),
+                       ('content', 'content/Leasing/L2/Manager/11-250/leasing-time')):
+        pick = _pick(f'p-l2-{lane}', lane=lane, function='Leasing', level='L2',
+                     persona='Manager', employee_range='11-50', sub_niches=('Third-party PM',))
+        routed, _ = _oct_route(pick)
+        check(f"Leasing/L2 'Manager' routes to {name} (persona cell 'Leasing Manager')",
+              [r.campaign_ids for r in routed], [(_oct_id(name),)])
+
+
+def test_oct_tab_l1_content_routes_to_the_l1_row() -> None:
+    """No more L1-content-folds-to-L2: an L1 content pick routes to the
+    real L1 content row, and an L1 sales pick to the L1 sales row."""
+    for lane, name in (('content', 'content/Leasing/L1/Agent/11-250/leasing-time'),
+                       ('sales', 'sales/Leasing/L1/Agent/11-250/follow-up-intro')):
+        pick = _pick(f'p-l1-{lane}', lane=lane, function='Leasing', level='L1', persona=None,
+                     employee_range='11-50', sub_niches=('Third-party PM',))
+        routed, _ = _oct_route(pick)
+        check(f'Leasing/L1 {lane} routes to {name}',
+              [r.campaign_ids for r in routed], [(_oct_id(name),)])
+
+
+def test_oct_tab_other_departments_below_l4_never_route() -> None:
+    """Below L4 the Department column filters: Ops/L3 and Maintenance/L2
+    people never reach the Leasing rows (`route:no_live_row`, and
+    `routable` is False, so fill stops them `fill:no_route` before they
+    can spend demand)."""
+    rows = _oct_rows()
+    for function, level, lane in (('Ops', 'L3', 'sales'), ('Ops', 'L3', 'podcast'),
+                                  ('Maintenance', 'L2', 'sales'),
+                                  ('Maintenance', 'L2', 'content'), ('Ops', 'L1', 'content')):
+        pick = _pick(f'p-{function}-{level}-{lane}', lane=lane, function=function, level=level,
+                     persona=None, employee_range='11-50', sub_niches=('Third-party PM',))
+        routed, stage = _oct_route(pick)
+        check(f'{function}/{level} {lane}: not routed', len(routed), 0)
+        check(f'{function}/{level} {lane}: route:no_live_row',
+              [st['reason'] for st in stage['stopped']], ['route:no_live_row'])
+        key = route.slice_key(pick)
+        check(f'{function}/{level} {lane}: not routable at fill time',
+              route.routable(rows, key, pick.sub_niches), False)
+
+
+def test_oct_tab_name_mismatch_never_routes() -> None:
+    """A Live row whose copy-angle disagrees with its name's last token (or
+    whose Approach disagrees with its first) carries `name_mismatch` and
+    routes nobody: a pick that fits it stops the declared
+    `route:row_name_mismatch`, with the row in the detail. Fill still
+    counts it routable (a fixable tab defect, like a blank id), so the stop
+    is loud at route, never a silent `fill:no_route`. Archived rows are
+    exempt."""
+    grid = _oct_grid()
+    header = grid[0]
+    ca_i, ap_i, st_i = header.index('copy-angle'), header.index('Approach'), header.index('Status')
+    by_name = {row[0]: row for row in grid[1:] if row}
+    by_name['content/Leasing/L2/Manager/11-250/leasing-time'][ca_i] = 'leasing-tips'
+    by_name['sales/Leasing/L1/Agent/11-250/follow-up-intro'][ap_i] = 'content'
+    by_name['sales/Leasing/L4/Owner/11-250/owner-report'][ap_i] = 'podcast'   # archived
+    rows = _oct_rows(grid)
+    named = {r.name: r for r in rows}
+
+    l2 = named['content/Leasing/L2/Manager/11-250/leasing-time']
+    check_in('copy-angle mismatch is recorded on the row', "copy-angle 'leasing-tips'",
+             l2.name_mismatch)
+    check_in('Approach mismatch is recorded on the row', "Approach 'content'",
+             named['sales/Leasing/L1/Agent/11-250/follow-up-intro'].name_mismatch)
+    check('archived row with a mismatch is exempt',
+          named['sales/Leasing/L4/Owner/11-250/owner-report'].name_mismatch, '')
+    check('the Status cell is untouched by the check (still Live)',
+          by_name['content/Leasing/L2/Manager/11-250/leasing-time'][st_i], 'Live')
+
+    pick = _pick('p-l2-content-mm', lane='content', function='Leasing', level='L2',
+                 persona='Manager', employee_range='11-50', sub_niches=('Third-party PM',))
+    stage = Ledger('planner', reasons.REASONS, reasons.FLAGS).stage('route')
+    routed, _ = route.route_picks([pick], rows, stage)
+    stops = stage.to_dict()['stopped']
+    check('mismatched row: nobody routed', len(routed), 0)
+    check('mismatched row: declared reason', [st['reason'] for st in stops],
+          ['route:row_name_mismatch'])
+    check_in('... the detail names the row', 'content/Leasing/L2/Manager/11-250/leasing-time',
+             stops[0]['detail'] if stops else '')
+    check_true('route:row_name_mismatch is in the closed vocabulary and ROUTE_PRECEDENCE',
+               'route:row_name_mismatch' in reasons.REASONS['route']
+               and 'route:row_name_mismatch' in reasons.ROUTE_PRECEDENCE)
+    check('fill still reads it routable (so the stop is loud at route)',
+          route.routable(rows, route.slice_key(pick), pick.sub_niches), True)
+
+    sales_pick = _pick('p-l2-sales-ok', lane='sales', function='Leasing', level='L2',
+                       persona='Manager', employee_range='11-50', sub_niches=('Third-party PM',))
+    stage = Ledger('planner', reasons.REASONS, reasons.FLAGS).stage('route')
+    routed, _ = route.route_picks([sales_pick], rows, stage)
+    check('a consistent sibling row still routes',
+          [r.use_cases for r in routed], [('slow-listing',)])
 
 
 def run_all() -> int:

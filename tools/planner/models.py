@@ -115,13 +115,27 @@ BENCH_MAX_AGE_DAYS = 30                              # decisions.md: re-verify a
 CATCH_ALL_PER_ACCOUNT = 1                            # decisions.md: one per account per cycle
 EXPECTED_EMAILABLE_PER_ACCOUNT = 2.6                 # 04-decision-layer.md node 1, reporting only
 
+# The lanes each level can be filled into, in fill-preference order
+# (`fill.choose_slice` takes the first one with demand, a routable row and
+# no slice collision at the account). Luka's 2026-09-30 plan: C-suite gets
+# all four lanes, the leasing head sales + podcast, managers and agents
+# sales + content. Per-level percentages are NOT modelled here: the
+# planner sheet's per-lane P numbers decide volume.
 LANE_FOR_LEVEL = {
-    'L4': ('podcast', 'mentorship'),
-    'L3': ('sales', 'podcast', 'mentorship'),
+    'L4': ('sales', 'podcast', 'mentorship', 'content'),
+    'L3': ('sales', 'podcast'),
     'L2': ('sales', 'content'),
-    'L1': ('content',),
+    'L1': ('sales', 'content'),
 }
 
+# Levels whose rows never filter on the person's function (Luka,
+# 2026-09-30: "C-suite, including COOs" — our data files executives under
+# function Ops while the C-suite rows say Department Leasing). On an L4 row
+# the Department describes what the campaign is about, not who receives it.
+ANY_FUNCTION_LEVELS = ('L4',)
+
+# Persona is REPORTING ONLY since 2026-10-04: the Campaigns tab's persona
+# column is a description and never filters routing (`route._row_applies`).
 PERSONA_FOR_LEVEL = {'L4': 'Owner', 'L3': 'Department Head', 'L2': 'Manager', 'L1': None}
 PERSONA_OVERRIDE = {('L2', 'Maintenance'): 'Supervisor'}
 
@@ -129,7 +143,8 @@ PERSONA_OVERRIDE = {('L2', 'Maintenance'): 'Supervisor'}
 def persona_for(level: str | None, function: str | None) -> str | None:
     """`PERSONA_OVERRIDE` first (a specific function at a level beats the
     level's default persona — the Maintenance L2 Supervisor case), then
-    `PERSONA_FOR_LEVEL`, else `None`."""
+    `PERSONA_FOR_LEVEL`, else `None`. Carried on a pick for reports only;
+    routing never compares it."""
     if level is None:
         return None
     override = PERSONA_OVERRIDE.get((level, function))
@@ -211,13 +226,21 @@ class CampaignRow:
     channel: str = 'Email'                       # `channel` column, verbatim
     variant: str | None = None                    # 'note' / 'no-note', LinkedIn rows only
     target_levels: tuple[str, ...] = ()           # `target_level` column, comma-split
-    personas: tuple[str, ...] = ()                # `persona` column, comma-split
+    personas: tuple[str, ...] = ()                # `persona` column, comma-split (description only)
     status_raw: str = ''                          # the `Status` cell as typed, for reports
+    # Why this row's NAME disagrees with its `Approach` / `copy-angle`
+    # columns ('' when they agree). Set by `sheet.read_campaigns` on Live
+    # and Planning email rows only. A row with a mismatch never routes
+    # (`route:row_name_mismatch`): dispatch's re-touch memory and the copy
+    # doc both key on the name, so a name that says one thing while the
+    # columns say another would route people under the wrong use case.
+    name_mismatch: str = ''
 
     @property
     def live(self) -> bool:
-        """Routable. Derived from `status`, never stored — only a Live row
-        routes; Planning and Archived never do."""
+        """Status is Live. Derived from `status`, never stored — Planning and
+        Archived never route. A Live row with a `name_mismatch` is still
+        `live` (the tab says so) but routes nobody."""
         return self.status == STATUS_LIVE
 
     @property

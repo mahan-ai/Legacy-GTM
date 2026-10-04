@@ -76,13 +76,11 @@ next:
   verified email at all. Distinct-slice collision (`fill:slice_taken`)
   stays SHARED across channels: one podcast person per account, whatever
   the channel.
-- **The gotcha: a LinkedIn row's use case comes from the `use-case`
-  column — the ONE place that column is authoritative.** Every email
-  row's use case is still the LAST TOKEN of the campaign name, exactly as
-  before; only a LinkedIn row (`channel == 'LinkedIn'`, or a name starting
-  `li/`) reads its use case from `use-case`, falling back to its own
-  variant token (`'note'`/`'no-note'`) only when that cell is blank or
-  `'-'`. A LinkedIn campaign's id comes from the `LinkedIn id` column (the
+- **A LinkedIn row's use case comes from the `copy-angle` column** (named
+  `use-case` until 2026-10-04), falling back to its own variant token
+  (`'note'`/`'no-note'`) only when that cell is blank or `'-'`. (Email
+  rows read `copy-angle` too since 2026-10-04, guarded by the name check
+  below.) A LinkedIn campaign's id comes from the `LinkedIn id` column (the
   LinkedIn engine's campaign id) regardless of `SENDING_PROVIDER`, which
   selects the EMAIL provider only.
 - **Live dry-run evidence** (`tools/planner/runs/2026-09-17-wpl2-linkedin-dry.json`,
@@ -95,6 +93,55 @@ next:
   `route:no_live_row` (mostly sales-lane picks — both LinkedIn sales rows
   are `live=FALSE` per the 18:18 amendment), 4 stop `route:channel_mismatch`.
   Zero routed is the CORRECT outcome of this run, not a defect.
+
+**2026-10-04, the redesigned Campaigns tab.** Luka added `Approach`,
+`Offer` and `Department`, renamed `use-case` to `copy-angle`, and planned
+10 new email campaigns (Leasing + C-suite only, decisions.md 2026-09-30).
+The load-bearing facts:
+
+- **The columns are the source of truth; the name is a label that must
+  agree.** An email row's lane is `Approach`, its use case `copy-angle`,
+  its function `Department` (a blank or `-` cell falls back to the name).
+  Dispatch's re-touch memory (`dispatch.use_case_token`, the name's LAST
+  token) and the copy doc still join on the NAME, so a Live/Planning email
+  row whose `Approach` differs from the name's first token, or whose
+  `copy-angle` differs from its last, carries `CampaignRow.name_mismatch`
+  and routes nobody: `route:row_name_mismatch` (detail names the row), and
+  the plan report lists every such row under `campaign_rows_name_mismatch`
+  even when no pick reached it. Archived rows are exempt (the old ones say
+  `11-250/owner-reporting` or `-`). `route.routable` counts a mismatched
+  row as routable (like a blank id), so the stop is loud at route, never a
+  silent `fill:no_route`.
+- **C-suite rows match executives in ANY department**
+  (`models.ANY_FUNCTION_LEVELS = ('L4',)`). Our data files every
+  executive under function Ops while the four L4 rows say Department
+  Leasing; on an L4 row the Department says what the campaign is about,
+  not who receives it. L3/L2/L1 rows still filter on Department, so
+  Ops/Maintenance people below L4 have no row and stop `fill:no_route`.
+- **Persona is description only.** `route._row_applies` filters on Status
+  Live, approach, level, function (below L4), size; sub-niche and channel
+  are checked in `matching_rows`. The persona column ("Owner, CEO, COO,
+  CFO, President", "Leasing Manager") is never compared.
+- **Lanes per level** (`models.LANE_FOR_LEVEL`, fill order): L4 sales,
+  podcast, mentorship, content · L3 sales, podcast · L2 sales, content · L1
+  sales, content. The L1-content-folds-to-L2 rule is gone (`route.
+  slice_key`); there is a real L1 content row. Per-level percentages are
+  not modelled: the planner sheet's per-lane P decides volume.
+- **Hooks are unchanged.** Node 6 still holds podcast/mentorship picks
+  only (`research.RESEARCH_LANES`). The C-suite sales row requires
+  `outreach_hook`; the planner does not hold or stamp those picks, so
+  dispatch's required-variable check is the gate that holds them until an
+  opener process for sales exists (Luka has not defined one).
+- **Live evidence** (read-only, 2026-10-04): the live tab parses 10
+  Planning + 35 Archived email + 8 Archived LinkedIn rows, no mismatches;
+  every Planning row's `Smartlead id` is still blank. An in-memory what-if
+  on the pinned cohort for 2026-10-02 (Planning rows flipped Live in
+  memory, placeholder ids) routed 43: C-suite podcast 18, C-suite sales 5,
+  L3 sales 7, L3 podcast 2, L2 sales 5, L1 sales 6. 168 Ops/Maintenance
+  people below L4 stop `fill:no_route` (correct), and 9 C-suite people
+  whose slice on record from earlier plans says `mentorship` stop
+  `fill:no_lane_demand` (no mentorship P that day). With the real blank
+  ids all 43 stop `route:no_campaign_id`.
 
 ## The nodes
 
@@ -131,9 +178,13 @@ python3 -m tools.planner.test_planner                        # every suite, no n
 
 **Test modules** (all green as of 2026-10-04, run via `python3 -m
 tools.planner.test_planner`, no network): `test_sheet_writeback.py` 47,
-`test_accounts_fill.py` 42, `test_route_run.py` 25, `test_loop.py` 25, plus
+`test_accounts_fill.py` 43, `test_route_run.py` 32, `test_loop.py` 25, plus
 1 canonical-fixture route/research check in `test_planner.py` itself (the
-umbrella runner, not a separate suite). 140 test functions total.
+umbrella runner, not a separate suite). 148 test functions total.
+`fixtures/campaigns_oct_2026/campaigns_tab.json` is a verbatim read-only
+snapshot of the live tab (2026-10-04); it lives in its own directory so
+`FixtureSheet.from_dir(fixtures/)` never sees two files naming the same
+range.
 
 `plan` writes `tools/planner/runs/<date>-plan.json` and
 `tools/planner/runs/<date>-routing.json`; `writeback` reads a persisted
@@ -281,7 +332,7 @@ Gotchas that are not obvious:
 | `demand` | `demand:no_demand` · `demand:lane_dropped` · `demand:unknown_lane` · `demand:no_day_column` |
 | `accounts` | `accounts:not_available` · `accounts:no_domain` · `accounts:over_batch` · `accounts:cohort_unavailable` · `accounts:no_routable_row` |
 | `fill` | `fill:person_suppressed` · `fill:no_slice` · `fill:lane_mismatch` · `fill:no_email` · `fill:not_verified` · `fill:no_linkedin_url` · `fill:channel_busy` · `fill:slice_taken` · `fill:account_cap` · `fill:catch_all_cap` · `fill:bench_stale` · `fill:no_lane_demand` (this IS `FILL_PRECEDENCE`'s order, not an alphabetised list) |
-| `route` | `route:no_live_row` · `route:channel_mismatch` · `route:sub_niche_excluded` · `route:no_campaign_id` · `route:exhausted_use_cases` (this IS `ROUTE_PRECEDENCE`'s order) |
+| `route` | `route:no_live_row` · `route:channel_mismatch` · `route:row_name_mismatch` · `route:sub_niche_excluded` · `route:no_campaign_id` · `route:exhausted_use_cases` (this IS `ROUTE_PRECEDENCE`'s order) |
 | `research` | `research:hook_pending` · `research:hook_rejected` |
 | `writeback` | `writeback:no_day_column` · `writeback:no_lane_row` · `writeback:nothing_executed` · `writeback:already_written` · `writeback:ambiguous_lane` · `writeback:sheet_error` |
 | `sweep` | `sweep:not_dispatched` · `sweep:no_company` · `sweep:already_in_sequence` · `sweep:failed` |
@@ -331,18 +382,17 @@ exactly one bucket.
   account ranked where it did. `pick_cohort` never re-ranks (a cohort is
   exact) but still computes and records `fillable` on each pick for the
   same reason.
-- **The Campaigns tab's four podcast and four mentorship L4 rows carry no
-  function token** (`podcast/L4/Owner/11-250/podcast` is five tokens, not
-  six) — `function` is `None` on those rows, and `None` means WILDCARD to
-  the router, never "unknown." Routing matches on the person's FIELDS
-  (level, persona, size, approach), not on a string prefix, precisely so a
-  function-less row can still match every function.
-- **Use-case is the LAST TOKEN of the campaign name, never the `use-case`
-  column** (email rows). That column reads `11-250/owner-reporting` on the
-  old sales rows and `-` for the personalised lanes — neither is what
-  `tools.ingest.dispatch.use_case_token()` produces from an enrollment's
-  `campaign_name`, which is the only thing the re-entry check can compare
-  against.
+- **A row's function is its `Department` column**; blank means WILDCARD
+  (and a five-token name like `podcast/L4/Owner/11-250/podcast` has no
+  function segment to fall back to). Routing matches on the person's
+  FIELDS (level, function, size, approach), never on a name prefix. An L4
+  person is never filtered on function at all (see the 2026-10-04 block).
+- **Use case is the `copy-angle` column, and it must equal the name's last
+  token** on every Live/Planning email row, because
+  `tools.ingest.dispatch.use_case_token()` reads an enrollment's
+  `campaign_name` and the re-entry check can only compare against that. A
+  disagreement is `route:row_name_mismatch`, never a silent pick of one or
+  the other.
 - **`fill.tried_use_cases` ignores any enrollment whose `outcome` is
   `Never sent`** (`account_state.NEVER_SENT_OUTCOME`, matching the same
   exception `account_state.account_view` already carries). A push that
@@ -350,11 +400,11 @@ exactly one bucket.
   lead must not count as "already tried this use case", the exact
   cohort-repair incident from 2026-09-15/16 (55 dead Instantly
   enrollments). Every OTHER enrollment, including `Paused`, still counts.
-- **Persona comes from the `persona` column, which disagrees with the name
-  on the Maintenance L2 rows.** The name says `Coordinator`; the column
-  says `Supervisor` (and `C-suite` vs `Owner` on the 2026-09-30 L4 rows).
-  The column always wins — `read_campaigns` never parses persona out of
-  the name.
+- **Persona is never a routing filter** (2026-10-04). The column is a
+  human description (`Owner, CEO, COO, CFO, President`; `Leasing
+  Manager`) and the name's persona segment (`C-suite`, `Head`) is a label;
+  neither is compared against the pick. `PersonPick.persona` and
+  `SliceKey.persona` exist for reports only.
 - **Every Campaigns-tab column is found by HEADER, never by position**
   (2026-09-30, after Luka inserted `Status` at column B and every column
   from B to J shifted right). `sheet.campaign_columns` matches the header
@@ -363,7 +413,11 @@ exactly one bucket.
   a required header that is missing or repeated raises `SheetError`
   naming it. So the next human column move either keeps working or stops
   the run loudly — it can never silently route off the wrong column.
-  `CAMPAIGNS_RANGE` is `Campaigns!A1:Z500` (57 rows x 14 columns today).
+  Required headers (2026-10-04): name, Status, Approach, copy-angle,
+  Department, niche, sub-niche, target_level, persona, Employee_range,
+  required vars, channel, LinkedIn id, plus the provider's id column.
+  `Offer` and `seat` are not read. `CAMPAIGNS_RANGE` is `Campaigns!A1:Z500`
+  (54 rows x 17 columns today).
 - **The campaign-id column is provider-selected.** `sheet.read_campaigns`
   reads `Instantly id` under `SENDING_PROVIDER=instantly` and `Smartlead
   id` under `smartlead` (`sheet.EMAIL_ID_HEADERS`); `provider=None` (the
@@ -399,10 +453,11 @@ exactly one bucket.
   the normalised value, `status_raw` the cell as typed (so a report can
   show an unrecognised value), and `CampaignRow.live` is derived from
   `status` — every existing `row.live` caller kept working. **As of
-  2026-09-30 no row is Live**: all 37 old email rows and all 8 LinkedIn
-  rows are Archived, and the 10 new email rows (sheet rows 48-57) are
-  Planning, so nothing routes until someone flips a row to `Live`. Don't
-  "fix" that by loosening the filter; fix the tab.
+  2026-10-04 no row is Live**: the 10 new email rows (now sheet rows 2-11)
+  are Planning with blank `Smartlead id`s, and all 35 old email rows and 8
+  LinkedIn rows are Archived, so nothing routes until someone flips a row
+  to `Live` (and its id is filled). Don't "fix" that by loosening the
+  filter; fix the tab.
 - **The planner writes `routing.json` but does NOT put anyone in the
   Campaign queue.** `tools.ingest.dispatch.execute` pushes whoever is
   already in the queue, using the routed segment `routing.json` hands it —
