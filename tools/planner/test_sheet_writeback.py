@@ -20,7 +20,8 @@ import tempfile
 from datetime import date
 
 from .models import (
-    Demand, PersonPick, active_from, lane_key, parse_slice, parse_status, persona_for,
+    Demand, PersonPick, SHEET_CHANNEL_ROWS, SHEET_LANE_ROWS, active_from, lane_key,
+    parse_slice, parse_status, persona_for,
 )
 from .reasons import FILL_PRECEDENCE, FLAGS, PLANNER_STAGES, REASONS, ROUTE_PRECEDENCE
 from .sheet import (
@@ -688,7 +689,9 @@ def test_write_executed_five_outcomes() -> None:
         def update(self, a1, values):
             raise SheetError('boom: the sheet rejected the write')
 
-    broken = _RaisingSheet({})
+    # The month tab is served, so the pre-write re-read finds 'Sales' and
+    # the failure really comes from update().
+    broken = _RaisingSheet(_load('sheet_sep_2026.json'))
     r5 = write_executed(broken, _DAY, [fresh], {lane_key('Email', 'sales'): 8}, apply=True, force=False)[0]
     check("SheetError -> writeback:sheet_error", r5['stop'], 'writeback:sheet_error')
     check("sheet_error never marks written", r5['written'], False)
@@ -700,14 +703,16 @@ def test_write_executed_linkedin_own_cell_never_the_email_row() -> None:
     — a LinkedIn podcast Demand (row 12) and an email Podcast Demand
     (row 3) share the bare lane 'podcast' but must write to two entirely
     different cells, and neither one's count leaks into the other's."""
-    fixture = FixtureSheet({})
+    fixture = FixtureSheet(_load('sheet_sep_2026.json'))
     email_podcast = Demand(lane='podcast', label='Podcast', planned=100, executed=0,
                            row=3, p_col='AF', e_col='AG', channel='Email')
     li_podcast = Demand(lane='podcast', label='Podcast LinkedIn', planned=20, executed=0,
                         row=12, p_col='AF', e_col='AG', channel='LinkedIn')
     executed = {lane_key('LinkedIn', 'podcast'): 7}
 
-    results = write_executed(fixture, _DAY, [email_podcast, li_podcast], executed,
+    # Sep 16 is the day whose E column is AG on the fixture's header (the
+    # write re-reads the tab and resolves the column from it).
+    results = write_executed(fixture, _DAY16, [email_podcast, li_podcast], executed,
                              apply=True, force=False)
     by_label = {r['label']: r for r in results}
 
@@ -719,7 +724,141 @@ def test_write_executed_linkedin_own_cell_never_the_email_row() -> None:
 
     written_cells = {a1: values[0][0] for a1, values in fixture.writes}
     check("exactly one write happened, into row 12's own cell",
-          written_cells, {f"'{month_tab(_DAY)}'!AG12": 7})
+          written_cells, {f"'{month_tab(_DAY16)}'!AG12": 7})
+
+
+_MONTH_RANGE = "'Sep 2026'!A1:BM20"
+_DAY16 = date(2026, 9, 16)
+_LANE_KEY_BY_LABEL = {label: lane_key(SHEET_CHANNEL_ROWS.get(label, 'Email'), lane)
+                      for label, lane in SHEET_LANE_ROWS.items() if lane}
+
+
+def _sorted_month_tab(rename: dict | None = None) -> list[list]:
+    """The fixture month tab with its lane rows sorted A-Z by column A (a
+    human sorting the tab), optionally relabelling some rows."""
+    rows = copy.deepcopy(_load('sheet_sep_2026.json')[_MONTH_RANGE])
+    body = sorted(rows[2:], key=lambda r: (r[0] if r else ''))
+    for r in body:
+        if r and r[0] in (rename or {}):
+            r[0] = rename[r[0]]
+    return rows[:2] + body
+
+
+def _written_by_label(fixture: FixtureSheet, grid: list[list]) -> dict:
+    """`{label at the written row: value}` for every write — which lane's
+    row each number actually landed on."""
+    out = {}
+    for a1, values in fixture.writes:
+        row_number = int(''.join(ch for ch in a1.split('!')[1] if ch.isdigit()))
+        out[(grid[row_number - 1] or [''])[0]] = values[0][0]
+    return out
+
+
+def test_write_executed_follows_lane_rows_after_a_sort() -> None:
+    """2026-10-04: the tab is sorted between `read_demand` and
+    `write_executed`. Each E must land on its own lane's row (found by the
+    column-A label in a fresh read), never on the row number read at the
+    start — and Email 'Podcast' and 'Podcast LinkedIn' stay apart."""
+    fixture = FixtureSheet(_load('sheet_sep_2026.json'))
+    demands, _stops = read_demand(fixture, _DAY16)
+    executed = {_LANE_KEY_BY_LABEL[d.label]: i + 1 for i, d in enumerate(demands)}
+
+    sorted_grid = _sorted_month_tab()
+    fixture.ranges[_MONTH_RANGE] = sorted_grid          # the human sorts the tab
+    results = write_executed(fixture, _DAY16, demands, executed, apply=True, force=False)
+
+    check("every lane wrote, none stopped", [r['stop'] for r in results], [None] * len(demands))
+    landed = _written_by_label(fixture, sorted_grid)
+    check("each count landed on the row carrying its own label",
+          landed, {d.label: executed[_LANE_KEY_BY_LABEL[d.label]] for d in demands})
+    check("Email Podcast and Podcast LinkedIn kept apart",
+          (landed.get('Podcast'), landed.get('Podcast LinkedIn')),
+          (executed[lane_key('Email', 'podcast')], executed[lane_key('LinkedIn', 'podcast')]))
+    moved = {d.label: (d.row, int(r['cell'][2:])) for d, r in zip(demands, results)}
+    check_true("the sort really moved rows (Podcast was row 3 at read time)",
+               moved['Podcast'][0] != moved['Podcast'][1], moved)
+    check("every write is in the day's E column, AG",
+          {a1.split('!')[1][:2] for a1, _v in fixture.writes}, {'AG'})
+
+
+def test_write_executed_missing_or_duplicated_label_writes_nothing() -> None:
+    """A lane label that is gone at write time stops `writeback:no_lane_row`
+    (detail `row_moved_not_found`); one on two rows stops
+    `writeback:ambiguous_lane` (detail `row_ambiguous`). Neither writes;
+    every other lane still does."""
+    fixture = FixtureSheet(_load('sheet_sep_2026.json'))
+    demands, _stops = read_demand(fixture, _DAY16)
+    executed = {_LANE_KEY_BY_LABEL[d.label]: 5 for d in demands}
+
+    gone = _sorted_month_tab(rename={'Podcast': 'Podcasts'})
+    fixture.ranges[_MONTH_RANGE] = gone
+    by_label = {r['label']: r for r in
+                write_executed(fixture, _DAY16, demands, executed, apply=True, force=False)}
+    check("missing label -> writeback:no_lane_row", by_label['Podcast']['stop'],
+          'writeback:no_lane_row')
+    check_true("...detail declares row_moved_not_found",
+               by_label['Podcast'].get('detail', '').startswith('row_moved_not_found'),
+               by_label['Podcast'].get('detail'))
+    check("...not written", by_label['Podcast']['written'], False)
+    check("...and nothing landed on the renamed row",
+          'Podcasts' in _written_by_label(fixture, gone), False)
+    check("the other lanes still wrote", sorted(l for l, r in by_label.items() if r['written']),
+          sorted(d.label for d in demands if d.label != 'Podcast'))
+
+    fixture = FixtureSheet(_load('sheet_sep_2026.json'))
+    dup = _sorted_month_tab(rename={'Sales LinkedIn': 'Podcast LinkedIn'})
+    fixture.ranges[_MONTH_RANGE] = dup
+    by_label = {r['label']: r for r in
+                write_executed(fixture, _DAY16, demands, executed, apply=True, force=False)}
+    check("label on two rows -> writeback:ambiguous_lane", by_label['Podcast LinkedIn']['stop'],
+          'writeback:ambiguous_lane')
+    check_true("...detail declares row_ambiguous",
+               by_label['Podcast LinkedIn'].get('detail', '').startswith('row_ambiguous'),
+               by_label['Podcast LinkedIn'].get('detail'))
+    check("...nothing written to either Podcast LinkedIn row",
+          [label for label in _written_by_label(fixture, dup) if label == 'Podcast LinkedIn'],
+          [])
+    check("both codes are in the closed writeback vocabulary",
+          {'writeback:no_lane_row', 'writeback:ambiguous_lane'} <= REASONS['writeback'], True)
+
+
+def test_writeback_sorted_mid_run_balances() -> None:
+    """End to end through `run.writeback`: the tab is sorted (and 'Sales'
+    renamed) after its demand read. Podcast's E lands on Podcast's new row;
+    Sales stops with a declared code; the ledger still balances."""
+    class _SortedAfterFirstRead(FixtureSheet):
+        def get(self, a1):
+            rows = super().get(a1)
+            if a1 == _MONTH_RANGE:
+                self.ranges[a1] = _sorted_month_tab(rename={'Sales': 'Sales (old)'})
+            return rows
+
+    ranges = dict(_load('sheet_sep_2026.json'))
+    ranges.update(_load('campaigns_tab.json'))
+    sheet = _SortedAfterFirstRead(ranges)
+    dispatch_report = {
+        'report': {'pushed': 3},
+        'stages': [
+            {'name': 'dispatch', 'arrived': 5, 'passed': 5, 'stopped': []},
+            {'name': 'route', 'arrived': 5, 'passed': 4, 'stopped': [
+                {'id': 'person-p4', 'reason': 'route:campaign_failed_preflight', 'detail': ''}]},
+            {'name': 'preflight', 'arrived': 4, 'passed': 3, 'stopped': [
+                {'id': 'person-p5', 'reason': 'preflight:not_verified', 'detail': ''}]},
+            {'name': 'push', 'arrived': 3, 'passed': 3, 'stopped': []},
+        ],
+    }
+    report = run_mod.writeback(attio=_RecordingAttio(), sheet=sheet,
+                               dispatch_report=dispatch_report, plan_doc=_plan_doc(),
+                               today=_DAY, apply=True, write_run_report=False)
+    check("balanced", report.get('balanced'), True)
+    wb = next(st for st in report['stages'] if st['name'] == 'writeback')
+    check("Sales (renamed at write time) stops writeback:no_lane_row",
+          [(st['id'], st['reason']) for st in wb['stopped']
+           if st['reason'] == 'writeback:no_lane_row' and st['id'] == 'lane:Sales'],
+          [('lane:Sales', 'writeback:no_lane_row')])
+    sorted_grid = sheet.ranges[_MONTH_RANGE]
+    check("Podcast's 1 landed on Podcast's sorted row, nothing on 'Sales (old)'",
+          _written_by_label(sheet, sorted_grid), {'Podcast': 1})
 
 
 def test_gsheets_cli_dry_run_raises() -> None:
@@ -1172,6 +1311,8 @@ TESTS = (
     test_writeback_went_unaffected_by_provider_label,
     test_write_executed_five_outcomes,
     test_write_executed_linkedin_own_cell_never_the_email_row,
+    test_write_executed_follows_lane_rows_after_a_sort,
+    test_write_executed_missing_or_duplicated_label_writes_nothing,
     test_gsheets_cli_dry_run_raises,
     test_fixture_sheet_unknown_range_raises,
     test_went_ids_subtraction, test_went_ids_push_passed_zero_forces_empty,
@@ -1183,6 +1324,7 @@ TESTS = (
     test_writeback_three_pushed_ids_exact_e_and_sweep,
     test_writeback_adapter_label_derives_from_planner_run,
     test_planner_package_exposes_writeback, test_planner_writeback_adapter_calls_nothing_live,
+    test_writeback_sorted_mid_run_balances,
 )
 
 

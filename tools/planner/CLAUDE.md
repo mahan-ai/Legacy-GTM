@@ -129,16 +129,21 @@ python3 -m tools.planner loop --cohort tools/planner/runs/<date>-cohort.txt --la
 python3 -m tools.planner.test_planner                        # every suite, no network
 ```
 
-**Test modules** (all green as of 2026-09-30, run via `python3 -m
-tools.planner.test_planner`, no network): `test_sheet_writeback.py` 44,
+**Test modules** (all green as of 2026-10-04, run via `python3 -m
+tools.planner.test_planner`, no network): `test_sheet_writeback.py` 47,
 `test_accounts_fill.py` 42, `test_route_run.py` 25, `test_loop.py` 25, plus
 1 canonical-fixture route/research check in `test_planner.py` itself (the
-umbrella runner, not a separate suite). 137 test functions total.
+umbrella runner, not a separate suite). 140 test functions total.
 
 `plan` writes `tools/planner/runs/<date>-plan.json` and
 `tools/planner/runs/<date>-routing.json`; `writeback` reads a persisted
 dispatch report (`tools.ingest.report.build_report`'s shape) plus the plan
-doc it was run against.
+doc it was run against. Each lane's E goes to the row whose column-A label
+matches in a fresh read of the month tab taken right before that write
+(`sheet.locate_e_cell`, E column re-resolved from the fresh header), never
+the row `read_demand` saw; a label that is gone or on two rows writes
+nothing and stops `writeback:no_lane_row` / `writeback:ambiguous_lane`
+(detail `row_moved_not_found` / `row_ambiguous`).
 
 ## `loop` — the daily driver
 

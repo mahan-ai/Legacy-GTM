@@ -40,6 +40,15 @@ class SheetError(RuntimeError):
     non-zero `gsheets` exit, or a caller refusing to write in dry-run."""
 
 
+class LaneRowError(SheetError):
+    """`locate_e_cell` could not name exactly one row (or the day's E
+    column) to write to. `reason` is the closed `writeback:*` code."""
+
+    def __init__(self, reason: str, detail: str) -> None:
+        super().__init__(detail)
+        self.reason = reason
+
+
 # ------------------------------------------------------------------- clients
 
 class GsheetsCLI:
@@ -174,6 +183,12 @@ def day_columns(header: list[str], day: date) -> tuple[str, str] | None:
     return None
 
 
+def _label(row) -> str:
+    """Column A of a month-tab row, exactly as `read_demand` reads it — the
+    lane row's identity."""
+    return (row[0] if row else '') or ''
+
+
 def _parse_int(value) -> int | None:
     text = str(value).strip() if value is not None else ''
     if not text:
@@ -209,7 +224,7 @@ def read_demand(client, day: date) -> tuple[list[Demand], list[tuple[str, str]]]
     if cols is None:
         stops: list[tuple[str, str]] = []
         for row in lane_rows:
-            label = (row[0] if row else '') or ''
+            label = _label(row)
             if not label or label in IGNORED_SHEET_ROWS:
                 continue
             stops.append((label, 'demand:no_day_column'))
@@ -222,7 +237,7 @@ def read_demand(client, day: date) -> tuple[list[Demand], list[tuple[str, str]]]
     stops = []
     for offset, row in enumerate(lane_rows):
         sheet_row = offset + 3  # rows 1-2 are headers; lane rows start at row 3
-        label = (row[0] if row else '') or ''
+        label = _label(row)
         if not label or label in IGNORED_SHEET_ROWS:
             continue
         if label not in SHEET_LANE_ROWS:
@@ -411,23 +426,56 @@ def read_campaigns(client, *, provider: str | None = None) -> list[CampaignRow]:
 
 # -------------------------------------------------------------------- writer
 
+def locate_e_cell(client, day: date, label: str) -> str:
+    """`'AE7'`: the day's E cell in THE row whose column-A label is `label`,
+    from a fresh read of the month tab — never the row `read_demand` saw at
+    the start of the run, because a human may have sorted the tab since.
+    The E column is re-resolved from the fresh header too.
+
+    Raises `LaneRowError`: `writeback:no_lane_row` when no row carries the
+    label, `writeback:ambiguous_lane` when two do, `writeback:no_day_column`
+    when the day's column is gone."""
+    rows = client.get(DEMAND_RANGE_FMT.format(tab=month_tab(day)))
+    cols = day_columns(rows[0] if rows else [], day)
+    if cols is None:
+        raise LaneRowError('writeback:no_day_column',
+                           f'no {day:%b %d} column in the header at write time')
+    hits = [n for n, row in enumerate(rows[2:], start=3) if _label(row) == label]
+    if not hits:
+        raise LaneRowError('writeback:no_lane_row',
+                           f'row_moved_not_found: no row labelled {label!r} at write time')
+    if len(hits) > 1:
+        raise LaneRowError('writeback:ambiguous_lane',
+                           f'row_ambiguous: rows {", ".join(map(str, hits))} are all '
+                           f'labelled {label!r} at write time')
+    return f'{cols[1]}{hits[0]}'
+
+
 def write_executed(client, day: date, demands: list[Demand], executed: dict[str, int],
                    *, apply: bool, force: bool) -> list[dict]:
-    """One `update()` per lane, cell `f'{d.e_col}{d.row}'` on the month tab.
+    """One `update()` per lane, into that lane's E cell on the month tab.
+
+    **Every write re-reads the tab first** (`locate_e_cell`, 2026-10-04) and
+    writes to the row whose column-A label is `d.label`, in the E column the
+    fresh header names — never `d.row`/`d.e_col` from `read_demand`, because
+    a human may have sorted the tab in between. A label that is gone or on
+    two rows writes nothing and stops `writeback:no_lane_row` /
+    `writeback:ambiguous_lane`, with a `row_moved_not_found` /
+    `row_ambiguous` detail. `cell` in the result is the cell actually
+    targeted.
 
     `apply=False` computes everything and writes nothing (`written` stays
-    `False` on every row) — the dry-run default the whole repo obeys. The
-    caller (not this function) is what turns "previous non-empty and force"
-    into a `writeback:overwrote` ledger flag, since it already holds both
-    `d.executed` and `force`.
+    `False` on every row, and nothing is re-read) — the dry-run default the
+    whole repo obeys. The caller (not this function) is what turns
+    "previous non-empty and force" into a `writeback:overwrote` ledger
+    flag, since it already holds both `d.executed` and `force`.
 
     `executed` is keyed by `models.lane_key(d.channel, d.lane)`, never a
-    bare lane — a LinkedIn Demand's E cell (rows 12-15) is looked up and
-    written independently of the email Demand sharing the same lane name,
-    so a LinkedIn podcast count never lands in the email Podcast row or
-    vice versa. Every other part of this function is unchanged: each
-    Demand already carries its own row/E-column, so the LinkedIn block's
-    cells write themselves once the lookup key is right.
+    bare lane — a LinkedIn Demand's E cell is looked up and written
+    independently of the email Demand sharing the same lane name, so a
+    LinkedIn podcast count never lands in the email Podcast row or vice
+    versa; the row lookup is by the full label ('Podcast' vs 'Podcast
+    LinkedIn'), which keeps them apart after a sort too.
     """
     tab = month_tab(day)
     results = []
@@ -445,8 +493,11 @@ def write_executed(client, day: date, demands: list[Demand], executed: dict[str,
         written = False
         if stop is None and apply:
             try:
+                cell = locate_e_cell(client, day, d.label)
                 client.update(f"'{tab}'!{cell}", [[value]])
                 written = True
+            except LaneRowError as e:
+                stop, detail = e.reason, str(e)
             except SheetError as e:
                 stop = 'writeback:sheet_error'
                 detail = str(e)[:160]

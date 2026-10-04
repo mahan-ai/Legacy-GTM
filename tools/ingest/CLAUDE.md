@@ -166,8 +166,13 @@ Luka replaced the TRUE/FALSE `live` column with `Status` on 2026-09-30
   equal (`Smartlead id` = `smartlead_id`). A missing required header (for
   reconcile: `name`, `Status`, `required vars`, `channel`, and the run's id
   column) raises `TabHeaderError` before any row is read; a known header
-  appearing twice raises too. The id write-back letter comes from the same
-  header, so no write can land in Status because a column moved. The tab
+  appearing twice raises too. Each id write-back re-reads the tab right
+  before writing and targets the one non-Archived row with the exact `name`,
+  in the id column that fresh header names, never the row number or letter
+  read at the start of the run (a human may sort the tab in between); a
+  name that is gone or on two rows writes nothing and stops
+  `apply:row_moved_not_found` / `apply:row_ambiguous`, with the campaign id
+  in the detail and in the report's `ids_not_written` to paste by hand. The tab
   moved twice on 2026-09-30 alone (`Status` at B, then `Approach` at C);
   the live layout is `campaign_reconcile.CURRENT_HEADER`, used only as the
   default for `id_index`/`id_column` callers with no header in hand.

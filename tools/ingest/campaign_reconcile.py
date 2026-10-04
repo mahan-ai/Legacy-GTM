@@ -52,8 +52,10 @@ is left to the `orphans` report.
 Status change): every read resolves each column from the tab's header row
 (`resolve_layout`: lowercase, trimmed, spaces/underscores/hyphens equal),
 and a missing required header raises `TabHeaderError` before anything is
-read or written. The id write-back letter is computed from the same header,
-so a human moving a column can never point a write at the wrong one. The
+read or written. Each id write-back re-reads the tab first and finds its
+row by name and its column by header (`locate_row`), so a human sorting the
+tab or moving a column between the read and the write can never point a
+write at the wrong cell. The
 layout on 2026-09-30 is `CURRENT_HEADER`: A name, B Status, C Instantly id,
 ... J required vars, K Smartlead id, L channel, M LinkedIn id.
 `id_column`/`id_index` pick the provider's id column (Instantly id on
@@ -380,8 +382,15 @@ VOCABULARY: dict[str, frozenset] = {
     # so the row stops rather than renaming or configuring it.
     "match": frozenset({"match:id_not_found", "match:no_source", "match:ambiguous_name",
                         "match:archived_id"}),
+    # `apply:row_moved_not_found` / `apply:row_ambiguous` (2026-10-04): the
+    # id write-back re-reads the tab and finds the row by NAME right before
+    # writing (`locate_row`), because a human may have sorted the tab since
+    # the run's own read. No row with that name, or more than one: nothing
+    # is written, and the campaign id goes in the detail and the report's
+    # `ids_not_written` for a human to paste by hand.
     "apply": frozenset({"apply:api_error", "apply:verify_failed",
-                        "apply:sheet_write_failed", "apply:incomplete_build"}),
+                        "apply:sheet_write_failed", "apply:incomplete_build",
+                        "apply:row_moved_not_found", "apply:row_ambiguous"}),
     "check": frozenset({"check:missing_id", "check:shared_id",
                         "check:name_mismatch", "check:incomplete_build",
                         "check:copy_pending", "check:vars_missing",
@@ -513,8 +522,10 @@ def parse_name(name: str) -> tuple[Name | None, str]:
 @dataclass
 class TabRow:
     """One non-blank row of the Campaigns tab, with the sheet row number it
-    came from — that number is half its identity in the ledger and the exact
-    cell an adopted or created id is written back into.
+    came from — that number is half its identity in the ledger. It is NOT
+    where an adopted or created id is written: a human may have sorted the
+    tab since, so the write-back finds the row by name in a fresh read
+    (`locate_row`).
 
     `campaign_id` always holds the AUTHORITATIVE id for the provider THIS RUN
     is reconciling — the `Instantly id` column on Instantly, `Smartlead id`
@@ -668,6 +679,40 @@ def write_id_cell(sheet_id: str, row_number: int, value: str, *, column: str) ->
     `row_number=1`."""
     rng = f"'{TAB}'!{column}{row_number}"
     _run([GSHEETS, "update", sheet_id, rng, json.dumps([[value]])])
+
+
+class RowLocateError(Exception):
+    """`locate_row` could not name exactly one row to write to. `reason` is
+    the closed apply-stage code the row stops with."""
+
+    def __init__(self, reason: str, detail: str) -> None:
+        super().__init__(detail)
+        self.reason = reason
+
+
+def locate_row(grid: list[list[str]], name: str, field_name: str) -> tuple[int, str]:
+    """`(sheet row number, column letter)` of `field_name`'s cell in THE row
+    named `name`, in a grid read just now — never the row number the run
+    captured at its start, because a human may have sorted the tab since.
+    The column comes from this grid's own header, so a column moved in the
+    meantime is followed too.
+
+    Archived rows are never candidates (they are never written, and a
+    Planning row may legitimately reuse an Archived row's name). No
+    candidate raises `apply:row_moved_not_found`, two or more raise
+    `apply:row_ambiguous`; a broken header raises `TabHeaderError`."""
+    layout = resolve_layout(grid[0] if grid else [], required=("name", "status", field_name))
+    hits = [n for n, cells in enumerate(grid[1:], start=2)
+            if layout.cell(cells, "name") == name
+            and normalise_status(layout.cell(cells, "status"))[0] != STATUS_ARCHIVED]
+    if not hits:
+        raise RowLocateError("apply:row_moved_not_found",
+                             f"no row named {name!r} on the tab at write time")
+    if len(hits) > 1:
+        raise RowLocateError("apply:row_ambiguous",
+                             f"rows {', '.join(map(str, hits))} are all named {name!r} "
+                             f"at write time")
+    return hits[0], layout.letter(field_name)
 
 
 def refuse_unknown_header(current: str, expected: str, column: str) -> str | None:
@@ -1414,18 +1459,22 @@ def _error_head(error: Exception) -> str:
 
 def apply_actions(provider=None, actions: list[Action] | None = None, stage=None, *,
                   sheet_id: str = SHEET_ID, write_cell=write_id_cell,
+                  read_grid=read_tab,
                   log=None, client=None, provider_name: str = "instantly",
                   specs: dict | None = None,
                   variant_policy: str = "all",
                   incomplete: list[dict] | None = None,
-                  id_letter: str | None = None) -> None:
+                  unwritten: list[dict] | None = None) -> None:
     """The only thing that writes. Rows that need no write (`unchanged`)
     never arrive — this stage's population is exactly the work.
 
-    `id_letter` is the provider's id column as resolved from THIS tab's
-    header row (`reconcile` passes it); without it the letter comes from
-    `CURRENT_HEADER` via `id_column`. Either way it is the id column, never
-    Status.
+    **Every id write-back re-reads the tab first** (`read_grid(sheet_id)`,
+    2026-10-04) and writes to the row whose name matches, in the id column
+    that fresh header names (`locate_row`) — never to `a.row.row`, the
+    number captured at the start of the run, because a human may have
+    sorted the tab since. No such row, or two, stops the row
+    `apply:row_moved_not_found` / `apply:row_ambiguous` with nothing
+    written; the id goes in the stop's detail and in `unwritten`.
 
     Order for a create is POST, verify, then the sheet write-back. If the
     write-back fails the campaign exists but the tab doesn't know it: the
@@ -1447,7 +1496,31 @@ def apply_actions(provider=None, actions: list[Action] | None = None, stage=None
     todo = [a for a in actions if a.action in ("rename", "adopt", "create")]
     stage.arrive([a.row for a in todo])
     say = log or (lambda *_: None)
-    column = id_letter or id_column(provider_name)
+    id_field = _id_field(provider_name)
+
+    def write_back(a: Action, cid: str) -> bool:
+        """`cid` into the id cell of the row named `a.row.name` in a fresh
+        read. False, with the row stopped and `cid` recorded, when it
+        could not be written."""
+        try:
+            row_number, letter = locate_row(read_grid(sheet_id), a.row.name, id_field)
+        except RowLocateError as e:
+            reason, why = e.reason, str(e)
+        except Exception as e:
+            reason, why = "apply:sheet_write_failed", f"re-read before write: {_error_head(e)}"
+        else:
+            try:
+                write_cell(sheet_id, row_number, cid, column=letter)
+                return True
+            except Exception as e:
+                reason, why = "apply:sheet_write_failed", _error_head(e)
+        stage.stop(a.row, reason, f"campaign {cid} NOT written to the tab ({why}); paste it "
+                                  f"by hand into the {FIELD_HEADERS[id_field]!r} cell of "
+                                  f"{a.row.name!r}")
+        if unwritten is not None:
+            unwritten.append({"row": a.row.row, "name": a.row.name, "id": cid,
+                              "reason": reason, "detail": why})
+        return False
 
     for a in todo:
         if a.action == "rename":
@@ -1550,27 +1623,21 @@ def apply_actions(provider=None, actions: list[Action] | None = None, stage=None
                 except Exception as e:
                     stage.stop(a.row, "apply:api_error", _error_head(e))
                     continue
-                try:
-                    write_cell(sheet_id, a.row.row, a.campaign_id, column=column)
-                except Exception as e:
-                    stage.stop(a.row, "apply:sheet_write_failed", _error_head(e))
+                if not write_back(a, a.campaign_id):
                     continue
                 a.applied_id = a.campaign_id
                 stage.pass_on(a.row)
-                say(f"adopted {a.campaign_id} into row {a.row.row} "
+                say(f"adopted {a.campaign_id} into {a.row.name} "
                     f"(smartlead, remaining config applied)")
                 continue
 
             # Instantly: the campaign was already fully configured by this
             # tool's own earlier create — adopting purely reconnects the id.
-            try:
-                write_cell(sheet_id, a.row.row, a.campaign_id, column=column)
-            except Exception as e:
-                stage.stop(a.row, "apply:sheet_write_failed", _error_head(e))
+            if not write_back(a, a.campaign_id):
                 continue
             a.applied_id = a.campaign_id
             stage.pass_on(a.row)
-            say(f"adopted {a.campaign_id} into row {a.row.row}")
+            say(f"adopted {a.campaign_id} into {a.row.name}")
             continue
 
         if provider_name == "smartlead":
@@ -1599,10 +1666,7 @@ def apply_actions(provider=None, actions: list[Action] | None = None, stage=None
             except Exception as e:
                 stage.stop(a.row, "apply:api_error", _error_head(e))
                 continue
-            try:
-                write_cell(sheet_id, a.row.row, campaign.id, column=column)
-            except Exception as e:
-                stage.stop(a.row, "apply:sheet_write_failed", _error_head(e))
+            if not write_back(a, campaign.id):
                 continue
             a.applied_id = campaign.id
             stage.pass_on(a.row)
@@ -1646,10 +1710,7 @@ def apply_actions(provider=None, actions: list[Action] | None = None, stage=None
         if unverified:
             stage.stop(a.row, "apply:verify_failed", ",".join(unverified))
             continue
-        try:
-            write_cell(sheet_id, a.row.row, new_id, column=column)
-        except Exception as e:
-            stage.stop(a.row, "apply:sheet_write_failed", _error_head(e))
+        if not write_back(a, new_id):
             continue
         a.applied_id = new_id
         stage.pass_on(a.row)
@@ -1953,6 +2014,7 @@ class Run:
     ignored: int = 0
     workspace: list[CheckView] = field(default_factory=list)
     incomplete: list[dict] = field(default_factory=list)
+    unwritten: list[dict] = field(default_factory=list)       # ids apply could not put on the tab
     excluded_rows: list[dict] = field(default_factory=list)   # select_channel's other pile
     archived_rows: list[dict] = field(default_factory=list)   # this channel's table:archived stops
     archived_ids: set[str] = field(default_factory=set)       # every Archived row's id, any channel
@@ -1972,7 +2034,8 @@ class Run:
 
 
 def reconcile(provider, grid: list[list[str]], *, apply: bool = False,
-             sheet_id: str = SHEET_ID, write_cell=write_id_cell, log=None,
+             sheet_id: str = SHEET_ID, write_cell=write_id_cell, read_grid=read_tab,
+             log=None,
              provider_name: str = "instantly",
              specs: dict | None = None,
              variant_policy: str = "all", content_copy: str = "doc",
@@ -1996,6 +2059,11 @@ def reconcile(provider, grid: list[list[str]], *, apply: bool = False,
     Archived rows stop at `table`; every Archived row's id (either channel)
     is protected from adoption (`plan`'s `archived_ids`) and kept out of
     `orphans`.
+
+    `grid` is the start-of-run read. Under `apply`, every id write-back
+    re-reads the tab with `read_grid` and targets the row by name, never by
+    `grid`'s row number (`apply_actions`); ids it could not write land in
+    `Run.unwritten`.
     """
     run = Run(ledger=Ledger(TOOL, vocabulary=VOCABULARY, flag_vocabulary=FLAGS))
     layout = resolve_layout(grid[0] if grid else [], required=required_fields(provider_name))
@@ -2031,9 +2099,10 @@ def reconcile(provider, grid: list[list[str]], *, apply: bool = False,
     if apply:
         apply_actions(provider, [a for a in plan_actions if not a.stop],
                       run.ledger.stage("apply"), sheet_id=sheet_id,
-                      write_cell=write_cell, log=log, provider_name=provider_name,
-                      specs=specs, variant_policy=variant_policy,
-                      incomplete=run.incomplete, id_letter=run.id_letter)
+                      write_cell=write_cell, read_grid=read_grid, log=log,
+                      provider_name=provider_name, specs=specs,
+                      variant_policy=variant_policy, incomplete=run.incomplete,
+                      unwritten=run.unwritten)
         workspace = workspace_views(provider, provider_name)
         by_id = {v.id: v for v in workspace if v.id}
 
@@ -2737,7 +2806,7 @@ def selftest() -> bool:
     live_actions = [a for a in plan(survivors, fake_by_id, fake_by_name) if not a.stop]
     apply_actions(fake, live_actions, apply_stage, sheet_id="fake",
                   write_cell=lambda s, r, v, column=ID_COLUMN: written.append((r, v, column)),
-                  id_letter=id_column("instantly", read_fixture(fixture)[0]))
+                  read_grid=lambda _s: read_fixture(fixture))
     check("apply balances", apply_stage.to_dict()["arrived"],
           apply_stage.to_dict()["passed"] + len(apply_stage._stopped))
     check("apply stopped nothing", [s.reason for s in apply_stage._stopped], [])
@@ -2784,7 +2853,8 @@ def selftest() -> bool:
     def _boom(*_a, **_k):
         raise RuntimeError("gsheets exited 1: permission denied")
 
-    apply_actions(fake4, adopts, sheet_stage, sheet_id="fake", write_cell=_boom)
+    apply_actions(fake4, adopts, sheet_stage, sheet_id="fake", write_cell=_boom,
+                  read_grid=lambda _s: read_fixture(fixture))
     check("a failed sheet write is sheet_write_failed",
           {s.reason for s in sheet_stage._stopped}, {"apply:sheet_write_failed"})
 
@@ -2793,7 +2863,8 @@ def selftest() -> bool:
     converged = FakeInstantly(_fixture_workspace())
     cells: list[tuple] = []
     run = reconcile(converged, grid, apply=True, sheet_id="fake",
-                    write_cell=lambda s, r, v, column=ID_COLUMN: cells.append((r, v, column)))
+                    write_cell=lambda s, r, v, column=ID_COLUMN: cells.append((r, v, column)),
+                    read_grid=lambda _s: grid)
     check("every stage balances", run.ledger.balanced(), True)
     check("no 'copy' stage exists on the instantly path",
           "copy" not in [s["name"] for s in run.ledger.to_dict()], True)
@@ -3080,7 +3151,7 @@ def selftest() -> bool:
     apply_actions(fsl, creates_and_more, sl_apply_stage, sheet_id="fake",
                   write_cell=lambda s, r, v, column=ID_COLUMN: sl_written.append((r, v, column)),
                   provider_name="smartlead", specs=specs,
-                  id_letter=id_column("smartlead", sl_grid[0]))
+                  read_grid=lambda _s: sl_grid)
     check("apply balances", sl_apply_stage.to_dict()["arrived"],
           sl_apply_stage.to_dict()["passed"] + len(sl_apply_stage._stopped))
     check("apply stopped nothing on the clean rows",
@@ -3138,7 +3209,7 @@ def selftest() -> bool:
     row3_action = next(a for a in sl_actions_all if a.row.row == 3)
     apply_actions(ru_fake, [row3_action], ru_stage, sheet_id="fake",
                   write_cell=lambda s, r, v, column=ID_COLUMN: ru_written.append((r, v, column)),
-                  provider_name="smartlead", specs=specs)
+                  read_grid=lambda _s: sl_grid, provider_name="smartlead", specs=specs)
     check("a rename Smartlead can't apply degrades to a create, never raises",
           row3_action.action, "create")
     check("apply passed the degraded row", [s.reason for s in ru_stage._stopped], [])
@@ -3178,7 +3249,7 @@ def selftest() -> bool:
     sl_cells: list[tuple] = []
     sl_run = reconcile(sl_converged, sl_grid, apply=True, sheet_id="fake",
                        write_cell=lambda s, r, v, column=ID_COLUMN: sl_cells.append((r, v, column)),
-                       provider_name="smartlead", specs=specs)
+                       read_grid=lambda _s: sl_grid, provider_name="smartlead", specs=specs)
     check("every stage balances", sl_run.ledger.balanced(), True)
     check("a 'copy' stage exists on the smartlead path",
           "copy" in [s["name"] for s in sl_run.ledger.to_dict()], True)
@@ -3271,7 +3342,8 @@ def selftest() -> bool:
         incident_grid[row_number - 1][incident_sl_col] = value
 
     incident_pass1 = reconcile(incident_fake, incident_grid, apply=True, sheet_id="fake",
-                              write_cell=_incident_write, provider_name="smartlead",
+                              write_cell=_incident_write,
+                              read_grid=lambda _s: incident_grid, provider_name="smartlead",
                               specs=incident_specs)
     check("pass 1: every stage balances", incident_pass1.ledger.balanced(), True)
     check("pass 1: all 35 rows adopt", sorted(
@@ -3296,7 +3368,8 @@ def selftest() -> bool:
 
     calls_before_pass2 = len(incident_fake.calls)
     incident_pass2 = reconcile(incident_fake, incident_grid, apply=True, sheet_id="fake",
-                              write_cell=_incident_write, provider_name="smartlead",
+                              write_cell=_incident_write,
+                              read_grid=lambda _s: incident_grid, provider_name="smartlead",
                               specs=incident_specs)
     check("pass 2: every stage balances", incident_pass2.ledger.balanced(), True)
     check("pass 2 (K now populated): every row reads unchanged, not adopt",
@@ -3365,7 +3438,8 @@ def selftest() -> bool:
     v_cells: list[tuple] = []
     apply_actions(v_fake, v_actions, v_apply_stage, sheet_id="fake",
                   write_cell=lambda s, r, val, column=ID_COLUMN: v_cells.append((r, val, column)),
-                  provider_name="smartlead", specs=v_specs)
+                  read_grid=lambda _s: _grid_of(v_rows), provider_name="smartlead",
+                  specs=v_specs)
     check("apply stopped none of the three multi-variant creates",
           [s.reason for s in v_apply_stage._stopped], [])
 
@@ -3567,7 +3641,19 @@ def selftest() -> bool:
           [o["id"] for o in li_orphans], ["stray-1"])
 
     ok = _selftest_status_and_headers(check) and ok
+    ok = _selftest_row_identity(check) and ok
     return ok
+
+
+def _grid_of(rows: list[TabRow]) -> list[list[str]]:
+    """A `CURRENT_HEADER` grid holding each hand-built row's name and Status
+    at its own sheet row number — what the id write-back's re-read sees
+    when nobody touched the tab."""
+    width = len(CURRENT_HEADER)
+    grid = [list(CURRENT_HEADER)] + [[""] * width for _ in range(max(r.row for r in rows) - 1)]
+    for r in rows:
+        grid[r.row - 1][COL_NAME], grid[r.row - 1][COL_STATUS] = r.name, r.status
+    return grid
 
 
 def _status_grid() -> list[list[str]]:
@@ -3699,7 +3785,7 @@ def _selftest_status_and_headers(check) -> bool:
     cells: list[tuple] = []
     run = reconcile(fake, [list(r) for r in grid], apply=True, sheet_id="fake",
                     write_cell=lambda s, r, v, column: cells.append((r, v, column)),
-                    provider_name="smartlead", specs=specs)
+                    read_grid=lambda _s: grid, provider_name="smartlead", specs=specs)
     check("every stage balances", run.ledger.balanced(), True)
     table = run.ledger._stages["table"]
     table_stops = {s.id.split(":", 1)[0]: s.reason for s in table._stopped}
@@ -3798,7 +3884,7 @@ def _selftest_status_and_headers(check) -> bool:
     inst_run = reconcile(FakeInstantly([_fixture_campaign("c-adopt", inst_name)]),
                          [list(r) for r in inst_grid], apply=True, sheet_id="fake",
                          write_cell=lambda s, r, v, column: inst_cells.append((r, v, column)),
-                         provider_name="instantly")
+                         read_grid=lambda _s: inst_grid, provider_name="instantly")
     check("instantly adopt writes the id into D (the Instantly id header), not B (Status)",
           inst_cells, [(2, "c-adopt", "D")])
     check("...and the resolved letter is reported", inst_run.id_letter, "D")
@@ -3810,11 +3896,115 @@ def _selftest_status_and_headers(check) -> bool:
     reconcile(FakeInstantly([_fixture_campaign("c-adopt", inst_name)]),
               [swapped_header, swapped_row], apply=True, sheet_id="fake",
               write_cell=lambda s, r, v, column: swapped_cells.append((r, v, column)),
-              provider_name="instantly")
+              read_grid=lambda _s: [swapped_header, swapped_row], provider_name="instantly")
     check("with 'Instantly id' swapped into F, the write-back follows it to F",
           swapped_cells, [(2, "c-adopt", "F")])
     check("no write in either run ever targeted the Status column",
           [c for c in inst_cells + swapped_cells if c[2] == "B"], [])
+    return True
+
+
+def _selftest_row_identity(check) -> bool:
+    """2026-10-04: a human sorts the tab between this run's read and an id
+    write-back. The write must find its row by NAME (and its column by
+    header) in a fresh read, or stop with the campaign id in hand — never
+    write into the row number captured at the start of the run."""
+    print("\nrow identity: the tab changes between the read and the id write-back")
+    a, b, c = (f"sales/Leasing/L2/Manager/11-250/sort-{x}" for x in "abc")
+    specs = copy_doc.parse_text("\n".join(
+        _copy_doc_section(n, tab_row=200 + i, vars_="firstName",
+                          steps=[[("Hi {{firstName}}", "Body {{firstName}}")]])
+        for i, n in enumerate((a, b, c))))
+
+    def row(name, status="Planning"):
+        cells = [""] * len(CURRENT_HEADER)
+        cells[COL_NAME], cells[COL_STATUS] = name, status
+        cells[COL_VARS], cells[COL_CHANNEL] = "firstName", "Email"
+        return cells
+
+    start = [list(CURRENT_HEADER), row(a), row(b), row(c)]       # a at 2, b at 3, c at 4
+
+    def apply_against(fresh):
+        """Apply over `start`; every re-read before a write returns `fresh`."""
+        fake = FakeSmartlead({"campaigns": []})
+        writes: list[tuple] = []
+        run = reconcile(fake, [list(r) for r in start], apply=True, sheet_id="fake",
+                        write_cell=lambda s, r, v, column: writes.append((r, v, column)),
+                        read_grid=lambda _s: fresh, provider_name="smartlead", specs=specs)
+        layout = resolve_layout(fresh[0])
+        by_name = {fake._campaigns[v].name: (r, column) for r, v, column in writes}
+        landed_on_own_name = all(layout.cell(fresh[r - 1], "name") == fake._campaigns[v].name
+                                 for r, v, _col in writes)
+        stops = {s.id.split(":", 1)[1]: (s.reason, s.detail)
+                 for s in run.ledger._stages["apply"]._stopped}
+        return run, writes, by_name, landed_on_own_name, stops, layout
+
+    sorted_grid = [list(CURRENT_HEADER), row(c), row(b), row(a)]  # a now at 4, c at 2
+    run, writes, by_name, own, stops, layout = apply_against(sorted_grid)
+    check("sorted: every stage balances", run.ledger.balanced(), True)
+    check("sorted: apply stops nothing", stops, {})
+    check("sorted: each id follows its row's name, not the start-of-run row number",
+          {n: r for n, (r, _col) in by_name.items()}, {a: 4, b: 3, c: 2})
+    check("sorted: every id sits on the row whose name is its campaign's", own, True)
+    check("sorted: every write lands in the Smartlead id column, none in Status",
+          ({col for _r, _v, col in writes}, layout.letter("status")),
+          ({SMARTLEAD_ID_COLUMN}, "B"))
+
+    swapped = [list(r) for r in sorted_grid]
+    for r in swapped:
+        r[COL_STATUS], r[COL_SMARTLEAD_ID] = r[COL_SMARTLEAD_ID], r[COL_STATUS]
+    run, writes, by_name, own, stops, layout = apply_against(swapped)
+    check("sorted AND Status/Smartlead id swapped: the writes follow the fresh header to B",
+          {col for _r, _v, col in writes}, {"B"})
+    check("...never into L, which now holds Status",
+          (layout.letter("status"), [w for w in writes if w[2] == layout.letter("status")]),
+          (SMARTLEAD_ID_COLUMN, []))
+    check("...and each id still sits on its own name's row", own, True)
+
+    renamed = [list(CURRENT_HEADER), row(a), row(c), row(b + "-renamed")]
+    run, writes, by_name, own, stops, _layout = apply_against(renamed)
+    b_id = next((u["id"] for u in run.unwritten), "<none>")
+    b_reason, b_detail = stops.get(b, ("", ""))
+    check("name gone: that row stops apply:row_moved_not_found", b_reason,
+          "apply:row_moved_not_found")
+    check("...its detail carries the created campaign id, to paste by hand",
+          b_id in b_detail and "paste it by hand" in b_detail, True)
+    check("...nothing was written for it", [w for w in writes if w[1] == b_id], [])
+    check("...run.unwritten (the report's ids_not_written) lists it",
+          [(u["row"], u["name"], u["reason"]) for u in run.unwritten],
+          [(3, b, "apply:row_moved_not_found")])
+    check("...the other rows still land on their own names (c moved up to 3)",
+          ({n: r for n, (r, _col) in by_name.items()}, own), ({a: 2, c: 3}, True))
+    check("...the ledger still balances", run.ledger.balanced(), True)
+    check("...the unwritten campaign is reported as an orphan, not lost",
+          [o["id"] for o in run.orphans], [b_id])
+
+    duplicated = [list(CURRENT_HEADER), row(a), row(b), row(c), row(a)]
+    run, writes, by_name, own, stops, _layout = apply_against(duplicated)
+    a_id = next((u["id"] for u in run.unwritten), "<none>")
+    a_reason, a_detail = stops.get(a, ("", ""))
+    check("name on two rows: that row stops apply:row_ambiguous", a_reason,
+          "apply:row_ambiguous")
+    check("...nothing was written for it, and the detail names its id",
+          ([w for w in writes if w[1] == a_id], a_id in a_detail), ([], True))
+    check("...the others are written", sorted(by_name), [b, c])
+    check("...the ledger still balances", run.ledger.balanced(), True)
+
+    beside_archived = [list(CURRENT_HEADER), row(a, "Archieved"), row(c), row(b), row(a)]
+    run, writes, by_name, own, stops, _layout = apply_against(beside_archived)
+    check("an Archived row sharing the name is never a candidate: a lands on row 5",
+          (stops, by_name.get(a, (None,))[0]), ({}, 5))
+
+    print("\nrow identity: an Instantly adopt follows its row too")
+    inst_cells: list[tuple] = []
+    inst_start = [list(CURRENT_HEADER), row(a)]
+    reconcile(FakeInstantly([_fixture_campaign("c-adopt", a)]), inst_start, apply=True,
+              sheet_id="fake",
+              write_cell=lambda s, r, v, column: inst_cells.append((r, v, column)),
+              read_grid=lambda _s: [list(CURRENT_HEADER), row(c), row(b), row(a)],
+              provider_name="instantly")
+    check("instantly adopt writes row 4 (where its name now is), column D",
+          inst_cells, [(4, "c-adopt", "D")])
     return True
 
 
@@ -3937,6 +4127,11 @@ def main(argv: list[str] | None = None) -> int:
     _print_run(run.actions, run.checks, run.orphans, run.ignored,
                archived_rows=run.archived_rows, archived_campaigns=run.archived_campaigns)
     print("\n" + run.ledger.render())
+    if run.unwritten:
+        print(f"\nIDS NOT WRITTEN to the tab ({len(run.unwritten)}), paste by hand:",
+              file=sys.stderr)
+        for u in run.unwritten:
+            print(f"  {u['id']}  {u['name']}  ({u['reason']}: {u['detail']})", file=sys.stderr)
 
     verdict = routing_verdict(run.checks)
     by_status = verdict_by_status(run.checks)
@@ -3972,6 +4167,11 @@ def main(argv: list[str] | None = None) -> int:
         "copy": [{"row": a.row.row, "name": a.row.name, "stop": a.stop, "detail": a.detail}
                  for a in run.actions if a.stop and a.stop.startswith("copy:")],
         "incomplete": run.incomplete,
+        # Campaigns that exist in the provider but whose id never reached
+        # the tab this run (row moved/ambiguous at write time, or the write
+        # failed): each one is {row, name, id, reason, detail}, for a human
+        # to paste by hand. The next run also adopts them back by name.
+        "ids_not_written": run.unwritten,
         "check": run.checks,
         "orphans": run.orphans,
         "ignored_campaigns": run.ignored,
