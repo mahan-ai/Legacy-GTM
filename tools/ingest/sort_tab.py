@@ -9,13 +9,16 @@ Order, top to bottom:
 
 Google Sheets cannot keep a custom order on its own, so this re-applies it on
 demand: run it after any tool or human adds rows. Rows are MOVED whole
-(`moveDimension`), so borders and formatting travel with their row. Columns
+(`moveDimension`), so formatting travels with its row. Then the horizontal
+lines inside the data are cleared and one line is drawn under the last row of
+each level (and so of each status group): the separators always match the
+order, never wherever a row used to be. Columns
 are found by header text, like every other reader of this tab. Moving rows is
 safe for the tools: every write-back finds its row by name right before it
 writes (2026-10-04).
 
     python3 -m tools.ingest.sort_tab            # dry run: print the new order
-    python3 -m tools.ingest.sort_tab --apply    # move the rows
+    python3 -m tools.ingest.sort_tab --apply    # move the rows, redraw the level lines
     python3 -m tools.ingest.sort_tab --selftest
 """
 from __future__ import annotations
@@ -92,6 +95,34 @@ def plan(grid: list[list[str]]) -> tuple[list[int], list[tuple[int, int]], list[
     return wanted, plan_moves(list(range(len(rows))), wanted), names
 
 
+def group_ends(grid: list[list[str]]) -> list[int]:
+    """0-based data-row positions that close a (status, level) group in the
+    grid AS IT STANDS (call it on the sorted grid). Blank rows close nothing."""
+    header = grid[0] if grid else []
+    cols = {"name": _col(header, "name"), "status": _col(header, "Status"),
+            "level": _col(header, "target_level"), "approach": _col(header, "Approach"),
+            "channel": _col(header, "channel")}
+    keys = [sort_key(r, cols)[:2] for r in grid[1:]]
+    return [k for k, key in enumerate(keys)
+            if key[0] != 9 and (k + 1 == len(keys) or keys[k + 1] != key)]
+
+
+def border_requests(sheet_tab_id: int, ends: list[int], n_rows: int, n_cols: int) -> list[dict]:
+    """Clear every horizontal line inside the data rows (the header's own
+    bottom line is untouched), then a solid line under each group end."""
+    line = {"style": "SOLID", "color": {"red": 0, "green": 0, "blue": 0}}
+    none = {"style": "NONE"}
+    reqs = [{"updateBorders": {"range": {"sheetId": sheet_tab_id, "startRowIndex": 1,
+                                         "endRowIndex": n_rows + 1, "startColumnIndex": 0,
+                                         "endColumnIndex": n_cols},
+                               "innerHorizontal": none, "bottom": none}}]
+    reqs += [{"updateBorders": {"range": {"sheetId": sheet_tab_id, "startRowIndex": k + 1,
+                                          "endRowIndex": k + 2, "startColumnIndex": 0,
+                                          "endColumnIndex": n_cols},
+                                "bottom": line}} for k in ends]
+    return reqs
+
+
 def requests_for(sheet_tab_id: int, moves: list[tuple[int, int]]) -> list[dict]:
     # +1: data row k sits at sheet index k+1 (row 0 is the header).
     return [{"moveDimension": {
@@ -124,8 +155,13 @@ def _selftest() -> None:
     perm = [4, 2, 0, 3, 1]
     grid2 = [[r[i] if i < len(r) else "" for i in perm] for r in grid]
     assert plan(grid2)[2] == expect
-    assert plan([header] + [grid[i] for i in (6, 8, 5, 3, 1, 2, 7, 4)])[1] == []  # already sorted: no moves
-    print("sort_tab selftest passed (4 checks)")
+    sorted_grid = [header] + [grid[i] for i in (6, 8, 5, 3, 1, 2, 7, 4)]
+    assert plan(sorted_grid)[1] == []  # already sorted: no moves
+    # lines: Live L4 | Planning L4 | Planning L3 | Planning L1 | Archived L4 (old/a + li row)
+    assert group_ends(sorted_grid) == [0, 2, 3, 4, 6], group_ends(sorted_grid)
+    reqs = border_requests(7, group_ends(sorted_grid), 8, 5)
+    assert reqs[0]["updateBorders"]["innerHorizontal"]["style"] == "NONE" and len(reqs) == 6
+    print("sort_tab selftest passed (6 checks)")
 
 
 def main() -> None:
@@ -144,15 +180,23 @@ def main() -> None:
     report = {"tool": "sort_tab", "applied": bool(args.apply and moves),
               "at": datetime.now().astimezone().isoformat(timespec="seconds"),
               "moves": len(moves), "order": names}
-    if args.apply and moves:
+    if args.apply:
         tab_id = int(subprocess.run([GSHEETS, "sheet-id", SHEET_ID, TAB], check=True,
                                     capture_output=True, text=True).stdout.strip())
-        out = subprocess.run([GSHEETS, "batch", SHEET_ID], input=json.dumps(requests_for(tab_id, moves)),
-                             check=True, capture_output=True, text=True).stdout.strip()
-        print(out)
-        after = plan(read_tab())
-        report["after_moves_needed"] = len(after[1])
-        print("verify: " + ("in order" if not after[1] else f"{len(after[1])} moves still needed"))
+
+        def batch(reqs: list[dict]) -> str:
+            return subprocess.run([GSHEETS, "batch", SHEET_ID], input=json.dumps(reqs),
+                                  check=True, capture_output=True, text=True).stdout.strip()
+
+        if moves:
+            print(batch(requests_for(tab_id, moves)))
+        grid = read_tab()                   # the sorted tab, re-read before drawing lines
+        after = plan(grid)
+        ends = group_ends(grid)
+        print(batch(border_requests(tab_id, ends, len(grid) - 1, len(grid[0]))))
+        report.update(applied=True, after_moves_needed=len(after[1]), lines_under_rows=[k + 2 for k in ends])
+        print("verify: " + ("in order" if not after[1] else f"{len(after[1])} moves still needed")
+              + f"; lines under sheet rows {[k + 2 for k in ends]}")
     os.makedirs(RUNS, exist_ok=True)
     path = os.path.join(RUNS, f"{datetime.now():%Y-%m-%d-%H%M%S}-sort-tab"
                               + ("-apply" if report["applied"] else "-dry") + ".json")
