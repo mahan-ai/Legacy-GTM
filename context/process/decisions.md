@@ -473,3 +473,13 @@ Luka reproduced three gaps offline against `tools/linkedin/convex/send.ts` (arou
 - **Rule:** "if couldn't be confirmed automatically just bin them. mark them as uncontactable so we dont run the account again."
 - **Mark:** `companies.icp_status = Unreachable` (an existing option). The finder stops such an account before any paid search; the bank writes the mark; the planner never picks it.
 - **Cost of the rule on the 50 proof accounts:** 5 binned (10%), including robbinspropertyllc.com (31 people found; its site blocks our fetcher) and aglivingapts.com (name right, but the automatic check can't confirm a 2-letter brand). Picks fall from 96 to 88. Reversible by setting `icp_status` back to In ICP.
+
+### 2026-10-05 · Three listing categories decide the sales email (Luka, via gtm-hub-5d)
+
+- **Rule (Luka's words, relayed by the copy session gtm-hub-5d):** "then we have 3 categories, listing with days, listing no days, and no listing (that can be other campaigns with no perosnalization like content for example etc."
+- **Category 1, listing with days:** slow-listing copy ("<listing> has been on the market <days> days"). Needs `listing_name` + `listing_days`.
+- **Category 2, listing without days** (apartment communities; per-address firms where no source gives days): the same campaign idea, naming a listing without the days. Needs `listing_name` only.
+- **Category 3, no public listing:** no slow-listing email; the account's people go to campaigns with no personalization (content, for example).
+- **Who does the research:** "claude does all the research throughout the entire process. not me, not a VA. i just approve the personalization and copy for each personalized email." The listing step is a Claude research agent; Luka approves each personalized email (the approval step is not designed yet).
+- **50 proof accounts (gtm-hub-5d's run, `context/research/listing-dom-test-2026-10-05.md`):** category 1 = 15 (up to 6 more pending an alternative-source test), category 2 = 22, category 3 = 6. Method: the Rentwell audit's (firm's own listing feed, then the address on Zillow, days from the latest "Listed for rent" row, not the days-on-Zillow counter).
+- **Consequence for the build (not started):** a lead missing a required variable is held, never sent with a blank, so categories 1 and 2 need separate campaign rows (one requiring `listing_name, listing_days`, one requiring `listing_name`), and the planner must route by the category the listing agent writes per pick. Variables travel per pick straight to Smartlead (proposed, awaiting Luka's "go, no Attio").
