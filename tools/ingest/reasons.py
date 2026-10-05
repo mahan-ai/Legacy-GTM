@@ -262,6 +262,19 @@ REASONS: dict[str, frozenset[str]] = {
         # deterministic orderKey or reading GET /orders/{orderKey} — never
         # by this package guessing an outcome.
         'push:held_unknown',
+        # R4 (context/process/16-research-driven-allocation.md, 2026-10-05):
+        # the person's `send_vars` for this campaign expired (`_expires_at`)
+        # at or before push time. Held, never sent stale; the account is
+        # re-researched next run. No enrollment is written.
+        'push:fact_expired',
+        # R7 (same doc; decisions.md 2026-10-05 "send_vars"): a pick whose
+        # copy uses a per-pick variable (`dispatch.PICK_VARS`) and has no
+        # `send_vars` for this campaign, a `hook_status` that is not
+        # approved, or a stored `review_email` that is not this push's own
+        # render (`review_pending`); or `hook_status` rejected
+        # (`review_rejected`). Only the approved text is pushed.
+        'push:review_pending',
+        'push:review_rejected',
     }),
 }
 
@@ -537,6 +550,30 @@ IDENTITY_FLAGS = {'identity': frozenset({
     'identity:linkedin_stale',    # not written: Attio's LinkedIn changed after the finder read it
     'identity:binned',            # identity unverified: icp_status set to Unreachable, never picked again
     'identity:binned_stale',      # not binned: Attio's name changed after the finder read it
+})}
+
+# ---------------------------------------------------------------- review (R7)
+# `python3 -m tools.ingest.review render ROUTING.json`: renders each
+# personalized pick's email (subject + step-1 body, vars filled) into the
+# person's `review_email`, with its variables in `send_vars` and
+# `hook_status = draft` when the text changed, for Luka's "To approve" view
+# (context/process/16-research-driven-allocation.md R4/R7). One row per person
+# in the routing file's `person_campaign`. Its own closed vocabulary, kept out
+# of REASONS/FLAGS for the same reason IDENTITY_REASONS is. A pass is a person
+# whose render Attio holds after the run (or would, dry).
+REVIEW_STAGES = ('review',)
+REVIEW_REASONS = {'review': frozenset({
+    'review:not_email',           # the pick is on LinkedIn: review covers email copy only
+    'review:no_person',           # no Attio person has this record id
+    'review:no_campaign_copy',    # the campaign does not exist at the provider (e.g. a what-if placeholder id), its read failed, or it has no step-1 copy
+    'review:not_personalized',    # the copy uses no per-pick variable and no {{outreach_hook}}: nothing to approve
+    'review:failed',              # the Attio read or the write raised
+})}
+REVIEW_FLAGS = {'review': frozenset({
+    'review:unchanged',           # Attio already holds this exact text; its hook_status (approved/rejected/draft) is kept
+    'review:approval_kept',       # newer facts render differently, but the approved email Attio holds is still sendable (same campaign, unexpired): kept, nothing written
+    'review:reset_to_draft',      # the text changed, so an earlier approved/rejected hook_status went back to draft
+    'review:unfilled_variable',   # a {{variable}} the payload cannot fill is left visible in the text
 })}
 
 # ---------------------------------------------------------------- smoke

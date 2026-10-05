@@ -20,6 +20,16 @@ the point:
      held, the batch is trimmed to the channel's remaining daily total.
   5. **Contact data only for picks.** A pick with no fresh sendable email on
      file carries `needs_contact`; the contact step finds the address.
+  6. **The chain walk** (16-research-driven-allocation.md R3). With a facts
+     file, each allotment walks its head's `Fallback` chain to the first
+     row whose listing facts exist for the account (`allocate.walk`);
+     `l3_first_name` is computed here from the account's bank. No row fits
+     -> `fill:no_row_fits`; landing past the head flags `fill:fell_back`.
+     Without a facts file nobody walks (`fill:facts_pending` where the
+     chain needs facts); with one, an account it has no `listing_category`
+     for was not researched, so its picks keep their heads the same way.
+     Either way `facts_needed` names the accounts whose chains need
+     listing research.
 
 Old lane tags (`slice`, `outreach_track`) are never read to choose a
 campaign; the slice on a pick is written from the row it got.
@@ -30,7 +40,7 @@ reason from `reasons.FILL_PRECEDENCE` — the ledger law, same as tools/ingest.
 from __future__ import annotations
 
 import importlib
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from datetime import date
 from typing import Callable
 
@@ -41,12 +51,15 @@ from tools.ingest.enrich import FUNCTION as ROLE_FUNCTION
 
 from . import allocate, reasons
 from .models import (
-    BENCH_MAX_AGE_DAYS, CATCH_ALL_PER_ACCOUNT, LINKEDIN, LOOKUP_RETRY_DAYS, PERSONA_LEVEL,
-    PERSONAS, RECONTACT_DAYS, SENDABLE_VERIFICATION, PersonPick, active_from,
-    persona_from_level_role,
+    BENCH_MAX_AGE_DAYS, CATCH_ALL_PER_ACCOUNT, L3_FALLBACK_NAME, L3_FIRST_NAME, LINKEDIN,
+    LOOKUP_RETRY_DAYS, PERSONA_LEVEL, PERSONAS, RECONTACT_DAYS, SENDABLE_VERIFICATION, Fact,
+    PersonPick, active_from, persona_from_level_role,
 )
 
 PERSONA_SOURCES = ('record', 'title', 'level_role', 'none')
+# Whose first name `l3_first_name` is, in order (R3): head of leasing, else
+# head of operations.
+L3_NAME_PERSONAS = ('Head of leasing', 'Head of operations')
 LEVELS_BEST_FIRST = ('L4', 'L3', 'L2', 'L1')
 REPLIED_CONTACT_STATUS = frozenset({'Replied - positive', 'Meeting booked'})
 REPLIED_OUTCOMES = frozenset({'Replied - positive', 'Replied - negative', 'Meeting booked'})
@@ -269,12 +282,44 @@ def tried_use_cases(person_id: str, enrollments: list[dict]) -> frozenset[str]:
 # ------------------------------------------------------------------ fill
 
 
+def first_name(person: dict) -> str:
+    """The record's `first_name`, else the first word of `full_name` (the
+    rule `tools.finder.contact._name` uses); '' when neither is set."""
+    entries = (person.get('values') or {}).get('name') or []
+    entry = entries[0] if entries else {}
+    first = (entry.get('first_name') or '').strip()
+    if first:
+        return first
+    words = (entry.get('full_name') or '').split()
+    return words[0] if words else ''
+
+
+def l3_first_name(heads: list[tuple[dict, str]], rank_fn: RankFn | None) -> str:
+    """R3: the first name of the account's best banked head of leasing, else
+    head of operations (`title_rank`, then record id), else the literal
+    `models.L3_FALLBACK_NAME`. `heads` is `[(person, persona)]` for every
+    banked person whose persona is one of `L3_NAME_PERSONAS`, screened or
+    not: the email names them to their C-suite, it never contacts them. A
+    head marked do-not-contact, or whose email came back Invalid (most often
+    someone who left), is never named."""
+    ranked = sorted(
+        (L3_NAME_PERSONAS.index(persona), title_rank(Attio.value(p, 'job_title'), persona, rank_fn),
+         Attio.record_id(p), first_name(p))
+        for p, persona in heads
+        if first_name(p) and Attio.value(p, 'do_not_contact') is not True
+        and Attio.value(p, 'email_verification') != 'Invalid')
+    return ranked[0][3] if ranked else L3_FALLBACK_NAME
+
+
 @dataclass
 class FillResult:
     picks: list[PersonPick]
     reverify: list[dict]
-    allocation: dict            # {'groups': alloc.groups, 'channels': alloc.channels}
+    allocation: dict            # {'groups', 'channels', 'walk'} from the allocator
     persona_counts: dict[str, int]
+    # [{account_id, domain, names}]: accounts whose head allotments' chains
+    # need listing facts (R3), in batch order — the facts-needed file.
+    facts_needed: list[dict] = field(default_factory=list)
 
 
 @dataclass
@@ -306,16 +351,20 @@ def _candidate(person: dict, account, s: Screened, today: date,
 
 
 def _arrive_and_screen(account, stage, *, today, rows, rank_fn, persona_fn,
-                       persona_counts, entries) -> dict[str, list[allocate.Candidate]]:
+                       persona_counts, entries, l3_names) -> dict[str, list[allocate.Candidate]]:
     """Arrive the account's people, stop the unpickable, and return the rest
-    grouped by level."""
+    grouped by level. Also records the account's `l3_first_name` in
+    `l3_names` (every banked head, screened or not)."""
     people = sorted(account.people, key=Attio.record_id)
     stage.arrive(people)
     active_ids = set(account.view.active_person_ids)
     by_level: dict[str, list[allocate.Candidate]] = {}
+    heads: list[tuple[dict, str]] = []
     for person in people:
         s = screen_person(person, account.enrollments, active_ids, today=today,
                           persona_fn=persona_fn)
+        if s.persona in L3_NAME_PERSONAS:
+            heads.append((person, s.persona))
         persona_counts[s.persona_source] += 1
         if s.persona_source == 'title':
             stage.flag(s.record_id, 'fill:persona_from_title', s.persona)
@@ -332,6 +381,7 @@ def _arrive_and_screen(account, stage, *, today, rows, rank_fn, persona_fn,
         cand = replace(cand, row_ids=tuple(r.row for r in elig))
         entries[s.record_id] = _Entry(person, account, s, cand)
         by_level.setdefault(s.level, []).append(cand)
+    l3_names[account.record_id] = l3_first_name(heads, rank_fn)
     return by_level
 
 
@@ -362,8 +412,9 @@ def _choose_per_level(account, by_level, stage, *, today, max_per_level,
     return selected
 
 
-def _pick(entry: _Entry, row, stage, today: date) -> PersonPick:
+def _pick(entry: _Entry, a: allocate.Assignment, stage, today: date) -> PersonPick:
     person, account, s = entry.person, entry.account, entry.screened
+    row = a.row
     rid, level = s.record_id, s.level
     role_type = Attio.value(person, 'role_type')
     function = ROLE_FUNCTION.get(role_type) or ('Ops' if level == 'L4' else (role_type or ''))
@@ -388,6 +439,7 @@ def _pick(entry: _Entry, row, stage, today: date) -> PersonPick:
         campaign_id=row.campaign_id, use_case=row.use_case, needs_contact=contact,
         persona_source=s.persona_source, company_domain=account.domain,
         job_title=Attio.value(person, 'job_title'),
+        head_row=(a.head or row).row, vars=dict(a.vars), vars_expire=a.vars_expire,
     )
 
 
@@ -408,23 +460,42 @@ def _reverify(picks: list[PersonPick], today: date) -> list[dict]:
 
 def fill(accounts: list, stage, *, today: date, rows: list, max_per_level: int,
          remaining: dict[str, int], rank_fn: RankFn | None = None,
-         persona_fn=None) -> FillResult:
+         persona_fn=None, facts=None) -> FillResult:
     """Node 4 over the whole batch: screen, one per level per account, then
     one `allocate` call so Share % splits each persona across every account
     at once. `persona_fn=None` means the level + role fallback only;
-    `rank_fn=None` means no title ranking."""
+    `rank_fn=None` means no title ranking. `facts` is a
+    `facts.FactsIndex` (`plan --facts`), or None: no walk, every pick keeps
+    its chain head."""
     assert reasons.FILL_PRECEDENCE[0] == 'fill:person_suppressed'  # lockstep with reasons.py
     persona_counts = {k: 0 for k in PERSONA_SOURCES}
     entries: dict[str, _Entry] = {}
+    l3_names: dict[str, str] = {}
     selected: list[allocate.Candidate] = []
     for account in accounts:
         by_level = _arrive_and_screen(account, stage, today=today, rows=rows, rank_fn=rank_fn,
                                       persona_fn=persona_fn, persona_counts=persona_counts,
-                                      entries=entries)
+                                      entries=entries, l3_names=l3_names)
         selected += _choose_per_level(account, by_level, stage, today=today,
                                       max_per_level=max_per_level, entries=entries)
 
-    alloc = allocate.allocate(selected, rows, remaining)
+    # The walk sees each account's unexpired facts plus its l3_first_name,
+    # which is computed, so never missing.
+    walk_facts = None
+    if facts is not None:
+        walk_facts = {acc: {**facts.account.get(acc, {}), L3_FIRST_NAME: Fact(value=name)}
+                      for acc, name in l3_names.items()}
+    alloc = allocate.allocate(selected, rows, remaining, walk_facts)
+    for a, why in alloc.no_row_fits:
+        stage.stop(a.candidate.record_id, 'fill:no_row_fits', why)
+    for a in alloc.picks + alloc.held + alloc.trimmed:
+        if a.fell_back:
+            stage.flag(a.candidate.record_id, 'fill:fell_back', f'{a.head.name} -> {a.row.name}')
+        if a.facts_pending:
+            why = ('no --facts' if facts is None
+                   else f'no unexpired listing_category for {a.candidate.account_id}')
+            stage.flag(a.candidate.record_id, 'fill:facts_pending',
+                       f'row {a.row.row} {a.row.name}: {why}, the chain was not walked')
     for a in alloc.held:
         stage.stop(a.candidate.record_id, 'fill:held_planning', f'row {a.row.row} {a.row.name}')
     for a in alloc.trimmed:
@@ -433,8 +504,13 @@ def fill(accounts: list, stage, *, today: date, rows: list, max_per_level: int,
     picks: list[PersonPick] = []
     for a in alloc.picks:
         stage.pass_on(a.candidate.record_id)
-        picks.append(_pick(entries[a.candidate.record_id], a.row, stage, today))
+        picks.append(_pick(entries[a.candidate.record_id], a, stage, today))
 
-    return FillResult(picks=picks, reverify=_reverify(picks, today),
-                      allocation={'groups': alloc.groups, 'channels': alloc.channels},
-                      persona_counts=persona_counts)
+    allocation = {'groups': alloc.groups, 'channels': alloc.channels, 'walk': alloc.walk}
+    if facts is not None:
+        allocation['l3_first_name'] = dict(sorted(l3_names.items()))
+    facts_needed = [{'account_id': acc.record_id, 'domain': acc.domain,
+                     'names': alloc.facts_needed[acc.record_id]}
+                    for acc in accounts if acc.record_id in alloc.facts_needed]
+    return FillResult(picks=picks, reverify=_reverify(picks, today), allocation=allocation,
+                      persona_counts=persona_counts, facts_needed=facts_needed)

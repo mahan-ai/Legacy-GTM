@@ -393,7 +393,9 @@ EMAIL_ID_HEADERS = {'instantly': 'Instantly id', 'smartlead': 'Smartlead id'}
 # Columns read when present, never required (C5, 2026-10-05): a tab from
 # before `Share %` existed still parses, every row's share reading None.
 # Repeated still raises — two Share % columns are as ambiguous as two ids.
-CAMPAIGN_OPTIONAL_HEADERS = {'share': 'Share %'}
+# `Fallback` (R2, 2026-10-05): the next row's full name in a chain; a tab
+# without it reads '' on every row (every row is a chain of one).
+CAMPAIGN_OPTIONAL_HEADERS = {'share': 'Share %', 'fallback': 'Fallback'}
 
 
 def _norm_header(text) -> str:
@@ -506,6 +508,12 @@ def read_campaigns(client, *, provider: str | None = None) -> list[CampaignRow]:
     trimmed cell. `departments` is the same department text that feeds
     `function`, comma-split (`'Leasing, Operations'` -> both); `()` is a
     wildcard. `function` keeps its old value for reports and old callers.
+
+    **R2 (2026-10-05).** `fallback` is the `Fallback` cell as typed and
+    trimmed (optional header, `''` when absent or blank): the full name of
+    the next row in the chain. It is not resolved here; a name that points
+    nowhere ends the chain at the walk and is listed in the plan report
+    (`allocate.resolve_chain` / `bad_fallbacks`).
     """
     from tools.ingest.provider import resolved_name
 
@@ -587,6 +595,7 @@ def read_campaigns(client, *, provider: str | None = None) -> list[CampaignRow]:
             channel=channel, variant=variant, target_levels=target_levels,
             personas=personas, name_mismatch=name_mismatch,
             share=share, share_raw=share_raw, departments=departments,
+            fallback=cell('fallback'),
         ))
     return out
 

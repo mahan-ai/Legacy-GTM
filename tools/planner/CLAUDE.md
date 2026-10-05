@@ -11,6 +11,109 @@ selects the id column by provider), just not in this sentence. Designed in
 (both written for Instantly and not yet updated for Smartlead); decisions in
 `context/process/decisions.md`.
 
+**2026-10-05, research-driven allocation** (R2-R4 in
+`context/process/16-research-driven-allocation.md`, with the refinements
+both sessions agreed; decisions.md 2026-10-05 "Three listing categories" and
+"Allocation and dispatch depend on per-account research"). Which row a
+person gets now depends on what listing research found for their account.
+The load-bearing facts:
+
+- **`Fallback` column** (optional header, last on the live tab;
+  `CampaignRow.fallback`): the full name of the next row in a chain. The
+  live L4 chain: `sales/.../slow-listing` (Share 50; needs firstName,
+  listing_name, listing_days, l3_first_name) -> `sales/.../listing-named`
+  (Share blank; firstName, listing_name, l3_first_name) ->
+  `content/.../advice` (Share 10, its own). `allocate.resolve_chain`
+  follows it; a link naming no Live/Planning row at the same level, two
+  rows, or a row already in the chain ENDS the chain there (never a crash)
+  and is listed under the report's `campaign_rows_bad_fallback`.
+- **Share % allots to chain heads exactly as before** (a blank-share row is
+  never allotted directly), so a chain's share applies to the chain as a
+  whole. Then each allotment WALKS head -> Fallback: the first row the
+  person may take (`row_matches`: not Archived, level, Department, size,
+  sub-niche, channel; plus a copy-angle not received) whose needs within
+  `models.ACCOUNT_FACT_NAMES` (`listing_category`, `listing_name`,
+  `listing_days`) and `l3_first_name` are all present and unexpired wins.
+  Every other required var (firstName, outreach_hook, ...) counts as
+  present here and stays guarded by dispatch's required-vars hold. The
+  Planning hold and the daily-total trim apply to the row the walk lands
+  on. No row fits -> `fill:no_row_fits` (detail names what stopped each
+  row); landing past the head flags `fill:fell_back` (`head -> row`).
+- **`--facts PATH`** (repeatable): R1 files from
+  `tools.research listings ingest`, read as plain JSON by `facts.py` (never
+  an import of `tools/research`). A fact is valid while `as_of <
+  expires_at` (a date is 00:00 UTC that day); `as_of` is now, or 00:00 UTC
+  on `--date` when that is later, never earlier than now (a loop that
+  crosses UTC midnight keeps its `--date`; judging at that midnight let
+  facts that had expired since route a pick with stale vars). Account
+  facts key by `account_id`, person facts by `record_id`; the latest
+  `found_at` (then the later file) wins a duplicate. **An account's
+  listing facts are one research result:** all from the file whose
+  `listing_category` wins, the other files' listing rows `superseded`
+  (per-name merging paired one run's `listing_name` with another's
+  `listing_days`, and kept a listing a newer `none` said was gone);
+  listing rows with no category in any file count `no_category`. A
+  missing or non-JSON file stops the plan; an unreadable row is counted
+  (`report.facts`: read = kept + superseded + expired + unreadable +
+  no_category). Person facts are read and counted but never put in
+  `vars`: a researched hook in `person_vars` would override Luka's inline
+  Attio edit at dispatch.
+- **No `--facts` = no walk.** Every pick keeps its head; one whose chain
+  needs listing facts is flagged `fill:facts_pending`. That first pass
+  exists to write the facts-needed file.
+- **No `listing_category` = not researched, never "no listing".** R5
+  writes it for every account it covers (with_days / no_days / none), so
+  with `--facts` an account without an unexpired one (never researched,
+  research failed, facts expired) keeps a head that needs listing facts:
+  `fill:facts_pending` (detail names the account), no vars, and
+  dispatch holds it `push:missing_variable`. Only a researched `none`
+  falls to content. Before this (2026-10-05 review) such picks took the
+  content angle with no review gate, or stopped `fill:no_row_fits` at
+  L3/L2.
+- **`<date>-<label>-facts-needed.json`** (every plan, `[]` when empty;
+  CLI prints `facts-needed:`): `[{account_id, domain, names}]` for every
+  account with a head allotment (pick, held or trimmed) whose chain needs
+  any `ACCOUNT_FACT_NAMES`, names = their union in `ACCOUNT_FACT_NAMES`
+  order, batch order. It does not depend on facts, so both passes write
+  the same list.
+- **`l3_first_name`** (`fill.l3_first_name`): the first name (`first_name`,
+  else the first word of `full_name`) of the account's best banked Head of
+  leasing, else Head of operations (title priority, then record id), else
+  the literal `someone on your team`. Every banked head counts, screened
+  or not (the email names them to their C-suite, it never contacts them).
+  The plan doc lists it per account under `allocation.l3_first_name` when
+  facts are given.
+- **The pick** carries `campaign_row` / `campaign_ids` = the landing row,
+  `head_row`, `vars` (`{name: value}` for every walk fact the landing row
+  needs, `l3_first_name` included) and `vars_expire` (the earliest R1
+  `expires_at` used; absent when none). `allocation.walk` in the plan doc
+  counts `fell_back`, `no_row_fits`, `facts_pending` and each head -> row
+  landing.
+- **routing.json** gains two RESERVED keys, always written (`{}` when
+  empty; dispatch reads the presence of `person_vars` as "R4 or later"):
+  `person_vars` (`{record_id: vars}`, routed picks with vars only) and
+  `person_vars_expire` (`{record_id: vars_expire}`, only picks with an
+  expiring fact).
+- **Live evidence** (read-only, `--what-if-live --date 2026-10-05`, the 25
+  accounts of `tools/finder/runs/2026-10-05-proof2-find-accounts.csv`):
+  `runs/2026-10-05-rda-accept.json` (no facts): 45 picks, 20
+  `fill:facts_pending` (C-suite slow-listing 10, L3 slow-listing 7, L2
+  slow-listing 3), facts-needed 16 accounts (10 need name + days, 6 name
+  only). `runs/2026-10-05-rda-accept-facts.json` (a HAND-MADE facts file:
+  2 accounts with days, 2 no days, 1 none; not research output): of the 10
+  C-suite slow-listing allotments 2 stay on slow-listing, 2 fall back to
+  listing-named, 6 to content advice (1 `none` + 5 accounts with no facts);
+  8 `fill:no_row_fits` (L3/L2 slow-listing picks at accounts with no
+  `listing_name`: those rows have no Fallback); 37 picks, 6 in
+  `person_vars`; 3 of the 5 accounts have no banked head, so their
+  `l3_first_name` is the literal. **Superseded by the review fix:**
+  `runs/2026-10-05-rda-fix-facts.json` (same cohort and facts file): 45
+  picks, 0 `fill:no_row_fits`, 13 `fill:facts_pending` (the 5 C-suite
+  allotments at unresearched accounts stay on slow-listing, plus 8 L3/L2
+  slow-listing picks); C-suite slow-listing chain 7 slow-listing (2 with
+  vars), 2 listing-named, 1 content (the researched `none`); 6 in
+  `person_vars`.
+
 **2026-10-05, Share % allocation** (contracts C3, C5, C6 in
 `context/process/15-process-upgrade-build.md`; design
 `context/outbound-2026-10.html`). Node 4 is fill + allocate. The load-bearing
@@ -257,7 +360,7 @@ The load-bearing facts:
 | 1 | Demand + daily totals + Rules | `sheet.read_demand`, `sheet.read_daily_totals`, `sheet.read_rules` / `max_per_level` | `demand` |
 | 2 | Pick accounts | `accounts.py` (bank candidates first, never searched next) | `accounts` |
 | 3 | Refill trigger | `accounts.py` (`accounts:refill_needed` = never searched) | `accounts` (flag) |
-| 4 | Fill + allocate | `fill.py` (screening, one per level) + `allocate.py` (Share % split) | `fill` |
+| 4 | Fill + allocate | `fill.py` (screening, one per level, `l3_first_name`) + `allocate.py` (Share % split, the chain walk) + `facts.py` (the R1 reader) | `fill` |
 | 5 | Route | `route.py`, the one assigned row over `sheet.read_campaigns` | `route` |
 | 6 | Research trigger | `research.py` | `research` |
 | 9 | Write-back | `writeback.py`, driven off `dispatch execute`'s report | `writeback` |
@@ -281,17 +384,22 @@ python3 -m tools.planner writeback tools/ingest/runs/<date>-dispatch.json       
 python3 -m tools.planner writeback tools/ingest/runs/<date>-dispatch.json --apply
 python3 -m tools.planner loop                                # REFUSES (exit 2) until ported; the day runs via daily-loop.js
 python3 -m tools.planner plan --cohort tools/planner/runs/<date>-cohort.txt --label cohort-dry
+python3 -m tools.planner plan --cohort <cohort> --label b1-p2 --facts tools/research/runs/<date>-<label>-facts.json   # walk the chains
 python3 -m tools.planner.test_planner                        # every suite, no network
 ```
 
 **Test modules** (all green as of 2026-10-05 after the WP-C fixes, run
 via `python3 -m tools.planner.test_planner`, no network):
-`test_sheet_writeback.py` 54, `test_allocate.py` 18,
-`test_accounts_fill.py` 42, `test_route_run.py` 46, `test_loop.py` 25,
+`test_sheet_writeback.py` 54, `test_allocate.py` 18, `test_chain.py` 21
+(the Fallback chain walk, facts reader, facts-needed, `person_vars`; added
+2026-10-05), `test_accounts_fill.py` 44, `test_route_run.py` 46,
+`test_loop.py` 20,
 plus 1 canonical-fixture check in `test_planner.py` itself (the umbrella
-runner, not a separate suite). 186 test functions total. `fixtures/allocation_oct_2026/` is the allocation fixture (the live
+runner, not a separate suite). 189 test functions total. `fixtures/allocation_oct_2026/` is the allocation fixture (the live
 Oct 2026 month tab, the live Campaigns header with `Share %`, the Rules
-tab, four accounts whose people each land in one declared bucket); the
+tab, four accounts whose people each land in one declared bucket; since
+2026-10-05 a `Fallback` column and the chain row 2 -> row 14
+`listing-named` -> row 9 content, row 2 needing the listing facts); the
 tests patch it in memory, never on disk.
 `fixtures/campaigns_oct_2026/campaigns_tab.json` is a verbatim read-only
 snapshot of the live tab (2026-10-04); it lives in its own directory so
@@ -302,7 +410,8 @@ range.
 `<date>-research.json`, `<date>-refill.json` (`refill_accounts`: picked
 accounts never searched; `reverify_people`) and
 `<date>-<label>-contact.json` (the routed picks with `needs_contact`, the
-contact step's input); `writeback` reads a persisted
+contact step's input) and `<date>-<label>-facts-needed.json` (the listing
+researcher's input, the 2026-10-05 research block); `writeback` reads a persisted
 dispatch report (`tools.ingest.report.build_report`'s shape) plus the plan
 doc it was run against. Each lane's E goes to the row whose column-A label
 matches in a fresh read of the month tab taken right before that write
@@ -451,7 +560,7 @@ Gotchas that are not obvious:
 |---|---|
 | `demand` | `demand:no_demand` · `demand:lane_dropped` · `demand:unknown_lane` · `demand:no_day_column` |
 | `accounts` | `accounts:unreachable` · `accounts:nobody_found` · `accounts:not_available` · `accounts:no_domain` · `accounts:over_batch` · `accounts:cohort_unavailable` · `accounts:no_routable_row` |
-| `fill` | `fill:person_suppressed` · `fill:no_persona` · `fill:replied` · `fill:in_sequence` · `fill:contacted_recently` · `fill:lookup_failed` · `fill:no_row` · `fill:no_share` · `fill:exhausted_use_cases` · `fill:level_taken` · `fill:catch_all_cap` · `fill:account_cap` · `fill:held_planning` · `fill:over_daily_total` (this IS `FILL_PRECEDENCE`'s order, not an alphabetised list) |
+| `fill` | `fill:person_suppressed` · `fill:no_persona` · `fill:replied` · `fill:in_sequence` · `fill:contacted_recently` · `fill:lookup_failed` · `fill:no_row` · `fill:no_share` · `fill:exhausted_use_cases` · `fill:level_taken` · `fill:catch_all_cap` · `fill:account_cap` · `fill:no_row_fits` · `fill:held_planning` · `fill:over_daily_total` (this IS `FILL_PRECEDENCE`'s order, not an alphabetised list) |
 | `route` | `route:no_live_row` · `route:channel_mismatch` · `route:row_name_mismatch` · `route:sub_niche_excluded` · `route:no_campaign_id` · `route:exhausted_use_cases` · `route:no_e_row` · `route:segment_conflict` (this IS `ROUTE_PRECEDENCE`'s order) |
 | `research` | `research:hook_pending` · `research:hook_rejected` |
 | `writeback` | `writeback:no_day_column` · `writeback:no_lane_row` · `writeback:nothing_executed` · `writeback:already_written` · `writeback:ambiguous_lane` · `writeback:sheet_error` |
@@ -463,6 +572,9 @@ Flags (never affect `balance()`): `demand:capped_by_supply` (a lane's
 picks below its P) · `accounts:refill_needed` (picked, never searched) ·
 `fill:catch_all_used` · `fill:not_in_queue` · `fill:slice_derived` ·
 `fill:persona_from_title` · `fill:persona_from_level` · `fill:needs_contact` ·
+`fill:fell_back` (the walk landed past the chain head; detail `head -> row`) ·
+`fill:facts_pending` (no `--facts`, or no unexpired `listing_category` for
+the account: the pick kept its head, whose chain needs listing facts) ·
 `route:multi_use_case` · `route:segment_merged` · `research:already_approved` ·
 `writeback:overwrote` · `loop:refill_incomplete` (a refill ran but one or
 more of its targeted accounts still hadn't reached 4 distinct

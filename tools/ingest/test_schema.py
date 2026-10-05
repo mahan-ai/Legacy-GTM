@@ -828,6 +828,44 @@ def test_campaign_enrollments_provider_adds_unipile_and_keeps_the_retired_option
     # reaching this line at all is already proof none was attempted.
 
 
+# ================================================ people send fields (R4/R7)
+# `context/process/16-research-driven-allocation.md` R4/R7, as Luka confirmed
+# them (decisions.md 2026-10-05, "Send-time variables live on the person as
+# one `send_vars` field"): exactly two new people fields, `send_vars` and
+# `review_email`, both text, create-only. `hook_status` stays the approval
+# switch, so no `review_status` field is ever declared.
+
+def test_people_send_fields_desired_shape() -> None:
+    fields = {f["api_slug"]: f for f in schema.DESIRED["people"]}
+    for slug in ("send_vars", "review_email"):
+        check(f"{slug} is text with no options",
+              (fields[slug]["type"], fields[slug]["options"]), ("text", []))
+        check(f"{slug} carries a description", bool(fields[slug]["description"]), True)
+    check("no review_status field: hook_status is the one approval switch",
+          "review_status" in fields, False)
+
+
+def test_people_send_fields_check_then_apply_creates_only_them() -> None:
+    attrs = _desired_attributes()
+    options = _desired_options()
+    del attrs["people"]["send_vars"], attrs["people"]["review_email"]
+
+    report = schema.check(_FakeAttio(attrs, options))
+    check("check reports exactly the two attributes missing",
+          [s["id"] for s in report["stages"][0]["stopped"]],
+          ["people.send_vars", "people.review_email"])
+    check("check reports no option missing", report["stages"][1]["stopped"], [])
+    check("check balances", schema.balance(report), True)
+
+    fake = _FakeAttio(attrs, options, dry_run=False)
+    report = schema.apply_schema(fake, apply=True)
+    check("apply creates the two attributes and nothing else",
+          fake.log,
+          [("create_attribute", "people", "send_vars"),
+           ("create_attribute", "people", "review_email")])
+    check("apply balances", schema.balance(report), True)
+
+
 def main() -> int:
     for fn in (
         test_fixture_1_leasing_l2,
@@ -867,6 +905,8 @@ def main() -> int:
         test_campaign_enrollments_apply_creates_attributes_then_options,
         test_campaign_enrollments_apply_is_idempotent,
         test_campaign_enrollments_provider_adds_unipile_and_keeps_the_retired_option,
+        test_people_send_fields_desired_shape,
+        test_people_send_fields_check_then_apply_creates_only_them,
     ):
         fn()
     if FAILURES:

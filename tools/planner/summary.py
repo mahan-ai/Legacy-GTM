@@ -58,7 +58,7 @@ FLAGS = {
 TOOLS = ('planner', 'finder', 'ingest', 'research')
 # Kinds where a re-run of the same step writes `-2`, `-3`...: only the newest
 # counts, or a re-run day would report its pushes and spend twice.
-DEDUPED_KINDS = frozenset({'plan', 'find', 'contact', 'contact_run', 'bank', 'dispatch'})
+DEDUPED_KINDS = frozenset({'plan', 'find', 'contact', 'contact_run', 'bank', 'dispatch', 'review'})
 PERSONA_ORDER = ('C-suite', 'Head of leasing', 'Head of operations',
                  'Leasing manager', 'Leasing agent')
 NO_CAMPAIGN = '(no campaign)'
@@ -71,7 +71,9 @@ ERRORS = ('api_error',)
 _B = r'b(\d+)'
 _PATTERNS = {
     'planner': [
-        (re.compile(_B + r'-(p1|p2|r[1-3]|final)(-\d+)?\.json'), 'plan'),
+        # f<k> (a re-plan with --facts after a listing research round)
+        # joined the loop with research-driven allocation (2026-10-05).
+        (re.compile(_B + r'-(p[1-3]|f\d+|r[1-4]|final)(-\d+)?\.json'), 'plan'),
         (re.compile(_B + r'-picks\.json'), 'picks'),
         (re.compile(_B + r'-(.+)\.json'), 'plan_artifact'),
     ],
@@ -86,6 +88,7 @@ _PATTERNS = {
     'ingest': [
         (re.compile(_B + r'-bank(-\d+)?\.json'), 'bank'),
         (re.compile(_B + r'-dispatch(-\d+)?\.json'), 'dispatch'),
+        (re.compile(_B + r'-review(-\d+)?\.json'), 'review'),
     ],
     'research': [
         (re.compile(_B + r'(-.+)?\.json'), 'research'),

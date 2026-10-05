@@ -491,7 +491,8 @@ def routing_table(routed: list[models.Routed], stage) -> dict[str, dict]:
 
     plus, once `with_people()` has been applied on the way to disk, the
     RESERVED top-level keys (`people`, `channels`, `person_channel`,
-    `person_campaign`) — never a segment (see `with_people`).
+    `person_campaign`, `person_vars`, `person_vars_expire`) — never a
+    segment (see `with_people`).
 
     `require` stays the union over the segment (what an older dispatch
     reads); `require_by_campaign` (2026-10-05 integration pass) keeps each
@@ -543,6 +544,17 @@ PERSON_CHANNEL_KEY = 'person_channel'  # {person record id: channel}
 # reading side; absent in older routing files, which dispatch still splits
 # evenly over the segment's ids.
 PERSON_CAMPAIGN_KEY = 'person_campaign'
+# R4 (16-research-driven-allocation.md, 2026-10-05): {person record id:
+# {name: value}}, the walk facts each routed pick's row needs (listing
+# facts, `l3_first_name`), merged into the lead's custom variables at
+# dispatch; and {person record id: the earliest R1 `expires_at` among
+# them} (a pick using only `l3_first_name` has no entry). Both keys are
+# always written, `{}` when empty. They are the render step's INPUT only
+# (decisions.md 2026-10-05, send_vars): `tools.ingest.review render` writes
+# them into the person's `send_vars` in Attio, and dispatch sends from
+# `send_vars`, never from these keys.
+PERSON_VARS_KEY = 'person_vars'
+PERSON_VARS_EXPIRE_KEY = 'person_vars_expire'
 
 
 def with_people(table: dict[str, dict], pick_dicts: list[dict],
@@ -571,6 +583,10 @@ def with_people(table: dict[str, dict], pick_dicts: list[dict],
     with exactly one campaign id to that id, so dispatch sends the person
     to the allocator's row rather than splitting a shared segment evenly.
 
+    `person_vars` / `person_vars_expire` (R4, 2026-10-05) carry each ROUTED
+    pick's walk facts (`PersonPick.vars`) and their earliest `expires_at`
+    (`PersonPick.vars_expire`); only picks with vars appear, and only those
+    with an expiring fact appear in the second map.
 
     Sorted and de-duplicated; a pick dict with no `record_id` (a dry-run
     person with no Attio record yet) is skipped rather than written as null.
@@ -618,4 +634,8 @@ def with_people(table: dict[str, dict], pick_dicts: list[dict],
         r.pick.record_id: r.campaign_ids[0]
         for r in routed if r.pick.record_id and len(r.campaign_ids) == 1
     }
+    with_vars = [r.pick for r in routed if r.pick.record_id and r.pick.vars]
+    out[PERSON_VARS_KEY] = {p.record_id: dict(p.vars) for p in with_vars}
+    out[PERSON_VARS_EXPIRE_KEY] = {p.record_id: p.vars_expire for p in with_vars
+                                   if p.vars_expire}
     return out

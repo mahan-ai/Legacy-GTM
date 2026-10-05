@@ -58,10 +58,18 @@ of `tools/ingest/CLAUDE.md` (write gotchas), `history/status.md` (state).
 | **slice** | text | `function/level/approach`, e.g. `Leasing/L2/sales` | `tools/ingest/schema.py backfill-slice`, finder later | makes "4 active per account, distinct slices" a query, not a computation |
 | **bench** | checkbox | | nothing (sweep, planner — not built) | found, not yet sent |
 | **sweep_no** | number | | nothing (sweep, planner — not built) | which sweep the person is reserved for |
-| **hook_status** | select | none, draft, approved, rejected | nothing (sweep, planner — not built) | node 6 of `04-decision-layer.md`, the research trigger |
+| **hook_status** | select | none, draft, approved, rejected | the hook stamp (`tools.research stamp`) and `tools.ingest.review render` write draft; Luka sets approved or rejected | node 6 of `04-decision-layer.md`, the research trigger; pre-flight's hook approval; since R7 (2026-10-05) also the one approval switch for every research-personalized email (`review_email`) |
 | **persona** | select | C-suite, Head of leasing, Head of operations, Leasing manager, Leasing agent | persona people search (2026-10-05) | which campaign family the person can enter; the Share % split groups people by it |
 | **found_via** | text | comma list: `linkedin`, `website` | persona people search | which sources found the person, to measure each source |
 | **contact_checked_at** | date | | contact step (emails for picks only, 2026-10-05) | a pick whose lookup failed is skipped for the next-best person instead of paying for the same lookup again |
+| **send_vars** | text | JSON object | `tools.ingest.review render` (R4, 2026-10-05) | every Smartlead variable for the person's next email in one field (Luka: no Attio field per variable), plus `_campaign` (the campaign row it was written for) and `_expires_at` (earliest research expiry). Dispatch sends its keys, never the `_` ones, and only when `_campaign` is the person's routed campaign |
+| **review_email** | text | | `tools.ingest.review render` (R7, 2026-10-05) | the personalized email Luka approves in the "To approve" view: subject and step-1 body of the pick's campaign, variables filled. Approval is `hook_status = approved`, and means approved for exactly this text: dispatch pushes a research-personalized pick only when its own render equals this field. Review only: the send uses `send_vars`, never this text |
+
+`send_vars` and `review_email` (R4/R7, `context/process/16-research-driven-allocation.md`;
+decisions.md 2026-10-05, "exactly two new people fields, ever") are declared
+in `tools/ingest/schema.py` and created on the next human-approved
+`schema apply --apply`; until then `schema check` lists them missing and
+every research-personalized pick holds `push:review_pending`.
 
 ## Campaign Enrollments — custom object, one row per person per campaign
 

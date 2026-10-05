@@ -16,14 +16,34 @@ Why it works the way it does:
     gets a fair slice of the top of the list, not just the biggest row.
   - The batch is trimmed to the channel's remaining daily total
     (`fill:over_daily_total`), proportionally to what each row was given.
+
+Research-driven allocation (16-research-driven-allocation.md R3, 2026-10-05):
+
+  - Share % allots each person to a chain HEAD (a row with a share; a
+    fallback-only row has a blank share and is reachable only by the walk),
+    so a chain's share applies to the chain as a whole.
+  - Then each allotment walks head -> `Fallback` -> ...: the first row the
+    person may take (`row_matches`, copy-angle not received) whose walk
+    facts (`models.WALK_FACT_NAMES`) are all present wins. Only those facts
+    are checked; every other required var stays dispatch's to hold.
+  - Hold and trim apply to the row the walk lands on. No row fits ->
+    `no_row_fits` (fill stops it `fill:no_row_fits`).
+  - Without facts (no `--facts`) nobody walks: every allotment keeps its
+    head, and one whose chain needs listing facts is `facts_pending`. The
+    same per account: an account with no unexpired `listing_category` was
+    not researched, which is not "no listing", so an allotment whose head
+    needs listing facts keeps the head (`facts_pending`) instead of
+    falling to a row that needs none.
 """
 from __future__ import annotations
 
+import dataclasses
 from dataclasses import dataclass, field
 from typing import Mapping, Sequence
 
 from .models import (
-    LINKEDIN, PERSONAS, STATUS_ARCHIVED, STATUS_LIVE, STATUS_PLANNING, CampaignRow,
+    ACCOUNT_FACT_NAMES, LINKEDIN, LISTING_CATEGORY, PERSONAS, STATUS_ARCHIVED, STATUS_LIVE,
+    STATUS_PLANNING, WALK_FACT_NAMES, CampaignRow, Fact,
 )
 from .route import _size_matches, _sub_niche_applies
 
@@ -54,8 +74,20 @@ class Candidate:
 
 @dataclass(frozen=True)
 class Assignment:
+    """`row` is the row the person goes to (the walk's landing row); `head`
+    the chain head Share % allotted (None = `row` is the head). `vars` are
+    the walk facts `row` needs, `vars_expire` the earliest R1 `expires_at`
+    among them."""
     candidate: Candidate
     row: CampaignRow
+    head: CampaignRow | None = None
+    vars: dict = field(default_factory=dict)
+    vars_expire: str | None = None
+    facts_pending: bool = False
+
+    @property
+    def fell_back(self) -> bool:
+        return self.head is not None and self.head.row != self.row.row
 
 
 @dataclass
@@ -63,8 +95,11 @@ class Allocation:
     picks: list[Assignment] = field(default_factory=list)    # Live, inside the daily total, best-first
     held: list[Assignment] = field(default_factory=list)     # Planning rows -> fill:held_planning
     trimmed: list[Assignment] = field(default_factory=list)  # over the channel total -> fill:over_daily_total
+    no_row_fits: list[tuple[Assignment, str]] = field(default_factory=list)  # (head allotment, why)
+    facts_needed: dict[str, list[str]] = field(default_factory=dict)        # account_id -> fact names
     groups: list[dict] = field(default_factory=list)
     channels: dict[str, dict] = field(default_factory=dict)
+    walk: dict = field(default_factory=dict)
 
 
 def largest_remainder(weights: Sequence[float], total: int) -> list[int]:
@@ -136,6 +171,86 @@ def eligible_rows(cand: Candidate,
     if not untried:
         return (), 'fill:exhausted_use_cases', ','.join(sorted(cand.tried_use_cases))
     return tuple(untried), None, ''
+
+
+# ------------------------------------------------------------ chains (R2/R3)
+
+
+def _levels(row: CampaignRow) -> frozenset[str]:
+    return frozenset(row.target_levels or (row.target_level,))
+
+
+def resolve_chain(head: CampaignRow, rows: Sequence[CampaignRow]) -> tuple[list[CampaignRow], dict | None]:
+    """`([head, fallback, ...], bad)`. Each `Fallback` names the next row by
+    its full name; the chain ends at a blank `Fallback`, or EARLY at a link
+    that names no non-Archived row at the same level, names two rows, or
+    loops back into the chain. `bad` describes that link (None when the
+    chain ended cleanly); it never raises."""
+    chain = [head]
+    while chain[-1].fallback:
+        cur = chain[-1]
+        hits = [r for r in rows if r.name == cur.fallback and r.status != STATUS_ARCHIVED]
+        why = ''
+        if not hits:
+            why = 'no Live or Planning row has that name'
+        elif len(hits) > 1:
+            why = 'rows ' + ','.join(str(r.row) for r in hits) + ' share that name'
+        elif _levels(hits[0]) != _levels(cur):
+            why = f'row {hits[0].row} is {hits[0].target_level}, not {cur.target_level}'
+        elif any(r.row == hits[0].row for r in chain):
+            why = f'cycle: row {hits[0].row} is already in the chain'
+        if why:
+            return chain, {'row': cur.row, 'name': cur.name, 'status': cur.status,
+                           'fallback': cur.fallback, 'detail': why}
+        chain.append(hits[0])
+    return chain, None
+
+
+def bad_fallbacks(rows: Sequence[CampaignRow]) -> list[dict]:
+    """Every Live/Planning row whose `Fallback` link ends a chain early
+    (`resolve_chain`'s `bad`), once each, by sheet row: the plan report's
+    `campaign_rows_bad_fallback`, listed even when no pick reached it."""
+    bad: dict[int, dict] = {}
+    for r in rows:
+        if r.status != STATUS_ARCHIVED and r.fallback:
+            _chain, link = resolve_chain(r, rows)
+            if link:
+                bad[link['row']] = link
+    return [bad[n] for n in sorted(bad)]
+
+
+def chain_fact_names(chain: Sequence[CampaignRow]) -> list[str]:
+    """The `ACCOUNT_FACT_NAMES` any row of the chain needs, in that tuple's
+    order: what research must supply before the walk can choose."""
+    needed = {v for r in chain for v in r.required_vars}
+    return [n for n in ACCOUNT_FACT_NAMES if n in needed]
+
+
+def walk(cand: Candidate, chain: Sequence[CampaignRow],
+         facts: Mapping[str, Fact]) -> tuple[Assignment | None, str]:
+    """The first row of `chain` this person may take (`row_matches`, a
+    copy-angle not received) whose `WALK_FACT_NAMES` needs are all in
+    `facts` (the account's unexpired facts plus `l3_first_name`), as an
+    Assignment carrying those facts' values; or `(None, why)` naming what
+    stopped each row."""
+    why = []
+    for r in chain:
+        if not row_matches(cand, r):
+            why.append(f'row {r.row} does not fit the person')
+            continue
+        if r.use_case in cand.tried_use_cases:
+            why.append(f'row {r.row} {r.use_case} already received')
+            continue
+        needs = [v for v in r.required_vars if v in WALK_FACT_NAMES]
+        missing = [v for v in needs if v not in facts]
+        if missing:
+            why.append(f'row {r.row} missing {",".join(missing)}')
+            continue
+        dated = [facts[v] for v in needs if facts[v].expires is not None]
+        expire = min(dated, key=lambda f: f.expires).expires_at if dated else None
+        return Assignment(cand, r, head=chain[0], vars={v: facts[v].value for v in needs},
+                          vars_expire=expire), ''
+    return None, '; '.join(why)
 
 
 def _best_first(c: Candidate) -> tuple:
@@ -211,12 +326,37 @@ def _trim_channel(live_c: list[Assignment], rem: int) -> tuple[list[Assignment],
     return kept, trimmed
 
 
+def _walk_report(landed: list[Assignment], no_fit: int, walked: bool) -> dict:
+    counts: dict[tuple[int, int], list] = {}
+    for a in landed:
+        head = a.head or a.row
+        counts.setdefault((head.row, a.row.row), [head, a.row, 0])[2] += 1
+    return {
+        'facts': walked,
+        'fell_back': sum(1 for a in landed if a.fell_back),
+        'no_row_fits': no_fit,
+        'facts_pending': sum(1 for a in landed if a.facts_pending),
+        'landed': [{'head': h.name, 'row': r.name, 'status': r.status, 'count': n}
+                   for (_h, _r), (h, r, n) in sorted(counts.items())],
+    }
+
+
 def allocate(cands: Sequence[Candidate], rows: Sequence[CampaignRow],
-             remaining: Mapping[str, int]) -> Allocation:
+             remaining: Mapping[str, int],
+             facts: Mapping[str, Mapping[str, Fact]] | None = None) -> Allocation:
     """Assign every candidate to exactly one of: a pick (Live row, inside
-    the channel's daily total), held (Planning row), or trimmed (over the
-    total). `remaining` is the channel's daily total still open; a channel
-    missing from it has nothing open."""
+    the channel's daily total), held (Planning row), trimmed (over the
+    total), or no_row_fits (the chain walk found no row). `remaining` is the
+    channel's daily total still open; a channel missing from it has nothing
+    open.
+
+    `facts` is `{account_id: {name: Fact}}`, the unexpired account facts
+    with `l3_first_name` added by fill for every account. None = no facts
+    file: nobody walks, every allotment keeps its head (`facts_pending`
+    when its chain needs listing facts). With facts, an account that has
+    no `listing_category` keeps the head too (`facts_pending`) when the
+    head needs listing facts. Either way `facts_needed` lists, per
+    account, the listing facts its head allotments' chains need."""
     rows_by_row = {r.row: r for r in rows}
     _check_inputs(cands, rows_by_row)
     order = sorted(cands, key=_best_first)
@@ -229,19 +369,52 @@ def allocate(cands: Sequence[Candidate], rows: Sequence[CampaignRow],
     keys = sorted(grouped, key=lambda k: (PERSONAS.index(k[0]) if k[0] in PERSONAS else len(PERSONAS), k[0], k[1]))
 
     result = Allocation()
-    live: list[Assignment] = []
+    allotted: list[Assignment] = []
     for persona, row_ids in keys:
         members = grouped[(persona, row_ids)]
         grows = [rows_by_row[i] for i in row_ids]
         assigned, quota = _assign_group(members, grows)
         result.groups.append(_group_report(persona, row_ids, grows, quota, assigned))
-        for a in assigned:
-            if a.row.status == STATUS_PLANNING:
-                result.held.append(a)
-            elif a.row.status == STATUS_LIVE:
-                live.append(a)
-            else:  # unreachable: _check_inputs only lets eligible rows through
-                raise ValueError(f'row {a.row.row} has status {a.row.status!r}')
+        allotted.extend(assigned)
+
+    # The walk (R3): head -> Fallback -> ..., per allotment.
+    chains: dict[int, list[CampaignRow]] = {}
+    landed: list[Assignment] = []
+    needed: dict[str, set[str]] = {}
+    for a in allotted:
+        if a.row.row not in chains:
+            chains[a.row.row] = resolve_chain(a.row, rows)[0]
+        chain = chains[a.row.row]
+        names = chain_fact_names(chain)
+        if names:
+            needed.setdefault(a.candidate.account_id, set()).update(names)
+        if facts is None:
+            landed.append(dataclasses.replace(a, head=a.row, facts_pending=bool(names)))
+            continue
+        acc_facts = facts.get(a.candidate.account_id, {})
+        if LISTING_CATEGORY not in acc_facts and any(v in ACCOUNT_FACT_NAMES
+                                                     for v in a.row.required_vars):
+            # Not researched (or expired): the walk can't tell "no listing"
+            # from "unknown", so the pick waits on its head.
+            landed.append(dataclasses.replace(a, head=a.row, facts_pending=True))
+            continue
+        got, why = walk(a.candidate, chain, acc_facts)
+        if got is None:
+            result.no_row_fits.append((a, f'head row {a.row.row} {a.row.name}: {why}'))
+        else:
+            landed.append(got)
+    result.facts_needed = {acc: [n for n in ACCOUNT_FACT_NAMES if n in names]
+                           for acc, names in needed.items()}
+    result.walk = _walk_report(landed, len(result.no_row_fits), facts is not None)
+
+    live: list[Assignment] = []
+    for a in landed:
+        if a.row.status == STATUS_PLANNING:
+            result.held.append(a)
+        elif a.row.status == STATUS_LIVE:
+            live.append(a)
+        else:  # unreachable: heads pass _check_inputs, fallbacks are never Archived
+            raise ValueError(f'row {a.row.row} has status {a.row.status!r}')
 
     channels = sorted(set(remaining) | {a.row.channel for a in live + result.held})
     kept_all: list[Assignment] = []
@@ -257,6 +430,8 @@ def allocate(cands: Sequence[Candidate], rows: Sequence[CampaignRow],
     result.picks = sorted(kept_all, key=lambda a: _best_first(a.candidate))
     result.held.sort(key=lambda a: _best_first(a.candidate))
     result.trimmed.sort(key=lambda a: _best_first(a.candidate))
+    result.no_row_fits.sort(key=lambda t: _best_first(t[0].candidate))
     out_ids = [a.candidate.record_id for a in result.picks + result.held + result.trimmed]
+    out_ids += [a.candidate.record_id for a, _why in result.no_row_fits]
     assert sorted(out_ids) == sorted(c.record_id for c in cands), 'allocator lost or duplicated a person'
     return result

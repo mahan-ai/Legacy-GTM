@@ -17,7 +17,7 @@ ledger and raises `LedgerError`.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date, datetime
 
 from tools.ingest.account_state import ACCOUNT_CAP  # noqa: F401  (re-exported for callers)
@@ -130,6 +130,33 @@ _LEVEL_ROLE_PERSONA = {
 }
 
 
+# R3 (16-research-driven-allocation.md, agreed 2026-10-05): the facts
+# researched BEFORE allocation. A copy of `tools/research/facts.py`'s tuple,
+# never an import: the R1 file shape is the contract. The chain walk checks
+# only these plus `l3_first_name`; every other required var (firstName,
+# outreach_hook, ...) counts as present and stays guarded by dispatch.
+# R5 writes `listing_category` for every account it researched (with_days,
+# no_days, none), so an account without one was not researched (or its
+# facts expired): unknown, never "no listing".
+LISTING_CATEGORY = 'listing_category'
+ACCOUNT_FACT_NAMES = (LISTING_CATEGORY, 'listing_name', 'listing_days')
+L3_FIRST_NAME = 'l3_first_name'
+L3_FALLBACK_NAME = 'someone on your team'   # no banked head of leasing or operations
+WALK_FACT_NAMES = ACCOUNT_FACT_NAMES + (L3_FIRST_NAME,)
+
+
+@dataclass(frozen=True)
+class Fact:
+    """One unexpired fact as the chain walk sees it. `expires_at` is the R1
+    cell as written (a date or an ISO datetime) and `expires` its parsed
+    instant; both blank/None for a computed fact (`l3_first_name`) that
+    never expires."""
+    value: str
+    expires_at: str = ''
+    expires: datetime | None = None
+    found_at: str = ''
+
+
 def persona_from_level_role(level: str | None, role_type: str | None) -> str | None:
     """A persona from the person's `target_level` + `role_type` alone, for a
     banked person whose persona is blank and whose title the finder's rules
@@ -232,6 +259,10 @@ class CampaignRow:
     # The Department cell comma-split (`'Leasing, Operations'`); `()` is a
     # wildcard. `function` keeps the raw text for reports and old callers.
     departments: tuple[str, ...] = ()
+    # R2 (2026-10-05): the `Fallback` cell, the full name of the next row
+    # in this row's chain ('' at the end of a chain, or on a tab without
+    # the column). Resolved by `allocate.resolve_chain`.
+    fallback: str = ''
 
     @property
     def live(self) -> bool:
@@ -358,6 +389,13 @@ class PersonPick:
     persona_source: str = 'record'   # 'record' | 'title' | 'level_role'
     company_domain: str | None = None
     job_title: str | None = None
+    # R3 (2026-10-05): the chain head Share % allotted (`campaign_row` is
+    # the row the walk landed on), the walk facts that row needs
+    # ({name: value}, `l3_first_name` included) and the earliest R1
+    # `expires_at` among them (None when no R1 fact is used).
+    head_row: int | None = None
+    vars: dict = field(default_factory=dict)
+    vars_expire: str | None = None
 
     @property
     def ledger_id(self) -> str:
@@ -369,7 +407,7 @@ class PersonPick:
         `channel` is read by dispatch out of the plan doc via routing.json;
         `linkedin` lets a downstream reader see the URL a LinkedIn lead
         needs without re-fetching the person record."""
-        return {
+        out = {
             'slice_derived': self.slice_derived,
             'record_id': self.record_id,
             'account_id': self.account_id,
@@ -396,7 +434,12 @@ class PersonPick:
             'persona_source': self.persona_source,
             'company_domain': self.company_domain,
             'job_title': self.job_title,
+            'head_row': self.head_row,
+            'vars': dict(self.vars),
         }
+        if self.vars_expire:   # absent when no R1 fact is used
+            out['vars_expire'] = self.vars_expire
+        return out
 
 
 @dataclass(frozen=True)

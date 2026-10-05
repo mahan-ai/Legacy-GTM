@@ -144,6 +144,27 @@ DESIRED: dict[str, list[dict]] = {
             "options": [],
             "description": "When an email lookup last ran for this person (emails are looked up only for picks).",
         },
+        # R4/R7 (context/process/16-research-driven-allocation.md; Luka
+        # 2026-10-05, decisions.md "Send-time variables live on the person as
+        # one `send_vars` field": "exactly two new people fields, ever").
+        # `tools.ingest.review render` writes both (and `hook_status = draft`
+        # when the email changed); dispatch sends `send_vars`' own keys and
+        # pushes a personalized email only when `hook_status` is approved for
+        # exactly the text in `review_email`. A new variable needs no field.
+        {
+            "api_slug": "send_vars",
+            "title": "Send vars",
+            "type": "text",
+            "options": [],
+            "description": "Every Smartlead variable for this person's next email as one JSON object, plus _campaign (the campaign row it was written for) and _expires_at. Keys starting with _ are never sent.",
+        },
+        {
+            "api_slug": "review_email",
+            "title": "Review email",
+            "type": "text",
+            "options": [],
+            "description": "The personalized email for Luka to approve (Hook status): subject and step-1 body with its variables filled. Review only; the send uses Send vars, never this text.",
+        },
     ],
     # Three create-only attributes for the Smartlead migration (WP11), copied
     # verbatim from the design doc (`context/process/10-smartlead-migration.md`

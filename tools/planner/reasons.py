@@ -68,6 +68,25 @@ Flags: `fill:persona_from_title` / `fill:persona_from_level` say how a
 blank persona was derived; `fill:needs_contact` marks a pick with no
 sendable email yet. `accounts:refill_needed` now means the picked account
 was never searched (`people_found_at` empty).
+
+**2026-10-05, research-driven allocation (16-research-driven-allocation.md
+R3).** Share % allots a person to a chain head; the walk then takes the
+first row of the head's `Fallback` chain the person may take whose listing
+facts are present and unexpired:
+
+- `fill:no_row_fits` (stop, the contract's `alloc:no_row_fits`): no row in
+  the chain fits (every row's copy-angle received, or a fact missing on
+  each). After the caps (the person held a level slot) and before
+  `fill:held_planning` (the Planning hold applies to the row the walk
+  lands on).
+- `fill:fell_back` (flag): the walk landed past the head; detail
+  `head -> row`.
+- `fill:facts_pending` (flag): a plan without `--facts` does not walk; the
+  pick keeps its head, whose chain needs listing facts the research step
+  has not supplied yet. With `--facts`, the same for an account the files
+  give no unexpired `listing_category` (not researched, research failed,
+  or expired: unknown, never "no listing"); dispatch then holds the pick
+  `push:missing_variable` until the facts land.
 """
 
 PLANNER_STAGES = ('demand', 'accounts', 'fill', 'route', 'research', 'writeback', 'sweep',
@@ -164,7 +183,7 @@ FLAGS = {
     # flag_unqueued`'s docstring.
     'fill': frozenset({'fill:catch_all_used', 'fill:not_in_queue', 'fill:slice_derived',
                        'fill:persona_from_title', 'fill:persona_from_level',
-                       'fill:needs_contact'}),
+                       'fill:needs_contact', 'fill:fell_back', 'fill:facts_pending'}),
     # `route:no_e_row`: the pick routes, but its lane has no row on the
     # month tab, so write-back cannot record its E (`writeback:no_lane_row`).
     'route': frozenset({'route:multi_use_case', 'route:segment_merged', 'route:no_e_row'}),
@@ -185,7 +204,7 @@ FILL_PRECEDENCE = (
     'fill:person_suppressed', 'fill:no_persona', 'fill:replied', 'fill:in_sequence',
     'fill:contacted_recently', 'fill:lookup_failed', 'fill:no_row', 'fill:no_share',
     'fill:exhausted_use_cases', 'fill:level_taken', 'fill:catch_all_cap', 'fill:account_cap',
-    'fill:held_planning', 'fill:over_daily_total',
+    'fill:no_row_fits', 'fill:held_planning', 'fill:over_daily_total',
 )
 REASONS['fill'] = frozenset(FILL_PRECEDENCE)
 ROUTE_PRECEDENCE = (

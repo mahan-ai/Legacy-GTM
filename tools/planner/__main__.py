@@ -3,7 +3,7 @@ CLI for tools/planner.
 
     python3 -m tools.planner plan [--accounts 25] [--apply] [--date YYYY-MM-DD]
             [--label planner] [--fixtures DIR] [--no-report] [--cohort PATH]
-            [--what-if-live]
+            [--what-if-live] [--facts PATH ...]
     python3 -m tools.planner writeback <dispatch-report.json> [--plan PATH] [--apply]
             [--force] [--date YYYY-MM-DD] [--label writeback] [--fixtures DIR] [--no-report]
     python3 -m tools.planner loop [--apply] [--max-batches 20] [--label L]
@@ -29,8 +29,20 @@ dispatch input.
 
 `plan` writes `<date>-plan.json`, `<date>-routing.json`,
 `<date>-research.json`, `<date>-refill.json` (refill = picked accounts never
-searched, plus emails to re-verify) and `<date>-<label>-contact.json` (the
-routed picks with no sendable email yet, the contact step's input).
+searched, plus emails to re-verify), `<date>-<label>-contact.json` (the
+routed picks with no sendable email yet, the contact step's input) and
+`<date>-<label>-facts-needed.json` (the accounts whose chains need listing
+facts, `[{account_id, domain, names}]`, the listing researcher's input).
+
+`--facts PATH` (repeatable; R3, `context/process/16-research-driven-allocation.md`):
+the R1 facts files from `tools.research listings ingest`. With them every
+pick walks its chain head's `Fallback` chain to the first row whose listing
+facts exist and have not expired (judged now, or at 00:00 UTC on `--date`
+when that is later). An account the files give no unexpired
+`listing_category` was not researched: its picks keep their heads,
+flagged `fill:facts_pending`, as do all picks without `--facts`.
+An account's listing facts all come from one file (the newest
+`listing_category`'s).
 
 `loop` REFUSES to run (exit 2, `LOOP_NOT_PORTED`, 2026-10-05): `loop.py`
 no longer calls the finder (it lists accounts needing a `tools.finder find`
@@ -190,6 +202,7 @@ def cmd_plan(args) -> int:
         attio=attio, sheet=gsheet, today=today, accounts=args.accounts,
         apply=args.apply, label=args.label, write_run_report=not args.no_report,
         cohort_path=args.cohort, what_if_live=args.what_if_live,
+        facts_paths=args.facts,
     )
 
     print(report.get('ledger_rendered', ''))
@@ -201,6 +214,7 @@ def cmd_plan(args) -> int:
     artifacts = report.get('artifacts', {})
     for key in ('plan', 'routing', 'research', 'refill', 'contact'):
         print(f"{key}: {artifacts.get(key)}")
+    print(f"facts-needed: {artifacts.get('facts_needed')}")
 
     _print_summary(attio, args.apply)
     return 0
@@ -281,6 +295,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_plan.add_argument('--cohort', default=None)
     # Proofs only: Planning rows read as Live in memory; refused with --apply.
     p_plan.add_argument('--what-if-live', dest='what_if_live', action='store_true')
+    # R1 facts files (repeatable): with them the plan walks each chain.
+    p_plan.add_argument('--facts', action='append', default=None, metavar='PATH')
     p_plan.set_defaults(func=cmd_plan)
 
     p_wb = sub.add_parser('writeback')
@@ -323,6 +339,9 @@ def main(argv=None) -> int:
         # met by running more batches, never a bigger one (decisions.md).
         parser.error(f'--accounts {args.accounts}: batches are {BATCH_CAP} accounts, no more '
                      f'(context/process/decisions.md, 2026-09-15); run more batches instead')
+    for path in getattr(args, 'facts', None) or []:
+        if not os.path.isfile(path):
+            parser.error(f'--facts {path}: no such file')
     if getattr(args, 'cohort', None):
         # Same rule, the cohort's own size in place of --accounts: a cohort
         # IS the batch (Luka, 2026-09-15 evening), so a cohort file longer

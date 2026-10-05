@@ -1,9 +1,9 @@
 """
 Orchestration (`context/process/04-decision-layer.md`, `06-instantly-dispatch.md`):
 wires nodes 1-6 to one `Ledger('planner', ...)`, in the order demand ->
-accounts -> fill (+ allocate) -> route -> research, then persists the five
-hand-off artifacts (plan, routing, research, refill, contact) and the run
-report. `writeback()` is the separate node-9 entry
+accounts -> fill (+ allocate) -> route -> research, then persists the six
+hand-off artifacts (plan, routing, research, refill, contact, facts-needed)
+and the run report. `writeback()` is the separate node-9 entry
 point, run later against a dispatch `execute` report.
 
 Every ledger call this module makes DIRECTLY goes through `_ledger_safe`,
@@ -14,7 +14,7 @@ the printed truth agree. Calls made by `accounts.py`/`fill.py`/`route.py`/
 `research.py` on their OWN stages are that module's responsibility, not
 re-wrapped here.
 
-Three of the six imported sibling modules would otherwise be shadowed by a
+Three of the imported sibling modules would otherwise be shadowed by a
 same-named parameter or function this file defines (`sheet` is a keyword
 argument on both `plan()` and `writeback()`; `accounts` is `plan()`'s batch
 size; `writeback` is this module's own node-9 function) — each is imported
@@ -40,15 +40,16 @@ import importlib
 import json
 import math
 import os
-from datetime import date
+from datetime import date, datetime
 
 from ..ingest.attio import Attio
 from ..ingest.ledger import Ledger, LedgerError
 from ..ingest.report import _slugify, build_report, now_iso, write_report
 from ..ingest.segment import key_and_facts
 
-from . import fill, models, reasons, research, route
+from . import allocate, fill, models, reasons, research, route
 from . import accounts as accounts_mod
+from . import facts as facts_mod
 from . import sheet as sheet_mod
 
 writeback_mod = importlib.import_module('.writeback', __package__)
@@ -115,6 +116,7 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
          label: str = 'planner', write_run_report: bool = True,
          report_dir: str | None = None, out_dir: str | None = None,
          cohort_path: str | None = None, what_if_live: bool = False,
+         facts_paths: list[str] | None = None, facts_now: datetime | None = None,
          progress=None) -> dict:
     """Nodes 1-6, in order, on one `Ledger('planner', REASONS, FLAGS)`.
 
@@ -138,9 +140,19 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
     file's company record ids, in file order (`accounts_mod.pick_cohort`),
     and `accounts_requested` becomes the cohort's own size; `cohort_path`
     and `cohort_ids` are recorded in the plan doc and the run report.
+
+    `facts_paths` (`--facts`, R3 in 16-research-driven-allocation.md): the
+    R1 facts files, read before anything else (an unreadable file raises
+    `ValueError`), judged against `facts_mod.as_of(today, facts_now)`
+    (`facts_now` None = the clock; tests pin it). With them each
+    pick walks its chain head's `Fallback` chain; without them nobody walks.
+    Either way `<date>-<label>-facts-needed.json` lists the accounts whose
+    chains need listing facts.
     """
     if what_if_live and apply:
         raise ValueError('--what-if-live is dry-run only')
+    facts_index = (facts_mod.load(facts_paths, facts_mod.as_of(today, facts_now))
+                   if facts_paths else None)
 
     say = progress or (lambda m: None)
     started = now_iso()
@@ -216,6 +228,11 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
             if r.name_mismatch:
                 say(f'route:row_name_mismatch — row {r.row} {r.name} ({r.status}): '
                     f'{r.name_mismatch}; it routes nobody until the name and columns agree')
+        for bad in allocate.bad_fallbacks(rows):
+            say(f'bad Fallback — row {bad["row"]} {bad["name"]} -> {bad["fallback"]!r}: '
+                f'{bad["detail"]}; its chain ends at row {bad["row"]}')
+        if facts_index is not None:
+            say(f'facts: {facts_index.summary}')
         persona_fn, persona_module = fill.load_persona_fn()
         rank_fn, rank_module = fill.load_rank_fn()
 
@@ -234,12 +251,13 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
         say(f'node 4: fill + allocate over {len(picked)} account(s)')
         result = fill.fill(picked, fill_stage, today=today, rows=rows,
                            max_per_level=max_per_level, remaining=remaining,
-                           rank_fn=rank_fn, persona_fn=persona_fn)
+                           rank_fn=rank_fn, persona_fn=persona_fn, facts=facts_index)
         picks = result.picks
         stops = _stop_counts(fill_stage)
         say(f'node 4: {len(picks)} pick(s); persona sources {result.persona_counts}; '
             f'held {stops.get("fill:held_planning", 0)}, '
-            f'trimmed {stops.get("fill:over_daily_total", 0)}')
+            f'trimmed {stops.get("fill:over_daily_total", 0)}, '
+            f'no row fits {stops.get("fill:no_row_fits", 0)}; walk {result.allocation["walk"]}')
 
         for d in demands:
             got = sum(1 for p in picks if models.lane_key(p.channel, p.lane)
@@ -295,6 +313,8 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
     research_path = os.path.join(out_directory, f'{stem}-research.json')
     refill_path = os.path.join(out_directory, f'{stem}-refill.json')
     contact_path = os.path.join(out_directory, f'{date_str}-{_slugify(label)}-contact.json')
+    facts_needed_path = os.path.join(out_directory,
+                                     f'{date_str}-{_slugify(label)}-facts-needed.json')
 
     routed_by_id = {r.pick.ledger_id: r for r in routed}
     pick_dicts = []
@@ -326,6 +346,8 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
     daily_totals = {ch: t.to_dict() for ch, t in totals.items()}
     allocation = result.allocation if result is not None else {}
     reverify = result.reverify if result is not None else []
+    facts_needed = result.facts_needed if result is not None else []
+    facts_summary = facts_index.summary if facts_index is not None else None
 
     plan_doc = {
         'date': date_str,
@@ -346,6 +368,8 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
         'research_path': research_path,
         'refill_path': refill_path,
         'contact_path': contact_path,
+        'facts_paths': list(facts_paths or []),
+        'facts_needed_path': facts_needed_path,
     }
 
     _write_json(plan_path, plan_doc)
@@ -363,6 +387,9 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
         'reverify_people': reverify,            # an email on file older than the bench age
     })
     _write_json(contact_path, contact_dicts)
+    # R3: research's input (`listings prepare --accounts`), written by every
+    # plan, `[]` when no chain needs listing facts.
+    _write_json(facts_needed_path, facts_needed)
 
     # -------------------------------------------------------------- report
     ended = now_iso()
@@ -384,6 +411,8 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
         'flag_unqueued_notes': flag_unqueued_notes,
         'what_if_live': what_if_live,
         'what_if_rows': what_if_rows,
+        'facts': facts_summary,
+        'facts_needed': len(facts_needed),
         'max_per_level': max_per_level,
         'max_per_level_source': mpl_source,
         'rules_note': rules_note,
@@ -401,6 +430,9 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
              'reason': 'route:row_name_mismatch', 'detail': r.name_mismatch}
             for r in rows if r.name_mismatch
         ],
+        # Every Live/Planning row whose Fallback ends its chain early (names
+        # no Live/Planning row at its level, two rows, or loops back).
+        'campaign_rows_bad_fallback': allocate.bad_fallbacks(rows),
     }
     if note:
         extra['note'] = note
@@ -419,6 +451,7 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
         'research': research_path,
         'refill': refill_path,
         'contact': contact_path,
+        'facts_needed': facts_needed_path,
         'run_report': report_path,
     }
     return report

@@ -4038,9 +4038,12 @@ def test_ledger_dispatch_stations() -> None:
     pu = stopped_reasons(push_stage)
     # `dispatch:pilot_cap` needs `execute(..., max_push=N)`, which this
     # shared, no-cap fixture never passes — its own dedicated fixture is
-    # `test_dispatch_max_push`.
+    # `test_dispatch_max_push`. The R4/R7 holds (2026-10-05) need a routing
+    # that carries `person_vars`, which this legacy-shaped fixture never
+    # does; their dedicated fixtures are `test_person_vars` and `test_review`.
     check("push: every reachable reason has a fixture", set(pu),
-          set(REASONS["push"]) - {"dispatch:pilot_cap"})
+          set(REASONS["push"]) - {"dispatch:pilot_cap", "push:fact_expired",
+                                  "push:review_pending", "push:review_rejected"})
     for reason, ids in pu.items():
         check(f"push: {reason} lands once", len(ids), 1)
     # 5 original + 1 WPU9 row (p-heldunknown, the only one of the six new

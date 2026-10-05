@@ -959,7 +959,9 @@ def test_plan_full_fixture_dry_batch():
     check("routing.json `person_campaign` == each routed pick's one campaign",
           table.get('person_campaign'),
           {rid: p['campaign_ids'][0] for rid, p in by_id.items() if p['campaign_ids']})
-    reserved = {'people', 'channels', 'person_channel', 'person_campaign'}
+    reserved = {'people', 'channels', 'person_channel', 'person_campaign', 'person_vars',
+                'person_vars_expire'}
+    check_true('every reserved key is written', reserved <= set(table), sorted(table))
     check_true('reserved keys are never segment keys', not (reserved & set(normalize_routing(table))))
 
     # demand:no_day_column, reached the way the `--fixtures DIR` CLI reaches
@@ -1057,9 +1059,10 @@ def _alloc_rows() -> list[models.CampaignRow]:
 
 
 def test_alloc_fixture_rows_parse():
-    """The U4 Campaigns tab (header in live order, `Share %` at column D)
-    reads as the shared rows R2-R12 plus the name-mismatched R13: status,
-    share, id and departments per row. R12 is the live tab's 'Archieved'
+    """The U4 Campaigns tab (header in live order, `Share %` at column D,
+    `Fallback` last) reads as the shared rows R2-R12, the name-mismatched
+    R13 and R14, the fallback-only middle of R2's chain (Share blank):
+    status, share, id and departments per row. R12 is the live tab's 'Archieved'
     typo with '50' typed in: share None, never eligible for anyone."""
     from .allocate import Candidate, row_matches
     header = _alloc_ranges()[sheet.CAMPAIGNS_RANGE][0]
@@ -1079,7 +1082,12 @@ def test_alloc_fixture_rows_parse():
         11: ('Live', 30.0, 'cid-l1-content', ('Leasing',), 'leasing-time'),
         12: ('Archived', None, '3964369', ('Leasing',), 'owner-report'),
         13: ('Live', 0.0, 'cid-l1-mismatch', ('Leasing',), 'speed-to-lead'),
+        14: ('Live', None, 'cid-l4-named', ('Leasing',), 'listing-named'),
     })
+    check('R2 chain: row 2 -> row 14 -> row 9 (Fallback, R2)',
+          {r.row: r.fallback for r in rows if r.fallback},
+          {2: 'sales/Leasing/L4/C-suite/11-250/listing-named',
+           14: 'content/Leasing/L4/C-suite/11-250/leasing-time'})
     r12 = next(r for r in rows if r.row == 12)
     check('R12 keeps its typo and raw share', (r12.status_raw, r12.share_raw), ('Archieved', '50'))
     ceo = Candidate(record_id='x', account_id='a', persona='C-suite', level='L4',
@@ -1121,7 +1129,7 @@ def test_route_assigned_row_only():
           [(r.pick.record_id, r.campaign_ids, r.use_cases) for r in routed],
           [('d-ok', ('cid-l4-sales',), ('leasing-service',))])
     check('assigned: required vars are the row\'s own', routed[0].required_vars if routed else None,
-          ('firstName', 'outreach_hook'))
+          ('firstName', 'l3_first_name', 'listing_days', 'listing_name'))
     check('assigned: stop reasons', {k: v[0] for k, v in stops.items()}, {
         'd-blank': 'route:no_campaign_id', 'd-mismatch': 'route:row_name_mismatch',
         'd-planning': 'route:no_live_row', 'd-li': 'route:channel_mismatch',
@@ -1145,8 +1153,10 @@ def test_route_assigned_row_only():
                        employee_range='11-50', sub_niches=('Third-party PM',))
     stage = Ledger('planner', reasons.REASONS, reasons.FLAGS).stage('route')
     routed, _ = route.route_picks([unassigned], rows, stage)
+    # Row 14 (listing-named, the chain's middle row) is a Live L4 sales row
+    # too, so the field-matching path lists it.
     check('unassigned pick keeps the matching-rows union',
-          [sorted(r.campaign_ids) for r in routed], [['cid-l4-sales', 'cid-other']])
+          [sorted(r.campaign_ids) for r in routed], [['cid-l4-named', 'cid-l4-sales', 'cid-other']])
 
 
 def test_row_applies_department_membership():
@@ -1594,7 +1604,7 @@ def test_route_shared_segment_keeps_each_picks_campaign():
     mentor_cid = next(r.campaign_ids[0] for r in routed if r.pick.record_id == 's-mentor')
     check('the segment lists both campaigns', entry['campaigns'], sorted(['cid-l4-sales', mentor_cid]))
     check('each campaign keeps its own vars', entry['require_by_campaign']['cid-l4-sales'],
-          ['firstName', 'outreach_hook'])
+          ['firstName', 'l3_first_name', 'listing_days', 'listing_name'])
     pick_dicts = [{'record_id': p.record_id, 'channel': 'Email'} for p in picks]
     allow = route.with_people(table, pick_dicts, routed)
     check('allowlist = routed picks', allow['people'], ['s-mentor', 's-sales', 's-sales-2'])

@@ -69,7 +69,7 @@ import collections
 import json
 import sys
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import date, datetime, timezone
 
 from .attio import Attio, AttioError
 from . import events as _events
@@ -202,6 +202,20 @@ PERSON_CHANNEL_KEY = "person_channel"
 # `routing_person_campaigns()`; a person absent from it (or a routing.json
 # written before it existed) keeps the segment's even split unchanged.
 PERSON_CAMPAIGN_KEY = "person_campaign"
+# R4 (context/process/16-research-driven-allocation.md, 2026-10-05):
+# {person record id: {copy variable name: value}} — the walk facts
+# (listing_name, listing_days, l3_first_name, ...) the planner chose this
+# pick's row on. Dispatch never sends them from here: `tools.ingest.review
+# render` copies them into the person's `send_vars` field, and dispatch
+# sends only `send_vars` (Luka 2026-10-05, decisions.md "Send-time variables
+# live on the person as one `send_vars` field"), so what goes out is always
+# what Luka approved. Read by `routing_person_vars()`.
+PERSON_VARS_KEY = "person_vars"
+# {person record id: the earliest `expires_at` among that pick's facts} — a
+# date `YYYY-MM-DD` (00:00 UTC that day) or an ISO datetime. The render
+# writes it into `send_vars` as `_expires_at`. Read by
+# `routing_person_vars_expire()`.
+PERSON_VARS_EXPIRE_KEY = "person_vars_expire"
 # A RESERVED routing key whose value is ignored. Routing files written
 # before 2026-09-24 may carry `"linkedin_provider": ...` (it once picked the
 # run's LinkedIn provider); `normalize_routing` still skips it so such a
@@ -235,11 +249,14 @@ def normalize_routing(routing: dict) -> dict[str, dict]:
     same way and read separately by `routing_channels()` /
     `routing_person_channels()`. `"linkedin_provider"`
     (`LINKEDIN_PROVIDER_KEY`) is skipped too, and its value is ignored.
+    `"person_vars"` and `"person_vars_expire"` (R4) are skipped the same
+    way; only `tools.ingest.review` reads them (`routing_person_vars()` /
+    `routing_person_vars_expire()`).
     """
     out: dict[str, dict] = {}
     for key, value in (routing or {}).items():
         if key in (PEOPLE_KEY, CHANNELS_KEY, PERSON_CHANNEL_KEY, PERSON_CAMPAIGN_KEY,
-                   LINKEDIN_PROVIDER_KEY):
+                   PERSON_VARS_KEY, PERSON_VARS_EXPIRE_KEY, LINKEDIN_PROVIDER_KEY):
             continue
         if isinstance(value, dict):
             out[key] = {
@@ -326,6 +343,123 @@ def routing_person_campaigns(routing: dict) -> dict[str, str]:
     if not isinstance(value, dict):
         return {}
     return {str(k): v for k, v in value.items() if isinstance(v, str) and v}
+
+
+def routing_person_vars(routing: dict) -> dict[str, dict[str, str]]:
+    """{person record id: {variable name: value}} from
+    `routing["person_vars"]`, or `{}` when the key is absent or not a dict.
+    Values go out as strings (the email providers take scalars only, as
+    `flatten` guarantees); a blank or non-scalar value is dropped rather
+    than sent, so it can never blank out a fact `flatten()` would fill."""
+    if not isinstance(routing, dict):
+        return {}
+    value = routing.get(PERSON_VARS_KEY)
+    if not isinstance(value, dict):
+        return {}
+    out: dict[str, dict[str, str]] = {}
+    for rid, facts in value.items():
+        if not isinstance(facts, dict):
+            continue
+        kept = {str(k): str(v).strip() for k, v in facts.items()
+                if isinstance(v, (str, int, float)) and not isinstance(v, bool)
+                and str(v).strip()}
+        if kept:
+            out[str(rid)] = kept
+    return out
+
+
+def routing_person_vars_expire(routing: dict) -> dict[str, str]:
+    """{person record id: expires_at} from `routing["person_vars_expire"]`,
+    or `{}`. Kept verbatim for `fact_expired` to judge (an unreadable value
+    counts as expired there); only an explicit null is dropped. A pick with
+    no entry carries no expiring fact (`l3_first_name` alone, say)."""
+    if not isinstance(routing, dict):
+        return {}
+    value = routing.get(PERSON_VARS_EXPIRE_KEY)
+    if not isinstance(value, dict):
+        return {}
+    return {str(k): v for k, v in value.items() if v is not None}
+
+
+def parse_expiry(value) -> datetime | None:
+    """`YYYY-MM-DD` as 00:00 UTC that day, or an ISO datetime (a naive one
+    read as UTC). None for anything else."""
+    if not isinstance(value, str) or not value.strip():
+        return None
+    text = value.strip()
+    try:
+        if len(text) == 10:
+            d = date.fromisoformat(text)
+            return datetime(d.year, d.month, d.day, tzinfo=timezone.utc)
+        when = datetime.fromisoformat(text.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return when if when.tzinfo else when.replace(tzinfo=timezone.utc)
+
+
+def fact_expired(expires_at, now: datetime) -> bool:
+    """R1: a fact is valid while now < expires_at. True at or after it, and
+    for an expiry that cannot be read (fail closed: a fact whose freshness
+    is unknown is never sent)."""
+    when = parse_expiry(expires_at)
+    return when is None or now >= when
+
+
+# R4/R7 as Luka confirmed them (decisions.md 2026-10-05, "Send-time
+# variables live on the person as one `send_vars` field": "Yes, build it").
+# Exactly two person fields (`schema.DESIRED`): `send_vars`, a JSON object
+# of every per-pick variable plus `_campaign` (the campaign row name it was
+# written for) and `_expires_at` (the earliest R1 `expires_at` among its
+# facts); and `review_email`, the rendered email Luka reads. `hook_status`
+# stays the one approval switch. `tools.ingest.review render` writes all
+# three; dispatch only reads them, and its gate is `review.push_hold`.
+SEND_VARS = "send_vars"
+REVIEW_EMAIL = "review_email"
+HOOK_STATUS = "hook_status"
+DRAFT, APPROVED, REJECTED = "draft", "approved", "rejected"
+SV_CAMPAIGN, SV_EXPIRES = "_campaign", "_expires_at"
+# The per-pick variables the planner supplies (`tools/planner/models.py`
+# WALK_FACT_NAMES: the R1 account facts plus `l3_first_name`). Copy that
+# uses any of them is personalized by research: its values come only from
+# `send_vars`, and it pushes only once Luka approved that exact text.
+PICK_VARS = ("listing_category", "listing_name", "listing_days", "l3_first_name")
+
+
+def uses_pick_vars(copy_vars) -> bool:
+    """R7: the campaign's copy uses a per-pick variable (`PICK_VARS`). Copy
+    personalized by {{outreach_hook}} alone keeps today's rule, pre-flight's
+    `gate:hook_not_approved`, and is never held here."""
+    return any(v in PICK_VARS for v in (copy_vars or ()))
+
+
+def read_send_vars(person: dict | None) -> dict:
+    """The person's `send_vars` as a dict; `{}` when blank, not JSON, or
+    not a JSON object."""
+    text = Attio.value(person or {}, SEND_VARS)
+    if not isinstance(text, str) or not text.strip():
+        return {}
+    try:
+        value = json.loads(text)
+    except ValueError:
+        return {}
+    return value if isinstance(value, dict) else {}
+
+
+def send_vars_for(person: dict | None, campaign_name: str | None) -> dict:
+    """`read_send_vars(person)` when it was written for `campaign_name`
+    (its `_campaign`), else `{}`: variables written for another campaign,
+    an earlier cycle's email say, never ride this one (R4)."""
+    sv = read_send_vars(person)
+    return sv if campaign_name and sv.get(SV_CAMPAIGN) == campaign_name else {}
+
+
+def sendable(send_vars: dict | None) -> dict[str, str]:
+    """What `send_vars` sends: every key not starting with `_`, scalar
+    values as trimmed strings. A blank is dropped, so it can never blank out
+    a fact `flatten()` would fill."""
+    return {str(k): str(v).strip() for k, v in (send_vars or {}).items()
+            if not str(k).startswith("_") and isinstance(v, (str, int, float))
+            and not isinstance(v, bool) and str(v).strip()}
 
 
 def narrow_to_person(cids: list[str], record_id: str,
@@ -449,7 +583,8 @@ LINKEDIN_CUSTOM_VARS = ("outreach_hook",)
 
 def lead_payload(person: dict, company: dict | None,
                  variables: dict[str, str] | None = None, *,
-                 channel: str = "Email", engine: dict | None = None) -> dict:
+                 channel: str = "Email", engine: dict | None = None,
+                 send_vars: dict | None = None) -> dict:
     """The exact body the provider's `add_lead` posts for this person, in
     OUR vocabulary (see this module's own docstring, "PROVIDER CONTRACT").
 
@@ -459,7 +594,9 @@ def lead_payload(person: dict, company: dict | None,
     them); it is never a way to send a different set than the guard read.
 
     `channel="Email"` (the default) reproduces today's payload byte for
-    byte: the full `flatten()` set as `custom_variables`. `channel=
+    byte: the full `flatten()` set as `custom_variables`, less the two R4/R7
+    person fields (`send_vars`, `review_email`), which never ride a send as
+    themselves. `channel=
     "LinkedIn"` (WPL2) adds two things on top of the SAME built-in fields —
     `profile_url` from `Attio.value(person, 'linkedin')`, taken VERBATIM,
     never canonicalised (a `www.` prefix must survive a push byte-for-byte —
@@ -486,6 +623,14 @@ def lead_payload(person: dict, company: dict | None,
     already carried onto the `Lead` (recipient timezone/state, the
     rendered steps) plus what the judged campaign dict itself carries
     (sender ids, sender first name).
+
+    `send_vars` (R4, 2026-10-05): the person's `send_vars` for THIS
+    campaign (`send_vars_for`). Its sendable keys (`sendable`: never the `_`
+    ones) are merged into `custom_variables` on either channel, winning
+    over `flatten()` (or `variables`) on a name clash: they are the values
+    the email Luka approved was rendered with. `resolve_required` reads them
+    from here like any other custom variable. None or `{}` leaves the
+    payload exactly as before.
     """
     first, last = _names(person)
     company_name = (Attio.value(company, "name") if company else None) or ""
@@ -511,7 +656,15 @@ def lead_payload(person: dict, company: dict | None,
         if engine is not None:
             payload["engine"] = engine
     else:
-        payload["custom_variables"] = flatten(person, company) if variables is None else variables
+        if variables is None:
+            # R4/R7: the JSON bundle and the rendered email are never lead
+            # fields themselves; `send_vars` rides only as its own keys.
+            variables = {k: v for k, v in flatten(person, company).items()
+                         if k not in (SEND_VARS, REVIEW_EMAIL)}
+        payload["custom_variables"] = variables
+    extra = sendable(send_vars)
+    if extra:
+        payload["custom_variables"] = {**payload["custom_variables"], **extra}
     return payload
 
 
@@ -692,7 +845,8 @@ def required_for(entry: dict, cid: str, campaigns: dict) -> list[str]:
 
 def cannot_go(person: dict, company: dict | None, tried: set[str],
               options: list[tuple[str, str]],
-              required_by_cid: dict[str, list[str]]) -> str | None:
+              required_by_cid: dict[str, list[str]], *,
+              send_vars: dict | None = None) -> str | None:
     """Why execute will drop this person before the push, known before the
     lead gate runs: every option's use case already tried (`assign` would
     return None), or every live option is missing a Required variable.
@@ -707,10 +861,15 @@ def cannot_go(person: dict, company: dict | None, tried: set[str],
     copy needs can still go via another option, so this only calls someone
     blocked when EVERY live option would hold them — the same verdict the
     guard would reach whichever option `assign` eventually picks.
+
+    `send_vars` (R4) is the person's `send_vars` for the campaign they are
+    routed to, judged present here exactly as the push guard will judge
+    them, so a pick routed on its listing facts still claims its company
+    slot.
     """
     if all(token and token in tried for _, token in options):
         return "exhausted"
-    payload = lead_payload(person, company)
+    payload = lead_payload(person, company, send_vars=send_vars)
     if options and all(missing_required(payload, required_by_cid.get(cid, []))
                        for cid, _ in options):
         return "missing_variables"
@@ -1169,8 +1328,22 @@ class Dispatcher:
         segment, since segments are visited largest-first (an unrelated
         tie-break) and the cap is a property of the run, not of which
         segment happens to be walked first.
+
+        **Researched facts and review** (R4/R7,
+        `context/process/16-research-driven-allocation.md`, decisions.md
+        2026-10-05 "send_vars"). An Email pick's variables come from the
+        person's `send_vars` written for its campaign (`send_vars_for`),
+        never from the routing file. A pick whose copy uses a per-pick
+        variable (`uses_pick_vars`) pushes only when `review.push_hold`
+        lets it: `send_vars` written for this campaign and unexpired,
+        `hook_status` approved, and dispatch's own render equal to the
+        stored `review_email`. Otherwise it stops `push:review_pending`,
+        `push:review_rejected` or `push:fact_expired`, before the enrollment
+        write. Copy without a per-pick variable (hook copy included) pushes
+        exactly as before.
         """
         from . import preflight          # preflight imports this module; no cycle at load
+        from . import review             # review imports this module too
         say = progress or (lambda m: None)
         started = now_iso()
         led = Ledger("ingest", vocabulary=REASONS, flag_vocabulary=FLAGS)
@@ -1255,6 +1428,8 @@ class Dispatcher:
                 "unrouted_people": rep.get("unrouted_people", 0),
                 "held_missing_variables": rep.get("held_missing_variables", 0),
                 "held_preflight": rep.get("held_preflight", 0),
+                "held_fact_expired": rep.get("held_fact_expired", 0),
+                "held_review": rep.get("held_review", 0),
                 "already_in_instantly": rep.get("already_in_instantly", 0),
                 "already_in_campaign": rep.get("already_in_campaign", 0),
                 # The 25-account rule's three numbers, on disk for the same
@@ -1460,6 +1635,11 @@ class Dispatcher:
             "campaigns_missing_bcc": missing_bcc,
             "missing_variables": {}, "held_missing_variables": 0,
             "held_preflight": 0, "already_in_instantly": 0,
+            # R4/R7 (2026-10-05): picks held at push because their
+            # `send_vars` expired (`push:fact_expired`), or because their
+            # personalized email is not approved as rendered
+            # (`push:review_pending` / `push:review_rejected`).
+            "held_fact_expired": 0, "held_review": 0,
             # The batch allowlist's two numbers. `batch_people` is None when
             # the routing carried no `people` key (unbounded, legacy);
             # `not_in_batch` counts the queue entries left for a later batch;
@@ -1664,6 +1844,11 @@ class Dispatcher:
                                     q.record_id, person_campaigns)
             options = [(cid, campaigns[cid]["token"]) for cid in cids]
             req = required_by_cid_by_key[key]
+            # R4: the person's `send_vars` for their one campaign, so a pick
+            # whose listing facts live there is not called blocked (none on
+            # LinkedIn, or when the segment's even split leaves several ids).
+            sv = (send_vars_for(q.person, campaigns[cids[0]]["name"] or cids[0])
+                  if ch == "Email" and len(cids) == 1 else {})
             # `Lead.campaign_codes`: the bare blocking codes EVERY live
             # option for this lead shares — `no_seat`/`sequence_missing`
             # from `judge_campaign`'s own `blocking_codes` — the same "only
@@ -1709,7 +1894,7 @@ class Dispatcher:
                 needs_hook=any(campaigns[c]["uses_hook"] or "outreach_hook" in req.get(c, [])
                               for c in cids),
                 blocked=cannot_go(q.person, q.company, history[q.record_id]["tokens"],
-                                  options, req),
+                                  options, req, send_vars=sv),
                 channel=ch,
                 campaign_codes=campaign_codes,
                 render_candidates=render_candidates))
@@ -2027,7 +2212,23 @@ class Dispatcher:
                             if rendered is not None:
                                 engine_lead.rendered_steps = rendered
                             engine = engine_order_facts(engine_lead, campaigns[pick])
-                    payload = lead_payload(q.person, q.company, channel=ch, engine=engine)
+                    # R4/R7: an Email pick's variables come from its person's
+                    # `send_vars` written for THIS campaign, never from the
+                    # routing file. Copy that uses a per-pick variable is
+                    # gated on Luka's approval; without `send_vars` for this
+                    # campaign there is nothing approved to send, so it holds
+                    # `push:review_pending` before the guard would call its
+                    # listing facts missing.
+                    pick_name = campaigns[pick]["name"] or pick
+                    sv = send_vars_for(q.person, pick_name) if ch == "Email" else {}
+                    gated = ch == "Email" and uses_pick_vars(campaigns[pick].get("copy_required_vars"))
+                    if gated and not sv:
+                        report["held_review"] += 1
+                        _ledger_safe(push_stage.stop, q.record_id, "push:review_pending",
+                                    f"no send_vars written for {pick_name} (review render)")
+                        continue
+                    payload = lead_payload(q.person, q.company, channel=ch, engine=engine,
+                                           send_vars=sv)
                     missing = missing_required(payload, required_by_cid.get(pick, []))
                     if missing:
                         report["held_missing_variables"] += 1
@@ -2044,6 +2245,25 @@ class Dispatcher:
                         self._remove_entry(q)
                         _ledger_safe(push_stage.stop, q.record_id, "push:already_enrolled")
                         continue
+                    # R4/R7: the approved email, exactly. `review.push_hold`
+                    # holds a gated pick whose `send_vars` expired
+                    # (`push:fact_expired`), whose `hook_status` is not
+                    # approved, or whose stored `review_email` is not this
+                    # push's own render (`push:review_pending` /
+                    # `push:review_rejected`): an approval never carries
+                    # over to text Luka did not see. Held before any write:
+                    # nothing is enrolled and the queue entry stays.
+                    if gated:
+                        hold = review.push_hold(
+                            q.person, sv, pick_name,
+                            review.step_one_judged(campaigns[pick].get("steps")),
+                            payload, datetime.now(timezone.utc))
+                        if hold:
+                            code, why = hold
+                            report["held_fact_expired" if code == "push:fact_expired"
+                                   else "held_review"] += 1
+                            _ledger_safe(push_stage.stop, q.record_id, code, why)
+                            continue
                     # Snapshot this company's sweep_state the FIRST time this
                     # run touches it, before any write of ours can have changed
                     # it — the value a failed push here would need to restore.
@@ -2426,8 +2646,12 @@ def verdict(report: dict) -> tuple[int, list[str]]:
     n_campaign = sum(len(c.get("failures") or []) for c in campaigns.values())
     # A dry run never pushes (`pushed` is 0 by construction), so `routed` —
     # the count of people enroll-and-pushed, dry or not — is what "something
-    # got through" means on both paths.
-    moved = (report.get("routed") or 0) or (report.get("pushed") or 0)
+    # got through" means on both paths. R4/R7 (2026-10-05): a pick held
+    # only for Luka's approval (`held_review`) or for facts that went stale
+    # (`held_fact_expired`, re-researched next run) passed every check and
+    # has its campaign; both are the expected state, never a failed batch.
+    moved = ((report.get("routed") or 0) or (report.get("pushed") or 0)
+             or (report.get("held_review") or 0) or (report.get("held_fact_expired") or 0))
     every_campaign_failed = bool(campaigns) and not any(c.get("ok") for c in campaigns.values())
     hard_stop = every_campaign_failed or (bool(lead_failures) and not moved)
 

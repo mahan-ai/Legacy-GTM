@@ -6,9 +6,10 @@ tools/planner/test_planner.py — the package's one entry point:
 Stdlib only, no network, no subprocess, never `apply=True`. This file does
 two things, in order:
 
-  1. Runs the five unit suites this package has — `test_sheet_writeback`
+  1. Runs the six unit suites this package has — `test_sheet_writeback`
      (models/reasons/sheet/writeback), `test_allocate` (the Share %
-     allocator), `test_accounts_fill` (accounts/fill), `test_route_run`
+     allocator), `test_chain` (the Fallback chain walk, facts, facts-needed,
+     person_vars), `test_accounts_fill` (accounts/fill), `test_route_run`
      (route/research/run/CLI over `fixtures/allocation_oct_2026/`),
      `test_loop` (the daily batch driver) — each is its own process-free
      `main()` / `run_all()`, called here so one command proves the whole
@@ -40,6 +41,7 @@ from . import run, sheet
 
 from . import test_accounts_fill as _taf
 from . import test_allocate as _tal
+from . import test_chain as _tch
 from . import test_loop as _tl
 from . import test_route_run as _trr
 from . import test_sheet_writeback as _tsw
@@ -187,6 +189,7 @@ def _run_sibling(label: str, module) -> int:
 def main() -> int:
     rc_sheet = _run_sibling('test_sheet_writeback (spine)', _tsw)
     rc_alloc = _run_sibling('test_allocate (allocator)', _tal)
+    rc_chain = _run_sibling('test_chain (chain walk)', _tch)
     rc_fill = _run_sibling('test_accounts_fill (accounts/fill)', _taf)
     rc_route = _run_sibling('test_route_run (route/run/CLI)', _trr)
     rc_loop = _run_sibling('test_loop (daily driver)', _tl)
@@ -200,13 +203,13 @@ def main() -> int:
         except Exception as e:  # noqa: BLE001
             FAILURES.append(f"{test.__name__} raised {type(e).__name__}: {e}")
 
-    if FAILURES or rc_sheet or rc_alloc or rc_fill or rc_route or rc_loop:
+    if FAILURES or rc_sheet or rc_alloc or rc_chain or rc_fill or rc_route or rc_loop:
         print(f"\n{len(FAILURES)} FAILURE(S) surfaced directly in test_planner.py:")
         for f in FAILURES:
             print(f"- {f}")
         return 1
 
-    print(f"\nOK — test_sheet_writeback, test_allocate, test_accounts_fill, test_route_run, test_loop "
+    print(f"\nOK — test_sheet_writeback, test_allocate, test_chain, test_accounts_fill, test_route_run, test_loop "
           f"all green, plus {len(TESTS)} canonical-fixture route/research check(s)")
     return 0
 
