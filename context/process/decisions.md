@@ -510,3 +510,10 @@ Luka reproduced three gaps offline against `tools/linkedin/convex/send.ts` (arou
 - **Approval:** `hook_status` stays the one switch; approved means approved for this exact text.
 - **Dispatch:** expands `send_vars` into Smartlead `custom_variables` (they win over `flatten()`; `_` keys never sent); `required_for` counts its keys; holds `push:fact_expired` when now >= `_found_at` + 48 h; ignores `send_vars` whose `_campaign` is not the person's routed campaign (held `push:review_pending`); pushes a personalized pick only when `hook_status` is approved AND its own render equals `review_email`.
 - **Supersedes** routing.json `person_vars` / `person_vars_expire` (R4) and the separate `review_status` field (R7 draft). The planner still reads the facts file for the chain walk and carries `vars` on each pick, which the render step writes into `send_vars`.
+
+### 2026-10-05 · Only sales campaigns have 3 emails (Luka, via the copy session)
+
+- **Luka:** "reduce all campaings that are not sales, to only 2 emails. only sales emails have 3."
+- **Sequences:** podcast, mentorship and content = 2 steps (day 0, day 3; delays after-semantics `[3, 0]`). Sales = 3 steps (day 0, 3, 8; `[3, 5, 0]`). Step 3 is removed from the non-sales campaigns in the outline doc.
+- **Code:** nothing assumes 3. `copy_doc.py` takes each campaign's steps and its "delays per step" row from the copy itself and refuses a mismatch, and `preflight.delays_ok` only requires the last delay to be 0.
+- **Open:** the new campaigns' copy lives in the Google outline doc (`1cQst9w0NA9_nZivfpUB8DO2o8rkjA6Wu88NOu8zivzE`), while `campaign_reconcile` builds Smartlead sequences from the markdown copy doc that `copy_doc.py` parses. The new copy has to reach that format (with a "delays per step" row per campaign) before reconcile can create the 11 campaigns.
