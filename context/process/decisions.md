@@ -483,3 +483,14 @@ Luka reproduced three gaps offline against `tools/linkedin/convex/send.ts` (arou
 - **Who does the research:** "claude does all the research throughout the entire process. not me, not a VA. i just approve the personalization and copy for each personalized email." The listing step is a Claude research agent; Luka approves each personalized email (the approval step is not designed yet).
 - **50 proof accounts (gtm-hub-5d's run, `context/research/listing-dom-test-2026-10-05.md`):** category 1 = 15 (up to 6 more pending an alternative-source test), category 2 = 22, category 3 = 6. Method: the Rentwell audit's (firm's own listing feed, then the address on Zillow, days from the latest "Listed for rent" row, not the days-on-Zillow counter).
 - **Consequence for the build (not started):** a lead missing a required variable is held, never sent with a blank, so categories 1 and 2 need separate campaign rows (one requiring `listing_name, listing_days`, one requiring `listing_name`), and the planner must route by the category the listing agent writes per pick. Variables travel per pick straight to Smartlead (proposed, awaiting Luka's "go, no Attio").
+
+### 2026-10-05 · Allocation and dispatch depend on per-account research (Luka, via gtm-hub-5d)
+
+- **Luka:** "i dont care about the flowchart. i just want you to keep in mind the entire process. cause this does seem like new added requirements of campaign allocation / dispatch based on research data. and its variable right"
+- **New requirement:** which campaign a person goes to, and what their email says, now depends on research done per account (listing category, listing name, days on market, the account's L3 first name). Those results vary by account and over time: an account's category can change between cycles, and listing facts go stale within about 48 hours.
+- **Consequences for the build (not started; contract from gtm-hub-5d after Luka answers whether Share % applies across a whole fallback chain):**
+  - Research runs per account per cycle, after people are found and before allocation, and is never reused across cycles.
+  - Results travel per batch (a facts file), not as Attio fields; per-pick variables reach Smartlead as custom variables at push.
+  - Campaign rows declare the facts they need and a fallback row; allocation routes each person by their account's facts.
+  - Dispatch re-checks freshness: listing facts older than ~48 hours at push are re-researched or the pick falls back, never sent stale.
+- **Design owner:** the 6-stage model proposed by gtm-hub-5d (one design for both sessions); this session builds the planner / allocation / dispatch side from its contract.
