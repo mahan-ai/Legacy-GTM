@@ -194,6 +194,14 @@ CHANNELS_KEY = "channels"
 # `routing_person_channels()`; every person absent from this map defaults to
 # "Email", the same convention `CHANNELS_KEY` uses.
 PERSON_CHANNEL_KEY = "person_channel"
+# {person record id: campaign id} — the planner's ONE campaign per pick
+# (C6, 2026-10-05 integration pass). Two picks can share a segment key with
+# different campaigns (the key carries no seniority and no lane); without
+# this map `assign()` would split them evenly over the segment's ids and
+# lose the allocator's `Share %` choice. Read by
+# `routing_person_campaigns()`; a person absent from it (or a routing.json
+# written before it existed) keeps the segment's even split unchanged.
+PERSON_CAMPAIGN_KEY = "person_campaign"
 # A RESERVED routing key whose value is ignored. Routing files written
 # before 2026-09-24 may carry `"linkedin_provider": ...` (it once picked the
 # run's LinkedIn provider); `normalize_routing` still skips it so such a
@@ -230,13 +238,22 @@ def normalize_routing(routing: dict) -> dict[str, dict]:
     """
     out: dict[str, dict] = {}
     for key, value in (routing or {}).items():
-        if key in (PEOPLE_KEY, CHANNELS_KEY, PERSON_CHANNEL_KEY, LINKEDIN_PROVIDER_KEY):
+        if key in (PEOPLE_KEY, CHANNELS_KEY, PERSON_CHANNEL_KEY, PERSON_CAMPAIGN_KEY,
+                   LINKEDIN_PROVIDER_KEY):
             continue
         if isinstance(value, dict):
             out[key] = {
                 "campaigns": [c for c in (value.get("campaigns") or []) if isinstance(c, str)],
                 "require": [v for v in (value.get("require") or []) if isinstance(v, str)],
             }
+            # Optional (planner, 2026-10-05): each campaign's OWN required
+            # vars, so a segment shared by two rows never holds one row's
+            # people on the other row's variables. Absent = `require` alone.
+            by_cid = value.get("require_by_campaign")
+            if isinstance(by_cid, dict):
+                out[key]["require_by_campaign"] = {
+                    str(c): [v for v in (vs or []) if isinstance(v, str)]
+                    for c, vs in by_cid.items() if isinstance(vs, list)}
         else:
             out[key] = {"campaigns": [c for c in (value or []) if isinstance(c, str)],
                         "require": []}
@@ -296,6 +313,33 @@ def routing_person_channels(routing: dict) -> dict[str, str]:
     if not isinstance(value, dict):
         return {}
     return {str(k): v for k, v in value.items() if v in ("Email", "LinkedIn")}
+
+
+def routing_person_campaigns(routing: dict) -> dict[str, str]:
+    """{person record id: campaign id} from `routing["person_campaign"]`, or
+    `{}` when the key is absent or not a dict (every person then keeps the
+    segment's even split, exactly as before the map existed). Non-string
+    or blank values are dropped rather than trusted."""
+    if not isinstance(routing, dict):
+        return {}
+    value = routing.get(PERSON_CAMPAIGN_KEY)
+    if not isinstance(value, dict):
+        return {}
+    return {str(k): v for k, v in value.items() if isinstance(v, str) and v}
+
+
+def narrow_to_person(cids: list[str], record_id: str,
+                     person_campaigns: dict[str, str]) -> list[str]:
+    """The campaign ids THIS person may be offered: the segment's live ids
+    on their channel, narrowed to their one planner-chosen campaign when
+    `person_campaign` names one. A named campaign that is not among `cids`
+    (it failed the campaign gate, or belongs to another channel) leaves
+    nothing — the person is never re-routed to a campaign the allocator did
+    not choose for them."""
+    chosen = person_campaigns.get(record_id)
+    if chosen is None:
+        return list(cids)
+    return [chosen] if chosen in cids else []
 
 
 def people_order(routing: dict) -> list[str] | None:
@@ -641,7 +685,9 @@ def required_for(entry: dict, cid: str, campaigns: dict) -> list[str]:
     its own).
     """
     copy_vars = set(campaigns.get(cid, {}).get("copy_required_vars") or [])
-    return sorted(set(entry.get("require") or []) | copy_vars)
+    by_cid = entry.get("require_by_campaign") or {}
+    declared = by_cid[cid] if cid in by_cid else (entry.get("require") or [])
+    return sorted(set(declared) | copy_vars)
 
 
 def cannot_go(person: dict, company: dict | None, tried: set[str],
@@ -1294,6 +1340,8 @@ class Dispatcher:
         # written before WPL2 behaves byte for byte as it always did.
         self._channels = routing_channels(routing)
         person_channels = routing_person_channels(routing)
+        # 2026-10-05 integration pass: the planner's one campaign per pick.
+        person_campaigns = routing_person_campaigns(routing)
 
         # Campaign gate: every id judged against ITS OWN channel's provider
         # once, up front, and before any Attio read. The judge carries
@@ -1580,8 +1628,10 @@ class Dispatcher:
         # to only ever check "does the segment have any live cid at all".
         batch = [(key, q) for key, seg in segments.items() if live_plan.get(key)
                  for q in seg.people
-                 if any(self.channel_for(c) == person_channels.get(q.record_id, "Email")
-                       for c in live_plan[key])]
+                 if narrow_to_person(
+                     [c for c in live_plan[key]
+                      if self.channel_for(c) == person_channels.get(q.record_id, "Email")],
+                     q.record_id, person_campaigns)]
         history = self._history({q.record_id for _, q in batch}, say)
 
         # Lead gate: one batch, one membership question to Instantly. A lead
@@ -1610,7 +1660,8 @@ class Dispatcher:
             # THEIR channel's campaigns). `batch` above already guarantees
             # this list is non-empty for every entry here.
             ch = person_channels.get(q.record_id, "Email")
-            cids = [cid for cid in live_plan[key] if self.channel_for(cid) == ch]
+            cids = narrow_to_person([cid for cid in live_plan[key] if self.channel_for(cid) == ch],
+                                    q.record_id, person_campaigns)
             options = [(cid, campaigns[cid]["token"]) for cid in cids]
             req = required_by_cid_by_key[key]
             # `Lead.campaign_codes`: the bare blocking codes EVERY live
@@ -1849,16 +1900,26 @@ class Dispatcher:
             def _cids_for(ch: str) -> list[str]:
                 return li_cids_seg if ch == "LinkedIn" else email_cids_seg
 
+            def _person_cids(q) -> list[str]:
+                return narrow_to_person(_cids_for(person_channels.get(q.record_id, "Email")),
+                                        q.record_id, person_campaigns)
+
             for q in seg.people:
-                ch = person_channels.get(q.record_id, "Email")
-                if _cids_for(ch):
+                if _person_cids(q):
                     _ledger_safe(route_stage.pass_on, q.record_id)
+                elif person_campaigns.get(q.record_id) in entry["campaigns"]:
+                    # The planner's one campaign for this person is in the
+                    # segment but not live (failed the campaign gate): held
+                    # under the segment-level code, never re-routed.
+                    report["unrouted_people"] += 1
+                    _ledger_safe(route_stage.stop, q.record_id,
+                                "route:campaign_failed_preflight",
+                                person_campaigns[q.record_id])
                 else:
                     report["unrouted_people"] += 1
                     _ledger_safe(route_stage.stop, q.record_id, "route:unrouted_segment")
 
-            routed_seg_people = [q for q in seg.people
-                                 if _cids_for(person_channels.get(q.record_id, "Email"))]
+            routed_seg_people = [q for q in seg.people if _person_cids(q)]
 
             people = []
             for q in routed_seg_people:
@@ -1893,12 +1954,17 @@ class Dispatcher:
             # THAT channel's live cids (requirement #4) — a segment mixing
             # both channels' people must never let a LinkedIn person's
             # history collide with an Email campaign's load, or the reverse.
-            by_channel: dict[str, list[Queued]] = {}
+            # Grouped by (channel, the person's own campaign options): with
+            # `person_campaign` each pinned person forms a one-option group
+            # with everyone pinned to the same campaign; unpinned people keep
+            # the channel's full set and its even split.
+            by_channel: dict[tuple[str, tuple[str, ...]], list[Queued]] = {}
             for q in people:
-                by_channel.setdefault(person_channels.get(q.record_id, "Email"), []).append(q)
+                group = (person_channels.get(q.record_id, "Email"), tuple(_person_cids(q)))
+                by_channel.setdefault(group, []).append(q)
 
-            for ch, group_people in by_channel.items():
-                group_cids = _cids_for(ch)
+            for (ch, group_cids_t), group_people in by_channel.items():
+                group_cids = list(group_cids_t)
                 options = [(cid, campaigns[cid]["token"]) for cid in group_cids]
                 # THIS segment's own routing row union each live campaign's
                 # copy — see `required_for`'s docstring for why this is

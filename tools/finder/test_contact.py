@@ -317,8 +317,8 @@ def test_fixture_cli_dry_run():
         check('dry run writes nothing', [r['record_id'] for r in extra['rows'] if r['written']], [])
         check('stage counts',
               {s['name']: (s['arrived'], s['passed']) for s in report['stages']},
-              {'pick': (19, 11), 'convention': (10, 3), 'finders': (7, 5), 'verify': (9, 5),
-               'outcome': (11, 6), 'write': (12, 12), 'queue': (8, 7)})
+              {'pick': (19, 11), 'recheck': (1, 1), 'convention': (10, 3), 'finders': (7, 5),
+               'verify': (8, 4), 'outcome': (11, 6), 'write': (12, 12), 'queue': (8, 7)})
         stops = {s['name']: {x['id']: x['reason'] for x in s['stopped']} for s in report['stages']}
         check('P2: convention candidate not verified', stops['convention'].get('p02-convention-miss'),
               'convention:not_verified')
@@ -372,7 +372,11 @@ def test_fixture_cli_dry_run():
         check('P10 costs nothing', rows['p10-on-file']['cost_usd_est'], 0.0)
         check('P18 costs one verify', rows['p18-on-file-stale']['cost_usd_est'],
               load_config()['unit_cost_usd']['verify'])
-        check('re-check block', extra['rechecked'], {'picks': 1, 'still_sendable': 1})
+        check('re-check block', extra['rechecked'],
+              {'picks': 1, 'still_sendable': 1, 'fell_through': 0, 'replaced': 0})
+        check('P18 is re-verified on the recheck stage, never the main verify',
+              (_stage(report, 'recheck')['passed'],
+               'p18-on-file-stale' in json.dumps(_stage(report, 'verify'))), (1, False))
         check('on-file and skipped picks cost nothing',
               {rid: rows[rid]['cost_usd_est'] for rid in EXPECTED if rid not in LOOKED_UP},
               {rid: 0.0 for rid in EXPECTED if rid not in LOOKED_UP})
@@ -686,7 +690,8 @@ def test_probed_catch_all_cap():
 def test_stale_on_file():
     """Sendable addresses on file older than 30 days (or undated) are
     re-verified, never reported as found as they stand; 30 days is still
-    fresh; a stale Catch-all claims its account's slot at pick time."""
+    fresh; a stale Catch-all claims its account's slot at pick time. A
+    rejected one (s-invalid) falls through to a lookup (I7, 2026-10-05)."""
     attio = {
         'companies': [_company('c-s', 's.example.com', catch_all='No'),
                       _company('c-y', 'y.example.com', catch_all='Yes')],
@@ -717,7 +722,7 @@ def test_stale_on_file():
         rows = _rows(report)
         check('stale: outcomes',
               {r: (rows[r]['outcome'], rows[r]['reason']) for r in rows},
-              {'s-invalid': ('invalid', 'contact:invalid'),
+              {'s-invalid': ('not_found', 'contact:not_found'),
                's-nodate': ('found_verified', 'found'),
                's-30days': ('found_verified', 'contact:on_file'),
                's-ca-stale': ('found_catch_all', 'found'),
@@ -731,10 +736,85 @@ def test_stale_on_file():
                's-nodate': {'email_verification': 'Verified', 'contact_checked_at': TODAY},
                's-ca-stale': {'email_verification': 'Catch-all', 'contact_checked_at': TODAY}})
         check('stale: queue', fakes['queue'].posts, ['s-nodate', 's-30days', 's-ca-stale'])
-        check('stale: one verify run, the three stale addresses only',
+        # The re-verify is one run over the three stale addresses; Fay's
+        # fall-through then tries the convention gil@/hal@ teach ('first',
+        # which rebuilds her dead address and is rejected again) and the
+        # waterfall, which finds nothing.
+        check('stale: the recheck run, then the convention verify for the fall-through',
               [sorted(c[1]['emails']) for c in fakes['apify'].calls],
-              [['fay@s.example.com', 'gil@s.example.com', 'ivy@y.example.com']])
-        check('stale: no finder asked', sent, [])
+              [['fay@s.example.com', 'gil@s.example.com', 'ivy@y.example.com'],
+               ['fay@s.example.com']])
+        check('stale: the finders are asked about the fall-through only',
+              sorted({json.dumps(body, sort_keys=True).count('Fay') > 0 for _, body in sent}),
+              [True])
+
+
+def test_stale_invalid_falls_through():
+    """I7 (2026-10-05): a stale on-file address is re-verified first; when
+    vulnv rejects it the pick is NOT left at `invalid` (pre-flight would
+    hold it `gate:stale_verification` forever): the dead address is dropped,
+    teaches no convention, and the pick is looked up through the waterfall.
+    Found: the new address goes first, the dead one is removed. Not found:
+    `Invalid` is still written so the stale grade is never re-checked."""
+    attio = {
+        'companies': [_company('c-f', 'f.example.com', catch_all='No')],
+        'people': [
+            _person('f-moved', 'Max', 'Moe', 'c-f',
+                    emails=['ned.old@f.example.com', 'max@other.example.com'],
+                    verification='Verified', verified_on='2026-08-01'),
+            _person('f-gone', 'Ned', 'Nye', 'c-f', emails=['ned@f.example.com'],
+                    verification='Catch-all', verified_on='2026-07-01'),
+        ],
+        'queue': [],
+    }
+    vendors = {'verify': {'ned.old@f.example.com': 'invalid', 'ned@f.example.com': 'invalid',
+                          'max.moe@f.example.com': 'valid'},
+               'garbage': {}, 'vendor_errors': [],
+               'finds': {'findymail': {'max moe@f.example.com': 'max.moe@f.example.com'}}}
+    picks = [{'record_id': 'f-moved', 'account_id': 'c-f', 'campaign_ids': ['1'],
+              'needs_contact': True},
+             {'record_id': 'f-gone', 'account_id': 'c-f', 'campaign_id': '2',
+              'needs_contact': True}]
+    with tempfile.TemporaryDirectory() as d:
+        fakes, sent = _fakes(attio, vendors, dry_run=False)
+        code, report = run_contact(picks=picks, apply=True, label='t', today=TODAY,
+                                   runs_directory=d, **fakes)
+        check('fall-through: exit 0', code, 0)
+        _balanced('fall-through', report)
+        rows = _rows(report)
+        check('fall-through: outcomes',
+              {r: (rows[r]['outcome'], rows[r]['reason']) for r in rows},
+              {'f-moved': ('found_verified', 'found'), 'f-gone': ('not_found', 'contact:not_found')})
+        check('fall-through: recheck stops and flags',
+              ([(s['id'], s['reason']) for s in _stage(report, 'recheck')['stopped']],
+               [(f['id'], f['reason']) for f in _stage(report, 'recheck')['flags']]),
+              ([('f-moved', 'verify:invalid'), ('f-gone', 'verify:invalid')],
+               [('f-moved', 'contact:recheck_fell_through'),
+                ('f-gone', 'contact:recheck_fell_through')]))
+        check('fall-through: a rejected address teaches no convention',
+              [(s['id'], s['reason']) for s in _stage(report, 'convention')['stopped']],
+              [('f-moved', 'convention:no_pattern'), ('f-gone', 'convention:no_pattern')])
+        check('fall-through: the new address came from the waterfall',
+              (rows['f-moved']['email'], rows['f-moved']['email_source'],
+               rows['f-moved']['recheck_invalid']),
+              ('max.moe@f.example.com', 'findymail', 'ned.old@f.example.com'))
+        people = {rid: v for obj, rid, v in fakes['attio'].merge_calls if obj == 'people'}
+        check('fall-through: writes (dead address dropped; Invalid kept on a miss)', people,
+              {'f-moved': {'email_addresses': ['max.moe@f.example.com', 'max@other.example.com'],
+                           'email_verification': 'Verified', 'contact_checked_at': TODAY},
+               'f-gone': {'contact_checked_at': TODAY, 'email_verification': 'Invalid'}})
+        check('fall-through: only the found pick is queued', fakes['queue'].posts, ['f-moved'])
+        check('fall-through: re-check block', report['report']['rechecked'],
+              {'picks': 2, 'still_sendable': 0, 'fell_through': 2, 'replaced': 1})
+        check('fall-through: verify runs (the recheck, then the found address)',
+              [sorted(c[1]['emails']) for c in fakes['apify'].calls],
+              [['ned.old@f.example.com', 'ned@f.example.com'], ['max.moe@f.example.com']])
+        check('fall-through: both picks carry their one campaign id (old campaign_id read)',
+              {r: rows[r]['campaign_ids'] for r in rows}, {'f-moved': ['1'], 'f-gone': ['2']})
+        unit = load_config()['unit_cost_usd']
+        check('fall-through: the found pick pays two verifies and its find',
+              rows['f-moved']['cost_usd_est'],
+              round(2 * unit['verify'] + unit.get('findymail_find', 0.0), 6))
 
 
 def test_reverify_age_matches_preflight():
@@ -811,6 +891,7 @@ TESTS = [
     test_known_catch_all_one_lookup,
     test_probed_catch_all_cap,
     test_stale_on_file,
+    test_stale_invalid_falls_through,
     test_reverify_age_matches_preflight,
     test_duplicate_record_id,
     test_apply_with_fixtures_refused,

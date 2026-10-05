@@ -359,12 +359,13 @@ def routable(rows: list[models.CampaignRow], key: SliceKey,
 
 
 def _route_assigned(pick: models.PersonPick, by_row: dict[int, models.CampaignRow],
-                    e_lanes: set[str] | None = None) -> tuple[models.Routed | None, str, str]:
+                    ) -> tuple[models.Routed | None, str, str]:
     """`(Routed, '', '')` or `(None, stop code, detail)` for a pick fill
     already assigned to one row (C3, 2026-10-05: exactly one campaign per
     pick). Only that row is checked, in `ROUTE_PRECEDENCE` order; another
     row that would also fit is never considered, so the allocator's split
-    by `Share %` reaches dispatch unchanged."""
+    by `Share %` reaches dispatch unchanged (via routing.json's
+    `person_campaign` map, `with_people`)."""
     row = by_row.get(pick.campaign_row)
     prefix = f'row {pick.campaign_row}'
     if row is None or not row.live:
@@ -382,36 +383,10 @@ def _route_assigned(pick: models.PersonPick, by_row: dict[int, models.CampaignRo
         return None, 'route:no_campaign_id', prefix
     if row.use_case in pick.tried_use_cases:
         return None, 'route:exhausted_use_cases', ','.join(sorted(pick.tried_use_cases))
-    lane = models.lane_key(row.channel, row.approach)
-    if e_lanes is not None and lane not in e_lanes:
-        return None, 'route:no_e_row', (f'{prefix}: no {lane} row on the month tab, so the '
-                                        f'send could never be counted against the daily total')
     return models.Routed(
         pick=pick, campaign_ids=(row.campaign_id,), use_cases=(row.use_case,),
         required_vars=tuple(sorted(row.required_vars)), channel=row.channel,
     ), '', ''
-
-
-def _segment_conflict(one: models.Routed, segments: dict[str, tuple]) -> tuple[str, str]:
-    """`('', '')` when dispatch's segment routing will send this pick to its
-    own one campaign with its own required vars; else the stop. Dispatch
-    routes by SEGMENT (`dispatch.normalize_routing` + `assign`, least-loaded
-    campaign among the segment's ids), so a segment holding two campaigns
-    would split people evenly whatever their `Share %` row, and a union of
-    required vars would hold a sales pick on a podcast row's
-    `outreach_hook`. The first pick in a segment claims it; a later pick
-    with the same campaign and vars shares it (`route:segment_merged`); a
-    later pick with a different one stays banked for the next batch. This
-    stop goes away once dispatch reads a per-person campaign map (the
-    plan's `campaign_ids` per pick) ahead of the segment table."""
-    key, _facts = key_and_facts(one.pick.person, one.pick.company)
-    mine = (tuple(sorted(one.campaign_ids)), tuple(sorted(one.required_vars)))
-    claimed = segments.setdefault(key, mine)
-    if claimed == mine:
-        return '', ''
-    return 'route:segment_conflict', (f'segment {key} already routes to {list(claimed[0])} '
-                                      f'(require {list(claimed[1])}); this pick has '
-                                      f'{list(mine[0])}')
 
 
 def route_picks(picks: list[models.PersonPick], rows: list[models.CampaignRow],
@@ -420,20 +395,23 @@ def route_picks(picks: list[models.PersonPick], rows: list[models.CampaignRow],
     """(routed, routing table). Every pick ARRIVES at `stage`.
 
     `e_lanes` is the set of `models.lane_key`s that have a row on today's
-    month tab (P filled or blank; `sheet.e_lanes`). An assigned pick whose
-    row's lane is not in it stops `route:no_e_row`: write-back could never
-    record its send, so the daily total would never see it and later
-    batches would overshoot. `None` skips the check (unit tests, old callers).
+    month tab (P filled or blank; `sheet.e_lanes`). A routed pick whose
+    lane is not in it is FLAGGED `route:no_e_row`, never stopped
+    (integration pass, 2026-10-05): demand is the channel's daily total
+    (`Total` / `LinkedIn total`), picks route by their campaign, and
+    write-back stops `writeback:no_lane_row` for that lane's E. `None`
+    skips the flag (unit tests, old callers).
 
     **A pick with `campaign_row` set** (every pick fill makes since
     2026-10-05) routes ONLY to that row (`_route_assigned`): one campaign
-    id, one use case, the row's own required vars. Because dispatch still
-    routes by segment, such a pick whose segment another assigned pick
-    already holds with a different campaign or different required vars
-    stops `route:segment_conflict` (`_segment_conflict`), so the split by
-    `Share %` reaches dispatch unchanged for everyone who passes. The rest
-    of this docstring describes the path for a pick with no assigned row (a
-    hand-built pick, or a plan from before the allocator).
+    id, one use case, the row's own required vars. Two such picks may
+    share a dispatch segment with different rows: `with_people` writes
+    each one's campaign into routing.json's `person_campaign` map and
+    `routing_table` keeps each campaign's own required vars
+    (`require_by_campaign`), so dispatch sends every person to exactly the
+    campaign the allocator chose. The rest of this docstring describes the
+    path for a pick with no assigned row (a hand-built pick, or a plan from
+    before the allocator).
 
     `matching_rows()` decides applicability and usability first — its stop
     code, if any, is the stop, with `SliceKey.as_prefix()` as the `detail`.
@@ -452,19 +430,22 @@ def route_picks(picks: list[models.PersonPick], rows: list[models.CampaignRow],
     """
     routed: list[models.Routed] = []
     by_row = {r.row: r for r in rows}
-    segments: dict[str, tuple] = {}     # segment key -> (campaigns, require) of assigned picks
 
     for pick in picks:
         stage.arrive(pick)
         if pick.campaign_row is not None:
-            one, stop_code, detail = _route_assigned(pick, by_row, e_lanes)
-            if one is not None:
-                stop_code, detail = _segment_conflict(one, segments)
+            one, stop_code, detail = _route_assigned(pick, by_row)
             if stop_code:
                 stage.stop(pick, stop_code, detail=detail)
-            else:
-                stage.pass_on(pick)
-                routed.append(one)
+                continue
+            stage.pass_on(pick)
+            routed.append(one)
+            row = by_row[pick.campaign_row]
+            lane = models.lane_key(row.channel, row.approach)
+            if e_lanes is not None and lane not in e_lanes:
+                stage.flag(pick, 'route:no_e_row',
+                           detail=f'row {row.row} {row.name}: no {lane} row on the month tab; '
+                                  f'write-back stops writeback:no_lane_row for its E')
             continue
         key = slice_key(pick)
 
@@ -505,11 +486,17 @@ def route_picks(picks: list[models.PersonPick], rows: list[models.CampaignRow],
 def routing_table(routed: list[models.Routed], stage) -> dict[str, dict]:
     """The EXACT shape `tools.ingest.dispatch.normalize_routing` consumes:
 
-        {"<segment key>": {"campaigns": ["cid", ...], "require": ["var", ...]}}
+        {"<segment key>": {"campaigns": ["cid", ...], "require": ["var", ...],
+                           "require_by_campaign": {"cid": ["var", ...]}}}
 
-    plus, once `with_people()` has been applied on the way to disk, the one
-    RESERVED top-level key `"people": [record id, ...]` — the batch
-    allowlist, never a segment (see `with_people`).
+    plus, once `with_people()` has been applied on the way to disk, the
+    RESERVED top-level keys (`people`, `channels`, `person_channel`,
+    `person_campaign`) — never a segment (see `with_people`).
+
+    `require` stays the union over the segment (what an older dispatch
+    reads); `require_by_campaign` (2026-10-05 integration pass) keeps each
+    campaign's OWN required vars, so a sales pick sharing a segment with a
+    podcast pick is never held on the podcast row's `outreach_hook`.
 
     The key is `tools.ingest.segment.key_and_facts(r.pick.person,
     r.pick.company)[0]` — called here, never re-derived. It is `niche /
@@ -519,25 +506,24 @@ def routing_table(routed: list[models.Routed], stage) -> dict[str, dict]:
 
     Two picks that share a segment key have their campaign ids and required
     vars UNIONed (sorted, de-duplicated) and the second one is flagged
-    'route:segment_merged'. For assigned picks (one row each) the union is
-    always a no-op: `route_picks` already stopped any pick whose segment
-    holds a different campaign (`route:segment_conflict`). Only the
-    field-matching path still unions different campaigns, by design
-    (dispatch picks within the set).
+    'route:segment_merged'. For assigned picks the union is harmless:
+    dispatch takes each person's one campaign from `person_campaign` and
+    that campaign's vars from `require_by_campaign`. The field-matching
+    path still lets dispatch pick within the set, by design.
     """
     table: dict[str, dict] = {}
     for r in routed:
         key, _facts = key_and_facts(r.pick.person, r.pick.company)
         entry = table.get(key)
         if entry is None:
-            table[key] = {
-                'campaigns': sorted(r.campaign_ids),
-                'require': sorted(r.required_vars),
-            }
-            continue
-        stage.flag(r.pick, 'route:segment_merged')
+            entry = table[key] = {'campaigns': [], 'require': [], 'require_by_campaign': {}}
+        else:
+            stage.flag(r.pick, 'route:segment_merged')
         entry['campaigns'] = sorted(set(entry['campaigns']) | set(r.campaign_ids))
         entry['require'] = sorted(set(entry['require']) | set(r.required_vars))
+        by_cid = entry['require_by_campaign']
+        for cid in r.campaign_ids:
+            by_cid[cid] = sorted(set(by_cid.get(cid, [])) | set(r.required_vars))
     return table
 
 
@@ -552,6 +538,11 @@ def routing_table(routed: list[models.Routed], stage) -> dict[str, dict]:
 PEOPLE_KEY = 'people'
 CHANNELS_KEY = 'channels'          # {campaign_id: channel}
 PERSON_CHANNEL_KEY = 'person_channel'  # {person record id: channel}
+# {person record id: campaign id} (2026-10-05 integration pass, C6: exactly
+# one campaign per pick). `tools.ingest.dispatch.PERSON_CAMPAIGN_KEY` on the
+# reading side; absent in older routing files, which dispatch still splits
+# evenly over the segment's ids.
+PERSON_CAMPAIGN_KEY = 'person_campaign'
 
 
 def with_people(table: dict[str, dict], pick_dicts: list[dict],
@@ -572,9 +563,13 @@ def with_people(table: dict[str, dict], pick_dicts: list[dict],
     second pass over `picks` — so the plan and the allowlist cannot disagree.
     **Only ROUTED picks are on it** (2026-10-05). A pick stopped at `route`
     whose segment another pick routed would otherwise ride that segment to
-    a campaign the planner refused it (`route:segment_conflict`,
-    `route:no_campaign_id`, ...); off the allowlist, dispatch stops it
+    a campaign the planner refused it (`route:no_campaign_id`,
+    `route:no_live_row`, ...); off the allowlist, dispatch stops it
     `dispatch:not_in_batch`.
+
+    `person_campaign` (2026-10-05 integration pass) maps each routed pick
+    with exactly one campaign id to that id, so dispatch sends the person
+    to the allocator's row rather than splitting a shared segment evenly.
 
 
     Sorted and de-duplicated; a pick dict with no `record_id` (a dry-run
@@ -617,4 +612,10 @@ def with_people(table: dict[str, dict], pick_dicts: list[dict],
     }
     out[CHANNELS_KEY] = channels
     out[PERSON_CHANNEL_KEY] = person_channel
+    # Only a routed pick with exactly ONE campaign (every allocator pick) is
+    # pinned; a field-matching pick with several keeps dispatch's even split.
+    out[PERSON_CAMPAIGN_KEY] = {
+        r.pick.record_id: r.campaign_ids[0]
+        for r in routed if r.pick.record_id and len(r.campaign_ids) == 1
+    }
     return out

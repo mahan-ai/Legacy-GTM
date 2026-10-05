@@ -1,11 +1,11 @@
 """
 **NOT PORTED (2026-10-05): `python3 -m tools.planner loop` refuses to run**
-(`__main__.LOOP_NOT_PORTED`). This driver still refills with the email-first
-`tools.finder run --account`, ingests without `--accounts-file` (so C2 never
-stamps `people_found_at`), has no contact step, and stops on lane E >= P
-instead of the channel daily total. The day runs through
+(`__main__.LOOP_NOT_PORTED`). This driver has no contact step and stops on
+lane E >= P instead of the channel daily total. The day runs through
 `context/process/workflows/daily-loop.js`. `run_loop` is kept for its tests
-and as the starting point of a port.
+and as the starting point of a port. **It makes no vendor call (I4,
+2026-10-05):** the old paid `tools.finder run --account ... --cap-usd 2`
+refill is gone; step 2 only LISTS the accounts that need a find run.
 
 The daily batch driver: a day is a LOOP of 25-account batches, never one big
 run (Luka, 2026-09-15, `context/process/decisions.md`; the chain itself is
@@ -15,19 +15,14 @@ One batch is five steps, in this order:
 
   1. `plan` dry, in-process (`run.plan`, never a shell-out to ourselves) —
      the cheap look at what today's 25 accounts can actually fill.
-  2. REFILL, whenever node 3 named any picked account with fewer than 4
-     distinct benched-emailable slices (`accounts:refill_needed`) —
-     independent of whether the lanes still need more people (Luka,
-     2026-09-15: the outcome target is 4 emailable people per account,
-     every batch, not just enough to clear today's KPI). The finder runs
-     on every named account, up to all 25 picked (`BATCH_CAP`) and capped
-     at `DRY_REFILL_DOMAINS` in a dry loop, as a child process, up to
-     `REFILL_PARALLEL` at once; their `*-people.csv` outputs are
-     concatenated, and `tools.ingest.run` ingests the concatenation. Then
-     step 1 runs again over the same 25 accounts, now with a deeper bench.
-     Each targeted account's benched-emailable count and distinct-slice
-     count are snapshotted before and after, so the batch row can report
-     whether it actually reached 4.
+  2. FIND NEEDED — the picked accounts node 3 named as never searched
+     (`accounts:refill_needed`, `people_found_at` empty; the plan's
+     `refill.json` `refill_accounts`) are LISTED on the batch row
+     (`find_needed`) and in the report's top-level `find_needed`, for the
+     operator. No child, no vendor, no spend: finding people is
+     `python3 -m tools.finder find --accounts-file ...`, which the daily
+     loop (`context/process/workflows/daily-loop.js`) runs, followed by the
+     C2 ingest with `--accounts-file` that stamps `people_found_at`.
   3. `plan` with the loop's own apply flag — the batch's `routing.json`.
   4. `tools.ingest.dispatch execute <routing.json>` as a child process
      (its pre-flight runs inside it).
@@ -43,18 +38,12 @@ Why the seams are where they are:
   in an argv instead of an argument. The finder, ingest and dispatch are
   separate tools with their own ledgers and their own run reports — running
   them as processes is what keeps those reports honest and independent, and
-  it is exactly the chain `08-whole-loop-run.md` documents by hand.
-* **Network only inside the threads.** `ThreadPoolExecutor` runs the finder
-  children; every ledger call, every counter and every report row is
-  written back on the main thread after the pool drains, so a bookkeeping
-  bug can never be a race.
+  it is exactly the chain `08-whole-loop-run.md` documents by hand. (The
+  finder is no longer one of the loop's children: see step 2.)
 * **`--apply` is never inferred.** Dry is the default and makes zero writes:
   the children are launched WITHOUT `--apply` (they are dry by default),
   `run.plan` is called with `apply=False`, and nothing here ever writes the
   sheet — `tools.planner writeback` is the only thing that writes E.
-  The refill finder still spends vendor money even dry (the vendors are
-  live either way), so a dry loop caps refill at `DRY_REFILL_DOMAINS`
-  domains and says so on the batch line.
 
 Why E is computed the way it is: `writeback.went_ids` is the SAME function
 the real write-back uses to decide who actually went, so the loop's
@@ -84,16 +73,14 @@ import json
 import os
 import subprocess
 import sys
-from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 import importlib
 from datetime import date
 
 from ..ingest.ledger import Ledger, LedgerError
 from ..ingest import report as report_mod
-# The finder names its CSV `<date>-<slugified label>-people.csv` through this
-# exact function (`tools.finder.run.run_batch`'s `run_id`), so the loop
-# imports it rather than re-implementing the slug and drifting from it.
+# Dispatch names its report `<date>-<slugified label>.json` through this exact
+# function, so the loop imports it rather than re-implementing the slug.
 from ..ingest.report import _slugify as slugify
 
 from . import reasons, run as run_mod, sheet as sheet_mod
@@ -108,10 +95,11 @@ writeback_mod = importlib.import_module('.writeback', __package__)
 
 BATCH_CAP = 25              # accounts per batch, the hard rule of 2026-09-15
 MAX_BATCHES_DEFAULT = 20    # a day is many small batches, not an unbounded spin
-REFILL_PARALLEL = 6         # finder children at once
-REFILL_CAP_USD = 2.0        # per refilled account, `--cap-usd`
-DRY_REFILL_DOMAINS = 5      # a dry loop still bills the vendors: cap it hard
 EMPTY_BATCHES_TO_STOP = 2   # two batches that routed nobody new = supply exhausted
+# What the operator runs for the accounts listed under `find_needed` (C1);
+# the daily loop runs it. The loop itself never calls a vendor.
+FIND_COMMAND = ('`python3 -m tools.finder find --accounts-file <file> --label <label>` '
+                '(the daily loop runs it), then the C2 ingest with --accounts-file')
 
 PYTHON = sys.executable or 'python3'
 
@@ -181,17 +169,6 @@ def _parse_json_object(text: str):
     except ValueError:
         return None
     return obj if isinstance(obj, dict) else None
-
-
-def _run_report_path(text: str) -> str | None:
-    """`tools.ingest.run run` prints `run report: <path>` — the only way to
-    learn where a child's report landed, because `write_report` adds
-    `-2`, `-3`… on a filename collision and the caller cannot predict it."""
-    for line in text.splitlines():
-        if line.startswith('run report: '):
-            path = line[len('run report: '):].strip()
-            return path or None
-    return None
 
 
 def _newest(paths: list[str]) -> str | None:
@@ -306,39 +283,6 @@ def _by_campaign_lane(by_campaign: dict, lane_of_campaign: dict) -> dict:
     return counts
 
 
-def _concat_people_csvs(paths: list[str], target: str) -> tuple[int, list[str]]:
-    """(data rows written, notes). Headers must be identical — the finder
-    writes every CSV through one `handoff.write_csv`, so a mismatch means
-    two different finder versions ran and the concatenation would silently
-    shift columns."""
-    notes: list[str] = []
-    header: str | None = None
-    rows = 0
-    os.makedirs(os.path.dirname(target), exist_ok=True)
-    with open(target, 'w') as out:
-        for path in paths:
-            if not os.path.exists(path):
-                notes.append(f'missing: {path}')
-                continue
-            with open(path) as f:
-                lines = f.read().splitlines()
-            if not lines:
-                notes.append(f'empty: {path}')
-                continue
-            if header is None:
-                header = lines[0]
-                out.write(header + '\n')
-            elif lines[0] != header:
-                raise LoopError(f'{path}: header differs from the first CSV in this batch')
-            for line in lines[1:]:
-                if line.strip():
-                    out.write(line + '\n')
-                    rows += 1
-    if header is None:
-        notes.append('no finder CSV had a header; nothing concatenated')
-    return rows, notes
-
-
 # -------------------------------------------------------------------- state
 
 @dataclass
@@ -399,9 +343,10 @@ def run_loop(*, attio, sheet, today: date, apply: bool = False,
 
     `planner` defaults to `run.plan` and `runner` to `run_child` — the two
     seams the tests replace with fakes, so the whole driver runs with zero
-    network and zero subprocesses. `finder_dir`/`ingest_dir` default to the
-    two tools' own committed `runs/` directories (where their children
-    really do write) and exist so a test never has to write into them.
+    network and zero subprocesses. `ingest_dir` defaults to the ingest
+    tool's committed `runs/` directory (where the dispatch child writes) and
+    exists so a test never has to write into it. `finder_dir` is accepted
+    and unused since the loop stopped calling the finder (I4, 2026-10-05).
 
     `cohort_path` (Luka, 2026-09-15): a cohort is one batch by definition.
     When given, it is forwarded to every `plan_once` call in batch 1 (so
@@ -414,7 +359,7 @@ def run_loop(*, attio, sheet, today: date, apply: bool = False,
     _check_batch_cap()
     planner = planner or run_mod.plan
     runner = runner or run_child
-    finder_dir = finder_dir or report_mod.runs_dir('finder')
+    del finder_dir                      # unused: the loop never runs the finder
     ingest_dir = ingest_dir or report_mod.runs_dir('ingest')
 
     if max_batches < 1:
@@ -449,6 +394,7 @@ def run_loop(*, attio, sheet, today: date, apply: bool = False,
     lanes: dict[str, LaneState] = {}
     seen_people: set[str] = set()
     batch_rows: list[dict] = []
+    find_needed_all: dict[str, dict] = {}
     notes: list[str] = []
     empty_streak = 0
     stop_cause: str | None = None
@@ -530,72 +476,18 @@ def run_loop(*, attio, sheet, today: date, apply: bool = False,
         _assert_batch_size(plan_report, batch.n)
         child_reports.append(plan_report.get('artifacts', {}).get('run_report'))
 
-        # ----------------------------------------------------- step 2: refill
-        # Trigger: node 3 named ANY picked account under 4 distinct benched-
-        # emailable slices — independent of lane demand (Luka, 2026-09-15).
-        # A plan that already meets today's KPI still refills if a picked
-        # account is short, because the outcome target is 4 per account,
-        # every batch, not merely "enough to clear the KPI".
-        refill = {'ran': False, 'accounts': [], 'cost_usd': 0.0, 'people_rows': 0,
-                  'ingested': None, 'notes': [],
-                  'targeted_accounts': 0,
-                  'benched_before': {}, 'benched_before_sum': 0,
-                  'benched_after': {}, 'benched_after_sum': 0, 'reached_4': 0}
-        entries = _refill_accounts(plan_report)
-        if entries:
-            capped_entries, cap_notes = _cap_refill_entries(entries, apply)
-            refill['notes'] += cap_notes
-            domains = [e['domain'] for e in capped_entries]
-            before_map = {
-                (e.get('record_id') or e['domain']): {
-                    'name': e.get('name'), 'domain': e.get('domain'),
-                    'benched_emailable': int(e.get('benched_emailable', 0) or 0),
-                    'distinct_slices': int(e.get('distinct_slices', 0) or 0),
-                }
-                for e in capped_entries
-            }
-            refill['targeted_accounts'] = len(capped_entries)
-            refill['benched_before'] = before_map
-            refill['benched_before_sum'] = sum(v['benched_emailable'] for v in before_map.values())
-
-            stop, detail = _refill(refill, domains, tag=tag, today=today, apply=apply,
-                                    runner=runner, say=say, child_reports=child_reports,
-                                    finder_dir=finder_dir)
-            if stop:
-                batch.stop, batch.detail = stop, detail
-            else:
-                say(f'  · batch {batch.n}: re-planning after refill')
-                plan_report = plan_once('refilled', False)
-                _assert_batch_size(plan_report, batch.n)
-                child_reports.append(plan_report.get('artifacts', {}).get('run_report'))
-
-                # After-snapshot: the re-plan's OWN picked-accounts list
-                # (`plan.json`'s `accounts`, `AccountPick.to_dict()`'s
-                # shape) carries every picked account's current bench,
-                # win or not — unlike `refill_accounts`, which only lists
-                # accounts still under 4 and so would silently drop an
-                # account that just reached the target.
-                after_doc = _load_json(plan_report.get('artifacts', {}).get('plan')) or {}
-                after_by_id = {a.get('record_id'): a for a in after_doc.get('accounts', [])}
-                after_map: dict[str, dict] = {}
-                for acct_id, before in before_map.items():
-                    acc = after_by_id.get(acct_id)
-                    after_map[acct_id] = {
-                        'name': before['name'], 'domain': before['domain'],
-                        'benched_emailable': int(acc.get('benched_emailable', 0) or 0)
-                            if acc else before['benched_emailable'],
-                        'distinct_slices': int(acc.get('distinct_slices', 0) or 0)
-                            if acc else before['distinct_slices'],
-                        'found_in_replan': acc is not None,
-                    }
-                refill['benched_after'] = after_map
-                refill['benched_after_sum'] = sum(v['benched_emailable'] for v in after_map.values())
-                refill['reached_4'] = sum(1 for v in after_map.values()
-                                          if v['distinct_slices'] >= 4)
-                if refill['reached_4'] < refill['targeted_accounts']:
-                    ledger_safe(batches_stage.flag, rid, 'loop:refill_incomplete',
-                                f"{refill['reached_4']}/{refill['targeted_accounts']} "
-                                f"targeted account(s) reached 4 benched-emailable slices")
+        # ------------------------------------------------ step 2: find needed
+        # No vendor call from the loop (I4, 2026-10-05). The picked accounts
+        # node 3 named as never searched (`people_found_at` empty) are
+        # listed for the operator; `tools.finder find` (run by the daily
+        # loop) is what finds their people.
+        find_needed = _find_needed(plan_report)
+        for entry in find_needed:
+            if entry['domain'] not in find_needed_all:
+                find_needed_all[entry['domain']] = entry
+        if find_needed:
+            say(f'  · batch {batch.n}: {len(find_needed)} account(s) need a find run '
+                f'(people_found_at empty) — listed for the operator, no vendor call')
 
         # ------------------------------------------- step 3: the routing plan
         if batch.stop is None:
@@ -684,7 +576,7 @@ def run_loop(*, attio, sheet, today: date, apply: bool = False,
             'filled': plan_report.get('report', {}).get('picks', 0),
             'routed': plan_report.get('report', {}).get('routed', 0),
             'routed_new_people': routed_new,
-            'refill': refill,
+            'find_needed': find_needed,
             'dispatch': {k: v for k, v in counts.items() if k != 'by_campaign'},
             'dispatch_by_campaign': counts['by_campaign'],
             'executed_new_by_lane': executed_new,
@@ -744,6 +636,11 @@ def run_loop(*, attio, sheet, today: date, apply: bool = False,
                  'executed': s.executed(apply), 'source': s.source(apply),
                  'met': s.met(apply)} for s in lanes.values()],
         'notes': notes,
+        # Accounts never searched, across every batch, for the operator: the
+        # loop never calls the finder (`tools.finder find` does, in the
+        # daily loop).
+        'find_needed': list(find_needed_all.values()),
+        'find_command': FIND_COMMAND if find_needed_all else None,
         'artifacts_dir': base_dir,
     }
     kwargs = dict(tool='planner', label=loop_label, ledger=led, started=started,
@@ -758,6 +655,9 @@ def run_loop(*, attio, sheet, today: date, apply: bool = False,
     say('')
     say(_kpi_table(lanes, apply))
     say(f'stop: {stop_cause or "none"}' + (f' — {stop_detail}' if stop_detail else ''))
+    if find_needed_all:
+        say(f'find needed: {len(find_needed_all)} account(s) never searched — '
+            f'{", ".join(sorted(find_needed_all))}; run {FIND_COMMAND}')
     say(f'run report: {report_path}')
 
     hard = stop_cause == 'hard'
@@ -779,15 +679,13 @@ def _assert_batch_size(plan_report: dict, n: int) -> None:
             f'(context/process/decisions.md, 2026-09-15)')
 
 
-def _refill_accounts(plan_report: dict) -> list[dict]:
-    """The picked accounts node 3 named as under 4 distinct benched-emailable
-    slices (`accounts:refill_needed`), read off the plan's own refill
-    artifact, FULL entries — `record_id`, `name`, `domain`,
-    `benched_emailable`, `distinct_slices` (`accounts.pick_accounts`'s
-    `refill_candidates` shape) — so the loop can snapshot before/after
-    counts per account, not just hand the finder a bare domain list.
-    Deduped by domain, first occurrence wins; a malformed (non-dict) entry
-    has nothing to key a before/after snapshot on and is skipped."""
+def _find_needed(plan_report: dict) -> list[dict]:
+    """The picked accounts node 3 named as never searched
+    (`accounts:refill_needed`, `people_found_at` empty), read off the plan's
+    own `refill.json` `refill_accounts`, as `{record_id, name, domain}` —
+    the list the operator (or the daily loop) hands `tools.finder find`.
+    Deduped by domain, first occurrence wins; a malformed (non-dict) or
+    domain-less entry is skipped. Pure: no child, no vendor call."""
     doc = _load_json(plan_report.get('artifacts', {}).get('refill')) or {}
     out: list[dict] = []
     seen: set[str] = set()
@@ -798,118 +696,9 @@ def _refill_accounts(plan_report: dict) -> list[dict]:
         if not domain or domain in seen:
             continue
         seen.add(domain)
-        out.append(entry)
+        out.append({'record_id': entry.get('record_id'), 'name': entry.get('name'),
+                    'domain': domain})
     return out
-
-
-def _refill_domains(plan_report: dict) -> list[str]:
-    """Just the domains, in the same order `_refill_accounts` returns them —
-    the shape `tools/finder` is meant to be pointed at by hand in
-    `08-whole-loop-run.md`."""
-    return [e['domain'] for e in _refill_accounts(plan_report)]
-
-
-def _cap_refill_entries(entries: list[dict], apply: bool) -> tuple[list[dict], list[str]]:
-    """(capped entries, notes). `BATCH_CAP` always applies — up to all 25
-    picked accounts, never more — and a DRY loop additionally caps at
-    `DRY_REFILL_DOMAINS` because the finder bills the vendors with or
-    without `--apply`. A pure function on purpose: it is the one piece of
-    the refill trigger worth unit-testing directly, without ever having to
-    run the loop itself with `apply=True`."""
-    capped = entries[:BATCH_CAP]
-    notes: list[str] = []
-    if not apply:
-        capped = capped[:DRY_REFILL_DOMAINS]
-        notes.append(
-            f'dry run: refill capped at {DRY_REFILL_DOMAINS} of {len(entries)} '
-            f'domains — the finder bills the vendors even without --apply')
-    return capped, notes
-
-
-def _refill(refill: dict, domains: list[str], *, tag: str, today: date, apply: bool,
-            runner, say, child_reports: list, finder_dir: str) -> tuple[str | None, str]:
-    """Run the finder on `domains` (children, `REFILL_PARALLEL` at a time),
-    concatenate their people CSVs, ingest the concatenation. Mutates
-    `refill` and returns `(stop_reason, detail)` — `(None, '')` on success.
-
-    The pool does nothing but call the runner: every count, every note and
-    every ledger-facing decision happens on this thread, after `map`
-    drains."""
-    date_str = today.isoformat()
-    finder_runs = finder_dir
-    refill['ran'] = True
-    refill['accounts'] = list(domains)
-
-    def argv_for(domain: str) -> list[str]:
-        argv = [PYTHON, '-u', '-m', 'tools.finder', 'run', '--account', domain,
-                '--label', f'{tag}-{domain}', '--cap-usd', str(REFILL_CAP_USD)]
-        if apply:
-            argv.append('--apply')
-        return argv
-
-    say(f'  · refill: finder on {len(domains)} account(s), {REFILL_PARALLEL} at a time')
-    with ThreadPoolExecutor(max_workers=REFILL_PARALLEL) as pool:
-        children = list(pool.map(lambda d: runner(argv_for(d)), domains))
-
-    csv_paths: list[str] = []
-    for domain, child in zip(domains, children):
-        slug = slugify(f'{tag}-{domain}')
-        run_id = f'{date_str}-{slug}'
-        finder_report = _load_json(_newest([
-            os.path.join(finder_runs, f'{run_id}.json'),
-            os.path.join(finder_runs, f'{run_id}-2.json'),
-        ]))
-        if finder_report:
-            child_reports.append(os.path.join(finder_runs, f'{run_id}.json'))
-            refill['cost_usd'] = round(
-                refill['cost_usd'] + float((finder_report.get('cost') or {})
-                                            .get('total_usd', 0) or 0), 4)
-        if child.returncode != 0:
-            return 'loop:refill_failed', f'{domain}: finder exited {child.returncode}; ' \
-                                          f'{_child_detail(child, finder_report)}'
-        csv_paths.append(os.path.join(finder_runs, f'{run_id}-people.csv'))
-
-    target = os.path.join(finder_runs, f'{date_str}-{slugify(tag)}-people.csv')
-    try:
-        rows, notes = _concat_people_csvs(csv_paths, target)
-    except LoopError as e:
-        # Two finder children disagreeing on their CSV header is a broken
-        # refill, not a broken loop — it belongs in the batch's ledger row
-        # with a reason, like every other way a step can fail.
-        return 'loop:refill_failed', str(e)[:200]
-    refill['people_rows'] = rows
-    refill['notes'] += notes
-    refill['csv'] = target
-    if rows == 0:
-        refill['notes'].append('the finder found nobody new; skipping ingest')
-        return None, ''
-
-    argv = [PYTHON, '-u', '-m', 'tools.ingest.run', 'run', target,
-            '--source', 'finder', '--no-llm', '--label', tag]
-    if apply:
-        argv.append('--apply')
-    say(f'  · refill: ingesting {rows} row(s)')
-    child = runner(argv)
-    ingest_report_path = _run_report_path(child.stdout)
-    ingest_report = _load_json(ingest_report_path)
-    if ingest_report_path:
-        child_reports.append(ingest_report_path)
-    if child.returncode != 0:
-        return 'loop:ingest_failed', f'ingest exited {child.returncode}; ' \
-                                      f'{_child_detail(child, ingest_report)}'
-    refill['ingested'] = _queued(ingest_report)
-    return None, ''
-
-
-def _queued(ingest_report: dict | None) -> int | None:
-    """How many people the ingest child actually staged — the `queue`
-    stage's `passed` count, the one number that means "reached the bench"."""
-    if not ingest_report:
-        return None
-    for stage in ingest_report.get('stages', []):
-        if stage.get('name') == 'queue':
-            return stage.get('passed')
-    return None
 
 
 def _child_detail(child: Child, doc: dict | None) -> str:
@@ -938,15 +727,8 @@ def _child_detail(child: Child, doc: dict | None) -> str:
 def _batch_line(row: dict, lanes: dict, apply: bool) -> str:
     """One compact line per batch — the only thing a long run prints per
     batch, so it has to carry the whole story."""
-    refill = row['refill']
-    if refill['ran']:
-        refill_text = (f"refill {len(refill['accounts'])}acct ${refill['cost_usd']:.2f} "
-                       f"found {refill['people_rows']}→staged"
-                       f"{refill['ingested'] if refill['ingested'] is not None else '?'} "
-                       f"· bench {refill['benched_before_sum']}→{refill['benched_after_sum']} "
-                       f"(4/4:{refill['reached_4']}/{refill['targeted_accounts']})")
-    else:
-        refill_text = 'refill –'
+    find_needed = row.get('find_needed') or []
+    refill_text = f"find needed {len(find_needed)}" if find_needed else 'find needed –'
     d = row['dispatch']
     kpi = ' '.join(f"{s.lane[:4]} {s.executed(apply)}/{s.planned}" for s in lanes.values())
     line = (f"batch {row['batch']:>2} · picked {row['accounts_picked']:>2} "

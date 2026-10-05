@@ -113,11 +113,26 @@ DAY_CONFIG = {
     "route:no_live_row": "a pick whose level or persona matches no live row",
     "loop:cohort_done": "a cohort is one batch by definition (planner loop driver)",
 }
+# The 2026-10-05 planner (Share % allocator, contracts C3/C6 in
+# context/process/15-process-upgrade-build.md): its fill stops by design.
+# `route:segment_conflict` and `route:no_e_row` are no longer route stops
+# (integration pass, 2026-10-05) and stay UNEXPECTED here.
+PLANNER_2026_10 = {
+    "fill:no_persona": "a banked person whose title maps to no target persona (C7)",
+    "fill:held_planning": "people allotted to a Planning row's Share % stay banked (C6)",
+    "fill:level_taken": "one person per level per account (Rules tab, C6)",
+    "fill:no_row": "no Live/Planning row at the person's level and department (C6)",
+    "fill:no_share": "every eligible row at the person's level has Share % 0 (C6)",
+    "fill:over_daily_total": "the batch is trimmed to the channel's remaining daily total (C6)",
+    "fill:contacted_recently": "contacted within 90 days with no reply (re-sweep rule)",
+    "fill:lookup_failed": "an email lookup failed within 30 days (C6)",
+}
 # The engine's dry switch doing its job (convex/reasons.ts, select/send).
 ENGINE_DRY = frozenset({
     "control:dry_run", "send:begin_refused", "select:not_due", "select:nothing_due",
 })
-ALLOWED = ALLOWED_SPEC | WP8_BASELINE | frozenset(DAY_CONFIG) | ENGINE_DRY
+ALLOWED = (ALLOWED_SPEC | WP8_BASELINE | frozenset(DAY_CONFIG) | frozenset(PLANNER_2026_10)
+           | ENGINE_DRY)
 # Allowed ONLY on the engine's background read and seat-health rows, never
 # on an enrollment: the governor halting the poll's reads on a seat that is
 # not live, BEFORE any Unipile call (the 09-19 constraint deviation's fix).
@@ -761,6 +776,11 @@ def selftest() -> int:
         ("forbidden send:api_429 fails", _push_stop("send:api_429"), False, 1, "FORBIDDEN"),
         ("unexpected route:no_campaign_id fails", lambda r: _mutate(r, P_REL, lambda d: d["stages"][3][
             "stopped"].__setitem__(0, {"id": "p6", "reason": "route:no_campaign_id"})), False, 1, "UNEXPECTED"),
+        ("allocator fill:held_planning passes", lambda r: _mutate(r, P_REL, lambda d: d["stages"][2][
+            "stopped"].__setitem__(0, {"id": "c0", "reason": "fill:held_planning"})), False, 0, "PASS"),
+        ("retired route:segment_conflict fails", lambda r: _mutate(r, P_REL, lambda d: d["stages"][3][
+            "stopped"].__setitem__(0, {"id": "p6", "reason": "route:segment_conflict"})), False, 1,
+         "UNEXPECTED"),
         ("seat_not_live on an enrollment fails", _push_stop("govern:seat_not_live", "enr-9"),
          False, 1, "UNEXPECTED"),
         ("accounts 24 fails", lambda r: _mutate(r, P_REL, lambda d: d["stages"][1].update(

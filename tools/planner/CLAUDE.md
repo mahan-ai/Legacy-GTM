@@ -55,9 +55,12 @@ facts:
   (`sheet.read_demand(include_unplanned=True)`), and writes E on each that
   got sends; sends on a lane with no row stop `writeback:no_lane_row`
   (`lane:<channel>:<lane>`). At plan time `sheet.e_lanes` lists the lanes
-  with a row (report `e_lanes`), and route stops a pick on any other lane
-  `route:no_e_row` (the Oct tab has no `Content advice` row), so no send
-  ever escapes the daily total.
+  with a row (report `e_lanes`). **Integration pass (2026-10-05):** a pick
+  on any other lane still ROUTES by its campaign and is only FLAGGED
+  `route:no_e_row` (demand is the channel's daily total). Open: the Oct
+  tab has no `Content advice` row, so content sends are not in the Total
+  row's E and the day's remaining does not fall for them until Luka adds
+  that row.
 - **The Rules tab** (`Rules!A1:B50`, key/value rows):
   `Max people per level per account`, default 1 when the tab or row is
   missing (report `max_per_level`, `max_per_level_source`, `rules_note`).
@@ -74,16 +77,20 @@ facts:
   carries `campaign_row`; `route.route_picks` checks only that row
   (`route._route_assigned`, `ROUTE_PRECEDENCE` order) and returns its one
   id, use case and required vars. A pick with no assigned row keeps the
-  field-matching path. Dispatch still routes by SEGMENT
-  (`niche/sub_niche/size/seniority/role_type/outreach_track`, least-loaded
-  campaign among the segment's ids), and banked people have no seniority,
-  so an L3 and an L1 at same-size accounts can share one segment. A later
-  pick whose segment another assigned pick already holds with a different
-  campaign or different required vars therefore stops
-  `route:segment_conflict` (`route._segment_conflict`) and stays banked;
-  every segment in routing.json holds exactly one campaign. The stop goes
-  away once dispatch takes a person's campaign from the plan ahead of the
-  segment table (open, `tools/ingest/dispatch.py`).
+  field-matching path. Banked people have no seniority, so an L3 and an L1
+  at same-size accounts can share one dispatch segment. **Integration pass
+  (2026-10-05):** both route; routing.json carries the reserved key
+  `person_campaign` (`{record_id: campaign_id}`, every routed pick with one
+  id) and each segment entry carries `require_by_campaign`
+  (`{cid: [vars]}`). `tools/ingest/dispatch.py` narrows each person to
+  their one campaign (`narrow_to_person`; a pinned campaign that failed
+  the campaign gate stops `route:campaign_failed_preflight`, never
+  re-routed) and reads each campaign's own vars (`required_for`). A
+  routing file without either key keeps the old even split.
+  `route:segment_conflict` is retired. A pick dict's campaign field is
+  `campaign_ids` (a one-item list, `[]` when unrouted) everywhere:
+  `models.PersonPick.to_dict`, plan.json, contact.json; readers stay
+  tolerant of the old `campaign_id`.
 - **contact.json** (`runs/<date>-<label>-contact.json`, always written,
   `[]` when empty): a JSON array of the plan's pick dicts with
   `needs_contact` true and one campaign id, held-for-research picks
@@ -300,13 +307,12 @@ nothing and stops `writeback:no_lane_row` / `writeback:ambiguous_lane`
 
 **2026-10-05: `python3 -m tools.planner loop` exits 2 without doing
 anything** (`__main__.LOOP_NOT_PORTED`). Everything below describes the
-pre-persona driver: it refills with the email-first `tools.finder run
---account` (paying for emails on everyone found, against "contact data
-only for picks"), ingests without `--accounts-file` (so `people_found_at`
-is never stamped and the same accounts are refilled every batch), has no
-contact step, and stops on lane E >= P instead of the daily total. The
-day runs through `context/process/workflows/daily-loop.js`. `loop.run_loop`
-and `test_loop.py` stay as the starting point of a port.
+pre-persona driver: it has no contact step and stops on lane E >= P
+instead of the daily total. Since the I4 fix (2026-10-05) it makes **no
+vendor call**: the old paid `tools.finder run --account ... --cap-usd 2`
+refill and its ingest are gone (step 2). The day runs through
+`context/process/workflows/daily-loop.js`. `loop.run_loop` and
+`test_loop.py` stay as the starting point of a port.
 
     python3 -m tools.planner loop [--apply] [--max-batches 20] [--label L]
                                   [--date YYYY-MM-DD] [--fixtures DIR] [--no-report]
@@ -316,17 +322,14 @@ A day is a LOOP of 25-account batches, never one big run (Luka,
 
 1. `plan` dry, **in process** (`run.plan`, one Attio and one sheet client
    for the whole day — the loop never shells out to itself).
-2. **Refill**, whenever the plan's `refill_accounts` names ANY picked
-   account (since 2026-10-05: a picked account never searched,
-   `people_found_at` empty): `loop.py` still calls the pre-persona
-   `tools.finder run --account <domain> --cap-usd 2` per named account, up
-   to all 25 picked, 6 children at a time, their `*-people.csv`
-   concatenated into `tools/finder/runs/<date>-loop-<batch>-people.csv` and
-   ingested with `tools.ingest.run run … --source finder --no-llm`. Then
-   step 1 again. Each targeted account's benched-emailable count and
-   distinct-slice count are snapshotted before and after the refill, so
-   the batch row and the compact line both report whether it actually
-   reached 4.
+2. **Find needed** (I4, 2026-10-05): the picked accounts the plan's
+   `refill_accounts` names (never searched, `people_found_at` empty) are
+   LISTED, never searched: the batch row's `find_needed`
+   (`{record_id, name, domain}`), the report's top-level `find_needed`
+   (once per account across the day) and `find_command`, and one console
+   line for the operator. No child, no vendor, no re-plan; finding people
+   is `python3 -m tools.finder find --accounts-file ...` plus the C2 ingest
+   with `--accounts-file`, which the daily loop runs.
 3. `plan` with the loop's own apply flag — this batch's `routing.json`.
 4. `tools.ingest.dispatch execute <routing.json> --planner-run <plan run id>`
    (its pre-flight runs inside it).
@@ -369,9 +372,9 @@ first N routable people (batch-allowlist order) reach push; the rest stop
 
 Gotchas that are not obvious:
 
-- **Dry still costs money.** The finder bills the vendors with or without
-  `--apply`, so a dry loop caps refill at the first 5 domains and says so
-  on the batch line. Nothing else in a dry loop writes anything.
+- **Dry costs nothing.** The loop calls no vendor (I4); nothing in a dry
+  loop writes anything. `loop:refill_failed` / `loop:ingest_failed` /
+  `loop:refill_incomplete` stay in `reasons.py` but can no longer fire.
 - **Dry E is `sheet + carry`; apply E is `max(sheet, baseline + carry)`.**
   A successful write-back already put the number in the sheet; adding the
   carry on top would double it.

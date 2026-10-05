@@ -388,7 +388,9 @@ class PersonPick:
             'linkedin': self.linkedin,
             'tried_use_cases': sorted(self.tried_use_cases),
             'campaign_row': self.campaign_row,
-            'campaign_id': self.campaign_id,
+            # C3: `campaign_ids`, a one-item list ([] when no row id). Readers
+            # stay tolerant of the old single `campaign_id` key in older plans.
+            'campaign_ids': [self.campaign_id] if self.campaign_id else [],
             'use_case': self.use_case,
             'needs_contact': self.needs_contact,
             'persona_source': self.persona_source,

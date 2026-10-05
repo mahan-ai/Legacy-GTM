@@ -42,8 +42,12 @@ def check(label: str, got, want) -> None:
 # --------------------------------------------------------------- fixtures
 
 def _person(rid, *, email=None, verified=None, dnc=None, contact_status=None,
-            slice_=None, deal=False) -> dict:
+            slice_=None, deal=False, persona=None, contact_checked_at=None) -> dict:
     values: dict = {}
+    if persona:
+        values["persona"] = [{"option": {"title": persona}}]
+    if contact_checked_at:
+        values["contact_checked_at"] = [{"value": contact_checked_at}]
     if email:
         values["email_addresses"] = [{"email_address": email}]
     if verified:
@@ -239,6 +243,73 @@ def test_account_state_exhausted() -> None:
           got_dnc.state, "Exhausted")
 
 
+def test_account_state_banked_people_are_supply() -> None:
+    """I1 (2026-10-05): banked target people with no email yet are supply.
+    Emails are looked up only for picks, so a freshly found account (every
+    person banked with a persona, none with an email) is Available."""
+    co = _company("co-bank")
+    fresh = [_person("p-bank-1", persona="C-suite"),
+             _person("p-bank-2", persona="Leasing manager")]
+    got = account_view(co, fresh, [], today=TODAY)
+    check("fresh-found account, all banked, no email -> Available", got.state, "Available")
+    check("both banked people counted", got.bankable_people, 2)
+    check("verified/catch-all untouched", (got.verified_people, got.catch_all_people), (0, 0))
+
+    risky = _person("p-bank-risky", email="r@x.com", verified="Risky", persona="C-suite")
+    check("persona + Risky email: banked supply -> Available",
+          account_view(co, [risky], [], today=TODAY).state, "Available")
+
+    old_check = _person("p-bank-old", persona="C-suite",
+                        contact_checked_at=(TODAY - timedelta(days=30)).isoformat())
+    check("lookup failed 30+ days ago: supply again -> Available",
+          account_view(co, [old_check], [], today=TODAY).state, "Available")
+
+    verified = _person("p-bank-v", email="v@x.com", verified="Verified", persona="C-suite")
+    got_v = account_view(co, [verified], [], today=TODAY)
+    check("a Verified persona person counts once, as verified",
+          (got_v.verified_people, got_v.bankable_people), (1, 0))
+
+
+def test_account_state_banked_not_supply() -> None:
+    """The banked people who are NOT supply leave the account Exhausted."""
+    co = _company("co-bank-no")
+    recent = _person("p-nb-recent", persona="C-suite",
+                     contact_checked_at=(TODAY - timedelta(days=5)).isoformat())
+    got = account_view(co, [recent], [], today=TODAY)
+    check("no email, lookup failed 5 days ago -> Exhausted", got.state, "Exhausted")
+    check("recent failed lookup not counted", got.bankable_people, 0)
+
+    no_persona = _person("p-nb-none")
+    check("no persona, no email -> Exhausted",
+          account_view(co, [no_persona], [], today=TODAY).state, "Exhausted")
+    dnc = _person("p-nb-dnc", persona="C-suite", dnc=True)
+    check("do-not-contact banked person -> Exhausted",
+          account_view(co, [dnc], [], today=TODAY).state, "Exhausted")
+    unreachable = _person("p-nb-unsub", persona="C-suite", contact_status="Unsubscribed")
+    check("unreachable banked person -> Exhausted",
+          account_view(co, [unreachable], [], today=TODAY).state, "Exhausted")
+
+    # C6 mirror: contacted inside 90 days (an enrollment past its reply
+    # window and cooldown) or ever replied is not supply.
+    contacted = _person("p-nb-contacted", persona="C-suite")
+    enr_old = _enrollment("enr-nb-1", "p-nb-contacted",
+                          first_sent=(TODAY - timedelta(days=40)).isoformat(),
+                          ended_date=(TODAY - timedelta(days=30)).isoformat())
+    check("banked, contacted 40 days ago, no email -> Exhausted",
+          account_view(co, [contacted], [enr_old], today=TODAY).state, "Exhausted")
+    enr_older = _enrollment("enr-nb-2", "p-nb-contacted",
+                            first_sent=(TODAY - timedelta(days=120)).isoformat(),
+                            ended_date=(TODAY - timedelta(days=110)).isoformat())
+    check("banked, contacted 120 days ago, no reply -> Available",
+          account_view(co, [contacted], [enr_older], today=TODAY).state, "Available")
+    enr_replied = _enrollment("enr-nb-3", "p-nb-contacted",
+                              first_sent=(TODAY - timedelta(days=120)).isoformat(),
+                              replied_date=(TODAY - timedelta(days=118)).isoformat(),
+                              ended_date=(TODAY - timedelta(days=110)).isoformat())
+    check("banked, replied once (120 days ago) -> Exhausted",
+          account_view(co, [contacted], [enr_replied], today=TODAY).state, "Exhausted")
+
+
 def test_account_state_available() -> None:
     co = _company("co-avail")
     p = _person("p-avail", email="a@x.com", verified="Verified")
@@ -353,6 +424,8 @@ TESTS = (
     test_account_state_stale_active_is_not_in_sequence,
     test_account_state_never_sent_is_ignored,
     test_account_state_exhausted,
+    test_account_state_banked_people_are_supply,
+    test_account_state_banked_not_supply,
     test_account_state_available,
     test_account_cap_and_slices,
     test_account_state_no_company,

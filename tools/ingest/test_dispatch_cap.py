@@ -15,7 +15,8 @@ from __future__ import annotations
 
 import sys
 
-from .dispatch import CHANNELS_KEY, PEOPLE_KEY, PERSON_CHANNEL_KEY, Dispatcher, segment_key
+from .dispatch import (CHANNELS_KEY, PEOPLE_KEY, PERSON_CAMPAIGN_KEY, PERSON_CHANNEL_KEY, Dispatcher,
+                       normalize_routing, segment_key)
 from .test_ingest import (_ICP, _FakeAttio, _FakeInstantly, _FakeUnipile, _campaign,
                           _company, _li_campaign, _person)
 from .test_run_isolation import isolated_runs, real_runs_snapshot
@@ -323,6 +324,90 @@ def test_dispatch_max_push_cap_spans_channels() -> None:
           capped_ids, {f"p-cap-b{i}" for i in range(1, 5)})
 
 
+# ----------------------------------------- person_campaign (2026-10-05 integration)
+
+def _shared_segment(n: int = 4):
+    """`n` people in ONE segment (same seniority, one company each) and two
+    Draft campaigns the planner routed into it, as the allocator does when
+    two Share % rows' picks share a dispatch segment key."""
+    companies, people = [], []
+    for i in range(n):
+        co = _company(f"co-S{i}", name=f"Co S{i}")
+        companies.append(co)
+        people.append(_person(f"p-S{i}", "S", str(i), f"p-S{i}@x.example",
+                              company=f"co-S{i}", seniority="Owner/Founder"))
+    key = segment_key(people[0], companies[0])[0]
+    campaigns = {
+        "cid-x": _campaign(id="cid-x", status=0, name="seg-S/x/sales-pitch"),
+        "cid-y": _campaign(id="cid-y", status=0, name="seg-S/y/podcast-invite"),
+    }
+    return people, companies, key, campaigns
+
+
+def _pushed_by_campaign(report: dict) -> dict:
+    return {e["campaign_id"]: e["pushed"] for e in report["needs_activation"]}
+
+
+def test_dispatch_person_campaign_keeps_the_allocators_choice() -> None:
+    """I2 regression: the planner pinned all four people to cid-x. Before
+    `person_campaign`, `assign()` split the shared segment 2/2 over cid-x
+    and cid-y, losing the Share % choice (C6: exactly one campaign per pick)."""
+    people, companies, key, campaigns = _shared_segment()
+    ids = [p["id"]["record_id"] for p in people]
+    routing = {key: {"campaigns": ["cid-x", "cid-y"], "require": ["firstName"],
+                     "require_by_campaign": {"cid-x": ["firstName"], "cid-y": ["firstName"]}},
+               PEOPLE_KEY: ids, PERSON_CAMPAIGN_KEY: {rid: "cid-x" for rid in ids}}
+    report, _attio, _inst = _run(people, companies, routing, campaigns, max_push=None)
+    _assert_balanced("person_campaign", report)
+    check("person_campaign: all four go to their planner campaign",
+          _pushed_by_campaign(report), {"cid-x": 4})
+    check("person_campaign: reserved key is never a segment",
+          list(normalize_routing(routing)), [key])
+
+
+def test_dispatch_without_person_campaign_keeps_the_even_split() -> None:
+    """Fallback: an old routing.json with no `person_campaign` key splits the
+    segment evenly over its ids, exactly as before."""
+    people, companies, key, campaigns = _shared_segment()
+    routing = {key: {"campaigns": ["cid-x", "cid-y"], "require": []},
+               PEOPLE_KEY: [p["id"]["record_id"] for p in people]}
+    report, _attio, _inst = _run(people, companies, routing, campaigns, max_push=None)
+    _assert_balanced("no person_campaign", report)
+    check("no person_campaign: even split", _pushed_by_campaign(report), {"cid-x": 2, "cid-y": 2})
+
+
+def test_dispatch_person_campaign_not_live_is_held_not_rerouted() -> None:
+    """A person pinned to a campaign that failed the campaign gate is never
+    re-routed to the segment's other (live) campaign."""
+    people, companies, key, campaigns = _shared_segment()
+    campaigns["cid-y"]["bcc_list"] = []          # fails the campaign gate
+    ids = [p["id"]["record_id"] for p in people]
+    pins = {rid: "cid-x" for rid in ids}
+    pins["p-S0"] = "cid-y"
+    routing = {key: {"campaigns": ["cid-x", "cid-y"], "require": []},
+               PEOPLE_KEY: ids, PERSON_CAMPAIGN_KEY: pins}
+    report, _attio, _inst = _run(people, companies, routing, campaigns, max_push=None)
+    _assert_balanced("pinned to a failed campaign", report)
+    check("pinned to a failed campaign: the other three go to cid-x",
+          _pushed_by_campaign(report), {"cid-x": 3})
+    route = _stage(report, "route")
+    check("pinned to a failed campaign: p-S0 stops route:campaign_failed_preflight",
+          [(r["id"], r["reason"]) for r in route["stopped"]],
+          [("p-S0", "route:campaign_failed_preflight")])
+
+
+def test_required_for_reads_the_campaigns_own_vars() -> None:
+    """`require_by_campaign` keeps a sales row's people off a podcast row's
+    `outreach_hook` when both share a segment; absent, `require` applies."""
+    from .dispatch import required_for
+    entry = {"campaigns": ["cid-x", "cid-y"], "require": ["firstName", "outreach_hook"],
+             "require_by_campaign": {"cid-x": ["firstName"], "cid-y": ["firstName", "outreach_hook"]}}
+    check("required_for: per-campaign vars", required_for(entry, "cid-x", {}), ["firstName"])
+    check("required_for: old entry falls back to require",
+          required_for({"campaigns": ["cid-x"], "require": ["companyName"]}, "cid-x", {}),
+          ["companyName"])
+
+
 TESTS = (
     test_dispatch_max_push_cap,
     test_dispatch_max_push_cap_above_population,
@@ -330,6 +415,10 @@ TESTS = (
     test_dispatch_max_push_cap_dry_run,
     test_dispatch_max_push_second_run_picks_up_capped,
     test_dispatch_max_push_cap_spans_channels,
+    test_dispatch_person_campaign_keeps_the_allocators_choice,
+    test_dispatch_without_person_campaign_keeps_the_even_split,
+    test_dispatch_person_campaign_not_live_is_held_not_rerouted,
+    test_required_for_reads_the_campaigns_own_vars,
 )
 
 

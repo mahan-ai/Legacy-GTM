@@ -10,8 +10,8 @@ Both of the loop's seams are replaced with fakes, which is the whole point
 of having them: `_FakePlanner` stands in for `run.plan` (writing the same
 four artifacts a real plan writes, into a tmp dir) and `_FakeRunner` stands
 in for `run_child` (recording every argv, returning a scripted exit code and
-a scripted dispatch report on stdout, and creating the `*-people.csv` a real
-finder child would have written). Every assertion below is therefore about
+a scripted dispatch report on stdout; it still fakes a finder child, as a
+tripwire, since the loop must never start one, I4). Every assertion below is therefore about
 the DRIVER — which steps it runs, in what order, with what argv, and how it
 accounts for the result — never about the tools it drives, which have their
 own suites.
@@ -91,17 +91,12 @@ class _FakePlanner:
     'accounts_picked': int, 'balanced': bool}`. The LAST spec repeats
     forever, so a test that wants every batch to look the same passes one.
 
-    `refill` entries are either a bare domain string (record_id defaults to
-    the domain, benched counts default to 0 — enough for tests that only
-    care whether the finder ran) or a full dict in `accounts.py`'s
-    `refill_candidates` shape (`record_id`, `domain`, `name`,
-    `benched_emailable`, `distinct_slices`) for tests that check the
-    before/after snapshot. `accounts` entries are dicts in
-    `AccountPick.to_dict()`'s shape (`record_id`, `benched_emailable`,
-    `distinct_slices`, ...) written into `plan.json`'s `accounts` key — the
-    loop reads THIS list, not `refill`, for the after-refill snapshot, so a
-    test simulating "the refill worked" sets it on the spec used for the
-    re-plan call.
+    `refill` entries (node 3's never-searched accounts, which the loop only
+    LISTS as `find_needed`, I4) are either a bare domain string (record_id
+    and name default to the domain) or a full dict in `accounts.py`'s
+    `refill_candidates` shape (`record_id`, `domain`, `name`, ...).
+    `accounts` entries are dicts in `AccountPick.to_dict()`'s shape written
+    into `plan.json`'s `accounts` key.
     """
 
     def __init__(self, specs: list[dict]):
@@ -182,9 +177,9 @@ class _FakeRunner:
 
     `fail` maps a substring of the module name (`tools.finder`,
     `tools.ingest.run`, `tools.ingest.dispatch`) to the exit code to return
-    for it. Finder calls also write the `*-people.csv` a real child would
-    have written, into `finder_dir`, so the concatenation step runs for
-    real.
+    for it. A finder call (which the loop must never make, I4) still writes
+    the files a real child would, so a regression shows up in `calls`
+    rather than as a crash.
     """
 
     def __init__(self, *, finder_dir: str, fail: dict | None = None,
@@ -340,19 +335,6 @@ def test_failing_child_stops_the_batch_and_exits_1() -> None:
         check_true('the compact line shows the stop',
                    any('STOPPED loop:dispatch_failed' in p for p in printed), printed)
 
-    with tempfile.TemporaryDirectory() as tmp:
-        planner = _FakePlanner([{'picks': [('p1', 'podcast')], 'refill': ['a.com'],
-                                 'accounts_picked': 25}])
-        runner = _FakeRunner(finder_dir=os.path.join(tmp, 'finder-runs'),
-                              fail={'tools.finder': 2})
-        code, report, _printed = _run(tmp, planner=planner, runner=runner,
-                                       lanes=[('Podcast', 10, 0)])
-        check('a failed finder stops the batch at refill', code, 1)
-        check('... with the refill reason',
-              [s['reason'] for s in _stage(report, 'batches')['stopped']],
-              ['loop:refill_failed'])
-        check('... and never reaches dispatch', runner.dispatches, 0)
-
 
 def _dispatch_stdout_with_campaign_problem(n=0) -> str:
     """A BALANCED dispatch report (`execute()` already routed every
@@ -420,168 +402,58 @@ def test_unbalanced_dispatch_report_is_its_own_stop() -> None:
               ['loop:unbalanced'])
 
 
-def test_refill_fires_only_when_node_3_names_accounts() -> None:
-    """The trigger is node 3's own list, full stop: refill runs whenever it
-    is non-empty, and never runs when it is empty."""
-    def finder_calls(runner) -> list[str]:
-        return [c[c.index('--account') + 1] for c in runner.calls if 'tools.finder' in ' '.join(c)]
+def test_loop_makes_no_vendor_call_and_lists_accounts_needing_a_find() -> None:
+    """I4 (2026-10-05): the loop never runs the old paid
+    `tools.finder run --account ... --cap-usd 2` refill (nor the ingest that
+    followed it). The picked accounts node 3 named as never searched
+    (`refill.json` `refill_accounts`, `people_found_at` empty) are LISTED for
+    the operator, per batch and once per account across the day; finding
+    people is `tools.finder find`, which the daily loop runs."""
+    def non_dispatch(runner) -> list[list[str]]:
+        return [c for c in runner.calls if 'tools.ingest.dispatch' not in ' '.join(c)]
 
-    # (a) node 3 named two accounts -> refill runs
+    # (a) node 3 names two accounts in batch 1, one again plus a new one in batch 2
     with tempfile.TemporaryDirectory() as tmp:
-        planner = _FakePlanner([{'picks': [('p1', 'podcast')], 'refill': ['a.com', 'b.com'],
-                                 'accounts_picked': 25}])
+        planner = _FakePlanner([
+            {'picks': [('p1', 'podcast')], 'accounts_picked': 25,
+             'refill': [{'record_id': 'acct1', 'domain': 'a.com', 'name': 'Acme',
+                         'benched_emailable': 0, 'distinct_slices': 0},
+                        'b.com', 'a.com']},
+            {'picks': [('p2', 'podcast')], 'accounts_picked': 25,
+             'refill': ['b.com', 'c.com']},
+        ])
         runner = _FakeRunner(finder_dir=os.path.join(tmp, 'finder-runs'))
-        _code, report, _printed = _run(tmp, planner=planner, runner=runner,
-                                        lanes=[('Podcast', 10, 0)], max_batches=1)
-        check('the finder ran on both named accounts', finder_calls(runner), ['a.com', 'b.com'])
-        row = report['report']['batches'][0]
-        check('the batch row records the refill', row['refill']['ran'], True)
-        check('... with each finder run\'s cost', row['refill']['cost_usd'], 0.5)
-        check('... and the concatenated people count', row['refill']['people_rows'], 4)
-        check('the ingest child ran once',
-              len([c for c in runner.calls if 'tools.ingest.run' in ' '.join(c)]), 1)
-        check('the plan ran twice: dry, then again after the refill',
-              [c['label'].rsplit('-', 1)[-1] for c in planner.calls], ['dry', 'refilled'])
+        _code, report, printed = _run(tmp, planner=planner, runner=runner,
+                                       lanes=[('Podcast', 10, 0)], max_batches=2)
+        check('no finder, ingest or any other non-dispatch child', non_dispatch(runner), [])
+        check('one plan per batch (no re-plan after a refill)',
+              [c['label'].rsplit('-', 1)[-1] for c in planner.calls], ['dry', 'dry'])
+        rows = report['report']['batches']
+        check('batch 1 lists its never-searched accounts, deduped',
+              [e['domain'] for e in rows[0]['find_needed']], ['a.com', 'b.com'])
+        check('... with the record id and name for the operator',
+              rows[0]['find_needed'][0], {'record_id': 'acct1', 'name': 'Acme', 'domain': 'a.com'})
+        check('batch 2 lists its own', [e['domain'] for e in rows[1]['find_needed']],
+              ['b.com', 'c.com'])
+        check('the report lists each account once across the day',
+              [e['domain'] for e in report['report']['find_needed']], ['a.com', 'b.com', 'c.com'])
+        check_in('... and names the command the operator (daily loop) runs',
+                 'tools.finder find', report['report']['find_command'] or '')
+        check_true('the batch row carries no refill spend at all',
+                   'refill' not in rows[0], rows[0])
+        check_true('the operator is told on the console',
+                   any(p.startswith('find needed: 3 account(s)') for p in printed), printed)
 
-    # (b) node 3 named nobody -> no refill, and no ingest either
+    # (b) node 3 names nobody -> nothing listed, no command
     with tempfile.TemporaryDirectory() as tmp:
         planner = _FakePlanner([{'picks': [('p1', 'podcast')], 'refill': [],
                                  'accounts_picked': 25}])
         runner = _FakeRunner(finder_dir=os.path.join(tmp, 'finder-runs'))
         _code, report, _printed = _run(tmp, planner=planner, runner=runner,
                                         lanes=[('Podcast', 10, 0)], max_batches=1)
-        check('no finder child with an empty refill list', finder_calls(runner), [])
-        check('no ingest child either',
-              [c for c in runner.calls if 'tools.ingest.run' in ' '.join(c)], [])
-        row = report['report']['batches'][0]
-        check('the batch row says refill never ran', row['refill']['ran'], False)
-        check('... and targeted zero accounts', row['refill']['targeted_accounts'], 0)
-
-
-def test_refill_fires_even_when_lane_demand_is_already_met() -> None:
-    """The 2026-09-15 change: refill is no longer gated on `filled < still
-    needed`. A batch whose single pick already satisfies the lane's P for
-    the day still refills the account node 3 flagged as under 4 — the
-    outcome target is 4 benched-emailable people per account, every batch,
-    not just enough to clear today's KPI."""
-    with tempfile.TemporaryDirectory() as tmp:
-        planner = _FakePlanner([{'picks': [('p1', 'podcast')],
-                                 'refill': [{'record_id': 'acct1', 'domain': 'a.com',
-                                             'name': 'Acme', 'benched_emailable': 1,
-                                             'distinct_slices': 1}],
-                                 'accounts_picked': 25}])
-        runner = _FakeRunner(finder_dir=os.path.join(tmp, 'finder-runs'))
-        # P=1, and the fake plan's one pick fills it exactly — under the OLD
-        # rule (filled < still_needed) this would have skipped refill.
-        _code, report, _printed = _run(tmp, planner=planner, runner=runner,
-                                        lanes=[('Podcast', 1, 0)], max_batches=1)
-        row = report['report']['batches'][0]
-        check('refill ran despite the plan already meeting P', row['refill']['ran'], True)
-        check('the finder was pointed at the flagged account',
-              [c[c.index('--account') + 1] for c in runner.calls if 'tools.finder' in ' '.join(c)],
-              ['a.com'])
-        check('the lane still met its KPI this same batch',
-              report['report']['kpi'][0]['met'], True)
-
-
-def test_refill_covers_all_under_4_picked_accounts_apply_vs_dry() -> None:
-    """`_cap_refill_entries` is the one piece of the trigger worth testing
-    directly: up to all 25 picked accounts in apply mode, only the first 5
-    in a dry loop — tested as a pure function so this suite never has to
-    run the loop itself with `apply=True` (this file's own no-network,
-    no-subprocess, never-apply=True rule)."""
-    entries = [{'record_id': f'acct{i}', 'domain': f'a{i}.com'} for i in range(9)]
-    dry_capped, dry_notes = loop_mod._cap_refill_entries(entries, False)
-    check('dry mode caps at DRY_REFILL_DOMAINS', len(dry_capped), loop_mod.DRY_REFILL_DOMAINS)
-    check_true('... and says so', any('dry run: refill capped' in n for n in dry_notes), dry_notes)
-
-    apply_capped, apply_notes = loop_mod._cap_refill_entries(entries, True)
-    check('apply mode covers every one of the 9 (all under BATCH_CAP)', len(apply_capped), 9)
-    check('... with no cap note', apply_notes, [])
-
-    over_cap = [{'record_id': f'acct{i}', 'domain': f'a{i}.com'} for i in range(30)]
-    apply_over, _notes = loop_mod._cap_refill_entries(over_cap, True)
-    check('apply mode still stops at BATCH_CAP (25) picked accounts',
-          len(apply_over), loop_mod.BATCH_CAP)
-
-
-def test_dry_refill_is_capped_at_five_domains() -> None:
-    """The finder bills the vendors with or without `--apply`, so a dry day
-    never turns into a full-price one — exercised end to end through
-    `run_loop` (dry only), on top of the pure-function cap test above."""
-    with tempfile.TemporaryDirectory() as tmp:
-        domains = [f'a{i}.com' for i in range(9)]
-        planner = _FakePlanner([{'picks': [], 'refill': domains, 'accounts_picked': 25}])
-        runner = _FakeRunner(finder_dir=os.path.join(tmp, 'finder-runs'))
-        _code, report, _printed = _run(tmp, planner=planner, runner=runner,
-                                        lanes=[('Podcast', 10, 0)], max_batches=1)
-        row = report['report']['batches'][0]
-        check('capped at DRY_REFILL_DOMAINS', len(row['refill']['accounts']),
-              loop_mod.DRY_REFILL_DOMAINS)
-        check('... and targeted the same count', row['refill']['targeted_accounts'],
-              loop_mod.DRY_REFILL_DOMAINS)
-        check_true('and the cap is said out loud, not silent',
-                   any('dry run: refill capped' in n for n in row['refill']['notes']),
-                   row['refill']['notes'])
-
-
-def test_refill_before_after_counts_land_on_the_batch_row() -> None:
-    """The whole point of the new trigger: measure whether the refill
-    actually got a picked account to 4. Before comes off node 3's own
-    entries (the pre-refill snapshot); after comes off the RE-PLAN's own
-    picked-accounts list (`plan.json`'s `accounts`), because an account
-    that reached 4 no longer appears in node 3's list at all."""
-    with tempfile.TemporaryDirectory() as tmp:
-        planner = _FakePlanner([
-            {'picks': [('p1', 'podcast')],
-             'refill': [{'record_id': 'acct1', 'domain': 'a.com', 'name': 'Acme',
-                         'benched_emailable': 1, 'distinct_slices': 1},
-                        {'record_id': 'acct2', 'domain': 'b.com', 'name': 'Beta',
-                         'benched_emailable': 2, 'distinct_slices': 2}],
-             'accounts_picked': 25},
-            {'picks': [('p1', 'podcast')],
-             'accounts': [{'record_id': 'acct1', 'benched_emailable': 4, 'distinct_slices': 4},
-                          {'record_id': 'acct2', 'benched_emailable': 3, 'distinct_slices': 3}],
-             'accounts_picked': 25},
-        ])
-        runner = _FakeRunner(finder_dir=os.path.join(tmp, 'finder-runs'))
-        _code, report, printed = _run(tmp, planner=planner, runner=runner,
-                                       lanes=[('Podcast', 50, 0)], max_batches=1)
-        row = report['report']['batches'][0]
-        refill = row['refill']
-        check('targeted both flagged accounts', refill['targeted_accounts'], 2)
-        check('before sum is 1 + 2', refill['benched_before_sum'], 3)
-        check('after sum is 4 + 3', refill['benched_after_sum'], 7)
-        check('acct1 reached 4, acct2 did not',
-              {rid: v['distinct_slices'] for rid, v in refill['benched_after'].items()},
-              {'acct1': 4, 'acct2': 3})
-        check('exactly one of the two targeted accounts reached 4', refill['reached_4'], 1)
-        flags = _stage(report, 'batches').get('flags', [])
-        check_true('the incomplete refill is flagged on the batch row',
-                   any(f['reason'] == 'loop:refill_incomplete' for f in flags), flags)
-        check_true('the compact line shows the bench before/after',
-                   any('bench 3→7' in p for p in printed), printed)
-
-
-def test_no_refill_when_every_picked_account_already_has_4() -> None:
-    """Node 3 only ever names an account when it is under 4
-    (`accounts.pick_accounts`'s own precedence) — so an empty refill list
-    means every picked account already cleared the bar, and the loop must
-    not spend a dime confirming that."""
-    with tempfile.TemporaryDirectory() as tmp:
-        planner = _FakePlanner([{'picks': [('p1', 'podcast'), ('p2', 'podcast')],
-                                 'refill': [], 'accounts_picked': 25}])
-        runner = _FakeRunner(finder_dir=os.path.join(tmp, 'finder-runs'))
-        _code, report, _printed = _run(tmp, planner=planner, runner=runner,
-                                        lanes=[('Podcast', 2, 0)], max_batches=1)
-        row = report['report']['batches'][0]
-        check('refill never ran', row['refill']['ran'], False)
-        check('nothing targeted', row['refill']['targeted_accounts'], 0)
-        check('nothing found or staged', (row['refill']['people_rows'], row['refill']['ingested']),
-              (0, None))
-        check('one plan call, not two', len(planner.calls), 1)
-        check('no finder child at all',
-              [c for c in runner.calls if 'tools.finder' in ' '.join(c)], [])
+        check('nothing to find', report['report']['find_needed'], [])
+        check('no command either', report['report']['find_command'], None)
+        check('no non-dispatch child', non_dispatch(runner), [])
 
 
 def test_batch_size_can_never_exceed_25() -> None:
@@ -618,10 +490,9 @@ def test_dry_mode_never_passes_apply_to_a_child() -> None:
 
         with_apply = [c for c in runner.calls if '--apply' in c]
         check('no child was given --apply', with_apply, [])
-        check('nor was the in-process plan', [c['apply'] for c in planner.calls], [False, False])
-        check_true('the finder is still capped in dollars',
-                   all('--cap-usd' in c for c in runner.calls if 'tools.finder' in ' '.join(c)),
-                   runner.calls)
+        check('nor was the in-process plan', [c['apply'] for c in planner.calls], [False])
+        check('and no finder child at all (I4: the loop never calls a vendor)',
+              [c for c in runner.calls if 'tools.finder' in ' '.join(c)], [])
         check_true('dispatch is told which planner run it is finishing',
                    any('--planner-run' in c for c in runner.calls), runner.calls)
 
@@ -839,12 +710,7 @@ TESTS = [
     test_failing_child_stops_the_batch_and_exits_1,
     test_balanced_dispatch_report_with_campaign_problem_is_not_a_stop,
     test_unbalanced_dispatch_report_is_its_own_stop,
-    test_refill_fires_only_when_node_3_names_accounts,
-    test_refill_fires_even_when_lane_demand_is_already_met,
-    test_refill_covers_all_under_4_picked_accounts_apply_vs_dry,
-    test_dry_refill_is_capped_at_five_domains,
-    test_refill_before_after_counts_land_on_the_batch_row,
-    test_no_refill_when_every_picked_account_already_has_4,
+    test_loop_makes_no_vendor_call_and_lists_accounts_needing_a_find,
     test_batch_size_can_never_exceed_25,
     test_dry_mode_never_passes_apply_to_a_child,
     test_max_batches_is_the_ceiling,

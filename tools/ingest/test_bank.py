@@ -600,23 +600,55 @@ def test_pipeline_dry() -> None:
           [("by_ids", "companies", [CO_ALPHA, CO_BRAVO, CO_CHARLIE, CO_MISSING])])
 
 
-def test_exhausted_account_still_banks() -> None:
-    """An account where nobody has an email yet reads Exhausted at screen
-    (account_state rule 5). Its bank rows stop at queue under that code
-    instead of the bench code; they are still written and benched."""
+def test_fresh_bank_account_not_exhausted() -> None:
+    """I1 (2026-10-05): banked target people without an email ARE supply.
+    Bravo has nobody with an email; its persona rows used to read the
+    account Exhausted at screen and stop at queue on
+    `screen:account_exhausted`. A persona row counts as incoming supply, so
+    they now stop on the bench code; they are still written and benched."""
     people, companies = _crm()
     people = [p for p in people if Attio.record_id(p) != "p-di"]
     fake = FakeAttio(people, companies, dry_run=False)
     with tempfile.TemporaryDirectory() as tmp:
         result = _run(fake, tmp, apply=True)
-    _check_balanced("exhausted", result)
+    _check_balanced("fresh bank", result)
     stops = _stops(result)
-    check("exhausted: bravo bank rows stop at queue on the account code",
+    check("fresh bank: bravo bank rows stop at queue on the bench code, not Exhausted",
           {r: stops["queue"].get(r) for r in ("row:3", "row:10")},
-          {r: "screen:account_exhausted" for r in ("row:3", "row:10")})
+          {r: "queue:bench_no_verified_email" for r in ("row:3", "row:10")})
     created = [v for obj, v in fake.creates if obj == "people"
                and v["name"][0]["full_name"] in ("Di Moss", "Hal Ito")]
-    check("exhausted: still written, benched", [v.get("bench") for v in created], [True, True])
+    check("fresh bank: still written, benched", [v.get("bench") for v in created], [True, True])
+
+
+def test_banked_people_are_account_supply() -> None:
+    """I1 at the screen: an account whose only people are banked (persona,
+    no email) reads Available for a row that brings no supply of its own;
+    the same people with a lookup that failed inside 30 days read
+    Exhausted (account_state rule 5)."""
+    from datetime import date as _date
+    from .screen import Screener
+
+    def bravo_people(checked: str | None) -> list[dict]:
+        out = []
+        for rid, first in (("p-b1", "Ed"), ("p-b2", "Bea")):
+            p = _person(rid, first, "Hale", company=CO_BRAVO, persona="Leasing agent",
+                        bench=True)
+            if checked:
+                p["values"]["contact_checked_at"] = [{"value": checked}]
+            out.append(p)
+        return out
+
+    bravo = _company(CO_BRAVO, "bravo-pm.example.com", "Bravo Residential")
+    bare_row = Row(source_index=0, raw={}, name="New Person")
+    for label, checked, want in (
+            ("banked, never looked up", None, "Available"),
+            ("banked, lookup failed 40 days ago", "2026-08-26", "Available"),
+            ("banked, lookup failed 5 days ago", "2026-09-30", "Exhausted")):
+        fake = FakeAttio(bravo_people(checked), [bravo], dry_run=True)
+        screener = Screener(fake, running_campaign_ids=set(), today=_date(2026, 10, 5))
+        view = screener._account_view(bravo, bare_row)
+        check(f"screen account view: {label}", view.state, want)
 
 
 def test_pipeline_apply_writes() -> None:
@@ -900,7 +932,8 @@ def test_already_queued_pages() -> None:
 
 TESTS = (
     test_helpers, test_mapping_coverage, test_normalize_buckets, test_resolver_name_tier,
-    test_bench_decision_bank, test_pipeline_dry, test_exhausted_account_still_banks,
+    test_bench_decision_bank, test_pipeline_dry, test_fresh_bank_account_not_exhausted,
+    test_banked_people_are_account_supply,
     test_pipeline_apply_writes, test_first_banking_label_set,
     test_limit_with_accounts_file_refused,
     test_pipeline_write_failure_holds_the_account, test_stamp_direct, test_accounts_file,

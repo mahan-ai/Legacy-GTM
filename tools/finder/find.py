@@ -18,7 +18,7 @@ Seven ledger stations, one report:
     extract   xr:<domain>:<i>        each name the model read is literally on the page
     label     SourceRecord.ledger_id persona from the title (rules, model tail)
     merge     SourceRecord.ledger_id one person per group of source records
-    result    acct:<domain>          every source answered -> the account is marked searched
+    result    acct:<domain>          one source answered -> the account is marked searched
 
 `find_batch(...)` takes every outside effect as an argument (or builds it
 from `--fixtures`), so tests run the whole thing offline.
@@ -52,12 +52,17 @@ FIND_CSV_COLUMNS = ('first_name', 'last_name', 'full_name', 'job_title', 'linked
 ACCOUNTS_CSV_COLUMNS = ('record_id', 'company_domain', 'people_found')
 BATCH_CAP = 25  # accounts per batch, the hard rule of 2026-09-15 (decisions.md)
 
-# A source that did not answer means the account was not fully searched: it
-# stays out of the accounts CSV, so ingest does not stamp people_found_at and
-# the account comes back in a later find.
+# A source that could not run (I6, 2026-10-05): the account keeps every
+# other source's people and stays in the accounts CSV (so people_found_at is
+# stamped and the daily loop does not pay for all its pulls again), flagged
+# `result:some_sources_failed` with the failed source named. Only an account
+# where no source answered (every source that applies failed) stays out of
+# the accounts CSV and comes back in a later find. A pull that cannot apply
+# (`linkedin:no_company_linkedin`) is neither an answer nor a failure.
 _FAILED_PULL = ('linkedin:actor_failed', 'linkedin:budget_exceeded')
 _FAILED_SITE = ('website:budget_exceeded', 'website:model_unavailable',
                 'website:model_error', 'website:exa_failed')
+_NOT_APPLICABLE = ('linkedin:no_company_linkedin',)
 
 
 def _now_iso() -> str:
@@ -132,36 +137,61 @@ def _account_station(stage, pairs: list[tuple[dict, Account | None]],
     return searched
 
 
-def _failures(account: Account, pull_status: dict, site_status: dict,
-              unanswered: dict[str, int]) -> list[str]:
-    failed = []
+def _sources(account: Account, pull_status: dict,
+             site_status: dict) -> tuple[list[str], list[str]]:
+    """(answered, failed) source names for one account. A source is answered
+    when it ran and said who is (or is not) there, failed when it could not
+    run; a pull that cannot apply to the account is in neither list."""
+    answered: list[str] = []
+    failed: list[str] = []
     for key in pulls_mod.PULL_KEYS:
         code = pull_status.get(account.domain, {}).get(key)
         if code in _FAILED_PULL:
             failed.append(f"linkedin:{key} {code.split(':', 1)[1]}")
+        elif code is not None and code not in _NOT_APPLICABLE:
+            answered.append(f'linkedin:{key}')
     site = site_status.get(account.domain)
     if site in _FAILED_SITE:
         failed.append(site)
-    if unanswered.get(account.domain):
-        failed.append(f'label: {unanswered[account.domain]} row(s) the model did not answer')
-    return failed
+    elif site is not None:
+        answered.append('website')
+    return answered, failed
 
 
 def _result_station(stage, searched: list[Account], pull_status: dict, site_status: dict,
-                    unanswered: dict[str, int]) -> tuple[list[Account], list[dict]]:
+                    unanswered: dict[str, int]) -> tuple[list[Account], list[dict], list[dict]]:
+    """Returns (complete, incomplete, partial). `complete` goes to the
+    accounts CSV: every account where at least one source answered, partial
+    ones included. `incomplete` lists the accounts where every source that
+    applies failed (stopped `result:source_failed`, searched again later);
+    `partial` the kept accounts with a failed source or rows the persona
+    model did not answer, each flagged with what to re-run."""
     complete: list[Account] = []
     incomplete: list[dict] = []
+    partial: list[dict] = []
     for account in searched:
         row = f'acct:{account.domain}'
         stage.arrive(row)
-        failed = _failures(account, pull_status, site_status, unanswered)
-        if failed:
-            stage.stop(row, 'result:source_failed', detail='; '.join(failed))
-            incomplete.append({'domain': account.domain, 'detail': '; '.join(failed)})
+        answered, failed = _sources(account, pull_status, site_status)
+        if not answered:
+            detail = '; '.join(failed) or 'no source answered'
+            stage.stop(row, 'result:source_failed', detail=detail)
+            incomplete.append({'domain': account.domain, 'detail': detail})
             continue
+        notes = []
+        if failed:
+            detail = '; '.join(failed)
+            stage.flag(row, 'result:some_sources_failed', detail=detail)
+            notes.append(detail)
+        if unanswered.get(account.domain):
+            detail = f'label: {unanswered[account.domain]} row(s) the model did not answer'
+            stage.flag(row, 'result:labels_unanswered', detail=detail)
+            notes.append(detail)
+        if notes:
+            partial.append({'domain': account.domain, 'detail': '; '.join(notes)})
         stage.pass_on(row)
         complete.append(account)
-    return complete, incomplete
+    return complete, incomplete, partial
 
 
 # ------------------------------------------------------------------ outputs
@@ -306,6 +336,7 @@ def find_batch(*, accounts_file: str | None = None, account_domain: str | None =
     model_stats: dict = {}
     complete: list[Account] = []
     incomplete: list[dict] = []
+    partial: list[dict] = []
     ledger_errors: list[LedgerError] = []
     try:
         pairs = accounts_mod.load_for_find(c['attio'], refs)
@@ -322,7 +353,7 @@ def find_batch(*, accounts_file: str | None = None, account_domain: str | None =
             model_stats=model_stats)
         people = merge_mod.merge_people(labelled, ledger.stage('merge'),
                                         account_order=[a.domain for a in searched], bank=bank)
-        complete, incomplete = _result_station(ledger.stage('result'), searched, pull_status,
+        complete, incomplete, partial = _result_station(ledger.stage('result'), searched, pull_status,
                                                site_status, model_stats.get('unanswered', {}))
     except LedgerError as error:
         # A broken invariant is a bug; the report still persists so the
@@ -349,6 +380,7 @@ def find_batch(*, accounts_file: str | None = None, account_domain: str | None =
         'persona_counts': _count(p.persona for p in people),
         'found_via_counts': _count(p.found_via for p in people),
         'incomplete_accounts': incomplete,
+        'partial_accounts': partial,
     }
     report_path, report = report_mod.write_report(
         tool='finder', label=label, ledger=ledger, started=started, ended=_now_iso(),
@@ -357,8 +389,9 @@ def find_batch(*, accounts_file: str | None = None, account_domain: str | None =
 
     print(ledger.render())
     if not ledger_errors:
-        print(f'[find] {len(people)} people at {len(complete)} fully searched accounts '
-              f'({len(incomplete)} incomplete): {people_path}', file=sys.stderr)
+        print(f'[find] {len(people)} people at {len(complete)} searched accounts '
+              f'({len(partial)} with a failed source, {len(incomplete)} not searched): '
+              f'{people_path}', file=sys.stderr)
     balanced = ledger.balanced() and not ledger_errors
     return (0 if balanced and report_path is not None else 1), report
 

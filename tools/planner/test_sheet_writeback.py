@@ -120,9 +120,9 @@ def test_person_pick_to_dict_is_json_safe() -> None:
           ['owner-reporting'])
     json.dumps(as_dict)  # raises if anything non-primitive slipped through
     check("C3 keys present with their defaults",
-          {k: as_dict[k] for k in ('campaign_row', 'campaign_id', 'use_case', 'needs_contact',
+          {k: as_dict[k] for k in ('campaign_row', 'campaign_ids', 'use_case', 'needs_contact',
                                    'persona_source', 'company_domain', 'job_title')},
-          {'campaign_row': None, 'campaign_id': '', 'use_case': None, 'needs_contact': False,
+          {'campaign_row': None, 'campaign_ids': [], 'use_case': None, 'needs_contact': False,
            'persona_source': 'record', 'company_domain': None, 'job_title': None})
 
     allocated = dataclasses.replace(
@@ -131,13 +131,15 @@ def test_person_pick_to_dict_is_json_safe() -> None:
         job_title='VP of Leasing')
     as_dict = allocated.to_dict()
     check("C3 keys carry the allocator's values",
-          {k: as_dict[k] for k in ('campaign_row', 'campaign_id', 'use_case', 'needs_contact',
+          {k: as_dict[k] for k in ('campaign_row', 'campaign_ids', 'use_case', 'needs_contact',
                                    'persona_source', 'company_domain', 'job_title')},
-          {'campaign_row': 7, 'campaign_id': 'cid-1', 'use_case': 'owner-reporting',
+          {'campaign_row': 7, 'campaign_ids': ['cid-1'], 'use_case': 'owner-reporting',
            'needs_contact': True, 'persona_source': 'title', 'company_domain': 'acme.com',
            'job_title': 'VP of Leasing'})
     check("every pre-2026-10-05 key is still there",
           {'record_id', 'account_id', 'lane', 'slice', 'persona', 'channel'} <= set(as_dict), True)
+    check("C3: the single `campaign_id` key is gone (campaign_ids only)",
+          'campaign_id' in as_dict, False)
     json.dumps(as_dict)
 
 

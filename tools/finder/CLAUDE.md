@@ -75,7 +75,7 @@ python3 -m tools.finder.test_find                                           # CL
 | 4 | `extract` | `teampage.py` | `xr:<domain>:<i>`, one per extracted row | keep a row only when its name and title are written verbatim in the page text, and the title sits within 150 characters of the name with no other extracted name in between (a grid shifted by one is stopped `extract:title_not_near_name`) |
 | 5 | `label` | `persona.py` | `SourceRecord.ledger_id` | `personas.json` rules decide persona or exclusion; three kinds of row go to the cheap model: titles no rule reads, C-suite titles that need a company check (a bare "partner", "business owner", "operating / regional partner", extra words beyond the C-suite vocabulary), and LinkedIn rows whose current position is at another company. Rows the model leaves unanswered are asked once more; still unanswered, a check row stops `label:unchecked` and an unknown row `label:unclassified` (fail closed) |
 | 6 | `merge` | `merge.py` | `SourceRecord.ledger_id` | one person per LinkedIn profile; a team-page record joins the profile with the same `models.name_key`, else the one open profile `models.match_name_key` finds under another spelling (no-space key, or same last name + first initial and the same persona), flagged `merge:name_variant`; records without a profile group by name key. The identity record (the LinkedIn one when there is one) passes, the rest stop `merge:duplicate`. Two profiles with one name stay two people (flagged). Last, a URN (or blank) LinkedIn URL is swapped for the public slug URL Attio already holds for that person (exact or no-space name, one banked and one found person only), flagged `merge:linkedin_from_bank` |
-| 7 | `result` | `find.py` | `acct:<domain>` | an account with a failed source, or with rows the persona model did not answer, stops `result:source_failed`; the rest pass and are written to the accounts CSV |
+| 7 | `result` | `find.py` | `acct:<domain>` | an account where at least one source answered passes and is written to the accounts CSV, flagged `result:some_sources_failed` / `result:labels_unanswered` when another source failed or the persona model left rows unanswered; only an account where every source that applies failed stops `result:source_failed` |
 
 `models.py` (`SourceRecord`, `FoundPerson`, `name_key`,
 `split_full_name`, `linkedin_profile_url`), `model.py` (the cheap-model
@@ -93,18 +93,24 @@ spine of this path.
 | `extract` | `extract:no_title` · `extract:name_not_on_page` · `extract:title_not_on_page` · `extract:title_not_near_name` · `extract:incomplete_name` · `extract:duplicate` | |
 | `label` | `label:no_name` · `label:no_title` · `label:not_current` · `label:title_noise` · `label:franchise_owner` · `label:board_or_advisor` · `label:different_company` · `label:side_business` · `label:not_target` · `label:unclassified` · `label:unchecked` | `label:model` · `label:model_disagreed` · `label:company_mismatch` |
 | `merge` | `merge:duplicate` | `merge:persona_conflict` · `merge:same_name_two_profiles` · `merge:name_variant` · `merge:linkedin_from_bank` |
-| `result` | `result:source_failed` | |
+| `result` | `result:source_failed` | `result:some_sources_failed` · `result:labels_unanswered` |
 
-A `linkedin:empty`, `linkedin:no_company_linkedin`, `website:no_team_page`
-or `website:no_people` is an answer, not a failure: the source looked and
-the firm has nobody there. Only a source that could not run
-(`linkedin:actor_failed`, `linkedin:budget_exceeded`,
+A `linkedin:empty`, `website:no_team_page` or `website:no_people` is an
+answer, not a failure: the source looked and the firm has nobody there.
+`linkedin:no_company_linkedin` is neither (the pull cannot apply). A source
+that could not run (`linkedin:actor_failed`, `linkedin:budget_exceeded`,
 `website:model_unavailable`, `website:model_error`, `website:exa_failed`,
-`website:budget_exceeded`) makes the account `result:source_failed`
-(`find._FAILED_PULL`, `find._FAILED_SITE`), and so does any row the persona
-model had to read but did not answer (`label:unchecked`,
-`label:unclassified`; `persona.label_records` counts them per domain): the
-account is searched again rather than banked without its owners checked.
+`website:budget_exceeded`; `find._FAILED_PULL`, `find._FAILED_SITE`) costs
+the account only that source's people (I6, 2026-10-05): the account keeps
+every other source's people, is written to the accounts CSV (so ingest
+stamps `people_found_at` and the daily loop does not pay for its pulls
+again) and is flagged `result:some_sources_failed` with the failed sources
+in the detail and in the report's `partial_accounts`. Rows the persona model
+had to read but did not answer still stop `label:unchecked` /
+`label:unclassified` (never banked on the rule's guess); the account is
+flagged `result:labels_unanswered`. Only an account where no source answered
+stops `result:source_failed`, stays out of the accounts CSV and is searched
+again. To recover a flagged source, re-run `find --account <domain>` by hand.
 
 ### Outputs (contract C1, exactly)
 
@@ -123,12 +129,14 @@ account is searched again rather than banked without its owners checked.
   - `source_list`: `finder-persona-<date>`.
 - `tools/finder/runs/<date>-<label>-accounts.csv`, columns
   `record_id,company_domain,people_found`: every account searched,
-  including accounts with zero people. An account whose source failed is
-  left out, so `people_found_at` is not stamped and it is searched again.
+  including accounts with zero people and accounts where one source failed.
+  Only an account where every source failed is left out, so
+  `people_found_at` is not stamped and it is searched again.
 - `tools/finder/runs/<date>-<label>.json`: the ledgered run report, written
   even when a stage does not balance (the CLI then exits 1). Beyond the
   ledger it carries spend by vendor and per account, persona and
-  `found_via` counts, model use, and `incomplete_accounts` (the accounts
+  `found_via` counts, model use, `partial_accounts` (kept, with the failed source) and
+  `incomplete_accounts` (the accounts
   left out of the accounts CSV, with the failed source).
 - People are ordered by account (input order), then persona table order,
   then the persona's title priority, so the CSV reads best-first.
@@ -251,11 +259,13 @@ larger). A pull that returns more people than expected still completes, so
   Broker/Owner and Designated Broker used to be dropped by the old
   function map in `rank.py`; in `find`, any C-suite title is C-suite, and
   the department only sets `role_type`.
-- **`--no-model` marks every account incomplete.** Team pages cannot be
-  read without the model, so the website stage stops
-  `website:model_unavailable`, every account is `result:source_failed`,
-  and the accounts CSV is empty: the people CSV is still written, but no
-  account gets `people_found_at`. Use it to look, not to bank.
+- **`--no-model` skips team pages but still marks accounts searched.**
+  The website stage stops `website:model_unavailable` for every account;
+  an account whose LinkedIn pulls answered is written to the accounts CSV
+  flagged `result:some_sources_failed`, so banking it stamps
+  `people_found_at` without its team page ever being read. An account with
+  no LinkedIn page has nothing that answered and is left out. Use it to
+  look, not to bank.
 - **The model seam is `model.py`, not `llm.classify_titles`.** The finder
   needs a plain `chat(system, user)` that reports OpenRouter's
   `usage.cost`; `model.py` reuses `tools/ingest/llm.py`'s endpoint,

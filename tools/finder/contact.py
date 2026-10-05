@@ -8,8 +8,14 @@ Catch-all address on file: the company's email convention (learned with
 `config.json` order, then the vulnv verifier graded against the
 garbage-address catch-all control. A pick whose Verified or Catch-all
 address on file was verified more than `STALE_DAYS` ago (or on no known
-date) is not reused as found: pre-flight blocks a benched address that old,
-so the stored address goes straight to the verifier and is re-graded. At
+date) is not reused as found: pre-flight blocks a benched address that old
+(`gate:stale_verification`), so the stored address is re-verified first, on
+its own stage (`recheck`, the vulnv verifier only, no new finding). Still
+sendable, it is written back with its fresh grade and `contact_checked_at`
+(so the grade's `active_from` is today). Rejected (`verify:invalid`), the
+address is dropped and the pick falls through to the convention and the
+waterfall like any other lookup; if that finds nothing, `Invalid` is still
+written so the dead address is never re-checked again. At
 most one catch-all address per account per cycle, because a catch-all
 domain accepts anything and the planner caps such accounts at one send;
 the slot is claimed at pick time, in file order, so a second pick at a
@@ -29,7 +35,7 @@ and `verify.py` run in `run.py`'s order on a `PickPerson`, whose ledger id
 is the Attio person record id, so one id names the row across every stage
 of this run (and joins Prospeo's identifier back). The stages:
 
-    pick -> convention -> finders -> verify -> outcome -> write -> queue
+    pick -> recheck -> convention -> finders -> verify -> outcome -> write -> queue
 
 Every pick ends in exactly one outcome (`OUTCOMES`); the report lists the
 failed ones under `replace` so the planner can pick the next-best person at
@@ -67,7 +73,8 @@ from .reasons import FLAGS as FINDER_FLAGS, REASONS as FINDER_REASONS
 
 OUTCOMES = ('found_verified', 'found_catch_all', 'not_found', 'invalid',
             'catch_all_cap', 'api_error')
-CONTACT_STAGES = ('pick', 'convention', 'finders', 'verify', 'outcome', 'write', 'queue')
+CONTACT_STAGES = ('pick', 'recheck', 'convention', 'finders', 'verify', 'outcome', 'write',
+                  'queue')
 
 # Same window as the planner's C6 skip: a lookup that failed inside it is
 # not paid for again.
@@ -89,6 +96,8 @@ REASONS: dict[str, frozenset[str]] = {
         'contact:on_file',           # Verified/Catch-all email verified within STALE_DAYS
         'contact:catch_all_taken',   # the account's one catch-all slot is used this cycle
     }),
+    # a stale on-file address re-verified (vulnv only): the verifier's own codes
+    'recheck': FINDER_REASONS['verify'],
     'convention': FINDER_REASONS['convention'],
     'finders': FINDER_REASONS['finders'],
     'verify': FINDER_REASONS['verify'],
@@ -112,6 +121,9 @@ FLAGS: dict[str, frozenset[str]] = {
                        # a sendable address on file verified over STALE_DAYS
                        # ago (or on no known date): re-verified, not reused
                        'contact:stale_on_file'}),
+    # the re-verified address was rejected: it is dropped and the pick is
+    # looked up through the convention and the waterfall instead
+    'recheck': FINDER_FLAGS['verify'] | frozenset({'contact:recheck_fell_through'}),
     'convention': FINDER_FLAGS['convention'],
     'finders': FINDER_FLAGS['finders'],
     'verify': FINDER_FLAGS['verify'],
@@ -595,6 +607,7 @@ def _new_row(pick: Pick) -> dict:
         'needs_contact_in_plan': pick.needs_contact, 'outcome': None, 'reason': None,
         'detail': '', 'email': None, 'email_source': None, 'email_verification': None,
         'cost_usd_est': 0.0, 'writes': None, 'written': False, 'queue': None,
+        'recheck_invalid': None,  # a stale on-file address vulnv rejected (it fell through)
     }
 
 
@@ -607,7 +620,8 @@ def _pick_stage(picks, stage, *, people, companies, accounts, holders, today: da
                 rows) -> list[PickPerson]:
     """First match wins, in the order the contract lists. Returns the picks
     that go on, in file order: a lookup (no email yet) or a re-check (a
-    stale sendable address, preset on the person, for the verifier only).
+    stale sendable address, preset on the person, for the `recheck` stage's
+    verifier first; rejected there, it falls through to a lookup).
 
     The account's one catch-all slot is claimed here, before anything is
     paid, in file order: by a fresh Catch-all on file, by a re-check at a
@@ -696,13 +710,21 @@ def _lookup_result(rid: str, *, finder_stops: dict, verify_stops: dict,
     return 'contact:api_error', station_error or 'no lookup result'
 
 
-def _outcome_stage(passed, stage, *, ledger, verified, station_error, attio, holders, rows):
+def _outcome_stage(passed, stage, *, ledger, verified, station_error, attio, holders, rows,
+                   fallthrough: frozenset[str] = frozenset()):
     """Grade every lookup, in pick order: the first catch-all address at an
     account wins its slot, and an address another Attio person already owns
-    is never written (Attio email addresses are unique)."""
+    is never written (Attio email addresses are unique).
+
+    A re-check is graded by the `recheck` stage, unless it fell through
+    (`fallthrough`): then its lookup's own convention/finders/verify result
+    decides, exactly as for any other lookup. `verified` holds both the
+    re-checks the recheck stage passed and the main verify's passes."""
     stage.arrive([p.record_id for p in passed])
     finder_stops = {s['id']: s for s in ledger.stage('finders').to_dict()['stopped']}
-    verify_stops = {s['id']: s for s in ledger.stage('verify').to_dict()['stopped']}
+    verify_stops = {s['id']: s for s in ledger.stage('recheck').to_dict()['stopped']
+                    if s['id'] not in fallthrough}
+    verify_stops.update({s['id']: s for s in ledger.stage('verify').to_dict()['stopped']})
     verify_passed = {p.record_id for p in verified}
     claimed: dict[str, str] = {}
     found: list[PickPerson] = []
@@ -785,18 +807,25 @@ def _planned_write(row: dict, record: dict | None, today: str) -> dict | None:
     its new grade and the check date are written. Never `name`, never
     `create`."""
     reason = row['reason']
+    dead = (row.get('recheck_invalid') or '').strip().lower()
     if reason == 'found' and row['email_source'] == 'on_file':
         return {'email_verification': row['email_verification'], 'contact_checked_at': today}
     if reason == 'found':
         new = row['email']
-        rest = [e for e in _emails(record) if e.strip().lower() != new.strip().lower()]
+        # a re-checked address vulnv just rejected is dropped from the list
+        drop = {new.strip().lower(), dead}
+        rest = [e for e in _emails(record) if e.strip().lower() not in drop]
         return {'email_addresses': [new] + rest, 'email_verification': row['email_verification'],
                 'contact_checked_at': today}
     if reason == 'contact:invalid':
         return {'contact_checked_at': today, 'email_verification': 'Invalid'}
-    if reason in _CHECKED_ONLY:
-        return {'contact_checked_at': today}
-    return None
+    values = {'contact_checked_at': today} if reason in _CHECKED_ONLY else None
+    if dead:
+        # The re-verify DID complete: the on-file address is Invalid whatever
+        # the fall-through lookup did, so the stale grade is never re-checked
+        # again. An api_error lookup writes no check date (retry next run).
+        values = {**(values or {}), 'email_verification': 'Invalid'}
+    return values
 
 
 def _write_stage(picks, stage, *, attio, people, rows, today: str, apply: bool) -> set[str]:
@@ -863,7 +892,10 @@ def _attribute_costs(passed, *, ledger, with_email, found, rechecks, probed, uni
     conv_verified |= {s['id'] for s in conv['stopped'] if s['reason'] == 'convention:not_verified'}
     verify_stage = ledger.stage('verify').to_dict()
     unpaid = {s['id'] for s in verify_stage['stopped'] if s['reason'] == 'verify:budget_exceeded'}
-    final = {p.record_id for p in list(with_email) + list(found) + list(rechecks)} - unpaid
+    final = {p.record_id for p in list(with_email) + list(found)} - unpaid
+    recheck_unpaid = {s['id'] for s in ledger.stage('recheck').to_dict()['stopped']
+                      if s['reason'] == 'verify:budget_exceeded'}
+    rechecked = {p.record_id for p in rechecks} - recheck_unpaid
     payer = {p.record_id: p.email_source for p in found}
     controlled: set[str] = set()
     for person in passed:
@@ -873,6 +905,8 @@ def _attribute_costs(passed, *, ledger, with_email, found, rechecks, probed, uni
         if payer.get(rid):
             cost += unit.get(f'{payer[rid]}_find', 0.0)
         if rid in final:
+            cost += unit.get('verify', 0.0)
+        if rid in rechecked:
             cost += unit.get('verify', 0.0)
         domain = person.account.domain
         if domain in probed and domain not in controlled:
@@ -966,9 +1000,12 @@ def run_contact(*, picks, apply: bool, label: str = 'batch', cap_usd: float | No
                              accounts=accounts, holders=holders,
                              today=date.fromisoformat(today_s), rows=rows)
 
-    # A re-check skips convention and finders: its address is on file.
+    # A re-check is re-verified on its own stage first; it reaches the
+    # convention and the finders only when vulnv rejects its address.
     lookups = [p for p in passed if not _is_recheck(p)]
     rechecks = [p for p in passed if _is_recheck(p)]
+    rechecked_ok: list = []
+    fallthrough: set[str] = set()
 
     # ---- 3. catch-all: known values first, the control only for the rest
     catch_all_map = {p.account.domain: p.account.catch_all for p in passed
@@ -989,6 +1026,26 @@ def run_contact(*, picks, apply: bool, label: str = 'batch', cap_usd: float | No
             probed = convention.probe_catch_all(need_probe, apify=apify, config=cfg,
                                                 budget=budget, evidence=control)
             catch_all_map.update(probed)
+        recheck_stage = ledger.stage('recheck')
+        rechecked_ok = verify_mod.verify(rechecks, recheck_stage, apify=apify, config=cfg,
+                                         budget=budget, catch_all=catch_all_map)
+        rejected = {s['id'] for s in recheck_stage.to_dict()['stopped']
+                    if s['reason'] == 'verify:invalid'}
+        for person in rechecks:
+            if person.record_id not in rejected or not (person.first_name and person.last_name):
+                continue
+            row = rows[person.record_id]
+            row['recheck_invalid'] = person.email
+            # a rejected address never teaches its domain's convention
+            dead = (person.email or '').strip().lower()
+            person.account.known_emails[:] = [k for k in person.account.known_emails
+                                              if (k[2] or '').strip().lower() != dead]
+            recheck_stage.flag(person.record_id, 'contact:recheck_fell_through',
+                               detail=f'{person.email} rejected; looked up instead')
+            person.email = person.email_source = person.email_verification = None
+            person.bench = False
+            fallthrough.add(person.record_id)
+            lookups.append(person)
         with_email, no_email = convention.apply_convention(
             lookups, ledger.stage('convention'), apify=apify, config=cfg, budget=budget,
             catch_all=catch_all_map)
@@ -996,7 +1053,7 @@ def run_contact(*, picks, apply: bool, label: str = 'batch', cap_usd: float | No
         found_by_finders, _ = finders.run_waterfall(
             no_email, ledger.stage('finders'), vendors=vendors, on_found=sink.append,
             budget=budget, config=cfg)
-        verified = verify_mod.verify(with_email + found_by_finders + rechecks,
+        verified = verify_mod.verify(with_email + found_by_finders,
                                      ledger.stage('verify'),
                                      apify=apify, config=cfg, budget=budget,
                                      catch_all=catch_all_map)
@@ -1007,8 +1064,10 @@ def run_contact(*, picks, apply: bool, label: str = 'batch', cap_usd: float | No
         sink.close()
 
     # ---- 5. outcome
-    found = _outcome_stage(passed, ledger.stage('outcome'), ledger=ledger, verified=verified,
-                           station_error=station_error, attio=attio, holders=holders, rows=rows)
+    found = _outcome_stage(passed, ledger.stage('outcome'), ledger=ledger,
+                           verified=list(verified) + list(rechecked_ok),
+                           station_error=station_error, attio=attio, holders=holders, rows=rows,
+                           fallthrough=frozenset(fallthrough))
 
     # ---- 6. company facts
     attio_writes, learned = _company_facts(attio, passed, found, probed, apply=apply)
@@ -1048,7 +1107,11 @@ def run_contact(*, picks, apply: bool, label: str = 'batch', cap_usd: float | No
         'replace': [r['record_id'] for r in report_rows if not r['outcome'].startswith('found_')],
         'rechecked': {'picks': len(rechecks),
                       'still_sendable': sum(1 for p in rechecks
-                                            if rows[p.record_id]['reason'] == 'found')},
+                                            if rows[p.record_id]['reason'] == 'found'
+                                            and rows[p.record_id]['email_source'] == 'on_file'),
+                      'fell_through': len(fallthrough),
+                      'replaced': sum(1 for rid in fallthrough
+                                      if rows[rid]['reason'] == 'found')},
         'budget': budget.to_dict(),
         'catch_all': catch_all_map,
         'catch_all_control': control,

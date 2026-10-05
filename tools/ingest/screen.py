@@ -327,8 +327,14 @@ class Screener:
             # counting here only ever avoids a wrong Exhausted suppression.
             incoming_emailable = 1
         else:
-            incoming_emailable = 1 if getattr(row, "email_verification", None) in (
-                "Verified", "Catch-all",
+            # A persona row (the people search, C2) is a banked target
+            # person once written: supply even with no email yet, the same
+            # rule `account_state` rule 5 applies to banked records
+            # (2026-10-05). Without it a first banking reads its own fresh
+            # account Exhausted.
+            incoming_emailable = 1 if (
+                getattr(row, "email_verification", None) in ("Verified", "Catch-all")
+                or getattr(row, "persona", None)
             ) else 0
 
         view = account_state.account_view(

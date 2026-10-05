@@ -910,11 +910,12 @@ def test_plan_full_fixture_dry_batch():
     by_id = {p['record_id']: p for p in plan_doc['picks']}
     # p2-agent (L1 sales) shares p2-hops's dispatch segment (same account
     # size, role Leasing, no seniority on banked people) but not its row:
-    # dispatch routes by segment, so it stays banked (route:segment_conflict).
+    # it routes anyway, and routing.json's `person_campaign` keeps each on
+    # its own campaign at dispatch (I2, 2026-10-05 integration pass).
     check('each pick has exactly its one row id',
           {rid: (p['campaign_row'], p['campaign_ids']) for rid, p in by_id.items()},
           {'p-ceo': (2, ['cid-l4-sales']), 'p-hol': (3, ['cid-l3-sales']),
-           'p2-hops': (3, ['cid-l3-sales']), 'p2-agent': (5, [])})
+           'p2-hops': (3, ['cid-l3-sales']), 'p2-agent': (5, ['cid-l1-sales'])})
     check('C3 pick keys present', all({'record_id', 'account_id', 'level', 'persona', 'campaign_ids',
                                        'use_cases', 'needs_contact'} <= set(p) for p in by_id.values()),
           True)
@@ -923,10 +924,10 @@ def test_plan_full_fixture_dry_batch():
 
     check_true('contact.json is a JSON array', isinstance(contact, list), type(contact))
     check('contact.json = the routed needs_contact picks', sorted(c['record_id'] for c in contact),
-          ['p-hol', 'p2-hops'])
+          ['p-hol', 'p2-agent', 'p2-hops'])
     check_true('every contact pick needs contact and has exactly one campaign id',
                all(c['needs_contact'] and len(c['campaign_ids']) == 1 for c in contact), contact)
-    check('contact_picks in the report', extra.get('contact_picks'), 2)
+    check('contact_picks in the report', extra.get('contact_picks'), 3)
 
     check('plan doc: daily_totals Email remaining 440',
           plan_doc['daily_totals']['Email']['remaining'], 440)
@@ -946,11 +947,8 @@ def test_plan_full_fixture_dry_batch():
           {'lane:Podcast', 'lane:Sales', 'lane:Podcast LinkedIn', 'lane:Sales LinkedIn'})
 
     route_stage = _stage(report, 'route')
-    check('route: all but the segment conflict route',
-          (route_stage['arrived'], route_stage['passed']), (4, 3))
-    check('route: p2-agent stops route:segment_conflict',
-          [(s['id'], s['reason']) for s in route_stage['stopped']],
-          [('p2-agent', 'route:segment_conflict')])
+    check('route: every pick routes (a shared segment no longer stops anyone)',
+          (route_stage['arrived'], route_stage['passed'], route_stage['stopped']), (4, 4, []))
     check('report: e_lanes are the lane rows on the tab, P or not', extra.get('e_lanes'),
           ['Email:mentorship', 'Email:podcast', 'Email:sales', 'LinkedIn:content',
            'LinkedIn:mentorship', 'LinkedIn:podcast', 'LinkedIn:sales'])
@@ -958,10 +956,10 @@ def test_plan_full_fixture_dry_batch():
     table = report['_routing']
     check("routing.json `people` == the plan's ROUTED picks", table.get('people'),
           sorted(rid for rid, p in by_id.items() if p['campaign_ids']))
-    check('every segment holds exactly one campaign',
-          {k: len(v['campaigns']) for k, v in normalize_routing(table).items()},
-          {k: 1 for k in normalize_routing(table)})
-    reserved = {'people', 'channels', 'person_channel'}
+    check("routing.json `person_campaign` == each routed pick's one campaign",
+          table.get('person_campaign'),
+          {rid: p['campaign_ids'][0] for rid, p in by_id.items() if p['campaign_ids']})
+    reserved = {'people', 'channels', 'person_channel', 'person_campaign'}
     check_true('reserved keys are never segment keys', not (reserved & set(normalize_routing(table))))
 
     # demand:no_day_column, reached the way the `--fixtures DIR` CLI reaches
@@ -984,13 +982,20 @@ def test_plan_what_if_live_flips_planning_rows():
     rows_by_id = {p['record_id']: p['campaign_row'] for p in plan_doc['picks']}
     check('what-if: p2-coo is allotted the row-6 (podcast) placeholder', rows_by_id.get('p2-coo'), 6)
     check('what-if: p-lm3 is allotted the row-10 (content) placeholder', rows_by_id.get('p-lm3'), 10)
-    # Route then tells the truth about both: p2-coo shares p-ceo's dispatch
-    # segment with a different row, and the fixture tab (like the live Oct
-    # tab) has no 'Content advice' row for p-lm3's send to be counted on.
-    stops = {s['id']: s['reason'] for s in _stage(report, 'route')['stopped']}
-    check('what-if: p2-coo stops route:segment_conflict', stops.get('p2-coo'),
-          'route:segment_conflict')
-    check('what-if: p-lm3 stops route:no_e_row', stops.get('p-lm3'), 'route:no_e_row')
+    # Both route now (I2/I3, 2026-10-05 integration pass): p2-coo shares
+    # p-ceo's dispatch segment with a different row (person_campaign keeps
+    # them apart at dispatch), and p-lm3's lane has no 'Content advice' row
+    # on the fixture tab (like the live Oct tab), which is a flag.
+    route_d = _stage(report, 'route')
+    stops = {s['id']: s['reason'] for s in route_d['stopped']}
+    check('what-if: p2-coo routes', stops.get('p2-coo'), None)
+    check('what-if: p-lm3 routes', stops.get('p-lm3'), None)
+    check_in('what-if: p-lm3 flagged route:no_e_row', ('p-lm3', 'route:no_e_row'),
+             {(f['id'], f['reason']) for f in route_d['flags']})
+    picks_by_id = {p['record_id']: p for p in plan_doc['picks']}
+    check('what-if: person_campaign pins p2-coo and p-lm3 to their placeholder rows',
+          {rid: report['_routing']['person_campaign'].get(rid) for rid in ('p2-coo', 'p-lm3')},
+          {rid: picks_by_id[rid]['campaign_ids'][0] for rid in ('p2-coo', 'p-lm3')})
     check('what-if: artifacts never take the day\'s real names',
           os.path.basename(report['artifacts']['plan']), '2026-10-05-whatif-alloc-plan.json')
     want_rows = [{'row': 6, 'name': 'podcast/Leasing/L4/C-suite/11-250/guest-invite',
@@ -1000,8 +1005,14 @@ def test_plan_what_if_live_flips_planning_rows():
     check('what-if: plan doc lists the flipped rows', plan_doc['what_if_rows'], want_rows)
     check('what-if: report says so', (report['report']['what_if_live'],
                                       report['report']['what_if_rows']), (True, want_rows))
-    check('what-if: a pick stopped at route is not in contact.json',
-          'p2-coo' in {c['record_id'] for c in contact}, False)
+    # p2-coo used to stop route:segment_conflict and stay out of contact.json;
+    # it routes now, so it is there exactly when it has no sendable email.
+    check('what-if: contact.json = the routed needs_contact picks',
+          sorted(c['record_id'] for c in contact),
+          sorted(p['record_id'] for p in plan_doc['picks']
+                 if p['needs_contact'] and p['campaign_ids']))
+    check_in('what-if: p2-coo (routed, no email) is in contact.json', 'p2-coo',
+             {c['record_id'] for c in contact})
 
 
 class _NoReadSheet:
@@ -1551,13 +1562,12 @@ def test_oct_tab_name_mismatch_never_routes() -> None:
           [r.use_cases for r in routed], [('slow-listing',)])
 
 
-def test_route_segment_conflict_keeps_the_share_split():
-    """Dispatch routes by SEGMENT and gives each person the least-loaded
-    campaign among the segment's ids. Two assigned picks in one segment with
-    different rows would be split evenly there, whatever their Share % row,
-    so the later one stops `route:segment_conflict`; a pick with the same
-    row shares the segment (`route:segment_merged`). The allowlist holds the
-    routed picks only, so the stopped one cannot ride the segment."""
+def test_route_shared_segment_keeps_each_picks_campaign():
+    """I2 (2026-10-05 integration pass). Two assigned picks in one dispatch
+    segment with different rows BOTH route (no more
+    `route:segment_conflict`); routing.json carries `person_campaign`
+    (each pick's one campaign) and `require_by_campaign` (each campaign's
+    own vars), so dispatch sends each person to the allocator's row."""
     import dataclasses
     rows = _alloc_rows()
     company = _company('c-shared', sub_niche=('Third-party PM',))
@@ -1574,25 +1584,32 @@ def test_route_segment_conflict_keeps_the_share_split():
     routed, table = route.route_picks(picks, rows, stage)
     stage.balance()
     d = stage.to_dict()
-    check('conflict: the mentorship pick stays banked',
-          [(s['id'], s['reason']) for s in d['stopped']], [('s-mentor', 'route:segment_conflict')])
-    check_in('conflict detail names the claimed campaign', "['cid-l4-sales']",
-             d['stopped'][0]['detail'])
-    check('same row shares the segment', [f['id'] for f in d['flags']
-                                          if f['reason'] == 'route:segment_merged'], ['s-sales-2'])
-    check('the segment holds exactly the one campaign and its own vars',
-          list(table.values()), [{'campaigns': ['cid-l4-sales'],
-                                  'require': ['firstName', 'outreach_hook']}])
+    check('shared segment: nobody stops', d['stopped'], [])
+    check('shared segment: all three route', [r.pick.record_id for r in routed],
+          ['s-sales', 's-mentor', 's-sales-2'])
+    check('later picks in the segment are flagged merged',
+          [f['id'] for f in d['flags'] if f['reason'] == 'route:segment_merged'],
+          ['s-mentor', 's-sales-2'])
+    (entry,) = table.values()
+    mentor_cid = next(r.campaign_ids[0] for r in routed if r.pick.record_id == 's-mentor')
+    check('the segment lists both campaigns', entry['campaigns'], sorted(['cid-l4-sales', mentor_cid]))
+    check('each campaign keeps its own vars', entry['require_by_campaign']['cid-l4-sales'],
+          ['firstName', 'outreach_hook'])
     pick_dicts = [{'record_id': p.record_id, 'channel': 'Email'} for p in picks]
     allow = route.with_people(table, pick_dicts, routed)
-    check('allowlist = routed picks only', allow['people'], ['s-sales', 's-sales-2'])
-    check('normalize_routing still reads exactly the segments', normalize_routing(allow), table)
+    check('allowlist = routed picks', allow['people'], ['s-mentor', 's-sales', 's-sales-2'])
+    check('person_campaign pins each pick to its own row',
+          allow[route.PERSON_CAMPAIGN_KEY],
+          {'s-sales': 'cid-l4-sales', 's-mentor': mentor_cid, 's-sales-2': 'cid-l4-sales'})
+    check('normalize_routing still reads exactly the segments (reserved keys skipped)',
+          list(normalize_routing(allow)), list(table))
 
 
 def test_route_no_e_row():
-    """A pick whose row's lane has no row on the month tab stops
-    `route:no_e_row`: write-back could never record the send, so the Total
-    row's remaining would never fall and later batches would overshoot."""
+    """I3 (2026-10-05 integration pass): a pick whose lane has no row on the
+    month tab still ROUTES by its campaign (demand is the channel's daily
+    total); it is flagged `route:no_e_row` and write-back stops
+    `writeback:no_lane_row` for that lane's E."""
     import dataclasses
     rows = _alloc_rows()
 
@@ -1606,15 +1623,19 @@ def test_route_no_e_row():
     stage = Ledger('planner', reasons.REASONS, reasons.FLAGS).stage('route')
     routed, _ = route.route_picks(picks, rows, stage, {'Email:sales', 'Email:mentorship'})
     stage.balance()
-    check('no_e_row: sales routes', [r.pick.record_id for r in routed], ['e-sales'])
-    stops = stage.to_dict()['stopped']
-    check('no_e_row: content stops', [(s['id'], s['reason']) for s in stops],
-          [('e-content', 'route:no_e_row')])
-    check_in('no_e_row detail names the lane', 'Email:content', stops[0]['detail'])
+    check('no_e_row: both route', [r.pick.record_id for r in routed], ['e-sales', 'e-content'])
+    d = stage.to_dict()
+    check('no_e_row: nothing stops', d['stopped'], [])
+    flags = [f for f in d['flags'] if f['reason'] == 'route:no_e_row']
+    check('no_e_row: content is flagged', [f['id'] for f in flags], ['e-content'])
+    check_in('no_e_row detail names the lane', 'Email:content', flags[0]['detail'])
+    check_true('route:no_e_row is a flag, not a stop',
+               'route:no_e_row' in reasons.FLAGS['route']
+               and 'route:no_e_row' not in reasons.REASONS['route'])
     stage = Ledger('planner', reasons.REASONS, reasons.FLAGS).stage('route')
     route.route_picks(picks, rows, stage)
-    check('no e_lanes given: no E check (same segment, so the conflict stop decides)',
-          [s['reason'] for s in stage.to_dict()['stopped']], ['route:segment_conflict'])
+    check('no e_lanes given: no flag',
+          [f['reason'] for f in stage.to_dict()['flags'] if f['reason'] == 'route:no_e_row'], [])
 
 
 def test_e_lanes_count_rows_with_blank_p():

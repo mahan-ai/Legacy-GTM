@@ -1193,6 +1193,18 @@ the planner. A bank row that went to review was never written: it stops
 `write:conflicting_identity` and then `queue:no_person_record`, not
 `queue:bench_no_verified_email`.
 
+**Banked people are account supply (I1, 2026-10-05).** `account_state`
+rule 5 reads Exhausted only when verified + catch-all + incoming +
+`bankable_people` == 0. A bankable person (`account_state._bankable`) has a
+`persona`, no Verified/Catch-all email, is not active, do-not-contact or
+unreachable, never replied, was not contacted inside 90 days, and has
+`contact_checked_at` empty or at least 30 days old: the planner's own
+candidate rule (C6), so an account read Available is one the planner can
+pick from. `screen.py` also counts an incoming persona row as incoming
+supply, so a first banking at a fresh account stops its rows
+`queue:bench_no_verified_email`, never `screen:account_exhausted`
+(`test_bank.test_fresh_bank_account_not_exhausted`).
+
 **The `stamp` station** (`bank.py`) writes `companies.people_found_at = today`
 for every account in the accounts file. One read of the companies by id
 (allowed in a dry run), then one PUT by id per account (a no-op in a dry run).

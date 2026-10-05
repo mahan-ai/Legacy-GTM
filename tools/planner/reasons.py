@@ -100,13 +100,11 @@ REASONS = {
         'route:no_live_row', 'route:sub_niche_excluded',
         'route:no_campaign_id', 'route:exhausted_use_cases',
         'route:channel_mismatch', 'route:row_name_mismatch',
-        # Dispatch routes by segment, so two assigned picks that share a
-        # segment but not a campaign row cannot both reach it intact; the
-        # later one stays banked (`route._segment_conflict`, 2026-10-05).
-        'route:segment_conflict',
-        # The pick's lane has no row on the month tab, so its send could
-        # never be written to E and never lower the daily total (2026-10-05).
-        'route:no_e_row',
+        # `route:segment_conflict` and `route:no_e_row` were stops until the
+        # 2026-10-05 integration pass: dispatch now takes each pick's one
+        # campaign from routing.json's `person_campaign` map, and a lane with
+        # no month-tab row is a FLAG (demand is the channel's daily total;
+        # write-back stops `writeback:no_lane_row` for that lane's E).
     }),
     'research': frozenset({
         'research:hook_pending', 'research:hook_rejected',
@@ -158,7 +156,9 @@ FLAGS = {
     'fill': frozenset({'fill:catch_all_used', 'fill:not_in_queue', 'fill:slice_derived',
                        'fill:persona_from_title', 'fill:persona_from_level',
                        'fill:needs_contact'}),
-    'route': frozenset({'route:multi_use_case', 'route:segment_merged'}),
+    # `route:no_e_row`: the pick routes, but its lane has no row on the
+    # month tab, so write-back cannot record its E (`writeback:no_lane_row`).
+    'route': frozenset({'route:multi_use_case', 'route:segment_merged', 'route:no_e_row'}),
     'research': frozenset({'research:already_approved'}),
     'writeback': frozenset({'writeback:overwrote'}),
     'sweep': frozenset(),
@@ -182,5 +182,5 @@ REASONS['fill'] = frozenset(FILL_PRECEDENCE)
 ROUTE_PRECEDENCE = (
     'route:no_live_row', 'route:channel_mismatch', 'route:row_name_mismatch',
     'route:sub_niche_excluded', 'route:no_campaign_id',
-    'route:exhausted_use_cases', 'route:no_e_row', 'route:segment_conflict',
+    'route:exhausted_use_cases',
 )

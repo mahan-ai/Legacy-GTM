@@ -168,7 +168,8 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
     totals = sheet_mod.read_daily_totals(sheet, today)
     remaining = {ch: t.remaining for ch, t in totals.items()}
     # Lanes whose sends write-back can record (a row on the tab, P or not);
-    # route stops a pick on any other lane (`route:no_e_row`).
+    # route FLAGS a pick on any other lane (`route:no_e_row`) and routes it
+    # by its campaign; write-back stops `writeback:no_lane_row` for its E.
     e_lanes = sheet_mod.e_lanes(demands, demand_stops)
     # 04-decision-layer.md node 1 — a NUMBER IN THE REPORT ONLY; `accounts`
     # (the --accounts value) is what the run actually uses.

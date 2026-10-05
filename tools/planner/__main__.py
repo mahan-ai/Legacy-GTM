@@ -33,8 +33,9 @@ searched, plus emails to re-verify) and `<date>-<label>-contact.json` (the
 routed picks with no sendable email yet, the contact step's input).
 
 `loop` REFUSES to run (exit 2, `LOOP_NOT_PORTED`, 2026-10-05): `loop.py`
-still drives the pre-persona chain (email-first finder refill, no contact
-step, lane E >= P). The day runs through
+no longer calls the finder (it lists accounts needing a `tools.finder find`
+run), but it still has no contact step and stops on lane E >= P. The day
+runs through
 `context/process/workflows/daily-loop.js` until `loop.py` is ported.
 
 `--fixtures DIR` swaps BOTH network seams for deterministic, network-free
@@ -246,11 +247,10 @@ def cmd_writeback(args) -> int:
 
 
 LOOP_NOT_PORTED = (
-    'loop is not ported to the 2026-10-05 chain and refuses to run: it refills with the '
-    'email-first `tools.finder run` (paying for emails on everyone it finds), ingests '
-    'without --accounts-file (so people_found_at is never stamped and the same accounts '
-    'are refilled every batch), has no contact step, and stops on lane E >= P instead of '
-    'the daily total. The day runs through context/process/workflows/daily-loop.js.'
+    'loop is not ported to the 2026-10-05 chain and refuses to run: it no longer calls '
+    'the finder (it only lists accounts needing a `tools.finder find` run), but it has no '
+    'contact step and stops on lane E >= P instead of the daily total. The day runs '
+    'through context/process/workflows/daily-loop.js.'
 )
 
 

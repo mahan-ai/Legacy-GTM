@@ -320,11 +320,11 @@ FIND_REASONS: dict[str, frozenset[str]] = {
         'merge:duplicate',
     }),
     'result': frozenset({
-        # a pull failed or was refused by the budget, the website step hit
-        # budget/model/Exa failure, or the persona model left rows unanswered
-        # (label:unchecked / label:unclassified); the account stays out of the
-        # accounts CSV so people_found_at is not stamped and it is searched
-        # again.
+        # every source that applies to the account failed (each pull failed or
+        # was refused by the budget, and the website step hit budget/model/Exa
+        # failure): nothing answered, so the account stays out of the accounts
+        # CSV, people_found_at is not stamped and it is searched again. An
+        # account where at least one source answered passes (flagged below).
         'result:source_failed',
     }),
 }
@@ -378,5 +378,15 @@ FIND_FLAGS: dict[str, frozenset[str]] = {
         # URL Attio already holds for this person; detail = old -> new.
         'merge:linkedin_from_bank',
     }),
-    'result': frozenset(),
+    'result': frozenset({
+        # at least one source answered but another failed (detail names it,
+        # e.g. `linkedin:L actor_failed; website:model_error`): the account
+        # keeps the answering sources' people and is written to the accounts
+        # CSV, so people_found_at is stamped; re-run that source by hand.
+        'result:some_sources_failed',
+        # rows the persona model had to read but did not answer
+        # (label:unchecked / label:unclassified); the account is still
+        # written to the accounts CSV, those rows are not banked.
+        'result:labels_unanswered',
+    }),
 }

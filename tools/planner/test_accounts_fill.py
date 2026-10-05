@@ -404,8 +404,8 @@ def test_fill_pick_fields() -> None:
           (ceo.email, ceo.verification, ceo.verified_on),
           ('ceo@rich.example.com', 'Verified', date(2026, 10, 1)))
     check('to_dict carries the C3 fields',
-          {k: by_id['p-a-hol'].to_dict()[k] for k in ('campaign_id', 'needs_contact', 'persona')},
-          {'campaign_id': 'cid-l3-sales', 'needs_contact': True, 'persona': 'Head of leasing'})
+          {k: by_id['p-a-hol'].to_dict()[k] for k in ('campaign_ids', 'needs_contact', 'persona')},
+          {'campaign_ids': ['cid-l3-sales'], 'needs_contact': True, 'persona': 'Head of leasing'})
     check('reverify lists the stale verified pick only',
           [(r['record_id'], r['email'], r['verified_on']) for r in result.reverify],
           [('p-a-lm', 'lm@rich.example.com', '2026-08-01')])
@@ -705,6 +705,33 @@ def test_contact_history_helpers() -> None:
         _person('n', 'a', email='n@a.com', verification='Invalid', verified_on='2026-10-01'),
         TODAY), True)
     check('no email -> contact', needs_contact(_person('n', 'a'), TODAY), True)
+
+
+def test_needs_contact_matches_preflight_stale_gate() -> None:
+    """I7 (2026-10-05): every address pre-flight would hold
+    `gate:stale_verification` must reach the contact step, so the planner's
+    age rule is pre-flight's exactly: same field (`email_verification`
+    active_from), same limit, same strict `>`. An undated grade (pre-flight
+    only flags it) is re-checked too, the safe side."""
+    from datetime import timedelta
+    from tools.ingest.preflight import STALE_VERIFICATION_DAYS, verification_age_days
+    from .models import BENCH_MAX_AGE_DAYS
+    check('planner limit is pre-flight limit', BENCH_MAX_AGE_DAYS, STALE_VERIFICATION_DAYS)
+    for grade in ('Verified', 'Catch-all'):
+        for days in (0, 29, 30, 31, 65):
+            p = _person('s', 'a', email='s@a.com', verification=grade,
+                        verified_on=(TODAY - timedelta(days=days)).isoformat())
+            held = verification_age_days(p, TODAY) > STALE_VERIFICATION_DAYS
+            check(f'{grade} {days} days: needs_contact iff pre-flight holds it',
+                  needs_contact(p, TODAY), held)
+    undated = _person('s', 'a', email='s@a.com', verification='Verified')
+    check('undated grade: re-checked', (verification_age_days(undated, TODAY),
+                                        needs_contact(undated, TODAY)), (None, True))
+    *_rest, result, _people = _run()
+    stale = {p.record_id: p.needs_contact for p in result.picks if p.verification == 'Verified'
+             and p.verified_on and (TODAY - p.verified_on).days > STALE_VERIFICATION_DAYS}
+    check('a stale Verified pick in the fixture world carries needs_contact', stale,
+          {'p-a-lm': True})
 
 
 def test_screen_person_precedence_and_bank_candidates() -> None:
@@ -1288,6 +1315,7 @@ TESTS = [
     test_resolve_persona_branches,
     test_title_rank,
     test_contact_history_helpers,
+    test_needs_contact_matches_preflight_stale_gate,
     test_screen_person_precedence_and_bank_candidates,
     test_title_rank_uses_the_finder_regexes,
     test_load_persona_fn_never_raises,

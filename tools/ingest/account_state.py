@@ -72,6 +72,17 @@ STATES = ('Available', 'In sequence', 'Engaged', 'Cooling', 'Exhausted', 'Blocke
 REPLY_WINDOW_DAYS = 7
 COOLDOWN_DAYS = 14
 ACCOUNT_CAP = 4
+# A banked person whose email lookup ran inside this many days and found
+# nothing is not supply: the lookup is not paid for again until then
+# (15-process-upgrade-build.md C6; the planner's `LOOKUP_RETRY_DAYS`).
+LOOKUP_RETRY_DAYS = 30
+# C6: a person contacted before is supply again only after this many days
+# with no reply (the planner's `RECONTACT_DAYS`).
+RECONTACT_DAYS = 90
+# A reply of any kind makes a person a conversation, not bank (the
+# planner's `fill.REPLIED_CONTACT_STATUS` / `REPLIED_OUTCOMES`).
+REPLIED_CONTACT_STATUS = frozenset({'Replied - positive', 'Meeting booked'})
+REPLIED_OUTCOMES = frozenset({'Replied - positive', 'Replied - negative', 'Meeting booked'})
 
 # Exactly the two decisions.md names for "a human owns this account now."
 # See the module docstring for why this is narrower than screen.IN_PLAY_INTEREST.
@@ -147,6 +158,9 @@ class AccountView:
     catch_all_people: int
     last_send: date | None
     sequence_end: date | None
+    # 2026-10-05: banked target people with no sendable email yet (emails
+    # are looked up only for picks), counted as supply by rule 5.
+    bankable_people: int = 0
 
     @property
     def available(self) -> bool:
@@ -186,6 +200,34 @@ def _ref_ids(record: dict, slug: str) -> list[str]:
     read directly off the raw shape, the same way `screen.py` reads them."""
     entries = (record.get('values') or {}).get(slug) or []
     return [e.get('target_record_id') for e in entries if e.get('target_record_id')]
+
+
+def _bankable(person: dict, own_enrollments: list[dict], today: date) -> bool:
+    """A banked target person with no sendable email yet is supply (rule 5,
+    2026-10-05): emails are looked up only for picks. Mirrors the planner's
+    candidate rule (C6, `fill._screen_stop`) so an account this module calls
+    Available is one the planner can actually pick from: a `persona` value;
+    never replied; never contacted, or last contacted at least
+    RECONTACT_DAYS ago; and no failed lookup inside LOOKUP_RETRY_DAYS
+    (`contact_checked_at` empty or at least that old). The caller has
+    already excluded active, do-not-contact, unreachable and
+    Verified/Catch-all people. `own_enrollments` are this person's
+    enrollments, `Never sent` rows already dropped."""
+    if not Attio.value(person, 'persona'):
+        return False
+    if (Attio.value(person, 'contact_status') in REPLIED_CONTACT_STATUS
+            or Attio.value(person, 'last_replied')):
+        return False
+    contacted = [as_date(Attio.value(person, 'last_contacted'))]
+    for enr in own_enrollments:
+        if Attio.value(enr, 'replied_date') or Attio.value(enr, 'outcome') in REPLIED_OUTCOMES:
+            return False
+        contacted.append(_activity(enr))
+    present = [d for d in contacted if d is not None]
+    if present and (today - max(present)).days < RECONTACT_DAYS:
+        return False
+    checked = as_date(Attio.value(person, 'contact_checked_at'))
+    return checked is None or (today - checked).days >= LOOKUP_RETRY_DAYS
 
 
 def _activity(enrollment: dict) -> date | None:
@@ -228,7 +270,14 @@ def account_view(company: dict | None, people, enrollments, *,
       4. Cooling      — cooldown_end is not None and today < cooldown_end
                          (strict: today == cooldown_end is Available/Exhausted).
       5. Exhausted    — company exists and verified_people + catch_all_people
-                         + incoming_emailable == 0. A brand-new company
+                         + incoming_emailable + bankable_people == 0.
+                         `bankable_people` (2026-10-05) are banked target
+                         people: a `persona` value, not do-not-contact or
+                         unreachable, not active, no Verified/Catch-all
+                         email, never replied, not contacted inside
+                         RECONTACT_DAYS, and `contact_checked_at` empty or
+                         at least LOOKUP_RETRY_DAYS old (`_bankable`). Emails are looked up only
+                         for picks, so they ARE supply. A brand-new company
                          (company is None) has no history to be exhausted
                          from and always reads Available instead — see
                          `test_account_state_no_company`.
@@ -275,6 +324,10 @@ def account_view(company: dict | None, people, enrollments, *,
     active_id_set = set(active_person_ids)
 
     people_by_id = {Attio.record_id(p): p for p in people}
+    enrollments_by_person: dict[str, list[dict]] = {}
+    for enr in enrollments:
+        for pid in _ref_ids(enr, 'person'):
+            enrollments_by_person.setdefault(pid, []).append(enr)
     active_slices_list: list[str] = []
     for pid in active_person_ids:
         person = people_by_id.get(pid)
@@ -287,6 +340,7 @@ def account_view(company: dict | None, people, enrollments, *,
 
     verified_people = 0
     catch_all_people = 0
+    bankable_people = 0
     for p in people:
         if Attio.record_id(p) in active_id_set:
             continue
@@ -294,13 +348,14 @@ def account_view(company: dict | None, people, enrollments, *,
             continue
         if Attio.value(p, 'contact_status') in UNREACHABLE_CONTACT_STATUS:
             continue
-        if not (p.get('values') or {}).get('email_addresses'):
-            continue
+        has_email = bool((p.get('values') or {}).get('email_addresses'))
         verification = Attio.value(p, 'email_verification')
-        if verification == 'Verified':
+        if has_email and verification == 'Verified':
             verified_people += 1
-        elif verification == 'Catch-all':
+        elif has_email and verification == 'Catch-all':
             catch_all_people += 1
+        elif _bankable(p, enrollments_by_person.get(Attio.record_id(p), []), today):
+            bankable_people += 1
 
     def view(state: str, next_sweep: date | None, reason: str) -> AccountView:
         return AccountView(
@@ -308,6 +363,7 @@ def account_view(company: dict | None, people, enrollments, *,
             active_person_ids=active_person_ids, active_slices=active_slices,
             verified_people=verified_people, catch_all_people=catch_all_people,
             last_send=last_send, sequence_end=sequence_end,
+            bankable_people=bankable_people,
         )
 
     # ---- 1. Blocked ----
@@ -346,9 +402,10 @@ def account_view(company: dict | None, people, enrollments, *,
         return view('Cooling', cooldown_end, reason)
 
     # ---- 5. Exhausted ----
-    if company is not None and verified_people + catch_all_people + incoming_emailable == 0:
+    if (company is not None
+            and verified_people + catch_all_people + incoming_emailable + bankable_people == 0):
         reason = (f"{verified_people} verified + {catch_all_people} catch-all + "
-                  f"{incoming_emailable} incoming = 0 emailable")
+                  f"{incoming_emailable} incoming + {bankable_people} banked = 0 supply")
         return view('Exhausted', None, reason)
 
     # ---- 6. Available ----
@@ -362,5 +419,7 @@ def account_view(company: dict | None, people, enrollments, *,
             parts.append(f"{catch_all_people} catch-all")
         if incoming_emailable:
             parts.append(f"{incoming_emailable} incoming")
-        reason = (", ".join(parts) + " emailable") if parts else "available, no history"
+        if bankable_people:
+            parts.append(f"{bankable_people} banked")
+        reason = (", ".join(parts) + " supply") if parts else "available, no history"
     return view('Available', None, reason)
