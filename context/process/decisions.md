@@ -455,3 +455,8 @@ Luka reproduced three gaps offline against `tools/linkedin/convex/send.ts` (arou
 - **Approved:** create-only Attio fields for the build (person `persona`, person `found_via`, company `people_found_at`), a proof run on a fresh 25 accounts (people written to Attio without emails, emails only for picks, dispatch dry), about $7 of vendor spend.
 - **Deferred:** public-records sources (BBB, state licenses).
 - **Build:** dynamic workflows, Opus 5.5 for every agent in the swarm.
+
+### 2026-10-05 · Best-first order confirmed (Luka)
+
+- **C-suite:** owners, founders, CEO and president first (managing partners and principals count as owners), then COO, then CFO, then every other chief (`tools/finder/personas.json`).
+- **One L3 slot per account:** the head of leasing goes before the head of operations.
