@@ -141,7 +141,7 @@ _LEVEL_ROLE_PERSONA = {
 LISTING_CATEGORY = 'listing_category'
 ACCOUNT_FACT_NAMES = (LISTING_CATEGORY, 'listing_name', 'listing_days')
 L3_FIRST_NAME = 'l3_first_name'
-L3_FALLBACK_NAME = 'someone on your team'   # no banked head of leasing or operations
+L3_FALLBACK_NAME = 'whoever runs leasing'   # no banked head of leasing or operations
 WALK_FACT_NAMES = ACCOUNT_FACT_NAMES + (L3_FIRST_NAME,)
 
 

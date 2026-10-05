@@ -79,7 +79,7 @@ The load-bearing facts:
 - **`l3_first_name`** (`fill.l3_first_name`): the first name (`first_name`,
   else the first word of `full_name`) of the account's best banked Head of
   leasing, else Head of operations (title priority, then record id), else
-  the literal `someone on your team`. Every banked head counts, screened
+  the literal `whoever runs leasing`. Every banked head counts, screened
   or not (the email names them to their C-suite, it never contacts them).
   The plan doc lists it per account under `allocation.l3_first_name` when
   facts are given.

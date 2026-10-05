@@ -133,7 +133,7 @@ always come from one research run (the newest listing category's), never
 mixed across runs. Facts are judged at the plan's real time, never
 earlier. `l3_first_name` is computed from the bank:
 the head of leasing's first name, else the head of operations', else
-"someone on your team". Nothing fits: `fill:no_row_fits`, the person stays
+"whoever runs leasing". Nothing fits: `fill:no_row_fits`, the person stays
 banked. Landing past the head is flagged `fill:fell_back`. A Fallback that
 names no Live or Planning row at the same level, or loops, ends the chain
 there and is listed in the plan report (`campaign_rows_bad_fallback`).

@@ -169,7 +169,7 @@ def test_walk_lands_on_the_first_row_whose_facts_exist() -> None:
     check('the earliest expiry wins', got.vars_expire, '2026-10-06')
 
     got, _ = walk(_cand(), chain, _facts('no_days', l3=L3_FALLBACK_NAME))
-    check('the literal L3 name rides vars', got.vars[L3_FIRST_NAME], 'someone on your team')
+    check('the literal L3 name rides vars', got.vars[L3_FIRST_NAME], 'whoever runs leasing')
 
 
 def test_walk_skips_a_received_copy_angle() -> None:
@@ -564,7 +564,7 @@ def test_plan_with_facts_walks_each_chain() -> None:
     check('p-ceo vars_expire', picks['p-ceo'].get('vars_expire'), '2026-10-07')
     check('l3_first_name per account (acct-a4 has nobody: the literal)',
           plan_doc['allocation']['l3_first_name'],
-          {'acct-a1': 'Holly', 'acct-a2': 'Hal', 'acct-a4': 'someone on your team'})
+          {'acct-a1': 'Holly', 'acct-a2': 'Hal', 'acct-a4': 'whoever runs leasing'})
     check('routing person_vars = the routed picks with vars', routing['person_vars'], {
         'p-ceo': picks['p-ceo']['vars'], 'p-hol': {'listing_name': 'acct-a1 Unit 4B'},
         'p2-hops': {'listing_name': 'acct-a2 Unit 4B'}})
