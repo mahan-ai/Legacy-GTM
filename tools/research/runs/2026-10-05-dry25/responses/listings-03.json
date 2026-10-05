@@ -1,0 +1,92 @@
+{
+ "batch": 3,
+ "accounts": [
+  {
+   "account_id": "cbbe1c81-b30b-44b0-ada5-88aa94c65a20",
+   "domain": "traditionsofamerica.com",
+   "name": "Traditions of America",
+   "listing_model": "none-found",
+   "live_listings": 0,
+   "feed_url": "",
+   "category": "none",
+   "listing": null,
+   "evidence": "traditionsofamerica.com's own title tag is '55+ Active Adult Communities I Traditions of America I National 55+ Builder of the Year'; the homepage is built around 'FOR SALE' / 'For Sale' community pages for new-construction homes, not rentals (https://traditionsofamerica.com).",
+   "unknowns": "No rental listings exist to check; this is a 55+ active adult home builder selling new homes, one of the categories the method explicitly excludes from live rental listings."
+  },
+  {
+   "account_id": "9fac1f9e-613a-4486-8189-1dbefcb5dfcd",
+   "domain": "vivolivingcharlottenc.com",
+   "name": "Vivo Living Charlotte",
+   "listing_model": "apartment-community",
+   "live_listings": 4,
+   "feed_url": "https://www.vivolivingcharlottenc.com/floorplans/",
+   "category": "no_days",
+   "listing": {
+    "name": "Vivo Living Charlotte",
+    "address_full": "8503 N Tryon Street, Charlotte, NC 28262",
+    "days": null,
+    "days_signal": null,
+    "listed_date": null,
+    "source_url": "https://www.vivolivingcharlottenc.com/floorplans/",
+    "still_live_on_feed": true,
+    "attribution": "Firm's own floorplans page at vivolivingcharlottenc.com/floorplans/ (apartments247.com-powered) lists the community at 8503 N Tryon Street, Charlotte, NC and embeds its live floor-plan app data naming two plans, 'The Douglas' and 'The Fitz' (each with a furnished variant), with 'Available' / 'Starting at' pricing labels on the page."
+   },
+   "evidence": "The floorplans page's embedded FloorPlansOneApp widget data contains four named plan entries ('The Douglas', 'The Douglas Furnished', 'The Fitz', 'The Fitz Furnished') for the single community at 8503 N Tryon Street, Charlotte, NC 28262 (https://www.vivolivingcharlottenc.com/floorplans/). This is a single-community apartment operator, not per-address rentals.",
+   "unknowns": "The actual per-unit availability counts and dates are rendered client-side via the apts247/RentCafe-style widget and were not visible in the static/fetched HTML, so no specific unit or move-in date could be confirmed; no per-unit days-on-market signal exists for an apartment-community operator by the method's own rule, so category is no_days rather than with_days."
+  },
+  {
+   "account_id": "ea45a114-a1c2-4610-a330-f569b9b1b767",
+   "domain": "archwaycommunities.org",
+   "name": "Archway Communities",
+   "listing_model": "none-found",
+   "live_listings": 0,
+   "feed_url": "https://archwaycommunities.org/current-properties/",
+   "category": "none",
+   "listing": null,
+   "evidence": "archwaycommunities.org is a Colorado affordable-housing nonprofit ('Archway Communities | Affordable Housing in Colorado'); its property pages (e.g. https://archwaycommunities.org/property/downing-square-apartments/) describe income-restricted units (e.g. '50% AMI') with no posted price or availability date, and explicitly say 'Contact our Property Management team for current rental rates and move-in specials.'",
+   "unknowns": "No self-service live listing with a postable address/unit, price, or availability date exists anywhere on the site that was checked (home page nav + the Downing Square Apartments property page); this is the subsidized/affordable-housing, inquire-only case the method excludes as 'none'. Other property pages under /property/ were not individually checked beyond Downing Square given the pattern was consistent."
+  },
+  {
+   "account_id": "f66b68dd-371f-4d37-8743-65e81803b96e",
+   "domain": "beaufort.rent",
+   "name": "Middleton Street Property Management",
+   "listing_model": "per-address",
+   "live_listings": 21,
+   "feed_url": "https://www.middleton.rent/beaufort-homes-for-rent",
+   "category": "no_days",
+   "listing": {
+    "name": "1 Mamie Frazier Ln",
+    "address_full": "1 Mamie Frazier Ln, Beaufort, SC 29906",
+    "days": null,
+    "days_signal": null,
+    "listed_date": null,
+    "source_url": "https://www.zillow.com/homes/1-Mamie-Frazier-Ln-Beaufort,-SC-29906_rb/",
+    "still_live_on_feed": true,
+    "attribution": "Listing id 20 on the firm's own feed (https://www.middleton.rent/beaufort-homes-for-rent) is '1 Mamie Frazier lane, Beaufort, SC 29906' at $1,100/mo, tagged 'Coming Soon'; the Zillow rental page for the same address carries the identical 'COMING SOON 1 Mamie Frazier lane ... Estimated Rent: $1,100 ... All leases signed with Middleton Street Property Management will automatically be enrolled in our Resident Benefit Package' description text verbatim, confirming it is the firm's own listing."
+   },
+   "evidence": "beaufort.rent redirects to www.middleton.rent ('Middleton Street Property Management'); its nesthub-powered feed at /beaufort-homes-for-rent lists 21 own addresses. For 1 Mamie Frazier Ln, Zillow's price-history table's latest 'Listed for rent' row is 7/17/2026 ($1,100, unchanged since, no relist in between), giving 80 days as of 2026-10-05 (today minus 2026-07-17); the page's own 'days on Zillow' badge independently shows 80 days, consistent with no relist churn in between, though that badge was not relied on per the method.",
+   "unknowns": "Of the firm's 21 live listings, 12 were checked on Zillow by price history (2207 Morris St: 4 days; 500 Pilot St: 19 days; 36 Le Moyne Dr: 1 day; 269 Admiration Ave: 20 days; 1206 Battery Creek Rd: 3 days; 204 Mission Way: 10 days; 1 Mamie Frazier Ln: 80 days; 1231 Ladys Island Dr #214: 3 days; 100 Battery Creek Club Dr: 10 days; 4962 Tidal Walk Ln: 42 days; 2906 3rd St: 10 days); 100 Kensington Blvd Unit 1101, Bluffton resolved on Zillow to a for-sale condo listing (MLS #513267), not the firm's $1,575/mo rental, so it was excluded as unattributed. The remaining 9 of 21 listings (Old South Court 8F, 2907 4th St, 806 Adventure St, 4352 Quail Dr, 702 Center Drive W, 1716 Lafayette St, 109 Bella Way, 1005 Wolverine Drive, and a second check attempt for 100 Kensington Blvd under a rental-specific URL) were not checked, staying inside the per-firm Exa budget once 1 Mamie Frazier Ln's 80-day listing was already clearly the oldest found. | Orchestrator review 2026-10-05: downgraded with_days -> no_days; the firm feed and the Zillow page both tag this address COMING SOON, so \"on the market 80 days\" would overstate it."
+  },
+  {
+   "account_id": "8ddcad64-d5c1-482d-a1a6-3c3eecdd3846",
+   "domain": "beaumontco.com",
+   "name": "Beaumont Co.",
+   "listing_model": "apartment-community",
+   "live_listings": 3,
+   "feed_url": "https://www.beaumontco.com/property/",
+   "category": "no_days",
+   "listing": {
+    "name": "5500 Newcastle Ave",
+    "address_full": "5500 Newcastle Avenue, Encino, CA 91316",
+    "days": null,
+    "days_signal": null,
+    "listed_date": null,
+    "source_url": "https://www.beaumontco.com/property/casa-verde/",
+    "still_live_on_feed": true,
+    "attribution": "The firm's own property search (https://www.beaumontco.com/property/) lists exactly three buildings, all in Encino, CA, each tagged Status='for Rent': Casa Verde (5500 Newcastle Ave), Encino Verde (5254 Newcastle Ave), and Villa Verde (5300 Newcastle Ave); the casa-verde page itself cross-links the other two as sibling 'for Rent' properties, confirming common ownership/management."
+   },
+   "evidence": "The Beaumont Co. (The Beaumont Company, Inc., BRE #00864891) manages exactly 3 apartment buildings, all in Encino, CA, surfaced through a real-estate-plugin search filtered to Status='for Rent' and Location='Encino' (https://www.beaumontco.com/property/?status=rent). Each building's page (e.g. https://www.beaumontco.com/property/casa-verde/) is a generic building description with a phone number to call, not a per-unit posting with price or availability date.",
+   "unknowns": "No specific unit number, price, or availability/move-in date is posted anywhere on any of the 3 property pages (casa-verde, encino-verde, villa-verde) or the search index; each simply directs inquiries to a named on-site contact by phone. Because there is no per-unit days signal and this operates like an apartment-community model (whole-building pages, not addressable units), category is no_days. Picking casa-verde over the other two as the representative listing was arbitrary (it is the first indexed on the property search page); there is no evidence distinguishing which of the 3 buildings is 'oldest'."
+  }
+ ]
+}

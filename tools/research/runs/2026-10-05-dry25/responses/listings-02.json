@@ -1,0 +1,110 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "d0cea3e1-808c-425c-8507-76f78774bda3",
+      "domain": "progressiveurban.com",
+      "name": "Progressive Urban Property Management",
+      "listing_model": "per-address",
+      "live_listings": 24,
+      "feed_url": "https://progressiveurbanpm.managebuilding.com/Resident/Public/Rentals",
+      "category": "with_days",
+      "listing": {
+        "name": "3412 E 147th St",
+        "address_full": "3412 E 147th St, Apt 1, Cleveland, OH 44120",
+        "days": 144,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-05-14",
+        "source_url": "https://www.zillow.com/homes/3412-East-147th-Street-Cleveland,-OH-44120_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Matches the firm's own Buildium feed listing '3412 East 147th Street - 1, Cleveland, OH 44120' (2BR/1BA apartment, decorative fireplace, private balcony, Section 8 accepted) at https://progressiveurbanpm.managebuilding.com/Resident/Public/Rentals — identical bed/bath count, square footage (544 sqft), and description template."
+      },
+      "evidence": "progressiveurban.com is a bot-verification redirect that resolves to Progressive Urban Real Estate (Cleveland, OH); its property-management division, Progressive Urban Property Management (clevelandpupm.com, a division of Progressive Urban Real Estate since 1986), lists live rentals via Buildium at progressiveurbanpm.managebuilding.com/Resident/Public/Rentals. Zillow's price history for 3412 E 147th St APT 1 shows the latest 'Listed for rent' event on 5/14/2026 at $995, with only price changes (no relist) through 8/23/2026; today (2026-10-05) minus 5/14/2026 = 144 days, matching Zillow's own '144 days on Zillow' counter exactly.",
+      "unknowns": "Did not confirm a name collision check beyond domain/city match (there is also a same-named Progressive Urban Management Associates/PUMA in Denver, CO, an urban-planning consultancy with no residential listings — excluded as a different firm on a different domain). Did not paginate the firm's feed past the ~24 listings visible on one fetch. 1442 West 101st Street-16 and 1623 Hopkins Ave-3 (both on the firm's feed) could not be verified on Zillow (wrong-city resolution and a 'Closed' sale page respectively), so were not usable as days candidates."
+    },
+    {
+      "account_id": "d8025bfc-49f5-44f4-ac00-7788b002f9af",
+      "domain": "raleighproperty.management",
+      "name": "KRS Property Management (KRS Holdings)",
+      "listing_model": "per-address",
+      "live_listings": 19,
+      "feed_url": "https://www.raleighproperty.management/raleigh-homes-for-rent",
+      "category": "with_days",
+      "listing": {
+        "name": "5059 Avenida Del Sol Dr",
+        "address_full": "5059 Avenida Del Sol Dr, Raleigh, NC 27616",
+        "days": 103,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-06-24",
+        "source_url": "https://www.zillow.com/homes/5059-Avenida-Del-Sol-Raleigh,-NC-27616_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Exact address, price ($1,575/mo after a price drop from $1,700), 2BR/1.5BA, and description text ('Primary Bedroom with Private Balcony', 'Covered Patio off 1st Floor') match both the firm's Raleigh listings page (raleighproperty.management/raleigh-homes-for-rent) and the KRS Holdings tenant-portal mirror at https://www.greatrichmondrentals.com/_system/listings/274/5059-Avenida-Del-Sol-Raleigh-NC-27616-US."
+      },
+      "evidence": "raleighproperty.management is KRS Property Management's Raleigh, NC office site (KRS Holdings, Inc., headquartered in Richmond VA, 5,000+ doors across NC/VA offices). Its own 'Raleigh Homes for Rent' page lists live properties across Raleigh/Durham/Angier/Wendell/etc. Zillow's price history for 5059 Avenida Del Sol Dr shows the latest 'Listed for rent' event on 6/24/2026 at $1,700, with only one later price change (8/3/2026 to $1,575) and no relist; today minus 6/24/2026 = 103 days, matching Zillow's own '102 days on Zillow' counter within a day.",
+      "unknowns": "Several other addresses on the firm's feed (1020 Lancaster St, 1420 Maplewood Dr, 1904 Beckwood Ct, 1208 Tobacco Barn Rd, 47 Camel Crazies Pl, 849 Parc Townes Dr, 617 E Cabarrus St, 209 Moline St, 370 Mariner Ct, 512 N Maple St) returned Zillow sale/off-market pages instead of rental pages, so their days-on-market could not be checked; it's possible one of those is actually older than 103 days but unverifiable via Zillow. Did not check MLS mirrors/Zumper/HotPads for those addresses given the Exa budget."
+    },
+    {
+      "account_id": "e52bc31a-d506-4808-8be2-a9e9fdd325ff",
+      "domain": "robertscommunities.com",
+      "name": "Roberts Communities",
+      "listing_model": "per-address",
+      "live_listings": 2,
+      "feed_url": "https://robertscommunities.com/rent-to-own/",
+      "category": "no_days",
+      "listing": {
+        "name": "5427 Paseo Nuevo Cir",
+        "address_full": "5427 Paseo Nuevo Cir, Del Valle, TX 78617",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://robertscommunities.com/rent-to-own/",
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on Roberts Communities' own 'Rent To Own' page as '5427 Paseo Nuevo Cir – $1650/mth, Oak Ranch, Del Valle, TX, 3 BDR | 2 BTH'."
+      },
+      "evidence": "Roberts Communities operates manufactured-home communities in Texas and Colorado (Oak Ranch, The Reserve, Country Estates, Lakeside Crossing, Loma Vista, The Springs, Elk Run, plus tiny-home communities) and primarily sells homes, with a separate 'Rent To Own' program page listing exactly 2 live homes today: 5427 Paseo Nuevo Cir (Oak Ranch, Del Valle TX) and 110 Gold Canyon Dr (Lakeside Crossing, Kyle TX). Zillow shows no rental listing or price history for either address (5427 Paseo Nuevo Cir #170 is 'Off market' with no Zestimate; 110 Gold Canyon Dr has no rent data), so no days-on-market signal exists.",
+      "unknowns": "No days-on-market number found anywhere (Zillow, MLS mirrors not checked given no base signal, Zumper/HotPads not checked) for either rent-to-own home; these are manufactured-home lots inside private communities financed via rent-to-own, not standard MLS/rental-site inventory, so a public days signal may not exist for this business model. Could not determine which of the 2 listings is older, or how long either has been posted."
+    },
+    {
+      "account_id": "92643090-9449-444e-943f-bfd7ed5a87e1",
+      "domain": "statewideenterprises.com",
+      "name": "Statewide Enterprises",
+      "listing_model": "apartment-community",
+      "live_listings": 18,
+      "feed_url": "https://statewideenterprises.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at Roscoe Villa Apartments",
+        "address_full": "21812 Roscoe Blvd. #23, Canoga Park, CA 91304",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://statewideenterprises.appfolio.com/listings",
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on the firm's own AppFolio feed (statewideenterprises.appfolio.com/listings) under 'Roscoe Villa Apts' at 21812 Roscoe Blvd. #23, Canoga Park, CA 91304, $1,695/mo, 1bd/1ba, 650 sqft."
+      },
+      "evidence": "Statewide Enterprises (statewideenterprises.com, since 1990) manages apartment buildings across the LA/Ventura County area via AppFolio (statewideenterprises.appfolio.com/listings); at least 18 live units were visible on the feed, every one inside a named multi-unit apartment complex (e.g. Roscoe Villa Apts, Panorama Plaza, The Normandie Apartments, The Elmwood Apartments, Elk Villas, Canterbury Apartments, The Abbey Apts, Gilmore Apartments) rather than single-family addresses. The firm's own feed shows move-in/available dates, not listed-for-rent days, and Zillow's address-level rental page for 21812 Roscoe Blvd did not resolve to the correct property (returned a New Port Richey, FL result instead) — consistent with an apartment-community operator where no per-unit days-on-market signal exists.",
+      "unknowns": "Could not get an explicit days-on-market number for any unit; this is the apartment-community no_days case the spec anticipates (no per-unit days exist). Did not page through the full feed — a third-party aggregator (dwellsy.com/company/41583/statewide-enterprises) separately states '165 Buildings | 75 Active Listings' for this firm as of its own snapshot, not independently re-verified here."
+    },
+    {
+      "account_id": "91c0a3a3-8be5-453a-b114-c5c06ecd4da5",
+      "domain": "texasbmg.com",
+      "name": "Bay Property Management Group Texas (BMG Texas)",
+      "listing_model": "per-address",
+      "live_listings": 23,
+      "feed_url": "https://baymanagementgroupaustin.appfolio.com/listings/",
+      "category": "with_days",
+      "listing": {
+        "name": "1348 Eagle Ray St",
+        "address_full": "1348 Eagle Ray St, Leander, TX 78641",
+        "days": 87,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-07-10",
+        "source_url": "https://www.zillow.com/homes/1348-Eagle-Ray-Street-Leander,-TX-78641_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Exact address, price ($2,499 dropping to $2,400), 5BR/3.5BA, 2,673 sqft, and description ('Spacious 5-Bedroom Leander Home with Game Room & Private Backyard') match the firm's own AppFolio feed listing at https://baymanagementgroupaustin.appfolio.com/listings/."
+      },
+      "evidence": "texasbmg.com is Bay Property Management Group Texas (BMG Texas, Austin + San Antonio offices); its Austin-market leasing feed is https://baymanagementgroupaustin.appfolio.com/listings/, reached from the firm's own listing pages (e.g. the 2450 Wickersham Lane detail page links 'APPLY HERE' to this feed). Zillow's price history for 1348 Eagle Ray St shows the latest 'Listed for rent' event on 7/10/2026 at $2,499, with only one later price change (8/25/2026 to $2,400) and no relist since; today (2026-10-05) minus 7/10/2026 = 87 days. Zillow's own 'days on Zillow' counter on this page reads just '13 days' — per the method's instruction this counter is not used because it resets on relists/cache refresh; the computed 87 days from the price-history table's latest 'Listed for rent' row is used instead.",
+      "unknowns": "texasbmg.com's own site routes all 'current listings' links to this AppFolio feed; a separate San Antonio-specific AppFolio instance may also exist but was not located/checked. Several other 'Available Now' addresses on the feed (8921 Norwich Castle Dr, 2440 Madeline Loop, 112 Hartson Dr, 2513 Danbury Ln, 13905 Charles Abraham Way, 445 Arrowhead Vine St, 2906 Sweeney Lane Unit C/D, 2450 Wickersham Lane #1303, 2450 Ashdale Drive #D205) returned Zillow sale/off-market pages or a mismatched unit, so their days could not be checked; one of those could in principle be older than 87 days but is unverifiable via Zillow with the current budget."
+    }
+  ]
+}

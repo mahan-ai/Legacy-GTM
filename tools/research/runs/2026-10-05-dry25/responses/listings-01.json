@@ -1,0 +1,101 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "9899ce33-51d1-4714-bf28-5964206b2667",
+      "domain": "lrspropertymanagement.com",
+      "name": "LRS Realty & Management, Inc.",
+      "listing_model": "per-address",
+      "live_listings": 99,
+      "feed_url": "https://lrsrm.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "3333 El Encanto Court, Unit 35",
+        "address_full": "3333 El Encanto Court, Unit 35, Bakersfield, CA 93301",
+        "days": 161,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-04-27",
+        "source_url": "https://www.zillow.com/homes/3333-El-Encanto-Ct-UNIT-35-Bakersfield,-CA-93301_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Zillow listing text: 'Professionally managed by LRS Realty & Management, Inc. DRE#01820556'; the identical address/unit (id listing_617) is present on LRS's own lrsrm.appfolio.com/listings feed checked today."
+      },
+      "evidence": "LRS's AppFolio feed (lrsrm.appfolio.com/listings, fetched via curl today) carries 99 unique live per-address rentals across LA/Orange/San Diego/Kern/San Bernardino counties. Checking the lowest-numbered (oldest-looking) listing ids on Zillow, 3333 El Encanto Ct #35, Bakersfield shows a 'Listed for rent' event on 4/27/2026 in its Zillow price history, with only two price-change events since (7/27/2026, 9/24/2026) and no relist, giving 161 days as of 2026-10-05 (today - 2026-04-27).",
+      "unknowns": "Only ~6 of 99 live listings were checked on Zillow (budget-limited); an even older listing may exist among the unchecked ones. AppFolio's internal listing-id order was used as a proxy for 'oldest-looking' since the feed page itself shows no listed-date. 1479 S Rexford Dr #1 and 6639 Coldwater Canyon (two other low-id candidates) came back off-market/for-sale on Zillow, i.e. not matched to a live rental, and were excluded."
+    },
+    {
+      "account_id": "c5677ad3-1688-49c6-b211-41fa6af403c0",
+      "domain": "meetatrium.com",
+      "name": "Atrium Management Company",
+      "listing_model": "mixed",
+      "live_listings": 300,
+      "feed_url": "https://atriummanagement.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "120 N Cervidae Dr",
+        "address_full": "120 N Cervidae Dr, Apopka, FL 32703",
+        "days": 118,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-06-09",
+        "source_url": "https://www.zillow.com/homes/120-N-Cervidae-Dr-Apopka,-FL-32703_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Zillow listing text: 'This property is professionally managed by Atrium Management'; the identical address is present on Atrium's own atriummanagement.appfolio.com/listings feed checked today (alt text: '120 N. Cervidae Drive, Apopka, FL 32703')."
+      },
+      "evidence": "Atrium's AppFolio feed (atriummanagement.appfolio.com/listings, embedded on meetatrium.com/residential-listings, fetched via curl today) carries 300 unique live listing ids: a mix of apartment-community units (e.g. 500 Maury St, Richmond VA with 40+ numbered units; Tree Corners Parkway, Peachtree Corners GA, a 22-unit BTR community sold by named floorplan) and scattered single-family/duplex addresses with no community branding. Among the scattered single-family addresses, 120 N Cervidae Dr, Apopka FL shows a Zillow 'Listed for rent' event on 6/9/2026, with only price-drop events after (8/5, 9/9, 10/5/2026) and no relist, giving 118 days as of 2026-10-05.",
+      "unknowns": "Only 6 of the scattered single-family addresses were checked on Zillow; an older one may exist among those not checked. The ~280 unit-numbered apartment-community listings were not individually checked (per the method, no per-unit days exist there regardless). 12128 Napiers Cir, Orlando and 1101 N Combee Rd, Lakeland (two other candidates) returned no usable rental data on Zillow (Price Unknown / off-market-for-sale) and were excluded."
+    },
+    {
+      "account_id": "34a5ed4a-4bc7-473c-81ca-fb3eac60545e",
+      "domain": "myapartmenthome.com",
+      "name": "Amalgamated",
+      "listing_model": "apartment-community",
+      "live_listings": 8,
+      "feed_url": "https://www.myapartmenthome.com/properties/",
+      "category": "no_days",
+      "listing": {
+        "name": "Gateway Cedars Apartments",
+        "address_full": "1100 North Gateway Blvd, Forney, TX 75126",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.myapartmenthome.com/property/gateway-cedars-2/",
+        "still_live_on_feed": true,
+        "attribution": "Property page lives on myapartmenthome.com itself, branded 'Amalgamated Management Corporation – Irwin R. Rose', the firm's own operating name."
+      },
+      "evidence": "myapartmenthome.com (operator: Irwin R. Rose & Company LLC / Amalgamated Management Corporation) is a pure Texas apartment-community manager. At least 8 named communities were confirmed live today via the firm's own property pages and site search: Civic at Frisco Square (Frisco), Autumn Chase (San Marcos), Gateway Cedars (Forney), Ashwood Park (Dallas), Altamonte (San Antonio), Valley Creek (Garland), South Meadows (Red Oak), and Riviera (Waco). Each community page lists unit types/floor plans only, never per-unit days-on-market or vacancy, matching the apartment-community no_days rule.",
+      "unknowns": "Exact portfolio size beyond the 8 confirmed communities is not verified: myapartmenthome.com/properties/ renders as a JS map with no static list, and curl to it returned HTTP 403. No per-unit vacancy count, days-on-market, or listing-level detail is published anywhere for this operator."
+    },
+    {
+      "account_id": "b7187a4a-7699-4c0f-bc5b-ee6fdbf3cc37",
+      "domain": "newhopehousing.com",
+      "name": "New Hope Housing",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "New Hope Housing is a Houston-based nonprofit affordable/subsidized-housing operator with 15 locations and 2,115 apartment homes (newhopehousing.com/locations). Its own 'Become a Resident' page (newhopehousing.com/become-resident) says explicitly: 'Please call each location directly if you are interested... Staff can answer questions about income requirements, availability.' There is no public live-listing feed on the firm's site, and no presence found on Zillow, Zumper, or HotPads for any of its 15 communities — this matches the 'subsidized waitlists' none-category example given in the method.",
+      "unknowns": "Did not call any of the 15 individual leasing offices to ask about current real-time vacancy, since the task is scoped to public live listings, none of which exist for this firm."
+    },
+    {
+      "account_id": "4ea504cd-04dd-4dce-807f-fc8291623fd7",
+      "domain": "pointerealtygroup.com",
+      "name": "Pointe Realty Group",
+      "listing_model": "per-address",
+      "live_listings": 21,
+      "feed_url": "https://www.pointerentals.com/south-hill-homes-for-rent",
+      "category": "with_days",
+      "listing": {
+        "name": "610 Virginia Ave, Unit 109",
+        "address_full": "610 Virginia Ave, Unit 109, Clarksville, VA 23927",
+        "days": 112,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-06-15",
+        "source_url": "https://www.zillow.com/homes/610-Virginia-Ave-UNIT-109-Clarksville,-VA-23927_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Zillow listing text: 'Pointe Realty Group requires all prospective applicants to complete the rental application before any showings are scheduled'; the identical address/unit/rent ($2,400 base) is present today on Pointe's own pointerentals.com/south-hill-homes-for-rent feed (Available: 08-03-2026)."
+      },
+      "evidence": "Pointe Realty Group's property-management division (pointerealtygroup.com's listing division, branded PointeRentals.com) runs its own per-address rental feed, with 21 live listings counted on the South Hill Homes For Rent page alone, spanning South Hill/Clarksville/Chase City/Bracey/Boydton VA. Among listings with the earliest 'Available' dates (a vacancy-age signal), 610 Virginia Ave Unit 109, Clarksville shows a Zillow 'Listed for rent' event on 6/15/2026, with only one price-drop since (8/21/2026) and no relist, giving 112 days as of 2026-10-05.",
+      "unknowns": "Only the South Hill area page was counted/checked; Pointe's Lake Gaston and South Boston office area-pages (per the site's own nav) were not reviewed, so an older listing may exist there. Two other early-available candidates, 248 Windsor Street (South Hill) and 150 Carolina St #208 (La Crosse), gave no usable day signal: 248 Windsor St's unit turned out to belong to the 'Lofts on Franklin II' community and is marked 'Property is currently not available' on Pointe's own system; 150 Carolina St #208 showed 'Price Unknown' with no Zillow price history."
+    }
+  ]
+}

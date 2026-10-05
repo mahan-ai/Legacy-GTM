@@ -1,0 +1,26 @@
+{
+  "batch": 4,
+  "accounts": [
+    {
+      "account_id": "7d879ad5-9031-45d9-a014-c00577a756c9",
+      "domain": "carloinc.net",
+      "name": "Carlo Inc.",
+      "listing_model": "apartment-community",
+      "live_listings": 5,
+      "feed_url": "https://www.carloinc.net/our-communities",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bedroom at The Parkview",
+        "address_full": "16529 Victory Blvd, Lake Balboa, CA 91406",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.realtor.com/rentals/details/16529-Victory-Blvd_Lake-Balboa_CA_91406_M97935-07712",
+        "still_live_on_feed": null,
+        "attribution": "The Parkview is one of Carlo Inc.'s communities (carloinc.net/our-communities links to parkviewapartmentliving.com, a Carlo Inc. community site at 16551/16529 Victory Blvd, Lake Balboa, CA 91406); Apartments.com's Carlo, Inc. PMC page (apartments.com/pmc/carlo-inc/l1td54f/) lists 13 communities / 739 units confirming Carlo Inc. as the operator. Unit-level availability (Unit 3-218, $2,065-$2,085, 1bd) is mirrored on Realtor.com and matches RentCafe's own floor-plan listing for the same address (rentcafe.com/apartments/ca/lake-balboa/the-parkview)."
+      },
+      "evidence": "carloinc.net is a G5-built corporate site for Carlo Inc., an apartment-community operator with ~13 communities / 739 units in the San Fernando Valley (confirmed via apartments.com/pmc/carlo-inc/l1td54f/); its own /our-communities page links out to per-community sites like parkviewapartmentliving.com, which has no per-unit day signal but whose live availability (e.g. Unit 3-218 at The Parkview, 16529 Victory Blvd, Lake Balboa) is confirmed live today via Realtor.com, Trulia, and RentCafe mirrors of the same address.",
+      "unknowns": "Could not confirm the exact total live-unit count across all 13 Carlo Inc. communities (Trulia showed 5 live units at The Parkview alone; other communities not individually audited). Carlo Inc.'s own community pages (e.g. parkviewapartmentliving.com/apartments/ca/lake-balboa/floor-plans) render pricing/availability via a JS widget that Exa's fetch did not capture, so could not directly confirm 'still live on feed' from the firm's own site today (checked via RentCafe/Trulia/Realtor.com mirrors instead). No per-unit days-on-market exists for this operator since it manages whole apartment communities, not individually marketed addresses."
+    }
+  ]
+}
