@@ -10,21 +10,33 @@ the go; the agent runs the day.
 1. `tools/CLAUDE.md` — the ledger law. Every tool is a ledger; every stop has a
    reason; a report that does not balance is a finding, not noise.
 2. `context/process/decisions.md` — overrides older text. Today's hard rules:
-   batches of 25 accounts, no more; keep running batches until every lane's
-   E reaches its P; dry run is the default; `--apply` only where the day's go
-   is recorded in `loop-ledger.md`.
+   batches of 25 accounts, no more; keep running batches until every
+   channel's E reaches its P; dry run is the default; `--apply` only where
+   the day's go is recorded in `loop-ledger.md`.
 3. `context/process/loop-ledger.md` — the memory outside any session. Read the
    State table first; append an entry after every step. Ledger and git win
    over anything remembered.
-4. `context/process/08-whole-loop-run.md` — the chain, step by step, and the
+4. `context/process/15-process-upgrade-build.md` — the personas, the rules
+   and the contracts C1-C7 every command below is built against (find
+   output, banking, plan picks, contact step, sheet reads, allocation,
+   persona from a title). This doc does not restate them.
+5. `context/process/08-whole-loop-run.md` — the chain, step by step, and the
    funnel table shape.
 
 ## The day, as the agent runs it
 
 Launch `context/process/workflows/daily-loop.js` with the Workflow tool:
 
-    args: { repo: <abs path>, date: <YYYY-MM-DD>, apply: <true only with a
-            recorded go>, max_batches: 20, label: <short label> }
+    args: { repo: <abs path>, date: <YYYY-MM-DD>,
+            apply: <true only with a recorded go>,
+            max_batches: 20,
+            label: <lowercase letters, digits, hyphens>,
+            cohort?: <path to a cohort file; the day is exactly one batch>,
+            max_push?: <integer; dispatch step only>,
+            what_if_live?: <true treats Planning rows as Live in memory;
+                            dry runs only, refused with apply>,
+            post_summary?: <true posts the Slack summary; defaults to apply>,
+            find_cap_usd?: <vendor cap per searched account; default 2> }
 
 Before any LinkedIn push: `python3 -m tools.ingest.cutover --channel linkedin`
 must show the LinkedIn rows ok (the planner's LinkedIn block and the go). It
@@ -35,28 +47,43 @@ through the LinkedIn engine (Unipile + Convex, `tools/linkedin/`, provider
 (`12-linkedin-engine-prd.md` §2.3 and §4). `fleet seats` was HeyReach-only
 and went with it (HeyReach retired 2026-09-24, decisions.md 2026-09-24 17:26).
 
-Per batch it does, through the tools' CLIs and nothing else:
+Before the first step the workflow refuses a run with both `apply` and
+`what_if_live`, a `label` that is not lowercase letters, digits and hyphens
+(it names every run file), or a `date` that is not `YYYY-MM-DD`.
 
-| Step | Command (each is a ledger with a run report) | Model work |
+Per batch it does, through the tools' CLIs and nothing else. `<n>` is the
+batch number and `<b>` stands for `loop-<label>-b<n>`; every command is a
+ledger with a run report, and a report that does not balance stops the day:
+
+| Step | Command | Model work |
 |---|---|---|
 | Sweep (step 0, once per day) | `python3 -m tools.ingest.sweep_completed --apply` | none |
-| Plan 25 | `python3 -m tools.planner plan --accounts 25 --label loop-<label>-b<n>` | none |
-| Refill if short | `python3 -m tools.finder run --account <domain> --apply` on the plan's refill list (≤25, 6 in parallel), concat CSVs, `python3 -m tools.ingest.run run <csv> --source finder --no-llm --apply`, plan again | none |
-| Plan, apply | same plan with `--apply` (derived slices, hook stamps) | none |
-| Hooks | `python3 -m tools.research prepare identify --from <research.json>` → subagents write responses → `ingest identify` → `prepare write` → subagents → `ingest write` → `prepare judge` → Opus subagents → `ingest judge` → `stamp --apply` (defaults carry the Exa spend cut: 3 results/3 searches per person, auto-downshifting to 2/2 once the run's average cost per person tops $0.20 after the first 5 people) | Sonnet writes, Opus judges, one subagent per prompt file |
-| Dispatch | `python3 -m tools.ingest.dispatch execute <routing.json> --apply --planner-run <id>` (pre-flight inside; hook-lane leads are held by `gate:hook_not_approved` until stamped) | none |
+| Plan 25 | `python3 -m tools.planner plan --accounts 25 --label <b>-p1`. The batch is then pinned to the accounts it picked with the cohort file `tools/planner/runs/<date>-<b>-cohort.txt`, and every later plan in the batch uses `--cohort` with it, so no step drifts onto other accounts. With a `cohort` arg, that file is the pin from the start. Every plan carries `--what-if-live` when `what_if_live` is set (dry runs only). Zero accounts stops the day | none |
+| Find never-searched accounts | for each account the plan lists as never searched (`people_found_at` empty): `python3 -m tools.finder find --account <domain> --label <b>-find-<domain-slug> --cap-usd 2` (`find_cap_usd` overrides the 2); at most 25 per batch, 6 at a time; a dry run searches only the first 5, because the vendors bill with or without `--apply`. An account is searched once and never re-searched. The per-account CSVs are merged into `tools/finder/runs/<date>-<b>-people.csv` and `-accounts.csv` | rules, plus the cheap model for team pages and ambiguous titles (inside the finder) |
+| Bank | `python3 -m tools.ingest.run run tools/finder/runs/<date>-<b>-people.csv --source finder --accounts-file tools/finder/runs/<date>-<b>-accounts.csv --label <b>-bank [--apply]`: people are banked without emails and every searched account gets `people_found_at` | none |
+| Plan again | only when a find ran: `python3 -m tools.planner plan --cohort <pin> --label <b>-p2`. The plan's `tools/planner/runs/<date>-<b>-p2-contact.json` lists the picks with no Verified or Catch-all email on file | none |
+| Emails for picks | `python3 -m tools.finder contact --picks <the latest plan's contact.json> --label <b>-c<k> --cap-usd <$0.10 × picks> [--apply]`. A dry run looks up the first 5 picks (a copy cut to 5, `tools/planner/runs/<date>-<b>-c1-dry5.json`), one round | none |
+| Replace failed lookups | re-plan with `--label <b>-r1`, `-r2`, `-r3`, then `contact` again (`-c2` … `-c4`) on that plan's `contact.json`; at most 3 replacement rounds. It stops early when no pick needs an email or no new person appears. A failed lookup is replaced by the next-best person at the same account and level | none |
+| Final plan | `python3 -m tools.planner plan --cohort <pin> --label <b>-final`, plus `--apply` on approved runs; the plan doc is copied to `tools/planner/runs/<date>-<b>-picks.json`. Nothing else plans before dispatch, because dispatch's write-back reads `<date>-plan.json` | none |
+| Openers | where the final plan's research step names people (the copy uses `outreach_hook`): `python3 -m tools.research prepare identify --from <research.json>` → subagents write responses → `ingest identify` → `prepare write` → subagents → `ingest write` → `prepare judge` → Opus subagents → `ingest judge` → `stamp --apply` (unchanged; defaults carry the Exa spend cut: 3 results/3 searches per person, auto-downshifting to 2/2 once the run's average cost per person tops $0.20 after the first 5 people) | Sonnet writes, Opus judges, one subagent per prompt file |
+| Dispatch | `python3 -m tools.ingest.dispatch execute <routing.json> --label <b>-dispatch [--apply] --planner-run <final plan's run id>` (pre-flight inside; hook-lane leads are held by `gate:hook_not_approved` until stamped) | none |
 | Dispatch, pilot cap | add `--max-push <N>` to bound this run's push stage to the first N routable people (`dispatch:pilot_cap`); everyone else stays queued for the next run (decisions.md 2026-09-16 "Pilot plan") | none |
-| KPI | read P and E per lane from the sheet; stop when every live lane has E ≥ P, when two batches routed nobody, or when a report does not balance | none |
+| Activate | approved apply runs only, and only after a balanced dispatch that pushed someone: activate exactly the campaigns in that dispatch report's `needs_activation`, each on the provider its own channel names (unchanged rule; see the guardrails) | none |
+| KPI | read P and E under today's date (header `<Mon D>`, P in that column, E in the next) from the month tab (`<Mon YYYY>`): the `Total` row for email and the `LinkedIn total` row for LinkedIn, found by label. Only channels with P > 0 count. A dry run adds the day's would-be pushes to E in memory. The day stops when every such channel has E ≥ P, when two batches route nobody, when no available accounts remain, after one batch on a `cohort`, at `max_batches`, or when a report does not balance | none |
+| Slack summary (once per run) | `python3 -m tools.planner.summary --date <date> --label <label> --kpi '<P and E per channel>' --stop '<why the loop stopped>' [--post]`: built only from the day's run reports; one message per run to `SLACK_ALERTS_CHANNEL` via `SLACK_BOT_TOKEN`, and Slack's `ok:false` counts as a failure. Without `--post` it prints the text only. `--post` is passed when `post_summary` is true | none |
 
-`python3 -m tools.planner loop` is the in-process driver for the deterministic
-part of the same loop (plan → refill → dispatch → KPI); the workflow wraps it
-because the hook step needs subagents.
+`python3 -m tools.planner loop` still drives the pre-2026-10-05 chain
+(plan → `tools.finder run` refill → dispatch → KPI). It is not the path for
+the persona chain; the workflow above is.
 
 ## Guardrails the agent enforces on itself
 
 - Batch size is 25. The CLIs refuse more; do not work around them.
 - Never activate a campaign, never delete in the sending provider, never push
   a lead past a pre-flight failure. A gate stop is the system working.
+- `--what-if-live` never with `--apply`. The planner refuses the pair; the
+  workflow refuses `what_if_live` on an apply run before any step runs.
+- Emails are looked up for picks only. Nobody else's contact data is bought.
 - Any campaign edit pauses it on the sending provider (rename included);
   after an edit check status and re-activate only with a go.
 - Instantly is history: no write of any kind goes there again
@@ -83,11 +110,29 @@ because the hook step needs subagents.
 One full day run, dry or live, where every run report under `tools/*/runs/`
 dated that day balances, every batch produced its routing and dispatch
 reports, hook-lane leads were held until approved and released after, the
-funnel table in `08-whole-loop-run.md` is filled from the reports, and the
-KPI stop fired for the right reason (met, supply exhausted, or max batches),
-recorded in the ledger.
+funnel table in `08-whole-loop-run.md` is filled from the reports, the
+summary report `tools/planner/runs/<date>-loop-<label>-summary.json`
+balances, and the KPI stop fired for the right reason (met, supply
+exhausted, or max batches), recorded in the ledger.
+
+## Checking the script and the day
+
+- **Syntax of `daily-loop.js`.** The workflow runtime runs the script body
+  inside an async function, and the script ends with `return summary`, like
+  every script in `workflows/`. So `node --check` (module mode) always fails
+  with "Illegal return statement"; that is not a bug. Check it the way the
+  runtime parses it instead:
+  `node -e "const s=require('fs').readFileSync(process.argv[1],'utf8').replace(/^export const meta/m,'const meta');new (Object.getPrototypeOf(async function(){}).constructor)('args','agent','parallel','pipeline','phase','log','budget','workflow',s)" context/process/workflows/daily-loop.js && echo syntax-ok`
+  (it compiles the body without running it).
+- **A look at the day.** `python3 -m tools.planner.summary --date <date>`
+  with no `--label` prints one dry summary per loop that ran that day, and
+  "no loop ran" (exit 0) when none did. It never posts: `--post` needs
+  `--label`. The loop itself always passes `--label`, and there a label that
+  left no reports exits 1.
 
 ## Handing back to the human
 
-Post one message: the funnel table, spend, the KPI table (E/P per lane), what
-stopped the loop, and anything that needs a decision. Then stop.
+The Slack summary is the hand-back: accounts searched, people banked by
+persona, picks by campaign against `Share %`, emails found against failed,
+pushed, held by reason, spend, the KPI (E/P per channel), and why the loop
+stopped. Add the ledger entry for the day. Then stop.

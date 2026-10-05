@@ -1,36 +1,65 @@
-# 08 · The whole loop, run end to end (WP8)
+# 08 · The whole loop, run end to end
 
-The first time every tool runs in one chain on real accounts. Dry everywhere
-a send could happen; real where the design says the system writes anyway
-(everyone found is written to Attio). The outcome is one funnel table, stage
-by stage, every stage balanced under the law (`e2e-tests.md`), posted to
-Luka; the push to the sending provider (Smartlead, 2026-09-16; Instantly
-gets no further writes, `decisions.md` rule 12) waits for his "go".
+Every tool in one chain on 25 accounts at a time. People are found once per
+account and banked in Attio without emails; the planner picks one person per
+level per account and splits each persona across campaigns by `Share %`;
+emails are looked up for those picks only, and a failed lookup is replaced by
+the next-best person at the same account and level. Dry everywhere a send
+could happen. The push to the sending provider (Smartlead, 2026-09-16;
+Instantly gets no further writes, `decisions.md` rule 12) waits for Luka's
+"go". Every stage balances under the law (`e2e-tests.md`), and the day ends
+with one Slack summary. The personas, rules and contracts C1-C7 are in
+`context/process/15-process-upgrade-build.md`; this doc does not restate
+them. The agent's view of the same day is `09-agent-operator.md`.
 
 ## Batch rule
 
-25 accounts per batch, never more (decisions.md, 2026-09-15). A day is a loop of
-batches: run the chain on 25, dispatch on the go, read E against P per lane,
-and start the next 25 while any lane is short and Available accounts remain.
-The 150-account finder run of 2026-09-15 predates this rule; its people sit on
-the bench and are consumed 25 accounts at a time from here on.
+25 accounts per batch, never more (decisions.md, 2026-09-15). A day is a loop
+of batches: the first plan picks 25 available accounts, the batch is pinned
+to them with a cohort file, and every later step in the batch works on those
+25 only. After dispatch the KPI is read against the day's total per channel
+(the month tab's `Total` row for email, `LinkedIn total` for LinkedIn), and
+the next 25 start while any channel with P > 0 is short and available
+accounts remain. Accounts never searched are searched once, inside the batch
+that picks them; banked people are consumed one per level per account per
+cycle.
 
 ## The chain
 
+`<n>` is the batch number, `<b>` stands for `loop-<label>-b<n>`, `<k>` is the
+contact round. The workflow that runs it is
+`context/process/workflows/daily-loop.js`.
+
 | # | Step | Command | Writes | Report |
 |---|---|---|---|---|
-| 1 | Find people at 25 Available accounts (cap 25) | `python3 -m tools.finder run --accounts 25 --label wp8` | Attio only with `--apply` (people + convention + catch-all); vendors are live and billed | `tools/finder/runs/<date>-wp8.json` + `<run>-people.csv` |
-| 2 | Ingest the finder CSV | `python3 -m tools.ingest.run run <people.csv> --source finder --no-llm --label wp8 [--apply]` | people/companies in Attio, bench and slice, queue entries | `tools/ingest/runs/<date>-wp8.json` |
-| 3 | Plan the day | `python3 -m tools.planner plan --accounts 25` | nothing (dry); `--apply` sets In sequence and writes E to the sheet only after a real dispatch | `tools/planner/runs/<date>-plan.json`, `-routing.json` |
-| 4 | Research the podcast / mentorship picks | `python3 -m tools.research prepare --from <plan> --label wp8` then the Claude Code agents write the hooks, then `ingest` and `stamp` (`--apply` stamps `hook_status`) | Attio `outreach_hook`, `hook_status` | `tools/research/runs/<date>-wp8*` |
-| 5 | Routing table is sane | `python3 -m tools.ingest.campaign_reconcile` | nothing | `tools/ingest/runs/<date>-campaign-reconcile-*.json` |
-| 6 | Dispatch, dry | `python3 -m tools.ingest.dispatch execute <routing.json>` (pre-flight runs inside) | nothing | `tools/ingest/runs/<date>-dispatch-*.json` |
-| 7 | **Luka's go** | `python3 -m tools.ingest.dispatch execute <routing.json> --apply --planner-run <id>` | leads into the sending provider (Smartlead, `SENDING_PROVIDER=smartlead`), enrollments, sweep_state, sheet E column | same |
-| 8 | Activate what received leads | for every campaign in the dispatch report's `needs_activation`: the provider's activate call (Smartlead API today; the Instantly MCP path is history) or POST `/campaigns/{id}/activate`; verify status 1 | campaign status | ledger entry per activation |
+| 0 | Sweep (once per day) | `python3 -m tools.ingest.sweep_completed [--apply]` | closes finished enrollments, starts account cooldowns | its run report under `tools/ingest/runs/` |
+| 1 | Plan 25 and pin the batch | `python3 -m tools.planner plan --accounts 25 --label <b>-p1` (`--what-if-live` on dry runs only, on every plan) | nothing in Attio; the pin `tools/planner/runs/<date>-<b>-cohort.txt` | `tools/planner/runs/<date>-<b>-p1.json`, `<date>-plan.json`, `<date>-routing.json` |
+| 2 | Find never-searched accounts (≤25, 6 at a time; dry: first 5) | `python3 -m tools.finder find --account <domain> --label <b>-find-<domain-slug> --cap-usd 2` | nothing in Attio; vendors are live and billed either way | per account `tools/finder/runs/<date>-<b>-find-<domain-slug>-people.csv`, `-accounts.csv` and run report; merged into `tools/finder/runs/<date>-<b>-people.csv` and `-accounts.csv` |
+| 3 | Bank the people | `python3 -m tools.ingest.run run tools/finder/runs/<date>-<b>-people.csv --source finder --accounts-file tools/finder/runs/<date>-<b>-accounts.csv --label <b>-bank [--apply]` | people (persona, found via, level, no email) and `companies.people_found_at` | `tools/ingest/runs/<date>-<b>-bank.json` |
+| 4 | Plan again (only when step 2 ran) | `python3 -m tools.planner plan --cohort <pin> --label <b>-p2` | nothing | `tools/planner/runs/<date>-<b>-p2.json`, `<date>-<b>-p2-contact.json` |
+| 5 | Emails for picks (dry: first 5 picks, one round) | `python3 -m tools.finder contact --picks <the latest plan's contact.json> --label <b>-c<k> --cap-usd <$0.10 × picks> [--apply]` | email, `email_verification`, `contact_checked_at`; a found person joins the Campaign queue | `tools/finder/runs/<date>-<b>-c<k>-contact.json` |
+| 6 | Replace failed lookups (≤3 rounds) | re-plan `--cohort <pin> --label <b>-r1` … `-r3`, then step 5 again on that plan's `contact.json`; stops when no pick needs an email or no new person appears | as steps 4 and 5 | `tools/planner/runs/<date>-<b>-r<k>.json` and its `-contact.json`; contact reports as step 5 |
+| 7 | Final plan | `python3 -m tools.planner plan --cohort <pin> --label <b>-final [--apply]` (the last plan before dispatch, because dispatch's write-back reads `<date>-plan.json`) | dry: nothing; `--apply`: In sequence and hook stamps, E only after a real dispatch | `tools/planner/runs/<date>-<b>-final.json`, `<date>-plan.json` (copied to `<date>-<b>-picks.json`), `<date>-routing.json`, research file |
+| 8 | Openers where the copy uses `outreach_hook` | `python3 -m tools.research prepare identify --from <research.json> --label <b>`, then the Claude Code agents write and judge, then `ingest` and `stamp` (`--apply` stamps `hook_status`) | Attio `outreach_hook`, `hook_status` | `tools/research/runs/<date>-<b>/` |
+| 9 | Dispatch, dry | `python3 -m tools.ingest.dispatch execute <routing.json> --label <b>-dispatch --planner-run <final plan's run id>` (pre-flight runs inside; `--max-push <N>` on pilot runs) | nothing | `tools/ingest/runs/<date>-<b>-dispatch.json` |
+| 10 | **Luka's go** | the same command with `--apply` | leads into the sending provider (Smartlead, `SENDING_PROVIDER=smartlead`), enrollments, sweep_state, sheet E column | same |
+| 11 | Activate what received leads | for every campaign in the dispatch report's `needs_activation`: the provider's activate call (Smartlead API for email, the `unipile` provider for LinkedIn); verify the status reads `active` | campaign status | ledger entry per activation |
+| 12 | KPI | read P and E under today's date from the month tab's `Total` (email) and `LinkedIn total` rows; channels with P > 0 only | nothing | the batch's ledger entry |
+| 13 | Slack summary (once per run) | `python3 -m tools.planner.summary --date <date> --label <label> --kpi '<P and E per channel>' --stop '<why the loop stopped>' [--post]` | one message to `SLACK_ALERTS_CHANNEL` with `--post`; dry prints only | `tools/planner/runs/<date>-loop-<label>-summary.json` |
 
-Steps 1 and 2 run with `--apply` in WP8: writing found people to Attio is the
-system's normal function (rule 4 in `README.md`), not a send. Steps 3 to 6
-are dry. Step 7 only on the word "go" in the thread, recorded in the ledger.
+To look at a day by hand, `python3 -m tools.planner.summary --date <date>` (no
+`--label`) prints a dry summary for every loop that ran that day and never
+posts. How to syntax-check `daily-loop.js` (plain `node --check` cannot pass
+on a workflow script): see `09-agent-operator.md`.
+
+No run of this chain has been measured yet (2026-10-05); the funnel table
+below is the WP8 baseline of the chain before it.
+
+Steps 3, 5 and 7 write only in an approved apply run. Step 10 only on the
+word "go" in the thread, recorded in the ledger; step 11 only in the same
+approved run, and only for the campaigns that report names.
+`python3 -m tools.planner loop` still drives the pre-2026-10-05 chain (finder
+`run` refill) and is not the path for this one.
 
 ## Push, then activate
 
@@ -38,8 +67,9 @@ The sending provider refuses to activate a campaign with no leads, and any
 edit to a campaign pauses it if it's active — true on Instantly and on
 Smartlead alike. So a new campaign is a Draft until its first push;
 pre-flight flags it (`preflight:draft_needs_activation`) instead of failing
-it, dispatch lists it under `needs_activation`, and the go step activates
-exactly those campaigns after the push. Dispatch never activates anything
+it, dispatch (steps 9 and 10) lists it under `needs_activation`, and the
+activation step (11) activates exactly those campaigns after the push, in
+the same approved apply run. Dispatch never activates anything
 itself. Instantly is history from the cutover on — no write of any kind
 goes there again (`decisions.md`, rule 12); live pushes and activations run
 against Smartlead (`context/process/10-smartlead-migration.md`).
@@ -49,6 +79,10 @@ against Smartlead (`context/process/10-smartlead-migration.md`).
 - Every stage of every report balances; every stop carries a reason from
   that tool's closed list; no row is counted in two terminal buckets.
 - The funnel table below is filled from the reports, not from memory.
+- The summary report `tools/planner/runs/<date>-loop-<label>-summary.json`
+  balances, and the Slack message says the same numbers.
+- Emails were looked up only for picks: every row in a contact report is a
+  pick from that batch's plan, and nobody else's contact data was bought.
 - Vendor spend per dispatched person ≤ $0.10 soft cap (reported, not enforced).
 - Nothing was pushed, activated or deleted in the sending provider without a
   go. Instantly is history — no write of any kind goes there again
@@ -86,7 +120,7 @@ fill, route, research stages) and `tools/ingest/runs/2026-09-15-cohort-go-dry.js
 (dispatch, route, preflight, push stages). Both reports balanced at every
 stage.
 
-## Known gaps to close before or during WP8
+## Known gaps recorded at WP8 (2026-09-15)
 
 - Legacy enrollment names (`podcast-invite`, `advisor-invite`,
   `dom-owner-report`) must map to their use-case tokens wherever "already
