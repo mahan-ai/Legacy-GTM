@@ -1,0 +1,77 @@
+{
+  "tool": "schema",
+  "run_id": "schema-check-2026-10-05T16:13:34Z",
+  "started": "2026-10-05T16:13:34Z",
+  "ended": "2026-10-05T16:13:37Z",
+  "stages": [
+    {
+      "name": "attributes",
+      "arrived": 18,
+      "passed": 18,
+      "stopped": []
+    },
+    {
+      "name": "options",
+      "arrived": 31,
+      "passed": 31,
+      "stopped": []
+    }
+  ],
+  "items": {
+    "attributes": {
+      "companies.sweep_state": "present",
+      "companies.next_sweep": "present",
+      "companies.email_convention": "present",
+      "companies.catch_all": "present",
+      "companies.people_found_at": "present",
+      "companies.people_found": "present",
+      "people.slice": "present",
+      "people.bench": "present",
+      "people.sweep_no": "present",
+      "people.hook_status": "present",
+      "people.persona": "present",
+      "people.found_via": "present",
+      "people.contact_checked_at": "present",
+      "campaign_enrollments.smartlead_campaign_id": "present",
+      "campaign_enrollments.smartlead_lead_id": "present",
+      "campaign_enrollments.outcome": "present",
+      "campaign_enrollments.provider": "present",
+      "linkedin_activities.provider_event_id": "present"
+    },
+    "options": {
+      "companies.sweep_state:Available": "present",
+      "companies.sweep_state:In sequence": "present",
+      "companies.sweep_state:Engaged": "present",
+      "companies.sweep_state:Cooling": "present",
+      "companies.sweep_state:Exhausted": "present",
+      "companies.sweep_state:Blocked": "present",
+      "companies.catch_all:Yes": "present",
+      "companies.catch_all:No": "present",
+      "companies.catch_all:Unknown": "present",
+      "people.hook_status:none": "present",
+      "people.hook_status:draft": "present",
+      "people.hook_status:approved": "present",
+      "people.hook_status:rejected": "present",
+      "people.persona:C-suite": "present",
+      "people.persona:Head of leasing": "present",
+      "people.persona:Head of operations": "present",
+      "people.persona:Leasing manager": "present",
+      "people.persona:Leasing agent": "present",
+      "campaign_enrollments.outcome:Active": "present",
+      "campaign_enrollments.outcome:Completed - no reply": "present",
+      "campaign_enrollments.outcome:Replied - positive": "present",
+      "campaign_enrollments.outcome:Replied - negative": "present",
+      "campaign_enrollments.outcome:Bounced": "present",
+      "campaign_enrollments.outcome:Unsubscribed": "present",
+      "campaign_enrollments.outcome:Paused": "present",
+      "campaign_enrollments.outcome:Meeting booked": "present",
+      "campaign_enrollments.outcome:Never sent": "present",
+      "campaign_enrollments.provider:instantly": "present",
+      "campaign_enrollments.provider:smartlead": "present",
+      "campaign_enrollments.provider:unipile": "present",
+      "people.email_verification:Catch-all": "present"
+    }
+  },
+  "ok": true,
+  "balanced": true
+}

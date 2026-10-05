@@ -1,0 +1,218 @@
+{
+  "tool": "schema",
+  "run_id": "schema-apply-2026-10-05T16:12:51Z",
+  "started": "2026-10-05T16:12:51Z",
+  "ended": "2026-10-05T16:12:54Z",
+  "applied": false,
+  "stages": [
+    {
+      "name": "attributes",
+      "arrived": 18,
+      "passed": 1,
+      "stopped": [
+        {
+          "id": "companies.sweep_state",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "companies.next_sweep",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "companies.email_convention",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "companies.catch_all",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "companies.people_found_at",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "people.slice",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "people.bench",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "people.sweep_no",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "people.hook_status",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "people.persona",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "people.found_via",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "people.contact_checked_at",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "campaign_enrollments.smartlead_campaign_id",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "campaign_enrollments.smartlead_lead_id",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "campaign_enrollments.outcome",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "campaign_enrollments.provider",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "linkedin_activities.provider_event_id",
+          "reason": "schema:already_exists"
+        }
+      ]
+    },
+    {
+      "name": "options",
+      "arrived": 31,
+      "passed": 0,
+      "stopped": [
+        {
+          "id": "companies.sweep_state:Available",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "companies.sweep_state:In sequence",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "companies.sweep_state:Engaged",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "companies.sweep_state:Cooling",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "companies.sweep_state:Exhausted",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "companies.sweep_state:Blocked",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "companies.catch_all:Yes",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "companies.catch_all:No",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "companies.catch_all:Unknown",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "people.hook_status:none",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "people.hook_status:draft",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "people.hook_status:approved",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "people.hook_status:rejected",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "people.persona:C-suite",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "people.persona:Head of leasing",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "people.persona:Head of operations",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "people.persona:Leasing manager",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "people.persona:Leasing agent",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "campaign_enrollments.outcome:Active",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "campaign_enrollments.outcome:Completed - no reply",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "campaign_enrollments.outcome:Replied - positive",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "campaign_enrollments.outcome:Replied - negative",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "campaign_enrollments.outcome:Bounced",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "campaign_enrollments.outcome:Unsubscribed",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "campaign_enrollments.outcome:Paused",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "campaign_enrollments.outcome:Meeting booked",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "campaign_enrollments.outcome:Never sent",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "campaign_enrollments.provider:instantly",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "campaign_enrollments.provider:smartlead",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "campaign_enrollments.provider:unipile",
+          "reason": "schema:already_exists"
+        },
+        {
+          "id": "people.email_verification:Catch-all",
+          "reason": "schema:already_exists"
+        }
+      ]
+    }
+  ],
+  "no_changes": false,
+  "ok": true,
+  "balanced": true
+}
