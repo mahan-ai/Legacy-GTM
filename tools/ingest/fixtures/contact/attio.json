@@ -1,0 +1,825 @@
+{
+ "companies": [
+  {
+   "id": {
+    "record_id": "c-alpha"
+   },
+   "values": {
+    "name": [
+     {
+      "value": "c-alpha"
+     }
+    ],
+    "domains": [
+     {
+      "domain": "alpha.example.com"
+     }
+    ],
+    "catch_all": [
+     {
+      "option": {
+       "title": "No"
+      }
+     }
+    ],
+    "email_convention": [
+     {
+      "value": "first.last"
+     }
+    ]
+   }
+  },
+  {
+   "id": {
+    "record_id": "c-bravo"
+   },
+   "values": {
+    "name": [
+     {
+      "value": "c-bravo"
+     }
+    ],
+    "domains": [
+     {
+      "domain": "bravo.example.com"
+     }
+    ],
+    "catch_all": [
+     {
+      "option": {
+       "title": "No"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": {
+    "record_id": "c-nopattern"
+   },
+   "values": {
+    "name": [
+     {
+      "value": "c-nopattern"
+     }
+    ],
+    "domains": [
+     {
+      "domain": "nopattern.example.com"
+     }
+    ],
+    "catch_all": [
+     {
+      "option": {
+       "title": "No"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": {
+    "record_id": "c-catchy"
+   },
+   "values": {
+    "name": [
+     {
+      "value": "c-catchy"
+     }
+    ],
+    "domains": [
+     {
+      "domain": "catchy.example.com"
+     }
+    ],
+    "catch_all": [
+     {
+      "option": {
+       "title": "Yes"
+      }
+     }
+    ],
+    "email_convention": [
+     {
+      "value": "flast"
+     }
+    ]
+   }
+  },
+  {
+   "id": {
+    "record_id": "c-heldca"
+   },
+   "values": {
+    "name": [
+     {
+      "value": "c-heldca"
+     }
+    ],
+    "domains": [
+     {
+      "domain": "heldca.example.com"
+     }
+    ],
+    "catch_all": [
+     {
+      "option": {
+       "title": "Yes"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": {
+    "record_id": "c-nodomain"
+   },
+   "values": {
+    "name": [
+     {
+      "value": "c-nodomain"
+     }
+    ]
+   }
+  },
+  {
+   "id": {
+    "record_id": "c-vendorerr"
+   },
+   "values": {
+    "name": [
+     {
+      "value": "c-vendorerr"
+     }
+    ],
+    "domains": [
+     {
+      "domain": "vendorerr.example.com"
+     }
+    ],
+    "catch_all": [
+     {
+      "option": {
+       "title": "No"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": {
+    "record_id": "c-seqca"
+   },
+   "values": {
+    "name": [
+     {
+      "value": "c-seqca"
+     }
+    ],
+    "domains": [
+     {
+      "domain": "seqca.example.com"
+     }
+    ],
+    "catch_all": [
+     {
+      "option": {
+       "title": "Yes"
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "people": [
+  {
+   "id": {
+    "record_id": "p01-convention"
+   },
+   "values": {
+    "name": [
+     {
+      "first_name": "Ann",
+      "last_name": "Lee",
+      "full_name": "Ann Lee"
+     }
+    ],
+    "company": [
+     {
+      "target_object": "companies",
+      "target_record_id": "c-alpha"
+     }
+    ],
+    "email_addresses": [
+     {
+      "email_address": "ann.lee@oldmail.example.com"
+     }
+    ],
+    "email_verification": [
+     {
+      "option": {
+       "title": "Unknown"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": {
+    "record_id": "p02-convention-miss"
+   },
+   "values": {
+    "name": [
+     {
+      "first_name": "Bob",
+      "last_name": "Stone",
+      "full_name": "Bob Stone"
+     }
+    ],
+    "company": [
+     {
+      "target_object": "companies",
+      "target_record_id": "c-alpha"
+     }
+    ]
+   }
+  },
+  {
+   "id": {
+    "record_id": "p03-learned"
+   },
+   "values": {
+    "name": [
+     {
+      "first_name": "Ned",
+      "last_name": "Ford",
+      "full_name": "Ned Ford"
+     }
+    ],
+    "company": [
+     {
+      "target_object": "companies",
+      "target_record_id": "c-bravo"
+     }
+    ]
+   }
+  },
+  {
+   "id": {
+    "record_id": "p04-not-found"
+   },
+   "values": {
+    "name": [
+     {
+      "first_name": "Finn",
+      "last_name": "Hale",
+      "full_name": "Finn Hale"
+     }
+    ],
+    "company": [
+     {
+      "target_object": "companies",
+      "target_record_id": "c-nopattern"
+     }
+    ]
+   }
+  },
+  {
+   "id": {
+    "record_id": "p05-invalid"
+   },
+   "values": {
+    "name": [
+     {
+      "first_name": "Eve",
+      "last_name": "Gold",
+      "full_name": "Eve Gold"
+     }
+    ],
+    "company": [
+     {
+      "target_object": "companies",
+      "target_record_id": "c-nopattern"
+     }
+    ]
+   }
+  },
+  {
+   "id": {
+    "record_id": "p06-catch-all"
+   },
+   "values": {
+    "name": [
+     {
+      "first_name": "Gina",
+      "last_name": "Ives",
+      "full_name": "Gina Ives"
+     }
+    ],
+    "company": [
+     {
+      "target_object": "companies",
+      "target_record_id": "c-catchy"
+     }
+    ]
+   }
+  },
+  {
+   "id": {
+    "record_id": "p07-catch-all-cap"
+   },
+   "values": {
+    "name": [
+     {
+      "first_name": "Hank",
+      "last_name": "Jones",
+      "full_name": "Hank Jones"
+     }
+    ],
+    "company": [
+     {
+      "target_object": "companies",
+      "target_record_id": "c-catchy"
+     }
+    ]
+   }
+  },
+  {
+   "id": {
+    "record_id": "p08-catch-all-taken"
+   },
+   "values": {
+    "name": [
+     {
+      "first_name": "Iris",
+      "last_name": "Kent",
+      "full_name": "Iris Kent"
+     }
+    ],
+    "company": [
+     {
+      "target_object": "companies",
+      "target_record_id": "c-heldca"
+     }
+    ]
+   }
+  },
+  {
+   "id": {
+    "record_id": "p09-on-file-queued"
+   },
+   "values": {
+    "name": [
+     {
+      "first_name": "Zoe",
+      "last_name": "Park",
+      "full_name": "Zoe Park"
+     }
+    ],
+    "company": [
+     {
+      "target_object": "companies",
+      "target_record_id": "c-alpha"
+     }
+    ],
+    "email_addresses": [
+     {
+      "email_address": "zoe.park@alpha.example.com"
+     }
+    ],
+    "email_verification": [
+     {
+      "option": {
+       "title": "Verified"
+      },
+      "active_from": "2026-09-20T10:00:00.000000000Z"
+     }
+    ]
+   }
+  },
+  {
+   "id": {
+    "record_id": "p10-on-file"
+   },
+   "values": {
+    "name": [
+     {
+      "first_name": "Yan",
+      "last_name": "Cho",
+      "full_name": "Yan Cho"
+     }
+    ],
+    "company": [
+     {
+      "target_object": "companies",
+      "target_record_id": "c-alpha"
+     }
+    ],
+    "email_addresses": [
+     {
+      "email_address": "yan.cho@alpha.example.com"
+     }
+    ],
+    "email_verification": [
+     {
+      "option": {
+       "title": "Verified"
+      },
+      "active_from": "2026-09-20T10:00:00.000000000Z"
+     }
+    ]
+   }
+  },
+  {
+   "id": {
+    "record_id": "p12-no-domain"
+   },
+   "values": {
+    "name": [
+     {
+      "first_name": "Nia",
+      "last_name": "Ross",
+      "full_name": "Nia Ross"
+     }
+    ],
+    "company": [
+     {
+      "target_object": "companies",
+      "target_record_id": "c-nodomain"
+     }
+    ]
+   }
+  },
+  {
+   "id": {
+    "record_id": "p13-no-name"
+   },
+   "values": {
+    "name": [
+     {
+      "first_name": "Mo",
+      "last_name": "",
+      "full_name": "Mo"
+     }
+    ],
+    "company": [
+     {
+      "target_object": "companies",
+      "target_record_id": "c-alpha"
+     }
+    ]
+   }
+  },
+  {
+   "id": {
+    "record_id": "p14-checked-recently"
+   },
+   "values": {
+    "name": [
+     {
+      "first_name": "Rae",
+      "last_name": "Shaw",
+      "full_name": "Rae Shaw"
+     }
+    ],
+    "company": [
+     {
+      "target_object": "companies",
+      "target_record_id": "c-alpha"
+     }
+    ],
+    "contact_checked_at": [
+     {
+      "value": "2026-09-30"
+     }
+    ]
+   }
+  },
+  {
+   "id": {
+    "record_id": "p15-vendor-error"
+   },
+   "values": {
+    "name": [
+     {
+      "first_name": "Kim",
+      "last_name": "Moss",
+      "full_name": "Kim Moss"
+     }
+    ],
+    "company": [
+     {
+      "target_object": "companies",
+      "target_record_id": "c-vendorerr"
+     }
+    ]
+   }
+  },
+  {
+   "id": {
+    "record_id": "p16-unverifiable"
+   },
+   "values": {
+    "name": [
+     {
+      "first_name": "Lou",
+      "last_name": "Nash",
+      "full_name": "Lou Nash"
+     }
+    ],
+    "company": [
+     {
+      "target_object": "companies",
+      "target_record_id": "c-nopattern"
+     }
+    ]
+   }
+  },
+  {
+   "id": {
+    "record_id": "p17-email-taken"
+   },
+   "values": {
+    "name": [
+     {
+      "first_name": "Ivy",
+      "last_name": "King",
+      "full_name": "Ivy King"
+     }
+    ],
+    "company": [
+     {
+      "target_object": "companies",
+      "target_record_id": "c-nopattern"
+     }
+    ]
+   }
+  },
+  {
+   "id": {
+    "record_id": "x-bravo-known-1"
+   },
+   "values": {
+    "name": [
+     {
+      "first_name": "Kate",
+      "last_name": "Moss",
+      "full_name": "Kate Moss"
+     }
+    ],
+    "company": [
+     {
+      "target_object": "companies",
+      "target_record_id": "c-bravo"
+     }
+    ],
+    "email_addresses": [
+     {
+      "email_address": "kate.moss@bravo.example.com"
+     }
+    ],
+    "email_verification": [
+     {
+      "option": {
+       "title": "Verified"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": {
+    "record_id": "x-bravo-known-2"
+   },
+   "values": {
+    "name": [
+     {
+      "first_name": "Leo",
+      "last_name": "Grant",
+      "full_name": "Leo Grant"
+     }
+    ],
+    "company": [
+     {
+      "target_object": "companies",
+      "target_record_id": "c-bravo"
+     }
+    ],
+    "email_addresses": [
+     {
+      "email_address": "leo.grant@bravo.example.com"
+     }
+    ],
+    "email_verification": [
+     {
+      "option": {
+       "title": "Verified"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": {
+    "record_id": "x-heldca-holder"
+   },
+   "values": {
+    "name": [
+     {
+      "first_name": "Kay",
+      "last_name": "Moss",
+      "full_name": "Kay Moss"
+     }
+    ],
+    "company": [
+     {
+      "target_object": "companies",
+      "target_record_id": "c-heldca"
+     }
+    ],
+    "email_addresses": [
+     {
+      "email_address": "kay@heldca.example.com"
+     }
+    ],
+    "email_verification": [
+     {
+      "option": {
+       "title": "Catch-all"
+      }
+     }
+    ],
+    "contact_checked_at": [
+     {
+      "value": "2026-10-05"
+     }
+    ]
+   }
+  },
+  {
+   "id": {
+    "record_id": "x-email-owner"
+   },
+   "values": {
+    "name": [
+     {
+      "first_name": "Ivy",
+      "last_name": "King-Owner",
+      "full_name": "Ivy King-Owner"
+     }
+    ],
+    "email_addresses": [
+     {
+      "email_address": "ivy.king@nopattern.example.com"
+     }
+    ],
+    "email_verification": [
+     {
+      "option": {
+       "title": "Verified"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": {
+    "record_id": "p18-on-file-stale"
+   },
+   "values": {
+    "name": [
+     {
+      "first_name": "Max",
+      "last_name": "Ross",
+      "full_name": "Max Ross"
+     }
+    ],
+    "company": [
+     {
+      "target_object": "companies",
+      "target_record_id": "c-alpha"
+     }
+    ],
+    "email_addresses": [
+     {
+      "email_address": "max.ross@alpha.example.com"
+     }
+    ],
+    "email_verification": [
+     {
+      "option": {
+       "title": "Verified"
+      },
+      "active_from": "2026-08-01T10:00:00.000000000Z"
+     }
+    ]
+   }
+  },
+  {
+   "id": {
+    "record_id": "p19-catch-all-freed"
+   },
+   "values": {
+    "name": [
+     {
+      "first_name": "Pia",
+      "last_name": "Lane",
+      "full_name": "Pia Lane"
+     }
+    ],
+    "company": [
+     {
+      "target_object": "companies",
+      "target_record_id": "c-seqca"
+     }
+    ]
+   }
+  },
+  {
+   "id": {
+    "record_id": "x-seqca-old"
+   },
+   "values": {
+    "name": [
+     {
+      "first_name": "Ola",
+      "last_name": "Berg",
+      "full_name": "Ola Berg"
+     }
+    ],
+    "company": [
+     {
+      "target_object": "companies",
+      "target_record_id": "c-seqca"
+     }
+    ],
+    "email_addresses": [
+     {
+      "email_address": "ola@seqca.example.com"
+     }
+    ],
+    "email_verification": [
+     {
+      "option": {
+       "title": "Catch-all"
+      },
+      "active_from": "2026-07-20T10:00:00.000000000Z"
+     }
+    ],
+    "contact_checked_at": [
+     {
+      "value": "2026-07-20"
+     }
+    ],
+    "contact_status": [
+     {
+      "option": {
+       "title": "In sequence"
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "enrollments": [
+  {
+   "id": {
+    "record_id": "e-seqca-old"
+   },
+   "values": {
+    "company": [
+     {
+      "target_object": "companies",
+      "target_record_id": "c-seqca"
+     }
+    ],
+    "person": [
+     {
+      "target_object": "people",
+      "target_record_id": "x-seqca-old"
+     }
+    ],
+    "outcome": [
+     {
+      "option": {
+       "title": "Active"
+      }
+     }
+    ],
+    "enrolled_date": [
+     {
+      "value": "2026-07-21"
+     }
+    ],
+    "last_contacted": [
+     {
+      "value": "2026-08-04"
+     }
+    ]
+   }
+  }
+ ],
+ "queue": [
+  "p09-on-file-queued"
+ ]
+}

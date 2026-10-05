@@ -7,7 +7,7 @@ adding the code here first; an unknown code is a LedgerError, not a silent
 bucket. `ledger.py` is the enforcement; this module is the list it enforces.
 """
 
-INGEST_STAGES = ('clean', 'match', 'enrich', 'screen', 'write', 'queue')
+INGEST_STAGES = ('clean', 'match', 'enrich', 'screen', 'write', 'queue', 'stamp')
 DISPATCH_STAGES = ('dispatch', 'route', 'preflight', 'push')
 
 # Codes screen.py FLAGS a row with and queue.py STOPS it with. A
@@ -78,6 +78,15 @@ REASONS: dict[str, frozenset[str]] = {
         # than sent — see write.bench_decision and queue.add_outcome.
         'queue:bench_no_verified_email',
     }) | SCREEN_SUPPRESSION,
+    # C2 (2026-10-05): one row per account in the finder's accounts file;
+    # a pass writes companies.people_found_at = today (bank.py).
+    'stamp': frozenset({
+        'stamp:no_record_id',          # the accounts file row has no record id to stamp
+        'stamp:duplicate',             # the same record id already arrived on an earlier row
+        'stamp:no_company',            # no Attio company has this record id
+        'stamp:people_write_failed',   # a person at this account failed to write; search it again
+        'stamp:failed',                # the Attio read or the stamp write raised
+    }),
     'dispatch': frozenset({
         'dispatch:ghost_entry',
         # The person cannot be reached on their assigned channel this run,
@@ -281,6 +290,7 @@ FLAGS: dict[str, frozenset[str]] = {
     }) | SCREEN_SUPPRESSION,
     'write': frozenset(),
     'queue': frozenset(),
+    'stamp': frozenset(),
     'dispatch': frozenset(),
     'route': frozenset(),
     'preflight': frozenset({

@@ -1,0 +1,843 @@
+"""
+Tests for the contact step (C4, `tools/finder/contact.py`). No network,
+stdlib only:
+
+    python3 -m tools.finder.test_contact
+
+One committed fixture world, `tools/ingest/fixtures/contact/` (attio.json,
+vendors.json, picks.json), holds the nineteen WP-B picks P1..P19 and puts
+each in exactly one bucket. It lives under tools/ingest/ because
+tools/finder/fixtures/ belongs to another package; the same directory is
+what the acceptance command passes to `--fixtures`. The main run goes
+through the CLI (`main([... '--fixtures', d ...])`) exactly as an operator
+would. The two catch-all control runs and the edge cases build small worlds
+of their own. Write-path tests call `run_contact(apply=True, ...)`
+in-process with injected fakes only, never the `--apply` flag.
+"""
+from __future__ import annotations
+
+import json
+import os
+import tempfile
+from contextlib import contextmanager
+
+from ..ingest import report as report_mod
+from ..ingest.attio import AttioError
+from ..ingest.ledger import Ledger
+from .config import load as load_config
+from .contact import (CONTACT_STAGES, FLAGS, OUTCOMES, REASON_TO_OUTCOME, REASONS,
+                      FixtureContactApify, FixtureContactAttio, FixtureQueue, PickPerson,
+                      PicksError, fixture_transport, load_picks, main, parse_picks, run_contact,
+                      FIXTURE_VENDOR_ENV)
+from .models import Account
+
+FAILURES: list[str] = []
+TODAY = '2026-10-05'
+FIXTURE_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                           'ingest', 'fixtures', 'contact')
+
+
+def check(label: str, got, want) -> None:
+    if got != want:
+        FAILURES.append(f"{label}\n     got  {got!r}\n     want {want!r}")
+
+
+def _load(name: str):
+    with open(os.path.join(FIXTURE_DIR, name)) as f:
+        return json.load(f)
+
+
+FIXTURE_ATTIO = _load('attio.json')
+FIXTURE_VENDORS = _load('vendors.json')
+FIXTURE_PICKS = _load('picks.json')
+
+# record_id -> (outcome, reason): the WP-B fixture list, P1..P19. 'found'
+# is the outcome-stage pass (a paid lookup that ended in a sendable address).
+EXPECTED = {
+    'p01-convention': ('found_verified', 'found'),
+    'p02-convention-miss': ('found_verified', 'found'),
+    'p03-learned': ('found_verified', 'found'),
+    'p04-not-found': ('not_found', 'contact:not_found'),
+    'p05-invalid': ('invalid', 'contact:invalid'),
+    'p06-catch-all': ('found_catch_all', 'found'),
+    # P6 claims catchy's slot at pick time, so P7 never pays for a lookup.
+    'p07-catch-all-cap': ('catch_all_cap', 'contact:catch_all_taken'),
+    'p08-catch-all-taken': ('catch_all_cap', 'contact:catch_all_taken'),
+    'p09-on-file-queued': ('found_verified', 'contact:on_file'),
+    'p10-on-file': ('found_verified', 'contact:on_file'),
+    'p11-missing': ('not_found', 'contact:no_person'),
+    'p12-no-domain': ('not_found', 'contact:no_domain'),
+    'p13-no-name': ('not_found', 'contact:no_name'),
+    'p14-checked-recently': ('not_found', 'contact:checked_recently'),
+    'p15-vendor-error': ('api_error', 'contact:api_error'),
+    'p16-unverifiable': ('not_found', 'contact:unverifiable'),
+    'p17-email-taken': ('not_found', 'contact:email_taken'),
+    # Verified 65 days ago: re-verified, not reused as found.
+    'p18-on-file-stale': ('found_verified', 'found'),
+    # The account's old Catch-all says 'In sequence' but its sequence ended
+    # in August: the slot is free.
+    'p19-catch-all-freed': ('found_catch_all', 'found'),
+}
+CHECKED = {'contact_checked_at': TODAY}
+# What each pick plans to write (dry) or writes (apply). None = no write.
+EXPECTED_WRITES = {
+    'p01-convention': {'email_addresses': ['ann.lee@alpha.example.com',
+                                           'ann.lee@oldmail.example.com'],
+                       'email_verification': 'Verified', 'contact_checked_at': TODAY},
+    'p02-convention-miss': {'email_addresses': ['bstone@alpha.example.com'],
+                            'email_verification': 'Verified', 'contact_checked_at': TODAY},
+    'p03-learned': {'email_addresses': ['ned.ford@bravo.example.com'],
+                    'email_verification': 'Verified', 'contact_checked_at': TODAY},
+    'p04-not-found': CHECKED,
+    'p05-invalid': {'contact_checked_at': TODAY, 'email_verification': 'Invalid'},
+    'p06-catch-all': {'email_addresses': ['gives@catchy.example.com'],
+                      'email_verification': 'Catch-all', 'contact_checked_at': TODAY},
+    'p07-catch-all-cap': None,
+    'p08-catch-all-taken': None,
+    'p09-on-file-queued': None,
+    'p10-on-file': None,
+    'p11-missing': None,
+    'p12-no-domain': CHECKED,
+    'p13-no-name': CHECKED,
+    'p14-checked-recently': None,
+    'p15-vendor-error': None,
+    'p16-unverifiable': CHECKED,
+    'p17-email-taken': CHECKED,
+    'p18-on-file-stale': {'email_verification': 'Verified', 'contact_checked_at': TODAY},
+    'p19-catch-all-freed': {'email_addresses': ['pia@seqca.example.com'],
+                            'email_verification': 'Catch-all', 'contact_checked_at': TODAY},
+}
+# Picks that reach a paid lookup (pass the pick stage).
+LOOKED_UP = ['p01-convention', 'p02-convention-miss', 'p03-learned', 'p04-not-found',
+             'p05-invalid', 'p06-catch-all', 'p15-vendor-error', 'p16-unverifiable',
+             'p17-email-taken', 'p18-on-file-stale', 'p19-catch-all-freed']
+
+
+# --------------------------------------------------------------- helpers
+
+
+def _company(rid, domain=None, *, catch_all=None, convention=None):
+    values = {'name': [{'value': rid}]}
+    if domain:
+        values['domains'] = [{'domain': domain}]
+    if catch_all:
+        values['catch_all'] = [{'option': {'title': catch_all}}]
+    if convention:
+        values['email_convention'] = [{'value': convention}]
+    return {'id': {'record_id': rid}, 'values': values}
+
+
+def _person(rid, first, last, company=None, *, emails=(), verification=None,
+            checked=None, status=None, verified_on=None):
+    values = {'name': [{'first_name': first, 'last_name': last,
+                        'full_name': f'{first} {last}'.strip()}]}
+    if company:
+        values['company'] = [{'target_object': 'companies', 'target_record_id': company}]
+    if emails:
+        values['email_addresses'] = [{'email_address': e} for e in emails]
+    if verification:
+        values['email_verification'] = [{'option': {'title': verification}}]
+        if verified_on:
+            values['email_verification'][0]['active_from'] = f'{verified_on}T10:00:00.000000000Z'
+    if checked:
+        values['contact_checked_at'] = [{'value': checked}]
+    if status:
+        values['contact_status'] = [{'option': {'title': status}}]
+    return {'id': {'record_id': rid}, 'values': values}
+
+
+@contextmanager
+def fixture_world(attio=None, vendors=None, picks=None):
+    """A tempdir holding attio.json, vendors.json and picks.json, with every
+    report redirected into it through the `report.RUNS_DIR` seam."""
+    with tempfile.TemporaryDirectory() as d:
+        for name, data in (('attio.json', attio or FIXTURE_ATTIO),
+                           ('vendors.json', vendors or FIXTURE_VENDORS),
+                           ('picks.json', picks if picks is not None else FIXTURE_PICKS)):
+            with open(os.path.join(d, name), 'w') as f:
+                json.dump(data, f)
+        saved = report_mod.RUNS_DIR
+        report_mod.RUNS_DIR = os.path.join(d, 'runs')
+        try:
+            yield d
+        finally:
+            report_mod.RUNS_DIR = saved
+
+
+@contextmanager
+def runs_redirect():
+    with tempfile.TemporaryDirectory() as d:
+        saved = report_mod.RUNS_DIR
+        report_mod.RUNS_DIR = os.path.join(d, 'runs')
+        try:
+            yield d
+        finally:
+            report_mod.RUNS_DIR = saved
+
+
+def _only_report(d: str) -> tuple[str, dict]:
+    runs = os.path.join(d, 'runs', 'finder')
+    names = sorted(n for n in os.listdir(runs) if n.endswith('-contact.json'))
+    path = os.path.join(runs, names[-1])
+    with open(path) as f:
+        return path, json.load(f)
+
+
+def _stage(report: dict, name: str) -> dict:
+    return next(s for s in report['stages'] if s['name'] == name)
+
+
+def _rows(report: dict) -> dict:
+    return {r['record_id']: r for r in report['report']['rows']}
+
+
+def _balanced(label: str, report: dict) -> None:
+    check(f'{label}: balanced', report['balanced'], True)
+    for s in report['stages']:
+        check(f"{label}: {s['name']} arrived = passed + stopped",
+              s['arrived'], s['passed'] + len(s['stopped']))
+
+
+def _fakes(attio_data=None, vendors=None, *, dry_run=False, queue_fail=()):
+    """Injected fixture clients, plus a transport that records every vendor
+    request so a test can prove a pick cost nothing."""
+    attio_data = attio_data or FIXTURE_ATTIO
+    vendors = vendors or FIXTURE_VENDORS
+    attio = FixtureContactAttio(attio_data, dry_run=dry_run)
+    queue = FixtureQueue(attio_data.get('queue') or [], dry_run=dry_run, fail=queue_fail)
+    inner = fixture_transport(vendors)
+    sent: list[tuple[str, dict]] = []
+
+    def transport(url, headers, body):
+        sent.append((url, body))
+        return inner(url, headers, body)
+
+    return dict(attio=attio, apify=FixtureContactApify(vendors, load_config()),
+                transport=transport, vendor_env=dict(FIXTURE_VENDOR_ENV),
+                queue=queue), sent
+
+
+def _vendor_text(fakes: dict, sent: list) -> str:
+    """Everything any vendor was asked, lowercased, for 'never asked' checks."""
+    return json.dumps([c[1] for c in fakes['apify'].calls] + [b for _, b in sent]).lower()
+
+
+# ------------------------------------------------------------------ tests
+
+
+def test_vocabulary_shape():
+    check('every stage has reasons', set(REASONS), set(CONTACT_STAGES))
+    check('every stage has flags', set(FLAGS), set(CONTACT_STAGES))
+    for code, outcome in REASON_TO_OUTCOME.items():
+        check(f'{code} maps into OUTCOMES', outcome in OUTCOMES, True)
+    own = REASONS['pick'] | REASONS['outcome'] | REASONS['write'] | REASONS['queue']
+    for code in own:
+        if code in ('contact:on_file', 'contact:already_queued', 'contact:queue_failed'):
+            continue
+        check(f'{code} has an outcome', code in REASON_TO_OUTCOME, True)
+    check('outcomes are the C4 six', OUTCOMES,
+          ('found_verified', 'found_catch_all', 'not_found', 'invalid', 'catch_all_cap',
+           'api_error'))
+    Ledger('finder-contact', REASONS, FLAGS)  # constructs without a LedgerError
+
+
+def test_pick_person_ledger_id():
+    acct = Account(record_id='c', name='c', domain='c.com', linkedin=None, employee_range=None,
+                   sub_niche=[], sweep_state=None, catch_all=None, email_convention=None)
+    check('PickPerson ledgers the record id',
+          PickPerson(account=acct, first_name='A', last_name='B', record_id='rec-1').ledger_id,
+          'rec-1')
+
+
+def test_fixture_files():
+    picks = load_picks(os.path.join(FIXTURE_DIR, 'picks.json'))
+    check('fixture: nineteen picks P1..P19', [p.record_id for p in picks], list(EXPECTED))
+    check('fixture: P11 is absent from Attio',
+          'p11-missing' in {r['id']['record_id'] for r in FIXTURE_ATTIO['people']}, False)
+    check('fixture: every pick carries exactly one campaign id',
+          {len(p.campaign_ids) for p in picks}, {1})
+
+
+def test_load_picks_shapes():
+    with tempfile.TemporaryDirectory() as d:
+        listed = os.path.join(d, 'list.json')
+        with open(listed, 'w') as f:
+            json.dump([{'record_id': 'a', 'campaign_id': '9'}], f)
+        picks = load_picks(listed)
+        check('a bare list loads', [p.record_id for p in picks], ['a'])
+        check('needs_contact missing reads True', picks[0].needs_contact, True)
+        check('campaign_id becomes campaign_ids', picks[0].campaign_ids, ['9'])
+        check('ledger_id is the record id', picks[0].ledger_id, 'a')
+        wrapped = os.path.join(d, 'wrapped.json')
+        with open(wrapped, 'w') as f:
+            json.dump({'picks': [{'record_id': 'b', 'campaign_ids': ['7']}]}, f)
+        check('a {"picks": [...]} object loads', [p.record_id for p in load_picks(wrapped)], ['b'])
+    for bad, why in ((42, 'not a list/dict'), ({'nope': []}, 'dict without picks'),
+                     ([{'account_id': 'x'}], 'no record_id'),
+                     ([{'record_id': 'a'}, {'record_id': 'a'}], 'duplicate')):
+        try:
+            parse_picks(bad)
+            FAILURES.append(f'PicksError expected: {why}')
+        except PicksError:
+            pass
+    check('needs_contact "false" string', parse_picks([{'record_id': 'a',
+                                                       'needs_contact': 'false'}])[0].needs_contact,
+          False)
+
+
+def test_fixture_cli_dry_run():
+    """The acceptance shape: the committed directory, through the CLI."""
+    with runs_redirect() as d:
+        code = main(['--fixtures', FIXTURE_DIR, '--picks', os.path.join(FIXTURE_DIR, 'picks.json'),
+                     '--label', 't', '--today', TODAY])
+        check('fixture dry run exits 0', code, 0)
+        path, report = _only_report(d)
+        check('report path ends -t-contact.json', path.endswith('-t-contact.json'), True)
+        _balanced('fixture dry run', report)
+        check('report applied is False', report['applied'], False)
+        check('stages in order', [s['name'] for s in report['stages']], list(CONTACT_STAGES))
+        extra = report['report']
+        rows = _rows(report)
+        check('one row per pick, file order', [r['record_id'] for r in extra['rows']],
+              [p['record_id'] for p in FIXTURE_PICKS['picks']])
+        for rid, (outcome, reason) in EXPECTED.items():
+            check(f'{rid} outcome', rows[rid]['outcome'], outcome)
+            check(f'{rid} reason', rows[rid]['reason'], reason)
+            check(f'{rid} planned write', rows[rid]['writes'], EXPECTED_WRITES[rid])
+        for r in extra['rows']:
+            check(f"{r['record_id']} outcome is closed", r['outcome'] in OUTCOMES, True)
+        counts = extra['outcome_counts']
+        check('outcome_counts sum to the pick count', sum(counts.values()), len(EXPECTED))
+        check('every outcome reachable across the fixture', counts,
+              {'found_verified': 6, 'found_catch_all': 2, 'not_found': 7,
+               'invalid': 1, 'catch_all_cap': 2, 'api_error': 1})
+        check('replace lists every non-found pick',
+              sorted(extra['replace']),
+              sorted(rid for rid, (o, _) in EXPECTED.items() if not o.startswith('found_')))
+        check('dry run writes nothing', [r['record_id'] for r in extra['rows'] if r['written']], [])
+        check('stage counts',
+              {s['name']: (s['arrived'], s['passed']) for s in report['stages']},
+              {'pick': (19, 11), 'convention': (10, 3), 'finders': (7, 5), 'verify': (9, 5),
+               'outcome': (11, 6), 'write': (12, 12), 'queue': (8, 7)})
+        stops = {s['name']: {x['id']: x['reason'] for x in s['stopped']} for s in report['stages']}
+        check('P2: convention candidate not verified', stops['convention'].get('p02-convention-miss'),
+              'convention:not_verified')
+        check('P4/P5/P15/P16/P17/P19: no pattern at their domains',
+              sorted(i for i, r in stops['convention'].items() if r == 'convention:no_pattern'),
+              ['p04-not-found', 'p05-invalid', 'p15-vendor-error', 'p16-unverifiable',
+               'p17-email-taken', 'p19-catch-all-freed'])
+        check('P18 (re-check) skips convention and finders',
+              'p18-on-file-stale' in json.dumps([_stage(report, 'convention'),
+                                                  _stage(report, 'finders')]), False)
+        check('finders stops', stops['finders'],
+              {'p04-not-found': 'finder:not_found', 'p15-vendor-error': 'finder:vendor_error'})
+        check('verify stops', stops['verify'],
+              {'p05-invalid': 'verify:invalid', 'p06-catch-all': 'verify:catch_all',
+               'p16-unverifiable': 'verify:unknown', 'p19-catch-all-freed': 'verify:catch_all'})
+        flags = {(f['id'], f['reason']) for f in _stage(report, 'convention')['flags']}
+        check('P3: convention learned from the account', ('p03-learned', 'convention:pattern_learned')
+              in flags, True)
+        check('P6: catch-all domain skips the convention verify',
+              sorted(i for i, r in flags if r == 'convention:catch_all_domain'),
+              ['p06-catch-all'])
+        check('queue: P9 already queued',
+              [(s['id'], s['reason']) for s in _stage(report, 'queue')['stopped']],
+              [('p09-on-file-queued', 'contact:already_queued')])
+        check('queue: who passes', {rid: rows[rid]['queue'] for rid in EXPECTED if rows[rid]['queue']},
+              {'p01-convention': 'queued', 'p02-convention-miss': 'queued', 'p03-learned': 'queued',
+               'p06-catch-all': 'queued', 'p09-on-file-queued': 'already_present',
+               'p10-on-file': 'queued', 'p18-on-file-stale': 'queued',
+               'p19-catch-all-freed': 'queued'})
+        check('P7 is not queued', rows['p07-catch-all-cap']['queue'], None)
+        check('P17 is not queued', rows['p17-email-taken']['queue'], None)
+        check('pick flags: only P18 is stale (P9/P10 verified 2026-09-20)',
+              [(f['id'], f['reason'], f['detail']) for f in _stage(report, 'pick')['flags']],
+              [('p18-on-file-stale', 'contact:stale_on_file', 'Verified set 65 days ago')])
+        check('email sources', {rid: rows[rid]['email_source'] for rid in
+                                ('p01-convention', 'p02-convention-miss', 'p03-learned',
+                                 'p05-invalid', 'p06-catch-all', 'p09-on-file-queued',
+                                 'p10-on-file', 'p18-on-file-stale')},
+              {'p01-convention': 'convention', 'p02-convention-miss': 'findymail',
+               'p03-learned': 'convention', 'p05-invalid': 'anymailfinder',
+               'p06-catch-all': 'convention', 'p09-on-file-queued': 'on_file',
+               'p10-on-file': 'on_file', 'p18-on-file-stale': 'on_file'})
+        check('P7 cap detail names the slot holder', rows['p07-catch-all-cap']['detail'],
+              'held by p06-catch-all')
+        check('P8 detail names the slot holder', rows['p08-catch-all-taken']['detail'],
+              'held by x-heldca-holder')
+        check('P17 email_taken names the other record',
+              'x-email-owner' in rows['p17-email-taken']['detail'], True)
+        check('P15 detail carries the vendor stop',
+              rows['p15-vendor-error']['detail'].startswith('finder:vendor_error'), True)
+        check('P10 costs nothing', rows['p10-on-file']['cost_usd_est'], 0.0)
+        check('P18 costs one verify', rows['p18-on-file-stale']['cost_usd_est'],
+              load_config()['unit_cost_usd']['verify'])
+        check('re-check block', extra['rechecked'], {'picks': 1, 'still_sendable': 1})
+        check('on-file and skipped picks cost nothing',
+              {rid: rows[rid]['cost_usd_est'] for rid in EXPECTED if rid not in LOOKED_UP},
+              {rid: 0.0 for rid in EXPECTED if rid not in LOOKED_UP})
+        check('catch-all map: known values only, no probe needed', extra['catch_all'],
+              {'alpha.example.com': 'No', 'bravo.example.com': 'No',
+               'nopattern.example.com': 'No', 'catchy.example.com': 'Yes',
+               'vendorerr.example.com': 'No', 'seqca.example.com': 'Yes'})
+        check('no catch-all control run', extra['catch_all_control'], {})
+        check('P3: learned convention write-back recorded as skipped (dry)',
+              [(w['domain'], w['email_convention'], w['written'], w['skipped'])
+               for w in extra['attio_writes']],
+              [('bravo.example.com', 'first.last', [], ['email_convention'])])
+        check('learned convention reported', extra['conventions'].get('bravo.example.com'),
+              'first.last')
+        check('cost block', sorted(report['cost']), ['by_kind', 'found', 'total_usd', 'usd_per_found'])
+        check('cost found counts paid finds, not the re-check', report['cost']['found'], 5)
+        check('a paid find is saved as it lands',
+              any(n.endswith('-t-contact-finds.jsonl')
+                  for n in os.listdir(os.path.join(d, 'runs', 'finder'))), True)
+
+
+def test_skipped_picks_call_no_vendor():
+    """P7/P8 (slot taken), P9/P10 (on file), P11-P14: zero vendor calls."""
+    with tempfile.TemporaryDirectory() as d:
+        fakes, sent = _fakes(dry_run=True)
+        code, report = run_contact(picks=FIXTURE_PICKS['picks'], apply=False, label='t',
+                                   today=TODAY, runs_directory=d, **fakes)
+        check('injected dry exit 0', code, 0)
+        asked = _vendor_text(fakes, sent)
+        for needle, who in (('heldca.example.com', 'P8'), ('iris', 'P8'), ('jones', 'P7'),
+                            ('zoe', 'P9'),
+                            ('yan', 'P10'), ('nia', 'P12'), ('rae', 'P14'), ('shaw', 'P14')):
+            check(f'{who}: no vendor was asked about {needle}', needle in asked, False)
+        check('dry run: zero merge calls', fakes['attio'].merge_calls, [])
+        check('dry run: zero queue POSTs', fakes['queue'].posts, [])
+
+
+def test_apply_write_payloads():
+    with tempfile.TemporaryDirectory() as d:
+        fakes, _ = _fakes(dry_run=False)
+        code, report = run_contact(picks=FIXTURE_PICKS['picks'], apply=True, label='t',
+                                   today=TODAY, runs_directory=d, **fakes)
+        check('apply exit 0', code, 0)
+        _balanced('apply', report)
+        people = {rid: values for obj, rid, values in fakes['attio'].merge_calls if obj == 'people'}
+        check('P1: new address first, then the old ones; Verified; checked today',
+              people.get('p01-convention'), EXPECTED_WRITES['p01-convention'])
+        check('every person write matches the plan',
+              people, {rid: v for rid, v in EXPECTED_WRITES.items() if v is not None})
+        check('Invalid only on P5',
+              [rid for rid, v in people.items() if v.get('email_verification') == 'Invalid'],
+              ['p05-invalid'])
+        check('name is never written', any('name' in v for v in people.values()), False)
+        check('queue POSTs: found + on-file, minus the already queued',
+              fakes['queue'].posts, ['p01-convention', 'p02-convention-miss', 'p03-learned',
+                                     'p06-catch-all', 'p10-on-file', 'p18-on-file-stale',
+                                     'p19-catch-all-freed'])
+        companies = {rid: v for obj, rid, v in fakes['attio'].merge_calls if obj == 'companies'}
+        check('company facts under apply: bravo learns its convention', companies,
+              {'c-bravo': {'email_convention': 'first.last'}})
+        rows = _rows(report)
+        check('written flag on a found pick', rows['p01-convention']['written'], True)
+
+
+def test_apply_write_failure():
+    class FailingAttio(FixtureContactAttio):
+        def merge(self, obj, record_id, values):
+            if record_id == 'p01-convention':
+                raise AttioError('PUT -> 400: synthetic')
+            return super().merge(obj, record_id, values)
+
+    with tempfile.TemporaryDirectory() as d:
+        fakes, _ = _fakes(dry_run=False)
+        fakes['attio'] = FailingAttio(FIXTURE_ATTIO, dry_run=False)
+        code, report = run_contact(picks=FIXTURE_PICKS['picks'], apply=True, label='t',
+                                   today=TODAY, runs_directory=d, **fakes)
+        rows = _rows(report)
+        _balanced('write failure', report)
+        check('failed write on a find reads api_error', rows['p01-convention']['outcome'], 'api_error')
+        check('failed write reason', rows['p01-convention']['reason'], 'contact:write_failed')
+        check('a failed write is never queued', 'p01-convention' in fakes['queue'].posts, False)
+        check('write stage stop', [(s['id'], s['reason']) for s in _stage(report, 'write')['stopped']],
+              [('p01-convention', 'contact:write_failed')])
+        check('the others still queue', fakes['queue'].posts,
+              ['p02-convention-miss', 'p03-learned', 'p06-catch-all', 'p10-on-file',
+               'p18-on-file-stale', 'p19-catch-all-freed'])
+
+
+def test_queue_failure():
+    with tempfile.TemporaryDirectory() as d:
+        fakes, _ = _fakes(dry_run=False, queue_fail=('p02-convention-miss',))
+        code, report = run_contact(picks=FIXTURE_PICKS['picks'], apply=True, label='t',
+                                   today=TODAY, runs_directory=d, **fakes)
+        _balanced('queue failure', report)
+        stops = [(s['id'], s['reason'], s['detail']) for s in _stage(report, 'queue')['stopped']]
+        check('queue_failed carries last_error',
+              ('p02-convention-miss', 'contact:queue_failed', 'fixture: queue write refused') in stops,
+              True)
+        check('queue failure keeps the found outcome',
+              _rows(report)['p02-convention-miss']['outcome'], 'found_verified')
+
+
+def _probe_world(domain: str, catch_all, garbage: str) -> tuple[dict, dict, list]:
+    """One pick at a domain whose catch-all is unknown: no convention, so
+    Findymail finds the address and the control decides the grade."""
+    attio = {'companies': [_company('c-probe', domain, catch_all=catch_all)],
+             'people': [_person('p-probe', 'Amy', 'Bell', 'c-probe')], 'queue': []}
+    address = f'amy.bell@{domain}'
+    vendors = {'verify': {address: 'valid'}, 'garbage': {domain: garbage},
+               'finds': {'findymail': {f'amy bell@{domain}': address}}, 'vendor_errors': []}
+    return attio, vendors, [{'record_id': 'p-probe', 'account_id': 'c-probe',
+                             'campaign_ids': ['1'], 'needs_contact': True}]
+
+
+def test_probe_failed_run():
+    attio, vendors, picks = _probe_world('probefail.example.com', None, 'failed_run')
+    with fixture_world(attio, vendors, picks) as d:
+        code = main(['--fixtures', d, '--picks', os.path.join(d, 'picks.json'),
+                     '--label', 't', '--today', TODAY])
+        _, report = _only_report(d)
+        _balanced('probe failed', report)
+        check('probe failed: exit 0', code, 0)
+        row = _rows(report)['p-probe']
+        check('probe failed: the control reads Error', report['report']['catch_all'],
+              {'probefail.example.com': 'Error'})
+        check('probe failed: verify stop',
+              [(s['id'], s['reason']) for s in _stage(report, 'verify')['stopped']],
+              [('p-probe', 'verify:catch_all_probe_failed')])
+        check('probe failed: api_error / contact:api_error', (row['outcome'], row['reason']),
+              ('api_error', 'contact:api_error'))
+        check('probe failed: no person write', row['writes'], None)
+        check("probe failed: no catch_all written to the company ('Error' never is)",
+              report['report']['attio_writes'], [])
+
+
+def test_probe_ok_run():
+    attio, vendors, picks = _probe_world('probeok.example.com', 'Unknown', 'invalid')
+    with fixture_world(attio, vendors, picks) as d:
+        code = main(['--fixtures', d, '--picks', os.path.join(d, 'picks.json'),
+                     '--label', 't', '--today', TODAY])
+        _, report = _only_report(d)
+        _balanced('probe ok', report)
+        check('probe ok: exit 0', code, 0)
+        row = _rows(report)['p-probe']
+        check('probe ok: the control reads No', report['report']['catch_all'],
+              {'probeok.example.com': 'No'})
+        check('probe ok: found_verified', (row['outcome'], row['reason']), ('found_verified', 'found'))
+        writes = report['report']['attio_writes']
+        check("probe ok: catch_all 'No' write-back recorded (dry: skipped)",
+              [(w['domain'], w['catch_all'], 'catch_all' in w['skipped']) for w in writes],
+              [('probeok.example.com', 'No', True)])
+        check('probe ok: the control evidence is in the report',
+              list(report['report']['catch_all_control']), ['probeok.example.com'])
+    with tempfile.TemporaryDirectory() as d:
+        fakes, _ = _fakes(attio, vendors, dry_run=False)
+        run_contact(picks=picks, apply=True, label='t', today=TODAY, runs_directory=d, **fakes)
+        companies = {rid: v for obj, rid, v in fakes['attio'].merge_calls if obj == 'companies'}
+        check("probe ok under apply: catch_all 'No' written to the company",
+              companies.get('c-probe', {}).get('catch_all'), 'No')
+
+
+def test_budget_cap_zero():
+    with runs_redirect() as d:
+        code = main(['--fixtures', FIXTURE_DIR, '--picks', os.path.join(FIXTURE_DIR, 'picks.json'),
+                     '--label', 't', '--today', TODAY, '--cap-usd', '0'])
+        _, report = _only_report(d)
+        rows = _rows(report)
+        _balanced('cap 0', report)
+        check('cap 0: exit 0', code, 0)
+        check('cap 0: nothing spent', report['cost']['total_usd'], 0.0)
+        for rid in LOOKED_UP:
+            check(f'cap 0: {rid} budget_exceeded', (rows[rid]['outcome'], rows[rid]['reason']),
+                  ('api_error', 'contact:budget_exceeded'))
+            check(f'cap 0: {rid} not written', rows[rid]['writes'], None)
+        check('cap 0: on-file still found at $0', rows['p10-on-file']['outcome'], 'found_verified')
+    with tempfile.TemporaryDirectory() as d:
+        fakes, sent = _fakes(dry_run=True)
+        run_contact(picks=FIXTURE_PICKS['picks'], apply=False, label='t', cap_usd=0,
+                    today=TODAY, runs_directory=d, **fakes)
+        check('cap 0: zero verifier runs', fakes['apify'].calls, [])
+        check('cap 0: zero finder requests', sent, [])
+
+
+def _enrollment(rid, person, company, last_contacted):
+    return {'id': {'record_id': rid}, 'values': {
+        'person': [{'target_object': 'people', 'target_record_id': person}],
+        'company': [{'target_object': 'companies', 'target_record_id': company}],
+        'outcome': [{'option': {'title': 'Active'}}],
+        'last_contacted': [{'value': last_contacted}]}}
+
+
+def test_edge_world():
+    """Behaviours outside P1..P19 that the vocabulary still promises: the
+    stale needs_contact flag, the catch-all slot held only by a sequence
+    that is active by pre-flight's rule (not by a stale 'In sequence'
+    status), and one address found for two picks in one run."""
+    attio = {
+        'companies': [_company('c-a', 'a.example.com', catch_all='No', convention='first.last'),
+                      _company('c-ca', 'ca.example.com', catch_all='Yes'),
+                      _company('c-ca2', 'ca2.example.com', catch_all='Yes'),
+                      _company('c-b', 'b.example.com', catch_all='No')],
+        'people': [
+            _person('e-stale', 'Lou', 'Nash', 'c-a'),
+            _person('e-onfile-ca', 'Jon', 'Lowe', 'c-ca', emails=['jon@ca.example.com'],
+                    verification='Catch-all', verified_on='2026-09-25'),
+            _person('e-holder', 'Kay', 'Moss', 'c-ca', emails=['kay@ca.example.com'],
+                    verification='Catch-all', verified_on='2026-09-25'),
+            _person('e-onfile-ca2', 'Ben', 'Hart', 'c-ca2', emails=['ben@ca2.example.com'],
+                    verification='Catch-all', verified_on='2026-09-25'),
+            _person('e-old-seq', 'Liz', 'Pope', 'c-ca2', emails=['liz@ca2.example.com'],
+                    verification='Catch-all', verified_on='2026-07-01', status='In sequence'),
+            _person('e-twin-1', 'Al', 'Ray', 'c-b'),
+            _person('e-twin-2', 'Al', 'Raye', 'c-b'),
+        ],
+        'enrollments': [_enrollment('n-1', 'e-holder', 'c-ca', '2026-10-01'),
+                        _enrollment('n-2', 'e-old-seq', 'c-ca2', '2026-08-01')],
+        'queue': [],
+    }
+    vendors = {'verify': {'lou.nash@a.example.com': 'valid', 'al@b.example.com': 'valid'},
+               'garbage': {}, 'finds': {'findymail': {'al ray@b.example.com': 'al@b.example.com',
+                                                      'al raye@b.example.com': 'al@b.example.com'}},
+               'vendor_errors': []}
+    picks = [{'record_id': 'e-stale', 'account_id': 'c-a', 'needs_contact': False},
+             {'record_id': 'e-onfile-ca', 'account_id': 'c-ca', 'needs_contact': False},
+             {'record_id': 'e-onfile-ca2', 'account_id': 'c-ca2', 'needs_contact': False},
+             {'record_id': 'e-twin-1', 'account_id': 'c-b'},
+             {'record_id': 'e-twin-2', 'account_id': 'c-b'}]
+    with fixture_world(attio, vendors, picks) as d:
+        main(['--fixtures', d, '--picks', os.path.join(d, 'picks.json'), '--label', 't',
+              '--today', TODAY])
+        _, report = _only_report(d)
+        _balanced('edge', report)
+        rows = _rows(report)
+        check('stale needs_contact flagged and looked up',
+              ([(f['id'], f['reason']) for f in _stage(report, 'pick')['flags']],
+               rows['e-stale']['outcome']),
+              ([('e-stale', 'contact:needs_contact_stale')], 'found_verified'))
+        check('on-file Catch-all, slot held by an active enrollment: catch_all_taken, no write',
+              (rows['e-onfile-ca']['outcome'], rows['e-onfile-ca']['reason'],
+               rows['e-onfile-ca']['detail'], rows['e-onfile-ca']['writes']),
+              ('catch_all_cap', 'contact:catch_all_taken', 'held by e-holder', None))
+        check("a stale 'In sequence' status (sequence ended in August) holds no slot",
+              (rows['e-onfile-ca2']['outcome'], rows['e-onfile-ca2']['reason']),
+              ('found_catch_all', 'contact:on_file'))
+        check('first of two picks with one address keeps it',
+              rows['e-twin-1']['outcome'], 'found_verified')
+        check('the second is email_taken, naming the first',
+              (rows['e-twin-2']['reason'], 'e-twin-1' in rows['e-twin-2']['detail']),
+              ('contact:email_taken', True))
+
+
+def test_known_catch_all_one_lookup():
+    """Three lookups at a known catch_all=Yes account: only the first pays;
+    the other two stop at pick, write nothing, and no vendor hears of them."""
+    attio = {'companies': [_company('c-k', 'k.example.com', catch_all='Yes')],
+             'people': [_person('k1', 'Ada', 'Ames', 'c-k'), _person('k2', 'Bea', 'Bolt', 'c-k'),
+                        _person('k3', 'Cy', 'Cole', 'c-k')], 'queue': []}
+    vendors = {'verify': {'ada@k.example.com': 'valid', 'bea@k.example.com': 'valid',
+                          'cy@k.example.com': 'valid'},
+               'garbage': {}, 'vendor_errors': [],
+               'finds': {'findymail': {'ada ames@k.example.com': 'ada@k.example.com',
+                                       'bea bolt@k.example.com': 'bea@k.example.com',
+                                       'cy cole@k.example.com': 'cy@k.example.com'}}}
+    picks = [{'record_id': r, 'account_id': 'c-k', 'campaign_ids': ['1']} for r in ('k1', 'k2', 'k3')]
+    with tempfile.TemporaryDirectory() as d:
+        fakes, sent = _fakes(attio, vendors, dry_run=False)
+        code, report = run_contact(picks=picks, apply=True, label='t', today=TODAY,
+                                   runs_directory=d, **fakes)
+        _balanced('known catch-all', report)
+        rows = _rows(report)
+        check('known catch-all: outcomes',
+              {r: (rows[r]['outcome'], rows[r]['reason'], rows[r]['writes'] is None)
+               for r in rows},
+              {'k1': ('found_catch_all', 'found', False),
+               'k2': ('catch_all_cap', 'contact:catch_all_taken', True),
+               'k3': ('catch_all_cap', 'contact:catch_all_taken', True)})
+        asked = _vendor_text(fakes, sent)
+        check('known catch-all: no vendor asked about k2/k3',
+              ('bolt' in asked, 'cole' in asked), (False, False))
+        check('known catch-all: only k1 written',
+              [rid for _, rid, _ in fakes['attio'].merge_calls], ['k1'])
+
+
+def test_probed_catch_all_cap():
+    """An account whose catch-all is learned by this run's control: both
+    picks pay, the second address is graded Catch-all and capped, and the
+    cap writes nothing (no 30-day lockout: the lookup did not fail)."""
+    attio = {'companies': [_company('c-u', 'u.example.com')],
+             'people': [_person('u1', 'Dee', 'Dunn', 'c-u'), _person('u2', 'Eli', 'Earl', 'c-u')],
+             'queue': []}
+    vendors = {'verify': {'dee@u.example.com': 'valid', 'eli@u.example.com': 'valid'},
+               'garbage': {'u.example.com': 'valid'}, 'vendor_errors': [],
+               'finds': {'findymail': {'dee dunn@u.example.com': 'dee@u.example.com',
+                                       'eli earl@u.example.com': 'eli@u.example.com'}}}
+    picks = [{'record_id': r, 'account_id': 'c-u', 'campaign_ids': ['1']} for r in ('u1', 'u2')]
+    with fixture_world(attio, vendors, picks) as d:
+        main(['--fixtures', d, '--picks', os.path.join(d, 'picks.json'), '--label', 't',
+              '--today', TODAY])
+        _, report = _only_report(d)
+        _balanced('probed catch-all', report)
+        rows = _rows(report)
+        check('probed: the control reads Yes', report['report']['catch_all'], {'u.example.com': 'Yes'})
+        check('probed: first keeps the slot', (rows['u1']['outcome'], rows['u1']['reason']),
+              ('found_catch_all', 'found'))
+        check('probed: second is capped, writes nothing, names the holder',
+              (rows['u2']['outcome'], rows['u2']['reason'], rows['u2']['writes'],
+               rows['u2']['detail']),
+              ('catch_all_cap', 'contact:catch_all_cap', None, 'held by u1'))
+
+
+def test_stale_on_file():
+    """Sendable addresses on file older than 30 days (or undated) are
+    re-verified, never reported as found as they stand; 30 days is still
+    fresh; a stale Catch-all claims its account's slot at pick time."""
+    attio = {
+        'companies': [_company('c-s', 's.example.com', catch_all='No'),
+                      _company('c-y', 'y.example.com', catch_all='Yes')],
+        'people': [
+            _person('s-invalid', 'Fay', 'Fox', 'c-s', emails=['fay@s.example.com'],
+                    verification='Verified', verified_on='2026-08-01'),
+            _person('s-nodate', 'Gil', 'Gray', 'c-s', emails=['gil@s.example.com'],
+                    verification='Verified'),
+            _person('s-30days', 'Hal', 'Hunt', 'c-s', emails=['hal@s.example.com'],
+                    verification='Verified', verified_on='2026-09-05'),
+            _person('s-ca-stale', 'Ivy', 'Irwin', 'c-y', emails=['ivy@y.example.com'],
+                    verification='Catch-all', verified_on='2026-08-01'),
+            _person('s-ca-next', 'Joe', 'Jett', 'c-y'),
+        ],
+        'queue': [],
+    }
+    vendors = {'verify': {'fay@s.example.com': 'invalid', 'gil@s.example.com': 'valid',
+                          'ivy@y.example.com': 'valid'},
+               'garbage': {}, 'finds': {}, 'vendor_errors': []}
+    picks = [{'record_id': r, 'campaign_ids': ['1']} for r in
+             ('s-invalid', 's-nodate', 's-30days', 's-ca-stale', 's-ca-next')]
+    with tempfile.TemporaryDirectory() as d:
+        fakes, sent = _fakes(attio, vendors, dry_run=False)
+        code, report = run_contact(picks=picks, apply=True, label='t', today=TODAY,
+                                   runs_directory=d, **fakes)
+        check('stale: exit 0', code, 0)
+        _balanced('stale', report)
+        rows = _rows(report)
+        check('stale: outcomes',
+              {r: (rows[r]['outcome'], rows[r]['reason']) for r in rows},
+              {'s-invalid': ('invalid', 'contact:invalid'),
+               's-nodate': ('found_verified', 'found'),
+               's-30days': ('found_verified', 'contact:on_file'),
+               's-ca-stale': ('found_catch_all', 'found'),
+               's-ca-next': ('catch_all_cap', 'contact:catch_all_taken')})
+        check('stale: flags', [(f['id'], f['detail']) for f in _stage(report, 'pick')['flags']],
+              [('s-invalid', 'Verified set 65 days ago'), ('s-nodate', 'Verified with no date'),
+               ('s-ca-stale', 'Catch-all set 65 days ago')])
+        people = {rid: v for obj, rid, v in fakes['attio'].merge_calls if obj == 'people'}
+        check('stale: writes (the address itself is never rewritten)', people,
+              {'s-invalid': {'contact_checked_at': TODAY, 'email_verification': 'Invalid'},
+               's-nodate': {'email_verification': 'Verified', 'contact_checked_at': TODAY},
+               's-ca-stale': {'email_verification': 'Catch-all', 'contact_checked_at': TODAY}})
+        check('stale: queue', fakes['queue'].posts, ['s-nodate', 's-30days', 's-ca-stale'])
+        check('stale: one verify run, the three stale addresses only',
+              [sorted(c[1]['emails']) for c in fakes['apify'].calls],
+              [['fay@s.example.com', 'gil@s.example.com', 'ivy@y.example.com']])
+        check('stale: no finder asked', sent, [])
+
+
+def test_reverify_age_matches_preflight():
+    from ..ingest.preflight import STALE_VERIFICATION_DAYS
+    from .contact import STALE_DAYS
+    check('STALE_DAYS is pre-flight\'s limit', STALE_DAYS, STALE_VERIFICATION_DAYS)
+
+
+def test_duplicate_record_id():
+    picks = [{'record_id': 'p01-convention'}, {'record_id': 'p01-convention'}]
+    with fixture_world(picks=picks) as d:
+        code = main(['--fixtures', d, '--picks', os.path.join(d, 'picks.json'),
+                     '--label', 't', '--today', TODAY])
+        check('duplicate record_id exits 1', code, 1)
+        _, report = _only_report(d)
+        check('duplicate: report carries the error', 'duplicate' in report['report'].get('error', ''),
+              True)
+        check('duplicate: empty ledger', all(s['arrived'] == 0 for s in report['stages']), True)
+
+
+def test_apply_with_fixtures_refused():
+    with fixture_world() as d:
+        code = main(['--fixtures', d, '--picks', os.path.join(d, 'picks.json'), '--apply'])
+        check('--apply with --fixtures exits 2', code, 2)
+        check('--apply with --fixtures writes nothing', os.path.exists(os.path.join(d, 'runs')),
+              False)
+
+
+def test_needs_contact_missing():
+    picks = [{'record_id': 'p01-convention', 'account_id': 'c-alpha'}]
+    with fixture_world(picks=picks) as d:
+        main(['--fixtures', d, '--picks', os.path.join(d, 'picks.json'), '--label', 't',
+              '--today', TODAY])
+        _, report = _only_report(d)
+        row = report['report']['rows'][0]
+        check('needs_contact missing reads True', row['needs_contact_in_plan'], True)
+        check('needs_contact missing: no stale flag', _stage(report, 'pick')['flags'], [])
+        check('needs_contact missing: looked up', row['outcome'], 'found_verified')
+
+
+def test_setup_failure():
+    class BrokenAttio(FixtureContactAttio):
+        def by_ids(self, obj, ids):
+            raise AttioError('POST /objects/people/records/query -> 500')
+
+    with tempfile.TemporaryDirectory() as d:
+        fakes, _ = _fakes(dry_run=True)
+        fakes['attio'] = BrokenAttio(FIXTURE_ATTIO)
+        code, report = run_contact(picks=FIXTURE_PICKS['picks'][:3], apply=False, label='t',
+                                   today=TODAY, runs_directory=d, **fakes)
+        check('setup failure exits 1', code, 1)
+        check('setup failure: report written', any(n.endswith('-t-contact.json')
+                                                   for n in os.listdir(d)), True)
+        check('setup failure: every pick contact:setup_failed / api_error',
+              {(r['reason'], r['outcome']) for r in report['report']['rows']},
+              {('contact:setup_failed', 'api_error')})
+        check('setup failure: pick stage balances', report['balanced'], True)
+
+
+TESTS = [
+    test_vocabulary_shape,
+    test_pick_person_ledger_id,
+    test_fixture_files,
+    test_load_picks_shapes,
+    test_fixture_cli_dry_run,
+    test_skipped_picks_call_no_vendor,
+    test_apply_write_payloads,
+    test_apply_write_failure,
+    test_queue_failure,
+    test_probe_failed_run,
+    test_probe_ok_run,
+    test_budget_cap_zero,
+    test_edge_world,
+    test_known_catch_all_one_lookup,
+    test_probed_catch_all_cap,
+    test_stale_on_file,
+    test_reverify_age_matches_preflight,
+    test_duplicate_record_id,
+    test_apply_with_fixtures_refused,
+    test_needs_contact_missing,
+    test_setup_failure,
+]
+
+
+def main_tests() -> int:
+    import contextlib
+    import io
+    import traceback
+    for test in TESTS:
+        try:
+            with contextlib.redirect_stdout(io.StringIO()), \
+                    contextlib.redirect_stderr(io.StringIO()):  # ledger render + expected warnings
+                test()
+        except Exception:
+            FAILURES.append(f'{test.__name__} raised\n{traceback.format_exc()}')
+    if FAILURES:
+        print(f'{len(FAILURES)} FAILED')
+        for failure in FAILURES:
+            print(' -', failure)
+        return 1
+    print(f'test_contact: {len(TESTS)} tests passed')
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main_tests())

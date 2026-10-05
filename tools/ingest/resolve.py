@@ -9,7 +9,10 @@ drift, and the drift shows up as duplicate people nobody notices for months.
 
   1. LinkedIn URL   most reliable key on scraped leads
   2. Email          catches people already known from email campaigns
-  3. Name + domain  fuzzy — never auto-merges, always goes to review
+  3. Name + domain  fuzzy — never auto-merges, always goes to review. One
+                    exception: a name-identity row with no email (a finder
+                    persona row) matches the one person of that name at that
+                    company; it carries no other key that could conflict
 
 The order was paid for. Victor Valenzuela already existed under his email with
 no LinkedIn URL on the record; a LinkedIn-only match created a duplicate, and
@@ -61,7 +64,7 @@ def should_preload(n_rows: int) -> bool:
 @dataclass
 class Resolution:
     record: dict | None = None
-    matched_by: str | None = None       # linkedin | email | name_domain | domain
+    matched_by: str | None = None       # linkedin | email | name_company | name_domain | domain
     needs_review: bool = False
     reason: str | None = None
 
@@ -86,6 +89,9 @@ class Resolver:
         self._people_by_key: dict[str, list[dict]] | None = None
         self._name_hits: dict[str, list[dict]] = {}     # live fuzzy tier, misses included
         self._variants_tried: set[str] = set()
+        # record id -> the LinkedIn of the row that name-matched it in this
+        # batch (None when that row had none). See the name + company tier.
+        self._name_claims: dict[str, str | None] = {}
         self.preloaded = False
         self._by_id: dict[str, dict] | None = None
         self.stats: dict[str, int] = {}
@@ -204,6 +210,7 @@ class Resolver:
         email: str | None = None,
         name: str | None = None,
         company_domain: str | None = None,
+        name_match: bool = False,
     ) -> Resolution:
         # Canonical spelling first. Every LinkedIn URL sampled from Attio uses
         # it, so this is one call on the overwhelming majority of rows.
@@ -239,6 +246,41 @@ class Resolver:
         if by_email:
             self._tick("matched_email")
             return Resolution(record=by_email, matched_by="email")
+
+        # Name + company tier, for a name-identity row with no email (a
+        # persona row read off a team page). The row carries no other key
+        # that could conflict, so exactly one person of that name at that
+        # company is a confident match. Two or more is two real people.
+        #
+        # The whole batch is resolved before anything is written, so the
+        # stored record still shows no LinkedIn when a second row of the same
+        # name claims it. A second claimant whose LinkedIn differs from the
+        # first one's is a second real person: it goes to review, or pass 2
+        # would write both people onto one record.
+        if name_match and not email and name and company_domain:
+            at_company, _fallback = self._name_domain_candidates(name, company_domain)
+            if len(at_company) == 1 and self._linkedin_compatible(at_company[0], linkedin):
+                rid = Attio.record_id(at_company[0])
+                earlier = self._name_claims.get(rid)
+                if earlier and linkedin and not self._same_profile(earlier, linkedin):
+                    self._tick("review_name_domain")
+                    return Resolution(
+                        record=at_company[0],
+                        needs_review=True,
+                        matched_by="name_domain",
+                        reason=f"{rid} already name-matched in this batch to {earlier}",
+                    )
+                self._name_claims[rid] = earlier or linkedin
+                self._tick("matched_name_company")
+                return Resolution(record=at_company[0], matched_by="name_company")
+            if len(at_company) > 1:
+                self._tick("review_name_domain")
+                return Resolution(
+                    record=at_company[0],
+                    needs_review=True,
+                    matched_by="name_domain",
+                    reason=f"{len(at_company)} people named {name} at {company_domain}",
+                )
 
         # Fuzzy tier. A name plus a company domain is suggestive, not conclusive
         # — two people at one company can share a name. Surfaced for review,
@@ -329,10 +371,20 @@ class Resolver:
         return self._by_email[email]
 
     def _person_by_name_domain(self, name: str, domain: str) -> dict | None:
-        """Fuzzy tier. Preloaded, it is a dict hit on the name index. Live, it
-        is one `$contains` query per distinct name (misses cached too), then the
-        same exact-key filter in memory, so both paths see the same candidates.
-        A full read of people here would make a 10-row file pay for 38k."""
+        """Fuzzy tier: the first candidate at the company, else the
+        single-anywhere fallback."""
+        at_company, fallback = self._name_domain_candidates(name, domain)
+        return at_company[0] if at_company else fallback
+
+    def _name_domain_candidates(self, name: str, domain: str) -> tuple[list[dict], dict | None]:
+        """(every person with this exact name key linked to the company cached
+        for `domain`, the single person with this name anywhere or None).
+
+        Preloaded, it is a dict hit on the name index. Live, it is one
+        `$contains` query per distinct name (misses cached too), then the
+        same exact-key filter in memory, so both paths see the same
+        candidates. A full read of people here would make a 10-row file pay
+        for 38k."""
         key = self._name_key(name) or ""
         if self.preloaded:
             candidates = (self._people_by_key or {}).get(key, [])
@@ -344,16 +396,34 @@ class Resolver:
                 self._name_hits[key] = [r for r in found
                                         if self._name_key(Attio.value(r, "name")) == key]
             candidates = self._name_hits[key]
-        for record in candidates:
-            company = (record.get("values") or {}).get("company") or []
-            for link in company:
-                target = link.get("target_record_id")
-                cached = self._by_domain.get(domain)
-                if cached and target == Attio.record_id(cached):
-                    return record
+        cached = self._by_domain.get(domain)
+        company_id = Attio.record_id(cached) if cached else None
+        at_company = [
+            record for record in candidates
+            if company_id and any(link.get("target_record_id") == company_id
+                                  for link in (record.get("values") or {}).get("company") or [])
+        ]
         # Exactly one person with this name anywhere is a weak but usable signal;
         # more than one and we genuinely cannot tell them apart.
-        return candidates[0] if len(candidates) == 1 else None
+        fallback = candidates[0] if len(candidates) == 1 else None
+        return at_company, fallback
+
+    @staticmethod
+    def _same_profile(a: str, b: str) -> bool:
+        """`linkedin_variants` spells out the alternates of a canonical URL,
+        so either side may be the canonical one."""
+        a, b = a.strip().lower(), b.strip().lower()
+        return (a in {v.lower() for v in linkedin_variants(b)}
+                or b in {v.lower() for v in linkedin_variants(a)})
+
+    @classmethod
+    def _linkedin_compatible(cls, record: dict, linkedin: str | None) -> bool:
+        """A name match is safe unless both sides carry a LinkedIn URL and they
+        name different profiles."""
+        stored = Attio.value(record, "linkedin")
+        if not linkedin or not stored:
+            return True
+        return cls._same_profile(stored, linkedin)
 
     @staticmethod
     def _name_key(name: str | None) -> str | None:
@@ -376,6 +446,7 @@ def resolve_row(resolver: Resolver, row) -> tuple[Resolution, Resolution]:
         email=row.email,
         name=row.name,
         company_domain=row.company_domain,
+        name_match=getattr(row, "name_match", False),
     )
     row.person_record = person.record
     if person.needs_review:

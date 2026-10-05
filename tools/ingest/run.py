@@ -5,9 +5,13 @@ Ingest CLI.
     python3 -m tools.ingest.run clean    leads.csv            # Station 1 only, shows every drop
     python3 -m tools.ingest.run match    leads.csv            # Stations 1-2, read-only against Attio
     python3 -m tools.ingest.run match    leads.csv --csv out.csv
+    python3 -m tools.ingest.run run      leads.csv            # all stations, dry run
+    python3 -m tools.ingest.run run      PEOPLE.csv --source finder --accounts-file ACCOUNTS.csv
+                                         # bank the finder's persona rows and stamp
+                                         # companies.people_found_at (C2), dry run
 
-Nothing here writes to Attio. Writing arrives with Station 5 behind an explicit
-`--apply`; until then every command is safe to run against production.
+Nothing here writes to Attio unless `run --apply` is passed; every other
+command is safe to run against production.
 """
 from __future__ import annotations
 
@@ -16,8 +20,10 @@ import collections
 import csv
 import os
 import sys
+from datetime import date
 
 from .attio import Attio, AttioError
+from .bank import AccountsFileError, read_accounts_file, stamp_people_found
 from .enrich import enrich_row
 from . import llm
 from .ledger import LedgerError
@@ -188,6 +194,13 @@ def cmd_match(args) -> int:
 def cmd_run(args) -> int:
     """All six stations. Dry run unless --apply."""
     started = now_iso()
+    if args.limit and args.accounts_file:
+        # The stamp would mark every account in the file as searched while
+        # the people past row N were never banked: the planner would then
+        # never send those accounts back to the finder.
+        print("\nSTOP — --limit cannot be combined with --accounts-file: the stamp "
+              "would mark accounts whose people were cut as searched")
+        return 2
     rows, headers, mapping, coverage = _load(args.csv, args.source)
     if not _coverage_guard(mapping, coverage, headers, args.source is not None):
         return 1
@@ -197,6 +210,16 @@ def cmd_run(args) -> int:
     print(f"\n1 CLEAN    {len(rows)} rows -> {len(kept)} kept, {len(dropped)} dropped")
     for reason, n in collections.Counter(d.reason for d in dropped).most_common(5):
         print(f"             {n:6}  {reason}")
+
+    # Read before any Attio work: a malformed accounts file stops the run
+    # before a single person is written.
+    accounts = None
+    if args.accounts_file:
+        try:
+            accounts = read_accounts_file(args.accounts_file)
+        except AccountsFileError as e:
+            print(f"\nSTOP — {e}")
+            return 1
 
     try:
         attio = Attio(dry_run=not args.apply)
@@ -259,6 +282,8 @@ def cmd_run(args) -> int:
 
     # Pass 2 — screen, write, queue.
     verdicts = []
+    # Accounts where a person failed to write are not stamped (bank.py).
+    failed_domains: set[str] = set()
     for row in batch:
         # Screened before writing, so a suppressed person is still written and
         # enriched — they just aren't queued. `row` is deliberately not passed
@@ -266,6 +291,8 @@ def cmd_run(args) -> int:
         verdict = screener.screen(row.person_record, row.company_record)
         company, person = writer.write_row(row)                       # Station 5
         write_error = writer.last_error
+        if write_error and row.company_domain:
+            failed_domains.add(row.company_domain)
         # `row.person_record` on a conflicting-identity row is only the
         # candidate the resolver refused to confirm (resolve.py) — exactly
         # the record `Writer.write_person` just declined to touch (write.py).
@@ -288,6 +315,14 @@ def cmd_run(args) -> int:
         except LedgerError as e:
             ledger_error = ledger_error or e
         verdicts.append((row, verdict))
+
+    stamp = None
+    if accounts is not None:
+        try:
+            stamp = stamp_people_found(attio, accounts, led, today=date.today().isoformat(),
+                                       failed_domains=failed_domains)
+        except LedgerError as e:
+            ledger_error = ledger_error or e
 
     people = [r for r in batch if not r.is_company_only]
     matched = sum(1 for r in batch if r.person_record and not r.review_reason)
@@ -362,6 +397,15 @@ def cmd_run(args) -> int:
             for seg, n in sorted(q.by_segment.items(), key=lambda kv: -kv[1])[:6]:
                 print(f"             {n:6}  {seg}")
 
+    if stamp is not None:
+        done = stamp.get("stamped", stamp.get("would_stamp", 0))
+        verb = "stamped" if args.apply else "would stamp"
+        print(f"\n7 STAMP    {stamp['accounts']} accounts, {done} {verb} "
+              f"people_found_at = {stamp['date']}")
+        for code, n in sorted(stamp["by_reason"].items(), key=lambda kv: -kv[1]):
+            print(f"             {n:6}  {code}")
+
+    if not args.no_queue or stamp is not None:
         if not args.apply:
             print(f"\n{attio.writes_skipped} writes suppressed by dry run. "
                   f"Re-run with --apply to commit.")
@@ -382,6 +426,7 @@ def cmd_run(args) -> int:
             tool='ingest', label=args.label or os.path.basename(args.csv),
             ledger=led, started=started, ended=ended, applied=args.apply,
             cost={'model_rows_sent': tail_sent}, ledger_errors=ledger_errors,
+            extra={'stamp': stamp},
         )
         print(f"\nrun report: {path}")
     else:
@@ -389,6 +434,7 @@ def cmd_run(args) -> int:
             tool='ingest', label=args.label or os.path.basename(args.csv),
             ledger=led, started=started, ended=ended, applied=args.apply,
             cost={'model_rows_sent': tail_sent}, ledger_errors=ledger_errors,
+            extra={'stamp': stamp},
         )
 
     if not report_dict['balanced']:
@@ -448,6 +494,10 @@ def main(argv: list[str] | None = None) -> int:
             s.add_argument("--stale-days", dest="stale_days", type=int,
                            default=DEFAULT_STALE_DAYS,
                            help="an Active enrollment older than this stops blocking")
+            s.add_argument("--accounts-file", dest="accounts_file",
+                           help="the finder's accounts.csv (record_id,company_domain,"
+                                "people_found): stamp companies.people_found_at = today "
+                                "on every account in it")
             s.add_argument("--label", help="run-report label (default: the csv basename)")
             s.add_argument("--no-report", dest="no_report", action="store_true",
                            help="skip writing the run report to tools/ingest/runs/")

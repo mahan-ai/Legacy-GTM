@@ -164,7 +164,9 @@ def test_finder_mapping() -> None:
 
     mapping, coverage = choose(headers)
     check("finder sample: chosen mapping is finder", mapping.name, "finder")
-    check("finder sample: coverage >= 0.85", coverage >= 0.85, True)
+    # 14 of FINDER's 18 keys: the persona search (C2, 2026-10-05) added
+    # `persona` and `found_via`, which this older sample doesn't carry.
+    check("finder sample: coverage >= 0.75", coverage >= 0.75, True)
 
     # The guard that FINDER's column names stayed literal (snake_case only,
     # no friendly aliases like "Email"): if FINDER ever grew one, GENERIC

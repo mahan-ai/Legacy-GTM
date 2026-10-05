@@ -52,7 +52,8 @@
   state: `context/process/12-linkedin-engine-prd.md`.
 
 Turns a scraper CSV into reviewed, deduplicated, enriched Attio records. Six
-stations, specified in `docs/ingest-flow.md`. Also home to the dispatch queue
+stations, specified in `docs/ingest-flow.md`, plus a `stamp` station when a
+finder run passes its accounts file (see "The people bank" below). Also home to the dispatch queue
 (the Hive agent's tools) and webhook event ingress.
 
 Deliberately **not deployed as a service** for bulk work: the CLI runs on
@@ -65,6 +66,14 @@ python3 -m tools.ingest.run clean   leads.csv    # Station 1 only, every drop wi
 python3 -m tools.ingest.run match   leads.csv    # Stations 1-2 against Attio, read-only
 python3 -m tools.ingest.run run     leads.csv    # all six stations, DRY RUN
 python3 -m tools.ingest.run run     leads.csv --apply   # the only thing that writes
+```
+
+```bash
+# The people bank (C2): bank the finder's persona CSV, stamp every searched account
+python3 -m tools.ingest.run run PEOPLE.csv --source finder --accounts-file ACCOUNTS.csv           # DRY RUN
+python3 -m tools.ingest.run run PEOPLE.csv --source finder --accounts-file ACCOUNTS.csv --apply   # writes
+# After the planner picks: emails for picks only (C4, lives in tools/finder/contact.py)
+python3 -m tools.finder.contact --picks PATH --label L            # dry: no Attio writes, vendors still paid
 ```
 
 ```bash
@@ -96,13 +105,14 @@ Deploy: `./tools/ingest/deploy/deploy.sh` (idempotent; plain zip, no Docker).
 |---|---|---|
 | `provider.py` | — | The `SendingProvider` interface: the normalised `Campaign`/`Account`/`Event`/`Step` dataclasses, `SEND_EVENTS`, and the `provider.get(dry_run=…)` factory selecting the email provider on `SENDING_PROVIDER`. `PROVIDERS` is `instantly`, `smartlead`, `unipile`; `get(name='unipile')` builds the LinkedIn one. No network, no vendor knowledge — this is our own vocabulary |
 | `instantly.py` | — | The Instantly client, `InstantlyProvider` (`Instantly` kept as a deprecated alias); `dispatch.py` re-exports it so every existing import keeps working |
-| `sources.py` | 1 | Per-source column maps — `ample_leads`, `generic`, `finder`. Adding a source = one `Mapping` entry |
-| `normalize.py` | 1 | The 13 clean checks; DENY drops the row, MODIFY repairs it |
-| `resolve.py` | 2 | Match cascade — **one resolver, two callers** (CSV + n8n webhooks) |
+| `sources.py` | 1 | Per-source column maps — `ample_leads`, `generic`, `finder`. Adding a source = one `Mapping` entry. `finder` maps the C1 persona CSV (`persona`, `found_via`) and sets `name_identity`, so its rows may be identified by name + company domain |
+| `normalize.py` | 1 | The clean checks; DENY drops the row, MODIFY repairs it. For a `name_identity` source, a row with neither email nor LinkedIn is kept when it has a name and a company domain, and same-name rows at one domain are deduped in the batch |
+| `resolve.py` | 2 | Match cascade — **one resolver, two callers** (CSV + n8n webhooks). Adds the name + company tier, only for finder rows without an email |
 | `screen.py` | 4 | Eligibility. Suppressed people are still written and enriched |
 | `account_state.py` | 4 | Shared account state machine — Available/In sequence/Engaged/Cooling/Exhausted/Blocked, imported by `screen.py` and by `tools/planner`; pure, no network |
-| `write.py` | 5 | Company first, merge-safe, fills blanks only unless `--overwrite` |
-| `queue.py` | 6 | Campaign queue list; agent picks a campaign per *segment* |
+| `write.py` | 5 | Company first, merge-safe, fills blanks only unless `--overwrite`. Bank rows: persona set on first banking, `found_via` merged, `bench = true`, emails never touched |
+| `queue.py` | 6 | Campaign queue list. A bank row is queued only when its record already holds a Verified or Catch-all email. `Queue.enqueue(record_id)` is the public way other tools add a person |
+| `bank.py` | 7 | The `stamp` station: reads the finder's accounts file and writes `companies.people_found_at = today` for every searched account, zero-people accounts included |
 | `llm.py` | 3 | The model tail, via OpenRouter. Optional by construction |
 | `dispatch.py` | — | Drains the queue: `prepare` (segments out) / `execute` (routing in) |
 | `preflight.py` | — | Campaign + lead pre-flight, run inside `execute`; pure judges over fetched facts |
@@ -140,7 +150,7 @@ or the pytest-collectable ones with `pytest tools/ingest -q`):
 `test_fleet`, `test_fleet_order`, `test_inboxkit_export`, `test_deliverability`,
 `test_preflight`,
 `test_schema`, `test_ledger`, `test_ingest`, `test_account_state`,
-`test_dispatch_cap`.
+`test_dispatch_cap`, `test_bank`.
 
 Plus the CLIs whose own fixture suites live behind `--selftest` rather than a
 sibling `test_*.py` file: `campaign_reconcile`, `instantly_setup`, `events`,
@@ -1118,11 +1128,152 @@ this section covers only what `tools/ingest` does for the channel.
   handling until then; and
   removing the `HEYREACH_*` lines from `.env` by hand (no code reads them).
 
+## The people bank (C2, 2026-10-05)
+
+People are found once per account and kept in Attio without emails; the
+planner picks from that bank and the contact step pays for an email only
+for a pick. This package is the banking half. Spec: contract C2 in
+`context/process/15-process-upgrade-build.md`; the station walk-through is
+`context/process/03-ingest-people.md`.
+
+**Input.** The finder's C1 files: `<date>-<label>-people.csv` with exactly
+`first_name,last_name,full_name,job_title,linkedin,company_domain,company_name,persona,target_level,role_type,found_via,source_list`
+(no email columns, `linkedin` may be blank), and `<date>-<label>-accounts.csv`
+with `record_id,company_domain,people_found`, one row per account searched,
+zero-people accounts included. `--source finder` picks the mapping;
+`--accounts-file` turns on the `stamp` station, and cannot be combined with
+`--limit` (exit 2): the stamp would mark accounts whose people were cut as
+searched. The accounts file is read
+before any Attio work, and a missing `record_id` or `company_domain` header
+stops the run before anything happens.
+
+**Identity.** A persona row with neither email nor LinkedIn is no longer
+denied: it is a person identified by name + company domain. A row with no
+name, or with a name but no company domain, still drops in `clean`. Only the
+`finder` mapping has this (`Mapping.name_identity`); AMPLE/GENERIC rows keep
+the old rule.
+
+**Matching, in order.** LinkedIn URL, then email, then name + company. The
+name + company tier is a match only when exactly one person with the same
+normalised name is linked to that company and their stored LinkedIn does not
+conflict with the row's (the row has none, the record has none, or the URLs
+are spellings of the same profile). It applies ONLY to finder rows without an
+email. Two same-name people at the company, or one same-name person at a
+different company, goes to review and is never created: guessing merges two
+real people, which is worse than doing nothing.
+
+**In-batch dedupe** on name + domain, after the email/LinkedIn dedupe. Two
+rows with the same name at the same domain are one person unless both carry
+different LinkedIn URLs. The duplicate drops `clean:in_batch_duplicate`; the
+kept row inherits its LinkedIn (when it had none) and its `found_via`. Why:
+the whole batch is resolved before anything is written, so a duplicate that
+reached the resolver would be created twice.
+
+**What gets written to the person.**
+- `persona` (only a known Attio option; an unknown label is never written raw)
+  and `found_via`, merged as a comma list (`linkedin, website`) that never
+  loses an existing source, unknown tokens included.
+- `bench = true` on every bank row, forced even over a stored false.
+- The company reference, `linkedin`, `target_level`, `role_type`, `job_title`.
+- **The persona set rule:** the first time a bank-only person is banked (the
+  record has no `persona` and no email yet), `persona`, `target_level`,
+  `role_type` and `job_title` are written together, overwriting, so the labels
+  never disagree. A record that holds an email may already be queued or in a
+  sequence, and dispatch and the planner read its labels, so it stays
+  fill-blank only (persona included). After first banking, fill-blank only,
+  so a human correction survives the next find run.
+- Existing people keep their emails, verification and history: a bank row
+  carries no email, so `email_addresses` and `email_verification` are never
+  sent. Name components still go through PATCH with `full_name`.
+
+**Queueing.** A bank row joins the Campaign queue only when the matched
+record already holds a Verified or Catch-all email (`write.record_sendable`).
+Everyone else stops `queue:bench_no_verified_email` and waits in the bank for
+the planner. A bank row that went to review was never written: it stops
+`write:conflicting_identity` and then `queue:no_person_record`, not
+`queue:bench_no_verified_email`.
+
+**The `stamp` station** (`bank.py`) writes `companies.people_found_at = today`
+for every account in the accounts file. One read of the companies by id
+(allowed in a dry run), then one PUT by id per account (a no-op in a dry run).
+Zero-people accounts are stamped like any other: "searched, nobody found" is
+an answer, and the planner must not send them back to the finder. An account
+where any person write failed is NOT stamped, so it is searched again. The
+five stop codes, first match wins:
+
+| Code | Why it stops |
+|---|---|
+| `stamp:no_record_id` | the accounts row has no record id |
+| `stamp:duplicate` | the same record id appeared on an earlier row |
+| `stamp:no_company` | the record id is not a company in Attio |
+| `stamp:people_write_failed` | a person at this account failed to write; leave it unstamped so it is searched again |
+| `stamp:failed` | the Attio read or the stamp write raised |
+
+The run report carries a `stamp` block (`accounts`, `stamped` or
+`would_stamp`, `date`, `by_reason`); it is `null` on a run without
+`--accounts-file`.
+
+### Contact step (C4, lives in `tools/finder/contact.py`)
+
+The step after the planner. It reads the planner's `contact.json` picks and,
+for each pick that needs contact data, tries the company's email convention
+(learned with `convention.py` when absent), then the finder waterfall in
+`config.json` order, then the vulnv verifier with the garbage-address
+catch-all control. Every pick ends in exactly one outcome:
+
+| Outcome | What `--apply` writes to the person |
+|---|---|
+| `found_verified` | the found address first in `email_addresses` (dispatch sends to the first), `email_verification = Verified`, `contact_checked_at = today`; then added to the Campaign queue through `Queue.enqueue`. A pick whose Verified email on file was verified within 30 days (`contact:on_file`) gets no write, only the queue. One verified longer ago, or on no known date, is re-verified (flag `contact:stale_on_file`): it writes the new `email_verification` and `contact_checked_at = today`, never the address |
+| `found_catch_all` | the same with `Catch-all` |
+| `not_found` | `contact_checked_at = today` when a lookup ran and missed (also when the address belongs to another person, or the pick has no name or domain); nothing when the pick was skipped before any lookup (not a person, checked within 30 days) |
+| `invalid` | `contact_checked_at = today`, `email_verification = Invalid` |
+| `catch_all_cap` | nothing: the lookup did not fail, the slot was taken, so the person stays eligible next cycle |
+| `api_error` | nothing (vendor or Attio failure, budget cap hit, or the write failed); the lookup never finished, so the next run retries it |
+
+At most one catch-all address per account per cycle. The slot is held by a
+Catch-all person whose enrollment is active by pre-flight's own rule
+(`account_state.account_view`), or one checked today; `contact_status` is
+never read, because nothing moves it off 'In sequence' when a sequence ends
+with no reply. The slot is claimed at pick time, in file order, so a second
+pick at a known catch-all account stops `contact:catch_all_taken` before it
+pays for a lookup. Every pick that did not
+end `found_*` is listed under `replace` in the report so the planner can pick
+the next-best person at the same account and level. **A dry run still pays
+the vendors:** dry means no Attio writes and no queue POSTs, not free
+lookups. Use `--fixtures DIR` for an offline run, or `--cap-usd 0` to stop
+every paid call at the budget gate. Report:
+`tools/finder/runs/<date>-<label>-contact.json`, ledgered with its own closed
+vocabulary in `contact.py` (stages `pick -> convention -> finders -> verify
+-> outcome -> write -> queue`).
+
+### Fixtures and tests for the bank and the contact step
+
+- `fixtures/finder_persona.csv` (rows r0..r12) and
+  `fixtures/finder_persona_accounts.csv` (accounts a0..a5) put one row in
+  each bank bucket; `test_bank.py`'s `EXPECTED_ROWS` names each row's one
+  terminal bucket. The accounts file carries UUID-shaped record ids so the
+  same pair also runs against live Attio read-only (every account then
+  reads `stamp:no_company`, every person is new and benched).
+- `fixtures/contact/` (`attio.json`, `vendors.json`, `picks.json`) holds the
+  contact step's nineteen picks P1..P19, every outcome reachable. It lives
+  here because `tools/finder/fixtures/` belongs to the finder package;
+  `tools/finder/test_contact.py` reads it, and the offline acceptance run is
+  `python3 -m tools.finder.contact --picks tools/ingest/fixtures/contact/picks.json --fixtures tools/ingest/fixtures/contact --label L --today 2026-10-05`.
+  Pass `--today`: several picks are dated relative to 2026-10-05 (P8's slot
+  holder was checked that day, P14 five days before, and the on-file
+  verification dates decide fresh versus stale), so on another date
+  they land in different buckets.
+- A fixture run's `cost.total_usd` is the unit-cost estimate of the fake
+  vendor calls, not money spent; nothing leaves the process.
+
 ## The ledger and the run report
 
 The six stations plus dispatch account for every row through `ledger.py`:
 `clean` (input `csv`) `-> match -> enrich -> screen -> write -> queue`, one
-`Stage` each, `arrived = passed + stopped` enforced per stage. A stop code
+`Stage` each, `arrived = passed + stopped` enforced per stage. A run with
+`--accounts-file` adds `stamp` after `queue`: a separate stage over the
+accounts file (input `accounts`), whose rows are accounts, not people, with
+ids `acct:<file position>` (the record id travels in the detail). A stop code
 always comes from `reasons.py` — `clean:*` from `normalize.Dropped`,
 `write:*` and `queue:*` decided in `pipeline.ledger_row` from the writer's
 and queue's own outcomes. **`write` does not chain off `screen`** — a
@@ -1352,6 +1503,35 @@ partial state, and enrollment history blocks re-entry.
 
 ## Things that will bite you again
 
+- **Fixed 2026-10-05 — `Queue._already_queued` read only the first 500
+  Campaign queue entries.** A person queued past entry 500 looked absent and
+  could be posted again. It pages the entries query now, the same way
+  dispatch's sweep does.
+- **`Queue.enqueue(record_id)` is the one way another tool adds a person to
+  the Campaign queue** (the contact step uses it). It returns `queued`,
+  `already_present` or `failed` (with `queue.last_error`); a dry run reads
+  membership and never POSTs. Do not post list entries by hand from another
+  tool.
+- **`bench = true` plus an old Verified email makes pre-flight hold a
+  person.** Every bank row forces `bench = true`. A banked person whose
+  Verified email is older than 30 days is held `gate:stale_verification` at
+  pre-flight. The contact step re-verifies such a pick's stored address
+  (vulnv only, no finder) and writes the new grade and
+  `contact_checked_at`; only a pick verified within 30 days is reused as
+  `contact:on_file`.
+- **The name + company match is deliberately limited to finder rows without
+  an email.** AMPLE/GENERIC rows, and any row with an email, still go to
+  review on a name-only hit. Widening it to other sources would merge people
+  on a weaker key than they were imported with.
+- **`enrich:slice_no_outreach_track` flags every persona row.** The finder's
+  persona CSV carries no `outreach_track`, so the slice stays unset. Expected
+  noise: the slice is no longer how campaigns are chosen (the planner splits
+  by persona and `Share %`).
+- **The FINDER mapping's header coverage on the old `finder_sample.csv` is 14
+  of 18 keys** since `persona` and `found_via` joined. `test_ingest`'s
+  coverage check expects at least 0.75. A new finder column lowers it again;
+  move the threshold with a comment rather than adding friendly aliases,
+  which would let FINDER out-score GENERIC on foreign files.
 - **Fixed (WP15 cutover) — `provider._REGISTRY` now has a `"smartlead"`
   entry** (`provider.py:178-195`, wired to `_smartlead`/`SmartleadProvider`
   alongside `"instantly"`). `SENDING_PROVIDER=smartlead` no longer raises

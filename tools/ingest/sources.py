@@ -32,6 +32,10 @@ class Mapping:
     name: str
     columns: dict[str, list[str]]
     company_attrs: dict[str, list[str]] = field(default_factory=dict)
+    # A finder persona row may legitimately carry neither an email nor a
+    # LinkedIn URL (a person read off a team page). For such a source the
+    # person's identity is full name + company domain (normalize.py).
+    name_identity: bool = False
 
     def _pick(self, raw: dict, canonical: str) -> str | None:
         for candidate in self.columns.get(canonical, []):
@@ -78,6 +82,8 @@ class Mapping:
             source_list=self._pick(raw, "source_list"),
             email_convention=self._pick(raw, "email_convention"),
             catch_all=self._pick(raw, "catch_all"),
+            persona=self._pick(raw, "persona"),
+            found_via=self._pick(raw, "found_via"),
         )
         for attr, candidates in self.company_attrs.items():
             value = next(
@@ -185,8 +191,15 @@ FINDER = Mapping(
         # approach — see the WP2 review's findings 1 and 4 in schema.py,
         # which this mirrors at ingest time).
         "outreach_track": ["outreach_track"],
+        # The persona people search's own columns (C1, 2026-10-05). Same
+        # literal snake_case rule as everything above. `full_name` is NOT
+        # declared: `to_row` composes first+last, and declaring it would let
+        # FINDER match a 'Full Name' header on a foreign file.
+        "persona": ["persona"],
+        "found_via": ["found_via"],
     },
     company_attrs={},
+    name_identity=True,
 )
 
 SOURCES = {m.name: m for m in (AMPLE_LEADS, GENERIC, FINDER)}

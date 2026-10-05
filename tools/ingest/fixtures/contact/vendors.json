@@ -1,0 +1,31 @@
+{
+ "verify": {
+  "ann.lee@alpha.example.com": "valid",
+  "bob.stone@alpha.example.com": "invalid",
+  "bstone@alpha.example.com": "valid",
+  "ned.ford@bravo.example.com": "valid",
+  "egold@nopattern.example.com": "invalid",
+  "gives@catchy.example.com": "valid",
+  "hjones@catchy.example.com": "valid",
+  "lou@nopattern.example.com": "error",
+  "ivy.king@nopattern.example.com": "valid",
+  "max.ross@alpha.example.com": "valid",
+  "pia@seqca.example.com": "valid"
+ },
+ "garbage": {},
+ "finds": {
+  "findymail": {
+   "bob stone@alpha.example.com": "bstone@alpha.example.com",
+   "lou nash@nopattern.example.com": "lou@nopattern.example.com",
+   "ivy king@nopattern.example.com": "ivy.king@nopattern.example.com",
+   "pia lane@seqca.example.com": "pia@seqca.example.com"
+  },
+  "prospeo": {},
+  "anymailfinder": {
+   "eve gold@nopattern.example.com": "egold@nopattern.example.com"
+  }
+ },
+ "vendor_errors": [
+  "vendorerr.example.com"
+ ]
+}

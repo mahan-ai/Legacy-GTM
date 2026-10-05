@@ -53,6 +53,9 @@ class Queue:
         self.stats = QueueStats()
         self._list_id: str | None = None
         self._existing: set[str] | None = None
+        # Set by every `enqueue` call: None on success, the error text on
+        # 'failed', so a caller (the contact step) can ledger the reason.
+        self.last_error: str | None = None
 
     def _ensure_list(self) -> str | None:
         if self._list_id:
@@ -75,18 +78,53 @@ class Queue:
         return self._list_id
 
     def _already_queued(self) -> set[str]:
+        """Every person on the list. Paged like dispatch's sweep: reading only
+        the first 500 entries made a person queued past entry 500 look absent."""
         if self._existing is None:
             list_id = self._ensure_list()
-            if not list_id:
-                self._existing = set()
-            else:
-                entries = self.attio._request(
-                    "POST", f"/lists/{list_id}/entries/query", {"limit": 500}
+            self._existing = set()
+            offset = 0
+            while list_id:
+                page = self.attio._request(
+                    "POST", f"/lists/{list_id}/entries/query",
+                    {"limit": 500, "offset": offset},
                 )["data"]
-                self._existing = {
-                    e["parent_record_id"] for e in entries if e.get("parent_record_id")
-                }
+                self._existing.update(
+                    e["parent_record_id"] for e in page if e.get("parent_record_id"))
+                if len(page) < 500:
+                    break
+                offset += len(page)
         return self._existing
+
+    def enqueue(self, record_id: str) -> str:
+        """Put one person on the Campaign queue. Returns exactly one of
+        'queued' | 'already_present' | 'failed', and keeps `stats` and
+        `last_error` in step. The one write path for ingest and for the
+        contact step (tools/finder/contact.py), so they count alike.
+
+        Dry run reads membership but never POSTs; 'queued' then means intent.
+        """
+        self.last_error = None
+        if record_id in self._already_queued():
+            self.stats.already_present += 1
+            return "already_present"
+        if self.attio.dry_run:
+            self.stats.queued += 1
+            return "queued"
+        try:
+            list_id = self._ensure_list()
+            self.attio._request("POST", f"/lists/{list_id}/entries", {"data": {
+                "parent_record_id": record_id,
+                "parent_object": "people",
+                "entry_values": {},
+            }})
+        except Exception as e:
+            self.stats.failures.append(f"{record_id}: {e}")
+            self.last_error = str(e)[:160]
+            return "failed"
+        self._already_queued().add(record_id)
+        self.stats.queued += 1
+        return "queued"
 
     def add_outcome(self, person: dict | None, company: dict | None, verdict,
                      row=None) -> str:
@@ -108,6 +146,11 @@ class Queue:
         if not verdict.eligible:
             self.stats.suppressed += 1
             return "suppressed"
+        # A bank row held for review was never written, so there is no
+        # person to queue or bench; the ledger names it, no counter moves.
+        if (person is None and row is not None and getattr(row, "name_match", False)
+                and getattr(row, "review_reason", None)):
+            return "no_person_record"
         # Only the no-verified-email case can reach here: a row blocked by
         # the account/slice/cap rules already failed `verdict.eligible` and
         # returned 'suppressed' one line above — `bench_decision`'s other
@@ -134,24 +177,7 @@ class Queue:
 
         segment = segment_of(person, company, row)
         self.stats.by_segment[segment] = self.stats.by_segment.get(segment, 0) + 1
-
-        if self.attio.dry_run:
-            self.stats.queued += 1
-            return "queued"
-
-        list_id = self._ensure_list()
-        try:
-            self.attio._request("POST", f"/lists/{list_id}/entries", {"data": {
-                "parent_record_id": pid,
-                "parent_object": "people",
-                "entry_values": {},
-            }})
-            self._already_queued().add(pid)
-            self.stats.queued += 1
-            return "queued"
-        except Exception as e:
-            self.stats.failures.append(f"{pid}: {e}")
-            return "failed"
+        return self.enqueue(pid)
 
     def add(self, person: dict | None, company: dict | None, verdict, row=None) -> bool:
         """Queue an eligible person. Returns True if newly queued."""

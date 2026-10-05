@@ -1,44 +1,63 @@
 # 3 · Ingest people
 
 **Job:** take a CSV of people, deduplicate against the CRM, classify, screen,
-write company then person, and queue the eligible ones by segment.
+write company then person, and queue only the people who can be emailed. For
+the finder's persona CSV, this is the people bank: everyone found is written
+to Attio without an email and waits there for the planner.
 
-**State: built.** `tools/ingest/`, six stations plus the ICP gate, 20 tests,
-imported the 1,033 TAM accounts on 2026-09-02 and ran batch 4 end to end on
-2026-09-08. Spec: `../../tools/ingest/docs/ingest-flow.md`. Gotchas:
-`../../tools/ingest/CLAUDE.md`.
+**State: built.** `tools/ingest/`, the stations below plus the ICP gate. The chain
+is find once → bank → plan → contact for picks: the finder finds the people
+at an account once (`02-find-people.md`), ingest banks them and stamps the
+account as searched, the planner picks from the bank (`04-decision-layer.md`),
+and the contact step finds emails for the picks only. Spec:
+`../../tools/ingest/docs/ingest-flow.md` and contract C2 in
+`15-process-upgrade-build.md`. Gotchas: `../../tools/ingest/CLAUDE.md`.
 
 ```bash
 python3 -m tools.ingest.run inspect leads.csv          # headers + mapping, no API calls
 python3 -m tools.ingest.run run leads.csv              # all stations, dry run
 python3 -m tools.ingest.run run leads.csv --apply      # the only thing that writes
 python3 -m tools.ingest.qualify sweep --apply          # re-check the queue against icp.json
+
+# The people bank: the finder's two C1 files
+python3 -m tools.ingest.run run PEOPLE.csv --source finder --accounts-file ACCOUNTS.csv           # dry run
+python3 -m tools.ingest.run run PEOPLE.csv --source finder --accounts-file ACCOUNTS.csv --apply   # writes
+
+# After the planner: emails for picks only
+python3 -m tools.finder.contact --picks PATH --label L   # dry: no Attio writes, vendors still paid
 ```
 
-## The stations as built
+## The stations
 
-| Step | Module | What happens | Measured |
-|---|---|---|---|
-| 1. Map | `sources.py` | known source, deterministic column map; new source, a model reads the headers once, you confirm, saved forever | 100% fill on name, email, LinkedIn, domain from the Ample Leads file |
-| 2. Clean | `normalize.py`, 13 checks | Deny: missing name + email/LinkedIn, bad email, role accounts (info@), non-profile LinkedIn URLs. Modify: lowercase, strip params, split names, strip Dr./MBA, extract domain, drop Inc/LLC for matching only | 2,000 rows in, 1,995 kept. csv.Sniffer once shredded 2,000 rows into 2,374; we sniff the delimiter only |
-| 3. Match and dedupe | `resolve.py` | person: LinkedIn URL, then email, then fuzzy name + domain which never auto-merges. Company: domain, then the matched person's employer. Alternate domains learned onto the company; brand domains shared by several companies refused | 119 of 120 matched, 0 duplicates created; 245 alternate domains learned, 18 refused. Under 200 rows resolves live, above it preloads the CRM |
-| 4. Enrich | `enrich.py`, model tail optional | title to seniority, role_type and target_level by lookup table; a model only for what the table cannot answer | 1,992 of 1,995 titles by table, zero model calls |
-| 5. Screen | `screen.py` | suppress, never drop: do_not_contact, unsubscribed, bounced, in a running campaign, next_eligible in the future, active deal | indexes the ~10k enrollments that can block in 63 s |
-| 5b. ICP gate | `qualify.py` + `icp.json` | niche Property Management, size 11-50 or 51-250, target_level present; blank size passes flagged; records always written, only the queue is gated | swept 73, then 524 out-of-band entries |
-| 6. Write | `write.py` | company first, then person; fills blanks only unless `--overwrite`; name as components via PATCH | TAM import: 1,033 companies, 1,019 people, 14 held for review, zero dupes |
-| 7. Queue | `queue.py` | eligible people onto the Campaign queue list, grouped by segment key niche / sub-niche / size / seniority / role / lane | 1,023 queued from the TAM import; 10 rows end to end in 113 s |
+| Step | Module | What happens |
+|---|---|---|
+| 1. Map | `sources.py` | A known source gets a deterministic column map; a new source is mapped once by reading its headers, confirmed, and saved. The `finder` map reads the persona columns: `persona`, `found_via`, `target_level`, `role_type`, `job_title`, `linkedin`, company domain and name. No email columns |
+| 2. Clean | `normalize.py` | Deny: no name, bad email, role accounts (info@), non-profile LinkedIn URLs, and a row with nothing to identify it. A finder row with neither email nor LinkedIn is kept when it has a name and a company domain: that pair is its identity. Same-name rows at one domain are one person (unless their LinkedIn URLs differ); the duplicate drops and its LinkedIn and `found_via` move onto the kept row. Modify: lowercase, strip URL params, split names, strip Dr./MBA, extract domain, clean the persona label and the `found_via` list |
+| 3. Match | `resolve.py` | Person: LinkedIn URL, then email, then name + company. For finder rows without an email, exactly one same-name person at that company with no conflicting LinkedIn is a match; two same-name people there, or one at another company, goes to review and is never created. Every other row keeps the old rule: a name-only hit always goes to review. Company: domain, then the matched person's employer. Under 200 rows resolves live, above it preloads the CRM |
+| 4. Enrich | `enrich.py`, model tail optional | Title to seniority, role_type and target_level by lookup table; a model only for what the table cannot answer. A source's own role_type and target_level win over the table |
+| 5. Screen | `screen.py` | Suppress, never drop: do_not_contact, unsubscribed, bounced, in a running campaign, next_eligible in the future, active deal, plus the account view (blocked, engaged, cooling, exhausted) |
+| 5b. Gate | `qualify.py` + `icp.json` | Niche, size band and target_level; a blank size passes flagged. Records are always written, only the queue is gated |
+| 6. Write | `write.py` | Company first, then person; fills blanks only unless `--overwrite`; name as components via PATCH. Bank rows: the first time a person with no persona and no email is banked, persona, target_level, role_type and job_title are written together; after that, and on any record that holds an email, fill-blank only. `found_via` is merged and never loses a source. `bench = true`. People already in Attio keep their emails, verification and history |
+| 7. Queue | `queue.py` | Onto the Campaign queue only with a Verified or Catch-all email already on file. Everyone else waits in the bank (`queue:bench_no_verified_email`) for the planner and the contact step |
+| 8. Stamp | `bank.py` | With `--accounts-file` (never with `--limit`, which would stamp accounts whose people were cut): `companies.people_found_at = today` for every searched account, zero-people accounts included, so the planner never sends them back to the finder. An account where a person write failed is not stamped, so it is searched again |
 
-## Current state vs designed state
+Every station balances (`arrived = passed + stopped`) and every stop carries
+a code from `tools/ingest/reasons.py`. The run report is
+`tools/ingest/runs/<date>-<label>.json`.
 
-| Station | Built today | Designed change for the sweep process | Size |
-|---|---|---|---|
-| 1. Map | 3 source maps | one `Mapping` entry for the finder's CSV with slice and bench columns | 20 lines |
-| 2. Clean | yes | none; roster rows carry a LinkedIn URL so names without an email already pass | none |
-| 3. Match | yes | none | none |
-| 4. Enrich | yes | emit the slice: function × seniority × approach as one value | small |
-| 5. Screen | per person | add the account view: 4 active per account, distinct slices, account not engaged or cooling. Same logic as the sweep state machine, build once, use in both | the real work, ~half a day |
-| 5b. Gate | yes | none | none |
-| 6. Write | yes | three-valued email state with catch-all; learned convention onto the company; slice and bench on the person. Needs the five missing schema fields | small once fields exist |
-| 7. Queue | emailable people only are useful downstream | queue people without an email too, marked bench, so the sweep has a pool | small |
+## What happens next
 
-Ingest is about 85% of its designed state. The one new piece is the account-level screen.
+The planner picks from the bank: one person per level per account, best
+first, split across campaigns by `Share %`. Its `contact.json` lists the
+picks with no Verified or Catch-all email on file. `tools/finder/contact.py`
+finds emails for those picks only: the company's email convention, then the
+finder waterfall, then the verifier, with at most one catch-all address per
+account per cycle. A pick whose sendable email on file is over 30 days old
+is re-verified, not reused, because pre-flight holds a benched address that
+old. The catch-all slot is held only by an active enrollment or a check
+today, and is claimed before any lookup is paid. A found email is written
+and the person is queued. A
+failed lookup stamps `contact_checked_at` on the person (and `Invalid` when
+the verifier says so), and the planner replaces them with the next-best
+person at the same account and level. A later cycle pays only for the email
+lookup, never for finding people again.

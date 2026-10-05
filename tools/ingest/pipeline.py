@@ -1,5 +1,7 @@
 """
-The six stations as one callable, returning a structured report.
+The six stations as one callable, returning a structured report. With an
+accounts file (C2), a seventh: `stamp` writes companies.people_found_at
+(bank.py).
 
 The CLI renders this; the Lambda serialises it. One implementation so the two
 can't drift — the same reason Station 2 is one resolver rather than two.
@@ -15,9 +17,11 @@ can never disagree about what a code means, only about when they call it.
 from __future__ import annotations
 
 import os
+from datetime import date
 from typing import Callable
 
 from .attio import Attio
+from .bank import AccountsFileError, read_accounts_file, stamp_people_found
 from .enrich import enrich_row
 from . import llm
 from .ledger import Ledger, LedgerError
@@ -187,12 +191,20 @@ def run_pipeline(
     label: str | None = None,
     write_run_report: bool = True,
     report_dir: str | None = None,
+    accounts_file: str | None = None,
+    today: str | None = None,
 ) -> dict:
     def say(msg: str) -> None:
         if progress:
             progress(msg)
 
     started = now_iso()
+    if limit and accounts_file:
+        # Same refusal as the CLI: the stamp would mark accounts whose people
+        # fell past the limit as searched, and they would never be found.
+        return {"ok": False, "error": "limit_with_accounts_file",
+                "message": "limit cannot be combined with accounts_file: the stamp "
+                           "would mark accounts whose people were cut as searched"}
 
     rows, headers = read_csv(csv_path)
     mapping, coverage = choose(headers, source)
@@ -216,6 +228,16 @@ def run_pipeline(
     drops: dict[str, int] = {}
     for d in dropped:
         drops[d.reason] = drops.get(d.reason, 0) + 1
+
+    # The finder's accounts file (C2) is read before any Attio work, so a
+    # malformed one stops the run before a single person is written. The
+    # Lambda never passes one.
+    accounts = None
+    if accounts_file:
+        try:
+            accounts = read_accounts_file(accounts_file)
+        except AccountsFileError as e:
+            return {"ok": False, "error": "accounts_file", "message": str(e)}
 
     attio = Attio(dry_run=not apply)
     batch = kept[:limit] if limit else kept
@@ -260,6 +282,8 @@ def run_pipeline(
     # Pass 2 — screen, write, queue.
     say("screening and writing" if apply else "screening (dry run)")
     verdicts = []
+    # Accounts where a person failed to write are not stamped (bank.py).
+    failed_domains: set[str] = set()
     for row in batch:
         # KNOWN GAP: `run.py`'s CLI loop (`cmd_run`) calls `screener.screen(...)`
         # without a `row` argument. The account-state suppressions still fire
@@ -270,6 +294,8 @@ def run_pipeline(
         verdict = screener.screen(row.person_record, row.company_record, row)
         company, person = writer.write_row(row)
         write_error = writer.last_error
+        if write_error and row.company_domain:
+            failed_domains.add(row.company_domain)
         # `row.person_record` on a conflicting-identity row is only the
         # candidate the resolver refused to confirm (resolve.py) — exactly
         # the record `Writer.write_person` just declined to touch (write.py).
@@ -285,6 +311,15 @@ def run_pipeline(
                          outcome, write_error=write_error, queue_enabled=True,
                          queue_error=queue_error)
         verdicts.append((row, verdict))
+
+    stamp = None
+    if accounts is not None:
+        try:
+            stamp = stamp_people_found(attio, accounts, led,
+                                       today=today or date.today().isoformat(),
+                                       failed_domains=failed_domains)
+        except LedgerError as e:
+            ledger_errors.append(str(e))
 
     ended = now_iso()
 
@@ -397,6 +432,7 @@ def run_pipeline(
                 sorted(q.by_segment.items(), key=lambda kv: -kv[1])[:10]),
         },
         "pending_writes": attio.writes_skipped if not apply else 0,
+        "stamp": stamp or None,
     }
 
     run_label = label or batch_label or os.path.basename(csv_path)

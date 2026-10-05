@@ -20,7 +20,7 @@ from dataclasses import dataclass, field
 from datetime import date
 
 from .attio import Attio
-from .normalize import Row
+from .normalize import Row, merge_found_via
 
 COMPANIES = "companies"
 PEOPLE = "people"
@@ -34,6 +34,13 @@ PERSON_FIELDS = ("name", "email_addresses", "linkedin", "job_title", "seniority"
 # touch on each object.
 COMPANY_FIELDS += ("email_convention", "catch_all")
 PERSON_FIELDS += ("email_verification", "slice", "bench")
+# The persona people search (C2, 2026-10-05).
+PERSON_FIELDS += ("persona", "found_via")
+# One labelling, written as a set the first time a bank-only person (no
+# email on file) is banked so persona and role_type never disagree;
+# afterwards, and always on an email-bearing record, fill-blank only
+# (`_first_banking`).
+BANK_LABEL_FIELDS = ("persona", "target_level", "role_type", "job_title")
 
 # Email states that are safe to send TODAY. Two, not one: decisions.md
 # (2026-09-14) — "Catch-all domains: Send, capped at one per account per
@@ -43,6 +50,14 @@ PERSON_FIELDS += ("email_verification", "slice", "bench")
 # function; this function only answers "is this person eligible to be
 # considered for dispatch at all."
 SENDABLE_VERIFICATION = frozenset({"Verified", "Catch-all"})
+
+
+def record_sendable(record: dict | None) -> bool:
+    """The stored person has an email and a Verified or Catch-all
+    verification — the only kind the Campaign queue may hold."""
+    if not record or not (record.get("values") or {}).get("email_addresses"):
+        return False
+    return Attio.value(record, "email_verification") in SENDABLE_VERIFICATION
 
 
 def bench_decision(row) -> tuple[bool, str]:
@@ -72,10 +87,19 @@ def bench_decision(row) -> tuple[bool, str]:
     would queue nobody. Only an EXPLICIT verification outside
     `SENDABLE_VERIFICATION` — Risky, Invalid, Unknown, reported by a source
     that does verify — benches on this rule.
+
+    A bank row (a name-identity row with no email, C2) is always benched.
+    Its `why` is 'banked' when the matched record already holds a sendable
+    email, so the queue may still take it, and 'no_verified_email' otherwise,
+    so the queue refuses it. One function still decides both the flag and the
+    refusal. A bank row held for review has no confirmed record.
     """
     why = getattr(row, "bench_reason", None)
     if why:
         return True, why
+    if getattr(row, "name_match", False) and not getattr(row, "email", None):
+        record = None if getattr(row, "review_reason", None) else getattr(row, "person_record", None)
+        return (True, "banked") if record_sendable(record) else (True, "no_verified_email")
     if not getattr(row, "email", None):
         return True, "no_verified_email"
     verification = getattr(row, "email_verification", None)
@@ -102,6 +126,17 @@ class WriteStats:
 
 def _has(record: dict, slug: str) -> bool:
     return bool((record.get("values") or {}).get(slug))
+
+
+def _first_banking(row, record: dict) -> bool:
+    """The labels are written as a set, overwriting, only the first time a
+    bank-only person is banked: a persona row matched to a record with no
+    persona and no email. A record that holds an email may already be on
+    the Campaign queue or in a sequence, and dispatch segments and the
+    planner read its `job_title`, `role_type` and `target_level`, so its
+    labels stay merge-safe (fill-blank only), persona included."""
+    return (bool(getattr(row, "persona", None)) and not _has(record, "persona")
+            and not _has(record, "email_addresses"))
 
 
 class Writer:
@@ -267,6 +302,8 @@ class Writer:
             proposed["email_verification"] = row.email_verification
         if getattr(row, "slice", None):
             proposed["slice"] = row.slice
+        if getattr(row, "persona", None):
+            proposed["persona"] = row.persona
         # NEVER write bench = False. Merge-safe means we fill blanks, not
         # clear flags — taking a person OFF the bench is the planner's job
         # (WP5), and a merge-mode write that unset the flag would silently
@@ -279,6 +316,8 @@ class Writer:
                                     "target_record_id": Attio.record_id(company)}]
 
         if row.person_record is None:
+            if getattr(row, "found_via", None):
+                proposed["found_via"] = row.found_via
             created = self.attio.create(PEOPLE, proposed)
             self.stats.people_created += 1
             record = created["data"] if created else None
@@ -288,6 +327,24 @@ class Writer:
 
         record = row.person_record
         values = self._merge_fields(record, proposed)
+        if _first_banking(row, record):
+            for slug in BANK_LABEL_FIELDS:
+                if proposed.get(slug):
+                    values[slug] = proposed[slug]
+        # found_via merges rather than fills: a second source adds to the
+        # list, and nothing already on the record is dropped.
+        stored_via = Attio.value(record, "found_via")
+        merged_via = merge_found_via(stored_via, getattr(row, "found_via", None))
+        if merged_via and merged_via != (stored_via or ""):
+            values["found_via"] = merged_via
+        # `Attio.value` reads a stored False as None and `_has` sees the
+        # False entry as present, so a banked person's bench is set here.
+        # Bank rows only (name identity, no email), the same test
+        # `bench_decision` uses: a finder row that carries a verified email
+        # is not benched by this.
+        is_bank_row = getattr(row, "name_match", False) and not row.email
+        if is_bank_row and Attio.value(record, "bench") is not True:
+            values["bench"] = True
         # `email_addresses` is a multiselect and merge() replaces it wholesale.
         # Writing the one address we matched on would drop every other address
         # the person has — so never rewrite it when the record already has any,

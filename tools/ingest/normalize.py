@@ -51,6 +51,11 @@ COMPANY_SUFFIXES = {
 # dropped write is a worse failure mode than a blank field.
 EMAIL_VERIFICATION = ("Verified", "Risky", "Invalid", "Unknown", "Catch-all")
 CATCH_ALL = ("Yes", "No", "Unknown")
+# The persona people search (2026-10-05). PERSONAS are the Attio select
+# options created that day; FOUND_VIA is the closed token list of the
+# `found_via` text field, in the order a merged value is written.
+PERSONAS = ("C-suite", "Head of leasing", "Head of operations", "Leasing manager", "Leasing agent")
+FOUND_VIA = ("linkedin", "website")
 
 EMAIL_RE = re.compile(r"^[^@\s,;]+@[^@\s,;]+\.[a-z]{2,}$", re.I)
 # At least one dot and a plausible TLD. A domain is a matching key, so a
@@ -102,11 +107,19 @@ class Row:
     email_convention: str | None = None     # 'first.last', 'flast', ...
     catch_all: str | None = None            # 'Yes' | 'No' | 'Unknown'
     source_list: str | None = None
+    # The persona people search (C1/C2, 2026-10-05).
+    persona: str | None = None              # one of PERSONAS
+    found_via: str | None = None            # 'linkedin', 'website' or 'linkedin, website'
+    # True for a row from a name-identity source (sources.Mapping.name_identity):
+    # full name + company domain is enough to identify the person, so the
+    # resolver may match on it and write.py banks the row.
+    name_match: bool = False
 
     @property
     def is_company_only(self) -> bool:
         """No identifiable person — the row describes a company and nothing else."""
-        return not (self.email or self.linkedin)
+        return not (self.email or self.linkedin
+                    or (self.name_match and self.name and self.company_domain))
 
     @property
     def ledger_id(self) -> str:
@@ -238,6 +251,35 @@ def clean_catch_all(raw: str | None) -> str | None:
     return _match_option(raw, CATCH_ALL)
 
 
+def clean_persona(raw: str | None) -> str | None:
+    """An unknown label is None, never written raw: Attio drops a non-option
+    silently."""
+    return _match_option(raw, PERSONAS)
+
+
+def _found_via_tokens(raw: str | None) -> list[str]:
+    return [t.strip().lower() for t in (raw or "").split(",") if t.strip()]
+
+
+def clean_found_via(raw: str | None) -> str | None:
+    """'website,LinkedIn' -> 'linkedin, website'. Known tokens only, de-duped,
+    in FOUND_VIA order, so the same set always reads the same way."""
+    tokens = set(_found_via_tokens(raw))
+    out = [t for t in FOUND_VIA if t in tokens]
+    return ", ".join(out) or None
+
+
+def merge_found_via(existing: str | None, new: str | None) -> str | None:
+    """Union of two found_via values. Known tokens first in FOUND_VIA order,
+    then any unknown token already on the record, in its original order — a
+    source someone wrote by hand is never lost to a re-run."""
+    old = _found_via_tokens(existing)
+    tokens = set(old) | set(_found_via_tokens(new))
+    known = [t for t in FOUND_VIA if t in tokens]
+    unknown = list(dict.fromkeys(t for t in old if t not in FOUND_VIA))
+    return ", ".join(known + unknown) or None
+
+
 def clean_flag(raw) -> bool | None:
     """'true'/'t'/'yes'/'y'/'1' -> True, the false-shaped equivalents -> False,
     blank/None/anything else unrecognised -> None. Never raises — a stray
@@ -346,6 +388,10 @@ def normalize(raw_rows: list[dict], mapping) -> tuple[list[Row], list[Dropped]]:
     dropped: list[Dropped] = []
     seen_email: dict[str, int] = {}
     seen_linkedin: dict[str, int] = {}
+    # Name-identity sources only: (normalised full name, company domain) of
+    # every KEPT row, so a second row for the same person folds into the first.
+    name_rows = getattr(mapping, "name_identity", False)
+    seen_name: dict[tuple[str, str], Row] = {}
 
     for i, raw in enumerate(raw_rows):
         row = mapping.to_row(i, raw)
@@ -363,6 +409,10 @@ def normalize(raw_rows: list[dict], mapping) -> tuple[list[Row], list[Dropped]]:
             row.slice = row.slice.strip() or None
         if row.outreach_track:
             row.outreach_track = row.outreach_track.strip() or None
+        if name_rows:
+            row.persona = clean_persona(row.persona)
+            row.found_via = clean_found_via(row.found_via)
+            row.name_match = True
 
         # -- DENY: email must be well-formed if present ----------------------
         if row.email and not EMAIL_RE.match(row.email):
@@ -415,9 +465,18 @@ def normalize(raw_rows: list[dict], mapping) -> tuple[list[Row], list[Dropped]]:
 
         # -- DENY: not enough to identify anyone -----------------------------
         # A company-only row is legitimate; a row with neither a person key nor
-        # a company is not.
+        # a company is not. A name-identity source has no company-only rows:
+        # its person with no email and no LinkedIn is identified by full name
+        # + company domain, so both must be present.
         if not (row.email or row.linkedin):
-            if not (row.company_domain or row.company_name):
+            if name_rows:
+                if not row.name:
+                    dropped.append(Dropped(i, "missing_name"))
+                    continue
+                if not row.company_domain:
+                    dropped.append(Dropped(i, "no_identifiers", "name without a company domain"))
+                    continue
+            elif not (row.company_domain or row.company_name):
                 dropped.append(Dropped(i, "no_identifiers"))
                 continue
         elif not row.name:
@@ -433,6 +492,35 @@ def normalize(raw_rows: list[dict], mapping) -> tuple[list[Row], list[Dropped]]:
         if dupe_of is not None:
             dropped.append(Dropped(i, "in_batch_duplicate", f"row {dupe_of}"))
             continue
+
+        # -- DENY: same person twice by name + domain (name-identity only) -----
+        # Pass 1 resolves the whole batch before pass 2 writes, so an in-batch
+        # duplicate that reaches the resolver would be created twice. Two rows
+        # with different LinkedIn URLs are two people who share a name, and so
+        # are two rows with different emails (email is an identity). A name
+        # with no domain is not an identity, so it never folds. The row that
+        # carries an email always survives a fold, so no address is lost.
+        if name_rows and row.company_domain:
+            key = (" ".join(row.name.lower().split()), row.company_domain)
+            earlier = seen_name.get(key)
+            if earlier is not None and not (
+                    (row.linkedin and earlier.linkedin and row.linkedin != earlier.linkedin)
+                    or (row.email and earlier.email)):
+                keep, drop = (row, earlier) if row.email else (earlier, row)
+                if drop.linkedin and not keep.linkedin:
+                    keep.linkedin = drop.linkedin
+                keep.found_via = merge_found_via(keep.found_via, drop.found_via)
+                dropped.append(Dropped(drop.source_index, "in_batch_duplicate",
+                                       f"row {keep.source_index}"))
+                if drop is row:
+                    if keep.linkedin:
+                        seen_linkedin[keep.linkedin] = keep.source_index
+                    continue
+                # The email row replaces the earlier one in the batch.
+                kept.remove(earlier)
+                seen_name[key] = row
+            seen_name.setdefault(key, row)
+
         if row.email:
             seen_email[row.email] = i
         if row.linkedin:
