@@ -458,5 +458,5 @@ Luka reproduced three gaps offline against `tools/linkedin/convex/send.ts` (arou
 
 ### 2026-10-05 · Best-first order confirmed (Luka)
 
-- **C-suite:** owners, founders, CEO and president first (managing partners and principals count as owners), then COO, then CFO, then every other chief (`tools/finder/personas.json`).
+- **C-suite:** owners, founders, CEO and president first, then COO, then managing partners, principals and designated brokers, then CFO, then every other chief (`tools/finder/personas.json`).
 - **One L3 slot per account:** the head of leasing goes before the head of operations.

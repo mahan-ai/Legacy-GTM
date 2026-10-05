@@ -190,13 +190,18 @@
         "ceo",
         "chief executive",
         "president",
+        "coo",
+        "chief operating",
         "managing partner",
         "managing member",
         "principal",
-        "coo",
-        "chief operating",
+        "designated broker",
+        "managing broker",
+        "broker of record",
         "cfo",
-        "chief financial"
+        "chief financial",
+        "chief",
+        "partner"
       ]
     },
     {
@@ -412,7 +417,7 @@
     "not_target"
   ],
   "notes": {
-    "priority": "plain lowercase title fragments, best first; a title ranks at the first fragment it contains (lowercased substring test in tools/finder/persona.title_priority, which the planner's best-first pick calls), after every fragment when it contains none. Fragments, never regexes, so any reader with a substring test ranks the same. Order confirmed by Luka 2026-10-05: owners, founders, CEO and president first (managing partners and principals are owners), then COO, then CFO, then every other chief. Head of leasing takes the one L3 slot before head of operations",
+    "priority": "plain lowercase title fragments, best first; a title ranks at the first fragment it contains (lowercased substring test in tools/finder/persona.title_priority, which the planner's best-first pick calls), after every fragment when it contains none. Fragments, never regexes, so any reader with a substring test ranks the same. Order confirmed by Luka 2026-10-05: owners, founders, CEO and president first, then COO, then managing partners, principals and designated brokers, then CFO, then every other chief. Head of leasing takes the one L3 slot before head of operations",
     "company_check": "an include with check true (a bare partner, business owner, operating or regional partner) or a C-suite title with words outside check_vocabulary is C-suite only after the model confirms the company; find stops it label:unchecked when the model cannot answer",
     "model_tail_tokens": "a title that matches model_tail_tokens is never stopped by other_department_heads or not_target_patterns; it goes to the model instead (2026-10-05: an EVP and Chief Financial, Legal and Business Intelligence Officer and a Broker/Manager were real executives the rules dropped)",
     "model_tail": "supervisor, associate and coordinator-style leasing titles are not in the rules; the model decides them",
