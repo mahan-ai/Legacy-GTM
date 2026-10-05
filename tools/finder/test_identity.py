@@ -508,10 +508,11 @@ def test_find_batch() -> None:
                   stage['passed'] + len(stage['stopped']))
 
         ident = _stage(report, 'identity')
-        check('identity: all nine pass', (ident['arrived'], ident['passed'], ident['stopped']),
-              (9, 9, []))
-        check('identity flags', sorted((f['id'], f['reason'], f['detail']) for f in ident['flags']
-                                       if f['reason'] != 'identity:name_unverified'), sorted([
+        check('identity: eight pass, the unconfirmed one is binned',
+              (ident['arrived'], ident['passed'],
+               [(s['id'], s['reason']) for s in ident['stopped']]),
+              (9, 8, [('acct:realestate-elevated.com', 'identity:unverified')]))
+        check('identity flags', sorted((f['id'], f['reason'], f['detail']) for f in ident['flags']), sorted([
             ('acct:irtliving.com', 'identity:name_fix', 'Highland Ridge Apartments -> IRT Living'),
             ('acct:robbinspropertyllc.com', 'identity:name_fix',
              'The Parq at Cross Creek -> Robbins Property Associates, LLC'),
@@ -521,10 +522,16 @@ def test_find_batch() -> None:
              'Mosaic Campus Apartments -> Archway Communities'),
             ('acct:chicagoapartmentfinders.com', 'identity:linkedin_from_homepage',
              'https://www.linkedin.com/company/chicago-apartment-finders')]))
-        check('identity: unverified names flagged (beaufort is kept: its title writes the Attio '
-              'name)',
-              sorted(f['id'] for f in ident['flags'] if f['reason'] == 'identity:name_unverified'),
-              ['acct:realestate-elevated.com'])
+        check('a binned account gets no pulls (beaufort is kept: its title writes the Attio name)',
+              sorted(s['id'] for s in _stage(report, 'linkedin')['stopped'] + [
+                  {'id': f['id']} for f in _stage(report, 'linkedin')['flags']]
+                  if s['id'].startswith('pull:realestate-elevated.com')), [])
+        _hdr, acct_rows = _rows(report['report']['accounts_csv'])
+        binned_row = [r for r in acct_rows if r['company_domain'] == 'realestate-elevated.com']
+        check('the binned account is in the accounts CSV, people_found blank, for the stamp',
+              [(r['name_action'], r['people_found']) for r in binned_row], [('unverified', '')])
+        check('the report lists it under identity.binned',
+              [b['domain'] for b in report['report']['identity']['binned']], ['realestate-elevated.com'])
         check('each homepage fetched exactly once (the website reader reuses it)',
               sorted(u for u in fetched if u.endswith('/') and u.count('/') == 3),
               sorted(f'https://{d}/' for d in RECORDS))
@@ -557,11 +564,11 @@ def test_find_batch() -> None:
               ('https://www.linkedin.com/company/oneshot-old -> '
                'https://www.linkedin.com/company/oneshot-pm', ['linkedin:empty'] * 4, 1))
         check('no account repaired twice', sorted(i for i in stops if i.count(':') > 3), [])
-        no_page = ('robbinspropertyllc.com', 'archwaycommunities.org', 'beaufort.rent',
-                   'realestate-elevated.com')
+        # realestate-elevated.com is binned at identity: no pulls, no repair.
+        no_page = ('robbinspropertyllc.com', 'archwaycommunities.org', 'beaufort.rent')
         check('no page anywhere: repair_none after one Exa search',
               [flags.get((f'pull:{d}:E', 'linkedin:repair_none')) for d in no_page],
-              ['repair: exa has no company page on the domain'] * 4)
+              ['repair: exa has no company page on the domain'] * 3)
         check('irt: its pulls found someone, no repair',
               [k for k in flags if k[0].startswith('pull:irtliving.com')], [])
 
@@ -577,9 +584,10 @@ def test_find_batch() -> None:
               ('IRT Living leadership team', 'Archway Communities leadership team',
                'Artisan Properties leadership team',
                'Middleton Street Property Management LLC leadership team'))
-        check('repair spend: two reported + five estimates, charged as exa_company',
+        check('repair spend: two reported + four estimates (the binned account never reaches '
+              'repair), charged as exa_company',
               report['report']['budget']['by_kind'].get('exa_company'),
-              round(7 * CONFIG['unit_cost_usd']['exa_company'], 4))
+              round(6 * CONFIG['unit_cost_usd']['exa_company'], 4))
 
         calls: dict[str, int] = {}
         for _actor, payload in clients['apify'].calls:

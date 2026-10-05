@@ -94,7 +94,7 @@ spine of this path.
 | Stage | Stop reasons | Flags (never affect balance) |
 |---|---|---|
 | `account` | `account:no_domain` · `account:not_in_attio` · `account:bank_read_failed` | `account:duplicate_in_file` · `account:record_id_mismatch` |
-| `identity` | (none: every account passes) | `identity:name_fix` (old -> new) · `identity:name_unverified` · `identity:linkedin_from_homepage` |
+| `identity` | `identity:unverified` (binned: no pulls, no spend; Luka 2026-10-05 "just bin them") | `identity:name_fix` (old -> new) · `identity:linkedin_from_homepage` |
 | `linkedin` | `linkedin:no_company_linkedin` · `linkedin:budget_exceeded` · `linkedin:actor_failed` · `linkedin:empty` | `linkedin:capped` · `linkedin:duplicate_profile` · `linkedin:repaired` (old -> new) · `linkedin:repair_none`, both on the account's `pull:<domain>:E` row |
 | `website` | `website:model_unavailable` · `website:exa_failed` · `website:budget_exceeded` · `website:no_team_page` · `website:model_error` · `website:no_people` | `website:redirected` · `website:fetch_errors` · `website:exa_used` · `website:truncated` |
 | `extract` | `extract:no_title` · `extract:name_not_on_page` · `extract:title_not_on_page` · `extract:title_not_near_name` · `extract:incomplete_name` · `extract:duplicate` | |
@@ -261,8 +261,12 @@ larger). A pull that returns more people than expected still completes, so
   person ("Emily Kelley" in a RealEstateAgent JSON-LD on kelleyrealty.com,
   "John Smith, Broker") or a call to action ("New Listings") is never
   written; the run says so in the detail. Anything else is `keep` or
-  `unverified` (listed in the report's `identity.name_unverified` for a
-  human). Short brands ("3L Living", "3l" is under 3 characters) land
+  `unverified`, and an unverified account is BINNED (Luka, 2026-10-05:
+  "if couldn't be confirmed automatically just bin them"): it stops
+  `identity:unverified` before any pull, is listed in the report's
+  `identity.binned`, and goes to the accounts CSV with `people_found` blank
+  so the ingest stamp sets `companies.icp_status = Unreachable`; the
+  planner never picks it again (`accounts:unreachable`). Short brands ("3L Living", "3l" is under 3 characters) land
   there by design; jkrsi.com and myapartmenthome.com are kept because
   their homepages write the Attio name.
 - **Some homepages refuse the fetch (403):** robbinspropertyllc.com and

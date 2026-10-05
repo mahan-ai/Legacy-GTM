@@ -467,3 +467,9 @@ Luka reproduced three gaps offline against `tools/linkedin/convex/send.ts` (arou
 - **Mark:** company field `people_found` (number), written by the ingest stamp from the finder's count. 0 = nobody found; the planner stops the account `accounts:nobody_found` before anything else. Clear `people_found` and `people_found_at` to search it again.
 - **Proof run:** 6 of 50 came back empty. 3 were bad account data, fixed and re-searched ($0.17 + ~$0.06): Artisan Properties had another firm's LinkedIn page (now `artisan-properties`), Archway Communities was named "Mosaic Campus Apartments" in Attio, CCL Management had CCI Management's (Maryland) LinkedIn page (cleared; its staff are on `/contact-us/`). 8 people banked. 3 are genuinely empty and marked 0: Excel Residential, Alliance Management, Bokari.
 - **Team-page paths:** `/meet-our-team`, `/meet-the-team`, `/staff`, `/our-staff`, `/contact-us`, `/contact` added (free fetches).
+
+### 2026-10-05 · Accounts whose identity can't be confirmed are binned (Luka)
+
+- **Rule:** "if couldn't be confirmed automatically just bin them. mark them as uncontactable so we dont run the account again."
+- **Mark:** `companies.icp_status = Unreachable` (an existing option). The finder stops such an account before any paid search; the bank writes the mark; the planner never picks it.
+- **Cost of the rule on the 50 proof accounts:** 5 binned (10%), including robbinspropertyllc.com (31 people found; its site blocks our fetcher) and aglivingapts.com (name right, but the automatic check can't confirm a 2-letter brand). Picks fall from 96 to 88. Reversible by setting `icp_status` back to In ICP.

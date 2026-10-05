@@ -298,6 +298,8 @@ FLAGS: dict[str, frozenset[str]] = {
         'stamp:linkedin_fixed',   # companies.linkedin set to the page the finder found
         'stamp:name_stale',       # not written: Attio's name changed after the finder read it
         'stamp:linkedin_stale',   # not written: Attio's LinkedIn changed after the finder read it
+        'stamp:binned',           # identity unverified: icp_status set to Unreachable, never picked again
+        'stamp:binned_stale',     # not binned: Attio's name changed after the finder read it
     }),
     'dispatch': frozenset(),
     'route': frozenset(),
@@ -525,7 +527,7 @@ IDENTITY_REASONS = {'identity': frozenset({
     'identity:duplicate',         # the same record id appeared on an earlier row (first row wins, like the stamp)
     'identity:no_company',        # no Attio company has this record id
     'identity:stale',             # every correction asked for would overwrite a value changed in Attio after the finder read it
-    'identity:nothing_to_write',  # keep / unverified / none, or Attio already holds the value
+    'identity:nothing_to_write',  # keep / none, or Attio already holds the value (unverified is binned)
     'identity:failed',            # the Attio read or the write raised
 })}
 IDENTITY_FLAGS = {'identity': frozenset({
@@ -533,6 +535,8 @@ IDENTITY_FLAGS = {'identity': frozenset({
     'identity:linkedin_fixed',    # companies.linkedin set to the page the finder found
     'identity:name_stale',        # not written: Attio's name changed after the finder read it
     'identity:linkedin_stale',    # not written: Attio's LinkedIn changed after the finder read it
+    'identity:binned',            # identity unverified: icp_status set to Unreachable, never picked again
+    'identity:binned_stale',      # not binned: Attio's name changed after the finder read it
 })}
 
 # ---------------------------------------------------------------- smoke

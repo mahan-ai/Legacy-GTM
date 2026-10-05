@@ -35,6 +35,7 @@ from .normalize import clean_domain, clean_linkedin
 from .sources import read_csv
 
 COMPANIES = "companies"
+UNREACHABLE = "Unreachable"   # companies.icp_status: binned, never picked again
 ACCOUNTS_COLUMNS = ("record_id", "company_domain", "people_found")
 # C9 (2026-10-05): the finder's identity station adds these after the first
 # three. All optional, so an accounts file from before it still reads and its
@@ -176,7 +177,25 @@ def identity_values(acct: AccountRow, record: dict) -> tuple[dict, dict, dict]:
                 stale["linkedin"] = (f"{new_li} not written: Attio now holds "
                                      f"{old or 'none'}, the file read "
                                      f"{acct.attio_linkedin or 'none'}")
+    # Luka, 2026-10-05: "if couldn't be confirmed automatically just bin
+    # them. mark them as uncontactable so we dont run the account again."
+    # icp_status Unreachable: the planner never picks it again. Held back,
+    # like a name, when Attio's name changed after the finder read it.
+    if acct.name_action == "unverified":
+        old = Attio.value(record, "icp_status")
+        if old != UNREACHABLE:
+            if _name_as_read(record, acct.company_domain) == acct.attio_name:
+                values["icp_status"] = UNREACHABLE
+                fixed["binned"] = f"icp_status {old or '-'} -> {UNREACHABLE}"
+            else:
+                stale["binned"] = (f"not binned: Attio now holds '{Attio.value(record, 'name') or ''}', "
+                                   f"the file read '{acct.attio_name or ''}'")
     return values, fixed, stale
+
+
+def _fixed_flag(field: str) -> str:
+    """`name_fixed` / `linkedin_fixed`; a binned account is just `binned`."""
+    return field if field == "binned" else f"{field}_fixed"
 
 
 def _read_companies(attio, rows: list[AccountRow]) -> tuple[dict, str | None]:
@@ -205,7 +224,7 @@ def stamp_people_found(attio, accounts: list[AccountRow], ledger, *, today: str,
     stage.arrive(accounts)
     by_reason: dict[str, int] = {}
     passed = 0
-    fixed_count = {"name": 0, "linkedin": 0}
+    fixed_count = {"name": 0, "linkedin": 0, "binned": 0}
     stale_count = 0
 
     def stop(acct: AccountRow, code: str, detail: str) -> None:
@@ -243,7 +262,7 @@ def stamp_people_found(attio, accounts: list[AccountRow], ledger, *, today: str,
             stop(acct, "stamp:failed", f"{acct.record_id}: {e}"[:160])
             continue
         for field, detail in fixed.items():
-            stage.flag(acct, f"stamp:{field}_fixed", detail=f"{acct.record_id} {detail}")
+            stage.flag(acct, f"stamp:{_fixed_flag(field)}", detail=f"{acct.record_id} {detail}")
             fixed_count[field] += 1
         for field, detail in stale.items():
             stage.flag(acct, f"stamp:{field}_stale", detail=f"{acct.record_id} {detail}")
@@ -255,6 +274,7 @@ def stamp_people_found(attio, accounts: list[AccountRow], ledger, *, today: str,
     return {"accounts": len(accounts), done_key: passed, "date": today,
             "names_fixed": fixed_count["name"],
             "linkedins_fixed": fixed_count["linkedin"],
+            "binned": fixed_count["binned"],
             "stale": stale_count,
             "by_reason": by_reason}
 
@@ -275,7 +295,7 @@ def write_identity(attio, rows: list[AccountRow], ledger) -> dict:
     stage.arrive(rows)
     by_reason: dict[str, int] = {}
     passed = 0
-    fixed_count = {"name": 0, "linkedin": 0}
+    fixed_count = {"name": 0, "linkedin": 0, "binned": 0}
     stale_count = 0
 
     def stop(acct: AccountRow, code: str, detail: str) -> None:
@@ -315,7 +335,7 @@ def write_identity(attio, rows: list[AccountRow], ledger) -> dict:
             stop(acct, "identity:failed", f"{acct.record_id}: {e}"[:160])
             continue
         for field, detail in fixed.items():
-            stage.flag(acct, f"identity:{field}_fixed", detail=f"{acct.record_id} {detail}")
+            stage.flag(acct, f"identity:{_fixed_flag(field)}", detail=f"{acct.record_id} {detail}")
             fixed_count[field] += 1
         for field, detail in stale.items():
             stage.flag(acct, f"identity:{field}_stale", detail=f"{acct.record_id} {detail}")
@@ -327,5 +347,6 @@ def write_identity(attio, rows: list[AccountRow], ledger) -> dict:
     return {"accounts": len(rows), done_key: passed,
             "names_fixed": fixed_count["name"],
             "linkedins_fixed": fixed_count["linkedin"],
+            "binned": fixed_count["binned"],
             "stale": stale_count,
             "by_reason": by_reason}

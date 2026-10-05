@@ -408,9 +408,10 @@ def cmd_run(args) -> int:
               f"people_found_at = {stamp['date']}")
         for code, n in sorted(stamp["by_reason"].items(), key=lambda kv: -kv[1]):
             print(f"             {n:6}  {code}")
-        if stamp["names_fixed"] or stamp["linkedins_fixed"] or stamp["stale"]:
+        if stamp["names_fixed"] or stamp["linkedins_fixed"] or stamp["binned"] or stamp["stale"]:
             print(f"           in the same PUT: {stamp['names_fixed']} company names, "
-                  f"{stamp['linkedins_fixed']} company LinkedIn pages (C10); "
+                  f"{stamp['linkedins_fixed']} company LinkedIn pages (C10), "
+                  f"{stamp['binned']} binned (icp_status Unreachable); "
                   f"{stamp['stale']} not written, Attio changed after the finder read it")
             _print_fixes(led, "stamp")
 
@@ -467,9 +468,13 @@ def _print_fixes(led: Ledger, stage: str, limit: int = 20) -> None:
     """The name / linkedin corrections a stage wrote (or would write), and
     the stale ones it held back (flags, and an identity row's stale stop)."""
     s = next((s for s in led.to_dict() if s["name"] == stage), {})
-    fixes = [f for f in s.get("flags", []) if f["reason"].endswith(("_fixed", "_stale"))]
+    fixes = [f for f in s.get("flags", [])
+             if f["reason"].endswith(("_fixed", "_stale", ":binned"))]
     fixes += [x for x in s.get("stopped", []) if x["reason"].endswith(":stale")]
     for f in fixes[:limit]:
+        if f["reason"].endswith(":binned"):
+            print(f"             {'binned':<14}  {f['detail'][:220]}")
+            continue
         field, _, kind = f["reason"].split(":", 1)[1].rpartition("_")
         label = field if kind == "fixed" else f"{field} stale".strip()
         print(f"             {label:<14}  {f['detail'][:220]}")
@@ -509,7 +514,8 @@ def cmd_identity(args) -> int:
         verb = "written" if args.apply else "would write"
         print(f"\nIDENTITY   {result['accounts']} accounts, {done} {verb}: "
               f"{result['names_fixed']} company names, "
-              f"{result['linkedins_fixed']} company LinkedIn pages; "
+              f"{result['linkedins_fixed']} company LinkedIn pages, "
+              f"{result['binned']} binned (icp_status Unreachable); "
               f"{result['stale']} not written, Attio changed after the finder read it")
         for code, n in sorted(result["by_reason"].items(), key=lambda kv: -kv[1]):
             print(f"             {n:6}  {code}")

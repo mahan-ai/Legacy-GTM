@@ -594,7 +594,7 @@ def test_pipeline_dry() -> None:
            for x in s["stopped"] if x["id"] == "acct:4"], ["row 0"])
     check("stamp summary (dry: would_stamp, zero-people account included)",
           result["stamp"], {"accounts": 6, "would_stamp": 3, "date": TODAY,
-                            "names_fixed": 0, "linkedins_fixed": 0, "stale": 0,
+                            "names_fixed": 0, "linkedins_fixed": 0, "binned": 0, "stale": 0,
                             "by_reason": {"stamp:no_record_id": 1, "stamp:duplicate": 1,
                                           "stamp:no_company": 1}})
     check("report on disk carries the stamp summary", on_disk["report"]["stamp"],
@@ -812,7 +812,7 @@ def test_stamp_direct() -> None:
           "boom" in next(s.detail for s in stage._stopped if s.id == "acct:1"), True)
     check("direct: nothing stamped", fake.merges, [])
     check("direct: summary", summary, {"accounts": 2, "stamped": 0, "date": TODAY,
-                                       "names_fixed": 0, "linkedins_fixed": 0, "stale": 0,
+                                       "names_fixed": 0, "linkedins_fixed": 0, "binned": 0, "stale": 0,
                                        "by_reason": {"stamp:people_write_failed": 1,
                                                      "stamp:failed": 1}})
 
@@ -830,7 +830,7 @@ def test_stamp_direct() -> None:
     check("no accounts: no read, empty stage",
           (summary, led.stage("stamp").balance()),
           ({"accounts": 0, "would_stamp": 0, "date": TODAY, "names_fixed": 0,
-            "linkedins_fixed": 0, "stale": 0, "by_reason": {}}, None))
+            "linkedins_fixed": 0, "binned": 0, "stale": 0, "by_reason": {}}, None))
 
 
 def test_accounts_file() -> None:
@@ -1032,16 +1032,17 @@ def test_stamp_identity() -> None:
            (CO_ROBBINS, {"people_found_at": TODAY, "people_found": 2}),
            (CO_ARTISAN, {"people_found_at": TODAY, "people_found": 2,
                          "linkedin": LI_CO + "artisan-properties"}),
-           (CO_CCL, {"people_found_at": TODAY, "people_found": 2})])
+           (CO_CCL, {"people_found_at": TODAY, "people_found": 2, "icp_status": "Unreachable"})])
     check("stamp identity: flags carry old -> new",
           [(f.id, f.reason, f.detail) for f in stage._flags],
           [("acct:0", "stamp:name_fixed",
             f"{CO_IRT} Highland Ridge Apartments -> IRT Living"),
            ("acct:2", "stamp:linkedin_fixed",
-            f"{CO_ARTISAN} {LI_CO}atesian-properties -> {LI_CO}artisan-properties")])
+            f"{CO_ARTISAN} {LI_CO}atesian-properties -> {LI_CO}artisan-properties"),
+           ("acct:3", "stamp:binned", f"{CO_CCL} icp_status - -> Unreachable")])
     check("stamp identity: summary", summary,
           {"accounts": 5, "stamped": 4, "date": TODAY, "names_fixed": 1,
-           "linkedins_fixed": 1, "stale": 0, "by_reason": {"stamp:no_company": 1}})
+           "linkedins_fixed": 1, "binned": 1, "stale": 0, "by_reason": {"stamp:no_company": 1}})
 
     led = Ledger("ingest", REASONS, FLAGS)
     fake = FakeAttio([], _identity_crm(), dry_run=True)
@@ -1051,7 +1052,7 @@ def test_stamp_identity() -> None:
     check("stamp identity dry: the same flags, would_stamp",
           ([f.reason for f in led.stage("stamp")._flags], summary["would_stamp"],
            summary["names_fixed"]),
-          (["stamp:name_fixed", "stamp:linkedin_fixed"], 4, 1))
+          (["stamp:name_fixed", "stamp:linkedin_fixed", "stamp:binned"], 4, 1))
 
     # A failed PUT writes neither the stamp nor the correction, and flags nothing.
     led = Ledger("ingest", REASONS, FLAGS)
@@ -1077,23 +1078,25 @@ def test_write_identity() -> None:
     check("identity: writes only the corrections, never the stamp",
           [(rid, v) for _, rid, v in fake.merges],
           [(CO_IRT, {"name": "IRT Living"}),
-           (CO_ARTISAN, {"linkedin": LI_CO + "artisan-properties"})])
+           (CO_ARTISAN, {"linkedin": LI_CO + "artisan-properties"}),
+           (CO_CCL, {"icp_status": "Unreachable"})])   # unverified: binned
     check("identity: stops",
           {s.id: s.reason for s in stage._stopped},
           {"acct:1": "identity:nothing_to_write",   # keep
-           "acct:3": "identity:nothing_to_write",   # unverified; Attio already holds the page
            "acct:4": "identity:duplicate",          # i0's company again
            "acct:5": "identity:no_record_id",
            "acct:6": "identity:no_company"})
     check("identity: nothing_to_write names the actions",
-          next(s.detail for s in stage._stopped if s.id == "acct:3"),
-          f"{CO_CCL} name unverified, linkedin write")
+          next(s.detail for s in stage._stopped if s.id == "acct:1"),
+          f"{CO_ROBBINS} name keep, linkedin keep")
     check("identity: flags",
           [(f.id, f.reason) for f in stage._flags],
-          [("acct:0", "identity:name_fixed"), ("acct:2", "identity:linkedin_fixed")])
+          [("acct:0", "identity:name_fixed"), ("acct:2", "identity:linkedin_fixed"),
+           ("acct:3", "identity:binned")])
     check("identity: summary", summary,
-          {"accounts": 7, "written": 2, "names_fixed": 1, "linkedins_fixed": 1, "stale": 0,
-           "by_reason": {"identity:nothing_to_write": 2, "identity:duplicate": 1,
+          {"accounts": 7, "written": 3, "names_fixed": 1, "linkedins_fixed": 1, "binned": 1,
+           "stale": 0,
+           "by_reason": {"identity:nothing_to_write": 1, "identity:duplicate": 1,
                          "identity:no_record_id": 1, "identity:no_company": 1}})
 
     # Attio already holds the site name: nothing to write.
@@ -1147,10 +1150,10 @@ def test_identity_cli() -> None:
            stage["arrived"] == stage["passed"] + len(stage["stopped"]), stage["arrived"]),
           (["identity"], True, 7))
     check("identity cli: dry summary", (on_disk["report"]["identity"]["would_write"],
-                                        on_disk["report"]["identity"]["names_fixed"]), (2, 1))
+                                        on_disk["report"]["identity"]["names_fixed"]), (3, 1))
     check("identity cli: one read, nothing written",
           ([c[0] for c in fake.calls], fake.merges, fake.writes_skipped),
-          (["by_ids"], [], 2))
+          (["by_ids"], [], 3))
     check("identity cli: prints the proposed name change",
           "Highland Ridge Apartments -> IRT Living" in out.getvalue(), True)
     check("identity cli: DRY RUN banner", "DRY RUN" in out.getvalue(), True)

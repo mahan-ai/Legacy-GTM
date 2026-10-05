@@ -237,7 +237,11 @@ def _people_found(company: dict) -> float | None:
 def _gate(company: dict, view, rows) -> tuple[str | None, str]:
     """The first-match-wins account stops, shared by both pickers. An account
     the people search came back empty on is marked in Attio (`people_found`
-    0, Luka 2026-10-05) and stops first, whatever its state."""
+    0, Luka 2026-10-05) and stops first, whatever its state; so does one
+    binned because its identity could not be confirmed (`icp_status`
+    Unreachable, the ingest stamp: "just bin them")."""
+    if Attio.value(company, 'icp_status') == 'Unreachable':
+        return 'accounts:unreachable', 'icp_status Unreachable'
     if _people_found(company) == 0:
         return 'accounts:nobody_found', f"people_found_at {Attio.value(company, 'people_found_at')}"
     if view.state != 'Available':

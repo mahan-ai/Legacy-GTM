@@ -91,3 +91,12 @@ Ingest: a correction is written only while Attio still holds what the finder rea
 **Live result on the 50 proof accounts (free identity run):** 2 write, 43 keep, 5 unverified. Applied: Highland Ridge Apartments → IRT Living, NHH Berry Apartments → New Hope Housing (`tools/ingest/runs/2026-10-05-identity-proof50.json`). My earlier "13 of 50 bad names" was a crude word check: 7 of those 13 are names the firm's own site confirms (Coldwell Banker Rental Division, Irwin R. Rose & Company, KRS, Middleton Street, Bay Management Group, Magnolia, Roberts Communities). Unverified, left for a human: 820 Michigan (3lliving.com, site says 3L Living), The Parq at Cross Creek (robbinspropertyllc.com, site blocks us, LinkedIn `robbins-p-a`), The Meyer and Roslyn Balser Tower (jewishhomelife.org, site blocks us, LinkedIn `jewish-homelife`), Vision Real Estate & Property Management (realestate-elevated.com, an agent's site), AG Living (name already right; the domain check cannot confirm a 2-letter word).
 
 **Open (Luka):** a city cannot be told from a brand without a places list or the Attio location field; a building name plus a city domain plus a homepage that never names the firm can still write the city's SEO title. Logged as open item 5 in `02-find-people.md`.
+
+## Binned when unconfirmed (Luka, 2026-10-05 20:15)
+
+"if couldn't be confirmed automatically just bin them. mark them as uncontactable so we dont run the account again."
+
+- **Finder:** an `unverified` account stops `identity:unverified` at the identity station, before any pull (no spend). It is listed in the report's `identity.binned` and written to the accounts CSV with `people_found` blank.
+- **Bank:** the stamp and the identity run write `companies.icp_status = Unreachable` for it (flags `stamp:binned` / `identity:binned`), held back like a name when Attio's name changed after the finder read it (`*:binned_stale`).
+- **Planner:** `icp_status` Unreachable stops `accounts:unreachable`, first, even with people banked.
+- **Applied:** the 5 unverified proof accounts (820 Michigan / 3lliving.com, The Parq at Cross Creek / robbinspropertyllc.com, The Meyer and Roslyn Balser Tower / jewishhomelife.org, Vision Real Estate / realestate-elevated.com, AG Living / aglivingapts.com) are Unreachable. The dry split drops from 96 picks at 47 accounts to 88 at 42.

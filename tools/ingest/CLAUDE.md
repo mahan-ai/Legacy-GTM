@@ -1216,6 +1216,9 @@ supply, so a first banking at a fresh account stops its rows
 **The `stamp` station** (`bank.py`) writes `companies.people_found_at = today`
 and `companies.people_found` (the file's count, 0 included; Luka 2026-10-05:
 an account with nobody found is marked so the loop never goes over it again)
+and, for a row whose identity could not be confirmed (`name_action`
+unverified), `icp_status = Unreachable` (flag `stamp:binned`; Luka
+2026-10-05: "just bin them"),
 for every account in the accounts file. One read of the companies by id
 (allowed in a dry run), then one PUT by id per account (a no-op in a dry run).
 Zero-people accounts are stamped like any other: "searched, nobody found" is

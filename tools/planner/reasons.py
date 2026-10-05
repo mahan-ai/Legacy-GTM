@@ -98,6 +98,11 @@ REASONS = {
         # people_found` = 0, written by the ingest stamp). Luka, 2026-10-05:
         # never spend time on it again until someone clears the mark.
         'accounts:nobody_found',
+        # Binned: the account's identity could not be confirmed (or the TAM
+        # classifier could not reach it), `companies.icp_status` =
+        # Unreachable. Luka, 2026-10-05: "just bin them ... so we dont run
+        # the account again."
+        'accounts:unreachable',
     }),
     'fill': frozenset(),  # set from FILL_PRECEDENCE below, the one ordered list
     'route': frozenset({

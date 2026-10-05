@@ -153,32 +153,37 @@ def _account_station(stage, pairs: list[tuple[dict, Account | None]],
     return searched
 
 
-def _identity_station(stage, searched: list[Account], *, fetch,
-                      config: dict) -> tuple[dict[str, Identity], dict[str, tuple[Page, int]]]:
-    """Every account passes (C8). The homepage is fetched here, once, in a
-    thread pool; the website reader reuses it. Flags say what the identity
-    station would correct. When Attio has no company page and the homepage
-    links exactly one, the pulls use it (`account.linkedin` is set to it).
-    Returns ({domain: Identity}, {domain: fetch_home answer})."""
+def _identity_station(stage, searched: list[Account], *, fetch, config: dict
+                      ) -> tuple[dict[str, Identity], dict[str, tuple[Page, int]], list[Account]]:
+    """The homepage is fetched here, once, in a thread pool; the website
+    reader reuses it. Flags say what the identity station would correct.
+    When Attio has no company page and the homepage links exactly one, the
+    pulls use it (`account.linkedin` is set to it). An account whose
+    identity can't be confirmed (`unverified`) stops `identity:unverified`
+    and is binned: no pulls, no spend (Luka, 2026-10-05).
+    Returns ({domain: Identity}, {domain: fetch_home answer}, binned)."""
     stage.arrive([a.ledger_id for a in searched])
     workers = max(1, min(config['team_pages']['max_concurrent'], len(searched) or 1))
     with ThreadPoolExecutor(max_workers=workers) as pool:
         homes = list(pool.map(lambda a: teampage_mod.fetch_home(a, fetch=fetch), searched))
     identities: dict[str, Identity] = {}
+    binned: list[Account] = []
     for account, (home, _errors) in zip(searched, homes):
         ident = identity_mod.site_identity(account, home)
         identities[account.domain] = ident
         row = account.ledger_id
+        if ident.name_action == 'unverified':
+            shown = f"site: {ident.site_name}; " if ident.site_name else ''
+            stage.stop(row, 'identity:unverified', detail=(shown + ident.detail)[:300])
+            binned.append(account)
+            continue
         if ident.name_action == 'write':
             stage.flag(row, 'identity:name_fix', detail=f'{ident.attio_name} -> {ident.site_name}')
-        elif ident.name_action == 'unverified':
-            shown = f"site: {ident.site_name}; " if ident.site_name else ''
-            stage.flag(row, 'identity:name_unverified', detail=(shown + ident.detail)[:300])
         if ident.linkedin_source == 'homepage':
             stage.flag(row, 'identity:linkedin_from_homepage', detail=ident.linkedin or '')
             account.linkedin = ident.linkedin
         stage.pass_on(row)
-    return identities, {a.domain: home for a, home in zip(searched, homes)}
+    return identities, {a.domain: home for a, home in zip(searched, homes)}, binned
 
 
 _REPAIR_ON = ('linkedin:empty', 'linkedin:no_company_linkedin')
@@ -314,13 +319,19 @@ def _identity_row(account: Account, ident: Identity | None, columns: tuple) -> d
 
 
 def _write_accounts_csv(path: str, complete: list[Account], counts: dict[str, int],
-                        identities: dict[str, Identity]) -> None:
+                        identities: dict[str, Identity], binned: list[Account]) -> None:
+    """Every searched account, plus the binned ones with people_found blank
+    (never searched for people) so the ingest stamp marks them."""
     with open(path, 'w', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=ACCOUNTS_CSV_COLUMNS)
         writer.writeheader()
         for account in complete:
             row = _identity_row(account, identities.get(account.domain), ACCOUNTS_CSV_COLUMNS)
             row['people_found'] = counts.get(account.domain, 0)
+            writer.writerow(row)
+        for account in binned:
+            row = _identity_row(account, identities.get(account.domain), ACCOUNTS_CSV_COLUMNS)
+            row['people_found'] = ''
             writer.writerow(row)
 
 
@@ -339,7 +350,7 @@ def _identity_summary(identities: dict[str, Identity]) -> dict:
         'linkedin_actions': _count(i.linkedin_action for i in values),
         'name_changes': [{'domain': i.domain, 'old': i.attio_name, 'new': i.site_name,
                           'source': i.name_source} for i in values if i.name_action == 'write'],
-        'name_unverified': [{'domain': i.domain, 'attio_name': i.attio_name,
+        'binned': [{'domain': i.domain, 'attio_name': i.attio_name,
                              'site_name': i.site_name, 'detail': i.detail}
                             for i in values if i.name_action == 'unverified'],
         'linkedin_changes': [{'domain': i.domain, 'old': i.attio_linkedin, 'new': i.linkedin,
@@ -460,6 +471,7 @@ def find_batch(*, accounts_file: str | None = None, account_domain: str | None =
     model_stats: dict = {}
     identities: dict[str, Identity] = {}
     complete: list[Account] = []
+    binned: list[Account] = []
     incomplete: list[dict] = []
     partial: list[dict] = []
     ledger_errors: list[LedgerError] = []
@@ -467,8 +479,9 @@ def find_batch(*, accounts_file: str | None = None, account_domain: str | None =
         pairs = accounts_mod.load_for_find(c['attio'], refs)
         bank, bank_error = _load_bank(c['attio'], [a for _, a in pairs if a is not None])
         searched = _account_station(ledger.stage('account'), pairs, bank_error)
-        identities, homes = _identity_station(ledger.stage('identity'), searched,
-                                              fetch=c['fetch'], config=cfg)
+        identities, homes, binned = _identity_station(ledger.stage('identity'), searched,
+                                                      fetch=c['fetch'], config=cfg)
+        searched = [a for a in searched if a not in binned]
         li, pull_status = pulls_mod.run_pulls(
             searched, ledger.stage('linkedin'), apify=c.get('apify'), config=cfg, budget=budget)
         li += _repair_step(ledger.stage('linkedin'), searched, identities, homes, pull_status,
@@ -498,7 +511,7 @@ def find_batch(*, accounts_file: str | None = None, account_domain: str | None =
     if not ledger_errors:
         os.makedirs(directory, exist_ok=True)
         _write_people_csv(people_path, people, source_list)
-        _write_accounts_csv(accounts_path, complete, counts, identities)
+        _write_accounts_csv(accounts_path, complete, counts, identities, binned)
 
     extract_calls = sum(1 for s in site_status.values()
                         if s in ('passed', 'website:no_people', 'website:model_error'))
@@ -571,7 +584,7 @@ def identity_batch(*, accounts_file: str | None = None, account_domain: str | No
     try:
         pairs = accounts_mod.load_for_find(c['attio'], refs)
         searched = _account_station(ledger.stage('account'), pairs)
-        identities, _homes = _identity_station(ledger.stage('identity'), searched,
+        identities, _homes, _binned = _identity_station(ledger.stage('identity'), searched,
                                                fetch=c['fetch'], config=cfg)
     except LedgerError as error:
         ledger_errors.append(error)

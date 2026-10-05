@@ -248,9 +248,13 @@ FIND_REASONS: dict[str, frozenset[str]] = {
         # banked people, so nothing is searched (before any spend).
         'account:bank_read_failed',
     }),
-    # Every account passes identity (C8, 16-account-identity-build.md): the
-    # homepage only adds what the firm calls itself; it never stops a search.
-    'identity': frozenset(),
+    # Luka, 2026-10-05: "if couldn't be confirmed automatically just bin
+    # them." The Attio name shares no word with the domain or the homepage's
+    # names, and no firm name on the homepage shares one with the domain (or
+    # the homepage did not load). The account gets no pulls (no spend); it
+    # stays in the accounts CSV and the ingest stamp marks it icp_status
+    # Unreachable, which the planner never picks. detail says why.
+    'identity': frozenset({'identity:unverified'}),
     'linkedin': frozenset({
         # the Attio company has no LinkedIn page, so no pull can run.
         'linkedin:no_company_linkedin',
@@ -348,11 +352,6 @@ FIND_FLAGS: dict[str, frozenset[str]] = {
         # building or parent brand in Attio); detail = old -> new. The
         # accounts CSV carries it, ingest writes it (C10).
         'identity:name_fix',
-        # the Attio name shares no word with the domain or the homepage's
-        # names, and no firm name on the homepage shares one with the domain
-        # (or the homepage did not load); nothing is written, a human looks.
-        # detail says why.
-        'identity:name_unverified',
         # Attio has no company LinkedIn page and the homepage links exactly
         # one; the pulls use it. detail = the page.
         'identity:linkedin_from_homepage',

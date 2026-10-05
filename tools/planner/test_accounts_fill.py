@@ -75,7 +75,7 @@ def _val(value):
 
 def _company(rid: str, domain: str | None, *, found_at: str | None = '2026-10-01',
              sub_niche: str = 'Third-party PM', size: str = '11-50',
-             people_found: int | None = None) -> dict:
+             people_found: int | None = None, icp_status: str | None = None) -> dict:
     values = {'name': _val(rid), 'niche': _opt('Property Management'),
               'employee_range': _opt(size), 'sub_niche': _opt(sub_niche)}
     if domain:
@@ -84,6 +84,8 @@ def _company(rid: str, domain: str | None, *, found_at: str | None = '2026-10-01
         values['people_found_at'] = _val(found_at)
     if people_found is not None:
         values['people_found'] = _val(people_found)
+    if icp_status:
+        values['icp_status'] = _opt(icp_status)
     return {'id': {'record_id': rid}, 'values': values}
 
 
@@ -514,6 +516,16 @@ def test_pick_accounts_nobody_found_is_skipped() -> None:
                             universe=_grouped(companies[:1], [], []), rows=live_rows())
     check('the cohort picker skips it too', [s.reason for s in stage._stopped],
           ['accounts:nobody_found'])
+
+    # Binned (icp_status Unreachable): skipped first, even with people banked.
+    companies = [_company('acct-binned', 'binned.example.com', people_found=31,
+                          icp_status='Unreachable')]
+    stage = _ledger('t').stage('accounts')
+    picked, _ = pick_accounts(None, 25, today=TODAY, stage=stage,
+                              universe=_grouped(companies, [], []), rows=live_rows())
+    stage.balance()
+    check('icp_status Unreachable stops accounts:unreachable',
+          [(s.id, s.reason) for s in stage._stopped], [('acct-binned', 'accounts:unreachable')])
 
 
 def test_pick_accounts_over_batch() -> None:
