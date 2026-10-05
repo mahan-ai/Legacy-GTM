@@ -11,6 +11,130 @@ selects the id column by provider), just not in this sentence. Designed in
 (both written for Instantly and not yet updated for Smartlead); decisions in
 `context/process/decisions.md`.
 
+**2026-10-05, Share % allocation** (contracts C3, C5, C6 in
+`context/process/15-process-upgrade-build.md`; design
+`context/outbound-2026-10.html`). Node 4 is fill + allocate. The load-bearing
+facts:
+
+- **Personas group people.** Five personas, one level each
+  (`models.PERSONAS` / `PERSONA_LEVEL`): C-suite L4, Head of leasing L3,
+  Head of operations L3, Leasing manager L2, Leasing agent L1. A banked
+  person's persona is the record's `persona`; when blank,
+  `tools.finder.persona.persona_for_title(job_title)` (loaded lazily by
+  `fill.load_persona_fn`); when the title is blank (`no_title`) or that
+  module is missing or raises, the fallback `models.persona_from_level_role` (L4 any role → C-suite; L3 +
+  Leasing / Operations → Head of leasing / operations; L2 + Leasing →
+  Leasing manager; L1 + Leasing → Leasing agent; anything else →
+  `fill:no_persona`). The report's `persona_derivation`
+  (`record`/`title`/`level_role`/`none`) and `persona_module` say which
+  source was used; read both before trusting a proof run. The tab's
+  persona COLUMN is still description only and never compared.
+- **Share % splits each persona over the Live + Planning rows**
+  (`allocate.py`, pure). Eligible rows: the persona's level, a Department
+  list containing the person's `role_type` (any department at L4), size,
+  sub-niche, channel (a LinkedIn row needs a profile), share > 0, and a
+  copy-angle the person has not received. Quotas are largest-remainder
+  shares per (persona, eligible-row set); people are assigned best first
+  by smooth weighted round-robin. Old lane tags (`slice`,
+  `outreach_track`) never choose a campaign; a pick's slice is derived as
+  `function/level/approach` and written under `--apply` (`fill:slice_derived`).
+- **Planning shares are held.** People allotted to a Planning row stay in
+  the bank (`fill:held_planning`, detail names the row), so flipping a row
+  Live later does not change anyone else's split.
+- **Volume is the daily total per channel** (`sheet.read_daily_totals`: P
+  minus E on the month tab's `Total` row for email, `LinkedIn total` for
+  LinkedIn; a missing row or blank P falls back to the lane rows' sum,
+  `source: lane_sum`). The batch is trimmed to the remaining total,
+  proportionally to what each row was given (`fill:over_daily_total`).
+  Every channel at 0 or missing short-circuits the plan after node 1 with
+  the note `no daily total: every channel total is 0 or missing`. Lane P
+  still feeds the `demand` ledger (`demand:capped_by_supply`).
+- **E has a home for every lane that gets sends.** The `Total` row's E is a
+  SUM over the lane rows, and Share % sends to lanes with no P (the Oct
+  tab's Mentorship). Write-back reads every lane row, P filled or blank
+  (`sheet.read_demand(include_unplanned=True)`), and writes E on each that
+  got sends; sends on a lane with no row stop `writeback:no_lane_row`
+  (`lane:<channel>:<lane>`). At plan time `sheet.e_lanes` lists the lanes
+  with a row (report `e_lanes`), and route stops a pick on any other lane
+  `route:no_e_row` (the Oct tab has no `Content advice` row), so no send
+  ever escapes the daily total.
+- **The Rules tab** (`Rules!A1:B50`, key/value rows):
+  `Max people per level per account`, default 1 when the tab or row is
+  missing (report `max_per_level`, `max_per_level_source`, `rules_note`).
+  Within a level, best first: the finder's own
+  `tools.finder.persona.title_priority(persona, job_title)` (loaded lazily
+  by `fill.load_rank_fn`; it normalises the title and matches the
+  `personas.json` priority REGEXES, so never compare those as substrings),
+  then an email already on file, then persona order, then record id.
+  Report `rank_module` says whether the ranker loaded; without it every
+  title ranks 0. The 4-per-account
+  cap (`fill:account_cap`) and one catch-all per account
+  (`fill:catch_all_cap`) still apply.
+- **Exactly one campaign per pick (C3), at dispatch too.** Every pick
+  carries `campaign_row`; `route.route_picks` checks only that row
+  (`route._route_assigned`, `ROUTE_PRECEDENCE` order) and returns its one
+  id, use case and required vars. A pick with no assigned row keeps the
+  field-matching path. Dispatch still routes by SEGMENT
+  (`niche/sub_niche/size/seniority/role_type/outreach_track`, least-loaded
+  campaign among the segment's ids), and banked people have no seniority,
+  so an L3 and an L1 at same-size accounts can share one segment. A later
+  pick whose segment another assigned pick already holds with a different
+  campaign or different required vars therefore stops
+  `route:segment_conflict` (`route._segment_conflict`) and stays banked;
+  every segment in routing.json holds exactly one campaign. The stop goes
+  away once dispatch takes a person's campaign from the plan ahead of the
+  segment table (open, `tools/ingest/dispatch.py`).
+- **contact.json** (`runs/<date>-<label>-contact.json`, always written,
+  `[]` when empty): a JSON array of the plan's pick dicts with
+  `needs_contact` true and one campaign id, held-for-research picks
+  included. `needs_contact` is true unless a Verified or Catch-all email
+  verified within 30 days is on file; a stale email stays on the pick, so
+  the contact step verifies it before paying for a lookup.
+- **Refill means never searched.** `refill.json`'s `refill_accounts` lists
+  the picked accounts whose `people_found_at` is empty (flag
+  `accounts:refill_needed`, detail `never searched (people_found_at
+  empty)`); `reverify_people` lists picks whose on-file email is older
+  than 30 days. Report `find_accounts` is the refill count.
+- **Bank-only accounts read Available.** Banked people carry no email, so
+  `account_state.account_view` alone would read every bank-only account
+  Exhausted. `accounts.py` recomputes the view with
+  `incoming_emailable = bank candidates + 1 if never searched`; no change
+  to `tools/ingest`. Accounts with bank candidates rank first (more levels
+  covered first), then never-searched accounts, then the rest.
+- **`--what-if-live`** (dry-run only): every Planning row reads Live in
+  memory with placeholder id `whatif-row-<n>` where its id is blank; the
+  plan doc and report list them under `what_if_rows`. The CLI exits 2 and
+  `run.plan` raises `ValueError` when it is combined with `--apply`. Its
+  plan, routing, research and refill files are
+  `<date>-whatif-<label>-*.json`, never the day's `<date>-plan.json` /
+  `<date>-routing.json` that dispatch and its write-back read.
+- **Not enforced by the allocator:** the LinkedIn per-account cap (2) and
+  the one-channel-per-14-days rule. Both are moot while every LinkedIn row
+  is Archived; re-add them before a LinkedIn row goes Live.
+- **Live evidence** (read-only, `--date 2026-10-05`): `runs/2026-10-05-wpc-dry.json`:
+  balanced; 25 accounts picked, all never searched (`find_accounts` 25);
+  196 people arrived at fill; 0 picks, because all 10 rows are Planning:
+  55 `fill:held_planning`, 106 `fill:no_persona`, 23 `fill:no_row` (every
+  one a Head of operations: the live L3 rows list Department `Leasing`
+  only), 11 `fill:level_taken`, 1 `fill:contacted_recently`. Persona
+  sources: 90 from the title (`tools.finder.persona` loaded), 106 none (82
+  `not_target`, 16 unknown title, 8 no title), 0 on record.
+  `runs/2026-10-05-wpc-whatif-3.json` (`--what-if-live`, after the WP-C
+  review fixes; the bank had grown to 256 people at fill): 37 picks, 31 routed,
+  each segment one campaign. Split vs Share %: C-suite 19 → row 2 sales 9
+  (50%), row 6 podcast 4 (20%), row 8 mentorship 4 (20%), row 9 content 2
+  (10%); Head of leasing 7 → row 3 sales 6 (90%), row 7 podcast 1 (10%);
+  Leasing manager 4 → row 4 sales 3 (70%), row 10 content 1 (30%); Leasing
+  agent 7 → row 5 sales 5 (70%), row 11 content 2 (30%). 0 held, 0
+  trimmed. Route stops 5 `route:no_e_row` (every Email content pick: the
+  Oct tab has no `Content advice` row) and 1 `route:segment_conflict` (a
+  C-suite podcast pick sharing a sales pick's segment). 8 contact picks;
+  research holds 3. Persona sources: 80 title, 176 none (108
+  `not_target`, 48 unknown title, 16 blank title with no level or role).
+  The earlier `2026-10-05-wpc-whatif.json` (55 picks) predates the fixes:
+  it ranked no titles, merged 12 segments and overwrote the day's
+  plan.json and routing.json (regenerated since by a real dry plan).
+
 **2026-09-16, LinkedIn (WPL2) — channel-aware from top to bottom.** A
 second channel, LinkedIn, landed alongside Email —
 `context/process/11-linkedin-heyreach.md` is the original (since
@@ -25,29 +149,17 @@ LinkedIn provider. The load-bearing facts for anyone editing this package
 next:
 
 - **`models.lane_key(channel, lane) -> f'{channel}:{lane}'` is THE key** for
-  lane demand, `LaneBudget`, executed counts and the loop's KPI state, from
-  now on — a bare lane string must never be used as one of those dict keys
-  again. Email `'podcast'` and LinkedIn `'podcast'` are two different lanes
+  lane demand, executed counts and the loop's KPI state — a bare lane
+  string must never be used as one of those dict keys. Email `'podcast'` and LinkedIn `'podcast'` are two different lanes
   with two different P/E cells on the sheet (rows 3 and 12) and two
   different budgets; folding them onto one key would let one channel
   silently spend the other's demand or credit the other's E cell.
-  `LaneBudget.take(channel, lane)` and `.remaining()`/`.spent()` are all
-  `lane_key`-keyed; so are `writeback.executed_by_lane`'s and
+  `writeback.executed_by_lane`'s and
   `loop._went_by_lane`'s return dicts, and `sheet.write_executed`'s lookup
   into `executed`.
-- **Three new reason codes**, added to the closed vocabulary in
-  `reasons.py`: `fill:no_linkedin_url` (a chosen LinkedIn pick has no
-  `linkedin` URL on record), `fill:channel_busy` (the person has an open
-  enrollment on the OTHER channel inside the 14-day window,
-  `models.CHANNEL_WINDOW_DAYS`), and `route:channel_mismatch` (a live row
-  structurally matches the slice but belongs to the other channel — never
-  the generic `route:no_live_row`, which means no row matches at all).
-  `FILL_PRECEDENCE` also moved `fill:no_slice`/`fill:lane_mismatch` ahead
-  of `fill:no_email`/`fill:not_verified`: the lane (and therefore which
-  channel's reachability rule even applies) has to be chosen before
-  reachability can be asked at all. A no-email-and-no-slice person now
-  stops `fill:no_slice`, not `fill:no_email` — a deliberate
-  reclassification, not a loosened precedence.
+- **`route:channel_mismatch`**: a Live row structurally matches the pick
+  but belongs to the other channel — never the generic `route:no_live_row`,
+  which means no row matches at all.
 - **`route.with_people(table, pick_dicts, routed)` gained a required third
   argument** and two new RESERVED top-level keys in `routing.json`,
   alongside `people`: `channels` (`{campaign_id: channel}`) and
@@ -56,26 +168,8 @@ next:
   without re-reading the sheet. Both are skipped for a `Routed` whose pick
   has no `record_id` yet, same as `people`; dispatch tolerates their
   absence, so an old routing.json with neither key still works.
-- **The channel-aware fill rule** (`fill.choose_slice`, `fill.
-  derive_slice`): for a candidate, build `[(lane, ch) for lane in
-  candidate_lanes for ch in models.CHANNELS]`, keep only pairs with BOTH
-  budget (`LaneBudget`) and a routable row (`route.routable`, which treats
-  a matching live row with a still-blank campaign id as routable — see
-  below), prefer the first survivor that doesn't collide with a slice
-  already taken at the account, fall back to the first survivor otherwise.
-  Reachability (email address + verification, or a LinkedIn URL) is
-  checked AFTER the pair is chosen, never before. This one rule is what
-  lets the tab switch a whole channel off with zero special-casing: when
-  no row on a channel has Status `Live`, no pair on that channel is ever
-  routable. Per-account caps are now per CHANNEL
-  (`account_state.ACCOUNT_CAP` = 4 for Email, `models.
-  LINKEDIN_ACCOUNT_CAP` = 2 for LinkedIn); `fill.linkedin_active` and
-  `fill.other_channel_open` are the two new pure helpers behind the cap and
-  the one-channel-per-14-days rule, respectively. `fill:catch_all_cap` and
-  `fill:bench_stale` apply to Email picks only — a LinkedIn pick needs no
-  verified email at all. Distinct-slice collision (`fill:slice_taken`)
-  stays SHARED across channels: one podcast person per account, whatever
-  the channel.
+- **A pick's channel is its assigned row's `channel`** (the 2026-10-05
+  block); fill no longer chooses a lane or a channel per person.
 - **A LinkedIn row's use case comes from the `copy-angle` column** (named
   `use-case` until 2026-10-04), falling back to its own variant token
   (`'note'`/`'no-note'`) only when that cell is blank or `'-'`. (Email
@@ -110,23 +204,19 @@ The load-bearing facts:
   the plan report lists every such row under `campaign_rows_name_mismatch`
   even when no pick reached it. Archived rows are exempt (the old ones say
   `11-250/owner-reporting` or `-`). `route.routable` counts a mismatched
-  row as routable (like a blank id), so the stop is loud at route, never a
-  silent `fill:no_route`.
+  row as routable (like a blank id), so the stop is loud at route.
 - **C-suite rows match executives in ANY department**
   (`models.ANY_FUNCTION_LEVELS = ('L4',)`). Our data files every
   executive under function Ops while the four L4 rows say Department
   Leasing; on an L4 row the Department says what the campaign is about,
-  not who receives it. L3/L2/L1 rows still filter on Department, so
-  Ops/Maintenance people below L4 have no row and stop `fill:no_route`.
-- **Persona is description only.** `route._row_applies` filters on Status
-  Live, approach, level, function (below L4), size; sub-niche and channel
-  are checked in `matching_rows`. The persona column ("Owner, CEO, COO,
-  CFO, President", "Leasing Manager") is never compared.
-- **Lanes per level** (`models.LANE_FOR_LEVEL`, fill order): L4 sales,
-  podcast, mentorship, content · L3 sales, podcast · L2 sales, content · L1
-  sales, content. The L1-content-folds-to-L2 rule is gone (`route.
-  slice_key`); there is a real L1 content row. Per-level percentages are
-  not modelled: the planner sheet's per-lane P decides volume.
+  not who receives it. L3/L2/L1 rows filter on Department, so a person
+  below L4 whose `role_type` is not listed has no row and stops
+  `fill:no_row`.
+- **The persona column is description only.** `route._row_applies`
+  filters on Status Live, approach, level, Department (below L4), size;
+  sub-niche and channel are checked in `matching_rows`. The column
+  ("Owner, CEO, COO, CFO, President", "Leasing Manager") is never compared;
+  the person's persona groups people at fill (the 2026-10-05 block).
 - **Hooks are unchanged.** Node 6 still holds podcast/mentorship picks
   only (`research.RESEARCH_LANES`). The C-suite sales row requires
   `outreach_hook`; the planner does not hold or stamp those picks, so
@@ -141,53 +231,63 @@ The load-bearing facts:
   people below L4 stop `fill:no_route` (correct), and 9 C-suite people
   whose slice on record from earlier plans says `mentorship` stop
   `fill:no_lane_demand` (no mentorship P that day). With the real blank
-  ids all 43 stop `route:no_campaign_id`.
+  ids all 43 stop `route:no_campaign_id`. (`fill:no_route` and
+  `fill:no_lane_demand` are retired codes; the 2026-10-05 block replaces
+  this fill.)
 
 ## The nodes
 
 | # | Node | Module | Ledger unit |
 |---|---|---|---|
-| 1 | Demand | `sheet.read_demand` | `demand` |
-| 2 | Pick accounts | `accounts.py` (U2) | `accounts` |
-| 3 | Fill per account | `accounts.py` / `fill.py` (U2) | `fill` |
-| 4 | Route | `route.py` (U3), over `sheet.read_campaigns` | `route` |
-| 5 | Research trigger | `route.py` / `research.py` (U3) | `research` |
-| 6 | Write-back | `writeback.py` (U1), driven off `dispatch execute`'s report | `writeback` |
-| — | Sweep (`sweep_state`) | `writeback.py` (U1) | `sweep` |
+| 1 | Demand + daily totals + Rules | `sheet.read_demand`, `sheet.read_daily_totals`, `sheet.read_rules` / `max_per_level` | `demand` |
+| 2 | Pick accounts | `accounts.py` (bank candidates first, never searched next) | `accounts` |
+| 3 | Refill trigger | `accounts.py` (`accounts:refill_needed` = never searched) | `accounts` (flag) |
+| 4 | Fill + allocate | `fill.py` (screening, one per level) + `allocate.py` (Share % split) | `fill` |
+| 5 | Route | `route.py`, the one assigned row over `sheet.read_campaigns` | `route` |
+| 6 | Research trigger | `research.py` | `research` |
+| 9 | Write-back | `writeback.py`, driven off `dispatch execute`'s report | `writeback` |
+| — | Sweep (`sweep_state`) | `writeback.py` | `sweep` |
 | — | Daily driver | `loop.py` | `batches` · `lanes` |
 
-This unit (U1) owns the spine every other node imports: `models.py`
-(dataclasses + lookup tables), `reasons.py` (the closed vocabulary),
-`sheet.py` (the only module that talks to Google Sheets), and
-`writeback.py` (pure computation over a dispatch report + a plan doc).
+The spine every node imports: `models.py` (dataclasses + lookup tables),
+`reasons.py` (the closed vocabulary), `sheet.py` (the only module that
+talks to Google Sheets). `run.py` wires nodes 1-6 and writes the
+artifacts; `__main__.py` is the CLI.
 
 ## Commands
 
 ```bash
 set -a && . ./.env && set +a
-python3 -m tools.planner plan --accounts 25                 # dry run (U2/U3 CLI)
+python3 -m tools.planner plan --accounts 25                 # dry run
+python3 -m tools.planner plan --accounts 25 --what-if-live --label whatif   # Planning rows read Live, dry only
 python3 -m tools.planner plan --accounts 25 --apply          # writes to Attio + the sheet
+python3 -m tools.planner plan --date 2026-10-05 --fixtures tools/planner/fixtures/allocation_oct_2026 --no-report
 python3 -m tools.planner writeback tools/ingest/runs/<date>-dispatch.json         # dry run
 python3 -m tools.planner writeback tools/ingest/runs/<date>-dispatch.json --apply
-python3 -m tools.planner loop                                # the whole day, dry
-python3 -m tools.planner loop --apply --label tuesday        # the whole day, for real
+python3 -m tools.planner loop                                # REFUSES (exit 2) until ported; the day runs via daily-loop.js
 python3 -m tools.planner plan --cohort tools/planner/runs/<date>-cohort.txt --label cohort-dry
-python3 -m tools.planner loop --cohort tools/planner/runs/<date>-cohort.txt --label cohort
 python3 -m tools.planner.test_planner                        # every suite, no network
 ```
 
-**Test modules** (all green as of 2026-10-04, run via `python3 -m
-tools.planner.test_planner`, no network): `test_sheet_writeback.py` 47,
-`test_accounts_fill.py` 43, `test_route_run.py` 32, `test_loop.py` 25, plus
-1 canonical-fixture route/research check in `test_planner.py` itself (the
-umbrella runner, not a separate suite). 148 test functions total.
+**Test modules** (all green as of 2026-10-05 after the WP-C fixes, run
+via `python3 -m tools.planner.test_planner`, no network):
+`test_sheet_writeback.py` 54, `test_allocate.py` 18,
+`test_accounts_fill.py` 42, `test_route_run.py` 46, `test_loop.py` 25,
+plus 1 canonical-fixture check in `test_planner.py` itself (the umbrella
+runner, not a separate suite). 186 test functions total. `fixtures/allocation_oct_2026/` is the allocation fixture (the live
+Oct 2026 month tab, the live Campaigns header with `Share %`, the Rules
+tab, four accounts whose people each land in one declared bucket); the
+tests patch it in memory, never on disk.
 `fixtures/campaigns_oct_2026/campaigns_tab.json` is a verbatim read-only
 snapshot of the live tab (2026-10-04); it lives in its own directory so
 `FixtureSheet.from_dir(fixtures/)` never sees two files naming the same
 range.
 
-`plan` writes `tools/planner/runs/<date>-plan.json` and
-`tools/planner/runs/<date>-routing.json`; `writeback` reads a persisted
+`plan` (not `--what-if-live`) writes `tools/planner/runs/<date>-plan.json`, `<date>-routing.json`,
+`<date>-research.json`, `<date>-refill.json` (`refill_accounts`: picked
+accounts never searched; `reverify_people`) and
+`<date>-<label>-contact.json` (the routed picks with `needs_contact`, the
+contact step's input); `writeback` reads a persisted
 dispatch report (`tools.ingest.report.build_report`'s shape) plus the plan
 doc it was run against. Each lane's E goes to the row whose column-A label
 matches in a fresh read of the month tab taken right before that write
@@ -196,7 +296,17 @@ the row `read_demand` saw; a label that is gone or on two rows writes
 nothing and stops `writeback:no_lane_row` / `writeback:ambiguous_lane`
 (detail `row_moved_not_found` / `row_ambiguous`).
 
-## `loop` — the daily driver
+## `loop` — the daily driver (NOT PORTED: the CLI refuses)
+
+**2026-10-05: `python3 -m tools.planner loop` exits 2 without doing
+anything** (`__main__.LOOP_NOT_PORTED`). Everything below describes the
+pre-persona driver: it refills with the email-first `tools.finder run
+--account` (paying for emails on everyone found, against "contact data
+only for picks"), ingests without `--accounts-file` (so `people_found_at`
+is never stamped and the same accounts are refilled every batch), has no
+contact step, and stops on lane E >= P instead of the daily total. The
+day runs through `context/process/workflows/daily-loop.js`. `loop.run_loop`
+and `test_loop.py` stay as the starting point of a port.
 
     python3 -m tools.planner loop [--apply] [--max-batches 20] [--label L]
                                   [--date YYYY-MM-DD] [--fixtures DIR] [--no-report]
@@ -206,10 +316,9 @@ A day is a LOOP of 25-account batches, never one big run (Luka,
 
 1. `plan` dry, **in process** (`run.plan`, one Attio and one sheet client
    for the whole day — the loop never shells out to itself).
-2. **Refill**, whenever node 3 named ANY picked account under 4 distinct
-   benched-emailable slices — independent of whether the lanes still need
-   more people (Luka, 2026-09-15: the outcome target is 4 emailable people
-   per account, every batch, not just enough to clear today's KPI):
+2. **Refill**, whenever the plan's `refill_accounts` names ANY picked
+   account (since 2026-10-05: a picked account never searched,
+   `people_found_at` empty): `loop.py` still calls the pre-persona
    `tools.finder run --account <domain> --cap-usd 2` per named account, up
    to all 25 picked, 6 children at a time, their `*-people.csv`
    concatenated into `tools/finder/runs/<date>-loop-<batch>-people.csv` and
@@ -331,16 +440,18 @@ Gotchas that are not obvious:
 |---|---|
 | `demand` | `demand:no_demand` · `demand:lane_dropped` · `demand:unknown_lane` · `demand:no_day_column` |
 | `accounts` | `accounts:not_available` · `accounts:no_domain` · `accounts:over_batch` · `accounts:cohort_unavailable` · `accounts:no_routable_row` |
-| `fill` | `fill:person_suppressed` · `fill:no_slice` · `fill:lane_mismatch` · `fill:no_email` · `fill:not_verified` · `fill:no_linkedin_url` · `fill:channel_busy` · `fill:slice_taken` · `fill:account_cap` · `fill:catch_all_cap` · `fill:bench_stale` · `fill:no_lane_demand` (this IS `FILL_PRECEDENCE`'s order, not an alphabetised list) |
-| `route` | `route:no_live_row` · `route:channel_mismatch` · `route:row_name_mismatch` · `route:sub_niche_excluded` · `route:no_campaign_id` · `route:exhausted_use_cases` (this IS `ROUTE_PRECEDENCE`'s order) |
+| `fill` | `fill:person_suppressed` · `fill:no_persona` · `fill:replied` · `fill:in_sequence` · `fill:contacted_recently` · `fill:lookup_failed` · `fill:no_row` · `fill:no_share` · `fill:exhausted_use_cases` · `fill:level_taken` · `fill:catch_all_cap` · `fill:account_cap` · `fill:held_planning` · `fill:over_daily_total` (this IS `FILL_PRECEDENCE`'s order, not an alphabetised list) |
+| `route` | `route:no_live_row` · `route:channel_mismatch` · `route:row_name_mismatch` · `route:sub_niche_excluded` · `route:no_campaign_id` · `route:exhausted_use_cases` · `route:no_e_row` · `route:segment_conflict` (this IS `ROUTE_PRECEDENCE`'s order) |
 | `research` | `research:hook_pending` · `research:hook_rejected` |
 | `writeback` | `writeback:no_day_column` · `writeback:no_lane_row` · `writeback:nothing_executed` · `writeback:already_written` · `writeback:ambiguous_lane` · `writeback:sheet_error` |
 | `sweep` | `sweep:not_dispatched` · `sweep:no_company` · `sweep:already_in_sequence` · `sweep:failed` |
 | `batches` | `loop:refill_failed` · `loop:ingest_failed` · `loop:plan_failed` · `loop:dispatch_failed` · `loop:unbalanced` |
 | `lanes` | `loop:kpi_short` · `loop:supply_exhausted` · `loop:max_batches` · `loop:cohort_done` (detail is always `E/P`) |
 
-Flags (never affect `balance()`): `demand:capped_by_supply` ·
-`accounts:refill_needed` · `accounts:not_in_queue` · `fill:catch_all_used` ·
+Flags (never affect `balance()`): `demand:capped_by_supply` (a lane's
+picks below its P) · `accounts:refill_needed` (picked, never searched) ·
+`fill:catch_all_used` · `fill:not_in_queue` · `fill:slice_derived` ·
+`fill:persona_from_title` · `fill:persona_from_level` · `fill:needs_contact` ·
 `route:multi_use_case` · `route:segment_merged` · `research:already_approved` ·
 `writeback:overwrote` · `loop:refill_incomplete` (a refill ran but one or
 more of its targeted accounts still hadn't reached 4 distinct
@@ -353,40 +464,23 @@ exactly one bucket.
 
 ## Gotchas
 
-- **`pick_accounts` orders survivors by FILLABLE bench first, recency
-  second** (fixed 2026-09-15, the dry-day defect; refined the same day,
-  cohort dry 3): a 25-account batch picked oldest last-touch first put 25
-  untouched, near-empty imports (38 benched total) ahead of 150 accounts
-  the finder had just filled with 4+ benched people each — the batch that
-  could hold 100 people filled 25. The key became
-  `(count == 0, -count, last_send is not None, last_send or date.min,
-  rid)` — more benched emailable people wins first, oldest last-touch only
-  breaks a tie at the same count. Re-run same-day: sum of benched people
-  across the 25 picked accounts went from 28 to 125 and fill went from 25
-  to 81 people, no code changed but the pick order.
-
-  That still ranked on raw bench count, which cohort dry 3 (2026-09-15)
-  showed was wrong for catch-all domains: `decisions.md` caps a catch-all
-  domain at ONE send per cycle (`CATCH_ALL_PER_ACCOUNT`) no matter how many
-  catch-all people sit on its bench, so a catch-all account with 10
-  catch-all-only people is worth exactly one fillable slot, not ten — yet
-  it still ranked, and occupied a slot, ahead of accounts that could
-  actually fill more. 5 of 25 picked accounts in that cohort filled only 1
-  person each this way, capping the batch at 85 instead of closer to 100.
-  The key is now `(fillable == 0, -fillable, last_send is not None,
-  last_send or date.min, rid)`, where `fillable` (`accounts._fillable_bench`)
-  is `min(4, Verified count)` plus one more slot only when the account has
-  a benched Catch-all person AND the company's own `catch_all` attribute
-  reads 'Yes', capped at 4 overall. `AccountPick.fillable` carries the
-  number into the plan doc (`to_dict()`) so an operator can see why an
-  account ranked where it did. `pick_cohort` never re-ranks (a cohort is
-  exact) but still computes and records `fillable` on each pick for the
-  same reason.
-- **A row's function is its `Department` column**; blank means WILDCARD
-  (and a five-token name like `podcast/L4/Owner/11-250/podcast` has no
-  function segment to fall back to). Routing matches on the person's
-  FIELDS (level, function, size, approach), never on a name prefix. An L4
-  person is never filtered on function at all (see the 2026-10-04 block).
+- **`pick_accounts` ranks by the people bank, not by verified emails.** The
+  key is `(0 if bank candidates else 1 if never searched else 2,
+  -levels covered, last_send is not None, last_send or date.min, rid)`:
+  an account whose banked, not-yet-contacted target people cover more
+  levels wins, a never-searched account comes next (it goes to Find People
+  and is listed in the refill output), oldest last-touch breaks ties.
+  `AccountPick.fillable` is the number of levels covered,
+  `bank_candidates` and `levels_with_candidates` say why; `pick_cohort`
+  never re-ranks but records the same fields. `benched_emailable` and
+  `distinct_slices` are still recorded because `loop.py` snapshots them.
+- **A row's Department is a comma list** (`CampaignRow.departments`);
+  blank means WILDCARD (and a five-token name like
+  `podcast/L4/Owner/11-250/podcast` has no function segment to fall back
+  to). The allocator compares it to the person's `role_type`
+  (`Operations`, `Leasing`, `Executive / Owner`, ...); route's field path
+  checks membership of the pick's function. Neither matches a name prefix.
+  An L4 person is never filtered on Department at all.
 - **Use case is the `copy-angle` column, and it must equal the name's last
   token** on every Live/Planning email row, because
   `tools.ingest.dispatch.use_case_token()` reads an enrollment's
@@ -400,11 +494,12 @@ exactly one bucket.
   lead must not count as "already tried this use case", the exact
   cohort-repair incident from 2026-09-15/16 (55 dead Instantly
   enrollments). Every OTHER enrollment, including `Paused`, still counts.
-- **Persona is never a routing filter** (2026-10-04). The column is a
-  human description (`Owner, CEO, COO, CFO, President`; `Leasing
-  Manager`) and the name's persona segment (`C-suite`, `Head`) is a label;
-  neither is compared against the pick. `PersonPick.persona` and
-  `SliceKey.persona` exist for reports only.
+- **Persona groups people; the persona COLUMN is never compared.** The
+  column is a human description (`Owner, CEO, COO, CFO, President`;
+  `Leasing Manager`) and the name's persona segment (`C-suite`, `Head`) is
+  a label. The person's persona (record, title, or level + role fallback)
+  decides which group they are split in; the row's level and Department
+  decide which rows the group can use.
 - **Every Campaigns-tab column is found by HEADER, never by position**
   (2026-09-30, after Luka inserted `Status` at column B and every column
   from B to J shifted right). `sheet.campaign_columns` matches the header
@@ -493,8 +588,10 @@ exactly one bucket.
   which values actually mismatched.
 - **`routing.json` carries the batch allowlist** (`route.with_people`,
   2026-09-15): one reserved top-level `"people"` key holding the sorted
-  record ids of `plan.json`'s `picks` — built from the SAME list, so the
-  plan and the allowlist cannot disagree. It is what makes "batches of 25
+  record ids of `plan.json`'s ROUTED `picks` (2026-10-05: a pick stopped at
+  route is left off, or it would ride a segment another pick routed) —
+  built from the SAME list, so the plan and the allowlist cannot disagree.
+  `writeback.went_ids` never credits a pick whose `campaign_ids` is `[]`. It is what makes "batches of 25
   accounts, no more" true at dispatch: routing is by SEGMENT but dispatch's
   population is the whole Campaign queue, so before this a 25-account batch
   routed 791 people who merely shared a segment key with a pick. Everyone

@@ -3,6 +3,7 @@ CLI for tools/planner.
 
     python3 -m tools.planner plan [--accounts 25] [--apply] [--date YYYY-MM-DD]
             [--label planner] [--fixtures DIR] [--no-report] [--cohort PATH]
+            [--what-if-live]
     python3 -m tools.planner writeback <dispatch-report.json> [--plan PATH] [--apply]
             [--force] [--date YYYY-MM-DD] [--label writeback] [--fixtures DIR] [--no-report]
     python3 -m tools.planner loop [--apply] [--max-batches 20] [--label L]
@@ -18,10 +19,23 @@ the cohort has more than `BATCH_CAP` ids. `loop --cohort` runs exactly one
 batch on the cohort and stops (a cohort is one batch by definition), never
 continuing on to pick other accounts.
 
-`loop` is the DAILY DRIVER: it runs `plan` -> refill -> `plan` -> dispatch on
-25 accounts at a time and keeps starting batches until every live lane's E
-reaches its P (Luka, 2026-09-15). `loop.py`'s own docstring is the design;
-this file only parses the flags.
+`--what-if-live` (2026-10-05, proofs only): the plan reads every Planning
+Campaigns-tab row as Live, in memory, with a placeholder id
+`whatif-row-<n>` where its id cell is blank, so a proof run shows what the
+allocator WOULD send once Luka flips the rows. It is dry-run only: combined
+with `--apply` the CLI exits 2 before any read, and `run.plan` refuses the
+pair too. Its routing.json carries placeholder ids, so it is never a
+dispatch input.
+
+`plan` writes `<date>-plan.json`, `<date>-routing.json`,
+`<date>-research.json`, `<date>-refill.json` (refill = picked accounts never
+searched, plus emails to re-verify) and `<date>-<label>-contact.json` (the
+routed picks with no sendable email yet, the contact step's input).
+
+`loop` REFUSES to run (exit 2, `LOOP_NOT_PORTED`, 2026-10-05): `loop.py`
+still drives the pre-persona chain (email-first finder refill, no contact
+step, lane E >= P). The day runs through
+`context/process/workflows/daily-loop.js` until `loop.py` is ported.
 
 `--fixtures DIR` swaps BOTH network seams for deterministic, network-free
 fakes: `sheet.FixtureSheet.from_dir(DIR)` for the sheet, and `_FixtureAttio`
@@ -35,6 +49,8 @@ path exists for a human running a CLI dry batch by hand.
         --fixtures tools/planner/fixtures --no-report          # normal demand
     python3 -m tools.planner plan --date 2026-09-15 \
         --fixtures tools/planner/fixtures/no_day --no-report   # demand:no_day_column
+    python3 -m tools.planner plan --date 2026-10-05 \
+        --fixtures tools/planner/fixtures/allocation_oct_2026 --no-report  # Share % allocation
 
 The second form's directory holds only `sheet_no_day.json` — no
 `attio_*.json` needed, since a day-less demand tab stops every lane at node
@@ -166,10 +182,13 @@ def cmd_plan(args) -> int:
     gsheet = _build_sheet(args)
     today = _parse_date(args.date)
 
+    if args.what_if_live:
+        print('WHAT-IF: Planning rows read as Live in memory (placeholder ids); '
+              'dry run only, never a dispatch input')
     report = run.plan(
         attio=attio, sheet=gsheet, today=today, accounts=args.accounts,
         apply=args.apply, label=args.label, write_run_report=not args.no_report,
-        cohort_path=args.cohort,
+        cohort_path=args.cohort, what_if_live=args.what_if_live,
     )
 
     print(report.get('ledger_rendered', ''))
@@ -179,7 +198,7 @@ def cmd_plan(args) -> int:
         return 1
 
     artifacts = report.get('artifacts', {})
-    for key in ('plan', 'routing', 'research', 'refill'):
+    for key in ('plan', 'routing', 'research', 'refill', 'contact'):
         print(f"{key}: {artifacts.get(key)}")
 
     _print_summary(attio, args.apply)
@@ -226,28 +245,21 @@ def cmd_writeback(args) -> int:
     return 0
 
 
+LOOP_NOT_PORTED = (
+    'loop is not ported to the 2026-10-05 chain and refuses to run: it refills with the '
+    'email-first `tools.finder run` (paying for emails on everyone it finds), ingests '
+    'without --accounts-file (so people_found_at is never stamped and the same accounts '
+    'are refilled every batch), has no contact step, and stops on lane E >= P instead of '
+    'the daily total. The day runs through context/process/workflows/daily-loop.js.'
+)
+
+
 def cmd_loop(args) -> int:
-    """The day, as a loop of `BATCH_CAP` batches. Every write this command
-    can make lives behind `--apply`, which it passes to `run.plan` and to
-    every child process; without it nothing writes anywhere."""
-    attio = _build_attio(args)
-    gsheet = _build_sheet(args)
-    today = _parse_date(args.date)
-
-    try:
-        exit_code, _report = loop_mod.run_loop(
-            attio=attio, sheet=gsheet, today=today, apply=args.apply,
-            max_batches=args.max_batches, label=args.label,
-            write_run_report=not args.no_report, cohort_path=args.cohort,
-        )
-    except loop_mod.LoopError as e:
-        # An invariant of the loop itself (a batch over 25, a BATCH_CAP that
-        # drifted between modules) — loud, and never a half-run day.
-        print(f'LOOP STOPPED — {e}', file=sys.stderr)
-        return 1
-
-    _print_summary(attio, args.apply)
-    return exit_code
+    """Refuses (exit 2) until `loop.py` is ported to find -> contact ->
+    daily totals (`LOOP_NOT_PORTED` says why). `loop.run_loop` stays for
+    its tests and for the port; nothing reaches it from the CLI."""
+    print(f'LOOP REFUSED — {LOOP_NOT_PORTED}', file=sys.stderr)
+    return 2
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -267,6 +279,8 @@ def build_parser() -> argparse.ArgumentParser:
     # BATCH_CAP check, which reads the cohort file to enforce the same
     # 25-account rule --accounts already gets.
     p_plan.add_argument('--cohort', default=None)
+    # Proofs only: Planning rows read as Live in memory; refused with --apply.
+    p_plan.add_argument('--what-if-live', dest='what_if_live', action='store_true')
     p_plan.set_defaults(func=cmd_plan)
 
     p_wb = sub.add_parser('writeback')
@@ -301,6 +315,9 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv=None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+    if getattr(args, 'what_if_live', False) and args.apply:
+        # Placeholder ids must never reach Attio, the sheet or dispatch.
+        parser.error('--what-if-live is dry-run only; it never runs with --apply')
     if getattr(args, 'accounts', None) is not None and args.accounts > BATCH_CAP:
         # Luka, 2026-09-15: batches of 25 accounts, no more; the daily KPI is
         # met by running more batches, never a bigger one (decisions.md).

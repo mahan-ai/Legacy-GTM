@@ -7,6 +7,12 @@ routes, via `CampaignRow.live`) and `approach`/`function`/`use_case`
 already read from its `Approach`/`Department`/`copy-angle` columns
 (`sheet.py`, 2026-10-04 — the name is a label that must agree with them).
 
+**One assigned row per pick (C3, 2026-10-05).** Fill's allocator gives
+every pick exactly one Campaigns-tab row (`PersonPick.campaign_row`, split
+by `Share %`); route checks only that row and hands dispatch exactly its
+one campaign id. The field-matching path below is for a pick with no
+assigned row.
+
 **Match on fields, never on a string prefix.** Routing compares the
 person's level, function, lane and size (and the account's sub-niche)
 against the row's columns; it never matches a name prefix, and never the
@@ -157,16 +163,18 @@ def _row_applies(row: models.CampaignRow, key: SliceKey) -> bool:
     may hold a list, `'L3,L4'`), falling back to the single `target_level`
     string when the tuple is empty.
 
-    Function: the row's `Department` (`row.function`), compared
-    case-insensitively; `None` (no Department, five-token name) is a
-    wildcard. A person at an `ANY_FUNCTION_LEVELS` level (L4) is never
-    filtered on function — C-suite rows reach executives in any department
-    (our data files them under Ops), and an L4 row's Department says what
-    the campaign is about, not who receives it.
+    Function: membership in the row's `Department` list (`row.departments`,
+    the comma-split cell, 2026-10-05; `row.function` alone for a row built
+    before that field existed), compared case-insensitively; an empty list
+    (no Department, five-token name) is a wildcard. A person at an
+    `ANY_FUNCTION_LEVELS` level (L4) is never filtered on function — C-suite
+    rows reach executives in any department (our data files them under
+    Ops), and an L4 row's Department says what the campaign is about, not
+    who receives it.
 
-    Persona is NOT a filter: the persona column is a human description
-    ("Owner, CEO, COO, CFO, President", "Leasing Manager") and never
-    compared against the pick.
+    The persona COLUMN is NOT a filter: it is a human description ("Owner,
+    CEO, COO, CFO, President", "Leasing Manager") and never compared against
+    the pick. (Persona groups people at fill time; that is `allocate.py`.)
 
     Only a Live row applies (`row.live`, derived from the `Status` column):
     Planning and Archived rows never route. A Live row with a
@@ -179,8 +187,9 @@ def _row_applies(row: models.CampaignRow, key: SliceKey) -> bool:
         return False
     if key.level not in (row.target_levels or (row.target_level,)):
         return False
-    if (key.level not in models.ANY_FUNCTION_LEVELS and row.function is not None
-            and (row.function or '').lower() != (key.function or '').lower()):
+    deps = row.departments or ((row.function,) if row.function else ())
+    if (key.level not in models.ANY_FUNCTION_LEVELS and deps
+            and (key.function or '').casefold() not in {d.casefold() for d in deps}):
         return False
     if not (key.size is None or row.employee_range == '' or _size_matches(row.employee_range, key.size)):
         return False
@@ -339,21 +348,92 @@ def routable(rows: list[models.CampaignRow], key: SliceKey,
             sub_niches: tuple[str, ...]) -> bool:
     """True when `matching_rows(...)` returns a non-empty usable list, OR
     stops only on a fixable defect of a Live row that otherwise fits the
-    person: `route:no_campaign_id` (the id cell is still blank) or
-    `route:row_name_mismatch` (the name disagrees with its columns). Fill
-    still assigns the person to that lane, so route stops them with the
-    declared reason naming the row — loud, never a silent `fill:no_route`.
-    Used by `fill.py` to choose which (lane, channel) pair a candidate
-    should be assigned to — never by `route_picks` itself, which calls
-    `matching_rows` directly and needs the real stop code, not a bare
-    bool."""
+    key: `route:no_campaign_id` (the id cell is still blank) or
+    `route:row_name_mismatch` (the name disagrees with its columns). A
+    read-only diagnostic for the field-matching path; fill no longer calls
+    it (2026-10-05: the allocator picks rows by persona, level, Department
+    and `Share %`), and `route_picks` calls `matching_rows` directly for
+    the real stop code."""
     _usable, stop_code, _detail = matching_rows(rows, key, sub_niches)
     return stop_code in (None, 'route:no_campaign_id', 'route:row_name_mismatch')
 
 
+def _route_assigned(pick: models.PersonPick, by_row: dict[int, models.CampaignRow],
+                    e_lanes: set[str] | None = None) -> tuple[models.Routed | None, str, str]:
+    """`(Routed, '', '')` or `(None, stop code, detail)` for a pick fill
+    already assigned to one row (C3, 2026-10-05: exactly one campaign per
+    pick). Only that row is checked, in `ROUTE_PRECEDENCE` order; another
+    row that would also fit is never considered, so the allocator's split
+    by `Share %` reaches dispatch unchanged."""
+    row = by_row.get(pick.campaign_row)
+    prefix = f'row {pick.campaign_row}'
+    if row is None or not row.live:
+        status = row.status if row is not None else 'missing'
+        return None, 'route:no_live_row', f'{prefix} ({status})'
+    prefix = f'row {row.row} {row.name}'
+    if row.channel != pick.channel:
+        return None, 'route:channel_mismatch', f'{prefix} channel={pick.channel}'
+    if row.name_mismatch:
+        return None, 'route:row_name_mismatch', f'{prefix}: {row.name_mismatch}'
+    applies, failed = _sub_niche_applies(row, pick.sub_niches)
+    if not applies:
+        return None, 'route:sub_niche_excluded', f'{prefix} sub_niche_failed={",".join(failed)}'
+    if not row.campaign_id:
+        return None, 'route:no_campaign_id', prefix
+    if row.use_case in pick.tried_use_cases:
+        return None, 'route:exhausted_use_cases', ','.join(sorted(pick.tried_use_cases))
+    lane = models.lane_key(row.channel, row.approach)
+    if e_lanes is not None and lane not in e_lanes:
+        return None, 'route:no_e_row', (f'{prefix}: no {lane} row on the month tab, so the '
+                                        f'send could never be counted against the daily total')
+    return models.Routed(
+        pick=pick, campaign_ids=(row.campaign_id,), use_cases=(row.use_case,),
+        required_vars=tuple(sorted(row.required_vars)), channel=row.channel,
+    ), '', ''
+
+
+def _segment_conflict(one: models.Routed, segments: dict[str, tuple]) -> tuple[str, str]:
+    """`('', '')` when dispatch's segment routing will send this pick to its
+    own one campaign with its own required vars; else the stop. Dispatch
+    routes by SEGMENT (`dispatch.normalize_routing` + `assign`, least-loaded
+    campaign among the segment's ids), so a segment holding two campaigns
+    would split people evenly whatever their `Share %` row, and a union of
+    required vars would hold a sales pick on a podcast row's
+    `outreach_hook`. The first pick in a segment claims it; a later pick
+    with the same campaign and vars shares it (`route:segment_merged`); a
+    later pick with a different one stays banked for the next batch. This
+    stop goes away once dispatch reads a per-person campaign map (the
+    plan's `campaign_ids` per pick) ahead of the segment table."""
+    key, _facts = key_and_facts(one.pick.person, one.pick.company)
+    mine = (tuple(sorted(one.campaign_ids)), tuple(sorted(one.required_vars)))
+    claimed = segments.setdefault(key, mine)
+    if claimed == mine:
+        return '', ''
+    return 'route:segment_conflict', (f'segment {key} already routes to {list(claimed[0])} '
+                                      f'(require {list(claimed[1])}); this pick has '
+                                      f'{list(mine[0])}')
+
+
 def route_picks(picks: list[models.PersonPick], rows: list[models.CampaignRow],
-                 stage) -> tuple[list[models.Routed], dict[str, dict]]:
+                 stage, e_lanes: set[str] | None = None,
+                 ) -> tuple[list[models.Routed], dict[str, dict]]:
     """(routed, routing table). Every pick ARRIVES at `stage`.
+
+    `e_lanes` is the set of `models.lane_key`s that have a row on today's
+    month tab (P filled or blank; `sheet.e_lanes`). An assigned pick whose
+    row's lane is not in it stops `route:no_e_row`: write-back could never
+    record its send, so the daily total would never see it and later
+    batches would overshoot. `None` skips the check (unit tests, old callers).
+
+    **A pick with `campaign_row` set** (every pick fill makes since
+    2026-10-05) routes ONLY to that row (`_route_assigned`): one campaign
+    id, one use case, the row's own required vars. Because dispatch still
+    routes by segment, such a pick whose segment another assigned pick
+    already holds with a different campaign or different required vars
+    stops `route:segment_conflict` (`_segment_conflict`), so the split by
+    `Share %` reaches dispatch unchanged for everyone who passes. The rest
+    of this docstring describes the path for a pick with no assigned row (a
+    hand-built pick, or a plan from before the allocator).
 
     `matching_rows()` decides applicability and usability first — its stop
     code, if any, is the stop, with `SliceKey.as_prefix()` as the `detail`.
@@ -371,9 +451,21 @@ def route_picks(picks: list[models.PersonPick], rows: list[models.CampaignRow],
     candidate set, dispatch picks within it.
     """
     routed: list[models.Routed] = []
+    by_row = {r.row: r for r in rows}
+    segments: dict[str, tuple] = {}     # segment key -> (campaigns, require) of assigned picks
 
     for pick in picks:
         stage.arrive(pick)
+        if pick.campaign_row is not None:
+            one, stop_code, detail = _route_assigned(pick, by_row, e_lanes)
+            if one is not None:
+                stop_code, detail = _segment_conflict(one, segments)
+            if stop_code:
+                stage.stop(pick, stop_code, detail=detail)
+            else:
+                stage.pass_on(pick)
+                routed.append(one)
+            continue
         key = slice_key(pick)
 
         usable, stop_code, extra_detail = matching_rows(rows, key, pick.sub_niches)
@@ -427,9 +519,11 @@ def routing_table(routed: list[models.Routed], stage) -> dict[str, dict]:
 
     Two picks that share a segment key have their campaign ids and required
     vars UNIONed (sorted, de-duplicated) and the second one is flagged
-    'route:segment_merged'. Union is safe for `require` because
-    `outreach_track` is part of the segment key, so a segment never mixes
-    lanes.
+    'route:segment_merged'. For assigned picks (one row each) the union is
+    always a no-op: `route_picks` already stopped any pick whose segment
+    holds a different campaign (`route:segment_conflict`). Only the
+    field-matching path still unions different campaigns, by design
+    (dispatch picks within the set).
     """
     table: dict[str, dict] = {}
     for r in routed:
@@ -476,9 +570,12 @@ def with_people(table: dict[str, dict], pick_dicts: list[dict],
     **One source, by construction.** `pick_dicts` is the SAME list `run.plan`
     writes into plan.json's `picks` — not a re-derivation from `routed`, not a
     second pass over `picks` — so the plan and the allowlist cannot disagree.
-    Every pick is on it, routed or not: a pick the routing table has no
-    segment for is already stopped at `route`, and listing it here keeps the
-    allowlist meaning "the batch", not "the routable part of the batch".
+    **Only ROUTED picks are on it** (2026-10-05). A pick stopped at `route`
+    whose segment another pick routed would otherwise ride that segment to
+    a campaign the planner refused it (`route:segment_conflict`,
+    `route:no_campaign_id`, ...); off the allowlist, dispatch stops it
+    `dispatch:not_in_batch`.
+
 
     Sorted and de-duplicated; a pick dict with no `record_id` (a dry-run
     person with no Attio record yet) is skipped rather than written as null.
@@ -507,8 +604,9 @@ def with_people(table: dict[str, dict], pick_dicts: list[dict],
     gap: every pick's channel is now recorded, whether it routed or not.
     """
     out = dict(table)
+    routed_ids = {r.pick.record_id for r in routed if r.pick.record_id}
     out[PEOPLE_KEY] = sorted({d.get('record_id') for d in pick_dicts
-                              if d.get('record_id')})
+                              if d.get('record_id') in routed_ids})
     channels: dict[str, str] = {}
     for r in routed:
         for cid in r.campaign_ids:

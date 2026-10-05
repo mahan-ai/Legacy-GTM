@@ -29,8 +29,8 @@ budget but no Email row was live (today's exact state): `LaneBudget.take`
 would actually succeed, spending real demand and an account-cap slot on a
 pick that could only ever die at `route:no_live_row` /
 `route:channel_mismatch`. `fill:no_route` fires instead, immediately,
-before budget or a slot is ever touched — see `models.NO_ROUTE`'s
-docstring.
+before budget or a slot is ever touched (`models.NO_ROUTE`, both retired
+2026-10-05, below).
 
 **2026-10-04, `route:row_name_mismatch`.** The Campaigns tab's `Approach`
 and `copy-angle` columns are the source of truth for a row's lane and use
@@ -43,6 +43,31 @@ nobody, and a pick whose only matching rows are like that stops here,
 with the row(s) named in the detail. Precedence: right after
 `route:channel_mismatch` (it is a defect of the matched row itself, before
 any account fact like sub-niche is asked).
+
+**2026-10-05, Share % allocation (15-process-upgrade-build.md C6).** Fill
+no longer chooses a lane per person; it takes banked people per persona and
+splits them over the Live + Planning campaign rows by `Share %`. The old
+slice/lane/channel/email codes are gone (`fill:no_email`, `not_verified`,
+`no_slice`, `lane_mismatch`, `no_route`, `slice_taken`, `bench_stale`,
+`no_lane_demand`, `no_linkedin_url`, `channel_busy`). Why each new code exists:
+
+- `fill:no_persona`: persona groups people; no persona, no group, no row.
+- `fill:replied` / `fill:in_sequence` / `fill:contacted_recently`: the
+  90-day re-contact rule and "never two sequences at once".
+- `fill:lookup_failed`: contact data only for picks, and a lookup that
+  failed inside 30 days is not paid for again.
+- `fill:no_row` / `fill:no_share`: the persona has no Live/Planning row at
+  its level and department, or every such row's share is blank or 0.
+- `fill:exhausted_use_cases`: every eligible row's copy-angle already reached
+  this person.
+- `fill:level_taken`: one person per level per account (the Rules tab).
+- `fill:held_planning`: allotted to a Planning row, so held in the bank.
+- `fill:over_daily_total`: trimmed to the channel's remaining daily total.
+
+Flags: `fill:persona_from_title` / `fill:persona_from_level` say how a
+blank persona was derived; `fill:needs_contact` marks a pick with no
+sendable email yet. `accounts:refill_needed` now means the picked account
+was never searched (`people_found_at` empty).
 """
 
 PLANNER_STAGES = ('demand', 'accounts', 'fill', 'route', 'research', 'writeback', 'sweep',
@@ -70,17 +95,18 @@ REASONS = {
         # 2026-09-15).
         'accounts:no_routable_row',
     }),
-    'fill': frozenset({
-        'fill:person_suppressed', 'fill:no_email', 'fill:not_verified',
-        'fill:no_slice', 'fill:lane_mismatch', 'fill:slice_taken',
-        'fill:account_cap', 'fill:catch_all_cap', 'fill:bench_stale',
-        'fill:no_lane_demand', 'fill:no_linkedin_url', 'fill:channel_busy',
-        'fill:no_route',
-    }),
+    'fill': frozenset(),  # set from FILL_PRECEDENCE below, the one ordered list
     'route': frozenset({
         'route:no_live_row', 'route:sub_niche_excluded',
         'route:no_campaign_id', 'route:exhausted_use_cases',
         'route:channel_mismatch', 'route:row_name_mismatch',
+        # Dispatch routes by segment, so two assigned picks that share a
+        # segment but not a campaign row cannot both reach it intact; the
+        # later one stays banked (`route._segment_conflict`, 2026-10-05).
+        'route:segment_conflict',
+        # The pick's lane has no row on the month tab, so its send could
+        # never be written to E and never lower the daily total (2026-10-05).
+        'route:no_e_row',
     }),
     'research': frozenset({
         'research:hook_pending', 'research:hook_rejected',
@@ -120,6 +146,7 @@ REASONS = {
 
 FLAGS = {
     'demand': frozenset({'demand:capped_by_supply'}),
+    # The picked account was never searched (`people_found_at` empty, C3).
     'accounts': frozenset({'accounts:refill_needed'}),
     # `fill:not_in_queue` lives here, not under `accounts`, because
     # `accounts.flag_unqueued` is called with the person PICKS `fill.fill`
@@ -128,7 +155,9 @@ FLAGS = {
     # accounts`'s `stage.arrive(companies)`), so a person id flagged there
     # raises `LedgerError: ... flagged but never arrived`. See `accounts.
     # flag_unqueued`'s docstring.
-    'fill': frozenset({'fill:catch_all_used', 'fill:not_in_queue', 'fill:slice_derived'}),
+    'fill': frozenset({'fill:catch_all_used', 'fill:not_in_queue', 'fill:slice_derived',
+                       'fill:persona_from_title', 'fill:persona_from_level',
+                       'fill:needs_contact'}),
     'route': frozenset({'route:multi_use_case', 'route:segment_merged'}),
     'research': frozenset({'research:already_approved'}),
     'writeback': frozenset({'writeback:overwrote'}),
@@ -144,14 +173,14 @@ FLAGS = {
 }
 
 FILL_PRECEDENCE = (
-    'fill:person_suppressed', 'fill:no_slice', 'fill:lane_mismatch',
-    'fill:no_route', 'fill:no_email', 'fill:not_verified',
-    'fill:no_linkedin_url', 'fill:channel_busy', 'fill:slice_taken',
-    'fill:account_cap', 'fill:catch_all_cap', 'fill:bench_stale',
-    'fill:no_lane_demand',
+    'fill:person_suppressed', 'fill:no_persona', 'fill:replied', 'fill:in_sequence',
+    'fill:contacted_recently', 'fill:lookup_failed', 'fill:no_row', 'fill:no_share',
+    'fill:exhausted_use_cases', 'fill:level_taken', 'fill:catch_all_cap', 'fill:account_cap',
+    'fill:held_planning', 'fill:over_daily_total',
 )
+REASONS['fill'] = frozenset(FILL_PRECEDENCE)
 ROUTE_PRECEDENCE = (
     'route:no_live_row', 'route:channel_mismatch', 'route:row_name_mismatch',
     'route:sub_niche_excluded', 'route:no_campaign_id',
-    'route:exhausted_use_cases',
+    'route:exhausted_use_cases', 'route:no_e_row', 'route:segment_conflict',
 )

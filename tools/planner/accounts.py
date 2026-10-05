@@ -5,10 +5,12 @@ tools/planner/accounts.py — nodes 2 (pick accounts) and 3 (refill trigger),
 Node 2 turns "today's demand" into a concrete list of accounts to work: only
 **Available** accounts (`tools/ingest/account_state.py` is the state
 machine, shared with `screen.py` — see that module's docstring for why
-recency, never `outcome`, decides "in sequence"), oldest last-touch first,
-capped at the batch size. Node 3 rides along for free: every picked account
-already has its people and enrollments in hand, so checking whether it has
-enough of a bench to survive four sends costs nothing extra.
+recency, never `outcome`, decides "in sequence"), accounts with banked,
+not-yet-contacted target people first, capped at the batch size. Banked
+people carry no email by design, so the bank counts as incoming emailable
+when the state is read (`_assess`). Node 3 rides along: a picked account
+nobody has searched yet (`companies.people_found_at` empty) is listed for
+the finder.
 
 Every candidate account ARRIVES at the caller's `stage` — the ledger law
 (`context/process/e2e-tests.md`) applies to accounts here exactly as it
@@ -29,7 +31,7 @@ from tools.ingest.attio import Attio
 from tools.ingest import account_state
 from tools.ingest.queue import Queue
 
-from . import models
+from . import fill, models
 from . import route as route_mod
 from .models import AccountPick, SENDABLE_VERIFICATION
 
@@ -185,154 +187,130 @@ def benched_emailable(people: list[dict], view) -> tuple[int, int, list[str]]:
     return count, len(slices), slices
 
 
-def _fillable_bench(view, company: dict) -> int:
-    """The account's FILLABLE bench — the ranking key `pick_accounts` sorts
-    on (2026-09-15, cohort dry 3), replacing raw `benched_emailable` count.
-
-    `min(4, view.verified_people)` — a benched Verified person is a real,
-    standing send slot, one per person, up to `account_state.ACCOUNT_CAP`
-    (4) — plus ONE more slot when, and only when, the account has at least
-    one benched Catch-all person (`view.catch_all_people > 0`) AND the
-    company's own `catch_all` attribute reads 'Yes': `decisions.md` caps a
-    catch-all domain at ONE send per cycle (`CATCH_ALL_PER_ACCOUNT`), so ten
-    catch-all-only people on the bench are worth exactly the same one
-    fillable slot as having just one. The whole thing is capped at 4 —
-    a catch-all account already at 4 Verified gets no 5th slot from the
-    bonus.
-
-    The finding this fixes: cohort dry 3 (2026-09-15) ranked 5 of 25 picked
-    accounts by raw bench count even though each could only ever fill ONE
-    person that cycle (a catch-all domain with a pile of catch-all-only
-    people) — they still occupied 5 of the batch's 25 slots, capping the
-    batch at 85 instead of closer to 100.
-
-    Reuses `view.verified_people` / `view.catch_all_people`
-    (`tools.ingest.account_state.account_view`) rather than re-walking
-    `people` a third time: those two counts already apply the exact
-    eligibility this needs (not active at this account, has an email,
-    Verified/Catch-all verification, not do_not_contact, not an
-    UNREACHABLE_CONTACT_STATUS — see that module's `account_view`
-    docstring). A company Attio has never probed for catch-all
-    (`catch_all` is 'Unknown' or unset, not 'Yes') never earns the bonus
-    even when a person's own `email_verification` happens to read
-    'Catch-all' — the bonus prices in the COMPANY's known catch-all state,
-    never a stray per-person value.
-    """
-    bonus = 1 if (view.catch_all_people > 0
-                  and Attio.value(company, 'catch_all') == 'Yes') else 0
-    return min(4, min(4, view.verified_people) + bonus)
-
-
 def _has_routable_row(sub_niches: tuple[str, ...],
                       rows: list[models.CampaignRow] | None) -> bool:
-    """True when at least one Campaigns-tab row with Status Live (`row.live`;
-    Planning and Archived rows never count) has a sub-niche cell that can
-    match this account, by the exact two-taxonomy rule node 5 routes with
-    (`route._sub_niche_applies`). An account whose sub-niche values route to
-    no live row at all can only ever reach `route:sub_niche_excluded`
-    downstream — and only after it has already spent one of this batch's
-    slots for zero output — so node 2 refuses it before that happens
-    (`accounts:no_routable_row`, 2026-09-15).
+    """True when at least one Live or Planning Campaigns-tab row has a
+    sub-niche cell that can match this account, by the exact two-taxonomy
+    rule routing uses (`route._sub_niche_applies`). Planning counts because
+    fill holds a Planning share visibly (`fill:held_planning`) instead of
+    hiding the account here; only Archived rows never count. An account no
+    row can take would spend a batch slot for zero output, so node 2 refuses
+    it (`accounts:no_routable_row`).
 
-    `rows` is the SAME list `run.plan` already read once via
-    `sheet.read_campaigns` before node 2 runs — never a second sheet read
-    from here. `None`/empty means the caller hasn't wired the tab through
-    (a fixture, or a caller other than `run.plan`) and reads as "not
-    checked": this gate is additive, never the reason an unwired caller
-    starts picking nothing at all.
+    `rows` is the SAME list `run.plan` already read via
+    `sheet.read_campaigns`; `None`/empty means "not checked" (a fixture, or a
+    caller that did not wire the tab through), never "nothing routes".
     """
     if not rows:
         return True
     return any(route_mod._sub_niche_applies(row, sub_niches)[0]
-              for row in rows if row.live)
+               for row in rows if row.status != models.STATUS_ARCHIVED)
+
+
+def _assess(company: dict, people: list[dict], enrollments: list[dict], *, today: date,
+            persona_fn) -> tuple[object, list, bool]:
+    """(view, bank candidates, never_searched). Banked people carry no email
+    by design, so the account state machine alone would read every bank-only
+    account Exhausted; the bank (or a search that has not run yet) counts as
+    incoming emailable, the hook `account_view` already has for refills."""
+    view = account_state.account_view(company, people, enrollments, today=today)
+    never_searched = not Attio.value(company, 'people_found_at')
+    cands: list = []
+    if view.state in ('Available', 'Exhausted'):
+        cands = fill.bank_candidates(people, enrollments, view, today=today,
+                                     persona_fn=persona_fn)
+        if view.state == 'Exhausted' and (cands or never_searched):
+            incoming = len(cands) + (1 if never_searched else 0)
+            view = account_state.account_view(company, people, enrollments, today=today,
+                                              incoming_emailable=incoming)
+    return view, cands, never_searched
+
+
+def _gate(company: dict, view, rows) -> tuple[str | None, str]:
+    """The first-match-wins account stops, shared by both pickers."""
+    if view.state != 'Available':
+        return 'accounts:not_available', view.state
+    if _account_domain(company) is None:
+        return 'accounts:no_domain', ''
+    if not _has_routable_row(tuple(Attio.options(company, 'sub_niche')), rows):
+        return 'accounts:no_routable_row', ''
+    return None, ''
+
+
+def _levels(cands: list) -> list[str]:
+    return sorted({s.level for s in cands})
+
+
+def _account_pick(company: dict, people: list[dict], enrollments: list[dict], view,
+                  cands: list) -> tuple[AccountPick, list[str]]:
+    count, distinct, slices = benched_emailable(people, view)
+    levels = _levels(cands)
+    pick = AccountPick(
+        record_id=Attio.record_id(company),
+        name=Attio.value(company, 'name'),
+        domain=_account_domain(company),
+        employee_range=Attio.value(company, 'employee_range'),
+        sub_niches=tuple(Attio.options(company, 'sub_niche')),
+        view=view,
+        last_touch=view.last_send,
+        benched_emailable=count,
+        distinct_slices=distinct,
+        fillable=len(levels),
+        bank_candidates=len(cands),
+        levels_with_candidates=tuple(levels),
+        people_found_at=Attio.value(company, 'people_found_at'),
+        company=company,
+        people=tuple(people),
+        enrollments=tuple(enrollments),
+    )
+    return pick, slices
+
+
+def _refill(pick: AccountPick, slices: list[str], stage, refill: list[dict]) -> None:
+    """Node 3: a picked account nobody has searched yet goes to the finder.
+    An account already searched is never re-searched from here; its bank is
+    what it is until a human decides otherwise."""
+    stage.flag(pick.record_id, 'accounts:refill_needed', 'never searched (people_found_at empty)')
+    refill.append({
+        'record_id': pick.record_id,
+        'name': pick.name,
+        'domain': pick.domain,
+        'employee_range': pick.employee_range,
+        'people_found_at': None,
+        'bank_candidates': pick.bank_candidates,
+        'benched_emailable': pick.benched_emailable,
+        'distinct_slices': pick.distinct_slices,
+        'slices': slices,
+    })
 
 
 def pick_accounts(attio, n: int, *, today: date, stage, universe=None,
-                  rows: list[models.CampaignRow] | None = None
+                  rows: list[models.CampaignRow] | None = None, persona_fn=None
                   ) -> tuple[list[AccountPick], list[dict]]:
     """(picked, refill_candidates). Node 2 + node 3.
 
-    Every candidate company ARRIVES at `stage` — its record id is the
-    ledger row. Precedence is first-match-wins, so a company lands in
-    exactly one bucket:
+    Every candidate company ARRIVES at `stage`. Per company, first the bank
+    (`_assess`: banked, persona-labelled, not-yet-contacted people via
+    `fill.bank_candidates`, with `persona_fn=None` meaning the level + role
+    fallback, exactly as in fill), then the stops, first match wins:
 
-      1. `view.state != 'Available'` -> `accounts:not_available`, with the
-         state name as the detail (In sequence / Engaged / Cooling /
-         Exhausted / Blocked all read the same account-state machine
-         `screen.py` uses, so a person suppressed there and an account
-         skipped here always agree).
-      2. no bare domain on `domains`  -> `accounts:no_domain`.
-      3. its sub-niche values route to no LIVE Campaigns-tab row at all
-         (`_has_routable_row`, against `rows`) -> `accounts:no_routable_row`
-         (2026-09-15) — refused here, before it can spend a batch slot for
-         zero output at `route`. `rows` is the same list `run.plan` already
-         read via `sheet.read_campaigns`; this function never reads the
-         sheet itself.
+      1. state not Available -> `accounts:not_available`, the state as detail
+         (a searched account with an empty bank stays Exhausted here);
+      2. no bare domain -> `accounts:no_domain`;
+      3. no Live or Planning row can take its sub-niche ->
+         `accounts:no_routable_row`.
 
-    Survivors are ordered to fill people, not to visit accounts (fixed
-    2026-09-15, the dry-day defect, then refined the same day — cohort dry
-    3): the daily KPI is met by pushing PEOPLE into campaigns, and a
-    25-account batch spent on accounts with almost no bench, or with bench
-    that can only ever fill ONE slot, wastes the batch. So the order is:
+    Survivors are ranked to fill people, not to visit accounts:
 
-        key = (fillable == 0, -fillable,
+        key = (0 if bank else (1 if never searched else 2), -levels with a candidate,
                view.last_send is not None, view.last_send or date.min, rid)
 
-    `fillable` (`_fillable_bench`) is the account's bench capped at what it
-    could actually fill this cycle — `min(4, Verified count)` plus one more
-    slot only when the account has a benched Catch-all person AND the
-    company itself is a known catch-all domain, capped at 4 overall — NOT
-    the raw `benched_emailable` count used before. Accounts with at least
-    one fillable slot sort before accounts with none, ranked by MORE
-    fillable slots first; oldest last-touch is only the TIE-BREAKER within
-    each of those bands (a never-touched account, having nothing to
-    compare, still sorts before any touched one at the same fillable
-    count).
-
-    Why raw bench count was wrong (cohort dry 3, 2026-09-15): a catch-all
-    domain can only ever spend ONE catch-all address per cycle
-    (`CATCH_ALL_PER_ACCOUNT`, decisions.md) no matter how many catch-all
-    people sit on its bench. Ranking by raw `benched_emailable` let 5 of 25
-    picked accounts be catch-all domains with a pile of catch-all-only
-    people — each worth one send, not four — that still occupied 5 of the
-    batch's 25 slots, capping the batch at 85 instead of closer to 100.
-    Ranking by `fillable` instead means an account's rank reflects how many
-    people it can actually send to this cycle, not how many happen to sit
-    on its bench.
-
-    Before that, the 2026-09-15 dry run picked 25 untouched, almost-empty
-    imports (38 benched total) ahead of 150 accounts the finder had just
-    filled with 4+ benched people each, purely because "untouched" beat
-    "touched today" under the old oldest-last-touch-first rule — bench
-    depth (now fillable depth) as the primary sort, recency as the
-    tie-break, fixes both defects with the same key shape.
-
-    A `fillable == 0` survivor cannot actually occur through this function
-    today: `account_state.account_view` forces zero-emailable accounts to
-    Exhausted before they ever read Available, so they stop at step 1
-    above and never reach this ordering at all. The `fillable == 0` band in
-    the key is kept anyway — cheap, and it is exactly the accounts that
-    would be pure refill candidates (see below) if that invariant ever
-    changed; `test_pick_accounts_new_order_ranks_bench_over_recency` and
-    `test_pick_accounts_ranks_by_fillable_bench` exercise the ranking
-    directly rather than assuming the invariant holds forever.
-
-    There is no `last_touched` field on companies in this workspace
-    (verified 2026-09-15) — `AccountView.last_send`, derived from the
-    enrollment rows, IS the last touch; nothing here invents a field
-    account_state doesn't already expose.
-
-    The first `n` survivors pass; every remaining survivor stops
-    `accounts:over_batch`. For each PICKED account, `benched_emailable` runs
-    for free (its people and enrollments are already in hand, and its count
-    is exactly what the ordering above already needed): fewer than 4
-    distinct slices flags `accounts:refill_needed` and the account is
-    appended to `refill_candidates`, the hand-off list `tools/finder`
-    consumes — unaffected by the new order, which only changes WHICH
-    accounts land in the first `n`, never how a picked account's own bench
-    is judged. An account with ZERO emailable people never reaches this
-    function at all — `account_state.account_view` already reads that as
-    Exhausted, and it stops at step 1.
+    An account with banked people comes first, the more levels it can fill
+    the better (one person per level per account is the unit); then accounts
+    never searched, which the finder fills this cycle; then anything else.
+    Oldest last-touch only breaks ties. The first `n` pass; the rest stop
+    `accounts:over_batch`. Picked accounts never searched flag
+    `accounts:refill_needed` and are listed in `refill_candidates`.
     """
     if universe is None:
         universe = load_universe(attio)
@@ -340,118 +318,51 @@ def pick_accounts(attio, n: int, *, today: date, stage, universe=None,
 
     stage.arrive(companies)
 
-    survivors: list[tuple[dict, list[dict], list[dict], object, int, int, list[str], int]] = []
+    survivors: list[tuple] = []
     for company in companies:
         rid = Attio.record_id(company)
         people = people_by_company.get(rid, [])
         enrollments = enrollments_by_company.get(rid, [])
-        view = account_state.account_view(company, people, enrollments, today=today)
-        if view.state != 'Available':
-            stage.stop(rid, 'accounts:not_available', view.state)
+        view, cands, never_searched = _assess(company, people, enrollments, today=today,
+                                              persona_fn=persona_fn)
+        stop, detail = _gate(company, view, rows)
+        if stop:
+            stage.stop(rid, stop, detail)
             continue
-        if _account_domain(company) is None:
-            stage.stop(rid, 'accounts:no_domain')
-            continue
-        sub_niches = tuple(Attio.options(company, 'sub_niche'))
-        if not _has_routable_row(sub_niches, rows):
-            stage.stop(rid, 'accounts:no_routable_row')
-            continue
-        count, distinct, slices = benched_emailable(people, view)
-        fillable = _fillable_bench(view, company)
-        survivors.append((company, people, enrollments, view, count, distinct, slices, fillable))
+        key = (0 if cands else (1 if never_searched else 2), -len(_levels(cands)),
+               view.last_send is not None, view.last_send or date.min, rid)
+        survivors.append((key, company, people, enrollments, view, cands, never_searched))
 
-    survivors.sort(key=lambda row: (
-        row[7] == 0, -row[7],
-        row[3].last_send is not None, row[3].last_send or date.min, Attio.record_id(row[0]),
-    ))
+    survivors.sort(key=lambda s: s[0])
 
     picked: list[AccountPick] = []
     refill_candidates: list[dict] = []
-    for index, (company, people, enrollments, view, count, distinct, slices, fillable) in enumerate(survivors):
+    for index, (_key, company, people, enrollments, view, cands, never_searched) in enumerate(survivors):
         rid = Attio.record_id(company)
         if index >= n:
             stage.stop(rid, 'accounts:over_batch')
             continue
-
         stage.pass_on(rid)
-        pick = AccountPick(
-            record_id=rid,
-            name=Attio.value(company, 'name'),
-            domain=_account_domain(company),
-            employee_range=Attio.value(company, 'employee_range'),
-            sub_niches=tuple(Attio.options(company, 'sub_niche')),
-            view=view,
-            last_touch=view.last_send,
-            benched_emailable=count,
-            distinct_slices=distinct,
-            fillable=fillable,
-            company=company,
-            people=tuple(people),
-            enrollments=tuple(enrollments),
-        )
+        pick, slices = _account_pick(company, people, enrollments, view, cands)
         picked.append(pick)
-
-        if distinct < 4:
-            stage.flag(rid, 'accounts:refill_needed', f'{count} emailable in {distinct} slices')
-            refill_candidates.append({
-                'record_id': rid,
-                'name': pick.name,
-                'domain': pick.domain,
-                'employee_range': pick.employee_range,
-                'benched_emailable': count,
-                'distinct_slices': distinct,
-                'slices': slices,
-            })
+        if never_searched:
+            _refill(pick, slices, stage, refill_candidates)
 
     return picked, refill_candidates
 
 
 def pick_cohort(attio, cohort_ids: list[str], *, today: date, stage, universe=None,
-                rows: list[models.CampaignRow] | None = None
+                rows: list[models.CampaignRow] | None = None, persona_fn=None
                 ) -> tuple[list[AccountPick], list[dict]]:
     """(picked, refill_candidates) — the `--cohort PATH` variant of node 2
-    (Luka, 2026-09-15: "I only care about the 25 accounts, I don't want
-    other test data in there"). The accounts stage does not PICK here: it
-    takes exactly `cohort_ids`, in the order the cohort file gave them, and
-    arrives ONLY those ids — every other Available account in the universe
-    is never even arrived, because the cohort IS the batch, not a pool to
-    rank and truncate.
+    (Luka, 2026-09-15: "I only care about the 25 accounts"). It arrives ONLY
+    `cohort_ids`, in file order, because the cohort IS the batch.
 
-    Precedence, first-match-wins, same idea as `pick_accounts`:
-
-      1. the id has no company record in `universe` at all ->
-         `accounts:cohort_unavailable` (`load_cohort`'s `by_ids` read
-         simply omits an id Attio doesn't have; this is the only place that
-         absence is turned into a ledger row).
-      2. `view.state != 'Available'` -> `accounts:not_available`, same
-         detail (the state name) `pick_accounts` uses — a found-but-unusable
-         cohort account reads exactly like a found-but-unusable universe
-         account, same account-state machine.
-      3. no bare domain on `domains` -> `accounts:no_domain`.
-      4. its sub-niche values route to no LIVE Campaigns-tab row at all
-         (`_has_routable_row`, against `rows`) -> `accounts:no_routable_row`
-         (2026-09-15), same check `pick_accounts` runs — a cohort id that
-         cannot route is reported here, not silently filled. `rows` is the
-         same list `run.plan` already read; this function never reads the
-         sheet itself.
-
-    Survivors are picked in COHORT FILE ORDER, never re-ranked by bench
-    depth or recency — there is nothing to rank when the batch is a fixed,
-    human-picked list, and the whole point of a cohort is that it names the
-    batch instead of the bench-depth sort choosing it. There is no
-    `accounts:over_batch` here: the CLI already refuses a cohort longer
-    than `BATCH_CAP` before this function ever runs (`__main__.py`), so
-    every survivor is picked.
-
-    Node 3 (refill trigger) is UNCHANGED from `pick_accounts`: the same
-    `benched_emailable` call, the same `< 4` flag, the same
-    `refill_candidates` shape — `loop.py`'s refill step reads this list
-    exactly as it would after a normal batch, so "the refill list is the
-    cohort's under-4 accounts" needs no special case downstream at all.
-    `AccountPick.fillable` is still computed and set here, the same
-    `_fillable_bench` call `pick_accounts` makes, purely so the plan doc's
-    `to_dict()` snapshot carries a real number for a cohort pick too — it
-    plays no role in ordering, since a cohort is never re-ranked.
+    An id with no company record stops `accounts:cohort_unavailable`; every
+    other id goes through the same `_assess` + `_gate` as `pick_accounts`.
+    Survivors keep cohort file order, never re-ranked, and there is no
+    `accounts:over_batch` (the CLI refuses a cohort over `BATCH_CAP`). Node 3
+    is the same: a picked account never searched is flagged and listed.
     """
     if universe is None:
         universe = load_cohort(attio, cohort_ids)
@@ -467,52 +378,19 @@ def pick_cohort(attio, cohort_ids: list[str], *, today: date, stage, universe=No
         if company is None:
             stage.stop(rid, 'accounts:cohort_unavailable', 'no company record for this id')
             continue
-
         people = people_by_company.get(rid, [])
         enrollments = enrollments_by_company.get(rid, [])
-        view = account_state.account_view(company, people, enrollments, today=today)
-        if view.state != 'Available':
-            stage.stop(rid, 'accounts:not_available', view.state)
+        view, cands, never_searched = _assess(company, people, enrollments, today=today,
+                                              persona_fn=persona_fn)
+        stop, detail = _gate(company, view, rows)
+        if stop:
+            stage.stop(rid, stop, detail)
             continue
-        if _account_domain(company) is None:
-            stage.stop(rid, 'accounts:no_domain')
-            continue
-        sub_niches = tuple(Attio.options(company, 'sub_niche'))
-        if not _has_routable_row(sub_niches, rows):
-            stage.stop(rid, 'accounts:no_routable_row')
-            continue
-
-        count, distinct, slices = benched_emailable(people, view)
-        fillable = _fillable_bench(view, company)
         stage.pass_on(rid)
-        pick = AccountPick(
-            record_id=rid,
-            name=Attio.value(company, 'name'),
-            domain=_account_domain(company),
-            employee_range=Attio.value(company, 'employee_range'),
-            sub_niches=sub_niches,
-            view=view,
-            last_touch=view.last_send,
-            benched_emailable=count,
-            distinct_slices=distinct,
-            fillable=fillable,
-            company=company,
-            people=tuple(people),
-            enrollments=tuple(enrollments),
-        )
+        pick, slices = _account_pick(company, people, enrollments, view, cands)
         picked.append(pick)
-
-        if distinct < 4:
-            stage.flag(rid, 'accounts:refill_needed', f'{count} emailable in {distinct} slices')
-            refill_candidates.append({
-                'record_id': rid,
-                'name': pick.name,
-                'domain': pick.domain,
-                'employee_range': pick.employee_range,
-                'benched_emailable': count,
-                'distinct_slices': distinct,
-                'slices': slices,
-            })
+        if never_searched:
+            _refill(pick, slices, stage, refill_candidates)
 
     return picked, refill_candidates
 

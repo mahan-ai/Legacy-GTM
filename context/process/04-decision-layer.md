@@ -10,7 +10,9 @@
 campaigns, without breaking any of the account rules, and record what was
 sent.
 
-**State, 2026-09-16: built.** `tools/planner` implements Read demand, Pick
+**State, 2026-10-05: Share % allocation built** (personas, the Rules tab,
+daily totals, one campaign per pick, the contact list; build spec
+`15-process-upgrade-build.md`). **State, 2026-09-16: built.** `tools/planner` implements Read demand, Pick
 accounts, Fill, Route and Research trigger (WP5); routing is generated from
 the Campaigns tab, not hand-written, and reads the sending provider's id from
 column K (Smartlead) with Instantly's id kept in column C as history
@@ -23,24 +25,25 @@ old TRUE/FALSE `live` column; only Status = Live rows route.
 
 | In | Out |
 |---|---|
-| Planner sheet, tab for the month: P per lane per day (Podcast, Mentorship, Sales, Partnerships, Content advice) | enrollment rows in Attio, written before the push |
-| Campaigns tab, columns found by header: name, Status (Live / Planning / Archived), Approach, copy-angle, Department, niche, sub-niche, target_level, persona (description only), Employee_range, required vars, Smartlead id (routing key when Status = Live), Instantly id (history), channel, LinkedIn id | leads in the sending provider with every Attio fact as a variable |
-| Attio: accounts with state, people with slice, email state, enrollment history | E per lane per day written back to the planner |
+| Planner sheet, tab for the month: the daily total per channel (`Total` row for email, `LinkedIn total` row for LinkedIn) and P per lane per day (Podcast, Mentorship, Sales, Partnerships, Content advice) | enrollment rows in Attio, written before the push |
+| Campaigns tab, columns found by header: name, Status (Live / Planning / Archived), Approach, Share %, copy-angle, Department (may be a comma list), niche, sub-niche, target_level, persona (description only), Employee_range, required vars, Smartlead id (routing key when Status = Live), Instantly id (history), channel, LinkedIn id | leads in the sending provider with every Attio fact as a variable |
+| Rules tab of the planner sheet: key/value rows (`Max people per level per account`, default 1) | the contact list: picks with no sendable email yet, for the contact step |
+| Attio: accounts with state and `people_found_at`, the people bank (persona, target_level, role_type, email state, `contact_checked_at`), enrollment history | E per lane per day written back to the planner |
 | The two lane skills for L3/L4 hooks (see `05-personalize.md`) | held and refused people, with the reason, in the run report |
 
 ## The nodes, designed state
 
 | # | Node | What happens | Current | Designed |
 |---|---|---|---|---|
-| 1 | Read demand | today's P per lane from the planner; how many accounts to open = demand ÷ expected yield per account (~2.6 emailable, ~3 dispatched) | read by eye | one read of the sheet via the crm@ helper |
-| 2 | Pick accounts | only **Available** accounts (state table below); batches of 25; oldest last-touch first | chosen in a session | a query over Attio facts, no new object |
-| 3 | Refill trigger | an account with fewer than 4 benched emailable people in distinct slices goes to Find People first | by hand | automatic, per account |
-| 4 | Fill per account | up to 4 people, one per **slice** (function × seniority × approach), verified email only, in lane-demand order, each level only to its own lanes: L4 (C-suite, any department) sales, podcast, mentorship, content; L3 sales, podcast; L2 and L1 sales, content | by hand | deterministic selector; "two leasing managers at one firm" is impossible by construction |
-| 5 | Route | slice × lane → sending-provider campaign id (the `Smartlead id` column; `Instantly id` kept as history), from the Campaigns tab where Status = Live | hand-written `routing.json` per run | generated from the sheet; routing is a lookup, not a judgment |
+| 1 | Read demand | the daily total per channel, P minus E on the `Total` (email) and `LinkedIn total` rows; a missing row or blank P falls back to the sum of that channel's lane rows (reported); lane P still feeds the demand ledger and write-back; the Rules tab's `Max people per level per account`; accounts to open = remaining ÷ ~2.6, a number in the report only | read by eye | one read of the sheet via the crm@ helper |
+| 2 | Pick accounts | only **Available** accounts (state table below); batches of 25; accounts with banked, not-yet-contacted target people first (more levels covered first), then accounts never searched, then the rest; oldest last-touch breaks ties | chosen in a session | a query over Attio facts, no new object |
+| 3 | Refill trigger | a picked account whose `people_found_at` is empty (never searched) goes to Find People: it is listed in the refill output | by hand | automatic, per account |
+| 4 | Fill + allocate | banked people at the picked accounts with a persona (on record, else from the title, else from level + role type, which also covers a blank title); not do-not-contact, not in a live sequence, not replied, not contacted in 90 days, no failed lookup in 30 days; at most the Rules value per level per account, best first (the finder's title priority from `personas.json`, then an email on file, then record id); each persona split over its Live + Planning rows by `Share %`; people allotted to Planning rows held; trimmed to the channel's remaining daily total; an email is not required (the contact step finds it for picks only) | by hand | deterministic; one person per level per account, so no two colleagues share a campaign |
+| 5 | Route | the one row fill assigned → its sending-provider campaign id (the `Smartlead id` column; `Instantly id` kept as history), checked again: Status Live, channel, name agrees with its columns, sub-niche, id present, copy-angle not already received, the lane has a row on the month tab (`route:no_e_row`), and the dispatch segment is not already held by another campaign (`route:segment_conflict`) | hand-written `routing.json` per run | generated from the sheet; exactly one campaign per pick, at dispatch too |
 | 6 | Research trigger | people routed to podcast or mentorship go to Personalize and come back with an approved hook; everyone else proceeds | by hand | a status on the person: hook draft / approved / rejected |
 | 7 | Pre-flight | campaign: exists, Active or Paused, delays `[3, 5, 0]`, `bcc_list` crm@, senders, copy present. Lead: verified email, single first name, one per company per run, **not already in a live campaign** (`preflight:in_campaign`, provider-neutral since 2026-09-16), ICP, hook present when the copy needs it | **built**, per target refusal, exits 1 | add: account not Engaged or Cooling; hook status approved; slice not already active at that account |
 | 8 | Enroll, push, dequeue | enrollment row first, then the sending-provider insert (Instantly historically, Smartlead today), then queue removal; a killed run leaves no partial state | **built**, 10 pushed in 116 s | unchanged |
-| 9 | Write back | E per lane for today; account state flips to In sequence | not done | one write to the planner, one to Attio |
+| 9 | Write back | E for today on every lane row that got sends, P filled or blank (the `Total` row's E sums the lane rows); a lane with sends and no row stops `writeback:no_lane_row`; account state flips to In sequence | not done | one write to the planner, one to Attio |
 
 ## Account state, the table the sweep and the selector share
 
@@ -49,11 +52,11 @@ from the schema for it to be a query (`01-crm-schema.md`).
 
 | State | Rule | Picked by node 2? |
 |---|---|---|
-| Available | no live sequence, cooldown over, at least 1 benched emailable person | yes |
+| Available | no live sequence, cooldown over, and at least 1 emailable person, or at least 1 banked target person not yet contacted, or never searched (`people_found_at` empty) | yes |
 | In sequence | someone from the account is inside a sequence or its 7-day reply window | no |
 | Engaged | a positive reply or open deal exists; whole account frozen, a human owns it | no |
 | Cooling | last sequence ended fewer than 14 days ago | no |
-| Exhausted | no benched emailable people left | no, goes to node 3 first |
+| Exhausted | already searched, no emailable person and no banked target person left to contact | no |
 | Blocked | account-level do-not-contact | never |
 
 The sweep is not its own dispatch path: it flips Cooling to Available and
@@ -63,11 +66,13 @@ first send (8-day sequence, 7-day window, 14-day cooldown).
 ## Routing: the Campaigns tab is the routing table and the slice definition
 
 The planner's `Campaigns` tab (sheet `1kQGmoW1n1RA4n_nzf9867MzVTI272-hhx_TMU48no90`)
-lists every destination as one row. **Only rows with Status = Live exist to the
-router.** A slice whose rows are all Planning or Archived has nowhere to go, so
-its people stay benched and the lane's demand cannot be filled through it. On
-2026-09-14 every row was FALSE under the old `live` boolean (the tab's
-present-day equivalent: not Live), so the router would dispatch nobody.
+lists every destination as one row. **Live and Planning rows take part in the
+split; only Live rows send.** Fill splits each persona's people over the Live
+and Planning rows at its level by `Share %`; the people allotted to a Planning
+row are held in the bank (`fill:held_planning`), so flipping a row Live later
+does not change anyone else's split. Archived rows never take part. A
+`--what-if-live` dry run reads every Planning row as Live in memory, with a
+placeholder id, to show what the split would send.
 
 Each row's columns are the slice definition; the campaign name is a label
 that must agree with them:
@@ -81,9 +86,10 @@ content  / Leasing  / L1    / Agent   / 11-250 / leasing-time
 | Column | Maps to | Notes |
 |---|---|---|
 | Approach | lane; person `outreach_track` | sales, podcast, mentorship, content; must equal the name's first token |
-| Department | person `role_type` | Ops ↔ Operations / Property Management / Executive; Leasing ↔ Leasing; Maintenance ↔ Maintenance / Facilities. Filters L3, L2 and L1 rows only: an L4 (C-suite) row reaches executives in any department, and its Department says what the campaign is about |
+| Share % | the split | each persona's people are divided over its eligible Live + Planning rows in proportion to this cell (largest remainder); blank, `-` or 0 takes nobody; blank on Archived rows |
+| Department | person `role_type` | a comma list (`Leasing, Operations`); the person's `role_type` must be one of the values. Filters L3, L2 and L1 rows only: an L4 (C-suite) row reaches executives in any department, and its Department says what the campaign is about |
 | target_level | person `target_level` | L4 C-suite, L3 head, L2 manager, L1 agent; may hold a comma list |
-| persona | nothing | description only ("Owner, CEO, COO, CFO, President", "Leasing Manager"); never compared |
+| persona | nothing | description only ("Owner, CEO, COO, CFO, President", "Leasing Manager"); never compared. The person's persona (C-suite, Head of leasing, Head of operations, Leasing manager, Leasing agent) groups people; the row's level and Department decide which rows a group can use |
 | Employee_range | company `employee_range` | 11-250 today, a band that contains the gate's 11-50 and 51-250 |
 | copy-angle | re-entry key | the use case; must equal the name's last token, because dispatch's re-entry block and the copy doc read the name |
 | niche, sub-niche | company `niche`, `sub_niche` | operator model and asset class, each checked only where the row names one |
@@ -97,12 +103,32 @@ A Live or Planning email row whose Approach or copy-angle disagrees with
 its name routes nobody, and every pick that only fits it stops
 `route:row_name_mismatch` with the row named; Archived rows are exempt.
 
-**Node 5 in one sentence:** for a picked person, find the Live rows whose
-columns match their lane, level, department (below L4) and size, keep the
-ones whose sub-niche applies and whose name agrees with its columns, and
-hand dispatch the list of campaign ids; several live use cases under one
-slice are an even split, and a use case the person has already been
-through is skipped.
+**Nodes 4 and 5 in one sentence:** for each persona, find the Live and
+Planning rows at its level whose Department lists the person's role type
+(any department at L4), whose size and sub-niche apply and whose copy-angle
+the person has not received; split the persona's people over those rows by
+`Share %`, best people spread evenly; hold the Planning share; and route each
+remaining pick to exactly its one row's campaign id.
+
+**Why route has two more stops.** Dispatch routes by segment
+(`niche / sub_niche / size / seniority / role_type / outreach_track`) and
+gives each person the least-loaded campaign among the segment's ids, so two
+picks in one segment with different rows would be split evenly there,
+whatever their `Share %`, and the union of required vars would hold a sales
+pick on a podcast row's `outreach_hook`. The first pick in a segment claims
+it; a later pick on another row stops `route:segment_conflict` and stays
+banked for the next batch. `routing.json`'s `people` allowlist holds routed
+picks only, so a stopped pick cannot ride a segment another pick routed.
+This stop goes away when dispatch takes each person's campaign from the plan
+ahead of the segment table. Second, a pick whose lane has no row on the
+month tab (the Oct 2026 tab has no `Content advice` row) stops
+`route:no_e_row`: write-back could never record its send, so the `Total`
+row's remaining would never fall and later batches would overshoot the
+daily total.
+
+A `--what-if-live` run writes its plan, routing, research and refill files
+as `<date>-whatif-<label>-*.json`, never the day's `<date>-plan.json` /
+`<date>-routing.json` that dispatch and its write-back read.
 
 ### Fixes the tab needs before it can drive routing
 
@@ -118,20 +144,22 @@ kept as history.
 
 ## Lanes, as the tab lays them out
 
-Leasing and C-suite only (Luka, 2026-09-30): operations, property
-managers and maintenance get no campaign. Ten email rows, all Planning on
-2026-10-04:
+Leasing, operations heads and C-suite (Luka, 2026-10-05 personas):
+property managers and maintenance get no campaign. Ten email rows, all
+Planning on 2026-10-05:
 
 | Level | Who | Lanes (rows) | Personalised |
 |---|---|---|---|
 | L4 | C-suite in any department | sales (leasing-service), podcast (guest-invite), mentorship (advice), content (leasing-time) | sales, podcast and mentorship need `outreach_hook` |
-| L3 | head of leasing | sales (slow-listing), podcast (guest-invite) | podcast |
+| L3 | head of leasing; head of operations where a row's Department lists Operations | sales (slow-listing), podcast (guest-invite) | podcast |
 | L2 | leasing manager | sales (slow-listing), content (leasing-time) | no |
 | L1 | leasing agent | sales (follow-up-intro), content (leasing-time) | no |
 | partnerships | none on the tab | dropped (decided 09-14) | |
 
-Volume per lane comes from the planner sheet's P numbers, not from
-per-level percentages.
+Volume is the month tab's daily total per channel (the `Total` row for
+email, `LinkedIn total` for LinkedIn), split by `Share %` within each
+persona. A batch is trimmed to the channel's remaining total, keeping each
+row's best people in proportion to what the split gave it.
 
 ## What one batch of 25 accounts produces, run one
 

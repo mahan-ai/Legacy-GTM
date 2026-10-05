@@ -34,21 +34,6 @@ LINKEDIN = 'LinkedIn'
 LINKEDIN_ACCOUNT_CAP = 2      # decisions.md: 2 people per account per 14 days on LinkedIn
 CHANNEL_WINDOW_DAYS = 14      # decisions.md: one channel per person per 14 days
 
-# Sentinel `channel` value `fill.choose_slice` returns when NO (lane,
-# channel) pair for a candidate is both budgeted AND routable, but at
-# least one pair still has budget left — never a real channel, never a
-# dict key, never written to a person or a plan doc. It exists so
-# `fill.fill_account` can tell "nothing to spend on, spend nothing"
-# apart from the honest "budget is simply exhausted" case (which still
-# falls through to `LaneBudget.take` and stops `fill:no_lane_demand`,
-# unchanged): a candidate that reaches `fill_account` with this channel
-# is stopped immediately as `fill:no_route`, before it can take budget or
-# an account-cap slot for a pick nothing can ever route (2026-09-17 fix —
-# the fallback used to silently default to `('<lane>', 'Email')`, which
-# `budget.take` would then happily succeed on whenever Email still had
-# demand, even though no Email row was actually live).
-NO_ROUTE = '__no_route__'
-
 
 def lane_key(channel: str, lane: str) -> str:
     """THE key for lane demand, budgets, executed counts and KPI state from
@@ -85,8 +70,14 @@ SHEET_CHANNEL_ROWS = {
 # 'Total'/'' were already never ledger units; 'LinkedIn' (the section label,
 # column A only) and 'LinkedIn total' join them (2026-09-16) — the blank
 # row between the email block and the LinkedIn section label already reads
-# as label `''` and was covered already.
-IGNORED_SHEET_ROWS = ('Total', '', 'LinkedIn', 'LinkedIn total')
+# as label `''` and was covered already. 'Total all Platforms' (the live
+# Oct 2026 tab's grand total, row 18) joins them 2026-10-05; before that it
+# stopped `demand:unknown_lane` every day.
+IGNORED_SHEET_ROWS = ('Total', '', 'LinkedIn', 'LinkedIn total', 'Total all Platforms')
+
+# The month tab's per-channel daily totals (C5, 15-process-upgrade-build.md):
+# the allocator trims a batch to the channel's remaining total, not lane P.
+DAILY_TOTAL_ROWS = {'Total': 'Email', 'LinkedIn total': 'LinkedIn'}
 
 # The Campaigns tab's `Status` column (Luka, 2026-09-30) — it replaced the
 # old TRUE/FALSE `live` column. Only a Live row ever routes; Planning and
@@ -115,42 +106,40 @@ BENCH_MAX_AGE_DAYS = 30                              # decisions.md: re-verify a
 CATCH_ALL_PER_ACCOUNT = 1                            # decisions.md: one per account per cycle
 EXPECTED_EMAILABLE_PER_ACCOUNT = 2.6                 # 04-decision-layer.md node 1, reporting only
 
-# The lanes each level can be filled into, in fill-preference order
-# (`fill.choose_slice` takes the first one with demand, a routable row and
-# no slice collision at the account). Luka's 2026-09-30 plan: C-suite gets
-# all four lanes, the leasing head sales + podcast, managers and agents
-# sales + content. Per-level percentages are NOT modelled here: the
-# planner sheet's per-lane P numbers decide volume.
-LANE_FOR_LEVEL = {
-    'L4': ('sales', 'podcast', 'mentorship', 'content'),
-    'L3': ('sales', 'podcast'),
-    'L2': ('sales', 'content'),
-    'L1': ('sales', 'content'),
-}
-
 # Levels whose rows never filter on the person's function (Luka,
 # 2026-09-30: "C-suite, including COOs" — our data files executives under
 # function Ops while the C-suite rows say Department Leasing). On an L4 row
 # the Department describes what the campaign is about, not who receives it.
 ANY_FUNCTION_LEVELS = ('L4',)
 
-# Persona is REPORTING ONLY since 2026-10-04: the Campaigns tab's persona
-# column is a description and never filters routing (`route._row_applies`).
-PERSONA_FOR_LEVEL = {'L4': 'Owner', 'L3': 'Department Head', 'L2': 'Manager', 'L1': None}
-PERSONA_OVERRIDE = {('L2', 'Maintenance'): 'Supervisor'}
+# The five target personas, best level first (15-process-upgrade-build.md, personas table).
+PERSONAS = ('C-suite', 'Head of leasing', 'Head of operations', 'Leasing manager', 'Leasing agent')
+# Each persona's level (15-process-upgrade-build.md, personas table).
+PERSONA_LEVEL = {'C-suite': 'L4', 'Head of leasing': 'L3', 'Head of operations': 'L3',
+                 'Leasing manager': 'L2', 'Leasing agent': 'L1'}
+RECONTACT_DAYS = 90        # 15-process-upgrade-build.md rules: re-contact only after 90 days with no reply
+LOOKUP_RETRY_DAYS = 30     # 15-process-upgrade-build.md C6: a failed lookup inside 30 days is not paid for again
+DEFAULT_MAX_PER_LEVEL = 1  # 15-process-upgrade-build.md rules: the Rules tab default
+RULE_MAX_PER_LEVEL = 'Max people per level per account'  # 15-process-upgrade-build.md C5: the Rules tab key
+
+# (level, role_type) -> persona, the fallback when `tools.finder.persona`
+# cannot label a title (15-process-upgrade-build.md C6). L4 is any role.
+_LEVEL_ROLE_PERSONA = {
+    ('L3', 'Leasing'): 'Head of leasing', ('L3', 'Operations'): 'Head of operations',
+    ('L2', 'Leasing'): 'Leasing manager', ('L1', 'Leasing'): 'Leasing agent',
+}
 
 
-def persona_for(level: str | None, function: str | None) -> str | None:
-    """`PERSONA_OVERRIDE` first (a specific function at a level beats the
-    level's default persona — the Maintenance L2 Supervisor case), then
-    `PERSONA_FOR_LEVEL`, else `None`. Carried on a pick for reports only;
-    routing never compares it."""
-    if level is None:
-        return None
-    override = PERSONA_OVERRIDE.get((level, function))
-    if override is not None:
-        return override
-    return PERSONA_FOR_LEVEL.get(level)
+def persona_from_level_role(level: str | None, role_type: str | None) -> str | None:
+    """A persona from the person's `target_level` + `role_type` alone, for a
+    banked person whose persona is blank and whose title the finder's rules
+    cannot read (or whose module is missing). Exact match after strip — a
+    guess here would put someone in the wrong campaign, so anything else is
+    `None` and the person stops `fill:no_persona`."""
+    level = (level or '').strip()
+    if level == 'L4':
+        return 'C-suite'
+    return _LEVEL_ROLE_PERSONA.get((level, (role_type or '').strip()))
 
 
 def parse_slice(value: str | None) -> tuple[str | None, str | None, str | None]:
@@ -235,6 +224,14 @@ class CampaignRow:
     # doc both key on the name, so a name that says one thing while the
     # columns say another would route people under the wrong use case.
     name_mismatch: str = ''
+    # C5 (2026-10-05): the `Share %` cell parsed (None when blank, '-',
+    # unparseable, negative, or the row is Archived) and as typed; the
+    # allocator splits each persona's people over Live + Planning rows by it.
+    share: float | None = None
+    share_raw: str = ''
+    # The Department cell comma-split (`'Leasing, Operations'`); `()` is a
+    # wildcard. `function` keeps the raw text for reports and old callers.
+    departments: tuple[str, ...] = ()
 
     @property
     def live(self) -> bool:
@@ -246,6 +243,33 @@ class CampaignRow:
     @property
     def ledger_id(self) -> str:
         return f'campaign-row:{self.row}'
+
+
+@dataclass(frozen=True)
+class DailyTotal:
+    """One channel's daily total off the month tab (C5): P from the `Total` /
+    `LinkedIn total` row, or the sum of that channel's lane rows when the
+    total row is gone or its P is blank. The allocator trims a batch to
+    `remaining`; E is still written to the lane rows, never here."""
+    channel: str      # 'Email' | 'LinkedIn'
+    label: str        # 'Total' | 'LinkedIn total'
+    planned: int
+    executed: int
+    row: int | None   # None when source == 'lane_sum'
+    source: str       # 'total_row' | 'lane_sum'
+
+    @property
+    def remaining(self) -> int:
+        return max(0, self.planned - self.executed)
+
+    @property
+    def ledger_id(self) -> str:
+        return f'total:{self.label}'
+
+    def to_dict(self) -> dict:
+        return {'channel': self.channel, 'label': self.label, 'planned': self.planned,
+                'executed': self.executed, 'remaining': self.remaining, 'row': self.row,
+                'source': self.source}
 
 
 @dataclass(frozen=True)
@@ -262,13 +286,18 @@ class AccountPick:
     company: dict
     people: tuple[dict, ...]
     enrollments: tuple[dict, ...]
-    # The account's FILLABLE bench, capped at ACCOUNT_CAP (4): min(4, Verified
-    # count) + a 1-slot catch-all bonus only when the company itself is a
-    # known catch-all domain (`accounts._fillable_bench`, 2026-09-15, cohort
-    # dry 3). Defaults to 0 so the many hand-built `AccountPick`s in
-    # `test_accounts_fill.py` (which never rank accounts) don't need to pass
-    # it; `pick_accounts` and `pick_cohort` always set the real value.
+    # How many target levels this account can fill from the people bank
+    # this cycle: `len(levels_with_candidates)` (2026-10-05, C6 — one person
+    # per level per account, so a level is the unit, not a verified email).
+    # Defaults to 0 so hand-built test picks need not pass it;
+    # `pick_accounts` and `pick_cohort` always set the real value.
     fillable: int = 0
+    # Banked, persona-labelled, not-yet-contacted target people here (C3).
+    bank_candidates: int = 0
+    levels_with_candidates: tuple[str, ...] = ()
+    # `companies.people_found_at` as read (C2); empty = never searched,
+    # flagged `accounts:refill_needed` and listed in the refill output.
+    people_found_at: str | None = None
 
     @property
     def ledger_id(self) -> str:
@@ -294,6 +323,9 @@ class AccountPick:
             'benched_emailable': self.benched_emailable,
             'distinct_slices': self.distinct_slices,
             'fillable': self.fillable,
+            'bank_candidates': self.bank_candidates,
+            'levels_with_candidates': list(self.levels_with_candidates),
+            'people_found_at': self.people_found_at,
         }
 
 
@@ -308,7 +340,7 @@ class PersonPick:
     slice: str
     function: str
     level: str
-    persona: str | None
+    persona: str | None          # one of PERSONAS (2026-10-05)
     employee_range: str | None
     sub_niches: tuple[str, ...]
     lane: str
@@ -318,6 +350,14 @@ class PersonPick:
     slice_derived: bool = False  # slice computed at fill time, not read off the record
     channel: str = 'Email'       # 'Email' or 'LinkedIn' — this pick's chosen provider
     linkedin: str | None = None  # the person's LinkedIn URL, as read (LinkedIn picks only)
+    # C3/C6 (2026-10-05): the allocator assigns exactly one campaign row.
+    campaign_row: int | None = None
+    campaign_id: str = ''
+    use_case: str | None = None
+    needs_contact: bool = False      # no Verified/Catch-all email on file: the contact step finds one
+    persona_source: str = 'record'   # 'record' | 'title' | 'level_role'
+    company_domain: str | None = None
+    job_title: str | None = None
 
     @property
     def ledger_id(self) -> str:
@@ -347,6 +387,13 @@ class PersonPick:
             'channel': self.channel,
             'linkedin': self.linkedin,
             'tried_use_cases': sorted(self.tried_use_cases),
+            'campaign_row': self.campaign_row,
+            'campaign_id': self.campaign_id,
+            'use_case': self.use_case,
+            'needs_contact': self.needs_contact,
+            'persona_source': self.persona_source,
+            'company_domain': self.company_domain,
+            'job_title': self.job_title,
         }
 
 

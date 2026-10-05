@@ -7,11 +7,13 @@ Stdlib only, no network, no subprocess, never `apply=True`:
 Same FAILURES-list style as `tools/ingest/test_ledger.py` and
 `tools/planner/test_sheet_writeback.py`.
 
-Two halves: (a) unit tests over `route.py`/`research.py` with hand-built
+Three parts: (a) unit tests over `route.py`/`research.py` with hand-built
 `CampaignRow`/`PersonPick` objects, plus the real `campaigns_tab.json`
-fixture for the routing-table contract test; (b) one full fixture dry batch
-through `run.plan()`; (c) `run.writeback()` over the existing
-`fixtures/dispatch_report.json` plus the plan file (b) just wrote.
+fixture for the routing-table contract test; (b) `run.plan()` over
+`fixtures/allocation_oct_2026/` (Share % allocation, one campaign per pick,
+contact.json, refill = never searched, `--what-if-live`, the Rules tab and
+the daily totals, every case patched in memory); (c) `run.writeback()`
+over the plan (b) wrote and an inline dispatch report built from its picks.
 
 `_FixtureAttio.referencing` returns the real flat-list contract
 (`accounts.load_universe` groups it itself via `_group_by_company` — fixed
@@ -455,10 +457,8 @@ def test_route_no_campaign_id_and_persona_field() -> None:
     size (persona is description only since 2026-10-04, never compared), so
     the stop is the blank id, never 'route:no_live_row'."""
     rows = _campaigns_rows()
-    persona = models.persona_for('L2', 'Maintenance')
-    check('persona_for L2 Maintenance override', persona, 'Supervisor')
     pick = _pick('r-nocid', lane='sales', function='Maintenance', level='L2',
-                persona=persona, sub_niches=('Third-party PM',))
+                persona='Supervisor', sub_niches=('Third-party PM',))
     stage = Ledger('planner', reasons.REASONS, reasons.FLAGS).stage('route')
     routed, _table = route.route_picks([pick], rows, stage)
     check('no_campaign_id: nobody routed', len(routed), 0)
@@ -752,606 +752,554 @@ def test_stamp_hook_status_dry_run() -> None:
 
 
 # --------------------------------------------------------------- (b) plan()
+#
+# `fixtures/allocation_oct_2026/` (2026-10-05): the live Oct 2026 month tab
+# (Total P 440, LinkedIn total P 30), the live Campaigns header with
+# `Share %` at column D and eleven rows plus one name-mismatched row, the
+# Rules tab, and four accounts: acct-a1 (searched, bank-rich), acct-a2
+# (never searched, old bank), acct-a4 (never searched, empty) and acct-a5
+# (In sequence). Each test copies the ranges and patches them IN MEMORY;
+# the files are never written.
 
-def _demand_tab_rows() -> list[list]:
-    # `day_columns` matches the header cell at 0-based index i and reads P
-    # from that SAME index, E from i+1 — the merged day header sits directly
-    # over the P column, never one cell to its right.
-    header = ['', 'Sep 15'] + [''] * 60
-    p_row = ['', 'P', 'E'] + [''] * 58
-    return [
-        header, p_row,
-        ['Podcast', '4', '0'] + [''] * 58,
-        ['Mentorship', '4', '0'] + [''] * 58,
-        ['Sales', '6', '3'] + [''] * 58,   # preset E (3) disagrees with the honest computed
-                                            # E (2, test_writeback's own inline dispatch
-                                            # report crediting a1-p08/a1-p09): exercises
-                                            # writeback:already_written
-        ['Content advice', '', ''] + [''] * 58,      # demand:no_demand
-        ['Partnerships', '5', '0'] + [''] * 58,      # demand:lane_dropped
-        ['Referrals', '3', '0'] + [''] * 58,         # demand:unknown_lane
-        ['Total', '', ''] + [''] * 58,
-        ['', '', ''] + [''] * 58,                    # row 10, blank separator
-        ['LinkedIn', '', ''] + [''] * 58,            # row 11, section label
-        ['Podcast LinkedIn', '', ''] + [''] * 58,    # row 12, blank -> no_demand
-        ['Mentorship LinkedIn', '', ''] + [''] * 58,  # row 13, blank -> no_demand
-        ['Sales LinkedIn', '', ''] + [''] * 58,      # row 14, blank -> no_demand
-        # LinkedIn content is the ONLY LinkedIn lane with real demand in
-        # this fixture — Email content is blank (no_demand, above) too, so
-        # a content-lane candidate at company-a1 has exactly one survivor:
-        # (content, LinkedIn). That's what makes fill:no_linkedin_url and
-        # fill:channel_busy reachable through the real pipeline.
-        ['Content LinkedIn', '5', '0'] + [''] * 58,  # row 15
-        ['LinkedIn total', '', ''] + [''] * 58,      # row 16
-    ]
+_ALLOC = os.path.join(_FIXTURES, 'allocation_oct_2026')
+_OCT5 = date(2026, 10, 5)
+_OCT_MONTH = "'Oct 2026'!A1:BM20"
+
+# The persona labels `tools.finder.persona.persona_for_title` would give,
+# fixed here so the tests never depend on whether WP-A's module exists.
+_TITLE_PERSONA = {
+    'Founder': ('C-suite', 'title:founder'),
+    'COO': ('C-suite', 'title:coo'),
+    'Head of Property Management': (None, 'not_target'),
+    'Maintenance Supervisor': (None, 'not_target'),
+}
 
 
-def _campaigns_range_with_linkedin_content_row() -> list[list]:
-    """`campaigns_tab.json`'s range plus TWO appended rows — never a change
-    to the shared 8-row fixture file itself:
+def _fake_persona_fn(title: str):
+    return _TITLE_PERSONA.get(title, (None, 'unknown_title'))
 
-    - the LinkedIn content/L2 row, matching `_build_fixture_universe`'s
-      a1-p12.
-    - a live Email `sales/Ops/L2` row (2026-09-17, the `fill:no_route` fix):
-      the shared fixture's only live Email `sales` rows are `Ops/L3` (used
-      by `a1-p08`) and `Maintenance/L2` with a blank id (used by `a1-p10`)
-      — `a1-p09` needs its OWN genuinely live, budgeted, non-colliding
-      `sales` slot to stay a real pick without reusing either of theirs
-      (reusing `a1-p08`'s exact slice would collide, `fill:slice_taken`,
-      now that `choose_slice`'s fallback no longer papers over an
-      unroutable one).
 
-    Plus one deliberately BROKEN Live row (2026-10-04): an Email
-    `podcast/Ops/L3` row whose `copy-angle` (`podcast-invite`) disagrees
-    with its name's last token (`guest-invite`) — `a3-p02` fits it, fill
-    assigns them (a name mismatch is a fixable tab defect, `route.routable`
-    reads it as routable), and route stops them `route:row_name_mismatch`.
-    """
+# Every person in the fixture and the one bucket each must land in (fill
+# stage), read off the fixture rows: `None` = passed fill (a pick).
+_FILL_BUCKETS = {
+    'p-ceo': None,                              # L4 pick, row 2 by quota, email on file
+    'p-founder': 'fill:level_taken',            # L4 slot already taken by p-ceo (email on file ranks first)
+    'p-dnc': 'fill:person_suppressed',
+    'p-hol': None,                              # L3 Head of leasing, row 3 (share 90 of 90+10)
+    'p-lm-recent': 'fill:contacted_recently',   # 2026-09-05, inside 90 days
+    'p-lm-failed': 'fill:lookup_failed',        # contact_checked_at 2026-09-28, no email
+    'p-lm3': 'fill:held_planning',              # tried slow-listing; only row 10 (Planning) left
+    'p-agent-replied': 'fill:replied',
+    'p-hpm': 'fill:no_persona',                 # title not a target persona
+    'p2-coo': 'fill:held_planning',             # C-suite group of 2: quota row 2 = 1, row 6 = 1 (Planning)
+    'p2-hops': None,                            # Head of operations, row 3 ('Leasing, Operations')
+    'p2-maint': 'fill:no_persona',              # title not a target persona
+    'p2-hol-pm': 'fill:no_row',                 # role_type Property Management: no L3 row lists it
+    'p2-agent': None,                           # L1 pick, row 5 (share 70 of 70+30)
+}
+
+
+def _alloc_ranges() -> dict:
     import copy
-    rows = copy.deepcopy(json.load(open(os.path.join(_FIXTURES, 'campaigns_tab.json')))
-                         [sheet.CAMPAIGNS_RANGE])
-    rows.append([
-        'li/content/L2/Manager/no-note', 'Live', '', 'Property Management', ' Third-party PM',
-        'L2', 'Manager', '11-250', 'content', 'first_name, outreach_hook',
-        '', 'LinkedIn', 'li-content-l2',
-    ])
-    rows.append([
-        'sales/Ops/L2/Manager/11-250/portfolio-review', 'Live', 'cid-ops-l2',
-        'Property Management', ' Third-party PM, Multifamily', 'L2', 'Manager', '11-250',
-        'portfolio-review', 'firstName, location',
-    ])
-    rows.append([
-        'podcast/Ops/L3/Head/11-250/guest-invite', 'Live', 'cid-mismatch',
-        'Property Management', ' Third-party PM, Owner-operator', 'L3', 'Department Head',
-        '11-250', 'podcast-invite', 'firstName, outreach_hook', '', 'Email', '', '',
-        'podcast', 'Ops',
-    ])
-    return rows
+    return copy.deepcopy(sheet.FixtureSheet.from_dir(_ALLOC).ranges)
 
 
-def _build_fixture_universe():
-    """Seven companies, engineered against the REAL `account_state.py` /
-    `accounts.py` / `fill.py` / `route.py` logic (all read in full while
-    building this unit) to hit every accounts:* and fill:* reason at least
-    once inside ONE `plan()` call."""
-    companies = [
-        _company('company-a1', name='Acme A1', domain='a1.example.com',
-                 sub_niche=('Third-party PM',)),
-        _company('company-a2', name='Acme A2', domain='a2.example.com',
-                 sub_niche=('Third-party PM',)),
-        _company('company-a3', name='Acme A3', domain='a3.example.com',
-                 sub_niche=('Owner-operator',)),
-        _company('company-a4', name='Acme A4', domain='a4.example.com'),   # over_batch
-        _company('company-a5', name='Acme A5', domain='a5.example.com'),   # blocked
-        _company('company-a6', name='Acme A6', domain=None),               # no_domain
-        # Every live row in `fixtures/campaigns_tab.json` either requires
-        # asset class Multifamily or constrains operator model to
-        # Third-party PM alone (the content row) — an account whose only
-        # known values are Owner-operator + Commercial / Retail fails every
-        # one of them (`route._sub_niche_applies`), so node 2 must refuse
-        # it before it can occupy a batch slot -> accounts:no_routable_row.
-        _company('company-a7', name='Acme A7', domain='a7.example.com',
-                 sub_niche=('Owner-operator', 'Commercial / Retail')),
-    ]
-    companies[4]['values']['sweep_state'] = [{'option': {'title': 'Blocked'}}]
+def _set_p(ranges: dict, label: str, value: str) -> None:
+    """Set the Oct 5 P cell (column J, index 9) of the month-tab row whose
+    column A is `label`, in memory."""
+    for row in ranges[_OCT_MONTH]:
+        if row and row[0] == label:
+            row[9] = value
+            return
+    raise AssertionError(f'no month-tab row {label!r}')
 
-    def sendable_person(record_id, *, company_id, level, slice_value, verification='Verified',
-                        active_from='2026-09-10', do_not_contact=False,
-                        contact_status=None, has_email=True):
-        p = _person(record_id, name=record_id)
-        p['values']['company'] = [{'target_record_id': company_id}]
-        if has_email:
-            p['values']['email_addresses'] = [{'email_address': f'{record_id}@x.com'}]
-        p['values']['target_level'] = [{'value': level}]
-        if slice_value is not None:
-            p['values']['slice'] = [{'value': slice_value}]
-        if verification is not None:
-            p['values']['email_verification'] = [
-                {'option': {'title': verification}, 'active_from': active_from}]
-        p['values']['do_not_contact'] = [{'value': do_not_contact}]
-        if contact_status is not None:
-            p['values']['contact_status'] = [{'option': {'title': contact_status}}]
-        return p
 
-    # A4: one Available, valid-domain, emailable account that never gets
-    # picked at all (batch size 3) -> accounts:over_batch.
-    a4_person = sendable_person('a4-p1', company_id='company-a4', level='L3',
-                                slice_value='Ops/L3/sales')
+def _run_alloc(*, ranges: dict | None = None, persona_fn=_fake_persona_fn, **kw) -> tuple:
+    """`run.plan` over the allocation fixture with the persona module and the
+    priority file stubbed (deterministic, no dependency on WP-A's files) and
+    SENDING_PROVIDER pinned. Returns `(report, plan_doc, contact, refill)`."""
+    import contextlib
 
-    # A1: exercises person_suppressed, no_email, not_verified, no_slice,
-    # lane_mismatch, slice_taken, account_cap, plus 4 real picks.
-    a1_people = [
-        sendable_person('a1-p01', company_id='company-a1', level='L2', slice_value='Ops/L2/sales',
-                        do_not_contact=True),                                    # suppressed
-        sendable_person('a1-p02', company_id='company-a1', level='L2', slice_value='Ops/L2/sales',
-                        has_email=False),                                        # no_email
-        sendable_person('a1-p03', company_id='company-a1', level='L2', slice_value='Ops/L2/sales',
-                        verification='Unverified'),                              # not_verified
-        sendable_person('a1-p04', company_id='company-a1', level='L2', slice_value=None),  # no_slice
-        sendable_person('a1-p05', company_id='company-a1', level='L3',
-                        slice_value='Ops/L3/mentorship'),                        # lane_mismatch
-        sendable_person('a1-p06', company_id='company-a1', level='L4',
-                        slice_value='Ops/L4/podcast'),                           # PASS -> podcast
-        sendable_person('a1-p07', company_id='company-a1', level='L4',
-                        slice_value='Ops/L4/podcast'),                           # slice_taken
-        sendable_person('a1-p08', company_id='company-a1', level='L3',
-                        slice_value='Ops/L3/sales'),                             # PASS -> exhausted_use_cases
-        # a1-p09 used to carry `Leasing/L2/sales` and PASS fill only to
-        # die at `route:no_live_row` (the Leasing row is Planning, not Live) —
-        # `test_writeback` below needs it to keep existing as a genuine
-        # `sales`-lane PICK at company-a1 (it references this id directly,
-        # crediting `Email:sales`), but that unroutable combination is now
-        # exactly what `fill:no_route` catches BEFORE a pick is ever made
-        # (2026-09-17). Re-slotted onto the new `Ops/L2/sales` row
-        # (`cid-ops-l2`, `_campaigns_range_with_linkedin_content_row`) —
-        # live, budgeted, and a different slice from `a1-p08`'s `Ops/L3/
-        # sales` (reusing that exact slice would collide,
-        # `fill:slice_taken`). `a1-p13`, below, now carries the old
-        # `Leasing/L2/sales` role and proves `fill:no_route` instead.
-        sendable_person('a1-p09', company_id='company-a1', level='L2',
-                        slice_value='Ops/L2/sales'),                             # PASS -> routes
-        sendable_person('a1-p10', company_id='company-a1', level='L2',
-                        slice_value='Maintenance/L2/sales'),                     # PASS -> no_campaign_id
-        sendable_person('a1-p11', company_id='company-a1', level='L1',
-                        slice_value='Ops/L1/content'),                           # account_cap
-        # a1-p12: LinkedIn content is the account's only survivor lane
-        # (Email content has no demand at all, and no live Email `sales`
-        # row matches Ops/L2 either) — see `_demand_tab_rows`'s comment.
-        # A baked, already-valid slice (never worked, approach fits the
-        # level) so `fill` only has to pick a CHANNEL for it, not derive
-        # the lane too. Carries no LinkedIn URL at all -> fill:no_
-        # linkedin_url. Adds NO enrollment of its own (unlike a
-        # channel-busy scenario would need to), so it doesn't touch
-        # `account_state`'s recency-based ranking that decides which 3 of
-        # company-a1/a2/a3/a4 get picked.
-        sendable_person('a1-p12', company_id='company-a1', level='L2',
-                        slice_value='Ops/L2/content'),
-        # a1-p13 (2026-09-17, replacing a1-p09's old role): `Leasing/L2/
-        # sales` has no live row on EITHER channel for this fixture's real
-        # Campaigns tab, while the Email `sales` lane still carries real
-        # budget (`_demand_tab_rows`'s Sales row, P=6) — exactly the
-        # incident `fill:no_route` exists to catch: `choose_slice` would
-        # otherwise default this candidate onto Email and let
-        # `budget.take` actually spend that demand (plus an account-cap
-        # slot) on a pick nothing could ever route. Never worked, no
-        # enrollment, so nothing else about it is special.
-        sendable_person('a1-p13', company_id='company-a1', level='L2',
-                        slice_value='Leasing/L2/sales'),                         # fill:no_route
-    ]
-    a1_enrollments = [
-        {'id': {'record_id': 'enr-a1-1'},
-         'values': {'person': [{'target_record_id': 'a1-p08'}],
-                   'company': [{'target_record_id': 'company-a1'}],
-                   'campaign_name': [{'value': 'sales/Ops/L3/Head/11-250/owner-reporting'}]}},
-        {'id': {'record_id': 'enr-a1-2'},
-         'values': {'person': [{'target_record_id': 'a1-p08'}],
-                   'company': [{'target_record_id': 'company-a1'}],
-                   'campaign_name': [{'value': 'sales/Ops/L3/Head/11-250/triage-escalation'}]}},
-        # a1-p05's Ops/L3/mentorship slice is invalid for L3 since
-        # 2026-10-04 (mentorship is an L4-only lane now; until then this row
-        # was Ops/L4/sales, which became valid) — fill:lane_mismatch is the
-        # point of this row. But fill only honours a
-        # stored, invalid approach for someone already WORKED; a never-
-        # worked person with an invalid approach gets re-laned instead
-        # (`fill.fill_account`'s re-lane block). One prior enrollment
-        # makes a1-p05 worked, same trick as `p-wrong-lane` in
-        # `test_accounts_fill`'s canonical fixtures.
-        {'id': {'record_id': 'enr-a1-3'},
-         'values': {'person': [{'target_record_id': 'a1-p05'}],
-                   'company': [{'target_record_id': 'company-a1'}],
-                   'campaign_name': [{'value': 'sales/Ops/L4/Owner/11-250/owner-reporting'}]}},
-    ]
+    fs = sheet.FixtureSheet(ranges if ranges is not None else _alloc_ranges())
+    attio = cli._FixtureAttio(_ALLOC)
+    saved = (run.fill.load_persona_fn, run.fill.load_rank_fn, os.environ.get('SENDING_PROVIDER'))
+    run.fill.load_persona_fn = lambda: (persona_fn, 'test-stub' if persona_fn else 'missing: test')
+    run.fill.load_rank_fn = lambda: (None, 'test stub')
+    os.environ['SENDING_PROVIDER'] = 'smartlead'
+    try:
+        with tempfile.TemporaryDirectory() as tmp, contextlib.ExitStack():
+            report = run.plan(attio=attio, sheet=fs, today=_OCT5, accounts=25, apply=False,
+                              out_dir=tmp, report_dir=tmp, label='alloc', **kw)
+            arts = report['artifacts']
+            docs = []
+            for key in ('plan', 'contact', 'refill'):
+                with open(arts[key]) as f:
+                    docs.append(json.load(f))
+            for key in ('routing', 'research', 'run_report'):
+                check_true(f'artifact {key} written', bool(arts.get(key))
+                           and os.path.exists(arts[key]), arts.get(key))
+            with open(arts['routing']) as f:
+                report['_routing'] = json.load(f)
+    finally:
+        run.fill.load_persona_fn, run.fill.load_rank_fn = saved[0], saved[1]
+        if saved[2] is None:
+            os.environ.pop('SENDING_PROVIDER', None)
+        else:
+            os.environ['SENDING_PROVIDER'] = saved[2]
+    check('attio recorded zero writes', attio.writes, 0)
+    check('the sheet recorded zero writes', fs.writes, [])
+    return (report, *docs)
 
-    # A2: catch_all_cap, bench_stale, no_lane_demand, plus 1 real pick. That
-    # pick's id ('person-p4') deliberately matches one of the ids
-    # `fixtures/dispatch_report.json` stops at `push` — `writeback`'s own
-    # tests reuse the exact plan this dry batch writes, so the mentorship
-    # lane and company-a2's account both come up empty-handed in `went`,
-    # exercising 'writeback:nothing_executed' and 'sweep:not_dispatched'.
-    a2_people = [
-        sendable_person('person-p4', company_id='company-a2', level='L4',
-                        slice_value='Ops/L4/mentorship', verification='Catch-all'),  # PASS -> mentorship
-        sendable_person('a2-p02', company_id='company-a2', level='L3',
-                        slice_value='Ops/L3/sales', verification='Catch-all'),   # catch_all_cap
-        # a2-p03 moved to `Ops/L3/sales` 2026-09-17, same reason as a1-p02/
-        # a1-p03 above: `Leasing/L2/sales` has no live row at all, so it
-        # would now stop `fill:no_route` before the bench-staleness check
-        # this row exists to prove ever ran.
-        sendable_person('a2-p03', company_id='company-a2', level='L3',
-                        slice_value='Ops/L3/sales', active_from='2026-01-01'),  # bench_stale
-        sendable_person('a2-p04', company_id='company-a2', level='L1',
-                        slice_value='Ops/L1/content'),                           # no_lane_demand
-    ]
 
-    # A3: used to prove `route:sub_niche_excluded` — `Ops/L3/sales`
-    # (`Third-party PM` only) against an Owner-operator-only account,
-    # fill passing cleanly and route catching the mismatch. 2026-09-17:
-    # `fill`'s own routability pre-check now catches that exact
-    # combination FIRST (`fill:no_route`, same fix that closed
-    # `route:no_live_row`'s hole above) since it's genuinely unroutable on
-    # every channel while Email `sales` demand remains — so `route:sub_
-    # niche_excluded` moves to the dedicated `test_route_sub_niche_
-    # excluded` unit test (calls `route.matching_rows`/`route_picks`
-    # directly, the same footing `route:channel_mismatch` was already on).
-    # `a3-p01` is re-slotted onto `Ops/L4/podcast`: `cid-podcast`'s own
-    # sub-niches list includes `Owner-operator`, so this account's real
-    # PM-owner person now survives fill genuinely (not via the fallback)
-    # and still exists as a real pick for `test_writeback` below, which
-    # references this id directly.
-    # `a3-p02` (2026-10-04): an L3 podcast person whose only matching Live
-    # row is the deliberately name-mismatched `podcast/Ops/L3/.../guest-
-    # invite` row (`_campaigns_range_with_linkedin_content_row`) ->
-    # `route:row_name_mismatch`, through the real pipeline.
-    a3_people = [sendable_person('a3-p01', company_id='company-a3', level='L4',
-                                 slice_value='Ops/L4/podcast'),
-                 sendable_person('a3-p02', company_id='company-a3', level='L3',
-                                 slice_value='Ops/L3/podcast')]
+def _stage(report: dict, name: str) -> dict:
+    return next(s for s in report['stages'] if s['name'] == name)
 
-    # A6: needs one emailable person just so account_state reads it
-    # Available (not Exhausted) BEFORE the domain check ever runs — the
-    # state check (precedence 1) always comes before accounts:no_domain
-    # (precedence 2), so a domain-less, people-less company would stop
-    # 'accounts:not_available' first and never demonstrate no_domain at all.
-    a6_people = [sendable_person('a6-p01', company_id='company-a6', level='L2',
-                                 slice_value='Ops/L2/sales')]
 
-    # A7: same reason — needs one emailable person to read Available before
-    # the sub-niche routability check (precedence 3) ever runs.
-    a7_people = [sendable_person('a7-p01', company_id='company-a7', level='L2',
-                                 slice_value='Ops/L2/sales')]
-
-    people = [a4_person] + a1_people + a2_people + a3_people + a6_people + a7_people
-    enrollments = a1_enrollments
-
-    universe = (companies, people, enrollments)
-    return universe
+def _check_ledger_law(report: dict, label: str) -> None:
+    check_true(f'{label}: balanced', report.get('balanced', False), report.get('unbalanced'))
+    seen: set[str] = set()
+    for stage in report['stages']:
+        check(f'{label}: {stage["name"]} arrived == passed + stopped', stage['arrived'],
+              stage['passed'] + len(stage['stopped']))
+        for st in stage['stopped']:
+            check_in(f'{label}: {stage["name"]} stop reason is declared', st['reason'],
+                     reasons.REASONS[stage['name']])
+            check_true(f'{label}: {st["id"]} stopped only once across stages', st['id'] not in seen)
+            seen.add(st['id'])
 
 
 def test_plan_full_fixture_dry_batch():
-    companies, people, enrollments = _build_fixture_universe()
-    attio = _FixtureAttio(companies, people, enrollments)
-    fs = sheet.FixtureSheet({
-        "'Sep 2026'!A1:BM20": _demand_tab_rows(),
-        sheet.CAMPAIGNS_RANGE: _campaigns_range_with_linkedin_content_row(),
-    })
+    """(a) The whole plan over the allocation fixture: balanced, every person
+    in exactly one fill bucket, one campaign id per routed pick, contact.json
+    = the routed picks still needing an email, refill = the picked accounts
+    never searched, and the plan doc carries the daily totals and the Rules
+    value."""
+    report, plan_doc, contact, refill = _run_alloc()
+    _check_ledger_law(report, 'alloc')
+    check('plan(): not applied', report.get('applied'), False)
+    extra = report['report']
 
-    with tempfile.TemporaryDirectory() as tmp:
-        # `run.plan()` reaches `route.py`, which reads the Campaigns tab
-        # through `sheet.read_campaigns()` with no explicit provider —
-        # this fixture's ids live in the `Instantly id` column only, so the
-        # provider is pinned for the duration rather than inherited from
-        # the shell. Same class of environment leak WP10's ledger records
-        # (a test reaching a live vendor because a key was exported).
-        _had_provider = 'SENDING_PROVIDER' in os.environ
-        _saved_provider = os.environ.get('SENDING_PROVIDER')
-        os.environ['SENDING_PROVIDER'] = 'instantly'
-        try:
-            report = run.plan(attio=attio, sheet=fs, today=_TODAY, accounts=3, apply=False,
-                              out_dir=tmp, report_dir=tmp)
-        finally:
-            if _had_provider:
-                os.environ['SENDING_PROVIDER'] = _saved_provider
-            else:
-                os.environ.pop('SENDING_PROVIDER', None)
+    accounts_stage = _stage(report, 'accounts')
+    check('accounts: acct-a5 (In sequence) is the only stop',
+          [(s['id'], s['reason']) for s in accounts_stage['stopped']],
+          [('acct-a5', 'accounts:not_available')])
+    refill_flags = sorted(f['id'] for f in accounts_stage['flags']
+                          if f['reason'] == 'accounts:refill_needed')
+    check('accounts:refill_needed on exactly the never-searched picks', refill_flags,
+          ['acct-a2', 'acct-a4'])
+    check('refill_accounts lists exactly the never-searched picked accounts',
+          sorted(e['record_id'] for e in refill['refill_accounts']), ['acct-a2', 'acct-a4'])
+    check('refill entries say never searched', {e['people_found_at'] for e in refill['refill_accounts']},
+          {None})
+    check('find_accounts in the report', extra.get('find_accounts'), 2)
 
-        check_true('plan(): balanced', report.get('balanced', False),
-                  report.get('unbalanced'))
-        check('plan(): not applied', report.get('applied'), False)
-        check_true('attio recorded zero writes', attio.writes == 0)
+    fill_stage = _stage(report, 'fill')
+    check('fill: every fixture person arrives once', fill_stage['arrived'], len(_FILL_BUCKETS))
+    got = {s['id']: s['reason'] for s in fill_stage['stopped']}
+    picked_ids = {p['record_id'] for p in plan_doc['picks']}
+    for rid, want in _FILL_BUCKETS.items():
+        check(f'{rid} lands in its one bucket', got.get(rid) if rid not in picked_ids else None, want)
+        check_true(f'{rid} is never both a pick and a stop', not (rid in picked_ids and rid in got))
+    flags = {(f['id'], f['reason']) for f in fill_stage['flags']}
+    check_in('p-founder carries fill:persona_from_title', ('p-founder', 'fill:persona_from_title'), flags)
+    check_in('p2-coo carries fill:persona_from_title', ('p2-coo', 'fill:persona_from_title'), flags)
+    check('persona_derivation counts every arrived person', extra.get('persona_derivation'),
+          {'record': 10, 'title': 2, 'level_role': 0, 'none': 2})
+    check('persona_module named', extra.get('persona_module'), 'test-stub')
 
-        stages = {s['name']: s for s in report['stages']}
-        for name, stage in stages.items():
-            check(f'{name}: arrived == passed + stopped', stage['arrived'],
-                 stage['passed'] + len(stage['stopped']))
-            for stopped in stage['stopped']:
-                check_in(f'{name}: stop reason in closed vocabulary',
-                        stopped['reason'], reasons.REASONS[name])
+    by_id = {p['record_id']: p for p in plan_doc['picks']}
+    # p2-agent (L1 sales) shares p2-hops's dispatch segment (same account
+    # size, role Leasing, no seniority on banked people) but not its row:
+    # dispatch routes by segment, so it stays banked (route:segment_conflict).
+    check('each pick has exactly its one row id',
+          {rid: (p['campaign_row'], p['campaign_ids']) for rid, p in by_id.items()},
+          {'p-ceo': (2, ['cid-l4-sales']), 'p-hol': (3, ['cid-l3-sales']),
+           'p2-hops': (3, ['cid-l3-sales']), 'p2-agent': (5, [])})
+    check('C3 pick keys present', all({'record_id', 'account_id', 'level', 'persona', 'campaign_ids',
+                                       'use_cases', 'needs_contact'} <= set(p) for p in by_id.values()),
+          True)
+    check('needs_contact per pick', {rid: p['needs_contact'] for rid, p in by_id.items()},
+          {'p-ceo': False, 'p-hol': True, 'p2-hops': True, 'p2-agent': True})
 
-        want_demand = {'demand:no_demand', 'demand:lane_dropped', 'demand:unknown_lane'}
-        got_demand = {s['reason'] for s in stages['demand']['stopped']}
-        check_true('all 3 reachable demand reasons fired', want_demand <= got_demand,
-                  got_demand)
+    check_true('contact.json is a JSON array', isinstance(contact, list), type(contact))
+    check('contact.json = the routed needs_contact picks', sorted(c['record_id'] for c in contact),
+          ['p-hol', 'p2-hops'])
+    check_true('every contact pick needs contact and has exactly one campaign id',
+               all(c['needs_contact'] and len(c['campaign_ids']) == 1 for c in contact), contact)
+    check('contact_picks in the report', extra.get('contact_picks'), 2)
 
-        # `accounts:cohort_unavailable` is reachable only through
-        # `pick_cohort` (`test_accounts_fill.py`'s own cohort tests), never
-        # through `pick_accounts` (this fixture's own path) — so it is
-        # deliberately excluded from the reachable set here, not a gap in
-        # `reasons.REASONS['accounts']` itself.
-        #
-        # `accounts:no_routable_row` joined the exclusion 2026-09-17, once
-        # `fixtures/campaigns_tab.json` grew the real 9-row LinkedIn block
-        # (`04-decision-layer.md`/`11-linkedin-heyreach.md`'s actual live
-        # sheet, read verbatim into the fixture): the podcast and
-        # mentorship LinkedIn rows carry a BLANK sub-niche cell (column D
-        # is `''` on the real tab, unlike every email row), so
-        # `route._sub_niche_applies` treats them as applying to every
-        # account regardless of sub-niche — `accounts._has_routable_row`
-        # (channel-blind by design) now finds at least one live, unconstrained
-        # row for ANY sub-niche combination, so no company can ever fail
-        # every live row on sub-niche grounds any more (company-a7, engineered
-        # for exactly that, now survives to `accounts:over_batch` instead —
-        # see its own comment above). This is the real system's actual
-        # behaviour today, not a fixture bug: `test_accounts_fill.py`'s
-        # dedicated `test_pick_accounts_no_routable_row` (a hand-built,
-        # single-row tab with no LinkedIn block) still proves the reason
-        # itself works.
-        want_accounts = reasons.REASONS['accounts'] - {
-            'accounts:cohort_unavailable', 'accounts:no_routable_row'}
-        got_accounts = {s['reason'] for s in stages['accounts']['stopped']}
-        check_true('all 2 pick_accounts reasons fired (of 4; see the two exclusions above)',
-                  want_accounts <= got_accounts, got_accounts)
+    check('plan doc: daily_totals Email remaining 440',
+          plan_doc['daily_totals']['Email']['remaining'], 440)
+    check('plan doc: max_per_level 1 from the Rules tab',
+          (plan_doc['max_per_level'], plan_doc['max_per_level_source']), (1, 'rules_tab'))
+    check('plan doc: what_if_live off', (plan_doc['what_if_live'], plan_doc['what_if_rows']), (False, []))
+    check_true('plan doc: allocation groups recorded', bool(plan_doc['allocation'].get('groups')))
+    check('report: daily_totals', extra['daily_totals']['LinkedIn']['remaining'], 30)
+    check('report: name-mismatched row 13 listed',
+          [(m['row'], m['reason']) for m in extra['campaign_rows_name_mismatch']],
+          [(13, 'route:row_name_mismatch')])
+    check('report artifacts include contact', 'contact' in report['artifacts'], True)
 
-        # `fill:channel_busy` is deliberately excluded from the reachable
-        # set here: proving it needs an enrollment carrying a real
-        # `enrolled_date`, and `account_state`'s own account-ranking
-        # (`pick_accounts`'s fillable/recency sort) reads that SAME field
-        # off EVERY enrollment to decide which of company-a1/a2/a3/a4 are
-        # among the batch's 3 picks — giving any of them a dated
-        # enrollment drops it below the other, undated ones and silently
-        # swaps who gets picked, breaking this fixture's carefully tuned
-        # account order. `test_accounts_fill.py`'s dedicated
-        # `test_fill_channel_busy_*` tests exercise it directly instead,
-        # against an isolated account with no such ranking to disturb.
-        #
-        # `fill:no_lane_demand` and `fill:account_cap` joined the exclusion
-        # 2026-09-17 for the SAME reason `accounts:no_routable_row` did:
-        # the real tab's `li/content` rows span `L1,L2` (not L2-only, the
-        # synthetic row this fixture used to append on its own), so a1-p11
-        # and a2-p04 (both engineered to fall through to Email content with
-        # zero demand and hit `account_cap`/`no_lane_demand` there) now find
-        # a routable, budgeted LinkedIn content lane instead and stop
-        # `fill:no_linkedin_url` (neither carries a `linkedin` value) —
-        # honest given today's real tab, and still exercised directly by
-        # `test_accounts_fill.py`'s `test_fill_no_lane_demand_isolated`,
-        # `test_fill_catch_all_cap_isolated` and
-        # `test_fill_linkedin_account_cap_email_unaffected`.
-        #
-        # `fill:no_route` (2026-09-17, new): `a1-p13` proves it directly
-        # (`Leasing/L2/sales`, no live row on either channel, Email `sales`
-        # still has budget) — see `models.NO_ROUTE`'s docstring for the
-        # incident this closes.
-        want_fill = reasons.REASONS['fill'] - {
-            'fill:channel_busy', 'fill:no_lane_demand', 'fill:account_cap'}
-        got_fill = {s['reason'] for s in stages['fill']['stopped']}
-        check_true('all 10 non-excluded fill reasons fired (of 13; see the exclusions above)',
-                  want_fill <= got_fill, got_fill)
+    capped = {f['id'] for f in _stage(report, 'demand')['flags']
+              if f['reason'] == 'demand:capped_by_supply'}
+    check('every lane with P above its picks is capped_by_supply', capped,
+          {'lane:Podcast', 'lane:Sales', 'lane:Podcast LinkedIn', 'lane:Sales LinkedIn'})
 
-        # `route:channel_mismatch`, `route:no_live_row` and `route:sub_
-        # niche_excluded` are ALL deliberately excluded from the reachable
-        # set here, on the same footing as `accounts:cohort_unavailable`
-        # above: each needs a PersonPick whose channel/slice is one
-        # `fill.choose_slice` would NOT have found routable, and `fill`'s
-        # own routability pre-check (the same `route.routable` /
-        # `route.matching_rows` call `route_picks` uses) makes that
-        # structurally impossible to construct through the real pipeline
-        # as of 2026-09-17 (`fill:no_route`, above) — a pick would have to
-        # survive `budget.take()` on a (lane, channel) combo that was
-        # never a "survivor" precisely because it wasn't routable, and
-        # that combo now stops at `fill` instead. `a1-p09` and `a3-p01`
-        # used to demonstrate `route:no_live_row` and `route:sub_niche_
-        # excluded` this way; both are re-slotted onto genuinely live rows
-        # above so they still exist as real picks for `test_writeback`
-        # below, which references their ids directly. The dedicated unit
-        # tests in this file's section (a) (`test_route_no_live_row`,
-        # `test_route_channel_mismatch_*`, `test_route_sub_niche_
-        # excluded`) exercise `route.matching_rows`/`route_picks` directly
-        # instead, which is the actual contract this code needs proven,
-        # not a contrived fixture shape here.
-        want_route = reasons.REASONS['route'] - {
-            'route:channel_mismatch', 'route:no_live_row', 'route:sub_niche_excluded'}
-        got_route = {s['reason'] for s in stages['route']['stopped']}
-        check_true('all 3 non-excluded route reasons fired (of 6; see the exclusions above)',
-                  want_route <= got_route, got_route)
-        mismatch_stop = next((st for st in stages['route']['stopped']
-                              if st['id'] == 'a3-p02'), None)
-        check('a3-p02 (fits only the name-mismatched row) stops route:row_name_mismatch',
-              (mismatch_stop or {}).get('reason'), 'route:row_name_mismatch')
-        check_in('... and the stop detail names the row',
-                 'podcast/Ops/L3/Head/11-250/guest-invite', (mismatch_stop or {}).get('detail', ''))
-        check('the run report lists the mismatched row by name, with the declared reason',
-              [(m['name'], m['reason']) for m in
-               report['report'].get('campaign_rows_name_mismatch', [])],
-              [('podcast/Ops/L3/Head/11-250/guest-invite', 'route:row_name_mismatch')])
+    route_stage = _stage(report, 'route')
+    check('route: all but the segment conflict route',
+          (route_stage['arrived'], route_stage['passed']), (4, 3))
+    check('route: p2-agent stops route:segment_conflict',
+          [(s['id'], s['reason']) for s in route_stage['stopped']],
+          [('p2-agent', 'route:segment_conflict')])
+    check('report: e_lanes are the lane rows on the tab, P or not', extra.get('e_lanes'),
+          ['Email:mentorship', 'Email:podcast', 'Email:sales', 'LinkedIn:content',
+           'LinkedIn:mentorship', 'LinkedIn:podcast', 'LinkedIn:sales'])
 
-        no_person_twice = set()
-        collision = False
-        for stage in report['stages']:
-            for s in stage['stopped']:
-                if s['id'] in no_person_twice:
-                    collision = True
-                no_person_twice.add(s['id'])
-        check_true('no id stopped twice across stages', not collision)
+    table = report['_routing']
+    check("routing.json `people` == the plan's ROUTED picks", table.get('people'),
+          sorted(rid for rid, p in by_id.items() if p['campaign_ids']))
+    check('every segment holds exactly one campaign',
+          {k: len(v['campaigns']) for k, v in normalize_routing(table).items()},
+          {k: 1 for k in normalize_routing(table)})
+    reserved = {'people', 'channels', 'person_channel'}
+    check_true('reserved keys are never segment keys', not (reserved & set(normalize_routing(table))))
 
-        artifacts = report['artifacts']
-        for key in ('plan', 'routing', 'research', 'refill', 'run_report'):
-            path = artifacts.get(key)
-            check_true(f'artifact {key} path present', bool(path))
-            check_true(f'artifact {key} exists', path and os.path.exists(path))
-            with open(path) as f:
-                json.load(f)   # parses
-
-        with open(artifacts['routing']) as f:
-            table = json.load(f)
-        check_true('routing table is non-empty', len(table) > 0)
-
-        with open(artifacts['plan']) as f:
-            plan_doc = json.load(f)
-
-        # The 25-account rule's planner half (decisions.md 2026-09-15): the
-        # routing.json a plan writes carries the batch allowlist, and it is
-        # EXACTLY this plan's picks — same list, one source, so dispatch can
-        # never route a person the plan didn't pick.
-        check_in("routing.json carries the reserved `people` key", 'people', table)
-        check('routing.json `people` == the plan\'s picks',
-              table.get('people'),
-              sorted({p['record_id'] for p in plan_doc['picks'] if p.get('record_id')}))
-        check_true('`people` is never a segment key',
-                   'people' not in normalize_routing(table),
-                   sorted(normalize_routing(table)))
-        check_in("routing.json also carries the 2026-09-16 `channels` reserved key",
-                'channels', table)
-        check_in("...and `person_channel`", 'person_channel', table)
-        reserved = {'people', 'channels', 'person_channel'}
-        check_true('every other routing key is still a real segment key',
-                   all(' / ' in k for k in table if k not in reserved),
-                   sorted(table))
-        check_true('none of the three reserved keys is ever a segment key',
-                   not (reserved & set(normalize_routing(table))),
-                   sorted(normalize_routing(table)))
-
-    # separately: demand:no_day_column, reached the SAME way the documented
-    # `--fixtures DIR` CLI dry batch reaches it — `sheet.FixtureSheet.
-    # from_dir`, not a hand-opened file. `sheet_no_day.json` lives in its
-    # own `fixtures/no_day/` subdirectory, never alongside `sheet_sep_2026.
-    # json` in the main `fixtures/` dir: `from_dir` merges every `*.json` it
-    # finds into one range table, so the two files sharing the same A1 key
-    # ('Sep 2026'!A1:BM12) would let whichever sorts last silently clobber
-    # the other — `sheet_sep_2026.json` always would, making this case
-    # unreachable through `--fixtures tools/planner/fixtures` no matter what
-    # the CLI's own docstring promises.
+    # demand:no_day_column, reached the way the `--fixtures DIR` CLI reaches
+    # it (`fixtures/no_day/`, its own directory, never next to another tab).
     no_day_sheet = sheet.FixtureSheet.from_dir(os.path.join(_FIXTURES, 'no_day'))
     _demands, stops = sheet.read_demand(no_day_sheet, _TODAY)
     check_true('demand:no_day_column reachable via FixtureSheet.from_dir',
-              any(r == 'demand:no_day_column' for _l, r in stops), stops)
-
+               any(r == 'demand:no_day_column' for _l, r in stops), stops)
     return plan_doc
+
+
+def test_plan_what_if_live_flips_planning_rows():
+    """(b) `what_if_live=True`: the Planning rows (6, 10) read as Live with
+    placeholder ids, so nobody is held, p2-coo routes to `whatif-row-6` and
+    p-lm3 to `whatif-row-10`; the plan lists the flipped rows."""
+    report, plan_doc, contact, _refill = _run_alloc(what_if_live=True)
+    _check_ledger_law(report, 'what-if')
+    held = [s for s in _stage(report, 'fill')['stopped'] if s['reason'] == 'fill:held_planning']
+    check('what-if: zero fill:held_planning', held, [])
+    rows_by_id = {p['record_id']: p['campaign_row'] for p in plan_doc['picks']}
+    check('what-if: p2-coo is allotted the row-6 (podcast) placeholder', rows_by_id.get('p2-coo'), 6)
+    check('what-if: p-lm3 is allotted the row-10 (content) placeholder', rows_by_id.get('p-lm3'), 10)
+    # Route then tells the truth about both: p2-coo shares p-ceo's dispatch
+    # segment with a different row, and the fixture tab (like the live Oct
+    # tab) has no 'Content advice' row for p-lm3's send to be counted on.
+    stops = {s['id']: s['reason'] for s in _stage(report, 'route')['stopped']}
+    check('what-if: p2-coo stops route:segment_conflict', stops.get('p2-coo'),
+          'route:segment_conflict')
+    check('what-if: p-lm3 stops route:no_e_row', stops.get('p-lm3'), 'route:no_e_row')
+    check('what-if: artifacts never take the day\'s real names',
+          os.path.basename(report['artifacts']['plan']), '2026-10-05-whatif-alloc-plan.json')
+    want_rows = [{'row': 6, 'name': 'podcast/Leasing/L4/C-suite/11-250/guest-invite',
+                  'placeholder_id': True},
+                 {'row': 10, 'name': 'content/Leasing/L2/Manager/11-250/leasing-time',
+                  'placeholder_id': True}]
+    check('what-if: plan doc lists the flipped rows', plan_doc['what_if_rows'], want_rows)
+    check('what-if: report says so', (report['report']['what_if_live'],
+                                      report['report']['what_if_rows']), (True, want_rows))
+    check('what-if: a pick stopped at route is not in contact.json',
+          'p2-coo' in {c['record_id'] for c in contact}, False)
+
+
+class _NoReadSheet:
+    def get(self, a1):
+        raise AssertionError(f'read {a1} before refusing --what-if-live --apply')
+
+    def update(self, a1, values):
+        raise AssertionError('write')
+
+
+def test_plan_what_if_live_refuses_apply():
+    """(c) `--what-if-live` never runs with `--apply`: `run.plan` raises
+    before any read, and the CLI exits 2 before `run.plan` is reached."""
+    raised = None
+    try:
+        run.plan(attio=None, sheet=_NoReadSheet(), today=_OCT5, apply=True, what_if_live=True)
+    except ValueError as e:
+        raised = e
+    check('run.plan(what_if_live, apply) raises ValueError', str(raised),
+          '--what-if-live is dry-run only')
+
+    calls = []
+    saved = run.plan
+    run.plan = lambda **kw: calls.append(kw) or {}
+    try:
+        code = None
+        try:
+            cli.main(['plan', '--what-if-live', '--apply', '--fixtures', _ALLOC, '--no-report',
+                      '--date', '2026-10-05'])
+        except SystemExit as e:
+            code = e.code
+    finally:
+        run.plan = saved
+    check('CLI --what-if-live --apply exits 2', code, 2)
+    check('... and never reaches run.plan (no reads, no writes)', calls, [])
+    args = cli.build_parser().parse_args(['plan', '--what-if-live'])
+    check('--what-if-live parses on plan', args.what_if_live, True)
+
+
+def _alloc_rows() -> list[models.CampaignRow]:
+    return sheet.read_campaigns(sheet.FixtureSheet(_alloc_ranges()), provider='smartlead')
+
+
+def test_alloc_fixture_rows_parse():
+    """The U4 Campaigns tab (header in live order, `Share %` at column D)
+    reads as the shared rows R2-R12 plus the name-mismatched R13: status,
+    share, id and departments per row. R12 is the live tab's 'Archieved'
+    typo with '50' typed in: share None, never eligible for anyone."""
+    from .allocate import Candidate, row_matches
+    header = _alloc_ranges()[sheet.CAMPAIGNS_RANGE][0]
+    check('U4 header: Share % at column D', header.index('Share %'), 3)
+    rows = _alloc_rows()
+    got = {r.row: (r.status, r.share, r.campaign_id, r.departments, r.use_case) for r in rows}
+    check('U4 rows parse', got, {
+        2: ('Live', 50.0, 'cid-l4-sales', ('Leasing',), 'leasing-service'),
+        3: ('Live', 90.0, 'cid-l3-sales', ('Leasing', 'Operations'), 'slow-listing'),
+        4: ('Live', 70.0, 'cid-l2-sales', ('Leasing',), 'slow-listing'),
+        5: ('Live', 70.0, 'cid-l1-sales', ('Leasing',), 'follow-up-intro'),
+        6: ('Planning', 20.0, '', ('Leasing',), 'guest-invite'),
+        7: ('Live', 10.0, 'cid-l3-podcast', ('Leasing',), 'guest-invite'),
+        8: ('Live', 20.0, 'cid-l4-mentor', ('Leasing',), 'advice'),
+        9: ('Live', 10.0, 'cid-l4-content', ('Leasing',), 'leasing-time'),
+        10: ('Planning', 30.0, '', ('Leasing',), 'leasing-time'),
+        11: ('Live', 30.0, 'cid-l1-content', ('Leasing',), 'leasing-time'),
+        12: ('Archived', None, '3964369', ('Leasing',), 'owner-report'),
+        13: ('Live', 0.0, 'cid-l1-mismatch', ('Leasing',), 'speed-to-lead'),
+    })
+    r12 = next(r for r in rows if r.row == 12)
+    check('R12 keeps its typo and raw share', (r12.status_raw, r12.share_raw), ('Archieved', '50'))
+    ceo = Candidate(record_id='x', account_id='a', persona='C-suite', level='L4',
+                    role_type='Executive / Owner', rank_key=(0,), employee_range='11-50',
+                    sub_niches=('Third-party PM',))
+    check('R12 never eligible', row_matches(ceo, r12), False)
+    check('R2 eligible for the same C-suite', row_matches(ceo, next(r for r in rows if r.row == 2)),
+          True)
+    check_true('R13 carries a name mismatch', bool(next(r for r in rows if r.row == 13).name_mismatch))
+
+
+def test_route_assigned_row_only():
+    """(d) A pick fill assigned to one row routes only to that row: a Live
+    row with a blank id stops `route:no_campaign_id`, a name-mismatched row
+    `route:row_name_mismatch`, a Planning row `route:no_live_row`, the other
+    channel `route:channel_mismatch`, an angle already received
+    `route:exhausted_use_cases`; otherwise exactly that row's one id."""
+    import dataclasses
+    rows = _alloc_rows()
+    r2 = next(r for r in rows if r.row == 2)
+    rows.append(dataclasses.replace(r2, row=50, name=r2.name, campaign_id=''))
+    rows.append(dataclasses.replace(r2, row=51, channel='LinkedIn'))
+
+    def assigned(rid, row, **kw):
+        base = _pick(rid, lane='sales', function='Ops', level='L4', persona='C-suite',
+                     employee_range='11-50', sub_niches=('Third-party PM',), **kw)
+        return dataclasses.replace(base, campaign_row=row)
+
+    picks = [assigned('d-ok', 2), assigned('d-blank', 50), assigned('d-mismatch', 13),
+             assigned('d-planning', 6), assigned('d-li', 51), assigned('d-missing', 99),
+             assigned('d-tried', 2, tried_use_cases=frozenset({'leasing-service'})),
+             assigned('d-subniche', 2)]
+    picks[-1] = dataclasses.replace(picks[-1], sub_niches=('Commercial / Retail',))
+    stage = Ledger('planner', reasons.REASONS, reasons.FLAGS).stage('route')
+    routed, table = route.route_picks(picks, rows, stage)
+    stage.balance()
+    stops = {s['id']: (s['reason'], s['detail']) for s in stage.to_dict()['stopped']}
+    check('assigned: d-ok routes to exactly its row id',
+          [(r.pick.record_id, r.campaign_ids, r.use_cases) for r in routed],
+          [('d-ok', ('cid-l4-sales',), ('leasing-service',))])
+    check('assigned: required vars are the row\'s own', routed[0].required_vars if routed else None,
+          ('firstName', 'outreach_hook'))
+    check('assigned: stop reasons', {k: v[0] for k, v in stops.items()}, {
+        'd-blank': 'route:no_campaign_id', 'd-mismatch': 'route:row_name_mismatch',
+        'd-planning': 'route:no_live_row', 'd-li': 'route:channel_mismatch',
+        'd-missing': 'route:no_live_row', 'd-tried': 'route:exhausted_use_cases',
+        'd-subniche': 'route:sub_niche_excluded'})
+    check_in('name-mismatch detail names the row', 'sales/Leasing/L1/Agent/11-250/speed-intro',
+             stops['d-mismatch'][1])
+    check_in('... and the mismatch', "copy-angle 'speed-to-lead'", stops['d-mismatch'][1])
+    check('routing table carries the one id', [v['campaigns'] for v in table.values()],
+          [['cid-l4-sales']])
+
+    # Another row fits d-ok's slice too (row 8, mentorship is another lane;
+    # here a second L4 sales row): the assigned pick still gets ONE id.
+    rows.append(dataclasses.replace(r2, row=52, campaign_id='cid-other', use_case='other',
+                                    name='sales/Leasing/L4/C-suite/11-250/other'))
+    stage = Ledger('planner', reasons.REASONS, reasons.FLAGS).stage('route')
+    routed, _ = route.route_picks([assigned('d-one', 2)], rows, stage)
+    check('assigned: a second fitting row is never added', [r.campaign_ids for r in routed],
+          [('cid-l4-sales',)])
+    unassigned = _pick('d-free', lane='sales', function='Ops', level='L4', persona='C-suite',
+                       employee_range='11-50', sub_niches=('Third-party PM',))
+    stage = Ledger('planner', reasons.REASONS, reasons.FLAGS).stage('route')
+    routed, _ = route.route_picks([unassigned], rows, stage)
+    check('unassigned pick keeps the matching-rows union',
+          [sorted(r.campaign_ids) for r in routed], [['cid-l4-sales', 'cid-other']])
+
+
+def test_row_applies_department_membership():
+    """(e) Department is a comma list: ('Leasing', 'Operations') admits an
+    L3 Operations person and an L3 Leasing person, not Maintenance; a legacy
+    row with only `function` behaves as before; L4 ignores it."""
+    import dataclasses
+    r3 = next(r for r in _alloc_rows() if r.row == 3)
+    check('fixture row 3 lists two departments', r3.departments, ('Leasing', 'Operations'))
+
+    def key(function, level='L3'):
+        return route.SliceKey(approach='sales', function=function, level=level,
+                              persona=None, size='11-50')
+    check('L3 Operations admitted', route._row_applies(r3, key('Operations')), True)
+    check('L3 operations (case) admitted', route._row_applies(r3, key('operations')), True)
+    check('L3 Leasing admitted', route._row_applies(r3, key('Leasing')), True)
+    check('L3 Maintenance refused', route._row_applies(r3, key('Maintenance')), False)
+
+    legacy = dataclasses.replace(r3, departments=(), function='Ops')
+    check('legacy function-only row: Ops admitted', route._row_applies(legacy, key('Ops')), True)
+    check('legacy function-only row: Leasing refused', route._row_applies(legacy, key('Leasing')),
+          False)
+    wildcard = dataclasses.replace(r3, departments=(), function=None)
+    check('no Department at all is a wildcard', route._row_applies(wildcard, key('Facilities')), True)
+    l4 = dataclasses.replace(r3, target_level='L4', target_levels=('L4',))
+    check('L4 is never filtered on department', route._row_applies(l4, key('Maintenance', 'L4')),
+          True)
+
+
+def test_plan_rules_tab_missing_defaults():
+    """(f) No Rules tab: max_per_level 1, source 'default: row missing', and
+    the unreadable-tab note in the report; the plan still balances."""
+    ranges = _alloc_ranges()
+    ranges.pop(sheet.RULES_RANGE)
+    report, plan_doc, _contact, _refill = _run_alloc(ranges=ranges)
+    _check_ledger_law(report, 'no-rules')
+    check('no Rules tab: report max_per_level',
+          (report['report']['max_per_level'], report['report']['max_per_level_source']),
+          (1, 'default: row missing'))
+    check_true('no Rules tab: the note says why',
+               report['report']['rules_note'].startswith('Rules tab unreadable'),
+               report['report']['rules_note'])
+    check('no Rules tab: plan doc agrees', plan_doc['max_per_level_source'], 'default: row missing')
+
+
+def test_plan_total_row_blank_uses_lane_sum():
+    """(g) The Total row's P blank: the Email total falls back to the lane
+    rows (60 + 380), source 'lane_sum', named in the report."""
+    ranges = _alloc_ranges()
+    _set_p(ranges, 'Total', '')
+    report, plan_doc, _contact, _refill = _run_alloc(ranges=ranges)
+    _check_ledger_law(report, 'lane-sum')
+    email = report['report']['daily_totals']['Email']
+    check('blank Total P: lane_sum 440', (email['source'], email['planned'], email['row']),
+          ('lane_sum', 440, None))
+    check('blank Total P: same picks as with the row', len(plan_doc['picks']), 4)
+
+
+def test_plan_no_daily_total_short_circuits():
+    """Both totals 0: nothing to send, so nothing downstream is read; the run
+    balances, says why, and still writes every artifact (contact.json `[]`)."""
+    ranges = _alloc_ranges()
+    _set_p(ranges, 'Total', '0')
+    _set_p(ranges, 'LinkedIn total', '0')
+    report, plan_doc, contact, refill = _run_alloc(ranges=ranges)
+    _check_ledger_law(report, 'no-total')
+    check('no total: note', report['report'].get('note'),
+          'no daily total: every channel total is 0 or missing')
+    check('no total: nothing picked', (plan_doc['picks'], plan_doc['accounts'], contact),
+          ([], [], []))
+    check('no total: refill empty', refill, {'refill_accounts': [], 'reverify_people': []})
+    check('no total: accounts never arrived', _stage(report, 'accounts')['arrived'], 0)
+
+
+def test_plan_canonical_persona_fallback():
+    """`persona_fn=None` (WP-A's module missing): a blank persona derives from
+    target_level + role_type only. p-founder and p2-coo are L4 -> C-suite
+    (`fill:persona_from_level`); p-hpm (L3, Property Management) and
+    p2-maint (L2, Maintenance / Facilities) have no fallback persona."""
+    report, _plan_doc, _contact, _refill = _run_alloc(persona_fn=None)
+    _check_ledger_law(report, 'fallback')
+    check('fallback: persona_derivation', report['report']['persona_derivation'],
+          {'record': 10, 'title': 0, 'level_role': 2, 'none': 2})
+    flags = {(f['id'], f['reason']) for f in _stage(report, 'fill')['flags']}
+    check_in('fallback: p2-coo flagged persona_from_level', ('p2-coo', 'fill:persona_from_level'),
+             flags)
+    stops = {s['id']: s['reason'] for s in _stage(report, 'fill')['stopped']}
+    check('fallback: p-hpm / p2-maint stop no_persona',
+          (stops.get('p-hpm'), stops.get('p2-maint')), ('fill:no_persona', 'fill:no_persona'))
 
 
 # ----------------------------------------------------------- (c) writeback
 
 def test_writeback():
-    """`fixtures/dispatch_report.json` is shared with `test_sheet_writeback.py`
-    (its own `person-p1..p5` fixture ids), so it is never edited here —
-    this test instead builds its OWN dispatch report, inline, referencing
-    this SAME plan doc's real picks (`a1-p08`/`a1-p09`/`a1-p10`, all lane
-    `sales` on `company-a1`, plus `a3-p01` on `company-a3`). The old
-    version of this test fed the shared fixture's disjoint `person-p1..p5`
-    ids against this plan doc, which share no ids with it at all
-    (`tools/planner/CLAUDE.md`'s "known, pre-existing fallout" gotcha).
-    This dispatch report stops `a3-p01` at `route` and `a1-p10` at `push`,
-    so the corrected `went_ids` (capped at dispatch's own `pushed: 2`,
-    never a bare subtraction) has exactly one honest answer: `a1-p08` and
-    `a1-p09` went, both `sales`, both on `company-a1`."""
+    """`run.writeback` over the plan `test_plan_full_fixture_dry_batch` just
+    wrote, with an inline dispatch report built from that plan's real
+    picks: p-ceo and p-hol went (both sales, acct-a1), p2-agent stopped at
+    push, p2-hops stopped at route. The Sales row's E is preset to 3 in
+    memory, so the honest computed 2 disagrees: `writeback:already_written`."""
     plan_doc = test_plan_full_fixture_dry_batch()
 
     dispatch_report = {
-        'tool': 'ingest', 'run_id': '2026-09-15-dispatch', 'label': 'dispatch',
-        'started': '2026-09-15T12:00:00Z', 'ended': '2026-09-15T12:02:00Z',
+        'tool': 'ingest', 'run_id': '2026-10-05-dispatch', 'label': 'dispatch',
+        'started': '2026-10-05T12:00:00Z', 'ended': '2026-10-05T12:02:00Z',
         'applied': False,
         'stages': [
             {'name': 'dispatch', 'arrived': 4, 'passed': 4, 'stopped': [], 'flags': [],
              'seconds': 0.01},
             {'name': 'route', 'arrived': 4, 'passed': 3, 'flags': [], 'seconds': 0.01,
-             'stopped': [
-                 {'id': 'a3-p01', 'reason': 'route:campaign_failed_preflight',
-                  'detail': 'cid-leasing'},
-             ]},
+             'stopped': [{'id': 'p2-hops', 'reason': 'route:campaign_failed_preflight',
+                          'detail': 'cid-l3-sales'}]},
             {'name': 'preflight', 'arrived': 3, 'passed': 3, 'stopped': [], 'flags': [],
              'seconds': 0.01},
             {'name': 'push', 'arrived': 3, 'passed': 2, 'flags': [], 'seconds': 0.01,
-             'stopped': [
-                 {'id': 'a1-p10', 'reason': 'push:exhausted_use_cases', 'detail': ''},
-             ]},
+             'stopped': [{'id': 'p2-agent', 'reason': 'push:exhausted_use_cases', 'detail': ''}]},
         ],
-        'cost': {'instantly_pushes': 2},
-        'timings': {'total_seconds': 0.03,
-                    'by_stage': {'dispatch': 0.01, 'route': 0.01, 'preflight': 0.01,
-                                 'push': 0.01}},
-        'balanced': True, 'unbalanced': [],
-        'report': {
-            'routed': 3, 'pushed': 2, 'exhausted_use_cases': 1, 'already_enrolled': 0,
-            'unrouted_people': 0,
-            'by_campaign': {
-                'cid-ops-owner': {'name': 'sales/Ops/L3/Head/11-250/owner-reporting',
-                                  'routed': 2},
-                'cid-ops-triage': {'name': 'sales/Ops/L3/Head/11-250/triage-escalation',
-                                   'routed': 1},
-            },
-            'unrouted_segments': [], 'held_missing_variables': 0, 'held_preflight': 0,
-            'already_in_instantly': 0,
-        },
+        'cost': {}, 'balanced': True, 'unbalanced': [],
+        'report': {'routed': 3, 'pushed': 2, 'by_campaign': {
+            'cid-l4-sales': {'name': 'sales/Leasing/L4/C-suite/11-250/leasing-service', 'routed': 1},
+            'cid-l3-sales': {'name': 'sales/Leasing/L3/Head/11-250/slow-listing', 'routed': 1}}},
     }
 
-    # Pin down went_ids()'s own answer before running it through the full
-    # writeback pipeline below — this is the "honest" assertion the old
-    # fixture never let anyone make: exactly 2 people, exactly these ids.
     went, went_notes = writeback_mod.went_ids(dispatch_report, plan_doc)
-    check('went_ids(): exactly the 2 pushed picks', went, {'a1-p08', 'a1-p09'})
-    check_true('went_ids(): no "forced empty" / mismatch notes',
-              not any('forced empty' in n for n in went_notes), went_notes)
-
+    check('went_ids(): exactly the 2 pushed picks', went, {'p-ceo', 'p-hol'})
+    check_true('went_ids(): no "forced empty" notes',
+               not any('forced empty' in n for n in went_notes), went_notes)
     executed = writeback_mod.executed_by_lane(plan_doc, went)
-    check('executed_by_lane(): E per lane comes from the 2 went picks\' own lane '
-         '(both Email — the fixture universe predates the LinkedIn channel)',
-         executed, {models.lane_key('Email', 'sales'): 2})
+    check('executed_by_lane(): both went picks are Email sales', executed,
+          {models.lane_key('Email', 'sales'): 2})
+    by_account = {u['record_id']: u for u in writeback_mod.sweep_updates(plan_doc, went)}
+    check('sweep: acct-a1 flips (2 went)',
+          (by_account['acct-a1']['went'], by_account['acct-a1']['stop']), (2, None))
+    check('sweep: acct-a2 (no pick went) does not flip', by_account['acct-a2']['stop'],
+          'sweep:not_dispatched')
 
-    sweep = writeback_mod.sweep_updates(plan_doc, went)
-    by_account = {u['record_id']: u for u in sweep}
-    check("sweep: company-a1 (both went picks) flips, no stop",
-         (by_account['company-a1']['went'], by_account['company-a1']['stop']), (2, None))
-    check("sweep: company-a2 (its only pick was on hold) does not flip",
-         by_account['company-a2']['stop'], 'sweep:not_dispatched')
-    check("sweep: company-a3 (its pick stopped at route) does not flip",
-         by_account['company-a3']['stop'], 'sweep:not_dispatched')
-
-    companies, people, enrollments = _build_fixture_universe()
-    attio = _FixtureAttio(companies, people, enrollments)
-    fs = sheet.FixtureSheet({
-        "'Sep 2026'!A1:BM20": _demand_tab_rows(),
-        sheet.CAMPAIGNS_RANGE: _campaigns_range_with_linkedin_content_row(),
-    })
-
-    with tempfile.TemporaryDirectory() as tmp:
-        report = run.writeback(attio=attio, sheet=fs, dispatch_report=dispatch_report,
-                               plan_doc=plan_doc, today=_TODAY, apply=False, force=False,
-                               report_dir=tmp)
+    ranges = _alloc_ranges()
+    for row in ranges[_OCT_MONTH]:
+        if row and row[0] == 'Sales':
+            row[10] = '3'
+    fs = sheet.FixtureSheet(ranges)
+    attio = cli._FixtureAttio(_ALLOC)
+    saved = os.environ.get('SENDING_PROVIDER')
+    os.environ['SENDING_PROVIDER'] = 'smartlead'
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            report = run.writeback(attio=attio, sheet=fs, dispatch_report=dispatch_report,
+                                   plan_doc=plan_doc, today=_OCT5, apply=False, force=False,
+                                   report_dir=tmp)
+    finally:
+        if saved is None:
+            os.environ.pop('SENDING_PROVIDER', None)
+        else:
+            os.environ['SENDING_PROVIDER'] = saved
 
     check_true('writeback(): balanced', report.get('balanced', False), report.get('unbalanced'))
-    check_true('FixtureSheet.writes stayed empty', fs.writes == [])
-
-    check('writeback(): report["report"]["went"] matches went_ids()',
-         report['report']['went'], sorted(went))
-    check('writeback(): report["report"]["executed_by_lane"] matches',
-         report['report']['executed_by_lane'], executed)
-
-    stages = {s['name']: s for s in report['stages']}
-    for name in ('writeback', 'sweep'):
-        stage = stages[name]
-        check(f'{name}: arrived == passed + stopped', stage['arrived'],
-             stage['passed'] + len(stage['stopped']))
-
-    got_writeback = {s['reason'] for s in stages['writeback']['stopped']}
-    check_in('writeback:nothing_executed fired (podcast/mentorship/content: E=0)',
-            'writeback:nothing_executed', got_writeback)
-    # The Sales row's preset E (3, `_demand_tab_rows`) genuinely disagrees
-    # with the honest computed E (2, from the 2 real went picks) — this is
-    # what should still make already_written fire, not an artifact of
-    # crediting every plan pick.
-    check_in('writeback:already_written fired (preset E=3 genuinely disagrees with computed E=2)',
-            'writeback:already_written', got_writeback)
-
-    got_sweep = {s['reason'] for s in stages['sweep']['stopped']}
-    check_in('sweep:not_dispatched fired', 'sweep:not_dispatched', got_sweep)
+    check('writeback(): no sheet writes (dry)', fs.writes, [])
+    check('writeback(): went', report['report']['went'], sorted(went))
+    got_wb = {s['reason'] for s in _stage(report, 'writeback')['stopped']}
+    check_in('writeback:nothing_executed fired (podcast lanes: E=0)', 'writeback:nothing_executed',
+             got_wb)
+    check_in('writeback:already_written fired (preset E=3 vs computed 2)',
+             'writeback:already_written', got_wb)
+    check_in('sweep:not_dispatched fired', 'sweep:not_dispatched',
+             {s['reason'] for s in _stage(report, 'sweep')['stopped']})
 
 
 def test_cli_refuses_a_cohort_over_batch_cap() -> None:
@@ -1535,8 +1483,8 @@ def test_oct_tab_l1_content_routes_to_the_l1_row() -> None:
 def test_oct_tab_other_departments_below_l4_never_route() -> None:
     """Below L4 the Department column filters: Ops/L3 and Maintenance/L2
     people never reach the Leasing rows (`route:no_live_row`, and
-    `routable` is False, so fill stops them `fill:no_route` before they
-    can spend demand)."""
+    `routable` is False). Fill's allocator applies the same Department rule
+    and stops them `fill:no_row` before they are picked."""
     rows = _oct_rows()
     for function, level, lane in (('Ops', 'L3', 'sales'), ('Ops', 'L3', 'podcast'),
                                   ('Maintenance', 'L2', 'sales'),
@@ -1556,10 +1504,9 @@ def test_oct_tab_name_mismatch_never_routes() -> None:
     """A Live row whose copy-angle disagrees with its name's last token (or
     whose Approach disagrees with its first) carries `name_mismatch` and
     routes nobody: a pick that fits it stops the declared
-    `route:row_name_mismatch`, with the row in the detail. Fill still
-    counts it routable (a fixable tab defect, like a blank id), so the stop
-    is loud at route, never a silent `fill:no_route`. Archived rows are
-    exempt."""
+    `route:row_name_mismatch`, with the row in the detail. `routable`
+    still counts it (a fixable tab defect, like a blank id), so the stop
+    is loud at route. Archived rows are exempt."""
     grid = _oct_grid()
     header = grid[0]
     ca_i, ap_i, st_i = header.index('copy-angle'), header.index('Approach'), header.index('Status')
@@ -1604,11 +1551,140 @@ def test_oct_tab_name_mismatch_never_routes() -> None:
           [r.use_cases for r in routed], [('slow-listing',)])
 
 
+def test_route_segment_conflict_keeps_the_share_split():
+    """Dispatch routes by SEGMENT and gives each person the least-loaded
+    campaign among the segment's ids. Two assigned picks in one segment with
+    different rows would be split evenly there, whatever their Share % row,
+    so the later one stops `route:segment_conflict`; a pick with the same
+    row shares the segment (`route:segment_merged`). The allowlist holds the
+    routed picks only, so the stopped one cannot ride the segment."""
+    import dataclasses
+    rows = _alloc_rows()
+    company = _company('c-shared', sub_niche=('Third-party PM',))
+
+    def assigned(rid, row, lane):
+        base = _pick(rid, lane=lane, function='Ops', level='L4', persona='C-suite',
+                     employee_range='11-50', sub_niches=('Third-party PM',),
+                     person=_person(rid), company=company)
+        return dataclasses.replace(base, campaign_row=row)
+
+    picks = [assigned('s-sales', 2, 'sales'), assigned('s-mentor', 8, 'mentorship'),
+             assigned('s-sales-2', 2, 'sales')]
+    stage = Ledger('planner', reasons.REASONS, reasons.FLAGS).stage('route')
+    routed, table = route.route_picks(picks, rows, stage)
+    stage.balance()
+    d = stage.to_dict()
+    check('conflict: the mentorship pick stays banked',
+          [(s['id'], s['reason']) for s in d['stopped']], [('s-mentor', 'route:segment_conflict')])
+    check_in('conflict detail names the claimed campaign', "['cid-l4-sales']",
+             d['stopped'][0]['detail'])
+    check('same row shares the segment', [f['id'] for f in d['flags']
+                                          if f['reason'] == 'route:segment_merged'], ['s-sales-2'])
+    check('the segment holds exactly the one campaign and its own vars',
+          list(table.values()), [{'campaigns': ['cid-l4-sales'],
+                                  'require': ['firstName', 'outreach_hook']}])
+    pick_dicts = [{'record_id': p.record_id, 'channel': 'Email'} for p in picks]
+    allow = route.with_people(table, pick_dicts, routed)
+    check('allowlist = routed picks only', allow['people'], ['s-sales', 's-sales-2'])
+    check('normalize_routing still reads exactly the segments', normalize_routing(allow), table)
+
+
+def test_route_no_e_row():
+    """A pick whose row's lane has no row on the month tab stops
+    `route:no_e_row`: write-back could never record the send, so the Total
+    row's remaining would never fall and later batches would overshoot."""
+    import dataclasses
+    rows = _alloc_rows()
+
+    def assigned(rid, row, lane):
+        base = _pick(rid, lane=lane, function='Ops', level='L4', persona='C-suite',
+                     employee_range='11-50', sub_niches=('Third-party PM',),
+                     company=_company('c-' + rid, sub_niche=('Third-party PM',)))
+        return dataclasses.replace(base, campaign_row=row)
+
+    picks = [assigned('e-sales', 2, 'sales'), assigned('e-content', 9, 'content')]
+    stage = Ledger('planner', reasons.REASONS, reasons.FLAGS).stage('route')
+    routed, _ = route.route_picks(picks, rows, stage, {'Email:sales', 'Email:mentorship'})
+    stage.balance()
+    check('no_e_row: sales routes', [r.pick.record_id for r in routed], ['e-sales'])
+    stops = stage.to_dict()['stopped']
+    check('no_e_row: content stops', [(s['id'], s['reason']) for s in stops],
+          [('e-content', 'route:no_e_row')])
+    check_in('no_e_row detail names the lane', 'Email:content', stops[0]['detail'])
+    stage = Ledger('planner', reasons.REASONS, reasons.FLAGS).stage('route')
+    route.route_picks(picks, rows, stage)
+    check('no e_lanes given: no E check (same segment, so the conflict stop decides)',
+          [s['reason'] for s in stage.to_dict()['stopped']], ['route:segment_conflict'])
+
+
+def test_e_lanes_count_rows_with_blank_p():
+    """The live Oct tab has a Mentorship row with blank P and no Content
+    advice row: Mentorship is a home for E, Content is not."""
+    fs = sheet.FixtureSheet(_alloc_ranges())
+    demands, stops = sheet.read_demand(fs, _OCT5)
+    lanes = sheet.e_lanes(demands, stops)
+    check_in('Mentorship (blank P) has an E home', 'Email:mentorship', lanes)
+    check_true('Content advice (no row) has none', 'Email:content' not in lanes, lanes)
+    planned, _ = sheet.read_demand(fs, _OCT5, include_unplanned=True)
+    check('include_unplanned: Mentorship reads planned 0',
+          [(d.label, d.planned) for d in planned if d.label == 'Mentorship'], [('Mentorship', 0)])
+    check('default read still stops Mentorship demand:no_demand',
+          ('Mentorship', 'demand:no_demand') in stops, True)
+
+
+def test_writeback_writes_e_on_every_lane_row():
+    """Sends on a lane with no P still land in that lane's E (the Total
+    row's E sums the lane rows); sends on a lane with no row stop
+    `writeback:no_lane_row`; a pick stopped at route never counts as went."""
+    plan_doc = {'date': '2026-10-05', 'accounts': [], 'picks': [
+        {'record_id': 'w-mentor', 'lane': 'mentorship', 'channel': 'Email',
+         'campaign_ids': ['cid-l4-mentor']},
+        {'record_id': 'w-content', 'lane': 'content', 'channel': 'Email',
+         'campaign_ids': ['cid-l4-content']},
+        {'record_id': 'w-stopped', 'lane': 'sales', 'channel': 'Email', 'campaign_ids': []},
+    ]}
+    dispatch_report = {'pushed': 2}
+    went, _notes = writeback_mod.went_ids(dispatch_report, plan_doc)
+    check('went: the route-stopped pick never went', went, {'w-mentor', 'w-content'})
+    fs = sheet.FixtureSheet(_alloc_ranges())
+    saved = os.environ.get('SENDING_PROVIDER')
+    os.environ['SENDING_PROVIDER'] = 'smartlead'
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            report = run.writeback(attio=cli._FixtureAttio(_ALLOC, dry_run=False), sheet=fs,
+                                   dispatch_report=dispatch_report, plan_doc=plan_doc,
+                                   today=_OCT5, apply=True, force=False, report_dir=tmp)
+    finally:
+        if saved is None:
+            os.environ.pop('SENDING_PROVIDER', None)
+        else:
+            os.environ['SENDING_PROVIDER'] = saved
+    check_true('writeback: balanced', report.get('balanced', False), report.get('unbalanced'))
+    check('writeback: E written on the Mentorship row (blank P)', fs.writes,
+          [("'Oct 2026'!K4", [[1]])])
+    stops = {s['id']: s['reason'] for s in _stage(report, 'writeback')['stopped']}
+    check('writeback: content has no row', stops.get('lane:Email:content'), 'writeback:no_lane_row')
+
+
+def test_loop_cli_refuses_until_ported():
+    """`loop` still drives the pre-persona chain, so the CLI refuses it."""
+    import contextlib
+    import io
+    err = io.StringIO()
+    with contextlib.redirect_stderr(err):
+        code = cli.main(['loop'])
+    check('loop refuses with exit 2', code, 2)
+    check_in('and says why', 'not ported', err.getvalue())
+
+
 def run_all() -> int:
     tests = [v for k, v in sorted(globals().items())
             if k.startswith('test_') and callable(v)]
     for t in tests:
-        t()
+        try:
+            t()
+        except Exception as e:  # one broken test never hides the rest
+            FAILURES.append(f'{t.__name__} raised {type(e).__name__}: {e}')
     if FAILURES:
         print(f'{len(FAILURES)} FAILURES:')
         for f in FAILURES:

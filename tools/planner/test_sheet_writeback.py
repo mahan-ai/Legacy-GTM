@@ -20,15 +20,15 @@ import tempfile
 from datetime import date
 
 from .models import (
-    Demand, PersonPick, SHEET_CHANNEL_ROWS, SHEET_LANE_ROWS, active_from, lane_key,
-    parse_slice, parse_status, persona_for,
+    AccountPick, DailyTotal, Demand, PERSONA_LEVEL, PERSONAS, PersonPick, SHEET_CHANNEL_ROWS,
+    SHEET_LANE_ROWS, active_from, lane_key, parse_slice, parse_status, persona_from_level_role,
 )
 from .reasons import FILL_PRECEDENCE, FLAGS, PLANNER_STAGES, REASONS, ROUTE_PRECEDENCE
 from .sheet import (
-    CAMPAIGNS_RANGE, GsheetsCLI, FixtureSheet, SheetError,
-    col_letter, day_columns, month_tab, read_campaigns, read_demand, write_executed,
+    CAMPAIGNS_RANGE, DEMAND_RANGE_FMT, RULES_RANGE, GsheetsCLI, FixtureSheet, SheetError,
+    _parse_share, col_letter, day_columns, max_per_level, month_tab, read_campaigns,
+    read_daily_totals, read_demand, read_rules, write_executed,
 )
-from . import run as run_mod
 from .writeback import apply_sweep_state, executed_by_lane, sweep_updates, went_ids
 
 FAILURES: list[str] = []
@@ -55,13 +55,33 @@ def _load(name: str) -> dict:
 # --------------------------------------------------------------- models.py
 
 
-def test_persona_for() -> None:
-    check("L4 -> Owner", persona_for('L4', 'Ops'), 'Owner')
-    check("L3 -> Department Head", persona_for('L3', 'Leasing'), 'Department Head')
-    check("L2 Maintenance -> Supervisor override", persona_for('L2', 'Maintenance'), 'Supervisor')
-    check("L2 Ops -> Manager (no override)", persona_for('L2', 'Ops'), 'Manager')
-    check("L1 -> None", persona_for('L1', 'Ops'), None)
-    check("no level -> None", persona_for(None, 'Ops'), None)
+def _run_mod():
+    """`run` imported lazily: it pulls in fill/route/accounts, which other
+    units rewrite in parallel, so a sibling mid-edit fails only the tests
+    that go through `run`, by name, not this whole spine suite at import."""
+    from . import run
+    return run
+
+
+def test_persona_from_level_role() -> None:
+    """The fallback when `tools.finder.persona` cannot label a title (C6):
+    exact level + role_type only, never a guess."""
+    check("L4 is C-suite whatever the role", persona_from_level_role('L4', 'Operations'), 'C-suite')
+    check("L4 with no role is still C-suite", persona_from_level_role('L4', None), 'C-suite')
+    check("L3 Leasing", persona_from_level_role('L3', 'Leasing'), 'Head of leasing')
+    check("L3 Operations", persona_from_level_role('L3', 'Operations'), 'Head of operations')
+    check("L2 Leasing", persona_from_level_role('L2', 'Leasing'), 'Leasing manager')
+    check("L1 Leasing", persona_from_level_role('L1', ' Leasing '), 'Leasing agent')
+    check("L3 Property Management -> None", persona_from_level_role('L3', 'Property Management'),
+          None)
+    check("no level -> None", persona_from_level_role(None, 'Leasing'), None)
+    check("L2 Operations -> None (no such persona)", persona_from_level_role('L2', 'Operations'),
+          None)
+    check("every derived persona is a declared one with the right level",
+          all(PERSONA_LEVEL[persona_from_level_role(lv, rt)] == lv
+              for lv, rt in (('L4', ''), ('L3', 'Leasing'), ('L3', 'Operations'),
+                             ('L2', 'Leasing'), ('L1', 'Leasing'))), True)
+    check("PERSONA_LEVEL covers exactly PERSONAS", set(PERSONA_LEVEL), set(PERSONAS))
 
 
 def test_parse_slice() -> None:
@@ -88,7 +108,7 @@ def test_person_pick_to_dict_is_json_safe() -> None:
     pick = PersonPick(
         record_id='person-1', account_id='acct-1', name='Jamie Doe', email='jamie@acme.com',
         verification='Verified', verified_on=date(2026, 9, 1), slice='Ops/L3/sales',
-        function='Ops', level='L3', persona='Department Head', employee_range='11-250',
+        function='Ops', level='L3', persona='Head of leasing', employee_range='11-250',
         sub_niches=('Third-party PM',), lane='sales', tried_use_cases=frozenset({'owner-reporting'}),
         person={'id': {'record_id': 'person-1'}}, company={'id': {'record_id': 'acct-1'}},
     )
@@ -99,6 +119,47 @@ def test_person_pick_to_dict_is_json_safe() -> None:
     check("tried_use_cases serialises as a sorted list", as_dict['tried_use_cases'],
           ['owner-reporting'])
     json.dumps(as_dict)  # raises if anything non-primitive slipped through
+    check("C3 keys present with their defaults",
+          {k: as_dict[k] for k in ('campaign_row', 'campaign_id', 'use_case', 'needs_contact',
+                                   'persona_source', 'company_domain', 'job_title')},
+          {'campaign_row': None, 'campaign_id': '', 'use_case': None, 'needs_contact': False,
+           'persona_source': 'record', 'company_domain': None, 'job_title': None})
+
+    allocated = dataclasses.replace(
+        pick, campaign_row=7, campaign_id='cid-1', use_case='owner-reporting',
+        needs_contact=True, persona_source='title', company_domain='acme.com',
+        job_title='VP of Leasing')
+    as_dict = allocated.to_dict()
+    check("C3 keys carry the allocator's values",
+          {k: as_dict[k] for k in ('campaign_row', 'campaign_id', 'use_case', 'needs_contact',
+                                   'persona_source', 'company_domain', 'job_title')},
+          {'campaign_row': 7, 'campaign_id': 'cid-1', 'use_case': 'owner-reporting',
+           'needs_contact': True, 'persona_source': 'title', 'company_domain': 'acme.com',
+           'job_title': 'VP of Leasing'})
+    check("every pre-2026-10-05 key is still there",
+          {'record_id', 'account_id', 'lane', 'slice', 'persona', 'channel'} <= set(as_dict), True)
+    json.dumps(as_dict)
+
+
+def test_account_pick_to_dict_new_keys() -> None:
+    pick = AccountPick(
+        record_id='acct-1', name='Acme', domain='acme.com', employee_range='11-250',
+        sub_niches=('Third-party PM',), view=None, last_touch=None, benched_emailable=0,
+        distinct_slices=0, company={}, people=(), enrollments=(),
+        fillable=2, bank_candidates=3, levels_with_candidates=('L4', 'L3'),
+        people_found_at='2026-10-05')
+    as_dict = pick.to_dict()
+    check("bank_candidates", as_dict['bank_candidates'], 3)
+    check("levels_with_candidates as a list", as_dict['levels_with_candidates'], ['L4', 'L3'])
+    check("people_found_at", as_dict['people_found_at'], '2026-10-05')
+    json.dumps(as_dict)
+    bare = AccountPick(
+        record_id='acct-2', name='Beta', domain=None, employee_range=None, sub_niches=(),
+        view=None, last_touch=None, benched_emailable=0, distinct_slices=0, company={},
+        people=(), enrollments=()).to_dict()
+    check("defaults: 0, [], None",
+          (bare['bank_candidates'], bare['levels_with_candidates'], bare['people_found_at']),
+          (0, [], None))
 
 
 # --------------------------------------------------------------- reasons.py
@@ -851,6 +912,7 @@ def test_writeback_sorted_mid_run_balances() -> None:
             {'name': 'push', 'arrived': 3, 'passed': 3, 'stopped': []},
         ],
     }
+    run_mod = _run_mod()
     report = run_mod.writeback(attio=_RecordingAttio(), sheet=sheet,
                                dispatch_report=dispatch_report, plan_doc=_plan_doc(),
                                today=_DAY, apply=True, write_run_report=False)
@@ -1105,6 +1167,7 @@ def test_writeback_push_passed_zero_no_writes_no_flips() -> None:
     sheet = _writeback_sheet()
     attio = _RecordingAttio()
 
+    run_mod = _run_mod()
     report = run_mod.writeback(attio=attio, sheet=sheet, dispatch_report=dispatch_report,
                                plan_doc=plan_doc, today=_DAY, apply=True,
                                write_run_report=False)
@@ -1140,6 +1203,7 @@ def test_writeback_three_pushed_ids_exact_e_and_sweep() -> None:
     sheet = _writeback_sheet()
     attio = _RecordingAttio()
 
+    run_mod = _run_mod()
     report = run_mod.writeback(attio=attio, sheet=sheet, dispatch_report=dispatch_report,
                                plan_doc=plan_doc, today=_DAY, apply=True,
                                write_run_report=False)
@@ -1172,6 +1236,7 @@ def test_writeback_adapter_label_derives_from_planner_run() -> None:
     `planner_run` it was given, so the write-back run is self-describing
     even if that shadowing bug ever came back."""
     from . import sheet as sheet_mod
+    run_mod = _run_mod()
     pkg_writeback = getattr(importlib.import_module('tools.planner'), 'writeback')
 
     dispatch_report = _load('dispatch_report.json')
@@ -1293,8 +1358,187 @@ def test_planner_writeback_adapter_calls_nothing_live() -> None:
     check("unparseable planner_run -> an error dict, not a raise", 'error' in no_date, True)
 
 
+# ------------------------------------------- C5 sheet reads (2026-10-05)
+
+
+def _with_share(rows: list[list], at: int | None, values: dict[int, str]) -> list[list]:
+    """`rows` (a padded Campaigns tab) with a `Share %` column inserted at
+    index `at` (`None` = appended), cell `values[data_row_offset]` per row."""
+    out = []
+    for i, row in enumerate(rows):
+        cell = 'Share %' if i == 0 else values.get(i - 1, '')
+        row = list(row)
+        row.insert(len(row) if at is None else at, cell)
+        out.append(row)
+    return out
+
+
+def test_parse_share() -> None:
+    for text, want in (('50', 50.0), ('50%', 50.0), (' 20 ', 20.0), ('12.5 %', 12.5),
+                       ('0', 0.0), ('', None), ('-', None), ('abc', None), ('-5', None),
+                       (None, None), ('nan', None)):
+        check(f"_parse_share({text!r})", _parse_share(text), want)
+
+
+def test_read_campaigns_share_column() -> None:
+    """`Share %` is optional, header-resolved, and blank on Archived rows."""
+    base = _padded_campaigns_tab()
+    rows_no_share = read_campaigns(FixtureSheet({CAMPAIGNS_RANGE: base}), provider='instantly')
+    check("a tab without Share % still parses", len(rows_no_share), 17)
+    check("... every share None", {r.share for r in rows_no_share}, {None})
+    check("... every share_raw ''", {r.share_raw for r in rows_no_share}, {''})
+
+    status_col = base[0].index('Status')
+    live_offsets = [i for i, r in enumerate(base[1:]) if r[status_col] == 'Live']
+    check_true("fixture has at least two Live rows", len(live_offsets) >= 2, live_offsets)
+    a, b = live_offsets[0], live_offsets[1]
+    archived = [list(r) for r in base]
+    archived[b + 1][status_col] = 'Archived'
+    values = {a: ' 50% ', b: '50'}
+
+    at_d = read_campaigns(FixtureSheet({CAMPAIGNS_RANGE: _with_share(archived, 3, values)}),
+                          provider='instantly')
+    at_end = read_campaigns(FixtureSheet({CAMPAIGNS_RANGE: _with_share(archived, None, values)}),
+                            provider='instantly')
+    check("Share % at column D or at the end reads the same rows", at_d, at_end)
+    check("Live ' 50% ' -> 50.0", at_d[a].share, 50.0)
+    check("... share_raw is the trimmed cell", at_d[a].share_raw, '50%')
+    check("an Archived row with '50' reads share None", at_d[b].share, None)
+    check("... but keeps its raw text", at_d[b].share_raw, '50')
+    check("Share % does not shift any other column", at_d[a].campaign_id, at_end[a].campaign_id)
+
+    twice = _with_share(_with_share(base, 3, {}), None, {})
+    try:
+        read_campaigns(FixtureSheet({CAMPAIGNS_RANGE: twice}), provider='instantly')
+    except SheetError as e:
+        check_true("a repeated 'Share %' raises naming it", 'Share %' in str(e), str(e))
+    else:
+        FAILURES.append("a repeated 'Share %' header did not raise SheetError")
+
+
+def test_read_campaigns_departments() -> None:
+    """`Department` may be a comma list; `departments` splits the SAME text
+    that feeds `function`, and `function` keeps its exact old value."""
+    rows = _padded_campaigns_tab()
+    dept_col = rows[0].index('Department')
+    name = 'sales/Ops/L3/Head/11-250/owner-reporting'
+    offset = next(i for i, r in enumerate(rows[1:]) if r[0] == name)
+    rows[offset + 1][dept_col] = 'Leasing, Operations'
+    got = read_campaigns(FixtureSheet({CAMPAIGNS_RANGE: rows}), provider='instantly')[offset]
+    check("comma list -> departments", got.departments, ('Leasing', 'Operations'))
+    check("function keeps the raw text", got.function, 'Leasing, Operations')
+
+    rows[offset + 1][dept_col] = ''
+    got = read_campaigns(FixtureSheet({CAMPAIGNS_RANGE: rows}), provider='instantly')[offset]
+    check("blank Department on a six-token name -> the name's segment", got.departments, ('Ops',))
+    check("... same as function", got.function, 'Ops')
+
+
+def test_read_rules_and_max_per_level() -> None:
+    def rules_of(rows):
+        return read_rules(FixtureSheet({RULES_RANGE: rows}))
+
+    live = [['Rule', 'Value'], ['Max people per level per account', '1']]
+    rules, note = rules_of(live)
+    check("live shape reads one rule", rules, {'Max people per level per account': '1'})
+    check("... with no note", note, '')
+    check("live shape -> (1, 'rules_tab')", max_per_level(rules), (1, 'rules_tab'))
+
+    rules, _ = rules_of([['Rule', 'Value'], [' Max people per level per account ', ' 2 ']])
+    check("'2' -> 2 (key and value trimmed)", max_per_level(rules), (2, 'rules_tab'))
+    check("key matched like a header (case/space/hyphen)",
+          max_per_level({'max-people per level PER account': '3'}), (3, 'rules_tab'))
+
+    for raw in ('', '0', 'x'):
+        rules, _ = rules_of([['Rule', 'Value'], ['Max people per level per account', raw]])
+        check(f"{raw!r} -> default 1 with its note", max_per_level(rules),
+              (1, f'default: not a positive integer ({raw!r})'))
+    rules, _ = rules_of([['Rule', 'Value'], ['Max people per level per account']])
+    check("ragged row reads value ''", rules, {'Max people per level per account': ''})
+    rules, _ = rules_of([['Rule', 'Value'], ['', '5'], ['Other rule', 'yes']])
+    check("blank keys skipped", rules, {'Other rule': 'yes'})
+
+    rules, note = read_rules(FixtureSheet({}))
+    check("missing Rules tab -> {}", rules, {})
+    check_true("... and a note saying so", note.startswith('Rules tab unreadable: '), note)
+    check_true("... capped at 120 chars of the error",
+               len(note) <= len('Rules tab unreadable: ') + 120, note)
+    check("no row -> default", max_per_level(rules), (1, 'default: row missing'))
+
+
+_OCT5 = date(2026, 10, 5)
+_OCT_RANGE = DEMAND_RANGE_FMT.format(tab='Oct 2026')
+
+
+def _oct_tab(total_p: str = '440', drop: tuple[str, ...] = ()) -> list[list]:
+    """The live Oct 2026 month tab's shape (2026-10-05): Oct 5 at P=J (index
+    9), E=K; the email block's Total on row 7, LinkedIn total on row 14,
+    'Total all Platforms' on row 18."""
+    def r(label, p='', e=''):
+        return [label] + [''] * 8 + [p, e]
+    rows = [
+        [''] * 9 + ['Oct 5', ''],
+        ['Email'] + [''] * 8 + ['P', 'E'],
+        r('Podcast', '60'), r('Mentorship'), r('Sales', '380'), r('Partnerships'),
+        r('Total', total_p, '0'),
+        r(''), r('LinkedIn'),
+        r('Podcast LinkedIn', '10'), r('Mentorship LinkedIn'), r('Sales LinkedIn', '20'),
+        r('Content LinkedIn'), r('LinkedIn total', '30', '0'),
+        r(''), r(''), r(''),
+        r('Total all Platforms', '470'),
+    ]
+    return [row for row in rows if row[0] not in drop]
+
+
+def test_read_daily_totals_live_oct_layout() -> None:
+    totals = read_daily_totals(FixtureSheet({_OCT_RANGE: _oct_tab()}), _OCT5)
+    check("both channels", sorted(totals), ['Email', 'LinkedIn'])
+    email = totals['Email']
+    check("Email off the Total row",
+          (email.planned, email.executed, email.remaining, email.source, email.row, email.label),
+          (440, 0, 440, 'total_row', 7, 'Total'))
+    li = totals['LinkedIn']
+    check("LinkedIn off the LinkedIn total row",
+          (li.planned, li.row, li.source, li.label), (30, 14, 'total_row', 'LinkedIn total'))
+    check("ledger id names the label", email.ledger_id, 'total:Total')
+    check("to_dict shape", email.to_dict(),
+          {'channel': 'Email', 'label': 'Total', 'planned': 440, 'executed': 0,
+           'remaining': 440, 'row': 7, 'source': 'total_row'})
+
+    demands, stops = read_demand(FixtureSheet({_OCT_RANGE: _oct_tab()}), _OCT5)
+    check("'Total all Platforms' is no longer demand:unknown_lane",
+          [s for s in stops if s[0] == 'Total all Platforms'], [])
+    check("read_demand still reads the four lanes", sorted(d.label for d in demands),
+          ['Podcast', 'Podcast LinkedIn', 'Sales', 'Sales LinkedIn'])
+    check("no unknown_lane stop at all", [s for s in stops if s[1] == 'demand:unknown_lane'], [])
+
+
+def test_read_daily_totals_fallbacks() -> None:
+    blank = read_daily_totals(FixtureSheet({_OCT_RANGE: _oct_tab(total_p='')}), _OCT5)['Email']
+    check("blank Total P -> lane sum 60 + 380",
+          (blank.planned, blank.executed, blank.row, blank.source), (440, 0, None, 'lane_sum'))
+    zero = read_daily_totals(FixtureSheet({_OCT_RANGE: _oct_tab(total_p='0')}), _OCT5)['Email']
+    check("Total P 0 is a real number, not a fallback",
+          (zero.planned, zero.source, zero.row), (0, 'total_row', 7))
+    gone = read_daily_totals(FixtureSheet({_OCT_RANGE: _oct_tab(drop=('Total',))}), _OCT5)
+    check("Total row gone -> lane sum", (gone['Email'].planned, gone['Email'].source),
+          (440, 'lane_sum'))
+    no_li = _oct_tab(drop=('LinkedIn total', 'Podcast LinkedIn', 'Sales LinkedIn'))
+    check("row gone and lane sum 0 -> no entry",
+          'LinkedIn' in read_daily_totals(FixtureSheet({_OCT_RANGE: no_li}), _OCT5), False)
+
+    no_day = _oct_tab()
+    no_day[0] = [''] * 11
+    check("no day column -> {}", read_daily_totals(FixtureSheet({_OCT_RANGE: no_day}), _OCT5), {})
+
+    over = DailyTotal(channel='Email', label='Total', planned=10, executed=12, row=7,
+                      source='total_row')
+    check("remaining clamps at 0 when E > P", over.remaining, 0)
+
+
 TESTS = (
-    test_persona_for, test_parse_slice, test_active_from, test_person_pick_to_dict_is_json_safe,
+    test_persona_from_level_role, test_parse_slice, test_active_from,
+    test_person_pick_to_dict_is_json_safe, test_account_pick_to_dict_new_keys,
     test_vocabulary_shape,
     test_col_letter, test_month_tab, test_day_columns_hit, test_day_columns_miss,
     test_day_columns_zero_padded_header,
@@ -1329,12 +1573,18 @@ TESTS = (
     test_writeback_adapter_label_derives_from_planner_run,
     test_planner_package_exposes_writeback, test_planner_writeback_adapter_calls_nothing_live,
     test_writeback_sorted_mid_run_balances,
+    test_parse_share, test_read_campaigns_share_column, test_read_campaigns_departments,
+    test_read_rules_and_max_per_level, test_read_daily_totals_live_oct_layout,
+    test_read_daily_totals_fallbacks,
 )
 
 
 def main() -> int:
     for fn in TESTS:
-        fn()
+        try:
+            fn()
+        except Exception as e:  # one broken test (or sibling module) never hides the rest
+            FAILURES.append(f"{fn.__name__} raised {type(e).__name__}: {e}")
     if FAILURES:
         print(f"{len(FAILURES)} FAILED\n")
         for f in FAILURES:

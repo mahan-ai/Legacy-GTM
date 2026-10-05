@@ -1,0 +1,678 @@
+{
+ "date": "2026-10-05",
+ "accounts_requested": 25,
+ "accounts_suggested": 181,
+ "cohort_path": "tools/planner/runs/2026-09-15-cohort.txt",
+ "cohort_ids": [
+  "0da96d5a-46cb-4ab1-9146-36a533d5da74",
+  "178fc20c-e70d-4aa0-b83e-7d34e29e202a",
+  "0746b4e7-914e-4cf4-8480-b530a44e93db",
+  "208fe961-3c07-4035-a0be-32d04286b1f4",
+  "8f83c7be-cd13-4de8-afe4-6b561c0023f8",
+  "17838d43-32ee-45a7-ab05-cc1e6ed89c2f",
+  "241294fd-cef8-4610-9765-c8a88af0687a",
+  "16c6aa38-d096-4fe6-83b8-1da4ed5fa7d7",
+  "149f4b7f-3a64-49fd-bd66-1858f098e03c",
+  "0a7eb53f-fe30-4533-a86f-8821a6a06eea",
+  "00d2c4d1-2845-43bf-a360-22fc92ef0d24",
+  "0da54f38-dca5-4aa2-b909-0967eb8f32e5",
+  "2077f5fd-b4a0-4778-a990-68f30feb1cfd",
+  "17224b3e-51b3-449b-8b09-828ccfa6dfe0",
+  "00a848fc-6fde-4cde-8e3e-2988302e328b",
+  "1ccab1eb-6473-487a-b328-37275e254616",
+  "1f2559af-83c2-4df2-94f7-fb8c69e7760c",
+  "25a6cc8b-a33d-43cd-b253-d6f7ca116644",
+  "0168202b-6c7c-40c8-bac7-c30beabc3cd7",
+  "0945a071-371b-41d5-8a09-cf708493dc3b",
+  "08ed539b-a691-4033-b01f-525acf2d020e",
+  "0d51b941-9c24-48cb-912b-b189805adbf8",
+  "14e9b088-e1c3-4b95-b5a3-d99f2333d6ac",
+  "1fc2994f-7872-49ec-a439-e09f03d42877",
+  "102fb5fe-beed-4eb3-920f-02f8f3610e4c"
+ ],
+ "what_if_live": false,
+ "what_if_rows": [],
+ "max_per_level": 1,
+ "max_per_level_source": "rules_tab",
+ "daily_totals": {
+  "Email": {
+   "channel": "Email",
+   "label": "Total",
+   "planned": 440,
+   "executed": 0,
+   "remaining": 440,
+   "row": 7,
+   "source": "total_row"
+  },
+  "LinkedIn": {
+   "channel": "LinkedIn",
+   "label": "LinkedIn total",
+   "planned": 30,
+   "executed": 0,
+   "remaining": 30,
+   "row": 14,
+   "source": "total_row"
+  }
+ },
+ "allocation": {
+  "groups": [
+   {
+    "persona": "C-suite",
+    "row_ids": [
+     2,
+     6,
+     8,
+     9
+    ],
+    "size": 19,
+    "rows": [
+     {
+      "row": 2,
+      "name": "sales/Leasing/L4/C-suite/11-250/leasing-service",
+      "status": "Planning",
+      "share": 50.0,
+      "quota": 9,
+      "assigned": 9
+     },
+     {
+      "row": 6,
+      "name": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+      "status": "Planning",
+      "share": 20.0,
+      "quota": 4,
+      "assigned": 4
+     },
+     {
+      "row": 8,
+      "name": "mentorship/Leasing/L4/C-suite/11-250/advice",
+      "status": "Planning",
+      "share": 20.0,
+      "quota": 4,
+      "assigned": 4
+     },
+     {
+      "row": 9,
+      "name": "content/Leasing/L4/C-suite/11-250/leasing-time",
+      "status": "Planning",
+      "share": 10.0,
+      "quota": 2,
+      "assigned": 2
+     }
+    ]
+   },
+   {
+    "persona": "Head of leasing",
+    "row_ids": [
+     3,
+     7
+    ],
+    "size": 7,
+    "rows": [
+     {
+      "row": 3,
+      "name": "sales/Leasing/L3/Head/11-250/slow-listing",
+      "status": "Planning",
+      "share": 90.0,
+      "quota": 6,
+      "assigned": 6
+     },
+     {
+      "row": 7,
+      "name": "podcast/Leasing/L3/Head/11-250/guest-invite",
+      "status": "Planning",
+      "share": 10.0,
+      "quota": 1,
+      "assigned": 1
+     }
+    ]
+   },
+   {
+    "persona": "Leasing manager",
+    "row_ids": [
+     4,
+     10
+    ],
+    "size": 4,
+    "rows": [
+     {
+      "row": 4,
+      "name": "sales/Leasing/L2/Manager/11-250/slow-listing",
+      "status": "Planning",
+      "share": 70.0,
+      "quota": 3,
+      "assigned": 3
+     },
+     {
+      "row": 10,
+      "name": "content/Leasing/L2/Manager/11-250/leasing-time",
+      "status": "Planning",
+      "share": 30.0,
+      "quota": 1,
+      "assigned": 1
+     }
+    ]
+   },
+   {
+    "persona": "Leasing agent",
+    "row_ids": [
+     5,
+     11
+    ],
+    "size": 7,
+    "rows": [
+     {
+      "row": 5,
+      "name": "sales/Leasing/L1/Agent/11-250/follow-up-intro",
+      "status": "Planning",
+      "share": 70.0,
+      "quota": 5,
+      "assigned": 5
+     },
+     {
+      "row": 11,
+      "name": "content/Leasing/L1/Agent/11-250/leasing-time",
+      "status": "Planning",
+      "share": 30.0,
+      "quota": 2,
+      "assigned": 2
+     }
+    ]
+   }
+  ],
+  "channels": {
+   "Email": {
+    "remaining": 440,
+    "assigned_live": 0,
+    "kept": 0,
+    "trimmed": 0
+   },
+   "LinkedIn": {
+    "remaining": 30,
+    "assigned_live": 0,
+    "kept": 0,
+    "trimmed": 0
+   }
+  }
+ },
+ "demand": [
+  {
+   "lane": "podcast",
+   "label": "Podcast",
+   "planned": 60,
+   "executed": 0
+  },
+  {
+   "lane": "sales",
+   "label": "Sales",
+   "planned": 380,
+   "executed": 0
+  },
+  {
+   "lane": "podcast",
+   "label": "Podcast LinkedIn",
+   "planned": 10,
+   "executed": 0
+  },
+  {
+   "lane": "sales",
+   "label": "Sales LinkedIn",
+   "planned": 20,
+   "executed": 0
+  },
+  {
+   "lane": null,
+   "label": "Mentorship",
+   "planned": 0,
+   "stop": "demand:no_demand"
+  },
+  {
+   "lane": null,
+   "label": "Partnerships",
+   "planned": 0,
+   "stop": "demand:lane_dropped"
+  },
+  {
+   "lane": null,
+   "label": "Mentorship LinkedIn",
+   "planned": 0,
+   "stop": "demand:no_demand"
+  },
+  {
+   "lane": null,
+   "label": "Content LinkedIn",
+   "planned": 0,
+   "stop": "demand:no_demand"
+  }
+ ],
+ "accounts": [
+  {
+   "record_id": "0da96d5a-46cb-4ab1-9146-36a533d5da74",
+   "name": "renewinginc.com",
+   "domain": "renewinginc.com",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "PM - General"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": "2026-05-22",
+   "benched_emailable": 11,
+   "distinct_slices": 9,
+   "fillable": 2,
+   "bank_candidates": 3,
+   "levels_with_candidates": [
+    "L3",
+    "L4"
+   ],
+   "people_found_at": null
+  },
+  {
+   "record_id": "178fc20c-e70d-4aa0-b83e-7d34e29e202a",
+   "name": "burkelycommunities.com",
+   "domain": "burkelycommunities.com",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Student Housing",
+    "Residential - Multifamily"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": "2026-05-14",
+   "benched_emailable": 12,
+   "distinct_slices": 8,
+   "fillable": 3,
+   "bank_candidates": 5,
+   "levels_with_candidates": [
+    "L2",
+    "L3",
+    "L4"
+   ],
+   "people_found_at": null
+  },
+  {
+   "record_id": "0746b4e7-914e-4cf4-8480-b530a44e93db",
+   "name": "aionmanagement.com",
+   "domain": "aionmanagement.com",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Residential - Multifamily"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": "2026-05-14",
+   "benched_emailable": 13,
+   "distinct_slices": 7,
+   "fillable": 2,
+   "bank_candidates": 2,
+   "levels_with_candidates": [
+    "L1",
+    "L4"
+   ],
+   "people_found_at": null
+  },
+  {
+   "record_id": "208fe961-3c07-4035-a0be-32d04286b1f4",
+   "name": "303rent.com",
+   "domain": "303rent.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "PM - General"
+   ],
+   "state": "Available",
+   "sweep_state": "Available",
+   "last_touch": null,
+   "benched_emailable": 11,
+   "distinct_slices": 6,
+   "fillable": 2,
+   "bank_candidates": 4,
+   "levels_with_candidates": [
+    "L2",
+    "L3"
+   ],
+   "people_found_at": null
+  },
+  {
+   "record_id": "17838d43-32ee-45a7-ab05-cc1e6ed89c2f",
+   "name": "The Atrium",
+   "domain": "pmcpropertygroup.com",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 12,
+   "distinct_slices": 5,
+   "fillable": 2,
+   "bank_candidates": 2,
+   "levels_with_candidates": [
+    "L1",
+    "L4"
+   ],
+   "people_found_at": null
+  },
+  {
+   "record_id": "241294fd-cef8-4610-9765-c8a88af0687a",
+   "name": "tamresidential.com",
+   "domain": "tamresidential.com",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Residential - Multifamily"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": "2026-05-12",
+   "benched_emailable": 9,
+   "distinct_slices": 0,
+   "fillable": 3,
+   "bank_candidates": 6,
+   "levels_with_candidates": [
+    "L1",
+    "L3",
+    "L4"
+   ],
+   "people_found_at": null
+  },
+  {
+   "record_id": "16c6aa38-d096-4fe6-83b8-1da4ed5fa7d7",
+   "name": "baymgmtgroup.com",
+   "domain": "baymgmtgroup.com",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Residential - Single Family",
+    "Residential - Multifamily"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": "2026-06-20",
+   "benched_emailable": 11,
+   "distinct_slices": 5,
+   "fillable": 4,
+   "bank_candidates": 8,
+   "levels_with_candidates": [
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+   ],
+   "people_found_at": null
+  },
+  {
+   "record_id": "149f4b7f-3a64-49fd-bd66-1858f098e03c",
+   "name": "gallinacos.com",
+   "domain": "gallinacos.com",
+   "employee_range": "11-50",
+   "sub_niches": [],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": "2026-06-25",
+   "benched_emailable": 9,
+   "distinct_slices": 5,
+   "fillable": 2,
+   "bank_candidates": 5,
+   "levels_with_candidates": [
+    "L1",
+    "L4"
+   ],
+   "people_found_at": null
+  },
+  {
+   "record_id": "0a7eb53f-fe30-4533-a86f-8821a6a06eea",
+   "name": "aftonprop.com",
+   "domain": "aftonprop.com",
+   "employee_range": "51-250",
+   "sub_niches": [],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": "2026-06-26",
+   "benched_emailable": 9,
+   "distinct_slices": 5,
+   "fillable": 3,
+   "bank_candidates": 6,
+   "levels_with_candidates": [
+    "L1",
+    "L3",
+    "L4"
+   ],
+   "people_found_at": null
+  },
+  {
+   "record_id": "0da54f38-dca5-4aa2-b909-0967eb8f32e5",
+   "name": "yorkproperties.com",
+   "domain": "yorkproperties.com",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "PM - General"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": "2026-07-01",
+   "benched_emailable": 9,
+   "distinct_slices": 5,
+   "fillable": 2,
+   "bank_candidates": 4,
+   "levels_with_candidates": [
+    "L3",
+    "L4"
+   ],
+   "people_found_at": null
+  },
+  {
+   "record_id": "17224b3e-51b3-449b-8b09-828ccfa6dfe0",
+   "name": "dlcmgmt.com",
+   "domain": "dlcmgmt.com",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "PM - General"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": "2026-07-07",
+   "benched_emailable": 11,
+   "distinct_slices": 5,
+   "fillable": 2,
+   "bank_candidates": 4,
+   "levels_with_candidates": [
+    "L3",
+    "L4"
+   ],
+   "people_found_at": null
+  },
+  {
+   "record_id": "00a848fc-6fde-4cde-8e3e-2988302e328b",
+   "name": "Newport Pacific Property Management Solutions",
+   "domain": "newportpacific.com",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": "Available",
+   "last_touch": null,
+   "benched_emailable": 6,
+   "distinct_slices": 4,
+   "fillable": 2,
+   "bank_candidates": 3,
+   "levels_with_candidates": [
+    "L3",
+    "L4"
+   ],
+   "people_found_at": null
+  },
+  {
+   "record_id": "1ccab1eb-6473-487a-b328-37275e254616",
+   "name": "Carrfour Supportive Housing",
+   "domain": "carrfour.org",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 5,
+   "distinct_slices": 4,
+   "fillable": 1,
+   "bank_candidates": 1,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": null
+  },
+  {
+   "record_id": "1f2559af-83c2-4df2-94f7-fb8c69e7760c",
+   "name": "Koelbel & Co",
+   "domain": "koelbelco.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "state": "Available",
+   "sweep_state": "Available",
+   "last_touch": null,
+   "benched_emailable": 9,
+   "distinct_slices": 4,
+   "fillable": 1,
+   "bank_candidates": 3,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": null
+  },
+  {
+   "record_id": "25a6cc8b-a33d-43cd-b253-d6f7ca116644",
+   "name": "Specialized Property Management Dallas",
+   "domain": "specializedpropertymanagementdallas.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": "Available",
+   "last_touch": null,
+   "benched_emailable": 6,
+   "distinct_slices": 0,
+   "fillable": 3,
+   "bank_candidates": 4,
+   "levels_with_candidates": [
+    "L2",
+    "L3",
+    "L4"
+   ],
+   "people_found_at": null
+  },
+  {
+   "record_id": "0168202b-6c7c-40c8-bac7-c30beabc3cd7",
+   "name": "porticopm.com",
+   "domain": "porticopm.com",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Residential - Multifamily"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": "2026-05-13",
+   "benched_emailable": 8,
+   "distinct_slices": 4,
+   "fillable": 2,
+   "bank_candidates": 3,
+   "levels_with_candidates": [
+    "L3",
+    "L4"
+   ],
+   "people_found_at": null
+  },
+  {
+   "record_id": "0945a071-371b-41d5-8a09-cf708493dc3b",
+   "name": "reeapartments.com",
+   "domain": "reeapartments.com",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "PM - General"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": "2026-05-14",
+   "benched_emailable": 7,
+   "distinct_slices": 4,
+   "fillable": 2,
+   "bank_candidates": 4,
+   "levels_with_candidates": [
+    "L3",
+    "L4"
+   ],
+   "people_found_at": null
+  },
+  {
+   "record_id": "0d51b941-9c24-48cb-912b-b189805adbf8",
+   "name": "lbpm.com",
+   "domain": "lbpm.com",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Residential - Multifamily",
+    "HOA / Community Association",
+    "Commercial / Retail",
+    "Residential - Single Family"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": "2026-05-24",
+   "benched_emailable": 11,
+   "distinct_slices": 4,
+   "fillable": 2,
+   "bank_candidates": 3,
+   "levels_with_candidates": [
+    "L3",
+    "L4"
+   ],
+   "people_found_at": null
+  },
+  {
+   "record_id": "1fc2994f-7872-49ec-a439-e09f03d42877",
+   "name": "buildinggroup.com",
+   "domain": "buildinggroup.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "PM - General"
+   ],
+   "state": "Available",
+   "sweep_state": "Available",
+   "last_touch": "2026-06-21",
+   "benched_emailable": 9,
+   "distinct_slices": 4,
+   "fillable": 2,
+   "bank_candidates": 4,
+   "levels_with_candidates": [
+    "L3",
+    "L4"
+   ],
+   "people_found_at": null
+  },
+  {
+   "record_id": "102fb5fe-beed-4eb3-920f-02f8f3610e4c",
+   "name": "paradisemanagement.net",
+   "domain": "paradisemanagement.net",
+   "employee_range": "11-50",
+   "sub_niches": [],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": "2026-06-22",
+   "benched_emailable": 7,
+   "distinct_slices": 4,
+   "fillable": 3,
+   "bank_candidates": 5,
+   "levels_with_candidates": [
+    "L1",
+    "L3",
+    "L4"
+   ],
+   "people_found_at": null
+  }
+ ],
+ "picks": [],
+ "routing_path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/planner/runs/2026-10-05-routing.json",
+ "research_path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/planner/runs/2026-10-05-research.json",
+ "refill_path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/planner/runs/2026-10-05-refill.json",
+ "contact_path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/planner/runs/2026-10-05-wpc-dry-contact.json"
+}

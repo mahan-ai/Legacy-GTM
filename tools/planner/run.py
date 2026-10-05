@@ -1,8 +1,9 @@
 """
 Orchestration (`context/process/04-decision-layer.md`, `06-instantly-dispatch.md`):
 wires nodes 1-6 to one `Ledger('planner', ...)`, in the order demand ->
-accounts -> fill -> route -> research, then persists the four hand-off
-artifacts and the run report. `writeback()` is the separate node-9 entry
+accounts -> fill (+ allocate) -> route -> research, then persists the five
+hand-off artifacts (plan, routing, research, refill, contact) and the run
+report. `writeback()` is the separate node-9 entry
 point, run later against a dispatch `execute` report.
 
 Every ledger call this module makes DIRECTLY goes through `_ledger_safe`,
@@ -34,6 +35,7 @@ and is immune to that shadow.
 """
 from __future__ import annotations
 
+import dataclasses
 import importlib
 import json
 import math
@@ -42,7 +44,7 @@ from datetime import date
 
 from ..ingest.attio import Attio
 from ..ingest.ledger import Ledger, LedgerError
-from ..ingest.report import build_report, now_iso, write_report
+from ..ingest.report import _slugify, build_report, now_iso, write_report
 from ..ingest.segment import key_and_facts
 
 from . import fill, models, reasons, research, route
@@ -84,28 +86,62 @@ def _held_for_research(pick: models.PersonPick) -> bool:
     return hook_status != 'approved'
 
 
+def _what_if_live(rows: list[models.CampaignRow]) -> tuple[list[models.CampaignRow], list[dict]]:
+    """`--what-if-live`: every Planning row read as Live, IN MEMORY only, with
+    a placeholder id `whatif-row-<n>` where its id cell is blank, so a proof
+    run shows what the allocator would send once the rows are flipped. The
+    tab is never written; the placeholder ids make the routing.json useless
+    to dispatch by construction."""
+    out: list[models.CampaignRow] = []
+    flipped: list[dict] = []
+    for r in rows:
+        if r.status != models.STATUS_PLANNING:
+            out.append(r)
+            continue
+        out.append(dataclasses.replace(r, status=models.STATUS_LIVE,
+                                       campaign_id=r.campaign_id or f'whatif-row-{r.row}'))
+        flipped.append({'row': r.row, 'name': r.name, 'placeholder_id': not r.campaign_id})
+    return out, flipped
+
+
+def _stop_counts(stage) -> dict[str, int]:
+    counts: dict[str, int] = {}
+    for s in stage.to_dict()['stopped']:
+        counts[s['reason']] = counts.get(s['reason'], 0) + 1
+    return counts
+
+
 def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
          label: str = 'planner', write_run_report: bool = True,
          report_dir: str | None = None, out_dir: str | None = None,
-         cohort_path: str | None = None,
+         cohort_path: str | None = None, what_if_live: bool = False,
          progress=None) -> dict:
     """Nodes 1-6, in order, on one `Ledger('planner', REASONS, FLAGS)`.
 
-    When every lane stops at node 1 there is no demand, so nothing
-    downstream is worth reading: the run finishes immediately with a
-    balanced, empty run and a `note` in the report, still writing all four
-    artifacts (empty) for a uniform caller.
+    Volume comes from the month tab's daily total per channel (`Total`,
+    `LinkedIn total`; C5, 2026-10-05), not from lane P: when every channel's
+    remaining total is 0 or missing there is nothing to send, so nothing
+    downstream is worth reading and the run finishes balanced and empty
+    with a `note`, still writing every artifact (empty) for a uniform
+    caller. Lane P still feeds the `demand` ledger and write-back.
 
-    `cohort_path` (Luka, 2026-09-15, "I only care about the 25 accounts, I
-    don't want other test data in there"): when given, node 2 does not pick
-    — `accounts_mod.read_cohort(cohort_path)` names the exact company
-    record ids, in file order, and `accounts_mod.pick_cohort` arrives ONLY
-    those ids (the cohort IS the batch). `accounts_requested` in both the
-    plan doc and the run report becomes the cohort's own size rather than
-    the `accounts` argument, and both `cohort_path` and `cohort_ids` are
-    recorded in the plan doc and the run report so a cohort run's evidence
-    is self-contained.
+    Node 4 is fill + allocate: banked people per persona, one per level per
+    account (the Rules tab), split over Live + Planning rows by `Share %`,
+    Planning shares held, trimmed to the channel's remaining total. Every
+    pick carries exactly one campaign row, and route checks only that row.
+
+    `what_if_live` reads Planning rows as Live in memory (`_what_if_live`)
+    for proofs; it is dry-run only and raises before any read when combined
+    with `apply`.
+
+    `cohort_path` (Luka, 2026-09-15): node 2 takes exactly the cohort
+    file's company record ids, in file order (`accounts_mod.pick_cohort`),
+    and `accounts_requested` becomes the cohort's own size; `cohort_path`
+    and `cohort_ids` are recorded in the plan doc and the run report.
     """
+    if what_if_live and apply:
+        raise ValueError('--what-if-live is dry-run only')
+
     say = progress or (lambda m: None)
     started = now_iso()
     errors: list[LedgerError] = []
@@ -118,7 +154,7 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
     research_stage = led.stage('research', input='route')
 
     # ------------------------------------------------------------- node 1
-    say('node 1: reading demand')
+    say('node 1: reading demand and the daily totals')
     demands, demand_stops = sheet_mod.read_demand(sheet, today)
 
     for lane_label, reason in demand_stops:
@@ -129,68 +165,91 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
         _ledger_safe(errors, demand_stage.arrive, d.ledger_id)
         _ledger_safe(errors, demand_stage.pass_on, d.ledger_id)
 
-    total_planned = sum(d.planned for d in demands)
+    totals = sheet_mod.read_daily_totals(sheet, today)
+    remaining = {ch: t.remaining for ch, t in totals.items()}
+    # Lanes whose sends write-back can record (a row on the tab, P or not);
+    # route stops a pick on any other lane (`route:no_e_row`).
+    e_lanes = sheet_mod.e_lanes(demands, demand_stops)
     # 04-decision-layer.md node 1 — a NUMBER IN THE REPORT ONLY; `accounts`
     # (the --accounts value) is what the run actually uses.
-    accounts_suggested = math.ceil(total_planned / models.EXPECTED_EMAILABLE_PER_ACCOUNT)
+    accounts_suggested = math.ceil(sum(remaining.values()) / models.EXPECTED_EMAILABLE_PER_ACCOUNT)
+
+    # The Rules tab never stops a plan: a missing tab or row is the default,
+    # named in the report.
+    rules, rules_note = sheet_mod.read_rules(sheet)
+    max_per_level, mpl_source = sheet_mod.max_per_level(rules)
 
     # Read once, up front, regardless of demand — the cohort's own ids are
-    # part of this run's evidence even on a `no demand` short-circuit.
+    # part of this run's evidence even on a short-circuit.
     cohort_ids = accounts_mod.read_cohort(cohort_path) if cohort_path else None
     accounts_requested = len(cohort_ids) if cohort_ids is not None else accounts
 
     note = None
     rows: list[models.CampaignRow] = []
+    what_if_rows: list[dict] = []
     picked: list[models.AccountPick] = []
     refill_candidates: list[dict] = []
-    reverify_candidates: list[dict] = []
     picks: list[models.PersonPick] = []
+    result = None
+    persona_module = ''
+    rank_module = ''
+    slice_writes: list[dict] = []
     routed: list[models.Routed] = []
     table: dict[str, dict] = {}
     person_list: list[dict] = []
-    stamps: list[dict] = []
     stamp_results: list[dict] = []
     flag_unqueued_notes: list[str] = []
     not_queued_ids: set[str] = set()
 
-    if demands:
+    if any(v > 0 for v in remaining.values()):
         # --------------------------------------------------------- node 2/3
         # One read, before any Attio read, so a tab with no live rows is
         # visible in the report even on a short run.
-        say(f'{len(demands)} lane(s) with demand; reading the Campaigns tab')
+        say(f'daily remaining {remaining}; max {max_per_level} per level ({mpl_source}); '
+            f'reading the Campaigns tab')
         rows = sheet_mod.read_campaigns(sheet)
+        if what_if_live:
+            rows, what_if_rows = _what_if_live(rows)
+            say(f'WHAT-IF: {len(what_if_rows)} Planning row(s) read as Live in memory')
         for r in rows:
             if r.name_mismatch:
                 say(f'route:row_name_mismatch — row {r.row} {r.name} ({r.status}): '
                     f'{r.name_mismatch}; it routes nobody until the name and columns agree')
+        persona_fn, persona_module = fill.load_persona_fn()
+        rank_fn, rank_module = fill.load_rank_fn()
 
         if cohort_ids is not None:
             say(f'node 2/3: picking the {len(cohort_ids)}-account cohort ({cohort_path})')
             picked, refill_candidates = accounts_mod.pick_cohort(
-                attio, cohort_ids, today=today, stage=accounts_stage, rows=rows)
+                attio, cohort_ids, today=today, stage=accounts_stage, rows=rows,
+                persona_fn=persona_fn)
         else:
             say(f'node 2/3: picking up to {accounts} accounts')
             picked, refill_candidates = accounts_mod.pick_accounts(
-                attio, accounts, today=today, stage=accounts_stage, rows=rows)
+                attio, accounts, today=today, stage=accounts_stage, rows=rows,
+                persona_fn=persona_fn)
 
         # ------------------------------------------------------------ node 4
-        say(f'node 4: filling {len(picked)} account(s)')
-        lane_budget = fill.LaneBudget({models.lane_key(d.channel, d.lane): d.planned
-                                       for d in demands})
-        picks, reverify_candidates = fill.fill(picked, lane_budget, fill_stage,
-                                               today=today, rows=rows)
+        say(f'node 4: fill + allocate over {len(picked)} account(s)')
+        result = fill.fill(picked, fill_stage, today=today, rows=rows,
+                           max_per_level=max_per_level, remaining=remaining,
+                           rank_fn=rank_fn, persona_fn=persona_fn)
+        picks = result.picks
+        stops = _stop_counts(fill_stage)
+        say(f'node 4: {len(picks)} pick(s); persona sources {result.persona_counts}; '
+            f'held {stops.get("fill:held_planning", 0)}, '
+            f'trimmed {stops.get("fill:over_daily_total", 0)}')
 
-        spent = lane_budget.spent()
         for d in demands:
-            key = models.lane_key(d.channel, d.lane)
-            if spent.get(key, 0) < d.planned:
+            got = sum(1 for p in picks if models.lane_key(p.channel, p.lane)
+                      == models.lane_key(d.channel, d.lane))
+            if got < d.planned:
                 _ledger_safe(errors, demand_stage.flag, d.ledger_id, 'demand:capped_by_supply')
 
         # A slice derived at fill time becomes the person's slice on record
         # under --apply (the same merge research.stamp_hook_status uses), so
         # the next plan and the account's active_slices read it back.
         derived = [p for p in picks if p.slice_derived]
-        slice_writes = []
         for p in derived:
             written, err = False, None
             if apply:
@@ -205,7 +264,7 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
 
         # ------------------------------------------------------------ node 5
         say(f'node 5: routing {len(picks)} pick(s)')
-        routed, table = route.route_picks(picks, rows, route_stage)
+        routed, table = route.route_picks(picks, rows, route_stage, e_lanes)
 
         # ------------------------------------------------------------ node 6
         say(f'node 6: research trigger over {len(routed)} routed pick(s)')
@@ -220,17 +279,21 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
         flag_unqueued_notes, not_queued_ids = accounts_mod.flag_unqueued(
             attio, picks, fill_stage)
     else:
-        note = 'no demand: every lane stopped; nothing downstream is worth reading'
+        note = 'no daily total: every channel total is 0 or missing'
         say(note)
 
     # ---------------------------------------------------------- artifacts
     out_directory = out_dir or runs_dir()
     os.makedirs(out_directory, exist_ok=True)
     date_str = today.isoformat()
-    plan_path = os.path.join(out_directory, f'{date_str}-plan.json')
-    routing_path = os.path.join(out_directory, f'{date_str}-routing.json')
-    research_path = os.path.join(out_directory, f'{date_str}-research.json')
-    refill_path = os.path.join(out_directory, f'{date_str}-refill.json')
+    # A what-if run never takes the day's real names: dispatch and its
+    # write-back read `<date>-plan.json` / `<date>-routing.json`.
+    stem = f'{date_str}-whatif-{_slugify(label)}' if what_if_live else date_str
+    plan_path = os.path.join(out_directory, f'{stem}-plan.json')
+    routing_path = os.path.join(out_directory, f'{stem}-routing.json')
+    research_path = os.path.join(out_directory, f'{stem}-research.json')
+    refill_path = os.path.join(out_directory, f'{stem}-refill.json')
+    contact_path = os.path.join(out_directory, f'{date_str}-{_slugify(label)}-contact.json')
 
     routed_by_id = {r.pick.ledger_id: r for r in routed}
     pick_dicts = []
@@ -247,6 +310,9 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
         # just because dispatch's own ledger never saw it to stop it either.
         d['queued'] = p.record_id not in not_queued_ids
         pick_dicts.append(d)
+    # C3: the contact step's input — routed picks with no sendable email yet
+    # (held-for-research picks included: their email is needed either way).
+    contact_dicts = [d for d in pick_dicts if d.get('needs_contact') and d['campaign_ids']]
 
     demand_entries = [
         {'lane': d.lane, 'label': d.label, 'planned': d.planned, 'executed': d.executed}
@@ -256,6 +322,9 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
         {'lane': None, 'label': lane_label, 'planned': 0, 'stop': reason}
         for lane_label, reason in demand_stops
     ]
+    daily_totals = {ch: t.to_dict() for ch, t in totals.items()}
+    allocation = result.allocation if result is not None else {}
+    reverify = result.reverify if result is not None else []
 
     plan_doc = {
         'date': date_str,
@@ -263,12 +332,19 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
         'accounts_suggested': accounts_suggested,
         'cohort_path': cohort_path,
         'cohort_ids': list(cohort_ids) if cohort_ids is not None else [],
+        'what_if_live': what_if_live,
+        'what_if_rows': what_if_rows,
+        'max_per_level': max_per_level,
+        'max_per_level_source': mpl_source,
+        'daily_totals': daily_totals,
+        'allocation': allocation,
         'demand': demand_entries,
         'accounts': [p.to_dict() for p in picked],
         'picks': pick_dicts,
         'routing_path': routing_path,
         'research_path': research_path,
         'refill_path': refill_path,
+        'contact_path': contact_path,
     }
 
     _write_json(plan_path, plan_doc)
@@ -282,9 +358,10 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
     _write_json(routing_path, route.with_people(table, pick_dicts, routed))
     _write_json(research_path, person_list)
     _write_json(refill_path, {
-        'refill_accounts': refill_candidates,      # tools/finder: not enough bench
-        'reverify_people': reverify_candidates,    # tools/finder verify station: bench too old
+        'refill_accounts': refill_candidates,   # picked accounts never searched (people_found_at empty)
+        'reverify_people': reverify,            # an email on file older than the bench age
     })
+    _write_json(contact_path, contact_dicts)
 
     # -------------------------------------------------------------- report
     ended = now_iso()
@@ -296,12 +373,25 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
         'cohort_ids': list(cohort_ids) if cohort_ids is not None else [],
         'accounts_picked': len(picked),
         'refill_candidates': len(refill_candidates),
-        'reverify_candidates': len(reverify_candidates),
+        'find_accounts': len(refill_candidates),
+        'reverify_candidates': len(reverify),
         'picks': len(picks),
         'routed': len(routed),
+        'contact_picks': len(contact_dicts),
         'person_list': len(person_list),
         'stamps': stamp_results,
         'flag_unqueued_notes': flag_unqueued_notes,
+        'what_if_live': what_if_live,
+        'what_if_rows': what_if_rows,
+        'max_per_level': max_per_level,
+        'max_per_level_source': mpl_source,
+        'rules_note': rules_note,
+        'daily_totals': daily_totals,
+        'e_lanes': sorted(e_lanes),
+        'allocation': allocation,
+        'persona_derivation': result.persona_counts if result is not None else {},
+        'persona_module': persona_module,
+        'rank_module': rank_module,
         # Every Live/Planning email row whose name disagrees with its
         # Approach/copy-angle columns — listed even when no pick reached it
         # (a Planning row would otherwise stay invisible until flipped Live).
@@ -327,6 +417,7 @@ def plan(*, attio, sheet, today: date, accounts: int = 25, apply: bool = False,
         'routing': routing_path,
         'research': research_path,
         'refill': refill_path,
+        'contact': contact_path,
         'run_report': report_path,
     }
     return report
@@ -363,8 +454,10 @@ def writeback(*, attio, sheet, dispatch_report: dict, plan_doc: dict, today: dat
     wb_stage = led.stage('writeback')
     sweep_stage = led.stage('sweep')
 
-    say('writeback: reading today\'s demand and the Campaigns tab')
-    demands, demand_stops = sheet_mod.read_demand(sheet, today)
+    say('writeback: reading today\'s lane rows and the Campaigns tab')
+    # Every lane row, P filled or blank: a lane with no P still gets sends
+    # under Share % allocation, and the Total row's E sums these rows.
+    demands, demand_stops = sheet_mod.read_demand(sheet, today, include_unplanned=True)
     rows = sheet_mod.read_campaigns(sheet)
 
     # `read_demand`'s own stops (e.g. every row `demand:no_day_column` when
@@ -392,6 +485,17 @@ def writeback(*, attio, sheet, dispatch_report: dict, plan_doc: dict, today: dat
     went, went_notes = writeback_mod.went_ids(dispatch_report, plan_doc)
     executed = writeback_mod.executed_by_lane(plan_doc, went)
     lane_cross_check, disagreeing_ids = writeback_mod.lane_by_campaign_id(rows)
+
+    # Sends on a lane with no row at all have nowhere to go; say so per lane
+    # (route stops such picks at plan time, so this only fires for a plan
+    # made before the row was deleted).
+    row_lanes = {models.lane_key(d.channel, d.lane) for d in demands}
+    if not any(reason == 'demand:no_day_column' for _label, reason in demand_stops):
+        for key in sorted(k for k, n in executed.items() if n and k not in row_lanes):
+            rid = f'lane:{key}'
+            _ledger_safe(errors, wb_stage.arrive, rid)
+            _ledger_safe(errors, wb_stage.stop, rid, 'writeback:no_lane_row',
+                         detail=f'{executed[key]} sent on {key}, which has no row on the month tab')
 
     say(f'writeback: writing E for {len(demands)} lane(s)')
     outcomes = sheet_mod.write_executed(sheet, today, demands, executed, apply=apply, force=force)

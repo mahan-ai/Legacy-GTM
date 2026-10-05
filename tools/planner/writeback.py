@@ -146,11 +146,14 @@ def went_ids(dispatch_report: dict, plan_doc: dict) -> tuple[set[str], list[str]
 
     `queued` defaults to `True` (an older plan doc predating this field is
     treated as fully queued, the historical assumption) and `hold` defaults
-    to `False`.
+    to `False`. A pick whose `campaign_ids` is present and empty stopped at
+    route and is off the batch allowlist (`route.with_people`), so it never
+    went either.
     """
     pick_ids = {
         p.get('record_id') for p in plan_doc.get('picks', [])
         if p.get('record_id') and not p.get('hold') and p.get('queued', True)
+        and p.get('campaign_ids', True)   # [] = stopped at route, never on the allowlist
     }
 
     stopped_ids: set[str] = set()

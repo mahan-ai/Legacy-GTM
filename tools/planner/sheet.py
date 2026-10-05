@@ -13,6 +13,7 @@ network and zero subprocess.
 from __future__ import annotations
 
 import json
+import math
 import os
 import re
 import subprocess
@@ -20,7 +21,8 @@ from datetime import date
 
 from . import models
 from .models import (
-    CampaignRow, Demand, IGNORED_SHEET_ROWS, SHEET_CHANNEL_ROWS, SHEET_LANE_ROWS,
+    CampaignRow, DAILY_TOTAL_ROWS, DEFAULT_MAX_PER_LEVEL, DailyTotal, Demand,
+    IGNORED_SHEET_ROWS, RULE_MAX_PER_LEVEL, SHEET_CHANNEL_ROWS, SHEET_LANE_ROWS,
 )
 
 DEFAULT_SHEET_ID = '1kQGmoW1n1RA4n_nzf9867MzVTI272-hhx_TMU48no90'
@@ -33,6 +35,9 @@ DEMAND_RANGE_FMT = "'{tab}'!A1:BM20"
 # the range only has to be big enough to hold the tab — 54 rows x 17 columns
 # on 2026-10-04.
 CAMPAIGNS_RANGE = 'Campaigns!A1:Z500'
+# The planner sheet's Rules tab: key/value rows under a `Rule | Value`
+# header (C5, 2026-10-05). Today one row: `Max people per level per account`.
+RULES_RANGE = 'Rules!A1:B50'
 
 
 class SheetError(RuntimeError):
@@ -201,7 +206,8 @@ def _parse_int(value) -> int | None:
 
 # -------------------------------------------------------------------- reader
 
-def read_demand(client, day: date) -> tuple[list[Demand], list[tuple[str, str]]]:
+def read_demand(client, day: date, *, include_unplanned: bool = False,
+                ) -> tuple[list[Demand], list[tuple[str, str]]]:
     """ONE `get()` of the month tab. Row 1 is day headers (merged, so every
     second cell is `''`), row 2 is `'P'`/`'E'`, rows 3-9 are the email lane
     labels in column A with row 9 `'Total'`, row 10 is blank, row 11 is the
@@ -215,6 +221,11 @@ def read_demand(client, day: date) -> tuple[list[Demand], list[tuple[str, str]]]
     If `day_columns()` finds nothing, the whole run has no demand: every
     non-ignored row in the tab stops `demand:no_day_column` and no `Demand`
     is produced at all — there is no P/E column to read a number from.
+
+    `include_unplanned=True` (write-back, 2026-10-05) also returns a lane row
+    whose P is blank or 0, as a `Demand` with `planned=0`: under Share %
+    allocation a lane with no P still gets sends, and its E row is what the
+    `Total` row's E sums, so its E must be written too.
     """
     rows = client.get(DEMAND_RANGE_FMT.format(tab=month_tab(day)))
     header = rows[0] if rows else []
@@ -249,15 +260,111 @@ def read_demand(client, day: date) -> tuple[list[Demand], list[tuple[str, str]]]
             continue
         p_raw = row[p_idx] if p_idx < len(row) else ''
         planned = _parse_int(p_raw)
-        if planned is None or planned <= 0:
+        if (planned is None or planned <= 0) and not include_unplanned:
             stops.append((label, 'demand:no_demand'))
             continue
         e_raw = row[e_idx] if e_idx < len(row) else ''
         executed = _parse_int(e_raw) or 0
         channel = SHEET_CHANNEL_ROWS.get(label, 'Email')
-        demands.append(Demand(lane=lane, label=label, planned=planned, executed=executed,
+        demands.append(Demand(lane=lane, label=label, planned=max(planned or 0, 0),
+                              executed=executed,
                               row=sheet_row, p_col=p_col, e_col=e_col, channel=channel))
     return demands, stops
+
+
+def e_lanes(demands: list[Demand], stops: list[tuple[str, str]]) -> set[str]:
+    """`models.lane_key`s that have a row on the month tab for the day, P
+    filled or blank: the lanes whose sends write-back can record, and so
+    the only lanes whose sends ever lower the `Total` row's remaining."""
+    out = {models.lane_key(d.channel, d.lane) for d in demands}
+    for label, reason in stops:
+        if reason == 'demand:no_demand':
+            out.add(models.lane_key(SHEET_CHANNEL_ROWS.get(label, 'Email'),
+                                    SHEET_LANE_ROWS[label]))
+    return out
+
+
+def read_daily_totals(client, day: date) -> dict[str, DailyTotal]:
+    """`{channel: DailyTotal}` for the day, from ONE `get()` of the month tab
+    (C5, 2026-10-05). The allocator trims a batch to a channel's remaining
+    total, so the total is read off the `Total` (email) and `LinkedIn total`
+    rows — the numbers Luka actually plans in (Oct 5: 440 and 30).
+
+    A total row that is gone, or whose P is blank, falls back to the sum of
+    that channel's positive lane P (and those rows' E), `source='lane_sum'`,
+    so a human deleting a total row degrades to today's lane numbers rather
+    than to zero. No entry at all when the row is gone and the sum is 0. No
+    day column -> `{}` (read_demand already stops every lane for that)."""
+    rows = client.get(DEMAND_RANGE_FMT.format(tab=month_tab(day)))
+    cols = day_columns(rows[0] if rows else [], day)
+    if cols is None:
+        return {}
+    p_idx, e_idx = _col_index(cols[0]), _col_index(cols[1])
+
+    def cell_int(row, idx: int) -> int | None:
+        return _parse_int(row[idx]) if idx < len(row) else None
+
+    totals: dict[str, DailyTotal] = {}
+    for label, channel in DAILY_TOTAL_ROWS.items():
+        hit = next(((n, row) for n, row in enumerate(rows[2:], start=3)
+                    if _label(row).strip() == label), None)
+        if hit is not None and cell_int(hit[1], p_idx) is not None:
+            n, row = hit
+            totals[channel] = DailyTotal(
+                channel=channel, label=label, planned=cell_int(row, p_idx),
+                executed=cell_int(row, e_idx) or 0, row=n, source='total_row')
+            continue
+        planned = executed = 0
+        for row in rows[2:]:
+            lane_label = _label(row)
+            if SHEET_LANE_ROWS.get(lane_label) is None:
+                continue
+            if SHEET_CHANNEL_ROWS.get(lane_label, 'Email') != channel:
+                continue
+            p = cell_int(row, p_idx)
+            if p is not None and p > 0:
+                planned += p
+                executed += cell_int(row, e_idx) or 0
+        if hit is None and planned == 0:
+            continue
+        totals[channel] = DailyTotal(channel=channel, label=label, planned=planned,
+                                     executed=executed, row=None, source='lane_sum')
+    return totals
+
+
+def read_rules(client) -> tuple[dict[str, str], str]:
+    """The Rules tab as `{key: value}`, plus a note (`''` on success). ONE
+    `get()`; the `Rule | Value` header row is skipped, blank keys are
+    skipped, a ragged row reads value `''`, and the first row for a key
+    wins. An unreadable tab never stops a plan — it returns `({}, note)`
+    and every rule falls back to its default, with the note in the report."""
+    try:
+        rows = client.get(RULES_RANGE)
+    except SheetError as e:
+        return {}, f'Rules tab unreadable: {str(e)[:120]}'
+    rules: dict[str, str] = {}
+    for row in rows or []:
+        key = str(row[0] if row else '').strip()
+        if not key or key == 'Rule':
+            continue
+        value = str(row[1] if len(row) > 1 and row[1] is not None else '').strip()
+        rules.setdefault(key, value)
+    return rules, ''
+
+
+def max_per_level(rules: dict[str, str]) -> tuple[int, str]:
+    """`(n, source)` for `Max people per level per account`: the Rules tab's
+    positive integer, else `DEFAULT_MAX_PER_LEVEL` with the reason in
+    `source` so the report says why the default was used. The key matches
+    like a Campaigns header (case, spaces, hyphens, underscores ignored)."""
+    want = _norm_header(RULE_MAX_PER_LEVEL)
+    raw = next((v for k, v in rules.items() if _norm_header(k) == want), None)
+    if raw is None:
+        return DEFAULT_MAX_PER_LEVEL, 'default: row missing'
+    n = _parse_int(raw)
+    if n is None or n <= 0:
+        return DEFAULT_MAX_PER_LEVEL, f'default: not a positive integer ({raw!r})'
+    return n, 'rules_tab'
 
 
 # Every Campaigns-tab column `read_campaigns` reads, by its header text as it
@@ -283,6 +390,10 @@ CAMPAIGN_HEADERS = {
 }
 # The EMAIL campaign-id column, selected by `SENDING_PROVIDER`.
 EMAIL_ID_HEADERS = {'instantly': 'Instantly id', 'smartlead': 'Smartlead id'}
+# Columns read when present, never required (C5, 2026-10-05): a tab from
+# before `Share %` existed still parses, every row's share reading None.
+# Repeated still raises — two Share % columns are as ambiguous as two ids.
+CAMPAIGN_OPTIONAL_HEADERS = {'share': 'Share %'}
 
 
 def _norm_header(text) -> str:
@@ -295,7 +406,9 @@ def campaign_columns(header: list, provider: str) -> dict[str, int]:
     """`{field: 0-based column index}` for every `CAMPAIGN_HEADERS` field plus
     `'email_id'` (the provider's id column), resolved off the header row.
     Raises `SheetError` naming every required header that is missing, or
-    that appears more than once (ambiguous — never guess which one)."""
+    that appears more than once (ambiguous — never guess which one). An
+    optional header (`CAMPAIGN_OPTIONAL_HEADERS`) that is absent is simply
+    left out of the result; repeated, it raises like a required one."""
     positions: dict[str, list[int]] = {}
     for i, cell in enumerate(header or []):
         key = _norm_header(cell)
@@ -313,6 +426,12 @@ def campaign_columns(header: list, provider: str) -> dict[str, int]:
         elif len(hits) > 1:
             repeated.append(text)
         else:
+            columns[field] = hits[0]
+    for field, text in CAMPAIGN_OPTIONAL_HEADERS.items():
+        hits = positions.get(_norm_header(text), [])
+        if len(hits) > 1:
+            repeated.append(text)
+        elif hits:
             columns[field] = hits[0]
     if missing:
         raise SheetError(f'Campaigns tab header is missing required column(s): {missing}')
@@ -381,6 +500,12 @@ def read_campaigns(client, *, provider: str | None = None) -> list[CampaignRow]:
     list (`'L3,L4'`) can be matched against any member
     (`route._row_applies`). `target_level`/`persona` keep the raw cell text
     unchanged, for reporting.
+
+    **C5 (2026-10-05).** `share` is the `Share %` cell (`_parse_share`;
+    optional header, `None` on every Archived row) and `share_raw` the
+    trimmed cell. `departments` is the same department text that feeds
+    `function`, comma-split (`'Leasing, Operations'` -> both); `()` is a
+    wildcard. `function` keeps its old value for reports and old callers.
     """
     from tools.ingest.provider import resolved_name
 
@@ -398,7 +523,9 @@ def read_campaigns(client, *, provider: str | None = None) -> list[CampaignRow]:
         sheet_row = offset + 2  # row 1 is the header
 
         def cell(field: str) -> str:
-            i = col[field]
+            i = col.get(field)
+            if i is None:   # an optional column the tab does not have
+                return ''
             return str(row[i] or '').strip() if i < len(row) else ''
 
         name = cell('name')
@@ -447,6 +574,9 @@ def read_campaigns(client, *, provider: str | None = None) -> list[CampaignRow]:
 
         target_levels = tuple(t.strip() for t in target_level.split(',') if t.strip())
         personas = tuple(t.strip() for t in persona.split(',') if t.strip())
+        departments = tuple(t.strip() for t in (function or '').split(',') if t.strip())
+        share_raw = cell('share')
+        share = None if status == models.STATUS_ARCHIVED else _parse_share(share_raw)
 
         out.append(CampaignRow(
             name=name, campaign_id=campaign_id, niche=cell('niche'), sub_niches=sub_niches,
@@ -456,8 +586,27 @@ def read_campaigns(client, *, provider: str | None = None) -> list[CampaignRow]:
             approach=approach, function=function, row=sheet_row,
             channel=channel, variant=variant, target_levels=target_levels,
             personas=personas, name_mismatch=name_mismatch,
+            share=share, share_raw=share_raw, departments=departments,
         ))
     return out
+
+
+def _parse_share(text) -> float | None:
+    """One `Share %` cell -> a percentage number. `'50'`, `'50%'` and
+    `' 20 '` all read 50/20; blank, `'-'`, unparseable or negative is
+    `None` (the row gets no share, and the allocator says so)."""
+    text = str(text or '').strip()
+    if text.endswith('%'):
+        text = text[:-1].strip()
+    if text in ('', '-'):
+        return None
+    try:
+        value = float(text)
+    except ValueError:
+        return None
+    if not math.isfinite(value) or value < 0:
+        return None
+    return value
 
 
 def _filled(text: str) -> str:

@@ -1,4 +1,12 @@
 """
+**NOT PORTED (2026-10-05): `python3 -m tools.planner loop` refuses to run**
+(`__main__.LOOP_NOT_PORTED`). This driver still refills with the email-first
+`tools.finder run --account`, ingests without `--accounts-file` (so C2 never
+stamps `people_found_at`), has no contact step, and stops on lane E >= P
+instead of the channel daily total. The day runs through
+`context/process/workflows/daily-loop.js`. `run_loop` is kept for its tests
+and as the starting point of a port.
+
 The daily batch driver: a day is a LOOP of 25-account batches, never one big
 run (Luka, 2026-09-15, `context/process/decisions.md`; the chain itself is
 `context/process/08-whole-loop-run.md`).
