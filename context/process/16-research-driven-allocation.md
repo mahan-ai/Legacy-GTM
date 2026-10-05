@@ -62,7 +62,13 @@ batch:
 `scope` is `account` or `person` (person rows carry `record_id`). `name` is
 the copy variable name exactly as the copy writes it. Every fact has a
 `source_url` except derived ones (`listing_category`). A fact past
-`expires_at` does not exist. Listing facts expire 48 h after `found_at`.
+`expires_at` does not exist: a fact is valid while today < `expires_at` (dead from
+00:00 UTC on that date), the same rule in research (`facts_for`), the planner
+and dispatch. Listing facts expire 48 h after `found_at`. Listing facts are
+used as one set: the winning `listing_category` (latest `found_at`) decides,
+and name/days come only from that same research pass. An account with no
+unexpired `listing_category` holds on its chain head; only a researched
+`none` falls to content.
 
 **R2 · Campaigns tab.** One new column, `Fallback`: the full row name of the
 next row in the chain (same level), blank at the end of a chain. `required
@@ -110,14 +116,14 @@ operations, else the literal `someone on your team`.
 the variables to attio and the dispatch just dispatches all together... i
 dont want additional fields in attio for every variable").** ONE person
 field, `send_vars` (text): a JSON object of variable name → value for that
-person's email, plus `_found_at` (YYYY-MM-DD, earliest R1 `found_at`) for
-expiry and `_campaign` (the routed row name). Keys starting with `_` are never
+person's email, plus `_expires_at` (the earliest R1 `expires_at` among its
+vars) and `_campaign` (the routed row name). Keys starting with `_` are never
 sent. Dispatch ignores `send_vars` whose `_campaign` is not the person's
 routed campaign (hold `push:review_pending`), so old-cycle variables can't
 ride a different email. Confirmed by Luka 2026-10-05 ("Yes, build it"). The writing/render
 step writes it; dispatch expands it into `custom_variables` (its keys win over
-`flatten()` on a clash) and `required_for` counts its keys as present. Older
-than 48 h by push time → hold `push:fact_expired`. New variables in future
+`flatten()` on a clash) and `required_for` counts its keys as present. Dispatch holds
+`push:fact_expired` when now >= `_expires_at` (00:00 UTC). New variables in future
 campaigns go into the same field: no new Attio field per variable. (Replaces
 the earlier `person_vars` / `person_vars_expire` in the routing file; the
 planner still reads the R1 facts file for the chain walk.)

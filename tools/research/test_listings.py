@@ -386,20 +386,43 @@ def test_facts_for() -> None:
     check('LST-7 account facts, expired one dropped',
           facts_mod.facts_for(facts, account_id='A', today='2026-10-05'),
           {'listing_name': '1 Main St', 'listing_category': 'no_days'})
-    check('LST-7 expires_at == today still exists',
-          facts_mod.facts_for(facts, account_id='A', today='2026-10-07')['listing_name'],
-          '1 Main St')
+    check('LST-7 dead on its expires_at date (valid while today < expires_at)',
+          facts_mod.facts_for(facts, account_id='A', today='2026-10-07'), {})
     check('LST-7 everything gone after expiry',
           facts_mod.facts_for(facts, account_id='A', today='2026-10-08'), {})
     check('LST-7 person facts added, person wins a clash',
           facts_mod.facts_for(facts, account_id='A', record_id='P1', today='2026-10-05'),
           {'listing_name': 'person wins', 'listing_category': 'no_days', 'hook': 'p1 hook'})
-    check('LST-7 other account untouched',
-          facts_mod.facts_for(facts, account_id='B', today='2026-10-05'),
-          {'listing_name': '9 Elm St'})
-    newer = facts + [_fact(found_at='2026-10-06', expires_at='2026-10-08', value='newer')]
-    check('LST-7 latest found_at wins across runs',
-          facts_mod.facts_for(newer, account_id='A', today='2026-10-06')['listing_name'], 'newer')
+    check('LST-7 no listing_category -> no listing set (planner holds)',
+          facts_mod.facts_for(facts, account_id='B', today='2026-10-05'), {})
+    later_name_only = facts + [_fact(found_at='2026-10-06', expires_at='2026-10-08', value='newer')]
+    check('LST-7 a later listing_name without its own category is not mixed in',
+          facts_mod.facts_for(later_name_only, account_id='A', today='2026-10-06')['listing_name'],
+          '1 Main St')
+    later_run = facts + [
+        _fact(found_at='2026-10-06', expires_at='2026-10-08', value='newer'),
+        _fact(found_at='2026-10-06', expires_at='2026-10-08', name='listing_category',
+              value='with_days', source_url=''),
+        _fact(found_at='2026-10-06', expires_at='2026-10-08', name='listing_days', value='40'),
+        _fact(name='listing_days', value='99', found_at='2026-10-05', expires_at='2026-10-08'),
+    ]
+    check('LST-7 the latest category decides the whole listing set',
+          facts_mod.facts_for(later_run, account_id='A', today='2026-10-06'),
+          {'listing_name': 'newer', 'listing_category': 'with_days', 'listing_days': '40'})
+    import tempfile, json as _json
+    with tempfile.TemporaryDirectory() as tmp:
+        a = facts_mod.write_facts(os.path.join(tmp, 'a-facts.json'), 'run-a', [
+            _fact(found_at='2026-10-05', expires_at='2026-10-07', value='old st'),
+            _fact(found_at='2026-10-05', expires_at='2026-10-07', name='listing_category',
+                  value='with_days', source_url=''),
+            _fact(found_at='2026-10-05', expires_at='2026-10-07', name='listing_days', value='75')])
+        b = facts_mod.write_facts(os.path.join(tmp, 'b-facts.json'), 'run-b', [
+            _fact(found_at='2026-10-06', expires_at='2026-10-08', value='new st'),
+            _fact(found_at='2026-10-06', expires_at='2026-10-08', name='listing_category',
+                  value='no_days', source_url='')])
+        check('LST-7 facts_for_files takes the listing set from one run only',
+              facts_mod.facts_for_files([a, b], account_id='A', today='2026-10-06'),
+              {'listing_name': 'new st', 'listing_category': 'no_days'})
     check('LST-7 bad today raises',
           raises(lambda: facts_mod.facts_for(facts, account_id='A', today='10/05/2026'))
           is not None, True)

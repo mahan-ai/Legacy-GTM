@@ -967,6 +967,9 @@ def test_identify_ingest_wires_tier_into_write_prepare() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         original_root = state_mod._default_root
         state_mod._default_root = lambda: tmp
+        from ..ingest import report as report_mod
+        original_runs_dir = report_mod.RUNS_DIR
+        report_mod.RUNS_DIR = tmp  # run reports go to the temp dir, never tools/research/runs
         try:
             run = open_run('wiring-test', root=tmp)
             state = run.load()
@@ -1061,6 +1064,7 @@ def test_identify_ingest_wires_tier_into_write_prepare() -> None:
                   'tiered: 3' in out4, True)
         finally:
             state_mod._default_root = original_root
+            report_mod.RUNS_DIR = original_runs_dir
 
 
 TESTS = (

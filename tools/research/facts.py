@@ -14,7 +14,7 @@ imports this module. So everything written goes through `validate_fact`
 first, and `load_facts` runs the same check on the way back in.
 
 The three functions the planner side mirrors (keep them small and stable):
-`load_facts`, `facts_for`, `write_facts`. `ACCOUNT_FACT_NAMES` is the one list
+`load_facts`, `facts_for` (plus `facts_for_files` for several files), `write_facts`. `ACCOUNT_FACT_NAMES` is the one list
 of facts researched BEFORE allocation; the planner keeps a copy of it, so the
 name and the tuple stay exactly as they are.
 """
@@ -139,19 +139,29 @@ def load_facts(path: str) -> list[dict]:
     return doc['facts']
 
 
+def _alive(fact: dict, day: str) -> bool:
+    """Valid while today < expires_at (planner and dispatch use the same
+    rule: a fact is dead from 00:00 UTC on its expires_at date)."""
+    return fact.get('expires_at', '') > day
+
+
 def facts_for(facts: list[dict], *, account_id: str, record_id: str | None = None,
               today: str) -> dict[str, str]:
     """Unexpired name -> value for one account, plus that person's own facts
     when `record_id` is given (person facts must match both ids, and win over
-    an account fact of the same name). A fact with expires_at < today does
-    not exist. If one name appears more than once (facts from several runs),
+    an account fact of the same name). A fact is dead on and after its
+    expires_at date.
+
+    Listing facts (ACCOUNT_FACT_NAMES) are taken as ONE set: the winning
+    listing_category (latest found_at) decides, and listing_name /
+    listing_days are only taken with that same found_at, so an email never
+    combines a listing from one research pass with days from another. Pass
+    one facts file here, or use `facts_for_files` for several. Other names:
     the latest found_at wins."""
     day = parse_date(today, 'today').isoformat()
-    chosen: dict[str, tuple[int, str, str]] = {}  # name -> (rank, found_at, value)
+    live = []
     for fact in facts:
-        if fact.get('account_id') != account_id:
-            continue
-        if fact.get('expires_at', '') < day:
+        if fact.get('account_id') != account_id or not _alive(fact, day):
             continue
         if fact.get('scope') == 'account':
             rank = 0
@@ -159,11 +169,48 @@ def facts_for(facts: list[dict], *, account_id: str, record_id: str | None = Non
             rank = 1
         else:
             continue
+        live.append((rank, fact))
+    cats = [f for r, f in live if r == 0 and f['name'] == 'listing_category']
+    listing_found = max((f.get('found_at', '') for f in cats), default=None)
+    chosen: dict[str, tuple[int, str, str]] = {}  # name -> (rank, found_at, value)
+    for rank, fact in live:
+        name = fact['name']
+        if rank == 0 and name in ACCOUNT_FACT_NAMES and fact.get('found_at') != listing_found:
+            continue
         cand = (rank, fact.get('found_at', ''), fact['value'])
-        prev = chosen.get(fact['name'])
+        prev = chosen.get(name)
         if prev is None or cand[:2] >= prev[:2]:
-            chosen[fact['name']] = cand
+            chosen[name] = cand
     return {name: v[2] for name, v in chosen.items()}
+
+
+def facts_for_files(paths: list[str], *, account_id: str, record_id: str | None = None,
+                    today: str) -> dict[str, str]:
+    """`facts_for` across several facts files without mixing runs: the listing
+    set comes from the single file whose unexpired listing_category for this
+    account has the latest found_at (ties: the later file in `paths`); every
+    other fact is merged across files, latest found_at winning."""
+    day = parse_date(today, 'today').isoformat()
+    docs = [load_facts(p) for p in paths]
+    best, best_key = None, None
+    for i, facts in enumerate(docs):
+        for f in facts:
+            if (f.get('account_id') == account_id and f.get('scope') == 'account'
+                    and f['name'] == 'listing_category' and _alive(f, day)):
+                key = (f.get('found_at', ''), i)
+                if best_key is None or key > best_key:
+                    best, best_key = i, key
+    merged: list[dict] = []
+    for i, facts in enumerate(docs):
+        merged += [f for f in facts
+                   if not (f.get('scope') == 'account' and f['name'] in ACCOUNT_FACT_NAMES)]
+    out = facts_for(merged, account_id=account_id, record_id=record_id, today=today)
+    if best is not None:
+        listing = facts_for([f for f in docs[best]
+                             if f.get('scope') == 'account' and f['name'] in ACCOUNT_FACT_NAMES],
+                            account_id=account_id, today=today)
+        out = {**listing, **{k: v for k, v in out.items() if k not in ACCOUNT_FACT_NAMES}}
+    return out
 
 
 def write_facts(path: str, run_id: str, facts: list[dict]) -> str:
