@@ -95,7 +95,7 @@ a row whose use case the person already received" applies at each step. No row
 fits → hold, reason `fill:no_row_fits`. The pick carries `campaign_ids =
 [winning row]` and `vars = {name: value}` for every R1 fact that row needs.
 `l3_first_name` is computed here from the bank: head of leasing, else head of
-operations, else the literal `someone on your team`.
+operations, else the literal `whoever runs leasing`.
 
 **R3 refinements (agreed between the two sessions, 2026-10-05).**
 - The chain walk checks only facts that exist before allocation:
