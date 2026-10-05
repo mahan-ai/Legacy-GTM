@@ -436,3 +436,9 @@ Luka reproduced three gaps offline against `tools/linkedin/convex/send.ts` (arou
 
 - **Column `Share %`** (after `persona`): each campaign row's share of its level's people. Set from Luka's 30 Sept plan: L4 sales 50, mentorship 20, podcast 20, content 10; L3 slow-listing 90, podcast 10; L2 slow-listing 70, content 30; L1 follow-up-intro 70, content 30. When a level gains variants (audit, hiring, intro), the level's sales share is divided across those rows.
 - **Not yet read by any tool.** The planner still picks lanes in a fixed order and keeps earlier lane tags (why the 10-02 what-if came out podcast 18 / mentorship 9 / sales 5 at L4). Building the allocation into the planner, and what the planner sheet's per-lane numbers mean once it exists (proposed: the sheet gives the daily total per channel, the shares split it), wait for Luka's word.
+
+### 2026-10-05 · Contact data only for people going live (Luka)
+
+- **Rule.** Finding people and finding their contact data are separate steps with separate costs. Everyone found is written to Attio without an email lookup; emails are found and verified only for the people the planner picks to go live in a batch.
+- **Why.** Contact data is the per-person cost that scales with everyone found; most people found are never sequenced in a given cycle.
+- **Consequence for the build (not started).** Today the finder looks up emails for every kept candidate before planning, and the planner refuses picks without a verified email (`fill:no_email`, `fill:not_verified`). The reorder is: find people → Attio (no email) → plan picks → email lookup + verify for picks only → a pick whose lookup fails is replaced from the same account and level.
