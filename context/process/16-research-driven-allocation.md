@@ -18,8 +18,9 @@ dispatch depend on research). Evidence: `context/research/listing-dom-test-2026-
   research anyways").
 - **Share % applies to a chain as a whole.** C-suite sales keeps its 50%;
   inside it, research decides days / no days / fallback to content.
-- **No Attio fields for send-time values.** They ride the batch files and the
-  Smartlead lead's custom variables.
+- **One Attio field for all send-time values, never one per variable.**
+  `send_vars` holds them as a bundle; `review_email` holds the filled-in
+  email Luka reads (R4, R7).
 
 ## The loop, new order
 
@@ -71,8 +72,8 @@ Campaign 1 becomes this chain:
 
 | Row | Needs | Fallback |
 |---|---|---|
-| `sales/Leasing/L4/C-suite/11-250/leasing-service` (Share 50) | firstName, listing_name, listing_days, l3_first_name | `.../leasing-named` |
-| `sales/Leasing/L4/C-suite/11-250/leasing-named` (Share blank) | firstName, listing_name, l3_first_name | `content/Leasing/L4/C-suite/11-250/leasing-time` |
+| `sales/Leasing/L4/C-suite/11-250/slow-listing` (Share 50) | firstName, listing_name, listing_days, l3_first_name | `.../listing-named` |
+| `sales/Leasing/L4/C-suite/11-250/listing-named` (Share blank) | firstName, listing_name, l3_first_name | `content/Leasing/L4/C-suite/11-250/leasing-time` (rename from `advice` pending Luka) |
 | `content/Leasing/L4/C-suite/11-250/leasing-time` (Share 10, its own) | firstName | (blank) |
 
 The content row keeps its own 10% for people allotted to it directly;
@@ -85,7 +86,7 @@ does today. Then, per pick, walk from the head: the first row whose `required
 vars` are all available for that pick (built-ins such as firstName, plus
 unexpired R1 facts for its account and record) wins. The existing rule "never
 a row whose use case the person already received" applies at each step. No row
-fits → hold, reason `alloc:no_row_fits`. The pick carries `campaign_ids =
+fits → hold, reason `fill:no_row_fits`. The pick carries `campaign_ids =
 [winning row]` and `vars = {name: value}` for every R1 fact that row needs.
 `l3_first_name` is computed here from the bank: head of leasing, else head of
 operations, else the literal `someone on your team`.
