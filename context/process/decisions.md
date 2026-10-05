@@ -501,3 +501,12 @@ Luka reproduced three gaps offline against `tools/linkedin/convex/send.ts` (arou
 - **The send never uses the review text.** Smartlead gets the batch variables (R4); the review fields are for Luka's eyes only. A wrong listing fact is a reject.
 - **Hooks keep today's flow** (inline edit + approval on the person).
 - **Spec:** R7 in `context/process/16-research-driven-allocation.md`; built by the loop session (gtm-hub-b3) with R2–R4.
+
+### 2026-10-05 · Send-time variables live on the person as one `send_vars` field (Luka, via gtm-hub-5d)
+
+- **Luka:** "i believe the writing agent should send the variables to attio and the dispatch just dispatches all together... i dont want additional fields in attio for every variable we use in smartlead." Then, on the design below: "Yes, build it".
+- **Design:** exactly two new people fields, ever. `send_vars` (text): a JSON object of every Smartlead variable for the person's next email, plus `_found_at` (earliest research `found_at`, for the 48 h expiry) and `_campaign` (the campaign row it was written for). `review_email` (text): the rendered subject + step-1 body, for Luka to read. A new variable needs no new field.
+- **Writer:** the render step (`tools.ingest.review render`) writes `send_vars`, `review_email`, and `hook_status = draft` whenever the rendered text differs from the stored `review_email`.
+- **Approval:** `hook_status` stays the one switch; approved means approved for this exact text.
+- **Dispatch:** expands `send_vars` into Smartlead `custom_variables` (they win over `flatten()`; `_` keys never sent); `required_for` counts its keys; holds `push:fact_expired` when now >= `_found_at` + 48 h; ignores `send_vars` whose `_campaign` is not the person's routed campaign (held `push:review_pending`); pushes a personalized pick only when `hook_status` is approved AND its own render equals `review_email`.
+- **Supersedes** routing.json `person_vars` / `person_vars_expire` (R4) and the separate `review_status` field (R7 draft). The planner still reads the facts file for the chain walk and carries `vars` on each pick, which the render step writes into `send_vars`.
