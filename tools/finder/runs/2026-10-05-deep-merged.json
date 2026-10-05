@@ -1,0 +1,2234 @@
+{
+ "generated": "2026-10-05",
+ "cohort": "tools/planner/runs/2026-09-15-cohort.txt",
+ "inputs": {
+  "baseline": "tools/finder/runs/2026-09-15-cohort-people.csv",
+  "A": "tools/finder/runs/2026-10-05-deep-linkedin.json",
+  "B": "tools/finder/runs/2026-10-05-deep-website.json",
+  "C": "tools/finder/runs/2026-10-05-deep-records.json"
+ },
+ "exec_definition": "Owner, Co-owner, Founder/Co-founder, President, CEO, COO, CFO, any Chief X Officer, Principal/Partner/Managing Member of the firm, Broker-Owner / Designated or Managing Broker of the firm",
+ "flags": {
+  "record_conflict": "public-record name conflicts with current sources (kept)",
+  "record_only": "found only in public records (kept)"
+ },
+ "reason_codes_added": {
+  "not_exec_title": "senior but outside the strict list (Head of Ops, Managing Director, Development Partner)"
+ },
+ "accounts": [
+  {
+   "domain": "renewinginc.com",
+   "record_id": "0da96d5a-46cb-4ab1-9146-36a533d5da74",
+   "employee_range": "51-250",
+   "executives_before_baseline_l4": 1,
+   "executives": [
+    {
+     "name": "Amanda Warren",
+     "title": "President",
+     "sources": [
+      "baseline",
+      "A",
+      "B",
+      "C"
+     ],
+     "email": "amandaw@renewinginc.com",
+     "email_status": "catch_all",
+     "email_source": "baseline",
+     "linkedin": "https://www.linkedin.com/in/amanda-warren-792893ab",
+     "flag": null,
+     "new_vs_baseline": false
+    },
+    {
+     "name": "Ethan Fernhaber",
+     "title": "Founder",
+     "sources": [
+      "A",
+      "B",
+      "C"
+     ],
+     "email": "ethan@renewinginc.com",
+     "email_status": "verified",
+     "email_source": "findymail",
+     "linkedin": null,
+     "flag": null,
+     "new_vs_baseline": true
+    }
+   ],
+   "excluded": [],
+   "vps_count": 2,
+   "people_merged": 29
+  },
+  {
+   "domain": "burkelycommunities.com",
+   "record_id": "178fc20c-e70d-4aa0-b83e-7d34e29e202a",
+   "employee_range": "51-250",
+   "executives_before_baseline_l4": 1,
+   "executives": [
+    {
+     "name": "R Sterling Kelly III",
+     "title": "Chief Executive Officer",
+     "sources": [
+      "baseline",
+      "A",
+      "B",
+      "C"
+     ],
+     "email": "kelly@burkelycommunities.com",
+     "email_status": "verified",
+     "email_source": "findymail",
+     "linkedin": "https://www.linkedin.com/in/r-sterling-kelly-iii-ba42219",
+     "flag": null,
+     "new_vs_baseline": false
+    },
+    {
+     "name": "Paul E. Zechinati",
+     "title": "Chief Accounting Officer",
+     "sources": [
+      "B",
+      "C"
+     ],
+     "email": "paul@burkelycommunities.com",
+     "email_status": "verified",
+     "email_source": "findymail",
+     "linkedin": null,
+     "flag": null,
+     "new_vs_baseline": true
+    }
+   ],
+   "excluded": [],
+   "vps_count": 4,
+   "people_merged": 21
+  },
+  {
+   "domain": "aionmanagement.com",
+   "record_id": "0746b4e7-914e-4cf4-8480-b530a44e93db",
+   "employee_range": "51-250",
+   "executives_before_baseline_l4": 2,
+   "executives": [
+    {
+     "name": "Laura Dobslaw-Heetland",
+     "title": "President",
+     "sources": [
+      "baseline",
+      "A",
+      "B"
+     ],
+     "email": "l.dobslaw@aionmanagement.com",
+     "email_status": "verified",
+     "email_source": "baseline",
+     "linkedin": "https://www.linkedin.com/in/laura-dobslaw-heetland-cpm-210a8192",
+     "flag": null,
+     "new_vs_baseline": false
+    },
+    {
+     "name": "Bonnie Mac Eslin",
+     "title": "Chief Human Resources Officer",
+     "sources": [
+      "A",
+      "B"
+     ],
+     "email": null,
+     "email_status": "not_found",
+     "email_source": null,
+     "linkedin": "https://www.linkedin.com/in/bonniemaceslin",
+     "flag": null,
+     "new_vs_baseline": true,
+     "email_note": "finder:not_found"
+    },
+    {
+     "name": "Michael Betancourt",
+     "title": "Managing Partner",
+     "sources": [
+      "B"
+     ],
+     "email": null,
+     "email_status": "not_found",
+     "email_source": null,
+     "linkedin": null,
+     "flag": null,
+     "new_vs_baseline": true,
+     "email_note": "finder:not_found"
+    },
+    {
+     "name": "Robin Flagler",
+     "title": "President (Principal Contact)",
+     "sources": [
+      "C"
+     ],
+     "email": null,
+     "email_status": "not_found",
+     "email_source": null,
+     "linkedin": null,
+     "flag": "record_conflict",
+     "new_vs_baseline": true,
+     "email_note": "finder:not_found"
+    }
+   ],
+   "excluded": [
+    {
+     "name": "Lindsey Herdeg",
+     "title": "Talent Acquisition Partner",
+     "reason": "title_noise",
+     "note": "Talent Acquisition Partner",
+     "sources": [
+      "baseline",
+      "A"
+     ]
+    },
+    {
+     "name": "Danielle Short",
+     "title": "Talent Acquisition Business Partner",
+     "reason": "title_noise",
+     "note": "Talent Acquisition Business Partner",
+     "sources": [
+      "baseline",
+      "A"
+     ]
+    }
+   ],
+   "vps_count": 8,
+   "people_merged": 28
+  },
+  {
+   "domain": "303rent.com",
+   "record_id": "208fe961-3c07-4035-a0be-32d04286b1f4",
+   "employee_range": "11-50",
+   "executives_before_baseline_l4": 0,
+   "executives": [
+    {
+     "name": "Greg Bacheller",
+     "title": "Owner",
+     "sources": [
+      "A",
+      "B",
+      "C"
+     ],
+     "email": "g.bacheller@303rent.com",
+     "email_status": "verified",
+     "email_source": "findymail",
+     "linkedin": "https://www.linkedin.com/in/greg-bacheller-2a05948",
+     "flag": null,
+     "new_vs_baseline": true
+    }
+   ],
+   "excluded": [],
+   "vps_count": 2,
+   "people_merged": 13
+  },
+  {
+   "domain": "grandwelcome.com",
+   "record_id": "8f83c7be-cd13-4de8-afe4-6b561c0023f8",
+   "employee_range": "51-250",
+   "executives_before_baseline_l4": 3,
+   "executives": [
+    {
+     "name": "Erland Odd",
+     "title": "Chief Executive Officer",
+     "sources": [
+      "baseline",
+      "A",
+      "B",
+      "C"
+     ],
+     "email": "erland.odd@grandwelcome.com",
+     "email_status": "verified",
+     "email_source": "baseline",
+     "linkedin": "https://www.linkedin.com/in/erlandodd",
+     "flag": null,
+     "new_vs_baseline": false
+    },
+    {
+     "name": "Abby Clawson",
+     "title": "Interim Chief Financial Officer",
+     "sources": [
+      "B"
+     ],
+     "email": "abby.clawson@grandwelcome.com",
+     "email_status": "verified",
+     "email_source": "findymail",
+     "linkedin": null,
+     "flag": null,
+     "new_vs_baseline": true
+    },
+    {
+     "name": "Jay C. Rosen",
+     "title": "Broker/Manager, NV Lic#49406, PM#166201",
+     "sources": [
+      "C"
+     ],
+     "email": "jay.rosen@grandwelcome.com",
+     "email_status": "verified",
+     "email_source": "findymail",
+     "linkedin": null,
+     "flag": "record_only",
+     "new_vs_baseline": true
+    }
+   ],
+   "excluded": [
+    {
+     "name": "Steven Formica",
+     "title": "Business Owner",
+     "reason": "franchise_owner",
+     "note": "Business Owner = franchisee",
+     "sources": [
+      "baseline",
+      "A"
+     ]
+    },
+    {
+     "name": "Mark Aronson",
+     "title": "Business Owner",
+     "reason": "franchise_owner",
+     "note": "Business Owner = franchisee",
+     "sources": [
+      "baseline",
+      "A"
+     ]
+    },
+    {
+     "name": "Alexander Buchanan",
+     "title": "Franchise Owner / COO",
+     "reason": "franchise_owner",
+     "note": "Franchise Owner / COO",
+     "sources": [
+      "A"
+     ]
+    },
+    {
+     "name": "DORIAN GRIFFIN",
+     "title": "Business Owner",
+     "reason": "franchise_owner",
+     "note": "",
+     "sources": [
+      "A"
+     ]
+    },
+    {
+     "name": "Thaier Kinaya",
+     "title": "Franchise Owner",
+     "reason": "franchise_owner",
+     "note": "",
+     "sources": [
+      "A"
+     ]
+    },
+    {
+     "name": "Grand Welcome Galveston",
+     "title": "Franchise Owner",
+     "reason": "franchise_owner",
+     "note": "",
+     "sources": [
+      "A"
+     ]
+    },
+    {
+     "name": "C M",
+     "title": "Owner Support Specialist at Grand Welcome",
+     "reason": "title_noise",
+     "note": "Owner Support Specialist",
+     "sources": [
+      "A"
+     ]
+    },
+    {
+     "name": "Valerie Denmark",
+     "title": "Franchise Owner",
+     "reason": "franchise_owner",
+     "note": "",
+     "sources": [
+      "A"
+     ]
+    },
+    {
+     "name": "Kristian Lewis",
+     "title": "Franchise Owner",
+     "reason": "franchise_owner",
+     "note": "",
+     "sources": [
+      "A"
+     ]
+    },
+    {
+     "name": "C M",
+     "title": null,
+     "reason": "title_noise",
+     "note": "Owner Support Specialist",
+     "sources": [
+      "A"
+     ]
+    }
+   ],
+   "vps_count": 4,
+   "people_merged": 43
+  },
+  {
+   "domain": "pmcpropertygroup.com",
+   "record_id": "17838d43-32ee-45a7-ab05-cc1e6ed89c2f",
+   "employee_range": "51-250",
+   "executives_before_baseline_l4": 1,
+   "executives": [
+    {
+     "name": "Greg Webster",
+     "title": "Chief Operating Officer",
+     "sources": [
+      "baseline",
+      "A",
+      "B"
+     ],
+     "email": "gregw@pmcpropertygroup.com",
+     "email_status": "verified",
+     "email_source": "baseline",
+     "linkedin": "https://www.linkedin.com/in/greg-webster-16217830",
+     "flag": null,
+     "new_vs_baseline": false
+    },
+    {
+     "name": "Ron Caplan",
+     "title": "President",
+     "sources": [
+      "B",
+      "C"
+     ],
+     "email": "ronc@pmcpropertygroup.com",
+     "email_status": "verified",
+     "email_source": "findymail",
+     "linkedin": null,
+     "flag": null,
+     "new_vs_baseline": true
+    }
+   ],
+   "excluded": [],
+   "vps_count": 8,
+   "people_merged": 23
+  },
+  {
+   "domain": "tamresidential.com",
+   "record_id": "241294fd-cef8-4610-9765-c8a88af0687a",
+   "employee_range": "51-250",
+   "executives_before_baseline_l4": 2,
+   "executives": [
+    {
+     "name": "Jonathan D",
+     "title": "President",
+     "sources": [
+      "baseline",
+      "A"
+     ],
+     "email": "jonathan.denton@tamresidential.com",
+     "email_status": "verified",
+     "email_source": "findymail",
+     "linkedin": "https://www.linkedin.com/in/jonathanpdenton",
+     "flag": null,
+     "new_vs_baseline": false
+    },
+    {
+     "name": "Mona Gisler",
+     "title": "Chief Financial Officer",
+     "sources": [
+      "B"
+     ],
+     "email": null,
+     "email_status": "not_found",
+     "email_source": null,
+     "linkedin": null,
+     "flag": null,
+     "new_vs_baseline": true,
+     "email_note": "finder:not_found"
+    },
+    {
+     "name": "Amber Stover",
+     "title": "Chief People Officer",
+     "sources": [
+      "B"
+     ],
+     "email": null,
+     "email_status": "not_found",
+     "email_source": null,
+     "linkedin": null,
+     "flag": null,
+     "new_vs_baseline": true,
+     "email_note": "finder:not_found"
+    },
+    {
+     "name": "Michele Butler",
+     "title": "Executive Vice President (BBB); trade press reports promotion to President in 2023",
+     "sources": [
+      "C"
+     ],
+     "email": "michele.butler@tamresidential.com",
+     "email_status": "verified",
+     "email_source": "findymail",
+     "linkedin": null,
+     "flag": "record_conflict",
+     "new_vs_baseline": true
+    }
+   ],
+   "excluded": [
+    {
+     "name": "Dara Vaziri",
+     "title": "Head of Operations",
+     "reason": "not_exec_title",
+     "note": "Head of Operations",
+     "sources": [
+      "baseline",
+      "B"
+     ]
+    },
+    {
+     "name": "Jose Gonzalez",
+     "title": "Managing Director at TAM Residential",
+     "reason": "not_exec_title",
+     "note": "Managing Director",
+     "sources": [
+      "A"
+     ]
+    }
+   ],
+   "vps_count": 7,
+   "people_merged": 30
+  },
+  {
+   "domain": "baymgmtgroup.com",
+   "record_id": "16c6aa38-d096-4fe6-83b8-1da4ed5fa7d7",
+   "employee_range": "51-250",
+   "executives_before_baseline_l4": 3,
+   "executives": [
+    {
+     "name": "Patrick Freeze",
+     "title": "President of Bay Management Group",
+     "sources": [
+      "baseline",
+      "A",
+      "B",
+      "C"
+     ],
+     "email": "pfreeze@baymgmtgroup.com",
+     "email_status": "verified",
+     "email_source": "baseline",
+     "linkedin": "https://www.linkedin.com/in/patrick-freeze-10358931",
+     "flag": null,
+     "new_vs_baseline": false
+    },
+    {
+     "name": "Justin Nicholson",
+     "title": "Co-Founder",
+     "sources": [
+      "baseline",
+      "A"
+     ],
+     "email": null,
+     "email_status": "not_found",
+     "email_source": null,
+     "linkedin": "https://www.linkedin.com/in/justin-nicholson-1b141a12",
+     "flag": null,
+     "new_vs_baseline": false,
+     "email_note": "finder:not_found"
+    },
+    {
+     "name": "Peter Conkling",
+     "title": "CTO",
+     "sources": [
+      "baseline",
+      "A"
+     ],
+     "email": "pconkling@baymgmtgroup.com",
+     "email_status": "verified",
+     "email_source": "baseline",
+     "linkedin": "https://www.linkedin.com/in/peter-conkling-5806b676",
+     "flag": null,
+     "new_vs_baseline": false
+    },
+    {
+     "name": "Nichole Shahverdi",
+     "title": "Chief Marketing Officer",
+     "sources": [
+      "A"
+     ],
+     "email": "nshahverdi@baymgmtgroup.com",
+     "email_status": "verified",
+     "email_source": "A_actor",
+     "linkedin": "https://www.linkedin.com/in/nichole-shahverdi-8a8b5974",
+     "flag": null,
+     "new_vs_baseline": true
+    },
+    {
+     "name": "Andrew Fussell",
+     "title": "Chief Business Development Officer",
+     "sources": [
+      "A"
+     ],
+     "email": "afussell@baymgmtgroup.com",
+     "email_status": "verified",
+     "email_source": "A_actor",
+     "linkedin": "https://www.linkedin.com/in/andrew-t-fussell",
+     "flag": null,
+     "new_vs_baseline": true
+    },
+    {
+     "name": "Mariah A.",
+     "title": "Chief Financial Officer",
+     "sources": [
+      "A"
+     ],
+     "email": "macap@baymgmtgroup.com",
+     "email_status": "verified",
+     "email_source": "findymail",
+     "linkedin": "https://www.linkedin.com/in/mariah-acap",
+     "flag": null,
+     "new_vs_baseline": true
+    }
+   ],
+   "excluded": [
+    {
+     "name": "Jan Taylor",
+     "title": "Co Owner at Bay Property Management Inc.",
+     "reason": "different_company",
+     "note": "Bay Property Management Inc.",
+     "sources": [
+      "A"
+     ]
+    },
+    {
+     "name": "Ian Fitzpatrick",
+     "title": "Owner, Bay Management, LLC",
+     "reason": "different_company",
+     "note": "Bay Management, LLC",
+     "sources": [
+      "A"
+     ]
+    },
+    {
+     "name": "Brian Hagley",
+     "title": "CEO at Bay Management LLC",
+     "reason": "different_company",
+     "note": "Bay Management LLC",
+     "sources": [
+      "A"
+     ]
+    },
+    {
+     "name": "Shelly Havenga",
+     "title": "Owner, BAY PROPERTY MANAGEMENT",
+     "reason": "different_company",
+     "note": "BAY PROPERTY MANAGEMENT",
+     "sources": [
+      "A"
+     ]
+    },
+    {
+     "name": "Victor Chung",
+     "title": "owner at bay property management and real estate sales",
+     "reason": "different_company",
+     "note": "bay property management and real estate sales",
+     "sources": [
+      "A"
+     ]
+    },
+    {
+     "name": "walt sieg",
+     "title": "Owner, Bay Management",
+     "reason": "different_company",
+     "note": "Bay Management",
+     "sources": [
+      "A"
+     ]
+    },
+    {
+     "name": "Brent Mckenelley",
+     "title": "Independent Business Owner at Bay property management llc",
+     "reason": "different_company",
+     "note": "Bay property management llc",
+     "sources": [
+      "A"
+     ]
+    },
+    {
+     "name": "Sharon Hart Fanelli",
+     "title": "Owner, Bay Property Management, Inc.",
+     "reason": "different_company",
+     "note": "Bay Property Management, Inc.",
+     "sources": [
+      "A"
+     ]
+    },
+    {
+     "name": "Dana Anderson",
+     "title": "President of Bay Management Group Philadelphia",
+     "reason": "franchise_owner",
+     "note": "President of BMG Philadelphia office",
+     "sources": [
+      "B"
+     ]
+    },
+    {
+     "name": "Nick Stone",
+     "title": "President of BMG Laurel",
+     "reason": "franchise_owner",
+     "note": "President of BMG Laurel office",
+     "sources": [
+      "B"
+     ]
+    }
+   ],
+   "vps_count": 1,
+   "people_merged": 29
+  },
+  {
+   "domain": "gallinacos.com",
+   "record_id": "149f4b7f-3a64-49fd-bd66-1858f098e03c",
+   "employee_range": "11-50",
+   "executives_before_baseline_l4": 3,
+   "executives": [
+    {
+     "name": "Craig Enzenroth",
+     "title": "President",
+     "sources": [
+      "baseline",
+      "A",
+      "B",
+      "C"
+     ],
+     "email": "cenzenroth@gallinacos.com",
+     "email_status": "verified",
+     "email_source": "baseline",
+     "linkedin": "https://www.linkedin.com/in/craig-enzenroth-849a1680",
+     "flag": null,
+     "new_vs_baseline": false
+    },
+    {
+     "name": "Joe Gallina",
+     "title": "Chief Executive Officer",
+     "sources": [
+      "baseline",
+      "A",
+      "B",
+      "C"
+     ],
+     "email": "jgallina@gallinacos.com",
+     "email_status": "verified",
+     "email_source": "baseline",
+     "linkedin": "https://www.linkedin.com/in/joe-gallina-998521157",
+     "flag": null,
+     "new_vs_baseline": false
+    },
+    {
+     "name": "Lance Massie",
+     "title": "Chief Financial Officer",
+     "sources": [
+      "A"
+     ],
+     "email": "lmassie@gallinacos.com",
+     "email_status": "verified",
+     "email_source": "findymail",
+     "linkedin": "https://www.linkedin.com/in/lance-massie-96175015b",
+     "flag": null,
+     "new_vs_baseline": true
+    }
+   ],
+   "excluded": [
+    {
+     "name": "Lois Gallina",
+     "title": "Owner/Creator",
+     "reason": "side_business",
+     "note": "Owner/Creator at The Gallina Group LLC",
+     "sources": [
+      "baseline",
+      "A"
+     ]
+    }
+   ],
+   "vps_count": 3,
+   "people_merged": 15
+  },
+  {
+   "domain": "aftonprop.com",
+   "record_id": "0a7eb53f-fe30-4533-a86f-8821a6a06eea",
+   "employee_range": "51-250",
+   "executives_before_baseline_l4": 2,
+   "executives": [
+    {
+     "name": "Yaakov Litvin",
+     "title": "Chief Executive Officer",
+     "sources": [
+      "baseline",
+      "A"
+     ],
+     "email": "yaakov@aftonprop.com",
+     "email_status": "verified",
+     "email_source": "baseline",
+     "linkedin": "https://www.linkedin.com/in/yaakov-litvin-3536b2a",
+     "flag": null,
+     "new_vs_baseline": false
+    },
+    {
+     "name": "Daniel J Schwartz",
+     "title": "Chief Operating Officer",
+     "sources": [
+      "baseline",
+      "A"
+     ],
+     "email": "daniel@aftonprop.com",
+     "email_status": "verified",
+     "email_source": "baseline",
+     "linkedin": null,
+     "flag": null,
+     "new_vs_baseline": false
+    },
+    {
+     "name": "Michael Ozery",
+     "title": "Chief Financial Officer",
+     "sources": [
+      "A"
+     ],
+     "email": "michael@aftonprop.com",
+     "email_status": "verified",
+     "email_source": "A_actor",
+     "linkedin": "https://www.linkedin.com/in/michael-ozery-1298b3114",
+     "flag": null,
+     "new_vs_baseline": true
+    },
+    {
+     "name": "Reuven Gradon",
+     "title": "President",
+     "sources": [
+      "C"
+     ],
+     "email": "rg@aftonprop.com",
+     "email_status": "verified",
+     "email_source": "findymail",
+     "linkedin": null,
+     "flag": "record_conflict",
+     "new_vs_baseline": true
+    }
+   ],
+   "excluded": [
+    {
+     "name": "Eliezer Chaim Chitrik",
+     "title": "Designated Officer on corporation real estate license (expired 09/29/25)",
+     "reason": "not_current",
+     "note": "DRE designated officer, license expired 09/29/25",
+     "sources": [
+      "C"
+     ]
+    }
+   ],
+   "vps_count": 0,
+   "people_merged": 16
+  },
+  {
+   "domain": "naialliance.com",
+   "record_id": "00d2c4d1-2845-43bf-a360-22fc92ef0d24",
+   "employee_range": "11-50",
+   "executives_before_baseline_l4": 3,
+   "executives": [
+    {
+     "name": "Brian Armon",
+     "title": "Sr. Vice President & Principal, Industrial",
+     "sources": [
+      "baseline",
+      "A",
+      "B"
+     ],
+     "email": "barmon@naialliance.com",
+     "email_status": "verified",
+     "email_source": "baseline",
+     "linkedin": "https://www.linkedin.com/in/brianarmon",
+     "flag": null,
+     "new_vs_baseline": false
+    },
+    {
+     "name": "Brian Egan",
+     "title": "Sr. Vice President & Principal, Multifamily",
+     "sources": [
+      "baseline",
+      "A",
+      "B"
+     ],
+     "email": "began@naialliance.com",
+     "email_status": "verified",
+     "email_source": "baseline",
+     "linkedin": "https://www.linkedin.com/in/brian-egan-3b9baa3",
+     "flag": null,
+     "new_vs_baseline": false
+    },
+    {
+     "name": "Dan Oster",
+     "title": "Sr. Vice President & Principal, Investment (Broker of Record and Founding Partner)",
+     "sources": [
+      "baseline",
+      "A",
+      "B",
+      "C"
+     ],
+     "email": "doster@naialliance.com",
+     "email_status": "verified",
+     "email_source": "baseline",
+     "linkedin": "https://www.linkedin.com/in/danoster",
+     "flag": null,
+     "new_vs_baseline": false
+    },
+    {
+     "name": "Kelly Bland",
+     "title": "Sr. Vice President & Principal, Retail",
+     "sources": [
+      "baseline",
+      "A",
+      "B",
+      "C"
+     ],
+     "email": "kbland@naialliance.com",
+     "email_status": "verified",
+     "email_source": "baseline",
+     "linkedin": "https://www.linkedin.com/in/kelly-bland-aa10407",
+     "flag": null,
+     "new_vs_baseline": true
+    },
+    {
+     "name": "Joel Grace",
+     "title": "Owner, NAI Alliance",
+     "sources": [
+      "A"
+     ],
+     "email": null,
+     "email_status": "not_found",
+     "email_source": null,
+     "linkedin": "https://www.linkedin.com/in/joel-grace-7a55815",
+     "flag": null,
+     "new_vs_baseline": true,
+     "email_note": "finder:not_found"
+    },
+    {
+     "name": "Mark Keyzers",
+     "title": "Managing Member / Manager",
+     "sources": [
+      "C"
+     ],
+     "email": null,
+     "email_status": "not_found",
+     "email_source": null,
+     "linkedin": null,
+     "flag": "record_only",
+     "new_vs_baseline": true,
+     "email_note": "finder:not_found"
+    }
+   ],
+   "excluded": [
+    {
+     "name": "Cheryl Evans",
+     "title": "Broker Owner",
+     "reason": "different_company",
+     "note": "bare \"Broker Owner\", not on firm team page",
+     "sources": [
+      "A"
+     ]
+    }
+   ],
+   "vps_count": 5,
+   "people_merged": 26
+  },
+  {
+   "domain": "yorkproperties.com",
+   "record_id": "0da54f38-dca5-4aa2-b909-0967eb8f32e5",
+   "employee_range": "51-250",
+   "executives_before_baseline_l4": 3,
+   "executives": [
+    {
+     "name": "George York",
+     "title": "President",
+     "sources": [
+      "baseline",
+      "A",
+      "B",
+      "C"
+     ],
+     "email": "georgeyork@yorkproperties.com",
+     "email_status": "verified",
+     "email_source": "baseline",
+     "linkedin": "https://www.linkedin.com/in/george-york-ccim-7662431",
+     "flag": null,
+     "new_vs_baseline": false
+    },
+    {
+     "name": "Andrew Barbas",
+     "title": "President",
+     "sources": [
+      "baseline",
+      "A"
+     ],
+     "email": null,
+     "email_status": "not_found",
+     "email_source": null,
+     "linkedin": "https://www.linkedin.com/in/andrewbarbas",
+     "flag": null,
+     "new_vs_baseline": false,
+     "email_note": "finder:not_found"
+    }
+   ],
+   "excluded": [
+    {
+     "name": "Bobby York",
+     "title": "Owner/Operator, Rental real Estate",
+     "reason": "side_business",
+     "note": "Owner/Operator, Rental real Estate",
+     "sources": [
+      "baseline",
+      "A"
+     ]
+    },
+    {
+     "name": "Dharmvir Yadav",
+     "title": "Proprietor  at York properties ",
+     "reason": "different_company",
+     "note": "Proprietor at \"York properties\"",
+     "sources": [
+      "A"
+     ]
+    },
+    {
+     "name": "Kelly York",
+     "title": "Owner, York Properties",
+     "reason": "different_company",
+     "note": "Owner, York Properties; not on firm site",
+     "sources": [
+      "A"
+     ]
+    },
+    {
+     "name": "Joey Tucker",
+     "title": "Service Tech for York Properties, and owner of Tucker Home Improvement and Commercial Maintenance",
+     "reason": "side_business",
+     "note": "owner of Tucker Home Improvement",
+     "sources": [
+      "A"
+     ]
+    },
+    {
+     "name": "Smedes York",
+     "title": "Chairman",
+     "reason": "board_or_advisor",
+     "note": "Chairman; prior President 1977-2009",
+     "sources": [
+      "B",
+      "C"
+     ]
+    },
+    {
+     "name": "Brooke Hanford",
+     "title": "Manager of Marketing and Venue Services, Executive Assistant to Smedes York",
+     "reason": "title_noise",
+     "note": "Executive Assistant",
+     "sources": [
+      "B"
+     ]
+    }
+   ],
+   "vps_count": 16,
+   "people_merged": 38
+  },
+  {
+   "domain": "nainashville.com",
+   "record_id": "2077f5fd-b4a0-4778-a990-68f30feb1cfd",
+   "employee_range": "11-50",
+   "executives_before_baseline_l4": 3,
+   "executives": [
+    {
+     "name": "Ben Claybaker",
+     "title": "Principal",
+     "sources": [
+      "baseline",
+      "A"
+     ],
+     "email": "bclaybaker@nainashville.com",
+     "email_status": "verified",
+     "email_source": "baseline",
+     "linkedin": null,
+     "flag": null,
+     "new_vs_baseline": false
+    },
+    {
+     "name": "Debra VIOL",
+     "title": "President (and Founder of The Stanton Group, Inc.)",
+     "sources": [
+      "baseline",
+      "A",
+      "B",
+      "C"
+     ],
+     "email": "dviol@nainashville.com",
+     "email_status": "verified",
+     "email_source": "baseline",
+     "linkedin": "https://www.linkedin.com/in/debraviolstantongroup",
+     "flag": null,
+     "new_vs_baseline": false
+    },
+    {
+     "name": "Devin McClendon",
+     "title": "Chief Executive Officer",
+     "sources": [
+      "baseline",
+      "A",
+      "B",
+      "C"
+     ],
+     "email": "dmcclendon@nainashville.com",
+     "email_status": "verified",
+     "email_source": "baseline",
+     "linkedin": "https://www.linkedin.com/in/devinmcclendon",
+     "flag": null,
+     "new_vs_baseline": false
+    },
+    {
+     "name": "Tom Davis",
+     "title": "Owner, NAI Nashville",
+     "sources": [
+      "A"
+     ],
+     "email": null,
+     "email_status": "not_found",
+     "email_source": null,
+     "linkedin": "https://www.linkedin.com/in/tom-davis-2785a67",
+     "flag": null,
+     "new_vs_baseline": true,
+     "email_note": "finder:not_found"
+    }
+   ],
+   "excluded": [],
+   "vps_count": 11,
+   "people_merged": 31
+  },
+  {
+   "domain": "dlcmgmt.com",
+   "record_id": "17224b3e-51b3-449b-8b09-828ccfa6dfe0",
+   "employee_range": "51-250",
+   "executives_before_baseline_l4": 2,
+   "executives": [
+    {
+     "name": "Jonathan Wigser",
+     "title": "Executive Vice President and Chief Investment Officer",
+     "sources": [
+      "baseline",
+      "A",
+      "B"
+     ],
+     "email": "jwigser@dlcmgmt.com",
+     "email_status": "verified",
+     "email_source": "baseline",
+     "linkedin": "https://www.linkedin.com/in/jonathan-wigser-715a4",
+     "flag": null,
+     "new_vs_baseline": false
+    },
+    {
+     "name": "Adam Ifshin",
+     "title": "Chief Executive Officer (and Founder)",
+     "sources": [
+      "baseline",
+      "A",
+      "B",
+      "C"
+     ],
+     "email": "aifshin@dlcmgmt.com",
+     "email_status": "verified",
+     "email_source": "baseline",
+     "linkedin": "https://www.linkedin.com/in/adamifshin",
+     "flag": null,
+     "new_vs_baseline": false
+    },
+    {
+     "name": "Basil Donnelly NY",
+     "title": "Executive Vice President, Chief Financial, Legal, and Business Intelligence Officer",
+     "sources": [
+      "baseline",
+      "A",
+      "B"
+     ],
+     "email": "bdonnelly@dlcmgmt.com",
+     "email_status": "verified",
+     "email_source": "baseline",
+     "linkedin": "https://www.linkedin.com/in/basil-donnelly-ny-581407142",
+     "flag": null,
+     "new_vs_baseline": true
+    },
+    {
+     "name": "Christopher Ressa",
+     "title": "Executive Vice President and Chief Operating Officer",
+     "sources": [
+      "A",
+      "B"
+     ],
+     "email": "cressa@dlcmgmt.com",
+     "email_status": "verified",
+     "email_source": "findymail",
+     "linkedin": "https://www.linkedin.com/in/christopher-ressa-a35b8a82",
+     "flag": null,
+     "new_vs_baseline": true
+    }
+   ],
+   "excluded": [
+    {
+     "name": "Danielle Pereira",
+     "title": "Executive Assistant, Executive Vice President & COO, DLC Management",
+     "reason": "title_noise",
+     "note": "Executive Assistant",
+     "sources": [
+      "A"
+     ]
+    },
+    {
+     "name": "Daniel Taub",
+     "title": "Chief Operating Officer",
+     "reason": "not_current",
+     "note": "A says COO; firm site names Ressa EVP & COO",
+     "sources": [
+      "A"
+     ]
+    },
+    {
+     "name": "Anya Wolf",
+     "title": "Managing Director, Portfolio Management",
+     "reason": "not_exec_title",
+     "note": "Managing Director",
+     "sources": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "name": "Sabrina Dees",
+     "title": "Owner",
+     "reason": "different_company",
+     "note": "bare \"Owner\"",
+     "sources": [
+      "A"
+     ]
+    },
+    {
+     "name": "EJ Trundle",
+     "title": "Managing Director, Investments",
+     "reason": "not_exec_title",
+     "note": "Managing Director",
+     "sources": [
+      "B"
+     ]
+    }
+   ],
+   "vps_count": 24,
+   "people_merged": 43
+  },
+  {
+   "domain": "newportpacific.com",
+   "record_id": "00a848fc-6fde-4cde-8e3e-2988302e328b",
+   "employee_range": "51-250",
+   "executives_before_baseline_l4": 2,
+   "executives": [
+    {
+     "name": "Mike Sullivan",
+     "title": "CEO and Principal, Newport Pacific Capital",
+     "sources": [
+      "baseline",
+      "A",
+      "B",
+      "C"
+     ],
+     "email": "mike@newportpacific.com",
+     "email_status": "verified",
+     "email_source": "findymail",
+     "linkedin": "https://www.linkedin.com/in/mike-sullivan-05040213",
+     "flag": null,
+     "new_vs_baseline": false
+    },
+    {
+     "name": "Jon B Patton",
+     "title": "President, Partner",
+     "sources": [
+      "baseline",
+      "A"
+     ],
+     "email": "jonathan@newportpacific.com",
+     "email_status": "verified",
+     "email_source": "findymail",
+     "linkedin": "https://www.linkedin.com/in/pnpinc",
+     "flag": null,
+     "new_vs_baseline": false
+    },
+    {
+     "name": "Clarke Fairbrother",
+     "title": "President and Principal, Newport Pacific Capital",
+     "sources": [
+      "B",
+      "C"
+     ],
+     "email": "clarkef@newportpacific.com",
+     "email_status": "verified",
+     "email_source": "findymail",
+     "linkedin": null,
+     "flag": null,
+     "new_vs_baseline": true
+    },
+    {
+     "name": "Jeff James",
+     "title": "Chief Financial Officer",
+     "sources": [
+      "B"
+     ],
+     "email": "jeff.james@newportpacific.com",
+     "email_status": "verified",
+     "email_source": "findymail",
+     "linkedin": null,
+     "flag": null,
+     "new_vs_baseline": true
+    },
+    {
+     "name": "Steve Binder",
+     "title": "CFO, Newport Pacific Capital",
+     "sources": [
+      "B"
+     ],
+     "email": "steveb@newportpacific.com",
+     "email_status": "verified",
+     "email_source": "findymail",
+     "linkedin": null,
+     "flag": null,
+     "new_vs_baseline": true
+    }
+   ],
+   "excluded": [
+    {
+     "name": "Neil Barth",
+     "title": "Owner, Newport Pacific Medical Associates",
+     "reason": "different_company",
+     "note": "Newport Pacific Medical Associates",
+     "sources": [
+      "A"
+     ]
+    },
+    {
+     "name": "Shawn Malone",
+     "title": "Vice President of Cirus Development / CEO and Principal of Cirus Development",
+     "reason": "different_company",
+     "note": "CEO of Cirus Development (affiliate)",
+     "sources": [
+      "B"
+     ]
+    }
+   ],
+   "vps_count": 4,
+   "people_merged": 22
+  },
+  {
+   "domain": "carrfour.org",
+   "record_id": "1ccab1eb-6473-487a-b328-37275e254616",
+   "employee_range": "51-250",
+   "executives_before_baseline_l4": 2,
+   "executives": [
+    {
+     "name": "Stephanie Berman Eisenberg",
+     "title": "President & CEO",
+     "sources": [
+      "baseline",
+      "A",
+      "C",
+      "B"
+     ],
+     "email": "sberman@carrfour.org",
+     "email_status": "verified",
+     "email_source": "baseline",
+     "linkedin": "https://www.linkedin.com/in/stephanie-berman-eisenberg",
+     "flag": null,
+     "new_vs_baseline": false
+    }
+   ],
+   "excluded": [
+    {
+     "name": "Stephen Danner",
+     "title": "Board Chair",
+     "reason": "board_or_advisor",
+     "note": "Board Chair",
+     "sources": [
+      "C"
+     ]
+    },
+    {
+     "name": "Jose Vila",
+     "title": "Vice Chair",
+     "reason": "board_or_advisor",
+     "note": "Vice Chair",
+     "sources": [
+      "C"
+     ]
+    },
+    {
+     "name": "Carol Fine",
+     "title": "Secretary",
+     "reason": "board_or_advisor",
+     "note": "Board Secretary",
+     "sources": [
+      "C"
+     ]
+    },
+    {
+     "name": "Caetano Lopes",
+     "title": "Treasurer",
+     "reason": "board_or_advisor",
+     "note": "Board Treasurer",
+     "sources": [
+      "C"
+     ]
+    }
+   ],
+   "vps_count": 6,
+   "people_merged": 30
+  },
+  {
+   "domain": "koelbelco.com",
+   "record_id": "1f2559af-83c2-4df2-94f7-fb8c69e7760c",
+   "employee_range": "11-50",
+   "executives_before_baseline_l4": 3,
+   "executives": [
+    {
+     "name": "Carl Koelbel",
+     "title": "President/CEO",
+     "sources": [
+      "baseline",
+      "A",
+      "B"
+     ],
+     "email": "ckoelbel@koelbelco.com",
+     "email_status": "catch_all",
+     "email_source": "baseline",
+     "linkedin": "https://www.linkedin.com/in/carl-koelbel-6a91885",
+     "flag": null,
+     "new_vs_baseline": false
+    },
+    {
+     "name": "Walter A Koelbel Jr",
+     "title": "Vice President of Commercial Real Estate",
+     "sources": [
+      "baseline",
+      "A",
+      "B"
+     ],
+     "email": "wkoelbel@koelbelco.com",
+     "email_status": "verified",
+     "email_source": "findymail",
+     "linkedin": "https://www.linkedin.com/in/walter-a-koelbel-jr-b030541a",
+     "flag": null,
+     "new_vs_baseline": false
+    },
+    {
+     "name": "Thomas Whyte",
+     "title": "Chief Financial Officer",
+     "sources": [
+      "A",
+      "B",
+      "C"
+     ],
+     "email": "twhyte@koelbelco.com",
+     "email_status": "verified",
+     "email_source": "A_actor",
+     "linkedin": "https://www.linkedin.com/in/thomas-whyte-a8a75915",
+     "flag": null,
+     "new_vs_baseline": true
+    }
+   ],
+   "excluded": [
+    {
+     "name": "Robert Koelbel",
+     "title": "President / Owner",
+     "reason": "not_current",
+     "note": "absent from site; Carl is President/CEO",
+     "sources": [
+      "baseline",
+      "A"
+     ]
+    },
+    {
+     "name": "Buz Koelbel",
+     "title": "In Memoriam (deceased founder, no active title)",
+     "reason": "not_current",
+     "note": "deceased founder",
+     "sources": [
+      "B"
+     ]
+    }
+   ],
+   "vps_count": 10,
+   "people_merged": 32
+  },
+  {
+   "domain": "specializedpropertymanagementdallas.com",
+   "record_id": "25a6cc8b-a33d-43cd-b253-d6f7ca116644",
+   "employee_range": "11-50",
+   "executives_before_baseline_l4": 3,
+   "executives": [
+    {
+     "name": "Charles Thompson",
+     "title": "Chief Executive Officer",
+     "sources": [
+      "baseline",
+      "A",
+      "B",
+      "C"
+     ],
+     "email": "cthompson@specialized247.com",
+     "email_status": "verified",
+     "email_source": "A_actor",
+     "linkedin": "https://www.linkedin.com/in/charlesthompson69",
+     "flag": null,
+     "new_vs_baseline": false,
+     "email_note": "off-domain (specialized247.com)"
+    },
+    {
+     "name": "Rodd Schifferdecker",
+     "title": "President",
+     "sources": [
+      "baseline",
+      "A",
+      "B",
+      "C"
+     ],
+     "email": "rodd@specialized247.com",
+     "email_status": "verified",
+     "email_source": "A_actor",
+     "linkedin": "https://www.linkedin.com/in/rodd-schifferdecker-bba73815",
+     "flag": null,
+     "new_vs_baseline": false,
+     "email_note": "off-domain (specialized247.com)"
+    },
+    {
+     "name": "Ari Lund",
+     "title": "Chief Operations Officer",
+     "sources": [
+      "baseline",
+      "A",
+      "B",
+      "C"
+     ],
+     "email": "ari@specialized247.com",
+     "email_status": "verified",
+     "email_source": "A_actor",
+     "linkedin": "https://www.linkedin.com/in/ari-lund-1718a5147",
+     "flag": null,
+     "new_vs_baseline": false,
+     "email_note": "off-domain (specialized247.com)"
+    },
+    {
+     "name": "Shane Faller",
+     "title": "Chief Financial Officer",
+     "sources": [
+      "A",
+      "B"
+     ],
+     "email": "shane@specialized247.com",
+     "email_status": "verified",
+     "email_source": "A_actor",
+     "linkedin": "https://www.linkedin.com/in/shanefaller",
+     "flag": null,
+     "new_vs_baseline": true,
+     "email_note": "off-domain (specialized247.com)"
+    }
+   ],
+   "excluded": [],
+   "vps_count": 2,
+   "people_merged": 35
+  },
+  {
+   "domain": "porticopm.com",
+   "record_id": "0168202b-6c7c-40c8-bac7-c30beabc3cd7",
+   "employee_range": "51-250",
+   "executives_before_baseline_l4": 2,
+   "executives": [
+    {
+     "name": "Clint Thomas",
+     "title": "Principal, Regional Vice President, Asset Management ",
+     "sources": [
+      "baseline",
+      "A"
+     ],
+     "email": "cthomas@porticopm.com",
+     "email_status": "verified",
+     "email_source": "baseline",
+     "linkedin": "https://www.linkedin.com/in/clint-thomas-1a2a2564",
+     "flag": null,
+     "new_vs_baseline": false
+    },
+    {
+     "name": "Darren Williams",
+     "title": "PRESIDENT",
+     "sources": [
+      "baseline",
+      "A",
+      "B",
+      "C"
+     ],
+     "email": "dwilliams@porticopm.com",
+     "email_status": "verified",
+     "email_source": "baseline",
+     "linkedin": "https://www.linkedin.com/in/darren-williams-7b76ba12",
+     "flag": null,
+     "new_vs_baseline": false
+    },
+    {
+     "name": "Matthew Ozee",
+     "title": "PARTNER",
+     "sources": [
+      "A",
+      "B"
+     ],
+     "email": "matthew@porticopm.com",
+     "email_status": "verified",
+     "email_source": "findymail",
+     "linkedin": null,
+     "flag": null,
+     "new_vs_baseline": true
+    },
+    {
+     "name": "Susan L Hyland",
+     "title": "Designated Broker (AZ license BR006860000)",
+     "sources": [
+      "C"
+     ],
+     "email": null,
+     "email_status": "not_found",
+     "email_source": null,
+     "linkedin": null,
+     "flag": "record_only",
+     "new_vs_baseline": true,
+     "email_note": "finder:not_found"
+    }
+   ],
+   "excluded": [
+    {
+     "name": "Fuma Atachi",
+     "title": "Chief Executive Officer at Portico PM",
+     "reason": "not_current",
+     "note": "A-only \"CEO\"; absent from site, founder is President",
+     "sources": [
+      "A"
+     ]
+    }
+   ],
+   "vps_count": 9,
+   "people_merged": 30
+  },
+  {
+   "domain": "reeapartments.com",
+   "record_id": "0945a071-371b-41d5-8a09-cf708493dc3b",
+   "employee_range": "51-250",
+   "executives_before_baseline_l4": 3,
+   "executives": [
+    {
+     "name": "Adam Kent",
+     "title": "Principal",
+     "sources": [
+      "baseline",
+      "A"
+     ],
+     "email": null,
+     "email_status": "not_found",
+     "email_source": null,
+     "linkedin": "https://www.linkedin.com/in/adam-kent-95714550",
+     "flag": null,
+     "new_vs_baseline": false,
+     "email_note": "finder:not_found"
+    },
+    {
+     "name": "Bill Bisanz",
+     "title": "Chief Executive Officer",
+     "sources": [
+      "baseline",
+      "A",
+      "B",
+      "C"
+     ],
+     "email": "bill@reeapartments.com",
+     "email_status": "verified",
+     "email_source": "baseline",
+     "linkedin": "https://www.linkedin.com/in/bill-bisanz-358608",
+     "flag": null,
+     "new_vs_baseline": false
+    },
+    {
+     "name": "terry troy",
+     "title": "Chairman & Co-Founder",
+     "sources": [
+      "A",
+      "B",
+      "C"
+     ],
+     "email": "terry@reeapartments.com",
+     "email_status": "verified",
+     "email_source": "findymail",
+     "linkedin": "https://www.linkedin.com/in/terry-troy-2a03372b",
+     "flag": null,
+     "new_vs_baseline": true
+    },
+    {
+     "name": "Pete Busse",
+     "title": "Chief Financial Officer",
+     "sources": [
+      "A",
+      "B"
+     ],
+     "email": "pbusse@reeapartments.com",
+     "email_status": "verified",
+     "email_source": "A_actor",
+     "linkedin": "https://www.linkedin.com/in/petebusse",
+     "flag": null,
+     "new_vs_baseline": true
+    },
+    {
+     "name": "Robert S. Bisanz",
+     "title": "Board Member & Co-Founder",
+     "sources": [
+      "B",
+      "C"
+     ],
+     "email": null,
+     "email_status": "not_found",
+     "email_source": null,
+     "linkedin": null,
+     "flag": null,
+     "new_vs_baseline": true,
+     "email_note": "finder:not_found"
+    }
+   ],
+   "excluded": [
+    {
+     "name": "Eric Omdahl",
+     "title": "Development Partner",
+     "reason": "not_exec_title",
+     "note": "Development Partner",
+     "sources": [
+      "baseline",
+      "A"
+     ]
+    },
+    {
+     "name": "Nick kelly",
+     "title": "Owner at Real estate Equities",
+     "reason": "different_company",
+     "note": "Owner at \"Real estate Equities\"; not on site",
+     "sources": [
+      "A"
+     ]
+    },
+    {
+     "name": "Bond Alexis",
+     "title": "CEO at Real Estate Entities",
+     "reason": "different_company",
+     "note": "CEO at Real Estate Entities",
+     "sources": [
+      "A"
+     ]
+    },
+    {
+     "name": "Patrick Ostrom",
+     "title": "Managing Development Partner",
+     "reason": "not_exec_title",
+     "note": "Managing Development Partner",
+     "sources": [
+      "A",
+      "B"
+     ]
+    }
+   ],
+   "vps_count": 4,
+   "people_merged": 31
+  },
+  {
+   "domain": "surforsound.com",
+   "record_id": "08ed539b-a691-4033-b01f-525acf2d020e",
+   "employee_range": "11-50",
+   "executives_before_baseline_l4": 1,
+   "executives": [
+    {
+     "name": "Annah Petty",
+     "title": "Co-Owner",
+     "sources": [
+      "baseline",
+      "A"
+     ],
+     "email": "annah@surforsound.com",
+     "email_status": "verified",
+     "email_source": "baseline",
+     "linkedin": "https://www.linkedin.com/in/annah-petty-886bb490",
+     "flag": null,
+     "new_vs_baseline": false
+    },
+    {
+     "name": "Dale Petty",
+     "title": "Owner",
+     "sources": [
+      "B",
+      "C"
+     ],
+     "email": null,
+     "email_status": "not_found",
+     "email_source": null,
+     "linkedin": null,
+     "flag": null,
+     "new_vs_baseline": true,
+     "email_note": "finder:not_found"
+    },
+    {
+     "name": "Melvin Stone",
+     "title": "President and CFO",
+     "sources": [
+      "B",
+      "C"
+     ],
+     "email": null,
+     "email_status": "not_found",
+     "email_source": null,
+     "linkedin": null,
+     "flag": null,
+     "new_vs_baseline": true,
+     "email_note": "finder:not_found"
+    }
+   ],
+   "excluded": [],
+   "vps_count": 4,
+   "people_merged": 20
+  },
+  {
+   "domain": "lbpm.com",
+   "record_id": "0d51b941-9c24-48cb-912b-b189805adbf8",
+   "employee_range": "51-250",
+   "executives_before_baseline_l4": 3,
+   "executives": [
+    {
+     "name": "Brandon Stein",
+     "title": "President",
+     "sources": [
+      "baseline",
+      "A",
+      "B",
+      "C"
+     ],
+     "email": "bstein@lbpm.com",
+     "email_status": "verified",
+     "email_source": "baseline",
+     "linkedin": "https://www.linkedin.com/in/brandon-stein-5885604",
+     "flag": null,
+     "new_vs_baseline": false
+    },
+    {
+     "name": "Gregg Bernstein",
+     "title": "Co-founder, Apartments & Rental Homes",
+     "sources": [
+      "baseline",
+      "A",
+      "B",
+      "C"
+     ],
+     "email": "gbernstein@lbpm.com",
+     "email_status": "verified",
+     "email_source": "baseline",
+     "linkedin": "https://www.linkedin.com/in/gregg-bernstein-64529715",
+     "flag": null,
+     "new_vs_baseline": false
+    },
+    {
+     "name": "Brian Theobald, CCAM",
+     "title": "Chief Operating Officer",
+     "sources": [
+      "B",
+      "C"
+     ],
+     "email": "btheobald@lbpm.com",
+     "email_status": "verified",
+     "email_source": "findymail",
+     "linkedin": null,
+     "flag": null,
+     "new_vs_baseline": true
+    },
+    {
+     "name": "Greg De Rubeis",
+     "title": "Executive Vice President, Commercial Real Estate",
+     "sources": [
+      "B",
+      "C"
+     ],
+     "email": "greg@lbpm.com",
+     "email_status": "verified",
+     "email_source": "findymail",
+     "linkedin": null,
+     "flag": null,
+     "new_vs_baseline": true
+    },
+    {
+     "name": "Robert Lopata",
+     "title": "Co-founder",
+     "sources": [
+      "B",
+      "C"
+     ],
+     "email": "robertlopata@lbpm.com",
+     "email_status": "verified",
+     "email_source": "findymail",
+     "linkedin": null,
+     "flag": null,
+     "new_vs_baseline": true
+    }
+   ],
+   "excluded": [
+    {
+     "name": "Maria Polizzano Whitford",
+     "title": "Board Member",
+     "reason": "board_or_advisor",
+     "note": "Board Member",
+     "sources": [
+      "baseline"
+     ]
+    },
+    {
+     "name": "Angelica Chacana",
+     "title": "Director at L B Property Management",
+     "reason": "not_exec_title",
+     "note": "Director",
+     "sources": [
+      "A"
+     ]
+    },
+    {
+     "name": "Tom Furse",
+     "title": "Director Lighthouse Baptist Press Ministry",
+     "reason": "different_company",
+     "note": "Lighthouse Baptist Press Ministry",
+     "sources": [
+      "A"
+     ]
+    }
+   ],
+   "vps_count": 3,
+   "people_merged": 25
+  },
+  {
+   "domain": "houst.com",
+   "record_id": "14e9b088-e1c3-4b95-b5a3-d99f2333d6ac",
+   "employee_range": "51-250",
+   "executives_before_baseline_l4": 1,
+   "executives": [
+    {
+     "name": "James Jenkins-Yates",
+     "title": "Founder & CEO",
+     "sources": [
+      "A",
+      "C",
+      "B"
+     ],
+     "email": "james@houst.com",
+     "email_status": "verified",
+     "email_source": "A_actor",
+     "linkedin": "https://www.linkedin.com/in/jamesjenkinsyates",
+     "flag": null,
+     "new_vs_baseline": true
+    },
+    {
+     "name": "Daniel",
+     "title": "Co-founder, COO (Chief Operating Officer)",
+     "sources": [
+      "B"
+     ],
+     "email": null,
+     "email_status": "not_found",
+     "email_source": null,
+     "linkedin": null,
+     "flag": null,
+     "new_vs_baseline": true,
+     "email_note": "single name, unsearchable"
+    },
+    {
+     "name": "Tom",
+     "title": "Co-founder, Head of Growth",
+     "sources": [
+      "B"
+     ],
+     "email": null,
+     "email_status": "not_found",
+     "email_source": null,
+     "linkedin": null,
+     "flag": null,
+     "new_vs_baseline": true,
+     "email_note": "single name, unsearchable"
+    }
+   ],
+   "excluded": [
+    {
+     "name": "Alex Manville-Hales",
+     "title": "Operating Partner",
+     "reason": "franchise_owner",
+     "note": "Operating Partner",
+     "sources": [
+      "baseline",
+      "A"
+     ]
+    },
+    {
+     "name": "Marguerite G",
+     "title": "People and Talent Partner ",
+     "reason": "title_noise",
+     "note": "People and Talent Partner",
+     "sources": [
+      "baseline",
+      "A"
+     ]
+    },
+    {
+     "name": "Mignon S",
+     "title": "Partner Success Manager",
+     "reason": "title_noise",
+     "note": "Partner Success Manager",
+     "sources": [
+      "baseline",
+      "A"
+     ]
+    },
+    {
+     "name": "Harry Rothwell",
+     "title": "Houst Operating Partner l Oxford",
+     "reason": "franchise_owner",
+     "note": "Operating Partner, Oxford",
+     "sources": [
+      "A"
+     ]
+    },
+    {
+     "name": "Robert James",
+     "title": "Houst Partner",
+     "reason": "franchise_owner",
+     "note": "Houst Partner",
+     "sources": [
+      "A"
+     ]
+    },
+    {
+     "name": "Mark Dodds (PIEMA)",
+     "title": "Operating Partner",
+     "reason": "franchise_owner",
+     "note": "Operating Partner",
+     "sources": [
+      "A"
+     ]
+    },
+    {
+     "name": "Mathew O'Connell",
+     "title": "Operating Partner - Ireland",
+     "reason": "franchise_owner",
+     "note": "Operating Partner - Ireland",
+     "sources": [
+      "A"
+     ]
+    },
+    {
+     "name": "Alex Taylor",
+     "title": "Partner",
+     "reason": "franchise_owner",
+     "note": "Partner",
+     "sources": [
+      "A"
+     ]
+    },
+    {
+     "name": "Tejas Bhatt",
+     "title": "Regional Partner",
+     "reason": "franchise_owner",
+     "note": "Regional Partner",
+     "sources": [
+      "A"
+     ]
+    },
+    {
+     "name": "Omar Sharif",
+     "title": "Regional Partner",
+     "reason": "franchise_owner",
+     "note": "Regional Partner",
+     "sources": [
+      "A"
+     ]
+    },
+    {
+     "name": "Christopher Hellawell",
+     "title": "Director (per secondary aggregator, appointed 2026-07-21, unconfirmed against primary Companies House page)",
+     "reason": "board_or_advisor",
+     "note": "UK company director, unconfirmed",
+     "sources": [
+      "C"
+     ]
+    }
+   ],
+   "vps_count": 0,
+   "people_merged": 35
+  },
+  {
+   "domain": "buildinggroup.com",
+   "record_id": "1fc2994f-7872-49ec-a439-e09f03d42877",
+   "employee_range": "11-50",
+   "executives_before_baseline_l4": 3,
+   "executives": [
+    {
+     "name": "Zachary Pollack",
+     "title": "Chief Executive Officer",
+     "sources": [
+      "baseline",
+      "A",
+      "B",
+      "C"
+     ],
+     "email": "zac@buildinggroup.com",
+     "email_status": "verified",
+     "email_source": "baseline",
+     "linkedin": "https://www.linkedin.com/in/zachary-pollack-70568631",
+     "flag": null,
+     "new_vs_baseline": false
+    },
+    {
+     "name": "Jim Stoller",
+     "title": "President / CEO",
+     "sources": [
+      "baseline",
+      "A",
+      "C"
+     ],
+     "email": "jim@buildinggroup.com",
+     "email_status": "verified",
+     "email_source": "baseline",
+     "linkedin": "https://www.linkedin.com/in/jim-stoller-25358a3",
+     "flag": "record_conflict",
+     "new_vs_baseline": false
+    },
+    {
+     "name": "Jesse Harris",
+     "title": "President",
+     "sources": [
+      "baseline",
+      "A"
+     ],
+     "email": null,
+     "email_status": "not_found",
+     "email_source": null,
+     "linkedin": "https://www.linkedin.com/in/jesse-harris-38958b83",
+     "flag": null,
+     "new_vs_baseline": false,
+     "email_note": "finder:not_found"
+    },
+    {
+     "name": "Steven Guzy",
+     "title": "Chief Financial Officer",
+     "sources": [
+      "A",
+      "B"
+     ],
+     "email": "steve@buildinggroup.com",
+     "email_status": "verified",
+     "email_source": "findymail",
+     "linkedin": "https://www.linkedin.com/in/steven-guzy-19489b98",
+     "flag": null,
+     "new_vs_baseline": true
+    }
+   ],
+   "excluded": [],
+   "vps_count": 7,
+   "people_merged": 23
+  },
+  {
+   "domain": "paradisemanagement.net",
+   "record_id": "102fb5fe-beed-4eb3-920f-02f8f3610e4c",
+   "employee_range": "11-50",
+   "executives_before_baseline_l4": 1,
+   "executives": [
+    {
+     "name": "Bruce Panczner",
+     "title": "Founder",
+     "sources": [
+      "baseline",
+      "A",
+      "B",
+      "C"
+     ],
+     "email": "bpanczner@paradisemanagement.net",
+     "email_status": "verified",
+     "email_source": "baseline",
+     "linkedin": "https://www.linkedin.com/in/bruce-panczner-2849aba",
+     "flag": null,
+     "new_vs_baseline": false
+    },
+    {
+     "name": "Melissa Zaleski",
+     "title": "Vice President Operations",
+     "sources": [
+      "baseline",
+      "A",
+      "C"
+     ],
+     "email": "mgatto@paradisemanagement.net",
+     "email_status": "verified",
+     "email_source": "baseline",
+     "linkedin": "https://www.linkedin.com/in/melissa-zaleski-06535088",
+     "flag": null,
+     "new_vs_baseline": true
+    },
+    {
+     "name": "Jeff Franz",
+     "title": "Founder",
+     "sources": [
+      "B",
+      "C"
+     ],
+     "email": "jfranz@paradisemanagement.net",
+     "email_status": "verified",
+     "email_source": "findymail",
+     "linkedin": null,
+     "flag": null,
+     "new_vs_baseline": true
+    }
+   ],
+   "excluded": [],
+   "vps_count": 0,
+   "people_merged": 11
+  }
+ ],
+ "totals": {
+  "people_merged": 679,
+  "executives_before": 53,
+  "executives_after": 87,
+  "executives_after_working_email": 69,
+  "new_executives": 45,
+  "new_executives_working_email": 31,
+  "vps": 144,
+  "new_exec_by_source": {
+   "A": 21,
+   "B": 31,
+   "C": 23
+  },
+  "new_exec_by_source_combo": {
+   "A+B+C": 5,
+   "B+C": 10,
+   "A+B": 7,
+   "B": 8,
+   "C": 6,
+   "A": 7,
+   "A+C+B": 1,
+   "A+C": 1
+  },
+  "excluded_reasons": {
+   "title_noise": 8,
+   "franchise_owner": 18,
+   "not_exec_title": 7,
+   "different_company": 17,
+   "side_business": 3,
+   "not_current": 5,
+   "board_or_advisor": 7
+  }
+ },
+ "spend": {
+  "findymail_finds": 26,
+  "findymail_usd": 0.4316,
+  "prospeo_usd": 0.0,
+  "anymailfinder_usd": 0.0,
+  "vulnv_checks": 39,
+  "vulnv_usd": 0.078,
+  "total_usd": 0.5096,
+  "note": "unit-cost basis from tools/finder/config.json (pay-on-found finds; vulnv $0.002/check incl. 3-check catch-all control on specialized247.com). Apify run.usageTotalUsd reported only $0.0001 for the verify run (compute, not the per-result charge). On the 16 Findymail misses Prospeo refused (credits exhausted) and Anymailfinder tried and found none: no spend at either."
+ }
+}
