@@ -1,0 +1,17 @@
+{
+  "name": "Excel Residential Services",
+  "domain": "excelresidential.com",
+  "location": "Los Angeles / statewide California",
+  "listing_model": "apartment-community",
+  "feed_url": "https://excelresidential.com/property/",
+  "platform": "Own WordPress property directory (per-community pages); communities syndicated individually to Zillow /apartments/, Apartments.com, Rent.com, ForRent.com, WestsideRentals",
+  "live_listings": null,
+  "zillow_checked": 1,
+  "zillow_matched": 1,
+  "dom_listed_date": {"median": null, "max": null, "n_30plus": 0, "n_60plus": 0, "n_90plus": 0},
+  "oldest": {"address": "", "days_listed_date": null, "listed_for_rent_date": "", "days_counter": null,
+             "zillow_url": "", "still_live_on_feed": null, "attribution": "", "price_cuts_or_specials": "Westside Rentals and Rent.com both show a currently-live move-in special at one community (see notes)."},
+  "verdict": "LISTINGS BUT NO DAYS",
+  "notes": "Excel Residential Services (per https://excelresidential.com/, fetched 2026-10-05) is a conventional multifamily property manager overseeing ~200 properties / 17,000+ units across California, founded 2001 - this is unambiguously apartment-community, not per-address. Their own 'Properties Archive' (https://excelresidential.com/property/) lists named communities including 900 Vermont, Studio Pointe (Wilton), Woodglen Apts., The Meadows/Pompeii, The Crest Apartments, Sunrise Apts., Barton Ave. Development, Sonoma Apt, Santa Fe Apts., and San Marino. Spot-checked one community, Woodglen Apartment Homes (1800 E Aroma Dr, West Covina, CA - 134 units, built 1979): confirmed on Zillow's building-level page (https://www.zillow.com/apartments/west-covina-ca/woodglen-apartment-homes/5XjPWw/, checked 2026-10-05) with 2 units currently available, showing unit/sqft/available-date/rent columns but NO price-history or 'days on Zillow' counter (as expected for apartment-building Zillow pages per the brief's method). Apartments.com and Westsiderentals.com listings for the same community likewise show only move-in dates ('Now', 'Feb 28', 'May 28'), no day-count field. Rent.com's listing for this community currently shows an active special: '$999 Move You In' (fetched 2026-10-05). Per method step 4 (apartment-community: do not crawl, just record), did not attempt per-unit day-count checks on the other ~199 communities.",
+  "unknowns": "No per-unit 'days on market' or 'listed date' counter was found on any aggregator for this firm's listings (unlike Alliance Management, where Rentler showed one) - cannot say whether any unit has sat vacant 30+/60+/90+ days. Note one source, ForRent.com, returned what appears to be stale cached availability dates from April/May 2025 for the Woodglen community (published timestamp 2025-04-27) rather than current Oct 2026 data - flagged per the 'older than 2024' rule, though this is a caching/indexing artifact on the aggregator's side, not evidence about the actual property. Did not check the other ~199 communities in the portfolio for any per-unit date data; a different community could have a Rentler-style counter that Woodglen does not. Total live unit count across the portfolio is unknown (not aggregated anywhere public that was found)."
+}

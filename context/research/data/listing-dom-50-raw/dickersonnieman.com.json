@@ -1,0 +1,17 @@
+{
+  "name": "Pioneer Property Management, a division of Dickerson & Nieman Realtors",
+  "domain": "dickersonnieman.com",
+  "location": "Greater Rockford, IL region (Rockford, Loves Park, Machesney Park, Rockton, Roscoe, Belvidere, Poplar Grove, Cherry Valley)",
+  "listing_model": "per-address",
+  "feed_url": "https://pioneerpropertymanagement.managebuilding.com/Resident/public/rentals/89149",
+  "platform": "Buildium (managebuilding.com) -- client-rendered SPA, not curl-readable; fetched live via Exa (JS-rendered)",
+  "live_listings": 13,
+  "zillow_checked": 11,
+  "zillow_matched": 0,
+  "dom_listed_date": {"median": null, "max": null, "n_30plus": 0, "n_60plus": 0, "n_90plus": 0},
+  "oldest": {"address": "", "days_listed_date": null, "listed_for_rent_date": "", "days_counter": null,
+             "zillow_url": "", "still_live_on_feed": null, "attribution": "", "price_cuts_or_specials": ""},
+  "verdict": "LISTINGS BUT NO DAYS",
+  "notes": "Confirmed firm identity: ppm.dickersonnieman.com and pioneerpropertymanagement.managebuilding.com both describe Pioneer Property Management as a division of Dickerson & Nieman Realtors, Rockford IL (815-708-8837). NOTE: an AppFolio subdomain probe found 'pioneerpm.appfolio.com/listings' returning 200 with 47 live listings, but all addresses were in metro Denver, CO -- a different, unrelated 'Pioneer Property Management' -- excluded as a false match. The correct feed is Buildium at pioneerpropertymanagement.managebuilding.com/Resident/public/rentals/89149, a client-rendered SPA (curl only returns an empty shell; fetched live content via Exa's JS-rendering). 13 live listings found, all per-address (single-family/duplex/condo), each showing a future 'available <month day>' date (earliest Jan 23, latest Apr 1 -- consistent with next-year 2027 since today is 2026-10-05 and the list is sorted ascending). Checked 11 of the 13 addresses on Zillow (skipped the two with ambiguous unit syntax 'Roy's Ridge (T) - 1'/'- 1' that don't map cleanly to a Zillow URL pattern). Result: 0 of 11 resolved to a rental listing with price history / 'days on Zillow' counter -- every address came back either as an 'Off market' sale-style page, a plain Zestimate page with a 'Listed by' REALTOR sale agent (2315 Green St, 303 Forest Ave -- both show a Dickerson & Nieman or other brokerage SALE listing history, not a rental), or 'Price Unknown' with no data at all (4809 Javelin Dr). This strongly suggests Pioneer Property Management's Rockford-market rentals are not syndicated to Zillow Rentals, so Zillow-based days-on-market cannot be measured for this firm at all.",
+  "unknowns": "No days-on-market data obtainable via Zillow for any of this firm's listings (0/11 matched; the market/firm appears not to syndicate rentals to Zillow). Could not determine true listing age via any other public source within budget (Buildium's own public listing page shows only beds/baths/rent/available-date, not a 'listed on' date). Did not check the 2 remaining listings with ambiguous Roy's Ridge unit addressing. Cannot state whether any listing has been live 30+/60+/90+ days -- this is a hard gap, not a zero finding."
+}

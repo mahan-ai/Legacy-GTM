@@ -1,0 +1,17 @@
+{
+  "name": "Carlo Inc",
+  "domain": "carloinc.net",
+  "location": "San Fernando Valley, CA (Northridge, Tarzana, Sherman Oaks, North Hollywood, Lake Balboa, Studio City, Van Nuys, Reseda, Chatsworth, Encino, Toluca Lake, Valley Village, West Toluca Lake)",
+  "listing_model": "apartment-community",
+  "feed_url": "https://www.carloinc.net/our-communities (corporate site, G5 marketing platform - no per-unit feed); aggregated at https://www.apartments.com/pmc/carlo-inc/l1td54f/",
+  "platform": "G5 DXM corporate site + individual community microsites (e.g. villagioapartmentliving.com, pavillionapartmentliving.com, parkviewapartmentliving.com, vistapointe2apartmentliving.com, newporterapartmentliving.com); no AppFolio/Buildium/ShowMojo feed found (checked carloinc/carlo/carlopropertymanagement/carlopm.appfolio.com - none resolved to a real Carlo feed)",
+  "live_listings": null,
+  "zillow_checked": 0,
+  "zillow_matched": 0,
+  "dom_listed_date": {"median": null, "max": null, "n_30plus": 0, "n_60plus": 0, "n_90plus": 0},
+  "oldest": {"address": "", "days_listed_date": null, "listed_for_rent_date": "", "days_counter": null,
+             "zillow_url": "", "still_live_on_feed": null, "attribution": "", "price_cuts_or_specials": ""},
+  "verdict": "LISTINGS BUT NO DAYS",
+  "notes": "Carlo Inc is a 50+ year San Fernando Valley apartment owner-operator (per their own site), confirmed as apartment-community model, not per-address. Apartments.com's PMC aggregator page lists 13 communities / 739 units / 8 cities under Carlo Inc (caveat on that page: 'may not represent this company's complete portfolio'). Sample communities seen: The Diplomat (North Hollywood), The Windsor ($2,085, Sherman Oaks), The Villagio ($1,945-$2,395, Northridge), Vista Pointe II (North Hollywood), The Pavillion (Tarzana), The Parkview (Lake Balboa), The Newporter (Tarzana), The Victory, The Ritz, The Plaza. Checked one community's floor-plan page (villagioapartmentliving.com) and the PMC aggregator page directly for any per-unit 'available/listed' date - found only floor-plan-level pricing ranges and 'Call for Rent' placeholders, no per-unit posted date or days-on-market signal anywhere in the fetched markup. Per brief's rule for apartment-community firms, did not crawl further (no Zillow building-page price-history cross-check attempted - Zillow does not carry per-unit DOM for community listings per the method doc).",
+  "unknowns": "Whether individual community leasing sites (behind G5 front end) use a backend like RealPage/Entrata/Knock that *internally* tracks days-on-market was not verified - no admin/booking-engine access, and no per-unit availability date surfaced in the public floor-plan pages checked. True current total live-unit count is unknown (Apartments.com's 739-unit/13-community figure is third-party aggregated, not Carlo's own data, and explicitly caveated as possibly incomplete). Did not check all individual community sites (only 1 of ~13 floor-plan pages fetched) - remaining ~12 unchecked for any availability-date field."
+}

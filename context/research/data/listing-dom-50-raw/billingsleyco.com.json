@@ -1,0 +1,17 @@
+{
+  "name": "Billingsley Company",
+  "domain": "billingsleyco.com",
+  "location": "Dallas-Fort Worth, TX (multifamily division within a larger commercial/industrial developer)",
+  "listing_model": "apartment-community",
+  "feed_url": "https://www.billingsleyco.com/multifamily/",
+  "platform": "RealPage (confirmed via 'realpage' script references on 3 sampled community sites)",
+  "live_listings": null,
+  "zillow_checked": 0,
+  "zillow_matched": 0,
+  "dom_listed_date": {"median": null, "max": null, "n_30plus": 0, "n_60plus": 0, "n_90plus": 0},
+  "oldest": {"address": "", "days_listed_date": null, "listed_for_rent_date": "", "days_counter": null,
+             "zillow_url": "", "still_live_on_feed": null, "attribution": "", "price_cuts_or_specials": ""},
+  "verdict": "LISTINGS BUT NO DAYS",
+  "notes": "Billingsley Company is primarily a DFW commercial real estate developer (office, retail, industrial, land, master-planned communities) with a separate Multifamily division listed at https://www.billingsleyco.com/multifamily/ (checked 2026-10-05). That page links out to 12 distinct apartment-community websites, each its own domain, not a per-address feed: thebeaconapt.com / thebeaconapartments.com, augusthillsapts.com, morganhillapts.com, thechloeapartments.com, apartmentsatthesound.com, hartwoodapts.com, hastingsend.com, sagehillapts.com, thehudsonaustinranch.com, toapts.com, wallisandbaker.com, wyldersquare(apts).com. Sampled 3 of the 12 (augusthillsapts.com, thebeaconapartments.com, sagehillapts.com) via curl: all 3 load a RealPage-branded leasing widget. Per the brief's apartment-community rule, did not crawl further or attempt Zillow matching since these list at the building level (Zillow `/apartments/...` pages, no per-unit price history). Checked augusthillsapts.com's static homepage and floorplans HTML for any per-unit move-in/available date: found only generic UI labels ('Move-in Date' filter control), no actual per-unit dates or days-on-market data in the static markup -- the real availability grid is rendered client-side by the RealPage widget and wasn't crawled per the no-crawl rule for this model.",
+  "unknowns": "Did not check the other 9 of 12 community sites individually. Could not determine whether any per-unit listed/available date exists anywhere for this operator (the one sampled site's static HTML had no such data; a JS-rendered RealPage widget likely holds live availability but crawling it was out of scope for apartment-community per the brief). No days-on-market, no live-listing count, and no Zillow comparison possible for this firm given the model."
+}

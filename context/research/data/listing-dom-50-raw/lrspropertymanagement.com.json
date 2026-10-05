@@ -1,0 +1,25 @@
+{
+  "name": "LRS Realty & Management, Inc.",
+  "domain": "lrspropertymanagement.com",
+  "location": "Southern/Central California -- very wide footprint: LA, San Diego, Bakersfield, Tehachapi (HQ town), California City, Lancaster/Palmdale, Orange County, Inland Empire",
+  "listing_model": "per-address",
+  "feed_url": "https://lrsrm.appfolio.com/listings",
+  "platform": "AppFolio",
+  "live_listings": 101,
+  "zillow_checked": 12,
+  "zillow_matched": 7,
+  "dom_listed_date": {"median": 46, "max": 149, "n_30plus": 6, "n_60plus": 3, "n_90plus": 2},
+  "oldest": {
+    "address": "8449 Viburnum Ave, California City, CA 93505",
+    "days_listed_date": 150,
+    "listed_for_rent_date": "2026-05-08",
+    "days_counter": 149,
+    "zillow_url": "https://www.zillow.com/homes/8449-Viburnum-Ave-California-City,-CA-93505_rb/",
+    "still_live_on_feed": true,
+    "attribution": "Confirmed: description names 'LRS Realty & Management, Inc.' with full HQ address (20432 W Valley Blvd STE A1, Tehachapi, CA) and DRE#01820556; rent $1,595 matches the last price-change row",
+    "price_cuts_or_specials": "4 price drops since initial listing: $1,795 (5/8/26) -> $1,695 (6/2/26) -> $1,596 (7/30/26) -> $1,595 (9/14/26)"
+  },
+  "verdict": "SLOW LISTING FOUND (30+)",
+  "notes": "LRS is far larger than its CRM size band ('51-250 employees') suggests on listing volume: 101 live per-address listings on its AppFolio feed (lrsrm.appfolio.com/listings, pulled 2026-10-05) -- by far the largest live inventory of the 5 firms. Given the scale, almost every listing's feed-level 'available' date is 'Available Now' (only 3 of 101 show a future date), so the brief's 'earliest available date' heuristic for picking oldest-looking listings didn't discriminate; no move-in specials/price-drop language was found in feed descriptions either. Sampled 12 addresses spread evenly across the full 101-listing roster (every ~8th one, covering Chula Vista, Tehachapi, Bakersfield, California City, Hemet, Canoga Park, LA, San Bernardino, Burbank) instead. Of 12 checked on Zillow: 4 misresolved to unrelated city-wide search results pages (288 Center St Chula Vista -> Dallas TX results; 512 W Valley Blvd Tehachapi -> Trenton NJ results; 1023 N Hollywood Way Burbank -> Lindenhurst NY results -- all 3 are known Zillow URL-matching failures, not real data), 1 resolved to a sale-style Zestimate-only page with no rental data (1955 Barry Ave) or (418 W Valley Blvd, also Zestimate-only no price history) = 5 non-matches total. 7 resolved to real rental listings with price history and 'days on Zillow' counters, 6 with explicit 'LRS Realty & Management, Inc.' (DRE license) attribution in the description or price-history source line; 1 (3943 N H St APT 118, San Bernardino, 46 days) had no management-company name anywhere on the page so is counted but flagged as unconfirmed attribution. Days-on-Zillow counters for the 7 matched: 25 (319 S Alessandro St Hemet), 39 (21707 Roscoe Blvd #218 Canoga Park), 43 (1122 W 93rd St LA), 46 (3943 N H St San Bernardino -- unconfirmed attribution), 69 (4400 Tierra Verde St APT B Bakersfield), 107 (9848 Sally Ave #2 California City), 149 (8449 Viburnum Ave California City). 6 of 7 are 30+ days; 3 are 60+; 2 are 90+. The oldest, 8449 Viburnum Ave (149 days / ~5 months), still appears live on today's AppFolio feed and has absorbed 4 separate price cuts since its 5/8/2026 listing date -- the clearest, most severe slow-listing signal found across all 5 firms studied.",
+  "unknowns": "Zillow URL-matching failed for 4 of 12 sampled addresses (resolved to wrong-city search-results pages rather than the specific property) -- not retried with a second variant for all 4 given the 25-call budget already consumed by the sample; true days-on-market for those addresses is unknown. 2 addresses (418 W Valley Blvd, 1955 Barry Ave) had no rental listing/price history on Zillow at all -- unknown whether they are simply not Zillow-syndicated or recently taken down. Attribution for 3943 N H St APT 118 (San Bernardino) could not be confirmed to LRS specifically (no management-company name on the Zillow page); included in stats but flagged. Did not check the other 89 of 101 live listings -- the true portfolio-wide median/max days-on-market could differ from this 12-address sample, though the sample spans the full geographic range of the feed."
+}

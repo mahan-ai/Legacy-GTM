@@ -1,0 +1,20 @@
+{
+  "name": "Statewide Enterprises",
+  "domain": "statewideenterprises.com",
+  "location": "Los Angeles, CA area (Hollywood, Koreatown, Westlake, Culver City, Canoga Park, Valley Glen)",
+  "listing_model": "per-address",
+  "feed_url": "https://statewideenterprises.appfolio.com/listings/listings",
+  "platform": "AppFolio",
+  "live_listings": "At least 16 live units seen in one feed pull (studio-3bd apartments/units, $1,250-$3,750/mo), likely more below the fold - not fully paginated within budget.",
+  "zillow_checked": 8,
+  "zillow_matched": 1,
+  "dom_listed_date": {"median": 32, "max": 32, "n_30plus": 1, "n_60plus": 0, "n_90plus": 0},
+  "oldest": {"address": "8525 De Soto Ave APT 61, Canoga Park, CA 91304 (De Soto Courtyard)", "days_listed_date": 32,
+             "listed_for_rent_date": "2026-09-03", "days_counter": 32,
+             "zillow_url": "https://www.zillow.com/homes/8525-De-Soto-Ave-61-Canoga-Park,-CA-91304_rb/",
+             "still_live_on_feed": true, "attribution": "Confirmed - Zillow description is a verbatim match to the AppFolio feed listing ('The De Soto Courtyard has a beautiful garden with a great pool and a nice gas BBQ area...').",
+             "price_cuts_or_specials": "Price dropped 9/30/2026 from $1,725 (listed 9/3/2026) to $1,695 (-1.7%)."},
+  "verdict": "SLOW LISTING FOUND (30+)",
+  "notes": "Of 8 feed addresses checked on Zillow, only 1 (De Soto Courtyard, APT 61) resolved to an active Zillow rental page with a days-on-Zillow counter and price history; the other 7 (Chateau Hollywood #508, The Abbey Apts #505, 130 S Coronado #110, Canterbury Apartments #212, Tara Woods Garden Apts #203, Roscoe Terrace #6, Kester Towers #27) all resolved to static Zestimate/'Price Unknown'/'Off market' pages with no rental banner, no days-on-Zillow counter, and no price history - meaning Zillow does not carry these as active rental listings even though they are live on Statewide's own AppFolio feed today. This is a notably low Zillow-match rate (1/8) versus Atrium (2/3) and suggests many of Statewide's small-building units either aren't syndicated to Zillow's rental network or syndicate under a different/stale record. The one confirmed match (32 days) is a borderline 30+ slow listing.",
+  "unknowns": "True days-on-market for the 7 unmatched addresses is unknown - they may be brand-new, long-stale, or simply unsynced to Zillow; no way to distinguish without another data source (not pursued, out of budget). Several feed 'Available' dates are in 2026/2027 and represent future move-in availability, not listing age, and should not be confused with days-on-market. Full feed was not paginated to confirm total live-listing count or to find additional old-looking candidates beyond the first ~16."
+}

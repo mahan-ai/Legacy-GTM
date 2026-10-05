@@ -1,0 +1,88 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-05-listings-acceptance-listings-ingest",
+ "label": "listings-acceptance-listings-ingest",
+ "started": "2026-10-05T20:01:37Z",
+ "ended": "2026-10-05T20:01:37Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "listings",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "listings": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-05-listings-acceptance",
+  "today": "2026-10-05",
+  "facts_path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-05-listings-acceptance-facts.json",
+  "facts_written": 12,
+  "by_category": {
+   "with_days": 3,
+   "no_days": 1,
+   "none": 1
+  },
+  "accounts": [
+   {
+    "account_id": "91c0a3a3-8be5-453a-b114-c5c06ecd4da5",
+    "domain": "texasbmg.com",
+    "name": "Bay Property Management Group Austin",
+    "listing_model": "per-address",
+    "claimed": "with_days",
+    "category": "with_days",
+    "flags": []
+   },
+   {
+    "account_id": "cc2c1b07-9756-4ce8-80c3-555f8fb4b5ee",
+    "domain": "cclmanagement.com",
+    "name": "CCL Management",
+    "listing_model": "per-address",
+    "claimed": "with_days",
+    "category": "with_days",
+    "flags": []
+   },
+   {
+    "account_id": "d70b1fcc-2a02-4236-9e26-ed337bb3b58b",
+    "domain": "chesapeakepropertymanagement.com",
+    "name": "Chesapeake Property Management, Inc.",
+    "listing_model": "per-address",
+    "claimed": "with_days",
+    "category": "with_days",
+    "flags": []
+   },
+   {
+    "account_id": "c0d0f89a-9498-430c-a9ce-e466428f0328",
+    "domain": "billingsleyco.com",
+    "name": "Billingsley Company",
+    "listing_model": "apartment-community",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   },
+   {
+    "account_id": "65ab1cee-7179-47d0-a2bc-fd2551fc6bdb",
+    "domain": "jewishhomelife.org",
+    "name": "The Meyer and Roslyn Balser Tower",
+    "listing_model": "none-found",
+    "claimed": "none",
+    "category": "none",
+    "flags": []
+   }
+  ],
+  "file_errors": [],
+  "unknown_account_ids": [],
+  "objects_without_account_id": 0
+ }
+}

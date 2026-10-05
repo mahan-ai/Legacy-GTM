@@ -1,0 +1,25 @@
+{
+  "name": "Progressive Urban Property Management",
+  "domain": "progressiveurban.com",
+  "location": "Cleveland / Northeast Ohio (clevelandpupm.com is their public marketing site)",
+  "listing_model": "per-address",
+  "feed_url": "https://progressiveurbanpm.managebuilding.com/Resident/Public/Rentals",
+  "platform": "Buildium (managebuilding.com) resident portal, syndicated to Zillow/MLS Now",
+  "live_listings": 35,
+  "zillow_checked": 12,
+  "zillow_matched": 4,
+  "dom_listed_date": {"median": 31.5, "max": 64, "n_30plus": 3, "n_60plus": 1, "n_90plus": 0},
+  "oldest": {
+    "address": "2016 Halstead Avenue - Front House, Lakewood, OH 44107",
+    "days_listed_date": 64,
+    "listed_for_rent_date": "2026-08-02",
+    "days_counter": 63,
+    "zillow_url": "https://www.zillow.com/homes/2016-Halstead-Avenue-Lakewood,-OH-44107_rb/",
+    "still_live_on_feed": true,
+    "attribution": "confirmed - description text matches firm's listing word-for-word (\"Beautifully Renovated 3-Bedroom Single-Family Home in the Heart of Lakewood...two homes located on the lot, shared backyard\")",
+    "price_cuts_or_specials": "Listed 8/2/2026 at $1,995 -> price cut to $1,900 on 8/27/2026 (-4.8%) -> price cut to $1,795 on 9/17/2026 (-5.5%); total -10% over the listing period, still unleased as of today"
+  },
+  "verdict": "SLOW LISTING FOUND (30+)",
+  "notes": "Firm's own Buildium feed listed 35 live per-address units today (single-family homes, duplexes, small apartment buildings across Cleveland/Lakewood/East Cleveland/Elyria/Cleveland Heights). Checked 12 of the oldest-looking (no available-date shown in feed, suggesting longer-sitting). 4 of 12 resolved to live Zillow rental listings with full price history and clean attribution: 2016 Halstead Ave (64 days, 2 price cuts), 3346 E 134th St - Upstairs (32 days), 3349 E 125th St - Upstairs (31 days, relisted after being pulled 2/7/2026), 3235 W 121st St - Downstairs (9 days, 1 price cut). The other 8 checked either resolved to Zillow's for-sale/closed/off-market record for that address (6: 4520 Bush Ave, 856 E 155th St, 1082 Hillstone Rd, 1623 Hopkins Ave, 2002 Chesterland Ave, 2562 W 10th St - no live rental data, excluded from stats) or mis-resolved to a wrong city entirely on the first attempt (2: 13671 Euclid Ave -> Modesto CA; 1442 W 101st St -> Alger MI - marked not found, 1-attempt budget used, not retried).",
+  "unknowns": "Could not verify exact days-on-market for the 8 non-matching checked addresses (no live Zillow rental record found at all, even though they appear live on the firm's own feed today - possible under-syndication to Zillow or address-format mismatch on Zillow's side). Did not check the remaining ~23 live listings not in the 12-address sample; a larger sample would likely surface more 30+/60+ day listings given the 3-of-4 hit rate on 30+ days in this sample. Could not independently confirm progressiveurban.com and clevelandpupm.com / progressiveurbanpm.managebuilding.com are the same legal entity beyond matching name, phone, and service area - treated as same operating business based on name match (\"Progressive Urban Property Management\") and identical PUPM branding."
+}

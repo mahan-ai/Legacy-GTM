@@ -1,0 +1,16 @@
+{
+  "name": "IRT Living",
+  "domain": "irtliving.com",
+  "location": "Philadelphia, PA (corporate HQ, 1835 Market St); 110+ communities across 12 states / 26 markets nationally (Atlanta, Dallas, Louisville, Memphis, Raleigh, Austin, etc.)",
+  "listing_model": "apartment-community",
+  "feed_url": "https://www.irtliving.com/Apartments/<state>/<city> (per-market community directory; no per-address feed)",
+  "platform": "Own site (RealPage/Entrata-style community pages) with communities also syndicated to Zillow /apartments/ building pages, ApartmentList, ApartmentRatings",
+  "live_listings": null,
+  "zillow_checked": 1,
+  "zillow_matched": 1,
+  "dom_listed_date": {"median": null, "max": null, "n_30plus": 0, "n_60plus": 0, "n_90plus": 0},
+  "oldest": {"address": "", "days_listed_date": null, "listed_for_rent_date": "", "days_counter": null, "zillow_url": "", "still_live_on_feed": null, "attribution": "", "price_cuts_or_specials": ""},
+  "verdict": "LISTINGS BUT NO DAYS",
+  "notes": "IRT Living is the consumer brand of Independence Realty Trust, Inc. (NYSE: IRT) -- a publicly traded multifamily apartment REIT, not a third-party or small owner-operator. Confirmed via irtliving.com/who-we-are/join-our-team and SEC filings: owns/operates 110+ communities, ~33,000 apartment homes, 55,000+ residents across 12 states / 26 markets. This is orders of magnitude larger than the CRM's stated 51-250 employee band (a company this size runs well past 250 corporate + on-site staff) -- flag the CRM size/sub-niche label for correction; 'Owner-operator' is directionally correct (IRT owns and operates its own communities) but the entity is an institutional REIT, not an independent regional owner-operator. Pure apartment-community model: checked one community, 1250 West (1250 Powder Springs Rd SW, Marietta GA 30064, part of the Atlanta market), on Zillow's building-level /apartments/ page -- shows 16-42 available units with per-unit floor plan/rent but NO per-unit listed date or days-on-market data, only a 'prices last verified X hours ago' freshness stamp. Same pattern on ApartmentList and ApartmentRatings for the same community. This confirms the structural absence of days-on-market data for IRT's inventory and means the per-address Zillow method in the brief does not apply here.",
+  "unknowns": "No portfolio-wide vacancy or days-vacant metric is publicly available; IRT's SEC filings disclose portfolio-level occupancy rates (e.g., a cited joint-venture acquisition noted a property at '24% occupied as of February 10, 2026') but not an addressable per-unit slow-listing signal. Did not crawl further communities since the apartment-community classification and 'no per-unit date' finding were already clear from the first check and would hold across the portfolio (same platform pattern company-wide)."
+}

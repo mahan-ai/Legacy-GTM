@@ -5,7 +5,8 @@ The aggregator the wave gate runs for this package:
 
 Owns nothing about intake, discover, identify, tier, write or judge itself —
 those are `test_spine.py` (Unit A) and `test_judgment.py` (Unit B), each
-exposing `main() -> int`. This module runs both, adds its own fixtures for
+exposing `main() -> int`; the listing researcher and facts file are
+`test_listings.py`, same contract. This module runs both, adds its own fixtures for
 the write tail (`stamp.py`, cases STA-1..5) and the acceptance comparison
 (`acceptance.py`, cases ACC-1..4), and is the one command that decides
 whether the whole package is green.
@@ -376,7 +377,7 @@ def main() -> int:
     failures: list[str] = []
     exit_code = 0
 
-    for name in ('test_spine', 'test_judgment'):
+    for name in ('test_spine', 'test_judgment', 'test_listings'):
         try:
             mod = _load_sibling(name)
             rc = mod.main()
@@ -410,7 +411,7 @@ def main() -> int:
             print(f'  - {f}')
     else:
         print('tools.research.test_research: all green '
-              '(test_spine, test_judgment, STA-1..5, ACC-1..4)')
+              '(test_spine, test_judgment, test_listings, STA-1..5, ACC-1..4)')
     return exit_code
 
 

@@ -1,0 +1,25 @@
+{
+  "name": "Advantage Property Management Services",
+  "domain": "advantagepms.com",
+  "location": "Pleasanton / Livermore / Dublin / San Ramon / Castro Valley, CA",
+  "listing_model": "per-address",
+  "feed_url": "https://advantagepmservices.nesthub.com/pleasanton-homes-for-rent (also https://advantagepms.propertywaresites.com/forrent/)",
+  "platform": "Propertyware (Nesthub-branded portal), showings via ShowMojo",
+  "live_listings": 11,
+  "zillow_checked": 11,
+  "zillow_matched": 1,
+  "dom_listed_date": {"median": 66, "max": 66, "n_30plus": 1, "n_60plus": 1, "n_90plus": 0},
+  "oldest": {
+    "address": "1103 Cedarwood Loop, San Ramon, CA 94582",
+    "days_listed_date": 66,
+    "listed_for_rent_date": "2026-07-31",
+    "days_counter": 65,
+    "zillow_url": "https://www.zillow.com/homes/1103-Cedarwood-Loop-San-Ramon,-CA-94582_rb/",
+    "still_live_on_feed": true,
+    "attribution": "Confirmed - Zillow description text matches firm's listing template verbatim ('professionally managed by Advantage Property Management Services', Leasing Contact: Harrison Smith DRE# 01902063), rent matches $3,995/mo as of 8/25 price change",
+    "price_cuts_or_specials": "Listed 7/31/2026 at $4,145/mo; price cut to $4,045 (-2.4%) on 8/18/2026; price cut to $3,995 (-1.2%) on 8/25/2026. Two price drops in ~4 weeks."
+  },
+  "verdict": "SLOW LISTING FOUND (30+)",
+  "notes": "Firm's own feed is split across two domains: advantagepmservices.nesthub.com (consumer-facing search/detail pages, used for this research) and advantagepms.propertywaresites.com (WordPress shell site whose /forrent/ page embeds a Propertyware JS widget that does not render in static fetch/curl - confirmed via source inspection, widget calls connect.propertyware.com but no public REST endpoint was found in the time budget). 11 live listings pulled from https://advantagepmservices.nesthub.com/pleasanton-homes-for-rent (2026-10-05): 5523 Corte Sierra Pleasanton; 855 Barney Cmn Livermore; 1103 Cedarwood Loop San Ramon; 219 Birch Creek Dr Pleasanton; 7112 Cross Creek Cir Dublin; 2708 Glen Isle Ct Pleasanton; 7305 Lamar Loop Castro Valley; 764 Hayes Ave Unit D Livermore; 20879 Nunes Ave Castro Valley; 7373 Tulipwood Cir Pleasanton; 2171 Beech Common Livermore. Of these, only 1103 Cedarwood Loop resolved to an active Zillow rental listing with price history; the other 10 resolved to generic Zillow home-value/Zestimate pages with no 'days on Zillow' counter or price history (2 of them explicitly marked 'Off market'), meaning Zillow has not synced an active rental listing for them, or the exact address string doesn't match Zillow's canonical address. Tried one address variant (unit letter format) for 2 of the unmatched addresses per the 2-attempt rule; still no match. Company's own marketing site (propertymanagementpleasanton.com) separately claims a self-reported '29.79 Days-on-Market Average' for 'last year' - this is their own marketing claim, not independently verified, and is flagged as such (source: https://www.propertymanagementpleasanton.com/, fetched 2026-10-05, no year specified beyond 'last year').",
+  "unknowns": "Could not verify days-on-market for 10 of 11 live listings because Zillow did not return an active rental page / price history for those addresses (tried address variants for 2). Could not confirm whether those 10 properties are simply not syndicated to Zillow (e.g. ShowMojo/Propertyware -> Zillow sync lag) or whether the address format Zillow expects differs further. Could not access the Propertyware JS widget's underlying listings API to cross-check the nesthub count (11) is complete - the homes-for-rent page may have additional listings below the fold not captured in the search snippet. The firm's self-reported '29.79 days on market average' marketing stat is undated beyond 'last year' and unverified against raw data."
+}

@@ -1,0 +1,25 @@
+{
+  "name": "Property Management Executives",
+  "domain": "619rental.com",
+  "location": "San Diego, CA",
+  "listing_model": "per-address",
+  "feed_url": "https://pmexecutives.appfolio.com/listings",
+  "platform": "AppFolio",
+  "live_listings": 1,
+  "zillow_checked": 1,
+  "zillow_matched": 0,
+  "dom_listed_date": {"median": null, "max": null, "n_30plus": 0, "n_60plus": 0, "n_90plus": 0},
+  "oldest": {
+    "address": "7263 Mohawk Street, San Diego, CA 92115",
+    "days_listed_date": null,
+    "listed_for_rent_date": "",
+    "days_counter": null,
+    "zillow_url": "https://www.zillow.com/homes/7263-Mohawk-Street-San-Diego,-CA-92115_rb/",
+    "still_live_on_feed": true,
+    "attribution": "Confirmed on firm's own AppFolio feed (pmexecutives.appfolio.com/listings, id listing_228): $3,700/mo, 3bd/2ba, 1,200 sqft, available 11/1/26. Zillow does not show it as an active rental listing (2 URL variants tried: 'Mohawk Street' and 'Mohawk St') -- both resolve only to a for-sale Zestimate page ($707,300 value estimate), no rental price history.",
+    "price_cuts_or_specials": "none found (no Zillow rental record); feed shows future availability date 11/1/26, which is ~4 weeks out from today"
+  },
+  "verdict": "LISTINGS BUT NO DAYS",
+  "notes": "Only 1 live listing on this firm's entire feed as of 2026-10-05 (small 11-50 employee shop). Feed source confirmed via curl of619rental.com/available-rentals/ which embeds pmexecutives.appfolio.com.",
+  "unknowns": "Could not verify days-on-market for the one live listing: Zillow has no active rental page for this address (only a for-sale Zestimate), tried 2 address-format variants per the 2-attempt cap. True listing age/history unknown -- may not be cross-posted to Zillow at all, or may be too new to have indexed."
+}

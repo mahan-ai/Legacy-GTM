@@ -1,0 +1,101 @@
+{
+ "batch": 1,
+ "accounts": [
+  {
+   "account_id": "91c0a3a3-8be5-453a-b114-c5c06ecd4da5",
+   "domain": "texasbmg.com",
+   "name": "Bay Property Management Group Austin",
+   "listing_model": "per-address",
+   "live_listings": 57,
+   "feed_url": "https://baymanagementgroupaustin.appfolio.com/listings",
+   "category": "with_days",
+   "listing": {
+    "name": "221 Lime St",
+    "address_full": "221 Lime St, Buda, TX 78610",
+    "days": 75,
+    "days_signal": "zillow_listed_for_rent",
+    "listed_date": "2026-07-22",
+    "source_url": "https://www.zillow.com/homes/221-Lime-Street-Buda-TX-78610_rb/",
+    "still_live_on_feed": true,
+    "attribution": "Zillow description text: 'All Bay Property Management Group Austin residents are automatically enrolled in the Resident Benefits Package...Bay Management Group Austin, LLC represents the landlord in all transactions.' Confirmed still listed 'Available Now' on the live AppFolio feed (baymanagementgroupaustin.appfolio.com/listings) as of 2026-10-05."
+   },
+   "evidence": "texasbmg.com (Austin franchise of the Bay Property Management Group brand) runs its feed at https://baymanagementgroupaustin.appfolio.com/listings - 57 live listings, all distinct single-family-home/duplex/condo-unit street addresses across the greater Austin metro (per-address model, not apartment communities), confirmed 2026-10-05. 35 of the 57 showed 'Available Now' on the feed. Checked 12 Zill",
+   "unknowns": "Checked 12 of 57 live listings (21%); the other 45 (including several multi-unit-building addresses like 501 W 26th St units 214/308/321, 1507 Pease Rd units 2/3/5, 2906 Sweeney Lane units C/D - possibly small apartment buildings rather than true per-address homes) were not individually verified on "
+  },
+  {
+   "account_id": "cc2c1b07-9756-4ce8-80c3-555f8fb4b5ee",
+   "domain": "cclmanagement.com",
+   "name": "CCL Management",
+   "listing_model": "per-address",
+   "live_listings": 25,
+   "feed_url": "https://cclmanagement.com/rental-properties/",
+   "category": "with_days",
+   "listing": {
+    "name": "301 Harbour Town Dr #209",
+    "address_full": "301 Harbour Town Dr #209, Madison, WI 53717",
+    "days": 172,
+    "days_signal": "zillow_listed_for_rent",
+    "listed_date": "2026-04-15",
+    "source_url": "https://www.zillow.com/homes/301-Harbour-Town-Dr-209-Madison,-WI-53717_rb/",
+    "still_live_on_feed": true,
+    "attribution": "Confirmed match: rent $1,595 matches CCL site listing exactly ('1 Bedroom West Side Condo - 301 Harbour Town Drive #209, Madison - $1,595 per Month'); description/amenity-tag style (Professionally Managed, Clubhouse, Pool, Washer and Dryer bullet format) matches CCL's standard template; address confirmed still present on CCL's own live /rental-properties/ feed as of 2026-10-05."
+   },
+   "evidence": "CCL Management is a Madison WI leasing/property-management brokerage for single-family homes, condos, duplexes, and small multi-unit buildings (per-address model), matching CRM sub-niche 'Third-party PM.' Pulled 25 live listings directly from cclmanagement.com/rental-properties/ today. Checked 12 addresses on Zillow (all 12 resolved and matched after allowing retries for 2 addresses that needed th",
+   "unknowns": "Did not check the remaining 13 of 25 live listings on Zillow (budget); a different subset could shift the median/max modestly, though the oldest found (301 Harbour Town Dr, 172 days) is unlikely to be beaten given it was already the clear outlier among the 12 sampled. Could not verify whether CCL it"
+  },
+  {
+   "account_id": "d70b1fcc-2a02-4236-9e26-ed337bb3b58b",
+   "domain": "chesapeakepropertymanagement.com",
+   "name": "Chesapeake Property Management, Inc.",
+   "listing_model": "per-address",
+   "live_listings": 16,
+   "feed_url": "https://chesapeake.appfolio.com/listings",
+   "category": "with_days",
+   "listing": {
+    "name": "4 Putman Court",
+    "address_full": "4 Putman Court, Reisterstown, MD 21136",
+    "days": 146,
+    "days_signal": "zillow_listed_for_rent",
+    "listed_date": "2026-05-12",
+    "source_url": "https://www.zillow.com/homes/4-Putman-Court-Reisterstown,-MD-21136_rb/",
+    "still_live_on_feed": true,
+    "attribution": "Exact match on rent ($2,250), address, 3bd/2.5ba, and 'Available now' status between Chesapeake's own AppFolio feed and the Zillow rental listing."
+   },
+   "evidence": "15 real live listings found on chesapeake.appfolio.com/listings (a 16th entry, '123 Main Street, Baltimore, MD', is a $0-rent placeholder/demo listing and was excluded from all stats). All 15 real addresses were matched to live Zillow rental pages (one, 1333 W. 40th Street #2, required the #2/unit variant on the 2nd attempt). Days-on-market computed as today (2026-10-05) minus the latest 'Listed f",
+   "unknowns": "27 Silver Birch Court's exact 'latest Listed for rent' date was cut off by the maxCharacters fetch limit; used Zillow's displayed 87-days-on-Zillow counter as a close approximation instead of the exact event date (not re-fetched to conserve budget). Could not confirm whether any of the 15 addresses "
+  },
+  {
+   "account_id": "c0d0f89a-9498-430c-a9ce-e466428f0328",
+   "domain": "billingsleyco.com",
+   "name": "Billingsley Company",
+   "listing_model": "apartment-community",
+   "live_listings": null,
+   "feed_url": "https://www.billingsleyco.com/multifamily/",
+   "category": "no_days",
+   "listing": {
+    "name": "August Hills",
+    "address_full": "August Hills (augusthillsapts.com), DFW",
+    "days": null,
+    "days_signal": null,
+    "listed_date": null,
+    "source_url": "https://augusthillsapts.com/",
+    "still_live_on_feed": null,
+    "attribution": "One of the 12 communities linked from Billingsley's multifamily page (billingsleyco.com/multifamily/); RealPage leasing widget live."
+   },
+   "evidence": "Billingsley Company is primarily a DFW commercial real estate developer (office, retail, industrial, land, master-planned communities) with a separate Multifamily division listed at https://www.billingsleyco.com/multifamily/ (checked 2026-10-05). That page links out to 12 distinct apartment-community websites, each its own domain, not a per-address feed: thebeaconapt.com / thebeaconapartments.com,",
+   "unknowns": "Did not check the other 9 of 12 community sites individually. Could not determine whether any per-unit listed/available date exists anywhere for this operator (the one sampled site's static HTML had no such data; a JS-rendered RealPage widget likely holds live availability but crawling it was out of"
+  },
+  {
+   "account_id": "65ab1cee-7179-47d0-a2bc-fd2551fc6bdb",
+   "domain": "jewishhomelife.org",
+   "name": "The Meyer and Roslyn Balser Tower",
+   "listing_model": "none-found",
+   "live_listings": 0,
+   "feed_url": "",
+   "category": "none",
+   "listing": null,
+   "evidence": "Balser Tower is a 200-unit HUD Section 202/8 federally subsidized independent-living building for seniors 62+ (nonprofit owner/operator Jewish HomeLife), not a market-rate rental operation. Checked: jewishhomelife.org apartments page, eligibility page, and the official 2025 application packet PDF - all describe a waiting-list application process (first-received, first-reviewed), not live per-unit ",
+   "unknowns": "Whether the ~20% market-rate units currently have any open availability or pricing - management would have to be contacted directly, no public listing exists. Days-on-market is not a meaningful concept here given the waitlist model, so this firm cannot produce a \"slow listing\" finding analogous to R"
+  }
+ ]
+}

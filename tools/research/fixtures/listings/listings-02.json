@@ -1,0 +1,62 @@
+{
+ "batch": 2,
+ "accounts": [
+  {
+   "account_id": "e52bc31a-d506-4808-8be2-a9e9fdd325ff",
+   "domain": "robertscommunities.com",
+   "name": "Oak Ranch by Roberts Communities",
+   "listing_model": "per-address",
+   "live_listings": 1,
+   "feed_url": "https://robertscommunities.com/our-communities/oak-ranch/home-sales/rentals/",
+   "category": "with_days",
+   "listing": {
+    "name": "5427 Paseo Nuevo Cir",
+    "address_full": "5427 Paseo Nuevo Cir, Del Valle, TX 78617",
+    "days": 158,
+    "days_signal": "hotpads_listed_date",
+    "listed_date": "2026-04-30",
+    "source_url": "https://hotpads.com/5427-paseo-nuevo-cir-del-valle-tx-78617-vtnkzh/pad",
+    "still_live_on_feed": true,
+    "attribution": "HotPads address, description and community match the firm's own Oak Ranch rentals page for the same unit."
+   },
+   "evidence": "HotPads badge 'Listed Apr 30'. HotPads prints no year: 2026 assumed, lower confidence.",
+   "unknowns": "Year of the HotPads date not printed."
+  },
+  {
+   "account_id": "505db713-cffe-46c8-a536-ecee846ebd53",
+   "domain": "apexventuresinc.com",
+   "name": "Apex Ventures, Inc.",
+   "listing_model": "per-address",
+   "live_listings": 4,
+   "feed_url": "https://apexventures.appfolio.com/listings/listings",
+   "category": "with_days",
+   "listing": {
+    "name": "900 Meridian St Unit 1",
+    "address_full": "900 Meridian St - Unit 1, Nashville, TN 37207",
+    "days": 126,
+    "days_signal": "other",
+    "listed_date": "2026-06-01",
+    "source_url": "https://apexventures.appfolio.com/listings/listings",
+    "still_live_on_feed": true,
+    "attribution": "On Apex's own AppFolio feed; also 'Russell Johnson, Apex Ventures, Inc.' on ByOwner.com (RealTracs MLS #RTC3216407)."
+   },
+   "evidence": "Zillow resolved to a building page with no per-unit history. The firm's own feed shows 'Available 6/1/26' on a still-active listing.",
+   "unknowns": "Feed 'Available' date is a vacancy date, not a listed date; weaker than a Zillow listed row."
+  },
+  {
+   "account_id": "788f39ba-fb49-4a28-9b3d-68d51818ab4d",
+   "domain": "adaptiverealty.com",
+   "name": "Adaptive Realty",
+   "listing_model": "per-address",
+   "live_listings": 44,
+   "category": "SLOW LISTING FOUND (30+)",
+   "listing": {
+    "name": "259 Rosemont Ave",
+    "days": 51,
+    "source_url": "https://www.zillow.com/homes/259-Rosemont-Ave-Los-Angeles,-CA-90026_rb/"
+   },
+   "evidence": "Malformed on purpose: the old verdict string in place of a category.",
+   "unknowns": ""
+  }
+ ]
+}

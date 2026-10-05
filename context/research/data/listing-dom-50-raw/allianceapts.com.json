@@ -1,0 +1,25 @@
+{
+  "name": "Alliance Management Inc",
+  "domain": "allianceapts.com",
+  "location": "Green Bay / De Pere / Howard / Kaukauna / Sturgeon Bay / Bellevue / Hobart, WI (Fox Valley / Door County, WI)",
+  "listing_model": "apartment-community",
+  "feed_url": "https://alliancemanagement.appfolio.com/listings",
+  "platform": "AppFolio (owner feed); syndicated to RentCafe/Entrata-style sites, Rentler, Apartments.com, RentalSource, ForRentUniversity",
+  "live_listings": 281,
+  "zillow_checked": 7,
+  "zillow_matched": 0,
+  "dom_listed_date": {"median": null, "max": null, "n_30plus": 0, "n_60plus": 0, "n_90plus": 0},
+  "oldest": {
+    "address": "1264 Lear Lane - 13, De Pere, WI 54115 (unit 1264-13, Arvada Apartments community)",
+    "days_listed_date": null,
+    "listed_for_rent_date": "",
+    "days_counter": 36,
+    "zillow_url": "",
+    "still_live_on_feed": true,
+    "attribution": "Confirmed via AppFolio feed (alliancemanagement.appfolio.com/listings, Alliance Management brand) and Rentler.com listing for 1265 Lear Lane / unit 1264-13, De Pere, WI, $1,409, 2bd/2ba, 912 sqft, 'Available 11/14/2026', showing a '36 days' counter (2026-10-05, source: https://www.rentler.com/places-for-rent/wi/de-pere/1265-lear-lane/13465009). NOT a Zillow source.",
+    "price_cuts_or_specials": "Larsen Orchard Terrace (Hobart) running a new-construction move-in special: 'First Month's Rent Free' for 2bd/2ba 12-month leases signed by 2026-09-20 moving in by 2026-11-01 (source: https://www.larsenorchard.com/, 2026)"
+  },
+  "verdict": "LISTINGS BUT NO DAYS",
+  "notes": "AppFolio feed at alliancemanagement.appfolio.com/listings returns 281 live unit listings across 52 distinct street addresses in NE Wisconsin. Addresses cluster into named, multi-building garden apartment communities (confirmed via web search, not speculation): Bay Pointe Apartments (1039/1049/1059/1069 Sawyer Dr, Sturgeon Bay - 98 units, source https://www.forrentuniversity.com/wi/sturgeon-bay/bay-pointe-apartments/v9slnwd, 2026), Arvada Apartments (1260-1299 Lear Lane, De Pere, new construction by PDK Investments, source https://www.apartments.com/1262-lear-ln-hobart-wi/pjbgevt/, 2026), Larsen Orchard Terrace (582 Larsen Orchard Pkwy, Hobart - brand-new, still doing open houses as of Sept 2026, source https://www.larsenorchard.com/). Other clusters (Evergreen Dr Kaukauna, Howard Commons/Riverview Dr/Security Blvd Howard, Crystal Cove Trail/Crystal Lake Circle Bellevue, N Military Ave Green Bay, Pilgrim Way Green Bay, W Main Ave De Pere) were not individually named but follow the identical multi-unit-per-building-number pattern. 43 of 281 listings show 'Available Now' on the AppFolio feed (checked 2026-10-05). Attempted 7 Zillow _rb/ URL constructions (with and without unit suffix, 'Drive' vs 'Dr') for the 6 lowest-unit-count addresses (Riverview Dr, Sawyer Dr x2, Evergreen Dr x3, W Main Ave) - all either resolved to unrelated cities/states (Zillow's slug parser failed on these small-town WI addresses) or landed on an 'Off market' Zestimate page with no price history and a rent estimate ($2,204) that did not match the live AppFolio rent, confirming it was not an active Zillow rental listing. Zero valid Zillow attributions. Third-party aggregators (Rentler, Apartments.com) do show per-unit day counters: 36 days (Arvada unit 1264-13), 15 days each on two Larsen Orchard Terrace units (582-418, 582-404), and apartments.com showed '2 Weeks Ago' for 1262 Lear Ln - all well under the Zillow-based 30+ slow-listing bar this project uses, except the 36-day one which is borderline but not Zillow-sourced.",
+  "unknowns": "True Zillow-based days-on-market could not be established for any unit - this firm's portfolio does not appear to have individually indexed Zillow rental pages (either not syndicated to Zillow, or Zillow's address parser cannot resolve these small-town WI unit addresses). The 36-day, 15-day, and '2 weeks ago' figures are third-party-aggregator counters (Rentler, Apartments.com), not Zillow, and their reset/accuracy behavior is unverified - flagged as lower-confidence evidence per the Zillow-first methodology. Did not attempt all 52 street clusters (budget: checked 7 of ~52); a full sweep could surface an actual 30+/60+/90+ day unit. Could not confirm whether listing data for Evergreen Dr, Howard Commons, Riverview Dr, Crystal Cove/Lake, N Military Ave, Pilgrim Way, Security Blvd, or W Main Ave clusters is on Zillow at all (not checked)."
+}

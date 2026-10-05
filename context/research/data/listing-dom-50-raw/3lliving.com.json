@@ -1,0 +1,25 @@
+{
+  "name": "820 Michigan (3L Living)",
+  "domain": "3lliving.com",
+  "location": "820 S Michigan Ave, Chicago, IL 60605 (South Loop) - 3L Living manages multiple named buildings in Chicago, Milwaukee, Dallas; 820 Michigan is one community",
+  "listing_model": "apartment-community",
+  "feed_url": "https://www.3lliving.com/820-michigan (firm's own \"Availability\" search widget); syndicated to hotpads.com and yourcrossstreet.com",
+  "platform": "AppFolio (website embeds an \"appfolio-listings\" data widget); no working <subdomain>.appfolio.com/listings guess found",
+  "live_listings": 4,
+  "zillow_checked": 0,
+  "zillow_matched": 0,
+  "dom_listed_date": {"median": null, "max": null, "n_30plus": 0, "n_60plus": 0, "n_90plus": 0},
+  "oldest": {
+    "address": "",
+    "days_listed_date": null,
+    "listed_for_rent_date": "",
+    "days_counter": null,
+    "zillow_url": "",
+    "still_live_on_feed": null,
+    "attribution": "",
+    "price_cuts_or_specials": ""
+  },
+  "verdict": "LISTINGS BUT NO DAYS",
+  "notes": "820 Michigan is an apartment-community building (student housing, studio/1BR/2BR), not per-address rentals, so Zillow per-unit _rb crawl is out of scope per the method. 3L Living's own site Availability page (3lliving.com/availability) returned \"Showing 0 of 0 results\" when fetched, despite the page being built on an AppFolio listings widget - likely a JS-rendering limitation of the fetch, not necessarily zero true vacancy. Third-party syndication shows live inventory: HotPads lists 3 studios ($1,719-$1,849) + a 2BR ($2,659), with a per-unit \"Available\" date column (unit 304 available 8/1/2026, others \"Now\") - but HotPads' own \"Listed Oct 4\" / \"Updated 6 days ago\" metadata is internally inconsistent (today is 10/5/2026) and is not a reliable days-on-market signal. yourcrossstreet.com separately shows 2 different 2BR units ($2,599, $2,549) with no dates at all. No Zillow apartment building page price-history exists for this address class per the brief's own apartment-community definition.",
+  "unknowns": "True days-on-market / days-vacant for any specific unit at 820 Michigan - no reliable per-unit listed-date or days-counter found anywhere, only inconsistent \"available\" dates and an unreliable aggregator \"listed\" timestamp. Could not get the firm's own AppFolio listing count to render (0 of 0 vs. aggregator-shown inventory of ~4 units is an unresolved discrepancy)."
+}

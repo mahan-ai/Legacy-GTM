@@ -1,0 +1,524 @@
+"""
+Tests for the listing researcher (listings.py, R5) and the facts file
+(facts.py, R1). Fixtures in fixtures/listings/ are real research from the
+50-account test on 2026-10-05 (context/research/data/listing-dom-50-raw/ and
+the second-source run for Blair, Pioneer and Oak Ranch), converted to the
+response shape, plus one malformed account and one missing account.
+
+    python3 -m tools.research.test_listings
+
+No network (sockets are patched to raise). No writes outside
+tempfile.TemporaryDirectory().
+"""
+from __future__ import annotations
+
+import copy
+import json
+import os
+import socket
+import sys
+import tempfile
+from contextlib import contextmanager
+
+from . import facts as facts_mod
+from . import listings
+from . import state as state_mod
+from .reasons import FLAGS, REASONS
+
+FIX = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fixtures', 'listings')
+TODAY = '2026-10-05'
+FAILURES: list[str] = []
+
+TX = '91c0a3a3-8be5-453a-b114-c5c06ecd4da5'
+BLAIR = '7f0538cd-c73e-4719-87be-a3c24cc2650e'
+PIONEER = '70e23bb2-af5f-4f63-bc21-9b1af5a3dbdf'
+AHF = '9bdd9aaf-cba3-4216-a0e4-b45cbe55c229'
+JHL = '65ab1cee-7179-47d0-a2bc-fd2551fc6bdb'
+OAK = 'e52bc31a-d506-4808-8be2-a9e9fdd325ff'
+APEX = '505db713-cffe-46c8-a536-ecee846ebd53'
+ADAPT = '788f39ba-fb49-4a28-9b3d-68d51818ab4d'
+CCL = 'cc2c1b07-9756-4ce8-80c3-555f8fb4b5ee'
+
+
+def check(label: str, got, want) -> None:
+    if got != want:
+        FAILURES.append(f'{label}: got {got!r}, want {want!r}')
+
+
+def raises(fn) -> Exception | None:
+    try:
+        fn()
+    except Exception as e:  # noqa: BLE001 - the test wants any exception
+        return e
+    return None
+
+
+@contextmanager
+def no_network():
+    def boom(*a, **k):
+        raise AssertionError('network call attempted')
+    saved = (socket.socket.connect, socket.create_connection)
+    socket.socket.connect = boom
+    socket.create_connection = boom
+    try:
+        yield
+    finally:
+        socket.socket.connect, socket.create_connection = saved
+
+
+def fixture(name: str) -> str:
+    return os.path.join(FIX, name)
+
+
+def response_obj(batch_file: str, account_id: str) -> dict:
+    with open(fixture(batch_file)) as f:
+        data = json.load(f)
+    return copy.deepcopy(next(a for a in data['accounts'] if a['account_id'] == account_id))
+
+
+def stage_of(report: dict) -> dict:
+    return next(s for s in report['stages'] if s['name'] == listings.STAGE)
+
+
+def stops(report: dict) -> dict[str, str]:
+    return {s['id']: s['reason'] for s in stage_of(report)['stopped']}
+
+
+def by_name(facts: list[dict], account_id: str) -> dict[str, dict]:
+    return {f['name']: f for f in facts if f['account_id'] == account_id}
+
+
+# ------------------------------------------------------------------ LST-1
+
+def test_load_accounts() -> None:
+    rows = listings.load_accounts(fixture('accounts.csv'))
+    check('LST-1 csv rows', len(rows), 9)
+    check('LST-1 csv first row', rows[0], {'account_id': TX, 'domain': 'texasbmg.com',
+                                           'name': 'Bay Property Management Group Austin',
+                                           'names': None})
+    rows = listings.load_accounts(fixture('facts-needed.json'))
+    check('LST-1 facts-needed rows', len(rows), 5)
+    check('LST-1 facts-needed names kept', rows[2]['names'], ['l3_first_name'])
+    check('LST-1 facts-needed has no firm name', rows[0]['name'], '')
+    with tempfile.TemporaryDirectory() as tmp:
+        plan = os.path.join(tmp, 'plan.json')
+        with open(plan, 'w') as f:
+            json.dump({'date': TODAY, 'accounts': [
+                {'record_id': 'r1', 'name': 'Firm', 'domain': 'https://www.Firm.com/about'}]}, f)
+        rows = listings.load_accounts(plan)
+    check('LST-1 plan JSON row', rows, [{'account_id': 'r1', 'domain': 'firm.com',
+                                         'name': 'Firm', 'names': None}])
+
+
+# ------------------------------------------------------------------ LST-2
+
+def test_prepare_csv() -> None:
+    with tempfile.TemporaryDirectory() as tmp, no_network():
+        res = listings.prepare(fixture('accounts.csv'), 'fx', TODAY, root=tmp)
+        run = res['run']
+        check('LST-2 two prompts for nine accounts', len(res['prompts']), 2)
+        check('LST-2 prompt paths', [os.path.basename(p) for p in res['prompts']],
+              ['listings-01.md', 'listings-02.md'])
+        text = open(res['prompts'][0]).read()
+        for needle in (run.response_path('listings', 1), TX, 'texasbmg.com',
+                       'exactly 5 entries', 'Listed for rent', 'ZIP', 'never'.upper(),
+                       'Zumper', 'HotPads', 'select:mcp__claude_ai_Exa__web_fetch_exa',
+                       'mcp__exa__', 'name collisions', '25 Exa calls', '"batch": 1',
+                       'the 2-bed at Hillcrest Apartments', f'Today is {TODAY}'):
+            check(f'LST-2 prompt 1 contains {needle!r}', needle in text, True)
+        text2 = open(res['prompts'][1]).read()
+        check('LST-2 prompt 2 names its own response path',
+              run.response_path('listings', 2) in text2, True)
+        check('LST-2 prompt 2 has 4 firms', 'exactly 4 entries' in text2, True)
+        st = run.load()
+        check('LST-2 state kind', st['kind'], 'listings')
+        check('LST-2 state today', st['today'], TODAY)
+        check('LST-2 batches', [len(b) for b in st['batches']['listings']], [5, 4])
+        stg = stage_of(res['report'])
+        check('LST-2 ledger arrived', stg['arrived'], 9)
+        check('LST-2 ledger passed', stg['passed'], 9)
+        check('LST-2 balanced', res['report']['balanced'], True)
+        check('LST-2 report written beside the run', os.path.dirname(res['report_path']), tmp)
+        check('LST-2 report name', os.path.basename(res['report_path']).endswith(
+            '-fx-listings-prepare.json'), True)
+
+
+# ------------------------------------------------------------------ LST-3
+
+def test_prepare_facts_needed() -> None:
+    with tempfile.TemporaryDirectory() as tmp, no_network():
+        res = listings.prepare(fixture('facts-needed.json'), 'fn', TODAY, root=tmp)
+        stg = stage_of(res['report'])
+        check('LST-3 arrived', stg['arrived'], 5)
+        check('LST-3 passed', stg['passed'], 2)
+        check('LST-3 stops', stops(res['report']), {
+            JHL: 'listings:not_needed',
+            f'{TX}@row-4': 'listings:duplicate',
+            'row-5': 'listings:bad_input'})
+        check('LST-3 balanced', res['report']['balanced'], True)
+        text = open(res['prompts'][0]).read()
+        check('LST-3 missing name asks the researcher to find it',
+              'find it from the domain' in text, True)
+        check('LST-3 not_needed account is not prompted', JHL in text, False)
+
+        res2 = listings.ingest(res['run'], [], root=tmp)
+        stg2 = stage_of(res2['report'])
+        check('LST-3 ingest carries prepare stops (arrived)', stg2['arrived'], 5)
+        check('LST-3 ingest stops', sorted(stops(res2['report']).values()),
+              sorted(['listings:not_needed', 'listings:duplicate', 'listings:bad_input',
+                      'listings:no_response', 'listings:no_response']))
+        check('LST-3 ingest balanced', res2['report']['balanced'], True)
+        check('LST-3 empty facts file still written', facts_mod.load_facts(res2['facts_path']), [])
+
+
+# ------------------------------------------------------------------ LST-4
+
+def test_ingest_fixtures() -> None:
+    with tempfile.TemporaryDirectory() as tmp, no_network():
+        prep = listings.prepare(fixture('accounts.csv'), 'fx', TODAY, root=tmp)
+        res = listings.ingest(prep['run'].run_id,
+                              [fixture('listings-01.json'), fixture('listings-02.json')], root=tmp)
+        check('LST-4 no error', res['error'], None)
+        stg = stage_of(res['report'])
+        check('LST-4 arrived', stg['arrived'], 9)
+        check('LST-4 passed', stg['passed'], 7)
+        check('LST-4 stops', stops(res['report']),
+              {ADAPT: 'listings:bad_shape', CCL: 'listings:no_response'})
+        check('LST-4 arrived = passed + stopped',
+              stg['arrived'], stg['passed'] + len(stg['stopped']))
+        check('LST-4 balanced', res['report']['balanced'], True)
+        check('LST-4 no flags on clean fixtures', stg['flags'], [])
+        check('LST-4 facts path', os.path.basename(res['facts_path']),
+              f"{prep['run'].run_id}-facts.json")
+
+        facts = facts_mod.load_facts(res['facts_path'])
+        check('LST-4 facts count (5 with_days x3, 1 no_days x2, 1 none x1)', len(facts), 18)
+        cats = {f['account_id']: f['value'] for f in facts if f['name'] == 'listing_category'}
+        check('LST-4 categories', cats, {TX: 'with_days', BLAIR: 'with_days',
+                                         PIONEER: 'with_days', OAK: 'with_days',
+                                         APEX: 'with_days', AHF: 'no_days', JHL: 'none'})
+        tx = by_name(facts, TX)
+        check('LST-4 zillow days', tx['listing_days']['value'], '75')
+        check('LST-4 zillow name', tx['listing_name']['value'], '221 Lime St')
+        check('LST-4 days source is the zillow page', tx['listing_days']['source_url'],
+              'https://www.zillow.com/homes/221-Lime-Street-Buda-TX-78610_rb/')
+        check('LST-4 found_at', tx['listing_days']['found_at'], TODAY)
+        check('LST-4 expires 2 days later', tx['listing_days']['expires_at'], '2026-10-07')
+        check('LST-4 category is derived (no url)', tx['listing_category']['source_url'], '')
+        check('LST-4 domain carried', tx['listing_name']['domain'], 'texasbmg.com')
+        check('LST-4 MLS days', by_name(facts, BLAIR)['listing_days']['value'], '74')
+        check('LST-4 MLS signal in evidence',
+              by_name(facts, BLAIR)['listing_days']['evidence'].startswith('mls_list_date'), True)
+        check('LST-4 zumper days (no date, count kept)',
+              by_name(facts, PIONEER)['listing_days']['value'], '125')
+        check('LST-4 hotpads days', by_name(facts, OAK)['listing_days']['value'], '158')
+        ahf = by_name(facts, AHF)
+        check('LST-4 community: name only', sorted(ahf), ['listing_category', 'listing_name'])
+        check('LST-4 community name', ahf['listing_name']['value'], 'Tall Timbers Apartments')
+        check('LST-4 none: category only', sorted(by_name(facts, JHL)), ['listing_category'])
+        rep = res['report']['report']
+        check('LST-4 report by_category', rep['by_category'],
+              {'with_days': 5, 'no_days': 1, 'none': 1})
+        check('LST-4 stopped rows keep detail',
+              all(s['detail'] for s in stage_of(res['report'])['stopped']), True)
+        check('LST-4 report name', os.path.basename(res['report_path']).endswith(
+            '-fx-listings-ingest.json'), True)
+
+
+# ------------------------------------------------------------------ LST-5
+
+def test_bad_files() -> None:
+    with tempfile.TemporaryDirectory() as tmp, no_network():
+        prep = listings.prepare(fixture('accounts.csv'), 'bad', TODAY, root=tmp)
+        run = prep['run']
+        broken = run.response_path('listings', 1)
+        with open(broken, 'w') as f:
+            f.write('{"batch": 1, "accounts": [ oops')
+        res = listings.ingest(run, [broken], root=tmp)
+        st = stops(res['report'])
+        check('LST-5 unparseable batch 1 -> bad_shape x5',
+              sorted(k for k, v in st.items() if v == 'listings:bad_shape'),
+              sorted([TX, BLAIR, PIONEER, AHF, JHL]))
+        check('LST-5 batch 2 never supplied -> no_response x4',
+              sorted(k for k, v in st.items() if v == 'listings:no_response'),
+              sorted([OAK, APEX, ADAPT, CCL]))
+        check('LST-5 balanced', res['report']['balanced'], True)
+        check('LST-5 file error recorded', len(res['report']['report']['file_errors']), 1)
+
+        # Conflicting answers for one account -> bad_shape; identical repeats are fine.
+        a = response_obj('listings-01.json', TX)
+        b = copy.deepcopy(a)
+        b['listing']['name'] = '1 Other St'
+        p1 = os.path.join(tmp, 'x-01.json')
+        p2 = os.path.join(tmp, 'x-02.json')
+        json.dump({'batch': 1, 'accounts': [a]}, open(p1, 'w'))
+        json.dump({'batch': 2, 'accounts': [b, {'domain': 'no-id.com'}]}, open(p2, 'w'))
+        res = listings.ingest(run, [p1, p2], root=tmp)
+        check('LST-5 conflicting answers -> bad_shape', stops(res['report'])[TX],
+              'listings:bad_shape')
+        check('LST-5 object without account_id counted',
+              res['report']['report']['objects_without_account_id'], 1)
+        json.dump({'batch': 2, 'accounts': [a]}, open(p2, 'w'))
+        res = listings.ingest(run, [p1, p2], root=tmp)
+        check('LST-5 identical repeat passes', TX in stops(res['report']), False)
+
+
+# ------------------------------------------------------------------ LST-6
+
+def _decide(obj: dict) -> dict:
+    return listings.decide(obj, today=TODAY, account_id=obj['account_id'],
+                           domain=obj.get('domain', ''))
+
+
+def _flags(out: dict) -> list[str]:
+    return [c for c, _ in out['flags']]
+
+
+def test_downgrades() -> None:
+    base = response_obj('listings-01.json', TX)
+
+    o = copy.deepcopy(base)
+    o['listing']['days_signal'] = None
+    out = _decide(o)
+    check('LST-6 no days_signal -> no_days', out['category'], 'no_days')
+    check('LST-6 no days_signal flag', _flags(out), ['listings:unsupported_days'])
+    check('LST-6 no_days writes name, no days',
+          sorted(f['name'] for f in out['facts']), ['listing_category', 'listing_name'])
+    check('LST-6 downgrade noted in evidence',
+          'researcher said with_days' in out['facts'][0]['evidence'], True)
+
+    o = copy.deepcopy(base)
+    o['listing'].update(days=12, listed_date='2026-09-23')
+    out = _decide(o)
+    check('LST-6 under 30 days -> no_days', (out['category'], _flags(out)),
+          ('no_days', ['listings:unsupported_days']))
+
+    o = copy.deepcopy(base)
+    o['listing']['source_url'] = ''
+    out = _decide(o)
+    check('LST-6 no source_url -> no_days', out['category'], 'no_days')
+    check('LST-6 name falls back to the feed url', out['facts'][1]['source_url'],
+          'https://baymanagementgroupaustin.appfolio.com/listings')
+
+    o = response_obj('listings-01.json', AHF)
+    o['category'] = 'with_days'
+    o['listing'].update(days=40, days_signal='other', listed_date=None)
+    out = _decide(o)
+    check('LST-6 apartment-community with_days -> no_days',
+          (out['category'], _flags(out)), ('no_days', ['listings:unsupported_days']))
+
+    o = response_obj('listings-01.json', BLAIR)
+    o['listing']['attribution'] = ''
+    out = _decide(o)
+    check('LST-6 unattributed with a name -> no_days',
+          (out['category'], _flags(out)), ('no_days', ['listings:unattributed']))
+
+    o = copy.deepcopy(base)
+    o['listing'].update(attribution='', name='')
+    out = _decide(o)
+    check('LST-6 unattributed without a name -> none',
+          (out['category'], _flags(out)), ('none', ['listings:unattributed']))
+    check('LST-6 none writes category only', [f['name'] for f in out['facts']],
+          ['listing_category'])
+
+    o = copy.deepcopy(base)
+    o['listing']['still_live_on_feed'] = False
+    out = _decide(o)
+    check('LST-6 not live -> none', (out['category'], _flags(out)),
+          ('none', ['listings:not_live']))
+
+    o = copy.deepcopy(base)
+    o['listing']['name'] = ''
+    out = _decide(o)
+    check('LST-6 no name -> none', (out['category'], _flags(out)),
+          ('none', ['listings:no_name']))
+
+    o = response_obj('listings-01.json', AHF)
+    o['listing']['source_url'] = ''
+    out = _decide(o)
+    check('LST-6 no url anywhere -> none', (out['category'], _flags(out)),
+          ('none', ['listings:no_source']))
+
+    o = copy.deepcopy(base)
+    o['listing']['days'] = 70
+    out = _decide(o)
+    check('LST-6 days recomputed from listed_date', out['facts'][2]['value'], '75')
+    check('LST-6 days_recomputed flag', _flags(out), ['listings:days_recomputed'])
+
+    o = copy.deepcopy(base)
+    o['listing']['days'] = '75'
+    check('LST-6 digit-string days accepted', listings.shape_error(o), None)
+    o['listing']['days'] = 'seventy'
+    check('LST-6 non-integer days is bad shape',
+          (listings.shape_error(o) or '').startswith('listing.days'), True)
+    o = copy.deepcopy(base)
+    o['listing'] = None
+    check('LST-6 with_days without listing is bad shape',
+          listings.shape_error(o) is not None, True)
+    o['category'] = 'none'
+    check('LST-6 none without listing is fine', listings.shape_error(o), None)
+
+    for out in (_decide(response_obj('listings-01.json', a)) for a in (TX, AHF, JHL)):
+        for i, f in enumerate(out['facts']):
+            facts_mod.validate_fact(f, f'LST-6 fact {i}')  # raises on a bad fact
+
+
+# ------------------------------------------------------------------ LST-7
+
+def _fact(**kw) -> dict:
+    f = {'scope': 'account', 'account_id': 'A', 'domain': 'a.com', 'name': 'listing_name',
+         'value': '1 Main St', 'source_url': 'https://x.test/1', 'found_at': '2026-10-05',
+         'expires_at': '2026-10-07', 'evidence': ''}
+    f.update(kw)
+    return f
+
+
+def test_facts_for() -> None:
+    facts = [
+        _fact(),
+        _fact(name='listing_category', value='no_days', source_url=''),
+        _fact(name='listing_days', value='75', expires_at='2026-10-04'),
+        _fact(account_id='B', value='9 Elm St'),
+        _fact(scope='person', record_id='P1', name='hook', value='p1 hook'),
+        _fact(scope='person', record_id='P1', name='listing_name', value='person wins'),
+        _fact(scope='person', record_id='P2', name='hook', value='p2 hook'),
+    ]
+    check('LST-7 account facts, expired one dropped',
+          facts_mod.facts_for(facts, account_id='A', today='2026-10-05'),
+          {'listing_name': '1 Main St', 'listing_category': 'no_days'})
+    check('LST-7 expires_at == today still exists',
+          facts_mod.facts_for(facts, account_id='A', today='2026-10-07')['listing_name'],
+          '1 Main St')
+    check('LST-7 everything gone after expiry',
+          facts_mod.facts_for(facts, account_id='A', today='2026-10-08'), {})
+    check('LST-7 person facts added, person wins a clash',
+          facts_mod.facts_for(facts, account_id='A', record_id='P1', today='2026-10-05'),
+          {'listing_name': 'person wins', 'listing_category': 'no_days', 'hook': 'p1 hook'})
+    check('LST-7 other account untouched',
+          facts_mod.facts_for(facts, account_id='B', today='2026-10-05'),
+          {'listing_name': '9 Elm St'})
+    newer = facts + [_fact(found_at='2026-10-06', expires_at='2026-10-08', value='newer')]
+    check('LST-7 latest found_at wins across runs',
+          facts_mod.facts_for(newer, account_id='A', today='2026-10-06')['listing_name'], 'newer')
+    check('LST-7 bad today raises',
+          raises(lambda: facts_mod.facts_for(facts, account_id='A', today='10/05/2026'))
+          is not None, True)
+    check('LST-7 ACCOUNT_FACT_NAMES exact', facts_mod.ACCOUNT_FACT_NAMES,
+          ('listing_category', 'listing_name', 'listing_days'))
+
+
+# ------------------------------------------------------------------ LST-8
+
+def test_load_facts_rejects() -> None:
+    bad = {
+        'scope': _fact(scope='company'),
+        'listing_name without url': _fact(source_url=''),
+        'non-http url': _fact(source_url='zillow.com/x'),
+        'person without record_id': _fact(scope='person'),
+        'account with record_id': _fact(record_id='P1'),
+        'bad date': _fact(found_at='2026-13-01'),
+        'expires before found': _fact(expires_at='2026-10-01'),
+        'value not a string': _fact(value=75),
+        'blank value': _fact(value=' '),
+        'unknown key': {**_fact(), 'confidence': 'high'},
+        'missing key': {k: v for k, v in _fact().items() if k != 'evidence'},
+    }
+    with tempfile.TemporaryDirectory() as tmp:
+        for label, fact in bad.items():
+            p = os.path.join(tmp, 'f.json')
+            json.dump({'run_id': 'r', 'generated_at': 'x', 'facts': [fact]}, open(p, 'w'))
+            e = raises(lambda: facts_mod.load_facts(p))
+            check(f'LST-8 rejects {label}', isinstance(e, ValueError), True)
+            check(f'LST-8 message names the file ({label})', p in str(e), True)
+        for label, doc in {'duplicate': {'run_id': 'r', 'generated_at': 'x',
+                                         'facts': [_fact(), _fact()]},
+                           'no run_id': {'generated_at': 'x', 'facts': []},
+                           'facts not a list': {'run_id': 'r', 'generated_at': 'x',
+                                                'facts': {}},
+                           'top level list': [_fact()]}.items():
+            p = os.path.join(tmp, 'g.json')
+            json.dump(doc, open(p, 'w'))
+            check(f'LST-8 rejects {label}',
+                  isinstance(raises(lambda: facts_mod.load_facts(p)), ValueError), True)
+        p = os.path.join(tmp, 'h.json')
+        open(p, 'w').write('{not json')
+        check('LST-8 rejects non-JSON', isinstance(raises(lambda: facts_mod.load_facts(p)),
+                                                   ValueError), True)
+        check('LST-8 write_facts validates first',
+              isinstance(raises(lambda: facts_mod.write_facts(
+                  os.path.join(tmp, 'w.json'), 'r', [_fact(source_url='')])), ValueError), True)
+        check('LST-8 write_facts wrote nothing on failure',
+              os.path.exists(os.path.join(tmp, 'w.json')), False)
+        good = os.path.join(tmp, 'ok.json')
+        facts_mod.write_facts(good, 'r', [_fact(), _fact(name='listing_category', value='none',
+                                                         source_url='')])
+        check('LST-8 round trip', len(facts_mod.load_facts(good)), 2)
+        check('LST-8 R1 top-level keys', sorted(json.load(open(good))),
+              ['facts', 'generated_at', 'run_id'])
+
+
+# ------------------------------------------------------------------ LST-9
+
+def test_cli_round_trip() -> None:
+    from .__main__ import main as cli
+    import io
+    from contextlib import redirect_stdout
+
+    saved = state_mod._default_root
+    with tempfile.TemporaryDirectory() as tmp, no_network():
+        state_mod._default_root = lambda: tmp
+        try:
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                rc = cli(['listings', 'prepare', '--accounts', fixture('accounts.csv'),
+                          '--label', 'cli', '--today', TODAY])
+            out = buf.getvalue()
+            check('LST-9 prepare exit 0', rc, 0)
+            check('LST-9 prepare prints ledger', 'listings  arrived 9  passed 9' in out, True)
+            run_id = out.splitlines()[0].split()[1]
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                rc = cli(['listings', 'ingest', fixture('listings-01.json'),
+                          fixture('listings-02.json'), '--run', run_id])
+            out = buf.getvalue()
+            check('LST-9 ingest exit 0', rc, 0)
+            check('LST-9 ingest prints ledger',
+                  'listings  arrived 9  passed 7  stopped 2  BALANCED' in out, True)
+            check('LST-9 facts file under the runs dir',
+                  os.path.exists(os.path.join(tmp, f'{run_id}-facts.json')), True)
+        finally:
+            state_mod._default_root = saved
+
+
+# ----------------------------------------------------------------- LST-10
+
+def test_vocabulary() -> None:
+    for code in ('listings:no_response', 'listings:bad_shape', 'listings:not_needed'):
+        check(f'LST-10 stop code {code}', code in REASONS['listings'], True)
+    for code in ('listings:unsupported_days', 'listings:unattributed'):
+        check(f'LST-10 flag code {code}', code in FLAGS['listings'], True)
+        check(f'LST-10 {code} is not a stop', code in REASONS['listings'], False)
+
+
+TESTS = [test_load_accounts, test_prepare_csv, test_prepare_facts_needed, test_ingest_fixtures,
+         test_bad_files, test_downgrades, test_facts_for, test_load_facts_rejects,
+         test_cli_round_trip, test_vocabulary]
+
+
+def main() -> int:
+    for fn in TESTS:
+        try:
+            fn()
+        except Exception as e:  # noqa: BLE001 - a crash is a failure, not an abort
+            FAILURES.append(f'{fn.__name__} raised {type(e).__name__}: {e}')
+    if FAILURES:
+        print(f'{len(FAILURES)} FAILED')
+        for f in FAILURES:
+            print(f'  - {f}')
+        return 1
+    print('all listings tests passed (LST-1..10)')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

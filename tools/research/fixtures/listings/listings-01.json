@@ -1,0 +1,101 @@
+{
+ "batch": 1,
+ "accounts": [
+  {
+   "account_id": "91c0a3a3-8be5-453a-b114-c5c06ecd4da5",
+   "domain": "texasbmg.com",
+   "name": "Bay Property Management Group Austin",
+   "listing_model": "per-address",
+   "live_listings": 57,
+   "feed_url": "https://baymanagementgroupaustin.appfolio.com/listings",
+   "category": "with_days",
+   "listing": {
+    "name": "221 Lime St",
+    "address_full": "221 Lime St, Buda, TX 78610",
+    "days": 75,
+    "days_signal": "zillow_listed_for_rent",
+    "listed_date": "2026-07-22",
+    "source_url": "https://www.zillow.com/homes/221-Lime-Street-Buda-TX-78610_rb/",
+    "still_live_on_feed": true,
+    "attribution": "Zillow description: 'Bay Management Group Austin, LLC represents the landlord in all transactions.' Still 'Available Now' on the firm's AppFolio feed."
+   },
+   "evidence": "12 of 57 feed listings checked on Zillow, all 12 attributable; oldest is 221 Lime St, latest Listed for rent 7/22/2026, 3 price cuts since ($2,300 to $1,775).",
+   "unknowns": "45 of 57 listings not checked on Zillow; price history truncated at 5 rows."
+  },
+  {
+   "account_id": "7f0538cd-c73e-4719-87be-a3c24cc2650e",
+   "domain": "blairrealtygroup.com",
+   "name": "Blair Realty Group Inc",
+   "listing_model": "per-address",
+   "live_listings": 2,
+   "feed_url": "",
+   "category": "with_days",
+   "listing": {
+    "name": "8014 Cote Ct",
+    "address_full": "8014 Cote Ct, Orlando, FL 32836",
+    "days": 74,
+    "days_signal": "mls_list_date",
+    "listed_date": "2026-07-23",
+    "source_url": "https://windermereintrealty.com/fl/orlando/bay-lakes-at-granada-sec-02/8014-cote-court/",
+    "still_live_on_feed": null,
+    "attribution": "MLS mirrors name the broker: BExRealty MLS history '07/23/2026 Listed for rent by BLAIR REALTY GROUP INC'; Coldwell Banker and eXp show the same list date."
+   },
+   "evidence": "No own feed (GoDaddy page renders empty); live rentals only via Stellar MLS syndication. List Date Jul 23, 2026 cross-confirmed on Windermere, Coldwell Banker and eXp.",
+   "unknowns": "BExRealty 'Days On Market: 19' is a stale cached counter (page updated 2026-08-11); not used."
+  },
+  {
+   "account_id": "70e23bb2-af5f-4f63-bc21-9b1af5a3dbdf",
+   "domain": "dickersonnieman.com",
+   "name": "Pioneer Property Management, a division of Dickerson & Nieman Realtors",
+   "listing_model": "per-address",
+   "live_listings": 13,
+   "feed_url": "https://pioneerpropertymanagement.managebuilding.com/Resident/public/rentals/89149",
+   "category": "with_days",
+   "listing": {
+    "name": "2315 Green St",
+    "address_full": "2315 Green St, Rockford, IL 61102",
+    "days": 125,
+    "days_signal": "zumper_days_on_market",
+    "listed_date": null,
+    "source_url": "https://www.zumper.com/address/2315-grn-st-rockford-il-61102-usa",
+    "still_live_on_feed": true,
+    "attribution": "Zumper page attributes it to 'Pioneer Property Management a division of Dickerson & Nieman Realtors'; address, beds and sqft match the Buildium feed."
+   },
+   "evidence": "Zumper address page shows 'Days on market: 125'. Not on Zillow rentals. A same-named Denver firm's AppFolio feed was excluded as a name collision.",
+   "unknowns": "11 of 13 live listings have no explicit day count anywhere."
+  },
+  {
+   "account_id": "9bdd9aaf-cba3-4216-a0e4-b45cbe55c229",
+   "domain": "atlantichousing.org",
+   "name": "Atlantic Housing Foundation",
+   "listing_model": "apartment-community",
+   "live_listings": null,
+   "feed_url": "",
+   "category": "no_days",
+   "listing": {
+    "name": "Tall Timbers Apartments",
+    "address_full": "Tall Timbers Apartments, Houston, TX",
+    "days": null,
+    "days_signal": null,
+    "listed_date": null,
+    "source_url": "https://www.apartments.com/tall-timbers-apartments-houston-tx/05cj040/",
+    "still_live_on_feed": null,
+    "attribution": "Tall Timbers Apartments is one of the 37 communities AHF owns and operates (atlantichousing.org/development-and-renovation-projects/)."
+   },
+   "evidence": "Apartment-community operator: 37 communities on community sites and RentCafe/apartments.com. Units show move-in dates only, no listed-for-rent date.",
+   "unknowns": "No per-unit days exist for these communities; which floor plans are open today not checked."
+  },
+  {
+   "account_id": "65ab1cee-7179-47d0-a2bc-fd2551fc6bdb",
+   "domain": "jewishhomelife.org",
+   "name": "The Meyer and Roslyn Balser Tower",
+   "listing_model": "none-found",
+   "live_listings": 0,
+   "feed_url": "",
+   "category": "none",
+   "listing": null,
+   "evidence": "HUD Section 202/8 senior building run on a waiting list (jewishhomelife.org apartments and eligibility pages, 2025 application packet). No live unit listings.",
+   "unknowns": "Whether the ~20% market-rate units have open availability; nothing advertised."
+  }
+ ]
+}

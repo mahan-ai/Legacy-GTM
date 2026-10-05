@@ -1,0 +1,19 @@
+{
+  "name": "Atrium Management Company",
+  "domain": "meetatrium.com",
+  "location": "Orlando, FL (also VA); portfolio across Florida and Virginia",
+  "listing_model": "mixed",
+  "feed_url": "https://atriummanagement.appfolio.com/listings/listings",
+  "platform": "AppFolio (single feed carries both single-family homes and individual apartment-community units)",
+  "live_listings": "20+ live listings seen in feed sample: single-family homes (e.g. 517 San Juan Blvd, 418 Brentwood Club Cv, 765 Hendrix Ave) plus per-unit apartment-community listings (Cranes Landing, The Avenues at Winter Springs, The Rembrandt/The Julian, The Catalina, The Monterrey, Barber Park/Fairview, Aston Square) - full feed not exhaustively paginated within budget.",
+  "zillow_checked": 3,
+  "zillow_matched": 2,
+  "dom_listed_date": {"median": 36.5, "max": 50, "n_30plus": 1, "n_60plus": 0, "n_90plus": 0},
+  "oldest": {"address": "517 San Juan Blvd, Orlando, FL 32807", "days_listed_date": 51, "listed_for_rent_date": "2026-08-15",
+             "days_counter": 50, "zillow_url": "https://www.zillow.com/homes/517-San-Juan-Blvd-Orlando,-FL-32807_rb/",
+             "still_live_on_feed": true, "attribution": "Confirmed - Zillow description text is a verbatim match to the AppFolio feed listing, and explicitly states 'This property is professionally managed by Atrium Management.'",
+             "price_cuts_or_specials": "Price dropped 9/25/2026 from $2,075 (listed 8/15/2026) to $1,900 (-8.4%); feed also shows $75 Resident Benefit Package + $60 internet fee as required add-ons."},
+  "verdict": "SLOW LISTING FOUND (30+)",
+  "notes": "Atrium is a mixed-model PM: single-family homes are listed per-address (own AppFolio feed, individually addressable, syndicate to Zillow as 'House for rent' pages with full days-on-Zillow + price history), while larger multifamily communities (9,000+ doors across FL/VA per meetatrium.com) are listed per-unit within the same AppFolio feed but syndicate to Zillow's building-level /apartments/ pages without per-unit day counters - consistent with the brief's per-address vs apartment-community split. Of 3 single-family addresses checked on Zillow: 517 San Juan Blvd matched cleanly at 50 days on Zillow (listed 8/15/2026, one price cut since) - a clear 30+ slow listing. 765 Hendrix Ave matched at 23 days (listed 9/12/2026, prior listing removed 8/15 after being listed 8/5 - i.e. this unit relisted once already, resetting the counter; still under 30 on the current cycle). 418 Brentwood Club Cv did not resolve to an active Zillow rental page in 2 attempts (resolved to a static Zestimate/sale view) - excluded from DOM stats.",
+  "unknowns": "Did not exhaustively page through the full AppFolio feed, so the true total live-listing count and whether a longer (60+/90+ day) single-family listing exists elsewhere in the portfolio is unverified. 418 Brentwood Club Cv's actual listing status/age could not be determined. No apartment-community unit's per-unit listed date was found or expected to be found, per classification rules."
+}

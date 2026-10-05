@@ -1,0 +1,25 @@
+{
+  "name": "KRS Property Management",
+  "domain": "raleighproperty.management",
+  "location": "Raleigh / Wake County, NC (one of ~10 offices of the KRS Holdings network spanning NC and VA)",
+  "listing_model": "per-address",
+  "feed_url": "https://www.raleighproperty.management/raleigh-homes-for-rent",
+  "platform": "Custom 'nesthub'/'alli' JS listings widget (propertymanagerwebsites.com template); separate Propertyware instance (app.propertyware.com/pw/...) is used only for tenant/owner portal login, not the public listings feed",
+  "live_listings": 20,
+  "zillow_checked": 12,
+  "zillow_matched": 5,
+  "dom_listed_date": {"median": 69, "max": 102, "n_30plus": 5, "n_60plus": 4, "n_90plus": 1},
+  "oldest": {
+    "address": "5059 Avenida Del Sol Dr, Raleigh, NC 27616",
+    "days_listed_date": 102,
+    "listed_for_rent_date": "2026-06-24",
+    "days_counter": 102,
+    "zillow_url": "https://www.zillow.com/homes/5059-Avenida-Del-Sol-Raleigh,-NC-27616_rb/",
+    "still_live_on_feed": true,
+    "attribution": "Exact match on rent ($1,575, after a price cut from $1,700), address, and 2bd/1.5ba townhome spec between KRS's own raleigh-homes-for-rent page and the Zillow rental listing. No explicit company name in the Zillow description.",
+    "price_cuts_or_specials": "Listed for rent 6/24/2026 at $1,700 -> price cut to $1,575 on 8/3/2026 (-7.4%); still listed and unleased as of 2026-10-05"
+  },
+  "verdict": "SLOW LISTING FOUND (30+)",
+  "notes": "20 live listings visible on raleighproperty.management/raleigh-homes-for-rent (page is JS-rendered; curl could not see them, content retrieved via Exa's rendered fetch/search cache instead). Checked 12 of the 20 (favoring ones shown as immediately available over ones with a stated future move-in date, and de-prioritizing an Elizabeth City, NC cluster that is geographically far from Raleigh). Of the 5 matched, ALL are at 30+ days on Zillow (55, 60, 69, 83, 102 days) -- a consistently slow-moving feed. Two listings (838 Parc Townes Dr Wendell and 4136 Trevino Dr Durham) carry explicit 'FREE RENT' move-in specials, another slow-absorption signal.",
+  "unknowns": "6 of the 12 checked addresses (1904 Beckwood Ct, 1208 Tobacco Barn Rd, 849 Parc Townes Dr, 617 E Cabarrus St, 1196 Channel Drop Loop [unmatched rent field], 1020 Lancaster St, 209 Moline St) resolved on Zillow to for-sale Zestimate / off-market pages rather than an active rental listing -- could not verify days-on-market for these; unclear whether KRS inconsistently syndicates to Zillow or these specific units simply aren't cross-posted there. (Note: 1196 Channel Drop Loop DID resolve to an active rental listing at 60 days, included in the 5 matches above -- the other 5 did not.) Did not check whether raleigh-homes-for-rent paginates beyond the 20 visible listings (KRS's sister site krsholdings.com shows a '?pg=4' pagination pattern for Richmond, suggesting more Raleigh listings may exist beyond what was captured)."
+}

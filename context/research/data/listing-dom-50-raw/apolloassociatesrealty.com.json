@@ -1,0 +1,25 @@
+{
+  "name": "Apollo Associates Realty",
+  "domain": "apolloassociatesrealty.com",
+  "location": "Atlanta metro, GA (Atlanta, College Park, South Fulton, Decatur)",
+  "listing_model": "per-address",
+  "feed_url": "https://apolloassociates.appfolio.com/listings",
+  "platform": "AppFolio",
+  "live_listings": 11,
+  "zillow_checked": 11,
+  "zillow_matched": 2,
+  "dom_listed_date": {"median": 28.5, "max": 40, "n_30plus": 1, "n_60plus": 0, "n_90plus": 0},
+  "oldest": {
+    "address": "829 Blue Hill Ln, Atlanta, GA 30349",
+    "days_listed_date": 40,
+    "listed_for_rent_date": "2026-08-26",
+    "days_counter": 39,
+    "zillow_url": "https://www.zillow.com/homes/829-Blue-Hill-Lane-Atlanta,-GA-30349_rb/",
+    "still_live_on_feed": true,
+    "attribution": "Confirmed - 5bd/3ba and $2,700 rent (price change 8/31/2026) match AppFolio feed exactly",
+    "price_cuts_or_specials": "Price change 8/31/2026 (no stated amount change shown, listed at $2,700); none on feed itself"
+  },
+  "notes": "Feed pulled via curl from apolloassociates.appfolio.com/listings (162 listing-item matches in markup, 12 distinct listing blocks, 1 is a placeholder '0000 Potential Properties' excluded -> 11 real live listings). All show 'Available NOW' on the feed itself (no listed-date field in AppFolio markup), so DOM had to come entirely from Zillow. Second usable match: 3695 Morning Creek Dr S, Atlanta GA 30349 - 18 days on Zillow, listed 9/16/2026, $1,800/3bd-2ba matches feed exactly (not 30+, excluded from oldest pick). Four addresses (306 Henry Aaron Ave SW #2, #3; 1184 Lucile Ave SW #3, #4) resolved to the correct property on Zillow but all show 'Off market' status with no price-history table, so no usable DOM data - beds/baths matched the feed but rent is Zestimate-only (not a firm commitment, so these are not counted in zillow_matched). Five addresses (875 York Ave B, 782 Cascade Ave A, 2049 MLK Jr Dr, 808 McDonough Blvd, 4110 Glenwood Rd B) failed to resolve to the correct property in both attempts (Zillow _rb/ slug returned unrelated cities/states each time) - true not-found, not necessarily off-market.",
+  "verdict": "SLOW LISTING FOUND (30+)",
+  "unknowns": "Could not verify DOM for 5/11 listings (Zillow slug mismatch, 2 attempts each, see notes). The 4 'Off market' Henry Aaron/Lucile units may still be live rentals under Apollo's management but Zillow shows no current rental price history for them, so days-on-market is unknown for those. No independent source checked beyond AppFolio feed + Zillow (no Buildium/other portal checked since AppFolio feed was confirmed to exist)."
+}

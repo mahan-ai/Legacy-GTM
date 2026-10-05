@@ -11,7 +11,12 @@ from __future__ import annotations
 
 from ..ingest.ledger import Ledger
 
-RESEARCH_STAGES = ('intake', 'discover', 'identify', 'tier', 'write', 'judge', 'stamp')
+RESEARCH_STAGES = ('intake', 'discover', 'identify', 'tier', 'write', 'judge', 'stamp',
+                   # Account-level listing research (listings.py, spec
+                   # context/process/16-research-driven-allocation.md R5). Its
+                   # own runs, never part of the seven-station hook pipeline;
+                   # listed here so one vocabulary covers every research stage.
+                   'listings')
 
 # Per-stage closed set of reasons a `stop()` may cite. `tier` never stops a
 # row (it only moves lanes, decisions.md "mentorship: equal split with
@@ -56,6 +61,15 @@ REASONS: dict[str, frozenset[str]] = {
         'stamp:hook_missing',
         'stamp:write_failed',
     }),
+    # One row = one account. Passed = the account got a listing_category fact
+    # (with_days, no_days and none are all passes).
+    'listings': frozenset({
+        'listings:not_needed',    # facts-needed row asks for no listing fact; never prompted
+        'listings:bad_input',     # accounts-file row with no account id, or neither domain nor name
+        'listings:duplicate',     # same account id twice in the accounts file (first one kept)
+        'listings:no_response',   # account missing from every response file
+        'listings:bad_shape',     # response unparseable, or the account object breaks the schema
+    }),
 }
 
 # Informational markers. A flag never affects balance() and a row may carry
@@ -85,6 +99,15 @@ FLAGS: dict[str, frozenset[str]] = {
         'judge:dropped_to_mentorship',
     }),
     'stamp': frozenset({'stamp:dry_run'}),
+    # Downgrades: the account still passes, on a lower category.
+    'listings': frozenset({
+        'listings:unsupported_days',  # with_days without an explicit 30+ days signal + source_url -> no_days
+        'listings:unattributed',      # listing not tied to the firm -> no_days (none without a name)
+        'listings:not_live',          # listing no longer on the firm's feed -> none
+        'listings:no_name',           # with_days/no_days but no listing name -> none
+        'listings:no_source',         # listing name with no source URL at all -> none
+        'listings:days_recomputed',   # model's days disagreed with today - listed_date; the date won
+    }),
 }
 
 

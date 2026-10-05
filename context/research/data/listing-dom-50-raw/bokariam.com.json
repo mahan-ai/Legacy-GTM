@@ -1,0 +1,17 @@
+{
+  "name": "Bokari (BOKARI Asset Management)",
+  "domain": "bokariam.com",
+  "location": "Jackson, MS (HQ) + Houston TX / Mississippi / Louisiana / Alabama / Maryland, per their own site",
+  "listing_model": "none-found",
+  "feed_url": "",
+  "platform": "Wix (marketing site only, no listings portal found)",
+  "live_listings": 0,
+  "zillow_checked": 0,
+  "zillow_matched": 0,
+  "dom_listed_date": {"median": null, "max": null, "n_30plus": 0, "n_60plus": 0, "n_90plus": 0},
+  "oldest": {"address": "", "days_listed_date": null, "listed_for_rent_date": "", "days_counter": null,
+             "zillow_url": "", "still_live_on_feed": null, "attribution": "", "price_cuts_or_specials": ""},
+  "verdict": "NO LISTINGS FOUND",
+  "notes": "bokariam.com (non-www and www) returns a Wix 'ConnectYourDomain' 404 error to direct curl requests (checked 2026-10-05) - the domain is not properly pointed at its Wix site from our network/UA, though Exa's fetch returned the live homepage content, confirming the site exists and is reachable by Exa's crawler. The homepage (https://www.bokariam.com/, fetched via Exa 2026-10-05) is purely a marketing/owner-acquisition site ('BOKARI Asset Management... Houston, Texas, Mississippi, Louisiana, and Alabama... since 2017') describing NOI, capital gains, and cash-flow services to property OWNERS - there is no tenant-facing 'Available Rentals,' 'Vacancies,' or 'Listings' link or page. Tried /vacancies, /available-rentals, /listings on bokariam.com - all CRAWL_NOT_FOUND. Tried AppFolio subdomain guesses (bokariam, bokari) - both resolved to AppFolio's page-not-found-sub. Web searches for 'Bokari Asset Management' + rental/vacant/for rent and for any Zillow/Apartments.com listing attributed to Bokari returned only directory listings (LinkedIn, Alignable, MapQuest) describing the company, zero live rental listings. Note: a same-sounding but unrelated company, 'Bokani Property Management Group' (Royal Oak, MI, founded 2018, different company/domain bokanipmg.com), surfaced in search and was excluded as a mismatch.",
+  "unknowns": "Could not determine whether Bokari has any live rental inventory right now - they may manage properties without a public-facing marketing/listing page (e.g., leasing filled directly or via Facebook/private channels not indexed), or their listings could be gated behind a tenant portal not discovered by search. Could not verify the true current content of bokariam.com directly (our curl access to the domain itself returned a Wix DNS/connection error) - relied on Exa's cached fetch of the homepage only. No way to assess listing age/days-on-market with zero listings found."
+}

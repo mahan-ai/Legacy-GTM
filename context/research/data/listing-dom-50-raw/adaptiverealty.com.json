@@ -1,0 +1,25 @@
+{
+  "name": "Adaptive Realty",
+  "domain": "adaptiverealty.com",
+  "location": "Los Angeles, CA (Echo Park, Silver Lake, Highland Park, Lincoln Heights, Santa Monica, Boyle Heights, West Hollywood)",
+  "listing_model": "per-address",
+  "feed_url": "https://adaptive.appfolio.com/listings",
+  "platform": "AppFolio, syndicated to Zillow Rentals",
+  "live_listings": 44,
+  "zillow_checked": 17,
+  "zillow_matched": 7,
+  "dom_listed_date": {"median": 17.5, "max": 51, "n_30plus": 1, "n_60plus": 0, "n_90plus": 0},
+  "oldest": {
+    "address": "259 Rosemont Ave, Los Angeles, CA 90026",
+    "days_listed_date": 51,
+    "listed_for_rent_date": "~2026-08-15 (inferred: today 2026-10-05 minus the 51-day counter; the page's visible price-history table only goes back to 8/27/2026 under 'Show more', the true first 'Listed for rent' row is further back and was not expanded)",
+    "days_counter": 51,
+    "zillow_url": "https://www.zillow.com/homes/259-Rosemont-Ave-Los-Angeles,-CA-90026_rb/",
+    "still_live_on_feed": true,
+    "attribution": "Confirmed - Zillow listing description is Adaptive Realty's exact boilerplate ('Adaptive Realty is a progressive management company based in Los Angeles... #adaptiverealty'), base rent $2,100 (before the $300/mo 12-month special) exactly matches the AppFolio feed's current listing (listing_id 239, '259 ROSEMONT AVE., LOS ANGELES, CA 90026 | $2,100 | 2 bd, 1 ba, 590 Sq. Ft.'), confirmed still live on the AppFolio feed as of 2026-10-05",
+    "price_cuts_or_specials": "5 price cuts in the visible table alone: 8/27 $2,300 -> 9/1 $2,250 -> 9/8 $2,200 -> 9/23 $2,150 -> 10/1 $2,100 (current), i.e. down 8.7% over 6 weeks while still unrented; plus an active '$300 off/month for 12 months' move-in special layered on top"
+  },
+  "verdict": "SLOW LISTING FOUND (30+)",
+  "notes": "AppFolio feed confirmed live with exactly 44 listings (full embedded map-marker JSON extracted, not a sample). AppFolio's own detail pages expose almost no 'available date' signal - 43 of 44 say simply 'Available Now' (1 says 'Available 10/12/26'), so address selection for Zillow checks used lowest listing_id as a proxy for tenure in the system, which turned out to correlate well with real Zillow age. Checked 17 of 44 addresses on Zillow (2026-10-05): 7 resolved to a live, attributable Zillow rental listing (all carrying Adaptive Realty's identical boilerplate description, confirming the same management company lists its units across multiple buildings) with the following 'days on Zillow' counters - 259 Rosemont Ave: 51 days (oldest, 5 recorded price cuts, still live); 5733 Benner St APT 9: 26 days (rent matches exactly, 1 price-history row '9/8/2026 Listed for rent $3,150'); 4424 Burns Ave APT 1: 18 days; 1134 Princeton St #B (Santa Monica): 17 days; 735 N Soto St #735: 15 days; 1446 Yale St #B (Santa Monica): 6 days (exact 'Listed for rent 9/28/2026' row); 851 N San Vicente Blvd APT 128 (West Hollywood): attribution confirmed via boilerplate but the DOM counter was cut off in the fetch (not re-fetched - budget). The other 10 of 17 checked failed to resolve to the correct unit: 6 came back as 'Off market'/Zestimate-only building pages with no rental data (832 N Beaudry Ave #5, 252 S Avenue 18 #2, 2601 E 1st St, 425 N Vendome St, 1015 N New Hampshire Ave, 2603 E 1st St), and 4 resolved to the WRONG CITY entirely despite the full 'Los Angeles, CA' address string in the URL - South Gate CA (363 S Leslie Way), Woburn MA (139 S Occidental Blvd #402), Chicago IL (2017 E Michigan Ave), and one retry error (201 N Avenue 55, CRAWL_UNKNOWN_ERROR) - a Zillow geocoding quirk worth flagging, not a data gap on Adaptive's side.",
+  "unknowns": "The exact first 'Listed for rent' calendar date for 259 Rosemont Ave was not pulled (the visible price-history table truncates at a 'Show more' link beyond the 8/27/2026 row; the 51-day counter is the more reliable anchor and implies an original list date around 2026-08-15). Whether 259 Rosemont Ave has been re-listed before (i.e., whether the 'listing updated September 30' reflects a relist that reset the 51-day counter per the brief's caveat about counters resetting) could not be confirmed - no earlier 'listing removed' event was visible in the truncated history. The remaining 27 of 44 live Adaptive Realty listings were not checked on Zillow at all (budget) - some could plausibly be older than 51 days. 851 N San Vicente Blvd's actual day count is unconfirmed (truncated fetch)."
+}

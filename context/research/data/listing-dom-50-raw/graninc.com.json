@@ -1,0 +1,17 @@
+{
+  "name": "Gran, Inc.",
+  "domain": "graninc.com",
+  "location": "Seattle/Tacoma, WA metro + Colorado Springs, CO",
+  "listing_model": "apartment-community",
+  "feed_url": "https://www.graninc.com/communities/ (community directory; each community also has its own graninc.com subdomain, e.g. https://www.spanishhills.graninc.com/, https://www.scarborough.graninc.com/, https://www.villagegreen.graninc.com/)",
+  "platform": "Own community websites (Apartments247-style template) + aggregator syndication (apartments.com)",
+  "live_listings": null,
+  "zillow_checked": 0,
+  "zillow_matched": 0,
+  "dom_listed_date": {"median": null, "max": null, "n_30plus": 0, "n_60plus": 0, "n_90plus": 0},
+  "oldest": {"address": "", "days_listed_date": null, "listed_for_rent_date": "", "days_counter": null,
+             "zillow_url": "", "still_live_on_feed": null, "attribution": "", "price_cuts_or_specials": ""},
+  "verdict": "LISTINGS BUT NO DAYS",
+  "notes": "Classic apartment-community operator per the brief's definition: whole communities leased unit-by-unit through community websites (graninc.com + per-community subdomains), not individual per-address Zillow pages. 25 communities found on https://www.graninc.com/contact/ community-select dropdown (fetched 2026-10-05): 9200 Redmond Place, Aspen Bluff, Autumn Ridge Apartments, Candlewood Apartment Homes, Cedar Grove Apartments, Crystal Manor, Greencrest Apartments, Kingsborough, Largo Vista Apartments, Mar Vista Apartments, North Country Manor Apartments, Parkwood, Riverview Apartments, Sammamish Beach Club, Scarborough Townhomes, Shannon South Apartments, Summerhill Apartments, The Q Apartments, The Residence at Skyway, Tiki Apartments, Trailside Apartments, University Park and The Dolphin Apartments, Valley View Apartments, Village Green, Spanish Hills. Per brief step 4 (apartment-community: do not crawl per-unit, just check for any per-unit listed date), checked Spanish Hills (Tacoma, WA) on apartments.com (https://www.apartments.com/spanish-hills-tacoma-wa/etsjtlp/, fetched 2026-10-05): per-unit floor plan table shows individual units (e.g. SPH-75, SPH-03, SPH-06, SPH-05, SPH-17) with price and sqft, but availability field for every unit reads simply 'Now' -- no listed-on date or days-on-market figure exists anywhere in the aggregator data. Gran's own community sites (spanishhills.graninc.com, scarborough.graninc.com, villagegreen.graninc.com) show floor-plan/e-brochure pages with rent ranges but no per-unit availability dates at all on the firm's own site.",
+  "unknowns": "No per-unit listed/available date exists on Gran's own sites or on the one aggregator (apartments.com) checked, so no days-on-market figure could be produced for any Gran Inc. community under this method -- consistent with the apartment-community classification where the brief says not to crawl further. Did not check all 25 communities individually (budget); it is unknown whether any other Gran community or any other aggregator (Zillow's own /apartments/ building pages, RentCafe, etc.) exposes a per-unit date anywhere. True number of live units across the portfolio was not tallied."
+}

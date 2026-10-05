@@ -1,0 +1,17 @@
+{
+  "name": "Vivo Living Charlotte",
+  "domain": "vivolivingcharlottenc.com",
+  "location": "Charlotte, NC 28262 (single community: 8503 N Tryon St, Mineral Springs-Rumble Road area)",
+  "listing_model": "apartment-community",
+  "feed_url": "https://www.vivolivingcharlottenc.com/floorplans/ (JS-rendered apartments247.com CMS widget, no raw feed accessible via curl/Exa fetch)",
+  "platform": "apartments247.com (community site); syndicated to Apartments.com, ForRent.com, Apartment Finder, Realtor.com, Homefinder.com; NOT listed on Zillow (Zillow's own community page states 'There are currently no available units for Vivo Living Charlotte on Zillow')",
+  "live_listings": null,
+  "zillow_checked": 1,
+  "zillow_matched": 0,
+  "dom_listed_date": {"median": null, "max": null, "n_30plus": 0, "n_60plus": 0, "n_90plus": 0},
+  "oldest": {"address": "", "days_listed_date": null, "listed_for_rent_date": "", "days_counter": null,
+             "zillow_url": "https://www.zillow.com/apartments/charlotte-nc/vivo-living-charlotte/CjfnxH/", "still_live_on_feed": null, "attribution": "", "price_cuts_or_specials": ""},
+  "notes": "This is a single 91-unit apartment community (built 2022, 2 stories, one address: 8503 N Tryon St, Charlotte NC 28262), not a multi-property portfolio - the firm's domain IS the community's leasing site. Per brief's apartment-community rule, did not crawl per-unit; recorded whether any per-unit listed date exists. ANSWER: yes, several third-party aggregators DO show per-unit 'Availability' fields with specific unit numbers (e.g. Apartments.com: Unit 923 'Now', Unit 513 'May 13', Unit 510 'May 13'; ForRent.com: Unit 513 '5/13/25', Unit 510 '5/13/25'; Realtor.com: 'Unit 122 currently available', '2 units available from Sep 25'). However these are move-in AVAILABILITY dates (when a unit becomes vacant/ready), not LISTED dates (when the unit was first marketed) - the method's DOM definition does not apply cleanly to this field. Also, the ForRent page is dated 2025-04-28 and Realtor.com 2025-06-14 in their own metadata, so the 'May 13' / 'Sep 25' dates likely reflect last year's cache, not live 2026 data - cannot confirm these are current. Rent range across sources is inconsistent ($1,059-$1,349 on Apartments.com/ForRent vs $1,404-$1,634 on Realtor.com vs $1,219-$1,449 on Homefinder), reinforcing that several of these aggregator snapshots are stale/non-live.",
+  "verdict": "LISTINGS BUT NO DAYS",
+  "unknowns": "Could not confirm the live, current (Oct 2026) rent/availability for this community - the vivolivingcharlottenc.com floorplans page itself only rendered a JS shell (no pricing data accessible without a real browser), and third-party aggregator snapshots conflict with each other and carry 2025 cache dates, so no reliable current per-unit availability or days-on-market figure could be verified as of 2026-10-05. Whether the 'available from' dates found represent true listing age is unknown - they are move-in-ready dates, not first-marketed dates, so even if current they would not satisfy the brief's DOM definition."
+}

@@ -1,0 +1,25 @@
+{
+  "name": "Coldwell Banker Realty Rental Division-Hyde Park",
+  "domain": "chicagoapartmentfinders.com",
+  "location": "Chicago, IL (citywide + suburbs)",
+  "listing_model": "per-address",
+  "feed_url": "https://www.chicagoapartmentfinders.com/?page=browser&status=2,21",
+  "platform": "RealtyMX (own site) + cooperating MLS/MRED co-broke listings",
+  "live_listings": "30+ rows visible on one sort page alone (price-sorted; page continues past $7,250 with no end reached) - exact total not counted. Of the rows reviewed, 10 carry an 'Exclusive' tag, meaning they are this firm's own direct/managed listings: 201 N Westshore Dr #2308 ($3,400), 1050 W Monroe #1050-309 ($3,388), 850 Lexington Circle West ($3,300), 1050 W Monroe #1050-318 ($3,266), 2445 W Harrison #2 ($2,950), 2528 W Charleston #1 ($2,850), 3943 W Addison #1R ($2,050), 6737 S Merrill Ave #1N ($1,800), 3237 W Wilson #2 ($1,450), 1408-10 E 62nd Pl #1408-3 ($1,395). The remaining rows (street-name-only addresses, no unit number, prices from $7,250 up to $16,392) are MLS co-broke/luxury listings without the 'Exclusive' tag - likely NOT this firm's own managed inventory, so excluded from DOM analysis.",
+  "zillow_checked": 8,
+  "zillow_matched": 3,
+  "dom_listed_date": {"median": null, "max": null, "n_30plus": 0, "n_60plus": 0, "n_90plus": 0},
+  "oldest": {
+    "address": "not determinable - no active Zillow rental listing found for any checked address",
+    "days_listed_date": null,
+    "listed_for_rent_date": "",
+    "days_counter": null,
+    "zillow_url": "",
+    "still_live_on_feed": null,
+    "attribution": "",
+    "price_cuts_or_specials": ""
+  },
+  "verdict": "LISTINGS BUT NO DAYS",
+  "notes": "Site has no exposed 'listed date' field via curl (fully JS/AJAX-rendered via RealtyMX backend; curl only returns the page shell). Exa fetch does render the listing rows, so address/price/beds/baths were pulled that way, but no date field is present in the rendered content either - the 'Listed On (Oldest to Recent)' sort option exists in the UI but its underlying query param could not be determined within budget, so sorting by listing age was not achieved; addresses were instead taken from the default price-sort view. Checked 8 of the 10 'Exclusive' addresses on Zillow (2026-10-05), with 1 retry round adding exact unit numbers per the brief's variant rule: (1) 201 N Westshore Dr -> resolved to a DIFFERENT unit (APT 2006, not #2308) that is a FOR-SALE MLS listing ($382,500, '4 days on Zillow') - unit mismatch, excluded as non-attributable; (2) 850 Lexington Circle West -> resolved to Orlando, FL results (wrong city entirely) - excluded; (3) 2445 W Harrison St #2 -> matched on retry (4bd/2ba) but page shows 'Off market'/'Price Unknown', no rental price-history or DOM counter; (4) 2528 W Charleston St #1 -> building-level MultiFamily sale value page, no rental DOM; (5) 3943 W Addison St #1R -> building-level (8bd whole-building) MultiFamily page, not the specific unit, no rental DOM; (6) 6737 S Merrill Ave #1N -> 'Closed' SALE record ($50,000), no current rental data; (7) 3237 W Wilson Ave #2 -> matched on retry (3bd/1ba) but 'Off market', no DOM; (8) 1050 W Monroe #1050-309 -> matched exactly on retry (2bd/2ba, built 2018) but no price/DOM shown, Rent Zestimate only. Net result: zero of the 8 checked addresses yielded an active Zillow rental listing with a 'days on Zillow' counter or rental price-history table - Zillow simply does not appear to carry active-for-rent data for this firm's inventory right now (either not syndicated, or indexed only as sale/building records).",
+  "unknowns": "True days-on-market for any Coldwell Banker/Chicago Apartment Finders exclusive listing could not be verified via Zillow - no active rental page was found for any of the 8 checked. The 2 remaining 'Exclusive' addresses (1050 W Monroe #1050-318, 1408-10 E 62nd Pl #1408-3) were not checked (budget). Whether the firm syndicates to Zillow Rental Manager at all, or relies solely on its own site + Apartments.com/Zumper, is unknown - a next step would be to check Apartments.com or Zumper directly for a 'days listed' indicator, since Zillow is clearly not the right data source for this firm. The exact total live-listing count was not fully enumerated (page did not show a visible end/page-count within the fetch window)."
+}

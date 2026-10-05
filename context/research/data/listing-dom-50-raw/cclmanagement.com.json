@@ -1,0 +1,25 @@
+{
+  "name": "CCL Management",
+  "domain": "cclmanagement.com",
+  "location": "Madison, WI (Dane County) — listings span Madison, Sun Prairie, DeForest, Fitchburg, Monroe, Belleville, Black Earth, Cottage Grove, Verona, Oregon WI",
+  "listing_model": "per-address",
+  "feed_url": "https://cclmanagement.com/rental-properties/",
+  "platform": "Own WordPress/real-estate listing plugin (not AppFolio/Buildium/ShowMojo); CCL operates as a real-estate brokerage, syndicates to Zillow/MLS directly",
+  "live_listings": 25,
+  "zillow_checked": 12,
+  "zillow_matched": 12,
+  "dom_listed_date": {"median": 28.5, "max": 172, "n_30plus": 6, "n_60plus": 5, "n_90plus": 1},
+  "oldest": {
+    "address": "301 Harbour Town Dr #209, Madison, WI 53717",
+    "days_listed_date": 172,
+    "listed_for_rent_date": "2026-04-15",
+    "zillow_url": "https://www.zillow.com/homes/301-Harbour-Town-Dr-209-Madison,-WI-53717_rb/",
+    "days_counter": 172,
+    "still_live_on_feed": true,
+    "attribution": "Confirmed match: rent $1,595 matches CCL site listing exactly ('1 Bedroom West Side Condo - 301 Harbour Town Drive #209, Madison - $1,595 per Month'); description/amenity-tag style (Professionally Managed, Clubhouse, Pool, Washer and Dryer bullet format) matches CCL's standard template; address confirmed still present on CCL's own live /rental-properties/ feed as of 2026-10-05.",
+    "price_cuts_or_specials": "Relist pattern, not a single price cut: listed 7/8/2024 at $1,395, removed/relisted 3/24/2025 at $1,450 (+3.9%), removed again, relisted 4/15/2026 at $1,595 (+10%) — the counter reset each relist, so the Zillow 'days on Zillow' (172) reflects only the current listing cycle since 4/15/2026, not the full vacancy history."
+  },
+  "verdict": "SLOW LISTING FOUND (30+)",
+  "notes": "CCL Management is a Madison WI leasing/property-management brokerage for single-family homes, condos, duplexes, and small multi-unit buildings (per-address model), matching CRM sub-niche 'Third-party PM.' Pulled 25 live listings directly from cclmanagement.com/rental-properties/ today. Checked 12 addresses on Zillow (all 12 resolved and matched after allowing retries for 2 addresses that needed the apt/unit suffix adjusted: 548 Seminole Way required '-Apt-A-' appended; 17 S Wickham Ct resolved only WITHOUT the unit number). Days-on-Zillow distribution across the 12 checked: 2, 3, 4, 5, 10, 18, 39, 65, 67, 83, 87, 172 — median 28.5, 6 of 12 (50%) at 30+ days, 5 at 60+, 1 at 90+. One address (75 Tower Dr, Sun Prairie) has an explicit historical Zillow price-history row sourced 'CCL Management' (2019 listing), directly confirming this firm as the listing agent of record for that property type/pattern, strengthening attribution confidence for the rest. Two addresses (2639 Osmundsen Rd and 17 S Wickham Ct) carry a 'Privately Managed by Owner' feature tag on Zillow alongside CCL's usual 'Professionally Managed' tag seen elsewhere — flagged as a minor inconsistency but rent figures match CCL's site exactly for both, so kept in the matched set rather than excluded.",
+  "unknowns": "Did not check the remaining 13 of 25 live listings on Zillow (budget); a different subset could shift the median/max modestly, though the oldest found (301 Harbour Town Dr, 172 days) is unlikely to be beaten given it was already the clear outlier among the 12 sampled. Could not verify whether CCL itself has a longer-standing record for the 301 Harbour Town Dr unit beyond the current relist cycle (Zillow's 'days on Zillow' resets on every relist, so true cumulative vacancy time at that unit may be greater or could reflect normal turnover between different tenants). No price-drop or move-in-special language found on CCL's own site text for any of the 12 checked listings (CCL's listing copy doesn't surface specials)."
+}

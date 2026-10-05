@@ -1,0 +1,17 @@
+{
+  "name": "JK Residential Services Inc",
+  "domain": "jkrsi.com",
+  "location": "Los Angeles / San Fernando Valley / South Bay, Southern California",
+  "listing_model": "apartment-community",
+  "feed_url": "none single feed -- per-community RentCafe pages (e.g. https://www.rentcafe.com/apartments/ca/valley-village/burbank-pointe-apartments/default.aspx)",
+  "platform": "RentCafe",
+  "live_listings": null,
+  "zillow_checked": 0,
+  "zillow_matched": 0,
+  "dom_listed_date": {"median": null, "max": null, "n_30plus": 0, "n_60plus": 0, "n_90plus": 0},
+  "oldest": {"address": "", "days_listed_date": null, "listed_for_rent_date": "", "days_counter": null,
+             "zillow_url": "", "still_live_on_feed": null, "attribution": "", "price_cuts_or_specials": ""},
+  "verdict": "LISTINGS BUT NO DAYS",
+  "notes": "Apartment-community model confirmed via Burbank Pointe Apartments (12254 Burbank Blvd, Valley Village, CA), which explicitly states 'Property managed by: JK Residential Services' on its RentCafe page (https://www.rentcafe.com/apartments/ca/valley-village/burbank-pointe-apartments/default.aspx, 'Updated today'). jkrsi.com's own site has per-property service-request-form pages (e.g. jkrsi.com/pva/ for PVA-Park View, jkrsi.com/220-2/ for 220-Grand Pointe) confirming a multi-community portfolio, but jkrsi.com/portfolio/ is an unfinished WordPress template page with placeholder text, not a real listings feed. Not crawled further per method step 4 (apartment-community = record communities + check for any per-unit listed date, do not crawl).",
+  "unknowns": "Could not confirm whether JKRSI communities post a per-unit listed/availability date anywhere (brief step 4 question): the one RentCafe page checked (Burbank Pointe) showed only floor-plan-level base rent with a 'prices and availability last updated Today' freshness note, not a unit-level availability-date table (contrast with Atlantic Housing Foundation's Tall Timbers, which does show per-unit dates on apartments.com). Did not check other JKRSI communities' listing pages individually within budget. Total portfolio size is inconsistent across sources, both undated: jkrsi.com homepage says '~50 assets, ~2,000 units'; LinkedIn company page says '~70 assets, ~3,300 units, concentration in LA/Riverside/San Bernardino.'"
+}

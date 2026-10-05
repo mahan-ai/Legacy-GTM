@@ -1,0 +1,17 @@
+{
+  "name": "Oak Leaf Management",
+  "domain": "oakleafmgmt.com",
+  "location": "Houston metro + Sealy, TX and Leesville, LA (per their region list); Apartments.com PMC aggregator also shows Alvin, Baytown, Clute, Conroe, Cypress, Dayton, La Porte, Lake Jackson, Pasadena, Richwood TX",
+  "listing_model": "apartment-community",
+  "feed_url": "https://www.oakleafmgmt.com/properties_residential.htm (region index, no per-unit feed); aggregated at https://www.apartments.com/pmc/oak-leaf-management/wwxh54k/",
+  "platform": "Individual community microsites (e.g. freehillstreetlofts.com) + Apartments.com/HAR.com/Zumper syndication; no AppFolio/Buildium/ShowMojo feed (403-blocked main domain to direct curl, confirmed via Exa fetch instead; checked oakleafmgmt/oakleaf/oakleafmanagement/oakleafproperties.appfolio.com - none are a real feed)",
+  "live_listings": null,
+  "zillow_checked": 0,
+  "zillow_matched": 0,
+  "dom_listed_date": {"median": null, "max": null, "n_30plus": 0, "n_60plus": 0, "n_90plus": 0},
+  "oldest": {"address": "", "days_listed_date": null, "listed_for_rent_date": "", "days_counter": null,
+             "zillow_url": "", "still_live_on_feed": null, "attribution": "", "price_cuts_or_specials": ""},
+  "verdict": "LISTINGS BUT NO DAYS",
+  "notes": "Oak Leaf Management (oakleafmgmt.com, Houston) is a commercial + residential property manager; its residential book is multi-family apartment communities, not per-address single-family/condo rentals (confirmed via properties_residential.htm's region-by-region community list and the Apartments.com PMC aggregator: 13 communities / 2,389 units / 10 cities, caveated as possibly incomplete). NOTE: multiple unrelated companies share similar names on the open web - oakleafpropertymanagement.com (Central FL), oakleafpm.com (Iowa/SD affordable housing), oakleafapts.com (Palmetto FL, operated by 'yalemgmt.com') - these were excluded as out-of-scope, confirmed not the same entity as oakleafmgmt.com. Checked one community in depth (Freehill Street Lofts, 10742 Freehill St, Houston TX 77034, 94 units) across its own site, Apartments.com, HAR.com, and Zumper - every source shows floor-plan-level pricing and 'Available Now' tags, with Zumper showing per-floor-plan 'X units available' counts but no listed/posted date for any individual unit. No per-unit days-on-market signal exists anywhere in the public record for this listing model.",
+  "unknowns": "Only 1 of 13 communities was checked in depth for availability-date fields; the other 12 were not individually crawled (per brief's instruction not to crawl apartment-community firms). True current total live-unit count across all 13 communities is unknown (Apartments.com's 2,389-unit figure is third-party aggregated and explicitly caveated as possibly incomplete). Whether a backend leasing system (RealPage/Entrata/Knock, not identified from the public front end) tracks internal days-on-market was not verified - no portal/admin access."
+}

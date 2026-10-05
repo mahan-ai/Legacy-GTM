@@ -1,0 +1,25 @@
+{
+  "name": "Chesapeake Property Management, Inc.",
+  "domain": "chesapeakepropertymanagement.com",
+  "location": "Baltimore metro area, MD (Anne Arundel, Baltimore, Frederick, Howard, Harford, Carroll counties); public site is chesapeakepropmgmt.com",
+  "listing_model": "per-address",
+  "feed_url": "https://chesapeake.appfolio.com/listings",
+  "platform": "AppFolio",
+  "live_listings": 16,
+  "zillow_checked": 15,
+  "zillow_matched": 15,
+  "dom_listed_date": {"median": 33, "max": 146, "n_30plus": 8, "n_60plus": 5, "n_90plus": 1},
+  "oldest": {
+    "address": "4 Putman Court, Reisterstown, MD 21136",
+    "days_listed_date": 146,
+    "listed_for_rent_date": "2026-05-12",
+    "days_counter": 145,
+    "zillow_url": "https://www.zillow.com/homes/4-Putman-Court-Reisterstown,-MD-21136_rb/",
+    "still_live_on_feed": true,
+    "attribution": "Exact match on rent ($2,250), address, 3bd/2.5ba, and 'Available now' status between Chesapeake's own AppFolio feed and the Zillow rental listing.",
+    "price_cuts_or_specials": "Listed for rent 5/12/2026 at $2,600 -> price cut to $2,450 (7/29/2026, -5.8%) -> $2,350 (8/21/2026, -4.1%) -> $2,250 (9/23/2026, -4.3%); cumulative -13.5% over ~4.5 months with no takers yet"
+  },
+  "verdict": "SLOW LISTING FOUND (30+)",
+  "notes": "15 real live listings found on chesapeake.appfolio.com/listings (a 16th entry, '123 Main Street, Baltimore, MD', is a $0-rent placeholder/demo listing and was excluded from all stats). All 15 real addresses were matched to live Zillow rental pages (one, 1333 W. 40th Street #2, required the #2/unit variant on the 2nd attempt). Days-on-market computed as today (2026-10-05) minus the latest 'Listed for rent' price-history event; Zillow's own 'days on Zillow' counter (which resets on relists) is recorded separately and is close but not identical. 8 of 15 live listings are at 30+ days, 5 at 60+, 1 at 90+. Multiple listings (Cross Fox Ln, Old Trail Rd, Angus Ct, Valley Crossing Cir, Fleet St, Nutwood Ct, Putman Ct) show repeated price cuts, a classic slow-absorption signal.",
+  "unknowns": "27 Silver Birch Court's exact 'latest Listed for rent' date was cut off by the maxCharacters fetch limit; used Zillow's displayed 87-days-on-Zillow counter as a close approximation instead of the exact event date (not re-fetched to conserve budget). Could not confirm whether any of the 15 addresses have been relisted/removed since the 2026-10-05 snapshot."
+}

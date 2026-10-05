@@ -15,6 +15,8 @@ Research CLI.
     python3 -m tools.research stamp    --run 2026-09-14-batch-4 --apply
     python3 -m tools.research report   --run 2026-09-14-batch-4
     python3 -m tools.research acceptance --run 2026-09-14-batch-4 --against context/strategy/data-hook-drafts-batch-4.json
+    python3 -m tools.research listings prepare --accounts FILE --label L    # listing researcher, listings.py
+    python3 -m tools.research listings ingest RESPONSES... --run RUN_ID
 
 `prepare` is the only command that can start a fresh run (`--from`, no
 `--run`): it runs intake then discover over the source file, then calls the
@@ -430,6 +432,21 @@ def cmd_acceptance(args) -> int:
     return 0 if result.get('passed') else 1
 
 
+def cmd_listings(args) -> int:
+    """`listings prepare` / `listings ingest` (listings.py, spec 16 R5). The
+    module writes its own run dir, report and facts file; this only prints."""
+    from . import listings
+
+    if args.action == 'prepare':
+        result = listings.prepare(args.accounts, args.label, args.today,
+                                  batch_size=args.batch_size)
+    else:
+        result = listings.ingest(args.run, args.responses)
+    text, code = listings.render(result, args.action)
+    print(text)
+    return code
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog='python3 -m tools.research')
     sub = p.add_subparsers(dest='command', required=True)
@@ -469,6 +486,19 @@ def build_parser() -> argparse.ArgumentParser:
     pa.add_argument('--run', required=True)
     pa.add_argument('--against', required=True)
     pa.set_defaults(func=cmd_acceptance)
+
+    pl = sub.add_parser('listings')
+    lsub = pl.add_subparsers(dest='action', required=True)
+    lp = lsub.add_parser('prepare')
+    lp.add_argument('--accounts', required=True,
+                    help='CSV (record_id, company_domain, name), plan JSON, or facts-needed JSON')
+    lp.add_argument('--label', default=None)
+    lp.add_argument('--today', default=None, help='YYYY-MM-DD, default today (rehearsals only)')
+    lp.add_argument('--batch-size', type=int, default=5)
+    li = lsub.add_parser('ingest')
+    li.add_argument('responses', nargs='+')
+    li.add_argument('--run', required=True)
+    pl.set_defaults(func=cmd_listings)
 
     return p
 

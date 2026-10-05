@@ -1,0 +1,17 @@
+{
+  "name": "Trilogy Residential Management (Trilogy Real Estate Group)",
+  "domain": "livetrilogy.com",
+  "location": "HQ Chicago, IL (520 W. Erie St) + Miami, FL HQ - owns/manages communities across 14 U.S. cities",
+  "listing_model": "apartment-community",
+  "feed_url": "https://www.livetrilogy.com (portfolio directory, brand site trilogyreg.com); per-property leasing sites e.g. https://www.riversetapts.com/floorplans",
+  "platform": "Per-community branded leasing microsites, also syndicated to RentCafe/Realtor.com/ForRent/Point2Homes",
+  "live_listings": "dozens per community (e.g. Riverset Apartments in Memphis shows ~10 floor plans with multiple units available now across each)",
+  "zillow_checked": 0,
+  "zillow_matched": 0,
+  "dom_listed_date": {"median": null, "max": null, "n_30plus": 0, "n_60plus": 0, "n_90plus": 0},
+  "oldest": {"address": "", "days_listed_date": null, "listed_for_rent_date": "", "days_counter": null,
+             "zillow_url": "", "still_live_on_feed": null, "attribution": "", "price_cuts_or_specials": ""},
+  "verdict": "LISTINGS BUT NO DAYS",
+  "notes": "Confirmed owner-operator: per LinkedIn and Datanyze, Trilogy Real Estate Group is a multifamily real estate investment/development/management firm (founded 2016, Chicago HQ + Miami HQ) that 'buys or builds, and manages its own communities' across 14 U.S. cities, >$5.5B in real estate transaction volume, vertically integrated (own site, fetched 2026-10-05). This matches the CRM's owner-operator sub-niche tag. Portfolio sample from livetrilogy.com and trilogyreg.com/portfolio (fetched 2026-10-05): Optima Old Orchard Woods (Skokie IL), Residences at the Streets of St. Charles (St. Charles MO), Reflection Cove (St. Louis MO), Central Park Apartments (Columbus OH, 292 units), Mirada Apartments (Lewis Center OH, 256 units), Azalea Apartments (Tampa FL, 289 units), Riverset Apartments (Memphis TN), The Lodge at Overland (Rochester MN), The Aurilla (Cottage Grove MN), The Commons at Rivertown (Grandville MI), The Bohen (Minneapolis MN). Checked Riverset Apartments (Memphis) in detail across 4 sources (riversetapts.com/floorplans, Realtor.com, UTHSC off-campus housing portal, Point2Homes, ForRent.com - all fetched 2026-10-05): every source shows a per-unit 'Availability' column but the value is a FORWARD move-in date ('Available Now', '5/8/26', '6/30/2027', '10/30') or a specific unit-code with a future date, never a 'listed since'/days-on-market figure. This is identical in structure to the other owner-operator checked in this batch (Crescent Heights/NEMA Chicago) - confirms the apartment-community model systematically lacks the per-unit days-on-market signal the Rentwell method targets. No Zillow /homes/..._rb/ per-unit pages apply since these are large multifamily communities (250-300+ units each), not per-address single-family/condo rentals.",
+  "unknowns": "Could not find any per-unit days-on-market or 'listed since' data anywhere across the Trilogy portfolio - all leasing sites and aggregators publish forward-looking move-in availability dates only. Did not check all ~10+ communities in the portfolio individually (checked Riverset Apartments as the representative sample) within the research budget - cannot rule out that some smaller or older-standing community in the portfolio might separately list via a per-address channel (e.g. a townhome product), but nothing found in this pass indicated that. Could not get an exact total unit count or vacancy count across the full 14-city portfolio."
+}

@@ -1,0 +1,25 @@
+{
+  "name": "Advent Property Management",
+  "domain": "adventmgmt.com",
+  "location": "Southern California (San Diego, LA, Santa Monica, Chula Vista)",
+  "listing_model": "per-address",
+  "feed_url": "https://advent.appfolio.com/listings",
+  "platform": "AppFolio",
+  "live_listings": 5,
+  "zillow_checked": 5,
+  "zillow_matched": 4,
+  "dom_listed_date": {"median": 28.5, "max": 46, "n_30plus": 2, "n_60plus": 0, "n_90plus": 0},
+  "oldest": {
+    "address": "7134 W 85th St, Los Angeles, CA 90045",
+    "days_listed_date": 46,
+    "listed_for_rent_date": "2026-08-20",
+    "days_counter": 45,
+    "zillow_url": "https://www.zillow.com/homes/7134-W-85th-St-Los-Angeles,-CA-90045_rb/",
+    "still_live_on_feed": true,
+    "attribution": "Matched: agent Naville McGlover, Advent Property Management; rent $4,400 matches feed exactly (after price drops from $5,500 listed 8/20/2026 to $5,200 to $4,500 to $4,400)",
+    "price_cuts_or_specials": "3 price drops since listing: $5,500 -> $5,200 (9/7) -> $4,500 (9/12) -> $4,400 (9/25)"
+  },
+  "verdict": "SLOW LISTING FOUND (30+)",
+  "notes": "All 5 live listings checked on Zillow (feed source: https://advent.appfolio.com/listings, pulled 2026-10-05). 4 of 5 attributable and matched (agent name + rent + Advent Property Management mentioned in description). Results, oldest-to-newest by days-on-Zillow counter: 7134 W 85th St LA (45 days, counter; 46 days by date math, $5,500->$4,400, 3 price cuts) - still on firm's own feed today; 1846 9th St APT 5 Santa Monica (33 days, 1 price cut $4,100->$3,995); 1864 Platte River Ln Unit 3 Chula Vista (24 days, 1 price cut $3,750->$3,595); 4160 Hamilton St APT 5 San Diego (16 days, 1 price cut $2,295->$2,195). 1924-1938 Florida Ct unit (1934 Florida Ct), San Diego, CA 92104 -- Zillow resolved to a generic 'Price Unknown' building-level page with no rental listing/price history (tried 2 URL variants, both failed); excluded from stats. Pattern across all 4 matched: every listing had at least one move-in price cut since initial listing, and the two oldest (33, 45 days) are both run by the same agent, Naville McGlover.",
+  "unknowns": "Could not verify days-on-market for 1924-1938 Florida Ct / 1934 Florida Ct unit (Zillow would not resolve to the rental listing in 2 attempts). Could not independently confirm '24 days'/'16 days'/'33 days'/'45 days' Zillow counters against a ground-truth original post date beyond the price-history 'Listed for rent' rows shown (counters reset on relist/price-change per known Zillow behavior, so counter and date-math figures are both reported but may not be identical)."
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Blair Realty Group Inc",
+  "domain": "blairrealtygroup.com",
+  "location": "Orlando, FL (Central Florida: Orlando, Ocoee, Winter Garden, Clermont, Minneola)",
+  "listing_model": "per-address",
+  "feed_url": "No functioning self-hosted feed found. blairrealtygroup.com/listings-1 (GoDaddy Website Builder page) renders an empty 'Current Listings' heading with no listing widget content reachable without a live browser session. Live rentals instead surface only via Stellar MLS syndication (Coldwell Banker, Homefinder.com, Movoto, Trulia, RE/MAX mirrors).",
+  "platform": "Stellar MLS (Orlando Regional) brokerage syndication - Blair Realty Group acts as listing broker for individual rental homes/townhomes, not a dedicated PM portal (AppFolio/Buildium/etc. not found for this entity)",
+  "live_listings": "At least 2 confirmed currently active rental listings via MLS mirrors: 8014 Cote Ct, Orlando FL 32836 ($3,800/mo, MLS O6427605) and 7633 Waterscape Dr, Groveland FL 34736 ($2,200/mo townhome, available 2026-09-01). Blair Realty Group's own site shows zero self-hosted listings.",
+  "zillow_checked": 2,
+  "zillow_matched": 0,
+  "dom_listed_date": {"median": null, "max": null, "n_30plus": 0, "n_60plus": 0, "n_90plus": 0},
+  "oldest": {"address": "8014 Cote Ct, Orlando, FL 32836", "days_listed_date": null, "listed_for_rent_date": "",
+             "days_counter": null, "zillow_url": "https://www.zillow.com/homes/8014-Cote-Ct-Orlando,-FL-32836_rb/",
+             "still_live_on_feed": null, "attribution": "Not confirmable via Zillow - page resolved to a sale/Zestimate view with no 'for rent' banner or price history, not the active rental listing. Coldwell Banker's MLS mirror shows this listing 'Updated 9 days ago' / 'Added to Site: 10 day(s) ago' with an MLS receive date of 2026-07-23, which (if the MLS receive date is the true list date) would put it at roughly 74 days old as of 2026-10-05 - but this is MLS mirror metadata, not a verified Zillow days-on-market counter, so it is NOT used as a confirmed number.",
+             "price_cuts_or_specials": "unknown"},
+  "verdict": "LISTINGS BUT NO DAYS",
+  "notes": "Blair Realty Group Inc is a small Orlando real-estate brokerage/PM (filed 2010, Stellar MLS) rather than a feed-driven PM operation. Its public-facing rental listings exist only as individual MLS-syndicated ads scattered across third-party sites (Coldwell Banker, Homefinder, Movoto, RE/MAX, Trulia, London Foster), each run by a different listing agent under the Blair Realty Group brokerage. There is no single feed URL to crawl, and curl of blairrealtygroup.com/listings-1 shows no appfolio/buildium/rentvine/showmojo reference in the static HTML (likely JS-rendered IDX widget invisible to a non-browser fetch). A third-party Buildium portal (blairpropertiesllc.managebuilding.com) and 'Blair Place Apartments' (blairplaceapartments.com, Jacksonville, area code 904) were found but belong to a DIFFERENT 'Blair' entity (Blair Properties LLC, Jacksonville) - excluded as a name-collision mismatch, not Blair Realty Group Inc (Orlando, area code 407).",
+  "unknowns": "Could not verify a Zillow 'days on Zillow' counter for either live listing found (both resolved to static sale/Zestimate pages rather than active-rental pages, 2 attempts used per address per brief limit). True listing age for 8014 Cote Ct and 7633 Waterscape Dr is unverified - only indirect, lower-confidence MLS mirror metadata exists. Could not rule out additional live listings beyond the 2 found; a full MLS search was not performed (out of scope/budget)."
+}

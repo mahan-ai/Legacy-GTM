@@ -1,0 +1,25 @@
+{
+  "name": "Apex Ventures, Inc.",
+  "domain": "apexventuresinc.com",
+  "location": "Nashville, TN",
+  "listing_model": "per-address",
+  "feed_url": "https://apexventures.appfolio.com/listings/listings",
+  "platform": "AppFolio",
+  "live_listings": 4,
+  "zillow_checked": 4,
+  "zillow_matched": 0,
+  "dom_listed_date": {"median": 111, "max": 126, "n_30plus": 3, "n_60plus": 3, "n_90plus": 3},
+  "oldest": {
+    "address": "900 Meridian St - Unit 1, Nashville, TN 37207-5775",
+    "days_listed_date": 126,
+    "listed_for_rent_date": "2026-06-01 (firm's own 'Available' date, fetched from AppFolio feed 2026-10-05)",
+    "days_counter": null,
+    "zillow_url": "https://www.zillow.com/homes/900-Meridian-St-Nashville,-TN-37207_rb/ (resolves to a building-level apartment page: https://www.zillow.com/apartments/nashville-tn/meridian/9DrZFV/, 2 units available, no per-unit days-on-Zillow counter)",
+    "still_live_on_feed": true,
+    "attribution": "Confirmed - apexventures.appfolio.com is Apex Ventures' own first-party AppFolio subdomain (not third-party IDX). Listing also attributed to 'Russell Johnson, Apex Ventures, Inc. 615-255-2703' on ByOwner.com (sourced from RealTracs MLS #RTC3216407).",
+    "price_cuts_or_specials": "None found. Same unit price ($2,995) as sibling Unit 9 in same building."
+  },
+  "verdict": "SLOW LISTING FOUND (30+)",
+  "notes": "Small portfolio (4 live listings), all on Apex's own AppFolio feed (apexventures.appfolio.com), fetched 2026-10-05. Zillow's own 'days on Zillow' + price-history method (brief's primary method) did NOT resolve cleanly for any of the 4 addresses: 5240 Tusculum Ct resolved to a Zestimate/off-market valuation page (no active rental listing or price history shown on Zillow); 900 Meridian St - Unit 1 resolved to a building-level Zillow apartment page (/apartments/.../), which does not expose per-unit days-on-market; 1304 Douglas Ave resolved to an 'Off market' Zestimate page; 515 Church St #3208 resolved to a 'Price Unknown' building unit page with no history. One retry variant was tried for each per the 2-attempt budget; none produced usable Zillow DOM data. PRIMARY EVIDENCE USED INSTEAD: each of the 4 listings on Apex's own live AppFolio feed (fetched 2026-10-05) carries an 'Available' date already in the past relative to today (10/5/26) while still marked as an active/current listing: 5240 Tusculum Ct 'Available 6/16/26' (111 days ago), 900 Meridian St Unit 1 'Available 6/1/26' (126 days ago), 1304 Douglas Ave 'Available 6/30/26' (97 days ago). This is a first-party signal (source: apexventures.appfolio.com, fetched 2026-10-05) that these units have been listed/available substantially longer than their stated move-in date without being marked leased. SECONDARY CROSS-CHECK: Compass.com (sourcing RealTracs MLS #3244561) shows 5240 Tusculum Ct as 'Days on Market: 22' listed by 'Apex Ventures, Inc.' on 6/17/2026 at $1,395 -- this figure is inconsistent with the 111-day gap computed above and is very likely a STALE CACHED page (Compass/third-party aggregator pages here appeared to reflect a crawl snapshot from mid-2026, not today), so it is reported only as a caveat, not used in the days-on-market stats. 515 Church St (high-rise condo unit, Available Now) was excluded from the days-on-market stats since no past-due date exists to measure from. 4th listing (515 Church St) not counted toward n_30plus etc.",
+  "unknowns": "True current occupancy/application status of the 3 past-due 'Available' listings could not be verified beyond the live feed snapshot (whether genuinely vacant vs. an unmaintained date field). Zillow's own days-on-Zillow counter could not be obtained for any of the 4 addresses (building-page / off-market / unknown-price responses only), so no verified Zillow-sourced DOM figure exists for this firm. The Compass-cited 'Days on Market: 22' for 5240 Tusculum Ct is flagged as likely stale/cached and NOT verified as current."
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Atlantic Housing Foundation",
+  "domain": "atlantichousing.org",
+  "location": "HQ Dallas, TX; communities across TX, SC, VA, GA, FL (affordable housing nonprofit)",
+  "listing_model": "apartment-community",
+  "feed_url": "none single feed -- individual community sites + syndication to RentCafe/apartments.com per property (e.g. https://www.apartments.com/tall-timbers-apartments-houston-tx/05cj040/, https://www.rentable.co/houston-tx/tall-timbers-apartments)",
+  "platform": "RentCafe / Entrata (per rentable.co: 'managed by Atlantic Housing Foundation...verified listings on RENTCafe')",
+  "live_listings": null,
+  "zillow_checked": 0,
+  "zillow_matched": 0,
+  "dom_listed_date": {"median": null, "max": null, "n_30plus": 0, "n_60plus": 0, "n_90plus": 0},
+  "oldest": {"address": "", "days_listed_date": null, "listed_for_rent_date": "", "days_counter": null,
+             "zillow_url": "", "still_live_on_feed": null, "attribution": "", "price_cuts_or_specials": ""},
+  "verdict": "LISTINGS BUT NO DAYS",
+  "notes": "Apartment-community model confirmed: AHF owns/operates 37 apartment communities (per atlantichousing.org/development-and-renovation-projects/, dated 2025-01-07) including LIHTC/HUD Section 8, mixed-income, student, and senior housing. Not crawled per method step 4. Per brief's question of whether ANY per-unit listed date exists: YES for at least one community -- Tall Timbers Apartments (Houston, TX) shows a per-unit 'Availability' column with move-in dates like 'Jun 7', 'Jul 14', 'Now' on apartments.com (https://www.apartments.com/tall-timbers-apartments-houston-tx/05cj040/, no page date shown) and umovefree.com. This is a move-in-availability date, not a 'days listed for rent' / price-history field -- no Zillow-style listing-age counter exists for apartment communities, so a days-on-market / slow-listing determination is not possible from this data.",
+  "unknowns": "Total community/unit count is inconsistent across AHF's own sources, none dated precisely: 37 communities / 26 cities / 5 states (atlantichousing.org, 2025-01-07); 'over 10,000 units in 6 states and 37 cities' (jobs.smartrecruiters.com, undated); '30+ apartment communities in 22 cities, 3 states' (atlantichousingfoundationinc.easyapply.co, undated). Could not determine which figure is current. Did not check per-unit availability-date presence across other AHF communities beyond Tall Timbers given 'do not crawl' instruction for apartment-community model."
+}

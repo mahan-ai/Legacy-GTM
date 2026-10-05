@@ -1,0 +1,25 @@
+{
+  "name": "Vision Real Estate & Property Management",
+  "domain": "realestate-elevated.com",
+  "location": "Savannah, GA and Charleston, SC (incl. Mount Pleasant, North Charleston/Summerville, Moncks Corner)",
+  "listing_model": "per-address",
+  "feed_url": "https://realestate-elevated.com/ (homepage 'Featured Listings' section - no separate rentals-only search page found)",
+  "platform": "Own site (boutique brokerage/IDX template) + MLS co-listing (Charleston Trident MLS / CTMLS)",
+  "live_listings": 4,
+  "zillow_checked": 5,
+  "zillow_matched": 1,
+  "dom_listed_date": {"median": 80, "max": 80, "n_30plus": 1, "n_60plus": 1, "n_90plus": 0},
+  "oldest": {
+    "address": "66 Line St APT B, Charleston, SC 29403",
+    "days_listed_date": 80,
+    "listed_for_rent_date": "2026-07-16",
+    "days_counter": 80,
+    "zillow_url": "https://www.zillow.com/homes/66-Line-Street-APT-B-Charleston,-SC_rb/",
+    "still_live_on_feed": true,
+    "attribution": "Confirmed on specs - exact match to the firm's own homepage listing on unit (#Apt B), beds/baths (4bd/2ba), sqft (1,560), and original asking rent ($7,200); still shown on realestate-elevated.com's homepage as of 2026-10-05, but at the STALE original $7,200 price even though Zillow shows it has since been cut twice. MLS source is CTMLS #26020352; the listing agent name was not visible in this fetch, so brokerage-level attribution (Vision Real Estate specifically, vs. a co-listing agent) was not independently confirmed - flagged as a residual gap.",
+    "price_cuts_or_specials": "Two recorded price cuts: $7,200 -> $6,000 (-16.7%) on 8/2/2026 -> $5,800 (-3.3%) on 8/11/2026, i.e. down 19.4% total while still unrented 80 days in. Notably this exact unit also shows a PRIOR rental cycle in the price history: listed 3/17/2025 at $7,200, removed 4/14/2025, then relisted 7/16/2026 at the same $7,200 - i.e. this specific unit has a history of sitting vacant/cycling on and off the market across more than one listing period, not just this one."
+  },
+  "verdict": "SLOW LISTING FOUND (30+)",
+  "notes": "This is a boutique 2-person-branded operation (Emily Kelley, Ashley Perry) and the site exposes only 4 live rental listings on its homepage 'Featured Listings' block; no dedicated rentals-only search page was found (checked /homes-for-sale-search/ and /property-management/ - neither lists live inventory, both are lead-gen forms). All 4 are per-address with unit numbers, consistent with the per-address model. Checked all 4 plus 1 retry on Zillow (2026-10-05): (1) 66 Line St APT B, Charleston - MATCHED, 80 days on Zillow, 2 price cuts, described above; (2) 1412 Pocahontas Street, Mount Pleasant - resolved to an 'Off market' Zestimate/home-value page (sale-oriented), no rental DOM; (3) 130 Luden Drive #Apt D - first attempt resolved to the WRONG CITY (Nashville, TN); retried with the correct city/zip found via search (Summerville, SC 29483, per Coldwell Banker MLS #26021217 which itself shows this unit 'received' into the MLS on 2026-07-24 and still 'Active' at the matching $2,300 rent, listed by a different brokerage 'AgentOwned Realty Co. Premier Group, Inc.' - an attribution flag, not necessarily Vision's own listing) - the Zillow retry still came back 'Off market'/Zestimate-only, no DOM counter; (4) 820 Alma Sq Drive, Moncks Corner - resolved to a 'Closed' SALE record ($310,900), no rental data.",
+  "unknowns": "Whether 130 Luden Drive #Apt D is genuinely Vision Real Estate's own managed listing or a different brokerage's listing that Vision's site is merely displaying (the MLS record credits 'AgentOwned Realty Co. Premier Group, Inc.') was not resolved - if it is actually a ~73-day-old listing (received into MLS 2026-07-24) that would be a second 30+ day slow listing, but this could not be confirmed via Zillow (no active rental page found there) within budget. Whether 66 Line St APT B's listing agent of record is Vision Real Estate specifically (vs. a co-broker) was not independently verified beyond the spec/price match. No other listing sources (Apartments.com, Trulia, the CTMLS public portal) were checked."
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Beaumont Co.",
+  "domain": "beaumontco.com",
+  "location": "Los Angeles, CA (541 N. Larchmont Blvd) - portfolio concentrated in Encino, CA",
+  "listing_model": "apartment-community",
+  "feed_url": "https://www.beaumontco.com/properties/",
+  "platform": "Own WordPress site (no AppFolio/Buildium/ShowMojo feed found) + third-party aggregators (Realtor.com, Apartments.com, WestsideRentals)",
+  "live_listings": 3,
+  "zillow_checked": 0,
+  "zillow_matched": 0,
+  "dom_listed_date": {"median": null, "max": null, "n_30plus": 0, "n_60plus": 0, "n_90plus": 0},
+  "oldest": {"address": "", "days_listed_date": null, "listed_for_rent_date": "", "days_counter": null,
+             "zillow_url": "", "still_live_on_feed": null, "attribution": "", "price_cuts_or_specials": ""},
+  "verdict": "LISTINGS BUT NO DAYS",
+  "notes": "Beaumont Co's own site (https://www.beaumontco.com/properties/, fetched 2026-10-05) lists exactly 3 managed properties, all apartment buildings in Encino, CA: 5500 Newcastle Ave ('Casa Verde', 61 units, built 1969 per WestsideRentals), 5300 Newcastle Ave, and 5254 Newcastle Ave. Each property page gives only a building description and a leasing agent's phone number (Simon/Emanoil/Cindy) - no individual unit listing items, no rent/beds/baths table, no available-date field. This is a leasing-office-by-phone model, not a self-serve listing feed, so there is no AppFolio/Buildium/ShowMojo-style 'listing-item' structure to crawl. Cross-checked 5500 Newcastle Ave (Casa Verde) on Realtor.com, Apartments.com, and WestsideRentals (all fetched 2026-10-05): these show unit-type price ranges ($1,650-$1,675/mo for 1bd per WestsideRentals; $2,525-$3,975 range per Realtor.com) but every source says 'Contact for availability' rather than a specific available or listed date. No Zillow /homes/..._rb/ per-unit page exists for this address since it is a 61-unit apartment community, not a single-family/condo-style per-address listing - Zillow would carry it (if at all) as a /apartments/... community page with no per-unit price history, consistent with the apartment-community classification. Per the method, apartment-community listings are not crawled for per-unit days-on-market.",
+  "unknowns": "Could not find any per-unit 'listed' or 'available since' date for any of the 3 Encino buildings on their own site or on any third-party aggregator (Realtor.com, Apartments.com, WestsideRentals, ApartmentFinder, Redfin) - all show 'Contact for availability' or static price ranges with no date stamp. Could not determine how many individual units across the 3 buildings are currently vacant/available (aggregator pages show a handful of floor-plan price bands, not a live vacancy count). Could not confirm whether beaumontco.com's CRM-listed sub-niche of 'Third-party PM' is accurate - the firm's own site reads as an owner-operator leasing office for a small, static portfolio of apartment buildings it appears to directly own/manage long-term (addresses unchanged across its own site and multiple aggregators), not a third-party management company taking on client-owned single-family scattered-site rentals. Could not verify if beaumontco.com manages any properties beyond these 3 Encino buildings - the site shows no other listings page or portfolio count."
+}

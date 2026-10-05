@@ -1,0 +1,25 @@
+{
+  "name": "Middleton Street Property Management LLC",
+  "domain": "beaufort.rent",
+  "location": "Beaufort / Bluffton / Okatie, SC",
+  "listing_model": "per-address",
+  "feed_url": "https://beaufort.appfolio.com/listings",
+  "platform": "AppFolio",
+  "live_listings": 6,
+  "zillow_checked": 6,
+  "zillow_matched": 0,
+  "dom_listed_date": {"median": null, "max": null, "n_30plus": 0, "n_60plus": 0, "n_90plus": 0},
+  "oldest": {
+    "address": "not determinable - see notes",
+    "days_listed_date": null,
+    "listed_for_rent_date": "",
+    "days_counter": null,
+    "zillow_url": "",
+    "still_live_on_feed": null,
+    "attribution": "",
+    "price_cuts_or_specials": ""
+  },
+  "verdict": "LISTINGS BUT NO DAYS",
+  "notes": "AppFolio feed (https://beaufort.appfolio.com/listings, fetched 2026-10-05) is confirmed live with exactly 6 listings, extracted from the embedded map-markers JSON (all 6, not a sample): 45 Pennyroyal Way Beaufort SC 29906 ($2,150, 3bd/2ba/1850sqft), 17 Chestnut St Beaufort SC 29906 ($2,650, 3bd/2ba/1987sqft), 502 New Street Beaufort SC 29902 ($2,300, 2bd/1ba/944sqft), 603 North St Beaufort SC 29902 ($3,000, 2bd/2ba/1032sqft), 605 North St Beaufort SC 29906 ($3,150, 2bd/2ba/1050sqft), 1106 Battery Creek Rd Beaufort SC 29902 ($3,500, 3bd/2.5ba/2096sqft). Each AppFolio detail page shows only 'Available Now' (no listed date field exposed by AppFolio itself). All 6 addresses were fetched on Zillow via the _rb/ URL pattern (2026-10-05); ALL 6 resolved to Zillow's 'Off market' / Zestimate home-value page (sale-oriented), not an active FOR-RENT listing page - none showed a 'days on Zillow' counter or a rental price-history table. This means these 6 units are not currently (or not verifiably) syndicated to Zillow as active rental listings, so Zillow-based days-on-market cannot be computed for any of them. One spot-check (502 New Street) via Exa search turned up third-party records (Coldwell Banker MLS #195680, rentberry.com) showing this exact unit has a history of being listed/rented repeatedly through a DIFFERENT channel (Coldwell Banker / MLS, rent $2,300-$2,500, multiple 2025-2026 rent cycles) - raising an attribution question of whether Middleton Street's AppFolio listing for 502 New Street is the live offer or a stale/duplicate entry; not resolved further within budget.",
+  "unknowns": "True days-on-market for any of the 6 live Middleton Street listings could not be verified - Zillow shows none of them as active rentals right now, so no 'N days on Zillow' counter or price-history table was available to anchor a date. Whether the AppFolio feed addresses are genuinely new vacancies or simply not synced to Zillow is unknown. Whether 502 New Street is actually still Middleton Street's listing (vs. a stale AppFolio entry already re-leased via Coldwell Banker/MLS per third-party records) is unresolved. No alternate listing source (Zillow Rental Manager search, Apartments.com, Trulia) was checked within budget - a next step would be to search Zillow's rental SEARCH results for 'Beaufort, SC' rentals directly rather than the direct address _rb/ URL, in case syndication uses a different canonical URL."
+}

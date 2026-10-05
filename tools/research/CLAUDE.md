@@ -97,6 +97,36 @@ python3 -m tools.research acceptance --run RUN_ID --against context/strategy/dat
 Model calls for identify/write/judge are never made by this tool — it only
 prepares prompt files and parses response files. See "the model tail" below.
 
+## Listings (account facts before allocation)
+
+Spec: `context/process/16-research-driven-allocation.md` (R1 facts file, R5
+listing researcher). Separate runs from the hook pipeline, same model tail.
+
+```bash
+python3 -m tools.research listings prepare --accounts FILE --label L   # CSV / plan JSON / facts-needed JSON
+python3 -m tools.research listings ingest tools/research/runs/RUN_ID/responses/listings-*.json --run RUN_ID
+```
+
+- `prepare` writes one prompt per 5 accounts (`prompts/listings-NN.md`, the
+  full research method + the exact response path); a subagent researches
+  with Exa and writes `responses/listings-NN.json`. No network from Python.
+- `ingest` writes the R1 facts file `runs/<run_id>-facts.json`
+  (`facts.py`: `load_facts`, `facts_for`, `write_facts`,
+  `ACCOUNT_FACT_NAMES`) and `runs/<date>-<label>-listings-ingest.json`.
+  The planner reads the facts file as plain JSON: its shape is the contract,
+  validated on write and on load.
+- Ledger stage `listings`, one row per account. Passed = got a
+  `listing_category` (with_days / no_days / none all pass). Stops:
+  `not_needed`, `bad_input`, `duplicate` (prepare, carried into ingest),
+  `no_response`, `bad_shape`. Weak evidence never stops an account, it
+  lowers the category with a flag: `unsupported_days` (no signal, under 30
+  days, no source URL, or an apartment-community operator) and
+  `unattributed` -> no_days; `not_live`, `no_name`, `no_source` -> none.
+- When the response gives `listed_date`, Python recomputes the days from it
+  and ignores the model's arithmetic (`days_recomputed` flag if off by >1).
+- Facts expire `found_at + 2 days` (the run's today). Run listings inside
+  the same loop run as dispatch.
+
 ## Module map
 
 | Module | Stage(s) | Owner | Notes |
@@ -112,6 +142,8 @@ prepares prompt files and parses response files. See "the model tail" below.
 | `judge.py` | 6 judge | Unit B | `regex_judge`, `opener_key`, prompt/response for the model pass |
 | `stamp.py` | 7 stamp | **this unit** | Attio write + the `data-hook-drafts` snapshot |
 | `acceptance.py` | — | **this unit** | quality gate (balance + judge pass + openers + no company) against a run, batch-4 overlap reported only, + `acceptance.md` |
+| `facts.py` | — | listings | R1 facts file: schema, `load_facts` / `facts_for` / `write_facts`, `ACCOUNT_FACT_NAMES` |
+| `listings.py` | listings | listings | R5 listing researcher: accounts in, prompts out, responses in, facts out |
 | `reasons.py` | all | shared | the closed reason vocabulary, `reasons.ledger()` |
 | `__main__.py` | — | Unit A | the CLI wiring above |
 | `test_research.py` | — | **this unit** | the one aggregator the wave gate runs |
