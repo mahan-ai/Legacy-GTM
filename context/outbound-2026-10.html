@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Outbound Loop Upgrade</title>
+
+<!--
+  ─────────────────────────────────────────────────────────────────────────────
+  REUSABLE FLOWCHART VIEWER
+
+  Open this file directly in a browser. No build step, no server.
+
+  TO ADD OR EDIT A DIAGRAM: edit the CONFIG block at the top of the <script>
+  at the bottom of this file. Nothing else needs touching.
+
+  Each diagram entry:
+    id       unique slug
+    tab      tab label
+    mermaid  the diagram source
+    ai       optional — nodes that are AI classifications. Keyed by mermaid
+             node id; `label` must match the node's visible text (lowercased,
+             punctuation stripped) so we can find it whatever mermaid version
+             is loaded.
+
+  Blue-highlighted nodes are AI steps. Everything else is deterministic code.
+  ─────────────────────────────────────────────────────────────────────────────
+-->
+
+<!-- mermaid 10.x is the last proper UMD build; v11's mermaid.min.js is esbuild-ESM
+     and never assigns window.mermaid, so a classic script tag can't reach it. -->
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.3/dist/mermaid.min.js"></script>
+<style>
+  /* Nairon design system — warm neutral ground, white cards on hairlines,
+     one strong blue, navy for terminal states. Purple stays reserved for AI. */
+  :root{
+    --bg:#F0F0EF; --panel:#FFFFFF; --edge:#E2E2DF; --edge2:#CFCFCA;
+    --fg:#111418; --fg2:#5A6470; --fg3:#8A9199;
+    --acc:#1B7FE8; --accbg:#E8F1FD; --navy:#131F35;
+    --ai:#1B7FE8; --aibg:#E8F1FD;
+    --tabon:#F8F8F7; --tabhov:#F4F4F3;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{ --bg:#0E1319; --panel:#161C24; --edge:#242C36; --edge2:#323B47;
+           --fg:#EDF1F5; --fg2:#9BA7B4; --fg3:#6C7783;
+           --acc:#4D9BF0; --accbg:#12243A; --navy:#0A121D;
+           --ai:#4D9BF0; --aibg:#12243A;
+           --tabon:#151C24; --tabhov:#121820; }
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--fg);
+    font:14px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  header{padding:22px 28px 0;display:flex;align-items:baseline;gap:22px;flex-wrap:wrap}
+  /* official Nairon wordmark, inlined. The source asset is white (their nav is dark),
+     so light mode inverts it to black and dark mode uses it as-is. */
+  .mark{width:88px;height:21px;flex:0 0 auto;align-self:center;background-repeat:no-repeat;
+    background-position:left center;background-size:contain;filter:invert(1);
+    background-image:url("data:image/webp;base64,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")}
+  @media (prefers-color-scheme:dark){ .mark{filter:none} }
+  h1{margin:0;font-size:18px;font-weight:700;letter-spacing:-.02em;line-height:1.2;align-self:center}
+  /* hairline divider between the wordmark and the page title */
+  .mark+h1{padding-left:22px;border-left:1px solid var(--edge2);margin-left:0}
+  h1 .dot{color:var(--acc)}
+  .sub{margin:0;color:var(--fg2);font-size:13px}
+  .sub b{color:var(--ai);font-weight:600}
+
+  .topbar{display:flex;align-items:flex-end;gap:20px;padding:26px 28px 0;
+    border-bottom:1px solid var(--edge);flex-wrap:wrap}
+  .tabs{display:flex;gap:2px;flex-wrap:wrap;flex:1 1 auto;min-width:0}
+  .ctrls{display:flex;align-items:center;gap:6px;flex:0 0 auto;padding-bottom:7px}
+  .tab{appearance:none;border:0;background:transparent;color:var(--fg2);
+    font:inherit;font-size:13px;font-weight:600;padding:8px 13px;border-radius:7px 7px 0 0;
+    cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+  .tab:hover{color:var(--fg);background:var(--tabhov)}
+  .tab[aria-selected="true"]{color:var(--acc);border-bottom-color:var(--acc);background:var(--tabon)}
+  .tab:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+
+  .stage{flex:1 1 auto;min-height:0;padding:20px 20px 20px}
+  .panel{display:none;height:100%}
+  .panel.on{display:block}
+  /* mermaid cannot measure text inside display:none, so every panel must be laid out
+     while rendering. Keep them all displayed but invisible until run() resolves. */
+  .stage.booting{opacity:0;pointer-events:none;height:0;overflow:hidden}
+  .stage.booting .panel{display:block}
+
+  .btn{appearance:none;border:1px solid var(--edge2);background:var(--panel);color:var(--fg2);
+    font:inherit;font-size:12px;font-weight:600;padding:5px 10px;border-radius:6px;cursor:pointer}
+  .btn:hover{color:var(--fg);border-color:var(--acc)}
+  .btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+  .lvl{font-variant-numeric:tabular-nums;color:var(--fg3);font-size:12px;
+    min-width:52px;text-align:center;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+
+  .vp{position:relative;height:100%;border:1px solid var(--edge);border-radius:10px;
+    background:var(--bg);overflow:hidden;cursor:grab;touch-action:none;
+    user-select:none;-webkit-user-select:none;-moz-user-select:none}
+  .vp *{user-select:none;-webkit-user-select:none}
+  .vp.drag{cursor:grabbing}
+  .vp:fullscreen{height:100vh;border-radius:0}
+  .stagewrap{position:absolute;top:0;left:0;transform-origin:0 0;will-change:transform}
+  .mermaid{margin:0;padding:14px}
+  .mermaid svg{max-width:none!important;height:auto;display:block}
+
+  .mermaid g[data-ai],.mermaid g[data-ai] *{cursor:pointer!important;pointer-events:all!important}
+  .mermaid g[data-ai] rect,.mermaid g[data-ai] polygon{
+    fill:#E4EFFC!important;stroke:#1B7FE8!important;stroke-width:2.5px!important}
+  .mermaid g[data-ai]:hover rect,.mermaid g[data-ai]:hover polygon{stroke-width:4.5px!important}
+  /* colour only — never change font-weight here, mermaid has already sized the box
+     to the original weight and bolder text overflows it */
+  .mermaid g[data-ai] .nodeLabel,.mermaid g[data-ai] span,.mermaid g[data-ai] p,
+  .mermaid g[data-ai] foreignObject div{color:#0E4A8A!important;fill:#0E4A8A!important}
+  .mermaid g[data-ai] .aibadge{fill:#1B7FE8}
+  .mermaid g[data-ai] .aibadge-t{fill:#fff;font:700 10px ui-sans-serif,system-ui;pointer-events:none}
+
+
+  .scrim{position:fixed;inset:0;background:rgba(6,10,14,.45);opacity:0;pointer-events:none;
+    transition:opacity .16s ease;z-index:40}
+  .scrim.on{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,92vw);z-index:50;
+    background:var(--panel);border-left:1px solid var(--edge);
+    transform:translateX(100%);transition:transform .2s cubic-bezier(.4,0,.2,1);
+    display:flex;flex-direction:column;box-shadow:-20px 0 60px -30px rgba(0,0,0,.6)}
+  .drawer.on{transform:translateX(0)}
+  .dhead{padding:18px 20px 14px;border-bottom:1px solid var(--edge);display:flex;align-items:flex-start;gap:12px}
+  .dhead h2{margin:0 0 3px;font-size:16px;font-weight:700;letter-spacing:-.01em}
+  .dhead .tag{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--ai);background:var(--aibg);
+    padding:3px 8px;border-radius:999px}
+  .dhead .tag::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+  .x{appearance:none;border:0;background:transparent;color:var(--fg3);font-size:20px;line-height:1;
+    cursor:pointer;padding:2px 6px;border-radius:6px;margin-left:auto}
+  .x:hover{color:var(--fg);background:var(--bg)}
+  .dbody{padding:16px 20px 28px;overflow-y:auto;display:grid;gap:18px}
+  .fld .k{font-size:10.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
+    color:var(--fg3);margin:0 0 6px}
+  .fld p{margin:0;font-size:14px;color:var(--fg2)}
+  .fld p b,.fld ul b{color:var(--fg)}
+  .chips{display:flex;flex-wrap:wrap;gap:5px}
+  .chip{font-size:12px;padding:3px 9px;border-radius:6px;background:var(--aibg);color:var(--ai);
+    font-weight:600;border:1px solid transparent}
+  .chip.free{background:var(--bg);color:var(--fg2);border-color:var(--edge2);font-weight:500}
+  .fld ul{margin:0;padding-left:17px;display:grid;gap:4px;font-size:14px;color:var(--fg2)}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;
+    background:var(--bg);padding:1px 5px;border-radius:4px;border:1px solid var(--edge)}
+
+  .note{margin:16px 0 0;padding:12px 14px;border-left:3px solid var(--acc);
+    background:var(--accbg);border-radius:0 7px 7px 0;font-size:13px;color:var(--fg2)}
+  .note b{color:var(--fg)}
+  .err{margin:20px;padding:14px 16px;border:1px solid var(--edge2);border-radius:8px;color:var(--fg2)}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="mark" role="img" aria-label="Nairon"></div>
+  <h1 id="ttl"></h1>
+  <p class="sub" id="sub"></p>
+</header>
+<div class="topbar">
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="ctrls">
+    <button class="btn" data-gz="out" aria-label="Zoom out">&minus;</button>
+    <span class="lvl" id="lvl">100%</span>
+    <button class="btn" data-gz="in" aria-label="Zoom in">+</button>
+    <button class="btn" data-gz="fit">Fit</button>
+    <button class="btn" data-gz="full">Fullscreen</button>
+  </div>
+</div>
+<div class="stage" id="stage"></div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle">
+  <div class="dhead">
+    <div><span class="tag">AI step</span><h2 id="dtitle"></h2></div>
+    <button class="x" id="dclose" aria-label="Close">&times;</button>
+  </div>
+  <div class="dbody" id="dbody"></div>
+</aside>
+
+<script>
+/* ══════════════════════════════════════════════════════════════════════════
+   CONFIG — everything you edit lives here
+   ══════════════════════════════════════════════════════════════════════════ */
+
+const PAGE = {
+  title: "Outbound loop · upgrade",
+  sub: "",
+  footnote: ""
+};
+
+const AI_DETAILS = {
+  TP: {
+    title: "Read a firm's team page",
+    label: "read team page",
+    when: "Once per account, the first time it is searched. Never again unless the account runs out of people.",
+    input: "The text of the firm's own team / about / leadership pages (found by fetching the usual paths, then one site search).",
+    outLabel: "Output — a list of people",
+    opts: ["name","title"],
+    rules: [
+      "It only <b>copies</b> names and titles that are on the page; it never adds a person or a title.",
+      "On 2026-10-05 team pages found <b>31 of the 45</b> executives the old finder missed; 8 of them nowhere else.",
+      "Checked against the 66 executives verified by hand that day before it is trusted."
+    ],
+    cost: "One cheap model call per account, about a cent."
+  },
+  LAB: {
+    title: "Label the persona",
+    label: "label persona",
+    when: "For every person found, once. Clear titles are labelled by rules; the model only decides the ambiguous ones.",
+    input: "Title, company name on the profile, and where the person was found.",
+    outLabel: "Output — one persona, or a reason it is not a target",
+    opts: ["C-suite","Head of leasing","Head of operations","Leasing manager","Leasing agent","franchise owner","different company","side business","board or advisor","title noise","not current","not a target"],
+    rules: [
+      "<b>C-suite is any department</b>: Owner, Founder, President, CEO, COO, CFO, any Chief, Principal / Managing Partner, Broker-Owner.",
+      "<b>Head of operations</b> is general operations titles only (VP / Director / Head of Operations). Heads of property management are not targets.",
+      "Persona definitions live in a config file, so a strategy change is an edit, not code.",
+      "On 2026-10-05 this step removed 65 false executives (franchise owners 18, look-alike companies 17, board, title noise)."
+    ],
+    cost: "Rules first; a cheap model for the rest. Fractions of a cent per person."
+  },
+  WR: {
+    title: "Write the opener",
+    label: "write opener",
+    when: "Only for picks whose campaign copy uses <code>outreach_hook</code> and who have no approved opener written for that campaign.",
+    input: "Research on the person (public posts, interviews, firm news).",
+    outLabel: "Output — one opener line",
+    opts: ["opener","no supportable opener"],
+    rules: [
+      "Podcast and mentorship openers exist today. <b>C-suite sales openers are not defined yet</b>; those picks are held.",
+      "An opener written for one campaign is never reused in another."
+    ],
+    cost: "Model call per person, plus a few web searches."
+  },
+  JD: {
+    title: "Judge the opener",
+    label: "judge opener",
+    when: "Every written opener, before Luka sees it.",
+    input: "The opener and the campaign it is for.",
+    outLabel: "Output",
+    opts: ["pass","rewrite"],
+    rules: ["Rejects wrong-campaign asks, a named company, repeated openers."],
+    cost: "One call per opener."
+  }
+};
+
+const DIAGRAMS = [
+{
+id:"loop", tab:"1 · Whole loop",
+  ai:[],
+  src:`flowchart LR
+  ACC(["TAM accounts<br/><i>Attio · about 5,350 firms</i>"]) --> AV
+  subgraph DAY["ONE BATCH — 25 accounts, repeated until the day's total per channel"]
+    direction LR
+    AV{"account<br/>available?"}
+    BK{"people already<br/>found?"}
+    FIND["<b>TAB 2</b><br/>find people once"]
+    PB[("Attio people bank<br/><i>personas · no emails</i>")]
+    PLAN["<b>TAB 3</b><br/>split by Share % + rules"]
+    CONTACT["<b>TAB 4</b><br/>emails for picks only"]
+    SEND["<b>TAB 5</b><br/>openers · pre-flight · Smartlead"]
+  end
+  AV -->|yes| BK
+  AV -.->|"in sequence · cooling · engaged · blocked"| SKIP(["skipped today"])
+  BK -->|no| FIND --> PB
+  BK -->|yes| PB
+  PB --> PLAN --> CONTACT --> SEND
+  SEND --> EV["replies · bounces · completion<br/><i>webhooks + daily sweep</i>"]
+  EV --> RS["<b>TAB 6</b><br/>re-sweep after 21 days"]
+  RS -.->|"next-best person · no finding cost"| PB
+  SH[("Planner sheet<br/><i>Total row = daily total</i>")] --> PLAN
+  CT[("Campaigns tab<br/><i>Status · Share % · Rules tab</i>")] --> PLAN
+  click FIND call goTab(1) "open tab 2"
+  click PLAN call goTab(2) "open tab 3"
+  click CONTACT call goTab(3) "open tab 4"
+  click SEND call goTab(4) "open tab 5"
+  click RS call goTab(5) "open tab 6"`
+},
+{
+id:"find", tab:"2 · Find people once",
+  ai:["TP","LAB"],
+  src:`flowchart LR
+  A(["account<br/><i>never searched</i>"]) --> E
+  A --> L
+  A --> O
+  A --> X
+  A --> W
+  subgraph LI["LINKEDIN — target personas only · about $0.14 per account"]
+    direction TB
+    E["E · seniority CXO + Owner/Partner"]
+    L["L · title contains Leasing"]
+    O["O · VP or Director<br/>AND title Operations"]
+    X["X · owner titles<br/><i>CEO · CFO · Founder · Designated Broker</i>"]
+  end
+  W["own website<br/><i>team · about · leadership</i>"] --> TP["read team page"]
+  E --> MG["merge + dedupe<br/><i>LinkedIn URL, else name</i>"]
+  L --> MG
+  O --> MG
+  X --> MG
+  TP --> MG
+  MG --> LAB["label persona"]
+  LAB -->|"C-suite · head of leasing · head of operations<br/>leasing manager · leasing agent"| BANK[("Attio people bank<br/><i>persona · found via · no email</i>")]
+  LAB -.->|"franchise owner · look-alike company · side business<br/>board · title noise · not current · not a target"| DROP(["not written"])
+  BANK --> ST["company.people_found_at = today"]`
+},
+{
+id:"plan", tab:"3 · Split by Share % + rules",
+  ai:[],
+  src:`flowchart LR
+  T(["daily total per channel<br/><i>Total row · Oct 5: email 440</i>"]) --> B["next 25 available accounts"]
+  B --> P["people in the bank<br/><i>never contacted · or 90 days + no reply</i>"]
+  P --> G["group by persona"]
+  G --> S["split each persona by Share %<br/><i>Live + Planning rows</i>"]
+  S --> H{"campaign<br/>status?"}
+  H -->|Planning| HOLD(["share held<br/><i>people wait for it</i>"])
+  H -->|Live| R{"rules"}
+  R -->|"level already taken at this account<br/>colleague in the same campaign"| NX(["next-best person<br/>or account short"])
+  R -->|ok| PK["pick<br/><i>best first: title fit · seniority</i>"]
+  PK --> C{"day's total<br/>reached?"}
+  C -->|no| B
+  C -->|yes| OUT(["picks go to TAB 4"])
+  click OUT call goTab(3) "open tab 4"`
+},
+{
+id:"contact", tab:"4 · Emails for picks only",
+  ai:[],
+  src:`flowchart LR
+  PK(["picks"]) --> HAS{"verified email<br/>on file?"}
+  HAS -->|yes| OK["write to Attio<br/>add to send queue"]
+  HAS -->|no| CV["company email pattern<br/><i>learned from known emails</i>"]
+  CV --> F1["Findymail"]
+  F1 -->|miss| F2["Prospeo"]
+  F2 -->|miss| F3["Anymailfinder"]
+  CV --> V["verify<br/><i>vulnv + garbage-address control</i>"]
+  F1 -->|found| V
+  F2 -->|found| V
+  F3 -->|found| V
+  V -->|valid| OK
+  V -->|catch-all| CA{"first catch-all<br/>at this account?"}
+  CA -->|yes| OK
+  CA -->|no| REP
+  V -->|"invalid · not found"| REP["replace with next-best<br/>same account + level"]
+  F3 -->|miss| REP
+  REP --> HAS
+  REP -.->|"nobody left at this level"| SHORT(["account short this cycle"])`
+},
+{
+id:"send", tab:"5 · Openers · pre-flight · send",
+  ai:["WR","JD"],
+  src:`flowchart LR
+  Q(["queued picks"]) --> NH{"copy uses<br/>outreach_hook?"}
+  NH -->|no| NL{"copy uses<br/>listing_name?"}
+  NH -->|yes| HK{"approved opener<br/>for this campaign?"}
+  HK -->|yes| NL
+  HK -->|no| WR["write opener"] --> JD["judge opener"] --> LR{"Luka review<br/><i>first two batches</i>"}
+  LR -->|approved| NL
+  LR -.->|rejected| WR
+  HK -.->|"C-suite sales: process not defined"| H1(["held"])
+  NL -->|no| PF
+  NL -.->|"yes: listing process not defined"| H2(["held"])
+  PF["pre-flight<br/><i>verified email · first name · variables filled<br/>not in a campaign · account rules</i>"]
+  PF -->|pass| SL["Smartlead<br/><i>Mon–Fri 9–18 Detroit</i>"] --> EN["enrollment in Attio"]
+  PF -.->|fail| H3(["held with reason"])`
+},
+{
+id:"resweep", tab:"6 · Re-sweep after 21 days",
+  ai:[],
+  src:`flowchart LR
+  EN(["enrolled"]) --> W7["7-day reply window"] --> RP{"reply?"}
+  RP -->|positive| FR["account frozen<br/><i>Attio task + Slack</i>"]
+  RP -->|negative| MK["person marked<br/>account continues"]
+  RP -->|none| CD["14-day cooldown"]
+  MK --> CD
+  CD --> AV["account available again"]
+  AV --> NX["next-best not-yet-contacted person<br/>per level, from the bank<br/><i>only the email lookup is paid</i>"]
+  NX --> SP(["TAB 3 · split"])
+  AV -.->|"nobody left at any level"| EX(["account exhausted"])
+  click SP call goTab(2) "open tab 3"`
+},
+];
+
+/* ── dev hot-reload: only active when served from localhost ───────────────── */
+(function(){
+  if(!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
+  var last=null, badge=null;
+  function flash(){
+    if(!badge){
+      badge=document.createElement('div');
+      badge.style.cssText='position:fixed;bottom:12px;left:12px;z-index:99;font:600 11px ui-sans-serif,'+
+        'system-ui;padding:4px 10px;border-radius:999px;background:#1B7FE8;color:#fff;opacity:.9';
+      badge.textContent='reloading…';
+      document.body.appendChild(badge);
+    }
+  }
+  setInterval(function(){
+    fetch(location.pathname+'?t='+Date.now(),{method:'HEAD',cache:'no-store'})
+      .then(function(r){
+        var m=r.headers.get('Last-Modified')||r.headers.get('ETag');
+        if(last && m && m!==last){ flash(); location.reload(); }
+        if(m) last=m;
+      }).catch(function(){});
+  },1000);
+})();
+
+/* ══════════════════════════════════════════════════════════════════════════
+   VIEWER — no need to edit below this line
+   ══════════════════════════════════════════════════════════════════════════ */
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  var dark = matchMedia('(prefers-color-scheme: dark)').matches;
+
+  document.getElementById('ttl').innerHTML = PAGE.title + '<span class="dot">.</span>';
+  var subEl = document.getElementById('sub');
+  if(PAGE.sub){ subEl.innerHTML = PAGE.sub; } else { subEl.remove(); }
+  document.title = PAGE.title;
+
+  if(typeof mermaid === 'undefined'){
+    document.getElementById('stage').innerHTML =
+      '<div class="err"><b>Mermaid failed to load.</b><br>This page pulls mermaid from a CDN, ' +
+      'so it needs an internet connection the first time. Check your connection and reload.</div>';
+    return;
+  }
+  var FONT='ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+  var TV = dark ? {
+    background:'#0E1319',
+    primaryColor:'#1A222B', primaryBorderColor:'#3B4653', primaryTextColor:'#EDF1F5',
+    secondaryColor:'#161D25', tertiaryColor:'#131920',
+    lineColor:'#5E6B77', textColor:'#EDF1F5',
+    clusterBkg:'#121820', clusterBorder:'#28323C',
+    edgeLabelBackground:'#0E1319',
+    fontFamily:FONT, fontSize:'14px'
+  } : {
+    background:'#F0F0EF',
+    primaryColor:'#FFFFFF', primaryBorderColor:'#D2D2CD', primaryTextColor:'#111418',
+    secondaryColor:'#FAFAF9', tertiaryColor:'#F7F7F6',
+    lineColor:'#9AA1A9', textColor:'#111418',
+    clusterBkg:'#F8F8F7', clusterBorder:'#E0E0DC',
+    edgeLabelBackground:'#F0F0EF',
+    fontFamily:FONT, fontSize:'14px'
+  };
+  mermaid.initialize({ startOnLoad:false, securityLevel:'loose', theme:'base',
+    themeVariables: TV, flowchart:{ htmlLabels:true, curve:'basis',
+      padding:16, nodeSpacing:52, rankSpacing:56 } });
+
+  // build tabs + panels
+  var tabsEl=document.getElementById('tabs'), stageEl=document.getElementById('stage');
+  stageEl.classList.add('booting');
+  DIAGRAMS.forEach(function(d,i){
+    var t=document.createElement('button');
+    t.className='tab'; t.setAttribute('role','tab');
+    t.setAttribute('aria-selected', i===0?'true':'false');
+    t.dataset.t=i; t.textContent=d.tab;
+    tabsEl.appendChild(t);
+
+    var p=document.createElement('section');
+    p.className='panel'+(i===0?' on':''); p.dataset.p=i;
+    p.innerHTML = '<div class="vp"><div class="stagewrap"><pre class="mermaid" id="m-'+d.id+'"></pre></div></div>';
+    p.querySelector('.mermaid').textContent = d.src;
+    stageEl.appendChild(p);
+  });
+  if(PAGE.footnote){
+    var n=document.createElement('div'); n.className='note'; n.innerHTML=PAGE.footnote;
+    stageEl.appendChild(n);
+  }
+
+  // drawer
+  var drawer=document.getElementById('drawer'), scrim=document.getElementById('scrim'),
+      dtitle=document.getElementById('dtitle'), dbody=document.getElementById('dbody');
+  function chips(list,cls){
+    return '<div class="chips">'+list.map(function(o){
+      return '<span class="chip'+(cls?' '+cls:'')+'">'+o+'</span>';}).join('')+'</div>';
+  }
+  function open(key){
+    var d=AI_DETAILS[key]; if(!d) return;
+    dtitle.textContent=d.title;
+    var h='';
+    h+='<div class="fld"><p class="k">When it runs</p><p>'+d.when+'</p></div>';
+    h+='<div class="fld"><p class="k">Input</p><p>'+d.input+'</p></div>';
+    h+='<div class="fld"><p class="k">'+d.outLabel+'</p>'+chips(d.opts)+'</div>';
+    if(d.extra) h+='<div class="fld"><p class="k">'+d.extraLabel+'</p>'+chips(d.extra,'free')+'</div>';
+    h+='<div class="fld"><p class="k">How it is constrained</p><ul>'+
+       d.rules.map(function(r){return '<li>'+r+'</li>';}).join('')+'</ul></div>';
+    h+='<div class="fld"><p class="k">Volume &amp; cost</p><p>'+d.cost+'</p></div>';
+    dbody.innerHTML=h; dbody.scrollTop=0;
+    drawer.classList.add('on'); scrim.classList.add('on');
+  }
+  function close(){ drawer.classList.remove('on'); scrim.classList.remove('on'); }
+  document.getElementById('dclose').addEventListener('click',close);
+  scrim.addEventListener('click',close);
+  window.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+
+  // pan / zoom
+  var views=[], cur=0;
+  function setup(vp){
+    var wrap=vp.querySelector('.stagewrap');
+    var st={vp:vp,wrap:wrap,k:1,x:0,y:0,svg:null};
+    function apply(){
+      wrap.style.transform='translate('+st.x+'px,'+st.y+'px) scale('+st.k+')';
+      if(views[cur]===st){ document.getElementById('lvl').textContent=Math.round(st.k*100)+'%'; }
+    }
+    st.fit=function(){
+      if(!st.svg) return;
+      var vb=(st.svg.getAttribute('viewBox')||'').split(/[\s,]+/).map(Number);
+      var w=vb.length===4?vb[2]:st.svg.getBoundingClientRect().width;
+      var h=vb.length===4?vb[3]:st.svg.getBoundingClientRect().height;
+      if(!w||!h) return;
+      var r=vp.getBoundingClientRect();
+      st.k=Math.max(.05,Math.min(Math.min((r.width-28)/w,(r.height-28)/h),2));
+      st.x=(r.width-w*st.k)/2; st.y=(r.height-h*st.k)/2; apply();
+    };
+    st.zoomAt=function(f,cx,cy){
+      var k2=Math.max(.05,Math.min(st.k*f,8));
+      var r=vp.getBoundingClientRect();
+      var px=(cx===undefined?r.width/2:cx-r.left), py=(cy===undefined?r.height/2:cy-r.top);
+      st.x=px-(px-st.x)*(k2/st.k); st.y=py-(py-st.y)*(k2/st.k); st.k=k2; apply();
+    };
+    vp.addEventListener('wheel',function(e){e.preventDefault();
+      st.zoomAt(e.deltaY<0?1.12:1/1.12,e.clientX,e.clientY);},{passive:false});
+
+    var dg=false,cap=false,sx=0,sy=0,ox=0,oy=0,moved=0,pid=null;
+    vp.addEventListener('pointerdown',function(e){
+      dg=true;cap=false;moved=0;pid=e.pointerId;sx=e.clientX;sy=e.clientY;ox=st.x;oy=st.y;});
+    vp.addEventListener('pointermove',function(e){
+      if(!dg)return;
+      var dx=e.clientX-sx, dy=e.clientY-sy;
+      moved=Math.abs(dx)+Math.abs(dy);
+      if(!cap && moved>5){ cap=true; vp.classList.add('drag');
+        try{vp.setPointerCapture(pid);}catch(_){} }
+      if(cap){ st.x=ox+dx; st.y=oy+dy; apply(); }});
+    function stop(e){
+      if(dg && !cap && moved<=5){
+        var el=document.elementFromPoint(e.clientX,e.clientY);
+        var g=el&&el.closest?el.closest('g[data-ai]'):null;
+        if(g) open(g.getAttribute('data-ai'));
+      }
+      dg=false;cap=false;vp.classList.remove('drag');
+      try{vp.releasePointerCapture(pid);}catch(_){}}
+    vp.addEventListener('pointerup',stop); vp.addEventListener('pointercancel',stop);
+    vp.addEventListener('dblclick',function(){st.fit();});
+
+    views.push(st); return st;
+  }
+
+  function norm(s){ return (s||"").toLowerCase().replace(/[^a-z0-9]+/g," ").replace(/\s+/g," ").trim(); }
+
+  function tagAi(svg, keys){
+    var out=[];
+    var nodes=svg.querySelectorAll('g.node');
+    if(!nodes.length) nodes=svg.querySelectorAll('g[id]');
+    keys.forEach(function(key){
+      var det=AI_DETAILS[key]; if(!det) return;
+      for(var i=0;i<nodes.length;i++){
+        var g=nodes[i]; if(g.hasAttribute('data-ai')) continue;
+        var id=g.id||'';
+        var byId = id===key || id==='flowchart-'+key || id.indexOf('flowchart-'+key+'-')===0;
+        if(byId || norm(g.textContent)===det.label){
+          g.setAttribute('data-ai',key);
+          var t=document.createElementNS(NS,'title');
+          t.textContent='AI classification — click for details'; g.appendChild(t);
+          try{
+            var bb=g.getBBox();
+            var c=document.createElementNS(NS,'circle');
+            c.setAttribute('class','aibadge');
+            c.setAttribute('cx',bb.x+bb.width-3); c.setAttribute('cy',bb.y+3); c.setAttribute('r',8);
+            var tx=document.createElementNS(NS,'text');
+            tx.setAttribute('class','aibadge-t'); tx.setAttribute('text-anchor','middle');
+            tx.setAttribute('x',bb.x+bb.width-3); tx.setAttribute('y',bb.y+6.5); tx.textContent='i';
+            g.appendChild(c); g.appendChild(tx);
+          }catch(_){}
+          out.push(key); break;
+        }
+      }
+    });
+    return out;
+  }
+
+  // render then wire up
+  mermaid.run({ nodes: document.querySelectorAll('.mermaid') }).then(function(){
+    stageEl.classList.remove('booting');
+    document.querySelectorAll('.vp').forEach(setup);
+    DIAGRAMS.forEach(function(d,i){
+      var panel=document.querySelector('.panel[data-p="'+i+'"]');
+      var svg=panel.querySelector('svg'); if(!svg) return;
+      views[i].svg=svg; svg.style.maxWidth='none';
+      var vb=(svg.getAttribute('viewBox')||'').split(/[\s,]+/).map(Number);
+      if(vb.length===4&&vb[2]&&vb[3]){svg.setAttribute('width',vb[2]);svg.setAttribute('height',vb[3]);}
+      tagAi(svg, d.ai||[]);
+      if(i===0) views[0].fit();
+    });
+  }).catch(function(err){
+    var msg = (err && (err.message || err.str || err.name)) ? (err.message||err.str||err.name)
+            : (function(){ try{ return JSON.stringify(err); }catch(_){ return String(err); } })();
+    console.error('mermaid render failed:', err);
+    document.getElementById('stage').innerHTML =
+      '<div class="err"><b>Diagram failed to render.</b><br><code>'+msg+'</code>'+
+      '<br><br>Full error is in the browser console.</div>';
+  });
+
+  // tabs
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  var panels=[].slice.call(document.querySelectorAll('.panel'));
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){
+      var i=+t.dataset.t; cur=i;
+      tabs.forEach(function(x){x.setAttribute('aria-selected',x===t?'true':'false');});
+      panels.forEach(function(p){p.classList.toggle('on',+p.dataset.p===i);});
+      if(views[i]&&views[i].svg) setTimeout(function(){views[i].fit();},30);
+    });
+  });
+
+  // The overview doubles as an index: every stage on it carries the tab number
+  // that details it, and clicking the stage jumps there. Mermaid calls this by
+  // name (securityLevel:'loose'), so it has to live on window.
+  window.goTab=function(i){ if(tabs[i]) tabs[i].click(); };
+
+  document.querySelectorAll('[data-gz]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var st=views[cur]; if(!st) return;
+      var a=b.dataset.gz;
+      if(a==='in') st.zoomAt(1.25);
+      else if(a==='out') st.zoomAt(1/1.25);
+      else if(a==='fit') st.fit();
+      else if(a==='full'){
+        if(document.fullscreenElement) document.exitFullscreen();
+        else if(st.vp.requestFullscreen) st.vp.requestFullscreen().then(function(){setTimeout(st.fit,120);});
+      }
+    });
+  });
+  window.addEventListener('keydown',function(e){
+    if(drawer.classList.contains('on')) return;
+    var st=views[cur]; if(!st) return;
+    if(e.key==='+'||e.key==='=')st.zoomAt(1.25);
+    else if(e.key==='-')st.zoomAt(1/1.25);
+    else if(e.key==='0')st.fit();
+  });
+})();
+</script>
+</body>
+</html>
