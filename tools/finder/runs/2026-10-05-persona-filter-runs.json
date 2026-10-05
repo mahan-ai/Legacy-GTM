@@ -1,0 +1,8303 @@
+{
+ "baseline_monthly_usd": 116.54575232573427,
+ "runs": [
+  {
+   "run": 3,
+   "label": "run2 with X excluding VP/assistant/board/talent titles + O narrowed to jobTitles Operations (Luka: no PM heads)",
+   "pulls": {
+    "E": {
+     "seniorityLevelIds": [
+      "310",
+      "320"
+     ],
+     "maxItemsPerCompany": 50
+    },
+    "L": {
+     "jobTitles": [
+      "Leasing"
+     ],
+     "maxItemsPerCompany": 50
+    },
+    "X": {
+     "jobTitles": [
+      "Owner",
+      "Co-Owner",
+      "President",
+      "CEO",
+      "Chief Executive Officer",
+      "COO",
+      "Chief Operating Officer",
+      "CFO",
+      "Chief Financial Officer",
+      "Chief",
+      "Founder",
+      "Co-Founder",
+      "Designated Broker",
+      "Managing Broker",
+      "Broker/Owner",
+      "Broker of Record",
+      "Managing Partner",
+      "Partner",
+      "Managing Member",
+      "Principal"
+     ],
+     "excludeSeniorityLevelIds": [
+      "310",
+      "320"
+     ],
+     "excludeCurrentJobTitles": [
+      "Vice President",
+      "VP",
+      "Assistant",
+      "Board Member",
+      "Talent Acquisition",
+      "Business Partner"
+     ],
+     "maxItemsPerCompany": 50
+    },
+    "O": {
+     "seniorityLevelIds": [
+      "300",
+      "220"
+     ],
+     "jobTitles": [
+      "Operations"
+     ],
+     "maxItemsPerCompany": 50
+    }
+   },
+   "profiles_paid": 483,
+   "profiles_paid_by_pull": {
+    "E": 133,
+    "L": 272,
+    "O": 41,
+    "X": 37
+   },
+   "unique_profiles": 474,
+   "usd_runs_sum": 3.2075,
+   "usd_limits_delta": 3.2084,
+   "usd_per_account": 0.1283,
+   "exec_recall": "52/63",
+   "exec_recall_pct": 82.5,
+   "leasing_recall": "24/26",
+   "leasing_recall_pct": 92.3,
+   "opshead_recall": "20/22",
+   "opshead_recall_pct": 90.9,
+   "opshead_misses": [
+    {
+     "domain": "reeapartments.com",
+     "name": "Rafael Sabio",
+     "title": "Vice President Operations"
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Kara Morkovsky",
+     "title": "Vice President, Operations"
+    }
+   ],
+   "targets_returned": 393,
+   "precision": 0.814,
+   "precision_unique": 0.829,
+   "new_targets_not_in_truth": [
+    {
+     "domain": "paradisemanagement.net",
+     "name": "Jaqar Shaw-Baker",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "reeapartments.com",
+     "name": "Eric Omdahl",
+     "title": "Development Partner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "reeapartments.com",
+     "name": "Nick kelly",
+     "title": "Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "reeapartments.com",
+     "name": "Bond Alexis",
+     "title": "CEO",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "reeapartments.com",
+     "name": "Adam Lee",
+     "title": "CEO and Managing Partner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "reeapartments.com",
+     "name": "Patrick Ostrom",
+     "title": "Managing Development Partner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "reeapartments.com",
+     "name": "Jasmine Flippin",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "reeapartments.com",
+     "name": "Aria Love",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "reeapartments.com",
+     "name": "Lenaje Scroggins",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "reeapartments.com",
+     "name": "Alliah Duffy",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "reeapartments.com",
+     "name": "Ja'Michael Anderson",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "reeapartments.com",
+     "name": "Shamsa Haji",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "reeapartments.com",
+     "name": "Blaine Barker",
+     "title": "Development Partner",
+     "pulls": [
+      "X"
+     ]
+    },
+    {
+     "domain": "reeapartments.com",
+     "name": "Debbie Hecht",
+     "title": "Owner/ Broker",
+     "pulls": [
+      "X"
+     ]
+    },
+    {
+     "domain": "reeapartments.com",
+     "name": "Howard Kent",
+     "title": "Principal",
+     "pulls": [
+      "X"
+     ]
+    },
+    {
+     "domain": "reeapartments.com",
+     "name": "Gregory Van Cleef II",
+     "title": "Principal",
+     "pulls": [
+      "X"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Fuma Atachi",
+     "title": "Chief Executive Officer",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Jaleesa Hardwick",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Lisa Alexander",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Destini Hemphill",
+     "title": "Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Ebone S.",
+     "title": "Senior Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Kameryn Rasheed",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Gabriela Lozano",
+     "title": "Leasing Professional",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Makenzi Dublin",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Alaila Rogers",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Jen Diggs",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Noelia Perea",
+     "title": "Leasing Manager - Lease-Up",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Kellie Eggerud",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Consuelo Garza",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Ragen Broom",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Megan Margo",
+     "title": "Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Chelsi Pittman",
+     "title": "Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Samantha Garcia",
+     "title": "Area leasing/Corporate floater",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Devonte Doss",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L",
+      "X"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Priscilla Gutierrez",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Audrey-lyn C.",
+     "title": "Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Jasmin Gonzalez",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Melissa Stovall",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Felicia Simpson",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Devyn Moore",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Destiny Rodriguez",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Jessica Westmoreland",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "David Pipkin",
+     "title": "Sales And Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Charlie Daniels",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Lexie Thompson",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Ashley Rivera",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Esther Hernandez",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Emily Rodriguez",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Mya Tobias",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Yvette Orellana",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Christopher Sustaita",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Miranda Garcia",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Taylor Holcomb",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Amber Turczyn",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Carley Doyle",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "newportpacific.com",
+     "name": "Neil Barth",
+     "title": "Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "gallinacos.com",
+     "name": "Dennis Kalscheur",
+     "title": "CFO - Consultant",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "gallinacos.com",
+     "name": "Lois Gallina",
+     "title": "Owner/Creator",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "gallinacos.com",
+     "name": "Kaitlynn Sargent",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "gallinacos.com",
+     "name": "Anabel Carruyo",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "gallinacos.com",
+     "name": "Alexa Kellin",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "specializedpropertymanagementdallas.com",
+     "name": "Ronalyn Siose",
+     "title": "Lease Renewals Coordinator ",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "specializedpropertymanagementdallas.com",
+     "name": "Lynne Cauilan",
+     "title": "Leasing Coordinator",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "renewinginc.com",
+     "name": "Alicia Burruss",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "renewinginc.com",
+     "name": "Farrol Clark",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Saul Lozada",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Emily Renteria",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Ashley Bramsen",
+     "title": "Leasing Professional",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Mounir Deng",
+     "title": "Leasing/Assistant Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Kat Negrete",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Samantha Dodds",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Aurora Bencomo",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Warren Johnson",
+     "title": "Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Ashlee Greenalch",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Geoffrey Badger",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Lisa Baldwin",
+     "title": "Leasing & Marketing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Frank Flores",
+     "title": "Floating Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Daniela Mondragon",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Trekeva Cotledge",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Irmadaneli Guzm\u00e1n-Flores",
+     "title": "Leasing Professional",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Heather Herrera",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Natasha Villacorta",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Brenda Morales",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Tamra Himmelman",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Amber Moody",
+     "title": "Leasing Professional",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Juliana Benavides",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Chelsea Hicks",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "LaNeysia Winston",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Jianni Anderson",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Justine Arias",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Kiahna Jackson",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Yarely Velazquez",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Hailey Roberts",
+     "title": "Leasing Professional",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Ness A",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Alyssa Rojas",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Jolene Quintana",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Maria Garcia",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Breonna Lynee",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Maria Garcia",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "evelyn zarate",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Litzy Macedo",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Maria Jurado",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Mia Jean",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Drake Parrish",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Kera Epps",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Victoria Cavazos",
+     "title": "Leasing Assistant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Golden Shaver",
+     "title": "Vice President Operations",
+     "pulls": [
+      "O"
+     ]
+    },
+    {
+     "domain": "carrfour.org",
+     "name": "Alberto Rivero",
+     "title": "Maintenance Chief",
+     "pulls": [
+      "X"
+     ]
+    },
+    {
+     "domain": "burkelycommunities.com",
+     "name": "Tiffany Byford",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "burkelycommunities.com",
+     "name": "Ashley Pugh Kennedy",
+     "title": "Marketing/Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "burkelycommunities.com",
+     "name": "Jamiek Davis",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "burkelycommunities.com",
+     "name": "Jaden Harris",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "burkelycommunities.com",
+     "name": "Payton Browning",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "burkelycommunities.com",
+     "name": "Gabrielle Gregory",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "burkelycommunities.com",
+     "name": "Emily Rivers",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "burkelycommunities.com",
+     "name": "Kerrington Barnes",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "houst.com",
+     "name": "Alex Manville-Hales",
+     "title": "Operating Partner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "houst.com",
+     "name": "Mark Dodds (PIEMA)",
+     "title": "Operating Partner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "houst.com",
+     "name": "Mathew O'Connell",
+     "title": "Operating Partner - Ireland",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "houst.com",
+     "name": "Paveena Malhotra",
+     "title": "HOUST Partner | Business Owner ",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "houst.com",
+     "name": "Charlie Kennedy",
+     "title": "House Operating Partner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "houst.com",
+     "name": "Daniel Hopkinson",
+     "title": "Houst Partner / Operations Manager",
+     "pulls": [
+      "X"
+     ]
+    },
+    {
+     "domain": "houst.com",
+     "name": "Tariq Dag Khan",
+     "title": "Board/CEO Advisor",
+     "pulls": [
+      "X"
+     ]
+    },
+    {
+     "domain": "naialliance.com",
+     "name": "Cheryl Evans",
+     "title": "Broker Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Lindsey Herdeg",
+     "title": "Talent Acquisition Partner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Christian Davila",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "yagmur ozenc",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Tina S.",
+     "title": "Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Makenna Brown",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Roger D Bachman",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Tammy Tuggle Phillips",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Ruth Nseya",
+     "title": "Leasing Assistant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Karla Caraballo Llanos",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Michelle Cassidy",
+     "title": "Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Hizela Depaz",
+     "title": "Senior Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Zach Kleemeyer",
+     "title": "Leasing Associate",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Jasmine Anderson",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Maria Thompson",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Abdul Keita",
+     "title": "Leasing Professional",
+     "pulls": [
+      "L",
+      "X"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Bernadette Somogyi",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "LEVINA CHAMBERS",
+     "title": "Licensed Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Aubrey Holley",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Ja'Mesha Francis",
+     "title": "Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Indicah Chatman",
+     "title": "Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Andrew Morrow",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Michele Hold",
+     "title": "Leasing Associate",
+     "pulls": [
+      "L",
+      "X"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Alexander Glahn",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Cali Steiner",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Cian Williams",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Stephanie Brown",
+     "title": "Senior Leasing Professional",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Melisa Lizardi",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Candice Williams",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Thayna Romulus",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Jackson Renner",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Pamela Braxton",
+     "title": "Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Rosa Castro",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Latrika Harris",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Chelsea undefined",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Denniseia Charles- Haynes",
+     "title": "Leasing Professional",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Ola Aw",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Lauren Grischow",
+     "title": "Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Katlyn Roop",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Jo Adams",
+     "title": "Leasing Associate",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Dezarhea Scarberry",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Cassidy Cosner",
+     "title": "Floating Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Juan Correa",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Taniah White",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Luis Tavrez",
+     "title": "Sales And Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Jashaun Fontanez",
+     "title": "Leasing Associate",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Emily Barca",
+     "title": "Leasing Associate",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "gabrielle digiovanni",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "303rent.com",
+     "name": "Randy Barnhart",
+     "title": "Partner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "303rent.com",
+     "name": "Kevin Burns",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "303rent.com",
+     "name": "Lucie Dowling",
+     "title": "Leasing Associate",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "303rent.com",
+     "name": "Bryce Morgan",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "303rent.com",
+     "name": "Bronson Strock",
+     "title": "Leasing Assistant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "303rent.com",
+     "name": "Mateo Luna",
+     "title": "Leasing Assistant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "303rent.com",
+     "name": "Ben Schmidt",
+     "title": "Leasing Assistant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "buildinggroup.com",
+     "name": "Mike Mafi",
+     "title": "President",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "buildinggroup.com",
+     "name": "Tracey Johnson",
+     "title": "Sales And Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "buildinggroup.com",
+     "name": "Amber Alfonso",
+     "title": "Managing Broker",
+     "pulls": [
+      "X"
+     ]
+    },
+    {
+     "domain": "koelbelco.com",
+     "name": "Robert Koelbel",
+     "title": "President / Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "grandwelcome.com",
+     "name": "Mark Aronson",
+     "title": "Business Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "grandwelcome.com",
+     "name": "Josh Smith",
+     "title": "Owner / Managing Director",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "grandwelcome.com",
+     "name": "Todd Hamblin",
+     "title": "Co-Founder and Chief Growth Officer",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "grandwelcome.com",
+     "name": "Steven Formica",
+     "title": "Business Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "grandwelcome.com",
+     "name": "Kristian Lewis",
+     "title": "Franchise Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "grandwelcome.com",
+     "name": "Valerie Denmark",
+     "title": "Franchise Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "grandwelcome.com",
+     "name": "Cody Ray Gray",
+     "title": "Franchise Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "grandwelcome.com",
+     "name": "Shara Limoges",
+     "title": "Owner/Manager short term rentals",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "grandwelcome.com",
+     "name": "Thaier Kinaya",
+     "title": "Franchise Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "grandwelcome.com",
+     "name": "Niyi Olumide, PMP, CSM",
+     "title": "Franchise Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "grandwelcome.com",
+     "name": "Alexander Buchanan",
+     "title": "Franchise Owner / COO",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "grandwelcome.com",
+     "name": "DORIAN GRIFFIN",
+     "title": "Business Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "grandwelcome.com",
+     "name": "Grand Welcome Galveston",
+     "title": "Franchise Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Sabrina Dees",
+     "title": "Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Linda J Dillon",
+     "title": "EA to President & CEO",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Daniel Taub",
+     "title": "Chief Operating Officer",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Michael Oswald",
+     "title": "Director of Leasing",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Chrystelle Shanks",
+     "title": "Director of Leasing",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Angela DeMartino",
+     "title": "Leasing Representative",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Joshua Dreyer",
+     "title": "Leasing Associate",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Noelle Ifshin",
+     "title": "Director, Client Sales & Leasing; Associate Broker",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Jennifer O\u2019Mara",
+     "title": "Director, Leasing Paralegal",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Vanessa Smith",
+     "title": "Leasing Coordinator",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Alex Hull",
+     "title": "Leasing Counsel",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Jordan Leon",
+     "title": "Leasing Representative",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Jessica Fassert",
+     "title": "Leasing Administrator",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Stacy Libby",
+     "title": "Leasing Representative",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Nancy Nance",
+     "title": "Sr. Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "yorkproperties.com",
+     "name": "Keith York",
+     "title": "Independent Business Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "yorkproperties.com",
+     "name": "Kelly York",
+     "title": "Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "yorkproperties.com",
+     "name": "Cynthia Bach",
+     "title": "Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "yorkproperties.com",
+     "name": "Steven Garcia",
+     "title": "Leasing Consulant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "yorkproperties.com",
+     "name": "Tad Thornhill",
+     "title": "commercial real estate leasing and sales",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "yorkproperties.com",
+     "name": "Thomas Hester",
+     "title": "Retail Leasing",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Laurie Burns",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "guisella moreno",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Jeannette Mobley",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Alexandra Haughey",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Jordan Pearl",
+     "title": "Property Manager / Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Andrea Smith",
+     "title": "Leasing Professional",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Eriq Johnson",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Nicoleta Basoc",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Maggie Jaworowski",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Jaclyn Radionov",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Joseph Masciantonio",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Madison Zylka",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Megan Stezin",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Ameena Pray",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Lisa Gelb",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Jay Graham",
+     "title": "Apartment development, management and leasing",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Alicia Andrews",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Lindsey Gamble",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Cristoforo Calvanese",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Jennifer Clayton",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Mary Beth Wilhelm",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Karen Brewton",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Stacy Courtney",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Lisa Gelb",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Chris Fusaro",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Kannan DeGraffinried",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Cristoforo Calvanese",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "JAY M.",
+     "title": "Chief Pilot",
+     "pulls": [
+      "X"
+     ]
+    },
+    {
+     "domain": "lbpm.com",
+     "name": "Tom Furse, Evangelist",
+     "title": "Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "lbpm.com",
+     "name": "Bart Thielen",
+     "title": "Chief Financial Officer",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "aftonprop.com",
+     "name": "Christina Garcia",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aftonprop.com",
+     "name": "cristina hernandez-paulino",
+     "title": "Leasing Professional",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aftonprop.com",
+     "name": "Madeline R",
+     "title": "Leasing Associate",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aftonprop.com",
+     "name": "Cristina Hernandez-Paulino",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aftonprop.com",
+     "name": "Leticia Plasencia",
+     "title": "Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aftonprop.com",
+     "name": "Amunique English",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aftonprop.com",
+     "name": "John Marquez",
+     "title": "Leasing Professional",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aftonprop.com",
+     "name": "Samantha Wise",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aftonprop.com",
+     "name": "Nicole Daniels",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aftonprop.com",
+     "name": "Desiree Goree",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aftonprop.com",
+     "name": "Lesley Montes",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aftonprop.com",
+     "name": "Tyana Matthews",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aftonprop.com",
+     "name": "Deepak Lalwani",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aftonprop.com",
+     "name": "Tamira Chevers",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aftonprop.com",
+     "name": "Jodi Reyes",
+     "title": "Regional Director of Operations",
+     "pulls": [
+      "O"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Sharon Hart Fanelli",
+     "title": "Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Ian Fitzpatrick",
+     "title": "Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "walt sieg",
+     "title": "Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Shelly Havenga",
+     "title": "Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Brian Hagley",
+     "title": "CEO",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Jan Taylor",
+     "title": "Co Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Brent Mckenelley",
+     "title": "Independent Business Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Victor Chung",
+     "title": "owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Timothy Welsh",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "David Schneider",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Wais Yousefi",
+     "title": "Leasing Agent/ Realtor",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Christian Apaniada",
+     "title": "Leasing Marketing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Tieaira Paige",
+     "title": "Lead Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Yancee Evans Go",
+     "title": "Leasing Administrator",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Eric Brecka",
+     "title": "Leasing Agent ",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Kevin Shishko",
+     "title": "Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Syed Hassan Jahangeer",
+     "title": "Leasing Management",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Destinee Robinson",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "David Rosenfeld",
+     "title": "Senior Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Sharon Cail",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Onrii Ogunkile",
+     "title": "Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Alicia Benderly",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Ira Finkle",
+     "title": "Senior Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Tiya Thompson",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Jackie Dominguez",
+     "title": "Leasing Administrator",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Jessica DaSilva",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Gina Fremeau",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Eden Schlessinger",
+     "title": "Leasing Agent ",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Cindy Chatham",
+     "title": "Director of Operations",
+     "pulls": [
+      "O"
+     ]
+    }
+   ],
+   "truth_hits_with_nontarget_title": [
+    {
+     "domain": "burkelycommunities.com",
+     "name": "Kyra Petty",
+     "title": "Community Advisor"
+    }
+   ],
+   "waste_count": 81,
+   "waste_by_pull": {
+    "E": 32,
+    "X": 20,
+    "O": 17,
+    "L": 14
+   },
+   "waste_titles_top": [
+    [
+     "Property Manager",
+     5
+    ],
+    [
+     "Vice President",
+     3
+    ],
+    [
+     "Community Manager",
+     2
+    ],
+    [
+     "Assistant Manager",
+     2
+    ],
+    [
+     "Assistant Community Manager",
+     2
+    ],
+    [
+     "Freelance",
+     2
+    ],
+    [
+     "Owner Support Specialist",
+     2
+    ],
+    [
+     "Assistant Vice President",
+     2
+    ],
+    [
+     "Media Host & Creator",
+     1
+    ],
+    [
+     "Director Of Property Management",
+     1
+    ],
+    [
+     "Director of Sales and Marketing | Operations, Sales Management, General Management",
+     1
+    ],
+    [
+     "Regional Vice President",
+     1
+    ],
+    [
+     "Associate Vice President",
+     1
+    ],
+    [
+     "Transitions Support Coordinator",
+     1
+    ],
+    [
+     "Internal Technology Manager",
+     1
+    ],
+    [
+     "Operations Director",
+     1
+    ],
+    [
+     "Field Assessor",
+     1
+    ],
+    [
+     "Associate Dean For Academic Affairs",
+     1
+    ],
+    [
+     "Director of Internal Operations",
+     1
+    ],
+    [
+     "VP of Maintenance Operations",
+     1
+    ],
+    [
+     "Vice President Marketing",
+     1
+    ],
+    [
+     "Senior Manager of Operations",
+     1
+    ],
+    [
+     "Finance Manager for Block 43 Apartments of Burkely Communities",
+     1
+    ],
+    [
+     "Maintenance Supervisor",
+     1
+    ],
+    [
+     "Assistant VP of Operations | Regional Manager",
+     1
+    ]
+   ],
+   "exec_misses": [
+    {
+     "domain": "renewinginc.com",
+     "name": "Ethan Fernhaber",
+     "title": "Founder"
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Justin Nicholson",
+     "title": "Co-Founder"
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Peter Conkling",
+     "title": "CTO"
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Nichole Shahverdi",
+     "title": "Chief Marketing Officer"
+    },
+    {
+     "domain": "naialliance.com",
+     "name": "Brian Armon",
+     "title": "Sr. Vice President & Principal, Industrial"
+    },
+    {
+     "domain": "naialliance.com",
+     "name": "Dan Oster",
+     "title": "Sr. Vice President & Principal, Investment (Broker of Record and Founding Partner)"
+    },
+    {
+     "domain": "naialliance.com",
+     "name": "Kelly Bland",
+     "title": "Sr. Vice President & Principal, Retail"
+    },
+    {
+     "domain": "nainashville.com",
+     "name": "Ben Claybaker",
+     "title": "Principal"
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Basil Donnelly NY",
+     "title": "Executive Vice President, Chief Financial, Legal, and Business Intelligence Officer"
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Clint Thomas",
+     "title": "Principal, Regional Vice President, Asset Management "
+    },
+    {
+     "domain": "paradisemanagement.net",
+     "name": "Bruce Panczner",
+     "title": "Founder"
+    }
+   ],
+   "leasing_misses": [
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Shawn Darling",
+     "title": "Renewal Manager"
+    },
+    {
+     "domain": "lbpm.com",
+     "name": "Jordan Polon",
+     "title": "Director of Single Family Rentals"
+    }
+   ],
+   "failed_runs": [],
+   "run_ids": [
+    "kcCUdjBRtKWQgKmCS",
+    "wjfpUWC57qbXz4eaJ",
+    "JVxEQbdV6qv6Dbzij",
+    "4gvYy2wvuMD4Xh0kE",
+    "aLjHdZxYdACpgIoWZ",
+    "5DBVaxa2tYhkcBzCT",
+    "dTpI8tRFAeAmpTWii",
+    "JF8Y9druJcF9Lbrsm",
+    "D5a0bKK2rk19p7Arq",
+    "IjJ1stmoOYS2WykUS",
+    "6puIC2UYicrh3bdeH",
+    "ADwwPSszXEOJubAdd",
+    "4fRrlyDMMWKY20p5N",
+    "UumTc3L2TwNKtr1rm",
+    "0ai9Xv1NF8B5dsp60",
+    "PNnZwZs0ZM1186swL",
+    "NHvQP0w9jF7nYAJQY",
+    "MNpA76DEnycKiBmUY",
+    "RxnvPPv7oUo20FAJx",
+    "M2p5aggtGFMkgPufB",
+    "D1bQ9kKiKbu80PjR6",
+    "GZQRX1ctfhmaHVICj",
+    "YzLt7VrbNOKUoJx4L",
+    "US9Boe7roPrksTaZX",
+    "8ExoQlnByhN1sW6XJ",
+    "C4WP6pd78ftqjMZdg",
+    "qEE39E2EDIEewGTKf",
+    "N3Bd9bpXdzrFcyeaw",
+    "brFA7Mb4fsvA9mMvW",
+    "XcpcBAILiNNDXmFeD",
+    "kQeQbzuHSk8BTJ6Ta",
+    "gZRGcmD2UjSIyKtCF",
+    "7st2nk2KjewEmHJdW",
+    "0CfrANDvu6tl5cDG3",
+    "rMOhVRkq0ZRPKeqvh",
+    "Edx6AS2nZf5I179eu",
+    "tLmYUiL5pS0sJmtke",
+    "f3R1bvM5BeX9uohd2",
+    "5651krKvt4V28xTRd",
+    "AfynmChMQ3jzykUrb",
+    "vEmcve7XdzleEzTxW",
+    "qMeqkVthn0ceWnchN",
+    "0TIHtcYhT7GGtP8Rt",
+    "nxC1OtgV7Ryz6bUyr",
+    "GLOVp8ZFYEyYkLIYa",
+    "1Ub7wQAGqeBXvynGo",
+    "rgeZlOihvDU614yTn",
+    "oXnp60vctUXz0amdT",
+    "zdduC6RZMmGnf4364",
+    "HXZU3hooZmg8bjLTn",
+    "zQX6AQyMCmuMFYaHD",
+    "5GtagkcX08yWtsnen",
+    "VbWcJfDEkxkT63xTw",
+    "aio0mf8J81CuIErCU",
+    "Mv9Ja5wclfYgNkHqP",
+    "55lslo97O7wp8BG1s",
+    "dh9lQfZd9hqhfHayA",
+    "ZBJkdnqg3Oz9uSSKL",
+    "bkH2ohwwsm3m8QzQS",
+    "tdfFgB2UpB5WGKhVA",
+    "JYFWyDdZS0XkL9G38",
+    "eDk4AzTK2tSncovm4",
+    "louQEQrfwyjCfGJnY",
+    "fgdVM5RMZIilTwpn6",
+    "sgzpgHiD7fbocgfNL",
+    "NeoZXAZncJApGE53T",
+    "kXmS7mukSSvapZupV",
+    "k3SOV2SkEcLgsVxzx",
+    "NdFylVpmjYsIu8cZJ",
+    "7obfTSgztcVLl4mvR",
+    "DpfCFf8oFyrXr7HCx",
+    "yK7OaQeGhW0A59zxS",
+    "Z10DZkufOftTc1dvA",
+    "MEGrj4SO9kuqlA32d",
+    "2qKoyht6qurGpQaMD",
+    "0gEk7zJcP2I9TTYOw",
+    "w5uvpfzgG5eOCnr0K",
+    "rHQVzthaGMnfqigrI",
+    "OhQnwaq28vjfVjFAE",
+    "Cy0jRWnpzhO7HEhKE",
+    "fTwcsDrS9XGPtin2W",
+    "dt8w2bWQ4ceSVEjvp",
+    "8GvGvCMkP6J487six",
+    "uO8V3lFcadzGWa5di",
+    "XticRzVIxYVN57efM",
+    "4h2dAtEEBJBJL8wg1",
+    "qFhyiXUw20MHDHxcH",
+    "1I7hTlqsK8hNx0dsa",
+    "VI4Ohh018zNJ79Qj8",
+    "2cKjKzmxmch3CUHdz",
+    "L3uWU61txlf6kJFFh",
+    "Ws22nl3xivqD7zcng",
+    "FvdGY7JLIsXEFEmBw",
+    "kgdquRaPrtLvZIPcl",
+    "brvkYx3e32edZfddl",
+    "RDfQBSHBCX6NKx1lz",
+    "rmAJTi7v2utE7Fv2T",
+    "N2gUxQMhzLbsICRnW",
+    "kvQa8ONHf6bSuN0Sr",
+    "OeiV6W1W1nVV8PsAr"
+   ],
+   "limits_before": 122.17235452323744,
+   "limits_after": 125.38075954933088,
+   "new_targets_split": {
+    "leasing": 230,
+    "exec": 57,
+    "ops_head": 3,
+    "judged_not_real": 27
+   },
+   "new_targets_judged_not_real_titles": [
+    "Board/CEO Advisor",
+    "Business Owner",
+    "CFO - Consultant",
+    "Chief Pilot",
+    "Development Partner",
+    "Franchise Owner",
+    "Franchise Owner / COO",
+    "HOUST Partner | Business Owner ",
+    "House Operating Partner",
+    "Houst Partner / Operations Manager",
+    "Independent Business Owner",
+    "Maintenance Chief",
+    "Managing Development Partner",
+    "Operating Partner",
+    "Operating Partner - Ireland",
+    "Owner/Creator",
+    "Talent Acquisition Partner"
+   ]
+  },
+  {
+   "run": 1,
+   "label": "baseline: E=seniority 310,320; L=jobTitles Leasing",
+   "pulls": {
+    "E": {
+     "seniorityLevelIds": [
+      "310",
+      "320"
+     ],
+     "maxItemsPerCompany": 50
+    },
+    "L": {
+     "jobTitles": [
+      "Leasing"
+     ],
+     "maxItemsPerCompany": 50
+    }
+   },
+   "profiles_paid": 411,
+   "profiles_paid_by_pull": {
+    "E": 139,
+    "L": 272
+   },
+   "unique_profiles": 410,
+   "usd_runs_sum": 2.0275,
+   "usd_limits_delta": 2.0276,
+   "usd_per_account": 0.0811,
+   "exec_recall": "52/63",
+   "exec_recall_pct": 82.5,
+   "leasing_recall": "24/26",
+   "leasing_recall_pct": 92.3,
+   "opshead_recall": "2/22",
+   "opshead_recall_pct": 9.1,
+   "opshead_misses": [
+    {
+     "domain": "303rent.com",
+     "name": "Richard Diaz",
+     "title": "Director of Field Operations"
+    },
+    {
+     "domain": "aftonprop.com",
+     "name": "Jasmin Robertson",
+     "title": "Regional Director of Operations"
+    },
+    {
+     "domain": "aftonprop.com",
+     "name": "Tami Luna",
+     "title": "Regional Director of Operations"
+    },
+    {
+     "domain": "aftonprop.com",
+     "name": "Ashley B",
+     "title": "Regional Director of Operations"
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Sean Donohue",
+     "title": "Director of Operations"
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Alexus Harris",
+     "title": "Director of Operations"
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Shannon Rigney",
+     "title": "Director of Operations"
+    },
+    {
+     "domain": "buildinggroup.com",
+     "name": "Nicholas Bruno",
+     "title": "Vice President Operations"
+    },
+    {
+     "domain": "burkelycommunities.com",
+     "name": "Jody Longwill",
+     "title": "Vice President Operations"
+    },
+    {
+     "domain": "houst.com",
+     "name": "Calum Tremayne",
+     "title": "Director of Operations"
+    },
+    {
+     "domain": "newportpacific.com",
+     "name": "Karri Seeds",
+     "title": "Director of Operations"
+    },
+    {
+     "domain": "paradisemanagement.net",
+     "name": "Laci Nackord",
+     "title": "Director of Operations"
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Heather Richardson",
+     "title": "Vice President Operations"
+    },
+    {
+     "domain": "reeapartments.com",
+     "name": "Rafael Sabio",
+     "title": "Vice President Operations"
+    },
+    {
+     "domain": "specializedpropertymanagementdallas.com",
+     "name": "Dustin Flynn",
+     "title": "Director of Operations"
+    },
+    {
+     "domain": "surforsound.com",
+     "name": "Morgan V",
+     "title": "Vice President Operations"
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Dara Vaziri",
+     "title": "Head of Operations"
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Lara Stoughton",
+     "title": "Vice President Operations & Client Services "
+    },
+    {
+     "domain": "newportpacific.com",
+     "name": "Candy Holcombe",
+     "title": "Vice President Operations"
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Kara Morkovsky",
+     "title": "Vice President, Operations"
+    }
+   ],
+   "targets_returned": 368,
+   "precision": 0.895,
+   "precision_unique": 0.898,
+   "new_targets_not_in_truth": [
+    {
+     "domain": "gallinacos.com",
+     "name": "Dennis Kalscheur",
+     "title": "CFO - Consultant",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "gallinacos.com",
+     "name": "Lois Gallina",
+     "title": "Owner/Creator",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "gallinacos.com",
+     "name": "Kaitlynn Sargent",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "gallinacos.com",
+     "name": "Anabel Carruyo",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "gallinacos.com",
+     "name": "Alexa Kellin",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Sharon Hart Fanelli",
+     "title": "Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Brent Mckenelley",
+     "title": "Independent Business Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Victor Chung",
+     "title": "owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Ian Fitzpatrick",
+     "title": "Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Brian Hagley",
+     "title": "CEO",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "walt sieg",
+     "title": "Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Jan Taylor",
+     "title": "Co Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Shelly Havenga",
+     "title": "Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Christian Apaniada",
+     "title": "Leasing Marketing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Timothy Welsh",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Tieaira Paige",
+     "title": "Lead Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Sharon Cail",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Eric Brecka",
+     "title": "Leasing Agent ",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Onrii Ogunkile",
+     "title": "Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Yancee Evans Go",
+     "title": "Leasing Administrator",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Alicia Benderly",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "David Schneider",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "David Rosenfeld",
+     "title": "Senior Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Kevin Shishko",
+     "title": "Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Wais Yousefi",
+     "title": "Leasing Agent/ Realtor",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Syed Hassan Jahangeer",
+     "title": "Leasing Management",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Destinee Robinson",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Jackie Dominguez",
+     "title": "Leasing Administrator",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Ira Finkle",
+     "title": "Senior Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Jessica DaSilva",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Tiya Thompson",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Eden Schlessinger",
+     "title": "Leasing Agent ",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Gina Fremeau",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "303rent.com",
+     "name": "Randy Barnhart",
+     "title": "Partner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "303rent.com",
+     "name": "Kevin Burns",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "303rent.com",
+     "name": "Ben Schmidt",
+     "title": "Leasing Assistant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "303rent.com",
+     "name": "Lucie Dowling",
+     "title": "Leasing Associate",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "303rent.com",
+     "name": "Mateo Luna",
+     "title": "Leasing Assistant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "303rent.com",
+     "name": "Bronson Strock",
+     "title": "Leasing Assistant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "303rent.com",
+     "name": "Bryce Morgan",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Saul Lozada",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Emily Renteria",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Mounir Deng",
+     "title": "Leasing/Assistant Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Geoffrey Badger",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Ashley Bramsen",
+     "title": "Leasing Professional",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Irmadaneli Guzm\u00e1n-Flores",
+     "title": "Leasing Professional",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Trekeva Cotledge",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Warren Johnson",
+     "title": "Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Ashlee Greenalch",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Aurora Bencomo",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Frank Flores",
+     "title": "Floating Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Daniela Mondragon",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Samantha Dodds",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Kat Negrete",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Lisa Baldwin",
+     "title": "Leasing & Marketing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Heather Herrera",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Natasha Villacorta",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Amber Moody",
+     "title": "Leasing Professional",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Jianni Anderson",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Juliana Benavides",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "LaNeysia Winston",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Tamra Himmelman",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Brenda Morales",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Justine Arias",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Chelsea Hicks",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Kiahna Jackson",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Maria Garcia",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Litzy Macedo",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Maria Garcia",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Hailey Roberts",
+     "title": "Leasing Professional",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Alyssa Rojas",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Ness A",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Yarely Velazquez",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Mia Jean",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "evelyn zarate",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Breonna Lynee",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Jolene Quintana",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Victoria Cavazos",
+     "title": "Leasing Assistant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Kera Epps",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Maria Jurado",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Drake Parrish",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "burkelycommunities.com",
+     "name": "Jaden Harris",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "burkelycommunities.com",
+     "name": "Tiffany Byford",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "burkelycommunities.com",
+     "name": "Ashley Pugh Kennedy",
+     "title": "Marketing/Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "burkelycommunities.com",
+     "name": "Jamiek Davis",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "burkelycommunities.com",
+     "name": "Payton Browning",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "burkelycommunities.com",
+     "name": "Gabrielle Gregory",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "burkelycommunities.com",
+     "name": "Emily Rivers",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "burkelycommunities.com",
+     "name": "Kerrington Barnes",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "naialliance.com",
+     "name": "Cheryl Evans",
+     "title": "Broker Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "lbpm.com",
+     "name": "Tom Furse, Evangelist",
+     "title": "Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "lbpm.com",
+     "name": "Bart Thielen",
+     "title": "Chief Financial Officer",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Fuma Atachi",
+     "title": "Chief Executive Officer",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Lisa Alexander",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Jaleesa Hardwick",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Kellie Eggerud",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Chelsi Pittman",
+     "title": "Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Jen Diggs",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Noelia Perea",
+     "title": "Leasing Manager - Lease-Up",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Megan Margo",
+     "title": "Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Alaila Rogers",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Samantha Garcia",
+     "title": "Area leasing/Corporate floater",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Kameryn Rasheed",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Ebone S.",
+     "title": "Senior Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Makenzi Dublin",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Destini Hemphill",
+     "title": "Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Gabriela Lozano",
+     "title": "Leasing Professional",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Consuelo Garza",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Devyn Moore",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Devonte Doss",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Melissa Stovall",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Audrey-lyn C.",
+     "title": "Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Jasmin Gonzalez",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Felicia Simpson",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Priscilla Gutierrez",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Ragen Broom",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Destiny Rodriguez",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Jessica Westmoreland",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Esther Hernandez",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Lexie Thompson",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Charlie Daniels",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Mya Tobias",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "David Pipkin",
+     "title": "Sales And Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Ashley Rivera",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Emily Rodriguez",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Yvette Orellana",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Christopher Sustaita",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Taylor Holcomb",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Carley Doyle",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Amber Turczyn",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Miranda Garcia",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Laurie Burns",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Alexandra Haughey",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Jeannette Mobley",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "guisella moreno",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Maggie Jaworowski",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Andrea Smith",
+     "title": "Leasing Professional",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Joseph Masciantonio",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Nicoleta Basoc",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Madison Zylka",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Jordan Pearl",
+     "title": "Property Manager / Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Eriq Johnson",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Jaclyn Radionov",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Megan Stezin",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Lisa Gelb",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Cristoforo Calvanese",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Ameena Pray",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Jay Graham",
+     "title": "Apartment development, management and leasing",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Alicia Andrews",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Lindsey Gamble",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Jennifer Clayton",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Karen Brewton",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Mary Beth Wilhelm",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Stacy Courtney",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Chris Fusaro",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Lisa Gelb",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Cristoforo Calvanese",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Kannan DeGraffinried",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "koelbelco.com",
+     "name": "Robert Koelbel",
+     "title": "President / Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "paradisemanagement.net",
+     "name": "Jaqar Shaw-Baker",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Linda J Dillon",
+     "title": "EA to President & CEO",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Daniel Taub",
+     "title": "Chief Operating Officer",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Sabrina Dees",
+     "title": "Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Joshua Dreyer",
+     "title": "Leasing Associate",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Vanessa Smith",
+     "title": "Leasing Coordinator",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Chrystelle Shanks",
+     "title": "Director of Leasing",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Jennifer O\u2019Mara",
+     "title": "Director, Leasing Paralegal",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Jordan Leon",
+     "title": "Leasing Representative",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Angela DeMartino",
+     "title": "Leasing Representative",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Michael Oswald",
+     "title": "Director of Leasing",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Noelle Ifshin",
+     "title": "Director, Client Sales & Leasing; Associate Broker",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Alex Hull",
+     "title": "Leasing Counsel",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Nancy Nance",
+     "title": "Sr. Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Stacy Libby",
+     "title": "Leasing Representative",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Jessica Fassert",
+     "title": "Leasing Administrator",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "specializedpropertymanagementdallas.com",
+     "name": "Lynne Cauilan",
+     "title": "Leasing Coordinator",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "specializedpropertymanagementdallas.com",
+     "name": "Ronalyn Siose",
+     "title": "Lease Renewals Coordinator ",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "grandwelcome.com",
+     "name": "Mark Aronson",
+     "title": "Business Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "grandwelcome.com",
+     "name": "Kristian Lewis",
+     "title": "Franchise Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "grandwelcome.com",
+     "name": "Shara Limoges",
+     "title": "Owner/Manager short term rentals",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "grandwelcome.com",
+     "name": "Josh Smith",
+     "title": "Owner / Managing Director",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "grandwelcome.com",
+     "name": "Thaier Kinaya",
+     "title": "Franchise Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "grandwelcome.com",
+     "name": "DORIAN GRIFFIN",
+     "title": "Business Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "grandwelcome.com",
+     "name": "Valerie Denmark",
+     "title": "Franchise Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "grandwelcome.com",
+     "name": "Steven Formica",
+     "title": "Business Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "grandwelcome.com",
+     "name": "Cody Ray Gray",
+     "title": "Franchise Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "grandwelcome.com",
+     "name": "Todd Hamblin",
+     "title": "Co-Founder and Chief Growth Officer",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "grandwelcome.com",
+     "name": "Niyi Olumide, PMP, CSM",
+     "title": "Franchise Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "grandwelcome.com",
+     "name": "Grand Welcome Galveston",
+     "title": "Franchise Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "grandwelcome.com",
+     "name": "Alexander Buchanan",
+     "title": "Franchise Owner / COO",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Tina S.",
+     "title": "Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Christian Davila",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Makenna Brown",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "yagmur ozenc",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Tammy Tuggle Phillips",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Karla Caraballo Llanos",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Jasmine Anderson",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Hizela Depaz",
+     "title": "Senior Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Cali Steiner",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Maria Thompson",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Zach Kleemeyer",
+     "title": "Leasing Associate",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Michelle Cassidy",
+     "title": "Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Roger D Bachman",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Ruth Nseya",
+     "title": "Leasing Assistant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Abdul Keita",
+     "title": "Leasing Professional",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Bernadette Somogyi",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "LEVINA CHAMBERS",
+     "title": "Licensed Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Ja'Mesha Francis",
+     "title": "Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Stephanie Brown",
+     "title": "Senior Leasing Professional",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Indicah Chatman",
+     "title": "Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Cian Williams",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Andrew Morrow",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Alexander Glahn",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Michele Hold",
+     "title": "Leasing Associate",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Aubrey Holley",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Melisa Lizardi",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Pamela Braxton",
+     "title": "Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Denniseia Charles- Haynes",
+     "title": "Leasing Professional",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Chelsea undefined",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Latrika Harris",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Ola Aw",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Rosa Castro",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Jackson Renner",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Thayna Romulus",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Candice Williams",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Jo Adams",
+     "title": "Leasing Associate",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Lauren Grischow",
+     "title": "Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Cassidy Cosner",
+     "title": "Floating Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Katlyn Roop",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Dezarhea Scarberry",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Juan Correa",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Taniah White",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Luis Tavrez",
+     "title": "Sales And Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Jashaun Fontanez",
+     "title": "Leasing Associate",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Emily Barca",
+     "title": "Leasing Associate",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "gabrielle digiovanni",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aftonprop.com",
+     "name": "Christina Garcia",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aftonprop.com",
+     "name": "Leticia Plasencia",
+     "title": "Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aftonprop.com",
+     "name": "Madeline R",
+     "title": "Leasing Associate",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aftonprop.com",
+     "name": "Amunique English",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aftonprop.com",
+     "name": "Cristina Hernandez-Paulino",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aftonprop.com",
+     "name": "cristina hernandez-paulino",
+     "title": "Leasing Professional",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aftonprop.com",
+     "name": "John Marquez",
+     "title": "Leasing Professional",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aftonprop.com",
+     "name": "Deepak Lalwani",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aftonprop.com",
+     "name": "Tamira Chevers",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aftonprop.com",
+     "name": "Desiree Goree",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aftonprop.com",
+     "name": "Lesley Montes",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aftonprop.com",
+     "name": "Nicole Daniels",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aftonprop.com",
+     "name": "Samantha Wise",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aftonprop.com",
+     "name": "Tyana Matthews",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "renewinginc.com",
+     "name": "Farrol Clark",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "renewinginc.com",
+     "name": "Alicia Burruss",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "houst.com",
+     "name": "Alex Manville-Hales",
+     "title": "Operating Partner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "houst.com",
+     "name": "Cameron W.",
+     "title": "Partner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "houst.com",
+     "name": "Omar Sharif",
+     "title": "Regional Partner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "houst.com",
+     "name": "Tejas Bhatt",
+     "title": "Regional Partner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "houst.com",
+     "name": "Paveena Malhotra",
+     "title": "HOUST Partner | Business Owner ",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "houst.com",
+     "name": "Mark Dodds (PIEMA)",
+     "title": "Operating Partner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "houst.com",
+     "name": "Charlie Kennedy",
+     "title": "House Operating Partner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "houst.com",
+     "name": "Alex Taylor",
+     "title": "Partner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "houst.com",
+     "name": "David Cashman",
+     "title": "Partner (Dublin, Cork, Limerick, Waterford)",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "houst.com",
+     "name": "Harry Rothwell",
+     "title": "Houst Partner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "houst.com",
+     "name": "Mathew O'Connell",
+     "title": "Operating Partner - Ireland",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "houst.com",
+     "name": "Robert James",
+     "title": "Houst Partner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "houst.com",
+     "name": "Mignon S.",
+     "title": "Partner Success Manager",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "yorkproperties.com",
+     "name": "Keith York",
+     "title": "Independent Business Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "yorkproperties.com",
+     "name": "Cynthia Bach",
+     "title": "Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "yorkproperties.com",
+     "name": "Kelly York",
+     "title": "Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "yorkproperties.com",
+     "name": "Steven Garcia",
+     "title": "Leasing Consulant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "yorkproperties.com",
+     "name": "Tad Thornhill",
+     "title": "commercial real estate leasing and sales",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "yorkproperties.com",
+     "name": "Thomas Hester",
+     "title": "Retail Leasing",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "buildinggroup.com",
+     "name": "Mike Mafi",
+     "title": "President",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "buildinggroup.com",
+     "name": "Tracey Johnson",
+     "title": "Sales And Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "reeapartments.com",
+     "name": "Eric Omdahl",
+     "title": "Development Partner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "reeapartments.com",
+     "name": "Nick kelly",
+     "title": "Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "reeapartments.com",
+     "name": "Adam Lee",
+     "title": "CEO and Managing Partner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "reeapartments.com",
+     "name": "Bond Alexis",
+     "title": "CEO",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "reeapartments.com",
+     "name": "Patrick Ostrom",
+     "title": "Managing Development Partner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "reeapartments.com",
+     "name": "Aria Love",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "reeapartments.com",
+     "name": "Lenaje Scroggins",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "reeapartments.com",
+     "name": "Shamsa Haji",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "reeapartments.com",
+     "name": "Ja'Michael Anderson",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "reeapartments.com",
+     "name": "Alliah Duffy",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "reeapartments.com",
+     "name": "Jasmine Flippin",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "newportpacific.com",
+     "name": "Neil Barth",
+     "title": "Owner",
+     "pulls": [
+      "E"
+     ]
+    }
+   ],
+   "truth_hits_with_nontarget_title": [],
+   "waste_count": 42,
+   "waste_by_pull": {
+    "E": 27,
+    "L": 15
+   },
+   "waste_titles_top": [
+    [
+     "Vice President",
+     3
+    ],
+    [
+     "Community Manager",
+     2
+    ],
+    [
+     "Assistant Community Manager",
+     2
+    ],
+    [
+     "Assistant Manager",
+     2
+    ],
+    [
+     "Assistant Vice President",
+     2
+    ],
+    [
+     "Inspection Protocol Trainer",
+     1
+    ],
+    [
+     "Managing Director",
+     1
+    ],
+    [
+     "HR Business Partner",
+     1
+    ],
+    [
+     "Community Advisor",
+     1
+    ],
+    [
+     "Finance Manager for Block 43 Apartments of Burkely Communities",
+     1
+    ],
+    [
+     "Propri\u00e9taire",
+     1
+    ],
+    [
+     "Director",
+     1
+    ],
+    [
+     "Business Development",
+     1
+    ],
+    [
+     "Vice President - HOA Division",
+     1
+    ],
+    [
+     "CCAM",
+     1
+    ],
+    [
+     "Transitions Support Coordinator",
+     1
+    ],
+    [
+     "Executive Vice President",
+     1
+    ],
+    [
+     "Property Manager",
+     1
+    ],
+    [
+     "Assistant to the President",
+     1
+    ],
+    [
+     "clearical",
+     1
+    ],
+    [
+     "Vice President, Property Management",
+     1
+    ],
+    [
+     "Vice President Property Management",
+     1
+    ],
+    [
+     "Senior Counsel",
+     1
+    ],
+    [
+     "Realtor",
+     1
+    ],
+    [
+     "Owner Support Specialist",
+     1
+    ]
+   ],
+   "exec_misses": [
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Greg Webster",
+     "title": "Chief Operating Officer"
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Justin Nicholson",
+     "title": "Co-Founder"
+    },
+    {
+     "domain": "naialliance.com",
+     "name": "Brian Armon",
+     "title": "Sr. Vice President & Principal, Industrial"
+    },
+    {
+     "domain": "naialliance.com",
+     "name": "Dan Oster",
+     "title": "Sr. Vice President & Principal, Investment (Broker of Record and Founding Partner)"
+    },
+    {
+     "domain": "naialliance.com",
+     "name": "Kelly Bland",
+     "title": "Sr. Vice President & Principal, Retail"
+    },
+    {
+     "domain": "nainashville.com",
+     "name": "Ben Claybaker",
+     "title": "Principal"
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Basil Donnelly NY",
+     "title": "Executive Vice President, Chief Financial, Legal, and Business Intelligence Officer"
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Clint Thomas",
+     "title": "Principal, Regional Vice President, Asset Management "
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Matthew Ozee",
+     "title": "PARTNER"
+    },
+    {
+     "domain": "reeapartments.com",
+     "name": "Adam Kent",
+     "title": "Principal"
+    },
+    {
+     "domain": "paradisemanagement.net",
+     "name": "Bruce Panczner",
+     "title": "Founder"
+    }
+   ],
+   "leasing_misses": [
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Shawn Darling",
+     "title": "Renewal Manager"
+    },
+    {
+     "domain": "lbpm.com",
+     "name": "Jordan Polon",
+     "title": "Director of Single Family Rentals"
+    }
+   ],
+   "failed_runs": [],
+   "run_ids": [
+    "doT11UunrzokN4Ejl",
+    "YJQFtxv0ZKrNxKQaG",
+    "8mGnlztdz3XNKnJmz",
+    "PVawu9JGZ3mcqqvNR",
+    "ahEMNgOcJUHfANByk",
+    "DlgnTpfegOHFytwma",
+    "1EiXYi0bTglkboKVz",
+    "OYKRQkmRLTszlEIaB",
+    "08AXt56OhK4QUcR0Z",
+    "ULHiWs97nqyPddnHr",
+    "3CUClAcArr06nvDkP",
+    "X4i8gcP66nVSX1VIY",
+    "G6Q7IY54rbBuoQiTz",
+    "6edPQC1qget2VYK94",
+    "qwasUZL8obFLCxEbT",
+    "WhG3B0lZCexT4g4oo",
+    "Rh1haUE4Ztc6xKfb6",
+    "YGoXtjQU0f1uavXsz",
+    "0wn3fZG5yG4v3IBOG",
+    "NAF9Cvf7ZupGaNdaT",
+    "IWhNToHlrPqJ0R6W8",
+    "7EJYOhwtOutFhUiUI",
+    "TQs76Usg1TJyF5LYE",
+    "bHS8UoJvOgeCgsaOb",
+    "BE778G0LEXynYqBlO",
+    "AMUiNrccZkgY8ZSQ4",
+    "Y3oolBCIytpFyHuYu",
+    "fyTmZR29YwcjUVPeV",
+    "5RXDFStUmXUWbRJBq",
+    "HpaLvkaqH07BwuzMi",
+    "VEVmszKObizuNEiw8",
+    "9TbEvXyY1QDSiD6BQ",
+    "Z5mNFmrkYXDe1aBfE",
+    "T1hs24o7kifFnkJZT",
+    "6LbHfpsfSf6b6XAXO",
+    "z9zBQnsTJqa5LGpxR",
+    "KpqztMmiYtluBW7yG",
+    "6fU5lrCWvinJNpKor",
+    "0WJ5b16SFCcVLL5VP",
+    "yqAwocyH1QNsJmZvp",
+    "aioszu6KajHXPhQAX",
+    "YGqeNcySn81493Mwb",
+    "4lXig3LXW1GnKhs2u",
+    "Uv8Ar2hRhEFmmdIWZ",
+    "HjyQCM5uVScLWY6mf",
+    "5BRZ1eVKhQDPdY1Jc",
+    "RBEyiZbKwZxEOQP1R",
+    "lzHwXZ6SCaBDo64yL",
+    "W5ll0dWkziIK1bded",
+    "djCNhmsDhVRz6Gdqt"
+   ],
+   "limits_before": 116.54575232573427,
+   "limits_after": 118.57333728573427,
+   "new_targets_split": {
+    "leasing": 230,
+    "exec": 55,
+    "ops_head": 0,
+    "judged_not_real": 23
+   },
+   "new_targets_judged_not_real_titles": [
+    "Business Owner",
+    "CFO - Consultant",
+    "Development Partner",
+    "Franchise Owner",
+    "Franchise Owner / COO",
+    "HOUST Partner | Business Owner ",
+    "House Operating Partner",
+    "Houst Partner",
+    "Independent Business Owner",
+    "Managing Development Partner",
+    "Operating Partner",
+    "Operating Partner - Ireland",
+    "Owner/Creator"
+   ]
+  },
+  {
+   "run": 2,
+   "label": "run1 + X=exec-title pull (excl. seniority 310/320 to avoid double pay) + O=seniority 300,220 AND titles Operations/Property Management",
+   "pulls": {
+    "E": {
+     "seniorityLevelIds": [
+      "310",
+      "320"
+     ],
+     "maxItemsPerCompany": 50
+    },
+    "L": {
+     "jobTitles": [
+      "Leasing"
+     ],
+     "maxItemsPerCompany": 50
+    },
+    "X": {
+     "jobTitles": [
+      "Owner",
+      "Co-Owner",
+      "President",
+      "CEO",
+      "Chief Executive Officer",
+      "COO",
+      "Chief Operating Officer",
+      "CFO",
+      "Chief Financial Officer",
+      "Chief",
+      "Founder",
+      "Co-Founder",
+      "Designated Broker",
+      "Managing Broker",
+      "Broker/Owner",
+      "Broker of Record",
+      "Managing Partner",
+      "Partner",
+      "Managing Member",
+      "Principal"
+     ],
+     "excludeSeniorityLevelIds": [
+      "310",
+      "320"
+     ],
+     "maxItemsPerCompany": 50
+    },
+    "O": {
+     "seniorityLevelIds": [
+      "300",
+      "220"
+     ],
+     "jobTitles": [
+      "Operations",
+      "Property Management"
+     ],
+     "maxItemsPerCompany": 50
+    }
+   },
+   "profiles_paid": 639,
+   "profiles_paid_by_pull": {
+    "E": 138,
+    "L": 272,
+    "X": 163,
+    "O": 66
+   },
+   "unique_profiles": 596,
+   "usd_runs_sum": 3.5975,
+   "usd_limits_delta": 3.5985,
+   "usd_per_account": 0.1439,
+   "exec_recall": "57/63",
+   "exec_recall_pct": 90.5,
+   "leasing_recall": "24/26",
+   "leasing_recall_pct": 92.3,
+   "opshead_recall": "20/22",
+   "opshead_recall_pct": 90.9,
+   "opshead_misses": [
+    {
+     "domain": "reeapartments.com",
+     "name": "Rafael Sabio",
+     "title": "Vice President Operations"
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Kara Morkovsky",
+     "title": "Vice President, Operations"
+    }
+   ],
+   "targets_returned": 409,
+   "precision": 0.64,
+   "precision_unique": 0.686,
+   "new_targets_not_in_truth": [
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Sharon Hart Fanelli",
+     "title": "Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Jan Taylor",
+     "title": "Co Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Ian Fitzpatrick",
+     "title": "Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Victor Chung",
+     "title": "owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "walt sieg",
+     "title": "Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Brian Hagley",
+     "title": "CEO",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Shelly Havenga",
+     "title": "Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Brent Mckenelley",
+     "title": "Independent Business Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Timothy Welsh",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Christian Apaniada",
+     "title": "Leasing Marketing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "David Schneider",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Alicia Benderly",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Yancee Evans Go",
+     "title": "Leasing Administrator",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Wais Yousefi",
+     "title": "Leasing Agent/ Realtor",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Tieaira Paige",
+     "title": "Lead Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Kevin Shishko",
+     "title": "Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Onrii Ogunkile",
+     "title": "Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Destinee Robinson",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Sharon Cail",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Syed Hassan Jahangeer",
+     "title": "Leasing Management",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "David Rosenfeld",
+     "title": "Senior Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Eric Brecka",
+     "title": "Leasing Agent ",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Ira Finkle",
+     "title": "Senior Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Jackie Dominguez",
+     "title": "Leasing Administrator",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Tiya Thompson",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Jessica DaSilva",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Gina Fremeau",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Eden Schlessinger",
+     "title": "Leasing Agent ",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Cindy Chatham",
+     "title": "Director of Operations",
+     "pulls": [
+      "O"
+     ]
+    },
+    {
+     "domain": "yorkproperties.com",
+     "name": "Kelly York",
+     "title": "Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "yorkproperties.com",
+     "name": "Keith York",
+     "title": "Independent Business Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "yorkproperties.com",
+     "name": "Cynthia Bach",
+     "title": "Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "yorkproperties.com",
+     "name": "Steven Garcia",
+     "title": "Leasing Consulant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "yorkproperties.com",
+     "name": "Thomas Hester",
+     "title": "Retail Leasing",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "yorkproperties.com",
+     "name": "Tad Thornhill",
+     "title": "commercial real estate leasing and sales",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "renewinginc.com",
+     "name": "Alicia Burruss",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "renewinginc.com",
+     "name": "Farrol Clark",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Lindsey Herdeg",
+     "title": "Talent Acquisition Partner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Tina S.",
+     "title": "Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "yagmur ozenc",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Makenna Brown",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Christian Davila",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Zach Kleemeyer",
+     "title": "Leasing Associate",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Ruth Nseya",
+     "title": "Leasing Assistant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Karla Caraballo Llanos",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Cali Steiner",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Jasmine Anderson",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Hizela Depaz",
+     "title": "Senior Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Michelle Cassidy",
+     "title": "Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Tammy Tuggle Phillips",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Abdul Keita",
+     "title": "Leasing Professional",
+     "pulls": [
+      "L",
+      "X"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Roger D Bachman",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Ja'Mesha Francis",
+     "title": "Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "LEVINA CHAMBERS",
+     "title": "Licensed Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Bernadette Somogyi",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Aubrey Holley",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Stephanie Brown",
+     "title": "Senior Leasing Professional",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Indicah Chatman",
+     "title": "Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Cian Williams",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Andrew Morrow",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Alexander Glahn",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Michele Hold",
+     "title": "Leasing Associate",
+     "pulls": [
+      "L",
+      "X"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Maria Thompson",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Melisa Lizardi",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Thayna Romulus",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Jackson Renner",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Rosa Castro",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Pamela Braxton",
+     "title": "Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Chelsea undefined",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Candice Williams",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Latrika Harris",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Ola Aw",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Denniseia Charles- Haynes",
+     "title": "Leasing Professional",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Lauren Grischow",
+     "title": "Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Katlyn Roop",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Juan Correa",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Dezarhea Scarberry",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Cassidy Cosner",
+     "title": "Floating Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Jo Adams",
+     "title": "Leasing Associate",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Luis Tavrez",
+     "title": "Sales And Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Taniah White",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Jashaun Fontanez",
+     "title": "Leasing Associate",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "Emily Barca",
+     "title": "Leasing Associate",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aionmanagement.com",
+     "name": "gabrielle digiovanni",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Saul Lozada",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Emily Renteria",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Geoffrey Badger",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Mounir Deng",
+     "title": "Leasing/Assistant Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Daniela Mondragon",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Ashlee Greenalch",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Ashley Bramsen",
+     "title": "Leasing Professional",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Irmadaneli Guzm\u00e1n-Flores",
+     "title": "Leasing Professional",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Frank Flores",
+     "title": "Floating Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Lisa Baldwin",
+     "title": "Leasing & Marketing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Trekeva Cotledge",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Kat Negrete",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Aurora Bencomo",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Warren Johnson",
+     "title": "Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Samantha Dodds",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Amber Moody",
+     "title": "Leasing Professional",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Heather Herrera",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Natasha Villacorta",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Brenda Morales",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Juliana Benavides",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Tamra Himmelman",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Jianni Anderson",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "LaNeysia Winston",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Chelsea Hicks",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Justine Arias",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Kiahna Jackson",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Litzy Macedo",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Breonna Lynee",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Yarely Velazquez",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Maria Garcia",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Hailey Roberts",
+     "title": "Leasing Professional",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Maria Garcia",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Ness A",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Mia Jean",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Alyssa Rojas",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Maria Jurado",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "evelyn zarate",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Jolene Quintana",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Drake Parrish",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Kera Epps",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Victoria Cavazos",
+     "title": "Leasing Assistant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "tamresidential.com",
+     "name": "Golden Shaver",
+     "title": "Vice President Operations",
+     "pulls": [
+      "O"
+     ]
+    },
+    {
+     "domain": "burkelycommunities.com",
+     "name": "Tiffany Byford",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "burkelycommunities.com",
+     "name": "Jaden Harris",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "burkelycommunities.com",
+     "name": "Jamiek Davis",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "burkelycommunities.com",
+     "name": "Ashley Pugh Kennedy",
+     "title": "Marketing/Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "burkelycommunities.com",
+     "name": "Gabrielle Gregory",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "burkelycommunities.com",
+     "name": "Kerrington Barnes",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "burkelycommunities.com",
+     "name": "Payton Browning",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "burkelycommunities.com",
+     "name": "Emily Rivers",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "specializedpropertymanagementdallas.com",
+     "name": "Lynne Cauilan",
+     "title": "Leasing Coordinator",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "specializedpropertymanagementdallas.com",
+     "name": "Ronalyn Siose",
+     "title": "Lease Renewals Coordinator ",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Fuma Atachi",
+     "title": "Chief Executive Officer",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Jaleesa Hardwick",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Destini Hemphill",
+     "title": "Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Samantha Garcia",
+     "title": "Area leasing/Corporate floater",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Lisa Alexander",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Gabriela Lozano",
+     "title": "Leasing Professional",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Alaila Rogers",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Chelsi Pittman",
+     "title": "Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Megan Margo",
+     "title": "Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Noelia Perea",
+     "title": "Leasing Manager - Lease-Up",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Jen Diggs",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Consuelo Garza",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Ebone S.",
+     "title": "Senior Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Kellie Eggerud",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Makenzi Dublin",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Kameryn Rasheed",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Ragen Broom",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Devonte Doss",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L",
+      "X"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Priscilla Gutierrez",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Devyn Moore",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Felicia Simpson",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Audrey-lyn C.",
+     "title": "Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Melissa Stovall",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Jasmin Gonzalez",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "David Pipkin",
+     "title": "Sales And Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Emily Rodriguez",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Lexie Thompson",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Esther Hernandez",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Ashley Rivera",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Jessica Westmoreland",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Yvette Orellana",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Charlie Daniels",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Mya Tobias",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Amber Turczyn",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Miranda Garcia",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Christopher Sustaita",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Carley Doyle",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Destiny Rodriguez",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Taylor Holcomb",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "303rent.com",
+     "name": "Kevin Burns",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "303rent.com",
+     "name": "Lucie Dowling",
+     "title": "Leasing Associate",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "303rent.com",
+     "name": "Ben Schmidt",
+     "title": "Leasing Assistant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "303rent.com",
+     "name": "Bronson Strock",
+     "title": "Leasing Assistant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "303rent.com",
+     "name": "Mateo Luna",
+     "title": "Leasing Assistant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "303rent.com",
+     "name": "Bryce Morgan",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "carrfour.org",
+     "name": "Alberto Rivero",
+     "title": "Maintenance Chief",
+     "pulls": [
+      "X"
+     ]
+    },
+    {
+     "domain": "reeapartments.com",
+     "name": "Eric Omdahl",
+     "title": "Development Partner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "reeapartments.com",
+     "name": "Nick kelly",
+     "title": "Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "reeapartments.com",
+     "name": "Bond Alexis",
+     "title": "CEO",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "reeapartments.com",
+     "name": "Patrick Ostrom",
+     "title": "Managing Development Partner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "reeapartments.com",
+     "name": "Adam Lee",
+     "title": "CEO and Managing Partner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "reeapartments.com",
+     "name": "Jasmine Flippin",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "reeapartments.com",
+     "name": "Lenaje Scroggins",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "reeapartments.com",
+     "name": "Aria Love",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "reeapartments.com",
+     "name": "Alliah Duffy",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "reeapartments.com",
+     "name": "Ja'Michael Anderson",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "reeapartments.com",
+     "name": "Shamsa Haji",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "reeapartments.com",
+     "name": "Howard Kent",
+     "title": "Principal",
+     "pulls": [
+      "X"
+     ]
+    },
+    {
+     "domain": "reeapartments.com",
+     "name": "Gregory Van Cleef II",
+     "title": "Principal",
+     "pulls": [
+      "X"
+     ]
+    },
+    {
+     "domain": "reeapartments.com",
+     "name": "Debbie Hecht",
+     "title": "Owner/ Broker",
+     "pulls": [
+      "X"
+     ]
+    },
+    {
+     "domain": "reeapartments.com",
+     "name": "Blaine Barker",
+     "title": "Development Partner",
+     "pulls": [
+      "X"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Laurie Burns",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Alexandra Haughey",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Jeannette Mobley",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "guisella moreno",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Andrea Smith",
+     "title": "Leasing Professional",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Nicoleta Basoc",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Joseph Masciantonio",
+     "title": "Leasing Specialist",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Madison Zylka",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Eriq Johnson",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Jaclyn Radionov",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Maggie Jaworowski",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Jordan Pearl",
+     "title": "Property Manager / Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Megan Stezin",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Lisa Gelb",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Ameena Pray",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Jay Graham",
+     "title": "Apartment development, management and leasing",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Alicia Andrews",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Cristoforo Calvanese",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Lindsey Gamble",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Mary Beth Wilhelm",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Karen Brewton",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Jennifer Clayton",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Stacy Courtney",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Chris Fusaro",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Kannan DeGraffinried",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Cristoforo Calvanese",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Lisa Gelb",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "JAY M.",
+     "title": "Chief Pilot",
+     "pulls": [
+      "X"
+     ]
+    },
+    {
+     "domain": "paradisemanagement.net",
+     "name": "Jaqar Shaw-Baker",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "lbpm.com",
+     "name": "Tom Furse, Evangelist",
+     "title": "Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "lbpm.com",
+     "name": "Bart Thielen",
+     "title": "Chief Financial Officer",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "houst.com",
+     "name": "Alex Manville-Hales",
+     "title": "Operating Partner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "houst.com",
+     "name": "Paveena Malhotra",
+     "title": "HOUST Partner | Business Owner ",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "houst.com",
+     "name": "Cameron W.",
+     "title": "Partner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "houst.com",
+     "name": "Alex Taylor",
+     "title": "Partner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "houst.com",
+     "name": "Mignon S.",
+     "title": "Partner Success Manager",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "houst.com",
+     "name": "Omar Sharif",
+     "title": "Regional Partner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "houst.com",
+     "name": "Tejas Bhatt",
+     "title": "Regional Partner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "houst.com",
+     "name": "Charlie Kennedy",
+     "title": "House Operating Partner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "houst.com",
+     "name": "Mathew O'Connell",
+     "title": "Operating Partner - Ireland",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "houst.com",
+     "name": "Harry Rothwell",
+     "title": "Houst Partner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "houst.com",
+     "name": "Mark Dodds (PIEMA)",
+     "title": "Operating Partner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "houst.com",
+     "name": "David Cashman",
+     "title": "Partner (Dublin, Cork, Limerick, Waterford)",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "houst.com",
+     "name": "Robert James",
+     "title": "Houst Partner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "houst.com",
+     "name": "Daniel Hopkinson",
+     "title": "Houst Partner / Operations Manager",
+     "pulls": [
+      "X"
+     ]
+    },
+    {
+     "domain": "houst.com",
+     "name": "Tariq Dag Khan",
+     "title": "Board/CEO Advisor",
+     "pulls": [
+      "X"
+     ]
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Daniel Taub",
+     "title": "Chief Operating Officer",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Sabrina Dees",
+     "title": "Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Linda J Dillon",
+     "title": "EA to President & CEO",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Joshua Dreyer",
+     "title": "Leasing Associate",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Angela DeMartino",
+     "title": "Leasing Representative",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Michael Oswald",
+     "title": "Director of Leasing",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Vanessa Smith",
+     "title": "Leasing Coordinator",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Jennifer O\u2019Mara",
+     "title": "Director, Leasing Paralegal",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Chrystelle Shanks",
+     "title": "Director of Leasing",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Jordan Leon",
+     "title": "Leasing Representative",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Alex Hull",
+     "title": "Leasing Counsel",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Noelle Ifshin",
+     "title": "Director, Client Sales & Leasing; Associate Broker",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Jessica Fassert",
+     "title": "Leasing Administrator",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Nancy Nance",
+     "title": "Sr. Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Stacy Libby",
+     "title": "Leasing Representative",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Danielle Pereira",
+     "title": "Executive Assistant, Executive Vice President & COO, DLC Management",
+     "pulls": [
+      "X"
+     ]
+    },
+    {
+     "domain": "koelbelco.com",
+     "name": "Robert Koelbel",
+     "title": "President / Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "newportpacific.com",
+     "name": "Neil Barth",
+     "title": "Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "grandwelcome.com",
+     "name": "Mark Aronson",
+     "title": "Business Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "grandwelcome.com",
+     "name": "Cody Ray Gray",
+     "title": "Franchise Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "grandwelcome.com",
+     "name": "Todd Hamblin",
+     "title": "Co-Founder and Chief Growth Officer",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "grandwelcome.com",
+     "name": "Alexander Buchanan",
+     "title": "Franchise Owner / COO",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "grandwelcome.com",
+     "name": "Kristian Lewis",
+     "title": "Franchise Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "grandwelcome.com",
+     "name": "Thaier Kinaya",
+     "title": "Franchise Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "grandwelcome.com",
+     "name": "Shara Limoges",
+     "title": "Owner/Manager short term rentals",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "grandwelcome.com",
+     "name": "Josh Smith",
+     "title": "Owner / Managing Director",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "grandwelcome.com",
+     "name": "Metrovelle Denmark",
+     "title": "Franchise Owner | Real Estate Investor",
+     "pulls": [
+      "E",
+      "X"
+     ]
+    },
+    {
+     "domain": "grandwelcome.com",
+     "name": "Valerie Denmark",
+     "title": "Franchise Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "grandwelcome.com",
+     "name": "Steven Formica",
+     "title": "Business Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "grandwelcome.com",
+     "name": "Niyi Olumide, PMP, CSM",
+     "title": "Franchise Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "grandwelcome.com",
+     "name": "DORIAN GRIFFIN",
+     "title": "Business Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "grandwelcome.com",
+     "name": "Grand Welcome Galveston",
+     "title": "Franchise Owner",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "grandwelcome.com",
+     "name": "Kirsten Childress",
+     "title": "Property Manager/BIC/Franchise Owner for Grand Welcome Lake Norman",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "gallinacos.com",
+     "name": "Dennis Kalscheur",
+     "title": "CFO - Consultant",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "gallinacos.com",
+     "name": "Lois Gallina",
+     "title": "Owner/Creator",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "gallinacos.com",
+     "name": "Kaitlynn Sargent",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "gallinacos.com",
+     "name": "Alexa Kellin",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "gallinacos.com",
+     "name": "Anabel Carruyo",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "buildinggroup.com",
+     "name": "Mike Mafi",
+     "title": "President",
+     "pulls": [
+      "E"
+     ]
+    },
+    {
+     "domain": "buildinggroup.com",
+     "name": "Tracey Johnson",
+     "title": "Sales And Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "buildinggroup.com",
+     "name": "Amber Alfonso",
+     "title": "Managing Broker",
+     "pulls": [
+      "X"
+     ]
+    },
+    {
+     "domain": "aftonprop.com",
+     "name": "Christina Garcia",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aftonprop.com",
+     "name": "Madeline R",
+     "title": "Leasing Associate",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aftonprop.com",
+     "name": "Cristina Hernandez-Paulino",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aftonprop.com",
+     "name": "Amunique English",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aftonprop.com",
+     "name": "John Marquez",
+     "title": "Leasing Professional",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aftonprop.com",
+     "name": "Samantha Wise",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aftonprop.com",
+     "name": "Desiree Goree",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aftonprop.com",
+     "name": "Deepak Lalwani",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aftonprop.com",
+     "name": "Lesley Montes",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aftonprop.com",
+     "name": "Tamira Chevers",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aftonprop.com",
+     "name": "Nicole Daniels",
+     "title": "Leasing Agent",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aftonprop.com",
+     "name": "cristina hernandez-paulino",
+     "title": "Leasing Professional",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aftonprop.com",
+     "name": "Leticia Plasencia",
+     "title": "Leasing Manager",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aftonprop.com",
+     "name": "Tyana Matthews",
+     "title": "Leasing Consultant",
+     "pulls": [
+      "L"
+     ]
+    },
+    {
+     "domain": "aftonprop.com",
+     "name": "Jodi Reyes",
+     "title": "Regional Director of Operations",
+     "pulls": [
+      "O"
+     ]
+    },
+    {
+     "domain": "naialliance.com",
+     "name": "Cheryl Evans",
+     "title": "Broker Owner",
+     "pulls": [
+      "E"
+     ]
+    }
+   ],
+   "truth_hits_with_nontarget_title": [
+    {
+     "domain": "naialliance.com",
+     "name": "Kelly Bland",
+     "title": "Senior Vice President"
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Basil Donnelly (NY)",
+     "title": "Senior Vice President & General Counsel"
+    },
+    {
+     "domain": "burkelycommunities.com",
+     "name": "Kyra Petty",
+     "title": "Community Advisor"
+    },
+    {
+     "domain": "porticopm.com",
+     "name": "Heather Richardson",
+     "title": "Senior Vice President"
+    }
+   ],
+   "waste_count": 187,
+   "waste_by_pull": {
+    "E": 30,
+    "X": 122,
+    "O": 41,
+    "L": 14
+   },
+   "waste_titles_top": [
+    [
+     "Vice President",
+     20
+    ],
+    [
+     "Senior Vice President",
+     7
+    ],
+    [
+     "Assistant Director of Property Management",
+     6
+    ],
+    [
+     "Regional Vice President",
+     5
+    ],
+    [
+     "Director Of Property Management",
+     3
+    ],
+    [
+     "Property Manager",
+     3
+    ],
+    [
+     "Assistant Vice President",
+     3
+    ],
+    [
+     "Vice President, Brokerage",
+     2
+    ],
+    [
+     "Assistant Manager",
+     2
+    ],
+    [
+     "Community Manager",
+     2
+    ],
+    [
+     "Assistant Community Manager",
+     2
+    ],
+    [
+     "Vice President of Sales",
+     2
+    ],
+    [
+     "Vice President of Accounting",
+     2
+    ],
+    [
+     "Vice President Property Management",
+     2
+    ],
+    [
+     "Vice President of Construction",
+     2
+    ],
+    [
+     "Management",
+     1
+    ],
+    [
+     "VP",
+     1
+    ],
+    [
+     "Inspection Protocol Trainer",
+     1
+    ],
+    [
+     "Director of Recruitment",
+     1
+    ],
+    [
+     "Director of Property Management",
+     1
+    ],
+    [
+     "Assistant Director for Property Management",
+     1
+    ],
+    [
+     "Property Management",
+     1
+    ],
+    [
+     "Proprietor",
+     1
+    ],
+    [
+     "Senior Vice President and Director of Association Management",
+     1
+    ],
+    [
+     "Vice President, Brokerage Services",
+     1
+    ]
+   ],
+   "exec_misses": [
+    {
+     "domain": "renewinginc.com",
+     "name": "Ethan Fernhaber",
+     "title": "Founder"
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "name": "Greg Webster",
+     "title": "Chief Operating Officer"
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "name": "Peter Conkling",
+     "title": "CTO"
+    },
+    {
+     "domain": "naialliance.com",
+     "name": "Brian Egan",
+     "title": "Sr. Vice President & Principal, Multifamily"
+    },
+    {
+     "domain": "naialliance.com",
+     "name": "Dan Oster",
+     "title": "Sr. Vice President & Principal, Investment (Broker of Record and Founding Partner)"
+    },
+    {
+     "domain": "nainashville.com",
+     "name": "Ben Claybaker",
+     "title": "Principal"
+    }
+   ],
+   "leasing_misses": [
+    {
+     "domain": "dlcmgmt.com",
+     "name": "Shawn Darling",
+     "title": "Renewal Manager"
+    },
+    {
+     "domain": "lbpm.com",
+     "name": "Jordan Polon",
+     "title": "Director of Single Family Rentals"
+    }
+   ],
+   "failed_runs": [],
+   "run_ids": [
+    "GmCbythslV6sgElzZ",
+    "hhNmWo7ss1ZKcudds",
+    "ekaWGhjKruEIXyhHX",
+    "0gNyjVN116UMgbxtI",
+    "lz1WDAyPw2oGHO1Pj",
+    "82iNU3B4BmraA9k46",
+    "jwNrnfw7OLA6boc4Z",
+    "lbmSxzk40gC4umoNA",
+    "QdwOTDCCNHS5gx3AC",
+    "l8Q5h1VYScgw0FeTA",
+    "GDul1djibpMDzJvNZ",
+    "JM9OXdrlG63LaSV0u",
+    "2W9LY0onoahNQkc2A",
+    "iNTPJa3Uvv7TWrEqc",
+    "pMNumdvcbf12hC3Ph",
+    "rPtbaoMbQMKVcUBAG",
+    "s2ZtCs5c9hhajhfWM",
+    "O8fF0ogCkGOuTWbOl",
+    "a8i28iowywfp5ESeO",
+    "Nu6MjdRpTdL7PMZcK",
+    "7OI9i0y4SnJEOE6rx",
+    "BAlXRnHN36ZoVIqaM",
+    "y3TIa093pAaj8SYLc",
+    "eNhkxglUKKwIRIax7",
+    "Ma5y3xRi2GHnUvCLs",
+    "eOnyocfjTwM3Qox0X",
+    "4HR1tZBeOsdcDahhk",
+    "KE1kBAVQTdqWvUBMc",
+    "wrAzWPYkray135yYd",
+    "m5UwgJ2F6TnY1wOqD",
+    "zWIWE35OihQbcC8JZ",
+    "VwG4gAZ3c73yciUkD",
+    "yxBwNHhObdpzoHAAH",
+    "s6ho4yBMa4dRtgTnY",
+    "5ChyBMmgg72qum1uO",
+    "bEfI15j67r8cFwZPU",
+    "C5MnT7gLX6y2vewnR",
+    "TT1c1S5RtZnztq6xy",
+    "b627DJQHVO2zAiIM9",
+    "rx4xIhl2hgEBWKwpY",
+    "CFzdO6zyYU3Ly7wkA",
+    "oaN3C19EA2aqvq8hi",
+    "Qqrcjgwj5IzIY0iwM",
+    "XpiSvZNuayZVLyc3n",
+    "fSDcsTOJAdbb9vBd6",
+    "NhRDlz4fQqW8hUta1",
+    "TWG0mtIeDJtqhYhd6",
+    "YXl3E1vR4rxyKlR0x",
+    "3aqdTd1RdB76BsZ96",
+    "POG8XeMToDiJv5AXK",
+    "o892LNnNlCybXFUKE",
+    "3y8CNOHfg3ahDnsZc",
+    "2PhkWVbUkNF3rlHEa",
+    "QTXp2hjEYZjxhrga0",
+    "aTFN432uaQzi106ma",
+    "rosYo25HcFPLCd5wT",
+    "t5wmC2juJdlbVVI4j",
+    "k79nONNan2yjHLWb8",
+    "QrGmCQzOZlHbeDBBu",
+    "YoyQq05YXbO5oX7Ad",
+    "rIGLgvCjEYlcqKAYm",
+    "okftkCijS0YewrQuf",
+    "kBidE8NykTAe3mNd5",
+    "u7tciBGw4Wu7JufrB",
+    "a0T8kJ3U89hCtKAXN",
+    "iHSPXrWFhKj8jlxn5",
+    "Rh0umiwzWhF01pfUh",
+    "0deDrXDHW51qXpNNG",
+    "U3a9kJ2Pz14cLfATS",
+    "adxGRqsdcqTgy2DCX",
+    "BeAp6xZb8iQAViPCx",
+    "jPZrtWeo6eoxxh3N6",
+    "HiHkEmybRXFgPo3rZ",
+    "TmeORdT2q5AtsRaOH",
+    "fYIFT0sJ3hgLLk2fO",
+    "4Awez0OK91rkqxzTI",
+    "lDEhmpVtbUUpTfTmf",
+    "fwWcaJYUQ0lqFaLBC",
+    "xbuXp8KSgXP3PHvZ9",
+    "yCDO9rTpuy52HFLII",
+    "TL2GrZZY5kbHDbonp",
+    "Wg1rd5j6f1p7K1UmL",
+    "OjQlDENPupiBpoc5x",
+    "rAaqaZj0XXrSr8MLl",
+    "eQebpo0X0htabpKs9",
+    "Vr8WyHifcrNPhNYED",
+    "42ojT3AuNzjyMPSsc",
+    "Jh8xhhPeC9P3NQhuT",
+    "Yu43RpFs3ppAOzQIn",
+    "Ricg6EL8khYd7oZqp",
+    "HtR1r7fypciMbBYmQ",
+    "LFXldHekOtDdnIvU8",
+    "TvaIbgJCa1hcdKxB4",
+    "birWRTBQopYDW4YPZ",
+    "ZThQcdcTEJRBdRfu6",
+    "6OKxf0HnIBSuaBlJ6",
+    "9j8c9Jadi4R2BvAmA",
+    "W2H3gMlXpHCIogJxS",
+    "2cAP4jMk7gMsBU2q2",
+    "QvC1cvRmgUSDYTJIW"
+   ],
+   "limits_before": 118.5737731339563,
+   "limits_after": 122.17224459985795,
+   "new_targets_split": {
+    "leasing": 230,
+    "exec": 67,
+    "ops_head": 3,
+    "judged_not_real": 31
+   },
+   "new_targets_judged_not_real_titles": [
+    "Board/CEO Advisor",
+    "Business Owner",
+    "CFO - Consultant",
+    "Chief Pilot",
+    "Development Partner",
+    "Franchise Owner",
+    "Franchise Owner / COO",
+    "Franchise Owner | Real Estate Investor",
+    "HOUST Partner | Business Owner ",
+    "House Operating Partner",
+    "Houst Partner",
+    "Houst Partner / Operations Manager",
+    "Independent Business Owner",
+    "Maintenance Chief",
+    "Managing Development Partner",
+    "Operating Partner",
+    "Operating Partner - Ireland",
+    "Owner/Creator",
+    "Property Manager/BIC/Franchise Owner for Grand Welcome Lake Norman",
+    "Talent Acquisition Partner"
+   ]
+  }
+ ],
+ "total_apify_usd": 8.8325,
+ "limits_final": 122.17224459985795,
+ "cost_model": "measured: ~$0.004/profile (Short) + ~$0.01 fixed per actor run (one run per company per pull)",
+ "persona": {
+  "exec": "C-suite any dept, owner/founder/president/principal/managing partner/member, broker-owner/designated/managing broker",
+  "leasing": "head/director/VP of leasing (L3), leasing manager/lead (L2), leasing agent/consultant/specialist (L1)",
+  "ops_heads": "VP/SVP/EVP/Director/Head of Operations incl. regional (Luka 2026-10-05; PM heads explicitly NOT targets)"
+ },
+ "truth": {
+  "exec_total": 87,
+  "exec_findable": 63,
+  "leasing_total": 29,
+  "leasing_findable": 26,
+  "opshead_total": 24,
+  "opshead_findable": 22
+ },
+ "recommended": {
+  "note": "E + L + O from run 3, X from run 2 (no VP exclusion: excluding \"Vice President\" from X dropped exec recall 57->52 for only 126 fewer profiles). Combination not run as one batch; per-pull behaviour measured in runs 2-3.",
+  "common_input": {
+   "companies": [
+    "<company linkedin url>"
+   ],
+   "companyBatchMode": "one_by_one",
+   "profileScraperMode": "Short ($4 per 1k)",
+   "maxItems": 50,
+   "maxItemsPerCompany": 50
+  },
+  "pulls": {
+   "E": {
+    "seniorityLevelIds": [
+     "310",
+     "320"
+    ]
+   },
+   "L": {
+    "jobTitles": [
+     "Leasing"
+    ]
+   },
+   "X": {
+    "jobTitles": [
+     "Owner",
+     "Co-Owner",
+     "President",
+     "CEO",
+     "Chief Executive Officer",
+     "COO",
+     "Chief Operating Officer",
+     "CFO",
+     "Chief Financial Officer",
+     "Chief",
+     "Founder",
+     "Co-Founder",
+     "Designated Broker",
+     "Managing Broker",
+     "Broker/Owner",
+     "Broker of Record",
+     "Managing Partner",
+     "Partner",
+     "Managing Member",
+     "Principal"
+    ],
+    "excludeSeniorityLevelIds": [
+     "310",
+     "320"
+    ],
+    "maxItemsPerCompany": 50
+   },
+   "O": {
+    "seniorityLevelIds": [
+     "300",
+     "220"
+    ],
+    "jobTitles": [
+     "Operations"
+    ]
+   }
+  },
+  "est_profiles_per_25": 614,
+  "est_usd_per_account": 0.14
+ }
+}
