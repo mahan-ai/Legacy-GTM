@@ -70,6 +70,16 @@ DESIRED: dict[str, list[dict]] = {
             "options": ["Yes", "No", "Unknown"],
             "description": "Does the domain accept any address.",
         },
+        # Process upgrade (decisions.md 2026-10-05): people are found once per
+        # account and banked; a later sweep picks the next-best person from the
+        # bank without searching again.
+        {
+            "api_slug": "people_found_at",
+            "title": "People found at",
+            "type": "date",
+            "options": [],
+            "description": "When the persona people search last ran for this account.",
+        },
     ],
     "people": [
         {
@@ -99,6 +109,30 @@ DESIRED: dict[str, list[dict]] = {
             "type": "select",
             "options": ["none", "draft", "approved", "rejected"],  # lowercase on purpose
             "description": "State of the personalised hook for this person.",
+        },
+        # Process upgrade (decisions.md 2026-10-05): the target persona, and the
+        # sources that found the person (comma list, e.g. "linkedin, website").
+        {
+            "api_slug": "persona",
+            "title": "Persona",
+            "type": "select",
+            "options": ["C-suite", "Head of leasing", "Head of operations",
+                        "Leasing manager", "Leasing agent"],
+            "description": "Target persona from the persona people search.",
+        },
+        {
+            "api_slug": "found_via",
+            "title": "Found via",
+            "type": "text",
+            "options": [],
+            "description": "Sources that found this person, comma separated: linkedin, website.",
+        },
+        {
+            "api_slug": "contact_checked_at",
+            "title": "Contact checked at",
+            "type": "date",
+            "options": [],
+            "description": "When an email lookup last ran for this person (emails are looked up only for picks).",
         },
     ],
     # Three create-only attributes for the Smartlead migration (WP11), copied

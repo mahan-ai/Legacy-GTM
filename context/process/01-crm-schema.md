@@ -31,6 +31,7 @@ of `tools/ingest/CLAUDE.md` (write gotchas), `history/status.md` (state).
 | **next_sweep** | date | | nothing (sweep, planner — not built) | when a Cooling account becomes Available again |
 | **catch_all** | select | Yes, No, Unknown | nothing (sweep, planner — not built) | domain probe result; companion to `email_convention` |
 | **email_convention** | text | e.g. `first.last`, `flast`, `first` | nothing (sweep, planner — not built) | the learned pattern, so the finder never re-learns it |
+| **people_found_at** | date | | persona people search (2026-10-05) | people are found once per account; a later sweep picks from the bank instead of searching again |
 
 ## People — Attio `people`
 
@@ -57,6 +58,9 @@ of `tools/ingest/CLAUDE.md` (write gotchas), `history/status.md` (state).
 | **bench** | checkbox | | nothing (sweep, planner — not built) | found, not yet sent |
 | **sweep_no** | number | | nothing (sweep, planner — not built) | which sweep the person is reserved for |
 | **hook_status** | select | none, draft, approved, rejected | nothing (sweep, planner — not built) | node 6 of `04-decision-layer.md`, the research trigger |
+| **persona** | select | C-suite, Head of leasing, Head of operations, Leasing manager, Leasing agent | persona people search (2026-10-05) | which campaign family the person can enter; the Share % split groups people by it |
+| **found_via** | text | comma list: `linkedin`, `website` | persona people search | which sources found the person, to measure each source |
+| **contact_checked_at** | date | | contact step (emails for picks only, 2026-10-05) | a pick whose lookup failed is skipped for the next-best person instead of paying for the same lookup again |
 
 ## Campaign Enrollments — custom object, one row per person per campaign
 
