@@ -225,10 +225,12 @@ def test_merge_people() -> None:
     by_name = {}
     for p in people:
         by_name.setdefault(p.full_name, []).append(p)
-    check('two profiles, one name: two people', len(by_name['John Smith']), 2)
-    ceo = next(p for p in by_name['John Smith'] if p.persona == 'C-suite')
-    check('website record joins the profile with the better persona',
-          ceo.record_ids, [li_ceo.ledger_id, web_john.ledger_id])
+    check('two profiles, one name at one account: one person', len(by_name['John Smith']), 1)
+    ceo = by_name['John Smith'][0]
+    check('the better-persona profile is the identity', (ceo.persona, ceo.linkedin),
+          ('C-suite', 'https://www.linkedin.com/in/john-smith-1'))
+    check('the duplicate profile and the website record join it',
+          ceo.record_ids, [li_ceo.ledger_id, li_head.ledger_id, web_john.ledger_id])
     check('found_via order', ceo.found_via, 'linkedin, website')
     d = stage.to_dict()
     flags = {(f['id'], f['reason']) for f in d['flags']}
@@ -246,12 +248,13 @@ def test_merge_people() -> None:
     check('no URL -> linkedin None', zed.linkedin, None)
     stops = {s['id']: (s['reason'], s['detail']) for s in d['stopped']}
     check('secondary records stop merge:duplicate with the primary id',
-          stops, {web_john.ledger_id: ('merge:duplicate', li_ceo.ledger_id),
+          stops, {li_head.ledger_id: ('merge:duplicate', li_ceo.ledger_id),
+                  web_john.ledger_id: ('merge:duplicate', li_ceo.ledger_id),
                   web_ann.ledger_id: ('merge:duplicate', li_ann.ledger_id),
                   web_zed.ledger_id: ('merge:duplicate', li_nourl.ledger_id)})
     check('output order: persona, then title priority (CEO before President), then name',
           [(p.persona, p.full_name) for p in people],
-          [('C-suite', 'John Smith'), ('C-suite', 'Ann Lee'), ('Head of leasing', 'John Smith'),
+          [('C-suite', 'John Smith'), ('C-suite', 'Ann Lee'),
            ('Leasing agent', 'Zed Zulu')])
     check('level and role_type from persona.py', (ceo.target_level, ceo.role_type),
           ('L4', 'Executive / Owner'))

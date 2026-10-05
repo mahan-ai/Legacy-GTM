@@ -9,9 +9,10 @@ already unique per profile (`pulls.run_pulls` dedupes across the four
 pulls), so the only join left is website to LinkedIn: the normalised name
 key, else one other spelling of it (`models.match_name_key`: 10 people on
 the 25 test accounts were "Tom" on one source and "Thomas" on the other,
-and would have become two people and two sequences). A name is a weak key
-across two different LinkedIn profiles, so two profiles with one name stay
-two people and are flagged, never merged.
+and would have become two people and two sequences). Two LinkedIn
+profiles with one name at one account are one person with a duplicate
+profile (2026-10-05 proof run: 5 of 253); the best-ranked profile is the
+identity and the other stops `merge:duplicate`, flagged.
 
 Last, a person whose LinkedIn URL is a Short-mode URN (or who has none) is
 given the public slug URL Attio already holds for them, so banking matches
@@ -52,13 +53,20 @@ def _group_account(records: list[SourceRecord], stage) -> list[list[SourceRecord
             profile_groups.append(group)
             by_key.setdefault(record.key, []).append(group)
 
-    for groups in by_key.values():
+    # Two LinkedIn profiles with one name at one account are one person with a
+    # duplicate profile (2026-10-05 proof run: 5 of 253, e.g. "Principal" and
+    # "Managing Principal" Russell Galbut). Kept as two, the same human gets a
+    # second sequence the next cycle. The best-ranked profile is the identity.
+    for key, groups in by_key.items():
         if len(groups) < 2:
             continue
         ranked = sorted(groups, key=lambda g: _persona_rank(g[0].persona))
         for group in ranked[1:]:
             stage.flag(group[0], 'merge:same_name_two_profiles',
                        detail=f'same name as {ranked[0][0].ledger_id}')
+            ranked[0].extend(group)
+            profile_groups.remove(group)
+        by_key[key] = [ranked[0]]
 
     rest: list[SourceRecord] = []
     for record in records:
