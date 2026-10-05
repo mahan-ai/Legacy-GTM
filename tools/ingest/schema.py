@@ -80,6 +80,16 @@ DESIRED: dict[str, list[dict]] = {
             "options": [],
             "description": "When the persona people search last ran for this account.",
         },
+        # Luka, 2026-10-05: an account searched with nobody found is marked in
+        # Attio so the loop never spends time on it again (6 of the 50 proof
+        # accounts). 0 = nobody: the planner stops it `accounts:nobody_found`.
+        {
+            "api_slug": "people_found",
+            "title": "People found",
+            "type": "number",
+            "options": [],
+            "description": "Target people the last people search found at this account. 0 = nobody found; the planner skips it. Clear this and People found at to search it again.",
+        },
     ],
     "people": [
         {

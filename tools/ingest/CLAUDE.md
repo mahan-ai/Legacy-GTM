@@ -112,7 +112,7 @@ Deploy: `./tools/ingest/deploy/deploy.sh` (idempotent; plain zip, no Docker).
 | `account_state.py` | 4 | Shared account state machine — Available/In sequence/Engaged/Cooling/Exhausted/Blocked, imported by `screen.py` and by `tools/planner`; pure, no network |
 | `write.py` | 5 | Company first, merge-safe, fills blanks only unless `--overwrite`. Bank rows: persona set on first banking, `found_via` merged, `bench = true`, emails never touched |
 | `queue.py` | 6 | Campaign queue list. A bank row is queued only when its record already holds a Verified or Catch-all email. `Queue.enqueue(record_id)` is the public way other tools add a person |
-| `bank.py` | 7 | The `stamp` station: reads the finder's accounts file and writes `companies.people_found_at = today` for every searched account, zero-people accounts included |
+| `bank.py` | 7 | The `stamp` station: reads the finder's accounts file and writes `companies.people_found_at = today` and `people_found` (the count) for every searched account, zero-people accounts included |
 | `llm.py` | 3 | The model tail, via OpenRouter. Optional by construction |
 | `dispatch.py` | — | Drains the queue: `prepare` (segments out) / `execute` (routing in) |
 | `preflight.py` | — | Campaign + lead pre-flight, run inside `execute`; pure judges over fetched facts |
@@ -1206,6 +1206,8 @@ supply, so a first banking at a fresh account stops its rows
 (`test_bank.test_fresh_bank_account_not_exhausted`).
 
 **The `stamp` station** (`bank.py`) writes `companies.people_found_at = today`
+and `companies.people_found` (the file's count, 0 included; Luka 2026-10-05:
+an account with nobody found is marked so the loop never goes over it again)
 for every account in the accounts file. One read of the companies by id
 (allowed in a dry run), then one PUT by id per account (a no-op in a dry run).
 Zero-people accounts are stamped like any other: "searched, nobody found" is

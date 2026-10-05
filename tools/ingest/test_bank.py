@@ -712,9 +712,10 @@ def test_pipeline_apply_writes() -> None:
     check("queue: only the sendable records are POSTed", fake.entry_posts, ["p-ann", "p-di"])
     stamps = [(rid, v) for obj, rid, v in fake.merges
               if obj == "companies" and "people_found_at" in v]
-    check("people_found_at written on every stampable account, zero included",
-          stamps, [(CO_ALPHA, {"people_found_at": TODAY}), (CO_BRAVO, {"people_found_at": TODAY}),
-                   (CO_CHARLIE, {"people_found_at": TODAY})])
+    check("people_found_at and the count written on every stampable account, zero included",
+          stamps, [(CO_ALPHA, {"people_found_at": TODAY, "people_found": 4}),
+                   (CO_BRAVO, {"people_found_at": TODAY, "people_found": 2}),
+                   (CO_CHARLIE, {"people_found_at": TODAY, "people_found": 0})])
     check("apply summary key is stamped", result["stamp"]["stamped"], 3)
 
 

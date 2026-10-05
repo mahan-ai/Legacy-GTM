@@ -1,0 +1,530 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-05-relink2-find",
+ "label": "relink2-find",
+ "started": "2026-10-05T16:13:41Z",
+ "ended": "2026-10-05T16:15:41Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "linkedin",
+   "arrived": 8,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "pull:cclmanagement.com:E",
+     "reason": "linkedin:no_company_linkedin",
+     "detail": ""
+    },
+    {
+     "id": "pull:cclmanagement.com:L",
+     "reason": "linkedin:no_company_linkedin",
+     "detail": ""
+    },
+    {
+     "id": "pull:cclmanagement.com:O",
+     "reason": "linkedin:no_company_linkedin",
+     "detail": ""
+    },
+    {
+     "id": "pull:cclmanagement.com:X",
+     "reason": "linkedin:no_company_linkedin",
+     "detail": ""
+    },
+    {
+     "id": "pull:archwaycommunities.org:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.856
+  },
+  {
+   "name": "website",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 82.809
+  },
+  {
+   "name": "extract",
+   "arrived": 62,
+   "passed": 62,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.007
+  },
+  {
+   "name": "label",
+   "arrived": 67,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "li:archwaycommunities.org:ACwAAFGGILgBh4-KOL-poTbj_dMTi8f00IpJlUU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:archwaycommunities.org:ACwAABd3aZsBRxN7tp0V6iQEdoioSo6eW5pbliA",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:archwaycommunities.org:mariana-barchetti",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:archwaycommunities.org:georgeanne-barrett",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:archwaycommunities.org:sarah-blanchard",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:archwaycommunities.org:nancy-fabrizi",
+     "reason": "label:not_target",
+     "detail": "Director of Property Compliance"
+    },
+    {
+     "id": "web:archwaycommunities.org:gabby-gandarillaurbina",
+     "reason": "label:not_target",
+     "detail": "Associate Director, Maintenance"
+    },
+    {
+     "id": "web:archwaycommunities.org:katy-hilston",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:archwaycommunities.org:greg-schmidt",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:archwaycommunities.org:alison-thrift",
+     "reason": "label:not_target",
+     "detail": "Director of HR"
+    },
+    {
+     "id": "web:archwaycommunities.org:marilyn-weil",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:archwaycommunities.org:kristin-zimmerman",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:archwaycommunities.org:harper-golsby",
+     "reason": "label:not_target",
+     "detail": "Development Accountant"
+    },
+    {
+     "id": "web:archwaycommunities.org:naomi-wyllie",
+     "reason": "label:not_target",
+     "detail": "Accounting Assistant"
+    },
+    {
+     "id": "web:archwaycommunities.org:jared-harrop",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:archwaycommunities.org:julie-spires",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:archwaycommunities.org:kallan-dokas",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:archwaycommunities.org:becca-rando",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:archwaycommunities.org:brooke-mckelvey",
+     "reason": "label:not_target",
+     "detail": "Marketing Associate"
+    },
+    {
+     "id": "web:archwaycommunities.org:shaina-maphet",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:archwaycommunities.org:katie-mckenna",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:archwaycommunities.org:brandon-buse",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:archwaycommunities.org:lj-perceval",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:archwaycommunities.org:erik-jorgenson",
+     "reason": "label:not_target",
+     "detail": "Regional Maintenance Manager"
+    },
+    {
+     "id": "web:archwaycommunities.org:yolanda-greenesanders",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:archwaycommunities.org:julio-lopez",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:archwaycommunities.org:mitch-carrington",
+     "reason": "label:not_target",
+     "detail": "Maintenance Lead"
+    },
+    {
+     "id": "web:archwaycommunities.org:anthony-mayfield",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:archwaycommunities.org:starasia-carter",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:archwaycommunities.org:sharon-roberts",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:archwaycommunities.org:juan-guerrero",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:archwaycommunities.org:dovey-french",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:archwaycommunities.org:kathy-garcia",
+     "reason": "label:not_target",
+     "detail": "Roving Property Manager"
+    },
+    {
+     "id": "web:archwaycommunities.org:joe-bradley",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:archwaycommunities.org:katie-hicks",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:archwaycommunities.org:abraham-galdean",
+     "reason": "label:not_target",
+     "detail": "Maintenance Lead"
+    },
+    {
+     "id": "web:archwaycommunities.org:jesus-vasquez",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:archwaycommunities.org:jessica-salazar",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:archwaycommunities.org:melise-davis",
+     "reason": "label:not_target",
+     "detail": "Regional Maintenance Manager"
+    },
+    {
+     "id": "web:archwaycommunities.org:mirranda-olinger",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:archwaycommunities.org:roman-casey",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:archwaycommunities.org:mandi-collins",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:archwaycommunities.org:darin-cross",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:archwaycommunities.org:laura-holguin",
+     "reason": "label:not_target",
+     "detail": "Senior Property Manager"
+    },
+    {
+     "id": "web:archwaycommunities.org:jonathan-diazbarriga",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:archwaycommunities.org:desiree-fox",
+     "reason": "label:not_target",
+     "detail": "Senior Compliance Assistant"
+    },
+    {
+     "id": "web:archwaycommunities.org:jerry-sanchez",
+     "reason": "label:not_target",
+     "detail": "Maintenance Lead"
+    },
+    {
+     "id": "web:archwaycommunities.org:felix-aquiar",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:archwaycommunities.org:travis-vassos",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:archwaycommunities.org:alicia-miller",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:archwaycommunities.org:andrea-hernandez",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:archwaycommunities.org:mackenzie-williams",
+     "reason": "label:not_target",
+     "detail": "Supportive Services Coordinator"
+    },
+    {
+     "id": "web:archwaycommunities.org:gabriel-lopez",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:archwaycommunities.org:cristina-rosalesmuoz",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    },
+    {
+     "id": "web:cclmanagement.com:daniel-kwas",
+     "reason": "label:not_target",
+     "detail": "Sales Operations Assistant"
+    },
+    {
+     "id": "web:cclmanagement.com:jerome-dubin",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:cclmanagement.com:maria-bovee",
+     "reason": "label:not_target",
+     "detail": "Operations Assistant"
+    },
+    {
+     "id": "web:cclmanagement.com:marissa-miller",
+     "reason": "label:not_target",
+     "detail": "Maintenance Director"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:cclmanagement.com:erika-haar",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 23.821
+  },
+  {
+   "name": "merge",
+   "arrived": 9,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "web:archwaycommunities.org:laura-brudzynski",
+     "reason": "merge:duplicate",
+     "detail": "li:archwaycommunities.org:ACwAADKqpuYB556CTMPETMtM4fameAhuw3807RE"
+    },
+    {
+     "id": "web:archwaycommunities.org:joanna-bodevin",
+     "reason": "merge:duplicate",
+     "detail": "li:archwaycommunities.org:ACwAAF6lTDIBjDVkh6YxozOpUzpTNN_5gzEGyJk"
+    },
+    {
+     "id": "web:archwaycommunities.org:kristen-cooper",
+     "reason": "merge:duplicate",
+     "detail": "li:archwaycommunities.org:ACwAAFP7shQBmvZO9OGwopZ19VdQBeUSG89MmUM"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0685,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001526,
+  "total_usd": 0.07,
+  "accounts_searched": 2,
+  "people": 6,
+  "usd_per_account": 0.035,
+  "usd_per_person": 0.0117
+ },
+ "timings": {
+  "total_seconds": 118.493,
+  "by_stage": {
+   "account": 0.0,
+   "linkedin": 11.856,
+   "website": 82.809,
+   "extract": 0.007,
+   "label": 23.821,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-05-relink2-find-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-05-relink2-find-accounts.csv",
+  "source_list": "finder-persona-2026-10-05",
+  "budget": {
+   "cap_usd": 1.0,
+   "spent_usd": 0.07,
+   "by_kind": {
+    "persona_profile": 0.0685,
+    "llm_extract": 0.0011,
+    "llm_persona": 0.0005
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 17,
+    "distinct_rows": 17,
+    "batches": 1,
+    "answered": 17,
+    "retried": 0,
+    "usd": 0.00045,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 2
+  },
+  "accounts": [
+   {
+    "domain": "archwaycommunities.org",
+    "record_id": "ea45a114-a1c2-4610-a330-f569b9b1b767",
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://archwaycommunities.org/meet-our-team/"
+    ],
+    "people_found": 3,
+    "by_persona": {
+     "C-suite": 3
+    }
+   },
+   {
+    "domain": "cclmanagement.com",
+    "record_id": "cc2c1b07-9756-4ce8-80c3-555f8fb4b5ee",
+    "pulls": {
+     "E": {
+      "status": "linkedin:no_company_linkedin",
+      "people": 0
+     },
+     "L": {
+      "status": "linkedin:no_company_linkedin",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:no_company_linkedin",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:no_company_linkedin",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://cclmanagement.com/contact-us/"
+    ],
+    "people_found": 3,
+    "by_persona": {
+     "C-suite": 1,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "persona_counts": {
+   "C-suite": 4,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin, website": 3,
+   "website": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": []
+ }
+}

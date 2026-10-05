@@ -226,8 +226,20 @@ def _assess(company: dict, people: list[dict], enrollments: list[dict], *, today
     return view, cands, never_searched
 
 
+def _people_found(company: dict) -> float | None:
+    """The stored `people_found` count. Read raw: `Attio.value` chains its
+    shapes with `or`, so a stored 0 (the one value that matters here) would
+    read as None."""
+    entries = (company.get('values') or {}).get('people_found') or []
+    return entries[0].get('value') if entries else None
+
+
 def _gate(company: dict, view, rows) -> tuple[str | None, str]:
-    """The first-match-wins account stops, shared by both pickers."""
+    """The first-match-wins account stops, shared by both pickers. An account
+    the people search came back empty on is marked in Attio (`people_found`
+    0, Luka 2026-10-05) and stops first, whatever its state."""
+    if _people_found(company) == 0:
+        return 'accounts:nobody_found', f"people_found_at {Attio.value(company, 'people_found_at')}"
     if view.state != 'Available':
         return 'accounts:not_available', view.state
     if _account_domain(company) is None:

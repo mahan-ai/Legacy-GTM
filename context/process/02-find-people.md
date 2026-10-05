@@ -50,7 +50,7 @@ next is specified there too, not here:
 |---|---|---|
 | 1 | Account | read the account from Attio by domain, and the people Attio already holds there; it needs a company LinkedIn page and a website |
 | 2 | LinkedIn | four persona pulls on Apify (`harvestapi~linkedin-company-employees`, Short mode), one run per company per pull, all launched at once, current employees only |
-| 3 | Website | fetch the firm's own `/about`, `/team`, `/our-team`, `/leadership`, `/about-us`, `/who-we-are`, `/company`; one Exa site search when none of them names people |
+| 3 | Website | fetch the firm's own `/about`, `/team`, `/our-team`, `/leadership`, `/about-us`, `/who-we-are`, `/company`, `/meet-our-team`, `/meet-the-team`, `/staff`, `/our-staff`, `/contact-us`, `/contact` (the last six added 2026-10-05: Archway's team and CCL's staff were on `/meet-our-team/` and `/contact-us/`); one Exa site search when none of them names people |
 | 4 | Extract | the cheap model copies name + title from the page text; anything not written verbatim on the page, or a title that is not next to its name, is stopped |
 | 5 | Label | rules from `personas.json` decide the persona or the exclusion; the cheap model only sees titles the rules cannot decide and the owner titles that need a company check. A row the model does not answer is never banked on a guess |
 | 6 | Merge | dedupe across sources by LinkedIn URL, else normalised full name, else one other spelling of it ("Tom" / "Thomas"); a LinkedIn URN is swapped for the public LinkedIn URL Attio already holds for that person; `found_via` records every source that saw the person |

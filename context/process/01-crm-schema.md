@@ -32,6 +32,7 @@ of `tools/ingest/CLAUDE.md` (write gotchas), `history/status.md` (state).
 | **catch_all** | select | Yes, No, Unknown | nothing (sweep, planner — not built) | domain probe result; companion to `email_convention` |
 | **email_convention** | text | e.g. `first.last`, `flast`, `first` | nothing (sweep, planner — not built) | the learned pattern, so the finder never re-learns it |
 | **people_found_at** | date | | persona people search (2026-10-05) | people are found once per account; a later sweep picks from the bank instead of searching again |
+| **people_found** | number | | persona people search (2026-10-05) | target people the last search found; 0 = nobody, the planner skips the account (`accounts:nobody_found`); clear both fields to search it again |
 
 ## People — Attio `people`
 

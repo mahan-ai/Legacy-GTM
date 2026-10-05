@@ -74,13 +74,16 @@ def _val(value):
 
 
 def _company(rid: str, domain: str | None, *, found_at: str | None = '2026-10-01',
-             sub_niche: str = 'Third-party PM', size: str = '11-50') -> dict:
+             sub_niche: str = 'Third-party PM', size: str = '11-50',
+             people_found: int | None = None) -> dict:
     values = {'name': _val(rid), 'niche': _opt('Property Management'),
               'employee_range': _opt(size), 'sub_niche': _opt(sub_niche)}
     if domain:
         values['domains'] = [{'domain': domain}]
     if found_at:
         values['people_found_at'] = _val(found_at)
+    if people_found is not None:
+        values['people_found'] = _val(people_found)
     return {'id': {'record_id': rid}, 'values': values}
 
 
@@ -490,6 +493,27 @@ def test_pick_accounts_routable_row_counts_planning_not_archived() -> None:
                   rows=archived_only)
     check('Archived rows never count', [s.reason for s in stage._stopped],
           ['accounts:no_routable_row'])
+
+
+def test_pick_accounts_nobody_found_is_skipped() -> None:
+    # Luka, 2026-10-05: an account the people search came back empty on is
+    # marked in Attio (people_found 0) and never gone over again.
+    companies = [_company('acct-empty', 'empty.example.com', people_found=0),
+                 _company('acct-found', 'found.example.com', found_at=None, people_found=3)]
+    stage = _ledger('t').stage('accounts')
+    picked, _ = pick_accounts(None, 25, today=TODAY, stage=stage,
+                              universe=_grouped(companies, [], []), rows=live_rows())
+    stage.balance()
+    check('people_found 0 stops nobody_found, before any state',
+          [(s.id, s.reason, s.detail) for s in stage._stopped],
+          [('acct-empty', 'accounts:nobody_found', 'people_found_at 2026-10-01')])
+    check('a count above 0 is never a stop', [p.record_id for p in picked], ['acct-found'])
+
+    stage = _ledger('t').stage('accounts')
+    picked, _ = pick_cohort(None, ['acct-empty'], today=TODAY, stage=stage,
+                            universe=_grouped(companies[:1], [], []), rows=live_rows())
+    check('the cohort picker skips it too', [s.reason for s in stage._stopped],
+          ['accounts:nobody_found'])
 
 
 def test_pick_accounts_over_batch() -> None:
@@ -1283,6 +1307,7 @@ def test_spec_persona_counts_a1_a2() -> None:
 
 
 TESTS = [
+    test_pick_accounts_nobody_found_is_skipped,
     test_spec_universe_every_person_lands_in_its_bucket,
     test_spec_universe_pick_fields,
     test_spec_universe_accounts_and_refill,

@@ -102,6 +102,12 @@ facts:
   `accounts:refill_needed`, detail `never searched (people_found_at
   empty)`); `reverify_people` lists picks whose on-file email is older
   than 30 days. Report `find_accounts` is the refill count.
+- **Nobody found = skipped, first** (Luka, 2026-10-05). The ingest stamp
+  writes `companies.people_found` (the finder's count); a 0 stops
+  `accounts:nobody_found` in `_gate` before any state check, in both
+  pickers. `_people_found` reads the raw value because `Attio.value` chains
+  shapes with `or` and returns None for a stored 0. To search such an
+  account again, fix its data and clear `people_found` and `people_found_at`.
 - **Bank-only accounts read Available.** Banked people carry no email, so
   `account_state.account_view` alone would read every bank-only account
   Exhausted. `accounts.py` recomputes the view with
@@ -442,7 +448,7 @@ Gotchas that are not obvious:
 | Stage | Reasons |
 |---|---|
 | `demand` | `demand:no_demand` · `demand:lane_dropped` · `demand:unknown_lane` · `demand:no_day_column` |
-| `accounts` | `accounts:not_available` · `accounts:no_domain` · `accounts:over_batch` · `accounts:cohort_unavailable` · `accounts:no_routable_row` |
+| `accounts` | `accounts:nobody_found` · `accounts:not_available` · `accounts:no_domain` · `accounts:over_batch` · `accounts:cohort_unavailable` · `accounts:no_routable_row` |
 | `fill` | `fill:person_suppressed` · `fill:no_persona` · `fill:replied` · `fill:in_sequence` · `fill:contacted_recently` · `fill:lookup_failed` · `fill:no_row` · `fill:no_share` · `fill:exhausted_use_cases` · `fill:level_taken` · `fill:catch_all_cap` · `fill:account_cap` · `fill:held_planning` · `fill:over_daily_total` (this IS `FILL_PRECEDENCE`'s order, not an alphabetised list) |
 | `route` | `route:no_live_row` · `route:channel_mismatch` · `route:row_name_mismatch` · `route:sub_niche_excluded` · `route:no_campaign_id` · `route:exhausted_use_cases` · `route:no_e_row` · `route:segment_conflict` (this IS `ROUTE_PRECEDENCE`'s order) |
 | `research` | `research:hook_pending` · `research:hook_rejected` |

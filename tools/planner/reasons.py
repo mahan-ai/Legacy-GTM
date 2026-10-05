@@ -94,6 +94,10 @@ REASONS = {
         # before it can occupy a slot (`accounts._has_routable_row`,
         # 2026-09-15).
         'accounts:no_routable_row',
+        # The people search found nobody at this account (`companies.
+        # people_found` = 0, written by the ingest stamp). Luka, 2026-10-05:
+        # never spend time on it again until someone clears the mark.
+        'accounts:nobody_found',
     }),
     'fill': frozenset(),  # set from FILL_PRECEDENCE below, the one ordered list
     'route': frozenset({

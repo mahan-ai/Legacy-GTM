@@ -1,0 +1,318 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-05-relink-find",
+ "label": "relink-find",
+ "started": "2026-10-05T16:10:28Z",
+ "ended": "2026-10-05T16:11:42Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "linkedin",
+   "arrived": 12,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "pull:artisanproperties.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:artisanproperties.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:cclmanagement.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:cclmanagement.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:cclmanagement.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 12.061
+  },
+  {
+   "name": "website",
+   "arrived": 3,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:artisanproperties.com",
+     "reason": "website:no_people",
+     "detail": ""
+    },
+    {
+     "id": "site:archwaycommunities.org",
+     "reason": "website:no_people",
+     "detail": ""
+    },
+    {
+     "id": "site:cclmanagement.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:artisanproperties.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    },
+    {
+     "id": "site:artisanproperties.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 40.052
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 11,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:artisanproperties.com:ACwAAAAH2ysBooFs95VqFFclh4MW-YZrulDjjtg",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:artisanproperties.com:ACwAAFgKpSwBFkP-u-2l05n7Vk9zvWSLBl6oabE",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:archwaycommunities.org:ACwAAFGGILgBh4-KOL-poTbj_dMTi8f00IpJlUU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:archwaycommunities.org:ACwAADPMj6EB3Y-bWOygLsfX6wYHFFBFD6bBZz0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:archwaycommunities.org:ACwAABd3aZsBRxN7tp0V6iQEdoioSo6eW5pbliA",
+     "reason": "label:not_target",
+     "detail": "Maintenance Technician"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:artisanproperties.com:ACwAABBX4S8BAONx4BkOmJaoWEzERB-70Z2B_y4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:artisanproperties.com:ACwAAAAH2ysBooFs95VqFFclh4MW-YZrulDjjtg",
+     "reason": "label:company_mismatch",
+     "detail": "Genesis Equities LLC"
+    },
+    {
+     "id": "li:artisanproperties.com:ACwAAFgKpSwBFkP-u-2l05n7Vk9zvWSLBl6oabE",
+     "reason": "label:company_mismatch",
+     "detail": "West Lancaster LLC"
+    },
+    {
+     "id": "li:cclmanagement.com:ACwAAD1T8cgB8DC23gA-hyeVCTgB1sPanyhOD_w",
+     "reason": "label:company_mismatch",
+     "detail": "Cci Management"
+    },
+    {
+     "id": "li:cclmanagement.com:ACwAAD1T8cgB8DC23gA-hyeVCTgB1sPanyhOD_w",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 17.815
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.164,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001145,
+  "total_usd": 0.1721,
+  "accounts_searched": 3,
+  "people": 6,
+  "usd_per_account": 0.0574,
+  "usd_per_person": 0.0287
+ },
+ "timings": {
+  "total_seconds": 69.928,
+  "by_stage": {
+   "account": 0.0,
+   "linkedin": 12.061,
+   "website": 40.052,
+   "extract": 0.0,
+   "label": 17.815,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-05-relink-find-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-05-relink-find-accounts.csv",
+  "source_list": "finder-persona-2026-10-05",
+  "budget": {
+   "cap_usd": 2.0,
+   "spent_usd": 0.1721,
+   "by_kind": {
+    "persona_profile": 0.164,
+    "exa_search": 0.007,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000308,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 3
+  },
+  "accounts": [
+   {
+    "domain": "artisanproperties.com",
+    "record_id": "ad1bc419-b2d0-4906-a1b6-7ad2d0aa4cf2",
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   },
+   {
+    "domain": "archwaycommunities.org",
+    "record_id": "ea45a114-a1c2-4610-a330-f569b9b1b767",
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 1
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 3,
+    "by_persona": {
+     "C-suite": 3
+    }
+   },
+   {
+    "domain": "cclmanagement.com",
+    "record_id": "cc2c1b07-9756-4ce8-80c3-555f8fb4b5ee",
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 1,
+    "by_persona": {
+     "C-suite": 1
+    }
+   }
+  ],
+  "persona_counts": {
+   "C-suite": 6
+  },
+  "found_via_counts": {
+   "linkedin": 6
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": []
+ }
+}

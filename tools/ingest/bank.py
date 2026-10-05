@@ -76,7 +76,8 @@ def read_accounts_file(path: str) -> list[AccountRow]:
 
 def stamp_people_found(attio, accounts: list[AccountRow], ledger, *, today: str,
                        failed_domains: set[str] | frozenset = frozenset()) -> dict:
-    """Stage `stamp`: write `people_found_at = today` on every account in the
+    """Stage `stamp`: write `people_found_at = today` and `people_found` (the
+    file's count, 0 included: the planner skips a 0) on every account in the
     file. One read of the companies by id (read-only, so it runs in a dry run
     too), then one PUT-by-id per account, a no-op in a dry run."""
     stage = ledger.stage("stamp", input="accounts")
@@ -116,7 +117,10 @@ def stamp_people_found(attio, accounts: list[AccountRow], ledger, *, today: str,
             stop(acct, "stamp:people_write_failed", f"{acct.record_id} {acct.company_domain}")
             continue
         try:
-            attio.merge(COMPANIES, acct.record_id, {"people_found_at": today})
+            values = {"people_found_at": today}
+            if acct.people_found is not None:
+                values["people_found"] = acct.people_found
+            attio.merge(COMPANIES, acct.record_id, values)
         except Exception as e:
             stop(acct, "stamp:failed", f"{acct.record_id}: {e}"[:160])
             continue

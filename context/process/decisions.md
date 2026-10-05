@@ -460,3 +460,10 @@ Luka reproduced three gaps offline against `tools/linkedin/convex/send.ts` (arou
 
 - **C-suite:** owners, founders, CEO and president first, then COO, then managing partners, principals and designated brokers, then CFO, then every other chief (`tools/finder/personas.json`).
 - **One L3 slot per account:** the head of leasing goes before the head of operations.
+
+### 2026-10-05 · Accounts with nobody found are marked in Attio (Luka)
+
+- **Ask:** "i want it marked on attio so that next time it doesn't waste time going over these again."
+- **Mark:** company field `people_found` (number), written by the ingest stamp from the finder's count. 0 = nobody found; the planner stops the account `accounts:nobody_found` before anything else. Clear `people_found` and `people_found_at` to search it again.
+- **Proof run:** 6 of 50 came back empty. 3 were bad account data, fixed and re-searched ($0.17 + ~$0.06): Artisan Properties had another firm's LinkedIn page (now `artisan-properties`), Archway Communities was named "Mosaic Campus Apartments" in Attio, CCL Management had CCI Management's (Maryland) LinkedIn page (cleared; its staff are on `/contact-us/`). 8 people banked. 3 are genuinely empty and marked 0: Excel Residential, Alliance Management, Bokari.
+- **Team-page paths:** `/meet-our-team`, `/meet-the-team`, `/staff`, `/our-staff`, `/contact-us`, `/contact` added (free fetches).
