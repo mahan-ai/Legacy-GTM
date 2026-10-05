@@ -494,3 +494,10 @@ Luka reproduced three gaps offline against `tools/linkedin/convex/send.ts` (arou
   - Campaign rows declare the facts they need and a fallback row; allocation routes each person by their account's facts.
   - Dispatch re-checks freshness: listing facts older than ~48 hours at push are re-researched or the pick falls back, never sent stale.
 - **Design owner:** the 6-stage model proposed by gtm-hub-5d (one design for both sessions); this session builds the planner / allocation / dispatch side from its contract.
+
+### 2026-10-05 · Personalized emails are approved in an Attio view (Luka, via gtm-hub-5d)
+
+- **Decision (Luka, asked by gtm-hub-5d):** each personalized pick is rendered (subject + step-1 body with its variables filled) and written to review-only person fields, `review_email` (text) and `review_status` (draft / approved / rejected), shown in a "To approve" Attio view. Dispatch pushes a personalized pick only when it is approved; a rejected one is held and its account re-researched next run.
+- **The send never uses the review text.** Smartlead gets the batch variables (R4); the review fields are for Luka's eyes only. A wrong listing fact is a reject.
+- **Hooks keep today's flow** (inline edit + approval on the person).
+- **Spec:** R7 in `context/process/16-research-driven-allocation.md`; built by the loop session (gtm-hub-b3) with R2–R4.

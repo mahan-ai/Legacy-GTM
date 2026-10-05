@@ -6,6 +6,9 @@ Order, top to bottom:
   2. Level, highest first: L4, L3, L2, L1 (a cell like "L3,L4" sorts by its highest level).
   3. Approach: sales, podcast, mentorship, content, anything else after.
   4. Channel (Email before LinkedIn), then name, so the order is stable.
+     A row named in another row's `Fallback` cell (same status, level and
+     approach) sits right after that row, so a chain reads head first
+     (2026-10-05, research-driven allocation).
 
 Google Sheets cannot keep a custom order on its own, so this re-applies it on
 demand: run it after any tool or human adds rows. Rows are MOVED whole
@@ -81,6 +84,31 @@ def plan_moves(order_now: list[int], order_wanted: list[int]) -> list[tuple[int,
     return moves
 
 
+def _chain_keys(rows: list[list[str]], cols: dict, fb_col: int | None) -> list[tuple]:
+    """(chain head's name, depth, name) per row. A row is a link of its
+    predecessor's chain only when the predecessor names it in `Fallback`
+    AND both share status, level and approach; a fallback into another
+    approach (sales -> content) leaves the target in its own group."""
+    def cell(row: list[str], i: int | None) -> str:
+        return (row[i] if i is not None and i < len(row) else "").strip()
+    names = [cell(r, cols["name"]) for r in rows]
+    group = {n: sort_key(r, cols)[:4] for n, r in zip(names, rows) if n}
+    pred: dict[str, str] = {}
+    for n, r in zip(names, rows):
+        target = cell(r, fb_col)
+        if n and target in group and group[target] == group[n] and target not in pred:
+            pred[target] = n
+    out = []
+    for n in names:
+        head, depth, seen = n, 0, {n}
+        while head in pred and pred[head] not in seen:
+            head = pred[head]
+            seen.add(head)
+            depth += 1
+        out.append((head, depth, n))
+    return out
+
+
 def plan(grid: list[list[str]]) -> tuple[list[int], list[tuple[int, int]], list[str]]:
     header = grid[0] if grid else []
     cols = {"name": _col(header, "name"), "status": _col(header, "Status"),
@@ -90,7 +118,9 @@ def plan(grid: list[list[str]]) -> tuple[list[int], list[tuple[int, int]], list[
     if missing:
         raise SystemExit(f"sort_tab: header row lacks (or repeats) {missing}; nothing moved")
     rows = grid[1:]
-    wanted = sorted(range(len(rows)), key=lambda r: (sort_key(rows[r], cols), r))
+    chain = _chain_keys(rows, cols, _col(header, "Fallback"))
+    wanted = sorted(range(len(rows)),
+                    key=lambda r: (sort_key(rows[r], cols)[:4] + chain[r], r))
     names = [(rows[r][cols["name"]] if cols["name"] < len(rows[r]) else "") for r in wanted]
     return wanted, plan_moves(list(range(len(rows))), wanted), names
 
@@ -161,7 +191,16 @@ def _selftest() -> None:
     assert group_ends(sorted_grid) == [0, 2, 3, 4, 6], group_ends(sorted_grid)
     reqs = border_requests(7, group_ends(sorted_grid), 8, 5)
     assert reqs[0]["updateBorders"]["innerHorizontal"]["style"] == "NONE" and len(reqs) == 6
-    print("sort_tab selftest passed (6 checks)")
+    # a chain reads head first; a fallback into another approach stays put
+    hdr = ["name", "Status", "Approach", "target_level", "channel", "Fallback"]
+    chain = [hdr,
+             ["content/L4/advice", "Planning", "content", "L4", "Email", ""],
+             ["sales/L4/listing-named", "Planning", "sales", "L4", "Email", "content/L4/advice"],
+             ["sales/L4/slow-listing", "Planning", "sales", "L4", "Email",
+              "sales/L4/listing-named"]]
+    assert plan(chain)[2] == ["sales/L4/slow-listing", "sales/L4/listing-named",
+                              "content/L4/advice"], plan(chain)[2]
+    print("sort_tab selftest passed (7 checks)")
 
 
 def main() -> None:
