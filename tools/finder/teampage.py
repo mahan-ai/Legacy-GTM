@@ -1,0 +1,407 @@
+"""
+The website people source of the find path: read the firm's own team pages.
+On 2026-10-05 team pages found 31 of the 45 executives the old finder
+missed, 8 of them nowhere else (`context/outbound-2026-10.html`).
+
+Three steps per account, ledger unit `site:<domain>` (stage website):
+
+1. Fetch the homepage and the usual paths (`team_pages.paths`) on the host
+   the homepage ends up on (a firm that moved domains redirects; the old
+   host's /team usually 404s). Free. Keep pages whose text holds people
+   words (`team_pages.keywords`).
+2. Only when no page qualifies: one Exa search restricted to the firm's
+   domain (about $0.01, budgeted).
+3. One cheap-model call per account copies name + title off the page text.
+
+The model may only copy. Every returned row is checked against the page
+text (`validate_rows`, ledger unit `xr:<domain>:<i>`, stage extract): a
+name or title that is not literally on the page is stopped, so an invented
+person or a "completed" title never reaches the bank.
+
+Fetching runs in a thread pool; every ledger write, budget gate and charge
+happens in the main thread in input order.
+"""
+from __future__ import annotations
+
+import hashlib
+import re
+import unicodedata
+from concurrent.futures import ThreadPoolExecutor
+from html.parser import HTMLParser
+from urllib.parse import urlparse
+
+from .budget import Budget
+from .http import Page, PageFetcher, Transport
+from .model import ModelError, parse_json_object
+from .models import Account, SourceRecord, bare_domain, name_key, split_full_name
+
+EXA_ENDPOINT = 'https://api.exa.ai/search'
+
+EXTRACT_SYSTEM = """You read the text of a company's own web pages and list the people who work there.
+
+Reply with ONLY one JSON object, no prose and no code fences:
+{"people": [{"name": "Jane Doe", "title": "Director of Leasing", "page": "<the PAGE url the person is on>"}]}
+
+Rules:
+- Copy each name and each title exactly as written in the text. Never add a person.
+- Never complete, guess, expand, shorten or translate a title. If the text gives no title for a person, leave that person out.
+- Only people the text presents as working at the company: team, leadership, staff, owners.
+- Leave out testimonial writers, clients, residents, quote authors and people from other companies.
+- If nobody qualifies, reply {"people": []}."""
+
+_SKIP_TAGS = frozenset({'script', 'style', 'noscript', 'svg', 'template'})
+_BLOCK_TAGS = frozenset({'p', 'div', 'li', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'br', 'tr',
+                         'td', 'th', 'section', 'article', 'header', 'footer', 'ul', 'ol',
+                         'table', 'nav', 'main', 'aside', 'dl', 'dt', 'dd', 'figure',
+                         'figcaption', 'blockquote', 'address'})
+
+
+class _TextParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.parts: list[str] = []
+        self.skip = 0
+
+    def handle_starttag(self, tag, attrs) -> None:
+        if tag in _SKIP_TAGS:
+            self.skip += 1
+        elif tag in _BLOCK_TAGS:
+            self.parts.append('\n')
+
+    def handle_startendtag(self, tag, attrs) -> None:
+        if tag in _BLOCK_TAGS:
+            self.parts.append('\n')
+
+    def handle_endtag(self, tag) -> None:
+        if tag in _SKIP_TAGS:
+            self.skip = max(0, self.skip - 1)
+        elif tag in _BLOCK_TAGS:
+            self.parts.append('\n')
+
+    def handle_data(self, data) -> None:
+        if not self.skip:
+            self.parts.append(data)
+
+
+def html_to_text(html: str) -> str:
+    """Visible text, one block per line. Script/style text is dropped so a
+    name inside page code can never pass the literal-copy check."""
+    parser = _TextParser()
+    try:
+        parser.feed(html or '')
+        parser.close()
+    except Exception:  # html.parser is lenient; a broken page just yields less text
+        pass
+    lines = (' '.join(line.split()) for line in ''.join(parser.parts).split('\n'))
+    return '\n'.join(line for line in lines if line)
+
+
+def page_has_people(text: str, keywords: list[str]) -> bool:
+    folded = (text or '').casefold()
+    return any(re.search(r'\b' + re.escape(k.casefold()) + r'\b', folded) for k in keywords)
+
+
+def _is_error(status: int) -> bool:
+    """No answer, blocked, or a server error. A 404 is the site's answer
+    (the path does not exist) and is not counted."""
+    return status == 0 or status in (401, 403, 429) or status >= 500
+
+
+def gather_pages(account: Account, *, fetch: PageFetcher, config: dict) -> tuple[list[Page], dict]:
+    """Free fetches only. Returns the people pages (text already converted)
+    and {final_host, redirected, errors}."""
+    tp = config['team_pages']
+    errors = 0
+    home = fetch(f'https://{account.domain}/')
+    if home.status == 0:
+        errors += 1
+        home = fetch(f'http://{account.domain}/')
+    if _is_error(home.status):
+        errors += 1
+    final_host = bare_domain(urlparse(home.url).hostname or '') or account.domain
+    scheme = 'http' if home.status and home.url.startswith('http://') else 'https'
+    candidates = [home] + [fetch(f'{scheme}://{final_host}{path}') for path in tp['paths']]
+    errors += sum(1 for page in candidates[1:] if _is_error(page.status))
+
+    pages: list[Page] = []
+    seen_urls: set[str] = set()
+    seen_text: set[str] = set()
+    for page in candidates:
+        if page.status != 200 or not page.text:
+            continue
+        text = html_to_text(page.text)
+        digest = hashlib.sha1(text.encode('utf-8')).hexdigest()
+        if page.url in seen_urls or digest in seen_text or not page_has_people(text, tp['keywords']):
+            continue
+        seen_urls.add(page.url)
+        seen_text.add(digest)
+        pages.append(Page(status=200, url=page.url, text=text, content_type=page.content_type))
+    info = {'final_host': final_host, 'redirected': final_host != account.domain, 'errors': errors}
+    return pages, info
+
+
+class ExaFailed(RuntimeError):
+    """The Exa search could not answer. The message never carries the key."""
+
+
+def exa_search(account: Account, *, transport: Transport, config: dict, api_key: str,
+               final_host: str | None = None) -> tuple[list[Page], float | None]:
+    """One site-restricted search for the firm's leadership page, used only
+    when no usual path had people words. Returns the people pages and Exa's
+    own cost when it reports one."""
+    tp = config['team_pages']
+    domains = [account.domain]
+    if final_host and final_host != account.domain:
+        domains.append(final_host)
+    body = {
+        'query': f'{account.name} leadership team',
+        'numResults': tp['exa_num_results'],
+        'includeDomains': domains,
+        'contents': {'text': {'maxCharacters': tp['exa_max_chars']}},
+    }
+    response = transport(EXA_ENDPOINT, {'x-api-key': api_key}, body)
+    text = (response.text or '').replace(api_key, '***') if api_key else (response.text or '')
+    if response.status != 200 or not isinstance(response.body, dict):
+        lowered = text.lower()
+        if response.status == 402 or 'NO_MORE_CREDITS' in text or 'credits limit' in lowered:
+            raise ExaFailed(f'credits: {response.status} {text[:160]}')
+        raise ExaFailed(f'{response.status}: {text[:200]}')
+    results = response.body.get('results')
+    if not isinstance(results, list):
+        raise ExaFailed('200: no results list')
+    pages = []
+    for result in results:
+        if not isinstance(result, dict):
+            continue
+        page_text = result.get('text') or ''
+        if isinstance(page_text, str) and page_has_people(page_text, tp['keywords']):
+            pages.append(Page(status=200, url=str(result.get('url') or ''), text=page_text))
+    cost = (response.body.get('costDollars') or {})
+    total = cost.get('total') if isinstance(cost, dict) else None
+    usd = float(total) if isinstance(total, (int, float)) and not isinstance(total, bool) else None
+    return pages, usd
+
+
+def build_extract_message(account: Account, pages: list[Page], max_chars: int) -> tuple[str, bool]:
+    """The user message for one account. Cut at `max_chars` so one huge
+    page cannot blow the model's context or the budget."""
+    message = f'TASK: extract_people\nACCOUNT: {account.name} ({account.domain})\n'
+    truncated = False
+    for page in pages:
+        chunk = f'=== PAGE {page.url} ===\n{page.text}\n'
+        room = max_chars - len(message)
+        if len(chunk) > room:
+            if room > 0:
+                message += chunk[:room]
+            truncated = True
+            break
+        message += chunk
+    return message, truncated
+
+
+_QUOTES = str.maketrans({'‘': "'", '’': "'", '“': "'", '”': "'", '"': "'",
+                         '–': '-', '—': '-'})
+
+
+def _flat(value: str) -> str:
+    decomposed = unicodedata.normalize('NFKD', value or '')
+    plain = ''.join(c for c in decomposed if not unicodedata.combining(c)).casefold()
+    return ' '.join(plain.translate(_QUOTES).split())
+
+
+# How far (characters of flattened page text) a title may sit from its
+# name. A team card reads "Name / Title" or "Title / Name" within a line or
+# two; a bio paragraph can sit between a name and nothing else.
+NEAR_CHARS = 150
+
+
+def _spans(needle: str, hay: str) -> list[tuple[int, int]]:
+    out, start = [], hay.find(needle)
+    while needle and start >= 0:
+        out.append((start, start + len(needle)))
+        start = hay.find(needle, start + 1)
+    return out
+
+
+def _gap(a: tuple[int, int], b: tuple[int, int]) -> int:
+    return max(0, max(a[0], b[0]) - min(a[1], b[1]))
+
+
+def _near(name: str, title: str, others: set[str], page: str) -> bool:
+    """True when some copy of the title sits within NEAR_CHARS of some copy
+    of the name with no other extracted name in between. A team grid
+    shifted by one (A's name paired with B's title) puts B's name between
+    them. Not caught: a page that prints each title BEFORE its name, shifted
+    the other way; the gap there looks the same as a correct pair."""
+    for n in _spans(name, page):
+        for t in _spans(title, page):
+            if _gap(n, t) > NEAR_CHARS:
+                continue
+            between = page[min(n[1], t[1]):max(n[0], t[0])]
+            if not any(other in between for other in others):
+                return True
+    return False
+
+
+def validate_rows(rows: list, page_text: str) -> list[tuple[dict, str | None]]:
+    """Each model row with its stop code, or None when it may pass. Pure.
+    The literal-copy check is what lets a cheap model touch people data:
+    it can leave someone out, but it cannot add anyone, embellish a title,
+    or hand one person's title to another (the title must sit next to the
+    name with no other extracted name between them)."""
+    page = _flat(page_text)
+    names = {_flat(r['name']) for r in rows
+             if isinstance(r, dict) and isinstance(r.get('name'), str) and _flat(r['name'])}
+    seen: set[str] = set()
+    out: list[tuple[dict, str | None]] = []
+    for row in rows:
+        if not isinstance(row, dict):
+            out.append((row, 'extract:name_not_on_page'))
+            continue
+        name = row.get('name') if isinstance(row.get('name'), str) else ''
+        title = row.get('title') if isinstance(row.get('title'), str) else ''
+        if not title.strip():
+            out.append((row, 'extract:no_title'))
+            continue
+        if _flat(name) not in page:
+            out.append((row, 'extract:name_not_on_page'))
+            continue
+        if _flat(title) not in page:
+            out.append((row, 'extract:title_not_on_page'))
+            continue
+        flat_name = _flat(name)
+        # a name inside another ("Ann Able" / "Ann Able Jr") is not a rival
+        others = {n for n in names if flat_name not in n and n not in flat_name}
+        if not _near(flat_name, _flat(title), others, page):
+            out.append((row, 'extract:title_not_near_name'))
+            continue
+        first, last = split_full_name(name)
+        if not first or not last:
+            out.append((row, 'extract:incomplete_name'))
+            continue
+        key = name_key(first, last)
+        if key in seen:
+            out.append((row, 'extract:duplicate'))
+            continue
+        seen.add(key)
+        out.append((row, None))
+    return out
+
+
+def site_row_id(account: Account) -> str:
+    return f'site:{account.domain}'
+
+
+def read_team_pages(accounts: list[Account], website_stage, extract_stage, *,
+                    fetch: PageFetcher, exa_transport: Transport, model, config: dict,
+                    budget: Budget, exa_key: str | None,
+                    use_model: bool = True) -> tuple[list[SourceRecord], dict[str, str]]:
+    """Run the website source for every account. Returns the extracted
+    people as SourceRecords and {domain: 'passed' | stop code}."""
+    tp = config['team_pages']
+    website_stage.arrive([site_row_id(a) for a in accounts])
+    status: dict[str, str] = {}
+
+    def stop(account: Account, reason: str, detail: str = '') -> None:
+        website_stage.stop(site_row_id(account), reason, detail=detail)
+        status[account.domain] = reason
+
+    if not use_model or model is None or not model.available():
+        for account in accounts:
+            stop(account, 'website:model_unavailable')
+        return [], status
+
+    # Phase A: free fetches, concurrent. Workers touch no ledger and no budget.
+    workers = max(1, min(tp['max_concurrent'], len(accounts) or 1))
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        gathered = list(pool.map(lambda a: gather_pages(a, fetch=fetch, config=config), accounts))
+
+    # Phase B: flags and the paid Exa fallback, main thread, input order.
+    ready: list[tuple[Account, list[Page]]] = []
+    for account, (pages, info) in zip(accounts, gathered):
+        row = site_row_id(account)
+        if info['redirected']:
+            website_stage.flag(row, 'website:redirected', detail=info['final_host'])
+        if info['errors']:
+            website_stage.flag(row, 'website:fetch_errors', detail=str(info['errors']))
+        if not pages:
+            if not exa_key:
+                stop(account, 'website:exa_failed', 'EXA_API_KEY not set')
+                continue
+            if budget.would_exceed('exa_search'):
+                stop(account, 'website:budget_exceeded', 'exa_search')
+                continue
+            try:
+                pages, usd = exa_search(account, transport=exa_transport, config=config,
+                                        api_key=exa_key, final_host=info['final_host'])
+            except ExaFailed as error:
+                stop(account, 'website:exa_failed', str(error)[:200])
+                continue
+            budget.charge('exa_search', usd=usd if usd is not None else budget.estimate('exa_search'))
+            website_stage.flag(row, 'website:exa_used')
+            if not pages:
+                stop(account, 'website:no_team_page')
+                continue
+        ready.append((account, pages))
+
+    # Phase C: gate in the main thread, extract concurrently, settle in order.
+    jobs: list[tuple[Account, list[Page], str, bool]] = []
+    reserved = 0.0
+    est = budget.estimate('llm_extract')
+    for account, pages in ready:
+        if budget.spent_usd + reserved + est > budget.cap_usd:
+            stop(account, 'website:budget_exceeded', 'llm_extract')
+            continue
+        reserved += est
+        message, truncated = build_extract_message(account, pages, tp['max_chars'])
+        jobs.append((account, pages, message, truncated))
+
+    def extract(message: str):
+        try:
+            return model.chat(EXTRACT_SYSTEM, message)
+        except ModelError as error:
+            return error
+
+    replies = []
+    if jobs:
+        with ThreadPoolExecutor(max_workers=max(1, min(tp['max_concurrent'], len(jobs)))) as pool:
+            replies = list(pool.map(extract, [job[2] for job in jobs]))
+
+    records: list[SourceRecord] = []
+    for (account, pages, _, truncated), reply in zip(jobs, replies):
+        row = site_row_id(account)
+        usd = None if isinstance(reply, ModelError) else reply[1]
+        budget.charge('llm_extract', usd=usd if usd is not None else est)
+        if truncated:
+            website_stage.flag(row, 'website:truncated', detail=str(tp['max_chars']))
+        if isinstance(reply, ModelError):
+            stop(account, 'website:model_error', str(reply)[:200])
+            continue
+        parsed = parse_json_object(reply[0])
+        people = parsed.get('people') if parsed is not None else None
+        if not isinstance(people, list):
+            stop(account, 'website:model_error', 'reply is not {"people": [...]}')
+            continue
+        if not people:
+            stop(account, 'website:no_people')
+            continue
+        website_stage.pass_on(row)
+        status[account.domain] = 'passed'
+
+        ids = [f'xr:{account.domain}:{i}' for i in range(len(people))]
+        extract_stage.arrive(ids)
+        page_text = '\n'.join(page.text for page in pages)
+        for xr_id, (person, code) in zip(ids, validate_rows(people, page_text)):
+            if code is not None:
+                shown = person if not isinstance(person, dict) else \
+                    f"{person.get('name')!s} / {person.get('title')!s}"
+                extract_stage.stop(xr_id, code, detail=str(shown)[:200])
+                continue
+            first, last = split_full_name(person['name'])
+            page_url = person.get('page') if isinstance(person.get('page'), str) else ''
+            records.append(SourceRecord(
+                account=account, source='website', first_name=first, last_name=last,
+                job_title=person['title'].strip(), linkedin=None, company_match=None,
+                page_url=page_url.strip() or pages[0].url))
+            extract_stage.pass_on(xr_id)
+    return records, status

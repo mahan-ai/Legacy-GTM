@@ -14,6 +14,7 @@ printed here.
 """
 from __future__ import annotations
 
+import http.client
 import json as _json
 import time
 import urllib.error
@@ -108,3 +109,69 @@ def urllib_transport(url: str, headers: dict, body: dict, *, timeout: int = 60) 
                 attempt += 1
                 continue
             return Response(status=0, body=None, text=str(error))
+
+
+# ------------------------------------------------- page fetch (find path, 2026-10-05)
+
+@dataclass
+class Page:
+    """One fetched web page. `url` is the final URL after redirects, which is
+    how the team-page reader notices a firm that moved to a new domain."""
+    status: int
+    url: str
+    text: str
+    content_type: str = ''
+
+
+PageFetcher = Callable[[str], Page]
+
+_TEXT_TYPES = ('text/', 'application/xhtml', 'application/xml')
+
+
+def _charset(content_type: str) -> str:
+    for part in content_type.split(';')[1:]:
+        key, _, value = part.strip().partition('=')
+        if key.lower() == 'charset' and value:
+            return value.strip('"\' ')
+    return 'utf-8'
+
+
+def _decode(raw: bytes, content_type: str) -> str:
+    try:
+        return raw.decode(_charset(content_type), errors='replace')
+    except LookupError:                      # an unknown charset name
+        return raw.decode('utf-8', errors='replace')
+
+
+def urllib_get(url: str, *, timeout: int = 20, max_bytes: int = 3_000_000) -> Page:
+    """GETs a page the way a browser asks for HTML. Never raises: a dead
+    host, a block or a timeout is `Page(status=0 or the HTTP code, text='')`,
+    so one bad site can never stop a batch. One retry on 429/5xx/no answer;
+    a 404 is the site's answer and is returned at once. Non-text bodies
+    (PDF, images) come back with empty text."""
+    request_headers = default_headers({'Accept': 'text/html,application/xhtml+xml'})
+    request_headers.pop('Content-Type', None)
+    for attempt in range(2):
+        retry = attempt == 0
+        try:
+            request = urllib.request.Request(url, headers=request_headers, method='GET')
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                content_type = response.headers.get('Content-Type', '') or ''
+                final_url = response.geturl() or url
+                status = getattr(response, 'status', 200) or 200
+                if content_type and not content_type.lower().startswith(_TEXT_TYPES):
+                    return Page(status=status, url=final_url, text='', content_type=content_type)
+                raw = response.read(max_bytes)
+                return Page(status=status, url=final_url, text=_decode(raw, content_type),
+                            content_type=content_type)
+        except urllib.error.HTTPError as error:
+            if error.code in _RETRYABLE_STATUSES and retry:
+                time.sleep(_BASE_DELAY_SECONDS)
+                continue
+            return Page(status=error.code, url=url, text='')
+        except (urllib.error.URLError, OSError, ValueError, http.client.HTTPException):
+            if retry:
+                time.sleep(_BASE_DELAY_SECONDS)
+                continue
+            return Page(status=0, url=url, text='')
+    return Page(status=0, url=url, text='')

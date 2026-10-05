@@ -1,0 +1,136 @@
+{
+ "generated": "2026-10-05",
+ "inputs": {
+  "A": "linkedin.json",
+  "B": "website.json",
+  "C": "records"
+ },
+ "accounts": [
+  {
+   "domain": "alpha-pm.example",
+   "record_id": "rec-alpha",
+   "executives": [
+    {
+     "name": "Ann Able",
+     "title": "Chief Executive Officer",
+     "sources": [
+      "A",
+      "B"
+     ],
+     "email": null,
+     "email_status": null,
+     "email_source": null,
+     "linkedin": null,
+     "flag": null,
+     "new_vs_baseline": true
+    },
+    {
+     "name": "Fay Fox",
+     "title": "Partner",
+     "sources": [
+      "A"
+     ],
+     "email": null,
+     "email_status": null,
+     "email_source": null,
+     "linkedin": null,
+     "flag": null,
+     "new_vs_baseline": true
+    },
+    {
+     "name": "Lou Lane",
+     "title": "Founder & Chairman",
+     "sources": [
+      "B"
+     ],
+     "email": null,
+     "email_status": null,
+     "email_source": null,
+     "linkedin": null,
+     "flag": null,
+     "new_vs_baseline": true
+    },
+    {
+     "name": "Pat Park",
+     "title": "Board Member",
+     "sources": [
+      "B"
+     ],
+     "email": null,
+     "email_status": null,
+     "email_source": null,
+     "linkedin": null,
+     "flag": null,
+     "new_vs_baseline": true
+    },
+    {
+     "name": "Ned Noble",
+     "title": "President",
+     "sources": [
+      "C"
+     ],
+     "email": null,
+     "email_status": null,
+     "email_source": null,
+     "linkedin": null,
+     "flag": null,
+     "new_vs_baseline": true
+    }
+   ],
+   "excluded": [
+    {
+     "name": "Bob Baker",
+     "title": "President, Baker Holdings",
+     "sources": [
+      "A"
+     ],
+     "reason": "side_business",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "domain": "beta-homes.example",
+   "record_id": "rec-beta",
+   "executives": [
+    {
+     "name": "Quinn Quail",
+     "title": "Principal",
+     "sources": [
+      "B"
+     ],
+     "email": null,
+     "email_status": null,
+     "email_source": null,
+     "linkedin": null,
+     "flag": null,
+     "new_vs_baseline": true
+    },
+    {
+     "name": "Rae Ross",
+     "title": "Vice President Operations",
+     "sources": [
+      "B"
+     ],
+     "email": null,
+     "email_status": null,
+     "email_source": null,
+     "linkedin": null,
+     "flag": null,
+     "new_vs_baseline": true
+    }
+   ],
+   "excluded": [
+    {
+     "name": "Hal Hunt",
+     "title": "Owner, Beta Realty Kansas",
+     "sources": [
+      "A"
+     ],
+     "reason": "franchise_owner",
+     "note": ""
+    }
+   ]
+  }
+ ]
+}

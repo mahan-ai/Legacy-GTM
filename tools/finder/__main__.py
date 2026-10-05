@@ -1,27 +1,51 @@
 """
-`python3 -m tools.finder run ...` — the only entry point. Argparse-only
-dispatch to `run.main`, mirroring `tools/ingest/run.py`'s own subcommand
-shape so the two tools feel the same from the command line.
+`python3 -m tools.finder <run|find|contact> ...` — argparse-only dispatch.
+
+Each subcommand is imported only when it is asked for, so `find` never
+loads the email modules the old `run` path needs, and a missing `contact`
+module (WP-B builds it, contract C4) is a clear message, not a crash of
+the other two.
 """
 from __future__ import annotations
 
 import sys
 
-from . import run
-
 USAGE = (
-    'usage: python3 -m tools.finder run (--accounts N | --account DOMAIN) '
-    '[--apply] [--label TEXT] [--cap-usd FLOAT] [--demand PATH] '
-    '[--fixtures DIR] [--no-report] [--no-llm]'
+    'usage: python3 -m tools.finder <command> ...\n'
+    '  find    (--accounts-file PATH | --account DOMAIN) --label L [--cap-usd N] '
+    '[--fixtures DIR] [--no-model]\n'
+    '  contact --picks PATH --label L [--apply] [--cap-usd N]\n'
+    '  run     (--accounts N | --account DOMAIN) [--apply] [--label TEXT] [--cap-usd FLOAT] '
+    '[--demand PATH] [--fixtures DIR] [--no-report] [--no-llm]'
 )
+
+_CONTACT_MISSING = 'contact: tools/finder/contact.py is not installed yet (WP-B builds it, contract C4)'
+
+
+def _contact(rest: list[str]) -> int:
+    try:
+        from . import contact
+    except ModuleNotFoundError as error:
+        if error.name != f'{__package__}.contact':
+            raise
+        print(_CONTACT_MISSING, file=sys.stderr)
+        return 2
+    return contact.main(rest)
 
 
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
-    if not argv or argv[0] != 'run':
-        print(USAGE, file=sys.stderr)
-        return 2
-    return run.main(argv[1:])
+    command, rest = (argv[0], argv[1:]) if argv else (None, [])
+    if command == 'run':
+        from . import run
+        return run.main(rest)
+    if command == 'find':
+        from . import find
+        return find.main(rest)
+    if command == 'contact':
+        return _contact(rest)
+    print(USAGE, file=sys.stderr)
+    return 2
 
 
 if __name__ == '__main__':

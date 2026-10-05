@@ -1,0 +1,426 @@
+{
+ "version": "2026-10-05",
+ "source": "context/process/15-process-upgrade-build.md, Personas (Luka, 2026-10-05)",
+ "normalise": "lowercase; & -> and; every character outside a-z0-9 -> space; collapse spaces; patterns are Python regexes used with re.search on that text",
+ "personas": [
+  {
+   "name": "C-suite",
+   "level": "L4",
+   "role_type": "Executive / Owner",
+   "who": "any department: Owner, Co-owner, Founder, Co-founder, President, CEO, COO, CFO, any Chief X Officer, Principal / Managing Partner / Managing Member of the firm, Broker-Owner, Designated or Managing Broker",
+   "not_included": "franchise owners of separate locations, look-alike companies, side businesses, board members and advisors, title noise (\"Talent Acquisition Partner\", \"Business Partner\", \"Development Partner\")",
+   "include": [
+    {
+     "pattern": "\\bbusiness owner\\b",
+     "check": true
+    },
+    {
+     "pattern": "\\boperating partner\\b",
+     "check": true
+    },
+    {
+     "pattern": "\\bregional partner\\b",
+     "check": true
+    },
+    {
+     "pattern": "\\bowner\\b",
+     "check": false
+    },
+    {
+     "pattern": "\\bco owner\\b",
+     "check": false
+    },
+    {
+     "pattern": "\\bfounder\\b",
+     "check": false
+    },
+    {
+     "pattern": "\\bco founder\\b",
+     "check": false
+    },
+    {
+     "pattern": "\\bcofounder\\b",
+     "check": false
+    },
+    {
+     "pattern": "(?<!vice )\\bpresident\\b",
+     "check": false
+    },
+    {
+     "pattern": "\\b(ceo|coo|cfo|cto|cio|cmo|cro|chro|cco|cpo|cdo|clo|cso|cao|cxo)\\b",
+     "check": false
+    },
+    {
+     "pattern": "\\bchief( \\w+){1,6} officer\\b",
+     "check": false
+    },
+    {
+     "pattern": "\\bchief executive\\b",
+     "check": false
+    },
+    {
+     "pattern": "\\bprincipal\\b(?! (engineer|architect|consultant|scientist|designer|analyst|accountant)\\b)",
+     "check": false
+    },
+    {
+     "pattern": "\\bmanaging partner\\b",
+     "check": false
+    },
+    {
+     "pattern": "\\bmanaging member\\b",
+     "check": false
+    },
+    {
+     "pattern": "\\bmanaging broker\\b",
+     "check": false
+    },
+    {
+     "pattern": "\\bbroker owner\\b",
+     "check": false
+    },
+    {
+     "pattern": "\\bdesignated broker\\b",
+     "check": false
+    },
+    {
+     "pattern": "\\bbroker of record\\b",
+     "check": false
+    },
+    {
+     "pattern": "\\bpartner\\b",
+     "check": true
+    }
+   ],
+   "check_vocabulary": [
+    "owner",
+    "co",
+    "founder",
+    "cofounder",
+    "president",
+    "ceo",
+    "coo",
+    "cfo",
+    "cto",
+    "cio",
+    "cmo",
+    "cro",
+    "chro",
+    "cco",
+    "cpo",
+    "cdo",
+    "clo",
+    "cso",
+    "cao",
+    "cxo",
+    "chief",
+    "executive",
+    "operating",
+    "operations",
+    "operation",
+    "financial",
+    "finance",
+    "officer",
+    "technology",
+    "information",
+    "marketing",
+    "revenue",
+    "people",
+    "human",
+    "resources",
+    "accounting",
+    "investment",
+    "legal",
+    "business",
+    "development",
+    "strategy",
+    "growth",
+    "principal",
+    "managing",
+    "partner",
+    "member",
+    "broker",
+    "designated",
+    "record",
+    "and",
+    "of",
+    "the",
+    "interim",
+    "acting",
+    "senior",
+    "sr",
+    "vice",
+    "evp",
+    "svp",
+    "vp",
+    "chairman",
+    "chair",
+    "board",
+    "head",
+    "leasing"
+   ],
+   "department_role_types": [
+    [
+     "\\b(cfo|chief financial|chief accounting|finance|financial|accounting|investment)\\b",
+     "Finance"
+    ],
+    [
+     "\\b(coo|chief operating|chief operations|operations)\\b",
+     "Operations"
+    ],
+    [
+     "\\b(cmo|chief marketing|marketing|chief revenue|cro|business development|growth|sales)\\b",
+     "Sales & BD"
+    ],
+    [
+     "\\b(chro|chief human|chief people|human resources|people|talent)\\b",
+     "Admin / Office"
+    ],
+    [
+     "\\bleasing\\b",
+     "Leasing"
+    ],
+    [
+     "\\b(cto|cio|chief technology|chief information|technology)\\b",
+     "Other"
+    ]
+   ],
+   "priority": [
+    "owner",
+    "founder",
+    "ceo",
+    "chief executive",
+    "president",
+    "coo",
+    "chief operating",
+    "managing partner",
+    "managing member",
+    "principal",
+    "designated broker",
+    "managing broker",
+    "broker of record",
+    "cfo",
+    "chief financial",
+    "chief",
+    "partner"
+   ]
+  },
+  {
+   "name": "Head of leasing",
+   "level": "L3",
+   "role_type": "Leasing",
+   "who": "VP / Director / Head of Leasing",
+   "not_included": "",
+   "include": [
+    {
+     "pattern": "^(?!(assistant|associate)\\b)(?=.*\\b(vp|vice president|svp|evp|senior vice president|executive vice president|director|head)\\b).*\\bleasing\\b",
+     "check": false
+    }
+   ],
+   "priority": [
+    "senior vice president",
+    "executive vice president",
+    "svp",
+    "evp",
+    "vice president",
+    "vp",
+    "head of leasing",
+    "director of leasing",
+    "leasing director",
+    "regional"
+   ]
+  },
+  {
+   "name": "Head of operations",
+   "level": "L3",
+   "role_type": "Operations",
+   "who": "general operations heads only: VP / SVP / EVP / Director / Head of Operations, regional variants",
+   "not_included": "heads of property management, and heads of every other department",
+   "include": [
+    {
+     "pattern": "^(?!(assistant|associate)\\b)(?=.*\\b(vp|vice president|svp|evp|senior vice president|executive vice president|director|head)\\b).*\\boperations\\b",
+     "check": false
+    }
+   ],
+   "priority": [
+    "senior vice president",
+    "executive vice president",
+    "svp",
+    "evp",
+    "vice president",
+    "vp",
+    "head of operations",
+    "director of operations",
+    "regional"
+   ]
+  },
+  {
+   "name": "Leasing manager",
+   "level": "L2",
+   "role_type": "Leasing",
+   "who": "leasing manager, leasing team lead",
+   "not_included": "",
+   "include": [
+    {
+     "pattern": "\\bleasing (manager|team lead|lead)\\b",
+     "check": false
+    },
+    {
+     "pattern": "\\b(manager|lead) of leasing\\b",
+     "check": false
+    },
+    {
+     "pattern": "\\b(marketing and leasing|leasing and marketing) manager\\b",
+     "check": false
+    }
+   ],
+   "priority": [
+    "leasing manager",
+    "leasing team lead",
+    "leasing lead"
+   ]
+  },
+  {
+   "name": "Leasing agent",
+   "level": "L1",
+   "role_type": "Leasing",
+   "who": "leasing agent, consultant, specialist, professional",
+   "not_included": "",
+   "include": [
+    {
+     "pattern": "\\bleasing (agent|consultant|specialist|professional)s?\\b",
+     "check": false
+    }
+   ],
+   "priority": [
+    "leasing consultant",
+    "leasing agent",
+    "leasing specialist",
+    "leasing professional"
+   ]
+  }
+ ],
+ "exclusions": [
+  {
+   "reason": "franchise_owner",
+   "meaning": "owns or runs a franchise location or a separate business under the brand, not the account's own firm",
+   "patterns": [
+    "franchis",
+    "\\bindependent business owner\\b"
+   ]
+  },
+  {
+   "reason": "different_company",
+   "meaning": "the title belongs to a look-alike or different company than the account (name or domain do not match the company on the profile or page)",
+   "patterns": []
+  },
+  {
+   "reason": "side_business",
+   "meaning": "the title is for the person's side business or another venture, not their role at the account",
+   "patterns": []
+  },
+  {
+   "reason": "board_or_advisor",
+   "meaning": "a board member, chair, advisor or trustee, not an operator of the firm",
+   "patterns": [
+    "\\bboard\\b",
+    "\\bchair\\b",
+    "\\bchairman\\b",
+    "\\bchairwoman\\b",
+    "\\bchairperson\\b",
+    "\\bvice chair\\b",
+    "\\badvis[eo]r\\b",
+    "\\badvisory\\b",
+    "\\btrustee\\b"
+   ]
+  },
+  {
+   "reason": "title_noise",
+   "meaning": "a title with a C-suite word that is not a firm leader (Talent Acquisition Partner, Business Partner, Owner Relations, Executive Assistant)",
+   "patterns": [
+    "\\b(talent|acquisition|people|hr|human resources|business|channel|client|development|referral|strategic) partner\\b",
+    "\\bpartner (success|relations|manager|marketing)\\b",
+    "\\b(executive|administrative|personal) assistant\\b",
+    "\\bassistant to\\b",
+    "\\bowner (support|relations|services|accounting|experience|success|liaison|onboarding)\\b"
+   ]
+  },
+  {
+   "reason": "not_current",
+   "meaning": "no longer holds the role (former, retired, emeritus, deceased)",
+   "patterns": [
+    "\\bformer\\b",
+    "\\bretired\\b",
+    "\\bex\\b",
+    "\\bin memoriam\\b",
+    "\\bemeritus\\b",
+    "\\bdeceased\\b",
+    "\\bpast president\\b"
+   ]
+  },
+  {
+   "reason": "not_target",
+   "meaning": "a real role at the firm that is none of the five personas",
+   "patterns": []
+  }
+ ],
+ "not_target_patterns": [
+  "\\bproperty manager\\b",
+  "\\bcommunity manager\\b",
+  "\\bportfolio manager\\b",
+  "\\bregional manager\\b",
+  "^(?!.*\\bleasing\\b).*\\bassistant manager\\b",
+  "\\boperations manager\\b",
+  "\\bmanaging director\\b",
+  "\\bmaintenance\\b",
+  "\\btechnician\\b",
+  "\\baccountant\\b",
+  "\\baccounting\\b",
+  "\\bbookkeeper\\b",
+  "\\bcontroller\\b",
+  "^(?!.*\\bleasing\\b).*\\bcoordinator\\b",
+  "\\badministrator\\b",
+  "^(?!.*\\bleasing\\b).*\\bassistant\\b",
+  "\\breceptionist\\b",
+  "^(?!.*\\bleasing\\b).*\\bmarketing\\b",
+  "\\bconstruction\\b",
+  "\\banalyst\\b",
+  "\\bengineer\\b",
+  "\\brecruiter\\b",
+  "\\bhuman resources\\b",
+  "\\bit\\b",
+  "\\bsuperintendent\\b",
+  "\\bporter\\b",
+  "\\bhousekeep",
+  "\\bcleaner\\b",
+  "\\binspector\\b",
+  "\\bsales\\b",
+  "\\brealtor\\b",
+  "^(?!.*\\bleasing\\b).*\\bagent\\b",
+  "^(?!.*\\b(owner|managing|designated|record)\\b).*\\bbroker\\b"
+ ],
+ "other_department_heads": [
+  "^(?!(assistant|associate)\\b)(?=.*\\b(vp|vice president|svp|evp|senior vice president|executive vice president|director|head)\\b).*\\b(property management|accounting|finance|marketing|maintenance|facilities|construction|development|acquisitions|asset management|human resources|hr|people|talent|legal|technology|it|compliance|investments)\\b"
+ ],
+ "model_tail_tokens": "\\b(chief|ceo|coo|cfo|cto|cio|cmo|cro|chro|cco|cpo|cdo|clo|cso|cao|cxo|broker)\\b",
+ "model_labels": [
+  "C-suite",
+  "Head of leasing",
+  "Head of operations",
+  "Leasing manager",
+  "Leasing agent",
+  "franchise_owner",
+  "different_company",
+  "side_business",
+  "board_or_advisor",
+  "title_noise",
+  "not_current",
+  "not_target"
+ ],
+ "notes": {
+  "priority": "plain lowercase title fragments, best first; a title ranks at the first fragment it contains (lowercased substring test in tools/finder/persona.title_priority, which the planner's best-first pick calls), after every fragment when it contains none. Fragments, never regexes, so any reader with a substring test ranks the same. PROPOSED order inside each persona; Luka to confirm",
+  "company_check": "an include with check true (a bare partner, business owner, operating or regional partner) or a C-suite title with words outside check_vocabulary is C-suite only after the model confirms the company; find stops it label:unchecked when the model cannot answer",
+  "model_tail_tokens": "a title that matches model_tail_tokens is never stopped by other_department_heads or not_target_patterns; it goes to the model instead (2026-10-05: an EVP and Chief Financial, Legal and Business Intelligence Officer and a Broker/Manager were real executives the rules dropped)",
+  "model_tail": "supervisor, associate and coordinator-style leasing titles are not in the rules; the model decides them",
+  "persona_set": "titles, patterns and priority lists are edits to this file. The five persona names, the seven exclusion reasons and model_labels are a cross-package contract (C1-C7): changing them also needs persona.py, reasons.py, tools/ingest normalize.PERSONAS, tools/planner models.PERSONAS and the Attio persona options, so load_personas refuses a file whose names drift"
+ }
+}

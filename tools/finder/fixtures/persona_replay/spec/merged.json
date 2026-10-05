@@ -1,0 +1,100 @@
+{
+ "generated": "2026-10-05",
+ "inputs": {
+  "A": "linkedin.json",
+  "B": "website.json",
+  "C": "records"
+ },
+ "accounts": [
+  {
+   "domain": "alpha-spec.example",
+   "record_id": "rec-alpha-spec",
+   "executives": [
+    {
+     "name": "Lia Lin",
+     "title": "Chief Operating Officer",
+     "sources": [
+      "A"
+     ],
+     "email": null,
+     "email_status": null,
+     "email_source": null,
+     "linkedin": null,
+     "flag": null,
+     "new_vs_baseline": true
+    },
+    {
+     "name": "Bo Both",
+     "title": "President",
+     "sources": [
+      "A",
+      "B"
+     ],
+     "email": null,
+     "email_status": null,
+     "email_source": null,
+     "linkedin": null,
+     "flag": null,
+     "new_vs_baseline": true
+    },
+    {
+     "name": "Wes West",
+     "title": "Founder",
+     "sources": [
+      "B"
+     ],
+     "email": null,
+     "email_status": null,
+     "email_source": null,
+     "linkedin": null,
+     "flag": null,
+     "new_vs_baseline": true
+    }
+   ],
+   "excluded": [
+    {
+     "name": "Fran Chise",
+     "title": "Franchise Owner",
+     "sources": [
+      "A"
+     ],
+     "reason": "franchise_owner",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "domain": "beta-spec.example",
+   "record_id": "rec-beta-spec",
+   "executives": [
+    {
+     "name": "Oz Oakes",
+     "title": "Owner, Oakes Property Co",
+     "sources": [
+      "A"
+     ],
+     "email": null,
+     "email_status": null,
+     "email_source": null,
+     "linkedin": null,
+     "flag": null,
+     "new_vs_baseline": true
+    },
+    {
+     "name": "Cy Cee",
+     "title": "CEO",
+     "sources": [
+      "C"
+     ],
+     "email": null,
+     "email_status": null,
+     "email_source": null,
+     "linkedin": null,
+     "flag": null,
+     "new_vs_baseline": true
+    }
+   ],
+   "excluded": []
+  }
+ ]
+}

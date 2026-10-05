@@ -1,0 +1,762 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-05-wpb-dry-contact-4",
+ "label": "wpb-dry-contact",
+ "started": "2026-10-05T14:08:36Z",
+ "ended": "2026-10-05T14:08:36Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 19,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "p07-catch-all-cap",
+     "reason": "contact:catch_all_taken",
+     "detail": "held by p06-catch-all"
+    },
+    {
+     "id": "p08-catch-all-taken",
+     "reason": "contact:catch_all_taken",
+     "detail": "held by x-heldca-holder"
+    },
+    {
+     "id": "p09-on-file-queued",
+     "reason": "contact:on_file",
+     "detail": "Verified"
+    },
+    {
+     "id": "p10-on-file",
+     "reason": "contact:on_file",
+     "detail": "Verified"
+    },
+    {
+     "id": "p11-missing",
+     "reason": "contact:no_person",
+     "detail": "no such person in Attio"
+    },
+    {
+     "id": "p12-no-domain",
+     "reason": "contact:no_domain",
+     "detail": "company has no usable domain"
+    },
+    {
+     "id": "p13-no-name",
+     "reason": "contact:no_name",
+     "detail": "first 'Mo' last ''"
+    },
+    {
+     "id": "p14-checked-recently",
+     "reason": "contact:checked_recently",
+     "detail": "2026-09-30"
+    }
+   ],
+   "flags": [
+    {
+     "id": "p18-on-file-stale",
+     "reason": "contact:stale_on_file",
+     "detail": "Verified set 65 days ago"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 10,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "p04-not-found",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "p05-invalid",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "p15-vendor-error",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "p16-unverifiable",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "p17-email-taken",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "p19-catch-all-freed",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "p02-convention-miss",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "p03-learned",
+     "reason": "convention:pattern_learned",
+     "detail": "first.last"
+    },
+    {
+     "id": "p06-catch-all",
+     "reason": "convention:catch_all_domain",
+     "detail": ""
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "finders",
+   "arrived": 7,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "p15-vendor-error",
+     "reason": "finder:vendor_error",
+     "detail": "fixture transport failure"
+    },
+    {
+     "id": "p04-not-found",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "verify",
+   "arrived": 9,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "p06-catch-all",
+     "reason": "verify:catch_all",
+     "detail": ""
+    },
+    {
+     "id": "p16-unverifiable",
+     "reason": "verify:unknown",
+     "detail": ""
+    },
+    {
+     "id": "p19-catch-all-freed",
+     "reason": "verify:catch_all",
+     "detail": ""
+    },
+    {
+     "id": "p05-invalid",
+     "reason": "verify:invalid",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 11,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "p04-not-found",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "p05-invalid",
+     "reason": "contact:invalid",
+     "detail": "verify:invalid"
+    },
+    {
+     "id": "p15-vendor-error",
+     "reason": "contact:api_error",
+     "detail": "finder:vendor_error fixture transport failure"
+    },
+    {
+     "id": "p16-unverifiable",
+     "reason": "contact:unverifiable",
+     "detail": "verify:unknown"
+    },
+    {
+     "id": "p17-email-taken",
+     "reason": "contact:email_taken",
+     "detail": "ivy.king@nopattern.example.com is on x-email-owner"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "write",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "queue",
+   "arrived": 8,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "p09-on-file-queued",
+     "reason": "contact:already_queued",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "total_usd": 0.1629,
+  "by_kind": {
+   "verify": 0.024,
+   "findymail_find": 0.0664,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.0725
+  },
+  "found": 5,
+  "usd_per_found": 0.0326
+ },
+ "timings": {
+  "total_seconds": 0.001,
+  "by_stage": {
+   "pick": 0.0,
+   "convention": 0.0,
+   "finders": 0.001,
+   "verify": 0.0,
+   "outcome": 0.0,
+   "write": 0.0,
+   "queue": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/ingest/fixtures/contact/picks.json",
+  "today": "2026-10-05",
+  "rows": [
+   {
+    "record_id": "p01-convention",
+    "account_id": "c-alpha",
+    "domain": "alpha.example.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "901"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "ann.lee@alpha.example.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.004,
+    "writes": {
+     "email_addresses": [
+      "ann.lee@alpha.example.com",
+      "ann.lee@oldmail.example.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-05"
+    },
+    "written": false,
+    "queue": "queued"
+   },
+   {
+    "record_id": "p02-convention-miss",
+    "account_id": "c-alpha",
+    "domain": "alpha.example.com",
+    "level": "L3",
+    "persona": "Head of operations",
+    "campaign_ids": [
+     "902"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "bstone@alpha.example.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0206,
+    "writes": {
+     "email_addresses": [
+      "bstone@alpha.example.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-05"
+    },
+    "written": false,
+    "queue": "queued"
+   },
+   {
+    "record_id": "p03-learned",
+    "account_id": "c-bravo",
+    "domain": "bravo.example.com",
+    "level": "L3",
+    "persona": "Head of operations",
+    "campaign_ids": [
+     "903"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "ned.ford@bravo.example.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.004,
+    "writes": {
+     "email_addresses": [
+      "ned.ford@bravo.example.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-05"
+    },
+    "written": false,
+    "queue": "queued"
+   },
+   {
+    "record_id": "p04-not-found",
+    "account_id": "c-nopattern",
+    "domain": "nopattern.example.com",
+    "level": "L3",
+    "persona": "Head of operations",
+    "campaign_ids": [
+     "904"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": {
+     "contact_checked_at": "2026-10-05"
+    },
+    "written": false,
+    "queue": null
+   },
+   {
+    "record_id": "p05-invalid",
+    "account_id": "c-nopattern",
+    "domain": "nopattern.example.com",
+    "level": "L2",
+    "persona": "Leasing manager",
+    "campaign_ids": [
+     "905"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "invalid",
+    "reason": "contact:invalid",
+    "detail": "verify:invalid",
+    "email": "egold@nopattern.example.com",
+    "email_source": "anymailfinder",
+    "email_verification": "Invalid",
+    "cost_usd_est": 0.0745,
+    "writes": {
+     "contact_checked_at": "2026-10-05",
+     "email_verification": "Invalid"
+    },
+    "written": false,
+    "queue": null
+   },
+   {
+    "record_id": "p06-catch-all",
+    "account_id": "c-catchy",
+    "domain": "catchy.example.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "906"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_catch_all",
+    "reason": "found",
+    "detail": "",
+    "email": "gives@catchy.example.com",
+    "email_source": "convention",
+    "email_verification": "Catch-all",
+    "cost_usd_est": 0.002,
+    "writes": {
+     "email_addresses": [
+      "gives@catchy.example.com"
+     ],
+     "email_verification": "Catch-all",
+     "contact_checked_at": "2026-10-05"
+    },
+    "written": false,
+    "queue": "queued"
+   },
+   {
+    "record_id": "p07-catch-all-cap",
+    "account_id": "c-catchy",
+    "domain": "catchy.example.com",
+    "level": "L3",
+    "persona": "Head of operations",
+    "campaign_ids": [
+     "907"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "catch_all_cap",
+    "reason": "contact:catch_all_taken",
+    "detail": "held by p06-catch-all",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": null,
+    "written": false,
+    "queue": null
+   },
+   {
+    "record_id": "p08-catch-all-taken",
+    "account_id": "c-heldca",
+    "domain": "heldca.example.com",
+    "level": "L3",
+    "persona": "Head of operations",
+    "campaign_ids": [
+     "908"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "catch_all_cap",
+    "reason": "contact:catch_all_taken",
+    "detail": "held by x-heldca-holder",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": null,
+    "written": false,
+    "queue": null
+   },
+   {
+    "record_id": "p09-on-file-queued",
+    "account_id": "c-alpha",
+    "domain": "alpha.example.com",
+    "level": "L2",
+    "persona": "Leasing manager",
+    "campaign_ids": [
+     "909"
+    ],
+    "needs_contact_in_plan": false,
+    "outcome": "found_verified",
+    "reason": "contact:on_file",
+    "detail": "Verified",
+    "email": "zoe.park@alpha.example.com",
+    "email_source": "on_file",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0,
+    "writes": null,
+    "written": false,
+    "queue": "already_present"
+   },
+   {
+    "record_id": "p10-on-file",
+    "account_id": "c-alpha",
+    "domain": "alpha.example.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "910"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "contact:on_file",
+    "detail": "Verified",
+    "email": "yan.cho@alpha.example.com",
+    "email_source": "on_file",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0,
+    "writes": null,
+    "written": false,
+    "queue": "queued"
+   },
+   {
+    "record_id": "p11-missing",
+    "account_id": "c-alpha",
+    "domain": null,
+    "level": "L3",
+    "persona": "Head of operations",
+    "campaign_ids": [
+     "911"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:no_person",
+    "detail": "no such person in Attio",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": null,
+    "written": false,
+    "queue": null
+   },
+   {
+    "record_id": "p12-no-domain",
+    "account_id": "c-nodomain",
+    "domain": null,
+    "level": "L3",
+    "persona": "Head of operations",
+    "campaign_ids": [
+     "912"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:no_domain",
+    "detail": "company has no usable domain",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": {
+     "contact_checked_at": "2026-10-05"
+    },
+    "written": false,
+    "queue": null
+   },
+   {
+    "record_id": "p13-no-name",
+    "account_id": "c-alpha",
+    "domain": "alpha.example.com",
+    "level": "L3",
+    "persona": "Head of operations",
+    "campaign_ids": [
+     "913"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:no_name",
+    "detail": "first 'Mo' last ''",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": {
+     "contact_checked_at": "2026-10-05"
+    },
+    "written": false,
+    "queue": null
+   },
+   {
+    "record_id": "p14-checked-recently",
+    "account_id": "c-alpha",
+    "domain": "alpha.example.com",
+    "level": "L3",
+    "persona": "Head of operations",
+    "campaign_ids": [
+     "914"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:checked_recently",
+    "detail": "2026-09-30",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": null,
+    "written": false,
+    "queue": null
+   },
+   {
+    "record_id": "p15-vendor-error",
+    "account_id": "c-vendorerr",
+    "domain": "vendorerr.example.com",
+    "level": "L3",
+    "persona": "Head of operations",
+    "campaign_ids": [
+     "915"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "api_error",
+    "reason": "contact:api_error",
+    "detail": "finder:vendor_error fixture transport failure",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": null,
+    "written": false,
+    "queue": null
+   },
+   {
+    "record_id": "p16-unverifiable",
+    "account_id": "c-nopattern",
+    "domain": "nopattern.example.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "916"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:unverifiable",
+    "detail": "verify:unknown",
+    "email": "lou@nopattern.example.com",
+    "email_source": "findymail",
+    "email_verification": "Unknown",
+    "cost_usd_est": 0.0186,
+    "writes": {
+     "contact_checked_at": "2026-10-05"
+    },
+    "written": false,
+    "queue": null
+   },
+   {
+    "record_id": "p17-email-taken",
+    "account_id": "c-nopattern",
+    "domain": "nopattern.example.com",
+    "level": "L2",
+    "persona": "Leasing manager",
+    "campaign_ids": [
+     "917"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:email_taken",
+    "detail": "ivy.king@nopattern.example.com is on x-email-owner",
+    "email": "ivy.king@nopattern.example.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0186,
+    "writes": {
+     "contact_checked_at": "2026-10-05"
+    },
+    "written": false,
+    "queue": null
+   },
+   {
+    "record_id": "p18-on-file-stale",
+    "account_id": "c-alpha",
+    "domain": "alpha.example.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "918"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "max.ross@alpha.example.com",
+    "email_source": "on_file",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.002,
+    "writes": {
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-05"
+    },
+    "written": false,
+    "queue": "queued"
+   },
+   {
+    "record_id": "p19-catch-all-freed",
+    "account_id": "c-seqca",
+    "domain": "seqca.example.com",
+    "level": "L3",
+    "persona": "Head of operations",
+    "campaign_ids": [
+     "919"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_catch_all",
+    "reason": "found",
+    "detail": "",
+    "email": "pia@seqca.example.com",
+    "email_source": "findymail",
+    "email_verification": "Catch-all",
+    "cost_usd_est": 0.0186,
+    "writes": {
+     "email_addresses": [
+      "pia@seqca.example.com"
+     ],
+     "email_verification": "Catch-all",
+     "contact_checked_at": "2026-10-05"
+    },
+    "written": false,
+    "queue": "queued"
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 6,
+   "found_catch_all": 2,
+   "not_found": 7,
+   "invalid": 1,
+   "catch_all_cap": 2,
+   "api_error": 1
+  },
+  "replace": [
+   "p04-not-found",
+   "p05-invalid",
+   "p07-catch-all-cap",
+   "p08-catch-all-taken",
+   "p11-missing",
+   "p12-no-domain",
+   "p13-no-name",
+   "p14-checked-recently",
+   "p15-vendor-error",
+   "p16-unverifiable",
+   "p17-email-taken"
+  ],
+  "rechecked": {
+   "picks": 1,
+   "still_sendable": 1
+  },
+  "budget": {
+   "cap_usd": 30,
+   "spent_usd": 0.1629,
+   "by_kind": {
+    "verify": 0.024,
+    "findymail_find": 0.0664,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0725
+   }
+  },
+  "catch_all": {
+   "alpha.example.com": "No",
+   "bravo.example.com": "No",
+   "nopattern.example.com": "No",
+   "catchy.example.com": "Yes",
+   "vendorerr.example.com": "No",
+   "seqca.example.com": "Yes"
+  },
+  "catch_all_control": {},
+  "attio_writes": [
+   {
+    "domain": "bravo.example.com",
+    "record_id": "c-bravo",
+    "email_convention": "first.last",
+    "catch_all": null,
+    "written": [],
+    "skipped": [
+     "email_convention"
+    ]
+   }
+  ],
+  "conventions": {
+   "alpha.example.com": "first.last",
+   "catchy.example.com": "flast",
+   "bravo.example.com": "first.last"
+  }
+ }
+}

@@ -18,6 +18,7 @@ names -> the two clean strings every finder rung sends).
 from __future__ import annotations
 
 import re
+import unicodedata
 from dataclasses import dataclass, field
 
 # -------------------------------------------------------------- normalisers
@@ -147,3 +148,187 @@ class Find:
     detail: str = ''
     credits: int = 0
     off_domain: bool = False   # email host != account.domain
+
+
+# ------------------------------------------------- the find path (WP-A, 2026-10-05)
+#
+# Shapes for `python3 -m tools.finder find`: two people sources (four persona
+# LinkedIn pulls, the firm's own team pages) produce `SourceRecord`s, persona
+# labelling and merge turn them into `FoundPerson`s (one C1 CSV row each).
+# The run path above (Person/Find) is untouched and stays for history.
+
+# Credentials and generational suffixes a name may trail, and honorifics it
+# may lead with. Team pages write "Jane Doe, CPM" or "Dr. Jane Doe"; neither is
+# part of the name a mailbox or a LinkedIn profile is keyed on.
+NAME_SUFFIXES = ('jr', 'sr', 'ii', 'iii', 'iv', 'cpm', 'cam', 'ccim', 'arm', 'mba', 'cpa',
+                 'esq', 'phd', 'crm', 'rpa', 'cfp', 'sphr', 'phr', 'pmp', 'jd', 'md', 'pe')
+NAME_PREFIXES = ('mr', 'mrs', 'ms', 'miss', 'dr', 'prof')
+
+# Split on whitespace and punctuation, but never inside a hyphenated or
+# apostrophe'd name ("Anne-Marie", "O'Brien" stay one token each).
+_KEY_SPLIT = re.compile(r"[^\w\-'\u2019]+")
+_URN_PREFIXES = ('ACwAA', 'ACoAA')
+
+
+def _fold(value: str) -> str:
+    decomposed = unicodedata.normalize('NFKD', value or '')
+    return ''.join(c for c in decomposed if not unicodedata.combining(c)).casefold()
+
+
+def _key_part(value: str | None) -> str:
+    tokens = []
+    for raw in _KEY_SPLIT.split(_fold(value or '')):
+        letters = ''.join(c for c in raw if c.isalpha())
+        if len(letters) > 1:          # a lone letter is an initial, not a name
+            tokens.append(letters)
+    return ''.join(tokens)
+
+
+def name_key(first: str | None, last: str | None) -> str:
+    """The one dedupe/match key for merge and replay: accents, case, initials
+    and punctuation removed, so "José A. García-Ruiz" on LinkedIn and "Jose
+    Garcia Ruiz" on a team page meet. Pure."""
+    return f'{_key_part(first)} {_key_part(last)}'
+
+
+def match_name_key(key: str, candidates) -> tuple[str | None, str | None]:
+    """(candidate, tier) for the one candidate key that is the same person
+    as `key`, else (None, None). Callers pass the keys of ONE account. On
+    10-05 the same people were spelled "Steve" / "Steven", "Tom" /
+    "Thomas", "Jenkins-Yates" / "James-Jenkins Yates", so after an exact key
+    ('exact') it tries the key without spaces ('compact'), then the same
+    last name with the same first initial ('initial'). A tier that finds
+    more than one candidate matches nothing: two Smiths with a J are never
+    guessed apart. Pure."""
+    cands = list(dict.fromkeys(c for c in candidates if c and c.strip()))
+    if not key or not key.strip():
+        return None, None
+    if key in cands:
+        return key, 'exact'
+    compact = [c for c in cands if c.replace(' ', '') == key.replace(' ', '')]
+    if len(compact) == 1:
+        return compact[0], 'compact'
+    first, _, last = key.partition(' ')
+    if first and last:
+        same = [c for c in cands if c.partition(' ')[2] == last and c[:1] == first[:1]]
+        if len(same) == 1:
+            return same[0], 'initial'
+    return None, None
+
+
+def is_urn_url(url: str | None) -> bool:
+    """True for an obfuscated `/in/ACwAA...` profile URL (Short mode), which
+    never equals the public slug URL Attio holds for the same person."""
+    ident = (url or '').rstrip('/').split('/in/', 1)[-1] if '/in/' in (url or '') else ''
+    return ident.startswith(_URN_PREFIXES)
+
+
+def _bare_token(token: str) -> str:
+    return token.rstrip('.').casefold()
+
+
+def split_full_name(full: str | None) -> tuple[str, str]:
+    """A team page gives one string ("Dr. Jane van Dyke, CPM"); a person row
+    needs first + last. First token is the first name, the rest is the last
+    name, after honorifics, trailing credentials and middle initials go."""
+    tokens = (full or '').split(',', 1)[0].split()
+    while tokens and _bare_token(tokens[0]) in NAME_PREFIXES:
+        tokens.pop(0)
+    while tokens and _bare_token(tokens[-1]) in NAME_SUFFIXES:
+        tokens.pop()
+    if len(tokens) > 2:
+        tokens = [tokens[0]] + [t for t in tokens[1:-1] if len(t.rstrip('.')) > 1] + [tokens[-1]]
+    if not tokens:
+        return '', ''
+    if len(tokens) == 1:
+        return split_name(tokens[0], '')[0], ''
+    return split_name(tokens[0], ' '.join(tokens[1:]))
+
+
+def linkedin_profile_url(raw: str | None,
+                         public_identifier: str | None = None) -> tuple[str | None, str | None]:
+    """(profile url, urn). Short-mode pulls mostly return obfuscated URN URLs
+    (`/in/ACwAA...`, 360 of 571 on 2026-10-05); those are kept as the URL
+    and also returned as the URN, so a later slug resolve still has a handle.
+    A public identifier, when present, always wins."""
+    if public_identifier and public_identifier.strip():
+        return f'https://www.linkedin.com/in/{public_identifier.strip()}', None
+    value = (raw or '').strip().split('?', 1)[0].split('#', 1)[0].rstrip('/')
+    if '/in/' not in value:
+        return None, None
+    ident = value.split('/in/', 1)[1].split('/', 1)[0].strip()
+    if not ident:
+        return None, None
+    url = f'https://www.linkedin.com/in/{ident}'
+    if ident.startswith(_URN_PREFIXES):
+        return url, ident
+    return url, None
+
+
+@dataclass
+class SourceRecord:
+    """One person as one source saw them, before persona labelling and
+    merge. Every record keeps its source identity (`ledger_id`) so the label
+    and merge stages can account for it."""
+    account: Account
+    source: str                      # 'linkedin' | 'website'
+    first_name: str
+    last_name: str
+    job_title: str | None
+    linkedin: str | None = None
+    urn: str | None = None
+    profile_company: str | None = None
+    # LinkedIn only: True when the chosen current position is the account's
+    # company, False when it is another company, None unknown (and website).
+    company_match: bool | None = None
+    # False when a LinkedIn item has no current position at all.
+    current: bool = True
+    pulls: list[str] = field(default_factory=list)
+    page_url: str | None = None
+    seq: int = 0
+    persona: str | None = None
+    persona_reason: str | None = None
+    persona_source: str | None = None   # 'rule' | 'model'
+
+    @property
+    def full_name(self) -> str:
+        return f'{self.first_name} {self.last_name}'.strip()
+
+    @property
+    def key(self) -> str:
+        return name_key(self.first_name, self.last_name)
+
+    @property
+    def ledger_id(self) -> str:
+        domain = self.account.domain
+        if self.source == 'linkedin':
+            if self.linkedin:
+                tail = self.urn or self.linkedin.rstrip('/').split('/in/', 1)[-1]
+                return f'li:{domain}:{tail}'
+            if not self.key.strip():
+                return f'li:{domain}:noname-{self.seq}'
+            return f'li:{domain}:name-{_slug(self.key)}-{self.seq}'
+        return f'web:{domain}:{_slug(self.key)}'
+
+
+@dataclass
+class FoundPerson:
+    """One C1 CSV row: a labelled person after merge across sources."""
+    account: Account
+    first_name: str
+    last_name: str
+    job_title: str
+    linkedin: str | None
+    persona: str
+    target_level: str
+    role_type: str
+    found_via: str                   # 'linkedin' | 'website' | 'linkedin, website'
+    record_ids: list[str]            # SourceRecord.ledger_id values, primary first
+
+    @property
+    def full_name(self) -> str:
+        return f'{self.first_name} {self.last_name}'.strip()
+
+    @property
+    def ledger_id(self) -> str:
+        return self.record_ids[0]

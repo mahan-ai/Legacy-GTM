@@ -1,12 +1,303 @@
 # tools/finder — people finder
 
-Turns an ICP account (a Property Management company in Attio) into a ranked
-bench of people with verified work emails, and writes everyone found —
-emailed or not — to a hand-off CSV `tools/ingest` can pick up. Measured on
-50 held accounts before this tool existed: `context/process/02-find-people.md`,
-`context/research/people-finder-bakeoff-2026-09-10.md`.
+Finds the people at an ICP account (a Property Management company in
+Attio). Two paths live here:
 
-## The five stations
+- **`find`** (2026-10-05, the current path): find the target personas once
+  per account and hand them to `tools/ingest` to bank in Attio, without
+  emails. Process doc: `context/process/02-find-people.md`; build spec:
+  `context/process/15-process-upgrade-build.md` (contracts C1, C4, C7).
+- **`run`** (2026-09, kept for history and replays): the email-first finder,
+  roster -> rank -> convention -> finders -> verify. Documented below the
+  find path.
+
+`contact` (C4, `contact.py`, built by WP-B) is the third subcommand: emails
+for the planner's picks only.
+
+## Find people once per account (the find path)
+
+**Why.** Finding people and finding their contact data are separate steps
+with separate costs (decisions 2026-10-05). Email lookup is the per-person
+cost that scales with everyone found, and most people found are not
+sequenced in a given cycle. So `find` pays only for the names of the five
+personas we contact, banks them once, and never looks up an email.
+
+**What it does.** Four persona LinkedIn pulls plus the firm's own team
+pages -> persona label -> merge -> a people CSV and an accounts CSV for
+`tools/ingest` (C2). No email lookup of any kind, no Attio writes. Emails
+come later, only for planner picks, through `python3 -m tools.finder
+contact` (C4).
+
+### Commands
+
+```bash
+set -a && . ./.env && set +a
+python3 -m tools.finder find --accounts-file accounts.txt --label wk41      # up to 25 accounts
+python3 -m tools.finder find --account acme.com --label acme                # one account by domain
+python3 -m tools.finder find --accounts-file accounts.txt --label wk41 --cap-usd 10   # override usd_per_run (soft)
+python3 -m tools.finder find --accounts-file tools/finder/fixtures/find/accounts.txt --label fx \
+    --fixtures tools/finder/fixtures/find                                   # zero-network replay
+python3 -m tools.finder find --account acme.com --label acme --no-model    # LinkedIn + rules only (see gotchas)
+python3 -m tools.finder contact --picks tools/planner/runs/<date>-<label>-contact.json --label L   # C4, WP-B
+python3 -m tools.finder.persona --replay tools/finder/runs/2026-10-05-deep-linkedin.json \
+    tools/finder/runs/2026-10-05-deep-website.json \
+    --truth tools/finder/runs/2026-10-05-deep-merged.json                   # offline persona check, --cap-usd 1 by default
+python3 -m tools.finder.test_sources                                        # pulls, team pages, model seam
+python3 -m tools.finder.test_persona                                        # personas.json rules, model tail, replay
+python3 -m tools.finder.test_teampage                                       # website + extract stations over fixtures/find
+python3 -m tools.finder.test_find                                           # CLI, merge, C1 files, ledger
+```
+
+- **Accounts file.** `.txt` / `.tsv`: one account a line, a domain and/or an
+  Attio record id. `.csv`: a `company_domain` or `domain` column, optional
+  `record_id`. `.json`: the planner's `refill_accounts` (or `accounts`)
+  list. A line with no usable domain stops `account:no_domain`; it is never
+  dropped silently.
+- **Batches are 25 accounts, no more** (decisions 2026-09-15). A bigger
+  file is refused before any spend; split it.
+- **One label, one run.** If `runs/<date>-<label>-people.csv` already
+  exists, `find` refuses (exit 2) so the CSVs and their report stay a pair.
+- **Exit codes.** 0 clean; 1 a stage did not balance or the report could
+  not be written (the report is still written when it can be); 2 a usage
+  error caught before any spend.
+- `find` never writes anywhere but `tools/finder/runs/`. Attio is read
+  only (`resolve_by` per account, one batched `referencing` read of the
+  people already banked at the batch's accounts). Banking is
+  `tools/ingest`'s job over the two CSVs (C2).
+
+### The seven stations
+
+| # | Station | Module | Ledger unit | What happens |
+|---|---|---|---|---|
+| 1 | `account` | `accounts.py` | `acct:<domain>` | read the accounts file (`.txt` one account a line, `.csv` with a `company_domain` or `domain` column, or the planner's `.json` with `refill_accounts` / `accounts`) or `--account`; dedupe it; resolve each Attio company by domain and read the people Attio already holds there (`load_bank`, read only). A company with no LinkedIn page is still searched: its website can name people. If the banked-people read fails, every account stops `account:bank_read_failed` before any spend |
+| 2 | `linkedin` | `pulls.py` | `pull:<domain>:<E\|L\|O\|X>`, four per account | one Apify run per company per pull, filters from `config.json` `persona_pulls`, all launched at once (`max_concurrent` 50); each pull passes or stops once; its people become records, read from each profile's current position at the account (no current position -> `label:not_current` later); a profile two pulls return is one record |
+| 3 | `website` | `teampage.py` | `site:<domain>` | fetch the usual team paths on the final host; keep pages with people words; one Exa site search when none qualify; one cheap-model extraction call per account |
+| 4 | `extract` | `teampage.py` | `xr:<domain>:<i>`, one per extracted row | keep a row only when its name and title are written verbatim in the page text, and the title sits within 150 characters of the name with no other extracted name in between (a grid shifted by one is stopped `extract:title_not_near_name`) |
+| 5 | `label` | `persona.py` | `SourceRecord.ledger_id` | `personas.json` rules decide persona or exclusion; three kinds of row go to the cheap model: titles no rule reads, C-suite titles that need a company check (a bare "partner", "business owner", "operating / regional partner", extra words beyond the C-suite vocabulary), and LinkedIn rows whose current position is at another company. Rows the model leaves unanswered are asked once more; still unanswered, a check row stops `label:unchecked` and an unknown row `label:unclassified` (fail closed) |
+| 6 | `merge` | `merge.py` | `SourceRecord.ledger_id` | one person per LinkedIn profile; a team-page record joins the profile with the same `models.name_key`, else the one open profile `models.match_name_key` finds under another spelling (no-space key, or same last name + first initial and the same persona), flagged `merge:name_variant`; records without a profile group by name key. The identity record (the LinkedIn one when there is one) passes, the rest stop `merge:duplicate`. Two profiles with one name stay two people (flagged). Last, a URN (or blank) LinkedIn URL is swapped for the public slug URL Attio already holds for that person (exact or no-space name, one banked and one found person only), flagged `merge:linkedin_from_bank` |
+| 7 | `result` | `find.py` | `acct:<domain>` | an account with a failed source, or with rows the persona model did not answer, stops `result:source_failed`; the rest pass and are written to the accounts CSV |
+
+`models.py` (`SourceRecord`, `FoundPerson`, `name_key`,
+`split_full_name`, `linkedin_profile_url`), `model.py` (the cheap-model
+seam: `chat(system, user) -> (text, usd)`, with `FixtureModel` for tests)
+and `http.py`'s `urllib_get` (page fetch that never raises) are the shared
+spine of this path.
+
+### The closed vocabulary (`reasons.FIND_REASONS`, `reasons.FIND_FLAGS`)
+
+| Stage | Stop reasons | Flags (never affect balance) |
+|---|---|---|
+| `account` | `account:no_domain` · `account:not_in_attio` · `account:bank_read_failed` | `account:duplicate_in_file` · `account:record_id_mismatch` |
+| `linkedin` | `linkedin:no_company_linkedin` · `linkedin:budget_exceeded` · `linkedin:actor_failed` · `linkedin:empty` | `linkedin:capped` · `linkedin:duplicate_profile` |
+| `website` | `website:model_unavailable` · `website:exa_failed` · `website:budget_exceeded` · `website:no_team_page` · `website:model_error` · `website:no_people` | `website:redirected` · `website:fetch_errors` · `website:exa_used` · `website:truncated` |
+| `extract` | `extract:no_title` · `extract:name_not_on_page` · `extract:title_not_on_page` · `extract:title_not_near_name` · `extract:incomplete_name` · `extract:duplicate` | |
+| `label` | `label:no_name` · `label:no_title` · `label:not_current` · `label:title_noise` · `label:franchise_owner` · `label:board_or_advisor` · `label:different_company` · `label:side_business` · `label:not_target` · `label:unclassified` · `label:unchecked` | `label:model` · `label:model_disagreed` · `label:company_mismatch` |
+| `merge` | `merge:duplicate` | `merge:persona_conflict` · `merge:same_name_two_profiles` · `merge:name_variant` · `merge:linkedin_from_bank` |
+| `result` | `result:source_failed` | |
+
+A `linkedin:empty`, `linkedin:no_company_linkedin`, `website:no_team_page`
+or `website:no_people` is an answer, not a failure: the source looked and
+the firm has nobody there. Only a source that could not run
+(`linkedin:actor_failed`, `linkedin:budget_exceeded`,
+`website:model_unavailable`, `website:model_error`, `website:exa_failed`,
+`website:budget_exceeded`) makes the account `result:source_failed`
+(`find._FAILED_PULL`, `find._FAILED_SITE`), and so does any row the persona
+model had to read but did not answer (`label:unchecked`,
+`label:unclassified`; `persona.label_records` counts them per domain): the
+account is searched again rather than banked without its owners checked.
+
+### Outputs (contract C1, exactly)
+
+- `tools/finder/runs/<date>-<label>-people.csv`, columns exactly
+  `first_name,last_name,full_name,job_title,linkedin,company_domain,company_name,persona,target_level,role_type,found_via,source_list`.
+  One row per person after dedupe. `linkedin` may be blank (team-page-only
+  people). No email columns.
+  - `persona`: one of the five persona names in `personas.json`.
+  - `target_level`: the persona's level (C-suite L4, heads L3, leasing
+    manager L2, leasing agent L1).
+  - `role_type`: Attio's existing options. C-suite is `Executive / Owner`
+    unless the title names a department (`department_role_types`: a CFO is
+    `Finance`, a COO `Operations`, a CMO `Sales & BD`); heads and leasing
+    staff are `Operations` or `Leasing`.
+  - `found_via`: `linkedin`, `website` or `linkedin, website`.
+  - `source_list`: `finder-persona-<date>`.
+- `tools/finder/runs/<date>-<label>-accounts.csv`, columns
+  `record_id,company_domain,people_found`: every account searched,
+  including accounts with zero people. An account whose source failed is
+  left out, so `people_found_at` is not stamped and it is searched again.
+- `tools/finder/runs/<date>-<label>.json`: the ledgered run report, written
+  even when a stage does not balance (the CLI then exits 1). Beyond the
+  ledger it carries spend by vendor and per account, persona and
+  `found_via` counts, model use, and `incomplete_accounts` (the accounts
+  left out of the accounts CSV, with the failed source).
+- People are ordered by account (input order), then persona table order,
+  then the persona's title priority, so the CSV reads best-first.
+
+### `personas.json`: the strategy, as data
+
+- **Five personas** (C-suite L4, Head of leasing L3, Head of operations L3,
+  Leasing manager L2, Leasing agent L1), each with `include` title rules,
+  `role_type`, and a `priority` list (best first inside the persona).
+- **Seven exclusions**: `franchise_owner`, `different_company`,
+  `side_business`, `board_or_advisor`, `title_noise`, `not_current`,
+  `not_target`. `different_company` and `side_business` need the profile's
+  company, so only the model decides them.
+- **Who counts as a persona is an edit, not code.** Add or change a title
+  rule, an exclusion pattern or a priority fragment, and `find`, the
+  planner and the backfill all follow.
+- **The persona set itself is code.** The five persona names, the seven
+  exclusion reasons and `model_labels` are a cross-package contract
+  (C1-C7): `load_personas` refuses a file whose names differ from the
+  constants in `persona.py`. Adding, renaming or dropping a persona also
+  needs `reasons.py`, `tools/ingest` (`normalize.PERSONAS`),
+  `tools/planner` (`models.PERSONAS`) and the Attio `persona` options.
+- **Priority lists are plain lowercase fragments, never regexes.** The
+  planner ranks through `persona.title_priority` (C6), which tests
+  `fragment in title.casefold()`; plain fragments mean any other reader of
+  the file with a substring test ranks a title the same way (on 10-05 a
+  planner draft did exactly that against regex entries and matched
+  nothing; `test_priority_is_the_planners_test`). Every fragment is its own rank: "owner" ranks before "founder" before
+  "ceo". A fragment can sit inside a longer word, so short acronyms that
+  live inside common words ("cto" in "director") are left out.
+- **The pure functions the planner reads** (no network, no model):
+  - `persona.persona_for_title(job_title) -> (persona | None, reason)` (C7).
+    Reasons: `rule`, `needs_company_check` (persona set, but `find` asks
+    the model), `no_title`, `not_current`, `title_noise`, `franchise_owner`,
+    `board_or_advisor`, `not_target`, `unknown`. The planner labels people
+    banked before this build with it.
+  - `persona.title_priority(persona, job_title) -> int`: the index of the
+    first `priority` fragment the lowercased title contains (lower is
+    better), the best-first order inside a persona (C6).
+  - `persona.level_for(persona)` and `persona.role_type_for(persona,
+    job_title)`.
+- **Rule order is the logic** (see `persona_for_title`'s docstring):
+  not-current, title noise and franchise owners ("franchis", "independent
+  business owner") first; then C-suite, first matching include wins (which
+  beats board words: "Chairman & Co-Founder" is C-suite); then board and
+  advisors; then Head of leasing; then other department heads are cut
+  before Head of operations; then leasing staff; then not-target titles.
+  A title with a C-suite token (`model_tail_tokens`: chief, the C-level
+  acronyms, broker) is never stopped by the two not-target lists: it is
+  `unknown` and the model reads it.
+- **Rules first, model for the tail, fail closed.** The model sees only
+  the rows in station 5's three kinds and may only answer one of
+  `model_labels`. Rows it does not answer are re-sent once. With no answer
+  (`--no-model`, no key, over budget, an error, a row left out), an unknown
+  title stops `label:unclassified` and a company-check row stops
+  `label:unchecked`: a rule guess on a "Business Owner" or an "Owner,
+  Other Co" is exactly what the check exists to overrule.
+- **The priority order is a first draft.** `notes.priority` in the file
+  says so; Luka confirms it (open issue in `02-find-people.md`).
+
+### Cost model
+
+| Spend | Unit | Measured / estimated |
+|---|---|---|
+| LinkedIn persona pulls | Short mode ~$0.004 a profile + ~$0.01 a run, four runs an account | **~$0.14 an account**, measured 2026-10-05 |
+| Exa site search | ~$0.01, only when no usual page names people | estimate |
+| Team-page extraction | one cheap-model call an account | about a cent an account |
+| Persona model tail | per title the rules cannot decide | fractions of a cent per title |
+
+The budget gate prices each pull from `persona_pulls.expected_profiles`
+(the 10-05 per-account means, rounded up) before launching it, then
+charges the real `usageTotalUsd` (or the item-count floor, whichever is
+larger). A pull that returns more people than expected still completes, so
+`--cap-usd` is a soft cap.
+
+### Gotchas (find path)
+
+- **`companyBatchMode` is snake_case `one_by_one`** (2026-10-05), not
+  camelCase. Copy the value from `config.json`, never retype it.
+- **The actor needs top-level `maxItems` besides `maxItemsPerCompany`.**
+  It honours only one of them per batch mode, so both are set (50).
+- **X excludes seniority 310/320** so it never pays twice for E's people.
+  X still matches "Vice President" titles on purpose: excluding them saved
+  126 profiles but lost 5 of 63 executives on 10-05.
+- **Short mode returns URN profile URLs (`/in/ACwAA...`), not public
+  slugs** (360 of 571 on 10-05). A URN never equals the slug URL a person
+  banked by the old run path carries, so ingest's LinkedIn match would
+  miss and the name match refuses two different URLs. `find` therefore
+  reads the people Attio holds at each account and swaps a URN for the
+  banked slug on an exact or no-space name (`merge:linkedin_from_bank`).
+  Measured on the 10-05 URN records against Attio (read only): 101 had a
+  banked namesake with a slug, 93 were swapped; the other 8 were two
+  profiles with one name at one account, left as they are. A person not
+  yet banked keeps the URN URL, which is the dedupe key and what the next
+  find matches on. Paying to resolve every URN is not part of `find`.
+- **One person, two spellings.** "Tom Whyte" on the team page and "Thomas
+  Whyte" on LinkedIn were two people on 10-05 (10 such pairs on the 25
+  accounts). Merge joins them by `models.match_name_key`; the first-initial
+  tier also needs the same persona, so "Jane Smith, Leasing Agent" never
+  joins "John Smith, Owner".
+- **A franchise word is not proof.** "Business Owner", "Operating Partner"
+  and "Regional Partner" are company checks, not hard stops: at a small
+  independent firm "Business Owner" is the owner's own title. Only
+  "franchis..." and "Independent Business Owner" stop on the title alone.
+- **Firms redirect to another domain** (renewinginc.com ->
+  whereumatter.com). The team paths are fetched on the final host after
+  the homepage redirect, never on the input domain.
+- **The model may only copy names and titles found verbatim in the page
+  text.** Anything else stops at `extract` (`name_not_on_page`,
+  `title_not_on_page`). A model that "helpfully" completes a title is the
+  failure this guards against. The title must also sit next to its name
+  (`title_not_near_name`); not caught: a page that prints each title
+  before its name, shifted the other way.
+- **Heads of property management are not a persona** (Luka, 2026-10-05).
+  "Director of Property Management" is `label:not_target`, like every other
+  department head except leasing and general operations.
+- **Managing Director is `not_target`.** It looks like an executive title,
+  but on 10-05 it was a senior title outside the persona list.
+- **Executives are kept whatever their department.** CFO, CMO,
+  Broker/Owner and Designated Broker used to be dropped by the old
+  function map in `rank.py`; in `find`, any C-suite title is C-suite, and
+  the department only sets `role_type`.
+- **`--no-model` marks every account incomplete.** Team pages cannot be
+  read without the model, so the website stage stops
+  `website:model_unavailable`, every account is `result:source_failed`,
+  and the accounts CSV is empty: the people CSV is still written, but no
+  account gets `people_found_at`. Use it to look, not to bank.
+- **The model seam is `model.py`, not `llm.classify_titles`.** The finder
+  needs a plain `chat(system, user)` that reports OpenRouter's
+  `usage.cost`; `model.py` reuses `tools/ingest/llm.py`'s endpoint,
+  `model_name()` and `available()`, so `OPENROUTER_MODEL` swaps the model
+  for both tools.
+- **Workers only call vendors.** Pulls, page fetches and extraction run in
+  thread pools; every ledger write and budget charge happens in the main
+  thread in input order, so a report is the same whatever order the runs
+  finished in.
+
+### Fixtures (find path)
+
+`--fixtures DIR` replaces every outside service with a file in DIR
+(`find_fixtures.py`): `accounts.json` (Attio-shaped companies, read by
+`resolve_by`), `people.json` (Attio-shaped banked people, read by
+`referencing`; optional), `linkedin.json` (`{company_url: {pull_key: run}}`),
+`pages.json` (`{url: {status, url, html}}`, keyed by final URL so a
+redirect is one entry), `exa.json` (`{domain: {status, body}}`) and
+`model.json` (`{extract: {domain: [rows]}, labels: {title: label}}`).
+Anything missing answers as the real service does when there is nothing
+there: an empty pull, a 404, no Exa results. `fixtures/persona_replay/`
+holds small synthetic files in the shape of the 10-05 deep files
+(`runs/2026-10-05-deep-{linkedin,website,merged}.json`), for
+`test_persona`'s replay test. `fixtures/persona_replay/spec/` is the shape the build fixed:
+four truth executives (LinkedIn only, website only, both, and an "Owner,
+X Co" the model decides), one C-only executive left out of truth, and
+three non-truth rows; `test_replay_spec_fixture` asserts its recall and
+precision as exact fractions.
+
+## The run path (2026-09): stays for history and replays
+
+`python3 -m tools.finder run` is the email-first finder this package
+started as: it turns an ICP account into a ranked bench of people with
+verified work emails, and writes everyone found, emailed or not, to a
+hand-off CSV `tools/ingest` can pick up. Measured on 50 held accounts before
+it existed: `context/process/02-find-people.md` (history section),
+`context/research/people-finder-bakeoff-2026-09-10.md`. It is no longer the
+loop's path (contact data only for picks, decisions 2026-10-05); it stays
+working so old runs can be replayed and compared. Its finder waterfall and
+verifier are reused by `contact` (C4).
+
+### The five stations
 
 | # | Station | Module | Ledger unit | What happens |
 |---|---|---|---|---|
@@ -33,7 +324,7 @@ Spine (this unit, U1) that every station above imports and none redefines:
 | `apify.py` / `http.py` | the injectable network seams — async run→poll→dataset for Apify, a `Transport` callable for the three HTTP finder vendors — so every station and every test can swap in a fake |
 | `run.py` / `__main__.py` | orchestration: wires the five stations to one `Ledger`, writes the CSV and the run report |
 
-## Commands
+### Commands
 
 ```bash
 set -a && . ./.env && set +a
@@ -62,7 +353,7 @@ a deterministic, network-free fake seeded from `DIR/accounts_25.json` — the
 individual per-station fixture recordings under `fixtures/*.json` (those
 belong to each station's own unit test); it only needs `accounts_25.json`.
 
-## The reason vocabulary
+### The reason vocabulary
 
 The one non-obvious rule, from `reasons.py`'s own docstring: **a stop at
 `convention` or `finders` means "no email from this rung," not "done" — the
@@ -86,7 +377,7 @@ Flags (never affect `balance()`): `roster:duplicate_profile`, `roster:capped`,
 `verify:catch_all_unknown` (the domain's control was inconclusive; the
 person keeps vulnv's own verdict — a note, never a downgrade).
 
-## The two rank caps, and why they are not the dispatch rule
+### The two rank caps, and why they are not the dispatch rule
 
 `rank` keeps a bench; `dispatch` picks one person per slice. They are
 different jobs and they used to be the same code.
@@ -128,7 +419,7 @@ account, 6 in parallel —
 **$0.020 per emailable contact** ($0.025 per Verified). Every stage balanced
 on every account.
 
-## The model tail on unclassified titles
+### The model tail on unclassified titles
 
 `rank.classify_tail` sends the titles the `enrich.py` lookup tables could
 not classify — and only those — to **`tools/ingest/llm.py`'s
@@ -159,7 +450,7 @@ Four rules, all of them load-bearing:
 `--no-llm` disables the whole tail and restores the pre-2026-09-15
 behaviour exactly.
 
-## Gotchas
+### Gotchas
 
 - **The model tail answers a SENIORITY, not a band.** `llm.classify_titles`
   returns `Classification(seniority, role_type)` — there is no
@@ -260,7 +551,7 @@ behaviour exactly.
   `tools/ingest/CLAUDE.md`) — `Account.linkedin` is never canonicalised to a
   bare host, or the roster actor's company lookup silently misses.
 
-## Fixtures
+### Fixtures
 
 `fixtures/*.json` are recorded vendor responses, one row per stop reason,
 used by each station's own test file (`test_roster_rank.py`,

@@ -26,6 +26,18 @@ The two candidate caps, `per_slice_candidates` and
 rule: one active person per slice is enforced later, at fill time, where
 the lane is actually known (`tools/planner/fill.py`). See rank.py's
 docstring for why they were raised on 2026-09-15.
+
+The find path (2026-10-05) adds three blocks and five unit costs, never
+changing a key above. `persona_pulls` is byte-for-byte the `recommended`
+block of `runs/2026-10-05-persona-filter-runs.json`; `expected_profiles` are
+that day's measured per-account means (5.3/10.9/1.6/6.5) rounded up.
+`team_pages` lists the usual paths and the people words a page must hold.
+The new unit costs are estimates for the budget GATE only: `persona_profile`
+is Short mode's $4 per 1k, `persona_pull_run` a per-run start fee,
+`exa_search` one Exa search with contents, `llm_extract` one extraction
+call per account, `llm_persona` one title sent to the model tail. Real
+spend is charged when the vendor reports it (Apify `usageTotalUsd`, Exa
+`costDollars.total`, OpenRouter `usage.cost`).
 """
 from __future__ import annotations
 
@@ -57,7 +69,51 @@ DEFAULT: dict = {
         'prospeo_find': 0.0166,
         'anymailfinder_find': 0.0725,
         'llm_classify': 0.000025,
+        'persona_profile': 0.004,
+        'persona_pull_run': 0.01,
+        'exa_search': 0.01,
+        'llm_extract': 0.003,
+        'llm_persona': 0.00005,
     },
+    'persona_pulls': {
+        'actor': 'harvestapi~linkedin-company-employees',
+        'common': {
+            'companyBatchMode': 'one_by_one',
+            'profileScraperMode': 'Short ($4 per 1k)',
+            'maxItems': 50,
+            'maxItemsPerCompany': 50,
+        },
+        'pulls': {
+            'E': {'seniorityLevelIds': ['310', '320']},
+            'L': {'jobTitles': ['Leasing']},
+            'O': {'seniorityLevelIds': ['300', '220'], 'jobTitles': ['Operations']},
+            'X': {
+                'jobTitles': ['Owner', 'Co-Owner', 'President', 'CEO', 'Chief Executive Officer',
+                              'COO', 'Chief Operating Officer', 'CFO', 'Chief Financial Officer',
+                              'Chief', 'Founder', 'Co-Founder', 'Designated Broker',
+                              'Managing Broker', 'Broker/Owner', 'Broker of Record',
+                              'Managing Partner', 'Partner', 'Managing Member', 'Principal'],
+                'excludeSeniorityLevelIds': ['310', '320'],
+                'maxItemsPerCompany': 50,
+            },
+        },
+        'expected_profiles': {'E': 6, 'L': 11, 'O': 2, 'X': 7},
+        'max_concurrent': 50,
+        'timeout_s': 900,
+    },
+    'team_pages': {
+        'paths': ['/about', '/team', '/our-team', '/leadership', '/about-us', '/who-we-are',
+                  '/company'],
+        'keywords': ['president', 'ceo', 'chief', 'founder', 'owner', 'principal', 'partner',
+                     'director', 'vice president', 'vp', 'head of', 'leasing', 'operations',
+                     'manager', 'broker'],
+        'max_chars': 30000,
+        'fetch_timeout_s': 20,
+        'max_concurrent': 10,
+        'exa_num_results': 3,
+        'exa_max_chars': 15000,
+    },
+    'persona_model': {'batch': 40},
 }
 
 _HERE = os.path.dirname(os.path.abspath(__file__))

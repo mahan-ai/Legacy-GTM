@@ -1,0 +1,318 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-05-wpa-fixture",
+ "label": "wpa-fixture",
+ "started": "2026-10-05T14:24:14Z",
+ "ended": "2026-10-05T14:24:14Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "pull:alpha-pm.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "extract",
+   "arrived": 10,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "xr:alpha-pm.com:2",
+     "reason": "extract:name_not_on_page",
+     "detail": "Ghost Person / COO"
+    },
+    {
+     "id": "xr:alpha-pm.com:3",
+     "reason": "extract:title_not_on_page",
+     "detail": "Carl Cash / Chief Strategy Officer"
+    },
+    {
+     "id": "xr:alpha-pm.com:4",
+     "reason": "extract:incomplete_name",
+     "detail": "Daniel / Co-founder"
+    },
+    {
+     "id": "xr:alpha-pm.com:5",
+     "reason": "extract:duplicate",
+     "detail": "Ann Able / CEO"
+    },
+    {
+     "id": "xr:alpha-pm.com:6",
+     "reason": "extract:no_title",
+     "detail": "Pat Blank / "
+    },
+    {
+     "id": "xr:alpha-pm.com:7",
+     "reason": "extract:name_not_on_page",
+     "detail": "Fake Person / CEO"
+    },
+    {
+     "id": "xr:alpha-pm.com:8",
+     "reason": "extract:title_not_near_name",
+     "detail": "Wendy Web / Chief Financial Officer"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 30,
+   "passed": 17,
+   "stopped": [
+    {
+     "id": "li:alpha-pm.com:ACwAAFX0003",
+     "reason": "label:title_noise",
+     "detail": "Talent Acquisition Partner"
+    },
+    {
+     "id": "li:alpha-pm.com:ACwAAFX0004",
+     "reason": "label:board_or_advisor",
+     "detail": "Board Member"
+    },
+    {
+     "id": "li:alpha-pm.com:ACwAAFX0015",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:alpha-pm.com:ACwAAFX0016",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:alpha-pm.com:ACwAAFX0022",
+     "reason": "label:not_target",
+     "detail": "Director of Property Management"
+    },
+    {
+     "id": "li:alpha-pm.com:ACwAAFX0030",
+     "reason": "label:franchise_owner",
+     "detail": "Franchise Owner"
+    },
+    {
+     "id": "li:alpha-pm.com:ACwAAFX0031",
+     "reason": "label:franchise_owner",
+     "detail": "model"
+    },
+    {
+     "id": "li:alpha-pm.com:ACwAAFX0034",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:alpha-pm.com:ACwAAFX0035",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:alpha-pm.com:ACwAAFX0038",
+     "reason": "label:not_current",
+     "detail": "Former CEO"
+    },
+    {
+     "id": "li:alpha-pm.com:ACwAAFX0039",
+     "reason": "label:not_current",
+     "detail": "no current position"
+    },
+    {
+     "id": "li:alpha-pm.com:ACwAAFX0040",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:alpha-pm.com:ACwAAFX0041",
+     "reason": "label:no_name",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:alpha-pm.com:ACwAAFX0014",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:alpha-pm.com:ACwAAFX0036",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:alpha-pm.com:ACwAAFX0037",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:alpha-pm.com:ACwAAFX0040",
+     "reason": "label:company_mismatch",
+     "detail": "Other Realty LLC"
+    }
+   ],
+   "seconds": 0.002
+  },
+  {
+   "name": "merge",
+   "arrived": 17,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "web:alpha-pm.com:ann-able",
+     "reason": "merge:duplicate",
+     "detail": "li:alpha-pm.com:ACwAAFX0001"
+    },
+    {
+     "id": "web:alpha-pm.com:thomas-team",
+     "reason": "merge:duplicate",
+     "detail": "li:alpha-pm.com:ACwAAFX0012"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:alpha-pm.com:ACwAAFX0012",
+     "reason": "merge:name_variant",
+     "detail": "Thomas Team (web:alpha-pm.com:thomas-team)"
+    },
+    {
+     "id": "li:alpha-pm.com:ACwAAFX0002",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAFX0002 -> https://www.linkedin.com/in/carl-cash-cfo"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.152,
+  "exa_usd": 0.0,
+  "llm_usd": 0.002,
+  "total_usd": 0.154,
+  "accounts_searched": 1,
+  "people": 15,
+  "usd_per_account": 0.154,
+  "usd_per_person": 0.0103
+ },
+ "timings": {
+  "total_seconds": 0.004,
+  "by_stage": {
+   "account": 0.0,
+   "linkedin": 0.001,
+   "website": 0.001,
+   "extract": 0.0,
+   "label": 0.002,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-05-wpa-fixture-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-05-wpa-fixture-accounts.csv",
+  "source_list": "finder-persona-2026-10-05",
+  "budget": {
+   "cap_usd": 30,
+   "spent_usd": 0.154,
+   "by_kind": {
+    "persona_profile": 0.152,
+    "llm_extract": 0.001,
+    "llm_persona": 0.001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.001,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "alpha-pm.com",
+    "record_id": "11111111-aaaa-4aaa-8aaa-000000000001",
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 5
+     },
+     "L": {
+      "status": "passed",
+      "people": 7
+     },
+     "O": {
+      "status": "passed",
+      "people": 3
+     },
+     "X": {
+      "status": "passed",
+      "people": 13
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://alpha-pm.com/team"
+    ],
+    "people_found": 15,
+    "by_persona": {
+     "C-suite": 8,
+     "Head of leasing": 1,
+     "Head of operations": 2,
+     "Leasing manager": 2,
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "persona_counts": {
+   "C-suite": 8,
+   "Head of leasing": 1,
+   "Head of operations": 2,
+   "Leasing manager": 2,
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin": 12,
+   "linkedin, website": 2,
+   "website": 1
+  },
+  "incomplete_accounts": []
+ }
+}

@@ -222,3 +222,161 @@ FLAGS: dict[str, frozenset[str]] = {
         'verify:catch_all_unknown',
     }),
 }
+
+
+# ------------------------------------------------- the find path (WP-A, 2026-10-05)
+#
+# `python3 -m tools.finder find` (contract C1 in
+# context/process/15-process-upgrade-build.md) is a separate run with its own
+# stages; the five-station vocabulary above stays as it is for the old run
+# path. Ledger units: account `acct:<domain>`, pull `pull:<domain>:<E|L|O|X>`,
+# site `site:<domain>`, extracted row `xr:<domain>:<i>`, person
+# `SourceRecord.ledger_id`.
+
+FIND_STAGES = ('account', 'linkedin', 'website', 'extract', 'label', 'merge', 'result')
+
+FIND_REASONS: dict[str, frozenset[str]] = {
+    'account': frozenset({
+        # the file line or --account value has no usable domain.
+        'account:no_domain',
+        # no Attio company carries that domain.
+        'account:not_in_attio',
+        # the read of the people Attio already holds at the batch's accounts
+        # failed; without it Short-mode URN rows cannot be matched to the
+        # banked people, so nothing is searched (before any spend).
+        'account:bank_read_failed',
+    }),
+    'linkedin': frozenset({
+        # the Attio company has no LinkedIn page, so no pull can run.
+        'linkedin:no_company_linkedin',
+        # the pull's expected cost would push the run past its soft cap.
+        'linkedin:budget_exceeded',
+        # the Apify run ended != SUCCEEDED, raised, or APIFY_TOKEN is unset;
+        # detail carries status + error.
+        'linkedin:actor_failed',
+        # the run succeeded and returned nobody for this persona filter.
+        'linkedin:empty',
+    }),
+    'website': frozenset({
+        # no OPENROUTER_API_KEY or --no-model; checked before any fetch or
+        # Exa spend, because pages nobody can read are not worth paying for.
+        'website:model_unavailable',
+        # no usual page had people words and the Exa fallback could not run
+        # (no key, credits, error); detail says which.
+        'website:exa_failed',
+        # the Exa search or the extraction call was refused by the budget gate.
+        'website:budget_exceeded',
+        # neither a fetched page nor an Exa result had people words.
+        'website:no_team_page',
+        # the extraction call failed or its reply was not {"people": [...]}.
+        'website:model_error',
+        # the model read the pages and returned an empty list.
+        'website:no_people',
+    }),
+    'extract': frozenset({
+        # the model returned a person with no title.
+        'extract:no_title',
+        # the name is not written in the page text (invented, or script text).
+        'extract:name_not_on_page',
+        # the title is not written in the page text (completed or guessed).
+        'extract:title_not_on_page',
+        # name and title are both on the page, but the title is not next to
+        # the name: the model paired a real name with someone else's title.
+        'extract:title_not_near_name',
+        # the name does not split into a first and a last name.
+        'extract:incomplete_name',
+        # the same person (name_key) was already extracted at this account.
+        'extract:duplicate',
+    }),
+    'label': frozenset({
+        # blank first or last name.
+        'label:no_name',
+        # no job title to label.
+        'label:no_title',
+        # no current position, or a title saying former / retired.
+        'label:not_current',
+        # a title that only looks senior (Talent Acquisition Partner, ...).
+        'label:title_noise',
+        # owner of a separate franchise location, not the firm.
+        'label:franchise_owner',
+        # board member, chair or advisor.
+        'label:board_or_advisor',
+        # the model says the title belongs to another company.
+        'label:different_company',
+        # the model says the title is the person's side business.
+        'label:side_business',
+        # a real title, but none of the five personas.
+        'label:not_target',
+        # rules said unknown and the model gave no usable answer.
+        'label:unclassified',
+        # a company-check row (bare partner, business owner, extra words, a
+        # LinkedIn position at another company) the model did not answer;
+        # never banked on the rule's guess, the account is searched again.
+        'label:unchecked',
+    }),
+    'merge': frozenset({
+        # the same person already came from another record; detail = the
+        # primary record id it merged into.
+        'merge:duplicate',
+    }),
+    'result': frozenset({
+        # a pull failed or was refused by the budget, the website step hit
+        # budget/model/Exa failure, or the persona model left rows unanswered
+        # (label:unchecked / label:unclassified); the account stays out of the
+        # accounts CSV so people_found_at is not stamped and it is searched
+        # again.
+        'result:source_failed',
+    }),
+}
+
+FIND_FLAGS: dict[str, frozenset[str]] = {
+    'account': frozenset({
+        # the same domain appears more than once in the accounts input; it
+        # arrives once.
+        'account:duplicate_in_file',
+        # the input's record_id differs from the Attio record found by domain.
+        'account:record_id_mismatch',
+    }),
+    'linkedin': frozenset({
+        # items reached the input's maxItemsPerCompany; there may be more.
+        'linkedin:capped',
+        # profiles already returned by an earlier pull at the same account;
+        # detail carries the count.
+        'linkedin:duplicate_profile',
+    }),
+    'website': frozenset({
+        # the homepage redirected to another host; detail = the final host.
+        'website:redirected',
+        # some fetches got no answer, were blocked or hit a server error;
+        # detail = the count.
+        'website:fetch_errors',
+        # no usual page had people words and the Exa fallback was used.
+        'website:exa_used',
+        # the page text was cut at team_pages.max_chars before extraction.
+        'website:truncated',
+    }),
+    'extract': frozenset(),
+    'label': frozenset({
+        # the model decided or confirmed this persona.
+        'label:model',
+        # the model named a different persona on a company-check row; the
+        # rule persona is kept.
+        'label:model_disagreed',
+        # the LinkedIn current position is another company; sent to the model.
+        'label:company_mismatch',
+    }),
+    'merge': frozenset({
+        # the merged records carried different personas.
+        'merge:persona_conflict',
+        # one name at one account came with two different LinkedIn profiles;
+        # kept as two people.
+        'merge:same_name_two_profiles',
+        # a team-page record joined this profile under another spelling of
+        # the name (Tom / Thomas); detail = the website name and record id.
+        'merge:name_variant',
+        # the URN (or blank) LinkedIn URL was replaced by the public slug
+        # URL Attio already holds for this person; detail = old -> new.
+        'merge:linkedin_from_bank',
+    }),
+    'result': frozenset(),
+}
