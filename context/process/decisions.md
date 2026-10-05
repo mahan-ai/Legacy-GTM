@@ -447,3 +447,11 @@ Luka reproduced three gaps offline against `tools/linkedin/convex/send.ts` (arou
 
 - **COO is C-suite** (already so). **VP / SVP / Director / Head of Operations and their variants are the head-of-department persona (L3)**, alongside the head of leasing, because operations at these firms covers property management, field operations and leasing. Read as: VP, Director or Head of Operations (general operations titles only, regional variants included), plus heads of leasing. Heads of property management are NOT included (Luka, same day). Not included: heads of other departments (finance, accounting, development, acquisitions, construction, HR, legal, marketing, technology), L2 operations or property managers, maintenance.
 - **Consequence not yet applied:** the two L3 campaign rows (slow-listing sales, podcast) carry Department "Leasing", so the planner routes only leasing heads to them; operations heads need those rows to accept Operations too (tab value and planner support for more than one department per row).
+
+### 2026-10-05 · Process upgrade build: Luka's answers (go)
+
+- **One person per level per account per cycle.** When the account can be swept again (7-day reply window + 14-day cooldown), the next-best not-yet-contacted person at each level is sequenced. People are found once per account and banked in Attio; a later cycle only pays for the picked people's contact data.
+- **Daily total per channel** is the month tab's `Total` (email) and `LinkedIn total` rows; the Share % column splits it by persona.
+- **Approved:** create-only Attio fields for the build (person `persona`, person `found_via`, company `people_found_at`), a proof run on a fresh 25 accounts (people written to Attio without emails, emails only for picks, dispatch dry), about $7 of vendor spend.
+- **Deferred:** public-records sources (BBB, state licenses).
+- **Build:** dynamic workflows, Opus 5.5 for every agent in the swarm.
