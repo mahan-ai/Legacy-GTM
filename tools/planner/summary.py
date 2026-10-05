@@ -264,13 +264,33 @@ def _level_rank(level) -> int:
     return int(m.group(1)) if m else 0
 
 
-def _pick_key(pick: dict, shares: dict) -> str:
-    if pick.get('campaign_name'):
-        return pick['campaign_name']
-    ids = pick.get('campaign_ids') or []
+_WHATIF_ID = re.compile(r'whatif-row-(\d+)')
+
+
+def _pick_ids(pick: dict) -> list[str]:
+    """The pick's campaign ids: C3's `campaign_ids` (a one-item list), else
+    the older single `campaign_id`; both shapes occur in plan files."""
+    ids = pick.get('campaign_ids')
+    if ids is None or ids == []:
+        ids = pick.get('campaign_id') or []
     if isinstance(ids, str):
         ids = [ids]
-    ids = [str(i).strip() for i in ids if str(i or '').strip()]
+    return [str(i).strip() for i in ids if str(i or '').strip()]
+
+
+def _pick_key(pick: dict, shares: dict) -> str:
+    """The Campaigns-tab row a pick went to: its name, else its sheet row
+    (`campaign_row`, or the row in a what-if placeholder id
+    `whatif-row-<n>`), else its campaign id."""
+    if pick.get('campaign_name'):
+        return pick['campaign_name']
+    ids = _pick_ids(pick)
+    rows = [pick.get('campaign_row')]
+    rows += [m.group(1) for m in (_WHATIF_ID.fullmatch(i) for i in ids) if m]
+    for n in rows:
+        row = shares.get(f'row:{n}') if n not in (None, '') else None
+        if row:
+            return row['name']
     if not ids:
         return NO_CAMPAIGN
     row = shares.get(ids[0])
@@ -313,8 +333,9 @@ def picks_by_campaign(picks_docs: list[dict], shares: dict) -> tuple[list[dict],
 
 
 def read_shares(client, provider: str | None = None) -> dict:
-    """The Campaigns tab's `Share %` per Live/Planning row, indexed by name
-    AND by campaign id (a pick names one or the other). Headers are found by
+    """The Campaigns tab's `Share %` per Live/Planning row, indexed by name,
+    by campaign id and by sheet row (`row:<n>`, a pick's `campaign_row`; a
+    what-if pick on a Planning row has only that). Headers are found by
     name; a missing name or Status raises `SheetError` and the caller carries
     on without shares. `Share %` is optional, as in C5: a tab from before it
     existed still lists its rows, each share reading None (`share n/a`)."""
@@ -331,7 +352,8 @@ def read_shares(client, provider: str | None = None) -> dict:
     if missing:
         raise SheetError(f'Campaigns tab header is missing: {missing}')
     out: dict = {}
-    for raw in rows[1:]:
+    # Sheet row n is rows[n - 1]: the range starts at A1 with the header.
+    for sheet_row, raw in enumerate(rows[1:], start=2):
         def cell(field: str) -> str:
             i = col.get(field)
             return str(raw[i] or '').strip() if i is not None and i < len(raw) else ''
@@ -345,6 +367,7 @@ def read_shares(client, provider: str | None = None) -> dict:
                'level': cell('level').upper(), 'channel': cell('channel') or 'Email',
                'email_id': cell('email_id'), 'linkedin_id': cell('linkedin_id')}
         out[name] = row
+        out[f'row:{sheet_row}'] = row
         for cid in (row['email_id'], row['linkedin_id']):
             if cid:
                 out[cid] = row

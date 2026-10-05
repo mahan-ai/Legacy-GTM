@@ -550,7 +550,33 @@ def test_metrics() -> None:
         ['Row A', 'live', ' 25 % ', 'l4', '', 'id-a', '']]}))
     check('read_shares: header match + parse', {k: (v['name'], v['status'], v['share'], v['level'])
                                                  for k, v in shares.items()},
-          {'Row A': ('Row A', 'Live', 25, 'L4'), 'id-a': ('Row A', 'Live', 25, 'L4')})
+          {'Row A': ('Row A', 'Live', 25, 'L4'), 'id-a': ('Row A', 'Live', 25, 'L4'),
+           'row:2': ('Row A', 'Live', 25, 'L4')})
+
+
+def test_pick_shapes() -> None:
+    """C3 writes `campaign_ids` (one-item list); older plans wrote a single
+    `campaign_id`; a what-if pick on a Planning row carries the placeholder
+    `whatif-row-<n>` and its `campaign_row`. All land on the right sheet row."""
+    with sending_provider():
+        shares = sm.read_shares(FixtureSheet({CAMPAIGNS_RANGE: T1_SHEET}))
+    check('pick: campaign_ids list', sm._pick_key({'campaign_ids': ['c-sales-l4']}, shares), SALES_L4)
+    check('pick: old campaign_id', sm._pick_key({'campaign_id': 'c-pod-l4'}, shares), POD_L4)
+    check('pick: empty list falls back to campaign_id',
+          sm._pick_key({'campaign_ids': [], 'campaign_id': 'c-sales-l2'}, shares), SALES_L2)
+    check('pick: what-if placeholder id -> its row',
+          sm._pick_key({'campaign_ids': ['whatif-row-4']}, shares), MENTOR_L4)
+    check('pick: campaign_row wins', sm._pick_key({'campaign_row': 7, 'campaign_ids': []}, shares),
+          CONTENT_L2)
+    check('pick: archived row is not a share row',
+          sm._pick_key({'campaign_row': 8, 'campaign_ids': ['c-old']}, shares), 'c-old')
+    check('pick: nothing', sm._pick_key({'campaign_ids': []}, shares), sm.NO_CAMPAIGN)
+    rows, still = sm.picks_by_campaign([{'picks': [
+        {'level': 'L4', 'campaign_id': 'c-sales-l4', 'needs_contact': True},
+        {'level': 'L4', 'campaign_ids': ['whatif-row-4'], 'campaign_row': 4}]}], shares)
+    by = {r['name']: r['picks'] for r in rows}
+    check('picks_by_campaign: both shapes counted on their rows',
+          (by[SALES_L4], by[MENTOR_L4], still, sm.NO_CAMPAIGN in by), (1, 1, 1, False))
 
 
 # ------------------------------------------------------------------- t1 day
@@ -924,7 +950,7 @@ def run_all() -> int:
     tests = [test_classify, test_full_dry_day, test_second_run, test_post_ok,
              test_post_not_in_channel, test_post_not_configured, test_no_post_never_calls_slack,
              test_sheet_error, test_applied_dispatch, test_empty_runs_dir, test_no_label_day,
-             test_no_label_empty, test_post_needs_label, test_metrics,
+             test_no_label_empty, test_post_needs_label, test_metrics, test_pick_shapes,
              test_t1_buckets, test_t1_summary, test_t1_report_and_rerun, test_t1_slack,
              test_t1_applied, test_t1_what_if_live, test_t1_empty]
     for t in tests:
