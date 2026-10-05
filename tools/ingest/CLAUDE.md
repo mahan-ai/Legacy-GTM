@@ -72,6 +72,8 @@ python3 -m tools.ingest.run run     leads.csv --apply   # the only thing that wr
 # The people bank (C2): bank the finder's persona CSV, stamp every searched account
 python3 -m tools.ingest.run run PEOPLE.csv --source finder --accounts-file ACCOUNTS.csv           # DRY RUN
 python3 -m tools.ingest.run run PEOPLE.csv --source finder --accounts-file ACCOUNTS.csv --apply   # writes
+# Identity-only (C10): the finder's company name / linkedin corrections, no stamp
+python3 -m tools.ingest.run identity IDENTITY.csv --label L       # DRY RUN; --apply writes
 # After the planner picks: emails for picks only (C4, lives in tools/finder/contact.py)
 python3 -m tools.finder.contact --picks PATH --label L            # dry: no Attio writes, vendors still paid
 ```
@@ -1140,12 +1142,18 @@ for a pick. This package is the banking half. Spec: contract C2 in
 `first_name,last_name,full_name,job_title,linkedin,company_domain,company_name,persona,target_level,role_type,found_via,source_list`
 (no email columns, `linkedin` may be blank), and `<date>-<label>-accounts.csv`
 with `record_id,company_domain,people_found`, one row per account searched,
-zero-people accounts included. `--source finder` picks the mapping;
+zero-people accounts included. Since C9 (2026-10-05) the accounts file also
+carries `attio_name,site_name,name_action,attio_linkedin,linkedin,linkedin_action`
+after those three; all six are optional, and an old file without them reads
+and stamps exactly as before. `--source finder` picks the mapping;
 `--accounts-file` turns on the `stamp` station, and cannot be combined with
 `--limit` (exit 2): the stamp would mark accounts whose people were cut as
 searched. The accounts file is read
 before any Attio work, and a missing `record_id` or `company_domain` header
-stops the run before anything happens.
+stops the run before anything happens. So does the finder's `-identity.csv`
+passed by mistake (it carries `name_source`, `linkedin_source` or `detail`,
+`bank.IDENTITY_ONLY_COLUMNS`): the free identity command searched nobody,
+and stamping its accounts would tell the planner they were searched.
 
 **Identity.** A persona row with neither email nor LinkedIn is no longer
 denied: it is a person identified by name + company domain. A row with no
@@ -1223,9 +1231,72 @@ five stop codes, first match wins:
 | `stamp:people_write_failed` | a person at this account failed to write; leave it unstamped so it is searched again |
 | `stamp:failed` | the Attio read or the stamp write raised |
 
+**Identity corrections ride the stamp (C10, 2026-10-05).** The finder never
+writes Attio; its identity station's corrections reach the CRM here, in the
+same PUT as `people_found_at` (`bank.identity_values`):
+
+- `name = site_name` only when `name_action == 'write'` (the Attio name is a
+  building or a parent brand and the firm's own site name verifies against
+  the domain). Flag `stamp:name_fixed`, detail `<record id> old -> new`.
+- `linkedin = linkedin` only when `linkedin_action == 'write'` (the repair or
+  the homepage found the right company page), written in the canonical
+  `https://www.linkedin.com/company/<slug>` form the CRM already stores. Flag
+  `stamp:linkedin_fixed`.
+- Any other action (`keep`, `unverified`, `none`, blank) writes nothing, and
+  so does a value Attio already holds (LinkedIn compared case-insensitively,
+  without scheme, `www.` or a trailing slash). Flags, never stops: the
+  account is stamped either way, and a stopped account writes nothing at all.
+- **A correction is written only while Attio still holds what the finder
+  read** (the row's `attio_name` / `attio_linkedin`). A name or page
+  someone changed (or cleared) after the file was made is never
+  overwritten: the stamp still writes, the correction does not, flagged
+  `stamp:name_stale` / `stamp:linkedin_stale`. The name is read the
+  finder's way (trimmed; blank or only the domain reads as no name), the
+  page as a URL.
+- Spec: contract C10 in `context/process/16-account-identity-build.md`.
+  Live-verified write shapes (2026-10-05): `{"name": "<text>"}` and
+  `{"linkedin": "<url>"}` on companies.
+
 The run report carries a `stamp` block (`accounts`, `stamped` or
-`would_stamp`, `date`, `by_reason`); it is `null` on a run without
-`--accounts-file`.
+`would_stamp`, `date`, `names_fixed`, `linkedins_fixed`, `stale` (corrections
+held back), `by_reason`); it is
+`null` on a run without `--accounts-file`. In a dry run the two counts and
+the flags are what WOULD be written.
+
+**The identity-only run (C10).** Backfills the corrections for accounts
+searched before the identity station existed, from the finder's identity
+CSV (`python3 -m tools.finder identity`, columns
+`record_id,company_domain,attio_name,site_name,name_source,name_action,attio_linkedin,linkedin,linkedin_source,linkedin_action,detail`):
+
+```bash
+python3 -m tools.ingest.run identity IDENTITY.csv [--label L]           # dry run
+python3 -m tools.ingest.run identity IDENTITY.csv --apply [--label L]   # writes
+```
+
+Same rules as the stamp's corrections, no `people_found_at`, no
+`people_found`. One read of the companies by id (runs in a dry run too),
+then one PUT per row with something to write. A file without
+`site_name,name_action,linkedin,linkedin_action` (an old accounts.csv) stops
+before any Attio call. Its own ledger stage `identity`, with its own closed
+vocabulary in `reasons.IDENTITY_REASONS` / `IDENTITY_FLAGS` (kept out of
+`REASONS` like the events vocabulary). A pass is a row written (or would be);
+first match wins:
+
+| Code | Why it stops |
+|---|---|
+| `identity:no_record_id` | the row has no record id |
+| `identity:duplicate` | the same record id appeared on an earlier row; first row wins, the stamp's rule, so one file writes the same name either way |
+| `identity:no_company` | the record id is not a company in Attio |
+| `identity:stale` | every correction the row asks for would overwrite a value changed in Attio after the finder read it |
+| `identity:nothing_to_write` | keep / unverified / none, or Attio already holds the value |
+| `identity:failed` | the Attio read or the write raised |
+
+Flags `identity:name_fixed` / `identity:linkedin_fixed` (detail
+`<record id> old -> new`), and `identity:name_stale` /
+`identity:linkedin_stale` on a written row whose other correction was held
+back. Report: `tools/ingest/runs/<date>-<label>.json` with an `identity`
+block (`accounts`, `written` or `would_write`, `names_fixed`,
+`linkedins_fixed`, `stale`, `by_reason`).
 
 ### Contact step (C4, lives in `tools/finder/contact.py`)
 
@@ -1263,9 +1334,15 @@ vocabulary in `contact.py` (stages `pick -> convention -> finders -> verify
 ### Fixtures and tests for the bank and the contact step
 
 - `fixtures/finder_persona.csv` (rows r0..r12) and
-  `fixtures/finder_persona_accounts.csv` (accounts a0..a5) put one row in
-  each bank bucket; `test_bank.py`'s `EXPECTED_ROWS` names each row's one
-  terminal bucket. The accounts file carries UUID-shaped record ids so the
+  `fixtures/finder_persona_accounts.csv` (accounts a0..a5, the old
+  three-column format, so it also proves an old file still reads) put one
+  row in each bank bucket; `test_bank.py`'s `EXPECTED_ROWS` names each row's
+  one terminal bucket. The identity cases (C10: name write, keep,
+  unverified, LinkedIn write, a LinkedIn Attio already holds, one company on
+  two rows, no record id, not in Attio) are built in a tempdir by
+  `test_bank._identity_rows`, shaped after the proof run's accounts;
+  `test_identity_stale` edits the fake CRM after the file was made, to prove
+  a stale row never overwrites Attio. The accounts file carries UUID-shaped record ids so the
   same pair also runs against live Attio read-only (every account then
   reads `stamp:no_company`, every person is new and benched).
 - `fixtures/contact/` (`attio.json`, `vendors.json`, `picks.json`) holds the
@@ -1290,7 +1367,8 @@ accounts file (input `accounts`), whose rows are accounts, not people, with
 ids `acct:<file position>` (the record id travels in the detail). A stop code
 always comes from `reasons.py` — `clean:*` from `normalize.Dropped`,
 `write:*` and `queue:*` decided in `pipeline.ledger_row` from the writer's
-and queue's own outcomes. **`write` does not chain off `screen`** — a
+and queue's own outcomes. The `identity` subcommand is a separate run with
+one stage of its own (`identity`, see "The identity-only run" above). **`write` does not chain off `screen`** — a
 suppressed person is still written and enriched, so `write` takes its input
 from `enrich`, same as `screen` does.
 

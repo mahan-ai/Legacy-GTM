@@ -229,11 +229,13 @@ FLAGS: dict[str, frozenset[str]] = {
 # `python3 -m tools.finder find` (contract C1 in
 # context/process/15-process-upgrade-build.md) is a separate run with its own
 # stages; the five-station vocabulary above stays as it is for the old run
-# path. Ledger units: account `acct:<domain>`, pull `pull:<domain>:<E|L|O|X>`,
-# site `site:<domain>`, extracted row `xr:<domain>:<i>`, person
+# path. Ledger units: account `acct:<domain>` (account, identity, result),
+# pull `pull:<domain>:<E|L|O|X>` (a repair's second set `...:<key>:r`), site
+# `site:<domain>`, extracted row `xr:<domain>:<i>`, person
 # `SourceRecord.ledger_id`.
 
-FIND_STAGES = ('account', 'linkedin', 'website', 'extract', 'label', 'merge', 'result')
+FIND_STAGES = ('account', 'identity', 'linkedin', 'website', 'extract', 'label', 'merge',
+               'result')
 
 FIND_REASONS: dict[str, frozenset[str]] = {
     'account': frozenset({
@@ -246,6 +248,9 @@ FIND_REASONS: dict[str, frozenset[str]] = {
         # banked people, so nothing is searched (before any spend).
         'account:bank_read_failed',
     }),
+    # Every account passes identity (C8, 16-account-identity-build.md): the
+    # homepage only adds what the firm calls itself; it never stops a search.
+    'identity': frozenset(),
     'linkedin': frozenset({
         # the Attio company has no LinkedIn page, so no pull can run.
         'linkedin:no_company_linkedin',
@@ -337,12 +342,35 @@ FIND_FLAGS: dict[str, frozenset[str]] = {
         # the input's record_id differs from the Attio record found by domain.
         'account:record_id_mismatch',
     }),
+    'identity': frozenset({
+        # the Attio name shares no word with the domain, the homepage does
+        # not write it, and a firm name on the homepage does share one (a
+        # building or parent brand in Attio); detail = old -> new. The
+        # accounts CSV carries it, ingest writes it (C10).
+        'identity:name_fix',
+        # the Attio name shares no word with the domain or the homepage's
+        # names, and no firm name on the homepage shares one with the domain
+        # (or the homepage did not load); nothing is written, a human looks.
+        # detail says why.
+        'identity:name_unverified',
+        # Attio has no company LinkedIn page and the homepage links exactly
+        # one; the pulls use it. detail = the page.
+        'identity:linkedin_from_homepage',
+    }),
     'linkedin': frozenset({
         # items reached the input's maxItemsPerCompany; there may be more.
         'linkedin:capped',
         # profiles already returned by an earlier pull at the same account;
         # detail carries the count.
         'linkedin:duplicate_profile',
+        # all four pulls answered empty (or there was no page) and the repair
+        # found another company page; the four pulls ran once more on it
+        # (`pull:<domain>:<key>:r`). On the account's first pull row; detail
+        # = old -> new.
+        'linkedin:repaired',
+        # the same, but neither the homepage nor the Exa company search named
+        # a page other than the one already tried; detail says why.
+        'linkedin:repair_none',
     }),
     'website': frozenset({
         # the homepage redirected to another host; detail = the final host.

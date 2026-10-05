@@ -5,8 +5,10 @@ Attio). Two paths live here:
 
 - **`find`** (2026-10-05, the current path): find the target personas once
   per account and hand them to `tools/ingest` to bank in Attio, without
-  emails. Process doc: `context/process/02-find-people.md`; build spec:
-  `context/process/15-process-upgrade-build.md` (contracts C1, C4, C7).
+  emails. Process doc: `context/process/02-find-people.md`; build specs:
+  `context/process/15-process-upgrade-build.md` (contracts C1, C4, C7),
+  `context/process/16-account-identity-build.md` (C8, C9: the identity
+  station, repair on empty, the free `identity` command).
 - **`run`** (2026-09, kept for history and replays): the email-first finder,
   roster -> rank -> convention -> finders -> verify. Documented below the
   find path.
@@ -22,9 +24,10 @@ cost that scales with everyone found, and most people found are not
 sequenced in a given cycle. So `find` pays only for the names of the five
 personas we contact, banks them once, and never looks up an email.
 
-**What it does.** Four persona LinkedIn pulls plus the firm's own team
-pages -> persona label -> merge -> a people CSV and an accounts CSV for
-`tools/ingest` (C2). No email lookup of any kind, no Attio writes. Emails
+**What it does.** The firm's own name and LinkedIn link off its homepage ->
+four persona LinkedIn pulls (one repair when they all come back empty) plus
+the firm's own team pages -> persona label -> merge -> a people CSV and an
+accounts CSV for `tools/ingest` (C2). No email lookup of any kind, no Attio writes. Emails
 come later, only for planner picks, through `python3 -m tools.finder
 contact` (C4).
 
@@ -38,6 +41,7 @@ python3 -m tools.finder find --accounts-file accounts.txt --label wk41 --cap-usd
 python3 -m tools.finder find --accounts-file tools/finder/fixtures/find/accounts.txt --label fx \
     --fixtures tools/finder/fixtures/find                                   # zero-network replay
 python3 -m tools.finder find --account acme.com --label acme --no-model    # LinkedIn + rules only (see gotchas)
+python3 -m tools.finder identity --accounts-file accounts.csv --label L   # free: homepages only, C9
 python3 -m tools.finder contact --picks tools/planner/runs/<date>-<label>-contact.json --label L   # C4, WP-B
 python3 -m tools.finder.persona --replay tools/finder/runs/2026-10-05-deep-linkedin.json \
     tools/finder/runs/2026-10-05-deep-website.json \
@@ -46,6 +50,7 @@ python3 -m tools.finder.test_sources                                        # pu
 python3 -m tools.finder.test_persona                                        # personas.json rules, model tail, replay
 python3 -m tools.finder.test_teampage                                       # website + extract stations over fixtures/find
 python3 -m tools.finder.test_find                                           # CLI, merge, C1 files, ledger
+python3 -m tools.finder.test_identity                                       # C8 name/LinkedIn rules, repair, identity command
 ```
 
 - **Accounts file.** `.txt` / `.tsv`: one account a line, a domain and/or an
@@ -65,17 +70,18 @@ python3 -m tools.finder.test_find                                           # CL
   people already banked at the batch's accounts). Banking is
   `tools/ingest`'s job over the two CSVs (C2).
 
-### The seven stations
+### The eight stations
 
 | # | Station | Module | Ledger unit | What happens |
 |---|---|---|---|---|
 | 1 | `account` | `accounts.py` | `acct:<domain>` | read the accounts file (`.txt` one account a line, `.csv` with a `company_domain` or `domain` column, or the planner's `.json` with `refill_accounts` / `accounts`) or `--account`; dedupe it; resolve each Attio company by domain and read the people Attio already holds there (`load_bank`, read only). A company with no LinkedIn page is still searched: its website can name people. If the banked-people read fails, every account stops `account:bank_read_failed` before any spend |
-| 2 | `linkedin` | `pulls.py` | `pull:<domain>:<E\|L\|O\|X>`, four per account | one Apify run per company per pull, filters from `config.json` `persona_pulls`, all launched at once (`max_concurrent` 50); each pull passes or stops once; its people become records, read from each profile's current position at the account (no current position -> `label:not_current` later); a profile two pulls return is one record |
-| 3 | `website` | `teampage.py` | `site:<domain>` | fetch the usual team paths on the final host; keep pages with people words; one Exa site search when none qualify; one cheap-model extraction call per account |
-| 4 | `extract` | `teampage.py` | `xr:<domain>:<i>`, one per extracted row | keep a row only when its name and title are written verbatim in the page text, and the title sits within 150 characters of the name with no other extracted name in between (a grid shifted by one is stopped `extract:title_not_near_name`) |
-| 5 | `label` | `persona.py` | `SourceRecord.ledger_id` | `personas.json` rules decide persona or exclusion; three kinds of row go to the cheap model: titles no rule reads, C-suite titles that need a company check (a bare "partner", "business owner", "operating / regional partner", extra words beyond the C-suite vocabulary), and LinkedIn rows whose current position is at another company. Rows the model leaves unanswered are asked once more; still unanswered, a check row stops `label:unchecked` and an unknown row `label:unclassified` (fail closed) |
-| 6 | `merge` | `merge.py` | `SourceRecord.ledger_id` | one person per LinkedIn profile; a team-page record joins the profile with the same `models.name_key`, else the one open profile `models.match_name_key` finds under another spelling (no-space key, or same last name + first initial and the same persona), flagged `merge:name_variant`; records without a profile group by name key. The identity record (the LinkedIn one when there is one) passes, the rest stop `merge:duplicate`. Two profiles with one name at one account are one person with a duplicate profile: the best-ranked profile is the identity, the other stops `merge:duplicate`, flagged `merge:same_name_two_profiles` (2026-10-05 proof run: 5 of 253). Last, a URN (or blank) LinkedIn URL is swapped for the public slug URL Attio already holds for that person (exact or no-space name, one banked and one found person only), flagged `merge:linkedin_from_bank` |
-| 7 | `result` | `find.py` | `acct:<domain>` | an account where at least one source answered passes and is written to the accounts CSV, flagged `result:some_sources_failed` / `result:labels_unanswered` when another source failed or the persona model left rows unanswered; only an account where every source that applies failed stops `result:source_failed` |
+| 2 | `identity` | `identity.py`, `find._identity_station` | `acct:<domain>` | fetch the homepage once (`teampage.fetch_home`, the website station reuses it); read the firm's own name (`og:site_name`, JSON-LD organisation `name`, `<title>` segments) and its company LinkedIn links; decide `name_action` (`write` / `keep` / `unverified`) and the page the pulls use (Attio's; the homepage's only when Attio has none). Every account passes; flags say what would be corrected |
+| 3 | `linkedin` | `pulls.py`, `find._repair_step` | `pull:<domain>:<E\|L\|O\|X>`, four per account; a repair's second set `...:<key>:r` | one Apify run per company per pull, filters from `config.json` `persona_pulls`, all launched at once (`max_concurrent` 50); each pull passes or stops once; its people become records, read from each profile's current position at the account (no current position -> `label:not_current` later); a profile two pulls return is one record. When all four answer `linkedin:empty` (or all stop `linkedin:no_company_linkedin`), one repair: the homepage's one company link, else one Exa company search; a different page -> the four pulls once more on it, and their status is the account's for `result`. Never a second repair |
+| 4 | `website` | `teampage.py` | `site:<domain>` | the identity station's homepage plus the usual team paths on the final host; keep pages with people words; one Exa site search when none qualify (for the site's own name when the identity station is fixing the Attio name); one cheap-model extraction call per account |
+| 5 | `extract` | `teampage.py` | `xr:<domain>:<i>`, one per extracted row | keep a row only when its name and title are written verbatim in the page text, and the title sits within 150 characters of the name with no other extracted name in between (a grid shifted by one is stopped `extract:title_not_near_name`) |
+| 6 | `label` | `persona.py` | `SourceRecord.ledger_id` | `personas.json` rules decide persona or exclusion (the model reads the account as `identity.label_account_text`: the Attio name, plus "which calls itself <site name> on its website" unless the name is kept); three kinds of row go to the cheap model: titles no rule reads, C-suite titles that need a company check (a bare "partner", "business owner", "operating / regional partner", extra words beyond the C-suite vocabulary), and LinkedIn rows whose current position is at another company. Rows the model leaves unanswered are asked once more; still unanswered, a check row stops `label:unchecked` and an unknown row `label:unclassified` (fail closed) |
+| 7 | `merge` | `merge.py` | `SourceRecord.ledger_id` | one person per LinkedIn profile; a team-page record joins the profile with the same `models.name_key`, else the one open profile `models.match_name_key` finds under another spelling (no-space key, or same last name + first initial and the same persona), flagged `merge:name_variant`; records without a profile group by name key. The identity record (the LinkedIn one when there is one) passes, the rest stop `merge:duplicate`. Two profiles with one name at one account are one person with a duplicate profile: the best-ranked profile is the identity, the other stops `merge:duplicate`, flagged `merge:same_name_two_profiles` (2026-10-05 proof run: 5 of 253). Last, a URN (or blank) LinkedIn URL is swapped for the public slug URL Attio already holds for that person (exact or no-space name, one banked and one found person only), flagged `merge:linkedin_from_bank` |
+| 8 | `result` | `find.py` | `acct:<domain>` | an account where at least one source answered passes and is written to the accounts CSV, flagged `result:some_sources_failed` / `result:labels_unanswered` when another source failed or the persona model left rows unanswered; only an account where every source that applies failed stops `result:source_failed` |
 
 `models.py` (`SourceRecord`, `FoundPerson`, `name_key`,
 `split_full_name`, `linkedin_profile_url`), `model.py` (the cheap-model
@@ -88,7 +94,8 @@ spine of this path.
 | Stage | Stop reasons | Flags (never affect balance) |
 |---|---|---|
 | `account` | `account:no_domain` · `account:not_in_attio` · `account:bank_read_failed` | `account:duplicate_in_file` · `account:record_id_mismatch` |
-| `linkedin` | `linkedin:no_company_linkedin` · `linkedin:budget_exceeded` · `linkedin:actor_failed` · `linkedin:empty` | `linkedin:capped` · `linkedin:duplicate_profile` |
+| `identity` | (none: every account passes) | `identity:name_fix` (old -> new) · `identity:name_unverified` · `identity:linkedin_from_homepage` |
+| `linkedin` | `linkedin:no_company_linkedin` · `linkedin:budget_exceeded` · `linkedin:actor_failed` · `linkedin:empty` | `linkedin:capped` · `linkedin:duplicate_profile` · `linkedin:repaired` (old -> new) · `linkedin:repair_none`, both on the account's `pull:<domain>:E` row |
 | `website` | `website:model_unavailable` · `website:exa_failed` · `website:budget_exceeded` · `website:no_team_page` · `website:model_error` · `website:no_people` | `website:redirected` · `website:fetch_errors` · `website:exa_used` · `website:truncated` |
 | `extract` | `extract:no_title` · `extract:name_not_on_page` · `extract:title_not_on_page` · `extract:title_not_near_name` · `extract:incomplete_name` · `extract:duplicate` | |
 | `label` | `label:no_name` · `label:no_title` · `label:not_current` · `label:title_noise` · `label:franchise_owner` · `label:board_or_advisor` · `label:different_company` · `label:side_business` · `label:not_target` · `label:unclassified` · `label:unchecked` | `label:model` · `label:model_disagreed` · `label:company_mismatch` |
@@ -128,10 +135,20 @@ again. To recover a flagged source, re-run `find --account <domain>` by hand.
   - `found_via`: `linkedin`, `website` or `linkedin, website`.
   - `source_list`: `finder-persona-<date>`.
 - `tools/finder/runs/<date>-<label>-accounts.csv`, columns
-  `record_id,company_domain,people_found`: every account searched,
+  `record_id,company_domain,people_found,attio_name,site_name,name_action,attio_linkedin,linkedin,linkedin_action`
+  (C9; the first three unchanged and first): every account searched,
   including accounts with zero people and accounts where one source failed.
   Only an account where every source failed is left out, so
-  `people_found_at` is not stamped and it is searched again.
+  `people_found_at` is not stamped and it is searched again. The ingest
+  stamp writes `name = site_name` when `name_action` is `write` and
+  `linkedin` when `linkedin_action` is `write` (C10); the finder never
+  writes Attio.
+- `python3 -m tools.finder identity` writes only
+  `tools/finder/runs/<date>-<label>-identity.csv`
+  (`record_id,company_domain,attio_name,site_name,name_source,name_action,attio_linkedin,linkedin,linkedin_source,linkedin_action,detail`)
+  and its report. Free: Attio reads and one homepage fetch per account; no
+  pulls, no Exa, no model, so no repair (`linkedin` is Attio's page, or the
+  homepage's when Attio has none). No 25-account cap: it spends nothing.
 - `tools/finder/runs/<date>-<label>.json`: the ledgered run report, written
   even when a stage does not balance (the CLI then exits 1). Beyond the
   ledger it carries spend by vendor and per account, persona and
@@ -203,6 +220,7 @@ again. To recover a flagged source, re-run `find --account <domain>` by hand.
 |---|---|---|
 | LinkedIn persona pulls | Short mode ~$0.004 a profile + ~$0.01 a run, four runs an account | **~$0.14 an account**, measured 2026-10-05 |
 | Exa site search | ~$0.01, only when no usual page names people | estimate |
+| Repair on empty | one Exa company search ($0.007, `exa_company`) when all four pulls are empty and the homepage has no other page; then ~$0.04-0.14 of pulls if a page is found | estimate |
 | Team-page extraction | one cheap-model call an account | about a cent an account |
 | Persona model tail | per title the rules cannot decide | fractions of a cent per title |
 
@@ -213,6 +231,54 @@ larger). A pull that returns more people than expected still completes, so
 `--cap-usd` is a soft cap.
 
 ### Gotchas (find path)
+
+- **Identity: a name verifies through a word of the domain, so a place in
+  the domain verifies SEO text.** On raleighproperty.management the title
+  "Property Management Raleigh NC" verified through "raleigh" and would
+  have replaced the right Attio name "KRS Property Management" (free check,
+  2026-10-05). Two guards (review 2026-10-05): a title segment that is
+  industry words then a place ("Property Management Raleigh NC") is
+  dropped, as is any segment that is only a place ("Beaufort SC") or a
+  state with industry words ("Texas Property Management Company"); and the
+  site writing the Attio name keeps it, whatever the domain holds (KRS is
+  the og:site_name there). "Raleigh Property Management" reads exactly
+  like "Archway Communities", so it stays a candidate: without a list of
+  places, a building name in Attio on a city domain whose homepage never
+  names the firm can still be replaced by the city's SEO title (open in
+  `02-find-people.md`). A firm's own word beside industry words is a name,
+  never a place ("Bay Management Group Texas"); so is an all-caps word
+  ("BMG Texas"). `STOP_WORDS` in `identity.py` is the industry list; a
+  word added there stops verifying anything.
+- **A word of the name must be a word of the domain.** It starts or ends
+  the domain label or sits next to an industry word or another word of the
+  name (`1stchoiceinc` holds `choice`, `meetatrium` holds `atrium`); a
+  word buried inside a longer one does not count ("Apply Now" never
+  verifies through snowdenproperties.com).
+- **Identity never writes on a guess.** `write` needs the Attio name to
+  fail against the domain AND be absent from the homepage's names, and a
+  homepage name to pass that reads as a firm's: one with an industry or
+  legal word ("Kelley Realty"), or whose every word is in the domain. A
+  person ("Emily Kelley" in a RealEstateAgent JSON-LD on kelleyrealty.com,
+  "John Smith, Broker") or a call to action ("New Listings") is never
+  written; the run says so in the detail. Anything else is `keep` or
+  `unverified` (listed in the report's `identity.name_unverified` for a
+  human). Short brands ("3L Living", "3l" is under 3 characters) land
+  there by design; jkrsi.com and myapartmenthome.com are kept because
+  their homepages write the Attio name.
+- **Some homepages refuse the fetch (403):** robbinspropertyllc.com and
+  jewishhomelife.org on 10-05. The account is `unverified` with
+  `homepage not read (403)` in the detail; nothing is written.
+- **The homepage is fetched once.** `teampage.fetch_home` runs in the
+  identity station; `gather_pages(home=...)` reuses it. A test counts the
+  fetches.
+- **LinkedIn pages compare by slug**, case-insensitive, without scheme,
+  `www.` and trailing slash (`identity.same_page`): Attio's
+  `.../cci-management/` and Exa's `linkedin.com/company/cci-management`
+  are one page, so CCL's repair finds nothing new. Pages are written
+  `https://www.linkedin.com/company/<slug>` (company URLs keep www.).
+- **The repair reads only the Exa result on the account's own domain.** A
+  company search for artisanproperties.com also returns Atesian's LinkedIn
+  page as a result; its URL is on linkedin.com, so it is never read.
 
 - **`companyBatchMode` is snake_case `one_by_one`** (2026-10-05), not
   camelCase. Copy the value from `config.json`, never retype it.
@@ -284,12 +350,21 @@ larger). A pull that returns more people than expected still completes, so
 `referencing`; optional), `linkedin.json` (`{company_url: {pull_key: run}}`),
 `pages.json` (`{url: {status, url, html}}`, keyed by final URL so a
 redirect is one entry), `exa.json` (`{domain: {status, body}}`) and
-`model.json` (`{extract: {domain: [rows]}, labels: {title: label}}`).
+`model.json` (`{extract: {domain: [rows]}, labels: {title: label}}`) and
+`exa_company.json` (`{domain: {status, body}}`, the repair's company search,
+keyed by its query).
 Anything missing answers as the real service does when there is nothing
 there: an empty pull, a 404, no Exa results. `fixtures/persona_replay/`
 holds small synthetic files in the shape of the 10-05 deep files
 (`runs/2026-10-05-deep-{linkedin,website,merged}.json`), for
-`test_persona`'s replay test. `fixtures/persona_replay/spec/` is the shape the build fixed:
+`test_persona`'s replay test. `fixtures/identity/` is the identity batch
+(`test_identity.py`): homepages built from the 10-05 proof accounts
+(Highland Ridge / irtliving.com, The Parq / robbinspropertyllc.com,
+Coldwell Banker / chicagoapartmentfinders.com, Mosaic / archwaycommunities.org,
+Middleton Street / beaufort.rent, kept because its title writes the Attio
+name, "Home - Emily Kelley"), Artisan and CCL
+with their wrong LinkedIn pages and Exa answers, and one synthetic account
+for the one-repair rule. `fixtures/persona_replay/spec/` is the shape the build fixed:
 four truth executives (LinkedIn only, website only, both, and an "Owner,
 X Co" the model decides), one C-only executive left out of truth, and
 three non-truth rows; `test_replay_spec_fixture` asserts its recall and

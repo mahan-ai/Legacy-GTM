@@ -7,12 +7,13 @@ secrets (the dry-batch tier of `context/process/e2e-tests.md`).
     people.json    Attio-shaped people records (answers referencing; optional)
     linkedin.json  {company_url: {pull_key: {status, usd, items, error}}}
     pages.json     {url: {status, url, html}}  (url = final URL, so a redirect is one entry)
-    exa.json       {domain: {status, body}}    keyed by includeDomains[0]
+    exa.json       {domain: {status, body}}    keyed by includeDomains[0] (team-page search)
+    exa_company.json {domain: {status, body}}  keyed by the query (the repair's company search)
     model.json     {extract: {domain: [rows]}, labels: {title: label}, usd_per_call}
 
 Anything missing answers the way the real service does when there is
 nothing there: an unknown pull succeeds with no items, an unknown page is a
-404, an unknown Exa domain has no results.
+404, an unknown Exa domain has no results (and reports no cost).
 """
 from __future__ import annotations
 
@@ -105,10 +106,15 @@ def _fetcher(pages: dict):
     return fetch
 
 
-def _exa_transport(answers: dict):
+def _exa_transport(answers: dict, companies: dict | None = None):
+    """Team-page searches answer from `answers` by includeDomains[0]; the
+    repair's company search (`category: company`) from `companies` by its
+    query, the account domain."""
     def transport(url: str, headers: dict, body: dict) -> Response:
-        domains = body.get('includeDomains') or ['']
-        entry = answers.get(domains[0])
+        if body.get('category') == 'company':
+            entry = (companies or {}).get(body.get('query'))
+        else:
+            entry = answers.get((body.get('includeDomains') or [''])[0])
         if entry is None:
             payload = {'results': []}
             return Response(status=200, body=payload, text=json.dumps(payload))
@@ -128,7 +134,8 @@ def build_fixture_clients(fixtures_dir: str, config: dict) -> dict:
                                   _load(fixtures_dir, 'people.json', [])),
         'apify': FixturePersonaApify(_load(fixtures_dir, 'linkedin.json', {}), config),
         'fetch': _fetcher(_load(fixtures_dir, 'pages.json', {})),
-        'exa_transport': _exa_transport(_load(fixtures_dir, 'exa.json', {})),
+        'exa_transport': _exa_transport(_load(fixtures_dir, 'exa.json', {}),
+                                        _load(fixtures_dir, 'exa_company.json', {})),
         'exa_key': 'fixture',
         'model': FixtureModel(extract=model_spec.get('extract'), labels=model_spec.get('labels'),
                               usd_per_call=float(model_spec.get('usd_per_call', 0.0))),

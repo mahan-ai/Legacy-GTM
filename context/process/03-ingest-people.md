@@ -23,6 +23,10 @@ python3 -m tools.ingest.qualify sweep --apply          # re-check the queue agai
 python3 -m tools.ingest.run run PEOPLE.csv --source finder --accounts-file ACCOUNTS.csv           # dry run
 python3 -m tools.ingest.run run PEOPLE.csv --source finder --accounts-file ACCOUNTS.csv --apply   # writes
 
+# Identity-only: fix company names / LinkedIn pages for accounts searched earlier
+python3 -m tools.ingest.run identity IDENTITY.csv           # dry run
+python3 -m tools.ingest.run identity IDENTITY.csv --apply   # writes
+
 # After the planner: emails for picks only
 python3 -m tools.finder.contact --picks PATH --label L   # dry: no Attio writes, vendors still paid
 ```
@@ -39,11 +43,20 @@ python3 -m tools.finder.contact --picks PATH --label L   # dry: no Attio writes,
 | 5b. Gate | `qualify.py` + `icp.json` | Niche, size band and target_level; a blank size passes flagged. Records are always written, only the queue is gated |
 | 6. Write | `write.py` | Company first, then person; fills blanks only unless `--overwrite`; name as components via PATCH. Bank rows: the first time a person with no persona and no email is banked, persona, target_level, role_type and job_title are written together; after that, and on any record that holds an email, fill-blank only. `found_via` is merged and never loses a source. `bench = true`. People already in Attio keep their emails, verification and history |
 | 7. Queue | `queue.py` | Onto the Campaign queue only with a Verified or Catch-all email already on file. Everyone else waits in the bank (`queue:bench_no_verified_email`) for the planner and the contact step |
-| 8. Stamp | `bank.py` | With `--accounts-file` (never with `--limit`, which would stamp accounts whose people were cut): `companies.people_found_at = today` for every searched account, zero-people accounts included, so the planner never sends them back to the finder. An account where a person write failed is not stamped, so it is searched again |
+| 8. Stamp | `bank.py` | With `--accounts-file` (never with `--limit`, which would stamp accounts whose people were cut): `companies.people_found_at = today` for every searched account, zero-people accounts included, so the planner never sends them back to the finder. An account where a person write failed is not stamped, so it is searched again. The same write carries the finder's identity corrections: the company name when the Attio name is a building or a parent brand and the firm's own site name checks out, and the company LinkedIn page when the finder found the right one. Anything else writes nothing, and so does a correction whose name or page someone changed in Attio after the finder read it (flagged stale). The finder's identity CSV passed as the accounts file is refused: that command searched nobody |
 
 Every station balances (`arrived = passed + stopped`) and every stop carries
 a code from `tools/ingest/reasons.py`. The run report is
 `tools/ingest/runs/<date>-<label>.json`.
+
+**Identity-only run.** Accounts searched before the finder learned to read
+the firm's own name (2026-10-05) still carry a building or parent-brand
+name in Attio, which made the label model throw out real staff. `run
+identity` takes the finder's identity CSV and writes only those name and
+LinkedIn corrections: no stamp, dry by default, its own ledgered stage.
+It never overwrites a name or page changed in Attio after the finder read
+it, and a company listed twice is written once (first row wins).
+Spec: contract C10 in `16-account-identity-build.md`.
 
 ## What happens next
 

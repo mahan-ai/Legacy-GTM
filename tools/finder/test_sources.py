@@ -141,7 +141,7 @@ def test_record_ids() -> None:
 
 def test_vocabulary_shape() -> None:
     check("find stages", FIND_STAGES,
-          ('account', 'linkedin', 'website', 'extract', 'label', 'merge', 'result'))
+          ('account', 'identity', 'linkedin', 'website', 'extract', 'label', 'merge', 'result'))
     check("every stage has reasons", set(FIND_REASONS), set(FIND_STAGES))
     check("every stage has flags", set(FIND_FLAGS), set(FIND_STAGES))
     for name in FIND_STAGES:

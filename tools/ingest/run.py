@@ -9,9 +9,11 @@ Ingest CLI.
     python3 -m tools.ingest.run run      PEOPLE.csv --source finder --accounts-file ACCOUNTS.csv
                                          # bank the finder's persona rows and stamp
                                          # companies.people_found_at (C2), dry run
+    python3 -m tools.ingest.run identity IDENTITY.csv     # the finder's name / linkedin
+                                         # corrections only, no stamp (C10), dry run
 
-Nothing here writes to Attio unless `run --apply` is passed; every other
-command is safe to run against production.
+Nothing here writes to Attio unless `run --apply` or `identity --apply` is
+passed; every other command is safe to run against production.
 """
 from __future__ import annotations
 
@@ -23,13 +25,15 @@ import sys
 from datetime import date
 
 from .attio import Attio, AttioError
-from .bank import AccountsFileError, read_accounts_file, stamp_people_found
+from .bank import (AccountsFileError, read_accounts_file, read_identity_file,
+                   stamp_people_found, write_identity)
 from .enrich import enrich_row
 from . import llm
-from .ledger import LedgerError
+from .ledger import Ledger, LedgerError
 from .normalize import normalize
 from .pipeline import ledger_clean, ledger_resolved, ledger_row, new_ledger
 from .queue import LIST_NAME, Queue
+from .reasons import IDENTITY_FLAGS, IDENTITY_REASONS
 from .report import build_report, now_iso, write_report
 from .resolve import PRELOAD_THRESHOLD, Resolver, resolve_row, should_preload
 from .screen import DEFAULT_STALE_DAYS, Screener
@@ -404,6 +408,11 @@ def cmd_run(args) -> int:
               f"people_found_at = {stamp['date']}")
         for code, n in sorted(stamp["by_reason"].items(), key=lambda kv: -kv[1]):
             print(f"             {n:6}  {code}")
+        if stamp["names_fixed"] or stamp["linkedins_fixed"] or stamp["stale"]:
+            print(f"           in the same PUT: {stamp['names_fixed']} company names, "
+                  f"{stamp['linkedins_fixed']} company LinkedIn pages (C10); "
+                  f"{stamp['stale']} not written, Attio changed after the finder read it")
+            _print_fixes(led, "stamp")
 
     if not args.no_queue or stamp is not None:
         if not args.apply:
@@ -454,6 +463,77 @@ def cmd_run(args) -> int:
     return 0
 
 
+def _print_fixes(led: Ledger, stage: str, limit: int = 20) -> None:
+    """The name / linkedin corrections a stage wrote (or would write), and
+    the stale ones it held back (flags, and an identity row's stale stop)."""
+    s = next((s for s in led.to_dict() if s["name"] == stage), {})
+    fixes = [f for f in s.get("flags", []) if f["reason"].endswith(("_fixed", "_stale"))]
+    fixes += [x for x in s.get("stopped", []) if x["reason"].endswith(":stale")]
+    for f in fixes[:limit]:
+        field, _, kind = f["reason"].split(":", 1)[1].rpartition("_")
+        label = field if kind == "fixed" else f"{field} stale".strip()
+        print(f"             {label:<14}  {f['detail'][:220]}")
+    if len(fixes) > limit:
+        print(f"             ... {len(fixes) - limit} more in the run report")
+
+
+def cmd_identity(args) -> int:
+    """C10: write the finder's name / linkedin corrections from its identity
+    CSV, for accounts searched before the identity station existed. No
+    people_found_at, no people_found. Dry run unless --apply."""
+    started = now_iso()
+    try:
+        rows = read_identity_file(args.csv)
+    except AccountsFileError as e:
+        print(f"\nSTOP — {e}")
+        return 1
+    try:
+        attio = Attio(dry_run=not args.apply)
+    except AttioError as e:
+        print(f"\nSTOP — {e}")
+        return 1
+
+    mode = "APPLY — writing to Attio" if args.apply else "DRY RUN — nothing is written"
+    print(f"{'='*62}\n{mode}\n{'='*62}")
+
+    led = Ledger("ingest", IDENTITY_REASONS, IDENTITY_FLAGS)
+    ledger_errors: list[str] = []
+    result = None
+    try:
+        result = write_identity(attio, rows, led)
+    except LedgerError as e:
+        ledger_errors.append(str(e))
+
+    if result is not None:
+        done = result.get("written", result.get("would_write", 0))
+        verb = "written" if args.apply else "would write"
+        print(f"\nIDENTITY   {result['accounts']} accounts, {done} {verb}: "
+              f"{result['names_fixed']} company names, "
+              f"{result['linkedins_fixed']} company LinkedIn pages; "
+              f"{result['stale']} not written, Attio changed after the finder read it")
+        for code, n in sorted(result["by_reason"].items(), key=lambda kv: -kv[1]):
+            print(f"             {n:6}  {code}")
+        _print_fixes(led, "identity")
+    if not args.apply:
+        print(f"\n{attio.writes_skipped} writes suppressed by dry run. "
+              f"Re-run with --apply to commit.")
+
+    path, report_dict = write_report(
+        tool="ingest", label=args.label or os.path.basename(args.csv),
+        ledger=led, started=started, ended=now_iso(), applied=args.apply,
+        ledger_errors=ledger_errors, extra={"identity": result},
+    )
+    print(f"\nrun report: {path}")
+    if not report_dict["balanced"]:
+        print(led.render(), file=sys.stderr)
+        for e in report_dict["unbalanced"]:
+            print(e, file=sys.stderr)
+        return 1
+    stopped = sum(len(s["stopped"]) for s in report_dict["stages"])
+    print(f"ledger: balanced — {len(rows)} accounts in, {stopped} stopped with a reason")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="ingest", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -496,12 +576,24 @@ def main(argv: list[str] | None = None) -> int:
                            help="an Active enrollment older than this stops blocking")
             s.add_argument("--accounts-file", dest="accounts_file",
                            help="the finder's accounts.csv (record_id,company_domain,"
-                                "people_found): stamp companies.people_found_at = today "
-                                "on every account in it")
+                                "people_found, then the optional identity columns): "
+                                "stamp companies.people_found_at = today on every "
+                                "account in it, with its name / linkedin corrections")
             s.add_argument("--label", help="run-report label (default: the csv basename)")
             s.add_argument("--no-report", dest="no_report", action="store_true",
                            help="skip writing the run report to tools/ingest/runs/")
         s.set_defaults(fn=fn)
+
+    s = sub.add_parser("identity", help="write the finder's company name / linkedin "
+                                        "corrections (C10); dry run unless --apply")
+    s.add_argument("csv", help="the finder's identity CSV (record_id,company_domain,"
+                               "attio_name,site_name,name_source,name_action,"
+                               "attio_linkedin,linkedin,linkedin_source,"
+                               "linkedin_action,detail)")
+    s.add_argument("--apply", action="store_true",
+                   help="actually write to Attio (default: dry run)")
+    s.add_argument("--label", help="run-report label (default: the csv basename)")
+    s.set_defaults(fn=cmd_identity)
 
     args = p.parse_args(argv)
     try:

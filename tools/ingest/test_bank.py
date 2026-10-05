@@ -1,6 +1,7 @@
 """
 Tests for the people bank (C2, 2026-10-05): the finder's persona CSV banked
-by name + domain, the `stamp` station, and `Queue.enqueue`. No network: a
+by name + domain, the `stamp` station with its identity corrections and the
+identity-only run (C10), and `Queue.enqueue`. No network: a
 FakeAttio stands in through the same seam test_ingest.py uses (a class whose
 constructor returns the fake), and every report goes to a tempdir.
 
@@ -9,7 +10,9 @@ constructor returns the fake), and every report goes to a tempdir.
 from __future__ import annotations
 
 import contextlib
+import csv
 import io
+from dataclasses import replace
 import json
 import os
 import sys
@@ -17,13 +20,15 @@ import tempfile
 
 from . import pipeline, report, run
 from .attio import Attio, AttioError
-from .bank import (AccountRow, AccountsFileError, read_accounts_file,
-                   stamp_people_found)
+from .bank import (IDENTITY_COLUMNS, AccountRow, AccountsFileError,
+                   read_accounts_file, read_identity_file, stamp_people_found,
+                   write_identity)
 from .ledger import Ledger
 from .normalize import (Row, clean_found_via, clean_persona, merge_found_via,
                         normalize)
 from .queue import Queue
-from .reasons import FLAGS, INGEST_STAGES, REASONS
+from .reasons import (FLAGS, IDENTITY_FLAGS, IDENTITY_REASONS, IDENTITY_STAGES,
+                      INGEST_STAGES, REASONS)
 from .resolve import Resolver
 from .sources import FINDER, GENERIC, choose, read_csv
 from .write import bench_decision, record_sendable
@@ -589,6 +594,7 @@ def test_pipeline_dry() -> None:
            for x in s["stopped"] if x["id"] == "acct:4"], ["row 0"])
     check("stamp summary (dry: would_stamp, zero-people account included)",
           result["stamp"], {"accounts": 6, "would_stamp": 3, "date": TODAY,
+                            "names_fixed": 0, "linkedins_fixed": 0, "stale": 0,
                             "by_reason": {"stamp:no_record_id": 1, "stamp:duplicate": 1,
                                           "stamp:no_company": 1}})
     check("report on disk carries the stamp summary", on_disk["report"]["stamp"],
@@ -806,6 +812,7 @@ def test_stamp_direct() -> None:
           "boom" in next(s.detail for s in stage._stopped if s.id == "acct:1"), True)
     check("direct: nothing stamped", fake.merges, [])
     check("direct: summary", summary, {"accounts": 2, "stamped": 0, "date": TODAY,
+                                       "names_fixed": 0, "linkedins_fixed": 0, "stale": 0,
                                        "by_reason": {"stamp:people_write_failed": 1,
                                                      "stamp:failed": 1}})
 
@@ -822,7 +829,8 @@ def test_stamp_direct() -> None:
     summary = stamp_people_found(FakeAttio([], companies), [], led, today=TODAY)
     check("no accounts: no read, empty stage",
           (summary, led.stage("stamp").balance()),
-          ({"accounts": 0, "would_stamp": 0, "date": TODAY, "by_reason": {}}, None))
+          ({"accounts": 0, "would_stamp": 0, "date": TODAY, "names_fixed": 0,
+            "linkedins_fixed": 0, "stale": 0, "by_reason": {}}, None))
 
 
 def test_accounts_file() -> None:
@@ -832,6 +840,9 @@ def test_accounts_file() -> None:
     check("accounts: people_found parsed", [a.people_found for a in accounts],
           [4, 2, 0, 1, 4, 0])
     check("accounts: ledger id is the file position", accounts[5].ledger_id, "acct:5")
+    check("accounts: an old-format file reads with no identity corrections",
+          {(a.attio_name, a.site_name, a.name_action, a.attio_linkedin, a.linkedin,
+            a.linkedin_action) for a in accounts}, {(None,) * 6})
     with tempfile.TemporaryDirectory() as tmp:
         bad = os.path.join(tmp, "bad.csv")
         with open(bad, "w") as f:
@@ -893,6 +904,440 @@ def test_cli() -> None:
           (None, False))
 
 
+# ------------------------------------------------- identity corrections (C10)
+
+# The finder's identity CSV columns (C9), in order.
+IDENTITY_CSV_COLUMNS = ("record_id", "company_domain", "attio_name", "site_name",
+                        "name_source", "name_action", "attio_linkedin", "linkedin",
+                        "linkedin_source", "linkedin_action", "detail")
+CO_IRT = "00000000-0000-4000-8000-0000000000e5"
+CO_ROBBINS = "00000000-0000-4000-8000-0000000000f6"
+CO_ARTISAN = "00000000-0000-4000-8000-0000000000a7"
+CO_CCL = "00000000-0000-4000-8000-0000000000b8"
+LI_CO = "https://www.linkedin.com/company/"
+
+
+def _identity_crm() -> list[dict]:
+    """One company per identity case, shaped after the proof run's accounts."""
+    companies = [
+        _company(CO_IRT, "irtliving.com", "Highland Ridge Apartments"),
+        _company(CO_ROBBINS, "robbinspropertyllc.com", "Robbins Property Associates LLC"),
+        _company(CO_ARTISAN, "artisanproperties.com", "Artisan Properties"),
+        _company(CO_CCL, "cclmanagement.com", "CCL Management"),
+    ]
+    companies[2]["values"]["linkedin"] = [{"value": LI_CO + "atesian-properties"}]
+    companies[3]["values"]["linkedin"] = [{"value": LI_CO + "cci-management"}]
+    return companies
+
+
+def _identity_rows() -> list[dict]:
+    """i0 name write, i1 keep, i2 linkedin write, i3 unverified with a
+    linkedin write Attio already holds (other case and a trailing slash),
+    i4 i0's company again from a second domain with another site name (the
+    duplicate), i5 no record id, i6 not in Attio."""
+    def row(rid, domain, attio, site, action, li_action="keep", li="", attio_li=""):
+        return {"record_id": rid, "company_domain": domain, "attio_name": attio,
+                "site_name": site, "name_source": "og_site_name" if site else "",
+                "name_action": action, "attio_linkedin": attio_li, "linkedin": li or attio_li,
+                "linkedin_source": "exa" if li_action == "write" else "attio",
+                "linkedin_action": li_action, "detail": ""}
+    return [
+        row(CO_IRT, "irtliving.com", "Highland Ridge Apartments", "IRT Living", "write"),
+        row(CO_ROBBINS, "robbinspropertyllc.com", "Robbins Property Associates LLC",
+            "Robbins Property", "keep"),
+        row(CO_ARTISAN, "artisanproperties.com", "Artisan Properties", "Artisan Properties",
+            "keep", "write", "https://linkedin.com/company/artisan-properties",
+            LI_CO + "atesian-properties"),
+        row(CO_CCL, "cclmanagement.com", "CCL Management", "Beaufort Rentals", "unverified",
+            "write", "HTTPS://WWW.LinkedIn.com/company/CCI-Management/",
+            LI_CO + "cci-management"),
+        row(CO_IRT, "highlandridgeliving.com", "Highland Ridge Apartments",
+            "Highland Ridge Living", "write"),
+        row("", "noid.example.com", "No Id", "No Id Co", "write"),
+        row(CO_MISSING, "missing-pm.example.com", "Gone", "Gone Co", "write"),
+    ]
+
+
+def _write_csv(path: str, columns, rows: list[dict]) -> str:
+    with open(path, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(columns))
+        w.writeheader()
+        for r in rows:
+            w.writerow({c: r.get(c, "") for c in columns})
+    return path
+
+
+def test_identity_file() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        path = _write_csv(os.path.join(tmp, "identity.csv"), IDENTITY_CSV_COLUMNS,
+                          _identity_rows())
+        rows = read_identity_file(path)
+        check("identity file: seven rows", len(rows), 7)
+        check("identity file: i0 read", (rows[0].record_id, rows[0].site_name,
+                                         rows[0].name_action, rows[0].people_found),
+              (CO_IRT, "IRT Living", "write", None))
+        check("identity file: blank cells read as None",
+              (rows[1].attio_linkedin, rows[5].record_id), (None, None))
+        # A new-format accounts.csv (C9): people_found first, then the
+        # identity columns; read_accounts_file reads them all.
+        acct_cols = ("record_id", "company_domain", "people_found") + IDENTITY_COLUMNS
+        acct_rows = [dict(r, people_found=str(i)) for i, r in enumerate(_identity_rows())]
+        apath = _write_csv(os.path.join(tmp, "accounts.csv"), acct_cols, acct_rows)
+        accts = read_accounts_file(apath)
+        check("new-format accounts: identity columns read",
+              (accts[0].people_found, accts[0].site_name, accts[0].name_action,
+               accts[2].linkedin_action, accts[2].linkedin),
+              (0, "IRT Living", "write", "write",
+               "https://linkedin.com/company/artisan-properties"))
+        # The identity command searched nobody: its CSV handed to the stamp
+        # would mark every account in it searched (review finding, 2026-10-05).
+        try:
+            read_accounts_file(path)
+            check("an identity CSV as an accounts file raises", "no error",
+                  "AccountsFileError")
+        except AccountsFileError as e:
+            check("an identity CSV as an accounts file: refused, its columns named",
+                  ("identity CSV" in str(e), "name_source" in str(e)), (True, True))
+        try:
+            read_identity_file(ACCOUNTS_CSV)
+            check("old accounts file as an identity file raises", "no error",
+                  "AccountsFileError")
+        except AccountsFileError as e:
+            check("old accounts file: the missing identity columns are named",
+                  "name_action" in str(e) and "linkedin_action" in str(e), True)
+
+
+def _identity_accounts(tmp: str) -> list[AccountRow]:
+    acct_cols = ("record_id", "company_domain", "people_found") + IDENTITY_COLUMNS
+    # i4 repeats i0's record id (test_identity_duplicate covers it), so the
+    # stamp file uses i0..i3 plus i6.
+    rows = [dict(r, people_found="2")
+            for i, r in enumerate(_identity_rows()) if i in (0, 1, 2, 3, 6)]
+    return read_accounts_file(_write_csv(os.path.join(tmp, "a.csv"), acct_cols, rows))
+
+
+def test_stamp_identity() -> None:
+    """The stamp writes the corrections in the same PUT as people_found_at;
+    keep / unverified write nothing beyond the stamp."""
+    with tempfile.TemporaryDirectory() as tmp:
+        accounts = _identity_accounts(tmp)
+    led = Ledger("ingest", REASONS, FLAGS)
+    fake = FakeAttio([], _identity_crm(), dry_run=False)
+    summary = stamp_people_found(fake, accounts, led, today=TODAY)
+    stage = led.stage("stamp")
+    check("stamp identity: balances", stage.balance(), None)
+    check("stamp identity: one PUT per account, corrections inside it",
+          [(rid, v) for _, rid, v in fake.merges],
+          [(CO_IRT, {"people_found_at": TODAY, "people_found": 2, "name": "IRT Living"}),
+           (CO_ROBBINS, {"people_found_at": TODAY, "people_found": 2}),
+           (CO_ARTISAN, {"people_found_at": TODAY, "people_found": 2,
+                         "linkedin": LI_CO + "artisan-properties"}),
+           (CO_CCL, {"people_found_at": TODAY, "people_found": 2})])
+    check("stamp identity: flags carry old -> new",
+          [(f.id, f.reason, f.detail) for f in stage._flags],
+          [("acct:0", "stamp:name_fixed",
+            f"{CO_IRT} Highland Ridge Apartments -> IRT Living"),
+           ("acct:2", "stamp:linkedin_fixed",
+            f"{CO_ARTISAN} {LI_CO}atesian-properties -> {LI_CO}artisan-properties")])
+    check("stamp identity: summary", summary,
+          {"accounts": 5, "stamped": 4, "date": TODAY, "names_fixed": 1,
+           "linkedins_fixed": 1, "stale": 0, "by_reason": {"stamp:no_company": 1}})
+
+    led = Ledger("ingest", REASONS, FLAGS)
+    fake = FakeAttio([], _identity_crm(), dry_run=True)
+    summary = stamp_people_found(fake, accounts, led, today=TODAY)
+    check("stamp identity dry: nothing written, four PUTs suppressed",
+          (fake.merges, fake.writes_skipped), ([], 4))
+    check("stamp identity dry: the same flags, would_stamp",
+          ([f.reason for f in led.stage("stamp")._flags], summary["would_stamp"],
+           summary["names_fixed"]),
+          (["stamp:name_fixed", "stamp:linkedin_fixed"], 4, 1))
+
+    # A failed PUT writes neither the stamp nor the correction, and flags nothing.
+    led = Ledger("ingest", REASONS, FLAGS)
+    fake = FakeAttio([], _identity_crm(), dry_run=False, fail_merge_ids={CO_IRT})
+    summary = stamp_people_found(fake, accounts[:1], led, today=TODAY)
+    check("stamp identity: a failed PUT stops stamp:failed with no fix flag",
+          ([(s.id, s.reason) for s in led.stage("stamp")._stopped],
+           led.stage("stamp")._flags, summary["names_fixed"]),
+          ([("acct:0", "stamp:failed")], [], 0))
+
+
+def test_write_identity() -> None:
+    check("identity vocabulary: one stage, stops and flags keyed by it",
+          (set(IDENTITY_REASONS), set(IDENTITY_FLAGS)), (set(IDENTITY_STAGES),) * 2)
+    with tempfile.TemporaryDirectory() as tmp:
+        rows = read_identity_file(_write_csv(os.path.join(tmp, "identity.csv"),
+                                             IDENTITY_CSV_COLUMNS, _identity_rows()))
+    led = Ledger("ingest", IDENTITY_REASONS, IDENTITY_FLAGS)
+    fake = FakeAttio([], _identity_crm(), dry_run=False)
+    summary = write_identity(fake, rows, led)
+    stage = led.stage("identity")
+    check("identity: balances", stage.balance(), None)
+    check("identity: writes only the corrections, never the stamp",
+          [(rid, v) for _, rid, v in fake.merges],
+          [(CO_IRT, {"name": "IRT Living"}),
+           (CO_ARTISAN, {"linkedin": LI_CO + "artisan-properties"})])
+    check("identity: stops",
+          {s.id: s.reason for s in stage._stopped},
+          {"acct:1": "identity:nothing_to_write",   # keep
+           "acct:3": "identity:nothing_to_write",   # unverified; Attio already holds the page
+           "acct:4": "identity:duplicate",          # i0's company again
+           "acct:5": "identity:no_record_id",
+           "acct:6": "identity:no_company"})
+    check("identity: nothing_to_write names the actions",
+          next(s.detail for s in stage._stopped if s.id == "acct:3"),
+          f"{CO_CCL} name unverified, linkedin write")
+    check("identity: flags",
+          [(f.id, f.reason) for f in stage._flags],
+          [("acct:0", "identity:name_fixed"), ("acct:2", "identity:linkedin_fixed")])
+    check("identity: summary", summary,
+          {"accounts": 7, "written": 2, "names_fixed": 1, "linkedins_fixed": 1, "stale": 0,
+           "by_reason": {"identity:nothing_to_write": 2, "identity:duplicate": 1,
+                         "identity:no_record_id": 1, "identity:no_company": 1}})
+
+    # Attio already holds the site name: nothing to write.
+    crm = _identity_crm()
+    crm[0]["values"]["name"] = [{"value": "IRT Living"}]
+    led = Ledger("ingest", IDENTITY_REASONS, IDENTITY_FLAGS)
+    fake = FakeAttio([], crm, dry_run=False)
+    write_identity(fake, rows[:1], led)
+    check("identity: a name Attio already holds is not rewritten",
+          ([(s.id, s.reason) for s in led.stage("identity")._stopped], fake.merges),
+          ([("acct:0", "identity:nothing_to_write")], []))
+
+    led = Ledger("ingest", IDENTITY_REASONS, IDENTITY_FLAGS)
+    fake = FakeAttio([], _identity_crm(), dry_run=False, fail_merge_ids={CO_ARTISAN})
+    summary = write_identity(fake, rows[:3], led)
+    check("identity: a failed write stops identity:failed, carries the message",
+          [(s.id, s.reason, "boom" in s.detail) for s in led.stage("identity")._stopped
+           if s.reason == "identity:failed"], [("acct:2", "identity:failed", True)])
+    check("identity: the failed row is not flagged",
+          [f.id for f in led.stage("identity")._flags], ["acct:0"])
+
+    led = Ledger("ingest", IDENTITY_REASONS, IDENTITY_FLAGS)
+    fake = FakeAttio([], _identity_crm(), dry_run=False, fail_by_ids=True)
+    write_identity(fake, rows, led)
+    check("identity: a failed read stops every row identity:failed",
+          ({s.reason for s in led.stage("identity")._stopped},
+           len(led.stage("identity")._stopped), fake.merges),
+          ({"identity:failed"}, 7, []))
+
+
+def test_identity_cli() -> None:
+    """`run identity IDENTITY.csv` dry: reads the companies, writes nothing,
+    and writes a balanced run report."""
+    fake = FakeAttio([], _identity_crm(), dry_run=True)
+    with tempfile.TemporaryDirectory() as tmp, _swap(report, RUNS_DIR=tmp), \
+            _swap(run, Attio=_attio_class(fake)), contextlib.redirect_stdout(io.StringIO()) as out:
+        path = _write_csv(os.path.join(tmp, "identity.csv"), IDENTITY_CSV_COLUMNS,
+                          _identity_rows())
+        code = run.main(["identity", path, "--label", "identity-cli"])
+        files = os.listdir(os.path.join(tmp, "ingest"))
+        with open(os.path.join(tmp, "ingest", files[0])) as f:
+            on_disk = json.load(f)
+    check("identity cli: exit 0", code, 0)
+    check("identity cli: one report, labelled",
+          (len(files), files[0].endswith("-identity-cli.json")), (1, True))
+    check("identity cli: report balanced, not applied", (on_disk["balanced"], on_disk["applied"]),
+          (True, False))
+    stage = on_disk["stages"][0]
+    check("identity cli: one identity stage that balances",
+          ([s["name"] for s in on_disk["stages"]],
+           stage["arrived"] == stage["passed"] + len(stage["stopped"]), stage["arrived"]),
+          (["identity"], True, 7))
+    check("identity cli: dry summary", (on_disk["report"]["identity"]["would_write"],
+                                        on_disk["report"]["identity"]["names_fixed"]), (2, 1))
+    check("identity cli: one read, nothing written",
+          ([c[0] for c in fake.calls], fake.merges, fake.writes_skipped),
+          (["by_ids"], [], 2))
+    check("identity cli: prints the proposed name change",
+          "Highland Ridge Apartments -> IRT Living" in out.getvalue(), True)
+    check("identity cli: DRY RUN banner", "DRY RUN" in out.getvalue(), True)
+
+    fake = FakeAttio([], _identity_crm())
+    with tempfile.TemporaryDirectory() as tmp, _swap(report, RUNS_DIR=tmp), \
+            _swap(run, Attio=_attio_class(fake)), contextlib.redirect_stdout(io.StringIO()) as out:
+        code = run.main(["identity", ACCOUNTS_CSV])
+    check("identity cli: an old accounts file exits 1 before any Attio call",
+          (code, "STOP" in out.getvalue(), fake.calls), (1, True, []))
+
+    # `run --accounts-file` with a new-format accounts file: the stamp line
+    # names the correction it would write in the same PUT.
+    people, companies = _crm()
+    fake = FakeAttio(people, companies, dry_run=True)
+    with tempfile.TemporaryDirectory() as tmp, _swap(report, RUNS_DIR=tmp), \
+            _swap(run, Attio=_attio_class(fake)), contextlib.redirect_stdout(io.StringIO()) as out:
+        old_rows, _ = read_csv(ACCOUNTS_CSV)
+        rows = [dict(r, attio_name="Alpha PM", site_name="Alpha Property Management",
+                     name_action="write")
+                if r["company_domain"] == "alpha-pm.example.com" else r for r in old_rows]
+        accounts = _write_csv(os.path.join(tmp, "accounts.csv"),
+                              ("record_id", "company_domain", "people_found") + IDENTITY_COLUMNS,
+                              rows)
+        code = run.main(["run", PEOPLE_CSV, "--source", "finder", "--accounts-file", accounts,
+                         "--no-llm", "--label", "bank-identity"])
+        with open(os.path.join(tmp, "ingest", os.listdir(os.path.join(tmp, "ingest"))[0])) as f:
+            on_disk = json.load(f)
+    check("run with identity columns: exit 0, balanced", (code, on_disk["balanced"]), (0, True))
+    check("run with identity columns: one name fix, alpha only (a0; a4 is its duplicate)",
+          [(x["id"], x["reason"]) for st in on_disk["stages"] if st["name"] == "stamp"
+           for x in st["flags"]], [("acct:0", "stamp:name_fixed")])
+    check("run with identity columns: the stamp line names it",
+          ("1 company names" in out.getvalue(),
+           "Alpha PM -> Alpha Property Management" in out.getvalue()), (True, True))
+    check("run with identity columns: dry, nothing written", fake.merges, [])
+
+
+def _identity_run(crm: list[dict], rows: list[AccountRow]):
+    led = Ledger("ingest", IDENTITY_REASONS, IDENTITY_FLAGS)
+    fake = FakeAttio([], crm, dry_run=False)
+    summary = write_identity(fake, rows, led)
+    return fake, summary, led.stage("identity")
+
+
+def test_identity_stale() -> None:
+    """A correction is written only while Attio still holds what the finder
+    read (review finding, 2026-10-05): a name or page someone changed after
+    the file was made is never overwritten, by the identity run or the stamp."""
+    with tempfile.TemporaryDirectory() as tmp:
+        rows = read_identity_file(_write_csv(os.path.join(tmp, "identity.csv"),
+                                             IDENTITY_CSV_COLUMNS, _identity_rows()))
+        accounts = _identity_accounts(tmp)
+
+    # i0: a human corrected the building name after the finder read it.
+    crm = _identity_crm()
+    crm[0]["values"]["name"] = [{"value": "IRT Living Communities"}]
+    fake, summary, stage = _identity_run(crm, rows[:1])
+    check("stale name: the identity run writes nothing", fake.merges, [])
+    check("stale name: stops identity:stale, naming what Attio holds and what the file read",
+          [(s.id, s.reason, "'IRT Living Communities'" in s.detail,
+            "'Highland Ridge Apartments'" in s.detail) for s in stage._stopped],
+          [("acct:0", "identity:stale", True, True)])
+    check("stale name: counted stale, not fixed", (summary["stale"], summary["names_fixed"]),
+          (1, 0))
+    led = Ledger("ingest", REASONS, FLAGS)
+    fake = FakeAttio([], crm, dry_run=False)
+    summary = stamp_people_found(fake, accounts[:1], led, today=TODAY)
+    check("stale name: the stamp still stamps, without the name",
+          [(rid, v) for _, rid, v in fake.merges],
+          [(CO_IRT, {"people_found_at": TODAY, "people_found": 2})])
+    check("stale name: the stamp flags it",
+          ([(f.id, f.reason) for f in led.stage("stamp")._flags], summary["stale"],
+           summary["names_fixed"]), ([("acct:0", "stamp:name_stale")], 1, 0))
+
+    # i2: a human cleared the wrong page, or set another, after the read.
+    for label, held in (("cleared", []),
+                        ("changed", [{"value": LI_CO + "artisan-properties-llc"}])):
+        crm = _identity_crm()
+        crm[2]["values"]["linkedin"] = held
+        fake, _, stage = _identity_run(crm, rows[2:3])
+        check(f"stale linkedin ({label}): the identity run writes nothing",
+              (fake.merges, [s.reason for s in stage._stopped]), ([], ["identity:stale"]))
+        led = Ledger("ingest", REASONS, FLAGS)
+        fake = FakeAttio([], crm, dry_run=False)
+        stamp_people_found(fake, accounts[2:3], led, today=TODAY)
+        check(f"stale linkedin ({label}): the stamp leaves the page alone, flagged",
+              ([v for _, _, v in fake.merges], [f.reason for f in led.stage("stamp")._flags]),
+              ([{"people_found_at": TODAY, "people_found": 2}], ["stamp:linkedin_stale"]))
+
+    # One stale correction, one fresh: only the fresh one is written.
+    mixed = replace(rows[2], name_action="write", attio_name="Artisan Props",
+                    site_name="Artisan Properties Group")
+    fake, summary, stage = _identity_run(_identity_crm(), [mixed])
+    check("one stale, one fresh: only the fresh correction is written",
+          [(rid, v) for _, rid, v in fake.merges],
+          [(CO_ARTISAN, {"linkedin": LI_CO + "artisan-properties"})])
+    check("one stale, one fresh: passes, flagged both ways",
+          (stage._stopped, [f.reason for f in stage._flags], summary["stale"]),
+          ([], ["identity:linkedin_fixed", "identity:name_stale"], 1))
+
+    # The guard reads Attio the way the finder did (C8): a name that is only
+    # the domain, or blank, was read as no name; spaces around it don't count.
+    for label, held, read in (("domain as name", "IRTLiving.com", None),
+                              ("blank name", None, None),
+                              ("padded name", "  Highland Ridge Apartments ",
+                               "Highland Ridge Apartments")):
+        crm = _identity_crm()
+        crm[0]["values"]["name"] = [{"value": held}] if held else []
+        fake, _, _ = _identity_run(crm, [replace(rows[0], attio_name=read)])
+        check(f"unchanged name ({label}): written", [v for _, _, v in fake.merges],
+              [{"name": "IRT Living"}])
+
+    # LinkedIn compares as a page: the one the file read, spelled another way.
+    crm = _identity_crm()
+    crm[2]["values"]["linkedin"] = [{"value": "http://linkedin.com/company/Atesian-Properties/"}]
+    fake, _, _ = _identity_run(crm, rows[2:3])
+    check("unchanged linkedin (other spelling): written", [v for _, _, v in fake.merges],
+          [{"linkedin": LI_CO + "artisan-properties"}])
+    # A homepage page for a company Attio had none for (linkedin_source 'homepage').
+    homepage = replace(rows[2], attio_linkedin=None)
+    crm = _identity_crm()
+    crm[2]["values"]["linkedin"] = []
+    fake, _, _ = _identity_run(crm, [homepage])
+    check("homepage page, Attio still has none: written", [v for _, _, v in fake.merges],
+          [{"linkedin": LI_CO + "artisan-properties"}])
+    fake, _, stage = _identity_run(_identity_crm(), [homepage])
+    check("homepage page, Attio got one since: not written",
+          (fake.merges, [s.reason for s in stage._stopped]), ([], ["identity:stale"]))
+
+
+def test_identity_duplicate() -> None:
+    """One company on two rows (two domains, two site names): the first row
+    wins in the identity run as in the stamp, so the same file writes the
+    same name either way (review finding, 2026-10-05)."""
+    picked = [r for i, r in enumerate(_identity_rows()) if i in (0, 4)]
+    with tempfile.TemporaryDirectory() as tmp:
+        rows = read_identity_file(_write_csv(os.path.join(tmp, "identity.csv"),
+                                             IDENTITY_CSV_COLUMNS, picked))
+        accounts = read_accounts_file(_write_csv(
+            os.path.join(tmp, "accounts.csv"),
+            ("record_id", "company_domain", "people_found") + IDENTITY_COLUMNS,
+            [dict(r, people_found="2") for r in picked]))
+    fake, summary, stage = _identity_run(_identity_crm(), rows)
+    check("duplicate: one write, the first row's name",
+          [(rid, v) for _, rid, v in fake.merges], [(CO_IRT, {"name": "IRT Living"})])
+    check("duplicate: the second row stops identity:duplicate, naming the first",
+          [(s.id, s.reason, s.detail) for s in stage._stopped],
+          [("acct:1", "identity:duplicate", f"{CO_IRT} row 0")])
+    check("duplicate: one fix counted, one flag",
+          (summary["names_fixed"], [f.detail for f in stage._flags]),
+          (1, [f"{CO_IRT} Highland Ridge Apartments -> IRT Living"]))
+    led = Ledger("ingest", REASONS, FLAGS)
+    fake = FakeAttio([], _identity_crm(), dry_run=False)
+    stamp_people_found(fake, accounts, led, today=TODAY)
+    check("duplicate: the stamp fed the same rows writes the same name",
+          ([v.get("name") for _, _, v in fake.merges],
+           [s.reason for s in led.stage("stamp")._stopped]),
+          (["IRT Living"], ["stamp:duplicate"]))
+
+
+def test_identity_csv_refused_as_accounts_file() -> None:
+    """`run --accounts-file <the -identity.csv>` would stamp people_found_at
+    on accounts the free identity command never searched, and the planner
+    would never send them to the finder. Both callers refuse it before any
+    Attio work (review finding, 2026-10-05)."""
+    people, companies = _crm()
+    fake = FakeAttio(people, companies)
+    with tempfile.TemporaryDirectory() as tmp, _swap(report, RUNS_DIR=tmp), \
+            _swap(run, Attio=_attio_class(fake)), contextlib.redirect_stdout(io.StringIO()) as out:
+        path = _write_csv(os.path.join(tmp, "2026-10-05-batch-identity.csv"),
+                          IDENTITY_CSV_COLUMNS, _identity_rows())
+        code = run.main(["run", PEOPLE_CSV, "--source", "finder", "--accounts-file", path,
+                         "--no-llm"])
+        wrote = os.path.exists(os.path.join(tmp, "ingest"))
+        with _swap(pipeline, Attio=_attio_class(fake)):
+            result = pipeline.run_pipeline(PEOPLE_CSV, source="finder", use_llm=False,
+                                           label="refused", report_dir=tmp,
+                                           accounts_file=path, today=TODAY)
+    check("cli: an identity CSV as --accounts-file exits 1, saying why",
+          (code, "STOP" in out.getvalue(), "identity CSV" in out.getvalue()), (1, True, True))
+    check("cli: no Attio call, no report", (fake.calls, wrote), ([], False))
+    check("pipeline: refused as a bad accounts file", (result["ok"], result["error"]),
+          (False, "accounts_file"))
+    check("pipeline: no Attio call", fake.calls, [])
+
+
 def test_enqueue() -> None:
     fake = FakeAttio([], [], dry_run=False, queued=["p-in"])
     q = Queue(fake)
@@ -938,7 +1383,9 @@ TESTS = (
     test_pipeline_apply_writes, test_first_banking_label_set,
     test_limit_with_accounts_file_refused,
     test_pipeline_write_failure_holds_the_account, test_stamp_direct, test_accounts_file,
-    test_cli, test_enqueue, test_already_queued_pages,
+    test_cli, test_identity_file, test_stamp_identity, test_write_identity, test_identity_cli,
+    test_identity_stale, test_identity_duplicate, test_identity_csv_refused_as_accounts_file,
+    test_enqueue, test_already_queued_pages,
 )
 
 

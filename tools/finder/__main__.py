@@ -1,8 +1,9 @@
 """
-`python3 -m tools.finder <run|find|contact> ...` — argparse-only dispatch.
+`python3 -m tools.finder <run|find|identity|contact> ...` — argparse-only dispatch.
 
-Each subcommand is imported only when it is asked for, so `find` never
-loads the email modules the old `run` path needs, and a missing `contact`
+Each subcommand is imported only when it is asked for, so `find` (and
+`identity`, the free homepage check that lives in `find.py`) never loads
+the email modules the old `run` path needs, and a missing `contact`
 module (WP-B builds it, contract C4) is a clear message, not a crash of
 the other two.
 """
@@ -14,6 +15,7 @@ USAGE = (
     'usage: python3 -m tools.finder <command> ...\n'
     '  find    (--accounts-file PATH | --account DOMAIN) --label L [--cap-usd N] '
     '[--fixtures DIR] [--no-model]\n'
+    '  identity (--accounts-file PATH | --account DOMAIN) --label L [--fixtures DIR]   (free)\n'
     '  contact --picks PATH --label L [--apply] [--cap-usd N]\n'
     '  run     (--accounts N | --account DOMAIN) [--apply] [--label TEXT] [--cap-usd FLOAT] '
     '[--demand PATH] [--fixtures DIR] [--no-report] [--no-llm]'
@@ -42,6 +44,9 @@ def main(argv: list[str] | None = None) -> int:
     if command == 'find':
         from . import find
         return find.main(rest)
+    if command == 'identity':
+        from . import find
+        return find.identity_main(rest)
     if command == 'contact':
         return _contact(rest)
     print(USAGE, file=sys.stderr)

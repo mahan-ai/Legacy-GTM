@@ -5,12 +5,14 @@ missed, 8 of them nowhere else (`context/outbound-2026-10.html`).
 
 Three steps per account, ledger unit `site:<domain>` (stage website):
 
-1. Fetch the homepage and the usual paths (`team_pages.paths`) on the host
-   the homepage ends up on (a firm that moved domains redirects; the old
-   host's /team usually 404s). Free. Keep pages whose text holds people
-   words (`team_pages.keywords`).
+1. Take the homepage the identity station already fetched (`fetch_home`,
+   one fetch per account per run) and fetch the usual paths
+   (`team_pages.paths`) on the host the homepage ends up on (a firm that
+   moved domains redirects; the old host's /team usually 404s). Free. Keep
+   pages whose text holds people words (`team_pages.keywords`).
 2. Only when no page qualifies: one Exa search restricted to the firm's
-   domain (about $0.01, budgeted).
+   domain (about $0.01, budgeted), for the firm's own site name when the
+   identity station is fixing a building name in Attio.
 3. One cheap-model call per account copies name + title off the page text.
 
 The model may only copy. Every returned row is checked against the page
@@ -107,10 +109,11 @@ def _is_error(status: int) -> bool:
     return status == 0 or status in (401, 403, 429) or status >= 500
 
 
-def gather_pages(account: Account, *, fetch: PageFetcher, config: dict) -> tuple[list[Page], dict]:
-    """Free fetches only. Returns the people pages (text already converted)
-    and {final_host, redirected, errors}."""
-    tp = config['team_pages']
+def fetch_home(account: Account, *, fetch: PageFetcher) -> tuple[Page, int]:
+    """The firm's homepage, fetched once per account per run: the identity
+    station reads the firm's name and LinkedIn link off it, and the website
+    reader reuses it as its first page. https first, http when https gets no
+    answer. Returns (page, fetch errors)."""
     errors = 0
     home = fetch(f'https://{account.domain}/')
     if home.status == 0:
@@ -118,6 +121,16 @@ def gather_pages(account: Account, *, fetch: PageFetcher, config: dict) -> tuple
         home = fetch(f'http://{account.domain}/')
     if _is_error(home.status):
         errors += 1
+    return home, errors
+
+
+def gather_pages(account: Account, *, fetch: PageFetcher, config: dict,
+                 home: tuple[Page, int] | None = None) -> tuple[list[Page], dict]:
+    """Free fetches only. `home` is `fetch_home`'s answer when the identity
+    station already has it (never fetched twice). Returns the people pages
+    (text already converted) and {final_host, redirected, errors}."""
+    tp = config['team_pages']
+    home, errors = home if home is not None else fetch_home(account, fetch=fetch)
     final_host = bare_domain(urlparse(home.url).hostname or '') or account.domain
     scheme = 'http' if home.status and home.url.startswith('http://') else 'https'
     candidates = [home] + [fetch(f'{scheme}://{final_host}{path}') for path in tp['paths']]
@@ -145,16 +158,19 @@ class ExaFailed(RuntimeError):
 
 
 def exa_search(account: Account, *, transport: Transport, config: dict, api_key: str,
-               final_host: str | None = None) -> tuple[list[Page], float | None]:
+               final_host: str | None = None,
+               name: str | None = None) -> tuple[list[Page], float | None]:
     """One site-restricted search for the firm's leadership page, used only
-    when no usual path had people words. Returns the people pages and Exa's
-    own cost when it reports one."""
+    when no usual path had people words. `name` is the firm's own site name
+    when the identity station is fixing the Attio name (a building name finds
+    a building's page). Returns the people pages and Exa's own cost when it
+    reports one."""
     tp = config['team_pages']
     domains = [account.domain]
     if final_host and final_host != account.domain:
         domains.append(final_host)
     body = {
-        'query': f'{account.name} leadership team',
+        'query': f'{name or account.name} leadership team',
         'numResults': tp['exa_num_results'],
         'includeDomains': domains,
         'contents': {'text': {'maxCharacters': tp['exa_max_chars']}},
@@ -294,11 +310,18 @@ def site_row_id(account: Account) -> str:
 
 def read_team_pages(accounts: list[Account], website_stage, extract_stage, *,
                     fetch: PageFetcher, exa_transport: Transport, model, config: dict,
-                    budget: Budget, exa_key: str | None,
-                    use_model: bool = True) -> tuple[list[SourceRecord], dict[str, str]]:
-    """Run the website source for every account. Returns the extracted
-    people as SourceRecords and {domain: 'passed' | stop code}."""
+                    budget: Budget, exa_key: str | None, use_model: bool = True,
+                    homes: dict[str, tuple[Page, int]] | None = None,
+                    exa_names: dict[str, str] | None = None,
+                    ) -> tuple[list[SourceRecord], dict[str, str]]:
+    """Run the website source for every account. `homes` are the homepages
+    the identity station fetched ({domain: fetch_home answer}); `exa_names`
+    the site names to search Exa for ({domain: name}, only where the Attio
+    name is being fixed). Returns the extracted people as SourceRecords and
+    {domain: 'passed' | stop code}."""
     tp = config['team_pages']
+    homes = homes or {}
+    exa_names = exa_names or {}
     website_stage.arrive([site_row_id(a) for a in accounts])
     status: dict[str, str] = {}
 
@@ -314,7 +337,8 @@ def read_team_pages(accounts: list[Account], website_stage, extract_stage, *,
     # Phase A: free fetches, concurrent. Workers touch no ledger and no budget.
     workers = max(1, min(tp['max_concurrent'], len(accounts) or 1))
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        gathered = list(pool.map(lambda a: gather_pages(a, fetch=fetch, config=config), accounts))
+        gathered = list(pool.map(lambda a: gather_pages(a, fetch=fetch, config=config,
+                                                        home=homes.get(a.domain)), accounts))
 
     # Phase B: flags and the paid Exa fallback, main thread, input order.
     ready: list[tuple[Account, list[Page]]] = []
@@ -333,7 +357,8 @@ def read_team_pages(accounts: list[Account], website_stage, extract_stage, *,
                 continue
             try:
                 pages, usd = exa_search(account, transport=exa_transport, config=config,
-                                        api_key=exa_key, final_host=info['final_host'])
+                                        api_key=exa_key, final_host=info['final_host'],
+                                        name=exa_names.get(account.domain))
             except ExaFailed as error:
                 stop(account, 'website:exa_failed', str(error)[:200])
                 continue

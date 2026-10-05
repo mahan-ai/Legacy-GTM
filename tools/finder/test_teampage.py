@@ -33,7 +33,7 @@ from .config import load as load_config  # noqa: E402
 from .http import Page, Response  # noqa: E402
 from .model import FixtureModel  # noqa: E402
 from .reasons import FIND_FLAGS, FIND_REASONS  # noqa: E402
-from .teampage import gather_pages, html_to_text, read_team_pages  # noqa: E402
+from .teampage import fetch_home, gather_pages, html_to_text, read_team_pages  # noqa: E402
 
 FAILURES: list[str] = []
 _HERE = os.path.dirname(os.path.abspath(__file__))
@@ -312,8 +312,32 @@ def test_flags_fetch_errors_and_truncated() -> None:
     balanced('flags', ledger)
 
 
+def test_homepage_reused_and_site_name_query() -> None:
+    """C9: the identity station's homepage is never fetched again, and the
+    Exa site search asks for the site's own name where the identity station
+    is fixing the Attio name (and for the Attio name everywhere else)."""
+    rec = Recorder()
+    homes = {d: fetch_home(a, fetch=rec.fetch) for d, a in zip(DOMAINS, accounts())}
+    rec.fetched.clear()
+    ledger = Ledger('finder', FIND_REASONS, FIND_FLAGS)
+    _records, status = read_team_pages(
+        accounts(), ledger.stage('website'), ledger.stage('extract'), fetch=rec.fetch,
+        exa_transport=rec.exa_transport, model=rec.clients['model'], config=CONFIG,
+        budget=Budget(CONFIG['usd_per_run'], CONFIG['unit_cost_usd']),
+        exa_key=rec.clients['exa_key'], homes=homes,
+        exa_names={'gamma-rentals.com': 'Gamma Living Co'})
+    check('no homepage fetched a second time',
+          [u for u in rec.fetched if u.endswith('/') and u.count('/') == 3], [])
+    check('same answers as fetching the homepage here', status['beta-homes.com'], 'passed')
+    check('Exa asks for the site name where the name is being fixed',
+          [(b['includeDomains'][0], b['query']) for b in rec.exa],
+          [('gamma-rentals.com', 'Gamma Living Co leadership team'),
+           ('delta-realty.com', 'Delta Realty leadership team')])
+    balanced('homes', ledger)
+
+
 TESTS = (
-    test_fixture_rows, test_alpha_pages, test_model_unavailable_before_any_spend,
+    test_fixture_rows, test_alpha_pages, test_homepage_reused_and_site_name_query, test_model_unavailable_before_any_spend,
     test_model_error, test_no_people, test_exa_failed, test_budget_exceeded,
     test_flags_fetch_errors_and_truncated,
 )

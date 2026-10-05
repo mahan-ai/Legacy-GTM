@@ -10,10 +10,12 @@ across sources. Emails come later, only for the people the planner picks
 (`contact`, C4). Nothing here looks up, guesses or verifies an email, and
 nothing writes to Attio; `tools/ingest` banks the CSV (C2).
 
-Seven ledger stations, one report:
+Eight ledger stations, one report:
 
     account   acct:<domain>          the file line resolves to an Attio company (+ its banked people)
-    linkedin  pull:<domain>:<E|L|O|X> four persona pulls per account
+    identity  acct:<domain>          the homepage, fetched once: the firm's own name and LinkedIn link (C8)
+    linkedin  pull:<domain>:<E|L|O|X> four persona pulls per account; when all four answer empty
+                                     (or there is no page), one repair and pull:<domain>:<key>:r (C9)
     website   site:<domain>          team pages (or one Exa search) read by the cheap model
     extract   xr:<domain>:<i>        each name the model read is literally on the page
     label     SourceRecord.ledger_id persona from the title (rules, model tail)
@@ -22,6 +24,10 @@ Seven ledger stations, one report:
 
 `find_batch(...)` takes every outside effect as an argument (or builds it
 from `--fixtures`), so tests run the whole thing offline.
+
+`python3 -m tools.finder identity` (C9) runs only the first two stations:
+free homepage fetches, no pulls, no Exa, no model, and writes the name and
+LinkedIn corrections it would make to `<date>-<label>-identity.csv`.
 """
 from __future__ import annotations
 
@@ -30,6 +36,7 @@ import csv
 import os
 import re
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
 from ..ingest import report as report_mod
@@ -37,19 +44,28 @@ from ..ingest.attio import Attio
 from ..ingest.ledger import Ledger, LedgerError
 from . import accounts as accounts_mod
 from . import http as http_mod
+from . import identity as identity_mod
 from . import merge as merge_mod
 from . import persona as persona_mod
 from . import pulls as pulls_mod
 from . import teampage as teampage_mod
 from .budget import Budget
 from .config import load as load_config
+from .http import Page
+from .identity import Identity
 from .models import Account, FoundPerson, SourceRecord, bare_domain
 from .reasons import FIND_FLAGS, FIND_REASONS, FIND_STAGES
 
 FIND_CSV_COLUMNS = ('first_name', 'last_name', 'full_name', 'job_title', 'linkedin',
                     'company_domain', 'company_name', 'persona', 'target_level', 'role_type',
                     'found_via', 'source_list')
-ACCOUNTS_CSV_COLUMNS = ('record_id', 'company_domain', 'people_found')
+# C1 as extended by C9: the first three columns unchanged and first; the
+# rest carry the identity station's corrections for the ingest stamp (C10).
+ACCOUNTS_CSV_COLUMNS = ('record_id', 'company_domain', 'people_found', 'attio_name', 'site_name',
+                        'name_action', 'attio_linkedin', 'linkedin', 'linkedin_action')
+IDENTITY_CSV_COLUMNS = ('record_id', 'company_domain', 'attio_name', 'site_name', 'name_source',
+                        'name_action', 'attio_linkedin', 'linkedin', 'linkedin_source',
+                        'linkedin_action', 'detail')
 BATCH_CAP = 25  # accounts per batch, the hard rule of 2026-09-15 (decisions.md)
 
 # A source that could not run (I6, 2026-10-05): the account keeps every
@@ -137,6 +153,84 @@ def _account_station(stage, pairs: list[tuple[dict, Account | None]],
     return searched
 
 
+def _identity_station(stage, searched: list[Account], *, fetch,
+                      config: dict) -> tuple[dict[str, Identity], dict[str, tuple[Page, int]]]:
+    """Every account passes (C8). The homepage is fetched here, once, in a
+    thread pool; the website reader reuses it. Flags say what the identity
+    station would correct. When Attio has no company page and the homepage
+    links exactly one, the pulls use it (`account.linkedin` is set to it).
+    Returns ({domain: Identity}, {domain: fetch_home answer})."""
+    stage.arrive([a.ledger_id for a in searched])
+    workers = max(1, min(config['team_pages']['max_concurrent'], len(searched) or 1))
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        homes = list(pool.map(lambda a: teampage_mod.fetch_home(a, fetch=fetch), searched))
+    identities: dict[str, Identity] = {}
+    for account, (home, _errors) in zip(searched, homes):
+        ident = identity_mod.site_identity(account, home)
+        identities[account.domain] = ident
+        row = account.ledger_id
+        if ident.name_action == 'write':
+            stage.flag(row, 'identity:name_fix', detail=f'{ident.attio_name} -> {ident.site_name}')
+        elif ident.name_action == 'unverified':
+            shown = f"site: {ident.site_name}; " if ident.site_name else ''
+            stage.flag(row, 'identity:name_unverified', detail=(shown + ident.detail)[:300])
+        if ident.linkedin_source == 'homepage':
+            stage.flag(row, 'identity:linkedin_from_homepage', detail=ident.linkedin or '')
+            account.linkedin = ident.linkedin
+        stage.pass_on(row)
+    return identities, {a.domain: home for a, home in zip(searched, homes)}
+
+
+_REPAIR_ON = ('linkedin:empty', 'linkedin:no_company_linkedin')
+
+
+def _needs_repair(status: dict[str, str]) -> bool:
+    """All four pulls answered empty, or none could run for want of a page."""
+    codes = {status.get(key) for key in pulls_mod.PULL_KEYS}
+    return len(codes) == 1 and codes.pop() in _REPAIR_ON
+
+
+def _repair_step(stage, searched: list[Account], identities: dict[str, Identity],
+                 homes: dict[str, tuple[Page, int]], pull_status: dict, *, clients: dict,
+                 config: dict, budget: Budget) -> list[SourceRecord]:
+    """Repair on empty (C9): at most one repair per account per run, in the
+    main thread, in input order. The homepage link first (free), else one
+    Exa company search ($0.007, gated: no room in the budget = no search).
+    A different page found -> the four pulls run once more on it, ledgered
+    `pull:<domain>:<key>:r`, and their status replaces the first set's for
+    the result stage. Flags sit on the account's first pull row. Returns
+    the second set's records."""
+    repaired: list[Account] = []
+    for account in searched:
+        if not _needs_repair(pull_status.get(account.domain, {})):
+            continue
+        before = identities[account.domain]
+        key = clients.get('exa_key')
+        if budget.would_exceed('exa_company'):
+            key = None
+        after, usd = identity_mod.repair_linkedin(
+            account, before, homes[account.domain][0], transport=clients['exa_transport'],
+            api_key=key, config=config)
+        if usd:
+            budget.charge('exa_company', usd=usd)
+        identities[account.domain] = after
+        row = pulls_mod.pull_row_id(account, pulls_mod.PULL_KEYS[0])
+        if after.linkedin and not identity_mod.same_page(after.linkedin, before.linkedin):
+            stage.flag(row, 'linkedin:repaired',
+                       detail=f"{before.linkedin or 'none'} -> {after.linkedin}")
+            account.linkedin = after.linkedin
+            repaired.append(account)
+        else:
+            stage.flag(row, 'linkedin:repair_none',
+                       detail=after.detail.rsplit('; ', 1)[-1][:300])
+    if not repaired:
+        return []
+    records, status = pulls_mod.run_pulls(repaired, stage, apify=clients.get('apify'),
+                                          config=config, budget=budget, suffix=':r')
+    pull_status.update(status)
+    return records
+
+
 def _sources(account: Account, pull_status: dict,
              site_status: dict) -> tuple[list[str], list[str]]:
     """(answered, failed) source names for one account. A source is answered
@@ -211,13 +305,23 @@ def _write_people_csv(path: str, people: list[FoundPerson], source_list: str) ->
             })
 
 
-def _write_accounts_csv(path: str, complete: list[Account], counts: dict[str, int]) -> None:
+def _identity_row(account: Account, ident: Identity | None, columns: tuple) -> dict:
+    """The identity columns of one account; blanks when no identity was read."""
+    values = {'record_id': account.record_id, 'company_domain': account.domain}
+    if ident is not None:
+        values.update({k: v or '' for k, v in vars(ident).items() if k != 'domain'})
+    return {c: values.get(c, '') for c in columns}
+
+
+def _write_accounts_csv(path: str, complete: list[Account], counts: dict[str, int],
+                        identities: dict[str, Identity]) -> None:
     with open(path, 'w', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=ACCOUNTS_CSV_COLUMNS)
         writer.writeheader()
         for account in complete:
-            writer.writerow({'record_id': account.record_id, 'company_domain': account.domain,
-                             'people_found': counts.get(account.domain, 0)})
+            row = _identity_row(account, identities.get(account.domain), ACCOUNTS_CSV_COLUMNS)
+            row['people_found'] = counts.get(account.domain, 0)
+            writer.writerow(row)
 
 
 def _count(values) -> dict[str, int]:
@@ -227,8 +331,26 @@ def _count(values) -> dict[str, int]:
     return out
 
 
+def _identity_summary(identities: dict[str, Identity]) -> dict:
+    """The report's identity block: action counts and every correction."""
+    values = list(identities.values())
+    return {
+        'name_actions': _count(i.name_action for i in values),
+        'linkedin_actions': _count(i.linkedin_action for i in values),
+        'name_changes': [{'domain': i.domain, 'old': i.attio_name, 'new': i.site_name,
+                          'source': i.name_source} for i in values if i.name_action == 'write'],
+        'name_unverified': [{'domain': i.domain, 'attio_name': i.attio_name,
+                             'site_name': i.site_name, 'detail': i.detail}
+                            for i in values if i.name_action == 'unverified'],
+        'linkedin_changes': [{'domain': i.domain, 'old': i.attio_linkedin, 'new': i.linkedin,
+                              'source': i.linkedin_source}
+                             for i in values if i.linkedin_action == 'write'],
+    }
+
+
 def _account_stats(searched: list[Account], li: list[SourceRecord], web: list[SourceRecord],
-                   people: list[FoundPerson], pull_status: dict, site_status: dict) -> list[dict]:
+                   people: list[FoundPerson], pull_status: dict, site_status: dict,
+                   identities: dict[str, Identity]) -> list[dict]:
     stats = []
     for account in searched:
         d = account.domain
@@ -237,6 +359,8 @@ def _account_stats(searched: list[Account], li: list[SourceRecord], web: list[So
         stats.append({
             'domain': d,
             'record_id': account.record_id,
+            'identity': {k: v for k, v in vars(identities[d]).items() if k != 'domain'}
+            if d in identities else None,
             'pulls': {key: {'status': pull_status.get(d, {}).get(key),
                             'people': sum(1 for r in mine_li if key in r.pulls)}
                       for key in pulls_mod.PULL_KEYS},
@@ -253,7 +377,7 @@ def _cost(budget: Budget, searched: int, people: int) -> dict:
     total = round(budget.spent_usd, 4)
     return {
         'apify_usd': round(by_kind.get('persona_profile', 0.0), 4),
-        'exa_usd': round(by_kind.get('exa_search', 0.0), 4),
+        'exa_usd': round(by_kind.get('exa_search', 0.0) + by_kind.get('exa_company', 0.0), 4),
         'llm_usd': round(by_kind.get('llm_extract', 0.0) + by_kind.get('llm_persona', 0.0), 6),
         'total_usd': total,
         'accounts_searched': searched,
@@ -334,6 +458,7 @@ def find_batch(*, accounts_file: str | None = None, account_domain: str | None =
     pull_status: dict = {}
     site_status: dict = {}
     model_stats: dict = {}
+    identities: dict[str, Identity] = {}
     complete: list[Account] = []
     incomplete: list[dict] = []
     partial: list[dict] = []
@@ -342,15 +467,23 @@ def find_batch(*, accounts_file: str | None = None, account_domain: str | None =
         pairs = accounts_mod.load_for_find(c['attio'], refs)
         bank, bank_error = _load_bank(c['attio'], [a for _, a in pairs if a is not None])
         searched = _account_station(ledger.stage('account'), pairs, bank_error)
+        identities, homes = _identity_station(ledger.stage('identity'), searched,
+                                              fetch=c['fetch'], config=cfg)
         li, pull_status = pulls_mod.run_pulls(
             searched, ledger.stage('linkedin'), apify=c.get('apify'), config=cfg, budget=budget)
+        li += _repair_step(ledger.stage('linkedin'), searched, identities, homes, pull_status,
+                           clients=c, config=cfg, budget=budget)
         web, site_status = teampage_mod.read_team_pages(
             searched, ledger.stage('website'), ledger.stage('extract'),
             fetch=c['fetch'], exa_transport=c['exa_transport'], model=model, config=cfg,
-            budget=budget, exa_key=c.get('exa_key'), use_model=use_model)
+            budget=budget, exa_key=c.get('exa_key'), use_model=use_model, homes=homes,
+            exa_names={d: i.site_name for d, i in identities.items()
+                       if i.name_action == 'write' and i.site_name})
         labelled = persona_mod.label_records(
             li + web, ledger.stage('label'), model=model, budget=budget, config=cfg,
-            model_stats=model_stats)
+            model_stats=model_stats,
+            account_texts={a.domain: identity_mod.label_account_text(a, identities.get(a.domain))
+                           for a in searched})
         people = merge_mod.merge_people(labelled, ledger.stage('merge'),
                                         account_order=[a.domain for a in searched], bank=bank)
         complete, incomplete, partial = _result_station(ledger.stage('result'), searched, pull_status,
@@ -365,7 +498,7 @@ def find_batch(*, accounts_file: str | None = None, account_domain: str | None =
     if not ledger_errors:
         os.makedirs(directory, exist_ok=True)
         _write_people_csv(people_path, people, source_list)
-        _write_accounts_csv(accounts_path, complete, counts)
+        _write_accounts_csv(accounts_path, complete, counts, identities)
 
     extract_calls = sum(1 for s in site_status.values()
                         if s in ('passed', 'website:no_people', 'website:model_error'))
@@ -376,7 +509,9 @@ def find_batch(*, accounts_file: str | None = None, account_domain: str | None =
         'budget': budget.to_dict(),
         'model': {'used': model is not None, 'label': model_stats,
                   'extract_calls': extract_calls},
-        'accounts': _account_stats(searched, li, web, people, pull_status, site_status),
+        'accounts': _account_stats(searched, li, web, people, pull_status, site_status,
+                                   identities),
+        'identity': _identity_summary(identities),
         'persona_counts': _count(p.persona for p in people),
         'found_via_counts': _count(p.found_via for p in people),
         'incomplete_accounts': incomplete,
@@ -392,6 +527,80 @@ def find_batch(*, accounts_file: str | None = None, account_domain: str | None =
         print(f'[find] {len(people)} people at {len(complete)} searched accounts '
               f'({len(partial)} with a failed source, {len(incomplete)} not searched): '
               f'{people_path}', file=sys.stderr)
+    balanced = ledger.balanced() and not ledger_errors
+    return (0 if balanced and report_path is not None else 1), report
+
+
+# ------------------------------------------------- the identity command (C9)
+
+
+def identity_batch(*, accounts_file: str | None = None, account_domain: str | None = None,
+                   label: str, fixtures_dir: str | None = None,
+                   runs_directory: str | None = None,
+                   clients: dict | None = None) -> tuple[int, dict]:
+    """`python3 -m tools.finder identity`: the account and identity stations
+    only. Free: Attio reads and one homepage fetch per account, no pulls, no
+    Exa, no model, so no LinkedIn repair. Writes
+    `<date>-<label>-identity.csv` (IDENTITY_CSV_COLUMNS, every account that
+    resolved) and the ledgered report, and prints the name changes it
+    proposes. Nothing is written to Attio: `python3 -m tools.ingest.run
+    identity` does that (C10). No 25-account cap: it spends nothing.
+    Exit codes as `find_batch`."""
+    started = _now_iso()
+    date = started[:10]
+    cfg = load_config()
+    run_id = f'{date}-{_slugify(label)}'
+    directory = runs_directory if runs_directory is not None else report_mod.runs_dir('finder')
+    csv_path = os.path.join(directory, f'{run_id}-identity.csv')
+    if os.path.exists(csv_path):
+        print(f'[identity] {csv_path} already exists; pick a new --label', file=sys.stderr)
+        return 2, {}
+    try:
+        refs = _refs(accounts_file, account_domain)
+    except ValueError as error:
+        print(f'[identity] {error}', file=sys.stderr)
+        return 2, {}
+
+    if clients is None and not fixtures_dir:
+        clients = {'attio': Attio(dry_run=True), 'fetch': http_mod.urllib_get}
+    c = _clients(clients, fixtures_dir, cfg)
+    ledger = Ledger('finder', FIND_REASONS, FIND_FLAGS)
+    searched: list[Account] = []
+    identities: dict[str, Identity] = {}
+    ledger_errors: list[LedgerError] = []
+    try:
+        pairs = accounts_mod.load_for_find(c['attio'], refs)
+        searched = _account_station(ledger.stage('account'), pairs)
+        identities, _homes = _identity_station(ledger.stage('identity'), searched,
+                                               fetch=c['fetch'], config=cfg)
+    except LedgerError as error:
+        ledger_errors.append(error)
+
+    if not ledger_errors:
+        os.makedirs(directory, exist_ok=True)
+        with open(csv_path, 'w', newline='') as f:
+            writer = csv.DictWriter(f, fieldnames=IDENTITY_CSV_COLUMNS)
+            writer.writeheader()
+            for account in searched:
+                writer.writerow(_identity_row(account, identities[account.domain],
+                                              IDENTITY_CSV_COLUMNS))
+    summary = _identity_summary(identities)
+    extra = {'identity_csv': csv_path if not ledger_errors else None, 'identity': summary}
+    report_path, report = report_mod.write_report(
+        tool='finder', label=label, ledger=ledger, started=started, ended=_now_iso(),
+        cost={'total_usd': 0.0, 'accounts': len(searched)}, applied=False, extra=extra,
+        directory=directory, ledger_errors=ledger_errors or None)
+
+    print(ledger.render())
+    print(f"[identity] names: {summary['name_actions']}; linkedin: {summary['linkedin_actions']}")
+    for change in summary['name_changes']:
+        print(f"[identity] name  {change['domain']}: {change['old']!r} -> {change['new']!r} "
+              f"({change['source']})")
+    for change in summary['linkedin_changes']:
+        print(f"[identity] linkedin  {change['domain']}: {change['old'] or 'none'} -> "
+              f"{change['new']}")
+    if not ledger_errors:
+        print(f'[identity] {csv_path}', file=sys.stderr)
     balanced = ledger.balanced() and not ledger_errors
     return (0 if balanced and report_path is not None else 1), report
 
@@ -417,6 +626,24 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
                         help='skip the cheap model: team pages are not read and titles the '
                              'rules cannot decide stop label:unclassified')
     return parser.parse_args(argv)
+
+
+def identity_main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog='python3 -m tools.finder identity')
+    target = parser.add_mutually_exclusive_group(required=True)
+    target.add_argument('--accounts-file', dest='accounts_file',
+                        help='accounts to read, the same formats `find` takes')
+    target.add_argument('--account', help='one account by domain')
+    parser.add_argument('--label', required=True,
+                        help='names the outputs: runs/<date>-<label>-identity.csv and the report')
+    parser.add_argument('--fixtures', default=None,
+                        help='replay mode: Attio and pages answer from this directory')
+    parser.add_argument('--runs-dir', default=None, dest='runs_dir', help=argparse.SUPPRESS)
+    args = parser.parse_args(argv)
+    exit_code, _report = identity_batch(
+        accounts_file=args.accounts_file, account_domain=args.account, label=args.label,
+        fixtures_dir=args.fixtures, runs_directory=args.runs_dir)
+    return exit_code
 
 
 def main(argv: list[str] | None = None) -> int:

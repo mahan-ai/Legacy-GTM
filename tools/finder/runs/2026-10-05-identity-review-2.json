@@ -1,0 +1,92 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-05-identity-review-2",
+ "label": "identity-review-2",
+ "started": "2026-10-05T17:55:39Z",
+ "ended": "2026-10-05T17:56:56Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 25,
+   "passed": 25,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 25,
+   "passed": 25,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:newhopehousing.com",
+     "reason": "identity:name_fix",
+     "detail": "NHH Berry Apartments -> New Hope Housing"
+    },
+    {
+     "id": "acct:realestate-elevated.com",
+     "reason": "identity:name_unverified",
+     "detail": "site: Emily Kelley; neither the attio name nor a site name shares a word with 'realestateelevated'"
+    },
+    {
+     "id": "acct:robbinspropertyllc.com",
+     "reason": "identity:name_unverified",
+     "detail": "homepage not read (403); attio name shares no word with 'robbinspropertyllc'"
+    }
+   ],
+   "seconds": 42.74
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0,
+  "accounts": 25
+ },
+ "timings": {
+  "total_seconds": 42.74,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 42.74
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "identity_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-05-identity-review-2-identity.csv",
+  "identity": {
+   "name_actions": {
+    "keep": 22,
+    "write": 1,
+    "unverified": 2
+   },
+   "linkedin_actions": {
+    "keep": 24,
+    "none": 1
+   },
+   "name_changes": [
+    {
+     "domain": "newhopehousing.com",
+     "old": "NHH Berry Apartments",
+     "new": "New Hope Housing",
+     "source": "og_site_name"
+    }
+   ],
+   "name_unverified": [
+    {
+     "domain": "realestate-elevated.com",
+     "attio_name": "Vision Real Estate & Property Management",
+     "site_name": "Emily Kelley",
+     "detail": "neither the attio name nor a site name shares a word with 'realestateelevated'"
+    },
+    {
+     "domain": "robbinspropertyllc.com",
+     "attio_name": "The Parq at Cross Creek",
+     "site_name": null,
+     "detail": "homepage not read (403); attio name shares no word with 'robbinspropertyllc'"
+    }
+   ],
+   "linkedin_changes": []
+  }
+ }
+}

@@ -290,7 +290,15 @@ FLAGS: dict[str, frozenset[str]] = {
     }) | SCREEN_SUPPRESSION,
     'write': frozenset(),
     'queue': frozenset(),
-    'stamp': frozenset(),
+    # C10 (2026-10-05): the identity corrections ride the stamp's own PUT.
+    # Flags, never stops: the account is stamped either way. Detail is
+    # `<record id> old -> new`, or for a stale one what Attio holds now.
+    'stamp': frozenset({
+        'stamp:name_fixed',       # companies.name set to the firm's own site name
+        'stamp:linkedin_fixed',   # companies.linkedin set to the page the finder found
+        'stamp:name_stale',       # not written: Attio's name changed after the finder read it
+        'stamp:linkedin_stale',   # not written: Attio's LinkedIn changed after the finder read it
+    }),
     'dispatch': frozenset(),
     'route': frozenset(),
     'preflight': frozenset({
@@ -501,6 +509,31 @@ EVENT_FLAGS = {'events': frozenset({
                                     # signs) — accepted on the URL token,
                                     # the signature itself is never checked.
     })}
+
+# ---------------------------------------------------------------- identity (C10)
+# `python3 -m tools.ingest.run identity IDENTITY.csv`: the identity-only run
+# that writes the finder's name / linkedin corrections for accounts searched
+# before the identity station existed (bank.write_identity), no stamp. One
+# row per account in the finder's identity CSV. Its own closed vocabulary,
+# kept out of REASONS/FLAGS for the same reason EVENT_REASONS is:
+# test_ledger.test_vocabulary_shape pins REASONS' keys to INGEST_STAGES |
+# DISPATCH_STAGES. A pass is a row whose correction was written (or would be,
+# dry).
+IDENTITY_STAGES = ('identity',)
+IDENTITY_REASONS = {'identity': frozenset({
+    'identity:no_record_id',      # the identity row has no record id
+    'identity:duplicate',         # the same record id appeared on an earlier row (first row wins, like the stamp)
+    'identity:no_company',        # no Attio company has this record id
+    'identity:stale',             # every correction asked for would overwrite a value changed in Attio after the finder read it
+    'identity:nothing_to_write',  # keep / unverified / none, or Attio already holds the value
+    'identity:failed',            # the Attio read or the write raised
+})}
+IDENTITY_FLAGS = {'identity': frozenset({
+    'identity:name_fixed',        # companies.name set to the firm's own site name
+    'identity:linkedin_fixed',    # companies.linkedin set to the page the finder found
+    'identity:name_stale',        # not written: Attio's name changed after the finder read it
+    'identity:linkedin_stale',    # not written: Attio's LinkedIn changed after the finder read it
+})}
 
 # ---------------------------------------------------------------- smoke
 # `tools.ingest.smartlead --smoke` resolves the 14 open questions in

@@ -32,8 +32,9 @@ _COMPANY_SLUG = re.compile(r'/company/([^/?#]+)', re.IGNORECASE)
 _NAME_NOISE = frozenset({'llc', 'inc', 'corp', 'co', 'ltd', 'lp', 'llp', 'the', 'company'})
 
 
-def pull_row_id(account: Account, pull: str) -> str:
-    return f'pull:{account.domain}:{pull}'
+def pull_row_id(account: Account, pull: str, suffix: str = '') -> str:
+    """`pull:<domain>:<key>`; a repair's second set carries suffix ':r'."""
+    return f'pull:{account.domain}:{pull}{suffix}'
 
 
 def pull_input(account: Account, pull: str, config: dict) -> dict:
@@ -107,21 +108,22 @@ def parse_item(account: Account, item: dict, pull: str, seq: int) -> SourceRecor
         company_match=company_match, current=current, pulls=[pull], seq=seq)
 
 
-def run_pulls(accounts: list[Account], stage, *, apify, config: dict,
-              budget: Budget) -> tuple[list[SourceRecord], dict[str, dict[str, str]]]:
+def run_pulls(accounts: list[Account], stage, *, apify, config: dict, budget: Budget,
+              suffix: str = '') -> tuple[list[SourceRecord], dict[str, dict[str, str]]]:
     """Run the four persona pulls for every account. Returns the records in
     (account, pull, item) order and {domain: {pull: 'passed' | stop code}},
     which the result stage reads to decide whether an account was fully
-    searched."""
+    searched. `suffix` ':r' ledgers a repair's second set of pulls on the
+    same stage (`find._repair_step`)."""
     pulls_cfg = config['persona_pulls']
     unit = config['unit_cost_usd']
     actor = pulls_cfg['actor']
     rows = [(account, key) for account in accounts for key in PULL_KEYS]
-    stage.arrive([pull_row_id(a, k) for a, k in rows])
+    stage.arrive([pull_row_id(a, k, suffix) for a, k in rows])
     status: dict[str, dict[str, str]] = {a.domain: {} for a in accounts}
 
     def stop(account: Account, key: str, reason: str, detail: str = '') -> None:
-        stage.stop(pull_row_id(account, key), reason, detail=detail)
+        stage.stop(pull_row_id(account, key, suffix), reason, detail=detail)
         status[account.domain][key] = reason
 
     scheduled: list[tuple[Account, str, dict]] = []
@@ -168,7 +170,7 @@ def run_pulls(accounts: list[Account], stage, *, apify, config: dict,
         if not items:
             stop(account, key, 'linkedin:empty')
             continue
-        row = pull_row_id(account, key)
+        row = pull_row_id(account, key, suffix)
         if len(items) >= payload.get('maxItemsPerCompany', 0):
             stage.flag(row, 'linkedin:capped', detail=f'{len(items)} items')
         seen = by_id[account.domain]

@@ -309,6 +309,8 @@ EXPECTED_FLAGS = {
     ('account', 'acct:alpha-pm.com', 'account:duplicate_in_file'),
     ('account', 'acct:delta-realty.com', 'account:record_id_mismatch'),
     ('linkedin', 'pull:alpha-pm.com:X', 'linkedin:duplicate_profile'),
+    ('linkedin', 'pull:beta-homes.com:E', 'linkedin:repair_none'),       # no page, none found
+    ('linkedin', 'pull:delta-realty.com:E', 'linkedin:repair_none'),     # four empty pulls
     ('website', 'site:beta-homes.com', 'website:redirected'),
     ('website', 'site:gamma-rentals.com', 'website:exa_used'),
     ('label', 'li:alpha-pm.com:ACwAAFX0014', 'label:model'),            # Resident Ambassador
@@ -357,8 +359,12 @@ def test_fixture_batch() -> None:
         for stage in report['stages']:
             check(f"{stage['name']} balances", stage['arrived'],
                   stage['passed'] + len(stage['stopped']))
-        check('all seven stages in order', [s['name'] for s in report['stages']],
-              ['account', 'linkedin', 'website', 'extract', 'label', 'merge', 'result'])
+        check('all eight stages in order', [s['name'] for s in report['stages']],
+              ['account', 'identity', 'linkedin', 'website', 'extract', 'label', 'merge',
+               'result'])
+        check('identity: every searched account passes, nothing to fix in the fixture',
+              (_stage(report, 'identity')['arrived'], _stage(report, 'identity')['passed'],
+               _stage(report, 'identity')['flags']), (4, 4, []))
         for name, want in EXPECTED_STOPS.items():
             check(f'{name} stops', _stops(report, name), want)
         got_flags = {(s['name'], f['id'], f['reason']) for s in report['stages'] for f in s['flags']}
@@ -408,6 +414,16 @@ def test_fixture_batch() -> None:
 
         header, accts = _rows(extra['accounts_csv'])
         check('accounts CSV header', tuple(header), find_mod.ACCOUNTS_CSV_COLUMNS)
+        check('accounts CSV: the C1 columns stay first', tuple(header[:3]),
+              ('record_id', 'company_domain', 'people_found'))
+        check('accounts CSV: identity columns',
+              [(r['attio_name'], r['name_action'], r['linkedin'], r['linkedin_action'])
+               for r in accts],
+              [('Alpha Property Management', 'keep', 'https://www.linkedin.com/company/alpha-pm',
+                'keep'),
+               ('Beta Homes', 'keep', '', 'none'),
+               ('Gamma Rentals', 'keep', 'https://www.linkedin.com/company/gamma-rentals', 'keep'),
+               ('Delta Realty', 'keep', 'https://www.linkedin.com/company/delta-realty', 'keep')])
         check('accounts CSV: searched accounts, zero included, gamma kept despite its failed pull',
               [(r['company_domain'], r['people_found']) for r in accts],
               [('alpha-pm.com', '15'), ('beta-homes.com', '1'), ('gamma-rentals.com', '2'),
@@ -444,7 +460,12 @@ def test_fixture_batch() -> None:
                                                  'usd_per_person']))
         check('accounts searched', cost['accounts_searched'], 4)
         check('people', cost['people'], 18)
-        check('exa charged at its reported cost', cost['exa_usd'], 0.015)
+        check('exa: site search at its reported cost + estimate, two repair searches at the '
+              'estimate', cost['exa_usd'], round(0.015 + 2 * cfg['unit_cost_usd']['exa_company'], 4))
+        check('repairs searched Exa for beta and delta only, nothing found, no second pulls',
+              (extra['budget']['by_kind'].get('exa_company'),
+               any(':r' in i for i in _stops(report, 'linkedin'))),
+              (round(2 * cfg['unit_cost_usd']['exa_company'], 4), False))
         check('extract calls', extra['model']['extract_calls'], 3)
         check('persona counts', extra['persona_counts'],
               {'C-suite': 9, 'Head of leasing': 2, 'Head of operations': 3,
@@ -593,10 +614,17 @@ def test_source_failures() -> None:
         clients['fetch'] = lambda url: fetched.append(url) or fetch(url)
         clients['exa_transport'] = lambda u, h, b: exa_asked.append(b) or transport(u, h, b)
         code, report, _ = _batch(tmp, label='unavail', clients=clients)
-        check('unavailable model stops sites before any fetch or Exa',
+        check('unavailable model stops sites before any team page or Exa site search',
               set(_stops(report, 'website').values()), {'website:model_unavailable'})
-        check('unavailable model: no page fetched, Exa never asked', (fetched, exa_asked), ([], []))
-        check('unavailable model: Exa never charged', report['cost']['exa_usd'], 0.0)
+        check('unavailable model: only the identity homepages fetched, once each',
+              sorted(fetched), sorted(f'https://{d}/' for d in ('alpha-pm.com', 'beta-homes.com',
+                                                                 'gamma-rentals.com',
+                                                                 'delta-realty.com')))
+        check('unavailable model: Exa asked only for the two repairs, never a site search',
+              sorted((b.get('category'), b.get('query')) for b in exa_asked),
+              [('company', 'beta-homes.com'), ('company', 'delta-realty.com')])
+        check('unavailable model: the site search never charged',
+              report['report']['budget']['by_kind'].get('exa_search'), None)
         label_stops, flags = _stops(report, 'label'), _flags(report, 'label')
         check('unavailable model: unknown titles unclassified',
               [label_stops.get(f'li:alpha-pm.com:ACwAAFX00{n}') for n in (14, 15, 16)],
@@ -697,6 +725,16 @@ def test_main_dispatch() -> None:
     finally:
         find_mod.main = original
     check('find dispatches to find.main', (code, seen), (5, [['--label', 'x']]))
+
+    original = find_mod.identity_main
+    seen = []
+    find_mod.identity_main = lambda rest: seen.append(rest) or 6
+    try:
+        code, err = _quiet(cli.main, ['identity', '--label', 'x'])
+    finally:
+        find_mod.identity_main = original
+    check('identity dispatches to find.identity_main', (code, seen), (6, [['--label', 'x']]))
+    check('usage lists identity', '  identity' in _quiet(cli.main, [])[1], True)
 
     # contact.py belongs to WP-B. Whether or not it exists yet, simulate its
     # absence so the stub message is always tested.

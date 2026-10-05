@@ -327,7 +327,8 @@ def _set(rec: SourceRecord, persona, reason, source) -> None:
 
 def label_records(records: list[SourceRecord], stage, *, model=None,
                   budget: Budget | None = None, config: dict | None = None,
-                  model_stats: dict | None = None) -> list[SourceRecord]:
+                  model_stats: dict | None = None,
+                  account_texts: dict[str, str] | None = None) -> list[SourceRecord]:
     """The `label` station: every record arrives, each is kept with a persona
     or stopped with a declared reason. Returns the kept records in input
     order. Sets persona / persona_reason / persona_source on every record.
@@ -335,7 +336,12 @@ def label_records(records: list[SourceRecord], stage, *, model=None,
     A row the model had to read but did not answer (no model, budget, error,
     no reply) fails closed: a check row stops `label:unchecked`, an unknown
     row `label:unclassified`, and `model_stats['unanswered']` counts them per
-    account domain so `find` leaves that account unsearched."""
+    account domain so `find` leaves that account unsearched.
+
+    `account_texts` ({domain: text}) is what the model reads as the account,
+    from `identity.label_account_text` (C9): the site's own name rides along
+    when the Attio name is a building or parent brand. Without it the model
+    reads "<name> (<domain>)"."""
     cfg = config if config is not None else finder_config.load()
     batch_size = max(1, int((cfg.get('persona_model') or {}).get('batch', 40)))
     stats = {'rows_sent': 0, 'distinct_rows': 0, 'batches': 0, 'answered': 0,
@@ -354,8 +360,9 @@ def label_records(records: list[SourceRecord], stage, *, model=None,
         if key not in row_of:
             row_of[key] = len(rows)
             account = rec.account
+            text = (account_texts or {}).get(account.domain) or f'{account.name} ({account.domain})'
             rows.append({'title': rec.job_title or '', 'company_on_profile': rec.profile_company,
-                         'account': f'{account.name} ({account.domain})', 'source': rec.source,
+                         'account': text, 'source': rec.source,
                          'rule_guess': route[1]})
     stats['distinct_rows'] = len(rows)
     answers, why = _ask_model(rows, model=model, budget=budget, batch_size=batch_size,

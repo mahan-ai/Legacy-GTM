@@ -471,6 +471,27 @@ def test_label_records_with_model() -> None:
         FAILURES.append(f'label stage unbalanced: {e}')
 
 
+def test_label_records_account_text() -> None:
+    """C9: the model reads the account as `identity.label_account_text`
+    built it, so a building name in Attio comes with the firm's own name."""
+    records = [rec('Mis', 'Match', 'Leasing Manager', company_match=False,
+                   profile_company='IRT Living')]
+    _ledger, stage = _stage()
+    model = FixtureModel(labels=LABELS)
+    text = 'Highland Ridge Apartments, which calls itself IRT Living on its website (irtliving.com)'
+    persona.label_records(records, stage, model=model, config={},
+                          account_texts={'example-homes.test': text})
+    sent = json.loads(model.calls[0][1].splitlines()[1])
+    check('account text from the identity station', sent['account'], text)
+    _ledger, stage = _stage()
+    model = FixtureModel(labels=LABELS)
+    persona.label_records(records, stage, model=model, config={},
+                          account_texts={'other.test': text})
+    check('another account\'s text is never used',
+          json.loads(model.calls[0][1].splitlines()[1])['account'],
+          'Example Homes (example-homes.test)')
+
+
 def test_label_records_without_model() -> None:
     records = _records()
     ledger, stage = _stage()

@@ -1,0 +1,102 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-05-identity-review-1",
+ "label": "identity-review-1",
+ "started": "2026-10-05T17:55:09Z",
+ "ended": "2026-10-05T17:55:39Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 25,
+   "passed": 25,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 25,
+   "passed": 25,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:irtliving.com",
+     "reason": "identity:name_fix",
+     "detail": "Highland Ridge Apartments -> IRT Living"
+    },
+    {
+     "id": "acct:jewishhomelife.org",
+     "reason": "identity:name_unverified",
+     "detail": "homepage not read (403); attio name shares no word with 'jewishhomelife'"
+    },
+    {
+     "id": "acct:3lliving.com",
+     "reason": "identity:name_unverified",
+     "detail": "site: 3L Living; neither the attio name nor a site name shares a word with '3lliving'"
+    },
+    {
+     "id": "acct:aglivingapts.com",
+     "reason": "identity:name_unverified",
+     "detail": "neither the attio name nor a site name shares a word with 'aglivingapts'"
+    }
+   ],
+   "seconds": 4.696
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0,
+  "accounts": 25
+ },
+ "timings": {
+  "total_seconds": 4.696,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 4.696
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "identity_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-05-identity-review-1-identity.csv",
+  "identity": {
+   "name_actions": {
+    "keep": 21,
+    "write": 1,
+    "unverified": 3
+   },
+   "linkedin_actions": {
+    "keep": 25
+   },
+   "name_changes": [
+    {
+     "domain": "irtliving.com",
+     "old": "Highland Ridge Apartments",
+     "new": "IRT Living",
+     "source": "title"
+    }
+   ],
+   "name_unverified": [
+    {
+     "domain": "jewishhomelife.org",
+     "attio_name": "The Meyer and Roslyn Balser Tower",
+     "site_name": null,
+     "detail": "homepage not read (403); attio name shares no word with 'jewishhomelife'"
+    },
+    {
+     "domain": "3lliving.com",
+     "attio_name": "820 Michigan",
+     "site_name": "3L Living",
+     "detail": "neither the attio name nor a site name shares a word with '3lliving'"
+    },
+    {
+     "domain": "aglivingapts.com",
+     "attio_name": "AG Living",
+     "site_name": null,
+     "detail": "neither the attio name nor a site name shares a word with 'aglivingapts'"
+    }
+   ],
+   "linkedin_changes": []
+  }
+ }
+}

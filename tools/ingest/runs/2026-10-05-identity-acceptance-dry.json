@@ -1,0 +1,51 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-10-05-identity-acceptance-dry",
+ "label": "identity-acceptance-dry",
+ "started": "2026-10-05T16:35:36Z",
+ "ended": "2026-10-05T16:35:37Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "identity",
+   "input": "identity",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "acct:0",
+     "reason": "identity:nothing_to_write",
+     "detail": "ea45a114-a1c2-4610-a330-f569b9b1b767 name keep, linkedin keep"
+    }
+   ],
+   "flags": [
+    {
+     "id": "acct:1",
+     "reason": "identity:name_fixed",
+     "detail": "41bb859a-2917-4d3d-897f-655aa3e30a35 Highland Ridge Apartments -> IRT Living"
+    }
+   ],
+   "seconds": 0.759
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.759,
+  "by_stage": {
+   "identity": 0.759
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "identity": {
+   "accounts": 2,
+   "would_write": 1,
+   "names_fixed": 1,
+   "linkedins_fixed": 0,
+   "by_reason": {
+    "identity:nothing_to_write": 1
+   }
+  }
+ }
+}
