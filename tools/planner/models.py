@@ -52,7 +52,7 @@ def lane_key(channel: str, lane: str) -> str:
 # P/E cell on the sheet.
 SHEET_LANE_ROWS = {
     'Podcast': 'podcast', 'Mentorship': 'mentorship', 'Sales': 'sales',
-    'Content advice': 'content', 'Partnerships': None,
+    'Content advice': 'content', 'Content': 'content', 'Partnerships': None,
     'Podcast LinkedIn': 'podcast', 'Mentorship LinkedIn': 'mentorship',
     'Sales LinkedIn': 'sales', 'Content LinkedIn': 'content',
 }
