@@ -1,0 +1,83 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "16c6aa38-d096-4fe6-83b8-1da4ed5fa7d7",
+      "domain": "baymgmtgroup.com",
+      "name": "Bay Property Management Group",
+      "listing_model": "per-address",
+      "live_listings": 108,
+      "feed_url": "https://baymgmtgroup.appfolio.com/listings/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "1830 Eloise Ln",
+        "address_full": "1830 Eloise Ln, Edgewood, MD 21040",
+        "days": 48,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-19",
+        "source_url": "https://www.zillow.com/homes/1830-Eloise-Ln-Edgewood,-MD-21040_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Address, rent, and description template ('All Bay Management Group Baltimore residents are automatically enrolled...') match Bay Property Management Group's own AppFolio feed at baymgmtgroup.appfolio.com/listings/listings, where this exact address is listed today."
+      },
+      "evidence": "Bay Property Management Group (baymgmtgroup.com, Baltimore MD) runs its own AppFolio feed with 108 live per-address/per-unit listings as of 2026-10-06. Checked 15 of the oldest-looking (Available Now / long-promo) addresses on Zillow; 1830 Eloise Ln's price history shows the latest 'Listed for rent' row at 8/19/2026 ($1,800, with two later price drops to $1,600 on 9/13 and 9/27), giving 48 days as of today, the oldest found under the 70-day cutoff. Older candidates found (3331 Beech Ave at 123 days, 5615 Belle Ave now re-listed for sale) were excluded as too_old/not-a-rental.",
+      "unknowns": "Did not check all 108 listings individually (budget); a handful of units behind 'Heritage Lofts'/'10 N Calvert St' community-style buildings were not Zillow-dated since they rarely get individual Zillow rental pages. It's possible an un-checked address is older than 48 days but still under 70; 1830 Eloise Ln is the oldest confirmed with an explicit date."
+    },
+    {
+      "account_id": "0a7eb53f-fe30-4533-a86f-8821a6a06eea",
+      "domain": "aftonprop.com",
+      "name": "Afton Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 9,
+      "feed_url": "https://www.livecassia.com/screen-reader/",
+      "category": "no_days",
+      "listing": {
+        "name": "the One Bed B unit at Cassia Apartments",
+        "address_full": "333 E Enos Dr, Santa Maria, CA 93454",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.livecassia.com/screen-reader/",
+        "still_live_on_feed": true,
+        "attribution": "Realtor.com lists Cassia Apartments as 'Managed by: Afton Properties'; livecassia.com, the community's own branded site, shows live per-unit availability today (unit 216, One Bed B floor plan, Available Now) and matches the address and management line."
+      },
+      "evidence": "Afton Properties (aftonprop.com, Los Angeles, CA) is a 22-community / ~6,961-unit multifamily operator per its Apartments.com PMC page; aftonprop.com itself has no central listings page, only a city list (aftonprop.com/locations). Units are published per-community on each community's own branded site (e.g. livecassia.com for Cassia Apartments in Santa Maria, CA), confirmed as Afton-managed by realtor.com. Cassia's own availability table shows 9 live units today (several 'Available: Now'), with no per-unit days-on-market figure given anywhere (apartment-community operators don't expose this).",
+      "unknowns": "Only one of Afton's 22 communities (Cassia Apartments) was checked in depth given the per-firm budget; live_listings (9) reflects that one community, not the full portfolio. No per-unit days signal exists for apartment-community operators, consistent with category no_days."
+    },
+    {
+      "account_id": "0da54f38-dca5-4aa2-b909-0967eb8f32e5",
+      "domain": "yorkproperties.com",
+      "name": "York Properties, Inc.",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "York Properties, Inc. (yorkproperties.com, Raleigh NC, 919 area code) is a commercial real estate brokerage / property / association management firm, not a residential rental manager. Its own 'search our properties' page and quarterly availability brochures (Q1-2025, Q4-2025 Availability Brochures) list only office, retail, flex, warehouse, and mixed-use space for commercial lease -- no residential rental units of its own.",
+      "unknowns": "A same-named 'York Properties, Inc.' at yorkcommunities.com manages apartment communities in Michigan (Glens of Northville, Ashbury Place, Orion Cove) -- confirmed as a different company (different domain, 248 area code, Southfield MI HQ) and excluded per the name-collision rule. Could not confirm whether York NC's association-managed condo/townhome communities (e.g. Village District) ever have units listed for rent by York itself; none found live today."
+    },
+    {
+      "account_id": "17224b3e-51b3-449b-8b09-828ccfa6dfe0",
+      "domain": "dlcmgmt.com",
+      "name": "DLC Management Corp.",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "DLC Management (dlcmgmt.com) is a national owner-operator of open-air shopping centers (grocery-anchored and power centers). Its own site (dlcmgmt.com/texas-for-lease/, /dc-for-lease/, /florida-for-lease/, /our-properties/, property-search tool) lists only commercial retail, restaurant, medical, and office spaces for lease to businesses -- no residential rental units of any kind.",
+      "unknowns": "None -- the firm's own marketing pages and property search consistently confirm it operates no residential rentals."
+    },
+    {
+      "account_id": "00a848fc-6fde-4cde-8e3e-2988302e328b",
+      "domain": "newportpacific.com",
+      "name": "Newport Pacific",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "Newport Pacific (newportpacific.com, Newport Beach, CA) is a mobile home & RV park property management company (Belmont Shores Mobile Estates, Friendly Village, Pinebrook Village, and others). It manages the land/park, not the manufactured homes themselves; homes within its communities are owned and sold by individual residents via MLS realtors (e.g. Friendly Village and Pinebrook Village units listed for sale by Compass, John Hart Real Estate, Kestly Realty Group), not listed for rent by Newport Pacific. Pinebrook Village's own page states its residents are 'homeowner residents (no rentals).'",
+      "unknowns": "Could not confirm whether any Newport Pacific community offers direct home rentals (as opposed to resident-owned homes paying space rent); none found live today across the communities checked. Excluded the unrelated Jersey City high-rise operator 'Newport Rentals' (newportrentals.com, a LeFrak-affiliated company) as a name collision -- different company, different state, different business model."
+    }
+  ]
+}

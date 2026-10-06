@@ -1,0 +1,50 @@
+{
+ "run_id": "2026-10-06-e2e-0915-listings-extra",
+ "generated_at": "2026-10-06T20:20:30Z",
+ "facts": [
+  {
+   "scope": "account",
+   "account_id": "149f4b7f-3a64-49fd-bd66-1858f098e03c",
+   "domain": "gallinacos.com",
+   "found_at": "2026-10-06",
+   "expires_at": "2026-10-08",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model apartment-community; gallinacos.com redirects to www.gallinacompanies.com, whose title is 'Apartment Homes For Rental in Wisconsin & Florida | Gallina Companies' and whose /apartments/ page lists 15 owned communities across WI and FL (e.g. The Ideal, Hoff Apartments, LeSilve, Woodmere). Each community runs its own external leasing microsite (e.g. idealapartmentsmadison.com, hoffapartments.com) that is JS-rendered and shows no static per-unit availability or move-in dates, so no days-on-market figure could be sourced for any unit."
+  },
+  {
+   "scope": "account",
+   "account_id": "149f4b7f-3a64-49fd-bd66-1858f098e03c",
+   "domain": "gallinacos.com",
+   "found_at": "2026-10-06",
+   "expires_at": "2026-10-08",
+   "name": "listing_name",
+   "value": "The Ideal",
+   "source_url": "https://www.gallinacompanies.com/apartment/the-ideal-downtown/",
+   "evidence": "Listed on gallinacompanies.com's own /apartments/ community directory (domain gallinacos.com redirects to gallinacompanies.com) and on the firm's own community page gallinacompanies.com/apartment/the-ideal-downtown/; the community's leasing site idealapartmentsmadison.com (901 Drake St, Madison WI) matches. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "1f2559af-83c2-4df2-94f7-fb8c69e7760c",
+   "domain": "koelbelco.com",
+   "found_at": "2026-10-06",
+   "expires_at": "2026-10-08",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model apartment-community; koelbelco.com's residential business is mostly a for-sale homebuilder (Violla, Montmere at Autrey Shores, Prelude at TAVA Waters, Rendezvous, The Keep, Grand Elk Golf Community are all homes/townhomes for sale, not rentals) plus a residential/affordable-rentals feed listing 10 properties, of which Forte at RidgeGate, Talus at RidgeGate, 8877 Eaton, Sienna on Sloans Lake, Garden Court at Yale Station, University Station and Ash Street are explicitly income-restricted/affordable or senior housing (subsidized waitlists, per each property's own koelbelco.com page). Tempo at Nine Mile Station is the one property confirmed as a market-rate (non-subsidized) rental, 255 units, actively advertised for lease on its own site temponinemileapts.com with a floor-plan/price search widget, but that widget is JS-rendered and returned no static per-unit availability or listed date."
+  },
+  {
+   "scope": "account",
+   "account_id": "1f2559af-83c2-4df2-94f7-fb8c69e7760c",
+   "domain": "koelbelco.com",
+   "found_at": "2026-10-06",
+   "expires_at": "2026-10-08",
+   "name": "listing_name",
+   "value": "Tempo at Nine Mile Station",
+   "source_url": "https://www.koelbelco.com/communities/tempo/",
+   "evidence": "Linked from koelbelco.com/residential/affordable-rentals/ to koelbelco.com's own community page for Tempo, which links out to the community's own leasing site temponinemileapts.com (12150 E. Dartmouth Ave, Aurora CO, matching); Mile High Development's project page independently names Koelbel & Company as a developer partner and describes it as a '255 unit luxury market rate apartment community'. Still on the firm feed today."
+  }
+ ]
+}

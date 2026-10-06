@@ -1,0 +1,101 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "9899ce33-51d1-4714-bf28-5964206b2667",
+      "domain": "lrspropertymanagement.com",
+      "name": "LRS Realty & Management, Inc.",
+      "listing_model": "per-address",
+      "live_listings": 99,
+      "feed_url": "https://lrsrm.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "18550 Prairie St #6",
+        "address_full": "18550 Prairie St #6, Northridge, CA 91324",
+        "days": 60,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-07",
+        "source_url": "https://www.zillow.com/homes/18550-Prairie-St-6-Northridge,-CA-91324_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Address (18550 Prairie St. - 6, Northridge, CA 91324) and rent ($1,695) match LRS's own AppFolio feed listing (lrsrm.appfolio.com/listings/detail/512a7a03-e8b1-4ace-8dc6-392bb09f5cab) scraped today; DRE#01832464 and the 'gated property with community pool' description template also match."
+      },
+      "evidence": "LRS Realty & Management (lrsrm.appfolio.com/listings) has 99 live units today. 18550 Prairie St #6, Northridge CA was 'Listed for rent' on Zillow 8/7/2026 (60 days as of 2026-10-06), matching LRS's own AppFolio feed entry for the same address and rent.",
+      "unknowns": "LRS's own AppFolio page shows no listed-date field, so the date comes from Zillow's price-history 'Listed for rent' row. Several other LRS units checked (3600 N Chester Ave 7A/10B, 2841 B St #4/#8, 5125 Alumni Pl) were 70+ days and excluded; 42156 10th St W units (Lancaster) could not be resolved on Zillow (wrong city/no match) after two address-format attempts each."
+    },
+    {
+      "account_id": "c5677ad3-1688-49c6-b211-41fa6af403c0",
+      "domain": "meetatrium.com",
+      "name": "Atrium Management Company",
+      "listing_model": "mixed",
+      "live_listings": 300,
+      "feed_url": "https://atriummanagement.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "2012 Chapman Oaks Dr",
+        "address_full": "2012 Chapman Oaks Dr, Oviedo, FL 32765",
+        "days": 7,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-29",
+        "source_url": "https://www.zillow.com/homes/2012-Chapman-Oaks-Dr-Oviedo,-FL-32765_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Zillow listing text states 'This property is professionally managed by Atrium Management'; address and rent match Atrium's own AppFolio feed entry (atriummanagement.appfolio.com/listings, uid 82c9074a-9332-491d-8da8-9af9d12bfe88) scraped today."
+      },
+      "evidence": "Atrium Management Company (meetatrium.com, Orlando FL; Irwin-style multi-community operator across FL/VA/TN/GA) lists ~300 live units on AppFolio, split between apartment-community buildings (unit-numbered addresses like Mission Club Blvd, Lake Margaret Drive, 500 Maury St, 7557 Arlington Expressway) and single-family/BTR homes with distinct street numbers. No per-address listing with an explicit 30-69 day signal was found: candidates were either under 30 days (2012 Chapman Oaks Dr, 7 days) or over 70 days (5125 Alumni Pl San Diego, 105 days; 5347 Blackwelder St #3, 131 days).",
+      "unknowns": "No qualifying 30-69 day listing found. Many BTR-style addresses (Tree Corners Pkwy in Peachtree Corners GA, Trails Cir in Nashville, Sable Run Way/Lilybean Loop/Marigold Park Dr in Ocoee FL) would not resolve to a usable Zillow rental page (wrong city, or 'off market'/no price history), so their ages could not be verified; per rule, undated/unverifiable listings were not used as the oldest pick even though some may be under 70 days."
+    },
+    {
+      "account_id": "34a5ed4a-4bc7-473c-81ca-fb3eac60545e",
+      "domain": "myapartmenthome.com",
+      "name": "Irwin R. Rose & Company LLC",
+      "listing_model": "apartment-community",
+      "live_listings": 22,
+      "feed_url": "https://www.rentcafe.com/apartments/tx/frisco/civic-at-frisco-square-apartments/default.aspx",
+      "category": "no_days",
+      "listing": {
+        "name": "the A4 floor plan at Civic at Frisco Square Apartments",
+        "address_full": "5720 Frisco Square Blvd, Frisco, TX 75034",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.rentcafe.com/apartments/tx/frisco/civic-at-frisco-square-apartments/default.aspx",
+        "still_live_on_feed": true,
+        "attribution": "myapartmenthome.com's own homepage links directly to 'Civic at Frisco Square Apartments' at 5720 Frisco Square, Frisco, TX; the RentCafe/Point2Homes listing for the same address names the manager as Irwin R. Rose & Company LLC."
+      },
+      "evidence": "myapartmenthome.com is the portfolio site for Irwin R. Rose & Company LLC (Dallas, TX), which operates apartment communities including Civic at Frisco Square, Autumn Chase, Gateway Cedars, and Ashwood Park. Civic at Frisco Square (5720 Frisco Square Blvd) shows 22 available units today across floor plans (A1, A4, A5, B2, B3, S3, S-5, etc.) on its RentCafe leasing page; this is a pure apartment-community operator, so no per-unit days-on-market exist.",
+      "unknowns": "live_listings (22) reflects only the one community checked (Civic at Frisco Square); the firm's other named communities (Autumn Chase, Gateway Cedars, Ashwood Park, and likely more) were not individually audited. No per-address single-family component was found for this firm."
+    },
+    {
+      "account_id": "b7187a4a-7699-4c0f-bc5b-ee6fdbf3cc37",
+      "domain": "newhopehousing.com",
+      "name": "New Hope Housing",
+      "listing_model": "apartment-community",
+      "live_listings": 0,
+      "feed_url": "https://newhopehousing.com/locations",
+      "category": "none",
+      "listing": null,
+      "evidence": "New Hope Housing is a Houston, TX nonprofit operating 15 affordable-housing communities (2,115 apartment homes total) with income-restricted rents (30-80% AMI, HUD Fair Market standards, vouchers accepted) and a per-location leasing office/phone application process. Location pages (e.g. The Gray, Berry, Avenue J) show floor-plan types and 'Now Leasing'/'Apply Now' status but no address-level unit listing, open-market price, or days-on-market data — this is the subsidized-waitlist pattern the none category covers.",
+      "unknowns": "Did not call individual leasing offices to confirm current unit-level vacancy; relied on newhopehousing.com's own pages, which publish no per-unit availability or pricing to evaluate."
+    },
+    {
+      "account_id": "d0cea3e1-808c-425c-8507-76f78774bda3",
+      "domain": "progressiveurban.com",
+      "name": "Progressive Urban Property Management",
+      "listing_model": "per-address",
+      "live_listings": 36,
+      "feed_url": "https://progressiveurbanpm.managebuilding.com/Resident/Public/Rentals",
+      "category": "with_days",
+      "listing": {
+        "name": "664 East 96th Street",
+        "address_full": "664 East 96th Street, Cleveland, OH 44108",
+        "days": 61,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-06",
+        "source_url": "https://www.zillow.com/homes/664-E-96th-St-Cleveland,-OH-44108_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Address, rent ($1,295), and description ('Beautifully Updated 5-Bedroom Single-Family Home...Voucher Friendly') match verbatim between Progressive Urban Property Management's own Buildium feed listing and the Zillow for-rent listing for the same address."
+      },
+      "evidence": "Progressive Urban Property Management (clevelandpupm.com, a division of Progressive Urban Real Estate, Cleveland OH since 1986) lists live rentals on Buildium (progressiveurbanpm.managebuilding.com/Resident/Public/Rentals). 664 East 96th Street, Cleveland OH was 'Listed for rent' on Zillow 8/6/2026 (61 days as of 2026-10-06), matching PUPM's own feed listing for the same address, rent, and description.",
+      "unknowns": "Exact live_listings total could not be scraped precisely (the Buildium rentals page is JS-rendered); 36 is estimated from a repeated listing-card template count in the page source. Other candidates checked (1623 Hopkins Ave #3: 75 days; 2002 Chesterland Ave #4: 92 days; 15619 School Ave: 108 days; 4144 Hyde Ave: 116 days) were 70+ days and excluded; 1082 Hillstone Rd, 4365 W 146th St, 10324 Bernard Ave, and 1337 W 106th St had no active Zillow rental page (showed as sold/off-market) so could not be dated."
+    }
+  ]
+}

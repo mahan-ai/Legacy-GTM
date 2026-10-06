@@ -1,0 +1,101 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "46c46852-78ca-425c-8205-753f79acfcc4",
+      "domain": "dominorealty.com",
+      "name": "Domino Realty",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "dominorealty.com (9990 Santa Monica Blvd, Beverly Hills, CA; 310-712-1700) is a private institutional real estate investor/manager (multi-family, industrial, retail, self-storage) since 1969. Checked homepage, /acquisitions/, /our-projects/, /criteria/, /community/, /corporate-office/, and searched for an available-rentals page: no public unit listings, floor plans, or 'apply now' page exist anywhere on the domain.",
+      "unknowns": "Could not find any public leasing/available-rentals page on dominorealty.com; the firm appears to lease its multifamily holdings directly through on-site management rather than a public web listing, so no live listing of its own could be checked."
+    },
+    {
+      "account_id": "ee22acfb-7ec4-4a24-9361-3207cf0d4b72",
+      "domain": "graninc.com",
+      "name": "Gran, Inc.",
+      "listing_model": "apartment-community",
+      "live_listings": 3,
+      "feed_url": "https://graninc.com/community_search/",
+      "category": "no_days",
+      "listing": {
+        "name": "9200 Redmond Place",
+        "address_full": "9200 Redmond Woodinville Road NE, Redmond, WA 98052",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.9200redmondplace.graninc.com/",
+        "still_live_on_feed": true,
+        "attribution": "Subdomain is linked directly from graninc.com's own homepage nav (www.9200RedmondPlace.GranInc.com), on the same Apartments247 platform as Gran, Inc.'s other communities; the community's own page states 'We have modern, cat-friendly one and two bedroom apartments available for rent.'"
+      },
+      "evidence": "Gran, Inc. (Seattle, WA property manager, 206-283-4720) is an apartment-community operator; its homepage links three live community sites on the graninc.com domain (9200 Redmond Place in Redmond WA, Spanish Hills in Tacoma WA, Village Green in Kent WA), each stating apartments are available for rent today. Checked 2026-10-06.",
+      "unknowns": "Floor-plan/availability widgets on the community pages are JS-rendered and did not return unit-level pricing or counts in fetched text, so an exact available-unit count could not be confirmed. The Colorado Springs, CO communities referenced in the site's meta description were not individually located or checked."
+    },
+    {
+      "account_id": "41bb859a-2917-4d3d-897f-655aa3e30a35",
+      "domain": "irtliving.com",
+      "name": "IRT Living",
+      "listing_model": "apartment-community",
+      "live_listings": 38,
+      "feed_url": "https://www.irtliving.com/Apartments/Florida/Orlando/Millenia-700",
+      "category": "no_days",
+      "listing": {
+        "name": "the 2-bed at Millenia 700",
+        "address_full": "4150 Eastgate Dr, Orlando, FL 32839",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.apartments.com/millenia-700-apartments-orlando-fl/txy9f49/",
+        "still_live_on_feed": true,
+        "attribution": "IRT Living's own community page (irtliving.com/Apartments/Florida/Orlando/Millenia-700) names Millenia 700 as one of its communities and hosts a live availability widget ('take a look at our availability below'); apartments.com and apartmentsearch.com mirrors of the same property both list it as 'Managed By: IRT Living' and show specific 2-bed units (e.g. unit 4-4105, Venice floor plan) marked 'Availability: Now.'"
+      },
+      "evidence": "IRT Living is the consumer brand of Independence Realty Trust (NYSE: IRT), a multifamily REIT with communities in 14 states (irtliving.com states 'over 33,000 apartment homes ... across 14 ... states'). Confirmed live communities across 7 of its listed metro pages checked 2026-10-06: Houston (5), Indianapolis (8), Raleigh-Durham (6), Fort Worth (4), Orlando (3), Oklahoma City (8, per page text 'eight luxury apartment communities'), Huntsville (4) = 38 communities seen; this is apartment-community model, so no per-unit days-on-market exist.",
+      "unknowns": "Only 7 of the 14 metro market pages listed at irtliving.com/apartments were checked, so 38 is a lower bound on IRT's total community count, not the full portfolio. Exact unit-level day counts are not applicable/available for an apartment-community operator."
+    },
+    {
+      "account_id": "9ed53dcb-8d58-45a0-b5bb-4aac81ec5c75",
+      "domain": "jkrsi.com",
+      "name": "JK Residential Services Inc",
+      "listing_model": "apartment-community",
+      "live_listings": 2,
+      "feed_url": "https://www.rentcafe.com/apartments/ca/los-angeles/highland-meadows-meridian/default.aspx",
+      "category": "no_days",
+      "listing": {
+        "name": "the 2-bed at Highland Meadows (Meridian)",
+        "address_full": "5618 Meridian Street, Los Angeles, CA 90042",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.rentcafe.com/apartments/ca/los-angeles/highland-meadows-meridian/default.aspx",
+        "still_live_on_feed": true,
+        "attribution": "RentCafe listing page explicitly states 'Property managed by: JK Residential Services' and 'Prices and availability for this property were last updated Today'; floor plans (2 Bed/1 Bath, 3 Bed/2 Bath) show live 'Check for available units' calls to action."
+      },
+      "evidence": "jkrsi.com itself (JK Residential Services Inc, Los Angeles; manages ~50-70 SoCal multifamily assets per its own About page) has no public listings page of its own -- checked homepage, /portfolio/ (unfilled template placeholder text), and the per-property service-request forms (/220-2/, /pva/), none of which show availability. Two of its managed buildings are independently confirmed live via RentCafe, explicitly naming JK Residential Services as manager: Highland Meadows (Meridian), 5618 Meridian St, and Highland Spring (Lincoln Park), 2339 Lincoln Park, both Los Angeles, both 'updated today' 2026-10-06.",
+      "unknowns": "jkrsi.com hosts no listings of its own; attribution relies on third-party RentCafe pages. Could not confirm whether any unit at either building is actually vacant right now versus RentCafe's standard 'check availability' CTA shown regardless of vacancy, and could not locate live pages for other JKRSI-named buildings (e.g. Park View Apartments, Grand Pointe) to attribute them with confidence."
+    },
+    {
+      "account_id": "e45a93a0-477a-40a8-b2d5-451823bc17a2",
+      "domain": "liveatmagnolia.com",
+      "name": "Magnolia Property Company",
+      "listing_model": "apartment-community",
+      "live_listings": 34,
+      "feed_url": "https://www.liveatmagnolia.com/homes/search/",
+      "category": "no_days",
+      "listing": {
+        "name": "Cedar Lakes Apartments",
+        "address_full": "7455 W Camp Wisdom Dr, Dallas, Texas 75236",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.liveatmagnolia.com/homes/tx/dallas/cedar-lakes-apartments/",
+        "still_live_on_feed": true,
+        "attribution": "Page is hosted directly on liveatmagnolia.com under /homes/tx/dallas/cedar-lakes-apartments/, Magnolia Property Company's own community directory, and describes 'our luxurious 1 and 2 bedroom apartment homes' at this address."
+      },
+      "evidence": "Magnolia Property Company (liveatmagnolia.com) is a boutique multifamily operator across Austin, Dallas, Fort Worth, and Houston, TX. Its own /homes/search/ directory lists 34 named communities with unit counts and build years (e.g. Cedar Lakes Apartments, 196 units, built 2023; Bishop Central, 155 units; Timberlake Villas, 201 units). This is an apartment-community operator, so no per-unit days-on-market exist.",
+      "unknowns": "Floor-plan/pricing widgets per community are not shown in fetched text (likely JS-rendered), so individual unit-level current vacancy could not be independently confirmed beyond the community directory listing them as active communities today."
+    }
+  ]
+}

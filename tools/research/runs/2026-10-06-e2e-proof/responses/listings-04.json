@@ -1,0 +1,47 @@
+{
+  "batch": 4,
+  "accounts": [
+    {
+      "account_id": "505db713-cffe-46c8-a536-ecee846ebd53",
+      "domain": "apexventuresinc.com",
+      "name": "Apex Ventures, Inc.",
+      "listing_model": "per-address",
+      "live_listings": 10,
+      "feed_url": "https://apexventures.appfolio.com/listings/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "924 Neuhoff Ln",
+        "address_full": "924 Neuhoff Ln, Nashville, TN 37205",
+        "days": 63,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-04",
+        "source_url": "https://www.zillow.com/homes/924-Neuhoff-Ln-Nashville,-TN-37205_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Address, current rent ($2,695) and description (\"GREAT LOCATION!! Nicely updated home!!\") on Apex Ventures' own AppFolio feed (apexventures.appfolio.com/listings/listings) match the Zillow rental page exactly; Zillow's price-history also carries an earlier (2018/2020) listing for this same address sourced to \"Apex Ventures, Inc.\""
+      },
+      "evidence": "Apex Ventures' AppFolio feed lists 924 Neuhoff Ln at $2,695/mo, Available Now. Its Zillow rental page shows the latest 'Listed for rent' row as 8/4/2026 at $2,895, with a price drop to $2,695 on 8/18/2026 (no later relist), giving 63 days as of 2026-10-06. Checked 7 other Apex addresses on Zillow (3705 Hewlett Dr: 36 days; 4812 Shasta Dr: 39 days; 1107 Quail Ct W: 54 days; 316 Brittany Park Pl and 1019 Brittany Park Dr: 5 days each; 1814 15th Ave N: 104 days, excluded as 70+; 3754 Chippewa Pl and 3164 Prater Ct: 99 days each, excluded as 70+); 924 Neuhoff Ln was the oldest under 70.",
+      "unknowns": "900 Meridian St Unit 9 could not be checked (Zillow's _rb URL resolved to Jacksonville, FL results instead of Nashville; not retried further per the 2-attempt cap). Could not independently confirm 924 Neuhoff Ln's listed-for-rent date beyond Zillow's own price history (no MLS mirror or Zumper cross-check performed)."
+    },
+    {
+      "account_id": "f50d02fa-564f-4203-81d2-fc98a659e70f",
+      "domain": "apolloassociatesrealty.com",
+      "name": "Apollo Associates Realty",
+      "listing_model": "per-address",
+      "live_listings": 11,
+      "feed_url": "https://apolloassociates.appfolio.com/listings/listings/cc02c9d1-88e4-4f3d-a545-8d3a05ad2d8e",
+      "category": "with_days",
+      "listing": {
+        "name": "829 Blue Hill Lane",
+        "address_full": "829 Blue Hill Lane, South Fulton, GA 30349",
+        "days": 41,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-26",
+        "source_url": "https://www.zillow.com/homes/829-Blue-Hill-Lane-Atlanta,-GA-30349_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Address (829 Blue Hill Lane/Ln), bed/bath (5 bd/3 ba) and current rent ($2,700) on Apollo Associates' own AppFolio feed match the Zillow rental page exactly; ZIP 30349 is the same on both (Zillow's mailing-city label is 'Atlanta' for this ZIP, while the feed uses the newer incorporated city name 'South Fulton' for the same ZIP and address)."
+      },
+      "evidence": "Apollo Associates' AppFolio feed lists 829 Blue Hill Lane at $2,700/mo, 5bd/3ba, Available Now. Its Zillow rental page (resolved under Atlanta, GA 30349 for the same ZIP) shows 'Listed for rent' 8/26/2026 and a price change to $2,700 on 8/31/2026 with no later relist, giving 41 days as of 2026-10-06. Checked 5 other residential addresses on the feed: 306 Henry Aaron Ave SW (Units 2 & 3) found on HotPads/Zumper/PadMapper at the same $1,400 rent and matching description, but only dated 'Listed Oct 2' (4 days, too fresh); 1184 Lucile Ave SW (Units 3 & 4) found on PadMapper/Zumper with matching address, unit-availability notes and Apollo's own phone number (404-753-7374), but no explicit list date; 3695 Morning Creek Drive showed Zillow 'Listed for rent' 4/28/2026, 161 days, excluded as 70+. Commercial units on the feed (York Ave, Cascade Ave, MLK Jr Drive, McDonough Blvd, Glenwood Rd) have no Zillow/MLS rental-day equivalent and were not dated.",
+      "unknowns": "No MLS mirror, Zumper, or HotPads page carried an explicit list date for 306 Henry Aaron Ave SW or 1184 Lucile Ave SW beyond what's noted above, so those two addresses could not be ranked against 829 Blue Hill Lane by age; dated or not, both are younger candidates (4 days or undated) than the 41-day pick. The feed's '$0 / 0000 Potential Properties, Atlanta, GA' entry is a lead-capture placeholder, not a real listing, and was excluded from live_listings and from consideration."
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "stage": "identify",
+  "batch": 1,
+  "people": [
+    {
+      "key": "1578cff2-da99-44cf-b4b7-0788eca6f82b",
+      "identity": "confirmed",
+      "company_matches": true,
+      "city_matches": true,
+      "title_matches": true,
+      "artifact": {
+        "url": "https://linkedin.com/in/ross-hoefler-25b76915",
+        "kind": "linkedin",
+        "title": "ross hoefler",
+        "published": "2026-09-18",
+        "what": "His own LinkedIn profile describes him managing commercial real estate portfolios across the US and holding CPM, CCIM and RPA designations; no story-bearing artifact (interview, news, award) was found.",
+        "theme": "",
+        "provenance": "Found his LinkedIn profile while looking up Dallas industrial property managers."
+      },
+      "notes": "Company (Billingsley Company) and title (Vice President, Dallas Industrial) match exactly across theorg.com and LinkedIn. The TDLR permit hit is an unrelated Amazon DFW5 remodel in Carrollton, TX with no name match, and the RocketReach hit is generic Billingsley Company info, not about Ross personally. Only artifacts found are his own resume-style bio pages; per outreach-hooks, a resume recital is not a story and should not be forced into a theme, so theme is left blank and this is a thin-artifact / AI-thoughts-angle case, not a story hook."
+    },
+    {
+      "key": "42f4ffce-e1d8-4470-8cc2-d601e6fcad98",
+      "identity": "confirmed",
+      "company_matches": true,
+      "city_matches": true,
+      "title_matches": true,
+      "artifact": {
+        "url": "https://www.apexventuresinc.com/blog/faces-of-leadership-at-apex/",
+        "kind": "news",
+        "title": "The Faces of Leadership at Apex Ventures",
+        "published": "2026-02-16",
+        "what": "Apex Ventures' own blog profiles Jim Hodge, Owner and Principal Broker, saying his career spans real estate, property management and public service, with long-standing leadership in CAI, NARPM and REALTOR organizations; the nashvillehoamanagement.com team bio adds he's a second-generation Realtor and a retired Army Lt. Colonel who has filled every officer position in the local NARPM chapter and serves as a city councilman.",
+        "theme": "turning decades of military and public service into leadership of the local real estate industry",
+        "provenance": "Found the Apex Ventures blog's Faces of Leadership feature on Jim while reading about Nashville property management advocacy."
+      },
+      "notes": "Company (Apex Ventures), city (Nashville) and title (President and Principal Broker) line up across the Apex about page, two Apex blog posts, the nashvillehoamanagement.com team bio, and LinkedIn. Combined the named, dated company blog feature with the team-page detail (retired Lt. Colonel, second-generation Realtor, city councilman) for the theme. LinkedIn's '1965-1972' education dates look like stale/garbled scrape data and were not used."
+    },
+    {
+      "key": "44197ea8-82e6-457f-9797-2d6ab169e28a",
+      "identity": "collision",
+      "company_matches": false,
+      "city_matches": false,
+      "title_matches": false,
+      "artifact": {
+        "url": "",
+        "kind": "none",
+        "title": "",
+        "published": "",
+        "what": "",
+        "theme": "",
+        "provenance": ""
+      },
+      "notes": "No hit connects any Vondala Lyles to Apollo Associates Realty or a Managing Broker title. The only individual LinkedIn match (Vondala Lyles, MBA, PMP, Austell GA) describes an Operations & Business Intelligence career with a short 2018-2019 stint as a Re/Max Premier real estate virtual assistant in Atlanta, not Apollo Associates; the alumni-class and small-business LinkedIn-comment hits are generic biographical/social hits with no company tie; and the Apollo Associates Realty LinkedIn company page never names her. Flagging as a likely same-named person elsewhere rather than inventing a link. No artifact for the actual Apollo Associates Managing Broker was found."
+    },
+    {
+      "key": "502a3efc-ae05-445f-8e18-632bd266001d",
+      "identity": "collision",
+      "company_matches": false,
+      "city_matches": false,
+      "title_matches": false,
+      "artifact": {
+        "url": "",
+        "kind": "none",
+        "title": "",
+        "published": "",
+        "what": "",
+        "theme": "",
+        "provenance": ""
+      },
+      "notes": "Every hit is a different John David Crow: the Heisman-winning football player/coach (Wikipedia, deceased 2015), a Seattle restaurateur/caterer (LinkedIn, Burgerphenia/Crowstreetbar), a Wills Point, TX car dealer (two LinkedIn profiles plus a podcast interview), and a Washington state corporate registrant (Green Crow Corporation/Properties, Bedrock Enterprises, Cawing All Crows LLC). None mentions CENTURY 21 Northwest Realty - Commercial, c21northwest.com, or a CEO title, and none shares a city or company with the target. Flagging as a name collision rather than guessing which hit is him; no verified artifact for the actual target."
+    },
+    {
+      "key": "6721224d-2bdc-431d-bef2-1cfd770b3ff9",
+      "identity": "confirmed",
+      "company_matches": true,
+      "city_matches": true,
+      "title_matches": false,
+      "artifact": {
+        "url": "https://archive.seattletimes.com/archive/20050515/pacificpnwl15/a-family-a-history-honored-a-much-used-victorian-is-remade-for-the-21st-century",
+        "kind": "news",
+        "title": "A Family, A History Honored: A much-used Victorian is remade for the 21st century",
+        "published": "2005-05-15",
+        "what": "A Seattle Times piece on a preserved 1890s Queen Anne Victorian says Nelson Nakata's family moved to Seattle from Hawaii in 1967, he was raised in the home, and the family held onto it for decades rather than part with it, before later moving to Mercer Island.",
+        "theme": "holding onto what your family built in a city, generation after generation",
+        "provenance": "Was reading an old Seattle Times piece on a preserved Victorian home in Queen Anne and it mentioned Nelson Nakata's family refusing to give up their 1890s house after moving from Hawaii in 1967."
+      },
+      "notes": "No single hit explicitly ties this Nelson Nakata to Gran Inc. as founder: the graninc.com about page, BBB listing and Buildzoom profile establish the company (Seattle-based, 30+ years, construction/property services) without naming him, while the 2005 Seattle Times piece names him personally but never mentions Gran Inc. The link rests on an uncommon name plus matching city (Seattle) and industry (construction/property), not a direct single-source confirmation, so title_matches is marked false. Flagging for human review before treating this as settled."
+    }
+  ]
+}

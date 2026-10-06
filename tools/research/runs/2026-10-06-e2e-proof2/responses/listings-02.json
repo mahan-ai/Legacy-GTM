@@ -1,0 +1,92 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "d8025bfc-49f5-44f4-ac00-7788b002f9af",
+      "domain": "raleighproperty.management",
+      "name": "KRS Property Management",
+      "listing_model": "per-address",
+      "live_listings": 13,
+      "feed_url": "https://www.raleighproperty.management/raleigh-homes-for-rent",
+      "category": "with_days",
+      "listing": {
+        "name": "1196 Channel Drop Loop",
+        "address_full": "1196 Channel Drop Loop, Zebulon, NC 27597",
+        "days": 61,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-06",
+        "source_url": "https://www.zillow.com/homes/1196-Channel-Drop-Loop-Zebulon,-NC-27595_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Address and $2,300/mo rent match exactly between KRS's own feed (raleighproperty.management/raleigh-homes-for-rent, checked 2026-10-06) and the Zillow rental listing."
+      },
+      "evidence": "KRS Property Management (KRS Holdings, Inc., Raleigh office) runs its own 'Raleigh Homes for Rent' page listing ~13 single-family/townhome/duplex properties across Raleigh, Durham, Angier, Wendell, Zebulon and Elizabeth City. Of 8 addresses checked on Zillow, 1196 Channel Drop Loop was 'Listed for rent' 2026-08-06 (61 days ago, still under the 70-day cutoff and still live on KRS's feed today); older candidates (5059 Avenida Del Sol at 104 days, 379 Hunting Wood Dr at 85 days, 838 Parc Townes Dr at 71 days, 1420 Maplewood Dr #C at 96 days) were excluded as 70+ days.",
+      "unknowns": "Zillow resolved the ZIP to 27597 vs 27595 on KRS's own page; city (Zebulon) and rent ($2,300) match exactly so treated as the same property. Did not check all ~13 listed properties (budget), so a slightly older qualifying listing may exist among the unchecked ones (6920 Dawnalia Court, 4921 Hollenden Dr #303, 2225 Glen Crossing Dr, 300 E Elizabeth St #256, 376 Mariner Court)."
+    },
+    {
+      "account_id": "e52bc31a-d506-4808-8be2-a9e9fdd325ff",
+      "domain": "robertscommunities.com",
+      "name": "Roberts Communities",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "Roberts Communities is a manufactured-home builder/seller (Oak Ranch, The Reserve, Loma Vista, Country Estates, The Springs, Lakeside Crossing), not a rental property manager. Homes are purchased with in-house financing; checked robertscommunities.com homepage, /our-communities/, and multiple /home-sales/ pages. One home page explicitly answers 'Do I own the home or rent it? You own the home. The monthly site fee covers the lot it sits on' (Resolution X listing, Loma Vista).",
+      "unknowns": "Could not confirm whether any community offers standalone lot/site rentals separate from home purchase; no such listing or feed was found."
+    },
+    {
+      "account_id": "92643090-9449-444e-943f-bfd7ed5a87e1",
+      "domain": "statewideenterprises.com",
+      "name": "Statewide Enterprises",
+      "listing_model": "per-address",
+      "live_listings": 122,
+      "feed_url": "https://statewideenterprises.appfolio.com/listings/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "733 S. Coronado St. #302",
+        "address_full": "733 S. Coronado St. #302, Los Angeles (Westlake), CA 90057",
+        "days": 35,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-01",
+        "source_url": "https://www.zillow.com/homes/733-S-Coronado-St-302-Los-Angeles,-CA-90057_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Address appears verbatim in Statewide Enterprises' own AppFolio feed JSON (listing_id 3665, rent_range $1,450) fetched 2026-10-06; Zillow's current price ($1,450 as of 9/25/2026) matches exactly, and the ad text matches Statewide's boilerplate ('6 or 12 month lease...on approved credit')."
+      },
+      "evidence": "Statewide Enterprises (LA apartments, AppFolio feed statewideenterprises.appfolio.com/listings/listings, ~122 listing entries in the feed's own JSON) manages many scattered small apartment buildings per-address. Of 12 addresses checked on Zillow, most had no active Zillow rental page (off-market/price-unknown); 733 S. Coronado St #302 showed 'Listed for rent' 2026-09-01 (35 days, within the 30-69 window) and 669 S. Union Ave #312 showed 'Listed for rent' 9/17/2026 (19 days, too recent to count as with_days).",
+      "unknowns": "Only 12 of the feed's ~122 listings were checked on Zillow (per-firm budget); an older qualifying (30-69 day) listing may exist among the rest. Third-party aggregator (dwellsy) separately reports ~75 'active listings' for the firm, a different count than the raw feed entry count."
+    },
+    {
+      "account_id": "91c0a3a3-8be5-453a-b114-c5c06ecd4da5",
+      "domain": "texasbmg.com",
+      "name": "Bay Property Management Group Texas",
+      "listing_model": "per-address",
+      "live_listings": 20,
+      "feed_url": "https://showmojo.com/5da60f00ef/l",
+      "category": "with_days",
+      "listing": {
+        "name": "2906 Sweeney Lane - C",
+        "address_full": "2906 Sweeney Lane #C, Austin, TX 78723",
+        "days": 42,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-25",
+        "source_url": "https://www.zillow.com/homes/2906-Sweeney-Ln-C-Austin,-TX-78723_rb/",
+        "still_live_on_feed": true,
+        "attribution": "ShowMojo listing titled '2906 Sweeney Lane - C, Austin, TX 78723 | BMG Austin' (agent David Andrade, BMG Austin), fetched 2026-10-06 showing 'Available now' at $975/mo; Zillow's description text matches verbatim and its latest price ($975 as of 9/30/2026) matches exactly."
+      },
+      "evidence": "Bay Property Management Group Texas (BMG Texas, Austin + San Antonio) runs its own ShowMojo feed ('BMG Austin') plus baymanagementgroupaustin.appfolio.com, both per-address single-family/duplex rentals. Of several Austin addresses checked, 1507 Grayford Dr and 501 W 26th St #214 showed signs of being stale/very old listings (conflicting aggregator prices, 203+ days on one mirror) and were excluded as too old; 810 Banister Ln was only 17 days (too recent). 2906 Sweeney Lane #C showed Zillow 'Listed for rent' 2026-08-25 (42 days), within the 30-69 window and still live on BMG's own feed today.",
+      "unknowns": "live_listings is an approximate count of distinct addresses observed in one ShowMojo feed search result (not a full crawl of the feed, which likely runs higher/paginated). Did not verify whether an older-but-still-under-70-day listing exists among BMG's other Austin/San Antonio units."
+    },
+    {
+      "account_id": "cbbe1c81-b30b-44b0-ada5-88aa94c65a20",
+      "domain": "traditionsofamerica.com",
+      "name": "Traditions of America",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "Traditions of America is a 55+ active-adult new-home builder (Brandywine Farms, Locust Valley, Horseshoe Run, etc. in PA/VA) selling Designer Model and Express Homes, not a rental property manager; checked traditionsofamerica.com homepage and community pages, no rental listings found. A 'Rentals' listing for a community literally named 'Tradition' in Port St. Lucie, FL (rightdirectionrentals.managebuilding.com) is an unrelated master-planned community managed by a different company ('Right Direction Rentals') and was excluded as a name collision, not Traditions of America's own listing.",
+      "unknowns": "None; home-builder status and absence of any rental program is clear from the firm's own site."
+    }
+  ]
+}

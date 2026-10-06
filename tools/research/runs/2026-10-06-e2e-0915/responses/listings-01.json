@@ -1,0 +1,110 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "0da96d5a-46cb-4ab1-9146-36a533d5da74",
+      "domain": "renewinginc.com",
+      "name": "Renewing Management",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://renewinginc.com",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at 20 East Apartments",
+        "address_full": "2125 Toledo Rd, Elkhart, IN 46516",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.apartmenthomeliving.com/apartment-finder/20-East-Apartments-Elkhart-IN-46516-1984447",
+        "still_live_on_feed": true,
+        "attribution": "20 East Apartments is listed on renewinginc.com's homepage and on whereumatter.com/properties/20-east-apartments (Renewing Management's own property page), same address and phone (574) 295-6395 as 20eastapartments.com and the ApartmentHomeLiving listing."
+      },
+      "evidence": "Renewing Management (renewinginc.com) lists 20 East Apartments, 2125 Toledo Rd, Elkhart IN 46516, among roughly 30 managed communities; ApartmentHomeLiving shows a live 1-bed (Airstream) floorplan at this address today, consistent with the apartment-community model where no per-unit days-on-market exist.",
+      "unknowns": "Could not get an explicit days-on-market figure for any unit since Renewing is a community operator; checked only 1 of ~30 managed properties in detail."
+    },
+    {
+      "account_id": "178fc20c-e70d-4aa0-b83e-7d34e29e202a",
+      "domain": "burkelycommunities.com",
+      "name": "Burkely Communities",
+      "listing_model": "mixed",
+      "live_listings": 25,
+      "feed_url": "https://burkelycommunities.appfolio.com/listings/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "301 North Mendenhall Street",
+        "address_full": "301 North Mendenhall Street, Greensboro, NC 27401",
+        "days": 34,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-02",
+        "source_url": "https://www.zillow.com/homes/301-North-Mendenhall-Street-Greensboro,-NC-27401_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Zillow's listing description explicitly says 'Visit burkelycommunities'; the address and building name (Phillips Place) match Burkely's own AppFolio feed, which lists several units at 301 North Mendenhall Street, Greensboro, NC 27401."
+      },
+      "evidence": "Burkely's own AppFolio feed (burkelycommunities.appfolio.com/listings/listings) lists units at this address; Zillow's Price History shows the latest 'Listed for rent' event on 9/2/2026 ($1,560), with later rows being price changes (9/10, 9/29), not new listings. Today 2026-10-06 minus 2026-09-02 = 34 days, inside the 30-69 window.",
+      "unknowns": "Checked ~6 of the ~25+ addresses on Burkely's AppFolio feed against Zillow/MLS. 114 Penner St (Beltway Park at Winston) dated to 71 days (listed 7/27/2026) and was excluded for being at/over the 70-day cap. 2800 Stratford Dr resolved to a for-sale Zillow page (not a rental), so it could not be dated. 300 Lennox Dr and 510 W Main St Zillow URLs resolved to the wrong city/state entirely (Vinings GA / Greenwood Lake NY) and were not retried past the 2-attempt cap. An older still-under-70-days listing may exist among the untested addresses."
+    },
+    {
+      "account_id": "0746b4e7-914e-4cf4-8480-b530a44e93db",
+      "domain": "aionmanagement.com",
+      "name": "AION Management",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://214vine.com/floorplans/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 2-bed at 214 Vine",
+        "address_full": "214 Vine St, Philadelphia, PA 19106",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.apartments.com/214-vine-philadelphia-pa/z21tkgz/",
+        "still_live_on_feed": true,
+        "attribution": "214 Vine is named directly in AION Management's own post 'AION Management welcomes 214 Vine' on aionmanagement.com; apartments.com shows the same address with 1 available 2BR unit (Unit 304, $2,470) today."
+      },
+      "evidence": "AION Management's own site confirms 214 Vine St, Philadelphia PA 19106 is one of its communities; 214vine.com's own floorplans page and apartments.com both show live 1-BR and 2-BR availability today, consistent with AION's apartment-community model (60+ communities, 19,000+ units, no per-unit days tracked).",
+      "unknowns": "aionmanagement.com/our-communities is a client-side-rendered search widget and returned no static property list via fetch, so AION's full community directory could not be browsed directly; checked only 214 Vine among 60+ AION communities."
+    },
+    {
+      "account_id": "17838d43-32ee-45a7-ab05-cc1e6ed89c2f",
+      "domain": "pmcpropertygroup.com",
+      "name": "PMC Property Group",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.pmcpropertygroup.com/properties/1420-chestnut",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at 1420 Chestnut",
+        "address_full": "1420 Chestnut Street, Philadelphia, PA 19102",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.pmcpropertygroup.com/properties/1420-chestnut",
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on PMC Property Group's own site under /properties/1420-chestnut, with PMC's own leasing email/phone (1420Chestnut@PMCPropertyGroup.com)."
+      },
+      "evidence": "PMC Property Group's own property page for 1420 Chestnut shows 'Now Available: 1-BR from $1845, 2-BR/2-BA from $2365' as of today; PMC is an apartment-community operator across Philadelphia, Baltimore and other East Coast cities, so no per-unit days-on-market figure exists.",
+      "unknowns": "Did not check PMC's other listed properties (2301 JFK, Palmetto Place, Residences 1801 Market Street, Residences Three Parkway) individually beyond confirming Riverwalk also shows live 'Now Available' units on PMC's own site."
+    },
+    {
+      "account_id": "241294fd-cef8-4610-9765-c8a88af0687a",
+      "domain": "tamresidential.com",
+      "name": "TAM Residential",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "",
+      "category": "no_days",
+      "listing": {
+        "name": "the 2-bed at McDermott Crossing",
+        "address_full": "8400 Angels Dr, Plano, TX 75024",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.zumper.com/apartment-buildings/p88549/mcdermott-crossing-plano-tx",
+        "still_live_on_feed": true,
+        "attribution": "HAR.com's McDermott Crossing listing states 'Managed by TAM Residential'; McDermott Crossing also appears as one of TAM Residential's alternate/DBA names on its BBB business profile."
+      },
+      "evidence": "HAR.com confirms McDermott Crossing (8400 Angels Dr, Plano TX) is managed by TAM Residential; Zumper shows 1 available 2BR/2BA unit there as of today, consistent with TAM's apartment-community operator model (22,000+ units nationwide).",
+      "unknowns": "tamresidential.com/portfolio is a client-side-rendered search widget and returned no static community list via fetch, so feed_url is left empty and attribution relies on a third-party (HAR.com) plus TAM's BBB alternate-names list rather than TAM's own site. Also ruled out a name-collision: Topaz Apartments in San Marcos, TX initially looked like a TAM property (TAM was formerly branded Topaz Asset Management) but HAR.com shows it is actually managed by 'Private-Trace Prop Mgmt', so it was excluded. Did not check other confirmed TAM properties (Collin Creek, McDermott Park, Latitude, Legacy Square, Oak Forest) for days signals."
+    }
+  ]
+}

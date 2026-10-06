@@ -1,0 +1,150 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-06-e2e-proof2-listings-ingest",
+ "label": "e2e-proof2-listings-ingest",
+ "started": "2026-10-06T19:36:39Z",
+ "ended": "2026-10-06T19:36:39Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "listings",
+   "arrived": 14,
+   "passed": 9,
+   "stopped": [
+    {
+     "id": "9899ce33-51d1-4714-bf28-5964206b2667",
+     "reason": "listings:no_response",
+     "detail": "lrspropertymanagement.com: in no response file"
+    },
+    {
+     "id": "c5677ad3-1688-49c6-b211-41fa6af403c0",
+     "reason": "listings:no_response",
+     "detail": "meetatrium.com: in no response file"
+    },
+    {
+     "id": "34a5ed4a-4bc7-473c-81ca-fb3eac60545e",
+     "reason": "listings:no_response",
+     "detail": "myapartmenthome.com: in no response file"
+    },
+    {
+     "id": "b7187a4a-7699-4c0f-bc5b-ee6fdbf3cc37",
+     "reason": "listings:no_response",
+     "detail": "newhopehousing.com: in no response file"
+    },
+    {
+     "id": "d0cea3e1-808c-425c-8507-76f78774bda3",
+     "reason": "listings:no_response",
+     "detail": "progressiveurban.com: in no response file"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "listings": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-06-e2e-proof2",
+  "today": "2026-10-06",
+  "facts_path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-06-e2e-proof2-facts.json",
+  "facts_written": 21,
+  "by_category": {
+   "with_days": 5,
+   "no_days": 2,
+   "none": 2
+  },
+  "accounts": [
+   {
+    "account_id": "d8025bfc-49f5-44f4-ac00-7788b002f9af",
+    "domain": "raleighproperty.management",
+    "name": "KRS Property Management",
+    "listing_model": "per-address",
+    "claimed": "with_days",
+    "category": "with_days",
+    "flags": []
+   },
+   {
+    "account_id": "e52bc31a-d506-4808-8be2-a9e9fdd325ff",
+    "domain": "robertscommunities.com",
+    "name": "Roberts Communities",
+    "listing_model": "none-found",
+    "claimed": "none",
+    "category": "none",
+    "flags": []
+   },
+   {
+    "account_id": "92643090-9449-444e-943f-bfd7ed5a87e1",
+    "domain": "statewideenterprises.com",
+    "name": "Statewide Enterprises",
+    "listing_model": "per-address",
+    "claimed": "with_days",
+    "category": "with_days",
+    "flags": []
+   },
+   {
+    "account_id": "91c0a3a3-8be5-453a-b114-c5c06ecd4da5",
+    "domain": "texasbmg.com",
+    "name": "Bay Property Management Group Texas",
+    "listing_model": "per-address",
+    "claimed": "with_days",
+    "category": "with_days",
+    "flags": []
+   },
+   {
+    "account_id": "cbbe1c81-b30b-44b0-ada5-88aa94c65a20",
+    "domain": "traditionsofamerica.com",
+    "name": "Traditions of America",
+    "listing_model": "none-found",
+    "claimed": "none",
+    "category": "none",
+    "flags": []
+   },
+   {
+    "account_id": "9fac1f9e-613a-4486-8189-1dbefcb5dfcd",
+    "domain": "vivolivingcharlottenc.com",
+    "name": "Vivo Living Charlotte",
+    "listing_model": "apartment-community",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   },
+   {
+    "account_id": "8ddcad64-d5c1-482d-a1a6-3c3eecdd3846",
+    "domain": "beaumontco.com",
+    "name": "Beaumont Co.",
+    "listing_model": "apartment-community",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   },
+   {
+    "account_id": "7f0538cd-c73e-4719-87be-a3c24cc2650e",
+    "domain": "blairrealtygroup.com",
+    "name": "Blair Realty Group, Inc.",
+    "listing_model": "per-address",
+    "claimed": "with_days",
+    "category": "with_days",
+    "flags": []
+   },
+   {
+    "account_id": "cc2c1b07-9756-4ce8-80c3-555f8fb4b5ee",
+    "domain": "cclmanagement.com",
+    "name": "CCL Management",
+    "listing_model": "per-address",
+    "claimed": "with_days",
+    "category": "with_days",
+    "flags": []
+   }
+  ],
+  "file_errors": [],
+  "unknown_account_ids": [],
+  "objects_without_account_id": 0
+ }
+}

@@ -1,0 +1,110 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "ef18ef27-6116-46e5-9ae2-9c108c974241",
+      "domain": "livetrilogy.com",
+      "name": "Trilogy Real Estate Group",
+      "listing_model": "apartment-community",
+      "live_listings": 22,
+      "feed_url": "https://www.rentcafe.com/apartments/oh/westerville/kenyon-square-apartments-0/default.aspx",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at Kenyon Square Apartments",
+        "address_full": "9220 Worthington Road, Westerville, OH 43082",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.rentcafe.com/apartments/oh/westerville/kenyon-square-apartments-0/default.aspx",
+        "still_live_on_feed": true,
+        "attribution": "trilogyreg.com/portfolio/kenyon-square (livetrilogy.com redirects to trilogyreg.com) lists Kenyon Square at 9220 Worthington Road, Westerville, OH as a current Trilogy property (218 units); RentCafe's listing for Kenyon Square Apartments matches the exact same address and shows 22 available units and multiple live 1-bed/2-bed floorplans today"
+      },
+      "evidence": "livetrilogy.com resolves to trilogyreg.com (\"Trilogy Real Estate Group\", Chicago HQ). Its portfolio page lists Kenyon Square, 9220 Worthington Road, Westerville, OH as a current (owned/operated) property. RentCafe's page for Kenyon Square Apartments at that same address shows 22 available units today (e.g. 1 Bed/1 Bath Suite C from $1,402, availability \"Now\"), confirming a live apartment-community feed. No per-unit days-on-market concept exists for this community model.",
+      "unknowns": "Trilogy's own trilogyreg.com site is investor/marketing-only (no leasing links); it does not itself publish per-unit availability or days. We checked only Kenyon Square in depth as a representative property out of Trilogy's ~10 current communities (azalea-apartments, the-bohen, optima-old-orchard-woods, park-205, riverset-apartments, the-villas-at-main-street, the-villas-at-northstar, the-westlyn, velo-village also listed as current but not individually verified for live units within budget). No explicit days-on-market figure exists or was sought, consistent with the apartment-community no_days rule."
+    },
+    {
+      "account_id": "40e6d556-ba18-46e0-9b73-b4715347f415",
+      "domain": "1stchoiceinc.com",
+      "name": "First Choice",
+      "listing_model": "apartment-community",
+      "live_listings": 24,
+      "feed_url": "https://www.rentable.co/beaumont-tx/lakeside-apartments",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at Lakeside Apartments",
+        "address_full": "6195 N Major Dr, Beaumont, TX 77713",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.rentable.co/beaumont-tx/lakeside-apartments",
+        "still_live_on_feed": true,
+        "attribution": "1stchoiceinc.com's own community-site platform (myrazz) embeds contactEmail \"lakeside@1stchoiceinc.com\" for the Lakeside Apartments site (lakesidebeaumont.com), directly tying the community to First Choice's domain; Rentable.co's live page for the same address (6195 N Major Dr, Beaumont, TX) shows 24 available units across 1/2/3-bed floorplans today, e.g. Unit 908 1-bed $1,301 Available Now"
+      },
+      "evidence": "1stchoiceinc.com (First Choice, Houston TX, \"Multifamily Property Management\") links to three community sites: lakesidebeaumont.com, legendvapt.net, residencesatboardwalk.net. lakesidebeaumont.com's page source embeds contactEmail \"lakeside@1stchoiceinc.com\", confirming First Choice manages it. Third-party ILS mirrors (Rentable.co, ApartmentList) show the community is actively leasing with live per-unit availability (24 units per Rentable's breakdown). No per-unit days-on-market signal exists for apartment communities.",
+      "unknowns": "First Choice's own community sites (myrazz/Razz CMS platform) load live unit availability client-side via JS/API; curl and the Exa fetcher could not retrieve that data directly from 1stchoiceinc.com or lakesidebeaumont.com itself, so live_listings and the representative unit come from third-party ILS mirrors (Rentable.co) rather than the firm's own page. The other two communities (legendvapt.net \"Legend V\" in Edmond, OK; residencesatboardwalk.net \"Residences at Boardwalk\" in Bixby, OK) also show live availability (e.g. Legend V's /models page lists multiple available units) but were not fully quantified within budget."
+    },
+    {
+      "account_id": "abfab5c9-1f11-4705-a49d-16612cd41c61",
+      "domain": "619rental.com",
+      "name": "Property Management Executives",
+      "listing_model": "per-address",
+      "live_listings": 1,
+      "feed_url": "https://pmexecutives.appfolio.com/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "7263 Mohawk Street",
+        "address_full": "7263 Mohawk St, San Diego, CA 92115",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://pmexecutives.appfolio.com/listings/228",
+        "still_live_on_feed": true,
+        "attribution": "619rental.com (Property Management Executives, San Diego, CA) links its own site's \"Available Rentals\" page directly to the pmexecutives.appfolio.com tenant/owner portal; the single live AppFolio listing (listing_228) for 7263 Mohawk Street, San Diego, CA 92115 ($3,700/mo, 3bd/2ba) is the firm's own feed, and Zumper's mirror of the same address lists the same contact \"Property Management Executives, (619) 797-1471\""
+      },
+      "evidence": "619rental.com's \"Available Rentals\" page embeds the pmexecutives.appfolio.com portal. That AppFolio feed (/listings) currently shows exactly one live listing: 7263 Mohawk Street, San Diego, CA 92115. Zumper's and Apartment List's mirrors of the same address give an \"Available 9/4/26\" / \"Available 11/1/26\" move-in date (a future move-in date, not a listing date) and no explicit days-on-market count (Zumper only shows \"Updated 5+ Days Ago\", which is not an explicit day figure and is excluded per the rules).",
+      "unknowns": "No explicit listed_date or days-on-market figure could be verified for this listing from Zillow (price history not available for this address beyond for-sale Zestimate data), Zumper (vague \"Updated 5+ Days Ago\"), or HotPads. This is the firm's only live listing, so there was no older alternative to pick instead."
+    },
+    {
+      "account_id": "788f39ba-fb49-4a28-9b3d-68d51818ab4d",
+      "domain": "adaptiverealty.com",
+      "name": "Adaptive Realty",
+      "listing_model": "per-address",
+      "live_listings": 43,
+      "feed_url": "https://adaptive.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "139 S. Occidental Blvd #218",
+        "address_full": "139 S Occidental Blvd Apt 218, Los Angeles, CA 90057",
+        "days": 31,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-05",
+        "source_url": "https://www.zillow.com/homes/139-S-Occidental-Blvd-APT-218-Los-Angeles,-CA-90057_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Zillow's listing text states \"Professionally managed by Adaptive Realty Inc.\" and names the building \"The Hummingbird LA\"; the exact unit (139 S. Occidental Blvd - 218, Los Angeles, CA 90057) is live today on adaptive.appfolio.com/listings as listing_927"
+      },
+      "evidence": "adaptive.appfolio.com/listings (Adaptive Realty, LA) is a 43-listing per-address/per-unit AppFolio feed. For 139 S. Occidental Blvd - 218 (listing_927 on the feed), Zillow's price history shows \"9/5/2026 Listed for rent $2,925\" with no later removal/relist event, giving 31 days as of 2026-10-06 (today) — inside the 30-69 window and under the 70-day cap.",
+      "unknowns": "Several other live listings looked at least as old (259 Rosemont Ave had Zillow price-change events back to 8/27/2026 implying it predates that, but the page's own \"Listed for rent\" origin event was hidden behind a collapsed \"Show more\" row that could not be expanded via fetch, so its true age/under-70 status could not be confirmed and it was not used). 3642 Eagle Rock Blvd #3 was excluded: Zillow shows \"Listed for rent\" 7/22/2026 = 76 days, over the 70-day cap. 981 N Madison Ave (listing_518, \"1 Month Free\") matched by content/rent/promo text to a Zillow page geocoded as \"967 N Madison Ave #981\" (30 days, listed 9/6/2026) — a plausible Zillow address-resolution quirk, not used as the primary pick given the address mismatch, but consistent with #218 being a reasonable oldest-under-70 choice. 712/710 S Mott St had clean but very fresh signals (1 and 5 days)."
+    },
+    {
+      "account_id": "b51a9eab-a600-4287-b68b-1539faae70c3",
+      "domain": "advantagepms.com",
+      "name": "Advantage Property Management Services",
+      "listing_model": "per-address",
+      "live_listings": 7,
+      "feed_url": "https://advantagepmservices.nesthub.com/pleasanton-homes-for-rent",
+      "category": "with_days",
+      "listing": {
+        "name": "34 Huested St",
+        "address_full": "34 Huested St, Pleasanton, CA 94566",
+        "days": 6,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-30",
+        "source_url": "https://www.zillow.com/homes/34-Huested-St-Pleasanton,-CA-94566_rb/",
+        "still_live_on_feed": true,
+        "attribution": "advantagepms.com's own nesthub feed (advantagepmservices.nesthub.com/_system/listings/199/34-Huested-St-Pleasanton-CA-94566-US) and the Zillow rental page have identical listing text (\"Leasing Contact: Michelle Cowley\", \"professionally managed by Advantage Property Management Services\"), same rent $5,195/mo and same Available date 10/9/2026"
+      },
+      "evidence": "advantagepms.com (\"Advantage Property Management Services\", Pleasanton, CA) runs its live feed on advantagepmservices.nesthub.com/pleasanton-homes-for-rent, which today lists 7 single-family homes across Pleasanton, Livermore, Castro Valley and San Ramon. For 34 Huested St, Zillow's price history shows \"9/30/2026 Listed for rent $5,195\" (no later removal), giving 6 days as of 2026-10-06, under the 70-day cap.",
+      "unknowns": "34 Huested St is the only one of the 7 live listings with a confirmed clean listed_date; it is also the only one of the firm's listings young enough (6 days) that we could directly verify, not necessarily the oldest. The other 6 live addresses (5187 Salvia Dr Castro Valley; a Cedarwood Loop unit, San Ramon; 4854 Andrea Court, Livermore; 2822 Camino Segura, Pleasanton; 2708 Glen Isle Ct, Pleasanton; 7373 Tulipwood Cir, Pleasanton — the last three marked \"Available Immediately\" and so plausibly older/stale) did not resolve to rental pages on Zillow (only for-sale Zestimate pages came back), and no Zumper/HotPads/MLS page with an explicit date was found for them within budget, so an older oldest-under-70 pick could not be confirmed."
+    }
+  ]
+}

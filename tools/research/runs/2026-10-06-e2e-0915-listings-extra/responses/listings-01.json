@@ -1,0 +1,47 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "149f4b7f-3a64-49fd-bd66-1858f098e03c",
+      "domain": "gallinacos.com",
+      "name": "Gallina Companies",
+      "listing_model": "apartment-community",
+      "live_listings": 15,
+      "feed_url": "https://www.gallinacompanies.com/apartments/",
+      "category": "no_days",
+      "listing": {
+        "name": "The Ideal",
+        "address_full": "901 Drake St, Madison, WI 53715",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.gallinacompanies.com/apartment/the-ideal-downtown/",
+        "still_live_on_feed": true,
+        "attribution": "Listed on gallinacompanies.com's own /apartments/ community directory (domain gallinacos.com redirects to gallinacompanies.com) and on the firm's own community page gallinacompanies.com/apartment/the-ideal-downtown/; the community's leasing site idealapartmentsmadison.com (901 Drake St, Madison WI) matches."
+      },
+      "evidence": "gallinacos.com redirects to www.gallinacompanies.com, whose title is 'Apartment Homes For Rental in Wisconsin & Florida | Gallina Companies' and whose /apartments/ page lists 15 owned communities across WI and FL (e.g. The Ideal, Hoff Apartments, LeSilve, Woodmere). Each community runs its own external leasing microsite (e.g. idealapartmentsmadison.com, hoffapartments.com) that is JS-rendered and shows no static per-unit availability or move-in dates, so no days-on-market figure could be sourced for any unit.",
+      "unknowns": "Could not determine per-unit/floor-plan availability or listed dates for any of the 15 communities because every community leasing microsite (RealPage/Entrata-style widgets) renders availability client-side and returned no static HTML with dates or day counts; Zillow was not checked because this firm has no per-address rentals, only whole apartment communities."
+    },
+    {
+      "account_id": "1f2559af-83c2-4df2-94f7-fb8c69e7760c",
+      "domain": "koelbelco.com",
+      "name": "Koelbel & Co",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.koelbelco.com/residential/affordable-rentals/",
+      "category": "no_days",
+      "listing": {
+        "name": "Tempo at Nine Mile Station",
+        "address_full": "12150 E. Dartmouth Ave, Aurora, CO 80014",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.koelbelco.com/communities/tempo/",
+        "still_live_on_feed": true,
+        "attribution": "Linked from koelbelco.com/residential/affordable-rentals/ to koelbelco.com's own community page for Tempo, which links out to the community's own leasing site temponinemileapts.com (12150 E. Dartmouth Ave, Aurora CO, matching); Mile High Development's project page independently names Koelbel & Company as a developer partner and describes it as a '255 unit luxury market rate apartment community'."
+      },
+      "evidence": "koelbelco.com's residential business is mostly a for-sale homebuilder (Violla, Montmere at Autrey Shores, Prelude at TAVA Waters, Rendezvous, The Keep, Grand Elk Golf Community are all homes/townhomes for sale, not rentals) plus a residential/affordable-rentals feed listing 10 properties, of which Forte at RidgeGate, Talus at RidgeGate, 8877 Eaton, Sienna on Sloans Lake, Garden Court at Yale Station, University Station and Ash Street are explicitly income-restricted/affordable or senior housing (subsidized waitlists, per each property's own koelbelco.com page). Tempo at Nine Mile Station is the one property confirmed as a market-rate (non-subsidized) rental, 255 units, actively advertised for lease on its own site temponinemileapts.com with a floor-plan/price search widget, but that widget is JS-rendered and returned no static per-unit availability or listed date.",
+      "unknowns": "Could not find a per-unit or per-floor-plan days-on-market figure for Tempo at Nine Mile Station because temponinemileapts.com's floor-plan search is client-side rendered; also did not fully verify 'The Ellipse' and 'Yale Station' (listed on the affordable-rentals feed but their individual property pages were not reached/confirmed market-rate vs affordable) since Tempo already supplied an attributable live market-rate listing within budget."
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-06-e2e-0915-listings-extra-listings-ingest",
+ "label": "e2e-0915-listings-extra-listings-ingest",
+ "started": "2026-10-06T20:20:30Z",
+ "ended": "2026-10-06T20:20:30Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "listings",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "listings": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-06-e2e-0915-listings-extra",
+  "today": "2026-10-06",
+  "facts_path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-06-e2e-0915-listings-extra-facts.json",
+  "facts_written": 4,
+  "by_category": {
+   "with_days": 0,
+   "no_days": 2,
+   "none": 0
+  },
+  "accounts": [
+   {
+    "account_id": "149f4b7f-3a64-49fd-bd66-1858f098e03c",
+    "domain": "gallinacos.com",
+    "name": "Gallina Companies",
+    "listing_model": "apartment-community",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   },
+   {
+    "account_id": "1f2559af-83c2-4df2-94f7-fb8c69e7760c",
+    "domain": "koelbelco.com",
+    "name": "Koelbel & Co",
+    "listing_model": "apartment-community",
+    "claimed": "no_days",
+    "category": "no_days",
+    "flags": []
+   }
+  ],
+  "file_errors": [],
+  "unknown_account_ids": [],
+  "objects_without_account_id": 0
+ }
+}

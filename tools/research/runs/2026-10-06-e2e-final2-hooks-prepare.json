@@ -1,0 +1,101 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-06-e2e-final2-hooks-prepare",
+ "label": "e2e-final2-hooks-prepare",
+ "started": "2026-10-06T20:09:47Z",
+ "ended": "2026-10-06T20:10:27Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "intake",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "e94cb806-0ec1-4b2d-8158-593a2a6c3d95",
+     "reason": "intake:no_city",
+     "detail": ""
+    },
+    {
+     "id": "4dbd5839-9722-42f5-83f9-cfd7ec801462",
+     "reason": "intake:no_city",
+     "detail": ""
+    },
+    {
+     "id": "38e40936-15e0-4864-a404-47a7eb39bef5",
+     "reason": "intake:no_city",
+     "detail": ""
+    },
+    {
+     "id": "79d202a9-e93e-4e99-a7e4-e9735590a1f2",
+     "reason": "intake:no_city",
+     "detail": ""
+    },
+    {
+     "id": "78370396-3e9e-4f4a-8984-f59dbd657c92",
+     "reason": "intake:no_city",
+     "detail": ""
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "discover",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "4dbd5839-9722-42f5-83f9-cfd7ec801462",
+     "reason": "discover:partial_shapes",
+     "detail": ""
+    },
+    {
+     "id": "38e40936-15e0-4864-a404-47a7eb39bef5",
+     "reason": "discover:partial_shapes",
+     "detail": ""
+    },
+    {
+     "id": "79d202a9-e93e-4e99-a7e4-e9735590a1f2",
+     "reason": "discover:partial_shapes",
+     "detail": ""
+    },
+    {
+     "id": "78370396-3e9e-4f4a-8984-f59dbd657c92",
+     "reason": "discover:partial_shapes",
+     "detail": ""
+    }
+   ],
+   "seconds": 31.042
+  }
+ ],
+ "cost": {
+  "exa_searches": 11,
+  "exa_usd": 0.077,
+  "exa_usd_by_person": {
+   "e94cb806-0ec1-4b2d-8158-593a2a6c3d95": 0.021,
+   "4dbd5839-9722-42f5-83f9-cfd7ec801462": 0.014,
+   "38e40936-15e0-4864-a404-47a7eb39bef5": 0.014,
+   "79d202a9-e93e-4e99-a7e4-e9735590a1f2": 0.014,
+   "78370396-3e9e-4f4a-8984-f59dbd657c92": 0.014
+  },
+  "exa_adapted": false,
+  "exa_usd_avg_per_person": 0.0154
+ },
+ "timings": {
+  "total_seconds": 31.042,
+  "by_stage": {
+   "intake": 0.0,
+   "discover": 31.042
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "by_status": {
+   "researched": 5
+  },
+  "dig_list": []
+ }
+}

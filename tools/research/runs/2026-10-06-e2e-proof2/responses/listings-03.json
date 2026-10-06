@@ -1,0 +1,89 @@
+{
+ "batch": 3,
+ "accounts": [
+  {
+   "account_id": "9fac1f9e-613a-4486-8189-1dbefcb5dfcd",
+   "domain": "vivolivingcharlottenc.com",
+   "name": "Vivo Living Charlotte",
+   "listing_model": "apartment-community",
+   "live_listings": 3,
+   "feed_url": "https://www.vivolivingcharlottenc.com/floorplans/",
+   "category": "no_days",
+   "listing": {
+    "name": "the studio at Vivo Living Charlotte",
+    "address_full": "8503 N Tryon Street, Charlotte, NC 28262",
+    "days": null,
+    "days_signal": null,
+    "listed_date": null,
+    "source_url": "https://www.apartments.com/vivo-living-charlotte-charlotte-nc/5w3kw1p/",
+    "still_live_on_feed": true,
+    "attribution": "Unit 923 (The Fitz Executive studio) shows available 'Now' on the apartments.com listing for Vivo Living Charlotte, 8503 N Tryon St, Charlotte NC 28262, which matches the community name/address/phone (980-350-8827) on the firm's own site and floorplans page."
+   },
+   "evidence": "Vivo Living Charlotte's own site (vivolivingcharlottenc.com/floorplans/) lists The Fitz (studio) and The Douglas (1-bed) floor plans at 8503 N Tryon St. The synced apartments.com listing for the same community shows 3 currently available units: Unit 923 (The Fitz Executive, available Now), Unit 513 (The Fitz - Furnished, available May 13) and Unit 510 (The Douglas, available May 13).",
+   "unknowns": "The firm's own floorplans/ page is JS-rendered and did not expose unit-level availability via fetch, so per-unit confirmation relies on the cross-checked apartments.com sync rather than the firm's raw feed. Apartment-community units carry no per-unit days-on-market signal, so days/listed_date are not applicable."
+  },
+  {
+   "account_id": "8ddcad64-d5c1-482d-a1a6-3c3eecdd3846",
+   "domain": "beaumontco.com",
+   "name": "Beaumont Co.",
+   "listing_model": "apartment-community",
+   "live_listings": 3,
+   "feed_url": "https://www.beaumontco.com/properties/",
+   "category": "no_days",
+   "listing": {
+    "name": "5500 Newcastle Ave",
+    "address_full": "5500 Newcastle Avenue, Encino, CA 91316",
+    "days": null,
+    "days_signal": null,
+    "listed_date": null,
+    "source_url": "https://www.beaumontco.com/property/casa-verde/",
+    "still_live_on_feed": true,
+    "attribution": "Listed as a Featured Property on Beaumont Co.'s own homepage and /properties/ page, with its own property detail page ('casa-verde') at the same address and the same contact (Simon, 818-609-0808) given in both places."
+   },
+   "evidence": "Beaumont Co.'s homepage and /properties/ page feature 3 Encino apartment buildings (5500, 5300, 5254 Newcastle Ave), each with its own property detail page on the firm's own site (e.g. beaumontco.com/property/casa-verde/, /property/encino-verde/). These are whole-building listings, not per-unit, consistent with an apartment-community operator.",
+   "unknowns": "The building pages carry no date or per-unit vacancy signal (no price, no bed/bath, no 'available' date) \u2014 they read as evergreen building profiles rather than dated listings, so it cannot be confirmed whether a specific unit is vacant today versus the page simply being Beaumont Co.'s standing property roster. No per-unit days-on-market data exists for this listing model."
+  },
+  {
+   "account_id": "7f0538cd-c73e-4719-87be-a3c24cc2650e",
+   "domain": "blairrealtygroup.com",
+   "name": "Blair Realty Group, Inc.",
+   "listing_model": "per-address",
+   "live_listings": null,
+   "feed_url": "https://blairrealtygroup.com/",
+   "category": "with_days",
+   "listing": {
+    "name": "7633 Waterscape Dr",
+    "address_full": "7633 Waterscape Dr, Groveland, FL 34736",
+    "days": 49,
+    "days_signal": "mls_list_date",
+    "listed_date": "2026-08-18",
+    "source_url": "https://www.exprealty.com/groveland-fl-real-estate/waterstone/7633-waterscape-dr",
+    "still_live_on_feed": null,
+    "attribution": "MLS O6434639 \"Listed by Blair Realty Group Inc\" (coldwellbankerhomes.com/fl/groveland/7633-waterscape-dr/pid_73130160); Blair lists only through Stellar/MidFlorida MLS, no own feed."
+   },
+   "evidence": "Orchestrator review (gtm-hub-5d, 2026-10-06): the worker found no own feed (Blair is MLS-only). MLS mirrors show 7633 Waterscape Dr, Groveland FL, status Active, list date Aug 18, 2026 (eXp \"Aug 18, 2026 List Date\"; Coldwell Banker \"8/18/2026 Listed $2,200\"), price cut to $2,000 on 8/22/2026 (raveis.com price history). New-build 3-bed townhome, Waterstone Townhomes.",
+   "unknowns": "Active status is from MLS mirrors whose crawl date is not shown; no own feed to confirm today. 8014 Cote Ct (listed 7/23) is 70+ days, not used."
+  },
+  {
+   "account_id": "cc2c1b07-9756-4ce8-80c3-555f8fb4b5ee",
+   "domain": "cclmanagement.com",
+   "name": "CCL Management",
+   "listing_model": "per-address",
+   "live_listings": 40,
+   "feed_url": "https://cclmanagement.com/rental-properties/",
+   "category": "with_days",
+   "listing": {
+    "name": "1206 Spring St",
+    "address_full": "1206 Spring St, Black Earth, WI 53515",
+    "days": 67,
+    "days_signal": "zillow_listed_for_rent",
+    "listed_date": "2026-07-31",
+    "source_url": "https://www.zillow.com/homes/1206-Spring-St-Black-Earth,-WI-53515_rb/",
+    "still_live_on_feed": true,
+    "attribution": "CCL Management's own rental-properties page (cclmanagement.com/rental-properties/) lists this exact address as a 1 bed/1 bath upper unit at $1,150/month, 'AVAILABLE NOW' in Black Earth, WI. Zillow's rental page for the same address shows 'Listed for rent' on 7/31/2026 at $1,150, the same price, confirming the same listing."
+   },
+   "evidence": "Checked Zillow price history for 9 of CCL's oldest-looking live addresses. 1237 Sunfield St #2 (listed 6/15/2026 = 113 days), 1612 Packers Ave (listed 7/13/2026 = 85 days), and 333 W Mifflin St #3060 (listed 5/14/2026 = 145 days) are all 70+ days and were excluded per the rule against ever using a 70+ day listing. 1206 Spring St, Black Earth (listed 7/31/2026) computes to 67 days today (2026-10-06) \u2014 the oldest attributable live listing still under 70 \u2014 and it remains on CCL's own feed today with matching price and description. 7640 Valley View Rd, Verona (listed 8/20/2026 = 47 days) was also valid but younger.",
+   "unknowns": "548 Seminole Way (Deforest) and 17 S Wickham Ct #3 (Madison) have no usable Zillow rental page (Zillow shows only a sale Zestimate or 'Price Unknown'); Zumper/HotPads/MLS fallbacks were not pursued for those two once a valid under-70-day answer was confirmed elsewhere. The live_listings count (40) is a sample gathered across the rental-properties, property-type/apartment, property-type/condo, and search-results pages, not an exhaustive crawl \u2014 the site paginates and the true total may be higher."
+  }
+ ]
+}
