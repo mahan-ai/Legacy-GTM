@@ -1,0 +1,231 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-06-e2e-proof2-c1-contact",
+ "label": "e2e-proof2-c1-contact",
+ "started": "2026-10-06T19:50:08Z",
+ "ended": "2026-10-06T19:51:07Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 2,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "6bbc58b1-459d-40af-b7f9-08468bcc313a",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "16e989bf-c3af-4a8d-b92c-0d8b8854813b",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "finders",
+   "arrived": 2,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "6bbc58b1-459d-40af-b7f9-08468bcc313a",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "16e989bf-c3af-4a8d-b92c-0d8b8854813b",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "6bbc58b1-459d-40af-b7f9-08468bcc313a",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    },
+    {
+     "id": "16e989bf-c3af-4a8d-b92c-0d8b8854813b",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    }
+   ],
+   "seconds": 43.706
+  },
+  {
+   "name": "verify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 2,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "6bbc58b1-459d-40af-b7f9-08468bcc313a",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "16e989bf-c3af-4a8d-b92c-0d8b8854813b",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "write",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.632
+  },
+  {
+   "name": "queue",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0,
+  "by_kind": {
+   "findymail_find": 0.0,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.0
+  },
+  "found": 0,
+  "usd_per_found": null
+ },
+ "timings": {
+  "total_seconds": 45.338,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 0.0,
+   "finders": 43.706,
+   "verify": 0.0,
+   "outcome": 0.0,
+   "write": 1.632,
+   "queue": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-05-e2e-proof2-f1-contact.json",
+  "today": "2026-10-06",
+  "rows": [
+   {
+    "record_id": "6bbc58b1-459d-40af-b7f9-08468bcc313a",
+    "account_id": "9fac1f9e-613a-4486-8189-1dbefcb5dfcd",
+    "domain": "vivolivingcharlottenc.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": {
+     "contact_checked_at": "2026-10-06"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "16e989bf-c3af-4a8d-b92c-0d8b8854813b",
+    "account_id": "d8025bfc-49f5-44f4-ac00-7788b002f9af",
+    "domain": "raleighproperty.management",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": {
+     "contact_checked_at": "2026-10-06"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 0,
+   "found_catch_all": 0,
+   "not_found": 2,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "6bbc58b1-459d-40af-b7f9-08468bcc313a",
+   "16e989bf-c3af-4a8d-b92c-0d8b8854813b"
+  ],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "budget": {
+   "cap_usd": 10.0,
+   "spent_usd": 0.0,
+   "by_kind": {
+    "findymail_find": 0.0,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0
+   }
+  },
+  "catch_all": {
+   "vivolivingcharlottenc.com": "No",
+   "raleighproperty.management": "No"
+  },
+  "catch_all_control": {},
+  "attio_writes": [],
+  "conventions": {}
+ }
+}

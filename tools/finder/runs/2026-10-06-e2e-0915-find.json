@@ -1,0 +1,6327 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-06-e2e-0915-find",
+ "label": "e2e-0915-find",
+ "started": "2026-10-06T19:22:10Z",
+ "ended": "2026-10-06T19:28:53Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 20,
+   "passed": 20,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 20,
+   "passed": 18,
+   "stopped": [
+    {
+     "id": "acct:303rent.com",
+     "reason": "identity:unverified",
+     "detail": "site: RPM Colorado; neither the attio name nor a site name shares a word with '303rent'"
+    },
+    {
+     "id": "acct:reeapartments.com",
+     "reason": "identity:unverified",
+     "detail": "homepage not read (502); attio name shares no word with 'reeapartments'"
+    }
+   ],
+   "flags": [
+    {
+     "id": "acct:renewinginc.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Renewing Management"
+    },
+    {
+     "id": "acct:burkelycommunities.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Burkely Communities Corporate"
+    },
+    {
+     "id": "acct:aionmanagement.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> AION"
+    },
+    {
+     "id": "acct:pmcpropertygroup.com",
+     "reason": "identity:name_fix",
+     "detail": "The Atrium -> PMC Property Group Apartments"
+    },
+    {
+     "id": "acct:tamresidential.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> TAM Residential"
+    },
+    {
+     "id": "acct:baymgmtgroup.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Bay Property Management Group"
+    },
+    {
+     "id": "acct:gallinacos.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> The Gallina Companies"
+    },
+    {
+     "id": "acct:aftonprop.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Afton Properties"
+    },
+    {
+     "id": "acct:yorkproperties.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> York Properties Inc."
+    },
+    {
+     "id": "acct:dlcmgmt.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> DLC Management"
+    },
+    {
+     "id": "acct:porticopm.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> Portico"
+    },
+    {
+     "id": "acct:lbpm.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> LBPM"
+    },
+    {
+     "id": "acct:buildinggroup.com",
+     "reason": "identity:name_fix",
+     "detail": "None -> The Building Group"
+    },
+    {
+     "id": "acct:paradisemanagement.net",
+     "reason": "identity:name_fix",
+     "detail": "None -> Paradise Management"
+    }
+   ],
+   "seconds": 7.921
+  },
+  {
+   "name": "linkedin",
+   "arrived": 72,
+   "passed": 64,
+   "stopped": [
+    {
+     "id": "pull:gallinacos.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:aftonprop.com:X",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:yorkproperties.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:newportpacific.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:carrfour.org:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:carrfour.org:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:koelbelco.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    },
+    {
+     "id": "pull:koelbelco.com:O",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:burkelycommunities.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    },
+    {
+     "id": "pull:aionmanagement.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "2 already returned by an earlier pull"
+    },
+    {
+     "id": "pull:pmcpropertygroup.com:L",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    },
+    {
+     "id": "pull:pmcpropertygroup.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "3 already returned by an earlier pull"
+    },
+    {
+     "id": "pull:tamresidential.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "3 already returned by an earlier pull"
+    },
+    {
+     "id": "pull:baymgmtgroup.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "2 already returned by an earlier pull"
+    },
+    {
+     "id": "pull:yorkproperties.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    },
+    {
+     "id": "pull:dlcmgmt.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "4 already returned by an earlier pull"
+    },
+    {
+     "id": "pull:newportpacific.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    },
+    {
+     "id": "pull:koelbelco.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    },
+    {
+     "id": "pull:porticopm.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "3 already returned by an earlier pull"
+    },
+    {
+     "id": "pull:lbpm.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    },
+    {
+     "id": "pull:buildinggroup.com:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    },
+    {
+     "id": "pull:paradisemanagement.net:O",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    },
+    {
+     "id": "pull:paradisemanagement.net:X",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 62.234
+  },
+  {
+   "name": "website",
+   "arrived": 18,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "site:aionmanagement.com",
+     "reason": "website:no_people",
+     "detail": ""
+    },
+    {
+     "id": "site:pmcpropertygroup.com",
+     "reason": "website:no_people",
+     "detail": ""
+    },
+    {
+     "id": "site:aftonprop.com",
+     "reason": "website:no_people",
+     "detail": ""
+    },
+    {
+     "id": "site:paradisemanagement.net",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:renewinginc.com",
+     "reason": "website:redirected",
+     "detail": "whereumatter.com"
+    },
+    {
+     "id": "site:tamresidential.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    },
+    {
+     "id": "site:gallinacos.com",
+     "reason": "website:redirected",
+     "detail": "gallinacompanies.com"
+    },
+    {
+     "id": "site:carrfour.org",
+     "reason": "website:redirected",
+     "detail": "carrfour.co"
+    },
+    {
+     "id": "site:carrfour.org",
+     "reason": "website:fetch_errors",
+     "detail": "1"
+    },
+    {
+     "id": "site:carrfour.org",
+     "reason": "website:exa_used",
+     "detail": ""
+    },
+    {
+     "id": "site:baymgmtgroup.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 97.977
+  },
+  {
+   "name": "extract",
+   "arrived": 181,
+   "passed": 181,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.034
+  },
+  {
+   "name": "label",
+   "arrived": 637,
+   "passed": 372,
+   "stopped": [
+    {
+     "id": "li:renewinginc.com:ACwAAAZFku8BTFyzPWwYycgU7bWbAKG5ohfCpzc",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:renewinginc.com:ACwAABHsSGwBJn-TETiviQuNSbfL-3fpoR77LWw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:burkelycommunities.com:ACwAACgr9WoBnwu6DypW4qMILmEGP07ujMazgCE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:burkelycommunities.com:ACwAAELlJNUBnbXnqKcokNNZv0_GFqzTSx6Xtk0",
+     "reason": "label:board_or_advisor",
+     "detail": "Community Advisor"
+    },
+    {
+     "id": "li:burkelycommunities.com:ACwAAAIyhOUB0Lsvk4KxZ45K8bSjrdNCyDiNwlM",
+     "reason": "label:not_target",
+     "detail": "Vice President of Development & Acquisition"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAABJd6p4B5pwMkYXkNqtaCDR25awPNpKgBNI",
+     "reason": "label:not_target",
+     "detail": "Assistant Manager"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAABmnWNwBkkH9XnXrNEUPDU0uYX2mdXid0lA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAASmG7cB453EH1kSY3hFvOA0G88711w73Lw",
+     "reason": "label:not_target",
+     "detail": "Sr. Regional Operations Coordinator"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAAF-whwBpgEv8yPoDcOFE6Ko_duXoxEsH-w",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAABXAbcBWmCfKXhJlTeu-Pi83IsMAa3wEhY",
+     "reason": "label:not_target",
+     "detail": "Vice President of Talent"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAAAC5i8BA-KSHbj7JPsipuk6X4sIsjK3XTQ",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President Systems and Technology"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAEbKg9UBIB2lu8p9x7heFOFntsum4QoExjU",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President Human Resources"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAAh1LLwBe91fXCOoIbrAoZ-Smj_9ITa8-fg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAACWbcdUBpgt_l2eIeA9BxciAiwkSt1quivc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAAwUch4Bjl4l6tIw5LjcReQwQdbuN_FaUlQ",
+     "reason": "label:title_noise",
+     "detail": "Senior Human Resources Business Partner"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAA0XekEBVxMtath00gKuDfQd5Po_pQOCIrc",
+     "reason": "label:not_target",
+     "detail": "HVAC Engineer"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAAAi75OABwfGEplG69pAjHDfb61EMnKWf-m0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAABdNiUoBu8rB6B3wgaJwLU6TGF0iP4bojYQ",
+     "reason": "label:not_target",
+     "detail": "Assistant Vice President"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAACdVUQIBDSX7Dzg9mNypsNsiYdGSajtqW2E",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAAAc9SZYB2zxL8QgJWMASbTGKuUD0Xjv9qUA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAAAGQ1ggBli8TxhvvXEQ_BsdnfsZgGjfQGSg",
+     "reason": "label:not_target",
+     "detail": "Vice President of Capital Markets, Acquisitions, and Development"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAAAGJBcUBvIn4TAzDzTx7DAzLCPqR2CsHhYw",
+     "reason": "label:not_target",
+     "detail": "Controller/Mortgage Loan Originator"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAABvHpvYBvKqpg2R9jAmBXmxKUdyoLIZyud0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAAAHHw0wBD--ZNqQzC4OWvu-D8cBaXAXZ2JI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAAC-eX3IBAv5OuG-liSTBeiKJYaW2Mnmrz5M",
+     "reason": "label:not_target",
+     "detail": "Senior Real Estate Accountant"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAAAcgTnIBskRccG5yudm54xPP5u7EmiKhECQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAAAXEMpABtBupeGkIdmlOWpkBf3y6aEjFcKg",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAAAKjT6cBOTJ-d0A4esa5wCKuKGQB7zLHyuI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAA2C2n4B0a_MEtJG8WRoN2yIVysYWup69kw",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAFl3tH4Bx2XrkNV2A-B-FRS4_g5lR8Ah-cE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAFOfY7ABQm3qsXznMnkDqcagtuplx2ZCBKU",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAEh2-CYB3vFy6CJ1qd7qRapf9A814DLBUdc",
+     "reason": "label:not_target",
+     "detail": "Assistant Manager"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAFkWFdQBNOFg6tHWtb2m-GoJd72RqXK0mTE",
+     "reason": "label:not_target",
+     "detail": "Assistant Community Manager"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAFg0WPQBpkVvGbTix_FILvRVHVGq21no61E",
+     "reason": "label:not_target",
+     "detail": "Assistant Community Manager"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAAAsodEBlFChIUqCQMVtaZGpDwl6y3IpD08",
+     "reason": "label:not_target",
+     "detail": "Vice President Marketing"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAAnBPTMB1_lbNUVsjV59n2bmJh9a8ses9m0",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAACTRPL8BL-a7asVXwXzRp98fc46kjeYfMJQ",
+     "reason": "label:not_target",
+     "detail": "VP of Maintenance Operations"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAAJ4G-sBFPP8ZD_r5g8MiniJp5CxzRwNmJo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAA-saswBalDfXyQf0v-8kIljs5kj9QnFIcI",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAAYgnuYBUIeONTJzRU4cAqRh58FiXlm_E4U",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAAA_4wqUBV9BGkiqUp1kEnjhkYbWQappbDoM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAAC7QNsIB5wcEIfdOFTcN3FY05XNlWiV1-hI",
+     "reason": "label:franchise_owner",
+     "detail": "Independent Business Owner"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAAA5wIoUB0T54YvhHpa1-NGl0zmHA0OJtzdw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAAEwlmigBhJCBiQo2ts3-bks5IBPy9u_PnT8",
+     "reason": "label:not_target",
+     "detail": "Leasing Administrator"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAACSYx0cBVBTT0nhPAtDjNFJQCrocmlVkQbo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAAGIJyuEB-Flu39Y9-7jr4LgX9HHmcNbBuJM",
+     "reason": "label:not_target",
+     "detail": "Leasing Administrator"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAAAWOmRMBU7FMa4_K0vBXyqRJ0CIgTMoZLFo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAAAKNpZUBm9w-aNBD1uT5HCOIvVIx_Jk28oc",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:aftonprop.com:ACwAABQHVKEBGOKdlMU6Vl_x9IxaONYVtBgoA_Q",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "li:yorkproperties.com:ACwAAAiykJ8BvcQrwSkJ2QWCAxkh1uvgGItRMzM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:yorkproperties.com:ACwAAAZz-V4B0zovkDRq_mkfojhiDt-lhq8CYfI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:yorkproperties.com:ACwAABK7vT4BBSF-VTDaPeEhsNhYR9tAP1k7sJQ",
+     "reason": "label:franchise_owner",
+     "detail": "Independent Business Owner"
+    },
+    {
+     "id": "li:yorkproperties.com:ACwAAANeiEsBoZGrly50lJqHhSEYb3d4VGbT1h0",
+     "reason": "label:not_target",
+     "detail": "commercial real estate leasing and sales"
+    },
+    {
+     "id": "li:yorkproperties.com:ACwAAAACDl0BQi-bOv4Xtah_hmkn94ciRlhRQGU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:yorkproperties.com:ACwAAAtxys8B8sXBVMb6uw1-KMB13por0uVBbtk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:yorkproperties.com:ACwAAAHkMGsBt7IsmS99R5u2sp3398iarrs4oHY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:yorkproperties.com:ACwAAAIVYPYBKuqBvknsKjgE87bjIFLFAG47Bi8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:yorkproperties.com:ACwAABHi_8QBpbv0dm90eAwsIr4v7yrrag0zG3U",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:yorkproperties.com:ACwAAAQ35hIBJgFyvuAXg5VMU_-nyXRI48uan3w",
+     "reason": "label:not_target",
+     "detail": "Senoir Vice President - Director of Property Management"
+    },
+    {
+     "id": "li:yorkproperties.com:ACwAAAJYcgMBL3caAClPY2qTmHtVrIZtiL7uuyk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:yorkproperties.com:ACwAAA1l8vgBUEIQDm0t14xjPQAIEcCxFlXX_G0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:yorkproperties.com:ACwAAAu8FHgBEy6AdGEDeJ1nEJW8BoAyF-dDq80",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:yorkproperties.com:ACwAAAOTgnABIJsb0CBNA6JR2EPe7u3F5C9l3dM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:yorkproperties.com:ACwAAAIAR98B_oo-_kl4eH4X8bKQ2dfPsCPcQfM",
+     "reason": "label:not_target",
+     "detail": "Sr. Vice President of Property Management"
+    },
+    {
+     "id": "li:yorkproperties.com:ACwAAAI823QBqXGPs25HqDQkPsZT_UaVDQ9cnfE",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:yorkproperties.com:ACwAAAFCbnIBwzvdVt2F8lE2u8SfeietRSmna5U",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:yorkproperties.com:ACwAAAWBk8gBxhh2JgfHwcOcPBcbVF6N3RQoqec",
+     "reason": "label:side_business",
+     "detail": "model"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAAAL_JMcBN762rmWAlefQpLhn38X3d_nuiJ0",
+     "reason": "label:not_target",
+     "detail": "Vice President, Property Management"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAAAZjgFABPDANc3p1V1V5Q4imrA1G5a0tmAY",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAABPEMfIBN9P4MFn1AxBOOXtNGUOcktdneNA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAAA9_EEABcfutvybIcfvzGlt_OAUdxxz8H78",
+     "reason": "label:not_target",
+     "detail": "Vice President Property Management"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAAARRELQB7nWfIRQis50_JmZ_OxZDhJUqk6I",
+     "reason": "label:title_noise",
+     "detail": "model"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAAADzyEsBCTh0UQjFXosT6fYkeW500ddGoiw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAABcoWp4BzhQmRlOwfGz1WyBOj0KUaH6TZLo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAABED6GMB6Fv1qvqPvIADAMS2tbEbX3UYupk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAAD2xBFAB-uDIzmHUJIiNHdUASd_2YLaP76s",
+     "reason": "label:not_target",
+     "detail": "Leasing Administrator"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAACwVaCUBEsD8FxtvSWmesUUdd8iZMHtW8zw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAAAwg3VcBztnx7BP7DPXSZ-0TNH-GlZ_WZ64",
+     "reason": "label:not_target",
+     "detail": "Vice President, Asset Management"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAAAZkm5IBWhZ5AEh1Y6TrJNGXzFjzNVjF7_A",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAAAAQ1_sBreNGXZWxUTftRau9TBF6XpvoO9Y",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President & Head of Acquisitions"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAACKWgnEBzrOHCrNp-3GGpj1A_AeEg4hRIGc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAAA1ZcnMBK3P_LUm1PzEo5s9wO-2I2sZykaI",
+     "reason": "label:not_target",
+     "detail": "Vice President | Acquisitions & Capital Markets"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAAAUg7ucBdVjTkh_f_Qm_MQXaWJRrL90-3r4",
+     "reason": "label:not_target",
+     "detail": "Vice President of Construction"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAAABS43cBCc0pZsO3Uws6KPebgg3etNcF1io",
+     "reason": "label:not_target",
+     "detail": "Vice President Property Management"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAAAMuqTkBRwF4bwgmFK3G7JM_Ct7KcUPp-ks",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of People "
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAAAITz0YBjJLzShWq52OwXRytte2yxt78-64",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant, Executive Vice President & COO, DLC Management"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAAAdUZVYBbfHgpO_hGZ7voYJPmGu9JFIH-vs",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President - Construction & Property Management"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAAAXemeoBTPsZJhr0LW0bhoqWYzez7QGoEEg",
+     "reason": "label:not_target",
+     "detail": "Vice President, Controller"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAABvFe_QBE_mKbWda49uIiUDLU6iHyxgEQBE",
+     "reason": "label:not_target",
+     "detail": "Vice President of Construction"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAAAE11TgBdMr0ChsaL0IoTHv5aRH-9TBskHc",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Marketing & Growth"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAADKq518BIa5jpXoj3XyOfnVdL2HuIzBMhXQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAACcEZxYBcTA_bjZ7KOKk17lcefmclWhBWAY",
+     "reason": "label:not_target",
+     "detail": "Regional Vice President Property Management"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAAAk6r4sBCHzvjaLu1tp9IH8oOJx59wxqa58",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAAGQLrn4BzJ2ZUa3kie-m3SF_e07V16zn2Ag",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAABoEVZABiz_Rr1q3VoOvBRpAoJiqYof6j2U",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant to CEO"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAAAT9f94BB--fhlP7gCoTl5YtQr-knUHU2_0",
+     "reason": "label:not_target",
+     "detail": "Vice President Development"
+    },
+    {
+     "id": "li:newportpacific.com:ACwAAAK6rbwBgZWc_Td29SXNpbjKN9ROQfiRurs",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:newportpacific.com:ACwAAANVPhQB7RVcGOZ0kEo5WgvSNcwccPLisHY",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:newportpacific.com:ACwAAAFkvdIBPMwuBSjTeOviGAY7JLGbEbf6nWo",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:newportpacific.com:ACwAAAS8QXcBt7AubtjklkSvzW672Z3GCBsYQJQ",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:newportpacific.com:ACwAADMWpG0BLS1GLhCcoUUW0AE8tnqVX5r3dbo",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:newportpacific.com:ACwAACsU4hcBWg9sLQS6ePbEa2IkVMTJwEGqDGU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:newportpacific.com:ACwAABdJNj8BITsgCcekTR3i_IR4z8gPQLQIAxs",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:newportpacific.com:ACwAAChqVR0BmaTDfDZzsYB2Er7sEe-V0brwtzM",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:carrfour.org:ACwAAA-nXRgB-c_UWKy0egxSShb0qwf1GPId3ak",
+     "reason": "label:not_target",
+     "detail": "Vice President of Property Management"
+    },
+    {
+     "id": "li:carrfour.org:ACwAACniCGkBcHFSf8rA_uzwfQbyds2GtorA0dQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:carrfour.org:ACwAACGywgMBbhLRE2FfgARpCIIiAHhif1Vyk0M",
+     "reason": "label:not_target",
+     "detail": "Vice President, Real Estate Development\t"
+    },
+    {
+     "id": "li:koelbelco.com:ACwAABMpE34Bj7oexQWIA-xVihxXmZSX9L1wYQ0",
+     "reason": "label:title_noise",
+     "detail": "Assistant to the President"
+    },
+    {
+     "id": "li:koelbelco.com:ACwAAAMA6usBfnOhLNbsb5Ap0bSFkwN3243wnaA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:koelbelco.com:ACwAAAUuPfIBsPV17rfQI8RchZeKKTx6x_Nwwng",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:koelbelco.com:ACwAAAI18HkB1l7tXbDRiC_CsWpWXeTTcGHBRfk",
+     "reason": "label:not_target",
+     "detail": "Vice President Finance"
+    },
+    {
+     "id": "li:koelbelco.com:ACwAAAE2pEkBZK0u17c0sIz3K0hhg-J_QHAlFMo",
+     "reason": "label:not_target",
+     "detail": "Vice President Community Development"
+    },
+    {
+     "id": "li:koelbelco.com:ACwAAAQA8PYB2TS5CBYLdak4Y0ShoWArq8-Z5Lw",
+     "reason": "label:not_target",
+     "detail": "Vice President of Commercial Development"
+    },
+    {
+     "id": "li:koelbelco.com:ACwAAAHI_gMBUxmR5UJLz7pjEaZ7uKxQc0bASWk",
+     "reason": "label:not_target",
+     "detail": "Vice President of Investments"
+    },
+    {
+     "id": "li:koelbelco.com:ACwAAAKddNIBm1UyGT1ocHz7g9s4zJB_LiKXeJU",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:koelbelco.com:ACwAAALkAMQBE7I9f_fLmGmx5zq6jfIVyWloF1U",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:koelbelco.com:ACwAAAK2XwYBnVN2jRSlx-y_J4a0fAP_KXzujCk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:koelbelco.com:ACwAAAM2mgEBvRG_mxSsXKWN8tUzNS9W_PSVhSE",
+     "reason": "label:not_target",
+     "detail": "Vice President Sales and Marketing"
+    },
+    {
+     "id": "li:specializedpropertymanagementdallas.com:ACwAAC7_RQ4BmkkfzCJwsNlKv4lQ8Xx_WGpEgzc",
+     "reason": "label:not_target",
+     "detail": "Lease Renewals Coordinator "
+    },
+    {
+     "id": "li:specializedpropertymanagementdallas.com:ACwAAAyGkBEBhBw5mb0NQ4ZFyUTRqZc7ps8kpAU",
+     "reason": "label:not_target",
+     "detail": "Vice President of Sales"
+    },
+    {
+     "id": "li:specializedpropertymanagementdallas.com:ACwAAAEjc2wBcydgP2vx4H8lxDgH5Ds0CVK6LLM",
+     "reason": "label:not_target",
+     "detail": "Vice President of Finance"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAA4vRm8BBPVQWekbXFwRlGMGvj20PAKbxtM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAAyk9hABng1_vV7JfgxT4AL8s8p2qrKYd5o",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:porticopm.com:ACwAABSUabgBRiwQFG0MJ3Fxda0WFmcFg6DaxmE",
+     "reason": "label:not_target",
+     "detail": "Transitions Support Coordinator"
+    },
+    {
+     "id": "li:porticopm.com:ACwAACvvRLAB5sy2XknJcOjR7ZQJ7uoq64xOOmc",
+     "reason": "label:not_target",
+     "detail": "Community Manager"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAATRkkMB6zyFbyrKGlzaOfZ_yBA455WpnW0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAAboazUBGt0jaj_BTKMjUdUTWcYqJACwpEo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAEPQe0UB6pxbNoJaC5QWxK0Af8gQsLbdmhY",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAAU4hiAB0dCp3YZkb-qWMLGFrr_zlTGb8lo",
+     "reason": "label:not_target",
+     "detail": "Vice President of Accounting"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAAFFffABSxouPJ0x54wpULJl4e-hlBpXsz8",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:porticopm.com:ACwAABQo8hoBAgVUGqzk-AjzRDHE0GE9CU5MsNw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAABmBEoBS8rY8qrEtxCbdWiAZWK4PAq2SbY",
+     "reason": "label:not_target",
+     "detail": "Sr. Property Accountant"
+    },
+    {
+     "id": "li:lbpm.com:ACwAAAU5GiABNZnezXHsn0sihnrbvqqmxnKCVYg",
+     "reason": "label:not_target",
+     "detail": "Executive Vice President - Business Development & Operations"
+    },
+    {
+     "id": "li:lbpm.com:ACwAAA50_6ABcyV6HvKlJqbIwz4ia5Zc5Fra2wI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:buildinggroup.com:ACwAAGURDl8Bh7fPc_32Yeag45LUa0iNhKYetJ0",
+     "reason": "label:no_title",
+     "detail": ""
+    },
+    {
+     "id": "li:buildinggroup.com:ACwAAAL4-RQBK1O5vcD2HzPDMbJvQx3ptW2NKmY",
+     "reason": "label:not_target",
+     "detail": "Onsite Senior Community Association Manager Assistant"
+    },
+    {
+     "id": "li:buildinggroup.com:ACwAACoa-CMBQB3OBRAYAAJnW2PcM0j0VM0bWys",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant To The President"
+    },
+    {
+     "id": "li:buildinggroup.com:ACwAACM6YLQB3cv12lx2iAphBKT8rS6fAdmL8oE",
+     "reason": "label:not_target",
+     "detail": "Assistant Vice President"
+    },
+    {
+     "id": "li:buildinggroup.com:ACwAAAKqUxEBkhZCha3d0n8tz4tEjVDQZNWdeLI",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:buildinggroup.com:ACwAAAD2HWgByKZeWUIrU90Mw8TC_1DlMDWekW0",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:buildinggroup.com:ACwAABHqmbMBRXsax6cNzuHodF12fyHREDYUlBw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:renewinginc.com:ashanti-sturkey",
+     "reason": "label:not_target",
+     "detail": "Director of Professional Development"
+    },
+    {
+     "id": "web:renewinginc.com:carla-herberger",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:renewinginc.com:jeff-anderson",
+     "reason": "label:not_target",
+     "detail": "Assistant Accountant"
+    },
+    {
+     "id": "web:renewinginc.com:matt-philpott",
+     "reason": "label:not_target",
+     "detail": "Director of IT"
+    },
+    {
+     "id": "web:renewinginc.com:sherisa-radcliff",
+     "reason": "label:not_target",
+     "detail": "Accounting Specialist"
+    },
+    {
+     "id": "web:renewinginc.com:tanner-cox",
+     "reason": "label:not_target",
+     "detail": "Regional Maintenance Coordinator"
+    },
+    {
+     "id": "web:renewinginc.com:veronica-holiday",
+     "reason": "label:not_target",
+     "detail": "Regional Property Manager"
+    },
+    {
+     "id": "web:renewinginc.com:azia-frierson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:renewinginc.com:cheri-steele",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:renewinginc.com:kody-obryant",
+     "reason": "label:not_target",
+     "detail": "Regional Maintenance Coordinator"
+    },
+    {
+     "id": "web:renewinginc.com:robert-hodge",
+     "reason": "label:not_target",
+     "detail": "Regional Maintenance Coordinator"
+    },
+    {
+     "id": "web:renewinginc.com:skylar-mannis",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:renewinginc.com:travis-bell",
+     "reason": "label:not_target",
+     "detail": "Regional Maintenance Coordinator"
+    },
+    {
+     "id": "web:renewinginc.com:andrea-hittle",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:renewinginc.com:brad-keck",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:renewinginc.com:lexie-drake",
+     "reason": "label:not_target",
+     "detail": "HR Director"
+    },
+    {
+     "id": "web:renewinginc.com:sasha-freeman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:renewinginc.com:steve-jackson",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance"
+    },
+    {
+     "id": "web:renewinginc.com:tyler-waltz",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:burkelycommunities.com:stafford-kelly",
+     "reason": "label:not_target",
+     "detail": "Vice President of Development & Acquisition"
+    },
+    {
+     "id": "web:burkelycommunities.com:donna-broyhill",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:burkelycommunities.com:suzanne-gray",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:burkelycommunities.com:tim-litchfield",
+     "reason": "label:not_target",
+     "detail": "Assistant Vice President of Operations"
+    },
+    {
+     "id": "web:burkelycommunities.com:michelle-jordan",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing"
+    },
+    {
+     "id": "web:burkelycommunities.com:brian-williams",
+     "reason": "label:not_target",
+     "detail": "Director of Maintenance"
+    },
+    {
+     "id": "web:burkelycommunities.com:mark-everhart",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:burkelycommunities.com:carrie-langley",
+     "reason": "label:not_target",
+     "detail": "Operations Coordinator"
+    },
+    {
+     "id": "web:burkelycommunities.com:jordan-davis",
+     "reason": "label:not_target",
+     "detail": "Human Resources & Accounting Manager"
+    },
+    {
+     "id": "web:burkelycommunities.com:dion-harris",
+     "reason": "label:not_target",
+     "detail": "Director of Learning and Development"
+    },
+    {
+     "id": "web:burkelycommunities.com:kathleen-kelly",
+     "reason": "label:not_target",
+     "detail": "Community Manager/Rental Homes & Small Communities"
+    },
+    {
+     "id": "web:tamresidential.com:aaron-cohen",
+     "reason": "label:not_target",
+     "detail": "Head of Asset Management and Property Operations"
+    },
+    {
+     "id": "web:tamresidential.com:penny-kohler",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Finance & Accounting"
+    },
+    {
+     "id": "web:tamresidential.com:william-ballew",
+     "reason": "label:not_target",
+     "detail": "Vice President of Maintenance Operations"
+    },
+    {
+     "id": "web:tamresidential.com:sheri-killingsworth",
+     "reason": "label:not_target",
+     "detail": "Vice President of Marketing"
+    },
+    {
+     "id": "web:tamresidential.com:robert-oley",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:tamresidential.com:amanda-lee",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:tamresidential.com:mollie-kickbush",
+     "reason": "label:not_target",
+     "detail": "Director of Compliance"
+    },
+    {
+     "id": "web:tamresidential.com:corby-barron",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:tamresidential.com:dale-west",
+     "reason": "label:not_target",
+     "detail": "Controller, Property Accounting"
+    },
+    {
+     "id": "web:tamresidential.com:michelle-tran",
+     "reason": "label:not_target",
+     "detail": "Controller, Property Accounting"
+    },
+    {
+     "id": "web:gallinacos.com:dawn-hendrickson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:yorkproperties.com:abby-paul",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:dlcmgmt.com:jillian-klein",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of People"
+    },
+    {
+     "id": "web:dlcmgmt.com:anya-wolf",
+     "reason": "label:not_target",
+     "detail": "Managing Director, Portfolio Management"
+    },
+    {
+     "id": "web:dlcmgmt.com:blay-bradley",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President of Construction and Property Management"
+    },
+    {
+     "id": "web:dlcmgmt.com:sarah-merkel",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:dlcmgmt.com:jack-rosencrans",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:dlcmgmt.com:peyton-thomas",
+     "reason": "label:not_target",
+     "detail": "Vice President of Construction, Renovo Construction Management"
+    },
+    {
+     "id": "web:dlcmgmt.com:ej-trundle",
+     "reason": "label:not_target",
+     "detail": "Managing Director, Investments"
+    },
+    {
+     "id": "web:dlcmgmt.com:aaron-wu",
+     "reason": "label:not_target",
+     "detail": "Senior Vice President, Head of Acquisitions"
+    },
+    {
+     "id": "web:newportpacific.com:shawn-malone",
+     "reason": "label:not_target",
+     "detail": "Vice President of Cirus Development"
+    },
+    {
+     "id": "web:newportpacific.com:toni-elliottbrand",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:newportpacific.com:ruben-garcia",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:newportpacific.com:deede-both",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:newportpacific.com:paul-prentice",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:carrfour.org:sandra-newson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:carrfour.org:anna-kopper",
+     "reason": "label:not_target",
+     "detail": "Assistant Vice President of Resident Services"
+    },
+    {
+     "id": "web:carrfour.org:shawn-cooper",
+     "reason": "label:not_target",
+     "detail": "Vice President of Real Estate Development"
+    },
+    {
+     "id": "web:carrfour.org:paola-roman",
+     "reason": "label:not_target",
+     "detail": "Director of Partnership Development & Acquistions"
+    },
+    {
+     "id": "web:carrfour.org:sal-russo",
+     "reason": "label:not_target",
+     "detail": "Vice President of Property Management"
+    },
+    {
+     "id": "web:carrfour.org:patty-tincher",
+     "reason": "label:not_target",
+     "detail": "Vice President of Finance"
+    },
+    {
+     "id": "web:carrfour.org:lizette-garcia",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources"
+    },
+    {
+     "id": "web:carrfour.org:tasha-escarmant",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:carrfour.org:terrance-leftridge",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:carrfour.org:roslyn-fernandez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:carrfour.org:yvette-costa",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:carrfour.org:chania-somarriba",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:carrfour.org:sandra-garcia",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:carrfour.org:jose-chavarria",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:carrfour.org:jacek-starownik",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:carrfour.org:tina-fadil",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:carrfour.org:timothy-taylor",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:koelbelco.com:walt-koelbel",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:koelbelco.com:dean-koelbel",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:koelbelco.com:jeff-sheets",
+     "reason": "label:not_target",
+     "detail": "Vice President \u2013 Sales and Acquisitions"
+    },
+    {
+     "id": "web:koelbelco.com:peter-benson",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:koelbelco.com:dan-bresnahan",
+     "reason": "label:not_target",
+     "detail": "Vice President - Finance"
+    },
+    {
+     "id": "web:koelbelco.com:dana-keller",
+     "reason": "label:not_target",
+     "detail": "Vice President \u2013 Sales & Marketing"
+    },
+    {
+     "id": "web:koelbelco.com:luke-cannon",
+     "reason": "label:not_target",
+     "detail": "Vice President of Commercial Development"
+    },
+    {
+     "id": "web:koelbelco.com:scott-chomiak",
+     "reason": "label:not_target",
+     "detail": "Vice President of Community Development"
+    },
+    {
+     "id": "web:koelbelco.com:kevin-pelech",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:koelbelco.com:taylor-cox",
+     "reason": "label:not_target",
+     "detail": "Vice President - Investments"
+    },
+    {
+     "id": "web:koelbelco.com:keri-edwards",
+     "reason": "label:not_target",
+     "detail": "Senior Director of Property Management"
+    },
+    {
+     "id": "web:koelbelco.com:john-dutch",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:koelbelco.com:tony-ganong",
+     "reason": "label:not_target",
+     "detail": "Director of Construction"
+    },
+    {
+     "id": "web:koelbelco.com:joe-malone",
+     "reason": "label:not_target",
+     "detail": "Director of Development, Rendezvous"
+    },
+    {
+     "id": "web:koelbelco.com:chris-missroon",
+     "reason": "label:not_target",
+     "detail": "Commercial Development Director"
+    },
+    {
+     "id": "web:specializedpropertymanagementdallas.com:michael-jeppson",
+     "reason": "label:not_target",
+     "detail": "Vice President of Finance"
+    },
+    {
+     "id": "web:specializedpropertymanagementdallas.com:aaron-miles",
+     "reason": "label:not_target",
+     "detail": "Vice President of Sales"
+    },
+    {
+     "id": "web:specializedpropertymanagementdallas.com:jennifer-potter",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:specializedpropertymanagementdallas.com:kristin-moore",
+     "reason": "label:not_target",
+     "detail": "Director of Learning and Development"
+    },
+    {
+     "id": "web:specializedpropertymanagementdallas.com:glenda-malone",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:specializedpropertymanagementdallas.com:sergio-ordaz",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:specializedpropertymanagementdallas.com:alexia-calton",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:specializedpropertymanagementdallas.com:kim-palmer",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:specializedpropertymanagementdallas.com:jamee-vandermolen",
+     "reason": "label:not_target",
+     "detail": "Sr Accountant"
+    },
+    {
+     "id": "web:specializedpropertymanagementdallas.com:kristen-day",
+     "reason": "label:not_target",
+     "detail": "Accountant"
+    },
+    {
+     "id": "web:specializedpropertymanagementdallas.com:marie-ellanita",
+     "reason": "label:not_target",
+     "detail": "Jr Accountant"
+    },
+    {
+     "id": "web:specializedpropertymanagementdallas.com:nica-kho",
+     "reason": "label:not_target",
+     "detail": "Jr Accountant"
+    },
+    {
+     "id": "web:specializedpropertymanagementdallas.com:nick-guadagnino",
+     "reason": "label:not_target",
+     "detail": "Director of Business Development/Asset Manager"
+    },
+    {
+     "id": "web:specializedpropertymanagementdallas.com:nena-mercer",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:specializedpropertymanagementdallas.com:alejandro-ramirez",
+     "reason": "label:not_target",
+     "detail": "Maintenance Manager"
+    },
+    {
+     "id": "web:specializedpropertymanagementdallas.com:seantel-hopkins",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "web:specializedpropertymanagementdallas.com:romulo-reyes",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "web:specializedpropertymanagementdallas.com:kyle-delmar",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:specializedpropertymanagementdallas.com:nio-cinco",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:specializedpropertymanagementdallas.com:evan-terana",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:specializedpropertymanagementdallas.com:michael-pineda",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:porticopm.com:robyn-killion",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:porticopm.com:yessika-gonzalez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:porticopm.com:cara-horn",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:porticopm.com:keshia-smith",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:porticopm.com:heather-williams",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:porticopm.com:amanda-ledger",
+     "reason": "label:not_target",
+     "detail": "Vice President, Accounting"
+    },
+    {
+     "id": "web:porticopm.com:danya-casey",
+     "reason": "label:not_target",
+     "detail": "Director of Talent and Education"
+    },
+    {
+     "id": "web:porticopm.com:michelle-holmes",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing"
+    },
+    {
+     "id": "web:porticopm.com:daniel-thomas",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lbpm.com:greg-derubeis",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:lbpm.com:salle-yerumyan",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:buildinggroup.com:margo-smith",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:buildinggroup.com:marty-moran",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:buildinggroup.com:roman-szalata",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:buildinggroup.com:nathan-smiley",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:buildinggroup.com:timothy-tjedwards",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:renewinginc.com:ACwAABdyAZ4BzFj_TkXyH2XIXiYs_Ho37MA75VA",
+     "reason": "label:company_mismatch",
+     "detail": "Renewing Management, Inc."
+    },
+    {
+     "id": "li:renewinginc.com:ACwAABdyAZ4BzFj_TkXyH2XIXiYs_Ho37MA75VA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:renewinginc.com:ACwAAAxsctMBL-BUI0d5hMHP7PLx1uwz45sFc_Q",
+     "reason": "label:company_mismatch",
+     "detail": "Renewing Management, Inc."
+    },
+    {
+     "id": "li:renewinginc.com:ACwAAAxsctMBL-BUI0d5hMHP7PLx1uwz45sFc_Q",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:renewinginc.com:ACwAACJ_GG4BzCaGCvY-u_7vXb0xcJ_g6669P28",
+     "reason": "label:company_mismatch",
+     "detail": "Renewing Management"
+    },
+    {
+     "id": "li:renewinginc.com:ACwAACJ_GG4BzCaGCvY-u_7vXb0xcJ_g6669P28",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:renewinginc.com:ACwAACO8u7gBfWrXx8x2ONRhbLEAt94DteqOjco",
+     "reason": "label:company_mismatch",
+     "detail": "Renewing Managment, Inc."
+    },
+    {
+     "id": "li:renewinginc.com:ACwAACO8u7gBfWrXx8x2ONRhbLEAt94DteqOjco",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:renewinginc.com:ACwAADcDGcIBWOYZXOjAGmCBv0uf3Yg5hGcW7Xw",
+     "reason": "label:company_mismatch",
+     "detail": "Renewing Management, Inc."
+    },
+    {
+     "id": "li:renewinginc.com:ACwAADcDGcIBWOYZXOjAGmCBv0uf3Yg5hGcW7Xw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:burkelycommunities.com:ACwAAAGiV2wBXYaTe8nYbx8lL8HNlGKkfIjYM5U",
+     "reason": "label:company_mismatch",
+     "detail": "Burkely Communities, LLC"
+    },
+    {
+     "id": "li:burkelycommunities.com:ACwAAAGiV2wBXYaTe8nYbx8lL8HNlGKkfIjYM5U",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:burkelycommunities.com:ACwAAA4WSDsBIWwsH-lkeAiH-epApCSIAJ3woTo",
+     "reason": "label:company_mismatch",
+     "detail": "Burkely student communities"
+    },
+    {
+     "id": "li:burkelycommunities.com:ACwAAA4WSDsBIWwsH-lkeAiH-epApCSIAJ3woTo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:burkelycommunities.com:ACwAADiB9EUBLvtMHeK0IN3y-veanMIy4xjyS5A",
+     "reason": "label:company_mismatch",
+     "detail": "Burkely Communities"
+    },
+    {
+     "id": "li:burkelycommunities.com:ACwAADiB9EUBLvtMHeK0IN3y-veanMIy4xjyS5A",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:burkelycommunities.com:ACwAAA1f9LQBHj-wAPLIj7RrBmA4LYcF9OqWnFk",
+     "reason": "label:company_mismatch",
+     "detail": "Burkely Communities"
+    },
+    {
+     "id": "li:burkelycommunities.com:ACwAAA1f9LQBHj-wAPLIj7RrBmA4LYcF9OqWnFk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:burkelycommunities.com:ACwAAEPdecYB0WOuOAu0RD5PORlxuIYdjS_TYhw",
+     "reason": "label:company_mismatch",
+     "detail": "Burkely Communities"
+    },
+    {
+     "id": "li:burkelycommunities.com:ACwAAEPdecYB0WOuOAu0RD5PORlxuIYdjS_TYhw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:burkelycommunities.com:ACwAABqEJMsBa8faz0-uSwRInowposTFPOosO3s",
+     "reason": "label:company_mismatch",
+     "detail": "Burkely Rental Homes"
+    },
+    {
+     "id": "li:burkelycommunities.com:ACwAABqEJMsBa8faz0-uSwRInowposTFPOosO3s",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:burkelycommunities.com:ACwAAFP_JCMBCTpH6Z-olENgtcaKNc6dml3iRdY",
+     "reason": "label:company_mismatch",
+     "detail": "Burkely Communities"
+    },
+    {
+     "id": "li:burkelycommunities.com:ACwAAFP_JCMBCTpH6Z-olENgtcaKNc6dml3iRdY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:burkelycommunities.com:ACwAACvKp60B6eCU-X3tKclOTwwtjDU33la80Ls",
+     "reason": "label:company_mismatch",
+     "detail": "Burkely Communities"
+    },
+    {
+     "id": "li:burkelycommunities.com:ACwAACvKp60B6eCU-X3tKclOTwwtjDU33la80Ls",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:burkelycommunities.com:ACwAACQSbO8B3Pml9SjBYjVX-_ogO09ykx8hLhk",
+     "reason": "label:company_mismatch",
+     "detail": "Burkely Communities, The Gardens at Anthony House"
+    },
+    {
+     "id": "li:burkelycommunities.com:ACwAACQSbO8B3Pml9SjBYjVX-_ogO09ykx8hLhk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:burkelycommunities.com:ACwAAEKQXuIB_LPGNcyJY-Lp8yfMLhkbSgPcXjs",
+     "reason": "label:company_mismatch",
+     "detail": "Burkely Communities"
+    },
+    {
+     "id": "li:burkelycommunities.com:ACwAAEKQXuIB_LPGNcyJY-Lp8yfMLhkbSgPcXjs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:burkelycommunities.com:ACwAABulVt4BwynncQxHeYyh61o8YT-731MfyZ0",
+     "reason": "label:company_mismatch",
+     "detail": "Burkely Communities"
+    },
+    {
+     "id": "li:burkelycommunities.com:ACwAABulVt4BwynncQxHeYyh61o8YT-731MfyZ0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:burkelycommunities.com:ACwAAAIXyUEBA5dV-90iYFO1WOwTss72TZEYrWk",
+     "reason": "label:company_mismatch",
+     "detail": "Burkely Communities, LLC"
+    },
+    {
+     "id": "li:burkelycommunities.com:ACwAAAIXyUEBA5dV-90iYFO1WOwTss72TZEYrWk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAAMptUgBln1HBaKPsWucel3RwQQaG9S6Obc",
+     "reason": "label:company_mismatch",
+     "detail": "AION Management"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAAMptUgBln1HBaKPsWucel3RwQQaG9S6Obc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAABO8Z-wBtoLMj9xtGFxlThjE7GELB8PDK_c",
+     "reason": "label:company_mismatch",
+     "detail": "AION Management"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAABO8Z-wBtoLMj9xtGFxlThjE7GELB8PDK_c",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAABo6sTcBKWzYsweXSwQpDh7Ji9jXGagZjqs",
+     "reason": "label:company_mismatch",
+     "detail": "AION Management"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAABo6sTcBKWzYsweXSwQpDh7Ji9jXGagZjqs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAFMbZsIBT_ss-BA3VW4NkMAdEhNLthll-Wg",
+     "reason": "label:company_mismatch",
+     "detail": "AION Management"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAFMbZsIBT_ss-BA3VW4NkMAdEhNLthll-Wg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAACrA4bIBKeE9VBupX0LiKGd1VB-xasA9MGM",
+     "reason": "label:company_mismatch",
+     "detail": "AION Management"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAACrA4bIBKeE9VBupX0LiKGd1VB-xasA9MGM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAABdxpDsBV4FO74l4MrfQs5X_FsA_-I2UqeI",
+     "reason": "label:company_mismatch",
+     "detail": "AION Management"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAABdxpDsBV4FO74l4MrfQs5X_FsA_-I2UqeI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAADNQqSEBRGOyi8yLHkvGX1Qqlt5B8-69fgg",
+     "reason": "label:company_mismatch",
+     "detail": "AION Management"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAADNQqSEBRGOyi8yLHkvGX1Qqlt5B8-69fgg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAADLG_cYBtauCY-zZ0l5Z6mdUXS7jxzhKMmo",
+     "reason": "label:company_mismatch",
+     "detail": "AION Management"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAADLG_cYBtauCY-zZ0l5Z6mdUXS7jxzhKMmo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAABt8DsMBnif2opulR5oWKqIbqStKtUMpShE",
+     "reason": "label:company_mismatch",
+     "detail": "AION Management"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAABt8DsMBnif2opulR5oWKqIbqStKtUMpShE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAABAiDTMBGtT7-W4hPOIWBODMUKpfxVk_bKQ",
+     "reason": "label:company_mismatch",
+     "detail": "AION Management"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAABAiDTMBGtT7-W4hPOIWBODMUKpfxVk_bKQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAABlSIGABxfQnVhx62NzVp2x1isMZQwXrP6Q",
+     "reason": "label:company_mismatch",
+     "detail": "AION Management"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAABlSIGABxfQnVhx62NzVp2x1isMZQwXrP6Q",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAAjpjZkBjOCdK8jIO5qDQFhSIIl0pyzni2k",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAEsma7sBAmkfhGbnqn3Btsj67xNE5nnTIBY",
+     "reason": "label:company_mismatch",
+     "detail": "AION Management"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAEsma7sBAmkfhGbnqn3Btsj67xNE5nnTIBY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAFUIG2wBq1Hoq7tOnypr0sWe6uXWLCz531A",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAALn1t0B35oFo_POUIOJO_IwG-iTd2WoZA0",
+     "reason": "label:company_mismatch",
+     "detail": "AION Management"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAALn1t0B35oFo_POUIOJO_IwG-iTd2WoZA0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAFRkzHEBSrYPsrJVnVSLDw0oQc1xDggpRfM",
+     "reason": "label:company_mismatch",
+     "detail": "AION Management"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAFRkzHEBSrYPsrJVnVSLDw0oQc1xDggpRfM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAACtaalEBGtjRWEEpn61pUEqVUesMOhY-Ej0",
+     "reason": "label:company_mismatch",
+     "detail": "AION Management"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAACtaalEBGtjRWEEpn61pUEqVUesMOhY-Ej0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAGd6x8YBXEn2WgqP9xO-PzzVXR-ocqtOIxE",
+     "reason": "label:company_mismatch",
+     "detail": "AION Management"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAGd6x8YBXEn2WgqP9xO-PzzVXR-ocqtOIxE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAABABhvwBTQtxAWUATG0R6ru2HHIZMpA5rzE",
+     "reason": "label:company_mismatch",
+     "detail": "AION Management"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAABABhvwBTQtxAWUATG0R6ru2HHIZMpA5rzE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAFhntzIBoUSysSGc9qO344iBvIw0ja80GqI",
+     "reason": "label:company_mismatch",
+     "detail": "AION Management"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAFhntzIBoUSysSGc9qO344iBvIw0ja80GqI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAAk7FPQBkwO7k0OEBvtQtwaPUFNOifBAxmM",
+     "reason": "label:company_mismatch",
+     "detail": "AION Management"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAAk7FPQBkwO7k0OEBvtQtwaPUFNOifBAxmM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAADRZWgkBr9nZiIf4F4LRNRXW8nWin0EuRj8",
+     "reason": "label:company_mismatch",
+     "detail": "AION Management"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAADRZWgkBr9nZiIf4F4LRNRXW8nWin0EuRj8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAB1RYSIBTyrZBlr0QFaVbhYutwvfkVOslLw",
+     "reason": "label:company_mismatch",
+     "detail": "AION Management"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAB1RYSIBTyrZBlr0QFaVbhYutwvfkVOslLw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAADD5VKIBllWjOOB1YIy2mOLe9P0hJZXid9U",
+     "reason": "label:company_mismatch",
+     "detail": "AION Management"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAADD5VKIBllWjOOB1YIy2mOLe9P0hJZXid9U",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAADIDokIBBrD05NtkxaVFBIDR25R-nNpj3_k",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAFQb6ocBZEktFb3TsyYzgmmf1IeB7pQaJZg",
+     "reason": "label:company_mismatch",
+     "detail": "AION Management"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAFQb6ocBZEktFb3TsyYzgmmf1IeB7pQaJZg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAF9BiaIBUpQG4BQ35SVhF3lqqunZ4e6TN4c",
+     "reason": "label:company_mismatch",
+     "detail": "AION Management"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAF9BiaIBUpQG4BQ35SVhF3lqqunZ4e6TN4c",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAADS_nv4Bvr-q0453o8C2eRxj9hzGTUlJ_jc",
+     "reason": "label:company_mismatch",
+     "detail": "AION Management"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAADS_nv4Bvr-q0453o8C2eRxj9hzGTUlJ_jc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAFrgFIQBvX4Px9sV8efL19Ues0Ull0ENRSs",
+     "reason": "label:company_mismatch",
+     "detail": "AION Management"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAFrgFIQBvX4Px9sV8efL19Ues0Ull0ENRSs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAGsZQ18Bj5H4n-wdvSC__zB5pYdnDwClNSE",
+     "reason": "label:company_mismatch",
+     "detail": "AION Management"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAGsZQ18Bj5H4n-wdvSC__zB5pYdnDwClNSE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAE7fN-wBL2tJBisBWUDx9vqwyLJdT2BAHeI",
+     "reason": "label:company_mismatch",
+     "detail": "AION Management"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAE7fN-wBL2tJBisBWUDx9vqwyLJdT2BAHeI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAFY7gygBYMJa1G6w_O-_-4UU9wevGX_kIyc",
+     "reason": "label:company_mismatch",
+     "detail": "AION Management"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAFY7gygBYMJa1G6w_O-_-4UU9wevGX_kIyc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAG5KyYgBThkoMt0t3R35j67VE-JWz3dO8TQ",
+     "reason": "label:company_mismatch",
+     "detail": "AION Management"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAG5KyYgBThkoMt0t3R35j67VE-JWz3dO8TQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAGWt-4EBmNoQnCEgHeofQvxc3OQ-6i5Pimc",
+     "reason": "label:company_mismatch",
+     "detail": "AION Management"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAGWt-4EBmNoQnCEgHeofQvxc3OQ-6i5Pimc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAEs8_cIBryS1IyT98joDsx51Wex0trCexQg",
+     "reason": "label:company_mismatch",
+     "detail": "AION Management"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAEs8_cIBryS1IyT98joDsx51Wex0trCexQg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAEHFefwBI8nYuOTduRMEwuXxhgmRnUVN_Rs",
+     "reason": "label:company_mismatch",
+     "detail": "AION Management"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAEHFefwBI8nYuOTduRMEwuXxhgmRnUVN_Rs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAE5gkBsB7lqQLgL7rZ9HUyqQoHj4ALj0OFY",
+     "reason": "label:company_mismatch",
+     "detail": "AION Management"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAE5gkBsB7lqQLgL7rZ9HUyqQoHj4ALj0OFY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAADnNqCABsWweIKOOkp1_hQmcHMPeWbP2R4Q",
+     "reason": "label:company_mismatch",
+     "detail": "AION Management"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAADnNqCABsWweIKOOkp1_hQmcHMPeWbP2R4Q",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAADTBJ60BMudd96Ffj-fQbmosAD_fb00kD5Q",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAFsFgysBXUmRYUE5QFhHk2DzUOY3ZfXAWWk",
+     "reason": "label:company_mismatch",
+     "detail": "AION Management"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAFsFgysBXUmRYUE5QFhHk2DzUOY3ZfXAWWk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAFEFGOkBSdYRQQqRaMUcgObHHUNIY0Mzv_A",
+     "reason": "label:company_mismatch",
+     "detail": "AION Management"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAFEFGOkBSdYRQQqRaMUcgObHHUNIY0Mzv_A",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAGwBC4QB5zufChJ22oZUnlGAI-mWlBp4tSE",
+     "reason": "label:company_mismatch",
+     "detail": "AION Management"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAGwBC4QB5zufChJ22oZUnlGAI-mWlBp4tSE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAEdwgXgBPn4xOmAxpK-zw85dlJEY7YJMqog",
+     "reason": "label:company_mismatch",
+     "detail": "AION Management"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAEdwgXgBPn4xOmAxpK-zw85dlJEY7YJMqog",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAADcr5QcBKetql_QcNwuBC0n48NMnsQG_ppQ",
+     "reason": "label:company_mismatch",
+     "detail": "AION Management"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAADcr5QcBKetql_QcNwuBC0n48NMnsQG_ppQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAG8St30BM_N1bUXCTwLkwvOnKXSyP8om60A",
+     "reason": "label:company_mismatch",
+     "detail": "AION Management"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAG8St30BM_N1bUXCTwLkwvOnKXSyP8om60A",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAEs_to4BrRHOfrDv7YEB1NZHnt4j0LSMqe4",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAEnx9gMBQX2u7ptKtf15bsddpYMd059PSOE",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAGsPsrUBp2AkrePjOZa9sbGvM2csbEPnnbU",
+     "reason": "label:company_mismatch",
+     "detail": "AION Management"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAGsPsrUBp2AkrePjOZa9sbGvM2csbEPnnbU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAACflxOcB0xtHDzicVsNx8GcV99rL7CPc1FU",
+     "reason": "label:company_mismatch",
+     "detail": "AION Management"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAACflxOcB0xtHDzicVsNx8GcV99rL7CPc1FU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAC6cNjoBOI_-GhBCBA2QigEaESIMBm0-20Y",
+     "reason": "label:company_mismatch",
+     "detail": "AION Management"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAAC6cNjoBOI_-GhBCBA2QigEaESIMBm0-20Y",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAABiXSjUBN_GbQkUj8dTcy-nW0yh1W0NBsGM",
+     "reason": "label:company_mismatch",
+     "detail": "AION Management"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAABiXSjUBN_GbQkUj8dTcy-nW0yh1W0NBsGM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aionmanagement.com:ACwAABroDIMBeUjxSm554X2hHy2rx2O-vjSfhgM",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAAAvew3kBXCw4w5BFXw8__Jr1lW-krYqjDe4",
+     "reason": "label:company_mismatch",
+     "detail": "PMC Property Group, Inc"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAAAvew3kBXCw4w5BFXw8__Jr1lW-krYqjDe4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAACCFfaEB7ObpvQgY6AaWvsHr9GhLJuKJKHM",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAAAZuedoBFzxif6irj8b7VL8DnmOv8WNv7BE",
+     "reason": "label:company_mismatch",
+     "detail": "PMC Property Group, Inc"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAAAZuedoBFzxif6irj8b7VL8DnmOv8WNv7BE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAAAEsa1UB7X84VxeIZ4cL_PLnIeSv5vVAws0",
+     "reason": "label:company_mismatch",
+     "detail": "PMC Property Group"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAAAEsa1UB7X84VxeIZ4cL_PLnIeSv5vVAws0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAAG0eqgMBslyZPkN_ClLgalbX_zfHlG9L270",
+     "reason": "label:company_mismatch",
+     "detail": "PMC Property Group, Inc"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAAG0eqgMBslyZPkN_ClLgalbX_zfHlG9L270",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAAAITDZcBDl1XizZuMIgZGZuHwyRlV3D9vmU",
+     "reason": "label:company_mismatch",
+     "detail": "PMC Property Group"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAAAITDZcBDl1XizZuMIgZGZuHwyRlV3D9vmU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAAAKTXeYBu61MxviVdgYp_c7bkgshsn_ywEM",
+     "reason": "label:company_mismatch",
+     "detail": "PMC Property Group, Inc"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAAAKTXeYBu61MxviVdgYp_c7bkgshsn_ywEM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAADacFoQBjeY_3fL4Bb26oOoHsLxwB1RAxYw",
+     "reason": "label:company_mismatch",
+     "detail": "PMC Property Group, Inc"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAADacFoQBjeY_3fL4Bb26oOoHsLxwB1RAxYw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAAE6UAT8BloWfbEvKRa2wNai-weJ4nX2cMAw",
+     "reason": "label:company_mismatch",
+     "detail": "PMC Property Group, Inc"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAAE6UAT8BloWfbEvKRa2wNai-weJ4nX2cMAw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAAACSkjwBl_UbFXGh1-X73rU7hgQzisoSh1k",
+     "reason": "label:company_mismatch",
+     "detail": "PMC Property Group, Inc"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAAACSkjwBl_UbFXGh1-X73rU7hgQzisoSh1k",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAADnPsYkBTE0jVSm8PaCd5eVbNqcJElmMLzg",
+     "reason": "label:company_mismatch",
+     "detail": "PMC Property Group, Inc"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAADnPsYkBTE0jVSm8PaCd5eVbNqcJElmMLzg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAAFGSoJQBqjfI6CfLkyHTVH117eZaGP3-e1M",
+     "reason": "label:company_mismatch",
+     "detail": "PMC Property Group, Inc"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAAFGSoJQBqjfI6CfLkyHTVH117eZaGP3-e1M",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAADwnLsEBUP8QP6svq_UM9BrhloCCHALaK2M",
+     "reason": "label:company_mismatch",
+     "detail": "PMC Property Group, Inc"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAADwnLsEBUP8QP6svq_UM9BrhloCCHALaK2M",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAAAqWaDkBv2nlPpzG0HIPb0Q1mCWNT2sjzuw",
+     "reason": "label:company_mismatch",
+     "detail": "PMC Property Group, Inc"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAAAqWaDkBv2nlPpzG0HIPb0Q1mCWNT2sjzuw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAAAWeAYwB6Li83GJrEUXl0yqW2AivbCP1mLw",
+     "reason": "label:company_mismatch",
+     "detail": "PMC Property Group, Inc"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAAAWeAYwB6Li83GJrEUXl0yqW2AivbCP1mLw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAABqefhoB0GRiP93qyQO_Y4mBPyl9_Kdy2ak",
+     "reason": "label:company_mismatch",
+     "detail": "PMC Property Group, Inc"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAABqefhoB0GRiP93qyQO_Y4mBPyl9_Kdy2ak",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAACcmcmsBZKaPamohUmcsqPJSf3OQCN8vcXA",
+     "reason": "label:company_mismatch",
+     "detail": "PMC Property Group, Inc"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAACcmcmsBZKaPamohUmcsqPJSf3OQCN8vcXA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAAB649vABlt7H9axK5ednXdw-FI67EBrnGIs",
+     "reason": "label:company_mismatch",
+     "detail": "PMC Property Group, Inc"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAAB649vABlt7H9axK5ednXdw-FI67EBrnGIs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAAA0KFZUBQwwHqC0ICJsNMsDV2Ubl0Gc5Tq8",
+     "reason": "label:company_mismatch",
+     "detail": "PMC Property Group, Inc"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAAA0KFZUBQwwHqC0ICJsNMsDV2Ubl0Gc5Tq8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAACP0M6gBZQzeUhazO3ribe_QQAAOhfv5d2c",
+     "reason": "label:company_mismatch",
+     "detail": "PMC Property Group, Inc"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAACP0M6gBZQzeUhazO3ribe_QQAAOhfv5d2c",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAAAqnDdwBJE14wQVgIM09s8UgRGzKpkmpE5I",
+     "reason": "label:company_mismatch",
+     "detail": "PMC Property Group, Inc"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAAAqnDdwBJE14wQVgIM09s8UgRGzKpkmpE5I",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAACTePvYBowEOHhv58NCFmHsTKd7b8DzYWK4",
+     "reason": "label:company_mismatch",
+     "detail": "PMC Property Group, Inc"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAACTePvYBowEOHhv58NCFmHsTKd7b8DzYWK4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAABExInIBHn2Joh5aOtp5X8O7BY0pvjF15nI",
+     "reason": "label:company_mismatch",
+     "detail": "PMC Property Group, Inc"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAABExInIBHn2Joh5aOtp5X8O7BY0pvjF15nI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAAAxupsQBds-TtcR0sPsVlJgCti0vvWpYwDQ",
+     "reason": "label:company_mismatch",
+     "detail": "PMC Property Group, Inc"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAAAxupsQBds-TtcR0sPsVlJgCti0vvWpYwDQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAAE9hVIcBVouAvSZSHrn4zA0-xWUp098QcdE",
+     "reason": "label:company_mismatch",
+     "detail": "PMC Property Group, Inc"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAAE9hVIcBVouAvSZSHrn4zA0-xWUp098QcdE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAAAp_qPIBSFhsDnUoBMwVWw2D90LkqIbqHX4",
+     "reason": "label:company_mismatch",
+     "detail": "PMC Property Group, Inc"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAAAp_qPIBSFhsDnUoBMwVWw2D90LkqIbqHX4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAACPq3gsB2q1v06U8sioPuDezYCP7je-i3dg",
+     "reason": "label:company_mismatch",
+     "detail": "PMC Property Group, Inc"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAACPq3gsB2q1v06U8sioPuDezYCP7je-i3dg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAADbtoKAB885XWRcW50v2AcTxNcANyJtE1-Y",
+     "reason": "label:company_mismatch",
+     "detail": "PMC Property Group, Inc"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAADbtoKAB885XWRcW50v2AcTxNcANyJtE1-Y",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAACJsDVAB-2HWp9-NjJJPu9UCpnWY-B93sF8",
+     "reason": "label:company_mismatch",
+     "detail": "PMC Property Group, Inc"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAACJsDVAB-2HWp9-NjJJPu9UCpnWY-B93sF8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAAG2aIBMB-8JU1pB7Rqf4rX7RCTsfqwjD7pA",
+     "reason": "label:company_mismatch",
+     "detail": "PMC Property Group, Inc"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAAG2aIBMB-8JU1pB7Rqf4rX7RCTsfqwjD7pA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAADtQOQwBxBOVQGtho0ZjqorfybHYh57wG44",
+     "reason": "label:model",
+     "detail": "Head of operations"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAAGKX9IBg8y3OoOehGF2CUdd8mslGFHorC0",
+     "reason": "label:company_mismatch",
+     "detail": "TAM Residential"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAAGKX9IBg8y3OoOehGF2CUdd8mslGFHorC0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAFeLsGsBCU7mSDd_EEhre351GXK8vShf5Uk",
+     "reason": "label:company_mismatch",
+     "detail": "TAM Residential"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAFeLsGsBCU7mSDd_EEhre351GXK8vShf5Uk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAGzjJ74B2a0MoIWPG6Cz1A1WXX3cRJ9cj88",
+     "reason": "label:company_mismatch",
+     "detail": "TAM Residential"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAGzjJ74B2a0MoIWPG6Cz1A1WXX3cRJ9cj88",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAADvuFf0BFlS9IM8TPiey2UfOdirT9Lp2FXk",
+     "reason": "label:company_mismatch",
+     "detail": "TAM Residential"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAADvuFf0BFlS9IM8TPiey2UfOdirT9Lp2FXk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAABFqiiYBXOs4CUDaFVSQl7l5atVmLdB7KDI",
+     "reason": "label:company_mismatch",
+     "detail": "TAM Residential"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAABFqiiYBXOs4CUDaFVSQl7l5atVmLdB7KDI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAADWBw0UByfjdVs4bEJHbJImpITW-5InGF3Y",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAGV3LvwBGmCMvi_GBHjX-0GW4sOri0MNlaY",
+     "reason": "label:model",
+     "detail": "Leasing manager"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAADDjj1IBMmgBSLTH61v5Aq8YMt1TK4cVUqQ",
+     "reason": "label:company_mismatch",
+     "detail": "TAM Residential"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAADDjj1IBMmgBSLTH61v5Aq8YMt1TK4cVUqQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAACbPnp0BsLQlN2K9uus-_P2QW0lmUN5bWSw",
+     "reason": "label:company_mismatch",
+     "detail": "TAM Residential"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAACbPnp0BsLQlN2K9uus-_P2QW0lmUN5bWSw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAACI3ig8BXkQ2A5JnaFyRW19wWB3bf27V4Nc",
+     "reason": "label:company_mismatch",
+     "detail": "TAM Residential"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAACI3ig8BXkQ2A5JnaFyRW19wWB3bf27V4Nc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAADw-F08Bs8FKSuFGo6MT9qaeBFg72kXd48Y",
+     "reason": "label:company_mismatch",
+     "detail": "TAM Residential"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAADw-F08Bs8FKSuFGo6MT9qaeBFg72kXd48Y",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAACfz1_gBPHqCtHFcL_mAVTDTFlYGaiwE3V4",
+     "reason": "label:company_mismatch",
+     "detail": "TAM Residential"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAACfz1_gBPHqCtHFcL_mAVTDTFlYGaiwE3V4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAFHS66cBfAkvKkJYL2IFrgX8T-NEHrW5ehc",
+     "reason": "label:company_mismatch",
+     "detail": "TAM Residential"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAFHS66cBfAkvKkJYL2IFrgX8T-NEHrW5ehc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAEDTK3QBKaAAQ_iLB_ZmIyrRsG93ZhPWrZE",
+     "reason": "label:company_mismatch",
+     "detail": "TAM Residential"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAEDTK3QBKaAAQ_iLB_ZmIyrRsG93ZhPWrZE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAFSpS2sBjslDg_l4YYhmG21QqzzW8V3fLRM",
+     "reason": "label:company_mismatch",
+     "detail": "TAM Residential"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAFSpS2sBjslDg_l4YYhmG21QqzzW8V3fLRM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAA2C2n4B0a_MEtJG8WRoN2yIVysYWup69kw",
+     "reason": "label:company_mismatch",
+     "detail": "Topaz Asset Management"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAEvg4GQBnmmvAyCEjukRh_q3M5vgqeFRwUo",
+     "reason": "label:company_mismatch",
+     "detail": "TAM Residential"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAEvg4GQBnmmvAyCEjukRh_q3M5vgqeFRwUo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAADjD9cYBq8r4VjhOPjQjsjfdfAYjUEDgSXM",
+     "reason": "label:company_mismatch",
+     "detail": "TAM Residential"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAADjD9cYBq8r4VjhOPjQjsjfdfAYjUEDgSXM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAGZNJ70BczbfVgDGA3CDhx66YeiZw2dGKBU",
+     "reason": "label:company_mismatch",
+     "detail": "TAM Residential"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAGZNJ70BczbfVgDGA3CDhx66YeiZw2dGKBU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAABN_nScBOCiUtbWr8qgcHSFSuelkO_xQTio",
+     "reason": "label:company_mismatch",
+     "detail": "TAM Residential"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAABN_nScBOCiUtbWr8qgcHSFSuelkO_xQTio",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAE5sye8B1M_ZGvdxKLT-WAdMHeHxd9zkgNg",
+     "reason": "label:company_mismatch",
+     "detail": "TAM Residential"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAE5sye8B1M_ZGvdxKLT-WAdMHeHxd9zkgNg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAADpR2rIB-V4xuKW5hk8IpIccyktj4O6zKlk",
+     "reason": "label:company_mismatch",
+     "detail": "TAM Residential"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAADpR2rIB-V4xuKW5hk8IpIccyktj4O6zKlk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAFrYx1sB2wfD3X_G8QPicjXj8mB54ffI8OM",
+     "reason": "label:company_mismatch",
+     "detail": "TAM Residential"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAFrYx1sB2wfD3X_G8QPicjXj8mB54ffI8OM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAACK9bKQBaV7pSJSCgnTPRJfiLRmpPuvMYrw",
+     "reason": "label:company_mismatch",
+     "detail": "TAM Residential"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAACK9bKQBaV7pSJSCgnTPRJfiLRmpPuvMYrw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAADeaHnIB793BbUXO2gdLp3Nf-pa58DDWBLc",
+     "reason": "label:company_mismatch",
+     "detail": "TAM Residential"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAADeaHnIB793BbUXO2gdLp3Nf-pa58DDWBLc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAE4M_cUBvyIs7JBLavo9UIYe_ytRB5EebHk",
+     "reason": "label:company_mismatch",
+     "detail": "TAM Residential"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAE4M_cUBvyIs7JBLavo9UIYe_ytRB5EebHk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAEuQqUoBnhJcGeaqcrFFuEcpC9L57h8y6Rc",
+     "reason": "label:company_mismatch",
+     "detail": "TAM Residential"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAEuQqUoBnhJcGeaqcrFFuEcpC9L57h8y6Rc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAF0iPFwB8PJ5J2MdA1JHrAQTrC1ft4xL5-I",
+     "reason": "label:company_mismatch",
+     "detail": "TAM Residential"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAF0iPFwB8PJ5J2MdA1JHrAQTrC1ft4xL5-I",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAGBQCx0BNmjHAqmFAiqxT1QT-TRobKDpMvY",
+     "reason": "label:company_mismatch",
+     "detail": "TAM Residential"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAGBQCx0BNmjHAqmFAiqxT1QT-TRobKDpMvY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAD1zP90BKOPkf5h4ls_du45grH-78rdmdkQ",
+     "reason": "label:company_mismatch",
+     "detail": "TAM Residential"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAD1zP90BKOPkf5h4ls_du45grH-78rdmdkQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAE9E9x4B2jrNUei9GkCDjPV0pFFTGLh-4FM",
+     "reason": "label:company_mismatch",
+     "detail": "TAM Residential"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAE9E9x4B2jrNUei9GkCDjPV0pFFTGLh-4FM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAF9bOiUBgJc-cXfm69XSvFh7NUqCBYGwv-A",
+     "reason": "label:company_mismatch",
+     "detail": "TAM Residential"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAF9bOiUBgJc-cXfm69XSvFh7NUqCBYGwv-A",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAFmVsJMBn2GYI_VJsIkAz4ekj6RNB2H8KpQ",
+     "reason": "label:company_mismatch",
+     "detail": "TAM Residential"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAFmVsJMBn2GYI_VJsIkAz4ekj6RNB2H8KpQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAF_qNWMBHYu3Etk06qvFq3lEWlQS9gUGlHo",
+     "reason": "label:company_mismatch",
+     "detail": "TAM Residential"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAF_qNWMBHYu3Etk06qvFq3lEWlQS9gUGlHo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAG1-5XABvq5NjcEeQEcakjvtkD_Jfo6z1QI",
+     "reason": "label:company_mismatch",
+     "detail": "TAM Residential"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAG1-5XABvq5NjcEeQEcakjvtkD_Jfo6z1QI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAFgYbdMBsKUN4033kiO82ta_ihh7RJdWNaI",
+     "reason": "label:company_mismatch",
+     "detail": "TAM Residential"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAFgYbdMBsKUN4033kiO82ta_ihh7RJdWNaI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAFNHiZIBE9iFEoFnr2_fOOZaOn0JoKedzoQ",
+     "reason": "label:company_mismatch",
+     "detail": "TAM Residential"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAFNHiZIBE9iFEoFnr2_fOOZaOn0JoKedzoQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAD8a7-8BgCDtWWqd6EroYWtgJgb7MAmh8g8",
+     "reason": "label:company_mismatch",
+     "detail": "TAM Residential"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAD8a7-8BgCDtWWqd6EroYWtgJgb7MAmh8g8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAABTY4ZcBtIWXnE11Nme2vuIZeTPM6w1gT-w",
+     "reason": "label:company_mismatch",
+     "detail": "TAM Residential"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAABTY4ZcBtIWXnE11Nme2vuIZeTPM6w1gT-w",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAEq01E4BKnua-W5U2hdU75oi3BmdaOPTjk4",
+     "reason": "label:company_mismatch",
+     "detail": "TAM Residential"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAEq01E4BKnua-W5U2hdU75oi3BmdaOPTjk4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAADwXIkQByC9CVEGR8DEjdqizH7gLQ2E4dWA",
+     "reason": "label:company_mismatch",
+     "detail": "TAM Residential"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAADwXIkQByC9CVEGR8DEjdqizH7gLQ2E4dWA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAACJ2xrcBYMHExho250Qd6SBsLhvcSqndOiw",
+     "reason": "label:company_mismatch",
+     "detail": "TAM Residential"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAACJ2xrcBYMHExho250Qd6SBsLhvcSqndOiw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAAFu5agBOdsGvnkCFnyLXwEcJ32EsYx9ePM",
+     "reason": "label:company_mismatch",
+     "detail": "TAM Residential"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAAFu5agBOdsGvnkCFnyLXwEcJ32EsYx9ePM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAAnBPTMB1_lbNUVsjV59n2bmJh9a8ses9m0",
+     "reason": "label:company_mismatch",
+     "detail": "ONYX Multifamily Group"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAAPAf9IBCV1sw9V9XU6UD-dWVU__Hs6Bh-8",
+     "reason": "label:company_mismatch",
+     "detail": "TAM Residential"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAAPAf9IBCV1sw9V9XU6UD-dWVU__Hs6Bh-8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAAAFvfZQB0oo7LdpzO0DLBi2cQRlXkTzwidM",
+     "reason": "label:company_mismatch",
+     "detail": "Bay Property Management, Inc."
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAAAFvfZQB0oo7LdpzO0DLBi2cQRlXkTzwidM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAAAQb690B3EqHyYeuiEM4RL6t-qqP3TlunDw",
+     "reason": "label:company_mismatch",
+     "detail": "bay property management and real estate sales"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAAAQb690B3EqHyYeuiEM4RL6t-qqP3TlunDw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAAAJXmJgBlr7CvfMDc9cJhq6pGuN-Jh_Uioo",
+     "reason": "label:company_mismatch",
+     "detail": "Bay Management LLC"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAAAJXmJgBlr7CvfMDc9cJhq6pGuN-Jh_Uioo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAAAPUpTEBRhBK59-b8ISjtAEf0x-BeAaKY6I",
+     "reason": "label:company_mismatch",
+     "detail": "Bay Management"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAAAPUpTEBRhBK59-b8ISjtAEf0x-BeAaKY6I",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAABs80tgB26v0l366pHLbsFwrmsrrY6QjCIM",
+     "reason": "label:company_mismatch",
+     "detail": "Bay Property Management Inc."
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAABs80tgB26v0l366pHLbsFwrmsrrY6QjCIM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAAAWKfaQB1nG6YJJ58IKh4jzwrqodz74VX10",
+     "reason": "label:company_mismatch",
+     "detail": "Bay Management, LLC"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAAAWKfaQB1nG6YJJ58IKh4jzwrqodz74VX10",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAAAalq5QBOxzKVRa4HgC95oa5UFOfUROvfHk",
+     "reason": "label:company_mismatch",
+     "detail": "BAY PROPERTY MANAGEMENT"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAAAalq5QBOxzKVRa4HgC95oa5UFOfUROvfHk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAABa40U0BYt9LA9IOwijddKyrrk_9KZuEAPo",
+     "reason": "label:company_mismatch",
+     "detail": "Bay Property Management Group"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAABa40U0BYt9LA9IOwijddKyrrk_9KZuEAPo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAABRVRU0BvL7713BSD2fCX5vaRG8IBHnWJwo",
+     "reason": "label:company_mismatch",
+     "detail": "Bay Property Management Group"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAABRVRU0BvL7713BSD2fCX5vaRG8IBHnWJwo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAAAarkVMBvs6tpMWVkhgJwxsRQFazxOd16so",
+     "reason": "label:company_mismatch",
+     "detail": "Bay Property Management Group"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAAAarkVMBvs6tpMWVkhgJwxsRQFazxOd16so",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAAA_VGsAB7aAs1u8P1aK4q-41lr1gwCkGrfg",
+     "reason": "label:company_mismatch",
+     "detail": "Bay Property Management Group"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAAA_VGsAB7aAs1u8P1aK4q-41lr1gwCkGrfg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAABAfDrAB34fu4ro9V448JWPEf5p7jP6zNlQ",
+     "reason": "label:company_mismatch",
+     "detail": "Bay Property Management Group"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAABAfDrAB34fu4ro9V448JWPEf5p7jP6zNlQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAAACVRdMBaH0b0rveqKOchkkUgLlwC4Lm1DY",
+     "reason": "label:company_mismatch",
+     "detail": "Bay Property Management Group"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAAACVRdMBaH0b0rveqKOchkkUgLlwC4Lm1DY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAAA10Bd8BpTksZSQ6oyzHx8b83BaM7rHvshk",
+     "reason": "label:company_mismatch",
+     "detail": "Bay Property Management Group"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAAA10Bd8BpTksZSQ6oyzHx8b83BaM7rHvshk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAACS43m8BWSJk3OLllrNxcEIC36FlNZyAv9w",
+     "reason": "label:company_mismatch",
+     "detail": "Bay Management Group"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAACS43m8BWSJk3OLllrNxcEIC36FlNZyAv9w",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAABjCG1gBbzmeB5OLc-lgmdAdOp9vyWC8Szg",
+     "reason": "label:company_mismatch",
+     "detail": "Bay Property Management Group"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAABjCG1gBbzmeB5OLc-lgmdAdOp9vyWC8Szg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAABk5yNQBR17QRjHPLz2mENv1ovSmxo02hgM",
+     "reason": "label:company_mismatch",
+     "detail": "Bay Property Management Group"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAABk5yNQBR17QRjHPLz2mENv1ovSmxo02hgM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAABnP2I4BwbOUwfzk84SwJ2y5liHJTJ4qfYk",
+     "reason": "label:company_mismatch",
+     "detail": "Bay Property Management Group"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAABnP2I4BwbOUwfzk84SwJ2y5liHJTJ4qfYk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAADFmTTsB9cZe1AlEGbZtrAeWvOmSCt5UQ_g",
+     "reason": "label:company_mismatch",
+     "detail": "Bay Property Management Group"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAADFmTTsB9cZe1AlEGbZtrAeWvOmSCt5UQ_g",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAADb4loYBl5Jw2pRaJ85exOoF8FyU4Ha1vp4",
+     "reason": "label:company_mismatch",
+     "detail": "Bay Property Management Group"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAADb4loYBl5Jw2pRaJ85exOoF8FyU4Ha1vp4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAAA1NY0kB_Wf_4AdbwtplBOZOL1mF9U0bRI4",
+     "reason": "label:company_mismatch",
+     "detail": "Bay Property Management Group"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAAA1NY0kB_Wf_4AdbwtplBOZOL1mF9U0bRI4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAAAS_iH4BD86JegfWvkP8154F3x31C1DYFIw",
+     "reason": "label:company_mismatch",
+     "detail": "Bay Property Management Group"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAAAS_iH4BD86JegfWvkP8154F3x31C1DYFIw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAAFtgbcIBhyJ5MqAK-OKjoR6EzIlIQc1DEV8",
+     "reason": "label:company_mismatch",
+     "detail": "Bay Property Management Group"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAAFtgbcIBhyJ5MqAK-OKjoR6EzIlIQc1DEV8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAABVk_nkBXczGolN0Q5g2vFc_32-n7kJooMY",
+     "reason": "label:company_mismatch",
+     "detail": "Bay Property Management Group"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAABVk_nkBXczGolN0Q5g2vFc_32-n7kJooMY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAABMiTMQBjzb8GQmgFQnM79qUZYdMD_lartY",
+     "reason": "label:company_mismatch",
+     "detail": "Bay Management"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAABMiTMQBjzb8GQmgFQnM79qUZYdMD_lartY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAAAajrKoBqeFb7J-18NadTC-8ilDFewMbP8E",
+     "reason": "label:company_mismatch",
+     "detail": "Bay Property Management Group"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAAAajrKoBqeFb7J-18NadTC-8ilDFewMbP8E",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAADLDKVcBjZSScdkq3b8Sr0COCSUkOFki_gY",
+     "reason": "label:company_mismatch",
+     "detail": "Bay Property Management Group"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAADLDKVcBjZSScdkq3b8Sr0COCSUkOFki_gY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAAGR_9X4BEkgjuwLw6QNJSNe4DNFf13byGA4",
+     "reason": "label:company_mismatch",
+     "detail": "Bay Property Management Group"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAAGR_9X4BEkgjuwLw6QNJSNe4DNFf13byGA4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAAAE1zgoBytXlVSy2HMxTuoBxjHA3yBd-MzQ",
+     "reason": "label:company_mismatch",
+     "detail": "Bay Management"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAAAE1zgoBytXlVSy2HMxTuoBxjHA3yBd-MzQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAACPlNjsBulXpKe3C_MZegX4cLYQGWIwY0p8",
+     "reason": "label:company_mismatch",
+     "detail": "Bay Property Management Group"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAACPlNjsBulXpKe3C_MZegX4cLYQGWIwY0p8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAAEkRw_EBOPRjcq45I28MEtMHS_vFwzt1FuM",
+     "reason": "label:company_mismatch",
+     "detail": "Bay Property Management Group"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAAEkRw_EBOPRjcq45I28MEtMHS_vFwzt1FuM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAABxDU6YB8eSdRLRcfWwZ4o3JdarV9OMam7M",
+     "reason": "label:company_mismatch",
+     "detail": "Bay Property Management Group"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAABxDU6YB8eSdRLRcfWwZ4o3JdarV9OMam7M",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAAAKNpZUBm9w-aNBD1uT5HCOIvVIx_Jk28oc",
+     "reason": "label:company_mismatch",
+     "detail": "Equestricon"
+    },
+    {
+     "id": "li:gallinacos.com:ACwAAAISKuABwdrKiMDiW84FP_qdW6bfnDLf7ws",
+     "reason": "label:company_mismatch",
+     "detail": "The Gallina Companies"
+    },
+    {
+     "id": "li:gallinacos.com:ACwAAAISKuABwdrKiMDiW84FP_qdW6bfnDLf7ws",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:gallinacos.com:ACwAABE8djkBsqKH4bwmGhbAb9HgZPNXt33pXAY",
+     "reason": "label:company_mismatch",
+     "detail": "The Gallina Companies"
+    },
+    {
+     "id": "li:gallinacos.com:ACwAABE8djkBsqKH4bwmGhbAb9HgZPNXt33pXAY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:gallinacos.com:ACwAAA1_pq4BnptI3yd2feq9TzWayzbF_hqJ9ws",
+     "reason": "label:company_mismatch",
+     "detail": "The Gallina Group LLC"
+    },
+    {
+     "id": "li:gallinacos.com:ACwAAA1_pq4BnptI3yd2feq9TzWayzbF_hqJ9ws",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:gallinacos.com:ACwAAGsfTGgBzn-pAOoQCU7SPSV3j-ognVpMGKk",
+     "reason": "label:company_mismatch",
+     "detail": "The Gallina Companies"
+    },
+    {
+     "id": "li:gallinacos.com:ACwAAGsfTGgBzn-pAOoQCU7SPSV3j-ognVpMGKk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:gallinacos.com:ACwAACZgHlkBAxLxH0lNnDBjZat3nSztc_osS70",
+     "reason": "label:company_mismatch",
+     "detail": "The Gallina Companies"
+    },
+    {
+     "id": "li:gallinacos.com:ACwAACZgHlkBAxLxH0lNnDBjZat3nSztc_osS70",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:gallinacos.com:ACwAACWhWkQBin6RdbhD-D-Afhklp2vKinmkTeU",
+     "reason": "label:company_mismatch",
+     "detail": "The Gallina Companies"
+    },
+    {
+     "id": "li:gallinacos.com:ACwAACWhWkQBin6RdbhD-D-Afhklp2vKinmkTeU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:gallinacos.com:ACwAAEHjCAgBofHP7c3RLdVY-6jvOtX6nx244XI",
+     "reason": "label:company_mismatch",
+     "detail": "The Gallina Companies"
+    },
+    {
+     "id": "li:gallinacos.com:ACwAAEHjCAgBofHP7c3RLdVY-6jvOtX6nx244XI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:gallinacos.com:ACwAADRJ374BRaa9ZJyGb58wosIra91LHTuW8PY",
+     "reason": "label:company_mismatch",
+     "detail": "The Gallina Companies"
+    },
+    {
+     "id": "li:gallinacos.com:ACwAADRJ374BRaa9ZJyGb58wosIra91LHTuW8PY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:gallinacos.com:ACwAAB7SgeUB-EWRp87T5H6GSgo3EpzP3BoN_n8",
+     "reason": "label:company_mismatch",
+     "detail": "The Gallina Companies"
+    },
+    {
+     "id": "li:gallinacos.com:ACwAAB7SgeUB-EWRp87T5H6GSgo3EpzP3BoN_n8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:gallinacos.com:ACwAAAT6gzgBsnphvliPMohVJ8QI5TGdgd-wIfE",
+     "reason": "label:company_mismatch",
+     "detail": "The Gallina Companies"
+    },
+    {
+     "id": "li:gallinacos.com:ACwAAAT6gzgBsnphvliPMohVJ8QI5TGdgd-wIfE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:gallinacos.com:ACwAAEXncxgBBy9iI7_3FyzN4_pRq2RE1LuHAH4",
+     "reason": "label:company_mismatch",
+     "detail": "The Gallina Companies"
+    },
+    {
+     "id": "li:gallinacos.com:ACwAAEXncxgBBy9iI7_3FyzN4_pRq2RE1LuHAH4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:gallinacos.com:ACwAAAZZm-EBB2YEo3jZS_M5_jOKrUx7JKAPwu0",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:gallinacos.com:ACwAAADO3FsBhhcGpomHMqpaDCnm7vpNF4xB9g4",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:gallinacos.com:ACwAAEmetn0Ba-hbl76eaDGVpoSzy3uc6mwE6rw",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:gallinacos.com:ACwAACZhkewB1p-qubTBw0kGiYYVSPMHG66OSrQ",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:aftonprop.com:ACwAAAHh8m8Bb_XPW_hDdqkRVKslzkuuA5JnKLI",
+     "reason": "label:company_mismatch",
+     "detail": "Afton Properties"
+    },
+    {
+     "id": "li:aftonprop.com:ACwAAAHh8m8Bb_XPW_hDdqkRVKslzkuuA5JnKLI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aftonprop.com:ACwAAByb7_EB5F7Ejy5ud8oEn8jdE1dUWeyiq8A",
+     "reason": "label:company_mismatch",
+     "detail": "Afton Properties"
+    },
+    {
+     "id": "li:aftonprop.com:ACwAAByb7_EB5F7Ejy5ud8oEn8jdE1dUWeyiq8A",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aftonprop.com:ACwAAAnKlO0Bk1X4gnPLmCaS3ddkoHPgSY5Frcc",
+     "reason": "label:company_mismatch",
+     "detail": "Afton Properties Inc."
+    },
+    {
+     "id": "li:aftonprop.com:ACwAAAnKlO0Bk1X4gnPLmCaS3ddkoHPgSY5Frcc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aftonprop.com:ACwAACJFfs0BzY_qQDv8UGFCtZ2R2vsB1HIDoBE",
+     "reason": "label:company_mismatch",
+     "detail": "Afton Properties"
+    },
+    {
+     "id": "li:aftonprop.com:ACwAACJFfs0BzY_qQDv8UGFCtZ2R2vsB1HIDoBE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aftonprop.com:ACwAAFF2yXsBbOZa9cv7oWLM-0SvfO3V3c1RXzk",
+     "reason": "label:company_mismatch",
+     "detail": "Afton Properties"
+    },
+    {
+     "id": "li:aftonprop.com:ACwAAFF2yXsBbOZa9cv7oWLM-0SvfO3V3c1RXzk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aftonprop.com:ACwAAF3-aksB790BnggMfQiHc0vmk8O1Xp2Uzh4",
+     "reason": "label:company_mismatch",
+     "detail": "Afton Properties"
+    },
+    {
+     "id": "li:aftonprop.com:ACwAAF3-aksB790BnggMfQiHc0vmk8O1Xp2Uzh4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aftonprop.com:ACwAAC9Da6wBIYz76NAyjjhF20JCxheuS69bqjs",
+     "reason": "label:company_mismatch",
+     "detail": "Afton Properties"
+    },
+    {
+     "id": "li:aftonprop.com:ACwAAC9Da6wBIYz76NAyjjhF20JCxheuS69bqjs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aftonprop.com:ACwAADev6hgBX8aak2Dx_a_ZK9NoCC3hxdv0NIA",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:aftonprop.com:ACwAADnm9PgBiGodEp2JYD2JemHemwSmCCH_-ks",
+     "reason": "label:company_mismatch",
+     "detail": "Afton Properties"
+    },
+    {
+     "id": "li:aftonprop.com:ACwAADnm9PgBiGodEp2JYD2JemHemwSmCCH_-ks",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aftonprop.com:ACwAAEIgIpUBD_PujHwu7zwp4Cb7fgo-9hMSQGw",
+     "reason": "label:company_mismatch",
+     "detail": "Afton Properties"
+    },
+    {
+     "id": "li:aftonprop.com:ACwAAEIgIpUBD_PujHwu7zwp4Cb7fgo-9hMSQGw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aftonprop.com:ACwAADoJ4K4BmDCPOM_mbrQK9HRR6tkdAKtB_Zo",
+     "reason": "label:company_mismatch",
+     "detail": "Afton Properties"
+    },
+    {
+     "id": "li:aftonprop.com:ACwAADoJ4K4BmDCPOM_mbrQK9HRR6tkdAKtB_Zo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aftonprop.com:ACwAADdoqQ8BjYLO5K8Eg9SrbN4vwPPTMpC8Ces",
+     "reason": "label:company_mismatch",
+     "detail": "Afton Properties"
+    },
+    {
+     "id": "li:aftonprop.com:ACwAADdoqQ8BjYLO5K8Eg9SrbN4vwPPTMpC8Ces",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aftonprop.com:ACwAAEN6Y8kBdHuJuonnGxdytxQzP3sXV-9mqAU",
+     "reason": "label:company_mismatch",
+     "detail": "Afton Properties"
+    },
+    {
+     "id": "li:aftonprop.com:ACwAAEN6Y8kBdHuJuonnGxdytxQzP3sXV-9mqAU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aftonprop.com:ACwAADVeRcYB3d6I1yimhEO4Wr6Dk85cpmMB6TA",
+     "reason": "label:company_mismatch",
+     "detail": "Afton Properties"
+    },
+    {
+     "id": "li:aftonprop.com:ACwAADVeRcYB3d6I1yimhEO4Wr6Dk85cpmMB6TA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aftonprop.com:ACwAAF3xgg4B_4jWPwnDR0MFJKTugxMy0LNW5A4",
+     "reason": "label:company_mismatch",
+     "detail": "Afton Properties"
+    },
+    {
+     "id": "li:aftonprop.com:ACwAAF3xgg4B_4jWPwnDR0MFJKTugxMy0LNW5A4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aftonprop.com:ACwAAAgrQ6cBdNWcPRv7-q4DaUN4jJXMM8Qh70s",
+     "reason": "label:company_mismatch",
+     "detail": "Afton Properties"
+    },
+    {
+     "id": "li:aftonprop.com:ACwAAAgrQ6cBdNWcPRv7-q4DaUN4jJXMM8Qh70s",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aftonprop.com:ACwAAF3y1hYBDHzaQJtTJfp6mVOZIpdeg0UEWvo",
+     "reason": "label:company_mismatch",
+     "detail": "Afton Properties"
+    },
+    {
+     "id": "li:aftonprop.com:ACwAAF3y1hYBDHzaQJtTJfp6mVOZIpdeg0UEWvo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aftonprop.com:ACwAAAl8YygBoae3dAFzwlq_5jHiXr1fu8Z98n8",
+     "reason": "label:company_mismatch",
+     "detail": "Afton Properties"
+    },
+    {
+     "id": "li:aftonprop.com:ACwAAAl8YygBoae3dAFzwlq_5jHiXr1fu8Z98n8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aftonprop.com:ACwAACCe2ZMBIbnDo0zKuxLyerzzepuFHjPzCZE",
+     "reason": "label:company_mismatch",
+     "detail": "Afton Properties"
+    },
+    {
+     "id": "li:aftonprop.com:ACwAACCe2ZMBIbnDo0zKuxLyerzzepuFHjPzCZE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aftonprop.com:ACwAACaUriIBVZ1EVW8wh7T50BP0IfyIMT7OLA0",
+     "reason": "label:company_mismatch",
+     "detail": "Afton Properties"
+    },
+    {
+     "id": "li:aftonprop.com:ACwAACaUriIBVZ1EVW8wh7T50BP0IfyIMT7OLA0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:aftonprop.com:ACwAAB8aTcIBqxZsHqqIRxKniCtjpUxhhzYIZtM",
+     "reason": "label:company_mismatch",
+     "detail": "Afton Properties"
+    },
+    {
+     "id": "li:aftonprop.com:ACwAAB8aTcIBqxZsHqqIRxKniCtjpUxhhzYIZtM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:yorkproperties.com:ACwAAAJvhI4BsLK8iJdIPv1QjMZ_7pncuvfCj44",
+     "reason": "label:company_mismatch",
+     "detail": "York Properties, Inc."
+    },
+    {
+     "id": "li:yorkproperties.com:ACwAAAJvhI4BsLK8iJdIPv1QjMZ_7pncuvfCj44",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:yorkproperties.com:ACwAAAiykJ8BvcQrwSkJ2QWCAxkh1uvgGItRMzM",
+     "reason": "label:company_mismatch",
+     "detail": "Sehome Investments, LLC"
+    },
+    {
+     "id": "li:yorkproperties.com:ACwAABrFNToBuxoN_YMvDR5FfQ47mzxGeEu_a5w",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:yorkproperties.com:ACwAAAFiIbsBHtsEh9l6nnQdlS9LzhS-oDjssPw",
+     "reason": "label:company_mismatch",
+     "detail": "York Properties"
+    },
+    {
+     "id": "li:yorkproperties.com:ACwAAAFiIbsBHtsEh9l6nnQdlS9LzhS-oDjssPw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:yorkproperties.com:ACwAAAA2hH4BfODmyVg8tomq5kNTgLuVHz-yRmM",
+     "reason": "label:company_mismatch",
+     "detail": "York Properties, Inc."
+    },
+    {
+     "id": "li:yorkproperties.com:ACwAAAA2hH4BfODmyVg8tomq5kNTgLuVHz-yRmM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:yorkproperties.com:ACwAAAHaoFUBOLB37Rwd4zJP2Bf9H693Bk3hDj8",
+     "reason": "label:company_mismatch",
+     "detail": "York Properties Inc"
+    },
+    {
+     "id": "li:yorkproperties.com:ACwAAAHaoFUBOLB37Rwd4zJP2Bf9H693Bk3hDj8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:yorkproperties.com:ACwAACHHEcMBsU_WnGd_zjp3pqW9-2QLx_qW4IU",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:yorkproperties.com:ACwAAAKRLQYBZiXtHrG-qeLRSGb433jMEQfOCpQ",
+     "reason": "label:company_mismatch",
+     "detail": "York Properties"
+    },
+    {
+     "id": "li:yorkproperties.com:ACwAAAKRLQYBZiXtHrG-qeLRSGb433jMEQfOCpQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:yorkproperties.com:ACwAABzZYJcBlOvd-wLsTVEfuGdqoBENsLo7dwA",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:yorkproperties.com:ACwAAAu8FHgBEy6AdGEDeJ1nEJW8BoAyF-dDq80",
+     "reason": "label:company_mismatch",
+     "detail": "York & Co Properties, LLC"
+    },
+    {
+     "id": "li:yorkproperties.com:ACwAABggDpwB0R7Qd46RP5M7OBdqLxvIU0TGnpo",
+     "reason": "label:company_mismatch",
+     "detail": "York Properties"
+    },
+    {
+     "id": "li:yorkproperties.com:ACwAABggDpwB0R7Qd46RP5M7OBdqLxvIU0TGnpo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:yorkproperties.com:ACwAAAWBk8gBxhh2JgfHwcOcPBcbVF6N3RQoqec",
+     "reason": "label:company_mismatch",
+     "detail": "York Properties"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAAAZjgFABPDANc3p1V1V5Q4imrA1G5a0tmAY",
+     "reason": "label:company_mismatch",
+     "detail": "Homebodies"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAAAADSQEBj7n7AjfWJP6vMGsMkH9hNBcI5NY",
+     "reason": "label:company_mismatch",
+     "detail": "DLC Management Corp."
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAAAADSQEBj7n7AjfWJP6vMGsMkH9hNBcI5NY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAAAI9aHsB_tQBDZNvvonP6Q1pRRvIAgqXq3w",
+     "reason": "label:company_mismatch",
+     "detail": "DLC Management Corp."
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAAAI9aHsB_tQBDZNvvonP6Q1pRRvIAgqXq3w",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAAAJrsKkBKaQYMZufz8vI5ruJxY1D1VIWG-E",
+     "reason": "label:company_mismatch",
+     "detail": "DLC Management Corp"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAAAJrsKkBKaQYMZufz8vI5ruJxY1D1VIWG-E",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAAARRELQB7nWfIRQis50_JmZ_OxZDhJUqk6I",
+     "reason": "label:company_mismatch",
+     "detail": "DLC Management Corp"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAAAYZAREBtV-Xh-utD0i_M-hT2TaMA34oFF8",
+     "reason": "label:company_mismatch",
+     "detail": "DLC Management Corp."
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAAAYZAREBtV-Xh-utD0i_M-hT2TaMA34oFF8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAAAsSON4BXyY4pQ5q9fPc_jDmIbDz63kfxt4",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAAAGNcXcBRd4_oDfBO7B-6r9_XnqEiIX7y2U",
+     "reason": "label:company_mismatch",
+     "detail": "DLC Management Corp."
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAAAGNcXcBRd4_oDfBO7B-6r9_XnqEiIX7y2U",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAAA2WE6wBmx0KEx-4MgUhac6dSPxKpG2XE8k",
+     "reason": "label:company_mismatch",
+     "detail": "DLC Management Corp."
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAAA2WE6wBmx0KEx-4MgUhac6dSPxKpG2XE8k",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAABLkelABvmVvIbj1Y38VJM1yCbrM2L2iL8E",
+     "reason": "label:company_mismatch",
+     "detail": "DLC Management Corp."
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAABLkelABvmVvIbj1Y38VJM1yCbrM2L2iL8E",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAAC7lm4UBpeTLVGNLjmfQ-PcC8F3sn3LFMEU",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAAAHqR7gBYW3L2P2OtpXzn2y3eaevne-8Z2A",
+     "reason": "label:company_mismatch",
+     "detail": "DLC Management Corp."
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAAAHqR7gBYW3L2P2OtpXzn2y3eaevne-8Z2A",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAACygRuMBKsNhicl645ol8yt7jj57J3Ej0zA",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAAADGIbUBPAsVDbj8-gAEjtxNklVZH3gRlxY",
+     "reason": "label:company_mismatch",
+     "detail": "DLC Management Corp."
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAAADGIbUBPAsVDbj8-gAEjtxNklVZH3gRlxY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAABiDuxMBkWLQijxDDf7ABm0oy0XibOFYu54",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAABGdtUkBfnF01XAxaO6BwhEJQ1R_P2SOBFY",
+     "reason": "label:company_mismatch",
+     "detail": "DLC Management Corp"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAABGdtUkBfnF01XAxaO6BwhEJQ1R_P2SOBFY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAABED6GMB6Fv1qvqPvIADAMS2tbEbX3UYupk",
+     "reason": "label:company_mismatch",
+     "detail": "DLC Management Corp."
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAAAIGYSUB1Sq3JmDjoCczRRUy8NWVDsg1g6Y",
+     "reason": "label:company_mismatch",
+     "detail": "DLC Management Corp"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAAAIGYSUB1Sq3JmDjoCczRRUy8NWVDsg1g6Y",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAAALzJNIBQGxXO7NlfYzdV_121HY2aqRJ_cM",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAACmCrQMBFZcaIfHmJ-oCfHKWAIjgI5I4W_c",
+     "reason": "label:company_mismatch",
+     "detail": "DLC Management Corp."
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAACmCrQMBFZcaIfHmJ-oCfHKWAIjgI5I4W_c",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:newportpacific.com:ACwAAAK6rbwBgZWc_Td29SXNpbjKN9ROQfiRurs",
+     "reason": "label:company_mismatch",
+     "detail": "Newport Pacific Capital"
+    },
+    {
+     "id": "li:newportpacific.com:ACwAAANVPhQB7RVcGOZ0kEo5WgvSNcwccPLisHY",
+     "reason": "label:company_mismatch",
+     "detail": "Newport Pacific Medical Associates"
+    },
+    {
+     "id": "li:newportpacific.com:ACwAAAFkvdIBPMwuBSjTeOviGAY7JLGbEbf6nWo",
+     "reason": "label:company_mismatch",
+     "detail": "Pacific Newport Properties, Inc."
+    },
+    {
+     "id": "li:newportpacific.com:ACwAAAS8QXcBt7AubtjklkSvzW672Z3GCBsYQJQ",
+     "reason": "label:company_mismatch",
+     "detail": "Newport Pacific Capital"
+    },
+    {
+     "id": "li:newportpacific.com:ACwAADMWpG0BLS1GLhCcoUUW0AE8tnqVX5r3dbo",
+     "reason": "label:company_mismatch",
+     "detail": "Newport Pacific Capital"
+    },
+    {
+     "id": "li:newportpacific.com:ACwAACsU4hcBWg9sLQS6ePbEa2IkVMTJwEGqDGU",
+     "reason": "label:company_mismatch",
+     "detail": "Newport Pacific Capital"
+    },
+    {
+     "id": "li:koelbelco.com:ACwAAADqXeEBnUgPaEus9tXoWU6CaTeoY5SIUsc",
+     "reason": "label:company_mismatch",
+     "detail": "Koelbel and Company"
+    },
+    {
+     "id": "li:koelbelco.com:ACwAAADqXeEBnUgPaEus9tXoWU6CaTeoY5SIUsc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:koelbelco.com:ACwAAAMi-8oBjug_iJcdp0toZ86G8ntHdol4KKI",
+     "reason": "label:company_mismatch",
+     "detail": "Koelbel and Company"
+    },
+    {
+     "id": "li:koelbelco.com:ACwAAAMi-8oBjug_iJcdp0toZ86G8ntHdol4KKI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:koelbelco.com:ACwAAAMA6usBfnOhLNbsb5Ap0bSFkwN3243wnaA",
+     "reason": "label:company_mismatch",
+     "detail": "Koelbel Homes"
+    },
+    {
+     "id": "li:specializedpropertymanagementdallas.com:ACwAAAAu5MYBZZ_7HP7ci6KaiEgZY7VFXzhwUlo",
+     "reason": "label:company_mismatch",
+     "detail": "Specialized 247 Property Management"
+    },
+    {
+     "id": "li:specializedpropertymanagementdallas.com:ACwAAAAu5MYBZZ_7HP7ci6KaiEgZY7VFXzhwUlo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:specializedpropertymanagementdallas.com:ACwAAAMiU74BYMD_lx9mj2z2_04DcCTpIkVtEVY",
+     "reason": "label:company_mismatch",
+     "detail": "Specialized 247 Property Management"
+    },
+    {
+     "id": "li:specializedpropertymanagementdallas.com:ACwAAAMiU74BYMD_lx9mj2z2_04DcCTpIkVtEVY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:specializedpropertymanagementdallas.com:ACwAAAGyAGABwdGcaSLHaLuhYpiwcs5Tgdbnf1o",
+     "reason": "label:company_mismatch",
+     "detail": "Specialized 247 Property Management"
+    },
+    {
+     "id": "li:specializedpropertymanagementdallas.com:ACwAAAGyAGABwdGcaSLHaLuhYpiwcs5Tgdbnf1o",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:specializedpropertymanagementdallas.com:ACwAACOMnKUBUTxcA3Aazihl9vNHk9nsdrXuJrk",
+     "reason": "label:company_mismatch",
+     "detail": "Specialized 247 Property Management"
+    },
+    {
+     "id": "li:specializedpropertymanagementdallas.com:ACwAACOMnKUBUTxcA3Aazihl9vNHk9nsdrXuJrk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:specializedpropertymanagementdallas.com:ACwAAB5JSYMBwpkuq0thNpjtRL_0SIhnJIBCnsc",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:specializedpropertymanagementdallas.com:ACwAADCFlJ4BeE2uZqZm2xqab8ZPDLNJCsqzvhQ",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:specializedpropertymanagementdallas.com:ACwAAAZp6jQBjoKRfX0uFnLVeCbSkigO_ZWwD8U",
+     "reason": "label:company_mismatch",
+     "detail": "Specialized 247 Property Management"
+    },
+    {
+     "id": "li:specializedpropertymanagementdallas.com:ACwAAAZp6jQBjoKRfX0uFnLVeCbSkigO_ZWwD8U",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:specializedpropertymanagementdallas.com:ACwAACOHudYBWY-oEh3s31iP8ZiBuLEMjFytEQw",
+     "reason": "label:model",
+     "detail": "Leasing manager"
+    },
+    {
+     "id": "li:specializedpropertymanagementdallas.com:ACwAAD2VvD8B7BqO4aWLH0EekyaNXi9_gVzycDA",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:specializedpropertymanagementdallas.com:ACwAABMvV7ABbCfGRzH-L9JmlgixhU7aPHLwOeg",
+     "reason": "label:company_mismatch",
+     "detail": "Specialized 247 Property Management"
+    },
+    {
+     "id": "li:specializedpropertymanagementdallas.com:ACwAABMvV7ABbCfGRzH-L9JmlgixhU7aPHLwOeg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAGtZ6KUBjf2cJX6CnlQG9OrHK54f5EVtGGQ",
+     "reason": "label:company_mismatch",
+     "detail": "Portico PM"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAGtZ6KUBjf2cJX6CnlQG9OrHK54f5EVtGGQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAA3ZI8gBjaponZWZcPkuTAfvbwZG3nw8VlI",
+     "reason": "label:company_mismatch",
+     "detail": "Portico PM"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAA3ZI8gBjaponZWZcPkuTAfvbwZG3nw8VlI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAAKYavsBG1F4IZodB5mmVX1o0Ca6y6C9668",
+     "reason": "label:company_mismatch",
+     "detail": "Portico PM"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAAKYavsBG1F4IZodB5mmVX1o0Ca6y6C9668",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAGwJEI8BBvdQc0-ew4c1qXc17IjBv0hWJ1k",
+     "reason": "label:company_mismatch",
+     "detail": "Portico PM"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAGwJEI8BBvdQc0-ew4c1qXc17IjBv0hWJ1k",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAAwiC9UBanzAeOwhPbO1xRJS6d_qWNoDnOU",
+     "reason": "label:company_mismatch",
+     "detail": "Portico PM"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAAwiC9UBanzAeOwhPbO1xRJS6d_qWNoDnOU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:porticopm.com:ACwAADWDqKcBBL9Md5Nzs63wYRn5ONurrbEzEXc",
+     "reason": "label:company_mismatch",
+     "detail": "Portico PM"
+    },
+    {
+     "id": "li:porticopm.com:ACwAADWDqKcBBL9Md5Nzs63wYRn5ONurrbEzEXc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAGTXZk8Beatlfq8uahQ73becmkvaVNW8yzA",
+     "reason": "label:company_mismatch",
+     "detail": "Portico PM"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAGTXZk8Beatlfq8uahQ73becmkvaVNW8yzA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:porticopm.com:ACwAADm7Cs4BQiQIlmISHWHQN4SKOMtKzO1SRXw",
+     "reason": "label:company_mismatch",
+     "detail": "Portico PM"
+    },
+    {
+     "id": "li:porticopm.com:ACwAADm7Cs4BQiQIlmISHWHQN4SKOMtKzO1SRXw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAFTCMmwBo6DI292jp_oFVIDuUkr7ebUIE_Q",
+     "reason": "label:company_mismatch",
+     "detail": "Portico PM"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAFTCMmwBo6DI292jp_oFVIDuUkr7ebUIE_Q",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:porticopm.com:ACwAADPFrLEBzexHDXxPZGJpGWvwMJjPOOVX1e0",
+     "reason": "label:company_mismatch",
+     "detail": "Portico PM"
+    },
+    {
+     "id": "li:porticopm.com:ACwAADPFrLEBzexHDXxPZGJpGWvwMJjPOOVX1e0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:porticopm.com:ACwAABSNrVkBvuEKwS0vUPrHytOcW2sM-hlZkPc",
+     "reason": "label:company_mismatch",
+     "detail": "Portico PM"
+    },
+    {
+     "id": "li:porticopm.com:ACwAABSNrVkBvuEKwS0vUPrHytOcW2sM-hlZkPc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAARkWy8BVFbfLLw5yEgzd_JHk_8zgbIJ5Eo",
+     "reason": "label:company_mismatch",
+     "detail": "Portico PM"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAARkWy8BVFbfLLw5yEgzd_JHk_8zgbIJ5Eo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:porticopm.com:ACwAADqqZRgBv3Mc-v2zNp-g_8bw5G6no_zqHxg",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:porticopm.com:ACwAACi7CtMB5d1aXrL0Y_304tl20vRM9WkXmFM",
+     "reason": "label:company_mismatch",
+     "detail": "Portico PM"
+    },
+    {
+     "id": "li:porticopm.com:ACwAACi7CtMB5d1aXrL0Y_304tl20vRM9WkXmFM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAArv4zIBEJTlZueQCItz2_nBGBIOY1hvxTg",
+     "reason": "label:company_mismatch",
+     "detail": "Portico PM"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAArv4zIBEJTlZueQCItz2_nBGBIOY1hvxTg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAGyYwLMBw5kZPbJY4HDOldJgdrOyVMG1yIU",
+     "reason": "label:company_mismatch",
+     "detail": "Portico PM"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAGyYwLMBw5kZPbJY4HDOldJgdrOyVMG1yIU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:porticopm.com:ACwAADVbl0cB8cZO3ZzbOrje6srnfx_eCvmBbjY",
+     "reason": "label:company_mismatch",
+     "detail": "Portico PM"
+    },
+    {
+     "id": "li:porticopm.com:ACwAADVbl0cB8cZO3ZzbOrje6srnfx_eCvmBbjY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:porticopm.com:ACwAADS698YBEB7udGKiOC5IvsHyrTAzfP5fta4",
+     "reason": "label:company_mismatch",
+     "detail": "Portico PM"
+    },
+    {
+     "id": "li:porticopm.com:ACwAADS698YBEB7udGKiOC5IvsHyrTAzfP5fta4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAESZh6QBL8bd_mygRAgaGw6MQtv0HXDzOBk",
+     "reason": "label:company_mismatch",
+     "detail": "Portico PM"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAESZh6QBL8bd_mygRAgaGw6MQtv0HXDzOBk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:porticopm.com:ACwAABg_2BYBjImiB1Lr_ArBqqhlljV9oRwPqek",
+     "reason": "label:company_mismatch",
+     "detail": "Portico PM"
+    },
+    {
+     "id": "li:porticopm.com:ACwAABg_2BYBjImiB1Lr_ArBqqhlljV9oRwPqek",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAErobzsBbIZ7Q-bTWFBitbUSur3EC0dJE7I",
+     "reason": "label:company_mismatch",
+     "detail": "Portico PM"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAErobzsBbIZ7Q-bTWFBitbUSur3EC0dJE7I",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:porticopm.com:ACwAACERimcBCkSheFeG7dVwOrgRwGjYwXWqa8I",
+     "reason": "label:company_mismatch",
+     "detail": "Portico PM"
+    },
+    {
+     "id": "li:porticopm.com:ACwAACERimcBCkSheFeG7dVwOrgRwGjYwXWqa8I",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:porticopm.com:ACwAADs5LXwBhK82UtRsDKAdZwbD4V0-2_J3RTc",
+     "reason": "label:company_mismatch",
+     "detail": "Portico PM"
+    },
+    {
+     "id": "li:porticopm.com:ACwAADs5LXwBhK82UtRsDKAdZwbD4V0-2_J3RTc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAD8bGxAB8xIUU-VZjkdX7ooa47ra1x7XQGM",
+     "reason": "label:company_mismatch",
+     "detail": "Portico PM"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAD8bGxAB8xIUU-VZjkdX7ooa47ra1x7XQGM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:porticopm.com:ACwAADHBnKQBQXcKMhXKN2T1X1DJLcv3vY-duVY",
+     "reason": "label:company_mismatch",
+     "detail": "Portico PM"
+    },
+    {
+     "id": "li:porticopm.com:ACwAADHBnKQBQXcKMhXKN2T1X1DJLcv3vY-duVY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:porticopm.com:ACwAADtdQAABIbf_wKoCnmYRIT71SuN-xoY-CjE",
+     "reason": "label:company_mismatch",
+     "detail": "Portico PM"
+    },
+    {
+     "id": "li:porticopm.com:ACwAADtdQAABIbf_wKoCnmYRIT71SuN-xoY-CjE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAB32wPwB21FABQeM3TtfwQmogN_W1gCY_eM",
+     "reason": "label:company_mismatch",
+     "detail": "Portico PM"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAB32wPwB21FABQeM3TtfwQmogN_W1gCY_eM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAEJyPagBdGJQ5IewqPkpPhWnt8zh18stMBA",
+     "reason": "label:company_mismatch",
+     "detail": "Portico PM"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAEJyPagBdGJQ5IewqPkpPhWnt8zh18stMBA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAFSxkXUBn1XJoXCn5vod7KtdPLP-mIBhyuM",
+     "reason": "label:company_mismatch",
+     "detail": "Portico PM"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAFSxkXUBn1XJoXCn5vod7KtdPLP-mIBhyuM",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAFa84B8BGpXAmd96RXigADj6i6d-Q-mHByE",
+     "reason": "label:company_mismatch",
+     "detail": "Portico PM"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAFa84B8BGpXAmd96RXigADj6i6d-Q-mHByE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAFzaqKgBnEt1V_zgPvvw2sRTAQy9BanuJEc",
+     "reason": "label:company_mismatch",
+     "detail": "Portico PM"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAFzaqKgBnEt1V_zgPvvw2sRTAQy9BanuJEc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAFhAV1YBNVZfEwfIM3t-HRc93b5LNx3VPxU",
+     "reason": "label:company_mismatch",
+     "detail": "Portico PM"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAFhAV1YBNVZfEwfIM3t-HRc93b5LNx3VPxU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAEFMuKkBx0r9poyTTXWTZ2blB99aMovapyw",
+     "reason": "label:company_mismatch",
+     "detail": "Portico PM"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAEFMuKkBx0r9poyTTXWTZ2blB99aMovapyw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAFapdQoB6RcXmAoTbJfMnn7-_se_Iu2WehQ",
+     "reason": "label:company_mismatch",
+     "detail": "Portico PM"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAFapdQoB6RcXmAoTbJfMnn7-_se_Iu2WehQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAEIke6QBCGLFK9Xiogx0-AUWIsQd0pUmQ24",
+     "reason": "label:company_mismatch",
+     "detail": "Portico PM"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAEIke6QBCGLFK9Xiogx0-AUWIsQd0pUmQ24",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAEat3hEBpSSMjdEIjfzqEgC20tZbO3wxQAA",
+     "reason": "label:company_mismatch",
+     "detail": "Portico PM"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAEat3hEBpSSMjdEIjfzqEgC20tZbO3wxQAA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAFd3HMIBmFf4K3Y6Km0V_5IZtNPABCgssIU",
+     "reason": "label:company_mismatch",
+     "detail": "Portico PM"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAFd3HMIBmFf4K3Y6Km0V_5IZtNPABCgssIU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:porticopm.com:ACwAADOETaAB6PV5UJ048Q7z4U0c2UtVrhHYrj8",
+     "reason": "label:company_mismatch",
+     "detail": "Portico PM"
+    },
+    {
+     "id": "li:porticopm.com:ACwAADOETaAB6PV5UJ048Q7z4U0c2UtVrhHYrj8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAF9ujtoBKVBZW8usBrDCWhcQwZHPVBdjiCY",
+     "reason": "label:company_mismatch",
+     "detail": "Portico PM"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAF9ujtoBKVBZW8usBrDCWhcQwZHPVBdjiCY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:porticopm.com:ACwAADcI0KEB1N_9fa1H9tuX8UuC1PtTrMvSv8E",
+     "reason": "label:company_mismatch",
+     "detail": "Portico PM"
+    },
+    {
+     "id": "li:porticopm.com:ACwAADcI0KEB1N_9fa1H9tuX8UuC1PtTrMvSv8E",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAFwk95QBiqk31Hg2j5_3_aqCPv-RQsX3lxs",
+     "reason": "label:company_mismatch",
+     "detail": "Portico PM"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAFwk95QBiqk31Hg2j5_3_aqCPv-RQsX3lxs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:porticopm.com:ACwAACVu2wUB_myAuUUZtuSKcqmjTzPmfyOW_W0",
+     "reason": "label:company_mismatch",
+     "detail": "Portico PM"
+    },
+    {
+     "id": "li:porticopm.com:ACwAACVu2wUB_myAuUUZtuSKcqmjTzPmfyOW_W0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:porticopm.com:ACwAABmgWqMBzc2mcevv6URjyTjDEbawYuFd0lA",
+     "reason": "label:company_mismatch",
+     "detail": "Portico PM"
+    },
+    {
+     "id": "li:porticopm.com:ACwAABmgWqMBzc2mcevv6URjyTjDEbawYuFd0lA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAA2tfMoBh6iG8UgVvV2PFlK_wALsFqQAN1U",
+     "reason": "label:company_mismatch",
+     "detail": "Portico PM"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAA2tfMoBh6iG8UgVvV2PFlK_wALsFqQAN1U",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:lbpm.com:ACwAAADLJTgBB1Xv_s8sLDjRrWjom-IBrW9rEqs",
+     "reason": "label:company_mismatch",
+     "detail": "LBPM"
+    },
+    {
+     "id": "li:lbpm.com:ACwAAADLJTgBB1Xv_s8sLDjRrWjom-IBrW9rEqs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:lbpm.com:ACwAAAMRM9UBORR30zhwdmriG-J7adslC-yJ1O8",
+     "reason": "label:company_mismatch",
+     "detail": "LB Property Management, Inc."
+    },
+    {
+     "id": "li:lbpm.com:ACwAAAMRM9UBORR30zhwdmriG-J7adslC-yJ1O8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:lbpm.com:ACwAAAidRGgBmk-WOFcxN0QgURmslGXvMorL2kE",
+     "reason": "label:company_mismatch",
+     "detail": "LBPM"
+    },
+    {
+     "id": "li:lbpm.com:ACwAAAidRGgBmk-WOFcxN0QgURmslGXvMorL2kE",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:lbpm.com:ACwAAGc87TMBMjzJBlsahW97q3IHs5SIrYMLYLQ",
+     "reason": "label:model",
+     "detail": "C-suite"
+    },
+    {
+     "id": "li:lbpm.com:ACwAAAEvIA0BlaWh8vx98l_Uj1V_Of4p4yIj3M4",
+     "reason": "label:company_mismatch",
+     "detail": "Fairgrove / LBPM"
+    },
+    {
+     "id": "li:lbpm.com:ACwAAAEvIA0BlaWh8vx98l_Uj1V_Of4p4yIj3M4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:lbpm.com:ACwAAAu8Q5IBTGat7f3GLw2odfef1ZVOhD_wddA",
+     "reason": "label:company_mismatch",
+     "detail": "LBPM"
+    },
+    {
+     "id": "li:lbpm.com:ACwAAAu8Q5IBTGat7f3GLw2odfef1ZVOhD_wddA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:buildinggroup.com:ACwAABTGxEAB1EUodu6ni2yiARTvp1GP0nzmuyA",
+     "reason": "label:company_mismatch",
+     "detail": "The Building Group, Inc."
+    },
+    {
+     "id": "li:buildinggroup.com:ACwAABTGxEAB1EUodu6ni2yiARTvp1GP0nzmuyA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:buildinggroup.com:ACwAABG0gFkBiA2D9SkRXUXE1jsMhhidKO1wNgw",
+     "reason": "label:company_mismatch",
+     "detail": "The Building Group, Inc."
+    },
+    {
+     "id": "li:buildinggroup.com:ACwAABG0gFkBiA2D9SkRXUXE1jsMhhidKO1wNgw",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:buildinggroup.com:ACwAAAsed8cBRT4PUHEgbRbbaQdnjsAso3dXTFY",
+     "reason": "label:company_mismatch",
+     "detail": "The Building Group, Inc."
+    },
+    {
+     "id": "li:buildinggroup.com:ACwAAAsed8cBRT4PUHEgbRbbaQdnjsAso3dXTFY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:buildinggroup.com:ACwAAACeeN8Bvrw8liGZ2wuT_SeyPRegJTuH2gU",
+     "reason": "label:company_mismatch",
+     "detail": "The Building Group, Inc."
+    },
+    {
+     "id": "li:buildinggroup.com:ACwAAACeeN8Bvrw8liGZ2wuT_SeyPRegJTuH2gU",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:buildinggroup.com:ACwAAAavTHUBuJJpD6jjDNWhtwZpw1NJGPxkWMk",
+     "reason": "label:company_mismatch",
+     "detail": "The Building Group, Inc."
+    },
+    {
+     "id": "li:buildinggroup.com:ACwAAAavTHUBuJJpD6jjDNWhtwZpw1NJGPxkWMk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:buildinggroup.com:ACwAAF7Qjg8B6ppX9tPWqxfPfyJX-QiCxEy3DWA",
+     "reason": "label:company_mismatch",
+     "detail": "The Building Group, Inc."
+    },
+    {
+     "id": "li:buildinggroup.com:ACwAAF7Qjg8B6ppX9tPWqxfPfyJX-QiCxEy3DWA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:buildinggroup.com:ACwAAAOOC20BaghZSypTBDj8BDm2qZWs5SD0rwo",
+     "reason": "label:company_mismatch",
+     "detail": "The Building Group, Inc."
+    },
+    {
+     "id": "li:buildinggroup.com:ACwAAAOOC20BaghZSypTBDj8BDm2qZWs5SD0rwo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:buildinggroup.com:ACwAACZU9X4BQWePfHv0MK0ULHRWtem531s8B7A",
+     "reason": "label:company_mismatch",
+     "detail": "The Building Group, Inc."
+    },
+    {
+     "id": "li:buildinggroup.com:ACwAACZU9X4BQWePfHv0MK0ULHRWtem531s8B7A",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:paradisemanagement.net:ACwAABKPeU0BqZN_ujzZ8kWBuPMh5cOJ2PevOl8",
+     "reason": "label:company_mismatch",
+     "detail": "Paradise Management, LLC"
+    },
+    {
+     "id": "li:paradisemanagement.net:ACwAABKPeU0BqZN_ujzZ8kWBuPMh5cOJ2PevOl8",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:paradisemanagement.net:ACwAAB8Vqn8BhDJKDOd2WOf0j4KmlZ6gJt7uNlA",
+     "reason": "label:company_mismatch",
+     "detail": "Paradise Management, L.L.C."
+    },
+    {
+     "id": "li:paradisemanagement.net:ACwAAB8Vqn8BhDJKDOd2WOf0j4KmlZ6gJt7uNlA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:paradisemanagement.net:ACwAAEMoLt0ByxHF0qy2nw08lZ4uYMlSuEA43Wk",
+     "reason": "label:company_mismatch",
+     "detail": "Paradise Management, LLC"
+    },
+    {
+     "id": "li:paradisemanagement.net:ACwAAEMoLt0ByxHF0qy2nw08lZ4uYMlSuEA43Wk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:paradisemanagement.net:ACwAAAH2vL8BLm7B_pTDLhXdJqRHl95LcOHAxdQ",
+     "reason": "label:company_mismatch",
+     "detail": "Paradise Management, LLC"
+    },
+    {
+     "id": "li:paradisemanagement.net:ACwAAAH2vL8BLm7B_pTDLhXdJqRHl95LcOHAxdQ",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:paradisemanagement.net:ACwAAAHtQcQBS7OKpoGU2KVYhWYGq6bmoHZAsXs",
+     "reason": "label:company_mismatch",
+     "detail": "Paradise Management, LLC"
+    },
+    {
+     "id": "li:paradisemanagement.net:ACwAAAHtQcQBS7OKpoGU2KVYhWYGq6bmoHZAsXs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:baymgmtgroup.com:patrick-freeze",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:baymgmtgroup.com:dana-anderson",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:baymgmtgroup.com:nick-stone",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:dlcmgmt.com:basil-donnelly",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:dlcmgmt.com:angela-demartino",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:dlcmgmt.com:josh-dreyer",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:dlcmgmt.com:david-gross",
+     "reason": "label:model",
+     "detail": "Leasing manager"
+    },
+    {
+     "id": "web:dlcmgmt.com:jordan-leon",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "web:porticopm.com:matt-ozee",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:lbpm.com:brandon-stein",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:lbpm.com:brian-theobald",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 212.822
+  },
+  {
+   "name": "merge",
+   "arrived": 372,
+   "passed": 327,
+   "stopped": [
+    {
+     "id": "web:renewinginc.com:amanda-warren",
+     "reason": "merge:duplicate",
+     "detail": "li:renewinginc.com:ACwAABdyAZ4BzFj_TkXyH2XIXiYs_Ho37MA75VA"
+    },
+    {
+     "id": "web:renewinginc.com:ethan-fernhaber",
+     "reason": "merge:duplicate",
+     "detail": "li:renewinginc.com:ACwAAAxsctMBL-BUI0d5hMHP7PLx1uwz45sFc_Q"
+    },
+    {
+     "id": "web:renewinginc.com:erin-hight",
+     "reason": "merge:duplicate",
+     "detail": "li:renewinginc.com:ACwAADcDGcIBWOYZXOjAGmCBv0uf3Yg5hGcW7Xw"
+    },
+    {
+     "id": "web:burkelycommunities.com:michelle-shinault",
+     "reason": "merge:duplicate",
+     "detail": "li:burkelycommunities.com:ACwAABqEJMsBa8faz0-uSwRInowposTFPOosO3s"
+    },
+    {
+     "id": "web:burkelycommunities.com:jody-longwill",
+     "reason": "merge:duplicate",
+     "detail": "li:burkelycommunities.com:ACwAAAIXyUEBA5dV-90iYFO1WOwTss72TZEYrWk"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAAAZuedoBFzxif6irj8b7VL8DnmOv8WNv7BE",
+     "reason": "merge:duplicate",
+     "detail": "li:pmcpropertygroup.com:ACwAAAvew3kBXCw4w5BFXw8__Jr1lW-krYqjDe4"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAADbtoKAB885XWRcW50v2AcTxNcANyJtE1-Y",
+     "reason": "merge:duplicate",
+     "detail": "li:pmcpropertygroup.com:ACwAAB649vABlt7H9axK5ednXdw-FI67EBrnGIs"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAACPq3gsB2q1v06U8sioPuDezYCP7je-i3dg",
+     "reason": "merge:duplicate",
+     "detail": "li:pmcpropertygroup.com:ACwAAA0KFZUBQwwHqC0ICJsNMsDV2Ubl0Gc5Tq8"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAD8a7-8BgCDtWWqd6EroYWtgJgb7MAmh8g8",
+     "reason": "merge:duplicate",
+     "detail": "li:tamresidential.com:ACwAAE9E9x4B2jrNUei9GkCDjPV0pFFTGLh-4FM"
+    },
+    {
+     "id": "web:tamresidential.com:dara-vaziri",
+     "reason": "merge:duplicate",
+     "detail": "li:tamresidential.com:ACwAACJ2xrcBYMHExho250Qd6SBsLhvcSqndOiw"
+    },
+    {
+     "id": "web:tamresidential.com:lara-stoughton",
+     "reason": "merge:duplicate",
+     "detail": "li:tamresidential.com:ACwAAAFu5agBOdsGvnkCFnyLXwEcJ32EsYx9ePM"
+    },
+    {
+     "id": "web:baymgmtgroup.com:patrick-freeze",
+     "reason": "merge:duplicate",
+     "detail": "li:baymgmtgroup.com:ACwAAAarkVMBvs6tpMWVkhgJwxsRQFazxOd16so"
+    },
+    {
+     "id": "web:gallinacos.com:craig-enzenroth",
+     "reason": "merge:duplicate",
+     "detail": "li:gallinacos.com:ACwAABE8djkBsqKH4bwmGhbAb9HgZPNXt33pXAY"
+    },
+    {
+     "id": "li:gallinacos.com:ACwAACWhWkQBin6RdbhD-D-Afhklp2vKinmkTeU",
+     "reason": "merge:duplicate",
+     "detail": "li:gallinacos.com:ACwAAGsfTGgBzn-pAOoQCU7SPSV3j-ognVpMGKk"
+    },
+    {
+     "id": "web:gallinacos.com:joe-gallina",
+     "reason": "merge:duplicate",
+     "detail": "li:gallinacos.com:ACwAAGsfTGgBzn-pAOoQCU7SPSV3j-ognVpMGKk"
+    },
+    {
+     "id": "li:aftonprop.com:ACwAAF3xgg4B_4jWPwnDR0MFJKTugxMy0LNW5A4",
+     "reason": "merge:duplicate",
+     "detail": "li:aftonprop.com:ACwAAC9Da6wBIYz76NAyjjhF20JCxheuS69bqjs"
+    },
+    {
+     "id": "web:yorkproperties.com:george-york",
+     "reason": "merge:duplicate",
+     "detail": "li:yorkproperties.com:ACwAAAA2hH4BfODmyVg8tomq5kNTgLuVHz-yRmM"
+    },
+    {
+     "id": "web:dlcmgmt.com:jonathan-wigser",
+     "reason": "merge:duplicate",
+     "detail": "li:dlcmgmt.com:ACwAAAADSQEBj7n7AjfWJP6vMGsMkH9hNBcI5NY"
+    },
+    {
+     "id": "web:dlcmgmt.com:adam-ifshin",
+     "reason": "merge:duplicate",
+     "detail": "li:dlcmgmt.com:ACwAAAI9aHsB_tQBDZNvvonP6Q1pRRvIAgqXq3w"
+    },
+    {
+     "id": "web:dlcmgmt.com:zach-steinberg",
+     "reason": "merge:duplicate",
+     "detail": "li:dlcmgmt.com:ACwAAAYZAREBtV-Xh-utD0i_M-hT2TaMA34oFF8"
+    },
+    {
+     "id": "web:dlcmgmt.com:john-kostyo",
+     "reason": "merge:duplicate",
+     "detail": "li:dlcmgmt.com:ACwAAA2WE6wBmx0KEx-4MgUhac6dSPxKpG2XE8k"
+    },
+    {
+     "id": "web:dlcmgmt.com:angela-demartino",
+     "reason": "merge:duplicate",
+     "detail": "li:dlcmgmt.com:ACwAAC7lm4UBpeTLVGNLjmfQ-PcC8F3sn3LFMEU"
+    },
+    {
+     "id": "web:dlcmgmt.com:jordan-leon",
+     "reason": "merge:duplicate",
+     "detail": "li:dlcmgmt.com:ACwAACygRuMBKsNhicl645ol8yt7jj57J3Ej0zA"
+    },
+    {
+     "id": "web:dlcmgmt.com:adam-greenberg",
+     "reason": "merge:duplicate",
+     "detail": "li:dlcmgmt.com:ACwAAADGIbUBPAsVDbj8-gAEjtxNklVZH3gRlxY"
+    },
+    {
+     "id": "web:dlcmgmt.com:josh-dreyer",
+     "reason": "merge:duplicate",
+     "detail": "li:dlcmgmt.com:ACwAABiDuxMBkWLQijxDDf7ABm0oy0XibOFYu54"
+    },
+    {
+     "id": "web:dlcmgmt.com:christopher-ressa",
+     "reason": "merge:duplicate",
+     "detail": "li:dlcmgmt.com:ACwAABGdtUkBfnF01XAxaO6BwhEJQ1R_P2SOBFY"
+    },
+    {
+     "id": "web:dlcmgmt.com:travis-farren",
+     "reason": "merge:duplicate",
+     "detail": "li:dlcmgmt.com:ACwAACmCrQMBFZcaIfHmJ-oCfHKWAIjgI5I4W_c"
+    },
+    {
+     "id": "web:carrfour.org:stephanie-bermaneisenberg",
+     "reason": "merge:duplicate",
+     "detail": "li:carrfour.org:ACwAAAGIYX4BYv6Lq4DeilsZcfGVIBtr8y3K7aw"
+    },
+    {
+     "id": "web:koelbelco.com:carl-koelbel",
+     "reason": "merge:duplicate",
+     "detail": "li:koelbelco.com:ACwAAADqXeEBnUgPaEus9tXoWU6CaTeoY5SIUsc"
+    },
+    {
+     "id": "web:koelbelco.com:tom-whyte",
+     "reason": "merge:duplicate",
+     "detail": "li:koelbelco.com:ACwAAAMi-8oBjug_iJcdp0toZ86G8ntHdol4KKI"
+    },
+    {
+     "id": "web:specializedpropertymanagementdallas.com:charles-thompson",
+     "reason": "merge:duplicate",
+     "detail": "li:specializedpropertymanagementdallas.com:ACwAAAAu5MYBZZ_7HP7ci6KaiEgZY7VFXzhwUlo"
+    },
+    {
+     "id": "web:specializedpropertymanagementdallas.com:rodd-schifferdecker",
+     "reason": "merge:duplicate",
+     "detail": "li:specializedpropertymanagementdallas.com:ACwAAAMiU74BYMD_lx9mj2z2_04DcCTpIkVtEVY"
+    },
+    {
+     "id": "web:specializedpropertymanagementdallas.com:shane-faller",
+     "reason": "merge:duplicate",
+     "detail": "li:specializedpropertymanagementdallas.com:ACwAAAGyAGABwdGcaSLHaLuhYpiwcs5Tgdbnf1o"
+    },
+    {
+     "id": "web:specializedpropertymanagementdallas.com:ari-lund",
+     "reason": "merge:duplicate",
+     "detail": "li:specializedpropertymanagementdallas.com:ACwAACOMnKUBUTxcA3Aazihl9vNHk9nsdrXuJrk"
+    },
+    {
+     "id": "web:specializedpropertymanagementdallas.com:garrett-george",
+     "reason": "merge:duplicate",
+     "detail": "li:specializedpropertymanagementdallas.com:ACwAAB5JSYMBwpkuq0thNpjtRL_0SIhnJIBCnsc"
+    },
+    {
+     "id": "web:specializedpropertymanagementdallas.com:lilly-vazquez",
+     "reason": "merge:duplicate",
+     "detail": "li:specializedpropertymanagementdallas.com:ACwAAAZp6jQBjoKRfX0uFnLVeCbSkigO_ZWwD8U"
+    },
+    {
+     "id": "web:specializedpropertymanagementdallas.com:dustin-flynn",
+     "reason": "merge:duplicate",
+     "detail": "li:specializedpropertymanagementdallas.com:ACwAABMvV7ABbCfGRzH-L9JmlgixhU7aPHLwOeg"
+    },
+    {
+     "id": "web:porticopm.com:matt-ozee",
+     "reason": "merge:duplicate",
+     "detail": "li:porticopm.com:ACwAAA3ZI8gBjaponZWZcPkuTAfvbwZG3nw8VlI"
+    },
+    {
+     "id": "web:porticopm.com:darren-williams",
+     "reason": "merge:duplicate",
+     "detail": "li:porticopm.com:ACwAAAKYavsBG1F4IZodB5mmVX1o0Ca6y6C9668"
+    },
+    {
+     "id": "web:porticopm.com:heather-richardson",
+     "reason": "merge:duplicate",
+     "detail": "li:porticopm.com:ACwAABmgWqMBzc2mcevv6URjyTjDEbawYuFd0lA"
+    },
+    {
+     "id": "web:lbpm.com:brandon-stein",
+     "reason": "merge:duplicate",
+     "detail": "li:lbpm.com:ACwAAADLJTgBB1Xv_s8sLDjRrWjom-IBrW9rEqs"
+    },
+    {
+     "id": "web:lbpm.com:gregg-bernstein",
+     "reason": "merge:duplicate",
+     "detail": "li:lbpm.com:ACwAAAMRM9UBORR30zhwdmriG-J7adslC-yJ1O8"
+    },
+    {
+     "id": "web:buildinggroup.com:steve-guzy",
+     "reason": "merge:duplicate",
+     "detail": "li:buildinggroup.com:ACwAABTGxEAB1EUodu6ni2yiARTvp1GP0nzmuyA"
+    },
+    {
+     "id": "web:buildinggroup.com:zachary-pollack",
+     "reason": "merge:duplicate",
+     "detail": "li:buildinggroup.com:ACwAAAavTHUBuJJpD6jjDNWhtwZpw1NJGPxkWMk"
+    },
+    {
+     "id": "web:buildinggroup.com:nick-bruno",
+     "reason": "merge:duplicate",
+     "detail": "li:buildinggroup.com:ACwAAAOOC20BaghZSypTBDj8BDm2qZWs5SD0rwo"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:renewinginc.com:ACwAABdyAZ4BzFj_TkXyH2XIXiYs_Ho37MA75VA",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABdyAZ4BzFj_TkXyH2XIXiYs_Ho37MA75VA -> https://www.linkedin.com/in/amanda-warren-792893ab"
+    },
+    {
+     "id": "li:renewinginc.com:ACwAAAxsctMBL-BUI0d5hMHP7PLx1uwz45sFc_Q",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAxsctMBL-BUI0d5hMHP7PLx1uwz45sFc_Q -> https://www.linkedin.com/in/ethan-fernhaber"
+    },
+    {
+     "id": "li:renewinginc.com:ACwAADcDGcIBWOYZXOjAGmCBv0uf3Yg5hGcW7Xw",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAADcDGcIBWOYZXOjAGmCBv0uf3Yg5hGcW7Xw -> https://www.linkedin.com/in/erin-hight-76a116219"
+    },
+    {
+     "id": "li:burkelycommunities.com:ACwAABqEJMsBa8faz0-uSwRInowposTFPOosO3s",
+     "reason": "merge:persona_conflict",
+     "detail": "Head of leasing vs Leasing agent"
+    },
+    {
+     "id": "li:burkelycommunities.com:ACwAABqEJMsBa8faz0-uSwRInowposTFPOosO3s",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABqEJMsBa8faz0-uSwRInowposTFPOosO3s -> https://www.linkedin.com/in/michelle-shinault"
+    },
+    {
+     "id": "li:burkelycommunities.com:ACwAAEKQXuIB_LPGNcyJY-Lp8yfMLhkbSgPcXjs",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAEKQXuIB_LPGNcyJY-Lp8yfMLhkbSgPcXjs -> https://www.linkedin.com/in/kyra-petty-a02bbb271"
+    },
+    {
+     "id": "li:burkelycommunities.com:ACwAAAIXyUEBA5dV-90iYFO1WOwTss72TZEYrWk",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAIXyUEBA5dV-90iYFO1WOwTss72TZEYrWk -> https://www.linkedin.com/in/jody-longwill"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAAAZuedoBFzxif6irj8b7VL8DnmOv8WNv7BE",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:pmcpropertygroup.com:ACwAAAvew3kBXCw4w5BFXw8__Jr1lW-krYqjDe4"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAADbtoKAB885XWRcW50v2AcTxNcANyJtE1-Y",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:pmcpropertygroup.com:ACwAAB649vABlt7H9axK5ednXdw-FI67EBrnGIs"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAACPq3gsB2q1v06U8sioPuDezYCP7je-i3dg",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:pmcpropertygroup.com:ACwAAA0KFZUBQwwHqC0ICJsNMsDV2Ubl0Gc5Tq8"
+    },
+    {
+     "id": "li:pmcpropertygroup.com:ACwAAAvew3kBXCw4w5BFXw8__Jr1lW-krYqjDe4",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAvew3kBXCw4w5BFXw8__Jr1lW-krYqjDe4 -> https://www.linkedin.com/in/greg-webster-16217830"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAD8a7-8BgCDtWWqd6EroYWtgJgb7MAmh8g8",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:tamresidential.com:ACwAAE9E9x4B2jrNUei9GkCDjPV0pFFTGLh-4FM"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAAGKX9IBg8y3OoOehGF2CUdd8mslGFHorC0",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAGKX9IBg8y3OoOehGF2CUdd8mslGFHorC0 -> https://www.linkedin.com/in/jonathanpdenton"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAADvuFf0BFlS9IM8TPiey2UfOdirT9Lp2FXk",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAADvuFf0BFlS9IM8TPiey2UfOdirT9Lp2FXk -> https://www.linkedin.com/in/badgerrealestate"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAACJ2xrcBYMHExho250Qd6SBsLhvcSqndOiw",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAACJ2xrcBYMHExho250Qd6SBsLhvcSqndOiw -> https://www.linkedin.com/in/dara-vaziri"
+    },
+    {
+     "id": "li:tamresidential.com:ACwAAAFu5agBOdsGvnkCFnyLXwEcJ32EsYx9ePM",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAFu5agBOdsGvnkCFnyLXwEcJ32EsYx9ePM -> https://www.linkedin.com/in/lara-stoughton-cpm-arm-ab40768"
+    },
+    {
+     "id": "web:tamresidential.com:natalie-griego",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "none -> https://www.linkedin.com/in/natalie-griego-8bbb564b"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAABRVRU0BvL7713BSD2fCX5vaRG8IBHnWJwo",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABRVRU0BvL7713BSD2fCX5vaRG8IBHnWJwo -> https://www.linkedin.com/in/andrew-t-fussell"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAAAarkVMBvs6tpMWVkhgJwxsRQFazxOd16so",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAarkVMBvs6tpMWVkhgJwxsRQFazxOd16so -> https://www.linkedin.com/in/patrick-freeze-10358931"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAABAfDrAB34fu4ro9V448JWPEf5p7jP6zNlQ",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABAfDrAB34fu4ro9V448JWPEf5p7jP6zNlQ -> https://www.linkedin.com/in/peter-conkling-5806b676"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAAACVRdMBaH0b0rveqKOchkkUgLlwC4Lm1DY",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAACVRdMBaH0b0rveqKOchkkUgLlwC4Lm1DY -> https://www.linkedin.com/in/timothy-welsh-2026-job"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAACS43m8BWSJk3OLllrNxcEIC36FlNZyAv9w",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAACS43m8BWSJk3OLllrNxcEIC36FlNZyAv9w -> https://www.linkedin.com/in/adriane-dicamillo-7a73b4152"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAACPlNjsBulXpKe3C_MZegX4cLYQGWIwY0p8",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAACPlNjsBulXpKe3C_MZegX4cLYQGWIwY0p8 -> https://www.linkedin.com/in/sean-donohue-08141996"
+    },
+    {
+     "id": "li:baymgmtgroup.com:ACwAAEkRw_EBOPRjcq45I28MEtMHS_vFwzt1FuM",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAEkRw_EBOPRjcq45I28MEtMHS_vFwzt1FuM -> https://www.linkedin.com/in/alexus-harris-5816752a2"
+    },
+    {
+     "id": "li:gallinacos.com:ACwAACWhWkQBin6RdbhD-D-Afhklp2vKinmkTeU",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:gallinacos.com:ACwAAGsfTGgBzn-pAOoQCU7SPSV3j-ognVpMGKk"
+    },
+    {
+     "id": "li:gallinacos.com:ACwAABE8djkBsqKH4bwmGhbAb9HgZPNXt33pXAY",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABE8djkBsqKH4bwmGhbAb9HgZPNXt33pXAY -> https://www.linkedin.com/in/craig-enzenroth-849a1680"
+    },
+    {
+     "id": "li:gallinacos.com:ACwAAA1_pq4BnptI3yd2feq9TzWayzbF_hqJ9ws",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAA1_pq4BnptI3yd2feq9TzWayzbF_hqJ9ws -> https://www.linkedin.com/in/lois-gallina-926a1663"
+    },
+    {
+     "id": "li:gallinacos.com:ACwAAGsfTGgBzn-pAOoQCU7SPSV3j-ognVpMGKk",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAGsfTGgBzn-pAOoQCU7SPSV3j-ognVpMGKk -> https://www.linkedin.com/in/joe-gallina-998521157"
+    },
+    {
+     "id": "li:gallinacos.com:ACwAADRJ374BRaa9ZJyGb58wosIra91LHTuW8PY",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAADRJ374BRaa9ZJyGb58wosIra91LHTuW8PY -> https://www.linkedin.com/in/carter-dixon-7ba95b205"
+    },
+    {
+     "id": "li:gallinacos.com:ACwAAB7SgeUB-EWRp87T5H6GSgo3EpzP3BoN_n8",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAB7SgeUB-EWRp87T5H6GSgo3EpzP3BoN_n8 -> https://www.linkedin.com/in/tanesha-rayner-97121a125"
+    },
+    {
+     "id": "li:gallinacos.com:ACwAAAZZm-EBB2YEo3jZS_M5_jOKrUx7JKAPwu0",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAZZm-EBB2YEo3jZS_M5_jOKrUx7JKAPwu0 -> https://www.linkedin.com/in/dawn-hendrickson-8818182b"
+    },
+    {
+     "id": "li:gallinacos.com:ACwAAEmetn0Ba-hbl76eaDGVpoSzy3uc6mwE6rw",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAEmetn0Ba-hbl76eaDGVpoSzy3uc6mwE6rw -> https://www.linkedin.com/in/jaclyn-gullick-05178b2a5"
+    },
+    {
+     "id": "li:aftonprop.com:ACwAAF3xgg4B_4jWPwnDR0MFJKTugxMy0LNW5A4",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:aftonprop.com:ACwAAC9Da6wBIYz76NAyjjhF20JCxheuS69bqjs"
+    },
+    {
+     "id": "li:aftonprop.com:ACwAAAHh8m8Bb_XPW_hDdqkRVKslzkuuA5JnKLI",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAHh8m8Bb_XPW_hDdqkRVKslzkuuA5JnKLI -> https://www.linkedin.com/in/yaakov-litvin-3536b2a"
+    },
+    {
+     "id": "li:aftonprop.com:ACwAAEIgIpUBD_PujHwu7zwp4Cb7fgo-9hMSQGw",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAEIgIpUBD_PujHwu7zwp4Cb7fgo-9hMSQGw -> https://www.linkedin.com/in/samantha-wise-24565326b"
+    },
+    {
+     "id": "li:aftonprop.com:ACwAAAl8YygBoae3dAFzwlq_5jHiXr1fu8Z98n8",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAl8YygBoae3dAFzwlq_5jHiXr1fu8Z98n8 -> https://www.linkedin.com/in/tami-luna-a0836a45"
+    },
+    {
+     "id": "li:aftonprop.com:ACwAACCe2ZMBIbnDo0zKuxLyerzzepuFHjPzCZE",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAACCe2ZMBIbnDo0zKuxLyerzzepuFHjPzCZE -> https://www.linkedin.com/in/jodi-reyes-86b349133"
+    },
+    {
+     "id": "li:aftonprop.com:ACwAAB8aTcIBqxZsHqqIRxKniCtjpUxhhzYIZtM",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAB8aTcIBqxZsHqqIRxKniCtjpUxhhzYIZtM -> https://www.linkedin.com/in/ashley-b-8aa909126"
+    },
+    {
+     "id": "li:yorkproperties.com:ACwAAAJvhI4BsLK8iJdIPv1QjMZ_7pncuvfCj44",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAJvhI4BsLK8iJdIPv1QjMZ_7pncuvfCj44 -> https://www.linkedin.com/in/andrewbarbas"
+    },
+    {
+     "id": "li:yorkproperties.com:ACwAAAA2hH4BfODmyVg8tomq5kNTgLuVHz-yRmM",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAA2hH4BfODmyVg8tomq5kNTgLuVHz-yRmM -> https://www.linkedin.com/in/george-york-ccim-7662431"
+    },
+    {
+     "id": "li:yorkproperties.com:ACwAAAKRLQYBZiXtHrG-qeLRSGb433jMEQfOCpQ",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAKRLQYBZiXtHrG-qeLRSGb433jMEQfOCpQ -> https://www.linkedin.com/in/peter-pace-sior-00651012"
+    },
+    {
+     "id": "li:yorkproperties.com:ACwAABggDpwB0R7Qd46RP5M7OBdqLxvIU0TGnpo",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABggDpwB0R7Qd46RP5M7OBdqLxvIU0TGnpo -> https://www.linkedin.com/in/bobby-york-824674b3"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAABiDuxMBkWLQijxDDf7ABm0oy0XibOFYu54",
+     "reason": "merge:name_variant",
+     "detail": "Josh Dreyer (web:dlcmgmt.com:josh-dreyer)"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAABGdtUkBfnF01XAxaO6BwhEJQ1R_P2SOBFY",
+     "reason": "merge:persona_conflict",
+     "detail": "C-suite vs Head of leasing"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAAAADSQEBj7n7AjfWJP6vMGsMkH9hNBcI5NY",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAADSQEBj7n7AjfWJP6vMGsMkH9hNBcI5NY -> https://www.linkedin.com/in/jonathan-wigser-715a4"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAAAI9aHsB_tQBDZNvvonP6Q1pRRvIAgqXq3w",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAI9aHsB_tQBDZNvvonP6Q1pRRvIAgqXq3w -> https://www.linkedin.com/in/adamifshin"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAAAYZAREBtV-Xh-utD0i_M-hT2TaMA34oFF8",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAYZAREBtV-Xh-utD0i_M-hT2TaMA34oFF8 -> https://www.linkedin.com/in/zach-steinberg-6413162a"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAAAHqR7gBYW3L2P2OtpXzn2y3eaevne-8Z2A",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAHqR7gBYW3L2P2OtpXzn2y3eaevne-8Z2A -> https://www.linkedin.com/in/noelleifshin"
+    },
+    {
+     "id": "li:dlcmgmt.com:ACwAABGdtUkBfnF01XAxaO6BwhEJQ1R_P2SOBFY",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABGdtUkBfnF01XAxaO6BwhEJQ1R_P2SOBFY -> https://www.linkedin.com/in/chris-ressa-69908a7"
+    },
+    {
+     "id": "web:dlcmgmt.com:daniel-nieman",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "none -> https://www.linkedin.com/in/dpnieman"
+    },
+    {
+     "id": "web:newportpacific.com:mike-sullivan",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "none -> https://www.linkedin.com/in/mike-sullivan-05040213"
+    },
+    {
+     "id": "li:koelbelco.com:ACwAAAMi-8oBjug_iJcdp0toZ86G8ntHdol4KKI",
+     "reason": "merge:name_variant",
+     "detail": "Tom Whyte (web:koelbelco.com:tom-whyte)"
+    },
+    {
+     "id": "li:koelbelco.com:ACwAAADqXeEBnUgPaEus9tXoWU6CaTeoY5SIUsc",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAADqXeEBnUgPaEus9tXoWU6CaTeoY5SIUsc -> https://www.linkedin.com/in/carl-koelbel-6a91885"
+    },
+    {
+     "id": "li:specializedpropertymanagementdallas.com:ACwAAAZp6jQBjoKRfX0uFnLVeCbSkigO_ZWwD8U",
+     "reason": "merge:name_variant",
+     "detail": "Lilly Vazquez (web:specializedpropertymanagementdallas.com:lilly-vazquez)"
+    },
+    {
+     "id": "li:specializedpropertymanagementdallas.com:ACwAAB5JSYMBwpkuq0thNpjtRL_0SIhnJIBCnsc",
+     "reason": "merge:persona_conflict",
+     "detail": "Head of leasing vs Leasing agent"
+    },
+    {
+     "id": "li:specializedpropertymanagementdallas.com:ACwAAAMiU74BYMD_lx9mj2z2_04DcCTpIkVtEVY",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAMiU74BYMD_lx9mj2z2_04DcCTpIkVtEVY -> https://www.linkedin.com/in/rodd-schifferdecker-bba73815"
+    },
+    {
+     "id": "li:specializedpropertymanagementdallas.com:ACwAACOMnKUBUTxcA3Aazihl9vNHk9nsdrXuJrk",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAACOMnKUBUTxcA3Aazihl9vNHk9nsdrXuJrk -> https://www.linkedin.com/in/ari-lund-1718a5147"
+    },
+    {
+     "id": "li:specializedpropertymanagementdallas.com:ACwAADCFlJ4BeE2uZqZm2xqab8ZPDLNJCsqzvhQ",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAADCFlJ4BeE2uZqZm2xqab8ZPDLNJCsqzvhQ -> https://www.linkedin.com/in/tatiana-sahagun-b3a7631a8"
+    },
+    {
+     "id": "li:specializedpropertymanagementdallas.com:ACwAAAZp6jQBjoKRfX0uFnLVeCbSkigO_ZWwD8U",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAZp6jQBjoKRfX0uFnLVeCbSkigO_ZWwD8U -> https://www.linkedin.com/in/lillyvazquez"
+    },
+    {
+     "id": "li:specializedpropertymanagementdallas.com:ACwAACOHudYBWY-oEh3s31iP8ZiBuLEMjFytEQw",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAACOHudYBWY-oEh3s31iP8ZiBuLEMjFytEQw -> https://www.linkedin.com/in/stewart-hoy"
+    },
+    {
+     "id": "li:specializedpropertymanagementdallas.com:ACwAABMvV7ABbCfGRzH-L9JmlgixhU7aPHLwOeg",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABMvV7ABbCfGRzH-L9JmlgixhU7aPHLwOeg -> https://www.linkedin.com/in/dustinflynn"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAA3ZI8gBjaponZWZcPkuTAfvbwZG3nw8VlI",
+     "reason": "merge:name_variant",
+     "detail": "Matt Ozee (web:porticopm.com:matt-ozee)"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAAKYavsBG1F4IZodB5mmVX1o0Ca6y6C9668",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAKYavsBG1F4IZodB5mmVX1o0Ca6y6C9668 -> https://www.linkedin.com/in/darren-williams-7b76ba12"
+    },
+    {
+     "id": "li:porticopm.com:ACwAABmgWqMBzc2mcevv6URjyTjDEbawYuFd0lA",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABmgWqMBzc2mcevv6URjyTjDEbawYuFd0lA -> https://www.linkedin.com/in/heather-richardson-603b9bbb"
+    },
+    {
+     "id": "li:porticopm.com:ACwAAA2tfMoBh6iG8UgVvV2PFlK_wALsFqQAN1U",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAA2tfMoBh6iG8UgVvV2PFlK_wALsFqQAN1U -> https://www.linkedin.com/in/clint-thomas-1a2a2564"
+    },
+    {
+     "id": "li:lbpm.com:ACwAAADLJTgBB1Xv_s8sLDjRrWjom-IBrW9rEqs",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAADLJTgBB1Xv_s8sLDjRrWjom-IBrW9rEqs -> https://www.linkedin.com/in/brandon-stein-5885604"
+    },
+    {
+     "id": "li:lbpm.com:ACwAAAu8Q5IBTGat7f3GLw2odfef1ZVOhD_wddA",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAu8Q5IBTGat7f3GLw2odfef1ZVOhD_wddA -> https://www.linkedin.com/in/umangbhakta"
+    },
+    {
+     "id": "li:buildinggroup.com:ACwAAAOOC20BaghZSypTBDj8BDm2qZWs5SD0rwo",
+     "reason": "merge:name_variant",
+     "detail": "Nick Bruno (web:buildinggroup.com:nick-bruno)"
+    },
+    {
+     "id": "li:buildinggroup.com:ACwAABTGxEAB1EUodu6ni2yiARTvp1GP0nzmuyA",
+     "reason": "merge:name_variant",
+     "detail": "Steve Guzy (web:buildinggroup.com:steve-guzy)"
+    },
+    {
+     "id": "li:buildinggroup.com:ACwAABTGxEAB1EUodu6ni2yiARTvp1GP0nzmuyA",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABTGxEAB1EUodu6ni2yiARTvp1GP0nzmuyA -> https://www.linkedin.com/in/steve-guzy-289a9232"
+    },
+    {
+     "id": "li:buildinggroup.com:ACwAABG0gFkBiA2D9SkRXUXE1jsMhhidKO1wNgw",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABG0gFkBiA2D9SkRXUXE1jsMhhidKO1wNgw -> https://www.linkedin.com/in/jesse-harris-38958b83"
+    },
+    {
+     "id": "li:buildinggroup.com:ACwAAACeeN8Bvrw8liGZ2wuT_SeyPRegJTuH2gU",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAACeeN8Bvrw8liGZ2wuT_SeyPRegJTuH2gU -> https://www.linkedin.com/in/jim-stoller-25358a3"
+    },
+    {
+     "id": "li:buildinggroup.com:ACwAAAavTHUBuJJpD6jjDNWhtwZpw1NJGPxkWMk",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAavTHUBuJJpD6jjDNWhtwZpw1NJGPxkWMk -> https://www.linkedin.com/in/zachary-pollack-70568631"
+    },
+    {
+     "id": "li:buildinggroup.com:ACwAAAOOC20BaghZSypTBDj8BDm2qZWs5SD0rwo",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAOOC20BaghZSypTBDj8BDm2qZWs5SD0rwo -> https://www.linkedin.com/in/nicholas-bruno9"
+    },
+    {
+     "id": "li:paradisemanagement.net:ACwAAEMoLt0ByxHF0qy2nw08lZ4uYMlSuEA43Wk",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAEMoLt0ByxHF0qy2nw08lZ4uYMlSuEA43Wk -> https://www.linkedin.com/in/jaqar-shaw-baker-5653b9275"
+    },
+    {
+     "id": "li:paradisemanagement.net:ACwAAAH2vL8BLm7B_pTDLhXdJqRHl95LcOHAxdQ",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAH2vL8BLm7B_pTDLhXdJqRHl95LcOHAxdQ -> https://www.linkedin.com/in/laci-nackord-93b04ab"
+    },
+    {
+     "id": "li:paradisemanagement.net:ACwAAAHtQcQBS7OKpoGU2KVYhWYGq6bmoHZAsXs",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAHtQcQBS7OKpoGU2KVYhWYGq6bmoHZAsXs -> https://www.linkedin.com/in/bruce-panczner-2849aba"
+    }
+   ],
+   "seconds": 0.009
+  },
+  {
+   "name": "result",
+   "arrived": 18,
+   "passed": 18,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 2.7015,
+  "exa_usd": 0.014,
+  "llm_usd": 0.012993,
+  "total_usd": 2.7285,
+  "accounts_searched": 18,
+  "people": 327,
+  "usd_per_account": 0.1516,
+  "usd_per_person": 0.0083
+ },
+ "timings": {
+  "total_seconds": 380.997,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 7.921,
+   "linkedin": 62.234,
+   "website": 97.977,
+   "extract": 0.034,
+   "label": 212.822,
+   "merge": 0.009,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-06-e2e-0915-find-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-06-e2e-0915-find-accounts.csv",
+  "source_list": "finder-persona-2026-10-06",
+  "budget": {
+   "cap_usd": 10.0,
+   "spent_usd": 2.7285,
+   "by_kind": {
+    "persona_profile": 2.7015,
+    "exa_search": 0.014,
+    "llm_extract": 0.0082,
+    "llm_persona": 0.0048
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 277,
+    "distinct_rows": 277,
+    "batches": 7,
+    "answered": 277,
+    "retried": 0,
+    "usd": 0.004797,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 18
+  },
+  "accounts": [
+   {
+    "domain": "renewinginc.com",
+    "record_id": "0da96d5a-46cb-4ab1-9146-36a533d5da74",
+    "identity": {
+     "attio_name": null,
+     "site_name": "Renewing Management",
+     "name_source": "og_site_name",
+     "name_action": "write",
+     "attio_linkedin": "https://www.linkedin.com/company/renewing-managment-inc.",
+     "linkedin": "https://www.linkedin.com/company/renewing-managment-inc.",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'renewinginc'; the site's og_site_name does; homepage links https://www.linkedin.com/company/renewing-managment-inc"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.whereumatter.com/team"
+    ],
+    "people_found": 5,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of operations": 1,
+     "Leasing agent": 2
+    }
+   },
+   {
+    "domain": "burkelycommunities.com",
+    "record_id": "178fc20c-e70d-4aa0-b83e-7d34e29e202a",
+    "identity": {
+     "attio_name": null,
+     "site_name": "Burkely Communities Corporate",
+     "name_source": "json_ld",
+     "name_action": "write",
+     "attio_linkedin": "https://www.linkedin.com/company/burkely-communities",
+     "linkedin": "https://www.linkedin.com/company/burkely-communities",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'burkelycommunities'; the site's json_ld does"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "passed",
+      "people": 12
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://burkelycommunities.com/about"
+    ],
+    "people_found": 14,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of leasing": 1,
+     "Head of operations": 1,
+     "Leasing manager": 2,
+     "Leasing agent": 7
+    }
+   },
+   {
+    "domain": "aionmanagement.com",
+    "record_id": "0746b4e7-914e-4cf4-8480-b530a44e93db",
+    "identity": {
+     "attio_name": null,
+     "site_name": "AION",
+     "name_source": "title",
+     "name_action": "write",
+     "attio_linkedin": "https://www.linkedin.com/company/aion-management",
+     "linkedin": "https://www.linkedin.com/company/aion-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'aionmanagement'; the site's title does"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 48
+     },
+     "O": {
+      "status": "passed",
+      "people": 4
+     },
+     "X": {
+      "status": "passed",
+      "people": 11
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 52,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of operations": 4,
+     "Leasing manager": 7,
+     "Leasing agent": 39
+    }
+   },
+   {
+    "domain": "pmcpropertygroup.com",
+    "record_id": "17838d43-32ee-45a7-ab05-cc1e6ed89c2f",
+    "identity": {
+     "attio_name": "The Atrium",
+     "site_name": "PMC Property Group Apartments",
+     "name_source": "title",
+     "name_action": "write",
+     "attio_linkedin": "https://www.linkedin.com/company/pmc-property-group-inc",
+     "linkedin": "https://www.linkedin.com/company/pmc-property-group-inc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'pmcpropertygroup'; the site's title does"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "passed",
+      "people": 31
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 11
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 28,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of operations": 1,
+     "Leasing manager": 1,
+     "Leasing agent": 24
+    }
+   },
+   {
+    "domain": "tamresidential.com",
+    "record_id": "241294fd-cef8-4610-9765-c8a88af0687a",
+    "identity": {
+     "attio_name": null,
+     "site_name": "TAM Residential",
+     "name_source": "title",
+     "name_action": "write",
+     "attio_linkedin": "https://www.linkedin.com/company/liveattopaz",
+     "linkedin": "https://www.linkedin.com/company/liveattopaz",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'tamresidential'; the site's title does"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "passed",
+      "people": 45
+     },
+     "O": {
+      "status": "passed",
+      "people": 6
+     },
+     "X": {
+      "status": "passed",
+      "people": 6
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.tamresidential.com/leadership_team/"
+    ],
+    "people_found": 46,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 5,
+     "Leasing manager": 2,
+     "Leasing agent": 36
+    }
+   },
+   {
+    "domain": "baymgmtgroup.com",
+    "record_id": "16c6aa38-d096-4fe6-83b8-1da4ed5fa7d7",
+    "identity": {
+     "attio_name": null,
+     "site_name": "Bay Property Management Group",
+     "name_source": "og_site_name",
+     "name_action": "write",
+     "attio_linkedin": "https://www.linkedin.com/company/bay-management-group",
+     "linkedin": "https://www.linkedin.com/company/bay-management-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'baymgmtgroup'; the site's og_site_name does"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 14
+     },
+     "L": {
+      "status": "passed",
+      "people": 20
+     },
+     "O": {
+      "status": "passed",
+      "people": 5
+     },
+     "X": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.baymgmtgroup.com/"
+    ],
+    "people_found": 34,
+    "by_persona": {
+     "C-suite": 14,
+     "Head of operations": 4,
+     "Leasing manager": 3,
+     "Leasing agent": 13
+    }
+   },
+   {
+    "domain": "gallinacos.com",
+    "record_id": "149f4b7f-3a64-49fd-bd66-1858f098e03c",
+    "identity": {
+     "attio_name": null,
+     "site_name": "The Gallina Companies",
+     "name_source": "og_site_name",
+     "name_action": "write",
+     "attio_linkedin": "https://www.linkedin.com/company/the-gallina-comapnies",
+     "linkedin": "https://www.linkedin.com/company/the-gallina-comapnies",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'gallinacos'; the site's og_site_name does"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 6
+     },
+     "L": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 4
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.gallinacompanies.com/about-us/"
+    ],
+    "people_found": 14,
+    "by_persona": {
+     "C-suite": 9,
+     "Leasing agent": 5
+    }
+   },
+   {
+    "domain": "aftonprop.com",
+    "record_id": "0a7eb53f-fe30-4533-a86f-8821a6a06eea",
+    "identity": {
+     "attio_name": null,
+     "site_name": "Afton Properties",
+     "name_source": "title",
+     "name_action": "write",
+     "attio_linkedin": "https://www.linkedin.com/company/afton-properties-inc",
+     "linkedin": "https://www.linkedin.com/company/afton-properties-inc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'aftonprop'; the site's title does"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "passed",
+      "people": 15
+     },
+     "O": {
+      "status": "passed",
+      "people": 4
+     },
+     "X": {
+      "status": "linkedin:empty",
+      "people": 0
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 20,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 4,
+     "Leasing manager": 1,
+     "Leasing agent": 12
+    }
+   },
+   {
+    "domain": "yorkproperties.com",
+    "record_id": "0da54f38-dca5-4aa2-b909-0967eb8f32e5",
+    "identity": {
+     "attio_name": null,
+     "site_name": "York Properties Inc.",
+     "name_source": "og_site_name",
+     "name_action": "write",
+     "attio_linkedin": "https://www.linkedin.com/company/york-properties",
+     "linkedin": "https://www.linkedin.com/company/york-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'yorkproperties'; the site's og_site_name does"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 7
+     },
+     "L": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 16
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://yorkproperties.com/about-us/",
+     "https://yorkproperties.com/leadership-raleigh-class-51/"
+    ],
+    "people_found": 9,
+    "by_persona": {
+     "C-suite": 5,
+     "Head of leasing": 2,
+     "Leasing agent": 2
+    }
+   },
+   {
+    "domain": "dlcmgmt.com",
+    "record_id": "17224b3e-51b3-449b-8b09-828ccfa6dfe0",
+    "identity": {
+     "attio_name": null,
+     "site_name": "DLC Management",
+     "name_source": "og_site_name",
+     "name_action": "write",
+     "attio_linkedin": "https://www.linkedin.com/company/dlc-management-corp",
+     "linkedin": "https://www.linkedin.com/company/dlc-management-corp",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'dlcmgmt'; the site's og_site_name does"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 8
+     },
+     "L": {
+      "status": "passed",
+      "people": 18
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 23
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.dlcmgmt.com/our-team/"
+    ],
+    "people_found": 20,
+    "by_persona": {
+     "C-suite": 5,
+     "Head of leasing": 8,
+     "Leasing manager": 2,
+     "Leasing agent": 5
+    }
+   },
+   {
+    "domain": "newportpacific.com",
+    "record_id": "00a848fc-6fde-4cde-8e3e-2988302e328b",
+    "identity": {
+     "attio_name": "Newport Pacific Property Management Solutions",
+     "site_name": "Newport Pacific",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/newport-pacific-capital",
+     "linkedin": "https://www.linkedin.com/company/newport-pacific-capital",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": ""
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "passed",
+      "people": 3
+     },
+     "X": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://newportpacific.com/who-we-are/"
+    ],
+    "people_found": 4,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 1
+    }
+   },
+   {
+    "domain": "carrfour.org",
+    "record_id": "1ccab1eb-6473-487a-b328-37275e254616",
+    "identity": {
+     "attio_name": "Carrfour Supportive Housing",
+     "site_name": "Carrfour Supportive Housing",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/carrfour-supportive-housing",
+     "linkedin": "https://www.linkedin.com/company/carrfour-supportive-housing",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": ""
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 3
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://carrfour.org/about-us/team-carrfour-board/"
+    ],
+    "people_found": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   },
+   {
+    "domain": "koelbelco.com",
+    "record_id": "1f2559af-83c2-4df2-94f7-fb8c69e7760c",
+    "identity": {
+     "attio_name": "Koelbel & Co",
+     "site_name": "Koelbel",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/koelbel-and-company",
+     "linkedin": "https://www.linkedin.com/company/koelbel-and-company",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": ""
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 5
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "X": {
+      "status": "passed",
+      "people": 10
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.koelbelco.com/about/leadership/"
+    ],
+    "people_found": 3,
+    "by_persona": {
+     "C-suite": 3
+    }
+   },
+   {
+    "domain": "specializedpropertymanagementdallas.com",
+    "record_id": "25a6cc8b-a33d-43cd-b253-d6f7ca116644",
+    "identity": {
+     "attio_name": "Specialized Property Management Dallas",
+     "site_name": "Specialized Property Management Dallas",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/specialized247",
+     "linkedin": "https://www.linkedin.com/company/specialized247",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": ""
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "passed",
+      "people": 6
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://specializedpropertymanagementdallas.com/specialized-dallas-property-managers-team/"
+    ],
+    "people_found": 10,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of leasing": 1,
+     "Head of operations": 1,
+     "Leasing manager": 2,
+     "Leasing agent": 2
+    }
+   },
+   {
+    "domain": "porticopm.com",
+    "record_id": "0168202b-6c7c-40c8-bac7-c30beabc3cd7",
+    "identity": {
+     "attio_name": null,
+     "site_name": "Portico",
+     "name_source": "og_site_name",
+     "name_action": "write",
+     "attio_linkedin": "https://www.linkedin.com/company/porticopm",
+     "linkedin": "https://www.linkedin.com/company/porticopm",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'porticopm'; the site's og_site_name does"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 5
+     },
+     "L": {
+      "status": "passed",
+      "people": 41
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 11
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://porticopm.com/leadership/"
+    ],
+    "people_found": 45,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 2,
+     "Leasing manager": 6,
+     "Leasing agent": 33
+    }
+   },
+   {
+    "domain": "lbpm.com",
+    "record_id": "0d51b941-9c24-48cb-912b-b189805adbf8",
+    "identity": {
+     "attio_name": null,
+     "site_name": "LBPM",
+     "name_source": "title",
+     "name_action": "write",
+     "attio_linkedin": "https://www.linkedin.com/company/lbpm",
+     "linkedin": "https://www.linkedin.com/company/lbpm",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'lbpm'; the site's title does"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 5
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.lbpm.com/about"
+    ],
+    "people_found": 8,
+    "by_persona": {
+     "C-suite": 7,
+     "Head of leasing": 1
+    }
+   },
+   {
+    "domain": "buildinggroup.com",
+    "record_id": "1fc2994f-7872-49ec-a439-e09f03d42877",
+    "identity": {
+     "attio_name": null,
+     "site_name": "The Building Group",
+     "name_source": "title",
+     "name_action": "write",
+     "attio_linkedin": "https://www.linkedin.com/company/the-building-group",
+     "linkedin": "https://www.linkedin.com/company/the-building-group",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'buildinggroup'; the site's title does"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 6
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "passed",
+      "people": 1
+     },
+     "X": {
+      "status": "passed",
+      "people": 7
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://buildinggroup.com/about"
+    ],
+    "people_found": 8,
+    "by_persona": {
+     "C-suite": 6,
+     "Head of operations": 1,
+     "Leasing agent": 1
+    }
+   },
+   {
+    "domain": "paradisemanagement.net",
+    "record_id": "102fb5fe-beed-4eb3-920f-02f8f3610e4c",
+    "identity": {
+     "attio_name": null,
+     "site_name": "Paradise Management",
+     "name_source": "title",
+     "name_action": "write",
+     "attio_linkedin": "https://www.linkedin.com/company/paradise-mgmt-llc",
+     "linkedin": "https://www.linkedin.com/company/paradise-mgmt-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'paradisemanagement'; the site's title does"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "passed",
+      "people": 2
+     },
+     "X": {
+      "status": "passed",
+      "people": 2
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 5,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of leasing": 1,
+     "Head of operations": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "write": 14,
+    "unverified": 2,
+    "keep": 4
+   },
+   "linkedin_actions": {
+    "keep": 20
+   },
+   "name_changes": [
+    {
+     "domain": "renewinginc.com",
+     "old": null,
+     "new": "Renewing Management",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "burkelycommunities.com",
+     "old": null,
+     "new": "Burkely Communities Corporate",
+     "source": "json_ld"
+    },
+    {
+     "domain": "aionmanagement.com",
+     "old": null,
+     "new": "AION",
+     "source": "title"
+    },
+    {
+     "domain": "pmcpropertygroup.com",
+     "old": "The Atrium",
+     "new": "PMC Property Group Apartments",
+     "source": "title"
+    },
+    {
+     "domain": "tamresidential.com",
+     "old": null,
+     "new": "TAM Residential",
+     "source": "title"
+    },
+    {
+     "domain": "baymgmtgroup.com",
+     "old": null,
+     "new": "Bay Property Management Group",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "gallinacos.com",
+     "old": null,
+     "new": "The Gallina Companies",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "aftonprop.com",
+     "old": null,
+     "new": "Afton Properties",
+     "source": "title"
+    },
+    {
+     "domain": "yorkproperties.com",
+     "old": null,
+     "new": "York Properties Inc.",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "dlcmgmt.com",
+     "old": null,
+     "new": "DLC Management",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "porticopm.com",
+     "old": null,
+     "new": "Portico",
+     "source": "og_site_name"
+    },
+    {
+     "domain": "lbpm.com",
+     "old": null,
+     "new": "LBPM",
+     "source": "title"
+    },
+    {
+     "domain": "buildinggroup.com",
+     "old": null,
+     "new": "The Building Group",
+     "source": "title"
+    },
+    {
+     "domain": "paradisemanagement.net",
+     "old": null,
+     "new": "Paradise Management",
+     "source": "title"
+    }
+   ],
+   "binned": [
+    {
+     "domain": "303rent.com",
+     "attio_name": null,
+     "site_name": "RPM Colorado",
+     "detail": "neither the attio name nor a site name shares a word with '303rent'"
+    },
+    {
+     "domain": "reeapartments.com",
+     "attio_name": null,
+     "site_name": null,
+     "detail": "homepage not read (502); attio name shares no word with 'reeapartments'"
+    }
+   ],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 79,
+   "Head of operations": 26,
+   "Leasing agent": 182,
+   "Head of leasing": 14,
+   "Leasing manager": 26
+  },
+  "found_via_counts": {
+   "linkedin, website": 39,
+   "linkedin": 270,
+   "website": 18
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": []
+ }
+}

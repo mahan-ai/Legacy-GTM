@@ -1,0 +1,236 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-06-e2e-0915-c4-contact",
+ "label": "e2e-0915-c4-contact",
+ "started": "2026-10-06T20:14:58Z",
+ "ended": "2026-10-06T20:15:53Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 2,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "347f9eea-a08a-4209-893f-995127e4642a",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "406b2a5d-6b54-4031-be1e-122a1182c0f2",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 17.34
+  },
+  {
+   "name": "finders",
+   "arrived": 2,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "347f9eea-a08a-4209-893f-995127e4642a",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "406b2a5d-6b54-4031-be1e-122a1182c0f2",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "347f9eea-a08a-4209-893f-995127e4642a",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    },
+    {
+     "id": "406b2a5d-6b54-4031-be1e-122a1182c0f2",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    }
+   ],
+   "seconds": 31.296
+  },
+  {
+   "name": "verify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 2,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "347f9eea-a08a-4209-893f-995127e4642a",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "406b2a5d-6b54-4031-be1e-122a1182c0f2",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "write",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.232
+  },
+  {
+   "name": "queue",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0001,
+  "by_kind": {
+   "verify": 0.0001,
+   "findymail_find": 0.0,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.0
+  },
+  "found": 0,
+  "usd_per_found": null
+ },
+ "timings": {
+  "total_seconds": 49.868,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 17.34,
+   "finders": 31.296,
+   "verify": 0.0,
+   "outcome": 0.0,
+   "write": 1.232,
+   "queue": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-05-e2e-0915-r3-contact.json",
+  "today": "2026-10-06",
+  "rows": [
+   {
+    "record_id": "347f9eea-a08a-4209-893f-995127e4642a",
+    "account_id": "0a7eb53f-fe30-4533-a86f-8821a6a06eea",
+    "domain": "aftonprop.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.002,
+    "writes": {
+     "contact_checked_at": "2026-10-06"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "406b2a5d-6b54-4031-be1e-122a1182c0f2",
+    "account_id": "241294fd-cef8-4610-9765-c8a88af0687a",
+    "domain": "tamresidential.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.002,
+    "writes": {
+     "contact_checked_at": "2026-10-06"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 0,
+   "found_catch_all": 0,
+   "not_found": 2,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "347f9eea-a08a-4209-893f-995127e4642a",
+   "406b2a5d-6b54-4031-be1e-122a1182c0f2"
+  ],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "budget": {
+   "cap_usd": 10.0,
+   "spent_usd": 0.0001,
+   "by_kind": {
+    "verify": 0.0001,
+    "findymail_find": 0.0,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0
+   }
+  },
+  "catch_all": {
+   "aftonprop.com": "No",
+   "tamresidential.com": "No"
+  },
+  "catch_all_control": {},
+  "attio_writes": [],
+  "conventions": {
+   "aftonprop.com": "first",
+   "tamresidential.com": "first.last"
+  }
+ }
+}

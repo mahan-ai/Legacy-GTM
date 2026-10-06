@@ -1,0 +1,463 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-06-e2e-0915-c2-contact",
+ "label": "e2e-0915-c2-contact",
+ "started": "2026-10-06T20:10:35Z",
+ "ended": "2026-10-06T20:13:02Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 8,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "277e3a26-49f8-4e37-8b01-e531590dda53",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "2b90ff1f-b34a-4323-b9cb-dbf1247d6e43",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "9ae683fb-84b3-4325-8860-6d03cdb08c7f",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "07c3a6b7-1664-452d-9d68-6a459f56addf",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "6e8b0802-d655-4739-8306-1ee423991780",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 22.965
+  },
+  {
+   "name": "finders",
+   "arrived": 5,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "277e3a26-49f8-4e37-8b01-e531590dda53",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "2b90ff1f-b34a-4323-b9cb-dbf1247d6e43",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "9ae683fb-84b3-4325-8860-6d03cdb08c7f",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "07c3a6b7-1664-452d-9d68-6a459f56addf",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "6e8b0802-d655-4739-8306-1ee423991780",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "277e3a26-49f8-4e37-8b01-e531590dda53",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    },
+    {
+     "id": "2b90ff1f-b34a-4323-b9cb-dbf1247d6e43",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    },
+    {
+     "id": "9ae683fb-84b3-4325-8860-6d03cdb08c7f",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    },
+    {
+     "id": "07c3a6b7-1664-452d-9d68-6a459f56addf",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    },
+    {
+     "id": "6e8b0802-d655-4739-8306-1ee423991780",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    }
+   ],
+   "seconds": 71.657
+  },
+  {
+   "name": "verify",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 6.561
+  },
+  {
+   "name": "outcome",
+   "arrived": 8,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "277e3a26-49f8-4e37-8b01-e531590dda53",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "2b90ff1f-b34a-4323-b9cb-dbf1247d6e43",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "9ae683fb-84b3-4325-8860-6d03cdb08c7f",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "07c3a6b7-1664-452d-9d68-6a459f56addf",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "6e8b0802-d655-4739-8306-1ee423991780",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 2.877
+  },
+  {
+   "name": "write",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 17.199
+  },
+  {
+   "name": "queue",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 18.292
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0061,
+  "by_kind": {
+   "verify": 0.0061,
+   "findymail_find": 0.0,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.0
+  },
+  "found": 3,
+  "usd_per_found": 0.002
+ },
+ "timings": {
+  "total_seconds": 139.551,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 22.965,
+   "finders": 71.657,
+   "verify": 6.561,
+   "outcome": 2.877,
+   "write": 17.199,
+   "queue": 18.292
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-05-e2e-0915-r1-contact.json",
+  "today": "2026-10-06",
+  "rows": [
+   {
+    "record_id": "53c6c990-75ce-40f9-8286-3970617a6fac",
+    "account_id": "0746b4e7-914e-4cf4-8480-b530a44e93db",
+    "domain": "aionmanagement.com",
+    "level": "L2",
+    "persona": "Leasing manager",
+    "campaign_ids": [
+     "4091654"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "l.grischow@aionmanagement.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.004,
+    "writes": {
+     "email_addresses": [
+      "l.grischow@aionmanagement.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-06"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "277e3a26-49f8-4e37-8b01-e531590dda53",
+    "account_id": "241294fd-cef8-4610-9765-c8a88af0687a",
+    "domain": "tamresidential.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.002,
+    "writes": {
+     "contact_checked_at": "2026-10-06"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "2b90ff1f-b34a-4323-b9cb-dbf1247d6e43",
+    "account_id": "0a7eb53f-fe30-4533-a86f-8821a6a06eea",
+    "domain": "aftonprop.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.002,
+    "writes": {
+     "contact_checked_at": "2026-10-06"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "8f63fa77-9b05-487f-9ab0-52802e1a0cab",
+    "account_id": "178fc20c-e70d-4aa0-b83e-7d34e29e202a",
+    "domain": "burkelycommunities.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "kerrington@burkelycommunities.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.004,
+    "writes": {
+     "email_addresses": [
+      "kerrington@burkelycommunities.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-06"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "2611a639-605b-4879-90c3-ccb74e96936e",
+    "account_id": "0da96d5a-46cb-4ab1-9146-36a533d5da74",
+    "domain": "renewinginc.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "farrolc@renewinginc.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.004,
+    "writes": {
+     "email_addresses": [
+      "farrolc@renewinginc.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-06"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "9ae683fb-84b3-4325-8860-6d03cdb08c7f",
+    "account_id": "241294fd-cef8-4610-9765-c8a88af0687a",
+    "domain": "tamresidential.com",
+    "level": "L2",
+    "persona": "Leasing manager",
+    "campaign_ids": [
+     "4091654"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.002,
+    "writes": {
+     "contact_checked_at": "2026-10-06"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "07c3a6b7-1664-452d-9d68-6a459f56addf",
+    "account_id": "25a6cc8b-a33d-43cd-b253-d6f7ca116644",
+    "domain": "specializedpropertymanagementdallas.com",
+    "level": "L3",
+    "persona": "Head of operations",
+    "campaign_ids": [
+     "4091651"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.002,
+    "writes": {
+     "contact_checked_at": "2026-10-06"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "6e8b0802-d655-4739-8306-1ee423991780",
+    "account_id": "25a6cc8b-a33d-43cd-b253-d6f7ca116644",
+    "domain": "specializedpropertymanagementdallas.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091647"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.002,
+    "writes": {
+     "contact_checked_at": "2026-10-06"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 3,
+   "found_catch_all": 0,
+   "not_found": 5,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "277e3a26-49f8-4e37-8b01-e531590dda53",
+   "2b90ff1f-b34a-4323-b9cb-dbf1247d6e43",
+   "9ae683fb-84b3-4325-8860-6d03cdb08c7f",
+   "07c3a6b7-1664-452d-9d68-6a459f56addf",
+   "6e8b0802-d655-4739-8306-1ee423991780"
+  ],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "budget": {
+   "cap_usd": 10.0,
+   "spent_usd": 0.0061,
+   "by_kind": {
+    "verify": 0.0061,
+    "findymail_find": 0.0,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0
+   }
+  },
+  "catch_all": {
+   "aionmanagement.com": "No",
+   "tamresidential.com": "No",
+   "aftonprop.com": "No",
+   "burkelycommunities.com": "No",
+   "renewinginc.com": "No",
+   "specializedpropertymanagementdallas.com": "No"
+  },
+  "catch_all_control": {},
+  "attio_writes": [],
+  "conventions": {
+   "aionmanagement.com": "f.last",
+   "tamresidential.com": "first.last",
+   "aftonprop.com": "first",
+   "burkelycommunities.com": "first",
+   "renewinginc.com": "firstl",
+   "specializedpropertymanagementdallas.com": "first"
+  }
+ }
+}

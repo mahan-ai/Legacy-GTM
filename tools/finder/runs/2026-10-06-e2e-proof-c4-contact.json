@@ -1,0 +1,478 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-06-e2e-proof-c4-contact",
+ "label": "e2e-proof-c4-contact",
+ "started": "2026-10-06T19:56:53Z",
+ "ended": "2026-10-06T19:59:16Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 8,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "2132c1b9-12ae-4777-9833-c9227f365f0c",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "16929e70-2b4f-4565-a7e3-2f7a71ad772f",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "5da0f133-24f8-406e-a20c-6013517b18fd",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "c2fc4764-a1a6-4050-9f80-5878b9aa6e5f",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "46e5ea64-ef0f-4f52-a920-3fae87cf617d",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "89a22e8d-e4a7-4f59-b46d-e9ab80d6215b",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.916
+  },
+  {
+   "name": "finders",
+   "arrived": 6,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "2132c1b9-12ae-4777-9833-c9227f365f0c",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "16929e70-2b4f-4565-a7e3-2f7a71ad772f",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "5da0f133-24f8-406e-a20c-6013517b18fd",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "c2fc4764-a1a6-4050-9f80-5878b9aa6e5f",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "46e5ea64-ef0f-4f52-a920-3fae87cf617d",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "89a22e8d-e4a7-4f59-b46d-e9ab80d6215b",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "2132c1b9-12ae-4777-9833-c9227f365f0c",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    },
+    {
+     "id": "16929e70-2b4f-4565-a7e3-2f7a71ad772f",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    },
+    {
+     "id": "5da0f133-24f8-406e-a20c-6013517b18fd",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    },
+    {
+     "id": "c2fc4764-a1a6-4050-9f80-5878b9aa6e5f",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    },
+    {
+     "id": "46e5ea64-ef0f-4f52-a920-3fae87cf617d",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    },
+    {
+     "id": "89a22e8d-e4a7-4f59-b46d-e9ab80d6215b",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    }
+   ],
+   "seconds": 101.484
+  },
+  {
+   "name": "verify",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 6.706
+  },
+  {
+   "name": "outcome",
+   "arrived": 8,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "2132c1b9-12ae-4777-9833-c9227f365f0c",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "46e5ea64-ef0f-4f52-a920-3fae87cf617d",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "89a22e8d-e4a7-4f59-b46d-e9ab80d6215b",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "16929e70-2b4f-4565-a7e3-2f7a71ad772f",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "5da0f133-24f8-406e-a20c-6013517b18fd",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "c2fc4764-a1a6-4050-9f80-5878b9aa6e5f",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 5.057
+  },
+  {
+   "name": "write",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 6.672
+  },
+  {
+   "name": "queue",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.73
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0001,
+  "by_kind": {
+   "verify": 0.0001,
+   "findymail_find": 0.0,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.0
+  },
+  "found": 2,
+  "usd_per_found": 0.0001
+ },
+ "timings": {
+  "total_seconds": 139.565,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 11.916,
+   "finders": 101.484,
+   "verify": 6.706,
+   "outcome": 5.057,
+   "write": 6.672,
+   "queue": 7.73
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-05-e2e-proof-r3-contact.json",
+  "today": "2026-10-06",
+  "rows": [
+   {
+    "record_id": "2132c1b9-12ae-4777-9833-c9227f365f0c",
+    "account_id": "e45a93a0-477a-40a8-b2d5-451823bc17a2",
+    "domain": "liveatmagnolia.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": {
+     "contact_checked_at": "2026-10-06"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "46e5ea64-ef0f-4f52-a920-3fae87cf617d",
+    "account_id": "c0d0f89a-9498-430c-a9ce-e466428f0328",
+    "domain": "billingsleyco.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.002,
+    "writes": {
+     "contact_checked_at": "2026-10-06"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "89a22e8d-e4a7-4f59-b46d-e9ab80d6215b",
+    "account_id": "40e6d556-ba18-46e0-9b73-b4715347f415",
+    "domain": "1stchoiceinc.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.002,
+    "writes": {
+     "contact_checked_at": "2026-10-06"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "16929e70-2b4f-4565-a7e3-2f7a71ad772f",
+    "account_id": "7378cb94-cfc4-4381-8267-f1d0595f5b8d",
+    "domain": "chicagoapartmentfinders.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": {
+     "contact_checked_at": "2026-10-06"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "5da0f133-24f8-406e-a20c-6013517b18fd",
+    "account_id": "46c46852-78ca-425c-8205-753f79acfcc4",
+    "domain": "dominorealty.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": {
+     "contact_checked_at": "2026-10-06"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "8cd241e7-fd89-404a-ba7b-815a665eb867",
+    "account_id": "b6a46f4f-cda2-43e1-9596-f7ad2d22a78c",
+    "domain": "crescentheights.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "adsouza@crescentheights.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.004,
+    "writes": {
+     "email_addresses": [
+      "adsouza@crescentheights.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-06"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "c2fc4764-a1a6-4050-9f80-5878b9aa6e5f",
+    "account_id": "794ed8df-6c28-496a-9039-26598a9dc62e",
+    "domain": "hispanichousingdevelopment.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091646"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": {
+     "contact_checked_at": "2026-10-06"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "38e40936-15e0-4864-a404-47a7eb39bef5",
+    "account_id": "b6a46f4f-cda2-43e1-9596-f7ad2d22a78c",
+    "domain": "crescentheights.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "rgalbut@crescentheights.com",
+    "email_source": "convention",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.004,
+    "writes": {
+     "email_addresses": [
+      "rgalbut@crescentheights.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-06"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 2,
+   "found_catch_all": 0,
+   "not_found": 6,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "2132c1b9-12ae-4777-9833-c9227f365f0c",
+   "46e5ea64-ef0f-4f52-a920-3fae87cf617d",
+   "89a22e8d-e4a7-4f59-b46d-e9ab80d6215b",
+   "16929e70-2b4f-4565-a7e3-2f7a71ad772f",
+   "5da0f133-24f8-406e-a20c-6013517b18fd",
+   "c2fc4764-a1a6-4050-9f80-5878b9aa6e5f"
+  ],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "budget": {
+   "cap_usd": 10.0,
+   "spent_usd": 0.0001,
+   "by_kind": {
+    "verify": 0.0001,
+    "findymail_find": 0.0,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0
+   }
+  },
+  "catch_all": {
+   "liveatmagnolia.com": "No",
+   "billingsleyco.com": "No",
+   "1stchoiceinc.com": "No",
+   "chicagoapartmentfinders.com": "No",
+   "dominorealty.com": "No",
+   "crescentheights.com": "No",
+   "hispanichousingdevelopment.com": "No"
+  },
+  "catch_all_control": {},
+  "attio_writes": [],
+  "conventions": {
+   "billingsleyco.com": "flast",
+   "1stchoiceinc.com": "flast",
+   "crescentheights.com": "flast"
+  }
+ }
+}
