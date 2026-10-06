@@ -538,3 +538,8 @@ Luka reproduced three gaps offline against `tools/linkedin/convex/send.ts` (arou
 - **Rule:** the pool's `pool:no_signature` check applies only when a Live or Planning row's copy carried a signature token (`copy_doc.CampaignSpec.signature_stripped`). None of the 11 October campaigns do: every body ends "Best,\nLuka" and all 143 mailboxes send as "Luka Eric", so a mailbox signature would print the sign-off twice. A row whose copy section is missing or unreadable keeps the rule on.
 - **Code:** `fleet.smartlead_pool(require_signature=)`, `instantly_setup.copy_needs_signature`, `instantly_setup --copy-doc PATH` (default `copy_doc.COPY_DOC`).
 - **Effect:** the 63 Google mailboxes past warm-up can join the pool; the 80 Microsoft mailboxes stay out until their warm-up completes (~2026-10-09).
+
+### 2026-10-06 · Out-of-ICP accounts are never picked (under Luka's e2e go; reversible)
+
+- **Rule:** the planner stops any account whose `companies.icp_status` starts with "Out" (Out - Commercial, Out - HOA, Out - Not PM, Out - STR, Out - Size) as `accounts:out_of_icp`, the same way it stops Unreachable ones.
+- **Marked today from listing research** (batch 1, the 09-15 cohort): York Properties and DLC Management → Out - Commercial; Newport Pacific (mobile-home parks) and Carrfour Supportive Housing (subsidized waitlist) → Out - Not PM; The Building Group (HOA manager) → Out - HOA. Agreed with gtm-hub-5d so their C-suite never get the content email, which skips the Attio review. Reverse by setting `icp_status` back.

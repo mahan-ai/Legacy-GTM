@@ -527,6 +527,16 @@ def test_pick_accounts_nobody_found_is_skipped() -> None:
     check('icp_status Unreachable stops accounts:unreachable',
           [(s.id, s.reason) for s in stage._stopped], [('acct-binned', 'accounts:unreachable')])
 
+    # Out of the ICP (Out - Commercial, Out - HOA, ...): never picked.
+    companies = [_company('acct-out', 'out.example.com', people_found=5, icp_status='Out - HOA'),
+                 _company('acct-in', 'in.example.com', found_at=None, icp_status='In ICP')]
+    stage = _ledger('t').stage('accounts')
+    picked, _ = pick_accounts(None, 25, today=TODAY, stage=stage,
+                              universe=_grouped(companies, [], []), rows=live_rows())
+    check('icp_status Out - ... stops accounts:out_of_icp; In ICP is picked',
+          ([(s.id, s.reason) for s in stage._stopped], [p.record_id for p in picked]),
+          ([('acct-out', 'accounts:out_of_icp')], ['acct-in']))
+
 
 def test_pick_accounts_over_batch() -> None:
     companies, people, enrollments = universe()

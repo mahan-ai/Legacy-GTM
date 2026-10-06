@@ -240,8 +240,15 @@ def _gate(company: dict, view, rows) -> tuple[str | None, str]:
     0, Luka 2026-10-05) and stops first, whatever its state; so does one
     binned because its identity could not be confirmed (`icp_status`
     Unreachable, the ingest stamp: "just bin them")."""
-    if Attio.value(company, 'icp_status') == 'Unreachable':
+    icp = Attio.value(company, 'icp_status') or ''
+    if icp == 'Unreachable':
         return 'accounts:unreachable', 'icp_status Unreachable'
+    # An account the TAM classifier or a research pass ruled out of the ICP
+    # ("Out - Commercial", "Out - HOA", ...) is never picked (2026-10-06,
+    # under Luka's e2e go: listing research found commercial, retail,
+    # mobile-home and HOA firms in a batch).
+    if icp.startswith('Out'):
+        return 'accounts:out_of_icp', f'icp_status {icp}'
     if _people_found(company) == 0:
         return 'accounts:nobody_found', f"people_found_at {Attio.value(company, 'people_found_at')}"
     if view.state != 'Available':
