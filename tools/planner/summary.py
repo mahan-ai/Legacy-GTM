@@ -400,6 +400,89 @@ def plan_table(picks_docs: list[dict], shares: dict) -> tuple[int, int, list[tup
     return len(picks), accounts, rows
 
 
+_STEP_RANK = {'final': 99}
+
+
+def _final_plans(plan_inputs: list) -> list[dict]:
+    """One plan report per batch: its `final` step, else its latest step."""
+    best: dict = {}
+    for inp, doc in plan_inputs:
+        if not isinstance(doc, dict):
+            continue
+        rank = (_STEP_RANK.get(inp.step, 0), inp.step or '', inp.dup)
+        if inp.batch not in best or rank > best[inp.batch][0]:
+            best[inp.batch] = (rank, doc)
+    return [doc for _, doc in best.values()]
+
+
+def share_check(plan_docs: list[dict], shares: dict) -> tuple[list[dict], list[str]]:
+    """Luka, 2026-10-06: "please tell me for the people if that fits the
+    share per campaign". Per Live/Planning row in tab order: target share,
+    allotted (the allocator's quota), final (where the fallback walk landed
+    people) and final % of the level; then one line per gap: rounding of a
+    small level, a chain fallback (the head's share covers its chain), or
+    people no row fit (`fill:no_row_fits`). Reads `report.allocation` of
+    each batch's final plan; empty when no plan carries it."""
+    quota, landed, from_head, size = Counter(), Counter(), Counter(), Counter()
+    rounding: list[str] = []
+    seen_any = False
+    for doc in plan_docs:
+        alloc = (doc.get('report') or {}).get('allocation') if isinstance(doc, dict) else None
+        if not isinstance(alloc, dict):
+            continue
+        seen_any = True
+        for g in alloc.get('groups') or []:
+            for r in g.get('rows') or []:
+                quota[r['name']] += r.get('quota') or 0
+                exact = (r.get('share') or 0) * (g.get('size') or 0) / 100
+                got_pct = (r.get('quota') or 0) * 100 / g['size'] if g.get('size') else 0
+                if g.get('size') and abs(got_pct - (r.get('share') or 0)) >= 5:
+                    rounding.append(f"{g.get('persona')}: {g.get('size')} people, "
+                                    f"{r.get('share'):g}% of them is {exact:.1f}, rounded to "
+                                    f"{r.get('quota')} on {campaign_label(r['name'], shares.get(r['name'], {}).get('level'))}")
+        walk = alloc.get('walk') or {}
+        if walk.get('landed'):
+            for w in walk['landed']:
+                landed[w['row']] += w['count']
+                from_head[(w['head'], w['row'])] += w['count']
+        else:
+            for g in alloc.get('groups') or []:
+                for r in g.get('rows') or []:
+                    landed[r['name']] += r.get('assigned') or 0
+                    from_head[(r['name'], r['name'])] += r.get('assigned') or 0
+    if not seen_any:
+        return [], []
+    rows, seen = [], set()
+    for key in sorted((k for k in shares if k.startswith('row:')), key=lambda k: int(k[4:])):
+        row = shares[key]
+        if row['name'] in seen:
+            continue
+        seen.add(row['name'])
+        rows.append({'name': row['name'], 'level': row['level'],
+                     'label': campaign_label(row['name'], row['level']), 'share': row['share'],
+                     'allotted': quota[row['name']], 'final': landed[row['name']]})
+    per_level = Counter()
+    for r in rows:
+        per_level[r['level']] += r['final']
+    for r in rows:
+        total = per_level[r['level']]
+        r['final_pct'] = int(round(r['final'] * 100 / total)) if total else 0
+    gaps = list(dict.fromkeys(rounding))
+    for head in [r['name'] for r in rows if r['allotted']]:
+        lab = campaign_label(head, shares.get(head, {}).get('level'))
+        fell = {row: n for (h, row), n in from_head.items() if h == head and row != head and n}
+        lost = quota[head] - sum(n for (h, _), n in from_head.items() if h == head)
+        if fell:
+            to = ', '.join(f"{n} to {campaign_label(row, shares.get(row, {}).get('level'))}"
+                           for row, n in fell.items())
+            gaps.append(f'{lab}: {sum(fell.values())} of {quota[head]} fell back ({to}); '
+                        f"the head's share covers its whole chain")
+        if lost > 0:
+            gaps.append(f'{lab}: {lost} of {quota[head]} had no campaign that fits '
+                        f'(fill:no_row_fits, no fallback row)')
+    return rows, gaps
+
+
 def read_shares(client, provider: str | None = None) -> dict:
     """The Campaigns tab's `Share %` per Live/Planning row, indexed by name,
     by campaign id and by sheet row (`row:<n>`, a pick's `campaign_row`; a
@@ -538,6 +621,7 @@ def build_summary(date: str, label: str, inputs: list[Input], docs: dict, *,
     needed_docs = [d for d in of('plan_artifact')
                    if isinstance(d, list) and d and isinstance(d[0], dict) and 'names' in d[0]]
     plan_people, plan_accounts, plan_rows = plan_table(picks_docs, shares)
+    share_rows, share_gaps = share_check(_final_plans(by_kind.get('plan', [])), shares)
     outcome_docs, contact_spend = _contact_sources(by_kind)
     emails: Counter = Counter()
     for d in outcome_docs:
@@ -579,6 +663,7 @@ def build_summary(date: str, label: str, inputs: list[Input], docs: dict, *,
         'shares_error': shares_error,
         'listing_groups': listing_groups(of('research'), needed_docs),
         'plan_people': plan_people, 'plan_accounts': plan_accounts, 'plan_rows': plan_rows,
+        'share_rows': share_rows, 'share_gaps': share_gaps,
     }
 
 
@@ -655,7 +740,21 @@ def _tables(s: dict) -> list[str]:
     out = ['', '*Listing groups*']
     out += _table(('Group', 'Accounts'), s.get('listing_groups') or [])
     out += ['', f"*Plan: {s.get('plan_people', 0)} people across {s.get('plan_accounts', 0)} accounts*"]
-    out += _table(('Campaign', 'People'), s.get('plan_rows') or [])
+    if not s.get('share_rows'):
+        return out + _table(('Campaign', 'People'), s.get('plan_rows') or [])
+    rows = s['share_rows']
+    width = max(len('Campaign'), *(len(r['label']) for r in rows))
+    out += ['```', f"{'Campaign':<{width}}  Target  Allotted  Final  Final %"]
+    level = None
+    for r in rows:
+        if level is not None and r['level'] != level:
+            out.append('')
+        level = r['level']
+        target = f"{r['share']}%" if r['share'] is not None else '-'
+        out.append(f"{r['label']:<{width}}  {target:>6}  {r['allotted']:>8}  {r['final']:>5}  "
+                   f"{r['final_pct']:>6}%")
+    out.append('```')
+    out += [f'- {g}' for g in s.get('share_gaps') or []] or ['- every campaign matches its share']
     return out
 
 

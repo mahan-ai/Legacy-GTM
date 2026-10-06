@@ -587,6 +587,32 @@ def test_batch_tables() -> None:
           ('*Listing groups*', 'L3'))
     check_in('plan line', '*Plan: 5 people across 4 accounts*', '\n'.join(text))
 
+    # Share check (Luka: "tell me for the people if that fits the share per campaign")
+    alloc = {'groups': [
+        {'persona': 'C-suite', 'size': 10, 'rows': [
+            {'name': 'sales/Leasing/L4/C-suite/11-250/slow-listing', 'share': 50, 'quota': 5, 'assigned': 5},
+            {'name': 'content/Leasing/L4/C-suite/11-250/advice', 'share': 10, 'quota': 1, 'assigned': 1}]},
+        {'persona': 'Head of operations', 'size': 3, 'rows': [
+            {'name': 'sales/Leasing/L3/Head/11-250/slow-listing', 'share': 90, 'quota': 3, 'assigned': 3}]}],
+        'walk': {'landed': [
+            {'head': 'sales/Leasing/L4/C-suite/11-250/slow-listing', 'row': 'sales/Leasing/L4/C-suite/11-250/slow-listing', 'count': 2},
+            {'head': 'sales/Leasing/L4/C-suite/11-250/slow-listing', 'row': 'sales/Leasing/L4/C-suite/11-250/listing-named', 'count': 2},
+            {'head': 'sales/Leasing/L4/C-suite/11-250/slow-listing', 'row': 'content/Leasing/L4/C-suite/11-250/advice', 'count': 1},
+            {'head': 'content/Leasing/L4/C-suite/11-250/advice', 'row': 'content/Leasing/L4/C-suite/11-250/advice', 'count': 1},
+            {'head': 'sales/Leasing/L3/Head/11-250/slow-listing', 'row': 'sales/Leasing/L3/Head/11-250/slow-listing', 'count': 2}]}}
+    rows2, gaps = sm.share_check([{'report': {'allocation': alloc}}], shares)
+    check('share check: target, allotted, final, final % of level, tab order',
+          [(r['label'], r['share'], r['allotted'], r['final'], r['final_pct']) for r in rows2],
+          [('C-suite sales · with days', 50, 5, 2, 33), ('C-suite sales · no days', None, 0, 2, 33),
+           ('C-suite content', 10, 1, 2, 33), ('L3 sales slow-listing', 90, 3, 2, 100)])
+    check('share check: a gap line per cause',
+          [g.split(':')[0] for g in gaps],
+          ['Head of operations', 'C-suite sales · with days', 'L3 sales slow-listing'])
+    check_in('fallback gap names the chain', "the head's share covers its whole chain", gaps[1])
+    check_in('lost gap names the code', 'fill:no_row_fits', gaps[2])
+    check('share check without allocation data is empty', sm.share_check([{'report': {}}], shares),
+          ([], []))
+
 
 def test_pick_shapes() -> None:
     """C3 writes `campaign_ids` (one-item list); older plans wrote a single
