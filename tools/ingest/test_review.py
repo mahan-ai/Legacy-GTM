@@ -255,6 +255,15 @@ def test_unfilled_variable_is_held_not_written() -> None:
     check("balanced", led.balanced(), True)
 
 
+def test_do_not_contact_is_never_rendered() -> None:
+    mia = _mia()
+    mia["values"]["do_not_contact"] = [{"value": True}]
+    result, attio, led = _render([mia], _routing({**LISTING, "listing_days": "80"}), dry_run=False)
+    check("do-not-contact stops review:do_not_contact, nothing written",
+          ([s["reason"] for s in _stage(led)["stopped"]], attio.merges, result["renders"]),
+          (["review:do_not_contact"], [], []))
+
+
 def test_failed_write_stops_and_counts_nothing() -> None:
     result, attio, led = _render([_mia(status="approved", text="old", sv=send_vars())],
                                  _routing({**LISTING, "listing_days": "80"}, PAST),
@@ -416,6 +425,7 @@ def main() -> int:
         test_an_approval_stands_while_it_is_sendable,
         test_hook_only_render_never_touches_hook_status,
         test_unfilled_variable_is_held_not_written,
+        test_do_not_contact_is_never_rendered,
         test_failed_write_stops_and_counts_nothing,
         test_cli_run_persists_the_report,
         test_gate_outcomes,

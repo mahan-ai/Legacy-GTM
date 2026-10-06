@@ -228,6 +228,11 @@ def render(routing: dict, attio, provider, ledger, *, now: datetime | None = Non
         if person is None:
             stop(rid, "review:no_person", rid)
             continue
+        if Attio.value(person, "do_not_contact") is True:
+            # Never put a do-not-contact person in front of Luka (2026-10-06:
+            # a founder found deceased after the plan was frozen).
+            stop(rid, "review:do_not_contact", rid)
+            continue
         campaign, variants, why = campaign_copy(cid)
         if why:
             stop(rid, "review:no_campaign_copy", why)
