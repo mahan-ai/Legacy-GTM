@@ -460,6 +460,7 @@ def smartlead_pool(accounts: dict[str, "Account"], warmup: dict[str, dict], *,
                    min_reputation_percent: float = 90.0,
                    required_bcc: str = REQUIRED_BCC,
                    platforms: dict[str, dict] | None = None,
+                   require_signature: bool = True,
                    ) -> tuple[list[str], list[dict]]:
     """PURE, no network. `(sorted unique pool emails, exclusions)` — the
     exact return shape `instantly_setup.active_pool` already has, so its
@@ -481,6 +482,12 @@ def smartlead_pool(accounts: dict[str, "Account"], warmup: dict[str, dict], *,
     (WP12 notes, `context/process/10-smartlead-migration.md` row 23) —
     without this check a mailbox with no sign-off joins the pool exactly
     like one that does, and nothing anywhere would ever say so.
+
+    `require_signature=False` skips rule 4 (2026-10-06, a Luka-delegated
+    call, decisions.md): the October copy signs every body "Best,\nLuka" in
+    the text itself and carries no signature token, so a mailbox signature
+    would print the sign-off twice. The caller decides from the copy
+    (`instantly_setup.copy_needs_signature`); the default keeps the rule.
 
     **Platform-specific admission (adopted plan).** `min_days` is now only
     the fallback for a mailbox `platform_of` calls `'other'` (or any
@@ -514,7 +521,7 @@ def smartlead_pool(accounts: dict[str, "Account"], warmup: dict[str, dict], *,
             exclusions.append({"email": email, "reason": "pool:no_sender_name",
                                 "detail": "no from_name set on the account"})
             continue
-        if not (acct.raw.get("signature") or "").strip():
+        if require_signature and not (acct.raw.get("signature") or "").strip():
             exclusions.append({"email": email, "reason": "pool:no_signature",
                                 "detail": "no signature set on the account"})
             continue

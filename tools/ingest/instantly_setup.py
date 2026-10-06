@@ -272,7 +272,8 @@ DESIRED_SCALARS = {
 
 def active_pool(accounts, *, provider_name: str = "instantly",
                 warmup: dict[str, dict] | None = None,
-                config: dict | None = None) -> tuple[list[str], list[dict]]:
+                config: dict | None = None,
+                require_signature: bool = True) -> tuple[list[str], list[dict]]:
     """The shared sending pool: every account IN the pool, and every one
     excluded with a closed reason, checked in this order (a box that is
     both connection-broken and nameless is `pool:connection_error`, not
@@ -302,6 +303,7 @@ def active_pool(accounts, *, provider_name: str = "instantly",
             min_reputation_percent=float(pool_cfg.get("min_reputation_percent", 90)),
             required_bcc=REQUIRED_BCC,
             platforms=(config or {}).get("platforms", {}),
+            require_signature=require_signature,
         )
 
     emails: list[str] = []
@@ -672,8 +674,23 @@ def _smartlead_discover_ids(stage, tab_ids: list[tuple[int, str, str]],
 
 # ───────────────────────────────────────────────────────── smartlead: the run
 
+def copy_needs_signature(names: list[str], specs: dict, errors: dict) -> tuple[bool, str]:
+    """(required, why). A mailbox signature is needed only when the copy of
+    a Live or Planning row carried a signature token (`copy_doc.CampaignSpec.
+    signature_stripped`: the token is stripped from the campaign on the
+    promise that the mailbox supplies it). A row whose copy section is
+    missing or broken cannot be judged, so the rule stays on (fail safe)."""
+    unknown = [n for n in names if n not in specs or n in errors]
+    if unknown:
+        return True, f"no readable copy section for {len(unknown)} row(s), e.g. {unknown[0]}"
+    using = [n for n in names if specs[n].signature_stripped]
+    if using:
+        return True, f"{len(using)} row(s) use a signature token, e.g. {using[0]}"
+    return False, f"none of the {len(names)} Live/Planning rows' copy uses a signature token"
+
+
 def smartlead_run(provider, ledger, tab_grid: list[list[str]], *,
-                  config: dict, apply: bool) -> dict:
+                  config: dict, apply: bool, require_signature: bool = True) -> dict:
     """The Smartlead sibling of the Instantly `main()` body — same three
     stage names (`pool`, `discover`, `configure`) so the report shape is
     unchanged, built on top of `provider.assign_accounts`/`update_campaign`
@@ -695,7 +712,8 @@ def smartlead_run(provider, ledger, tab_grid: list[list[str]], *,
     warmup = {email: (getattr(acct, "raw", None) or {}).get("warmup_stats") or {}
               for email, acct in accounts.items()}
     pool_emails, exclusions = active_pool(
-        accounts, provider_name="smartlead", warmup=warmup, config=config)
+        accounts, provider_name="smartlead", warmup=warmup, config=config,
+        require_signature=require_signature)
     excluded_by_email = {e["email"]: e["reason"] for e in exclusions}
     pool_stg.arrive(list(accounts))
     for email in accounts:
@@ -1394,6 +1412,15 @@ def selftest() -> bool:
               wp13_pool_reasons.get("suspended-noname@nairon-pm.com"), "pool:connection_error")
         check("smartlead pool: 108 warmup-stats fetch error -> pool:warmup_incomplete",
               wp13_pool_reasons.get("statserror@nairon-pm.com"), "pool:warmup_incomplete")
+        # 2026-10-06: the signature rule follows the copy (Luka-delegated call).
+        class _Spec:
+            def __init__(self, stripped): self.signature_stripped = stripped
+        check("copy_needs_signature: no token in any Live/Planning row -> not required",
+              copy_needs_signature(["a", "b"], {"a": _Spec(False), "b": _Spec(False)}, {})[0], False)
+        check("copy_needs_signature: one row with a token -> required",
+              copy_needs_signature(["a", "b"], {"a": _Spec(False), "b": _Spec(True)}, {})[0], True)
+        check("copy_needs_signature: a row with no readable section -> required (fail safe)",
+              copy_needs_signature(["a", "c"], {"a": _Spec(False)}, {})[0], True)
         check("smartlead pool: 109 no signature -> pool:no_signature",
               wp13_pool_reasons.get("nosig@nairon-pm.com"), "pool:no_signature")
         check("smartlead pool: all 9 rows accounted for (1 admitted + 8 excluded)",
@@ -1802,7 +1829,20 @@ def _main_smartlead(args) -> int:
     print(f"smartlead: {len(tab_ids)} Live/Planning rows, {len(archived)} Archived rows "
           f"skipped")
 
-    result = smartlead_run(sl_provider, ledger, tab_grid, config=config, apply=args.apply)
+    from . import copy_doc  # noqa: PLC0415
+    args.copy_doc = args.copy_doc or copy_doc.COPY_DOC
+    try:
+        specs, copy_errors = copy_doc.parse_lenient(args.copy_doc)
+    except Exception as e:  # unreadable doc: keep the signature rule on
+        specs, copy_errors = {}, {"*": f"{type(e).__name__}: {e}"}
+    require_signature, why = copy_needs_signature([n for _r, n, _s in tab_ids], specs, copy_errors)
+    print(f"smartlead: mailbox signature {'required' if require_signature else 'not required'}"
+          f" ({why}; copy {args.copy_doc})")
+
+    result = smartlead_run(sl_provider, ledger, tab_grid, config=config, apply=args.apply,
+                           require_signature=require_signature)
+    result["require_signature"] = {"required": require_signature, "why": why,
+                                   "copy_doc": args.copy_doc}
 
     ended = datetime.now(timezone.utc).isoformat()
     balanced = ledger.balanced()
@@ -1856,6 +1896,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--provider", choices=("instantly", "smartlead"), default=None,
                     help="which sending provider to configure (default: "
                          "SENDING_PROVIDER in .env, else instantly)")
+    p.add_argument("--copy-doc", default=None,
+                   help="the copy doc the Live/Planning rows were built from; decides "
+                        "whether mailboxes need a signature (default: copy_doc.COPY_DOC)")
     p.add_argument("--label", default="instantly-setup",
                     help="run report filename is <today>-<label>[-apply].json "
                          "(default: instantly-setup) — pick a distinct label for a "

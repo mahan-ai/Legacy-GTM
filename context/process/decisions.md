@@ -531,3 +531,10 @@ Luka reproduced three gaps offline against `tools/linkedin/convex/send.ts` (arou
 - **Table 2:** a bold line "Plan: N people across M accounts", then Campaign | People for every Live and Planning row in Campaigns-tab order (C-suite sales split with days / no days, then podcast, mentorship, content, L3, L2, L1), zero rows included.
 - **Where:** the daily Slack summary (`tools/planner/summary.py`, `listing_groups` / `plan_table`) and every batch report written in chat.
 - **Share check (Luka, 2026-10-06: "please tell me for the people if that fits the share per campaign"):** the campaign table carries Target share | Allotted (the allocator's quota) | Final (where the fallback walk landed people) | Final % of level, grouped by level, then one line per gap: rounding of a small level (a row 5+ points off its share), a chain fallback (the head's share covers its whole chain), or people no row fit (`fill:no_row_fits`). `tools/planner/summary.py` `share_check`, from each batch's final plan's `report.allocation`.
+
+### 2026-10-06 · Mailbox signature required only when the copy uses one (Luka-delegated, via gtm-hub-5d and the copy session)
+
+- **Under Luka's e2e go** ("anything you need to do on attio/smartlead"), agreed by gtm-hub-5d and the copy session; reversible by Luka.
+- **Rule:** the pool's `pool:no_signature` check applies only when a Live or Planning row's copy carried a signature token (`copy_doc.CampaignSpec.signature_stripped`). None of the 11 October campaigns do: every body ends "Best,\nLuka" and all 143 mailboxes send as "Luka Eric", so a mailbox signature would print the sign-off twice. A row whose copy section is missing or unreadable keeps the rule on.
+- **Code:** `fleet.smartlead_pool(require_signature=)`, `instantly_setup.copy_needs_signature`, `instantly_setup --copy-doc PATH` (default `copy_doc.COPY_DOC`).
+- **Effect:** the 63 Google mailboxes past warm-up can join the pool; the 80 Microsoft mailboxes stay out until their warm-up completes (~2026-10-09).

@@ -950,6 +950,19 @@ def test_smartlead_pool_one_row_per_exclusion_reason():
           len(exclusions), len(accounts_raw) - 1)
 
 
+def test_smartlead_pool_signature_rule_follows_the_copy():
+    """2026-10-06 (Luka-delegated): with require_signature=False the mailbox
+    with no signature is admitted; every other rule still applies."""
+    accounts_raw = fx("wp13-accounts.json")
+    warmup = fx("wp13-warmup-stats.json")
+    accounts = _accounts_from_raw(accounts_raw, warmup)
+    pool, exclusions = smartlead_pool(accounts, warmup, require_signature=False)
+    check("no signature needed: the signature-less mailbox joins the pool",
+          pool, ["nosig@nairon-pm.com", "pool-ok@nairon-pm.com"])
+    check("no exclusion says no_signature",
+          [e for e in exclusions if e["reason"] == "pool:no_signature"], [])
+
+
 def test_reputation_ok_percent_word_and_unparseable():
     good = ("good", "excellent")
     check('"95%" is ok', reputation_ok("95%", good=good, min_percent=90.0), True)
@@ -1438,6 +1451,7 @@ TESTS = (
     test_load_config_passes_pool_and_schedule_through_verbatim,
     test_load_config_defaults_pool_and_schedule_to_empty_dicts,
     test_smartlead_pool_one_row_per_exclusion_reason,
+    test_smartlead_pool_signature_rule_follows_the_copy,
     test_reputation_ok_percent_word_and_unparseable,
     test_missing_or_errored_warmup_stats_never_admits_to_pool,
     # platform-specific pool admission + daily-limit ramp (adopted plan)
