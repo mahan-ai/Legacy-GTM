@@ -283,6 +283,12 @@ def render(routing: dict, attio, provider, ledger, *, now: datetime | None = Non
                 outcome = "unchanged"
                 flag = ("review:unchanged", f"{rid} kept {status_before}")
 
+        if unfilled and outcome != "approval_kept":
+            # A pick missing a variable (no listing researched yet, no opener
+            # stamped yet) is held, never put in front of Luka half-filled;
+            # dispatch would hold it push:missing_variable anyway (2026-10-06).
+            stop(rid, "review:missing_variable", f"{rid} {', '.join(unfilled)}")
+            continue
         if writes:
             try:
                 attio.merge(PEOPLE, rid, writes)

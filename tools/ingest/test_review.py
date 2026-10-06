@@ -245,13 +245,14 @@ def test_hook_only_render_never_touches_hook_status() -> None:
           [("people", "p5", {"review_email": HOOK_TEXT})])
 
 
-def test_unfilled_variable_is_flagged_and_left_visible() -> None:
-    result, _, led = _render([_mia()], _routing({"listing_name": "221 Lime St",
-                                                 "l3_first_name": "Dana"}))
-    check("the hole stays visible", "{{listing_days}} days" in result["renders"][0]["text"], True)
-    check("and is flagged",
-          [(f["reason"], f["detail"]) for f in _stage(led)["flags"]],
-          [("review:unfilled_variable", "p1 listing_days")])
+def test_unfilled_variable_is_held_not_written() -> None:
+    result, attio, led = _render([_mia()], _routing({"listing_name": "221 Lime St",
+                                                     "l3_first_name": "Dana"}), dry_run=False)
+    check("held review:missing_variable, naming the variable",
+          [(s["reason"], s["detail"]) for s in _stage(led)["stopped"]],
+          [("review:missing_variable", "p1 listing_days")])
+    check("nothing written, nothing rendered for Luka", (attio.merges, result["renders"]), ([], []))
+    check("balanced", led.balanced(), True)
 
 
 def test_failed_write_stops_and_counts_nothing() -> None:
@@ -414,7 +415,7 @@ def main() -> int:
         test_unchanged_render_keeps_the_status_and_a_changed_one_resets_it,
         test_an_approval_stands_while_it_is_sendable,
         test_hook_only_render_never_touches_hook_status,
-        test_unfilled_variable_is_flagged_and_left_visible,
+        test_unfilled_variable_is_held_not_written,
         test_failed_write_stops_and_counts_nothing,
         test_cli_run_persists_the_report,
         test_gate_outcomes,
