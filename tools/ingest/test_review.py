@@ -139,11 +139,11 @@ def test_render_apply_writes_send_vars_text_and_draft() -> None:
     people, routing = _six()
     result, attio, led = _render(people, routing, dry_run=False)
     check("apply: the listing pick gets send_vars, review_email and hook_status draft; "
-          "the hook pick gets review_email only",
+          "the hook pick's first render resets its older approval to draft",
           attio.merges,
           [("people", "p1", {"send_vars": json.dumps(send_vars(), sort_keys=True),
                              "review_email": SLOW_TEXT, "hook_status": "draft"}),
-           ("people", "p5", {"review_email": HOOK_TEXT})])
+           ("people", "p5", {"review_email": HOOK_TEXT, "hook_status": "draft"})])
     check("apply: written counted", result["written"], 2)
     check("send_vars carry the facts, the campaign row and the expiry",
           json.loads(attio.merges[0][2]["send_vars"]), send_vars())
@@ -228,16 +228,20 @@ def test_an_approval_stands_while_it_is_sendable() -> None:
 
 
 def test_hook_only_render_never_touches_hook_status() -> None:
-    """Finding 4 (2026-10-05 review): hook copy keeps today's rule. The
-    render writes the text for Luka to read and never resets an approved
-    hook."""
+    """Finding 4 (2026-10-05 review): hook copy keeps today's rule once
+    Luka has seen an email: the render writes the text for him to read and
+    never resets his approval. 2026-10-06: a FIRST render (no email shown
+    yet) does reset an older approval, which was given for a hook alone
+    (e.g. September, another lane), never for this email."""
     eve = _status(_person("p5", "Eve", "Ng", "eve@x.example", company="co-5",
                           hook="loved your episode"), status="approved")
     routing = {PERSON_CAMPAIGN_KEY: {"p5": "cid-hook"}, PERSON_VARS_KEY: {}}
     result, attio, led = _render([eve], routing, dry_run=False)
-    check("first render: review_email only", attio.merges,
-          [("people", "p5", {"review_email": HOOK_TEXT})])
-    check("status untouched", result["renders"][0]["status_after"], "approved")
+    check("first render of an old approval: review_email written, back to draft", attio.merges,
+          [("people", "p5", {"review_email": HOOK_TEXT, "hook_status": "draft"})])
+    check("flagged reset_to_draft", [f["reason"] for f in _stage(led)["flags"]],
+          ["review:reset_to_draft"])
+    _status(eve, status="approved")
 
     _status(eve, text="an older hook text")
     _, attio, led = _render([eve], routing, dry_run=False)

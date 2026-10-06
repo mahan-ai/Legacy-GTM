@@ -287,6 +287,14 @@ def render(routing: dict, attio, provider, ledger, *, now: datetime | None = Non
             if not writes:
                 outcome = "unchanged"
                 flag = ("review:unchanged", f"{rid} kept {status_before}")
+            elif not stored_text and status_before in decided:
+                # First render for this person: a verdict given before Luka
+                # ever saw an email (e.g. a September hook approved for
+                # another lane) does not cover this one (2026-10-06).
+                writes[dispatch.HOOK_STATUS] = dispatch.DRAFT
+                status_after = dispatch.DRAFT
+                outcome = "reset_to_draft"
+                flag = ("review:reset_to_draft", f"{rid} was {status_before}, first render")
 
         if unfilled and outcome != "approval_kept":
             # A pick missing a variable (no listing researched yet, no opener
