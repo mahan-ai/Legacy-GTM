@@ -125,6 +125,10 @@ REASONS = {
         # `companies.icp_status` starts with "Out" (Out - Commercial, Out -
         # HOA, Out - Not PM, ...): not a target account (2026-10-06).
         'accounts:out_of_icp',
+        # `companies.icp_status` is not exactly "In ICP" (blank,
+        # Unclassified, Borderline): never selected for a batch (Luka,
+        # 2026-10-06: "it must be in-icp only").
+        'accounts:not_in_icp',
     }),
     'fill': frozenset(),  # set from FILL_PRECEDENCE below, the one ordered list
     'route': frozenset({

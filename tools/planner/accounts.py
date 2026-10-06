@@ -249,6 +249,12 @@ def _gate(company: dict, view, rows) -> tuple[str | None, str]:
     # mobile-home and HOA firms in a batch).
     if icp.startswith('Out'):
         return 'accounts:out_of_icp', f'icp_status {icp}'
+    # Luka, 2026-10-06: "when doing the batches it must be in-icp only. so the
+    # premise should start with 25 qualified accounts per batch." Blank,
+    # Unclassified and Borderline are never selected; this stop comes before
+    # the ranking, so the batch fills with 25 In ICP accounts.
+    if icp != 'In ICP':
+        return 'accounts:not_in_icp', f"icp_status {icp or 'blank'}"
     if _people_found(company) == 0:
         return 'accounts:nobody_found', f"people_found_at {Attio.value(company, 'people_found_at')}"
     if view.state != 'Available':

@@ -543,3 +543,9 @@ Luka reproduced three gaps offline against `tools/linkedin/convex/send.ts` (arou
 
 - **Rule:** the planner stops any account whose `companies.icp_status` starts with "Out" (Out - Commercial, Out - HOA, Out - Not PM, Out - STR, Out - Size) as `accounts:out_of_icp`, the same way it stops Unreachable ones.
 - **Marked today from listing research** (batch 1, the 09-15 cohort): York Properties and DLC Management → Out - Commercial; Newport Pacific (mobile-home parks) and Carrfour Supportive Housing (subsidized waitlist) → Out - Not PM; The Building Group (HOA manager) → Out - HOA. Agreed with gtm-hub-5d so their C-suite never get the content email, which skips the Attio review. Reverse by setting `icp_status` back.
+
+### 2026-10-06 · Batches are In ICP only, 25 qualified accounts each (Luka, via gtm-hub-5d)
+
+- **Luka:** "when doing the batches it must be in-icp only. so the premise should start with 25 qualified accounts per batch." And: "icp also means not long term rental."
+- **Rule:** the planner selects only accounts whose `companies.icp_status` is exactly "In ICP". Blank, Unclassified, Borderline, Unreachable and every "Out - ..." are never selected (`accounts:not_in_icp` / `accounts:out_of_icp` / `accounts:unreachable`, before the ranking).
+- **Scope (Luka chose "next batch onward"):** the three e2e batches are not topped up; batch 4 onward starts from 25 In ICP accounts. gtm-hub-5d is classifying batch 1's blank-status accounts with picks and will name any picks to pull before dispatch.

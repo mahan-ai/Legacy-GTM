@@ -75,7 +75,7 @@ def _val(value):
 
 def _company(rid: str, domain: str | None, *, found_at: str | None = '2026-10-01',
              sub_niche: str = 'Third-party PM', size: str = '11-50',
-             people_found: int | None = None, icp_status: str | None = None) -> dict:
+             people_found: int | None = None, icp_status: str | None = 'In ICP') -> dict:
     values = {'name': _val(rid), 'niche': _opt('Property Management'),
               'employee_range': _opt(size), 'sub_niche': _opt(sub_niche)}
     if domain:
@@ -533,6 +533,19 @@ def test_pick_accounts_nobody_found_is_skipped() -> None:
     stage = _ledger('t').stage('accounts')
     picked, _ = pick_accounts(None, 25, today=TODAY, stage=stage,
                               universe=_grouped(companies, [], []), rows=live_rows())
+    # Only "In ICP" is ever selected: blank, Unclassified, Borderline stop.
+    companies = [_company('acct-blank', 'blank.example.com', found_at=None, icp_status=None),
+                 _company('acct-uncl', 'uncl.example.com', found_at=None, icp_status='Unclassified'),
+                 _company('acct-border', 'border.example.com', found_at=None, icp_status='Borderline'),
+                 _company('acct-ok', 'ok.example.com', found_at=None)]
+    stage2 = _ledger('t').stage('accounts')
+    picked2, _ = pick_accounts(None, 25, today=TODAY, stage=stage2,
+                               universe=_grouped(companies, [], []), rows=live_rows())
+    check('only In ICP is selected; everything else stops accounts:not_in_icp',
+          (sorted((s.id, s.reason, s.detail) for s in stage2._stopped), [p.record_id for p in picked2]),
+          ([('acct-blank', 'accounts:not_in_icp', 'icp_status blank'),
+            ('acct-border', 'accounts:not_in_icp', 'icp_status Borderline'),
+            ('acct-uncl', 'accounts:not_in_icp', 'icp_status Unclassified')], ['acct-ok']))
     check('icp_status Out - ... stops accounts:out_of_icp; In ICP is picked',
           ([(s.id, s.reason) for s in stage._stopped], [p.record_id for p in picked]),
           ([('acct-out', 'accounts:out_of_icp')], ['acct-in']))
