@@ -7,7 +7,7 @@ Owns nothing about intake, discover, identify, tier, write or judge itself —
 those are `test_spine.py` (Unit A) and `test_judgment.py` (Unit B), each
 exposing `main() -> int`; the listing researcher and facts file are
 `test_listings.py`, same contract. This module runs both, adds its own fixtures for
-the write tail (`stamp.py`, cases STA-1..5) and the acceptance comparison
+the write tail (`stamp.py`, cases STA-1..6) and the acceptance comparison
 (`acceptance.py`, cases ACC-1..4), and is the one command that decides
 whether the whole package is green.
 
@@ -171,6 +171,35 @@ def _run_stamp_fixtures() -> list[str]:
             failures.append('STA-5: snapshot overwrote an existing file')
         except stamp_mod.SnapshotError:
             pass
+
+    # STA-6: the CLI's dry run is a preview and never persists 'stamped'
+    # (2026-10-06: a dry stamp before --apply left the apply run nobody to
+    # write). Runs cmd_stamp against a temp run root and temp report dir.
+    import argparse
+    from . import __main__ as cli
+    from . import state as state_mod
+    from ..ingest import report as report_mod
+    with tempfile.TemporaryDirectory() as td6:
+        orig_root, orig_runs = state_mod._default_root, report_mod.RUNS_DIR
+        orig_key = os.environ.get('ATTIO_API_KEY')
+        state_mod._default_root = lambda: td6
+        report_mod.RUNS_DIR = td6
+        os.environ['ATTIO_API_KEY'] = 'test-key'
+        try:
+            run = state_mod.open_run('sta6', root=td6)
+            st = run.load()
+            st['people'] = {'p6': _judged_entry(email='p6@example.com')}
+            run.save(st)
+            cli.cmd_stamp(argparse.Namespace(run=run.run_id, apply=False, snapshot=None))
+            after = state_mod.find_run(run.run_id).load()['people']['p6'].get('status')
+            if after != 'judged':
+                failures.append(f'STA-6: dry-run stamp persisted status {after!r}, want judged')
+        finally:
+            state_mod._default_root, report_mod.RUNS_DIR = orig_root, orig_runs
+            if orig_key is None:
+                os.environ.pop('ATTIO_API_KEY', None)
+            else:
+                os.environ['ATTIO_API_KEY'] = orig_key
 
     return failures
 
@@ -411,7 +440,7 @@ def main() -> int:
             print(f'  - {f}')
     else:
         print('tools.research.test_research: all green '
-              '(test_spine, test_judgment, test_listings, STA-1..5, ACC-1..4)')
+              '(test_spine, test_judgment, test_listings, STA-1..6, ACC-1..4)')
     return exit_code
 
 

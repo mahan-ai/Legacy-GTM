@@ -355,7 +355,11 @@ def cmd_stamp(args) -> int:
     if args.snapshot:
         stamp_mod.snapshot(state, args.snapshot)
 
-    run.save(state)
+    # A dry run is a preview: it must not persist 'stamped', or the --apply
+    # run that follows finds nobody 'judged' and writes nothing to Attio
+    # (2026-10-06, run 2026-10-06-into-hooks: dry then apply stamped 0).
+    if args.apply:
+        run.save(state)
     ended = now_iso()
     _, report = write_report(
         tool='research', label=f'{run.label}-stamp', ledger=lg,
