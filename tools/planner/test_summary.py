@@ -554,6 +554,40 @@ def test_metrics() -> None:
            'row:2': ('Row A', 'Live', 25, 'L4')})
 
 
+def test_batch_tables() -> None:
+    """Luka, 2026-10-06: every summary ends with the listing groups and the
+    plan by campaign, in Campaigns-tab order."""
+    shares = sm.read_shares(FixtureSheet({CAMPAIGNS_RANGE: [
+        ['name', 'Status', 'Share %', 'target_level', 'channel', 'Smartlead id'],
+        ['sales/Leasing/L4/C-suite/11-250/slow-listing', 'Planning', '50', 'L4', 'Email', ''],
+        ['sales/Leasing/L4/C-suite/11-250/listing-named', 'Planning', '', 'L4', 'Email', ''],
+        ['content/Leasing/L4/C-suite/11-250/advice', 'Planning', '10', 'L4', 'Email', ''],
+        ['sales/Leasing/L3/Head/11-250/slow-listing', 'Planning', '90', 'L3', 'Email', ''],
+        ['old/a', 'Archieved', '', 'L4', 'Email', '']]}))
+    picks = [{'campaign_row': 2, 'account_id': 'a1'}, {'campaign_row': 3, 'account_id': 'a2'},
+             {'campaign_row': 3, 'account_id': 'a3'}, {'campaign_row': 5, 'account_id': 'a1'},
+             {'campaign_ids': [], 'account_id': 'a4'}]
+    people, accounts, rows = sm.plan_table([{'picks': picks}], shares)
+    check('plan table: tab order, sales split by version, zero rows kept, leftovers last',
+          (people, accounts, rows),
+          (5, 4, [('C-suite sales · with days', 1), ('C-suite sales · no days', 2),
+                  ('C-suite content', 0), ('L3 sales slow-listing', 1), ('No campaign', 1)]))
+    research = [{'report': {'by_category': {}, 'accounts': [
+        {'account_id': 'a1', 'category': 'with_days'}, {'account_id': 'a2', 'category': 'no_days'},
+        {'account_id': 'a3', 'category': 'none'}]}}, {'report': {'something': 1}}]
+    needed = [[{'account_id': 'a1', 'names': ['listing_name']},
+               {'account_id': 'a9', 'names': ['listing_name']}]]
+    check('listing groups: one count per account, not researched when a plan needed it',
+          sm.listing_groups(research, needed),
+          [('1 · Listing with days', 1), ('2 · Listing, no days', 1),
+           ('3 · No listing of their own (goes to content)', 1), ('Not researched', 1)])
+    text = sm._tables({'listing_groups': sm.listing_groups(research, needed),
+                       'plan_people': people, 'plan_accounts': accounts, 'plan_rows': rows})
+    check('render ends with both tables', (text[1], text[-3].split()[0] if len(text) > 3 else ''),
+          ('*Listing groups*', 'L3'))
+    check_in('plan line', '*Plan: 5 people across 4 accounts*', '\n'.join(text))
+
+
 def test_pick_shapes() -> None:
     """C3 writes `campaign_ids` (one-item list); older plans wrote a single
     `campaign_id`; a what-if pick on a Planning row carries the placeholder
@@ -950,7 +984,8 @@ def run_all() -> int:
     tests = [test_classify, test_full_dry_day, test_second_run, test_post_ok,
              test_post_not_in_channel, test_post_not_configured, test_no_post_never_calls_slack,
              test_sheet_error, test_applied_dispatch, test_empty_runs_dir, test_no_label_day,
-             test_no_label_empty, test_post_needs_label, test_metrics, test_pick_shapes,
+             test_no_label_empty, test_post_needs_label, test_metrics, test_batch_tables,
+             test_pick_shapes,
              test_t1_buckets, test_t1_summary, test_t1_report_and_rerun, test_t1_slack,
              test_t1_applied, test_t1_what_if_live, test_t1_empty]
     for t in tests:

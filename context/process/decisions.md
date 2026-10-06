@@ -523,3 +523,10 @@ Luka reproduced three gaps offline against `tools/linkedin/convex/send.ts` (arou
 
 - **Luka:** "whoever runs leasing" replaces "someone on your team". Step 3 of C-suite sales reads "Would you loop in whoever runs leasing, or is this one for you?" when the account has no named head of leasing or operations (15 of 19 C-suite sales picks in the 50-account preview).
 - **Code:** `tools/planner/models.py` `L3_FALLBACK_NAME`.
+
+### 2026-10-06 · Every batch report ends with two tables (Luka, via gtm-hub-5d)
+
+- **Luka:** "whenever we run the batches i want an update in tables like this at the end."
+- **Table 1, Group | Accounts:** 1 · Listing with days / 2 · Listing, no days / 3 · No listing of their own (goes to content), plus "Not researched" when a plan needed listing facts that no research answered.
+- **Table 2:** a bold line "Plan: N people across M accounts", then Campaign | People for every Live and Planning row in Campaigns-tab order (C-suite sales split with days / no days, then podcast, mentorship, content, L3, L2, L1), zero rows included.
+- **Where:** the daily Slack summary (`tools/planner/summary.py`, `listing_groups` / `plan_table`) and every batch report written in chat.

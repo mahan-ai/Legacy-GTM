@@ -335,6 +335,71 @@ def picks_by_campaign(picks_docs: list[dict], shares: dict) -> tuple[list[dict],
     return rows, still
 
 
+# Luka, 2026-10-06: "whenever we run the batches i want an update in tables
+# like this at the end." Every summary ends with these two tables.
+LISTING_GROUPS = (('with_days', '1 · Listing with days'),
+                  ('no_days', '2 · Listing, no days'),
+                  ('none', '3 · No listing of their own (goes to content)'))
+NOT_RESEARCHED = 'Not researched'
+_LEVEL_LABEL = {'L4': 'C-suite', 'L3': 'L3', 'L2': 'L2', 'L1': 'L1'}
+_SALES_VERSION = {'slow-listing': 'with days', 'listing-named': 'no days'}
+
+
+def listing_groups(research_docs: list, needed_docs: list) -> list[tuple[str, int]]:
+    """Accounts per listing category, from the day's `listings ingest`
+    reports (an account researched twice counts once, its latest category),
+    plus the accounts a plan said need listing facts that no research
+    answered."""
+    category: dict[str, str] = {}
+    for doc in research_docs:
+        rep = doc.get('report') if isinstance(doc, dict) else None
+        if not isinstance(rep, dict) or 'by_category' not in rep:
+            continue
+        for a in rep.get('accounts') or []:
+            if isinstance(a, dict) and a.get('account_id') and a.get('category'):
+                category[a['account_id']] = a['category']
+    needed = {e.get('account_id') for doc in needed_docs if isinstance(doc, list)
+              for e in doc if isinstance(e, dict) and e.get('account_id')}
+    counts = Counter(category.values())
+    rows = [(label, counts.get(key, 0)) for key, label in LISTING_GROUPS]
+    missing = len(needed - set(category))
+    if missing:
+        rows.append((NOT_RESEARCHED, missing))
+    return rows
+
+
+def campaign_label(name: str, level: str | None) -> str:
+    """'C-suite sales · with days', 'L3 sales slow-listing', 'L2 content'."""
+    tokens = [t for t in (name or '').split('/') if t]
+    approach, angle = (tokens[0], tokens[-1]) if tokens else ('', '')
+    who = _LEVEL_LABEL.get((level or '').upper(), level or '?')
+    if approach != 'sales':
+        return f'{who} {approach}'
+    if who == 'C-suite' and angle in _SALES_VERSION:
+        return f'C-suite sales · {_SALES_VERSION[angle]}'
+    return f'{who} sales {angle}'
+
+
+def plan_table(picks_docs: list[dict], shares: dict) -> tuple[int, int, list[tuple[str, int]]]:
+    """(people, accounts, [(campaign label, people)]) with every Live and
+    Planning row in Campaigns-tab order, zero rows included; picks on no
+    known row land on a last 'No campaign' line."""
+    picks = [p for doc in picks_docs for p in (doc.get('picks') or []) if isinstance(p, dict)]
+    by_key = Counter(_pick_key(p, shares) for p in picks)
+    rows, seen = [], set()
+    for key in sorted((k for k in shares if k.startswith('row:')), key=lambda k: int(k[4:])):
+        row = shares[key]
+        if row['name'] in seen:
+            continue
+        seen.add(row['name'])
+        rows.append((campaign_label(row['name'], row['level']), by_key.pop(row['name'], 0)))
+    leftover = sum(by_key.values())
+    if leftover:
+        rows.append(('No campaign', leftover))
+    accounts = len({p.get('account_id') for p in picks if p.get('account_id')})
+    return len(picks), accounts, rows
+
+
 def read_shares(client, provider: str | None = None) -> dict:
     """The Campaigns tab's `Share %` per Live/Planning row, indexed by name,
     by campaign id and by sheet row (`row:<n>`, a pick's `campaign_row`; a
@@ -468,7 +533,11 @@ def build_summary(date: str, label: str, inputs: list[Input], docs: dict, *,
             banked.update(banked_by_persona(rows, banks[batch])[0])
     bank_applied = any(d.get('applied') for d in banks.values())
 
-    picks_rows, still = picks_by_campaign([d for d in of('picks') if isinstance(d, dict)], shares)
+    picks_docs = [d for d in of('picks') if isinstance(d, dict)]
+    picks_rows, still = picks_by_campaign(picks_docs, shares)
+    needed_docs = [d for d in of('plan_artifact')
+                   if isinstance(d, list) and d and isinstance(d[0], dict) and 'names' in d[0]]
+    plan_people, plan_accounts, plan_rows = plan_table(picks_docs, shares)
     outcome_docs, contact_spend = _contact_sources(by_kind)
     emails: Counter = Counter()
     for d in outcome_docs:
@@ -508,6 +577,8 @@ def build_summary(date: str, label: str, inputs: list[Input], docs: dict, *,
         'unreadable': [s['id'] for s in stopped if s['reason'] == 'summary:unreadable'],
         'unknown': [s['id'] for s in stopped if s['reason'] == 'summary:unknown_kind'],
         'shares_error': shares_error,
+        'listing_groups': listing_groups(of('research'), needed_docs),
+        'plan_people': plan_people, 'plan_accounts': plan_accounts, 'plan_rows': plan_rows,
     }
 
 
@@ -568,7 +639,24 @@ def render(s: dict) -> str:
     if bad or unread or unknown:
         lines.append(f"Reports: {len(bad)} unbalanced: {', '.join(bad) or '-'}; "
                      f"{len(unread)} unreadable; {len(unknown)} unknown")
+    lines += _tables(s)
     return '\n'.join(lines)
+
+
+def _table(head: tuple[str, str], rows: list[tuple[str, int]]) -> list[str]:
+    width = max([len(head[0])] + [len(r[0]) for r in rows])
+    out = ['```', f'{head[0]:<{width}}  {head[1]}']
+    out += [f'{label:<{width}}  {n:>{len(head[1])}}' for label, n in rows]
+    return out + ['```']
+
+
+def _tables(s: dict) -> list[str]:
+    """The two tables every batch report ends with (Luka, 2026-10-06)."""
+    out = ['', '*Listing groups*']
+    out += _table(('Group', 'Accounts'), s.get('listing_groups') or [])
+    out += ['', f"*Plan: {s.get('plan_people', 0)} people across {s.get('plan_accounts', 0)} accounts*"]
+    out += _table(('Campaign', 'People'), s.get('plan_rows') or [])
+    return out
 
 
 # ------------------------------------------------------------------- run
