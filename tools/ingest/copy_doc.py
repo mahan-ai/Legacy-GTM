@@ -66,9 +66,19 @@ VAR_RENAMES: dict[str, str] = {
 # side (or, post-migration, on the mailbox). Dropped, never replaced.
 SIGNATURE_TOKENS: frozenset[str] = frozenset({"accountSignature"})
 
+# The per-pick send variables (research-driven allocation, 2026-10-05): the
+# planner's WALK_FACT_NAMES, written to the person's `send_vars` by the
+# review render and expanded into the lead's custom variables at dispatch.
+# test_copy_doc pins this to tools.planner.models.WALK_FACT_NAMES and
+# tools.ingest.dispatch.PICK_VARS, so a new send variable is added once there
+# and the test names every place that must agree.
+PICK_VAR_TOKENS: tuple[str, ...] = ("listing_category", "listing_name", "listing_days",
+                                    "l3_first_name")
+
 # Tokens a pushed lead actually carries once (a) has run.
 KNOWN_TOKENS: frozenset[str] = frozenset({
     "first_name", "last_name", "company_name", "email", "location", "outreach_hook",
+    *PICK_VAR_TOKENS,
 })
 
 # (c) — no Attio attribute can fill these. Carried across unchanged.

@@ -1139,6 +1139,20 @@ def test_copy_pending_constant_is_the_literal_string():
 
 # ---------------------------------------------------------------- run all
 
+
+def test_pick_var_tokens_match_planner_and_dispatch():
+    """One send-variable list, three readers: the copy parser must know every
+    per-pick variable the planner writes and dispatch sends, or a campaign
+    using one stops copy:unmapped_variable at reconcile."""
+    from tools.ingest import dispatch
+    from tools.planner import models
+    check("copy_doc.PICK_VAR_TOKENS == planner WALK_FACT_NAMES",
+          tuple(cd.PICK_VAR_TOKENS), tuple(models.WALK_FACT_NAMES))
+    check("copy_doc.PICK_VAR_TOKENS == dispatch.PICK_VARS",
+          tuple(cd.PICK_VAR_TOKENS), tuple(dispatch.PICK_VARS))
+    check("every send variable is a known token",
+          set(cd.PICK_VAR_TOKENS) <= cd.KNOWN_TOKENS, True)
+
 TESTS = (
     test_rename_variables_basic,
     test_rename_variables_tolerates_inner_whitespace,
@@ -1240,6 +1254,7 @@ TESTS = (
     test_dataclasses_are_frozen,
     test_var_re_matches_the_documented_shape,
     test_copy_pending_constant_is_the_literal_string,
+    test_pick_var_tokens_match_planner_and_dispatch,
 )
 
 
