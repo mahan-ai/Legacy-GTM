@@ -315,7 +315,12 @@ FLAGS: dict[str, frozenset[str]] = {
         'stamp:binned_stale',     # not binned: Attio's name changed after the finder read it
     }),
     'dispatch': frozenset(),
-    'route': frozenset(),
+    'route': frozenset({
+        # A pinned person's live segment key no longer matches the planner's
+        # (an attribute changed after planning); routed by the pinned
+        # campaign through a segment entry that carries it. detail = old -> new.
+        'route:segment_rekeyed',
+    }),
     'preflight': frozenset({
         'preflight:icp_flag',
         'preflight:verification_age_unknown',

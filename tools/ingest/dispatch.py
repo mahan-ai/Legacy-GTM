@@ -1785,11 +1785,23 @@ class Dispatcher:
             say(f"{report['not_in_batch']} queue entr(ies) left for a later batch")
 
         segments: dict[str, Segment] = {}
+        rekeyed: list[tuple[str, str]] = []
         for q in queued:
             ch = person_channels.get(q.record_id, "Email")
             if not in_batch(q) or not _reachable(q.person, ch):
                 continue
             key, facts = segment_key(q.person, q.company)
+            pinned = person_campaigns.get(q.record_id)
+            if key not in plan and pinned:
+                # The planner pinned this person to exactly one campaign (C3),
+                # but an attribute in the segment key (e.g. outreach_track)
+                # changed after the plan was written: route them by their
+                # pinned campaign through a segment entry that carries it,
+                # never leave them unrouted (2026-10-06, e2e run).
+                alt = next((k for k, e in plan.items() if pinned in e["campaigns"]), None)
+                if alt is not None:
+                    rekeyed.append((q.record_id, f"{key} -> {alt}"))
+                    key = alt
             segments.setdefault(key, Segment(key=key, facts=facts)).people.append(q)
 
         # Stage 2, `route`: everyone who passed `dispatch` arrives here —
@@ -1797,6 +1809,8 @@ class Dispatcher:
         # a dead segment stops under the same code together.
         _ledger_safe(route_stage.arrive,
                     [q.record_id for seg in segments.values() for q in seg.people])
+        for rid, detail in rekeyed:
+            _ledger_safe(route_stage.flag, rid, "route:segment_rekeyed", detail)
 
         # Only the people a live campaign, on THEIR OWN channel, can
         # actually receive are looked at from here on: history and

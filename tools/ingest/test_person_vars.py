@@ -276,6 +276,24 @@ def test_execute_pushes_send_vars_and_holds_the_rest() -> None:
     check("b0 was never pushed", "b0@x.example" in inst.payloads, False)
 
 
+def test_pinned_person_routes_after_segment_drift() -> None:
+    """2026-10-06 e2e: an attribute in the segment key (outreach_track) was
+    edited after the plan was written. A person pinned by person_campaign is
+    routed by that campaign through the segment entry that carries it,
+    flagged route:segment_rekeyed, never left route:unrouted_segment."""
+    people, companies = _people(1, sv=send_vars())
+    routing = _routing(people, companies)
+    people[0]["values"]["outreach_track"] = [{"option": {"title": "Direct Sale"}}]
+    drifted = segment_key(people[0], companies[0])[0]
+    check("the edit really moved the segment key", drifted in routing, False)
+    report, attio, inst = _run(people, companies, routing)
+    route = next(s for s in report["ledger"] if s["name"] == "route")
+    check("routed, not unrouted", (route["passed"], _stops(route)), (1, {}))
+    check("flagged segment_rekeyed", [f["reason"] for f in route["flags"]],
+          ["route:segment_rekeyed"])
+    check("pushed into the pinned campaign", inst.payloads["p0@x.example"][0], "cid-slow")
+
+
 def test_routing_person_vars_never_ride_the_send() -> None:
     """Finding 1 (2026-10-05 review): the send uses the approved
     `send_vars`, never the routing file's newer facts, so a render that
@@ -347,7 +365,8 @@ def main() -> int:
         test_routing_keys_are_reserved_and_read,
         test_fact_expired_boundaries,
         test_execute_pushes_send_vars_and_holds_the_rest,
-        test_routing_person_vars_never_ride_the_send,
+        test_pinned_person_routes_after_segment_drift,
+    test_routing_person_vars_never_ride_the_send,
         test_expired_send_vars_hold_before_any_write,
         test_send_vars_for_another_campaign_hold,
         test_routing_without_the_keys_behaves_as_today,
