@@ -1,0 +1,274 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-10-06-into-review-dry",
+ "label": "into-review-dry",
+ "started": "2026-10-06T07:37:41Z",
+ "ended": "2026-10-06T07:37:48Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "review",
+   "arrived": 29,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "49125787-c644-45a8-a17e-d68ad2448726",
+     "reason": "review:no_campaign_copy",
+     "detail": "whatif-row-4: campaign read failed: smartlead GET https://server.smartlead.ai/api/v1/campaigns/whatif-row-4?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad R"
+    },
+    {
+     "id": "58722c68-e803-462d-b5bb-ef83c2b1d554",
+     "reason": "review:no_campaign_copy",
+     "detail": "whatif-row-5: campaign read failed: smartlead GET https://server.smartlead.ai/api/v1/campaigns/whatif-row-5?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad R"
+    },
+    {
+     "id": "9c01a8b8-437d-49a6-95ec-8dfc37948345",
+     "reason": "review:no_campaign_copy",
+     "detail": "whatif-row-6: campaign read failed: smartlead GET https://server.smartlead.ai/api/v1/campaigns/whatif-row-6?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad R"
+    },
+    {
+     "id": "3ad3f83b-cb92-407f-b1e3-484d2e403058",
+     "reason": "review:no_campaign_copy",
+     "detail": "whatif-row-9: campaign read failed: smartlead GET https://server.smartlead.ai/api/v1/campaigns/whatif-row-9?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad R"
+    },
+    {
+     "id": "e493f7b0-453a-48be-b64e-41393f928511",
+     "reason": "review:no_campaign_copy",
+     "detail": "whatif-row-10: campaign read failed: smartlead GET https://server.smartlead.ai/api/v1/campaigns/whatif-row-10?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad"
+    },
+    {
+     "id": "be63ef73-0c1f-4178-b295-9bc1848e4c48",
+     "reason": "review:no_campaign_copy",
+     "detail": "whatif-row-11: campaign read failed: smartlead GET https://server.smartlead.ai/api/v1/campaigns/whatif-row-11?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad"
+    },
+    {
+     "id": "d7d2c795-dcb1-4f8a-bf33-af10378e0644",
+     "reason": "review:no_campaign_copy",
+     "detail": "whatif-row-12: campaign read failed: smartlead GET https://server.smartlead.ai/api/v1/campaigns/whatif-row-12?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad"
+    },
+    {
+     "id": "f2ad1014-0bfe-42a4-9649-a3de7bec2018",
+     "reason": "review:no_campaign_copy",
+     "detail": "whatif-row-11: campaign read failed: smartlead GET https://server.smartlead.ai/api/v1/campaigns/whatif-row-11?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad"
+    },
+    {
+     "id": "6bbc58b1-459d-40af-b7f9-08468bcc313a",
+     "reason": "review:no_campaign_copy",
+     "detail": "whatif-row-11: campaign read failed: smartlead GET https://server.smartlead.ai/api/v1/campaigns/whatif-row-11?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad"
+    },
+    {
+     "id": "970ea800-b280-44f7-8a0f-60cb11552be5",
+     "reason": "review:no_campaign_copy",
+     "detail": "whatif-row-4: campaign read failed: smartlead GET https://server.smartlead.ai/api/v1/campaigns/whatif-row-4?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad R"
+    },
+    {
+     "id": "14672f22-3744-474d-8984-bbef9bb38142",
+     "reason": "review:no_campaign_copy",
+     "detail": "whatif-row-11: campaign read failed: smartlead GET https://server.smartlead.ai/api/v1/campaigns/whatif-row-11?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad"
+    },
+    {
+     "id": "5e534d9e-723e-4c7c-bbd9-660e47f7e1fd",
+     "reason": "review:no_campaign_copy",
+     "detail": "whatif-row-12: campaign read failed: smartlead GET https://server.smartlead.ai/api/v1/campaigns/whatif-row-12?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad"
+    },
+    {
+     "id": "008cce61-ce43-470e-a4a8-b7a1c74a1d20",
+     "reason": "review:no_campaign_copy",
+     "detail": "whatif-row-5: campaign read failed: smartlead GET https://server.smartlead.ai/api/v1/campaigns/whatif-row-5?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad R"
+    },
+    {
+     "id": "a78d11c4-e045-4db1-807e-6f30cdec5548",
+     "reason": "review:no_campaign_copy",
+     "detail": "whatif-row-11: campaign read failed: smartlead GET https://server.smartlead.ai/api/v1/campaigns/whatif-row-11?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad"
+    },
+    {
+     "id": "16e989bf-c3af-4a8d-b92c-0d8b8854813b",
+     "reason": "review:no_campaign_copy",
+     "detail": "whatif-row-11: campaign read failed: smartlead GET https://server.smartlead.ai/api/v1/campaigns/whatif-row-11?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad"
+    },
+    {
+     "id": "a21358cf-9a0a-4bde-90fc-d28dd912048e",
+     "reason": "review:no_campaign_copy",
+     "detail": "whatif-row-4: campaign read failed: smartlead GET https://server.smartlead.ai/api/v1/campaigns/whatif-row-4?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad R"
+    },
+    {
+     "id": "c7e0f008-258e-4e96-9e9a-229d39db9e4c",
+     "reason": "review:no_campaign_copy",
+     "detail": "whatif-row-5: campaign read failed: smartlead GET https://server.smartlead.ai/api/v1/campaigns/whatif-row-5?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad R"
+    },
+    {
+     "id": "33fe3b0a-90ba-4802-9bf8-d75f1a708931",
+     "reason": "review:no_campaign_copy",
+     "detail": "whatif-row-7: campaign read failed: smartlead GET https://server.smartlead.ai/api/v1/campaigns/whatif-row-7?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad R"
+    },
+    {
+     "id": "cd48d4f7-d5a8-4d7c-a64d-e298b8378d9a",
+     "reason": "review:no_campaign_copy",
+     "detail": "whatif-row-12: campaign read failed: smartlead GET https://server.smartlead.ai/api/v1/campaigns/whatif-row-12?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad"
+    },
+    {
+     "id": "d7df7075-ecb7-46de-8f53-d5f42707833f",
+     "reason": "review:no_campaign_copy",
+     "detail": "whatif-row-6: campaign read failed: smartlead GET https://server.smartlead.ai/api/v1/campaigns/whatif-row-6?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad R"
+    },
+    {
+     "id": "9f796948-14ab-403d-af3a-3a7a4f9a521f",
+     "reason": "review:no_campaign_copy",
+     "detail": "whatif-row-7: campaign read failed: smartlead GET https://server.smartlead.ai/api/v1/campaigns/whatif-row-7?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad R"
+    },
+    {
+     "id": "3cb83bdb-6a7d-43b0-9f35-2bf8a58fe4d5",
+     "reason": "review:no_campaign_copy",
+     "detail": "whatif-row-6: campaign read failed: smartlead GET https://server.smartlead.ai/api/v1/campaigns/whatif-row-6?api_key=*** -> 400: {\"statusCode\":400,\"error\":\"Bad R"
+    }
+   ],
+   "flags": [
+    {
+     "id": "7de4c076-ca87-4e4f-b732-e0b032d9e528",
+     "reason": "review:unfilled_variable",
+     "detail": "7de4c076-ca87-4e4f-b732-e0b032d9e528 listing_name, listing_name, listing_days"
+    },
+    {
+     "id": "744bad53-b060-441b-9179-fb18e1848bd9",
+     "reason": "review:unfilled_variable",
+     "detail": "744bad53-b060-441b-9179-fb18e1848bd9 listing_name, listing_name, listing_days"
+    }
+   ],
+   "seconds": 7.598
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 7.598,
+  "by_stage": {
+   "review": 7.598
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "review": {
+   "picks": 29,
+   "rendered": 7,
+   "would_write": 7,
+   "unchanged": 0,
+   "approval_kept": 0,
+   "reset_to_draft": 0,
+   "by_reason": {
+    "review:no_campaign_copy": 22
+   },
+   "renders": [
+    {
+     "record_id": "470fe3a8-000d-4771-9665-0a48e61a0c7a",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": null,
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "3412 E 147th St",
+      "listing_days": "144",
+      "l3_first_name": "whoever runs leasing",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-07"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: 3412 E 147th St days on market\n\nHi Keith,\n\n3412 E 147th St has been on the market 144 days. Do your owners start getting nervous after 30 days?\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours by answering every call the moment it rang.\n\nFor 30 days, on the house, we'll set up the same thing on your listings. Every call and inquiry gets answered right away and followed up as many as 12 times until a tour is booked.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 3412 E 147th St days on market\n\nHi Keith,\n\n3412 E 147th St has been on the market 144 days. Do your owners start getting nervous after 30 days?\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours by answering every call the moment it rang.\n\nFor 30 days, on the house, we'll set up an ai voice agent on your listings. Every call and inquiry gets answered right away and followed up as many as 12 times until a tour is booked.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant C\nSubject: 3412 E 147th St days on market\n\nHi Keith,\n\n3412 E 147th St has been on the market 144 days.\n\nClose to half of rental inquiries come in after the office closes. By Monday, the renter has moved on.\n\nHow many of the calls on that listing came in after 6pm?\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked. It's free and we do the setup.\n\nWant to try it on 3412 E 147th St?\n\nBest,\nLuka\n\nVariant D\nSubject: 3412 E 147th St days on market\n\nHi Keith,\n\n3412 E 147th St has been on the market 144 days.\n\nClose to half of rental inquiries come in after the office closes. By Monday, the renter has moved on.\n\nHow many of the calls on that listing came in after 6pm?\n\nWe're building case studies, so for 30 days our ai voice agent will answer every call and inquiry on your listings and book the tour. It's free and we do the setup.\n\nWant to try it on 3412 E 147th St?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "7852fa48-6763-45dd-aa37-4f9e3300d9a7",
+     "campaign_id": "4086417",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/listing-named",
+     "status_before": null,
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "the 1-bed at Roscoe Villa Apartments",
+      "l3_first_name": "whoever runs leasing",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/listing-named",
+      "_expires_at": "2026-10-07"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/listing-named\n\nVariant A\nSubject: the 1-bed at Roscoe Villa Apartments\n\nHi Mary,\n\nthe 1-bed at Roscoe Villa Apartments is still on the market.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours by answering every call the moment it rang.\n\nFor 30 days, on the house, we'll set up the same thing on your listings. Every call and inquiry gets answered right away and followed up as many as 12 times until a tour is booked.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: the 1-bed at Roscoe Villa Apartments\n\nHi Mary,\n\nthe 1-bed at Roscoe Villa Apartments is still on the market.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours by answering every call the moment it rang.\n\nFor 30 days, on the house, we'll set up an ai voice agent on your listings. Every call and inquiry gets answered right away and followed up as many as 12 times until a tour is booked.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant C\nSubject: the 1-bed at Roscoe Villa Apartments\n\nHi Mary,\n\nthe 1-bed at Roscoe Villa Apartments is still on the market.\n\nClose to half of rental inquiries come in after the office closes. By Monday, the renter has moved on.\n\nHow many of the calls on that listing came in after 6pm?\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked. It's free and we do the setup.\n\nWant to try it on the 1-bed at Roscoe Villa Apartments?\n\nBest,\nLuka\n\nVariant D\nSubject: the 1-bed at Roscoe Villa Apartments\n\nHi Mary,\n\nthe 1-bed at Roscoe Villa Apartments is still on the market.\n\nClose to half of rental inquiries come in after the office closes. By Monday, the renter has moved on.\n\nHow many of the calls on that listing came in after 6pm?\n\nWe're building case studies, so for 30 days our ai voice agent will answer every call and inquiry on your listings and book the tour. It's free and we do the setup.\n\nWant to try it on the 1-bed at Roscoe Villa Apartments?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "7de4c076-ca87-4e4f-b732-e0b032d9e528",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": null,
+     "status_after": "draft",
+     "send_vars": {
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing"
+     },
+     "unfilled": [
+      "listing_name",
+      "listing_name",
+      "listing_days"
+     ],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: {{listing_name}} days on market\n\nHi Nesterine,\n\n{{listing_name}} has been on the market {{listing_days}} days. Do your owners start getting nervous after 30 days?\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours by answering every call the moment it rang.\n\nFor 30 days, on the house, we'll set up the same thing on your listings. Every call and inquiry gets answered right away and followed up as many as 12 times until a tour is booked.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: {{listing_name}} days on market\n\nHi Nesterine,\n\n{{listing_name}} has been on the market {{listing_days}} days. Do your owners start getting nervous after 30 days?\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours by answering every call the moment it rang.\n\nFor 30 days, on the house, we'll set up an ai voice agent on your listings. Every call and inquiry gets answered right away and followed up as many as 12 times until a tour is booked.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant C\nSubject: {{listing_name}} days on market\n\nHi Nesterine,\n\n{{listing_name}} has been on the market {{listing_days}} days.\n\nClose to half of rental inquiries come in after the office closes. By Monday, the renter has moved on.\n\nHow many of the calls on that listing came in after 6pm?\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked. It's free and we do the setup.\n\nWant to try it on {{listing_name}}?\n\nBest,\nLuka\n\nVariant D\nSubject: {{listing_name}} days on market\n\nHi Nesterine,\n\n{{listing_name}} has been on the market {{listing_days}} days.\n\nClose to half of rental inquiries come in after the office closes. By Monday, the renter has moved on.\n\nHow many of the calls on that listing came in after 6pm?\n\nWe're building case studies, so for 30 days our ai voice agent will answer every call and inquiry on your listings and book the tour. It's free and we do the setup.\n\nWant to try it on {{listing_name}}?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "d6e99697-e8bf-4a73-9ce7-dc37ef556b5e",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": null,
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "1348 Eagle Ray St",
+      "listing_days": "87",
+      "l3_first_name": "Cindy",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-07"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: 1348 Eagle Ray St days on market\n\nHi Jan,\n\n1348 Eagle Ray St has been on the market 87 days. Do your owners start getting nervous after 30 days?\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours by answering every call the moment it rang.\n\nFor 30 days, on the house, we'll set up the same thing on your listings. Every call and inquiry gets answered right away and followed up as many as 12 times until a tour is booked.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 1348 Eagle Ray St days on market\n\nHi Jan,\n\n1348 Eagle Ray St has been on the market 87 days. Do your owners start getting nervous after 30 days?\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours by answering every call the moment it rang.\n\nFor 30 days, on the house, we'll set up an ai voice agent on your listings. Every call and inquiry gets answered right away and followed up as many as 12 times until a tour is booked.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant C\nSubject: 1348 Eagle Ray St days on market\n\nHi Jan,\n\n1348 Eagle Ray St has been on the market 87 days.\n\nClose to half of rental inquiries come in after the office closes. By Monday, the renter has moved on.\n\nHow many of the calls on that listing came in after 6pm?\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked. It's free and we do the setup.\n\nWant to try it on 1348 Eagle Ray St?\n\nBest,\nLuka\n\nVariant D\nSubject: 1348 Eagle Ray St days on market\n\nHi Jan,\n\n1348 Eagle Ray St has been on the market 87 days.\n\nClose to half of rental inquiries come in after the office closes. By Monday, the renter has moved on.\n\nHow many of the calls on that listing came in after 6pm?\n\nWe're building case studies, so for 30 days our ai voice agent will answer every call and inquiry on your listings and book the tour. It's free and we do the setup.\n\nWant to try it on 1348 Eagle Ray St?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "744bad53-b060-441b-9179-fb18e1848bd9",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": null,
+     "status_after": "draft",
+     "send_vars": {
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing"
+     },
+     "unfilled": [
+      "listing_name",
+      "listing_name",
+      "listing_days"
+     ],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: {{listing_name}} days on market\n\nHi Chad,\n\n{{listing_name}} has been on the market {{listing_days}} days. Do your owners start getting nervous after 30 days?\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours by answering every call the moment it rang.\n\nFor 30 days, on the house, we'll set up the same thing on your listings. Every call and inquiry gets answered right away and followed up as many as 12 times until a tour is booked.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: {{listing_name}} days on market\n\nHi Chad,\n\n{{listing_name}} has been on the market {{listing_days}} days. Do your owners start getting nervous after 30 days?\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours by answering every call the moment it rang.\n\nFor 30 days, on the house, we'll set up an ai voice agent on your listings. Every call and inquiry gets answered right away and followed up as many as 12 times until a tour is booked.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant C\nSubject: {{listing_name}} days on market\n\nHi Chad,\n\n{{listing_name}} has been on the market {{listing_days}} days.\n\nClose to half of rental inquiries come in after the office closes. By Monday, the renter has moved on.\n\nHow many of the calls on that listing came in after 6pm?\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked. It's free and we do the setup.\n\nWant to try it on {{listing_name}}?\n\nBest,\nLuka\n\nVariant D\nSubject: {{listing_name}} days on market\n\nHi Chad,\n\n{{listing_name}} has been on the market {{listing_days}} days.\n\nClose to half of rental inquiries come in after the office closes. By Monday, the renter has moved on.\n\nHow many of the calls on that listing came in after 6pm?\n\nWe're building case studies, so for 30 days our ai voice agent will answer every call and inquiry on your listings and book the tour. It's free and we do the setup.\n\nWant to try it on {{listing_name}}?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "3209e723-9aa5-4c13-b0fb-754f4d29c816",
+     "campaign_id": "4086417",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/listing-named",
+     "status_before": null,
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "5500 Newcastle Ave",
+      "l3_first_name": "whoever runs leasing",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/listing-named",
+      "_expires_at": "2026-10-07"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/listing-named\n\nVariant A\nSubject: 5500 Newcastle Ave\n\nHi Bruce,\n\n5500 Newcastle Ave is still on the market.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours by answering every call the moment it rang.\n\nFor 30 days, on the house, we'll set up the same thing on your listings. Every call and inquiry gets answered right away and followed up as many as 12 times until a tour is booked.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 5500 Newcastle Ave\n\nHi Bruce,\n\n5500 Newcastle Ave is still on the market.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours by answering every call the moment it rang.\n\nFor 30 days, on the house, we'll set up an ai voice agent on your listings. Every call and inquiry gets answered right away and followed up as many as 12 times until a tour is booked.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant C\nSubject: 5500 Newcastle Ave\n\nHi Bruce,\n\n5500 Newcastle Ave is still on the market.\n\nClose to half of rental inquiries come in after the office closes. By Monday, the renter has moved on.\n\nHow many of the calls on that listing came in after 6pm?\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked. It's free and we do the setup.\n\nWant to try it on 5500 Newcastle Ave?\n\nBest,\nLuka\n\nVariant D\nSubject: 5500 Newcastle Ave\n\nHi Bruce,\n\n5500 Newcastle Ave is still on the market.\n\nClose to half of rental inquiries come in after the office closes. By Monday, the renter has moved on.\n\nHow many of the calls on that listing came in after 6pm?\n\nWe're building case studies, so for 30 days our ai voice agent will answer every call and inquiry on your listings and book the tour. It's free and we do the setup.\n\nWant to try it on 5500 Newcastle Ave?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "78370396-3e9e-4f4a-8984-f59dbd657c92",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": null,
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "3333 El Encanto Court, Unit 35",
+      "listing_days": "161",
+      "l3_first_name": "Joe",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-07"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: 3333 El Encanto Court, Unit 35 days on market\n\nHi Gail,\n\n3333 El Encanto Court, Unit 35 has been on the market 161 days. Do your owners start getting nervous after 30 days?\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours by answering every call the moment it rang.\n\nFor 30 days, on the house, we'll set up the same thing on your listings. Every call and inquiry gets answered right away and followed up as many as 12 times until a tour is booked.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 3333 El Encanto Court, Unit 35 days on market\n\nHi Gail,\n\n3333 El Encanto Court, Unit 35 has been on the market 161 days. Do your owners start getting nervous after 30 days?\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours by answering every call the moment it rang.\n\nFor 30 days, on the house, we'll set up an ai voice agent on your listings. Every call and inquiry gets answered right away and followed up as many as 12 times until a tour is booked.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant C\nSubject: 3333 El Encanto Court, Unit 35 days on market\n\nHi Gail,\n\n3333 El Encanto Court, Unit 35 has been on the market 161 days.\n\nClose to half of rental inquiries come in after the office closes. By Monday, the renter has moved on.\n\nHow many of the calls on that listing came in after 6pm?\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked. It's free and we do the setup.\n\nWant to try it on 3333 El Encanto Court, Unit 35?\n\nBest,\nLuka\n\nVariant D\nSubject: 3333 El Encanto Court, Unit 35 days on market\n\nHi Gail,\n\n3333 El Encanto Court, Unit 35 has been on the market 161 days.\n\nClose to half of rental inquiries come in after the office closes. By Monday, the renter has moved on.\n\nHow many of the calls on that listing came in after 6pm?\n\nWe're building case studies, so for 30 days our ai voice agent will answer every call and inquiry on your listings and book the tour. It's free and we do the setup.\n\nWant to try it on 3333 El Encanto Court, Unit 35?\n\nBest,\nLuka"
+    }
+   ]
+  }
+ }
+}

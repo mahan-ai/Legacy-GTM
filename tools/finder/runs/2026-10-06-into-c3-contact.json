@@ -1,0 +1,509 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-06-into-c3-contact",
+ "label": "into-c3-contact",
+ "started": "2026-10-06T07:32:55Z",
+ "ended": "2026-10-06T07:35:22Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 8,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "29ae6e5e-3590-455a-aad6-8f607e7605c2",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "08a31d39-b07e-462a-b4f4-2694bf645748",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "4d14c75d-6745-439e-941b-068d8a480ab1",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "a4cff682-9c82-4997-9ef4-4dc784411076",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "a78d11c4-e045-4db1-807e-6f30cdec5548",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "b8de38bc-05f6-45de-b73f-a5ed58170322",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "3cb83bdb-6a7d-43b0-9f35-2bf8a58fe4d5",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "ae00f675-a21e-498a-bfc5-c7dcbef61e67",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 6.349
+  },
+  {
+   "name": "finders",
+   "arrived": 8,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "29ae6e5e-3590-455a-aad6-8f607e7605c2",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "08a31d39-b07e-462a-b4f4-2694bf645748",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "4d14c75d-6745-439e-941b-068d8a480ab1",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "a4cff682-9c82-4997-9ef4-4dc784411076",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "b8de38bc-05f6-45de-b73f-a5ed58170322",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "ae00f675-a21e-498a-bfc5-c7dcbef61e67",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "29ae6e5e-3590-455a-aad6-8f607e7605c2",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    },
+    {
+     "id": "08a31d39-b07e-462a-b4f4-2694bf645748",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    },
+    {
+     "id": "4d14c75d-6745-439e-941b-068d8a480ab1",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    },
+    {
+     "id": "a4cff682-9c82-4997-9ef4-4dc784411076",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    },
+    {
+     "id": "b8de38bc-05f6-45de-b73f-a5ed58170322",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    },
+    {
+     "id": "ae00f675-a21e-498a-bfc5-c7dcbef61e67",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    }
+   ],
+   "seconds": 105.651
+  },
+  {
+   "name": "verify",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 6.39
+  },
+  {
+   "name": "outcome",
+   "arrived": 8,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "29ae6e5e-3590-455a-aad6-8f607e7605c2",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "ae00f675-a21e-498a-bfc5-c7dcbef61e67",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "08a31d39-b07e-462a-b4f4-2694bf645748",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "4d14c75d-6745-439e-941b-068d8a480ab1",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "a4cff682-9c82-4997-9ef4-4dc784411076",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "b8de38bc-05f6-45de-b73f-a5ed58170322",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 2.953
+  },
+  {
+   "name": "write",
+   "arrived": 8,
+   "passed": 8,
+   "stopped": [],
+   "flags": [],
+   "seconds": 3.662
+  },
+  {
+   "name": "queue",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.683
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0333,
+  "by_kind": {
+   "verify": 0.0001,
+   "findymail_find": 0.0332,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.0
+  },
+  "found": 2,
+  "usd_per_found": 0.0167
+ },
+ "timings": {
+  "total_seconds": 140.688,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 6.349,
+   "finders": 105.651,
+   "verify": 6.39,
+   "outcome": 2.953,
+   "write": 3.662,
+   "queue": 15.683
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-05-into-r2-contact.json",
+  "today": "2026-10-06",
+  "rows": [
+   {
+    "record_id": "29ae6e5e-3590-455a-aad6-8f607e7605c2",
+    "account_id": "d70b1fcc-2a02-4236-9e26-ed337bb3b58b",
+    "domain": "chesapeakepropertymanagement.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "whatif-row-6"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": {
+     "contact_checked_at": "2026-10-06"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "ae00f675-a21e-498a-bfc5-c7dcbef61e67",
+    "account_id": "91c0a3a3-8be5-453a-b114-c5c06ecd4da5",
+    "domain": "texasbmg.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.002,
+    "writes": {
+     "contact_checked_at": "2026-10-06"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "08a31d39-b07e-462a-b4f4-2694bf645748",
+    "account_id": "9fac1f9e-613a-4486-8189-1dbefcb5dfcd",
+    "domain": "vivolivingcharlottenc.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "whatif-row-11"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": {
+     "contact_checked_at": "2026-10-06"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "4d14c75d-6745-439e-941b-068d8a480ab1",
+    "account_id": "b490bda9-9e75-48da-ad3b-5f421747ef8b",
+    "domain": "oakleafmgmt.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "whatif-row-11"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": {
+     "contact_checked_at": "2026-10-06"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "a4cff682-9c82-4997-9ef4-4dc784411076",
+    "account_id": "d8025bfc-49f5-44f4-ac00-7788b002f9af",
+    "domain": "raleighproperty.management",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "whatif-row-11"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": {
+     "contact_checked_at": "2026-10-06"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "a78d11c4-e045-4db1-807e-6f30cdec5548",
+    "account_id": "34a5ed4a-4bc7-473c-81ca-fb3eac60545e",
+    "domain": "myapartmenthome.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "whatif-row-12"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "scrane@myapartmenthome.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0186,
+    "writes": {
+     "email_addresses": [
+      "scrane@myapartmenthome.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-06"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "b8de38bc-05f6-45de-b73f-a5ed58170322",
+    "account_id": "34a5ed4a-4bc7-473c-81ca-fb3eac60545e",
+    "domain": "myapartmenthome.com",
+    "level": "L3",
+    "persona": "Head of operations",
+    "campaign_ids": [
+     "whatif-row-7"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": {
+     "contact_checked_at": "2026-10-06"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "3cb83bdb-6a7d-43b0-9f35-2bf8a58fe4d5",
+    "account_id": "4ea504cd-04dd-4dce-807f-fc8291623fd7",
+    "domain": "pointerealtygroup.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "whatif-row-6"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "martin@pointerealtygroup.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0186,
+    "writes": {
+     "email_addresses": [
+      "martin@pointerealtygroup.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-06"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 2,
+   "found_catch_all": 0,
+   "not_found": 6,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "29ae6e5e-3590-455a-aad6-8f607e7605c2",
+   "ae00f675-a21e-498a-bfc5-c7dcbef61e67",
+   "08a31d39-b07e-462a-b4f4-2694bf645748",
+   "4d14c75d-6745-439e-941b-068d8a480ab1",
+   "a4cff682-9c82-4997-9ef4-4dc784411076",
+   "b8de38bc-05f6-45de-b73f-a5ed58170322"
+  ],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "budget": {
+   "cap_usd": 10.0,
+   "spent_usd": 0.0333,
+   "by_kind": {
+    "verify": 0.0001,
+    "findymail_find": 0.0332,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0
+   }
+  },
+  "catch_all": {
+   "chesapeakepropertymanagement.com": "No",
+   "texasbmg.com": "No",
+   "vivolivingcharlottenc.com": "No",
+   "oakleafmgmt.com": "No",
+   "raleighproperty.management": "No",
+   "myapartmenthome.com": "No",
+   "pointerealtygroup.com": "No"
+  },
+  "catch_all_control": {},
+  "attio_writes": [
+   {
+    "domain": "myapartmenthome.com",
+    "record_id": "34a5ed4a-4bc7-473c-81ca-fb3eac60545e",
+    "email_convention": "flast",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   },
+   {
+    "domain": "pointerealtygroup.com",
+    "record_id": "4ea504cd-04dd-4dce-807f-fc8291623fd7",
+    "email_convention": "first",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   }
+  ],
+  "conventions": {
+   "texasbmg.com": "firstlast",
+   "myapartmenthome.com": "flast",
+   "pointerealtygroup.com": "first"
+  }
+ }
+}
