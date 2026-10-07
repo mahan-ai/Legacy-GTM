@@ -595,6 +595,10 @@ def test_waterfall_not_found_after_exhausting_every_rung() -> None:
 
 
 def test_waterfall_budget_exceeded_stops_the_remainder() -> None:
+    """The cap affords 2 of 3 lookups at prospeo: those 2 are tried and the
+    third stops finder:budget_exceeded. It used to refuse all three (the
+    whole list was priced against the cap; batch loop-oct07-b1 lost 15 of
+    21 lookups to that on 2026-10-07)."""
     fm_url = 'https://app.findymail.com/api/search/name'
     pr_url = 'https://api.prospeo.io/bulk-enrich-person'
     fm_transport = FixtureTransport({fm_url: ['findymail_not_found']})
@@ -605,19 +609,37 @@ def test_waterfall_budget_exceeded_stops_the_remainder() -> None:
 
     stage = new_stage()
     # findymail's estimate is 0 regardless of batch size (its unit cost
-    # isn't in this map), so the guard never blocks it; prospeo's estimate
-    # (0.02 * 3 people) alone clears this cap.
+    # isn't in this map), so the guard never blocks it; at prospeo the cap
+    # affords 2 people (0.04), never 3 (0.06).
     budget = Budget(cap_usd=0.05, unit_cost={'prospeo_find': 0.02})
     found, not_found = run_waterfall(
         people, stage, vendors=[findymail, prospeo], on_found=lambda f: None,
         budget=budget, config={'finder_order': ['findymail', 'prospeo']})
 
-    check('budget: prospeo never called', len(pr_transport.calls), 0)
     check('budget: findymail was called (misses are free of the cap)', len(fm_transport.calls) > 0, True)
-    reasons = {s['reason'] for s in stage.to_dict()['stopped']}
-    check('budget: everyone stopped finder:budget_exceeded', reasons, {'finder:budget_exceeded'})
-    check('budget: nobody in found or not_found', (found, not_found), ([], []))
+    check('budget: prospeo was called once, for the affordable people', len(pr_transport.calls), 1)
+    stopped = stage.to_dict()['stopped']
+    budget_stops = [s for s in stopped if s['reason'] == 'finder:budget_exceeded']
+    check('budget: only the overflow person stops finder:budget_exceeded', len(budget_stops), 1)
+    check('budget: never spends past the cap', budget.spent_usd <= budget.cap_usd, True)
     check('budget balances', balanced(stage), True)
+
+
+def test_waterfall_budget_affords_nobody_stops_everyone() -> None:
+    pr_url = 'https://api.prospeo.io/bulk-enrich-person'
+    pr_transport = FixtureTransport({pr_url: ['prospeo_bulk']})
+    prospeo = Prospeo('key', transport=pr_transport)
+    people = [make_person(f'u{i}') for i in range(1, 4)]
+    stage = new_stage()
+    budget = Budget(cap_usd=0.01, unit_cost={'prospeo_find': 0.02})
+    found, not_found = run_waterfall(
+        people, stage, vendors=[prospeo], on_found=lambda f: None,
+        budget=budget, config={'finder_order': ['prospeo']})
+    check('budget 0 affordable: prospeo never called', len(pr_transport.calls), 0)
+    reasons = {s['reason'] for s in stage.to_dict()['stopped']}
+    check('budget 0 affordable: everyone stopped finder:budget_exceeded', reasons, {'finder:budget_exceeded'})
+    check('budget 0 affordable: nobody found', (found, not_found), ([], []))
+    check('budget 0 affordable: balances', balanced(stage), True)
 
 
 def test_waterfall_charges_only_paid_finds() -> None:
@@ -679,6 +701,7 @@ TESTS = [
     test_waterfall_every_rung_missing_stops_vendor_error,
     test_waterfall_not_found_after_exhausting_every_rung,
     test_waterfall_budget_exceeded_stops_the_remainder,
+    test_waterfall_budget_affords_nobody_stops_everyone,
     test_waterfall_charges_only_paid_finds,
     test_waterfall_no_config_order_falls_back_to_vendor_list,
 ]

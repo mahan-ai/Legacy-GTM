@@ -344,10 +344,11 @@ def run_waterfall(people: list[Person], stage, *, vendors: list[Finder],
     `no_api_key` for visibility and the loop moves to the next configured
     name.
 
-    Before each vendor's batch: `budget.would_exceed(f'{vendor.name}_find',
-    len(batch))` stops the remainder `finder:budget_exceeded` and breaks —
-    unlike a missing vendor, an exhausted budget is a real reason to give up
-    on every remaining rung, not just this one.
+    Before each vendor's batch: only as many people as
+    `budget.would_exceed(f'{vendor.name}_find', n)` still affords are sent;
+    the overflow stops `finder:budget_exceeded` (and when nobody fits, the
+    loop breaks — unlike a missing vendor, an exhausted budget is a real
+    reason to give up on every remaining rung, not just this one).
     After each batch: `budget.charge(f'{vendor.name}_find', n=<paid finds>)`
     — misses are free on all three, so only found rows are charged.
 
@@ -396,10 +397,18 @@ def run_waterfall(people: list[Person], stage, *, vendors: list[Finder],
                 stage.flag(person, 'finder:vendor_error', detail='no_api_key')
             continue
 
-        if budget.would_exceed(f'{vendor.name}_find', len(pending)):
-            for person in pending:
-                stage.stop(person, 'finder:budget_exceeded')
-            pending = []
+        # Price only as many people as the budget affords and stop the rest,
+        # never the whole list (2026-10-07: batch loop-oct07-b1 had 15 of 21
+        # picks refused because the full list was priced against the cap).
+        # Misses are free, so a sized batch never overspends.
+        kind = f'{vendor.name}_find'
+        affordable = len(pending)
+        while affordable and budget.would_exceed(kind, affordable):
+            affordable -= 1
+        for person in pending[affordable:]:
+            stage.stop(person, 'finder:budget_exceeded')
+        pending = pending[:affordable]
+        if not pending:
             break
 
         finds = vendor.find(pending, on_found)
