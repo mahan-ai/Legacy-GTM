@@ -70,6 +70,9 @@ LEGAL_SUFFIXES: frozenset[str] = frozenset({
 _MENTORSHIP_INVITE_PHRASES: tuple[str, ...] = (
     'advising', 'advise', 'pick your brain', '20 minutes', 'a call',
     'keep me honest', 'your take',
+    # Luka's approved mentorship endings (outreach-hooks "opener variable",
+    # 2026-10-06): the hook ends on an advice lead-in and the body asks.
+    'learn from', 'in my corner',
 )
 
 GENERIC_TOKENS: frozenset[str] = frozenset({
