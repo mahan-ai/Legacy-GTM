@@ -394,7 +394,13 @@ python3 -m tools.planner loop                                # REFUSES (exit 2) 
 python3 -m tools.planner plan --cohort tools/planner/runs/<date>-cohort.txt --label cohort-dry
 python3 -m tools.planner plan --cohort <cohort> --label b1-p2 --facts tools/research/runs/<date>-<label>-facts.json   # walk the chains
 python3 -m tools.planner.test_planner                        # every suite, no network
+python3 -m tools.planner.batch_index --batch <label> --plan-date <D> --today <T> [--append]   # one summary row per batch, below
+python3 -m tools.planner.batch_index --selftest               # fixtures only, no network
 ```
+
+| Module | What it does |
+|---|---|
+| `batch_index.py` | One summary row per outbound batch (`build_row`), read from the run files already on disk across `tools/finder`, `tools/planner`, `tools/research` and `tools/ingest` for one `<batch>` label — accounts + sizes from the frozen `<plan_date>-<batch>-final-plan.json`, finder/contact/review spend and outcomes, `listing_groups` from the facts files the plan named, `picks`/`share_check` from the plan's own `allocation`, openers/hooks research counts, `minutes_by_step` from each step's own timestamps. Every field is `null` when its source file doesn't exist yet — a batch mid-run is a valid, partial row. `--append` adds it as one line to `context/history/batch-index.jsonl` (append-mode only, refuses a second row for the same batch label); without it, prints the row as JSON |
 
 **Test modules** (all green as of 2026-10-05 after the WP-C fixes, run
 via `python3 -m tools.planner.test_planner`, no network):

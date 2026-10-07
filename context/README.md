@@ -20,7 +20,7 @@ GTM operates isn't derivable from the tools' code, it belongs here.
 | `process/` + `process-map.md` | The outbound loop as a numbered folder: README overview, then 01 CRM schema, 02 find people, 03 ingest people, 04 decision layer, 05 personalize, each with current vs designed state and measured numbers. `process-map.md` is the one-page map of the same loop |
 | `strategy/` | How we choose what to go after: the account-gap plan, the people-sourcing playbook, the 29 target roles |
 | `research/` | Evidence-tagged research: account & contact vendor landscapes, bake-off results, TAM work, PM-industry benchmarks. `research/data/` holds the measured CSVs the docs cite |
-| `history/` | The record: timeline, status, build log (what each bug cost to learn), and the session logs — `session-log-2026-09.md` is the most recent. `history/deliverability/` holds the weekly deliverability reports (skill `deliverability-report`) |
+| `history/` | The record: timeline, status, build log (what each bug cost to learn), and the session logs — `session-log-2026-09.md` is the most recent. `history/deliverability/` holds the weekly deliverability reports (skill `deliverability-report`). `history/batch-index.jsonl` is one clean summary row per outbound batch (`tools/planner/batch_index.py`), the starting point for cross-batch analysis instead of each batch's ~100 loose run files |
 | `intel/` | Raw market intel for the current niche — call and podcast transcripts (`intel/pm/` = property management) |
 | `notion-conventions.md` | How every hub page in the Nairon Notion KB is structured |
 
