@@ -1,0 +1,179 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-07-loop-oct07-b4-c2-contact",
+ "label": "loop-oct07-b4-c2-contact",
+ "started": "2026-10-07T20:26:10Z",
+ "ended": "2026-10-07T20:26:19Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "adc843a5-f6b6-4cf4-acea-3b76e45ee572",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "finders",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "adc843a5-f6b6-4cf4-acea-3b76e45ee572",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 5.348
+  },
+  {
+   "name": "verify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "adc843a5-f6b6-4cf4-acea-3b76e45ee572",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "write",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.473
+  },
+  {
+   "name": "queue",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0,
+  "by_kind": {
+   "findymail_find": 0.0,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.0
+  },
+  "found": 0,
+  "usd_per_found": null
+ },
+ "timings": {
+  "total_seconds": 5.821,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 0.0,
+   "finders": 5.348,
+   "verify": 0.0,
+   "outcome": 0.0,
+   "write": 0.473,
+   "queue": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-loop-oct07-b4-c2-input.json",
+  "today": "2026-10-07",
+  "rows": [
+   {
+    "record_id": "adc843a5-f6b6-4cf4-acea-3b76e45ee572",
+    "account_id": "76cd4a08-4162-4a7b-912e-e639e5efee41",
+    "domain": "stevensrentals.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": {
+     "contact_checked_at": "2026-10-07"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 0,
+   "found_catch_all": 0,
+   "not_found": 1,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "adc843a5-f6b6-4cf4-acea-3b76e45ee572"
+  ],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0,
+   "by_kind": {
+    "findymail_find": 0.0,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0
+   }
+  },
+  "catch_all": {
+   "stevensrentals.com": "No"
+  },
+  "catch_all_control": {},
+  "attio_writes": [],
+  "conventions": {}
+ }
+}

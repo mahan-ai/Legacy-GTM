@@ -1,0 +1,68 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "6928e258-b357-4b93-bdc7-a9379dbedeab",
+      "domain": "pcrapts.com",
+      "name": "Pacific Crest Real Estate",
+      "listing_model": "apartment-community",
+      "live_listings": 5,
+      "feed_url": "https://www.pcrapts.com/",
+      "category": "no_days",
+      "listing": {
+        "name": "Alexandria Tower",
+        "address_full": "314 S Alexandria Ave, Los Angeles, CA 90020",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.alexandriatower.com",
+        "still_live_on_feed": true,
+        "attribution": "Alexandria Tower is one of the 5 communities (Alexandria Tower, Brookside, KTown on Hobart, Sanborn @ Sunset Junction, Berendo Hollywood) linked directly from pcrapts.com's homepage as Pacific Crest Real Estate's own managed properties; its own community site was live when fetched today."
+      },
+      "evidence": "pcrapts.com = Pacific Crest Real Estate, an apartment-community operator managing 5 named LA communities since 1995 (per /about/). Each community has its own site but no per-unit availability/pricing is exposed in static HTML (the floor-plan/availability widget from apts247.com is JS-rendered), so no attributable per-address listing exists.",
+      "unknowns": "Could not confirm which specific units are vacant or their days-on-market at any of the 5 communities because the availability widget renders client-side and wasn't captured by page fetch."
+    },
+    {
+      "account_id": "6c7abdfd-525d-4251-b283-68a76ebfa722",
+      "domain": "primepropertypm.com",
+      "name": "Prime Property Management Corporate, Inc.",
+      "listing_model": "mixed",
+      "live_listings": 1,
+      "feed_url": "https://www.primepmcorp.com/locations/sacramento-property-management.html",
+      "category": "no_days",
+      "listing": {
+        "name": "1823 P Street, Unit 5",
+        "address_full": "1823 P St, Sacramento, CA 95811",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.zumper.com/apartment-buildings/p1655748/1823-p-street-midtown-sacramento-ca",
+        "still_live_on_feed": true,
+        "attribution": "Zumper lists 1823 P Street as 'Managed by Prime Property Management Corporate Inc' (same DRE #02249376); the identical unit description (Unit 5, 2bd/2ba, $2,450, move-in special) also appears on the firm's own primepmcorp.com Sacramento page under 'Available Listings.'"
+      },
+      "evidence": "primepropertypm.com currently redirects to a broken Roya hosting error page, but the same company (same Hello@PrimePropertyPM.com email, same DRE #02249376) operates live at primepmcorp.com, branded Prime Property Group / Prime Property Management Corporate, Inc. Its Sacramento location page lists 1823 P Street Units 2, 3 and 5 as available. Zillow shows Units 2 and 5 as 'Off market' with no price-history section, so no Zillow days signal; Zumper's listing page for the address shows no explicit days-on-market figure either.",
+      "unknowns": "No source in the approved waterfall (Zillow listed-for-rent date, MLS mirror List Date, Zumper days-on-market, HotPads Listed date) gave an explicit days number for this listing. RentalSource.com shows an advertised date of 2026-07-27, but that site is not one of the approved sources so it was not used to compute days."
+    },
+    {
+      "account_id": "790d4c7c-ac69-4c82-8b46-0051bfab335c",
+      "domain": "weinrebmanagement.com",
+      "name": "Weinreb Management, LLC",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.apartments.com/park-seville-sherman-oaks-ca/5t2re0p/",
+      "category": "no_days",
+      "listing": {
+        "name": "the studio at Park Seville",
+        "address_full": "14065 Moorpark St, Sherman Oaks, CA 91423",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.apartments.com/park-seville-sherman-oaks-ca/5t2re0p/",
+        "still_live_on_feed": true,
+        "attribution": "weinrebmanagement.com/park-seville-apts.html names this exact property (14065 Moorpark Street, Sherman Oaks, CA 91423, Property Manager Janea Stoeffler), matching the Apartments.com listing's address exactly."
+      },
+      "evidence": "Weinreb Management, LLC (weinrebmanagement.com) operates 5 named apartment communities in the San Fernando Valley (Park Seville, The Chalet, The Majestic, The Manor, The Villa). None of the firm's own static pages expose live vacancy/pricing, but Apartments.com currently shows Park Seville with 2 available studio units at $1,795-$1,825/mo, matching the firm's address.",
+      "unknowns": "No days-on-market or listed-date figure found for Park Seville's studios on Zillow, an MLS mirror, Zumper, or HotPads. Could not verify current vacancy at the other 4 communities (Chalet, Majestic, Manor, Villa)."
+    }
+  ]
+}

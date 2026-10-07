@@ -1,0 +1,417 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-07-loop-oct07-b4-find-onerealestateinvestment-com",
+ "label": "loop-oct07-b4-find-onerealestateinvestment-com",
+ "started": "2026-10-07T19:58:59Z",
+ "ended": "2026-10-07T20:00:20Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.925
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:onerealestateinvestment.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:onerealestateinvestment.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    },
+    {
+     "id": "pull:onerealestateinvestment.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 6.48
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:onerealestateinvestment.com",
+     "reason": "website:fetch_errors",
+     "detail": "15"
+    },
+    {
+     "id": "site:onerealestateinvestment.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 52.883
+  },
+  {
+   "name": "extract",
+   "arrived": 24,
+   "passed": 22,
+   "stopped": [
+    {
+     "id": "xr:onerealestateinvestment.com:22",
+     "reason": "extract:title_not_near_name",
+     "detail": "Matt Hathaway / Chief Financial Officer"
+    },
+    {
+     "id": "xr:onerealestateinvestment.com:23",
+     "reason": "extract:duplicate",
+     "detail": "Juan Camilo Mogollon / Vice President, Investments"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "label",
+   "arrived": 30,
+   "passed": 11,
+   "stopped": [
+    {
+     "id": "li:onerealestateinvestment.com:ACwAADRyq8QBhK5qrXko2NZniUfFzB5c4i1LmXA",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:onerealestateinvestment.com:bob-barton",
+     "reason": "label:not_target",
+     "detail": "Senior VP, Development"
+    },
+    {
+     "id": "web:onerealestateinvestment.com:scott-mclamore",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:onerealestateinvestment.com:michael-sheitelman",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:onerealestateinvestment.com:thomas-kochak",
+     "reason": "label:not_target",
+     "detail": "VP, Development"
+    },
+    {
+     "id": "web:onerealestateinvestment.com:juan-camilomogollon",
+     "reason": "label:not_target",
+     "detail": "Vice President, Investments"
+    },
+    {
+     "id": "web:onerealestateinvestment.com:andrew-socarras",
+     "reason": "label:not_target",
+     "detail": "VP, Asset Management"
+    },
+    {
+     "id": "web:onerealestateinvestment.com:jim-may",
+     "reason": "label:not_target",
+     "detail": "Director of Construction"
+    },
+    {
+     "id": "web:onerealestateinvestment.com:kevin-neuendank",
+     "reason": "label:not_target",
+     "detail": "Director of Construction & Pre-Development"
+    },
+    {
+     "id": "web:onerealestateinvestment.com:ruben-perezromo",
+     "reason": "label:not_target",
+     "detail": "Director, Business Development"
+    },
+    {
+     "id": "web:onerealestateinvestment.com:karen-blanchard",
+     "reason": "label:not_target",
+     "detail": "Controller of Portfolio Management"
+    },
+    {
+     "id": "web:onerealestateinvestment.com:jorge-gutierrez",
+     "reason": "label:not_target",
+     "detail": "Financial Controller"
+    },
+    {
+     "id": "web:onerealestateinvestment.com:laura-polvinale",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:onerealestateinvestment.com:michael-ramirez",
+     "reason": "label:not_target",
+     "detail": "Construction & Development Manager"
+    },
+    {
+     "id": "web:onerealestateinvestment.com:luca-victoria",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:onerealestateinvestment.com:noah-penrose",
+     "reason": "label:not_target",
+     "detail": "Construction Superintendent"
+    },
+    {
+     "id": "web:onerealestateinvestment.com:laura-ruiz",
+     "reason": "label:title_noise",
+     "detail": "EXECUTIVE ASSISTANT"
+    },
+    {
+     "id": "web:onerealestateinvestment.com:yanina-torres",
+     "reason": "label:not_target",
+     "detail": "Project Coordinator"
+    },
+    {
+     "id": "web:onerealestateinvestment.com:santy-quintero",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:onerealestateinvestment.com:ACwAAFcC79cB8eVd0wQaRGrRTFQu15EiaWBmcMk",
+     "reason": "label:company_mismatch",
+     "detail": "One Real Estate Investment (OREI)"
+    },
+    {
+     "id": "li:onerealestateinvestment.com:ACwAAFcC79cB8eVd0wQaRGrRTFQu15EiaWBmcMk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:onerealestateinvestment.com:ACwAADRyq8QBhK5qrXko2NZniUfFzB5c4i1LmXA",
+     "reason": "label:company_mismatch",
+     "detail": "Akarco real estate"
+    },
+    {
+     "id": "li:onerealestateinvestment.com:ACwAAAGD2h8BJ9bHyWnqOWSTF2TVEd2IsJjZ3ws",
+     "reason": "label:company_mismatch",
+     "detail": "One Real Estate Investment (OREI)"
+    },
+    {
+     "id": "li:onerealestateinvestment.com:ACwAAAGD2h8BJ9bHyWnqOWSTF2TVEd2IsJjZ3ws",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:onerealestateinvestment.com:ACwAABMh_7oBPYqomO8sAvRxdC5b4uTEfFGOPao",
+     "reason": "label:company_mismatch",
+     "detail": "One Real Estate Investment (OREI)"
+    },
+    {
+     "id": "li:onerealestateinvestment.com:ACwAABMh_7oBPYqomO8sAvRxdC5b4uTEfFGOPao",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 18.125
+  },
+  {
+   "name": "merge",
+   "arrived": 11,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:onerealestateinvestment.com:ACwAABMh_7oBPYqomO8sAvRxdC5b4uTEfFGOPao",
+     "reason": "merge:duplicate",
+     "detail": "li:onerealestateinvestment.com:ACwAAFcC79cB8eVd0wQaRGrRTFQu15EiaWBmcMk"
+    },
+    {
+     "id": "li:onerealestateinvestment.com:ACwAAAP04fUBNuoB5EbGWi89nBi_s-zju8Z0tgA",
+     "reason": "merge:duplicate",
+     "detail": "li:onerealestateinvestment.com:ACwAACgwEWYBIQsrTwLNywIbhR_DR7pfZ2rfotE"
+    },
+    {
+     "id": "web:onerealestateinvestment.com:jeronimo-hirschfeld",
+     "reason": "merge:duplicate",
+     "detail": "li:onerealestateinvestment.com:ACwAACgwEWYBIQsrTwLNywIbhR_DR7pfZ2rfotE"
+    },
+    {
+     "id": "web:onerealestateinvestment.com:bill-stasiulatis",
+     "reason": "merge:duplicate",
+     "detail": "li:onerealestateinvestment.com:ACwAAABWxu0B_v4Vqj4-ZBE_c-jZ-unV0dgFY7o"
+    },
+    {
+     "id": "web:onerealestateinvestment.com:levente-polyak",
+     "reason": "merge:duplicate",
+     "detail": "li:onerealestateinvestment.com:ACwAAABdASQB4BksQ7XMkarZj_R2DgmCXlxS308"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:onerealestateinvestment.com:ACwAABMh_7oBPYqomO8sAvRxdC5b4uTEfFGOPao",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:onerealestateinvestment.com:ACwAAFcC79cB8eVd0wQaRGrRTFQu15EiaWBmcMk"
+    },
+    {
+     "id": "li:onerealestateinvestment.com:ACwAAAP04fUBNuoB5EbGWi89nBi_s-zju8Z0tgA",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:onerealestateinvestment.com:ACwAACgwEWYBIQsrTwLNywIbhR_DR7pfZ2rfotE"
+    },
+    {
+     "id": "li:onerealestateinvestment.com:ACwAAABdASQB4BksQ7XMkarZj_R2DgmCXlxS308",
+     "reason": "merge:name_variant",
+     "detail": "Levente Polyak (web:onerealestateinvestment.com:levente-polyak)"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:onerealestateinvestment.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.062,
+  "exa_usd": 0.007,
+  "llm_usd": 0.001018,
+  "total_usd": 0.07,
+  "accounts_searched": 1,
+  "people": 6,
+  "usd_per_account": 0.07,
+  "usd_per_person": 0.0117
+ },
+ "timings": {
+  "total_seconds": 80.415,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.925,
+   "linkedin": 6.48,
+   "website": 52.883,
+   "extract": 0.001,
+   "label": 18.125,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/wt-b2/tools/finder/runs/2026-10-07-loop-oct07-b4-find-onerealestateinvestment-com-people.csv",
+  "accounts_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/wt-b2/tools/finder/runs/2026-10-07-loop-oct07-b4-find-onerealestateinvestment-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-07",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.07,
+   "by_kind": {
+    "persona_profile": 0.062,
+    "exa_search": 0.007,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 8,
+    "distinct_rows": 8,
+    "batches": 1,
+    "answered": 8,
+    "retried": 0,
+    "usd": 0.000337,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "onerealestateinvestment.com",
+    "record_id": "680f22d5-21ad-4b78-af93-805c671d176c",
+    "identity": {
+     "attio_name": "One Real Estate Investment",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/one-real-estate-investment-orei",
+     "linkedin": "https://www.linkedin.com/company/one-real-estate-investment-orei",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": ""
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 8
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://onerealestateinvestment.com/home-2/about-us/"
+    ],
+    "people_found": 6,
+    "by_persona": {
+     "C-suite": 5,
+     "Head of leasing": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Head of leasing": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 3,
+   "linkedin": 2,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "onerealestateinvestment.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

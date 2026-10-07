@@ -1,0 +1,152 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-07-loop-oct07-b4-find-cjproperties-org",
+ "label": "loop-oct07-b4-find-cjproperties-org",
+ "started": "2026-10-07T19:58:59Z",
+ "ended": "2026-10-07T19:59:01Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "acct:cjproperties.org",
+     "reason": "identity:unverified",
+     "detail": "site: CJ Real Estate, Inc.; neither the attio name nor a site name shares a word with 'cjproperties'"
+    }
+   ],
+   "flags": [],
+   "seconds": 1.002
+  },
+  {
+   "name": "linkedin",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "website",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "merge",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.0,
+  "llm_usd": 0.0,
+  "total_usd": 0.0,
+  "accounts_searched": 0,
+  "people": 0,
+  "usd_per_account": null,
+  "usd_per_person": null
+ },
+ "timings": {
+  "total_seconds": 1.002,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.002,
+   "linkedin": 0.0,
+   "website": 0.0,
+   "extract": 0.0,
+   "label": 0.0,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/wt-b2/tools/finder/runs/2026-10-07-loop-oct07-b4-find-cjproperties-org-people.csv",
+  "accounts_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/wt-b2/tools/finder/runs/2026-10-07-loop-oct07-b4-find-cjproperties-org-accounts.csv",
+  "source_list": "finder-persona-2026-10-07",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0,
+   "by_kind": {}
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 0,
+    "distinct_rows": 0,
+    "batches": 0,
+    "answered": 0,
+    "retried": 0,
+    "usd": 0.0,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 0
+  },
+  "accounts": [],
+  "identity": {
+   "name_actions": {
+    "unverified": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [
+    {
+     "domain": "cjproperties.org",
+     "attio_name": "CJ Real Estate",
+     "site_name": "CJ Real Estate, Inc.",
+     "detail": "neither the attio name nor a site name shares a word with 'cjproperties'"
+    }
+   ],
+   "linkedin_changes": []
+  },
+  "persona_counts": {},
+  "found_via_counts": {},
+  "incomplete_accounts": [],
+  "partial_accounts": []
+ }
+}

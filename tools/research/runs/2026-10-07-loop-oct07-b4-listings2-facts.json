@@ -1,0 +1,72 @@
+{
+ "run_id": "2026-10-07-loop-oct07-b4-listings2",
+ "generated_at": "2026-10-07T20:32:32Z",
+ "facts": [
+  {
+   "scope": "account",
+   "account_id": "6668ce1c-b328-496a-ba82-3dd23d591fbe",
+   "domain": "thevantagegroup.biz",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model apartment-community; Vantage Management (part of The Vantage Group, Fyffe AL) is an affordable-housing/LIHTC operator of 63 senior and family apartment communities across AL/GA/SC/TN (thevantagegroup.biz/communities/); Deer Ridge II Apartments (deerridge2apartments.com) is one of those communities with a live 'Check Availability' CTA and is attributed to Vantage Management in its own footer."
+  },
+  {
+   "scope": "account",
+   "account_id": "6668ce1c-b328-496a-ba82-3dd23d591fbe",
+   "domain": "thevantagegroup.biz",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_name",
+   "value": "Deer Ridge II Apartments",
+   "source_url": "https://deerridge2apartments.com/",
+   "evidence": "The property's own site footer states 'This property is managed by Vantage Management' and the address/phone (256-273-0373) match the Vantage Group's communities directory listing for Deer Ridge II Apartments. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "6958fc81-b181-46c7-afc9-001f6211e16c",
+   "domain": "gordonjamesrealty.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_category",
+   "value": "none",
+   "source_url": "",
+   "evidence": "listing_model none-found; Gordon James Realty (DC/Northern VA/MD residential property management for individual-investor owners) has no own listings/availability page on gordonjamesrealty.com; its own content says it markets vacancies by syndicating to Zillow, Apartments.com, and 13+ other platforms rather than hosting its own feed."
+  },
+  {
+   "scope": "account",
+   "account_id": "6b8422a7-fe52-45ea-8b14-3ac804c3b11d",
+   "domain": "circlepointhomes.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; Circle Point Homes' own rentals page (circlepointhomes.com/rentals/) renders no static content (JS-driven), but the firm's tenant/listing portal on ShowMeTheRent.com shows several units under its name, including 3459 23rd Ave W. A dated listing was found for the Wabash Ave S duplex (8352/8354 Wabash Ave S, Seattle 98118) but its latest Zillow 'Listed for rent' event was 4/20/2026, i.e. 170 days before today (2026-10-07) -- over the 70-day cutoff, so it was excluded rather than picked."
+  },
+  {
+   "scope": "account",
+   "account_id": "6b8422a7-fe52-45ea-8b14-3ac804c3b11d",
+   "domain": "circlepointhomes.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_name",
+   "value": "3459 23rd Ave W",
+   "source_url": "https://www.showmetherent.com/company/details/Circle-Point-Homes-Property-Management-Inc/c9c9971b-3b0d-11e9-8c9e-1866da72afcc",
+   "evidence": "Listed under Circle Point Homes Property Management Inc's own company page on ShowMeTheRent.com, with the firm's phone number (206) 806-8597 attached to the listing."
+  },
+  {
+   "scope": "account",
+   "account_id": "79d86002-c9e5-4824-8831-e412eff2f173",
+   "domain": "realtymortgageco.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_category",
+   "value": "none",
+   "source_url": "",
+   "evidence": "listing_model none-found; Realty & Mortgage Co. manages ~6,000 apartment units plus condos/commercial space in Chicago and runs its own apartment search site (aptrentals.com), but that site's apartment listings load via a JavaScript search widget that returned no static address/listing content when fetched; its Apartments.com PMC profile page (apartments.com/pmc/realty-mortgage/01c5842/) is blocked by Akamai bot protection and returned no content either."
+  }
+ ]
+}

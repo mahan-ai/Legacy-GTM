@@ -1,0 +1,258 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-07-loop-oct07-b4-find-pcrapts-com",
+ "label": "loop-oct07-b4-find-pcrapts-com",
+ "started": "2026-10-07T20:00:40Z",
+ "ended": "2026-10-07T20:01:37Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.218
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:pcrapts.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:pcrapts.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    }
+   ],
+   "flags": [],
+   "seconds": 17.694
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 29.673
+  },
+  {
+   "name": "extract",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:pcrapts.com:ACwAAAEdnVIBLhmFYv5U3aNxOOZHsbyVhuyParU",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:pcrapts.com:ACwAAAEW64UBejR5kbhrPhR_1a7dV9NMoyg6deA",
+     "reason": "label:company_mismatch",
+     "detail": "Pacific Crest Real Estate"
+    },
+    {
+     "id": "li:pcrapts.com:ACwAAAEW64UBejR5kbhrPhR_1a7dV9NMoyg6deA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:pcrapts.com:ACwAAAEdnVIBLhmFYv5U3aNxOOZHsbyVhuyParU",
+     "reason": "label:company_mismatch",
+     "detail": "Premier Properties Group"
+    },
+    {
+     "id": "li:pcrapts.com:ACwAAFabXBYBceMM-gu6-39KlyB702DUNhBCuJs",
+     "reason": "label:company_mismatch",
+     "detail": "Pacific Crest Real Estate"
+    },
+    {
+     "id": "li:pcrapts.com:ACwAAFabXBYBceMM-gu6-39KlyB702DUNhBCuJs",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 6.209
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:pcrapts.com:dan-tenenbaum",
+     "reason": "merge:duplicate",
+     "detail": "li:pcrapts.com:ACwAAAEW64UBejR5kbhrPhR_1a7dV9NMoyg6deA"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:pcrapts.com:ACwAAAEW64UBejR5kbhrPhR_1a7dV9NMoyg6deA",
+     "reason": "merge:name_variant",
+     "detail": "Dan Tenenbaum (web:pcrapts.com:dan-tenenbaum)"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:pcrapts.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.039,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000317,
+  "total_usd": 0.0393,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0393,
+  "usd_per_person": 0.0197
+ },
+ "timings": {
+  "total_seconds": 54.794,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.218,
+   "linkedin": 17.694,
+   "website": 29.673,
+   "extract": 0.0,
+   "label": 6.209,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/wt-b2/tools/finder/runs/2026-10-07-loop-oct07-b4-find-pcrapts-com-people.csv",
+  "accounts_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/wt-b2/tools/finder/runs/2026-10-07-loop-oct07-b4-find-pcrapts-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-07",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0393,
+   "by_kind": {
+    "persona_profile": 0.039,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000118,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "pcrapts.com",
+    "record_id": "6928e258-b357-4b93-bdc7-a9379dbedeab",
+    "identity": {
+     "attio_name": "Pacific Crest Realty",
+     "site_name": "Pacific Crest Real Estate",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/pacific-crest-realty",
+     "linkedin": "https://www.linkedin.com/company/pacific-crest-realty",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'pcrapts'; the site's title carries it"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.pcrapts.com/about/"
+    ],
+    "people_found": 2,
+    "by_persona": {
+     "C-suite": 1,
+     "Leasing manager": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Leasing manager": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "pcrapts.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

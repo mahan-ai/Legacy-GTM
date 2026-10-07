@@ -1,0 +1,71 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "6668ce1c-b328-496a-ba82-3dd23d591fbe",
+      "domain": "thevantagegroup.biz",
+      "name": "Vantage Management (The Vantage Group)",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.thevantagegroup.biz/communities/",
+      "category": "no_days",
+      "listing": {
+        "name": "Deer Ridge II Apartments",
+        "address_full": "1151 Burt Hill Dr. SW, Fort Payne, AL 35967",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://deerridge2apartments.com/",
+        "still_live_on_feed": true,
+        "attribution": "The property's own site footer states 'This property is managed by Vantage Management' and the address/phone (256-273-0373) match the Vantage Group's communities directory listing for Deer Ridge II Apartments."
+      },
+      "evidence": "Vantage Management (part of The Vantage Group, Fyffe AL) is an affordable-housing/LIHTC operator of 63 senior and family apartment communities across AL/GA/SC/TN (thevantagegroup.biz/communities/); Deer Ridge II Apartments (deerridge2apartments.com) is one of those communities with a live 'Check Availability' CTA and is attributed to Vantage Management in its own footer.",
+      "unknowns": "No per-unit vacancy date/days figure is published for Deer Ridge II or any other community (typical for affordable-housing waitlist-style leasing). A same-named but unrelated 'The Vantage Group' (vantagegrouprentals.com, Florence SC, different company/address/phone) also surfaced in search and was excluded as a name collision, not this domain's firm."
+    },
+    {
+      "account_id": "6958fc81-b181-46c7-afc9-001f6211e16c",
+      "domain": "gordonjamesrealty.com",
+      "name": "Gordon James Realty",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "Gordon James Realty (DC/Northern VA/MD residential property management for individual-investor owners) has no own listings/availability page on gordonjamesrealty.com; its own content says it markets vacancies by syndicating to Zillow, Apartments.com, and 13+ other platforms rather than hosting its own feed.",
+      "unknowns": "Could not find any specific address or unit on Zillow/Apartments.com/Bright MLS attributable to Gordon James Realty within the Exa call budget (searches for 'Gordon James Realty' on those platforms returned only unrelated listings on streets named Gordon). Could not confirm whether any of their managed properties are currently vacant/listed."
+    },
+    {
+      "account_id": "6b8422a7-fe52-45ea-8b14-3ac804c3b11d",
+      "domain": "circlepointhomes.com",
+      "name": "Circle Point Homes Property Management",
+      "listing_model": "per-address",
+      "live_listings": 1,
+      "feed_url": "https://circlepointhomes.com/rentals/",
+      "category": "no_days",
+      "listing": {
+        "name": "3459 23rd Ave W",
+        "address_full": "3459 23rd Ave W, Seattle, WA 98199",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.showmetherent.com/company/details/Circle-Point-Homes-Property-Management-Inc/c9c9971b-3b0d-11e9-8c9e-1866da72afcc",
+        "still_live_on_feed": null,
+        "attribution": "Listed under Circle Point Homes Property Management Inc's own company page on ShowMeTheRent.com, with the firm's phone number (206) 806-8597 attached to the listing."
+      },
+      "evidence": "Circle Point Homes' own rentals page (circlepointhomes.com/rentals/) renders no static content (JS-driven), but the firm's tenant/listing portal on ShowMeTheRent.com shows several units under its name, including 3459 23rd Ave W. A dated listing was found for the Wabash Ave S duplex (8352/8354 Wabash Ave S, Seattle 98118) but its latest Zillow 'Listed for rent' event was 4/20/2026, i.e. 170 days before today (2026-10-07) -- over the 70-day cutoff, so it was excluded rather than picked.",
+      "unknowns": "Could not confirm 3459 23rd Ave W is still live today (ran out of Exa budget before re-checking); no explicit days-on-market figure exists for it. Other units on the ShowMeTheRent page (Kuizon, Noy #301) were not individually dated either."
+    },
+    {
+      "account_id": "79d86002-c9e5-4824-8831-e412eff2f173",
+      "domain": "realtymortgageco.com",
+      "name": "Realty & Mortgage Co.",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.aptrentals.com/apartments/",
+      "category": "none",
+      "listing": null,
+      "evidence": "Realty & Mortgage Co. manages ~6,000 apartment units plus condos/commercial space in Chicago and runs its own apartment search site (aptrentals.com), but that site's apartment listings load via a JavaScript search widget that returned no static address/listing content when fetched; its Apartments.com PMC profile page (apartments.com/pmc/realty-mortgage/01c5842/) is blocked by Akamai bot protection and returned no content either.",
+      "unknowns": "Could not retrieve any specific currently-available address, unit, or building name from the firm's own feed or a third-party mirror within the Exa call budget, so no live listing could be verified or dated."
+    }
+  ]
+}

@@ -1,0 +1,303 @@
+{
+ "run_id": "2026-10-07-loop-oct07-b4-listings",
+ "generated_at": "2026-10-07T20:21:59Z",
+ "facts": [
+  {
+   "scope": "account",
+   "account_id": "60f5bf83-6b11-4324-b099-1b98a35094f7",
+   "domain": "nbmgmt.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_category",
+   "value": "none",
+   "source_url": "",
+   "evidence": "listing_model none-found; nbmgmt.com manages co-ops, condos and rental buildings across NYC's five boroughs but publishes no public listing feed. Its Sales and Leasing page (nbmgmt.com/services/sales-and-leasing/) is a service description only, and Rental/Board Applications pages (nbmgmt.com/rental-applications/, /new-bedford-application/) are application portals with no addresses, units, or 'available now' listings shown."
+  },
+  {
+   "scope": "account",
+   "account_id": "62fd91af-7d0f-47c8-95a7-04a9ae890b12",
+   "domain": "roundroomboston.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_category",
+   "value": "with_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; ygl.is/roundroom-rentals (Round Room's own rentals search, linked from roundroomboston.com) lists '32 Linden St., #2, Boston (Allston)'. Zillow shows that unit listed for rent 8/26/2026 (42 days as of 2026-10-07), status Available now, with Round Room named directly in the listing description."
+  },
+  {
+   "scope": "account",
+   "account_id": "62fd91af-7d0f-47c8-95a7-04a9ae890b12",
+   "domain": "roundroomboston.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_name",
+   "value": "32 Linden St, #2",
+   "source_url": "https://www.zillow.com/homes/32-Linden-St-2-Boston,-MA-02134_rb/",
+   "evidence": "Zillow listing text itself includes the disclaimer 'Round Room is not liable for any errors or omissions', and the address matches a unit on Round Room's own rental search tool at ygl.is/roundroom-rentals (linked from roundroomboston.com). Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "62fd91af-7d0f-47c8-95a7-04a9ae890b12",
+   "domain": "roundroomboston.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_days",
+   "value": "42",
+   "source_url": "https://www.zillow.com/homes/32-Linden-St-2-Boston,-MA-02134_rb/",
+   "evidence": "zillow_listed_for_rent; 2026-10-07 minus listed 2026-08-26"
+  },
+  {
+   "scope": "account",
+   "account_id": "64214807-fc90-486e-87ff-a61ac6f434a3",
+   "domain": "psatlanta.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_category",
+   "value": "with_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; psatlanta.com/atlanta-homes-for-rent lists 2775 New South Dr among 19 own listings. Zillow shows it listed for rent 7/31/2026 (68 days as of 2026-10-07), status Available/Ready Now, source attributed to Property Services of Atlanta."
+  },
+  {
+   "scope": "account",
+   "account_id": "64214807-fc90-486e-87ff-a61ac6f434a3",
+   "domain": "psatlanta.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_name",
+   "value": "2775 New South Dr",
+   "source_url": "https://www.zillow.com/homes/2775-New-South-Dr-Marietta,-GA-30066_rb/",
+   "evidence": "Zillow's price-history source for this address is credited to 'Property Services of Atlanta' / 'Property Services Of Atlanta' (the same attribution appears across multiple other listings on psatlanta.com/atlanta-homes-for-rent), and the address appears on that feed page. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "64214807-fc90-486e-87ff-a61ac6f434a3",
+   "domain": "psatlanta.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_days",
+   "value": "68",
+   "source_url": "https://www.zillow.com/homes/2775-New-South-Dr-Marietta,-GA-30066_rb/",
+   "evidence": "zillow_listed_for_rent; 2026-10-07 minus listed 2026-07-31"
+  },
+  {
+   "scope": "account",
+   "account_id": "649f31d3-3990-4130-85a6-987af9c8cc98",
+   "domain": "disruptequity.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model apartment-community; disruptequity.com/our-portfolio/ lists 'Array Apartments, Austin, TX 369 Units' as a Disrupt Equity property; har.com confirms Array is 'Managed by Emerge Living', Disrupt Equity's in-house property management company (disruptequity.com/join-our-team/ describes Emerge Living as their in-house multifamily manager). Zillow currently shows 9 units available at Array (arrayaustin.com/apartments/tx/austin/floor-plans), all starting at 'Now' with no per-unit days-on-market figures published."
+  },
+  {
+   "scope": "account",
+   "account_id": "649f31d3-3990-4130-85a6-987af9c8cc98",
+   "domain": "disruptequity.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_name",
+   "value": "the 1-bed at Array Apartments",
+   "source_url": "https://www.zillow.com/apartments/austin-tx/array/5Xht6V/",
+   "evidence": "har.com lists Array Apartments (2101 Burton Dr, Austin, TX) as 'Managed by Emerge Living', Disrupt Equity's in-house property management brand, and Array Apartments appears on disruptequity.com/our-portfolio/ as a Disrupt Equity property. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "655fd2c3-6e11-41f6-aaf4-98b98d0d950e",
+   "domain": "connectonepropertymanagement.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_category",
+   "value": "with_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; connectonepropertymanagement.com redirects to jdpropmgmt.com ('Connect One - JD Property Management'), which is powered by AppFolio at janddmanagement.appfolio.com. That feed's /listings page includes 1430 Dubuque St APT A, Oceanside, CA. Zillow shows it listed for rent 9/1/2026 (36 days as of 2026-10-07), status Available now, with 'Professionally Managed by J&D Management' in the description."
+  },
+  {
+   "scope": "account",
+   "account_id": "655fd2c3-6e11-41f6-aaf4-98b98d0d950e",
+   "domain": "connectonepropertymanagement.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_name",
+   "value": "1430 Dubuque St, Apt A",
+   "source_url": "https://www.zillow.com/homes/1430-Dubuque-St-A-Oceanside,-CA-92058_rb/",
+   "evidence": "Zillow listing text states 'Professionally Managed by J&D Management'; the address appears on janddmanagement.appfolio.com/listings, the AppFolio feed linked from connectonepropertymanagement.com's redirect target jdpropmgmt.com. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "655fd2c3-6e11-41f6-aaf4-98b98d0d950e",
+   "domain": "connectonepropertymanagement.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_days",
+   "value": "36",
+   "source_url": "https://www.zillow.com/homes/1430-Dubuque-St-A-Oceanside,-CA-92058_rb/",
+   "evidence": "zillow_listed_for_rent; 2026-10-07 minus listed 2026-09-01"
+  },
+  {
+   "scope": "account",
+   "account_id": "676023bc-2d4c-4d74-88d2-8cb3839d52dd",
+   "domain": "ststreet.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model mixed; ststreet.com (State Street Properties, Austin TX, AppFolio-powered) carries live individually-listed units such as 502 Elmwood Pl #109, 4312 Speedway #102, and 1808 W 35th St #2, found via site search; none state an explicit listed date and all three are off-market/untracked on Zillow (checked), so no days figure could be sourced."
+  },
+  {
+   "scope": "account",
+   "account_id": "676023bc-2d4c-4d74-88d2-8cb3839d52dd",
+   "domain": "ststreet.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_name",
+   "value": "the studio at 502 Elmwood Pl",
+   "source_url": "https://www.ststreet.com/listings/detail/b6c81613-3c3d-4ac0-b647-c02781ef9a6e",
+   "evidence": "Listed on State Street Properties' own AppFolio-powered listings page at ststreet.com/listings/detail/..., with the firm's own contact number (512) 222-3870 and address 3500 Oakmont Blvd Suite 102, Austin, TX. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "67c33141-c97b-4510-97a9-e1fed6d5d4e4",
+   "domain": "tiempoinc.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_category",
+   "value": "none",
+   "source_url": "",
+   "evidence": "listing_model apartment-community; Tiempo Inc. (a CPLC nonprofit for-profit subsidiary, Phoenix AZ) manages its own RentCafe-style listing search at tiempoinc.com/searchlisting.aspx, but the communities checked are income-restricted affordable/LIHTC housing: e.g. Ascent on Broadway (316 W Broadway Rd, Phoenix) requires household income at/below 40-60% AMI per apartments.com and apartmentfinder.com, and Guadalupe Barrio Nuevo is a HUD Section 8/236 community."
+  },
+  {
+   "scope": "account",
+   "account_id": "680f22d5-21ad-4b78-af93-805c671d176c",
+   "domain": "onerealestateinvestment.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_category",
+   "value": "none",
+   "source_url": "",
+   "evidence": "listing_model none-found; onerealestateinvestment.com is OREI's investor/developer-facing portfolio site (Miami-based multifamily investment and asset-management firm, $2B+ portfolio, 11,000+ units); it lists owned communities (e.g. The One at Fayetteville, The One at Millington) as investment assets with no per-unit listings, availability page, or consumer leasing feed anywhere on the domain."
+  },
+  {
+   "scope": "account",
+   "account_id": "68293013-f50f-4054-9b23-6732cf717323",
+   "domain": "monticelloproperties.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model apartment-community; Monticello Asset Management (Dallas, TX) runs DFW-area apartment communities via /our-communities; its Fort Worth community (monticellofortworth.com) is a ~116-unit garden apartment complex, a true apartment-community operator with no per-unit days signal (floor-plan/unit availability shown, but no listed-date or MLS/Zumper/HotPads days figure could be sourced for a specific unit)."
+  },
+  {
+   "scope": "account",
+   "account_id": "68293013-f50f-4054-9b23-6732cf717323",
+   "domain": "monticelloproperties.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_name",
+   "value": "the B1 2-bedroom floor plan at Monticello Apartments",
+   "source_url": "https://www.monticellofortworth.com/floor-plans.aspx",
+   "evidence": "Monticello Apartments (154 N Bailey Ave, Fort Worth) is one of the communities under monticelloproperties.com/our-communities; its own site monticellofortworth.com lists the same address and the firm's leasing branding, and shows multiple floor plans (A1, A1-Alt, B1, C1) with available units. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "683965ee-c0cf-446f-9429-985f272ce8fd",
+   "domain": "greenivypropmgt.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_category",
+   "value": "with_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; Green Ivy's homepage links to a ShowMojo-powered rental listings page with 5 live Chicago-area units; the oldest-looking one, 1250 W Van Buren St #415 (move-in incentive offered), shows a Zillow price-history row 'Listed for rent' on 8/6/2026, giving 62 days as of 2026-10-07, under the 70-day cutoff."
+  },
+  {
+   "scope": "account",
+   "account_id": "683965ee-c0cf-446f-9429-985f272ce8fd",
+   "domain": "greenivypropmgt.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_name",
+   "value": "1250 W Van Buren St - 415",
+   "source_url": "https://www.zillow.com/homes/1250-W-Van-Buren-St-415-Chicago,-IL-60607_rb/",
+   "evidence": "Listed on Green Ivy's own ShowMojo feed (embedded at greenivypropmgt.com/green-ivy-rental-listings/, mapsearch ID 9bf55e50df); the Zillow listing's description, address, and 'HALF MONTH FREE RENT INCENTIVE' wording match the ShowMojo listing text verbatim. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "683965ee-c0cf-446f-9429-985f272ce8fd",
+   "domain": "greenivypropmgt.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_days",
+   "value": "62",
+   "source_url": "https://www.zillow.com/homes/1250-W-Van-Buren-St-415-Chicago,-IL-60607_rb/",
+   "evidence": "zillow_listed_for_rent; 2026-10-07 minus listed 2026-08-06"
+  },
+  {
+   "scope": "account",
+   "account_id": "6928e258-b357-4b93-bdc7-a9379dbedeab",
+   "domain": "pcrapts.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model apartment-community; pcrapts.com = Pacific Crest Real Estate, an apartment-community operator managing 5 named LA communities since 1995 (per /about/). Each community has its own site but no per-unit availability/pricing is exposed in static HTML (the floor-plan/availability widget from apts247.com is JS-rendered), so no attributable per-address listing exists."
+  },
+  {
+   "scope": "account",
+   "account_id": "6928e258-b357-4b93-bdc7-a9379dbedeab",
+   "domain": "pcrapts.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_name",
+   "value": "Alexandria Tower",
+   "source_url": "https://www.alexandriatower.com",
+   "evidence": "Alexandria Tower is one of the 5 communities (Alexandria Tower, Brookside, KTown on Hobart, Sanborn @ Sunset Junction, Berendo Hollywood) linked directly from pcrapts.com's homepage as Pacific Crest Real Estate's own managed properties; its own community site was live when fetched today. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "6c7abdfd-525d-4251-b283-68a76ebfa722",
+   "domain": "primepropertypm.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model mixed; primepropertypm.com currently redirects to a broken Roya hosting error page, but the same company (same Hello@PrimePropertyPM.com email, same DRE #02249376) operates live at primepmcorp.com, branded Prime Property Group / Prime Property Management Corporate, Inc. Its Sacramento location page lists 1823 P Street Units 2, 3 and 5 as available. Zillow shows Units 2 and 5 as 'Off market' with no price-history section, so no Zillow days signal; Zumper's listing page for the address shows no explicit days-on-market figure either."
+  },
+  {
+   "scope": "account",
+   "account_id": "6c7abdfd-525d-4251-b283-68a76ebfa722",
+   "domain": "primepropertypm.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_name",
+   "value": "1823 P Street, Unit 5",
+   "source_url": "https://www.zumper.com/apartment-buildings/p1655748/1823-p-street-midtown-sacramento-ca",
+   "evidence": "Zumper lists 1823 P Street as 'Managed by Prime Property Management Corporate Inc' (same DRE #02249376); the identical unit description (Unit 5, 2bd/2ba, $2,450, move-in special) also appears on the firm's own primepmcorp.com Sacramento page under 'Available Listings.' Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "790d4c7c-ac69-4c82-8b46-0051bfab335c",
+   "domain": "weinrebmanagement.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model apartment-community; Weinreb Management, LLC (weinrebmanagement.com) operates 5 named apartment communities in the San Fernando Valley (Park Seville, The Chalet, The Majestic, The Manor, The Villa). None of the firm's own static pages expose live vacancy/pricing, but Apartments.com currently shows Park Seville with 2 available studio units at $1,795-$1,825/mo, matching the firm's address."
+  },
+  {
+   "scope": "account",
+   "account_id": "790d4c7c-ac69-4c82-8b46-0051bfab335c",
+   "domain": "weinrebmanagement.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_name",
+   "value": "the studio at Park Seville",
+   "source_url": "https://www.apartments.com/park-seville-sherman-oaks-ca/5t2re0p/",
+   "evidence": "weinrebmanagement.com/park-seville-apts.html names this exact property (14065 Moorpark Street, Sherman Oaks, CA 91423, Property Manager Janea Stoeffler), matching the Apartments.com listing's address exactly. Still on the firm feed today."
+  }
+ ]
+}

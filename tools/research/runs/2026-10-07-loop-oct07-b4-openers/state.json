@@ -1,0 +1,859 @@
+{
+ "kind": "openers",
+ "run_id": "2026-10-07-loop-oct07-b4-openers",
+ "label": "loop-oct07-b4-openers",
+ "started": "2026-10-07T20:34:41Z",
+ "today": "2026-10-07",
+ "source": "tools/planner/runs/2026-10-06-loop-oct07-b4-final-plan.json",
+ "facts_paths": [
+  "tools/research/runs/2026-10-07-loop-oct07-b4-listings-facts.json",
+  "tools/research/runs/2026-10-07-loop-oct07-b4-listings2-facts.json"
+ ],
+ "copy": "",
+ "people": {
+  "02c1fbe2-e0bb-40f7-bb67-407926659aef": {
+   "record_id": "02c1fbe2-e0bb-40f7-bb67-407926659aef",
+   "account_id": "6c7abdfd-525d-4251-b283-68a76ebfa722",
+   "first_name": "Jeff",
+   "job_title": "owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "primepropertypm.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "1823 P Street, Unit 5",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "6c7abdfd-525d-4251-b283-68a76ebfa722",
+     "domain": "primepropertypm.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; primepropertypm.com currently redirects to a broken Roya hosting error page, but the same company (same Hello@PrimePropertyPM.com email, same DRE #02249376) operates live at primepmcorp.com, branded Prime Property Group / Prime Property Management Corporate, Inc. Its Sacramento location page lists 1823 P Street Units 2, 3 and 5 as available. Zillow shows Units 2 and 5 as 'Off market' with no price-history section, so no Zillow days signal; Zumper's listing page for the address shows no explicit days-on-market figure either."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "6c7abdfd-525d-4251-b283-68a76ebfa722",
+     "domain": "primepropertypm.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "1823 P Street, Unit 5",
+     "source_url": "https://www.zumper.com/apartment-buildings/p1655748/1823-p-street-midtown-sacramento-ca",
+     "evidence": "Zumper lists 1823 P Street as 'Managed by Prime Property Management Corporate Inc' (same DRE #02249376); the identical unit description (Unit 5, 2bd/2ba, $2,450, move-in special) also appears on the firm's own primepmcorp.com Sacramento page under 'Available Listings.' Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "3",
+    "5",
+    "450",
+    "1823",
+    "02249376"
+   ],
+   "body": ""
+  },
+  "f6d664fa-50e8-436c-a8cc-2d6a706c2679": {
+   "record_id": "f6d664fa-50e8-436c-a8cc-2d6a706c2679",
+   "account_id": "6668ce1c-b328-496a-ba82-3dd23d591fbe",
+   "first_name": "Lowell",
+   "job_title": "Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "thevantagegroup.biz",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Deer Ridge II Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "6668ce1c-b328-496a-ba82-3dd23d591fbe",
+     "domain": "thevantagegroup.biz",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Vantage Management (part of The Vantage Group, Fyffe AL) is an affordable-housing/LIHTC operator of 63 senior and family apartment communities across AL/GA/SC/TN (thevantagegroup.biz/communities/); Deer Ridge II Apartments (deerridge2apartments.com) is one of those communities with a live 'Check Availability' CTA and is attributed to Vantage Management in its own footer."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "6668ce1c-b328-496a-ba82-3dd23d591fbe",
+     "domain": "thevantagegroup.biz",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "Deer Ridge II Apartments",
+     "source_url": "https://deerridge2apartments.com/",
+     "evidence": "The property's own site footer states 'This property is managed by Vantage Management' and the address/phone (256-273-0373) match the Vantage Group's communities directory listing for Deer Ridge II Apartments. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "63",
+    "256",
+    "273",
+    "0373"
+   ],
+   "body": ""
+  },
+  "3b1a07ad-92da-4e36-bd17-a6f33c2aee74": {
+   "record_id": "3b1a07ad-92da-4e36-bd17-a6f33c2aee74",
+   "account_id": "6c7abdfd-525d-4251-b283-68a76ebfa722",
+   "first_name": "Julie",
+   "job_title": "Leasing Manager, Property Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "primepropertypm.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "1823 P Street, Unit 5",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "6c7abdfd-525d-4251-b283-68a76ebfa722",
+     "domain": "primepropertypm.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; primepropertypm.com currently redirects to a broken Roya hosting error page, but the same company (same Hello@PrimePropertyPM.com email, same DRE #02249376) operates live at primepmcorp.com, branded Prime Property Group / Prime Property Management Corporate, Inc. Its Sacramento location page lists 1823 P Street Units 2, 3 and 5 as available. Zillow shows Units 2 and 5 as 'Off market' with no price-history section, so no Zillow days signal; Zumper's listing page for the address shows no explicit days-on-market figure either."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "6c7abdfd-525d-4251-b283-68a76ebfa722",
+     "domain": "primepropertypm.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "1823 P Street, Unit 5",
+     "source_url": "https://www.zumper.com/apartment-buildings/p1655748/1823-p-street-midtown-sacramento-ca",
+     "evidence": "Zumper lists 1823 P Street as 'Managed by Prime Property Management Corporate Inc' (same DRE #02249376); the identical unit description (Unit 5, 2bd/2ba, $2,450, move-in special) also appears on the firm's own primepmcorp.com Sacramento page under 'Available Listings.' Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "3",
+    "5",
+    "450",
+    "1823",
+    "02249376"
+   ],
+   "body": ""
+  },
+  "c968bd17-c99e-4266-b56a-574af5489b3e": {
+   "record_id": "c968bd17-c99e-4266-b56a-574af5489b3e",
+   "account_id": "6b8422a7-fe52-45ea-8b14-3ac804c3b11d",
+   "first_name": "Circle",
+   "job_title": "Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "circlepointhomes.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "3459 23rd Ave W",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "6b8422a7-fe52-45ea-8b14-3ac804c3b11d",
+     "domain": "circlepointhomes.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Circle Point Homes' own rentals page (circlepointhomes.com/rentals/) renders no static content (JS-driven), but the firm's tenant/listing portal on ShowMeTheRent.com shows several units under its name, including 3459 23rd Ave W. A dated listing was found for the Wabash Ave S duplex (8352/8354 Wabash Ave S, Seattle 98118) but its latest Zillow 'Listed for rent' event was 4/20/2026, i.e. 170 days before today (2026-10-07) -- over the 70-day cutoff, so it was excluded rather than picked."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "6b8422a7-fe52-45ea-8b14-3ac804c3b11d",
+     "domain": "circlepointhomes.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "3459 23rd Ave W",
+     "source_url": "https://www.showmetherent.com/company/details/Circle-Point-Homes-Property-Management-Inc/c9c9971b-3b0d-11e9-8c9e-1866da72afcc",
+     "evidence": "Listed under Circle Point Homes Property Management Inc's own company page on ShowMeTheRent.com, with the firm's phone number (206) 806-8597 attached to the listing."
+    }
+   },
+   "allowed_numbers": [
+    "4",
+    "07",
+    "10",
+    "20",
+    "23",
+    "70",
+    "170",
+    "206",
+    "806",
+    "2026",
+    "3459",
+    "8352",
+    "8354",
+    "8597",
+    "98118"
+   ],
+   "body": ""
+  },
+  "a4fd88cd-7d93-4bdc-b9ad-faebfa8cd34e": {
+   "record_id": "a4fd88cd-7d93-4bdc-b9ad-faebfa8cd34e",
+   "account_id": "649f31d3-3990-4130-85a6-987af9c8cc98",
+   "first_name": "Lexi",
+   "job_title": "Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "disruptequity.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at Array Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "649f31d3-3990-4130-85a6-987af9c8cc98",
+     "domain": "disruptequity.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; disruptequity.com/our-portfolio/ lists 'Array Apartments, Austin, TX 369 Units' as a Disrupt Equity property; har.com confirms Array is 'Managed by Emerge Living', Disrupt Equity's in-house property management company (disruptequity.com/join-our-team/ describes Emerge Living as their in-house multifamily manager). Zillow currently shows 9 units available at Array (arrayaustin.com/apartments/tx/austin/floor-plans), all starting at 'Now' with no per-unit days-on-market figures published."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "649f31d3-3990-4130-85a6-987af9c8cc98",
+     "domain": "disruptequity.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "the 1-bed at Array Apartments",
+     "source_url": "https://www.zillow.com/apartments/austin-tx/array/5Xht6V/",
+     "evidence": "har.com lists Array Apartments (2101 Burton Dr, Austin, TX) as 'Managed by Emerge Living', Disrupt Equity's in-house property management brand, and Array Apartments appears on disruptequity.com/our-portfolio/ as a Disrupt Equity property. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "9",
+    "369",
+    "2101"
+   ],
+   "body": ""
+  },
+  "0887d09e-8ac0-461f-82f1-1682e5c8eb6a": {
+   "record_id": "0887d09e-8ac0-461f-82f1-1682e5c8eb6a",
+   "account_id": "68293013-f50f-4054-9b23-6732cf717323",
+   "first_name": "MaryJane",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "monticelloproperties.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the B1 2-bedroom floor plan at Monticello Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "68293013-f50f-4054-9b23-6732cf717323",
+     "domain": "monticelloproperties.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Monticello Asset Management (Dallas, TX) runs DFW-area apartment communities via /our-communities; its Fort Worth community (monticellofortworth.com) is a ~116-unit garden apartment complex, a true apartment-community operator with no per-unit days signal (floor-plan/unit availability shown, but no listed-date or MLS/Zumper/HotPads days figure could be sourced for a specific unit)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "68293013-f50f-4054-9b23-6732cf717323",
+     "domain": "monticelloproperties.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "the B1 2-bedroom floor plan at Monticello Apartments",
+     "source_url": "https://www.monticellofortworth.com/floor-plans.aspx",
+     "evidence": "Monticello Apartments (154 N Bailey Ave, Fort Worth) is one of the communities under monticelloproperties.com/our-communities; its own site monticellofortworth.com lists the same address and the firm's leasing branding, and shows multiple floor plans (A1, A1-Alt, B1, C1) with available units. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "116",
+    "154"
+   ],
+   "body": ""
+  },
+  "d5ac4d27-852b-4ece-8bc3-0757cfe07357": {
+   "record_id": "d5ac4d27-852b-4ece-8bc3-0757cfe07357",
+   "account_id": "6928e258-b357-4b93-bdc7-a9379dbedeab",
+   "first_name": "Daniel",
+   "job_title": "founder",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "pcrapts.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Alexandria Tower",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "6928e258-b357-4b93-bdc7-a9379dbedeab",
+     "domain": "pcrapts.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; pcrapts.com = Pacific Crest Real Estate, an apartment-community operator managing 5 named LA communities since 1995 (per /about/). Each community has its own site but no per-unit availability/pricing is exposed in static HTML (the floor-plan/availability widget from apts247.com is JS-rendered), so no attributable per-address listing exists."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "6928e258-b357-4b93-bdc7-a9379dbedeab",
+     "domain": "pcrapts.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "Alexandria Tower",
+     "source_url": "https://www.alexandriatower.com",
+     "evidence": "Alexandria Tower is one of the 5 communities (Alexandria Tower, Brookside, KTown on Hobart, Sanborn @ Sunset Junction, Berendo Hollywood) linked directly from pcrapts.com's homepage as Pacific Crest Real Estate's own managed properties; its own community site was live when fetched today. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "5",
+    "247",
+    "1995"
+   ],
+   "body": ""
+  },
+  "ad91d981-e309-4f80-ab80-18c8f97b0aa7": {
+   "record_id": "ad91d981-e309-4f80-ab80-18c8f97b0aa7",
+   "account_id": "790d4c7c-ac69-4c82-8b46-0051bfab335c",
+   "first_name": "Brocha",
+   "job_title": "Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "weinrebmanagement.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the studio at Park Seville",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "790d4c7c-ac69-4c82-8b46-0051bfab335c",
+     "domain": "weinrebmanagement.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Weinreb Management, LLC (weinrebmanagement.com) operates 5 named apartment communities in the San Fernando Valley (Park Seville, The Chalet, The Majestic, The Manor, The Villa). None of the firm's own static pages expose live vacancy/pricing, but Apartments.com currently shows Park Seville with 2 available studio units at $1,795-$1,825/mo, matching the firm's address."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "790d4c7c-ac69-4c82-8b46-0051bfab335c",
+     "domain": "weinrebmanagement.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "the studio at Park Seville",
+     "source_url": "https://www.apartments.com/park-seville-sherman-oaks-ca/5t2re0p/",
+     "evidence": "weinrebmanagement.com/park-seville-apts.html names this exact property (14065 Moorpark Street, Sherman Oaks, CA 91423, Property Manager Janea Stoeffler), matching the Apartments.com listing's address exactly. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "5",
+    "795",
+    "825",
+    "14065",
+    "91423"
+   ],
+   "body": ""
+  },
+  "ceb66a0b-baf3-43ae-ba9f-aa4d3fcf78e4": {
+   "record_id": "ceb66a0b-baf3-43ae-ba9f-aa4d3fcf78e4",
+   "account_id": "676023bc-2d4c-4d74-88d2-8cb3839d52dd",
+   "first_name": "Micaela",
+   "job_title": "Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "ststreet.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the studio at 502 Elmwood Pl",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "676023bc-2d4c-4d74-88d2-8cb3839d52dd",
+     "domain": "ststreet.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; ststreet.com (State Street Properties, Austin TX, AppFolio-powered) carries live individually-listed units such as 502 Elmwood Pl #109, 4312 Speedway #102, and 1808 W 35th St #2, found via site search; none state an explicit listed date and all three are off-market/untracked on Zillow (checked), so no days figure could be sourced."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "676023bc-2d4c-4d74-88d2-8cb3839d52dd",
+     "domain": "ststreet.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "the studio at 502 Elmwood Pl",
+     "source_url": "https://www.ststreet.com/listings/detail/b6c81613-3c3d-4ac0-b647-c02781ef9a6e",
+     "evidence": "Listed on State Street Properties' own AppFolio-powered listings page at ststreet.com/listings/detail/..., with the firm's own contact number (512) 222-3870 and address 3500 Oakmont Blvd Suite 102, Austin, TX. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "35",
+    "102",
+    "109",
+    "222",
+    "502",
+    "512",
+    "1808",
+    "3500",
+    "3870",
+    "4312"
+   ],
+   "body": ""
+  },
+  "26a8cbe6-c8be-4f31-97e3-c1e32e89633f": {
+   "record_id": "26a8cbe6-c8be-4f31-97e3-c1e32e89633f",
+   "account_id": "655fd2c3-6e11-41f6-aaf4-98b98d0d950e",
+   "first_name": "Joshua",
+   "job_title": "Chief Executive Officer/President",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "connectonepropertymanagement.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "1430 Dubuque St, Apt A",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "655fd2c3-6e11-41f6-aaf4-98b98d0d950e",
+     "domain": "connectonepropertymanagement.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; connectonepropertymanagement.com redirects to jdpropmgmt.com ('Connect One - JD Property Management'), which is powered by AppFolio at janddmanagement.appfolio.com. That feed's /listings page includes 1430 Dubuque St APT A, Oceanside, CA. Zillow shows it listed for rent 9/1/2026 (36 days as of 2026-10-07), status Available now, with 'Professionally Managed by J&D Management' in the description."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "655fd2c3-6e11-41f6-aaf4-98b98d0d950e",
+     "domain": "connectonepropertymanagement.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "1430 Dubuque St, Apt A",
+     "source_url": "https://www.zillow.com/homes/1430-Dubuque-St-A-Oceanside,-CA-92058_rb/",
+     "evidence": "Zillow listing text states 'Professionally Managed by J&D Management'; the address appears on janddmanagement.appfolio.com/listings, the AppFolio feed linked from connectonepropertymanagement.com's redirect target jdpropmgmt.com. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "655fd2c3-6e11-41f6-aaf4-98b98d0d950e",
+     "domain": "connectonepropertymanagement.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_days",
+     "value": "36",
+     "source_url": "https://www.zillow.com/homes/1430-Dubuque-St-A-Oceanside,-CA-92058_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-07 minus listed 2026-09-01"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "9",
+    "01",
+    "07",
+    "09",
+    "10",
+    "36",
+    "1430",
+    "2026"
+   ],
+   "body": ""
+  },
+  "4d910f0a-db60-4549-b514-15f0e70a4711": {
+   "record_id": "4d910f0a-db60-4549-b514-15f0e70a4711",
+   "account_id": "64214807-fc90-486e-87ff-a61ac6f434a3",
+   "first_name": "David",
+   "job_title": "President",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "psatlanta.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "2775 New South Dr",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "64214807-fc90-486e-87ff-a61ac6f434a3",
+     "domain": "psatlanta.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; psatlanta.com/atlanta-homes-for-rent lists 2775 New South Dr among 19 own listings. Zillow shows it listed for rent 7/31/2026 (68 days as of 2026-10-07), status Available/Ready Now, source attributed to Property Services of Atlanta."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "64214807-fc90-486e-87ff-a61ac6f434a3",
+     "domain": "psatlanta.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "2775 New South Dr",
+     "source_url": "https://www.zillow.com/homes/2775-New-South-Dr-Marietta,-GA-30066_rb/",
+     "evidence": "Zillow's price-history source for this address is credited to 'Property Services of Atlanta' / 'Property Services Of Atlanta' (the same attribution appears across multiple other listings on psatlanta.com/atlanta-homes-for-rent), and the address appears on that feed page. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "64214807-fc90-486e-87ff-a61ac6f434a3",
+     "domain": "psatlanta.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_days",
+     "value": "68",
+     "source_url": "https://www.zillow.com/homes/2775-New-South-Dr-Marietta,-GA-30066_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-07 minus listed 2026-07-31"
+    }
+   },
+   "allowed_numbers": [
+    "7",
+    "07",
+    "10",
+    "19",
+    "31",
+    "68",
+    "2026",
+    "2775"
+   ],
+   "body": ""
+  },
+  "c07a3845-15a0-4731-bfc9-2fc1bf3f9480": {
+   "record_id": "c07a3845-15a0-4731-bfc9-2fc1bf3f9480",
+   "account_id": "655fd2c3-6e11-41f6-aaf4-98b98d0d950e",
+   "first_name": "Jessica",
+   "job_title": "Leasing Associate",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "connectonepropertymanagement.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "1430 Dubuque St, Apt A",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "655fd2c3-6e11-41f6-aaf4-98b98d0d950e",
+     "domain": "connectonepropertymanagement.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; connectonepropertymanagement.com redirects to jdpropmgmt.com ('Connect One - JD Property Management'), which is powered by AppFolio at janddmanagement.appfolio.com. That feed's /listings page includes 1430 Dubuque St APT A, Oceanside, CA. Zillow shows it listed for rent 9/1/2026 (36 days as of 2026-10-07), status Available now, with 'Professionally Managed by J&D Management' in the description."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "655fd2c3-6e11-41f6-aaf4-98b98d0d950e",
+     "domain": "connectonepropertymanagement.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "1430 Dubuque St, Apt A",
+     "source_url": "https://www.zillow.com/homes/1430-Dubuque-St-A-Oceanside,-CA-92058_rb/",
+     "evidence": "Zillow listing text states 'Professionally Managed by J&D Management'; the address appears on janddmanagement.appfolio.com/listings, the AppFolio feed linked from connectonepropertymanagement.com's redirect target jdpropmgmt.com. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "655fd2c3-6e11-41f6-aaf4-98b98d0d950e",
+     "domain": "connectonepropertymanagement.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_days",
+     "value": "36",
+     "source_url": "https://www.zillow.com/homes/1430-Dubuque-St-A-Oceanside,-CA-92058_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-07 minus listed 2026-09-01"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "9",
+    "01",
+    "07",
+    "09",
+    "10",
+    "36",
+    "1430",
+    "2026"
+   ],
+   "body": ""
+  },
+  "d081f2b5-8ea8-4eaf-9e68-2eafcbe96e38": {
+   "record_id": "d081f2b5-8ea8-4eaf-9e68-2eafcbe96e38",
+   "account_id": "6c7abdfd-525d-4251-b283-68a76ebfa722",
+   "first_name": "Micelia",
+   "job_title": "Leasing Assistant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "primepropertypm.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "1823 P Street, Unit 5",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "6c7abdfd-525d-4251-b283-68a76ebfa722",
+     "domain": "primepropertypm.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; primepropertypm.com currently redirects to a broken Roya hosting error page, but the same company (same Hello@PrimePropertyPM.com email, same DRE #02249376) operates live at primepmcorp.com, branded Prime Property Group / Prime Property Management Corporate, Inc. Its Sacramento location page lists 1823 P Street Units 2, 3 and 5 as available. Zillow shows Units 2 and 5 as 'Off market' with no price-history section, so no Zillow days signal; Zumper's listing page for the address shows no explicit days-on-market figure either."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "6c7abdfd-525d-4251-b283-68a76ebfa722",
+     "domain": "primepropertypm.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "1823 P Street, Unit 5",
+     "source_url": "https://www.zumper.com/apartment-buildings/p1655748/1823-p-street-midtown-sacramento-ca",
+     "evidence": "Zumper lists 1823 P Street as 'Managed by Prime Property Management Corporate Inc' (same DRE #02249376); the identical unit description (Unit 5, 2bd/2ba, $2,450, move-in special) also appears on the firm's own primepmcorp.com Sacramento page under 'Available Listings.' Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "3",
+    "5",
+    "450",
+    "1823",
+    "02249376"
+   ],
+   "body": ""
+  },
+  "2091387e-ef9e-4d26-8789-8cdc2442432e": {
+   "record_id": "2091387e-ef9e-4d26-8789-8cdc2442432e",
+   "account_id": "790d4c7c-ac69-4c82-8b46-0051bfab335c",
+   "first_name": "Yoni",
+   "job_title": "Director Of Leasing",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "weinrebmanagement.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the studio at Park Seville",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "790d4c7c-ac69-4c82-8b46-0051bfab335c",
+     "domain": "weinrebmanagement.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Weinreb Management, LLC (weinrebmanagement.com) operates 5 named apartment communities in the San Fernando Valley (Park Seville, The Chalet, The Majestic, The Manor, The Villa). None of the firm's own static pages expose live vacancy/pricing, but Apartments.com currently shows Park Seville with 2 available studio units at $1,795-$1,825/mo, matching the firm's address."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "790d4c7c-ac69-4c82-8b46-0051bfab335c",
+     "domain": "weinrebmanagement.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "the studio at Park Seville",
+     "source_url": "https://www.apartments.com/park-seville-sherman-oaks-ca/5t2re0p/",
+     "evidence": "weinrebmanagement.com/park-seville-apts.html names this exact property (14065 Moorpark Street, Sherman Oaks, CA 91423, Property Manager Janea Stoeffler), matching the Apartments.com listing's address exactly. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "5",
+    "795",
+    "825",
+    "14065",
+    "91423"
+   ],
+   "body": ""
+  }
+ },
+ "batches": {
+  "openers": [
+   [
+    "02c1fbe2-e0bb-40f7-bb67-407926659aef",
+    "f6d664fa-50e8-436c-a8cc-2d6a706c2679",
+    "3b1a07ad-92da-4e36-bd17-a6f33c2aee74",
+    "c968bd17-c99e-4266-b56a-574af5489b3e",
+    "a4fd88cd-7d93-4bdc-b9ad-faebfa8cd34e",
+    "0887d09e-8ac0-461f-82f1-1682e5c8eb6a",
+    "d5ac4d27-852b-4ece-8bc3-0757cfe07357",
+    "ad91d981-e309-4f80-ab80-18c8f97b0aa7",
+    "ceb66a0b-baf3-43ae-ba9f-aa4d3fcf78e4",
+    "26a8cbe6-c8be-4f31-97e3-c1e32e89633f"
+   ],
+   [
+    "4d910f0a-db60-4549-b514-15f0e70a4711",
+    "c07a3845-15a0-4731-bfc9-2fc1bf3f9480",
+    "d081f2b5-8ea8-4eaf-9e68-2eafcbe96e38",
+    "2091387e-ef9e-4d26-8789-8cdc2442432e"
+   ]
+  ]
+ },
+ "skipped": [
+  {
+   "id": "c3a53de0-06d7-47d3-90ec-f296618f82a6",
+   "reason": "openers:held",
+   "detail": "row 2 (nbmgmt.com): pick is held"
+  },
+  {
+   "id": "d7f3882b-260d-4c10-9f4a-fe399aa4ed94",
+   "reason": "openers:held",
+   "detail": "row 3 (greenivypropmgt.com): pick is held"
+  },
+  {
+   "id": "ba271cac-ad68-4b26-be5f-3e1b34d74f6a",
+   "reason": "openers:not_sales",
+   "detail": "row 6 (realtymortgageco.com): lane content"
+  },
+  {
+   "id": "bc2beff3-8b14-4f19-b22d-ee3d8b608aec",
+   "reason": "openers:not_sales",
+   "detail": "row 7 (ststreet.com): lane content"
+  },
+  {
+   "id": "50742e83-e8d8-4413-a233-2f65be3129db",
+   "reason": "openers:not_sales",
+   "detail": "row 9 (pcrapts.com): lane content"
+  },
+  {
+   "id": "dfc3d7b9-f785-4eae-9bb0-abff9d317f75",
+   "reason": "openers:not_sales",
+   "detail": "row 12 (realtymortgageco.com): lane content"
+  },
+  {
+   "id": "6e97297e-f7ca-42a2-873b-29f831e3f9ef",
+   "reason": "openers:held",
+   "detail": "row 13 (disruptequity.com): pick is held"
+  },
+  {
+   "id": "8f1766ee-3e2e-45d8-b48e-aa023476dc31",
+   "reason": "openers:held",
+   "detail": "row 14 (onerealestateinvestment.com): pick is held"
+  },
+  {
+   "id": "9b5e5a5d-e3ea-42c9-ac21-4b1a3f14a0fe",
+   "reason": "openers:not_sales",
+   "detail": "row 18 (roundroomboston.com): lane content"
+  },
+  {
+   "id": "2f8a0049-6a6f-43c6-a467-7c63b06d1a45",
+   "reason": "openers:held",
+   "detail": "row 20 (monticelloproperties.com): pick is held"
+  },
+  {
+   "id": "446fe7f9-a06d-45e3-9e31-1dd48080decd",
+   "reason": "openers:held",
+   "detail": "row 21 (roundroomboston.com): pick is held"
+  },
+  {
+   "id": "f0b25244-7dee-49d2-8231-c05f6f59a52b",
+   "reason": "openers:not_sales",
+   "detail": "row 25 (gordonjamesrealty.com): lane content"
+  },
+  {
+   "id": "30ac939f-70d6-4fa1-8837-2a56c82c81a7",
+   "reason": "openers:not_sales",
+   "detail": "row 27 (tiempoinc.com): lane content"
+  },
+  {
+   "id": "e5d5c8d8-36ea-4674-8a2b-4354e23bf30a",
+   "reason": "openers:not_sales",
+   "detail": "row 28 (safeharborrealty.biz): lane content"
+  }
+ ],
+ "ingested_at": "2026-10-07T20:44:00Z"
+}

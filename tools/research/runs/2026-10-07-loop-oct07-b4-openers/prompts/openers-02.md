@@ -1,0 +1,71 @@
+Read ~/.claude/skills/outreach-hooks/SKILL.md and ~/.claude/skills/human-copy/SKILL.md in full before answering.
+Then follow the outreach-hooks section "The opener variable: one personalized line per email", Sales (listing campaigns).
+
+# Sales openers · batch 2 of 2 · run 2026-10-07-loop-oct07-b4-openers
+
+Write ONE opener per person below: the single personalized line of a sales email.
+
+- One or two sentences, written fresh for this prospect from the facts. Never a fill-in-the-blank sentence.
+- Name exactly one listing, the listing_name given (the body that follows says "that listing").
+- Use only the facts below. No invented numbers: every number you write must appear in that person's facts. Never round, never guess a day count.
+- No em dashes or en dashes.
+- Never explain their business to them: state the fact, never diagnose why it happened.
+- Never a question: no question mark anywhere. The body asks the email's one question at the end.
+- Pick the one fact that makes the strongest plain observation for this firm; do not recite every fact.
+- Leasing managers and leasing agents (level L2 or L1): only say the listing is up, with the listing as the subject of the sentence ("829 Blue Hill Ln is up for rent over in Atlanta."). No how long it has been up, no day count, no price cuts, no vacancy count: to them it reads like a dig at their team. Owners and heads of leasing (L4, L3) may say how long it has been up or mention price cuts.
+- A day count is true on the research date and grows every day after. Prefer the listed month ("listed since mid July") when the facts give the date, or give the count as is; never add days.
+- Never narrate how you found it (no saw / read / noticed / came across / caught / stumbled on / checked out).
+- Vary the sentence shape across the batch: no two openers start with the same three words.
+- Keep the case you would type it in: the opener is its own paragraph, sent exactly as written.
+
+For this batch: State the fact; never diagnose why it happened, and never ask a question (the email asks its one question at the end). Pick the one fact that makes the strongest plain observation for this firm; do not recite every fact.
+
+## The people
+
+### 4d910f0a-db60-4549-b514-15f0e70a4711
+- first name: David
+- job title: President
+- persona / level: C-suite / L4
+- firm domain: psatlanta.com
+- facts:
+  - listing_category: with_days · evidence: listing_model per-address; psatlanta.com/atlanta-homes-for-rent lists 2775 New South Dr among 19 own listings. Zillow shows it listed for rent 7/31/2026 (68 days as of 2026-10-07), status Available/Ready Now, source attributed to Property Services of Atlanta. · source: (derived, no url)
+  - listing_name: 2775 New South Dr · evidence: Zillow's price-history source for this address is credited to 'Property Services of Atlanta' / 'Property Services Of Atlanta' (the same attribution appears across multiple other listings on psatlanta.com/atlanta-homes-for-rent), and the address appears on that feed page. Still on the firm feed today. · source: https://www.zillow.com/homes/2775-New-South-Dr-Marietta,-GA-30066_rb/
+  - listing_days: 68 · evidence: zillow_listed_for_rent; 2026-10-07 minus listed 2026-07-31 · source: https://www.zillow.com/homes/2775-New-South-Dr-Marietta,-GA-30066_rb/
+
+### c07a3845-15a0-4731-bfc9-2fc1bf3f9480
+- first name: Jessica
+- job title: Leasing Associate
+- persona / level: Leasing agent / L1
+- firm domain: connectonepropertymanagement.com
+- facts:
+  - listing_category: with_days · evidence: listing_model per-address; connectonepropertymanagement.com redirects to jdpropmgmt.com ('Connect One - JD Property Management'), which is powered by AppFolio at janddmanagement.appfolio.com. That feed's /listings page includes 1430 Dubuque St APT A, Oceanside, CA. Zillow shows it listed for rent 9/1/2026 (36 days as of 2026-10-07), status Available now, with 'Professionally Managed by J&D Management' in the description. · source: (derived, no url)
+  - listing_name: 1430 Dubuque St, Apt A · evidence: Zillow listing text states 'Professionally Managed by J&D Management'; the address appears on janddmanagement.appfolio.com/listings, the AppFolio feed linked from connectonepropertymanagement.com's redirect target jdpropmgmt.com. Still on the firm feed today. · source: https://www.zillow.com/homes/1430-Dubuque-St-A-Oceanside,-CA-92058_rb/
+  - listing_days: 36 · evidence: zillow_listed_for_rent; 2026-10-07 minus listed 2026-09-01 · source: https://www.zillow.com/homes/1430-Dubuque-St-A-Oceanside,-CA-92058_rb/
+
+### d081f2b5-8ea8-4eaf-9e68-2eafcbe96e38
+- first name: Micelia
+- job title: Leasing Assistant
+- persona / level: Leasing agent / L1
+- firm domain: primepropertypm.com
+- facts:
+  - listing_category: no_days · evidence: listing_model mixed; primepropertypm.com currently redirects to a broken Roya hosting error page, but the same company (same Hello@PrimePropertyPM.com email, same DRE #02249376) operates live at primepmcorp.com, branded Prime Property Group / Prime Property Management Corporate, Inc. Its Sacramento location page lists 1823 P Street Units 2, 3 and 5 as available. Zillow shows Units 2 and 5 as 'Off market' with no price-history section, so no Zillow days signal; Zumper's listing page for the address shows no explicit days-on-market figure either. · source: (derived, no url)
+  - listing_name: 1823 P Street, Unit 5 · evidence: Zumper lists 1823 P Street as 'Managed by Prime Property Management Corporate Inc' (same DRE #02249376); the identical unit description (Unit 5, 2bd/2ba, $2,450, move-in special) also appears on the firm's own primepmcorp.com Sacramento page under 'Available Listings.' Still on the firm feed today. · source: https://www.zumper.com/apartment-buildings/p1655748/1823-p-street-midtown-sacramento-ca
+
+### 2091387e-ef9e-4d26-8789-8cdc2442432e
+- first name: Yoni
+- job title: Director Of Leasing
+- persona / level: Head of leasing / L3
+- firm domain: weinrebmanagement.com
+- facts:
+  - listing_category: no_days · evidence: listing_model apartment-community; Weinreb Management, LLC (weinrebmanagement.com) operates 5 named apartment communities in the San Fernando Valley (Park Seville, The Chalet, The Majestic, The Manor, The Villa). None of the firm's own static pages expose live vacancy/pricing, but Apartments.com currently shows Park Seville with 2 available studio units at $1,795-$1,825/mo, matching the firm's address. · source: (derived, no url)
+  - listing_name: the studio at Park Seville · evidence: weinrebmanagement.com/park-seville-apts.html names this exact property (14065 Moorpark Street, Sherman Oaks, CA 91423, Property Manager Janea Stoeffler), matching the Apartments.com listing's address exactly. Still on the firm feed today. · source: https://www.apartments.com/park-seville-sherman-oaks-ca/5t2re0p/
+
+This batch has 4 people; your people array must have exactly 4 entries with these record_ids: 4d910f0a-db60-4549-b514-15f0e70a4711, c07a3845-15a0-4731-bfc9-2fc1bf3f9480, d081f2b5-8ea8-4eaf-9e68-2eafcbe96e38, 2091387e-ef9e-4d26-8789-8cdc2442432e.
+
+Respond with JSON matching this schema exactly (facts_used names the facts the opener uses; evidence is the fact and its source url):
+```json
+{"batch": 2, "people": [{"record_id": "", "opener": "", "facts_used": ["listing_name", "listing_days"], "evidence": "fact · url"}]}
+```
+
+Write the JSON to: /private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/wt-b2/tools/research/runs/2026-10-07-loop-oct07-b4-openers/responses/openers-02.json
+Write that JSON file and nothing else.

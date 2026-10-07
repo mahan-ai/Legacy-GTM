@@ -1,0 +1,107 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-07-loop-oct07-b4-openers-openers-prepare",
+ "label": "loop-oct07-b4-openers-openers-prepare",
+ "started": "2026-10-07T20:34:41Z",
+ "ended": "2026-10-07T20:34:41Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "openers",
+   "arrived": 28,
+   "passed": 14,
+   "stopped": [
+    {
+     "id": "c3a53de0-06d7-47d3-90ec-f296618f82a6",
+     "reason": "openers:held",
+     "detail": "row 2 (nbmgmt.com): pick is held"
+    },
+    {
+     "id": "d7f3882b-260d-4c10-9f4a-fe399aa4ed94",
+     "reason": "openers:held",
+     "detail": "row 3 (greenivypropmgt.com): pick is held"
+    },
+    {
+     "id": "ba271cac-ad68-4b26-be5f-3e1b34d74f6a",
+     "reason": "openers:not_sales",
+     "detail": "row 6 (realtymortgageco.com): lane content"
+    },
+    {
+     "id": "bc2beff3-8b14-4f19-b22d-ee3d8b608aec",
+     "reason": "openers:not_sales",
+     "detail": "row 7 (ststreet.com): lane content"
+    },
+    {
+     "id": "50742e83-e8d8-4413-a233-2f65be3129db",
+     "reason": "openers:not_sales",
+     "detail": "row 9 (pcrapts.com): lane content"
+    },
+    {
+     "id": "dfc3d7b9-f785-4eae-9bb0-abff9d317f75",
+     "reason": "openers:not_sales",
+     "detail": "row 12 (realtymortgageco.com): lane content"
+    },
+    {
+     "id": "6e97297e-f7ca-42a2-873b-29f831e3f9ef",
+     "reason": "openers:held",
+     "detail": "row 13 (disruptequity.com): pick is held"
+    },
+    {
+     "id": "8f1766ee-3e2e-45d8-b48e-aa023476dc31",
+     "reason": "openers:held",
+     "detail": "row 14 (onerealestateinvestment.com): pick is held"
+    },
+    {
+     "id": "9b5e5a5d-e3ea-42c9-ac21-4b1a3f14a0fe",
+     "reason": "openers:not_sales",
+     "detail": "row 18 (roundroomboston.com): lane content"
+    },
+    {
+     "id": "2f8a0049-6a6f-43c6-a467-7c63b06d1a45",
+     "reason": "openers:held",
+     "detail": "row 20 (monticelloproperties.com): pick is held"
+    },
+    {
+     "id": "446fe7f9-a06d-45e3-9e31-1dd48080decd",
+     "reason": "openers:held",
+     "detail": "row 21 (roundroomboston.com): pick is held"
+    },
+    {
+     "id": "f0b25244-7dee-49d2-8231-c05f6f59a52b",
+     "reason": "openers:not_sales",
+     "detail": "row 25 (gordonjamesrealty.com): lane content"
+    },
+    {
+     "id": "30ac939f-70d6-4fa1-8837-2a56c82c81a7",
+     "reason": "openers:not_sales",
+     "detail": "row 27 (tiempoinc.com): lane content"
+    },
+    {
+     "id": "e5d5c8d8-36ea-4674-8a2b-4354e23bf30a",
+     "reason": "openers:not_sales",
+     "detail": "row 28 (safeharborrealty.biz): lane content"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.003
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.003,
+  "by_stage": {
+   "openers": 0.003
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-07-loop-oct07-b4-openers",
+  "today": "2026-10-07",
+  "source": "tools/planner/runs/2026-10-06-loop-oct07-b4-final-plan.json",
+  "prompts": [
+   "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/wt-b2/tools/research/runs/2026-10-07-loop-oct07-b4-openers/prompts/openers-01.md",
+   "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/wt-b2/tools/research/runs/2026-10-07-loop-oct07-b4-openers/prompts/openers-02.md"
+  ]
+ }
+}

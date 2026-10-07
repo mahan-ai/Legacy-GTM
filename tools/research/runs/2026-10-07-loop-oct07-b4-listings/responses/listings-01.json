@@ -1,0 +1,101 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "60f5bf83-6b11-4324-b099-1b98a35094f7",
+      "domain": "nbmgmt.com",
+      "name": "New Bedford Management Corp",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "nbmgmt.com manages co-ops, condos and rental buildings across NYC's five boroughs but publishes no public listing feed. Its Sales and Leasing page (nbmgmt.com/services/sales-and-leasing/) is a service description only, and Rental/Board Applications pages (nbmgmt.com/rental-applications/, /new-bedford-application/) are application portals with no addresses, units, or 'available now' listings shown.",
+      "unknowns": "Checked homepage, sales-and-leasing, rental-applications, new-bedford-application, and homeowners-residents pages; did not individually check each of the 100+ buildings they manage for a separate listing published elsewhere."
+    },
+    {
+      "account_id": "62fd91af-7d0f-47c8-95a7-04a9ae890b12",
+      "domain": "roundroomboston.com",
+      "name": "Round Room Boston",
+      "listing_model": "per-address",
+      "live_listings": 12,
+      "feed_url": "https://ygl.is/roundroom-rentals",
+      "category": "with_days",
+      "listing": {
+        "name": "32 Linden St, #2",
+        "address_full": "32 Linden St, #2, Boston, MA 02134 (Allston)",
+        "days": 42,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-26",
+        "source_url": "https://www.zillow.com/homes/32-Linden-St-2-Boston,-MA-02134_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Zillow listing text itself includes the disclaimer 'Round Room is not liable for any errors or omissions', and the address matches a unit on Round Room's own rental search tool at ygl.is/roundroom-rentals (linked from roundroomboston.com)."
+      },
+      "evidence": "ygl.is/roundroom-rentals (Round Room's own rentals search, linked from roundroomboston.com) lists '32 Linden St., #2, Boston (Allston)'. Zillow shows that unit listed for rent 8/26/2026 (42 days as of 2026-10-07), status Available now, with Round Room named directly in the listing description.",
+      "unknowns": "Checked all 12 units on the ygl.is feed against Zillow; 6 others (8 Montfern Ave, 32 Brock St #3, 34 Linden St #2, 81 Academy Hill Rd #B, 17 Cufflin St #2, and the already-checked 32 Linden St) were either 70+ days by latest 'Listed for rent' date or had no own-feed match (120 Kenrick St, 21 Beacon St #7K, 73 Almont St #2, 63 Euston Rd, 50 Spring St, 118 Tremont resolved to off-market/sale Zillow pages with no rental price history). 32 Linden St #2 is the oldest clean under-70-day match found. The roundroomboston.com/search-listings pages are MLS-mirrored sale/rental listings (shown with an unreliable 'Days On Site' counter) and were not used for days."
+    },
+    {
+      "account_id": "64214807-fc90-486e-87ff-a61ac6f434a3",
+      "domain": "psatlanta.com",
+      "name": "Property Services of Atlanta",
+      "listing_model": "per-address",
+      "live_listings": 19,
+      "feed_url": "https://www.psatlanta.com/atlanta-homes-for-rent",
+      "category": "with_days",
+      "listing": {
+        "name": "2775 New South Dr",
+        "address_full": "2775 New South Dr, Marietta, GA 30066",
+        "days": 68,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-07-31",
+        "source_url": "https://www.zillow.com/homes/2775-New-South-Dr-Marietta,-GA-30066_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Zillow's price-history source for this address is credited to 'Property Services of Atlanta' / 'Property Services Of Atlanta' (the same attribution appears across multiple other listings on psatlanta.com/atlanta-homes-for-rent), and the address appears on that feed page."
+      },
+      "evidence": "psatlanta.com/atlanta-homes-for-rent lists 2775 New South Dr among 19 own listings. Zillow shows it listed for rent 7/31/2026 (68 days as of 2026-10-07), status Available/Ready Now, source attributed to Property Services of Atlanta.",
+      "unknowns": "Checked all 19 addresses on the feed via Zillow (via Exa fetch, batched). Two (4341 Old Lake Dr, 912 Sweetwater Grv) resolved to for-sale/home-value Zillow pages with no rental data. One candidate at the same 68-day mark (3296 Millwood Trl SE) was excluded because its own description says 'MOVE-IN PENDING', making it unsafe to call a clean live listing; 2775 New South Dr had no such caveat. Could not independently verify the firm's exact legal name beyond the 'Property Services of Atlanta' credit in Zillow's source lines."
+    },
+    {
+      "account_id": "649f31d3-3990-4130-85a6-987af9c8cc98",
+      "domain": "disruptequity.com",
+      "name": "Disrupt Equity",
+      "listing_model": "apartment-community",
+      "live_listings": 9,
+      "feed_url": "https://www.arrayaustin.com/apartments/tx/austin/floor-plans",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at Array Apartments",
+        "address_full": "2101 Burton Dr, Austin, TX 78741",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.zillow.com/apartments/austin-tx/array/5Xht6V/",
+        "still_live_on_feed": true,
+        "attribution": "har.com lists Array Apartments (2101 Burton Dr, Austin, TX) as 'Managed by Emerge Living', Disrupt Equity's in-house property management brand, and Array Apartments appears on disruptequity.com/our-portfolio/ as a Disrupt Equity property."
+      },
+      "evidence": "disruptequity.com/our-portfolio/ lists 'Array Apartments, Austin, TX 369 Units' as a Disrupt Equity property; har.com confirms Array is 'Managed by Emerge Living', Disrupt Equity's in-house property management company (disruptequity.com/join-our-team/ describes Emerge Living as their in-house multifamily manager). Zillow currently shows 9 units available at Array (arrayaustin.com/apartments/tx/austin/floor-plans), all starting at 'Now' with no per-unit days-on-market figures published.",
+      "unknowns": "Disrupt Equity itself is the investment/ownership entity, not a leasing contact; it has no per-address rental feed of its own. Could not confirm whether Emerge Living runs arrayaustin.com directly or via a third-party leasing vendor, and did not check the rest of Disrupt Equity's multifamily portfolio (Parkwyn Townhomes, Hollister Place, Rayfords Edge, Everson Apartments, Hilltop Apartments) for comparison."
+    },
+    {
+      "account_id": "655fd2c3-6e11-41f6-aaf4-98b98d0d950e",
+      "domain": "connectonepropertymanagement.com",
+      "name": "Connect One Property Management (J&D Management)",
+      "listing_model": "per-address",
+      "live_listings": 23,
+      "feed_url": "https://janddmanagement.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "1430 Dubuque St, Apt A",
+        "address_full": "1430 Dubuque St, Apt A, Oceanside, CA 92058",
+        "days": 36,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-01",
+        "source_url": "https://www.zillow.com/homes/1430-Dubuque-St-A-Oceanside,-CA-92058_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Zillow listing text states 'Professionally Managed by J&D Management'; the address appears on janddmanagement.appfolio.com/listings, the AppFolio feed linked from connectonepropertymanagement.com's redirect target jdpropmgmt.com."
+      },
+      "evidence": "connectonepropertymanagement.com redirects to jdpropmgmt.com ('Connect One - JD Property Management'), which is powered by AppFolio at janddmanagement.appfolio.com. That feed's /listings page includes 1430 Dubuque St APT A, Oceanside, CA. Zillow shows it listed for rent 9/1/2026 (36 days as of 2026-10-07), status Available now, with 'Professionally Managed by J&D Management' in the description.",
+      "unknowns": "The AppFolio feed has 23 live units; checked 15 of them on Zillow (via Exa fetch, 3 batches). Most of the others checked were under 30 days (no explicit older candidate found) or had future availability dates without a usable listed-for-rent date within 30-69 days; 8 addresses (8935-8973 Valencia St, 4392 1/2 Louisiana St unit, 612 Delaware St #P, 266 S Magnolia Ave #202, and a few duplicates) were not checked and could contain an older under-70-day listing than the one picked."
+    }
+  ]
+}

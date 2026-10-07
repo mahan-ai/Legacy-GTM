@@ -1,0 +1,92 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "676023bc-2d4c-4d74-88d2-8cb3839d52dd",
+      "domain": "ststreet.com",
+      "name": "State Street Properties / State Street Property Management, LLC",
+      "listing_model": "mixed",
+      "live_listings": 3,
+      "feed_url": "https://www.ststreet.com/Availability",
+      "category": "no_days",
+      "listing": {
+        "name": "the studio at 502 Elmwood Pl",
+        "address_full": "502 Elmwood Pl, Unit 109, Austin, TX 78705",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.ststreet.com/listings/detail/b6c81613-3c3d-4ac0-b647-c02781ef9a6e",
+        "still_live_on_feed": true,
+        "attribution": "Listed on State Street Properties' own AppFolio-powered listings page at ststreet.com/listings/detail/..., with the firm's own contact number (512) 222-3870 and address 3500 Oakmont Blvd Suite 102, Austin, TX."
+      },
+      "evidence": "ststreet.com (State Street Properties, Austin TX, AppFolio-powered) carries live individually-listed units such as 502 Elmwood Pl #109, 4312 Speedway #102, and 1808 W 35th St #2, found via site search; none state an explicit listed date and all three are off-market/untracked on Zillow (checked), so no days figure could be sourced.",
+      "unknowns": "No explicit days-on-market figure for any of the three live units found; could not determine which is oldest since Zillow shows them as off-market with no price history and no MLS/Zumper/HotPads record was found for any."
+    },
+    {
+      "account_id": "67c33141-c97b-4510-97a9-e1fed6d5d4e4",
+      "domain": "tiempoinc.com",
+      "name": "Tiempo Inc. (Chicanos Por La Causa, Inc.)",
+      "listing_model": "apartment-community",
+      "live_listings": 0,
+      "feed_url": "https://tiempoinc.reslisting.com/",
+      "category": "none",
+      "listing": null,
+      "evidence": "Tiempo Inc. (a CPLC nonprofit for-profit subsidiary, Phoenix AZ) manages its own RentCafe-style listing search at tiempoinc.com/searchlisting.aspx, but the communities checked are income-restricted affordable/LIHTC housing: e.g. Ascent on Broadway (316 W Broadway Rd, Phoenix) requires household income at/below 40-60% AMI per apartments.com and apartmentfinder.com, and Guadalupe Barrio Nuevo is a HUD Section 8/236 community.",
+      "unknowns": "Did not check every property in Tiempo's ~15-20 community portfolio individually for a possible unrestricted market-rate unit; treated the portfolio as subsidized/income-restricted based on the two largest/most prominent communities checked, per the rule excluding subsidized waitlists."
+    },
+    {
+      "account_id": "680f22d5-21ad-4b78-af93-805c671d176c",
+      "domain": "onerealestateinvestment.com",
+      "name": "One Real Estate Investment (OREI)",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "onerealestateinvestment.com is OREI's investor/developer-facing portfolio site (Miami-based multifamily investment and asset-management firm, $2B+ portfolio, 11,000+ units); it lists owned communities (e.g. The One at Fayetteville, The One at Millington) as investment assets with no per-unit listings, availability page, or consumer leasing feed anywhere on the domain.",
+      "unknowns": "Did not check whether individual OREI-owned communities have their own separate consumer leasing websites (e.g. a dedicated community domain), since those would not be on onerealestateinvestment.com itself and the firm's own domain carries no leasing feed to attribute a listing to."
+    },
+    {
+      "account_id": "68293013-f50f-4054-9b23-6732cf717323",
+      "domain": "monticelloproperties.com",
+      "name": "Monticello Asset Management, Inc. (Monticello Properties)",
+      "listing_model": "apartment-community",
+      "live_listings": 8,
+      "feed_url": "https://www.monticelloproperties.com/our-communities",
+      "category": "no_days",
+      "listing": {
+        "name": "the B1 2-bedroom floor plan at Monticello Apartments",
+        "address_full": "154 N Bailey Ave, Fort Worth, TX 76107",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.monticellofortworth.com/floor-plans.aspx",
+        "still_live_on_feed": true,
+        "attribution": "Monticello Apartments (154 N Bailey Ave, Fort Worth) is one of the communities under monticelloproperties.com/our-communities; its own site monticellofortworth.com lists the same address and the firm's leasing branding, and shows multiple floor plans (A1, A1-Alt, B1, C1) with available units."
+      },
+      "evidence": "Monticello Asset Management (Dallas, TX) runs DFW-area apartment communities via /our-communities; its Fort Worth community (monticellofortworth.com) is a ~116-unit garden apartment complex, a true apartment-community operator with no per-unit days signal (floor-plan/unit availability shown, but no listed-date or MLS/Zumper/HotPads days figure could be sourced for a specific unit).",
+      "unknowns": "Did not verify a current, same-day availability count for any specific unit number (third-party ILS snapshots for this community showed inconsistent/likely-stale availability dates), so no days figure is reported; apartment-community model means no per-unit days exist by rule."
+    },
+    {
+      "account_id": "683965ee-c0cf-446f-9429-985f272ce8fd",
+      "domain": "greenivypropmgt.com",
+      "name": "Green Ivy Realty & Property Management Inc",
+      "listing_model": "per-address",
+      "live_listings": 5,
+      "feed_url": "https://greenivypropmgt.com/green-ivy-rental-listings/",
+      "category": "with_days",
+      "listing": {
+        "name": "1250 W Van Buren St - 415",
+        "address_full": "1250 W Van Buren St, APT 415, Chicago, IL 60607",
+        "days": 62,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-06",
+        "source_url": "https://www.zillow.com/homes/1250-W-Van-Buren-St-415-Chicago,-IL-60607_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Listed on Green Ivy's own ShowMojo feed (embedded at greenivypropmgt.com/green-ivy-rental-listings/, mapsearch ID 9bf55e50df); the Zillow listing's description, address, and 'HALF MONTH FREE RENT INCENTIVE' wording match the ShowMojo listing text verbatim."
+      },
+      "evidence": "Green Ivy's homepage links to a ShowMojo-powered rental listings page with 5 live Chicago-area units; the oldest-looking one, 1250 W Van Buren St #415 (move-in incentive offered), shows a Zillow price-history row 'Listed for rent' on 8/6/2026, giving 62 days as of 2026-10-07, under the 70-day cutoff.",
+      "unknowns": "Did not check Zillow days for the other 4 live units (9007 LaCrosse Ave 1S/2S/1N, 4305 N Lincoln Ave) since the Van Buren unit's move-in incentive made it the clear oldest-looking candidate and it already cleared under-70 with a sourced date."
+    }
+  ]
+}
