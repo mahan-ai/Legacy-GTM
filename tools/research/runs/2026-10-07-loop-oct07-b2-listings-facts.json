@@ -1,0 +1,182 @@
+{
+ "run_id": "2026-10-07-loop-oct07-b2-listings",
+ "generated_at": "2026-10-07T19:10:08Z",
+ "facts": [
+  {
+   "scope": "account",
+   "account_id": "1ed7ef2b-6262-4d5a-8e89-385c63dda3df",
+   "domain": "northwoodoffice.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_category",
+   "value": "none",
+   "source_url": "",
+   "evidence": "listing_model none-found; Northwood Office is a Charlotte, NC commercial office real estate firm (leasing/development/property management of office buildings like 11605 N Community House Rd). It lists available office suites (e.g. 'Suite 1000, Available 11.1.26' at northwoodoffice.com/suite-1000), not residential rental units, so no Zillow/Zumper/HotPads-type residential listing exists for it."
+  },
+  {
+   "scope": "account",
+   "account_id": "22bff310-01e7-499d-86f1-dab38aff9495",
+   "domain": "sunworldgroup.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_category",
+   "value": "none",
+   "source_url": "",
+   "evidence": "listing_model none-found; SunWorld Group's own AppFolio feed (linked from sunworldgroup.com via thesunworldgroup.appfolio.com) returns the message 'We currently have no available properties for rent' with the no_vacancies block rendered, confirmed via curl fetch of the listings page."
+  },
+  {
+   "scope": "account",
+   "account_id": "14ce6413-4764-435f-a9f3-d5cd848adcf8",
+   "domain": "phoenixpropertymgmt.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_category",
+   "value": "none",
+   "source_url": "",
+   "evidence": "listing_model none-found; phoenixpropertymgmt.com ('Simply Property Management', Propertyware tenant 'paiellirealtyincdbasimplypropertymanagement') links to an Our Properties page listing only city filter categories (Avondale, Surprise, Goodyear, Litchfield Park, Tolleson Rentals) with no individual unit/address rendered, via both curl and Exa fetch (checked twice, including a larger maxCharacters pull)."
+  },
+  {
+   "scope": "account",
+   "account_id": "1ed74fa3-1490-4575-9ed2-c11317aaa848",
+   "domain": "rentupm.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_category",
+   "value": "none",
+   "source_url": "",
+   "evidence": "listing_model none-found; rentupm.com (United Properties of West Michigan, Grand Rapids MI, 1348 Front Ave NW) is blocked from curl by Cloudflare; its 'See Available Rentals' page was fetched via Exa and rendered only marketing/testimonial text and staff bios, no address or unit listed. No AppFolio/Buildium/Rentvine-branded subdomain for this firm was found in search."
+  },
+  {
+   "scope": "account",
+   "account_id": "2007a26e-e86e-4801-81fc-b0d50c4a572e",
+   "domain": "elyproperties.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model apartment-community; elyproperties.com (Ely Properties, Inc., Austin TX, student/campus-area multi-family) manages ~19 scattered small Austin buildings with numbered units (2529 Rio Grande, 2008 San Antonio St, 508 Elmwood Place, 914 W 26th, etc.), confirmed live today on ShowMeTheRent.com under the firm's own name and phone number. No per-unit listed date or days-on-market figure was available from that source, and the per-unit numbering across many buildings fits the apartment-community pattern where no per-unit days exist."
+  },
+  {
+   "scope": "account",
+   "account_id": "2007a26e-e86e-4801-81fc-b0d50c4a572e",
+   "domain": "elyproperties.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_name",
+   "value": "the 3-bed at 2529 Rio Grande",
+   "source_url": "https://www.showmetherent.com/company/details/Ely-Properties-Inc-/d247db2b-3b10-11e9-bf6f-1866da9ee416",
+   "evidence": "Listed on ShowMeTheRent.com directly under the company name 'Ely Properties, Inc.' with phone (512) 476-1976, matching elyproperties.com's listed office phone (512-476-1976); elyproperties.com's own For Lease page did not render individual units (likely client-side JS). Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "27030ae1-0a8f-4bb5-b3ec-06cf7e334d94",
+   "domain": "mgmmgmt.net",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model apartment-community; MGM Property Management (mgmmgmt.net, Minneapolis MN) runs 13 apartment communities per Apartments.com's PMC page for 'MGM Property Management Co.'; New Boston Square at 2015 Central Ave NE is on MGM's own rental-properties list and shows a currently available 2-bed on Apartments.com. As an apartment-community operator, no per-unit days-on-market figure exists."
+  },
+  {
+   "scope": "account",
+   "account_id": "27030ae1-0a8f-4bb5-b3ec-06cf7e334d94",
+   "domain": "mgmmgmt.net",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_name",
+   "value": "the 2-bed at New Boston Square",
+   "source_url": "https://www.apartments.com/pmc/mgm-property-management-co/d2x65ch/",
+   "evidence": "2015 Central Avenue NE, Minneapolis MN 55418 is New Boston Square on mgmmgmt.net/rental-properties/ (manager email newboston@mgmmgmt.net); Apartments.com's MGM Property Management Co. portfolio page shows this same address currently listing a 2-bed from $1,725-$1,830 Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "29669e29-671e-4b5a-928a-30f3475831da",
+   "domain": "solil.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model apartment-community; Solil Management is a NYC landlord that owns and manages its own buildings directly ('No-Fee Apartments... Solil Management, LLC. manages and owns all of its properties'). Its residential page lists each building with current bedroom-type pricing; 145 East 16th Street shows an available Studio. No per-unit days figure is published, consistent with a multi-building owner-operator rather than per-address brokerage listings."
+  },
+  {
+   "scope": "account",
+   "account_id": "29669e29-671e-4b5a-928a-30f3475831da",
+   "domain": "solil.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_name",
+   "value": "the studio at 145 East 16th Street",
+   "source_url": "https://www.solil.com/residential/",
+   "evidence": "Listed directly on Solil's own Residential page (solil.com/residential/), which states Solil owns and manages all of its properties; 145 East 16th Street shows a Studio from $4,600 as currently available Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "2c7bf56f-e8d2-4cef-bd7e-672b8e34869b",
+   "domain": "shoremanagement.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_category",
+   "value": "with_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; Shore Management (San Diego, DRE#01272492) runs a 31-listing AppFolio feed at shoremanagement.appfolio.com/listings, one address per unit. Checked Zillow price history for the lowest-id (oldest-looking) addresses on that feed: 5156 Dawes St (listed 9/10/2026, 27 days, under the 30-day floor), 1553 Felspar St (listed 10/6/2026, 1 day), 722 Turquoise St (listed 10/2/2026, 5 days), and several others that were off-market or resolved to the wrong city on Zillow. 510 20th St #1 (listing id 215) was listed for rent 9/3/2026 per Zillow's price history, giving 34 days as of 2026-10-07, which is both the oldest dated figure found in the 30-69 range and still live on Shore's own feed."
+  },
+  {
+   "scope": "account",
+   "account_id": "2c7bf56f-e8d2-4cef-bd7e-672b8e34869b",
+   "domain": "shoremanagement.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_name",
+   "value": "510 20th Street #1",
+   "source_url": "https://www.zillow.com/homes/510-20th-St-Apt-1-San-Diego,-CA-92102_rb/",
+   "evidence": "Zillow listing text: 'Shore Management is the only authorized agent contracted to represent the owner for the rental of this property. DRE #01272492' which matches Shore Management, Inc.'s DRE#01272492 shown in its own site footer; address matches listing id 215 currently live on shoremanagement.appfolio.com/listings Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "2c7bf56f-e8d2-4cef-bd7e-672b8e34869b",
+   "domain": "shoremanagement.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_days",
+   "value": "34",
+   "source_url": "https://www.zillow.com/homes/510-20th-St-Apt-1-San-Diego,-CA-92102_rb/",
+   "evidence": "zillow_listed_for_rent; 2026-10-07 minus listed 2026-09-03"
+  },
+  {
+   "scope": "account",
+   "account_id": "2df67a9c-cc2a-4caa-9062-daa8b1d001e9",
+   "domain": "asdenproperties.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_category",
+   "value": "none",
+   "source_url": "",
+   "evidence": "listing_model apartment-community; Asden Properties runs a portfolio of apartment buildings across the Bronx, Miami, Houston, Columbus, Memphis, and New Jersey (asdenproperties.com/*-rentals pages), but its own homepage availability counters read '0 Property' for every single market (Memphis, Miami, New Jersey, Houston, Columbus). The per-market rental pages (e.g. bronx-rentals) are static portfolio/marketing pages with no vacancy or 'available now' content. A nearby Sheridan Ave unit found on HotPads was a different address/owner (910 Sheridan Ave, not Asden's 1511 Sheridan Ave) and could not be attributed to Asden."
+  },
+  {
+   "scope": "account",
+   "account_id": "2f17b230-6ebd-44ae-871f-9134c81d91dd",
+   "domain": "citadelnyc.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_category",
+   "value": "none",
+   "source_url": "",
+   "evidence": "listing_model per-address; Citadel Property Management Corp.'s own site (citadelnyc.com/residential-rentals/) has no live listing data, just marketing copy. Its broker Michael Crespo's StreetEasy agent page (streeteasy.com/citadel, attributed via 'Listing by Citadel Property Management Corp. (513 E 13th Street, New York, NY 10009)', matching Citadel's own address) shows 4 'for rent' units at 26-19 2nd Street, Astoria. Checking Zillow price history: #205 was listed for rent 6/18/2026 (111 days as of 2026-10-07, over the 70-day cutoff), #401 last listed 7/3/2025 (over a year, also well past 70 days), and #302/#503 both show as off-market on Zillow. No qualifying live listing under 70 days was found."
+  },
+  {
+   "scope": "account",
+   "account_id": "32815b88-88e4-4f07-851c-f3678ef7a69c",
+   "domain": "kearny.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_category",
+   "value": "none",
+   "source_url": "",
+   "evidence": "listing_model none-found; kearny.com is Kearny Real Estate Company, a vertically integrated commercial real estate investment/development/asset-and-property-management firm (office, industrial, land) in Southern California (https://kearny.com/, https://kearny.com/team/). Its Projects page lists assets with leasing handled by third-party brokers (e.g. CBRE for Emerald Plaza and Heritage Corporate Center, Colliers for Irwindale Gateway) rather than a self-hosted rental listing feed (https://kearny.com/projects/, https://kearny.com/all-projects/). No AppFolio/Buildium/Rent Manager/Rentvine/ShowMojo/Tenant Turner/nesthub subdomain or 'available rentals' page was found; checked kearny.com directly (Cloudflare-blocked via curl, confirmed via Exa fetch/search instead) and via site search for 'available for lease properties'."
+  }
+ ]
+}

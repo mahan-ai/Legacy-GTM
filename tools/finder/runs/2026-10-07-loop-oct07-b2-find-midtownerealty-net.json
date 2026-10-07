@@ -1,0 +1,245 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-07-loop-oct07-b2-find-midtownerealty-net",
+ "label": "loop-oct07-b2-find-midtownerealty-net",
+ "started": "2026-10-07T18:21:47Z",
+ "ended": "2026-10-07T18:22:42Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.676
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:midtownerealty.net:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:midtownerealty.net:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    },
+    {
+     "id": "pull:midtownerealty.net:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.523
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 37.394
+  },
+  {
+   "name": "extract",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "xr:midtownerealty.net:1",
+     "reason": "extract:incomplete_name",
+     "detail": "Mitch / co-owner"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "label",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:midtownerealty.net:ACwAAALlHwEB8ETWuZ7hwfrY1MgID6yI4lW9K1E",
+     "reason": "label:company_mismatch",
+     "detail": "MidTowne Realty and Financial Services"
+    },
+    {
+     "id": "li:midtownerealty.net:ACwAAALlHwEB8ETWuZ7hwfrY1MgID6yI4lW9K1E",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 2.664
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:midtownerealty.net:ACwAAALlHwEB8ETWuZ7hwfrY1MgID6yI4lW9K1E",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAALlHwEB8ETWuZ7hwfrY1MgID6yI4lW9K1E -> https://www.linkedin.com/in/carolle-cotter-85532314"
+    },
+    {
+     "id": "li:midtownerealty.net:ACwAAAGDdT0BZaVfpKnsRjXOq7wmrpaHIJGv-lo",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAGDdT0BZaVfpKnsRjXOq7wmrpaHIJGv-lo -> https://www.linkedin.com/in/nora-losada-8516068"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:midtownerealty.net",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.038,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000399,
+  "total_usd": 0.0384,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0384,
+  "usd_per_person": 0.0128
+ },
+ "timings": {
+  "total_seconds": 53.258,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.676,
+   "linkedin": 11.523,
+   "website": 37.394,
+   "extract": 0.001,
+   "label": 2.664,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/wt-b2/tools/finder/runs/2026-10-07-loop-oct07-b2-find-midtownerealty-net-people.csv",
+  "accounts_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/wt-b2/tools/finder/runs/2026-10-07-loop-oct07-b2-find-midtownerealty-net-accounts.csv",
+  "source_list": "finder-persona-2026-10-07",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0384,
+   "by_kind": {
+    "persona_profile": 0.038,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 5.6e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "midtownerealty.net",
+    "record_id": "1ec94c16-e119-4c13-9d01-29e8c67dd767",
+    "identity": {
+     "attio_name": "Midtowne Realty",
+     "site_name": "Midtowne Realty, Inc.",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/midtowne-realty-inc",
+     "linkedin": "https://www.linkedin.com/company/midtowne-realty-inc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": ""
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.midtownerealty.net/"
+    ],
+    "people_found": 3,
+    "by_persona": {
+     "C-suite": 3
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3
+  },
+  "found_via_counts": {
+   "linkedin": 2,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "midtownerealty.net",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

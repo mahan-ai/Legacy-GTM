@@ -1,0 +1,47 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "30d5b4f1-ba4c-4e44-a648-f3194b0e6fdf",
+      "domain": "nyonlinerealty.com",
+      "name": "New York Online Realty",
+      "listing_model": "per-address",
+      "live_listings": 12,
+      "feed_url": "https://nyonlinerealty.managebuilding.com/Resident/public/rentals",
+      "category": "no_days",
+      "listing": {
+        "name": "938 Atlantic Ave",
+        "address_full": "938 Atlantic Ave, Baldwin, NY 11510",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.zillow.com/homes/938-Atlantic-Ave-Baldwin,-NY-11510_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Address and asking rent ($2,000, reduced to $1,750) match the listing on New York Online Realty's own Buildium/ManageBuilding rentals feed, which shows '938 Atlantic Avenue, Baldwin, NY 11510, $2,000, available July 15'."
+      },
+      "evidence": "The firm's own rentals feed (nyonlinerealty.managebuilding.com/Resident/public/rentals) lists 938 Atlantic Ave, Baldwin, NY 11510 as currently available. On Zillow (zillow.com/homes/938-Atlantic-Ave-Baldwin,-NY-11510_rb/), the matching unit's price history shows the latest 'Listed for rent' event on 9/29/2026, i.e. 8 days before today (2026-10-07), under the 30-day floor, so it goes to no_days per the rules rather than reporting a days figure.",
+      "unknowns": "Could not confirm a 30-69 day listing for this firm. Other candidates on the feed were excluded: 270 Baldwin Rd APT 6, Hempstead (Zillow 'Listed for rent' 7/23/2026 → 76 days) and 254 Stewart Ave #2B, Hempstead (Zillow 'Listed for rent' 7/28/2026 → 71 days) are both 70+ days and were not picked. 254 Stewart Ave #2C's Zillow page returned no rental price history (showed a sale/home-value page instead), so it could not be verified as a dated live rental. The remaining feed items (918 E Jericho Turnpike suites/room/parking, Sunrise Highway office suites, 133 Wastson Ave and 127 Watson Ave units in East Orange, NJ) are commercial or out-of-state and were not found on Zillow rental pages; not checked on MLS mirrors/Zumper/HotPads given budget."
+    },
+    {
+      "account_id": "37c0f268-4246-4332-b20e-18e56ca2fef7",
+      "domain": "quorumrealestate.com",
+      "name": "Quorum Real Estate & Property Management Inc.",
+      "listing_model": "per-address",
+      "live_listings": 14,
+      "feed_url": "https://quorumrealestate.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "1800 Taylor Ave N #110",
+        "address_full": "1800 Taylor Ave N, APT 110, Seattle, WA 98109",
+        "days": 62,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-06",
+        "source_url": "https://www.zillow.com/homes/1800-Taylor-Ave-N-110-Seattle,-WA-98109_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Address (1800 Taylor Ave N, APT 110, Seattle, WA 98109) matches a live listing-item on Quorum Real Estate's own AppFolio feed (quorumrealestate.appfolio.com/listings, listing id 1), and the Zillow description/price match the AppFolio listing."
+      },
+      "evidence": "quorumrealestate.appfolio.com/listings shows 1800 Taylor Ave N #110, Seattle, WA 98109 as a live listing-item (lowest listing id on the page). Its Zillow page (zillow.com/homes/1800-Taylor-Ave-N-110-Seattle,-WA-98109_rb/) price history shows the latest 'Listed for rent' event on 8/6/2026, which is 62 days before today (2026-10-07), confirmed via Zillow, not the 'days on Zillow' counter (which read 61). 2111-13 Nob Hill Ave N, Seattle, WA 98109 (also on the feed) ties at 62 days (latest 'Listed for rent' 8/6/2026) but was not chosen over this one since both are equally oldest; Taylor Ave N was picked as the listing_1 (lowest id) entry.",
+      "unknowns": "Checked 6 of the ~14 live listings on the feed (the lowest-id/oldest-looking ones plus two mid-range ones) against Zillow; did not check the remaining ~8 (e.g. 7904 207th Pl NE Redmond, 3535 43rd Ave W Seattle, 4402 Densmore Ave N Seattle, 21311 52nd Ave W Mountlake Terrace, 7519 Greenwood Ave N Seattle, 133 Queen Anne Ave N #304) given budget, so one of those could in principle be older while still under 70 days; none fetched successfully matched for comparison."
+    }
+  ]
+}

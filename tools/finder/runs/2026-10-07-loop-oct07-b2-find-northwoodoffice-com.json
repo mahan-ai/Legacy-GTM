@@ -1,0 +1,259 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-07-loop-oct07-b2-find-northwoodoffice-com",
+ "label": "loop-oct07-b2-find-northwoodoffice-com",
+ "started": "2026-10-07T18:21:47Z",
+ "ended": "2026-10-07T18:23:26Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.059
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:northwoodoffice.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:northwoodoffice.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    },
+    {
+     "id": "pull:northwoodoffice.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.478
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 73.379
+  },
+  {
+   "name": "extract",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.002
+  },
+  {
+   "name": "label",
+   "arrived": 8,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:northwoodoffice.com:clifton-coble",
+     "reason": "label:not_target",
+     "detail": "SVP Development"
+    },
+    {
+     "id": "web:northwoodoffice.com:ted-mueller",
+     "reason": "label:not_target",
+     "detail": "SVP IT and Operations"
+    },
+    {
+     "id": "web:northwoodoffice.com:christina-thigpen",
+     "reason": "label:not_target",
+     "detail": "SVP Marketing & Communications"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:northwoodoffice.com:ACwAAA_Quc8BpUCFDbkVFzugJTh-x4WxuGuPvWA",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    },
+    {
+     "id": "li:northwoodoffice.com:ACwAAAqMRYYBl0nVgXNEkCtO1Q0dkTVswKc8J5A",
+     "reason": "label:model",
+     "detail": "Head of leasing"
+    },
+    {
+     "id": "web:northwoodoffice.com:tom-pizzo",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 11.053
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:northwoodoffice.com:ACwAAA_Quc8BpUCFDbkVFzugJTh-x4WxuGuPvWA",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAA_Quc8BpUCFDbkVFzugJTh-x4WxuGuPvWA -> https://www.linkedin.com/in/mccauleyleah"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:northwoodoffice.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.035,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000574,
+  "total_usd": 0.0356,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0356,
+  "usd_per_person": 0.0071
+ },
+ "timings": {
+  "total_seconds": 96.971,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.059,
+   "linkedin": 11.478,
+   "website": 73.379,
+   "extract": 0.002,
+   "label": 11.053,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/wt-b2/tools/finder/runs/2026-10-07-loop-oct07-b2-find-northwoodoffice-com-people.csv",
+  "accounts_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/wt-b2/tools/finder/runs/2026-10-07-loop-oct07-b2-find-northwoodoffice-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-07",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0356,
+   "by_kind": {
+    "persona_profile": 0.035,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000206,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "northwoodoffice.com",
+    "record_id": "1ed7ef2b-6262-4d5a-8e89-385c63dda3df",
+    "identity": {
+     "attio_name": "Northwood Office",
+     "site_name": "Northwood Office",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/northwood-office",
+     "linkedin": "https://www.linkedin.com/company/northwood-office",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": ""
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.northwoodoffice.com/team"
+    ],
+    "people_found": 5,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of leasing": 2,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of leasing": 2,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "website": 3,
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "northwoodoffice.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

@@ -1,0 +1,74 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "1ed7ef2b-6262-4d5a-8e89-385c63dda3df",
+      "domain": "northwoodoffice.com",
+      "name": "Northwood Office",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.northwoodoffice.com/services/property-management",
+      "category": "none",
+      "listing": null,
+      "evidence": "Northwood Office is a Charlotte, NC commercial office real estate firm (leasing/development/property management of office buildings like 11605 N Community House Rd). It lists available office suites (e.g. 'Suite 1000, Available 11.1.26' at northwoodoffice.com/suite-1000), not residential rental units, so no Zillow/Zumper/HotPads-type residential listing exists for it.",
+      "unknowns": "Did not check every office-suite availability page; this account has no residential rental inventory to which the days-on-market method applies."
+    },
+    {
+      "account_id": "22bff310-01e7-499d-86f1-dab38aff9495",
+      "domain": "sunworldgroup.com",
+      "name": "SunWorld Group Inc.",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://thesunworldgroup.appfolio.com/listings",
+      "category": "none",
+      "listing": null,
+      "evidence": "SunWorld Group's own AppFolio feed (linked from sunworldgroup.com via thesunworldgroup.appfolio.com) returns the message 'We currently have no available properties for rent' with the no_vacancies block rendered, confirmed via curl fetch of the listings page.",
+      "unknowns": "None beyond the feed itself; no other listing source (Zillow, MLS mirrors, Zumper, HotPads) was checked because the firm's own feed shows zero live units."
+    },
+    {
+      "account_id": "14ce6413-4764-435f-a9f3-d5cd848adcf8",
+      "domain": "phoenixpropertymgmt.com",
+      "name": "Simply Property Management",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://phoenixpropertymgmt.com/our-properties/",
+      "category": "none",
+      "listing": null,
+      "evidence": "phoenixpropertymgmt.com ('Simply Property Management', Propertyware tenant 'paiellirealtyincdbasimplypropertymanagement') links to an Our Properties page listing only city filter categories (Avondale, Surprise, Goodyear, Litchfield Park, Tolleson Rentals) with no individual unit/address rendered, via both curl and Exa fetch (checked twice, including a larger maxCharacters pull).",
+      "unknowns": "The listings widget may be rendered by client-side JS that neither curl nor the Exa fetch executed, so a hidden live unit cannot be fully ruled out; no units were visible in either fetch."
+    },
+    {
+      "account_id": "1ed74fa3-1490-4575-9ed2-c11317aaa848",
+      "domain": "rentupm.com",
+      "name": "United Properties of West Michigan",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.rentupm.com/available-west-michigan-properties/",
+      "category": "none",
+      "listing": null,
+      "evidence": "rentupm.com (United Properties of West Michigan, Grand Rapids MI, 1348 Front Ave NW) is blocked from curl by Cloudflare; its 'See Available Rentals' page was fetched via Exa and rendered only marketing/testimonial text and staff bios, no address or unit listed. No AppFolio/Buildium/Rentvine-branded subdomain for this firm was found in search.",
+      "unknowns": "Could not confirm the actual listings widget content (likely client-side rendered) within the call budget; could not identify which PM software platform hosts their live listings, so zero live units is not fully confirmed, only that none were visible."
+    },
+    {
+      "account_id": "2007a26e-e86e-4801-81fc-b0d50c4a572e",
+      "domain": "elyproperties.com",
+      "name": "Ely Properties, Inc.",
+      "listing_model": "apartment-community",
+      "live_listings": 19,
+      "feed_url": "https://elyproperties.com/for-lease/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 3-bed at 2529 Rio Grande",
+        "address_full": "2529 Rio Grande St #86, Austin, TX 78705",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.showmetherent.com/company/details/Ely-Properties-Inc-/d247db2b-3b10-11e9-bf6f-1866da9ee416",
+        "still_live_on_feed": true,
+        "attribution": "Listed on ShowMeTheRent.com directly under the company name 'Ely Properties, Inc.' with phone (512) 476-1976, matching elyproperties.com's listed office phone (512-476-1976); elyproperties.com's own For Lease page did not render individual units (likely client-side JS)."
+      },
+      "evidence": "elyproperties.com (Ely Properties, Inc., Austin TX, student/campus-area multi-family) manages ~19 scattered small Austin buildings with numbered units (2529 Rio Grande, 2008 San Antonio St, 508 Elmwood Place, 914 W 26th, etc.), confirmed live today on ShowMeTheRent.com under the firm's own name and phone number. No per-unit listed date or days-on-market figure was available from that source, and the per-unit numbering across many buildings fits the apartment-community pattern where no per-unit days exist.",
+      "unknowns": "Did not check Zillow/MLS mirrors/Zumper/HotPads for any individual unit's listed date; elyproperties.com's own listings page did not render unit data for direct confirmation on the firm's own site."
+    }
+  ]
+}

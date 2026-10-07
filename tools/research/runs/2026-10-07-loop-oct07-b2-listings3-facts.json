@@ -1,0 +1,39 @@
+{
+ "run_id": "2026-10-07-loop-oct07-b2-listings3",
+ "generated_at": "2026-10-07T19:41:23Z",
+ "facts": [
+  {
+   "scope": "account",
+   "account_id": "1dc8770f-53ff-4ce2-9f32-175600002f86",
+   "domain": "realwise.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_category",
+   "value": "with_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; realwisepm.com/rental-search/residential-rentals/ lists 512 Pearl St, Medford, OR 97504 at $1395/mo, 2bd/1ba, matching the Zillow rental listing at https://www.zillow.com/homes/512-Pearl-St,-Medford,-OR-97504_rb/ whose Price History shows the latest 'Listed for rent' event on 8/25/2026, i.e. 43 days before 2026-10-07. Two other RealWise listings (2515 Nonpareil Rd, Sutherlin OR \u2014 listed 7/10/2026, 89 days; 1188 SW Derek Ln, Grants Pass OR \u2014 listed 7/23/2026, 76 days) were checked and excluded for being 70+ days."
+  },
+  {
+   "scope": "account",
+   "account_id": "1dc8770f-53ff-4ce2-9f32-175600002f86",
+   "domain": "realwise.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_name",
+   "value": "512 Pearl St",
+   "source_url": "https://www.zillow.com/homes/512-Pearl-St,-Medford,-OR-97504_rb/",
+   "evidence": "Listed on realwisepm.com/rental-search/residential-rentals/ with matching address, rent ($1395/mo), bed/bath/sqft (2bd/1ba/933sqft) and description template ('Tentatively available late September... DEPOSIT-FREE OPTION... Obligo'); Zillow rental page for this address shows the identical description and rent. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "1dc8770f-53ff-4ce2-9f32-175600002f86",
+   "domain": "realwise.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_days",
+   "value": "43",
+   "source_url": "https://www.zillow.com/homes/512-Pearl-St,-Medford,-OR-97504_rb/",
+   "evidence": "zillow_listed_for_rent; 2026-10-07 minus listed 2026-08-25"
+  }
+ ]
+}

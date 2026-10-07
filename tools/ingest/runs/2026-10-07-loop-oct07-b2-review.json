@@ -1,0 +1,239 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-10-07-loop-oct07-b2-review",
+ "label": "loop-oct07-b2-review",
+ "started": "2026-10-07T19:49:37Z",
+ "ended": "2026-10-07T19:49:57Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "review",
+   "arrived": 21,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "e525ba0b-0efa-4712-b5d7-cc0e492af8d3",
+     "reason": "review:missing_variable",
+     "detail": "e525ba0b-0efa-4712-b5d7-cc0e492af8d3 outreach_hook"
+    },
+    {
+     "id": "0bdfc6ff-8ad3-42c5-b435-574871a260d4",
+     "reason": "review:missing_variable",
+     "detail": "0bdfc6ff-8ad3-42c5-b435-574871a260d4 outreach_hook"
+    },
+    {
+     "id": "66b9433d-6aad-46b1-9beb-ad037707ea4e",
+     "reason": "review:not_personalized",
+     "detail": "4091649"
+    },
+    {
+     "id": "7fb5020f-e154-41d5-87e1-3587e5967061",
+     "reason": "review:not_personalized",
+     "detail": "4091656"
+    },
+    {
+     "id": "139f7932-83a0-4206-be93-4e6afc5b54d2",
+     "reason": "review:not_personalized",
+     "detail": "4091649"
+    },
+    {
+     "id": "9b5af72d-2fd7-41b5-8298-3612c25a9db7",
+     "reason": "review:not_personalized",
+     "detail": "4091660"
+    },
+    {
+     "id": "6cae205d-d2d2-4b4e-a0f7-bfbb0dcd863e",
+     "reason": "review:not_personalized",
+     "detail": "4091649"
+    },
+    {
+     "id": "3405bfee-ab52-4523-91a8-fc84a5dce32b",
+     "reason": "review:missing_variable",
+     "detail": "3405bfee-ab52-4523-91a8-fc84a5dce32b outreach_hook"
+    },
+    {
+     "id": "67098155-f9a1-4f6c-800c-e16495aa2bc6",
+     "reason": "review:missing_variable",
+     "detail": "67098155-f9a1-4f6c-800c-e16495aa2bc6 outreach_hook"
+    },
+    {
+     "id": "1cfc260b-480d-42f2-809d-534ba4030a3f",
+     "reason": "review:not_personalized",
+     "detail": "4091660"
+    },
+    {
+     "id": "ed329e29-a022-4eef-8660-ad315499691a",
+     "reason": "review:missing_variable",
+     "detail": "ed329e29-a022-4eef-8660-ad315499691a outreach_hook"
+    }
+   ],
+   "flags": [],
+   "seconds": 19.799
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 19.799,
+  "by_stage": {
+   "review": 19.799
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "review": {
+   "picks": 21,
+   "rendered": 10,
+   "written": 10,
+   "unchanged": 0,
+   "approval_kept": 0,
+   "reset_to_draft": 0,
+   "by_reason": {
+    "review:missing_variable": 5,
+    "review:not_personalized": 6
+   },
+   "renders": [
+    {
+     "record_id": "6f11bfdd-7d72-40be-9e00-70ffc0695c06",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "510 20th Street #1",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-09"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: 510 20th Street #1\n\nHi Dan,\n\n510 20th Street #1 has been up for rent in San Diego since early September.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 510 20th Street #1\n\nHi Dan,\n\n510 20th Street #1 has been up for rent in San Diego since early September.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "5fbdc942-d420-40c8-b98c-f7bad4fd45ee",
+     "campaign_id": "4091654",
+     "campaign_name": "sales/Leasing/L2/Manager/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "the studio at 145 East 16th Street",
+      "_campaign": "sales/Leasing/L2/Manager/11-250/slow-listing",
+      "_expires_at": "2026-10-09"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L2/Manager/11-250/slow-listing\n\nVariant A\nSubject: the studio at 145 East 16th Street\n\nHi Harrison,\n\nThe studio at 145 East 16th Street is up for rent over in Gramercy.\n\nWe can put a separate number on listings like that one, so your main line stays as is. It answers every call and inquiry and books the tour onto your calendar. Anything about pricing or policy comes straight to you, so it never guesses.\n\nWhen you're out on tours, who's catching the calls on it?\n\nBest,\nLuka\n\nVariant B\nSubject: the studio at 145 East 16th Street\n\nHi Harrison,\n\nThe studio at 145 East 16th Street is up for rent over in Gramercy.\n\nWe can put a separate number on listings like that one, so your main line stays as is. After you close, it answers every call and inquiry and books the tours onto your calendar, so the morning starts with tours already set.\n\nWhat happens to the calls that come in after you close?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "2a77001f-38a9-4b82-b3bd-6e7e110db9f2",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "512 Pearl St",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-09"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: 512 Pearl St\n\nHi Rob,\n\nSince late August, 512 Pearl St in Medford has been listed for rent.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 512 Pearl St\n\nHi Rob,\n\nSince late August, 512 Pearl St in Medford has been listed for rent.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "0a928d11-0d60-4cbf-9351-046379a95ed1",
+     "campaign_id": "4091659",
+     "campaign_name": "sales/Leasing/L1/Agent/11-250/intro",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "510 20th Street #1",
+      "_campaign": "sales/Leasing/L1/Agent/11-250/intro",
+      "_expires_at": "2026-10-09"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L1/Agent/11-250/intro\n\nVariant A\nSubject: 510 20th Street #1\n\nHi Bree,\n\nOver in Sherman Heights, 510 20th Street #1 is up for rent.\n\nI'm building ai that picks up the calls you miss when you're out on a showing or stuck on another call. It puts the tour on your calendar, so the showing and the lease stay yours.\n\nHow often does the phone ring while you're not available?\n\nBest,\nLuka\n\nVariant B\nSubject: 510 20th Street #1\n\nHi Bree,\n\nOver in Sherman Heights, 510 20th Street #1 is up for rent.\n\nWe can set up a number for listings like that one that picks up the late calls and puts the tours on your calendar, so you get your evenings back.\n\nDo you end up answering those after hours?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "9d7cceb0-f08b-4be5-ab42-fc4d4b9425aa",
+     "campaign_id": "4091659",
+     "campaign_name": "sales/Leasing/L1/Agent/11-250/intro",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "the 2-bed at New Boston Square",
+      "_campaign": "sales/Leasing/L1/Agent/11-250/intro",
+      "_expires_at": "2026-10-09"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L1/Agent/11-250/intro\n\nVariant A\nSubject: the 2-bed at New Boston Square\n\nHi Faviola,\n\nThe 2-bed at New Boston Square, over on Central Ave NE, is listed for rent.\n\nI'm building ai that picks up the calls you miss when you're out on a showing or stuck on another call. It puts the tour on your calendar, so the showing and the lease stay yours.\n\nHow often does the phone ring while you're not available?\n\nBest,\nLuka\n\nVariant B\nSubject: the 2-bed at New Boston Square\n\nHi Faviola,\n\nThe 2-bed at New Boston Square, over on Central Ave NE, is listed for rent.\n\nWe can set up a number for listings like that one that picks up the late calls and puts the tours on your calendar, so you get your evenings back.\n\nDo you end up answering those after hours?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "e47e2807-5d52-44b9-8b64-bdda1ee3d1b3",
+     "campaign_id": "4091654",
+     "campaign_name": "sales/Leasing/L2/Manager/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "the 2-bed at New Boston Square",
+      "_campaign": "sales/Leasing/L2/Manager/11-250/slow-listing",
+      "_expires_at": "2026-10-09"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L2/Manager/11-250/slow-listing\n\nVariant A\nSubject: the 2-bed at New Boston Square\n\nHi Nico,\n\nRight now the 2-bed at New Boston Square is up for rent in Minneapolis.\n\nWe can put a separate number on listings like that one, so your main line stays as is. It answers every call and inquiry and books the tour onto your calendar. Anything about pricing or policy comes straight to you, so it never guesses.\n\nWhen you're out on tours, who's catching the calls on it?\n\nBest,\nLuka\n\nVariant B\nSubject: the 2-bed at New Boston Square\n\nHi Nico,\n\nRight now the 2-bed at New Boston Square is up for rent in Minneapolis.\n\nWe can put a separate number on listings like that one, so your main line stays as is. After you close, it answers every call and inquiry and books the tours onto your calendar, so the morning starts with tours already set.\n\nWhat happens to the calls that come in after you close?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "d33816b4-5955-4019-89b7-cc0b8244eac7",
+     "campaign_id": "4091659",
+     "campaign_name": "sales/Leasing/L1/Agent/11-250/intro",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "the studio at 145 East 16th Street",
+      "_campaign": "sales/Leasing/L1/Agent/11-250/intro",
+      "_expires_at": "2026-10-09"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L1/Agent/11-250/intro\n\nVariant A\nSubject: the studio at 145 East 16th Street\n\nHi Sean,\n\nUp for rent in a postwar doorman building is the studio at 145 East 16th Street.\n\nI'm building ai that picks up the calls you miss when you're out on a showing or stuck on another call. It puts the tour on your calendar, so the showing and the lease stay yours.\n\nHow often does the phone ring while you're not available?\n\nBest,\nLuka\n\nVariant B\nSubject: the studio at 145 East 16th Street\n\nHi Sean,\n\nUp for rent in a postwar doorman building is the studio at 145 East 16th Street.\n\nWe can set up a number for listings like that one that picks up the late calls and puts the tours on your calendar, so you get your evenings back.\n\nDo you end up answering those after hours?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "ee7a6a8d-025c-4f7e-84f3-567f857f7076",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "1800 Taylor Ave N #110",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-09"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: 1800 Taylor Ave N #110\n\nHi Felix,\n\nRent on 1800 Taylor Ave N #110 has come down a few times since it went up in early August.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 1800 Taylor Ave N #110\n\nHi Felix,\n\nRent on 1800 Taylor Ave N #110 has come down a few times since it went up in early August.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "c2d41493-080f-41fb-aa16-7736e1e70c1f",
+     "campaign_id": "4091651",
+     "campaign_name": "sales/Leasing/L3/Head/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "the studio at 145 East 16th Street",
+      "_campaign": "sales/Leasing/L3/Head/11-250/slow-listing",
+      "_expires_at": "2026-10-09"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L3/Head/11-250/slow-listing\n\nVariant A\nSubject: the studio at 145 East 16th Street\n\nHi April,\n\nStarting at $4,600 a month, the studio at 145 East 16th Street is listed for rent.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, free, we'll set up one like it that takes the calls nobody can get to, nights and weekends, and books the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: the studio at 145 East 16th Street\n\nHi April,\n\nStarting at $4,600 a month, the studio at 145 East 16th Street is listed for rent.\n\nRentEngine found more than half of rental leads come in after hours.\n\nFor 30 days, free, we'll answer the calls on that listing that nobody can get to and put the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWho picks up the calls on it after 6pm right now?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "36a1cedf-ceb1-4886-b798-ac4fd9219686",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "the 3-bed at 2529 Rio Grande",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-09"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: the 3-bed at 2529 Rio Grande\n\nHi Matt,\n\nYou've got the 3-bed at 2529 Rio Grande up for rent in Austin.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: the 3-bed at 2529 Rio Grande\n\nHi Matt,\n\nYou've got the 3-bed at 2529 Rio Grande up for rent in Austin.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    }
+   ]
+  }
+ }
+}

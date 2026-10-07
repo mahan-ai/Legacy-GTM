@@ -1,0 +1,26 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "1dc8770f-53ff-4ce2-9f32-175600002f86",
+      "domain": "realwise.com",
+      "name": "RealWise Property Management",
+      "listing_model": "per-address",
+      "live_listings": 15,
+      "feed_url": "https://realwisepm.com/rental-search/residential-rentals/",
+      "category": "with_days",
+      "listing": {
+        "name": "512 Pearl St",
+        "address_full": "512 Pearl St, Medford, OR 97504",
+        "days": 43,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-25",
+        "source_url": "https://www.zillow.com/homes/512-Pearl-St,-Medford,-OR-97504_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Listed on realwisepm.com/rental-search/residential-rentals/ with matching address, rent ($1395/mo), bed/bath/sqft (2bd/1ba/933sqft) and description template ('Tentatively available late September... DEPOSIT-FREE OPTION... Obligo'); Zillow rental page for this address shows the identical description and rent."
+      },
+      "evidence": "realwisepm.com/rental-search/residential-rentals/ lists 512 Pearl St, Medford, OR 97504 at $1395/mo, 2bd/1ba, matching the Zillow rental listing at https://www.zillow.com/homes/512-Pearl-St,-Medford,-OR-97504_rb/ whose Price History shows the latest 'Listed for rent' event on 8/25/2026, i.e. 43 days before 2026-10-07. Two other RealWise listings (2515 Nonpareil Rd, Sutherlin OR — listed 7/10/2026, 89 days; 1188 SW Derek Ln, Grants Pass OR — listed 7/23/2026, 76 days) were checked and excluded for being 70+ days.",
+      "unknowns": "170 NW 30th St, Redmond OR 97756 (a RealWise listing with a $1000 move-in special, suggesting it may be older/stale) had no resolvable Zillow rental page (Zillow resolved that address to a for-sale/Zestimate page, not a rental listing), and Zumper/Apartments.com/ApartmentList/HotPads results for it showed no explicit list date or days-on-market figure ('Updated 5+ Days Ago' only), so it could not be dated or ruled in/out; it may in fact be older than 512 Pearl St but is left out for lack of a sourced number. Did not check every address on RealWise's other regional pages (Central Oregon, Vancouver/Portland) within the per-account Exa budget, so the true oldest-under-70 listing could be among those unchecked addresses."
+    }
+  ]
+}

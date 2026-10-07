@@ -1,0 +1,691 @@
+{
+ "kind": "openers",
+ "run_id": "2026-10-07-loop-oct07-b2-openers",
+ "label": "loop-oct07-b2-openers",
+ "started": "2026-10-07T19:42:56Z",
+ "today": "2026-10-07",
+ "source": "tools/planner/runs/2026-10-06-loop-oct07-b2-final-plan.json",
+ "facts_paths": [
+  "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/wt-b2/tools/research/runs/2026-10-07-loop-oct07-b2-listings-facts.json",
+  "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/wt-b2/tools/research/runs/2026-10-07-loop-oct07-b2-listings2-facts.json",
+  "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/wt-b2/tools/research/runs/2026-10-07-loop-oct07-b2-listings3-facts.json"
+ ],
+ "copy": "",
+ "people": {
+  "6f11bfdd-7d72-40be-9e00-70ffc0695c06": {
+   "record_id": "6f11bfdd-7d72-40be-9e00-70ffc0695c06",
+   "account_id": "2c7bf56f-e8d2-4cef-bd7e-672b8e34869b",
+   "first_name": "Dan",
+   "job_title": "Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "shoremanagement.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "510 20th Street #1",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "2c7bf56f-e8d2-4cef-bd7e-672b8e34869b",
+     "domain": "shoremanagement.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Shore Management (San Diego, DRE#01272492) runs a 31-listing AppFolio feed at shoremanagement.appfolio.com/listings, one address per unit. Checked Zillow price history for the lowest-id (oldest-looking) addresses on that feed: 5156 Dawes St (listed 9/10/2026, 27 days, under the 30-day floor), 1553 Felspar St (listed 10/6/2026, 1 day), 722 Turquoise St (listed 10/2/2026, 5 days), and several others that were off-market or resolved to the wrong city on Zillow. 510 20th St #1 (listing id 215) was listed for rent 9/3/2026 per Zillow's price history, giving 34 days as of 2026-10-07, which is both the oldest dated figure found in the 30-69 range and still live on Shore's own feed."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "2c7bf56f-e8d2-4cef-bd7e-672b8e34869b",
+     "domain": "shoremanagement.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "510 20th Street #1",
+     "source_url": "https://www.zillow.com/homes/510-20th-St-Apt-1-San-Diego,-CA-92102_rb/",
+     "evidence": "Zillow listing text: 'Shore Management is the only authorized agent contracted to represent the owner for the rental of this property. DRE #01272492' which matches Shore Management, Inc.'s DRE#01272492 shown in its own site footer; address matches listing id 215 currently live on shoremanagement.appfolio.com/listings Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "2c7bf56f-e8d2-4cef-bd7e-672b8e34869b",
+     "domain": "shoremanagement.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_days",
+     "value": "34",
+     "source_url": "https://www.zillow.com/homes/510-20th-St-Apt-1-San-Diego,-CA-92102_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-07 minus listed 2026-09-03"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "5",
+    "6",
+    "9",
+    "03",
+    "07",
+    "09",
+    "10",
+    "20",
+    "27",
+    "30",
+    "31",
+    "34",
+    "69",
+    "215",
+    "510",
+    "722",
+    "1553",
+    "2026",
+    "5156",
+    "01272492"
+   ],
+   "body": ""
+  },
+  "5fbdc942-d420-40c8-b98c-f7bad4fd45ee": {
+   "record_id": "5fbdc942-d420-40c8-b98c-f7bad4fd45ee",
+   "account_id": "29669e29-671e-4b5a-928a-30f3475831da",
+   "first_name": "Harrison",
+   "job_title": "Commercial Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "solil.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the studio at 145 East 16th Street",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "29669e29-671e-4b5a-928a-30f3475831da",
+     "domain": "solil.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Solil Management is a NYC landlord that owns and manages its own buildings directly ('No-Fee Apartments... Solil Management, LLC. manages and owns all of its properties'). Its residential page lists each building with current bedroom-type pricing; 145 East 16th Street shows an available Studio. No per-unit days figure is published, consistent with a multi-building owner-operator rather than per-address brokerage listings."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "29669e29-671e-4b5a-928a-30f3475831da",
+     "domain": "solil.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "the studio at 145 East 16th Street",
+     "source_url": "https://www.solil.com/residential/",
+     "evidence": "Listed directly on Solil's own Residential page (solil.com/residential/), which states Solil owns and manages all of its properties; 145 East 16th Street shows a Studio from $4,600 as currently available Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "4",
+    "16",
+    "145",
+    "600"
+   ],
+   "body": ""
+  },
+  "2a77001f-38a9-4b82-b3bd-6e7e110db9f2": {
+   "record_id": "2a77001f-38a9-4b82-b3bd-6e7e110db9f2",
+   "account_id": "1dc8770f-53ff-4ce2-9f32-175600002f86",
+   "first_name": "Rob",
+   "job_title": "Founder",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "realwise.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "512 Pearl St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "1dc8770f-53ff-4ce2-9f32-175600002f86",
+     "domain": "realwise.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; realwisepm.com/rental-search/residential-rentals/ lists 512 Pearl St, Medford, OR 97504 at $1395/mo, 2bd/1ba, matching the Zillow rental listing at https://www.zillow.com/homes/512-Pearl-St,-Medford,-OR-97504_rb/ whose Price History shows the latest 'Listed for rent' event on 8/25/2026, i.e. 43 days before 2026-10-07. Two other RealWise listings (2515 Nonpareil Rd, Sutherlin OR \u2014 listed 7/10/2026, 89 days; 1188 SW Derek Ln, Grants Pass OR \u2014 listed 7/23/2026, 76 days) were checked and excluded for being 70+ days."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "1dc8770f-53ff-4ce2-9f32-175600002f86",
+     "domain": "realwise.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "512 Pearl St",
+     "source_url": "https://www.zillow.com/homes/512-Pearl-St,-Medford,-OR-97504_rb/",
+     "evidence": "Listed on realwisepm.com/rental-search/residential-rentals/ with matching address, rent ($1395/mo), bed/bath/sqft (2bd/1ba/933sqft) and description template ('Tentatively available late September... DEPOSIT-FREE OPTION... Obligo'); Zillow rental page for this address shows the identical description and rent. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "1dc8770f-53ff-4ce2-9f32-175600002f86",
+     "domain": "realwise.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_days",
+     "value": "43",
+     "source_url": "https://www.zillow.com/homes/512-Pearl-St,-Medford,-OR-97504_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-07 minus listed 2026-08-25"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "7",
+    "8",
+    "07",
+    "08",
+    "10",
+    "23",
+    "25",
+    "43",
+    "70",
+    "76",
+    "89",
+    "512",
+    "933",
+    "1188",
+    "1395",
+    "2026",
+    "2515",
+    "97504"
+   ],
+   "body": ""
+  },
+  "0a928d11-0d60-4cbf-9351-046379a95ed1": {
+   "record_id": "0a928d11-0d60-4cbf-9351-046379a95ed1",
+   "account_id": "2c7bf56f-e8d2-4cef-bd7e-672b8e34869b",
+   "first_name": "Bree",
+   "job_title": "Leasing Specialist",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "shoremanagement.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "510 20th Street #1",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "2c7bf56f-e8d2-4cef-bd7e-672b8e34869b",
+     "domain": "shoremanagement.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Shore Management (San Diego, DRE#01272492) runs a 31-listing AppFolio feed at shoremanagement.appfolio.com/listings, one address per unit. Checked Zillow price history for the lowest-id (oldest-looking) addresses on that feed: 5156 Dawes St (listed 9/10/2026, 27 days, under the 30-day floor), 1553 Felspar St (listed 10/6/2026, 1 day), 722 Turquoise St (listed 10/2/2026, 5 days), and several others that were off-market or resolved to the wrong city on Zillow. 510 20th St #1 (listing id 215) was listed for rent 9/3/2026 per Zillow's price history, giving 34 days as of 2026-10-07, which is both the oldest dated figure found in the 30-69 range and still live on Shore's own feed."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "2c7bf56f-e8d2-4cef-bd7e-672b8e34869b",
+     "domain": "shoremanagement.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "510 20th Street #1",
+     "source_url": "https://www.zillow.com/homes/510-20th-St-Apt-1-San-Diego,-CA-92102_rb/",
+     "evidence": "Zillow listing text: 'Shore Management is the only authorized agent contracted to represent the owner for the rental of this property. DRE #01272492' which matches Shore Management, Inc.'s DRE#01272492 shown in its own site footer; address matches listing id 215 currently live on shoremanagement.appfolio.com/listings Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "2c7bf56f-e8d2-4cef-bd7e-672b8e34869b",
+     "domain": "shoremanagement.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_days",
+     "value": "34",
+     "source_url": "https://www.zillow.com/homes/510-20th-St-Apt-1-San-Diego,-CA-92102_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-07 minus listed 2026-09-03"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "5",
+    "6",
+    "9",
+    "03",
+    "07",
+    "09",
+    "10",
+    "20",
+    "27",
+    "30",
+    "31",
+    "34",
+    "69",
+    "215",
+    "510",
+    "722",
+    "1553",
+    "2026",
+    "5156",
+    "01272492"
+   ],
+   "body": ""
+  },
+  "9d7cceb0-f08b-4be5-ab42-fc4d4b9425aa": {
+   "record_id": "9d7cceb0-f08b-4be5-ab42-fc4d4b9425aa",
+   "account_id": "27030ae1-0a8f-4bb5-b3ec-06cf7e334d94",
+   "first_name": "Faviola",
+   "job_title": "Leasing Specialist",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "mgmmgmt.net",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the 2-bed at New Boston Square",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "27030ae1-0a8f-4bb5-b3ec-06cf7e334d94",
+     "domain": "mgmmgmt.net",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; MGM Property Management (mgmmgmt.net, Minneapolis MN) runs 13 apartment communities per Apartments.com's PMC page for 'MGM Property Management Co.'; New Boston Square at 2015 Central Ave NE is on MGM's own rental-properties list and shows a currently available 2-bed on Apartments.com. As an apartment-community operator, no per-unit days-on-market figure exists."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "27030ae1-0a8f-4bb5-b3ec-06cf7e334d94",
+     "domain": "mgmmgmt.net",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "the 2-bed at New Boston Square",
+     "source_url": "https://www.apartments.com/pmc/mgm-property-management-co/d2x65ch/",
+     "evidence": "2015 Central Avenue NE, Minneapolis MN 55418 is New Boston Square on mgmmgmt.net/rental-properties/ (manager email newboston@mgmmgmt.net); Apartments.com's MGM Property Management Co. portfolio page shows this same address currently listing a 2-bed from $1,725-$1,830 Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "13",
+    "725",
+    "830",
+    "2015",
+    "55418"
+   ],
+   "body": ""
+  },
+  "e47e2807-5d52-44b9-8b64-bdda1ee3d1b3": {
+   "record_id": "e47e2807-5d52-44b9-8b64-bdda1ee3d1b3",
+   "account_id": "27030ae1-0a8f-4bb5-b3ec-06cf7e334d94",
+   "first_name": "Nico",
+   "job_title": "Leasing & Marketing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "mgmmgmt.net",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the 2-bed at New Boston Square",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "27030ae1-0a8f-4bb5-b3ec-06cf7e334d94",
+     "domain": "mgmmgmt.net",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; MGM Property Management (mgmmgmt.net, Minneapolis MN) runs 13 apartment communities per Apartments.com's PMC page for 'MGM Property Management Co.'; New Boston Square at 2015 Central Ave NE is on MGM's own rental-properties list and shows a currently available 2-bed on Apartments.com. As an apartment-community operator, no per-unit days-on-market figure exists."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "27030ae1-0a8f-4bb5-b3ec-06cf7e334d94",
+     "domain": "mgmmgmt.net",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "the 2-bed at New Boston Square",
+     "source_url": "https://www.apartments.com/pmc/mgm-property-management-co/d2x65ch/",
+     "evidence": "2015 Central Avenue NE, Minneapolis MN 55418 is New Boston Square on mgmmgmt.net/rental-properties/ (manager email newboston@mgmmgmt.net); Apartments.com's MGM Property Management Co. portfolio page shows this same address currently listing a 2-bed from $1,725-$1,830 Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "13",
+    "725",
+    "830",
+    "2015",
+    "55418"
+   ],
+   "body": ""
+  },
+  "d33816b4-5955-4019-89b7-cc0b8244eac7": {
+   "record_id": "d33816b4-5955-4019-89b7-cc0b8244eac7",
+   "account_id": "29669e29-671e-4b5a-928a-30f3475831da",
+   "first_name": "Sean",
+   "job_title": "Residential Leasing Associate",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "solil.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the studio at 145 East 16th Street",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "29669e29-671e-4b5a-928a-30f3475831da",
+     "domain": "solil.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Solil Management is a NYC landlord that owns and manages its own buildings directly ('No-Fee Apartments... Solil Management, LLC. manages and owns all of its properties'). Its residential page lists each building with current bedroom-type pricing; 145 East 16th Street shows an available Studio. No per-unit days figure is published, consistent with a multi-building owner-operator rather than per-address brokerage listings."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "29669e29-671e-4b5a-928a-30f3475831da",
+     "domain": "solil.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "the studio at 145 East 16th Street",
+     "source_url": "https://www.solil.com/residential/",
+     "evidence": "Listed directly on Solil's own Residential page (solil.com/residential/), which states Solil owns and manages all of its properties; 145 East 16th Street shows a Studio from $4,600 as currently available Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "4",
+    "16",
+    "145",
+    "600"
+   ],
+   "body": ""
+  },
+  "ee7a6a8d-025c-4f7e-84f3-567f857f7076": {
+   "record_id": "ee7a6a8d-025c-4f7e-84f3-567f857f7076",
+   "account_id": "37c0f268-4246-4332-b20e-18e56ca2fef7",
+   "first_name": "Felix",
+   "job_title": "President",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "quorumrealestate.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "1800 Taylor Ave N #110",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "37c0f268-4246-4332-b20e-18e56ca2fef7",
+     "domain": "quorumrealestate.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; quorumrealestate.appfolio.com/listings shows 1800 Taylor Ave N #110, Seattle, WA 98109 as a live listing-item (lowest listing id on the page). Its Zillow page (zillow.com/homes/1800-Taylor-Ave-N-110-Seattle,-WA-98109_rb/) price history shows the latest 'Listed for rent' event on 8/6/2026, which is 62 days before today (2026-10-07), confirmed via Zillow, not the 'days on Zillow' counter (which read 61). 2111-13 Nob Hill Ave N, Seattle, WA 98109 (also on the feed) ties at 62 days (latest 'Listed for rent' 8/6/2026) but was not chosen over this one since both are equally oldest; Taylor Ave N was picked as the listing_1 (lowest id) entry."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "37c0f268-4246-4332-b20e-18e56ca2fef7",
+     "domain": "quorumrealestate.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "1800 Taylor Ave N #110",
+     "source_url": "https://www.zillow.com/homes/1800-Taylor-Ave-N-110-Seattle,-WA-98109_rb/",
+     "evidence": "Address (1800 Taylor Ave N, APT 110, Seattle, WA 98109) matches a live listing-item on Quorum Real Estate's own AppFolio feed (quorumrealestate.appfolio.com/listings, listing id 1), and the Zillow description/price match the AppFolio listing. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "37c0f268-4246-4332-b20e-18e56ca2fef7",
+     "domain": "quorumrealestate.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_days",
+     "value": "62",
+     "source_url": "https://www.zillow.com/homes/1800-Taylor-Ave-N-110-Seattle,-WA-98109_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-07 minus listed 2026-08-06"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "6",
+    "8",
+    "06",
+    "07",
+    "08",
+    "10",
+    "13",
+    "61",
+    "62",
+    "110",
+    "1800",
+    "2026",
+    "2111",
+    "98109"
+   ],
+   "body": ""
+  },
+  "c2d41493-080f-41fb-aa16-7736e1e70c1f": {
+   "record_id": "c2d41493-080f-41fb-aa16-7736e1e70c1f",
+   "account_id": "29669e29-671e-4b5a-928a-30f3475831da",
+   "first_name": "April",
+   "job_title": "Director of Leasing",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "solil.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the studio at 145 East 16th Street",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "29669e29-671e-4b5a-928a-30f3475831da",
+     "domain": "solil.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Solil Management is a NYC landlord that owns and manages its own buildings directly ('No-Fee Apartments... Solil Management, LLC. manages and owns all of its properties'). Its residential page lists each building with current bedroom-type pricing; 145 East 16th Street shows an available Studio. No per-unit days figure is published, consistent with a multi-building owner-operator rather than per-address brokerage listings."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "29669e29-671e-4b5a-928a-30f3475831da",
+     "domain": "solil.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "the studio at 145 East 16th Street",
+     "source_url": "https://www.solil.com/residential/",
+     "evidence": "Listed directly on Solil's own Residential page (solil.com/residential/), which states Solil owns and manages all of its properties; 145 East 16th Street shows a Studio from $4,600 as currently available Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "4",
+    "16",
+    "145",
+    "600"
+   ],
+   "body": ""
+  },
+  "36a1cedf-ceb1-4886-b798-ac4fd9219686": {
+   "record_id": "36a1cedf-ceb1-4886-b798-ac4fd9219686",
+   "account_id": "2007a26e-e86e-4801-81fc-b0d50c4a572e",
+   "first_name": "Matt",
+   "job_title": "Property Management Principal",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "elyproperties.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the 3-bed at 2529 Rio Grande",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "2007a26e-e86e-4801-81fc-b0d50c4a572e",
+     "domain": "elyproperties.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; elyproperties.com (Ely Properties, Inc., Austin TX, student/campus-area multi-family) manages ~19 scattered small Austin buildings with numbered units (2529 Rio Grande, 2008 San Antonio St, 508 Elmwood Place, 914 W 26th, etc.), confirmed live today on ShowMeTheRent.com under the firm's own name and phone number. No per-unit listed date or days-on-market figure was available from that source, and the per-unit numbering across many buildings fits the apartment-community pattern where no per-unit days exist."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "2007a26e-e86e-4801-81fc-b0d50c4a572e",
+     "domain": "elyproperties.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "the 3-bed at 2529 Rio Grande",
+     "source_url": "https://www.showmetherent.com/company/details/Ely-Properties-Inc-/d247db2b-3b10-11e9-bf6f-1866da9ee416",
+     "evidence": "Listed on ShowMeTheRent.com directly under the company name 'Ely Properties, Inc.' with phone (512) 476-1976, matching elyproperties.com's listed office phone (512-476-1976); elyproperties.com's own For Lease page did not render individual units (likely client-side JS). Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "3",
+    "19",
+    "26",
+    "476",
+    "508",
+    "512",
+    "914",
+    "1976",
+    "2008",
+    "2529"
+   ],
+   "body": ""
+  }
+ },
+ "batches": {
+  "openers": [
+   [
+    "6f11bfdd-7d72-40be-9e00-70ffc0695c06",
+    "5fbdc942-d420-40c8-b98c-f7bad4fd45ee",
+    "2a77001f-38a9-4b82-b3bd-6e7e110db9f2",
+    "0a928d11-0d60-4cbf-9351-046379a95ed1",
+    "9d7cceb0-f08b-4be5-ab42-fc4d4b9425aa",
+    "e47e2807-5d52-44b9-8b64-bdda1ee3d1b3",
+    "d33816b4-5955-4019-89b7-cc0b8244eac7",
+    "ee7a6a8d-025c-4f7e-84f3-567f857f7076",
+    "c2d41493-080f-41fb-aa16-7736e1e70c1f",
+    "36a1cedf-ceb1-4886-b798-ac4fd9219686"
+   ]
+  ]
+ },
+ "skipped": [
+  {
+   "id": "e525ba0b-0efa-4712-b5d7-cc0e492af8d3",
+   "reason": "openers:held",
+   "detail": "row 2 (rentupm.com): pick is held"
+  },
+  {
+   "id": "0bdfc6ff-8ad3-42c5-b435-574871a260d4",
+   "reason": "openers:held",
+   "detail": "row 4 (mgmmgmt.net): pick is held"
+  },
+  {
+   "id": "66b9433d-6aad-46b1-9beb-ad037707ea4e",
+   "reason": "openers:not_sales",
+   "detail": "row 5 (sunworldgroup.com): lane content"
+  },
+  {
+   "id": "7fb5020f-e154-41d5-87e1-3587e5967061",
+   "reason": "openers:not_sales",
+   "detail": "row 6 (asdenproperties.com): lane content"
+  },
+  {
+   "id": "139f7932-83a0-4206-be93-4e6afc5b54d2",
+   "reason": "openers:not_sales",
+   "detail": "row 8 (kearny.com): lane content"
+  },
+  {
+   "id": "9b5af72d-2fd7-41b5-8298-3612c25a9db7",
+   "reason": "openers:not_sales",
+   "detail": "row 9 (asdenproperties.com): lane content"
+  },
+  {
+   "id": "6cae205d-d2d2-4b4e-a0f7-bfbb0dcd863e",
+   "reason": "openers:not_sales",
+   "detail": "row 10 (citadelnyc.com): lane content"
+  },
+  {
+   "id": "3405bfee-ab52-4523-91a8-fc84a5dce32b",
+   "reason": "openers:held",
+   "detail": "row 14 (phoenixpropertymgmt.com): pick is held"
+  },
+  {
+   "id": "67098155-f9a1-4f6c-800c-e16495aa2bc6",
+   "reason": "openers:held",
+   "detail": "row 16 (northwoodoffice.com): pick is held"
+  },
+  {
+   "id": "1cfc260b-480d-42f2-809d-534ba4030a3f",
+   "reason": "openers:not_sales",
+   "detail": "row 18 (northwoodoffice.com): lane content"
+  },
+  {
+   "id": "ed329e29-a022-4eef-8660-ad315499691a",
+   "reason": "openers:held",
+   "detail": "row 21 (wisemanresidential.com): pick is held"
+  }
+ ],
+ "ingested_at": "2026-10-07T19:49:07Z"
+}

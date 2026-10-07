@@ -1,0 +1,92 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "27030ae1-0a8f-4bb5-b3ec-06cf7e334d94",
+      "domain": "mgmmgmt.net",
+      "name": "MGM Property Management, LLC.",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://mgmmgmt.net/rental-properties/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 2-bed at New Boston Square",
+        "address_full": "2015 Central Avenue NE, Minneapolis, MN 55418",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.apartments.com/pmc/mgm-property-management-co/d2x65ch/",
+        "still_live_on_feed": true,
+        "attribution": "2015 Central Avenue NE, Minneapolis MN 55418 is New Boston Square on mgmmgmt.net/rental-properties/ (manager email newboston@mgmmgmt.net); Apartments.com's MGM Property Management Co. portfolio page shows this same address currently listing a 2-bed from $1,725-$1,830"
+      },
+      "evidence": "MGM Property Management (mgmmgmt.net, Minneapolis MN) runs 13 apartment communities per Apartments.com's PMC page for 'MGM Property Management Co.'; New Boston Square at 2015 Central Ave NE is on MGM's own rental-properties list and shows a currently available 2-bed on Apartments.com. As an apartment-community operator, no per-unit days-on-market figure exists.",
+      "unknowns": "Could not load mgmmgmt.net's JS-rendered availability widget directly (Apartments247 platform); relied on Apartments.com aggregator cross-check instead of the firm's own live widget."
+    },
+    {
+      "account_id": "29669e29-671e-4b5a-928a-30f3475831da",
+      "domain": "solil.com",
+      "name": "Solil Management, LLC",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.solil.com/residential/",
+      "category": "no_days",
+      "listing": {
+        "name": "the studio at 145 East 16th Street",
+        "address_full": "145 East 16th Street, New York, NY 10003",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.solil.com/residential/",
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on Solil's own Residential page (solil.com/residential/), which states Solil owns and manages all of its properties; 145 East 16th Street shows a Studio from $4,600 as currently available"
+      },
+      "evidence": "Solil Management is a NYC landlord that owns and manages its own buildings directly ('No-Fee Apartments... Solil Management, LLC. manages and owns all of its properties'). Its residential page lists each building with current bedroom-type pricing; 145 East 16th Street shows an available Studio. No per-unit days figure is published, consistent with a multi-building owner-operator rather than per-address brokerage listings.",
+      "unknowns": "No days-on-market figure exists on Solil's own site; did not find this building syndicated to Zillow/StreetEasy to cross-check a listed date."
+    },
+    {
+      "account_id": "2c7bf56f-e8d2-4cef-bd7e-672b8e34869b",
+      "domain": "shoremanagement.com",
+      "name": "Shore Management, Inc.",
+      "listing_model": "per-address",
+      "live_listings": 31,
+      "feed_url": "https://shoremanagement.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "510 20th Street #1",
+        "address_full": "510 20th Street, Unit 1, San Diego, CA 92102",
+        "days": 34,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-03",
+        "source_url": "https://www.zillow.com/homes/510-20th-St-Apt-1-San-Diego,-CA-92102_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Zillow listing text: 'Shore Management is the only authorized agent contracted to represent the owner for the rental of this property. DRE #01272492' which matches Shore Management, Inc.'s DRE#01272492 shown in its own site footer; address matches listing id 215 currently live on shoremanagement.appfolio.com/listings"
+      },
+      "evidence": "Shore Management (San Diego, DRE#01272492) runs a 31-listing AppFolio feed at shoremanagement.appfolio.com/listings, one address per unit. Checked Zillow price history for the lowest-id (oldest-looking) addresses on that feed: 5156 Dawes St (listed 9/10/2026, 27 days, under the 30-day floor), 1553 Felspar St (listed 10/6/2026, 1 day), 722 Turquoise St (listed 10/2/2026, 5 days), and several others that were off-market or resolved to the wrong city on Zillow. 510 20th St #1 (listing id 215) was listed for rent 9/3/2026 per Zillow's price history, giving 34 days as of 2026-10-07, which is both the oldest dated figure found in the 30-69 range and still live on Shore's own feed.",
+      "unknowns": "Did not check all 31 live listings individually (budget); a handful of the lowest-id addresses (4873 Niagara Ave, 2779 B St, 4004 Promontory St, 4379 30th St, 4512 1/2 Idaho St, 4057 Mississippi St, 602 W Fir St) came back off-market, for-sale, or Zillow resolved to an unrelated city, so an older qualifying listing may exist among the unchecked ones."
+    },
+    {
+      "account_id": "2df67a9c-cc2a-4caa-9062-daa8b1d001e9",
+      "domain": "asdenproperties.com",
+      "name": "Asden Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 0,
+      "feed_url": "https://asdenproperties.com/",
+      "category": "none",
+      "listing": null,
+      "evidence": "Asden Properties runs a portfolio of apartment buildings across the Bronx, Miami, Houston, Columbus, Memphis, and New Jersey (asdenproperties.com/*-rentals pages), but its own homepage availability counters read '0 Property' for every single market (Memphis, Miami, New Jersey, Houston, Columbus). The per-market rental pages (e.g. bronx-rentals) are static portfolio/marketing pages with no vacancy or 'available now' content. A nearby Sheridan Ave unit found on HotPads was a different address/owner (910 Sheridan Ave, not Asden's 1511 Sheridan Ave) and could not be attributed to Asden.",
+      "unknowns": "Did not check every city-specific rentals page in full detail or search StreetEasy/Zillow building-by-building for all ~10 Asden buildings; '0 Property' counters are self-reported by the site and could lag reality."
+    },
+    {
+      "account_id": "2f17b230-6ebd-44ae-871f-9134c81d91dd",
+      "domain": "citadelnyc.com",
+      "name": "Citadel Property Management Corp.",
+      "listing_model": "per-address",
+      "live_listings": 2,
+      "feed_url": "https://streeteasy.com/citadel",
+      "category": "none",
+      "listing": null,
+      "evidence": "Citadel Property Management Corp.'s own site (citadelnyc.com/residential-rentals/) has no live listing data, just marketing copy. Its broker Michael Crespo's StreetEasy agent page (streeteasy.com/citadel, attributed via 'Listing by Citadel Property Management Corp. (513 E 13th Street, New York, NY 10009)', matching Citadel's own address) shows 4 'for rent' units at 26-19 2nd Street, Astoria. Checking Zillow price history: #205 was listed for rent 6/18/2026 (111 days as of 2026-10-07, over the 70-day cutoff), #401 last listed 7/3/2025 (over a year, also well past 70 days), and #302/#503 both show as off-market on Zillow. No qualifying live listing under 70 days was found.",
+      "unknowns": "Did not check whether Citadel has other current listings beyond the 4 shown on its StreetEasy agent page; could not get an exact current list date for #401 beyond its old 2025 price-history entries (page truncated further history)."
+    }
+  ]
+}

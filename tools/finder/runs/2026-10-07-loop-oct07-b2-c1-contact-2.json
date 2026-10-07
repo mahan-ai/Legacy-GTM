@@ -1,0 +1,593 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-07-loop-oct07-b2-c1-contact-2",
+ "label": "loop-oct07-b2-c1-contact",
+ "started": "2026-10-07T19:22:45Z",
+ "ended": "2026-10-07T19:25:01Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 10,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "25dfebcc-c3d1-4445-8d80-2e31aa00ec08",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "4d16bddb-f228-4747-9ba8-e7076551d609",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "506b25a2-1e6b-4618-9770-c00f84d67402",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "ea030a3e-94bd-4a5e-acc6-a52194440469",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "4467d7ab-add3-4969-bc6c-946e013e4869",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "9b5af72d-2fd7-41b5-8298-3612c25a9db7",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "0bdfc6ff-8ad3-42c5-b435-574871a260d4",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "66b9433d-6aad-46b1-9beb-ad037707ea4e",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "67098155-f9a1-4f6c-800c-e16495aa2bc6",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "1cfc260b-480d-42f2-809d-534ba4030a3f",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.633
+  },
+  {
+   "name": "finders",
+   "arrived": 10,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "9b5af72d-2fd7-41b5-8298-3612c25a9db7",
+     "reason": "finder:budget_exceeded",
+     "detail": ""
+    },
+    {
+     "id": "0bdfc6ff-8ad3-42c5-b435-574871a260d4",
+     "reason": "finder:budget_exceeded",
+     "detail": ""
+    },
+    {
+     "id": "66b9433d-6aad-46b1-9beb-ad037707ea4e",
+     "reason": "finder:budget_exceeded",
+     "detail": ""
+    },
+    {
+     "id": "67098155-f9a1-4f6c-800c-e16495aa2bc6",
+     "reason": "finder:budget_exceeded",
+     "detail": ""
+    },
+    {
+     "id": "1cfc260b-480d-42f2-809d-534ba4030a3f",
+     "reason": "finder:budget_exceeded",
+     "detail": ""
+    },
+    {
+     "id": "25dfebcc-c3d1-4445-8d80-2e31aa00ec08",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "4d16bddb-f228-4747-9ba8-e7076551d609",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "506b25a2-1e6b-4618-9770-c00f84d67402",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "ea030a3e-94bd-4a5e-acc6-a52194440469",
+     "reason": "finder:not_found",
+     "detail": ""
+    },
+    {
+     "id": "4467d7ab-add3-4969-bc6c-946e013e4869",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "25dfebcc-c3d1-4445-8d80-2e31aa00ec08",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    },
+    {
+     "id": "4d16bddb-f228-4747-9ba8-e7076551d609",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    },
+    {
+     "id": "506b25a2-1e6b-4618-9770-c00f84d67402",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    },
+    {
+     "id": "ea030a3e-94bd-4a5e-acc6-a52194440469",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    },
+    {
+     "id": "4467d7ab-add3-4969-bc6c-946e013e4869",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    },
+    {
+     "id": "9b5af72d-2fd7-41b5-8298-3612c25a9db7",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    },
+    {
+     "id": "0bdfc6ff-8ad3-42c5-b435-574871a260d4",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    },
+    {
+     "id": "66b9433d-6aad-46b1-9beb-ad037707ea4e",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    },
+    {
+     "id": "67098155-f9a1-4f6c-800c-e16495aa2bc6",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    },
+    {
+     "id": "1cfc260b-480d-42f2-809d-534ba4030a3f",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    }
+   ],
+   "seconds": 120.122
+  },
+  {
+   "name": "verify",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "outcome",
+   "arrived": 10,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "0bdfc6ff-8ad3-42c5-b435-574871a260d4",
+     "reason": "contact:budget_exceeded",
+     "detail": "finder:budget_exceeded"
+    },
+    {
+     "id": "25dfebcc-c3d1-4445-8d80-2e31aa00ec08",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "4d16bddb-f228-4747-9ba8-e7076551d609",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "506b25a2-1e6b-4618-9770-c00f84d67402",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "66b9433d-6aad-46b1-9beb-ad037707ea4e",
+     "reason": "contact:budget_exceeded",
+     "detail": "finder:budget_exceeded"
+    },
+    {
+     "id": "ea030a3e-94bd-4a5e-acc6-a52194440469",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "4467d7ab-add3-4969-bc6c-946e013e4869",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    },
+    {
+     "id": "9b5af72d-2fd7-41b5-8298-3612c25a9db7",
+     "reason": "contact:budget_exceeded",
+     "detail": "finder:budget_exceeded"
+    },
+    {
+     "id": "67098155-f9a1-4f6c-800c-e16495aa2bc6",
+     "reason": "contact:budget_exceeded",
+     "detail": "finder:budget_exceeded"
+    },
+    {
+     "id": "1cfc260b-480d-42f2-809d-534ba4030a3f",
+     "reason": "contact:budget_exceeded",
+     "detail": "finder:budget_exceeded"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "write",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.056
+  },
+  {
+   "name": "queue",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0001,
+  "by_kind": {
+   "verify": 0.0001,
+   "findymail_find": 0.0,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.0
+  },
+  "found": 0,
+  "usd_per_found": null
+ },
+ "timings": {
+  "total_seconds": 133.811,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 11.633,
+   "finders": 120.122,
+   "verify": 0.0,
+   "outcome": 0.0,
+   "write": 2.056,
+   "queue": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-loop-oct07-b2-f1-contact.json",
+  "today": "2026-10-07",
+  "rows": [
+   {
+    "record_id": "0bdfc6ff-8ad3-42c5-b435-574871a260d4",
+    "account_id": "27030ae1-0a8f-4bb5-b3ec-06cf7e334d94",
+    "domain": "mgmmgmt.net",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091647"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "api_error",
+    "reason": "contact:budget_exceeded",
+    "detail": "finder:budget_exceeded",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.002,
+    "writes": null,
+    "written": false,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "25dfebcc-c3d1-4445-8d80-2e31aa00ec08",
+    "account_id": "37c0f268-4246-4332-b20e-18e56ca2fef7",
+    "domain": "quorumrealestate.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": {
+     "contact_checked_at": "2026-10-07"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "4d16bddb-f228-4747-9ba8-e7076551d609",
+    "account_id": "30d5b4f1-ba4c-4e44-a648-f3194b0e6fdf",
+    "domain": "nyonlinerealty.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": {
+     "contact_checked_at": "2026-10-07"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "506b25a2-1e6b-4618-9770-c00f84d67402",
+    "account_id": "32815b88-88e4-4f07-851c-f3678ef7a69c",
+    "domain": "kearny.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091649"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": {
+     "contact_checked_at": "2026-10-07"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "66b9433d-6aad-46b1-9beb-ad037707ea4e",
+    "account_id": "22bff310-01e7-499d-86f1-dab38aff9495",
+    "domain": "sunworldgroup.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091649"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "api_error",
+    "reason": "contact:budget_exceeded",
+    "detail": "finder:budget_exceeded",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.002,
+    "writes": null,
+    "written": false,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "ea030a3e-94bd-4a5e-acc6-a52194440469",
+    "account_id": "25b18d6c-4fe2-4f42-be06-f09de6eaef0f",
+    "domain": "preasinc.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091646"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": {
+     "contact_checked_at": "2026-10-07"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "4467d7ab-add3-4969-bc6c-946e013e4869",
+    "account_id": "2df67a9c-cc2a-4caa-9062-daa8b1d001e9",
+    "domain": "asdenproperties.com",
+    "level": "L2",
+    "persona": "Leasing manager",
+    "campaign_ids": [
+     "4091656"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": {
+     "contact_checked_at": "2026-10-07"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "9b5af72d-2fd7-41b5-8298-3612c25a9db7",
+    "account_id": "2df67a9c-cc2a-4caa-9062-daa8b1d001e9",
+    "domain": "asdenproperties.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "api_error",
+    "reason": "contact:budget_exceeded",
+    "detail": "finder:budget_exceeded",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": null,
+    "written": false,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "67098155-f9a1-4f6c-800c-e16495aa2bc6",
+    "account_id": "1ed7ef2b-6262-4d5a-8e89-385c63dda3df",
+    "domain": "northwoodoffice.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091646"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "api_error",
+    "reason": "contact:budget_exceeded",
+    "detail": "finder:budget_exceeded",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.002,
+    "writes": null,
+    "written": false,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "1cfc260b-480d-42f2-809d-534ba4030a3f",
+    "account_id": "1ed7ef2b-6262-4d5a-8e89-385c63dda3df",
+    "domain": "northwoodoffice.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "api_error",
+    "reason": "contact:budget_exceeded",
+    "detail": "finder:budget_exceeded",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.002,
+    "writes": null,
+    "written": false,
+    "queue": null,
+    "recheck_invalid": null
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 0,
+   "found_catch_all": 0,
+   "not_found": 5,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 5
+  },
+  "replace": [
+   "0bdfc6ff-8ad3-42c5-b435-574871a260d4",
+   "25dfebcc-c3d1-4445-8d80-2e31aa00ec08",
+   "4d16bddb-f228-4747-9ba8-e7076551d609",
+   "506b25a2-1e6b-4618-9770-c00f84d67402",
+   "66b9433d-6aad-46b1-9beb-ad037707ea4e",
+   "ea030a3e-94bd-4a5e-acc6-a52194440469",
+   "4467d7ab-add3-4969-bc6c-946e013e4869",
+   "9b5af72d-2fd7-41b5-8298-3612c25a9db7",
+   "67098155-f9a1-4f6c-800c-e16495aa2bc6",
+   "1cfc260b-480d-42f2-809d-534ba4030a3f"
+  ],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "budget": {
+   "cap_usd": 0.4,
+   "spent_usd": 0.0001,
+   "by_kind": {
+    "verify": 0.0001,
+    "findymail_find": 0.0,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0
+   }
+  },
+  "catch_all": {
+   "mgmmgmt.net": "No",
+   "quorumrealestate.com": "No",
+   "nyonlinerealty.com": "No",
+   "kearny.com": "No",
+   "sunworldgroup.com": "No",
+   "preasinc.com": "No",
+   "asdenproperties.com": "No",
+   "northwoodoffice.com": "No"
+  },
+  "catch_all_control": {},
+  "attio_writes": [],
+  "conventions": {
+   "mgmmgmt.net": "flast",
+   "sunworldgroup.com": "first",
+   "northwoodoffice.com": "flast"
+  }
+ }
+}

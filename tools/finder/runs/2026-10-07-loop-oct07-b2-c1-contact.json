@@ -1,0 +1,925 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-07-loop-oct07-b2-c1-contact",
+ "label": "loop-oct07-b2-c1-contact",
+ "started": "2026-10-07T19:10:38Z",
+ "ended": "2026-10-07T19:12:54Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 19,
+   "passed": 19,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 19,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "0bdfc6ff-8ad3-42c5-b435-574871a260d4",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "25dfebcc-c3d1-4445-8d80-2e31aa00ec08",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "4d16bddb-f228-4747-9ba8-e7076551d609",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "506b25a2-1e6b-4618-9770-c00f84d67402",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "6f11bfdd-7d72-40be-9e00-70ffc0695c06",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "e525ba0b-0efa-4712-b5d7-cc0e492af8d3",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "ea030a3e-94bd-4a5e-acc6-a52194440469",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "5fbdc942-d420-40c8-b98c-f7bad4fd45ee",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "e8d59934-d71f-4f1f-a04a-d70c777fdb3a",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "6cae205d-d2d2-4b4e-a0f7-bfbb0dcd863e",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "0a928d11-0d60-4cbf-9351-046379a95ed1",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "9d7cceb0-f08b-4be5-ab42-fc4d4b9425aa",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "e47e2807-5d52-44b9-8b64-bdda1ee3d1b3",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "d33816b4-5955-4019-89b7-cc0b8244eac7",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "c2d41493-080f-41fb-aa16-7736e1e70c1f",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "36a1cedf-ceb1-4886-b798-ac4fd9219686",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "66b9433d-6aad-46b1-9beb-ad037707ea4e",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "3405bfee-ab52-4523-91a8-fc84a5dce32b",
+     "reason": "convention:not_verified",
+     "detail": ""
+    },
+    {
+     "id": "67098155-f9a1-4f6c-800c-e16495aa2bc6",
+     "reason": "convention:not_verified",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 6.39
+  },
+  {
+   "name": "finders",
+   "arrived": 19,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "0bdfc6ff-8ad3-42c5-b435-574871a260d4",
+     "reason": "finder:budget_exceeded",
+     "detail": ""
+    },
+    {
+     "id": "25dfebcc-c3d1-4445-8d80-2e31aa00ec08",
+     "reason": "finder:budget_exceeded",
+     "detail": ""
+    },
+    {
+     "id": "4d16bddb-f228-4747-9ba8-e7076551d609",
+     "reason": "finder:budget_exceeded",
+     "detail": ""
+    },
+    {
+     "id": "506b25a2-1e6b-4618-9770-c00f84d67402",
+     "reason": "finder:budget_exceeded",
+     "detail": ""
+    },
+    {
+     "id": "ea030a3e-94bd-4a5e-acc6-a52194440469",
+     "reason": "finder:budget_exceeded",
+     "detail": ""
+    },
+    {
+     "id": "66b9433d-6aad-46b1-9beb-ad037707ea4e",
+     "reason": "finder:budget_exceeded",
+     "detail": ""
+    },
+    {
+     "id": "67098155-f9a1-4f6c-800c-e16495aa2bc6",
+     "reason": "finder:budget_exceeded",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "3405bfee-ab52-4523-91a8-fc84a5dce32b",
+     "reason": "finder:off_domain",
+     "detail": ""
+    },
+    {
+     "id": "0bdfc6ff-8ad3-42c5-b435-574871a260d4",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    },
+    {
+     "id": "25dfebcc-c3d1-4445-8d80-2e31aa00ec08",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    },
+    {
+     "id": "4d16bddb-f228-4747-9ba8-e7076551d609",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    },
+    {
+     "id": "506b25a2-1e6b-4618-9770-c00f84d67402",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    },
+    {
+     "id": "ea030a3e-94bd-4a5e-acc6-a52194440469",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    },
+    {
+     "id": "66b9433d-6aad-46b1-9beb-ad037707ea4e",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    },
+    {
+     "id": "67098155-f9a1-4f6c-800c-e16495aa2bc6",
+     "reason": "finder:credits_exhausted",
+     "detail": "prospeo"
+    }
+   ],
+   "seconds": 66.475
+  },
+  {
+   "name": "verify",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 11.534
+  },
+  {
+   "name": "outcome",
+   "arrived": 19,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "0bdfc6ff-8ad3-42c5-b435-574871a260d4",
+     "reason": "contact:budget_exceeded",
+     "detail": "finder:budget_exceeded"
+    },
+    {
+     "id": "25dfebcc-c3d1-4445-8d80-2e31aa00ec08",
+     "reason": "contact:budget_exceeded",
+     "detail": "finder:budget_exceeded"
+    },
+    {
+     "id": "4d16bddb-f228-4747-9ba8-e7076551d609",
+     "reason": "contact:budget_exceeded",
+     "detail": "finder:budget_exceeded"
+    },
+    {
+     "id": "506b25a2-1e6b-4618-9770-c00f84d67402",
+     "reason": "contact:budget_exceeded",
+     "detail": "finder:budget_exceeded"
+    },
+    {
+     "id": "66b9433d-6aad-46b1-9beb-ad037707ea4e",
+     "reason": "contact:budget_exceeded",
+     "detail": "finder:budget_exceeded"
+    },
+    {
+     "id": "ea030a3e-94bd-4a5e-acc6-a52194440469",
+     "reason": "contact:budget_exceeded",
+     "detail": "finder:budget_exceeded"
+    },
+    {
+     "id": "67098155-f9a1-4f6c-800c-e16495aa2bc6",
+     "reason": "contact:budget_exceeded",
+     "detail": "finder:budget_exceeded"
+    }
+   ],
+   "flags": [],
+   "seconds": 18.351
+  },
+  {
+   "name": "write",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 7.1
+  },
+  {
+   "name": "queue",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.391
+  }
+ ],
+ "cost": {
+  "total_usd": 0.1993,
+  "by_kind": {
+   "verify": 0.0001,
+   "findymail_find": 0.1992,
+   "prospeo_find": 0.0
+  },
+  "found": 12,
+  "usd_per_found": 0.0166
+ },
+ "timings": {
+  "total_seconds": 125.241,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 6.39,
+   "finders": 66.475,
+   "verify": 11.534,
+   "outcome": 18.351,
+   "write": 7.1,
+   "queue": 15.391
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-loop-oct07-b2-f1-contact.json",
+  "today": "2026-10-07",
+  "rows": [
+   {
+    "record_id": "0bdfc6ff-8ad3-42c5-b435-574871a260d4",
+    "account_id": "27030ae1-0a8f-4bb5-b3ec-06cf7e334d94",
+    "domain": "mgmmgmt.net",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "api_error",
+    "reason": "contact:budget_exceeded",
+    "detail": "finder:budget_exceeded",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": null,
+    "written": false,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "25dfebcc-c3d1-4445-8d80-2e31aa00ec08",
+    "account_id": "37c0f268-4246-4332-b20e-18e56ca2fef7",
+    "domain": "quorumrealestate.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091646"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "api_error",
+    "reason": "contact:budget_exceeded",
+    "detail": "finder:budget_exceeded",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": null,
+    "written": false,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "4d16bddb-f228-4747-9ba8-e7076551d609",
+    "account_id": "30d5b4f1-ba4c-4e44-a648-f3194b0e6fdf",
+    "domain": "nyonlinerealty.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091647"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "api_error",
+    "reason": "contact:budget_exceeded",
+    "detail": "finder:budget_exceeded",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": null,
+    "written": false,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "506b25a2-1e6b-4618-9770-c00f84d67402",
+    "account_id": "32815b88-88e4-4f07-851c-f3678ef7a69c",
+    "domain": "kearny.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091649"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "api_error",
+    "reason": "contact:budget_exceeded",
+    "detail": "finder:budget_exceeded",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": null,
+    "written": false,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "66b9433d-6aad-46b1-9beb-ad037707ea4e",
+    "account_id": "22bff310-01e7-499d-86f1-dab38aff9495",
+    "domain": "sunworldgroup.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091649"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "api_error",
+    "reason": "contact:budget_exceeded",
+    "detail": "finder:budget_exceeded",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.002,
+    "writes": null,
+    "written": false,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "6f11bfdd-7d72-40be-9e00-70ffc0695c06",
+    "account_id": "2c7bf56f-e8d2-4cef-bd7e-672b8e34869b",
+    "domain": "shoremanagement.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091649"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "dan@shoremanagement.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0186,
+    "writes": {
+     "email_addresses": [
+      "dan@shoremanagement.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-07"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "e525ba0b-0efa-4712-b5d7-cc0e492af8d3",
+    "account_id": "1ed74fa3-1490-4575-9ed2-c11317aaa848",
+    "domain": "rentupm.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091649"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "tim@rentupm.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0186,
+    "writes": {
+     "email_addresses": [
+      "tim@rentupm.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-07"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "ea030a3e-94bd-4a5e-acc6-a52194440469",
+    "account_id": "25b18d6c-4fe2-4f42-be06-f09de6eaef0f",
+    "domain": "preasinc.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091646"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "api_error",
+    "reason": "contact:budget_exceeded",
+    "detail": "finder:budget_exceeded",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": null,
+    "written": false,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "5fbdc942-d420-40c8-b98c-f7bad4fd45ee",
+    "account_id": "29669e29-671e-4b5a-928a-30f3475831da",
+    "domain": "solil.com",
+    "level": "L2",
+    "persona": "Leasing manager",
+    "campaign_ids": [
+     "4091656"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "harrisonk@solil.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0186,
+    "writes": {
+     "email_addresses": [
+      "harrisonk@solil.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-07"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "e8d59934-d71f-4f1f-a04a-d70c777fdb3a",
+    "account_id": "1ed74fa3-1490-4575-9ed2-c11317aaa848",
+    "domain": "rentupm.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "alyssa@rentupm.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0186,
+    "writes": {
+     "email_addresses": [
+      "alyssa@rentupm.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-07"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "6cae205d-d2d2-4b4e-a0f7-bfbb0dcd863e",
+    "account_id": "2f17b230-6ebd-44ae-871f-9134c81d91dd",
+    "domain": "citadelnyc.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091649"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "mcrespo@citadelnyc.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0186,
+    "writes": {
+     "email_addresses": [
+      "mcrespo@citadelnyc.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-07"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "0a928d11-0d60-4cbf-9351-046379a95ed1",
+    "account_id": "2c7bf56f-e8d2-4cef-bd7e-672b8e34869b",
+    "domain": "shoremanagement.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "bree@shoremanagement.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0186,
+    "writes": {
+     "email_addresses": [
+      "bree@shoremanagement.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-07"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "9d7cceb0-f08b-4be5-ab42-fc4d4b9425aa",
+    "account_id": "27030ae1-0a8f-4bb5-b3ec-06cf7e334d94",
+    "domain": "mgmmgmt.net",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091659"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "faviola@mgmmgmt.net",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0186,
+    "writes": {
+     "email_addresses": [
+      "faviola@mgmmgmt.net"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-07"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "e47e2807-5d52-44b9-8b64-bdda1ee3d1b3",
+    "account_id": "27030ae1-0a8f-4bb5-b3ec-06cf7e334d94",
+    "domain": "mgmmgmt.net",
+    "level": "L2",
+    "persona": "Leasing manager",
+    "campaign_ids": [
+     "4091654"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "nmaldonado@mgmmgmt.net",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0186,
+    "writes": {
+     "email_addresses": [
+      "nmaldonado@mgmmgmt.net"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-07"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "3405bfee-ab52-4523-91a8-fc84a5dce32b",
+    "account_id": "14ce6413-4764-435f-a9f3-d5cd848adcf8",
+    "domain": "phoenixpropertymgmt.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091649"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "gpaielli@paiellirealty.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0206,
+    "writes": {
+     "email_addresses": [
+      "gpaielli@paiellirealty.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-07"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "67098155-f9a1-4f6c-800c-e16495aa2bc6",
+    "account_id": "1ed7ef2b-6262-4d5a-8e89-385c63dda3df",
+    "domain": "northwoodoffice.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091646"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "api_error",
+    "reason": "contact:budget_exceeded",
+    "detail": "finder:budget_exceeded",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.002,
+    "writes": null,
+    "written": false,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "d33816b4-5955-4019-89b7-cc0b8244eac7",
+    "account_id": "29669e29-671e-4b5a-928a-30f3475831da",
+    "domain": "solil.com",
+    "level": "L1",
+    "persona": "Leasing agent",
+    "campaign_ids": [
+     "4091660"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "seann@solil.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0186,
+    "writes": {
+     "email_addresses": [
+      "seann@solil.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-07"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "c2d41493-080f-41fb-aa16-7736e1e70c1f",
+    "account_id": "29669e29-671e-4b5a-928a-30f3475831da",
+    "domain": "solil.com",
+    "level": "L3",
+    "persona": "Head of leasing",
+    "campaign_ids": [
+     "4091651"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "aprilr@solil.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0186,
+    "writes": {
+     "email_addresses": [
+      "aprilr@solil.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-07"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "36a1cedf-ceb1-4886-b798-ac4fd9219686",
+    "account_id": "2007a26e-e86e-4801-81fc-b0d50c4a572e",
+    "domain": "elyproperties.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "matt@elyproperties.com",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0186,
+    "writes": {
+     "email_addresses": [
+      "matt@elyproperties.com"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-07"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 12,
+   "found_catch_all": 0,
+   "not_found": 0,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 7
+  },
+  "replace": [
+   "0bdfc6ff-8ad3-42c5-b435-574871a260d4",
+   "25dfebcc-c3d1-4445-8d80-2e31aa00ec08",
+   "4d16bddb-f228-4747-9ba8-e7076551d609",
+   "506b25a2-1e6b-4618-9770-c00f84d67402",
+   "66b9433d-6aad-46b1-9beb-ad037707ea4e",
+   "ea030a3e-94bd-4a5e-acc6-a52194440469",
+   "67098155-f9a1-4f6c-800c-e16495aa2bc6"
+  ],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "budget": {
+   "cap_usd": 0.4,
+   "spent_usd": 0.1993,
+   "by_kind": {
+    "verify": 0.0001,
+    "findymail_find": 0.1992,
+    "prospeo_find": 0.0
+   }
+  },
+  "catch_all": {
+   "mgmmgmt.net": "No",
+   "quorumrealestate.com": "No",
+   "nyonlinerealty.com": "No",
+   "kearny.com": "No",
+   "sunworldgroup.com": "No",
+   "shoremanagement.com": "No",
+   "rentupm.com": "No",
+   "preasinc.com": "No",
+   "solil.com": "No",
+   "citadelnyc.com": "No",
+   "phoenixpropertymgmt.com": "No",
+   "northwoodoffice.com": "No",
+   "elyproperties.com": "No"
+  },
+  "catch_all_control": {},
+  "attio_writes": [
+   {
+    "domain": "mgmmgmt.net",
+    "record_id": "27030ae1-0a8f-4bb5-b3ec-06cf7e334d94",
+    "email_convention": "flast",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   },
+   {
+    "domain": "shoremanagement.com",
+    "record_id": "2c7bf56f-e8d2-4cef-bd7e-672b8e34869b",
+    "email_convention": "first",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   },
+   {
+    "domain": "rentupm.com",
+    "record_id": "1ed74fa3-1490-4575-9ed2-c11317aaa848",
+    "email_convention": "first",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   },
+   {
+    "domain": "solil.com",
+    "record_id": "29669e29-671e-4b5a-928a-30f3475831da",
+    "email_convention": "firstl",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   },
+   {
+    "domain": "citadelnyc.com",
+    "record_id": "2f17b230-6ebd-44ae-871f-9134c81d91dd",
+    "email_convention": "flast",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   },
+   {
+    "domain": "elyproperties.com",
+    "record_id": "2007a26e-e86e-4801-81fc-b0d50c4a572e",
+    "email_convention": "first",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   }
+  ],
+  "conventions": {
+   "sunworldgroup.com": "first",
+   "phoenixpropertymgmt.com": "flast",
+   "northwoodoffice.com": "flast",
+   "mgmmgmt.net": "flast",
+   "shoremanagement.com": "first",
+   "rentupm.com": "first",
+   "solil.com": "firstl",
+   "citadelnyc.com": "flast",
+   "elyproperties.com": "first"
+  }
+ }
+}
