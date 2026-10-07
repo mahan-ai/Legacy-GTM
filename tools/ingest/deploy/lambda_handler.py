@@ -70,20 +70,42 @@ FUNCTION = os.environ.get("AWS_LAMBDA_FUNCTION_NAME", "")
 s3 = boto3.client("s3")
 lam = boto3.client("lambda")
 
-# Slack notifier (goal item 3, 2026-09-15 23:51 decision): install a real
-# notifier only when SLACK_WEBHOOK_URL is configured. `events.SLACK_NOTIFIER`
-# stays None (its own default) when the var is unset — `events.notify_slack`
-# already treats that as "no notifier installed" and routes the message to
-# the durable Attio-task follow-up instead, exactly as before this existed.
+# Slack notifier. Positive-reply alerts go to #alerts in the Nairon AI
+# workspace through the nairon_ai_agent bot (Luka, 2026-10-07), the same
+# bot and channel the daily planner summary uses (SLACK_BOT_TOKEN +
+# SLACK_ALERTS_CHANNEL). The incoming-webhook path stays as a fallback. Sent
+# means Slack itself said so: `ok: true` from chat.postMessage, or the body
+# "ok" from a webhook. A 200 alone proved nothing: the .env webhook was a
+# placeholder that answered 200 with a docs page, and every alert since
+# 2026-09-15 was reported sent while reaching no workspace at all.
+# `events.SLACK_NOTIFIER` stays None (its own default) when neither is set,
+# and `events.notify_slack` routes the message to the durable Attio task.
+SLACK_BOT_TOKEN = os.environ.get("SLACK_BOT_TOKEN", "")
+SLACK_ALERTS_CHANNEL = os.environ.get("SLACK_ALERTS_CHANNEL", "")
 SLACK_WEBHOOK_URL = os.environ.get("SLACK_WEBHOOK_URL", "")
 
 
+def _slack_post(text: str) -> bool:
+    """chat.postMessage to #alerts as the bot. Never raises, never logs the
+    token."""
+    try:
+        req = urllib.request.Request(
+            "https://slack.com/api/chat.postMessage",
+            data=json.dumps({"channel": SLACK_ALERTS_CHANNEL, "text": text}).encode(),
+            headers={"Content-Type": "application/json; charset=utf-8",
+                     "Authorization": f"Bearer {SLACK_BOT_TOKEN}"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=5) as resp:
+            return json.loads(resp.read() or b"{}").get("ok") is True
+    except Exception:
+        return False
+
+
 def _slack_notify(text: str) -> bool:
-    """POSTs `{"text": text}` to the incoming-webhook URL. Never raises —
-    `events.notify_slack` already wraps any notifier call in try/except, but
-    this stays defensive on its own so a bad response body or a network
-    hiccup can never surface as an unhandled exception on the webhook path.
-    Never logs the URL (it's a bearer credential in this scheme)."""
+    """POSTs `{"text": text}` to the incoming-webhook URL. Slack answers a
+    delivered webhook with the literal body `ok`. Never raises, never logs
+    the URL (it's a bearer credential in this scheme)."""
     try:
         req = urllib.request.Request(
             SLACK_WEBHOOK_URL,
@@ -92,12 +114,14 @@ def _slack_notify(text: str) -> bool:
             method="POST",
         )
         with urllib.request.urlopen(req, timeout=5) as resp:
-            return 200 <= resp.status < 300
+            return resp.read().strip() == b"ok"
     except Exception:
         return False
 
 
-if SLACK_WEBHOOK_URL:
+if SLACK_BOT_TOKEN and SLACK_ALERTS_CHANNEL:
+    events_mod.SLACK_NOTIFIER = _slack_post
+elif SLACK_WEBHOOK_URL:
     events_mod.SLACK_NOTIFIER = _slack_notify
 
 # Reply triage (Luka, 2026-10-07): install Jev as the reply classifier only
