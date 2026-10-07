@@ -127,13 +127,20 @@ def enrich_from_attio(people: list[Person], attio) -> list[Person]:
     # staticmethods (value, record_id), never to construct a client here.
 
     for p in people:
-        record = attio.resolve_by('people', 'email_addresses', p.email) if p.email else None
+        record = None
+        # The planner's research file carries the Attio record id: use it
+        # first. A name + company query was the old fallback for people with
+        # no email, but `company` is a record reference and Attio rejects
+        # `{'company': {'$eq': <name>}}` outright (400, 2026-10-07: the first
+        # batch whose hook picks had no email crashed prepare identify).
+        if p.record_id and hasattr(attio, 'by_ids'):
+            record = attio.by_ids('people', [p.record_id]).get(p.record_id)
+        if record is None and p.email:
+            record = attio.resolve_by('people', 'email_addresses', p.email)
         if record is None and p.name and hasattr(attio, 'query'):
-            filt = {'$and': [{'name': {'$eq': p.name}}]}
-            if p.company:
-                filt['$and'].append({'company': {'$eq': p.company}})
-            found = attio.query('people', filt, limit=2)
-            record = found[0] if found else None
+            found = attio.query('people', {'name': {'$eq': p.name}}, limit=2)
+            # Two people share the name: no guess.
+            record = found[0] if len(found) == 1 else None
         if not record:
             continue
 
