@@ -1,0 +1,26 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "a93f67cc-775d-4077-bdba-d4e2f8f8aaf2",
+      "domain": "soniatrealty.com",
+      "name": "Soniat Realty",
+      "listing_model": "per-address",
+      "live_listings": 21,
+      "feed_url": "https://www.soniatrealty.com/new-orleans-homes-for-rent",
+      "category": "no_days",
+      "listing": {
+        "name": "3216 Banks St",
+        "address_full": "3216 Banks St, New Orleans, LA 70119",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.zillow.com/homes/3216-Banks-St-New-Orleans,-LA-70119_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Listing text on Zillow reads '...At Soniat Realty, we strive to provide an experience that is cost-effective and convenient...' (Resident Benefits Package paragraph), and the address/description matches the live entry on soniatrealty.com/new-orleans-homes-for-rent."
+      },
+      "evidence": "Checked soniatrealty.com's own 'New Orleans Homes For Rent' page (21 live per-address listings) and cross-checked several of the oldest-looking ones (price-drop/voucher listings) on Zillow via Exa fetch, ZIP included in each URL, city confirmed as New Orleans. Zillow's price history for 3216 Banks St shows the latest 'Listed for rent' row at 10/1/2026 ($1,650) -- under 30 days old as of 2026-10-07, so no days figure in the 30-69 range is reportable; it is still named as the account's oldest live, attributable, under-70-day listing per the rule that <30 days or no signal files as no_days.",
+      "unknowns": "Could not get an explicit 30-69 day signal for any Soniat Realty listing within the 6-call Exa budget. 5317 N Galvez St and 15516 Dwyer Blvd (both confirmed attributable via the same Soniat Realty RBP text) showed latest Zillow 'Listed for rent' dates of 6/9/2026 and an untraceable/likely-2025 date respectively -- both compute to well over 70 days as of 2026-10-07, so they were excluded as possibly abandoned/unleasable. 1342 Elysian Fields Ave APT B listed 4/2/2026 (~188 days) was excluded for the same reason. 4427 Ware Avenue and 423 S Murat St returned Zillow for-sale/off-market pages, not matching rental listings, so could not be checked. Remaining listings on the feed (936 Conti St Unit 11, 1621 Crete St Unit 1, 2016 Spain St, 1019 Clouet St Front, 2531 N Miro St, 8025 Pompano St, 3625 St Charles Ave 3A, 1461 N Robertson St, 132 S Broad St, 1941 Independence St, 4120 N Rocheblave, 110 S Pierce St Unit C, 3118 Urquhart St, 13 Mars Place, 5922 Marigny St) were not checked on Zillow/MLS mirrors due to the per-account call budget."
+    }
+  ]
+}

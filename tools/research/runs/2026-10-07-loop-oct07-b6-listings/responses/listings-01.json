@@ -1,0 +1,92 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "9d315c48-e4ea-4a54-a3a0-4504b2d639ab",
+      "domain": "propspecific.com",
+      "name": "Cedar Springs Realty",
+      "listing_model": "per-address",
+      "live_listings": 5,
+      "feed_url": "",
+      "category": "with_days",
+      "listing": {
+        "name": "546 Elm Avenue",
+        "address_full": "546 Elm Avenue, Wake Forest, NC 27587",
+        "days": 54,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-14",
+        "source_url": "https://www.zillow.com/homes/546-Elm-Avenue-Wake-Forest,-NC-27587_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Zillow shows the listing as available now today, 2026-10-07; rentler.com's mirror of the same address/price/description lists the contact as 'Property Specific Management LLC DBA Cedar Springs Realty'."
+      },
+      "evidence": "Zillow price history for 546 Elm Ave, Wake Forest NC 27587 shows the latest 'Listed for rent' event on 8/14/2026 (prior history is a stale 2019 record for a different owner); today 2026-10-07 minus 8/14/2026 = 54 days, inside the 30-69 window and under 70. Checked 4 other candidate addresses pulled from rentalsource.com/showmetherent.com mirrors crediting Cedar Springs Realty (328 Glencoe Dr: 8 days on Zillow via 4/14/2026 relist on 10/2/2026 price change, too young; 630 Flaherty Ave: latest listed 8/25/2026 = 43 days, younger than 546 Elm; 1010 Gateway Commons Cir: 12 days, too young; 5315 Covey Ct: latest listed 5/27/2026 = 133 days, excluded as 70+). 2550 Laurel Valley Way and 1707 Ballard Dr no longer show as Zillow rentals (sale pages only), so excluded as not confirmed live.",
+      "unknowns": "Could not reach Cedar Springs Realty's own AppFolio tenant portal directly (crawl blocked for cedarspringsrealty.appfolio.com / propspecific.appfolio.com guesses); relied on Zillow plus rentalsource.com/rentler.com/showmetherent.com mirrors that explicitly credit the firm for attribution, so feed_url is left blank and still_live_on_feed is based on Zillow's live check rather than the firm's own site."
+    },
+    {
+      "account_id": "a09afd18-4f68-44d3-9a02-70422031d18d",
+      "domain": "goldfarbproperties.com",
+      "name": "Goldfarb Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 20,
+      "feed_url": "https://goldfarbproperties.com/rentals",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at Park Towers South (330 West 58th Street)",
+        "address_full": "330 West 58th Street, Apt. 14N, New York, NY 10019",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://goldfarbproperties.com/rentals/manhattan/park-towers-south/apartment-330-14n",
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on goldfarbproperties.com's own rentals pages for the Park Towers South community, which Goldfarb's own portfolio page (goldfarbproperties.com/our-portfolio) names as one of its managed buildings."
+      },
+      "evidence": "goldfarbproperties.com/rentals and the Manhattan sub-page list this unit at $4,799-$5,099 (price fluctuating between fetches, consistent with an active listing), and the individual unit page apartment-330-14n shows '1 Bed 1 Bath $4,799 Available Now' with Goldfarb's own building phone number. No per-unit days-on-market figure exists; Goldfarb manages whole apartment communities, so this is an apartment-community operator.",
+      "unknowns": "No explicit days-on-market exists anywhere for Goldfarb's rentals (expected for an apartment-community operator); did not check every one of the ~20 units currently listed across Manhattan/Bronx/Rockaway/Queens."
+    },
+    {
+      "account_id": "a895bcdf-58f0-434d-bc02-fd07fd244582",
+      "domain": "specializedpropertymanagementorlando.com",
+      "name": "Specialized Property Management Orlando",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "Checked specializedpropertymanagementorlando.com/search-rentals/ and /resident-benefit-package/ (which references 'active listings' but the fetched page content was blog/marketing text only, with no listing widget or addresses rendered) and the homepage. Searches for this firm's AppFolio feed turned up only other, unrelated Orlando-area managers' feeds (number1broker.appfolio.com, flarealtyinvestments.appfolio.com, atriummanagement.appfolio.com) that do not name or attribute to Specialized Property Management Orlando.",
+      "unknowns": "Could not locate this specific firm's own tenant-facing listings feed or AppFolio subdomain; its listing widget is likely JS-rendered and wasn't captured by the fetch. Could not confirm whether any of its listed properties are live, so no listing can be attributed or named."
+    },
+    {
+      "account_id": "a9158637-71e3-4642-b9a2-a626b34cedad",
+      "domain": "wlsinterests.com",
+      "name": "WLS Interests",
+      "listing_model": "apartment-community",
+      "live_listings": 9,
+      "feed_url": "https://wlsinterests.com/properties",
+      "category": "no_days",
+      "listing": {
+        "name": "Mirabella Apartments",
+        "address_full": "McAllen, TX",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://wlsinterests.com/properties",
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on wlsinterests.com/properties as one of WLS Interests' own managed communities ('Luxury living meets thoughtful design at Mirabella Apartments...')."
+      },
+      "evidence": "wlsinterests.com/properties lists 9 named communities across Texas (The Crossing at Bentsen Palm, The Trails on Jackson, The Reserve at Cimarron, Mirabella Apartments, Hearthstone Apartments, Jackson Place, The Haven Apartments, The Glades of Gregory, Keystone Apartments) with no street addresses or per-unit availability, consistent with an apartment-community operator; no days-on-market figures exist for any of them.",
+      "unknowns": "No specific unit/floor plan or street address is given on the properties page for any community, so the most specific namable thing is the community name itself; could not verify current vacancy at the unit level for Mirabella Apartments specifically."
+    },
+    {
+      "account_id": "ad8c646a-8683-410f-b85e-8fc6eefe8dcd",
+      "domain": "hjkalikow.com",
+      "name": "HJ Kalikow & Co.",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "hjkalikow.com and its flagship-property site 101park.com describe a 1.3M sq ft commercial office building (101 Park Avenue) plus a residential management division led by Residential Manager Jin Santulli, but no public page listing specific available residential units or addresses was found; the only tenant-facing link found (101parktenants.hjkalikow.com) is a commercial tenant portal login, not a public listings page.",
+      "unknowns": "Could not find any public live rental listing attributable to HJ Kalikow & Co. LLC (101 Park Avenue, NYC). Note: 'The Kalikow Group' (cityrealty.com, HQ Westbury/Long Island, 3 rental buildings in Murray Hill/Williamsburg/Prospect Lefferts Gardens) is a separate, same-surname company and was excluded as a name collision, not HJ Kalikow & Co."
+    }
+  ]
+}

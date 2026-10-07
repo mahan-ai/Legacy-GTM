@@ -1,0 +1,339 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-07-loop-oct07-b6-find-soniatrealty-com",
+ "label": "loop-oct07-b6-find-soniatrealty-com",
+ "started": "2026-10-07T20:54:49Z",
+ "ended": "2026-10-07T20:56:05Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 4.74
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:soniatrealty.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:soniatrealty.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    },
+    {
+     "id": "pull:soniatrealty.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 6.107
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:soniatrealty.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 48.767
+  },
+  {
+   "name": "extract",
+   "arrived": 16,
+   "passed": 16,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.008
+  },
+  {
+   "name": "label",
+   "arrived": 19,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:soniatrealty.com:william-soniat",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:soniatrealty.com:nikki-avila",
+     "reason": "label:not_target",
+     "detail": "Administrative & Communication Manager/REALTOR\u00ae"
+    },
+    {
+     "id": "web:soniatrealty.com:donyale-allums",
+     "reason": "label:not_target",
+     "detail": "Property Manager, REALTOR\u00ae"
+    },
+    {
+     "id": "web:soniatrealty.com:delerio-bailey",
+     "reason": "label:not_target",
+     "detail": "Property Manager, REALTOR\u00ae"
+    },
+    {
+     "id": "web:soniatrealty.com:nubia-thomas",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:soniatrealty.com:eva-woods",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:soniatrealty.com:mary-mcginn",
+     "reason": "label:not_target",
+     "detail": "Condominium Manager, REALTOR\u00ae"
+    },
+    {
+     "id": "web:soniatrealty.com:lisa-breitenbach",
+     "reason": "label:not_target",
+     "detail": "Homeowner Association/Condo Accounting"
+    },
+    {
+     "id": "web:soniatrealty.com:rae-cames",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:soniatrealty.com:vilma-navarro",
+     "reason": "label:title_noise",
+     "detail": "Property Manager Administrative Assistant"
+    },
+    {
+     "id": "web:soniatrealty.com:lashay-turner",
+     "reason": "label:not_target",
+     "detail": "Resident Relations/Marketing"
+    },
+    {
+     "id": "web:soniatrealty.com:yvonne-soniat",
+     "reason": "label:not_target",
+     "detail": "Receptionist/Insurance Manager"
+    },
+    {
+     "id": "web:soniatrealty.com:haley-augustine",
+     "reason": "label:not_target",
+     "detail": "Admin. Assistant/Maintenance Dept."
+    },
+    {
+     "id": "web:soniatrealty.com:steve-doubleday",
+     "reason": "label:not_target",
+     "detail": "Director of Facilities"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:soniatrealty.com:ACwAAAFsCVoBB8AmrQQnUD-EKOx18BxJcFhZXs0",
+     "reason": "label:company_mismatch",
+     "detail": "Soniat Realty, Inc."
+    },
+    {
+     "id": "li:soniatrealty.com:ACwAAAFsCVoBB8AmrQQnUD-EKOx18BxJcFhZXs0",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:soniatrealty.com:ACwAAAOkY1kB5hD9HVaNENworwPe6rEQ483f5Ls",
+     "reason": "label:company_mismatch",
+     "detail": "Soniat Realty, Inc."
+    },
+    {
+     "id": "li:soniatrealty.com:ACwAAAOkY1kB5hD9HVaNENworwPe6rEQ483f5Ls",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:soniatrealty.com:ACwAAAaTKSQBO0wi1ZBlMDoPz_DFxhJiiMOoM_k",
+     "reason": "label:company_mismatch",
+     "detail": "Soniat Realty, Inc"
+    },
+    {
+     "id": "li:soniatrealty.com:ACwAAAaTKSQBO0wi1ZBlMDoPz_DFxhJiiMOoM_k",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:soniatrealty.com:david-johnston",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 15.067
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:soniatrealty.com:david-johnston",
+     "reason": "merge:duplicate",
+     "detail": "li:soniatrealty.com:ACwAAAaTKSQBO0wi1ZBlMDoPz_DFxhJiiMOoM_k"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:soniatrealty.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.032,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001097,
+  "total_usd": 0.0331,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0331,
+  "usd_per_person": 0.0083
+ },
+ "timings": {
+  "total_seconds": 74.689,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 4.74,
+   "linkedin": 6.107,
+   "website": 48.767,
+   "extract": 0.008,
+   "label": 15.067,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/wt-b2/tools/finder/runs/2026-10-07-loop-oct07-b6-find-soniatrealty-com-people.csv",
+  "accounts_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/wt-b2/tools/finder/runs/2026-10-07-loop-oct07-b6-find-soniatrealty-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-07",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0331,
+   "by_kind": {
+    "persona_profile": 0.032,
+    "llm_extract": 0.0008,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.000267,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "soniatrealty.com",
+    "record_id": "a93f67cc-775d-4077-bdba-d4e2f8f8aaf2",
+    "identity": {
+     "attio_name": "Soniat",
+     "site_name": "Soniat Realty",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/soniat-realty-inc",
+     "linkedin": "https://www.linkedin.com/company/soniat-realty-inc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": ""
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.soniatrealty.com/meet-the-team"
+    ],
+    "people_found": 4,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "linkedin": 2,
+   "linkedin, website": 1,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "soniatrealty.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

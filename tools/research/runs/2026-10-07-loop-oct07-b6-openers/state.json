@@ -1,0 +1,764 @@
+{
+ "kind": "openers",
+ "run_id": "2026-10-07-loop-oct07-b6-openers",
+ "label": "loop-oct07-b6-openers",
+ "started": "2026-10-07T21:33:31Z",
+ "today": "2026-10-07",
+ "source": "tools/planner/runs/2026-10-06-loop-oct07-b6-final-plan.json",
+ "facts_paths": [
+  "tools/research/runs/2026-10-07-loop-oct07-b6-listings-merged-facts.json"
+ ],
+ "copy": "",
+ "people": {
+  "0deb1993-5fbf-44a2-80f6-4fea84b97f7c": {
+   "record_id": "0deb1993-5fbf-44a2-80f6-4fea84b97f7c",
+   "account_id": "af1ffa22-4c79-466a-93f8-5403b0284878",
+   "first_name": "Caroline",
+   "job_title": "Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "crpropertyservices.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "10644 N 15th Way Unit 3",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "af1ffa22-4c79-466a-93f8-5403b0284878",
+     "domain": "crpropertyservices.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; CR Property Services runs its own branded AppFolio listings feed with ~33 live single-family/small-unit rentals across Phoenix, Kingman, Sedona, Coolidge and Mesa, AZ. Of the oldest-looking candidates checked on Zillow (8520 W Palm Ln #1103, 1907 E Sheridan St #A/B/C, 1453 E Fillmore St #2, 5646 S Montezuma St #11, 801 E North Ln #1, 10644 N 15th Way #3 and #7), 10644 N 15th Way Unit 3's Zillow price-history table shows the latest 'Listed for rent' event on 9/7/2026, which is 30 days before today (2026-10-07) - the oldest attributable listing found that is under 70 days (1453 E Fillmore St #2 was listed 7/1/2026, ~98 days, so excluded; 1907 E Sheridan St #A was listed 9/16/2026, 21 days, under the 30-day floor)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "af1ffa22-4c79-466a-93f8-5403b0284878",
+     "domain": "crpropertyservices.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "10644 N 15th Way Unit 3",
+     "source_url": "https://www.zillow.com/homes/10644-N-15th-Way-3-Phoenix,-AZ-85020_rb/",
+     "evidence": "Listed on CR Property Services' own AppFolio feed (crpropertyservice.appfolio.com/listings/listings) as 'MOVE IN SPECIAL! Sharp 2 Bed/1 Bath in Great Location Close to Hiking/Walking Path' at 10644 N 15th Way Unit 03, Phoenix, AZ 85020; matching Zillow page (ZIP 85020, city Phoenix confirmed) shows the same unit as an apartment for rent. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "af1ffa22-4c79-466a-93f8-5403b0284878",
+     "domain": "crpropertyservices.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_days",
+     "value": "30",
+     "source_url": "https://www.zillow.com/homes/10644-N-15th-Way-3-Phoenix,-AZ-85020_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-07 minus listed 2026-09-07"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "7",
+    "9",
+    "03",
+    "07",
+    "09",
+    "10",
+    "11",
+    "15",
+    "16",
+    "21",
+    "30",
+    "33",
+    "70",
+    "98",
+    "801",
+    "1103",
+    "1453",
+    "1907",
+    "2026",
+    "5646",
+    "8520",
+    "10644",
+    "85020"
+   ],
+   "body": ""
+  },
+  "743fe7d0-d461-46bc-a013-ce49c74ad0d4": {
+   "record_id": "743fe7d0-d461-46bc-a013-ce49c74ad0d4",
+   "account_id": "baf0fd8b-a327-4f53-a6d0-71b166d8006c",
+   "first_name": "Cathleen",
+   "job_title": "Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "mcmprop.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "849 S Gramercy Dr #303",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "baf0fd8b-a327-4f53-a6d0-71b166d8006c",
+     "domain": "mcmprop.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; MCM's AppFolio feed (mcmpropertymanagement.appfolio.com/listings) has 25 live units. Checked 12 of the oldest-looking via Zillow: 849 S Gramercy Dr #303 shows 'Listed for rent' on 8/14/2026 at $2,200, with price drops down to $2,000 by 9/30/2026 (matching the current AppFolio price), giving 54 days as of 2026-10-07 \u2014 the only checked listing under the 70-day cutoff. All other checked addresses (1211 N Ogden Dr #104/#110, 849 S Gramercy Dr #406, 1230 N Mansfield Ave #4, 1049 N Mariposa Ave #4, 6051 Romaine St #6, 1238 N Kenmore Ave #3, 817 N Las Palmas Ave #3) showed Zillow 'Listed for rent' dates well over 70 days ago (112-303 days) and were excluded; 4649 Beverly Blvd #51, 3950 Los Feliz Blvd #102, and 11260 Westminster Ave #15 resolved to the wrong city on Zillow and were not retried within budget."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "baf0fd8b-a327-4f53-a6d0-71b166d8006c",
+     "domain": "mcmprop.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "849 S Gramercy Dr #303",
+     "source_url": "https://www.zillow.com/homes/849-Gramercy-Dr-303-Los-Angeles,-CA-90005_rb/",
+     "evidence": "Address and $2,000 current rent match MCM's own AppFolio feed listing '849 GRAMERCY DR, #303, LOS ANGELES, CA 90005 | $2,000' (mcmpropertymanagement.appfolio.com/listings); building is 'Park Gramercy', managed by MCM per prior Zillow price-history entries on sibling units in the same building. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "baf0fd8b-a327-4f53-a6d0-71b166d8006c",
+     "domain": "mcmprop.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_days",
+     "value": "54",
+     "source_url": "https://www.zillow.com/homes/849-Gramercy-Dr-303-Los-Angeles,-CA-90005_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-07 minus listed 2026-08-14"
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "3",
+    "4",
+    "6",
+    "8",
+    "9",
+    "07",
+    "08",
+    "10",
+    "12",
+    "14",
+    "15",
+    "25",
+    "30",
+    "51",
+    "54",
+    "70",
+    "000",
+    "102",
+    "104",
+    "110",
+    "112",
+    "200",
+    "303",
+    "406",
+    "817",
+    "849",
+    "1049",
+    "1211",
+    "1230",
+    "1238",
+    "2026",
+    "3950",
+    "4649",
+    "6051",
+    "11260",
+    "90005"
+   ],
+   "body": ""
+  },
+  "63996299-10b1-4016-892f-28826c18d5c5": {
+   "record_id": "63996299-10b1-4016-892f-28826c18d5c5",
+   "account_id": "a09afd18-4f68-44d3-9a02-70422031d18d",
+   "first_name": "Marlissa",
+   "job_title": "Leasing Manager",
+   "persona": "Leasing manager",
+   "level": "L2",
+   "company_domain": "goldfarbproperties.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091654"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at Park Towers South (330 West 58th Street)",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "a09afd18-4f68-44d3-9a02-70422031d18d",
+     "domain": "goldfarbproperties.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; goldfarbproperties.com/rentals and the Manhattan sub-page list this unit at $4,799-$5,099 (price fluctuating between fetches, consistent with an active listing), and the individual unit page apartment-330-14n shows '1 Bed 1 Bath $4,799 Available Now' with Goldfarb's own building phone number. No per-unit days-on-market figure exists; Goldfarb manages whole apartment communities, so this is an apartment-community operator."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "a09afd18-4f68-44d3-9a02-70422031d18d",
+     "domain": "goldfarbproperties.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "the 1-bed at Park Towers South (330 West 58th Street)",
+     "source_url": "https://goldfarbproperties.com/rentals/manhattan/park-towers-south/apartment-330-14n",
+     "evidence": "Listed directly on goldfarbproperties.com's own rentals pages for the Park Towers South community, which Goldfarb's own portfolio page (goldfarbproperties.com/our-portfolio) names as one of its managed buildings. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "4",
+    "5",
+    "14",
+    "58",
+    "099",
+    "330",
+    "799"
+   ],
+   "body": ""
+  },
+  "8dc120c0-372e-439f-9568-e9a72f510c35": {
+   "record_id": "8dc120c0-372e-439f-9568-e9a72f510c35",
+   "account_id": "a09afd18-4f68-44d3-9a02-70422031d18d",
+   "first_name": "Rory",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "goldfarbproperties.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at Park Towers South (330 West 58th Street)",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "a09afd18-4f68-44d3-9a02-70422031d18d",
+     "domain": "goldfarbproperties.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; goldfarbproperties.com/rentals and the Manhattan sub-page list this unit at $4,799-$5,099 (price fluctuating between fetches, consistent with an active listing), and the individual unit page apartment-330-14n shows '1 Bed 1 Bath $4,799 Available Now' with Goldfarb's own building phone number. No per-unit days-on-market figure exists; Goldfarb manages whole apartment communities, so this is an apartment-community operator."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "a09afd18-4f68-44d3-9a02-70422031d18d",
+     "domain": "goldfarbproperties.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "the 1-bed at Park Towers South (330 West 58th Street)",
+     "source_url": "https://goldfarbproperties.com/rentals/manhattan/park-towers-south/apartment-330-14n",
+     "evidence": "Listed directly on goldfarbproperties.com's own rentals pages for the Park Towers South community, which Goldfarb's own portfolio page (goldfarbproperties.com/our-portfolio) names as one of its managed buildings. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "4",
+    "5",
+    "14",
+    "58",
+    "099",
+    "330",
+    "799"
+   ],
+   "body": ""
+  },
+  "2404d6fb-4819-43b3-832d-61b97ac44895": {
+   "record_id": "2404d6fb-4819-43b3-832d-61b97ac44895",
+   "account_id": "b51a81af-1313-4621-afc7-6e04fa6831f5",
+   "first_name": "David",
+   "job_title": "Founder/Attorney/Mediator",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "thebefelergroup.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "a unit at Airport Manor Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "b51a81af-1313-4621-afc7-6e04fa6831f5",
+     "domain": "thebefelergroup.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; The Befeler Group owns and manages 16 small apartment buildings (6-56 units each) in Miami-Dade, branded as named complexes (Airport Manor, Spring Gardens, Rosita, Tito, Allegro Apartments). Befeler's own 'Rent With Us' page (thebefelergroup.com/rent-with-us) is a JS-driven inquiry form with no visible listing addresses in a fetched/rendered form; Dwellsy's aggregator page, which explicitly attributes listings to 'The Befeler Group,' shows 7 total active listings across its portfolio today, none with a days-on-market figure."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "b51a81af-1313-4621-afc7-6e04fa6831f5",
+     "domain": "thebefelergroup.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "a unit at Airport Manor Apartments",
+     "source_url": "https://dwellsy.com/company/41979/the-befeler-group",
+     "evidence": "Dwellsy's 'Properties listed by The Befeler Group' page shows 4350 NW 10th St, Miami, FL with 2 active listings; Befeler's own portfolio page (thebefelergroup.com/portfolio/airport-manor-apartments) confirms this address is Airport Manor Apartments, a 56-unit complex it owns/manages."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "6",
+    "7",
+    "10",
+    "16",
+    "56",
+    "4350"
+   ],
+   "body": ""
+  },
+  "b715711d-f8a3-41be-aea5-b4fb0ea084e9": {
+   "record_id": "b715711d-f8a3-41be-aea5-b4fb0ea084e9",
+   "account_id": "af1ffa22-4c79-466a-93f8-5403b0284878",
+   "first_name": "Mary",
+   "job_title": "Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "crpropertyservices.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "10644 N 15th Way Unit 3",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "af1ffa22-4c79-466a-93f8-5403b0284878",
+     "domain": "crpropertyservices.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; CR Property Services runs its own branded AppFolio listings feed with ~33 live single-family/small-unit rentals across Phoenix, Kingman, Sedona, Coolidge and Mesa, AZ. Of the oldest-looking candidates checked on Zillow (8520 W Palm Ln #1103, 1907 E Sheridan St #A/B/C, 1453 E Fillmore St #2, 5646 S Montezuma St #11, 801 E North Ln #1, 10644 N 15th Way #3 and #7), 10644 N 15th Way Unit 3's Zillow price-history table shows the latest 'Listed for rent' event on 9/7/2026, which is 30 days before today (2026-10-07) - the oldest attributable listing found that is under 70 days (1453 E Fillmore St #2 was listed 7/1/2026, ~98 days, so excluded; 1907 E Sheridan St #A was listed 9/16/2026, 21 days, under the 30-day floor)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "af1ffa22-4c79-466a-93f8-5403b0284878",
+     "domain": "crpropertyservices.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "10644 N 15th Way Unit 3",
+     "source_url": "https://www.zillow.com/homes/10644-N-15th-Way-3-Phoenix,-AZ-85020_rb/",
+     "evidence": "Listed on CR Property Services' own AppFolio feed (crpropertyservice.appfolio.com/listings/listings) as 'MOVE IN SPECIAL! Sharp 2 Bed/1 Bath in Great Location Close to Hiking/Walking Path' at 10644 N 15th Way Unit 03, Phoenix, AZ 85020; matching Zillow page (ZIP 85020, city Phoenix confirmed) shows the same unit as an apartment for rent. Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "af1ffa22-4c79-466a-93f8-5403b0284878",
+     "domain": "crpropertyservices.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_days",
+     "value": "30",
+     "source_url": "https://www.zillow.com/homes/10644-N-15th-Way-3-Phoenix,-AZ-85020_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-07 minus listed 2026-09-07"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "3",
+    "7",
+    "9",
+    "03",
+    "07",
+    "09",
+    "10",
+    "11",
+    "15",
+    "16",
+    "21",
+    "30",
+    "33",
+    "70",
+    "98",
+    "801",
+    "1103",
+    "1453",
+    "1907",
+    "2026",
+    "5646",
+    "8520",
+    "10644",
+    "85020"
+   ],
+   "body": ""
+  },
+  "628d6105-cedb-43e3-ab08-8028fa8766b0": {
+   "record_id": "628d6105-cedb-43e3-ab08-8028fa8766b0",
+   "account_id": "b4d776f8-51ca-4c29-b4be-fbb291506ecc",
+   "first_name": "Christina",
+   "job_title": "Leasing Specialist",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "devonshire.biz",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "The Junction",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "b4d776f8-51ca-4c29-b4be-fbb291506ecc",
+     "domain": "devonshire.biz",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Devonshire's own homepage and property locator (devonshire.biz/search1.html) state '60 listed communities' across 22 cities; Devonshire is explicitly a multifamily-communities manager (8,500+ units, founded 2000), not a per-address single-family landlord. No per-unit days-on-market figures are published for any of its communities."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "b4d776f8-51ca-4c29-b4be-fbb291506ecc",
+     "domain": "devonshire.biz",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "The Junction",
+     "source_url": "https://www.apartments.com/pmc/devonshire-real-estate-and-asset-management/tvxhtk9/",
+     "evidence": "Apartments.com's property-management-company page for Devonshire Real Estate and Asset Management lists 'The Junction' at 3201 E Park Row Dr, Arlington, TX with active 1-2 bed availability, under the PMC profile matching Devonshire's own description (full-service multifamily property management firm, devonshire.biz)."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "8",
+    "22",
+    "60",
+    "500",
+    "2000",
+    "3201"
+   ],
+   "body": ""
+  },
+  "669abd85-d48c-4112-9946-55ce2e4450fe": {
+   "record_id": "669abd85-d48c-4112-9946-55ce2e4450fe",
+   "account_id": "b6c94262-552c-41a0-83dd-fc3401e06f62",
+   "first_name": "Ilene",
+   "job_title": "General Manager & Vice President of Leasing",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "elmspringinc.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "The Bartram",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "b6c94262-552c-41a0-83dd-fc3401e06f62",
+     "domain": "elmspringinc.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Elm Spring Inc manages two featured properties on its own site: Brickell World Plaza (a commercial office tower, not residential) and The Bartram, a residential apartment community in Gainesville, FL with its own page at elmspringinc.com/the-bartram. The firm's own page has no per-unit availability list, only the community page, so this is an apartment-community model with no dateable per-unit listing."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "b6c94262-552c-41a0-83dd-fc3401e06f62",
+     "domain": "elmspringinc.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "The Bartram",
+     "source_url": "https://www.elmspringinc.com/the-bartram",
+     "evidence": "Elm Spring Inc's own site lists The Bartram as a managed community with its own community page (elmspringinc.com/the-bartram); Point2Homes and other aggregators list specific floor plans as available now, but Elm Spring's own page does not break out per-unit availability. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "2"
+   ],
+   "body": ""
+  },
+  "7b8e13fd-5e85-4b73-bc04-f787585deaee": {
+   "record_id": "7b8e13fd-5e85-4b73-bc04-f787585deaee",
+   "account_id": "a09afd18-4f68-44d3-9a02-70422031d18d",
+   "first_name": "Marc",
+   "job_title": "Managing Partner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "goldfarbproperties.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "the 1-bed at Park Towers South (330 West 58th Street)",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "a09afd18-4f68-44d3-9a02-70422031d18d",
+     "domain": "goldfarbproperties.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; goldfarbproperties.com/rentals and the Manhattan sub-page list this unit at $4,799-$5,099 (price fluctuating between fetches, consistent with an active listing), and the individual unit page apartment-330-14n shows '1 Bed 1 Bath $4,799 Available Now' with Goldfarb's own building phone number. No per-unit days-on-market figure exists; Goldfarb manages whole apartment communities, so this is an apartment-community operator."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "a09afd18-4f68-44d3-9a02-70422031d18d",
+     "domain": "goldfarbproperties.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "the 1-bed at Park Towers South (330 West 58th Street)",
+     "source_url": "https://goldfarbproperties.com/rentals/manhattan/park-towers-south/apartment-330-14n",
+     "evidence": "Listed directly on goldfarbproperties.com's own rentals pages for the Park Towers South community, which Goldfarb's own portfolio page (goldfarbproperties.com/our-portfolio) names as one of its managed buildings. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "4",
+    "5",
+    "14",
+    "58",
+    "099",
+    "330",
+    "799"
+   ],
+   "body": ""
+  },
+  "84414939-3cd8-4924-b774-cd96cee8d37f": {
+   "record_id": "84414939-3cd8-4924-b774-cd96cee8d37f",
+   "account_id": "b51a81af-1313-4621-afc7-6e04fa6831f5",
+   "first_name": "Gustavo",
+   "job_title": "Director of Operations",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "thebefelergroup.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "a unit at Airport Manor Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "b51a81af-1313-4621-afc7-6e04fa6831f5",
+     "domain": "thebefelergroup.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; The Befeler Group owns and manages 16 small apartment buildings (6-56 units each) in Miami-Dade, branded as named complexes (Airport Manor, Spring Gardens, Rosita, Tito, Allegro Apartments). Befeler's own 'Rent With Us' page (thebefelergroup.com/rent-with-us) is a JS-driven inquiry form with no visible listing addresses in a fetched/rendered form; Dwellsy's aggregator page, which explicitly attributes listings to 'The Befeler Group,' shows 7 total active listings across its portfolio today, none with a days-on-market figure."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "b51a81af-1313-4621-afc7-6e04fa6831f5",
+     "domain": "thebefelergroup.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "a unit at Airport Manor Apartments",
+     "source_url": "https://dwellsy.com/company/41979/the-befeler-group",
+     "evidence": "Dwellsy's 'Properties listed by The Befeler Group' page shows 4350 NW 10th St, Miami, FL with 2 active listings; Befeler's own portfolio page (thebefelergroup.com/portfolio/airport-manor-apartments) confirms this address is Airport Manor Apartments, a 56-unit complex it owns/manages."
+    }
+   },
+   "allowed_numbers": [
+    "2",
+    "6",
+    "7",
+    "10",
+    "16",
+    "56",
+    "4350"
+   ],
+   "body": ""
+  },
+  "8fbc5870-fad7-4601-a76a-5164cee1e2e7": {
+   "record_id": "8fbc5870-fad7-4601-a76a-5164cee1e2e7",
+   "account_id": "a93f67cc-775d-4077-bdba-d4e2f8f8aaf2",
+   "first_name": "Daniel",
+   "job_title": "Director of Operations/REALTOR\u00ae",
+   "persona": "Head of operations",
+   "level": "L3",
+   "company_domain": "soniatrealty.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "3216 Banks St",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "a93f67cc-775d-4077-bdba-d4e2f8f8aaf2",
+     "domain": "soniatrealty.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Checked soniatrealty.com's own 'New Orleans Homes For Rent' page (21 live per-address listings) and cross-checked several of the oldest-looking ones (price-drop/voucher listings) on Zillow via Exa fetch, ZIP included in each URL, city confirmed as New Orleans. Zillow's price history for 3216 Banks St shows the latest 'Listed for rent' row at 10/1/2026 ($1,650) -- under 30 days old as of 2026-10-07, so no days figure in the 30-69 range is reportable; it is still named as the account's oldest live, attributable, under-70-day listing per the rule that <30 days or no signal files as no_days."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "a93f67cc-775d-4077-bdba-d4e2f8f8aaf2",
+     "domain": "soniatrealty.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "3216 Banks St",
+     "source_url": "https://www.zillow.com/homes/3216-Banks-St-New-Orleans,-LA-70119_rb/",
+     "evidence": "Listing text on Zillow reads '...At Soniat Realty, we strive to provide an experience that is cost-effective and convenient...' (Resident Benefits Package paragraph), and the address/description matches the live entry on soniatrealty.com/new-orleans-homes-for-rent. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "07",
+    "10",
+    "21",
+    "30",
+    "69",
+    "70",
+    "650",
+    "2026",
+    "3216"
+   ],
+   "body": ""
+  }
+ },
+ "batches": {
+  "openers": [
+   [
+    "0deb1993-5fbf-44a2-80f6-4fea84b97f7c",
+    "743fe7d0-d461-46bc-a013-ce49c74ad0d4",
+    "63996299-10b1-4016-892f-28826c18d5c5",
+    "8dc120c0-372e-439f-9568-e9a72f510c35",
+    "2404d6fb-4819-43b3-832d-61b97ac44895",
+    "b715711d-f8a3-41be-aea5-b4fb0ea084e9",
+    "628d6105-cedb-43e3-ab08-8028fa8766b0",
+    "669abd85-d48c-4112-9946-55ce2e4450fe",
+    "7b8e13fd-5e85-4b73-bc04-f787585deaee",
+    "84414939-3cd8-4924-b774-cd96cee8d37f"
+   ],
+   [
+    "8fbc5870-fad7-4601-a76a-5164cee1e2e7"
+   ]
+  ]
+ },
+ "skipped": [
+  {
+   "id": "45dee06c-7165-484f-a17c-b6db7021bc68",
+   "reason": "openers:held",
+   "detail": "row 2 (metricrealtycompany.com): pick is held"
+  },
+  {
+   "id": "4f83e904-5336-4007-9854-6597c582f278",
+   "reason": "openers:held",
+   "detail": "row 3 (propspecific.com): pick is held"
+  },
+  {
+   "id": "29f14d60-66f9-426e-af76-d179398d1f13",
+   "reason": "openers:not_sales",
+   "detail": "row 8 (mcmprop.com): lane content"
+  },
+  {
+   "id": "1a1eaf69-5260-4bea-bf9b-b03add1e0fa9",
+   "reason": "openers:not_sales",
+   "detail": "row 10 (dewittcarolinas.com): lane content"
+  },
+  {
+   "id": "6b06c5fe-5516-4f9b-9227-fbfe6f4b39ae",
+   "reason": "openers:no_listing",
+   "detail": "row 11 (scottmanagement.com): listing_category none"
+  },
+  {
+   "id": "c5fb431f-d456-4d78-8a4f-c2994868857a",
+   "reason": "openers:no_listing",
+   "detail": "row 13 (scottmanagement.com): listing_category none"
+  },
+  {
+   "id": "4229a89f-c00a-4b77-8f81-e19d8c64663c",
+   "reason": "openers:held",
+   "detail": "row 14 (soniatrealty.com): pick is held"
+  },
+  {
+   "id": "5c6524dd-6786-460f-89d4-38d03a3a9da7",
+   "reason": "openers:held",
+   "detail": "row 15 (hjkalikow.com): pick is held"
+  },
+  {
+   "id": "bae79b95-e4c4-4e8b-9634-5040784b965b",
+   "reason": "openers:not_sales",
+   "detail": "row 17 (elmspringinc.com): lane content"
+  },
+  {
+   "id": "207d9c2b-d395-4e36-bfbb-d3173b58883a",
+   "reason": "openers:no_listing",
+   "detail": "row 18 (hjkalikow.com): listing_category none"
+  },
+  {
+   "id": "e57a5d15-2637-405c-8684-bd1f8c64d475",
+   "reason": "openers:no_listing",
+   "detail": "row 19 (rosebriar.com): listing_category none"
+  },
+  {
+   "id": "2ffdac01-da48-460d-806e-cda9b6630e2b",
+   "reason": "openers:no_listing",
+   "detail": "row 23 (specializedpropertymanagementorlando.com): listing_category none"
+  },
+  {
+   "id": "39d9e900-eeaf-4285-b422-1465d533b41f",
+   "reason": "openers:no_listing",
+   "detail": "row 24 (rosebriar.com): listing_category none"
+  }
+ ],
+ "ingested_at": "2026-10-07T21:42:37Z"
+}

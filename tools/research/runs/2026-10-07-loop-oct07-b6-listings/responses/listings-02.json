@@ -1,0 +1,110 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "af1ffa22-4c79-466a-93f8-5403b0284878",
+      "domain": "crpropertyservices.com",
+      "name": "CR Property Services, Inc.",
+      "listing_model": "per-address",
+      "live_listings": 33,
+      "feed_url": "https://crpropertyservice.appfolio.com/listings/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "10644 N 15th Way Unit 3",
+        "address_full": "10644 N 15th Way Unit 3, Phoenix, AZ 85020",
+        "days": 30,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-09-07",
+        "source_url": "https://www.zillow.com/homes/10644-N-15th-Way-3-Phoenix,-AZ-85020_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Listed on CR Property Services' own AppFolio feed (crpropertyservice.appfolio.com/listings/listings) as 'MOVE IN SPECIAL! Sharp 2 Bed/1 Bath in Great Location Close to Hiking/Walking Path' at 10644 N 15th Way Unit 03, Phoenix, AZ 85020; matching Zillow page (ZIP 85020, city Phoenix confirmed) shows the same unit as an apartment for rent."
+      },
+      "evidence": "CR Property Services runs its own branded AppFolio listings feed with ~33 live single-family/small-unit rentals across Phoenix, Kingman, Sedona, Coolidge and Mesa, AZ. Of the oldest-looking candidates checked on Zillow (8520 W Palm Ln #1103, 1907 E Sheridan St #A/B/C, 1453 E Fillmore St #2, 5646 S Montezuma St #11, 801 E North Ln #1, 10644 N 15th Way #3 and #7), 10644 N 15th Way Unit 3's Zillow price-history table shows the latest 'Listed for rent' event on 9/7/2026, which is 30 days before today (2026-10-07) - the oldest attributable listing found that is under 70 days (1453 E Fillmore St #2 was listed 7/1/2026, ~98 days, so excluded; 1907 E Sheridan St #A was listed 9/16/2026, 21 days, under the 30-day floor).",
+      "unknowns": "Did not check all 33 live listings individually (budget); an older 30-69 day listing may exist among the ones not checked (e.g. the Sedona Shadowbrook/Villa Cortez units, 2850 E Baseline Rd #15, or 985 E Mingus Ave #212 were not run through Zillow). 8520 W Palm Ln #1103, 5646 S Montezuma St #11, and 801 E North Ln #1 showed as 'Off market' on Zillow with no rental price history despite being on CR's own feed as 'Available Now', so no days signal could be sourced for them."
+    },
+    {
+      "account_id": "b099ad2e-236e-4b2b-8e00-e4b6498417c8",
+      "domain": "livingbode.com",
+      "name": "Bode",
+      "listing_model": "apartment-community",
+      "live_listings": 21,
+      "feed_url": "https://livingbode.appfolio.com/listings/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "the 2-bed at Cedar Park Apartment Homes",
+        "address_full": "4020 Bledsoe Avenue, Bremerton, WA 98310",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://livingbode.appfolio.com/listings/listings",
+        "still_live_on_feed": true,
+        "attribution": "Unit description on Bode's own AppFolio feed reads 'Thank you for your interest in Cedar Park Apartment Homes!' for the 4020 Bledsoe Avenue, Bremerton, WA listings; Bode's own 'Our Properties' page (livingbode.com/property-management) confirms Cedar Park at 4020 Bledsoe Avenue, Bremerton WA as a 104-unit Bode-owned community."
+      },
+      "evidence": "Bode is a vertically integrated multifamily owner/developer/manager of ~40 apartment communities in the Puget Sound region (livingbode.com/property-management). Its own AppFolio feed (livingbode.appfolio.com/listings/listings) lists at least 21 live apartment units across multiple named communities (Bode Luna Park, Bode @ Lake City, Cedar Park Apartment Homes, Bode Westwood), all 'Available Now', with no per-unit days-on-market figures published anywhere on the feed, Zillow, or apartment aggregators.",
+      "unknowns": "Exact total live-listing count on the feed is a lower bound (page likely paginates beyond what the search snippet returned). As an apartment-community operator, no per-unit days-on-market figure was sought or exists for this category per method step 6."
+    },
+    {
+      "account_id": "b4d776f8-51ca-4c29-b4be-fbb291506ecc",
+      "domain": "devonshire.biz",
+      "name": "Devonshire Real Estate & Asset Management",
+      "listing_model": "apartment-community",
+      "live_listings": 60,
+      "feed_url": "https://www.devonshire.biz/search1.html",
+      "category": "no_days",
+      "listing": {
+        "name": "The Junction",
+        "address_full": "3201 E Park Row Dr, Arlington, TX 76010",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.apartments.com/pmc/devonshire-real-estate-and-asset-management/tvxhtk9/",
+        "still_live_on_feed": null,
+        "attribution": "Apartments.com's property-management-company page for Devonshire Real Estate and Asset Management lists 'The Junction' at 3201 E Park Row Dr, Arlington, TX with active 1-2 bed availability, under the PMC profile matching Devonshire's own description (full-service multifamily property management firm, devonshire.biz)."
+      },
+      "evidence": "Devonshire's own homepage and property locator (devonshire.biz/search1.html) state '60 listed communities' across 22 cities; Devonshire is explicitly a multifamily-communities manager (8,500+ units, founded 2000), not a per-address single-family landlord. No per-unit days-on-market figures are published for any of its communities.",
+      "unknowns": "Did not independently confirm 'The Junction' on devonshire.biz's own locator widget (JS-rendered, not directly fetchable in budget); attribution relies on the Apartments.com PMC profile match. Could not verify still_live_on_feed directly on Devonshire's own site today."
+    },
+    {
+      "account_id": "b51a81af-1313-4621-afc7-6e04fa6831f5",
+      "domain": "thebefelergroup.com",
+      "name": "The Befeler Group",
+      "listing_model": "apartment-community",
+      "live_listings": 7,
+      "feed_url": "https://www.thebefelergroup.com/rent-with-us",
+      "category": "no_days",
+      "listing": {
+        "name": "a unit at Airport Manor Apartments",
+        "address_full": "4350 NW 10th St, Miami, FL 33126",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://dwellsy.com/company/41979/the-befeler-group",
+        "still_live_on_feed": null,
+        "attribution": "Dwellsy's 'Properties listed by The Befeler Group' page shows 4350 NW 10th St, Miami, FL with 2 active listings; Befeler's own portfolio page (thebefelergroup.com/portfolio/airport-manor-apartments) confirms this address is Airport Manor Apartments, a 56-unit complex it owns/manages."
+      },
+      "evidence": "The Befeler Group owns and manages 16 small apartment buildings (6-56 units each) in Miami-Dade, branded as named complexes (Airport Manor, Spring Gardens, Rosita, Tito, Allegro Apartments). Befeler's own 'Rent With Us' page (thebefelergroup.com/rent-with-us) is a JS-driven inquiry form with no visible listing addresses in a fetched/rendered form; Dwellsy's aggregator page, which explicitly attributes listings to 'The Befeler Group,' shows 7 total active listings across its portfolio today, none with a days-on-market figure.",
+      "unknowns": "Could not render Befeler's own rent-with-us listing widget (JS-blocked) to independently confirm which specific units are live today or verify still_live_on_feed on the firm's own site. No per-unit days-on-market data exists for this apartment-community-style portfolio."
+    },
+    {
+      "account_id": "b64176f7-953c-42ea-8170-6920832a1cb5",
+      "domain": "elkcoproperties.net",
+      "name": "ELKCO Properties, Inc.",
+      "listing_model": "apartment-community",
+      "live_listings": 56,
+      "feed_url": "https://www.elkcoproperties.net/vacancies",
+      "category": "no_days",
+      "listing": {
+        "name": "a unit at Torrey Pines Apartment Homes",
+        "address_full": "8500 Granville Pkwy, La Vista, NE 68128",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://dwellsy.com/company/35027/elkco-properties/32706/torrey-pines-apartment-homes",
+        "still_live_on_feed": null,
+        "attribution": "Dwellsy page for Torrey Pines Apartment Homes states 'Managed By Elkco Properties' with 10 active listings (0-3 bedroom, $950-$1150), matching Elkco's own stated footprint of apartment communities across Colorado, Wyoming, Michigan, Iowa, Nebraska and Missouri (elkcoproperties.net)."
+      },
+      "evidence": "ELKCO Properties manages 2,000+ apartment units as named communities (Logan Collection, Emerson St., Clarkson St. in Denver; Westgate Village in Cheyenne, WY; Midtown Court and Torrey Pines in the Omaha/La Vista, NE area). ELKCO's own vacancies page (elkcoproperties.net/vacancies) and individual property pages (Logan Collection, Emerson St., Clarkson St.) render no visible unit inventory in a non-JS fetch ('Showing 0 of 0 results'); Dwellsy's aggregator, which attributes listings directly to Elkco Properties, shows 56 active listings across 39 buildings today, including 10 at Torrey Pines Apartment Homes, with no per-unit days-on-market figures published anywhere.",
+      "unknowns": "Could not render ELKCO's own property-page availability widgets (JS-blocked) to confirm live units directly on elkcoproperties.net; relied on Dwellsy's attribution. No per-unit days-on-market signal exists for this apartment-community portfolio."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+ "run_id": "2026-10-07-loop-oct07-b6-listings2",
+ "generated_at": "2026-10-07T21:30:44Z",
+ "facts": [
+  {
+   "scope": "account",
+   "account_id": "a93f67cc-775d-4077-bdba-d4e2f8f8aaf2",
+   "domain": "soniatrealty.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; Checked soniatrealty.com's own 'New Orleans Homes For Rent' page (21 live per-address listings) and cross-checked several of the oldest-looking ones (price-drop/voucher listings) on Zillow via Exa fetch, ZIP included in each URL, city confirmed as New Orleans. Zillow's price history for 3216 Banks St shows the latest 'Listed for rent' row at 10/1/2026 ($1,650) -- under 30 days old as of 2026-10-07, so no days figure in the 30-69 range is reportable; it is still named as the account's oldest live, attributable, under-70-day listing per the rule that <30 days or no signal files as no_days."
+  },
+  {
+   "scope": "account",
+   "account_id": "a93f67cc-775d-4077-bdba-d4e2f8f8aaf2",
+   "domain": "soniatrealty.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_name",
+   "value": "3216 Banks St",
+   "source_url": "https://www.zillow.com/homes/3216-Banks-St-New-Orleans,-LA-70119_rb/",
+   "evidence": "Listing text on Zillow reads '...At Soniat Realty, we strive to provide an experience that is cost-effective and convenient...' (Resident Benefits Package paragraph), and the address/description matches the live entry on soniatrealty.com/new-orleans-homes-for-rent. Still on the firm feed today."
+  }
+ ]
+}

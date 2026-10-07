@@ -1,0 +1,427 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-07-loop-oct07-b6-find-specializedpropertymanagementorlando-com",
+ "label": "loop-oct07-b6-find-specializedpropertymanagementorlando-com",
+ "started": "2026-10-07T20:52:46Z",
+ "ended": "2026-10-07T20:54:25Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.135
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:specializedpropertymanagementorlando.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:specializedpropertymanagementorlando.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    }
+   ],
+   "flags": [],
+   "seconds": 11.525
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 63.866
+  },
+  {
+   "name": "extract",
+   "arrived": 28,
+   "passed": 28,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.002
+  },
+  {
+   "name": "label",
+   "arrived": 38,
+   "passed": 13,
+   "stopped": [
+    {
+     "id": "li:specializedpropertymanagementorlando.com:ACwAAC7_RQ4BmkkfzCJwsNlKv4lQ8Xx_WGpEgzc",
+     "reason": "label:not_target",
+     "detail": "Lease Renewals Coordinator "
+    },
+    {
+     "id": "li:specializedpropertymanagementorlando.com:ACwAADCFlJ4BeE2uZqZm2xqab8ZPDLNJCsqzvhQ",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:specializedpropertymanagementorlando.com:ACwAAB5JSYMBwpkuq0thNpjtRL_0SIhnJIBCnsc",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:specializedpropertymanagementorlando.com:ACwAAD2VvD8B7BqO4aWLH0EekyaNXi9_gVzycDA",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:specializedpropertymanagementorlando.com:ACwAACOHudYBWY-oEh3s31iP8ZiBuLEMjFytEQw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:specializedpropertymanagementorlando.com:michael-jeppson",
+     "reason": "label:not_target",
+     "detail": "Vice President of Finance"
+    },
+    {
+     "id": "web:specializedpropertymanagementorlando.com:jennifer-potter",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:specializedpropertymanagementorlando.com:kristin-moore",
+     "reason": "label:not_target",
+     "detail": "Director of Learning and Development"
+    },
+    {
+     "id": "web:specializedpropertymanagementorlando.com:sergio-ordaz",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:specializedpropertymanagementorlando.com:alexia-calton",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:specializedpropertymanagementorlando.com:kim-palmer",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:specializedpropertymanagementorlando.com:jamee-vandermolen",
+     "reason": "label:not_target",
+     "detail": "Sr Accountant"
+    },
+    {
+     "id": "web:specializedpropertymanagementorlando.com:kristen-day",
+     "reason": "label:not_target",
+     "detail": "Accountant"
+    },
+    {
+     "id": "web:specializedpropertymanagementorlando.com:marie-ellanita",
+     "reason": "label:not_target",
+     "detail": "Jr Accountant"
+    },
+    {
+     "id": "web:specializedpropertymanagementorlando.com:nica-kho",
+     "reason": "label:not_target",
+     "detail": "Jr Accountant"
+    },
+    {
+     "id": "web:specializedpropertymanagementorlando.com:nick-guadagnino",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:specializedpropertymanagementorlando.com:aaron-miles",
+     "reason": "label:not_target",
+     "detail": "Vice President of Sales"
+    },
+    {
+     "id": "web:specializedpropertymanagementorlando.com:alejandro-ramirez",
+     "reason": "label:not_target",
+     "detail": "Maintenance Manager"
+    },
+    {
+     "id": "web:specializedpropertymanagementorlando.com:seantel-hopkins",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "web:specializedpropertymanagementorlando.com:romulo-reyes",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "web:specializedpropertymanagementorlando.com:kyle-delmar",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:specializedpropertymanagementorlando.com:nio-cinco",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:specializedpropertymanagementorlando.com:evan-terana",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:specializedpropertymanagementorlando.com:nena-mercer",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:specializedpropertymanagementorlando.com:michael-pineda",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:specializedpropertymanagementorlando.com:ACwAAAMiU74BYMD_lx9mj2z2_04DcCTpIkVtEVY",
+     "reason": "label:company_mismatch",
+     "detail": "Specialized 247 Property Management"
+    },
+    {
+     "id": "li:specializedpropertymanagementorlando.com:ACwAAAMiU74BYMD_lx9mj2z2_04DcCTpIkVtEVY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:specializedpropertymanagementorlando.com:ACwAAAGyAGABwdGcaSLHaLuhYpiwcs5Tgdbnf1o",
+     "reason": "label:company_mismatch",
+     "detail": "Specialized 247 Property Management"
+    },
+    {
+     "id": "li:specializedpropertymanagementorlando.com:ACwAAAGyAGABwdGcaSLHaLuhYpiwcs5Tgdbnf1o",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:specializedpropertymanagementorlando.com:ACwAAAAu5MYBZZ_7HP7ci6KaiEgZY7VFXzhwUlo",
+     "reason": "label:company_mismatch",
+     "detail": "Specialized 247 Property Management"
+    },
+    {
+     "id": "li:specializedpropertymanagementorlando.com:ACwAAAAu5MYBZZ_7HP7ci6KaiEgZY7VFXzhwUlo",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:specializedpropertymanagementorlando.com:ACwAACOMnKUBUTxcA3Aazihl9vNHk9nsdrXuJrk",
+     "reason": "label:company_mismatch",
+     "detail": "Specialized 247 Property Management"
+    },
+    {
+     "id": "li:specializedpropertymanagementorlando.com:ACwAACOMnKUBUTxcA3Aazihl9vNHk9nsdrXuJrk",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:specializedpropertymanagementorlando.com:ACwAAAZp6jQBjoKRfX0uFnLVeCbSkigO_ZWwD8U",
+     "reason": "label:company_mismatch",
+     "detail": "Specialized 247 Property Management"
+    },
+    {
+     "id": "li:specializedpropertymanagementorlando.com:ACwAAAZp6jQBjoKRfX0uFnLVeCbSkigO_ZWwD8U",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 22.324
+  },
+  {
+   "name": "merge",
+   "arrived": 13,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "web:specializedpropertymanagementorlando.com:rodd-schifferdecker",
+     "reason": "merge:duplicate",
+     "detail": "li:specializedpropertymanagementorlando.com:ACwAAAMiU74BYMD_lx9mj2z2_04DcCTpIkVtEVY"
+    },
+    {
+     "id": "web:specializedpropertymanagementorlando.com:shane-faller",
+     "reason": "merge:duplicate",
+     "detail": "li:specializedpropertymanagementorlando.com:ACwAAAGyAGABwdGcaSLHaLuhYpiwcs5Tgdbnf1o"
+    },
+    {
+     "id": "web:specializedpropertymanagementorlando.com:charles-thompson",
+     "reason": "merge:duplicate",
+     "detail": "li:specializedpropertymanagementorlando.com:ACwAAAAu5MYBZZ_7HP7ci6KaiEgZY7VFXzhwUlo"
+    },
+    {
+     "id": "web:specializedpropertymanagementorlando.com:ari-lund",
+     "reason": "merge:duplicate",
+     "detail": "li:specializedpropertymanagementorlando.com:ACwAACOMnKUBUTxcA3Aazihl9vNHk9nsdrXuJrk"
+    },
+    {
+     "id": "web:specializedpropertymanagementorlando.com:lilly-vazquez",
+     "reason": "merge:duplicate",
+     "detail": "li:specializedpropertymanagementorlando.com:ACwAAAZp6jQBjoKRfX0uFnLVeCbSkigO_ZWwD8U"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:specializedpropertymanagementorlando.com:ACwAAAZp6jQBjoKRfX0uFnLVeCbSkigO_ZWwD8U",
+     "reason": "merge:name_variant",
+     "detail": "Lilly Vazquez (web:specializedpropertymanagementorlando.com:lilly-vazquez)"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:specializedpropertymanagementorlando.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.06,
+  "exa_usd": 0.0,
+  "llm_usd": 0.001144,
+  "total_usd": 0.0611,
+  "accounts_searched": 1,
+  "people": 8,
+  "usd_per_account": 0.0611,
+  "usd_per_person": 0.0076
+ },
+ "timings": {
+  "total_seconds": 98.852,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.135,
+   "linkedin": 11.525,
+   "website": 63.866,
+   "extract": 0.002,
+   "label": 22.324,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/wt-b2/tools/finder/runs/2026-10-07-loop-oct07-b6-find-specializedpropertymanagementorlando-com-people.csv",
+  "accounts_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/wt-b2/tools/finder/runs/2026-10-07-loop-oct07-b6-find-specializedpropertymanagementorlando-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-07",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0611,
+   "by_kind": {
+    "persona_profile": 0.06,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0004
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 14,
+    "distinct_rows": 14,
+    "batches": 1,
+    "answered": 14,
+    "retried": 0,
+    "usd": 0.00041,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "specializedpropertymanagementorlando.com",
+    "record_id": "a895bcdf-58f0-434d-bc02-fd07fd244582",
+    "identity": {
+     "attio_name": "Specialized Property Management Orlando Florida",
+     "site_name": "Specialized Property Management Orlando",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/specialized247",
+     "linkedin": "https://www.linkedin.com/company/specialized247",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": ""
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "passed",
+      "people": 6
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://specializedpropertymanagementorlando.com/our-team/"
+    ],
+    "people_found": 8,
+    "by_persona": {
+     "C-suite": 4,
+     "Head of operations": 2,
+     "Leasing manager": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Head of operations": 2,
+   "Leasing manager": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 5,
+   "website": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "specializedpropertymanagementorlando.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

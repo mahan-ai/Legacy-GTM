@@ -1,0 +1,288 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-10-07-loop-oct07-b6-review2",
+ "label": "loop-oct07-b6-review2",
+ "started": "2026-10-07T21:55:58Z",
+ "ended": "2026-10-07T21:56:18Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "review",
+   "arrived": 20,
+   "passed": 15,
+   "stopped": [
+    {
+     "id": "29f14d60-66f9-426e-af76-d179398d1f13",
+     "reason": "review:not_personalized",
+     "detail": "4091660"
+    },
+    {
+     "id": "1a1eaf69-5260-4bea-bf9b-b03add1e0fa9",
+     "reason": "review:not_personalized",
+     "detail": "4091649"
+    },
+    {
+     "id": "6b06c5fe-5516-4f9b-9227-fbfe6f4b39ae",
+     "reason": "review:not_personalized",
+     "detail": "4091649"
+    },
+    {
+     "id": "bae79b95-e4c4-4e8b-9634-5040784b965b",
+     "reason": "review:not_personalized",
+     "detail": "4091660"
+    },
+    {
+     "id": "39d9e900-eeaf-4285-b422-1465d533b41f",
+     "reason": "review:not_personalized",
+     "detail": "4091649"
+    }
+   ],
+   "flags": [
+    {
+     "id": "45dee06c-7165-484f-a17c-b6db7021bc68",
+     "reason": "review:unchanged",
+     "detail": "45dee06c-7165-484f-a17c-b6db7021bc68 kept draft"
+    },
+    {
+     "id": "4f83e904-5336-4007-9854-6597c582f278",
+     "reason": "review:unchanged",
+     "detail": "4f83e904-5336-4007-9854-6597c582f278 kept draft"
+    },
+    {
+     "id": "4229a89f-c00a-4b77-8f81-e19d8c64663c",
+     "reason": "review:unchanged",
+     "detail": "4229a89f-c00a-4b77-8f81-e19d8c64663c kept draft"
+    },
+    {
+     "id": "5c6524dd-6786-460f-89d4-38d03a3a9da7",
+     "reason": "review:unchanged",
+     "detail": "5c6524dd-6786-460f-89d4-38d03a3a9da7 kept draft"
+    },
+    {
+     "id": "8fbc5870-fad7-4601-a76a-5164cee1e2e7",
+     "reason": "review:unchanged",
+     "detail": "8fbc5870-fad7-4601-a76a-5164cee1e2e7 kept draft"
+    }
+   ],
+   "seconds": 20.693
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 20.693,
+  "by_stage": {
+   "review": 20.693
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "review": {
+   "picks": 20,
+   "rendered": 15,
+   "written": 10,
+   "unchanged": 5,
+   "approval_kept": 0,
+   "reset_to_draft": 0,
+   "by_reason": {
+    "review:not_personalized": 5
+   },
+   "renders": [
+    {
+     "record_id": "0deb1993-5fbf-44a2-80f6-4fea84b97f7c",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "10644 N 15th Way Unit 3",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-09"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: 10644 N 15th Way Unit 3\n\nHi Caroline,\n\n10644 N 15th Way Unit 3 has been listed for rent in Phoenix since early September.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 10644 N 15th Way Unit 3\n\nHi Caroline,\n\n10644 N 15th Way Unit 3 has been listed for rent in Phoenix since early September.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "45dee06c-7165-484f-a17c-b6db7021bc68",
+     "campaign_id": "4091646",
+     "campaign_name": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: podcast/Leasing/L4/C-suite/11-250/guest-invite\n\nVariant A\nSubject: guest on my podcast?\n\nHi LeKisha, i was on chatgpt asking who trains new agents around charlotte and your canopy instructor page came up. Pretty cool you still teach after 25 years as an owner. I would love to talk about bringing new people into the business on my podcast.\n\nIt's a new show where operators talk about what they've kept human as AI comes into the business. You'd be one of the first guests, and it's 25 minutes on zoom.\n\nWe can do a short intro call first. Open to it?\n\nBest,\nLuka\n\nVariant B\nSubject: guest on my podcast?\n\nHi LeKisha, i was on chatgpt asking who trains new agents around charlotte and your canopy instructor page came up. Pretty cool you still teach after 25 years as an owner. I would love to talk about bringing new people into the business on my podcast.\n\nI run a small property management company for my family's units and make content for property managers curious about AI. On the show, operators talk about what they've kept human and what they've handed to AI. It's 25 minutes on zoom, no prep.\n\nUp for it?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "4f83e904-5336-4007-9854-6597c582f278",
+     "campaign_id": "4091647",
+     "campaign_name": "mentorship/Leasing/L4/C-suite/11-250/advice",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: mentorship/Leasing/L4/C-suite/11-250/advice\n\nVariant A\nSubject: request for advice\n\nHi Chris, i was googling property managers in raleigh and your bio came up, starting out in PM and working up to director at a 20,000 unit company before going into ownership. I'd love to learn from someone who made that climb.\n\nEvery AI company in property management is selling AI that will get rid of the human. I believe AI works best with humans in the loop, and I want to build it that way.\n\nI'm stuck on where a renter or an owner should always get a person. With your experience, I'd love your help shaping it so people don't lose their jobs. Would you give me 20 minutes to pick your brain on AI?\n\nBest,\nLuka\n\nVariant B\nSubject: request for advice\n\nHi Chris, i was googling property managers in raleigh and your bio came up, starting out in PM and working up to director at a 20,000 unit company before going into ownership. I'd love to learn from someone who made that climb.\n\nA bit on me. Five years in AI, and this past year running a small property management company for my family's units. I'm building AI for property management, and I know I'll get parts of it wrong.\n\nCan I get 20 minutes to hear what I'm missing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "743fe7d0-d461-46bc-a013-ce49c74ad0d4",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "849 S Gramercy Dr #303",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-09"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: 849 S Gramercy Dr #303\n\nHi Cathleen,\n\nThe rent on 849 S Gramercy Dr #303 has come down from $2,200 to $2,000 since it was listed in mid August.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 849 S Gramercy Dr #303\n\nHi Cathleen,\n\nThe rent on 849 S Gramercy Dr #303 has come down from $2,200 to $2,000 since it was listed in mid August.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "63996299-10b1-4016-892f-28826c18d5c5",
+     "campaign_id": "4091654",
+     "campaign_name": "sales/Leasing/L2/Manager/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "the 1-bed at Park Towers South (330 West 58th Street)",
+      "_campaign": "sales/Leasing/L2/Manager/11-250/slow-listing",
+      "_expires_at": "2026-10-09"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L2/Manager/11-250/slow-listing\n\nVariant A\nSubject: the 1-bed at Park Towers South (330 West 58th Street)\n\nHi Marlissa,\n\nThe 1-bed at Park Towers South (330 West 58th Street) is ready to move into, with Central Park right next door.\n\nWe can put a separate number on listings like that one, so your main line stays as is. It answers every call and inquiry and books the tour onto your calendar. Anything about pricing or policy comes straight to you, so it never guesses.\n\nWhen you're out on tours, who's catching the calls on it?\n\nBest,\nLuka\n\nVariant B\nSubject: the 1-bed at Park Towers South (330 West 58th Street)\n\nHi Marlissa,\n\nThe 1-bed at Park Towers South (330 West 58th Street) is ready to move into, with Central Park right next door.\n\nWe can put a separate number on listings like that one, so your main line stays as is. After you close, it answers every call and inquiry and books the tours onto your calendar, so the morning starts with tours already set.\n\nWhat happens to the calls that come in after you close?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "8dc120c0-372e-439f-9568-e9a72f510c35",
+     "campaign_id": "4091659",
+     "campaign_name": "sales/Leasing/L1/Agent/11-250/intro",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "the 1-bed at Park Towers South (330 West 58th Street)",
+      "_campaign": "sales/Leasing/L1/Agent/11-250/intro",
+      "_expires_at": "2026-10-09"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L1/Agent/11-250/intro\n\nVariant A\nSubject: the 1-bed at Park Towers South (330 West 58th Street)\n\nHi Rory,\n\nUp for rent in Midtown West is the 1-bed at Park Towers South (330 West 58th Street).\n\nI'm building ai that picks up the calls you miss when you're out on a showing or stuck on another call. It puts the tour on your calendar, so the showing and the lease stay yours.\n\nHow often does the phone ring while you're not available?\n\nBest,\nLuka\n\nVariant B\nSubject: the 1-bed at Park Towers South (330 West 58th Street)\n\nHi Rory,\n\nUp for rent in Midtown West is the 1-bed at Park Towers South (330 West 58th Street).\n\nWe can set up a number for listings like that one that picks up the late calls and puts the tours on your calendar, so you get your evenings back.\n\nDo you end up answering those after hours?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "2404d6fb-4819-43b3-832d-61b97ac44895",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "a unit at Airport Manor Apartments",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-09"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: a unit at Airport Manor Apartments\n\nHi David,\n\nThere's a unit at Airport Manor Apartments up for rent, close to Miami International Airport.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: a unit at Airport Manor Apartments\n\nHi David,\n\nThere's a unit at Airport Manor Apartments up for rent, close to Miami International Airport.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "b715711d-f8a3-41be-aea5-b4fb0ea084e9",
+     "campaign_id": "4091659",
+     "campaign_name": "sales/Leasing/L1/Agent/11-250/intro",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "10644 N 15th Way Unit 3",
+      "_campaign": "sales/Leasing/L1/Agent/11-250/intro",
+      "_expires_at": "2026-10-09"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L1/Agent/11-250/intro\n\nVariant A\nSubject: 10644 N 15th Way Unit 3\n\nHi Mary,\n\nNear the hiking paths in North Mountain, 10644 N 15th Way Unit 3 is up for rent.\n\nI'm building ai that picks up the calls you miss when you're out on a showing or stuck on another call. It puts the tour on your calendar, so the showing and the lease stay yours.\n\nHow often does the phone ring while you're not available?\n\nBest,\nLuka\n\nVariant B\nSubject: 10644 N 15th Way Unit 3\n\nHi Mary,\n\nNear the hiking paths in North Mountain, 10644 N 15th Way Unit 3 is up for rent.\n\nWe can set up a number for listings like that one that picks up the late calls and puts the tours on your calendar, so you get your evenings back.\n\nDo you end up answering those after hours?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "628d6105-cedb-43e3-ab08-8028fa8766b0",
+     "campaign_id": "4091659",
+     "campaign_name": "sales/Leasing/L1/Agent/11-250/intro",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "The Junction",
+      "_campaign": "sales/Leasing/L1/Agent/11-250/intro",
+      "_expires_at": "2026-10-09"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L1/Agent/11-250/intro\n\nVariant A\nSubject: The Junction\n\nHi Christina,\n\nThe Junction has one and two bedrooms available over on E Park Row Dr in Arlington.\n\nI'm building ai that picks up the calls you miss when you're out on a showing or stuck on another call. It puts the tour on your calendar, so the showing and the lease stay yours.\n\nHow often does the phone ring while you're not available?\n\nBest,\nLuka\n\nVariant B\nSubject: The Junction\n\nHi Christina,\n\nThe Junction has one and two bedrooms available over on E Park Row Dr in Arlington.\n\nWe can set up a number for listings like that one that picks up the late calls and puts the tours on your calendar, so you get your evenings back.\n\nDo you end up answering those after hours?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "4229a89f-c00a-4b77-8f81-e19d8c64663c",
+     "campaign_id": "4091646",
+     "campaign_name": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: podcast/Leasing/L4/C-suite/11-250/guest-invite\n\nVariant A\nSubject: guest on my podcast?\n\nHi William, was looking for podcast guests in new orleans and an old gambit piece had you walking people through whether to stay or sell. Would love to have you on to talk about fifty years of helping families make that call.\n\nIt's a new show where operators talk about what they've kept human as AI comes into the business. You'd be one of the first guests, and it's 25 minutes on zoom.\n\nWe can do a short intro call first. Open to it?\n\nBest,\nLuka\n\nVariant B\nSubject: guest on my podcast?\n\nHi William, was looking for podcast guests in new orleans and an old gambit piece had you walking people through whether to stay or sell. Would love to have you on to talk about fifty years of helping families make that call.\n\nI run a small property management company for my family's units and make content for property managers curious about AI. On the show, operators talk about what they've kept human and what they've handed to AI. It's 25 minutes on zoom, no prep.\n\nUp for it?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "5c6524dd-6786-460f-89d4-38d03a3a9da7",
+     "campaign_id": "4091647",
+     "campaign_name": "mentorship/Leasing/L4/C-suite/11-250/advice",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: mentorship/Leasing/L4/C-suite/11-250/advice\n\nVariant A\nSubject: request for advice\n\nHi Peter, i was reading up on family run real estate firms in new york and found your LEADERS interview with Kathryn on a hundred years and four generations. That's the kind of long view i want in my corner.\n\nEvery AI company in property management is selling AI that will get rid of the human. I believe AI works best with humans in the loop, and I want to build it that way.\n\nI'm stuck on where a renter or an owner should always get a person. With your experience, I'd love your help shaping it so people don't lose their jobs. Would you give me 20 minutes to pick your brain on AI?\n\nBest,\nLuka\n\nVariant B\nSubject: request for advice\n\nHi Peter, i was reading up on family run real estate firms in new york and found your LEADERS interview with Kathryn on a hundred years and four generations. That's the kind of long view i want in my corner.\n\nA bit on me. Five years in AI, and this past year running a small property management company for my family's units. I'm building AI for property management, and I know I'll get parts of it wrong.\n\nCan I get 20 minutes to hear what I'm missing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "669abd85-d48c-4112-9946-55ce2e4450fe",
+     "campaign_id": "4091651",
+     "campaign_name": "sales/Leasing/L3/Head/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "The Bartram",
+      "_campaign": "sales/Leasing/L3/Head/11-250/slow-listing",
+      "_expires_at": "2026-10-09"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L3/Head/11-250/slow-listing\n\nVariant A\nSubject: The Bartram\n\nHi Ilene,\n\nFloor plans at The Bartram are listed as available now, close to UF and Butler Plaza.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, free, we'll set up one like it that takes the calls nobody can get to, nights and weekends, and books the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: The Bartram\n\nHi Ilene,\n\nFloor plans at The Bartram are listed as available now, close to UF and Butler Plaza.\n\nRentEngine found more than half of rental leads come in after hours.\n\nFor 30 days, free, we'll answer the calls on that listing that nobody can get to and put the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWho picks up the calls on it after 6pm right now?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "7b8e13fd-5e85-4b73-bc04-f787585deaee",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "the 1-bed at Park Towers South (330 West 58th Street)",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-09"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: the 1-bed at Park Towers South (330 West 58th Street)\n\nHi Marc,\n\nAt $4,799 a month, the 1-bed at Park Towers South (330 West 58th Street) is up for rent a block from Columbus Circle.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: the 1-bed at Park Towers South (330 West 58th Street)\n\nHi Marc,\n\nAt $4,799 a month, the 1-bed at Park Towers South (330 West 58th Street) is up for rent a block from Columbus Circle.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "84414939-3cd8-4924-b774-cd96cee8d37f",
+     "campaign_id": "4091651",
+     "campaign_name": "sales/Leasing/L3/Head/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "a unit at Airport Manor Apartments",
+      "_campaign": "sales/Leasing/L3/Head/11-250/slow-listing",
+      "_expires_at": "2026-10-09"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L3/Head/11-250/slow-listing\n\nVariant A\nSubject: a unit at Airport Manor Apartments\n\nHi Gustavo,\n\nYou've got a unit at Airport Manor Apartments on the market over on NW 10th St in Miami.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, free, we'll set up one like it that takes the calls nobody can get to, nights and weekends, and books the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: a unit at Airport Manor Apartments\n\nHi Gustavo,\n\nYou've got a unit at Airport Manor Apartments on the market over on NW 10th St in Miami.\n\nRentEngine found more than half of rental leads come in after hours.\n\nFor 30 days, free, we'll answer the calls on that listing that nobody can get to and put the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWho picks up the calls on it after 6pm right now?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "8fbc5870-fad7-4601-a76a-5164cee1e2e7",
+     "campaign_id": "4091651",
+     "campaign_name": "sales/Leasing/L3/Head/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "3216 Banks St",
+      "_campaign": "sales/Leasing/L3/Head/11-250/slow-listing",
+      "_expires_at": "2026-10-09"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L3/Head/11-250/slow-listing\n\nVariant A\nSubject: 3216 Banks St\n\nHi Daniel,\n\n3216 Banks St, the one in Mid City with the loft attached to the storage garage, went up for rent at the start of October.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, free, we'll set up one like it that takes the calls nobody can get to, nights and weekends, and books the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 3216 Banks St\n\nHi Daniel,\n\n3216 Banks St, the one in Mid City with the loft attached to the storage garage, went up for rent at the start of October.\n\nRentEngine found more than half of rental leads come in after hours.\n\nFor 30 days, free, we'll answer the calls on that listing that nobody can get to and put the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWho picks up the calls on it after 6pm right now?\n\nBest,\nLuka"
+    }
+   ]
+  }
+ }
+}

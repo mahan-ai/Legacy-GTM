@@ -1,0 +1,273 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-07-loop-oct07-b6-find-crpropertyservices-com",
+ "label": "loop-oct07-b6-find-crpropertyservices-com",
+ "started": "2026-10-07T20:54:49Z",
+ "ended": "2026-10-07T20:55:53Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.057
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:crpropertyservices.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:crpropertyservices.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    }
+   ],
+   "flags": [],
+   "seconds": 11.527
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 42.365
+  },
+  {
+   "name": "extract",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.002
+  },
+  {
+   "name": "label",
+   "arrived": 13,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:crpropertyservices.com:chantelle-humphreys",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae\nSocial Media and Marketing Manager"
+    },
+    {
+     "id": "web:crpropertyservices.com:tanya-escareno",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae\nProperty Manager"
+    },
+    {
+     "id": "web:crpropertyservices.com:dayane-castillo",
+     "reason": "label:not_target",
+     "detail": "Asst Property Manager, HOA Manager"
+    },
+    {
+     "id": "web:crpropertyservices.com:nick-delgadillo",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:crpropertyservices.com:josue-eddiedelgadillo",
+     "reason": "label:not_target",
+     "detail": "Accounting"
+    },
+    {
+     "id": "web:crpropertyservices.com:kathleen-wolff",
+     "reason": "label:not_target",
+     "detail": "Realtor, Sedona Branch Manager"
+    },
+    {
+     "id": "web:crpropertyservices.com:mary-west",
+     "reason": "label:not_target",
+     "detail": "REALTOR\u00ae\nResidential Leasing & Sales"
+    },
+    {
+     "id": "web:crpropertyservices.com:zack-humphreys",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:crpropertyservices.com:ACwAAB-3vNkB61h5B4AtoKGGaZsKDLW7ZtE4pAc",
+     "reason": "label:company_mismatch",
+     "detail": "CR Property Solutions"
+    },
+    {
+     "id": "li:crpropertyservices.com:ACwAAB-3vNkB61h5B4AtoKGGaZsKDLW7ZtE4pAc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 7.471
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:crpropertyservices.com:jeff-jenson",
+     "reason": "merge:duplicate",
+     "detail": "li:crpropertyservices.com:ACwAAFZomcABpp7ts3IjSwXSFEe_EonLD7maOvI"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:crpropertyservices.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.032,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000802,
+  "total_usd": 0.0328,
+  "accounts_searched": 1,
+  "people": 4,
+  "usd_per_account": 0.0328,
+  "usd_per_person": 0.0082
+ },
+ "timings": {
+  "total_seconds": 62.422,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.057,
+   "linkedin": 11.527,
+   "website": 42.365,
+   "extract": 0.002,
+   "label": 7.471,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/wt-b2/tools/finder/runs/2026-10-07-loop-oct07-b6-find-crpropertyservices-com-people.csv",
+  "accounts_csv": "/private/tmp/claude-501/-Users-lukaeric--superset-projects-gtm-hub/1ef31844-8bd2-4da2-a0f2-35a208c3bf01/scratchpad/wt-b2/tools/finder/runs/2026-10-07-loop-oct07-b6-find-crpropertyservices-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-07",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0328,
+   "by_kind": {
+    "persona_profile": 0.032,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 2,
+    "distinct_rows": 2,
+    "batches": 1,
+    "answered": 2,
+    "retried": 0,
+    "usd": 0.000127,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "crpropertyservices.com",
+    "record_id": "af1ffa22-4c79-466a-93f8-5403b0284878",
+    "identity": {
+     "attio_name": "CR Property Services, Inc.",
+     "site_name": "CR Property Services, Inc.",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/cr-property-services",
+     "linkedin": "https://www.linkedin.com/company/cr-property-services",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'crpropertyservices'; the site's title carries it"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.crpropertyservices.com/about-us"
+    ],
+    "people_found": 4,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 2,
+   "linkedin, website": 1,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "crpropertyservices.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

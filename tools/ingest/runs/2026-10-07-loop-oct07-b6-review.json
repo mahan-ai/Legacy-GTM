@@ -1,0 +1,193 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-10-07-loop-oct07-b6-review",
+ "label": "loop-oct07-b6-review",
+ "started": "2026-10-07T21:43:03Z",
+ "ended": "2026-10-07T21:43:24Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "review",
+   "arrived": 24,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "0deb1993-5fbf-44a2-80f6-4fea84b97f7c",
+     "reason": "review:missing_variable",
+     "detail": "0deb1993-5fbf-44a2-80f6-4fea84b97f7c listing_name"
+    },
+    {
+     "id": "743fe7d0-d461-46bc-a013-ce49c74ad0d4",
+     "reason": "review:missing_variable",
+     "detail": "743fe7d0-d461-46bc-a013-ce49c74ad0d4 listing_name"
+    },
+    {
+     "id": "63996299-10b1-4016-892f-28826c18d5c5",
+     "reason": "review:missing_variable",
+     "detail": "63996299-10b1-4016-892f-28826c18d5c5 listing_name"
+    },
+    {
+     "id": "8dc120c0-372e-439f-9568-e9a72f510c35",
+     "reason": "review:missing_variable",
+     "detail": "8dc120c0-372e-439f-9568-e9a72f510c35 listing_name"
+    },
+    {
+     "id": "2404d6fb-4819-43b3-832d-61b97ac44895",
+     "reason": "review:missing_variable",
+     "detail": "2404d6fb-4819-43b3-832d-61b97ac44895 listing_name"
+    },
+    {
+     "id": "29f14d60-66f9-426e-af76-d179398d1f13",
+     "reason": "review:not_personalized",
+     "detail": "4091660"
+    },
+    {
+     "id": "b715711d-f8a3-41be-aea5-b4fb0ea084e9",
+     "reason": "review:missing_variable",
+     "detail": "b715711d-f8a3-41be-aea5-b4fb0ea084e9 listing_name"
+    },
+    {
+     "id": "1a1eaf69-5260-4bea-bf9b-b03add1e0fa9",
+     "reason": "review:not_personalized",
+     "detail": "4091649"
+    },
+    {
+     "id": "6b06c5fe-5516-4f9b-9227-fbfe6f4b39ae",
+     "reason": "review:missing_variable",
+     "detail": "6b06c5fe-5516-4f9b-9227-fbfe6f4b39ae listing_name, outreach_hook"
+    },
+    {
+     "id": "628d6105-cedb-43e3-ab08-8028fa8766b0",
+     "reason": "review:missing_variable",
+     "detail": "628d6105-cedb-43e3-ab08-8028fa8766b0 listing_name"
+    },
+    {
+     "id": "c5fb431f-d456-4d78-8a4f-c2994868857a",
+     "reason": "review:missing_variable",
+     "detail": "c5fb431f-d456-4d78-8a4f-c2994868857a listing_name, outreach_hook"
+    },
+    {
+     "id": "669abd85-d48c-4112-9946-55ce2e4450fe",
+     "reason": "review:missing_variable",
+     "detail": "669abd85-d48c-4112-9946-55ce2e4450fe listing_name"
+    },
+    {
+     "id": "bae79b95-e4c4-4e8b-9634-5040784b965b",
+     "reason": "review:not_personalized",
+     "detail": "4091660"
+    },
+    {
+     "id": "207d9c2b-d395-4e36-bfbb-d3173b58883a",
+     "reason": "review:missing_variable",
+     "detail": "207d9c2b-d395-4e36-bfbb-d3173b58883a listing_name, outreach_hook"
+    },
+    {
+     "id": "e57a5d15-2637-405c-8684-bd1f8c64d475",
+     "reason": "review:missing_variable",
+     "detail": "e57a5d15-2637-405c-8684-bd1f8c64d475 listing_name, outreach_hook"
+    },
+    {
+     "id": "7b8e13fd-5e85-4b73-bc04-f787585deaee",
+     "reason": "review:missing_variable",
+     "detail": "7b8e13fd-5e85-4b73-bc04-f787585deaee listing_name"
+    },
+    {
+     "id": "84414939-3cd8-4924-b774-cd96cee8d37f",
+     "reason": "review:missing_variable",
+     "detail": "84414939-3cd8-4924-b774-cd96cee8d37f listing_name"
+    },
+    {
+     "id": "2ffdac01-da48-460d-806e-cda9b6630e2b",
+     "reason": "review:missing_variable",
+     "detail": "2ffdac01-da48-460d-806e-cda9b6630e2b listing_name, outreach_hook"
+    },
+    {
+     "id": "39d9e900-eeaf-4285-b422-1465d533b41f",
+     "reason": "review:missing_variable",
+     "detail": "39d9e900-eeaf-4285-b422-1465d533b41f listing_name, outreach_hook"
+    }
+   ],
+   "flags": [],
+   "seconds": 20.494
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 20.494,
+  "by_stage": {
+   "review": 20.494
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "review": {
+   "picks": 24,
+   "rendered": 5,
+   "written": 5,
+   "unchanged": 0,
+   "approval_kept": 0,
+   "reset_to_draft": 0,
+   "by_reason": {
+    "review:missing_variable": 16,
+    "review:not_personalized": 3
+   },
+   "renders": [
+    {
+     "record_id": "45dee06c-7165-484f-a17c-b6db7021bc68",
+     "campaign_id": "4091646",
+     "campaign_name": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: podcast/Leasing/L4/C-suite/11-250/guest-invite\n\nVariant A\nSubject: guest on my podcast?\n\nHi LeKisha, i was on chatgpt asking who trains new agents around charlotte and your canopy instructor page came up. Pretty cool you still teach after 25 years as an owner. I would love to talk about bringing new people into the business on my podcast.\n\nIt's a new show where operators talk about what they've kept human as AI comes into the business. You'd be one of the first guests, and it's 25 minutes on zoom.\n\nWe can do a short intro call first. Open to it?\n\nBest,\nLuka\n\nVariant B\nSubject: guest on my podcast?\n\nHi LeKisha, i was on chatgpt asking who trains new agents around charlotte and your canopy instructor page came up. Pretty cool you still teach after 25 years as an owner. I would love to talk about bringing new people into the business on my podcast.\n\nI run a small property management company for my family's units and make content for property managers curious about AI. On the show, operators talk about what they've kept human and what they've handed to AI. It's 25 minutes on zoom, no prep.\n\nUp for it?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "4f83e904-5336-4007-9854-6597c582f278",
+     "campaign_id": "4091647",
+     "campaign_name": "mentorship/Leasing/L4/C-suite/11-250/advice",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: mentorship/Leasing/L4/C-suite/11-250/advice\n\nVariant A\nSubject: request for advice\n\nHi Chris, i was googling property managers in raleigh and your bio came up, starting out in PM and working up to director at a 20,000 unit company before going into ownership. I'd love to learn from someone who made that climb.\n\nEvery AI company in property management is selling AI that will get rid of the human. I believe AI works best with humans in the loop, and I want to build it that way.\n\nI'm stuck on where a renter or an owner should always get a person. With your experience, I'd love your help shaping it so people don't lose their jobs. Would you give me 20 minutes to pick your brain on AI?\n\nBest,\nLuka\n\nVariant B\nSubject: request for advice\n\nHi Chris, i was googling property managers in raleigh and your bio came up, starting out in PM and working up to director at a 20,000 unit company before going into ownership. I'd love to learn from someone who made that climb.\n\nA bit on me. Five years in AI, and this past year running a small property management company for my family's units. I'm building AI for property management, and I know I'll get parts of it wrong.\n\nCan I get 20 minutes to hear what I'm missing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "4229a89f-c00a-4b77-8f81-e19d8c64663c",
+     "campaign_id": "4091646",
+     "campaign_name": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: podcast/Leasing/L4/C-suite/11-250/guest-invite\n\nVariant A\nSubject: guest on my podcast?\n\nHi William, was looking for podcast guests in new orleans and an old gambit piece had you walking people through whether to stay or sell. Would love to have you on to talk about fifty years of helping families make that call.\n\nIt's a new show where operators talk about what they've kept human as AI comes into the business. You'd be one of the first guests, and it's 25 minutes on zoom.\n\nWe can do a short intro call first. Open to it?\n\nBest,\nLuka\n\nVariant B\nSubject: guest on my podcast?\n\nHi William, was looking for podcast guests in new orleans and an old gambit piece had you walking people through whether to stay or sell. Would love to have you on to talk about fifty years of helping families make that call.\n\nI run a small property management company for my family's units and make content for property managers curious about AI. On the show, operators talk about what they've kept human and what they've handed to AI. It's 25 minutes on zoom, no prep.\n\nUp for it?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "5c6524dd-6786-460f-89d4-38d03a3a9da7",
+     "campaign_id": "4091647",
+     "campaign_name": "mentorship/Leasing/L4/C-suite/11-250/advice",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": null,
+     "unfilled": [],
+     "text": "Campaign: mentorship/Leasing/L4/C-suite/11-250/advice\n\nVariant A\nSubject: request for advice\n\nHi Peter, i was reading up on family run real estate firms in new york and found your LEADERS interview with Kathryn on a hundred years and four generations. That's the kind of long view i want in my corner.\n\nEvery AI company in property management is selling AI that will get rid of the human. I believe AI works best with humans in the loop, and I want to build it that way.\n\nI'm stuck on where a renter or an owner should always get a person. With your experience, I'd love your help shaping it so people don't lose their jobs. Would you give me 20 minutes to pick your brain on AI?\n\nBest,\nLuka\n\nVariant B\nSubject: request for advice\n\nHi Peter, i was reading up on family run real estate firms in new york and found your LEADERS interview with Kathryn on a hundred years and four generations. That's the kind of long view i want in my corner.\n\nA bit on me. Five years in AI, and this past year running a small property management company for my family's units. I'm building AI for property management, and I know I'll get parts of it wrong.\n\nCan I get 20 minutes to hear what I'm missing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "8fbc5870-fad7-4601-a76a-5164cee1e2e7",
+     "campaign_id": "4091651",
+     "campaign_name": "sales/Leasing/L3/Head/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "3216 Banks St",
+      "_campaign": "sales/Leasing/L3/Head/11-250/slow-listing",
+      "_expires_at": "2026-10-09"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L3/Head/11-250/slow-listing\n\nVariant A\nSubject: 3216 Banks St\n\nHi Daniel,\n\n3216 Banks St, the one in Mid City with the loft attached to the storage garage, went up for rent at the start of October.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, free, we'll set up one like it that takes the calls nobody can get to, nights and weekends, and books the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 3216 Banks St\n\nHi Daniel,\n\n3216 Banks St, the one in Mid City with the loft attached to the storage garage, went up for rent at the start of October.\n\nRentEngine found more than half of rental leads come in after hours.\n\nFor 30 days, free, we'll answer the calls on that listing that nobody can get to and put the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWho picks up the calls on it after 6pm right now?\n\nBest,\nLuka"
+    }
+   ]
+  }
+ }
+}

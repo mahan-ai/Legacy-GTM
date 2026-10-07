@@ -1,0 +1,92 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "b6c94262-552c-41a0-83dd-fc3401e06f62",
+      "domain": "elmspringinc.com",
+      "name": "Elm Spring Inc",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.elmspringinc.com/the-bartram",
+      "category": "no_days",
+      "listing": {
+        "name": "The Bartram",
+        "address_full": "Gainesville, FL",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.elmspringinc.com/the-bartram",
+        "still_live_on_feed": true,
+        "attribution": "Elm Spring Inc's own site lists The Bartram as a managed community with its own community page (elmspringinc.com/the-bartram); Point2Homes and other aggregators list specific floor plans as available now, but Elm Spring's own page does not break out per-unit availability."
+      },
+      "evidence": "Elm Spring Inc manages two featured properties on its own site: Brickell World Plaza (a commercial office tower, not residential) and The Bartram, a residential apartment community in Gainesville, FL with its own page at elmspringinc.com/the-bartram. The firm's own page has no per-unit availability list, only the community page, so this is an apartment-community model with no dateable per-unit listing.",
+      "unknowns": "Could not find a per-unit availability or 'days available' figure on Elm Spring's own site; third-party aggregator (Point2Homes) shows floor plans with 'Available now' labels but that is not Elm Spring's own feed."
+    },
+    {
+      "account_id": "b7dcf47c-a732-4df3-9f07-52aacc4fd83f",
+      "domain": "scottmanagement.com",
+      "name": "Scott Management Company",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "Scott Management Company (Torrance, CA, scottmanagement.com, est. 1983) manages HOAs, PUDs and apartment buildings in Southern California via a Wix site with an 'Apartment Portal' (home.scottmanagement.com, a Vantaca HOA/community-ops login, not a public listings feed) and a resident login at scottmanagement.securecafe.com (RealPage resident services, existing tenants only). The site's /apartments page renders no public vacancy content. Checked a distinct same-named company, Scott Properties Group / scott-properties.com (scottproperties.appfolio.com/listings), which does have live West Hollywood listings, but that is a different firm (different domain, different office) and was excluded per the name-collision rule. No listing on BBB, LinkedIn, or web search is attributed to scottmanagement.com's own feed.",
+      "unknowns": "Could not determine whether Scott Management Company publicly advertises any of its apartment-building vacancies anywhere outside a resident/HOA portal; no public rental listing page found under this domain."
+    },
+    {
+      "account_id": "bad4b62d-ac99-4fa0-a02b-f8d48e609824",
+      "domain": "mwrealtyla.com",
+      "name": "MW Real Estate Group",
+      "listing_model": "per-address",
+      "live_listings": 1,
+      "feed_url": "https://mwrealtyla.com/rent/",
+      "category": "no_days",
+      "listing": {
+        "name": "Beautiful Unit Close to Cathay Square",
+        "address_full": "Los Angeles, CA",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://mwrealtyla.com/rental/beautiful-unit-close-to-cathay-square/",
+        "still_live_on_feed": true,
+        "attribution": "Page is on mwrealtyla.com/rental/, posted by 'MW Real Estate', and is the listing linked from MW Real Estate Group's own /rent/ page."
+      },
+      "evidence": "MW Real Estate Group's /rent/ page points to its Tenant Turner feed (app.tenantturner.com/listings/mwrealtylacom), which is JS-rendered and did not return content via fetch. One individual listing page indexed on mwrealtyla.com/rental/ ('Beautiful Unit Close to Cathay Square', $2,349/month, 2bd/2ba apartment, 'Available from now') was still live when fetched. The page shows a WordPress 'Posted 04 Jul' date but gives no street address or ZIP, so it could not be verified on Zillow/MLS/Zumper/HotPads, and the blog post date is not one of the approved days-signal sources.",
+      "unknowns": "No full address or ZIP given on the listing page, so no Zillow/MLS/Zumper/HotPads check was possible; could not confirm whether this is the oldest of MW's live listings since the Tenant Turner feed itself would not render."
+    },
+    {
+      "account_id": "baf0fd8b-a327-4f53-a6d0-71b166d8006c",
+      "domain": "mcmprop.com",
+      "name": "MCM Property Management, Inc.",
+      "listing_model": "per-address",
+      "live_listings": 25,
+      "feed_url": "https://mcmpropertymanagement.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "849 S Gramercy Dr #303",
+        "address_full": "849 S Gramercy Dr #303, Los Angeles, CA 90005",
+        "days": 54,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-14",
+        "source_url": "https://www.zillow.com/homes/849-Gramercy-Dr-303-Los-Angeles,-CA-90005_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Address and $2,000 current rent match MCM's own AppFolio feed listing '849 GRAMERCY DR, #303, LOS ANGELES, CA 90005 | $2,000' (mcmpropertymanagement.appfolio.com/listings); building is 'Park Gramercy', managed by MCM per prior Zillow price-history entries on sibling units in the same building."
+      },
+      "evidence": "MCM's AppFolio feed (mcmpropertymanagement.appfolio.com/listings) has 25 live units. Checked 12 of the oldest-looking via Zillow: 849 S Gramercy Dr #303 shows 'Listed for rent' on 8/14/2026 at $2,200, with price drops down to $2,000 by 9/30/2026 (matching the current AppFolio price), giving 54 days as of 2026-10-07 — the only checked listing under the 70-day cutoff. All other checked addresses (1211 N Ogden Dr #104/#110, 849 S Gramercy Dr #406, 1230 N Mansfield Ave #4, 1049 N Mariposa Ave #4, 6051 Romaine St #6, 1238 N Kenmore Ave #3, 817 N Las Palmas Ave #3) showed Zillow 'Listed for rent' dates well over 70 days ago (112-303 days) and were excluded; 4649 Beverly Blvd #51, 3950 Los Feliz Blvd #102, and 11260 Westminster Ave #15 resolved to the wrong city on Zillow and were not retried within budget.",
+      "unknowns": "Did not check all 25 live units for an older-but-still-under-70-days listing; 3 addresses resolved to the wrong Zillow city and were not re-attempted."
+    },
+    {
+      "account_id": "bb4a71ca-b638-4671-927c-ea9c94b4de2a",
+      "domain": "rosebriar.com",
+      "name": "Rosebriar Properties",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "Rosebriar Properties (also Rosebriar Holdings Corp / Rosebriar Corporation, Dallas, TX) is a commercial real estate investment and development firm focused on retail, office, industrial and multi-family assets in Texas and Oklahoma. Direct curl to rosebriar.com failed to connect; web search surfaced only static PDF leasing brochures (e.g. Sherry Lane, Lovers Lane) advertising available commercial office/retail suites with no dates, and team/contact pages. No residential rental listing or dated vacancy feed of any kind was found attributed to this firm.",
+      "unknowns": "Could not load rosebriar.com directly (connection failed); relied on Exa search results and cached pages. Unclear whether the firm manages any residential multi-family units with public listings, since its multi-family portfolio mentions were general (not tied to any specific live listing)."
+    }
+  ]
+}
