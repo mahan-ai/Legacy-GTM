@@ -1,0 +1,68 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "0ff26417-00a1-4281-a917-6d3358c36a62",
+      "domain": "serenerealtyinc.com",
+      "name": "Serene Realty, Inc.",
+      "listing_model": "per-address",
+      "live_listings": 2,
+      "feed_url": "https://serenerealtyinc.com/for-rent",
+      "category": "no_days",
+      "listing": {
+        "name": "220 N Lamon Ave #Garden",
+        "address_full": "220 N Lamon Ave #Garden, Chicago, IL 60644",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://serenerealtyinc.com/for-rent",
+        "still_live_on_feed": true,
+        "attribution": "Listed by Vadie Reese of Serene Realty, Inc. on the firm's own for-rent IDX search page (serenerealtyinc.com/for-rent)."
+      },
+      "evidence": "serenerealtyinc.com/for-rent is a large (7,800+ listing) MLS IDX feed showing listings from many unrelated brokerages (Fulton Grace Realty, Baird & Warner, @properties, etc.), but it also surfaces at least two rentals where the listing agent itself is Serene Realty, Inc.: '220 N Lamon Avenue #Garden, Chicago, IL 60644' (Listed by Vadie Reese of Serene Realty, Inc.) and one at 'Chicago, IL 60615' (Listed by Elijah Reese of Serene Realty, Inc., street address truncated in search results).",
+      "unknowns": "Could not confirm an explicit days-on-market figure within the 6-call Exa budget. A Zillow lookup for '220 N Lamon Ave, Chicago, IL 60644' returned a closed SALE of a 5-unit multi-family building ('Bought with: Serene Realty, Inc.'), which appears to be a different transaction/unit than the #Garden rental on the firm's for-rent page, so no reliable listed_date could be attributed to this specific rental. Could not get the full street address for the second Serene-attributed listing (Elijah Reese, Chicago IL 60615) to check it. Most of the 7,800+ listings on this IDX feed belong to other brokerages and are not Serene's own, so live_listings here counts only the two attributable finds, not the full feed size."
+    },
+    {
+      "account_id": "000de470-f254-4978-87e2-9bb3415503a8",
+      "domain": "cepcomanagement.com",
+      "name": "CEPCO Management, Inc.",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://cepcomanagement.com/properties/",
+      "category": "no_days",
+      "listing": {
+        "name": "Trailside Apartments",
+        "address_full": "335 17th Ave N, Hopkins, MN 55343",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://cepcomanagement.com/trailside/",
+        "still_live_on_feed": true,
+        "attribution": "Listed on CEPCO Management's own properties roster at cepcomanagement.com/properties/, with its own property page at cepcomanagement.com/trailside/ naming CEPCO Management, Inc. as manager."
+      },
+      "evidence": "CEPCO Management, Inc. (Hopkins, MN) runs cepcomanagement.com/properties/, a roster of ~35 apartment/townhome communities across Minnesota, each with its own page giving current rent/deposit by unit type (e.g. Trailside Apartments: 1BR $1,000-$1,075, 2BR $1,255, 3BR $1,415) and CEPCO's own contact info. No per-unit vacancy dates or 'available now' flags are published on any property page checked.",
+      "unknowns": "No explicit days-on-market or listed date exists anywhere on this operator's own site (expected for an apartment-community operator, per the method). Could not verify current vacancy/unit availability beyond the published rent schedule; picked Trailside Apartments (a market-rate, non-income-restricted community) as the most specific named open thing rather than one of the income-restricted properties, since no per-unit availability signal distinguishes one community from another on this site."
+    },
+    {
+      "account_id": "17ec8112-adb4-44aa-bf9a-ddb1fca644b1",
+      "domain": "grassriver.com",
+      "name": "Grass River",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://grassriver.com/featured-properties/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at Grove Station Tower",
+        "address_full": "2700 SW 27th Ave, Miami, FL 33133",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.grovestationtower.com/",
+        "still_live_on_feed": true,
+        "attribution": "Grass River's own site (grassriver.com/featured-properties/) lists Grove Station Tower as one of its properties; grovestationtower.com, the community's own leasing site, shows live 1BR/2BR/3BR availability and states the property is 'Professionally Managed By' a named manager (name not captured in the fetched text)."
+      },
+      "evidence": "Grass River (grassriver.com) is a Miami-based real estate development/investment firm (Aloft Miami Airport, CocoWalk, Grove Central, Grove Station Tower) with no 'available rentals' search of its own. Grove Station Tower, a 184-unit, 13-story apartment tower it developed and lists as a featured property, has its own leasing site (grovestationtower.com) and third-party listing pages (forrent.com, apartments.com, apartmentlist.com) all showing multiple live 1-3BR units available now.",
+      "unknowns": "Could not confirm Grass River itself (vs. a separate on-site property manager) is the current day-to-day manager of Grove Station Tower; the community's own site shows 'Professionally Managed By' a manager whose name did not render in the fetched text, so attribution rests on Grass River's own featured-properties page naming the community, not on grovestationtower.com naming Grass River. No other Grass River asset (Aloft hotel, CocoWalk/retail, Grove Central which is still proposed/unbuilt) has public residential-style 'available rentals' of its own. No per-unit days-on-market signal exists for an apartment-community operator."
+    }
+  ]
+}

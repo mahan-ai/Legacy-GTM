@@ -1,0 +1,283 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-07-loop-oct07-b1-find-realtyresourcesmanagement-com",
+ "label": "loop-oct07-b1-find-realtyresourcesmanagement-com",
+ "started": "2026-10-07T18:16:08Z",
+ "ended": "2026-10-07T18:17:02Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.288
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:realtyresourcesmanagement.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:realtyresourcesmanagement.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    },
+    {
+     "id": "pull:realtyresourcesmanagement.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 6.235
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 31.526
+  },
+  {
+   "name": "extract",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.002
+  },
+  {
+   "name": "label",
+   "arrived": 13,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "web:realtyresourcesmanagement.com:joe-lindacloutier",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:realtyresourcesmanagement.com:nichole-lorentzen",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:realtyresourcesmanagement.com:bernard-predham",
+     "reason": "label:not_target",
+     "detail": "Accounting Manager"
+    },
+    {
+     "id": "web:realtyresourcesmanagement.com:shannon-ramsdell",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:realtyresourcesmanagement.com:deborah-vannah",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:realtyresourcesmanagement.com:teresa-mcdonald",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:realtyresourcesmanagement.com:gayle-rainey",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:realtyresourcesmanagement.com:mary-burris",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:realtyresourcesmanagement.com:taylor-sirski",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:realtyresourcesmanagement.com:helena-yarosis",
+     "reason": "label:model",
+     "detail": "Head of leasing"
+    }
+   ],
+   "seconds": 14.904
+  },
+  {
+   "name": "merge",
+   "arrived": 4,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:realtyresourcesmanagement.com:heather-deane",
+     "reason": "merge:duplicate",
+     "detail": "li:realtyresourcesmanagement.com:ACwAADX3fo0BY1jqAayhr_AW5YHjMVP8CY922VI"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:realtyresourcesmanagement.com:ACwAADX3fo0BY1jqAayhr_AW5YHjMVP8CY922VI",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAADX3fo0BY1jqAayhr_AW5YHjMVP8CY922VI -> https://www.linkedin.com/in/heather-deane-4b9279213"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:realtyresourcesmanagement.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.024,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000852,
+  "total_usd": 0.0249,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0249,
+  "usd_per_person": 0.0083
+ },
+ "timings": {
+  "total_seconds": 52.955,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.288,
+   "linkedin": 6.235,
+   "website": 31.526,
+   "extract": 0.002,
+   "label": 14.904,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-07-loop-oct07-b1-find-realtyresourcesmanagement-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-07-loop-oct07-b1-find-realtyresourcesmanagement-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-07",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0249,
+   "by_kind": {
+    "persona_profile": 0.024,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 9,
+    "distinct_rows": 9,
+    "batches": 1,
+    "answered": 9,
+    "retried": 0,
+    "usd": 0.000262,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "realtyresourcesmanagement.com",
+    "record_id": "091b71da-e316-4403-ab13-07445430237e",
+    "identity": {
+     "attio_name": "Realty Resources Management",
+     "site_name": "Realty Resources",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/realty-resources-management",
+     "linkedin": "https://www.linkedin.com/company/realty-resources-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": ""
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.realtyresourcesmanagement.com/our-team"
+    ],
+    "people_found": 3,
+    "by_persona": {
+     "C-suite": 2,
+     "Head of leasing": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Head of leasing": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "realtyresourcesmanagement.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

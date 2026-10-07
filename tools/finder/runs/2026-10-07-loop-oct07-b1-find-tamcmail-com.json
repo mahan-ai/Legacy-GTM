@@ -1,0 +1,317 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-07-loop-oct07-b1-find-tamcmail-com",
+ "label": "loop-oct07-b1-find-tamcmail-com",
+ "started": "2026-10-07T18:17:00Z",
+ "ended": "2026-10-07T18:18:07Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.838
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:tamcmail.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:tamcmail.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    }
+   ],
+   "flags": [],
+   "seconds": 6.181
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:tamcmail.com",
+     "reason": "website:redirected",
+     "detail": "associated-management.com"
+    }
+   ],
+   "seconds": 41.054
+  },
+  {
+   "name": "extract",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "label",
+   "arrived": 21,
+   "passed": 12,
+   "stopped": [
+    {
+     "id": "li:tamcmail.com:ACwAAAREnQoBMrNAJWNki1xyBVMWqmYApD0I8_c",
+     "reason": "label:not_target",
+     "detail": "Connections Coordinator"
+    },
+    {
+     "id": "li:tamcmail.com:ACwAADI16JUBjRj52ihhd_dqFk7K-wz7IYMFdiw",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:tamcmail.com:janelle-henderson",
+     "reason": "label:not_target",
+     "detail": "Vice President of Compliance"
+    },
+    {
+     "id": "web:tamcmail.com:margie-bolt",
+     "reason": "label:not_target",
+     "detail": "Senior Regional Manager"
+    },
+    {
+     "id": "web:tamcmail.com:mary-durhamhayes",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:tamcmail.com:tamika-rainey",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:tamcmail.com:alicia-murphy",
+     "reason": "label:not_target",
+     "detail": "Regional Manager"
+    },
+    {
+     "id": "web:tamcmail.com:duy-vu",
+     "reason": "label:not_target",
+     "detail": "Director of Marketing"
+    },
+    {
+     "id": "web:tamcmail.com:mary-linsenmeyer",
+     "reason": "label:not_target",
+     "detail": "Director of Human Resources"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:tamcmail.com:ACwAAAGIjUkBpW1knX--e9xQRH0yzVGFykI4U-c",
+     "reason": "label:company_mismatch",
+     "detail": "The Associated Mangement Company"
+    },
+    {
+     "id": "li:tamcmail.com:ACwAAAGIjUkBpW1knX--e9xQRH0yzVGFykI4U-c",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:tamcmail.com:susan-carroll",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:tamcmail.com:lenora-addington",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:tamcmail.com:dennis-varian",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 13.945
+  },
+  {
+   "name": "merge",
+   "arrived": 12,
+   "passed": 10,
+   "stopped": [
+    {
+     "id": "web:tamcmail.com:kathleen-tandy",
+     "reason": "merge:duplicate",
+     "detail": "li:tamcmail.com:ACwAAAGP1B0BP9Z1DjsFq6EfmXLMAB8-VyqnFYk"
+    },
+    {
+     "id": "web:tamcmail.com:clio-addingtonbarker",
+     "reason": "merge:duplicate",
+     "detail": "li:tamcmail.com:ACwAAAGIjUkBpW1knX--e9xQRH0yzVGFykI4U-c"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:tamcmail.com:ACwAAAGIjUkBpW1knX--e9xQRH0yzVGFykI4U-c",
+     "reason": "merge:name_variant",
+     "detail": "Clio Addington Barker (web:tamcmail.com:clio-addingtonbarker)"
+    },
+    {
+     "id": "li:tamcmail.com:ACwAAAGP1B0BP9Z1DjsFq6EfmXLMAB8-VyqnFYk",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAGP1B0BP9Z1DjsFq6EfmXLMAB8-VyqnFYk -> https://www.linkedin.com/in/kathleen-tandy-a519378"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:tamcmail.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.056,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000536,
+  "total_usd": 0.0565,
+  "accounts_searched": 1,
+  "people": 10,
+  "usd_per_account": 0.0565,
+  "usd_per_person": 0.0057
+ },
+ "timings": {
+  "total_seconds": 64.02,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.838,
+   "linkedin": 6.181,
+   "website": 41.054,
+   "extract": 0.001,
+   "label": 13.945,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-07-loop-oct07-b1-find-tamcmail-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-07-loop-oct07-b1-find-tamcmail-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-07",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0565,
+   "by_kind": {
+    "persona_profile": 0.056,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000212,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "tamcmail.com",
+    "record_id": "0e9fc26f-e8e2-4891-9eac-2f267c962f76",
+    "identity": {
+     "attio_name": "The Associated Management Company",
+     "site_name": "The Associated Management Company",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/the-associated-management-company",
+     "linkedin": "https://www.linkedin.com/company/the-associated-management-company",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'tamcmail'; the site's title carries it"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 7
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.associated-management.com/meet-the-team/"
+    ],
+    "people_found": 10,
+    "by_persona": {
+     "C-suite": 5,
+     "Leasing manager": 1,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 5,
+   "Leasing manager": 1,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "linkedin, website": 2,
+   "website": 3,
+   "linkedin": 5
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "tamcmail.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

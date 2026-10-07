@@ -1,0 +1,302 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-07-loop-oct07-b1-find-highfidelityrealty-com",
+ "label": "loop-oct07-b1-find-highfidelityrealty-com",
+ "started": "2026-10-07T18:10:12Z",
+ "ended": "2026-10-07T18:11:08Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.199
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:highfidelityrealty.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:highfidelityrealty.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    }
+   ],
+   "flags": [],
+   "seconds": 11.515
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 30.971
+  },
+  {
+   "name": "extract",
+   "arrived": 16,
+   "passed": 16,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.004
+  },
+  {
+   "name": "label",
+   "arrived": 20,
+   "passed": 8,
+   "stopped": [
+    {
+     "id": "web:highfidelityrealty.com:kristal-snow",
+     "reason": "label:not_target",
+     "detail": "Controller"
+    },
+    {
+     "id": "web:highfidelityrealty.com:brett-murphy",
+     "reason": "label:not_target",
+     "detail": "Vice President of Sales"
+    },
+    {
+     "id": "web:highfidelityrealty.com:fanny-mendoza",
+     "reason": "label:not_target",
+     "detail": "Operations Manager"
+    },
+    {
+     "id": "web:highfidelityrealty.com:mike-maluta",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:highfidelityrealty.com:kevin-bensley",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:highfidelityrealty.com:christine-sato",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:highfidelityrealty.com:tracy-waters",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:highfidelityrealty.com:celeste-jones",
+     "reason": "label:not_target",
+     "detail": "Assistant Property Manager"
+    },
+    {
+     "id": "web:highfidelityrealty.com:jessica-west",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:highfidelityrealty.com:editha-nepomuceno",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:highfidelityrealty.com:eva-mcbride",
+     "reason": "label:not_target",
+     "detail": "Accounting Assistant"
+    },
+    {
+     "id": "web:highfidelityrealty.com:ken-tabernero",
+     "reason": "label:not_target",
+     "detail": "Accounting Assistant"
+    }
+   ],
+   "flags": [],
+   "seconds": 11.493
+  },
+  {
+   "name": "merge",
+   "arrived": 8,
+   "passed": 7,
+   "stopped": [
+    {
+     "id": "web:highfidelityrealty.com:john-mcgeown",
+     "reason": "merge:duplicate",
+     "detail": "li:highfidelityrealty.com:ACwAAACzhW4Bvh09mE8xM70E56Vq8ypb5G9GmL4"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:highfidelityrealty.com:ACwAABZBsD4ByH1WnK-yQsysYObi30u4P64a7SE",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABZBsD4ByH1WnK-yQsysYObi30u4P64a7SE -> https://www.linkedin.com/in/sharon-griffin-13a076a5"
+    },
+    {
+     "id": "li:highfidelityrealty.com:ACwAAANOFvUBIJ3gkmEe1ExNoYXIFGIftK3e_Uc",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAANOFvUBIJ3gkmEe1ExNoYXIFGIftK3e_Uc -> https://www.linkedin.com/in/corriganmeeter"
+    },
+    {
+     "id": "web:highfidelityrealty.com:corinne-mcgee",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "none -> https://www.linkedin.com/in/corinnemcgee"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:highfidelityrealty.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.036,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000647,
+  "total_usd": 0.0366,
+  "accounts_searched": 1,
+  "people": 7,
+  "usd_per_account": 0.0366,
+  "usd_per_person": 0.0052
+ },
+ "timings": {
+  "total_seconds": 54.183,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.199,
+   "linkedin": 11.515,
+   "website": 30.971,
+   "extract": 0.004,
+   "label": 11.493,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-07-loop-oct07-b1-find-highfidelityrealty-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-07-loop-oct07-b1-find-highfidelityrealty-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-07",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0366,
+   "by_kind": {
+    "persona_profile": 0.036,
+    "llm_extract": 0.0005,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000183,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "highfidelityrealty.com",
+    "record_id": "14c5971c-903a-42f2-a743-47a4a056a0ef",
+    "identity": {
+     "attio_name": "High Fidelity Property Management",
+     "site_name": "High Fidelity Realty",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/high-fidelity-property-management",
+     "linkedin": "https://www.linkedin.com/company/high-fidelity-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": ""
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://highfidelityrealty.com/team/"
+    ],
+    "people_found": 7,
+    "by_persona": {
+     "C-suite": 3,
+     "Head of leasing": 2,
+     "Head of operations": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Head of leasing": 2,
+   "Head of operations": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 3,
+   "linkedin": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "highfidelityrealty.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

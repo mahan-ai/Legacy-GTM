@@ -1,0 +1,92 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "46c46852-78ca-425c-8205-753f79acfcc4",
+      "domain": "dominorealty.com",
+      "name": "Domino Realty",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "dominorealty.com is a Beverly Hills-based real estate investment/development/management firm; its homepage, /our-projects/ and /community/ pages contain only corporate bios and investor relationships, with no tenant-facing rental listings, vacancy page, or third-party listing feed (checked via curl and Exa fetch).",
+      "unknowns": "Could not find any public rental/vacancy page or syndicated feed (AppFolio/Buildium/ShowMojo/Rentvine/Zillow) under this domain within budget; did not exhaustively crawl every WP page."
+    },
+    {
+      "account_id": "9bdd9aaf-cba3-4216-a0e4-b45cbe55c229",
+      "domain": "atlantichousing.org",
+      "name": "Atlantic Housing Foundation",
+      "listing_model": "apartment-community",
+      "live_listings": 0,
+      "feed_url": "https://atlantichousing.org/communities/",
+      "category": "none",
+      "listing": null,
+      "evidence": "Atlantic Housing Foundation is a 501(c)3 nonprofit that owns/operates 8,000+ units of affordable, workforce, student and senior apartment communities across 5 southern states; its /communities/ page is a corporate locator map (search-radius widget) with no live unit/floor-plan availability or 'apply now' flow, and press releases describe HUD-financed affordable housing rather than a direct lead-gen listing feed.",
+      "unknowns": "Did not individually check whether specific named communities (e.g. Windover Oaks, Hillcrest Apartments) run their own leasing microsites with live per-unit availability; budget did not allow checking all properties in the portfolio."
+    },
+    {
+      "account_id": "01b17626-4c66-47fa-a3e6-3029213985e4",
+      "domain": "pmisouthernstates.com",
+      "name": "PMI Southern States",
+      "listing_model": "per-address",
+      "live_listings": 3,
+      "feed_url": "https://www.pmisouthernstates.com/greenville-homes-for-rent",
+      "category": "no_days",
+      "listing": {
+        "name": "304 North Leach Street",
+        "address_full": "304 North Leach Street, Greenville, SC 29601",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.zillow.com/homes/304-North-Leach-Street-Greenville,-SC-29601_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Listing description says 'Contact PMI Southern States today to schedule your showing!' and matches the address/price/description shown on pmisouthernstates.com's own Greenville-homes-for-rent page."
+      },
+      "evidence": "PMI Southern States' own site (powered by Rentvine, syndicated per its /marketing page) lists 3 live units: 217 Walnut Hill Dr Unit A, Easley 29642 ($1,200); 304 North Leach Street, Greenville 29601 ($1,000, 'Reduced Rent'); 607 Torridon Ln, Simpsonville 29681 ($2,200, available 09-01-2026). Zillow confirms 304 North Leach Street is live, with the latest 'Listed for rent' row at 9/18/2026 (today is 2026-10-07, i.e. 19 days) -- under the 30-day with_days threshold, so no with_days value is assigned.",
+      "unknowns": "217 Walnut Hill Dr resolved on Zillow as Unit B and showed 'Off market', so could not confirm its live-dated status there; did not check MLS/Zumper/HotPads for 607 Torridon Ln (future-dated 'Available 09-01-2026') within budget."
+    },
+    {
+      "account_id": "030f48c6-33c8-4050-8732-2781bd96a028",
+      "domain": "realpropertymanagementcolorado.com",
+      "name": "Real Property Management Colorado",
+      "listing_model": "per-address",
+      "live_listings": 5,
+      "feed_url": "https://www.showmojo.com/61b3005046/listings/mapsearch",
+      "category": "no_days",
+      "listing": {
+        "name": "1415 N Raleigh St",
+        "address_full": "1415 N Raleigh St, Denver, CO 80204",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.zillow.com/homes/1415-N-Raleigh-St-Denver,-CO-80204_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Listing description ('Real Property Management Colorado cannot guarantee the accuracy...') and contact 720-809-8900 / www.303rent.com match the firm's own ShowMojo feed listing for this exact address."
+      },
+      "evidence": "RPM Colorado runs single-family/duplex rentals across Denver, Colorado Springs and Northern Colorado via its own ShowMojo feed (showmojo.com/61b3005046), also syndicated to Zillow. Confirmed live addresses include 1415 N Raleigh St (Denver, 'Available now'), 1342 Xavier St (Denver, 'Available now'), 3401 Vrain St (Denver, 'Available now'), 609 Placid Rd (Colorado Springs, available Sept 18) and 9449 E 52nd Ave (Denver, available Oct 19). Zillow's page for 1415 N Raleigh St showed no 'Listed for rent' date/price-history within the fetched content, so no explicit days number could be sourced for any of these within budget.",
+      "unknowns": "Could not determine which of the 5+ addresses is actually the oldest-listed (no price-history/days data retrieved for any within budget); did not check MLS mirrors, Zumper or HotPads as a fallback."
+    },
+    {
+      "account_id": "052fdfd1-ad48-4843-a3d2-363d4d9d9b4e",
+      "domain": "bospremierprop.com",
+      "name": "Boston Premier Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 704,
+      "feed_url": "https://ygl.is/88",
+      "category": "no_days",
+      "listing": {
+        "name": "Ink Block",
+        "address_full": "300 Harrison Avenue, Boston, MA 02118",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://ygl.is/88",
+        "still_live_on_feed": true,
+        "attribution": "ShowMojo feed at ygl.is/88 lists contact 'Philip Ragusa, 617-594-5462, phil@bospremierprop.com, Boston Premier Properties' on every listing, all addressed 'Harrison Ave., Boston - South End', matching Ink Block's address (300 Harrison Avenue) per third-party listing aggregators (bostonpads.com, elevatedboston.com)."
+      },
+      "evidence": "bospremierprop.com's own ShowMojo rental-search feed (linked from bospremierprop.com/listings/, contact phil@bospremierprop.com) shows 704 live units, all at 'Harrison Ave., Boston - South End' with studio/1-bed pricing ($3,331-$4,944+), matching the Ink Block apartment complex at 300 Harrison Avenue (315-316 units, per bostonpads.com and elevatedboston.com). This is an apartment-community operation, so no per-unit days-on-market figure applies.",
+      "unknowns": "bospremierprop.com/listings/ page itself returned empty content on crawl (likely JS-rendered); relied on the linked ShowMojo feed (ygl.is/88) and third-party aggregator pages to confirm the building identity instead."
+    }
+  ]
+}

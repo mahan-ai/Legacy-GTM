@@ -1,0 +1,261 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-07-loop-oct07-b1-find-silversidemgmt-com",
+ "label": "loop-oct07-b1-find-silversidemgmt-com",
+ "started": "2026-10-07T18:09:41Z",
+ "ended": "2026-10-07T18:10:20Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.144
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:silversidemgmt.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:silversidemgmt.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    },
+    {
+     "id": "pull:silversidemgmt.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 6.198
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:silversidemgmt.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "site:silversidemgmt.com",
+     "reason": "website:redirected",
+     "detail": "silversidemanagement.com"
+    }
+   ],
+   "seconds": 26.423
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "li:silversidemgmt.com:ACwAAAuK5E4BxdlMC9bOTxHGRK5LcKKNXRGYvYg",
+     "reason": "label:company_mismatch",
+     "detail": "Silverside Managment LLC"
+    },
+    {
+     "id": "li:silversidemgmt.com:ACwAAAuK5E4BxdlMC9bOTxHGRK5LcKKNXRGYvYg",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 2.898
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:silversidemgmt.com:ACwAAEugn3oBdN2RHGxYZrUk67_Kd2v9UK0ZHUs",
+     "reason": "merge:duplicate",
+     "detail": "li:silversidemgmt.com:ACwAABROmuoBPFezJSYpJHD4o536ptJu1kJKQRw"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:silversidemgmt.com:ACwAAEugn3oBdN2RHGxYZrUk67_Kd2v9UK0ZHUs",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:silversidemgmt.com:ACwAABROmuoBPFezJSYpJHD4o536ptJu1kJKQRw"
+    },
+    {
+     "id": "li:silversidemgmt.com:ACwAABROmuoBPFezJSYpJHD4o536ptJu1kJKQRw",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABROmuoBPFezJSYpJHD4o536ptJu1kJKQRw -> https://www.linkedin.com/in/deborah-schwanger-ab612196"
+    },
+    {
+     "id": "li:silversidemgmt.com:ACwAAAuK5E4BxdlMC9bOTxHGRK5LcKKNXRGYvYg",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAuK5E4BxdlMC9bOTxHGRK5LcKKNXRGYvYg -> https://www.linkedin.com/in/april-wilson-012a2b54"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:silversidemgmt.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.044,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000358,
+  "total_usd": 0.0444,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0444,
+  "usd_per_person": 0.0089
+ },
+ "timings": {
+  "total_seconds": 36.664,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.144,
+   "linkedin": 6.198,
+   "website": 26.423,
+   "extract": 0.0,
+   "label": 2.898,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-07-loop-oct07-b1-find-silversidemgmt-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-07-loop-oct07-b1-find-silversidemgmt-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-07",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0444,
+   "by_kind": {
+    "persona_profile": 0.044,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 5.5e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "silversidemgmt.com",
+    "record_id": "09c92ba3-53ed-4e66-8aa1-0b3d6d50b262",
+    "identity": {
+     "attio_name": "Silverside Management LLC",
+     "site_name": "Silverside Management",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/silverside-management-llc",
+     "linkedin": "https://www.linkedin.com/company/silverside-management-llc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": ""
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "L": {
+      "status": "passed",
+      "people": 6
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 5,
+    "by_persona": {
+     "Leasing manager": 1,
+     "Leasing agent": 4
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "Leasing manager": 1,
+   "Leasing agent": 4
+  },
+  "found_via_counts": {
+   "linkedin": 5
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "silversidemgmt.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

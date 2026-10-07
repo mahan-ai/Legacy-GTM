@@ -1,0 +1,323 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-07-loop-oct07-b1-find-keyrentersaltlake-com",
+ "label": "loop-oct07-b1-find-keyrentersaltlake-com",
+ "started": "2026-10-07T18:10:20Z",
+ "ended": "2026-10-07T18:11:42Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 3.341
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:keyrentersaltlake.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:keyrentersaltlake.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:keyrentersaltlake.com:L",
+     "reason": "linkedin:duplicate_profile",
+     "detail": "1 already returned by an earlier pull"
+    }
+   ],
+   "seconds": 6.312
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:keyrentersaltlake.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 55.569
+  },
+  {
+   "name": "extract",
+   "arrived": 11,
+   "passed": 11,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.007
+  },
+  {
+   "name": "label",
+   "arrived": 15,
+   "passed": 6,
+   "stopped": [
+    {
+     "id": "li:keyrentersaltlake.com:ACwAAApKeTQBfnCpRnO_mqqoKtRvwgPtK5bvmZw",
+     "reason": "label:franchise_owner",
+     "detail": "model"
+    },
+    {
+     "id": "li:keyrentersaltlake.com:ACwAAAZnmXEBRCMoEjngws15dYqSmX4Q5Sy3KfU",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:keyrentersaltlake.com:kelsey-hillier",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:keyrentersaltlake.com:argenis-valdez",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:keyrentersaltlake.com:ruby-acevedo",
+     "reason": "label:not_target",
+     "detail": "Property management Coordinator"
+    },
+    {
+     "id": "web:keyrentersaltlake.com:aline-jussani",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant / Corporate Accountant"
+    },
+    {
+     "id": "web:keyrentersaltlake.com:scott-bradford",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:keyrentersaltlake.com:willie-honorato",
+     "reason": "label:not_target",
+     "detail": "Maintenance Coordinator"
+    },
+    {
+     "id": "web:keyrentersaltlake.com:michelle-aguayo",
+     "reason": "label:not_target",
+     "detail": "Property Management Coordinator"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:keyrentersaltlake.com:ACwAAApKeTQBfnCpRnO_mqqoKtRvwgPtK5bvmZw",
+     "reason": "label:company_mismatch",
+     "detail": "Keyrenter Franchise"
+    },
+    {
+     "id": "li:keyrentersaltlake.com:ACwAACeBs78B1wWQE5nGLeabBjCA2qj4RIdSkZY",
+     "reason": "label:company_mismatch",
+     "detail": "Keyrenter Salt Lake"
+    },
+    {
+     "id": "li:keyrentersaltlake.com:ACwAACeBs78B1wWQE5nGLeabBjCA2qj4RIdSkZY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:keyrentersaltlake.com:ACwAADwaTGIBsUDle8q5aKIiSu8ZhVrngRIfGmI",
+     "reason": "label:company_mismatch",
+     "detail": "Keyrenter Salt Lake"
+    },
+    {
+     "id": "li:keyrentersaltlake.com:ACwAADwaTGIBsUDle8q5aKIiSu8ZhVrngRIfGmI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:keyrentersaltlake.com:ACwAAAZnmXEBRCMoEjngws15dYqSmX4Q5Sy3KfU",
+     "reason": "label:company_mismatch",
+     "detail": "Keyrenter Jacksonville Property Management"
+    }
+   ],
+   "seconds": 14.393
+  },
+  {
+   "name": "merge",
+   "arrived": 6,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "web:keyrentersaltlake.com:collin-hopkins",
+     "reason": "merge:duplicate",
+     "detail": "li:keyrentersaltlake.com:ACwAACeBs78B1wWQE5nGLeabBjCA2qj4RIdSkZY"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:keyrentersaltlake.com:ACwAACeBs78B1wWQE5nGLeabBjCA2qj4RIdSkZY",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAACeBs78B1wWQE5nGLeabBjCA2qj4RIdSkZY -> https://www.linkedin.com/in/collin-hopkins-627b83165"
+    },
+    {
+     "id": "li:keyrentersaltlake.com:ACwAADwaTGIBsUDle8q5aKIiSu8ZhVrngRIfGmI",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAADwaTGIBsUDle8q5aKIiSu8ZhVrngRIfGmI -> https://www.linkedin.com/in/michelle-aguayo-742843241"
+    }
+   ],
+   "seconds": 0.001
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:keyrentersaltlake.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.04,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000942,
+  "total_usd": 0.0409,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0409,
+  "usd_per_person": 0.0082
+ },
+ "timings": {
+  "total_seconds": 79.623,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 3.341,
+   "linkedin": 6.312,
+   "website": 55.569,
+   "extract": 0.007,
+   "label": 14.393,
+   "merge": 0.001,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-07-loop-oct07-b1-find-keyrentersaltlake-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-07-loop-oct07-b1-find-keyrentersaltlake-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-07",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0409,
+   "by_kind": {
+    "persona_profile": 0.04,
+    "llm_extract": 0.0007,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 5,
+    "distinct_rows": 5,
+    "batches": 1,
+    "answered": 5,
+    "retried": 0,
+    "usd": 0.000258,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "keyrentersaltlake.com",
+    "record_id": "1a76509c-30fe-4ea7-b84d-eebe9d94e5ff",
+    "identity": {
+     "attio_name": "Keyrenter Salt Lake Property Managment",
+     "site_name": "Keyrenter Salt Lake",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/key-renter-property-management",
+     "linkedin": "https://www.linkedin.com/company/key-renter-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": ""
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 3
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.keyrentersaltlake.com/about-us"
+    ],
+    "people_found": 5,
+    "by_persona": {
+     "C-suite": 3,
+     "Leasing manager": 1,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3,
+   "Leasing manager": 1,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "website": 3,
+   "linkedin, website": 1,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "keyrentersaltlake.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

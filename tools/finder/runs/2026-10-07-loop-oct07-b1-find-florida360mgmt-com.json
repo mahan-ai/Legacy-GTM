@@ -1,0 +1,268 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-07-loop-oct07-b1-find-florida360mgmt-com",
+ "label": "loop-oct07-b1-find-florida360mgmt-com",
+ "started": "2026-10-07T18:10:23Z",
+ "ended": "2026-10-07T18:11:02Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.478
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:florida360mgmt.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:florida360mgmt.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    },
+    {
+     "id": "pull:florida360mgmt.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.611
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 15.6
+  },
+  {
+   "name": "extract",
+   "arrived": 6,
+   "passed": 6,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.002
+  },
+  {
+   "name": "label",
+   "arrived": 7,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:florida360mgmt.com:philip-fernandez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:florida360mgmt.com:renan-fernandes",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:florida360mgmt.com:karolini-fernandez",
+     "reason": "label:not_target",
+     "detail": "Maintenance Supervisor"
+    },
+    {
+     "id": "web:florida360mgmt.com:aurelija-gttselig",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:florida360mgmt.com:ACwAADJqbysBdL2r4aLe31TOBPylHoq9PPfD-EA",
+     "reason": "label:company_mismatch",
+     "detail": "Florida 360 Property Management"
+    },
+    {
+     "id": "li:florida360mgmt.com:ACwAADJqbysBdL2r4aLe31TOBPylHoq9PPfD-EA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "web:florida360mgmt.com:douglas-fernandez",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 9.564
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "web:florida360mgmt.com:douglas-fernandez",
+     "reason": "merge:duplicate",
+     "detail": "li:florida360mgmt.com:ACwAADJqbysBdL2r4aLe31TOBPylHoq9PPfD-EA"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:florida360mgmt.com:ACwAADJqbysBdL2r4aLe31TOBPylHoq9PPfD-EA",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAADJqbysBdL2r4aLe31TOBPylHoq9PPfD-EA -> https://www.linkedin.com/in/douglas-fernandez-5773281b7"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:florida360mgmt.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.024,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000452,
+  "total_usd": 0.0245,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0245,
+  "usd_per_person": 0.0123
+ },
+ "timings": {
+  "total_seconds": 37.255,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.478,
+   "linkedin": 11.611,
+   "website": 15.6,
+   "extract": 0.002,
+   "label": 9.564,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-07-loop-oct07-b1-find-florida360mgmt-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-07-loop-oct07-b1-find-florida360mgmt-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-07",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0245,
+   "by_kind": {
+    "persona_profile": 0.024,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000189,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "florida360mgmt.com",
+    "record_id": "1da8b5a7-094d-4f34-aef2-f470b1d6433c",
+    "identity": {
+     "attio_name": "Florida 360",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/florida360mgmt",
+     "linkedin": "https://www.linkedin.com/company/florida360mgmt",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": ""
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.florida360mgmt.com/about"
+    ],
+    "people_found": 2,
+    "by_persona": {
+     "C-suite": 1,
+     "Head of operations": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1,
+   "Head of operations": 1
+  },
+  "found_via_counts": {
+   "linkedin, website": 1,
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "florida360mgmt.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

@@ -1,0 +1,110 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "14c5971c-903a-42f2-a743-47a4a056a0ef",
+      "domain": "highfidelityrealty.com",
+      "name": "High Fidelity Realty",
+      "listing_model": "per-address",
+      "live_listings": 20,
+      "feed_url": "https://highfidelityrealty.com/rent/",
+      "category": "no_days",
+      "listing": {
+        "name": "822 North Winchester Avenue",
+        "address_full": "822 North Winchester Avenue, Chicago, IL 60622",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://highfidelityrealty.com/rent/",
+        "still_live_on_feed": true,
+        "attribution": "Appears on High Fidelity Realty's own highfidelityrealty.com/rent/ and /listings/ pages today (unit 2F/2R at this address), matching the firm's listing template and contact info@hifipm.com."
+      },
+      "evidence": "highfidelityrealty.com/rent/ and /listings/ both list 822 North Winchester Avenue units today under High Fidelity's own branding and contact details.",
+      "unknowns": "No explicit days-on-market figure found. Zillow's rental page for this address (822-North-Winchester-Avenue-Chicago,-IL-60622_rb) resolves to a past multi-family sale record, not a live rental listing, and no MLS/Zumper/HotPads record was located for this unit within the call budget, so days could not be computed."
+    },
+    {
+      "account_id": "1a76509c-30fe-4ea7-b84d-eebe9d94e5ff",
+      "domain": "keyrentersaltlake.com",
+      "name": "Keyrenter Salt Lake",
+      "listing_model": "per-address",
+      "live_listings": 1,
+      "feed_url": "https://www.keyrentersaltlake.com/rentals",
+      "category": "no_days",
+      "listing": {
+        "name": "672 S 200 W",
+        "address_full": "672 S 200 W, Salt Lake City, UT",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.rentable.co/salt-lake-city-ut/newly-built-3-bed-apartment-in-downtown-salt-lake-city",
+        "still_live_on_feed": null,
+        "attribution": "Rentable.co aggregator listing explicitly tags this unit 'Managed By: Keyrenter Salt Lake', description references Keyrenter's own Resident Benefits Package and keyrentersaltlake.com."
+      },
+      "evidence": "keyrentersaltlake.com/rentals is a JS-rendered page that did not return listing content to a direct fetch; the Rentable.co mirror shows this unit as 'Available Now', '1 Available', 'Updated 2 hours ago', Managed By Keyrenter Salt Lake.",
+      "unknowns": "Could not load keyrentersaltlake.com/rentals' live DOM directly to confirm it is still posted today, or to see the full current list (other Keyrenter units found via search, e.g. 2128 S 1900 E, 1373 S 200 E, 3174 S Lincoln St, 854 E Kensington Ave, were marked Rented/no longer available). No days-on-market figure exists for this very recently updated listing."
+    },
+    {
+      "account_id": "1da8b5a7-094d-4f34-aef2-f470b1d6433c",
+      "domain": "florida360mgmt.com",
+      "name": "Florida 360 Management",
+      "listing_model": "mixed",
+      "live_listings": 19,
+      "feed_url": "https://mgmtflorida360.managebuilding.com/Resident/public/rentals",
+      "category": "no_days",
+      "listing": {
+        "name": "12795 Kenwood Lane",
+        "address_full": "12795 Kenwood Lane, Fort Myers, FL 33907",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://mgmtflorida360.managebuilding.com/Resident/public/rentals",
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on Florida 360 Management's own Buildium feed (mgmtflorida360.managebuilding.com/Resident/public/rentals) under their marketing@florida360mgmt.com contact."
+      },
+      "evidence": "Florida 360's own rentals feed, fetched today, shows '12795 Kenwood Lane, Fort Myers, FL 33907 - 699 sqft - FOR LEASE: Ideal for Office/Medical or Retail - $1,500' as a currently posted, undated listing.",
+      "unknowns": "Most of the firm's feed entries (e.g. 10810 NW 138th St, 10207 General Dr, 5061 W Oakland Park Blvd) are explicitly HOA 'Association's application' postings, not rentals, so they were excluded. One address on the feed, 4745 South Texas Avenue - C (Orlando), is also listed on MLS (#S5150846) by a different brokerage (MY REALTY GROUP) with a listed date of 2026-05-29 (131 days before today, 70+), so it was excluded per the 70-day rule and its uncertain attribution to Florida 360 directly. No days-on-market figure was found for the Kenwood Lane listing itself."
+    },
+    {
+      "account_id": "1dfe0be2-da6f-49a1-bbcb-0f91f4b51b56",
+      "domain": "northoak.com",
+      "name": "North Oak Property Management",
+      "listing_model": "mixed",
+      "live_listings": 15,
+      "feed_url": "https://northoakprop.appfolio.com/listings/listings",
+      "category": "no_days",
+      "listing": {
+        "name": "6822 Milwood Ave",
+        "address_full": "6822 Milwood Ave, Apt 6, Canoga Park, CA 91303",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://northoakprop.appfolio.com/listings/listings",
+        "still_live_on_feed": true,
+        "attribution": "Listing on North Oak's own AppFolio feed (northoakprop.appfolio.com/listings/listings) names 'North Oak Real Estate Inv., Inc.' and a North Oak staff contact directly in the listing text."
+      },
+      "evidence": "North Oak's AppFolio feed, fetched today, includes '6822 MILWOOD AVE., APT. 6, Canoga Park, CA 91303' ($1,462, Studio/1ba) with no move-in date, alongside dated units like Franklin Tower (Avail 10/19/26) and 625 N Sycamore Ave (Avail 10/15/26) and a whole studio community, Cocoon 121 at 13126 S Western Ave, Gardena (Available Now, multiple identical units).",
+      "unknowns": "No explicit days-on-market or listed-date figure was found for any North Oak unit within the call budget; the dated units (Franklin Tower, 625 N Sycamore) show future availability dates rather than listed dates, so days since listing could not be computed for them either."
+    },
+    {
+      "account_id": "22543433-4047-4a04-b4ed-4abacebe5360",
+      "domain": "winnemacproperties.com",
+      "name": "Winnemac Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 4,
+      "feed_url": "https://www.winnemacproperties.com/apartments/",
+      "category": "no_days",
+      "listing": {
+        "name": "5200 S. Harper",
+        "address_full": "5200 S. Harper Ave, Chicago, IL (Hyde Park)",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.winnemacproperties.com/",
+        "still_live_on_feed": true,
+        "attribution": "Named as one of Winnemac Properties' own 'Featured Properties' on winnemacproperties.com, described as offering newly renovated studio and one-bedroom apartments."
+      },
+      "evidence": "Winnemac Properties' homepage, fetched today, lists '5200 S. Harper' (Hyde Park) as a Featured Property with available studio/1BR units; the firm's own 'Find an Apartment' page (winnemacproperties.com/apartments/) is the live feed for current openings across its buildings.",
+      "unknowns": "Winnemac is a whole-building apartment-community operator; no per-unit days-on-market figures exist in its feed, and the 'Find an Apartment' listing grid itself did not return individual unit rows to a direct fetch within budget, so the Featured Properties section was used instead."
+    }
+  ]
+}

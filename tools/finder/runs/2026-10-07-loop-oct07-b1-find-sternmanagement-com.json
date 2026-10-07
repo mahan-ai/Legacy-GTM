@@ -1,0 +1,260 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-07-loop-oct07-b1-find-sternmanagement-com",
+ "label": "loop-oct07-b1-find-sternmanagement-com",
+ "started": "2026-10-07T18:09:41Z",
+ "ended": "2026-10-07T18:10:11Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.468
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:sternmanagement.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:sternmanagement.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    }
+   ],
+   "flags": [],
+   "seconds": 11.519
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:sternmanagement.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 13.665
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 6,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:sternmanagement.com:ACwAAFMCHRgBbBWaN3YA7HyPQtMAZ9QYm4U6o1Y",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [],
+   "seconds": 3.369
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:sternmanagement.com:ACwAAAJcaOABxtxNf8ZQRqmjJDdXEnluZ5PCuPw",
+     "reason": "merge:duplicate",
+     "detail": "li:sternmanagement.com:ACwAAAFN95wBI4Fh5Ij5bXHOaqfp15cuOxv0FPA"
+    },
+    {
+     "id": "li:sternmanagement.com:ACwAAAa40XABO1DZEAgiNk66B9qFZmQmgw4cYDI",
+     "reason": "merge:duplicate",
+     "detail": "li:sternmanagement.com:ACwAABB7SLEBGmIzl8fet25zGRog40sKLnGl0Mk"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:sternmanagement.com:ACwAAAJcaOABxtxNf8ZQRqmjJDdXEnluZ5PCuPw",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:sternmanagement.com:ACwAAAFN95wBI4Fh5Ij5bXHOaqfp15cuOxv0FPA"
+    },
+    {
+     "id": "li:sternmanagement.com:ACwAAAa40XABO1DZEAgiNk66B9qFZmQmgw4cYDI",
+     "reason": "merge:same_name_two_profiles",
+     "detail": "same name as li:sternmanagement.com:ACwAABB7SLEBGmIzl8fet25zGRog40sKLnGl0Mk"
+    },
+    {
+     "id": "li:sternmanagement.com:ACwAAAQiOlEBk_OlaDnRrpHVft_YV0mq3v84ekY",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAQiOlEBk_OlaDnRrpHVft_YV0mq3v84ekY -> https://www.linkedin.com/in/thomas-stern-3292861b"
+    },
+    {
+     "id": "li:sternmanagement.com:ACwAAAFN95wBI4Fh5Ij5bXHOaqfp15cuOxv0FPA",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAFN95wBI4Fh5Ij5bXHOaqfp15cuOxv0FPA -> https://www.linkedin.com/in/ophir-stern-96832211"
+    },
+    {
+     "id": "li:sternmanagement.com:ACwAABB7SLEBGmIzl8fet25zGRog40sKLnGl0Mk",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAABB7SLEBGmIzl8fet25zGRog40sKLnGl0Mk -> https://www.linkedin.com/in/julia-piasecki-30173078"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:sternmanagement.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.044,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000228,
+  "total_usd": 0.0442,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0442,
+  "usd_per_person": 0.0147
+ },
+ "timings": {
+  "total_seconds": 29.021,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.468,
+   "linkedin": 11.519,
+   "website": 13.665,
+   "extract": 0.0,
+   "label": 3.369,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-07-loop-oct07-b1-find-sternmanagement-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-07-loop-oct07-b1-find-sternmanagement-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-07",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0442,
+   "by_kind": {
+    "persona_profile": 0.044,
+    "llm_extract": 0.0002,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 1,
+    "distinct_rows": 1,
+    "batches": 1,
+    "answered": 1,
+    "retried": 0,
+    "usd": 5.7e-05,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "sternmanagement.com",
+    "record_id": "0a770155-ceca-4cb0-b842-9d6b15d9e35d",
+    "identity": {
+     "attio_name": "Stern Property Management",
+     "site_name": "Stern Property Management",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/stern-property-management",
+     "linkedin": "https://www.linkedin.com/company/stern-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": ""
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "passed",
+      "people": 2
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 3,
+    "by_persona": {
+     "C-suite": 2,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 3
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "sternmanagement.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

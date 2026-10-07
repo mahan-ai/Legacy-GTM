@@ -1,0 +1,72 @@
+{
+ "run_id": "2026-10-07-loop-oct07-b1-listings2",
+ "generated_at": "2026-10-07T18:41:29Z",
+ "facts": [
+  {
+   "scope": "account",
+   "account_id": "0ff26417-00a1-4281-a917-6d3358c36a62",
+   "domain": "serenerealtyinc.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model per-address; serenerealtyinc.com/for-rent is a large (7,800+ listing) MLS IDX feed showing listings from many unrelated brokerages (Fulton Grace Realty, Baird & Warner, @properties, etc.), but it also surfaces at least two rentals where the listing agent itself is Serene Realty, Inc.: '220 N Lamon Avenue #Garden, Chicago, IL 60644' (Listed by Vadie Reese of Serene Realty, Inc.) and one at 'Chicago, IL 60615' (Listed by Elijah Reese of Serene Realty, Inc., street address truncated in search results)."
+  },
+  {
+   "scope": "account",
+   "account_id": "0ff26417-00a1-4281-a917-6d3358c36a62",
+   "domain": "serenerealtyinc.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_name",
+   "value": "220 N Lamon Ave #Garden",
+   "source_url": "https://serenerealtyinc.com/for-rent",
+   "evidence": "Listed by Vadie Reese of Serene Realty, Inc. on the firm's own for-rent IDX search page (serenerealtyinc.com/for-rent). Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "000de470-f254-4978-87e2-9bb3415503a8",
+   "domain": "cepcomanagement.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model apartment-community; CEPCO Management, Inc. (Hopkins, MN) runs cepcomanagement.com/properties/, a roster of ~35 apartment/townhome communities across Minnesota, each with its own page giving current rent/deposit by unit type (e.g. Trailside Apartments: 1BR $1,000-$1,075, 2BR $1,255, 3BR $1,415) and CEPCO's own contact info. No per-unit vacancy dates or 'available now' flags are published on any property page checked."
+  },
+  {
+   "scope": "account",
+   "account_id": "000de470-f254-4978-87e2-9bb3415503a8",
+   "domain": "cepcomanagement.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_name",
+   "value": "Trailside Apartments",
+   "source_url": "https://cepcomanagement.com/trailside/",
+   "evidence": "Listed on CEPCO Management's own properties roster at cepcomanagement.com/properties/, with its own property page at cepcomanagement.com/trailside/ naming CEPCO Management, Inc. as manager. Still on the firm feed today."
+  },
+  {
+   "scope": "account",
+   "account_id": "17ec8112-adb4-44aa-bf9a-ddb1fca644b1",
+   "domain": "grassriver.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_category",
+   "value": "no_days",
+   "source_url": "",
+   "evidence": "listing_model apartment-community; Grass River (grassriver.com) is a Miami-based real estate development/investment firm (Aloft Miami Airport, CocoWalk, Grove Central, Grove Station Tower) with no 'available rentals' search of its own. Grove Station Tower, a 184-unit, 13-story apartment tower it developed and lists as a featured property, has its own leasing site (grovestationtower.com) and third-party listing pages (forrent.com, apartments.com, apartmentlist.com) all showing multiple live 1-3BR units available now."
+  },
+  {
+   "scope": "account",
+   "account_id": "17ec8112-adb4-44aa-bf9a-ddb1fca644b1",
+   "domain": "grassriver.com",
+   "found_at": "2026-10-07",
+   "expires_at": "2026-10-09",
+   "name": "listing_name",
+   "value": "the 1-bed at Grove Station Tower",
+   "source_url": "https://www.grovestationtower.com/",
+   "evidence": "Grass River's own site (grassriver.com/featured-properties/) lists Grove Station Tower as one of its properties; grovestationtower.com, the community's own leasing site, shows live 1BR/2BR/3BR availability and states the property is 'Professionally Managed By' a named manager (name not captured in the fetched text). Still on the firm feed today."
+  }
+ ]
+}

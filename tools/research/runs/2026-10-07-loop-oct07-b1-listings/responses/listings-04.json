@@ -1,0 +1,74 @@
+{
+  "batch": 4,
+  "accounts": [
+    {
+      "account_id": "06c17cd1-9682-4f66-b482-7347cf944977",
+      "domain": "tpw.com",
+      "name": "TPW Management",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.tpwrealestate.com/rentals",
+      "category": "none",
+      "listing": null,
+      "evidence": "TPW Management (tpw.com, Manchester/Ludlow/Stratton, VT) is a community/HOA and condo property manager; its own site has no rental-unit feed and points long-term/seasonal renters to its affiliated brokerage, TPW Real Estate (tpwrealestate.com). That brokerage's /rentals page is a shared MLS-style rental board: most of its listings are explicitly 'Offered By' other agencies (Josiah Allen Real Estate, The Haven Group, Cummings & Co, Acorn Real Estate Group), not TPW itself, so no listing on it is attributable as TPW's own.",
+      "unknowns": "Could not confirm whether TPW directly manages any of its own vacation-rental inventory outside this shared board; no address could be attributed solely to TPW."
+    },
+    {
+      "account_id": "08fd03fc-c926-4113-b53c-b8666ae2a407",
+      "domain": "triumphpm.com",
+      "name": "Triumph Property Management",
+      "listing_model": "per-address",
+      "live_listings": 47,
+      "feed_url": "https://triumphpm.appfolio.com/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "6512 Evergreen Ave",
+        "address_full": "6512 Evergreen Ave, Las Vegas, NV 89107",
+        "days": 56,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-12",
+        "source_url": "https://www.zillow.com/homes/6512-Evergreen-Ave-Las-Vegas,-NV-89107_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Address, bed/bath count (4bd/2ba) and rent appear on Triumph's own AppFolio listings feed (triumphpm.appfolio.com/listings); the Zillow rental page carries Triumph's standard scam-warning boilerplate verbatim."
+      },
+      "evidence": "triumphpropertymanagement.com's 'Find a Rental' page embeds an iframe pointing to triumphpm.appfolio.com/listings (found via view-source, since Exa's text fetch of the marketing page alone did not render it), which lists 47 live Las Vegas-area addresses. Of 3 addresses checked on Zillow, 6512 Evergreen Ave shows a 'Listed for rent' price-history row dated 8/12/2026, with later price-change entries on 8/17, 9/8 and 10/6/2026 (not relists) — 56 days as of 2026-10-07, inside the 30-69 window. A second checked address (4732 Lakestream Ave) relisted 10/6/2026 (1 day) and a third (9005 Exultation Ct) listed 9/29/2026 (8 days) were both too new for with_days.",
+      "unknowns": "Only 3 of the 47 live addresses were checked on Zillow within budget; an older attributable listing (closer to, but still under, 70 days) may exist among the other 44."
+    },
+    {
+      "account_id": "091b71da-e316-4403-ab13-07445430237e",
+      "domain": "realtyresourcesmanagement.com",
+      "name": "Realty Resources Management",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://realtyresources.aptdemo.com/",
+      "category": "none",
+      "listing": null,
+      "evidence": "Realty Resources Management (Maine/NH/MA/VT) manages 80+ properties, 2,000+ units, described on its own site as 'workforce, subsidized, market rate and assisted living' housing. Its community-search widget (realtyresources.aptdemo.com) renders only a location/bedroom/bathroom search form in static HTML/text fetch, with no individual open unit, address or date visible; its property list (realtyresourcesmanagement.com/maine, /vermont) names ~60 named communities but no per-unit vacancy data.",
+      "unknowns": "Could not determine whether any specific unit is currently open for market-rate (non-waitlist) rent; the search widget's live results were not retrievable via text fetch."
+    },
+    {
+      "account_id": "0ab1fe28-9578-4182-9b42-060dea6e4841",
+      "domain": "cumbygroup.com",
+      "name": "Cumby Group",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "Cumby Group (Austin, TX) is a real estate developer/home builder, not a rental operator: its own 'Our Projects' pages (3303 Manor Road, The Colorfield, Westline) describe condos and apartments 'In Development' or 'Under Construction' for future lease/sale, with leasing explicitly described as 'Please Inquire' rather than any live listing. No public per-unit rental feed exists on cumbygroup.com.",
+      "unknowns": "None of Cumby's in-development apartment communities (e.g. 3303 Manor Road, delivery 2025) have confirmed open units as of 2026-10-07; could not verify delivery/lease-up status beyond the project pages."
+    },
+    {
+      "account_id": "0cd38c3e-be34-4eea-b717-4fc434a7fdbe",
+      "domain": "rosewoodproperty.com",
+      "name": "Rosewood Property Company",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "rosewoodproperty.com is Rosewood Property Company (RPC), the Dallas-based institutional real-estate investment arm of The Rosewood Corporation (Caroline Hunt Trust Estate), building a portfolio of multifamily, self-storage, industrial and Class A office assets. Its own site is a corporate/portfolio page with no per-unit rental listings. A same-named but unrelated small PM firm, 'Rosewood Property Management' (rosewoodpm.com, Redmond/Bend, OR), was found and excluded per the name-collision rule — different domain, different city/state, and its own 'Bend' and 'Redmond' pages read 'Please check back' / 'Please check back for listings' with no live units shown anyway.",
+      "unknowns": "Could not find any public leasing feed for RPC's own multifamily assets; large institutional owners typically route leasing through on-site community websites not linked from the corporate domain, which were not identified within budget."
+    }
+  ]
+}

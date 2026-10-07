@@ -1,0 +1,391 @@
+{
+ "tool": "ingest",
+ "run_id": "2026-10-07-loop-oct07-b1-review2",
+ "label": "loop-oct07-b1-review2",
+ "started": "2026-10-07T18:59:29Z",
+ "ended": "2026-10-07T19:00:00Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "review",
+   "arrived": 37,
+   "passed": 18,
+   "stopped": [
+    {
+     "id": "2f27e9d7-b54b-47a0-a4bb-1cc79a489785",
+     "reason": "review:missing_variable",
+     "detail": "2f27e9d7-b54b-47a0-a4bb-1cc79a489785 outreach_hook"
+    },
+    {
+     "id": "4bd18a04-6cef-4868-9878-6474620af84f",
+     "reason": "review:missing_variable",
+     "detail": "4bd18a04-6cef-4868-9878-6474620af84f outreach_hook"
+    },
+    {
+     "id": "c5eb0a81-d1df-4096-848e-a7f0f72f0cd6",
+     "reason": "review:not_personalized",
+     "detail": "4091656"
+    },
+    {
+     "id": "009f0f40-2fae-4a20-b7ad-4bac7f31ba07",
+     "reason": "review:not_personalized",
+     "detail": "4091649"
+    },
+    {
+     "id": "4e8533fc-bd84-414b-ab69-8fb08d118a6d",
+     "reason": "review:missing_variable",
+     "detail": "4e8533fc-bd84-414b-ab69-8fb08d118a6d outreach_hook"
+    },
+    {
+     "id": "b34aa2c3-93f4-46e7-b843-e58be6d00a09",
+     "reason": "review:missing_variable",
+     "detail": "b34aa2c3-93f4-46e7-b843-e58be6d00a09 outreach_hook"
+    },
+    {
+     "id": "08079723-6952-47e1-9b69-3cbf6a41ea9b",
+     "reason": "review:not_personalized",
+     "detail": "4091660"
+    },
+    {
+     "id": "45bd5b26-bba2-49e5-96dd-44025dac949f",
+     "reason": "review:not_personalized",
+     "detail": "4091660"
+    },
+    {
+     "id": "1d617ea0-c149-45cf-badc-04be681d0ea0",
+     "reason": "review:not_personalized",
+     "detail": "4091649"
+    },
+    {
+     "id": "1132087a-9025-4793-8b5a-6ffee08c2cf4",
+     "reason": "review:not_personalized",
+     "detail": "4091660"
+    },
+    {
+     "id": "8facbff5-0bb9-4947-b5ef-f06bcbdf3674",
+     "reason": "review:not_personalized",
+     "detail": "4091660"
+    },
+    {
+     "id": "fdf65eca-6f5b-4035-bffe-ca5b104738ac",
+     "reason": "review:missing_variable",
+     "detail": "fdf65eca-6f5b-4035-bffe-ca5b104738ac outreach_hook"
+    },
+    {
+     "id": "f5d9c018-4011-495b-975e-6f39e6861e59",
+     "reason": "review:missing_variable",
+     "detail": "f5d9c018-4011-495b-975e-6f39e6861e59 outreach_hook"
+    },
+    {
+     "id": "df8e76a8-f646-4f24-9bf0-33900d30cb6d",
+     "reason": "review:not_personalized",
+     "detail": "4091649"
+    },
+    {
+     "id": "48735efd-51ee-40ca-a796-000fb8b0fe14",
+     "reason": "review:not_personalized",
+     "detail": "4091649"
+    },
+    {
+     "id": "068b3f78-d15c-4d5b-9e97-3305c3023108",
+     "reason": "review:not_personalized",
+     "detail": "4091649"
+    },
+    {
+     "id": "739fb052-7c52-4461-94a8-8ba45b02cde5",
+     "reason": "review:missing_variable",
+     "detail": "739fb052-7c52-4461-94a8-8ba45b02cde5 outreach_hook"
+    },
+    {
+     "id": "3b5426cb-9092-4a94-9b5d-821ec9cf104b",
+     "reason": "review:missing_variable",
+     "detail": "3b5426cb-9092-4a94-9b5d-821ec9cf104b outreach_hook"
+    },
+    {
+     "id": "fb9f7628-26bf-43d1-a8c5-59b615d69754",
+     "reason": "review:not_personalized",
+     "detail": "4091649"
+    }
+   ],
+   "flags": [],
+   "seconds": 31.529
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 31.529,
+  "by_stage": {
+   "review": 31.529
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "review": {
+   "picks": 37,
+   "rendered": 18,
+   "written": 18,
+   "unchanged": 0,
+   "approval_kept": 0,
+   "reset_to_draft": 0,
+   "by_reason": {
+    "review:missing_variable": 8,
+    "review:not_personalized": 11
+   },
+   "renders": [
+    {
+     "record_id": "202d9039-0b73-45d5-809c-4059ebf10b90",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "Ink Block",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-09"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: Ink Block\n\nHi Phil,\n\nOne of the 1 bed units at Ink Block in the South End has been marked available since mid August.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: Ink Block\n\nHi Phil,\n\nOne of the 1 bed units at Ink Block in the South End has been marked available since mid August.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "756e2576-872b-4d84-9931-78da3467095e",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "220 N Lamon Ave #Garden",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-09"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: 220 N Lamon Ave #Garden\n\nHi Toni,\n\nVadie is listing 220 N Lamon Ave #Garden for rent in Chicago.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 220 N Lamon Ave #Garden\n\nHi Toni,\n\nVadie is listing 220 N Lamon Ave #Garden for rent in Chicago.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "a938163d-dcbb-4d75-83ae-26f2ac3f5d8f",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "11155 Huston St #305",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-09"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: 11155 Huston St #305\n\nHi Ophir,\n\nYou've got 11155 Huston St #305 listed near the NoHo Arts District.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 11155 Huston St #305\n\nHi Ophir,\n\nYou've got 11155 Huston St #305 listed near the NoHo Arts District.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "3c5ce611-7457-4422-8e1b-48066df56c82",
+     "campaign_id": "4091654",
+     "campaign_name": "sales/Leasing/L2/Manager/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "672 S 200 W",
+      "_campaign": "sales/Leasing/L2/Manager/11-250/slow-listing",
+      "_expires_at": "2026-10-09"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L2/Manager/11-250/slow-listing\n\nVariant A\nSubject: 672 S 200 W\n\nHi Joey,\n\n672 S 200 W comes brand new and ready to move into.\n\nWe can put a separate number on listings like that one, so your main line stays as is. It answers every call and inquiry and books the tour onto your calendar. Anything about pricing or policy comes straight to you, so it never guesses.\n\nWhen you're out on tours, who's catching the calls on it?\n\nBest,\nLuka\n\nVariant B\nSubject: 672 S 200 W\n\nHi Joey,\n\n672 S 200 W comes brand new and ready to move into.\n\nWe can put a separate number on listings like that one, so your main line stays as is. After you close, it answers every call and inquiry and books the tours onto your calendar, so the morning starts with tours already set.\n\nWhat happens to the calls that come in after you close?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "6d603a2b-eb55-46de-a8db-bf20f04e88d0",
+     "campaign_id": "4091659",
+     "campaign_name": "sales/Leasing/L1/Agent/11-250/intro",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "304 North Leach Street",
+      "_campaign": "sales/Leasing/L1/Agent/11-250/intro",
+      "_expires_at": "2026-10-09"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L1/Agent/11-250/intro\n\nVariant A\nSubject: 304 North Leach Street\n\nHi Tyler,\n\n304 North Leach Street is up for rent over in Greenville.\n\nI'm building ai that picks up the calls you miss when you're out on a showing or stuck on another call. It puts the tour on your calendar, so the showing and the lease stay yours.\n\nHow often does the phone ring while you're not available?\n\nBest,\nLuka\n\nVariant B\nSubject: 304 North Leach Street\n\nHi Tyler,\n\n304 North Leach Street is up for rent over in Greenville.\n\nWe can set up a number for listings like that one that picks up the late calls and puts the tours on your calendar, so you get your evenings back.\n\nDo you end up answering those after hours?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "34c52ac4-5464-4e24-9b7e-91c361e2c9b4",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "Trailside Apartments",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-09"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: Trailside Apartments\n\nHi Curtis,\n\nRent at Trailside Apartments in Hopkins runs $1,000 to $1,075 for a one bed.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: Trailside Apartments\n\nHi Curtis,\n\nRent at Trailside Apartments in Hopkins runs $1,000 to $1,075 for a one bed.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "840f2eaf-a4f4-4ac6-922d-cc029ee231a9",
+     "campaign_id": "4091654",
+     "campaign_name": "sales/Leasing/L2/Manager/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "26 W Tennessee",
+      "_campaign": "sales/Leasing/L2/Manager/11-250/slow-listing",
+      "_expires_at": "2026-10-09"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L2/Manager/11-250/slow-listing\n\nVariant A\nSubject: 26 W Tennessee\n\nHi Aimee,\n\n26 W Tennessee, the two bed with one bath, is listed as available.\n\nWe can put a separate number on listings like that one, so your main line stays as is. It answers every call and inquiry and books the tour onto your calendar. Anything about pricing or policy comes straight to you, so it never guesses.\n\nWhen you're out on tours, who's catching the calls on it?\n\nBest,\nLuka\n\nVariant B\nSubject: 26 W Tennessee\n\nHi Aimee,\n\n26 W Tennessee, the two bed with one bath, is listed as available.\n\nWe can put a separate number on listings like that one, so your main line stays as is. After you close, it answers every call and inquiry and books the tours onto your calendar, so the morning starts with tours already set.\n\nWhat happens to the calls that come in after you close?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "30cc2e2d-f450-4ae3-b54c-08b3a7d4ee85",
+     "campaign_id": "4091659",
+     "campaign_name": "sales/Leasing/L1/Agent/11-250/intro",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "the 1 Bed / 1 Bath apartment at River Ridge",
+      "_campaign": "sales/Leasing/L1/Agent/11-250/intro",
+      "_expires_at": "2026-10-09"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L1/Agent/11-250/intro\n\nVariant A\nSubject: the 1 Bed / 1 Bath apartment at River Ridge\n\nHi Racquell,\n\nThe 1 Bed / 1 Bath apartment at River Ridge is listed out in Davison with renovated options.\n\nI'm building ai that picks up the calls you miss when you're out on a showing or stuck on another call. It puts the tour on your calendar, so the showing and the lease stay yours.\n\nHow often does the phone ring while you're not available?\n\nBest,\nLuka\n\nVariant B\nSubject: the 1 Bed / 1 Bath apartment at River Ridge\n\nHi Racquell,\n\nThe 1 Bed / 1 Bath apartment at River Ridge is listed out in Davison with renovated options.\n\nWe can set up a number for listings like that one that picks up the late calls and puts the tours on your calendar, so you get your evenings back.\n\nDo you end up answering those after hours?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "887062b3-151a-4729-8a67-3ac3bcfbe016",
+     "campaign_id": "4091659",
+     "campaign_name": "sales/Leasing/L1/Agent/11-250/intro",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "822 North Winchester Avenue",
+      "_campaign": "sales/Leasing/L1/Agent/11-250/intro",
+      "_expires_at": "2026-10-09"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L1/Agent/11-250/intro\n\nVariant A\nSubject: 822 North Winchester Avenue\n\nHi Sharon,\n\n822 North Winchester Avenue has a two bed up for rent in Chicago.\n\nI'm building ai that picks up the calls you miss when you're out on a showing or stuck on another call. It puts the tour on your calendar, so the showing and the lease stay yours.\n\nHow often does the phone ring while you're not available?\n\nBest,\nLuka\n\nVariant B\nSubject: 822 North Winchester Avenue\n\nHi Sharon,\n\n822 North Winchester Avenue has a two bed up for rent in Chicago.\n\nWe can set up a number for listings like that one that picks up the late calls and puts the tours on your calendar, so you get your evenings back.\n\nDo you end up answering those after hours?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "20f00a9c-f549-4d0d-8a70-a4697af368f9",
+     "campaign_id": "4091659",
+     "campaign_name": "sales/Leasing/L1/Agent/11-250/intro",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "26 W Tennessee",
+      "_campaign": "sales/Leasing/L1/Agent/11-250/intro",
+      "_expires_at": "2026-10-09"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L1/Agent/11-250/intro\n\nVariant A\nSubject: 26 W Tennessee\n\nHi Cassidy,\n\nUp for lease right now, 26 W Tennessee has two bedrooms.\n\nI'm building ai that picks up the calls you miss when you're out on a showing or stuck on another call. It puts the tour on your calendar, so the showing and the lease stay yours.\n\nHow often does the phone ring while you're not available?\n\nBest,\nLuka\n\nVariant B\nSubject: 26 W Tennessee\n\nHi Cassidy,\n\nUp for lease right now, 26 W Tennessee has two bedrooms.\n\nWe can set up a number for listings like that one that picks up the late calls and puts the tours on your calendar, so you get your evenings back.\n\nDo you end up answering those after hours?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "28f49813-4050-409f-baae-d0853f45658d",
+     "campaign_id": "4091659",
+     "campaign_name": "sales/Leasing/L1/Agent/11-250/intro",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "11155 Huston St #305",
+      "_campaign": "sales/Leasing/L1/Agent/11-250/intro",
+      "_expires_at": "2026-10-09"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L1/Agent/11-250/intro\n\nVariant A\nSubject: 11155 Huston St #305\n\nHi Julia,\n\n11155 Huston St #305 is listed in North Hollywood as a two bed, two bath.\n\nI'm building ai that picks up the calls you miss when you're out on a showing or stuck on another call. It puts the tour on your calendar, so the showing and the lease stay yours.\n\nHow often does the phone ring while you're not available?\n\nBest,\nLuka\n\nVariant B\nSubject: 11155 Huston St #305\n\nHi Julia,\n\n11155 Huston St #305 is listed in North Hollywood as a two bed, two bath.\n\nWe can set up a number for listings like that one that picks up the late calls and puts the tours on your calendar, so you get your evenings back.\n\nDo you end up answering those after hours?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "3a892f50-7d32-4c67-aa33-3ebacbfaf6e9",
+     "campaign_id": "4091659",
+     "campaign_name": "sales/Leasing/L1/Agent/11-250/intro",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "1415 N Raleigh St",
+      "_campaign": "sales/Leasing/L1/Agent/11-250/intro",
+      "_expires_at": "2026-10-09"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L1/Agent/11-250/intro\n\nVariant A\nSubject: 1415 N Raleigh St\n\nHi Bryce,\n\n1415 N Raleigh St in Denver shows as available now.\n\nI'm building ai that picks up the calls you miss when you're out on a showing or stuck on another call. It puts the tour on your calendar, so the showing and the lease stay yours.\n\nHow often does the phone ring while you're not available?\n\nBest,\nLuka\n\nVariant B\nSubject: 1415 N Raleigh St\n\nHi Bryce,\n\n1415 N Raleigh St in Denver shows as available now.\n\nWe can set up a number for listings like that one that picks up the late calls and puts the tours on your calendar, so you get your evenings back.\n\nDo you end up answering those after hours?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "6888bbe0-0fd2-4afa-af04-d8e669d799fe",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "the 1-bed at Grove Station Tower",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-09"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: the 1-bed at Grove Station Tower\n\nHi Justin,\n\nNear the Metro in Miami, the 1-bed at Grove Station Tower is up for lease.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: the 1-bed at Grove Station Tower\n\nHi Justin,\n\nNear the Metro in Miami, the 1-bed at Grove Station Tower is up for lease.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "f677dd88-c82a-4ea0-a5df-2f4e4066952c",
+     "campaign_id": "4091659",
+     "campaign_name": "sales/Leasing/L1/Agent/11-250/intro",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "672 S 200 W",
+      "_campaign": "sales/Leasing/L1/Agent/11-250/intro",
+      "_expires_at": "2026-10-09"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L1/Agent/11-250/intro\n\nVariant A\nSubject: 672 S 200 W\n\nHi Michelle,\n\nDowntown Salt Lake City's 672 S 200 W is a three bed open for rent.\n\nI'm building ai that picks up the calls you miss when you're out on a showing or stuck on another call. It puts the tour on your calendar, so the showing and the lease stay yours.\n\nHow often does the phone ring while you're not available?\n\nBest,\nLuka\n\nVariant B\nSubject: 672 S 200 W\n\nHi Michelle,\n\nDowntown Salt Lake City's 672 S 200 W is a three bed open for rent.\n\nWe can set up a number for listings like that one that picks up the late calls and puts the tours on your calendar, so you get your evenings back.\n\nDo you end up answering those after hours?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "c99ef04f-90e7-40e9-b59c-73db5f895d9e",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "6822 Milwood Ave",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-09"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: 6822 Milwood Ave\n\nHi Joel,\n\nFree rent comes with Apt 6 at 6822 Milwood Ave in Canoga Park, listed at $1,462.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 6822 Milwood Ave\n\nHi Joel,\n\nFree rent comes with Apt 6 at 6822 Milwood Ave in Canoga Park, listed at $1,462.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "62a34f37-3310-47c1-8038-86c577a80261",
+     "campaign_id": "4091651",
+     "campaign_name": "sales/Leasing/L3/Head/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "12795 Kenwood Lane",
+      "_campaign": "sales/Leasing/L3/Head/11-250/slow-listing",
+      "_expires_at": "2026-10-09"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L3/Head/11-250/slow-listing\n\nVariant A\nSubject: 12795 Kenwood Lane\n\nHi Tibor,\n\n12795 Kenwood Lane in Fort Myers is listed for lease. It's 699 square feet of office or retail space.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, free, we'll set up one like it that takes the calls nobody can get to, nights and weekends, and books the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 12795 Kenwood Lane\n\nHi Tibor,\n\n12795 Kenwood Lane in Fort Myers is listed for lease. It's 699 square feet of office or retail space.\n\nRentEngine found more than half of rental leads come in after hours.\n\nFor 30 days, free, we'll answer the calls on that listing that nobody can get to and put the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWho picks up the calls on it after 6pm right now?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "fa599298-6a4a-4cb9-8829-fad56a8f49f2",
+     "campaign_id": "4091651",
+     "campaign_name": "sales/Leasing/L3/Head/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "822 North Winchester Avenue",
+      "_campaign": "sales/Leasing/L3/Head/11-250/slow-listing",
+      "_expires_at": "2026-10-09"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L3/Head/11-250/slow-listing\n\nVariant A\nSubject: 822 North Winchester Avenue\n\nHi Corinne,\n\n2F at 822 North Winchester Avenue is up for rent, and 2R has the same two bed, one bath layout.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, free, we'll set up one like it that takes the calls nobody can get to, nights and weekends, and books the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 822 North Winchester Avenue\n\nHi Corinne,\n\n2F at 822 North Winchester Avenue is up for rent, and 2R has the same two bed, one bath layout.\n\nRentEngine found more than half of rental leads come in after hours.\n\nFor 30 days, free, we'll answer the calls on that listing that nobody can get to and put the tour on your calendar. Anything about screening or eligibility goes straight to your agents.\n\nWho picks up the calls on it after 6pm right now?\n\nBest,\nLuka"
+    },
+    {
+     "record_id": "1341ec38-6a2a-45fc-8696-8f50592984be",
+     "campaign_id": "4086413",
+     "campaign_name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status_before": "draft",
+     "status_after": "draft",
+     "send_vars": {
+      "listing_name": "822 North Winchester Avenue",
+      "_campaign": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "_expires_at": "2026-10-09"
+     },
+     "unfilled": [],
+     "text": "Campaign: sales/Leasing/L4/C-suite/11-250/slow-listing\n\nVariant A\nSubject: 822 North Winchester Avenue\n\nHi Mark,\n\nTwo units are listed at 822 North Winchester Avenue in Chicago right now, 2F and 2R.\n\nCarroll, the Atlanta apartment operator, booked 40% of its tours with an ai assistant that answered every call.\n\nFor 30 days, on the house, we'll set up one like it on your listings. Every call and inquiry gets answered right away and followed up until a tour is booked. You'd see every conversation it has, and anything it can't answer goes straight to your team.\n\nWant me to send a short video of it booking a tour?\n\nBest,\nLuka\n\nVariant B\nSubject: 822 North Winchester Avenue\n\nHi Mark,\n\nTwo units are listed at 822 North Winchester Avenue in Chicago right now, 2F and 2R.\n\nMore than half of rental inquiries come in after the office closes.\n\nWe're building case studies, so for 30 days we'll make sure every call and inquiry on your listings gets answered and the tour gets booked, nights and weekends included. Anything tricky goes to your team. It's free and we do the setup.\n\nWant to try it on that listing?\n\nBest,\nLuka"
+    }
+   ]
+  }
+ }
+}

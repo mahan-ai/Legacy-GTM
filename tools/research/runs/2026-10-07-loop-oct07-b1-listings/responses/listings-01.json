@@ -1,0 +1,92 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "0b498061-a595-4812-bcfb-f044c3c6280d",
+      "domain": "goebelrealty.com",
+      "name": "Goebel Realty",
+      "listing_model": "mixed",
+      "live_listings": 20,
+      "feed_url": "https://www.goebelrealty.com/apartments-homes-for-lease/properties-for-lease/",
+      "category": "no_days",
+      "listing": {
+        "name": "26 W Tennessee",
+        "address_full": "26 W Tennessee, Evansville, IN",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.goebelrealty.com/apartments-homes-for-lease/properties-for-lease/",
+        "still_live_on_feed": true,
+        "attribution": "Listed as 'Available' on Goebel Realty's own Properties for Lease feed page."
+      },
+      "evidence": "Goebel Realty's own feed (apartments-homes-for-lease/properties-for-lease) lists ~20 units marked Available, Coming Soon or Pending; 26 W Tennessee is one of the non-special Available listings with no date signal on the page itself. A *SPECIAL* listing at the same firm, 734 Bayard Park Drive, was checked on HotPads ('Listed Feb 6') which is well over 70 days from 2026-10-07, so it was excluded per the 70-day rule; its presence confirms the feed's oldest listings run past the cutoff, making an undated listing the safer pick.",
+      "unknowns": "No explicit days-on-market figure could be sourced for 26 W Tennessee specifically; its ZIP code is not shown on the feed page. The feed has no timestamps, so true listing age for any non-special unit is unverified."
+    },
+    {
+      "account_id": "255648ae-5ee9-4c64-a1d1-821fca1fa91b",
+      "domain": "dynastymgmt.com",
+      "name": "M&M Realty Network, LLC (dba Dynasty Property Management & Sales)",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.dynastymgmt.com/charlotte-homes-for-rent",
+      "category": "none",
+      "listing": null,
+      "evidence": "dynastymgmt.com (Charlotte, NC) operates a 'Homes For Rent' search page, but it is a client-side search widget: fetching the page returns only the static copy ('Find houses for rent by selecting from our list...') with no individual address, price or date data in the crawlable text, and no AppFolio/Buildium tenant subdomain (dynastymgmt, mmrealtynetwork, mmrealty) resolved.",
+      "unknowns": "Could not confirm whether any units are currently vacant; the widget may contain live listings that are simply not rendered in static HTML/text extraction."
+    },
+    {
+      "account_id": "0fa95634-6467-4576-a4cb-c0e5720641ff",
+      "domain": "nexuspropertymanagement.com",
+      "name": "Nexus Property Management",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "https://www.nexuspropertymanagement.com/massachusetts/worcester/vacancies",
+      "category": "none",
+      "listing": null,
+      "evidence": "Nexus Property Management is a multi-office franchise headquartered at 859 W Boylston St, Worcester, MA (matching the nexuspropertymanagement.com domain). Its Worcester 'Vacancies' page was fetched twice (standard and extended character limits) and returned only static instructional copy and customer reviews; no individual unit listings, addresses or dates appeared in the extracted text, indicating the actual inventory renders via JavaScript not captured by text fetch.",
+      "unknowns": "Could not verify how many units, if any, are currently vacant across Nexus's offices, or identify a single attributable live listing to name."
+    },
+    {
+      "account_id": "09c92ba3-53ed-4e66-8aa1-0b3d6d50b262",
+      "domain": "silversidemgmt.com",
+      "name": "Silverside Management",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.silversidemanagement.com/river-ridge",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1 Bed / 1 Bath apartment at River Ridge",
+        "address_full": "8059 McDermitt Drive, Davison, MI 48423",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.silversidemanagement.com/river-ridge",
+        "still_live_on_feed": true,
+        "attribution": "River Ridge's own property page on silversidemanagement.com (the firm's live site, redirected from silversidemgmt.com) lists current apartment styles, rent ranges and amenities under an 'Availability' tab."
+      },
+      "evidence": "Silverside Management manages ~55 apartment communities in Southeast Michigan (per its own homepage copy) and markets each through its own per-community page (e.g. River Ridge, The Marshall, Canterbury, Riverside Apartments) showing live rent ranges by unit type rather than per-unit days-on-market, consistent with the apartment-community model.",
+      "unknowns": "No per-unit days-on-market figures exist for this operator's model; could not confirm the exact count of currently-vacant units at River Ridge beyond the rent-range table shown."
+    },
+    {
+      "account_id": "0a770155-ceca-4cb0-b842-9d6b15d9e35d",
+      "domain": "sternmanagement.com",
+      "name": "Stern Property Management",
+      "listing_model": "per-address",
+      "live_listings": 29,
+      "feed_url": "https://sternmanagement.com/search",
+      "category": "no_days",
+      "listing": {
+        "name": "11155 Huston St #305",
+        "address_full": "11155 Huston St #305, North Hollywood, CA 91601",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://sternmanagement.com/unit/11155-huston-st-unit-305/69727ad11d55d06bd6c39f51",
+        "still_live_on_feed": true,
+        "attribution": "Listed on Stern Property Management's own /search feed and its own per-unit listing page (sternmanagement.com/unit/...), marked 'Available: Now'."
+      },
+      "evidence": "Stern Property Management (Los Angeles/Orange County) lists ~29 live addresses on its own sternmanagement.com/search page. 11155 Huston St #305 is one of those listings, confirmed live on Stern's own unit page. Zillow's rental page for this unit (zillow.com/homes/11155-Huston-St-305-North-Hollywood,-CA-91601_rb/) returned only a Zestimate/rent-estimate module with no 'Listed for rent' price-history row, so no days signal could be sourced; a sibling unit at the same address (#506) was already marked 'No longer available!' on Stern's own site.",
+      "unknowns": "No explicit days-on-market figure found for this listing via Zillow, MLS mirrors, Zumper or HotPads; the other 28 listings on Stern's feed were not individually checked for an older, still-dated listing within the budget."
+    }
+  ]
+}

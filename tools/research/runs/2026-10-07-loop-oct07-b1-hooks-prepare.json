@@ -1,0 +1,90 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-07-loop-oct07-b1-hooks-prepare",
+ "label": "loop-oct07-b1-hooks-prepare",
+ "started": "2026-10-07T19:04:26Z",
+ "ended": "2026-10-07T19:05:02Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "intake",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "2f27e9d7-b54b-47a0-a4bb-1cc79a489785",
+     "reason": "intake:no_city",
+     "detail": ""
+    },
+    {
+     "id": "4bd18a04-6cef-4868-9878-6474620af84f",
+     "reason": "intake:no_city",
+     "detail": ""
+    },
+    {
+     "id": "fdf65eca-6f5b-4035-bffe-ca5b104738ac",
+     "reason": "intake:no_city",
+     "detail": ""
+    },
+    {
+     "id": "739fb052-7c52-4461-94a8-8ba45b02cde5",
+     "reason": "intake:no_city",
+     "detail": ""
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "discover",
+   "arrived": 4,
+   "passed": 4,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "2f27e9d7-b54b-47a0-a4bb-1cc79a489785",
+     "reason": "discover:partial_shapes",
+     "detail": ""
+    },
+    {
+     "id": "4bd18a04-6cef-4868-9878-6474620af84f",
+     "reason": "discover:partial_shapes",
+     "detail": ""
+    },
+    {
+     "id": "739fb052-7c52-4461-94a8-8ba45b02cde5",
+     "reason": "discover:partial_shapes",
+     "detail": ""
+    }
+   ],
+   "seconds": 28.313
+  }
+ ],
+ "cost": {
+  "exa_searches": 10,
+  "exa_usd": 0.07,
+  "exa_usd_by_person": {
+   "2f27e9d7-b54b-47a0-a4bb-1cc79a489785": 0.021,
+   "4bd18a04-6cef-4868-9878-6474620af84f": 0.014,
+   "fdf65eca-6f5b-4035-bffe-ca5b104738ac": 0.021,
+   "739fb052-7c52-4461-94a8-8ba45b02cde5": 0.014
+  },
+  "exa_adapted": false,
+  "exa_usd_avg_per_person": 0.0175
+ },
+ "timings": {
+  "total_seconds": 28.313,
+  "by_stage": {
+   "intake": 0.0,
+   "discover": 28.313
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "by_status": {
+   "researched": 4
+  },
+  "dig_list": []
+ }
+}

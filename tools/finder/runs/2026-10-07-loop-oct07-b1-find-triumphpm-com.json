@@ -1,0 +1,290 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-07-loop-oct07-b1-find-triumphpm-com",
+ "label": "loop-oct07-b1-find-triumphpm-com",
+ "started": "2026-10-07T18:16:08Z",
+ "ended": "2026-10-07T18:17:07Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.524
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:triumphpm.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:triumphpm.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    },
+    {
+     "id": "pull:triumphpm.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 6.277
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:triumphpm.com",
+     "reason": "website:redirected",
+     "detail": "triumphpropertymanagement.com"
+    }
+   ],
+   "seconds": 41.124
+  },
+  {
+   "name": "extract",
+   "arrived": 12,
+   "passed": 12,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.002
+  },
+  {
+   "name": "label",
+   "arrived": 14,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "li:triumphpm.com:ACwAAAyb0UIB6f_gEA_yCo03mWyo9H4oWfz81gk",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:triumphpm.com:ashley-herbes",
+     "reason": "label:not_target",
+     "detail": "Property Manager"
+    },
+    {
+     "id": "web:triumphpm.com:noelle-delanty",
+     "reason": "label:title_noise",
+     "detail": "Executive Assistant"
+    },
+    {
+     "id": "web:triumphpm.com:corinne-sarmiento",
+     "reason": "label:not_target",
+     "detail": "Repairs Coordinator"
+    },
+    {
+     "id": "web:triumphpm.com:aaron-rodriguez",
+     "reason": "label:not_target",
+     "detail": "Vacancies Coordinator"
+    },
+    {
+     "id": "web:triumphpm.com:madison-modglin",
+     "reason": "label:not_target",
+     "detail": "Vacancies Coordinator"
+    },
+    {
+     "id": "web:triumphpm.com:vincent-gerold",
+     "reason": "label:not_target",
+     "detail": "Vacancies Coordinator"
+    },
+    {
+     "id": "web:triumphpm.com:edson-velazquez",
+     "reason": "label:not_target",
+     "detail": "Bookkeeper"
+    },
+    {
+     "id": "web:triumphpm.com:herlyn-dumaicos",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:triumphpm.com:karina-rojas",
+     "reason": "label:not_target",
+     "detail": "Accounting Director"
+    },
+    {
+     "id": "web:triumphpm.com:alexa-martinez",
+     "reason": "label:not_target",
+     "detail": "Receptionist"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:triumphpm.com:ACwAADF_p-cBBaqBl7Wa4NyU9Y5ZPS85hg6xr8k",
+     "reason": "label:company_mismatch",
+     "detail": "Triumph Property Management"
+    },
+    {
+     "id": "li:triumphpm.com:ACwAADF_p-cBBaqBl7Wa4NyU9Y5ZPS85hg6xr8k",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 6.653
+  },
+  {
+   "name": "merge",
+   "arrived": 3,
+   "passed": 3,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:triumphpm.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.028,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000669,
+  "total_usd": 0.0287,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0287,
+  "usd_per_person": 0.0096
+ },
+ "timings": {
+  "total_seconds": 55.58,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.524,
+   "linkedin": 6.277,
+   "website": 41.124,
+   "extract": 0.002,
+   "label": 6.653,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-07-loop-oct07-b1-find-triumphpm-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-07-loop-oct07-b1-find-triumphpm-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-07",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0287,
+   "by_kind": {
+    "persona_profile": 0.028,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0001
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000113,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "triumphpm.com",
+    "record_id": "08fd03fc-c926-4113-b53c-b8666ae2a407",
+    "identity": {
+     "attio_name": "Triumph Property Management - Las Vegas, NV",
+     "site_name": "Triumph Property Management",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/triumph-property-management",
+     "linkedin": "https://www.linkedin.com/company/triumph-property-management",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": ""
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://triumphpropertymanagement.com/"
+    ],
+    "people_found": 3,
+    "by_persona": {
+     "C-suite": 3
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3
+  },
+  "found_via_counts": {
+   "website": 2,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "triumphpm.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

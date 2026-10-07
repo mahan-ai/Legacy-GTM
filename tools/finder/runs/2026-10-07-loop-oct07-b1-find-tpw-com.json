@@ -1,0 +1,319 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-07-loop-oct07-b1-find-tpw-com",
+ "label": "loop-oct07-b1-find-tpw-com",
+ "started": "2026-10-07T18:16:08Z",
+ "ended": "2026-10-07T18:16:46Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:tpw.com",
+     "reason": "identity:name_fix",
+     "detail": "Evergreen Harvard -> TPW Management"
+    }
+   ],
+   "seconds": 0.209
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:tpw.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:tpw.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    },
+    {
+     "id": "pull:tpw.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 6.186
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 19.936
+  },
+  {
+   "name": "extract",
+   "arrived": 10,
+   "passed": 10,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "label",
+   "arrived": 14,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:tpw.com:ACwAAADe6woBELRkPSOsrs1ISXex3D4W8dub5B4",
+     "reason": "label:not_target",
+     "detail": "Real Estate Sales Agent"
+    },
+    {
+     "id": "web:tpw.com:jill-pelton",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:tpw.com:james-jrreichl",
+     "reason": "label:not_target",
+     "detail": "Portfolio Manager \u2013 Stratton Portfolio"
+    },
+    {
+     "id": "web:tpw.com:david-langsett",
+     "reason": "label:not_target",
+     "detail": "Portfolio Manager \u2013 Manchester Portfolio & Licensed Water System Operator (WSO)"
+    },
+    {
+     "id": "web:tpw.com:josh-sapp",
+     "reason": "label:not_target",
+     "detail": "Portfolio Manager \u2013 Okemo (Ludlow) Portfolio"
+    },
+    {
+     "id": "web:tpw.com:michael-white",
+     "reason": "label:not_target",
+     "detail": "Maintenance Manager \u2013 Okemo (Ludlow) Portfolio"
+    },
+    {
+     "id": "web:tpw.com:dan-mulroy",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:tpw.com:shelby-prior",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:tpw.com:dorothy-tully",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:tpw.com:ACwAAAIfl8gBmLCB1la59mSwqXoNzad_nlH95Uc",
+     "reason": "label:company_mismatch",
+     "detail": "TPW Management"
+    },
+    {
+     "id": "li:tpw.com:ACwAAAIfl8gBmLCB1la59mSwqXoNzad_nlH95Uc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:tpw.com:ACwAAEPpvZYB_D5YRSaUv7JF9SmgvV6I5DCUDrI",
+     "reason": "label:company_mismatch",
+     "detail": "TPW"
+    },
+    {
+     "id": "li:tpw.com:ACwAAEPpvZYB_D5YRSaUv7JF9SmgvV6I5DCUDrI",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 10.528
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 3,
+   "stopped": [
+    {
+     "id": "web:tpw.com:paul-carroccio",
+     "reason": "merge:duplicate",
+     "detail": "li:tpw.com:ACwAAAIfl8gBmLCB1la59mSwqXoNzad_nlH95Uc"
+    },
+    {
+     "id": "web:tpw.com:marek-kovac",
+     "reason": "merge:duplicate",
+     "detail": "li:tpw.com:ACwAAAHhm9sBZ9UT7ocagJK5vCUstwVkp8wbgeI"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:tpw.com:ACwAAAIfl8gBmLCB1la59mSwqXoNzad_nlH95Uc",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAIfl8gBmLCB1la59mSwqXoNzad_nlH95Uc -> https://www.linkedin.com/in/paul-t-carroccio-5b37811a"
+    },
+    {
+     "id": "li:tpw.com:ACwAAAHhm9sBZ9UT7ocagJK5vCUstwVkp8wbgeI",
+     "reason": "merge:linkedin_from_bank",
+     "detail": "https://www.linkedin.com/in/ACwAAAHhm9sBZ9UT7ocagJK5vCUstwVkp8wbgeI -> https://www.linkedin.com/in/marekkovac"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:tpw.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.036,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000511,
+  "total_usd": 0.0365,
+  "accounts_searched": 1,
+  "people": 3,
+  "usd_per_account": 0.0365,
+  "usd_per_person": 0.0122
+ },
+ "timings": {
+  "total_seconds": 36.86,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.209,
+   "linkedin": 6.186,
+   "website": 19.936,
+   "extract": 0.001,
+   "label": 10.528,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-07-loop-oct07-b1-find-tpw-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-07-loop-oct07-b1-find-tpw-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-07",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0365,
+   "by_kind": {
+    "persona_profile": 0.036,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 6,
+    "distinct_rows": 6,
+    "batches": 1,
+    "answered": 6,
+    "retried": 0,
+    "usd": 0.000174,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "tpw.com",
+    "record_id": "06c17cd1-9682-4f66-b482-7347cf944977",
+    "identity": {
+     "attio_name": "Evergreen Harvard",
+     "site_name": "TPW Management",
+     "name_source": "og_site_name",
+     "name_action": "write",
+     "attio_linkedin": "https://www.linkedin.com/company/2591397",
+     "linkedin": "https://www.linkedin.com/company/2591397",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'tpw'; the site's og_site_name does"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 4
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://tpw.com/meet-the-team"
+    ],
+    "people_found": 3,
+    "by_persona": {
+     "C-suite": 3
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "write": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [
+    {
+     "domain": "tpw.com",
+     "old": "Evergreen Harvard",
+     "new": "TPW Management",
+     "source": "og_site_name"
+    }
+   ],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 3
+  },
+  "found_via_counts": {
+   "linkedin": 1,
+   "linkedin, website": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "tpw.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}
