@@ -20,9 +20,10 @@ that is exactly how the first one happened: nothing was ever subscribed to
    `06-instantly-dispatch.md` still says 21 days in two places; that is
    stale — `COOLDOWN_DAYS` is aliased straight off `account_state.py` (14)
    so the two modules can never disagree.
-2. **Engagement.** A positive signal — `lead_interested`,
-   `lead_meeting_booked`, or a `reply_received` whose payload carries a
-   positive sentiment — freezes the account at
+2. **Engagement.** `lead_interested`, `lead_meeting_booked`, and every
+   `reply_received` that is not an auto-reply (Luka, 2026-10-07; Jev
+   decides which replies are auto-replies, see `REPLY_CLASSIFIER`) freeze
+   the account at
    `sweep_state = "Engaged"` (never `next_sweep`; a human decides when this
    resumes, not a timer), puts one idempotent Attio task on the person, and
    DMs Luka on Slack or, failing that, records a durable follow-up. One
@@ -397,17 +398,21 @@ def notify_slack(text: str) -> bool:
 
 
 def slack_dm_text(person: dict, company_id: str | None, event: str, enrollment: dict | None,
-                  reply_text: str = "") -> str:
+                  reply_text: str = "", reply_class: dict | None = None) -> str:
     """Plain sentence, no links — person name, company, event, campaign
-    name, and the reply's own words when there are any (links inside them
-    replaced, so the DM stays link-free). The Attio task is the durable
-    artefact; this DM is only the notification."""
+    name, Jev's reading of a reply when there is one, and the reply's own
+    words when there are any (links inside them replaced, so the DM stays
+    link-free). The Attio task is the durable artefact; this DM is only the
+    notification."""
     name = Attio.value(person, "name") or "Someone"
     campaign = Attio.value(enrollment, "campaign_name") if enrollment else None
     event_text = event.replace("_", " ")
     campaign_part = f" on {campaign}" if campaign else ""
     company_part = f" (company {company_id})" if company_id else " (no company on file)"
     text = f"{name} just {event_text}{campaign_part}{company_part} — check Attio and reply."
+    label = _reply_label(reply_class)
+    if label:
+        text += f" {label}."
     if reply_text:
         text += f' They wrote: "{_reply_snippet(reply_text)}"'
     return text
@@ -767,12 +772,14 @@ def _campaign_completed(sink: EventSink, enrollment: dict | None, company_id: st
 
 
 def _engage(sink: EventSink, person: dict, company_id: str | None,
-            enrollment: dict | None, event: str, payload: dict) -> dict:
+            enrollment: dict | None, event: str, payload: dict, *,
+            reply_class: dict | None = None) -> dict:
     """Shared by every branch, on either provider, where a human is now
-    engaged: `lead_interested`, `lead_meeting_booked` and a positive
-    `reply_received` (Instantly's own events, and Smartlead's normalised
-    into the same names). One shared helper so the three things a
-    positive reply always does cannot drift between events or providers:
+    engaged: `lead_interested`, `lead_meeting_booked` and every
+    `reply_received` that is not an auto-reply (Instantly's own events, and
+    Smartlead's normalised into the same names). One shared helper so the
+    three things an engagement always does cannot drift between events or
+    providers:
 
       1. freeze the company at Engaged — never `next_sweep`, a human
          decides when this resumes, not a timer;
@@ -786,6 +793,10 @@ def _engage(sink: EventSink, person: dict, company_id: str | None,
     otherwise off-limits) must not un-block it. The Attio task and Slack DM
     still fire either way — a human should see the reply — only the
     company's `sweep_state` write is skipped.
+
+    `reply_class` is the reply's one Jev answer, already asked by
+    `apply_event` (never asked again here); the task and the DM carry it as
+    a label, e.g. `Jev: interested (0.87)`, so Luka sees why it pinged.
     """
     result: dict = {"company_id": company_id}
     already_blocked = company_id is not None and sink.company_sweep_state(company_id) == "Blocked"
@@ -798,13 +809,16 @@ def _engage(sink: EventSink, person: dict, company_id: str | None,
     name = Attio.value(person, "name") or pid
     reply_text = _reply_text(payload) if event == "reply_received" else ""
     content = f"{event}: {name} — review and reply"
+    label = _reply_label(reply_class)
+    if label:
+        content += f"\n{label}"
     if reply_text:
         content += f'\n\nThey wrote: "{_reply_snippet(reply_text)}"'
     task_id = sink.create_task(pid, content)
     result["task_id"] = task_id
     result["task_skipped_duplicate"] = task_id is None and sink.last_task_skip == "duplicate"
 
-    text = slack_dm_text(person, company_id, event, enrollment, reply_text)
+    text = slack_dm_text(person, company_id, event, enrollment, reply_text, reply_class)
     sent = notify_slack(text)
     result["slack_sent"] = sent
     if not sent:
@@ -867,16 +881,43 @@ def _reply_sentiment(payload: dict, interest: str | None = None) -> str | None:
 # real reply reached Luka nowhere. Now any reply that is not an auto-reply
 # gets the Attio task and the Slack DM, with the reply text. Auto-replies
 # (out of office, left the company, closed inbox, blocked, delivery notices)
-# stay quiet. A reply whose payload carries no text at all counts as human:
-# a missed reply costs more than one extra ping.
+# stay quiet.
+#
+# Jev decides which replies are auto-replies (Luka, 2026-10-07), replacing
+# the keyword regex 3da92cc shipped: a regex had to learn every new phrasing
+# by hand, a classifier reads the reply. Auto-reply = Smartlead's own
+# category says so (`AUTO_REPLY_CATEGORIES`), or Jev answers one of
+# `AUTO_REPLY_TYPES` with at least `JEV_MIN_CONFIDENCE`. Everything else is
+# human: no classifier installed, no answer, no reply text, a low-confidence
+# answer. Fail open — a missed reply costs more than one extra ping.
 AUTO_REPLY_CATEGORIES = frozenset({"out of office", "sender originated bounce"})
-_AUTO_REPLY = re.compile(
-    r"out of (the )?office|on vacation|on holiday|annual leave|automatic reply|"
-    r"auto-?reply|no longer (with|employed|at|working)|left the company|"
-    r"will be (closed|deactivated)|(mailbox|inbox|address) (is )?(no longer|not) "
-    r"(monitored|active|in use)|message blocked|has been blocked|"
-    r"delivery (status notification|has failed|failure)|undeliverable|"
-    r"returning to the office|limited access to (my )?email", re.IGNORECASE)
+AUTO_REPLY_TYPES = frozenset({"out_of_office", "left_company", "bounce_or_block"})
+# Jev's positive and negative readings also write the reply's sentiment,
+# with the exact values `_INTEREST` already writes for the provider's own
+# lead_interested / lead_not_interested — never a new Attio option. An
+# `unsubscribe` reading is negative, never `do_not_contact`: blocking a
+# human stays Smartlead's own LEAD_UNSUBSCRIBED event.
+POSITIVE_REPLY_TYPES = frozenset({"interested", "meeting_request"})
+NEGATIVE_REPLY_TYPES = frozenset({"not_interested", "unsubscribe"})
+# Independent tests found Jev's confident answers right 90-100% of the time
+# and the middle a coin flip (context/research/jev-typesafe-2026-10-05.md).
+# Below this a reading is shown to Luka but never acted on. Not yet
+# calibrated on our own replies.
+JEV_MIN_CONFIDENCE = 0.6
+# A model reading never overwrites a decision a human or the provider
+# already made: a booked meeting, an unsubscribe, a do-not-contact.
+JEV_KEEPS_STATUS = frozenset({"Meeting booked", "Unsubscribed", "Do Not Contact"})
+
+# Installed by the Lambda exactly like `SLACK_NOTIFIER` above:
+# `(text: str) -> dict | None`, in practice `jev.classify_reply`, returning
+# `{"type", "confidence", "probabilities", "model"}`. `None` here (the
+# default, and the state of every caller with no TYPESAFE_API_KEY) means
+# "not installed": every reply reads human, never a crash. A hook rather
+# than an import of `jev.py` for the same reason `SUPPRESSION_PUSHER` is
+# one: `apply_event` holds no credential, and a test swaps in a fake
+# without touching the network.
+REPLY_CLASSIFIER = None
+
 _TAGS = re.compile(r"<[^>]+>")
 _URLS = re.compile(r"https?://\S+")
 REPLY_SNIPPET_CHARS = 400
@@ -897,23 +938,86 @@ def _reply_text(payload: dict) -> str:
     return ""
 
 
-def _is_auto_reply(payload: dict, interest: str | None = None) -> bool:
+def classify_reply(payload: dict) -> dict | None:
+    """The reply's one Jev answer, or None: no classifier installed, no
+    reply text, a classifier that raised, or an answer without a `type`.
+    `apply_event` calls this exactly once per reply and hands the result to
+    everything that needs it, so a reply never costs two calls. The text is
+    never logged here."""
+    if REPLY_CLASSIFIER is None:
+        return None
+    text = _reply_text(payload)
+    if not text:
+        return None
+    try:
+        answer = REPLY_CLASSIFIER(text)
+    except Exception:
+        return None
+    if not isinstance(answer, dict) or not isinstance(answer.get("type"), str):
+        return None
+    return answer
+
+
+def _jev_says(reply_class: dict | None, types: frozenset) -> bool:
+    """True only for a confident Jev answer in `types`; a missing answer
+    or a confidence under `JEV_MIN_CONFIDENCE` is never acted on."""
+    if not reply_class or reply_class.get("type") not in types:
+        return False
+    confidence = reply_class.get("confidence")
+    return (isinstance(confidence, (int, float)) and not isinstance(confidence, bool)
+            and confidence >= JEV_MIN_CONFIDENCE)
+
+
+def _reply_label(reply_class: dict | None) -> str:
+    """`Jev: interested (0.87)` for the task and the DM, '' with no answer."""
+    if not reply_class:
+        return ""
+    confidence = reply_class.get("confidence")
+    shown = f" ({confidence:.2f})" if isinstance(confidence, (int, float)) else ""
+    return f"Jev: {reply_class.get('type')}{shown}"
+
+
+def _is_auto_reply(payload: dict, interest: str | None = None,
+                   reply_class: dict | None = None) -> bool:
     category = str(interest or _dig(payload, "lead_category", "category") or "").strip().lower()
     if category in AUTO_REPLY_CATEGORIES:
         return True
-    return bool(_AUTO_REPLY.search(_reply_text(payload)))
+    return _jev_says(reply_class, AUTO_REPLY_TYPES)
 
 
-def _is_engagement(event: str, payload: dict, interest: str | None = None) -> bool:
+# Luka, 2026-10-07: "i dont want any negative alerts. only postive please,
+# the ones i need to get back to." A reply alerts (task + DM + company
+# frozen at Engaged) only when it is positive: the provider's own positive
+# sentiment, or Jev putting at least half its probability on
+# interested/meeting_request. Negative, auto and every other reply is
+# recorded on the person and the enrollment and stays quiet. Fail open only
+# when Jev gave no answer at all (down, no key, no text): an unread reply
+# may be the one he needs, so it pings.
+POSITIVE_ALERT_PROBABILITY = 0.5
+
+
+def _jev_positive(reply_class: dict | None) -> bool:
+    probabilities = reply_class.get("probabilities") if reply_class else None
+    if isinstance(probabilities, dict) and probabilities:
+        mass = sum(float(probabilities.get(k) or 0) for k in POSITIVE_REPLY_TYPES)
+        return mass >= POSITIVE_ALERT_PROBABILITY
+    return _jev_says(reply_class, POSITIVE_REPLY_TYPES)
+
+
+def _is_engagement(event: str, payload: dict, interest: str | None = None,
+                   reply_class: dict | None = None) -> bool:
     """True for the events that mean a human is now engaged: the two
-    positive lead events, and every reply that is not an auto-reply.
-    `interest` is only consulted through `_reply_sentiment` and
-    `_is_auto_reply`."""
+    positive lead events, and a positive reply (`_jev_positive`, or the
+    provider's own sentiment). A reply Jev could not read at all also
+    counts, unless the provider itself called it an auto-reply."""
     if event in ("lead_interested", "lead_meeting_booked"):
         return True
     if event == "reply_received":
-        return (_reply_sentiment(payload, interest) is not None
-                or not _is_auto_reply(payload, interest))
+        if _reply_sentiment(payload, interest) is not None:
+            return True
+        if reply_class is None:
+            return not _is_auto_reply(payload, interest, None)
+        return _jev_positive(reply_class)
     return False
 
 
@@ -942,7 +1046,14 @@ def apply_event(sink: EventSink, stage, rid: str, *, name: str,
     would either fail the write outright or mint a near-duplicate option
     nothing can ever un-create. The actual Attio
     `interest_status`/`outcome`/`contact_status` values still come from
-    `_INTEREST[name]` below, exactly as they did before `interest` existed.
+    `_INTEREST[name]` below, exactly as they did before `interest` existed;
+    a `reply_received` Jev reads as positive or negative reuses the same
+    `_INTEREST` rows, so Jev never mints an option either.
+
+    A `reply_received` is classified once here (`classify_reply`) and that
+    one answer drives the auto-reply check, the sentiment write and the
+    engagement label; it rides back in the result as `reply_class` for the
+    run report (None when nothing answered).
 
     `event_id` is recorded in the result as `provider_event_id` and is never
     written to Attio — it is the ledger's row id upstream of this call, not
@@ -971,6 +1082,7 @@ def apply_event(sink: EventSink, stage, rid: str, *, name: str,
     person_values: dict = {}
     enroll_values: dict = {}
     extra: dict = {}
+    reply_class: dict | None = None
 
     if event == "email_sent":
         person_values["last_contacted"] = _today()
@@ -995,6 +1107,8 @@ def apply_event(sink: EventSink, stage, rid: str, *, name: str,
         if enrollment:
             enroll_values["replied_date"] = _today()
             enroll_values["replies"] = sink._bump(enrollment, "replies")
+        reply_class = classify_reply(payload)
+        extra["reply_class"] = reply_class
         sentiment = _reply_sentiment(payload, interest)
         if sentiment:
             # A positive reply is an engagement, not just a reply.
@@ -1003,14 +1117,27 @@ def apply_event(sink: EventSink, stage, rid: str, *, name: str,
                                         else "Replied - positive")
             person_values["contact_status"] = ("Meeting booked" if sentiment == "Meeting booked"
                                                else "Replied - positive")
-        elif (_is_auto_reply(payload, interest)
-              and Attio.value(person, "contact_status") in (None, "Not contacted", "In sequence")):
-            # An auto-reply is not a reply from the person. A human reply with
-            # no sentiment yet writes no status: contact_status has no neutral
-            # "replied" option, and "Contacted - no reply" was simply wrong
-            # (Clint Thomas, 2026-10-06). Smartlead's category update, when it
-            # comes, sets positive or negative.
-            person_values["contact_status"] = "Contacted - no reply"
+        elif _is_auto_reply(payload, interest, reply_class):
+            # An auto-reply is not a reply from the person.
+            if Attio.value(person, "contact_status") in (None, "Not contacted", "In sequence"):
+                person_values["contact_status"] = "Contacted - no reply"
+        elif (_jev_says(reply_class, POSITIVE_REPLY_TYPES | NEGATIVE_REPLY_TYPES)
+              and Attio.value(person, "contact_status") not in JEV_KEEPS_STATUS
+              and (enrollment is None
+                   or Attio.value(enrollment, "outcome") not in JEV_KEEPS_STATUS)):
+            # Jev read a sentiment Smartlead left uncategorised. The same
+            # three values the provider's own lead_interested /
+            # lead_not_interested write; never do_not_contact.
+            row = ("lead_interested" if reply_class["type"] in POSITIVE_REPLY_TYPES
+                   else "lead_not_interested")
+            mapped_interest, outcome, status = _INTEREST[row]
+            person_values["contact_status"] = status
+            enroll_values["interest_status"] = mapped_interest
+            enroll_values["outcome"] = outcome
+        # Any other human reply writes no status: contact_status has no
+        # neutral "replied" option, and "Contacted - no reply" was simply
+        # wrong (Clint Thomas, 2026-10-06). Smartlead's category update,
+        # when it comes, sets positive or negative.
 
     elif event == "lead_unsubscribed":
         # The one event that blocks the human rather than a channel.
@@ -1056,8 +1183,9 @@ def apply_event(sink: EventSink, stage, rid: str, *, name: str,
         if not closed["company_id"]:
             stage.flag(rid, "events:no_company", detail=f"{event}: no company reference")
 
-    if _is_engagement(event, payload, interest):
-        engage = _engage(sink, person, company_id, enrollment, event, payload)
+    if _is_engagement(event, payload, interest, reply_class):
+        engage = _engage(sink, person, company_id, enrollment, event, payload,
+                         reply_class=reply_class)
         extra["engage"] = engage
         if engage.get("task_skipped_duplicate"):
             stage.flag(rid, "events:task_not_created", detail="duplicate open task")
@@ -1656,7 +1784,7 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
     `report=True`, persists the run's ledger to
     `tools/ingest/runs/<today>-<label>.json`.
     """
-    global SLACK_NOTIFIER
+    global SLACK_NOTIFIER, REPLY_CLASSIFIER
     failures: list[str] = []
 
     person_a = {"id": {"record_id": "person-a"}, "values": {
@@ -2038,28 +2166,49 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
         return [r for r in fake.requests if r[0] == "POST" and r[1] == "/tasks"]
 
     # An auto-reply (out of office) is not the person replying: no task, no
-    # company freeze, and the person reads "Contacted - no reply".
+    # company freeze, and the person reads "Contacted - no reply". Jev
+    # decides which replies are auto-replies (Luka, 2026-10-07); a fake
+    # classifier stands in for it here and in the reply-triage block below.
+    jev_answers: dict[str, object] = {}
+    jev_calls: list[str] = []
+
+    def fake_jev(text):
+        jev_calls.append(text)
+        answer = jev_answers.get(text)
+        if isinstance(answer, Exception):
+            raise answer
+        return answer
+
+    def jev_answer(kind: str, confidence: float) -> dict:
+        return {"type": kind, "confidence": confidence,
+                "probabilities": {kind: confidence}, "model": "jev-1.13.0"}
+
+    ooo_text = "I am out of the office until Monday October 12."
+    jev_answers[ooo_text] = jev_answer("out_of_office", 0.97)
     company_merges_before_auto = company_merge_count()
     tasks_before_auto = len(task_posts())
-    r_auto = run("instantly", {"id": "evt-8a", "event_type": "reply_received", "lead_email": "a@x.com",
-                               "reply_body": "I am out of the office until Monday October 12."})
+    prior_classifier = REPLY_CLASSIFIER
+    REPLY_CLASSIFIER = fake_jev
+    try:
+        r_auto = run("instantly", {"id": "evt-8a", "event_type": "reply_received",
+                                   "lead_email": "a@x.com", "reply_body": ooo_text})
+    finally:
+        REPLY_CLASSIFIER = prior_classifier
     _check("an out-of-office reply_received merges zero companies",
            company_merge_count() == company_merges_before_auto, failures)
     _check("an out-of-office reply_received creates zero tasks",
            len(task_posts()) == tasks_before_auto, failures)
     _check("an out-of-office reply never engages",
            "engage" not in r_auto, failures)
-    for auto_text in ("Please be advised that this individual is no longer employed by TAM Residential.",
-                      "As of August 12th 2026, I am no longer with PMC Property Group.",
-                      "Message blocked Your message to twelsh@x.com has been blocked.",
-                      "Please note that this email address will be closed permanently."):
-        _check(f"auto-reply detected: {auto_text[:40]}",
-               _is_auto_reply({"reply_body": auto_text}), failures)
-    _check("Smartlead category Out Of Office is an auto-reply",
+    _check("an out-of-office reply reads 'Contacted - no reply'",
+           r_auto["person_values"].get("contact_status") == "Contacted - no reply", failures)
+    _check("Smartlead category Out Of Office is an auto-reply, with or without Jev",
            _is_auto_reply({}, "Out Of Office"), failures)
 
     # Every other reply engages (Luka, 2026-10-07), with or without a
     # sentiment and with or without text: one task, the company frozen.
+    # No classifier is installed for these two, so they read human (fail
+    # open), whatever the text says.
     company_merges_before_plain_reply = company_merge_count()
     tasks_before_plain_reply = len(task_posts())
     r_plain = run("instantly", {"id": "evt-8", "event_type": "reply_received", "lead_email": "a@x.com"})
@@ -2140,6 +2289,171 @@ def selftest(*, report: bool = False, label: str = "wp6b-events-fixture") -> lis
            "events:slack_unreachable" in flags_by_id.get("evt-9", []), failures)
     _check("a follow_up was recorded for the unreachable Slack DM",
            len(follow_ups) > 0, failures)
+
+    # ---- reply triage: Jev decides auto-reply vs human (Luka, 2026-10-07) ----
+    # Its own fake Attio and ledger, a fake classifier (`fake_jev`, above)
+    # and a capturing Slack notifier; both module globals restored after.
+    print("reply triage (Jev, fake classifier)")
+    person_j = {"id": {"record_id": "person-j"}, "values": {
+        "email_addresses": [{"email_address": "j@x.com"}],
+        "name": [{"full_name": "Jo Kim"}],
+        "company": [{"target_record_id": "co-j"}],
+    }}
+    person_booked = {"id": {"record_id": "person-booked"}, "values": {
+        "email_addresses": [{"email_address": "booked@x.com"}],
+        "name": [{"full_name": "Bea Park"}],
+        "contact_status": [{"option": {"title": "Meeting booked"}}],
+    }}
+    enr_j = {"id": {"record_id": "enr-j"}, "values": {
+        "outcome": [{"option": {"title": "Active"}}],
+        "company": [{"target_record_id": "co-j"}],
+        "campaign_name": [{"value": "sales/Ops/L3/Head/11-250/owner-report"}],
+    }}
+    jev_fake = _FakeEventsAttio(dry_run=False, people=[person_j, person_booked],
+                                enrollments_by_person={"person-j": [enr_j], "person-booked": []})
+    jev_led = Ledger("ingest", vocabulary=EVENT_REASONS, flag_vocabulary=EVENT_FLAGS)
+    jev_dms: list[str] = []
+    calls_per_event: dict[str, int] = {}
+
+    def jev_tasks() -> list:
+        return [r for r in jev_fake.requests if r[0] == "POST" and r[1] == "/tasks"]
+
+    def jev_company_merges() -> int:
+        return len([m for m in jev_fake.merged if m[0] == "companies"])
+
+    def jev_run(rid: str, text: str, answer, *, email: str = "j@x.com", **extra_fields) -> dict:
+        """One reply through `handle`; returns the result plus what it
+        caused: classifier calls, tasks posted, company merges, DMs sent."""
+        if text:
+            jev_answers[text] = answer
+        before = (len(jev_calls), len(jev_tasks()), jev_company_merges(), len(jev_dms))
+        payload = {"id": rid, "event_type": "reply_received", "lead_email": email, **extra_fields}
+        if text:
+            payload["reply_body"] = text
+        r = handle("instantly", payload, jev_fake, ledger=jev_led)
+        calls_per_event[rid] = len(jev_calls) - before[0]
+        r["_tasks"] = jev_tasks()[before[1]:]
+        r["_company_merges"] = jev_company_merges() - before[2]
+        r["_dms"] = jev_dms[before[3]:]
+        return r
+
+    prior_classifier, prior_notifier = REPLY_CLASSIFIER, SLACK_NOTIFIER
+    REPLY_CLASSIFIER = fake_jev
+    SLACK_NOTIFIER = lambda text: jev_dms.append(text) is None
+    try:
+        # Each auto type, confidently: quiet, and "Contacted - no reply".
+        # The texts are real auto-replies from the 2026-10 sends.
+        for kind, text in (
+                ("out_of_office", "Thank you for your email. I am on annual leave until October 14."),
+                ("left_company", "Please be advised that this individual is no longer employed "
+                                 "by TAM Residential."),
+                ("bounce_or_block", "Message blocked Your message to twelsh@x.com has been blocked.")):
+            r = jev_run(f"jev-auto-{kind}", text, jev_answer(kind, 0.9))
+            _check(f"{kind} (0.90): no engagement, no task, no DM, no company merge",
+                   "engage" not in r and not r["_tasks"] and not r["_dms"]
+                   and r["_company_merges"] == 0, failures)
+            _check(f"{kind} (0.90): the person reads 'Contacted - no reply'",
+                   r["person_values"].get("contact_status") == "Contacted - no reply", failures)
+            _check(f"{kind} (0.90): the classification rides in the result",
+                   (r.get("reply_class") or {}).get("type") == kind, failures)
+
+        # Only positive replies alert (Luka, 2026-10-07). A low-confidence
+        # auto reading is not acted on for status, and with no positive
+        # probability it stays quiet too.
+        r_low = jev_run("jev-auto-low", "Back Monday, will reply then.", jev_answer("out_of_office", 0.41))
+        _check("out_of_office at 0.41 (no positive probability) does not alert",
+               "engage" not in r_low and not r_low["_tasks"] and not r_low["_dms"], failures)
+        _check("a low-confidence reading writes no contact_status",
+               "contact_status" not in r_low["person_values"], failures)
+
+        # No answer, or a classifier that raises: human.
+        r_none = jev_run("jev-none", "Who is this?", None)
+        _check("classifier returned None: treated as human, engages with one task",
+               "engage" in r_none and len(r_none["_tasks"]) == 1, failures)
+        _check("no answer: reply_class None in the result, no Jev label in the DM",
+               r_none.get("reply_class") is None and bool(r_none["_dms"])
+               and "Jev:" not in r_none["_dms"][0], failures)
+        r_raise = jev_run("jev-raise", "Call me later.", RuntimeError("jev down"))
+        _check("a classifier that raises is treated as human (engages), never a crash",
+               r_raise.get("ok") is True and "engage" in r_raise
+               and r_raise.get("reply_class") is None, failures)
+
+        # Positive readings write the provider's own lead_interested values.
+        for rid, kind, confidence, text in (
+                ("jev-pos-interested", "interested", 0.87,
+                 "You may be first I respond in years ... try back next week."),
+                ("jev-pos-meeting", "meeting_request", 0.8, "Does Thursday at 2pm work for a call?")):
+            r = jev_run(rid, text, jev_answer(kind, confidence))
+            _check(f"{kind} ({confidence:.2f}): contact_status 'Replied - positive'",
+                   r["person_values"].get("contact_status") == "Replied - positive", failures)
+            _check(f"{kind} ({confidence:.2f}): enrollment Interested / Replied - positive",
+                   r["enrollment_values"].get("interest_status") == "Interested"
+                   and r["enrollment_values"].get("outcome") == "Replied - positive", failures)
+            _check(f"{kind} ({confidence:.2f}): engages, company frozen, one task",
+                   "engage" in r and r["_company_merges"] == 1 and len(r["_tasks"]) == 1, failures)
+            label = f"Jev: {kind} ({confidence:.2f})"
+            _check(f"{kind}: the DM carries the label '{label}'",
+                   bool(r["_dms"]) and label in r["_dms"][0], failures)
+            _check(f"{kind}: the Attio task carries the label too",
+                   bool(r["_tasks"]) and label in r["_tasks"][0][2]["data"]["content"], failures)
+
+        # Negative readings write lead_not_interested's values, never
+        # do_not_contact, and the reply still reaches Luka (it is human).
+        for rid, kind, text in (("jev-neg-not", "not_interested", "Not relevant for us, thanks."),
+                                ("jev-neg-unsub", "unsubscribe", "Please remove me from your list.")):
+            r = jev_run(rid, text, jev_answer(kind, 0.9))
+            _check(f"{kind} (0.90): contact_status 'Replied - negative'",
+                   r["person_values"].get("contact_status") == "Replied - negative", failures)
+            _check(f"{kind} (0.90): enrollment Not interested / Replied - negative",
+                   r["enrollment_values"].get("interest_status") == "Not interested"
+                   and r["enrollment_values"].get("outcome") == "Replied - negative", failures)
+            _check(f"{kind} (0.90): never sets do_not_contact",
+                   "do_not_contact" not in r["person_values"], failures)
+            _check(f"{kind} (0.90): no alert, no task, company untouched (Luka: only positive alerts)",
+                   "engage" not in r and not r["_tasks"] and not r["_dms"]
+                   and r["_company_merges"] == 0, failures)
+
+        r_low_pos = jev_run("jev-pos-low", "Maybe, send more info?", jev_answer("interested", 0.5))
+        _check("interested at 0.50 writes no sentiment, still engages",
+               "contact_status" not in r_low_pos["person_values"]
+               and "interest_status" not in r_low_pos["enrollment_values"]
+               and "engage" in r_low_pos, failures)
+        r_other = jev_run("jev-other", "Who gave you my email?", jev_answer("other_human", 0.9))
+        _check("other_human writes no contact_status and does not alert",
+               "contact_status" not in r_other["person_values"] and "engage" not in r_other, failures)
+        r_none2 = jev_run("jev-none-2", "Can you tell me more about pricing?", None)
+        _check("no Jev answer at all (down, no key): fail open, alerts",
+               "engage" in r_none2 and len(r_none2["_tasks"]) == 1, failures)
+
+        r_booked = jev_run("jev-booked", "Sounds great, see you then.", jev_answer("interested", 0.95),
+                           email="booked@x.com")
+        _check("a reading never overwrites 'Meeting booked' (JEV_KEEPS_STATUS)",
+               "contact_status" not in r_booked["person_values"], failures)
+
+        r_provider = jev_run("jev-provider-wins", "Interested, but out until Monday.",
+                             jev_answer("out_of_office", 0.9), interest_status="Interested")
+        _check("the provider's own positive sentiment wins over an auto reading",
+               r_provider["person_values"].get("contact_status") == "Replied - positive"
+               and "engage" in r_provider, failures)
+
+        r_empty = jev_run("jev-empty", "", None)
+        _check("a reply with no text: no classifier call, treated as human",
+               calls_per_event["jev-empty"] == 0 and "engage" in r_empty, failures)
+
+        # The reply is classified ONCE per event, never again by _engage.
+        texted = {rid: n for rid, n in calls_per_event.items() if rid != "jev-empty"}
+        _check(f"exactly one classifier call per reply ({len(texted)} replies)",
+               bool(texted) and all(n == 1 for n in texted.values()), failures)
+
+        REPLY_CLASSIFIER = None
+        r_unset = jev_run("jev-unset", "I am out of the office until Monday.", None)
+        _check("no classifier installed: an out-of-office text reads human (fail open)",
+               "engage" in r_unset and r_unset.get("reply_class") is None, failures)
+    finally:
+        REPLY_CLASSIFIER, SLACK_NOTIFIER = prior_classifier, prior_notifier
+    _check("module globals restored after the reply-triage block",
+           REPLY_CLASSIFIER is prior_classifier and SLACK_NOTIFIER is prior_notifier, failures)
+    _check("the reply-triage ledger balances", jev_led.balanced(), failures)
 
     # ---- a retired source at the Lambda's gate: /webhook/heyreach passes the
     # signature gate (not a verified source) and so answers 200 with

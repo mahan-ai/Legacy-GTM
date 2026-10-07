@@ -134,6 +134,7 @@ Deploy: `./tools/ingest/deploy/deploy.sh` (idempotent; plain zip, no Docker).
 | `cutover.py` | — | The WP15 go checklist as a real, read-only tool. Live-evaluated items, channel-tagged (`'email'`, `'linkedin'` or `'both'`): the ten original email/both items plus two LinkedIn items (planner LinkedIn block, LinkedIn go), no `--apply` anywhere. `--channel email\|linkedin\|all` (default `all`) filters which rows run; `report['go_by_channel']` reports `{'email': ..., 'linkedin': ...}` separately. The routing row's go condition is the Live email rows (`judge_routing`); zero Live rows blocks the email go on Luka. `--strict` (exit 1 while go is false), `--min-mailboxes`, `--webhook-id`, `--label`, `--selftest` |
 | `enrollment_repair.py` | — | Closes false `Active` state a failed push leaves behind. `--cohort PATH`, `--failed-run PATH`, `--since`, `--apply` (nothing in the codebase calls this for it; standing instruction is dry only), `--selftest` |
 | `events.py` | — | Webhook event ingress; Instantly and Smartlead POST here. LinkedIn activity reaches Attio through the engine's own mirror, never here. `--report`, `--replay FILE`, `--label`, `--selftest` |
+| `jev.py` | — | Reply triage: `classify_reply(text)` asks Jev (TypeSafe AI, `POST https://api.typesafe.ai/v1/systemone`) one choice question, `reply_type`, over a reply's text. Returns `{type, confidence, probabilities, model}` or None on any failure, never raises, never logs the key or the text. Installed as `events.REPLY_CLASSIFIER` by the Lambda. `--selftest` (fake opener), `--classify TEXT` (one live call) |
 | `deliverability.py` | — | The weekly READ-ONLY deliverability collector: DNS + blocklists per domain, Smartlead warm-up + InboxKit bounces per mailbox, Smartlead campaign analytics + settings. Writes `runs/<date>-<label>.json` (ledger + `snapshot`) and a `.md` of data tables. See "The weekly deliverability collector" below |
 | `fleet.py` | — | Smartlead mailbox pool management. Subcommands `connect --csv PATH [--apply]`, `warm [--apply]`, `bcc [--apply]`, `limits [--apply]`, `report`, `oauth-status` (report/oauth-status always read-only) |
 | `sweep_completed.py` | — | Deterministic completion sweep, provider-agnostic; replaces the `campaign_completed` event Smartlead never sends. LinkedIn rows close on a fixed 21-day horizon, never a campaign read, and this is the only reader of the legacy `heyreach_campaign_id` column (see "LinkedIn: the engine"). `--apply`, `--limit N`, `--provider`, `--report-dir`, `--label`, `--selftest` |
@@ -157,7 +158,7 @@ or the pytest-collectable ones with `pytest tools/ingest -q`):
 
 Plus the CLIs whose own fixture suites live behind `--selftest` rather than a
 sibling `test_*.py` file: `campaign_reconcile`, `instantly_setup`, `events`,
-`sweep_completed`, `enrollment_repair` and `cutover`.
+`sweep_completed`, `enrollment_repair`, `cutover` and `jev`.
 
 No counts here on purpose: a count written into this file goes stale the
 next time the suite changes, and stale counts in this file have misled
@@ -2344,6 +2345,26 @@ Lambda import time (`lambda_handler.py`'s `_slack_notify`, a plain
 logs the URL). Unset — the default until Luka creates one — leaves
 `SLACK_NOTIFIER` at its own `None` default, and `events.notify_slack` falls
 back to the durable Attio-task follow-up exactly as before this existed.
+
+**Reply triage (Jev, 2026-10-07).** Jev reads every reply; only positive
+ones alert Luka (his words: "i dont want any negative alerts. only postive
+please, the ones i need to get back to"). `apply_event` classifies each
+`reply_received` ONCE through `events.REPLY_CLASSIFIER` (installed by the
+Lambda when `TYPESAFE_API_KEY` is set; `deploy.sh` ships the key).
+- Alert (task + Slack DM with the reply text, labelled `Jev: interested
+  (0.87)`, company frozen at Engaged) = the provider's own positive
+  sentiment, or Jev's probability on `interested` + `meeting_request` >= 0.5
+  (`POSITIVE_ALERT_PROBABILITY`). Fail open only when Jev gave no answer at
+  all (no key, down, no text). Negative, auto, question, referral and other
+  replies are recorded and stay quiet. The result carries `reply_class`.
+- Status writes: auto-reply (Smartlead Out Of Office / Sender Originated
+  Bounce, or Jev `out_of_office` / `left_company` / `bounce_or_block` >= 0.6,
+  `JEV_MIN_CONFIDENCE`) → `Contacted - no reply`; Jev positive >= 0.6 →
+  `Replied - positive` / `Interested`; negative → `Replied - negative` /
+  `Not interested`. Never `do_not_contact`, never over `JEV_KEEPS_STATUS`.
+- Shadow test 2026-10-07: 11/11 correct on the 6 real replies from the
+  first live sends plus 5 known cases (confidence 0.80-1.00, 0.5-1.8 s).
+  Thresholds are not yet calibrated on a larger set of our replies.
 
 **4. Subscription level, and why.** Create ONE webhook at
 `association_type: 'user'` — every campaign, one subscription — never 35

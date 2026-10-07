@@ -8,7 +8,9 @@
 # Reads from .env and sets as Lambda environment variables: INGEST_BUCKET,
 # APP_PASSWORD, ATTIO_API_KEY, OPENROUTER_API_KEY, OPENROUTER_MODEL,
 # INSTANTLY_API_KEY, WEBHOOK_SECRET, SMARTLEAD_API_KEY,
-# SMARTLEAD_WEBHOOK_SECRET, SLACK_WEBHOOK_URL, and SENDING_PROVIDER (defaults
+# SMARTLEAD_WEBHOOK_SECRET, SLACK_WEBHOOK_URL, TYPESAFE_API_KEY (Jev reply
+# triage, 2026-10-07; unset leaves the classifier uninstalled and every reply
+# reads human), and SENDING_PROVIDER (defaults
 # to `instantly` when unset, so a deploy run before the cutover carries no
 # behaviour change and a deploy run after it carries the flip). Nothing
 # secret is written to the repo — the environment is built into a gitignored
@@ -113,13 +115,14 @@ WEBHOOK_SECRET="${WEBHOOK_SECRET:-}" \
 SMARTLEAD_API_KEY="${SMARTLEAD_API_KEY:-}" \
 SMARTLEAD_WEBHOOK_SECRET="${SMARTLEAD_WEBHOOK_SECRET:-}" \
 SLACK_WEBHOOK_URL="${SLACK_WEBHOOK_URL:-}" \
+TYPESAFE_API_KEY="${TYPESAFE_API_KEY:-}" \
 SENDING_PROVIDER="${SENDING_PROVIDER:-instantly}" \
 python3 -c '
 import json, os, sys
 keys = ["INGEST_BUCKET", "APP_PASSWORD", "ATTIO_API_KEY", "OPENROUTER_API_KEY",
         "OPENROUTER_MODEL", "INSTANTLY_API_KEY", "WEBHOOK_SECRET",
         "SMARTLEAD_API_KEY", "SMARTLEAD_WEBHOOK_SECRET", "SLACK_WEBHOOK_URL",
-        "SENDING_PROVIDER"]
+        "TYPESAFE_API_KEY", "SENDING_PROVIDER"]
 out = {k: os.environ.get(k, "") for k in keys}
 json.dump({"Variables": out}, sys.stdout)
 ' > "$ENVFILE"

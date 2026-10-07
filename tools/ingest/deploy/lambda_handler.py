@@ -36,6 +36,7 @@ from ingest.dispatch import Dispatcher
 from ingest import provider as sending_provider
 from ingest.events import handle as handle_event
 from ingest import events as events_mod
+from ingest import jev
 from ingest.pipeline import run_pipeline
 
 BUCKET = os.environ["INGEST_BUCKET"]
@@ -98,6 +99,22 @@ def _slack_notify(text: str) -> bool:
 
 if SLACK_WEBHOOK_URL:
     events_mod.SLACK_NOTIFIER = _slack_notify
+
+# Reply triage (Luka, 2026-10-07): install Jev as the reply classifier only
+# when TYPESAFE_API_KEY is configured, exactly like the Slack notifier
+# above. Unset leaves `events.REPLY_CLASSIFIER` at its own None default, and
+# every reply then reads human (fail open) — never a crash, never a quiet
+# reply. `jev.classify_reply` never raises and never logs the key or the
+# reply text; it adds one 70-500 ms call per reply, 5 s at worst.
+TYPESAFE_API_KEY = os.environ.get("TYPESAFE_API_KEY", "")
+
+
+def _jev_classify(text: str) -> dict | None:
+    return jev.classify_reply(text, api_key=TYPESAFE_API_KEY)
+
+
+if TYPESAFE_API_KEY:
+    events_mod.REPLY_CLASSIFIER = _jev_classify
 
 
 class S3SeenStore:
