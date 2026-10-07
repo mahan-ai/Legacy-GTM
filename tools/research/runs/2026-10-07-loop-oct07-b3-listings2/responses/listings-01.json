@@ -1,0 +1,29 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "5027b269-e67a-4634-a570-94b818d92c4d",
+      "domain": "coakleyrealty.com",
+      "name": "Coakley Realty",
+      "listing_model": "per-address",
+      "live_listings": 1,
+      "feed_url": "https://coakleyrealty.appfolio.com/listings",
+      "category": "none",
+      "listing": null,
+      "evidence": "Coakley Realty's AppFolio feed (https://coakleyrealty.appfolio.com/listings) shows exactly one live listing, 8703 Bradmoor Dr., Bethesda, MD 20817, with 'No vacancies found matching your search criteria' for anything else. Zillow's price history for that address (https://www.zillow.com/homes/8703-Bradmoor-Dr-Bethesda,-MD-20817_rb/, ZIP matches, city Bethesda matches) shows the latest 'Listed for rent' event on 4/27/2026, which is 163 days before today (2026-10-07) -- well past the 70-day cutoff.",
+      "unknowns": "No unknowns: the firm's only live listing is attributable and dated, but it is 70+ days old, so there is no qualifying listing."
+    },
+    {
+      "account_id": "541baa1c-d41d-4096-9745-e03f6458a18a",
+      "domain": "jogipdfw.com",
+      "name": "JoGip Property Management",
+      "listing_model": "per-address",
+      "live_listings": 0,
+      "feed_url": "https://www.jogipdfw.com/rentals",
+      "category": "none",
+      "listing": null,
+      "evidence": "JoGip's own rentals page (https://www.jogipdfw.com/rentals) and homepage (https://www.jogipdfw.com/) render their 'Featured Rentals' / search widget via JavaScript, which returned no listing content on static fetch. Every JoGip-attributed listing found (LinkedIn posts for 2374 Southwood Dr Dallas, 329 Tranquility Ln Cedar Hill, 9609 Brenden Dr Fort Worth, 3216 Southampton Dr Mesquite, 2723 Lake Way Dr Grand Prairie, 3400 Zellwood Ln McKinney, 1740 Jamestown Dr Forney, 2528 Moser Lane Royse City) was posted between 2026-03-10 and 2026-04-08, which is 182-212 days before today (2026-10-07) -- all far past the 70-day cutoff, and none could be confirmed still live.",
+      "unknowns": "Could not load the rentals page's dynamic listing widget within the Exa fetch/search budget, so a newer (sub-70-day) listing of theirs may exist that this research did not surface."
+    }
+  ]
+}

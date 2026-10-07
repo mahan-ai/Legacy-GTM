@@ -1,0 +1,260 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-07-loop-oct07-b3-find-laphamcompany-com",
+ "label": "loop-oct07-b3-find-laphamcompany-com",
+ "started": "2026-10-07T19:41:41Z",
+ "ended": "2026-10-07T19:42:38Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 2.585
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:laphamcompany.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:laphamcompany.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    }
+   ],
+   "flags": [],
+   "seconds": 11.424
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:laphamcompany.com",
+     "reason": "website:fetch_errors",
+     "detail": "15"
+    },
+    {
+     "id": "site:laphamcompany.com",
+     "reason": "website:exa_used",
+     "detail": ""
+    }
+   ],
+   "seconds": 25.312
+  },
+  {
+   "name": "extract",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "label",
+   "arrived": 8,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "li:laphamcompany.com:ACwAAAin5WUBtv-H39gBEKFgKkVQ44faEa3f4hY",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:laphamcompany.com:ACwAAB7o-AYBb6eazgmlW3VpQHi-OhqY0CNLFJs",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:laphamcompany.com:ACwAADUNmckBmv8JJAI-_k4uyvoQ6yqiAxq1OZo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:laphamcompany.com:ACwAAAyoLKIBiTGgUbPvO9eAzvt64FYPsPlhghw",
+     "reason": "label:not_target",
+     "detail": "Real Property Asset Manager - Turnover and Leasing Administrator"
+    },
+    {
+     "id": "li:laphamcompany.com:ACwAACW96EMBx2LWGNhM8Fp4_-CesFMGSkIrP_o",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:laphamcompany.com:matt-treadway",
+     "reason": "label:not_target",
+     "detail": "INVESTMENT SALES"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:laphamcompany.com:ACwAAAin5WUBtv-H39gBEKFgKkVQ44faEa3f4hY",
+     "reason": "label:company_mismatch",
+     "detail": "Lapham Construction"
+    }
+   ],
+   "seconds": 16.458
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:laphamcompany.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.048,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000552,
+  "total_usd": 0.0556,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0556,
+  "usd_per_person": 0.0278
+ },
+ "timings": {
+  "total_seconds": 55.78,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 2.585,
+   "linkedin": 11.424,
+   "website": 25.312,
+   "extract": 0.001,
+   "label": 16.458,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-07-loop-oct07-b3-find-laphamcompany-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-07-loop-oct07-b3-find-laphamcompany-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-07",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0556,
+   "by_kind": {
+    "persona_profile": 0.048,
+    "exa_search": 0.007,
+    "llm_extract": 0.0003,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 4,
+    "distinct_rows": 4,
+    "batches": 1,
+    "answered": 4,
+    "retried": 0,
+    "usd": 0.000286,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "laphamcompany.com",
+    "record_id": "60dd4575-7066-4eea-8352-770fffaa0a76",
+    "identity": {
+     "attio_name": "Lapham Company",
+     "site_name": null,
+     "name_source": null,
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/lapham-ranch",
+     "linkedin": "https://www.linkedin.com/company/lapham-ranch",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": ""
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 2
+     },
+     "L": {
+      "status": "passed",
+      "people": 5
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.laphamcompany.com/owner-services/brokerage-services"
+    ],
+    "people_found": 2,
+    "by_persona": {
+     "Leasing agent": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "Leasing agent": 2
+  },
+  "found_via_counts": {
+   "linkedin": 2
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "laphamcompany.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

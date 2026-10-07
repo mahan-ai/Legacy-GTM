@@ -1,0 +1,213 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-07-loop-oct07-b3-find-pindell-wilson-com",
+ "label": "loop-oct07-b3-find-pindell-wilson-com",
+ "started": "2026-10-07T19:40:57Z",
+ "ended": "2026-10-07T19:41:27Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.069
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "pull:pindell-wilson.com:E",
+     "reason": "linkedin:no_company_linkedin",
+     "detail": ""
+    },
+    {
+     "id": "pull:pindell-wilson.com:L",
+     "reason": "linkedin:no_company_linkedin",
+     "detail": ""
+    },
+    {
+     "id": "pull:pindell-wilson.com:O",
+     "reason": "linkedin:no_company_linkedin",
+     "detail": ""
+    },
+    {
+     "id": "pull:pindell-wilson.com:X",
+     "reason": "linkedin:no_company_linkedin",
+     "detail": ""
+    }
+   ],
+   "flags": [
+    {
+     "id": "pull:pindell-wilson.com:E",
+     "reason": "linkedin:repair_none",
+     "detail": "repair: exa has no company page on the domain"
+    }
+   ],
+   "seconds": 2.023
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:pindell-wilson.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 20.031
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "merge",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0,
+  "exa_usd": 0.007,
+  "llm_usd": 0.000154,
+  "total_usd": 0.0072,
+  "accounts_searched": 1,
+  "people": 0,
+  "usd_per_account": 0.0072,
+  "usd_per_person": null
+ },
+ "timings": {
+  "total_seconds": 23.123,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.069,
+   "linkedin": 2.023,
+   "website": 20.031,
+   "extract": 0.0,
+   "label": 0.0,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-07-loop-oct07-b3-find-pindell-wilson-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-07-loop-oct07-b3-find-pindell-wilson-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-07",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0072,
+   "by_kind": {
+    "exa_company": 0.007,
+    "llm_extract": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 0,
+    "distinct_rows": 0,
+    "batches": 0,
+    "answered": 0,
+    "retried": 0,
+    "usd": 0.0,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "pindell-wilson.com",
+    "record_id": "55193caf-6d3a-424c-a614-0a3962700dc9",
+    "identity": {
+     "attio_name": "Pindell Wilson Property Management",
+     "site_name": "Pindell Wilson Property Management > Home",
+     "name_source": "title",
+     "name_action": "keep",
+     "attio_linkedin": null,
+     "linkedin": null,
+     "linkedin_source": null,
+     "linkedin_action": "none",
+     "detail": "repair: exa has no company page on the domain"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:no_company_linkedin",
+      "people": 0
+     },
+     "L": {
+      "status": "linkedin:no_company_linkedin",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:no_company_linkedin",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:no_company_linkedin",
+      "people": 0
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 0,
+    "by_persona": {}
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "none": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {},
+  "found_via_counts": {},
+  "incomplete_accounts": [],
+  "partial_accounts": []
+ }
+}

@@ -1,0 +1,101 @@
+{
+  "batch": 1,
+  "accounts": [
+    {
+      "account_id": "3cea829c-7d9a-48d5-b5c4-18dbb416605d",
+      "domain": "treatyoakproperties.com",
+      "name": "Treaty Oak Property Management",
+      "listing_model": "per-address",
+      "live_listings": 12,
+      "feed_url": "https://www.treatyoakproperties.com/available-properties",
+      "category": "no_days",
+      "listing": {
+        "name": "300 Villa Oaks Cir # A",
+        "address_full": "300 Villa Oaks Cir # A, Austin, TX 78745",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.remax.com/tx/austin/home-details/300-villa-oaks-cir-a-austin-tx-78745/14454292226397319180/M00000589/7145474",
+        "still_live_on_feed": null,
+        "attribution": "REMAX listing page names 'Treaty Oak Property Management, Jake Howdeshell' as the listing office, status Active; the firm's own available-properties page is an MLS-fed widget (JS-rendered, could not list addresses directly) but confirms availability is tracked via MLS status."
+      },
+      "evidence": "The firm's own site (treatyoakproperties.com) states availability is managed through MLS status flags and lists /available-properties as the public feed. A REMAX mirror of its MLS feed shows multiple active rental listings credited to Treaty Oak Property Management in the 78745/78744 Austin zips, including 300 Villa Oaks Cir # A, 8108/8200 West Gate Blvd # A, 5301 Indio Cir # A, 7004 Circle S Rd # B, 2406 Berkett Dr # A. Zillow pages for these addresses (with and without unit suffixes) all returned 'Off market' with no price-history rows, so no explicit days figure could be sourced.",
+      "unknowns": "No explicit days-on-market number could be sourced for any candidate (Zillow shows these as off-market, likely due to URL/unit-matching limits, not lack of a live listing). Could not reconfirm live status today beyond the REMAX mirror."
+    },
+    {
+      "account_id": "3d527591-257f-4015-a8c2-53f53e6bf89a",
+      "domain": "wpminc.net",
+      "name": "Wilson Property Management, Inc.",
+      "listing_model": "mixed",
+      "live_listings": 10,
+      "feed_url": "https://www.wpminc.net/all-availability",
+      "category": "no_days",
+      "listing": {
+        "name": "3408 Monsieur Ct",
+        "address_full": "3408 Monsieur Ct, Raleigh, NC 27610",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.zillow.com/homedetails/3408-Monsieur-Ct-Raleigh-NC-27610/65344647_zpid/",
+        "still_live_on_feed": null,
+        "attribution": "Zillow listing page shows multiple 'Source: Wilson Property Management' / 'Wilson Property Management, Inc' MLS source tags for this address; description is a standard single-family rental template consistent with the firm's other listings."
+      },
+      "evidence": "wpminc.net's own /all-availability page is JS-rendered and did not expose listing data via fetch, but the firm's Zillow leasing-agent profile (zillow.com/profile/wpmleasing) shows ~10 current 'For rent' listings across Raleigh/Cary/Durham. Checked candidate homes (119 Wilmot Dr, 4812 Radcliff Rd, 4717 Radcliff Rd, 3408 Monsieur Ct): 4717 Radcliff Rd's latest 'Listed for rent' was 5/11/2026 (~149 days, over 70, excluded); 4812 Radcliff Rd's description named a different manager (Resolute Property Management) and was excluded; 119 Wilmot Dr (listed 8/7/2026, ~61 days) had no explicit Wilson PM source tag shown and attribution could not be confirmed. 3408 Monsieur Ct carries explicit Wilson Property Management source tags but no price-history date was available in the fetched content.",
+      "unknowns": "Could not source a dated days figure with confirmed Wilson PM attribution in the 30-69 day window; apartment-community side (student housing: Avera Place, Westgrove Towers, Lake Park) has no per-unit days by nature."
+    },
+    {
+      "account_id": "3f667189-c292-4a22-9985-754ed1d52c3e",
+      "domain": "metropolitan-florida.com",
+      "name": "Metropolitan Real Estate Solutions",
+      "listing_model": "per-address",
+      "live_listings": 5,
+      "feed_url": "https://mres.managebuilding.com/Resident/public/home",
+      "category": "with_days",
+      "listing": {
+        "name": "4753 Terrace Bluff Street",
+        "address_full": "4753 Terrace Bluff St, Winter Garden, FL 34787",
+        "days": 43,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-25",
+        "source_url": "https://www.zillow.com/homes/4753-Terrace-Bluff-Street-Winter-Garden,-FL-34787_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Exact address, price ($3,950) and description (Amelia floor plan, The Enclave at Hamlin) match the firm's own Buildium 'Featured Rentals' feed entry verbatim."
+      },
+      "evidence": "Metropolitan Real Estate Solutions' Buildium resident portal (mres.managebuilding.com) lists 5 Featured Rentals today, including 4753 Terrace Bluff Street at $3,950. Zillow's price history for that address shows the latest 'Listed for rent' row dated 8/25/2026 ($3,950), giving 43 days as of 2026-10-07 -- within the 30-69 window. Two other candidates on the same feed (2359 Pocky Way, 1063 S. Hiawassee Rd #1628) both had their latest Zillow 'Listed for rent' date at 4/20/2026 (~170 days), over the 70-day cutoff, so excluded.",
+      "unknowns": "Did not check the remaining 2 of 5 featured listings (1540 Carey Palm Circle - 1, 5124 Conroy Road - 1) on Zillow; they could not be older than the chosen pick since 43 days is already mid-range, but an older-yet-still-under-70 listing among them was not ruled out."
+    },
+    {
+      "account_id": "402a8653-6c33-447b-a58b-f6597a345608",
+      "domain": "seasidepropertiesinc.com",
+      "name": "Seaside Properties, Inc.",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://seasidepropertiesinc.com/6th-raymnd-highlnd-page",
+      "category": "no_days",
+      "listing": {
+        "name": "606 Raymond Ave #4",
+        "address_full": "606 Raymond Ave #4, Santa Monica, CA 90405",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://seasidepropertiesinc.com/6th-raymnd-highlnd-page",
+        "still_live_on_feed": true,
+        "attribution": "Listed directly on the firm's own property page for its 2807 6th St / 600-606 Raymond Ave / 2806 Highland Ave building complex, with unit number, description, and rent ($2,750) given by Seaside Properties itself."
+      },
+      "evidence": "Seaside Properties, Inc. manages apartment buildings and single-family homes in West LA/Santa Monica and runs its own per-building availability pages rather than a unified feed. Its 6th-Raymond-Highland building page currently advertises one open unit, '606 Raymond Ave. #4, Santa Monica, CA. 90405' ('New 1 Bedroom in Ocean Park!'), fetched live today with no days-on-market figure given (undated availability, consistent with the firm's building-page format).",
+      "unknowns": "Did not check its other individual building pages (e.g. 18th Street property page, which returned no listing content) for an older or dated vacancy; apartment-community format means no per-unit days exist as a rule."
+    },
+    {
+      "account_id": "422a63b9-e6a5-4a71-aa11-bfe6c72d8fd9",
+      "domain": "puhc.org",
+      "name": "Pico Union Housing Corporation",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "PUHC is a 501(c)3 nonprofit that owns/self-developed roughly 1,000 units of affordable/Section 8/tax-credit housing in the Pico-Union/Westlake/East LA area, financed via HUD, CHFA, HCD, LAHD and CRA. Its own site has no public 'available rentals' page with unit-level listings -- only tenant portal/rent-pay and maintenance-request pages. Its /management/ page states day-to-day property management is handled by a separate company, Genessy Management and Development (GMD, genessy.com), not PUHC itself.",
+      "unknowns": "Did not check for a subsidized-housing waitlist application portal that might show open units; even if GMD lists units, those would not count as PUHC's own listings per the attribution rule (a firm's buildings managed by someone else aren't theirs)."
+    }
+  ]
+}

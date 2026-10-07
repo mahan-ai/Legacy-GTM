@@ -1,0 +1,61 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-07-loop-oct07-b3-listings2-listings-ingest",
+ "label": "loop-oct07-b3-listings2-listings-ingest",
+ "started": "2026-10-07T20:01:42Z",
+ "ended": "2026-10-07T20:01:42Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "listings",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {},
+ "timings": {
+  "total_seconds": 0.0,
+  "by_stage": {
+   "listings": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "run_id": "2026-10-07-loop-oct07-b3-listings2",
+  "today": "2026-10-07",
+  "facts_path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-07-loop-oct07-b3-listings2-facts.json",
+  "facts_written": 2,
+  "by_category": {
+   "with_days": 0,
+   "no_days": 0,
+   "none": 2
+  },
+  "accounts": [
+   {
+    "account_id": "5027b269-e67a-4634-a570-94b818d92c4d",
+    "domain": "coakleyrealty.com",
+    "name": "Coakley Realty",
+    "listing_model": "per-address",
+    "claimed": "none",
+    "category": "none",
+    "flags": []
+   },
+   {
+    "account_id": "541baa1c-d41d-4096-9745-e03f6458a18a",
+    "domain": "jogipdfw.com",
+    "name": "JoGip Property Management",
+    "listing_model": "per-address",
+    "claimed": "none",
+    "category": "none",
+    "flags": []
+   }
+  ],
+  "file_errors": [],
+  "unknown_account_ids": [],
+  "objects_without_account_id": 0
+ }
+}

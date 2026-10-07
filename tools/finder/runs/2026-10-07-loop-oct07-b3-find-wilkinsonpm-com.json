@@ -1,0 +1,250 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-07-loop-oct07-b3-find-wilkinsonpm-com",
+ "label": "loop-oct07-b3-find-wilkinsonpm-com",
+ "started": "2026-10-07T19:39:35Z",
+ "ended": "2026-10-07T19:40:51Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.595
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:wilkinsonpm.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:wilkinsonpm.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    },
+    {
+     "id": "pull:wilkinsonpm.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 11.753
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "site:wilkinsonpm.com",
+     "reason": "website:truncated",
+     "detail": "30000"
+    }
+   ],
+   "seconds": 49.578
+  },
+  {
+   "name": "extract",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.006
+  },
+  {
+   "name": "label",
+   "arrived": 5,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "li:wilkinsonpm.com:ACwAACXPw98BpkoxR2YTWGYiBE21nL7wF1WCr-w",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:wilkinsonpm.com:ACwAAAKwLAUBiW2cw5_mrfYvOPX833TcC7c7q8c",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:wilkinsonpm.com:fatuma-kourouma",
+     "reason": "label:not_target",
+     "detail": "PROPERTY MANAGER & REALTOR\u00ae"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:wilkinsonpm.com:ACwAAAKwLAUBiW2cw5_mrfYvOPX833TcC7c7q8c",
+     "reason": "label:company_mismatch",
+     "detail": "The Wild Tide Co."
+    },
+    {
+     "id": "web:wilkinsonpm.com:michael-fogartyandsandrawilkinson",
+     "reason": "label:model",
+     "detail": "C-suite"
+    }
+   ],
+   "seconds": 11.777
+  },
+  {
+   "name": "merge",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:wilkinsonpm.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.032,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000839,
+  "total_usd": 0.0328,
+  "accounts_searched": 1,
+  "people": 2,
+  "usd_per_account": 0.0328,
+  "usd_per_person": 0.0164
+ },
+ "timings": {
+  "total_seconds": 74.709,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.595,
+   "linkedin": 11.753,
+   "website": 49.578,
+   "extract": 0.006,
+   "label": 11.777,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-07-loop-oct07-b3-find-wilkinsonpm-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-07-loop-oct07-b3-find-wilkinsonpm-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-07",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0328,
+   "by_kind": {
+    "persona_profile": 0.032,
+    "llm_extract": 0.0006,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000195,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "wilkinsonpm.com",
+    "record_id": "4b6b5bcb-2242-43d7-a254-a681ce3ec773",
+    "identity": {
+     "attio_name": "Wilkinson Property Management",
+     "site_name": "Wilkinson Property Management of Fredericksburg",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/wilkinsonpm.com",
+     "linkedin": "https://www.linkedin.com/company/wilkinsonpm.com",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": ""
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 3
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.wilkinsonpm.com/our-team/"
+    ],
+    "people_found": 2,
+    "by_persona": {
+     "C-suite": 2
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 2
+  },
+  "found_via_counts": {
+   "website": 1,
+   "linkedin": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "wilkinsonpm.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

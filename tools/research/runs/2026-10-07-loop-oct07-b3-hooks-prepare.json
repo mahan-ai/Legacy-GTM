@@ -1,0 +1,106 @@
+{
+ "tool": "research",
+ "run_id": "2026-10-07-loop-oct07-b3-hooks-prepare",
+ "label": "loop-oct07-b3-hooks-prepare",
+ "started": "2026-10-07T20:03:01Z",
+ "ended": "2026-10-07T20:03:34Z",
+ "applied": null,
+ "stages": [
+  {
+   "name": "intake",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "6c6301c6-3353-48c9-864b-8790c49f88ea",
+     "reason": "intake:no_city",
+     "detail": ""
+    },
+    {
+     "id": "e6dc65ab-ba9e-4892-873b-2275d540f8af",
+     "reason": "intake:no_city",
+     "detail": ""
+    },
+    {
+     "id": "c7d2c412-c97a-4092-922c-cbb5ffb79118",
+     "reason": "intake:no_city",
+     "detail": ""
+    },
+    {
+     "id": "6e97a8e2-a8a3-47f8-9247-e838a69cd6c4",
+     "reason": "intake:no_city",
+     "detail": ""
+    },
+    {
+     "id": "90496fcc-f5db-471c-a1bd-d6f6cdbf170e",
+     "reason": "intake:no_city",
+     "detail": ""
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "name": "discover",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "6c6301c6-3353-48c9-864b-8790c49f88ea",
+     "reason": "discover:partial_shapes",
+     "detail": ""
+    },
+    {
+     "id": "e6dc65ab-ba9e-4892-873b-2275d540f8af",
+     "reason": "discover:partial_shapes",
+     "detail": ""
+    },
+    {
+     "id": "c7d2c412-c97a-4092-922c-cbb5ffb79118",
+     "reason": "discover:partial_shapes",
+     "detail": ""
+    },
+    {
+     "id": "6e97a8e2-a8a3-47f8-9247-e838a69cd6c4",
+     "reason": "discover:partial_shapes",
+     "detail": ""
+    },
+    {
+     "id": "90496fcc-f5db-471c-a1bd-d6f6cdbf170e",
+     "reason": "discover:partial_shapes",
+     "detail": ""
+    }
+   ],
+   "seconds": 26.216
+  }
+ ],
+ "cost": {
+  "exa_searches": 10,
+  "exa_usd": 0.07,
+  "exa_usd_by_person": {
+   "6c6301c6-3353-48c9-864b-8790c49f88ea": 0.014,
+   "e6dc65ab-ba9e-4892-873b-2275d540f8af": 0.014,
+   "c7d2c412-c97a-4092-922c-cbb5ffb79118": 0.014,
+   "6e97a8e2-a8a3-47f8-9247-e838a69cd6c4": 0.014,
+   "90496fcc-f5db-471c-a1bd-d6f6cdbf170e": 0.014
+  },
+  "exa_adapted": false,
+  "exa_usd_avg_per_person": 0.014
+ },
+ "timings": {
+  "total_seconds": 26.216,
+  "by_stage": {
+   "intake": 0.0,
+   "discover": 26.216
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "by_status": {
+   "researched": 5
+  },
+  "dig_list": []
+ }
+}

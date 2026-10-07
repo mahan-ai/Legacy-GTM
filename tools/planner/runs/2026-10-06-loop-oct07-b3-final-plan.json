@@ -1,0 +1,1744 @@
+{
+ "date": "2026-10-06",
+ "accounts_requested": 25,
+ "accounts_suggested": 170,
+ "cohort_path": "tools/planner/runs/2026-10-06-loop-oct07-b3-cohort.txt",
+ "cohort_ids": [
+  "3cea829c-7d9a-48d5-b5c4-18dbb416605d",
+  "3d527591-257f-4015-a8c2-53f53e6bf89a",
+  "3f667189-c292-4a22-9985-754ed1d52c3e",
+  "402a8653-6c33-447b-a58b-f6597a345608",
+  "422a63b9-e6a5-4a71-aa11-bfe6c72d8fd9",
+  "43390a20-4934-4a40-848b-58ae07dc0edd",
+  "441e61ad-d070-4c7a-a219-8fe4a65adb82",
+  "4423da57-8737-46a9-be4b-d3d4eceec194",
+  "46dd4689-a203-4282-9a87-7f1ca10a21c1",
+  "49dfe87b-ca5f-4102-bffe-393ba17b9815",
+  "4b6b5bcb-2242-43d7-a254-a681ce3ec773",
+  "4c1c60ea-4ed8-455a-b83c-967b245f2393",
+  "4d89b71f-80d8-4176-bef8-e0fbd1e2ef46",
+  "4db8d6d9-115a-424c-9294-e64201c264c9",
+  "4f03b9bd-0930-49e8-8e58-fe06a1c664c5",
+  "5027b269-e67a-4634-a570-94b818d92c4d",
+  "50a32ee3-4cf8-4274-a8a0-169cea643e33",
+  "541baa1c-d41d-4096-9745-e03f6458a18a",
+  "55193caf-6d3a-424c-a614-0a3962700dc9",
+  "58a031b1-8ef9-4702-98cd-49eff9c5367a",
+  "5cca0166-4662-4b26-9f6d-a7b0f1089c5c",
+  "5ef9c01d-1a7e-4afe-83b8-8f10be8f35fe",
+  "5f39126c-1e90-4154-beeb-5a806bff871a",
+  "5f7a2fd5-2874-4882-b749-6ef892123f15",
+  "60dd4575-7066-4eea-8352-770fffaa0a76"
+ ],
+ "what_if_live": false,
+ "what_if_rows": [],
+ "max_per_level": 1,
+ "max_per_level_source": "rules_tab",
+ "daily_totals": {
+  "Email": {
+   "channel": "Email",
+   "label": "Total",
+   "planned": 440,
+   "executed": 0,
+   "remaining": 440,
+   "row": 7,
+   "source": "total_row"
+  },
+  "LinkedIn": {
+   "channel": "LinkedIn",
+   "label": "LinkedIn total",
+   "planned": 0,
+   "executed": 0,
+   "remaining": 0,
+   "row": 14,
+   "source": "total_row"
+  }
+ },
+ "allocation": {
+  "groups": [
+   {
+    "persona": "C-suite",
+    "row_ids": [
+     2,
+     4,
+     5,
+     6
+    ],
+    "size": 18,
+    "rows": [
+     {
+      "row": 2,
+      "name": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+      "status": "Live",
+      "share": 50.0,
+      "quota": 9,
+      "assigned": 9
+     },
+     {
+      "row": 4,
+      "name": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+      "status": "Live",
+      "share": 20.0,
+      "quota": 4,
+      "assigned": 4
+     },
+     {
+      "row": 5,
+      "name": "mentorship/Leasing/L4/C-suite/11-250/advice",
+      "status": "Live",
+      "share": 20.0,
+      "quota": 3,
+      "assigned": 3
+     },
+     {
+      "row": 6,
+      "name": "content/Leasing/L4/C-suite/11-250/advice",
+      "status": "Live",
+      "share": 10.0,
+      "quota": 2,
+      "assigned": 2
+     }
+    ]
+   },
+   {
+    "persona": "Head of leasing",
+    "row_ids": [
+     7,
+     8
+    ],
+    "size": 1,
+    "rows": [
+     {
+      "row": 7,
+      "name": "sales/Leasing/L3/Head/11-250/slow-listing",
+      "status": "Live",
+      "share": 90.0,
+      "quota": 1,
+      "assigned": 1
+     },
+     {
+      "row": 8,
+      "name": "podcast/Leasing/L3/Head/11-250/guest-invite",
+      "status": "Live",
+      "share": 10.0,
+      "quota": 0,
+      "assigned": 0
+     }
+    ]
+   },
+   {
+    "persona": "Head of operations",
+    "row_ids": [
+     7,
+     8
+    ],
+    "size": 1,
+    "rows": [
+     {
+      "row": 7,
+      "name": "sales/Leasing/L3/Head/11-250/slow-listing",
+      "status": "Live",
+      "share": 90.0,
+      "quota": 1,
+      "assigned": 1
+     },
+     {
+      "row": 8,
+      "name": "podcast/Leasing/L3/Head/11-250/guest-invite",
+      "status": "Live",
+      "share": 10.0,
+      "quota": 0,
+      "assigned": 0
+     }
+    ]
+   },
+   {
+    "persona": "Leasing agent",
+    "row_ids": [
+     11,
+     12
+    ],
+    "size": 6,
+    "rows": [
+     {
+      "row": 11,
+      "name": "sales/Leasing/L1/Agent/11-250/intro",
+      "status": "Live",
+      "share": 70.0,
+      "quota": 4,
+      "assigned": 4
+     },
+     {
+      "row": 12,
+      "name": "content/Leasing/L1/Agent/11-250/advice",
+      "status": "Live",
+      "share": 30.0,
+      "quota": 2,
+      "assigned": 2
+     }
+    ]
+   }
+  ],
+  "channels": {
+   "Email": {
+    "remaining": 440,
+    "assigned_live": 25,
+    "kept": 25,
+    "trimmed": 0
+   },
+   "LinkedIn": {
+    "remaining": 0,
+    "assigned_live": 0,
+    "kept": 0,
+    "trimmed": 0
+   }
+  },
+  "walk": {
+   "facts": true,
+   "fell_back": 4,
+   "no_row_fits": 1,
+   "facts_pending": 0,
+   "landed": [
+    {
+     "head": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "row": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "status": "Live",
+     "count": 5
+    },
+    {
+     "head": "sales/Leasing/L4/C-suite/11-250/slow-listing",
+     "row": "content/Leasing/L4/C-suite/11-250/advice",
+     "status": "Live",
+     "count": 4
+    },
+    {
+     "head": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+     "row": "podcast/Leasing/L4/C-suite/11-250/guest-invite",
+     "status": "Live",
+     "count": 4
+    },
+    {
+     "head": "mentorship/Leasing/L4/C-suite/11-250/advice",
+     "row": "mentorship/Leasing/L4/C-suite/11-250/advice",
+     "status": "Live",
+     "count": 3
+    },
+    {
+     "head": "content/Leasing/L4/C-suite/11-250/advice",
+     "row": "content/Leasing/L4/C-suite/11-250/advice",
+     "status": "Live",
+     "count": 2
+    },
+    {
+     "head": "sales/Leasing/L3/Head/11-250/slow-listing",
+     "row": "sales/Leasing/L3/Head/11-250/slow-listing",
+     "status": "Live",
+     "count": 1
+    },
+    {
+     "head": "sales/Leasing/L1/Agent/11-250/intro",
+     "row": "sales/Leasing/L1/Agent/11-250/intro",
+     "status": "Live",
+     "count": 4
+    },
+    {
+     "head": "content/Leasing/L1/Agent/11-250/advice",
+     "row": "content/Leasing/L1/Agent/11-250/advice",
+     "status": "Live",
+     "count": 2
+    }
+   ]
+  },
+  "l3_first_name": {
+   "3cea829c-7d9a-48d5-b5c4-18dbb416605d": "whoever runs leasing",
+   "3d527591-257f-4015-a8c2-53f53e6bf89a": "whoever runs leasing",
+   "3f667189-c292-4a22-9985-754ed1d52c3e": "whoever runs leasing",
+   "402a8653-6c33-447b-a58b-f6597a345608": "whoever runs leasing",
+   "422a63b9-e6a5-4a71-aa11-bfe6c72d8fd9": "whoever runs leasing",
+   "43390a20-4934-4a40-848b-58ae07dc0edd": "whoever runs leasing",
+   "441e61ad-d070-4c7a-a219-8fe4a65adb82": "whoever runs leasing",
+   "4423da57-8737-46a9-be4b-d3d4eceec194": "Daniel",
+   "46dd4689-a203-4282-9a87-7f1ca10a21c1": "whoever runs leasing",
+   "49dfe87b-ca5f-4102-bffe-393ba17b9815": "whoever runs leasing",
+   "4b6b5bcb-2242-43d7-a254-a681ce3ec773": "whoever runs leasing",
+   "4d89b71f-80d8-4176-bef8-e0fbd1e2ef46": "whoever runs leasing",
+   "4db8d6d9-115a-424c-9294-e64201c264c9": "whoever runs leasing",
+   "4f03b9bd-0930-49e8-8e58-fe06a1c664c5": "whoever runs leasing",
+   "5027b269-e67a-4634-a570-94b818d92c4d": "whoever runs leasing",
+   "50a32ee3-4cf8-4274-a8a0-169cea643e33": "whoever runs leasing",
+   "541baa1c-d41d-4096-9745-e03f6458a18a": "whoever runs leasing",
+   "58a031b1-8ef9-4702-98cd-49eff9c5367a": "whoever runs leasing",
+   "5f39126c-1e90-4154-beeb-5a806bff871a": "Henry",
+   "5f7a2fd5-2874-4882-b749-6ef892123f15": "whoever runs leasing",
+   "60dd4575-7066-4eea-8352-770fffaa0a76": "whoever runs leasing"
+  }
+ },
+ "demand": [
+  {
+   "lane": "podcast",
+   "label": "Podcast",
+   "planned": 60,
+   "executed": 0
+  },
+  {
+   "lane": "mentorship",
+   "label": "Mentorship",
+   "planned": 60,
+   "executed": 0
+  },
+  {
+   "lane": "sales",
+   "label": "Sales",
+   "planned": 260,
+   "executed": 0
+  },
+  {
+   "lane": "content",
+   "label": "Content",
+   "planned": 60,
+   "executed": 0
+  },
+  {
+   "lane": null,
+   "label": "Podcast LinkedIn",
+   "planned": 0,
+   "stop": "demand:no_demand"
+  },
+  {
+   "lane": null,
+   "label": "Mentorship LinkedIn",
+   "planned": 0,
+   "stop": "demand:no_demand"
+  },
+  {
+   "lane": null,
+   "label": "Sales LinkedIn",
+   "planned": 0,
+   "stop": "demand:no_demand"
+  },
+  {
+   "lane": null,
+   "label": "Content LinkedIn",
+   "planned": 0,
+   "stop": "demand:no_demand"
+  }
+ ],
+ "accounts": [
+  {
+   "record_id": "3cea829c-7d9a-48d5-b5c4-18dbb416605d",
+   "name": "Treaty Oak Property Management",
+   "domain": "treatyoakproperties.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 0,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 1,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-07"
+  },
+  {
+   "record_id": "3d527591-257f-4015-a8c2-53f53e6bf89a",
+   "name": "Wilson Property Management Inc.",
+   "domain": "wpminc.net",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 2,
+   "bank_candidates": 6,
+   "levels_with_candidates": [
+    "L1",
+    "L4"
+   ],
+   "people_found_at": "2026-10-07"
+  },
+  {
+   "record_id": "3f667189-c292-4a22-9985-754ed1d52c3e",
+   "name": "Metropolitan Real Estate Solutions",
+   "domain": "metropolitan-florida.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 1,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-07"
+  },
+  {
+   "record_id": "402a8653-6c33-447b-a58b-f6597a345608",
+   "name": "Seaside Properties, Inc.",
+   "domain": "seasidepropertiesinc.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 0,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 1,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-07"
+  },
+  {
+   "record_id": "422a63b9-e6a5-4a71-aa11-bfe6c72d8fd9",
+   "name": "Pico-Union Housing Corporation",
+   "domain": "puhc.org",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 0,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 2,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-07"
+  },
+  {
+   "record_id": "43390a20-4934-4a40-848b-58ae07dc0edd",
+   "name": "Real Property Management Midwest",
+   "domain": "rpmmidwest.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 1,
+   "levels_with_candidates": [
+    "L1"
+   ],
+   "people_found_at": "2026-10-07"
+  },
+  {
+   "record_id": "441e61ad-d070-4c7a-a219-8fe4a65adb82",
+   "name": "Jamison Properties",
+   "domain": "jamisonpropertieslp.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 0,
+   "distinct_slices": 0,
+   "fillable": 2,
+   "bank_candidates": 3,
+   "levels_with_candidates": [
+    "L1",
+    "L4"
+   ],
+   "people_found_at": "2026-10-07"
+  },
+  {
+   "record_id": "4423da57-8737-46a9-be4b-d3d4eceec194",
+   "name": "Jordon Perlmutter & Co",
+   "domain": "jp-co.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 0,
+   "distinct_slices": 0,
+   "fillable": 3,
+   "bank_candidates": 6,
+   "levels_with_candidates": [
+    "L1",
+    "L3",
+    "L4"
+   ],
+   "people_found_at": "2026-10-07"
+  },
+  {
+   "record_id": "46dd4689-a203-4282-9a87-7f1ca10a21c1",
+   "name": "Ulysses Development Group",
+   "domain": "ulyssesdevelopment.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 3,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-07"
+  },
+  {
+   "record_id": "49dfe87b-ca5f-4102-bffe-393ba17b9815",
+   "name": "Horizon Companies",
+   "domain": "horizoncompanies.cc",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 1,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-07"
+  },
+  {
+   "record_id": "4b6b5bcb-2242-43d7-a254-a681ce3ec773",
+   "name": "Wilkinson Property Management",
+   "domain": "wilkinsonpm.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 2,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-07"
+  },
+  {
+   "record_id": "4d89b71f-80d8-4176-bef8-e0fbd1e2ef46",
+   "name": "Los Angeles Property Management Group",
+   "domain": "losangelespropertymanagementgroup.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 1,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-07"
+  },
+  {
+   "record_id": "4db8d6d9-115a-424c-9294-e64201c264c9",
+   "name": "Scalise Real Estate",
+   "domain": "scaliserealestate.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 0,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 4,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-07"
+  },
+  {
+   "record_id": "4f03b9bd-0930-49e8-8e58-fe06a1c664c5",
+   "name": "Rentmax Property Management",
+   "domain": "rpmlv.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 0,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 1,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-07"
+  },
+  {
+   "record_id": "5027b269-e67a-4634-a570-94b818d92c4d",
+   "name": "RORY S. COAKLEY REALTY INC",
+   "domain": "coakleyrealty.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 1,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-07"
+  },
+  {
+   "record_id": "50a32ee3-4cf8-4274-a8a0-169cea643e33",
+   "name": "Weststar Management Corporation",
+   "domain": "weststarmanagement.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 1,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-07"
+  },
+  {
+   "record_id": "541baa1c-d41d-4096-9745-e03f6458a18a",
+   "name": "JoGip Property Management",
+   "domain": "jogipdfw.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 1,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-07"
+  },
+  {
+   "record_id": "58a031b1-8ef9-4702-98cd-49eff9c5367a",
+   "name": "PHMI",
+   "domain": "prohomeman.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 0,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 2,
+   "levels_with_candidates": [
+    "L4"
+   ],
+   "people_found_at": "2026-10-07"
+  },
+  {
+   "record_id": "5f39126c-1e90-4154-beeb-5a806bff871a",
+   "name": "The Realty Factor",
+   "domain": "therealtyfactor.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 0,
+   "distinct_slices": 0,
+   "fillable": 2,
+   "bank_candidates": 2,
+   "levels_with_candidates": [
+    "L3",
+    "L4"
+   ],
+   "people_found_at": "2026-10-07"
+  },
+  {
+   "record_id": "5f7a2fd5-2874-4882-b749-6ef892123f15",
+   "name": "Century West Properties",
+   "domain": "rentcwp.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 1,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 1,
+   "levels_with_candidates": [
+    "L1"
+   ],
+   "people_found_at": "2026-10-07"
+  },
+  {
+   "record_id": "60dd4575-7066-4eea-8352-770fffaa0a76",
+   "name": "Lapham Company",
+   "domain": "laphamcompany.com",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "state": "Available",
+   "sweep_state": null,
+   "last_touch": null,
+   "benched_emailable": 0,
+   "distinct_slices": 0,
+   "fillable": 1,
+   "bank_candidates": 2,
+   "levels_with_candidates": [
+    "L1"
+   ],
+   "people_found_at": "2026-10-07"
+  }
+ ],
+ "picks": [
+  {
+   "slice_derived": true,
+   "record_id": "373362f6-1b64-47f9-9da8-f1744e6d8783",
+   "account_id": "3d527591-257f-4015-a8c2-53f53e6bf89a",
+   "name": "Beth Wilson Black",
+   "email": "beth@wpminc.net",
+   "verification": "Verified",
+   "verified_on": "2026-10-07",
+   "slice": "Ops/L4/sales",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": null,
+   "tried_use_cases": [],
+   "campaign_row": 2,
+   "campaign_ids": [
+    "4086413"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "wpminc.net",
+   "job_title": "Owner/Property Manager/Broker/CAM",
+   "head_row": 2,
+   "vars": {
+    "listing_name": "3408 Monsieur Ct"
+   },
+   "vars_expire": "2026-10-09",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management / Third-party PM / 51-250 / Owner/Founder / Executive / Owner / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "6c6301c6-3353-48c9-864b-8790c49f88ea",
+   "account_id": "50a32ee3-4cf8-4274-a8a0-169cea643e33",
+   "name": "Michael Hayutin",
+   "email": "michael@weststarmanagement.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-07",
+   "slice": "Ops/L4/podcast",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "podcast",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/acwaaae36kub3klwmddruid3zbrpx8_0vl-kcgm",
+   "tried_use_cases": [],
+   "campaign_row": 4,
+   "campaign_ids": [
+    "4091646"
+   ],
+   "use_case": "guest-invite",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "weststarmanagement.com",
+   "job_title": "President / Owner",
+   "head_row": 4,
+   "vars": {},
+   "use_cases": [
+    "guest-invite"
+   ],
+   "segment_key": "Property Management / Third-party PM / 11-50 / Owner/Founder / Executive / Owner / no-track",
+   "hold": true,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "195d3a2a-e64e-4d10-ac09-2f30b76386a7",
+   "account_id": "4db8d6d9-115a-424c-9294-e64201c264c9",
+   "name": "William Scalise",
+   "email": "",
+   "verification": null,
+   "verified_on": null,
+   "slice": "Ops/L4/mentorship",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "mentorship",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/acwaaatzeo4brjusnjxtmpzrg_q5ddrh_prflio",
+   "tried_use_cases": [],
+   "campaign_row": 5,
+   "campaign_ids": [
+    "4091647"
+   ],
+   "use_case": "advice",
+   "needs_contact": true,
+   "persona_source": "record",
+   "company_domain": "scaliserealestate.com",
+   "job_title": "Owner",
+   "head_row": 5,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management / Third-party PM / 11-50 / Owner/Founder / Executive / Owner / no-track",
+   "hold": true,
+   "queued": false
+  },
+  {
+   "slice_derived": true,
+   "record_id": "1f2f236f-326b-4e21-a8a0-ada0815bf65a",
+   "account_id": "58a031b1-8ef9-4702-98cd-49eff9c5367a",
+   "name": "Barbara Babs Dunn",
+   "email": "",
+   "verification": null,
+   "verified_on": null,
+   "slice": "Ops/L4/content",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "content",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/acwaaej9bdmbvyilgrvwuuprkhtbzcnn7uyqdbq",
+   "tried_use_cases": [],
+   "campaign_row": 6,
+   "campaign_ids": [
+    "4091649"
+   ],
+   "use_case": "advice",
+   "needs_contact": true,
+   "persona_source": "record",
+   "company_domain": "prohomeman.com",
+   "job_title": "Business Owner",
+   "head_row": 2,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management / Third-party PM / 11-50 / Owner/Founder / Executive / Owner / no-track",
+   "hold": false,
+   "queued": false
+  },
+  {
+   "slice_derived": true,
+   "record_id": "5dc0aef7-45f8-41ea-bea3-c380cfa0746c",
+   "account_id": "441e61ad-d070-4c7a-a219-8fe4a65adb82",
+   "name": "Lewis Jamison",
+   "email": "",
+   "verification": null,
+   "verified_on": null,
+   "slice": "Ops/L4/sales",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/acwaaaux7xebye3yv6nfne-8dsihsajdttdhet4",
+   "tried_use_cases": [],
+   "campaign_row": 2,
+   "campaign_ids": [
+    "4086413"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": true,
+   "persona_source": "record",
+   "company_domain": "jamisonpropertieslp.com",
+   "job_title": "Owner",
+   "head_row": 2,
+   "vars": {
+    "listing_name": "Harper Apartments"
+   },
+   "vars_expire": "2026-10-09",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management / Owner-operator / 11-50 / Owner/Founder / Executive / Owner / no-track",
+   "hold": false,
+   "queued": false
+  },
+  {
+   "slice_derived": true,
+   "record_id": "1a866b92-6626-4316-9518-705dc18da8dd",
+   "account_id": "3d527591-257f-4015-a8c2-53f53e6bf89a",
+   "name": "Renata Nealy",
+   "email": "",
+   "verification": null,
+   "verified_on": null,
+   "slice": "Leasing/L1/sales",
+   "function": "Leasing",
+   "level": "L1",
+   "persona": "Leasing agent",
+   "employee_range": "51-250",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": null,
+   "tried_use_cases": [],
+   "campaign_row": 11,
+   "campaign_ids": [
+    "4091659"
+   ],
+   "use_case": "intro",
+   "needs_contact": true,
+   "persona_source": "record",
+   "company_domain": "wpminc.net",
+   "job_title": "Leasing Consultant",
+   "head_row": 11,
+   "vars": {
+    "listing_name": "3408 Monsieur Ct"
+   },
+   "vars_expire": "2026-10-09",
+   "use_cases": [
+    "intro"
+   ],
+   "segment_key": "Property Management / Third-party PM / 51-250 / IC / Leasing / no-track",
+   "hold": false,
+   "queued": false
+  },
+  {
+   "slice_derived": true,
+   "record_id": "20576e30-4f6a-46ef-8cfa-46e1f8f5414c",
+   "account_id": "3f667189-c292-4a22-9985-754ed1d52c3e",
+   "name": "Alejandra Silva",
+   "email": "asilva@metropolitan-florida.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-07",
+   "slice": "Ops/L4/content",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "content",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/alejandrasilvametropolitan",
+   "tried_use_cases": [],
+   "campaign_row": 6,
+   "campaign_ids": [
+    "4091649"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "metropolitan-florida.com",
+   "job_title": "Founder & Broker",
+   "head_row": 6,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management / Third-party PM / 11-50 / Owner/Founder / Executive / Owner / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "5e7eba2a-0c18-4567-a92f-5f210f9ac7b5",
+   "account_id": "541baa1c-d41d-4096-9745-e03f6458a18a",
+   "name": "Antonio Gipson",
+   "email": "antonio@jogipdallas.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-07",
+   "slice": "Ops/L4/content",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "content",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/acwaabsa5l0bkixhm69gilui9wylcunalctguos",
+   "tried_use_cases": [],
+   "campaign_row": 6,
+   "campaign_ids": [
+    "4091649"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "jogipdfw.com",
+   "job_title": "CEO & Founder",
+   "head_row": 2,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management / Third-party PM / 11-50 / C-suite / Executive / Owner / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "e6dc65ab-ba9e-4892-873b-2275d540f8af",
+   "account_id": "4b6b5bcb-2242-43d7-a254-a681ce3ec773",
+   "name": "Michael Fogarty and Sandra Wilkinson",
+   "email": "wilkinson@wilkinsonpm.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-07",
+   "slice": "Ops/L4/podcast",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "podcast",
+   "channel": "Email",
+   "linkedin": null,
+   "tried_use_cases": [],
+   "campaign_row": 4,
+   "campaign_ids": [
+    "4091646"
+   ],
+   "use_case": "guest-invite",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "wilkinsonpm.com",
+   "job_title": "Company Founders",
+   "head_row": 4,
+   "vars": {},
+   "use_cases": [
+    "guest-invite"
+   ],
+   "segment_key": "Property Management / Third-party PM / 11-50 / Owner/Founder / Executive / Owner / no-track",
+   "hold": true,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "72ca2b73-8836-44fe-ae77-7d6e27fd773a",
+   "account_id": "43390a20-4934-4a40-848b-58ae07dc0edd",
+   "name": "Jackie Kincaid",
+   "email": "jackie.k@rpmmidwest.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-07",
+   "slice": "Leasing/L1/content",
+   "function": "Leasing",
+   "level": "L1",
+   "persona": "Leasing agent",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "content",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/acwaacx73wqbgepq3x6bayj7dcgok9i5-nwdrwe",
+   "tried_use_cases": [],
+   "campaign_row": 12,
+   "campaign_ids": [
+    "4091660"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "rpmmidwest.com",
+   "job_title": "Realtor/Leasing Agent",
+   "head_row": 12,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management / Third-party PM / 11-50 / IC / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "862b07c8-0eb8-4305-8668-be9a7186ef84",
+   "account_id": "441e61ad-d070-4c7a-a219-8fe4a65adb82",
+   "name": "James Paik",
+   "email": "",
+   "verification": null,
+   "verified_on": null,
+   "slice": "Leasing/L1/sales",
+   "function": "Leasing",
+   "level": "L1",
+   "persona": "Leasing agent",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/acwaadjtzfibd_snqkjv-2wkreaxll1odmx9cg4",
+   "tried_use_cases": [],
+   "campaign_row": 11,
+   "campaign_ids": [
+    "4091659"
+   ],
+   "use_case": "intro",
+   "needs_contact": true,
+   "persona_source": "record",
+   "company_domain": "jamisonpropertieslp.com",
+   "job_title": "Sales And Leasing Agent",
+   "head_row": 11,
+   "vars": {
+    "listing_name": "Harper Apartments"
+   },
+   "vars_expire": "2026-10-09",
+   "use_cases": [
+    "intro"
+   ],
+   "segment_key": "Property Management / Owner-operator / 11-50 / IC / Leasing / no-track",
+   "hold": false,
+   "queued": false
+  },
+  {
+   "slice_derived": true,
+   "record_id": "9b4dfbd1-c0bf-4694-80b1-df4d6753bfe4",
+   "account_id": "60dd4575-7066-4eea-8352-770fffaa0a76",
+   "name": "Julie Sinner",
+   "email": "",
+   "verification": null,
+   "verified_on": null,
+   "slice": "Leasing/L1/sales",
+   "function": "Leasing",
+   "level": "L1",
+   "persona": "Leasing agent",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/acwaaaefcqabjxoopnof6hqepkyflatcnftyizu",
+   "tried_use_cases": [],
+   "campaign_row": 11,
+   "campaign_ids": [
+    "4091659"
+   ],
+   "use_case": "intro",
+   "needs_contact": true,
+   "persona_source": "record",
+   "company_domain": "laphamcompany.com",
+   "job_title": "Resident Manager, Leasing Agent, Bookkeeper",
+   "head_row": 11,
+   "vars": {
+    "listing_name": "the 1-bed at 1898 Alcatraz Ave Apartments"
+   },
+   "vars_expire": "2026-10-09",
+   "use_cases": [
+    "intro"
+   ],
+   "segment_key": "Property Management / Third-party PM / 11-50 / Manager / Leasing / no-track",
+   "hold": false,
+   "queued": false
+  },
+  {
+   "slice_derived": true,
+   "record_id": "e0d6ecf0-c8e6-4b9d-ad63-0ec9669d4018",
+   "account_id": "4423da57-8737-46a9-be4b-d3d4eceec194",
+   "name": "Linda Donahue",
+   "email": "",
+   "verification": null,
+   "verified_on": null,
+   "slice": "Leasing/L1/sales",
+   "function": "Leasing",
+   "level": "L1",
+   "persona": "Leasing agent",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/acwaaarwqocbh7sjc48j9q3areydzddythxv6cc",
+   "tried_use_cases": [],
+   "campaign_row": 11,
+   "campaign_ids": [
+    "4091659"
+   ],
+   "use_case": "intro",
+   "needs_contact": true,
+   "persona_source": "record",
+   "company_domain": "jp-co.com",
+   "job_title": "Leasing Agent",
+   "head_row": 11,
+   "vars": {
+    "listing_name": "Yale 25 Station Apartments"
+   },
+   "vars_expire": "2026-10-09",
+   "use_cases": [
+    "intro"
+   ],
+   "segment_key": "Property Management / Owner-operator / 11-50 / IC / Leasing / no-track",
+   "hold": false,
+   "queued": false
+  },
+  {
+   "slice_derived": true,
+   "record_id": "c7d2c412-c97a-4092-922c-cbb5ffb79118",
+   "account_id": "4d89b71f-80d8-4176-bef8-e0fbd1e2ef46",
+   "name": "Kyle Crown",
+   "email": "kyle@lapmg.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-07",
+   "slice": "Ops/L4/mentorship",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "mentorship",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/kylecrown",
+   "tried_use_cases": [],
+   "campaign_row": 5,
+   "campaign_ids": [
+    "4091647"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "losangelespropertymanagementgroup.com",
+   "job_title": "President",
+   "head_row": 5,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management / Third-party PM / 11-50 / Owner/Founder / Executive / Owner / no-track",
+   "hold": true,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "d46d2441-fdef-45e4-a5ef-651a9846daf7",
+   "account_id": "5027b269-e67a-4634-a570-94b818d92c4d",
+   "name": "Rory S Coakley",
+   "email": "rory@coakleyrealty.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-07",
+   "slice": "Ops/L4/content",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "content",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/acwaaacrzwwbelylmeya9gnlo9zvxwu2lp3xb4o",
+   "tried_use_cases": [],
+   "campaign_row": 6,
+   "campaign_ids": [
+    "4091649"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "coakleyrealty.com",
+   "job_title": "president of Coakley Realty, Inc.",
+   "head_row": 2,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management / Third-party PM / 11-50 / Owner/Founder / Executive / Owner / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "f268b6d5-1924-43af-82bc-2e1629e2ffda",
+   "account_id": "5f7a2fd5-2874-4882-b749-6ef892123f15",
+   "name": "Paul Zakarian",
+   "email": "paul.z@rentcwp.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-07",
+   "slice": "Leasing/L1/content",
+   "function": "Leasing",
+   "level": "L1",
+   "persona": "Leasing agent",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "content",
+   "channel": "Email",
+   "linkedin": null,
+   "tried_use_cases": [],
+   "campaign_row": 12,
+   "campaign_ids": [
+    "4091660"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "rentcwp.com",
+   "job_title": "Weekend Leasing",
+   "head_row": 12,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management / Third-party PM / 11-50 / IC / Leasing / no-track",
+   "hold": false,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "0b1fb8e0-1454-46be-995a-2f401c419c5c",
+   "account_id": "422a63b9-e6a5-4a71-aa11-bfe6c72d8fd9",
+   "name": "Mario Morales",
+   "email": "",
+   "verification": null,
+   "verified_on": null,
+   "slice": "Ops/L4/content",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "lane": "content",
+   "channel": "Email",
+   "linkedin": null,
+   "tried_use_cases": [],
+   "campaign_row": 6,
+   "campaign_ids": [
+    "4091649"
+   ],
+   "use_case": "advice",
+   "needs_contact": true,
+   "persona_source": "record",
+   "company_domain": "puhc.org",
+   "job_title": "President",
+   "head_row": 2,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management / Owner-operator / 11-50 / Owner/Founder / Executive / Owner / no-track",
+   "hold": false,
+   "queued": false
+  },
+  {
+   "slice_derived": true,
+   "record_id": "6e97a8e2-a8a3-47f8-9247-e838a69cd6c4",
+   "account_id": "49dfe87b-ca5f-4102-bffe-393ba17b9815",
+   "name": "Preston Byrd",
+   "email": "preston@horizoncompanies.cc",
+   "verification": "Verified",
+   "verified_on": "2026-10-07",
+   "slice": "Ops/L4/podcast",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "lane": "podcast",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/acwaaaywax8bkkpbazxfzl5bvg-mpved6a8712o",
+   "tried_use_cases": [],
+   "campaign_row": 4,
+   "campaign_ids": [
+    "4091646"
+   ],
+   "use_case": "guest-invite",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "horizoncompanies.cc",
+   "job_title": "Managing Partner",
+   "head_row": 4,
+   "vars": {},
+   "use_cases": [
+    "guest-invite"
+   ],
+   "segment_key": "Property Management / Owner-operator / 11-50 / Owner/Founder / Executive / Owner / no-track",
+   "hold": true,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "90496fcc-f5db-471c-a1bd-d6f6cdbf170e",
+   "account_id": "46dd4689-a203-4282-9a87-7f1ca10a21c1",
+   "name": "Yoni Gruskin",
+   "email": "yoni.gruskin@ulyssesdevelopment.com",
+   "verification": "Verified",
+   "verified_on": "2026-10-07",
+   "slice": "Ops/L4/mentorship",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "lane": "mentorship",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/acwaaaqel8kbmytiezmvkpim_5eyldp1mp85l_s",
+   "tried_use_cases": [],
+   "campaign_row": 5,
+   "campaign_ids": [
+    "4091647"
+   ],
+   "use_case": "advice",
+   "needs_contact": false,
+   "persona_source": "record",
+   "company_domain": "ulyssesdevelopment.com",
+   "job_title": "Managing Partner",
+   "head_row": 5,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management / Owner-operator / 11-50 / Owner/Founder / Executive / Owner / no-track",
+   "hold": true,
+   "queued": true
+  },
+  {
+   "slice_derived": true,
+   "record_id": "9ad5425e-60a8-4cfb-a869-d456ecb7206f",
+   "account_id": "3cea829c-7d9a-48d5-b5c4-18dbb416605d",
+   "name": "Adrienne Laosa",
+   "email": "",
+   "verification": null,
+   "verified_on": null,
+   "slice": "Ops/L4/sales",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/acwaae56e9cblqn0tam3hrrw0jx_yn557w2iify",
+   "tried_use_cases": [],
+   "campaign_row": 2,
+   "campaign_ids": [
+    "4086413"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": true,
+   "persona_source": "record",
+   "company_domain": "treatyoakproperties.com",
+   "job_title": "Managing Partner",
+   "head_row": 2,
+   "vars": {
+    "listing_name": "300 Villa Oaks Cir # A"
+   },
+   "vars_expire": "2026-10-09",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management / Third-party PM / 11-50 / Owner/Founder / Executive / Owner / no-track",
+   "hold": false,
+   "queued": false
+  },
+  {
+   "slice_derived": true,
+   "record_id": "e3affd46-3ae5-4ad5-aab4-446c295be9b8",
+   "account_id": "4423da57-8737-46a9-be4b-d3d4eceec194",
+   "name": "Daniel Foster",
+   "email": "",
+   "verification": null,
+   "verified_on": null,
+   "slice": "Leasing/L3/sales",
+   "function": "Leasing",
+   "level": "L3",
+   "persona": "Head of leasing",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": null,
+   "tried_use_cases": [],
+   "campaign_row": 7,
+   "campaign_ids": [
+    "4091651"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": true,
+   "persona_source": "record",
+   "company_domain": "jp-co.com",
+   "job_title": "Managing Director & Director of Leasing",
+   "head_row": 7,
+   "vars": {
+    "listing_name": "Yale 25 Station Apartments"
+   },
+   "vars_expire": "2026-10-09",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management / Owner-operator / 11-50 / VP/Director / Leasing / no-track",
+   "hold": false,
+   "queued": false
+  },
+  {
+   "slice_derived": true,
+   "record_id": "49b31ea8-a543-48db-b452-d9192484a985",
+   "account_id": "4f03b9bd-0930-49e8-8e58-fe06a1c664c5",
+   "name": "Tod Wever",
+   "email": "",
+   "verification": null,
+   "verified_on": null,
+   "slice": "Ops/L4/sales",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": null,
+   "tried_use_cases": [],
+   "campaign_row": 2,
+   "campaign_ids": [
+    "4086413"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": true,
+   "persona_source": "record",
+   "company_domain": "rpmlv.com",
+   "job_title": "Principal/Broker, PRM\u00ae",
+   "head_row": 2,
+   "vars": {
+    "listing_name": "7014 Solano Canyon Ave"
+   },
+   "vars_expire": "2026-10-09",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management / Third-party PM / 11-50 / VP/Director / Executive / Owner / no-track",
+   "hold": false,
+   "queued": false
+  },
+  {
+   "slice_derived": true,
+   "record_id": "cae9bb08-9a05-4ca0-a4da-07c36499884b",
+   "account_id": "4423da57-8737-46a9-be4b-d3d4eceec194",
+   "name": "Jay Perlmutter",
+   "email": "",
+   "verification": null,
+   "verified_on": null,
+   "slice": "Ops/L4/content",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "lane": "content",
+   "channel": "Email",
+   "linkedin": null,
+   "tried_use_cases": [],
+   "campaign_row": 6,
+   "campaign_ids": [
+    "4091649"
+   ],
+   "use_case": "advice",
+   "needs_contact": true,
+   "persona_source": "record",
+   "company_domain": "jp-co.com",
+   "job_title": "Principal",
+   "head_row": 6,
+   "vars": {},
+   "use_cases": [
+    "advice"
+   ],
+   "segment_key": "Property Management / Owner-operator / 11-50 / VP/Director / Executive / Owner / no-track",
+   "hold": false,
+   "queued": false
+  },
+  {
+   "slice_derived": true,
+   "record_id": "2f312aa1-0f3b-4e00-bacb-857ae0d1834f",
+   "account_id": "402a8653-6c33-447b-a58b-f6597a345608",
+   "name": "Michael Rees",
+   "email": "",
+   "verification": null,
+   "verified_on": null,
+   "slice": "Ops/L4/sales",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Third-party PM"
+   ],
+   "lane": "sales",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/acwaaahop28b0gpxv0ingxext7at7zo5nre6tjo",
+   "tried_use_cases": [],
+   "campaign_row": 2,
+   "campaign_ids": [
+    "4086413"
+   ],
+   "use_case": "slow-listing",
+   "needs_contact": true,
+   "persona_source": "record",
+   "company_domain": "seasidepropertiesinc.com",
+   "job_title": "FOUNDING BROKER",
+   "head_row": 2,
+   "vars": {
+    "listing_name": "606 Raymond Ave #4"
+   },
+   "vars_expire": "2026-10-09",
+   "use_cases": [
+    "slow-listing"
+   ],
+   "segment_key": "Property Management / Third-party PM / 11-50 / Owner/Founder / Executive / Owner / no-track",
+   "hold": false,
+   "queued": false
+  },
+  {
+   "slice_derived": true,
+   "record_id": "bc71bf09-073e-4a42-bd71-3c7fe798c0e5",
+   "account_id": "5f39126c-1e90-4154-beeb-5a806bff871a",
+   "name": "Kathi Adkins",
+   "email": "",
+   "verification": null,
+   "verified_on": null,
+   "slice": "Ops/L4/podcast",
+   "function": "Ops",
+   "level": "L4",
+   "persona": "C-suite",
+   "employee_range": "11-50",
+   "sub_niches": [
+    "Owner-operator"
+   ],
+   "lane": "podcast",
+   "channel": "Email",
+   "linkedin": "https://www.linkedin.com/in/acwaaazhttmbxzkk5v6xkn71hfsxys0jl1mrmga",
+   "tried_use_cases": [],
+   "campaign_row": 4,
+   "campaign_ids": [
+    "4091646"
+   ],
+   "use_case": "guest-invite",
+   "needs_contact": true,
+   "persona_source": "record",
+   "company_domain": "therealtyfactor.com",
+   "job_title": "VP",
+   "head_row": 4,
+   "vars": {},
+   "use_cases": [
+    "guest-invite"
+   ],
+   "segment_key": "Property Management / Owner-operator / 11-50 / VP/Director / Executive / Owner / no-track",
+   "hold": true,
+   "queued": false
+  }
+ ],
+ "routing_path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/planner/runs/2026-10-06-routing.json",
+ "research_path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/planner/runs/2026-10-06-research.json",
+ "refill_path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/planner/runs/2026-10-06-refill.json",
+ "contact_path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/planner/runs/2026-10-06-loop-oct07-b3-final2-contact.json",
+ "facts_paths": [
+  "tools/research/runs/2026-10-07-loop-oct07-b3-listings-facts.json",
+  "/Users/lukaeric/.superset/projects/gtm-hub/tools/research/runs/2026-10-07-loop-oct07-b3-listings2-facts.json"
+ ],
+ "facts_needed_path": "/Users/lukaeric/.superset/projects/gtm-hub/tools/planner/runs/2026-10-06-loop-oct07-b3-final2-facts-needed.json"
+}

@@ -1,0 +1,259 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-07-loop-oct07-b3-find-rentcwp-com",
+ "label": "loop-oct07-b3-find-rentcwp-com",
+ "started": "2026-10-07T19:41:32Z",
+ "ended": "2026-10-07T19:42:17Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.637
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:rentcwp.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:rentcwp.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    },
+    {
+     "id": "pull:rentcwp.com:E",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 6.224
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 24.536
+  },
+  {
+   "name": "extract",
+   "arrived": 5,
+   "passed": 4,
+   "stopped": [
+    {
+     "id": "xr:rentcwp.com:0",
+     "reason": "extract:incomplete_name",
+     "detail": "Miriam / Leasing Director"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "label",
+   "arrived": 7,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "li:rentcwp.com:ACwAAATPcNUBZRJY0FPf3F7DNb4v1Jr4s8VLHd8",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "li:rentcwp.com:ACwAABHLBRgBMPq6BbZwhoD66W1zmJLyxo8j9zw",
+     "reason": "label:not_target",
+     "detail": "Property Manager & Leasing Associate"
+    },
+    {
+     "id": "li:rentcwp.com:ACwAAEuUH6QBNKMoc3JEafmxo4yGXE4NsH3Oc-s",
+     "reason": "label:not_target",
+     "detail": "Property Manager & Leasing Associate"
+    },
+    {
+     "id": "web:rentcwp.com:betty-batochir",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:rentcwp.com:rosalie-ong",
+     "reason": "label:not_target",
+     "detail": "Corporate Accounts & Controller"
+    },
+    {
+     "id": "web:rentcwp.com:mike-fitz",
+     "reason": "label:not_target",
+     "detail": "Maintenance Coordinator"
+    }
+   ],
+   "flags": [
+    {
+     "id": "web:rentcwp.com:paul-zakarian",
+     "reason": "label:model",
+     "detail": "Leasing agent"
+    }
+   ],
+   "seconds": 12.126
+  },
+  {
+   "name": "merge",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:rentcwp.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.032,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000624,
+  "total_usd": 0.0326,
+  "accounts_searched": 1,
+  "people": 1,
+  "usd_per_account": 0.0326,
+  "usd_per_person": 0.0326
+ },
+ "timings": {
+  "total_seconds": 43.524,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 0.637,
+   "linkedin": 6.224,
+   "website": 24.536,
+   "extract": 0.001,
+   "label": 12.126,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-07-loop-oct07-b3-find-rentcwp-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-07-loop-oct07-b3-find-rentcwp-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-07",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0326,
+   "by_kind": {
+    "persona_profile": 0.032,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000198,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "rentcwp.com",
+    "record_id": "5f7a2fd5-2874-4882-b749-6ef892123f15",
+    "identity": {
+     "attio_name": "Century West Properties",
+     "site_name": "Century West Properties Inc.",
+     "name_source": "json_ld",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/century-west-properties",
+     "linkedin": "https://www.linkedin.com/company/century-west-properties",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'rentcwp'; the site's json_ld carries it"
+    },
+    "pulls": {
+     "E": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "L": {
+      "status": "passed",
+      "people": 3
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://rentcwp.com/contact-us"
+    ],
+    "people_found": 1,
+    "by_persona": {
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "rentcwp.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

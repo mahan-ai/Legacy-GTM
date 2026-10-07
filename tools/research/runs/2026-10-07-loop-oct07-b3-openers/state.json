@@ -1,0 +1,653 @@
+{
+ "kind": "openers",
+ "run_id": "2026-10-07-loop-oct07-b3-openers",
+ "label": "loop-oct07-b3-openers",
+ "started": "2026-10-07T20:02:51Z",
+ "today": "2026-10-07",
+ "source": "tools/planner/runs/2026-10-06-loop-oct07-b3-final-plan.json",
+ "facts_paths": [
+  "tools/research/runs/2026-10-07-loop-oct07-b3-listings-all-facts.json"
+ ],
+ "copy": "",
+ "people": {
+  "373362f6-1b64-47f9-9da8-f1744e6d8783": {
+   "record_id": "373362f6-1b64-47f9-9da8-f1744e6d8783",
+   "account_id": "3d527591-257f-4015-a8c2-53f53e6bf89a",
+   "first_name": "Beth",
+   "job_title": "Owner/Property Manager/Broker/CAM",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "wpminc.net",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "3408 Monsieur Ct",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "3d527591-257f-4015-a8c2-53f53e6bf89a",
+     "domain": "wpminc.net",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; wpminc.net's own /all-availability page is JS-rendered and did not expose listing data via fetch, but the firm's Zillow leasing-agent profile (zillow.com/profile/wpmleasing) shows ~10 current 'For rent' listings across Raleigh/Cary/Durham. Checked candidate homes (119 Wilmot Dr, 4812 Radcliff Rd, 4717 Radcliff Rd, 3408 Monsieur Ct): 4717 Radcliff Rd's latest 'Listed for rent' was 5/11/2026 (~149 days, over 70, excluded); 4812 Radcliff Rd's description named a different manager (Resolute Property Management) and was excluded; 119 Wilmot Dr (listed 8/7/2026, ~61 days) had no explicit Wilson PM source tag shown and attribution could not be confirmed. 3408 Monsieur Ct carries explicit Wilson Property Management source tags but no price-history date was available in the fetched content."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "3d527591-257f-4015-a8c2-53f53e6bf89a",
+     "domain": "wpminc.net",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "3408 Monsieur Ct",
+     "source_url": "https://www.zillow.com/homedetails/3408-Monsieur-Ct-Raleigh-NC-27610/65344647_zpid/",
+     "evidence": "Zillow listing page shows multiple 'Source: Wilson Property Management' / 'Wilson Property Management, Inc' MLS source tags for this address; description is a standard single-family rental template consistent with the firm's other listings."
+    }
+   },
+   "allowed_numbers": [
+    "5",
+    "7",
+    "8",
+    "10",
+    "11",
+    "61",
+    "70",
+    "119",
+    "149",
+    "2026",
+    "3408",
+    "4717",
+    "4812"
+   ],
+   "body": ""
+  },
+  "5dc0aef7-45f8-41ea-bea3-c380cfa0746c": {
+   "record_id": "5dc0aef7-45f8-41ea-bea3-c380cfa0746c",
+   "account_id": "441e61ad-d070-4c7a-a219-8fe4a65adb82",
+   "first_name": "Lewis",
+   "job_title": "Owner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "jamisonpropertieslp.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Harper Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "441e61ad-d070-4c7a-a219-8fe4a65adb82",
+     "domain": "jamisonpropertieslp.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; jamisonpropertieslp.com homepage links to 30+ named apartment communities (e.g. Harper, Hana, Luna, Kurve Apartments); Harper Apartments' own page shows live Studio floor plans with an Apply button, confirming the community model and current leasing activity."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "441e61ad-d070-4c7a-a219-8fe4a65adb82",
+     "domain": "jamisonpropertieslp.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "Harper Apartments",
+     "source_url": "https://www.jamisonpropertieslp.com/harper-apartments",
+     "evidence": "Listed as one of Jamison Properties' own apartment communities on its homepage navigation (www.jamisonpropertieslp.com); the Harper Apartments page itself shows Studio floor plans and an Apply link Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "30"
+   ],
+   "body": ""
+  },
+  "1a866b92-6626-4316-9518-705dc18da8dd": {
+   "record_id": "1a866b92-6626-4316-9518-705dc18da8dd",
+   "account_id": "3d527591-257f-4015-a8c2-53f53e6bf89a",
+   "first_name": "Renata",
+   "job_title": "Leasing Consultant",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "wpminc.net",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "3408 Monsieur Ct",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "3d527591-257f-4015-a8c2-53f53e6bf89a",
+     "domain": "wpminc.net",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; wpminc.net's own /all-availability page is JS-rendered and did not expose listing data via fetch, but the firm's Zillow leasing-agent profile (zillow.com/profile/wpmleasing) shows ~10 current 'For rent' listings across Raleigh/Cary/Durham. Checked candidate homes (119 Wilmot Dr, 4812 Radcliff Rd, 4717 Radcliff Rd, 3408 Monsieur Ct): 4717 Radcliff Rd's latest 'Listed for rent' was 5/11/2026 (~149 days, over 70, excluded); 4812 Radcliff Rd's description named a different manager (Resolute Property Management) and was excluded; 119 Wilmot Dr (listed 8/7/2026, ~61 days) had no explicit Wilson PM source tag shown and attribution could not be confirmed. 3408 Monsieur Ct carries explicit Wilson Property Management source tags but no price-history date was available in the fetched content."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "3d527591-257f-4015-a8c2-53f53e6bf89a",
+     "domain": "wpminc.net",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "3408 Monsieur Ct",
+     "source_url": "https://www.zillow.com/homedetails/3408-Monsieur-Ct-Raleigh-NC-27610/65344647_zpid/",
+     "evidence": "Zillow listing page shows multiple 'Source: Wilson Property Management' / 'Wilson Property Management, Inc' MLS source tags for this address; description is a standard single-family rental template consistent with the firm's other listings."
+    }
+   },
+   "allowed_numbers": [
+    "5",
+    "7",
+    "8",
+    "10",
+    "11",
+    "61",
+    "70",
+    "119",
+    "149",
+    "2026",
+    "3408",
+    "4717",
+    "4812"
+   ],
+   "body": ""
+  },
+  "862b07c8-0eb8-4305-8668-be9a7186ef84": {
+   "record_id": "862b07c8-0eb8-4305-8668-be9a7186ef84",
+   "account_id": "441e61ad-d070-4c7a-a219-8fe4a65adb82",
+   "first_name": "James",
+   "job_title": "Sales And Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "jamisonpropertieslp.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Harper Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "441e61ad-d070-4c7a-a219-8fe4a65adb82",
+     "domain": "jamisonpropertieslp.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; jamisonpropertieslp.com homepage links to 30+ named apartment communities (e.g. Harper, Hana, Luna, Kurve Apartments); Harper Apartments' own page shows live Studio floor plans with an Apply button, confirming the community model and current leasing activity."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "441e61ad-d070-4c7a-a219-8fe4a65adb82",
+     "domain": "jamisonpropertieslp.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "Harper Apartments",
+     "source_url": "https://www.jamisonpropertieslp.com/harper-apartments",
+     "evidence": "Listed as one of Jamison Properties' own apartment communities on its homepage navigation (www.jamisonpropertieslp.com); the Harper Apartments page itself shows Studio floor plans and an Apply link Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "30"
+   ],
+   "body": ""
+  },
+  "9b4dfbd1-c0bf-4694-80b1-df4d6753bfe4": {
+   "record_id": "9b4dfbd1-c0bf-4694-80b1-df4d6753bfe4",
+   "account_id": "60dd4575-7066-4eea-8352-770fffaa0a76",
+   "first_name": "Julie",
+   "job_title": "Resident Manager, Leasing Agent, Bookkeeper",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "laphamcompany.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "the 1-bed at 1898 Alcatraz Ave Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "60dd4575-7066-4eea-8352-770fffaa0a76",
+     "domain": "laphamcompany.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model mixed; laphamcompany.com/properties-available lists 58 live units today (2026-10-07). laphamcompany.com/for-rent/1898-alcatraz-ave-berkeley/3 confirms the unit is still available. Zillow's price history for the same address (fetched via Exa) shows the latest 'Listed for rent' row on 8/3/2026 at $1,995, which is 65 days before today \u2014 inside the 30-69 day window and under the 70-day cutoff."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "60dd4575-7066-4eea-8352-770fffaa0a76",
+     "domain": "laphamcompany.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "the 1-bed at 1898 Alcatraz Ave Apartments",
+     "source_url": "https://www.zillow.com/homes/1898-Alcatraz-Avenue-Berkeley,-CA-94703_rb/",
+     "evidence": "laphamcompany.com/for-rent/1898-alcatraz-ave-berkeley/3 shows this exact address and unit as a live 'Apartment for rent' at $1,925/month; the matching Zillow page tags the building as '1p692 - 1898 Alcatraz Ave. Apartments', which is Lapham's own internal building code prefix seen across its other listings (e.g. '1p690' for 1225 Ashby Ave, '1p693' for 3053 Dohr St). Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "60dd4575-7066-4eea-8352-770fffaa0a76",
+     "domain": "laphamcompany.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_days",
+     "value": "65",
+     "source_url": "https://www.zillow.com/homes/1898-Alcatraz-Avenue-Berkeley,-CA-94703_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-07 minus listed 2026-08-03"
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "3",
+    "8",
+    "03",
+    "07",
+    "08",
+    "10",
+    "30",
+    "58",
+    "65",
+    "69",
+    "70",
+    "690",
+    "692",
+    "693",
+    "925",
+    "995",
+    "1225",
+    "1898",
+    "2026",
+    "3053"
+   ],
+   "body": ""
+  },
+  "e0d6ecf0-c8e6-4b9d-ad63-0ec9669d4018": {
+   "record_id": "e0d6ecf0-c8e6-4b9d-ad63-0ec9669d4018",
+   "account_id": "4423da57-8737-46a9-be4b-d3d4eceec194",
+   "first_name": "Linda",
+   "job_title": "Leasing Agent",
+   "persona": "Leasing agent",
+   "level": "L1",
+   "company_domain": "jp-co.com",
+   "use_case": "intro",
+   "campaign_ids": [
+    "4091659"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Yale 25 Station Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "4423da57-8737-46a9-be4b-d3d4eceec194",
+     "domain": "jp-co.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; jp-co.com is a commercial/office/industrial/retail developer (Jordon Perlmutter & Co., Denver) with exactly one residential property in its portfolio, Yale 25 Station Apartments, whose dedicated site has a live 'Floor Plans & Availability' and 'Specials' page with an on-site.com application link."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "4423da57-8737-46a9-be4b-d3d4eceec194",
+     "domain": "jp-co.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "Yale 25 Station Apartments",
+     "source_url": "https://www.yale25stationapartments.com/floorplans/",
+     "evidence": "jp-co.com's own 'properties' page links directly to this apartment community (www.jp-co.com/yale25-station-apartments), which maintains its own leasing site with a live Floor Plans & Availability page and online application link Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "25"
+   ],
+   "body": ""
+  },
+  "9ad5425e-60a8-4cfb-a869-d456ecb7206f": {
+   "record_id": "9ad5425e-60a8-4cfb-a869-d456ecb7206f",
+   "account_id": "3cea829c-7d9a-48d5-b5c4-18dbb416605d",
+   "first_name": "Adrienne",
+   "job_title": "Managing Partner",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "treatyoakproperties.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "300 Villa Oaks Cir # A",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "3cea829c-7d9a-48d5-b5c4-18dbb416605d",
+     "domain": "treatyoakproperties.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; The firm's own site (treatyoakproperties.com) states availability is managed through MLS status flags and lists /available-properties as the public feed. A REMAX mirror of its MLS feed shows multiple active rental listings credited to Treaty Oak Property Management in the 78745/78744 Austin zips, including 300 Villa Oaks Cir # A, 8108/8200 West Gate Blvd # A, 5301 Indio Cir # A, 7004 Circle S Rd # B, 2406 Berkett Dr # A. Zillow pages for these addresses (with and without unit suffixes) all returned 'Off market' with no price-history rows, so no explicit days figure could be sourced."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "3cea829c-7d9a-48d5-b5c4-18dbb416605d",
+     "domain": "treatyoakproperties.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "300 Villa Oaks Cir # A",
+     "source_url": "https://www.remax.com/tx/austin/home-details/300-villa-oaks-cir-a-austin-tx-78745/14454292226397319180/M00000589/7145474",
+     "evidence": "REMAX listing page names 'Treaty Oak Property Management, Jake Howdeshell' as the listing office, status Active; the firm's own available-properties page is an MLS-fed widget (JS-rendered, could not list addresses directly) but confirms availability is tracked via MLS status."
+    }
+   },
+   "allowed_numbers": [
+    "300",
+    "2406",
+    "5301",
+    "7004",
+    "8108",
+    "8200",
+    "78744",
+    "78745"
+   ],
+   "body": ""
+  },
+  "e3affd46-3ae5-4ad5-aab4-446c295be9b8": {
+   "record_id": "e3affd46-3ae5-4ad5-aab4-446c295be9b8",
+   "account_id": "4423da57-8737-46a9-be4b-d3d4eceec194",
+   "first_name": "Daniel",
+   "job_title": "Managing Director & Director of Leasing",
+   "persona": "Head of leasing",
+   "level": "L3",
+   "company_domain": "jp-co.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4091651"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "Yale 25 Station Apartments",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "4423da57-8737-46a9-be4b-d3d4eceec194",
+     "domain": "jp-co.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; jp-co.com is a commercial/office/industrial/retail developer (Jordon Perlmutter & Co., Denver) with exactly one residential property in its portfolio, Yale 25 Station Apartments, whose dedicated site has a live 'Floor Plans & Availability' and 'Specials' page with an on-site.com application link."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "4423da57-8737-46a9-be4b-d3d4eceec194",
+     "domain": "jp-co.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "Yale 25 Station Apartments",
+     "source_url": "https://www.yale25stationapartments.com/floorplans/",
+     "evidence": "jp-co.com's own 'properties' page links directly to this apartment community (www.jp-co.com/yale25-station-apartments), which maintains its own leasing site with a live Floor Plans & Availability page and online application link Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "25"
+   ],
+   "body": ""
+  },
+  "49b31ea8-a543-48db-b452-d9192484a985": {
+   "record_id": "49b31ea8-a543-48db-b452-d9192484a985",
+   "account_id": "4f03b9bd-0930-49e8-8e58-fe06a1c664c5",
+   "first_name": "Tod",
+   "job_title": "Principal/Broker, PRM\u00ae",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "rpmlv.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "with_days",
+   "listing_name": "7014 Solano Canyon Ave",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "4f03b9bd-0930-49e8-8e58-fe06a1c664c5",
+     "domain": "rpmlv.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "with_days",
+     "source_url": "",
+     "evidence": "listing_model per-address; Zillow's price history for 7014 Solano Canyon Ave shows the latest 'Listed for rent' event on 8/15/2026 at $3,500; today (10/7/2026) minus that date is 53 days, within the 30-69 window, and the listing is still live on RPM Las Vegas's own AppFolio feed today."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "4f03b9bd-0930-49e8-8e58-fe06a1c664c5",
+     "domain": "rpmlv.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "7014 Solano Canyon Ave",
+     "source_url": "https://www.zillow.com/homes/7014-Solano-Canyon-Ave-Las-Vegas,-NV-89113_rb/",
+     "evidence": "Address matches exactly on RPM Las Vegas's own AppFolio feed (rpmnv013.appfolio.com/listings/listings), where it is live today as 'Incredible Private Pool, Spa & Gourmet Kitchen with Open Floor Plan' Still on the firm feed today."
+    },
+    "listing_days": {
+     "scope": "account",
+     "account_id": "4f03b9bd-0930-49e8-8e58-fe06a1c664c5",
+     "domain": "rpmlv.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_days",
+     "value": "53",
+     "source_url": "https://www.zillow.com/homes/7014-Solano-Canyon-Ave-Las-Vegas,-NV-89113_rb/",
+     "evidence": "zillow_listed_for_rent; 2026-10-07 minus listed 2026-08-15"
+    }
+   },
+   "allowed_numbers": [
+    "3",
+    "7",
+    "8",
+    "07",
+    "08",
+    "10",
+    "15",
+    "30",
+    "53",
+    "69",
+    "013",
+    "500",
+    "2026",
+    "7014"
+   ],
+   "body": ""
+  },
+  "2f312aa1-0f3b-4e00-bacb-857ae0d1834f": {
+   "record_id": "2f312aa1-0f3b-4e00-bacb-857ae0d1834f",
+   "account_id": "402a8653-6c33-447b-a58b-f6597a345608",
+   "first_name": "Michael",
+   "job_title": "FOUNDING BROKER",
+   "persona": "C-suite",
+   "level": "L4",
+   "company_domain": "seasidepropertiesinc.com",
+   "use_case": "slow-listing",
+   "campaign_ids": [
+    "4086413"
+   ],
+   "lane": "sales",
+   "held": false,
+   "category": "no_days",
+   "listing_name": "606 Raymond Ave #4",
+   "facts": {
+    "listing_category": {
+     "scope": "account",
+     "account_id": "402a8653-6c33-447b-a58b-f6597a345608",
+     "domain": "seasidepropertiesinc.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_category",
+     "value": "no_days",
+     "source_url": "",
+     "evidence": "listing_model apartment-community; Seaside Properties, Inc. manages apartment buildings and single-family homes in West LA/Santa Monica and runs its own per-building availability pages rather than a unified feed. Its 6th-Raymond-Highland building page currently advertises one open unit, '606 Raymond Ave. #4, Santa Monica, CA. 90405' ('New 1 Bedroom in Ocean Park!'), fetched live today with no days-on-market figure given (undated availability, consistent with the firm's building-page format)."
+    },
+    "listing_name": {
+     "scope": "account",
+     "account_id": "402a8653-6c33-447b-a58b-f6597a345608",
+     "domain": "seasidepropertiesinc.com",
+     "found_at": "2026-10-07",
+     "expires_at": "2026-10-09",
+     "name": "listing_name",
+     "value": "606 Raymond Ave #4",
+     "source_url": "https://seasidepropertiesinc.com/6th-raymnd-highlnd-page",
+     "evidence": "Listed directly on the firm's own property page for its 2807 6th St / 600-606 Raymond Ave / 2806 Highland Ave building complex, with unit number, description, and rent ($2,750) given by Seaside Properties itself. Still on the firm feed today."
+    }
+   },
+   "allowed_numbers": [
+    "1",
+    "2",
+    "4",
+    "6",
+    "600",
+    "606",
+    "750",
+    "2806",
+    "2807",
+    "90405"
+   ],
+   "body": ""
+  }
+ },
+ "batches": {
+  "openers": [
+   [
+    "373362f6-1b64-47f9-9da8-f1744e6d8783",
+    "5dc0aef7-45f8-41ea-bea3-c380cfa0746c",
+    "1a866b92-6626-4316-9518-705dc18da8dd",
+    "862b07c8-0eb8-4305-8668-be9a7186ef84",
+    "9b4dfbd1-c0bf-4694-80b1-df4d6753bfe4",
+    "e0d6ecf0-c8e6-4b9d-ad63-0ec9669d4018",
+    "9ad5425e-60a8-4cfb-a869-d456ecb7206f",
+    "e3affd46-3ae5-4ad5-aab4-446c295be9b8",
+    "49b31ea8-a543-48db-b452-d9192484a985",
+    "2f312aa1-0f3b-4e00-bacb-857ae0d1834f"
+   ]
+  ]
+ },
+ "skipped": [
+  {
+   "id": "6c6301c6-3353-48c9-864b-8790c49f88ea",
+   "reason": "openers:held",
+   "detail": "row 2 (weststarmanagement.com): pick is held"
+  },
+  {
+   "id": "195d3a2a-e64e-4d10-ac09-2f30b76386a7",
+   "reason": "openers:held",
+   "detail": "row 3 (scaliserealestate.com): pick is held"
+  },
+  {
+   "id": "1f2f236f-326b-4e21-a8a0-ada0815bf65a",
+   "reason": "openers:not_sales",
+   "detail": "row 4 (prohomeman.com): lane content"
+  },
+  {
+   "id": "20576e30-4f6a-46ef-8cfa-46e1f8f5414c",
+   "reason": "openers:not_sales",
+   "detail": "row 7 (metropolitan-florida.com): lane content"
+  },
+  {
+   "id": "5e7eba2a-0c18-4567-a92f-5f210f9ac7b5",
+   "reason": "openers:not_sales",
+   "detail": "row 8 (jogipdfw.com): lane content"
+  },
+  {
+   "id": "e6dc65ab-ba9e-4892-873b-2275d540f8af",
+   "reason": "openers:held",
+   "detail": "row 9 (wilkinsonpm.com): pick is held"
+  },
+  {
+   "id": "72ca2b73-8836-44fe-ae77-7d6e27fd773a",
+   "reason": "openers:not_sales",
+   "detail": "row 10 (rpmmidwest.com): lane content"
+  },
+  {
+   "id": "c7d2c412-c97a-4092-922c-cbb5ffb79118",
+   "reason": "openers:held",
+   "detail": "row 14 (losangelespropertymanagementgroup.com): pick is held"
+  },
+  {
+   "id": "d46d2441-fdef-45e4-a5ef-651a9846daf7",
+   "reason": "openers:not_sales",
+   "detail": "row 15 (coakleyrealty.com): lane content"
+  },
+  {
+   "id": "f268b6d5-1924-43af-82bc-2e1629e2ffda",
+   "reason": "openers:not_sales",
+   "detail": "row 16 (rentcwp.com): lane content"
+  },
+  {
+   "id": "0b1fb8e0-1454-46be-995a-2f401c419c5c",
+   "reason": "openers:not_sales",
+   "detail": "row 17 (puhc.org): lane content"
+  },
+  {
+   "id": "6e97a8e2-a8a3-47f8-9247-e838a69cd6c4",
+   "reason": "openers:held",
+   "detail": "row 18 (horizoncompanies.cc): pick is held"
+  },
+  {
+   "id": "90496fcc-f5db-471c-a1bd-d6f6cdbf170e",
+   "reason": "openers:held",
+   "detail": "row 19 (ulyssesdevelopment.com): pick is held"
+  },
+  {
+   "id": "cae9bb08-9a05-4ca0-a4da-07c36499884b",
+   "reason": "openers:not_sales",
+   "detail": "row 23 (jp-co.com): lane content"
+  },
+  {
+   "id": "bc71bf09-073e-4a42-bd71-3c7fe798c0e5",
+   "reason": "openers:held",
+   "detail": "row 25 (therealtyfactor.com): pick is held"
+  }
+ ],
+ "ingested_at": "2026-10-07T20:12:27Z"
+}

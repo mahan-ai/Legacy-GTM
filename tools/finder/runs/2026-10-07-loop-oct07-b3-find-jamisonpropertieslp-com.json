@@ -1,0 +1,297 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-07-loop-oct07-b3-find-jamisonpropertieslp-com",
+ "label": "loop-oct07-b3-find-jamisonpropertieslp-com",
+ "started": "2026-10-07T19:39:16Z",
+ "ended": "2026-10-07T19:40:28Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:jamisonpropertieslp.com",
+     "reason": "identity:name_fix",
+     "detail": "Mason Apartments -> Jamison Properties"
+    }
+   ],
+   "seconds": 6.115
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 2,
+   "stopped": [
+    {
+     "id": "pull:jamisonpropertieslp.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:jamisonpropertieslp.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    }
+   ],
+   "flags": [],
+   "seconds": 16.758
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "site:jamisonpropertieslp.com",
+     "reason": "website:no_people",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 30.375
+  },
+  {
+   "name": "extract",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "label",
+   "arrived": 7,
+   "passed": 5,
+   "stopped": [
+    {
+     "id": "li:jamisonpropertieslp.com:ACwAAFlXpEgBuJNp6RJ1ROHW_IOZPg9pPzEl1CM",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "li:jamisonpropertieslp.com:ACwAAADPwHgB_gL0n316iayb7L0wL0Jm95VvXfI",
+     "reason": "label:different_company",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:jamisonpropertieslp.com:ACwAABBxFkEBE91kl6wRTlY2JLoY4D7MExQPotA",
+     "reason": "label:company_mismatch",
+     "detail": "Jamison Properties, LP"
+    },
+    {
+     "id": "li:jamisonpropertieslp.com:ACwAABBxFkEBE91kl6wRTlY2JLoY4D7MExQPotA",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:jamisonpropertieslp.com:ACwAAARh7R0BNfun320MMjXljLwEAihB1eBwrAc",
+     "reason": "label:company_mismatch",
+     "detail": "Jamison Properties"
+    },
+    {
+     "id": "li:jamisonpropertieslp.com:ACwAAARh7R0BNfun320MMjXljLwEAihB1eBwrAc",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:jamisonpropertieslp.com:ACwAAAH1NWcBE9SjziBz4wmNuUW4P-CuuDDgzsY",
+     "reason": "label:company_mismatch",
+     "detail": "Jamison Properties Inc"
+    },
+    {
+     "id": "li:jamisonpropertieslp.com:ACwAAAH1NWcBE9SjziBz4wmNuUW4P-CuuDDgzsY",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:jamisonpropertieslp.com:ACwAAAUX7XEBYE3Yv6NfnE-8dSihsAjDtTDHet4",
+     "reason": "label:company_mismatch",
+     "detail": "Jamison Properties"
+    },
+    {
+     "id": "li:jamisonpropertieslp.com:ACwAAAUX7XEBYE3Yv6NfnE-8dSihsAjDtTDHet4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    },
+    {
+     "id": "li:jamisonpropertieslp.com:ACwAAADPwHgB_gL0n316iayb7L0wL0Jm95VvXfI",
+     "reason": "label:company_mismatch",
+     "detail": "PMI West Suburban, LLC"
+    },
+    {
+     "id": "li:jamisonpropertieslp.com:ACwAADjtzFIBD_sNqkjv-2WkREAXll1oDmX9Cg4",
+     "reason": "label:company_mismatch",
+     "detail": "Jamison Properties, LP"
+    },
+    {
+     "id": "li:jamisonpropertieslp.com:ACwAADjtzFIBD_sNqkjv-2WkREAXll1oDmX9Cg4",
+     "reason": "label:model",
+     "detail": "confirmed"
+    }
+   ],
+   "seconds": 17.949
+  },
+  {
+   "name": "merge",
+   "arrived": 5,
+   "passed": 5,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:jamisonpropertieslp.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0565,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000439,
+  "total_usd": 0.0569,
+  "accounts_searched": 1,
+  "people": 5,
+  "usd_per_account": 0.0569,
+  "usd_per_person": 0.0114
+ },
+ "timings": {
+  "total_seconds": 71.197,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 6.115,
+   "linkedin": 16.758,
+   "website": 30.375,
+   "extract": 0.0,
+   "label": 17.949,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-07-loop-oct07-b3-find-jamisonpropertieslp-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-07-loop-oct07-b3-find-jamisonpropertieslp-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-07",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0569,
+   "by_kind": {
+    "persona_profile": 0.0565,
+    "llm_extract": 0.0001,
+    "llm_persona": 0.0003
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 7,
+    "distinct_rows": 7,
+    "batches": 1,
+    "answered": 7,
+    "retried": 0,
+    "usd": 0.00032,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "jamisonpropertieslp.com",
+    "record_id": "441e61ad-d070-4c7a-a219-8fe4a65adb82",
+    "identity": {
+     "attio_name": "Mason Apartments",
+     "site_name": "Jamison Properties",
+     "name_source": "og_site_name",
+     "name_action": "write",
+     "attio_linkedin": "https://www.linkedin.com/company/jamison-properties-inc",
+     "linkedin": "https://www.linkedin.com/company/jamison-properties-inc",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": "attio name shares no word with 'jamisonpropertieslp'; the site's og_site_name does"
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 6
+     },
+     "L": {
+      "status": "passed",
+      "people": 1
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "website:no_people",
+    "pages": [],
+    "people_found": 5,
+    "by_persona": {
+     "C-suite": 4,
+     "Leasing agent": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "write": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [
+    {
+     "domain": "jamisonpropertieslp.com",
+     "old": "Mason Apartments",
+     "new": "Jamison Properties",
+     "source": "og_site_name"
+    }
+   ],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 4,
+   "Leasing agent": 1
+  },
+  "found_via_counts": {
+   "linkedin": 5
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "jamisonpropertieslp.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}

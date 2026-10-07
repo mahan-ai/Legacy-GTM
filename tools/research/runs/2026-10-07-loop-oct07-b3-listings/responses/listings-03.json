@@ -1,0 +1,50 @@
+{
+  "batch": 3,
+  "accounts": [
+    {
+      "account_id": "58a031b1-8ef9-4702-98cd-49eff9c5367a",
+      "domain": "prohomeman.com",
+      "name": "Progressive Homeowner Management, Inc. (PHMI)",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "prohomeman.com (a static, Yahoo/Turbify-hosted brochure site, copyright 2011) has no listings page in its nav (Home, Services, About Us, Contact Us). Its Services page states PHMI will 'co-op with other realtors to get property leased' and 'have the best realtors handle the leasing aspects' rather than running their own feed.",
+      "unknowns": "No AppFolio/Buildium/Rentvine/ShowMojo/Tenant Turner page found for PHMI via search; BBB and propertymanagerdirectory.com profiles confirm the company's identity and Houston address but carry no listings."
+    },
+    {
+      "account_id": "5f39126c-1e90-4154-beeb-5a806bff871a",
+      "domain": "therealtyfactor.com",
+      "name": "The Realty Factor",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "therealtyfactor.com/home/property-management/ is a lead-generation page only (tenant screening, rent analysis, vendor coordination pitch to owners); the site's full nav (Selling, Buying, Property Management, Contact Us) has no 'available rentals' or listings page or any AppFolio/Buildium link.",
+      "unknowns": "Could not find any tenant-facing listings feed for The Realty Factor (Longwood/Orlando, FL). Web search surfaced several other Orlando-area PM firms with real listing feeds (RealSource Property Management on AppFolio, RPM Realty on AppFolio, The Listing, Homestead Realty) but none are The Realty Factor's own feed, so they were excluded as not attributable."
+    },
+    {
+      "account_id": "60dd4575-7066-4eea-8352-770fffaa0a76",
+      "domain": "laphamcompany.com",
+      "name": "The Lapham Company",
+      "listing_model": "mixed",
+      "live_listings": 58,
+      "feed_url": "https://www.laphamcompany.com/properties-available",
+      "category": "with_days",
+      "listing": {
+        "name": "the 1-bed at 1898 Alcatraz Ave Apartments",
+        "address_full": "1898 Alcatraz Ave, Unit 3, Berkeley, CA 94703",
+        "days": 65,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-03",
+        "source_url": "https://www.zillow.com/homes/1898-Alcatraz-Avenue-Berkeley,-CA-94703_rb/",
+        "still_live_on_feed": true,
+        "attribution": "laphamcompany.com/for-rent/1898-alcatraz-ave-berkeley/3 shows this exact address and unit as a live 'Apartment for rent' at $1,925/month; the matching Zillow page tags the building as '1p692 - 1898 Alcatraz Ave. Apartments', which is Lapham's own internal building code prefix seen across its other listings (e.g. '1p690' for 1225 Ashby Ave, '1p693' for 3053 Dohr St)."
+      },
+      "evidence": "laphamcompany.com/properties-available lists 58 live units today (2026-10-07). laphamcompany.com/for-rent/1898-alcatraz-ave-berkeley/3 confirms the unit is still available. Zillow's price history for the same address (fetched via Exa) shows the latest 'Listed for rent' row on 8/3/2026 at $1,995, which is 65 days before today — inside the 30-69 day window and under the 70-day cutoff.",
+      "unknowns": "Checked 30 of the 58 live units against Zillow across 6 Exa fetch calls (budget cap); some resolved to the wrong city/region on Zillow even after a retry (e.g. 2468 Bancroft Way, 366 Staten Ave) or had no price-history/listed-date (e.g. 65 Thornton St, 2725 Haste St, several 'off market' pages) and so could not be dated. The remaining ~28 of 58 units were not checked at all — an older-but-still-under-70-day listing may exist among them. Two checked units were 70+ days and excluded (2415 College Ave #27 at 78 days, 2514 College Ave #F at ~106 days, 2132 Roosevelt Ave #6 at ~101 days); 6632 Simson St (confirmed single-family residence, not apartment) was dated at 28 days, under the 30-day with_days floor, so it was not used."
+    }
+  ]
+}

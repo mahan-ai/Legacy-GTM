@@ -1,0 +1,228 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-07-loop-oct07-b3-c2-contact",
+ "label": "loop-oct07-b3-c2-contact",
+ "started": "2026-10-07T19:58:01Z",
+ "ended": "2026-10-07T19:58:50Z",
+ "applied": true,
+ "stages": [
+  {
+   "name": "pick",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "recheck",
+   "arrived": 0,
+   "passed": 0,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "convention",
+   "arrived": 2,
+   "passed": 0,
+   "stopped": [
+    {
+     "id": "53639ca0-2887-4573-a6b6-4d8da82327e3",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    },
+    {
+     "id": "6e97a8e2-a8a3-47f8-9247-e838a69cd6c4",
+     "reason": "convention:no_pattern",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "finders",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "53639ca0-2887-4573-a6b6-4d8da82327e3",
+     "reason": "finder:not_found",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 31.04
+  },
+  {
+   "name": "verify",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 6.139
+  },
+  {
+   "name": "outcome",
+   "arrived": 2,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "53639ca0-2887-4573-a6b6-4d8da82327e3",
+     "reason": "contact:not_found",
+     "detail": "finder:not_found"
+    }
+   ],
+   "flags": [],
+   "seconds": 0.235
+  },
+  {
+   "name": "write",
+   "arrived": 2,
+   "passed": 2,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.108
+  },
+  {
+   "name": "queue",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 5.597
+  }
+ ],
+ "cost": {
+  "total_usd": 0.0167,
+  "by_kind": {
+   "findymail_find": 0.0166,
+   "prospeo_find": 0.0,
+   "anymailfinder_find": 0.0,
+   "verify": 0.0001
+  },
+  "found": 1,
+  "usd_per_found": 0.0167
+ },
+ "timings": {
+  "total_seconds": 44.119,
+  "by_stage": {
+   "pick": 0.0,
+   "recheck": 0.0,
+   "convention": 0.0,
+   "finders": 31.04,
+   "verify": 6.139,
+   "outcome": 0.235,
+   "write": 1.108,
+   "queue": 5.597
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "picks_file": "tools/planner/runs/2026-10-06-loop-oct07-b3-c2-input.json",
+  "today": "2026-10-07",
+  "rows": [
+   {
+    "record_id": "53639ca0-2887-4573-a6b6-4d8da82327e3",
+    "account_id": "441e61ad-d070-4c7a-a219-8fe4a65adb82",
+    "domain": "jamisonpropertieslp.com",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4086413"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "not_found",
+    "reason": "contact:not_found",
+    "detail": "finder:not_found",
+    "email": null,
+    "email_source": null,
+    "email_verification": null,
+    "cost_usd_est": 0.0,
+    "writes": {
+     "contact_checked_at": "2026-10-07"
+    },
+    "written": true,
+    "queue": null,
+    "recheck_invalid": null
+   },
+   {
+    "record_id": "6e97a8e2-a8a3-47f8-9247-e838a69cd6c4",
+    "account_id": "49dfe87b-ca5f-4102-bffe-393ba17b9815",
+    "domain": "horizoncompanies.cc",
+    "level": "L4",
+    "persona": "C-suite",
+    "campaign_ids": [
+     "4091647"
+    ],
+    "needs_contact_in_plan": true,
+    "outcome": "found_verified",
+    "reason": "found",
+    "detail": "",
+    "email": "preston@horizoncompanies.cc",
+    "email_source": "findymail",
+    "email_verification": "Verified",
+    "cost_usd_est": 0.0186,
+    "writes": {
+     "email_addresses": [
+      "preston@horizoncompanies.cc"
+     ],
+     "email_verification": "Verified",
+     "contact_checked_at": "2026-10-07"
+    },
+    "written": true,
+    "queue": "queued",
+    "recheck_invalid": null
+   }
+  ],
+  "outcome_counts": {
+   "found_verified": 1,
+   "found_catch_all": 0,
+   "not_found": 1,
+   "invalid": 0,
+   "catch_all_cap": 0,
+   "api_error": 0
+  },
+  "replace": [
+   "53639ca0-2887-4573-a6b6-4d8da82327e3"
+  ],
+  "rechecked": {
+   "picks": 0,
+   "still_sendable": 0,
+   "fell_through": 0,
+   "replaced": 0
+  },
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.0167,
+   "by_kind": {
+    "findymail_find": 0.0166,
+    "prospeo_find": 0.0,
+    "anymailfinder_find": 0.0,
+    "verify": 0.0001
+   }
+  },
+  "catch_all": {
+   "jamisonpropertieslp.com": "No",
+   "horizoncompanies.cc": "No"
+  },
+  "catch_all_control": {},
+  "attio_writes": [
+   {
+    "domain": "horizoncompanies.cc",
+    "record_id": "49dfe87b-ca5f-4102-bffe-393ba17b9815",
+    "email_convention": "first",
+    "catch_all": null,
+    "written": [
+     "email_convention"
+    ],
+    "skipped": []
+   }
+  ],
+  "conventions": {
+   "horizoncompanies.cc": "first"
+  }
+ }
+}

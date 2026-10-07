@@ -1,0 +1,101 @@
+{
+  "batch": 2,
+  "accounts": [
+    {
+      "account_id": "441e61ad-d070-4c7a-a219-8fe4a65adb82",
+      "domain": "jamisonpropertieslp.com",
+      "name": "Jamison Properties",
+      "listing_model": "apartment-community",
+      "live_listings": 30,
+      "feed_url": "https://www.jamisonpropertieslp.com",
+      "category": "no_days",
+      "listing": {
+        "name": "Harper Apartments",
+        "address_full": "Los Angeles, CA",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.jamisonpropertieslp.com/harper-apartments",
+        "still_live_on_feed": true,
+        "attribution": "Listed as one of Jamison Properties' own apartment communities on its homepage navigation (www.jamisonpropertieslp.com); the Harper Apartments page itself shows Studio floor plans and an Apply link"
+      },
+      "evidence": "jamisonpropertieslp.com homepage links to 30+ named apartment communities (e.g. Harper, Hana, Luna, Kurve Apartments); Harper Apartments' own page shows live Studio floor plans with an Apply button, confirming the community model and current leasing activity.",
+      "unknowns": "No per-unit vacancy dates are published anywhere on the site (consistent with the apartment-community model); could not determine which specific unit, if any, is the single oldest-open one."
+    },
+    {
+      "account_id": "4423da57-8737-46a9-be4b-d3d4eceec194",
+      "domain": "jp-co.com",
+      "name": "Jordon Perlmutter & Co.",
+      "listing_model": "apartment-community",
+      "live_listings": 1,
+      "feed_url": "https://www.yale25stationapartments.com/floorplans/",
+      "category": "no_days",
+      "listing": {
+        "name": "Yale 25 Station Apartments",
+        "address_full": "5121 Yale Ave, Denver, CO 80222",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.yale25stationapartments.com/floorplans/",
+        "still_live_on_feed": true,
+        "attribution": "jp-co.com's own 'properties' page links directly to this apartment community (www.jp-co.com/yale25-station-apartments), which maintains its own leasing site with a live Floor Plans & Availability page and online application link"
+      },
+      "evidence": "jp-co.com is a commercial/office/industrial/retail developer (Jordon Perlmutter & Co., Denver) with exactly one residential property in its portfolio, Yale 25 Station Apartments, whose dedicated site has a live 'Floor Plans & Availability' and 'Specials' page with an on-site.com application link.",
+      "unknowns": "The floor-plan/availability grid on the community site is JS-rendered and could not be read for specific open unit numbers or per-unit dates; no Zillow/MLS/Zumper/HotPads page for this community was checked within budget."
+    },
+    {
+      "account_id": "49dfe87b-ca5f-4102-bffe-393ba17b9815",
+      "domain": "horizoncompanies.cc",
+      "name": "Horizon Companies",
+      "listing_model": "none-found",
+      "live_listings": 0,
+      "feed_url": "",
+      "category": "none",
+      "listing": null,
+      "evidence": "Horizon Companies' own property-management page states it 'carefully selects the best property management companies in the industry to assist' with its residential communities, i.e. its apartment developments are leased and managed by third-party operators, not Horizon itself. No Horizon-branded listing feed, portfolio/property list, or leasing page was found on horizoncompanies.cc.",
+      "unknowns": "Could not identify which specific third-party managers operate Horizon's individual buildings, or whether any of those buildings have open units, since per the attribution rule a building Horizon developed but someone else manages is not Horizon's own listing."
+    },
+    {
+      "account_id": "4d89b71f-80d8-4176-bef8-e0fbd1e2ef46",
+      "domain": "losangelespropertymanagementgroup.com",
+      "name": "Los Angeles Property Management Group",
+      "listing_model": "per-address",
+      "live_listings": 76,
+      "feed_url": "https://www.losangelespropertymanagementgroup.com/listings/",
+      "category": "no_days",
+      "listing": {
+        "name": "the 1-bed at 5618 Harold Way",
+        "address_full": "5618 Harold Way - 2, Los Angeles, CA 90028",
+        "days": null,
+        "days_signal": null,
+        "listed_date": null,
+        "source_url": "https://www.losangelespropertymanagementgroup.com/listings/",
+        "still_live_on_feed": true,
+        "attribution": "Live on LAPMG's own AppFolio listings feed (losangelespropertymanagementgroup.com/listings/) today, titled with LAPMG's standard '***MOVE-IN SPECIAL 1.5 MONTH FREE RENT***' template shared across its other units"
+      },
+      "evidence": "LAPMG's own AppFolio feed (76 live listing-item blocks today) carries several units at 5618 Harold Way, each advertising a 1.5-month-free move-in special, the largest/longest-running incentive pattern on the feed; Zillow's rental page for this address (zillow.com/apartments/los-angeles-ca/1443-n.-fuller-avenue and others) and Zumper did not surface a 'Listed for rent' date or days-on-market count for this specific address, and Exa's Zillow fetch repeatedly mis-resolved other LA addresses on this feed to unrelated cities (e.g. Turlock, Lake Forest IL), so no explicit day count could be sourced within budget.",
+      "unknowns": "No with_days-qualifying source (Zillow price history, MLS list date, Zumper days-on-market, HotPads listed date) was found for any LAPMG scattered-site address within the 25-call budget; the 1.5-month-free special suggests this unit has been open longer than LAPMG's many 'Available Now' listings with no special, but that is inference, not a sourced day count."
+    },
+    {
+      "account_id": "4f03b9bd-0930-49e8-8e58-fe06a1c664c5",
+      "domain": "rpmlv.com",
+      "name": "Rentmax Property Management (RPM Las Vegas)",
+      "listing_model": "per-address",
+      "live_listings": 14,
+      "feed_url": "https://rpmnv013.appfolio.com/listings/listings",
+      "category": "with_days",
+      "listing": {
+        "name": "7014 Solano Canyon Ave",
+        "address_full": "7014 Solano Canyon Ave, Las Vegas, NV 89113",
+        "days": 53,
+        "days_signal": "zillow_listed_for_rent",
+        "listed_date": "2026-08-15",
+        "source_url": "https://www.zillow.com/homes/7014-Solano-Canyon-Ave-Las-Vegas,-NV-89113_rb/",
+        "still_live_on_feed": true,
+        "attribution": "Address matches exactly on RPM Las Vegas's own AppFolio feed (rpmnv013.appfolio.com/listings/listings), where it is live today as 'Incredible Private Pool, Spa & Gourmet Kitchen with Open Floor Plan'"
+      },
+      "evidence": "Zillow's price history for 7014 Solano Canyon Ave shows the latest 'Listed for rent' event on 8/15/2026 at $3,500; today (10/7/2026) minus that date is 53 days, within the 30-69 window, and the listing is still live on RPM Las Vegas's own AppFolio feed today.",
+      "unknowns": "Checked 9 of the 14 live addresses on the feed (3649 Van Dyke Ave, 7701 W Robindale Rd, 7305 Halo Falls St, and 2611 S Durango Dr resolved to unrelated for-sale/Zestimate pages or the wrong unit on Zillow and were excluded); the remaining untried addresses (2342 Viewcrest Rd at 75 days was too old to pick) were not all exhaustively re-tried, so a slightly older-but-still-under-70-days listing elsewhere on the feed cannot be fully ruled out."
+    }
+  ]
+}

@@ -1,0 +1,303 @@
+{
+  "run_id": "2026-10-07-loop-oct07-b3-listings",
+  "generated_at": "2026-10-07T19:52:57Z",
+  "facts": [
+    {
+      "scope": "account",
+      "account_id": "3cea829c-7d9a-48d5-b5c4-18dbb416605d",
+      "domain": "treatyoakproperties.com",
+      "found_at": "2026-10-07",
+      "expires_at": "2026-10-09",
+      "name": "listing_category",
+      "value": "no_days",
+      "source_url": "",
+      "evidence": "listing_model per-address; The firm's own site (treatyoakproperties.com) states availability is managed through MLS status flags and lists /available-properties as the public feed. A REMAX mirror of its MLS feed shows multiple active rental listings credited to Treaty Oak Property Management in the 78745/78744 Austin zips, including 300 Villa Oaks Cir # A, 8108/8200 West Gate Blvd # A, 5301 Indio Cir # A, 7004 Circle S Rd # B, 2406 Berkett Dr # A. Zillow pages for these addresses (with and without unit suffixes) all returned 'Off market' with no price-history rows, so no explicit days figure could be sourced."
+    },
+    {
+      "scope": "account",
+      "account_id": "3cea829c-7d9a-48d5-b5c4-18dbb416605d",
+      "domain": "treatyoakproperties.com",
+      "found_at": "2026-10-07",
+      "expires_at": "2026-10-09",
+      "name": "listing_name",
+      "value": "300 Villa Oaks Cir # A",
+      "source_url": "https://www.remax.com/tx/austin/home-details/300-villa-oaks-cir-a-austin-tx-78745/14454292226397319180/M00000589/7145474",
+      "evidence": "REMAX listing page names 'Treaty Oak Property Management, Jake Howdeshell' as the listing office, status Active; the firm's own available-properties page is an MLS-fed widget (JS-rendered, could not list addresses directly) but confirms availability is tracked via MLS status."
+    },
+    {
+      "scope": "account",
+      "account_id": "3d527591-257f-4015-a8c2-53f53e6bf89a",
+      "domain": "wpminc.net",
+      "found_at": "2026-10-07",
+      "expires_at": "2026-10-09",
+      "name": "listing_category",
+      "value": "no_days",
+      "source_url": "",
+      "evidence": "listing_model mixed; wpminc.net's own /all-availability page is JS-rendered and did not expose listing data via fetch, but the firm's Zillow leasing-agent profile (zillow.com/profile/wpmleasing) shows ~10 current 'For rent' listings across Raleigh/Cary/Durham. Checked candidate homes (119 Wilmot Dr, 4812 Radcliff Rd, 4717 Radcliff Rd, 3408 Monsieur Ct): 4717 Radcliff Rd's latest 'Listed for rent' was 5/11/2026 (~149 days, over 70, excluded); 4812 Radcliff Rd's description named a different manager (Resolute Property Management) and was excluded; 119 Wilmot Dr (listed 8/7/2026, ~61 days) had no explicit Wilson PM source tag shown and attribution could not be confirmed. 3408 Monsieur Ct carries explicit Wilson Property Management source tags but no price-history date was available in the fetched content."
+    },
+    {
+      "scope": "account",
+      "account_id": "3d527591-257f-4015-a8c2-53f53e6bf89a",
+      "domain": "wpminc.net",
+      "found_at": "2026-10-07",
+      "expires_at": "2026-10-09",
+      "name": "listing_name",
+      "value": "3408 Monsieur Ct",
+      "source_url": "https://www.zillow.com/homedetails/3408-Monsieur-Ct-Raleigh-NC-27610/65344647_zpid/",
+      "evidence": "Zillow listing page shows multiple 'Source: Wilson Property Management' / 'Wilson Property Management, Inc' MLS source tags for this address; description is a standard single-family rental template consistent with the firm's other listings."
+    },
+    {
+      "scope": "account",
+      "account_id": "3f667189-c292-4a22-9985-754ed1d52c3e",
+      "domain": "metropolitan-florida.com",
+      "found_at": "2026-10-07",
+      "expires_at": "2026-10-09",
+      "name": "listing_category",
+      "value": "with_days",
+      "source_url": "",
+      "evidence": "listing_model per-address; Metropolitan Real Estate Solutions' Buildium resident portal (mres.managebuilding.com) lists 5 Featured Rentals today, including 4753 Terrace Bluff Street at $3,950. Zillow's price history for that address shows the latest 'Listed for rent' row dated 8/25/2026 ($3,950), giving 43 days as of 2026-10-07 -- within the 30-69 window. Two other candidates on the same feed (2359 Pocky Way, 1063 S. Hiawassee Rd #1628) both had their latest Zillow 'Listed for rent' date at 4/20/2026 (~170 days), over the 70-day cutoff, so excluded."
+    },
+    {
+      "scope": "account",
+      "account_id": "3f667189-c292-4a22-9985-754ed1d52c3e",
+      "domain": "metropolitan-florida.com",
+      "found_at": "2026-10-07",
+      "expires_at": "2026-10-09",
+      "name": "listing_name",
+      "value": "4753 Terrace Bluff Street",
+      "source_url": "https://www.zillow.com/homes/4753-Terrace-Bluff-Street-Winter-Garden,-FL-34787_rb/",
+      "evidence": "Exact address, price ($3,950) and description (Amelia floor plan, The Enclave at Hamlin) match the firm's own Buildium 'Featured Rentals' feed entry verbatim. Still on the firm feed today."
+    },
+    {
+      "scope": "account",
+      "account_id": "3f667189-c292-4a22-9985-754ed1d52c3e",
+      "domain": "metropolitan-florida.com",
+      "found_at": "2026-10-07",
+      "expires_at": "2026-10-09",
+      "name": "listing_days",
+      "value": "43",
+      "source_url": "https://www.zillow.com/homes/4753-Terrace-Bluff-Street-Winter-Garden,-FL-34787_rb/",
+      "evidence": "zillow_listed_for_rent; 2026-10-07 minus listed 2026-08-25"
+    },
+    {
+      "scope": "account",
+      "account_id": "402a8653-6c33-447b-a58b-f6597a345608",
+      "domain": "seasidepropertiesinc.com",
+      "found_at": "2026-10-07",
+      "expires_at": "2026-10-09",
+      "name": "listing_category",
+      "value": "no_days",
+      "source_url": "",
+      "evidence": "listing_model apartment-community; Seaside Properties, Inc. manages apartment buildings and single-family homes in West LA/Santa Monica and runs its own per-building availability pages rather than a unified feed. Its 6th-Raymond-Highland building page currently advertises one open unit, '606 Raymond Ave. #4, Santa Monica, CA. 90405' ('New 1 Bedroom in Ocean Park!'), fetched live today with no days-on-market figure given (undated availability, consistent with the firm's building-page format)."
+    },
+    {
+      "scope": "account",
+      "account_id": "402a8653-6c33-447b-a58b-f6597a345608",
+      "domain": "seasidepropertiesinc.com",
+      "found_at": "2026-10-07",
+      "expires_at": "2026-10-09",
+      "name": "listing_name",
+      "value": "606 Raymond Ave #4",
+      "source_url": "https://seasidepropertiesinc.com/6th-raymnd-highlnd-page",
+      "evidence": "Listed directly on the firm's own property page for its 2807 6th St / 600-606 Raymond Ave / 2806 Highland Ave building complex, with unit number, description, and rent ($2,750) given by Seaside Properties itself. Still on the firm feed today."
+    },
+    {
+      "scope": "account",
+      "account_id": "422a63b9-e6a5-4a71-aa11-bfe6c72d8fd9",
+      "domain": "puhc.org",
+      "found_at": "2026-10-07",
+      "expires_at": "2026-10-09",
+      "name": "listing_category",
+      "value": "none",
+      "source_url": "",
+      "evidence": "listing_model none-found; PUHC is a 501(c)3 nonprofit that owns/self-developed roughly 1,000 units of affordable/Section 8/tax-credit housing in the Pico-Union/Westlake/East LA area, financed via HUD, CHFA, HCD, LAHD and CRA. Its own site has no public 'available rentals' page with unit-level listings -- only tenant portal/rent-pay and maintenance-request pages. Its /management/ page states day-to-day property management is handled by a separate company, Genessy Management and Development (GMD, genessy.com), not PUHC itself."
+    },
+    {
+      "scope": "account",
+      "account_id": "441e61ad-d070-4c7a-a219-8fe4a65adb82",
+      "domain": "jamisonpropertieslp.com",
+      "found_at": "2026-10-07",
+      "expires_at": "2026-10-09",
+      "name": "listing_category",
+      "value": "no_days",
+      "source_url": "",
+      "evidence": "listing_model apartment-community; jamisonpropertieslp.com homepage links to 30+ named apartment communities (e.g. Harper, Hana, Luna, Kurve Apartments); Harper Apartments' own page shows live Studio floor plans with an Apply button, confirming the community model and current leasing activity."
+    },
+    {
+      "scope": "account",
+      "account_id": "441e61ad-d070-4c7a-a219-8fe4a65adb82",
+      "domain": "jamisonpropertieslp.com",
+      "found_at": "2026-10-07",
+      "expires_at": "2026-10-09",
+      "name": "listing_name",
+      "value": "Harper Apartments",
+      "source_url": "https://www.jamisonpropertieslp.com/harper-apartments",
+      "evidence": "Listed as one of Jamison Properties' own apartment communities on its homepage navigation (www.jamisonpropertieslp.com); the Harper Apartments page itself shows Studio floor plans and an Apply link Still on the firm feed today."
+    },
+    {
+      "scope": "account",
+      "account_id": "4423da57-8737-46a9-be4b-d3d4eceec194",
+      "domain": "jp-co.com",
+      "found_at": "2026-10-07",
+      "expires_at": "2026-10-09",
+      "name": "listing_category",
+      "value": "no_days",
+      "source_url": "",
+      "evidence": "listing_model apartment-community; jp-co.com is a commercial/office/industrial/retail developer (Jordon Perlmutter & Co., Denver) with exactly one residential property in its portfolio, Yale 25 Station Apartments, whose dedicated site has a live 'Floor Plans & Availability' and 'Specials' page with an on-site.com application link."
+    },
+    {
+      "scope": "account",
+      "account_id": "4423da57-8737-46a9-be4b-d3d4eceec194",
+      "domain": "jp-co.com",
+      "found_at": "2026-10-07",
+      "expires_at": "2026-10-09",
+      "name": "listing_name",
+      "value": "Yale 25 Station Apartments",
+      "source_url": "https://www.yale25stationapartments.com/floorplans/",
+      "evidence": "jp-co.com's own 'properties' page links directly to this apartment community (www.jp-co.com/yale25-station-apartments), which maintains its own leasing site with a live Floor Plans & Availability page and online application link Still on the firm feed today."
+    },
+    {
+      "scope": "account",
+      "account_id": "49dfe87b-ca5f-4102-bffe-393ba17b9815",
+      "domain": "horizoncompanies.cc",
+      "found_at": "2026-10-07",
+      "expires_at": "2026-10-09",
+      "name": "listing_category",
+      "value": "none",
+      "source_url": "",
+      "evidence": "listing_model none-found; Horizon Companies' own property-management page states it 'carefully selects the best property management companies in the industry to assist' with its residential communities, i.e. its apartment developments are leased and managed by third-party operators, not Horizon itself. No Horizon-branded listing feed, portfolio/property list, or leasing page was found on horizoncompanies.cc."
+    },
+    {
+      "scope": "account",
+      "account_id": "4d89b71f-80d8-4176-bef8-e0fbd1e2ef46",
+      "domain": "losangelespropertymanagementgroup.com",
+      "found_at": "2026-10-07",
+      "expires_at": "2026-10-09",
+      "name": "listing_category",
+      "value": "no_days",
+      "source_url": "",
+      "evidence": "listing_model per-address; LAPMG's own AppFolio feed (76 live listing-item blocks today) carries several units at 5618 Harold Way, each advertising a 1.5-month-free move-in special, the largest/longest-running incentive pattern on the feed; Zillow's rental page for this address (zillow.com/apartments/los-angeles-ca/1443-n.-fuller-avenue and others) and Zumper did not surface a 'Listed for rent' date or days-on-market count for this specific address, and Exa's Zillow fetch repeatedly mis-resolved other LA addresses on this feed to unrelated cities (e.g. Turlock, Lake Forest IL), so no explicit day count could be sourced within budget."
+    },
+    {
+      "scope": "account",
+      "account_id": "4d89b71f-80d8-4176-bef8-e0fbd1e2ef46",
+      "domain": "losangelespropertymanagementgroup.com",
+      "found_at": "2026-10-07",
+      "expires_at": "2026-10-09",
+      "name": "listing_name",
+      "value": "the 1-bed at 5618 Harold Way",
+      "source_url": "https://www.losangelespropertymanagementgroup.com/listings/",
+      "evidence": "Live on LAPMG's own AppFolio listings feed (losangelespropertymanagementgroup.com/listings/) today, titled with LAPMG's standard '***MOVE-IN SPECIAL 1.5 MONTH FREE RENT***' template shared across its other units Still on the firm feed today."
+    },
+    {
+      "scope": "account",
+      "account_id": "4f03b9bd-0930-49e8-8e58-fe06a1c664c5",
+      "domain": "rpmlv.com",
+      "found_at": "2026-10-07",
+      "expires_at": "2026-10-09",
+      "name": "listing_category",
+      "value": "with_days",
+      "source_url": "",
+      "evidence": "listing_model per-address; Zillow's price history for 7014 Solano Canyon Ave shows the latest 'Listed for rent' event on 8/15/2026 at $3,500; today (10/7/2026) minus that date is 53 days, within the 30-69 window, and the listing is still live on RPM Las Vegas's own AppFolio feed today."
+    },
+    {
+      "scope": "account",
+      "account_id": "4f03b9bd-0930-49e8-8e58-fe06a1c664c5",
+      "domain": "rpmlv.com",
+      "found_at": "2026-10-07",
+      "expires_at": "2026-10-09",
+      "name": "listing_name",
+      "value": "7014 Solano Canyon Ave",
+      "source_url": "https://www.zillow.com/homes/7014-Solano-Canyon-Ave-Las-Vegas,-NV-89113_rb/",
+      "evidence": "Address matches exactly on RPM Las Vegas's own AppFolio feed (rpmnv013.appfolio.com/listings/listings), where it is live today as 'Incredible Private Pool, Spa & Gourmet Kitchen with Open Floor Plan' Still on the firm feed today."
+    },
+    {
+      "scope": "account",
+      "account_id": "4f03b9bd-0930-49e8-8e58-fe06a1c664c5",
+      "domain": "rpmlv.com",
+      "found_at": "2026-10-07",
+      "expires_at": "2026-10-09",
+      "name": "listing_days",
+      "value": "53",
+      "source_url": "https://www.zillow.com/homes/7014-Solano-Canyon-Ave-Las-Vegas,-NV-89113_rb/",
+      "evidence": "zillow_listed_for_rent; 2026-10-07 minus listed 2026-08-15"
+    },
+    {
+      "scope": "account",
+      "account_id": "58a031b1-8ef9-4702-98cd-49eff9c5367a",
+      "domain": "prohomeman.com",
+      "found_at": "2026-10-07",
+      "expires_at": "2026-10-09",
+      "name": "listing_category",
+      "value": "none",
+      "source_url": "",
+      "evidence": "listing_model none-found; prohomeman.com (a static, Yahoo/Turbify-hosted brochure site, copyright 2011) has no listings page in its nav (Home, Services, About Us, Contact Us). Its Services page states PHMI will 'co-op with other realtors to get property leased' and 'have the best realtors handle the leasing aspects' rather than running their own feed."
+    },
+    {
+      "scope": "account",
+      "account_id": "5f39126c-1e90-4154-beeb-5a806bff871a",
+      "domain": "therealtyfactor.com",
+      "found_at": "2026-10-07",
+      "expires_at": "2026-10-09",
+      "name": "listing_category",
+      "value": "none",
+      "source_url": "",
+      "evidence": "listing_model none-found; therealtyfactor.com/home/property-management/ is a lead-generation page only (tenant screening, rent analysis, vendor coordination pitch to owners); the site's full nav (Selling, Buying, Property Management, Contact Us) has no 'available rentals' or listings page or any AppFolio/Buildium link."
+    },
+    {
+      "scope": "account",
+      "account_id": "60dd4575-7066-4eea-8352-770fffaa0a76",
+      "domain": "laphamcompany.com",
+      "found_at": "2026-10-07",
+      "expires_at": "2026-10-09",
+      "name": "listing_category",
+      "value": "with_days",
+      "source_url": "",
+      "evidence": "listing_model mixed; laphamcompany.com/properties-available lists 58 live units today (2026-10-07). laphamcompany.com/for-rent/1898-alcatraz-ave-berkeley/3 confirms the unit is still available. Zillow's price history for the same address (fetched via Exa) shows the latest 'Listed for rent' row on 8/3/2026 at $1,995, which is 65 days before today \u2014 inside the 30-69 day window and under the 70-day cutoff."
+    },
+    {
+      "scope": "account",
+      "account_id": "60dd4575-7066-4eea-8352-770fffaa0a76",
+      "domain": "laphamcompany.com",
+      "found_at": "2026-10-07",
+      "expires_at": "2026-10-09",
+      "name": "listing_name",
+      "value": "the 1-bed at 1898 Alcatraz Ave Apartments",
+      "source_url": "https://www.zillow.com/homes/1898-Alcatraz-Avenue-Berkeley,-CA-94703_rb/",
+      "evidence": "laphamcompany.com/for-rent/1898-alcatraz-ave-berkeley/3 shows this exact address and unit as a live 'Apartment for rent' at $1,925/month; the matching Zillow page tags the building as '1p692 - 1898 Alcatraz Ave. Apartments', which is Lapham's own internal building code prefix seen across its other listings (e.g. '1p690' for 1225 Ashby Ave, '1p693' for 3053 Dohr St). Still on the firm feed today."
+    },
+    {
+      "scope": "account",
+      "account_id": "60dd4575-7066-4eea-8352-770fffaa0a76",
+      "domain": "laphamcompany.com",
+      "found_at": "2026-10-07",
+      "expires_at": "2026-10-09",
+      "name": "listing_days",
+      "value": "65",
+      "source_url": "https://www.zillow.com/homes/1898-Alcatraz-Avenue-Berkeley,-CA-94703_rb/",
+      "evidence": "zillow_listed_for_rent; 2026-10-07 minus listed 2026-08-03"
+    },
+    {
+      "scope": "account",
+      "account_id": "5027b269-e67a-4634-a570-94b818d92c4d",
+      "domain": "coakleyrealty.com",
+      "found_at": "2026-10-07",
+      "expires_at": "2026-10-09",
+      "name": "listing_category",
+      "value": "none",
+      "source_url": "",
+      "evidence": "listing_model per-address; Coakley Realty's AppFolio feed (https://coakleyrealty.appfolio.com/listings) shows exactly one live listing, 8703 Bradmoor Dr., Bethesda, MD 20817, with 'No vacancies found matching your search criteria' for anything else. Zillow's price history for that address (https://www.zillow.com/homes/8703-Bradmoor-Dr-Bethesda,-MD-20817_rb/, ZIP matches, city Bethesda matches) shows the latest 'Listed for rent' event on 4/27/2026, which is 163 days before today (2026-10-07) -- well past the 70-day cutoff."
+    },
+    {
+      "scope": "account",
+      "account_id": "541baa1c-d41d-4096-9745-e03f6458a18a",
+      "domain": "jogipdfw.com",
+      "found_at": "2026-10-07",
+      "expires_at": "2026-10-09",
+      "name": "listing_category",
+      "value": "none",
+      "source_url": "",
+      "evidence": "listing_model per-address; JoGip's own rentals page (https://www.jogipdfw.com/rentals) and homepage (https://www.jogipdfw.com/) render their 'Featured Rentals' / search widget via JavaScript, which returned no listing content on static fetch. Every JoGip-attributed listing found (LinkedIn posts for 2374 Southwood Dr Dallas, 329 Tranquility Ln Cedar Hill, 9609 Brenden Dr Fort Worth, 3216 Southampton Dr Mesquite, 2723 Lake Way Dr Grand Prairie, 3400 Zellwood Ln McKinney, 1740 Jamestown Dr Forney, 2528 Moser Lane Royse City) was posted between 2026-03-10 and 2026-04-08, which is 182-212 days before today (2026-10-07) -- all far past the 70-day cutoff, and none could be confirmed still live."
+    }
+  ]
+}

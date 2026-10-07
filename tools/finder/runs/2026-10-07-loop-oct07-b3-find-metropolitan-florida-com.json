@@ -1,0 +1,268 @@
+{
+ "tool": "finder",
+ "run_id": "2026-10-07-loop-oct07-b3-find-metropolitan-florida-com",
+ "label": "loop-oct07-b3-find-metropolitan-florida-com",
+ "started": "2026-10-07T19:38:35Z",
+ "ended": "2026-10-07T19:39:30Z",
+ "applied": false,
+ "stages": [
+  {
+   "name": "account",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "identity",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 1.899
+  },
+  {
+   "name": "linkedin",
+   "arrived": 4,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "pull:metropolitan-florida.com:O",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.018"
+    },
+    {
+     "id": "pull:metropolitan-florida.com:X",
+     "reason": "linkedin:budget_exceeded",
+     "detail": "est $0.038"
+    },
+    {
+     "id": "pull:metropolitan-florida.com:L",
+     "reason": "linkedin:empty",
+     "detail": ""
+    }
+   ],
+   "flags": [],
+   "seconds": 22.146
+  },
+  {
+   "name": "website",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 20.878
+  },
+  {
+   "name": "extract",
+   "arrived": 9,
+   "passed": 9,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.001
+  },
+  {
+   "name": "label",
+   "arrived": 10,
+   "passed": 1,
+   "stopped": [
+    {
+     "id": "li:metropolitan-florida.com:ACwAAC8xgxIBeNIstc789PlMrz4dgw3qlAhq71k",
+     "reason": "label:different_company",
+     "detail": "model"
+    },
+    {
+     "id": "web:metropolitan-florida.com:daniela-soucre",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:metropolitan-florida.com:belkys-zambrano",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:metropolitan-florida.com:gabriela-campos",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:metropolitan-florida.com:isabella-martinez",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:metropolitan-florida.com:miguel-onorato",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:metropolitan-florida.com:nada-chouikhi",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:metropolitan-florida.com:lorena-bravo",
+     "reason": "label:not_target",
+     "detail": "model"
+    },
+    {
+     "id": "web:metropolitan-florida.com:ana-lugo",
+     "reason": "label:not_target",
+     "detail": "model"
+    }
+   ],
+   "flags": [
+    {
+     "id": "li:metropolitan-florida.com:ACwAAC8xgxIBeNIstc789PlMrz4dgw3qlAhq71k",
+     "reason": "label:company_mismatch",
+     "detail": "SIN OBSTACULOS"
+    }
+   ],
+   "seconds": 9.047
+  },
+  {
+   "name": "merge",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [],
+   "seconds": 0.0
+  },
+  {
+   "name": "result",
+   "arrived": 1,
+   "passed": 1,
+   "stopped": [],
+   "flags": [
+    {
+     "id": "acct:metropolitan-florida.com",
+     "reason": "result:some_sources_failed",
+     "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "cost": {
+  "apify_usd": 0.0325,
+  "exa_usd": 0.0,
+  "llm_usd": 0.000526,
+  "total_usd": 0.033,
+  "accounts_searched": 1,
+  "people": 1,
+  "usd_per_account": 0.033,
+  "usd_per_person": 0.033
+ },
+ "timings": {
+  "total_seconds": 53.971,
+  "by_stage": {
+   "account": 0.0,
+   "identity": 1.899,
+   "linkedin": 22.146,
+   "website": 20.878,
+   "extract": 0.001,
+   "label": 9.047,
+   "merge": 0.0,
+   "result": 0.0
+  }
+ },
+ "balanced": true,
+ "unbalanced": [],
+ "report": {
+  "people_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-07-loop-oct07-b3-find-metropolitan-florida-com-people.csv",
+  "accounts_csv": "/Users/lukaeric/.superset/projects/gtm-hub/tools/finder/runs/2026-10-07-loop-oct07-b3-find-metropolitan-florida-com-accounts.csv",
+  "source_list": "finder-persona-2026-10-07",
+  "budget": {
+   "cap_usd": 0.1,
+   "spent_usd": 0.033,
+   "by_kind": {
+    "persona_profile": 0.0325,
+    "llm_extract": 0.0004,
+    "llm_persona": 0.0002
+   }
+  },
+  "model": {
+   "used": true,
+   "label": {
+    "rows_sent": 3,
+    "distinct_rows": 3,
+    "batches": 1,
+    "answered": 3,
+    "retried": 0,
+    "usd": 0.000171,
+    "skipped": {},
+    "unanswered": {}
+   },
+   "extract_calls": 1
+  },
+  "accounts": [
+   {
+    "domain": "metropolitan-florida.com",
+    "record_id": "3f667189-c292-4a22-9985-754ed1d52c3e",
+    "identity": {
+     "attio_name": "Metropolitan Real Estate Solutions",
+     "site_name": "Metropolitan",
+     "name_source": "og_site_name",
+     "name_action": "keep",
+     "attio_linkedin": "https://www.linkedin.com/company/metropolitan-real-estate-solutions",
+     "linkedin": "https://www.linkedin.com/company/metropolitan-real-estate-solutions",
+     "linkedin_source": "attio",
+     "linkedin_action": "keep",
+     "detail": ""
+    },
+    "pulls": {
+     "E": {
+      "status": "passed",
+      "people": 1
+     },
+     "L": {
+      "status": "linkedin:empty",
+      "people": 0
+     },
+     "O": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     },
+     "X": {
+      "status": "linkedin:budget_exceeded",
+      "people": 0
+     }
+    },
+    "website": "passed",
+    "pages": [
+     "https://www.metropolitan-florida.com/about"
+    ],
+    "people_found": 1,
+    "by_persona": {
+     "C-suite": 1
+    }
+   }
+  ],
+  "identity": {
+   "name_actions": {
+    "keep": 1
+   },
+   "linkedin_actions": {
+    "keep": 1
+   },
+   "name_changes": [],
+   "binned": [],
+   "linkedin_changes": []
+  },
+  "persona_counts": {
+   "C-suite": 1
+  },
+  "found_via_counts": {
+   "website": 1
+  },
+  "incomplete_accounts": [],
+  "partial_accounts": [
+   {
+    "domain": "metropolitan-florida.com",
+    "detail": "linkedin:O budget_exceeded; linkedin:X budget_exceeded"
+   }
+  ]
+ }
+}
